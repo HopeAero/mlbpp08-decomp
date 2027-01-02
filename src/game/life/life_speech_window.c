@@ -73,10 +73,16 @@ extern char lbl_1_data_13A228[32];
 extern MenuCallback lbl_1_data_13A250[];
 extern void *SpeechWindow_Create(void *);
 
+/* 0x210 bytes */
+typedef struct LifeSpeechWindow {
+    /* 000 */ u32 vtbl;
+    /* 004 */ u8 pad4[0x20C];
+} LifeSpeechWindow;
+
 /* Gives the window with the words of an MLB Life talk its starting values. */
 void* LifeSpeechWindow_Create(u32* arg0) {
     SpeechWindow_Create((Unk8003E330*)arg0);
-    *arg0 = (u32)((u8 *)lbl_1_data_13A250);
+    ((LifeSpeechWindow *)arg0)->vtbl = (u32)((u8 *)lbl_1_data_13A250);
     return arg0;
 }
 

@@ -267,7 +267,7 @@ extern "C" void *ProfilePitcherRecordMenu_Destroy(Screen51FA18 *self, s32 kind) 
         self->vtable = ((u8 *)lbl_1_data_144E64);
         FREE_51FD50(self->panel)
         for (m = 0, nameOff = 0, noName = 0; m < 32; m++, nameOff += 4) {
-            p = (u8 *)self + nameOff;
+            p = (u8 *)&((ProfilePitcherRecordMenu *)self)->unk0 + nameOff;
             FREE_AT_51FD50(self, nameOff, noName, name)
             FREE_AT_51FD50(self, nameOff, noName, mark)
             FREE_AT_51FD50(self, nameOff, noName, lineTexture)
@@ -284,15 +284,15 @@ extern "C" void *ProfilePitcherRecordMenu_Destroy(Screen51FA18 *self, s32 kind) 
                     AT_51FD50(cell[0]) = none;
                 }
             }
-            p = (u8 *)self + off;
+            p = (u8 *)&((ProfilePitcherRecordMenu *)self)->unk0 + off;
             FREE_AT_51FD50(self, off, none, third)
         }
         FREE_51FD50(self->titlesTexture)
         for (k = 0, totalOff = 0, none2 = 0; k < 13; k++, totalOff += 4) {
-            p = (u8 *)self + totalOff;
+            p = (u8 *)&((ProfilePitcherRecordMenu *)self)->unk0 + totalOff;
             if (AT_51FD50(totalText) != 0) {
                 delete AT_51FD50(totalText);
-                p = (u8 *)self + totalOff;
+                p = (u8 *)&((ProfilePitcherRecordMenu *)self)->unk0 + totalOff;
                 AT_51FD50(totalText) = none2;
             }
         }

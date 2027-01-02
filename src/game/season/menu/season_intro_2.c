@@ -1,5 +1,7 @@
 /* SeasonIntro, SeasonArrangeExportMenu and SeasonAlternateSystemMenu. Code from 0x649DB4 to 0x64AF68 of ovl_main. */
 #include "common.h"
+#include "game/season/season_data_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -39,10 +41,7 @@
 #include "game/season/ui/office_panels.h"
 
 /* Season Alternate System Menu: 0x2C40 bytes. */
-typedef struct SeasonAlternateSystemMenu {
-    /* 0000 */ u32 unk0;
-    u8 pad4[0x2C3C];
-} SeasonAlternateSystemMenu;
+#include "game/season/menu/season_alternate_system_menu_data.h"
 
 /* Season Intro: 0x2BF0 bytes. */
 typedef struct SeasonIntro {
@@ -282,7 +281,7 @@ void *SeasonAlternateSystemMenu_Create(SeasonAlternateSystemMenu *self) {
 
 /* Marks the alternate system menu entry in season data. */
 void SeasonAlternateSystemMenu_MarkEntered(void *arg0) {
-    *(u32 *)((u8 *)arg0 + 0x47EFC) |= 0x20000000;
+    (((SeasonAlternateSystemMenu *)arg0)->unk47EFC) |= 0x20000000;
 }
 
 /* Destroys the alternate season system menu. */
@@ -485,7 +484,7 @@ s32 fn_1_64A690(void) { return 0; }
 
 /* Adds the flags panel to the season introduction. */
 void SeasonIntro_CreateInserts(void *arg0) {
-    SeasonInserts_New(arg0, M2C_FIELD(arg0, s32 *, 0x2B98), M2C_FIELD(arg0, s32 *, 0x2B9C));
+    SeasonInserts_New(arg0, ((s32)((SeasonIntro *)arg0)->unk2B98), ((s32)((SeasonIntro *)arg0)->unk2B9C));
 }
 
 /* Creates the message display used by the office introduction. */
@@ -496,7 +495,7 @@ void *SeasonIntro_AddIntroMessage(SeasonIntro *self) {
 /* Creates the introduction message for the active setup selection. */
 void *SeasonIntro_CreateIntroMessage(void *arg0) {
     void *p = SpeechWindows_New(arg0);
-    SpeechWindows_SetScreen(p, arg0, M2C_FIELD(arg0, s32 *, 0x2BA4));
+    SpeechWindows_SetScreen(p, arg0, ((s32)((SeasonIntro *)arg0)->unk2BA4));
     return p;
 }
 
@@ -735,7 +734,7 @@ extern "C" void fn_1_64AD38(u8 *arg0, s32 arg1) {
 
 /* Applies the selected introduction panel state to its message display. */
 extern "C" void SeasonIntro_SyncMessageWithPanel(u8 *arg0, s32 arg1) {
-    s32 var = SeasonMovingCharacter_GetPlace(*(void **)(arg0 + arg1 * 4 + 0x2BC0));
+    s32 var = SeasonMovingCharacter_GetPlace(*(void * *)((u8 *)&((SeasonIntro *)arg0)->unk2BC0 + arg1 * 4));
     if ((u32)(var - 3) <= 1) {
         var = 3;
     }
@@ -786,12 +785,12 @@ s32 SeasonMovingCharacter_FadeIn(void *arg0);
 s32 SeasonCharacter_IsEffectPlaying(void *arg0);
 s32 SeasonCharacter_StopEffect(void *arg0);
 s32 SeasonIntro_FadeCharacterIn(u8 *arg0, s32 arg1) {
-    return SeasonMovingCharacter_FadeIn(*(void **)(arg0 + arg1 * 4 + 0x2BC0));
+    return SeasonMovingCharacter_FadeIn(*(void * *)((u8 *)&((SeasonIntro *)arg0)->unk2BC0 + arg1 * 4));
 }
 
 s32 SeasonMovingCharacter_FadeOut(void *arg0);
 s32 SeasonIntro_FadeCharacterOut(u8 *arg0, s32 arg1) {
-    return SeasonMovingCharacter_FadeOut(*(void **)(arg0 + arg1 * 4 + 0x2BC0));
+    return SeasonMovingCharacter_FadeOut(*(void * *)((u8 *)&((SeasonIntro *)arg0)->unk2BC0 + arg1 * 4));
 }
 
 s32 SeasonCharacter_PlayEffect(void *, s32);
@@ -803,7 +802,7 @@ void SeasonIntro_PlayCharacterEffect(u8 *arg0, s32 arg1, s32 arg2) {
 s32 SeasonIntro_AreEffectsOver(u8 *arg0) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (SeasonCharacter_IsEffectPlaying(*(void **)(arg0 + i * 4 + 0x2BC0))) return 0;
+        if (SeasonCharacter_IsEffectPlaying(*(void **)(arg0 + i * 4 + OFFSET_OF(SeasonIntro, unk2BC0)))) return 0;
     }
     return 1;
 }

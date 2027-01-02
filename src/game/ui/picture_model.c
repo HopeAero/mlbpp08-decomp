@@ -1,5 +1,7 @@
 /* PictureModel and WiiRemoteMenu. Code from 0x19E2DC to 0x19F254 of ovl_main. */
 #include "common.h"
+#include "engine/model/types.h"
+#include "engine/scene/types.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "game/screen.h"
@@ -19,28 +21,30 @@
 #include "engine/gfx/texture_scroll.h"
 #include "engine/model/model_node.h"
 
-/* Picture Model: 0x2A0 bytes. */
+/* 0x2A0 bytes */
 typedef struct PictureModel {
-    u8 pad0[0xF0];
+    /* 000 */ Node3D node;
     /* 0F0 */ s32 unkF0;
     /* 0F4 */ void *unkF4;
     /* 0F8 */ void *unkF8;
     /* 0FC */ u16 unkFC;
     /* 0FE */ u16 unkFE;
     /* 100 */ u16 unk100;
-    u8 pad102[0x2];
     /* 104 */ void *tex;
     /* 108 */ void *ent;
     /* 10C */ void *unk10C;
-    u8 pad110[0x18];
+    /* 110 */ u8 pieceMesh[24];
     /* 128 */ void *textureTable;
-    u8 pad12C[0x114];
+    /* 12C */ u8 pad12C[0x4];
+    /* 130 */ ModelNode model;
+    /* 234 */ u8 pad234[0xC];
     /* 240 */ void *renderState;
-    u8 pad244[0x4C];
+    /* 244 */ u8 pad244[0x4C];
     /* 290 */ f32 unk290;
     /* 294 */ f32 unk294;
-    u8 pad298[0x8];
+    /* 298 */ u8 pad298[0x8];
 } PictureModel;
+
 extern void *lbl_1_data_3F4D0[];
 
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
@@ -740,7 +744,7 @@ void PictureModel_SetColor(void) {
 }
 
 void PictureModel_UseSecondBlend(void *arg0) {
-    RenderState_SetBlendMode((void *)ModelNode_GetRenderState((u8 *)arg0 + 0x130), 1);
+    RenderState_SetBlendMode((void *)ModelNode_GetRenderState(&((PictureModel *)arg0)->model), 1);
 }
 
 int fn_1_19F1C4(u16 arg0, u8 arg1) {

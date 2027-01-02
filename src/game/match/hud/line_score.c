@@ -22,7 +22,11 @@
 
 /* Line Score: 0x5A0 bytes. */
 typedef struct LineScore {
-    /* 0000 */ u8 pad0[0x3D0];
+    u8 pad0[0xEC];
+    /* 0EC */ s32 unkEC;
+    /* 0F0 */ u16 unkF0;
+    u8 padF2[0x232];
+    /* 324 */ void *unk324[43];
     /* 03D0 */ u8 obj3D0[0x164];
     /* 534 */ f32 unk534;
     /* 538 */ f32 unk538;
@@ -39,7 +43,8 @@ typedef struct LineScore {
     /* 580 */ f32 unk580;
     /* 584 */ f32 unk584;
     /* 588 */ f32 unk588;
-    u8 pad58C[0x14];
+    /* 58C */ f32 unk58C[2];
+    /* 594 */ f32 unk594[3];
 } LineScore;
 s32 teamPlaces19B1EC[2][2] = { { 0x4000B7D0, 0x4000B7D4 }, { 0x4000A020, 0x4000A024 } };
 s32 inningPlaces19B1EC[2][4] = { { 0x4000B7F8, 0x4000B7FC, 0x4000B800, 0x4000B804 }, { 0x4000A048, 0x4000A04C, 0x4000A050, 0x4000A054 } };
@@ -717,13 +722,13 @@ extern "C" void LineScore_Refresh(Board_19B1EC *self) {
     s32 i;
     u16 count;
     for (i = 0; i <= 9; i++) {
-        self->inningNumbers[i]->show(0);
+        ((Part_19B1EC *)((LineScore *)self)->unk324[i])->show(0);
     }
     for (i = 0; i <= 9; i++) {
-        self->runs[0][i]->show(0);
-        self->runs[1][i]->show(0);
+        ((Part_19B1EC *)((LineScore *)self)->unk324[i + 17])->show(0);
+        ((Part_19B1EC *)((LineScore *)self)->unk324[i + 30])->show(0);
     }
-    if (self->mode == 1) {
+    if (((LineScore *)self)->unkEC == 1) {
         for (i = 0; i <= 9; i++) {
             self->hits[0][i]->show(0);
             self->hits[1][i]->show(0);
@@ -731,35 +736,35 @@ extern "C" void LineScore_Refresh(Board_19B1EC *self) {
     }
     count = self->innings <= 10 ? 10 : self->innings - 10;
     for (i = 0; i < count; i++) {
-        if (self->innings <= 10) {
-            if (i == 9 && self->innings != 10) {
+        if (((LineScore *)self)->unkF0 <= 10) {
+            if (i == 9 && ((LineScore *)self)->unkF0 != 10) {
                 break;
             }
-            self->inningNumbers[i]->show(1);
+            ((Part_19B1EC *)((LineScore *)self)->unk324[i])->show(1);
             LineScore_SetInningNumber((u8 *)self, i, (u16)(i + 1));
         } else {
-            self->inningNumbers[i]->show(1);
+            ((Part_19B1EC *)((LineScore *)self)->unk324[i])->show(1);
             LineScore_SetInningNumber((u8 *)self, i, (u16)(i + 11));
         }
     }
     u8 last = 0;
     for (s32 j = 0; j < count; j++) {
-        if (self->innings <= 10) {
-            if (j >= self->innings) {
+        if (((LineScore *)self)->unkF0 <= 10) {
+            if (j >= ((LineScore *)self)->unkF0) {
                 break;
             }
             self->runs[0][j]->show(1);
             LineScore_SetRuns(self, 0, j, TEAM(0)->inningRuns[j], 0);
             last = TEAM(0)->inningRuns[j];
-            if (self->mode == 1) {
+            if (((LineScore *)self)->unkEC == 1) {
                 self->hits[0][j]->show(1);
                 LineScore_SetHits((u8 *)self, 0, j, TEAM(0)->inningHits[j]);
             }
-            if (j < self->innings - 1 || gMatch->bottom == 1) {
+            if (j < ((LineScore *)self)->unkF0 - 1 || gMatch->bottom == 1) {
                 self->runs[1][j]->show(1);
                 LineScore_SetRuns(self, 1, j, TEAM(1)->inningRuns[j], 0);
                 last = TEAM(1)->inningRuns[j];
-                if (self->mode == 1) {
+                if (((LineScore *)self)->unkEC == 1) {
                     self->hits[1][j]->show(1);
                     LineScore_SetHits((u8 *)self, 1, j, TEAM(1)->inningHits[j]);
                 }
@@ -768,7 +773,7 @@ extern "C" void LineScore_Refresh(Board_19B1EC *self) {
             self->runs[0][j]->show(1);
             LineScore_SetRuns(self, 0, j, TEAM(0)->extraRuns[j], 0);
             last = TEAM(0)->extraRuns[j];
-            if (self->mode == 1) {
+            if (((LineScore *)self)->unkEC == 1) {
                 self->hits[0][j]->show(1);
                 LineScore_SetHits((u8 *)self, 0, j, TEAM(0)->extraHits[j]);
             }
@@ -776,7 +781,7 @@ extern "C" void LineScore_Refresh(Board_19B1EC *self) {
                 self->runs[1][j]->show(1);
                 LineScore_SetRuns(self, 1, j, TEAM(1)->extraRuns[j], 0);
                 last = TEAM(1)->extraRuns[j];
-                if (self->mode == 1) {
+                if (((LineScore *)self)->unkEC == 1) {
                     self->hits[1][j]->show(1);
                     LineScore_SetHits((u8 *)self, 1, j, TEAM(1)->extraHits[j]);
                 }
@@ -784,11 +789,11 @@ extern "C" void LineScore_Refresh(Board_19B1EC *self) {
         }
     }
     u8 *game = ((u8 *)gMatch);
-    if ((game[0x5F] && TEAM(1)->runs > TEAM(0)->runs) || (TEAM(1)->runs > TEAM(0)->runs && (Match_IsSuccessMode() || Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsLifeMode()) && gMatch->unk88 && gMatch->unk84 == 0xFF)) {
-        if (self->innings >= gMatch->inning) {
-            u16 inning = self->innings > 10 ? self->innings - 10 : self->innings;
+    if ((((MatchState *)game)->matchOver && ((MatchTeam *)gMatch->home)->runs > ((MatchTeam *)gMatch->away)->runs) || (((MatchTeam *)gMatch->home)->runs > ((MatchTeam *)gMatch->away)->runs && (Match_IsSuccessMode() || Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsLifeMode()) && gMatch->unk88 && gMatch->unk84 == 0xFF)) {
+        if (((LineScore *)self)->unkF0 >= gMatch->inning) {
+            u16 inning = ((LineScore *)self)->unkF0 > 10 ? ((LineScore *)self)->unkF0 - 10 : ((LineScore *)self)->unkF0;
             s32 at = inning - 1;
-            self->runs[1][at]->show(1);
+            ((Part_19B1EC *)((LineScore *)self)->unk324[at + 30])->show(1);
             if (gMatch->bottom == 0) {
                 LineScore_SetRuns(self, 1, at, 0, 1);
             } else {
@@ -796,15 +801,15 @@ extern "C" void LineScore_Refresh(Board_19B1EC *self) {
             }
         }
     }
-    LineScore_SetRuns(self, 0, 10, TEAM(0)->runs, 0);
-    LineScore_SetRuns(self, 1, 10, TEAM(1)->runs, 0);
-    LineScore_SetRuns(self, 0, 11, TEAM(0)->hits, 0);
-    LineScore_SetRuns(self, 1, 11, TEAM(1)->hits, 0);
-    LineScore_SetRuns(self, 0, 12, TEAM(0)->errors, 0);
-    LineScore_SetRuns(self, 1, 12, TEAM(1)->errors, 0);
-    if (self->mode == 0) {
-        Pane_SetX(self->mark, self->markX[self->turn]);
-        Pane_SetY(self->mark, self->markY[self->turn]);
+    LineScore_SetRuns(self, 0, 10, ((MatchTeam *)gMatch->away)->runs, 0);
+    LineScore_SetRuns(self, 1, 10, ((MatchTeam *)gMatch->home)->runs, 0);
+    LineScore_SetRuns(self, 0, 11, ((MatchTeam *)gMatch->away)->hits, 0);
+    LineScore_SetRuns(self, 1, 11, ((MatchTeam *)gMatch->home)->hits, 0);
+    LineScore_SetRuns(self, 0, 12, ((MatchTeam *)gMatch->away)->errors, 0);
+    LineScore_SetRuns(self, 1, 12, ((MatchTeam *)gMatch->home)->errors, 0);
+    if (((LineScore *)self)->unkEC == 0) {
+        Pane_SetX(self->mark, ((LineScore *)self)->unk58C[self->turn]);
+        Pane_SetY(self->mark, ((LineScore *)self)->unk594[self->turn]);
     }
 }
 #undef TEAM
@@ -816,13 +821,13 @@ extern "C" void LineScore_SetInningNumber(u8 *arg0, s32 arg1, u32 arg2) {
     LineScore *self = (LineScore *)arg0;
     u16 value = (arg2 > 99) ? 99 : arg2;
 
-    NumberText_SetValue(*(void **)((u8 *)self + arg1 * 4 + 0x324), value, 1, 0);
+    NumberText_SetValue(self->unk324[arg1], value, 1, 0);
     if (value < 10) {
-        Pane_SetX(*(void **)((u8 *)self + arg1 * 4 + 0x324), self->unk534 + self->unk544 * (f32)arg1);
-        Pane_SetY(*(void **)((u8 *)self + arg1 * 4 + 0x324), self->unk53C);
+        Pane_SetX(self->unk324[arg1], self->unk534 + self->unk544 * (f32)arg1);
+        Pane_SetY(self->unk324[arg1], self->unk53C);
     } else {
-        Pane_SetX(*(void **)((u8 *)self + arg1 * 4 + 0x324), self->unk538 + self->unk548 * (f32)arg1);
-        Pane_SetY(*(void **)((u8 *)self + arg1 * 4 + 0x324), self->unk540);
+        Pane_SetX(self->unk324[arg1], self->unk538 + self->unk548 * (f32)arg1);
+        Pane_SetY(self->unk324[arg1], self->unk540);
     }
 }
 #pragma cplusplus on
@@ -885,20 +890,20 @@ extern "C" void LineScore_SetHits(u8 *arg0, u32 arg1, s32 arg2, u32 arg3) {
 #pragma cplusplus reset
 
 void LineScore_TurnPage(u8 *arg0) {
-    if (*(u16 *)(arg0 + 0xf0) > 10) {
+    if (((LineScore *)arg0)->unkF0 > 10) {
         u32 lim = 10;
-        u32 v = *((u8 *)gMatch);
+        u32 v = gMatch->inning;
         if (v < 10) {
             lim = v;
         }
-        *(u16 *)(arg0 + 0xf0) = lim;
+        ((LineScore *)arg0)->unkF0 = lim;
         LineScore_Refresh((struct Board_19B1EC *)arg0);
         return;
     }
     {
-        u32 v = *((u8 *)gMatch);
+        u32 v = gMatch->inning;
         if (v > 10) {
-            *(u16 *)(arg0 + 0xf0) = v;
+            ((LineScore *)arg0)->unkF0 = v;
             LineScore_Refresh((struct Board_19B1EC *)arg0);
         }
     }

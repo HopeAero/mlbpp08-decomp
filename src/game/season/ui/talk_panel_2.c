@@ -1,5 +1,7 @@
 /* TalkPanel, SpeechWindowList and SpeechWindows. Code from 0x5EF1D4 to 0x5F05A0 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/retired_players_panel_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -22,7 +24,8 @@
 
 /* Speech Windows: 0x70 bytes. */
 typedef struct SpeechWindows {
-    u8 pad0[0x35];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x31];
     /* 35 */ u8 unk35;
     /* 0036 */ u8 pad36[0x2];
     /* 0038 */ int unk38;
@@ -208,7 +211,7 @@ void RetiredPlayersPanel_ShowPage(u8 *arg0) {
     SeasonMessage_GetQueue();
     tbl = MessageQueue_GetDetails() + 0x2BC;
     idx = TalkPanel_GetPage(arg0) * 15;
-    p = arg0 + 0x19C;
+    p = ((RetiredPlayersPanel *)arg0)->obj19C;
     i = 0;
     while (idx < SeasonMessageExtraList_GetCount(tbl) && i < 15) {
         t = SeasonMessageExtraList_GetAt(tbl, idx);
@@ -218,7 +221,7 @@ void RetiredPlayersPanel_ShowPage(u8 *arg0) {
         p += 4;
         i++;
     }
-    p = (u8 *)((u32 *)(arg0 + 0x19C) + i);
+    p = (u8 *)((u32 *)((u8 *)&((RetiredPlayersPanel *)arg0)->vtable + OFFSET_OF(RetiredPlayersPanel, obj19C)) + i);
     for (; i < 15; i++) {
         ((struct V5EF1D4 *)PlayerRowHolder_Get(p))->vf10(0);
         p += 4;
@@ -250,7 +253,8 @@ int arg2;
 #pragma dont_inline reset
 
 typedef struct TalkPanel {
-    /* 0000 */ u8 pad0[0x17C];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x178];
     /* 017C */ void *unk17C;
     /* 0180 */ void *unk180;
     /* 0184 */ void *unk184;
@@ -264,7 +268,7 @@ extern void *InsertPanel_Destroy(void *, s32);
 #pragma cplusplus on
 extern "C" void *TalkPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = &(*(void * *)lbl_1_data_153AC8);
+        ((TalkPanel *)arg0)->vtable = &(*(void * *)lbl_1_data_153AC8);
         if (((VObjDel44E4D4 *)((TalkPanel *)arg0)->unk180) != 0) {
             delete ((VObjDel44E4D4 *)((TalkPanel *)arg0)->unk180);
             *(VObjDel44E4D4 **)((u8 *)&((TalkPanel *)arg0)->unk180) = 0;
@@ -351,7 +355,7 @@ extern "C" void TalkPanel_SlideWait(u8 *arg0) {
         return;
     }
     *(Vec5EDA8C *)(arg0 + 0x170) = *(Vec5EDA8C *)((u32 *)lbl_1_data_153A40);
-    arg0[0x198] = 1;
+    ((TalkPanel *)arg0)->obj198[0] = 1;
 }
 
 #pragma push
@@ -431,7 +435,7 @@ void TalkPanel_SetPageCount(void *arg0, s32 arg1) {
 }
 
 void *TalkPanel_GetPageCount(void *arg0) {
-    return M2C_FIELD(arg0, void **, 0x190);
+    return ((void *)((TalkPanel *)arg0)->unk190);
 }
 
 int TalkPanel_HasMorePages(u8 *arg0) { return ((TalkPanel *)arg0)->unk18C < ((TalkPanel *)arg0)->unk190; }
@@ -511,7 +515,7 @@ void TimedTalkPanel_UpdateOpen(void *arg0) {
 
 void *SpeechWindows_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_153B88);
+    ((SpeechWindows *)arg0)->vtable = ((unsigned char *)lbl_1_data_153B88);
     *((u8 *)&((SpeechWindows *)arg0)->unk35) = 0;
     *(s32 *)((u8 *)&((SpeechWindows *)arg0)->unk38) = 0;
     *(s32 *)((u8 *)&((SpeechWindows *)arg0)->unk3C) = 0;
@@ -521,7 +525,7 @@ void *SpeechWindows_Create(void *arg0) {
 }
 
 typedef struct SpeechWindowList {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0x4];
     /* 0008 */ void *unk8;
     /* 000C */ int unkC;
@@ -529,7 +533,7 @@ typedef struct SpeechWindowList {
     /* 0014 */ int unk14;
 } SpeechWindowList;
 void *SpeechWindowList_Create(void *arg0) {
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_153BA4);
+    ((SpeechWindowList *)arg0)->vtable = ((unsigned int *)lbl_1_data_153BA4);
     SpeechWindowListNode_Create(((SpeechWindowList *)arg0)->obj4);
     ((SpeechWindowList *)arg0)->unk14 = 0;
     return arg0;
@@ -538,11 +542,17 @@ void *SpeechWindowList_Create(void *arg0) {
 extern void *lbl_1_data_153BB0[];
 void *SpeechWindowListNode_Create(void *);
 void SpeechWindowListNodeBase_Init(void *);
+typedef struct SpeechWindowListNode {
+    /* 0000 */ void *vtable;
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ void *unkC;
+} SpeechWindowListNode;
 void *SpeechWindowListNode_Create(void *arg0) {
     SpeechWindowListNodeBase_Init(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_153BB0);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((SpeechWindowListNode *)arg0)->vtable = ((unsigned char *)lbl_1_data_153BB0);
+    ((SpeechWindowListNode *)arg0)->unk8 = arg0;
+    ((SpeechWindowListNode *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -565,7 +575,7 @@ void SpeechWindowListNode_Free(void *arg0) {
 
 void *SpeechWindowList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((unsigned int *)lbl_1_data_153BA4);
+        ((SpeechWindowList *)arg0)->vtable = ((unsigned int *)lbl_1_data_153BA4);
         SpeechWindowList_Clear(arg0);
         *(int *)((u8 *)&((SpeechWindowList *)arg0)->unk8) = 0;
         ((SpeechWindowList *)arg0)->unkC = 0;
@@ -680,7 +690,7 @@ void SpeechWindows_Update(u8 *arg0) {
     s32 n;
     SpeechWindowList_Create(list);
     for (SpeechWindowList_Begin(&it, ((SpeechWindows *)arg0)->obj40);
-         SpeechWindowList_End(&end, arg0 + 0x40), SpeechWindowListIter_NotEqual(&it, &end);
+         SpeechWindowList_End(&end, arg0 + OFFSET_OF(SpeechWindows, obj40)), SpeechWindowListIter_NotEqual(&it, &end);
          SpeechWindowListIter_Next(&it)) {
         type = Script_GetOutcome(*(void **)SpeechWindowListIter_Get(&it));
         if (type == 3) {
@@ -688,21 +698,21 @@ void SpeechWindows_Update(u8 *arg0) {
                 Task_Kill(*(void **)SpeechWindowListIter_Get(&it));
                 *(void **)SpeechWindowListIter_Get(&it) = 0;
             }
-            SpeechWindowList_RemoveAt(&next, arg0 + 0x40, ((void *(*)(s32 *, s32 *))SpeechWindowListIter_Copy)(&tmp, &it));
+            SpeechWindowList_RemoveAt(&next, arg0 + OFFSET_OF(SpeechWindows, obj40), ((void *(*)(s32 *, s32 *))SpeechWindowListIter_Copy)(&tmp, &it));
             SpeechWindowListIter_Assign(&it, &next);
-            if (SpeechWindowList_IsEmpty(arg0 + 0x58) == 0) {
-                SpeechWindowList_Last(&it2, arg0 + 0x58);
+            if (SpeechWindowList_IsEmpty(arg0 + OFFSET_OF(SpeechWindows, obj58)) == 0) {
+                SpeechWindowList_Last(&it2, arg0 + OFFSET_OF(SpeechWindows, obj58));
                 Script_Resume(*(void **)SpeechWindowListIter_Get(&it2));
-                SpeechWindowList_RemoveAt(&next2, arg0 + 0x58, ((void *(*)(s32 *, int *))SpeechWindowListIter_Copy)(&tmp2, &it2));
+                SpeechWindowList_RemoveAt(&next2, arg0 + OFFSET_OF(SpeechWindows, obj58), ((void *(*)(s32 *, int *))SpeechWindowListIter_Copy)(&tmp2, &it2));
             }
-            SpeechWindowList_End(&end2, arg0 + 0x40);
+            SpeechWindowList_End(&end2, arg0 + OFFSET_OF(SpeechWindows, obj40));
             if (SpeechWindowListIter_Equal(&it, &end2) != 0) {
                 break;
             }
         } else if (type == 2) {
             n = Script_GetCalledMessage(*(void **)SpeechWindowListIter_Get(&it));
             ((void (*)(void *, s32, s32, s32))SpeechWindows_Open)(arg0, n, SpeechWindow_GetKind(*(void **)SpeechWindowListIter_Get(&it)), 0);
-            SpeechWindowList_PushBack(arg0 + 0x58, SpeechWindowListIter_Get(&it));
+            SpeechWindowList_PushBack(arg0 + OFFSET_OF(SpeechWindows, obj58), SpeechWindowListIter_Get(&it));
         } else if (type == 4) {
             ((SpeechWindows *)arg0)->unk35 = 1;
         }
@@ -778,10 +788,10 @@ void SpeechWindowList_PushBack(void *arg0, void *arg1) {
 
 void *SpeechWindowListNode_Init(void *arg0, void *arg1) {
     SpeechWindowListNodeBase_Init(arg0);
-    *(void **)((char *)arg0 + 0xc) = arg1;
-    *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_153BB0);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((SpeechWindowListNode *)arg0)->unkC = arg1;
+    ((SpeechWindowListNode *)arg0)->vtable = (void *)((unsigned char *)lbl_1_data_153BB0);
+    ((SpeechWindowListNode *)arg0)->unk8 = arg0;
+    ((SpeechWindowListNode *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -830,11 +840,11 @@ u8 SpeechWindows_MustLeave(void *p) {
 int SpeechWindowListNode_GetPrev(int* arg0) { return arg0[1]; }
 
 s32 SpeechWindowListNode_GetNext(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((s32)((SpeechWindowListNode *)arg0)->unk8);
 }
 
 void *SpeechWindowListNode_GetData(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (u8 *)&((SpeechWindowListNode *)arg0)->unkC;
 }
 
 void *SpeechWindowListNodeBase_Destroy(void *arg0, int arg1) {

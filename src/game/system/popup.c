@@ -1,5 +1,8 @@
 /* Popup and PopupLine. Code from 0x279DBC to 0x27D8B4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/system/popup_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -27,41 +30,6 @@
 #include "game/arrange/arrange_teams_menu.h"
 #include "game/ui/screen_shade.h"
 
-/* Popup: 0x7D0 bytes. */
-typedef struct Popup {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ s32 unk38;
-    /* 003C */ u8 pad3C[0x14];
-    /* 0050 */ u8 obj50[0x100];
-    /* 0150 */ u8 obj150[0x2C0];
-    /* 0410 */ u8 obj410[0xE0];
-    /* 04F0 */ s32 unk4F0;
-    /* 04F4 */ s32 unk4F4;
-    /* 04F8 */ s32 unk4F8;
-    /* 04FC */ s32 unk4FC;
-    /* 0500 */ s32 unk500;
-    /* 0504 */ u8 obj504[0x4C];
-    /* 0550 */ u8 obj550[0x200];
-    /* 0750 */ u8 obj750[0x10];
-    /* 0760 */ s32 unk760;
-    /* 0764 */ s32 unk764;
-    /* 0768 */ s32 unk768;
-    /* 076C */ u8 pad76C[0x8];
-    /* 774 */ u8 unk774;
-    /* 0775 */ u8 pad775[0x7];
-    /* 077C */ s32 unk77C;
-    /* 0780 */ s32 unk780;
-    /* 0784 */ s32 unk784;
-    /* 788 */ s32 unk788;
-    /* 78C */ u8 unk78C;
-    /* 078D */ u8 pad78D[0x3];
-    /* 0790 */ s32 unk790;
-    /* 0794 */ s32 unk794;
-    /* 0798 */ s32 unk798;
-    /* 079C */ u8 pad79C[0x4];
-    /* 07A0 */ u8 obj7A0[0x30];
-    /* 07D0 */ u8 obj7D0[0x4];
-} Popup;
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
@@ -122,7 +90,7 @@ extern "C" void *Label_Add(void *, void *, void *);
 /* 0 or 1 from the byte at ((u8 *)gMatch)+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
     s32 variant = gMatch->leftPitcher != 0;
-    if (gAtBat[0x375D8] == 1) {
+    if (((AtBatState *)gAtBat)->view == 1) {
         variant ^= 1;
     }
     return variant;
@@ -489,9 +457,9 @@ extern "C" void *Popup_Create(void *arg0) {
     s32 i;
     ScreenBase_Create(self);
     *(void **)self = ((u8 *)lbl_1_data_6DB10);
-    Scene_Init(((Popup *)self)->obj50);
-    Camera_Create(((Popup *)self)->obj150);
-    Pane_Create(((Popup *)self)->obj410);
+    Scene_Init(&((Popup *)self)->scene);
+    Camera_Create(((Popup *)self)->camera.camera);
+    Pane_Create(&((Popup *)self)->pane);
     ((Popup *)self)->unk4F0 = -1;
     ((Popup *)self)->unk4F4 = -1;
     ((Popup *)self)->unk4F8 = -1;
@@ -504,14 +472,14 @@ extern "C" void *Popup_Create(void *arg0) {
     ((Popup *)self)->unk760 = 0;
     ((Popup *)self)->unk764 = -1;
     ((Popup *)self)->unk768 = -1;
-    self[0x774] = 0;
-    self[0x775] = 0;
-    self[0x776] = 0;
+    ((Popup *)self)->unk774 = 0;
+    ((Popup *)self)->unk775 = 0;
+    ((Popup *)self)->unk776 = 0;
     ((Popup *)self)->unk77C = 0;
     ((Popup *)self)->unk780 = 0;
     ((Popup *)self)->unk784 = 0;
     ((Popup *)self)->unk788 = 0;
-    self[0x78C] = 0;
+    ((Popup *)self)->unk78C = 0;
     ((Popup *)self)->unk790 = 0;
     p = (Vec279DBC *)(((Popup *)self)->obj7A0);
     do {
@@ -522,7 +490,7 @@ extern "C" void *Popup_Create(void *arg0) {
     ((Popup *)self)->unk794 = 0;
     ((Popup *)self)->unk798 = 0;
     for (i = 0; i < 16; i++) {
-        ((s32 *)(((Popup *)self)->obj504))[i] = 0;
+        ((s32 *)(((Popup *)self)->unk504))[i] = 0;
     }
     return self;
 }
@@ -538,9 +506,9 @@ void *Popup_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         gPopup[0] = 0;
         __destroy_arr(((Popup *)arg0)->obj550, Picture_Destroy, 0x100, 2);
-        Pane_Destroy(((Popup *)arg0)->obj410, -1);
-        Camera_Destroy(((Popup *)arg0)->obj150, -1);
-        Scene_Destroy(((Popup *)arg0)->obj50, -1);
+        Pane_Destroy(&((Popup *)arg0)->pane, -1);
+        Camera_Destroy(((Popup *)arg0)->camera.camera, -1);
+        Scene_Destroy(&((Popup *)arg0)->scene, -1);
         ScreenBase_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -577,11 +545,11 @@ void ScreenBase_Init(void *);
 #pragma cplusplus on
 extern "C" void Popup_Init(u8 *self) {
     ScreenBase_Init(self);
-    Screen_AttachNode(((Popup *)self)->obj50, Engine_GetRootNode());
-    ((V27A080 *)(self + 0x50))->vf10(0);
-    Screen_AttachNode(((Popup *)self)->obj150, self + 0x50);
-    Camera_SetClearsDepth(self + 0x150, 0);
-    Screen_AttachNode(((Popup *)self)->obj410, self + 0x150);
+    Screen_AttachNode(&((Popup *)self)->scene, Engine_GetRootNode());
+    ((V27A080 *)(self + OFFSET_OF(Popup, scene)))->vf10(0);
+    Screen_AttachNode(((Popup *)self)->camera.camera, self + OFFSET_OF(Popup, scene));
+    Camera_SetClearsDepth(self + OFFSET_OF(Popup, camera), 0);
+    Screen_AttachNode(&((Popup *)self)->pane, self + OFFSET_OF(Popup, camera));
     ((Popup *)self)->unk774 = 1;
 }
 
@@ -589,12 +557,12 @@ extern "C" void Popup_Init(u8 *self) {
 void Popup_Release(u8 *self) {
     VDelObj **obj = (VDelObj **)self;
     int i;
-    Screen_DetachNode(((Popup *)self)->obj50);
-    Screen_DetachNode(((Popup *)self)->obj150);
-    Screen_DetachNode(((Popup *)self)->obj410);
-    if (obj[0x140] != 0) {
-        delete obj[0x140];
-        obj[0x140] = 0;
+    Screen_DetachNode(&((Popup *)self)->scene);
+    Screen_DetachNode(((Popup *)self)->camera.camera);
+    Screen_DetachNode(&((Popup *)self)->pane);
+    if (((VDelObj *)((Popup *)obj)->unk500) != 0) {
+        delete ((VDelObj *)((Popup *)obj)->unk500);
+        *(VDelObj * *)&((Popup *)obj)->unk500 = 0;
     }
     for (i = 0; i < 16; i++) {
         if (obj[0x141 + i] != 0) {
@@ -605,13 +573,13 @@ void Popup_Release(u8 *self) {
     for (s16 j = 0; j < 2; j++) {
         Screen_DetachNode(((u8 (*)[0x100])(((Popup *)self)->obj550))[j]);
     }
-    if (obj[0x1D8] != 0) {
-        delete obj[0x1D8];
-        obj[0x1D8] = 0;
+    if (((VDelObj *)((Popup *)obj)->unk760) != 0) {
+        delete ((VDelObj *)((Popup *)obj)->unk760);
+        *(VDelObj * *)&((Popup *)obj)->unk760 = 0;
     }
-    if (obj[0x1E0] != 0) {
-        delete obj[0x1E0];
-        obj[0x1E0] = 0;
+    if (((VDelObj *)((Popup *)obj)->unk780) != 0) {
+        delete ((VDelObj *)((Popup *)obj)->unk780);
+        *(VDelObj * *)&((Popup *)obj)->unk780 = 0;
     }
     FileLoader_ReleaseList(Engine_GetFiles(), (void *)edgeFile_27A51C);
     ScreenBase_Release(self);
@@ -629,7 +597,7 @@ void Popup_AreFilesReady(void) {
 extern void FileLoader_RequestList(void *, void *);
 void Popup_LoadFiles(void *arg0) {
     FileLoader_RequestList(Engine_GetFiles(), (void *)edgeFile_27A51C);
-    ((Popup *)arg0)->unk38 = 2;
+    ((Popup *)arg0)->base.state = 2;
 }
 #pragma push
 #pragma  cplusplus on
@@ -931,7 +899,7 @@ s32 Popup_Open(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 void Popup_Close(void *arg0) {
-    void *p = M2C_FIELD(arg0, void **, 0x500);
+    void *p = ((Popup *)arg0)->unk500;
     M2C_FIELD(p, u8 *, 0x17D) = 1;
     WindowBox_SetScale(p, 1.0f, 1.0f);
     Sound_PlayEffect(Engine_GetSound(), 0x1008);
@@ -1323,7 +1291,7 @@ extern "C" void Popup_DrawProgress(u8 *arg0, s32 arg1) {
                 GlyphText_AppendGlyph(buf, b);
             }
         }
-        (*(VObj270154b **)((u8 *)&((Popup *)self)->unk784))->vf40(GlyphText_GetString(buf));
+        (*(VObj270154b **)((u8 *)&self->unk784))->vf40(GlyphText_GetString(buf));
         GlyphText_Destroy(buf, -1);
     }
 }

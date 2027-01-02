@@ -19,6 +19,7 @@
 #include "game/success/success_game_over.h"
 #include "game/ui/number_text.h"
 #include "engine/2d/picture_group.h"
+#include "game/match/table_row_list_data.h"
 #pragma cplusplus on
 struct Obj2 {
     virtual void vf08();
@@ -93,51 +94,56 @@ public:
     Obj1ACE70Sub m382C;
 };
 typedef struct BoxScoreTable {
-    /* 0000 */ u8 pad0[0x2C20];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x2B38];
+    /* 2B3C */ u8 unk2B3C;
+    u8 pad2B3D[0x3];
+    /* 2B40 */ u8 obj2B40[0xE0];
     /* 2C20 */ void *unk2C20;
     /* 2C24 */ void *unk2C24;
     /* 2C28 */ u8 pad2C28[0x8];
-    /* 2C30 */ u8 obj2C30[0xC0];
+    /* 2C30 */ u8 tableSlide[0xC0];
     /* 2CF0 */ s32 unk2CF0;
     /* 2CF4 */ s32 unk2CF4;
-    /* 2CF8 */ u8 pad2CF8[0x4];
+    /* 2CF8 */ s32 unk2CF8;
     /* 2CFC */ s32 unk2CFC;
-    /* 2D00 */ u8 pad2D00[0xA80];
-    /* 3780 */ u8 obj3780[0x1C];
-    /* 379C */ u8 obj379C[0x1C];
-    /* 37B8 */ u8 obj37B8[0x1C];
+    /* 2D00 */ u8 obj2D00[0x540];
+    /* 3240 */ u8 obj3240[0x540];
+    /* 3780 */ u8 nodeGroup[0x1C];
+    /* 379C */ u8 tableRowList1[0x1C];
+    /* 37B8 */ u8 tableRowList2[0x1C];
     /* 37D4 */ u8 obj37D4[0x58];
     /* 382C */ u8 obj382C[0x4];
 } BoxScoreTable;
 #pragma cplusplus reset
 void *BoxScoreTable_Create(void *arg0) {
     BoxScore_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_40550);
-    NodeGroup_Create(((BoxScoreTable *)arg0)->obj3780);
-    TableRowList_Create(((BoxScoreTable *)arg0)->obj379C);
-    TableRowList_Create(((BoxScoreTable *)arg0)->obj37B8);
+    ((BoxScoreTable *)arg0)->unk0 = ((u8 *)lbl_1_data_40550);
+    NodeGroup_Create(((BoxScoreTable *)arg0)->nodeGroup);
+    TableRowList_Create(((BoxScoreTable *)arg0)->tableRowList1);
+    TableRowList_Create(((BoxScoreTable *)arg0)->tableRowList2);
     __construct_array(((BoxScoreTable *)arg0)->obj37D4, Fader_Create, Fader_Destroy, 0x58, 2);
     return arg0;
 }
 
 void *TableRowList_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_40670);
-    TableRowList_CreateItems((char *)arg0 + 4);
+    ((TableRowList *)arg0)->unk0 = ((u8 *)lbl_1_data_40670);
+    TableRowList_CreateItems((char *)&((TableRowList *)arg0)->unk4);
     return arg0;
 }
 
 void *TableRowList_CreateItems(void *arg0) {
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_40690);
-    TableRowList_CreateEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x14) = 0;
+    ((TableRowList *)arg0)->unk0 = ((unsigned int *)lbl_1_data_40690);
+    TableRowList_CreateEnd((char *)&((TableRowList *)arg0)->unk4);
+    ((TableRowList *)arg0)->unk14 = 0;
     return arg0;
 }
 
 void *TableRowList_CreateEnd(void *arg0) {
     TableRowList_InitLink(arg0);
-    *(void **)arg0 = lbl_1_data_3F988;
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((TableRowList *)arg0)->unk0 = lbl_1_data_3F988;
+    ((TableRowList *)arg0)->unk8 = arg0;
+    ((TableRowList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -145,11 +151,11 @@ void TableRowList_ClearLinks(void *);
 void *TableRowList_DestroyItems(void *, int);
 void *TableRowList_DestroyItems(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((unsigned int *)lbl_1_data_40690);
+        ((TableRowList *)arg0)->unk0 = ((unsigned int *)lbl_1_data_40690);
         TableRowList_ClearLinks(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        TableRowList_DestroyEnd((s32)((char *)arg0 + 4), -1);
+        *(int *)&((TableRowList *)arg0)->unk8 = 0;
+        *(int *)&((TableRowList *)arg0)->unkC = 0;
+        TableRowList_DestroyEnd((s32)((char *)&((TableRowList *)arg0)->unk4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -169,23 +175,23 @@ void TableRowList_ClearLinks(void *arg0) {
 class Node1AC724 { public: virtual ~Node1AC724(); };
 extern "C" void TableRowList_RemoveFirst(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
-    u8 *node = (u8 *)list[2];
+    u8 *sentinel = (u8 *)&((TableRowList *)list)->unk4;
+    u8 *node = (u8 *)(s32)((TableRowList *)list)->unk8;
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
-    list[2] = *(s32 *)(list[2] + 4);
+    *(s32 *)&((TableRowList *)list)->unk8 = *(s32 *)((s32)((TableRowList *)list)->unk8 + 4);
     if (node != sentinel) {
         *(s32 *)(node + 8) = 0;
         *(s32 *)(node + 4) = 0;
         delete (Node1AC724 *)node;
     }
-    list[5]--;
+    ((TableRowList *)list)->unk14--;
 }
 #pragma cplusplus reset
 
 void TableRowList_InitPlace(int* arg0, int arg1);
 void TableRowList_GetFirst(void *arg0, void *arg1) { TableRowList_InitPlace((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
 
-void TableRowList_InitPlace(int* arg0, int arg1) { *arg0 = arg1; }
+void TableRowList_InitPlace(int* arg0, int arg1) { *(int *)&((TableRowList *)arg0)->unk0 = arg1; }
 
 #pragma dont_inline on
 void TableRowList_GetEnd(void *arg0, void *arg1) { TableRowList_InitPlace((int *)arg0, (int)((char *)arg1 + 4)); }
@@ -220,7 +226,7 @@ extern "C" void TableRowList_Clear(s32 arg0) {
     s32 end;
 
     TableRowList_ClearPlace(&it);
-    for (TableRowList_GetFirst(&begin, (void *)(arg0 + 4)), TableRowList_SetPlace(&it, &begin);
+    for (TableRowList_GetFirst(&begin, (void *)((s32)&((TableRowList *)arg0)->unk4)), TableRowList_SetPlace(&it, &begin);
          TableRowList_GetEnd(&end, (void *)(arg0 + 4)), TableRowList_AreDifferent(&it, &end);
          TableRowList_MoveNext(&next, &it, 0)) {
         Node1AC724 *obj = *(Node1AC724 **)TableRowList_GetEntry(&it);
@@ -235,10 +241,10 @@ extern "C" void TableRowList_Clear(s32 arg0) {
 #pragma cplusplus reset
 
 void TableRowList_ClearPlace(s32 *arg0) {
-    *arg0 = 0;
+    *(s32 *)&((TableRowList *)arg0)->unk0 = 0;
 }
 
-void TableRowList_SetPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
+void TableRowList_SetPlace(s32 *arg0, s32 *arg1) { *(s32 *)&((TableRowList *)arg0)->unk0 = *arg1; }
 
 #pragma cplusplus on
 extern "C" void *TableRowList_GetEntry(void *arg0) {
@@ -255,14 +261,14 @@ extern "C" void TableRowList_MoveNext(void *arg0, void *arg1, int arg2) {
 }
 #pragma cplusplus reset
 
-void TableRowList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
+void TableRowList_CopyPlace(s32 *arg0, s32 *arg1) { *(s32 *)&((TableRowList *)arg0)->unk0 = *arg1; }
 
 void *BoxScoreTable_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         __destroy_arr(((BoxScoreTable *)arg0)->obj37D4, Fader_Destroy, 0x58, 2);
-        TableRowList_Destroy(((BoxScoreTable *)arg0)->obj37B8, -1);
-        TableRowList_Destroy(((BoxScoreTable *)arg0)->obj379C, -1);
-        NodeGroup_Destroy(((BoxScoreTable *)arg0)->obj3780, -1);
+        TableRowList_Destroy(((BoxScoreTable *)arg0)->tableRowList2, -1);
+        TableRowList_Destroy(((BoxScoreTable *)arg0)->tableRowList1, -1);
+        NodeGroup_Destroy(((BoxScoreTable *)arg0)->nodeGroup, -1);
         BoxScore_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -297,8 +303,8 @@ extern "C" void BoxScoreTable_PlaceTable(Obj1ACAC8 *arg0) {
     BoxScore_PlaceTable(arg0);
     if (((BoxScoreTable *)arg0)->unk2CFC >= arg0->vf118()) {
         n = arg0->vf118() - 1;
-        Node_SetAlphaTree(((Obj1ACAC8Sub *)(((BoxScoreTable *)arg0)->obj379C))->vf14(n), 0.5f);
-        Node_SetAlphaTree(((Obj1ACAC8Sub *)(((BoxScoreTable *)arg0)->obj3780))->vf14(n), 0.5f);
+        Node_SetAlphaTree(((Obj1ACAC8Sub *)(((BoxScoreTable *)arg0)->tableRowList1))->vf14(n), 0.5f);
+        Node_SetAlphaTree(((Obj1ACAC8Sub *)(((BoxScoreTable *)arg0)->nodeGroup))->vf14(n), 0.5f);
     }
 }
 #pragma cplusplus reset
@@ -316,7 +322,7 @@ s32 TableRowList_GetAt(s32 arg0, int arg1) {
     s32 end;
 
     TableRowList_ClearPlace(&it);
-    for (TableRowList_GetFirst(&begin, (void *)(arg0 + 4)), TableRowList_SetPlace(&it, &begin);
+    for (TableRowList_GetFirst(&begin, (void *)((s32)&((TableRowList *)arg0)->unk4)), TableRowList_SetPlace(&it, &begin);
          TableRowList_GetEnd(&end, (void *)(arg0 + 4)), TableRowList_AreDifferent(&it, &end);
          TableRowList_MoveNext(&next, &it, 0)) {
         s32 value = *(s32 *)TableRowList_GetEntry(&it);
@@ -379,7 +385,7 @@ extern "C" inline void Math_ClearVec4(f32 *arg0) {
 extern "C" void BoxScoreTable_UpdateScroll(u8 *arg0) {
     ((Obj1ACE18Sub *)(((BoxScoreTable *)arg0)->obj37D4))->vf1C();
     ((Obj1ACE18Sub *)(((BoxScoreTable *)arg0)->obj382C))->vf1C();
-    TableSlide_Update(((BoxScoreTable *)arg0)->obj2C30);
+    TableSlide_Update(((BoxScoreTable *)arg0)->tableSlide);
 }
 
 extern s32 lbl_1_bss_9348;
@@ -390,7 +396,7 @@ extern "C" void BoxScoreTable_ScrollUp(Obj1ACAC8 *arg0) {
     Obj1ACE70 *self = (Obj1ACE70 *)arg0;
     s32 n;
     if (((BoxScoreTable *)arg0)->unk2CF4 > 0) {
-        TableSlide_ScrollDown(((BoxScoreTable *)arg0)->obj2C30, (f32)lbl_1_bss_9348, 8.0f);
+        TableSlide_ScrollDown(((BoxScoreTable *)arg0)->tableSlide, (f32)lbl_1_bss_9348, 8.0f);
         ((BoxScoreTable *)arg0)->unk2CF4--;
         ScrollBar_SetPosition(((BoxScoreTable *)arg0)->unk2C20, ((BoxScoreTable *)arg0)->unk2CF4 + arg0->vf118() - 1, 0);
         BoxScoreTable_SetRowsOpacity((u8 *)arg0, 1.0f);
@@ -412,7 +418,7 @@ extern "C" void BoxScoreTable_ScrollDown(Obj1ACAC8 *arg0) {
     Obj1ACE70 *self = (Obj1ACE70 *)arg0;
     s32 n;
     if (((BoxScoreTable *)arg0)->unk2CFC - ((BoxScoreTable *)arg0)->unk2CF4 > arg0->vf118()) {
-        TableSlide_ScrollDown(((BoxScoreTable *)arg0)->obj2C30, (f32)-lbl_1_bss_9348, 8.0f);
+        TableSlide_ScrollDown(((BoxScoreTable *)arg0)->tableSlide, (f32)-lbl_1_bss_9348, 8.0f);
         ((BoxScoreTable *)arg0)->unk2CF4++;
         ScrollBar_SetPosition(((BoxScoreTable *)arg0)->unk2C20, ((BoxScoreTable *)arg0)->unk2CF4 + arg0->vf118() - 1, 0);
         BoxScoreTable_SetRowsOpacity((u8 *)arg0, 1.0f);
@@ -439,7 +445,7 @@ extern "C" void BoxScoreTable_ScrollDown(Obj1ACAC8 *arg0) {
 extern "C" void BoxScoreTable_ScrollRight(Obj1ACAC8 *arg0) {
     if (arg0->vf11C()) {
         Item1AD3C4 *item = arg0->vf110(((BoxScoreTable *)arg0)->unk2CF0);
-        TableSlide_ScrollAcross(((BoxScoreTable *)arg0)->obj2C30, -item->unk4, 8.0f);
+        TableSlide_ScrollAcross(((BoxScoreTable *)arg0)->tableSlide, -item->unk4, 8.0f);
         ((BoxScoreTable *)arg0)->unk2CF0++;
         ScrollBar_SetPosition(((BoxScoreTable *)arg0)->unk2C24, ((BoxScoreTable *)arg0)->unk2CF0 + arg0->vf114() - 1, 0);
     }
@@ -458,7 +464,7 @@ void NumberText_SetSymbol(void *, s32);
 #pragma cplusplus on
 extern "C" void BoxScoreTable_ScrollLeft(Obj1ACAC8 *arg0) {
     if (((BoxScoreTable *)arg0)->unk2CF0 > 0) {
-        TableSlide_ScrollAcross(((BoxScoreTable *)arg0)->obj2C30, arg0->vf110(((BoxScoreTable *)arg0)->unk2CF0 - 1)->unk4, 8.0f);
+        TableSlide_ScrollAcross(((BoxScoreTable *)arg0)->tableSlide, arg0->vf110(((BoxScoreTable *)arg0)->unk2CF0 - 1)->unk4, 8.0f);
         ((BoxScoreTable *)arg0)->unk2CF0--;
         ScrollBar_SetPosition(((BoxScoreTable *)arg0)->unk2C24, ((BoxScoreTable *)arg0)->unk2CF0 + arg0->vf114() - 1, 0);
     }
@@ -468,7 +474,7 @@ extern "C" void BoxScoreTable_SetRowsOpacity(u8 *arg0, f32 x) {
     s32 i;
     s32 n;
 
-    n = ((Obj1ACAC8Sub *)(((BoxScoreTable *)arg0)->obj379C))->vf0C();
+    n = ((Obj1ACAC8Sub *)(((BoxScoreTable *)arg0)->tableRowList1))->vf0C();
     for (i = 0; i < n; i++) {
         Node_SetAlphaTree(((Obj1ACAC8Sub *)(arg0 + 0x379C))->vf14(i), x);
         Node_SetAlphaTree(((Obj1ACAC8Sub *)(arg0 + 0x3780))->vf14(i), x);
@@ -477,10 +483,10 @@ extern "C" void BoxScoreTable_SetRowsOpacity(u8 *arg0, f32 x) {
 
 extern "C" s32 TableRowList_CountLinks(u8 *arg0);
 extern "C" s32 TableRowList_GetCount(u8 *arg0) {
-    return TableRowList_CountLinks(arg0 + 4);
+    return TableRowList_CountLinks((u8 *)&((TableRowList *)arg0)->unk4);
 }
 extern "C" s32 TableRowList_CountLinks(u8 *arg0) {
-    return *(s32 *)(arg0 + 0x14);
+    return ((TableRowList *)arg0)->unk14;
 }
 
 #pragma cplusplus reset
@@ -516,7 +522,7 @@ extern "C" void TableRowList_ShowAll(s32 arg0, s32 arg1) {
     s32 end;
 
     TableRowList_ClearPlace(&it);
-    for (TableRowList_GetFirst(&begin, (void *)(arg0 + 4)), TableRowList_SetPlace(&it, &begin);
+    for (TableRowList_GetFirst(&begin, (void *)((s32)&((TableRowList *)arg0)->unk4)), TableRowList_SetPlace(&it, &begin);
          TableRowList_GetEnd(&end, (void *)(arg0 + 4)), TableRowList_AreDifferent(&it, &end);
          TableRowList_MoveNext(&next, &it, 0)) {
         (*(Obj2 **)TableRowList_GetEntry(&it))->vf10(arg1);

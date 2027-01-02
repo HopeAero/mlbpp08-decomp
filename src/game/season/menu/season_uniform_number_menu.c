@@ -1,5 +1,10 @@
 /* SeasonUniformNumberMenu and HeadToHeadMenu. Code from 0x54C4FC to 0x54E640 of ovl_main. */
 #include "common.h"
+#include "game/season/menu/q542_a8_c_data.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
+#include "game/season/menu/l543_c28_data.h"
+#include "game/season/menu/l542_ca4_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/menu/types.h"
@@ -34,7 +39,8 @@
 
 /* Season Uniform Number Menu: 0x30F0 bytes. */
 typedef struct SeasonUniformNumberMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ u8 obj2BA8[0xD8];
@@ -88,36 +94,36 @@ static inline void *L542CA4_Deref(L542CA4_Iter *it) {
     u32 n = it->idx >> 6;
     char *node = (char *)it->list + 0x10;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return *(void **)(node + off * 4 + 0xc);
+    return *(void **)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 static inline void *L542CA4_Back(void *self) {
     L542CA4_Iter it;
     L542CA4_Iter *p;
-    u32 size = *(u32 *)((char *)self + 0xDC + 4);
+    u32 size = ((L542CA4 *)self)->unkE0;
     if (size == 0) {
         it.idx = size;
-        it.list = (char *)self + 0xDC;
+        it.list = ((L542CA4 *)self)->objDC;
         p = &it;
     } else {
         it.idx = size - 1;
-        it.list = (char *)self + 0xDC;
+        it.list = ((L542CA4 *)self)->objDC;
         p = &it;
     }
     return L542CA4_Deref(p);
 }
 static inline int L542CA4_Empty(void *self) {
-    return M2C_FIELD(self, s32 *, 0xE0) == 0;
+    return ((s32)((L542CA4 *)self)->unkE0) == 0;
 }
 static inline void *L542CA4_Get(void *self) {
     void *obj;
-    if (M2C_FIELD(self, u8 *, 0x43C) != 0) {
+    if (((L542CA4 *)self)->unk43C != 0) {
         return SurfBuilder_Create(0x40);
     }
     if (L542CA4_Empty(self)) {
         obj = SurfBuilder_Create(0x40);
-        M2C_FIELD(self, u8 *, 0x43D) = 1;
+        ((L542CA4 *)self)->unk43D = 1;
         return obj;
     }
     return L542CA4_Back(self);
@@ -128,21 +134,21 @@ static inline void *L543C28_Deref(L542CA4_Iter *it) {
     char *node = (char *)it->list + 0x10;
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return *(void **)(node + off * 4 + 0xc);
+    return *(void **)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 static inline void *L543C28_Back(void *self) {
     L542CA4_Iter *p;
     L542CA4_Iter it;
-    u32 size = *(u32 *)((char *)self + 0xDC + 4);
+    u32 size = ((L543C28 *)self)->unkE0;
     if (size == 0) {
         it.idx = size;
-        it.list = (char *)self + 0xDC;
+        it.list = ((L543C28 *)self)->objDC;
         p = &it;
     } else {
         it.idx = size - 1;
-        it.list = (char *)self + 0xDC;
+        it.list = ((L543C28 *)self)->objDC;
         p = &it;
     }
     return L543C28_Deref(p);
@@ -155,22 +161,22 @@ static inline void *L543C28_Get(void *self) {
     L542CA4_Iter it;
     L542CA4_Iter *p;
     u32 size;
-    if (M2C_FIELD(self, u8 *, 0x43C) != 0) {
+    if (((L543C28 *)self)->unk43C != 0) {
         return SurfBuilder_Create(0x40);
     }
     if (L542CA4_Empty(self)) {
         obj = SurfBuilder_Create(0x40);
-        M2C_FIELD(self, u8 *, 0x43D) = 1;
+        ((L543C28 *)self)->unk43D = 1;
         return obj;
     }
-    size = *(u32 *)((char *)self + 0xDC + 4);
+    size = ((L543C28 *)self)->unkE0;
     if (size == 0) {
         it.idx = size;
-        it.list = (char *)self + 0xDC;
+        it.list = ((L543C28 *)self)->objDC;
         p = &it;
     } else {
         it.idx = size - 1;
-        it.list = (char *)self + 0xDC;
+        it.list = ((L543C28 *)self)->objDC;
         p = &it;
     }
     return L543C28_Deref(p);
@@ -273,13 +279,13 @@ static inline int Q543E2C_EqVal(const Q542A8C_It *a, u8 *cont, u32 idx) {
     return a->cont == cont && a->idx == idx;
 }
 static inline Q542A8C_It *Q542A8C_Last(u8 *self, Q542A8C_It *tmp) {
-    u32 n = *(u32 *)(self + 0xe0);
+    u32 n = ((Q542A8C *)self)->unkE0;
     if (n == 0) {
         tmp->idx = n;
-        tmp->cont = self + 0xdc;
+        tmp->cont = ((Q542A8C *)self)->objDC;
     } else {
         tmp->idx = n - 1;
-        tmp->cont = self + 0xdc;
+        tmp->cont = ((Q542A8C *)self)->objDC;
     }
     return tmp;
 }
@@ -287,26 +293,26 @@ static inline Q542A8C_It *Q542A8C_Last(u8 *self, Q542A8C_It *tmp) {
 static inline void *L542CA4_Back_542A8C(void *self) {
     L542CA4_Iter it;
     L542CA4_Iter *p;
-    u32 size = *(u32 *)((char *)self + 0xDC + 4);
+    u32 size = ((L542CA4 *)self)->unkE0;
     if (size == 0) {
         it.idx = size;
-        it.list = (char *)self + 0xDC;
+        it.list = ((L542CA4 *)self)->objDC;
         p = &it;
     } else {
         it.idx = size - 1;
-        it.list = (char *)self + 0xDC;
+        it.list = ((L542CA4 *)self)->objDC;
         p = &it;
     }
     return L542CA4_Deref(p);
 }
 static inline void *L542CA4_Get_542A8C(void *self) {
     void *obj;
-    if (M2C_FIELD(self, u8 *, 0x43C) != 0) {
+    if (((L542CA4 *)self)->unk43C != 0) {
         return SurfBuilder_Create(0x40);
     }
     if (L542CA4_Empty(self)) {
         obj = SurfBuilder_Create(0x40);
-        M2C_FIELD(self, u8 *, 0x43D) = 1;
+        ((L542CA4 *)self)->unk43D = 1;
         return obj;
     }
     return L542CA4_Back_542A8C(self);
@@ -553,7 +559,7 @@ static s32 helpText54C = 0x400001BC;
 /* Prepares the Season uniform number editor. */
 void *SeasonUniformNumberMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_146918);
+    ((SeasonUniformNumberMenu *)arg0)->vtable = ((u8 *)lbl_1_data_146918);
     ((SeasonUniformNumberMenu *)arg0)->unk2BA4 = -1;
     __construct_array(((SeasonUniformNumberMenu *)arg0)->obj2BA8, ListCursor_Create, ListCursor_Destroy, 0x6C, 2);
     ((SeasonUniformNumberMenu *)arg0)->unk2CDC = 0;
@@ -641,7 +647,7 @@ extern "C" void SeasonUniformNumberMenu_StartLeave(void *arg0) {
 
 /* Opens the card of the highlighted roster player. */
 void SeasonUniformNumberMenu_ShowSelectedPlayerCard(void *arg0) {
-    PlayerCard_ShowById(arg0, *(u16 *)((char *)arg0 + 0x2c84 + SeasonUniformNumberMenu_GetSelectedRosterIndex(arg0) * 2));
+    PlayerCard_ShowById(arg0, *(u16 *)(((SeasonUniformNumberMenu *)arg0)->obj2C84 + SeasonUniformNumberMenu_GetSelectedRosterIndex(arg0) * 2));
 }
 
 static const struct { s32 file; s32 kind; } screenFiles54C[1] = { { FILE_season_uniform_number, 0 } };
@@ -855,8 +861,8 @@ extern "C" void SeasonUniformNumberMenu_HandleRosterInput(u8 *self)
         } else {
             ((SeasonUniformNumberMenu *)self)->unk2E44 = ((s32 *)(((SeasonUniformNumberMenu *)self)->obj2CE4))[SeasonUniformNumberMenu_GetSelectedRosterIndex(self)];
         }
-        NumberText_SetUniformNumber(((SeasonUniformNumberMenu *)self)->numberText30D8, *(s32 *)(self + 0x2E44), 0);
-        NumberText_SetUniformNumber(((SeasonUniformNumberMenu *)self)->numberText30DC, *(s32 *)(self + 0x2E44), 0);
+        NumberText_SetUniformNumber(((SeasonUniformNumberMenu *)self)->numberText30D8, *(s32 *)((u8 *)&((SeasonUniformNumberMenu *)self)->vtable + OFFSET_OF(SeasonUniformNumberMenu, unk2E44)), 0);
+        NumberText_SetUniformNumber(((SeasonUniformNumberMenu *)self)->numberText30DC, *(s32 *)((u8 *)&((SeasonUniformNumberMenu *)self)->vtable + OFFSET_OF(SeasonUniformNumberMenu, unk2E44)), 0);
         if (SeasonUniformNumberMenu_HasPlayersOnTab(self) != 0) {
             (((O54CBD4 *)((SeasonUniformNumberMenu *)self)->numberText30D8))->v10(1);
             (((O54CBD4 *)((SeasonUniformNumberMenu *)self)->numberText30DC))->v10(1);
@@ -898,7 +904,7 @@ extern "C" void SeasonUniformNumberMenu_HandleRosterInput(u8 *self)
         } else if (Input_IsAcceptPressed(0) != 0) {
             s32 s = TabbedScrollList_GetHeaderIndex(((SeasonUniformNumberMenu *)self)->unk2E6C);
             if (s == 0) {
-                ((S54CBD4 *)self)->vFC(self + 0x2CE4);
+                ((S54CBD4 *)self)->vFC(((SeasonUniformNumberMenu *)self)->obj2CE4);
                 SeasonScreen_FinishWithSound(self, 1, 1);
             } else if (s == 1) {
                 if (((s32 (*)(void *))Menu_IsButtonDisabled)(((SeasonUniformNumberMenu *)self)->menu) != 0) {
@@ -910,7 +916,7 @@ extern "C" void SeasonUniformNumberMenu_HandleRosterInput(u8 *self)
             }
         } else if (Input_IsCancelPressed(0) != 0) {
             if (TabbedScrollList_GetHeaderIndex(((SeasonUniformNumberMenu *)self)->unk2E6C) == 0) {
-                ((S54CBD4 *)self)->vFC(self + 0x2D94);
+                ((S54CBD4 *)self)->vFC(((SeasonUniformNumberMenu *)self)->obj2D94);
                 SeasonScreen_FinishWithSound(self, 0, 1);
             }
         }
@@ -945,7 +951,7 @@ extern "C" void SeasonUniformNumberMenu_UpdateNumberEditor(u8 *self)
         if (ListCursor_MoveRight(((SeasonUniformNumberMenu *)self)->obj2BA8)) {
             B54CBD4 buf;
             ((void (*)(void *, s32, u32))SeasonLayout_GetPicturePosition)(&buf, FILE_season_uniform_number,
-                promptPos54C[ListCursor_GetIndex(self + 0x2BA8)]);
+                promptPos54C[ListCursor_GetIndex((u8 *)&((SeasonUniformNumberMenu *)self)->vtable + OFFSET_OF(SeasonUniformNumberMenu, obj2BA8))]);
             Pane_SetPos(((SeasonUniformNumberMenu *)self)->unk2FD0, &buf);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
@@ -953,16 +959,16 @@ extern "C" void SeasonUniformNumberMenu_UpdateNumberEditor(u8 *self)
         if (ListCursor_MoveLeft(((SeasonUniformNumberMenu *)self)->obj2BA8)) {
             B54CBD4 buf;
             ((void (*)(void *, s32, u32))SeasonLayout_GetPicturePosition)(&buf, FILE_season_uniform_number,
-                promptPos54C[ListCursor_GetIndex(self + 0x2BA8)]);
+                promptPos54C[ListCursor_GetIndex((u8 *)&((SeasonUniformNumberMenu *)self)->vtable + OFFSET_OF(SeasonUniformNumberMenu, obj2BA8))]);
             Pane_SetPos(((SeasonUniformNumberMenu *)self)->unk2FD0, &buf);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0)) {
-        s32 value = *(s32 *)(self + 0x2CE4 + SeasonUniformNumberMenu_GetSelectedRosterIndex(self) * 4);
+        s32 value = *(s32 *)(((SeasonUniformNumberMenu *)self)->obj2CE4 + SeasonUniformNumberMenu_GetSelectedRosterIndex(self) * 4);
         ((VtObj548 *)self)->vf100(SeasonUniformNumberMenu_GetSelectedRosterIndex(self), value);
         NumberText_SetUniformNumber(((SeasonUniformNumberMenu *)self)->numberText30D8, value, 0);
         NumberText_SetUniformNumber(((SeasonUniformNumberMenu *)self)->numberText30DC, value, 0);
-        NumberText_SetUniformNumber(*(void **)(self + 0x2FD4 + (s32)ScrollListBase_GetIndex(((SeasonUniformNumberMenu *)self)->unk2E6C) * 4), value, 0);
+        NumberText_SetUniformNumber(*(void * *)(((SeasonUniformNumberMenu *)self)->obj2FD4 + (s32)ScrollListBase_GetIndex(((SeasonUniformNumberMenu *)self)->unk2E6C) * 4), value, 0);
         ((void (*)(void *, s32))ScrollList_SetCursorStill)(((SeasonUniformNumberMenu *)self)->unk2E6C, 0);
         (((O54CBD4 *)((SeasonUniformNumberMenu *)self)->unk2FD0))->v10(0);
         SeasonUniformNumberMenu_RefreshResetButton(self);
@@ -971,7 +977,7 @@ extern "C" void SeasonUniformNumberMenu_UpdateNumberEditor(u8 *self)
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     } else if (Input_IsCancelPressed(0)) {
         s32 value = ((SeasonUniformNumberMenu *)self)->unk2E44;
-        *(s32 *)(self + 0x2CE4 + SeasonUniformNumberMenu_GetSelectedRosterIndex(self) * 4) = value;
+        *(s32 *)(((SeasonUniformNumberMenu *)self)->obj2CE4 + SeasonUniformNumberMenu_GetSelectedRosterIndex(self) * 4) = value;
         NumberText_SetUniformNumber(((SeasonUniformNumberMenu *)self)->numberText30D8, value, 0);
         NumberText_SetUniformNumber(((SeasonUniformNumberMenu *)self)->numberText30DC, value, 0);
         (((O54CBD4 *)((SeasonUniformNumberMenu *)self)->unk2FD0))->v10(0);
@@ -1051,7 +1057,7 @@ extern "C" void SeasonUniformNumberMenu_ShowNumberConflictHelp(void * self_) {
     u8 *self = (u8 *)self_;
     found = 0;
     own = 0;
-    cur = *(u32 *)(self + ((s32 (*)(void *))SeasonUniformNumberMenu_GetSelectedRosterIndex)(self) * 4 + 0x2ce4);
+    cur = *(u32 *)(((SeasonUniformNumberMenu *)self)->obj2CE4 + ((s32 (*)(void *))SeasonUniformNumberMenu_GetSelectedRosterIndex)(self) * 4);
     {
         s32 z[21] = { 0 };
         n = ((s32 (*)(void *))Team_CountRetiredNumbers)(((SeasonUniformNumberMenu *)self)->unk2C80);
@@ -1093,7 +1099,7 @@ extern "C" s32 Math_CountDecimalDigits(s32 arg0) {
 
 /* Saves the edited uniform number for the roster player. */
 extern "C" void SeasonUniformNumberMenu_SaveRosterNumber(u8 *arg0, s32 arg1, s32 arg2) {
-    PackedPlayer_SetUniformNumber(PlayerTable_GetById(*(u16 *)(arg0 + arg1 * 2 + 0x2C84)), (u16)arg2);
+    PackedPlayer_SetUniformNumber(PlayerTable_GetById(*(u16 *)(((SeasonUniformNumberMenu *)arg0)->obj2C84 + arg1 * 2)), (u16)arg2);
 }
 
 /* Applies the working uniform numbers to the roster. */
@@ -1420,7 +1426,7 @@ extern "C" void SeasonUniformNumberMenu_ReadRosterNumbers(void *arg0, s32 *arg1,
     n = Roster_CountPlayers();
     for (s32 i = 0; i < n; i++) {
         void *player;
-        *(u16 *)((u8 *)arg0 + i * 2 + 0x2C84) = Roster_GetPlayerIdAt(team, i, 1);
+        *(u16 *)((u8 *)&((SeasonUniformNumberMenu *)arg0)->vtable + i * 2 + OFFSET_OF(SeasonUniformNumberMenu, obj2C84)) = Roster_GetPlayerIdAt(team, i, 1);
         player = Roster_GetSlot(team, i);
         if (Roster_GetSlotLevel(player) == 1) {
             (*arg1)++;
@@ -1430,7 +1436,7 @@ extern "C" void SeasonUniformNumberMenu_ReadRosterNumbers(void *arg0, s32 *arg1,
     }
     RosterSort_SortIdsByLevel((u16 *)(((SeasonUniformNumberMenu *)arg0)->obj2C84), n, team);
     for (s32 i = 0; i < n; i++) {
-        arg3[i] = PackedPlayer_GetUniformNumber(PlayerTable_GetById(*(u16 *)((u8 *)arg0 + i * 2 + 0x2C84)));
+        arg3[i] = PackedPlayer_GetUniformNumber(PlayerTable_GetById(*(u16 *)((u8 *)&((SeasonUniformNumberMenu *)arg0)->vtable + i * 2 + OFFSET_OF(SeasonUniformNumberMenu, obj2C84))));
         if (arg3[i] == 0) {
             arg3[i] = 0x400;
         }
@@ -1445,7 +1451,7 @@ extern "C" void SeasonUniformNumberMenu_LoadOriginalNumbers(void *self) {
     u8 *arg0 = (u8 *)self;
     u32 *p;
     s32 i;
-    ((VtObj54E504B *)arg0)->vfF4(arg0 + 0x2CDC, arg0 + 0x2CE0, ((SeasonUniformNumberMenu *)arg0)->obj2CE4);
+    ((VtObj54E504B *)arg0)->vfF4((u8 *)&((SeasonUniformNumberMenu *)arg0)->vtable + OFFSET_OF(SeasonUniformNumberMenu, unk2CDC), (u8 *)&((SeasonUniformNumberMenu *)arg0)->vtable + OFFSET_OF(SeasonUniformNumberMenu, unk2CE0), ((SeasonUniformNumberMenu *)arg0)->obj2CE4);
     p = (u32 *)arg0;
     for (i = 0; i < ((SeasonUniformNumberMenu *)arg0)->unk2CDC + ((SeasonUniformNumberMenu *)arg0)->unk2CE0; i++, p++) {
         p[0x2D94 / 4] = p[0x2CE4 / 4];

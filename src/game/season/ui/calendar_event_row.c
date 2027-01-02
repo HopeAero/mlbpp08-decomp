@@ -1,5 +1,10 @@
 /* CalendarEventRow and MonthIconHolder. Code from 0x628934 to 0x628ED0 of ovl_main. */
 #include "common.h"
+#include "game/season/set_level_data.h"
+#include "game/season/find_slot_data.h"
+#include "game/roster/offset_of.h"
+#include "game/season/l612_a14_data.h"
+#include "game/roster/player_stats.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -113,9 +118,9 @@ static inline void L60F_AddCap(s32 diff, s32 off, s32 add) {
 }
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
-    *(void **)p = lbl_1_data_155190;
-    *(s32 *)((u8 *)p + 0xDC) = 0;
-    *(s32 *)((u8 *)p + 0xE0) = 0;
+    ((L612A14 *)p)->vtable = lbl_1_data_155190;
+    ((L612A14 *)p)->unkDC = 0;
+    ((L612A14 *)p)->unkE0 = 0;
     return p;
 }
 static inline u8 fn_1_slot14(void) { return 0x14; }
@@ -177,7 +182,7 @@ static inline u32 get60FB_rec2C(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x2C / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saveChances;
 }
 
 static inline u32 get60FB_rec28(s32 arg0) {
@@ -185,7 +190,7 @@ static inline u32 get60FB_rec28(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x28 / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saves;
 }
 
 #pragma dont_inline on
@@ -315,14 +320,14 @@ public:
 static inline s32 FindSlot_612178(u8 *self, s32 chara) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (BracketLine_IsTeam(*(void **)(self + i * 4 + 0x38), chara) != 0) {
+        if (BracketLine_IsTeam(((FindSlot *)self)->unk38[i], chara) != 0) {
             return i;
         }
     }
     return 0;
 }
 static inline void SetLevel_612178(u8 *self, s32 chara, s32 level) {
-    BracketLine_SetLastStretch(*(void **)(self + FindSlot_612178(self, chara) * 4 + 0x38), level);
+    BracketLine_SetLastStretch(((SetLevel *)self)->unk38[FindSlot_612178(self, chara)], level);
 }
 #pragma cplusplus on
 static inline void CallVf20_612178(void *obj, s32 v) {
@@ -1168,9 +1173,9 @@ extern "C" void CalendarEventRow_Build(u8 *arg0) {
     s32 *picture;
     s32 i;
     CalendarListRow_BuildName(arg0);
-    WindowHolder_Set(arg0 + 0xEC, Window_New(arg0));
-    Window_SetImmediateDraw(WindowHolder_Access(arg0 + 0xEC), 0);
-    p = arg0 + 0xF0;
+    WindowHolder_Set(((CalendarEventRow *)arg0)->objEC, Window_New(arg0));
+    Window_SetImmediateDraw(WindowHolder_Access(((CalendarEventRow *)arg0)->objEC), 0);
+    p = ((CalendarEventRow *)arg0)->objF0;
     picture = lbl_1_data_155C04;
     for (i = 0; i < 3; i++, p += 4, picture++) {
         f32 pos[4] __attribute__((aligned(16)));
@@ -1181,15 +1186,15 @@ extern "C" void CalendarEventRow_Build(u8 *arg0) {
         Pane_SetPos(NumberTextHolder_Access(p), pos);
         ((VObj625740 *)NumberTextHolder_Access(p))->vf10(0);
     }
-    MonthIconHolder_Set((VObjDel44E4D4 **)(arg0 + 0xFC), (VObjDel44E4D4 *)MonthIcon_New(arg0, 1));
-    Pane_SetRoot(MonthIconHolder_Access(arg0 + 0xFC), 0);
+    MonthIconHolder_Set((VObjDel44E4D4 **)((CalendarEventRow *)arg0)->objFC, (VObjDel44E4D4 *)MonthIcon_New(arg0, 1));
+    Pane_SetRoot(MonthIconHolder_Access(((CalendarEventRow *)arg0)->objFC), 0);
     {
         f32 pos[4] __attribute__((aligned(16)));
         SeasonLayout_GetPicturePosition(pos, FILE_season_schedule, lbl_1_data_155BFC[0]);
-        Pane_SetPos(MonthIconHolder_Access(arg0 + 0xFC), pos);
+        Pane_SetPos(MonthIconHolder_Access(((CalendarEventRow *)arg0)->objFC), pos);
     }
-    ((VObj625740 *)MonthIconHolder_Access(arg0 + 0xFC))->vf10(0);
-    NumberText_SetSymbol(NumberTextHolder_Access(arg0 + 0xF4), 0xD);
+    ((VObj625740 *)MonthIconHolder_Access(((CalendarEventRow *)arg0)->objFC))->vf10(0);
+    NumberText_SetSymbol(NumberTextHolder_Access(((CalendarEventRow *)arg0)->objF4), 0xD);
     CalendarListRow_BuildNote(arg0);
 }
 #pragma cplusplus reset
@@ -1206,14 +1211,14 @@ extern "C" s32 lbl_1_data_155BE8[];
 #pragma use_lmw_stmw on
 extern "C" void CalendarEventRow_ShowMonth(u8 *arg0, void *arg1, s32 arg2, void *arg3) {
     CalendarEventRow_ShowNumbers(arg0, 0);
-    Window_Clear(WindowHolder_Access(arg0 + 0xEC));
-    Window_AddPicture(WindowHolder_Access(arg0 + 0xEC), FILE_season_schedule, lbl_1_data_155BF4, FILE_season_schedule,
+    Window_Clear(WindowHolder_Access(((CalendarEventRow *)arg0)->objEC));
+    Window_AddPicture(WindowHolder_Access(arg0 + OFFSET_OF(CalendarEventRow, objEC)), FILE_season_schedule, lbl_1_data_155BF4, FILE_season_schedule,
         lbl_1_data_155BFC[0]);
-    Window_AddPicture(WindowHolder_Access(arg0 + 0xEC), FILE_season_schedule, lbl_1_data_155BE8[arg2],
+    Window_AddPicture(WindowHolder_Access(arg0 + OFFSET_OF(CalendarEventRow, objEC)), FILE_season_schedule, lbl_1_data_155BE8[arg2],
         FILE_season_schedule, lbl_1_data_155C00);
-    MonthIcon_SetMonth(MonthIconHolder_Access(arg0 + 0xFC), (s32)arg1);
-    ((VObj625740 *)MonthIconHolder_Access(arg0 + 0xFC))->vf10(1);
-    Window_FlushBatch(WindowHolder_Access(arg0 + 0xEC));
+    MonthIcon_SetMonth(MonthIconHolder_Access(((CalendarEventRow *)arg0)->objFC), (s32)arg1);
+    ((VObj625740 *)MonthIconHolder_Access(arg0 + OFFSET_OF(CalendarEventRow, objFC)))->vf10(1);
+    Window_FlushBatch(WindowHolder_Access(arg0 + OFFSET_OF(CalendarEventRow, objEC)));
     CalendarListRow_ShowNote(arg0);
     CalendarListRow_SetText(arg0, arg3, -1);
 }
@@ -1228,13 +1233,13 @@ extern "C" s32 lbl_1_data_155BF8;
 extern "C" void CalendarEventRow_ShowDate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 b, a;
     CalendarEventRow_ShowNumbers(arg0, (void *)1);
-    Window_Clear(WindowHolder_Access(arg0 + 0xEC));
-    NumberText_SetValue(NumberTextHolder_Access(arg0 + 0xF0), arg1, 1, 0);
-    NumberText_SetValue(NumberTextHolder_Access(arg0 + 0xF8), arg2, 1, 0);
+    Window_Clear(WindowHolder_Access(((CalendarEventRow *)arg0)->objEC));
+    NumberText_SetValue(NumberTextHolder_Access(((CalendarEventRow *)arg0)->objF0), arg1, 1, 0);
+    NumberText_SetValue(NumberTextHolder_Access(((CalendarEventRow *)arg0)->objF8), arg2, 1, 0);
     a = (s32)WeekdayPicture_GetPictureId(2, arg3);
     b = WeekdayPicture_GetFile();
-    Window_AddPicture(WindowHolder_Access(arg0 + 0xEC), b, a, FILE_season_schedule, lbl_1_data_155BF8);
-    Window_FlushBatch(WindowHolder_Access(arg0 + 0xEC));
+    Window_AddPicture(WindowHolder_Access(arg0 + OFFSET_OF(CalendarEventRow, objEC)), b, a, FILE_season_schedule, lbl_1_data_155BF8);
+    Window_FlushBatch(WindowHolder_Access(arg0 + OFFSET_OF(CalendarEventRow, objEC)));
     if ((s32)Season_GetToday() >= ((CalendarEventRow *)arg0)->unk100) {
         CalendarListRow_ShowNote(arg0);
     }
@@ -1244,7 +1249,7 @@ extern "C" void CalendarEventRow_ShowDate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3
 
 #pragma cplusplus on
 extern "C" void CalendarEventRow_ShowNumbers(void *arg0, void *arg1) {
-    u8 *p = (u8 *)arg0 + 0xF0;
+    u8 *p = ((CalendarEventRow *)arg0)->objF0;
     s32 i;
     for (i = 0; i < 3; i++) {
         ((VObj625740 *)NumberTextHolder_Access(p))->vf10((int)arg1);

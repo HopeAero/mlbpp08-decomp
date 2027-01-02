@@ -1,5 +1,6 @@
 /* LeagueScheduleMenu, LeagueScheduleRow and LeagueScheduleRowList. Code from 0x3A7DAC to 0x3A94E0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
@@ -32,7 +33,8 @@
 
 /* League Schedule Row: 0x130 bytes. */
 typedef struct LeagueScheduleRow {
-    u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 0DC */ s32 matchesPerDay;
     /* 0E0 */ void *unkE0;
     /* 00E4 */ void *unkE4;
@@ -968,7 +970,7 @@ struct V3A7994 { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 extern "C" void *LeagueScheduleRow_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_12C398);
+    ((LeagueScheduleRow *)arg0)->vtable = ((u8 *)lbl_1_data_12C398);
     *(s32 *)((u8 *)&((LeagueScheduleRow *)arg0)->unkE0) = 0;
     *(s32 *)((u8 *)&((LeagueScheduleRow *)arg0)->unkE4) = 0;
     *(s32 *)((u8 *)&((LeagueScheduleRow *)arg0)->unkE8) = 0;
@@ -986,7 +988,7 @@ extern "C" void *LeagueScheduleRow_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 off;
         s32 i;
-        *(void **)arg0 = ((u8 *)lbl_1_data_12C398);
+        ((LeagueScheduleRow *)arg0)->vtable = ((u8 *)lbl_1_data_12C398);
         if (((VObjDel44E4D4 *)((LeagueScheduleRow *)arg0)->unkE0) != 0) {
             delete ((VObjDel44E4D4 *)((LeagueScheduleRow *)arg0)->unkE0);
             *(VObjDel44E4D4 **)((u8 *)&((LeagueScheduleRow *)arg0)->unkE0) = 0;
@@ -1004,9 +1006,9 @@ extern "C" void *LeagueScheduleRow_Destroy(void *arg0, s32 arg1) {
             *(VObjDel44E4D4 **)((u8 *)&((LeagueScheduleRow *)arg0)->numberText) = 0;
         }
         for (i = 0, off = 0; i < 3; i++, off += 4) {
-            if (*(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xF0) != 0) {
-                delete *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xF0);
-                *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xF0) = 0;
+            if (*(VObjDel44E4D4 * *)((u8 *)&((LeagueScheduleRow *)arg0)->unkF0 + off) != 0) {
+                delete *(VObjDel44E4D4 **)((u8 *)&((LeagueScheduleRow *)arg0)->unkF0 + off);
+                *(VObjDel44E4D4 * *)((u8 *)&((LeagueScheduleRow *)arg0)->unkF0 + off) = 0;
             }
         }
         Pane_Destroy(arg0, 0);
@@ -1053,8 +1055,8 @@ void LeagueScheduleRow_SetToday(u8 *arg0, s32 arg1) {
         idx = 1;
         mode = 2;
     }
-    Picture_SetPalettes(self->unkE0, (u8 *)self + 0xFC + idx * 8);
-    Picture_SetPalettes(self->unkE8, (u8 *)self + 0x114 + idx * 8);
+    Picture_SetPalettes(self->unkE0, ((LeagueScheduleRow *)self)->objFC + idx * 8);
+    Picture_SetPalettes(self->unkE8, &((LeagueScheduleRow *)self)->obj10C[8] + idx * 8);
     NumberText_SetColor(self->numberText, mode);
 }
 
@@ -1131,7 +1133,7 @@ void LeagueScheduleRow_LoadPalettes(u8 *arg0) {
     for (i = 0; i < 2; i++) {
         ((s32 *)arg0)[i + 0x43] = (s32)FileData_LoadPalette(FILE_env_common, lbl_1_data_12C380[i]);
         *(s32 **)(arg0 + i * 8 + 0x100) = (s32 *)(((LeagueScheduleRow *)arg0)->obj10C) + i;
-        *(s32 *)(arg0 + i * 8 + 0xFC) = 1;
+        *(s32 *)(arg0 + i * 8 + OFFSET_OF(LeagueScheduleRow, objFC)) = 1;
         ((s32 *)arg0)[i + 0x49] = (s32)FileData_LoadPalette(FILE_league_com, signs_3A81[i]);
         *(s32 **)(arg0 + i * 8 + 0x118) = (s32 *)(((LeagueScheduleRow *)arg0)->obj124) + i;
         *(s32 *)(arg0 + i * 8 + 0x114) = 1;
@@ -1145,19 +1147,19 @@ void *LeagueScheduleMenu_Create(LeagueScheduleMenu *self) {
     self->vtable = lbl_1_data_12C548;
     self->unk2BA4 = 0;
     self->unk2BB0 = 0;
-    M2C_FIELD(self, s32 *, 0x2BBC) = 0;
+    *(s32 *)&((LeagueScheduleMenu *)self)->unk2BBC = 0;
     self->unk2BC0 = 0;
     self->unk2BC4 = 0;
     self->unk2C10 = 0;
     self->unk2C14 = 0;
     self->unk2C18 = 0;
-    LeagueScheduleRowList_Create((u8 *)self + 0x2C1C);
+    LeagueScheduleRowList_Create(((LeagueScheduleMenu *)self)->obj2C1C);
     self->unk2D3C = 0;
     self->unk2D40 = 0;
     self->unk2D44 = 0;
-    Slide_Create((u8 *)self + 0x2D50);
-    Math_ClearVec4((u8 *)self + 0x2DD0);
-    M2C_FIELD(self, s32 *, 0x2DE4) = 0;
+    Slide_Create(((LeagueScheduleMenu *)self)->obj2D50);
+    Math_ClearVec4((u8 *)&((LeagueScheduleMenu *)self)->unk2DD0);
+    *(s32 *)&((LeagueScheduleMenu *)self)->messageWindow = 0;
     self->unk2BE8 = 0;
     self->unk2BEC = 0;
     self->unk2BF0 = 0;
@@ -1178,8 +1180,8 @@ void *LeagueScheduleMenu_Create(LeagueScheduleMenu *self) {
     self->unk2BE4 = 0;
     self->unk2BB4 = 0;
     self->unk2BB8 = 0;
-    LeagueScheduleRowList_Clear((void *)((u32)self + 0x2C1C));
-    Slide_SetForgetsAtEnd((void *)((u32)self + 0x2D50), 1);
+    LeagueScheduleRowList_Clear((void *)((u32)self + OFFSET_OF(LeagueScheduleMenu, obj2C1C)));
+    Slide_SetForgetsAtEnd((void *)((u32)self + OFFSET_OF(LeagueScheduleMenu, obj2D50)), 1);
     self->unk2BA8 = 0;
     self->unk2BAC = 0;
     switch (Input_GetControllerType(0)) {
@@ -1198,8 +1200,12 @@ void *LeagueScheduleMenu_Create(LeagueScheduleMenu *self) {
     return self;
 }
 
+typedef struct LeagueScheduleRowList {
+    /* 0000 */ u8 pad0[0x11C];
+    /* 011C */ u32 unk11C;
+} LeagueScheduleRowList;
 void *LeagueScheduleRowList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)lbl_1_data_12C638;
+    ((LeagueScheduleRowList *)arg0)->unk11C = (u32)lbl_1_data_12C638;
     LeagueScheduleRowStore_Create(arg0);
     return arg0;
 }
@@ -1222,8 +1228,8 @@ int LeagueScheduleRowList_Clear(void *arg0) {
 
 void *LeagueScheduleMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Slide_Destroy((u8 *)arg0 + 0x2D50, -1);
-        LeagueScheduleRowList_Destroy((u8 *)arg0 + 0x2C1C, -1);
+        Slide_Destroy(((LeagueScheduleMenu *)arg0)->obj2D50, -1);
+        LeagueScheduleRowList_Destroy(((LeagueScheduleMenu *)arg0)->obj2C1C, -1);
         fn_1_CD87C(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1250,45 +1256,45 @@ extern "C" void LeagueScheduleMenu_Release(u8 *self) {
     s32 i;
 
     fn_1_E4D1C(self);
-    if (*(Obj3A8690 **)(self + 0x2bc0)) {
-        DEL(*(Obj3A8690 **)(self + 0x2bc0));
-        *(Obj3A8690 **)(self + 0x2bc0) = 0;
+    if (((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2BC0)) {
+        DEL(((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2BC0));
+        *(Obj3A8690 * *)&((LeagueScheduleMenu *)self)->unk2BC0 = 0;
     }
-    if (*(Obj3A8690 **)(self + 0x2bc4)) {
-        DEL(*(Obj3A8690 **)(self + 0x2bc4));
-        *(Obj3A8690 **)(self + 0x2bc4) = 0;
+    if (((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2BC4)) {
+        DEL(((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2BC4));
+        *(Obj3A8690 * *)&((LeagueScheduleMenu *)self)->unk2BC4 = 0;
     }
-    if (*(Obj3A8690 **)(self + 0x2c10)) {
-        DEL(*(Obj3A8690 **)(self + 0x2c10));
-        *(Obj3A8690 **)(self + 0x2c10) = 0;
+    if (((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2C10)) {
+        DEL(((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2C10));
+        *(Obj3A8690 * *)&((LeagueScheduleMenu *)self)->unk2C10 = 0;
     }
-    if (*(Obj3A8690 **)(self + 0x2c14)) {
-        DEL(*(Obj3A8690 **)(self + 0x2c14));
-        *(Obj3A8690 **)(self + 0x2c14) = 0;
+    if (((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2C14)) {
+        DEL(((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2C14));
+        *(Obj3A8690 * *)&((LeagueScheduleMenu *)self)->unk2C14 = 0;
     }
-    if (*(Obj3A8690 **)(self + 0x2c18)) {
-        DEL(*(Obj3A8690 **)(self + 0x2c18));
-        *(Obj3A8690 **)(self + 0x2c18) = 0;
+    if (((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2C18)) {
+        DEL(((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2C18));
+        *(Obj3A8690 * *)&((LeagueScheduleMenu *)self)->unk2C18 = 0;
     }
-    if (*(Obj3A8690 **)(self + 0x2d3c)) {
-        DEL(*(Obj3A8690 **)(self + 0x2d3c));
-        *(Obj3A8690 **)(self + 0x2d3c) = 0;
+    if (((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2D3C)) {
+        DEL(((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2D3C));
+        *(Obj3A8690 * *)&((LeagueScheduleMenu *)self)->unk2D3C = 0;
     }
-    if (*(Obj3A8690 **)(self + 0x2d40)) {
-        DEL(*(Obj3A8690 **)(self + 0x2d40));
-        *(Obj3A8690 **)(self + 0x2d40) = 0;
+    if (((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2D40)) {
+        DEL(((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2D40));
+        *(Obj3A8690 * *)&((LeagueScheduleMenu *)self)->unk2D40 = 0;
     }
-    if (*(Obj3A8690 **)(self + 0x2d44)) {
-        DEL(*(Obj3A8690 **)(self + 0x2d44));
-        *(Obj3A8690 **)(self + 0x2d44) = 0;
+    if (((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2D44)) {
+        DEL(((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2D44));
+        *(Obj3A8690 * *)&((LeagueScheduleMenu *)self)->unk2D44 = 0;
     }
-    if (*(Obj3A8690 **)(self + 0x2de4)) {
-        DEL(*(Obj3A8690 **)(self + 0x2de4));
-        *(Obj3A8690 **)(self + 0x2de4) = 0;
+    if (((Obj3A8690 *)((LeagueScheduleMenu *)self)->messageWindow)) {
+        DEL(((Obj3A8690 *)((LeagueScheduleMenu *)self)->messageWindow));
+        ((Obj3A8690 *)((LeagueScheduleMenu *)self)->messageWindow) = 0;
     }
-    if (*(Obj3A8690 **)(self + 0x2bbc)) {
-        DEL(*(Obj3A8690 **)(self + 0x2bbc));
-        *(Obj3A8690 **)(self + 0x2bbc) = 0;
+    if (((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2BBC)) {
+        DEL(((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2BBC));
+        ((Obj3A8690 *)((LeagueScheduleMenu *)self)->unk2BBC) = 0;
     }
     for (i = 0; i < 4; i++) {
         if (((Self3A8690 *)self)->a4[i]) {
@@ -1315,12 +1321,12 @@ extern "C" void LeagueScheduleMenu_Release(u8 *self) {
         }
     }
     for (i = 0; i < 4; i++) {
-        if (*LeagueScheduleRowList_GetAt(self + 0x2c1c, i)) {
-            DEL(*(Obj3A8690 **)LeagueScheduleRowList_GetAt(self + 0x2c1c, i));
-            *LeagueScheduleRowList_GetAt(self + 0x2c1c, i) = 0;
+        if (*LeagueScheduleRowList_GetAt(self + OFFSET_OF(LeagueScheduleMenu, obj2C1C), i)) {
+            DEL(*(Obj3A8690 **)LeagueScheduleRowList_GetAt(self + OFFSET_OF(LeagueScheduleMenu, obj2C1C), i));
+            *LeagueScheduleRowList_GetAt(self + OFFSET_OF(LeagueScheduleMenu, obj2C1C), i) = 0;
         }
     }
-    LeagueScheduleRowList_Clear(self + 0x2c1c);
+    LeagueScheduleRowList_Clear(((LeagueScheduleMenu *)self)->obj2C1C);
 }
 #undef DEL
 #pragma cplusplus reset
@@ -1342,7 +1348,7 @@ extern "C" s32 LeagueScheduleMenu_SelectOption(Fn388900Obj *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 s32 LeagueScheduleMenu_GetCursor(void *arg0, s32 arg1) {
-    return ((s32 *)((u8 *)arg0 + 0x2BB4))[arg1];
+    return ((s32 *)&((LeagueScheduleMenu *)arg0)->unk2BB4)[arg1];
 }
 
 #pragma cplusplus on
@@ -1386,7 +1392,7 @@ void LeagueScheduleMenu_Update(void *arg0) {
     }
 }
 
-s32 LeagueScheduleMenu_GetStep(void* arg0) { return *(s32*)((u8*)arg0 + 0x2BA4); }
+s32 LeagueScheduleMenu_GetStep(void* arg0) { return *(s32*)&((LeagueScheduleMenu *)arg0)->unk2BA4; }
 
 void LeagueScheduleMenu_StartEnter(LeagueScheduleMenu *self) {
     fn_1_14348(self);
@@ -1426,7 +1432,7 @@ void LeagueScheduleMenu_InitCursor(void *arg0) {
 #pragma dont_inline reset
 
 void LeagueScheduleMenu_SetCursor(u8 *arg0, s32 arg1, s32 arg2) {
-    ((s32 *)(arg0 + 0x2BB4))[arg1] = arg2;
+    ((s32 *)&((LeagueScheduleMenu *)arg0)->unk2BB4)[arg1] = arg2;
     LeagueScheduleMenu_PlaceCursor(arg0);
 }
 

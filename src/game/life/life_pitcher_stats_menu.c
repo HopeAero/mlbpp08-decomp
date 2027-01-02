@@ -1,5 +1,8 @@
 /* LifePitcherStatsMenu and LifePitchingStatsMenu. Code from 0x43CF8C to 0x43D86C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -23,24 +26,25 @@
 #include "engine/2d/picture.h"
 #include "game/edit/looks_editor.h"
 
-/* Life Pitcher Stats Menu: 0x3120 bytes. */
+/* 0x3120 bytes */
 typedef struct LifePitcherStatsMenu {
-    /* 0000 */ u8 pad0[0x2BA0];
-    /* 2BA0 */ u8 obj2BA0[0xE0];
+    /* 0000 */ SeasonScreen season;
+    /* 2B98 */ u8 pad2B98[0x8];
+    /* 2BA0 */ Pane pane;
+    /* 2C7C */ u8 pad2C7C[0x4];
     /* 2C80 */ u8 obj2C80[0x300];
-    /* 2F80 */ u8 obj2F80[0x100];
-    /* 3080 */ void *unk3080;
+    /* 2F80 */ Picture picture;
+    /* 3074 */ u8 pad3074[0xC];
+    /* 3080 */ void *lifeStatsList;
     /* 3084 */ void *cursorFrame;
-    u8 pad3088[0x8];
+    /* 3088 */ u8 pad3088[0x8];
     /* 3090 */ f32 unk3090;
     /* 3094 */ f32 unk3094;
-    u8 pad3098[0x8];
+    /* 3098 */ u8 pad3098[0x8];
     /* 30A0 */ f32 unk30A0;
-    u8 pad30A4[0xC];
+    /* 30A4 */ u8 pad30A4[0xC];
     /* 30B0 */ u8 unk30B0;
-    /* 30B1 */ u8 pad30B1[0x3];
-    /* 30B4 */ u8 obj30B4[0x4];
-    /* 30B8 */ u8 pad30B8[0x68];
+    /* 30B4 */ ListCursor cursor;
 } LifePitcherStatsMenu;
 
 extern void SeasonScreen_Init(void *);
@@ -173,14 +177,14 @@ extern void *lbl_1_data_136D78[];
 void *LifePitcherStatsMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_136D78);
-    Pane_Create(((LifePitcherStatsMenu *)arg0)->obj2BA0);
+    Pane_Create(&((LifePitcherStatsMenu *)arg0)->pane);
     __construct_array(((LifePitcherStatsMenu *)arg0)->obj2C80, Picture_Create, Picture_Destroy, 0x100, 3);
-    Picture_Create(((LifePitcherStatsMenu *)arg0)->obj2F80);
+    Picture_Create(&((LifePitcherStatsMenu *)arg0)->picture);
     *(s32 *)((u8 *)&((LifePitcherStatsMenu *)arg0)->cursorFrame) = 0;
     Math_ClearVec4((u8 *)&((LifePitcherStatsMenu *)arg0)->unk3090);
     Math_ClearVec4((u8 *)&((LifePitcherStatsMenu *)arg0)->unk30A0);
     ((LifePitcherStatsMenu *)arg0)->unk30B0 = 0;
-    ListCursor_Create(((LifePitcherStatsMenu *)arg0)->obj30B4);
+    ListCursor_Create(&((LifePitcherStatsMenu *)arg0)->cursor);
     return arg0;
 }
 
@@ -188,10 +192,10 @@ extern void __destroy_arr(void *, void *, s32, s32);
 /* Deletes the second page of a pitcher's statistics. */
 void *LifePitcherStatsMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy(((LifePitcherStatsMenu *)arg0)->obj30B4, -1);
-        Picture_Destroy(((LifePitcherStatsMenu *)arg0)->obj2F80, -1);
+        ListCursor_Destroy(&((LifePitcherStatsMenu *)arg0)->cursor, -1);
+        Picture_Destroy(&((LifePitcherStatsMenu *)arg0)->picture, -1);
         __destroy_arr(((LifePitcherStatsMenu *)arg0)->obj2C80, Picture_Destroy, 0x100, 3);
-        Pane_Destroy(((LifePitcherStatsMenu *)arg0)->obj2BA0, -1);
+        Pane_Destroy(&((LifePitcherStatsMenu *)arg0)->pane, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -312,20 +316,20 @@ extern "C" void LifePitcherStatsMenu_Update(u8 *self) {
     Screen_Update(self);
     if (((s32 (*)(s32))Input_IsAcceptPressed)(0)) {
         if (((LifePitcherStatsMenu *)self)->unk30B0) {
-            if (((s32 (*)(void *))ListCursor_GetIndex)(((LifePitcherStatsMenu *)self)->obj30B4) == 0) {
+            if (((s32 (*)(void *))ListCursor_GetIndex)(&((LifePitcherStatsMenu *)self)->cursor) == 0) {
                 (((A43D240 *)((LifePitcherStatsMenu *)self)->cursorFrame))->vf10(0);
                 ((Self43D240 *)self)->vfc0(0x15F, 0);
                 Screen_SetState(self, 7);
-            } else if (((s32 (*)(void *))ListCursor_GetIndex)(self + 0x30B4) == 1) {
+            } else if (((s32 (*)(void *))ListCursor_GetIndex)(self + OFFSET_OF(LifePitcherStatsMenu, cursor)) == 1) {
                 CursorFrame_SetStill(((LifePitcherStatsMenu *)self)->cursorFrame, 1);
-                ((A43D240 *)(((LifePitcherStatsMenu *)self)->obj2F80))->vf10(1);
+                ((A43D240 *)(&((LifePitcherStatsMenu *)self)->picture))->vf10(1);
                 ((LifePitcherStatsMenu *)self)->unk30B0 = 0;
             } else {
                 (((A43D240 *)((LifePitcherStatsMenu *)self)->cursorFrame))->vf10(0);
                 ((Self43D240 *)self)->vfc0(0x15D, 0);
                 Screen_SetState(self, 7);
             }
-            (((B43D240 *)((LifePitcherStatsMenu *)self)->unk3080))->vf2c(0);
+            (((B43D240 *)((LifePitcherStatsMenu *)self)->lifeStatsList))->vf2c(0);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         }
     } else if (((s32 (*)(s32))Input_IsCancelPressed)(0)) {
@@ -333,21 +337,21 @@ extern "C" void LifePitcherStatsMenu_Update(u8 *self) {
             ((Self43D240 *)self)->vfc0((s32)LifePitchingStatsMenu_GetReturnScene(), 0);
             Screen_SetState(self, 7);
         } else {
-            (((B43D240 *)((LifePitcherStatsMenu *)self)->unk3080))->vf2c(1);
+            (((B43D240 *)((LifePitcherStatsMenu *)self)->lifeStatsList))->vf2c(1);
             CursorFrame_SetStill(((LifePitcherStatsMenu *)self)->cursorFrame, 0);
-            ((A43D240 *)(((LifePitcherStatsMenu *)self)->obj2F80))->vf10(0);
+            ((A43D240 *)(&((LifePitcherStatsMenu *)self)->picture))->vf10(0);
             ((LifePitcherStatsMenu *)self)->unk30B0 = 1;
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else if (((s32 (*)(s32))Input_IsLeftPressed)(0)) {
         if (((LifePitcherStatsMenu *)self)->unk30B0) {
-            if (((s32 (*)(void *))ListCursor_MoveLeft)(((LifePitcherStatsMenu *)self)->obj30B4)) {
+            if (((s32 (*)(void *))ListCursor_MoveLeft)(&((LifePitcherStatsMenu *)self)->cursor)) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         }
     } else if (((s32 (*)(s32))Input_IsRightPressed)(0)) {
         if (((LifePitcherStatsMenu *)self)->unk30B0) {
-            if (((s32 (*)(void *))ListCursor_MoveRight)(((LifePitcherStatsMenu *)self)->obj30B4)) {
+            if (((s32 (*)(void *))ListCursor_MoveRight)(&((LifePitcherStatsMenu *)self)->cursor)) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         }
@@ -394,10 +398,10 @@ extern "C" void LifePitcherStatsMenu_Build(u8 *self)
     u8 j;
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
-    Screen_AttachNode(((LifePitcherStatsMenu *)self)->obj2BA0, (void *)Screen_GetLayer(self, 0xC));
-    Pane_SetRoot(((LifePitcherStatsMenu *)self)->obj2BA0, 0);
+    Screen_AttachNode(&((LifePitcherStatsMenu *)self)->pane, (void *)Screen_GetLayer(self, 0xC));
+    Pane_SetRoot(&((LifePitcherStatsMenu *)self)->pane, 0);
     for (i = 0; i < 3; i++) {
-        Screen_AttachNode(((W43D4A0 *)self)->part[(u8)i], ((LifePitcherStatsMenu *)self)->obj2BA0);
+        Screen_AttachNode(((W43D4A0 *)self)->part[(u8)i], &((LifePitcherStatsMenu *)self)->pane);
         Pane_SetRoot(((W43D4A0 *)self)->part[(u8)i], 0);
     }
     SeasonLayout_GetPicturePosition(&c, FILE_mylife_myrecord, 0x40021B60);
@@ -412,18 +416,18 @@ extern "C" void LifePitcherStatsMenu_Build(u8 *self)
         Pane_SetPosXY(((W43D4A0 *)self)->part[(u8)j], a.x + b.x * (f32)(u32)(u8)j, a.y);
         ((O43D4A0 *)(((W43D4A0 *)self)->part[(u8)j]))->v10(1);
     }
-    ((void (*)(void *, s32, s32, s32))ListCursor_InitLine)(((LifePitcherStatsMenu *)self)->obj30B4, 3, 1, 1);
-    Screen_AttachNode(((LifePitcherStatsMenu *)self)->obj2F80, ((LifePitcherStatsMenu *)self)->obj2BA0);
-    Pane_SetRoot(((LifePitcherStatsMenu *)self)->obj2F80, 0);
-    Picture_Load(((LifePitcherStatsMenu *)self)->obj2F80, FILE_mylife_myrecord, 0x40021EC8);
-    Pane_SetPosXY(((LifePitcherStatsMenu *)self)->obj2F80, a.x + b.x, a.y);
+    ((void (*)(void *, s32, s32, s32))ListCursor_InitLine)(&((LifePitcherStatsMenu *)self)->cursor, 3, 1, 1);
+    Screen_AttachNode(&((LifePitcherStatsMenu *)self)->picture, &((LifePitcherStatsMenu *)self)->pane);
+    Pane_SetRoot(&((LifePitcherStatsMenu *)self)->picture, 0);
+    Picture_Load(&((LifePitcherStatsMenu *)self)->picture, FILE_mylife_myrecord, 0x40021EC8);
+    Pane_SetPosXY(&((LifePitcherStatsMenu *)self)->picture, a.x + b.x, a.y);
     ((void (*)(V43D4A0 *))Vec2_InitZero)(&f);
     SeasonLayout_GetPicturePosition(&g, FILE_mylife_myrecord, 0x40021B6C);
     Math_CopyVec4_F118(&f, ((V43D4A0 *(*)(V43D4A0 *, f32, f32))Math_SetPoint)(&h, g.x, g.y));
-    *(O43D4A0 **)((u8 *)&((LifePitcherStatsMenu *)self)->unk3080) = ((O43D4A0 *(*)(void *, void *, V43D4A0 *))LifeStatsList_New)(self, (void *)Screen_GetLayer(self, 0xB), &f);
-    (((O43D4A0 *)((LifePitcherStatsMenu *)self)->unk3080))->v1C(0);
-    (((O43D4A0 *)((LifePitcherStatsMenu *)self)->unk3080))->v28(g.x, g.y);
-    ((LifePitcherStatsMenu *)self)->cursorFrame = CursorFrame_New(((LifePitcherStatsMenu *)self)->obj2BA0, 0);
+    *(O43D4A0 **)((u8 *)&((LifePitcherStatsMenu *)self)->lifeStatsList) = ((O43D4A0 *(*)(void *, void *, V43D4A0 *))LifeStatsList_New)(self, (void *)Screen_GetLayer(self, 0xB), &f);
+    (((O43D4A0 *)((LifePitcherStatsMenu *)self)->lifeStatsList))->v1C(0);
+    (((O43D4A0 *)((LifePitcherStatsMenu *)self)->lifeStatsList))->v28(g.x, g.y);
+    ((LifePitcherStatsMenu *)self)->cursorFrame = CursorFrame_New(&((LifePitcherStatsMenu *)self)->pane, 0);
     Pane_SetRoot(((LifePitcherStatsMenu *)self)->cursorFrame, 0);
     ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(((LifePitcherStatsMenu *)self)->cursorFrame,
         FILE_mylife_myrecord, lbl_1_data_136D68[0], 1);
@@ -438,7 +442,7 @@ extern "C" void LifePitcherStatsMenu_Build(u8 *self)
 /* Puts the cursor of the second page of a pitcher's statistics on the chosen option. */
 void LifePitcherStatsMenu_PlaceCursor(u8 *arg0) {
     LifePitcherStatsMenu *self = (LifePitcherStatsMenu *)arg0;
-    f32 ofs = self->unk30A0 * (f32)ListCursor_GetIndex(((LifePitcherStatsMenu *)self)->obj30B4);
+    f32 ofs = self->unk30A0 * (f32)ListCursor_GetIndex(&self->cursor);
     Pane_SetPosXY(self->cursorFrame, self->unk3090 + ofs, self->unk3094);
 }
 

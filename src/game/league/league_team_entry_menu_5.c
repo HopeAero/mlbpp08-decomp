@@ -1,5 +1,7 @@
 /* LeagueTeam, LeagueTeamBests and LeagueMatchList. Code from 0x3B31E8 to 0x3B4724 of ovl_main. */
 #include "common.h"
+#include "game/roster/block_list.h"
+#include "game/league/league_team_cards_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/league/types.h"
@@ -796,7 +798,7 @@ void LeagueTeamCards_SetIndex(void *arg0, s32 arg1) {
     f32 r[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
-    *(s32 *)((u8 *)arg0 + 0x100) = arg1;
+    ((LeagueTeamCards *)arg0)->unk100 = arg1;
     q[2] = 0.0f;
     q[1] = 0.0f;
     q[0] = 0.0f;
@@ -808,7 +810,7 @@ void LeagueTeamCards_SetIndex(void *arg0, s32 arg1) {
     q[1] = r[1];
     q[2] = r[2];
     q[3] = r[3];
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0xFC), q);
+    Pane_SetPos(((LeagueTeamCards *)arg0)->unkFC, q);
 }
 
 s32 LeagueTeamCards_MoveLeft(void *arg0) {
@@ -818,12 +820,12 @@ s32 LeagueTeamCards_MoveLeft(void *arg0) {
     f32 b[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
     s32 idx;
-    s32 old = *(s32 *)((u8 *)arg0 + 0x100);
+    s32 old = ((LeagueTeamCards *)arg0)->unk100;
     idx = old - 1;
     if (idx < 0) {
         idx = 5;
     }
-    *(s32 *)((u8 *)arg0 + 0x100) = idx;
+    ((LeagueTeamCards *)arg0)->unk100 = idx;
     q[2] = 0.0f;
     q[1] = 0.0f;
     q[0] = 0.0f;
@@ -835,7 +837,7 @@ s32 LeagueTeamCards_MoveLeft(void *arg0) {
     q[1] = r[1];
     q[2] = r[2];
     q[3] = r[3];
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0xFC), q);
+    Pane_SetPos(((LeagueTeamCards *)arg0)->unkFC, q);
     if (idx != old) {
         return 1;
     }
@@ -849,12 +851,12 @@ s32 LeagueTeamCards_MoveRight(void *arg0) {
     f32 b[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
     s32 idx;
-    s32 old = *(s32 *)((u8 *)arg0 + 0x100);
+    s32 old = ((LeagueTeamCards *)arg0)->unk100;
     idx = old + 1;
     if (idx >= 6) {
         idx = 0;
     }
-    *(s32 *)((u8 *)arg0 + 0x100) = idx;
+    ((LeagueTeamCards *)arg0)->unk100 = idx;
     q[2] = 0.0f;
     q[1] = 0.0f;
     q[0] = 0.0f;
@@ -866,7 +868,7 @@ s32 LeagueTeamCards_MoveRight(void *arg0) {
     q[1] = r[1];
     q[2] = r[2];
     q[3] = r[3];
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0xFC), q);
+    Pane_SetPos(((LeagueTeamCards *)arg0)->unkFC, q);
     if (idx != old) {
         return 1;
     }
@@ -875,12 +877,12 @@ s32 LeagueTeamCards_MoveRight(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void LeagueTeamCards_ShowCursor(void *arg0, s32 arg1) {
-    ((Unk38A10C *)*(void **)((u8 *)arg0 + 0xFC))->vf10();
+    ((Unk38A10C *)*(void **)&((LeagueTeamCards *)arg0)->unkFC)->vf10();
 }
 #pragma cplusplus reset
 
 void LeagueTeamCards_SetCursorStill(u8 *arg0, s32 arg1) {
-    CursorFrame_SetStill(*(void **)(arg0 + 0xFC), arg1);
+    CursorFrame_SetStill(((LeagueTeamCards *)arg0)->unkFC, arg1);
 }
 
 extern u32 lbl_1_data_12D1F8[];
@@ -892,10 +894,10 @@ void LeagueTeamCards_BuildCards(u8 *arg0) {
     u8 *self = arg0;
     s32 sel;
     s32 i;
-    if (*(s32 *)(arg0 + 0xDC) == 0) {
+    if (((LeagueTeamCards *)arg0)->unkDC == 0) {
         goto side0;
     }
-    if (*(s32 *)(arg0 + 0xDC) == 1) {
+    if (((LeagueTeamCards *)arg0)->unkDC == 1) {
         goto side1;
     }
     goto other;
@@ -1077,14 +1079,18 @@ void *LeagueMatchList_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_12D278);
     ((LeagueMatchList *)arg0)->unkDC = -1;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
+    *(s32 *)&((LeagueMatchList *)arg0)->unkE0 = 0;
+    *(s32 *)&((LeagueMatchList *)arg0)->unkE4 = 0;
     LeagueMatchCardList_Create(((LeagueMatchList *)arg0)->objE8);
     return arg0;
 }
 
+typedef struct LeagueMatchCardList {
+    /* 0000 */ u8 pad0[0x11C];
+    /* 011C */ u32 unk11C;
+} LeagueMatchCardList;
 void *LeagueMatchCardList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_12D2B8);
+    ((LeagueMatchCardList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_12D2B8);
     LeagueMatchCardStore_Create(arg0);
     return arg0;
 }
@@ -1280,8 +1286,8 @@ int LeagueMatchCardStore_AddChunk(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((LeagueMatchCardStore *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((LeagueMatchCardStore *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((LeagueMatchCardStore *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((LeagueMatchCardStore *)arg0)->obj10;
     *(void **)((char *)((LeagueMatchCardStore *)arg0)->unk18 + 4) = node;
     ((LeagueMatchCardStore *)arg0)->unk18 = node;
     ((LeagueMatchCardStore *)arg0)->unk8 += 1;
@@ -1289,23 +1295,28 @@ int LeagueMatchCardStore_AddChunk(void *arg0) {
     return 1;
 }
 
+typedef struct LeagueMatchCardChunk {
+    /* 0000 */ void *vtable;
+    /* 0004 */ void *unk4;
+    /* 0008 */ s32 unk8;
+} LeagueMatchCardChunk;
 extern void *lbl_1_data_12D2D0[];
 void LeagueMatchCardChunk_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_12D2D0);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((LeagueMatchCardChunk *)arg0)->vtable = ((u32 *)lbl_1_data_12D2D0);
+    ((LeagueMatchCardChunk *)arg0)->unk8 = (s32)arg0;
+    *(s32 *)&((LeagueMatchCardChunk *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *LeagueMatchCardChunk_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Obj3A11 *obj = *(Obj3A11 **)((char *)arg0 + 4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_12D2D0);
+        Obj3A11 *obj = ((Obj3A11 *)((LeagueMatchCardChunk *)arg0)->unk4);
+        ((LeagueMatchCardChunk *)arg0)->vtable = ((u32 *)lbl_1_data_12D2D0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(Obj3A11 **)((char *)arg0 + 4) = 0;
+            ((Obj3A11 *)((LeagueMatchCardChunk *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1349,11 +1360,16 @@ s32 LeagueMood_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
+typedef struct LeagueMatchTeamSelectMenu {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2934];
+    /* 2938 */ void *unk2938;
+} LeagueMatchTeamSelectMenu;
 extern void *lbl_1_data_12D328[];
 void *LeagueMatchTeamSelectMenu_Create(void *arg0) {
     TeamSelectMenu_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_12D328);
-    *(void **)((u8 *)arg0 + 0x2938) = ((u8 *)lbl_1_data_12D328) + 0xDC;
+    ((LeagueMatchTeamSelectMenu *)arg0)->vtable = ((u8 *)lbl_1_data_12D328);
+    ((LeagueMatchTeamSelectMenu *)arg0)->unk2938 = ((u8 *)lbl_1_data_12D328) + 0xDC;
     return arg0;
 }
 

@@ -92,12 +92,19 @@ void Quat_Scale(Vec4f *v, f32 s) {
     v->w *= s;
 }
 
+typedef struct Quat {
+    /* 00 */ f32 unk0;
+    /* 04 */ f32 unk4;
+    /* 08 */ f32 unk8;
+    /* 0C */ f32 unkC;
+} Quat;
+
 /* Gives a turn its four numbers. */
 void Quat_Set(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
-    M2C_FIELD(arg0, f32 *, 0) = farg0;
-    M2C_FIELD(arg0, f32 *, 4) = farg1;
-    M2C_FIELD(arg0, f32 *, 8) = farg2;
-    M2C_FIELD(arg0, f32 *, 0xC) = farg3;
+    ((Quat *)arg0)->unk0 = farg0;
+    ((Quat *)arg0)->unk4 = farg1;
+    ((Quat *)arg0)->unk8 = farg2;
+    ((Quat *)arg0)->unkC = farg3;
 }
 
 extern s8 lbl_1_bss_90C0;
@@ -125,9 +132,9 @@ Vec4f *Quat_Normalize(Vec4f *q) {
 /* Makes the opposite turn. */
 void Quat_Invert(f32 *arg0) {
     f32 s = kMinusOne[0];
-    arg0[0] *= s;
-    arg0[1] *= s;
-    arg0[2] *= s;
+    ((Quat *)arg0)->unk0 *= s;
+    ((Quat *)arg0)->unk4 *= s;
+    ((Quat *)arg0)->unk8 *= s;
 }
 
 /* Makes a turn of some angle around a line. */

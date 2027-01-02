@@ -1,5 +1,7 @@
 /* LifeFacePicker and Life. Code from 0x47E98C to 0x47F3C8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -16,15 +18,16 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/batter_grade_row.h"
 
-/* Life Face Picker: 0x850 bytes. */
+/* 0x850 bytes */
 typedef struct LifeFacePicker {
-    /* 0000 */ u8 pad0[0xE0];
-    /* 00E0 */ u8 objE0[0x60];
+    /* 000 */ Pane pane;
+    /* 0DC */ u8 padDC[0x4];
+    /* 0E0 */ u8 objE0[0x60];
     /* 140 */ void *unk140;
-    /* 0144 */ u8 pad144[0xC];
-    /* 0150 */ u8 obj150[0x100];
-    /* 0250 */ u8 obj250[0x4];
-    /* 0254 */ u8 pad254[0x5FC];
+    /* 144 */ u8 pad144[0xC];
+    /* 150 */ Picture picture;
+    /* 244 */ u8 pad244[0xC];
+    /* 250 */ u8 unk250[6][0x100];
 } LifeFacePicker;
 
 void LifeFacePicker_BuildFaces(void *);
@@ -247,9 +250,9 @@ void *LifeFacePicker_Create(void *arg0) {
         Math_ClearVec4(p);
         p += 0x10;
     } while (p < (u8 *)&((LifeFacePicker *)arg0)->unk140);
-    *(s32 *)((s32)arg0 + 0x140) = 0;
-    Picture_Create(((LifeFacePicker *)arg0)->obj150);
-    __construct_array(((LifeFacePicker *)arg0)->obj250, Picture_Create, Picture_Destroy, 0x100, 6);
+    *(s32 *)((s32)arg0 + OFFSET_OF(LifeFacePicker, unk140)) = 0;
+    Picture_Create(&((LifeFacePicker *)arg0)->picture);
+    __construct_array(((LifeFacePicker *)arg0)->unk250, Picture_Create, Picture_Destroy, 0x100, 6);
     return arg0;
 }
 
@@ -263,12 +266,12 @@ extern "C" void *LifeFacePicker_Destroy(u8 *arg0, s32 arg1) {
             if (obj != 0) obj->vf08(1);
             *(VObj47EFB0 **)((u8 *)&((LifeFacePicker *)arg0)->unk140) = 0;
         }
-        Screen_DetachNode(((LifeFacePicker *)arg0)->obj150);
+        Screen_DetachNode(&((LifeFacePicker *)arg0)->picture);
         for (i = 0; i < 6; i++) {
-            Screen_DetachNode(arg0 + 0x250 + i * 0x100);
+            Screen_DetachNode(arg0 + OFFSET_OF(LifeFacePicker, unk250) + i * 0x100);
         }
-        __destroy_arr(((LifeFacePicker *)arg0)->obj250, Picture_Destroy, 0x100, 6);
-        Picture_Destroy(arg0 + 0x150, -1);
+        __destroy_arr(((LifeFacePicker *)arg0)->unk250, Picture_Destroy, 0x100, 6);
+        Picture_Destroy(arg0 + OFFSET_OF(LifeFacePicker, picture), -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

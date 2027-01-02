@@ -1,5 +1,9 @@
 /* CityMenu, CityList and Arrange. Code from 0x3F000 to 0x41234 of ovl_main. */
 #include "common.h"
+#include "game/arrange/chunk_list_data.h"
+#include "game/roster/block_list.h"
+#include "game/roster/offset_of.h"
+#include "game/arrange/city_list_data.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -30,17 +34,17 @@
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
     u32 chunk = i >> 6;
     u32 idx = i & 0x3F;
-    u8 *node = list + 0x14;
+    u8 *node = ((ChunkList *)list)->obj14;
     u32 j;
     for (j = 0; j < chunk; j++) {
-        node = *(u8 **)(node + 4);
+        node = (u8 *)((ListBlock *)node)->next;
     }
     return node + idx * 0x70;
 }
 static inline Rank3D0B0 *ChunkList_70_At(u8 *list, u32 i) {
     u32 chunk = i >> 6;
     u32 idx = i & 0x3F;
-    RankNode3D0B0 *node = (RankNode3D0B0 *)(list + 0x14);
+    RankNode3D0B0 *node = (RankNode3D0B0 *)((ChunkList *)list)->obj14;
     u32 j;
     for (j = 0; j < chunk; j++) {
         node = node->next;
@@ -49,7 +53,7 @@ static inline Rank3D0B0 *ChunkList_70_At(u8 *list, u32 i) {
 }
 static inline Rank3D0B0 *ChunkList_70_Find(u8 *list, s32 id) {
     s32 i;
-    for (i = 0; i < *(s32 *)(list + 8); i++) {
+    for (i = 0; i < ((ChunkList *)list)->unk8; i++) {
         Rank3D0B0 *elem;
         if (id == ChunkList_70_At(list, i)->id) {
             elem = ChunkList_70_At(list, i);
@@ -277,12 +281,12 @@ void CityMenu_Build(u8 *arg0) {
     v = Arrange_GetEditedRecord()[0x16];
     if (v >= 0x4B) {
         if (v < 0x50) {
-            ListCursor_MoveRight(arg0 + 0x2954);
+            ListCursor_MoveRight(((CityMenu *)arg0)->obj2954);
             CityMenu_OpenList(arg0);
         } else {
-            ListCursor_MoveRight(arg0 + 0x2954);
+            ListCursor_MoveRight(((CityMenu *)arg0)->obj2954);
             CityMenu_OpenList(arg0);
-            ListCursor_MoveRight(arg0 + 0x2954);
+            ListCursor_MoveRight((u8 *)&((CityMenu *)arg0)->vtable + OFFSET_OF(CityMenu, obj2954));
             CityMenu_OpenList(arg0);
         }
     }
@@ -295,7 +299,7 @@ void CityMenu_Build(u8 *arg0) {
 void CityMenu_EndEnter(u8 *arg0) {
     u8 *base;
     fn_1_14344(arg0);
-    base = arg0 + 0x2A50;
+    base = (u8 *)((CityMenu *)arg0)->lists;
     {
         u8 *p = base;
         s32 i;
@@ -379,7 +383,7 @@ s0:
     ((CityMenu *)self)->unk2A48 = 1;
     return;
 s1:
-    e = self + 0x2A50;
+    e = (u8 *)((CityMenu *)self)->lists;
     for (i = 0, p = e; i < 3; i++, p += 0x520) Pane_SetClipping(p, 0);
     if (CityMenu_IsScrolling(self)) {
         for (i = 0; i < 3; i++, e += 0x520) Pane_SetClipping(e, 1);
@@ -414,11 +418,11 @@ s2:
     } else if (Input_IsDownPressed(0)) {
         CityMenu_MoveDown(self);
     } else if (Input_IsPreviousTabPressed(0)) {
-        ListCursor_MoveLeft(self + 0x2954);
+        ListCursor_MoveLeft(((CityMenu *)self)->obj2954);
         Call3F7E4(self);
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
     } else if (Input_IsNextTabPressed(0)) {
-        ListCursor_MoveRight(self + 0x2954);
+        ListCursor_MoveRight(((CityMenu *)self)->obj2954);
         Call3F7E4(self);
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
     }
@@ -462,7 +466,7 @@ s32 CityMenu_GetCell(void *arg0) {
 
 /* Moves the cursor up in the cities, turning the page at the edge. */
 void CityMenu_MoveUp(void *arg0) {
-    u8 *p = (u8 *)arg0 + CityMenu_GetTab(arg0) * 0x520;
+    u8 *p = (u8 *)&((CityMenu *)arg0)->vtable + CityMenu_GetTab(arg0) * 0x520;
     if (((CityMenu *)arg0)->unk2A44 == 0 && *(s32 *)(p + 0x2F2C) == 0) {
         s32 n = *(s32 *)(p + 0x2F24) % 10;
         ((CityMenu *)arg0)->unk2A44 = (n + 1) / 2 - 1;
@@ -491,7 +495,7 @@ void CityMenu_MoveDown(void *arg0) {
     struct Obj40AD8;
     extern void CityMenu_GoToFirstPage(struct Obj40AD8 *);
     extern void CityMenu_PageNext(struct Obj40AD8 *);
-    u8 *q = (u8 *)self + CityMenu_GetTab(self) * 0x520;
+    u8 *q = (u8 *)&((CityMenu *)self)->vtable + CityMenu_GetTab(self) * 0x520;
     s32 rest = *(s32 *)(q + 0x2F24) % 10;
     s32 next = CityMenu_GetCell(self) + 2;
     if (*(s32 *)(q + 0x2F2C) == *(s32 *)(q + 0x2F28) - 1 && next > rest - 1) {
@@ -530,7 +534,7 @@ void CityMenu_MoveRight(void *arg0) {
     if (((CityMenu *)arg0)->unk2A40 < 1) {
         u8 *q;
         (((CityMenu *)arg0)->unk2A40)++;
-        q = (u8 *)arg0 + CityMenu_GetTab(arg0) * 0x520;
+        q = (u8 *)&((CityMenu *)arg0)->vtable + CityMenu_GetTab(arg0) * 0x520;
         if (*(s32 *)(q + 0x2F2C) * 10 + CityMenu_GetCell(arg0) >= *(s32 *)(q + 0x2F24)) {
             (((CityMenu *)arg0)->unk2A44)--;
         }
@@ -641,7 +645,7 @@ extern "C" void CityMenu_BuildParts(void *arg0) {
     ((void (*)(void *, s32))Pane_SetRoot)(P(0x2938), 0);
     ((void (*)(void *, f32, f32))CursorFrame_SetSize)(P(0x2938), 221.0f, 33.0f);
     ((O3FE58 *)P(0x2938))->v10(0);
-    ((void (*)(void *, s32, s32, s32))ListCursor_InitLine)((u8 *)arg0 + 0x2954, 3, 1, 0);
+    ((void (*)(void *, s32, s32, s32))ListCursor_InitLine)(((CityMenu *)arg0)->obj2954, 3, 1, 0);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -698,29 +702,29 @@ extern "C" void CityMenu_BuildLists(void *self) {
     dy = v2.y - v0.y;
     for (i = 0; i < 3; i++) {
         r = &t[i];
-        p = (u8 *)self + 0x2A50 + i * 0x520;
-        (*(void **)(p + 0x4C4)) = ((void * (*)(s32))SurfBuilder_Create)(0x40);
-        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)((*(void **)(p + 0x4C4)), FILE_env_arrange_original_hometown, r->a1);
-        ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)((*(void **)(p + 0x4C4)), FILE_env_arrange_original_hometown, r->a5);
-        ((void (*)(void *, void *))Screen_AttachNode)(p + 0x1C0, ((void * (*)(void *, s32))Screen_GetLayer)(self, 0xB));
-        ((void (*)(void *, s32))Pane_SetRoot)(p + 0x1C0, 0);
-        ((void (*)(void *, void *))Picture_SetData)(p + 0x1C0, ((void * (*)(void *, s32))SurfBuilder_Build)((*(void **)(p + 0x4C4)), 1));
-        (*(void **)(p + 0x4C8)) = ((void * (*)(s32))SurfBuilder_Create)(0x40);
-        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)((*(void **)(p + 0x4C8)), FILE_env_arrange_original_hometown, r->a2);
-        ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)((*(void **)(p + 0x4C8)), FILE_env_arrange_original_hometown, r->a5);
-        ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)((*(void **)(p + 0x4C8)), FILE_env_arrange_original_hometown, r->a4);
-        ((void (*)(void *, void *))Screen_AttachNode)(p + 0x2C0, ((void * (*)(void *, s32))Screen_GetLayer)(self, 0xB));
-        ((void (*)(void *, s32))Pane_SetRoot)(p + 0x2C0, 0);
-        ((void (*)(void *, void *))Picture_SetData)(p + 0x2C0, ((void * (*)(void *, s32))SurfBuilder_Build)((*(void **)(p + 0x4C8)), 1));
-        (*(void **)(p + 0x4C0)) = ((void * (*)(s32))SurfBuilder_Create)(0x40);
-        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)((*(void **)(p + 0x4C0)), FILE_env_arrange_original_hometown, r->a0);
-        ((void (*)(void *, void *))Screen_AttachNode)(p + 0x3C0, ((void * (*)(void *, s32))Screen_GetLayer)(self, 0xB));
-        ((void (*)(void *, s32))Pane_SetRoot)(p + 0x3C0, 0);
-        ((void (*)(void *, void *))Picture_SetData)(p + 0x3C0, ((void * (*)(void *, s32))SurfBuilder_Build)((*(void **)(p + 0x4C0)), 1));
-        (*(void **)(p + 0x4D0)) = ((void * (*)(void *, s32))Screen_CreatePanel)(((void * (*)(void *, s32))Screen_GetLayer)(self, 0xB), 1);
-        ((void (*)(void *, s32))Pane_SetRoot)((*(void **)(p + 0x4D0)), 0);
-        (*(O40298 **)(p + 0x4D0))->v3C(474.0f, 187.0f);
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)((*(void **)(p + 0x4D0)), v4.x, v4.y);
+        p = (u8 *)((CityMenu *)self)->lists + i * 0x520;
+        (((CityList *)p)->unk4C4) = ((void * (*)(s32))SurfBuilder_Create)(0x40);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)((((CityList *)p)->unk4C4), FILE_env_arrange_original_hometown, r->a1);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)((((CityList *)p)->unk4C4), FILE_env_arrange_original_hometown, r->a5);
+        ((void (*)(void *, void *))Screen_AttachNode)(((CityList *)p)->obj1C0, ((void * (*)(void *, s32))Screen_GetLayer)(self, 0xB));
+        ((void (*)(void *, s32))Pane_SetRoot)(((CityList *)p)->obj1C0, 0);
+        ((void (*)(void *, void *))Picture_SetData)(((CityList *)p)->obj1C0, ((void * (*)(void *, s32))SurfBuilder_Build)((((CityList *)p)->unk4C4), 1));
+        (((CityList *)p)->unk4C8) = ((void * (*)(s32))SurfBuilder_Create)(0x40);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)((((CityList *)p)->unk4C8), FILE_env_arrange_original_hometown, r->a2);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)((((CityList *)p)->unk4C8), FILE_env_arrange_original_hometown, r->a5);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)((((CityList *)p)->unk4C8), FILE_env_arrange_original_hometown, r->a4);
+        ((void (*)(void *, void *))Screen_AttachNode)(((CityList *)p)->obj2C0, ((void * (*)(void *, s32))Screen_GetLayer)(self, 0xB));
+        ((void (*)(void *, s32))Pane_SetRoot)(((CityList *)p)->obj2C0, 0);
+        ((void (*)(void *, void *))Picture_SetData)(((CityList *)p)->obj2C0, ((void * (*)(void *, s32))SurfBuilder_Build)((((CityList *)p)->unk4C8), 1));
+        (((CityList *)p)->unk4C0) = ((void * (*)(s32))SurfBuilder_Create)(0x40);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)((((CityList *)p)->unk4C0), FILE_env_arrange_original_hometown, r->a0);
+        ((void (*)(void *, void *))Screen_AttachNode)(((CityList *)p)->obj3C0, ((void * (*)(void *, s32))Screen_GetLayer)(self, 0xB));
+        ((void (*)(void *, s32))Pane_SetRoot)(((CityList *)p)->obj3C0, 0);
+        ((void (*)(void *, void *))Picture_SetData)(((CityList *)p)->obj3C0, ((void * (*)(void *, s32))SurfBuilder_Build)((((CityList *)p)->unk4C0), 1));
+        (((CityList *)p)->unk4D0) = ((void * (*)(void *, s32))Screen_CreatePanel)(((void * (*)(void *, s32))Screen_GetLayer)(self, 0xB), 1);
+        ((void (*)(void *, s32))Pane_SetRoot)((((CityList *)p)->unk4D0), 0);
+        (((O40298 *)((CityList *)p)->unk4D0))->v3C(474.0f, 187.0f);
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)((((CityList *)p)->unk4D0), v4.x, v4.y);
         ((void (*)(void *, void *))Screen_AttachNode)(p, ((void * (*)(void *, s32))Screen_GetLayer)(self, 0xB));
         ((void (*)(void *, s32))Pane_SetRoot)(p, 0);
         ((void (*)(void *, void *))Pane_SetRect)(p, lbl_1_bss_7150);
@@ -729,20 +733,20 @@ extern "C" void CityMenu_BuildLists(void *self) {
             ((void (*)(void *, s32))Pane_SetRectTransformed)(p, 1);
             ((void (*)(void *, s32))Pane_SetClipping)(p, 1);
         }
-        ((void (*)(void *, void *))Screen_AttachNode)(p + 0xE0, p);
-        ((void (*)(void *, s32))Pane_SetRoot)(p + 0xE0, 0);
-        (*(s32 *)(p + 0x4D4)) = r->a6;
-        (*(s32 *)(p + 0x4D8)) = (u32)(r->a6 + 9) / 10;
-        (*(s32 *)(p + 0x4E0)) = r->a7;
-        (*(void **)(p + 0x4CC)) = ((void * (*)(s32))SurfBuilder_Create)(0x40);
-        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)((*(void **)(p + 0x4CC)), FILE_env_arrange_original_hometown, r->a3);
-        q = ((void * (*)(void *, s32))SurfBuilder_Build)((*(void **)(p + 0x4CC)), 1);
-        for (j = 0; j < (*(s32 *)(p + 0x4D4)); j++) {
+        ((void (*)(void *, void *))Screen_AttachNode)(((CityList *)p)->objE0, p);
+        ((void (*)(void *, s32))Pane_SetRoot)(((CityList *)p)->objE0, 0);
+        (((CityList *)p)->unk4D4) = r->a6;
+        (((CityList *)p)->unk4D8) = (u32)(r->a6 + 9) / 10;
+        (((CityList *)p)->unk4E0) = r->a7;
+        (((CityList *)p)->unk4CC) = ((void * (*)(s32))SurfBuilder_Create)(0x40);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)((((CityList *)p)->unk4CC), FILE_env_arrange_original_hometown, r->a3);
+        q = ((void * (*)(void *, s32))SurfBuilder_Build)((((CityList *)p)->unk4CC), 1);
+        for (j = 0; j < (((CityList *)p)->unk4D4); j++) {
             f32 x = v0.x + (f32)(j % 2) * dx;
             f32 y = v0.y + (f32)(j / 2) * dy;
-            ((O40298 *)(p + 0x4E4))->v10(((void * (*)(void *, void *, f32, f32))Picture_AddFromImageAt)(p + 0xE0, q, x, y));
-            ((O40298 *)(p + 0x500))->v10(((void * (*)(void *, s32, void *, f32, f32))Picture_AddFromFileAt)(p + 0xE0,
-                FILE_env_arrange_original_common, ((void * (*)(s32))CityLabel_GetPicture)((*(s32 *)(p + 0x4E0)) + j),
+            ((O40298 *)(p + OFFSET_OF(CityList, obj4E4)))->v10(((void * (*)(void *, void *, f32, f32))Picture_AddFromImageAt)(((CityList *)p)->objE0, q, x, y));
+            ((O40298 *)(p + OFFSET_OF(CityList, obj500)))->v10(((void * (*)(void *, s32, void *, f32, f32))Picture_AddFromFileAt)(((CityList *)p)->objE0,
+                FILE_env_arrange_original_common, ((void * (*)(s32))CityLabel_GetPicture)((((CityList *)p)->unk4E0) + j),
                 x + v3.x, y + v3.y));
         }
     }
@@ -803,7 +807,7 @@ struct Obj40AD8 {
 };
 /* Shows or hides one of the three lists and changes its tab. */
 extern "C" void CityMenu_SetListActive(void *arg0, s32 arg1, s32 arg2) {
-    u8 *p = (u8 *)arg0 + arg1 * 0x520;
+    u8 *p = (u8 *)&((CityMenu *)arg0)->vtable + arg1 * 0x520;
     ((VCls40954 *)(p + 0x2E10))->vf10(arg2);
     (*(VCls40954 **)(p + 0x2F20))->vf10(arg2);
     ((VCls40954 *)(p + 0x2B30))->vf10(arg2);
@@ -814,7 +818,7 @@ extern "C" void CityMenu_SetListActive(void *arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline on
 /* Tells which of the three lists is open. */
 extern "C" s32 CityMenu_GetTab(void *arg0) {
-    return ListCursor_GetIndex((u8 *)arg0 + 0x2954);
+    return ListCursor_GetIndex(((CityMenu *)arg0)->obj2954);
 }
 #pragma dont_inline reset
 
@@ -824,8 +828,8 @@ extern "C" void CityMenu_DrawCursor(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     u8 *p;
     s32 idx;
-    (*(VCls40954 **)((u8 *)arg0 + 0x2938))->vf10(1);
-    p = (u8 *)arg0 + CityMenu_GetTab(arg0) * 0x520;
+    (((VCls40954 *)((CityMenu *)arg0)->unk2938))->vf10(1);
+    p = (u8 *)&((CityMenu *)arg0)->vtable + CityMenu_GetTab(arg0) * 0x520;
     idx = *(s32 *)(p + 0x2F2C) * 10 + CityMenu_GetCell(arg0);
     Pane_GetWorldPos(pos, ((VCls40A10 *)(p + 0x2F50))->vf14(idx));
     Pane_SetPosXY(((CityMenu *)arg0)->unk2938, pos[0] - 1.0f, pos[1] - 1.0);
@@ -848,7 +852,7 @@ extern "C" s32 CityMenu_IsScrolling(void *arg) {
 /* Slides the list to the page before. */
 extern "C" void CityMenu_PagePrevious(Obj40AD8 *arg0) {
     u8 *p;
-    p = (u8 *)arg0 + CityMenu_GetTab(arg0) * 0x520;
+    p = (u8 *)&((CityMenu *)arg0)->vtable + CityMenu_GetTab(arg0) * 0x520;
     f32 v = 175.0f;
 
     (*(s32 *)(p + 0x2F2C))--;
@@ -856,7 +860,7 @@ extern "C" void CityMenu_PagePrevious(Obj40AD8 *arg0) {
     arg0->listSlide.vf10(8, 0.0f, v);
     arg0->listSlide.vf18(p + 0x2B30);
     ScrollBar_SetPosition(((CityMenu *)arg0)->scrollBar, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
-    (*(VCls40954 **)((u8 *)arg0 + 0x2938))->vf10(0);
+    (((VCls40954 *)((CityMenu *)arg0)->unk2938))->vf10(0);
 }
 
 #pragma cplusplus on
@@ -864,7 +868,7 @@ extern const f32 lbl_1_rodata_2C34[];
 /* Slides the list to the next page. */
 extern "C" void CityMenu_PageNext(Obj40AD8 *arg0) {
     u8 *p;
-    p = (u8 *)arg0 + CityMenu_GetTab(arg0) * 0x520;
+    p = (u8 *)&((CityMenu *)arg0)->vtable + CityMenu_GetTab(arg0) * 0x520;
     f32 v = (*(const f32 *)lbl_1_rodata_2C34);
 
     (*(s32 *)(p + 0x2F2C))++;
@@ -872,7 +876,7 @@ extern "C" void CityMenu_PageNext(Obj40AD8 *arg0) {
     arg0->listSlide.vf10(8, 0.0f, v);
     arg0->listSlide.vf18(p + 0x2B30);
     ScrollBar_SetPosition(((CityMenu *)arg0)->scrollBar, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
-    (*(VCls40954 **)((u8 *)arg0 + 0x2938))->vf10(0);
+    (((VCls40954 *)((CityMenu *)arg0)->unk2938))->vf10(0);
 }
 
 /* Moves the list several pages at once, without sliding. */
@@ -880,7 +884,7 @@ extern "C" void CityMenu_SkipPages(Obj40AD8 *arg0, u16 arg1) {
     u8 *p;
     f32 v;
     u16 i;
-    p = (u8 *)arg0 + CityMenu_GetTab(arg0) * 0x520;
+    p = (u8 *)&((CityMenu *)arg0)->vtable + CityMenu_GetTab(arg0) * 0x520;
     v = (f32)(-(arg1 * 0xAF));
     for (i = 0; i < arg1; i++) {
         (*(s32 *)(p + 0x2F2C))++;
@@ -889,7 +893,7 @@ extern "C" void CityMenu_SkipPages(Obj40AD8 *arg0, u16 arg1) {
     arg0->listSlide.vf10(0, 0.0f, v);
     arg0->listSlide.vf18(p + 0x2B30);
     ScrollBar_SetPosition(((CityMenu *)arg0)->scrollBar, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
-    (*(VCls40954 **)((u8 *)arg0 + 0x2938))->vf10(0);
+    (((VCls40954 *)((CityMenu *)arg0)->unk2938))->vf10(0);
 }
 
 /* Slides the list to its last page. */
@@ -897,7 +901,7 @@ extern "C" void CityMenu_GoToLastPage(Obj40AD8 *arg0) {
     u8 *p;
     s32 n;
     f32 v;
-    p = (u8 *)arg0 + CityMenu_GetTab(arg0) * 0x520;
+    p = (u8 *)&((CityMenu *)arg0)->vtable + CityMenu_GetTab(arg0) * 0x520;
     n = *(s32 *)(p + 0x2F28) - 1;
     *(s32 *)(p + 0x2F2C) = n;
     v = (f32)(-(n * 0xAF));
@@ -905,7 +909,7 @@ extern "C" void CityMenu_GoToLastPage(Obj40AD8 *arg0) {
     arg0->listSlide.vf10(8, 0.0f, v);
     arg0->listSlide.vf18(p + 0x2B30);
     ScrollBar_SetPosition(((CityMenu *)arg0)->scrollBar, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
-    (*(VCls40954 **)((u8 *)arg0 + 0x2938))->vf10(0);
+    (((VCls40954 *)((CityMenu *)arg0)->unk2938))->vf10(0);
 }
 
 /* Slides the list back to its first page. */
@@ -913,7 +917,7 @@ extern "C" void CityMenu_GoToFirstPage(Obj40AD8 *arg0) {
     u8 *p;
     s32 n;
     f32 v;
-    p = (u8 *)arg0 + CityMenu_GetTab(arg0) * 0x520;
+    p = (u8 *)&((CityMenu *)arg0)->vtable + CityMenu_GetTab(arg0) * 0x520;
     n = *(s32 *)(p + 0x2F28) - 1;
     *(s32 *)(p + 0x2F2C) = 0;
     v = (f32)(n * 0xAF);
@@ -921,7 +925,7 @@ extern "C" void CityMenu_GoToFirstPage(Obj40AD8 *arg0) {
     arg0->listSlide.vf10(8, 0.0f, v);
     arg0->listSlide.vf18(p + 0x2B30);
     ScrollBar_SetPosition(((CityMenu *)arg0)->scrollBar, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
-    (*(VCls40954 **)((u8 *)arg0 + 0x2938))->vf10(0);
+    (((VCls40954 *)((CityMenu *)arg0)->unk2938))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -938,46 +942,46 @@ public:
 /* Prepares an empty list of cities. */
 void *CityList_Create(void *arg0) {
     Pane_Create(arg0);
-    Pane_Create((u8 *)arg0 + 0xE0);
-    Picture_Create((u8 *)arg0 + 0x1C0);
-    Picture_Create((u8 *)arg0 + 0x2C0);
-    Picture_Create((u8 *)arg0 + 0x3C0);
-    PictureList_Create((u8 *)arg0 + 0x4E4);
-    PictureList_Create((u8 *)arg0 + 0x500);
-    *(s32 *)((u8 *)arg0 + 0x4C0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4C4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4C8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4CC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4D0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4D4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4D8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4DC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4E0) = 0;
+    Pane_Create(((CityList *)arg0)->objE0);
+    Picture_Create(((CityList *)arg0)->obj1C0);
+    Picture_Create(((CityList *)arg0)->obj2C0);
+    Picture_Create(((CityList *)arg0)->obj3C0);
+    PictureList_Create(((CityList *)arg0)->obj4E4);
+    PictureList_Create(((CityList *)arg0)->obj500);
+    *(s32 *)&((CityList *)arg0)->unk4C0 = 0;
+    *(s32 *)&((CityList *)arg0)->unk4C4 = 0;
+    *(s32 *)&((CityList *)arg0)->unk4C8 = 0;
+    *(s32 *)&((CityList *)arg0)->unk4CC = 0;
+    *(s32 *)&((CityList *)arg0)->unk4D0 = 0;
+    ((CityList *)arg0)->unk4D4 = 0;
+    ((CityList *)arg0)->unk4D8 = 0;
+    ((CityList *)arg0)->unk4DC = 0;
+    ((CityList *)arg0)->unk4E0 = 0;
     return arg0;
 }
 
 #pragma cplusplus on
 /* Frees the parts of a list of cities. */
 extern "C" void CityList_Release(void *arg0) {
-    if (M2C_FIELD(arg0, VDel4112C **, 0x4C0) != 0) {
-        delete M2C_FIELD(arg0, VDel4112C **, 0x4C0);
-        M2C_FIELD(arg0, VDel4112C **, 0x4C0) = 0;
+    if (((VDel4112C *)((CityList *)arg0)->unk4C0) != 0) {
+        delete ((VDel4112C *)((CityList *)arg0)->unk4C0);
+        ((VDel4112C *)((CityList *)arg0)->unk4C0) = 0;
     }
-    if (M2C_FIELD(arg0, VDel4112C **, 0x4C4) != 0) {
-        delete M2C_FIELD(arg0, VDel4112C **, 0x4C4);
-        M2C_FIELD(arg0, VDel4112C **, 0x4C4) = 0;
+    if (((VDel4112C *)((CityList *)arg0)->unk4C4) != 0) {
+        delete ((VDel4112C *)((CityList *)arg0)->unk4C4);
+        ((VDel4112C *)((CityList *)arg0)->unk4C4) = 0;
     }
-    if (M2C_FIELD(arg0, VDel4112C **, 0x4C8) != 0) {
-        delete M2C_FIELD(arg0, VDel4112C **, 0x4C8);
-        M2C_FIELD(arg0, VDel4112C **, 0x4C8) = 0;
+    if (((VDel4112C *)((CityList *)arg0)->unk4C8) != 0) {
+        delete ((VDel4112C *)((CityList *)arg0)->unk4C8);
+        ((VDel4112C *)((CityList *)arg0)->unk4C8) = 0;
     }
-    if (M2C_FIELD(arg0, VDel4112C **, 0x4CC) != 0) {
-        delete M2C_FIELD(arg0, VDel4112C **, 0x4CC);
-        M2C_FIELD(arg0, VDel4112C **, 0x4CC) = 0;
+    if (((VDel4112C *)((CityList *)arg0)->unk4CC) != 0) {
+        delete ((VDel4112C *)((CityList *)arg0)->unk4CC);
+        ((VDel4112C *)((CityList *)arg0)->unk4CC) = 0;
     }
-    if (M2C_FIELD(arg0, VDel4112C **, 0x4D0) != 0) {
-        delete M2C_FIELD(arg0, VDel4112C **, 0x4D0);
-        M2C_FIELD(arg0, VDel4112C **, 0x4D0) = 0;
+    if (((VDel4112C *)((CityList *)arg0)->unk4D0) != 0) {
+        delete ((VDel4112C *)((CityList *)arg0)->unk4D0);
+        ((VDel4112C *)((CityList *)arg0)->unk4D0) = 0;
     }
 }
 #pragma cplusplus reset

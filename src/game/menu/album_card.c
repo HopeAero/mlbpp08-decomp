@@ -1,5 +1,7 @@
 /* AlbumCard, CardText and GlyphText. Code from 0x4E9964 to 0x4EB690 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -251,7 +253,7 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma cplusplus on
 
-static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
+static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = (u8 *)&((GlyphText *)self)->list.head; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -354,34 +356,35 @@ extern "C" void *AlbumCard_New(void *arg0) {
     return obj;
 }
 
+/* 0x730 bytes */
 typedef struct AlbumCard {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ s32 unkDC;
-    /* 00E0 */ s32 unkE0;
-    /* 00E4 */ u8 padE4[0x4];
-    /* 00E8 */ s32 unkE8;
-    /* 00EC */ s32 unkEC;
-    /* 00F0 */ u8 padF0[0x54];
-    /* 0144 */ u8 obj144[0x14C];
-    /* 0290 */ u8 obj290[0x100];
-    /* 0390 */ s32 unk390;
-    /* 0394 */ s32 unk394;
-    /* 0398 */ s32 unk398;
-    /* 039C */ u8 pad39C[0x4];
-    /* 03A0 */ u8 obj3A0[0x100];
-    /* 04A0 */ s32 unk4A0;
-    /* 04A4 */ u8 pad4A4[0xC];
-    /* 04B0 */ u8 obj4B0[0x100];
-    /* 05B0 */ void *unk5B0;
-    /* 05B4 */ void *unk5B4;
-    /* 05B8 */ void *unk5B8;
-    /* 05BC */ void *unk5BC;
-    /* 05C0 */ u8 pad5C0[0x60];
-    /* 0620 */ u8 obj620[0x100];
-    /* 0720 */ s32 unk720;
-    /* 0724 */ s32 unk724;
-    /* 0728 */ s32 unk728;
+    /* 000 */ Pane pane;
+    /* 0DC */ s32 team;
+    /* 0E0 */ s32 unkE0[25];
+    /* 144 */ struct { u16 unk0; u8 pad2[0x3E]; } items144[5];
+    /* 284 */ u8 pad284[0xC];
+    /* 290 */ Picture picture290;
+    /* 384 */ u8 pad384[0xC];
+    /* 390 */ s32 unk390;
+    /* 394 */ s32 unk394;
+    /* 398 */ s32 unk398;
+    /* 39C */ u8 pad39C[0x4];
+    /* 3A0 */ Picture picture3A0;
+    /* 494 */ u8 pad494[0xC];
+    /* 4A0 */ s32 unk4A0;
+    /* 4A4 */ u8 pad4A4[0xC];
+    /* 4B0 */ Picture picture4B0;
+    /* 5A4 */ u8 pad5A4[0xC];
+    /* 5B0 */ s32 unk5B0[27];
+    /* 61C */ u8 pad61C[0x4];
+    /* 620 */ Picture picture620;
+    /* 714 */ u8 pad714[0xC];
+    /* 720 */ s32 unk720;
+    /* 724 */ s32 unk724;
+    /* 728 */ s32 unk728;
+    /* 72C */ u8 pad72C[0x4];
 } AlbumCard;
+
 extern void *lbl_1_data_141D88[];
 #pragma use_lmw_stmw on
 void *AlbumCard_Create(void *arg0) {
@@ -389,27 +392,27 @@ void *AlbumCard_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     Pane_Create(p);
     *(void **)p = ((u8 *)lbl_1_data_141D88);
-    Picture_Create(((AlbumCard *)p)->obj290);
-    Picture_Create(((AlbumCard *)p)->obj3A0);
-    Picture_Create(((AlbumCard *)p)->obj4B0);
-    Picture_Create(((AlbumCard *)p)->obj620);
+    Picture_Create(&((AlbumCard *)p)->picture290);
+    Picture_Create(&((AlbumCard *)p)->picture3A0);
+    Picture_Create(&((AlbumCard *)p)->picture4B0);
+    Picture_Create(&((AlbumCard *)p)->picture620);
     for (i = 0; i < 5; i++) {
-        memset(p + 0x144 + i * 0x40, 0, 0x40);
-        *(u16 *)(p + i * 0x40 + 0x144) = 0xFFFF;
+        memset(&((AlbumCard *)p)->items144[i], 0, 0x40);
+        ((AlbumCard *)p)->items144[i].unk0 = 0xFFFF;
     }
     ((AlbumCard *)p)->unk390 = 0;
     ((AlbumCard *)p)->unk394 = 0;
     ((AlbumCard *)p)->unk398 = 0;
     ((AlbumCard *)p)->unk4A0 = 0;
     for (i = 0; i < 27; i++) {
-        *(s32 *)(p + 0x5B0 + i * 4) = 0;
+        ((AlbumCard *)p)->unk5B0[i] = 0;
     }
     ((AlbumCard *)p)->unk720 = 0;
     ((AlbumCard *)p)->unk724 = 0;
     ((AlbumCard *)p)->unk728 = 0;
-    ((AlbumCard *)p)->unkDC = 0;
+    ((AlbumCard *)p)->team = 0;
     for (i = 0; i < 25; i++) {
-        *(s32 *)(p + 0xE0 + i * 4) = -1;
+        ((AlbumCard *)p)->unkE0[i] = -1;
     }
     return p;
 }
@@ -439,38 +442,38 @@ extern "C" void *AlbumCard_Destroy(void *arg0, s32 arg1) {
             if (obj != 0) obj->vf08(1);
             *(void **)((u8 *)&((AlbumCard *)self)->unk4A0) = 0;
         }
-        obj = ((Obj4E9C0C *)((AlbumCard *)self)->unk5B0);
+        obj = ((Obj4E9C0C *)((void *)((AlbumCard *)self)->unk5B0[0]));
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            ((AlbumCard *)self)->unk5B0 = 0;
+            ((AlbumCard *)self)->unk5B0[0] = 0;
         }
-        obj = ((Obj4E9C0C *)((AlbumCard *)self)->unk5B4);
+        obj = ((Obj4E9C0C *)((void *)((AlbumCard *)self)->unk5B0[1]));
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            ((AlbumCard *)self)->unk5B4 = 0;
+            ((AlbumCard *)self)->unk5B0[1] = 0;
         }
-        obj = ((Obj4E9C0C *)((AlbumCard *)self)->unk5B8);
+        obj = ((Obj4E9C0C *)((void *)((AlbumCard *)self)->unk5B0[2]));
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            ((AlbumCard *)self)->unk5B8 = 0;
+            ((AlbumCard *)self)->unk5B0[2] = 0;
         }
-        obj = ((Obj4E9C0C *)((AlbumCard *)self)->unk5BC);
+        obj = ((Obj4E9C0C *)((void *)((AlbumCard *)self)->unk5B0[3]));
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            ((AlbumCard *)self)->unk5BC = 0;
+            ((AlbumCard *)self)->unk5B0[3] = 0;
         }
         for (i = 0, off = 0; i < 21; i++, off += 4) {
-            obj = *(Obj4E9C0C **)(self + off + 0x5C0);
+            obj = *(Obj4E9C0C **)(self + off + OFFSET_OF(AlbumCard, unk5B0[4]));
             if (obj != 0) {
                 if (obj != 0) obj->vf08(1);
-                *(Obj4E9C0C **)(self + (s32)off + 0x5C0) = 0;
+                *(Obj4E9C0C **)(self + (s32)off + OFFSET_OF(AlbumCard, unk5B0[4])) = 0;
             }
         }
         for (j = 0, joff = 0; j < 2; j++, joff += 4) {
-            obj = *(Obj4E9C0C **)(self + joff + 0x614);
+            obj = *(Obj4E9C0C **)(self + joff + OFFSET_OF(AlbumCard, unk5B0[25]));
             if (obj != 0) {
                 if (obj != 0) obj->vf08(1);
-                *(Obj4E9C0C **)(self + (s32)joff + 0x614) = 0;
+                *(Obj4E9C0C **)(self + (s32)joff + OFFSET_OF(AlbumCard, unk5B0[25])) = 0;
             }
         }
         obj = *(Obj4E9C0C **)((u8 *)&((AlbumCard *)self)->unk720);
@@ -479,16 +482,16 @@ extern "C" void *AlbumCard_Destroy(void *arg0, s32 arg1) {
             *(void **)((u8 *)&((AlbumCard *)self)->unk720) = 0;
         }
         for (k = 0, koff = 0; k < 2; k++, koff += 4) {
-            obj = *(Obj4E9C0C **)(self + koff + 0x724);
+            obj = *(Obj4E9C0C **)(self + koff + OFFSET_OF(AlbumCard, unk724));
             if (obj != 0) {
                 if (obj != 0) obj->vf08(1);
-                *(Obj4E9C0C **)(self + (s32)koff + 0x724) = 0;
+                *(Obj4E9C0C **)(self + (s32)koff + OFFSET_OF(AlbumCard, unk724)) = 0;
             }
         }
-        Picture_Destroy(((AlbumCard *)self)->obj620, -1);
-        Picture_Destroy(((AlbumCard *)self)->obj4B0, -1);
-        Picture_Destroy(((AlbumCard *)self)->obj3A0, -1);
-        Picture_Destroy(((AlbumCard *)self)->obj290, -1);
+        Picture_Destroy(&((AlbumCard *)self)->picture620, -1);
+        Picture_Destroy(&((AlbumCard *)self)->picture4B0, -1);
+        Picture_Destroy(&((AlbumCard *)self)->picture3A0, -1);
+        Picture_Destroy(&((AlbumCard *)self)->picture290, -1);
         Pane_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -713,7 +716,7 @@ void CardText_SetPosXY(void *arg0, f32 arg1, f32 arg2) {
 
 #pragma dont_inline on
 void AlbumCard_SetValue(void *arg0, int arg1, u32 arg2) {
-    *(u32 *)((u8 *)arg0 + arg1 * 4 + 0xF0) = arg2;
+    *(u32 *)((u8 *)arg0 + arg1 * 4 + OFFSET_OF(AlbumCard, unkE0[4])) = arg2;
 }
 
 #pragma dont_inline on
@@ -721,14 +724,14 @@ void AlbumCard_SetText(void *arg0, int arg1, u32 arg2) {
     u8 *base = (u8 *)arg0;
     u8 *dst;
     base += arg1 * 0x40;
-    dst = ((AlbumCard *)base)->obj144;
+    dst = (u8 *)((AlbumCard *)base)->items144;
     memset(dst, 0, 0x40);
     memcpy(dst, (void *)arg2, 0x40);
 }
 #pragma dont_inline reset
 
 void AlbumCard_SetTeam(void *arg0, s32 arg1) {
-    ((AlbumCard *)arg0)->unkDC = arg1;
+    ((AlbumCard *)arg0)->team = arg1;
 }
 
 extern void AlbumCard_SetValue(void *, int, u32);
@@ -792,7 +795,7 @@ void AlbumCard_SetDebut(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void AlbumCard_SetPosition(void *arg0, s32 arg1) {
-    ((AlbumCard *)arg0)->unkE0 = arg1;
+    ((AlbumCard *)arg0)->unkE0[0] = arg1;
 }
 
 void fn_1_4EA624(void *arg0, s32 arg1) {
@@ -800,11 +803,11 @@ void fn_1_4EA624(void *arg0, s32 arg1) {
 }
 
 void AlbumCard_SetThrowingHand(void *arg0, s32 arg1) {
-    ((AlbumCard *)arg0)->unkE8 = arg1;
+    ((AlbumCard *)arg0)->unkE0[2] = arg1;
 }
 
 void AlbumCard_SetBattingSide(u8 *arg0, s32 arg1) {
-    ((AlbumCard *)arg0)->unkEC = arg1;
+    ((AlbumCard *)arg0)->unkE0[3] = arg1;
 }
 
 #pragma use_lmw_stmw on
@@ -884,11 +887,11 @@ void fn_1_4EA9AC(void *arg0, u32 arg1) {
 void AlbumCard_SetPhoto(char *arg0, s32 arg1, u16 arg2) {
     s32 *e = AlbumCard_FindPhoto(arg1, arg2);
     if (e == 0) {
-        Picture_Load(((AlbumCard *)arg0)->obj290, FILE_env_player_card_disp, 0x4000181c);
+        Picture_Load(&((AlbumCard *)arg0)->picture290, FILE_env_player_card_disp, 0x4000181c);
     } else {
         ((AlbumCard *)arg0)->unk394 = (s32)FileData_LoadTexture(e[2], e[0]);
         ((AlbumCard *)arg0)->unk398 = (s32)FileData_LoadPalette(e[2], e[1]);
-        Picture_SetData(((AlbumCard *)arg0)->obj290, (void *)((s32)fn_1_B9BC8((void *)(((AlbumCard *)arg0)->unk390))));
+        Picture_SetData(&((AlbumCard *)arg0)->picture290, (void *)((s32)fn_1_B9BC8((void *)(((AlbumCard *)arg0)->unk390))));
     }
 }
 #pragma cplusplus on

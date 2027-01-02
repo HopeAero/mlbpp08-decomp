@@ -28,6 +28,9 @@
 #include "game/life/life_trait_panel.h"
 #include "game/match/injury_scene.h"
 #include "game/arrange/home_stadium_menu.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/match_state.h"
+#include "game/home_run/home_run_result_screen_data.h"
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern u32 Node_IsVisible(void *);
@@ -43,7 +46,7 @@ static inline s32 fn_1_368894_chk(s32 i) {
 extern void *gMatch;
 static inline s32 fn_1_339F08_noFlags(void) {
     u8 *p = (u8 *)gMatch;
-    if (p[0x1E] == 0 && p[0x1A] == 0 && p[0x1B] == 0 && p[0x1C] == 0) {
+    if (((MatchState *)p)->unk1E == 0 && ((MatchState *)p)->strikes == 0 && ((MatchState *)p)->balls == 0 && ((MatchState *)p)->outs == 0) {
         return 1;
     }
     return 0;
@@ -52,7 +55,7 @@ static inline s32 fn_1_368984_check(void) {
     u8 *p = ((void *)gField);
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (*(s16 *)(p + i * 0xAC + 0x2262) < 0) {
+        if (((FieldPlay *)p)->runner[i].flags < 0) {
             return 0;
         }
     }
@@ -118,37 +121,37 @@ void *fn_1_337A08(void *arg0) {
     extern void *lbl_1_data_126198[];
     extern void __construct_array(void *, void *, void *, s32, s32);
     MenuScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_126198);
-    Picture_Create((u8 *)arg0 + 0x2940);
-    *(s32 *)((u8 *)arg0 + 0x2A40) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2A44) = 0;
-    __construct_array((u8 *)arg0 + 0x2A60, Picture_Create, Picture_Destroy, 0x100, 5);
-    __construct_array((u8 *)arg0 + 0x2F70, Picture_Create, Picture_Destroy, 0x100, 3);
-    __construct_array((u8 *)arg0 + 0x3270, Picture_Create, Picture_Destroy, 0x100, 3);
-    *(s32 *)((u8 *)arg0 + 0x3570) = 0;
-    Picture_Create((u8 *)arg0 + 0x3580);
-    *(s32 *)((u8 *)arg0 + 0x3680) = 0;
-    Picture_Create((u8 *)arg0 + 0x3690);
-    Picture_Create((u8 *)arg0 + 0x3790);
-    *(s32 *)((u8 *)arg0 + 0x3890) = 0;
-    *(s32 *)((u8 *)arg0 + 0x38A4) = 0;
+    ((HomeRunResultScreen *)arg0)->unk0 = ((u8 *)lbl_1_data_126198);
+    Picture_Create(((HomeRunResultScreen *)arg0)->obj2940);
+    ((HomeRunResultScreen *)arg0)->unk2A40 = 0;
+    ((HomeRunResultScreen *)arg0)->unk2A44 = 0;
+    __construct_array(((HomeRunResultScreen *)arg0)->obj2A60, Picture_Create, Picture_Destroy, 0x100, 5);
+    __construct_array(((HomeRunResultScreen *)arg0)->obj2F70, Picture_Create, Picture_Destroy, 0x100, 3);
+    __construct_array(((HomeRunResultScreen *)arg0)->obj3270, Picture_Create, Picture_Destroy, 0x100, 3);
+    *(s32 *)&((HomeRunResultScreen *)arg0)->unk3570 = 0;
+    Picture_Create(((HomeRunResultScreen *)arg0)->obj3580);
+    *(s32 *)&((HomeRunResultScreen *)arg0)->unk3680 = 0;
+    Picture_Create(((HomeRunResultScreen *)arg0)->obj3690);
+    Picture_Create(((HomeRunResultScreen *)arg0)->obj3790);
+    *(s32 *)&((HomeRunResultScreen *)arg0)->unk3890 = 0;
+    ((HomeRunResultScreen *)arg0)->unk38A4 = 0;
     *(s32 *)((u8 *)arg0 + 0x38A8) = 0;
     *(s32 *)((u8 *)arg0 + 0x38AC) = 0;
     *(s32 *)((u8 *)arg0 + 0x38B0) = 0;
     *(s32 *)((u8 *)arg0 + 0x38B4) = 0;
     *(s32 *)((u8 *)arg0 + 0x38B8) = 0;
     *(s32 *)((u8 *)arg0 + 0x38BC) = 0;
-    *(u8 *)((u8 *)arg0 + 0x2938) = 0;
-    *(u8 *)((u8 *)arg0 + 0x2939) = 0;
-    *(u8 *)((u8 *)arg0 + 0x293A) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2A48) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2A4C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2A50) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2A54) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2A58) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2F60) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2F64) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2F68) = 0;
+    ((HomeRunResultScreen *)arg0)->unk2938 = 0;
+    ((HomeRunResultScreen *)arg0)->unk2939 = 0;
+    ((HomeRunResultScreen *)arg0)->unk293A = 0;
+    *(s32 *)&((HomeRunResultScreen *)arg0)->unk2A48 = 0;
+    ((HomeRunResultScreen *)arg0)->unk2A4C = 0;
+    ((HomeRunResultScreen *)arg0)->unk2A50 = 0;
+    ((HomeRunResultScreen *)arg0)->unk2A54 = 0;
+    ((HomeRunResultScreen *)arg0)->unk2A58 = 0;
+    *(s32 *)&((HomeRunResultScreen *)arg0)->unk2F60 = 0;
+    ((HomeRunResultScreen *)arg0)->unk2F64 = 0;
+    ((HomeRunResultScreen *)arg0)->unk2F68 = 0;
     return arg0;
 }
 #pragma cplusplus on
@@ -168,7 +171,7 @@ extern "C" void *fn_1_337B2C(u8 *self, s32 flag) {
     u32 i;
     u32 j;
     if (self != 0) {
-        *(void **)self = (void *)((u8 *)lbl_1_data_126198);
+        ((HomeRunResultScreen *)self)->unk0 = (void *)((u8 *)lbl_1_data_126198);
         DEL(0x2a40);
         DEL(0x2a44);
         for (i = 0, off = 0; i < 5; i++, off += 4) {
@@ -252,39 +255,39 @@ void fn_1_337F38(u8 *self) {
     u32 changed = 0;
     ((void (*)(u8 *))Screen_Update)(self);
     if ((((u32 (*)(void))Engine_GetFrameCount)() & 7) == 0) {
-        if (self[0x2938] != 0) {
+        if (((HomeRunResultScreen *)self)->unk2938 != 0) {
             SHOW(0x2F70);
             SHOW(0x3270);
         }
-        if (self[0x2939] != 0) {
+        if (((HomeRunResultScreen *)self)->unk2939 != 0) {
             SHOW(0x3070);
             SHOW(0x3370);
         }
-        if (self[0x293A] != 0) {
+        if (((HomeRunResultScreen *)self)->unk293A != 0) {
             SHOW(0x3170);
             SHOW(0x3470);
         }
     }
     if (Input_IsLeftPressed(0) != 0) {
-        if (--SEL < 0) {
-            SEL = 3;
+        if (--((HomeRunResultScreen *)self)->unk38A4 < 0) {
+            ((HomeRunResultScreen *)self)->unk38A4 = 3;
         }
         changed = 1;
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsRightPressed(0) != 0) {
-        if (++SEL >= 4) {
-            SEL = 0;
+        if (++((HomeRunResultScreen *)self)->unk38A4 >= 4) {
+            ((HomeRunResultScreen *)self)->unk38A4 = 0;
         }
         changed = 1;
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
     if (((s32 (*)(s32))Input_IsAcceptPressed)(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        V10_337F38(*(void **)(self + 0x3890), 0);
-        switch (SEL) {
+        V10_337F38(((HomeRunResultScreen *)self)->unk3890, 0);
+        switch (((HomeRunResultScreen *)self)->unk38A4) {
         case 0:
-            *(u16 *)(gAtBat + 0x37C0A) = *(u16 *)((u8 *)HomeRunMode_GetRankingEntry(0) + 0x18);
-            gAtBat[0x37C0C] = HomeRunMode_GetRanking()[0x1A];
+            ((AtBatState *)gAtBat)->mostHomeRuns = *(u16 *)((u8 *)HomeRunMode_GetRankingEntry(0) + 0x18);
+            ((AtBatState *)gAtBat)->longestHomeRun = HomeRunMode_GetRanking()[0x1A];
             ((void (*)(void *, s32))Scene_ForgetAfter)(Scene_GetManager(), 0x39);
             VC0_337F38(self, 0x199, 0);
             break;
@@ -298,7 +301,7 @@ void fn_1_337F38(u8 *self) {
             VC0_337F38(self, 0x39, 0);
             break;
         case 3:
-            if (self[0x2938] != 0 || self[0x2939] != 0) {
+            if (((HomeRunResultScreen *)self)->unk2938 != 0 || ((HomeRunResultScreen *)self)->unk2939 != 0) {
                 ((void (*)(void *, s32))Scene_ForgetAfter)(Scene_GetManager(), 0x37);
                 VC0_337F38(self, 0x3B, 0);
             } else {
@@ -309,13 +312,13 @@ void fn_1_337F38(u8 *self) {
         }
         Screen_SetState(self, 7);
     } else if (((s32 (*)(s32))Input_IsCancelPressed)(0) != 0) {
-        if (SEL != 3) {
-            SEL = 3;
+        if (((HomeRunResultScreen *)self)->unk38A4 != 3) {
+            ((HomeRunResultScreen *)self)->unk38A4 = 3;
             changed = 1;
         } else {
-            SEL = 3;
-            V10_337F38(*(void **)(self + 0x3890), 0);
-            if (self[0x2938] != 0 || self[0x2939] != 0) {
+            ((HomeRunResultScreen *)self)->unk38A4 = 3;
+            V10_337F38(((HomeRunResultScreen *)self)->unk3890, 0);
+            if (((HomeRunResultScreen *)self)->unk2938 != 0 || ((HomeRunResultScreen *)self)->unk2939 != 0) {
                 ((void (*)(void *, s32))Scene_ForgetAfter)(Scene_GetManager(), 0x37);
                 VC0_337F38(self, 0x3B, 0);
             } else {
@@ -327,8 +330,8 @@ void fn_1_337F38(u8 *self) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     }
     if (changed == 1) {
-        s16 *r = Layout_GetPlace(FILE_env_homerun_result, ((s32 *)(self + 0x3894))[SEL]);
-        StretchFrame_SetPos(*(void **)(self + 0x3890), r[0], r[1]);
+        s16 *r = Layout_GetPlace(FILE_env_homerun_result, ((s32 *)((u8 *)&((HomeRunResultScreen *)self)->unk3894))[((HomeRunResultScreen *)self)->unk38A4]);
+        StretchFrame_SetPos(((HomeRunResultScreen *)self)->unk3890, r[0], r[1]);
     }
 }
 #pragma inline_depth(smart)
@@ -375,10 +378,10 @@ extern "C" void fn_1_3383F0(void *self_) {
     T5_3383F0 t5 = lbl_1_rodata_26A80;
     T16_3383F0 t16 = lbl_1_rodata_26A98;
     s32 c = lbl_1_rodata_26A94[0];
-    *(s32 *)(self + 0x3894) = 0x400000cc;
-    *(s32 *)(self + 0x3898) = 0x400000d0;
-    *(s32 *)(self + 0x389c) = 0x400000d4;
-    *(s32 *)(self + 0x38a0) = 0x400000d8;
+    ((HomeRunResultScreen *)self)->unk3894 = 0x400000cc;
+    ((HomeRunResultScreen *)self)->unk3898 = 0x400000d0;
+    ((HomeRunResultScreen *)self)->unk389C = 0x400000d4;
+    ((HomeRunResultScreen *)self)->unk38A0 = 0x400000d8;
     ((void (*)(void *, s32))Screen_AddHelpItem)(self, 0);
     ((void (*)(void *, s32))Screen_AddHelpItem)(self, 1);
     ((void (*)(void *, s32, s32))Screen_AddHelpButton)(self, 0xf, 4);
@@ -433,27 +436,27 @@ extern "C" void fn_1_3383F0(void *self_) {
     AC(*(void **)(self + 0x38bc));
     (*(V3383F0 **)(self + 0x38bc))->vf3C(488.0f, 101.0f);
     A7(*(void **)(self + 0x38bc), s);
-    *(void **)(self + 0x3570) = NEW;
-    R44(*(void **)(self + 0x3570), t5.a[1]);
-    E254(self + 0x3580, R708(*(void **)(self + 0x3570)));
+    ((HomeRunResultScreen *)self)->unk3570 = NEW;
+    R44(((HomeRunResultScreen *)self)->unk3570, t5.a[1]);
+    E254(((HomeRunResultScreen *)self)->obj3580, R708(((HomeRunResultScreen *)self)->unk3570));
     AC(self + 0x3580);
     BC(self + 0x3580, G10(0xa));
     SPR(self + 0x3580);
     s = LY(t16.a[3]);
-    ((void (*)(void *, s32, void *))Picture_Load)(self + 0x2940, FILE_env_homerun_parts,
+    ((void (*)(void *, s32, void *))Picture_Load)(((HomeRunResultScreen *)self)->obj2940, FILE_env_homerun_parts,
         ((void *(*)(u8))HomeRunMode_GetTeamPicture)(A10[0x1c]));
     AC(self + 0x2940);
     BC(self + 0x2940, G10(0xa));
     A7(self + 0x2940, s);
     SPR(self + 0x2940);
     s = LY(t16.a[9]);
-    AC(self + 0x3790);
+    AC(((HomeRunResultScreen *)self)->obj3790);
     BC(self + 0x3790, ((void *(*)(void *))fn_1_CC724)(self));
     A7(self + 0x3790, s);
     SPR(self + 0x3790);
-    *(void **)(self + 0x3680) = NEW;
-    R44(*(void **)(self + 0x3680), t5.a[2]);
-    E254(self + 0x3690, R708(*(void **)(self + 0x3680)));
+    ((HomeRunResultScreen *)self)->unk3680 = NEW;
+    R44(((HomeRunResultScreen *)self)->unk3680, t5.a[2]);
+    E254(((HomeRunResultScreen *)self)->obj3690, R708(((HomeRunResultScreen *)self)->unk3680));
     AC(self + 0x3690);
     BC(self + 0x3690, G10(0xb));
     SPR(self + 0x3690);
@@ -508,12 +511,12 @@ extern "C" void fn_1_3383F0(void *self_) {
     (*(O3383F0 **)(self + 0x38b8))->vf10(1);
     s = LY(t16.a[11]);
     A7(*(void **)(self + 0x38b8), s);
-    *(void **)(self + 0x3890) = ((void *(*)(void *, s32))StretchFrame_New)(G10(0xb), 0);
-    AC(*(void **)(self + 0x3890));
-    ((void (*)(void *, f32, f32))StretchFrame_SetInnerSize)(*(void **)(self + 0x3890), 107.0f, 69.0f);
-    (*(O3383F0 **)(self + 0x3890))->vf10(1);
-    s = LY(t16.a[12 + *(s32 *)(self + 0x38a4)]);
-    ((void (*)(void *, f32, f32))StretchFrame_SetPos)(*(void **)(self + 0x3890), s[0], s[1]);
+    ((HomeRunResultScreen *)self)->unk3890 = ((void *(*)(void *, s32))StretchFrame_New)(G10(0xb), 0);
+    AC(((HomeRunResultScreen *)self)->unk3890);
+    ((void (*)(void *, f32, f32))StretchFrame_SetInnerSize)(((HomeRunResultScreen *)self)->unk3890, 107.0f, 69.0f);
+    ((O3383F0 *)((HomeRunResultScreen *)self)->unk3890)->vf10(1);
+    s = LY(t16.a[12 + ((HomeRunResultScreen *)self)->unk38A4]);
+    ((void (*)(void *, f32, f32))StretchFrame_SetPos)(((HomeRunResultScreen *)self)->unk3890, s[0], s[1]);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -538,7 +541,7 @@ void fn_1_338EFC(void * self_) {
     if (HomeRunMode_BeatsRecord(self, ((u8 *)HomeRunMode_GetRankingEntry(0xA))[0x1C], 4, 0) != 0) {
         HomeRunMode_PlaceRecord(self, ((u8 *)HomeRunMode_GetRankingEntry(0xA))[0x1C], 4);
         v = 1;
-        self[0x293A] = v;
+        ((HomeRunResultScreen *)self)->unk293A = v;
         HomeRunMode_GetSettings()[0x14] = v;
     }
     if (HomeRunMode_BeatsRecord(self, ((u8 *)HomeRunMode_GetRankingEntry(0xA))[0x1C], 2, 0) != 0) {
@@ -558,7 +561,7 @@ void fn_1_338EFC(void * self_) {
             HomeRunMode_PlaceRecord(self, i, 0);
             if (i == 0) {
                 v = 1;
-                self[0x2938] = v;
+                ((HomeRunResultScreen *)self)->unk2938 = v;
                 HomeRunMode_GetSettings()[0x14] = v;
             }
             v = i;
@@ -571,7 +574,7 @@ void fn_1_338EFC(void * self_) {
             HomeRunMode_PlaceRecord(self, i, 1);
             if (i == 0) {
                 v = 1;
-                self[0x2939] = v;
+                ((HomeRunResultScreen *)self)->unk2939 = v;
                 HomeRunMode_GetSettings()[0x14] = v;
             }
             v = i;
@@ -687,8 +690,8 @@ void HomeRunMode_PlaceRecord(void *arg0, s32 index, s32 type) {
 void HomeRunMode_StoreTry(void)
 {
     extern u8 *gAtBat;
-    *(u16 *)((u8 *)HomeRunMode_GetRankingEntry(10) + 0x18) = *(u16 *)(gAtBat + 0x37C0E);
-    *((u8 *)HomeRunMode_GetRankingEntry(10) + 0x1A) = *(gAtBat + 0x37C10);
+    *(u16 *)((u8 *)HomeRunMode_GetRankingEntry(10) + 0x18) = ((AtBatState *)gAtBat)->homeRuns;
+    *((u8 *)HomeRunMode_GetRankingEntry(10) + 0x1A) = ((AtBatState *)gAtBat)->longestToday;
     *(u32 *)((u8 *)HomeRunMode_GetRankingEntry(10) + 0x20) = *(u32 *)HomeRunMode_GetCurrentResult();
 }
 

@@ -1,5 +1,10 @@
 /* PlayerScoreList, Life and LifeSaveCard. Code from 0x4C4620 to 0x4C6068 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/life/life_retirement_scene_data.h"
+#include "game/life/life_save_card_data.h"
+#include "game/life/life_stat_line_data.h"
+#include "game/life/player_score_list_data.h"
 #include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
@@ -35,17 +40,6 @@
 inline void operator delete(void *p) { Memory_Delete(p); }
 #pragma cplusplus reset
 
-/* Player Score List: 0x50C bytes. */
-typedef struct PlayerScoreList {
-    /* 000 */ void *vtable;
-    /* 004 */ s32 unk4;
-    /* 008 */ s32 unk8;
-    /* 00C */ s32 unkC;
-    u8 pad10[0x4];
-    /* 014 */ void *unk14;
-    /* 018 */ void *unk18;
-    u8 pad1C[0x4F0];
-} PlayerScoreList;
 extern u32 Roster_GetSlotPitcherRole(void *p);
 extern s32 Season_GetMonth(void *arg0);
 extern s32 PlayerRanking_GetPlayer(void *, s32);
@@ -209,10 +203,10 @@ extern u16 Life_GetPlayerId(void);
 /* Frees what the retirement scene made and deletes it. */
 u8 *LifeRetirementScene_Delete(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Scene_Destroy(arg0 + 0x1AA0, -1);
-        RecordedCamera_Destroy(arg0 + 0x1A10, -1);
+        Scene_Destroy(&((LifeRetirementScene *)arg0)->scene1AA0, -1);
+        RecordedCamera_Destroy(((LifeRetirementScene *)arg0)->recordedCamera, -1);
         if (arg0 != 0) {
-            ModelSet_Destroy(arg0 + 0x70, -1);
+            ModelSet_Destroy(((LifeRetirementScene *)arg0)->obj70, -1);
             UpdateTask_Destroy(arg0, 0);
         }
         if (arg1 > 0) Memory_Delete(arg0);
@@ -583,18 +577,18 @@ s32 Life_IsPlayingWell(void)
 }
 
 int LifeStatLine_IsPlayed(void *arg0) {
-    return ((*(u32 *)((char *)arg0 + 4) >> 2) & 0x3FF) != 0;
+    return ((((LifeStatLine *)arg0)->unk4 >> 2) & 0x3FF) != 0;
 }
 
 extern u32 LifeStatLine_GetAtBats(void*);
-u32 LifeStatLine_GetAtBats(void *arg0) { return *(u32 *)arg0 >> 22; }
+u32 LifeStatLine_GetAtBats(void *arg0) { return ((LifeStatLine *)arg0)->unk0 >> 22; }
 
 extern u32 LifeStatLine_GetHits(void*);
-u32 LifeStatLine_GetHits(void *arg0) { return (*(u32 *)arg0 >> 12) & 0x3FF; }
+u32 LifeStatLine_GetHits(void *arg0) { return (((LifeStatLine *)arg0)->unk0 >> 12) & 0x3FF; }
 
 unsigned int LifeStatLine_GetRunsBattedIn(unsigned int* arg0);
 unsigned int LifeStatLine_GetRunsBattedIn(unsigned int* arg0) {
-    return arg0[1] >> 22;
+    return (unsigned int)((LifeStatLine *)arg0)->unk4 >> 22;
 }
 
 extern int Math_LimitRange(int, int, int);
@@ -722,11 +716,11 @@ void *PlayerScoreList_Init(void *);
 void *PlayerScoreList_InitBlock(void *);
 void *PlayerScoreList_Init(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_13EB84);
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    PlayerScoreList_InitBlock((char *)arg0 + 0x10);
+    *(u32 *)&((PlayerScoreList *)fields)->vtable = (u32)((u8 *)lbl_1_data_13EB84);
+    ((PlayerScoreList *)fields)->entrieCount = 0;
+    *(u32 *)&((PlayerScoreList *)fields)->unk8 = 1;
+    ((PlayerScoreList *)fields)->unkC = 0;
+    PlayerScoreList_InitBlock(((PlayerScoreList *)arg0)->playerScoreList);
     return arg0;
 }
 
@@ -734,11 +728,11 @@ int PlayerScoreList_Clear(void *);
 void *PlayerScoreList_DestroyBlock(void *, s32);
 void *PlayerScoreList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_13EB84);
+        ((PlayerScoreList *)arg0)->vtable = ((u8 *)lbl_1_data_13EB84);
         PlayerScoreList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        PlayerScoreList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((PlayerScoreList *)arg0)->unk18) + 4) = 0;
+        ((PlayerScoreList *)arg0)->unk18 = 0;
+        PlayerScoreList_DestroyBlock(((PlayerScoreList *)arg0)->playerScoreList, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -756,7 +750,7 @@ int PlayerScoreList_AddBlock(void *arg0);
 
 int PlayerScoreList_Append(void *arg0, void *arg1) {
     PlayerScoreEntry_Copy((Elem4C5768 *)((char *)((PlayerScoreList *)arg0)->unk18 + ((PlayerScoreList *)arg0)->unkC * 0x14 + 12), (Elem4C5768 *)arg1);
-    ((PlayerScoreList *)arg0)->unk4 += 1;
+    *(s32 *)&((PlayerScoreList *)arg0)->entrieCount += 1;
     ((PlayerScoreList *)arg0)->unkC += 1;
     if (((PlayerScoreList *)arg0)->unkC >= 0x40) {
         PlayerScoreList_AddBlock(arg0);
@@ -767,16 +761,16 @@ int PlayerScoreList_Append(void *arg0, void *arg1) {
 #pragma cplusplus on
 extern "C" int PlayerScoreList_Clear(void *arg0) {
     Unk4C0398 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Unk4C0398 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((PlayerScoreList *)arg0)->unk18) + 4) = 0;
+    ((PlayerScoreList *)arg0)->unk18 = 0;
+    p = ((Unk4C0398 *)((PlayerScoreList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((PlayerScoreList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((PlayerScoreList *)arg0)->unk14 = (char *)arg0 + 0x10;
-    ((PlayerScoreList *)arg0)->unk4 = 0;
-    ((PlayerScoreList *)arg0)->unk8 = 1;
+    ((PlayerScoreList *)arg0)->unk18 = ((PlayerScoreList *)arg0)->playerScoreList;
+    ((PlayerScoreList *)arg0)->unk14 = ((PlayerScoreList *)arg0)->playerScoreList;
+    ((PlayerScoreList *)arg0)->entrieCount = 0;
+    *(s32 *)&((PlayerScoreList *)arg0)->unk8 = 1;
     ((PlayerScoreList *)arg0)->unkC = 0;
     return 1;
 }
@@ -790,11 +784,11 @@ int PlayerScoreList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((PlayerScoreList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
+    ((PlayerScoreList *)node)->unk8 = ((PlayerScoreList *)arg0)->unk18;
+    ((PlayerScoreList *)node)->entrieCount = ((PlayerScoreList *)arg0)->playerScoreList;
     *(void **)((char *)((PlayerScoreList *)arg0)->unk18 + 4) = node;
     ((PlayerScoreList *)arg0)->unk18 = node;
-    ((PlayerScoreList *)arg0)->unk8 += 1;
+    *(s32 *)&((PlayerScoreList *)arg0)->unk8 += 1;
     ((PlayerScoreList *)arg0)->unkC = 0;
     return 1;
 }
@@ -812,28 +806,28 @@ extern void *LifeSaveCard_Create(void *);
 extern void LifeSaveCard_InitValues(void *, void *);
 extern void LifeSaveCard_BuildParts(void *);
 void *PlayerScoreList_InitBlock(void *arg0) {
-    char *end = (char *)arg0 + 0x50c;
-    char *p = (char *)arg0 + 0xc;
+    char *end = (void *)((PlayerScoreList *)arg0)->obj50C;
+    char *p = (void *)&((PlayerScoreList *)arg0)->unkC;
     ((PlayerScoreList *)arg0)->vtable = ((u32 *)lbl_1_data_13EB90);
     do {
         PlayerScoreEntry_Init(p, 0, 0);
         p += 0x14;
     } while (p < end);
-    ((PlayerScoreList *)arg0)->unk8 = (s32)arg0;
-    ((PlayerScoreList *)arg0)->unk4 = (s32)arg0;
+    *(s32 *)&((PlayerScoreList *)arg0)->unk8 = (s32)arg0;
+    *(s32 *)&((PlayerScoreList *)arg0)->entrieCount = (s32)arg0;
     return arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *PlayerScoreList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Unk4C0398 *obj = *(Unk4C0398 **)((char *)arg0 + 4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_13EB90);
+        Unk4C0398 *obj = ((Unk4C0398 *)((PlayerScoreList *)arg0)->entrieCount);
+        ((PlayerScoreList *)arg0)->vtable = ((u32 *)lbl_1_data_13EB90);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(Unk4C0398 **)((char *)arg0 + 4) = 0;
+            ((PlayerScoreList *)arg0)->entrieCount = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -859,34 +853,34 @@ void *LifeSaveCard_Create(void *arg0) {
     u8 *p = arg0;
     Pane_Create(arg0);
     *(void **)arg0 = lbl_1_data_13ECE8;
-    *(u32 *)(p + 0x110) = 0;
-    *(u32 *)(p + 0x114) = 0;
-    *(u32 *)(p + 0x118) = 0;
-    *(u32 *)(p + 0x11C) = 0;
-    *(u32 *)(p + 0x120) = 0;
-    *(u32 *)(p + 0x124) = 0;
-    *(u32 *)(p + 0x128) = 0;
-    *(u32 *)(p + 0x12C) = 0;
-    *(u32 *)(p + 0x130) = 0;
-    *(u32 *)(p + 0x134) = 0;
-    *(u32 *)(p + 0x138) = 0;
-    *(u32 *)(p + 0x14C) = 0;
-    Picture_Create(p + 0x150);
-    Picture_Create(p + 0x250);
-    Picture_Create(p + 0x350);
-    Picture_Create(p + 0x450);
-    Picture_Create(p + 0x550);
-    Picture_Create(p + 0x650);
-    Picture_Create(p + 0x750);
-    Picture_Create(p + 0x850);
-    Picture_Create(p + 0x950);
-    Picture_Create(p + 0xA50);
-    Picture_Create(p + 0xB50);
-    TeamCellHolder_Init(p + 0xC5C, 0);
-    *(u32 *)(p + 0x13C) = 0;
-    *(u32 *)(p + 0x140) = 0;
-    *(u32 *)(p + 0x144) = 0;
-    *(u32 *)(p + 0x148) = 0;
+    ((LifeSaveCard *)p)->unk110 = 0;
+    ((LifeSaveCard *)p)->surfBuilder114 = 0;
+    ((LifeSaveCard *)p)->surfBuilder118 = 0;
+    ((LifeSaveCard *)p)->surfBuilder11C = 0;
+    ((LifeSaveCard *)p)->unk120 = 0;
+    ((LifeSaveCard *)p)->unk124 = 0;
+    ((LifeSaveCard *)p)->unk128 = 0;
+    ((LifeSaveCard *)p)->unk12C = 0;
+    ((LifeSaveCard *)p)->unk130 = 0;
+    ((LifeSaveCard *)p)->unk134 = 0;
+    ((LifeSaveCard *)p)->unk138 = 0;
+    ((LifeSaveCard *)p)->unk14C = 0;
+    Picture_Create(&((LifeSaveCard *)p)->picture150);
+    Picture_Create(&((LifeSaveCard *)p)->picture250);
+    Picture_Create(&((LifeSaveCard *)p)->picture350);
+    Picture_Create(&((LifeSaveCard *)p)->picture450);
+    Picture_Create(&((LifeSaveCard *)p)->picture550);
+    Picture_Create(&((LifeSaveCard *)p)->picture650);
+    Picture_Create(&((LifeSaveCard *)p)->picture750);
+    Picture_Create(&((LifeSaveCard *)p)->picture850);
+    Picture_Create(&((LifeSaveCard *)p)->picture950);
+    Picture_Create(&((LifeSaveCard *)p)->pictureA50);
+    Picture_Create(&((LifeSaveCard *)p)->pictureB50);
+    TeamCellHolder_Init(&((LifeSaveCard *)p)->teamCell, 0);
+    ((LifeSaveCard *)p)->unk13C = 0;
+    ((LifeSaveCard *)p)->unk140 = 0;
+    ((LifeSaveCard *)p)->unk144 = 0;
+    ((LifeSaveCard *)p)->unk148 = 0;
     return arg0;
 }
 #pragma opt_common_subs off
@@ -920,19 +914,19 @@ extern "C" void *LifeSaveCard_Destroy(S4C5A1C *self, s32 arg1) {
         KILL(self->p[9])
         KILL(self->p[10])
         KILL(self->r)
-        for (i = 0; i < 4; i++) { k = (u16)i * 4; KILL(*(V4C5A1C **)((u8 *)self + k + 0x13c)) }
-        TeamCellHolder_Destroy((u8 *)self + 0xc5c, -1);
-        Picture_Destroy((u8 *)self + 0xb50, -1);
-        Picture_Destroy((u8 *)self + 0xa50, -1);
-        Picture_Destroy((u8 *)self + 0x950, -1);
-        Picture_Destroy((u8 *)self + 0x850, -1);
-        Picture_Destroy((u8 *)self + 0x750, -1);
-        Picture_Destroy((u8 *)self + 0x650, -1);
-        Picture_Destroy((u8 *)self + 0x550, -1);
-        Picture_Destroy((u8 *)self + 0x450, -1);
-        Picture_Destroy((u8 *)self + 0x350, -1);
-        Picture_Destroy((u8 *)self + 0x250, -1);
-        Picture_Destroy((u8 *)self + 0x150, -1);
+        for (i = 0; i < 4; i++) { k = (u16)i * 4; KILL(*(V4C5A1C **)((u8 *)self + k + OFFSET_OF(LifeSaveCard, unk13C))) }
+        TeamCellHolder_Destroy(&((LifeSaveCard *)self)->teamCell, -1);
+        Picture_Destroy(&((LifeSaveCard *)self)->pictureB50, -1);
+        Picture_Destroy(&((LifeSaveCard *)self)->pictureA50, -1);
+        Picture_Destroy(&((LifeSaveCard *)self)->picture950, -1);
+        Picture_Destroy(&((LifeSaveCard *)self)->picture850, -1);
+        Picture_Destroy(&((LifeSaveCard *)self)->picture750, -1);
+        Picture_Destroy(&((LifeSaveCard *)self)->picture650, -1);
+        Picture_Destroy(&((LifeSaveCard *)self)->picture550, -1);
+        Picture_Destroy(&((LifeSaveCard *)self)->picture450, -1);
+        Picture_Destroy(&((LifeSaveCard *)self)->picture350, -1);
+        Picture_Destroy(&((LifeSaveCard *)self)->picture250, -1);
+        Picture_Destroy(&((LifeSaveCard *)self)->picture150, -1);
         Pane_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
     }
@@ -960,24 +954,24 @@ void LifeSaveCard_InitValues(void *p, void *q) {
     d[7] = *s++;
     d[8] = *s++;
     d[9] = *s++;
-    memcpy(arg0 + 0xE0, buf, 20);
-    *(u16 *)(arg0 + 0xDE) = arg1;
-    arg0[0xDD] = 0;
-    arg0[0xDC] = 1;
-    *(u16 *)(arg0 + 0xF4) = 0;
-    *(u16 *)(arg0 + 0xF6) = 0;
-    *(u16 *)(arg0 + 0xF8) = 0;
-    *(u16 *)(arg0 + 0xFC) = 0;
-    *(u16 *)(arg0 + 0xFA) = 0;
-    *(u16 *)(arg0 + 0xFE) = 0;
-    *(u16 *)(arg0 + 0x100) = 0;
-    *(u16 *)(arg0 + 0x102) = 0;
-    *(u16 *)(arg0 + 0x104) = 0;
-    *(u16 *)(arg0 + 0x106) = 0;
-    *(u16 *)(arg0 + 0x108) = 0;
-    *(u16 *)(arg0 + 0x10A) = 0;
-    *(u16 *)(arg0 + 0x10C) = 0;
-    *(u16 *)(arg0 + 0x10E) = 0;
+    memcpy(((LifeSaveCard *)arg0)->objE0, buf, 20);
+    ((LifeSaveCard *)arg0)->unkDE = arg1;
+    ((LifeSaveCard *)arg0)->unkDD = 0;
+    ((LifeSaveCard *)arg0)->unkDC = 1;
+    ((LifeSaveCard *)arg0)->unkF4 = 0;
+    ((LifeSaveCard *)arg0)->unkF6 = 0;
+    ((LifeSaveCard *)arg0)->unkF8 = 0;
+    ((LifeSaveCard *)arg0)->unkFC = 0;
+    ((LifeSaveCard *)arg0)->unkFA = 0;
+    ((LifeSaveCard *)arg0)->unkFE = 0;
+    ((LifeSaveCard *)arg0)->unk100 = 0;
+    ((LifeSaveCard *)arg0)->unk102 = 0;
+    ((LifeSaveCard *)arg0)->unk104 = 0;
+    ((LifeSaveCard *)arg0)->unk106 = 0;
+    ((LifeSaveCard *)arg0)->unk108 = 0;
+    ((LifeSaveCard *)arg0)->unk10A = 0;
+    ((LifeSaveCard *)arg0)->unk10C = 0;
+    ((LifeSaveCard *)arg0)->unk10E = 0;
 }
 typedef struct {
     u32 f0a : 12, f0b : 10, f0c : 10;
@@ -1030,7 +1024,7 @@ void LifeSaveCard_SetSave(S4C5E44 *self, s32 id, D4C5E44 *d, s32 flag) {
 }
 
 int LifeSaveCard_HasSave(u8 *arg0) {
-    if (arg0[0xDC] == 0 && arg0[0xDD] == 0) return 1;
+    if (((LifeSaveCard *)arg0)->unkDC == 0 && ((LifeSaveCard *)arg0)->unkDD == 0) return 1;
     return 0;
 }
 

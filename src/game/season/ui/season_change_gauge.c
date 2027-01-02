@@ -1,5 +1,6 @@
 /* SeasonChangeGauge, Roster and GameMode. Code from 0x591BB8 to 0x592DF8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
 #include "game/screen.h"
@@ -183,9 +184,13 @@ s32 GameMode_GetPlayerLeague(void) {
 void GameMode_DressPlayer(void) {
 }
 
+typedef struct Position {
+    /* 0000 */ u8 pad0[0xF9];
+    /* 00F9 */ u8 objF9[0x4];
+} Position;
 s32 Position_IsOutfield(u8 arg0) {
     s32 r = 0;
-    if ((u8)(arg0 + 0xF9) <= 2) {
+    if ((u8)(((Position *)arg0)->objF9) <= 2) {
         r = 1;
     }
     return r;
@@ -379,8 +384,16 @@ void SeasonChangeGauge_SetChange(Self5920C8 *self, s32 flag, f32 a, f32 b) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
+typedef struct SeasonChangeGauge {
+    /* 0000 */ u8 pad0[0xFC];
+    /* 00FC */ u8 objFC[0x10];
+    /* 010C */ u8 obj10C[0x3C];
+    /* 0148 */ u8 unk148;
+    /* 0149 */ u8 unk149;
+    /* 014A */ u8 unk14A;
+} SeasonChangeGauge;
 void SeasonChangeGauge_SetBarFraction(u8 *arg0, s32 arg1, f32 arg2) {
-    *(f32 *)(arg0 + arg1 * 0x18 + 0x10C) = arg2;
+    *(f32 *)(((SeasonChangeGauge *)arg0)->obj10C + arg1 * 0x18) = arg2;
     SeasonGauge_SetBarValue(arg0, arg1, Wrap59257C(arg2));
     SeasonGauge_SetBarVisible(arg0, arg1, 1);
 }
@@ -388,7 +401,7 @@ void SeasonChangeGauge_SetBarFraction(u8 *arg0, s32 arg1, f32 arg2) {
 
 extern void SeasonChangeGauge_AdvanceBars(void *);
 f32 SeasonChangeGauge_GetBarFraction(u8 *arg0, s32 arg1) {
-    return *(f32 *)(arg0 + arg1 * 0x18 + 0x10C);
+    return *(f32 *)(((SeasonChangeGauge *)arg0)->obj10C + arg1 * 0x18);
 }
 
 
@@ -478,16 +491,16 @@ void SeasonChangeGauge_FinishChange(Self59269C *self) {
         SeasonGauge_SetBarVisible((u8 *)self, i, 1);
         self->up = High592924(self, i);
         self->down = Low592924(self, i);
-        SeasonGauge_SetBarValue(self, i, Wrap59269C(((Fade59269C *)((u8 *)self + i * 0x18 + 0xFC))->value));
+        SeasonGauge_SetBarValue(self, i, Wrap59269C(((Fade59269C *)((u8 *)self + i * 0x18 + OFFSET_OF(SeasonChangeGauge, objFC)))->value));
     }
 }
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
 void SeasonChangeGauge_Update(u8 *arg0) {
-    arg0[0x148] = 0;
-    arg0[0x149] = 0;
-    if (arg0[0x14A] != 0) {
+    ((SeasonChangeGauge *)arg0)->unk148 = 0;
+    ((SeasonChangeGauge *)arg0)->unk149 = 0;
+    if (((SeasonChangeGauge *)arg0)->unk14A != 0) {
         SeasonChangeGauge_AdvanceBars(arg0);
     }
     SeasonGauge_Update(arg0);
@@ -528,26 +541,26 @@ void SeasonChangeGauge_AdvanceBars(void *arg0) {
 
 s32 SeasonChangeGauge_HasWrapped(u8 *arg0) {
     s32 ret = 0;
-    if (arg0[0x148] != 0 || arg0[0x149] != 0) {
+    if (((SeasonChangeGauge *)arg0)->unk148 != 0 || ((SeasonChangeGauge *)arg0)->unk149 != 0) {
         ret = 1;
     }
     return ret;
 }
 
 s32 SeasonChangeGauge_HasWrappedUp(u8 *arg0) {
-    return arg0[0x148];
+    return ((SeasonChangeGauge *)arg0)->unk148;
 }
 
 s32 SeasonChangeGauge_HasWrappedDown(u8 *arg0) {
-    return arg0[0x149];
+    return ((SeasonChangeGauge *)arg0)->unk149;
 }
 
 void SeasonChangeGauge_Pause(u8 *arg0) {
-    arg0[0x14A] = 0;
+    ((SeasonChangeGauge *)arg0)->unk14A = 0;
 }
 
 void SeasonChangeGauge_Resume(u8 *arg0) {
-    arg0[0x14A] = 1;
+    ((SeasonChangeGauge *)arg0)->unk14A = 1;
 }
 
 extern void Pane_Update(void *);

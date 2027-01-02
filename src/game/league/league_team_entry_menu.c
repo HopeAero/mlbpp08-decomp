@@ -1,5 +1,7 @@
 /* LeagueTeam, League and LeagueSetupOption. Code from 0x3AE400 to 0x3AF6B4 of ovl_main. */
 #include "common.h"
+#include "game/league/league_setup_option_data.h"
+#include "game/league/league_save_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
@@ -779,9 +781,9 @@ static inline s32 count3AE56C(s32 kind) {
 }
 void LeagueSetupOption_SetValue(u8 *self, s32 idx) {
     s32 v;
-    if (idx < 0 || idx > count3AE56C(*(s32 *)(self + 0xdc))) return;
+    if (idx < 0 || idx > count3AE56C(((LeagueSetupOption *)self)->unkDC)) return;
     v = 0;
-    switch (*(s32 *)(self + 0xdc)) {
+    switch (((LeagueSetupOption *)self)->unkDC) {
     case 0: {
         s32 t[2] = { 0x40000700, 0x40000748 };
         v = t[idx];
@@ -814,8 +816,8 @@ void LeagueSetupOption_SetValue(u8 *self, s32 idx) {
     }
     }
     if (v != 0) {
-        Picture_Load(*(void **)(self + 0xe0), FILE_league_setup, v);
-        *(s32 *)(self + 0xe4) = idx;
+        Picture_Load(((LeagueSetupOption *)self)->unkE0, FILE_league_setup, v);
+        ((LeagueSetupOption *)self)->unkE4 = idx;
     }
 }
 #pragma inline_depth(smart)
@@ -1020,11 +1022,11 @@ u32 Condition_GetListDays(u32 *arg0) {
 }
 
 void League_SetTeamCount(s32 arg0) {
-    *(s32 *)(League_GetState((void *)arg0) + 0x18) = arg0;
+    ((LeagueSeason *)League_GetState((void *)arg0))->teamCount = arg0;
 }
 
 s32 League_GetTeamCount(void *arg0) {
-    return *(s32 *)(League_GetState(arg0) + 0x18);
+    return *(s32 *)&((LeagueSeason *)League_GetState(arg0))->teamCount;
 }
 
 void LeagueTeam_SetTeamId(s32 arg0, s32 arg1) {
@@ -1040,14 +1042,14 @@ s32 LeagueTeam_GetTeamId(void) {
 
 s32 LeagueTeam_GetShortName(void) {
     extern s32 *LeagueTeam_Get();
-    return (s32)LeagueTeam_Get() + 0xc;
+    return (s32)((LeagueTeam *)LeagueTeam_Get())->shortName;
 }
 
 void LeagueTeam_SetSlot(void *arg0, s32 arg1)
 {
     extern s32 *LeagueTeam_Get();
     extern void LeagueTeamSlot_Copy();
-    LeagueTeamSlot_Copy((u8 *)LeagueTeam_Get(arg0) + 0x3C, arg1);
+    LeagueTeamSlot_Copy(((LeagueTeam *)LeagueTeam_Get(arg0))->slot, arg1);
 }
 
 void LeagueTeamSlot_Copy(S3AEEF4 *d, const S3AEEF4 s) {
@@ -1086,11 +1088,11 @@ void LeagueTeamSlot_Copy(S3AEEF4 *d, const S3AEEF4 s) {
 
 /* Finds the saved data of an arrange team that plays in a season or league. */
 void *League_GetTeamSlot(void) {
-    return (char *)LeagueTeam_Get() + 0x3c;
+    return ((LeagueTeam *)LeagueTeam_Get())->slot;
 }
 
 void *LeagueTeam_GetOptions(void) {
-    return (char *)LeagueTeam_Get() + 0x18;
+    return ((LeagueTeam *)LeagueTeam_Get())->options;
 }
 
 #pragma use_lmw_stmw on
@@ -1104,9 +1106,9 @@ void LeagueTeam_GetMatchOptions(void) { fn_1_3AF08C(LeagueTeam_GetOptions()); }
 
 void fn_1_3AF08C(void *arg0) {}
 
-void LeagueTeam_SetCpu(void *arg0, u8 arg1) { *((u8 *)LeagueTeam_Get() + 0x16) = arg1; }
+void LeagueTeam_SetCpu(void *arg0, u8 arg1) { *((u8 *)&((LeagueTeam *)LeagueTeam_Get())->cpu) = arg1; }
 
-s32 LeagueTeam_IsCpu(s32 arg0) { return *((u8 *)LeagueTeam_Get() + 0x16); }
+s32 LeagueTeam_IsCpu(s32 arg0) { return *((u8 *)&((LeagueTeam *)LeagueTeam_Get())->cpu); }
 
 extern void Team_SetTactics();
 extern void Team_GetTactics();

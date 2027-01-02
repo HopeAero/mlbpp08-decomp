@@ -1,5 +1,6 @@
 /* AllStarHeader and AllStarHeading. Code from 0x5C5DB8 to 0x5C6434 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -435,7 +436,8 @@ extern "C" void Window_AddPicture(void *, s32, s32, s32, s32);
 extern "C" void Window_FlushBatch(void *);
 
 typedef struct AllStarHeading {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
 } AllStarHeading;
 extern "C" void AllStarHeading_Build(void *arg0) {
@@ -482,7 +484,8 @@ extern "C" void AllStarHeading_SetPosition(void *arg0, s32 arg1) {
 }
 
 typedef struct AllStarHeader {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ VClsE0 *unkDC;
     /* 00E0 */ u8 padE0[0x4];
     /* 00E4 */ void *unkE4;
@@ -512,9 +515,9 @@ extern "C" void *AllStarHeader_New(void *arg0) {
     void *p = Memory_New(0xF0);
     if (p != 0) {
         Pane_Create(p);
-        *(void **)p = lbl_1_data_150348;
-        __construct_array((u8 *)p + 0xDC, (void *)PictureHolder_InitNull, (void *)PictureHolder_Destroy, 4, 2);
-        *(int *)((u8 *)p + 0xE4) = 0;
+        ((AllStarHeader *)p)->vtable = lbl_1_data_150348;
+        __construct_array((u8 *)&((AllStarHeader *)p)->unkDC, (void *)PictureHolder_InitNull, (void *)PictureHolder_Destroy, 4, 2);
+        *(int *)&((AllStarHeader *)p)->unkE4 = 0;
     }
     if (p != 0) {
         Screen_AttachNode(p, arg0);
@@ -577,8 +580,8 @@ extern "C" void AllStarHeader_ShowVoteStage(u8 *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void AllStarHeader_ShowLeague(u8 *arg0, int arg1) {
     int other = arg1 ? 0 : 1;
-    (*(VCls5BC0 **)(arg0 + 0xDC + arg1 * 4))->vf10(1);
-    (*(VCls5BC0 **)(arg0 + 0xDC + other * 4))->vf10(0);
+    (*(VCls5BC0 * *)((u8 *)&((AllStarHeader *)arg0)->unkDC + arg1 * 4))->vf10(1);
+    (*(VCls5BC0 **)(arg0 + OFFSET_OF(AllStarHeader, unkDC) + other * 4))->vf10(0);
 }
 #pragma cplusplus reset
 

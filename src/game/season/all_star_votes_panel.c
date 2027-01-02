@@ -1,5 +1,7 @@
 /* AllStarVotesPanel, ScriptCmd and ScriptValue. Code from 0x5E3664 to 0x5E4200 of ovl_main. */
 #include "common.h"
+#include "game/season/script_cmd_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -706,7 +708,8 @@ typedef void (Obj5E2E7C::*Obj5E2E7CFn)();
 #pragma scheduling reset
 
 typedef struct AllStarVotesPanel {
-    /* 0000 */ u8 pad0[0x19C];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x198];
     /* 019C */ u8 obj19C[0x38];
     /* 01D4 */ u8 obj1D4[0x38];
     /* 020C */ u8 obj20C[0x4];
@@ -731,7 +734,7 @@ extern void *Picture_Create(void *);
 extern void *lbl_1_data_1520D8[];
 void *AllStarVotesPanel_Create(void *arg0, void *arg1, void *arg2) {
     EventPanel_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1520D8);
+    ((AllStarVotesPanel *)arg0)->vtable = ((u8 *)lbl_1_data_1520D8);
     __construct_array(((AllStarVotesPanel *)arg0)->obj19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 0xE);
     __construct_array(((AllStarVotesPanel *)arg0)->obj1D4, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 0xE);
     PanelHolder_Init(((AllStarVotesPanel *)arg0)->obj20C, 0);
@@ -914,45 +917,45 @@ void AllStarVotesPanel_ShowPage(u8 *self)
         n = j + TalkPanel_GetPage(self) * 4;
         if (((AllStarVotesPanel *)self)->unk68C > n) {
             if (n == 5) {
-                { void *o = (void *)PanelHolder_Access(self + 0x210 + j * 4); p5E3D94(o, ((AllStarVotesPanel *)self)->unk698, ((AllStarVotesPanel *)self)->unk69C); }
-                SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), FILE_season_event_allstar_fun, 0x400015C4);
-                SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), FILE_season_event_allstar_fun, 0x40001760);
+                { void *o = (void *)PanelHolder_Access(((AllStarVotesPanel *)self)->obj210 + j * 4); p5E3D94(o, ((AllStarVotesPanel *)self)->unk698, ((AllStarVotesPanel *)self)->unk69C); }
+                SurfBuilder_AddGroup(ComposedPictureHolder_Get(((AllStarVotesPanel *)self)->obj220 + j * 4), FILE_season_event_allstar_fun, 0x400015C4);
+                SurfBuilder_AddGroup(ComposedPictureHolder_Get(((AllStarVotesPanel *)self)->obj220 + j * 4), FILE_season_event_allstar_fun, 0x40001760);
             } else {
-                { void *o = (void *)PanelHolder_Access(self + 0x210 + j * 4); p5E3D94(o, ((AllStarVotesPanel *)self)->unk690, ((AllStarVotesPanel *)self)->unk694); }
-                SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), FILE_season_event_allstar_fun, 0x40000CF4);
-                SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), FILE_season_event_allstar_fun, 0x4000102C);
+                { void *o = (void *)PanelHolder_Access(((AllStarVotesPanel *)self)->obj210 + j * 4); p5E3D94(o, ((AllStarVotesPanel *)self)->unk690, ((AllStarVotesPanel *)self)->unk694); }
+                SurfBuilder_AddGroup(ComposedPictureHolder_Get(((AllStarVotesPanel *)self)->obj220 + j * 4), FILE_season_event_allstar_fun, 0x40000CF4);
+                SurfBuilder_AddGroup(ComposedPictureHolder_Get(((AllStarVotesPanel *)self)->obj220 + j * 4), FILE_season_event_allstar_fun, 0x4000102C);
             }
-                SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), FILE_season_event_allstar_fun, 0x40001130);
+                SurfBuilder_AddGroup(ComposedPictureHolder_Get(((AllStarVotesPanel *)self)->obj220 + j * 4), FILE_season_event_allstar_fun, 0x40001130);
             {
                 s32 m = (TalkPanel_GetPage(self) * 4 + j) * 4;
                 m += *(s8 *)Text_GetLanguage() * 32;
-                SurfBuilder_AddFromFile(ComposedPictureHolder_Get(self + 0x220 + j * 4), FILE_season_event_allstar_fun,
+                SurfBuilder_AddFromFile(ComposedPictureHolder_Get(((AllStarVotesPanel *)self)->obj220 + j * 4), FILE_season_event_allstar_fun,
                     *(s32 *)((u8 *)lbl_1_data_152098 + m));
             }
             k = 3;
             if (n == 5) k = 5;
             for (s = 0; s < k; i++, s++) {
                 u8 *p = (u8 *)AllStar_GetCandidate(x, n, s + 1);
-                Screen_AttachNode((void *)PlayerRowHolder_Get(self + 0x19C + i * 4), (void *)PanelHolder_Get(self + 0x210 + j * 4));
-                Pane_SetRoot((void *)PlayerRowHolder_Get(self + 0x19C + i * 4), 0);
-                ((void (*)(s32, f32, f32))Pane_SetPosXY)(PlayerRowHolder_Get(self + 0x19C + i * 4), (*(f32 *)lbl_1_rodata_3D828), s * ((AllStarVotesPanel *)self)->unk684);
-                PlayerNameCard_ShowRecord(PlayerRowHolder_Get(self + 0x19C + i * 4), p);
-                s5E3D94((void *)PlayerRowHolder_Get(self + 0x19C + i * 4), 1);
-                Screen_AttachNode((void *)NumberTextHolder_Access(self + 0x1D4 + i * 4), (void *)PanelHolder_Get(self + 0x210 + j * 4));
-                Pane_SetRoot((void *)NumberTextHolder_Access(self + 0x1D4 + i * 4), 0);
-                ((void (*)(s32, f32, f32))Pane_SetPosXY)(NumberTextHolder_Access(self + 0x1D4 + i * 4), ((AllStarVotesPanel *)self)->unk688, ((AllStarVotesPanel *)self)->unk68A + s * ((AllStarVotesPanel *)self)->unk684);
-                NumberText_SetValue(NumberTextHolder_Access(self + 0x1D4 + i * 4), *(s32 *)(p + 0x28), 1, 0);
-                s5E3D94((void *)NumberTextHolder_Access(self + 0x1D4 + i * 4), 1);
+                Screen_AttachNode((void *)PlayerRowHolder_Get(((AllStarVotesPanel *)self)->obj19C + i * 4), (void *)PanelHolder_Get(((AllStarVotesPanel *)self)->obj210 + j * 4));
+                Pane_SetRoot((void *)PlayerRowHolder_Get(((AllStarVotesPanel *)self)->obj19C + i * 4), 0);
+                ((void (*)(s32, f32, f32))Pane_SetPosXY)(PlayerRowHolder_Get(((AllStarVotesPanel *)self)->obj19C + i * 4), (*(f32 *)lbl_1_rodata_3D828), s * ((AllStarVotesPanel *)self)->unk684);
+                PlayerNameCard_ShowRecord(PlayerRowHolder_Get(((AllStarVotesPanel *)self)->obj19C + i * 4), p);
+                s5E3D94((void *)PlayerRowHolder_Get(((AllStarVotesPanel *)self)->obj19C + i * 4), 1);
+                Screen_AttachNode((void *)NumberTextHolder_Access(((AllStarVotesPanel *)self)->obj1D4 + i * 4), (void *)PanelHolder_Get(((AllStarVotesPanel *)self)->obj210 + j * 4));
+                Pane_SetRoot((void *)NumberTextHolder_Access(((AllStarVotesPanel *)self)->obj1D4 + i * 4), 0);
+                ((void (*)(s32, f32, f32))Pane_SetPosXY)(NumberTextHolder_Access(((AllStarVotesPanel *)self)->obj1D4 + i * 4), ((AllStarVotesPanel *)self)->unk688, ((AllStarVotesPanel *)self)->unk68A + s * ((AllStarVotesPanel *)self)->unk684);
+                NumberText_SetValue(NumberTextHolder_Access(((AllStarVotesPanel *)self)->obj1D4 + i * 4), *(s32 *)(p + 0x28), 1, 0);
+                s5E3D94((void *)NumberTextHolder_Access(((AllStarVotesPanel *)self)->obj1D4 + i * 4), 1);
             }
-            Picture_SetData(self + 0x270 + j * 0x100, SurfBuilder_Build(ComposedPictureHolder_Get(self + 0x220 + j * 4), 1));
-            s5E3D94((void *)PanelHolder_Access(self + 0x210 + j * 4), 1);
+            Picture_SetData(((AllStarVotesPanel *)self)->obj270 + j * 0x100, SurfBuilder_Build(ComposedPictureHolder_Get(((AllStarVotesPanel *)self)->obj220 + j * 4), 1));
+            s5E3D94((void *)PanelHolder_Access(((AllStarVotesPanel *)self)->obj210 + j * 4), 1);
         } else {
-            s5E3D94((void *)PanelHolder_Access(self + 0x210 + j * 4), 0);
+            s5E3D94((void *)PanelHolder_Access(((AllStarVotesPanel *)self)->obj210 + j * 4), 0);
         }
     }
     for (; i < 14; i++) {
-        s5E3D94((void *)PlayerRowHolder_Get(self + 0x19C + i * 4), 0);
-        s5E3D94((void *)NumberTextHolder_Access(self + 0x1D4 + i * 4), 0);
+        s5E3D94((void *)PlayerRowHolder_Get((u8 *)&((AllStarVotesPanel *)self)->vtable + OFFSET_OF(AllStarVotesPanel, obj19C) + i * 4), 0);
+        s5E3D94((void *)NumberTextHolder_Access((u8 *)&((AllStarVotesPanel *)self)->vtable + OFFSET_OF(AllStarVotesPanel, obj1D4) + i * 4), 0);
     }
 }
 #pragma dont_inline reset

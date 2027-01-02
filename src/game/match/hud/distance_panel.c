@@ -20,10 +20,10 @@ typedef struct DistancePanel {
     /* 0DC */ s16 unkDC;
     /* 00DE */ u8 padDE[0x2];
     /* 00E0 */ u8 objE0[0xE0];
-    /* 01C0 */ u8 obj1C0[0x100];
+    /* 01C0 */ u8 picture1[0x100];
     /* 2C0 */ s32 unk2C0;
     /* 02C4 */ u8 pad2C4[0xC];
-    /* 02D0 */ u8 obj2D0[0x11C];
+    /* 02D0 */ u8 picture2[0x11C];
     /* 3EC */ s32 unk3EC;
     /* 3F0 */ s32 unk3F0;
     /* 3F4 */ f32 unk3F4;
@@ -408,9 +408,9 @@ void *DistancePanel_Create(DistancePanel *self) {
     self->vtable = ((u8 *)lbl_1_data_AA80);
     self->unkDC = 0;
     Pane_Create(((DistancePanel *)self)->objE0);
-    Picture_Create(((DistancePanel *)self)->obj1C0);
+    Picture_Create(((DistancePanel *)self)->picture1);
     self->unk2C0 = 0;
-    Picture_Create(((DistancePanel *)self)->obj2D0);
+    Picture_Create(((DistancePanel *)self)->picture2);
     self->unk3EC = 0;
     self->unk3F0 = 0;
     self->unk3F4 = 0.0f;
@@ -439,8 +439,8 @@ extern "C" void *DistancePanel_Destroy(void *arg0, s32 arg1) {
             if (c != 0) c->vf08(1);
             *(void **)((u8 *)&((DistancePanel *)p)->unk3F0) = 0;
         }
-        Picture_Destroy(((DistancePanel *)p)->obj2D0, -1);
-        Picture_Destroy(((DistancePanel *)p)->obj1C0, -1);
+        Picture_Destroy(((DistancePanel *)p)->picture2, -1);
+        Picture_Destroy(((DistancePanel *)p)->picture1, -1);
         Pane_Destroy(((DistancePanel *)p)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -564,25 +564,25 @@ extern "C" void Hud_ShowHomeRunDistance(u8 *self, u32 a, u32 b, f32 x, f32 y) {
     s32 flag;
 
     if (Match_GetGameMode() != 8) {
-        ((V_A19C8 *)(self + 0x2D0))->set(1);
-        (*(V_A19C8 **)(self + 0x3F0))->set(1);
+        ((V_A19C8 *)(((DistancePanel *)self)->picture2))->set(1);
+        ((V_A19C8 *)((DistancePanel *)self)->unk3F0)->set(1);
         u16 n = a > 0xAA ? 0xAA : a;
         u16 m = 3.2808f * n;
         u16 c = m > 0x3E7 ? 0x3E7 : m;
-        NumberText_SetValue(*(void **)(self + 0x3F0), c, 1, 0);
-        Pane_SetPosXY(self + 0xE0, x, y);
+        NumberText_SetValue(((void *)((DistancePanel *)self)->unk3F0), c, 1, 0);
+        Pane_SetPosXY(((DistancePanel *)self)->objE0, x, y);
         flag = b != 0;
         if (Match_IsLifeMode() != 0 && Life_IsPlayerInMinors() != 0) {
             flag = 0;
         }
         if (flag) {
-            ((V_A19C8 *)(self + 0x1C0))->set(1);
-            (*(V_A19C8 **)(self + 0x3EC))->set(1);
+            ((V_A19C8 *)(((DistancePanel *)self)->picture1))->set(1);
+            ((V_A19C8 *)((DistancePanel *)self)->unk3EC)->set(1);
             u16 d = b > 0x3E7 ? 0x3E7 : b;
-            NumberText_SetValue(*(void **)(self + 0x3EC), d, 1, 0);
+            NumberText_SetValue(((void *)((DistancePanel *)self)->unk3EC), d, 1, 0);
         } else {
-            ((V_A19C8 *)(self + 0x1C0))->set(0);
-            (*(V_A19C8 **)(self + 0x3EC))->set(0);
+            ((V_A19C8 *)(((DistancePanel *)self)->picture1))->set(0);
+            ((V_A19C8 *)((DistancePanel *)self)->unk3EC)->set(0);
         }
     }
 }

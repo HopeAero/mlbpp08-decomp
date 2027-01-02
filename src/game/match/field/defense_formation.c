@@ -23,9 +23,12 @@
 #include "game/arrange/uniform_editor.h"
 #include "game/stadium/stadium_mesh.h"
 #include "game/ui/batter_grade_row.h"
-typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
-typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
-typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
+#include "game/match/celebration_data.h"
+typedef struct PitchRecord0 { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord0;
+typedef struct PitchLog0 { PitchRecord0 rec[300]; s32 count; } PitchLog0;
+typedef struct PitchView { u8 pad[0x4FE0]; PitchLog0 log[2]; } PitchView;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
 
@@ -33,8 +36,8 @@ typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     return a && b;
 }
 
@@ -69,7 +72,7 @@ struct BatVec { f32 x, y, z, w; } __attribute__((aligned(16)));
 typedef struct BatVec BatVec;
 typedef struct { f32 x, y, z, w; } Vec16 __attribute__((aligned(16)));
 typedef struct { u8 pad0[0x30]; BatVec stick[5]; u8 pad80[0xF0]; } TeamInput;
-typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 x4C, x4E, x50, x52, x54; } SwingStats;
+typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 x4C, x4E, x50, x52, x54; } SwingStats0;
 typedef struct { u8 x0; u8 pad1[0x17]; } BaseRunner;
 typedef struct {
     u8 pad0[0x37568];
@@ -206,7 +209,7 @@ typedef struct {
     u8 x37CD0;
     u8 x37CD1;
     u8 pad37CD2[0x7F2];
-    SwingStats x384C4[2];
+    SwingStats0 x384C4[2];
 } PlayState;
 typedef struct {
     u8 x0;
@@ -258,11 +261,11 @@ typedef struct {
     u8* x19FA0;
     u8 pad19FA4[0x8];
     s32 x19FAC;
-} GameState;
+} MatchView0;
 #define playState (*(PlayState **)gAtBat)
 /* The part of the play state the pitch aim uses: cursor, frames left and spread. */
 #define pitchAim (*(PitchAim **)gAtBat)
-#define gameState (*(GameState **)&((u8 *)gMatch))
+#define gameState (*(MatchView0 **)&((u8 *)gMatch))
 
 /* Cursor steps for the eight directions of the stick: normal swing and full swing. */
 
@@ -281,11 +284,11 @@ static inline s32 bat_input(void) {
     s32 r;
     if (gameState->x6C7 != 0) {
         r = 1;
-    } else if (playState->x377AC == 1) {
+    } else if (((AtBatState *)playState)->batterInput == 1) {
         r = 2;
     } else {
         r = 1;
-        if (playState->x377AC == 2) {
+        if (((AtBatState *)playState)->batterInput == 2) {
             r = 3;
         }
     }
@@ -318,9 +321,9 @@ static inline s32 bat_input(void) {
 /* Ready stance while the pitch is on its way: swing, show bunt or keep moving the cursor. */
 
 static inline s32 count_foul(void) {
-    playState->x3767A = 2;
-    playState->x37714 = 0;
-    playState->x376B3 = 0;
+    ((AtBatState *)playState)->swingMarks = 2;
+    ((AtBatState *)playState)->zone = 0;
+    ((AtBatState *)playState)->cursorColor = 0;
     Sound_PlayForBatter(0x2002);
     gameState->x1A++;
     return 1;
@@ -406,7 +409,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (gMatch->teams[1])[0x885] = 1;
+        ((MatchTeam *)gMatch->teams[1])->newPitcher = 1;
     }
 }
 
@@ -481,7 +484,7 @@ static inline BOOL throwsStrike(s32 speed) {
 
 #pragma dont_inline reset
 
-static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
+static inline u8 Get3756D(void) { return ((AtBatState *)gAtBat[0])->timer; }
 
 #pragma optimize_for_size on
 
@@ -543,14 +546,14 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
     if (gMatch->strikes == 2 && gMatch->balls == 3 && gMatch->outs == 2) {
-        if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
-            *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
+        if (((AtBatState *)((s32 *)gAtBat)[0])->runner[0] == 1) {
+            ((AtBatState *)((s32 *)gAtBat)[0])->runner[0] = 2;
             Runner_OrderSteal(1);
-            if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37771) == 1) {
-                *(u8 *)(((s32 *)gAtBat)[0] + 0x37771) = 2;
+            if (((AtBatState *)((s32 *)gAtBat)[0])->runner[1] == 1) {
+                ((AtBatState *)((s32 *)gAtBat)[0])->runner[1] = 2;
                 Runner_OrderSteal(2);
-                if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37772) == 1) {
-                    *(u8 *)(((s32 *)gAtBat)[0] + 0x37772) = 2;
+                if (((AtBatState *)((s32 *)gAtBat)[0])->runner[2] == 1) {
+                    ((AtBatState *)((s32 *)gAtBat)[0])->runner[2] = 2;
                     Runner_OrderSteal(3);
                 }
             }
@@ -623,8 +626,8 @@ void Fielder_RunToShiftPlace(void) {
         distX = Math_GetAbsoluteFloat(fielder->x - placeX);
         distZ = Math_GetAbsoluteFloat(fielder->z - placeZ);
         step = 0.138f;
-        if (FIELD_736A98[0x7584] == 2) {
-            u8 side = gMatch->unk60;
+        if (((AtBatState *)*(u8 **)gAtBat)->mode == 2) {
+            u8 side = gMatch->pickoff;
             if ((side == 1 && who == 5) || (side != 0 && who == 3)) {
                 step *= 2.5f;
             } else {
@@ -633,7 +636,7 @@ void Fielder_RunToShiftPlace(void) {
         }
         if (gMatch->infieldFormation == 2) {
             if (who == 2 || who == 4) {
-                if (FIELD_736A98[0x7568] == 13 && fielder->z < -13.0f) {
+                if (((AtBatState *)*(u8 **)gAtBat)->state == 13 && fielder->z < -13.0f) {
                     step *= 3.0f;
                 } else {
                     step *= 2.0f;
@@ -667,7 +670,7 @@ extern void (*gFielderShiftSteps[])(void);
 
 /* A fielder who has reached his new place turns towards the plate and goes back to waiting. */
 void Fielder_TurnBackInPlace(void) {
-    u8 *p = (u8 *)gAtBat[0] + 0x30000;
+    u8 *p = &((AtBatState *)gAtBat[0])->pitches[1][33].tally[1].byPlace[4][3][1];
     if (Fielder_TurnBeforePitch(p + p[0x75D5] * 0x24 + 0x79BC)) {
         Fielder_SetStateBeforePitch(1);
     }
@@ -785,12 +788,12 @@ f32 Math_GetStepTowards(f32 a, f32 b, f32 c) {
 }
 
 static inline void SetSlotState(s32 state) {
-    u8 *p = (u8 *)((s32 *)gAtBat)[0] + 0x30000;
+    u8 *p = &((AtBatState *)((s32 *)gAtBat)[0])->pitches[1][33].tally[1].byPlace[4][3][1];
     *(u8 *)(p + p[0x75D5] * 0x24 + 0x79BC) = state;
 }
 
 static inline void SetSlotStep(s32 step) {
-    u8 *p = (u8 *)((s32 *)gAtBat)[0] + 0x30000;
+    u8 *p = &((AtBatState *)((s32 *)gAtBat)[0])->pitches[1][33].tally[1].byPlace[4][3][1];
     *(u8 *)(p + p[0x75D5] * 0x24 + 0x79BD) = step;
 }
 /* the buttons that change the formation; says whether it changed */
@@ -803,7 +806,7 @@ s32 Defense_ReadFormationButtons(u32 pressed, u32 held) {
         if (infield != 0) newInfield = 0;
         if (outfield != 0) newOutfield = 0;
     } else if (held & 0x800) {
-        switch (FIELD_736A98[0x7650]) {
+        switch (((AtBatState *)*(u8 **)gAtBat)->phase) {
         case 0:
             if (pressed & 0x1000) {
                 newInfield = infield + 1;
@@ -839,7 +842,7 @@ s32 Defense_ReadFormationButtons(u32 pressed, u32 held) {
 
 /* Reads the buttons of the formation during the at-bat. */
 void Defense_UpdateFormation(void) {
-    u8 *p = (u8 *)gAtBat[0] + 0x30000;
+    u8 *p = &((AtBatState *)gAtBat[0])->pitches[1][33].tally[1].byPlace[4][3][1];
     Defense_ReadFormationButtons(*(s32 *)(p + 0x77FC), *(s32 *)(p + 0x77F8));
 }
 
@@ -853,14 +856,14 @@ void Fielder_SetStateBeforePitch(s32 arg0) {
 
 /* Chooses the step of the present state of a fielder before the pitch. */
 void Fielder_SetStepBeforePitch(s32 arg0) {
-    u8 *b = (u8 *)gAtBat[0] + 0x30000;
+    u8 *b = &((AtBatState *)gAtBat[0])->pitches[1][33].tally[1].byPlace[4][3][1];
     u8 *q = b + b[0x75D5] * 0x24;
     q[0x79BD] = arg0;
 }
 
 /* Goes on to the next step of the present state of a fielder before the pitch. */
 void Fielder_NextStepBeforePitch(void) {
-    u8 *b = (u8 *)gAtBat[0] + 0x30000;
+    u8 *b = &((AtBatState *)gAtBat[0])->pitches[1][33].tally[1].byPlace[4][3][1];
     u8 *q = b + b[0x75D5] * 0x24;
     q[0x79BD]++;
 }
@@ -964,13 +967,13 @@ void *Vec_NormalizeSelf(void *);
 /* works out the two formations the team made itself; the outfielders do not go through the wall */
 extern "C" void Defense_LoadCustomFormations(void) {
     s32 side = 0;
-    if (((u8 *)gMatch) + 0xF74 == gMatch->teams[1]) side = 1;
+    if ((u8 *)&gMatch->teamData[1] == gMatch->teams[1]) side = 1;
     struct Rows { s32 row[4]; } __attribute__((aligned(8)));
     Rows rows = { { 2, 0, 3, 1 } };
-    Step_737638 *usual = (Step_737638 *)Defense_GetPresetFormation(gGameState + 0x176, 0);
-    Step_737638 *first = (Step_737638 *)Defense_GetCustomFormation(gGameState + 0x176, side, 0);
-    Step_737638 *second = (Step_737638 *)Defense_GetCustomFormation(gGameState + 0x176, side, 1);
-    if (gMatch->unk6CE == 1 && FIELD_736A98[0x7857] == 0) {
+    Step_737638 *usual = (Step_737638 *)Defense_GetPresetFormation(((GameState *)gGameState)->savedFormations, 0);
+    Step_737638 *first = (Step_737638 *)Defense_GetCustomFormation(((GameState *)gGameState)->savedFormations, side, 0);
+    Step_737638 *second = (Step_737638 *)Defense_GetCustomFormation(((GameState *)gGameState)->savedFormations, side, 1);
+    if (gMatch->cpuFields == 1 && ((AtBatState *)*(u8 **)gAtBat)->pitchOut == 0) {
         first = s_demoPlacesA;
         second = s_demoPlacesB;
     }
@@ -989,7 +992,7 @@ extern "C" void Defense_LoadCustomFormations(void) {
             Step_737638 place __attribute__((aligned(4)));
             u8 *step_place = (u8 *)&place;
             place = first[i];
-            known = Defense_FindPresetPlace(gGameState + 0x176, i, step_place);
+            known = Defense_FindPresetPlace(((GameState *)gGameState)->savedFormations, i, step_place);
             if (known == -1) {
                 gInfieldPlacesRight[7][row][0] = gInfieldPlacesLeft[7][row][0] = gInfieldPlacesRight[0][row][0] + firstX * stepX;
                 gInfieldPlacesRight[7][row][1] = gInfieldPlacesLeft[7][row][1] = gInfieldPlacesRight[0][row][1] + firstZ * stepZ;
@@ -1000,7 +1003,7 @@ extern "C" void Defense_LoadCustomFormations(void) {
             Step_737638 place2 __attribute__((aligned(4)));
             u8 *step_place2 = (u8 *)&place2;
             place2 = second[i];
-            known = Defense_FindPresetPlace(gGameState + 0x176, i, step_place2);
+            known = Defense_FindPresetPlace(((GameState *)gGameState)->savedFormations, i, step_place2);
             if (known == -1) {
                 gInfieldPlacesRight[8][row][0] = gInfieldPlacesLeft[8][row][0] = gInfieldPlacesRight[0][row][0] + secondX * stepX;
                 gInfieldPlacesRight[8][row][1] = gInfieldPlacesLeft[8][row][1] = gInfieldPlacesRight[0][row][1] + secondZ * stepZ;
@@ -1015,7 +1018,7 @@ extern "C" void Defense_LoadCustomFormations(void) {
             Step_737638 place __attribute__((aligned(4)));
             u8 *step_place = (u8 *)&place;
             place = first[i];
-            known = Defense_FindPresetPlace(gGameState + 0x176, i, step_place);
+            known = Defense_FindPresetPlace(((GameState *)gGameState)->savedFormations, i, step_place);
             if (known == -1) {
                 gOutfieldPlacesRight[3][row][0] = gOutfieldPlacesLeft[3][row][0] = gOutfieldPlacesRight[0][row][0] + firstX * farStep;
                 gOutfieldPlacesRight[3][row][1] = gOutfieldPlacesLeft[3][row][1] = gOutfieldPlacesRight[0][row][1] + firstZ * farStep;
@@ -1026,7 +1029,7 @@ extern "C" void Defense_LoadCustomFormations(void) {
             Step_737638 place2 __attribute__((aligned(4)));
             u8 *step_place2 = (u8 *)&place2;
             place2 = second[i];
-            known = Defense_FindPresetPlace(gGameState + 0x176, i, step_place2);
+            known = Defense_FindPresetPlace(((GameState *)gGameState)->savedFormations, i, step_place2);
             if (known == -1) {
                 gOutfieldPlacesRight[4][row][0] = gOutfieldPlacesLeft[4][row][0] = gOutfieldPlacesRight[0][row][0] + secondX * farStep;
                 gOutfieldPlacesRight[4][row][1] = gOutfieldPlacesLeft[4][row][1] = gOutfieldPlacesRight[0][row][1] + secondZ * farStep;

@@ -1,5 +1,9 @@
 /* SuccessStage, SuccessDate and SuccessWipe. Code from 0x1CBD34 to 0x1CE27C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/match/game_state.h"
+#include "game/success/success_stage_data.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -26,19 +30,6 @@
 #include "engine/2d/picture_group.h"
 #include "engine/system/task.h"
 #include "game/success/success_match.h"
-
-/* Success Stage: 0x30D0 bytes. */
-typedef struct SuccessStage {
-    u8 pad0[0x3C];
-    /* 003C */ void *unk3C;
-    /* 0040 */ s8 isReady;
-    u8 pad41[0xBB];
-    /* 00FC */ s32 unkFC;
-    /* 0100 */ s32 unk100;
-    u8 pad104[0xC2];
-    /* 01C6 */ u8 unk1C6;
-    u8 pad1C7[0x2F09];
-} SuccessStage;
 
 /* a picture and the place where it is drawn */
 void SuccessWipe_Place(u8 *arg0);
@@ -774,7 +765,7 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) O1CB218;
 #pragma dont_inline reset
 
 static inline s32 fn_1_1CBA84_isMode34(void) {
-    return lbl_1_bss_BA58[0x13E] == 3 || lbl_1_bss_BA58[0x13E] == 4;
+    return ((SuccessState *)lbl_1_bss_BA58)->matchKind == 3 || ((SuccessState *)lbl_1_bss_BA58)->matchKind == 4;
 }
 
 extern u8 lbl_1_bss_BA58[];
@@ -958,12 +949,12 @@ void SuccessStage_ForgetChild(SuccessStage *self, void *arg1) {
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = Task_GetCaller();
-        if (p == self->unk3C) {
-            self->unk3C = 0;
-        } else if (p == M2C_FIELD(self, void **, 0xFC)) {
-            M2C_FIELD(self, void **, 0xFC) = 0;
-        } else if (p == M2C_FIELD(self, void **, 0x100)) {
-            M2C_FIELD(self, void **, 0x100) = 0;
+        if (p == self->successTalk) {
+            self->successTalk = 0;
+        } else if (p == self->unkFC) {
+            self->unkFC = 0;
+        } else if (p == self->unk100) {
+            self->unk100 = 0;
         }
     }
     UpdateTask_OnMessage(self, arg1);
@@ -1014,11 +1005,11 @@ void SuccessStage_Release(SuccessStage *self) {
     s32 r;
     SuccessStage_DestroyParts((u8 *)self);
     if (SuccessFaceFiles_Get() != 0 && self->unk100 != 0) {
-        Task_Kill((void *)(self->unk100));
+        Task_Kill((void *)((s32)self->unk100));
         self->unk100 = 0;
     }
     if (SuccessBackground_Get() != 0 && self->unkFC != 0) {
-        Task_Kill((void *)(self->unkFC));
+        Task_Kill((void *)((s32)self->unkFC));
         self->unkFC = 0;
     }
     r = (s32)SuccessStatusPanel_Get();
@@ -1280,28 +1271,45 @@ s32 SuccessStage_IsReady(SuccessStage *self) {
 
 /* Gives the layer where the main screen draws. */
 s32 SuccessStage_GetCommandLayer(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x44);
+    return ((SuccessStage *)arg0)->commandLayer;
 }
 
 /* Gives the layer of the characters, where some screens open too. */
 int SuccessStage_GetFaceLayer(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x4C);
+    return ((SuccessStage *)arg0)->faceLayer;
 }
 
 /* Gives the layer of the lines of dialogue. */
 s32 SuccessStage_GetMessageLayer(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x50);
+    return ((SuccessStage *)arg0)->messageLayer;
 }
 
 /* Gives the layer of the log, the map and the choices. */
 void *SuccessStage_GetWindowLayer(void *arg0) {
-    return M2C_FIELD(arg0, void **, 0x58);
+    return ((SuccessStage *)arg0)->windowLayer;
 }
+
+/* 0xF8 bytes */
+typedef struct SuccessDate {
+    /* 00 */ u8 pad0[0x58];
+    /* 58 */ void *dateLayer;
+    /* 5C */ u8 pad5C[0x88];
+    /* E4 */ void *unkE4;
+    /* E8 */ void *picture;
+    /* EC */ u8 unkEC;
+    /* ED */ u8 unkED;
+    /* EE */ u8 unkEE;
+    /* EF */ u8 unkEF;
+    /* F0 */ u16 unkF0;
+    /* F2 */ u16 unkF2;
+    /* F4 */ u16 unkF4;
+    /* F6 */ u16 unkF6;
+} SuccessDate;
 
 #pragma dont_inline on
 /* Gives the layer where the date is drawn. */
 void *SuccessStage_GetDateLayer(void *arg0) {
-    return M2C_FIELD(arg0, void **, 0x58);
+    return ((SuccessDate *)arg0)->dateLayer;
 }
 #pragma dont_inline reset
 
@@ -1310,28 +1318,30 @@ void *SuccessStage_GetScreenLayer(void *arg0) {
     if (SuccessResume_Get() != 0 || SuccessEndMenu_Get() != 0) {
         return gMatch->unk1A0AC + 0x380;
     }
-    return M2C_FIELD(arg0, void **, 0x54);
+    return ((SuccessStage *)arg0)->unk54;
 }
+
+/* 0x20C bytes */
+typedef struct SuccessWipe {
+    /* 000 */ u8 pad0[0x58];
+    /* 058 */ void *unk58;
+    /* 05C */ u8 pad5C[0x28];
+    /* 084 */ void *unk84;
+    /* 088 */ u8 pad88[0x4];
+    /* 08C */ void *unk8C;
+    /* 090 */ u8 pad90[0x170];
+    /* 200 */ s8 unk200;
+    /* 201 */ s8 unk201;
+    /* 202 */ u8 pad202[0x6];
+    /* 208 */ f32 unk208;
+} SuccessWipe;
 
 /* Starts closing the screen with a shape that shrinks: a cap, a star, a circle. */
 void SuccessWipe_Start(u8 *arg0, u8 arg1) {
-    arg0[0x200] = arg1;
-    arg0[0x201] = 0;
+    ((SuccessWipe *)arg0)->unk200 = arg1;
+    ((SuccessWipe *)arg0)->unk201 = 0;
 }
 
-typedef struct SuccessWipe {
-    /* 0000 */ u8 pad0[0x58];
-    /* 0058 */ void *unk58;
-    /* 005C */ u8 pad5C[0x28];
-    /* 0084 */ void *unk84;
-    /* 0088 */ u8 pad88[0x4];
-    /* 008C */ void *unk8C;
-    /* 0090 */ u8 pad90[0x170];
-    /* 0200 */ s8 unk200;
-    /* 0201 */ s8 unk201;
-    /* 0202 */ u8 pad202[0x6];
-    /* 0208 */ f32 unk208;
-} SuccessWipe;
 #pragma cplusplus on
 extern "C" void SuccessWipe_Animate(u8 *arg0, s32 arg1);
 /* Creates, moves and deletes the closing shape. */
@@ -1344,25 +1354,25 @@ extern "C" void SuccessWipe_Update(u8 *arg0) {
     }
     if (((SuccessWipe *)arg0)->unk201 == 0) {
         for (i = 0; i < 2; i++) {
-            *(void **)(arg0 + i * 4 + 0x84) = SurfBuilder_Create(0x40);
-            *(void **)(arg0 + i * 4 + 0x8C) = Picture_AddEmpty(((SuccessWipe *)arg0)->unk58);
+            ((SuccessStage *)arg0)->unk64[i + 8] = SurfBuilder_Create(0x40);
+            ((SuccessStage *)arg0)->unk64[i + 10] = Picture_AddEmpty(((SuccessWipe *)arg0)->unk58);
         }
     }
     SuccessWipe_Animate(arg0, ((SuccessWipe *)arg0)->unk200 - 1);
     if (((SuccessWipe *)arg0)->unk200 == 0 || ((SuccessWipe *)arg0)->unk201 == 0) {
         for (i = 0; i < 2; i++) {
-            (*(VObj1CCB34 **)(arg0 + i * 4 + 0x8C))->vf10(0);
+            (((VObj1CCB34 *)((SuccessStage *)arg0)->unk64[i + 10]))->vf10(0);
         }
         for (j = 0; j < 2; j++) {
-            if (*(VObj1CCB34 **)(arg0 + j * 4 + 0x8C) != 0) {
-                delete *(VObj1CCB34 **)(arg0 + j * 4 + 0x8C);
-                *(VObj1CCB34 **)(arg0 + j * 4 + 0x8C) = 0;
+            if (((SuccessStage *)arg0)->unk64[j + 10] != 0) {
+                delete ((VObj1CCB34 *)((SuccessStage *)arg0)->unk64[j + 10]);
+                ((SuccessStage *)arg0)->unk64[j + 10] = 0;
             }
         }
         for (k = 0; k < 2; k++) {
-            if (*(VObj1CCB34 **)(arg0 + k * 4 + 0x84) != 0) {
-                delete *(VObj1CCB34 **)(arg0 + k * 4 + 0x84);
-                *(VObj1CCB34 **)(arg0 + k * 4 + 0x84) = 0;
+            if (((SuccessStage *)arg0)->unk64[k + 8] != 0) {
+                delete ((VObj1CCB34 *)((SuccessStage *)arg0)->unk64[k + 8]);
+                ((SuccessStage *)arg0)->unk64[k + 8] = 0;
             }
         }
     }
@@ -1372,10 +1382,10 @@ extern "C" void SuccessWipe_Update(u8 *arg0) {
 /* Tells how the closing of the screen is going. */
 s32 SuccessWipe_GetStep(s8 *arg0) {
     s32 value;
-    if (arg0[0x200] == 0) {
+    if (((SuccessStage *)arg0)->unk200 == 0) {
         return 0;
     }
-    value = arg0[0x201];
+    value = ((SuccessStage *)arg0)->unk201;
     if (value >= 6) {
         return -1;
     }
@@ -1557,31 +1567,31 @@ extern "C" void SuccessMap_Show(void *self, s32 arg1) {
     u8 *arg0 = (u8 *)self;
     u8 *e = arg0 + arg1 * 0x28;
 
-    switch (*(s8 *)(e + 0x9C)) {
+    switch (((SuccessStage *)arg0)->maps[arg1].state) {
     case 5 ... 0x7FFFFFFF:
-        e[0x9C] = 3;
-        e[0x9D] = 1;
+        ((SuccessStage *)arg0)->maps[arg1].state = 3;
+        ((SuccessStage *)arg0)->maps[arg1].unk9 = 1;
         break;
     case 0:
-        e[0x9C] = 1;
-        e[0x9D] = 1;
-        *(s16 *)(e + 0xA0) = 0;
-        e[0x9E] = 0;
-        if (*(void **)(e + 0x94) == 0) {
-            if (*(void **)(e + 0x98) == 0) {
-                *(void **)(e + 0x98) = Picture_AddEmpty(*(void **)(arg0 + 0x58));
-                Pane_SetRoot(*(void **)(e + 0x98), 1);
+        ((SuccessStage *)arg0)->maps[arg1].state = 1;
+        ((SuccessStage *)arg0)->maps[arg1].unk9 = 1;
+        ((SuccessStage *)arg0)->maps[arg1].alpha = 0;
+        ((SuccessStage *)arg0)->maps[arg1].unkA = 0;
+        if (((SuccessStage *)arg0)->maps[arg1].surfBuilder == 0) {
+            if (((SuccessStage *)arg0)->maps[arg1].picture == 0) {
+                ((SuccessStage *)arg0)->maps[arg1].picture = Picture_AddEmpty(((SuccessStage *)arg0)->windowLayer);
+                Pane_SetRoot(((SuccessStage *)arg0)->maps[arg1].picture, 1);
             }
-            if (*(void **)(e + 0x94) != 0) {
-                delete *(VObjDel44E4D4 **)(e + 0x94);
-                *(void **)(e + 0x94) = 0;
+            if (((SuccessStage *)arg0)->maps[arg1].surfBuilder != 0) {
+                delete ((VObjDel44E4D4 *)((SuccessStage *)arg0)->maps[arg1].surfBuilder);
+                ((SuccessStage *)arg0)->maps[arg1].surfBuilder = 0;
             }
-            *(void **)(e + 0x94) = SurfBuilder_Create(0x40);
-            fn_1_1F044C(*(void **)(e + 0x94), FILE_ScsComMain, ((u8 *)lbl_1_data_48020));
-            Picture_SetData(*(void **)(e + 0x98), SurfBuilder_Build(*(void **)(e + 0x94), 1));
-            Picture_SetAlpha(*(void **)(e + 0x98), *(s16 *)(e + 0xA0));
-            if (!((lbl_1_bss_BA58[0x138] >> 2) & 1) || lbl_1_bss_BA58[0x13E] != 0) {
-                e[0x9E] = 1;
+            ((SuccessStage *)arg0)->maps[arg1].surfBuilder = SurfBuilder_Create(0x40);
+            fn_1_1F044C(((SuccessStage *)arg0)->maps[arg1].surfBuilder, FILE_ScsComMain, ((u8 *)lbl_1_data_48020));
+            Picture_SetData(((SuccessStage *)arg0)->maps[arg1].picture, SurfBuilder_Build(((SuccessStage *)arg0)->maps[arg1].surfBuilder, 1));
+            Picture_SetAlpha(((SuccessStage *)arg0)->maps[arg1].picture, ((SuccessStage *)arg0)->maps[arg1].alpha);
+            if (!((((SuccessState *)lbl_1_bss_BA58)->flags138 >> 2) & 1) || ((SuccessState *)lbl_1_bss_BA58)->matchKind != 0) {
+                ((SuccessStage *)arg0)->maps[arg1].unkA = 1;
             }
         }
         break;
@@ -1677,13 +1687,13 @@ extern "C" void SuccessMap_Place(u8 *arg0, s32 arg1) {
     u8 *e = arg0 + arg1 * 0x28;
     f32 z;
     SuccessMap_CenterOn(arg0, arg1, arg1 != 0 ? lbl_1_bss_93F6 : 0);
-    *(f32 *)(e + 0xA4) = *(f32 *)(e + 0xAC);
+    *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].x)) = *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].goalX));
     z = 0.0f;
-    *(f32 *)(e + 0xA8) = *(f32 *)(e + 0xB0);
-    *(f32 *)(e + 0xB8) = z;
-    *(f32 *)(e + 0xB4) = z;
-    Pane_SetPosXY(*(void **)(e + 0x98), *(f32 *)(e + 0xA4), *(f32 *)(e + 0xA8));
-    (*(V1B2C8C **)(e + 0x98))->vf10(1);
+    *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].y)) = *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].goalY));
+    *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].speedY)) = z;
+    *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].speedX)) = z;
+    Pane_SetPosXY(*(void **)(e + OFFSET_OF(SuccessStage, maps[0].picture)), *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].x)), *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].y)));
+    (*(V1B2C8C **)(e + OFFSET_OF(SuccessStage, maps[0].picture)))->vf10(1);
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -1837,34 +1847,34 @@ extern "C" void SuccessMap_Scroll(u8 *arg0, s32 arg1)
     f32 zeroX = 0.0f;
     f32 zeroY;
 
-    if (*(f32 *)(e + 0xB4) != zeroX) {
-        *(f32 *)(e + 0xA4) += *(f32 *)(e + 0xB4);
-        if (*(f32 *)(e + 0xB4) > zeroX) {
-            if (*(f32 *)(e + 0xA4) >= *(f32 *)(e + 0xAC)) {
-                *(f32 *)(e + 0xA4) = *(f32 *)(e + 0xAC);
-                *(f32 *)(e + 0xB4) = zeroX;
+    if (*(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].speedX)) != zeroX) {
+        *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].x)) += *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].speedX));
+        if (*(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].speedX)) > zeroX) {
+            if (*(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].x)) >= *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].goalX))) {
+                *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].x)) = *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].goalX));
+                *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].speedX)) = zeroX;
             }
         } else {
-            if (*(f32 *)(e + 0xA4) <= *(f32 *)(e + 0xAC)) {
-                *(f32 *)(e + 0xA4) = *(f32 *)(e + 0xAC);
-                *(f32 *)(e + 0xB4) = zeroX;
+            if (*(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].x)) <= *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].goalX))) {
+                *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].x)) = *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].goalX));
+                *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].speedX)) = zeroX;
             }
         }
         moved = 1;
     }
 
     zeroY = 0.0f;
-    if (*(f32 *)(e + 0xB8) != zeroY) {
-        *(f32 *)(e + 0xA8) += *(f32 *)(e + 0xB8);
-        if (*(f32 *)(e + 0xB8) > zeroY) {
-            if (*(f32 *)(e + 0xA8) >= *(f32 *)(e + 0xB0)) {
-                *(f32 *)(e + 0xA8) = *(f32 *)(e + 0xB0);
-                *(f32 *)(e + 0xB8) = zeroY;
+    if (*(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].speedY)) != zeroY) {
+        *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].y)) += *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].speedY));
+        if (*(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].speedY)) > zeroY) {
+            if (*(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].y)) >= *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].goalY))) {
+                *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].y)) = *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].goalY));
+                *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].speedY)) = zeroY;
             }
         } else {
-            if (*(f32 *)(e + 0xA8) <= *(f32 *)(e + 0xB0)) {
-                *(f32 *)(e + 0xA8) = *(f32 *)(e + 0xB0);
-                *(f32 *)(e + 0xB8) = zeroY;
+            if (*(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].y)) <= *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].goalY))) {
+                *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].y)) = *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].goalY));
+                *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].speedY)) = zeroY;
             }
         }
         moved = 1;
@@ -1874,36 +1884,25 @@ extern "C" void SuccessMap_Scroll(u8 *arg0, s32 arg1)
     case 0:
         return;
     default:
-        return Pane_SetPosXY(*(void **)(e + 0x98), *(f32 *)(e + 0xA4), *(f32 *)(e + 0xA8));
+        return Pane_SetPosXY(*(void **)(e + OFFSET_OF(SuccessStage, maps[0].picture)), *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].x)), *(f32 *)(e + OFFSET_OF(SuccessStage, maps[0].y)));
     }
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
 
-typedef struct SuccessDate {
-    /* 0000 */ u8 pad0[0xE8];
-    /* 00E8 */ void *unkE8;
-    /* 00EC */ u8 unkEC;
-    /* 00ED */ u8 padED[0x2];
-    /* 00EF */ u8 unkEF;
-    /* 00F0 */ u16 unkF0;
-    /* 00F2 */ u16 unkF2;
-    /* 00F4 */ u16 unkF4;
-    /* 00F6 */ u16 unkF6;
-} SuccessDate;
 /* Shows the sign with the date of the story. */
 void SuccessDate_Show(u8 *arg0) {
     s8 s = *(s8 *)((u8 *)&((SuccessDate *)arg0)->unkEC);
     if (s >= 5) {
         ((SuccessDate *)arg0)->unkEC = 3;
-    } else if (((SuccessDate *)arg0)->unkE8 == 0 || s == 0) {
+    } else if (((SuccessDate *)arg0)->picture == 0 || s == 0) {
         ((SuccessDate *)arg0)->unkEC = 1;
         ((SuccessDate *)arg0)->unkF0 = 0xC0;
         ((SuccessDate *)arg0)->unkF4 = 8;
         ((SuccessDate *)arg0)->unkF6 = 0x94;
         ((SuccessDate *)arg0)->unkF2 = 0x94;
-        ((SuccessDate *)arg0)->unkE8 = Picture_AddEmpty(SuccessStage_GetDateLayer(arg0));
-        Pane_SetRoot(((SuccessDate *)arg0)->unkE8, 1);
+        ((SuccessDate *)arg0)->picture = Picture_AddEmpty(SuccessStage_GetDateLayer(arg0));
+        Pane_SetRoot(((SuccessDate *)arg0)->picture, 1);
         SuccessDate_Draw(arg0, 0);
     }
 }
@@ -1911,7 +1910,7 @@ void SuccessDate_Show(u8 *arg0) {
 #pragma cplusplus on
 /* Takes the date sign away and deletes it. */
 extern "C" void SuccessDate_Hide(u8 *arg0) {
-    VObj1CD934 *o = ((VObj1CD934 *)((SuccessDate *)arg0)->unkE8);
+    VObj1CD934 *o = ((VObj1CD934 *)((SuccessDate *)arg0)->picture);
     if (o != 0) {
         ((SuccessDate *)arg0)->unkEC = 5;
         ((SuccessDate *)arg0)->unkF4 = 0xC0;
@@ -1923,7 +1922,7 @@ extern "C" void SuccessDate_Hide(u8 *arg0) {
 
 /* Brings the date sign in again. */
 void SuccessDate_SlideIn(u8 *arg0) {
-    if (((SuccessDate *)arg0)->unkE8 != 0) {
+    if (((SuccessDate *)arg0)->picture != 0) {
         ((SuccessDate *)arg0)->unkEC = 1;
         ((SuccessDate *)arg0)->unkF0 = 0xC0;
         ((SuccessDate *)arg0)->unkF4 = 8;
@@ -1935,7 +1934,7 @@ void SuccessDate_SlideIn(u8 *arg0) {
 #pragma cplusplus on
 /* Takes the date sign out but keeps it. */
 extern "C" void SuccessDate_SlideOut(u8 *arg0) {
-    VObj1CD934 *o = ((VObj1CD934 *)((SuccessDate *)arg0)->unkE8);
+    VObj1CD934 *o = ((VObj1CD934 *)((SuccessDate *)arg0)->picture);
     if (o != 0) {
         ((SuccessDate *)arg0)->unkEC = 5;
         ((SuccessDate *)arg0)->unkF4 = 0xC0;
@@ -1963,37 +1962,37 @@ void SuccessDate_Draw(void *arg0, s32 kind) {
     s32 n;
     u8 *g;
 
-    if (*(void **)(SELF_1CDA30 + 0xE8) != 0) {
-        if (*(void **)(SELF_1CDA30 + 0xE4) != 0) {
-            del1CDA30(*(void **)(SELF_1CDA30 + 0xE4));
-            *(void **)(SELF_1CDA30 + 0xE4) = 0;
+    if (*(void **)(SELF_1CDA30 + OFFSET_OF(SuccessDate, picture)) != 0) {
+        if (*(void **)(SELF_1CDA30 + OFFSET_OF(SuccessDate, unkE4)) != 0) {
+            del1CDA30(*(void **)(SELF_1CDA30 + OFFSET_OF(SuccessDate, unkE4)));
+            *(void **)(SELF_1CDA30 + OFFSET_OF(SuccessDate, unkE4)) = 0;
         }
-        *(void **)(SELF_1CDA30 + 0xE4) = SurfBuilder_Create(0x40);
+        *(void **)(SELF_1CDA30 + OFFSET_OF(SuccessDate, unkE4)) = SurfBuilder_Create(0x40);
         SuccessDate_AddPicture(SELF_1CDA30, 0, 0);
         SuccessDate_AddPicture(SELF_1CDA30, 1, 0);
         SuccessDate_AddPicture(SELF_1CDA30, 2, 0);
         g = lbl_1_bss_BA58;
-        n = ((g[0x2C48] - 1) & 1);
+        n = ((g[OFFSET_OF(SuccessState, year)] - 1) & 1);
         n = n * 3 + 0x17;
         SuccessDate_AddPicture(SELF_1CDA30, n++, 1);
         SuccessDate_AddPicture(SELF_1CDA30, n++, 1);
         SuccessDate_AddPicture(SELF_1CDA30, n, 1);
-        SuccessDate_AddPicture(SELF_1CDA30, (g[0x2C49] - 1) % 12 + 3, 2);
-        n = ((g[0x2C4A] - 1) & 3) * 2 + 0xF;
+        SuccessDate_AddPicture(SELF_1CDA30, (g[OFFSET_OF(SuccessState, month)] - 1) % 12 + 3, 2);
+        n = ((g[OFFSET_OF(SuccessState, week)] - 1) & 3) * 2 + 0xF;
         SuccessDate_AddPicture(SELF_1CDA30, n++, 3);
         SuccessDate_AddPicture(SELF_1CDA30, n, 3);
-        Picture_SetData(*(void **)(SELF_1CDA30 + 0xE8), SurfBuilder_Build(*(void **)(SELF_1CDA30 + 0xE4), 1));
-        Pane_SetPosXY(*(void **)(SELF_1CDA30 + 0xE8), (f32)*(s16 *)(SELF_1CDA30 + 0xF0), (f32)*(s16 *)(SELF_1CDA30 + 0xF2));
-        show1CDA30(*(void **)(SELF_1CDA30 + 0xE8), 1);
-        SELF_1CDA30[0xED] = kind;
-        SELF_1CDA30[0xEE] = 0;
+        Picture_SetData(*(void **)(SELF_1CDA30 + OFFSET_OF(SuccessDate, picture)), SurfBuilder_Build(*(void **)(SELF_1CDA30 + OFFSET_OF(SuccessDate, unkE4)), 1));
+        Pane_SetPosXY(*(void **)(SELF_1CDA30 + OFFSET_OF(SuccessDate, picture)), (f32)*(s16 *)(SELF_1CDA30 + OFFSET_OF(SuccessDate, unkF0)), (f32)*(s16 *)(SELF_1CDA30 + OFFSET_OF(SuccessDate, unkF2)));
+        show1CDA30(*(void **)(SELF_1CDA30 + OFFSET_OF(SuccessDate, picture)), 1);
+        ((SuccessDate *)SELF_1CDA30)->pad0[OFFSET_OF(SuccessDate, unkED)] = kind;
+        ((SuccessDate *)SELF_1CDA30)->pad0[OFFSET_OF(SuccessDate, unkEE)] = 0;
     }
 }
 
 /* Adds one of the pictures of the date sign. */
 void SuccessDate_AddPicture(u8 *arg0, s32 arg1, s32 arg2) {
     s16 *p = Layout_GetPlace(FILE_ScsComMain, ((s32 *)((u8 *)lbl_1_data_48110))[arg2]);
-    SurfBuilder_AddFromFileAt(*(void **)(arg0 + 0xE4), FILE_ScsComMain, ((s32 *)((u8 *)lbl_1_data_4809C))[arg1], p[0], p[1]);
+    SurfBuilder_AddFromFileAt(((SuccessDate *)arg0)->unkE4, FILE_ScsComMain, ((s32 *)((u8 *)lbl_1_data_4809C))[arg1], p[0], p[1]);
 }
 #pragma cplusplus on
 /* Slides the date sign and makes it blink when the date changes. */
@@ -2093,7 +2092,7 @@ extern "C" s32 SuccessDate_Update(void *arg0) {
 void SuccessDate_SetHeight(u8 *arg0, s32 arg1, s32 arg2)
 {
     void Pane_SetY(void *, f32);
-    void *obj = ((SuccessDate *)arg0)->unkE8;
+    void *obj = ((SuccessDate *)arg0)->picture;
     s16 value;
 
     if (obj != 0) {
@@ -2104,15 +2103,15 @@ void SuccessDate_SetHeight(u8 *arg0, s32 arg1, s32 arg2)
                 arg2 = 108;
             }
             value = arg2 + 148;
-            M2C_FIELD(arg0, s16 *, 0xF6) = value;
-            M2C_FIELD(arg0, s16 *, 0xF2) = value;
-            ((void (*)(void *, f32))Pane_SetY)(((SuccessDate *)arg0)->unkE8, (f32)value);
+            ((SuccessDate *)arg0)->unkF6 = value;
+            ((SuccessDate *)arg0)->unkF2 = value;
+            ((void (*)(void *, f32))Pane_SetY)(((SuccessDate *)arg0)->picture, (f32)value);
         } else if (arg1 == 1) {
             value = arg2 + 148;
-            M2C_FIELD(arg0, s16 *, 0xF2) = value;
+            ((SuccessDate *)arg0)->unkF2 = value;
             ((void (*)(void *, f32))Pane_SetY)(obj, (f32)value);
         } else {
-            M2C_FIELD(arg0, s16 *, 0xF6) = arg2 + 148;
+            ((SuccessDate *)arg0)->unkF6 = arg2 + 148;
         }
     }
 }
@@ -2120,18 +2119,18 @@ void SuccessDate_SetHeight(u8 *arg0, s32 arg1, s32 arg2)
 /* Puts the two buttons at the sides of the page names. */
 void SuccessTabButtons_Place(u8 *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     u8 *p = arg0 + arg1 * 0x14;
-    if (gGameState[0x2B8] <= 1) {
-        *(s16 *)(p + 0x214) = arg3 - 0x12;
-        *(s16 *)(p + 0x216) = arg5 + 0x21;
+    if (((GameState *)gGameState)->controllers[0] <= 1) {
+        *(s16 *)(p + OFFSET_OF(SuccessStage, items20C[0].unk8)) = arg3 - 0x12;
+        *(s16 *)(p + OFFSET_OF(SuccessStage, items20C[0].unkA)) = arg5 + 0x21;
     } else {
-        *(s16 *)(p + 0x214) = arg3 - 0xF;
-        *(s16 *)(p + 0x216) = arg5 + 0x1D;
+        *(s16 *)(p + OFFSET_OF(SuccessStage, items20C[0].unk8)) = arg3 - 0xF;
+        *(s16 *)(p + OFFSET_OF(SuccessStage, items20C[0].unkA)) = arg5 + 0x1D;
     }
-    *(s16 *)(p + 0x218) = arg4 + 2;
-    *(s16 *)(p + 0x21A) = arg6 + 2;
-    *(void **)(p + 0x210) = Picture_AddEmpty(arg2);
-    p[0x21C] = 0;
-    p[0x21D] = 0;
+    *(s16 *)(p + OFFSET_OF(SuccessStage, items20C[0].unkC)) = arg4 + 2;
+    *(s16 *)(p + OFFSET_OF(SuccessStage, items20C[0].unkE)) = arg6 + 2;
+    *(void **)(p + OFFSET_OF(SuccessStage, items20C[0].unk4)) = Picture_AddEmpty(arg2);
+    p[OFFSET_OF(SuccessStage, items20C[0].unk10)] = 0;
+    p[OFFSET_OF(SuccessStage, items20C[0].unk11)] = 0;
 }
 
 /* A two-frame blinking sprite; five-word entries from +0x20C. */
@@ -2155,8 +2154,8 @@ extern "C" void SuccessTabButtons_Remove(O1CE0EC *arg0, s32 arg1) {
 /* Makes the two side buttons blink. */
 extern "C" void SuccessTabButtons_Blink(u8 *arg0, s32 arg1) {
     u8 *p = arg0 + arg1 * 0x14;
-    Blink1CE170 *e = (Blink1CE170 *)(p + 0x20C);
-    if (*(void **)(p + 0x210) != 0) {
+    Blink1CE170 *e = (Blink1CE170 *)&((SuccessStage *)arg0)->items20C[arg1];
+    if (((SuccessStage *)arg0)->items20C[arg1].unk4 != 0) {
         e->count++;
         if ((s8)e->count >= 15) {
             e->count = 0;

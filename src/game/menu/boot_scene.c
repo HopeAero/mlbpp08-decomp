@@ -1,5 +1,8 @@
 /* BootScene. Code from 0x714250 to 0x7149EC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/match/game_state.h"
+#include "game/ui/screen_types.h"
 #include "game/match/cpu_sub.h"
 #include "game/match/game_root.h"
 #include "game/match/hud/formation_menu.h"
@@ -25,11 +28,11 @@
 #include "game/arrange/fielder_select_menu.h"
 #include "game/save/save_port.h"
 
-/* Boot Scene: 0x5C bytes. */
+/* 0x5C bytes */
 typedef struct BootScene {
-    /* 0000 */ u8 pad0[0x48];
-    /* 0048 */ u8 obj48[0xC];
-    /* 54 */ void *unk54;
+    /* 00 */ ScreenBase base;
+    /* 50 */ u8 pad50[0x4];
+    /* 54 */ void *bootSavePort;
     /* 58 */ void *unk58;
 } BootScene;
 
@@ -75,7 +78,7 @@ s32 BootScene_Create(s32 a) {
 /* Destroys the first scene of the game. */
 void *BootScene_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        StepState_Destroy(((BootScene *)arg0)->obj48, 0);
+        StepState_Destroy(((u8 *)((BootScene *)arg0) + OFFSET_OF(BootScene, base.unk48)), 0);
         ScreenBase_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -115,34 +118,34 @@ void *Save_ResetUnlockedExtras(void);
 void BootScene_Update(u8 *self) {
     s32 *r;
     u8 *p;
-    switch (((s32 (*)(void *))fn_1_8B374)(((BootScene *)self)->obj48)) {
+    switch (((s32 (*)(void *))fn_1_8B374)(((u8 *)((BootScene *)self) + OFFSET_OF(BootScene, base.unk48)))) {
     case 0:
         if (((s32 (*)(void *))Screen_IsInUse)(Popup_Get()) != 0 && ((s32 (*)(void *))fn_1_B8908)(Popup_Get()) == 0) {
-            StepState_Set(self + 0x48, 1);
+            StepState_Set(self + OFFSET_OF(BootScene, base.unk48), 1);
         }
         break;
     case 1:
-        ((BootScene *)self)->unk54 = ((void *(*)(u8 *, s32))BootSavePort_New)(self, 0);
-        if (((BootScene *)self)->unk54 != 0) {
-            StepState_Set(self + 0x48, 2);
+        ((BootScene *)self)->bootSavePort = ((void *(*)(u8 *, s32))BootSavePort_New)(self, 0);
+        if (((BootScene *)self)->bootSavePort != 0) {
+            StepState_Set(self + OFFSET_OF(BootScene, base.unk48), 2);
         }
         break;
     case 2:
-        if (((s32 (*)(void *))SavePort_IsBusy)(((BootScene *)self)->unk54) == 0) {
-            StepState_Set(self + 0x48, 3);
+        if (((s32 (*)(void *))SavePort_IsBusy)(((BootScene *)self)->bootSavePort) == 0) {
+            StepState_Set(self + OFFSET_OF(BootScene, base.unk48), 3);
         }
         break;
     case 3:
         if (((BootScene *)self)->unk58 == 0) {
             ((BootScene *)self)->unk58 = ((void *(*)(u8 *, s32, s32))Heap_AllocFromTail)(gMem2Heap, 0xD0000, 0x4000);
         }
-        if (((BootScene *)self)->unk58 != 0 && ((s32 (*)(void *, void *, s32))BootSavePort_StartReadAll)(((BootScene *)self)->unk54, ((BootScene *)self)->unk58, 0xD0000) != 0) {
-            StepState_Set(self + 0x48, 4);
+        if (((BootScene *)self)->unk58 != 0 && ((s32 (*)(void *, void *, s32))BootSavePort_StartReadAll)(((BootScene *)self)->bootSavePort, ((BootScene *)self)->unk58, 0xD0000) != 0) {
+            StepState_Set(self + OFFSET_OF(BootScene, base.unk48), 4);
         }
         break;
     case 4:
-        if (((s32 (*)(void *))SavePort_IsBusy)(((BootScene *)self)->unk54) == 0) {
-            if (((s32 (*)(void *))SavePort_GetResult)(((BootScene *)self)->unk54) == 1) {
+        if (((s32 (*)(void *))SavePort_IsBusy)(((BootScene *)self)->bootSavePort) == 0) {
+            if (((s32 (*)(void *))SavePort_GetResult)(((BootScene *)self)->bootSavePort) == 1) {
                 GET(1)
                 if (CHK) {
                     ((void (*)(u8 *))SaveScreen_UnpackExtras)(p);
@@ -213,15 +216,15 @@ void BootScene_Update(u8 *self) {
                     ((void (*)(u8 *))GameData_Restore)(p);
                 }
             }
-            if (((BootScene *)self)->unk54 != 0) {
-                Task_Kill(((BootScene *)self)->unk54);
-                ((BootScene *)self)->unk54 = 0;
+            if (((BootScene *)self)->bootSavePort != 0) {
+                Task_Kill(((BootScene *)self)->bootSavePort);
+                ((BootScene *)self)->bootSavePort = 0;
             }
             if (((BootScene *)self)->unk58 != 0) {
                 Memory_Free(((BootScene *)self)->unk58);
                 ((BootScene *)self)->unk58 = 0;
             }
-            StepState_Set(self + 0x48, 5);
+            StepState_Set(self + OFFSET_OF(BootScene, base.unk48), 5);
         }
         break;
     case 5:
@@ -249,8 +252,8 @@ extern void Scene_SaveCursor(void *, s32, s32);
 void BootScene_ResetGame(void *arg0) {
     s32 i;
     u8 kind;
-    gGameState[0xD] = 0xC;
-    *(u16 *)(gGameState + 0x138) = 0;
+    ((GameState *)gGameState)->mode = 0xC;
+    ((GameState *)gGameState)->practiceKind = 0;
     Scene_SaveCursor(Scene_GetManager(), 5, 0);
     for (i = 0; i < 0xC8; i++) {
         Player_SetSavedNameLetter(gMatch + 0xECD0 + i * 0xE4, 0, 0xFFFF);

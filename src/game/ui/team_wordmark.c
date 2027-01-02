@@ -1141,10 +1141,17 @@ void fn_1_23FABC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     TeamWordmark_Show(arg0, arg1, arg2, arg3, 0);
 }
 
+typedef struct TeamWordmark {
+    /* 00 */ u8 pad0[0xE8];
+    /* E8 */ s32 unkE8;
+    /* EC */ s32 unkEC;
+    /* F0 */ u8 unkF0;
+} TeamWordmark;
+
 /* Shows the written logo of a team made in Arrange, for a league and division. */
 void TeamWordmark_ShowArrangeTeam(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     if (arg1[0] == 0) {
-        arg0[0xF0] = 1;
+        ((TeamWordmark *)arg0)->unkF0 = 1;
         TeamWordmark_Show(arg0, 0x92, 2, 3, 0);
     } else {
         u8 f = arg1[0x5D];
@@ -1161,10 +1168,10 @@ void TeamWordmark_ShowArrangeTeam(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
 
 /* Shows the written logo of a team made in Arrange, keeping the league and division already set. */
 void TeamWordmark_RefreshArrangeTeam(u8 *arg0, u8 *arg1) {
-    s32 arg3 = *(s32 *)(arg0 + 0xEC);
-    s32 arg2 = *(s32 *)(arg0 + 0xE8);
+    s32 arg3 = ((TeamWordmark *)arg0)->unkEC;
+    s32 arg2 = ((TeamWordmark *)arg0)->unkE8;
     if (arg1[0] == 0) {
-        arg0[0xF0] = 1;
+        ((TeamWordmark *)arg0)->unkF0 = 1;
         TeamWordmark_Show(arg0, 0x92, 2, 3, 0);
     } else {
         u8 f = arg1[0x5D];

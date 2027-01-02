@@ -1,5 +1,12 @@
 /* SuccessModel. Code from 0x1D17A8 to 0x1D33B0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "engine/scene/types.h"
+#include "engine/system/types.h"
+#include "game/model/menu_batter_model_data.h"
+#include "game/model/model_set_data.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -35,26 +42,28 @@
 #include "game/screen.h"
 #include "game/success/success_end_menu_data.h"
 
-/* Success Model: 0x6540 bytes. */
+/* 0x6540 bytes */
 typedef struct SuccessModel {
-    u8 pad0[0x38];
+    /* 0000 */ UpdateTask task;
     /* 0038 */ s32 unk38;
     /* 003C */ s32 unk3C;
-    /* 0040 */ u8 *unk40;
+    /* 0040 */ void *unk40;
     /* 0044 */ u8 pad44[0xC];
-    /* 0050 */ u8 obj50[0x100];
-    /* 0150 */ u8 obj150[0x2C0];
-    /* 0410 */ u8 obj410[0x40];
-    /* 0450 */ u8 obj450[0x40];
+    /* 0050 */ Scene scene;
+    /* 0150 */ CameraCell camera;
+    /* 0410 */ u8 ambientLight[0x40];
+    /* 0450 */ Node node450;
     /* 0490 */ u8 obj490[0x20];
-    /* 04B0 */ u8 obj4B0[0x40];
+    /* 04B0 */ Node node4B0;
     /* 04F0 */ u8 obj4F0[0x20];
-    /* 0510 */ u8 obj510[0x40];
-    /* 0550 */ u8 obj550[0x1990];
-    /* 1EE0 */ u8 obj1EE0[0x2290];
-    /* 4170 */ u8 obj4170[0x2290];
-    /* 6400 */ u8 obj6400[0x68];
-    /* 6468 */ u8 obj6468[0x6C];
+    /* 0510 */ Node node510;
+    /* 0550 */ ModelSet modelSet;
+    /* 1EE0 */ MenuBatterModel menuBatterModel1EE0;
+    /* 4164 */ u8 pad4164[0xC];
+    /* 4170 */ MenuBatterModel menuBatterModel4170;
+    /* 63F4 */ u8 pad63F4[0xC];
+    /* 6400 */ u8 menuBatterAnim[0x68];
+    /* 6468 */ u8 menuPitcherAnim[0x6C];
     /* 64D4 */ s32 unk64D4;
     /* 64D8 */ s8 unk64D8;
     /* 64D9 */ u8 unk64D9;
@@ -75,14 +84,11 @@ typedef struct SuccessModel {
     /* 64EA */ u8 unk64EA;
     /* 64EB */ u8 unk64EB;
     /* 64EC */ u8 unk64EC;
-    u8 pad64ED[0x7];
-    /* 64F4 */ s8 unk64F4;
-    u8 pad64F5[0x3];
+    /* 64ED */ u8 pad64ED[0x7];
+    /* 64F4 */ s8 isReady;
     /* 64F8 */ f32 unk64F8;
     /* 64FC */ void *unk64FC;
-    /* 6500 */ s32 unk6500;
-    /* 6504 */ s32 unk6504;
-    /* 6508 */ s32 unk6508;
+    /* 6500 */ s32 unk6500[3];
     /* 650C */ s32 unk650C;
     /* 6510 */ s32 unk6510;
     /* 6514 */ s32 unk6514;
@@ -95,6 +101,7 @@ typedef struct SuccessModel {
     /* 6530 */ s32 unk6530;
     /* 6534 */ u8 pad6534[0xC];
 } SuccessModel;
+
 extern void SuccessModel_ReadLooks(u8 *);
 extern void SuccessModel_RunLoading(void *);
 extern void SuccessModel_Build(u8 *);
@@ -196,35 +203,35 @@ void *SuccessModel_Create(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     UpdateTask_Create(arg0);
     p = (u8 *)arg0;
     *(void **)p = &(*(void * *)lbl_1_data_48CAC);
-    Scene_Init(((SuccessModel *)p)->obj50);
-    Camera_Create(((SuccessModel *)p)->obj150);
-    AmbientLight_Init(((SuccessModel *)p)->obj410);
-    __construct_array(((SuccessModel *)p)->obj450, (void *)DirectionalLight_Init, (void *)DirectionalLight_Destroy, 0x60, 2);
-    Node_Init(((SuccessModel *)p)->obj510);
-    ModelSet_Create(((SuccessModel *)p)->obj550);
-    MenuBatterModel_Create(((SuccessModel *)p)->obj1EE0);
-    MenuBatterModel_Create(((SuccessModel *)p)->obj4170);
-    MenuBatterAnim_Create(((SuccessModel *)p)->obj6400);
-    MenuPitcherAnim_Create(((SuccessModel *)p)->obj6468);
+    Scene_Init(&((SuccessModel *)p)->scene);
+    Camera_Create(((SuccessModel *)p)->camera.camera);
+    AmbientLight_Init(((SuccessModel *)p)->ambientLight);
+    __construct_array(&((SuccessModel *)p)->node450, (void *)DirectionalLight_Init, (void *)DirectionalLight_Destroy, 0x60, 2);
+    Node_Init(&((SuccessModel *)p)->node510);
+    ModelSet_Create(&((SuccessModel *)p)->modelSet);
+    MenuBatterModel_Create(&((SuccessModel *)p)->menuBatterModel1EE0);
+    MenuBatterModel_Create(&((SuccessModel *)p)->menuBatterModel4170);
+    MenuBatterAnim_Create(((SuccessModel *)p)->menuBatterAnim);
+    MenuPitcherAnim_Create(((SuccessModel *)p)->menuPitcherAnim);
     zero = 0;
     none = -1;
     ((SuccessModel *)p)->unk650C = none;
-    ((SuccessModel *)p)->unk6500 = zero;
+    ((SuccessModel *)p)->unk6500[0] = zero;
     ((SuccessModel *)p)->unk6510 = none;
     ((SuccessModel *)p)->unk651C = zero;
     ((SuccessModel *)p)->unk6528 = none;
-    ((SuccessModel *)p)->unk6504 = zero;
+    ((SuccessModel *)p)->unk6500[1] = zero;
     ((SuccessModel *)p)->unk6514 = none;
     ((SuccessModel *)p)->unk6520 = zero;
     ((SuccessModel *)p)->unk652C = none;
-    ((SuccessModel *)p)->unk6508 = zero;
+    ((SuccessModel *)p)->unk6500[2] = zero;
     ((SuccessModel *)p)->unk6518 = none;
     ((SuccessModel *)p)->unk6524 = zero;
     ((SuccessModel *)p)->unk6530 = none;
     ((SuccessModel *)p)->unk38 = arg1;
     ((SuccessModel *)p)->unk3C = arg2;
     *(void **)((u8 *)&((SuccessModel *)p)->unk40) = arg3;
-    *(u8 *)((u8 *)&((SuccessModel *)p)->unk64F4) = 0;
+    *(u8 *)((u8 *)&((SuccessModel *)p)->isReady) = 0;
     ((SuccessModel *)p)->unk64FC = arg0;
     return arg0;
 }
@@ -239,16 +246,16 @@ extern intptr_t Camera_Destroy(intptr_t, int);
 /* Frees the model of the player. */
 void *SuccessModel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        MenuPitcherAnim_Destroy(((SuccessModel *)arg0)->obj6468, -1);
-        MenuBatterAnim_Destroy(((SuccessModel *)arg0)->obj6400, -1);
-        MenuBatterModel_Destroy(((SuccessModel *)arg0)->obj4170, -1);
-        MenuBatterModel_Destroy(((SuccessModel *)arg0)->obj1EE0, -1);
-        ModelSet_Destroy(((SuccessModel *)arg0)->obj550, -1);
-        Node_Destroy(((SuccessModel *)arg0)->obj510, -1);
-        __destroy_arr(((SuccessModel *)arg0)->obj450, DirectionalLight_Destroy, 0x60, 2);
-        AmbientLight_Destroy((s32)(((SuccessModel *)arg0)->obj410), -1);
-        Camera_Destroy((s32)(((SuccessModel *)arg0)->obj150), -1);
-        Scene_Destroy(((SuccessModel *)arg0)->obj50, -1);
+        MenuPitcherAnim_Destroy(((SuccessModel *)arg0)->menuPitcherAnim, -1);
+        MenuBatterAnim_Destroy(((SuccessModel *)arg0)->menuBatterAnim, -1);
+        MenuBatterModel_Destroy(&((SuccessModel *)arg0)->menuBatterModel4170, -1);
+        MenuBatterModel_Destroy(&((SuccessModel *)arg0)->menuBatterModel1EE0, -1);
+        ModelSet_Destroy(&((SuccessModel *)arg0)->modelSet, -1);
+        Node_Destroy(&((SuccessModel *)arg0)->node510, -1);
+        __destroy_arr(&((SuccessModel *)arg0)->node450, DirectionalLight_Destroy, 0x60, 2);
+        AmbientLight_Destroy((s32)(((SuccessModel *)arg0)->ambientLight), -1);
+        Camera_Destroy((s32)(((SuccessModel *)arg0)->camera.camera), -1);
+        Scene_Destroy(&((SuccessModel *)arg0)->scene, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -339,54 +346,54 @@ extern s32 MotionFiles_CreateMemory(void *, s32, s32, s32);
 /* Takes the looks of the player and corrects the ones out of range. */
 void SuccessModel_ReadLooks(u8 *arg0) {
     s32 i;
-    ((SuccessModel *)arg0)->unk64D4 = *(s32 *)(((SuccessModel *)arg0)->unk40 + 0xE0);
+    *(s32 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64D4)) = *(s32 *)(((u8 *)((SuccessModel *)arg0)->unk40) + 0xE0);
     if (((SuccessModel *)arg0)->unk64D4 >= 0xF7) {
         ((SuccessModel *)arg0)->unk64D4 = 0xF6;
     }
-    ((SuccessModel *)arg0)->unk64D8 = (((SuccessModel *)arg0)->unk40)[0xD6] - 1;
+    *(s8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64D8)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0xD6] - 1;
     if ((u8)((u8)((SuccessModel *)arg0)->unk64D8 + 1) > 0x15) {
         ((SuccessModel *)arg0)->unk64D8 = -1;
     }
-    ((SuccessModel *)arg0)->unk64D9 = (((SuccessModel *)arg0)->unk40)[0xD7];
+    *(u8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64D9)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0xD7];
     if (((SuccessModel *)arg0)->unk64D9 > 0xD) {
         ((SuccessModel *)arg0)->unk64D9 = 0;
     }
-    ((SuccessModel *)arg0)->unk64DA = (((SuccessModel *)arg0)->unk40)[0xD8] - 1;
+    *(s8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64DA)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0xD8] - 1;
     if ((u8)((u8)((SuccessModel *)arg0)->unk64DA + 1) > 0x1C) {
         ((SuccessModel *)arg0)->unk64DA = -1;
     }
-    ((SuccessModel *)arg0)->unk64DB = (((SuccessModel *)arg0)->unk40)[0xD9];
+    *(u8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64DB)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0xD9];
     if (((SuccessModel *)arg0)->unk64DB > 0xD) {
         ((SuccessModel *)arg0)->unk64DB = 0;
     }
-    ((SuccessModel *)arg0)->unk64DE = (((SuccessModel *)arg0)->unk40)[0xDC] - 1;
+    *(s8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64DE)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0xDC] - 1;
     if ((u8)((u8)((SuccessModel *)arg0)->unk64DE + 1) > 0xE) {
         ((SuccessModel *)arg0)->unk64DE = -1;
     }
-    ((SuccessModel *)arg0)->unk64DF = (((SuccessModel *)arg0)->unk40)[0xDD];
+    *(u8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64DF)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0xDD];
     if (((SuccessModel *)arg0)->unk64DF > 0xE) {
         ((SuccessModel *)arg0)->unk64DF = 0;
     }
-    ((SuccessModel *)arg0)->unk64DC = (((SuccessModel *)arg0)->unk40)[0xDA];
+    *(u8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64DC)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0xDA];
     if (((SuccessModel *)arg0)->unk64DC > 3) {
         ((SuccessModel *)arg0)->unk64DC = 0;
     }
-    ((SuccessModel *)arg0)->unk64DD = (((SuccessModel *)arg0)->unk40)[0xDB];
+    *(u8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64DD)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0xDB];
     if (((SuccessModel *)arg0)->unk64DD > 9) {
         ((SuccessModel *)arg0)->unk64DD = 0;
     }
-    ((SuccessModel *)arg0)->unk64E0 = (((SuccessModel *)arg0)->unk40)[0x56];
-    ((SuccessModel *)arg0)->unk64E1 = (((SuccessModel *)arg0)->unk40)[0x70];
-    ((SuccessModel *)arg0)->unk64E2 = (((SuccessModel *)arg0)->unk40)[0x6F];
-    ((SuccessModel *)arg0)->unk64E3 = (((SuccessModel *)arg0)->unk40)[0x62];
-    ((SuccessModel *)arg0)->unk64E4 = *(u16 *)(((SuccessModel *)arg0)->unk40 + 0x5E);
-    ((SuccessModel *)arg0)->unk64E6 = *(u16 *)(((SuccessModel *)arg0)->unk40 + 0x5C);
-    ((SuccessModel *)arg0)->unk64E8 = (((SuccessModel *)arg0)->unk40)[0x54];
+    *(u8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64E0)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0x56];
+    *(u8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64E1)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0x70];
+    *(u8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64E2)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0x6F];
+    *(u8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64E3)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0x62];
+    *(u16 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64E4)) = *(u16 *)(((u8 *)((SuccessModel *)arg0)->unk40) + 0x5E);
+    *(u16 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64E6)) = *(u16 *)(((u8 *)((SuccessModel *)arg0)->unk40) + 0x5C);
+    *(u8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64E8)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0x54];
     ModelFiles_CreateMemory(ModelFiles_Get(), 2, 4);
     MotionFiles_CreateMemory(MotionFiles_Get(), 0, 1, 4);
     *(s32 *)(arg0 + ((SuccessModel *)arg0)->unk650C * 4 + 0x6500) += 1;
     for (i = ((SuccessModel *)arg0)->unk650C + 1; i < 3; i += 1) {
-        *(s32 *)(arg0 + i * 4 + 0x6500) = 0;
+        ((SuccessModel *)arg0)->unk6500[i] = 0;
     }
 }
 #pragma cplusplus on
@@ -429,7 +436,7 @@ void SuccessModel_LoadFiles(u8 *arg0) {
     Model_LoadFiles(ModelFiles_Get(), 3);
     *(s32 *)(arg0 + ((SuccessModel *)arg0)->unk650C * 4 + 0x6500) += 1;
     for (i = ((SuccessModel *)arg0)->unk650C + 1; i < 3; i += 1) {
-        *(s32 *)(arg0 + i * 4 + 0x6500) = 0;
+        ((SuccessModel *)arg0)->unk6500[i] = 0;
     }
 }
 
@@ -440,7 +447,7 @@ void SuccessModel_WaitFiles(u8 *arg0) {
     if (ModelFiles_IsListReady(ModelFiles_Get(), 3)) {
         *(s32 *)(arg0 + ((SuccessModel *)arg0)->unk650C * 4 + 0x6500) += 1;
         for (i = ((SuccessModel *)arg0)->unk650C + 1; i < 3; i += 1) {
-            *(s32 *)(arg0 + i * 4 + 0x6500) = 0;
+            ((SuccessModel *)arg0)->unk6500[i] = 0;
         }
     }
 }
@@ -537,142 +544,142 @@ extern "C" void SuccessModel_Build(u8 *arg0) {
     s32 n;
 
     ((SuccessModel *)arg0)->unk64F8 = 30.0f;
-    Screen_AttachNode(((SuccessModel *)arg0)->obj50, (void *)(((SuccessModel *)arg0)->unk38));
-    Screen_AttachNode(((SuccessModel *)arg0)->obj150, (void *)((((SuccessModel *)arg0)->obj50)));
-    Camera_SetMode(((SuccessModel *)arg0)->obj150, 1);
-    Camera_SetEye(((SuccessModel *)arg0)->obj150, setVec1D2390(eye, sPlace1D2390[((SuccessModel *)arg0)->unk3C][0], 2.0f + sPlace1D2390[((SuccessModel *)arg0)->unk3C][1], 120.0f, 1.0f));
-    Camera_SetTarget(((SuccessModel *)arg0)->obj150, setVec1D2390(at, 0.0f, 10.0f, 0.0f, 1.0f));
-    Camera_SetUp(((SuccessModel *)arg0)->obj150, setVec1D2390(up, 0.0f, 1.0f, 0.0f, 1.0f));
-    Camera_SetFov(((SuccessModel *)arg0)->obj150, 0.38397247f);
-    Screen_AttachNode(((SuccessModel *)arg0)->obj410, (void *)((((SuccessModel *)arg0)->obj50)));
-    Node_SetColor(((SuccessModel *)arg0)->obj410, setVec1D2390(ambient, 0.63f, 0.63f, 0.63f, 1.0f));
-    Screen_AttachNode(((SuccessModel *)arg0)->obj450, (void *)((((SuccessModel *)arg0)->obj50)));
-    Node_SetColor(((SuccessModel *)arg0)->obj450, setVec1D2390(color0, 0.4f, 0.4f, 0.4f, 1.0f));
+    Screen_AttachNode(&((SuccessModel *)arg0)->scene, (void *)(((SuccessModel *)arg0)->unk38));
+    Screen_AttachNode(((SuccessModel *)arg0)->camera.camera, (void *)((&((SuccessModel *)arg0)->scene)));
+    Camera_SetMode(((SuccessModel *)arg0)->camera.camera, 1);
+    Camera_SetEye(((SuccessModel *)arg0)->camera.camera, setVec1D2390(eye, sPlace1D2390[((SuccessModel *)arg0)->unk3C][0], 2.0f + sPlace1D2390[((SuccessModel *)arg0)->unk3C][1], 120.0f, 1.0f));
+    Camera_SetTarget(((SuccessModel *)arg0)->camera.camera, setVec1D2390(at, 0.0f, 10.0f, 0.0f, 1.0f));
+    Camera_SetUp(((SuccessModel *)arg0)->camera.camera, setVec1D2390(up, 0.0f, 1.0f, 0.0f, 1.0f));
+    Camera_SetFov(((SuccessModel *)arg0)->camera.camera, 0.38397247f);
+    Screen_AttachNode(((SuccessModel *)arg0)->ambientLight, (void *)((&((SuccessModel *)arg0)->scene)));
+    Node_SetColor(((SuccessModel *)arg0)->ambientLight, setVec1D2390(ambient, 0.63f, 0.63f, 0.63f, 1.0f));
+    Screen_AttachNode(&((SuccessModel *)arg0)->node450, (void *)((&((SuccessModel *)arg0)->scene)));
+    Node_SetColor(&((SuccessModel *)arg0)->node450, setVec1D2390(color0, 0.4f, 0.4f, 0.4f, 1.0f));
     Vec4_Set(((SuccessModel *)arg0)->obj490, -0.37f, -0.81f, -0.46f, 1.0f);
     Vec_NormalizeSelf(((SuccessModel *)arg0)->obj490);
-    Screen_AttachNode(((SuccessModel *)arg0)->obj4B0, (void *)((((SuccessModel *)arg0)->obj50)));
-    Node_SetColor(((SuccessModel *)arg0)->obj4B0, setVec1D2390(color1, 0.35f, 0.35f, 0.35f, 1.0f));
+    Screen_AttachNode(&((SuccessModel *)arg0)->node4B0, (void *)((&((SuccessModel *)arg0)->scene)));
+    Node_SetColor(&((SuccessModel *)arg0)->node4B0, setVec1D2390(color1, 0.35f, 0.35f, 0.35f, 1.0f));
     Vec4_Set(((SuccessModel *)arg0)->obj4F0, -0.23f, -0.4f, -0.89f, 1.0f);
     Vec_NormalizeSelf(((SuccessModel *)arg0)->obj4F0);
-    Screen_AttachNode(((SuccessModel *)arg0)->obj510, (void *)((((SuccessModel *)arg0)->obj50)));
-    ModelSet_Init(((SuccessModel *)arg0)->obj550, ((SuccessModel *)arg0)->obj510, 0);
+    Screen_AttachNode(&((SuccessModel *)arg0)->node510, (void *)((&((SuccessModel *)arg0)->scene)));
+    ModelSet_Init(&((SuccessModel *)arg0)->modelSet, &((SuccessModel *)arg0)->node510, 0);
 
-    ((Actor1D2390 *)(((SuccessModel *)arg0)->obj1EE0))->vf58(((SuccessModel *)arg0)->obj550);
-    Model_SetLoadsOwnFiles(((SuccessModel *)arg0)->obj1EE0, 1);
-    Model_SetPosition(((SuccessModel *)arg0)->obj1EE0, setVec1D2390(pos0, ((SuccessModel *)arg0)->unk64F8 + sPlace1D2390[((SuccessModel *)arg0)->unk3C][0], sPlace1D2390[((SuccessModel *)arg0)->unk3C][1], 0.0f, 1.0f));
-    Model_SetFieldRole(((SuccessModel *)arg0)->obj1EE0, 1);
-    Model_SetSkinColor(((SuccessModel *)arg0)->obj1EE0, ((SuccessModel *)arg0)->unk64E0);
-    Model_SetFace(((SuccessModel *)arg0)->obj1EE0, ((SuccessModel *)arg0)->unk64D4);
-    Model_SetExpression(((SuccessModel *)arg0)->obj1EE0, 0);
-    Model_SetHairStyle(((SuccessModel *)arg0)->obj1EE0, ((SuccessModel *)arg0)->unk64D8);
-    Model_SetHairColor(((SuccessModel *)arg0)->obj1EE0, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64D9));
-    Model_SetBeard(((SuccessModel *)arg0)->obj1EE0, ((SuccessModel *)arg0)->unk64DA);
-    Model_SetBeardColor(((SuccessModel *)arg0)->obj1EE0, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64DB));
-    Model_SetGlasses(((SuccessModel *)arg0)->obj1EE0, ((SuccessModel *)arg0)->unk64DE);
-    Model_SetGlassesColor(((SuccessModel *)arg0)->obj1EE0, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64DF));
-    Model_SetEarringSide(((SuccessModel *)arg0)->obj1EE0, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64DC));
-    Model_SetEarringColor(((SuccessModel *)arg0)->obj1EE0, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64DD));
+    ((Actor1D2390 *)(&((SuccessModel *)arg0)->menuBatterModel1EE0))->vf58(&((SuccessModel *)arg0)->modelSet);
+    Model_SetLoadsOwnFiles(&((SuccessModel *)arg0)->menuBatterModel1EE0, 1);
+    Model_SetPosition(&((SuccessModel *)arg0)->menuBatterModel1EE0, setVec1D2390(pos0, ((SuccessModel *)arg0)->unk64F8 + sPlace1D2390[((SuccessModel *)arg0)->unk3C][0], sPlace1D2390[((SuccessModel *)arg0)->unk3C][1], 0.0f, 1.0f));
+    Model_SetFieldRole(&((SuccessModel *)arg0)->menuBatterModel1EE0, 1);
+    Model_SetSkinColor(&((SuccessModel *)arg0)->menuBatterModel1EE0, ((SuccessModel *)arg0)->unk64E0);
+    Model_SetFace(&((SuccessModel *)arg0)->menuBatterModel1EE0, ((SuccessModel *)arg0)->unk64D4);
+    Model_SetExpression(&((SuccessModel *)arg0)->menuBatterModel1EE0, 0);
+    Model_SetHairStyle(&((SuccessModel *)arg0)->menuBatterModel1EE0, ((SuccessModel *)arg0)->unk64D8);
+    Model_SetHairColor(&((SuccessModel *)arg0)->menuBatterModel1EE0, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64D9));
+    Model_SetBeard(&((SuccessModel *)arg0)->menuBatterModel1EE0, ((SuccessModel *)arg0)->unk64DA);
+    Model_SetBeardColor(&((SuccessModel *)arg0)->menuBatterModel1EE0, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64DB));
+    Model_SetGlasses(&((SuccessModel *)arg0)->menuBatterModel1EE0, ((SuccessModel *)arg0)->unk64DE);
+    Model_SetGlassesColor(&((SuccessModel *)arg0)->menuBatterModel1EE0, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64DF));
+    Model_SetEarringSide(&((SuccessModel *)arg0)->menuBatterModel1EE0, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64DC));
+    Model_SetEarringColor(&((SuccessModel *)arg0)->menuBatterModel1EE0, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64DD));
 
-    ((Actor1D2390 *)(((SuccessModel *)arg0)->obj4170))->vf58(((SuccessModel *)arg0)->obj550);
-    Model_SetLoadsOwnFiles(((SuccessModel *)arg0)->obj4170, 1);
-    Model_SetPosition(((SuccessModel *)arg0)->obj4170, setVec1D2390(pos1, ((SuccessModel *)arg0)->unk64F8 + sPlace1D2390[((SuccessModel *)arg0)->unk3C][0], sPlace1D2390[((SuccessModel *)arg0)->unk3C][1], 0.0f, 1.0f));
-    Model_SetFieldRole(((SuccessModel *)arg0)->obj4170, 2);
-    Model_SetSkinColor(((SuccessModel *)arg0)->obj4170, ((SuccessModel *)arg0)->unk64E0);
-    Model_SetFace(((SuccessModel *)arg0)->obj4170, ((SuccessModel *)arg0)->unk64D4);
-    Model_SetExpression(((SuccessModel *)arg0)->obj4170, 0);
-    Model_SetHairStyle(((SuccessModel *)arg0)->obj4170, ((SuccessModel *)arg0)->unk64D8);
-    Model_SetHairColor(((SuccessModel *)arg0)->obj4170, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64D9));
-    Model_SetBeard(((SuccessModel *)arg0)->obj4170, ((SuccessModel *)arg0)->unk64DA);
-    Model_SetBeardColor(((SuccessModel *)arg0)->obj4170, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64DB));
-    Model_SetGlasses(((SuccessModel *)arg0)->obj4170, ((SuccessModel *)arg0)->unk64DE);
-    Model_SetGlassesColor(((SuccessModel *)arg0)->obj4170, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64DF));
-    Model_SetEarringSide(((SuccessModel *)arg0)->obj4170, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64DC));
-    Model_SetEarringColor(((SuccessModel *)arg0)->obj4170, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64DD));
+    ((Actor1D2390 *)(&((SuccessModel *)arg0)->menuBatterModel4170))->vf58(&((SuccessModel *)arg0)->modelSet);
+    Model_SetLoadsOwnFiles(&((SuccessModel *)arg0)->menuBatterModel4170, 1);
+    Model_SetPosition(&((SuccessModel *)arg0)->menuBatterModel4170, setVec1D2390(pos1, ((SuccessModel *)arg0)->unk64F8 + sPlace1D2390[((SuccessModel *)arg0)->unk3C][0], sPlace1D2390[((SuccessModel *)arg0)->unk3C][1], 0.0f, 1.0f));
+    Model_SetFieldRole(&((SuccessModel *)arg0)->menuBatterModel4170, 2);
+    Model_SetSkinColor(&((SuccessModel *)arg0)->menuBatterModel4170, ((SuccessModel *)arg0)->unk64E0);
+    Model_SetFace(&((SuccessModel *)arg0)->menuBatterModel4170, ((SuccessModel *)arg0)->unk64D4);
+    Model_SetExpression(&((SuccessModel *)arg0)->menuBatterModel4170, 0);
+    Model_SetHairStyle(&((SuccessModel *)arg0)->menuBatterModel4170, ((SuccessModel *)arg0)->unk64D8);
+    Model_SetHairColor(&((SuccessModel *)arg0)->menuBatterModel4170, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64D9));
+    Model_SetBeard(&((SuccessModel *)arg0)->menuBatterModel4170, ((SuccessModel *)arg0)->unk64DA);
+    Model_SetBeardColor(&((SuccessModel *)arg0)->menuBatterModel4170, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64DB));
+    Model_SetGlasses(&((SuccessModel *)arg0)->menuBatterModel4170, ((SuccessModel *)arg0)->unk64DE);
+    Model_SetGlassesColor(&((SuccessModel *)arg0)->menuBatterModel4170, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64DF));
+    Model_SetEarringSide(&((SuccessModel *)arg0)->menuBatterModel4170, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64DC));
+    Model_SetEarringColor(&((SuccessModel *)arg0)->menuBatterModel4170, *(s8 *)((u8 *)&((SuccessModel *)arg0)->unk64DD));
 
     if (((SuccessModel *)arg0)->unk3C == 0) {
-        Model_SetUniform(((SuccessModel *)arg0)->obj1EE0, Uniform_GetSuccessUniform(5, 0));
-        Model_SetUniform(((SuccessModel *)arg0)->obj4170, Uniform_GetSuccessUniform(5, 0));
+        Model_SetUniform(&((SuccessModel *)arg0)->menuBatterModel1EE0, Uniform_GetSuccessUniform(5, 0));
+        Model_SetUniform(&((SuccessModel *)arg0)->menuBatterModel4170, Uniform_GetSuccessUniform(5, 0));
     } else {
         n = ((SuccessModel *)arg0)->unk64E8 - 1;
         if (n < 0 || n >= 30) {
             n = 0;
         }
-        Model_SetUniform(((SuccessModel *)arg0)->obj1EE0, Uniform_GetClubUniform(lbl_1_rodata_17AC0[n], 0));
-        Model_SetUniform(((SuccessModel *)arg0)->obj4170, Uniform_GetClubUniform(lbl_1_rodata_17AC0[n], 0));
+        Model_SetUniform(&((SuccessModel *)arg0)->menuBatterModel1EE0, Uniform_GetClubUniform(lbl_1_rodata_17AC0[n], 0));
+        Model_SetUniform(&((SuccessModel *)arg0)->menuBatterModel4170, Uniform_GetClubUniform(lbl_1_rodata_17AC0[n], 0));
     }
 
-    ((SuccessModel *)arg0)->unk64E9 = (((SuccessModel *)arg0)->unk40)[0x5A];
+    *(u8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64E9)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0x5A];
     if (((SuccessModel *)arg0)->unk64E9 >= 11) {
         ((SuccessModel *)arg0)->unk64E9 = 0;
     }
-    Model_SetAccessory2(((SuccessModel *)arg0)->obj1EE0, ((SuccessModel *)arg0)->unk64E9);
-    Model_SetAccessory2(((SuccessModel *)arg0)->obj4170, ((SuccessModel *)arg0)->unk64E9);
-    ((SuccessModel *)arg0)->unk64EA = (((SuccessModel *)arg0)->unk40)[0x59];
+    Model_SetAccessory2(&((SuccessModel *)arg0)->menuBatterModel1EE0, ((SuccessModel *)arg0)->unk64E9);
+    Model_SetAccessory2(&((SuccessModel *)arg0)->menuBatterModel4170, ((SuccessModel *)arg0)->unk64E9);
+    *(u8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64EA)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0x59];
     if (((SuccessModel *)arg0)->unk64EA >= 11) {
         ((SuccessModel *)arg0)->unk64EA = 0;
     }
-    Model_SetAccessory1(((SuccessModel *)arg0)->obj1EE0, ((SuccessModel *)arg0)->unk64EA);
-    Model_SetAccessory1(((SuccessModel *)arg0)->obj4170, ((SuccessModel *)arg0)->unk64EA);
-    ((SuccessModel *)arg0)->unk64EB = (((SuccessModel *)arg0)->unk40)[0x57];
+    Model_SetAccessory1(&((SuccessModel *)arg0)->menuBatterModel1EE0, ((SuccessModel *)arg0)->unk64EA);
+    Model_SetAccessory1(&((SuccessModel *)arg0)->menuBatterModel4170, ((SuccessModel *)arg0)->unk64EA);
+    *(u8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64EB)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0x57];
     if (((SuccessModel *)arg0)->unk64EB >= 13) {
         ((SuccessModel *)arg0)->unk64EB = 0;
     }
-    MenuBatterModel_SetBatType(((SuccessModel *)arg0)->obj1EE0, ((SuccessModel *)arg0)->unk64EB);
-    ((SuccessModel *)arg0)->unk64EC = (((SuccessModel *)arg0)->unk40)[0x58];
+    MenuBatterModel_SetBatType(&((SuccessModel *)arg0)->menuBatterModel1EE0, ((SuccessModel *)arg0)->unk64EB);
+    *(u8 *)((u8 *)((SuccessModel *)arg0) + OFFSET_OF(SuccessModel, unk64EC)) = (((u8 *)((SuccessModel *)arg0)->unk40))[0x58];
     if (((SuccessModel *)arg0)->unk64EC >= 7) {
         ((SuccessModel *)arg0)->unk64EC = 0;
     }
-    Model_SetGloveColor(((SuccessModel *)arg0)->obj4170, ((SuccessModel *)arg0)->unk64EC);
-    MenuBatterAnim_SetModel(((SuccessModel *)arg0)->obj6400, ((SuccessModel *)arg0)->obj1EE0);
-    MenuPitcherAnim_SetModel(((SuccessModel *)arg0)->obj6468, ((SuccessModel *)arg0)->obj4170);
+    Model_SetGloveColor(&((SuccessModel *)arg0)->menuBatterModel4170, ((SuccessModel *)arg0)->unk64EC);
+    MenuBatterAnim_SetModel(((SuccessModel *)arg0)->menuBatterAnim, &((SuccessModel *)arg0)->menuBatterModel1EE0);
+    MenuPitcherAnim_SetModel(((SuccessModel *)arg0)->menuPitcherAnim, &((SuccessModel *)arg0)->menuBatterModel4170);
 
-    ((Actor1D2390 *)(((SuccessModel *)arg0)->obj1EE0))->vf44(sPlace1D2390[((SuccessModel *)arg0)->unk3C][1] - 0.2f);
-    ((Actor1D2390 *)(((SuccessModel *)arg0)->obj1EE0))->vf4C(setVec1D2390(rot0, 0.0f, -0.01f, 0.013f, 1.0f));
+    ((Actor1D2390 *)(&((SuccessModel *)arg0)->menuBatterModel1EE0))->vf44(sPlace1D2390[((SuccessModel *)arg0)->unk3C][1] - 0.2f);
+    ((Actor1D2390 *)(&((SuccessModel *)arg0)->menuBatterModel1EE0))->vf4C(setVec1D2390(rot0, 0.0f, -0.01f, 0.013f, 1.0f));
     if (!(((SuccessModel *)arg0)->unk64E1 & 1)) {
-        Anim_SetMoverMirrored(((SuccessModel *)arg0)->obj6400, 0);
-        MenuBatterModel_SetSide(((SuccessModel *)arg0)->obj1EE0, 0);
+        Anim_SetMoverMirrored(((SuccessModel *)arg0)->menuBatterAnim, 0);
+        MenuBatterModel_SetSide(&((SuccessModel *)arg0)->menuBatterModel1EE0, 0);
     } else {
-        Anim_SetMoverMirrored(((SuccessModel *)arg0)->obj6400, 1);
-        MenuBatterModel_SetSide(((SuccessModel *)arg0)->obj1EE0, 1);
+        Anim_SetMoverMirrored(((SuccessModel *)arg0)->menuBatterAnim, 1);
+        MenuBatterModel_SetSide(&((SuccessModel *)arg0)->menuBatterModel1EE0, 1);
     }
     if (((SuccessModel *)arg0)->unk64E6 >= 0x75) {
         ((SuccessModel *)arg0)->unk64E6 = 0;
     }
-    MenuBatterAnim_SetForm(((SuccessModel *)arg0)->obj6400, ((SuccessModel *)arg0)->unk64E6, 0);
-    MenuBatterAnim_StartDemo(((SuccessModel *)arg0)->obj6400);
+    MenuBatterAnim_SetForm(((SuccessModel *)arg0)->menuBatterAnim, ((SuccessModel *)arg0)->unk64E6, 0);
+    MenuBatterAnim_StartDemo(((SuccessModel *)arg0)->menuBatterAnim);
     if (((SuccessModel *)arg0)->unk64E3 == 1) {
         n = 0;
     } else {
         n = 1;
     }
-    ((Actor1D2390 *)(((SuccessModel *)arg0)->obj1EE0))->vf10(n);
-    ((Actor1D2390 *)(((SuccessModel *)arg0)->obj1EE0))->vf50(n);
+    ((Actor1D2390 *)(&((SuccessModel *)arg0)->menuBatterModel1EE0))->vf10(n);
+    ((Actor1D2390 *)(&((SuccessModel *)arg0)->menuBatterModel1EE0))->vf50(n);
 
-    ((Actor1D2390 *)(((SuccessModel *)arg0)->obj4170))->vf44(sPlace1D2390[((SuccessModel *)arg0)->unk3C][1] - 0.2f);
-    ((Actor1D2390 *)(((SuccessModel *)arg0)->obj4170))->vf4C(setVec1D2390(rot1, 0.0f, -0.01f, 0.018f, 1.0f));
+    ((Actor1D2390 *)(&((SuccessModel *)arg0)->menuBatterModel4170))->vf44(sPlace1D2390[((SuccessModel *)arg0)->unk3C][1] - 0.2f);
+    ((Actor1D2390 *)(&((SuccessModel *)arg0)->menuBatterModel4170))->vf4C(setVec1D2390(rot1, 0.0f, -0.01f, 0.018f, 1.0f));
     if (((SuccessModel *)arg0)->unk64E2 == 0) {
-        Anim_SetMoverMirrored(((SuccessModel *)arg0)->obj6468, 0);
-        MenuBatterModel_SetSide(((SuccessModel *)arg0)->obj4170, 0);
+        Anim_SetMoverMirrored(((SuccessModel *)arg0)->menuPitcherAnim, 0);
+        MenuBatterModel_SetSide(&((SuccessModel *)arg0)->menuBatterModel4170, 0);
     } else {
-        Anim_SetMoverMirrored(((SuccessModel *)arg0)->obj6468, 1);
-        MenuBatterModel_SetSide(((SuccessModel *)arg0)->obj4170, 1);
+        Anim_SetMoverMirrored(((SuccessModel *)arg0)->menuPitcherAnim, 1);
+        MenuBatterModel_SetSide(&((SuccessModel *)arg0)->menuBatterModel4170, 1);
     }
     if (((SuccessModel *)arg0)->unk64E4 >= 0x7F) {
         ((SuccessModel *)arg0)->unk64E4 = 0;
     }
-    MenuPitcherAnim_SetForm(((SuccessModel *)arg0)->obj6468, ((SuccessModel *)arg0)->unk64E4, 0);
-    MenuPitcherAnim_StartDemo(((SuccessModel *)arg0)->obj6468);
+    MenuPitcherAnim_SetForm(((SuccessModel *)arg0)->menuPitcherAnim, ((SuccessModel *)arg0)->unk64E4, 0);
+    MenuPitcherAnim_StartDemo(((SuccessModel *)arg0)->menuPitcherAnim);
     if (((SuccessModel *)arg0)->unk64E3 == 1) {
         n = 1;
     } else {
         n = 0;
     }
-    ((Actor1D2390 *)(((SuccessModel *)arg0)->obj4170))->vf10(n);
-    ((Actor1D2390 *)(((SuccessModel *)arg0)->obj4170))->vf50(n);
+    ((Actor1D2390 *)(&((SuccessModel *)arg0)->menuBatterModel4170))->vf10(n);
+    ((Actor1D2390 *)(&((SuccessModel *)arg0)->menuBatterModel4170))->vf50(n);
 
     *(s32 *)(arg0 + ((SuccessModel *)arg0)->unk650C * 4 + 0x6500) += 1;
     for (i = ((SuccessModel *)arg0)->unk650C + 1; i < 3; i += 1) {
-        *(s32 *)(arg0 + i * 4 + 0x6500) = 0;
+        ((SuccessModel *)arg0)->unk6500[i] = 0;
     }
 }
 #pragma cplusplus reset
@@ -680,14 +687,14 @@ extern "C" void SuccessModel_Build(u8 *arg0) {
 /* Waits until both models and their movements are ready. */
 void SuccessModel_WaitReady(u8 *arg0) {
     s32 i;
-    MenuBatterAnim_Update(((SuccessModel *)arg0)->obj6400);
-    MenuPitcherAnim_Update(((SuccessModel *)arg0)->obj6468);
-    if (Model_IsFaceSet(((SuccessModel *)arg0)->obj1EE0) != 0 && Model_IsUniformSet(arg0 + 0x1EE0) != 0
-        && Model_IsFaceSet(((SuccessModel *)arg0)->obj4170) != 0 && Model_IsUniformSet(arg0 + 0x4170) != 0
-        && MenuBatterAnim_IsLoaded(arg0 + 0x6400) != 0 && MenuPitcherAnim_IsLoaded(arg0 + 0x6468) != 0) {
+    MenuBatterAnim_Update(((SuccessModel *)arg0)->menuBatterAnim);
+    MenuPitcherAnim_Update(((SuccessModel *)arg0)->menuPitcherAnim);
+    if (Model_IsFaceSet(&((SuccessModel *)arg0)->menuBatterModel1EE0) != 0 && Model_IsUniformSet(arg0 + OFFSET_OF(SuccessModel, menuBatterModel1EE0)) != 0
+        && Model_IsFaceSet(&((SuccessModel *)arg0)->menuBatterModel4170) != 0 && Model_IsUniformSet(arg0 + OFFSET_OF(SuccessModel, menuBatterModel4170)) != 0
+        && MenuBatterAnim_IsLoaded(arg0 + OFFSET_OF(SuccessModel, menuBatterAnim)) != 0 && MenuPitcherAnim_IsLoaded(arg0 + OFFSET_OF(SuccessModel, menuPitcherAnim)) != 0) {
         *(s32 *)(arg0 + ((SuccessModel *)arg0)->unk650C * 4 + 0x6500) += 1;
         for (i = ((SuccessModel *)arg0)->unk650C + 1; i < 3; i += 1) {
-            *(s32 *)(arg0 + i * 4 + 0x6500) = 0;
+            ((SuccessModel *)arg0)->unk6500[i] = 0;
         }
     }
 }
@@ -709,10 +716,10 @@ extern "C" void SuccessModel_Refresh(u8 *arg0) {
     u8 number;
     u8 color;
 
-    if (((SuccessModel *)arg0)->unk64F4 < 10) {
-        ((SuccessModel *)arg0)->unk64F4 += 1;
+    if (((SuccessModel *)arg0)->isReady < 10) {
+        ((SuccessModel *)arg0)->isReady += 1;
     }
-    p = ((SuccessModel *)arg0)->unk40;
+    p = ((u8 *)((SuccessModel *)arg0)->unk40);
     color = p[0x56];
     ball = *(u16 *)(p + 0x5E);
     bat = *(u16 *)(p + 0x5C);
@@ -725,42 +732,42 @@ extern "C" void SuccessModel_Refresh(u8 *arg0) {
         u8 c;
         ((SuccessModel *)arg0)->unk64E0 = color;
         c = color % 6;
-        Model_SetSkinColor(((SuccessModel *)arg0)->obj1EE0, c);
-        Model_SetSkinColor(((SuccessModel *)arg0)->obj4170, c);
+        Model_SetSkinColor(&((SuccessModel *)arg0)->menuBatterModel1EE0, c);
+        Model_SetSkinColor(&((SuccessModel *)arg0)->menuBatterModel4170, c);
     }
     if (((SuccessModel *)arg0)->unk64E8 != number) {
         ((SuccessModel *)arg0)->unk64E8 = number;
         if (((SuccessModel *)arg0)->unk3C == 0) {
-            Model_SetUniform(((SuccessModel *)arg0)->obj1EE0, Uniform_GetSuccessUniform(5, 0));
-            Model_SetUniform(((SuccessModel *)arg0)->obj4170, Uniform_GetSuccessUniform(5, 0));
+            Model_SetUniform(&((SuccessModel *)arg0)->menuBatterModel1EE0, Uniform_GetSuccessUniform(5, 0));
+            Model_SetUniform(&((SuccessModel *)arg0)->menuBatterModel4170, Uniform_GetSuccessUniform(5, 0));
         } else {
             u32 n = number - 1;
             if (n > 29) {
                 n = 0;
             }
             number = ((const u8 *)((const f32 *)lbl_1_rodata_17AC0))[n];
-            Model_SetUniform(((SuccessModel *)arg0)->obj1EE0, Uniform_GetClubUniform(number, 0));
-            Model_SetUniform(((SuccessModel *)arg0)->obj4170, Uniform_GetClubUniform(number, 0));
+            Model_SetUniform(&((SuccessModel *)arg0)->menuBatterModel1EE0, Uniform_GetClubUniform(number, 0));
+            Model_SetUniform(&((SuccessModel *)arg0)->menuBatterModel4170, Uniform_GetClubUniform(number, 0));
         }
     }
     if (((SuccessModel *)arg0)->unk64E3 != view) {
         if (view == 1) {
-            MenuPitcherAnim_StartDemo(((SuccessModel *)arg0)->obj6468);
-            ((Actor1D2390 *)(((SuccessModel *)arg0)->obj1EE0))->vf10(0);
-            ((Actor1D2390 *)(arg0 + 0x1EE0))->vf50(0);
-            ((Actor1D2390 *)(((SuccessModel *)arg0)->obj4170))->vf10(1);
-            ((Actor1D2390 *)(arg0 + 0x4170))->vf50(1);
+            MenuPitcherAnim_StartDemo(((SuccessModel *)arg0)->menuPitcherAnim);
+            ((Actor1D2390 *)(&((SuccessModel *)arg0)->menuBatterModel1EE0))->vf10(0);
+            ((Actor1D2390 *)(arg0 + OFFSET_OF(SuccessModel, menuBatterModel1EE0)))->vf50(0);
+            ((Actor1D2390 *)(&((SuccessModel *)arg0)->menuBatterModel4170))->vf10(1);
+            ((Actor1D2390 *)(arg0 + OFFSET_OF(SuccessModel, menuBatterModel4170)))->vf50(1);
         } else if (((SuccessModel *)arg0)->unk64E3 == 1) {
-            MenuBatterAnim_StartDemo(((SuccessModel *)arg0)->obj6400);
-            ((Actor1D2390 *)(((SuccessModel *)arg0)->obj1EE0))->vf10(1);
-            ((Actor1D2390 *)(arg0 + 0x1EE0))->vf50(1);
-            ((Actor1D2390 *)(((SuccessModel *)arg0)->obj4170))->vf10(0);
-            ((Actor1D2390 *)(arg0 + 0x4170))->vf50(0);
+            MenuBatterAnim_StartDemo(((SuccessModel *)arg0)->menuBatterAnim);
+            ((Actor1D2390 *)(&((SuccessModel *)arg0)->menuBatterModel1EE0))->vf10(1);
+            ((Actor1D2390 *)(arg0 + OFFSET_OF(SuccessModel, menuBatterModel1EE0)))->vf50(1);
+            ((Actor1D2390 *)(&((SuccessModel *)arg0)->menuBatterModel4170))->vf10(0);
+            ((Actor1D2390 *)(arg0 + OFFSET_OF(SuccessModel, menuBatterModel4170)))->vf50(0);
         }
         ((SuccessModel *)arg0)->unk64E3 = view;
     }
     if (((SuccessModel *)arg0)->unk3C == 1) {
-        u8 *q = ((SuccessModel *)arg0)->unk40;
+        u8 *q = ((u8 *)((SuccessModel *)arg0)->unk40);
         s32 a;
         s32 b;
         s32 c;
@@ -783,78 +790,78 @@ extern "C" void SuccessModel_Refresh(u8 *arg0) {
         }
         if (((SuccessModel *)arg0)->unk64E9 != (u8)a) {
             ((SuccessModel *)arg0)->unk64E9 = a;
-            Model_SetAccessory2(((SuccessModel *)arg0)->obj1EE0, (u8)a);
-            Model_SetAccessory2(((SuccessModel *)arg0)->obj4170, (u8)a);
+            Model_SetAccessory2(&((SuccessModel *)arg0)->menuBatterModel1EE0, (u8)a);
+            Model_SetAccessory2(&((SuccessModel *)arg0)->menuBatterModel4170, (u8)a);
         }
         if (((SuccessModel *)arg0)->unk64EA != (u8)b) {
             ((SuccessModel *)arg0)->unk64EA = b;
-            Model_SetAccessory1(((SuccessModel *)arg0)->obj1EE0, (u8)b);
-            Model_SetAccessory1(((SuccessModel *)arg0)->obj4170, (u8)b);
+            Model_SetAccessory1(&((SuccessModel *)arg0)->menuBatterModel1EE0, (u8)b);
+            Model_SetAccessory1(&((SuccessModel *)arg0)->menuBatterModel4170, (u8)b);
         }
         if (((SuccessModel *)arg0)->unk64EB != (u8)c) {
             ((SuccessModel *)arg0)->unk64EB = c;
-            MenuBatterModel_SetBatType(((SuccessModel *)arg0)->obj1EE0, (u8)c);
+            MenuBatterModel_SetBatType(&((SuccessModel *)arg0)->menuBatterModel1EE0, (u8)c);
         }
         if (((SuccessModel *)arg0)->unk64EC != (u8)d) {
             ((SuccessModel *)arg0)->unk64EC = d;
-            Model_SetGloveColor(((SuccessModel *)arg0)->obj4170, (u8)d);
+            Model_SetGloveColor(&((SuccessModel *)arg0)->menuBatterModel4170, (u8)d);
         }
     }
     if (view != 1) {
-        MenuBatterAnim_Update(((SuccessModel *)arg0)->obj6400);
-        if (MenuBatterAnim_IsDemoOver(arg0 + 0x6400) != 0) {
+        MenuBatterAnim_Update(((SuccessModel *)arg0)->menuBatterAnim);
+        if (MenuBatterAnim_IsDemoOver(arg0 + OFFSET_OF(SuccessModel, menuBatterAnim)) != 0) {
             if (((SuccessModel *)arg0)->unk64E1 == 2) {
-                if (Anim_IsMoverMirrored(arg0 + 0x6400) == 0) {
-                    Anim_SetMoverMirrored(arg0 + 0x6400, 1);
-                    MenuBatterModel_SetSide(((SuccessModel *)arg0)->obj1EE0, 1);
+                if (Anim_IsMoverMirrored(arg0 + OFFSET_OF(SuccessModel, menuBatterAnim)) == 0) {
+                    Anim_SetMoverMirrored(arg0 + OFFSET_OF(SuccessModel, menuBatterAnim), 1);
+                    MenuBatterModel_SetSide(&((SuccessModel *)arg0)->menuBatterModel1EE0, 1);
                 } else {
-                    Anim_SetMoverMirrored(arg0 + 0x6400, 0);
-                    MenuBatterModel_SetSide(((SuccessModel *)arg0)->obj1EE0, 0);
+                    Anim_SetMoverMirrored(arg0 + OFFSET_OF(SuccessModel, menuBatterAnim), 0);
+                    MenuBatterModel_SetSide(&((SuccessModel *)arg0)->menuBatterModel1EE0, 0);
                 }
-                MenuBatterAnim_RepeatOtherSide(arg0 + 0x6400);
+                MenuBatterAnim_RepeatOtherSide(arg0 + OFFSET_OF(SuccessModel, menuBatterAnim));
             }
-            MenuBatterAnim_RepeatFromStance(arg0 + 0x6400);
+            MenuBatterAnim_RepeatFromStance(arg0 + OFFSET_OF(SuccessModel, menuBatterAnim));
         }
         if (((SuccessModel *)arg0)->unk64E1 != throws) {
             ((SuccessModel *)arg0)->unk64E1 = throws;
             if (throws != 2) {
                 if (throws == 0) {
-                    Anim_SetMoverMirrored(arg0 + 0x6400, 0);
-                    MenuBatterModel_SetSide(((SuccessModel *)arg0)->obj1EE0, 0);
+                    Anim_SetMoverMirrored(arg0 + OFFSET_OF(SuccessModel, menuBatterAnim), 0);
+                    MenuBatterModel_SetSide(&((SuccessModel *)arg0)->menuBatterModel1EE0, 0);
                 } else {
-                    Anim_SetMoverMirrored(arg0 + 0x6400, 1);
-                    MenuBatterModel_SetSide(((SuccessModel *)arg0)->obj1EE0, 1);
+                    Anim_SetMoverMirrored(arg0 + OFFSET_OF(SuccessModel, menuBatterAnim), 1);
+                    MenuBatterModel_SetSide(&((SuccessModel *)arg0)->menuBatterModel1EE0, 1);
                 }
-                MenuBatterAnim_RepeatOtherSide(arg0 + 0x6400);
+                MenuBatterAnim_RepeatOtherSide(arg0 + OFFSET_OF(SuccessModel, menuBatterAnim));
             }
         }
         if (((SuccessModel *)arg0)->unk64E6 != bat) {
             ((SuccessModel *)arg0)->unk64E6 = bat;
             bat = checkNo1D2DD4(bat, 0x75);
-            MenuBatterAnim_SetForm(arg0 + 0x6400, bat, 0);
-            MenuBatterAnim_StartDemo(arg0 + 0x6400);
+            MenuBatterAnim_SetForm(arg0 + OFFSET_OF(SuccessModel, menuBatterAnim), bat, 0);
+            MenuBatterAnim_StartDemo(arg0 + OFFSET_OF(SuccessModel, menuBatterAnim));
         }
     } else {
-        MenuPitcherAnim_Update(arg0 + 0x6468);
-        if (MenuPitcherAnim_IsDemoOver(arg0 + 0x6468) != 0) {
-            MenuPitcherAnim_StartDemo(arg0 + 0x6468);
+        MenuPitcherAnim_Update(((SuccessModel *)arg0)->menuPitcherAnim);
+        if (MenuPitcherAnim_IsDemoOver(arg0 + OFFSET_OF(SuccessModel, menuPitcherAnim)) != 0) {
+            MenuPitcherAnim_StartDemo(arg0 + OFFSET_OF(SuccessModel, menuPitcherAnim));
         }
         if (((SuccessModel *)arg0)->unk64E2 != bats) {
             ((SuccessModel *)arg0)->unk64E2 = bats;
             if (bats == 0) {
-                Anim_SetMoverMirrored(arg0 + 0x6468, 0);
-                MenuBatterModel_SetSide(arg0 + 0x4170, 0);
+                Anim_SetMoverMirrored(arg0 + OFFSET_OF(SuccessModel, menuPitcherAnim), 0);
+                MenuBatterModel_SetSide(&((SuccessModel *)arg0)->menuBatterModel4170, 0);
             } else {
-                Anim_SetMoverMirrored(arg0 + 0x6468, 1);
-                MenuBatterModel_SetSide(arg0 + 0x4170, 1);
+                Anim_SetMoverMirrored(arg0 + OFFSET_OF(SuccessModel, menuPitcherAnim), 1);
+                MenuBatterModel_SetSide(&((SuccessModel *)arg0)->menuBatterModel4170, 1);
             }
-            MenuPitcherAnim_StartDemo(arg0 + 0x6468);
+            MenuPitcherAnim_StartDemo(arg0 + OFFSET_OF(SuccessModel, menuPitcherAnim));
         }
         if (((SuccessModel *)arg0)->unk64E4 != ball) {
             ((SuccessModel *)arg0)->unk64E4 = ball;
             ball = checkNo1D2DD4(ball, 0x7F);
-            MenuPitcherAnim_SetForm(arg0 + 0x6468, ball, 0);
-            MenuPitcherAnim_StartDemo(arg0 + 0x6468);
+            MenuPitcherAnim_SetForm(arg0 + OFFSET_OF(SuccessModel, menuPitcherAnim), ball, 0);
+            MenuPitcherAnim_StartDemo(arg0 + OFFSET_OF(SuccessModel, menuPitcherAnim));
         }
     }
 }
@@ -867,7 +874,7 @@ void fn_1_1D32A0(void) {
 #pragma dont_inline on
 /* Tells whether the model can be seen. */
 s32 SuccessModel_IsReady(void *obj) {
-    return ((SuccessModel *)obj)->unk64F4;
+    return ((SuccessModel *)obj)->isReady;
 }
 
 extern void Model_SetPosition(void *, void *);
@@ -879,8 +886,8 @@ extern "C" void SuccessModel_SetSlide(u8 *arg0, s32 arg1) {
     f32 pos1[4] __attribute__((aligned(16)));
 
     ((SuccessModel *)arg0)->unk64F8 = (30.0f * (f32)arg1) / 256.0f;
-    Model_SetPosition(((SuccessModel *)arg0)->obj1EE0, setVec1D2390(pos0, ((SuccessModel *)arg0)->unk64F8 + sPlace1D2390[((SuccessModel *)arg0)->unk3C][0], sPlace1D2390[((SuccessModel *)arg0)->unk3C][1], 0.0f, 1.0f));
-    Model_SetPosition(((SuccessModel *)arg0)->obj4170, setVec1D2390(pos1, ((SuccessModel *)arg0)->unk64F8 + sPlace1D2390[((SuccessModel *)arg0)->unk3C][0], sPlace1D2390[((SuccessModel *)arg0)->unk3C][1], 0.0f, 1.0f));
+    Model_SetPosition(&((SuccessModel *)arg0)->menuBatterModel1EE0, setVec1D2390(pos0, ((SuccessModel *)arg0)->unk64F8 + sPlace1D2390[((SuccessModel *)arg0)->unk3C][0], sPlace1D2390[((SuccessModel *)arg0)->unk3C][1], 0.0f, 1.0f));
+    Model_SetPosition(&((SuccessModel *)arg0)->menuBatterModel4170, setVec1D2390(pos1, ((SuccessModel *)arg0)->unk64F8 + sPlace1D2390[((SuccessModel *)arg0)->unk3C][0], sPlace1D2390[((SuccessModel *)arg0)->unk3C][1], 0.0f, 1.0f));
 }
 #pragma cplusplus reset
 #pragma dont_inline reset

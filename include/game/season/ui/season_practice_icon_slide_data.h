@@ -8,7 +8,9 @@
 typedef struct SeasonPracticeIconSlide {
     /* 000 */ void *vtable;
     /* 004 */ s32 unk4;
-    u8 pad8[0x21C];
+    /* 0008 */ u8 pad8[0x8];
+    /* 0010 */ u8 obj10[0x210];
+    /* 0220 */ void *unk220;
     /* 224 */ s32 unk224;
     /* 228 */ u8 unk228;
     /* 229 */ u8 unk229;

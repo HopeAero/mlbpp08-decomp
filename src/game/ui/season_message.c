@@ -1,5 +1,10 @@
 /* SeasonMessage, IconHolder and Picture. Code from 0x1B7898 to 0x1B952C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/label_data.h"
+#include "game/season/season_message_data.h"
+#include "game/ui/node_holder_data.h"
+#include "game/ui/slide_data.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "game/screen.h"
@@ -444,8 +449,8 @@ extern "C" void fn_1_1B812C(fn_1_1B8064_pmf *out, fn_1_1B8064_entry *entry, u16 
 /* Puts a name, a number or a word in place of a code of the text. */
 extern "C" s32 SeasonMessage_ReplaceCode(u8 *arg0, s32 *arg1) {
     fn_1_1B8064_pmf pmf;
-    u8 saved = arg0[0xF0];
-    u16 id = *(u16 *)(arg0 + *arg1 * 2 + 0x20A);
+    u8 saved = ((SeasonMessage *)arg0)->obj28[200];
+    u16 id = *(u16 *)(arg0 + *arg1 * 2 + OFFSET_OF(SeasonMessage, obj28[482]));
     u32 idx = id - 0xD000;
     fn_1_1B8064_entry *e;
     if (idx >= 0x33) {
@@ -455,7 +460,7 @@ extern "C" s32 SeasonMessage_ReplaceCode(u8 *arg0, s32 *arg1) {
     fn_1_1B812C(&pmf, e, id);
     (((fn_1_1B8064_cls *)arg0)->*pmf)(arg1);
     if (e->restore) {
-        arg0[0xF0] = saved;
+        ((SeasonMessage *)arg0)->obj28[200] = saved;
     }
     if (e->ret) {
         return 1;
@@ -480,7 +485,7 @@ s32 SeasonMessage_WriteWordForNumber(u8 *arg0, s32 *arg1, s32 arg2) {
     s32 var_r30;
     s32 var_r29;
     s32 c;
-    c = *(u16 *)(arg0 + *arg1 * 2 + 0x20A) - 0x10000;
+    c = *(u16 *)(arg0 + *arg1 * 2 + OFFSET_OF(SeasonMessage, obj28[482])) - 0x10000;
     var_r31 = c += 0x2FB3;
     if ((u32)var_r31 > 0x19) {
         return 0;
@@ -588,7 +593,7 @@ extern "C" s32 SeasonMessage_DrawIcon(void *arg0, s32 arg1, s32 arg2, s32 arg3) 
 
 /* Gives the width of a line of text. */
 u16 Label_GetWidth(void *arg0) {
-    return *(u16 *)((u8 *)arg0 + 0x188);
+    return *(u16 *)((u8 *)arg0 + OFFSET_OF(Label, unk188));
 }
 
 extern s32 TextWindow_SetColor(void *arg0, int arg1);
@@ -596,7 +601,7 @@ void fn_1_1B8610(void) {
 }
 
 s32 fn_1_1B8614(void *arg0, s32 *arg1) {
-    return TextWindow_SetColor(arg0, *(u16 *)((u8 *)arg0 + *arg1 * 2 + 0x20A));
+    return TextWindow_SetColor(arg0, *(u16 *)((u8 *)arg0 + *arg1 * 2 + OFFSET_OF(SeasonMessage, obj28[482])));
 }
 
 /* Writes the first text the message carries. */
@@ -779,14 +784,19 @@ void fn_1_1B9268(void *arg0, void *arg1) {
 
 #pragma optimize_for_size reset
 
+/* 0x4 bytes */
+typedef struct IconHolder {
+    /* 00 */ void *unk0;
+} IconHolder;
+
 /* Sets what the holder of an icon keeps. */
-void IconHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
+void IconHolder_Init(int* arg0, int arg1) { *(int *)&((IconHolder *)arg0)->unk0 = arg1; }
 
 #pragma cplusplus on
 /* Deletes the icon a holder keeps. */
 extern "C" void *IconHolder_Destroy(VObjDel44E4D4 **arg0, int arg1) {
     if (arg0 != 0) {
-        VObjDel44E4D4 *p = *arg0;
+        VObjDel44E4D4 *p = ((VObjDel44E4D4 *)((IconHolder *)arg0)->unk0);
         if (p != 0) {
             delete p;
         }
@@ -802,37 +812,37 @@ void **IconHolder_Access(void *arg0) { return (void **)IconHolder_Get((int *)arg
 #pragma dont_inline reset
 
 /* Gives the icon a holder keeps. */
-int IconHolder_Get(int* arg0) { return *arg0; }
+int IconHolder_Get(int* arg0) { return (int)((IconHolder *)arg0)->unk0; }
 
 #pragma cplusplus on
 /* Keeps another icon and deletes the one before. */
 extern "C" void IconHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1) {
-    VObjDel44E4D4 *p = *arg0;
+    VObjDel44E4D4 *p = ((VObjDel44E4D4 *)((IconHolder *)arg0)->unk0);
     if (p != 0 && p != arg1) {
         delete p;
     }
-    *arg0 = arg1;
+    ((IconHolder *)arg0)->unk0 = arg1;
 }
 #pragma cplusplus reset
 
 /* Sets what the holder of a group of drawings keeps. */
-void NodeHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
+void NodeHolder_Init(int* arg0, int arg1) { *(int *)&((NodeHolder *)arg0)->unk0 = arg1; }
 
 /* Gives the group a holder keeps, to use it at once. */
 int NodeHolder_Access(int *arg0) { return NodeHolder_Get(arg0); }
 #pragma dont_inline reset
 
 /* Gives the group of drawings a holder keeps. */
-int NodeHolder_Get(int* arg0) { return *arg0; }
+int NodeHolder_Get(int* arg0) { return (int)((NodeHolder *)arg0)->unk0; }
 
 #pragma cplusplus on
 /* Keeps another group of drawings and deletes the one before. */
 extern "C" void NodeHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1) {
-    VObjDel44E4D4 *p = *arg0;
+    VObjDel44E4D4 *p = ((VObjDel44E4D4 *)((NodeHolder *)arg0)->unk0);
     if (p != 0 && p != arg1) {
         delete p;
     }
-    *arg0 = arg1;
+    ((NodeHolder *)arg0)->unk0 = arg1;
 }
 #pragma cplusplus reset
 
@@ -840,12 +850,12 @@ extern "C" void NodeHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1) {
 #pragma dont_inline on
 /* Sets up a slide: a mover that takes several drawings from one place to another in some frames. */
 extern "C" void *Slide_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_454D8);
-    Math_ClearVec4((char *)arg0 + 0x10);
-    *(u8 *)((char *)arg0 + 0x2C) = 0;
-    *(u8 *)((char *)arg0 + 0x2D) = 0;
-    *(u8 *)((char *)arg0 + 0x2E) = 0;
-    SlideList_Create((char *)arg0 + 0x30);
+    ((Slide *)arg0)->vtbl = ((u8 *)lbl_1_data_454D8);
+    Math_ClearVec4(((Slide *)arg0)->obj10);
+    ((Slide *)arg0)->forgetsAtEnd = 0;
+    ((Slide *)arg0)->unk2D = 0;
+    ((Slide *)arg0)->unk2E = 0;
+    SlideList_Create(&((Slide *)arg0)->slides);
     ((V1B975C *)arg0)->vf28();
     return arg0;
 }

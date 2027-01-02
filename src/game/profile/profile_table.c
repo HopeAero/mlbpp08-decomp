@@ -1,5 +1,6 @@
 /* ProfileTable. Code from 0x10D6BC to 0x10E588 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "game/types.h"
 #include "engine/memory.h"
 #include "game/profile/profile_record.h"
@@ -547,7 +548,7 @@ int ProfileTable_GetSideRecord(s32);
 extern void *lbl_1_data_1A0A8[];
 
 typedef struct ProfileTable {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ s32 unk4;
     /* 0008 */ u8 obj8[0x5424];
     /* 542C */ s32 unk542C;
@@ -563,7 +564,7 @@ void *ProfileTable_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     s32 off;
     s32 i;
-    *(void **)p = lbl_1_data_1A0A8;
+    ((ProfileTable *)p)->vtable = lbl_1_data_1A0A8;
     __construct_array(((ProfileTable *)p)->obj8, (void *)ProfileRecord_Create, (void *)ProfileRecord_Destroy, 0x10D4, 5);
     __construct_array(((ProfileTable *)p)->obj5434, (void *)ProfileRecord_Create, (void *)ProfileRecord_Destroy, 0x10D4, 5);
     lbl_1_bss_82F8 = NULL;
@@ -572,7 +573,7 @@ void *ProfileTable_Create(void *arg0) {
     ((ProfileTable *)p)->unk4 = 0;
     *(((ProfileTable *)p)->objA861) = 0;
     for (i = 0, off = 0; i < 5; i++, off += 0x10D4) {
-        ProfileRecord_Clear(p + off + 0x5434);
+        ProfileRecord_Clear(p + off + OFFSET_OF(ProfileTable, obj5434));
     }
     ((ProfileTable *)p)->unkA858 = 0xFF;
     ((ProfileTable *)p)->unkA85C = 0xFF;

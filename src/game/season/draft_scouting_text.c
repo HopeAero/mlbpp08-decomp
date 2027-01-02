@@ -1,5 +1,7 @@
 /* DraftScoutingText and PlayerSkillReport. Code from 0x677A30 to 0x6797B0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -1043,9 +1045,9 @@ void *fn_1_679714(void *arg0, u32 idx) {
     u32 i;
     idx -= n * 0xC8;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return node + idx * 2 + 0xc;
+    return node + idx * 2 + OFFSET_OF(ListBlock, items);
 }
 
 int fn_1_6797A8(int* arg0) { return arg0[1]; }

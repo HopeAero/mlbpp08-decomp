@@ -203,11 +203,11 @@ void *TeamLogo_Create(TeamLogo *self, void *arg1, s32 arg2) {
     self->unk1F9 = 0xFF;
     self->unk1FA = 0x92;
     self->unk1FB = 0;
-    M2C_FIELD(self, s32 *, 0x1FC) = 0;
-    M2C_FIELD(self, s32 *, 0x200) = 0;
-    M2C_FIELD(self, s32 *, 0x204) = 0;
-    M2C_FIELD(self, s32 *, 0x208) = 0;
-    M2C_FIELD(self, s32 *, 0x20C) = 0;
+    self->unk1FC = 0;
+    self->unk200 = 0;
+    self->unk204 = 0;
+    self->teamMarkPicture = 0;
+    self->playerListMark = 0;
     return self;
 }
 
@@ -218,25 +218,25 @@ extern "C" void *TeamLogo_Destroy(void *arg0, s32 arg1) {
     Fn24036CDel *o;
     if (arg0 != NULL) {
         *(void **)arg0 = ((u8 *)lbl_1_data_63810);
-        o = *(Fn24036CDel **)(p + 0x200);
+        o = ((Fn24036CDel *)((TeamLogo *)p)->unk200);
         if (o != NULL) {
             delete o;
-            *(s32 *)(p + 0x200) = 0;
+            ((TeamLogo *)p)->unk200 = 0;
         }
-        o = *(Fn24036CDel **)(p + 0x204);
+        o = ((Fn24036CDel *)((TeamLogo *)p)->unk204);
         if (o != NULL) {
             delete o;
-            *(s32 *)(p + 0x204) = 0;
+            ((TeamLogo *)p)->unk204 = 0;
         }
-        o = *(Fn24036CDel **)(p + 0x208);
+        o = ((Fn24036CDel *)((TeamLogo *)p)->teamMarkPicture);
         if (o != NULL) {
             delete o;
-            *(s32 *)(p + 0x208) = 0;
+            ((TeamLogo *)p)->teamMarkPicture = 0;
         }
-        o = *(Fn24036CDel **)(p + 0x20C);
+        o = ((Fn24036CDel *)((TeamLogo *)p)->playerListMark);
         if (o != NULL) {
             delete o;
-            *(s32 *)(p + 0x20C) = 0;
+            ((TeamLogo *)p)->playerListMark = 0;
         }
         Picture_Destroy(p + 0xF0, -1);
         Pane_Destroy(arg0, 0);
@@ -803,7 +803,7 @@ void TeamLogo_SetTeam(TeamLogo *self, s32 arg1) {
         self->unk1F9 = 0xFF;
         self->unk1FA = 0x92;
         self->unk1FB = 0;
-        M2C_FIELD(self, s32 *, 0x1FC) = 0;
+        self->unk1FC = 0;
         TeamLogo_LoadPicture(self);
     }
 }
@@ -1008,7 +1008,7 @@ extern "C" s32 TeamLogo_CreateArrangeDrawing(TeamLogo *self, s32 arg1) {
             return 0;
         }
         Pane_SetRoot(self->unk204, 0);
-        M2C_FIELD(self, V2443C0 **, 0x204)->vf10(0);
+        ((V2443C0 *)self->unk204)->vf10(0);
         TeamFlag_SetCapColor(self->unk204, 9);
         TeamFlag_SetLetter(self->unk204, 1, 0x13);
     } else if (arg1 == 1 || arg1 == 4) {
@@ -1025,7 +1025,7 @@ extern "C" s32 TeamLogo_CreateArrangeDrawing(TeamLogo *self, s32 arg1) {
         }
         fn_1_23E2F0(self->unk200, 0);
         Pane_SetRoot(self->unk200, 0);
-        M2C_FIELD(self, V2443C0 **, 0x200)->vf10(0);
+        ((V2443C0 *)self->unk200)->vf10(0);
     } else if (arg1 == 2) {
         if (self->teamMarkPicture != 0) {
             return 1;
@@ -1035,7 +1035,7 @@ extern "C" s32 TeamLogo_CreateArrangeDrawing(TeamLogo *self, s32 arg1) {
             return 0;
         }
         Pane_SetRoot(self->teamMarkPicture, 0);
-        M2C_FIELD(self, V2443C0 **, 0x208)->vf10(0);
+        ((V2443C0 *)self->teamMarkPicture)->vf10(0);
     }
     return 1;
 }
@@ -1057,7 +1057,7 @@ extern "C" void TeamLogo_CreateListDrawing(u8 *arg0) {
     }
     fn_1_85874(self->playerListMark, self->unk1F0 != 0);
     PlayerListMark_Show(self->playerListMark, self->unkE4);
-    (*(V2443C0 **)((u8 *)self + 0x20C))->vf10(0);
+    (((V2443C0 *)self->playerListMark))->vf10(0);
 }
 #pragma cplusplus reset
 

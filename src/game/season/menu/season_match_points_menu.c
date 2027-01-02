@@ -1,5 +1,6 @@
 /* SeasonMatchPointsMenu and PointsTotalHolder. Code from 0x65ECA4 to 0x65F51C of ovl_main. */
 #include "common.h"
+#include "game/season/menu/office_menu_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -26,7 +27,8 @@
 
 /* Season Match Points Menu: 0x2BC0 bytes. */
 typedef struct SeasonMatchPointsMenu {
-    u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ void *matchBonusList;
     /* 2B9C */ u8 pad2B9C[0x10];
     /* 2BAC */ u8 obj2BAC[0x4];
@@ -363,35 +365,35 @@ __declspec(weak) void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_SaveAdvanceChoices(void *);
     if (Input_IsMinusPressed(0) != 0) {
         OfficeMenu_ChangePanel(p);
-    } else if (Node_IsVisible(OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(*(u8 **)(p + 0x2BC8)) == 0) {
+    } else if (Node_IsVisible(OfficeActions_GetRootNode(((u8 *)((OfficeMenu *)p)->unk2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(((u8 *)((OfficeMenu *)p)->unk2BC8)) == 0) {
         if (Input_IsUpPressed(0) != 0) {
-            OfficeActions_MoveActionUp(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionUp(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDownPressed(0) != 0) {
-            OfficeActions_MoveActionDown(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionDown(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsRightPressed(0) != 0) {
-            OfficeActions_OpenActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_OpenActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsLeftPressed(0) != 0) {
-            OfficeActions_MoveActionLeft(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionLeft(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsCancelPressed(0) != 0) {
-            OfficeActions_CloseActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_CloseActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDeletePressed(0) != 0) {
-            if (OfficeActions_SaveAdvanceChoices(*(void **)(p + 0x2BC8)) != 0) {
+            if (OfficeActions_SaveAdvanceChoices(((OfficeMenu *)p)->unk2BC8) != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = 0xEF;
+                ((OfficeMenu *)p)->unk2BB0 = 0xEF;
                 Screen_SetState(p, 7);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
-            s32 r = OfficeActions_ChooseAction(*(void **)(p + 0x2BC8));
+            s32 r = OfficeActions_ChooseAction(((OfficeMenu *)p)->unk2BC8);
             if (r != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = r;
+                ((OfficeMenu *)p)->unk2BB0 = r;
                 if (r == 5) {
-                    YesNoWindow_SetText(*(void **)(p + 0x2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
-                    YesNoWindow_Open(*(void **)(p + 0x2BDC), 1, 1);
+                    YesNoWindow_SetText(((void *)((OfficeMenu *)p)->unk2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
+                    YesNoWindow_Open(((void *)((OfficeMenu *)p)->unk2BDC), 1, 1);
                     OfficeMenu_SetStep(p, 6);
                 } else {
                     Screen_SetState(p, 7);
@@ -633,7 +635,7 @@ void PointsTotalHolder_Init(int *, int);
 
 void *SeasonMatchPointsMenu_Create(void *arg0) {
     SeasonTabbedReportMenu_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_15A3B0);
+    ((SeasonMatchPointsMenu *)arg0)->vtable = ((u8 *)lbl_1_data_15A3B0);
     *(struct Rod12 *)((u8 *)arg0 + 0x2BA0) = *(struct Rod12 *)((u32 *)lbl_1_data_15A398);
     PointsTotalHolder_Init((int *)(((SeasonMatchPointsMenu *)arg0)->obj2BAC), 0);
     *(u32 *)((u8 *)&((SeasonMatchPointsMenu *)arg0)->unk2BB0) = 0;

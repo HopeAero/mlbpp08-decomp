@@ -1,5 +1,6 @@
 /* WindowBox and STEPS. Code from 0x109F88 to 0x10B588 of ovl_main. */
 #include "common.h"
+#include "game/ui/window_box_data.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -549,15 +550,15 @@ extern struct Rod12_109F __ptmf_null;
 void *WindowBox_Create(void *self) {
     Panel_Create(self);
     *(void **)self = ((u8 *)lbl_1_data_19E50);
-    *(s32 *)((u8 *)self + 0x158) = -1;
+    *(s32 *)&((WindowBox *)self)->unk158 = -1;
     *(struct Rod12_109F *)((u8 *)self + 0x15C) = __ptmf_null;
-    *(s32 *)((u8 *)self + 0x168) = 0;
-    *(f32 *)((u8 *)self + 0x16C) = 0.0f;
-    *(f32 *)((u8 *)self + 0x170) = 0.0f;
-    *(f32 *)((u8 *)self + 0x174) = 1.0f;
-    *(f32 *)((u8 *)self + 0x178) = 1.0f;
-    *(u8 *)((u8 *)self + 0x17C) = 0;
-    *(u8 *)((u8 *)self + 0x17D) = 0;
+    ((WindowBox *)self)->unk168 = 0;
+    ((WindowBox *)self)->unk16C = 0.0f;
+    ((WindowBox *)self)->unk170 = 0.0f;
+    ((WindowBox *)self)->unk174 = 1.0f;
+    ((WindowBox *)self)->unk178 = 1.0f;
+    ((WindowBox *)self)->unk17C = 0;
+    ((WindowBox *)self)->unk17D = 0;
     return self;
 }
 
@@ -816,9 +817,9 @@ void WindowBox_GetLayoutBounds(u8 *arg0, void *arg1) {
     b[1] = p[1];
     b[2] = p[2];
     b[3] = p[3];
-    Vec4_Set(a, *(f32 *)(arg0 + 0x174), *(f32 *)(arg0 + 0x178), 0.0f, 1.0f);
-    y = *(s32 *)(arg0 + 0x14C);
-    x = *(s32 *)(arg0 + 0x144);
+    Vec4_Set(a, ((WindowBox *)arg0)->unk174, ((WindowBox *)arg0)->unk178, 0.0f, 1.0f);
+    y = ((WindowBox *)arg0)->panel.unk14C;
+    x = ((WindowBox *)arg0)->panel.unk144;
     Panel_CalcInnerPos(arg1, x, y, b, a);
 }
 
@@ -831,24 +832,24 @@ extern "C" void WindowBox_SetScale(void *box, f32 x, f32 y) {
 
 /* Applies scaled dimensions to a popup window frame and rebuilds its mesh if changed. */
 void WindowBox_ApplySize(u8 *arg0) {
-    f32 a = *(f32 *)(arg0 + 0x174) * *(f32 *)(arg0 + 0x16C);
-    f32 b = *(f32 *)(arg0 + 0x178) * *(f32 *)(arg0 + 0x170);
+    f32 a = ((WindowBox *)arg0)->unk174 * ((WindowBox *)arg0)->unk16C;
+    f32 b = ((WindowBox *)arg0)->unk178 * ((WindowBox *)arg0)->unk170;
     f32 x = (a <= 0.0f) ? 0.0f : a;
     f32 y = (b <= 0.0f) ? 0.0f : b;
-    if (*(f32 *)(arg0 + 0x150) == x && *(f32 *)(arg0 + 0x154) == y) return;
-    *(f32 *)(arg0 + 0x150) = x;
-    *(f32 *)(arg0 + 0x154) = y;
+    if (((WindowBox *)arg0)->panel.unk150 == x && ((WindowBox *)arg0)->panel.unk154 == y) return;
+    ((WindowBox *)arg0)->panel.unk150 = x;
+    ((WindowBox *)arg0)->panel.unk154 = y;
     Panel_PlacePieces(arg0);
 }
 
 /* Checks whether a closed popup window frame has been told to start opening. */
 u8 WindowBox_IsWaitingOpen(u8 *arg0) {
-    return arg0[0x17C];
+    return ((WindowBox *)arg0)->unk17C;
 }
 
 /* Checks whether an open popup window frame has been told to start closing. */
 u8 WindowBox_IsWaitingClose(u8 *arg0) {
-    return arg0[0x17D];
+    return ((WindowBox *)arg0)->unk17D;
 }
 #pragma cplusplus on
 /* opening: true when the five frames are over */

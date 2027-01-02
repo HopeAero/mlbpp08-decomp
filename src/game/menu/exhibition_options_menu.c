@@ -1,5 +1,8 @@
 /* ExhibitionOptionsMenu, Text and VersusMenu. Code from 0x75834C to 0x758954 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/match/game_state.h"
+#include "game/menu/match_options_menu_data.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "engine/2d/update_task.h"
@@ -343,19 +346,22 @@ void *ExhibitionOptionsMenu_New(void *arg0) {
     return p;
 }
 
+/* 0x31D0 bytes */
 typedef struct ExhibitionOptionsMenu {
-    /* 0000 */ u8 pad0[0x3190];
+    /* 0000 */ MatchOptionsMenu menu;
     /* 3190 */ int unk3190;
-    /* 3194 */ u8 obj3194[0x19];
-    /* 31AD */ u8 obj31AD[0x1B];
+    /* 3194 */ MatchOptions matchOptions3194;
+    /* 31AD */ MatchOptions matchOptions31AD;
     /* 31C8 */ int unk31C8;
+    /* 31CC */ u8 pad31CC[0x4];
 } ExhibitionOptionsMenu;
+
 void *ExhibitionOptionsMenu_Create(char *arg0) {
     char *p;
     int i;
     MatchOptionsMenu_Create(arg0);
-    *(u8 **)arg0 = ((u8 *)lbl_1_data_169008);
-    p = arg0 + 0x3194;
+    *(u8 * *)&((ExhibitionOptionsMenu *)arg0)->menu.menu.screen.base.task.vtbl = ((u8 *)lbl_1_data_169008);
+    p = (void *)&((ExhibitionOptionsMenu *)arg0)->matchOptions3194;
     ((ExhibitionOptionsMenu *)arg0)->unk31C8 = 0;
     ((ExhibitionOptionsMenu *)arg0)->unk3190 = 0;
     for (i = 0; i < 2; i++) {
@@ -378,15 +384,15 @@ s32 ExhibitionOptionsMenu_Destroy(s32 arg0, int arg1) {
 void ExhibitionOptionsMenu_Init(u8 *arg0) {
     MatchOptionsMenu_Init(arg0);
     if (Match_GetControlMode() == 1) {
-        MatchOptions_CopyBlock(((ExhibitionOptionsMenu *)arg0)->obj3194, Match_GetCustomOptions(0));
-        MatchOptions_CopyBlock(((ExhibitionOptionsMenu *)arg0)->obj31AD, Match_GetCustomOptions(1));
-        Match_SetOptions(0, arg0 + 0x3194);
-        Match_SetOptions(1, arg0 + 0x31AD);
+        MatchOptions_CopyBlock(&((ExhibitionOptionsMenu *)arg0)->matchOptions3194, Match_GetCustomOptions(0));
+        MatchOptions_CopyBlock(&((ExhibitionOptionsMenu *)arg0)->matchOptions31AD, Match_GetCustomOptions(1));
+        Match_SetOptions(0, arg0 + OFFSET_OF(ExhibitionOptionsMenu, matchOptions3194));
+        Match_SetOptions(1, arg0 + OFFSET_OF(ExhibitionOptionsMenu, matchOptions31AD));
     } else if (Match_GetControlMode() == 0) {
-        MatchOptions_CopyBlock(((ExhibitionOptionsMenu *)arg0)->obj3194, Match_GetCustomOptions(0));
-        MatchOptions_CopyBlock(((ExhibitionOptionsMenu *)arg0)->obj31AD, Match_GetCpuCustomOptions());
-        Match_SetOptions(0, arg0 + 0x3194);
-        Match_SetOptions(1, arg0 + 0x31AD);
+        MatchOptions_CopyBlock(&((ExhibitionOptionsMenu *)arg0)->matchOptions3194, Match_GetCustomOptions(0));
+        MatchOptions_CopyBlock(&((ExhibitionOptionsMenu *)arg0)->matchOptions31AD, Match_GetCpuCustomOptions());
+        Match_SetOptions(0, arg0 + OFFSET_OF(ExhibitionOptionsMenu, matchOptions3194));
+        Match_SetOptions(1, arg0 + OFFSET_OF(ExhibitionOptionsMenu, matchOptions31AD));
     }
 }
 
@@ -474,15 +480,15 @@ int ExhibitionOptionsMenu_HasChanged(u8 *arg0) {
     void *a = Match_GetCustomOptions(0);
     void *b = Match_GetCustomOptions(1);
     void *c = Match_GetCpuCustomOptions();
-    if (memcmp(((ExhibitionOptionsMenu *)arg0)->obj3194, a, 0x19) != 0) {
+    if (memcmp(&((ExhibitionOptionsMenu *)arg0)->matchOptions3194, a, 0x19) != 0) {
         return 1;
     }
     if (Match_GetControlMode() == 1) {
-        if (memcmp(((ExhibitionOptionsMenu *)arg0)->obj31AD, b, 0x19) != 0) {
+        if (memcmp(&((ExhibitionOptionsMenu *)arg0)->matchOptions31AD, b, 0x19) != 0) {
             return 1;
         }
     } else if (Match_GetControlMode() == 0) {
-        if (memcmp(((ExhibitionOptionsMenu *)arg0)->obj31AD, c, 0x19) != 0) {
+        if (memcmp(&((ExhibitionOptionsMenu *)arg0)->matchOptions31AD, c, 0x19) != 0) {
             return 1;
         }
     }

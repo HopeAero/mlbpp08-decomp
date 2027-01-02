@@ -1,6 +1,7 @@
 /* LineupIntro. Code from 0xC4E84 to 0xC519C of ovl_main. */
 #include "common.h"
 #include "game/menu/boot_scene.h"
+#include "game/match/game_state.h"
 
 extern void NumberText_SetValue(void *, s32, s32, s32);
 
@@ -141,7 +142,7 @@ struct PanelC4E84 {
 extern "C" void LineupIntro_DrawPlayers(char *self_) {
     PlacesC4E84 places = placesC4E84; s32 i; PanelC4E84 *self = (PanelC4E84 *)self_;
     for (i = 0; i < 10; i++) {
-        u8 mode = (*(u8 **)gGameState)[0x10];
+        u8 mode = ((GameState *)*(u8 **)gGameState)->hasDesignatedHitter;
         if (mode == 0 && i == 9) {
             continue;
         }

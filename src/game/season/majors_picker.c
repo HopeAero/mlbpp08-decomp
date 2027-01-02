@@ -1,5 +1,7 @@
 /* MajorsPicker, Roster and PlayerSearchResultList. Code from 0x595D28 to 0x597F40 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/league/majors_picker_data.h"
 #include "game/types.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -95,9 +97,9 @@ extern void MajorsPicker_TrySendDown(void *, s32);
 extern void MajorsPicker_SendDownUntilLimit(void *, void *, void *);
 void *MajorsPicker_Create(u8 *arg0) {
     PlayerRanking_Create(arg0);
-    IdList_Create(arg0 + 0x1ADC);
-    arg0[0x1B80] = 1;
-    *(s32 *)(arg0 + 0x1B7C) = Roster_GetMajorsLimit() - 10;
+    IdList_Create(((MajorsPicker *)arg0)->obj1ADC);
+    ((MajorsPicker *)arg0)->unk1B80 = 1;
+    ((MajorsPicker *)arg0)->unk1B7C = Roster_GetMajorsLimit() - 10;
     PlayerSearch_ExcludeLifePlayer(arg0);
     return arg0;
 }
@@ -338,7 +340,7 @@ void MajorsPicker_ListSendDowns(Obj596278 *arg0, s32 arg1, u32 arg2, s32 arg3) {
             if (MajorsPicker_IsImportant(arg0, id)) continue;
         }
         if (Roster_IsPlayerInMajors((void *)id)) {
-            if (*(u8 *)((u8 *)arg0 + 0x1B80) == 0 || MajorsPicker_HasStayedEnough(arg0, id)) {
+            if (((MajorsPicker *)arg0)->unk1B80 == 0 || MajorsPicker_HasStayedEnough(arg0, id)) {
                 if (Roster_IsPlayerInMajors((void *)id) && arg3) {
                     if (MajorsPicker_DeservesSendDown(arg0, id)) {
                         List_AddPlayerId(arg0->list, &id);
@@ -378,8 +380,8 @@ extern "C" s32 MajorsPicker_MoveListed(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s
     if (arg2 >= arg3) {
         arg2 = arg3;
     }
-    IdList_Begin(&it, arg0 + 0x1ADC);
-    for (i = 0; (IdList_End(&end, arg0 + 0x1ADC), IdListIter_NotEqual(&it, &end)) && i < arg2; i++) {
+    IdList_Begin(&it, ((MajorsPicker *)arg0)->obj1ADC);
+    for (i = 0; (IdList_End(&end, arg0 + OFFSET_OF(MajorsPicker, obj1ADC)), IdListIter_NotEqual(&it, &end)) && i < arg2; i++) {
         u16 *p = (u16 *)IdListIter_Get(&it);
         Season_GetMode()->vf38(*p, arg1, arg4);
         IdListIter_Next(&it);

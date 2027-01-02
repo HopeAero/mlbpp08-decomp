@@ -20,6 +20,7 @@
 #include "engine/gfx/gfx.h"
 #include "engine/memory.h"
 #include "engine/system/task.h"
+#include "engine/scene/types.h"
 
 /* Miller Park: 0x870 bytes. */
 typedef struct MillerPark {
@@ -32,10 +33,14 @@ typedef struct MillerPark {
     /* 01BC */ f32 unk1BC;
     /* 01C0 */ u8 pad1C0[0x404];
     /* 5C4 */ s32 unk5C4;
-    u8 pad5C8[0xEC];
+    u8 pad5C8[0x8];
+    /* 5D0 */ u8 unk5D0;
+    u8 pad5D1[0xE3];
     /* 6B4 */ u8 *unk6B4;
     /* 06B8 */ u8 *unk6B8;
-    /* 06BC */ u8 pad6BC[0x17C];
+    u8 pad6BC[0xF9];
+    /* 7B5 */ u8 unk7B5;
+    u8 pad7B6[0x82];
     /* 0838 */ s32 *unk838;
     /* 083C */ s32 unk83C;
     /* 0840 */ void *unk840;
@@ -53,10 +58,10 @@ extern void Node3D_SetChanged(void *, s32);
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 #pragma cplusplus on
 static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
+    step = ((Node3D *)part)->position.y + step;
+    ((Node3D *)part)->position.y = step;
     if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
+        ((Node3D *)part)->position.y = limit;
         Node3D_SetChanged(part, 1);
     }
 }
@@ -380,13 +385,13 @@ void MillerPark_Build(MillerPark *self) {
     s32 i;
     Stadium_Build(self);
     if (self->unk5C4 != 7) {
-        for (i = 0, off = 0; i < *((MillerPark *)self)->unk838; off += 0x54, i++) {
+        for (i = 0, off = 0; i < *self->unk838; off += 0x54, i++) {
             s32 t = (self->unk6B4 + off)[0x53];
             if (t > 0 && (u32)(t - 1) <= 4) {
                 *(s32 *)((u8 *)self + t * 4 + 0x840) = i;
             }
         }
-        *(((MillerPark *)self)->obj86C) = 1;
+        self->obj86C[0] = 1;
     }
 }
 
@@ -412,7 +417,7 @@ struct V702A2C { virtual void v0(); virtual void v1(); virtual void v2(); virtua
 /* Gives Miller Park (Milwaukee) its light and its sky, and closes the roof when it rains. */
 extern "C" void MillerPark_SetTimeOfDay(void *self_, s32 a, s32 b, D702A2C *d) {
     V702A2C *self = (V702A2C *)self_;
-    if (((u8 *)self_)[0x5D0] == 0) {
+    if (((MillerPark *)self_)->unk5D0 == 0) {
         s32 state = ((MillerPark *)self_)->unk83C;
         s32 flag = 0;
         if (state == 0) {
@@ -459,7 +464,7 @@ extern "C" void MillerPark_HideUnseenParts(void *arg0) {
 /* Prepares Miller Park (Milwaukee) for the at-bat camera, with its roof. */
 void MillerPark_SetAtBatView(u8 *arg0) {
     Stadium_SetAtBatView(arg0);
-    if (arg0[0x86C] != 0) {
+    if (((MillerPark *)arg0)->obj86C[0] != 0) {
         (((MillerPark *)arg0)->unk6B8)[((s32)((MillerPark *)arg0)->unk844)] = 1;
         (((MillerPark *)arg0)->unk6B8)[((s32)((MillerPark *)arg0)->unk848)] = 1;
         (((MillerPark *)arg0)->unk6B8)[((s32)((MillerPark *)arg0)->unk84C)] = 1;
@@ -471,8 +476,8 @@ void MillerPark_SetAtBatView(u8 *arg0) {
 /* Prepares Miller Park (Milwaukee) for the cameras of the play, taking the roof away when it would cover the view. */
 void MillerPark_SetFieldView(u8 *arg0) {
     Stadium_SetFieldView(arg0);
-    if (arg0[0x86C] != 0) {
-        if (arg0[0x7B5] != 0) {
+    if (((MillerPark *)arg0)->obj86C[0] != 0) {
+        if (((MillerPark *)arg0)->unk7B5 != 0) {
             (((MillerPark *)arg0)->unk6B8)[((MillerPark *)arg0)->unk844] = 0;
             (((MillerPark *)arg0)->unk6B8)[((MillerPark *)arg0)->unk848] = 0;
             (((MillerPark *)arg0)->unk6B8)[((MillerPark *)arg0)->unk84C] = 0;
@@ -723,7 +728,7 @@ s32 MillerPark_GetRoofFrame(void *arg0) {
     if (state == 3) {
         return -2;
     }
-    return *(s32 *)((u8 *)&((MillerPark *)arg0)->unk840);
+    return (s32)((MillerPark *)arg0)->unk840;
 }
 
 /* Removes Miller Park (Milwaukee) from memory. */
@@ -769,12 +774,12 @@ typedef struct Metrodome {
 } Metrodome;
 /* Gives the Metrodome (Minnesota) its fixed indoor light, whatever the weather or the hour. */
 void Metrodome_SetTimeOfDay(void *arg0) {
-    if (*(((Metrodome *)arg0)->obj5D0) == 0) {
+    if (((Metrodome *)arg0)->obj5D0[0] == 0) {
         StadiumView_SetLight(((Metrodome *)arg0)->obj40, 0x11);
-        *(((Metrodome *)arg0)->obj7DA) = 1;
-        *(((Metrodome *)arg0)->obj7DB) = 1;
-        *(((Metrodome *)arg0)->obj7D8) = 1;
-        *(((Metrodome *)arg0)->obj7D9) = 1;
+        ((Metrodome *)arg0)->obj7DA[0] = 1;
+        ((Metrodome *)arg0)->obj7DB[0] = 1;
+        ((Metrodome *)arg0)->obj7D8[0] = 1;
+        ((Metrodome *)arg0)->obj7D9[0] = 1;
         LampGlare_Show(((Metrodome *)arg0)->unk69C, 1);
         Stadium_ShowLampPieces(arg0);
     }
@@ -783,10 +788,10 @@ void Metrodome_SetTimeOfDay(void *arg0) {
 /* Gives the Metrodome (Minnesota) its indoor light in a replay; its roof never moves. */
 void Metrodome_SetRoofFrame(void *arg0) {
     StadiumView_SetLight(((Metrodome *)arg0)->obj40, 0);
-    *(((Metrodome *)arg0)->obj7DA) = 1;
-    *(((Metrodome *)arg0)->obj7DB) = 1;
-    *(((Metrodome *)arg0)->obj7D8) = 1;
-    *(((Metrodome *)arg0)->obj7D9) = 1;
+    ((Metrodome *)arg0)->obj7DA[0] = 1;
+    ((Metrodome *)arg0)->obj7DB[0] = 1;
+    ((Metrodome *)arg0)->obj7D8[0] = 1;
+    ((Metrodome *)arg0)->obj7D9[0] = 1;
     LampGlare_Show(((Metrodome *)arg0)->unk69C, 1);
 }
 

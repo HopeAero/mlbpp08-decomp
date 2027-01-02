@@ -1,5 +1,8 @@
 /* GrowthIndexList, OldPlayerTree and BackupMatchRoster. Code from 0x6867B0 to 0x6895DC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
+#include "game/season/team_growth_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -35,7 +38,8 @@ typedef struct OldPlayerTree {
 
 /* Season Save Card: 0x130 bytes. */
 typedef struct SeasonSaveCard {
-    u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 0DC */ void *unkDC;
     /* 0E0 */ void *unkE0;
     /* 0E4 */ void *unkE4;
@@ -187,7 +191,7 @@ static inline void m1_686090(void *o) { ((V686090 *)o)->m1(); }
 void *SeasonSaveCard_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     Pane_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_15E320);
+    ((SeasonSaveCard *)p)->vtable = ((u8 *)lbl_1_data_15E320);
     *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unkE4) = 0;
     *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unkE8) = 0;
     *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unkEC) = 0;
@@ -220,11 +224,11 @@ class D68684C { public: virtual ~D68684C(); };
 extern "C" void *SeasonSaveCard_Destroy(u8 *self, s32 flag) {
     if (self != 0) {
         s32 i;
-        *(void **)self = ((u8 *)lbl_1_data_15E320);
+        ((SeasonSaveCard *)self)->vtable = ((u8 *)lbl_1_data_15E320);
         for (i = 0; i < 2; i++) {
-            if (*(D68684C **)((u32)self + i * 4 + 0xdc) != 0) {
-                delete *(D68684C **)((u32)self + i * 4 + 0xdc);
-                *(D68684C **)((u32)self + i * 4 + 0xdc) = 0;
+            if (*(D68684C **)((u32)self + i * 4 + OFFSET_OF(SeasonSaveCard, unkDC)) != 0) {
+                delete *(D68684C **)((u32)self + i * 4 + OFFSET_OF(SeasonSaveCard, unkDC));
+                *(D68684C **)((u32)self + i * 4 + OFFSET_OF(SeasonSaveCard, unkDC)) = 0;
             }
         }
         if (((D68684C *)((SeasonSaveCard *)self)->unk12C) != 0) {
@@ -607,7 +611,8 @@ s32 SeasonSaveCard_HasData(void *arg0) {
 }
 
 typedef struct MatchGrowth {
-    /* 0000 */ u8 pad0[0x14];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x10];
     /* 0014 */ u16 unk14;
     /* 0016 */ u8 pad16[0x2];
     /* 0018 */ s32 unk18;
@@ -616,7 +621,7 @@ typedef struct MatchGrowth {
 #pragma dont_inline on
 void *MatchGrowth_Create(void *arg0) {
     GrowthSource_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_15E3A8);
+    ((MatchGrowth *)arg0)->vtable = ((u8 *)lbl_1_data_15E3A8);
     ((MatchGrowth *)arg0)->unk14 = 0;
     GrowthValues_Clear(((MatchGrowth *)arg0)->obj1C);
     return arg0;
@@ -657,13 +662,13 @@ void MatchGrowth_AddMatch(u8 *arg0, void *arg1) {
     u16 id;
     Roster_GetTeamSize(Season_GetUserTeam(), 0x2c);
     for (i = 0; i < 0x19; i++) {
-        GrowthValues_Reset(arg0 + 0x1c);
+        GrowthValues_Reset(arg0 + OFFSET_OF(MatchGrowth, obj1C));
         id = MatchTeam_GetPlayerId(arg1, i);
         ((MatchGrowth *)arg0)->unk14 = id;
         if (id != 0) {
             ((MatchGrowth *)arg0)->unk18 = (s32)MatchTeam_GetPlayer(arg1, i);
             MatchGrowth_CalcPoints(arg0);
-            GrowthSource_AddPlayer(arg0, ((MatchGrowth *)arg0)->unk14, arg0 + 0x1c);
+            GrowthSource_AddPlayer(arg0, ((MatchGrowth *)arg0)->unk14, arg0 + OFFSET_OF(MatchGrowth, obj1C));
         }
     }
 }
@@ -692,7 +697,7 @@ void MatchGrowth_CalcPoints(void *arg0)
       p++;
     }
 
-    *((s32 *) ((self + (*new_var)) + 0x1C)) = sum;
+    *((s32 *) ((self + (*new_var)) + OFFSET_OF(MatchGrowth, obj1C))) = sum;
   }
 
   for (j = 10; j <= 21; j++)
@@ -717,11 +722,17 @@ s32 MatchGrowth_CalcStatPoints(u8 *arg0, s32 *arg1) {
     obj = *(void **)((u8 *)&((MatchGrowth *)arg0)->unk18);
     return arg1[1] * MatchStat_GetExtended(obj, n);
 }
+typedef struct BackupMatchRoster {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 obj4[0x1B80];
+    /* 1B84 */ u8 obj1B84[0x281];
+    /* 1E05 */ u8 unk1E05;
+} BackupMatchRoster;
 #pragma opt_propagation reset
 void *BackupMatchRoster_Create(u8 *arg0) {
     SeasonMatchRoster_Create(arg0);
-    *(void **)arg0 = &(*(void * *)lbl_1_data_15E3B8);
-    arg0[0x1E05] = 0;
+    ((BackupMatchRoster *)arg0)->vtable = &(*(void * *)lbl_1_data_15E3B8);
+    ((BackupMatchRoster *)arg0)->unk1E05 = 0;
     return arg0;
 }
 
@@ -758,7 +769,7 @@ extern "C" s32 BackupMatchRoster_LoadTeam(u8 *arg0, s32 arg1) {
     s32 count;
     s32 i;
 
-    LineupBackup_CopyTeam(LineupBackup_Get(), arg1, arg0 + 0x1B84, arg0 + 4);
+    LineupBackup_CopyTeam(LineupBackup_Get(), arg1, ((BackupMatchRoster *)arg0)->obj1B84, ((BackupMatchRoster *)arg0)->obj4);
     count = 0;
     for (i = 0; i < 40; i++) {
         if (((Obj687A34 *)arg0)->slots[i].id != 0) {
@@ -786,7 +797,7 @@ extern void MatchRoster_SetupTeam(void);
 extern void LineupBackup_StoreTeam(void *, void *, void *, void *);
 #pragma cplusplus on
 extern "C" void BackupMatchRoster_SetupToday(u8 *arg0, int arg1) {
-    arg0[0x1E05] = arg1;
+    ((BackupMatchRoster *)arg0)->unk1E05 = arg1;
     if ((u8)arg1 != 0) {
         if (LineupBackup_Get() != 0) {
             LineupBackup_Free();
@@ -798,9 +809,9 @@ extern "C" void BackupMatchRoster_SetupToday(u8 *arg0, int arg1) {
 #pragma cplusplus reset
 void BackupMatchRoster_SetupTeam(u8 *arg0, void *arg1, void *arg2, void *arg3) {
     MatchRoster_SetupTeam();
-    if (arg0[0x1E05] != 0) {
+    if (((BackupMatchRoster *)arg0)->unk1E05 != 0) {
         if (LineupBackup_Get() != 0) {
-            LineupBackup_StoreTeam(LineupBackup_Get(), arg3, arg0 + 0x1B84, arg0 + 4);
+            LineupBackup_StoreTeam(LineupBackup_Get(), arg3, ((BackupMatchRoster *)arg0)->obj1B84, ((BackupMatchRoster *)arg0)->obj4);
         }
     }
 }
@@ -831,7 +842,8 @@ u8 *fn_1_687D90(void *arg0, s32 arg1) {
 }
 
 typedef struct TeamGrowthBase {
-    /* 0000 */ u8 pad0[0x14];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x10];
     /* 0014 */ u8 obj14[0x10];
     /* 0024 */ u8 obj24[0x2C30];
     /* 2C54 */ void *unk2C54;
@@ -841,7 +853,7 @@ typedef struct TeamGrowthBase {
 } TeamGrowthBase;
 void *TeamGrowthBase_Create(u8 *arg0) {
     GrowthSource_Create(arg0);
-    *(void **)arg0 = ((char *)lbl_1_data_15E414);
+    ((TeamGrowthBase *)arg0)->vtable = ((char *)lbl_1_data_15E414);
     OldPlayerMap_Create(((TeamGrowthBase *)arg0)->obj14);
     SeasonPracticeData_Create(((TeamGrowthBase *)arg0)->obj24);
     *(s32 *)((u8 *)&((TeamGrowthBase *)arg0)->unk2C54) = 0;
@@ -855,7 +867,7 @@ void *TeamGrowthBase_Create(u8 *arg0) {
 extern "C" void *TeamGrowthBase_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj08 *a = *(VObj08 **)((u8 *)&((TeamGrowthBase *)arg0)->unk2C58);
-        *(void **)arg0 = ((char *)lbl_1_data_15E414);
+        ((TeamGrowthBase *)arg0)->vtable = ((char *)lbl_1_data_15E414);
         if (a != 0) {
             if (a != 0) {
                 a->vf08(1);
@@ -903,7 +915,7 @@ extern "C" void TeamGrowthBase_Init(u8 *arg0) {
     n = Roster_GetTeamSize(a, 0x2c);
     for (i = 0; i < n; i++) {
         id = fn_1_107A00(a, i, 0x2c);
-        OldPlayerMap_Insert(&out, arg0 + 0x14, &id, PlayerTable_GetById(id));
+        OldPlayerMap_Insert(&out, arg0 + OFFSET_OF(TeamGrowthBase, obj14), &id, PlayerTable_GetById(id));
         list = Growth_GetRecord(id);
         for (j = 0; j <= 0x15; j++) {
             s32 base = Growth_GetValue(list, j);
@@ -926,23 +938,23 @@ extern "C" void TeamGrowthBase_Init(u8 *arg0) {
 #pragma cplusplus reset
 
 s32 TeamGrowth_HasSource(u8 *arg0, s32 arg1) {
-    return (*(u32 *)(arg0 + 0x2C60) & arg1) != 0;
+    return (((u32)((TeamGrowth *)arg0)->unk2C60) & arg1) != 0;
 }
 
 /* Notes that one of the two sources of growth points of the user's team is ready and counts them. */
 void TeamGrowth_AddSource(u8 *arg0, s32 arg1, void *arg2) {
     if (SeasonOptions_IsImprovementOn() != 0) {
-        *(s32 *)(arg0 + 0x2C60) |= arg1;
-        if (*(s32 *)(arg0 + 0x2C60) & 4) {
-            PitchResults_AddMatch(*(void **)(arg0 + 0x2C54), arg2);
+        ((TeamGrowth *)arg0)->unk2C60 |= arg1;
+        if (((TeamGrowth *)arg0)->unk2C60 & 4) {
+            PitchResults_AddMatch(((TeamGrowth *)arg0)->unk2C54, arg2);
         }
-        if (*(s32 *)(arg0 + 0x2C60) == 6) {
-            MatchGrowth_AddMatch(*(void **)(arg0 + 0x2C5C), arg2);
-            PracticeGrowth_AddDay(*(void **)(arg0 + 0x2C58));
+        if (((TeamGrowth *)arg0)->unk2C60 == 6) {
+            MatchGrowth_AddMatch(((TeamGrowth *)arg0)->unk2C5C, arg2);
+            PracticeGrowth_AddDay(((TeamGrowth *)arg0)->unk2C58);
         } else if (arg1 == 2) {
-            PracticeGrowth_AddDay(*(void **)(arg0 + 0x2C58));
+            PracticeGrowth_AddDay(((TeamGrowth *)arg0)->unk2C58);
         } else if (arg1 == 4) {
-            MatchGrowth_AddMatch(*(void **)(arg0 + 0x2C5C), arg2);
+            MatchGrowth_AddMatch(((TeamGrowth *)arg0)->unk2C5C, arg2);
         }
     }
 }
@@ -1102,7 +1114,7 @@ void OldPlayerMap_Find(void *arg0, void *arg1, void *arg2);
 int TeamGrowth_GetOldPlayer(void *arg0, s16 arg1) {
     s16 v = arg1;
     int out;
-    OldPlayerMap_Find(&out, (char *)arg0 + 0x14, &v);
+    OldPlayerMap_Find(&out, ((TeamGrowth *)arg0)->obj14, &v);
     return OldPlayerMap_GetNode(&out) + 4;
 }
 
@@ -1111,11 +1123,11 @@ int OldPlayerMap_GetNode(int* arg0) { return *arg0; }
 void SeasonPracticeData_FindRecord(void *arg0);
 void TeamGrowth_GetOldRecord(u8 *arg0)
 {
-    SeasonPracticeData_FindRecord(arg0 + 0x24);
+    SeasonPracticeData_FindRecord(((TeamGrowth *)arg0)->obj24);
 }
 
 int TeamGrowth_GetPitchResults(void *arg0) {
-    return *(int *)((char *)arg0 + 0x2c54);
+    return *(int *)&((TeamGrowth *)arg0)->unk2C54;
 }
 
 void OldPlayerTree_Init(void *arg0);
@@ -1164,7 +1176,7 @@ int GrowthIndexList_FreeBlocks(void *);
 void *GrowthIndexList_DestroyBlock(void *, s32);
 void *GrowthIndexList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15E428);
+        ((GrowthIndexList *)arg0)->unk0 = ((u8 *)lbl_1_data_15E428);
         GrowthIndexList_FreeBlocks(arg0);
         *(int *)(((char *)((GrowthIndexList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((GrowthIndexList *)arg0)->unk18) = 0;
@@ -1222,8 +1234,8 @@ int GrowthIndexList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((GrowthIndexList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((GrowthIndexList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((GrowthIndexList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((GrowthIndexList *)arg0)->obj10;
     *(void **)((char *)((GrowthIndexList *)arg0)->unk18 + 4) = node;
     ((GrowthIndexList *)arg0)->unk18 = node;
     ((GrowthIndexList *)arg0)->unk8 += 1;
@@ -1242,7 +1254,7 @@ void GrowthIndexList_InitBlock(void *arg0) {
 extern "C" void *GrowthIndexList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         fn_1_4071D8_cls *obj = *(fn_1_4071D8_cls **)((u8 *)&((GrowthIndexList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_15E434);
+        ((GrowthIndexList *)arg0)->unk0 = ((u32 *)lbl_1_data_15E434);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -1346,7 +1358,7 @@ void *OldPlayerTree_Find(void *arg0, void *key) {
 void OldPlayerTree_SplitNode(void *arg0, char *arg1) {
     *(s32 *)(*(char **)(arg1 + 0xbc) + 0xb4) = 0;
     *(s32 *)(*(char **)(arg1 + 0xc0) + 0xb4) = 0;
-    if (arg1 != *(char **)arg0) {
+    if (arg1 != ((char *)((OldPlayerTree *)arg0)->unk0)) {
         *(s32 *)(arg1 + 0xb4) = 1;
         if (*(s32 *)(*(char **)(arg1 + 0xb8) + 0xb4) == 1) {
             OldPlayerTree_Rebalance(arg0, arg1);
@@ -1477,12 +1489,12 @@ s32 *GrowthIndexList_GetAt(void *, u32);
 s32 *GrowthIndexList_GetAt(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(GrowthIndexList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 S689144 *OldPlayerTree_SetPair(S689144 *arg0, S689144 *arg1, S689144Body *arg2) {
@@ -1559,14 +1571,20 @@ int GrowthResult_Destroy(int arg0, int arg1) {
     return arg0;
 }
 
+typedef struct GrowthResult {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x4];
+    /* 0008 */ u8 obj8[0x4];
+    /* 000C */ s32 unkC;
+} GrowthResult;
 s32 GrowthResult_IsRaise(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 8) < *(s32 *)((u8 *)arg0 + 0xC);
+    return *(s32 *)((GrowthResult *)arg0)->obj8 < ((GrowthResult *)arg0)->unkC;
 }
 
 s32 Growth_CountLevels();
 s32 Growth_GetLevelCost(void *arg0, s32 arg1);
 s32 GrowthResult_HasSucceeded(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 4) == 1;
+    return *(s32 *)((GrowthResult *)arg0)->obj4 == 1;
 }
 
 s32 Growth_ConvertPoints(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4, s32 *arg5) {

@@ -148,16 +148,17 @@ typedef struct ReplayCamera {
     /* 0000 */ u8 pad0[0x48];
     /* 0048 */ u8 *unk48;
     /* 004C */ u8 pad4C[0x14];
-    /* 0060 */ void *unk60;
+    /* 060 */ void *camera;
     /* 0064 */ u8 pad64[0xD8];
     /* 013C */ s32 unk13C;
-    /* 0140 */ u8 pad140[0x8];
-    /* 0148 */ u16 unk148;
-    /* 014A */ u16 unk14A;
+    /* 140 */ s32 phase;
+    u8 pad144[0x4];
+    /* 148 */ u16 frame;
+    /* 14A */ u16 step;
     /* 014C */ u8 pad14C[0x2];
-    /* 014E */ u8 unk14E;
+    /* 14E */ u8 ended;
     /* 014F */ u8 pad14F[0x9];
-    /* 0158 */ s32 unk158;
+    /* 158 */ s32 state;
     /* 015C */ u8 pad15C[0x10];
     /* 016C */ s32 unk16C;
 } ReplayCamera;
@@ -166,21 +167,21 @@ void ReplayCamera_Start(u8 *arg0) {
     s32 state = ((ReplayCamera *)arg0)->unk13C;
     void ReplayCamera_PickShots(struct ReplayCamera_52B240 *);
     if (state == 2) {
-        ((ReplayCamera *)arg0)->unk158 = 1;
+        ((ReplayCamera *)arg0)->state = 1;
         ReplayCamera_PickShots((struct ReplayCamera_52B240 *)arg0);
     } else if (state == 1) {
         ((ReplayCamera *)arg0)->unk16C = 0;
-        ((ReplayCamera *)arg0)->unk158 = 3;
+        ((ReplayCamera *)arg0)->state = 3;
         v[0] = 0.0f;
         v[1] = 0.0f;
         v[2] = 0.0f;
         v[3] = 1.0f;
-        Camera_SetTarget(((ReplayCamera *)arg0)->unk60, v);
+        Camera_SetTarget(((ReplayCamera *)arg0)->camera, v);
         ReplayCamera_PickShots((struct ReplayCamera_52B240 *)arg0);
     } else {
-        ((ReplayCamera *)arg0)->unk158 = 0;
+        ((ReplayCamera *)arg0)->state = 0;
     }
-    *(s16 *)((u8 *)&((ReplayCamera *)arg0)->unk14A) = 0;
+    ((ReplayCamera *)arg0)->step = 0;
 }
 /* Automatic choice of the camera shots of a replay: one shot for the pitch, another for what happens after the hit. */
 #pragma cplusplus on
@@ -233,12 +234,12 @@ s16 ReplayShots_Get(void *, s32);
 /* fills the list of shots allowed for this play, shuffles it and takes one for the pitch and another for the hit */
 extern "C" void ReplayCamera_PickShots(ReplayCamera_52B240 *self) {
     ReplayShots_Clear(self);
-    if (self->data->view == 3) {
+    if (((ReplayData_52B240 *)((ReplayCamera *)self)->unk48)->view == 3) {
         ReplayShots_Add(self, 4);
         ReplayShots_Add(self, 5);
         ReplayShots_Add(self, 10);
         ReplayShots_Add(self, 13);
-    } else if (self->data->view == 4) {
+    } else if (((ReplayData_52B240 *)((ReplayCamera *)self)->unk48)->view == 4) {
         ReplayShots_Add(self, 7);
         ReplayShots_Add(self, 8);
         ReplayShots_Add(self, 12);
@@ -255,7 +256,7 @@ extern "C" void ReplayCamera_PickShots(ReplayCamera_52B240 *self) {
         ReplayShots_Add(self, 17);
         ReplayShots_Add(self, 19);
         ReplayShots_Add(self, 21);
-        if (self->data->endFrame != 0) {
+        if (((ReplayData_52B240 *)((ReplayCamera *)self)->unk48)->endFrame != 0) {
             ReplayShots_Add(self, 13);
             ReplayShots_Add(self, 15);
         }
@@ -267,9 +268,9 @@ extern "C" void ReplayCamera_PickShots(ReplayCamera_52B240 *self) {
     } else {
         self->pitchShot = shot;
     }
-    if (self->data->hitFrame != 0) {
+    if (((ReplayData_52B240 *)((ReplayCamera *)self)->unk48)->hitFrame != 0) {
         ReplayShots_Clear(self);
-        if (!(self->data->stadium >= 0x52 && self->data->stadium <= 0x57)) {
+        if (!(((ReplayData_52B240 *)((ReplayCamera *)self)->unk48)->stadium >= 0x52 && ((ReplayData_52B240 *)((ReplayCamera *)self)->unk48)->stadium <= 0x57)) {
             ReplayShots_Add(self, 2);
         }
         ReplayShots_Add(self, 5);
@@ -279,7 +280,7 @@ extern "C" void ReplayCamera_PickShots(ReplayCamera_52B240 *self) {
         ReplayShots_Add(self, 18);
         ReplayShots_Add(self, 20);
         ReplayShots_Add(self, 22);
-        if (self->data->endFrame != 0) {
+        if (((ReplayData_52B240 *)((ReplayCamera *)self)->unk48)->endFrame != 0) {
             ReplayShots_Add(self, 14);
             ReplayShots_Add(self, 16);
         }
@@ -305,10 +306,10 @@ extern void *gCutIn;
 extern "C" void ReplayCamera_FollowRecorded(void *arg0, void *arg1) {
     u8 *p;
     u16 b;
-    u16 a = ((ReplayCamera *)arg0)->unk14A;
-    if (a == 0 && (p = ((ReplayCamera *)arg0)->unk48 + 0x30000, (b = *(u16 *)(p + 0x6054)) != 0) && ((ReplayCamera *)arg0)->unk148 >= b) {
-        if (((ReplayCamera *)arg0)->unk14E == 0) {
-            ((ReplayCamera *)arg0)->unk14A = a + 1;
+    u16 a = ((ReplayCamera *)arg0)->step;
+    if (a == 0 && (p = ((ReplayCamera *)arg0)->unk48 + 0x30000, (b = *(u16 *)(p + 0x6054)) != 0) && ((ReplayCamera *)arg0)->frame >= b) {
+        if (((ReplayCamera *)arg0)->ended == 0) {
+            ((ReplayCamera *)arg0)->step = a + 1;
             CutIn_SetKind(gCutIn, p[0x6064]);
             if (gStadium != 0) {
                 Stadium_SetHomeRunShow(Ballpark_GetStadium(), 1);
@@ -316,7 +317,7 @@ extern "C" void ReplayCamera_FollowRecorded(void *arg0, void *arg1) {
             }
         }
     } else if (a == 0) {
-        Replay_RestoreCamera(arg1, ((ReplayCamera *)arg0)->unk60);
+        Replay_RestoreCamera(arg1, ((ReplayCamera *)arg0)->camera);
     }
 }
 #pragma cplusplus on
@@ -473,7 +474,7 @@ extern "C" void ReplayCamera_RunShots(ReplayCamera_52B240 *self, ReplayKey_52B61
 
 extern "C" void Camera_SetFov(void *, f32);
 extern "C" void ReplayCamera_WaitCutIn(void *arg0) {
-    void *p = ((ReplayCamera *)arg0)->unk60;
+    void *p = ((ReplayCamera *)arg0)->camera;
     f32 f = M2C_FIELD(p, f32 *, 0x1D8);
     if (f > 0.25f) {
         Camera_SetFov(p, f - 0.005f);
@@ -481,7 +482,7 @@ extern "C" void ReplayCamera_WaitCutIn(void *arg0) {
     if (CutIn_IsAsked(gCutIn) == 0) {
         Replay_StartClosing((u8 *)arg0, 1);
     }
-    ((ReplayCamera *)arg0)->unk14A = ((ReplayCamera *)arg0)->unk14A + 1;
+    ((ReplayCamera *)arg0)->step = ((ReplayCamera *)arg0)->step + 1;
 }
 
 #pragma cplusplus reset

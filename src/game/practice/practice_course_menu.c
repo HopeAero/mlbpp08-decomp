@@ -18,10 +18,13 @@
 #include "game/ui/panel.h"
 #include "game/arrange/fielder_role_menu.h"
 #include "game/edit/looks_editor.h"
+#include "game/match/game_state.h"
+#include "game/quick_play/mini_match_state.h"
 
 /* Practice Course Menu: 0x2A30 bytes. */
 typedef struct PracticeCourseMenu {
-    /* 0000 */ u8 pad0[0x2938];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x2934];
     /* 2938 */ u8 obj2938[0xE4];
     /* 2A1C */ void *playerCard;
     /* 2A20 */ void *zoneGrid;
@@ -82,8 +85,8 @@ struct VObj2A903C {
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].state != 0) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].step >= 2) return 1;
     return 0;
 }
 
@@ -290,12 +293,12 @@ void *PracticeCourseMenu_New(void *arg0) {
 void *PracticeCourseMenu_Create(void *arg0) {
     extern void *lbl_1_data_6F060[];
     MenuScreen_Create(arg0);
-    *(void **)arg0 = lbl_1_data_6F060;
+    ((PracticeCourseMenu *)arg0)->unk0 = lbl_1_data_6F060;
     Player_Create(((PracticeCourseMenu *)arg0)->obj2938);
-    *(s32 *)((u8 *)&((PracticeCourseMenu *)arg0)->playerCard) = 0;
-    *(s32 *)((u8 *)&((PracticeCourseMenu *)arg0)->zoneGrid) = 0;
-    *(s32 *)((u8 *)&((PracticeCourseMenu *)arg0)->teamCell) = 0;
-    *(s32 *)((u8 *)&((PracticeCourseMenu *)arg0)->panel) = 0;
+    *(s32 *)&((PracticeCourseMenu *)arg0)->playerCard = 0;
+    *(s32 *)&((PracticeCourseMenu *)arg0)->zoneGrid = 0;
+    *(s32 *)&((PracticeCourseMenu *)arg0)->teamCell = 0;
+    *(s32 *)&((PracticeCourseMenu *)arg0)->panel = 0;
     return arg0;
 }
 
@@ -304,19 +307,19 @@ extern "C" void *PracticeCourseMenu_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_6F060[];
     if (arg0 != 0) {
         VDelObj *p = ((VDelObj *)((PracticeCourseMenu *)arg0)->teamCell);
-        *(void **)arg0 = lbl_1_data_6F060;
+        ((PracticeCourseMenu *)arg0)->unk0 = lbl_1_data_6F060;
         if (p != 0) {
             if (p != 0) {
                 p->vf08(1);
             }
-            *(VDelObj **)((u8 *)&((PracticeCourseMenu *)arg0)->teamCell) = 0;
+            *(VDelObj **)&((PracticeCourseMenu *)arg0)->teamCell = 0;
         }
         p = ((VDelObj *)((PracticeCourseMenu *)arg0)->panel);
         if (p != 0) {
             if (p != 0) {
                 p->vf08(1);
             }
-            *(VDelObj **)((u8 *)&((PracticeCourseMenu *)arg0)->panel) = 0;
+            *(VDelObj **)&((PracticeCourseMenu *)arg0)->panel = 0;
         }
         Player_Destroy(((PracticeCourseMenu *)arg0)->obj2938, -1);
         MenuScreen_Destroy(arg0, 0);
@@ -404,7 +407,7 @@ extern "C" void PracticeCourseMenu_Build(u8 *self) {
         s16 *r = Layout_GetPlace(FILE_env_camp_course_select, 0x4000005c);
         ((PracticeCourseMenu *)self)->zoneGrid = ZoneGrid_New(self, (void *)Screen_GetLayer(self, 0xa), 0, r[0], r[1]);
     }
-    (*(ObjC2A8BD4 **)(self + 0x2a20))->vf20(*(u16 *)(gGameState + 0x13e));
+    (*(ObjC2A8BD4 **)(self + 0x2a20))->vf20(((GameState *)gGameState)->practiceZones);
     Screen_SetState(self, 5);
 }
 #pragma cplusplus reset
@@ -428,13 +431,13 @@ extern "C" void PracticeCourseMenu_Update(ObjA8F60 *arg0) {
 /* keeps which of the nine boxes are marked, one bit for each */
 extern "C" void PracticeCourseMenu_StoreCourses(u8 *arg0) {
     u32 i;
-    *(u16 *)(gGameState + 0x13E) = 0;
+    ((GameState *)gGameState)->practiceZones = 0;
     for (i = 0; i < 9; i++) {
         if ((((VObj2A903C *)((PracticeCourseMenu *)arg0)->zoneGrid))->vf1C(i) != 0) {
             s32 bit = 1;
             bit <<= i;
             bit = (u16)bit;
-            *(u16 *)(gGameState + 0x13E) += bit;
+            ((GameState *)gGameState)->practiceZones += bit;
         }
     }
 }

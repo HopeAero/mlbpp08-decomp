@@ -1,5 +1,6 @@
 /* YearStatsMenu, SeasonPlayerVoiceMenu and SeasonPlayerNameMenu. Code from 0x5652F0 to 0x568384 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -37,7 +38,9 @@
 
 /* Season Player Voice Menu: 0x2BB0 bytes. */
 typedef struct SeasonPlayerVoiceMenu {
-    u8 pad0[0x2BA4];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
+    /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ void *voiceMenu;
     u8 pad2BAC[0x4];
@@ -45,7 +48,8 @@ typedef struct SeasonPlayerVoiceMenu {
 
 /* Year Stats Menu: 0x3080 bytes. */
 typedef struct YearStatsMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ u8 pad2BA8[0x148];
@@ -260,13 +264,16 @@ void *SeasonPlayerNameMenu_New(void *arg0) {
     return p;
 }
 
+typedef struct SeasonPlayerNameMenu {
+    /* 0000 */ void *vtable;
+} SeasonPlayerNameMenu;
 extern void *lbl_1_data_148E70[];
 /* Prepares the Season player name editor. */
 void* SeasonPlayerNameMenu_Create(register void* arg0) {
     register void* table;
     NameKeyboard_Create(arg0);
     table = (u8 *)lbl_1_data_148E70;
-    M2C_FIELD(arg0, void**, 0) = table;
+    ((SeasonPlayerNameMenu *)arg0)->vtable = table;
     return arg0;
 }
 
@@ -376,8 +383,8 @@ void *SeasonPlayerVoiceMenu_New(void *arg0) {
 /* Prepares the Season voice picker. */
 void *SeasonPlayerVoiceMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = (u8 *)lbl_1_data_148F68;
-    *(s32 *)((u8 *)arg0 + 0x2ba4) = -1;
+    ((SeasonPlayerVoiceMenu *)arg0)->vtable = (u8 *)lbl_1_data_148F68;
+    ((SeasonPlayerVoiceMenu *)arg0)->unk2BA4 = -1;
     return arg0;
 }
 
@@ -444,7 +451,7 @@ void SeasonPlayerVoiceMenu_SetStep(SeasonPlayerVoiceMenu *self, s32 arg1) {
 
 /* Installs the behavior for the active step of the Season voice picker. */
 void SeasonPlayerVoiceMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 arg1) {
-    Unk55CDA8 *__restrict dst = (Unk55CDA8 *)((u8 *)arg0 + 0x2B98);
+    Unk55CDA8 *__restrict dst = (Unk55CDA8 *)((SeasonPlayerVoiceMenu *)arg0)->obj2B98;
     Unk55CDA8 *__restrict src = &arg1;
     dst->unk0 = src->unk0;
     dst->unk4 = src->unk4;
@@ -871,8 +878,13 @@ s32 SeasonSceneConfig_GetScreenFlags(void *arg0)
     }
 }
 
+typedef struct SeasonSceneRecord {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+} SeasonSceneRecord;
 s32 SeasonSceneRecord_GetScreenFlags(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+    return ((SeasonSceneRecord *)arg0)->unk10;
 }
 
 /* Gets the configured transition code for a scene or the default value. */
@@ -891,7 +903,7 @@ s32 SeasonSceneConfig_GetTransitionCode(void *arg0)
 }
 
 s32 SeasonSceneRecord_GetTransitionCode(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((SeasonSceneRecord *)arg0)->unk14;
 }
 
 void SeasonSceneAudio_FadeOutMusic(void)
@@ -1016,7 +1028,7 @@ void *YearStatsMenu_Create(void *arg0) {
     u8 *d;
     u8 *e;
     SeasonScreen_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_1492B8);
+    ((YearStatsMenu *)p)->vtable = ((u8 *)lbl_1_data_1492B8);
     ((YearStatsMenu *)p)->unk2BA4 = 0;
     Math_ClearVec4(((YearStatsMenu *)p)->obj2CF0);
     a = ((YearStatsMenu *)p)->obj2D00;
@@ -1025,7 +1037,7 @@ void *YearStatsMenu_Create(void *arg0) {
         Math_ClearVec4(a);
         a += 0x10;
     } while (a < b);
-    c = p + 0x2D60;
+    c = p + OFFSET_OF(YearStatsMenu, unk2D60);
     do {
         Math_ClearVec4(b);
         b += 0x10;
@@ -1039,7 +1051,7 @@ void *YearStatsMenu_Create(void *arg0) {
         Math_ClearVec4(d);
         d += 0x10;
     } while (d < e);
-    *(s32 *)(p + 0x2E90) = 0;
+    *(s32 *)(p + OFFSET_OF(YearStatsMenu, unk2E90)) = 0;
     ((YearStatsMenu *)p)->unk2E94 = 0;
     *(s32 *)((u8 *)&((YearStatsMenu *)p)->unk2E98) = 0;
     *(s32 *)((u8 *)&((YearStatsMenu *)p)->unk2E9C) = 0;
@@ -1362,7 +1374,7 @@ void YearStatsMenu_RefreshYearCursor(void *p0) {
     u8 *arg0 = (u8 *)p0;
     int i = ListCursor_GetIndex(((YearStatsMenu *)arg0)->obj2D64);
     *(int *)((u8 *)&((YearStatsMenu *)arg0)->unk2BA4) = i;
-    Pane_SetPos(((YearStatsMenu *)arg0)->unk2E90, arg0 + 0x2DF0 + i * 16);
+    Pane_SetPos(((YearStatsMenu *)arg0)->unk2E90, ((YearStatsMenu *)arg0)->obj2DF0 + i * 16);
 }
 #pragma cplusplus on
 #pragma dont_inline on

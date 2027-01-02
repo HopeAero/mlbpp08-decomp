@@ -30,7 +30,8 @@
 
 /* Team Player Stats Menu: 0x5B40 bytes. */
 typedef struct TeamPlayerStatsMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ u8 obj2BA8[0x6C];
@@ -262,7 +263,7 @@ void TeamPlayerStatsMenu_New(s32 arg0) {
 /* Prepares the team player statistics display. */
 void *TeamPlayerStatsMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_147354);
+    ((TeamPlayerStatsMenu *)arg0)->vtable = ((u8 *)lbl_1_data_147354);
     ((TeamPlayerStatsMenu *)arg0)->unk2BA4 = -1;
     ListCursor_Create(((TeamPlayerStatsMenu *)arg0)->obj2BA8);
     ((TeamPlayerStatsMenu *)arg0)->unk2C14 = 0;

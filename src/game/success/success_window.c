@@ -1,5 +1,11 @@
 /* SuccessWindow, ShortBag and SuccessMates. Code from 0x1EFFEC to 0x1F170C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/match/game_state.h"
+#include "game/success/short_bag_data.h"
+#include "game/success/success_page_data.h"
+#include "game/success/success_state_data.h"
+#include "game/success/success_window_data.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"
 #include "game/screen.h"
@@ -163,34 +169,16 @@ extern "C" s32 Text_CountLetters(const u16 *);
 
 #pragma cplusplus on
 
-typedef struct SuccessWindow {
-    /* 0000 */ void *unk0;
-    /* 0004 */ u8 pad4[0x31];
-    /* 0035 */ u8 obj35[0x3];
-    /* 0038 */ Obj1F01B0 *unk38;
-    /* 003C */ Obj1F01B0 *unk3C;
-    /* 0040 */ u8 unk40;
-    /* 0041 */ u8 unk41;
-    /* 0042 */ u8 unk42;
-    /* 0043 */ u8 pad43[0x5];
-    /* 0048 */ u16 unk48;
-    /* 004A */ u8 pad4A[0x4];
-    /* 004E */ u16 unk4E;
-    /* 0050 */ u8 pad50[0x4];
-    /* 0054 */ u16 unk54;
-    /* 0056 */ u8 pad56[0x4];
-    /* 005A */ u16 unk5A;
-} SuccessWindow;
 /* Prepares the base of a Success window: cursor and four slides. */
 void *SuccessWindow_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    ((SuccessWindow *)arg0)->unk0 = ((u8 *)lbl_1_data_52AB0);
-    ((SuccessWindow *)arg0)->unk48 = 0;
-    ((SuccessWindow *)arg0)->unk4E = 0;
-    ((SuccessWindow *)arg0)->unk54 = 0;
-    ((SuccessWindow *)arg0)->unk5A = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    *(void * *)&((SuccessWindow *)arg0)->task.vtbl = ((u8 *)lbl_1_data_52AB0);
+    ((SuccessWindow *)arg0)->slides[0].speed = 0;
+    ((SuccessWindow *)arg0)->slides[1].speed = 0;
+    ((SuccessWindow *)arg0)->slides[2].speed = 0;
+    ((SuccessWindow *)arg0)->slides[3].speed = 0;
+    ((SuccessWindow *)arg0)->unk38 = 0;
+    ((SuccessWindow *)arg0)->picture = 0;
     return arg0;
 }
 
@@ -198,11 +186,11 @@ void *SuccessWindow_Create(void *arg0) {
 /* Destroys the base of a Success window. */
 extern "C" void *SuccessWindow_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Obj1EF804 *obj = ((Obj1EF804 *)((SuccessWindow *)arg0)->unk3C);
+        Obj1EF804 *obj = ((Obj1EF804 *)((SuccessWindow *)arg0)->picture);
         *(void **)arg0 = ((u8 *)lbl_1_data_52AB0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((u8 *)&((SuccessWindow *)arg0)->unk3C) = 0;
+            *(void **)((u8 *)&((SuccessWindow *)arg0)->picture) = 0;
         }
         obj = ((Obj1EF804 *)((SuccessWindow *)arg0)->unk38);
         if (obj != 0) {
@@ -219,7 +207,7 @@ extern "C" void *SuccessWindow_Destroy(void *arg0, int arg1) {
 #pragma cplusplus reset
 
 /* Sets the step a window is in. */
-void SuccessWindow_SetState(void *arg0, u8 arg1) { *(((SuccessWindow *)arg0)->obj35) = arg1; }
+void SuccessWindow_SetState(void *arg0, u8 arg1) { *(((u8 *)((SuccessWindow *)arg0) + 0x35)) = arg1; }
 
 #pragma cplusplus on
 /* Creates the cursor of the window at a choice. */
@@ -227,7 +215,7 @@ extern "C" void SuccessWindow_CreateCursor(void *arg0, void *arg1, u8 arg2) {
     ((SuccessWindow *)arg0)->unk40 = arg2;
     ((SuccessWindow *)arg0)->unk42 = 0;
     ((SuccessWindow *)arg0)->unk41 = 0;
-    *(void **)((u8 *)&((SuccessWindow *)arg0)->unk3C) = Picture_AddEmpty(arg1);
+    *(void **)((u8 *)&((SuccessWindow *)arg0)->picture) = Picture_AddEmpty(arg1);
     ((Obj1EF804 *)arg0)->vf24();
 }
 #pragma cplusplus reset
@@ -237,10 +225,10 @@ extern "C" void SuccessWindow_CreateCursor(void *arg0, void *arg1, u8 arg2) {
 extern "C" void SuccessWindow_BlinkCursor(Obj1EA *arg0)
 {
     u8 *p = (u8 *)arg0;
-    p[0x41]++;
+    ((SuccessWindow *)p)->unk41++;
     if ((s8)p[0x41] >= 9) {
-        p[0x41] = 0;
-        p[0x42] ^= 1;
+        ((SuccessWindow *)p)->unk41 = 0;
+        ((SuccessWindow *)p)->unk42 ^= 1;
         arg0->vf24();
     }
 }
@@ -253,12 +241,12 @@ void fn_1_1F01AC(void)
 #pragma cplusplus on
 /* Deletes the cursor of the window. */
 extern "C" void SuccessWindow_DestroyCursor(u8 *arg0) {
-    if (((SuccessWindow *)arg0)->unk3C != 0) {
-        delete ((SuccessWindow *)arg0)->unk3C;
-        ((SuccessWindow *)arg0)->unk3C = 0;
+    if (((SuccessWindow *)arg0)->picture != 0) {
+        delete ((Obj1F01B0 *)((SuccessWindow *)arg0)->picture);
+        ((SuccessWindow *)arg0)->picture = 0;
     }
     if (((SuccessWindow *)arg0)->unk38 != 0) {
-        delete ((SuccessWindow *)arg0)->unk38;
+        delete ((Obj1F01B0 *)((SuccessWindow *)arg0)->unk38);
         ((SuccessWindow *)arg0)->unk38 = 0;
     }
 }
@@ -509,7 +497,7 @@ extern "C" void SuccessWindow_ShowText(void *arg0, void *arg1, s32 arg2, s32 arg
 /* Gives the picture of a button for the controller in use. */
 s32 SuccessWindow_GetButtonPicture(s32 arg0) {
     s32 idx;
-    switch (gGameState[0x2B8]) {
+    switch (((GameState *)gGameState)->controllers[0]) {
     default: idx = 0; break;
     case 2: idx = 1; break;
     case 3: idx = 2; break;
@@ -624,7 +612,7 @@ typedef struct L5D0D0_Node L5D0D0_Node;
 
 /* Copies a place of the list. */
 s32 *ShortBag_CopyPlace(s32 *arg0, s32 *arg1) {
-    *arg0 = *arg1;
+    *(s32 *)&((ShortBag *)arg0)->vtbl = *arg1;
     return arg0;
 }
 
@@ -701,9 +689,9 @@ void SuccessMates_ListFreeCharacters(void *arg0) {
     }
     p = lbl_1_bss_BA58;
     for (j = 0; j < 0x28; j++) {
-        if (*(u16 *)(p + 0x260) != 0) {
+        if (((SuccessState *)lbl_1_bss_BA58)->mates[j].player.character != 0) {
             ShortBag_CreateCopy(sp28, arg0);
-            ShortBag_Remove(sp10, sp28, *(u16 *)(p + 0x260));
+            ShortBag_Remove(sp10, sp28, ((SuccessState *)lbl_1_bss_BA58)->mates[j].player.character);
             ShortBag_Assign(arg0, sp10);
             ShortBag_Destroy(sp10, -1);
             ShortBag_Destroy(sp28, -1);
@@ -727,9 +715,9 @@ void SuccessMates_ListFreeNames(void *arg0, s32 start, s32 end) {
     }
     p = lbl_1_bss_BA58;
     for (i = 0; i < 0x28; i++) {
-        if (*(u16 *)(p + 0x260) != 0 && *(u16 *)(p + 0x278) != 0xffff) {
+        if (((SuccessState *)lbl_1_bss_BA58)->mates[i].player.character != 0 && ((SuccessState *)lbl_1_bss_BA58)->mates[i].player.unkEC[8] != 0xffff) {
             ShortBag_CreateCopy(sp28, arg0);
-            ShortBag_Remove(sp10, sp28, *(u16 *)(p + 0x278));
+            ShortBag_Remove(sp10, sp28, ((SuccessState *)lbl_1_bss_BA58)->mates[i].player.unkEC[8]);
             ShortBag_Assign(arg0, sp10);
             ShortBag_Destroy(sp10, -1);
             ShortBag_Destroy(sp28, -1);
@@ -754,11 +742,11 @@ void SuccessMates_ListFreeNumbers(void *arg0) {
         sp8 = SuccessMates_EncodeNumber((u16)i);
         ShortBag_Add(arg0, &sp8);
     }
-    p = lbl_1_bss_BA58 + 0x17C;
+    p = lbl_1_bss_BA58 + OFFSET_OF(SuccessState, mates);
     for (j = 0; j < 0x28; j++) {
-        if (SuccessMate_IsUsed(p) != 0) {
+        if (SuccessMate_IsUsed((u8 *)&((SuccessState *)lbl_1_bss_BA58)->mates[j]) != 0) {
             ShortBag_CreateCopy(sp28, arg0);
-            ShortBag_Remove(sp10, sp28, Player_GetUniformNumber(p));
+            ShortBag_Remove(sp10, sp28, Player_GetUniformNumber(&((SuccessState *)lbl_1_bss_BA58)->mates[j]));
             ShortBag_Assign(arg0, sp10);
             ShortBag_Destroy(sp10, -1);
             ShortBag_Destroy(sp28, -1);
@@ -809,8 +797,8 @@ void SuccessMatch_ListFreeNumbers(void *arg0, u8 *arg1, s32 arg2) {
 extern void *lbl_1_data_52B68[];
 /* Tells what kind of match it is by the date: in September the first or second year give a special one. */
 s32 SuccessMatch_GetSeriesGame(void) {
-    if (lbl_1_bss_BA58[0x2C49] == 9) {
-        if (lbl_1_bss_BA58[0x2C48] == 1) return 2;
+    if (((SuccessState *)lbl_1_bss_BA58)->month == 9) {
+        if (((SuccessState *)lbl_1_bss_BA58)->year == 1) return 2;
         return 3;
     }
     return 1;
@@ -822,9 +810,9 @@ void *SuccessPage_Create(void *arg0, void *arg1_, void *arg2_) {
     s32 arg2 = (s32)arg2_;
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_52B68);
-    *(s32 *)((u8 *)arg0 + 0x38) = arg1;
-    *(s32 *)((u8 *)arg0 + 0x3C) = arg2;
-    *(s32 *)((u8 *)arg0 + 0x40) = 0;
+    ((SuccessPage *)arg0)->layer = arg1;
+    *(s32 *)&((SuccessPage *)arg0)->unk3C = arg2;
+    ((SuccessPage *)arg0)->unk40 = 0;
     return arg0;
 }
 
@@ -897,7 +885,7 @@ int fn_1_1F169C(void) { return 1; }
 extern "C" void SuccessPage_Release(Obj1F0AD8 *arg0) {
     arg0->vf2C();
     arg0->vf28();
-    FileList_Release(*(void **)((u8 *)arg0 + 0x3C));
+    FileList_Release(((SuccessPage *)arg0)->unk3C);
 }
 #pragma cplusplus reset
 

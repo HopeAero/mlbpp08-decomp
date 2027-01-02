@@ -1,5 +1,11 @@
 /* SeasonPracticeEntryMap, SeasonPracticePlayerRow and SeasonPracticeRoster. Code from 0x6B9E88 to 0x6BC058 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/season_practice_camera_data.h"
+#include "game/season/menu/season_practice_player_list_data.h"
+#include "game/roster/block_list.h"
+#include "game/season/ui/season_practice_pick_list_data.h"
+#include "game/roster/offset_of.h"
+#include "game/season/ui/season_practice_roster_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -435,29 +441,29 @@ void SeasonPracticeRoster_PickPitchingForm(void *arg0, u8 *arg1) {
 void SeasonPracticeRoster_ClearPicked(u8 *arg0) {
     D7CF0_Pair it;
     D7CF0_Pair end;
-    for (SeasonPracticePickList_Begin(&it, (u32)(arg0 + 0x548)); SeasonPracticePickList_End(&end, arg0 + 0x548), SeasonPracticePickIter_NotEqual(&it, &end); SeasonPracticePickIter_Next((s32 *)&it)) {
+    for (SeasonPracticePickList_Begin(&it, (u32)(((SeasonPracticeRoster *)arg0)->obj548)); SeasonPracticePickList_End(&end, arg0 + OFFSET_OF(SeasonPracticeRoster, obj548)), SeasonPracticePickIter_NotEqual(&it, &end); SeasonPracticePickIter_Next((s32 *)&it)) {
         (*(u8 **)SeasonPracticePickIter_Get(&it))[0x14] = 0;
     }
-    SeasonPracticePickList_Clear(arg0 + 0x548);
+    SeasonPracticePickList_Clear((u8 *)&((SeasonPracticeRoster *)arg0)->vtable + OFFSET_OF(SeasonPracticeRoster, obj548));
 }
 #pragma dont_inline reset
 
 void SeasonPracticeRoster_Clear(u8 *arg0) {
     s32 i;
     for (i = 0; i < 12; i++) {
-        SeasonPracticeEntryList_Clear(arg0 + 8 + i * 0x18);
-        ((Flags6B9FEC *)(arg0 + i + 0x668))->b80 = 0;
+        SeasonPracticeEntryList_Clear(((SeasonPracticeRoster *)arg0)->obj8 + i * 0x18);
+        ((Flags6B9FEC *)(arg0 + i + OFFSET_OF(SeasonPracticeRoster, obj668)))->b80 = 0;
     }
     for (i = 0; i < 0x2C; i++) {
-        SeasonPracticeEntryList_Clear(arg0 + 0x128 + i * 0x18);
+        SeasonPracticeEntryList_Clear(((SeasonPracticeRoster *)arg0)->obj128 + i * 0x18);
     }
     SeasonPracticeRoster_ClearPicked(arg0);
-    arg0[0x674] = 8;
+    ((SeasonPracticeRoster *)arg0)->obj674[0] = 8;
 }
 
 #pragma scheduling off
 void SeasonPracticeRoster_CountPicked(char *arg0) {
-    SeasonPracticePickList_GetSize(arg0 + 0x548);
+    SeasonPracticePickList_GetSize(((SeasonPracticeRoster *)arg0)->obj548);
 }
 
 #pragma scheduling reset
@@ -530,8 +536,8 @@ int SeasonPracticeRoster_CopyPartnerForm(u8 *self, u8 *p) {
     if (*(u16 *)(0x12 + p) != 0) {
         return;
     }
-    count = SeasonPracticeEntryList_GetCount(self + 0x128 + (u8)SeasonPracticeEntry_GetGroup(p) * 0x18);
-    SeasonPracticeEntryList_GetFirst(&it, self + 0x128 + 0x18 * (u8)SeasonPracticeEntry_GetGroup(p));
+    count = SeasonPracticeEntryList_GetCount(((SeasonPracticeRoster *)self)->obj128 + (u8)SeasonPracticeEntry_GetGroup(p) * 0x18);
+    SeasonPracticeEntryList_GetFirst(&it, (u8 *)&((SeasonPracticeRoster *)self)->vtable + OFFSET_OF(SeasonPracticeRoster, obj128) + 0x18 * (u8)SeasonPracticeEntry_GetGroup(p));
     i = 0, j = 0;
     for (; (u8)j < count; j++, SeasonPracticeEntryList_MoveNext(&it)) {
         if ((u8 *)*SeasonPracticeEntryList_GetEntry(&it) != p) {
@@ -685,7 +691,7 @@ void *SeasonPracticePickList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    SeasonPracticePickList_InitBlock((char *)arg0 + 0x10);
+    SeasonPracticePickList_InitBlock(((SeasonPracticePickList *)arg0)->firstBlock);
     return arg0;
 }
 
@@ -693,11 +699,11 @@ int SeasonPracticePickList_FreeBlocks(void *);
 void *SeasonPracticePickList_DestroyBlock(void *, s32);
 void *SeasonPracticePickList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_161B08);
+        ((SeasonPracticePickList *)arg0)->vtable = ((u8 *)lbl_1_data_161B08);
         SeasonPracticePickList_FreeBlocks(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        SeasonPracticePickList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((SeasonPracticePickList *)arg0)->lastBlock) + 4) = 0;
+        *(int *)&((SeasonPracticePickList *)arg0)->lastBlock = 0;
+        SeasonPracticePickList_DestroyBlock(((SeasonPracticePickList *)arg0)->firstBlock, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -730,17 +736,17 @@ int SeasonPracticePickList_DropLast(void *arg0) {
 #pragma cplusplus on
 extern "C" int SeasonPracticePickList_FreeBlocks(void *arg0) {
     VObjB *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObjB **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((SeasonPracticePickList *)arg0)->lastBlock) + 4) = 0;
+    *(s32 *)&((SeasonPracticePickList *)arg0)->lastBlock = 0;
+    p = ((VObjB *)((SeasonPracticePickList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((SeasonPracticePickList *)arg0)->lastBlock = ((SeasonPracticePickList *)arg0)->firstBlock;
+    ((SeasonPracticePickList *)arg0)->unk14 = ((SeasonPracticePickList *)arg0)->firstBlock;
+    ((SeasonPracticePickList *)arg0)->count = 0;
+    ((SeasonPracticePickList *)arg0)->blockCount = 1;
+    ((SeasonPracticePickList *)arg0)->lastCount = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -753,19 +759,19 @@ int SeasonPracticePickList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    (*(void **)&((ListBlock *)node)->prev) = ((SeasonPracticePickList *)arg0)->lastBlock;
+    (*(void **)&((ListBlock *)node)->next) = ((SeasonPracticePickList *)arg0)->firstBlock;
+    *(void **)((char *)*(void **)&((SeasonPracticePickList *)arg0)->lastBlock + 4) = node;
+    ((SeasonPracticePickList *)arg0)->lastBlock = node;
+    ((SeasonPracticePickList *)arg0)->blockCount += 1;
+    ((SeasonPracticePickList *)arg0)->lastCount = 0;
     return 1;
 }
 
 #pragma cplusplus on
 extern "C" int SeasonPracticePickList_DropLastBlock(void *arg0) {
-    Node6BA9F0v *node = *(Node6BA9F0v **)((u8 *)arg0 + 0x18);
-    if ((void *)node == (u8 *)arg0 + 0x10) {
+    Node6BA9F0v *node = ((Node6BA9F0v *)((SeasonPracticePickList *)arg0)->lastBlock);
+    if ((void *)node == ((SeasonPracticePickList *)arg0)->firstBlock) {
         return 0;
     }
     node->prev->next = node->next;
@@ -775,19 +781,24 @@ extern "C" int SeasonPracticePickList_DropLastBlock(void *arg0) {
     if (node != 0) {
         node->v08(1);
     }
-    *(s32 *)((u8 *)arg0 + 0xC) = 0x3F;
-    *(s32 *)((u8 *)arg0 + 8) -= 1;
+    ((SeasonPracticePickList *)arg0)->lastCount = 0x3F;
+    ((SeasonPracticePickList *)arg0)->blockCount -= 1;
     return 1;
 }
 #pragma cplusplus reset
 int SeasonPracticeSavedLink_GetPrevious(int* arg0) { return arg0[1]; }
 
+typedef struct SeasonPracticeSavedLink {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ s32 unk8;
+    /* 000C */ u8 objC[0x4];
+} SeasonPracticeSavedLink;
 s32 SeasonPracticeSavedLink_GetNext(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((SeasonPracticeSavedLink *)arg0)->unk8;
 }
 
 void *SeasonPracticeSavedLink_GetEntry(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return ((SeasonPracticeSavedLink *)arg0)->objC;
 }
 
 void *SeasonPracticeSavedLink_DestroyBase(void *arg0, int arg1) {
@@ -801,22 +812,22 @@ void *SeasonPracticeSavedLink_DestroyBase(void *arg0, int arg1) {
 
 extern void *lbl_1_data_161B14[];
 void *SeasonPracticePickList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_161B14);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((SeasonPracticePickList *)arg0)->vtable = ((u32 *)lbl_1_data_161B14);
+    ((SeasonPracticePickList *)arg0)->blockCount = (s32)arg0;
+    ((SeasonPracticePickList *)arg0)->count = (s32)arg0;
     return arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *SeasonPracticePickList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObjB *obj = *(VObjB **)((char *)arg0 + 4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_161B14);
+        VObjB *obj = ((VObjB *)((SeasonPracticePickList *)arg0)->count);
+        ((SeasonPracticePickList *)arg0)->vtable = ((u32 *)lbl_1_data_161B14);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VObjB **)((char *)arg0 + 4) = 0;
+            *(VObjB * *)&((SeasonPracticePickList *)arg0)->count = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -826,9 +837,13 @@ extern "C" void *SeasonPracticePickList_DestroyBlock(void *arg0, s32 arg1) {
 
 void SeasonPracticeEntryMap_SetPosition(int* arg0, int arg1) { *arg0 = arg1; }
 
+typedef struct SeasonPracticeEntryTree {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} SeasonPracticeEntryTree;
 void SeasonPracticeEntryTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((SeasonPracticeEntryTree *)arg0)->unk0 = 0;
+    ((SeasonPracticeEntryTree *)arg0)->unk4 = 0;
 }
 
 extern void SeasonPracticeEntryTree_Clear(void *);
@@ -1178,8 +1193,8 @@ extern "C" void *SeasonPracticePlayerList_New(void *arg0, void *arg1, void *arg2
 #pragma cplusplus reset
 void *SeasonPracticePlayerList_Create(void *arg0) {
     SeasonPracticeBoard_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_161B20);
-    *(void **)((u8 *)arg0 + 0x9DC) = ((u8 *)lbl_1_data_161B20) + 0x68;
+    ((SeasonPracticePlayerList *)arg0)->vtable = ((u8 *)lbl_1_data_161B20);
+    ((SeasonPracticePlayerList *)arg0)->unk9DC = ((u8 *)lbl_1_data_161B20) + 0x68;
     return arg0;
 }
 
@@ -1223,7 +1238,7 @@ void SeasonPracticePlayerList_ShowGroupHeader(u8 *arg0, void *arg1, u8 *arg2) {
     count = SeasonPracticeEntryList_GetCount(list);
     for (i = 0; i < count; i++) {
         for (j = i + 1; j < count; j++) {
-            v = SeasonPracticeRoster_GetFriendshipLevel(arg0 + 0x9DC, (u16 *)ids[i], (u16 *)ids[j]);
+            v = SeasonPracticeRoster_GetFriendshipLevel(arg0 + OFFSET_OF(SeasonPracticePlayerList, unk9DC), (u16 *)ids[i], (u16 *)ids[j]);
             if (v > max) {
                 max = v;
             }
@@ -1239,7 +1254,7 @@ void SeasonPracticePlayerList_FindHeaders(u8 *arg0, int arg1) {
     u8 *list;
     int i;
     SeasonPracticeScrollList_ClearHeaders(arg0);
-    { typedef struct { u8 b[0x18]; } E6B; list = (u8 *)((E6B *)(arg0 + 0x9E4) + arg1); }
+    { typedef struct { u8 b[0x18]; } E6B; list = (u8 *)((E6B *)((SeasonPracticePlayerList *)arg0)->obj9E4 + arg1); }
     SeasonPracticeEntryList_GetFirst(&it, list);
     for (i = 0; SeasonPracticeEntryList_GetEnd(&end, list), ((int (*)(u32 *, u32 *))SeasonPracticeEntryList_AreDifferent)(&it, &end);) {
         if (SeasonPracticeEntry_IsGroupLeader(*SeasonPracticeEntryList_GetEntry(&it))) {
@@ -1254,22 +1269,24 @@ void SeasonPracticePlayerList_FindHeaders(u8 *arg0, int arg1) {
 void SeasonPracticePlayerList_DestroyFromRoster(u8 *arg0, int arg1) { SeasonPracticePlayerList_Destroy((s32)(arg0 - 0x9DC), arg1); }
 
 typedef struct SeasonPracticePlayerRow {
-    /* 0000 */ u8 pad0[0xEC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xE8];
     /* 00EC */ u8 objEC[0x4];
     /* 00F0 */ u8 objF0[0x4];
     /* 00F4 */ u8 objF4[0x4];
     /* 00F8 */ u8 objF8[0x4];
     /* 00FC */ u8 objFC[0x4];
+    /* 0100 */ u8 unk100;
 } SeasonPracticePlayerRow;
 void *SeasonPracticePlayerRow_Create(u8 *arg0) {
     SeasonPracticeGroupRow_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_161BA8);
+    ((SeasonPracticePlayerRow *)arg0)->vtable = ((u8 *)lbl_1_data_161BA8);
     NodeHolder_Init(((SeasonPracticePlayerRow *)arg0)->objEC, 0);
     PlayerPlateHolder_Init(((SeasonPracticePlayerRow *)arg0)->objF0, 0);
     PictureHolder_Init(((SeasonPracticePlayerRow *)arg0)->objF4, 0);
     CursorFrameHolder_Init(((SeasonPracticePlayerRow *)arg0)->objF8, 0);
     SeasonPracticeGaugeHolder_Init((int *)(((SeasonPracticePlayerRow *)arg0)->objFC), 0);
-    arg0[0x100] = 0;
+    ((SeasonPracticePlayerRow *)arg0)->unk100 = 0;
     return arg0;
 }
 
@@ -1334,29 +1351,29 @@ extern "C" void SeasonPracticePlayerRow_Build(u8 *self) {
     Pane_SetRoot(self, 0);
     SeasonPracticeGroupRow_Build(self);
     NodeHolder_Set(((SeasonPracticePlayerRow *)self)->objEC, Node_AddChild(self));
-    PlayerPlateHolder_Set(((SeasonPracticePlayerRow *)self)->objF0, PlayerPlate_New(NodeHolder_Get(self + 0xEC), 1));
-    Pane_SetRoot(PlayerPlateHolder_Access(self + 0xF0), 0);
-    PlayerPlate_SetBack(PlayerPlateHolder_Access(self + 0xF0), 0x11);
-    ((void (*)(void *, void *))SeasonPracticeGaugeHolder_Set)(((SeasonPracticePlayerRow *)self)->objFC, SeasonEnergyBar_New(NodeHolder_Get(self + 0xEC)));
-    Pane_SetRoot(SeasonPracticeGaugeHolder_Access(self + 0xFC), 0);
+    PlayerPlateHolder_Set(((SeasonPracticePlayerRow *)self)->objF0, PlayerPlate_New(NodeHolder_Get(self + OFFSET_OF(SeasonPracticePlayerRow, objEC)), 1));
+    Pane_SetRoot(PlayerPlateHolder_Access(self + OFFSET_OF(SeasonPracticePlayerRow, objF0)), 0);
+    PlayerPlate_SetBack(PlayerPlateHolder_Access(self + OFFSET_OF(SeasonPracticePlayerRow, objF0)), 0x11);
+    ((void (*)(void *, void *))SeasonPracticeGaugeHolder_Set)(((SeasonPracticePlayerRow *)self)->objFC, SeasonEnergyBar_New(NodeHolder_Get(self + OFFSET_OF(SeasonPracticePlayerRow, objEC))));
+    Pane_SetRoot(SeasonPracticeGaugeHolder_Access(self + OFFSET_OF(SeasonPracticePlayerRow, objFC)), 0);
     SeasonLayout_GetPicturePosition(&v, FILE_season_practice, lbl_1_data_161BA4);
-    Pane_SetPos(SeasonPracticeGaugeHolder_Access(self + 0xFC), &v);
-    ((Obj6BB9A8 *)SeasonPracticeGaugeHolder_Access(self + 0xFC))->f10(0);
-    PictureHolder_Set(((SeasonPracticePlayerRow *)self)->objF4, Picture_AddEmpty(NodeHolder_Get(self + 0xEC)));
-    Picture_Load(PictureHolder_Access(self + 0xF4), FILE_season_practice, lbl_1_data_161BA0);
-    ((Obj6BB9A8 *)PictureHolder_Access(self + 0xF4))->f10(0);
+    Pane_SetPos(SeasonPracticeGaugeHolder_Access(self + OFFSET_OF(SeasonPracticePlayerRow, objFC)), &v);
+    ((Obj6BB9A8 *)SeasonPracticeGaugeHolder_Access(self + OFFSET_OF(SeasonPracticePlayerRow, objFC)))->f10(0);
+    PictureHolder_Set(((SeasonPracticePlayerRow *)self)->objF4, Picture_AddEmpty(NodeHolder_Get(self + OFFSET_OF(SeasonPracticePlayerRow, objEC))));
+    Picture_Load(PictureHolder_Access(self + OFFSET_OF(SeasonPracticePlayerRow, objF4)), FILE_season_practice, lbl_1_data_161BA0);
+    ((Obj6BB9A8 *)PictureHolder_Access(self + OFFSET_OF(SeasonPracticePlayerRow, objF4)))->f10(0);
     CursorFrameHolder_Set(((SeasonPracticePlayerRow *)self)->objF8, CursorFrame_New(self, 1));
-    Pane_SetRoot(CursorFrameHolder_Access(self + 0xF8), 0);
-    ((Obj6BB9A8 *)CursorFrameHolder_Access(self + 0xF8))->f10(0);
-    ((void (*)(void *, s32))CursorFrame_SetStill)(CursorFrameHolder_Access(self + 0xF8), 1);
-    Node_SetChildrenDrawPass(CursorFrameHolder_Access(self + 0xF8), 0xB);
+    Pane_SetRoot(CursorFrameHolder_Access(self + OFFSET_OF(SeasonPracticePlayerRow, objF8)), 0);
+    ((Obj6BB9A8 *)CursorFrameHolder_Access(self + OFFSET_OF(SeasonPracticePlayerRow, objF8)))->f10(0);
+    ((void (*)(void *, s32))CursorFrame_SetStill)(CursorFrameHolder_Access(self + OFFSET_OF(SeasonPracticePlayerRow, objF8)), 1);
+    Node_SetChildrenDrawPass(CursorFrameHolder_Access(self + OFFSET_OF(SeasonPracticePlayerRow, objF8)), 0xB);
 }
 
 extern "C" void SeasonPracticePlayerRow_ShowPlayer(u8 *arg0, s32 arg1) {
     s32 id = PackedPlayer_GetId(arg1);
     ((VObj48 *)PlayerPlateHolder_Access(((SeasonPracticePlayerRow *)arg0)->objF0))->v48(arg1);
     SeasonEnergyBar_SetEnergy(SeasonPracticeGaugeHolder_Access(((SeasonPracticePlayerRow *)arg0)->objFC), Player_GetEnergy(id));
-    arg0[0x100] = 1;
+    ((SeasonPracticePlayerRow *)arg0)->unk100 = 1;
 }
 
 #pragma cplusplus on
@@ -1366,12 +1383,12 @@ extern "C" void SeasonPracticePlayerRow_ShowInfo(u8 *arg0, s32 arg1, s32 arg2) {
         PictureHolder_Access(((SeasonPracticePlayerRow *)arg0)->objF4)->f10(0);
         CursorFrameHolder_Access(((SeasonPracticePlayerRow *)arg0)->objF8)->f10(0);
         ((VObjB *)SeasonPracticeGaugeHolder_Access(((SeasonPracticePlayerRow *)arg0)->objFC))->f10(0);
-        arg0[0x100] = 0;
+        ((SeasonPracticePlayerRow *)arg0)->unk100 = 0;
     } else {
         PictureHolder_Access(((SeasonPracticePlayerRow *)arg0)->objF4)->f10(1);
         CursorFrameHolder_Access(((SeasonPracticePlayerRow *)arg0)->objF8)->f10(1);
         ((VObjB *)SeasonPracticeGaugeHolder_Access(((SeasonPracticePlayerRow *)arg0)->objFC))->f10(1);
-        arg0[0x100] = 1;
+        ((SeasonPracticePlayerRow *)arg0)->unk100 = 1;
     }
 }
 #pragma cplusplus reset
@@ -1404,7 +1421,7 @@ extern "C" void SeasonPracticePlayerRow_SetPlayerVisible(u8 *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void SeasonPracticePlayerRow_SetGaugeVisible(u8 *arg0, s32 arg1) {
     NodeHolder_Access(((SeasonPracticePlayerRow *)arg0)->objEC);
-    if (Node_IsVisible() == 0 || arg0[0x100] == 0) {
+    if (Node_IsVisible() == 0 || ((SeasonPracticePlayerRow *)arg0)->unk100 == 0) {
         ((VObjB *)SeasonPracticeGaugeHolder_Access(((SeasonPracticePlayerRow *)arg0)->objFC))->f10(0);
     } else {
         ((VObjB *)SeasonPracticeGaugeHolder_Access(((SeasonPracticePlayerRow *)arg0)->objFC))->f10(arg1);
@@ -1447,9 +1464,9 @@ extern "C" void SeasonPracticeGaugeHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D
 #pragma cplusplus reset
 
 void SeasonPracticeCamera_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_161BE8);
-    *(s32 *)((u8 *)arg0 + 4) = 0;
-    *(s32 *)((u8 *)arg0 + 8) = 0x15;
+    ((SeasonPracticeCamera *)arg0)->vtable = ((u8 *)lbl_1_data_161BE8);
+    *(s32 *)&((SeasonPracticeCamera *)arg0)->unk4 = 0;
+    ((SeasonPracticeCamera *)arg0)->unk8 = 0x15;
 }
 
 int SeasonPracticeCamera_Destroy(int arg0, int arg1) {
@@ -1462,7 +1479,7 @@ int SeasonPracticeCamera_Destroy(int arg0, int arg1) {
 }
 
 void SeasonPracticeCamera_SetCamera(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    *(s32 *)&((SeasonPracticeCamera *)arg0)->unk4 = arg1;
 }
 
 void SeasonPracticeScrollList_ClearHeaders(void *arg0);

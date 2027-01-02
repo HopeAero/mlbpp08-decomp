@@ -22,14 +22,15 @@
 
 /* Inning Break Board: 0x670 bytes. */
 typedef struct InningBreakBoard {
-    /* 0000 */ u8 pad0[0x38];
+    /* 000 */ void *unk0;
+    u8 pad4[0x34];
     /* 0038 */ void *unk38;
     /* 003C */ u8 pad3C[0x4];
     /* 0040 */ u8 obj40[0xE0];
     /* 0120 */ u8 obj120[0xE0];
     /* 0200 */ s32 unk200;
     /* 0204 */ u8 pad204[0xC];
-    /* 0210 */ u8 obj210[0x100];
+    /* 0210 */ u8 picture[0x100];
     /* 0310 */ s32 unk310;
     /* 314 */ void *seasonTeamCell;
     /* 0318 */ s32 unk318;
@@ -49,7 +50,7 @@ typedef struct InningBreakBoard {
     /* 64C */ s32 unk64C;
     /* 0650 */ s32 unk650;
     /* 0654 */ f32 unk654;
-    /* 0658 */ u8 pad658[0xC];
+    /* 658 */ f32 unk658[3];
     /* 0664 */ f32 unk664;
     /* 0668 */ u8 pad668[0x8];
 } InningBreakBoard;
@@ -451,13 +452,13 @@ extern void *lbl_1_data_B668[];
 void *InningBreakBoard_Create(void *arg0, void *arg1) {
     UpdateTask_Create(arg0);
     ((InningBreakBoard *)arg0)->unk38 = arg1;
-    *(void **)arg0 = ((u8 *)lbl_1_data_B668);
+    ((InningBreakBoard *)arg0)->unk0 = ((u8 *)lbl_1_data_B668);
     Pane_Create(((InningBreakBoard *)arg0)->obj40);
     Pane_Create(((InningBreakBoard *)arg0)->obj120);
     ((InningBreakBoard *)arg0)->unk200 = 0;
-    Picture_Create(((InningBreakBoard *)arg0)->obj210);
+    Picture_Create(((InningBreakBoard *)arg0)->picture);
     ((InningBreakBoard *)arg0)->unk310 = 0;
-    *(s32 *)((u8 *)&((InningBreakBoard *)arg0)->seasonTeamCell) = 0;
+    *(s32 *)&((InningBreakBoard *)arg0)->seasonTeamCell = 0;
     ((InningBreakBoard *)arg0)->unk318 = 0;
     __construct_array(((InningBreakBoard *)arg0)->obj320, Picture_Create, Picture_Destroy, 0x100, 3);
     ((InningBreakBoard *)arg0)->unk644 = 0;
@@ -528,7 +529,7 @@ extern "C" void *InningBreakBoard_Destroy(void *arg0, s32 arg1) {
             }
         }
         __destroy_arr(((InningBreakBoard *)self)->obj320, (void *)Picture_Destroy, 0x100, 3);
-        Picture_Destroy(((InningBreakBoard *)self)->obj210, -1);
+        Picture_Destroy(((InningBreakBoard *)self)->picture, -1);
         Pane_Destroy(((InningBreakBoard *)self)->obj120, -1);
         Pane_Destroy(((InningBreakBoard *)self)->obj40, -1);
         UpdateTask_Destroy(self, 0);
@@ -605,9 +606,9 @@ start:
         Pane_SetX(self + 0x120, ((InningBreakBoard *)self)->unk654 - 512.0f);
         for (j = 0; j < 3; j++) {
             V10_A4974(self + 0x320 + j * 0x100, 1);
-            Pane_SetX(self + 0x320 + j * 0x100, *(f32 *)(self + j * 4 + 0x658) - 512.0f);
+            Pane_SetX(self + 0x320 + j * 0x100, ((InningBreakBoard *)self)->unk658[j] - 512.0f);
         }
-        InningBoard_Show(*(void **)((u8 *)&((InningBreakBoard *)self)->unk644), 1);
+        InningBoard_Show(((void *)((InningBreakBoard *)self)->unk644), 1);
         Pane_SetY((void *)fn_1_A4BE0(((InningBreakBoard *)self)->unk644), 512.0f + ((InningBreakBoard *)self)->unk664);
         ++((InningBreakBoard *)self)->unk650;
 move:
@@ -627,8 +628,8 @@ move:
             } else if (Pane_GetX(self + (i - 1) * 0x100 + 0x320) >= -200.0f) {
                 Pane_AddX(self + 0x320 + i * 0x100, lbl_1_data_B660);
             }
-            if (Pane_GetX(self + 0x320 + i * 0x100) >= *(f32 *)(self + i * 4 + 0x658)) {
-                Pane_SetX(self + 0x320 + i * 0x100, *(f32 *)(self + i * 4 + 0x658));
+            if (Pane_GetX(self + 0x320 + i * 0x100) >= ((InningBreakBoard *)self)->unk658[i]) {
+                Pane_SetX(self + 0x320 + i * 0x100, ((InningBreakBoard *)self)->unk658[i]);
             } else {
                 ok = 0;
             }
@@ -679,9 +680,9 @@ start:
         Pane_SetX(self + 0x120, ((InningBreakBoard *)self)->unk654);
         for (j = 0; j < 3; j++) {
             V10_A4974(self + 0x320 + j * 0x100, 1);
-            Pane_SetX(self + 0x320 + j * 0x100, *(f32 *)(self + j * 4 + 0x658));
+            Pane_SetX(self + 0x320 + j * 0x100, ((InningBreakBoard *)self)->unk658[j]);
         }
-        InningBoard_Show(*(void **)((u8 *)&((InningBreakBoard *)self)->unk644), 1);
+        InningBoard_Show(((void *)((InningBreakBoard *)self)->unk644), 1);
         Pane_SetY((void *)fn_1_A4BE0(((InningBreakBoard *)self)->unk644), ((InningBreakBoard *)self)->unk664);
         ++((InningBreakBoard *)self)->unk650;
 move:
@@ -701,8 +702,8 @@ move:
             } else if (Pane_GetX(self + (i - 1) * 0x100 + 0x320) <= -200.0f) {
                 Pane_AddX(self + 0x320 + i * 0x100, -lbl_1_data_B664);
             }
-            if (Pane_GetX(self + 0x320 + i * 0x100) <= *(f32 *)(self + i * 4 + 0x658) - 512.0f) {
-                Pane_SetX(self + 0x320 + i * 0x100, *(f32 *)(self + i * 4 + 0x658) - 512.0f);
+            if (Pane_GetX(self + 0x320 + i * 0x100) <= ((InningBreakBoard *)self)->unk658[i] - 512.0f) {
+                Pane_SetX(self + 0x320 + i * 0x100, ((InningBreakBoard *)self)->unk658[i] - 512.0f);
             } else {
                 ok = 0;
             }
@@ -852,7 +853,7 @@ extern "C" void InningBreakBoard_RefreshTeam(void *arg0) {
         SeasonTeamCell_SetMatchTeam(((InningBreakBoard *)arg0)->seasonTeamCell, p);
         return;
     }
-    id = *p;
+    id = ((MatchTeam *)p)->team;
     if (Team_IsArrange(id) != 0) {
         (((VCallObjA52E8 *)((InningBreakBoard *)arg0)->seasonTeamCell))->vf44(id);
         (((VCallObjA52E8 *)((InningBreakBoard *)arg0)->seasonTeamCell))->vf40(Arrange_BuildMatchTeam(p));
@@ -871,12 +872,12 @@ extern "C" void InningBreakBoard_RefreshBatters(void *a0) {
     u8 idx;
     u8 *rec = gMatch->teams[1];
     for (; i < 3; i++) {
-        *p = rec[5] + i;
+        *p = ((MatchTeam *)rec)->current + i;
         if (*p > 8) {
             *p -= 9;
         }
-        idx = rec[*p * 6 + 8];
-        (*(VCallObjA53CC **)((u8 *)&((InningBreakBoard *)arg0)->unk62C))->vf44(*(s32 *)(rec + idx * 0x2C + 0x104));
+        idx = ((MatchTeam *)rec)->rows[*p].player;
+        (*(VCallObjA53CC **)((u8 *)&((InningBreakBoard *)arg0)->unk62C))->vf44(((s32)((MatchTeam *)rec)->players[idx].player));
         NumberText_SetValue(*(void **)((u8 *)&((InningBreakBoard *)arg0)->unk620), *p + 1, 1, 0);
         FormIcon_SetPicture(*(void **)((u8 *)&((InningBreakBoard *)arg0)->unk638), ((u8 (*)(void *, s32))Match_GetPlayerForm)(rec, idx));
         p++;

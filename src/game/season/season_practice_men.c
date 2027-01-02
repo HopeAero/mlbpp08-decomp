@@ -1,5 +1,6 @@
 /* SeasonPracticeMen, SeasonPracticeMan and SeasonPractice. Code from 0x6B29A0 to 0x6B5340 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -163,7 +164,8 @@ extern "C" void *SeasonPracticeMen_New(void *arg0) {
 #pragma cplusplus reset
 
 typedef struct SeasonPracticeMen {
-    /* 0000 */ u8 pad0[0x40];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x3C];
     /* 0040 */ u8 obj40[0x10];
     /* 0050 */ void *unk50;
     /* 0054 */ s32 unk54;
@@ -175,11 +177,12 @@ typedef struct SeasonPracticeMen {
     /* 0120 */ u8 obj120[0x38];
     /* 0158 */ void *unk158;
     /* 015C */ s32 unk15C;
-    /* 0160 */ u8 pad160[0x4];
+    /* 0160 */ u16 unk160[2];
     /* 0164 */ s32 unk164;
-    /* 0168 */ u8 pad168[0x8];
+    /* 0168 */ u8 pad168[0x4];
+    /* 016C */ u8 obj16C[0x4];
     /* 0170 */ u8 unk170;
-    /* 0171 */ u8 pad171[0x107];
+    /* 0171 */ u8 unk171[0x107];
     /* 0278 */ void *unk278;
     /* 027C */ s32 unk27C;
     /* 0280 */ u8 pad280[0x4];
@@ -201,7 +204,7 @@ typedef struct SeasonPracticeMen {
 void *SeasonPracticeMen_Create(void *arg0) {
     u8 *p = arg0;
     UpdateTask_Create(arg0);
-    *(void **)p = ((u32 *)lbl_1_data_161850);
+    ((SeasonPracticeMen *)p)->vtable = ((u32 *)lbl_1_data_161850);
     Math_ClearVec4(((SeasonPracticeMen *)p)->obj40);
     *(s32 *)((u8 *)&((SeasonPracticeMen *)p)->unk50) = 0;
     ((SeasonPracticeMen *)p)->unk54 = 0;
@@ -334,7 +337,7 @@ void SeasonPracticeMen_SetPitchingForm(u8 *arg0, int arg1, u32 arg2) {
 
 /* Tells which player is in one place of the practice scene. */
 void SeasonPracticeMen_SetPlayer(u8 *arg0, u8 arg1, s32 arg2) {
-    *(u16 *)(arg0 + arg1 * 0x120 + 0x160) = arg2;
+    *(u16 *)((u8 *)((SeasonPracticeMen *)arg0)->unk160 + arg1 * 0x120) = arg2;
 }
 
 #pragma cplusplus on
@@ -386,7 +389,7 @@ extern "C" void SeasonPracticeMen_PlaceMan(void *arg0, int arg1, int arg2, int a
         Vec4_Set(a, p[0], p[1], p[2], 1.0f);
         Vec4_Set(b, p[3], p[4], p[5], 1.0f);
     }
-    obj = *(L6B3178_VObjB **)((u8 *)arg0 + arg1 * 0x120 + 0x158);
+    obj = *(L6B3178_VObjB * *)((u8 *)&((SeasonPracticeMen *)arg0)->unk158 + arg1 * 0x120);
     Model_SetPosition(obj, a);
     Model_SetRotation(obj, b);
     obj->vf10(1);
@@ -405,11 +408,11 @@ extern "C" void SeasonPracticeMen_PlaceJogger(u8 *arg0, s32 arg1, s32 arg2, s32 
 
     if (arg2 == 0x13 || arg2 == 0x14) {
         if (arg3 != 0) {
-            SeasonPracticeMan_ResetJogSide(arg0 + arg1 * 0x120 + 0x60);
+            SeasonPracticeMan_ResetJogSide(((SeasonPracticeMen *)arg0)->obj60 + arg1 * 0x120);
         }
         p = 0;
-        obj = *(L6B3178_VObjB **)(arg0 + arg1 * 0x120 + 0x158);
-        h = *(void **)(arg0 + arg1 * 0x120 + 0x16C);
+        obj = *(L6B3178_VObjB * *)((u8 *)&((SeasonPracticeMen *)arg0)->unk158 + arg1 * 0x120);
+        h = *(void * *)(((SeasonPracticeMen *)arg0)->obj16C + arg1 * 0x120);
         if (arg2 == 0x13) {
             p = SeasonPracticeView_GetFirstJogPlace(h);
         } else if (arg2 == 0x14) {
@@ -434,7 +437,7 @@ void SeasonPracticeMan_ResetJogSide(u8 *arg0) {
 #pragma cplusplus on
 /* Hides one person of the practice scene and takes off his gear. */
 extern "C" void SeasonPracticeMen_HideMan(u8 *arg0, int arg1) {
-    L6B3178_VObjB *obj = *(L6B3178_VObjB **)(arg0 + arg1 * 0x120 + 0x158);
+    L6B3178_VObjB *obj = *(L6B3178_VObjB * *)((u8 *)&((SeasonPracticeMen *)arg0)->unk158 + arg1 * 0x120);
     obj->vf10(0);
     SeasonPracticeModel_SetCoachFieldDisplay(obj);
     obj->vf50(0);
@@ -496,12 +499,12 @@ void SeasonPracticeMen_StartMotion(void *arg0, void *arg1, int arg2) {
 #pragma cplusplus on
 /* Readies a player to catch and throw balls, with glove and ball. */
 extern "C" void SeasonPracticeMen_SetThrower(u8 *arg0, int arg1, int *arg2) {
-    L6B3178_VObjB *obj = *(L6B3178_VObjB **)(arg0 + arg1 * 0x120 + 0x158);
+    L6B3178_VObjB *obj = *(L6B3178_VObjB * *)((u8 *)&((SeasonPracticeMen *)arg0)->unk158 + arg1 * 0x120);
     SeasonPracticeMen_StartMotion(arg0, obj, *arg2);
     SeasonPracticeModel_SetRoleAndBall(obj, 3);
     obj->vf44(0.0f);
     if (arg1 == 1) {
-        *(s32 *)(arg0 + 0x164 + arg1 * 0x120) = 0x64;
+        *(s32 *)((u8 *)&((SeasonPracticeMen *)arg0)->unk164 + arg1 * 0x120) = 0x64;
     }
 }
 
@@ -511,24 +514,24 @@ extern "C" void SeasonPracticeModel_AttachBallToHand(u8 *);
 /* Readies a player to pitch from a mound. */
 extern "C" void SeasonPracticeMen_SetPitcher(u8 *arg0, int arg1, int *arg2) {
     int off = arg1 * 0x120;
-    L6B3178_VObjB *obj = *(L6B3178_VObjB **)(arg0 + off + 0x158);
+    L6B3178_VObjB *obj = *(L6B3178_VObjB * *)((u8 *)&((SeasonPracticeMen *)arg0)->unk158 + off);
     __declspec(align(16)) u8 buf[0x10];
     SeasonPracticeModel_SetRoleAndBall(obj, 2);
     if (arg1 == 2) {
         SeasonPracticeMen_StartMotion(arg0, obj, *arg2);
     } else {
         if (arg1 == 1) {
-            *(s32 *)(arg0 + off + 0x164) = 0x64;
+            *(s32 *)((u8 *)&((SeasonPracticeMen *)arg0)->unk164 + off) = 0x64;
         }
         obj->vf44(SeasonPractice_GetMoundHeight());
-        *(u8 *)(arg0 + off + 0x171) = 1;
+        ((SeasonPracticeMen *)arg0)->unk171[off] = 1;
         Model_GetBonePosition(buf, obj, 6);
-        Math_CopyVec4_F118(arg0 + off + 0x70, buf);
+        Math_CopyVec4_F118(&((SeasonPracticeMen *)arg0)->obj60[16] + off, buf);
         if ((u32)arg1 <= 1) {
             SeasonPracticeModel_SetBallDisplay(obj, 2);
         }
         SeasonPracticeModel_AttachBallToHand((u8 *)obj);
-        *(u8 *)(arg0 + off + 0x170) = 0;
+        *(u8 *)((u8 *)&((SeasonPracticeMen *)arg0)->unk170 + off) = 0;
     }
 }
 #pragma use_lmw_stmw reset
@@ -550,7 +553,7 @@ void SeasonPracticeMen_SetSprinter(Scene6B34F4 *scene, int index) {
 #pragma dont_inline on
 /* Gives his gear to a player who waits for his turn in the practice. */
 void SeasonPracticeMen_SetWaitingMan(u8 *arg0, int arg1, int arg2) {
-    void *obj = *(void **)(arg0 + arg1 * 0x120 + 0x158);
+    void *obj = *(void * *)((u8 *)&((SeasonPracticeMen *)arg0)->unk158 + arg1 * 0x120);
     switch (arg2) {
     case 0:
         if (arg1 == 2) {
@@ -779,7 +782,7 @@ extern "C" void SeasonPracticeMen_SetPractice(u8 *arg0, s32 arg1) {
     if (arg1 == 0x15) {
         for (s32 i = 0; i < 4; i++) {
             SeasonPracticeMen_HideMan(arg0, i);
-            *(s32 *)(arg0 + i * 0x120 + 0x15C) = arg1;
+            *(s32 *)((u8 *)&((SeasonPracticeMen *)arg0)->vtable + i * 0x120 + OFFSET_OF(SeasonPracticeMen, unk15C)) = arg1;
         }
         return;
     }
@@ -806,13 +809,13 @@ extern "C" void SeasonPracticeMen_SetPractice(u8 *arg0, s32 arg1) {
         SeasonPracticeMen_SetCoach(arg0, arg1);
     }
     for (s32 i = 0; i < ((SeasonPracticeMen *)arg0)->unk54; i++) {
-        u8 *slot = arg0 + i * 0x120;
+        u8 *slot = (u8 *)&((SeasonPracticeMen *)arg0)->vtable + i * 0x120;
         void *player;
-        Anim_SetWaistUnmirrored(fn_1_B9BD0(*(void **)(slot + 0x158)), 1);
-        Anim_SetMirrored(fn_1_B9BD0(*(void **)(slot + 0x158)), 0);
-        player = PlayerTable_GetById(*(u16 *)(slot + 0x160));
+        Anim_SetWaistUnmirrored(fn_1_B9BD0(((SeasonPracticeMen *)slot)->unk158), 1);
+        Anim_SetMirrored(fn_1_B9BD0(((SeasonPracticeMen *)slot)->unk158), 0);
+        player = PlayerTable_GetById(((SeasonPracticeMen *)slot)->unk160[0]);
         if (arg1 == 8) {
-            Anim_SetMirrored(fn_1_B9BD0(*(void **)(slot + 0x158)), 1);
+            Anim_SetMirrored(fn_1_B9BD0(((SeasonPracticeMen *)slot)->unk158), 1);
         }
         if (PackedPlayer_GetThrowingHand(player) == 1) {
             switch (arg1) {
@@ -827,17 +830,17 @@ extern "C" void SeasonPracticeMen_SetPractice(u8 *arg0, s32 arg1) {
             case 13:
             case 14:
             case 6:
-                Anim_SetMirrored(fn_1_B9BD0(*(void **)(slot + 0x158)), 1);
+                Anim_SetMirrored(fn_1_B9BD0(((SeasonPracticeMen *)slot)->unk158), 1);
                 break;
             }
         }
         if (arg1 == 6) {
-            MenuBall_SetShadowHeight(fn_1_6A086C(*(void **)(slot + 0x158)), SeasonPractice_GetMoundHeight());
+            MenuBall_SetShadowHeight(fn_1_6A086C(((SeasonPracticeMen *)slot)->unk158), SeasonPractice_GetMoundHeight());
         } else {
-            MenuBall_SetShadowHeight(fn_1_6A086C(*(void **)(slot + 0x158)), 0.0f);
+            MenuBall_SetShadowHeight(fn_1_6A086C(((SeasonPracticeMen *)slot)->unk158), 0.0f);
         }
-        MenuBall_SetShadowOn(fn_1_6A086C(*(void **)(slot + 0x158)), 1);
-        MenuBall_SetShadowOn(fn_1_6A086C(*(void **)(slot + 0x158)), 1);
+        MenuBall_SetShadowOn(fn_1_6A086C(((SeasonPracticeMen *)slot)->unk158), 1);
+        MenuBall_SetShadowOn(fn_1_6A086C(((SeasonPracticeMen *)slot)->unk158), 1);
     }
     SeasonPracticeMen_SetView(arg0);
 }
@@ -1264,7 +1267,7 @@ void SeasonPracticeMen_SetCount(u8 *arg0, s32 arg1) {
     Sound_Post(0x800021BF);
     ((SeasonPracticeMen *)arg0)->unk54 = arg1;
     for (i = ((SeasonPracticeMen *)arg0)->unk54; i < 3; i++) {
-        *(u16 *)(arg0 + i * 0x120 + 0x160) = 0;
+        *(u16 *)((u8 *)&((SeasonPracticeMen *)arg0)->vtable + i * 0x120 + OFFSET_OF(SeasonPracticeMen, unk160)) = 0;
     }
     if (((SeasonPracticeMen *)arg0)->unk54 == 0) {
         SeasonPracticeMen_SetPractice(arg0, 0x15);

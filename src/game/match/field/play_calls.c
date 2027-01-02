@@ -18,6 +18,7 @@
 #include "game/quick_play/mini_match.h"
 #include "game/stadium/ballpark.h"
 #include "game/match/announcer.h"
+#include "game/match/at_bat/at_bat_state.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
@@ -38,7 +39,7 @@ static inline s32 fn_1_368984_check(void) {
     u8 *p = ((void *)gField);
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (*(s16 *)(p + i * 0xAC + 0x2262) < 0) {
+        if (((FieldPlay *)p)->runner[i].flags < 0) {
             return 0;
         }
     }
@@ -117,7 +118,7 @@ extern u8 *gAtBat;
 
 #pragma always_inline on
 static inline void Set1364C_48(s16 v) {
-    M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x48) = v;
+    gCurrentFielder->timer = v;
 }
 #pragma always_inline reset
 
@@ -165,13 +166,13 @@ static inline s32 CatchMoving368D38(s32 player) {
     if ((u32)player >= 9) {
         return 0;
     }
-    return CatchMovingAt368D38((u8 *)gField + player * 0x150);
+    return CatchMovingAt368D38((u8 *)&gField->fielder[player - 3].unk140);
 }
 
 static inline s32 CatchStateAt368D38(const void *state) {
-    if (M2C_FIELD(state, u8 *, 0x31FE) == 0 ||
-        (M2C_FIELD(state, u8 *, 0x31FE) == 1 &&
-         M2C_FIELD(state, u8 *, 0x22) && !M2C_FIELD(state, u32 *, 0x1CC))) {
+    if (((FieldPlay *)state)->bounces == 0 ||
+        (((FieldPlay *)state)->bounces == 1 &&
+         ((FieldPlay *)state)->unk22 && !((FieldPlay *)state)->throwCount)) {
         return 1;
     }
     return 0;
@@ -182,14 +183,14 @@ static inline s32 CatchState368D38(void) {
 }
 
 static inline s32 CatchVariant368D38(void) {
-    if (M2C_FIELD(gAtBat, s16 *, 0x3767E) > 0.5f && CatchState368D38()) {
+    if (((AtBatState *)gAtBat)->hitLift > 0.5f && CatchState368D38()) {
         return 1;
     }
     return 0;
 }
 
 static inline s32 CatchSpecial368D38(s32 player) {
-    if (CATCH_PLAYER(u8, 0x2BC) == 1 && (u8)(CATCH_PLAYER(u8, 0x2BD) - 11) <= 2) {
+    if (gField->fielder[player].state == 1 && (u8)(gField->fielder[player].step - 11) <= 2) {
         return 1;
     }
     return 0;
@@ -312,8 +313,8 @@ void Hud_ClearPlaySigns(void) { Hud_HideHitSign(Hud_HidePlayerName()); }
 /* Tells whether the batter is a pinch hitter in his first turn at bat. */
 s32 Match_IsPinchHitterAtBat(void) {
     s32 ret = 0;
-    u8 *p = gMatch->batter.unk10;
-    if (p[0x36] == 0xB && p[0x37] == 0xB && p[6] == 0) {
+    u8 *p = (u8 *)gMatch->batter.batting;
+    if (((BattingLine *)p)->firstPosition == 0xB && ((BattingLine *)p)->position == 0xB && ((BattingLine *)p)->plateAppearances == 0) {
         ret = 1;
     }
     return ret;
@@ -322,8 +323,8 @@ s32 Match_IsPinchHitterAtBat(void) {
 /* Tells whether the batter is a pinch hitter who has just finished his first turn at bat. */
 s32 Match_HasPinchHitterBatted(void) {
     s32 ret = 0;
-    u8 *p = gMatch->batter.unk10;
-    if (p[0x36] == 0xB && p[0x37] == 0xB && p[6] == 1) {
+    u8 *p = (u8 *)gMatch->batter.batting;
+    if (((BattingLine *)p)->firstPosition == 0xB && ((BattingLine *)p)->position == 0xB && ((BattingLine *)p)->plateAppearances == 1) {
         ret = 1;
     }
     return ret;
@@ -362,9 +363,9 @@ u8 Play_GetHomeRunKind(void) {
             ((MatchTeam *)lbl_1_bss_12068[0])->current == 0 && !(flags & 0x40)) {
             flags |= 0x80;
         }
-        p = gMatch->batter.unk10;
+        p = (u8 *)gMatch->batter.batting;
         all = 0;
-        if (p[0x36] == 0xB && p[0x37] == 0xB && p[6] == 0) {
+        if (((BattingLine *)p)->firstPosition == 0xB && ((BattingLine *)p)->position == 0xB && ((BattingLine *)p)->plateAppearances == 0) {
             all = 1;
         }
         if (all && !(flags & 0x80)) {
@@ -416,7 +417,7 @@ u8 Play_IsGameEndingHomeRun(void) {
         return 1;
     }
     if (gMatch->inning < gMatch->innings && gMatch->bottom &&
-        gMatch->unk27 && batting - fielding >= gMatch->unk27) {
+        gMatch->mercyRuns && batting - fielding >= gMatch->mercyRuns) {
         ends = 1;
     }
     return ends;
@@ -524,7 +525,7 @@ extern void PlayScene_SetHomeRunTitle(void *, u32);
 /* Shows the words of a home run, by its kind, and lets the commentators talk about it. */
 void Hud_ShowHomeRunTitle(void) {
     u32 sp = (u8)Play_GetHomeRunKind();
-    if (*((u8 *)gField + 0x1BF) != 0) {
+    if (gField->unk1BF != 0) {
         PlayScene_SetHomeRunTitle(Play_GetScene(), sp);
     }
     if (CommentaryTask_Get() != 0) {
@@ -535,8 +536,8 @@ void Hud_ShowHomeRunTitle(void) {
 extern void PlayScene_UpdateOuts();
 /* Refreshes the lamps of the outs; one more blinks while an infield fly is in the air. */
 void Hud_UpdateOuts(void) {
-    u32 v = *((u8 *)gMatch + 0x1C);
-    if (*((u8 *)gField + 0x5A) != 0 && *((u8 *)gField + 0x31FE) == 0 && (gField->time & 8) != 0) {
+    u32 v = gMatch->outs;
+    if (gField->infieldFly != 0 && gField->bounces == 0 && (gField->time & 8) != 0) {
         v++;
     }
     if (Play_GetScene() != 0) {
@@ -546,7 +547,7 @@ void Hud_UpdateOuts(void) {
 
 /* Stops showing the name of the fielder. */
 void Hud_HideFielderName(void) {
-    *(s16 *)((u8 *)gField + 0x20) = 0;
+    gField->unk20 = 0;
 }
 
 /* Refreshes the panel with the score of both teams after a run. */
@@ -580,7 +581,7 @@ void Hud_UpdateFielderName(void) {
         gField->chosen != gField->holder) {
         return;
     }
-    Hud_SetPlayerName(M2C_FIELD((u8 *)gField + (gField->chosen - 1) * 0x150, s32 *, 0x2B4),
+    Hud_SetPlayerName(((s32)gField->fielder[gField->chosen - 1].player),
                 gField->chosen);
 }
 
@@ -588,21 +589,21 @@ extern void Hud_SetPlayerName(s32, s32);
 
 /* Keeps the name of the fielder on the screen for a second and a half more. */
 void Hud_KeepFielderName(void) {
-    *(s16 *)((u8 *)gField + 0x20) = 0x5A;
+    gField->unk20 = 0x5A;
 }
 
 /* Starts to show the name of the fielder, if the ball did not leave the field. */
 void Hud_StartFielderName(void) {
     u8 *p = ((void *)gField);
-    if (((s8)p[9] | p[0x54]) != 0) {
+    if (((s8)((FieldPlay *)p)->overFence | ((FieldPlay *)p)->groundRuleDouble) != 0) {
         return;
     }
-    if (p[0x3202] != 0) {
-        if (p[0x3204] != p[0x3208]) {
+    if (((FieldPlay *)p)->thrown != 0) {
+        if (((FieldPlay *)p)->chosen != ((FieldPlay *)p)->holder) {
             return;
         }
     }
-    *(s16 *)(p + 0x20) = 0x5A;
+    ((FieldPlay *)p)->unk20 = 0x5A;
 }
 
 /* In baserunning practice, shows for a moment the name of the runner who starts. */
@@ -612,11 +613,11 @@ void Hud_UpdateRunnerName(void) {
         return;
     }
     gField->unk20 -= 1;
-    q = *(u8 **)((u8 *)gField + 0x11C);
+    q = (u8 *)gField->on[1];
     if (q == 0) {
         return;
     }
-    Hud_SetPlayerName(*(s32 *)(q + 0x90), *(u8 *)(*(u8 **)((u8 *)gMatch + 0x20000 - 0x6110) + **(u8 **)(q + 0x8C) * 6 + 9));
+    Hud_SetPlayerName(((s32)((FieldRunner *)q)->who), ((MatchTeam *)gMatch->teams[0])->rows[((MatchSlot *)((FieldRunner *)q)->matchSlot)->player].position);
 }
 
 /* Blinks the sign that tells whether it was a hit, an error or a fielder's choice. */
@@ -627,8 +628,8 @@ void Hud_BlinkHitSign(void) {
     }
     gField->unkEA -= 1;
     p = ((void *)gField);
-    if (*(u16 *)(p + 0xEA) & 0x10) {
-        Hud_ShowHitSign(p[0xE8], p[0xE9]);
+    if (((FieldPlay *)p)->unkEA & 0x10) {
+        Hud_ShowHitSign(((FieldPlay *)p)->unkE8, ((FieldPlay *)p)->unkE9);
     }
 }
 

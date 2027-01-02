@@ -473,7 +473,8 @@ Step5D3C next5D48C4_2 = { 0, -1, (void (*)())RosterWork_StepCheckRoster };
 Step5D3C next5D4974_1 = { 0, -1, (void (*)())fn_1_5D3E34 };
 Step5D3C next5D49F4_1 = { 0, -1, (void (*)())RosterWork_StepBegin };
 typedef struct RosterWork {
-    /* 0000 */ u8 pad0[0x44];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x40];
     /* 0044 */ u8 obj44[0x120];
     /* 0164 */ u8 obj164[0x8];
     /* 016C */ u8 obj16C[0x10];
@@ -488,7 +489,7 @@ typedef struct RosterWork {
 void *RosterWork_Create(void *arg0) {
     T5D3C20 *t;
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1509F0);
+    ((RosterWork *)arg0)->vtable = ((u8 *)lbl_1_data_1509F0);
     *(V5D3C20 *)((u8 *)arg0 + 0x38) = *(V5D3C20 *)&next5D3C20_1;
     TeamIdList_Create(((RosterWork *)arg0)->obj44);
     TeamIdListIter_Init(((RosterWork *)arg0)->obj164);
@@ -726,7 +727,7 @@ extern "C" void RosterWork_StepTrade(Obj5C7114 *arg0) {
 void RosterWork_PlanTeam(void *arg0, int arg1);
 extern "C" void RosterWork_StepReleaseExtra(u8 *arg0) {
     CpuTeam_ReleaseExtra(((RosterWork *)arg0)->obj17C);
-    if (arg0[0x1C69] == 0) {
+    if (((RosterWork *)arg0)->unk1C69 == 0) {
         *(fn_1_1B812C_vec *)(arg0 + 0x38) = *(fn_1_1B812C_vec *)&next5D446C_1;
     } else {
         *(fn_1_1B812C_vec *)(arg0 + 0x38) = *(fn_1_1B812C_vec *)&next5D446C_2;

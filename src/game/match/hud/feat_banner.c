@@ -15,6 +15,8 @@
 #include "game/roster/pitch_chart.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
+#include "game/match/match_state.h"
+#include "game/match/match_team.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -517,9 +519,9 @@ extern "C" void *FeatBanner_New(void *arg0) {
 typedef struct FeatBanner {
     /* 0000 */ u8 pad0[0xDC];
     /* 00DC */ void *unkDC;
-    /* 00E0 */ void *unkE0;
+    /* 00E0 */ void *images;
     /* 00E4 */ u8 padE4[0xC];
-    /* 00F0 */ u8 objF0[0x112];
+    /* 00F0 */ u8 picture[0x112];
     /* 0202 */ u8 obj202[0xA0];
     /* 02A2 */ u8 obj2A2[0x4];
 } FeatBanner;
@@ -538,10 +540,10 @@ extern "C" void *FeatBanner_Destroy(void *arg0, s32 arg1) {
             if (obj != 0) obj->vf08(1);
             ((FeatBanner *)self)->unkDC = 0;
         }
-        obj = ((VCallObj89274 *)((FeatBanner *)self)->unkE0);
+        obj = ((VCallObj89274 *)((FeatBanner *)self)->images);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            ((FeatBanner *)self)->unkE0 = 0;
+            ((FeatBanner *)self)->images = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
             u8 *p = self + off;
@@ -561,7 +563,7 @@ extern "C" void *FeatBanner_Destroy(void *arg0, s32 arg1) {
                 *(VCallObj89274 **)(self + (u32)off + 0x1F8) = 0;
             }
         }
-        Picture_Destroy(((FeatBanner *)self)->objF0, -1);
+        Picture_Destroy(((FeatBanner *)self)->picture, -1);
         Pane_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
     }
@@ -637,9 +639,9 @@ static inline u8 Side_A73FC(u8 bases) {
     return side;
 }
 /* chooses which of the two feats to tell (both if they are of different players), writes the sentences and shows them */
-static inline u8 GetBattingKind_A73FC(Match_A73FC *m) { return m->feats.batting.kind; }
-static inline u8 GetBattingMember_A73FC(Match_A73FC *m) { return m->feats.batting.member; }
-static inline u8 GetPitchingKind_A73FC(Match_A73FC *m) { return m->feats.pitching.kind; }
+static inline u8 GetBattingKind_A73FC(Match_A73FC *m) { return ((MatchState *)m)->battingHero.kind; }
+static inline u8 GetBattingMember_A73FC(Match_A73FC *m) { return ((MatchState *)m)->battingHero.player; }
+static inline u8 GetPitchingKind_A73FC(Match_A73FC *m) { return ((MatchState *)m)->pitchingHero.kind; }
 /* Chooses the sentences about the best batter and pitcher by what they did, and shows them. */
 extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
     Club_A73FC *pitchingClub;
@@ -658,22 +660,22 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
     batter = 0;
     pitcher = 0;
     other = 0;
-    Feats_A73FC *feats = &match->feats;
-    pitchingKind = feats->pitching.kind;
+    Feats_A73FC *feats = (Feats_A73FC *)&((MatchState *)match)->pitchingHero;
+    pitchingKind = ((MatchHero *)feats)->kind;
     if (pitchingKind > 2 && feats->batting.kind > 6) {
         return;
     }
-    battingKind = match->feats.batting.kind;
+    battingKind = ((MatchState *)match)->battingHero.kind;
     if (battingKind != 0xFF) {
-        other = &MATCH_A73FC->clubs[0];
-        if (MATCH_A73FC->feats.batting.club == other) {
-            other = &match->clubs[1];
+        other = (Club_A73FC *)&((MatchState *)MATCH_A73FC)->teamData[0];
+        if ((Club_A73FC *)((MatchState *)MATCH_A73FC)->battingHero.team == other) {
+            other = (Club_A73FC *)&((MatchState *)match)->teamData[1];
         }
     }
     if (pitchingKind != 0xFF) {
-        other = &MATCH_A73FC->clubs[0];
-        if (MATCH_A73FC->feats.pitching.club == other) {
-            other = &match->clubs[1];
+        other = (Club_A73FC *)&((MatchState *)MATCH_A73FC)->teamData[0];
+        if ((Club_A73FC *)((MatchState *)MATCH_A73FC)->pitchingHero.team == other) {
+            other = (Club_A73FC *)&((MatchState *)match)->teamData[1];
         }
     }
 
@@ -682,20 +684,20 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
         rank = 1;
     } else if (battingKind == 1) {
         rank = 1;
-    } else if (battingKind == 3 && match->feats.batting.bases == 0 && other != 0) {
+    } else if (battingKind == 3 && ((MatchState *)match)->battingHero.lead == 0 && other != 0) {
         rank = 1;
-    } else if (battingKind == 2 && match->feats.batting.bases == 0 && match->feats.batting.total <= 3 && other != 0) {
+    } else if (battingKind == 2 && ((MatchState *)match)->battingHero.lead == 0 && ((MatchState *)match)->battingHero.total <= 3 && other != 0) {
         rank = 1;
-    } else if (battingKind == 5 && match->feats.batting.total == 1) {
+    } else if (battingKind == 5 && ((MatchState *)match)->battingHero.total == 1) {
         rank = 1;
-    } else if (battingKind == 3 && match->feats.batting.bases == 1 && other != 0 && other->x803 <= 3) {
+    } else if (battingKind == 3 && ((MatchState *)match)->battingHero.lead == 1 && other != 0 && ((MatchTeam *)other)->runs <= 3) {
         rank = 1;
-    } else if (battingKind == 2 && match->feats.batting.bases == 1 && other != 0 && other->x803 <= 3) {
+    } else if (battingKind == 2 && ((MatchState *)match)->battingHero.lead == 1 && other != 0 && ((MatchTeam *)other)->runs <= 3) {
         rank = 1;
     }
 
-    if (pitchingKind == 0 && match->feats.pitching.bases == 3) {
-        if (rank == 1 && MATCH_A73FC->feats.batting.member == MATCH_A73FC->feats.pitching.member) {
+    if (pitchingKind == 0 && ((MatchState *)match)->pitchingHero.lead == 3) {
+        if (rank == 1 && ((MatchState *)MATCH_A73FC)->battingHero.player == ((MatchState *)MATCH_A73FC)->pitchingHero.player) {
             if (battingKind >= 1 && battingKind <= 2) {
                 rank = 1;
             } else {
@@ -705,7 +707,7 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
             rank = rank + 2;
         }
     } else if (pitchingKind == 2) {
-        if (rank == 1 && MATCH_A73FC->feats.batting.member == MATCH_A73FC->feats.pitching.member) {
+        if (rank == 1 && ((MatchState *)MATCH_A73FC)->battingHero.player == ((MatchState *)MATCH_A73FC)->pitchingHero.player) {
             if (battingKind >= 1 && battingKind <= 2) {
                 rank = 1;
             } else {
@@ -714,8 +716,8 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
         } else {
             rank = rank + 2;
         }
-    } else if (pitchingKind == 0 && match->feats.pitching.bases == 2) {
-        if (rank == 1 && MATCH_A73FC->feats.batting.member == MATCH_A73FC->feats.pitching.member) {
+    } else if (pitchingKind == 0 && ((MatchState *)match)->pitchingHero.lead == 2) {
+        if (rank == 1 && ((MatchState *)MATCH_A73FC)->battingHero.player == ((MatchState *)MATCH_A73FC)->pitchingHero.player) {
             if (battingKind >= 1 && battingKind <= 2) {
                 rank = 1;
             } else {
@@ -724,8 +726,8 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
         } else {
             rank = rank + 2;
         }
-    } else if (pitchingKind == 0 && match->feats.pitching.bases == 1) {
-        if (rank == 1 && MATCH_A73FC->feats.batting.member == MATCH_A73FC->feats.pitching.member) {
+    } else if (pitchingKind == 0 && ((MatchState *)match)->pitchingHero.lead == 1) {
+        if (rank == 1 && ((MatchState *)MATCH_A73FC)->battingHero.player == ((MatchState *)MATCH_A73FC)->pitchingHero.player) {
             if (battingKind >= 1 && battingKind <= 2) {
                 rank = 1;
             } else {
@@ -734,8 +736,8 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
         } else {
             rank = rank + 2;
         }
-    } else if (pitchingKind == 0 && match->feats.pitching.bases == 0 && match->feats.pitching.out == 0) {
-        if (rank == 1 && MATCH_A73FC->feats.batting.member == MATCH_A73FC->feats.pitching.member) {
+    } else if (pitchingKind == 0 && ((MatchState *)match)->pitchingHero.lead == 0 && ((MatchState *)match)->pitchingHero.hitKind == 0) {
+        if (rank == 1 && ((MatchState *)MATCH_A73FC)->battingHero.player == ((MatchState *)MATCH_A73FC)->pitchingHero.player) {
             if (battingKind >= 1 && battingKind <= 2) {
                 rank = 1;
             } else {
@@ -744,8 +746,8 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
         } else {
             rank = rank + 2;
         }
-    } else if (pitchingKind == 0 && match->feats.pitching.bases == 0 && match->feats.pitching.out == 2) {
-        if (rank == 1 && MATCH_A73FC->feats.batting.member == MATCH_A73FC->feats.pitching.member) {
+    } else if (pitchingKind == 0 && ((MatchState *)match)->pitchingHero.lead == 0 && ((MatchState *)match)->pitchingHero.hitKind == 2) {
+        if (rank == 1 && ((MatchState *)MATCH_A73FC)->battingHero.player == ((MatchState *)MATCH_A73FC)->pitchingHero.player) {
             if (battingKind >= 1 && battingKind <= 2) {
                 rank = 1;
             } else {
@@ -755,7 +757,7 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
             rank = rank + 2;
         }
     } else if (pitchingKind == 1) {
-        if (rank == 1 && MATCH_A73FC->feats.batting.member == MATCH_A73FC->feats.pitching.member) {
+        if (rank == 1 && ((MatchState *)MATCH_A73FC)->battingHero.player == ((MatchState *)MATCH_A73FC)->pitchingHero.player) {
             if (battingKind >= 1 && battingKind <= 2) {
                 rank = 1;
             } else {
@@ -769,13 +771,13 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
     if (rank == 0) {
         self->lineCount = 1;
         told = 0;
-        MATCH_A73FC->feats.batting.kind = 6;
-        MATCH_A73FC->feats.batting.member = MATCH_A73FC->nextMember;
-        if (MATCH_A73FC->nextMember >= 40) {
-            MATCH_A73FC->nextMember = 0;
-            MATCH_A73FC->feats.batting.member = 0;
+        ((MatchState *)MATCH_A73FC)->battingHero.kind = 6;
+        ((MatchState *)MATCH_A73FC)->battingHero.player = ((MatchState *)MATCH_A73FC)->winningPitcher;
+        if (((MatchState *)MATCH_A73FC)->winningPitcher >= 40) {
+            ((MatchState *)MATCH_A73FC)->winningPitcher = 0;
+            ((MatchState *)MATCH_A73FC)->battingHero.player = 0;
         }
-        MATCH_A73FC->feats.pitching.kind = 0xFF;
+        ((MatchState *)MATCH_A73FC)->pitchingHero.kind = 0xFF;
         Match_PickAllStarMvp();
     } else if (rank == 3) {
         self->lineCount = 2;
@@ -783,20 +785,20 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
     } else if (rank == 1) {
         self->lineCount = 1;
         told = 0;
-        MATCH_A73FC->feats.pitching.kind = 0xFF;
+        ((MatchState *)MATCH_A73FC)->pitchingHero.kind = 0xFF;
         Match_PickAllStarMvp();
     } else {
         self->lineCount = 1;
         told = 1;
-        MATCH_A73FC->feats.batting.kind = 0xFF;
+        ((MatchState *)MATCH_A73FC)->battingHero.kind = 0xFF;
         Match_PickAllStarMvp();
     }
-    if (MATCH_A73FC->feats.pitching.kind == 0xFF && MATCH_A73FC->feats.batting.kind == 0xFF) {
-        MATCH_A73FC->feats.batting.kind = 6;
-        MATCH_A73FC->feats.batting.member = MATCH_A73FC->nextMember;
-        if (MATCH_A73FC->nextMember >= 40) {
-            MATCH_A73FC->nextMember = 0;
-            MATCH_A73FC->feats.batting.member = 0;
+    if (((MatchState *)MATCH_A73FC)->pitchingHero.kind == 0xFF && ((MatchState *)MATCH_A73FC)->battingHero.kind == 0xFF) {
+        ((MatchState *)MATCH_A73FC)->battingHero.kind = 6;
+        ((MatchState *)MATCH_A73FC)->battingHero.player = ((MatchState *)MATCH_A73FC)->winningPitcher;
+        if (((MatchState *)MATCH_A73FC)->winningPitcher >= 40) {
+            ((MatchState *)MATCH_A73FC)->winningPitcher = 0;
+            ((MatchState *)MATCH_A73FC)->battingHero.player = 0;
         }
         self->lineCount = 1;
         told = 0;
@@ -805,10 +807,10 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
     Club_A73FC *battingClub;
     bKind = GetBattingKind_A73FC(MATCH_A73FC);
     battingKind = GetBattingMember_A73FC(MATCH_A73FC);
-    battingClub = MATCH_A73FC->feats.batting.club;
+    battingClub = (Club_A73FC *)((MatchState *)MATCH_A73FC)->battingHero.team;
     rank = GetPitchingKind_A73FC(MATCH_A73FC);
-    pitchingKind = MATCH_A73FC->feats.pitching.member;
-    pitchingClub = MATCH_A73FC->feats.pitching.club;
+    pitchingKind = ((MatchState *)MATCH_A73FC)->pitchingHero.player;
+    pitchingClub = (Club_A73FC *)((MatchState *)MATCH_A73FC)->pitchingHero.team;
     for (k = 0; k < 80; k++) {
         self->battingText[k] = 0xFFFF;
         self->pitchingText[k] = 0xFFFF;
@@ -818,8 +820,8 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
     }
 
     if (battingClub != 0) {
-        batter = battingClub->members[battingKind].player;
-        switch (MATCH_A73FC->feats.batting.kind) {
+        batter = ((MatchTeam *)battingClub)->players[battingKind].player;
+        switch (((MatchState *)MATCH_A73FC)->battingHero.kind) {
         case 0:
             FeatBanner_WriteSentence(self, 0, 0);
             break;
@@ -827,8 +829,8 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
             FeatBanner_WriteSentence(self, 1, 0);
             break;
         case 2: {
-            u8 count = MATCH_A73FC->feats.batting.out;
-            if (Side_A73FC(MATCH_A73FC->feats.batting.bases) == 0) {
+            u8 count = ((MatchState *)MATCH_A73FC)->battingHero.hitKind;
+            if (Side_A73FC(((MatchState *)MATCH_A73FC)->battingHero.lead) == 0) {
                 FeatBanner_WriteSentence(self, 2, count);
             } else {
                 FeatBanner_WriteSentence(self, 3, count);
@@ -836,7 +838,7 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
             break;
         }
         case 3: {
-            if (Side_A73FC(MATCH_A73FC->feats.batting.bases) == 0) {
+            if (Side_A73FC(((MatchState *)MATCH_A73FC)->battingHero.lead) == 0) {
                 FeatBanner_WriteSentence(self, 4, 0);
             } else {
                 FeatBanner_WriteSentence(self, 5, 0);
@@ -844,14 +846,14 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
             break;
         }
         case 4:
-            if (MATCH_A73FC->feats.batting.total == 0) {
+            if (((MatchState *)MATCH_A73FC)->battingHero.total == 0) {
                 FeatBanner_WriteSentence(self, 6, 0);
             } else {
-                FeatBanner_WriteSentence(self, 7, MATCH_A73FC->feats.batting.total);
+                FeatBanner_WriteSentence(self, 7, ((MatchState *)MATCH_A73FC)->battingHero.total);
             }
             break;
         case 5:
-            FeatBanner_WriteSentence(self, 8, MATCH_A73FC->feats.batting.total);
+            FeatBanner_WriteSentence(self, 8, ((MatchState *)MATCH_A73FC)->battingHero.total);
             break;
         case 6:
             FeatBanner_WriteSentence(self, 9, 0);
@@ -859,15 +861,15 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
         }
     }
     if (pitchingClub != 0) {
-        pitcher = pitchingClub->members[pitchingKind].player;
-        switch (MATCH_A73FC->feats.pitching.kind) {
+        pitcher = ((MatchTeam *)pitchingClub)->players[pitchingKind].player;
+        switch (((MatchState *)MATCH_A73FC)->pitchingHero.kind) {
         case 0: {
-            u8 again = MATCH_A73FC->feats.pitching.again;
-            u8 count = MATCH_A73FC->feats.pitching.count;
+            u8 again = ((MatchState *)MATCH_A73FC)->pitchingHero.bottom;
+            u8 count = ((MatchState *)MATCH_A73FC)->pitchingHero.inning;
             if (again == 0) {
-                switch (MATCH_A73FC->feats.pitching.bases) {
+                switch (((MatchState *)MATCH_A73FC)->pitchingHero.lead) {
                 default:
-                    switch (MATCH_A73FC->feats.pitching.out) {
+                    switch (((MatchState *)MATCH_A73FC)->pitchingHero.hitKind) {
                     case 0:
                         FeatBanner_WriteSentence(self, 10, count);
                         break;
@@ -886,7 +888,7 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
                     }
                     break;
                 case 1:
-                    switch (MATCH_A73FC->feats.pitching.out) {
+                    switch (((MatchState *)MATCH_A73FC)->pitchingHero.hitKind) {
                     case 0:
                         FeatBanner_WriteSentence(self, 14, count);
                         break;
@@ -905,7 +907,7 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
                     }
                     break;
                 case 2:
-                    switch (MATCH_A73FC->feats.pitching.out) {
+                    switch (((MatchState *)MATCH_A73FC)->pitchingHero.hitKind) {
                     case 0:
                         FeatBanner_WriteSentence(self, 18, count);
                         break;
@@ -924,7 +926,7 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
                     }
                     break;
                 case 3:
-                    switch (MATCH_A73FC->feats.pitching.out) {
+                    switch (((MatchState *)MATCH_A73FC)->pitchingHero.hitKind) {
                     case 0:
                         FeatBanner_WriteSentence(self, 22, count);
                         break;
@@ -944,9 +946,9 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
                     break;
                 }
             } else {
-                switch (MATCH_A73FC->feats.pitching.bases) {
+                switch (((MatchState *)MATCH_A73FC)->pitchingHero.lead) {
                 default:
-                    switch (MATCH_A73FC->feats.pitching.out) {
+                    switch (((MatchState *)MATCH_A73FC)->pitchingHero.hitKind) {
                     case 0:
                         FeatBanner_WriteSentence(self, 26, count);
                         break;
@@ -965,7 +967,7 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
                     }
                     break;
                 case 1:
-                    switch (MATCH_A73FC->feats.pitching.out) {
+                    switch (((MatchState *)MATCH_A73FC)->pitchingHero.hitKind) {
                     case 0:
                         FeatBanner_WriteSentence(self, 26, count);
                         break;
@@ -984,7 +986,7 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
                     }
                     break;
                 case 2:
-                    switch (MATCH_A73FC->feats.pitching.out) {
+                    switch (((MatchState *)MATCH_A73FC)->pitchingHero.hitKind) {
                     case 0:
                         FeatBanner_WriteSentence(self, 30, count);
                         break;
@@ -1003,7 +1005,7 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
                     }
                     break;
                 case 3:
-                    switch (MATCH_A73FC->feats.pitching.out) {
+                    switch (((MatchState *)MATCH_A73FC)->pitchingHero.hitKind) {
                     case 0:
                         FeatBanner_WriteSentence(self, 34, count);
                         break;
@@ -1026,7 +1028,7 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
             break;
         }
         case 1:
-            FeatBanner_WriteSentence(self, 38, MATCH_A73FC->feats.pitching.total);
+            FeatBanner_WriteSentence(self, 38, ((MatchState *)MATCH_A73FC)->pitchingHero.total);
             break;
         case 2:
             FeatBanner_WriteSentence(self, 39, 0);
@@ -1144,8 +1146,8 @@ void FeatBanner_Build(void *arg0) {
     obj = Screen_CreatePanel(arg0, 0);
     ((FeatBanner *)p)->unkDC = obj;
     ((VCallObjA3C48 *)obj)->vf10(0);
-    ((FeatBanner *)p)->unkE0 = SurfBuilder_Create(0x40);
-    Screen_AttachNode(((FeatBanner *)p)->objF0, (void *)p);
+    ((FeatBanner *)p)->images = SurfBuilder_Create(0x40);
+    Screen_AttachNode(((FeatBanner *)p)->picture, (void *)p);
     Pane_SetRoot(p + 0xF0, 0);
     ((VCallObjA3C48 *)(p + 0xF0))->vf10(0);
     q = p;

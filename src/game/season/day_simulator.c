@@ -1,5 +1,11 @@
 /* Season, DaySimulator and RosterCheck. Code from 0x62E2C0 to 0x631758 of ovl_main. */
 #include "common.h"
+#include "game/season/l62_ad5_c_data.h"
+#include "game/roster/offset_of.h"
+#include "game/season/set_level_data.h"
+#include "game/season/find_slot_data.h"
+#include "game/season/l612_a14_data.h"
+#include "game/roster/player_stats.h"
 #include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/types.h"
@@ -44,15 +50,7 @@
 #include "game/season/day_simulator_data.h"
 
 /* Roster Check: 0x174 bytes. */
-typedef struct RosterCheck {
-    /* 000 */ void *vtable;
-    /* 0004 */ u8 pad4[0x40];
-    /* 0044 */ u8 obj44[0x120];
-    /* 0164 */ u8 obj164[0x8];
-    /* 16C */ void *levelTask;
-    /* 170 */ u8 unk170;
-    u8 pad171[0x3];
-} RosterCheck;
+#include "game/season/roster_check_data.h"
 
 /* Season Date Panel: 0x100 bytes. */
 typedef struct SeasonDatePanel {
@@ -257,9 +255,9 @@ extern s32 Season_GetYearIndex(void);
 extern void TeamIdList_Add(void*, void*);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
-    *(void **)p = lbl_1_data_155190;
-    *(s32 *)((u8 *)p + 0xDC) = 0;
-    *(s32 *)((u8 *)p + 0xE0) = 0;
+    ((L612A14 *)p)->vtable = lbl_1_data_155190;
+    ((L612A14 *)p)->unkDC = 0;
+    ((L612A14 *)p)->unkE0 = 0;
     return p;
 }
 extern u32 lbl_1_data_156090[];
@@ -338,7 +336,7 @@ static inline u32 get60FB_rec2C(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x2C / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saveChances;
 }
 
 static inline u32 get60FB_rec28(s32 arg0) {
@@ -346,7 +344,7 @@ static inline u32 get60FB_rec28(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x28 / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saves;
 }
 
 extern void *memset(void *, int, unsigned long);
@@ -504,14 +502,14 @@ void BracketLine_SetLastStretch(void *, s32);
 static inline s32 FindSlot_612178(u8 *self, s32 chara) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (BracketLine_IsTeam(*(void **)(self + i * 4 + 0x38), chara) != 0) {
+        if (BracketLine_IsTeam(((FindSlot *)self)->unk38[i], chara) != 0) {
             return i;
         }
     }
     return 0;
 }
 static inline void SetLevel_612178(u8 *self, s32 chara, s32 level) {
-    BracketLine_SetLastStretch(*(void **)(self + FindSlot_612178(self, chara) * 4 + 0x38), level);
+    BracketLine_SetLastStretch(((SetLevel *)self)->unk38[FindSlot_612178(self, chara)], level);
 }
 #pragma cplusplus on
 static inline void CallVf20_612178(void *obj, s32 v) {
@@ -1495,7 +1493,7 @@ extern void NumberText_SetAlign(void *, s32);
 static inline L62AD5C_Rec *L62AD5C_GetRec(void *base, s32 row, s32 slot) {
     u8 *p = (u8 *)base + row * 0x100;
     p += slot * 0x10;
-    return (L62AD5C_Rec *)(p + 0x27D0);
+    return (L62AD5C_Rec *)((L62AD5C *)p)->obj27D0;
 }
 
 #pragma function_align 4
@@ -1583,11 +1581,11 @@ extern "C" void *SeasonDatePanel_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 off;
         u32 i;
-        *(void **)arg0 = (void *)((u8 *)lbl_1_data_156008);
+        ((SeasonDatePanel *)arg0)->vtable = (void *)((u8 *)lbl_1_data_156008);
         for (i = 0, off = 0; i < 3; i++, off += 4) {
-            if (*(VObjDel44E4D4 **)(arg0 + off + 0xE4)) {
-                delete *(VObjDel44E4D4 **)(arg0 + off + 0xE4);
-                *(VObjDel44E4D4 **)(arg0 + off + 0xE4) = 0;
+            if (*(VObjDel44E4D4 * *)((u8 *)&((SeasonDatePanel *)arg0)->unkE4 + off)) {
+                delete *(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkE4 + off);
+                *(VObjDel44E4D4 * *)((u8 *)&((SeasonDatePanel *)arg0)->unkE4 + off) = 0;
             }
         }
         if (*(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkF8)) {
@@ -1710,7 +1708,7 @@ void SeasonDatePanel_SetDate(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 
 void SeasonDatePanel_SetGauge(void *arg0, f32 arg1) {
     void SeasonGauge_SetValue(void *, f32);
-    SeasonGauge_SetValue(M2C_FIELD(arg0, void **, 0xF8), arg1);
+    SeasonGauge_SetValue(((void *)((SeasonDatePanel *)arg0)->unkF8), arg1);
 }
 
 #pragma cplusplus on
@@ -1718,13 +1716,14 @@ extern "C" void SeasonDatePanel_ShowStopMark(void *arg0, int arg1) {
     (*(L62E_VObj **)((u8 *)&((SeasonDatePanel *)arg0)->unkF4))->vf10(arg1);
 }
 typedef struct SeasonValuePanel {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
 } SeasonValuePanel;
 extern "C" void *SeasonValuePanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         L62E_VObj *obj = ((L62E_VObj *)((SeasonValuePanel *)arg0)->unkDC);
-        *(void **)arg0 = ((u8 *)lbl_1_data_1560A0);
+        ((SeasonValuePanel *)arg0)->vtable = ((u8 *)lbl_1_data_1560A0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -1741,8 +1740,8 @@ extern "C" void *SeasonValuePanel_New(void *arg0) {
     VCls62E8D4 *p = (VCls62E8D4 *)Memory_New(0xE0);
     if (p != 0) {
         Pane_Create(p);
-        *(void **)p = ((u8 *)lbl_1_data_1560A0);
-        *(s32 *)((u8 *)p + 0xDC) = 0;
+        ((SeasonValuePanel *)p)->vtable = ((u8 *)lbl_1_data_1560A0);
+        *(s32 *)&((SeasonValuePanel *)p)->unkDC = 0;
     }
     if (p != 0) {
         Screen_AttachNode(p, arg0);
@@ -1770,8 +1769,8 @@ void *DaySimulator_Create(void *arg0) {
     ((DaySimulator *)arg0)->unk38 = 2;
     ((DaySimulator *)arg0)->unk40 = 0;
     ((DaySimulator *)arg0)->unk44 = 0x2C;
-    M2C_FIELD(arg0, s32 *, 0x48) = 0x2C;
-    FrameBudget_Create((u32 *)((u8 *)arg0 + 0x4C));
+    *(s32 *)&((DaySimulator *)arg0)->unk48 = 0x2C;
+    FrameBudget_Create((u32 *)((DaySimulator *)arg0)->obj4C);
     ((DaySimulator *)arg0)->unk5C = 0;
     ((DaySimulator *)arg0)->unk60 = 0;
     ((DaySimulator *)arg0)->unk64 = 0;
@@ -1786,7 +1785,7 @@ void *DaySimulator_Create(void *arg0) {
 /* Puts away the task that plays the other games. */
 void *DaySimulator_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        FrameBudget_Destroy((s32)((u8 *)arg0 + 0x4C), -1);
+        FrameBudget_Destroy((s32)(((DaySimulator *)arg0)->obj4C), -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1862,7 +1861,7 @@ extern "C" void DaySimulator_StepStart(u8 *arg0) {
 extern "C" s32 Postseason_GetGamesToday(void);
 /* Looks at how many games there are today and starts, or ends if there are none. */
 extern "C" void DaySimulator_StepBegin(u8 *arg0) {
-    *(u32 *)(arg0 + 0x5C) = Season_GetToday();
+    *(u32 *)&((DaySimulator *)arg0)->unk5C = Season_GetToday();
     ((DaySimulator *)arg0)->unk64 = Postseason_GetGamesToday();
     if (((DaySimulator *)arg0)->unk64 != 0) {
         DaySimulator_SetState(arg0, 3);
@@ -2001,8 +2000,8 @@ extern void Standings_UpdateMagicNumber(s32, s32);
 void DaySimulator_UpdateStandings(u8 *arg0) {
     s32 a, b, c, d;
     ((DaySimulator *)arg0)->unk6D = 1;
-    a = Team_GetLeague(*(void **)(arg0 + 0x44));
-    b = Team_GetDivision(*(void **)(arg0 + 0x44));
+    a = Team_GetLeague(((void *)((DaySimulator *)arg0)->unk44));
+    b = Team_GetDivision(((void *)((DaySimulator *)arg0)->unk44));
     if (((DaySimulator *)arg0)->unk44 != 0x21 && ((DaySimulator *)arg0)->unk44 != 0x25) {
         Standings_UpdateDivision(a, b);
         Standings_UpdateMagicNumber(a, b);
@@ -2165,7 +2164,7 @@ void *RosterCheck_Create(void *arg0) {
     *(fn_1_1B812C_vec *)((u8 *)arg0 + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_1561A0);
     TeamIdList_Create(((RosterCheck *)arg0)->obj44);
     TeamIdListIter_Init(((RosterCheck *)arg0)->obj164);
-    M2C_FIELD(arg0, s32 *, 0x16C) = 0;
+    *(s32 *)&((RosterCheck *)arg0)->levelTask = 0;
     ((RosterCheck *)arg0)->unk170 = 0;
     return arg0;
 }
@@ -2216,10 +2215,10 @@ extern void *lbl_1_data_1561B8[];
 /* Takes the next team, or skips it if it is the user's and is in order. */
 void RosterCheck_StepLoadTeam(u8 *arg0) {
     void **p = (void **)TeamIdListIter_GetItem(((RosterCheck *)arg0)->obj164);
-    if (PlayerFilter_Get()->vf10(*p) == 0 && Roster_CheckValidity(*(void **)TeamIdListIter_GetItem(arg0 + 0x164)) == 0) {
+    if (PlayerFilter_Get()->vf10(*p) == 0 && Roster_CheckValidity(*(void **)TeamIdListIter_GetItem((u8 *)&((RosterCheck *)arg0)->vtable + OFFSET_OF(RosterCheck, obj164))) == 0) {
         *(fn_1_1B812C_vec *)(arg0 + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_1561AC);
     } else {
-        p = (void **)TeamIdListIter_GetItem(arg0 + 0x164);
+        p = (void **)TeamIdListIter_GetItem((u8 *)&((RosterCheck *)arg0)->vtable + OFFSET_OF(RosterCheck, obj164));
         RosterPlan_LoadTeam(((void *(*)(void))RosterPlan_GetShared)(), *p, 1);
         *(fn_1_1B812C_vec *)(arg0 + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_1561B8);
     }
@@ -2358,10 +2357,10 @@ void SeasonStats_StoreAllStar(void *arg0, u8 *arg1) {
     s32 flag = MatchTeam_GetSeasonTeam(arg1) != 0x21;
     u32 i;
     for (i = 0; i < 40; i++) {
-        if (arg1[0xFA] != 0xFF) {
-            u16 v = ((u16 (*)(s32, u8))AllStar_GetPlayerId)(flag, arg1[0xFA]);
-            SeasonStats_FillBattingLine(v, *(s32 *)(arg1 + 0x114));
-            SeasonStats_FillPitchingLine(v, *(s32 *)(arg1 + 0x118));
+        if (((MatchTeam *)arg1)->players[0].unk2 != 0xFF) {
+            u16 v = ((u16 (*)(s32, u8))AllStar_GetPlayerId)(flag, ((MatchTeam *)arg1)->players[0].unk2);
+            SeasonStats_FillBattingLine(v, ((s32)((MatchTeam *)arg1)->players[0].unk1C));
+            SeasonStats_FillPitchingLine(v, ((s32)((MatchTeam *)arg1)->players[0].unk20));
         }
         arg1 += 0x2C;
     }
@@ -2465,7 +2464,7 @@ extern "C" void SeasonStats_StoreRoster(VCls62FDE4 *arg0, u8 *arg1, u8 *arg2, vo
     u32 id = Season_GetToday();
     if (Season_GetPhaseAt(Season_GetCalendar(), id) == 0) {
         arg0->vf28(arg1, arg2[0x886]);
-        arg0->vf28(arg2, arg1[0x886]);
+        arg0->vf28(arg2, ((MatchTeam *)arg1)->reachedBase);
     }
 }
 #pragma cplusplus reset
@@ -2881,8 +2880,12 @@ s32 SpringCamp_GetSite(void) {
     return PlaceRecord_GetCampSite(Season_GetPlaceRecord());
 }
 
+typedef struct PlaceRecord {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ u8 obj38[0x4];
+} PlaceRecord;
 s32 PlaceRecord_GetCampSite(void* arg0) {
-    return *(s32*)((u8*)arg0 + 0x38) >> 29;
+    return *(s32*)((PlaceRecord *)arg0)->obj38 >> 29;
 }
 
 /* Tells in which of the two spring leagues a team plays. */

@@ -1,5 +1,6 @@
 /* LifeHistoryMenu and LifeProfileMenu. Code from 0x43722C to 0x438388 of ovl_main. */
 #include "common.h"
+#include "game/life/life_career_sheet_menu_data.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/2d/update_task.h"
@@ -30,12 +31,11 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/2d/picture.h"
 
-/* Life History Menu: 0x5250 bytes. */
+/* 0x5250 bytes */
 typedef struct LifeHistoryMenu {
-    /* 0000 */ void *vtable;
-    u8 pad4[0x2BB4];
+    /* 0000 */ LifeCareerSheetMenu menu;
     /* 2BB8 */ s32 unk2BB8;
-    /* 2BBC */ s32 unk2BBC;
+    /* 2BBC */ void *unk2BBC;
     /* 2BC0 */ void *unk2BC0;
     /* 2BC4 */ s32 unk2BC4;
     /* 2BC8 */ s32 unk2BC8;
@@ -76,11 +76,10 @@ typedef struct LifeHistoryMenu {
     /* 32C0 */ u8 pad32C0[0x1260];
     /* 4520 */ s32 yearIndex;
     /* 4524 */ u8 pad4524[0xC];
-    /* 4530 */ u8 obj4530[0x10];
+    /* 4530 */ u8 obj4530[16];
     /* 4540 */ s16 historyCount;
-    u8 pad4542[0x6BE];
+    /* 4542 */ u8 pad4542[0x6BE];
     /* 4C00 */ u8 unk4C00;
-    u8 pad4C01[0x3];
     /* 4C04 */ s32 unk4C04;
     /* 4C08 */ u8 pad4C08[0x4];
     /* 4C0C */ s32 unk4C0C;
@@ -93,6 +92,7 @@ typedef struct LifeHistoryMenu {
     /* 4C28 */ s32 unk4C28;
     /* 4C2C */ u8 pad4C2C[0x624];
 } LifeHistoryMenu;
+
 extern void *lbl_1_data_136198[];
 
 extern void SeasonScreen_Init(void *);
@@ -125,12 +125,12 @@ void *LifeHistoryMenu_Create(LifeHistoryMenu *self) {
     u8 *p;
     u8 *q;
     LifeCareerSheetMenu_Create(self);
-    self->vtable = ((u8 *)lbl_1_data_136198);
+    *(void * *)&self->menu.season.menu.screen.base.task.vtbl = ((u8 *)lbl_1_data_136198);
     self->unk2BBC = 0;
-    M2C_FIELD(self, s32 *, 0x2BC0) = 0;
+    self->unk2BC0 = 0;
     self->unk2BC4 = 0;
     self->unk2BC8 = 0;
-    Math_ClearVec4(((LifeHistoryMenu *)self)->obj4530);
+    Math_ClearVec4(self->obj4530);
     self->unk4C00 = 0;
     p = (u8 *)self;
     q = (u8 *)self;

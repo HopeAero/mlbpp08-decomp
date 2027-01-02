@@ -1,5 +1,8 @@
 /* SeasonWork, Season and SeasonPlayerTables. Code from 0x6D2550 to 0x6D2F20 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/season/season_data_data.h"
+#include "game/season/menu/season_alternate_system_menu_data.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/sound/sound.h"
@@ -372,7 +375,8 @@ extern "C" void *SeasonWork_New(void *arg0) {
 
 Unk8003E330* SeasonPlayerTables_Create(Unk8003E330* arg0);
 typedef struct SeasonWork {
-    /* 0000 */ u8 pad0[0x44];
+    /* 0000 */ void **vtable;
+    /* 0004 */ u8 pad4[0x40];
     /* 0044 */ Unk8003E330 *unk44;
     /* 0048 */ u8 pad48[0x14];
     /* 005C */ u8 obj5C[0x4];
@@ -400,7 +404,7 @@ LoadState6D2660 firstState_6D2660 = { 0, -1, SeasonWork_StepStartGenerator };
 void *SeasonWork_Create(void *arg0)
 {
     SeasonDataBase_Create(arg0);
-    *(void ***)arg0 = lbl_1_data_1630D4;
+    ((SeasonWork *)arg0)->vtable = lbl_1_data_1630D4;
     *(LoadState6D2660 *)((u8 *)arg0 + 0x50) = firstState_6D2660;
     SeasonData_Clear(((SeasonWork *)arg0)->obj5C);
     return arg0;
@@ -520,7 +524,7 @@ void Season_SetupNewGame(void *arg0) {
 }
 
 void SeasonAlternateSystemMenu_ClearEntered(u8 *arg0) {
-    *(u32 *)(arg0 + 0x47EFC) &= ~0x20000000;
+    (((SeasonAlternateSystemMenu *)arg0)->unk47EFC) &= ~0x20000000;
 }
 
 void fn_1_6D2B04(void) {
@@ -617,25 +621,25 @@ extern void SeasonDataBase_ConnectTables(void *);
 void Season_ConnectPlayerTables(u8 *arg0) {
     SeasonTableDesc desc;
     PlayerTablesPlaces_Clear(&desc);
-    desc.players = arg0 + 0x4B464;
-    desc.rosters = arg0 + 0x9D994;
-    desc.freeAgents = arg0 + 0xA0594;
+    desc.players = (u8 *)((SeasonData *)arg0)->players;
+    desc.rosters = (u8 *)((SeasonData *)arg0)->rosters;
+    desc.freeAgents = (u8 *)((SeasonData *)arg0)->freeAgents;
     desc.slotsPerTeam = 0x2C;
     desc.capacity = 0x696;
     desc.freeAgentSlots = 0x1F4;
     desc.firstId = 0x1B59;
     desc.lastId = 0x2328;
-    PlayerTables_SetPlaces(*(void **)(arg0 + 0x44), &desc);
+    PlayerTables_SetPlaces(((SeasonData *)arg0)->playerTables, &desc);
     SeasonDataBase_ConnectTables(arg0);
-    fn_1_4E12D4((u32)(arg0 + 0x5C));
-    fn_1_4E12C8((u32)(arg0 + 0x47F00));
-    Season_SetState((u32)(arg0 + 0x47DF8));
-    fn_1_5C21FC((u32)(arg0 + 0x11984C));
-    ModeFormations_SetTable((u32)(arg0 + 0x119868));
-    Player_SetSeasonDataTable((u32)(arg0 + 0x93B84), 0x18, 0x1B59);
-    Player_SetSeasonStatsTable((u32)(arg0 + 0xA1534), 0xA0, 0x1B59);
-    Player_SetPostseasonStatsTable((u32)(arg0 + 0xE32F4), 0x84, 0x1B59);
-    Season_SetPlayerTables(arg0 + 0xA1534, arg0 + 0xE32F4, arg0 + 0x93B84);
+    fn_1_4E12D4((u32)(((SeasonData *)arg0)->obj5C));
+    fn_1_4E12C8((u32)(((SeasonData *)arg0)->obj47F00));
+    Season_SetState((u32)((u8 *)&((SeasonData *)arg0)->state));
+    fn_1_5C21FC((u32)(((SeasonData *)arg0)->obj11984C));
+    ModeFormations_SetTable((u32)(((SeasonData *)arg0)->formations));
+    Player_SetSeasonDataTable((u32)((u8 *)((SeasonData *)arg0)->playerData), 0x18, 0x1B59);
+    Player_SetSeasonStatsTable((u32)((u8 *)((SeasonData *)arg0)->seasonStats), 0xA0, 0x1B59);
+    Player_SetPostseasonStatsTable((u32)((u8 *)((SeasonData *)arg0)->pastStats), 0x84, 0x1B59);
+    Season_SetPlayerTables(arg0 + OFFSET_OF(SeasonData, seasonStats), arg0 + OFFSET_OF(SeasonData, pastStats), arg0 + OFFSET_OF(SeasonData, playerData));
 }
 
 void SeasonWork_ResetArrangeBackup(void *arg0) {
@@ -672,7 +676,7 @@ extern void Finance_FillPastMonths(void*);
 void fn_1_6D2EF4(void) { Finance_FillPastMonths(SeasonDataBase_StartSeason()); }
 
 u8 *SeasonWork_GetContents(u8 *arg0) {
-    return arg0 + 0x5c;
+    return ((SeasonWork *)arg0)->obj5C;
 }
 
 #pragma cplusplus on

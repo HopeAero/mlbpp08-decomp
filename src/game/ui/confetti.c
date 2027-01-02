@@ -1,5 +1,9 @@
 /* Confetti, ConfettiPieceList and LayerGroup. Code from 0x1000CC to 0x101FD4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "engine/system/types.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
@@ -293,32 +297,71 @@ struct SeqVecRef {
 
 extern void Confetti_Build(void *, s32, s32, s32);
 
+/* 0x5C0 bytes */
+typedef struct Confetti {
+    /* 000 */ UpdateTask task;
+    /* 038 */ void *unk38;
+    /* 03C */ s32 unk3C;
+    /* 040 */ s32 unk40;
+    /* 044 */ s32 unk44;
+    /* 048 */ void *unk48;
+    /* 04C */ void *unk4C;
+    /* 050 */ void *unk50;
+    /* 054 */ u8 pad54[0xAC];
+    /* 100 */ u8 obj100[16];
+    /* 110 */ u8 obj110[16];
+    /* 120 */ u8 obj120[16];
+    /* 130 */ u8 obj130[16];
+    /* 140 */ f32 unk140;
+    /* 144 */ f32 unk144;
+    /* 148 */ f32 unk148;
+    /* 14C */ u8 pad14C[0x4];
+    /* 150 */ u8 obj150[4];
+    /* 154 */ void *unk154;
+    /* 158 */ u8 pad158[0x8];
+    /* 160 */ Pane pane;
+    /* 23C */ u8 pad23C[0x4];
+    /* 240 */ CameraCell camera;
+    /* 500 */ u8 ambientLight[0x40];
+    /* 540 */ DirectionalLight directionalLight;
+    /* 5A0 */ f32 unk5A0;
+    /* 5A4 */ f32 unk5A4;
+    /* 5A8 */ f32 unk5A8;
+    /* 5AC */ f32 unk5AC;
+    /* 5B0 */ f32 unk5B0;
+    /* 5B4 */ s32 unk5B4;
+    /* 5B8 */ u8 unk5B8;
+    /* 5B9 */ u8 unk5B9;
+    /* 5BA */ u8 unk5BA;
+    /* 5BB */ u8 pad5BB[0x5];
+} Confetti;
+
 void *Confetti_New(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *p = (u8 *)Memory_NewInHeap(0x5C0, 1);
     if (p != NULL) {
         UpdateTask_Create(p);
         M2C_FIELD(p, void **, 0) = &((u32 *)lbl_1_data_197F0)[0];
-        M2C_FIELD(p, void **, 0x154) = &((u32 *)lbl_1_data_1980C)[0];
-        M2C_FIELD(p, void **, 0x38) = &((u32 *)lbl_1_data_19818)[0];
-        M2C_FIELD(p, s32 *, 0x3C) = 0;
-        M2C_FIELD(p, s32 *, 0x40) = 1;
-        M2C_FIELD(p, s32 *, 0x44) = 0;
-        M2C_FIELD(p, void **, 0x48) = &((u32 *)lbl_1_data_19824)[0];
-        M2C_FIELD(p, void **, 0x50) = p + 0x48;
-        M2C_FIELD(p, void **, 0x4C) = p + 0x48;
-        Pane_Create(p + 0x160);
-        Camera_Create(p + 0x240);
-        AmbientLight_Init(p + 0x500);
-        DirectionalLight_Init(p + 0x540);
-            M2C_FIELD(p, f32 *, 0x5A8) = 0.0f;
-    M2C_FIELD(p, f32 *, 0x5A4) = 0.0f;
-    M2C_FIELD(p, f32 *, 0x5A0) = 0.0f;
-        M2C_FIELD(p, f32 *, 0x5AC) = 1.0f;
-        M2C_FIELD(p, f32 *, 0x5B0) = 1.0f;
-        M2C_FIELD(p, s32 *, 0x5B4) = 2;
-        M2C_FIELD(p, u8 *, 0x5B8) = 1;
-        M2C_FIELD(p, u8 *, 0x5B9) = 0;
-        M2C_FIELD(p, u8 *, 0x5BA) = 0;
+        ((Confetti *)p)->unk154 = &((u32 *)lbl_1_data_1980C)[0];
+        ((Confetti *)p)->unk38 = &((u32 *)lbl_1_data_19818)[0];
+        ((Confetti *)p)->unk3C = 0;
+        ((Confetti *)p)->unk40 = 1;
+        ((Confetti *)p)->unk44 = 0;
+        M2C_FIELD(p, void **, OFFSET_OF(Confetti, unk48)) = &((u32 *)lbl_1_data_19824)[0];
+        ((Confetti *)p)->unk50 = (u8 *)&((Confetti *)p)->unk48;
+        ((Confetti *)p)->unk4C = (u8 *)&((Confetti *)p)->unk48;
+        Pane_Create(&((Confetti *)p)->pane);
+        Camera_Create(&((Confetti *)p)->camera);
+        AmbientLight_Init(((Confetti *)p)->ambientLight);
+        DirectionalLight_Init(&((Confetti *)p)->directionalLight);
+            ((Confetti *)p)->unk5A8 = 0.0f;
+    ((Confetti *)p)->unk5A4 = 0.0f;
+    ((Confetti *)p)->unk5A0 = 0.0f;
+        ((Confetti *)p)->unk5AC = 1.0f;
+        ((Confetti *)p)->unk5B0 = 1.0f;
+        ((Confetti *)p)->unk5B4 = 2;
+        ((Confetti *)p)->unk5B8 = 1;
+        ((Confetti *)p)->unk5B9 = 0;
+        ((Confetti *)p)->unk5BA = 0;
         Confetti_Build(p, arg1, arg2, arg3);
     }
     if (p == NULL) {
@@ -799,19 +842,6 @@ extern "C" void Confetti_Build(void *arg0, s32 parent, s32 count, s32 view) {
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 
-typedef struct Confetti {
-    /* 0000 */ u8 pad0[0x100];
-    /* 0100 */ u8 obj100[0x10];
-    /* 0110 */ u8 obj110[0x10];
-    /* 0120 */ u8 obj120[0x10];
-    /* 0130 */ u8 obj130[0x10];
-    /* 0140 */ f32 unk140;
-    /* 0144 */ f32 unk144;
-    /* 0148 */ f32 unk148;
-    /* 014C */ u8 pad14C[0x4];
-    /* 0150 */ u8 obj150[0x10];
-    /* 0160 */ f32 unk160;
-} Confetti;
 extern "C" void Confetti_MovePiece(u8 *arg0) {
     f32 scaled[4] __attribute__((aligned(16)));
     f32 diff[4] __attribute__((aligned(16)));
@@ -844,8 +874,8 @@ extern "C" void Confetti_MovePiece(u8 *arg0) {
     if (((Confetti *)arg0)->unk148 > 3.1415927f) {
         ((Confetti *)arg0)->unk148 -= 3.1415927f;
     }
-    ((Confetti *)arg0)->unk160 += 0.05235988f;
-    s = sin(((Confetti *)arg0)->unk160);
+    *(f32 *)&((Confetti *)arg0)->pane.node.vtbl += 0.05235988f;
+    s = sin(*(f32 *)&((Confetti *)arg0)->pane.node.vtbl);
     Vec_Add(pos, ((Confetti *)arg0)->obj100, Vec4f_SetX101808(ofs, 15.0f * s));
     Node3D_SetPosition(arg0, pos);
     Node3D_SetRotation(arg0, (u8 *)&((Confetti *)arg0)->unk140);
@@ -968,17 +998,22 @@ extern "C" Obj101DD4 *ConfettiPieceList_DestroyBase(Obj101DD4 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
+typedef struct ConfettiPieceList {
+    /* 00 */ void *vtbl;
+    /* 04 */ void *unk4;
+} ConfettiPieceList;
+
 #pragma scheduling on
 #pragma cplusplus on
 extern "C" void *ConfettiPieceList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        VObjFDA2C *obj = M2C_FIELD(arg0, VObjFDA2C **, 4);
-        M2C_FIELD(arg0, void **, 0) = &((u32 *)lbl_1_data_19824)[0];
+        VObjFDA2C *obj = ((VObjFDA2C *)((ConfettiPieceList *)arg0)->unk4);
+        ((ConfettiPieceList *)arg0)->vtbl = &((u32 *)lbl_1_data_19824)[0];
         if (obj != NULL) {
             if (obj != NULL) {
                 obj->vf08(1);
             }
-            M2C_FIELD(arg0, void **, 4) = NULL;
+            ((ConfettiPieceList *)arg0)->unk4 = NULL;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

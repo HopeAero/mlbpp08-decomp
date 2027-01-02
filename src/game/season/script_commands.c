@@ -1,5 +1,7 @@
 /* ScriptCmd, Script and SpeechWindow. Code from 0x5E4200 to 0x5E5E4C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/season/script_data.h"
 #include "game/season/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -901,7 +903,8 @@ void ScriptCmd_GetCheck(void *, void *);
 void ScriptCompare_GetTest(void *, void *);
 
 typedef struct SpeechWindow {
-    /* 0000 */ u8 pad0[0x64];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x60];
     /* 0064 */ s32 unk64;
     /* 0068 */ s32 unk68;
     /* 006C */ u8 obj6C[0x120];
@@ -919,7 +922,7 @@ extern void *lbl_1_data_1527F0[];
 extern void *lbl_1_data_152790[];
 void *SpeechWindow_Create(void *arg0) {
     Script_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1527F0);
+    ((SpeechWindow *)arg0)->vtable = ((u8 *)lbl_1_data_1527F0);
     ((SpeechWindow *)arg0)->unk64 = 0;
     ((SpeechWindow *)arg0)->unk68 = 0;
     CardEntryList_Create(((SpeechWindow *)arg0)->obj6C);
@@ -948,7 +951,7 @@ void *SpeechWindow_Destroy(void *arg0, s32 arg1) {
 extern void fn_1_5E6984(void *);
 void SpeechWindow_Build(void *arg0) {
     fn_1_5E6984(arg0);
-    M2C_FIELD(arg0, void **, 0x68) = SpeechFiles_New(arg0);
+    *(void * *)&((SpeechWindow *)arg0)->unk68 = SpeechFiles_New(arg0);
 }
 
 void SpeechWindow_Update(void) {
@@ -1032,19 +1035,7 @@ s32 ScriptCmd_IsAcceptPressed(void) {
     return 0;
 }
 
-typedef struct ScriptCmd {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ s32 unk38;
-    /* 003C */ u8 pad3C[0x28];
-    /* 0064 */ void *unk64;
-    /* 0068 */ void *unk68;
-    /* 006C */ u8 obj6C[0x120];
-    /* 018C */ u8 obj18C[0x6C];
-    /* 01F8 */ s32 unk1F8;
-    /* 01FC */ s32 unk1FC;
-    /* 0200 */ u8 pad200[0xC];
-    /* 020C */ s32 unk20C;
-} ScriptCmd;
+#include "game/season/script_cmd_data.h"
 #pragma cplusplus on
 extern "C" s32 ScriptCmd_IsCallOver(u8 *arg0) {
     if ((((Cls5E4600 *)((ScriptCmd *)arg0)->unk64))->vf15C() == 0) {
@@ -1134,7 +1125,7 @@ s32 ScriptCmd_UpdateChoice(u8 *self) {
             x = x - 1;
             ((ScriptCmd *)self)->unk20C = x > 0 ? x : 0;
         }
-        ((void (*)(void *))CardEntryList_Clear)(self + 0x6C);
+        ((void (*)(void *))CardEntryList_Clear)(self + OFFSET_OF(ScriptCmd, obj6C));
         return 1;
     }
     if (((s32 (*)(s32, s32))Input_IsRepeating)(0, 0)) {
@@ -1142,7 +1133,7 @@ s32 ScriptCmd_UpdateChoice(u8 *self) {
         if (((s32 (*)(void *))ListCursor_MoveUp)(((ScriptCmd *)self)->obj18C)) {
             u8 v;
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            v = ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x18C);
+            v = ((s32 (*)(void *))ListCursor_GetIndex)(self + OFFSET_OF(ScriptCmd, obj18C));
             ((void (*)(void *, s32))TextWindow_SetChoiceRow)(((void *(*)(void *))Script_GetWindow)(self), v);
         }
     } else if (((s32 (*)(s32, s32))Input_IsRepeating)(0, 1)) {
@@ -1150,7 +1141,7 @@ s32 ScriptCmd_UpdateChoice(u8 *self) {
         if (((s32 (*)(void *))ListCursor_MoveDown)(((ScriptCmd *)self)->obj18C)) {
             u8 v;
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            v = ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x18C);
+            v = ((s32 (*)(void *))ListCursor_GetIndex)(self + OFFSET_OF(ScriptCmd, obj18C));
             ((void (*)(void *, s32))TextWindow_SetChoiceRow)(((void *(*)(void *))Script_GetWindow)(self), v);
         }
     }
@@ -1369,8 +1360,8 @@ extern "C" void Script_ShowLine(void *arg0, int arg1) {
     }
     s32 a = Script_GetArg(arg0, 1);
     s32 b = Script_GetArg(arg0, 2);
-    (*(Cls5E4CC0 **)((u8 *)arg0 + 0x64))->vfFC(a);
-    (*(Cls5E4CC0 **)((u8 *)arg0 + 0x64))->vf104(a);
+    (((Cls5E4CC0 *)((Script *)arg0)->unk64))->vfFC(a);
+    (((Cls5E4CC0 *)((Script *)arg0)->unk64))->vf104(a);
     b = Script_GetText((Obj5D644C *)arg0, b);
     TextWindow_SetText(Script_GetWindow(arg0), (u16 *)b, a, 1, 0);
     Script_SetWaiting(arg0, 1);
@@ -1514,10 +1505,10 @@ extern "C" void ScriptCmd_AddChoice(u8 *self) {
             u8 n;
             ((void (*)(void *, s32))fn_1_5E6D10)(self, 0);
             ((void (*)(void *, s32))ListCursor_SetOrientation)(((ScriptCmd *)self)->obj18C, 0);
-            ((void (*)(void *, s32))ListCursor_SetCount)(self + 0x18C, ((ScriptCmd *)self)->unk1F8);
-            ((void (*)(void *, s32))ListCursor_SetColumns)(self + 0x18C, ((ScriptCmd *)self)->unk1F8);
-            ((void (*)(void *, s32))ListCursor_SetIndex)(self + 0x18C, 0);
-            n = ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x18C);
+            ((void (*)(void *, s32))ListCursor_SetCount)(self + OFFSET_OF(ScriptCmd, obj18C), ((ScriptCmd *)self)->unk1F8);
+            ((void (*)(void *, s32))ListCursor_SetColumns)(self + OFFSET_OF(ScriptCmd, obj18C), ((ScriptCmd *)self)->unk1F8);
+            ((void (*)(void *, s32))ListCursor_SetIndex)(self + OFFSET_OF(ScriptCmd, obj18C), 0);
+            n = ((s32 (*)(void *))ListCursor_GetIndex)(self + OFFSET_OF(ScriptCmd, obj18C));
             ((void (*)(void *, s32))TextWindow_SetChoiceRow)(((void *(*)(void *))Script_GetWindow)(self), n);
             (((O5E5594 *)((ScriptCmd *)self)->unk64))->v64();
             ((void (*)(void *))Script_SkipCommand)(self);

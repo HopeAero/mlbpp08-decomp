@@ -1,5 +1,8 @@
 /* Finance, SeasonSceneQueue and SeasonMatch. Code from 0x697144 to 0x6984A0 of ovl_main. */
 #include "common.h"
+#include "game/season/season_user_data_data.h"
+#include "game/roster/offset_of.h"
+#include "game/season/season_state.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -303,13 +306,15 @@ typedef struct Unk697380 {
     u8 unk4[0x18];
 } Unk697380;
 typedef struct SeasonSceneQueue {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0x8];
     /* 000C */ void *unkC;
+    /* 0010 */ u8 pad10[0x4];
+    /* 0014 */ unsigned int unk14;
 } SeasonSceneQueue;
 /* Prepares an empty queue of Season scenes. */
 void *SeasonSceneQueue_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_15F4F0);
+    ((SeasonSceneQueue *)arg0)->vtable = ((u8 *)lbl_1_data_15F4F0);
     SceneList_Create(((SeasonSceneQueue *)arg0)->obj4);
     SeasonSceneQueue_Clear(arg0);
     return arg0;
@@ -318,7 +323,7 @@ void *SeasonSceneQueue_Create(void *arg0) {
 /* Cleans up the queue of upcoming Season scenes. */
 void *SeasonSceneQueue_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15F4F0);
+        ((SeasonSceneQueue *)arg0)->vtable = ((u8 *)lbl_1_data_15F4F0);
         SeasonSceneQueue_Clear(arg0);
         SceneList_Destroy(((SeasonSceneQueue *)arg0)->obj4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -387,7 +392,7 @@ extern "C" void Season_PlanScenes(u8 *arg0) {
 /* Schedules the return path to the Season office. */
 extern "C" void SeasonSceneQueue_QueueOfficeReturn(u8 *arg0) {
     ((PushId697)SceneList_Add)(((SeasonSceneQueue *)arg0)->obj4, 213);
-    ((PushId697)SceneList_Add)(arg0 + 4, 212);
+    ((PushId697)SceneList_Add)(arg0 + OFFSET_OF(SeasonSceneQueue, obj4), 212);
 }
 #pragma cplusplus reset
 
@@ -395,8 +400,8 @@ extern "C" void SeasonSceneQueue_QueueOfficeReturn(u8 *arg0) {
 /* Schedules the points display before a chosen destination. */
 extern "C" void SeasonSceneQueue_QueuePointsThenTarget(u8 *arg0, void *arg1) {
     SceneList_Clear(((SeasonSceneQueue *)arg0)->obj4);
-    ((PushId697)SceneList_Add)(arg0 + 4, 303);
-    SceneList_Add(arg0 + 4, &arg1);
+    ((PushId697)SceneList_Add)(arg0 + OFFSET_OF(SeasonSceneQueue, obj4), 303);
+    SceneList_Add(arg0 + OFFSET_OF(SeasonSceneQueue, obj4), &arg1);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -486,7 +491,7 @@ extern "C" void Season_PlanWeeklyScenes(u8 *arg0) {
 /* Queues a follow-up screen together with the Season office introduction. */
 extern "C" void SeasonSceneQueue_QueueOfficeFollowUp(u8 *arg0, void *arg1) {
     ((PushId697)SeasonSceneQueue_AddQueuedSceneLink)(((SeasonSceneQueue *)arg0)->obj4, 213);
-    SeasonSceneQueue_AddQueuedSceneLink(arg0 + 4, &arg1);
+    SeasonSceneQueue_AddQueuedSceneLink(arg0 + OFFSET_OF(SeasonSceneQueue, obj4), &arg1);
 }
 #pragma cplusplus reset
 
@@ -503,7 +508,7 @@ void SeasonSceneQueue_AddQueuedSceneLink(void *arg0, void *arg1) {
     *(void **)((char *)node + 4) = ((SeasonSceneQueue *)arg0)->obj4;
     *(void **)((char *)((SeasonSceneQueue *)arg0)->unkC + 4) = node;
     ((SeasonSceneQueue *)arg0)->unkC = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    ((SeasonSceneQueue *)arg0)->unk14 += 1;
 }
 
 extern u32 Season_GetPlayStyle(void);
@@ -536,48 +541,48 @@ s32 SeasonWeeklyPlan_ChooseNextScene(s32 arg0, s32 arg1) {
 }
 
 /* Increments the regular-season game counter. */
-void SeasonMatch_IncrementRegularGameCount(void) { *(u16 *)((u8 *)Season_GetState() + 0x102) += 1; }
+void SeasonMatch_IncrementRegularGameCount(void) { ((SeasonState *)Season_GetState())->regularGames += 1; }
 
 typedef struct { u8 bit7 : 1; u8 bit6 : 1; u8 rest : 6; } fn_1_5FF500_flags104;
 
 /* Returns the regular-season game counter. */
-u16 SeasonMatch_GetRegularGameCount(void) { return *(u16 *)((u8 *)Season_GetState() + 0x102); }
+u16 SeasonMatch_GetRegularGameCount(void) { return ((SeasonState *)Season_GetState())->regularGames; }
 
 /* Clears the game counter when season days roll over. */
-void SeasonMatch_ResetDayGameCount(void) { u8 *p = (u8 *)Season_GetState(); *(u16 *)(p + 0x100) = 0; }
+void SeasonMatch_ResetDayGameCount(void) { u8 *p = (u8 *)Season_GetState(); ((SeasonState *)p)->dayGames = 0; }
 
 /* Increments the game counter for the day. */
-void SeasonMatch_IncrementDayGameCount(void) { *(u16 *)((u8 *)Season_GetState() + 0x100) += 1; }
+void SeasonMatch_IncrementDayGameCount(void) { ((SeasonState *)Season_GetState())->dayGames += 1; }
 
 /* Returns the game counter for the day. */
-u16 SeasonMatch_GetDayGameCount(void) { return *(u16 *)((u8 *)Season_GetState() + 0x100); }
+u16 SeasonMatch_GetDayGameCount(void) { return ((SeasonState *)Season_GetState())->dayGames; }
 
-u32 fn_1_697B94(void) { return (((u8 *)Season_GetState())[0x104] >> 6) & 1; }
+u32 fn_1_697B94(void) { return ((SeasonState *)Season_GetState())->unk104_1; }
 
-void fn_1_697BBC(u8 arg0) { ((fn_1_5FF500_flags104 *)((u8 *)Season_GetState() + 0x104))->bit6 = arg0; }
+void fn_1_697BBC(u8 arg0) { ((SeasonState *)Season_GetState())->unk104_1 = arg0; }
 
-void fn_1_697BF4(u8 arg0) { ((fn_1_5FF500_flags104 *)((u8 *)Season_GetState() + 0x104))->bit7 = arg0; }
+void fn_1_697BF4(u8 arg0) { ((SeasonState *)Season_GetState())->unk104_0 = arg0; }
 
-u32 fn_1_697C2C(void) { return (((u8 *)Season_GetState())[0x104] >> 7) & 1; }
+u32 fn_1_697C2C(void) { return ((SeasonState *)Season_GetState())->unk104_0; }
 
 void fn_1_697C54(void *arg0_, s32 arg1) {
     s32 arg0 = (s32)arg0_;
     s32 idx = arg0 / 32;
     u32 *p = (u32 *)((u8 *)Season_GetState() + idx * 4);
-    p[0x10 / 4] |= 1 << (arg0 - idx * 32);
+    ((SeasonState *)p)->unk10[0] |= 1 << (arg0 - idx * 32);
 }
 
 s32 fn_1_697CB4(s32 arg0) {
     s32 idx = arg0 / 32;
     u8 *base = (u8 *)Season_GetState();
-    return ((1 << (arg0 - idx * 32)) & *(u32 *)(base + idx * 4 + 0x10)) != 0;
+    return ((1 << (arg0 - idx * 32)) & ((SeasonState *)base)->unk10[idx]) != 0;
 }
 
 /* Registers that a season message code has been displayed. */
 void SeasonMessage_MarkDisplayed(s32 arg0, s32 arg1) {
     s32 idx = arg0 / 32;
     u32 *p = (u32 *)((u8 *)Season_GetState() + idx * 4);
-    p[0x88 / 4] |= 1 << (arg0 - idx * 32);
+    ((SeasonState *)p)->messagesShown[0] |= 1 << (arg0 - idx * 32);
 }
 
 /* Checks whether a season message code was marked as displayed. */
@@ -585,12 +590,12 @@ s32 SeasonMessage_WasDisplayed(void *arg0_) {
     s32 arg0 = (s32)arg0_;
     s32 idx = arg0 / 32;
     u8 *base = (u8 *)Season_GetState();
-    return ((1 << (arg0 - idx * 32)) & *(u32 *)(base + idx * 4 + 0x88)) != 0;
+    return ((1 << (arg0 - idx * 32)) & ((SeasonState *)base)->messagesShown[idx]) != 0;
 }
 
 /* Tells if the Season mode of this save has already ended. */
 u32 Season_IsFinished(void) {
-    return (*(u32 *)((u8 *)Season_GetState() + 0x104) >> 29) & 1;
+    return ((SeasonState *)Season_GetState())->finished;
 }
 
 extern void* SeasonUserData_GetLedger(void*);
@@ -599,7 +604,7 @@ extern void* SeasonUserData_GetLedger(void*);
 void* Finance_GetLedger(void) { return SeasonUserData_GetLedger(fn_1_6CBF68()); }
 
 void *SeasonUserData_GetLedger(void *arg0) {
-    return (u8 *)arg0 + 0x540;
+    return ((SeasonUserData *)arg0)->obj540;
 }
 
 /* Clears all monthly income and expense records. */
@@ -718,7 +723,7 @@ void Finance_GetYearPayroll(s32 arg0) {
 void *FinanceDisplay_Create(void *arg0, void *arg1) {
     Pane_Create(arg0);
     ((FinanceDisplay *)arg0)->vtable = ((u8 *)lbl_1_data_15F548);
-    M2C_FIELD(arg0, void **, 0x160) = arg1;
+    *(void * *)&((FinanceDisplay *)arg0)->unk160 = arg1;
     ((FinanceDisplay *)arg0)->unkDC = 0;
     ((FinanceDisplay *)arg0)->unkE0 = 0;
     ((FinanceDisplay *)arg0)->unk120 = 0;
@@ -766,13 +771,13 @@ extern "C" void *FinanceDisplay_Destroy(void *arg0, s32 arg1) {
     s32 i;
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        VObj08 *a = *(VObj08 **)(self + 0xDC);
-        *(void **)self = ((u8 *)lbl_1_data_15F548);
+        VObj08 *a = ((VObj08 *)((FinanceDisplay *)self)->unkDC);
+        ((FinanceDisplay *)self)->vtable = ((u8 *)lbl_1_data_15F548);
         if (a != 0) {
             if (a != 0) {
                 a->vf08(1);
             }
-            *(void **)(self + 0xDC) = 0;
+            *(void * *)&((FinanceDisplay *)self)->unkDC = 0;
         }
         for (i = 0, off = 0; i < 16; i++, off += 4) {
             u8 *p = self + off;
@@ -781,7 +786,7 @@ extern "C" void *FinanceDisplay_Destroy(void *arg0, s32 arg1) {
                 if (b != 0) {
                     b->vf08(1);
                 }
-                p = self + (u32)off;
+                p = (u8 *)&((FinanceDisplay *)self)->vtable + (u32)off;
                 *(VObj08 **)(p + 0x120) = 0;
             }
             VObj08 *c = *(VObj08 **)(p + 0xE0);
@@ -789,7 +794,7 @@ extern "C" void *FinanceDisplay_Destroy(void *arg0, s32 arg1) {
                 if (c != 0) {
                     c->vf08(1);
                 }
-                *(VObj08 **)(self + (u32)off + 0xE0) = 0;
+                *(VObj08 * *)((u8 *)&((FinanceDisplay *)self)->vtable + (u32)off + OFFSET_OF(FinanceDisplay, unkE0)) = 0;
             }
         }
         Pane_Destroy(arg0, 0);

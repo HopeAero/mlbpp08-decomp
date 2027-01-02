@@ -1,6 +1,7 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/season/asking_salary_data.h"
 #include "game/season/schedule_maker.h"
 
 extern u8 gSalaryByPerformance[];

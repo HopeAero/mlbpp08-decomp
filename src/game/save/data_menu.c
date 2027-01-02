@@ -1,5 +1,7 @@
 /* SavedPlayersStore, DataMenu and SavedPlayers. Code from 0x2C4774 to 0x2C9BAC of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/save/types.h"
 #include "game/screen.h"
@@ -33,7 +35,8 @@
 
 /* Data Menu: 0x5C20 bytes. */
 typedef struct DataMenu {
-    /* 0000 */ u8 pad0[0x2938];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2934];
     /* 2938 */ void *unk2938;
     /* 293C */ u8 pad293C[0x4];
     /* 2940 */ u8 obj2940[0x10];
@@ -346,7 +349,7 @@ void * DataMenu_Create(void * s_) {
     u8 * s = (u8 *)s_;
     s32 i;
     ((void (*)(void *))MenuScreen_Create)(s);
-    *(void **)s = ((u8 *)lbl_1_data_73224);
+    ((DataMenu *)s)->vtable = ((u8 *)lbl_1_data_73224);
     ((s32 (*)())Math_ClearVec4)((f32 *)(((DataMenu *)s)->obj2940));
     ((s32 (*)())Math_ClearVec4)((f32 *)(((DataMenu *)s)->obj2950));
     Picture_Create(((DataMenu *)s)->obj2960);
@@ -356,16 +359,16 @@ void * DataMenu_Create(void * s_) {
     ((DataMenu *)s)->unk59A0 = 0;
     __construct_array(((DataMenu *)s)->obj59A4, (void *)ListCursor_Create, (void *)ListCursor_Destroy, 0x6C, 3);
     for (i = 0; i < 14; i++) {
-        *(u16 *)(s + 0x5BF0 + i * 2) = 0;
+        *(u16 *)((u8 *)&((DataMenu *)s)->unk5BF0 + i * 2) = 0;
     }
-    ((void (*)(void *, s32, s32, s32, s32))ListCursor_InitGrid)(s + 0x59A4, 0xA, 5, 0, 0);
+    ((void (*)(void *, s32, s32, s32, s32))ListCursor_InitGrid)((u8 *)&((DataMenu *)s)->vtable + OFFSET_OF(DataMenu, obj59A4), 0xA, 5, 0, 0);
     ((void (*)(void *, s32, s32, s32, s32))ListCursor_InitGrid)(((DataMenu *)s)->obj5A10, 2, 1, 0, 0);
     ((void (*)(void *, s32, s32, s32, s32))ListCursor_InitGrid)(((DataMenu *)s)->obj5A7C, 2, 1, 0, 0);
     ((s32 (*)())Input_GetControllerType)(0);
     ((DataMenu *)s)->unk5BF4 = 0;
     *(u16 *)((u8 *)&((DataMenu *)s)->unk5BF0) = 1;
     for (i = 0; i < 200; i++) {
-        if (Player_IsValidSaved(gMatch + 0xECD0 + i * 0xE4)) {
+        if (Player_IsValidSaved((u8 *)((MatchState *)gMatch)->loaded[i].shortName)) {
             {
                 u32 flags = ((DataMenu *)s)->unk5BC0;
                 *(u16 *)((u8 *)&((DataMenu *)s)->unk5BF0) = 0;
@@ -375,12 +378,12 @@ void * DataMenu_Create(void * s_) {
         }
     }
     if (Scene_GetManager()) {
-        ((s32 (*)())ListCursor_SetIndex)(s + 0x59A4, ((s32 (*)(void *, s32, s32))Scene_LoadCursor)(Scene_GetManager(), 0x37, 0));
+        ((s32 (*)())ListCursor_SetIndex)(s + OFFSET_OF(DataMenu, obj59A4), ((s32 (*)(void *, s32, s32))Scene_LoadCursor)(Scene_GetManager(), 0x37, 0));
     }
     if (((s32 (*)())MyDataSession_Get)()) {
         *(s32 *)(((s32 (*)())MyDataSession_Get)() + 8) = 0;
-        ((s32 (*)())ListCursor_SetIndex)(s + 0x5A10, *(s32 *)(((s32 (*)())MyDataSession_Get)() + 0x10) % 2);
-        ((s32 (*)())ListCursor_SetIndex)(s + 0x5A7C, *(s32 *)(((s32 (*)())MyDataSession_Get)() + 0x14) % 2);
+        ((s32 (*)())ListCursor_SetIndex)((u8 *)&((DataMenu *)s)->vtable + OFFSET_OF(DataMenu, obj5A10), *(s32 *)(((s32 (*)())MyDataSession_Get)() + 0x10) % 2);
+        ((s32 (*)())ListCursor_SetIndex)((u8 *)&((DataMenu *)s)->vtable + OFFSET_OF(DataMenu, obj5A7C), *(s32 *)(((s32 (*)())MyDataSession_Get)() + 0x14) % 2);
     }
     ((DataMenu *)s)->unk5C0C = 0;
     ((DataMenu *)s)->unk5C14 = 0;
@@ -403,23 +406,23 @@ void *DataMenu_Destroy(void *arg0, int arg1) {
     u8 *q;
     VDelObj2C4F78 *p;
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_73224);
+        ((DataMenu *)arg0)->vtable = ((u8 *)lbl_1_data_73224);
         for (i = 0, off = 0; i < 2; i++, off += 4) {
-            q = (u8 *)arg0 + off;
-            p = *(VDelObj2C4F78 **)(q + 0x5C0C);
+            q = (u8 *)&((DataMenu *)arg0)->vtable + off;
+            p = ((VDelObj2C4F78 *)((DataMenu *)q)->unk5C0C);
             if (p != 0) {
                 if (p != 0) {
                     p->vf08(1);
                 }
-                q = (u8 *)arg0 + off;
-                *(void **)(q + 0x5C0C) = 0;
+                q = (u8 *)&((DataMenu *)arg0)->vtable + off;
+                *(void * *)&((DataMenu *)q)->unk5C0C = 0;
             }
-            p = *(VDelObj2C4F78 **)(q + 0x5C14);
+            p = ((VDelObj2C4F78 *)((DataMenu *)q)->unk5C14);
             if (p != 0) {
                 if (p != 0) {
                     p->vf08(1);
                 }
-                *(void **)((u8 *)arg0 + off + 0x5C14) = 0;
+                *(void * *)((u8 *)&((DataMenu *)arg0)->unk5C14 + off) = 0;
             }
         }
         __destroy_arr(((DataMenu *)arg0)->obj59A4, ListCursor_Destroy, 0x6C, 3);
@@ -580,12 +583,12 @@ void DataMenu_SlidePageOut(void * self_) {
     u8 * self = (u8 *)self_;
     switch (((DataMenu *)self)->unk5BE8) {
     case 0:
-        SlideGroup_Add(Screen_GetTransitions(self), (N2C54CC *)((u8 *)&((N2C54CC *)self)[((DataMenu *)self)->unk5BEA * 2] + 0x4860));
-        SlideGroup_Start(Screen_GetTransitions(self), (N2C54CC *)((u8 *)&((N2C54CC *)self)[((DataMenu *)self)->unk5BEA * 2] + 0x4860), 2, 2, 0, 5);
-        ((N2C54CC *)((u8 *)&((N2C54CC *)self)[((DataMenu *)self)->unk5BEA * 2] + 0x4860))->vf10(1);
-        SlideGroup_Add(Screen_GetTransitions(self), (N2C54CC *)(self + (((DataMenu *)self)->unk5BEA * 2 + 1) * 0xe0 + 0x4860));
-        SlideGroup_Start(Screen_GetTransitions(self), (N2C54CC *)(self + (((DataMenu *)self)->unk5BEA * 2 + 1) * 0xe0 + 0x4860), 2, 3, 0, 5);
-        ((N2C54CC *)(self + (((DataMenu *)self)->unk5BEA * 2 + 1) * 0xe0 + 0x4860))->vf10(1);
+        SlideGroup_Add(Screen_GetTransitions(self), (N2C54CC *)((u8 *)&((N2C54CC *)&((DataMenu *)self)->vtable)[((DataMenu *)self)->unk5BEA * 2] + 0x4860));
+        SlideGroup_Start(Screen_GetTransitions(self), (N2C54CC *)((u8 *)&((N2C54CC *)&((DataMenu *)self)->vtable)[((DataMenu *)self)->unk5BEA * 2] + 0x4860), 2, 2, 0, 5);
+        ((N2C54CC *)((u8 *)&((N2C54CC *)&((DataMenu *)self)->vtable)[((DataMenu *)self)->unk5BEA * 2] + 0x4860))->vf10(1);
+        SlideGroup_Add(Screen_GetTransitions(self), (N2C54CC *)(((DataMenu *)self)->obj4860 + (((DataMenu *)self)->unk5BEA * 2 + 1) * 0xe0));
+        SlideGroup_Start(Screen_GetTransitions(self), (N2C54CC *)((u8 *)&((DataMenu *)self)->vtable + (((DataMenu *)self)->unk5BEA * 2 + 1) * 0xe0 + OFFSET_OF(DataMenu, obj4860)), 2, 3, 0, 5);
+        ((N2C54CC *)(self + (((DataMenu *)self)->unk5BEA * 2 + 1) * 0xe0 + OFFSET_OF(DataMenu, obj4860)))->vf10(1);
         (((V2C54CC *)((DataMenu *)self)->unk2938))->vf10(0);
         (((DataMenu *)self)->unk5BE8)++;
         break;
@@ -777,15 +780,15 @@ void DataMenu_UpdateInput(void * self_) {
     if (Input_IsRightPressed(0) != 0) {
         u16 page = ((DataMenu *)self)->unk5BEA;
         if (page == 0) {
-            if (((s32 (*)(void *))ListCursor_MoveRight)(self + page * 0x6C + 0x59A4) != 0) {
+            if (((s32 (*)(void *))ListCursor_MoveRight)(((DataMenu *)self)->obj59A4 + page * 0x6C) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         } else if (page == 1) {
-            if (((s32 (*)(void *))ListCursor_MoveRight)(self + page * 0x6C + 0x59A4) != 0) {
+            if (((s32 (*)(void *))ListCursor_MoveRight)(((DataMenu *)self)->obj59A4 + page * 0x6C) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         } else if (page == 2) {
-            if (((s32 (*)(void *))ListCursor_MoveRight)(self + page * 0x6C + 0x59A4) != 0) {
+            if (((s32 (*)(void *))ListCursor_MoveRight)(((DataMenu *)self)->obj59A4 + page * 0x6C) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         }
@@ -793,15 +796,15 @@ void DataMenu_UpdateInput(void * self_) {
     } else if (Input_IsLeftPressed(0) != 0) {
         u16 page = ((DataMenu *)self)->unk5BEA;
         if (page == 0) {
-            if (((s32 (*)(void *))ListCursor_MoveLeft)(self + page * 0x6C + 0x59A4) != 0) {
+            if (((s32 (*)(void *))ListCursor_MoveLeft)(((DataMenu *)self)->obj59A4 + page * 0x6C) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         } else if (page == 1) {
-            if (((s32 (*)(void *))ListCursor_MoveLeft)(self + page * 0x6C + 0x59A4) != 0) {
+            if (((s32 (*)(void *))ListCursor_MoveLeft)(((DataMenu *)self)->obj59A4 + page * 0x6C) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         } else if (page == 2) {
-            if (((s32 (*)(void *))ListCursor_MoveLeft)(self + page * 0x6C + 0x59A4) != 0) {
+            if (((s32 (*)(void *))ListCursor_MoveLeft)(((DataMenu *)self)->obj59A4 + page * 0x6C) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         }
@@ -809,7 +812,7 @@ void DataMenu_UpdateInput(void * self_) {
     } else if (Input_IsUpPressed(0) != 0) {
         if (((DataMenu *)self)->unk5BEA == 0) {
             u16 page = ((DataMenu *)self)->unk5BEA;
-            if (((s32 (*)(void *))ListCursor_MoveUp)(self + page * 0x6C + 0x59A4) != 0) {
+            if (((s32 (*)(void *))ListCursor_MoveUp)(((DataMenu *)self)->obj59A4 + page * 0x6C) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         }
@@ -817,7 +820,7 @@ void DataMenu_UpdateInput(void * self_) {
     } else if (Input_IsDownPressed(0) != 0) {
         if (((DataMenu *)self)->unk5BEA == 0) {
             u16 page = ((DataMenu *)self)->unk5BEA;
-            if (((s32 (*)(void *))ListCursor_MoveDown)(self + page * 0x6C + 0x59A4) != 0) {
+            if (((s32 (*)(void *))ListCursor_MoveDown)(((DataMenu *)self)->obj59A4 + page * 0x6C) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         }
@@ -825,8 +828,8 @@ void DataMenu_UpdateInput(void * self_) {
     } else if (Input_IsAcceptPressed(0) != 0) {
         u16 page = ((DataMenu *)self)->unk5BEA;
         if (page == 0) {
-            if (*(u16 *)(self + ((s32 (*)(void *))ListCursor_GetIndex)(((DataMenu *)self)->obj59A4) * 2 + 0x5BF0) == 0) {
-            if (((S2C5A8C *)self)->vDC(((s32 (*)(void *))ListCursor_GetIndex)(self + ((DataMenu *)self)->unk5BEA * 0x6C + 0x59A4)) == 1) {
+            if (*(u16 *)((u8 *)&((DataMenu *)self)->unk5BF0 + ((s32 (*)(void *))ListCursor_GetIndex)(((DataMenu *)self)->obj59A4) * 2) == 0) {
+            if (((S2C5A8C *)self)->vDC(((s32 (*)(void *))ListCursor_GetIndex)((u8 *)&((DataMenu *)self)->vtable + ((DataMenu *)self)->unk5BEA * 0x6C + OFFSET_OF(DataMenu, obj59A4))) == 1) {
                 Screen_SetState(self, 7);
             } else {
                 ((DataMenu *)self)->unk5AEC = 2;
@@ -836,14 +839,14 @@ void DataMenu_UpdateInput(void * self_) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             }
         } else if (page == 1) {
-            if (((S2C5A8C *)self)->vDC(pageStart_2C4774[((DataMenu *)self)->unk5BEA] + ((s32 (*)(void *))ListCursor_GetIndex)(self + page * 0x6C + 0x59A4)) == 1) {
+            if (((S2C5A8C *)self)->vDC(pageStart_2C4774[((DataMenu *)self)->unk5BEA] + ((s32 (*)(void *))ListCursor_GetIndex)(((DataMenu *)self)->obj59A4 + page * 0x6C)) == 1) {
                 Screen_SetState(self, 7);
             } else {
                 ((DataMenu *)self)->unk5AEC = 2;
             }
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         } else if (page == 2) {
-            if (((S2C5A8C *)self)->vDC(pageStart_2C4774[((DataMenu *)self)->unk5BEA] + ((s32 (*)(void *))ListCursor_GetIndex)(self + page * 0x6C + 0x59A4)) == 1) {
+            if (((S2C5A8C *)self)->vDC(pageStart_2C4774[((DataMenu *)self)->unk5BEA] + ((s32 (*)(void *))ListCursor_GetIndex)(((DataMenu *)self)->obj59A4 + page * 0x6C)) == 1) {
                 Screen_SetState(self, 7);
             } else {
                 ((DataMenu *)self)->unk5AEC = 2;
@@ -866,7 +869,7 @@ void DataMenu_UpdateInput(void * self_) {
         ((void (*)(void *))DataMenu_RefreshCursor)(self);
     }
     for (i = 0; i < 10; i++) {
-        if (*(u16 *)(self + i * 2 + 0x5BF0) != 0) {
+        if (*(u16 *)((u8 *)&((DataMenu *)self)->vtable + i * 2 + OFFSET_OF(DataMenu, unk5BF0)) != 0) {
             ((O2C5A8C *)(self + 0x4DA0 + i * 0x100))->v10(1);
         } else {
             ((O2C5A8C *)(self + 0x4DA0 + i * 0x100))->v10(0);
@@ -923,7 +926,7 @@ void DataMenu_WaitSaveCheck(void *arg0) {
     if (SavePort_IsBusy(((DataMenu *)arg0)->unk5BB8) == 0) {
         ((DataMenu *)arg0)->unk5BC0 &= ~0x100;
         for (i = 0; i < 200; i++) {
-            if (Player_IsValidSaved(gMatch + 0xECD0 + i * 0xE4)) {
+            if (Player_IsValidSaved((u8 *)((MatchState *)gMatch)->loaded[i].shortName)) {
                 ((DataMenu *)arg0)->unk5BC0 |= 0x100;
                 ((DataMenu *)arg0)->unk5BF0 = 1;
                 ((DataMenu *)arg0)->unk5BFA = 1;
@@ -1091,9 +1094,18 @@ typedef struct SavedPlayersStore {
     /* 0058 */ void *unk58;
     /* 005C */ u8 pad5C[0x4];
     /* 0060 */ s32 unk60;
-    /* 0064 */ u8 pad64[0x6];
+    /* 0064 */ u8 pad64[0x2];
+    /* 0066 */ u8 unk66;
+    /* 0067 */ u8 unk67;
+    /* 0068 */ u8 unk68;
+    /* 0069 */ u8 unk69;
     /* 006A */ u16 unk6A;
-    /* 006C */ u8 pad6C[0x6];
+    /* 006C */ u8 unk6C;
+    /* 006D */ u8 unk6D;
+    /* 006E */ u8 unk6E;
+    /* 006F */ u8 unk6F;
+    /* 0070 */ u8 unk70;
+    /* 0071 */ u8 unk71;
     /* 0072 */ u8 obj72[0x13882];
     /* 138F4 */ u8 obj138F4[0xE4];
     /* 139D8 */ u8 obj139D8[0x1050];
@@ -1111,21 +1123,21 @@ void *SavedPlayersStore_Create(u8 *self) {
     ((SavedPlayersStore *)self)->unk60 = 3;
     ((SavedPlayersStore *)self)->unk8 = 0;
     ((SavedPlayersStore *)self)->unk0 = 0;
-    self[0x6C] = 0xFF;
-    self[0x6D] = 0xFF;
-    self[0x6E] = 0xFF;
-    self[0x6F] = 0xFF;
-    self[0x70] = 0xFF;
-    self[0x66] = 0;
-    self[0x67] = 0;
+    ((SavedPlayersStore *)self)->unk6C = 0xFF;
+    ((SavedPlayersStore *)self)->unk6D = 0xFF;
+    ((SavedPlayersStore *)self)->unk6E = 0xFF;
+    ((SavedPlayersStore *)self)->unk6F = 0xFF;
+    ((SavedPlayersStore *)self)->unk70 = 0xFF;
+    ((SavedPlayersStore *)self)->unk66 = 0;
+    ((SavedPlayersStore *)self)->unk67 = 0;
     ((SavedPlayersStore *)self)->unk6A = 0;
-    self[0x71] = 0;
-    self[0x68] = 0;
-    self[0x69] = 0;
-    memset(self + 0x138F4, 0, 0xE4);
+    ((SavedPlayersStore *)self)->unk71 = 0;
+    ((SavedPlayersStore *)self)->unk68 = 0;
+    ((SavedPlayersStore *)self)->unk69 = 0;
+    memset((u8 *)&((SavedPlayersStore *)self)->unk0 + OFFSET_OF(SavedPlayersStore, obj138F4), 0, 0xE4);
     memset(((SavedPlayersStore *)self)->obj72, 0, 0x13880);
-    Blowfish_SetKey(self + 0x139D8, lbl_1_data_73308, 0x14);
-    fn_80056B14(self + 0x139D8, 1);
+    Blowfish_SetKey((u8 *)&((SavedPlayersStore *)self)->unk0 + OFFSET_OF(SavedPlayersStore, obj139D8), lbl_1_data_73308, 0x14);
+    fn_80056B14(self + OFFSET_OF(SavedPlayersStore, obj139D8), 1);
     return self;
 }
 
@@ -1156,7 +1168,7 @@ void SavedPlayersStore_Init(s32 *arg0, void *arg1, s32 arg2) {
 
 /* Returns the current load state of one of the two custom player storage slots. */
 void *SavedPlayersStore_GetSlotState(void *arg0, s32 arg1) {
-    return *(void **)((u8 *)arg0 + arg1 * 4 + 0x58);
+    return *(void **)((u8 *)&((SavedPlayersStore *)arg0)->unk58 + arg1 * 4);
 }
 
 /* Sets whether the custom player storage manager operates in single-slot or dual-slot mode. */
@@ -1174,15 +1186,15 @@ s32 SavedPlayersStore_LoadSlot(u8 *arg0, u32 arg1) {
     if (arg1 >= 2) {
         return 0;
     }
-    arg0[0x70] = arg1;
+    ((SavedPlayersStore *)arg0)->unk70 = arg1;
     ((SavedPlayersStore *)arg0)->unk60 = 3;
-    SavePort_SelectChannel(*(void **)arg0, arg0[0x70]);
+    SavePort_SelectChannel(((void *)((SavedPlayersStore *)arg0)->unk0), ((SavedPlayersStore *)arg0)->unk70);
     if (((SavedPlayersStore *)arg0)->unk4 == 2) {
         return 0;
     }
     if (((SavedPlayersStore *)arg0)->unk4 == 1) {
-        if (*(s32 *)(arg0 + arg1 * 4 + 0x58) == 0) {
-            MenuSavePort_StartRead(*(void **)arg0, 9, arg0 + arg0[0x70] * 0x9C40 + 0x72, 0x9C40);
+        if (*(s32 *)((u8 *)&((SavedPlayersStore *)arg0)->unk58 + arg1 * 4) == 0) {
+            MenuSavePort_StartRead(((void *)((SavedPlayersStore *)arg0)->unk0), 9, ((SavedPlayersStore *)arg0)->obj72 + ((SavedPlayersStore *)arg0)->unk70 * 0x9C40, 0x9C40);
         }
         return 1;
     }
@@ -1215,8 +1227,8 @@ void *SavedPlayersStore_GetPlayer(void *self, s32 arg1, s32 arg2) {
             }
             if (sum != 0) {
                 SavedPlayers_UnpackOne(((Sheets *)arg0)->data[arg1][arg2], ((SavedPlayersStore *)arg0)->obj138F4);
-                if (Player_IsValidSaved(arg0 + 0x138F4)) {
-                    return arg0 + 0x138F4;
+                if (Player_IsValidSaved((u8 *)&((SavedPlayersStore *)arg0)->unk0 + OFFSET_OF(SavedPlayersStore, obj138F4))) {
+                    return arg0 + OFFSET_OF(SavedPlayersStore, obj138F4);
                 }
                 return 0;
             }
@@ -1372,19 +1384,19 @@ s32 SavedPlayersStore_CopyBatch(S2C72D0 *self, u32 a, s32 b, u32 c) {
 
 /* Starts an asynchronous single-player swap job between two custom player storage slots. */
 s32 SavedPlayersStore_StartSwap(u8 *arg0, u32 arg1, u8 arg2, u32 arg3, u8 arg4) {
-    if (*(s32 *)(arg0 + arg1 * 4 + 0x58) != 0 || *(s32 *)(arg0 + arg3 * 4 + 0x58) != 0) {
+    if (*(s32 *)((u8 *)&((SavedPlayersStore *)arg0)->unk58 + arg1 * 4) != 0 || *(s32 *)((u8 *)&((SavedPlayersStore *)arg0)->unk0 + arg3 * 4 + OFFSET_OF(SavedPlayersStore, unk58)) != 0) {
         return 0;
     }
     if (arg1 >= 2 || arg3 >= 2) {
         return 0;
     }
-    arg0[0x6C] = arg1;
+    ((SavedPlayersStore *)arg0)->unk6C = arg1;
     ((SavedPlayersStore *)arg0)->unk60 = 0;
-    arg0[0x6D] = arg2;
-    arg0[0x6E] = arg3;
-    arg0[0x6F] = arg4;
-    arg0[0x66] = 0;
-    SavePort_SelectChannel(*(void **)arg0, arg0[0x6C]);
+    ((SavedPlayersStore *)arg0)->unk6D = arg2;
+    ((SavedPlayersStore *)arg0)->unk6E = arg3;
+    ((SavedPlayersStore *)arg0)->unk6F = arg4;
+    ((SavedPlayersStore *)arg0)->unk66 = 0;
+    SavePort_SelectChannel(((void *)((SavedPlayersStore *)arg0)->unk0), ((SavedPlayersStore *)arg0)->unk6C);
     return ((SavedPlayersStore *)arg0)->unk4 == 2;
 }
 #pragma function_align 4
@@ -1472,13 +1484,13 @@ s32 SavedPlayersStore_SwapBatch(S2C76CC *self, u32 a, u32 b, u32 c, u32 d) {
 s32 SavedPlayersStore_DeletePlayer(u8 *arg0, u32 arg1, s32 arg2) {
     if (arg1 >= 2) return 0;
     if (((s32 *)arg0)[arg1 + 0x16] != 0) return 0;
-    arg0[0x70] = arg1;
-    SavePort_SelectChannel(*(void **)arg0, arg0[0x70]);
+    ((SavedPlayersStore *)arg0)->unk70 = arg1;
+    SavePort_SelectChannel(((void *)((SavedPlayersStore *)arg0)->unk0), ((SavedPlayersStore *)arg0)->unk70);
     if (((SavedPlayersStore *)arg0)->unk4 != 2) {
         if (((SavedPlayersStore *)arg0)->unk4 == 1) {
-            memset(arg0 + arg0[0x70] * 40000 + 0x72 + arg2 * 200, 0, 200);
-            if (arg0[0x70] == 0) {
-                MenuSavePort_StartWrite(*(void **)arg0, 9, arg0 + arg0[0x70] * 40000 + 0x72, 40000);
+            memset(((SavedPlayersStore *)arg0)->obj72 + ((SavedPlayersStore *)arg0)->unk70 * 40000 + arg2 * 200, 0, 200);
+            if (((SavedPlayersStore *)arg0)->unk70 == 0) {
+                MenuSavePort_StartWrite(((void *)((SavedPlayersStore *)arg0)->unk0), 9, (u8 *)&((SavedPlayersStore *)arg0)->unk0 + arg0[0x70] * 40000 + OFFSET_OF(SavedPlayersStore, obj72), 40000);
             }
         } else {
             return 0;
@@ -1493,18 +1505,18 @@ s32 SavedPlayersStore_DeleteBatch(u8 *arg0, u32 arg1, s32 arg2) {
     u32 i;
     if (arg1 >= 2) return 0;
     if (((s32 *)arg0)[arg1 + 0x16] != 0) return 0;
-    arg0[0x70] = arg1;
-    SavePort_SelectChannel(*(void **)arg0, arg0[0x70]);
+    ((SavedPlayersStore *)arg0)->unk70 = arg1;
+    SavePort_SelectChannel(((void *)((SavedPlayersStore *)arg0)->unk0), ((SavedPlayersStore *)arg0)->unk70);
     if (((SavedPlayersStore *)arg0)->unk4 != 2) {
         if (((SavedPlayersStore *)arg0)->unk4 == 1) {
             if (((List2C7C24 *)arg0)->count >= 16) {
                 ((List2C7C24 *)arg0)->count = 15;
             }
             for (i = 0; i < ((List2C7C24 *)arg0)->count; i++) {
-                memset(arg0 + arg0[0x70] * 40000 + 0x72 + ((List2C7C24 *)arg0)->list[i] * 200, 0, 200);
+                memset((u8 *)&((SavedPlayersStore *)arg0)->unk0 + arg0[0x70] * 40000 + OFFSET_OF(SavedPlayersStore, obj72) + ((List2C7C24 *)arg0)->list[i] * 200, 0, 200);
             }
-            if (arg0[0x70] == 0) {
-                MenuSavePort_StartWrite(*(void **)arg0, 9, arg0 + arg0[0x70] * 40000 + 0x72, 40000);
+            if (((SavedPlayersStore *)arg0)->unk70 == 0) {
+                MenuSavePort_StartWrite(((void *)((SavedPlayersStore *)arg0)->unk0), 9, ((SavedPlayersStore *)arg0)->obj72 + ((SavedPlayersStore *)arg0)->unk70 * 40000, 40000);
             }
         } else {
             return 0;
@@ -1538,12 +1550,12 @@ s32 SavedPlayersStore_PollStatus(u8 *arg0) {
 
 /* Pauses or resumes background save-storage polling on the custom player store. */
 void SavedPlayersStore_SetPaused(u8 *arg0, u8 arg1) {
-    arg0[0x67] = arg1;
+    ((SavedPlayersStore *)arg0)->unk67 = arg1;
 }
 
 /* Checks whether custom player storage slot zero currently has valid save data. */
 u8 SavedPlayersStore_HasSlot0(u8 *arg0) {
-    return arg0[0x68];
+    return ((SavedPlayersStore *)arg0)->unk68;
 }
 
 /* Returns the current load state of custom player storage slot zero. */
@@ -1605,11 +1617,11 @@ void SavedPlayersStore_UpdatePoll(void * self_) {
 
 /* Waits for a single custom player read or write save job to finish. */
 s32 SavedPlayersStore_WaitSingleOp(u8 *arg0) {
-    if (arg0[0x70] == 0xFF) {
+    if (((SavedPlayersStore *)arg0)->unk70 == 0xFF) {
         return 0;
     }
-    if (SavePort_IsBusy(*(void **)arg0) == 0) {
-        arg0[0x70] = 0xFF;
+    if (SavePort_IsBusy(((void *)((SavedPlayersStore *)arg0)->unk0)) == 0) {
+        ((SavedPlayersStore *)arg0)->unk70 = 0xFF;
         return 0;
     }
     return 1;
@@ -1661,18 +1673,18 @@ s32 SavedPlayersStore_UpdateSwapJob(u8 * self_) {
 /* Advances the asynchronous save job that loads a custom player slot. */
 s32 SavedPlayersStore_UpdateLoadJob(u8 *arg0) {
     s32 MenuSavePort_StartRead(void *, s32, void *, s32);
-    if (SavePort_IsBusy(*(void **)arg0) == 0) {
-        if (arg0[0x6E] == 0xFF) {
+    if (SavePort_IsBusy(((void *)((SavedPlayersStore *)arg0)->unk0)) == 0) {
+        if (((SavedPlayersStore *)arg0)->unk6E == 0xFF) {
             ((SavedPlayersStore *)arg0)->unk60 = 3;
-            arg0[0x6C] = 0xFF;
-            arg0[0x6E] = 0xFF;
+            ((SavedPlayersStore *)arg0)->unk6C = 0xFF;
+            ((SavedPlayersStore *)arg0)->unk6E = 0xFF;
             return 0;
         }
-        arg0[0x6C] = arg0[0x6E];
-        arg0[0x6E] = 0xFF;
-        SavePort_SelectChannel(*(void **)arg0, arg0[0x6C]);
+        ((SavedPlayersStore *)arg0)->unk6C = ((SavedPlayersStore *)arg0)->unk6E;
+        ((SavedPlayersStore *)arg0)->unk6E = 0xFF;
+        SavePort_SelectChannel(((void *)((SavedPlayersStore *)arg0)->unk0), ((SavedPlayersStore *)arg0)->unk6C);
         if (((SavedPlayersStore *)arg0)->unk4 == 1) {
-            MenuSavePort_StartRead(*(void **)arg0, 9, arg0 + arg0[0x6C] * 0x9C40 + 0x72, 0x9C40);
+            MenuSavePort_StartRead(((void *)((SavedPlayersStore *)arg0)->unk0), 9, ((SavedPlayersStore *)arg0)->obj72 + ((SavedPlayersStore *)arg0)->unk6C * 0x9C40, 0x9C40);
         }
         return 1;
     }
@@ -1681,18 +1693,18 @@ s32 SavedPlayersStore_UpdateLoadJob(u8 *arg0) {
 
 /* Advances the asynchronous save job that writes a custom player slot. */
 s32 SavedPlayersStore_UpdateSaveJob(u8 *arg0) {
-    if (SavePort_IsBusy(*(void **)arg0) == 0) {
-        if (arg0[0x6E] == 0xFF) {
+    if (SavePort_IsBusy(((void *)((SavedPlayersStore *)arg0)->unk0)) == 0) {
+        if (((SavedPlayersStore *)arg0)->unk6E == 0xFF) {
             ((SavedPlayersStore *)arg0)->unk60 = 3;
-            arg0[0x6C] = 0xFF;
-            arg0[0x6E] = 0xFF;
+            ((SavedPlayersStore *)arg0)->unk6C = 0xFF;
+            ((SavedPlayersStore *)arg0)->unk6E = 0xFF;
             return 0;
         }
-        arg0[0x6C] = arg0[0x6E];
-        arg0[0x6E] = 0xFF;
-        SavePort_SelectChannel(*(void **)arg0, arg0[0x6C]);
-        if (((SavedPlayersStore *)arg0)->unk4 == 1 && arg0[0x6C] == 0) {
-            MenuSavePort_StartWrite(*(void **)arg0, 9, arg0 + arg0[0x6C] * 0x9C40 + 0x72, 0x9C40);
+        ((SavedPlayersStore *)arg0)->unk6C = ((SavedPlayersStore *)arg0)->unk6E;
+        ((SavedPlayersStore *)arg0)->unk6E = 0xFF;
+        SavePort_SelectChannel(((void *)((SavedPlayersStore *)arg0)->unk0), ((SavedPlayersStore *)arg0)->unk6C);
+        if (((SavedPlayersStore *)arg0)->unk4 == 1 && ((SavedPlayersStore *)arg0)->unk6C == 0) {
+            MenuSavePort_StartWrite(((void *)((SavedPlayersStore *)arg0)->unk0), 9, ((SavedPlayersStore *)arg0)->obj72 + ((SavedPlayersStore *)arg0)->unk6C * 0x9C40, 0x9C40);
         }
         return 1;
     }
@@ -1702,12 +1714,12 @@ s32 SavedPlayersStore_UpdateSaveJob(u8 *arg0) {
 /* Reads the packed custom players section synchronously from save storage into a slot. */
 s32 SavedPlayersStore_ReadSlot(u8 *arg0, u32 arg1, s32 arg2) {
     if (arg1 >= 2) return 0;
-    arg0[0x70] = arg1;
+    ((SavedPlayersStore *)arg0)->unk70 = arg1;
     ((SavedPlayersStore *)arg0)->unk60 = 3;
     ((s32 *)arg0)[arg1 + 0x16] = arg2;
-    SavePort_SelectChannel(*(void **)arg0, arg0[0x70]);
+    SavePort_SelectChannel(((void *)((SavedPlayersStore *)arg0)->unk0), ((SavedPlayersStore *)arg0)->unk70);
     if (arg2 == 0) {
-        return MainSavePort_StartRead(*(void **)arg0, 9, (s32)(arg0 + arg0[0x70] * 0x9C40 + 0x72), 0x9C40);
+        return MainSavePort_StartRead(((void *)((SavedPlayersStore *)arg0)->unk0), 9, (s32)(((SavedPlayersStore *)arg0)->obj72 + ((SavedPlayersStore *)arg0)->unk70 * 0x9C40), 0x9C40);
     }
     return 0;
 }
@@ -1955,13 +1967,17 @@ void *PlayerSaveList_New(void *arg0) {
 }
 
 typedef struct PlayerSaveList {
-    /* 0000 */ u8 pad0[0x38];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x34];
     /* 0038 */ s32 unk38;
     /* 003C */ u8 obj3C[0x14E64];
     /* 14EA0 */ s32 unk14EA0;
-    /* 14EA4 */ u8 pad14EA4[0x8];
+    /* 14EA4 */ u8 unk14EA4;
+    /* 14EA5 */ u8 pad14EA5[0x3];
+    /* 14EA8 */ s32 unk14EA8;
     /* 14EAC */ u8 unk14EAC;
     /* 14EAD */ u8 unk14EAD;
+    /* 14EB0 */ s32 unk14EB0;
 } PlayerSaveList;
 /* Destroys the custom player saving task and its temporary array of two hundred players. */
 void *PlayerSaveList_Destroy(void *arg0, s32 arg1) {

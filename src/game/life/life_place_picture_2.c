@@ -1,5 +1,6 @@
 /* LifePastCheck, LifeCareerCheck and Life. Code from 0x49856C to 0x498B98 of ovl_main. */
 #include "common.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"

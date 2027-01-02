@@ -1,5 +1,6 @@
 /* BatterGradeRow. Code from 0xF0F4 to 0xF7B8 of ovl_main. */
 #include "common.h"
+#include "game/ui/batter_grade_row_data.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/pane.h"
@@ -229,7 +230,7 @@ void BatterGradeRow_SetPlayer(u8 *self, void *arg1, void *arg2) {
     s32 bits;
     ModeMatch_Get();
     bits = ((s32 (*)(void *))(u32)Injury_GetLoweredBatterAbilities)(arg2);
-    SurfBuilder_Clear(*(void **)(self + 0xe0));
+    SurfBuilder_Clear(((BatterGradeRow *)self)->unkE0);
     for (i = 0; i < 10; i++) {
         s32 id;
         s32 flag = 0;
@@ -256,19 +257,19 @@ void BatterGradeRow_SetPlayer(u8 *self, void *arg1, void *arg2) {
             s32 t = GradeIcon_GetPicture(r);
             f32 v[4] __attribute__((aligned(16)));
             Math_ClearVec4((struct Vec4f *)v);
-            if (*(s32 *)(self + 0xf4) == 0) {
+            if (((BatterGradeRow *)self)->unkF4 == 0) {
                 Math_CopyVec4_F118(v, (f32 *)&lbl_1_bss_0[i]);
-            } else if (*(s32 *)(self + 0xf4) == 1) {
+            } else if (((BatterGradeRow *)self)->unkF4 == 1) {
                 Math_CopyVec4_F118(v, (f32 *)&lbl_1_bss_E0[i]);
             }
-            ((void (*)(void *, s32, s16, s16))SurfBuilder_AddSurfAt)(*(void **)(self + 0xe0), t, v[0], v[1]);
+            ((void (*)(void *, s32, s16, s16))SurfBuilder_AddSurfAt)(((BatterGradeRow *)self)->unkE0, t, v[0], v[1]);
         }
     }
-    Picture_SetData(*(void **)(self + 0xdc), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(self + 0xe0)), 1)));
+    Picture_SetData(((BatterGradeRow *)self)->unkDC, (void *)((s32)SurfBuilder_Build((void *)((s32)((BatterGradeRow *)self)->unkE0), 1)));
     {
     s32 j;
     for (j = 0; j < 4; j++) {
-        void *obj = *(void **)(self + j * 4 + 0xe4);
+        void *obj = ((BatterGradeRow *)self)->unkE4[j];
         s32 n;
         switch (j) {
         case 0:

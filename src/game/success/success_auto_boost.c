@@ -1,5 +1,9 @@
 /* SuccessAutoBoost, SuccessBoostMenu and SuccessParam. Code from 0x201F30 to 0x2088F0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/player.h"
+#include "game/success/success_auto_boost_data.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"
@@ -216,27 +220,27 @@ extern "C" int Input_IsNextTabPressed(int);
 void SuccessParam_Init(void *arg0) {
     u8 *state = lbl_1_bss_BA58;
 
-    state[0x15E] = 0;
-    state[0x15F] = 0;
-    state[0x160] = 0;
-    state[0x161] = 0;
-    state[0x162] = 0;
-    state[0x159] = 0;
-    state[0x15A] = 0;
-    state[0x15B] = 0;
-    state[0x15C] = 0;
-    state[0x15D] = 0;
-    state[0x163] = 0;
-    state[0x164] = 0;
-    state[0x165] = 0;
-    state[0x157] = 0;
-    state[0x158] = 0;
-    *(u32 *)(state + 0x2B00) = 0;
-    *(u32 *)(state + 0x2B04) = 0;
-    *(u32 *)(state + 0x2B08) = 0;
-    *(u32 *)(state + 0x2B0C) = 0;
-    *(u32 *)(state + 0x2B10) = 0;
-    *(u16 *)(state + 0x2B14) = 0;
+    state[OFFSET_OF(SuccessState, unk157[7])] = 0;
+    state[OFFSET_OF(SuccessState, unk157[8])] = 0;
+    state[OFFSET_OF(SuccessState, unk157[9])] = 0;
+    state[OFFSET_OF(SuccessState, unk157[10])] = 0;
+    state[OFFSET_OF(SuccessState, unk157[11])] = 0;
+    state[OFFSET_OF(SuccessState, unk157[2])] = 0;
+    state[OFFSET_OF(SuccessState, unk157[3])] = 0;
+    state[OFFSET_OF(SuccessState, unk157[4])] = 0;
+    state[OFFSET_OF(SuccessState, unk157[5])] = 0;
+    state[OFFSET_OF(SuccessState, unk157[6])] = 0;
+    state[OFFSET_OF(SuccessState, unk157[12])] = 0;
+    state[OFFSET_OF(SuccessState, unk157[13])] = 0;
+    state[OFFSET_OF(SuccessState, unk157[14])] = 0;
+    state[OFFSET_OF(SuccessState, unk157)] = 0;
+    state[OFFSET_OF(SuccessState, unk157[1])] = 0;
+    *(u32 *)(state + OFFSET_OF(SuccessState, stock)) = 0;
+    *(u32 *)(state + OFFSET_OF(SuccessState, stock[1])) = 0;
+    *(u32 *)(state + OFFSET_OF(SuccessState, stock[2])) = 0;
+    *(u32 *)(state + OFFSET_OF(SuccessState, stock[3])) = 0;
+    *(u32 *)(state + OFFSET_OF(SuccessState, stock[4])) = 0;
+    *(u16 *)(state + OFFSET_OF(SuccessState, stock[5])) = 0;
     SuccessParam_SetTopSpeed((f32)Player_GetPitchSpeed(state), arg0, state);
 }
 
@@ -1381,25 +1385,25 @@ extern void Traits_SetPullHitter(void *, s32);
 /* Marks whether the player often pulls the ball. */
 void Player_SetPullHitterTrait(void *arg0, s32 arg1) {
     if (arg1) {
-        Traits_SetPullHitter((u8 *)arg0 + 0x7C, 1);
+        Traits_SetPullHitter(((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetPullHitter((u8 *)arg0 + 0x7C, 0);
+        Traits_SetPullHitter(((Player *)arg0)->traits, 0);
     }
 }
 
 /* Tells whether the player is better or worse in day games. */
 void Player_GetDayGameTrait(void *arg0, void *arg1) {
-    Traits_GetDayGame((s32)((char *)arg0 + 0x7C), arg1);
+    Traits_GetDayGame((s32)((Player *)arg0)->traits, arg1);
 }
 
 /* Tells whether the player is better or worse in the rain. */
 void Player_GetRainTrait(void *arg0, void *arg1) {
-    Traits_GetRain((s32)((char *)arg0 + 0x7C), arg1);
+    Traits_GetRain((s32)((Player *)arg0)->traits, arg1);
 }
 
 extern s32 Traits_GetReach(void *);
 s8 fn_1_203828(void *arg0) {
-    return Traits_GetReach((u8 *)arg0 + 0x7C);
+    return Traits_GetReach(((Player *)arg0)->traits);
 }
 
 #pragma dont_inline on
@@ -2142,7 +2146,7 @@ u8 SuccessParam_GetTopSpeedMph(void *arg0, u8 *arg1) {
 /* Raises the top pitch speed by some miles per hour. */
 void SuccessParam_AddTopSpeedMph(void *arg0, u8 *arg1, s32 arg2) {
     f32 d = arg2;
-    f32 *f = (f32 *)(arg1 + 0x2A28);
+    f32 *f = (f32 *)&((SuccessState *)arg1)->unk2A28;
     d *= 1.609344f;
     *f = *f + d;
     if (*f < 80.0f) {
@@ -2158,18 +2162,18 @@ void SuccessParam_AddTopSpeedMph(void *arg0, u8 *arg1, s32 arg2) {
 s32 SuccessParam_AddVitality(void *arg0, s32 arg1) {
     void *p;
     if (arg1 >= 0) {
-        s16 *p = (s16 *)(lbl_1_bss_BA58 + 0xE8);
+        s16 *p = (s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, player.vitality));
         if (p[0] >= p[1]) {
             return 0;
         }
     } else {
-        s16 *p = (s16 *)(lbl_1_bss_BA58 + 0xE8);
+        s16 *p = (s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, player.vitality));
         if (p[0] == 0) {
             return 0;
         }
     }
     {
-        s16 *p = (s16 *)(lbl_1_bss_BA58 + 0xE8);
+        s16 *p = (s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, player.vitality));
         s16 max = p[1];
         p[0] = p[0] + arg1;
         if (p[0] > max) {
@@ -2187,21 +2191,21 @@ s32 SuccessParam_AddVitality(void *arg0, s32 arg1) {
 s32 SuccessParam_AddMotivation(void *arg0, s32 arg1) {
     void *p;
     if (arg1 >= 0) {
-        if (*(s8 *)(lbl_1_bss_BA58 + 0x2A2C) >= 10) {
+        if ((s8)((SuccessState *)lbl_1_bss_BA58)->motivation >= 10) {
             return 0;
         }
     } else {
-        if (*(s8 *)(lbl_1_bss_BA58 + 0x2A2C) <= 1) {
+        if ((s8)((SuccessState *)lbl_1_bss_BA58)->motivation <= 1) {
             return 0;
         }
     }
-    *(s8 *)(lbl_1_bss_BA58 + 0x2A2C) += arg1;
-    if (*(s8 *)(lbl_1_bss_BA58 + 0x2A2C) > 10) {
-        *(s8 *)(lbl_1_bss_BA58 + 0x2A2C) = 10;
-    } else if (*(s8 *)(lbl_1_bss_BA58 + 0x2A2C) < 1) {
-        *(s8 *)(lbl_1_bss_BA58 + 0x2A2C) = 1;
+    *(s8 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, motivation)) += arg1;
+    if ((s8)((SuccessState *)lbl_1_bss_BA58)->motivation > 10) {
+        *(s8 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, motivation)) = 10;
+    } else if ((s8)((SuccessState *)lbl_1_bss_BA58)->motivation < 1) {
+        *(s8 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, motivation)) = 1;
     }
-    lbl_1_bss_BA58[0xE6] = 4 - (*(s8 *)(lbl_1_bss_BA58 + 0x2A2C) - 1) / 2;
+    ((SuccessState *)lbl_1_bss_BA58)->player.condition = 4 - (*(s8 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, motivation)) - 1) / 2;
     p = SuccessStatusPanel_Get();
     if (p != 0) {
         SuccessStatusPanel_Refresh(p);
@@ -2218,7 +2222,7 @@ s32 SuccessParam_ScaleByMotivation(void *arg0, s32 arg1) {
     if (arg1 <= 0) {
         return arg1;
     }
-    diff = *(s8 *)(lbl_1_bss_BA58 + 0x2A2C) - 5;
+    diff = (s8)((SuccessState *)lbl_1_bss_BA58)->motivation - 5;
     if (diff == 0) {
         return arg1;
     }
@@ -2330,23 +2334,23 @@ void SuccessParam_ApplyGear(void *arg0, u8 *a) {
 
 /* At the start of each week moves the counters: affection fades, days pass and the shop's goods are cleared. */
 void SuccessParam_StartWeek(void *arg0) {
-    if (lbl_1_bss_BA58[0x2C4A] == 1) {
-        if (*(s8 *)&lbl_1_bss_BA58[0x2D03] > 50) {
-            lbl_1_bss_BA58[0x2D03]--;
+    if (((SuccessState *)lbl_1_bss_BA58)->week == 1) {
+        if (*(s8 *)&((SuccessState *)lbl_1_bss_BA58)->affections[2] > 50) {
+            (*(u8 *)&((SuccessState *)lbl_1_bss_BA58)->affections[2])--;
         }
-        if (*(s8 *)&lbl_1_bss_BA58[0x2D02] > 50) {
-            lbl_1_bss_BA58[0x2D02]--;
+        if (*(s8 *)&((SuccessState *)lbl_1_bss_BA58)->affections[1] > 50) {
+            (*(u8 *)&((SuccessState *)lbl_1_bss_BA58)->affections[1])--;
         }
     }
-    if (*(s8 *)&lbl_1_bss_BA58[0x2D0D] > 0) {
-        lbl_1_bss_BA58[0x2D0D]--;
+    if (*(s8 *)&((SuccessState *)lbl_1_bss_BA58)->unk2D0D > 0) {
+        (*(u8 *)&((SuccessState *)lbl_1_bss_BA58)->unk2D0D)--;
     }
-    lbl_1_bss_BA58[0x2D11]++;
+    ((SuccessState *)lbl_1_bss_BA58)->unk2D11++;
     if (((s32 (*)())SuccessEvent_IsFlagSet)(0xD8) != 0) {
-        lbl_1_bss_BA58[0x2D08]--;
-    } else if (*(s8 *)&lbl_1_bss_BA58[0x2D08] > 0) {
-        lbl_1_bss_BA58[0x2D08]--;
-        if (*(s8 *)&lbl_1_bss_BA58[0x2D08] == 0) {
+        (*(u8 *)&((SuccessState *)lbl_1_bss_BA58)->unk2D08)--;
+    } else if (*(s8 *)&((SuccessState *)lbl_1_bss_BA58)->unk2D08 > 0) {
+        (*(u8 *)&((SuccessState *)lbl_1_bss_BA58)->unk2D08)--;
+        if (*(s8 *)&((SuccessState *)lbl_1_bss_BA58)->unk2D08 == 0) {
             SuccessEvent_SetFlag(0xD7);
         }
     }
@@ -2393,10 +2397,10 @@ extern "C" void *SuccessBoostMenu_Create(void *arg0, void *arg1) {
     extern void SuccessBoostMenu_ResetTrial(void *);
     s32 i;
     SuccessWindow_Create(arg0);
-    ((SuccessBoostMenu *)arg0)->vtable = ((u8 *)lbl_1_data_54A10);
-    SuccessState_Create((s32)((u8 *)arg0 + 0x83C));
-    M2C_FIELD(arg0, void **, 0x5C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    *(void * *)&((SuccessBoostMenu *)arg0)->window.task.vtbl = ((u8 *)lbl_1_data_54A10);
+    SuccessState_Create((s32)&((SuccessBoostMenu *)arg0)->successState);
+    ((SuccessBoostMenu *)arg0)->unk5C = arg1;
+    ((SuccessBoostMenu *)arg0)->successGamble = 0;
     ((SuccessBoostMenu *)arg0)->unk1E5 = 0;
     ((SuccessBoostMenu *)arg0)->unk76 = 0;
     ((SuccessBoostMenu *)arg0)->unk77 = 0;
@@ -2419,7 +2423,7 @@ void *SuccessBoostMenu_Destroy(void *arg0, int arg1) {
     extern void *gSuccessBoostMenu[];
     if (arg0 != 0) {
         gSuccessBoostMenu[0] = 0;
-        SuccessState_Destroy((u8 *)arg0 + 0x83C, -1);
+        SuccessState_Destroy(&((SuccessBoostMenu *)arg0)->successState, -1);
         SuccessWindow_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -2443,8 +2447,8 @@ public:
 void SuccessBoostMenu_ForgetChild(void *arg0, void *arg1) {
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (((void *(*)(void))Task_GetCaller)() == ((SuccessBoostMenu *)arg0)->unk60) {
-            ((SuccessBoostMenu *)arg0)->unk60 = 0;
+        if (((void *(*)(void))Task_GetCaller)() == ((SuccessBoostMenu *)arg0)->successGamble) {
+            ((SuccessBoostMenu *)arg0)->successGamble = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -2453,7 +2457,7 @@ void SuccessBoostMenu_ForgetChild(void *arg0, void *arg1) {
 #pragma cplusplus on
 /* Runs the boost screen through its steps. */
 extern "C" void SuccessBoostMenu_Update(void *arg0) {
-    switch (((SuccessBoostMenu *)arg0)->unk35) {
+    switch (*(s8 *)((u8 *)((SuccessBoostMenu *)arg0) + 0x35)) {
     case 0:
         if ((u32)fn_1_2054C0() == 1) ((V205374 *)arg0)->vf1C(1);
         break;
@@ -2486,15 +2490,15 @@ s32 SuccessBoostMenu_StartEntry(void *arg0) {
     u8 *p = arg0;
     SuccessBoostMenu_Build(arg0);
     SuccessBoostMenu_Slide(arg0, 1);
-    *(void **)(p + 0x64) = 0;
+    ((SuccessBoostMenu *)p)->unk64 = 0;
     if (SuccessItem_IsOwned(lbl_1_bss_E850, 0x6F) == 1 || SuccessItem_IsOwned(lbl_1_bss_E850, 0x70) == 1) {
-        *(void **)(p + 0x64) = ((u8 *)lbl_1_rodata_18B18);
+        ((SuccessBoostMenu *)p)->unk64 = ((u8 *)lbl_1_rodata_18B18);
     }
-    if (*(void **)(p + 0x64) != 0) {
-        FileList_Load(*(void **)(p + 0x64));
-        p[0x68] = 0;
+    if (((SuccessBoostMenu *)p)->unk64 != 0) {
+        FileList_Load(((SuccessBoostMenu *)p)->unk64);
+        ((SuccessBoostMenu *)p)->unk68 = 0;
     } else {
-        p[0x68] = 1;
+        ((SuccessBoostMenu *)p)->unk68 = 1;
     }
     return 1;
 }
@@ -2604,18 +2608,18 @@ s32 SuccessBoostMenu_ReadButtons(u8 *p) {
         return 1;
     }
     if (Input_IsNextTabPressed(0) != 0) {
-        (p + ((SuccessBoostMenu *)p)->unk74)[0x1BE] = (u8)((SuccessBoostMenu *)p)->unk40;
-        p[0x74]++;
+        (p + ((SuccessBoostMenu *)p)->unk74)[0x1BE] = (u8)((SuccessBoostMenu *)p)->window.unk40;
+        (*(u8 *)&((SuccessBoostMenu *)p)->unk74)++;
         if (((SuccessBoostMenu *)p)->unk74 >= 6) {
-            p[0x74] = 0;
+            ((SuccessBoostMenu *)p)->unk74 = 0;
         }
         SuccessBoostMenu_Refresh(p, 0);
         Sound_Post(0x1004);
     } else if (Input_IsPreviousTabPressed(0) != 0) {
-        (p + ((SuccessBoostMenu *)p)->unk74)[0x1BE] = (u8)((SuccessBoostMenu *)p)->unk40;
-        p[0x74]--;
+        (p + ((SuccessBoostMenu *)p)->unk74)[0x1BE] = (u8)((SuccessBoostMenu *)p)->window.unk40;
+        (*(u8 *)&((SuccessBoostMenu *)p)->unk74)--;
         if (((SuccessBoostMenu *)p)->unk74 < 0) {
-            p[0x74] = 5;
+            ((SuccessBoostMenu *)p)->unk74 = 5;
         }
         SuccessBoostMenu_Refresh(p, 0);
         Sound_Post(0x1004);
@@ -2717,11 +2721,11 @@ s32 SuccessBoostMenu_Buy(u8 *arg0) {
         Sound_Post(0x1001);
         return 2;
     }
-    ((SuccessBoostMenu *)arg0)->unk325A -= gSuccessBoostCosts[0];
-    ((SuccessBoostMenu *)arg0)->unk325C -= gSuccessBoostCosts[1];
-    ((SuccessBoostMenu *)arg0)->unk325E -= gSuccessBoostCosts[2];
-    ((SuccessBoostMenu *)arg0)->unk3262 -= gSuccessBoostCosts[3];
-    ((SuccessBoostMenu *)arg0)->unk3260 -= gSuccessBoostCosts[4];
+    ((SuccessBoostMenu *)arg0)->successState.experience[0] -= gSuccessBoostCosts[0];
+    ((SuccessBoostMenu *)arg0)->successState.experience[1] -= gSuccessBoostCosts[1];
+    ((SuccessBoostMenu *)arg0)->successState.experience[2] -= gSuccessBoostCosts[2];
+    ((SuccessBoostMenu *)arg0)->successState.experience[4] -= gSuccessBoostCosts[3];
+    ((SuccessBoostMenu *)arg0)->successState.experience[3] -= gSuccessBoostCosts[4];
     ((SuccessBoostMenu *)arg0)->unk1E4 = 1;
     Sound_Post(0x1001);
     SuccessBoostMenu_ApplyAbility(arg0);
@@ -2835,11 +2839,11 @@ void SuccessBoostMenu_Confirm(void) {
 /* Drops the changes and starts again from the real player. */
 extern "C" void SuccessBoostMenu_Undo(Unk205FD8 *arg0) {
     s32 v;
-    s8 c = *((s8 *)arg0 + 0x1C4);
+    s8 c = ((SuccessBoostMenu *)arg0)->unk1C4;
     v = SuccessBoostMenu_GetAbility(arg0, c);
     SuccessBoostMenu_ResetTrial(arg0);
     SuccessBoostMenu_ScrollToAbility(arg0, v);
-    *((u8 *)arg0 + 0x40) = *((u8 *)arg0 + 0x1C4);
+    ((SuccessBoostMenu *)arg0)->window.unk40 = ((SuccessBoostMenu *)arg0)->unk1C4;
     arg0->vf24();
     SuccessBoostMenu_Refresh(arg0, 2);
 }
@@ -2849,7 +2853,7 @@ extern "C" void SuccessBoostMenu_Undo(Unk205FD8 *arg0) {
 s32 SuccessBoostMenu_UpdateGamble(u8 *arg0) {
     if ((s8)((SuccessBoostMenu *)arg0)->unk79 == 0) {
         if (SuccessBoostMenu_IsGambleReady(arg0) == 1) {
-            *(s32 *)(arg0 + 0x60) = SuccessGamble_Open(arg0, ((SuccessBoostMenu *)arg0)->unk5C);
+            *(s32 *)&((SuccessBoostMenu *)arg0)->successGamble = SuccessGamble_Open(arg0, (s32)((SuccessBoostMenu *)arg0)->unk5C);
             ((SuccessBoostMenu *)arg0)->unk79 = ((SuccessBoostMenu *)arg0)->unk79 + 1;
         }
     } else if (SuccessGamble_Get() == 0) {
@@ -2865,36 +2869,36 @@ s32 SuccessGamble_ApplyResult(u8 *p, u32 swing) {
     s32 r;
     void *m;
     if (((s16 *)&gSuccessBoostCosts)[0] != 0) {
-        *(s16 *)(p + 0x325A) -= ((s16 *)&gSuccessBoostCosts)[0];
-        if (*(s16 *)(p + 0x325A) < 0) {
-            *(s16 *)(p + 0x325A) = 0;
+        ((SuccessBoostMenu *)p)->successState.experience[0] -= ((s16 *)&gSuccessBoostCosts)[0];
+        if (((SuccessBoostMenu *)p)->successState.experience[0] < 0) {
+            ((SuccessBoostMenu *)p)->successState.experience[0] = 0;
         }
     }
     if (((s16 *)&gSuccessBoostCosts)[1] != 0) {
-        *(s16 *)(p + 0x325C) -= ((s16 *)&gSuccessBoostCosts)[1];
-        if (*(s16 *)(p + 0x325C) < 0) {
-            *(s16 *)(p + 0x325C) = 0;
+        ((SuccessBoostMenu *)p)->successState.experience[1] -= ((s16 *)&gSuccessBoostCosts)[1];
+        if (((SuccessBoostMenu *)p)->successState.experience[1] < 0) {
+            ((SuccessBoostMenu *)p)->successState.experience[1] = 0;
         }
     }
     if (((s16 *)&gSuccessBoostCosts)[2] != 0) {
-        *(s16 *)(p + 0x325E) -= ((s16 *)&gSuccessBoostCosts)[2];
-        if (*(s16 *)(p + 0x325E) < 0) {
-            *(s16 *)(p + 0x325E) = 0;
+        ((SuccessBoostMenu *)p)->successState.experience[2] -= ((s16 *)&gSuccessBoostCosts)[2];
+        if (((SuccessBoostMenu *)p)->successState.experience[2] < 0) {
+            ((SuccessBoostMenu *)p)->successState.experience[2] = 0;
         }
     }
     if (((s16 *)&gSuccessBoostCosts)[3] != 0) {
-        *(s16 *)(p + 0x3262) -= ((s16 *)&gSuccessBoostCosts)[3];
-        if (*(s16 *)(p + 0x3262) < 0) {
-            *(s16 *)(p + 0x3262) = 0;
+        ((SuccessBoostMenu *)p)->successState.experience[4] -= ((s16 *)&gSuccessBoostCosts)[3];
+        if (((SuccessBoostMenu *)p)->successState.experience[4] < 0) {
+            ((SuccessBoostMenu *)p)->successState.experience[4] = 0;
         }
     }
     if (((s16 *)&gSuccessBoostCosts)[4] != 0) {
-        *(s16 *)(p + 0x3260) -= ((s16 *)&gSuccessBoostCosts)[4];
-        if (*(s16 *)(p + 0x3260) < 0) {
-            *(s16 *)(p + 0x3260) = 0;
+        ((SuccessBoostMenu *)p)->successState.experience[3] -= ((s16 *)&gSuccessBoostCosts)[4];
+        if (((SuccessBoostMenu *)p)->successState.experience[3] < 0) {
+            ((SuccessBoostMenu *)p)->successState.experience[3] = 0;
         }
     }
-    p[0x1E4] = 1;
+    ((SuccessBoostMenu *)p)->unk1E4 = 1;
     if (swing == 1) {
         SuccessBoostMenu_ApplyAbility(p);
     }
@@ -2904,11 +2908,11 @@ s32 SuccessGamble_ApplyResult(u8 *p, u32 swing) {
         if (Rand_Range(99) < 10) {
             r = 2;
             SuccessItem_Remove(lbl_1_bss_E850, 0x6F, -1);
-            ((s32 (*)())SuccessState_Copy)(p + 0x83C, lbl_1_bss_BA58);
+            ((s32 (*)())SuccessState_Copy)(&((SuccessBoostMenu *)p)->successState, lbl_1_bss_BA58);
         }
     } else {
         SuccessItem_Remove(lbl_1_bss_E850, 0x70, -1);
-        ((s32 (*)())SuccessState_Copy)(p + 0x83C, lbl_1_bss_BA58);
+        ((s32 (*)())SuccessState_Copy)(&((SuccessBoostMenu *)p)->successState, lbl_1_bss_BA58);
         r = SuccessItem_IsOwned(lbl_1_bss_E850, 0x70) == 1;
     }
     SuccessBoostMenu_Refresh(p, 2);
@@ -2922,12 +2926,12 @@ s32 SuccessGamble_ApplyResult(u8 *p, u32 swing) {
 /* Prepares the choice of an ability to raise by itself. */
 void *SuccessAutoBoost_Create(void *arg0) {
     lbl_1_bss_93F2 = 0;
-    *(u16 *)(lbl_1_bss_BA58 + 0x2D3E) = 0;
-    *(u16 *)(lbl_1_bss_BA58 + 0x2D38) = 0;
-    *(u16 *)(lbl_1_bss_BA58 + 0x2D3A) = 0;
-    *(u16 *)(lbl_1_bss_BA58 + 0x2D40) = 0;
-    *(u16 *)(lbl_1_bss_BA58 + 0x2D42) = 0;
-    *(u16 *)(lbl_1_bss_BA58 + 0x2D44) = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[5] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[2] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[3] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[6] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[7] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[8] = 0;
     return arg0;
 }
 
@@ -2963,7 +2967,7 @@ s32 SuccessAutoBoost_Run(u8 *arg0) {
         if (i > 2) {
             i = 0;
         }
-        arg0[0x40] = i;
+        ((SuccessAutoBoost *)arg0)->unk40 = i;
         SuccessAutoBoost_RatePitching((s16 *)arg0);
         if (SuccessAutoBoost_PickPitchingAbility(arg0) == 1) {
             result = SuccessAutoBoost_Apply(arg0);
@@ -3001,18 +3005,18 @@ u32 SuccessAutoBoost_PickBattingAbility(void * arg0) {
     s32 i;
     s16 *p = (s16 *)arg0;
     k = ((u8)Player_GetMainPosition(lbl_1_bss_BA58) - 2) % 8;
-    v = ((u8 *)lbl_1_rodata_18B28)[lbl_1_bss_BA58[0x2A1C] % 10];
+    v = ((u8 *)lbl_1_rodata_18B28)[((SuccessState *)lbl_1_bss_BA58)->unk2A1C % 10];
     if (v > 4) {
         v = 0;
     }
-    pct = p[1] * 100 / 210;
+    pct = ((SuccessAutoBoost *)p)->unk0[1] * 100 / 210;
     r = Rand_Range(39);
     for (i = 0; i < 40; i++) {
         e = &((Row *)lbl_1_data_54B18)[r];
         r++;
         r %= 40;
         if (e->id != 0 && pct >= e->need[k] && Rand_Range(99) < e->odds[v][k]) {
-            p[0] = e->id;
+            ((SuccessAutoBoost *)p)->unk0[0] = e->id;
             return SuccessAutoBoost_Pay(p, 0, 2);
         }
     }
@@ -3035,7 +3039,7 @@ void SuccessAutoBoost_PickBattingBasic(void *arg0) {
     for (i = 0; i < 7; i++) {
         p->x32[i] = row[i];
     }
-    switch (lbl_1_bss_BA58[0x2A1C]) {
+    switch (((SuccessState *)lbl_1_bss_BA58)->unk2A1C) {
     case 5:
         p->x32[3] += 15;
         p->x32[2] -= 10;
@@ -3084,62 +3088,62 @@ s32 SuccessAutoBoost_FindBattingGap(s16 *p) {
     s32 k = 0;
     s32 best = -1;
     s32 d;
-    d = p[0x36 / 2] - p[0x20 / 2];
+    d = ((SuccessAutoBoost *)p)->unk0[0x36 / 2] - ((SuccessAutoBoost *)p)->unk0[0x20 / 2];
     if (d > best) {
         best = d;
         k = 3;
     }
-    d = p[0x32 / 2] - p[0x1C / 2];
+    d = ((SuccessAutoBoost *)p)->unk0[0x32 / 2] - ((SuccessAutoBoost *)p)->unk0[0x1C / 2];
     if (d > best) {
         best = d;
         k = 1;
     }
-    d = p[0x34 / 2] - p[0x1E / 2];
+    d = ((SuccessAutoBoost *)p)->unk0[0x34 / 2] - ((SuccessAutoBoost *)p)->unk0[0x1E / 2];
     if (d > best) {
         best = d;
         k = 2;
     }
-    d = p[0x38 / 2] - p[0x22 / 2];
+    d = ((SuccessAutoBoost *)p)->unk0[0x38 / 2] - ((SuccessAutoBoost *)p)->unk0[0x22 / 2];
     if (d > best) {
         best = d;
         k = 4;
     }
-    d = p[0x3A / 2] - p[0x24 / 2];
+    d = ((SuccessAutoBoost *)p)->unk0[0x3A / 2] - ((SuccessAutoBoost *)p)->unk0[0x24 / 2];
     if (d > best) {
         best = d;
         k = 5;
     }
-    d = p[0x3C / 2] - p[0x26 / 2];
+    d = ((SuccessAutoBoost *)p)->unk0[0x3C / 2] - ((SuccessAutoBoost *)p)->unk0[0x26 / 2];
     if (d > best) {
         best = d;
         k = 6;
     }
-    d = p[0x3E / 2] - p[0x28 / 2];
+    d = ((SuccessAutoBoost *)p)->unk0[0x3E / 2] - ((SuccessAutoBoost *)p)->unk0[0x28 / 2];
     if (d > best) {
         best = d;
         k = 7;
     }
     switch (k) {
     case 3:
-        p[0x20 / 2] = 100;
+        ((SuccessAutoBoost *)p)->unk0[0x20 / 2] = 100;
         break;
     case 1:
-        p[0x1C / 2] = 100;
+        ((SuccessAutoBoost *)p)->unk0[0x1C / 2] = 100;
         break;
     case 2:
-        p[0x1E / 2] = 100;
+        ((SuccessAutoBoost *)p)->unk0[0x1E / 2] = 100;
         break;
     case 4:
-        p[0x22 / 2] = 100;
+        ((SuccessAutoBoost *)p)->unk0[0x22 / 2] = 100;
         break;
     case 5:
-        p[0x24 / 2] = 100;
+        ((SuccessAutoBoost *)p)->unk0[0x24 / 2] = 100;
         break;
     case 6:
-        p[0x26 / 2] = 100;
+        ((SuccessAutoBoost *)p)->unk0[0x26 / 2] = 100;
         break;
     case 7:
-        p[0x28 / 2] = 100;
+        ((SuccessAutoBoost *)p)->unk0[0x28 / 2] = 100;
         break;
     }
     return k;
@@ -3157,18 +3161,18 @@ u32 SuccessAutoBoost_PickPitchingAbility(void * arg0) {
     s32 r;
     s32 i;
     s16 *p = (s16 *)arg0;
-    v = ((u8 *)lbl_1_rodata_18B28)[lbl_1_bss_BA58[0x2A1C] % 10];
+    v = ((u8 *)lbl_1_rodata_18B28)[((SuccessState *)lbl_1_bss_BA58)->unk2A1C % 10];
     if (v > 3) {
         v = 0;
     }
-    pct = p[2] * 100 / 120;
+    pct = ((SuccessAutoBoost *)p)->unk0[2] * 100 / 120;
     r = Rand_Range(20);
     for (i = 0; i < 21; i++) {
         e = &((Row *)lbl_1_data_552E8)[r];
         r++;
         r %= 21;
         if (e->id != 0 && pct >= e->need[v] && Rand_Range(99) < e->odds[v]) {
-            p[0] = e->id;
+            ((SuccessAutoBoost *)p)->unk0[0] = e->id;
             return SuccessAutoBoost_Pay(p, 0, 0);
         }
     }
@@ -3185,23 +3189,23 @@ void SuccessAutoBoost_PickPitchingBasic(void *arg0) {
     s32 i;
     u8 *row;
     s32 n;
-    p[0x15] = p[0xA] * 100 / p[2];
-    p[0x16] = p[0xB] * 100 / p[2];
-    p[0x17] = p[0xC] * 100 / p[2];
-    p[0x18] = p[0xD] * 100 / p[2];
-    v = ((u8 *)lbl_1_rodata_18B28)[lbl_1_bss_BA58[0x2A1C] % 10];
+    ((SuccessAutoBoost *)p)->unk0[21] = ((SuccessAutoBoost *)p)->unk0[10] * 100 / ((SuccessAutoBoost *)p)->unk0[2];
+    ((SuccessAutoBoost *)p)->unk0[22] = ((SuccessAutoBoost *)p)->unk0[11] * 100 / ((SuccessAutoBoost *)p)->unk0[2];
+    ((SuccessAutoBoost *)p)->unk0[23] = ((SuccessAutoBoost *)p)->unk0[12] * 100 / ((SuccessAutoBoost *)p)->unk0[2];
+    ((SuccessAutoBoost *)p)->unk0[24] = ((SuccessAutoBoost *)p)->unk0[13] * 100 / ((SuccessAutoBoost *)p)->unk0[2];
+    v = ((u8 *)lbl_1_rodata_18B28)[((SuccessState *)lbl_1_bss_BA58)->unk2A1C % 10];
     if (v > 3) {
         v = 0;
     }
-    row = (u8 *)lbl_1_data_54AB8 + ((u8 *)p)[0x40] * 32 + v * 8;
-    if (p[2] >= 0x68) {
+    row = (u8 *)lbl_1_data_54AB8 + ((SuccessAutoBoost *)p)->unk40 * 32 + v * 8;
+    if (((SuccessAutoBoost *)p)->unk0[2] >= 0x68) {
         n = 2;
     } else {
-        n = p[2] >= 0x34 ? 3 : 4;
+        n = ((SuccessAutoBoost *)p)->unk0[2] >= 0x34 ? 3 : 4;
     }
     for (i = 0; i < n; i++) {
-        p[0] = ((s32 (*)())SuccessAutoBoost_FindPitchingGap)(p, row);
-        if (p[0] == 0) {
+        ((SuccessAutoBoost *)p)->unk0[0] = ((s32 (*)())SuccessAutoBoost_FindPitchingGap)(p, row);
+        if (((SuccessAutoBoost *)p)->unk0[0] == 0) {
             break;
         }
         if (SuccessAutoBoost_Pay(p, 0, 0) == 1u) {
@@ -3217,38 +3221,38 @@ s32 SuccessAutoBoost_FindPitchingGap(u8 *arg0, s16 *arg1) {
     s32 best = -1;
     s32 diff;
 
-    diff = arg1[0] - *(s16 *)(arg0 + 0x2A);
+    diff = arg1[0] - ((SuccessAutoBoost *)arg0)->unk0[21];
     if (diff > best) {
         best = diff;
         result = 0x2F;
     }
-    diff = arg1[1] - *(s16 *)(arg0 + 0x2C);
+    diff = arg1[1] - ((SuccessAutoBoost *)arg0)->unk0[22];
     if (diff > best) {
         best = diff;
         result = 0x30;
     }
-    diff = arg1[2] - *(s16 *)(arg0 + 0x2E);
+    diff = arg1[2] - ((SuccessAutoBoost *)arg0)->unk0[23];
     if (diff > best) {
         best = diff;
         result = 0x31;
     }
-    diff = arg1[3] - *(s16 *)(arg0 + 0x30);
-    if (*(s16 *)(lbl_1_bss_BA58 + 0x2D3E) == 0 && diff > best) {
+    diff = arg1[3] - ((SuccessAutoBoost *)arg0)->unk0[24];
+    if (((SuccessState *)lbl_1_bss_BA58)->eventValues[5] == 0 && diff > best) {
         result = SuccessAutoBoost_PickBreakingBall(arg0);
     }
     switch (result) {
     case 0x2F:
-        *(s16 *)(arg0 + 0x2A) = 100;
+        ((SuccessAutoBoost *)arg0)->unk0[21] = 100;
         break;
     case 0x30:
-        *(s16 *)(arg0 + 0x2C) = 100;
+        ((SuccessAutoBoost *)arg0)->unk0[22] = 100;
         break;
     case 0x31:
-        *(s16 *)(arg0 + 0x2E) = 100;
+        ((SuccessAutoBoost *)arg0)->unk0[23] = 100;
         break;
     default:
         if (result != 0) {
-            *(s16 *)(arg0 + 0x30) = 100;
+            ((SuccessAutoBoost *)arg0)->unk0[24] = 100;
         }
         break;
     }
@@ -3263,10 +3267,10 @@ extern s32 SuccessAutoBoost_PickNewPitch(void *arg0);
 extern u8 Player_GetThrowingHand(void *);
 extern u8 Player_GetPitchType(void *, int);
 static inline s32 Less206D1C(u8 *p) {
-    return Rand_Range(0x63) < *(s8 *)(p + 0x42) * 15;
+    return Rand_Range(0x63) < ((SuccessAutoBoost *)p)->unk42 * 15;
 }
 static inline s32 Chk2_206D1C(u8 *p) {
-    if (*(s8 *)(p + 0x42) >= 14 || Rand_Range(0x63) < *(s8 *)(p + 0x42) * 4) {
+    if (((SuccessAutoBoost *)p)->unk42 >= 14 || Rand_Range(0x63) < ((SuccessAutoBoost *)p)->unk42 * 4) {
         return 1;
     }
     return 0;
@@ -3277,11 +3281,6 @@ static inline s32 Chk206D1C(s32 a, s32 max, s32 n) {
     }
     return 0;
 }
-typedef struct SuccessAutoBoost {
-    /* 0000 */ u8 pad0[0x41];
-    /* 0041 */ s8 unk41;
-    /* 0042 */ s8 unk42;
-} SuccessAutoBoost;
 /* Chooses which breaking ball to improve or whether to learn a new one. */
 s32 SuccessAutoBoost_PickBreakingBall(u8 *self_) {
     s32 r;
@@ -3459,12 +3458,12 @@ s32 SuccessAutoBoost_Pay(s16 * arg0_, s32 mode, s32 k) {
     gSuccessBoostCosts[2] = 0;
     gSuccessBoostCosts[3] = 0;
     gSuccessBoostCosts[4] = 0;
-    if (SuccessBoost_CalcCost(k, p[0], lbl_1_bss_BA58) <= 0) {
-        p[0] = 0;
+    if (SuccessBoost_CalcCost(k, ((SuccessAutoBoost *)p)->unk0[0], lbl_1_bss_BA58) <= 0) {
+        ((SuccessAutoBoost *)p)->unk0[0] = 0;
         return 0;
     }
     if (SuccessBoost_CalcMissing(lbl_1_bss_BA58) != 0) {
-        p[0] = 0;
+        ((SuccessAutoBoost *)p)->unk0[0] = 0;
         return 0;
     }
     if (mode == 0) {
@@ -3488,34 +3487,34 @@ s32 SuccessAutoBoost_RatePower(void *arg0, s32 arg1);
 /* Gives points to each basic batting ability and adds them up. */
 void SuccessAutoBoost_RateBatting(s16 *arg0) {
     s32 sum;
-    arg0[0] = 0;
-    arg0[3] = SuccessAutoBoost_RateTrajectory(arg0, Player_GetTrajectory(lbl_1_bss_BA58));
-    arg0[4] = SuccessAutoBoost_RateContact(arg0, Player_GetContact(lbl_1_bss_BA58));
-    arg0[5] = SuccessAutoBoost_RatePower(arg0, Player_GetPower(lbl_1_bss_BA58));
-    arg0[6] = SuccessAutoBoost_RateLevel(arg0, Player_GetRunSpeed(lbl_1_bss_BA58));
-    arg0[7] = SuccessAutoBoost_RateLevel(arg0, Player_GetArmStrength(lbl_1_bss_BA58));
-    arg0[8] = SuccessAutoBoost_RateLevel(arg0, Player_GetFielding(lbl_1_bss_BA58));
-    arg0[9] = SuccessAutoBoost_RateLevel(arg0, Player_GetErrorResistance(lbl_1_bss_BA58));
-    sum = arg0[3] + arg0[4] + arg0[5] + arg0[6] + arg0[7] + arg0[8] + arg0[9];
+    ((SuccessAutoBoost *)arg0)->unk0[0] = 0;
+    ((SuccessAutoBoost *)arg0)->unk0[3] = SuccessAutoBoost_RateTrajectory(arg0, Player_GetTrajectory(lbl_1_bss_BA58));
+    ((SuccessAutoBoost *)arg0)->unk0[4] = SuccessAutoBoost_RateContact(arg0, Player_GetContact(lbl_1_bss_BA58));
+    ((SuccessAutoBoost *)arg0)->unk0[5] = SuccessAutoBoost_RatePower(arg0, Player_GetPower(lbl_1_bss_BA58));
+    ((SuccessAutoBoost *)arg0)->unk0[6] = SuccessAutoBoost_RateLevel(arg0, Player_GetRunSpeed(lbl_1_bss_BA58));
+    ((SuccessAutoBoost *)arg0)->unk0[7] = SuccessAutoBoost_RateLevel(arg0, Player_GetArmStrength(lbl_1_bss_BA58));
+    ((SuccessAutoBoost *)arg0)->unk0[8] = SuccessAutoBoost_RateLevel(arg0, Player_GetFielding(lbl_1_bss_BA58));
+    ((SuccessAutoBoost *)arg0)->unk0[9] = SuccessAutoBoost_RateLevel(arg0, Player_GetErrorResistance(lbl_1_bss_BA58));
+    sum = ((SuccessAutoBoost *)arg0)->unk0[3] + ((SuccessAutoBoost *)arg0)->unk0[4] + ((SuccessAutoBoost *)arg0)->unk0[5] + ((SuccessAutoBoost *)arg0)->unk0[6] + ((SuccessAutoBoost *)arg0)->unk0[7] + ((SuccessAutoBoost *)arg0)->unk0[8] + ((SuccessAutoBoost *)arg0)->unk0[9];
     if (sum > 0xD2) {
         sum = 0xD2;
     }
-    arg0[1] = sum;
+    ((SuccessAutoBoost *)arg0)->unk0[1] = sum;
 }
 
 /* Gives points to speed, control, stamina and breaking balls and adds them up. */
 void SuccessAutoBoost_RatePitching(s16 *arg0) {
     s32 sum;
-    arg0[0] = 0;
-    arg0[10] = SuccessAutoBoost_RateSpeed(arg0, Player_GetPitchSpeed(lbl_1_bss_BA58));
-    arg0[11] = SuccessAutoBoost_RateControl(arg0, Player_GetControl(lbl_1_bss_BA58));
-    arg0[12] = SuccessAutoBoost_RateStamina(arg0, Player_GetStamina(lbl_1_bss_BA58));
-    arg0[13] = SuccessAutoBoost_RateBreakingBalls(arg0);
-    sum = arg0[10] + arg0[11] + arg0[12] + arg0[13];
+    ((SuccessAutoBoost *)arg0)->unk0[0] = 0;
+    ((SuccessAutoBoost *)arg0)->unk0[10] = SuccessAutoBoost_RateSpeed(arg0, Player_GetPitchSpeed(lbl_1_bss_BA58));
+    ((SuccessAutoBoost *)arg0)->unk0[11] = SuccessAutoBoost_RateControl(arg0, Player_GetControl(lbl_1_bss_BA58));
+    ((SuccessAutoBoost *)arg0)->unk0[12] = SuccessAutoBoost_RateStamina(arg0, Player_GetStamina(lbl_1_bss_BA58));
+    ((SuccessAutoBoost *)arg0)->unk0[13] = SuccessAutoBoost_RateBreakingBalls(arg0);
+    sum = ((SuccessAutoBoost *)arg0)->unk0[10] + ((SuccessAutoBoost *)arg0)->unk0[11] + ((SuccessAutoBoost *)arg0)->unk0[12] + ((SuccessAutoBoost *)arg0)->unk0[13];
     if (sum > 0x78) {
         sum = 0x78;
     }
-    arg0[2] = sum;
+    ((SuccessAutoBoost *)arg0)->unk0[2] = sum;
 }
 
 /* Rates contact from 0 to 30. */
@@ -3844,9 +3843,9 @@ s16 SuccessAutoBoost_RateBreakingBalls(void *arg0) {
             }
         }
     }
-    ((u8 *)arg0)[0x42] = total;
+    ((SuccessAutoBoost *)arg0)->unk42 = total;
     total *= count;
-    ((u8 *)arg0)[0x41] = count;
+    ((SuccessAutoBoost *)arg0)->unk41 = count;
     total /= 2;
     if (total > 30) {
         total = 30;
@@ -3959,7 +3958,7 @@ u8 lbl_1_data_553F8[4][9] = {
 s32 SuccessAutoBoost_Apply(void *arg0) {
     s16 *p = (s16 *)arg0;
     s32 r = 0;
-    s32 id = p[0];
+    s32 id = ((SuccessAutoBoost *)p)->unk0[0];
     switch ((u32)id) {
     case 1:
         r = 1;
@@ -4547,8 +4546,8 @@ void SuccessAutoBoost_RaisePitch(void *arg0, s32 slot, u32 id) {
     if (count < limit) {
         Player_SetPitchLevel(lbl_1_bss_BA58, (u8)slot, (u8)(count + 1));
     }
-    if (*(s16 *)(lbl_1_bss_BA58 + 0x2D3E) == 0) {
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D3E) = count + 1;
+    if (((SuccessState *)lbl_1_bss_BA58)->eventValues[5] == 0) {
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[5] = count + 1;
     }
 }
 

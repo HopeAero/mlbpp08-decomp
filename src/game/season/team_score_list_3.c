@@ -1,5 +1,7 @@
 /* TirednessRules, TeamFigureRow and TeamFigureList. Code from 0x5BE6D0 to 0x5BF4F0 of ovl_main. */
 #include "common.h"
+#include "game/roster/block_list.h"
+#include "game/league/team_figure_store_data.h"
 #include "game/match/match_state.h"
 #include "game/season/types.h"
 #include "engine/memory.h"
@@ -338,10 +340,10 @@ int TeamFigureList_Push(void *arg0) {
 }
 
 int TeamFigureStore_Push(void *arg0) {
-    TeamFigureRow_Copy((char *)*(void **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 0x30 + 12);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    *(s32 *)((char *)arg0 + 0xc) += 1;
-    if (*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    TeamFigureRow_Copy((char *)*(void **)&((TeamFigureStore *)arg0)->unk18 + ((TeamFigureStore *)arg0)->unkC * 0x30 + 12);
+    ((TeamFigureStore *)arg0)->unk4 += 1;
+    ((TeamFigureStore *)arg0)->unkC += 1;
+    if (((TeamFigureStore *)arg0)->unkC >= 0x40) {
         TeamFigureStore_AddChunk(arg0);
     }
     return 1;
@@ -356,12 +358,12 @@ int TeamFigureStore_AddChunk(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    (*(void **)&((ListBlock *)node)->prev) = ((TeamFigureStore *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((TeamFigureStore *)arg0)->obj10;
+    *(void **)((char *)*(void **)&((TeamFigureStore *)arg0)->unk18 + 4) = node;
+    ((TeamFigureStore *)arg0)->unk18 = node;
+    ((TeamFigureStore *)arg0)->unk8 += 1;
+    ((TeamFigureStore *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -412,7 +414,7 @@ void TirednessRules_RefillAllEnergy(void) {
     ConditionMap_CreateSnapshot(a);
     for (ConditionMap_GetFirst(&b, a); ConditionMap_ArePositionsDifferent(&b, (ConditionMap_GetEnd(&c, a), &c)); ConditionMap_AdvancePosition(&b)) {
         s32 m = (s32)SeasonTuning_GetValue(0, 0);
-        Condition_SetEnergy((Unk5C15B0 *)(*(u8 **)(ConditionMap_GetEntryAtPosition(&b) + 4) + 4), m);
+        Condition_SetEnergy((Condition *)(*(u8 **)(ConditionMap_GetEntryAtPosition(&b) + 4) + 4), m);
     }
     ConditionMap_Destroy(a, -1);
 }
@@ -434,7 +436,7 @@ extern "C" void TirednessRules_RecoverAll(Obj5BEFD4 *arg0) {
         p = *(u8 **)(ConditionMap_GetEntryAtPosition(&b) + 4) + 4;
         if (Roster_IsPlayerInMinors((void *)(*(u16 *)ConditionMap_GetEntryAtPosition(&b))) != 0) {
             if (arg0->vf18() != 0) {
-                Condition_AddEnergy((Unk5C15B0 *)p, m);
+                Condition_AddEnergy((Condition *)p, m);
             }
         }
         id = *(u16 *)ConditionMap_GetEntryAtPosition(&b);
@@ -524,7 +526,7 @@ void Player_AddEnergy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         void *p = Player_FindConditionEntry(arg0);
         if (p != 0) {
-            Condition_AddEnergy((Unk5C15B0 *)((u8 *)p + 4), arg1);
+            Condition_AddEnergy((Condition *)((u8 *)p + 4), arg1);
         }
     }
 }

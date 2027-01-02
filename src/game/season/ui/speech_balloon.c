@@ -1,5 +1,6 @@
 /* SpeechBalloon. Code from 0x5A7108 to 0x5A7490 of ovl_main. */
 #include "common.h"
+#include "game/season/speech_balloon_data.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/scene/node.h"
@@ -97,40 +98,40 @@ extern "C" f64 cos(f64);
 extern f32 lbl_1_data_14DEB0;
 extern u32 lbl_1_bss_1ED30[];
 extern "C" void SpeechBalloon_StepPulse(u8 *self) {
-    s32 n = ++*(s32 *)(self + 0xE8);
+    s32 n = ++((SpeechBalloon *)self)->unkE8;
     f32 t;
     f32 v = 0.0f;
-    t = (f32)n / (f32)*(s32 *)(self + 0xE4);
+    t = (f32)n / (f32)*(s32 *)&((SpeechBalloon *)self)->unkE4;
     if (((u8 *)lbl_1_bss_1ED30)[0]) {
         v = lbl_1_data_14DEB4 + (lbl_1_data_14DEB0 - lbl_1_data_14DEB4) * (f32)((f64 (*)(f64))sin)(3.1415927f * t);
     } else {
         v = (f32)((f64 (*)(f64))cos)(3.1415927f * t + 4.712389f);
         v = lbl_1_data_14DEB4 + v * (lbl_1_data_14DEB0 - lbl_1_data_14DEB4);
     }
-    Pane_SetScaleXY(*(void **)(self + 0xF4), v, v);
-    if (((f32 (*)(void *))Pane_GetScaleX)(*(void **)(self + 0xF4)) <= lbl_1_data_14DEB4) {
-        Pane_SetScaleXY(*(void **)(self + 0xF4), lbl_1_data_14DEB4, lbl_1_data_14DEB4);
-        *(s32 *)(self + 0xE8) = 0;
-        if (*(void **)(self + 0xF0) && !TextWindow_IsInState(*(void **)(self + 0xF0), 1)) {
-            *(s32 *)(self + 0x108) = 0;
-        } else if (!*(u8 *)(self + 0xEC) || *(s32 *)(self + 0xE0) == 1) {
-            *(s32 *)(self + 0x108) = 0;
+    Pane_SetScaleXY(((SpeechBalloon *)self)->unkF4, v, v);
+    if (((f32 (*)(void *))Pane_GetScaleX)(((SpeechBalloon *)self)->unkF4) <= lbl_1_data_14DEB4) {
+        Pane_SetScaleXY(((SpeechBalloon *)self)->unkF4, lbl_1_data_14DEB4, lbl_1_data_14DEB4);
+        ((SpeechBalloon *)self)->unkE8 = 0;
+        if (((SpeechBalloon *)self)->unkF0 && !TextWindow_IsInState(((SpeechBalloon *)self)->unkF0, 1)) {
+            ((SpeechBalloon *)self)->unk108 = 0;
+        } else if (!((SpeechBalloon *)self)->unkEC || ((SpeechBalloon *)self)->unkE0 == 1) {
+            ((SpeechBalloon *)self)->unk108 = 0;
         }
     }
 }
 #pragma fp_contract reset
 
 extern "C" void SpeechBalloon_StopPulse(void *arg0) {
-    Pane_SetScaleXY(*(void **)((char *)arg0 + 0xF4), lbl_1_data_14DEB4, lbl_1_data_14DEB4);
-    *(s32 *)((char *)arg0 + 0x108) = 0;
+    Pane_SetScaleXY(((SpeechBalloon *)arg0)->unkF4, lbl_1_data_14DEB4, lbl_1_data_14DEB4);
+    ((SpeechBalloon *)arg0)->unk108 = 0;
 }
 
 extern "C" void SpeechBalloon_StepWait(void *arg0) {
-    void *p = *(void **)((char *)arg0 + 0xF0);
+    void *p = ((SpeechBalloon *)arg0)->unkF0;
     if (p != 0 && TextWindow_IsInState(p, 1) != 0) {
         if (((VObj5A6F90 *)arg0)->vf44() == 0) {
-            *(s32 *)((char *)arg0 + 0xE8) = 0;
-            *(s32 *)((char *)arg0 + 0x108) = 1;
+            ((SpeechBalloon *)arg0)->unkE8 = 0;
+            ((SpeechBalloon *)arg0)->unk108 = 1;
         }
     }
 }
@@ -157,11 +158,11 @@ extern "C" void SpeechBalloon_SetKind(Obj5A7008 *arg0, u32 arg1) {
         p = (Obj5A7008 *)((u8 *)p + 4);
     }
     if ((s32)arg1 == 1) {
-        *(s32 *)((char *)arg0 + 0x10C) = 0;
-        *(s32 *)((char *)arg0 + 0xE4) = (s32)lbl_1_data_14DEB8[0];
+        ((SpeechBalloon *)arg0)->unk10C = 0;
+        ((SpeechBalloon *)arg0)->unkE4 = (s32)lbl_1_data_14DEB8[0];
     } else {
-        *(s32 *)((char *)arg0 + 0x10C) = 1;
-        *(s32 *)((char *)arg0 + 0xE4) = (s32)lbl_1_data_14DEB8[1];
+        ((SpeechBalloon *)arg0)->unk10C = 1;
+        ((SpeechBalloon *)arg0)->unkE4 = (s32)lbl_1_data_14DEB8[1];
     }
     SeasonLayout_GetPicturePosition(pos, FILE_season_parts_character_spout, lbl_1_data_14DEA0[arg1]);
     Pane_SetPos(arg0->mF4, pos);
@@ -170,12 +171,12 @@ extern "C" void SpeechBalloon_SetKind(Obj5A7008 *arg0, u32 arg1) {
 
 void SpeechBalloon_SetMessage(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    M2C_FIELD(arg0, s32 *, 0xF0) = arg1;
+    *(s32 *)&((SpeechBalloon *)arg0)->unkF0 = arg1;
 }
 
 void SpeechBalloon_SetPulseSpeed(void *arg0, s32 arg1) {
-    *(s32 *)((char *)arg0 + 0x10C) = arg1;
-    *(s32 *)((char *)arg0 + 0xE4) = (s32)lbl_1_data_14DEB8[arg1];
+    ((SpeechBalloon *)arg0)->unk10C = arg1;
+    ((SpeechBalloon *)arg0)->unkE4 = (s32)lbl_1_data_14DEB8[arg1];
 }
 
 #pragma cplusplus on

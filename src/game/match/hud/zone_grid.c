@@ -18,16 +18,17 @@
 
 /* Zone Grid: 0xB40 bytes. */
 typedef struct ZoneGrid {
-    /* 0000 */ u8 pad0[0x38];
+    /* 000 */ void *unk0;
+    u8 pad4[0x34];
     /* 0038 */ s32 unk38;
     /* 03C */ u8 unk3C;
     /* 003D */ u8 pad3D[0x3];
-    /* 0040 */ u8 obj40[0x6C];
+    /* 0040 */ u8 listCursor[0x6C];
     /* 00AC */ s32 unkAC;
     /* 00B0 */ s32 unkB0;
     /* 00B4 */ void *unkB4;
     /* 00B8 */ u8 padB8[0x8];
-    /* 00C0 */ u8 objC0[0x100];
+    /* 00C0 */ u8 picture[0x100];
     /* 01C0 */ void *unk1C0;
     /* 01C4 */ u8 pad1C4[0x5C];
     /* 0220 */ u8 obj220[0x900];
@@ -878,9 +879,9 @@ extern "C" void *ZoneGrid_Create(void *arg0, s32 arg1, s32 arg2, f32 arg3, f32 a
     ((ZoneGrid *)p)->unk38 = arg1;
     *(void **)arg0 = lbl_1_data_88F0;
     ((ZoneGrid *)p)->unk3C = arg2;
-    ListCursor_Create(((ZoneGrid *)p)->obj40);
+    ListCursor_Create(((ZoneGrid *)p)->listCursor);
     *(s32 *)((u8 *)&((ZoneGrid *)p)->unkB4) = 0;
-    Picture_Create(((ZoneGrid *)p)->objC0);
+    Picture_Create(((ZoneGrid *)p)->picture);
     *(s32 *)((u8 *)&((ZoneGrid *)p)->unk1C0) = 0;
     __construct_array(((ZoneGrid *)p)->obj220, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 9);
     ((ZoneGrid *)p)->unkB2C = 1;
@@ -912,11 +913,11 @@ extern "C" void *ZoneGrid_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_88F0[26];
     void __destroy_arr(void *, void *, s32, s32);
     if (arg0 != 0) {
-        *(void **)arg0 = lbl_1_data_88F0;
+        ((ZoneGrid *)arg0)->unk0 = lbl_1_data_88F0;
         ((V6EFF4 *)arg0)->v18();
         __destroy_arr(((ZoneGrid *)arg0)->obj220, Picture_Destroy, 0x100, 9);
-        Picture_Destroy(((ZoneGrid *)arg0)->objC0, -1);
-        ListCursor_Destroy(((ZoneGrid *)arg0)->obj40, -1);
+        Picture_Destroy(((ZoneGrid *)arg0)->picture, -1);
+        ListCursor_Destroy(((ZoneGrid *)arg0)->listCursor, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -935,11 +936,11 @@ extern "C" void ZoneGrid_Release(u8 *arg0) {
     }
     if (((V6E0F0 *)((ZoneGrid *)arg0)->unkB4) != 0) {
         delete ((V6E0F0 *)((ZoneGrid *)arg0)->unkB4);
-        *(V6E0F0 **)((u8 *)&((ZoneGrid *)arg0)->unkB4) = 0;
+        *(V6E0F0 **)&((ZoneGrid *)arg0)->unkB4 = 0;
     }
     if (((V6E0F0 *)((ZoneGrid *)arg0)->unk1C0) != 0) {
         delete ((V6E0F0 *)((ZoneGrid *)arg0)->unk1C0);
-        *(V6E0F0 **)((u8 *)&((ZoneGrid *)arg0)->unk1C0) = 0;
+        *(V6E0F0 **)&((ZoneGrid *)arg0)->unk1C0 = 0;
     }
 }
 #pragma cplusplus reset
@@ -1137,7 +1138,7 @@ extern "C" void ZoneGrid_Update(u8 *self) {
     }
     if (((s32 (*)(u8))Input_IsAcceptPressed)(((ZoneGrid *)self)->unk3C)) {
         ((void (*)(void *, s32))Sound_PlayEffect)(((void *(*)(void))Engine_GetSound)(), 0x1001);
-        if (((s32 (*)(void *))ListCursor_GetIndex)(((ZoneGrid *)self)->obj40) == 9) {
+        if (((s32 (*)(void *))ListCursor_GetIndex)(((ZoneGrid *)self)->listCursor) == 9) {
             ((ZoneGrid *)self)->isAccepted = 1;
         } else {
             u8 i = ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40);
@@ -1146,7 +1147,7 @@ extern "C" void ZoneGrid_Update(u8 *self) {
         }
     } else if (((s32 (*)(u8))Input_IsCancelPressed)(((ZoneGrid *)self)->unk3C)) {
         ((void (*)(void *, s32))Sound_PlayEffect)(((void *(*)(void))Engine_GetSound)(), 0x1002);
-        if (((s32 (*)(void *))ListCursor_GetIndex)(((ZoneGrid *)self)->obj40) != 9) {
+        if (((s32 (*)(void *))ListCursor_GetIndex)(((ZoneGrid *)self)->listCursor) != 9) {
             ((void (*)(void *, s32))ListCursor_SetIndex)(self + 0x40, 9);
             ((V71BF4 *)self)->v60((u8)((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40));
         } else {
@@ -1155,22 +1156,22 @@ extern "C" void ZoneGrid_Update(u8 *self) {
     }
     else if (((s32 (*)(u8))Input_IsUpPressed)(((ZoneGrid *)self)->unk3C)) {
         ((void (*)(void *, s32))Sound_PlayEffect)(((void *(*)(void))Engine_GetSound)(), 0x1000);
-        ((void (*)(void *))ListCursor_MoveUp)(((ZoneGrid *)self)->obj40);
+        ((void (*)(void *))ListCursor_MoveUp)(((ZoneGrid *)self)->listCursor);
         ((V71BF4 *)self)->v60((u8)((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40));
     }
     else if (((s32 (*)(u8))Input_IsDownPressed)(((ZoneGrid *)self)->unk3C)) {
         ((void (*)(void *, s32))Sound_PlayEffect)(((void *(*)(void))Engine_GetSound)(), 0x1000);
-        ((void (*)(void *))ListCursor_MoveDown)(((ZoneGrid *)self)->obj40);
+        ((void (*)(void *))ListCursor_MoveDown)(((ZoneGrid *)self)->listCursor);
         ((V71BF4 *)self)->v60((u8)((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40));
     }
     else if (((s32 (*)(u8))Input_IsLeftPressed)(((ZoneGrid *)self)->unk3C)) {
         ((void (*)(void *, s32))Sound_PlayEffect)(((void *(*)(void))Engine_GetSound)(), 0x1000);
-        ((void (*)(void *))ListCursor_MoveLeft)(((ZoneGrid *)self)->obj40);
+        ((void (*)(void *))ListCursor_MoveLeft)(((ZoneGrid *)self)->listCursor);
         ((V71BF4 *)self)->v60((u8)((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40));
     }
     else if (((s32 (*)(u8))Input_IsRightPressed)(((ZoneGrid *)self)->unk3C)) {
         ((void (*)(void *, s32))Sound_PlayEffect)(((void *(*)(void))Engine_GetSound)(), 0x1000);
-        ((void (*)(void *))ListCursor_MoveRight)(((ZoneGrid *)self)->obj40);
+        ((void (*)(void *))ListCursor_MoveRight)(((ZoneGrid *)self)->listCursor);
         ((V71BF4 *)self)->v60((u8)((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40));
     }
 }
@@ -1206,7 +1207,7 @@ void fn_1_71E4C(void *arg0) {
 #pragma cplusplus on
 /* Shows or hides the board of nine squares. */
 extern "C" void ZoneGrid_Show(u8 *arg0) {
-    ((V6D788 *)*(void **)((u8 *)&((ZoneGrid *)arg0)->unk38))->vf10();
+    ((V6D788 *)(void *)((ZoneGrid *)arg0)->unk38)->vf10();
 }
 #pragma cplusplus reset
 

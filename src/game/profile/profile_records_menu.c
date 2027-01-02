@@ -1,5 +1,6 @@
 /* ProfileRecordsMenu and ProfilePitcherRecordMenu. Code from 0x51EFF0 to 0x51FA18 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/profile/types.h"
 #include "game/screen.h"
@@ -103,7 +104,8 @@ void *ProfileRecordsMenu_New(void *arg0) {
 /* packs the screen needs (0 ends the list) */
 const u32 packs_51F064[2] = { FILE_env_profile_record_main, 0 };
 typedef struct ProfileRecordsMenu {
-    /* 0000 */ u8 pad0[0x2938];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2934];
     /* 2938 */ u8 obj2938[0x6C];
     /* 29A4 */ s32 unk29A4;
     /* 29A8 */ s32 unk29A8;
@@ -119,7 +121,7 @@ typedef struct ProfileRecordsMenu {
 void *ProfileRecordsMenu_Create(void *arg0) {
     u8 *p = arg0;
     MenuScreen_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_144D18);
+    ((ProfileRecordsMenu *)p)->vtable = ((u8 *)lbl_1_data_144D18);
     ListCursor_Create(((ProfileRecordsMenu *)p)->obj2938);
     ((ProfileRecordsMenu *)p)->unk29A4 = 0;
     ((ProfileRecordsMenu *)p)->unk29A8 = 0;
@@ -130,7 +132,7 @@ void *ProfileRecordsMenu_Create(void *arg0) {
     ((ProfileRecordsMenu *)p)->unk2CBC = 0.0f;
     ((ProfileRecordsMenu *)p)->unk2CC0 = 0.0f;
     ((ProfileRecordsMenu *)p)->unk2CC4 = 0.0f;
-    ListCursor_InitGrid(p + 0x2938, 7, 2, 1, Scene_LoadCursor(Scene_GetManager(), 0x76, 0));
+    ListCursor_InitGrid(p + OFFSET_OF(ProfileRecordsMenu, obj2938), 7, 2, 1, Scene_LoadCursor(Scene_GetManager(), 0x76, 0));
     return arg0;
 }
 
@@ -139,7 +141,7 @@ extern "C" void *ProfileRecordsMenu_Destroy(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     Fn51F124Del *o;
     if (arg0 != NULL) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_144D18);
+        ((ProfileRecordsMenu *)arg0)->vtable = ((u8 *)lbl_1_data_144D18);
         o = *(Fn51F124Del **)((u8 *)&((ProfileRecordsMenu *)p)->unk29A4);
         if (o != NULL) {
             delete o;

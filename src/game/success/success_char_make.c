@@ -1,5 +1,6 @@
 /* SuccessCharMake and SuccessDataMenu. Code from 0x1BDC48 to 0x1C0FEC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/success/types.h"
@@ -1002,8 +1003,8 @@ extern "C" void SuccessCharMake_Build(void *arg0) {
 #pragma dont_inline on
 /* Adds a picture with its own place to one of the parts of the screen. */
 void SuccessCharMake_AddPlacedPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    u16 *flags = (u16 *)(arg0 + 0xC8);
-    SurfBuilder_AddGroupAt(*(void **)(arg0 + arg1 * 4 + 0x70), FILE_ScsCharMake, lbl_1_data_459E0[arg2], arg3, arg4);
+    u16 *flags = (u16 *)((SuccessCharMake *)arg0)->objC8;
+    SurfBuilder_AddGroupAt(((SuccessCharMake *)arg0)->surfBuilders[arg1], FILE_ScsCharMake, lbl_1_data_459E0[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
@@ -1011,8 +1012,8 @@ extern void SuccessCharMake_DrawArrows(void *);
 extern void SuccessCharMake_DrawScrollBar(void *);
 /* Adds a picture at a given place to one of the parts of the screen. */
 void SuccessCharMake_AddPicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    u16 *flags = (u16 *)(arg0 + 0xC8);
-    SurfBuilder_AddFromFileAt(*(void **)(arg0 + arg1 * 4 + 0x70), FILE_ScsCharMake, lbl_1_data_45A58[arg2], arg3, arg4);
+    u16 *flags = (u16 *)((SuccessCharMake *)arg0)->objC8;
+    SurfBuilder_AddFromFileAt(((SuccessCharMake *)arg0)->surfBuilders[arg1], FILE_ScsCharMake, lbl_1_data_45A58[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
@@ -1032,9 +1033,9 @@ void SuccessCharMake_ReplacePicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 
         }
         slot[0x70 / 4] = NULL;
     }
-    ((void **)(arg0 + 0x70))[arg1] = SurfBuilder_Create(0x40);
+    ((void **)(arg0 + OFFSET_OF(SuccessCharMake, surfBuilders)))[arg1] = SurfBuilder_Create(0x40);
     SuccessCharMake_AddPlacedPicture(arg0, arg1, arg2, arg3, arg4);
-    Picture_SetData(((void **)(arg0 + 0x9C))[arg1], SurfBuilder_Build(((void **)(arg0 + 0x70))[arg1], 1));
+    Picture_SetData(((SuccessCharMake *)arg0)->unk9C[arg1], SurfBuilder_Build(((void **)(arg0 + OFFSET_OF(SuccessCharMake, surfBuilders)))[arg1], 1));
 }
 
 #pragma cplusplus on
@@ -1151,9 +1152,9 @@ void SuccessCharMake_BuildAnswers(u8 *arg0) {
     s32 i;
     SuccessCharMake_ReplacePicture(arg0, 3, 5, 0x12, 0x7D);
     SuccessCharMake_DrawAnswerTitles(arg0, -1);
-    p = arg0 + 0x120;
+    p = (void *)((SuccessCharMake *)arg0)->items120;
     for (i = 0; i < 5; i++) {
-        *(void **)(p + 4) = Picture_AddEmpty(((SuccessCharMake *)arg0)->unk9C);
+        *(void **)(p + 4) = Picture_AddEmpty(((SuccessCharMake *)arg0)->unk9C[0]);
         *(s16 *)(p + 8) = 0x12C;
         *(s16 *)(p + 0xA) = 0x12C;
         *(s16 *)(p + 0xC) = 0;
@@ -1164,7 +1165,7 @@ void SuccessCharMake_BuildAnswers(u8 *arg0) {
 
 /* Draws the five titles of the answers and lowers the one being asked. */
 void SuccessCharMake_DrawAnswerTitles(void *arg0, s32 arg1) {
-    struct fn_1_1BE5A8_obj *obj = *(struct fn_1_1BE5A8_obj **)((u8 *)arg0 + 0x80);
+    struct fn_1_1BE5A8_obj *obj = ((SuccessCharMake *)arg0)->surfBuilder;
     s32 x;
     s32 i;
     if (obj != NULL) {
@@ -1182,7 +1183,7 @@ void SuccessCharMake_DrawAnswerTitles(void *arg0, s32 arg1) {
         SuccessCharMake_AddPicture(arg0, 4, i, y, x);
         x += 0x24;
     }
-    Picture_SetData(((SuccessCharMake *)arg0)->unkAC, SurfBuilder_Build(((SuccessCharMake *)arg0)->surfBuilder, 1));
+    Picture_SetData(((SuccessCharMake *)arg0)->unk9C[4], SurfBuilder_Build(((SuccessCharMake *)arg0)->surfBuilder, 1));
 }
 #pragma cplusplus on
 extern "C" void fn_1_1BF06C(u8 *arg0);
@@ -1343,12 +1344,12 @@ s32 SuccessCharMake_GetFormNumber(s8 *arg0) {
     s32 v;
     s32 k;
     s32 lim;
-    if (arg0[0x182] < 3) {
-        idx = (arg0 + arg0[0x183])[0x1BA] + 4;
+    if (((SuccessCharMake *)arg0)->unk182 < 3) {
+        idx = (arg0 + ((SuccessCharMake *)arg0)->unk183)[0x1BA] + 4;
         k = SuccessCharMake_GetFormGroup((s32)arg0, idx);
         v = (arg0 + (arg0 + idx)[0x180])[0x1C4];
     } else {
-        idx = (arg0 + arg0[0x189])[0x1BA] + 10;
+        idx = (arg0 + ((SuccessCharMake *)arg0)->unk189)[0x1BA] + 10;
         k = SuccessCharMake_GetFormGroup((s32)arg0, idx);
         v = (arg0 + (arg0 + idx)[0x180])[0x1C4];
     }
@@ -1360,7 +1361,7 @@ s32 SuccessCharMake_GetFormNumber(s8 *arg0) {
 }
 #pragma dont_inline reset
 void fn_1_1BF06C(u8 *arg0) {
-    *(u16 *)(arg0 + 0x178) = 0;
+    ((SuccessCharMake *)arg0)->unk178 = 0;
 }
 #pragma cplusplus on
 /* Slides the answers of the side list in or out. */
@@ -1423,7 +1424,7 @@ void SuccessCharMake_BuildScrollBar(SuccessCharMake *self) {
     self->unk1B9 = 1;
     self->unk17D = 0;
     self->unk17C = 0;
-    self->empty = Picture_AddEmpty(self->unkA0);
+    self->empty = Picture_AddEmpty(self->unk9C[1]);
     SuccessCharMake_DrawArrows((u8 *)self);
     SuccessCharMake_DrawScrollBar((u8 *)self);
 }
@@ -1431,10 +1432,10 @@ void SuccessCharMake_BuildScrollBar(SuccessCharMake *self) {
 /* Makes the arrows of the scroll bar blink. */
 void SuccessCharMake_BlinkArrows(void *self) {
     u8 *arg0 = self;
-    arg0[0x17C] = arg0[0x17C] + 1;
-    if (*(s8 *)(arg0 + 0x17C) >= 0xE) {
-        arg0[0x17C] = 0;
-        arg0[0x17D] = arg0[0x17D] ^ 1;
+    ((SuccessCharMake *)arg0)->unk17C = ((SuccessCharMake *)arg0)->unk17C + 1;
+    if ((s8)((SuccessCharMake *)arg0)->unk17C >= 0xE) {
+        ((SuccessCharMake *)arg0)->unk17C = 0;
+        ((SuccessCharMake *)arg0)->unk17D = ((SuccessCharMake *)arg0)->unk17D ^ 1;
         SuccessCharMake_DrawArrows(arg0);
     }
 }
@@ -1443,8 +1444,8 @@ void SuccessCharMake_BlinkArrows(void *self) {
 void SuccessCharMake_DrawArrows(void *self) {
     u8 *arg0 = self;
     s32 var;
-    if (*(s8 *)(arg0 + 0x1B9) > 1) {
-        if (*(s8 *)(arg0 + 0x17D) != 0) {
+    if ((s8)((SuccessCharMake *)arg0)->unk1B9 > 1) {
+        if ((s8)((SuccessCharMake *)arg0)->unk17D != 0) {
             var = 0x1C;
         } else {
             var = 7;
@@ -1547,32 +1548,32 @@ extern "C" void SuccessCharMake_DrawCursor(void *arg0) {
 /* Makes the cursor blink and fades it when the page changes. */
 extern "C" void SuccessCharMake_BlinkCursor(u8 *p)
 {
-    u8 c = ((SuccessCharMake *)p)->unk41 + 1;
-    ((SuccessCharMake *)p)->unk41 = c;
+    u8 c = ((SuccessCharMake *)p)->window.unk41 + 1;
+    ((SuccessCharMake *)p)->window.unk41 = c;
     if ((s8)c >= 9) {
-        ((SuccessCharMake *)p)->unk41 = 0;
-        ((SuccessCharMake *)p)->unk42 ^= 1;
+        ((SuccessCharMake *)p)->window.unk41 = 0;
+        ((SuccessCharMake *)p)->window.unk42 ^= 1;
         ((V1BF694 *)p)->vf24();
         if (((SuccessCharMake *)p)->unk245 == 0)
-            Picture_SetAlpha(((SuccessCharMake *)p)->unk3C, 0xff);
+            Picture_SetAlpha(((SuccessCharMake *)p)->window.picture, 0xff);
     }
     if (((SuccessCharMake *)p)->unk245 != 0) {
         if (((SuccessCharMake *)p)->unk245 == 1) {
-            s16 *a = (s16 *)(p + 0x246);
+            s16 *a = (s16 *)(p + OFFSET_OF(SuccessCharMake, unk246));
             *a = *a - 0x1e;
             if (*a <= 0) {
                 *a = 0;
                 ((SuccessCharMake *)p)->unk245 = ((SuccessCharMake *)p)->unk245 + 1;
             }
         } else {
-            s16 *a = (s16 *)(p + 0x246);
+            s16 *a = (s16 *)(p + OFFSET_OF(SuccessCharMake, unk246));
             *a = *a + 0x1e;
             if (*a >= 0xff) {
                 *a = 0xff;
                 ((SuccessCharMake *)p)->unk245 = 0;
             }
         }
-        Picture_SetAlpha(((SuccessCharMake *)p)->unk3C, ((SuccessCharMake *)p)->unk246);
+        Picture_SetAlpha(((SuccessCharMake *)p)->window.picture, ((SuccessCharMake *)p)->unk246);
     }
 }
 #pragma cplusplus reset
@@ -1710,10 +1711,10 @@ extern "C" void SuccessCharMake_DrawOptions(void *arg0, s32 arg1) {
 
 /* Shows the league of the club under the cursor. */
 void SuccessCharMake_DrawLeagueMark(u8 *arg0, s32 arg1) {
-    s32 n = arg0[(s8)((SuccessCharMake *)arg0)->unk1B4 + (s8)((SuccessCharMake *)arg0)->unk40 + 0x24B];
+    s32 n = arg0[(s8)((SuccessCharMake *)arg0)->unk1B4 + (s8)((SuccessCharMake *)arg0)->window.unk40 + OFFSET_OF(SuccessCharMake, unk24B)];
     SuccessCharMake_ReplacePicture(arg0, 7, (n < 0xF) ? 1 : 2, 0, 0);
     if (arg1 != 0) {
-        Picture_SetAlpha(((SuccessCharMake *)arg0)->unkB8, ((SuccessCharMake *)arg0)->unk1B2);
+        Picture_SetAlpha(((SuccessCharMake *)arg0)->unk9C[7], ((SuccessCharMake *)arg0)->unk1B2);
     }
 }
 
@@ -2019,8 +2020,8 @@ extern "C" void *SuccessDataMenu_Create(void *arg0, void *arg1) {
     extern void SuccessDataMenu_Init(void *);
     extern void SuccessDataMenu_OpenPage(void *);
     SuccessBlinkWindow_Create(arg0);
-    ((SuccessDataMenu *)arg0)->vtable = ((u8 *)lbl_1_data_461F8);
-    ((SuccessDataMenu *)arg0)->unkEC = arg1;
+    *(void * *)&((SuccessDataMenu *)arg0)->window.task.vtbl = ((u8 *)lbl_1_data_461F8);
+    *(void * *)((u8 *)((SuccessDataMenu *)arg0) + OFFSET_OF(SuccessDataMenu, window.unkEC)) = arg1;
     if (SuccessEndMenu_Get() != 0) {
         ((SuccessDataMenu *)arg0)->unk120 = 1;
     } else {
@@ -2030,7 +2031,7 @@ extern "C" void *SuccessDataMenu_Create(void *arg0, void *arg1) {
     ((SuccessDataMenu *)arg0)->successAbilityList = 0;
     ((SuccessDataMenu *)arg0)->successAssessmentPage = 0;
     ((SuccessDataMenu *)arg0)->successLovePage = 0;
-    ((SuccessDataMenu *)arg0)->unkFC = 0;
+    ((SuccessDataMenu *)arg0)->successMateList = 0;
     ((SuccessDataMenu *)arg0)->unk122 = 0;
     ((SuccessDataMenu *)arg0)->unk11F = 1;
     ((SuccessDataMenu *)arg0)->unk11D = 5;
@@ -2065,8 +2066,8 @@ void SuccessDataMenu_ForgetChild(SuccessDataMenu *self, void *arg1) {
         if (p == self->successLovePage) {
             self->successLovePage = 0;
         }
-        if (p == self->unkFC) {
-            self->unkFC = 0;
+        if (p == self->successMateList) {
+            self->successMateList = 0;
         }
     }
     UpdateTask_OnMessage(self, arg1);
@@ -2125,16 +2126,16 @@ int SuccessDataMenu_WaitEntry(u8* arg0) {
     if (SuccessDataMenu_Slide(arg0, 0) == 1) {
         return 0;
     }
-    if (*(s8*)(arg0 + 0x121) == 0) {
+    if ((s8)((SuccessDataMenu *)arg0)->unk121 == 0) {
         r = 0;
-        if (*(void**)(arg0 + 0xF0) != 0) {
-            r = SuccessAbilityList_IsReady(*(void**)(arg0 + 0xF0));
+        if (((SuccessDataMenu *)arg0)->successAbilityList != 0) {
+            r = SuccessAbilityList_IsReady(((SuccessDataMenu *)arg0)->successAbilityList);
         }
         if (r != 0) {
-            (*(s8*)(arg0 + 0x121))++;
+            ((*(s8 *)&((SuccessDataMenu *)arg0)->unk121))++;
         }
-    } else if (*(s8*)(arg0 + 0x121) < 4) {
-        (*(s8*)(arg0 + 0x121))++;
+    } else if ((s8)((SuccessDataMenu *)arg0)->unk121 < 4) {
+        ((*(s8 *)&((SuccessDataMenu *)arg0)->unk121))++;
     } else {
         FileList_Load(((u8 *)lbl_1_rodata_172B0));
         return 1;
@@ -2219,7 +2220,7 @@ extern "C" void SuccessDataMenu_MoveCursor(u8 *arg0, s32 arg1) {
     if (((SuccessDataMenu *)arg0)->unk11E == 0) {
         return;
     }
-    old = *(s8 *)(arg0 + 0x3C);
+    old = ((SuccessDataMenu *)arg0)->window.unk3C;
     if (((SuccessDataMenu *)arg0)->unk120 == 0) {
         if (((SuccessDataMenu *)arg0)->unk11F != 0) {
             max = 3;
@@ -2232,15 +2233,15 @@ extern "C" void SuccessDataMenu_MoveCursor(u8 *arg0, s32 arg1) {
 
     switch (arg1) {
     case 1:
-        ((SuccessDataMenu *)arg0)->unk3C++;
-        if ((s8)((SuccessDataMenu *)arg0)->unk3C > max) {
-            ((SuccessDataMenu *)arg0)->unk3C = 0;
+        (*(u8 *)&((SuccessDataMenu *)arg0)->window.unk3C)++;
+        if ((s8)((SuccessDataMenu *)arg0)->window.unk3C > max) {
+            ((SuccessDataMenu *)arg0)->window.unk3C = 0;
         }
         break;
     case 2:
-        ((SuccessDataMenu *)arg0)->unk3C--;
-        if ((s8)((SuccessDataMenu *)arg0)->unk3C < 0) {
-            ((SuccessDataMenu *)arg0)->unk3C = max;
+        (*(u8 *)&((SuccessDataMenu *)arg0)->window.unk3C)--;
+        if ((s8)((SuccessDataMenu *)arg0)->window.unk3C < 0) {
+            ((SuccessDataMenu *)arg0)->window.unk3C = max;
         }
         break;
     case 4:
@@ -2252,7 +2253,7 @@ extern "C" void SuccessDataMenu_MoveCursor(u8 *arg0, s32 arg1) {
         break;
     }
 
-    if (((SuccessDataMenu *)arg0)->unk11E == 0 || old != (s8)((SuccessDataMenu *)arg0)->unk3C) {
+    if (((SuccessDataMenu *)arg0)->unk11E == 0 || old != (s8)((SuccessDataMenu *)arg0)->window.unk3C) {
         Sound_Post(0x1000);
         ((V1BF694 *)arg0)->vf24();
     }
@@ -2263,7 +2264,7 @@ extern void SuccessDataMenu_PlaceMark(void *, s32);
 /* Opens the page under the cursor. */
 s32 SuccessDataMenu_SelectPage(u8 *arg0) {
     SuccessDataMenu *self = (SuccessDataMenu *)arg0;
-    if (self->unk11E == 0 || self->unk11C == (s8)self->unk3C) {
+    if (self->unk11E == 0 || self->unk11C == (s8)self->window.unk3C) {
         if (self->unk120 == 0) {
             Sound_Post(0x1003);
         } else {
@@ -2272,7 +2273,7 @@ s32 SuccessDataMenu_SelectPage(u8 *arg0) {
         }
     } else {
         Sound_Post(0x1001);
-        self->unk11D = self->unk3C;
+        self->unk11D = self->window.unk3C;
         SuccessDataMenu_PlaceMark((u8 *)self, self->unk11D);
         SuccessDataMenu_ChangePage((u8 *)self);
     }
@@ -2290,29 +2291,29 @@ int SuccessDataMenu_ChangePage(void *arg0) {
     u8 *obj = arg0;
     void *manager;
 
-    if (obj[0x11D] == 5) {
+    if (((SuccessDataMenu *)obj)->unk11D == 5) {
         return 0;
     }
-    if (obj[0x11D] != 0 && FileList_IsLoaded(((u8 *)lbl_1_rodata_172B0)) == 0) {
+    if (((SuccessDataMenu *)obj)->unk11D != 0 && FileList_IsLoaded(((u8 *)lbl_1_rodata_172B0)) == 0) {
         return 1;
     }
 
     manager = (void *)1;
-    if (obj[0x11D] == 0) {
+    if (((SuccessDataMenu *)obj)->unk11D == 0) {
         manager = SuccessAbilityList_Get();
-    } else if (obj[0x11D] == 1) {
+    } else if (((SuccessDataMenu *)obj)->unk11D == 1) {
         manager = SuccessMateList_Get();
-    } else if (obj[0x11D] == 2) {
+    } else if (((SuccessDataMenu *)obj)->unk11D == 2) {
         manager = SuccessAssessmentPage_Get();
-    } else if (obj[0x11D] == 3) {
+    } else if (((SuccessDataMenu *)obj)->unk11D == 3) {
         manager = SuccessLovePage_Get();
     }
     if (manager == 0) {
         SuccessDataMenu_ClosePage(obj);
-        obj[0x11C] = obj[0x11D];
+        ((SuccessDataMenu *)obj)->unk11C = ((SuccessDataMenu *)obj)->unk11D;
         SuccessDataMenu_DrawTitle(obj);
         SuccessDataMenu_OpenPage(obj);
-        obj[0x11D] = 5;
+        ((SuccessDataMenu *)obj)->unk11D = 5;
     }
     return 1;
 }
@@ -2323,15 +2324,15 @@ M2C_UNK SuccessStatusPanel_Close();
 void SuccessDataMenu_OpenPage(void *arg0) {
     SuccessDataMenu *self = (SuccessDataMenu *)arg0;
     if (self->unk11C == 0) {
-        self->successAbilityList = SuccessAbilityList_Open(self, self->unkEC);
+        self->successAbilityList = SuccessAbilityList_Open(self, *(void * *)((u8 *)self + OFFSET_OF(SuccessDataMenu, window.unkEC)));
     } else if (self->unk11C == 1) {
         self->unk122 = 1;
         self->unk124 = 0x200;
-        self->unkFC = SuccessMateList_Open(self, self->unkEC);
+        self->successMateList = SuccessMateList_Open(self, *(void * *)((u8 *)self + OFFSET_OF(SuccessDataMenu, window.unkEC)));
     } else if (self->unk11C == 2) {
-        self->successAssessmentPage = SuccessAssessmentPage_Open(self, self->unkEC);
+        self->successAssessmentPage = SuccessAssessmentPage_Open(self, *(void * *)((u8 *)self + OFFSET_OF(SuccessDataMenu, window.unkEC)));
     } else if (self->unk11C == 3) {
-        self->successLovePage = SuccessLovePage_Open(self, self->unkEC);
+        self->successLovePage = SuccessLovePage_Open(self, *(void * *)((u8 *)self + OFFSET_OF(SuccessDataMenu, window.unkEC)));
     }
     if (self->unk11C == 1) {
         if ((s32)SuccessStatusPanel_Get() != 0) {
@@ -2351,7 +2352,7 @@ void SuccessDataMenu_ClosePage(void *arg0) {
         SuccessAbilityList_SetFocus(self->successAbilityList, 2);
         self->successAbilityList = 0;
     } else if (state == 1) {
-        M2C_FIELD(self, s8 *, 0x122) = -1;
+        *(s8 *)&self->unk122 = -1;
     } else if (state == 2 && self->successAssessmentPage != 0) {
         SuccessAssessmentPage_Close(self->successAssessmentPage, 2);
         self->successAssessmentPage = 0;
@@ -2383,7 +2384,7 @@ extern "C" s32 SuccessDataMenu_SetActive(u8 *arg0, int arg1) {
         ((fn_1_1B9E18_cls *)arg0)->vf24();
     } else if (arg1 == 1) {
         ((SuccessDataMenu *)arg0)->unk11E = 1;
-        ((SuccessDataMenu *)arg0)->unk3C = ((SuccessDataMenu *)arg0)->unk11C;
+        ((SuccessDataMenu *)arg0)->window.unk3C = ((SuccessDataMenu *)arg0)->unk11C;
         ((fn_1_1B9E18_cls *)arg0)->vf24();
     }
     return 1;
@@ -2392,77 +2393,77 @@ extern "C" s32 SuccessDataMenu_SetActive(u8 *arg0, int arg1) {
 /* Slides the page of the team mates in or out. */
 extern "C" void SuccessDataMenu_SlideMates(void *p) {
     u8 *arg0 = (u8 *)p;
-    if (*(s8 *)(arg0 + 0x122) != 0 && SuccessMateList_SetX(*(void **)(arg0 + 0xFC), *(s16 *)(arg0 + 0x124)) != 0) {
-        s32 mode = *(s8 *)(arg0 + 0x122);
-        s32 v = *(s16 *)(arg0 + 0x124) - 0x40;
-        *(s16 *)(arg0 + 0x124) = v;
+    if ((s8)((SuccessDataMenu *)arg0)->unk122 != 0 && SuccessMateList_SetX(((SuccessDataMenu *)arg0)->successMateList, ((SuccessDataMenu *)arg0)->unk124) != 0) {
+        s32 mode = (s8)((SuccessDataMenu *)arg0)->unk122;
+        s32 v = ((SuccessDataMenu *)arg0)->unk124 - 0x40;
+        ((SuccessDataMenu *)arg0)->unk124 = v;
         if (mode == 1) {
             if ((s16)v <= 0) {
-                *(s16 *)(arg0 + 0x124) = 0;
-                arg0[0x122] = 0;
+                ((SuccessDataMenu *)arg0)->unk124 = 0;
+                ((SuccessDataMenu *)arg0)->unk122 = 0;
             }
         } else if (mode == -1) {
             if ((s16)v <= -0x200) {
-                if (*(void **)(arg0 + 0xFC) != 0) {
-                    Task_Kill((void *)(*(s32 *)(arg0 + 0xFC)));
-                    *(void **)(arg0 + 0xFC) = 0;
+                if (((SuccessDataMenu *)arg0)->successMateList != 0) {
+                    Task_Kill((void *)((s32)((SuccessDataMenu *)arg0)->successMateList));
+                    ((SuccessDataMenu *)arg0)->successMateList = 0;
                 }
-                *(void **)(arg0 + 0xFC) = 0;
-                arg0[0x122] = 0;
+                ((SuccessDataMenu *)arg0)->successMateList = 0;
+                ((SuccessDataMenu *)arg0)->unk122 = 0;
                 return;
             }
         }
-        SuccessMateList_SetX(*(void **)(arg0 + 0xFC), *(s16 *)(arg0 + 0x124));
+        SuccessMateList_SetX(((SuccessDataMenu *)arg0)->successMateList, ((SuccessDataMenu *)arg0)->unk124);
     }
 }
 
 /* Leaves the parts of the View data screen empty. */
 void SuccessDataMenu_Init(void *p) {
     u8 *arg0 = (u8 *)p;
-    *(s32 *)(arg0 + 0x100) = 0;
-    *(s32 *)(arg0 + 0x104) = 0;
-    *(s32 *)(arg0 + 0x108) = 0;
-    *(s32 *)(arg0 + 0x10C) = 0;
-    *(s32 *)(arg0 + 0x110) = 0;
-    *(s32 *)(arg0 + 0x114) = 0;
-    *(s32 *)(arg0 + 0x118) = 0;
-    arg0[0x3C] = 0;
-    arg0[0x11C] = 0;
-    arg0[0x11E] = 1;
+    ((SuccessDataMenu *)arg0)->surfBuilder100 = 0;
+    ((SuccessDataMenu *)arg0)->unk104 = 0;
+    ((SuccessDataMenu *)arg0)->surfBuilder108 = 0;
+    ((SuccessDataMenu *)arg0)->unk10C = 0;
+    ((SuccessDataMenu *)arg0)->surfBuilder110 = 0;
+    ((SuccessDataMenu *)arg0)->unk114 = 0;
+    ((SuccessDataMenu *)arg0)->cursorFrame = 0;
+    ((SuccessDataMenu *)arg0)->window.unk3C = 0;
+    ((SuccessDataMenu *)arg0)->unk11C = 0;
+    ((SuccessDataMenu *)arg0)->unk11E = 1;
 }
 
 #pragma cplusplus on
 /* Deletes the drawings of the View data screen. */
 extern "C" void SuccessDataMenu_DestroyParts(void *p) {
     u8 *arg0 = (u8 *)p;
-    if (*(VObjDel44E4D4 **)(arg0 + 0x104) != 0) {
-        if (*(VObjDel44E4D4 **)(arg0 + 0x118) != 0) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0x118);
-            *(VObjDel44E4D4 **)(arg0 + 0x118) = 0;
+    if (((SuccessDataMenu *)arg0)->unk104 != 0) {
+        if (((SuccessDataMenu *)arg0)->cursorFrame != 0) {
+            delete ((VObjDel44E4D4 *)((SuccessDataMenu *)arg0)->cursorFrame);
+            ((SuccessDataMenu *)arg0)->cursorFrame = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0x114) != 0) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0x114);
-            *(VObjDel44E4D4 **)(arg0 + 0x114) = 0;
+        if (((SuccessDataMenu *)arg0)->unk114 != 0) {
+            delete ((VObjDel44E4D4 *)((SuccessDataMenu *)arg0)->unk114);
+            ((SuccessDataMenu *)arg0)->unk114 = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0x110) != 0) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0x110);
-            *(VObjDel44E4D4 **)(arg0 + 0x110) = 0;
+        if (((SuccessDataMenu *)arg0)->surfBuilder110 != 0) {
+            delete ((VObjDel44E4D4 *)((SuccessDataMenu *)arg0)->surfBuilder110);
+            ((SuccessDataMenu *)arg0)->surfBuilder110 = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0x10C) != 0) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0x10C);
-            *(VObjDel44E4D4 **)(arg0 + 0x10C) = 0;
+        if (((SuccessDataMenu *)arg0)->unk10C != 0) {
+            delete ((VObjDel44E4D4 *)((SuccessDataMenu *)arg0)->unk10C);
+            ((SuccessDataMenu *)arg0)->unk10C = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0x108) != 0) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0x108);
-            *(VObjDel44E4D4 **)(arg0 + 0x108) = 0;
+        if (((SuccessDataMenu *)arg0)->surfBuilder108 != 0) {
+            delete ((VObjDel44E4D4 *)((SuccessDataMenu *)arg0)->surfBuilder108);
+            ((SuccessDataMenu *)arg0)->surfBuilder108 = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0x104) != 0) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0x104);
-            *(VObjDel44E4D4 **)(arg0 + 0x104) = 0;
+        if (((SuccessDataMenu *)arg0)->unk104 != 0) {
+            delete ((VObjDel44E4D4 *)((SuccessDataMenu *)arg0)->unk104);
+            ((SuccessDataMenu *)arg0)->unk104 = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0x100) != 0) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0x100);
-            *(VObjDel44E4D4 **)(arg0 + 0x100) = 0;
+        if (((SuccessDataMenu *)arg0)->surfBuilder100 != 0) {
+            delete ((VObjDel44E4D4 *)((SuccessDataMenu *)arg0)->surfBuilder100);
+            ((SuccessDataMenu *)arg0)->surfBuilder100 = 0;
         }
     }
 }

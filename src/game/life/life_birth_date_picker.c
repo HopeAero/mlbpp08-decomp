@@ -1,5 +1,11 @@
 /* LifeBirthDatePicker, ChangeArrow and LifeBackdrop. Code from 0x4038EC to 0x404C78 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/life/composed_picture_holder_data.h"
+#include "game/life/life_input_panel_data.h"
+#include "game/life/life_story_picture_holder_data.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -24,20 +30,23 @@
 #include "game/ui/panel.h"
 #include "game/life/life_advantage_panel.h"
 
-/* Life Birth Date Picker: 0x3C0 bytes. */
+/* 0x3C0 bytes */
 typedef struct LifeBirthDatePicker {
-    /* 0000 */ u8 pad0[0x134];
-    /* 0134 */ u32 unk134;
-    /* 0138 */ u8 pad138[0x8];
-    /* 0140 */ u8 obj140[0x100];
-    /* 0240 */ u8 obj240[0x100];
-    /* 0340 */ void *unk340;
+    /* 000 */ LifeInputPanel panel;
+    /* 134 */ u32 unk134;
+    /* 138 */ u8 pad138[0x8];
+    /* 140 */ Picture picture140;
+    /* 234 */ u8 pad234[0xC];
+    /* 240 */ Picture picture240;
+    /* 334 */ u8 pad334[0xC];
+    /* 340 */ void *unk340;
     /* 344 */ void *unk344;
     /* 348 */ void *unk348;
     /* 34C */ void *unk34C;
-    /* 0350 */ u8 obj350[0x4];
-    /* 0354 */ u8 pad354[0x6C];
+    /* 350 */ ListCursor cursor;
+    /* 3BC */ u8 pad3BC[0x4];
 } LifeBirthDatePicker;
+
 void LifeInputPanel_Update(void *);
 void LifeInputPanel_KeepChoice(void *);
 void fn_1_4C05E8(void);
@@ -155,19 +164,35 @@ extern "C" void *Picture_GetData(void *);
 typedef void (V4039CC::*State4039CC)();
 extern void *lbl_1_data_132848[];
 
+/* 0x110 bytes */
+typedef struct ChangeArrow {
+    /* 000 */ Pane pane;
+    /* 0DC */ u8 objDC[12];
+    /* 0E8 */ void *unkE8;
+    /* 0EC */ u8 padEC[0x4];
+    /* 0F0 */ f32 unkF0;
+    /* 0F4 */ f32 unkF4;
+    /* 0F8 */ f32 unkF8;
+    /* 0FC */ f32 unkFC;
+    /* 100 */ s32 unk100;
+    /* 104 */ s32 unk104;
+    /* 108 */ s32 unk108;
+    /* 10C */ u8 pad10C[0x4];
+} ChangeArrow;
+
 /* Creates the arrow that shows that something went up or down. */
 extern "C" void *ChangeArrow_New(void *arg0, void *arg1) {
     void *p = Memory_NewInHeap(0x110, 1);
     if (p != 0) {
         Pane_Create(p);
         *(void **)p = ((u8 *)lbl_1_data_132848);
-        *(State4039CC *)((u8 *)p + 0xDC) = *(State4039CC *)&lbl_1_data_132800;
-        *(s32 *)((u8 *)p + 0xE8) = 0;
-        *(f32 *)((u8 *)p + 0xF8) = 0.0f;
-        *(f32 *)((u8 *)p + 0xF4) = 0.0f;
-        *(f32 *)((u8 *)p + 0xF0) = 0.0f;
-        *(f32 *)((u8 *)p + 0xFC) = 1.0f;
-        *(s32 *)((u8 *)p + 0x100) = 0;
+        *(State4039CC *)&((ChangeArrow *)p)->objDC[0] = *(State4039CC *)&lbl_1_data_132800;
+        ((ChangeArrow *)p)->unkE8 = 0;
+        ((ChangeArrow *)p)->unkF8 = 0.0f;
+        ((ChangeArrow *)p)->unkF4 = 0.0f;
+        ((ChangeArrow *)p)->unkF0 = 0.0f;
+        ((ChangeArrow *)p)->unkFC = 1.0f;
+        ((ChangeArrow *)p)->unk100 = 0;
     }
     if (p != 0) {
         Screen_AttachNode(p, arg0);
@@ -176,18 +201,6 @@ extern "C" void *ChangeArrow_New(void *arg0, void *arg1) {
     return p;
 }
 
-typedef struct ChangeArrow {
-    /* 0000 */ u8 pad0[0xE8];
-    /* 00E8 */ void *unkE8;
-    /* 00EC */ u8 padEC[0x4];
-    /* 00F0 */ f32 unkF0;
-    /* 00F4 */ f32 unkF4;
-    /* 00F8 */ f32 unkF8;
-    /* 00FC */ f32 unkFC;
-    /* 0100 */ s32 unk100;
-    /* 0104 */ s32 unk104;
-    /* 0108 */ s32 unk108;
-} ChangeArrow;
 /* Loads the picture of the arrow, up or down, and keeps where it goes. */
 extern "C" void ChangeArrow_Init(u8 *arg0, s32 arg1) {
     void *obj;
@@ -209,7 +222,7 @@ extern "C" void ChangeArrow_Init(u8 *arg0, s32 arg1) {
         ((ChangeArrow *)arg0)->unkFC = p[3];
     }
     ((ChangeArrow *)arg0)->unk108 = ((ChangeArrow *)arg0)->unk104 == 0 ? SeasonLayout_MeasureFirstPictureHeight(Picture_GetData(((ChangeArrow *)arg0)->unkE8)) : 0;
-    *(State4039CC *)(arg0 + 0xDC) = *(State4039CC *)&lbl_1_data_13280C;
+    *(State4039CC *)&((ChangeArrow *)arg0)->objDC[0] = *(State4039CC *)&lbl_1_data_13280C;
 }
 
 struct Ptmf403AEC {
@@ -233,7 +246,7 @@ extern void *lbl_1_data_1328E8[];
 void ChangeArrow_Start(u8 *arg0) {
     Pane_SetY(((ChangeArrow *)arg0)->unkE8, ((ChangeArrow *)arg0)->unkF4 + (f32)((ChangeArrow *)arg0)->unk108);
     Pane_SetScaleY(((ChangeArrow *)arg0)->unkE8, lbl_1_data_1327D8);
-    *(Pmf403B2C *)(arg0 + 0xDC) = lbl_1_data_132818;
+    *(Pmf403B2C *)&((ChangeArrow *)arg0)->objDC[0] = lbl_1_data_132818;
 }
 
 /* Makes the arrow appear little by little, rising if it is the one that goes up. */
@@ -248,7 +261,7 @@ void ChangeArrow_FadeIn(u8 *arg0) {
     if (Pane_GetScaleY(((ChangeArrow *)arg0)->unkE8) >= lbl_1_data_1327E4) {
         Pane_SetScaleY(((ChangeArrow *)arg0)->unkE8, lbl_1_data_1327E4);
         ((ChangeArrow *)arg0)->unk100 = 0;
-        *(Pmf403B2C *)(arg0 + 0xDC) = lbl_1_data_132824;
+        *(Pmf403B2C *)&((ChangeArrow *)arg0)->objDC[0] = lbl_1_data_132824;
     }
 }
 
@@ -265,7 +278,7 @@ void ChangeArrow_FadeOut(u8 *arg0) {
         Pane_SetScaleY(((ChangeArrow *)arg0)->unkE8, 1.0f);
         Pane_SetY(((ChangeArrow *)arg0)->unkE8, ((ChangeArrow *)arg0)->unkF4);
         ((ChangeArrow *)arg0)->unk100 = 0;
-        *(Pmf403B2C *)(arg0 + 0xDC) = lbl_1_data_132830;
+        *(Pmf403B2C *)&((ChangeArrow *)arg0)->objDC[0] = lbl_1_data_132830;
     }
 }
 
@@ -277,6 +290,14 @@ void ChangeArrow_Wait(u8 *arg0) {
     }
 }
 
+/* 0x1E0 bytes */
+typedef struct LifeBackdrop {
+    /* 000 */ Pane pane;
+    /* 0DC */ s32 unkDC;
+    /* 0E0 */ Picture picture;
+    /* 1D4 */ u8 pad1D4[0xC];
+} LifeBackdrop;
+
 #pragma cplusplus on
 /* Creates the big picture behind the menus and the talks of MLB Life. */
 extern "C" void *LifeBackdrop_New(void *arg0, void *arg1) {
@@ -284,7 +305,7 @@ extern "C" void *LifeBackdrop_New(void *arg0, void *arg1) {
     if (p != 0) {
         Pane_Create(p);
         *(void **)p = ((u8 *)lbl_1_data_1328E8);
-        Picture_Create((u8 *)p + 0xE0);
+        Picture_Create(&((LifeBackdrop *)p)->picture);
     }
     if (p == 0) return 0;
     Screen_AttachNode(p, arg0);
@@ -293,15 +314,10 @@ extern "C" void *LifeBackdrop_New(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-typedef struct LifeBackdrop {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ s32 unkDC;
-    /* 00E0 */ u8 objE0[0x4];
-} LifeBackdrop;
 /* Deletes the big picture behind the screens of MLB Life. */
 void *LifeBackdrop_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy(((LifeBackdrop *)arg0)->objE0, -1);
+        Picture_Destroy(&((LifeBackdrop *)arg0)->picture, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -311,11 +327,11 @@ void *LifeBackdrop_Destroy(void *arg0, s32 arg1) {
 /* Puts the first picture of the background. */
 void LifeBackdrop_Init(u8 *arg0, s32 arg1) {
     Pane_SetRoot(arg0, 0);
-    Screen_AttachNode(((LifeBackdrop *)arg0)->objE0, arg0);
-    Pane_SetRoot(arg0 + 0xE0, 0);
+    Screen_AttachNode(&((LifeBackdrop *)arg0)->picture, arg0);
+    Pane_SetRoot(arg0 + OFFSET_OF(LifeBackdrop, picture), 0);
     ((LifeBackdrop *)arg0)->unkDC = arg1;
     if (arg1 != -1) {
-        Picture_Load(arg0 + 0xE0, lbl_1_data_132888[arg1], lbl_1_data_1328A8[arg1]);
+        Picture_Load(arg0 + OFFSET_OF(LifeBackdrop, picture), lbl_1_data_132888[arg1], lbl_1_data_1328A8[arg1]);
     }
 }
 
@@ -328,7 +344,7 @@ u16 LifeBackdrop_GetFile(s32 arg0) {
 void LifeBackdrop_SetPicture(u8 *arg0, s32 arg1) {
     ((LifeBackdrop *)arg0)->unkDC = arg1;
     if (arg1 != -1) {
-        Picture_Load(((LifeBackdrop *)arg0)->objE0, lbl_1_data_132888[arg1], lbl_1_data_1328A8[arg1]);
+        Picture_Load(&((LifeBackdrop *)arg0)->picture, lbl_1_data_132888[arg1], lbl_1_data_1328A8[arg1]);
     }
 }
 
@@ -345,6 +361,16 @@ int LifeBackdrop_FindHouse(void *arg0_, int arg1) {
     return -1;
 }
 
+/* 0x1F0 bytes */
+typedef struct LifeStoryPicture {
+    /* 000 */ Pane pane;
+    /* 0DC */ s32 unkDC;
+    /* 0E0 */ void *unkE0;
+    /* 0E4 */ u8 padE4[0xC];
+    /* 0F0 */ Picture picture;
+    /* 1E4 */ u8 pad1E4[0xC];
+} LifeStoryPicture;
+
 #pragma cplusplus on
 /* Creates the drawing that goes with a talk or a story. */
 extern "C" void *LifeStoryPicture_New(void *arg0, void *arg1) {
@@ -352,8 +378,8 @@ extern "C" void *LifeStoryPicture_New(void *arg0, void *arg1) {
     if (p != 0) {
         Pane_Create(p);
         *(void **)p = ((u8 *)lbl_1_data_1329D8);
-        *(int *)((u8 *)p + 0xE0) = 0;
-        Picture_Create((u8 *)p + 0xF0);
+        ((LifeStoryPicture *)p)->unkE0 = 0;
+        Picture_Create(&((LifeStoryPicture *)p)->picture);
     }
     if (p == 0) return 0;
     Screen_AttachNode(p, arg0);
@@ -362,19 +388,12 @@ extern "C" void *LifeStoryPicture_New(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-typedef struct LifeStoryPicture {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ s32 unkDC;
-    /* 00E0 */ void *unkE0;
-    /* 00E4 */ u8 padE4[0xC];
-    /* 00F0 */ u8 objF0[0x4];
-} LifeStoryPicture;
 #pragma cplusplus on
 /* Deletes the drawing that goes with a talk. */
 extern "C" void *LifeStoryPicture_Destroy(fn_1_4040EC_obj *arg0, int arg1) {
     if (arg0 != 0) {
         fn_1_4071D8_cls *o;
-        Picture_Destroy(((LifeStoryPicture *)arg0)->objF0, -1);
+        Picture_Destroy(&((LifeStoryPicture *)arg0)->picture, -1);
         if (&arg0->obj != 0 && (o = arg0->obj) != 0 && o != 0) {
             o->vf08(1);
         }
@@ -389,8 +408,8 @@ extern "C" void *LifeStoryPicture_Destroy(fn_1_4040EC_obj *arg0, int arg1) {
 /* Prepares the drawing and puts its first picture. */
 extern "C" void LifeStoryPicture_Init(u8 *arg0, s32 arg1) {
     Pane_SetRoot(arg0, 0);
-    Screen_AttachNode(((LifeStoryPicture *)arg0)->objF0, arg0);
-    Pane_SetRoot(arg0 + 0xF0, 0);
+    Screen_AttachNode(&((LifeStoryPicture *)arg0)->picture, arg0);
+    Pane_SetRoot(arg0 + OFFSET_OF(LifeStoryPicture, picture), 0);
     void *p = SurfBuilder_Create(0x40);
     fn_1_4071D8_cls *o = ((fn_1_4071D8_cls *)((LifeStoryPicture *)arg0)->unkE0);
     if (o != 0 && o != p) {
@@ -405,7 +424,7 @@ extern "C" void LifeStoryPicture_Init(u8 *arg0, s32 arg1) {
         SurfBuilder_AddGroup(((LifeStoryPicture *)arg0)->unkE0,
                     ((LifeStoryPicture *)arg0)->unkDC == -1 ? 0 : lbl_1_data_132928[((LifeStoryPicture *)arg0)->unkDC],
                     lbl_1_data_132980[*(u32 *)((u8 *)&((LifeStoryPicture *)arg0)->unkDC)]);
-        Picture_SetData(arg0 + 0xF0, SurfBuilder_Build(((LifeStoryPicture *)arg0)->unkE0, 1));
+        Picture_SetData(arg0 + OFFSET_OF(LifeStoryPicture, picture), SurfBuilder_Build(((LifeStoryPicture *)arg0)->unkE0, 1));
     }
 }
 
@@ -417,7 +436,7 @@ extern "C" void LifeStoryPicture_SetPicture(u8 *arg0, s32 arg1) {
         SurfBuilder_AddGroup(((LifeStoryPicture *)arg0)->unkE0,
                     ((LifeStoryPicture *)arg0)->unkDC == -1 ? 0 : lbl_1_data_132928[((LifeStoryPicture *)arg0)->unkDC],
                     lbl_1_data_132980[*(u32 *)((u8 *)&((LifeStoryPicture *)arg0)->unkDC)]);
-        Picture_SetData(arg0 + 0xF0, SurfBuilder_Build(((LifeStoryPicture *)arg0)->unkE0, 1));
+        Picture_SetData(&((LifeStoryPictureHolder *)arg0)->picture, SurfBuilder_Build(((LifeStoryPicture *)arg0)->unkE0, 1));
     }
 }
 
@@ -434,7 +453,7 @@ extern "C" s32 LifeStoryPicture_GetFile(s32 arg0) {
 /* Deletes a picture made of several pieces that a screen keeps. */
 extern "C" void *ComposedPictureHolder_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        D6A40_Del *p = *(D6A40_Del **)arg0;
+        D6A40_Del *p = ((D6A40_Del *)((ComposedPictureHolder *)arg0)->unk0);
         if (p != 0) {
             delete p;
         }
@@ -460,18 +479,18 @@ extern "C" void *LifeBirthDatePicker_Create(void *arg0) {
     LifeInputPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_132A28);
     ((LifeBirthDatePicker *)arg0)->unk134 = 0;
-    Picture_Create(((LifeBirthDatePicker *)arg0)->obj140);
-    Picture_Create(((LifeBirthDatePicker *)arg0)->obj240);
-    ListCursor_Create(((LifeBirthDatePicker *)arg0)->obj350);
+    Picture_Create(&((LifeBirthDatePicker *)arg0)->picture140);
+    Picture_Create(&((LifeBirthDatePicker *)arg0)->picture240);
+    ListCursor_Create(&((LifeBirthDatePicker *)arg0)->cursor);
     return arg0;
 }
 
 /* Deletes the panel of the birth date. */
 extern "C" void *LifeBirthDatePicker_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy(((LifeBirthDatePicker *)arg0)->obj350, -1);
-        Picture_Destroy(((LifeBirthDatePicker *)arg0)->obj240, -1);
-        Picture_Destroy(((LifeBirthDatePicker *)arg0)->obj140, -1);
+        ListCursor_Destroy(&((LifeBirthDatePicker *)arg0)->cursor, -1);
+        Picture_Destroy(&((LifeBirthDatePicker *)arg0)->picture240, -1);
+        Picture_Destroy(&((LifeBirthDatePicker *)arg0)->picture140, -1);
         LifeInputPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -614,22 +633,22 @@ void LifeBirthDatePicker_Open(u8 *self) {
     } else {
         ((void (*)(void *, s32))NumberSpinner_SetValue)(((LifeBirthDatePicker *)self)->unk344, 1);
     }
-    ((s32 (*)())SeasonNumberSpinner_SetValueRange)(*(void **)(self + 0x344), 0x1F, 1);
+    ((s32 (*)())SeasonNumberSpinner_SetValueRange)(*(void **)(self + OFFSET_OF(LifeBirthDatePicker, unk344)), 0x1F, 1);
     if (month) {
         ((void (*)(void *, s32))NumberSpinner_SetValue)(((LifeBirthDatePicker *)self)->unk348, month);
     } else {
         ((void (*)(void *, s32))NumberSpinner_SetValue)(((LifeBirthDatePicker *)self)->unk348, 1);
     }
-    ((s32 (*)())SeasonNumberSpinner_SetValueRange)(*(void **)(self + 0x348), 0xC, 1);
+    ((s32 (*)())SeasonNumberSpinner_SetValueRange)(*(void **)(self + OFFSET_OF(LifeBirthDatePicker, unk348)), 0xC, 1);
     if (year) {
         ((void (*)(void *, s32))NumberSpinner_SetValue)(((LifeBirthDatePicker *)self)->unk34C, year - 0x76C);
     } else {
         ((void (*)(void *, s32))NumberSpinner_SetValue)(((LifeBirthDatePicker *)self)->unk34C, 0x59);
     }
-    ((s32 (*)())SeasonNumberSpinner_SetValueRange)(*(void **)(self + 0x34C), 0x59, 0x44);
-    year = NumberSpinner_GetValue(*(void **)(self + 0x34C)) + 0x76C;
-    month = NumberSpinner_GetValue(*(void **)(self + 0x348));
-    day = NumberSpinner_GetValue(*(void **)(self + 0x344));
+    ((s32 (*)())SeasonNumberSpinner_SetValueRange)(*(void **)(self + OFFSET_OF(LifeBirthDatePicker, unk34C)), 0x59, 0x44);
+    year = NumberSpinner_GetValue(*(void **)(self + OFFSET_OF(LifeBirthDatePicker, unk34C))) + 0x76C;
+    month = NumberSpinner_GetValue(*(void **)(self + OFFSET_OF(LifeBirthDatePicker, unk348)));
+    day = NumberSpinner_GetValue(*(void **)(self + OFFSET_OF(LifeBirthDatePicker, unk344)));
     ((s32 (*)())PackedPlayer_SetBirthYear)(p, (u16)year);
     ((s32 (*)())PackedPlayer_SetBirthMonth)(p, (u16)month);
     ((s32 (*)())PackedPlayer_SetBirthDay)(p, (u16)day);
@@ -671,9 +690,9 @@ extern "C" void LifeBirthDatePicker_Update(Obj40352C *self) {
         self->vf64();
         if (!Input_IsUpPressed(0) && !Input_IsDownPressed(0)) {
             if (Input_IsLeftPressed(0)) {
-                ListCursor_MoveLeft(((LifeBirthDatePicker *)self)->obj350);
+                ListCursor_MoveLeft(&((LifeBirthDatePicker *)self)->cursor);
             } else if (Input_IsRightPressed(0)) {
-                ListCursor_MoveRight(((LifeBirthDatePicker *)self)->obj350);
+                ListCursor_MoveRight(&((LifeBirthDatePicker *)self)->cursor);
             } else if (Input_IsAcceptPressed(0)) {
                 self->vf64();
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -709,7 +728,7 @@ void LifeBirthDatePicker_UpdateDigit(void *arg0) {
     u8 m;
     s32 a;
     s32 b;
-    m = ListCursor_GetIndex(((LifeBirthDatePicker *)self)->obj350);
+    m = ListCursor_GetIndex(&self->cursor);
     if (m <= 1) {
         SeasonNumberSpinner_RefreshDigitCursor(self->unk348);
         SeasonNumberSpinner_ResetDigitCursor(self->unk348, m == 1);

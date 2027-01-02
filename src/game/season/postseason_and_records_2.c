@@ -1,5 +1,10 @@
 /* Record, Roster and Standings. Code from 0x61A9A0 to 0x621490 of ovl_main. */
 #include "common.h"
+#include "game/season/awards_data.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
+#include "game/league/award_entry_data.h"
+#include "game/roster/player_stats.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -636,19 +641,20 @@ void Record_SetTeam(int* arg0, int arg1) {
     *arg0 = arg1;
 }
 
+#include "game/season/record_data.h"
 #pragma dont_inline on
 /* Writes today's date in a mark of the record book. */
 void Record_SetDate(void *arg0) {
-    *(u16 *)((char *)arg0 + 0x24) = Season_GetYear(Season_GetCalendar());
-    *(u8 *)((char *)arg0 + 0x2C) = Season_GetMonth(Season_GetCalendar());
-    *(u8 *)((char *)arg0 + 0x2D) = Season_GetDayOfMonth(Season_GetCalendar());
+    ((Record *)arg0)->unk24 = Season_GetYear(Season_GetCalendar());
+    ((Record *)arg0)->unk2C = Season_GetMonth(Season_GetCalendar());
+    ((Record *)arg0)->unk2D = Season_GetDayOfMonth(Season_GetCalendar());
 }
 
 extern void *PlayerTable_GetById(void *);
 void Record_GetDate(u8 *arg0, u16 *arg1, u8 *arg2, u8 *arg3) {
-    *arg1 = *(u16 *)(arg0 + 0x24);
-    *arg2 = arg0[0x2c];
-    *arg3 = arg0[0x2d];
+    *arg1 = ((Record *)arg0)->unk24;
+    *arg2 = ((Record *)arg0)->unk2C;
+    *arg3 = ((Record *)arg0)->unk2D;
 }
 
 #pragma dont_inline reset
@@ -656,13 +662,13 @@ void Record_GetDate(u8 *arg0, u16 *arg1, u8 *arg2, u8 *arg3) {
 #pragma dont_inline on
 void Record_SetYear(void *arg0) {
     Season_GetCalendar();
-    *(u16 *)((char *)arg0 + 0x24) = Season_GetYear();
+    ((Record *)arg0)->unk24 = Season_GetYear();
 }
 #pragma dont_inline reset
 
 extern u16 Record_GetYear(u8 *arg0);
 u16 Record_GetYear(u8 *arg0) {
-    return *(u16 *)(arg0 + 0x24);
+    return *(u16 *)&((Record *)arg0)->unk24;
 }
 
 extern void Record_FillMark(void *, int);
@@ -680,38 +686,38 @@ extern void *memset(void *, int, u32);
 /* Leaves blank all the awards of a league: of the month, of the week, of the year and leaders. */
 void *Awards_Init(void *arg) {
     u8 *arg0 = arg;
-    u8 *end = arg0 + 0x1E0;
+    u8 *end = ((Awards *)arg0)->obj1E0;
     u8 *p = arg0;
     do {
         AwardEntry_Clear(p);
         p += 0x28;
     } while (p < end);
     p = end;
-    end = arg0 + 0x2D0;
+    end = ((Awards *)arg0)->obj2D0;
     do {
         AwardEntry_Clear(p);
         p += 0x28;
     } while (p < end);
     p = end;
-    end = arg0 + 0x3C0;
+    end = ((Awards *)arg0)->obj3C0;
     do {
         AwardEntry_Clear(p);
         p += 0x28;
     } while (p < end);
     p = end;
-    end = arg0 + 0xB90;
+    end = ((Awards *)arg0)->objB90;
     do {
         AwardEntry_Clear(p);
         p += 0x28;
     } while (p < end);
     p = end;
-    end = arg0 + 0xEB0;
+    end = ((Awards *)arg0)->objEB0;
     do {
         AwardEntry_InitPlayerEntry(p);
         p += 0x20;
     } while (p < end);
     p = end;
-    end = arg0 + 0x1270;
+    end = ((Awards *)arg0)->obj1270;
     do {
         AwardEntry_InitPlayerEntry(p);
         p += 0x20;
@@ -1480,47 +1486,47 @@ void Record_CalcSeasonPitching(s32 arg0, void *arg1, void *arg2) {
 #pragma opt_common_subs reset
 unsigned int fn_1_61CDB4(void* arg0);
 unsigned int fn_1_61CD8C(void) {
-    return fn_1_61CDB4((char*)Player_GetCareerStats() + 0x1c);
+    return fn_1_61CDB4((u8 *)&((PlayerCareerStats *)Player_GetCareerStats())->batting);
 }
 
 unsigned int fn_1_61CDB4(void* arg0) {
-    return (*(u32 *)((char *)arg0 + 0x20) >> 18) & 0x7F;
+    return ((CareerBatting *)arg0)->leadOffHomeRuns;
 }
 
 unsigned int fn_1_61CDE8(void* arg0);
 unsigned int fn_1_61CDC0(void) {
-    return fn_1_61CDE8((char*)Player_GetCareerStats() + 0x1c);
+    return fn_1_61CDE8((u8 *)&((PlayerCareerStats *)Player_GetCareerStats())->batting);
 }
 
 unsigned int fn_1_61CDE8(void *p) {
-    return ((unsigned int *)p)[8] >> 25;
+    return ((CareerBatting *)p)->pinchHomeRuns;
 }
 
 unsigned int fn_1_61CE1C(void* arg0);
 unsigned int fn_1_61CDF4(void) {
-    return fn_1_61CE1C((char*)Player_GetCareerStats() + 0x1c);
+    return fn_1_61CE1C((u8 *)&((PlayerCareerStats *)Player_GetCareerStats())->batting);
 }
 
 unsigned int fn_1_61CE1C(void *p) {
-    return (((unsigned int *)p)[7] >> 4) & 0x7F;
+    return ((CareerBatting *)p)->grandSlams;
 }
 
 unsigned int fn_1_61CE50(void* arg0);
 unsigned int fn_1_61CE28(void) {
-    return fn_1_61CE50((char*)Player_GetCareerStats() + 0x1c);
+    return fn_1_61CE50((u8 *)&((PlayerCareerStats *)Player_GetCareerStats())->batting);
 }
 
 unsigned int fn_1_61CE50(void *p) {
-    return (((unsigned int *)p)[7] >> 11) & 0x7F;
+    return ((CareerBatting *)p)->winningHomeRuns;
 }
 
 unsigned int fn_1_61CE84(void* arg0);
 unsigned int fn_1_61CE5C(void) {
-    return fn_1_61CE84((char*)Player_GetCareerStats() + 0x1c);
+    return fn_1_61CE84((u8 *)&((PlayerCareerStats *)Player_GetCareerStats())->batting);
 }
 
 unsigned int fn_1_61CE84(void *p) {
-    return ((unsigned int *)p)[7] >> 18;
+    return ((CareerBatting *)p)->gameStreak;
 }
 
 #pragma optimize_for_size on
@@ -1623,11 +1629,11 @@ if (e == 0 && b->top == 1) {
 #pragma cplusplus reset
 
 s32 Record_CompareDescending(u8 *arg0, u8 *arg1) {
-    return *(u16 *)(arg1 + 0x24) - *(u16 *)(arg0 + 0x24);
+    return *(u16 *)(arg1 + 0x24) - ((Record *)arg0)->unk24;
 }
 
 s32 Record_CompareAscending(u8 *arg0, u8 *arg1) {
-    return *(u16 *)(arg0 + 0x24) - *(u16 *)(arg1 + 0x24);
+    return *(u16 *)&((Record *)arg0)->unk24 - *(u16 *)(arg1 + 0x24);
 }
 
 void *RecordRankMap_Create(void *arg0) {
@@ -1758,20 +1764,20 @@ extern void Record_CopyPlayer(void *, int);
 extern void RecordLinkMap_Clear(void *);
 /* Fills a mark of the list of feats with a player. */
 void Record_FillFeat(void *arg0, int arg1) {
-    M2C_FIELD(arg0, u16 *, 0x26) = arg1;
-    M2C_FIELD(arg0, u32 *, 0x28) &= 0xFFFF0FFF;
+    ((Record *)arg0)->unk26 = arg1;
+    ((Record *)arg0)->unk28 &= 0xFFFF0FFF;
     Record_SetTeam((int *)arg0, (int)Player_GetTeam((void *)arg1));
     Record_CopyPlayer(arg0, arg1);
-    M2C_FIELD(arg0, u32 *, 0x28) |= 0xFF0;
+    ((Record *)arg0)->unk28 |= 0xFF0;
 }
 
 /* Fills a mark of the record book with a player. */
 void Record_FillMark(void *arg0, int arg1) {
-    M2C_FIELD(arg0, u16 *, 0x26) = arg1;
-    M2C_FIELD(arg0, u32 *, 0x28) &= 0xFFFF0FFF;
+    ((Record *)arg0)->unk26 = arg1;
+    ((Record *)arg0)->unk28 &= 0xFFFF0FFF;
     Record_SetTeam((int *)arg0, (int)Player_GetTeam((void *)arg1));
     Record_CopyPlayer(arg0, arg1);
-    M2C_FIELD(arg0, u32 *, 0x28) |= 0xFF0;
+    ((Record *)arg0)->unk28 |= 0xFF0;
 }
 
 #pragma dont_inline reset
@@ -1784,9 +1790,13 @@ void RecordRankMapIter_Set(int* arg0, int arg1) {
     *arg0 = arg1;
 }
 
+typedef struct RecordRankTree {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} RecordRankTree;
 void RecordRankTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((RecordRankTree *)arg0)->unk0 = 0;
+    ((RecordRankTree *)arg0)->unk4 = 0;
 }
 
 extern void RecordRankTree_Clear(void *);
@@ -1984,9 +1994,13 @@ void RecordRankTree_FreeNodes(D8008_Tree *tree, D8008_Node *node)
 }
 #pragma dont_inline reset
 
+typedef struct RecordEntryTree {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} RecordEntryTree;
 void RecordEntryTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((RecordEntryTree *)arg0)->unk0 = 0;
+    ((RecordEntryTree *)arg0)->unk4 = 0;
 }
 
 extern void RecordEntryTree_Clear(void *);
@@ -2177,9 +2191,13 @@ void RecordEntryTree_FreeNodes(D8008_Tree *tree, D8008_Node *node)
 }
 #pragma dont_inline reset
 
+typedef struct RecordLinkTree {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} RecordLinkTree;
 void RecordLinkTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((RecordLinkTree *)arg0)->unk0 = 0;
+    ((RecordLinkTree *)arg0)->unk4 = 0;
 }
 
 extern void RecordLinkTree_Clear(void *);
@@ -2421,9 +2439,9 @@ void *RecordEntryTree_SetPair(void *arg0, const u16 *arg1, const s32 *arg2)
 
 D7CF0_Pair *RecordLinkTree_SetPair(D7CF0_Pair *__restrict arg0, s32 *__restrict arg1, s32 *__restrict arg2)
 {
-    ((u16 *)arg0)[0] = ((u16 *)arg1)[0];
-    ((u16 *)arg0)[1] = ((u16 *)arg2)[0];
-    ((u16 *)arg0)[2] = ((u16 *)arg2)[1];
+    ((u16 *)&((RecordLinkTree *)arg0)->unk0)[0] = ((u16 *)arg1)[0];
+    ((u16 *)&((RecordLinkTree *)arg0)->unk0)[1] = ((u16 *)arg2)[0];
+    ((u16 *)&((RecordLinkTree *)arg0)->unk0)[2] = ((u16 *)arg2)[1];
     return arg0;
 }
 
@@ -2435,28 +2453,28 @@ int RecordRankTree_Count(int* arg0) {
 /* Leaves blank an award: no player and no figures. */
 void *AwardEntry_Clear(void *arg0) {
     AwardEntry_InitTeamEntry(arg0);
-    *(u16 *)((u8 *)arg0 + 0x1C) = 0;
-    *(u8 *)((u8 *)arg0 + 0x26) = 0;
-    *(u8 *)((u8 *)arg0 + 0x27) |= 0x80;
-    *(u16 *)((u8 *)arg0 + 0x1E) = 0;
-    *(u16 *)((u8 *)arg0 + 0x20) = 0;
-    *(u16 *)((u8 *)arg0 + 0x22) = 0;
-    *(u16 *)((u8 *)arg0 + 0x24) = 0;
+    ((AwardEntry *)arg0)->unk1C = 0;
+    ((AwardEntry *)arg0)->unk26 = 0;
+    ((AwardEntry *)arg0)->unk27 |= 0x80;
+    ((AwardEntry *)arg0)->unk1E = 0;
+    ((AwardEntry *)arg0)->unk20 = 0;
+    ((AwardEntry *)arg0)->unk22 = 0;
+    ((AwardEntry *)arg0)->unk24 = 0;
     return arg0;
 }
 #pragma dont_inline reset
 
 /* Writes a player in an award. */
 void AwardEntry_SetPlayer(void *arg0, u16 arg1) {
-    *(u16 *)((u8 *)arg0 + 0x1C) = arg1;
-    *(u8 *)((u8 *)arg0 + 0x26) = Player_GetAwardPosition(arg1);
-    AwardEntry_LoadPlayerAndTeam(arg0, *(u16 *)((u8 *)arg0 + 0x1C));
-    SeasonPlayerRecord_LoadIdentity(arg0, *(u16 *)((u8 *)arg0 + 0x1C));
+    ((AwardEntry *)arg0)->unk1C = arg1;
+    ((AwardEntry *)arg0)->unk26 = Player_GetAwardPosition(arg1);
+    AwardEntry_LoadPlayerAndTeam(arg0, ((AwardEntry *)arg0)->unk1C);
+    SeasonPlayerRecord_LoadIdentity(arg0, ((AwardEntry *)arg0)->unk1C);
 }
 
 /* Tells whether an award belongs to a player. */
 s32 AwardEntry_IsPlayer(void *arg0, u16 arg1) {
-    return *(u16 *)((u8 *)arg0 + 0x1C) == arg1;
+    return *(u16 *)&((AwardEntry *)arg0)->unk1C == arg1;
 }
 
 void fn_1_61F0A0(void *arg0) {
@@ -3499,7 +3517,8 @@ int Roster_FillEmptySlot(void *arg0, s32 arg1, void *arg2) {
 }
 
 typedef struct FreeIdList {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ u16 unk0;
+    /* 0002 */ u8 pad2[0x2];
     /* 0004 */ s32 unk4;
     /* 0008 */ s32 unk8;
     /* 000C */ s32 unkC;
@@ -3529,13 +3548,13 @@ int FreeIdList_RemoveLast(void *arg0) {
 
 void *FreeIdList_GetAt(void *arg0, u32 idx) {
     u32 n = idx / 0x696;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(FreeIdList, obj10);
     u32 i;
     idx -= n * 0x696;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return node + idx * 8 + 0xc;
+    return node + idx * 8 + OFFSET_OF(ListBlock, items);
 }
 
 int FreeIdList_Count(int* arg0) {
@@ -3550,8 +3569,8 @@ s32 FreeIdList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((FreeIdList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((FreeIdList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((FreeIdList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((FreeIdList *)arg0)->obj10;
     *(void **)((char *)((FreeIdList *)arg0)->unk18 + 4) = node;
     ((FreeIdList *)arg0)->unk18 = node;
     ((FreeIdList *)arg0)->unk8 += 1;
@@ -3580,7 +3599,7 @@ extern "C" int FreeIdList_RemoveBlock(void *arg0) {
 
 void FreeIdList_CopyEntry(void *, void *);
 void FreeIdList_CopyEntry(void *arg0, void *__restrict arg1) {
-    *(u16 *)arg0 = *(u16 *)arg1;
+    ((FreeIdList *)arg0)->unk0 = *(u16 *)arg1;
     ((FreeIdList *)arg0)->unk4 = *(s32 *)((char *)arg1 + 4);
 }
 

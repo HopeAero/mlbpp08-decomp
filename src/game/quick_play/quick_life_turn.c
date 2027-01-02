@@ -31,6 +31,7 @@
 #include "game/arrange/arrange_teams_menu.h"
 #include "game/match/match_load.h"
 #include "game/ui/panel.h"
+#include "game/match/at_bat/at_bat_state.h"
 
 /* Quick Life Turn: 0x120 bytes. */
 typedef struct QuickLifeTurn {
@@ -279,7 +280,7 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma cplusplus on
 
-static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
+static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = (u8 *)&((GlyphText *)self)->list.head; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -977,7 +978,7 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
         break;
     }
     for (base = 1; base < 4; base++) {
-        if ((((u8 *)gMatch) + 0x20000 + base * 0x18)[-0x60C8] != 0xFF) {
+        if (gMatch->runner[base].player != 0xFF) {
             place = Layout_GetPlace(FILE_mylife_high_speed_game_plate, basePlaceIds_512624[base - 1]);
             SurfBuilder_AddFromFileAt(self->fieldImages, FILE_mylife_high_speed_game_plate, runnerId_512624, place[0], place[1]);
         }
@@ -1069,7 +1070,7 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
                         text[length++] = 3;
                         text[length++] = 0;
                     }
-                    result = (*(Record_512624 **)(((u8 *)gMatch) + 0x20000 - 0x60E8))->pieces[n];
+                    result = gMatch->batter.batting->results[n];
                     piece = Text_GetPlateResultWord(record->pieces[n]);
                     for (s32 j = 0; (lbl_1_rodata_14CF4 & piece[j]) != lbl_1_rodata_14CF4; j++) {
                         if (j >= 7) {
@@ -1279,13 +1280,13 @@ s32 MiniMan_HasPinstripes(void *a, s32 x, s32 a3, s32 a4) {
         return 1;
     }
     {
-        u8 *q = (*(O513904 **)(((u8 *)gMatch) + 0x20000 - 0x6110))->p894;
+        u8 *q = ((MatchTeam *)gMatch->teams[0])->arrangeTeam;
         u8 *r;
         if (q == 0) return 0;
         {
             u8 idx = a4 == 0;
             if (a3 != 0) r = q + idx * 10 + 0x1c;
-            else r = (*(O513904 **)(((u8 *)gMatch) + 0x20000 - 0x610c))->p894 + idx * 10 + 0x1c;
+            else r = ((MatchTeam *)gMatch->teams[1])->arrangeTeam + idx * 10 + 0x1c;
         }
         if (r[4] == 2) return 1;
         return 0;
@@ -1315,19 +1316,19 @@ void QuickPlayScreen_FillPitcherPanel(void *panel, s32 kind) {
         return;
     }
     if (QuickPlay_IsAtOnce() != 0) {
-        batter = ((Match_513AD0 *)gAtBat)->batter;
-        state = ((Match_513AD0 *)gAtBat)->state;
-        pitcher = ((Match_513AD0 *)gAtBat)->pitcher;
+        batter = ((AtBatState *)gAtBat)->viewPitcher;
+        state = (u8 *)((AtBatState *)gAtBat)->viewFielder[0];
+        pitcher = ((AtBatState *)gAtBat)->unk37CB8;
     } else {
-        batter = *(void **)(((u8 *)gMatch) + 0x20000 - 0x6060);
-        state = ((u8 *)gMatch) + 0x20000 - 0x6068;
-        pitcher = *(void **)(((u8 *)gMatch) + 0x20000 - 0x610C);
+        batter = gMatch->fielder[0].who;
+        state = (u8 *)&gMatch->fielder[0];
+        pitcher = gMatch->teams[1];
     }
-    hand = state[0];
+    hand = ((MatchSlot *)state)->player;
     if (batter != 0 && state != 0 && pitcher != 0) {
         mark = PlayerPlate_ChooseBack(Player_GetMainPosition(batter), Player_GetAptitude(batter, 1), Player_GetAptitude(batter, 2), Player_GetAptitude(batter, 3), Player_GetAptitude(batter, 4),
                                Player_GetAptitude(batter, 5), Player_GetAptitude(batter, 6), Player_GetAptitude(batter, 7), Player_GetAptitude(batter, 8), Player_GetAptitude(batter, 9));
-        PitcherPanel_SetData(panel, 0, Player_GetSavedName(batter), (u8)mark, Match_GetPlayerEra(pitcher, hand), (u8)((*(u8 **)(state + 0x14))[0x10]), (u8)gAtBat[0x375D8], (u8)Player_GetOriginIcon(batter));
+        PitcherPanel_SetData(panel, 0, Player_GetSavedName(batter), (u8)mark, Match_GetPlayerEra(pitcher, hand), (u8)(((PitchingLine *)((MatchSlot *)state)->record)->strikeouts), (u8)((AtBatState *)gAtBat)->view, (u8)Player_GetOriginIcon(batter));
     }
 }
 #pragma use_lmw_stmw reset

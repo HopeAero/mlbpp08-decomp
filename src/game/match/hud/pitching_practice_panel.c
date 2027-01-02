@@ -16,32 +16,32 @@
 #include "engine/scene/node3d.h"
 #include "engine/model/model_node.h"
 #include "game/screen.h"
+#include "game/match/at_bat/at_bat_state.h"
 
 /* Pitching Practice Panel: 0x830 bytes. */
 typedef struct PitchingPracticePanel {
-    u8 pad0[0x38];
+    /* 000 */ u32 *unk0;
+    u8 pad4[0x34];
     /* 038 */ void *unk38;
     /* 03C */ void *unk3C;
     /* 040 */ void *pitchName;
-    /* 044 */ s32 unk44;
-    /* 048 */ s32 unk48;
-    /* 04C */ s32 unk4C;
-    /* 050 */ s32 unk50;
+    /* 044 */ void *images;
+    /* 048 */ void *number[3];
     /* 0054 */ u8 pad54[0xC];
-    /* 0060 */ u8 obj60[0x100];
-    /* 160 */ s32 unk160;
+    /* 060 */ u8 base[0x100]; /* Sprite */
+    /* 160 */ void *frameImages;
     /* 0164 */ u8 pad164[0xC];
-    /* 0170 */ u8 obj170[0x100];
-    /* 0270 */ u8 obj270[0x110];
-    /* 0380 */ u8 obj380[0x110];
-    /* 0490 */ u8 obj490[0x100];
-    /* 0590 */ u8 obj590[0x100];
-    /* 0690 */ u8 obj690[0x24];
+    /* 170 */ u8 frame[0x100]; /* Sprite */
+    /* 270 */ u8 ball[0x110]; /* Text */
+    /* 380 */ u8 mark[0x110]; /* Text */
+    /* 490 */ u8 hand[0x100]; /* Sprite */
+    /* 590 */ u8 pitch[0x100]; /* Sprite */
+    /* 690 */ f32 pitchX[9];
     /* 06B4 */ u8 obj6B4[0x2C];
-    /* 06E0 */ u8 obj6E0[0x100];
-    /* 07E0 */ u8 obj7E0[0x24];
-    /* 0804 */ u8 obj804[0x4];
-    /* 0808 */ u8 pad808[0x28];
+    /* 6E0 */ u8 arrow[0x100]; /* Sprite */
+    /* 7E0 */ f32 arrowX[9];
+    /* 804 */ f32 arrowY[9];
+    u8 pad828[0x8];
 } PitchingPracticePanel;
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
@@ -232,27 +232,27 @@ void *PitchingPracticePanel_Create(PitchingPracticePanel *self, void *a, void *b
     s32 i;
 
     UpdateTask_Create((u8 *)self);
-    *(u32 **)((u8 *)self) = ((u32 *)lbl_1_data_9C34);
+    self->unk0 = ((u32 *)lbl_1_data_9C34);
     self->unk38 = a;
     self->unk3C = b;
-    *(s32 *)((u8 *)&((PitchingPracticePanel *)self)->pitchName) = 0;
-    self->unk44 = 0;
-    Picture_Create(((PitchingPracticePanel *)self)->obj60);
-    self->unk160 = 0;
-    Picture_Create(((PitchingPracticePanel *)self)->obj170);
-    ModelNode_Init(((PitchingPracticePanel *)self)->obj270);
-    ModelNode_Init(((PitchingPracticePanel *)self)->obj380);
-    Picture_Create(((PitchingPracticePanel *)self)->obj490);
-    Picture_Create(((PitchingPracticePanel *)self)->obj590);
-    Picture_Create(((PitchingPracticePanel *)self)->obj6E0);
-    self->unk48 = 0;
-    self->unk4C = 0;
-    self->unk50 = 0;
+    *(s32 *)&self->pitchName = 0;
+    self->images = 0;
+    Picture_Create(((PitchingPracticePanel *)self)->base);
+    self->frameImages = 0;
+    Picture_Create(((PitchingPracticePanel *)self)->frame);
+    ModelNode_Init(((PitchingPracticePanel *)self)->ball);
+    ModelNode_Init(((PitchingPracticePanel *)self)->mark);
+    Picture_Create(((PitchingPracticePanel *)self)->hand);
+    Picture_Create(((PitchingPracticePanel *)self)->pitch);
+    Picture_Create(((PitchingPracticePanel *)self)->arrow);
+    self->number[0] = 0;
+    self->number[1] = 0;
+    self->number[2] = 0;
     for (i = 0; i < 9; i++) {
-        ((f32 *)(((PitchingPracticePanel *)self)->obj690))[i] = 0.0f;
+        self->pitchX[i] = 0.0f;
         ((f32 *)(((PitchingPracticePanel *)self)->obj6B4))[i] = 0.0f;
-        ((f32 *)(((PitchingPracticePanel *)self)->obj7E0))[i] = 0.0f;
-        ((f32 *)(((PitchingPracticePanel *)self)->obj804))[i] = 0.0f;
+        self->arrowX[i] = 0.0f;
+        self->arrowY[i] = 0.0f;
     }
     PitchingPracticePanel_Build(self);
     return ((u8 *)self);
@@ -261,15 +261,15 @@ void *PitchingPracticePanel_Create(PitchingPracticePanel *self, void *a, void *b
 /* Frees the panel of pitching practice. */
 void *PitchingPracticePanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u32 *)lbl_1_data_9C34);
+        *(void **)&((PitchingPracticePanel *)arg0)->unk0 = ((u32 *)lbl_1_data_9C34);
         PitchingPracticePanel_FreeParts(arg0);
-        Picture_Destroy(((PitchingPracticePanel *)arg0)->obj6E0, -1);
-        Picture_Destroy(((PitchingPracticePanel *)arg0)->obj590, -1);
-        Picture_Destroy(((PitchingPracticePanel *)arg0)->obj490, -1);
-        ModelNode_Destroy(((PitchingPracticePanel *)arg0)->obj380, -1);
-        ModelNode_Destroy(((PitchingPracticePanel *)arg0)->obj270, -1);
-        Picture_Destroy(((PitchingPracticePanel *)arg0)->obj170, -1);
-        Picture_Destroy(((PitchingPracticePanel *)arg0)->obj60, -1);
+        Picture_Destroy(((PitchingPracticePanel *)arg0)->arrow, -1);
+        Picture_Destroy(((PitchingPracticePanel *)arg0)->pitch, -1);
+        Picture_Destroy(((PitchingPracticePanel *)arg0)->hand, -1);
+        ModelNode_Destroy(((PitchingPracticePanel *)arg0)->mark, -1);
+        ModelNode_Destroy(((PitchingPracticePanel *)arg0)->ball, -1);
+        Picture_Destroy(((PitchingPracticePanel *)arg0)->frame, -1);
+        Picture_Destroy(((PitchingPracticePanel *)arg0)->base, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -351,19 +351,19 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
     Fade94440 *fade;
     s16 *pos;
 
-    self->images = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroupAtPlace(self->images, FILE_env_camp_pitching, 0x400011E4, FILE_env_camp_pitching, 0x400000A0);
+    ((PitchingPracticePanel *)self)->images = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroupAtPlace(((void *)((PitchingPracticePanel *)self)->images), FILE_env_camp_pitching, 0x400011E4, FILE_env_camp_pitching, 0x400000A0);
     if (Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice()) {
-        SurfBuilder_AddFromFile(self->images, FILE_env_camp_pitching, 0x40001324);
+        SurfBuilder_AddFromFile(((void *)((PitchingPracticePanel *)self)->images), FILE_env_camp_pitching, 0x40001324);
     } else {
-        SurfBuilder_AddFromFile(self->images, FILE_env_camp_pitching, 0x40001220);
+        SurfBuilder_AddFromFile(((void *)((PitchingPracticePanel *)self)->images), FILE_env_camp_pitching, 0x40001220);
     }
-    SurfBuilder_AddFromFile(self->images, FILE_env_camp_pitching, 0x40001268);
-    SurfBuilder_AddFromFile(self->images, FILE_env_camp_pitching, 0x400012B0);
-    Screen_AttachNode(&self->base, (void *)self->parent);
-    Picture_SetData(&self->base, SurfBuilder_Build(self->images, 1));
+    SurfBuilder_AddFromFile(((void *)((PitchingPracticePanel *)self)->images), FILE_env_camp_pitching, 0x40001268);
+    SurfBuilder_AddFromFile(((void *)((PitchingPracticePanel *)self)->images), FILE_env_camp_pitching, 0x400012B0);
+    Screen_AttachNode((Sprite94440 *)((PitchingPracticePanel *)self)->base, (void *)(s32)((PitchingPracticePanel *)self)->unk38);
+    Picture_SetData(&self->base, SurfBuilder_Build(((void *)((PitchingPracticePanel *)self)->images), 1));
     for (s32 i = 0; i < 3; i++) {
-        self->number[i] = NumberText_Create((void *)self->parent, 7, 2);
+        self->number[i] = NumberText_Create((void *)(s32)((PitchingPracticePanel *)self)->unk38, 7, 2);
         Picture_SetLinearFilter(self->number[i], 1);
         NumberText_SetSpacing(self->number[i], -5);
         Pane_SetScaleX(self->number[i], 0.8f);
@@ -371,32 +371,32 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
         NumberText_SetValue(self->number[i], 0, 1, 0);
     }
     pos = Layout_GetPlace(FILE_env_camp_pitching, 0x400000A8);
-    Pane_SetPosXY(self->number[0], (f32)pos[0], (f32)pos[1]);
+    Pane_SetPosXY(((void *)((PitchingPracticePanel *)self)->number[0]), (f32)pos[0], (f32)pos[1]);
     pos = Layout_GetPlace(FILE_env_camp_pitching, 0x400000AC);
-    Pane_SetPosXY(self->number[1], (f32)pos[0], (f32)pos[1]);
+    Pane_SetPosXY(((void *)((PitchingPracticePanel *)self)->number[1]), (f32)pos[0], (f32)pos[1]);
     pos = Layout_GetPlace(FILE_env_camp_pitching, 0x400000B0);
-    Pane_SetPosXY(self->number[2], (f32)pos[0], (f32)pos[1]);
+    Pane_SetPosXY(((void *)((PitchingPracticePanel *)self)->number[2]), (f32)pos[0], (f32)pos[1]);
 
-    self->frameImages = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroupAtPlace(self->frameImages, FILE_env_camp_pitching, 0x40000F18, FILE_env_camp_pitching, 0x400000A4);
-    SurfBuilder_AddFromFileAtPlace(self->frameImages, FILE_env_camp_pitching, 0x40001468, FILE_env_camp_pitching, 0x400000B8);
-    Screen_AttachNode(&self->frame, (void *)self->parent);
-    Picture_SetData(&self->frame, SurfBuilder_Build(self->frameImages, 1));
+    ((PitchingPracticePanel *)self)->frameImages = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroupAtPlace(((void *)((PitchingPracticePanel *)self)->frameImages), FILE_env_camp_pitching, 0x40000F18, FILE_env_camp_pitching, 0x400000A4);
+    SurfBuilder_AddFromFileAtPlace(((void *)((PitchingPracticePanel *)self)->frameImages), FILE_env_camp_pitching, 0x40001468, FILE_env_camp_pitching, 0x400000B8);
+    Screen_AttachNode((Sprite94440 *)((PitchingPracticePanel *)self)->frame, (void *)(s32)((PitchingPracticePanel *)self)->unk38);
+    Picture_SetData(&self->frame, SurfBuilder_Build(((void *)((PitchingPracticePanel *)self)->frameImages), 1));
     if (Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice()) {
         self->frame.vf10(0);
     }
-    self->count = PitchName_New((void *)self->parent, 0);
+    ((PitchingPracticePanel *)self)->pitchName = PitchName_New((void *)(s32)((PitchingPracticePanel *)self)->unk38, 0);
     pos = Layout_GetPlace(FILE_env_camp_pitching, 0x400000BC);
-    PitchName_SetPos(self->count, (f32)pos[0], (f32)pos[1]);
-    PitchName_SetVisible(self->count, 0);
-    Screen_AttachNode(&self->hand, (void *)self->parent);
+    PitchName_SetPos(((PitchingPracticePanel *)self)->pitchName, (f32)pos[0], (f32)pos[1]);
+    PitchName_SetVisible(((PitchingPracticePanel *)self)->pitchName, 0);
+    Screen_AttachNode((Sprite94440 *)((PitchingPracticePanel *)self)->hand, (void *)(s32)((PitchingPracticePanel *)self)->unk38);
     Picture_SetAutoPos(&self->hand, 0);
     pos = Layout_GetPlace(FILE_env_camp_pitching, 0x400000B4);
     Pane_SetPosXY(&self->hand, (f32)pos[0], (f32)pos[1]);
     if (Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice()) {
         self->hand.vf10(0);
     }
-    Screen_AttachNode(&self->arrow, (void *)self->parent);
+    Screen_AttachNode((Sprite94440 *)((PitchingPracticePanel *)self)->arrow, (void *)(s32)((PitchingPracticePanel *)self)->unk38);
     Picture_Load(&self->arrow, FILE_env_camp_pitching, 0x40001420);
     if (Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice()) {
         self->arrow.vf10(0);
@@ -408,7 +408,7 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
             self->arrowY[i] = (f32)pos[1];
         }
     }
-    Screen_AttachNode(&self->pitch, (void *)self->parent);
+    Screen_AttachNode((Sprite94440 *)((PitchingPracticePanel *)self)->pitch, (void *)(s32)((PitchingPracticePanel *)self)->unk38);
     if (Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice()) {
         self->pitch.vf10(0);
     }
@@ -418,7 +418,7 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
         self->pitchY[i] = (f32)pos[1];
     }
 
-    Screen_AttachNode(&self->ball, (void *)self->textParent);
+    Screen_AttachNode((Text94440 *)((PitchingPracticePanel *)self)->ball, (void *)(s32)((PitchingPracticePanel *)self)->unk3C);
     SceneObject_SetShape(&self->ball, (void *)FILE_model_game, (void *)0x4000E6C0);
     Node3D_SetX(&self->ball, 0.0f);
     Node3D_SetY(&self->ball, 5.2764115f);
@@ -435,7 +435,7 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
         fade->release();
     }
 
-    Screen_AttachNode(&self->mark, (void *)self->textParent);
+    Screen_AttachNode((Text94440 *)((PitchingPracticePanel *)self)->mark, (void *)(s32)((PitchingPracticePanel *)self)->unk3C);
     SceneObject_SetShape(&self->mark, (void *)FILE_model_game, (void *)0x40000020);
     self->mark.vf10(0);
     Node3D_SetX(&self->mark, 0.0f);
@@ -470,10 +470,10 @@ extern "C" void PitchingPracticePanel_FreeParts(void *a0) {
         if (p != 0) p->vf08(1);
         ((PitchingPracticePanel *)arg0)->pitchName = 0;
     }
-    p = *(VCallObj89274 **)((u8 *)&((PitchingPracticePanel *)arg0)->unk44);
+    p = (VCallObj89274 *)((PitchingPracticePanel *)arg0)->images;
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)((u8 *)&((PitchingPracticePanel *)arg0)->unk44) = 0;
+        ((PitchingPracticePanel *)arg0)->images = 0;
     }
     q = arg0;
     for (i = 0; i < 3; i++) {
@@ -484,10 +484,10 @@ extern "C" void PitchingPracticePanel_FreeParts(void *a0) {
         }
         q += 4;
     }
-    p = *(VCallObj89274 **)((u8 *)&((PitchingPracticePanel *)arg0)->unk160);
+    p = (VCallObj89274 *)((PitchingPracticePanel *)arg0)->frameImages;
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)((u8 *)&((PitchingPracticePanel *)arg0)->unk160) = 0;
+        ((PitchingPracticePanel *)arg0)->frameImages = 0;
     }
 }
 #pragma cplusplus reset
@@ -512,8 +512,8 @@ extern "C" void PitchingPracticePanel_Update(void *arg0) {
     u16 n;
 
     if (!(Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice())) {
-        s32 stick = fn_1_952A4(*(s32 *)(gAtBat + 0x377F8));
-        s32 night = gAtBat[0x377AD] != 0;
+        s32 stick = fn_1_952A4(((s32)((AtBatState *)gAtBat)->pitcherHeld));
+        s32 night = ((AtBatState *)gAtBat)->pitcherInput != 0;
         Picture_Load(&self->hand, FILE_env_camp_pitching, handTex94440[night]);
         switch (stick) {
         case 1:
@@ -614,16 +614,16 @@ extern "C" void PitchingPracticePanel_Update(void *arg0) {
     if (Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice()) {
         n = SuccessMatch_GetPracticeCount() > 99 ? 99 : SuccessMatch_GetPracticeCount();
     } else {
-        n = gAtBat[0x379A8] > 99 ? 99 : gAtBat[0x379A8];
+        n = ((AtBatState *)gAtBat)->bestPitchingPoints > 99 ? 99 : ((AtBatState *)gAtBat)->bestPitchingPoints;
     }
     NumberText_SetValue(self->number[0], n, 1, 0);
-    if (gAtBat[0x37568] == 5 && (s8)gAtBat[0x379AB] > 0) {
-        n = (s8)gAtBat[0x379AB] > 99 ? 99 : (s8)gAtBat[0x379AB];
+    if (((AtBatState *)gAtBat)->state == 5 && (s8)((AtBatState *)gAtBat)->lastPracticePoints > 0) {
+        n = (s8)((AtBatState *)gAtBat)->lastPracticePoints > 99 ? 99 : (s8)((AtBatState *)gAtBat)->lastPracticePoints;
     } else {
-        n = *(s16 *)(gAtBat + 0x379A6) > 99 ? 99 : *(s16 *)(gAtBat + 0x379A6);
+        n = ((AtBatState *)gAtBat)->practicePoints > 99 ? 99 : ((AtBatState *)gAtBat)->practicePoints;
     }
     NumberText_SetValue(self->number[1], n, 1, 0);
-    NumberText_SetValue(self->number[2], (u16)(10 - gAtBat[0x37998]), 1, 0);
+    NumberText_SetValue(self->number[2], (u16)(10 - ((AtBatState *)gAtBat)->practicePitches), 1, 0);
     if (!(Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice())) {
         PitchingPracticePanel_RefreshPitchName(self);
     }
@@ -652,15 +652,15 @@ extern "C" void PitchingPracticePanel_UpdateTarget(PitchPanel94440 *self) {
     s32 show = 1;
     f32 bright;
 
-    if (gAtBat[0x37568] == 5) {
-        u32 state = gAtBat[0x3756A];
+    if (((AtBatState *)gAtBat)->state == 5) {
+        u32 state = ((AtBatState *)gAtBat)->step;
         if (0x40 < state && state < 0x80 && (state & 8) != 0) {
             show = 0;
         }
     }
-    bright = *(f32 *)(gAtBat + 0x379B4);
+    bright = ((AtBatState *)gAtBat)->practiceTargetSize;
     self->ball.scaleX = self->ball.scaleY = self->ball.scaleZ = bright;
-    if (gAtBat[0x379B8] != 0) {
+    if (((AtBatState *)gAtBat)->unk379B8 != 0) {
         Color952E8 red;
         Node_SetColor(&self->ball, Math_SetFourFloats(&red, 1.0f, 0.0f, 0.0f, 1.0f));
     } else {
@@ -671,8 +671,8 @@ extern "C" void PitchingPracticePanel_UpdateTarget(PitchPanel94440 *self) {
         self->ball.vf10(0);
     } else {
         self->ball.vf10(1);
-        Node3D_SetX(&self->ball, 0.5139f * *(f32 *)(gAtBat + 0x378B8));
-        Node3D_SetY(&self->ball, 0.5139f * *(f32 *)(gAtBat + 0x378BC));
+        Node3D_SetX(&self->ball, 0.5139f * ((AtBatState *)gAtBat)->cpuTargetX);
+        Node3D_SetY(&self->ball, 0.5139f * ((AtBatState *)gAtBat)->cpuTargetY);
     }
     Node3D_SetChanged(&self->ball, 1);
 }
@@ -698,14 +698,14 @@ extern "C" void Hud_BlinkPitchMark(u8 *arg0) {
     PitchPanel94440 *self = (PitchPanel94440 *)arg0;
 
     self->mark.vf10(0);
-    if (gAtBat[0x37568] == 5) {
-        u32 state = gAtBat[0x3756A];
+    if (((AtBatState *)gAtBat)->state == 5) {
+        u32 state = ((AtBatState *)gAtBat)->step;
         if (0x40 < state && state < 0x80 && (state & 8) != 0) {
             self->mark.vf10(1);
         }
     }
-    Node3D_SetX(&self->mark, 0.5139f * *(f32 *)(gAtBat + 0x37C40));
-    Node3D_SetY(&self->mark, 0.5139f * *(f32 *)(gAtBat + 0x37C44));
+    Node3D_SetX(&self->mark, 0.5139f * ((AtBatState *)gAtBat)->plateX);
+    Node3D_SetY(&self->mark, 0.5139f * ((AtBatState *)gAtBat)->plateY);
     Node3D_SetChanged(&self->mark, 1);
 }
 #pragma cplusplus reset

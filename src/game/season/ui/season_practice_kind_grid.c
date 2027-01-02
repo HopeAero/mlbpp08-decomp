@@ -1,5 +1,7 @@
 /* SeasonPracticeKindGrid and SeasonPracticeLevelIconHolder. Code from 0x6A87E8 to 0x6A9628 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -55,9 +57,9 @@ static inline void *chunk6A28F4_get(Chunk6A28F4 *list, u32 idx) {
     u8 *node = (u8 *)list + 0x10;
     u32 k;
     for (k = 0; k < n; k++) {
-        node = *(u8 **)(node + 4);
+        node = (u8 *)((ListBlock *)node)->next;
     }
-    return *(void **)(node + off * 8 + 0xC);
+    return *(void **)(node + off * 8 + OFFSET_OF(ListBlock, items));
 }
 static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib) {
     if (a == b && ia == ib) {
@@ -284,7 +286,8 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
 #pragma cplusplus on
 
 typedef struct SeasonPracticeKindGrid {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ u8 objDC[0x4];
     /* 00E0 */ u8 objE0[0x30];
     /* 0110 */ u8 obj110[0x4];
@@ -305,7 +308,7 @@ extern "C" void *SeasonPracticeKindGrid_Create(void *arg0) {
     s32 i;
 
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_160678);
+    ((SeasonPracticeKindGrid *)arg0)->vtable = ((u8 *)lbl_1_data_160678);
     NodeHolder_Init(((SeasonPracticeKindGrid *)obj)->objDC, 0);
     __construct_array(((SeasonPracticeKindGrid *)obj)->objE0, SeasonPracticeLevelIconHolder_InitNull, SeasonPracticeLevelIconHolder_Destroy, 4, 12);
     WindowHolder_Init(((SeasonPracticeKindGrid *)obj)->obj110, 0);
@@ -396,10 +399,10 @@ extern "C" void SeasonPracticeKindGrid_Build(u8 *self) {
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 7; j++) {
             n = j + (i * 8 - i);
-            PictureHolder_Set(self + 0x114 + n * 4, Picture_AddFromFile(self, FILE_season_practice, boxPicture_6A89C0, 0));
-            Picture_SetAutoPos(PictureHolder_Access(self + 0x114 + n * 4), 0);
-            ((O6A89C0 *)PictureHolder_Access(self + 0x114 + n * 4))->v10(0);
-            Pane_SetPosXY(PictureHolder_Access(self + 0x114 + n * 4), ((S6A89C0 *)self)->m1c0 + ((S6A89C0 *)self)->m1d0 * (f32)j,
+            PictureHolder_Set(((SeasonPracticeKindGrid *)self)->obj114 + n * 4, Picture_AddFromFile(self, FILE_season_practice, boxPicture_6A89C0, 0));
+            Picture_SetAutoPos(PictureHolder_Access(((SeasonPracticeKindGrid *)self)->obj114 + n * 4), 0);
+            ((O6A89C0 *)PictureHolder_Access(((SeasonPracticeKindGrid *)self)->obj114 + n * 4))->v10(0);
+            Pane_SetPosXY(PictureHolder_Access(((SeasonPracticeKindGrid *)self)->obj114 + n * 4), ((S6A89C0 *)self)->m1c0 + ((S6A89C0 *)self)->m1d0 * (f32)j,
                         ((S6A89C0 *)self)->m1c4 + ((S6A89C0 *)self)->m1d4 * (f32)i);
         }
     }
@@ -409,12 +412,12 @@ extern "C" void SeasonPracticeKindGrid_Build(u8 *self) {
     SeasonLayout_GetPictureSpanByPair(&u, FILE_season_practice, tabPlaces_6A89C0);
     x = u.x;
     for (s32 i = 0; i < 12; i++) {
-        SeasonPracticeLevelIconHolder_Set((VObjDel44E4D4 **)(self + 0xe0 + i * 4), (VObjDel44E4D4 *)SeasonPracticeLevelIcon_New(NodeHolder_Get(((SeasonPracticeKindGrid *)self)->objDC)));
-        Pane_SetRoot((void *)SeasonPracticeLevelIconHolder_Access((s32 *)(self + 0xe0 + i * 4)), 0);
-        SeasonPracticeLevelIcon_ShowKind((u8 *)SeasonPracticeLevelIconHolder_Access((s32 *)(self + 0xe0 + i * 4)), i);
-        Pane_SetPosXY((void *)SeasonPracticeLevelIconHolder_Access((s32 *)(self + 0xe0 + i * 4)), q.x + x * (f32)i, q.y);
+        SeasonPracticeLevelIconHolder_Set((VObjDel44E4D4 **)(((SeasonPracticeKindGrid *)self)->objE0 + i * 4), (VObjDel44E4D4 *)SeasonPracticeLevelIcon_New(NodeHolder_Get(((SeasonPracticeKindGrid *)self)->objDC)));
+        Pane_SetRoot((void *)SeasonPracticeLevelIconHolder_Access((s32 *)(((SeasonPracticeKindGrid *)self)->objE0 + i * 4)), 0);
+        SeasonPracticeLevelIcon_ShowKind((u8 *)SeasonPracticeLevelIconHolder_Access((s32 *)(((SeasonPracticeKindGrid *)self)->objE0 + i * 4)), i);
+        Pane_SetPosXY((void *)SeasonPracticeLevelIconHolder_Access((s32 *)(((SeasonPracticeKindGrid *)self)->objE0 + i * 4)), q.x + x * (f32)i, q.y);
         if (i > 5) {
-            Pane_AddPosXY((void *)SeasonPracticeLevelIconHolder_Access((s32 *)(self + 0xe0 + i * 4)), 6.0f * -x, ((S6A89C0 *)self)->m1d4);
+            Pane_AddPosXY((void *)SeasonPracticeLevelIconHolder_Access((s32 *)(((SeasonPracticeKindGrid *)self)->objE0 + i * 4)), 6.0f * -x, ((S6A89C0 *)self)->m1d4);
         }
     }
     NodeHolder_Set(((SeasonPracticeKindGrid *)self)->obj14C, Node_AddChild(self));
@@ -459,7 +462,7 @@ public:
 u32 SeasonPracticeKindGrid_IsCellMasked(u8 *arg0, s32 arg1);
 s32 SeasonPracticeMenu_IsKindOpen(void *);
 s32 SeasonPracticeKindGrid_IsCursorActive(u8 *arg0) {
-    if (Node_IsVisible(CursorFrameHolder_Access(((SeasonPracticeKindGrid *)arg0)->obj150)) == 0 || CursorFrame_IsBlinking(CursorFrameHolder_Access(arg0 + 0x150)) == 0) {
+    if (Node_IsVisible(CursorFrameHolder_Access(((SeasonPracticeKindGrid *)arg0)->obj150)) == 0 || CursorFrame_IsBlinking(CursorFrameHolder_Access((u8 *)&((SeasonPracticeKindGrid *)arg0)->vtable + OFFSET_OF(SeasonPracticeKindGrid, obj150))) == 0) {
         return 0;
     }
     return 1;
@@ -475,7 +478,7 @@ void SeasonPracticeKindGrid_ReleaseCursor(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void SeasonPracticeKindGrid_SetCellMasked(u8 *arg0, s32 arg1, s32 arg2) {
-    ((V6A8EFC *)PictureHolder_Access(arg0 + arg1 * 4 + 0x114))->vf10(arg2);
+    ((V6A8EFC *)PictureHolder_Access(((SeasonPracticeKindGrid *)arg0)->obj114 + arg1 * 4))->vf10(arg2);
 }
 
 extern "C" void SeasonPracticeKindGrid_MaskSinglePractice(u8 *arg0) {
@@ -506,7 +509,7 @@ extern "C" void SeasonPracticeKindGrid_SetKindUnlocked(u8 *arg0, s32 arg1, s32 a
 
 extern "C" s32 SeasonPracticeMenu_IsKindOpen(void *);
 extern "C" u32 SeasonPracticeKindGrid_IsCellMasked(u8 *arg0, s32 arg1) {
-    return Node_IsVisible(PictureHolder_Access(arg0 + arg1 * 4 + 0x114));
+    return Node_IsVisible(PictureHolder_Access(((SeasonPracticeKindGrid *)arg0)->obj114 + arg1 * 4));
 }
 
 extern "C" s32 SeasonPracticeKindGrid_GetOpenCell(u8 *arg0) {
@@ -537,7 +540,7 @@ void *SeasonPracticeKindGrid_GetKind(void *arg0) {
 void SeasonPracticeKindGrid_PlaceCursor(void *arg0) {
     u8 *self = arg0;
     s32 column = ListCursor_GetColumn(((SeasonPracticeKindGrid *)self)->obj154);
-    s32 row = ListCursor_GetRow(self + 0x154);
+    s32 row = ListCursor_GetRow((u8 *)&((SeasonPracticeKindGrid *)self)->vtable + OFFSET_OF(SeasonPracticeKindGrid, obj154));
     Pane_SetPosXY(CursorFrameHolder_Access(((SeasonPracticeKindGrid *)self)->obj150), ((SeasonPracticeKindGrid *)self)->unk1C0 + ((SeasonPracticeKindGrid *)self)->unk1D0 * (f32)column, ((SeasonPracticeKindGrid *)self)->unk1C4 + ((SeasonPracticeKindGrid *)self)->unk1D4 * (f32)row);
 }
 #pragma fp_contract reset

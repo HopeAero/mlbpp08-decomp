@@ -28,6 +28,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/replay/replay_record.h"
 
 /* Match Batted Ball Menu: 0x2DA0 bytes. */
 typedef struct MatchBattedBallMenu {
@@ -36,14 +37,9 @@ typedef struct MatchBattedBallMenu {
     /* 2B3C */ u8 unk2B3C;
     /* 2B3D */ u8 pad2B3D[0x3];
     /* 2B40 */ u8 obj2B40[0xE0];
-    /* 2C20 */ u8 obj2C20[0x100];
+    /* 2C20 */ u8 picture[0x100];
     /* 2D20 */ void *surfBuilder;
-    /* 2D24 */ s32 unk2D24;
-    /* 2D28 */ s32 unk2D28;
-    /* 2D2C */ s32 unk2D2C;
-    /* 2D30 */ s32 unk2D30;
-    /* 2D34 */ s32 unk2D34;
-    /* 2D38 */ s32 unk2D38;
+    /* 2D24 */ void *mark[6];
     /* 2D3C */ void *cursorFrame;
     /* 2D40 */ s32 unk2D40;
     /* 2D44 */ s32 unk2D44;
@@ -317,141 +313,141 @@ typedef struct { u8 x0; u8 x1; u8 x2; u8 pad[0x19EED]; u8 *p[2]; } G53899C;
 #pragma ppc_iro_level 1
 void Replay_RateHighlight(void *arg0, u32 arg1) {
     G53899C *g = *(G53899C **)&gMatch;
-    u8 *p1 = g->p[0];
+    u8 *p1 = ((MatchState *)g)->teams[0];
     u8 *st = ((u8 *)gField);
-    s16 f = *(s16 *)(st + 6);
-    u32 n1 = p1[0x803];
+    s16 f = ((FieldPlay *)st)->fairMark;
+    u32 n1 = ((MatchTeam *)p1)->runs;
     u8 *self = (u8 *)arg0;
-    u8 *p2 = g->p[1];
-    u32 n2 = p2[0x803];
+    u8 *p2 = ((MatchState *)g)->teams[1];
+    u32 n2 = ((MatchTeam *)p2)->runs;
     u8 diff = n1 - arg1;
 
     if ((f & 0x8000) || (gField->foul && !gField->bounces)) {
         u8 v;
-        if (gMatch->inning >= gMatch->innings && g->x2 && ((s32 (*)(void))Match_GetBattingDeficit)() < 0) {
-            *(s32 *)(self + 0x36068) = 1;
+        if (gMatch->inning >= gMatch->innings && ((MatchState *)g)->bottom && ((s32 (*)(void))Match_GetBattingDeficit)() < 0) {
+            ((ReplayRecording *)self)->rank = 1;
         }
-        else if (Match_IsOver() && gMatch->unk1A088 <= 1 && n1 < n2) {
-            *(s32 *)(self + 0x36068) = 2;
+        else if (Match_IsOver() && gMatch->battingHero.lead <= 1 && n1 < n2) {
+            ((ReplayRecording *)self)->rank = 2;
         }
-        else if ((v = self[0x36064]) && (v & 0x20) && (v & 8)) {
-            *(s32 *)(self + 0x36068) = 3;
+        else if ((v = ((ReplayRecording *)self)->homeRunKind) && (v & 0x20) && (v & 8)) {
+            ((ReplayRecording *)self)->rank = 3;
         }
         else if (v && (v & 0x20) && (v & 4)) {
-            *(s32 *)(self + 0x36068) = 4;
+            ((ReplayRecording *)self)->rank = 4;
         }
         else if (n2 > diff && n2 < n1 && arg1 == 3) {
-            *(s32 *)(self + 0x36068) = 5;
+            ((ReplayRecording *)self)->rank = 5;
         }
         else if (v && (v & 0x20) && (v & 2)) {
-            *(s32 *)(self + 0x36068) = 6;
+            ((ReplayRecording *)self)->rank = 6;
         }
         else if (n2 > diff && n2 < n1 && arg1 == 2) {
-            *(s32 *)(self + 0x36068) = 7;
+            ((ReplayRecording *)self)->rank = 7;
         }
         else if (((MatchTeam *)lbl_1_bss_12068[0])->hits == 1 && ((MatchTeam *)lbl_1_bss_12068[1])->hits == 0 && v && (v & 0xF)) {
-            *(s32 *)(self + 0x36068) = 10;
+            ((ReplayRecording *)self)->rank = 10;
         }
         else if (v && (v & 0x80)) {
-            *(s32 *)(self + 0x36068) = 9;
+            ((ReplayRecording *)self)->rank = 9;
         }
         else if (diff == 0 && n2 == 0 && v && (v & 0xF)) {
-            *(s32 *)(self + 0x36068) = 21;
+            ((ReplayRecording *)self)->rank = 21;
         }
         else if (diff == 0 && n2 == 0 && arg1 && gField->resultCode <= 0x1A) {
-            *(s32 *)(self + 0x36068) = 22;
+            ((ReplayRecording *)self)->rank = 22;
         }
         else if (diff == 0 && n2 == 0 && arg1) {
-            *(s32 *)(self + 0x36068) = 23;
+            ((ReplayRecording *)self)->rank = 23;
         }
         else if (diff && n2 == diff && v && (v & 8)) {
-            *(s32 *)(self + 0x36068) = 11;
+            ((ReplayRecording *)self)->rank = 11;
         }
         else if (diff && n2 == diff && v && (v & 4)) {
-            *(s32 *)(self + 0x36068) = 12;
+            ((ReplayRecording *)self)->rank = 12;
         }
         else if (diff && n2 == diff && arg1 == 3) {
-            *(s32 *)(self + 0x36068) = 13;
+            ((ReplayRecording *)self)->rank = 13;
         }
         else if (diff && n2 == diff && v && (v & 2)) {
-            *(s32 *)(self + 0x36068) = 14;
+            ((ReplayRecording *)self)->rank = 14;
         }
         else if (diff && n2 == diff && arg1 == 2) {
-            *(s32 *)(self + 0x36068) = 15;
+            ((ReplayRecording *)self)->rank = 15;
         }
         else if (diff && n2 == diff && v && (v & 1)) {
-            *(s32 *)(self + 0x36068) = 16;
+            ((ReplayRecording *)self)->rank = 16;
         }
         else if (diff && n2 == diff && arg1 == 1) {
-            *(s32 *)(self + 0x36068) = 17;
+            ((ReplayRecording *)self)->rank = 17;
         }
         else if (n2 > diff && n2 < n1) {
-            *(s32 *)(self + 0x36068) = 18;
+            ((ReplayRecording *)self)->rank = 18;
         }
         else if (n2 > diff && n2 == n1) {
-            *(s32 *)(self + 0x36068) = 19;
+            ((ReplayRecording *)self)->rank = 19;
         }
         else if (n2 == diff && n2 < n1) {
-            *(s32 *)(self + 0x36068) = 20;
+            ((ReplayRecording *)self)->rank = 20;
         }
         else if (diff && n2 == diff && arg1 == 0 && gField->resultCode <= 0x1A && gField->unk10 >= 1) {
-            *(s32 *)(self + 0x36068) = 24;
+            ((ReplayRecording *)self)->rank = 24;
         }
         else if (diff && (s32)n2 == diff + 1 && arg1 == 0 && gField->resultCode <= 0x1A && gField->unk10 >= 1) {
-            *(s32 *)(self + 0x36068) = 25;
+            ((ReplayRecording *)self)->rank = 25;
         }
         else if (v && (v & 0xF)) {
-            *(s32 *)(self + 0x36068) = 26;
+            ((ReplayRecording *)self)->rank = 26;
         }
         else if (arg1 && gField->resultCode <= 0x1A) {
-            *(s32 *)(self + 0x36068) = 27;
+            ((ReplayRecording *)self)->rank = 27;
         }
         else if (((MatchTeam *)gMatch->teams[0])->hits == 1 && ((MatchTeam *)gMatch->teams[1])->hits == 0 && gField->resultCode <= 0x1A) {
-            *(s32 *)(self + 0x36068) = 28;
+            ((ReplayRecording *)self)->rank = 28;
         }
         else {
             switch ((s16)gField->resultCode) {
             case 0x12 ... 0x1A:
-                *(s32 *)(self + 0x36068) = 29;
+                ((ReplayRecording *)self)->rank = 29;
                 break;
             case 9 ... 0x11:
-                *(s32 *)(self + 0x36068) = 30;
+                ((ReplayRecording *)self)->rank = 30;
                 break;
             case 0 ... 8:
-                *(s32 *)(self + 0x36068) = 31;
+                ((ReplayRecording *)self)->rank = 31;
                 break;
             case 0x37 ... 0x3F:
-                *(s32 *)(self + 0x36068) = 32;
+                ((ReplayRecording *)self)->rank = 32;
                 break;
             case 0x79 ... 0x82:
-                *(s32 *)(self + 0x36068) = 32;
+                ((ReplayRecording *)self)->rank = 32;
                 break;
             case 0x49 ... 0x51:
-                *(s32 *)(self + 0x36068) = 33;
+                ((ReplayRecording *)self)->rank = 33;
                 break;
             case 0x40 ... 0x48:
             case 0x52 ... 0x6C:
-                *(s32 *)(self + 0x36068) = 34;
+                ((ReplayRecording *)self)->rank = 34;
                 break;
             case 0x24 ... 0x2D:
-                *(s32 *)(self + 0x36068) = 35;
+                ((ReplayRecording *)self)->rank = 35;
                 break;
             case 0x6F ... 0x78:
-                *(s32 *)(self + 0x36068) = 35;
+                ((ReplayRecording *)self)->rank = 35;
                 break;
             default:
-                *(s32 *)(self + 0x36068) = 0x25;
+                ((ReplayRecording *)self)->rank = 0x25;
                 break;
             }
         }
-        *(s16 *)(self + 0x36066) = (s16)gField->resultCode;
+        ((ReplayRecording *)self)->stadium = (s16)gField->resultCode;
     } else {
-        if (((u8 *)g)[0x1A] == 3) {
-            *(s32 *)(self + 0x36068) = 0x24;
+        if (((MatchState *)g)->strikes == 3) {
+            ((ReplayRecording *)self)->rank = 0x24;
         } else {
-            *(s32 *)(self + 0x36068) = 0x25;
+            ((ReplayRecording *)self)->rank = 0x25;
         }
-        *(s16 *)(self + 0x36066) = -1;
+        ((ReplayRecording *)self)->stadium = -1;
     }
 }
 #pragma ppc_iro_level reset
@@ -463,15 +459,15 @@ void *MatchBattedBallMenu_Create(MatchBattedBallMenu *self) {
     ResultScreen_Create(self);
     self->vtable = ((u8 *)lbl_1_data_1458B8);
     Pane_Create(((MatchBattedBallMenu *)self)->obj2B40);
-    Picture_Create(((MatchBattedBallMenu *)self)->obj2C20);
-    M2C_FIELD(self, s32 *, 0x2D20) = 0;
-    self->unk2D24 = 0;
-    self->unk2D28 = 0;
-    self->unk2D2C = 0;
-    self->unk2D30 = 0;
-    self->unk2D34 = 0;
-    self->unk2D38 = 0;
-    M2C_FIELD(self, s32 *, 0x2D3C) = 0;
+    Picture_Create(((MatchBattedBallMenu *)self)->picture);
+    *(s32 *)&self->surfBuilder = 0;
+    self->mark[0] = 0;
+    self->mark[1] = 0;
+    self->mark[2] = 0;
+    self->mark[3] = 0;
+    self->mark[4] = 0;
+    self->mark[5] = 0;
+    *(s32 *)&self->cursorFrame = 0;
     self->unk2D44 = 0;
     self->unk2D40 = 0;
     self->unk2D48 = 0;
@@ -504,7 +500,7 @@ void *MatchBattedBallMenu_Create(MatchBattedBallMenu *self) {
 
 void *MatchBattedBallMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy(((MatchBattedBallMenu *)arg0)->obj2C20, -1);
+        Picture_Destroy(((MatchBattedBallMenu *)arg0)->picture, -1);
         Pane_Destroy(((MatchBattedBallMenu *)arg0)->obj2B40, -1);
         ResultScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
@@ -540,10 +536,10 @@ extern "C" void MatchBattedBallMenu_Release(MatchBattedBallMenu *self) {
         self->surfBuilder = 0;
     }
     for (i = 0; i < 6; i++) {
-        p = *(Dtor53F298 **)((u8 *)self + i * 4 + 0x2D24);
+        p = (Dtor53F298 *)self->mark[i];
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)((u8 *)self + i * 4 + 0x2D24) = 0;
+            self->mark[i] = 0;
         }
     }
     for (i = 0; i < 2; i++) {
@@ -627,7 +623,7 @@ void MatchBattedBallMenu_Build(u8 *arg0) {
     Screen_AddHelpItem(arg0, 10);
     Screen_AttachNode(((MatchBattedBallMenu *)arg0)->obj2B40, (void *)Screen_GetLayer(arg0, 11));
     Pane_SetRoot(arg0 + 0x2B40, 0);
-    Screen_AttachNode(((MatchBattedBallMenu *)arg0)->obj2C20, arg0 + 0x2B40);
+    Screen_AttachNode(((MatchBattedBallMenu *)arg0)->picture, arg0 + 0x2B40);
     Pane_SetRoot(arg0 + 0x2C20, 0);
     ((MatchBattedBallMenu *)arg0)->surfBuilder = SurfBuilder_Create(0x40);
     MatchBattedBallMenu_BuildPictures(arg0);
@@ -853,14 +849,14 @@ void MatchBattedBallMenu_BuildTabs(void *arg0) {
         MatchBattedBallMenu_GetTabPlace(&t, (s32)self, i);
         Math_CopyVec4_F118(&place, &t);
         Pane_SetPos(mark, &place);
-        self->mark[i] = mark;
+        ((MatchBattedBallMenu *)self)->mark[i] = mark;
     }
     tex = *src;
     for (j = 0; j <= 2; j++) {
         Place539DF0 t;
         MatchBattedBallMenu_GetHandPlace(&t, (s32)self, j);
         Math_CopyVec4_F118(&place, &t);
-        SurfBuilder_AddFromFileAt(self->cursor, FILE_env_result_dakyu, tex.v[j], (s16)place.x, (s16)place.y);
+        SurfBuilder_AddFromFileAt(((MatchBattedBallMenu *)self)->surfBuilder, FILE_env_result_dakyu, tex.v[j], (s16)place.x, (s16)place.y);
     }
 }
 
@@ -890,7 +886,7 @@ void MatchBattedBallMenu_ShowTabCounts(void *arg0, s32 arg1) {
     u8 *p = arg0;
     s32 i;
     for (i = 0; i < 6; i++) {
-        u8 *e = *(u8 **)((u8 *)&((MatchBattedBallMenu *)p)->unk2D24);
+        u8 *e = *(u8 **)((u8 *)&((MatchBattedBallMenu *)p)->mark[0]);
         BattedBallTab_SetCount(e, MatchBattedBallMenu_SumFielders(arg0, arg1, i));
         p += 4;
     }
@@ -1077,10 +1073,10 @@ extern "C" void MatchBattedBallMenu_BuildHandPictures(u8 *arg0) {
     u8 *base = ((MatchBattedBallMenu *)arg0)->obj2B40;
     void *a = Picture_AddFromFile(base, FILE_env_result_dakyu, 0x400816F8, 0);
     Pane_SetRoot(a, 0);
-    *(void **)((u8 *)&((MatchBattedBallMenu *)arg0)->unk2D94) = a;
+    *(void **)&((MatchBattedBallMenu *)arg0)->unk2D94 = a;
     a = Picture_AddFromFile(base, FILE_env_result_dakyu, 0x40081764, 0);
     Pane_SetRoot(a, 0);
-    *(void **)((u8 *)&((MatchBattedBallMenu *)arg0)->unk2D98) = a;
+    *(void **)&((MatchBattedBallMenu *)arg0)->unk2D98 = a;
 }
 
 class V53AE3C {
@@ -1228,7 +1224,7 @@ void MatchBattedBallMenu_ShowSwingRates(void * self_) {
     if (Match_IsLifeMode()) {
         flag = 0;
     }
-    obj1 = *(void **)((u8 *)&((MatchBattedBallMenu *)self)->unk2D88);
+    obj1 = (void *)((MatchBattedBallMenu *)self)->unk2D88;
     v1 = 0;
     if (flag) {
         E53AC60 *e = (E53AC60 *)fn_1_7EAD8(((V53AC60 *)self)->vDC(), 0);
@@ -1241,7 +1237,7 @@ void MatchBattedBallMenu_ShowSwingRates(void * self_) {
     } else {
         NumberText_SetValue(obj1, 0, 3, 1);
     }
-    obj2 = *(void **)((u8 *)&((MatchBattedBallMenu *)self)->unk2D8C);
+    obj2 = (void *)((MatchBattedBallMenu *)self)->unk2D8C;
     v2 = 0;
     if (flag) {
         E53AC60 *e = (E53AC60 *)fn_1_7EAD8(((V53AC60 *)self)->vDC(), 1);
@@ -1254,7 +1250,7 @@ void MatchBattedBallMenu_ShowSwingRates(void * self_) {
     } else {
         NumberText_SetValue(obj2, 0, 3, 1);
     }
-    obj3 = *(void **)((u8 *)&((MatchBattedBallMenu *)self)->unk2D90);
+    obj3 = (void *)((MatchBattedBallMenu *)self)->unk2D90;
     v3 = 0;
     if (flag) {
         E53AC60 *e = (E53AC60 *)fn_1_7EABC(((V53AC60 *)self)->vDC());

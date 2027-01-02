@@ -1,5 +1,7 @@
 /* BatterGradeRow. Code from 0xED90 to 0xF0F4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/batter_grade_row_data.h"
 #include "game/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/picture.h"
@@ -180,13 +182,13 @@ struct ObjEDEC { virtual void vf08(int); };
 void* BatterGradeRow_Create(void* arg0) {
     Pane_Create(arg0);
     *(void**)arg0 = lbl_1_data_16E8;
-    *(s32*)((u8*)arg0 + 0xDC) = 0;
-    *(s32*)((u8*)arg0 + 0xE0) = 0;
-    *(s32*)((u8*)arg0 + 0xF4) = 0;
-    *(s32*)((u8*)arg0 + 0xE4) = 0;
-    *(s32*)((u8*)arg0 + 0xE8) = 0;
-    *(s32*)((u8*)arg0 + 0xEC) = 0;
-    *(s32*)((u8*)arg0 + 0xF0) = 0;
+    ((BatterGradeRow *)arg0)->unkDC = 0;
+    ((BatterGradeRow *)arg0)->unkE0 = 0;
+    ((BatterGradeRow *)arg0)->unkF4 = 0;
+    ((BatterGradeRow *)arg0)->unkE4[0] = 0;
+    ((BatterGradeRow *)arg0)->unkE4[1] = 0;
+    ((BatterGradeRow *)arg0)->unkE4[2] = 0;
+    ((BatterGradeRow *)arg0)->unkE4[3] = 0;
     return arg0;
 }
 
@@ -197,28 +199,28 @@ extern "C" void *BatterGradeRow_Destroy(void *arg0, s32 arg1) {
     int i;
     register u8 *self = (u8 *)arg0;
     if (arg0) {
-        ObjEDEC *p = *(ObjEDEC **)(self + 0xE0);
+        ObjEDEC *p = ((ObjEDEC *)((BatterGradeRow *)self)->unkE0);
         *(void **)self = lbl_1_data_16E8;
         if (p) {
             if (p) {
                 p->vf08(1);
             }
-            *(void **)(self + 0xE0) = 0;
+            ((BatterGradeRow *)self)->unkE0 = 0;
         }
-        p = *(ObjEDEC **)(self + 0xDC);
+        p = ((ObjEDEC *)((BatterGradeRow *)self)->unkDC);
         if (p) {
             if (p) {
                 p->vf08(1);
             }
-            *(void **)(self + 0xDC) = 0;
+            ((BatterGradeRow *)self)->unkDC = 0;
         }
         for (i = 0, off = 0; i < 4; i++, off += 4) {
-            ObjEDEC *q = *(ObjEDEC **)(self + off + 0xE4);
+            ObjEDEC *q = *(ObjEDEC **)(self + off + OFFSET_OF(BatterGradeRow, unkE4));
             if (q) {
                 if (q) {
                     q->vf08(1);
                 }
-                *(ObjEDEC **)(self + (u32)off + 0xE4) = 0;
+                *(ObjEDEC **)(self + (u32)off + OFFSET_OF(BatterGradeRow, unkE4)) = 0;
             }
         }
         Pane_Destroy(arg0, 0);

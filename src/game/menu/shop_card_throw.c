@@ -1,5 +1,6 @@
 /* ShopCardThrow. Code from 0x6D3998 to 0x6D4CF4 of ovl_main. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
@@ -435,13 +436,20 @@ extern "C" void *ShopCardThrow_Create(void *arg0) {
 #pragma cplusplus reset
 #pragma inline_depth(0)
 
+/* 0x2180 bytes */
 typedef struct ShopCardThrow {
-    /* 0000 */ u8 pad0[0xE2];
+    /* 0000 */ Pane pane;
+    /* 00DC */ u8 padDC[0x4];
+    /* 00E0 */ u8 unkE0;
+    /* 00E1 */ u8 unkE1;
     /* 00E2 */ s16 unkE2;
     /* 00E4 */ u8 padE4[0x1E8C];
-    /* 1F70 */ u8 obj1F70[0x100];
-    /* 2070 */ u8 obj2070[0x4];
+    /* 1F70 */ Picture picture1F70;
+    /* 2064 */ u8 pad2064[0xC];
+    /* 2070 */ Picture picture2070;
+    /* 2164 */ u8 pad2164[0x1C];
 } ShopCardThrow;
+
 extern void *lbl_1_data_163288[];
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -459,8 +467,8 @@ extern "C" void *ShopCardThrow_Destroy(void *arg0, s32 arg1) {
                 *(void **)((u8 *)arg0 + off + 0xE4) = 0;
             }
         }
-        Picture_Destroy(((ShopCardThrow *)arg0)->obj2070, -1);
-        Picture_Destroy(((ShopCardThrow *)arg0)->obj1F70, -1);
+        Picture_Destroy(&((ShopCardThrow *)arg0)->picture2070, -1);
+        Picture_Destroy(&((ShopCardThrow *)arg0)->picture1F70, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -782,7 +790,7 @@ extern "C" s32 ShopCardThrow_IsCardOnScreen(Cards_6D3A14 *self, s32 card) {
 #pragma inline_depth(0)
 
 extern "C" void ShopCardThrow_Hurry(u8 *arg0) {
-    arg0[0xE0] = 1;
+    ((ShopCardThrow *)arg0)->unkE0 = 1;
 }
 
 extern "C" void ShopCardThrow_Start(u8 *arg0, s32 arg1, u8 arg2) {
@@ -792,7 +800,7 @@ extern "C" void ShopCardThrow_Start(u8 *arg0, s32 arg1, u8 arg2) {
     if (arg1 <= 0) {
         arg1 = 1;
     }
-    arg0[0xE1] = arg2;
+    ((ShopCardThrow *)arg0)->unkE1 = arg2;
     ((ShopCardThrow *)arg0)->unkE2 = arg1;
 }
 

@@ -17,6 +17,7 @@
 #include "game/roster/player_card.h"
 #include "game/stadium/collision_geometry.h"
 #include "game/stadium/stadium_mesh.h"
+#include "game/match/at_bat/at_bat_state.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void Vec_NormalizeSelf(void *);
@@ -82,7 +83,7 @@ static inline s32 fn_1_368984_check(void) {
     u8 *p = gField;
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (*(s16 *)(p + i * 0xAC + 0x2262) < 0) {
+        if (((FieldPlay *)p)->runner[i].flags < 0) {
             return 0;
         }
     }
@@ -159,7 +160,7 @@ extern u8 *gAtBat;
 
 #pragma always_inline on
 static inline void Set1364C_48(s16 v) {
-    M2C_FIELD(gCurrentFielder, s16 *, 0x48) = v;
+    ((FieldFielder *)gCurrentFielder)->timer = v;
 }
 #pragma always_inline reset
 
@@ -209,13 +210,13 @@ static inline s32 CatchMoving368D38(s32 player) {
     if ((u32)player >= 9) {
         return 0;
     }
-    return CatchMovingAt368D38((u8 *)gField + player * 0x150);
+    return CatchMovingAt368D38((u8 *)&((FieldPlay *)gField)->fielder[player - 3].unk140);
 }
 
 static inline s32 CatchStateAt368D38(const void *state) {
-    if (M2C_FIELD(state, u8 *, 0x31FE) == 0 ||
-        (M2C_FIELD(state, u8 *, 0x31FE) == 1 &&
-         M2C_FIELD(state, u8 *, 0x22) && !M2C_FIELD(state, u32 *, 0x1CC))) {
+    if (((FieldPlay *)state)->bounces == 0 ||
+        (((FieldPlay *)state)->bounces == 1 &&
+         ((FieldPlay *)state)->unk22 && !((FieldPlay *)state)->throwCount)) {
         return 1;
     }
     return 0;
@@ -226,14 +227,14 @@ static inline s32 CatchState368D38(void) {
 }
 
 static inline s32 CatchVariant368D38(void) {
-    if (M2C_FIELD(gAtBat, s16 *, 0x3767E) > 0.5f && CatchState368D38()) {
+    if (((AtBatState *)gAtBat)->hitLift > 0.5f && CatchState368D38()) {
         return 1;
     }
     return 0;
 }
 
 static inline s32 CatchSpecial368D38(s32 player) {
-    if (CATCH_PLAYER(u8, 0x2BC) == 1 && (u8)(CATCH_PLAYER(u8, 0x2BD) - 11) <= 2) {
+    if (((FieldPlay *)gField)->fielder[player].state == 1 && (u8)(((FieldPlay *)gField)->fielder[player].step - 11) <= 2) {
         return 1;
     }
     return 0;
@@ -359,7 +360,7 @@ static inline u8 fn_1_367188_chk(s32 v) {
 void CpuField_Reset(void) {
     s32 i;
     for (i = 0; i < 9; i++) {
-        M2C_FIELD((u8 *)gField + i * 0x150, u8 *, 0x3E8) = 0;
+        M2C_FIELD((u8 *)&((FieldPlay *)gField)->fielder[i - 3].unk140, u8 *, 0x3E8) = 0;
     }
     fieldTargetActive372358 = 0;
     fieldScale372358 = 1.0f;
@@ -373,58 +374,58 @@ typedef struct Field3700D8 { u8 pad000[0x3F8]; Player3700D8 player[9]; } Field37
 /* Plays one fielder for the computer: leaves his stick and buttons as a person would press them. */
 void CpuField_Update(void) {
 
-    fieldTargetX372358 = FIELD_STATE(f32, 0x3210) + 6.0f * FIELD_STATE(f32, 0x321C);
-    fieldTargetZ372358 = FIELD_STATE(f32, 0x3214) + 6.0f * FIELD_STATE(f32, 0x3220);
-    if (FIELD_STATE(u8, 0x8) != 0 && FIELD_STATE(u8, 0x31FE) != 0 && fieldScale372358 && FIELD_INDEX == 0) {
+    fieldTargetX372358 = ((FieldPlay *)gField)->ballX + 6.0f * ((FieldPlay *)gField)->ballVx;
+    fieldTargetZ372358 = ((FieldPlay *)gField)->ballZ + 6.0f * ((FieldPlay *)gField)->ballVz;
+    if (((FieldPlay *)gField)->foul != 0 && ((FieldPlay *)gField)->bounces != 0 && fieldScale372358 && ((FieldPlay *)gField)->now == 0) {
         fieldScale372358 -= 0.015f;
     }
-    FIELD_FLAGS = 0;
+    ((FieldFielder *)gCurrentFielder)->buttons = 0;
     {
-        Player3700D8 *q = &((Field3700D8 *)gField)->player[FIELD_INDEX];
+        Player3700D8 *q = (Player3700D8 *)&((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->now].stickX;
         q->stickX = 0;
         q->stickZ = 0;
     }
-    if (FIELD_STATE(u8, 0) != 6) {
-        if (FIELD_STATE(u8, 0x3200) != 0) {
+    if (((FieldPlay *)gField)->state != 6) {
+        if (((FieldPlay *)gField)->outOfField != 0) {
             return;
         }
-        if (FIELD_BALL(u8, 0x59) != 0) {
+        if (((MatchState *)gMatch)->walkOff != 0) {
             return;
         }
-        if (FIELD_BALL(u8, 0x5A) == 2) {
+        if (((MatchState *)gMatch)->runLimit == 2) {
             return;
         }
     }
-    if (FIELD_CTRL(u8, 0xE) < 7 || FIELD_STATE(u8, 0x48) < 7) {
-        if (FIELD_TIME < fieldLimits372358[0][FIELD_BALL(u8, 0x6D1)]) {
+    if (((FieldFielder *)gCurrentFielder)->number < 7 || ((FieldPlay *)gField)->unk48 < 7) {
+        if (((FieldPlay *)gField)->time < fieldLimits372358[0][((MatchState *)gMatch)->fieldLevel]) {
             return;
         }
-    } else if (FIELD_TIME < fieldLimitsLate372358[FIELD_BALL(u8, 0x6D1)]) {
+    } else if (((FieldPlay *)gField)->time < fieldLimitsLate372358[((MatchState *)gMatch)->fieldLevel]) {
         return;
     }
-    lbl_1_data_12752C[FIELD_CTRL(u8, 0xC)]();
+    lbl_1_data_12752C[((FieldFielder *)gCurrentFielder)->state]();
 }
 
 /* Decides by luck whether the computer's fielder tries a dive, more often the better he fields. */
 u8 CpuField_RollDive(void) {
-    u8 n = FIELD_BALL(u8, 0x6D1);
+    u8 n = ((MatchState *)gMatch)->fieldLevel;
     if (n < 1) {
         return 0;
     }
     if (n == 1 && Rand_Range(3)) {
         return 0;
     }
-    if (FIELD_INDEX == 0 && Rand_Range(3)) {
+    if (((FieldPlay *)gField)->now == 0 && Rand_Range(3)) {
         return 0;
     }
-    if (Traits_HasAggressiveFielding((u8 *)gCurrentFielder + 0x5C)) {
+    if (Traits_HasAggressiveFielding(((FieldFielder *)gCurrentFielder)->action)) {
         if (Rand_Range(1)) {
             return 1;
         }
     } else if (Rand_Range(3)) {
         return 0;
     }
-    n = FIELD_CTRL(u8, 0x58);
+    n = ((FieldFielder *)gCurrentFielder)->fielding;
     if (n >= 14) {
         return Rand_Get() & 7;
     }
@@ -440,7 +441,7 @@ u8 CpuField_RollDive(void) {
 #pragma fp_contract reset
 /* Decides by luck whether the computer jumps for a ball that passes over an infielder. */
 s32 CpuField_RollJump(void) {
-    switch (((MatchState *)gMatch)->level) {
+    switch (((MatchState *)gMatch)->fieldLevel) {
     case 0:
         return 0;
     case 1:
@@ -472,10 +473,10 @@ static s32 fieldChance372358(void) {
     const s32 chance = 90;
     const f32 height = 0.3f;
     const s16 frames = 150;
-    if (M2C_FIELD(((u8 *)gField + FIELD_INDEX * 0x150), u8 *, 0x3E9)) return 0;
-    if (FIELD_BALL(u16, 0x3A2) - FIELD_BALL(u16, 0x3A0) > frames) return 0;
-    if (FIELD_STATE(f32, 0x2FAC) < height) return 0;
-    switch (FIELD_BALL(u8, 0x6D1)) {
+    if (M2C_FIELD(((u8 *)gField + ((FieldPlay *)gField)->now * 0x150), u8 *, 0x3E9)) return 0;
+    if (((MatchState *)gMatch)->secondFallFrame - ((MatchState *)gMatch)->fallFrame > frames) return 0;
+    if (((FieldPlay *)gField)->speed < height) return 0;
+    switch (((MatchState *)gMatch)->fieldLevel) {
     case 0:
         if (!Rand_Range(chance)) return 1;
         break;
@@ -493,14 +494,14 @@ static inline void SteerButton370428(u8 base) {
         u8 *q = (u8 *)gField + FIELD_INDEX * 0x150;
         M2C_FIELD(q, s16 *, 0x3F8) = 0;
         M2C_FIELD(q, s16 *, 0x3FA) = 0;
-        ((FieldPlay *)gField)->fielder[FIELD_INDEX].buttons |= button[base];
+        ((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->now].buttons |= button[base];
     }
 }
 
 static inline void SteerStick370428(u8 base) {
     f32 z = ((SteerPt *)gBasePositions)[base].y;
     f32 x = ((SteerPt *)gBasePositions)[base].x;
-    u8 *q = (u8 *)gField + FIELD_INDEX * 0x150;
+    u8 *q = (u8 *)gField + ((FieldPlay *)gField)->now * 0x150;
     Math_GetStickForDir(Math_GetDirTo(M2C_FIELD(q, f32 *, 0x2C8), M2C_FIELD(q, f32 *, 0x2CC),
                             x, z),
                 q + 0x3F8, q + 0x3FA);
@@ -575,7 +576,7 @@ extern void (*gCpuHeldBallFuncs[])(void);
    the relay man or second. */
 void CpuField_ThrowFromOutfield(u8 arg0) {
     u8 *obj;
-    if (arg0 != 0 && (Traits_HasAggressiveRunning((u8 *)gCurrentFielder + 0x5C) != 0 || FIELD_CTRL(u8, 0x59) >= 14) &&
+    if (arg0 != 0 && (Traits_HasAggressiveRunning(((FieldFielder *)gCurrentFielder)->action) != 0 || ((FieldFielder *)gCurrentFielder)->arm >= 14) &&
         M2C_FIELD((u8 *)gField + arg0 * 4, f32 *, 0x19C) < 90.0f) {
         SteerButton370428(arg0);
         return;
@@ -584,21 +585,21 @@ void CpuField_ThrowFromOutfield(u8 arg0) {
     default:
         arg0 = 0;
     case 0:
-        if (FIELD_CTRL(u8, 0xE) < 7) {
-            if (FIELD_BALL(u8, 0x3B) <= 7) {
-                gCpuHeldBallFuncs[FIELD_BALL(u8, 0x3B)]();
+        if (((FieldFielder *)gCurrentFielder)->number < 7) {
+            if (((MatchState *)gMatch)->play <= 7) {
+                gCpuHeldBallFuncs[((MatchState *)gMatch)->play]();
             }
             break;
         }
-        obj = FIELD_STATE(u8 *, 0x13C);
+        obj = (u8 *)((FieldPlay *)gField)->cover[0];
         if (obj == NULL) {
-            if (FIELD_CTRL(u8, 0xE) < 7) {
+            if (((FieldFielder *)gCurrentFielder)->number < 7) {
                 break;
             }
             arg0 = 2;
         } else {
-            u8 *q = (u8 *)gField + FIELD_INDEX * 0x150;
-            if (Math_GetDistance(*(f32 *)(q + 0x2C8), *(f32 *)(q + 0x2CC), *(f32 *)(obj + 0x18), *(f32 *)(obj + 0x1C)) <= 3.7f) {
+            u8 *q = (u8 *)gField + ((FieldPlay *)gField)->now * 0x150;
+            if (Math_GetDistance(*(f32 *)(q + 0x2C8), *(f32 *)(q + 0x2CC), ((FieldFielder *)obj)->x, ((FieldFielder *)obj)->z) <= 3.7f) {
                 break;
             }
         }
@@ -606,27 +607,27 @@ void CpuField_ThrowFromOutfield(u8 arg0) {
         SteerButton370428(arg0);
         break;
     case 1:
-        if (((f32 *)((u8 *)gField + 0x19C))[arg0] < 90.0f) {
+        if (((FieldPlay *)gField)->toBase[arg0] < 90.0f) {
             SteerButton370428(arg0);
-        } else if (FIELD_CTRL(u8, 0xE) == 7) {
+        } else if (((FieldFielder *)gCurrentFielder)->number == 7) {
             SteerButton370428(0);
         } else {
             SteerButton370428(2);
         }
         break;
     case 3:
-        if (((f32 *)((u8 *)gField + 0x19C))[arg0] < 90.0f) {
+        if (((FieldPlay *)gField)->toBase[arg0] < 90.0f) {
             SteerButton370428(arg0);
-        } else if (FIELD_CTRL(u8, 0xE) == 9) {
+        } else if (((FieldFielder *)gCurrentFielder)->number == 9) {
             SteerButton370428(0);
         } else {
             SteerButton370428(2);
         }
         break;
     case 4:
-        if (((f32 *)((u8 *)gField + 0x19C))[arg0] < 70.0f) {
+        if (((FieldPlay *)gField)->toBase[arg0] < 70.0f) {
             SteerButton370428(arg0);
-        } else if (Bases_CountRunners() == 1 && ((f32 *)((u8 *)gField + 0x19C))[arg0] < 85.0f) {
+        } else if (Bases_CountRunners() == 1 && ((FieldPlay *)gField)->toBase[arg0] < 85.0f) {
             s32 base = arg0;
             SteerButton370428((u8)base);
         } else {
@@ -646,7 +647,7 @@ static void stickQuarter371708(u8 *q) {
 /* Pushes the stick of the computer's fielder towards a rolling ball, more softly when he is close. */
 void CpuField_SteerToBall(f32 x, f32 z) {
     u8 *p = gField;
-    u8 *q = p + p[0x31FC] * 0x150;
+    u8 *q = p + ((FieldPlay *)p)->now * 0x150;
     s8 r;
     f32 limit;
     Math_GetStickForDir(Math_GetDirTo(*(f32 *)(q + 0x2C8), *(f32 *)(q + 0x2CC), x, z), q + 0x3F8, q + 0x3FA);
@@ -660,7 +661,7 @@ void CpuField_SteerToBall(f32 x, f32 z) {
     } else if (r == 2) {
         limit = 1.0f;
     }
-    if (Math_GetDistance(*(f32 *)(((u8 *)gField + ((FieldPlay *)gField)->now * 0x150) + 0x2C8), *(f32 *)(((u8 *)gField + ((FieldPlay *)gField)->now * 0x150) + 0x2CC), x, z) < limit) {
+    if (Math_GetDistance(((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->now].x, ((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->now].z, x, z) < limit) {
         *(s16 *)(q + 0x3F8) *= 0.7f;
         *(s16 *)(q + 0x3FA) *= 0.7f;
     }
@@ -669,20 +670,20 @@ void CpuField_SteerToBall(f32 x, f32 z) {
 /* The computer's fielder runs after the runner caught between bases. */
 void CpuField_ChaseRunner(void) {
     u8 *p = gField;
-    u8 *q = p + p[0x31FC] * 0x150;
-    f32 y = *(f32 *)(*(u8 **)(p + 0x40) + 0x8);
-    f32 x = *(f32 *)(*(u8 **)(p + 0x40) + 0x4);
+    u8 *q = p + ((FieldPlay *)p)->now * 0x150;
+    f32 y = ((FieldRunner *)(u8 *)((FieldPlay *)p)->lead)->z;
+    f32 x = ((FieldRunner *)(u8 *)((FieldPlay *)p)->lead)->x;
     Math_GetStickForDir(Math_GetDirTo(*(f32 *)(q + 0x2C8), *(f32 *)(q + 0x2CC), x, y), q + 0x3F8, q + 0x3FA);
 }
 
 /* The computer's fielder runs after the trapped runner if he has stopped; if not, throws to a base. */
 void CpuField_ChaseStoppedRunner(u8 arg0) {
     u8 *p = gField;
-    u8 *obj = *(u8 **)(p + 0x40);
-    if (*obj == 3) {
-        u8 *q = p + p[0x31FC] * 0x150;
-        f32 y = *(f32 *)(obj + 0x8);
-        f32 x = *(f32 *)(obj + 0x4);
+    u8 *obj = (u8 *)((FieldPlay *)p)->lead;
+    if (((FieldRunner *)obj)->state == 3) {
+        u8 *q = p + ((FieldPlay *)p)->now * 0x150;
+        f32 y = ((FieldRunner *)obj)->z;
+        f32 x = ((FieldRunner *)obj)->x;
         Math_GetStickForDir(Math_GetDirTo(*(f32 *)(q + 0x2C8), *(f32 *)(q + 0x2CC), x, y), q + 0x3F8, q + 0x3FA);
     } else {
         CpuField_ThrowOrRunToBase(arg0);
@@ -691,26 +692,26 @@ void CpuField_ChaseStoppedRunner(u8 arg0) {
 /* the player who has the ball is close enough to the base that the batted ball belongs to */
 static inline s32 holderAtBase371958(u8 *holder) {
     const f32 reach = 5.0f;
-    f32 distance = Math_GetDistance(M2C_FIELD(holder, f32 *, 0x18), M2C_FIELD(holder, f32 *, 0x1C),
-                    gRundownSpots[FIELD_STATE(s8 *, 0x40)[0x2E] >> 1].x,
-                    gRundownSpots[FIELD_STATE(s8 *, 0x40)[0x2E] >> 1].y);
+    f32 distance = Math_GetDistance(((FieldFielder *)holder)->x, ((FieldFielder *)holder)->z,
+                    gRundownSpots[((FieldRunner *)(s8 *)((FieldPlay *)gField)->lead)->from >> 1].x,
+                    gRundownSpots[((FieldRunner *)(s8 *)((FieldPlay *)gField)->lead)->from >> 1].y);
     if (distance < reach) return 1;
     return 0;
 }
 
 /* In a rundown, throws to the helper when he is in his place, or chases the runner if there is no helper. */
 u8 CpuField_FeedRundownHelper(void) {
-    u8 *holder = FIELD_STATE(u8 *, 0x13C);
+    u8 *holder = (u8 *)((FieldPlay *)gField)->cover[0];
     if (holder == NULL) {
         CpuField_ChaseRunner();
         return 1;
     }
     if (holderAtBase371958(holder)) {
-        u8 *ball = FIELD_STATE(u8 *, 0x40);
-        if (*ball == 3) {
-            u8 *q = (u8 *)gField + FIELD_INDEX * 0x150;
-            f32 y = *(f32 *)(ball + 0x8);
-            f32 x = *(f32 *)(ball + 0x4);
+        u8 *ball = (u8 *)((FieldPlay *)gField)->lead;
+        if (((FieldRunner *)ball)->state == 3) {
+            u8 *q = (u8 *)gField + ((FieldPlay *)gField)->now * 0x150;
+            f32 y = ((FieldRunner *)ball)->z;
+            f32 x = ((FieldRunner *)ball)->x;
             Math_GetStickForDir(Math_GetDirTo(*(f32 *)(q + 0x2C8), *(f32 *)(q + 0x2CC), x, y), q + 0x3F8, q + 0x3FA);
         } else {
             CpuField_ThrowOrRunToBase(0);
@@ -722,11 +723,11 @@ u8 CpuField_FeedRundownHelper(void) {
 
 /* The computer chases the trapped runner and, at the higher levels, fakes a throw now and then. */
 void CpuField_ChaseWithFakes(void) {
-    if (((MatchState *)gMatch)->level < 2 || (((FieldPlay *)gField)->time & 0x3F) != 0) {
+    if (((MatchState *)gMatch)->fieldLevel < 2 || (((FieldPlay *)gField)->time & 0x3F) != 0) {
         u8 *p = gField;
-        u8 *q = p + p[0x31FC] * 0x150;
-        f32 y = *(f32 *)(*(u8 **)(p + 0x40) + 0x8);
-        f32 x = *(f32 *)(*(u8 **)(p + 0x40) + 0x4);
+        u8 *q = p + ((FieldPlay *)p)->now * 0x150;
+        f32 y = ((FieldRunner *)(u8 *)((FieldPlay *)p)->lead)->z;
+        f32 x = ((FieldRunner *)(u8 *)((FieldPlay *)p)->lead)->x;
         Math_GetStickForDir(Math_GetDirTo(*(f32 *)(q + 0x2C8), *(f32 *)(q + 0x2CC), x, y), q + 0x3F8, q + 0x3FA);
     } else {
         ((FieldFielder *)gCurrentFielder)->buttons |= 1;
@@ -763,29 +764,29 @@ void CpuField_PlayRundown(void) {
     u8 kind;
     s8 lead;
     f32 distance;
-    from = FIELD_STATE(s8 *, 0x40)[0x2E] >> 1;
+    from = ((FieldRunner *)(s8 *)((FieldPlay *)gField)->lead)->from >> 1;
     to = from + 1;
-    distance = Math_GetDistance(M2C_FIELD(FIELD_STATE(u8 *, 0x40), f32 *, 4), M2C_FIELD(FIELD_STATE(u8 *, 0x40), f32 *, 8), FIELD_CTRL(f32, 0x18), FIELD_CTRL(f32, 0x1C));
-    lead = FIELD_CTRL(s8, 0x43);
-    at = FIELD_STATE(u8, 0x24);
-    kind = FIELD_STATE(u8 *, 0x40)[0];
+    distance = Math_GetDistance(((FieldRunner *)(u8 *)((FieldPlay *)gField)->lead)->x, ((FieldRunner *)(u8 *)((FieldPlay *)gField)->lead)->z, ((FieldFielder *)gCurrentFielder)->x, ((FieldFielder *)gCurrentFielder)->z);
+    lead = ((FieldFielder *)gCurrentFielder)->base;
+    at = *(u8 *)&((FieldPlay *)gField)->thrownTo;
+    kind = ((FieldRunner *)FIELD_STATE(u8 *, 0x40))->state;
     if (lead < 0) {
         lead = 0;
     }
-    if (M2C_FIELD(FIELD_STATE(u8 *, 0x40), f32 *, 0x3C) >= 15.5f) {
+    if (((FieldRunner *)FIELD_STATE(u8 *, 0x40))->distFromBase >= 15.5f) {
         pace = 4;
-    } else if (M2C_FIELD(FIELD_STATE(u8 *, 0x40), f32 *, 0x3C) >= 13.5f) {
+    } else if (((FieldRunner *)FIELD_STATE(u8 *, 0x40))->distFromBase >= 13.5f) {
         pace = 3;
-    } else if (M2C_FIELD(FIELD_STATE(u8 *, 0x40), f32 *, 0x3C) >= 10.5f) {
+    } else if (((FieldRunner *)FIELD_STATE(u8 *, 0x40))->distFromBase >= 10.5f) {
         pace = 2;
     } else {
         pace = 1;
     }
-    if (M2C_FIELD((u8 *)gField + from * 8, u32 *, 0x118) != 0 && to == (s8)at) {
+    if (((FieldPlay *)gField)->on[from * 2] != 0 && to == (s8)at) {
         CpuField_ChaseRunner();
         return;
     }
-    if ((at != 0 || FIELD_STATE(u8, 0xB0) == 1) && at != from && at != to && CpuField_IsFarFromRundown(from)) {
+    if ((at != 0 || ((FieldPlay *)gField)->throwsCaught == 1) && at != from && at != to && CpuField_IsFarFromRundown(from)) {
         switch (pace) {
         case 1:
             if (kind == 1) {
@@ -825,7 +826,7 @@ void CpuField_PlayRundown(void) {
         if (at == 0) {
             switch (kind) {
             case 2:
-                if (M2C_FIELD(FIELD_STATE(u8 *, 0x40), f32 *, 0x3C) < 7.0f) {
+                if (((FieldRunner *)(u8 *)((FieldPlay *)gField)->lead)->distFromBase < 7.0f) {
                     CpuField_ThrowOrRunToBase(from);
                 } else {
                     CpuField_ChaseWithFakes();
@@ -936,7 +937,7 @@ void CpuField_PlayRundown(void) {
         if (at == to) {
             switch (kind) {
             case 1:
-                if (FIELD_STATE(u8 *, 0x40)[1] == 2 || M2C_FIELD((u8 *)gField + to * 8, u32 *, 0x118) != 0) {
+                if (((FieldRunner *)(u8 *)((FieldPlay *)gField)->lead)->step == 2 || ((FieldPlay *)gField)->on[to * 2] != 0) {
                     CpuField_ChaseRunner();
                 }
                 break;
@@ -958,31 +959,31 @@ extern void CpuField_GoForBall(void);
 extern void CpuField_PlayHeldBall(void);
 /* The computer plays a fielder who is standing ready: goes for the ball or waits, with mistakes at the low levels. */
 void CpuField_UpdateReady(void) {
-    if (FIELD_CTRL(u8, 0xD) == 1) {
-        if (FIELD_CTRL(u8, 0xE) > 6 && FIELD_STATE(u8, 0x154) != FIELD_INDEX + 1) {
+    if (((FieldFielder *)gCurrentFielder)->step == 1) {
+        if (((FieldFielder *)gCurrentFielder)->number > 6 && ((FieldPlay *)gField)->unk154 != ((FieldPlay *)gField)->now + 1) {
             CpuField_GoForBall();
         }
         return;
     }
-    if (FIELD_CTRL(u8, 0xD) == 3) {
-        if (FIELD_STATE(u8, 0x3204) < 7 && FIELD_STATE(u8, 0x48) < 7 && FIELD_STATE(u8, 0x31FE) == 0 && FIELD_STATE(u8, 0x3202) == 0) {
-            u8 *q = (u8 *)gField + FIELD_INDEX * 0x150;
-            f32 z = FIELD_BALL(f32, 0x368);
-            f32 x = FIELD_BALL(f32, 0x364);
+    if (((FieldFielder *)gCurrentFielder)->step == 3) {
+        if (((FieldPlay *)gField)->chosen < 7 && ((FieldPlay *)gField)->unk48 < 7 && ((FieldPlay *)gField)->bounces == 0 && ((FieldPlay *)gField)->thrown == 0) {
+            u8 *q = (u8 *)gField + ((FieldPlay *)gField)->now * 0x150;
+            f32 z = ((MatchState *)gMatch)->firstZ;
+            f32 x = ((MatchState *)gMatch)->firstX;
             Math_GetStickForDir(Math_GetDirTo(*(f32 *)(q + 0x2C8), *(f32 *)(q + 0x2CC), x, z), q + 0x3F8, q + 0x3FA);
             return;
         }
         return;
     }
     {
-        u8 *q = (u8 *)gField + FIELD_INDEX * 0x150;
+        u8 *q = (u8 *)gField + ((FieldPlay *)gField)->now * 0x150;
         if (M2C_FIELD(q, u8 *, 0x3E8) != 0) {
             M2C_FIELD(q, u8 *, 0x3E8)--;
             return;
         }
     }
-    if (FIELD_STATE(u8, 0x50) != 0 && FIELD_STATE(u8, 0x3202) == 0 && FIELD_STATE(u8, 0x31FE) == 0 && FIELD_BALL(u8, 0x6D1) < 2) {
-        switch (FIELD_BALL(u8, 0x6D1)) {
+    if (((FieldPlay *)gField)->fly != 0 && ((FieldPlay *)gField)->thrown == 0 && ((FieldPlay *)gField)->bounces == 0 && ((MatchState *)gMatch)->fieldLevel < 2) {
+        switch (((MatchState *)gMatch)->fieldLevel) {
         case 0:
             if (Rand_Get() & 3) {
                 return;
@@ -990,7 +991,7 @@ void CpuField_UpdateReady(void) {
             break;
         case 1:
             if (Rand_Get() & 1) {
-                if (FIELD_INDEX == 0 && FIELD_TIME < 60) {
+                if (((FieldPlay *)gField)->now == 0 && ((FieldPlay *)gField)->time < 60) {
                     if ((Rand_Get() & 7) == 0) {
                         return;
                     }
@@ -1001,19 +1002,19 @@ void CpuField_UpdateReady(void) {
             break;
         }
     }
-    if (FIELD_CTRL(u8, 0xD) == 4) {
-        if (FIELD_BALL(u8, 0x3B) == 1 && FIELD_CTRL(u8, 0xE) == 1 && FIELD_TIME < 150) {
+    if (((FieldFielder *)gCurrentFielder)->step == 4) {
+        if (((MatchState *)gMatch)->play == 1 && ((FieldFielder *)gCurrentFielder)->number == 1 && ((FieldPlay *)gField)->time < 150) {
             CpuField_PlayHeldBall();
             return;
         }
         return;
     }
-    if (FIELD_BALL(u8, 0x3B) == 1 && FIELD_CTRL(u8, 0xE) == 1 && FIELD_TIME < 150) {
-        if (FIELD_TIME > 110 && FIELD_STATE(s8, 0x3205) == 2 &&
-            ((FIELD_STATE(u8, 0x2434) == 1 && FIELD_STATE(s16, 0x2466) < 0) ||
-             (FIELD_STATE(u8, 0x2388) == 1 && FIELD_STATE(s16, 0x23BA) < 0) ||
-             (FIELD_STATE(u8, 0x22DC) != 1 && FIELD_STATE(s16, 0x230E) < 0))) {
-            FIELD_FLAGS |= 0x1000;
+    if (((MatchState *)gMatch)->play == 1 && ((FieldFielder *)gCurrentFielder)->number == 1 && ((FieldPlay *)gField)->time < 150) {
+        if (((FieldPlay *)gField)->time > 110 && ((FieldPlay *)gField)->throwTarget == 2 &&
+            ((((FieldPlay *)gField)->runner[3].state == 1 && ((FieldPlay *)gField)->runner[3].flags < 0) ||
+             (((FieldPlay *)gField)->runner[2].state == 1 && ((FieldPlay *)gField)->runner[2].flags < 0) ||
+             (((FieldPlay *)gField)->runner[1].state != 1 && ((FieldPlay *)gField)->runner[1].flags < 0))) {
+            ((FieldFielder *)gCurrentFielder)->buttons |= 0x1000;
         }
         return;
     }
@@ -1026,20 +1027,20 @@ void CpuField_UpdateChase(void) {
     switch (((FieldFielder *)gCurrentFielder)->step) {
     case 0:
         if (((FieldPlay *)gField)->fly != 0 && ((FieldPlay *)gField)->thrown == 0
-            && ((FieldPlay *)gField)->bounces == 0 && ((MatchState *)gMatch)->level < 2) {
-            switch (((MatchState *)gMatch)->level) {
+            && ((FieldPlay *)gField)->bounces == 0 && ((MatchState *)gMatch)->fieldLevel < 2) {
+            switch (((MatchState *)gMatch)->fieldLevel) {
             case 0:
                 if ((u32)Rand_Get() % 128 == 0) {
                     u8 *p = gField;
                     u8 value = (u32)Rand_Get() % 16 + 8;
-                    M2C_FIELD(p + p[0x31FC] * 0x150, u8 *, 0x3E8) = value;
+                    M2C_FIELD(p + ((FieldPlay *)p)->now * 0x150, u8 *, 0x3E8) = value;
                 }
                 break;
             case 1:
                 if ((u32)Rand_Get() % 256 == 0) {
                     u8 *p = gField;
                     u8 value = (u32)Rand_Get() % 8 + 5;
-                    M2C_FIELD(p + p[0x31FC] * 0x150, u8 *, 0x3E8) = value;
+                    M2C_FIELD(p + ((FieldPlay *)p)->now * 0x150, u8 *, 0x3E8) = value;
                 }
                 break;
             }
@@ -1081,7 +1082,7 @@ extern "C" f32 Vec_GetLength(const FieldVec372358 &);
 
 #pragma always_inline on
 static inline u8 *fieldPlayer372358(void) {
-    return (u8 *)gField + FIELD_INDEX * 0x150;
+    return (u8 *)gField + ((FieldPlay *)gField)->now * 0x150;
 }
 
 static inline void fieldAimPlayer372358(u8 *p, f32 x, f32 z) {
@@ -1107,7 +1108,7 @@ static inline void fieldStop372358(void) {
     u8 *p = fieldPlayer372358();
     M2C_FIELD(p, s16 *, 0x3F8) = 0;
     M2C_FIELD(p, s16 *, 0x3FA) = 0;
-    FIELD_FLAGS |= 0x1000;
+    ((FieldFielder *)gCurrentFielder)->buttons |= 0x1000;
 }
 
 static inline f32 fieldDistance372358(f32 x, f32 z) {
@@ -1117,20 +1118,20 @@ static inline f32 fieldDistance372358(f32 x, f32 z) {
 
 #pragma cplusplus on
 static inline void fieldChooseAction372358(void) {
-    if (CpuField_RollDive() && FIELD_STATE(u8, 0x150) == 1) {
-        if (FIELD_STATE(u8, 0x154)) {
-            if (FIELD_BALL(u16, 0x39E) - FIELD_TIME > 5 && FIELD_BALL(u16, 0x39E) - FIELD_TIME < 14) {
-                f32 distance = Math_GetDistance(M2C_FIELD(fieldPlayer372358(), f32 *, 0x2C8), M2C_FIELD(fieldPlayer372358(), f32 *, 0x2CC), FIELD_BALL(f32, 0x364), FIELD_BALL(f32, 0x368));
-                if (FIELD_BALL(u16, 0x39E) > FIELD_TIME + lbl_1_data_12759C && FIELD_STATE(f32, 0x3218) > lbl_1_data_1275A0 && distance > lbl_1_data_1275A4 && distance < lbl_1_data_1275A8) {
-                    FIELD_FLAGS |= 0x1000;
+    if (CpuField_RollDive() && ((FieldPlay *)gField)->bases == 1) {
+        if (((FieldPlay *)gField)->unk154) {
+            if (((MatchState *)gMatch)->lowFrame - ((FieldPlay *)gField)->time > 5 && ((MatchState *)gMatch)->lowFrame - ((FieldPlay *)gField)->time < 14) {
+                f32 distance = Math_GetDistance(M2C_FIELD(fieldPlayer372358(), f32 *, 0x2C8), M2C_FIELD(fieldPlayer372358(), f32 *, 0x2CC), ((MatchState *)gMatch)->firstX, ((MatchState *)gMatch)->firstZ);
+                if (((MatchState *)gMatch)->lowFrame > ((FieldPlay *)gField)->time + lbl_1_data_12759C && ((FieldPlay *)gField)->ballY > lbl_1_data_1275A0 && distance > lbl_1_data_1275A4 && distance < lbl_1_data_1275A8) {
+                    ((FieldFielder *)gCurrentFielder)->buttons |= 0x1000;
                     return;
                 }
-                if (CpuField_ShouldDive(FIELD_INDEX, distance)) {
-                    FIELD_FLAGS |= 0x4000;
+                if (CpuField_ShouldDive(((FieldPlay *)gField)->now, distance)) {
+                    ((FieldFielder *)gCurrentFielder)->buttons |= 0x4000;
                     return;
                 }
                 f32 high, low;
-                if (Traits_HasAggressiveFielding((u8 *)gCurrentFielder + 0x5C)) {
+                if (Traits_HasAggressiveFielding(((FieldFielder *)gCurrentFielder)->action)) {
                     low = 2.5f;
                     high = 3.7f;
                 } else {
@@ -1138,18 +1139,18 @@ static inline void fieldChooseAction372358(void) {
                     high = 3.4f;
                 }
                 if (distance >= low && distance <= high) {
-                    FIELD_FLAGS |= 0x800;
+                    ((FieldFielder *)gCurrentFielder)->buttons |= 0x800;
                     return;
                 }
             }
-        } else if (FIELD_BALL(u16, 0x3A0) - FIELD_TIME < 14) {
-            f32 distance = Math_GetDistance(M2C_FIELD(fieldPlayer372358(), f32 *, 0x2C8), M2C_FIELD(fieldPlayer372358(), f32 *, 0x2CC), FIELD_BALL(f32, 0x36C), FIELD_BALL(f32, 0x370));
-            if (CpuField_ShouldDive(FIELD_INDEX, distance)) {
-                FIELD_FLAGS |= 0x4000;
+        } else if (((MatchState *)gMatch)->fallFrame - ((FieldPlay *)gField)->time < 14) {
+            f32 distance = Math_GetDistance(M2C_FIELD(fieldPlayer372358(), f32 *, 0x2C8), M2C_FIELD(fieldPlayer372358(), f32 *, 0x2CC), ((MatchState *)gMatch)->fallX, ((MatchState *)gMatch)->fallZ);
+            if (CpuField_ShouldDive(((FieldPlay *)gField)->now, distance)) {
+                ((FieldFielder *)gCurrentFielder)->buttons |= 0x4000;
                 return;
             }
             f32 high, low;
-            if (Traits_HasAggressiveFielding((u8 *)gCurrentFielder + 0x5C)) {
+            if (Traits_HasAggressiveFielding(((FieldFielder *)gCurrentFielder)->action)) {
                 low = 2.5f;
                 high = 3.7f;
             } else {
@@ -1157,12 +1158,12 @@ static inline void fieldChooseAction372358(void) {
                 high = 3.4f;
             }
             if (distance >= low && distance <= high) {
-                FIELD_FLAGS |= 0x800;
+                ((FieldFielder *)gCurrentFielder)->buttons |= 0x800;
                 return;
             }
         }
     }
-    FIELD_FLAGS |= 0x10000;
+    ((FieldFielder *)gCurrentFielder)->buttons |= 0x10000;
 }
 #pragma cplusplus reset
 
@@ -1184,7 +1185,7 @@ typedef struct Field372358 {
 static inline f32 fieldScaled372358(s16 v, f32 k) { return fieldScale372358 * (v * k); }
 #pragma always_inline on
 static inline void fieldAimAt372358(f32 x, f32 z) {
-    Player372358 *p = &((Field372358 *)gField)->player[FIELD_INDEX];
+    Player372358 *p = (Player372358 *)&((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->now].x;
     Math_GetStickForDir(Math_GetDirTo(p->x, p->z, x, z), &p->stickX, &p->stickZ);
 }
 #pragma always_inline reset
@@ -1204,10 +1205,10 @@ static inline void fieldUnder372358(f32 x, f32 z) {
     const f32 lateZ = 20.0f;
     f32 distance = fieldDistance372358(x, z);
     fieldAimFar372358(distance, x, z);
-    if (FIELD_BALL(f32, 0x358) > 1.6f && FIELD_BALL(f32, 0x358) < 3.5f && distance < 1.1f) {
+    if (((MatchState *)gMatch)->hitY > 1.6f && ((MatchState *)gMatch)->hitY < 3.5f && distance < 1.1f) {
         f32 radius = fieldDistance372358(0.0f, 0.0f);
-        f32 farRadius = Math_GetDistance(FIELD_STATE(f32, 0x3210) + lateX * FIELD_STATE(f32, 0x321C), FIELD_STATE(f32, 0x3214) + lateZ * FIELD_STATE(f32, 0x3220), 0.0f, 0.0f);
-        f32 nearRadius = Math_GetDistance(FIELD_STATE(f32, 0x3210) + soonX * FIELD_STATE(f32, 0x321C), FIELD_STATE(f32, 0x3214) + soonZ * FIELD_STATE(f32, 0x3220), 0.0f, 0.0f);
+        f32 farRadius = Math_GetDistance(((FieldPlay *)gField)->ballX + lateX * ((FieldPlay *)gField)->ballVx, ((FieldPlay *)gField)->ballZ + lateZ * ((FieldPlay *)gField)->ballVz, 0.0f, 0.0f);
+        f32 nearRadius = Math_GetDistance(((FieldPlay *)gField)->ballX + soonX * ((FieldPlay *)gField)->ballVx, ((FieldPlay *)gField)->ballZ + soonZ * ((FieldPlay *)gField)->ballVz, 0.0f, 0.0f);
         if (radius < farRadius && radius > nearRadius) {
             fieldStop372358();
         }
@@ -1216,8 +1217,8 @@ static inline void fieldUnder372358(f32 x, f32 z) {
 #pragma always_inline reset
 /* Takes the computer's fielder to the ball: where to run, how to go round the wall, and when to jump or dive. */
 extern "C" void CpuField_GoForBall(void) {
-    if (FIELD_STATE(u8, 0x3202)) {
-        if (FIELD_STATE(u8, 0x320B) == 2 && FIELD_STATE(f32, 0x2AC) < 0.2f) {
+    if (((FieldPlay *)gField)->thrown) {
+        if (((FieldPlay *)gField)->mode == 2 && ((FieldPlay *)gField)->moved < 0.2f) {
             FieldVec372358 velocity(FIELD_STATE(f32, 0x321C), 0.0f,
                 FIELD_STATE(f32, 0x3220), 1.0f);
             FieldVec372358 pos(10.26739f * FIELD_STATE(f32, 0x3210), 0.1f,
@@ -1261,30 +1262,30 @@ extern "C" void CpuField_GoForBall(void) {
                 return;
             }
         }
-        if (FIELD_STATE(s8, 0x3205) < 0) {
+        if (((FieldPlay *)gField)->throwTarget < 0) {
             fieldAim372358(fieldTargetX372358, fieldTargetZ372358);
         }
         return;
     }
 
-    if (FIELD_STATE(u8, 0x3204) < 7 && FIELD_STATE(u8, 0x48) < 7 && !FIELD_STATE(u8, 0x50)) {
+    if (((FieldPlay *)gField)->chosen < 7 && ((FieldPlay *)gField)->unk48 < 7 && !((FieldPlay *)gField)->fly) {
         u16 frame;
         f32 x, z;
-        if (FIELD_STATE(u8, 0x39)) {
+        if (((FieldPlay *)gField)->firstTouch) {
             frame = 0;
-        } else if (FIELD_STATE(u8, 0x3204) == FIELD_STATE(u8, 0x48)) {
-            frame = FIELD_STATE(u16, 0x160);
-            x = FIELD_STATE(f32, 0x168);
-            z = FIELD_STATE(f32, 0x16C);
+        } else if (((FieldPlay *)gField)->chosen == ((FieldPlay *)gField)->unk48) {
+            frame = ((FieldPlay *)gField)->unk160;
+            x = ((FieldPlay *)gField)->unk168;
+            z = ((FieldPlay *)gField)->unk16C;
         } else {
-            FIELD_STATE(u8, 0x151) = FIELD_STATE(u8, 0x152);
-            frame = FIELD_STATE(u16, 0x162);
-            x = FIELD_STATE(f32, 0x170);
-            z = FIELD_STATE(f32, 0x174);
+            ((FieldPlay *)gField)->unk151 = ((FieldPlay *)gField)->unk152;
+            frame = ((FieldPlay *)gField)->unk162;
+            x = ((FieldPlay *)gField)->cutX;
+            z = ((FieldPlay *)gField)->cutZ;
         }
-        if (FIELD_TIME < frame + 3 && !FIELD_BALL(u8, 0x3B)) {
+        if (((FieldPlay *)gField)->time < frame + 3 && !((MatchState *)gMatch)->play) {
             if (fieldTargetSet372358) {
-                u8 *p = fieldAim372358(FIELD_STATE(f32, 0x3210), FIELD_STATE(f32, 0x3214));
+                u8 *p = fieldAim372358(((FieldPlay *)gField)->ballX, ((FieldPlay *)gField)->ballZ);
                 fieldScaleInput372358(p);
                 return;
             }
@@ -1300,25 +1301,25 @@ extern "C" void CpuField_GoForBall(void) {
                 FieldVec372358 pos(M2C_FIELD(player, f32 *, 0x2C8), M2C_FIELD(player, f32 *, 0x2CC));
                 FieldVec372358 point;
                 Line_FindNearestPoint(&point, &pos, &start, &dir);
-                if (FIELD_TIME + fieldFrames372358 < frame) {
+                if (((FieldPlay *)gField)->time + fieldFrames372358 < frame) {
                     if (((MatchState *)gMatch)->path[next].y < height) {
-                        FIELD_STATE(f32, 0x168) = x = ((MatchState *)gMatch)->path[next].x;
-                        FIELD_STATE(f32, 0x16C) = z = ((MatchState *)gMatch)->path[next].z;
+                        ((FieldPlay *)gField)->unk168 = x = ((MatchState *)gMatch)->path[next].x;
+                        ((FieldPlay *)gField)->unk16C = z = ((MatchState *)gMatch)->path[next].z;
                         frame = next * 6;
                         fieldAim372358(x, z);
                     } else if (Vec_GetLength(Vec_Subtract(point, pos)) > 0.5f) {
-                        FIELD_STATE(f32, 0x168) = x = point.x;
-                        FIELD_STATE(f32, 0x16C) = z = point.z;
+                        ((FieldPlay *)gField)->unk168 = x = point.x;
+                        ((FieldPlay *)gField)->unk16C = z = point.z;
                     }
                 }
                 if (height > 1.7f && (u8)CpuField_RollJump()) {
-                    if (FIELD_TIME + fieldFrames372358 > frame) {
+                    if (((FieldPlay *)gField)->time + fieldFrames372358 > frame) {
                         fieldAim372358(x, z);
-                        FIELD_FLAGS |= 0x1000;
+                        ((FieldFielder *)gCurrentFielder)->buttons |= 0x1000;
                     }
                     return;
                 }
-                if (FIELD_TIME + 10 <= frame && FIELD_STATE(u8, 0x31FE) >= 2) {
+                if (((FieldPlay *)gField)->time + 10 <= frame && ((FieldPlay *)gField)->bounces >= 2) {
                     fieldTargetSet372358 = 1;
                 }
                 return;
@@ -1328,28 +1329,28 @@ extern "C" void CpuField_GoForBall(void) {
             if (fieldChance372358() && M2C_FIELD(fieldPlayer372358(), u8 *, 0x2BC) == 1) {
                 f32 distance = fieldDistance372358(x, z);
                 if (distance > lbl_1_data_127560 && distance < lbl_1_data_127564) {
-                    M2C_FIELD((u8 *)gField + FIELD_INDEX * 0x150, u8 *, 0x3E9) = 1;
-                    FIELD_FLAGS |= 0x800;
+                    M2C_FIELD((u8 *)gField + ((FieldPlay *)gField)->now * 0x150, u8 *, 0x3E9) = 1;
+                    ((FieldFielder *)gCurrentFielder)->buttons |= 0x800;
                     return;
                 }
             }
-            if (CpuField_RollDive() && !FIELD_STATE(u8, 0x151) && frame < FIELD_TIME + 20 && !FIELD_STATE(s8, 0xF0) && !FIELD_STATE(u8, 0x39) &&
-                !(FIELD_STATE(u8, 0x31FE) && FIELD_STATE(f32, 0x3218) > 4.0f) &&
-                (M2C_FIELD(fieldPlayer372358(), u8 *, 0x2BC) || M2C_FIELD(fieldPlayer372358(), u8 *, 0x2BD)) && frame >= FIELD_TIME) {
+            if (CpuField_RollDive() && !((FieldPlay *)gField)->unk151 && frame < ((FieldPlay *)gField)->time + 20 && !((FieldPlay *)gField)->unkF0 && !((FieldPlay *)gField)->firstTouch &&
+                !(((FieldPlay *)gField)->bounces && ((FieldPlay *)gField)->ballY > 4.0f) &&
+                (M2C_FIELD(fieldPlayer372358(), u8 *, 0x2BC) || M2C_FIELD(fieldPlayer372358(), u8 *, 0x2BD)) && frame >= ((FieldPlay *)gField)->time) {
                 f32 distance = fieldDistance372358(x, z);
-                if (frame > FIELD_TIME + lbl_1_data_127568 && FIELD_STATE(f32, 0x3218) > lbl_1_data_12756C && distance > lbl_1_data_127570 && distance < lbl_1_data_127574) {
-                    FIELD_FLAGS |= 0x1000;
+                if (frame > ((FieldPlay *)gField)->time + lbl_1_data_127568 && ((FieldPlay *)gField)->ballY > lbl_1_data_12756C && distance > lbl_1_data_127570 && distance < lbl_1_data_127574) {
+                    ((FieldFielder *)gCurrentFielder)->buttons |= 0x1000;
                     return;
                 }
-                u32 remaining = frame - FIELD_TIME;
+                u32 remaining = frame - ((FieldPlay *)gField)->time;
                 f32 reach = 1.1f + remaining * M2C_FIELD(fieldPlayer372358(), f32 *, 0x334);
                 if (reach < distance) {
                     if (CpuField_ShouldDive(((const u8 *)gField)[0x31FC], distance)) {
-                        FIELD_FLAGS |= 0x6000;
+                        ((FieldFielder *)gCurrentFielder)->buttons |= 0x6000;
                         return;
                     }
                     f32 low, high;
-                    if (Traits_HasAggressiveFielding((u8 *)gCurrentFielder + 0x5C)) {
+                    if (Traits_HasAggressiveFielding(((FieldFielder *)gCurrentFielder)->action)) {
                         low = 2.0f;
                         high = 3.8f;
                     } else {
@@ -1357,27 +1358,27 @@ extern "C" void CpuField_GoForBall(void) {
                         high = 3.6f;
                     }
                     if (distance > low && distance < high) {
-                        FIELD_FLAGS |= 0x800;
+                        ((FieldFielder *)gCurrentFielder)->buttons |= 0x800;
                         return;
                     }
                 }
             }
-        } else if (FIELD_BALL(u8, 0x3B) == 4 && FIELD_STATE(u8, 0x31FE) && (FIELD_STATE(u8, 0x3204) == 1 || FIELD_STATE(u8, 0x3204) == 3 || FIELD_STATE(u8, 0x3204) == 5)) {
+        } else if (((MatchState *)gMatch)->play == 4 && ((FieldPlay *)gField)->bounces && (((FieldPlay *)gField)->chosen == 1 || ((FieldPlay *)gField)->chosen == 3 || ((FieldPlay *)gField)->chosen == 5)) {
             CpuField_SteerToBall(fieldTargetX372358, fieldTargetZ372358);
         } else {
             fieldAim372358(fieldTargetX372358, fieldTargetZ372358);
         }
-        if (((const u8 *)gField)[0x31FC] != 1 && !FIELD_STATE(u8, 0x31FE) && FIELD_STATE(f32, 0x3218) < 4.0f && FIELD_STATE(f32, 0x3218) > 2.0f && Fielder_IsBallNear(FIELD_INDEX)) {
+        if (((const u8 *)gField)[0x31FC] != 1 && !((FieldPlay *)gField)->bounces && ((FieldPlay *)gField)->ballY < 4.0f && ((FieldPlay *)gField)->ballY > 2.0f && Fielder_IsBallNear(((FieldPlay *)gField)->now)) {
             fieldStop372358();
         }
         return;
     }
 
-    if (FIELD_BALL(f32, 0x358) > 1.5f) {
-        f32 x = FIELD_BALL(f32, 0x350);
-        f32 z = FIELD_BALL(f32, 0x354);
-        f32 dx = x - FIELD_BALL(f32, 0x394);
-        f32 dz = z - FIELD_BALL(f32, 0x398);
+    if (((MatchState *)gMatch)->hitY > 1.5f) {
+        f32 x = ((MatchState *)gMatch)->hitX;
+        f32 z = ((MatchState *)gMatch)->hitZ;
+        f32 dx = x - ((MatchState *)gMatch)->wallX;
+        f32 dz = z - ((MatchState *)gMatch)->wallZ;
         f32 length = Math_GetDistance(0.0f, 0.0f, dx, dz);
         f32 nx = dx;
         f32 nz = dz;
@@ -1385,23 +1386,23 @@ extern "C" void CpuField_GoForBall(void) {
             nx = dx / length;
             nz = dz / length;
         }
-        f32 rise = FIELD_BALL(f32, 0x358) - FIELD_BALL(f32, 0x360);
+        f32 rise = ((MatchState *)gMatch)->hitY - ((MatchState *)gMatch)->wall;
         if (rise > 0.0f) {
             s32 active = 0;
-            if (!FIELD_STATE(u8, 0x31FE)) {
-                if (rise < 6.0f && FIELD_CTRL(u8, 0xE) > 6) {
+            if (!((FieldPlay *)gField)->bounces) {
+                if (rise < 6.0f && ((FieldFielder *)gCurrentFielder)->number > 6) {
                     f32 ray[6] __attribute__((aligned(16)));
                     f32 vx, vz;
-                    ray[0] = FIELD_CTRL(f32, 0x10);
-                    ray[2] = FIELD_CTRL(f32, 0x14);
+                    ray[0] = ((FieldFielder *)gCurrentFielder)->oldX;
+                    ray[2] = ((FieldFielder *)gCurrentFielder)->oldZ;
                     ray[1] = 0.5133695f;
-                    Math_SetVectorLength(FIELD_CTRL(f32, 0x24), FIELD_CTRL(f32, 0x28), 1.6f, &vx, &vz);
+                    Math_SetVectorLength(((FieldFielder *)gCurrentFielder)->vx, ((FieldFielder *)gCurrentFielder)->vz, 1.6f, &vx, &vz);
                     ray[3] = 10.26739f * vx;
                     ray[5] = 10.26739f * vz;
                     ray[4] = 0.0f;
                     f32 range = StadiumMesh_GetWallHeight(gStadiumMesh, ray);
-                    s32 remaining = FIELD_BALL(u16, 0x3AC) - FIELD_TIME;
-                    if (!FIELD_CTRL(u8, 0xC) && FIELD_CTRL(u8, 0xD) >= 6 && FIELD_CTRL(u8, 0xD) <= 10) {
+                    s32 remaining = ((MatchState *)gMatch)->hitFrame - ((FieldPlay *)gField)->time;
+                    if (!((FieldFielder *)gCurrentFielder)->state && ((FieldFielder *)gCurrentFielder)->step >= 6 && ((FieldFielder *)gCurrentFielder)->step <= 10) {
                         active = 1;
                     } else if (range > 0.0f && range <= 2.5f && remaining > 50) {
                         void *(*getManager)(void) = (void *(*)(void))Ballpark_GetStadium;
@@ -1409,13 +1410,13 @@ extern "C" void CpuField_GoForBall(void) {
                         PlayCamera_RequestShot((u8 *)getManager() + 0x40, 7);
                     }
                     if (active) {
-                        f32 px = FIELD_STATE(f32, 0x3210) + FIELD_STATE(f32, 0x321C) * lbl_1_data_127578;
-                        f32 pz = FIELD_STATE(f32, 0x3214) + FIELD_STATE(f32, 0x3220) * lbl_1_data_127578;
+                        f32 px = ((FieldPlay *)gField)->ballX + ((FieldPlay *)gField)->ballVx * lbl_1_data_127578;
+                        f32 pz = ((FieldPlay *)gField)->ballZ + ((FieldPlay *)gField)->ballVz * lbl_1_data_127578;
                         if (x * x + z * z < px * px + pz * pz) {
-                            FIELD_FLAGS |= 0x1000;
+                            ((FieldFielder *)gCurrentFielder)->buttons |= 0x1000;
                         }
                         fieldAim372358(x, z);
-                        FIELD_FLAGS |= 0x40000;
+                        ((FieldFielder *)gCurrentFielder)->buttons |= 0x40000;
                     } else {
                         fieldAim372358(x, z);
                     }
@@ -1428,8 +1429,8 @@ extern "C" void CpuField_GoForBall(void) {
                 fieldAim372358(fieldTargetX372358, fieldTargetZ372358);
             }
         } else {
-            if (!FIELD_STATE(u8, 0x31FE)) {
-                if (FIELD_BALL(f32, 0x358) > 6.0f) {
+            if (!((FieldPlay *)gField)->bounces) {
+                if (((MatchState *)gMatch)->hitY > 6.0f) {
                     x += 0.3f * dx + 3.0f * nx;
                     z += 0.3f * dz + 3.0f * nz;
                 } else {
@@ -1444,83 +1445,83 @@ extern "C" void CpuField_GoForBall(void) {
         return;
     }
 
-    if (((const u8 *)gField)[0x31FC] != 1 && FIELD_BALL(u16, 0x39E) - FIELD_TIME > lbl_1_data_127588 && FIELD_BALL(u16, 0x39E) - FIELD_TIME < lbl_1_data_12758A &&
-        FIELD_STATE(f32, 0x3218) < lbl_1_data_127580 && FIELD_STATE(f32, 0x3218) > lbl_1_data_127584 && Fielder_IsBallPassingClose(FIELD_INDEX)) {
-        if ((FIELD_STATE(u8, 0x31FE) && !FIELD_STATE(u8, 0x1C5)) || (FIELD_STATE(u8, 0x3204) < 7 && FIELD_STATE(u8, 0x48) < 7 && FIELD_STATE(u8, 0x50) && FIELD_STATE(u8, 0x150))) {
+    if (((const u8 *)gField)[0x31FC] != 1 && ((MatchState *)gMatch)->lowFrame - ((FieldPlay *)gField)->time > lbl_1_data_127588 && ((MatchState *)gMatch)->lowFrame - ((FieldPlay *)gField)->time < lbl_1_data_12758A &&
+        ((FieldPlay *)gField)->ballY < lbl_1_data_127580 && ((FieldPlay *)gField)->ballY > lbl_1_data_127584 && Fielder_IsBallPassingClose(((FieldPlay *)gField)->now)) {
+        if ((((FieldPlay *)gField)->bounces && !((FieldPlay *)gField)->unk1C5) || (((FieldPlay *)gField)->chosen < 7 && ((FieldPlay *)gField)->unk48 < 7 && ((FieldPlay *)gField)->fly && ((FieldPlay *)gField)->bases)) {
             fieldStop372358();
             return;
         }
     }
 
-    if (!FIELD_STATE(u8, 0x31FE)) {
-        if (FIELD_STATE(u8, 0x154) == FIELD_INDEX + 1) {
+    if (!((FieldPlay *)gField)->bounces) {
+        if (((FieldPlay *)gField)->unk154 == ((FieldPlay *)gField)->now + 1) {
             if (fieldTargetActive372358) {
-                fieldAim372358(FIELD_BALL(f32, 0x364) - (FIELD_BALL(f32, 0x36C) - FIELD_BALL(f32, 0x364)), FIELD_BALL(f32, 0x368) - (FIELD_BALL(f32, 0x370) - FIELD_BALL(f32, 0x368)));
+                fieldAim372358(((MatchState *)gMatch)->firstX - (((MatchState *)gMatch)->fallX - ((MatchState *)gMatch)->firstX), ((MatchState *)gMatch)->firstZ - (((MatchState *)gMatch)->fallZ - ((MatchState *)gMatch)->firstZ));
                 return;
             }
             if (!Fielder_IsAtCatchPoint(((const u8 *)gField)[0x31FC])) {
-                if (FIELD_STATE(u8, 0x150) == 3 && FIELD_STATE(u8, 0x3204) < 7 && Fielder_FindBallPassFrame(FIELD_INDEX, lbl_1_data_12758C) && FIELD_TIME + fieldDelay372358 > FIELD_BALL(u16, 0x39E) && FIELD_TIME + lbl_1_data_127590 < FIELD_BALL(u16, 0x39E)) {
-                    FIELD_FLAGS |= 0x1000;
+                if (((FieldPlay *)gField)->bases == 3 && ((FieldPlay *)gField)->chosen < 7 && Fielder_FindBallPassFrame(((FieldPlay *)gField)->now, lbl_1_data_12758C) && ((FieldPlay *)gField)->time + fieldDelay372358 > ((MatchState *)gMatch)->lowFrame && ((FieldPlay *)gField)->time + lbl_1_data_127590 < ((MatchState *)gMatch)->lowFrame) {
+                    ((FieldFielder *)gCurrentFielder)->buttons |= 0x1000;
                     return;
                 }
                 if (fieldTargetSet372358) {
-                    u8 *p = fieldAim372358(FIELD_BALL(f32, 0x364), FIELD_BALL(f32, 0x368));
+                    u8 *p = fieldAim372358(((MatchState *)gMatch)->firstX, ((MatchState *)gMatch)->firstZ);
                     fieldScaleInput372358(p);
                 } else {
-                    fieldAim372358(FIELD_BALL(f32, 0x364), FIELD_BALL(f32, 0x368));
+                    fieldAim372358(((MatchState *)gMatch)->firstX, ((MatchState *)gMatch)->firstZ);
                 }
-            } else if (FIELD_CTRL(f32, 0x1C) < -15.0f && FIELD_STATE(f32, 0x3214) < FIELD_CTRL(f32, 0x1C)) {
+            } else if (((FieldFielder *)gCurrentFielder)->z < -15.0f && ((FieldPlay *)gField)->ballZ < ((FieldFielder *)gCurrentFielder)->z) {
                 fieldAim372358(fieldTargetX372358, fieldTargetZ372358);
             }
             return;
         }
-        FIELD_STATE(u8, 0x154) = 0;
-        if (Fielder_IsAtFlySpot(FIELD_INDEX)) {
+        ((FieldPlay *)gField)->unk154 = 0;
+        if (Fielder_IsAtFlySpot(((FieldPlay *)gField)->now)) {
             fieldTargetSet372358 = 1;
-            if (FIELD_BALL(u8, 0x6D1) >= 2 && FIELD_BALL(u16, 0x3A0) > 180 && FIELD_CTRL(u8, 0xE) > 6 && FIELD_BALL(u8, 0x1C) < 2 && FIELD_BALL(u8, 0x19F80) != 0xFF &&
-                FIELD_TIME < FIELD_BALL(u16, 0x3A0) - (FIELD_BALL(u16, 0x3A0) - FIELD_BALL(u16, 0x39E)) * 8) {
+            if (((MatchState *)gMatch)->fieldLevel >= 2 && ((MatchState *)gMatch)->fallFrame > 180 && ((FieldFielder *)gCurrentFielder)->number > 6 && ((MatchState *)gMatch)->outs < 2 && ((MatchState *)gMatch)->runner[3].player != 0xFF &&
+                ((FieldPlay *)gField)->time < ((MatchState *)gMatch)->fallFrame - (((MatchState *)gMatch)->fallFrame - ((MatchState *)gMatch)->lowFrame) * 8) {
                 fieldTargetActive372358 = 1;
                 return;
             }
-            FIELD_STATE(u8, 0x154) = FIELD_INDEX + 1;
-            fieldAim372358(FIELD_BALL(f32, 0x364), FIELD_BALL(f32, 0x368));
+            ((FieldPlay *)gField)->unk154 = ((FieldPlay *)gField)->now + 1;
+            fieldAim372358(((MatchState *)gMatch)->firstX, ((MatchState *)gMatch)->firstZ);
             return;
         }
-        if (FIELD_STATE(u8, 0x155)) {
-            if (FIELD_STATE(u8, 0x1C5) && FIELD_STATE(u16, 0x164) > FIELD_STATE(u8, 0x1C5)) {
-                if (FIELD_STATE(u8, 0x31FE) == 2 && FIELD_STATE(u8, 0x31FF)) {
+        if (((FieldPlay *)gField)->unk155) {
+            if (((FieldPlay *)gField)->unk1C5 && ((FieldPlay *)gField)->unk164 > ((FieldPlay *)gField)->unk1C5) {
+                if (((FieldPlay *)gField)->bounces == 2 && ((FieldPlay *)gField)->hitFence) {
                     u8 *p = fieldAim372358(fieldTargetX372358, fieldTargetZ372358);
                     fieldScaleInput372358(p);
                 }
                 return;
             }
-            if (FIELD_STATE(f32, 0x3218) < 4.0f && FIELD_STATE(f32, 0x3218) > 2.0f && Fielder_IsBallNear(FIELD_INDEX)) {
+            if (((FieldPlay *)gField)->ballY < 4.0f && ((FieldPlay *)gField)->ballY > 2.0f && Fielder_IsBallNear(((FieldPlay *)gField)->now)) {
                 fieldStop372358();
                 return;
             }
-            if (FIELD_STATE(u8, 0x155) && fieldTargetZ372358 < FIELD_CTRL(f32, 0x1C) && FIELD_STATE(f32, 0x3214) > FIELD_CTRL(f32, 0x1C)) {
-                const f32 *position = (const f32 *)((u8 *)gField + 0x3210);
+            if (((FieldPlay *)gField)->unk155 && fieldTargetZ372358 < ((FieldFielder *)gCurrentFielder)->z && ((FieldPlay *)gField)->ballZ > ((FieldFielder *)gCurrentFielder)->z) {
+                const f32 *position = (const f32 *)((u8 *)&((FieldPlay *)gField)->ballX);
                 fieldAim372358(position[0], position[1]);
             } else {
                 fieldAim372358(fieldTargetX372358, fieldTargetZ372358);
             }
             return;
         }
-        if (Fielder_IsAtMeetingPoint(FIELD_INDEX)) {
-            FIELD_STATE(u8, 0x155) = 1;
+        if (Fielder_IsAtMeetingPoint(((FieldPlay *)gField)->now)) {
+            ((FieldPlay *)gField)->unk155 = 1;
             fieldAim372358(fieldTargetX372358, fieldTargetZ372358);
             return;
         }
-        if (FIELD_INDEX < 6 && FIELD_BALL(u16, 0x39E) > FIELD_TIME) {
-            fieldAimAt372358(FIELD_BALL(f32, 0x364), FIELD_BALL(f32, 0x368));
-            if (CpuField_RollDive() && FIELD_BALL(u16, 0x39E) - FIELD_TIME < 14) {
-                f32 distance = Math_GetDistance(M2C_FIELD(fieldPlayer372358(), f32 *, 0x2C8), M2C_FIELD(fieldPlayer372358(), f32 *, 0x2CC), FIELD_BALL(f32, 0x364), FIELD_BALL(f32, 0x368));
-                if (CpuField_ShouldDive(FIELD_INDEX, distance)) {
-                    FIELD_FLAGS |= 0x4000;
+        if (((FieldPlay *)gField)->now < 6 && ((MatchState *)gMatch)->lowFrame > ((FieldPlay *)gField)->time) {
+            fieldAimAt372358(((MatchState *)gMatch)->firstX, ((MatchState *)gMatch)->firstZ);
+            if (CpuField_RollDive() && ((MatchState *)gMatch)->lowFrame - ((FieldPlay *)gField)->time < 14) {
+                f32 distance = Math_GetDistance(M2C_FIELD(fieldPlayer372358(), f32 *, 0x2C8), M2C_FIELD(fieldPlayer372358(), f32 *, 0x2CC), ((MatchState *)gMatch)->firstX, ((MatchState *)gMatch)->firstZ);
+                if (CpuField_ShouldDive(((FieldPlay *)gField)->now, distance)) {
+                    ((FieldFielder *)gCurrentFielder)->buttons |= 0x4000;
                     return;
                 }
                 f32 low, high;
-                if (Traits_HasAggressiveFielding((u8 *)gCurrentFielder + 0x5C)) {
+                if (Traits_HasAggressiveFielding(((FieldFielder *)gCurrentFielder)->action)) {
                     low = 2.5f;
                     high = 3.5f;
                 } else {
@@ -1528,25 +1529,25 @@ extern "C" void CpuField_GoForBall(void) {
                     high = 3.2f;
                 }
                 if (distance > low && distance < high) {
-                    FIELD_FLAGS |= 0x800;
+                    ((FieldFielder *)gCurrentFielder)->buttons |= 0x800;
                 }
             }
             return;
         }
-        if (((s16)Bases_GetFurthestStep() >> 1) >= 3 && (s8)Ball_IsFoulPoint(FIELD_BALL(f32, 0x364), FIELD_BALL(f32, 0x368)) && FIELD_BALL(u8, 0xEDB) == FIELD_BALL(u8, 0x1777)) {
-            fieldAim372358(FIELD_BALL(f32, 0x374), FIELD_BALL(f32, 0x378));
+        if (((s16)Bases_GetFurthestStep() >> 1) >= 3 && (s8)Ball_IsFoulPoint(((MatchState *)gMatch)->firstX, ((MatchState *)gMatch)->firstZ) && ((MatchState *)gMatch)->teamData[0].runs == ((MatchState *)gMatch)->teamData[1].runs) {
+            fieldAim372358(((MatchState *)gMatch)->secondFallX, ((MatchState *)gMatch)->secondFallZ);
         } else {
-            fieldAim372358(FIELD_BALL(f32, 0x394), FIELD_BALL(f32, 0x398));
+            fieldAim372358(((MatchState *)gMatch)->wallX, ((MatchState *)gMatch)->wallZ);
         }
         if (fieldChance372358() && M2C_FIELD(fieldPlayer372358(), u8 *, 0x2BC) == 1) {
-            f32 distance = Math_GetDistance(M2C_FIELD(fieldPlayer372358(), f32 *, 0x2C8), M2C_FIELD(fieldPlayer372358(), f32 *, 0x2CC), FIELD_BALL(f32, 0x364), FIELD_BALL(f32, 0x368));
+            f32 distance = Math_GetDistance(M2C_FIELD(fieldPlayer372358(), f32 *, 0x2C8), M2C_FIELD(fieldPlayer372358(), f32 *, 0x2CC), ((MatchState *)gMatch)->firstX, ((MatchState *)gMatch)->firstZ);
             if (distance > lbl_1_data_127594 && distance < lbl_1_data_127598) {
                 if (Rand_Range(1)) {
-                    FIELD_FLAGS |= 0x800;
+                    ((FieldFielder *)gCurrentFielder)->buttons |= 0x800;
                 } else {
-                    FIELD_FLAGS |= 0x1000;
+                    ((FieldFielder *)gCurrentFielder)->buttons |= 0x1000;
                 }
-                M2C_FIELD((u8 *)gField + FIELD_INDEX * 0x150, u8 *, 0x3E9) = 1;
+                M2C_FIELD((u8 *)gField + ((FieldPlay *)gField)->now * 0x150, u8 *, 0x3E9) = 1;
                 return;
             }
         }
@@ -1554,18 +1555,18 @@ extern "C" void CpuField_GoForBall(void) {
         return;
     }
 
-    if (FIELD_STATE(u8, 0x39)) {
+    if (((FieldPlay *)gField)->firstTouch) {
         fieldAim372358(fieldTargetX372358, fieldTargetZ372358);
         return;
     }
-    if (FIELD_STATE(u8, 0x155) || (FIELD_TIME > 180 && FIELD_STATE(u8, 0x31FE) > 1)) {
-        if (FIELD_STATE(u8, 0x1C5)) {
-            if (FIELD_STATE(u8, 0x31FE) == 2 && FIELD_STATE(u8, 0x31FF)) {
-                if (Math_GetDistance(FIELD_CTRL(f32, 0x18), FIELD_CTRL(f32, 0x1C), FIELD_STATE(f32, 0x3210), FIELD_STATE(f32, 0x3214)) < 1.0f && Math_GetDistance(FIELD_CTRL(f32, 0x18), FIELD_CTRL(f32, 0x1C), fieldTargetX372358, fieldTargetZ372358) < 1.0f) {
+    if (((FieldPlay *)gField)->unk155 || (((FieldPlay *)gField)->time > 180 && ((FieldPlay *)gField)->bounces > 1)) {
+        if (((FieldPlay *)gField)->unk1C5) {
+            if (((FieldPlay *)gField)->bounces == 2 && ((FieldPlay *)gField)->hitFence) {
+                if (Math_GetDistance(((FieldFielder *)gCurrentFielder)->x, ((FieldFielder *)gCurrentFielder)->z, ((FieldPlay *)gField)->ballX, ((FieldPlay *)gField)->ballZ) < 1.0f && Math_GetDistance(((FieldFielder *)gCurrentFielder)->x, ((FieldFielder *)gCurrentFielder)->z, fieldTargetX372358, fieldTargetZ372358) < 1.0f) {
                     u8 *p = fieldAim372358(fieldTargetX372358, fieldTargetZ372358);
                     M2C_FIELD(p, s16 *, 0x3F8) = fieldScaled372358(M2C_FIELD(p, s16 *, 0x3F8), 0.1f);
                     M2C_FIELD(p, s16 *, 0x3FA) = fieldScaled372358(M2C_FIELD(p, s16 *, 0x3FA), 0.1f);
-                } else if (Math_GetDistance(FIELD_CTRL(f32, 0x18), FIELD_CTRL(f32, 0x1C), FIELD_STATE(f32, 0x3210), FIELD_STATE(f32, 0x3214)) < 1.5f) {
+                } else if (Math_GetDistance(((FieldFielder *)gCurrentFielder)->x, ((FieldFielder *)gCurrentFielder)->z, ((FieldPlay *)gField)->ballX, ((FieldPlay *)gField)->ballZ) < 1.5f) {
                     u8 *p = fieldAim372358(fieldTargetX372358, fieldTargetZ372358);
                     M2C_FIELD(p, s16 *, 0x3F8) = fieldScaled372358(M2C_FIELD(p, s16 *, 0x3F8), 0.5f);
                     M2C_FIELD(p, s16 *, 0x3FA) = fieldScaled372358(M2C_FIELD(p, s16 *, 0x3FA), 0.5f);
@@ -1576,15 +1577,15 @@ extern "C" void CpuField_GoForBall(void) {
                 }
                 return;
             }
-            if (FIELD_STATE(u16, 0x164) > FIELD_STATE(u8, 0x1C5) && FIELD_STATE(f32, 0x3224) >= 0.0f && FIELD_STATE(u8, 0x31FE) == 1) return;
-            if (FIELD_STATE(f32, 0x3218) > 2.5f) return;
+            if (((FieldPlay *)gField)->unk164 > ((FieldPlay *)gField)->unk1C5 && ((FieldPlay *)gField)->ballVy >= 0.0f && ((FieldPlay *)gField)->bounces == 1) return;
+            if (((FieldPlay *)gField)->ballY > 2.5f) return;
         }
-        if (FIELD_STATE(u8, 0x155) && fieldTargetZ372358 < FIELD_CTRL(f32, 0x1C) && FIELD_STATE(f32, 0x3214) > FIELD_CTRL(f32, 0x1C)) {
-            const f32 *position = (const f32 *)((u8 *)gField + 0x3210);
+        if (((FieldPlay *)gField)->unk155 && fieldTargetZ372358 < ((FieldFielder *)gCurrentFielder)->z && ((FieldPlay *)gField)->ballZ > ((FieldFielder *)gCurrentFielder)->z) {
+            const f32 *position = (const f32 *)((u8 *)&((FieldPlay *)gField)->ballX);
             fieldAim372358(position[0], position[1]);
             return;
         }
-        if (FIELD_STATE(u8, 0x320B) == 2 && FIELD_STATE(f32, 0x2AC) < 0.2f) {
+        if (((FieldPlay *)gField)->mode == 2 && ((FieldPlay *)gField)->moved < 0.2f) {
             FieldVec372358 velocity(FIELD_STATE(f32, 0x321C), 0.0f,
                 FIELD_STATE(f32, 0x3220), 1.0f);
             FieldVec372358 pos(10.26739f * FIELD_STATE(f32, 0x3210), 0.1f,
@@ -1635,13 +1636,13 @@ extern "C" void CpuField_GoForBall(void) {
         return;
     }
 
-    if (Fielder_IsAtBackPoint(FIELD_INDEX) || Fielder_FindLowBallFrame(FIELD_INDEX, 1.0f)) {
-        FIELD_STATE(u8, 0x155) = 1;
+    if (Fielder_IsAtBackPoint(((FieldPlay *)gField)->now) || Fielder_FindLowBallFrame(((FieldPlay *)gField)->now, 1.0f)) {
+        ((FieldPlay *)gField)->unk155 = 1;
     }
-    if (FIELD_TIME > FIELD_STATE(u16, 0x164) || FIELD_STATE(u8, 0x3203)) {
+    if (((FieldPlay *)gField)->time > ((FieldPlay *)gField)->unk164 || ((FieldPlay *)gField)->fenceBounces) {
         fieldAim372358(fieldTargetX372358, fieldTargetZ372358);
     } else {
-        fieldAim372358(FIELD_STATE(f32, 0x178), FIELD_STATE(f32, 0x17C));
+        fieldAim372358(((FieldPlay *)gField)->farX, ((FieldPlay *)gField)->farZ);
     }
 }
 
@@ -1650,11 +1651,11 @@ extern "C" void CpuField_PlayHeldBall(void);
 /* The computer decides at once what to do with a ball just caught, if the fielder and the level are good enough. */
 void CpuField_UpdateJustCaught(void) {
     s16 dir = Bases_GetRunnerFlags();
-    if (dir < 0 && *((u8 *)gCurrentFielder + 0xD) != 0 && *((u8 *)gMatch + 0x6D1) >= 1
-        && (*((u8 *)gMatch + 0x6D1) != 1 || Rand_Range(lbl_1_data_1275AC) == 0)
-        && (*((u8 *)gMatch + 0x3B) == 4 || *((u8 *)gCurrentFielder + 0x58) >= 11)
-        && (*((u8 *)gMatch + 0x6D1) == 4 || *((u8 *)gField + 0xB0) != 0
-            || (*((u8 *)gField + 0x22) != 0 && dir < 0))) {
+    if (dir < 0 && ((FieldFielder *)gCurrentFielder)->step != 0 && ((MatchState *)gMatch)->fieldLevel >= 1
+        && (((MatchState *)gMatch)->fieldLevel != 1 || Rand_Range(lbl_1_data_1275AC) == 0)
+        && (((MatchState *)gMatch)->play == 4 || ((FieldFielder *)gCurrentFielder)->fielding >= 11)
+        && (((MatchState *)gMatch)->fieldLevel == 4 || ((FieldPlay *)gField)->throwsCaught != 0
+            || (((FieldPlay *)gField)->unk22 != 0 && dir < 0))) {
         CpuField_PlayHeldBall();
     }
 }
@@ -1684,117 +1685,117 @@ u8 CpuField_PickThrowBase(void) {
     u8 i;
     s32 step;
     f32 *time = throwTime374C74;
-    if (FIELD_STATE(u8, 0x22)) {
+    if (((FieldPlay *)gField)->unk22) {
         u8 count = 0;
         u8 last;
         for (i = 3; i != 0; i--) {
-            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).next);
-            if (RUNNER374C74(i).forceDir) {
+            step = Ball_GetBaseDistanceLevel(((FieldPlay *)gField)->runner[i].next);
+            if (((FieldPlay *)gField)->runner[i].forceDir) {
                 count++;
                 last = i;
-                if (RUNNER374C74(i).ratioBack < time[(u8)step]) {
-                    return RUNNER374C74(i).next;
+                if (((FieldPlay *)gField)->runner[i].ratioBack < time[(u8)step]) {
+                    return ((FieldPlay *)gField)->runner[i].next;
                 }
             }
         }
         if (count == 1) {
-            return RUNNER374C74(last).next;
+            return ((FieldPlay *)gField)->runner[last].next;
         }
         return 0;
     }
-    if (FIELD_BALL(u8, 0x3B) == 4) {
+    if (((MatchState *)gMatch)->play == 4) {
         for (i = 3; i < 4; i--) {
-            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).next);
-            if (RUNNER374C74(i).forceDir && RUNNER374C74(i).ratioNext < 0.85f * time[(u8)step]) {
-                return RUNNER374C74(i).next;
+            step = Ball_GetBaseDistanceLevel(((FieldPlay *)gField)->runner[i].next);
+            if (((FieldPlay *)gField)->runner[i].forceDir && ((FieldPlay *)gField)->runner[i].ratioNext < 0.85f * time[(u8)step]) {
+                return ((FieldPlay *)gField)->runner[i].next;
             }
         }
-        step = Ball_GetBaseDistanceLevel(RUNNER374C74(0).next);
-        if (RUNNER374C74(0).forceDir && RUNNER374C74(0).ratioNext < 1.15f * time[(u8)step]) {
+        step = Ball_GetBaseDistanceLevel(((FieldPlay *)gField)->runner[0].next);
+        if (((FieldPlay *)gField)->runner[0].forceDir && ((FieldPlay *)gField)->runner[0].ratioNext < 1.15f * time[(u8)step]) {
             return 1;
         }
         return 0;
     }
-    switch (FIELD_BALL(u8, 0x1C)) {
+    switch (((MatchState *)gMatch)->outs) {
     case 0: {
         s32 j;
         u8 first = 1;
-        if (FIELD_CTRL(u8, 0xE) == 1 && RUNNER374C74(3).forceDir) {
+        if (((FieldFielder *)gCurrentFielder)->number == 1 && ((FieldPlay *)gField)->runner[3].forceDir) {
             first = 3;
         }
-        if (FIELD_CTRL(u8, 0xE) == 2) {
-            if (RUNNER374C74(3).forceDir) {
+        if (((FieldFielder *)gCurrentFielder)->number == 2) {
+            if (((FieldPlay *)gField)->runner[3].forceDir) {
                 first = 3;
             } else {
                 first = 2;
             }
         }
-        if (FIELD_CTRL(u8, 0xE) == 5) {
+        if (((FieldFielder *)gCurrentFielder)->number == 5) {
             first = 2;
         }
         for (j = 4; j >= 1; j--) {
-            if (RUNNER374C74(j).forceDir) {
-                step = Ball_GetBaseDistanceLevel(RUNNER374C74(j).next);
-                if (RUNNER374C74(j).forceDir && RUNNER374C74(j).ratioNext < lbl_1_data_1275C8[0] * time[(u8)step]) {
-                    return RUNNER374C74(j).next;
+            if (((FieldPlay *)gField)->runner[j].forceDir) {
+                step = Ball_GetBaseDistanceLevel(((FieldPlay *)gField)->runner[j].next);
+                if (((FieldPlay *)gField)->runner[j].forceDir && ((FieldPlay *)gField)->runner[j].ratioNext < lbl_1_data_1275C8[0] * time[(u8)step]) {
+                    return ((FieldPlay *)gField)->runner[j].next;
                 }
             }
         }
         for (i = first; i < 4; i--) {
-            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).next);
-            if (RUNNER374C74(i).forceDir && RUNNER374C74(i).ratioNext < time[(u8)step]) {
-                return RUNNER374C74(i).next;
+            step = Ball_GetBaseDistanceLevel(((FieldPlay *)gField)->runner[i].next);
+            if (((FieldPlay *)gField)->runner[i].forceDir && ((FieldPlay *)gField)->runner[i].ratioNext < time[(u8)step]) {
+                return ((FieldPlay *)gField)->runner[i].next;
             }
         }
         if (Bases_AreEmpty()) {
-            step = Ball_GetBaseDistanceLevel(RUNNER374C74(0).next);
-            if (RUNNER374C74(0).forceDir && RUNNER374C74(0).ratioNext < 1.3f * time[(u8)step]) {
+            step = Ball_GetBaseDistanceLevel(((FieldPlay *)gField)->runner[0].next);
+            if (((FieldPlay *)gField)->runner[0].forceDir && ((FieldPlay *)gField)->runner[0].ratioNext < 1.3f * time[(u8)step]) {
                 return 1;
             }
         }
         break;
     }
     case 1:
-        step = Ball_GetBaseDistanceLevel(RUNNER374C74(1).next);
-        if (RUNNER374C74(1).forceDir && RUNNER374C74(1).ratioNext < time[(u8)step]) {
-            return RUNNER374C74(1).next;
+        step = Ball_GetBaseDistanceLevel(((FieldPlay *)gField)->runner[1].next);
+        if (((FieldPlay *)gField)->runner[1].forceDir && ((FieldPlay *)gField)->runner[1].ratioNext < time[(u8)step]) {
+            return ((FieldPlay *)gField)->runner[1].next;
         }
         for (i = 3; i < 4; i--) {
-            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).next);
-            if (RUNNER374C74(i).forceDir && RUNNER374C74(i).ratioNext < 0.8f * time[(u8)step]) {
-                return RUNNER374C74(i).next;
+            step = Ball_GetBaseDistanceLevel(((FieldPlay *)gField)->runner[i].next);
+            if (((FieldPlay *)gField)->runner[i].forceDir && ((FieldPlay *)gField)->runner[i].ratioNext < 0.8f * time[(u8)step]) {
+                return ((FieldPlay *)gField)->runner[i].next;
             }
         }
         for (i = 1; i < 4; i--) {
-            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).next);
-            if (RUNNER374C74(i).forceDir && RUNNER374C74(i).ratioNext < time[(u8)step]) {
-                return RUNNER374C74(i).next;
+            step = Ball_GetBaseDistanceLevel(((FieldPlay *)gField)->runner[i].next);
+            if (((FieldPlay *)gField)->runner[i].forceDir && ((FieldPlay *)gField)->runner[i].ratioNext < time[(u8)step]) {
+                return ((FieldPlay *)gField)->runner[i].next;
             }
         }
-        step = Ball_GetBaseDistanceLevel(RUNNER374C74(0).next);
-        if (RUNNER374C74(0).forceDir && RUNNER374C74(0).ratioNext < 1.15f * time[(u8)step]) {
+        step = Ball_GetBaseDistanceLevel(((FieldPlay *)gField)->runner[0].next);
+        if (((FieldPlay *)gField)->runner[0].forceDir && ((FieldPlay *)gField)->runner[0].ratioNext < 1.15f * time[(u8)step]) {
             return 1;
         }
         break;
     default:
-        step = Ball_GetBaseDistanceLevel(RUNNER374C74(0).next);
-        if (RUNNER374C74(0).forceDir && RUNNER374C74(0).ratioNext < time[(u8)step]) {
-            return RUNNER374C74(0).next;
+        step = Ball_GetBaseDistanceLevel(((FieldPlay *)gField)->runner[0].next);
+        if (((FieldPlay *)gField)->runner[0].forceDir && ((FieldPlay *)gField)->runner[0].ratioNext < time[(u8)step]) {
+            return ((FieldPlay *)gField)->runner[0].next;
         }
         for (i = 3; i < 4; i--) {
-            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).next);
-            if (RUNNER374C74(i).forceDir && RUNNER374C74(i).ratioNext < 0.8f * time[(u8)step]) {
-                return RUNNER374C74(i).next;
+            step = Ball_GetBaseDistanceLevel(((FieldPlay *)gField)->runner[i].next);
+            if (((FieldPlay *)gField)->runner[i].forceDir && ((FieldPlay *)gField)->runner[i].ratioNext < 0.8f * time[(u8)step]) {
+                return ((FieldPlay *)gField)->runner[i].next;
             }
         }
         for (i = 3; i < 4; i--) {
-            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).next);
-            if (RUNNER374C74(i).forceDir && RUNNER374C74(i).ratioNext < time[(u8)step]) {
-                return RUNNER374C74(i).next;
+            step = Ball_GetBaseDistanceLevel(((FieldPlay *)gField)->runner[i].next);
+            if (((FieldPlay *)gField)->runner[i].forceDir && ((FieldPlay *)gField)->runner[i].ratioNext < time[(u8)step]) {
+                return ((FieldPlay *)gField)->runner[i].next;
             }
         }
-        step = Ball_GetBaseDistanceLevel(RUNNER374C74(0).next);
-        if (RUNNER374C74(0).forceDir && RUNNER374C74(0).ratioNext < 1.4f * time[(u8)step]) {
+        step = Ball_GetBaseDistanceLevel(((FieldPlay *)gField)->runner[0].next);
+        if (((FieldPlay *)gField)->runner[0].forceDir && ((FieldPlay *)gField)->runner[0].ratioNext < 1.4f * time[(u8)step]) {
             return 1;
         }
         break;
@@ -1809,7 +1810,7 @@ s8 CpuField_FindBeatableRunner(void) {
     u8 half;
     s32 i;
     for (i = 3; i >= 0; i--) {
-        FieldRunner *p = &RUNNER374C74(i);
+        FieldRunner *p = &((FieldPlay *)gField)->runner[i];
         s8 from = p->from;
         if (from >= 0 && p->flags < 0 && (from & 1) && p->forceDir == 0) {
             s32 step;
@@ -1843,7 +1844,7 @@ static inline f32 margin375318(s8 type) {
 #pragma auto_inline off
 /* Chooses whether to throw to the base ahead of a runner between bases or to the one behind him. */
 s32 CpuField_PickBaseForRunner(u8 arg0) {
-    s8 type = ((s8 *)gField + arg0 * 0xAC)[0x225E];
+    s8 type = ((FieldPlay *)gField)->runner[arg0].from;
     f32 scale;
     u8 half;
     u8 next;
@@ -1859,7 +1860,7 @@ s32 CpuField_PickBaseForRunner(u8 arg0) {
     if (((FieldPlay *)gField)->now == 1) {
         return next;
     }
-    if (scale * *(f32 *)((u8 *)gField + arg0 * 0xAC + 0x2274) > Fielder_GetThrowRatioLimit(result)) {
+    if (scale * ((FieldPlay *)gField)->runner[arg0].ratioNext > Fielder_GetThrowRatioLimit(result)) {
         return next;
     }
     return half;
@@ -1870,7 +1871,7 @@ s32 CpuField_PickBaseForRunner(u8 arg0) {
 static inline s32 reaches375404(u8 player, s32 step) {
     const f32 margin = 1.35f;
     f32 need = Fielder_GetThrowRatioLimit(step);
-    if (margin * RUNNER374C74(player).ratioNext > need) {
+    if (margin * ((FieldPlay *)gField)->runner[player].ratioNext > need) {
         return 1;
     }
     return 0;
@@ -1879,7 +1880,7 @@ static inline s32 reaches375404(u8 player, s32 step) {
 static inline s32 returns375404(u8 player, s32 step) {
     const f32 margin = 1.35f;
     f32 need = Fielder_GetThrowRatioLimit(step);
-    if (margin * RUNNER374C74(player).ratioBack > need) {
+    if (margin * ((FieldPlay *)gField)->runner[player].ratioBack > need) {
         return 1;
     }
     return 0;
@@ -1888,11 +1889,11 @@ static inline s32 returns375404(u8 player, s32 step) {
 /* Chooses the base to throw to against a runner the ball can beat both ways, or none if it is better to go after
    him. */
 s32 CpuField_PickBaseForTrapped(u8 player) {
-    u8 back = RUNNER374C74(player).from >> 1;
+    u8 back = ((FieldPlay *)gField)->runner[player].from >> 1;
     u8 on = back + 1;
     s32 stepBack = Ball_GetBaseDistanceLevel(back);
     s32 stepOn = Ball_GetBaseDistanceLevel(on);
-    switch (RUNNER374C74(player).state) {
+    switch (((FieldPlay *)gField)->runner[player].state) {
     default:
         if (reaches375404(player, stepOn)) {
             return on;
@@ -1904,10 +1905,10 @@ s32 CpuField_PickBaseForTrapped(u8 player) {
         }
         break;
     case 3:
-        if (1.1f * RUNNER374C74(player).ratioNext > Fielder_GetThrowRatioLimit(stepOn)) {
+        if (1.1f * ((FieldPlay *)gField)->runner[player].ratioNext > Fielder_GetThrowRatioLimit(stepOn)) {
             return on;
         }
-        if (1.1f * RUNNER374C74(player).ratioBack > Fielder_GetThrowRatioLimit(stepBack)) {
+        if (1.1f * ((FieldPlay *)gField)->runner[player].ratioBack > Fielder_GetThrowRatioLimit(stepBack)) {
             return back;
         }
         break;
@@ -1963,7 +1964,7 @@ extern f32 runnerMargin375544;
 static inline s8 runnerOff375544(void) {
     s32 i;
     for (i = 3; i >= 0; i--) {
-        if ((FIELD_STATE(u8, 0x39) < 7 || RUNNER374C74(i).from != 1) && RUNNER374C74(i).flags < 0 && (RUNNER374C74(i).from & 1) && RUNNER374C74(i).forceDir != -1) {
+        if ((((FieldPlay *)gField)->firstTouch < 7 || ((FieldPlay *)gField)->runner[i].from != 1) && ((FieldPlay *)gField)->runner[i].flags < 0 && (((FieldPlay *)gField)->runner[i].from & 1) && ((FieldPlay *)gField)->runner[i].forceDir != -1) {
             return i;
         }
     }
@@ -1973,7 +1974,7 @@ static inline s8 runnerOff375544(void) {
 static inline s32 runnerPast375544(s8 base) {
     s32 past = 0;
     s8 runner = fieldRunner375544;
-    if (runner > base && (u8)fieldRunner375544 <= 3 && RUNNER374C74(runner).distFromBase > 0.0f) {
+    if (runner > base && (u8)fieldRunner375544 <= 3 && ((FieldPlay *)gField)->runner[runner].distFromBase > 0.0f) {
         past = 1;
     }
     return past;
@@ -1981,19 +1982,19 @@ static inline s32 runnerPast375544(s8 base) {
 
 /* late in a close game the run at home matters more than the out */
 static inline s32 runCounts375544(void) {
-    if (FIELD_BALL(u8, 0x55) == 1) {
+    if (((MatchState *)gMatch)->infieldFormation == 1) {
         return 1;
     }
-    if (FIELD_BALL(u8, 0x3B) == 4 && RUNNER374C74(3).flags < 0 && FIELD_BALL(u8, 0x55) == 2) {
+    if (((MatchState *)gMatch)->play == 4 && ((FieldPlay *)gField)->runner[3].flags < 0 && ((MatchState *)gMatch)->infieldFormation == 2) {
         return 1;
     }
-    if (FIELD_BALL(u8, 0) < 7) {
+    if (((MatchState *)gMatch)->inning < 7) {
         return 0;
     }
-    if (FIELD_BALL(u8, 0) >= FIELD_BALL(u8, 1) && ((MatchTeam *)lbl_1_bss_12068[1])->runs == ((MatchTeam *)lbl_1_bss_12068[0])->runs) {
+    if (((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->innings && ((MatchTeam *)lbl_1_bss_12068[1])->runs == ((MatchTeam *)lbl_1_bss_12068[0])->runs) {
         return 1;
     }
-    if (FIELD_BALL(u8, 0x27) && ((MatchTeam *)lbl_1_bss_12068[0])->runs - ((MatchTeam *)lbl_1_bss_12068[1])->runs >= FIELD_BALL(u8, 0x27) - 1) {
+    if (((MatchState *)gMatch)->mercyRuns && ((MatchTeam *)lbl_1_bss_12068[0])->runs - ((MatchTeam *)lbl_1_bss_12068[1])->runs >= ((MatchState *)gMatch)->mercyRuns - 1) {
         return 1;
     }
     return 0;
@@ -2005,7 +2006,7 @@ static inline s8 turn375544(u8 way, u8 facing) {
 
 /* whether the runner on third matters now: 1 when he is on his way */
 static inline s32 thirdRuns375544(void) {
-    FieldRunner *third = FIELD_STATE(FieldRunner *, 0x134);
+    FieldRunner *third = ((FieldPlay *)gField)->on[7];
     if (third && runCounts375544()) {
         if (third->forceDir == -1) {
             return 0;
@@ -2021,7 +2022,7 @@ static inline s32 thirdRuns375544(void) {
 /* eighths of a turn from where the thrower looks to that base (4 = straight ahead), -1 when he is not throwing */
 static inline s8 turnTo375544(s8 base) {
     Player375544 *players = ((Field375544 *)gField)->player;
-    Player375544 *p = players + FIELD_INDEX;
+    Player375544 *p = (Player375544 *)&((FieldFielder *)players)[((FieldPlay *)gField)->now];
     if (p->act == 6 && p->step == 4) {
         u8 way = Math_GetEighth(Math_GetDirTo(p->x, p->z, ((SteerPt *)gBasePositions)[base].x, ((SteerPt *)gBasePositions)[base].y));
         return (way + 12 - p->dir) & 7;
@@ -2030,8 +2031,8 @@ static inline s8 turnTo375544(s8 base) {
 }
 
 static inline Player375544 *aimAt375544(f32 x, f32 z) {
-    Player375544 *p = &((Field375544 *)gField)->player[FIELD_INDEX];
-    Math_GetStickForDir(Math_GetDirTo(p->x, p->z, x, z), &p->stickX, &p->stickZ);
+    Player375544 *p = (Player375544 *)&((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->now];
+    Math_GetStickForDir(Math_GetDirTo(((FieldFielder *)p)->x, ((FieldFielder *)p)->z, x, z), &((FieldFielder *)p)->stickX, &((FieldFielder *)p)->stickY);
     return p;
 }
 
@@ -2045,7 +2046,7 @@ static inline RunnerCheck375544 runnerBeyond375544(s8 base) {
     RunnerCheck375544 check;
     s8 runner = fieldRunner375544;
     check.past = 0;
-    if (runner > base && (u8)fieldRunner375544 <= 3 && RUNNER374C74(runner).distFromBase > 0.0f) {
+    if (runner > base && (u8)fieldRunner375544 <= 3 && ((FieldPlay *)gField)->runner[runner].distFromBase > 0.0f) {
         check.past = 1;
     }
     return check;
@@ -2062,13 +2063,13 @@ void CpuField_DecideInfieldPlay(void) {
     s8 turn;
     s8 base;
     f32 x = fieldTargetX372358, z = fieldTargetZ372358; /* guess: not used; without them the variables of the file lose their common base register */
-    player = &((Field375544 *)gField)->player[FIELD_INDEX];
-    moving = RUNNER374C74(3).forceDir + RUNNER374C74(2).forceDir + (RUNNER374C74(0).forceDir + RUNNER374C74(1).forceDir);
+    player = (Player375544 *)&((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->now];
+    moving = ((FieldPlay *)gField)->runner[3].forceDir + ((FieldPlay *)gField)->runner[2].forceDir + (((FieldPlay *)gField)->runner[0].forceDir + ((FieldPlay *)gField)->runner[1].forceDir);
     fieldRunner375544 = runnerOff375544();
-    if (!runnerBeyond375544((s8)(u8)Runner_GetIndex(FIELD_STATE(void *, 0x40))).past && FIELD_STATE(void *, 0x40) && Bases_IsRundown() &&
-        ((u8)(moving + 1) <= 2 || FIELD_BALL(u8, 0x1C) < 2)) {
+    if (!runnerBeyond375544((s8)(u8)Runner_GetIndex(((void *)((FieldPlay *)gField)->lead))).past && ((FieldPlay *)gField)->lead && Bases_IsRundown() &&
+        ((u8)(moving + 1) <= 2 || ((MatchState *)gMatch)->outs < 2)) {
         u8 to = CpuField_PickThrowBase();
-        if (FIELD_BALL(u8, 0x1C) == 2 && to != 0 && to <= 4) {
+        if (((MatchState *)gMatch)->outs == 2 && to != 0 && to <= 4) {
             CpuField_ThrowOrRunToBase(to);
         } else {
             CpuField_PlayRundown();
@@ -2079,7 +2080,7 @@ void CpuField_DecideInfieldPlay(void) {
     target = CpuField_PickThrowBase();
     near = Defense_FindTrappedRunner();
     off = runnerOff375544();
-    switch (FIELD_BALL(u8, 0x1C)) {
+    switch (((MatchState *)gMatch)->outs) {
     case 2:
         if (target != 0) {
             CpuField_ThrowOrRunToBase(target);
@@ -2087,18 +2088,18 @@ void CpuField_DecideInfieldPlay(void) {
         }
     case 0:
     case 1:
-    if (hold && FIELD_BALL(u8, 2)) {
+    if (hold && ((MatchState *)gMatch)->bottom) {
         CpuField_ThrowOrRunToBase(4);
         return;
     }
-    if (near != 3 && FIELD_BALL(u8, 0x1C) < 2 && !hold && target != 1 && target != 4 && target != 0) {
+    if (near != 3 && ((MatchState *)gMatch)->outs < 2 && !hold && target != 1 && target != 4 && target != 0) {
         turn = turnTo375544(target);
         if (turn >= 0) {
             if (turn == 4) {
                 CpuField_ThrowOrRunToBase(target);
                 return;
             }
-            if ((turn == 5 && !(player->flags & 0x20)) || (turn == 3 && (player->flags & 0x20))) {
+            if ((turn == 5 && !(((FieldFielder *)player)->flags & 0x20)) || (turn == 3 && (((FieldFielder *)player)->flags & 0x20))) {
                 CpuField_ThrowOrRunToBase(target);
                 return;
             }
@@ -2125,15 +2126,15 @@ void CpuField_DecideInfieldPlay(void) {
                 return;
             }
         } else {
-            aimAt375544(RUNNER374C74(near).x, RUNNER374C74(near).z);
+            aimAt375544(((FieldPlay *)gField)->runner[near].x, ((FieldPlay *)gField)->runner[near].z);
             return;
         }
     }
     if (target != 0) {
-        if (target == 1 && off == 2 && FIELD_STATE(u8, 0x31FE) && FIELD_CTRL(u8, 0xE) != 4 && FIELD_CTRL(u8, 0xE) != 3 &&
-            RUNNER374C74(off).from == 5 && RUNNER374C74(0).forceDir &&
-            RUNNER374C74(0).ratioNext * runnerMargin375544 < Fielder_GetThrowRatioLimit(Ball_GetBaseDistanceLevel(1))) {
-            Player375544 *p = aimAt375544(RUNNER374C74(off).x, RUNNER374C74(off).z);
+        if (target == 1 && off == 2 && ((FieldPlay *)gField)->bounces && ((FieldFielder *)gCurrentFielder)->number != 4 && ((FieldFielder *)gCurrentFielder)->number != 3 &&
+            ((FieldPlay *)gField)->runner[off].from == 5 && ((FieldPlay *)gField)->runner[0].forceDir &&
+            ((FieldPlay *)gField)->runner[0].ratioNext * runnerMargin375544 < Fielder_GetThrowRatioLimit(Ball_GetBaseDistanceLevel(1))) {
+            Player375544 *p = aimAt375544(((FieldPlay *)gField)->runner[off].x, ((FieldPlay *)gField)->runner[off].z);
             p->stickX = 0.7f * p->stickX * fieldScale372358;
             p->stickZ = 0.7f * p->stickZ * fieldScale372358;
         } else {
@@ -2145,7 +2146,7 @@ void CpuField_DecideInfieldPlay(void) {
         s8 stopped = CpuField_FindBeatableRunner();
         if (stopped < 0) {
             Field374C74 *state = (Field374C74 *)gField;
-            if (state->runner[off].forceDir) {
+            if (((FieldPlay *)state)->runner[off].forceDir) {
                 base = state->runner[off].next;
                 if (turnTo375544(base) == 4) {
                     CpuField_ThrowOrRunToBase(base);
@@ -2155,7 +2156,7 @@ void CpuField_DecideInfieldPlay(void) {
                     return;
                 }
             }
-            aimAt375544(RUNNER374C74(off).x, RUNNER374C74(off).z);
+            aimAt375544(((FieldPlay *)gField)->runner[off].x, ((FieldPlay *)gField)->runner[off].z);
         } else {
             off = CpuField_PickBaseForRunner(stopped);
             turn = turnTo375544(off);
@@ -2178,7 +2179,7 @@ void CpuField_DecideInfieldPlay(void) {
 static inline u8 lastTaken375E90(void) {
     s32 i;
     for (i = 7; i >= 3; i--) {
-        if (((void **)((u8 *)gField + 0x118))[i]) {
+        if (((FieldPlay *)gField)->on[i]) {
             return i;
         }
     }
@@ -2195,49 +2196,49 @@ static inline s32 slow375E90(FieldRunner *runner) {
 
 /* Decides where the computer throws when a runner steals. */
 void CpuField_DecideStealPlay(void) {
-    if (FIELD_CTRL(u8, 0xE) == 1 && FIELD_CTRL(u8, 0xC) == 0 && lastTaken375E90() == 3) {
-        if (slow375E90(FIELD_STATE(FieldRunner *, 0x124))) {
+    if (((FieldFielder *)gCurrentFielder)->number == 1 && ((FieldFielder *)gCurrentFielder)->state == 0 && lastTaken375E90() == 3) {
+        if (slow375E90(((FieldPlay *)gField)->on[3])) {
             CpuField_ThrowOrRunToBase(1);
         } else {
             CpuField_ThrowOrRunToBase(2);
         }
         return;
     }
-    if (FIELD_STATE(void *, 0x40) && Bases_IsRundown()) {
+    if (((FieldPlay *)gField)->lead && Bases_IsRundown()) {
         CpuField_PlayRundown();
         return;
     }
-    if (FIELD_TIME > 115) {
+    if (((FieldPlay *)gField)->time > 115) {
         CpuField_DecideInfieldPlay();
         return;
     }
-    if (FIELD_CTRL(u8, 0xE) != 2) {
+    if (((FieldFielder *)gCurrentFielder)->number != 2) {
         CpuField_DecideInfieldPlay();
         return;
     }
-    if (M2C_FIELD(gAtBat, s8 *, 0x37784)) {
-        if (RUNNER374C74(3).state == 1) {
-            aimAt375544(RUNNER374C74(3).x, RUNNER374C74(3).z);
-        } else if (FIELD_TIME < 90) {
+    if (((AtBatState *)gAtBat)->stealTime[2]) {
+        if (((FieldPlay *)gField)->runner[3].state == 1) {
+            aimAt375544(((FieldPlay *)gField)->runner[3].x, ((FieldPlay *)gField)->runner[3].z);
+        } else if (((FieldPlay *)gField)->time < 90) {
             SteerButton370428(3);
         } else {
-            aimAt375544(RUNNER374C74(3).x, RUNNER374C74(3).z);
+            aimAt375544(((FieldPlay *)gField)->runner[3].x, ((FieldPlay *)gField)->runner[3].z);
         }
-    } else if (M2C_FIELD(gAtBat, s8 *, 0x37783)) {
-        if (FIELD_TIME < 88) {
-            if (RUNNER374C74(2).state == 2) {
+    } else if (((AtBatState *)gAtBat)->stealTime[1]) {
+        if (((FieldPlay *)gField)->time < 88) {
+            if (((FieldPlay *)gField)->runner[2].state == 2) {
                 SteerButton370428(2);
             }
-        } else if (RUNNER374C74(2).state == 2) {
-            if (RUNNER374C74(2).distFromBase < 13.0f) {
+        } else if (((FieldPlay *)gField)->runner[2].state == 2) {
+            if (((FieldPlay *)gField)->runner[2].distFromBase < 13.0f) {
                 SteerButton370428(2);
             } else {
-                aimAt375544(RUNNER374C74(2).x, RUNNER374C74(2).z);
+                aimAt375544(((FieldPlay *)gField)->runner[2].x, ((FieldPlay *)gField)->runner[2].z);
             }
         } else {
             SteerButton370428(3);
         }
-    } else if (M2C_FIELD(gAtBat, s8 *, 0x37782)) {
+    } else if (((AtBatState *)gAtBat)->stealTime[0]) {
         SteerButton370428(2);
     }
 }
@@ -2247,7 +2248,7 @@ void CpuField_DecideInfieldPlay(void);
 void CpuField_PlayHeldBall(void);
 /* Decides what the computer does with the ball after a pickoff. */
 void CpuField_DecidePickoffPlay(void) {
-    if (M2C_FIELD(gField, s32 *, 0x40) != 0 && Bases_IsRundown()) {
+    if (((FieldPlay *)gField)->lead != 0 && Bases_IsRundown()) {
         CpuField_PlayRundown();
     } else {
         CpuField_DecideInfieldPlay();
@@ -2256,7 +2257,7 @@ void CpuField_DecidePickoffPlay(void) {
 
 /* Decides what the computer does with the ball after a wild pitch. */
 void CpuField_DecideWildPitchPlay(void) {
-    if (M2C_FIELD(gField, s32 *, 0x40) != 0 && Bases_IsRundown()) {
+    if (((FieldPlay *)gField)->lead != 0 && Bases_IsRundown()) {
         CpuField_PlayRundown();
     } else {
         CpuField_DecideInfieldPlay();
@@ -2265,7 +2266,7 @@ void CpuField_DecideWildPitchPlay(void) {
 
 /* Decides what the computer does with the ball after a bunt. */
 void CpuField_DecideBuntPlay(void) {
-    if (M2C_FIELD(gField, s32 *, 0x40) != 0 && Bases_IsRundown()) {
+    if (((FieldPlay *)gField)->lead != 0 && Bases_IsRundown()) {
         CpuField_PlayRundown();
     } else {
         CpuField_DecideInfieldPlay();
@@ -2274,7 +2275,7 @@ void CpuField_DecideBuntPlay(void) {
 
 /* Decides what the computer does with the ball when the third strike was a wild pitch. */
 void CpuField_DecideStrikeoutWildPitchPlay(void) {
-    if (M2C_FIELD(gField, s32 *, 0x40) != 0 && Bases_IsRundown()) {
+    if (((FieldPlay *)gField)->lead != 0 && Bases_IsRundown()) {
         CpuField_PlayRundown();
     } else {
         CpuField_DecideInfieldPlay();
@@ -2283,7 +2284,7 @@ void CpuField_DecideStrikeoutWildPitchPlay(void) {
 
 /* Decides what the computer does with the ball after the catcher lets it go by. */
 void CpuField_DecidePassedBallPlay(void) {
-    if (M2C_FIELD(gField, s32 *, 0x40) != 0 && Bases_IsRundown()) {
+    if (((FieldPlay *)gField)->lead != 0 && Bases_IsRundown()) {
         CpuField_PlayRundown();
     } else {
         CpuField_DecideInfieldPlay();
@@ -2292,7 +2293,7 @@ void CpuField_DecidePassedBallPlay(void) {
 
 /* Decides what the computer does with the ball when the catcher let the third strike go by. */
 void CpuField_DecideStrikeoutPassedBallPlay(void) {
-    if (M2C_FIELD(gField, s32 *, 0x40) != 0 && Bases_IsRundown()) {
+    if (((FieldPlay *)gField)->lead != 0 && Bases_IsRundown()) {
         CpuField_PlayRundown();
     } else {
         CpuField_DecideInfieldPlay();
@@ -2303,8 +2304,8 @@ extern u8 Bases_GetLeadRunner(void);
 
 /* base in front of that runner while he is off his own, else 0 */
 static inline u8 baseAhead3764D0(s32 i) {
-    if (RUNNER374C74(i).flags < 0) {
-        return (RUNNER374C74(i).from >> 1) + 1;
+    if (((FieldPlay *)gField)->runner[i].flags < 0) {
+        return (((FieldPlay *)gField)->runner[i].from >> 1) + 1;
     }
     return 0;
 }
@@ -2313,13 +2314,13 @@ static inline u8 baseAhead3764D0(s32 i) {
 void CpuField_DecideOutfieldThrow(void) {
     u8 i;
     u8 base;
-    s8 moving = RUNNER374C74(3).forceDir + RUNNER374C74(2).forceDir + (RUNNER374C74(0).forceDir + RUNNER374C74(1).forceDir);
+    s8 moving = ((FieldPlay *)gField)->runner[3].forceDir + ((FieldPlay *)gField)->runner[2].forceDir + (((FieldPlay *)gField)->runner[0].forceDir + ((FieldPlay *)gField)->runner[1].forceDir);
     s32 lead = Bases_GetLeadRunner();
     if (FIELD_STATE(u8, 0x22) && moving) {
-        if (RUNNER374C74(3).flags < 0 && RUNNER374C74(3).from == 6) {
-            if (FIELD_BALL(u8, 0x1C) == 2) {
+        if (((FieldPlay *)gField)->runner[3].flags < 0 && ((FieldPlay *)gField)->runner[3].from == 6) {
+            if (((MatchState *)gMatch)->outs == 2) {
                 for (i = 2; i != 0; i--) {
-                    if (RUNNER374C74(i).forceDir == -1 && RUNNER374C74(i).ratioBack < 2.8f) {
+                    if (((FieldPlay *)gField)->runner[i].forceDir == -1 && ((FieldPlay *)gField)->runner[i].ratioBack < 2.8f) {
                         SteerButton370428(i);
                         return;
                     }
@@ -2328,9 +2329,9 @@ void CpuField_DecideOutfieldThrow(void) {
             CpuField_ThrowFromOutfield(4);
             return;
         }
-        if (RUNNER374C74(2).flags < 0 && RUNNER374C74(2).from == 4) {
+        if (((FieldPlay *)gField)->runner[2].flags < 0 && ((FieldPlay *)gField)->runner[2].from == 4) {
             for (i = 3; i != 0; i--) {
-                if (RUNNER374C74(i).forceDir == -1 && RUNNER374C74(i).ratioBack < 3.2f) {
+                if (((FieldPlay *)gField)->runner[i].forceDir == -1 && ((FieldPlay *)gField)->runner[i].ratioBack < 3.2f) {
                     SteerButton370428(i);
                     return;
                 }
@@ -2340,57 +2341,57 @@ void CpuField_DecideOutfieldThrow(void) {
         }
     }
     if (FIELD_STATE(u8, 0x22) && moving) {
-        if (FIELD_BALL(u8, 0x1C) == 2) {
+        if (((MatchState *)gMatch)->outs == 2) {
             for (i = 3; i != 0; i--) {
-                if (RUNNER374C74(i).forceDir == -1 && RUNNER374C74(i).ratioBack < 2.8f) {
+                if (((FieldPlay *)gField)->runner[i].forceDir == -1 && ((FieldPlay *)gField)->runner[i].ratioBack < 2.8f) {
                     SteerButton370428(i);
                     return;
                 }
             }
         }
         for (i = 3; i != 0; i--) {
-            if (RUNNER374C74(i).forceDir == -1 && RUNNER374C74(i).ratioBack < 2.9f) {
-                SteerButton370428(RUNNER374C74(i).next);
+            if (((FieldPlay *)gField)->runner[i].forceDir == -1 && ((FieldPlay *)gField)->runner[i].ratioBack < 2.9f) {
+                SteerButton370428(((FieldPlay *)gField)->runner[i].next);
                 return;
             }
         }
         for (i = 3; i != 0; i--) {
-            if (RUNNER374C74(i).forceDir == -1 && RUNNER374C74(i).ratioBack < 3.3f) {
-                SteerButton370428(RUNNER374C74(i).next);
+            if (((FieldPlay *)gField)->runner[i].forceDir == -1 && ((FieldPlay *)gField)->runner[i].ratioBack < 3.3f) {
+                SteerButton370428(((FieldPlay *)gField)->runner[i].next);
                 return;
             }
         }
         for (i = 3; i != 0; i--) {
-            if (RUNNER374C74(i).forceDir == -1 && RUNNER374C74(i).ratioBack < 4.5f) {
-                SteerButton370428(RUNNER374C74(i).next);
+            if (((FieldPlay *)gField)->runner[i].forceDir == -1 && ((FieldPlay *)gField)->runner[i].ratioBack < 4.5f) {
+                SteerButton370428(((FieldPlay *)gField)->runner[i].next);
                 return;
             }
         }
         CpuField_ThrowFromOutfield(0);
         return;
     }
-    if (FIELD_STATE(FieldRunner *, 0x134) && FIELD_STATE(FieldRunner *, 0x134)->ratioNext < 3.5f) {
+    if (((FieldPlay *)gField)->on[7] && ((FieldPlay *)gField)->on[7]->ratioNext < 3.5f) {
         CpuField_ThrowFromOutfield(4);
         return;
     }
-    if (FIELD_STATE(FieldRunner *, 0x130) && FIELD_STATE(FieldRunner *, 0x130)->ratioNext > 3.1f) {
+    if (((FieldPlay *)gField)->on[6] && ((FieldPlay *)gField)->on[6]->ratioNext > 3.1f) {
         CpuField_ThrowFromOutfield(4);
         return;
     }
     base = baseAhead3764D0(lead);
-    if (FIELD_STATE(u8, 0x22) && FIELD_STATE(u8, 0xB0) == 0) {
+    if (FIELD_STATE(u8, 0x22) && ((FieldPlay *)gField)->throwsCaught == 0) {
         CpuField_ThrowFromOutfield(base);
         return;
     }
-    if (FIELD_STATE(void *, 0x12C) && FIELD_INDEX == 6) {
+    if (((FieldPlay *)gField)->on[5] && ((FieldPlay *)gField)->now == 6) {
         CpuField_ThrowFromOutfield(3);
         return;
     }
-    if (lead == 0 && RUNNER374C74(0).from == 3 && RUNNER374C74(0).ratioNext < 4.0f) {
+    if (lead == 0 && ((FieldPlay *)gField)->runner[0].from == 3 && ((FieldPlay *)gField)->runner[0].ratioNext < 4.0f) {
         CpuField_ThrowFromOutfield(2);
         return;
     }
-    if (FIELD_BALL(u8, 0x6D1) == 4 && FIELD_TIME < 120 && FIELD_STATE(void *, 0x11C) && FIELD_INDEX == 8) {
+    if (((MatchState *)gMatch)->fieldLevel == 4 && ((FieldPlay *)gField)->time < 120 && ((FieldPlay *)gField)->on[1] && FIELD_INDEX == 8) {
         SteerButton370428(1);
         return;
     }
@@ -2404,7 +2405,7 @@ extern f32 lbl_1_data_126950[];
 
 /* walks, slower and slower, to the place kept in goalX, goalZ */
 static inline void walkToGoal376C44(Player375544 *goal) {
-    Player375544 *p = aimAt375544(goal->goalX, goal->goalZ);
+    Player375544 *p = aimAt375544(((FieldFielder *)goal)->baseX, ((FieldFielder *)goal)->baseZ);
     p->stickX = 0.7f * p->stickX * fieldScale372358;
     p->stickZ = 0.7f * p->stickZ * fieldScale372358;
 }
@@ -2412,31 +2413,31 @@ static inline void walkToGoal376C44(Player375544 *goal) {
 /* Decides what the computer does with a fielder who has the ball, or walks him to his place when nobody is
    running. */
 void CpuField_PlayHeldBall(void) {
-    Player375544 *me = &((Field375544 *)gField)->player[FIELD_INDEX];
-    if (Match_IsDecided() || FIELD_BALL(u8, 0x1C) >= 3 || FIELD_STATE(u8, 0xD)) {
-        if (!Fielder_IsAtGoal(FIELD_INDEX)) {
+    Player375544 *me = (Player375544 *)&((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->now];
+    if (Match_IsDecided() || ((MatchState *)gMatch)->outs >= 3 || ((FieldPlay *)gField)->inningOver) {
+        if (!Fielder_IsAtGoal(((FieldPlay *)gField)->now)) {
             walkToGoal376C44(me);
-            Fielder_ResetLook(FIELD_INDEX);
+            Fielder_ResetLook(((FieldPlay *)gField)->now);
         }
         return;
     }
-    if (me->kind < 7) {
+    if (((FieldFielder *)me)->number < 7) {
         if (Bases_GetRunnerFlags() >= 0) {
             if (fieldScale372358 > 0.0f) {
                 fieldScale372358 -= 0.007f;
             }
             if (me->kind == 3) {
-                me->goalX = 18.5f;
-                me->goalZ = -21.5f;
-            } else if (me->base <= 0) {
-                me->goalX = ((SteerPt *)lbl_1_data_126950)[FIELD_INDEX].x;
-                me->goalZ = ((SteerPt *)lbl_1_data_126950)[FIELD_INDEX].y;
+                ((FieldFielder *)me)->baseX = 18.5f;
+                ((FieldFielder *)me)->baseZ = -21.5f;
+            } else if (((FieldFielder *)me)->base <= 0) {
+                ((FieldFielder *)me)->baseX = ((SteerPt *)lbl_1_data_126950)[((FieldPlay *)gField)->now].x;
+                ((FieldFielder *)me)->baseZ = ((SteerPt *)lbl_1_data_126950)[((FieldPlay *)gField)->now].y;
             }
-            if (!Fielder_IsAtGoal(FIELD_INDEX)) {
+            if (!Fielder_IsAtGoal(((FieldPlay *)gField)->now)) {
                 walkToGoal376C44(me);
             }
-        } else if (FIELD_BALL(u8, 0x3B) <= 7) {
-            gCpuHeldBallFuncs[FIELD_BALL(u8, 0x3B)]();
+        } else if (((MatchState *)gMatch)->play <= 7) {
+            gCpuHeldBallFuncs[((MatchState *)gMatch)->play]();
         }
         return;
     }
@@ -2448,7 +2449,7 @@ extern s32 chance376F28;
 void CpuField_UpdateStandWithBall(void) {
     s32 frames;
     s32 chance;
-    switch (FIELD_BALL(u8, 0x6D1)) {
+    switch (((MatchState *)gMatch)->fieldLevel) {
     case 0:
         frames = 20;
         chance = 20;
@@ -2466,23 +2467,23 @@ void CpuField_UpdateStandWithBall(void) {
         chance = 8;
         break;
     }
-    if (FIELD_BALL(u8, 0x3B) == 1 && !(FIELD_STATE(u8, 0x278) & 1) && FIELD_TIME < frames + 80) {
+    if (((MatchState *)gMatch)->play == 1 && !(((FieldPlay *)gField)->unk278 & 1) && ((FieldPlay *)gField)->time < frames + 80) {
         if (!Rand_Range(chance)) {
             CpuField_PlayHeldBall();
         }
         return;
     }
-    if (FIELD_BALL(u8, 0x6D1) < 3) {
-        switch (FIELD_BALL(u8, 0x6D1)) {
+    if (((MatchState *)gMatch)->fieldLevel < 3) {
+        switch (((MatchState *)gMatch)->fieldLevel) {
         case 0:
             if (Rand_Range(chance376F28)) {
                 return;
             }
             break;
         case 1: {
-            s8 moving = RUNNER374C74(3).forceDir + RUNNER374C74(2).forceDir + (RUNNER374C74(0).forceDir + RUNNER374C74(1).forceDir);
-            if (FIELD_BALL(u8, 0x3B) == 0 && FIELD_STATE(void *, 0x40) && Bases_IsRundown() &&
-                ((u8)(moving + 1) <= 2 || FIELD_BALL(u8, 0x1C) < 2)) {
+            s8 moving = ((FieldPlay *)gField)->runner[3].forceDir + ((FieldPlay *)gField)->runner[2].forceDir + (((FieldPlay *)gField)->runner[0].forceDir + ((FieldPlay *)gField)->runner[1].forceDir);
+            if (((MatchState *)gMatch)->play == 0 && ((FieldPlay *)gField)->lead && Bases_IsRundown() &&
+                ((u8)(moving + 1) <= 2 || ((MatchState *)gMatch)->outs < 2)) {
                 CpuField_PlayHeldBall();
                 return;
             }
@@ -2502,7 +2503,7 @@ void CpuField_UpdateRunWithBall(void) {
 
     switch (((FieldFielder *)gCurrentFielder)->step) {
     case 4:
-        if (((MatchState *)gMatch)->level < 2) {
+        if (((MatchState *)gMatch)->fieldLevel < 2) {
             break;
         }
     case 0:
@@ -2520,8 +2521,8 @@ void fn_1_377100(void) {}
 /* After a second, the computer walks a fielder to his place when the play is dead. */
 void CpuField_UpdateGoToBase(void) {
     u8 *p = gCurrentFielder;
-    if (*(u16 *)(p + 0x4A) < 0x3C) {
-        *(u16 *)(p + 0x4A) += 1;
+    if (((FieldFielder *)p)->runTime < 0x3C) {
+        ((FieldFielder *)p)->runTime += 1;
         return;
     }
     CpuField_MoveStick(((FieldPlay *)gField)->now);
@@ -2540,8 +2541,8 @@ extern s32 Defense_IsOutfielder(s32);
 /* whether that player should jump or dive for a ball that passes this far from him */
 s32 CpuField_ShouldDive(s32 player, f32 distance) {
     s32 good = Fielder_IsBallOverhead(player);
-    if (((Field375544 *)gField)->player[player].totalRunTime < 24) {
-        if (distance > 1.5f && distance < 2.5f && FIELD_STATE(f32, 0x3218) < 0.5f) {
+    if (((FieldPlay *)gField)->fielder[player].totalRunTime < 24) {
+        if (distance > 1.5f && distance < 2.5f && ((FieldPlay *)gField)->ballY < 0.5f) {
             return 1;
         }
     } else {

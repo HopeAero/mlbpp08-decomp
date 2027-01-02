@@ -37,6 +37,7 @@
 #include "game/edit/looks_editor.h"
 #include "game/menu/team_picker.h"
 #include "game/roster/player_code.h"
+#include "game/match/match_state.h"
 
 #pragma cplusplus on
 inline void operator delete(void *p) { Memory_Delete(p); }
@@ -44,7 +45,8 @@ inline void operator delete(void *p) { Memory_Delete(p); }
 
 /* Home Run Player Menu: 0x2CC0 bytes. */
 typedef struct HomeRunPlayerMenu {
-    u8 pad0[0x2938];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x2934];
     /* 2938 */ s32 unk2938;
     /* 293C */ s32 unk293C;
     /* 2940 */ s32 unk2940;
@@ -55,7 +57,7 @@ typedef struct HomeRunPlayerMenu {
     /* 2954 */ u8 obj2954[0xEC];
     /* 2A40 */ u8 obj2A40[0xE0];
     /* 2B20 */ u8 obj2B20[0xE0];
-    /* 2C00 */ s32 unk2C00;
+    /* 2C00 */ s32 teamPicker;
     /* 2C04 */ void *unk2C04;
     /* 2C08 */ void *unk2C08;
     /* 2C0C */ void *unk2C0C;
@@ -166,7 +168,7 @@ public:
 extern void *gMatch;
 static inline s32 fn_1_339F08_noFlags(void) {
     u8 *p = (u8 *)gMatch;
-    if (p[0x1E] == 0 && p[0x1A] == 0 && p[0x1B] == 0 && p[0x1C] == 0) {
+    if (((MatchState *)p)->unk1E == 0 && ((MatchState *)p)->strikes == 0 && ((MatchState *)p)->balls == 0 && ((MatchState *)p)->outs == 0) {
         return 1;
     }
     return 0;
@@ -175,7 +177,7 @@ static inline s32 fn_1_368984_check(void) {
     u8 *p = ((void *)gField);
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (*(s16 *)(p + i * 0xAC + 0x2262) < 0) {
+        if (((FieldPlay *)p)->runner[i].flags < 0) {
             return 0;
         }
     }
@@ -221,7 +223,7 @@ void *HomeRunPlayerMenu_Create(void *arg0) {
     Player_Create(((HomeRunPlayerMenu *)p)->obj2954);
     Pane_Create(((HomeRunPlayerMenu *)p)->obj2A40);
     Pane_Create(((HomeRunPlayerMenu *)p)->obj2B20);
-    ((HomeRunPlayerMenu *)p)->unk2C00 = 0;
+    ((HomeRunPlayerMenu *)p)->teamPicker = 0;
     *(s32 *)((u8 *)&((HomeRunPlayerMenu *)p)->unk2C04) = 0;
     *(s32 *)((u8 *)&((HomeRunPlayerMenu *)p)->unk2C08) = 0;
     *(s32 *)((u8 *)&((HomeRunPlayerMenu *)p)->unk2C0C) = 0;
@@ -286,26 +288,26 @@ extern "C" void *HomeRunPlayerMenu_Destroy(void *arg0, s32 arg1) {
     s32 off;
     s32 i;
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_125E10);
+        ((HomeRunPlayerMenu *)arg0)->unk0 = ((u8 *)lbl_1_data_125E10);
         if (((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2C04) != 0) {
             delete ((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2C04);
-            *(VObjDel3311A0 **)((u8 *)&((HomeRunPlayerMenu *)arg0)->unk2C04) = 0;
+            *(VObjDel3311A0 **)&((HomeRunPlayerMenu *)arg0)->unk2C04 = 0;
         }
         if (((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2C08) != 0) {
             delete ((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2C08);
-            *(VObjDel3311A0 **)((u8 *)&((HomeRunPlayerMenu *)arg0)->unk2C08) = 0;
+            *(VObjDel3311A0 **)&((HomeRunPlayerMenu *)arg0)->unk2C08 = 0;
         }
         if (((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2C0C) != 0) {
             delete ((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2C0C);
-            *(VObjDel3311A0 **)((u8 *)&((HomeRunPlayerMenu *)arg0)->unk2C0C) = 0;
+            *(VObjDel3311A0 **)&((HomeRunPlayerMenu *)arg0)->unk2C0C = 0;
         }
         if (((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2C10) != 0) {
             delete ((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2C10);
-            *(VObjDel3311A0 **)((u8 *)&((HomeRunPlayerMenu *)arg0)->unk2C10) = 0;
+            *(VObjDel3311A0 **)&((HomeRunPlayerMenu *)arg0)->unk2C10 = 0;
         }
         if (((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2CB4) != 0) {
             delete ((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2CB4);
-            *(VObjDel3311A0 **)((u8 *)&((HomeRunPlayerMenu *)arg0)->unk2CB4) = 0;
+            *(VObjDel3311A0 **)&((HomeRunPlayerMenu *)arg0)->unk2CB4 = 0;
         }
         for (i = 0, off = 0; i < 40; i++, off += 4) {
             if (*(VObjDel3311A0 **)((u8 *)((u32)arg0 + off) + 0x2C14) != 0) {
@@ -741,26 +743,26 @@ int HomeRunPlayerMenu_ReadTeamButtons(char *p)
 {
     HomeRunPlayerMenu *self = (HomeRunPlayerMenu *)p;
     if (Input_IsTeamRightPressed(0)) {
-        TeamPicker_StartForward((void *)(self->unk2C00));
-        self->unk2938 = TeamPicker_GetNextTeam((void *)(self->unk2C00));
+        TeamPicker_StartForward((void *)(self->teamPicker));
+        self->unk2938 = TeamPicker_GetNextTeam((void *)(self->teamPicker));
         self->unk294C = 2;
         return 1;
     }
     if (Input_IsGroupRightPressed(0)) {
-        TeamPicker_StartNextGroup((void *)(self->unk2C00));
-        self->unk2938 = TeamPicker_GetNextGroupTeam((void *)(self->unk2C00));
+        TeamPicker_StartNextGroup((void *)(self->teamPicker));
+        self->unk2938 = TeamPicker_GetNextGroupTeam((void *)(self->teamPicker));
         self->unk294C = 2;
         return 1;
     }
     if (Input_IsTeamLeftPressed(0)) {
-        TeamPicker_StartBack((void *)(self->unk2C00));
-        self->unk2938 = TeamPicker_GetPreviousTeam((void *)(self->unk2C00));
+        TeamPicker_StartBack((void *)(self->teamPicker));
+        self->unk2938 = TeamPicker_GetPreviousTeam((void *)(self->teamPicker));
         self->unk294C = 1;
         return 1;
     }
     if (Input_IsGroupLeftPressed(0)) {
-        TeamPicker_StartPreviousGroup((void *)(self->unk2C00));
-        self->unk2938 = TeamPicker_GetPreviousGroupTeam((void *)(self->unk2C00));
+        TeamPicker_StartPreviousGroup((void *)(self->teamPicker));
+        self->unk2938 = TeamPicker_GetPreviousGroupTeam((void *)(self->teamPicker));
         self->unk294C = 1;
         return 1;
     }
@@ -868,7 +870,7 @@ extern "C" void HomeRunPlayerMenu_ShowCursor(u8 *arg0) {
     StretchFrame_SetPos(((HomeRunPlayerMenu *)arg0)->unk2CB4,
                (f32)p[0] + 100.0f * (f32)((HomeRunPlayerMenu *)arg0)->unk2940,
                (f32)p[1] + 30.0f * (f32)((HomeRunPlayerMenu *)arg0)->unk2944);
-    PlayerCard_SetInputLocked(*(void **)((u8 *)&((HomeRunPlayerMenu *)arg0)->unk2CB8), 0);
+    PlayerCard_SetInputLocked(((void *)((HomeRunPlayerMenu *)arg0)->unk2CB8), 0);
 }
 #pragma fp_contract reset
 #pragma cplusplus reset

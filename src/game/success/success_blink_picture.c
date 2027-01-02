@@ -1,5 +1,8 @@
 /* BlinkPicture. Code from 0x1D33B0 to 0x1D3B74 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/blink_picture_data.h"
+#include "game/success/success_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -43,35 +46,35 @@ extern void *lbl_1_data_48CC8[];
 void *BlinkPicture_CreateFromPictures(u8 *arg0, void *parent, s32 file, s32 offset, s32 arg4, s32 arg5, f32 x, f32 y, s32 arg8) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_48CC8);
-    Pane_Create(arg0 + 0x40);
-    *(s32 *)(arg0 + 0x120) = offset;
-    *(s32 *)(arg0 + 0x124) = arg4;
-    Picture_Create(arg0 + 0x130);
-    *(s32 *)(arg0 + 0x230) = file;
-    *(s32 *)(arg0 + 0x234) = arg5;
-    *(f32 *)(arg0 + 0x238) = x;
-    *(f32 *)(arg0 + 0x23C) = y;
-    arg0[0x24C] = arg8;
+    Pane_Create(&((BlinkPicture *)arg0)->pane);
+    ((BlinkPicture *)arg0)->pictures[0] = offset;
+    ((BlinkPicture *)arg0)->pictures[1] = arg4;
+    Picture_Create(&((BlinkPicture *)arg0)->picture);
+    ((BlinkPicture *)arg0)->file = file;
+    ((BlinkPicture *)arg0)->period = arg5;
+    ((BlinkPicture *)arg0)->x = x;
+    ((BlinkPicture *)arg0)->y = y;
+    ((BlinkPicture *)arg0)->followsParent = arg8;
     if (parent == 0) {
-        Screen_AttachNode(arg0 + 0x40, (void *)((((MatchState *)gMatch)->unk1A0AC + 0x380)));
+        Screen_AttachNode(arg0 + OFFSET_OF(BlinkPicture, pane), (void *)&((Success *)((MatchState *)gMatch)->unk1A0AC)->layer);
     } else {
-        Screen_AttachNode(arg0 + 0x40, (void *)parent);
+        Screen_AttachNode(arg0 + OFFSET_OF(BlinkPicture, pane), (void *)parent);
     }
-    Pane_SetRoot(arg0 + 0x40, 0);
-    Screen_AttachNode(arg0 + 0x130, (void *)((arg0 + 0x40)));
-    Pane_SetRoot(arg0 + 0x130, 0);
-    Picture_Load(arg0 + 0x130, file, offset);
-    if (arg0[0x24C] != 0) {
-        *(f32 *)(arg0 + 0x250) = Pane_GetWorldX(arg0 + 0x40);
-        *(f32 *)(arg0 + 0x254) = Pane_GetWorldY(arg0 + 0x40);
+    Pane_SetRoot(arg0 + OFFSET_OF(BlinkPicture, pane), 0);
+    Screen_AttachNode(arg0 + OFFSET_OF(BlinkPicture, picture), (void *)((arg0 + OFFSET_OF(BlinkPicture, pane))));
+    Pane_SetRoot(arg0 + OFFSET_OF(BlinkPicture, picture), 0);
+    Picture_Load(arg0 + OFFSET_OF(BlinkPicture, picture), file, offset);
+    if (((BlinkPicture *)arg0)->followsParent != 0) {
+        *(f32 *)(arg0 + OFFSET_OF(BlinkPicture, parentX)) = Pane_GetWorldX(arg0 + OFFSET_OF(BlinkPicture, pane));
+        *(f32 *)(arg0 + OFFSET_OF(BlinkPicture, parentY)) = Pane_GetWorldY(arg0 + OFFSET_OF(BlinkPicture, pane));
     } else {
-        *(f32 *)(arg0 + 0x250) = *(f32 *)(arg0 + 0x254) = 0.0f;
+        *(f32 *)(arg0 + OFFSET_OF(BlinkPicture, parentX)) = *(f32 *)(arg0 + OFFSET_OF(BlinkPicture, parentY)) = 0.0f;
     }
-    Pane_SetPosXY(arg0 + 0x130, *(f32 *)(arg0 + 0x238) - *(f32 *)(arg0 + 0x250), *(f32 *)(arg0 + 0x23C) - *(f32 *)(arg0 + 0x254));
-    *(s32 *)(arg0 + 0x240) = 0;
-    arg0[0x245] = 1;
-    arg0[0x244] = 1;
-    *(s32 *)(arg0 + 0x25C) = 0;
+    Pane_SetPosXY(arg0 + OFFSET_OF(BlinkPicture, picture), ((BlinkPicture *)arg0)->x - *(f32 *)(arg0 + OFFSET_OF(BlinkPicture, parentX)), ((BlinkPicture *)arg0)->y - *(f32 *)(arg0 + OFFSET_OF(BlinkPicture, parentY)));
+    ((BlinkPicture *)arg0)->time = 0;
+    ((BlinkPicture *)arg0)->blinks = 1;
+    ((BlinkPicture *)arg0)->visible = 1;
+    ((BlinkPicture *)arg0)->surfBuilder = 0;
     return arg0;
 }
 
@@ -79,44 +82,44 @@ void *BlinkPicture_CreateFromPictures(u8 *arg0, void *parent, s32 file, s32 offs
 void *BlinkPicture_CreateFromLayouts(u8 *arg0, void *parent, s32 file, s32 offset, s32 arg4, s32 arg5, f32 x, f32 y, s32 arg8) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_48CC8);
-    Pane_Create(arg0 + 0x40);
-    *(s32 *)(arg0 + 0x128) = offset;
-    *(s32 *)(arg0 + 0x12C) = arg4;
-    Picture_Create(arg0 + 0x130);
-    *(s32 *)(arg0 + 0x230) = file;
-    *(s32 *)(arg0 + 0x234) = arg5;
-    *(f32 *)(arg0 + 0x238) = x;
-    *(f32 *)(arg0 + 0x23C) = y;
-    arg0[0x24C] = arg8;
+    Pane_Create(&((BlinkPicture *)arg0)->pane);
+    ((BlinkPicture *)arg0)->layouts[0] = offset;
+    ((BlinkPicture *)arg0)->layouts[1] = arg4;
+    Picture_Create(&((BlinkPicture *)arg0)->picture);
+    ((BlinkPicture *)arg0)->file = file;
+    ((BlinkPicture *)arg0)->period = arg5;
+    ((BlinkPicture *)arg0)->x = x;
+    ((BlinkPicture *)arg0)->y = y;
+    ((BlinkPicture *)arg0)->followsParent = arg8;
     if (parent == 0) {
-        Screen_AttachNode(arg0 + 0x40, (void *)((((MatchState *)gMatch)->unk1A0AC + 0x380)));
+        Screen_AttachNode(arg0 + OFFSET_OF(BlinkPicture, pane), (void *)&((Success *)((MatchState *)gMatch)->unk1A0AC)->layer);
     } else {
-        Screen_AttachNode(arg0 + 0x40, (void *)parent);
+        Screen_AttachNode(arg0 + OFFSET_OF(BlinkPicture, pane), (void *)parent);
     }
-    Pane_SetRoot(arg0 + 0x40, 0);
-    Screen_AttachNode(arg0 + 0x130, (void *)((arg0 + 0x40)));
-    *(void **)(arg0 + 0x25C) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(arg0 + 0x25C), file, offset);
-    Picture_Load(arg0 + 0x130, file, (s32)SurfBuilder_Build(*(void **)(arg0 + 0x25C), 1));
-    Pane_SetRoot(arg0 + 0x130, 0);
-    if (arg0[0x24C] != 0) {
-        *(f32 *)(arg0 + 0x250) = Pane_GetWorldX(arg0 + 0x40);
-        *(f32 *)(arg0 + 0x254) = Pane_GetWorldY(arg0 + 0x40);
+    Pane_SetRoot(arg0 + OFFSET_OF(BlinkPicture, pane), 0);
+    Screen_AttachNode(arg0 + OFFSET_OF(BlinkPicture, picture), (void *)((arg0 + OFFSET_OF(BlinkPicture, pane))));
+    ((BlinkPicture *)arg0)->surfBuilder = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((BlinkPicture *)arg0)->surfBuilder, file, offset);
+    Picture_Load(arg0 + OFFSET_OF(BlinkPicture, picture), file, (s32)SurfBuilder_Build(((BlinkPicture *)arg0)->surfBuilder, 1));
+    Pane_SetRoot(arg0 + OFFSET_OF(BlinkPicture, picture), 0);
+    if (((BlinkPicture *)arg0)->followsParent != 0) {
+        *(f32 *)(arg0 + OFFSET_OF(BlinkPicture, parentX)) = Pane_GetWorldX(arg0 + OFFSET_OF(BlinkPicture, pane));
+        *(f32 *)(arg0 + OFFSET_OF(BlinkPicture, parentY)) = Pane_GetWorldY(arg0 + OFFSET_OF(BlinkPicture, pane));
     } else {
-        *(f32 *)(arg0 + 0x250) = *(f32 *)(arg0 + 0x254) = 0.0f;
+        *(f32 *)(arg0 + OFFSET_OF(BlinkPicture, parentX)) = *(f32 *)(arg0 + OFFSET_OF(BlinkPicture, parentY)) = 0.0f;
     }
-    Pane_SetPosXY(arg0 + 0x130, *(f32 *)(arg0 + 0x238) - *(f32 *)(arg0 + 0x250), *(f32 *)(arg0 + 0x23C) - *(f32 *)(arg0 + 0x254));
-    *(s32 *)(arg0 + 0x240) = 0;
-    arg0[0x245] = 1;
-    arg0[0x244] = 1;
+    Pane_SetPosXY(arg0 + OFFSET_OF(BlinkPicture, picture), ((BlinkPicture *)arg0)->x - *(f32 *)(arg0 + OFFSET_OF(BlinkPicture, parentX)), ((BlinkPicture *)arg0)->y - *(f32 *)(arg0 + OFFSET_OF(BlinkPicture, parentY)));
+    ((BlinkPicture *)arg0)->time = 0;
+    ((BlinkPicture *)arg0)->blinks = 1;
+    ((BlinkPicture *)arg0)->visible = 1;
     return arg0;
 }
 
 /* Frees a picture that changes between two. */
 void *BlinkPicture_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x130, -1);
-        Pane_Destroy((u8 *)arg0 + 0x40, -1);
+        Picture_Destroy(&((BlinkPicture *)arg0)->picture, -1);
+        Pane_Destroy(&((BlinkPicture *)arg0)->pane, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -137,8 +140,8 @@ extern "C" void BlinkPicture_Release(fn_1_1D379C_cls2 *arg0) {
         delete arg0->child;
         arg0->child = 0;
     }
-    Screen_DetachNode((u8 *)arg0 + 0x130);
-    Screen_DetachNode((u8 *)arg0 + 0x40);
+    Screen_DetachNode(&((BlinkPicture *)arg0)->picture);
+    Screen_DetachNode(&((BlinkPicture *)arg0)->pane);
 }
 extern "C" void Picture_LoadKeepTextures(void *, s32, s32);
 

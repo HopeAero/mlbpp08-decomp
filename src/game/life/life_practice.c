@@ -393,6 +393,12 @@ public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
     virtual void *v18(s32, s32);
 };
+typedef struct LifePractice {
+    /* 00 */ u16 unk0;
+    /* 02 */ u8 pad2[0x1];
+    /* 03 */ u8 unk3;
+} LifePractice;
+
 static inline void *call4C854C(O4C854C *self) { return self->v18(0x19, 0); }
 #pragma cplusplus reset
 #pragma opt_lifetimes off
@@ -410,7 +416,7 @@ int LifePractice_UseItem(u16 *arg0, u32 arg1) {
     u16 *d;
 
     scale = (f32)arg1;
-    key = arg0[0];
+    key = ((LifePractice *)arg0)->unk0;
     r = 0;
     if (Life_IsPitcher() != 0) {
         e = (u8 *)LifePractice_FindPitcherItem(key);
@@ -442,10 +448,10 @@ int LifePractice_UseItem(u16 *arg0, u32 arg1) {
         }
         r = Math_GetSmallerU8_4C8A24((u8)r, 100);
         {
-            u8 c = ((u8 *)arg0)[3];
+            u8 c = ((LifePractice *)arg0)->unk3;
             if (c != 0) {
                 c--;
-                ((u8 *)arg0)[3] = c;
+                ((LifePractice *)arg0)->unk3 = c;
                 if (c == 0) {
                     u16 *s;
                     s32 k;

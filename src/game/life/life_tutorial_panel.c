@@ -1,5 +1,7 @@
 /* LifeBlankPanel and LifeTutorialPanel. Code from 0x47C534 to 0x47C9C0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/life/life_tutorial_panel_data.h"
 #include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
@@ -65,36 +67,36 @@ void LifeTutorialPanel_Build(u8 *self) {
     TalkPanel_Build(self);
     switch ((s32)TalkPanel_GetKind(self)) {
     case 0:
-        LifeDayPlanHolder_Set(self + 0x19c, LifeDayPlan_New(TalkPanel_GetContent(self)));
+        LifeDayPlanHolder_Set(&((LifeTutorialPanel *)self)->lifeDayPlan, LifeDayPlan_New(TalkPanel_GetContent(self)));
         msg = lbl_1_rodata_2C0C8;
         Travel_GetPlace();
         msg.v[6] = LifeDayPlan_GetCityPicture();
-        LifeDayPlan_SetPlan(LifeDayPlanHolder_Get(self + 0x19c), msg);
-        Pane_SetPosXY(LifeDayPlanHolder_Get(self + 0x19c), 351.0f, 92.0f);
+        LifeDayPlan_SetPlan(LifeDayPlanHolder_Get(self + OFFSET_OF(LifeTutorialPanel, lifeDayPlan)), msg);
+        Pane_SetPosXY(LifeDayPlanHolder_Get(self + OFFSET_OF(LifeTutorialPanel, lifeDayPlan)), 351.0f, 92.0f);
         break;
     case 1:
-        LifeCommandBarHolder_Set(self + 0x1a0, LifeCommandBar_New(TalkPanel_GetContent(self), self));
-        LifeCommandBar_FillMain(LifeCommandBarHolder_Get(self + 0x1a0), 2);
+        LifeCommandBarHolder_Set(&((LifeTutorialPanel *)self)->lifeCommandBar, LifeCommandBar_New(TalkPanel_GetContent(self), self));
+        LifeCommandBar_FillMain(LifeCommandBarHolder_Get(self + OFFSET_OF(LifeTutorialPanel, lifeCommandBar)), 2);
         p = Layout_GetPlace(FILE_mylife_event_tutorial, 0x40060790);
-        Pane_SetPosXY(LifeCommandBarHolder_Get(self + 0x1a0), (f32)p[0], (f32)p[1]);
-        LifeCommandBar_SetMarkVisible(LifeCommandBarHolder_Get(self + 0x1a0), 0);
-        LifeCommandBar_Draw(LifeCommandBarHolder_Get(self + 0x1a0));
+        Pane_SetPosXY(LifeCommandBarHolder_Get(self + OFFSET_OF(LifeTutorialPanel, lifeCommandBar)), (f32)p[0], (f32)p[1]);
+        LifeCommandBar_SetMarkVisible(LifeCommandBarHolder_Get(self + OFFSET_OF(LifeTutorialPanel, lifeCommandBar)), 0);
+        LifeCommandBar_Draw(LifeCommandBarHolder_Get(self + OFFSET_OF(LifeTutorialPanel, lifeCommandBar)));
         break;
     case 2:
-        Screen_AttachNode(self + 0x1b0, TalkPanel_GetContent(self));
-        Pane_SetRoot(self + 0x1b0, 0);
-        Picture_Load(self + 0x1b0, FILE_mylife_event_tutorial, 0x400000bc);
+        Screen_AttachNode(&((LifeTutorialPanel *)self)->picture, TalkPanel_GetContent(self));
+        Pane_SetRoot(self + OFFSET_OF(LifeTutorialPanel, picture), 0);
+        Picture_Load(self + OFFSET_OF(LifeTutorialPanel, picture), FILE_mylife_event_tutorial, 0x400000bc);
         p = Layout_GetPlace(FILE_mylife_event_tutorial, 0x40060798);
-        Pane_SetPosXY(self + 0x1b0, (f32)p[0], (f32)p[1]);
+        Pane_SetPosXY(self + OFFSET_OF(LifeTutorialPanel, picture), (f32)p[0], (f32)p[1]);
         break;
     case 3:
-        Screen_AttachNode(self + 0x1b0, TalkPanel_GetContent(self));
-        Pane_SetRoot(self + 0x1b0, 0);
-        if (((u8 (*)(void *))PackedPlayer_GetMainPosition)(Life_GetPlayerRecord()) == 1) Picture_Load(self + 0x1b0,
+        Screen_AttachNode(&((LifeTutorialPanel *)self)->picture, TalkPanel_GetContent(self));
+        Pane_SetRoot(self + OFFSET_OF(LifeTutorialPanel, picture), 0);
+        if (((u8 (*)(void *))PackedPlayer_GetMainPosition)(Life_GetPlayerRecord()) == 1) Picture_Load(self + OFFSET_OF(LifeTutorialPanel, picture),
             FILE_mylife_event_tutorial, 0x400204c0);
-        else Picture_Load(self + 0x1b0, FILE_mylife_event_tutorial, 0x40020478);
+        else Picture_Load(self + OFFSET_OF(LifeTutorialPanel, picture), FILE_mylife_event_tutorial, 0x40020478);
         p = Layout_GetPlace(FILE_mylife_event_tutorial, 0x40060814);
-        Pane_SetPosXY(self + 0x1b0, (f32)p[0], (f32)p[1]);
+        Pane_SetPosXY(self + OFFSET_OF(LifeTutorialPanel, picture), (f32)p[0], (f32)p[1]);
         break;
     }
 }
@@ -107,11 +109,17 @@ void LifeTutorialPanel_RequestFiles(void *arg0) {
 __declspec(section ".rodata") Unk16_47C82C lbl_1_rodata_2C0F8 = {
     FILE_mylife_main_icon, FILE_mylife_mini_schedule, FILE_mylife_event_tutorial, 0 };
 
+/* 0x19C bytes */
+typedef struct LifeBlankPanel {
+    /* 000 */ u32 unk0;
+    /* 004 */ u8 pad4[0x198];
+} LifeBlankPanel;
+
 /* Gives a panel of the talks that leaves its place empty its starting values. */
 u32* LifeBlankPanel_Create(u32* arg0) {
     u32 table = (u32)lbl_1_data_13B018;
     TalkPanel_Create(arg0);
-    *arg0 = table;
+    ((LifeBlankPanel *)arg0)->unk0 = table;
     return arg0;
 }
 

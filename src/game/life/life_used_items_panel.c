@@ -1,5 +1,6 @@
 /* LifeItemList, LifeUsedItemsPanel and LifeColorPanel. Code from 0x47BB60 to 0x47C534 of ovl_main. */
 #include "common.h"
+#include "game/life/life_tutorial_panel_data.h"
 #include "engine/file/files.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -74,11 +75,19 @@ extern void *TimedTalkPanel_Destroy(void *, s32);
 void *LifeUsedItemsPanel_Create(void *arg0, int arg1, int arg2);
 #pragma dont_inline on
 
+/* 0x1CC bytes */
+typedef struct LifeUsedItemsPanel {
+    /* 000 */ void *vtbl;
+    /* 004 */ u8 pad4[0x19C];
+    /* 1A0 */ int unk1A0;
+    /* 1A4 */ void *picture[10];
+} LifeUsedItemsPanel;
+
 void *LifeUsedItemsPanel_Create(void *arg0, int arg1, int arg2) {
     TimedTalkPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13AEF8);
-    *(int *)((char *)arg0 + 0x1a0) = arg2;
-    __construct_array((char *)arg0 + 0x1a4, PictureHolder_InitNull, PictureHolder_Destroy, 4, 10);
+    ((LifeUsedItemsPanel *)arg0)->unk1A0 = arg2;
+    __construct_array(((LifeUsedItemsPanel *)arg0)->picture, PictureHolder_InitNull, PictureHolder_Destroy, 4, 10);
     return arg0;
 }
 #pragma dont_inline reset
@@ -87,7 +96,7 @@ void *LifeUsedItemsPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_13AEF8);
         Life_ThrowWornItems(arg0);
-        __destroy_arr((char *)arg0 + 0x1a4, PictureHolder_Destroy, 4, 10);
+        __destroy_arr(((LifeUsedItemsPanel *)arg0)->picture, PictureHolder_Destroy, 4, 10);
         TimedTalkPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -237,7 +246,7 @@ s32 *LifeItemList_FindEntry(void *, u32);
 s32 *LifeItemList_FindEntry(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (void *)((LifeItemList *)arg0)->lifeItemList;
     u32 i;
     for (i = 0; i < n; i++) {
         node = *(char **)(node + 4);
@@ -255,14 +264,21 @@ int LifeItemList_AddBlock(LifeItemList *self) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = self->unk18;
-    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    ((LifeItemList *)node)->unk8 = self->unk18;
+    ((LifeItemList *)node)->unk4 = self->lifeItemList;
     *(void **)((char *)self->unk18 + 4) = node;
     self->unk18 = node;
-    self->unk8 += 1;
+    *(s32 *)&self->unk8 += 1;
     self->unkC = 0;
     return 1;
 }
+
+/* 0x1A0 bytes */
+typedef struct LifeColorPanel {
+    /* 000 */ void *vtbl;
+    /* 004 */ u8 pad4[0x198];
+    /* 19C */ void *panel;
+} LifeColorPanel;
 
 extern void *lbl_1_data_13AF58[];
 extern void PanelHolder_Init(void *, int);
@@ -271,7 +287,7 @@ extern void *LifeColorPanel_Create(void *, int, int);
 void *LifeColorPanel_Create(void *arg0, int arg1, int arg2) {
     TalkPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13AF58);
-    PanelHolder_Init((u8 *)arg0 + 0x19C, 0);
+    PanelHolder_Init(&((LifeColorPanel *)arg0)->panel, 0);
     return arg0;
 }
 #pragma dont_inline reset
@@ -279,7 +295,7 @@ void *LifeColorPanel_Create(void *arg0, int arg1, int arg2) {
 extern void *PanelHolder_Destroy(void *, s32);
 void *LifeColorPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        PanelHolder_Destroy((u8 *)arg0 + 0x19C, -1);
+        PanelHolder_Destroy(&((LifeColorPanel *)arg0)->panel, -1);
         TalkPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -327,17 +343,17 @@ void LifeColorPanel_RequestFiles(void *arg0) {
 void *LifeTutorialPanel_Create(void *arg0, int arg1, int arg2) {
     TalkPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13AFB8);
-    LifeDayPlanHolder_Init((s32 *)((char *)arg0 + 0x19C), 0);
-    LifeCommandBarHolder_Init((s32 *)((char *)arg0 + 0x1A0), 0);
-    Picture_Create((char *)arg0 + 0x1B0);
+    LifeDayPlanHolder_Init((s32 *)&((LifeTutorialPanel *)arg0)->lifeDayPlan, 0);
+    LifeCommandBarHolder_Init((s32 *)&((LifeTutorialPanel *)arg0)->lifeCommandBar, 0);
+    Picture_Create(&((LifeTutorialPanel *)arg0)->picture);
     return arg0;
 }
 
 void *LifeTutorialPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((char *)arg0 + 0x1B0, -1);
-        LifeCommandBarHolder_Destroy((char *)arg0 + 0x1A0, -1);
-        LifeDayPlanHolder_Destroy((char *)arg0 + 0x19C, -1);
+        Picture_Destroy(&((LifeTutorialPanel *)arg0)->picture, -1);
+        LifeCommandBarHolder_Destroy(&((LifeTutorialPanel *)arg0)->lifeCommandBar, -1);
+        LifeDayPlanHolder_Destroy(&((LifeTutorialPanel *)arg0)->lifeDayPlan, -1);
         TalkPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

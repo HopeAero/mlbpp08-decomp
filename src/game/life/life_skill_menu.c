@@ -1,5 +1,8 @@
 /* LifeSkillMenu and LifeSkillGrid. Code from 0x412324 to 0x413ED8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -30,29 +33,34 @@
 #include "game/roster/pitch_chart.h"
 #include "game/ui/panel.h"
 
-/* Life Skill Menu: 0x3BC0 bytes. */
+/* 0x3BC0 bytes */
 typedef struct LifeSkillMenu {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ void *unk4;
-    /* 0008 */ u8 pad8[0x2B90];
+    /* 0000 */ SeasonScreen season;
     /* 2B98 */ void *frame2B98;
     /* 2B9C */ void *frame2B9C;
     /* 2BA0 */ void *name;
     /* 2BA4 */ void *position;
     /* 2BA8 */ void *unk2BA8;
     /* 2BAC */ u8 pad2BAC[0x4];
-    /* 2BB0 */ u8 obj2BB0[0x100];
-    /* 2CB0 */ u8 obj2CB0[0x110];
+    /* 2BB0 */ Picture picture2BB0;
+    /* 2CA4 */ u8 pad2CA4[0xC];
+    /* 2CB0 */ Pane pane2CB0;
+    /* 2D8C */ u8 pad2D8C[0x4];
+    /* 2D90 */ void *unk2D90[7];
+    /* 2DAC */ u8 pad2DAC[0x14];
     /* 2DC0 */ u8 obj2DC0[0x900];
     /* 36C0 */ u8 unk36C0;
     /* 36C1 */ u8 pad36C1[0xF];
-    /* 36D0 */ u8 obj36D0[0xE0];
-    /* 37B0 */ u8 obj37B0[0x300];
-    /* 3AB0 */ u8 obj3AB0[0x100];
+    /* 36D0 */ Pane pane36D0;
+    /* 37AC */ u8 pad37AC[0x4];
+    /* 37B0 */ u8 unk37B0[3][0x100];
+    /* 3AB0 */ Picture picture3AB0;
+    /* 3BA4 */ u8 pad3BA4[0xC];
     /* 3BB0 */ void *unk3BB0;
     /* 3BB4 */ s32 unk3BB4;
-    u8 pad3BB8[0x8];
+    /* 3BB8 */ u8 pad3BB8[0x8];
 } LifeSkillMenu;
+
 #pragma cplusplus on
 extern "C" void SeasonScreen_Refresh(void *);
 struct VObj4129D4 {
@@ -163,12 +171,12 @@ const struct Rod29D90Ent buttons412324[3] = {
 void *LifeSkillMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_134238);
-    Picture_Create(((LifeSkillMenu *)arg0)->obj2BB0);
-    Pane_Create(((LifeSkillMenu *)arg0)->obj2CB0);
+    Picture_Create(&((LifeSkillMenu *)arg0)->picture2BB0);
+    Pane_Create(&((LifeSkillMenu *)arg0)->pane2CB0);
     __construct_array(((LifeSkillMenu *)arg0)->obj2DC0, Picture_Create, Picture_Destroy, 0x100, 9);
-    Pane_Create(((LifeSkillMenu *)arg0)->obj36D0);
-    __construct_array(((LifeSkillMenu *)arg0)->obj37B0, Picture_Create, Picture_Destroy, 0x100, 3);
-    Picture_Create(((LifeSkillMenu *)arg0)->obj3AB0);
+    Pane_Create(&((LifeSkillMenu *)arg0)->pane36D0);
+    __construct_array(((LifeSkillMenu *)arg0)->unk37B0, Picture_Create, Picture_Destroy, 0x100, 3);
+    Picture_Create(&((LifeSkillMenu *)arg0)->picture3AB0);
     *(s32 *)((u8 *)&((LifeSkillMenu *)arg0)->unk3BB0) = 0;
     return arg0;
 }
@@ -176,12 +184,12 @@ void *LifeSkillMenu_Create(void *arg0) {
 /* Deletes the screen of hobbies. */
 void *LifeSkillMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy(((LifeSkillMenu *)arg0)->obj3AB0, -1);
-        __destroy_arr(((LifeSkillMenu *)arg0)->obj37B0, Picture_Destroy, 0x100, 3);
-        Pane_Destroy(((LifeSkillMenu *)arg0)->obj36D0, -1);
+        Picture_Destroy(&((LifeSkillMenu *)arg0)->picture3AB0, -1);
+        __destroy_arr(((LifeSkillMenu *)arg0)->unk37B0, Picture_Destroy, 0x100, 3);
+        Pane_Destroy(&((LifeSkillMenu *)arg0)->pane36D0, -1);
         __destroy_arr(((LifeSkillMenu *)arg0)->obj2DC0, Picture_Destroy, 0x100, 9);
-        Pane_Destroy(((LifeSkillMenu *)arg0)->obj2CB0, -1);
-        Picture_Destroy(((LifeSkillMenu *)arg0)->obj2BB0, -1);
+        Pane_Destroy(&((LifeSkillMenu *)arg0)->pane2CB0, -1);
+        Picture_Destroy(&((LifeSkillMenu *)arg0)->picture2BB0, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -208,8 +216,8 @@ extern "C" void LifeSkillMenu_Release(u8 *arg0) {
     p = ((VObjDel44E4D4 *)((LifeSkillMenu *)arg0)->position);
     if (p) { delete p; *(VObjDel44E4D4 **)((u8 *)&((LifeSkillMenu *)arg0)->position) = 0; }
     for (i = 0; i < 7; i++) {
-        p = *(VObjDel44E4D4 **)(arg0 + i * 4 + 0x2D90);
-        if (p) { delete p; *(VObjDel44E4D4 **)(arg0 + i * 4 + 0x2D90) = 0; }
+        p = ((VObjDel44E4D4 *)((LifeSkillMenu *)arg0)->unk2D90[i]);
+        if (p) { delete p; ((LifeSkillMenu *)arg0)->unk2D90[i] = 0; }
     }
     p = ((VObjDel44E4D4 *)((LifeSkillMenu *)arg0)->unk3BB0);
     if (p) {
@@ -260,17 +268,17 @@ void LifeSkillMenu_BuildStep(u8 *arg0) {
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
     Math_ClearVec4(&c);
-    ((LifeSkillMenu *)arg0)->frame2B98 = LifeSkillMenu_AddFrame(arg0, ((LifeSkillMenu *)arg0)->obj2CB0, (void *)0,
+    ((LifeSkillMenu *)arg0)->frame2B98 = LifeSkillMenu_AddFrame(arg0, &((LifeSkillMenu *)arg0)->pane2CB0, (void *)0,
         FILE_mylife_ability_skill, 0x40000140, 0x40000144);
-    ((LifeSkillMenu *)arg0)->frame2B9C = LifeSkillMenu_AddFrame(arg0, arg0 + 0x2CB0, (void *)1,
+    ((LifeSkillMenu *)arg0)->frame2B9C = LifeSkillMenu_AddFrame(arg0, arg0 + OFFSET_OF(LifeSkillMenu, pane2CB0), (void *)1,
         FILE_mylife_ability_skill, 0x40000194, 0x40000198);
     p = Life_GetPlayerRecord();
-    ((LifeSkillMenu *)arg0)->name = LifeSkillMenu_AddName(arg0, p, arg0 + 0x2CB0, FILE_mylife_ability_skill, 0x40000148);
-    ((LifeSkillMenu *)arg0)->position = LifeSkillMenu_AddPosition(arg0, p, arg0 + 0x2CB0, FILE_mylife_ability_skill, 0x4000014C);
-    ((LifeSkillMenu *)arg0)->unk2BA8 = LifeSkillMenu_DrawSheet(arg0, arg0 + 0x2CB0);
-    LifeSkillMenu_BuildSkillBars(arg0, arg0 + 0x2CB0);
-    if (*(s32 *)(arg0 + 0x3BB4) == 0) {
-        LifeSkillMenu_BuildHobbies(arg0, arg0 + 0x2CB0);
+    ((LifeSkillMenu *)arg0)->name = LifeSkillMenu_AddName(arg0, p, arg0 + OFFSET_OF(LifeSkillMenu, pane2CB0), FILE_mylife_ability_skill, 0x40000148);
+    ((LifeSkillMenu *)arg0)->position = LifeSkillMenu_AddPosition(arg0, p, arg0 + OFFSET_OF(LifeSkillMenu, pane2CB0), FILE_mylife_ability_skill, 0x4000014C);
+    ((LifeSkillMenu *)arg0)->unk2BA8 = LifeSkillMenu_DrawSheet(arg0, arg0 + OFFSET_OF(LifeSkillMenu, pane2CB0));
+    LifeSkillMenu_BuildSkillBars(arg0, arg0 + OFFSET_OF(LifeSkillMenu, pane2CB0));
+    if (*(s32 *)(arg0 + OFFSET_OF(LifeSkillMenu, unk3BB4)) == 0) {
+        LifeSkillMenu_BuildHobbies(arg0, arg0 + OFFSET_OF(LifeSkillMenu, pane2CB0));
     }
 }
 
@@ -309,11 +317,11 @@ void LifeSkillMenu_Update(u8 *arg0) {
 /* Places the sheet that holds the screen of hobbies. */
 void LifeSkillMenu_BuildRoot(u8 *arg0) {
     struct Vec16 pos;
-    Screen_AttachNode(((LifeSkillMenu *)arg0)->obj2CB0, (void *)Screen_GetLayer(arg0, 0xB));
-    Pane_SetRoot(arg0 + 0x2CB0, 0);
+    Screen_AttachNode(&((LifeSkillMenu *)arg0)->pane2CB0, (void *)Screen_GetLayer(arg0, 0xB));
+    Pane_SetRoot(arg0 + OFFSET_OF(LifeSkillMenu, pane2CB0), 0);
     Math_ClearVec4(&pos);
     Layout_LoadPoint(&pos, FILE_mylife_ability_menu, 0x40000060);
-    Pane_SetPosXY(arg0 + 0x2CB0, pos.x, pos.y);
+    Pane_SetPosXY(arg0 + OFFSET_OF(LifeSkillMenu, pane2CB0), pos.x, pos.y);
 }
 
 #pragma cplusplus on
@@ -390,29 +398,35 @@ void LifeSkillMenu_BuildSkillBars(u8 *self, void *arg1) {
         u16 t = ((u16 (*)(u8))Life_GetSkillExp)(abilityLabels412324[i].id);
         Vec412C24 g;
         void *p = ((void *(*)(s32, s32))SeasonGauge_New)((s32)arg1, 2);
-        *(void **)(self + i * 4 + 0x2d90) = p;
+        ((LifeSkillMenu *)self)->unk2D90[i] = p;
         Pane_SetRoot(p, 0);
-        ((void (*)(void *, f32))SeasonGauge_SetWidth)(*(void **)(self + i * 4 + 0x2d90), w);
-        ((void (*)(void *, f32))SeasonGauge_SetValue)(*(void **)(self + i * 4 + 0x2d90), (f32)t / 255.0f);
+        ((void (*)(void *, f32))SeasonGauge_SetWidth)(((LifeSkillMenu *)self)->unk2D90[i], w);
+        ((void (*)(void *, f32))SeasonGauge_SetValue)(((LifeSkillMenu *)self)->unk2D90[i], (f32)t / 255.0f);
         Math_ClearVec4(&g);
         LifeSkillGrid_NextPlace(&pos.a.x, 2, &g.x, &col, &row, pos.b.x - pos.a.x, pos.c.y - pos.a.y);
-        Pane_SetPos(*(void **)(self + i * 4 + 0x2d90), &g);
-        if (((int (*)(void *, int))SeasonGauge_IsBarVisible)(*(void **)(self + i * 4 + 0x2d90), 2))
-            ((void (*)(void *, int, int))SeasonGauge_SetBarVisible)(*(void **)(self + i * 4 + 0x2d90), 2, 0);
-        if (((int (*)(void *, int))SeasonGauge_IsBarVisible)(*(void **)(self + i * 4 + 0x2d90), 1))
-            ((void (*)(void *, int, int))SeasonGauge_SetBarVisible)(*(void **)(self + i * 4 + 0x2d90), 1, 0);
-        if (!((int (*)(void *, int))SeasonGauge_IsBarVisible)(*(void **)(self + i * 4 + 0x2d90), 0))
-            ((void (*)(void *, int, int))SeasonGauge_SetBarVisible)(*(void **)(self + i * 4 + 0x2d90), 0, 1);
+        Pane_SetPos(((LifeSkillMenu *)self)->unk2D90[i], &g);
+        if (((int (*)(void *, int))SeasonGauge_IsBarVisible)(((LifeSkillMenu *)self)->unk2D90[i], 2))
+            ((void (*)(void *, int, int))SeasonGauge_SetBarVisible)(((LifeSkillMenu *)self)->unk2D90[i], 2, 0);
+        if (((int (*)(void *, int))SeasonGauge_IsBarVisible)(((LifeSkillMenu *)self)->unk2D90[i], 1))
+            ((void (*)(void *, int, int))SeasonGauge_SetBarVisible)(((LifeSkillMenu *)self)->unk2D90[i], 1, 0);
+        if (!((int (*)(void *, int))SeasonGauge_IsBarVisible)(((LifeSkillMenu *)self)->unk2D90[i], 0))
+            ((void (*)(void *, int, int))SeasonGauge_SetBarVisible)(((LifeSkillMenu *)self)->unk2D90[i], 0, 1);
     }
 }
 #pragma opt_common_subs reset
+
+typedef struct LifeSkillGrid {
+    /* 00 */ u8 pad0[0x10];
+    /* 10 */ u8 obj10[16];
+    /* 20 */ u8 obj20[4];
+} LifeSkillGrid;
 
 #pragma dont_inline on
 /* Empties the three marks that place a table of the screen of hobbies. */
 void *LifeSkillGrid_Init(void *arg0) {
     Math_ClearVec4((char *)arg0);
-    Math_ClearVec4((char *)arg0 + 0x10);
-    Math_ClearVec4((char *)arg0 + 0x20);
+    Math_ClearVec4(((LifeSkillGrid *)arg0)->obj10);
+    Math_ClearVec4(((LifeSkillGrid *)arg0)->obj20);
     return arg0;
 }
 #pragma dont_inline reset
@@ -514,9 +528,9 @@ void *LifeSkillMenu_DrawSheet(u8 *arg0, void *arg1) {
     }
     LifeSkillMenu_DrawSkills(arg0, p);
     LifeSkillMenu_DrawRank(arg0, p);
-    Screen_AttachNode(((LifeSkillMenu *)arg0)->obj2BB0, arg1);
-    Pane_SetRoot(arg0 + 0x2BB0, 0);
-    Picture_SetData(arg0 + 0x2BB0, SurfBuilder_Build(p, 1));
+    Screen_AttachNode(&((LifeSkillMenu *)arg0)->picture2BB0, arg1);
+    Pane_SetRoot(arg0 + OFFSET_OF(LifeSkillMenu, picture2BB0), 0);
+    Picture_SetData(arg0 + OFFSET_OF(LifeSkillMenu, picture2BB0), SurfBuilder_Build(p, 1));
     return p;
 }
 
@@ -540,15 +554,15 @@ void LifeSkillMenu_AddButtonPictures(void *arg0) {
     const struct Rod29D90Ent *e;
     u32 i;
     u8 *p = (u8 *)arg0;
-    Screen_AttachNode(((LifeSkillMenu *)p)->obj36D0, (void *)Screen_GetLayer(p, 0xC));
-    Pane_SetRoot(p + 0x36D0, 0);
+    Screen_AttachNode(&((LifeSkillMenu *)p)->pane36D0, (void *)Screen_GetLayer(p, 0xC));
+    Pane_SetRoot(p + OFFSET_OF(LifeSkillMenu, pane36D0), 0);
     for (i = 0; i < 3; i++) {
         struct Vec16 v;
         Math_ClearVec4(&v);
         e = &buttons412324[(u8)i];
         Layout_LoadPoint(&v, FILE_mylife_ability_menu, e->unk4);
-        obj = p + 0x37B0 + (u8)i * 0x100;
-        Screen_AttachNode(obj, p + 0x36D0);
+        obj = p + OFFSET_OF(LifeSkillMenu, unk37B0) + (u8)i * 0x100;
+        Screen_AttachNode(obj, p + OFFSET_OF(LifeSkillMenu, pane36D0));
         Pane_SetRoot(obj, 0);
         Picture_Load(obj, FILE_mylife_ability_menu, e->unk0);
         Pane_SetPos(obj, &v);
@@ -561,21 +575,21 @@ void LifeSkillMenu_AddPresentMark(u8 *arg0) {
     struct Vec16 v;
     Math_ClearVec4(&v);
     Layout_LoadPoint(&v, FILE_mylife_ability_menu, 0x40000054);
-    Screen_AttachNode(((LifeSkillMenu *)arg0)->obj3AB0, ((LifeSkillMenu *)arg0)->obj36D0);
-    Pane_SetRoot(arg0 + 0x3AB0, 0);
-    Picture_Load(arg0 + 0x3AB0, FILE_mylife_ability_menu, 0x400003F8);
-    Pane_SetPos(arg0 + 0x3AB0, &v);
+    Screen_AttachNode(&((LifeSkillMenu *)arg0)->picture3AB0, &((LifeSkillMenu *)arg0)->pane36D0);
+    Pane_SetRoot(arg0 + OFFSET_OF(LifeSkillMenu, picture3AB0), 0);
+    Picture_Load(arg0 + OFFSET_OF(LifeSkillMenu, picture3AB0), FILE_mylife_ability_menu, 0x400003F8);
+    Pane_SetPos(arg0 + OFFSET_OF(LifeSkillMenu, picture3AB0), &v);
 }
 
 /* Adds the cursor of the three buttons, on the second one. */
 void LifeSkillMenu_AddCursor(u8 *arg0) {
     LifeSkillMenu *self = (LifeSkillMenu *)arg0;
-    void *p = CursorFrame_New(((LifeSkillMenu *)self)->obj36D0, 0);
+    void *p = CursorFrame_New(&self->pane36D0, 0);
     self->unk3BB0 = p;
     Pane_SetRoot(p, 0);
     CursorFrame_FitPictureFromFile(self->unk3BB0, FILE_mylife_ability_menu, 0x40000368, 1);
     ((struct Obj2C44 *)self->unk3BB0)->vf10(1);
-    Pane_SetPos(self->unk3BB0, Pane_GetPos(((LifeSkillMenu *)self)->obj3AB0));
+    Pane_SetPos(self->unk3BB0, Pane_GetPos(&self->picture3AB0));
     self->unk36C0 = 1;
 }
 
@@ -586,7 +600,7 @@ void LifeSkillMenu_MoveCursor(u8 *arg0) {
     extern void *Math_SetPoint(void *, f32, f32);
     f32 pos[2] __attribute__((aligned(16)));
     f32 v[2] __attribute__((aligned(16)));
-    s8 *idx = (s8 *)arg0 + 0x36C0;
+    s8 *idx = (void *)&((LifeSkillMenu *)arg0)->unk36C0;
     if (Input_IsRightPressed(0) != 0) {
         if (++*idx == 3) {
             *idx = 0;
@@ -768,7 +782,7 @@ void *LifeSkillMenu_FindPicture(u8 *arg0, u32 arg1, u32 arg2) {
         u8 k = i;
         if (arg2 == arg0[k * 8]) {
             arg0 += k * 8;
-            return ((LifeSkillMenu *)arg0)->unk4;
+            return *(void * *)((u8 *)((LifeSkillMenu *)arg0) + 0x4);
         }
     }
     return 0;

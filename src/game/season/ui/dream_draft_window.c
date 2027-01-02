@@ -297,9 +297,12 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 #pragma cplusplus on
 
 typedef struct DreamDraftWindow {
-    /* 0000 */ u8 pad0[0x158];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x154];
     /* 0158 */ s32 unk158;
-    /* 015C */ u8 pad15C[0x24];
+    /* 015C */ u8 pad15C[0x21];
+    /* 017D */ u8 unk17D;
+    /* 017E */ u8 pad17E[0x2];
     /* 0180 */ Obj5712E4 *unk180;
     /* 0184 */ Obj5712E4 *unk184;
     /* 0188 */ Obj5712E4 *unk188;
@@ -310,7 +313,7 @@ extern "C" void *DreamDraftWindow_Destroy(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     Vt570318 *o;
     if (arg0 != NULL) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_149F68);
+        ((DreamDraftWindow *)arg0)->vtable = ((u8 *)lbl_1_data_149F68);
         o = ((Vt570318 *)((DreamDraftWindow *)p)->unk180);
         if (o != NULL) {
             if (o != NULL) {
@@ -468,7 +471,7 @@ extern "C" s32 DreamDraftWindow_Build(S570F48 *self) {
 /* Shows the player details once the draft window has opened. */
 extern "C" s32 DreamDraftWindow_ShowOpenedContents(u8 *arg0) {
     s32 r = 0;
-    if (((DreamDraftWindow *)arg0)->unk158 == 2 && arg0[0x17D] == 0) {
+    if (((DreamDraftWindow *)arg0)->unk158 == 2 && ((DreamDraftWindow *)arg0)->unk17D == 0) {
         r = 1;
     }
     if (r != 0) {
@@ -493,7 +496,7 @@ extern "C" void Picture_GetLocalRect(void);
 
 /* Hides the draft details and resets the window size. */
 extern "C" void DreamDraftWindow_HideDraftContents(u8 *arg0) {
-    arg0[0x17D] = 1;
+    ((DreamDraftWindow *)arg0)->unk17D = 1;
     WindowBox_SetScale(arg0, 1.0f, 1.0f);
     (((DreamDraftWindow *)arg0)->unk188)->vf10(0);
     (((Obj5712E4 *)((DreamDraftWindow *)arg0)->unk18C))->vf10(0);

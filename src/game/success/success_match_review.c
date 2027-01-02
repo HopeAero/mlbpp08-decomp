@@ -1,5 +1,9 @@
 /* SuccessMatchReview, SuccessOrderBoard and SuccessVersus. Code from 0x2188C0 to 0x21B568 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_data.h"
+#include "game/success/success_order_board_data.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/screen.h"
@@ -277,8 +281,8 @@ extern void * gSuccessVersus[2];
 void SuccessOrderBoard_Init(void *arg0) {
     s32 i;
     s32 j;
-    u32 *p0 = (u32 *)((u8 *)arg0 + 0xF0);
-    u32 (*p1)[32] = (u32 (*)[32])((u8 *)arg0 + 0x254);
+    u32 *p0 = (u32 *)((SuccessOrderBoard *)arg0)->objF0;
+    u32 (*p1)[32] = (u32 (*)[32])(((SuccessOrderBoard *)arg0)->quad + 276);
 
     for (i = 0; i < 2; i++) {
         p0[i] = 0;
@@ -525,7 +529,7 @@ s32 SuccessOrderBoard_FadeBackground(void *arg0, s32 arg1) {
             p[0x4D6 / 2] = 0;
         }
     }
-    Node_SetAlpha((u8 *)arg0 + 0x140, 0.65f * ((f32)p[0x4D6 / 2] / 256.0f));
+    Node_SetAlpha(((SuccessOrderBoard *)arg0)->quad, 0.65f * ((f32)p[0x4D6 / 2] / 256.0f));
     return 0;
 }
 #pragma cplusplus on
@@ -592,7 +596,7 @@ extern "C" void SuccessOrderBoard_FillRow(void *arg0, s32 k) {
         n = lbl_1_bss_BA58[0x167 + k];
         q = (Q *)lbl_1_bss_BA58;
         if (n == 0) {
-            ((u8 *)p)[0x3C] = k;
+            ((SuccessOrderBoard *)p)->window.unk3C = k;
         } else {
             n--;
             n %= 40;
@@ -634,9 +638,9 @@ extern "C" void SuccessOrderBoard_FillRow(void *arg0, s32 k) {
         }
         if (n >= 0) {
             p->used[n] = 1;
-            q = (Q *)(lbl_1_bss_BA58 + 0x17C + n * 0x104);
+            q = (Q *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, mates) + n * 0x104);
         } else {
-            q = (Q *)(lbl_1_bss_BA58 + 0x17C);
+            q = (Q *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, mates));
         }
     }
     r = &p->r[k];
@@ -705,30 +709,30 @@ void SuccessMatchReview_FillBattingText(void);
 /* After a match works out what the player gained, or prepares the numbers of his play for the text. */
 void *SuccessMatchReview_Create(void *arg0, s32 arg1) {
     if (arg1 == 0) {
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D3E) = 0;
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D40) = 0;
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D42) = 0;
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D44) = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[5] = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[6] = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[7] = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[8] = 0;
         SuccessMatchReview_LearnAbilities(arg0);
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D46) = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[9] = 0;
         ((void (*)(void *))SuccessMatchReview_CheckBrokenBat)(arg0);
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D4C) = SuccessMatchReview_UpdateHittingZones(arg0);
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D4E) = SuccessMatchReview_CalcOpinion(arg0);
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[12] = SuccessMatchReview_UpdateHittingZones(arg0);
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[13] = SuccessMatchReview_CalcOpinion(arg0);
         ((struct { u8 f : 1; u8 rest : 7; } *)(lbl_1_bss_BA58 + 0x2C2D))->f = 0;
         SuccessMatchReview_CalcExperience(arg0);
     } else {
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D32) = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventResult = 0;
         SuccessMatchReview_CopyPitcherBatting(arg0);
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D3C) = 0;
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D3E) = 0;
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D40) = 0;
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D42) = 0;
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D44) = 0;
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D46) = 0;
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D48) = 0;
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D4A) = 0;
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D4C) = 0;
-        *(u16 *)(lbl_1_bss_BA58 + 0x2D4E) = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[4] = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[5] = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[6] = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[7] = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[8] = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[9] = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[10] = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[11] = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[12] = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[13] = 0;
         if (((u32 (*)(void *))SuccessMatchReview_DidPlay)(arg0) == 1) {
             if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
                 ((void (*)(void *))SuccessMatchReview_FillPitchingText)(arg0);
@@ -755,11 +759,11 @@ int SuccessMatchReview_Destroy(void *arg0_, int arg1) {
 void SuccessMatchReview_CopyPitcherBatting(void *arg0) {
     typedef struct { u8 a[0x10]; u8 v; } F10;
     u8 *d;
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = 0;
-    if (Player_GetMainPosition(lbl_1_bss_BA58) == 1 && *(u16 *)(lbl_1_bss_E820 + 4) != 0 && (((MatchState *)gMatch)->unk1A0AC)[0x1CB] == 0) {
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = 1;
+    *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, eventResult)) = 0;
+    if (Player_GetMainPosition(lbl_1_bss_BA58) == 1 && *(u16 *)(lbl_1_bss_E820 + 4) != 0 && (((MatchState *)gMatch)->unk1A0AC)[OFFSET_OF(Success, matchResult[103])] == 0) {
+        *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, eventResult)) = 1;
     }
-    if (*(s16 *)(lbl_1_bss_BA58 + 0x2D32) != 0) {
+    if (*(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, eventResult)) != 0) {
         d = ((MatchState *)gMatch)->unk1A0AC;
         d[0x194] = lbl_1_bss_E7C0[0x31];
         d[0x195] = lbl_1_bss_E7C0[0x6];
@@ -798,14 +802,14 @@ void SuccessMatchReview_CalcExperience(void *arg0) {
     if (((s32 (*)())SuccessMatchReview_DidPlay)(arg0) == 0) {
         return;
     }
-    if (lbl_1_bss_BA58[0x13F] == 0x47) {
-        if (lbl_1_bss_BA58[0x2C49] == 9) {
+    if (((SuccessState *)lbl_1_bss_BA58)->rival == 0x47) {
+        if (((SuccessState *)lbl_1_bss_BA58)->month == 9) {
             kind = 3;
         } else {
             kind = 2;
         }
     } else {
-        kind = lbl_1_bss_BA58[0x13F] == 0x4C;
+        kind = ((SuccessState *)lbl_1_bss_BA58)->rival == 0x4C;
     }
     v = ((s8 *)lbl_1_rodata_1A440)[kind * 2];
     up = 0;
@@ -822,20 +826,20 @@ void SuccessMatchReview_CalcExperience(void *arg0) {
     if (up == 0) {
         v += ((s8 *)lbl_1_rodata_1A440)[kind * 2 + 1];
     }
-    if (lbl_1_bss_BA58[0x13D] == 1) {
+    if (((SuccessState *)lbl_1_bss_BA58)->unk13D == 1) {
         v += v * 20 / 100;
-    } else if (lbl_1_bss_BA58[0x13D] == 2) {
+    } else if (((SuccessState *)lbl_1_bss_BA58)->unk13D == 2) {
         v += v * 10 / 100;
     }
-    if (kind == 0 && lbl_1_bss_BA58[0x2C48] == 1) {
+    if (kind == 0 && ((SuccessState *)lbl_1_bss_BA58)->year == 1) {
         v /= 2;
     }
-    v += *(s16 *)(lbl_1_bss_BA58 + 0x2D4E);
+    v += ((SuccessState *)lbl_1_bss_BA58)->eventValues[13];
     if (v < 0) {
         v = 1;
     }
     *(s16 *)&lbl_1_bss_93F6 = v;
-    if (((struct { u8 a : 1, b : 1, c : 6; } *)(lbl_1_bss_BA58 + 0x13A))->b != 0) {
+    if (((struct { u8 a : 1, b : 1, c : 6; } *)(&((SuccessState *)lbl_1_bss_BA58)->ailments))->b != 0) {
         *(s16 *)&lbl_1_bss_93F6 = *(s16 *)&lbl_1_bss_93F6 / 2;
     }
     *(s16 *)&lbl_1_bss_93F8 = v;
@@ -938,7 +942,7 @@ s32 SuccessMatchReview_RollAbility(void *arg0, s32 idx, u32 kind) {
     s32 t5;
     s32 t6;
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
-        if (lbl_1_bss_BA58[0x2C48] != 2 && lbl_1_bss_BA58[0x2C49] != 9) {
+        if (((SuccessState *)lbl_1_bss_BA58)->year != 2 && ((SuccessState *)lbl_1_bss_BA58)->month != 9) {
             flag = 1;
         }
     } else if (d[0x195] == 0) {
@@ -1288,11 +1292,11 @@ v += d[0x1CB] * 2;
     if (v <= 0) {
         return 0;
     }
-    v += lbl_1_bss_BA58[idx + 0x146];
+    v += lbl_1_bss_BA58[idx + OFFSET_OF(SuccessState, unk146)];
     if (v >= 100) {
         v = 100;
     }
-    lbl_1_bss_BA58[idx + 0x146] = v;
+    lbl_1_bss_BA58[idx + OFFSET_OF(SuccessState, unk146)] = v;
     if (v >= 100) {
         return 1;
     }
@@ -1514,7 +1518,7 @@ s32 SuccessMatchReview_CalcOpinion(void *arg0) {
                 v -= ((u8 *)&lbl_1_bss_E820)[10];
             }
         }
-        lbl_1_bss_BA58[0x2CF4] = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->unk2CF4 = 0;
     } else {
         v = x[0x195] * 2;
         if (x[0x196] == 0 && v > 6) {
@@ -1529,11 +1533,11 @@ s32 SuccessMatchReview_CalcOpinion(void *arg0) {
         v += x[0x19D];
         v -= x[0x19E];
         v += x[0x19F];
-        lbl_1_bss_BA58[0x2CF4] = x[0x196];
+        ((SuccessState *)lbl_1_bss_BA58)->unk2CF4 = x[0x196];
     }
-    if (lbl_1_bss_BA58[0x13D] == 1) {
+    if (lbl_1_bss_BA58[OFFSET_OF(SuccessState, unk13D)] == 1) {
         v += v * 20 / 100;
-    } else if (lbl_1_bss_BA58[0x13D] == 2) {
+    } else if (lbl_1_bss_BA58[OFFSET_OF(SuccessState, unk13D)] == 2) {
         v += v * 10 / 100;
     }
     if (f == 1) {
@@ -1545,21 +1549,21 @@ s32 SuccessMatchReview_CalcOpinion(void *arg0) {
     } else {
         m = 50;
     }
-    if (lbl_1_bss_BA58[0x2C48] >= 2) {
+    if (((SuccessState *)lbl_1_bss_BA58)->year >= 2) {
         m -= 10;
     }
     r = v * m / 100;
     lim = 30;
-    if (lbl_1_bss_BA58[0x2C48] == 2 && lbl_1_bss_BA58[0x2C49] >= 8 && lbl_1_bss_BA58[0x13D] != 1 && *(s16 *)(lbl_1_bss_BA58 + 0x2A32) + 30 < 80) {
-        lim = 90 - *(s16 *)(lbl_1_bss_BA58 + 0x2A32);
+    if (((SuccessState *)lbl_1_bss_BA58)->year == 2 && ((SuccessState *)lbl_1_bss_BA58)->month >= 8 && lbl_1_bss_BA58[OFFSET_OF(SuccessState, unk13D)] != 1 && ((SuccessState *)lbl_1_bss_BA58)->ratings[1] + 30 < 80) {
+        lim = 90 - ((SuccessState *)lbl_1_bss_BA58)->ratings[1];
     }
     if (r < 0) {
         r = 0;
     } else if (r > lim) {
         r = lim;
     }
-    if (lbl_1_bss_BA58[0x2C48] == 2 && lbl_1_bss_BA58[0x2C49] == 9 && lbl_1_bss_BA58[0x13D] == 1 && *(s16 *)(lbl_1_bss_BA58 + 0x2A32) + r < 80) {
-        r = 80 - *(s16 *)(lbl_1_bss_BA58 + 0x2A32);
+    if (((SuccessState *)lbl_1_bss_BA58)->year == 2 && ((SuccessState *)lbl_1_bss_BA58)->month == 9 && lbl_1_bss_BA58[OFFSET_OF(SuccessState, unk13D)] == 1 && ((SuccessState *)lbl_1_bss_BA58)->ratings[1] + r < 80) {
+        r = 80 - ((SuccessState *)lbl_1_bss_BA58)->ratings[1];
     }
     return r;
 }
@@ -1569,12 +1573,12 @@ void SuccessMatchReview_FillPitchingText(void) {
     u8 *p;
     u8 v;
     s32 total;
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D3C) = 1;
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D3E) = lbl_1_bss_E820[8] / 3;
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D40) = lbl_1_bss_E820[8] % 3;
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D42) = lbl_1_bss_E820[0xA];
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D44) = lbl_1_bss_E820[0x10];
-    if (*(s16 *)(lbl_1_bss_BA58 + 0x2D32) != 0) {
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[4] = 1;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[5] = lbl_1_bss_E820[8] / 3;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[6] = lbl_1_bss_E820[8] % 3;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[7] = lbl_1_bss_E820[0xA];
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[8] = lbl_1_bss_E820[0x10];
+    if (((SuccessState *)lbl_1_bss_BA58)->eventResult != 0) {
         return;
     }
     p = ((MatchState *)gMatch)->unk1A0AC;
@@ -1582,27 +1586,27 @@ void SuccessMatchReview_FillPitchingText(void) {
     if (v == 0 && p[0x1CC] == 0 && p[0x1CE] == 0) {
         return;
     }
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D46) = v / 3;
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D48) = v % 3;
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D4A) = p[0x1CF];
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[9] = v / 3;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[10] = v % 3;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[11] = p[0x1CF];
     total = p[0x1C8];
     total += p[0x1C9];
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D4C) = total;
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D4E) = 1;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[12] = total;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[13] = 1;
 }
 
 /* Prepares at bats, hits, home runs and runs batted in for the text. */
 void SuccessMatchReview_FillBattingText(void) {
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D3C) = 2;
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D3E) = lbl_1_bss_E7C0[6];
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D3E) -= lbl_1_bss_E7C0[0xF] + lbl_1_bss_E7C0[0x10];
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D3E) -= lbl_1_bss_E7C0[0xD] + lbl_1_bss_E7C0[0xE];
-    if (*(s16 *)(lbl_1_bss_BA58 + 0x2D3E) < 0) {
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D3E) = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[4] = 2;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[5] = lbl_1_bss_E7C0[6];
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[5] -= lbl_1_bss_E7C0[0xF] + lbl_1_bss_E7C0[0x10];
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[5] -= lbl_1_bss_E7C0[0xD] + lbl_1_bss_E7C0[0xE];
+    if (((SuccessState *)lbl_1_bss_BA58)->eventValues[5] < 0) {
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[5] = 0;
     }
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D40) = lbl_1_bss_E7C0[7];
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D42) = lbl_1_bss_E7C0[0xA];
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D44) = lbl_1_bss_E7C0[0xB];
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[6] = lbl_1_bss_E7C0[7];
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[7] = lbl_1_bss_E7C0[0xA];
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[8] = lbl_1_bss_E7C0[0xB];
 }
 
 /* Opens the screen with the two teams face to face. */

@@ -1,5 +1,7 @@
 /* LookPreview, RosterList and SeasonRoster. Code from 0x105EE4 to 0x107F88 of ovl_main. */
 #include "common.h"
+#include "game/edit/roster_list_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
@@ -533,7 +535,8 @@ static inline f32 *Vec4f_Set10612C(f32 *v, const f32 &x, const f32 &y, const f32
 }
 
 typedef struct LookPreview {
-    /* 0000 */ u8 pad0[0xE0];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xDC];
     /* 00E0 */ u8 objE0[0x100];
     /* 01E0 */ u8 obj1E0[0x2C0];
     /* 04A0 */ u8 obj4A0[0x40];
@@ -564,7 +567,8 @@ typedef struct LookPreview {
     /* 6BC4 */ f32 unk6BC4;
     /* 6BC8 */ f32 unk6BC8;
     /* 6BCC */ u8 unk6BCC;
-    /* 6BCD */ u8 pad6BCD[0x3];
+    /* 6BCD */ u8 unk6BCD;
+    /* 6BCE */ u8 pad6BCE[0x2];
     /* 6BD0 */ f32 unk6BD0;
     /* 6BD4 */ f32 unk6BD4;
     /* 6BD8 */ f32 unk6BD8;
@@ -586,7 +590,7 @@ typedef struct LookPreview {
 /* Creates the window that shows the player while his look or his form is chosen. */
 extern "C" void *LookPreview_Create(u8 *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_19B20);
+    ((LookPreview *)arg0)->vtable = ((u8 *)lbl_1_data_19B20);
     Scene_Init(((LookPreview *)arg0)->objE0);
     Camera_Create(((LookPreview *)arg0)->obj1E0);
     AmbientLight_Init(((LookPreview *)arg0)->obj4A0);
@@ -623,7 +627,7 @@ extern "C" void *LookPreview_Create(u8 *arg0) {
 /* Puts away the window that shows the player and frees its files. */
 extern "C" void *LookPreview_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_19B20);
+        ((LookPreview *)arg0)->vtable = ((u8 *)lbl_1_data_19B20);
         MotionFiles_Get();
         if (MotionFiles_HasMemory() != 0) {
             MotionFiles_Get();
@@ -903,15 +907,15 @@ extern "C" void LookPreview_PlaceHeldBat(u8 *);
 /* Waits until the player's face, uniform and form are loaded and then shows him. */
 extern "C" void LookPreview_WaitReady(u8 *arg0) {
     if (Model_IsFaceSet(((LookPreview *)arg0)->unk6AC0) != 0 && Model_IsUniformSet(((LookPreview *)arg0)->unk6AC0) != 0) {
-        if (arg0[0x6BA4] != 0) {
+        if (((LookPreview *)arg0)->unk6BA4 != 0) {
             if (((LookPreview *)arg0)->unk6BA0 == 0) {
                 MenuBatterAnim_Update((Unk11AA64 *)(((LookPreview *)arg0)->obj6AC4));
-                if (((s32 (*)(u8 *))MenuBatterAnim_IsLoaded)(arg0 + 0x6AC4) != 0) {
+                if (((s32 (*)(u8 *))MenuBatterAnim_IsLoaded)((u8 *)&((LookPreview *)arg0)->vtable + OFFSET_OF(LookPreview, obj6AC4)) != 0) {
                     ((LookPreview *)arg0)->unk6B98 = 4;
                 }
             } else if (((LookPreview *)arg0)->unk6BA0 == 1) {
                 MenuPitcherAnim_Update((Unk11E548 *)(((LookPreview *)arg0)->obj6B2C));
-                if (((s32 (*)(u8 *))MenuPitcherAnim_IsLoaded)(arg0 + 0x6B2C) != 0) {
+                if (((s32 (*)(u8 *))MenuPitcherAnim_IsLoaded)((u8 *)&((LookPreview *)arg0)->vtable + OFFSET_OF(LookPreview, obj6B2C)) != 0) {
                     ((LookPreview *)arg0)->unk6B98 = 4;
                 }
             }
@@ -920,9 +924,9 @@ extern "C" void LookPreview_WaitReady(u8 *arg0) {
         }
     }
     if (((LookPreview *)arg0)->unk6B98 == 4) {
-        arg0[0xC04] = 1;
+        ((LookPreview *)arg0)->unkC04 = 1;
         (((V1073A4 *)((LookPreview *)arg0)->unk6AC0))->vf10(1);
-        if (arg0[0x6BA4] == 0) {
+        if (((LookPreview *)arg0)->unk6BA4 == 0) {
             LookPreview_PlaceHeldBat(arg0);
         }
     }
@@ -957,7 +961,7 @@ extern "C" void LookPreview_UpdateView(u8 *self) {
     pos.y = ((LookPreview *)self)->unk6BC0 + Pane_GetWorldY(((LookPreview *)self)->unk6BB4);
     pos.w = ((LookPreview *)self)->unk6BC8 + Pane_GetWorldY(((LookPreview *)self)->unk6BB4);
     Pane_SetRect(self, &pos);
-    if (self[0x6C00] != 0) {
+    if (((LookPreview *)self)->unk6C00 != 0) {
         V3_1069A0 d __attribute__((aligned(16)));
         d.x = (((LookPreview *)self)->unk6BF4 - ((LookPreview *)self)->unk6BD4) / 16.0f;
         d.y = (((LookPreview *)self)->unk6BF8 - ((LookPreview *)self)->unk6BE4) / 16.0f;
@@ -966,7 +970,7 @@ extern "C" void LookPreview_UpdateView(u8 *self) {
         ((LookPreview *)self)->unk6BE4 += d.y;
         ((LookPreview *)self)->unk6BF0 += d.z;
         if (d.x < 0.1f && d.x > -0.1f && d.y < 0.1f && d.y > -0.1f && d.z < 0.1f && d.z > -0.1f) {
-            self[0x6C00] = 0;
+            ((LookPreview *)self)->unk6C00 = 0;
         }
     } else if (0.0f != ((LookPreview *)self)->unk6C0C) {
         ((LookPreview *)self)->unk6BE4 += ((LookPreview *)self)->unk6C0C;
@@ -996,7 +1000,7 @@ extern "C" void LookPreview_UpdateView(u8 *self) {
     Mtx_GetTranslation(&t, &m);
     Camera_SetEye(((LookPreview *)self)->obj1E0, (f32 *)&t);
     Camera_SetTarget(((LookPreview *)self)->obj1E0, (f32 *)((u8 *)&((LookPreview *)self)->unk6BD0));
-    if (self[0x6BA4] != 0) {
+    if (((LookPreview *)self)->unk6BA4 != 0) {
         switch (((LookPreview *)self)->unk6BA0) {
         case 0:
             MenuBatterAnim_Update((Unk11AA64 *)(((LookPreview *)self)->obj6AC4));
@@ -1113,7 +1117,7 @@ extern "C" void LookPreview_ShowPart(u8 *arg0, s32 arg1) {
     ((LookPreview *)arg0)->unk6BFC = y;
     ((LookPreview *)arg0)->unk6BF4 = x;
     ((LookPreview *)arg0)->unk6BF8 = center;
-    arg0[0x6C00] = 1;
+    ((LookPreview *)arg0)->unk6C00 = 1;
     ((LookPreview *)arg0)->unk6C0C = radius / 90.0f;
     ((LookPreview *)arg0)->unk6C04 = center - radius;
     ((LookPreview *)arg0)->unk6C08 = center + radius;
@@ -1121,8 +1125,8 @@ extern "C" void LookPreview_ShowPart(u8 *arg0, s32 arg1) {
 
 /* Chooses the bat the player shows in his hand. */
 extern "C" void LookPreview_SetHeldBat(u8 *arg0, s32 arg1) {
-    arg0[0x6BCC] = 1;
-    arg0[0x6BCD] = arg1;
+    ((LookPreview *)arg0)->unk6BCC = 1;
+    ((LookPreview *)arg0)->unk6BCD = arg1;
 }
 #pragma cplusplus on
 extern "C" {
@@ -1135,13 +1139,13 @@ Mtx1069A0 Mtx_Concat3(const Mtx1069A0 *, const Mtx1069A0 *);
 /* Puts the bat in the hand of the player who is standing. */
 extern "C" void LookPreview_PlaceHeldBat(u8 *self) {
     s32 bone;
-    if (self[0x6BCC] != 0) {
+    if (((LookPreview *)self)->unk6BCC != 0) {
         Mtx1069A0 rot __attribute__((aligned(16)));
         Mtx1069A0 m __attribute__((aligned(16)));
         V4_1069A0 pos __attribute__((aligned(16)));
         V4_1069A0 v __attribute__((aligned(16)));
         BatModel_Attach(((LookPreview *)self)->obj5A0, (s32)ModelSet_GetPreviewBatLayer(((LookPreview *)self)->objC10), (s32)ModelSet_GetShadowLayer(((LookPreview *)self)->objC10), 0);
-        BatModel_SetType(((LookPreview *)self)->obj5A0, self[0x6BCD]);
+        BatModel_SetType(((LookPreview *)self)->obj5A0, ((LookPreview *)self)->unk6BCD);
         if ((((LookPreview *)self)->unk6BB0)[0x6F] == 1) {
             BatModel_SetSide(((LookPreview *)self)->obj5A0, 1);
             bone = 0x10;
@@ -1160,7 +1164,7 @@ extern "C" void LookPreview_PlaceHeldBat(u8 *self) {
         pos.z += 3.0f;
         Mtx_SetTranslation(&m, &pos);
         BatModel_SetTransform(((LookPreview *)self)->obj5A0, &m);
-        self[0x6BCC] = 0;
+        ((LookPreview *)self)->unk6BCC = 0;
     }
 }
 #pragma cplusplus reset
@@ -1171,18 +1175,18 @@ extern "C" void LookPreview_ShowBattingForm(u8 *arg0, u32 arg1) {
     if (p != 0) {
         MenuBatterAnim_SetModel(((LookPreview *)arg0)->obj6AC4, p);
         if ((((LookPreview *)arg0)->unk6BB0)[0x70] == 1) {
-            Anim_SetMoverMirrored((s32 *)(arg0 + 0x6AC4), 1);
+            Anim_SetMoverMirrored((s32 *)((u8 *)&((LookPreview *)arg0)->vtable + OFFSET_OF(LookPreview, obj6AC4)), 1);
             MenuBatterModel_SetSide(((LookPreview *)arg0)->obj25A0, 1);
         } else {
-            Anim_SetMoverMirrored((s32 *)(arg0 + 0x6AC4), 0);
+            Anim_SetMoverMirrored((s32 *)((u8 *)&((LookPreview *)arg0)->vtable + OFFSET_OF(LookPreview, obj6AC4)), 0);
             MenuBatterModel_SetSide(((LookPreview *)arg0)->obj25A0, 0);
         }
         ((V1073A4 *)(((LookPreview *)arg0)->obj5A0))->vf10(0);
-        MenuBatterAnim_SetForm(arg0 + 0x6AC4, arg1, 0);
-        MenuBatterAnim_StartDemo(arg0 + 0x6AC4);
+        MenuBatterAnim_SetForm(arg0 + OFFSET_OF(LookPreview, obj6AC4), arg1, 0);
+        MenuBatterAnim_StartDemo(arg0 + OFFSET_OF(LookPreview, obj6AC4));
         MenuBatterModel_SetBatType(((LookPreview *)arg0)->unk6AC0, ((LookPreview *)arg0)->unkC00);
     }
-    arg0[0x6BA4] = 1;
+    ((LookPreview *)arg0)->unk6BA4 = 1;
     ((LookPreview *)arg0)->unk6BA8 = arg1;
 }
 
@@ -1193,16 +1197,16 @@ extern "C" void LookPreview_ShowPitchingForm(u8 *arg0, u32 arg1) {
     if (p != 0) {
         MenuPitcherAnim_SetModel(((LookPreview *)arg0)->obj6B2C, p);
         if ((((LookPreview *)arg0)->unk6BB0)[0x6F] == 1) {
-            Anim_SetMoverMirrored((s32 *)(arg0 + 0x6B2C), 1);
+            Anim_SetMoverMirrored((s32 *)((u8 *)&((LookPreview *)arg0)->vtable + OFFSET_OF(LookPreview, obj6B2C)), 1);
             MenuBatterModel_SetSide(((LookPreview *)arg0)->obj4830, 1);
         } else {
-            Anim_SetMoverMirrored((s32 *)(arg0 + 0x6B2C), 0);
+            Anim_SetMoverMirrored((s32 *)((u8 *)&((LookPreview *)arg0)->vtable + OFFSET_OF(LookPreview, obj6B2C)), 0);
             MenuBatterModel_SetSide(((LookPreview *)arg0)->obj4830, 0);
         }
-        MenuPitcherAnim_SetForm(arg0 + 0x6B2C, arg1, 0);
-        MenuPitcherAnim_StartDemo(arg0 + 0x6B2C);
+        MenuPitcherAnim_SetForm(arg0 + OFFSET_OF(LookPreview, obj6B2C), arg1, 0);
+        MenuPitcherAnim_StartDemo(arg0 + OFFSET_OF(LookPreview, obj6B2C));
     }
-    arg0[0x6BA4] = 1;
+    ((LookPreview *)arg0)->unk6BA4 = 1;
     ((LookPreview *)arg0)->unk6BAC = arg1;
 }
 #pragma optimize_for_size reset
@@ -1345,6 +1349,12 @@ void* SeasonRoster_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { RosterList_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
+typedef struct SeasonRoster {
+    /* 0000 */ u8 pad0[0x278C];
+    /* 278C */ s32 unk278C;
+    /* 2790 */ u8 pad2790[0x2C];
+    /* 27BC */ u8 unk27BC;
+} SeasonRoster;
 #pragma cplusplus on
 extern "C" u8 Roster_GetSlotPitcherRole(void *);
 extern "C" u8 Roster_GetSlotLevel(void *);
@@ -1354,11 +1364,11 @@ extern "C" void SeasonRoster_FindRotation(u8 *arg0, void *arg1) {
     s32 n;
     s32 i;
     s32 j;
-    if (*(s32 *)(arg0 + 0x278C) > 0) {
+    if (((SeasonRoster *)arg0)->unk278C > 0) {
         n = Rotation_GetCount(arg1);
         for (i = 0; i < n; i++) {
             u16 id = Rotation_GetPitcher(arg1, i);
-            for (j = 0; j < *(s32 *)(arg0 + 0x278C); j++) {
+            for (j = 0; j < ((SeasonRoster *)arg0)->unk278C; j++) {
                 void *a = ((V10790C *)arg0)->vf18(arg1, j);
                 if (id == Roster_GetSlotPlayerId(a) && Roster_GetSlotPitcherRole(a) == 0 && Roster_GetSlotLevel(a) == 1) {
                     arg0[i + 0x2790] = j;
@@ -1366,7 +1376,7 @@ extern "C" void SeasonRoster_FindRotation(u8 *arg0, void *arg1) {
                 }
             }
         }
-        arg0[0x27BC] = n;
+        ((SeasonRoster *)arg0)->unk27BC = n;
     }
 }
 #pragma use_lmw_stmw reset
@@ -1421,6 +1431,10 @@ void fn_1_107AB8(void *arg0, void *arg1) {
     RosterList_Fill(arg0);
 }
 
+typedef struct LeagueRoster {
+    /* 0000 */ u8 pad0[0x27BC];
+    /* 27BC */ u8 unk27BC;
+} LeagueRoster;
 #pragma use_lmw_stmw on
 /* Finds which players of the list are the starters of a League team, in the order of the rotation. */
 void LeagueRoster_FindRotation(u8 *arg0, void *arg1) {
@@ -1443,7 +1457,7 @@ void LeagueRoster_FindRotation(u8 *arg0, void *arg1) {
             }
         }
     }
-    arg0[0x27BC] = n;
+    ((LeagueRoster *)arg0)->unk27BC = n;
 }
 #pragma use_lmw_stmw reset
 /* Tells which player is in one place of a League team. */
@@ -1518,7 +1532,7 @@ public:
 
 /* Puts away a list of the players of a team. */
 void* RosterList_Destroy(void* arg0, int arg1) {
-    if (arg0 != 0) { __destroy_arr((u8*)arg0 + 4, Player_Destroy, 0xE4, 0x2C); if (arg1 > 0) Memory_Delete(arg0); }
+    if (arg0 != 0) { __destroy_arr(((RosterList *)arg0)->obj4, Player_Destroy, 0xE4, 0x2C); if (arg1 > 0) Memory_Delete(arg0); }
     return arg0;
 }
 
@@ -1580,22 +1594,22 @@ void* fn_1_107E2C(void* arg0, void* arg1) {
 /* Gives the unpacked players of the list. */
 s32 RosterList_GetPlayers(void *arg0_) {
     s32 arg0 = (s32)arg0_;
-    return arg0 + 4;
+    return arg0 + OFFSET_OF(RosterList, obj4);
 }
 
 /* Tells how many players the list has. */
 s32 RosterList_GetCount(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x278C);
+    return *(s32 *)((RosterList *)arg0)->obj278C;
 }
 
 /* Gives the places of the list where the starters are, in the order they pitch. */
 u8 *RosterList_GetRotation(u8 *arg0) {
-    return arg0 + 0x2790;
+    return ((RosterList *)arg0)->obj2790;
 }
 
 /* Gives how many starters the rotation has. */
 u8 *RosterList_GetRotationCount(u8 *arg0) {
-    return arg0 + 0x27BC;
+    return ((RosterList *)arg0)->obj27BC;
 }
 #pragma use_lmw_stmw on
 /* Makes the list of the starting pitchers of a team; if it has none, takes its best pitcher. */

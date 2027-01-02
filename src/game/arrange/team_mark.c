@@ -1,5 +1,6 @@
 /* TeamMark, TeamNameMenu and Arrange. Code from 0x493F8 to 0x4B6E0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -30,31 +31,12 @@
 #include "game/ui/team_logo.h"
 
 /* Team Mark: 0x500 bytes. */
-typedef struct TeamMark {
-    u8 pad0[0xDC];
-    /* 0DC */ s32 unkDC;
-    u8 padE0[0x100];
-    /* 1E0 */ u32 unk1E0;
-    /* 1E4 */ s32 unk1E4;
-    /* 1E8 */ u8 unk1E8;
-    u8 pad1E9[0x1E7];
-    /* 3D0 */ s32 unk3D0;
-    /* 3D4 */ void *unk3D4;
-    /* 3D8 */ s32 unk3D8;
-    u8 pad3DC[0x104];
-    /* 4E0 */ s32 unk4E0;
-    /* 4E4 */ void *unk4E4;
-    u8 pad4E8[0x4];
-    /* 4EC */ void *unk4EC;
-    /* 4F0 */ void *unk4F0;
-    /* 4F4 */ u32 unk4F4;
-    u8 pad4F8[0x4];
-    /* 4FC */ void *unk4FC;
-} TeamMark;
+#include "game/arrange/team_mark_data.h"
 
 /* Team Name Menu: 0x2D10 bytes. */
 typedef struct TeamNameMenu {
-    u8 pad0[0x2B50];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B4C];
     /* 2B50 */ void *cursorFrame;
     /* 2B54 */ void *unk2B54;
     /* 2B58 */ void *unk2B58;
@@ -158,17 +140,17 @@ extern "C" void TeamMark_Build(u8 *arg0) {
 
     if (self->unkDC != -1) {
         Ids2 ids = lbl_1_rodata_3008;
-        Screen_AttachNode((u8 *)self + 0xE0, (u8 *)self);
-        Pane_SetRoot((u8 *)self + 0xE0, 0);
-        Picture_Load((u8 *)self + 0xE0, FILE_env_team_logo_bg, ids.v[TeamMark_GetBackground((u8 *)self)]);
+        Screen_AttachNode(((TeamMark *)self)->objE0, (u8 *)self);
+        Pane_SetRoot(((TeamMark *)self)->objE0, 0);
+        Picture_Load(((TeamMark *)self)->objE0, FILE_env_team_logo_bg, ids.v[TeamMark_GetBackground((u8 *)self)]);
     } else if (self->unk1E8 != 0) {
-        Screen_AttachNode((u8 *)self + 0xE0, (u8 *)self);
-        Pane_SetRoot((u8 *)self + 0xE0, 0);
-        Picture_Load((u8 *)self + 0xE0, FILE_env_team_logo_bg, 0x40004748);
-        ((VObj4B584 *)((u8 *)self + 0xE0))->v10(0);
+        Screen_AttachNode(((TeamMark *)self)->objE0, (u8 *)self);
+        Pane_SetRoot(((TeamMark *)self)->objE0, 0);
+        Picture_Load(((TeamMark *)self)->objE0, FILE_env_team_logo_bg, 0x40004748);
+        ((VObj4B584 *)((u8 *)self + OFFSET_OF(TeamMark, objE0)))->v10(0);
     }
-    Screen_AttachNode((u8 *)self + 0x1F0, (u8 *)self);
-    Pane_SetRoot((u8 *)self + 0x1F0, 0);
+    Screen_AttachNode(((TeamMark *)self)->obj1F0, (u8 *)self);
+    Pane_SetRoot(((TeamMark *)self)->obj1F0, 0);
     TeamMark_BuildMark((u8 *)self);
     TeamMark_BuildInitial((u8 *)self);
     TeamMark_BuildLogo((u8 *)self);
@@ -178,7 +160,7 @@ extern "C" void TeamMark_Build(u8 *arg0) {
     if (self->unkDC != -1) {
         Ids2 ids2 = lbl_1_rodata_3010;
         Layout_LoadPoint(v, FILE_env_arrange_teamflag, ids2.v[TeamMark_GetBackground((u8 *)self)]);
-        Pane_SetPos((u8 *)self + 0x1F0, v);
+        Pane_SetPos(((TeamMark *)self)->obj1F0, v);
         TeamMark_ShowEmpty((u8 *)self, 0);
     }
 }
@@ -201,13 +183,13 @@ void TeamMark_BuildMark(u8 *arg0) {
     TeamMark *self = (TeamMark *)arg0;
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
-    Screen_AttachNode((u8 *)self + 0x3E0, (u8 *)self + 0x1F0);
-    Pane_SetRoot((u8 *)self + 0x3E0, 0);
+    Screen_AttachNode(((TeamMark *)self)->obj3E0, ((TeamMark *)self)->obj1F0);
+    Pane_SetRoot(((TeamMark *)self)->obj3E0, 0);
     Layout_LoadPoint(v, FILE_env_arrange_teamflag, 0x4001737C);
-    Pane_SetPos((u8 *)self + 0x3E0, v);
-    Picture_SetAutoPos((u8 *)self + 0x3E0, 0);
+    Pane_SetPos(((TeamMark *)self)->obj3E0, v);
+    Picture_SetAutoPos(((TeamMark *)self)->obj3E0, 0);
     self->unk4E0 = 1;
-    self->unk4E4 = (u8 *)self + 0x4E8;
+    self->unk4E4 = (u8 *)&((TeamMark *)self)->unk4E8;
 }
 
 /* Creates the letter of the icon of a team. */
@@ -216,7 +198,7 @@ void TeamMark_BuildInitial(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     void *p;
     Math_ClearVec4(v);
-    p = TeamInitial_CreateIn((u8 *)self + 0x1F0, 0);
+    p = TeamInitial_CreateIn(((TeamMark *)self)->obj1F0, 0);
     self->unk4EC = p;
     Pane_SetRoot(p, 0);
     Layout_LoadPoint(v, FILE_env_arrange_teamflag, 0x40017374);
@@ -227,7 +209,7 @@ void TeamMark_BuildInitial(u8 *arg0) {
 void TeamMark_BuildLogo(u8 *arg0) {
     TeamMark *self = (TeamMark *)arg0;
     f32 v[4] __attribute__((aligned(16)));
-    u8 *sub = (u8 *)self + 0x1F0;
+    u8 *sub = ((TeamMark *)self)->obj1F0;
     Math_ClearVec4(v);
     if (self->unk1E8 != 0) {
         self->unk4FC = TeamLogo_CreateOtherIn(sub);
@@ -246,13 +228,13 @@ void TeamMark_BuildStateMark(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
     self->unk3D0 = 1;
-    self->unk3D4 = (u8 *)self + 0x3D8;
-    Screen_AttachNode((u8 *)self + 0x2D0, (u8 *)self + 0x1F0);
-    Pane_SetRoot((u8 *)self + 0x2D0, 0);
-    Picture_Load((u8 *)self + 0x2D0, FILE_env_arrange_teamflag, 0x400169D8);
+    self->unk3D4 = (u8 *)&((TeamMark *)self)->unk3D8;
+    Screen_AttachNode(((TeamMark *)self)->obj2D0, ((TeamMark *)self)->obj1F0);
+    Pane_SetRoot(((TeamMark *)self)->obj2D0, 0);
+    Picture_Load(((TeamMark *)self)->obj2D0, FILE_env_arrange_teamflag, 0x400169D8);
     Layout_LoadPoint(v, FILE_env_arrange_teamflag, 0x40017378);
-    Pane_SetPos((u8 *)self + 0x2D0, v);
-    Picture_SetPalettes((u8 *)self + 0x2D0, (u8 *)self + 0x3D0);
+    Pane_SetPos(((TeamMark *)self)->obj2D0, v);
+    Picture_SetPalettes(((TeamMark *)self)->obj2D0, (u8 *)&((TeamMark *)self)->unk3D0);
 }
 
 extern void *NumberText_Create(void *, s32, s32);
@@ -264,7 +246,7 @@ void TeamMark_BuildNumber(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     void *p;
     Math_ClearVec4(v);
-    p = NumberText_Create((u8 *)self + 0x1F0, 1, 0x10);
+    p = NumberText_Create(((TeamMark *)self)->obj1F0, 1, 0x10);
     self->unk4F0 = p;
     Pane_SetRoot(p, 0);
     NumberText_SetAlign(self->unk4F0, 1);
@@ -344,8 +326,8 @@ void TeamMark_SetMark(void *arg0, u32 arg1) {
     if (arg1 <= 0x25) {
         ((TeamMark *)arg0)->unk4F4 = arg1;
         ids = lbl_1_rodata_3030;
-        Picture_Load((u8 *)arg0 + 0x3E0, FILE_env_arrange_teamflag, ids.v[arg1]);
-        Picture_SetPalettes((u8 *)arg0 + 0x3E0, (u8 *)arg0 + 0x4E0);
+        Picture_Load(((TeamMark *)arg0)->obj3E0, FILE_env_arrange_teamflag, ids.v[arg1]);
+        Picture_SetPalettes(((TeamMark *)arg0)->obj3E0, (u8 *)&((TeamMark *)arg0)->unk4E0);
         TeamMark_SetMode(arg0, 0);
     }
 }
@@ -357,7 +339,7 @@ extern "C" s32 TeamMark_GetMode(void *);
 extern "C" void TeamMark_SetColor(void *a, s32 b) {
     u8 *p = (u8 *)a;
     if ((u32)b <= 3 && TeamMark_GetMode(a) == 0) {
-        *(s32 *)(p + 0x4F8) = b;
+        ((TeamMark *)p)->unk4F8 = b;
         s32 t0[4] = {0x40003f80, 0x400286a0, 0x400286e0, 0x40028720};
         s32 t1[4] = {0x40007280, 0x40028b20, 0x40028b60, 0x40028ba0};
         s32 t2[4] = {0x4000d000, 0x40029360, 0x400293a0, 0x400293e0};
@@ -397,8 +379,8 @@ extern "C" void TeamMark_SetColor(void *a, s32 b) {
         s32 t36[4] = {0x40016080, 0x40016080, 0x40016080, 0x40016080};
         s32 t37[4] = {0x40016900, 0x40016900, 0x40016900, 0x40016900};
         s32 *list[38] = {t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19, t20, t21, t22, t23, t24, t25, t26, t27, t28, t29, t30, t31, t32, t33, t34, t35, t36, t37};
-        ((void (*)(void *, void *))Picture_SetPalettes)(p + 0x3E0, p + 0x4E0);
-        *(s32 *)(p + 0x4E8) = (s32)FileData_LoadPalette(FILE_env_arrange_teamflag, list[*(s32 *)(p + 0x4F4)][*(s32 *)(p + 0x4F8)]);
+        ((void (*)(void *, void *))Picture_SetPalettes)(((TeamMark *)p)->obj3E0, (u8 *)&((TeamMark *)p)->unk4E0);
+        ((TeamMark *)p)->unk4E8 = (s32)FileData_LoadPalette(FILE_env_arrange_teamflag, list[((s32)((TeamMark *)p)->unk4F4)][*(s32 *)((u8 *)&((TeamMark *)p)->vtable + OFFSET_OF(TeamMark, unk4F8))]);
     }
 }
 #pragma use_lmw_stmw reset
@@ -446,9 +428,9 @@ struct VObj {
 /* Leaves the icon with only its number, for a place without a team. */
 extern "C" void TeamMark_ShowEmpty(u8 *arg0, void *arg1) {
     TeamMark_SetMode(arg0, 0);
-    ((VObj *)(arg0 + 0x3E0))->vf10(0);
-    (*(VObj **)(arg0 + 0x4EC))->vf10(0);
-    ((VObj *)(arg0 + 0x2D0))->vf10(0);
+    ((VObj *)(arg0 + OFFSET_OF(TeamMark, obj3E0)))->vf10(0);
+    (((VObj *)((TeamMark *)arg0)->unk4EC))->vf10(0);
+    ((VObj *)(arg0 + OFFSET_OF(TeamMark, obj2D0)))->vf10(0);
     TeamMark_SetNumber(arg0, arg1);
 }
 
@@ -457,8 +439,8 @@ extern "C" void TeamMark_ShowTeam(u8 *arg0, u8 *arg1) {
     if (arg1 != 0) {
         u8 *sub = arg1 + 0x42;
         u8 *name = sub + 0x1C;
-        ((VObj *)(arg0 + 0x2D0))->vf10(1);
-        (*(VObj **)(arg0 + 0x4F0))->vf10(1);
+        ((VObj *)(arg0 + OFFSET_OF(TeamMark, obj2D0)))->vf10(1);
+        (((VObj *)((TeamMark *)arg0)->unk4F0))->vf10(1);
         if (arg1[0] == 0) {
             TeamMark_ShowEmpty(arg0, (void *)(u8)(arg1[1] + 1));
         } else {
@@ -486,8 +468,8 @@ extern "C" void TeamMark_ShowRecord(u8 *arg0, u8 *arg1) {
         TeamMark_SetMark(arg0, arg1[0x17]);
         TeamMark_SetColor(arg0, arg1[0x18]);
         TeamMark_SetInitial(arg0, arg1[0x15], arg1 + 0x1C);
-        ((VObj *)(arg0 + 0x2D0))->vf10(0);
-        (*(VObj **)(arg0 + 0x4F0))->vf10(0);
+        ((VObj *)(arg0 + OFFSET_OF(TeamMark, obj2D0)))->vf10(0);
+        (((VObj *)((TeamMark *)arg0)->unk4F0))->vf10(0);
     }
 }
 
@@ -496,29 +478,29 @@ extern "C" void TeamMark_ShowRecord(u8 *arg0, u8 *arg1) {
 /* Chooses whether a team's emblem shows the custom mark with its letter or the MLB logo. */
 extern "C" void TeamMark_SetMode(void *obj, s32 state) {
     u8 *arg0 = (u8 *)obj;
-    *(s32 *)(arg0 + 0x1E4) = state;
-    if (*(u8 *)(arg0 + 0x1E8) != 0) {
-        ((VObj *)(arg0 + 0xE0))->vf10(0);
+    ((TeamMark *)arg0)->unk1E4 = state;
+    if (((TeamMark *)arg0)->unk1E8 != 0) {
+        ((VObj *)(arg0 + OFFSET_OF(TeamMark, objE0)))->vf10(0);
     }
     switch (TeamMark_GetMode(arg0)) {
     case 0:
-        ((VObj *)(arg0 + 0x3E0))->vf10(1);
-        if (*(u32 *)(arg0 + 0x4F4) - 0x18 <= 0xD) {
-            (*(VObj **)(arg0 + 0x4EC))->vf10(0);
-            if (*(u8 *)(arg0 + 0x1E8) != 0) {
-                ((VObj *)(arg0 + 0xE0))->vf10(1);
+        ((VObj *)(arg0 + OFFSET_OF(TeamMark, obj3E0)))->vf10(1);
+        if (((TeamMark *)arg0)->unk4F4 - 0x18 <= 0xD) {
+            (((VObj *)((TeamMark *)arg0)->unk4EC))->vf10(0);
+            if (((TeamMark *)arg0)->unk1E8 != 0) {
+                ((VObj *)(arg0 + OFFSET_OF(TeamMark, objE0)))->vf10(1);
             }
         } else {
-            (*(VObj **)(arg0 + 0x4EC))->vf10(1);
+            (((VObj *)((TeamMark *)arg0)->unk4EC))->vf10(1);
         }
-        (*(VObj **)(arg0 + 0x4FC))->vf10(0);
+        (((VObj *)((TeamMark *)arg0)->unk4FC))->vf10(0);
         break;
     case 1:
-        ((VObj *)(arg0 + 0x3E0))->vf10(0);
-        (*(VObj **)(arg0 + 0x4EC))->vf10(0);
-        (*(VObj **)(arg0 + 0x4FC))->vf10(1);
-        if (*(u8 *)(arg0 + 0x1E8) != 0) {
-            ((VObj *)(arg0 + 0xE0))->vf10(1);
+        ((VObj *)(arg0 + OFFSET_OF(TeamMark, obj3E0)))->vf10(0);
+        (((VObj *)((TeamMark *)arg0)->unk4EC))->vf10(0);
+        (((VObj *)((TeamMark *)arg0)->unk4FC))->vf10(1);
+        if (((TeamMark *)arg0)->unk1E8 != 0) {
+            ((VObj *)(arg0 + OFFSET_OF(TeamMark, objE0)))->vf10(1);
         }
         break;
     }
@@ -551,7 +533,7 @@ void *TeamNameMenu_New(void *arg0) {
 /* Prepares the team name screen with the name the team has. */
 void *TeamNameMenu_Create(u8 *arg0) {
     KeyboardScreen_Create(arg0);
-    *(void **)arg0 = lbl_1_data_4920;
+    ((TeamNameMenu *)arg0)->vtable = lbl_1_data_4920;
     ListCursor_Create(((TeamNameMenu *)arg0)->obj2B5C);
     PictureList_Create(((TeamNameMenu *)arg0)->obj2BD0);
     Picture_Create(((TeamNameMenu *)arg0)->obj2BF0);
@@ -788,7 +770,7 @@ void TeamNameMenu_UpdateButtons(void * self_) {
         return;
     c2:
         if (KeyboardScreen_CompareText((u16 *)(((TeamNameMenu *)self)->obj2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(self)), 0xA)) {
-            fn_1_E4000(fn_1_CA6FC(self), self + 0x2CF0);
+            fn_1_E4000(fn_1_CA6FC(self), (u8 *)&((TeamNameMenu *)self)->vtable + OFFSET_OF(TeamNameMenu, obj2CF0));
             TeamPanel_SetName(((TeamNameMenu *)self)->teamPanel, (void *)TextField_GetChars(fn_1_CA6FC(self)));
             ((V4ABA4 *)(((TeamNameMenu *)self)->obj2BF0))->v10(1);
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
@@ -798,7 +780,7 @@ void TeamNameMenu_UpdateButtons(void * self_) {
         return;
     c3:
         if (((V4ABA4 *)fn_1_CA6FC(self))->v3C()) {
-            if (((V4ABA4 *)self)->vB8(ListCursor_GetIndex(self + 0x2B5C))) {
+            if (((V4ABA4 *)self)->vB8(ListCursor_GetIndex((u8 *)&((TeamNameMenu *)self)->vtable + OFFSET_OF(TeamNameMenu, obj2B5C)))) {
                 ((V4ABA4 *)self)->vF4();
                 Screen_SetState(self, 7);
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -809,7 +791,7 @@ void TeamNameMenu_UpdateButtons(void * self_) {
     } else if (Input_IsCancelPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
         if (ListCursor_GetIndex(((TeamNameMenu *)self)->obj2B5C) != 3) {
-            ListCursor_SetIndex(self + 0x2B5C, 3);
+            ListCursor_SetIndex((u8 *)&((TeamNameMenu *)self)->vtable + OFFSET_OF(TeamNameMenu, obj2B5C), 3);
             ((V4ABA4 *)self)->vF0();
         } else if (((V4ABA4 *)self)->vBC()) {
             Screen_SetState(self, 7);
@@ -979,13 +961,13 @@ extern "C" void TeamNameMenu_BuildButtons(u8 *arg0) {
     Screen_GetLayer(arg0, 0xC);
     tbl = lbl_1_rodata_3368;
     for (i = 0; i < 4; i++) {
-        ((V4B470 *)(arg0 + 0x2BD0))->vf10(Picture_AddFromFile((s32)Screen_GetLayer(arg0, 0xB), FILE_env_arrange_team_name, tbl.a[i], 0));
+        ((V4B470 *)(arg0 + OFFSET_OF(TeamNameMenu, obj2BD0)))->vf10(Picture_AddFromFile((s32)Screen_GetLayer(arg0, 0xB), FILE_env_arrange_team_name, tbl.a[i], 0));
     }
     ListCursor_InitLine(((TeamNameMenu *)arg0)->obj2B5C, 4, 0, 0);
     Screen_AttachNode(((TeamNameMenu *)arg0)->obj2BF0, Screen_GetLayer(arg0, 0xB));
-    Pane_SetRoot(arg0 + 0x2BF0, 0);
-    Picture_Load(arg0 + 0x2BF0, FILE_env_arrange_team_name, 0x40000548);
-    ((V4B470 *)(arg0 + 0x2BF0))->vf10((void *)1);
+    Pane_SetRoot((u8 *)&((TeamNameMenu *)arg0)->vtable + OFFSET_OF(TeamNameMenu, obj2BF0), 0);
+    Picture_Load(arg0 + OFFSET_OF(TeamNameMenu, obj2BF0), FILE_env_arrange_team_name, 0x40000548);
+    ((V4B470 *)(arg0 + OFFSET_OF(TeamNameMenu, obj2BF0)))->vf10((void *)1);
 }
 #pragma cplusplus reset
 

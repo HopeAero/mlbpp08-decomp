@@ -15,17 +15,9 @@
 #include "game/profile/profile_match.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/arrange/arrange_teams_menu.h"
+#include "game/match/at_bat/at_bat_state.h"
 
-/* Skill Strip: 0x210 bytes. */
-typedef struct SkillStrip {
-    /* 000 */ void *vtable;
-    u8 pad4[0xEC];
-    /* 0F0 */ s32 unkF0;
-    u8 padF4[0x10C];
-    /* 200 */ s32 unk200;
-    /* 204 */ s32 unk204;
-    u8 pad208[0x8];
-} SkillStrip;
+#include "game/match/hud/skill_strip_data.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -153,8 +145,8 @@ extern "C" void *MatchLoad_IsOnField(s32 *);
 /* Prepares the empty strip of abilities. */
 void *SkillStrip_Create(SkillStrip *self) {
     self->vtable = ((u8 *)lbl_1_data_9538);
-    Pane_Create((u8 *)self + 0x10);
-    Picture_Create((u8 *)self + 0x100);
+    Pane_Create(self->obj10);
+    Picture_Create(self->picture);
     self->unk204 = 0;
     self->unk200 = 0;
     self->unkF0 = 0;
@@ -165,19 +157,19 @@ void *SkillStrip_Create(SkillStrip *self) {
 /* Frees the strip of abilities. */
 extern "C" void *SkillStrip_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VCallObj89274 *obj = *(VCallObj89274 **)((u8 *)arg0 + 0xF0);
-        *(void **)arg0 = ((u8 *)lbl_1_data_9538);
+        VCallObj89274 *obj = (VCallObj89274 *)((SkillStrip *)arg0)->unkF0;
+        ((SkillStrip *)arg0)->vtable = ((u8 *)lbl_1_data_9538);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((u8 *)arg0 + 0xF0) = 0;
+            *(void **)&((SkillStrip *)arg0)->unkF0 = 0;
         }
-        obj = *(VCallObj89274 **)((u8 *)arg0 + 0x200);
+        obj = (VCallObj89274 *)((SkillStrip *)arg0)->unk200;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((u8 *)arg0 + 0x200) = 0;
+            *(void **)&((SkillStrip *)arg0)->unk200 = 0;
         }
-        Picture_Destroy((u8 *)arg0 + 0x100, -1);
-        Pane_Destroy((u8 *)arg0 + 0x10, -1);
+        Picture_Destroy(((SkillStrip *)arg0)->picture, -1);
+        Pane_Destroy(((SkillStrip *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -234,23 +226,23 @@ extern "C" void SkillStrip_Refresh(Strip_8CBC8 *self, u32 type) {
                 } else {
                     self->source = 1;
                 }
-            } else if (gAtBat[0x375D8] == 1) {
+            } else if (((AtBatState *)gAtBat)->view == 1) {
                 self->source = 3;
             } else {
                 self->source = 0;
             }
             SkillStrip_SetVisible(self, 0);
             if (self->source == 2) {
-                if (*(s32 *)(gAtBat + 0x37C68) == 0 || SHOWN_8CBC8 == 0) {
+                if (((AtBatState *)gAtBat)->viewBatterSlot == 0 || ((AtBatState *)gAtBat)->viewBatterSkills == 0) {
                     return;
                 }
-            } else if (INMATCH_8CBC8 == 0) {
+            } else if (gMatch->batter.batting == 0) {
                 return;
             }
             count = 0;
             if (self->source == 2) {
                 for (k = 0; k < 8; k++) {
-                    skill = SHOWN_8CBC8->skills[k];
+                    skill = ((Player_8CBC8 *)((AtBatState *)gAtBat)->viewBatterSkills)->skills[k];
                     if (skill == 0x8D || skill == 0xFF) {
                         break;
                     }
@@ -258,7 +250,7 @@ extern "C" void SkillStrip_Refresh(Strip_8CBC8 *self, u32 type) {
                 }
             } else {
                 for (k = 0; k < 8; k++) {
-                    skill = INMATCH_8CBC8->skills[k];
+                    skill = gMatch->batter.batting->results[k];
                     if (skill == 0x8D || skill == 0xFF) {
                         break;
                     }
@@ -272,7 +264,7 @@ extern "C" void SkillStrip_Refresh(Strip_8CBC8 *self, u32 type) {
             first = 0;
             total = 0;
             if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
-                if (gAtBat[0x375D8] == 1) {
+                if (((AtBatState *)gAtBat)->view == 1) {
                     limit = 165;
                 } else {
                     limit = 280;
@@ -284,10 +276,10 @@ extern "C" void SkillStrip_Refresh(Strip_8CBC8 *self, u32 type) {
             for (i = last; i >= 0; i--) {
                 u8 id;
                 if (self->source == 2) {
-                    skill = SHOWN_8CBC8->skill(i);
+                    skill = ((Player_8CBC8 *)((AtBatState *)gAtBat)->viewBatterSkills)->skill(i);
                     id = skill;
                 } else {
-                    skill = INMATCH_8CBC8->skill(i);
+                    skill = ((Player_8CBC8 *)gMatch->batter.batting)->skill(i);
                     id = skill;
                 }
                 if (id < 0x8D) {
@@ -311,9 +303,9 @@ extern "C" void SkillStrip_Refresh(Strip_8CBC8 *self, u32 type) {
             length = 0;
             for (n = first; n < (u8)count; n++) {
                 if (self->source == 2) {
-                    skill = SHOWN_8CBC8->skill(n);
+                    skill = ((Player_8CBC8 *)((AtBatState *)gAtBat)->viewBatterSkills)->skill(n);
                 } else {
-                    skill = INMATCH_8CBC8->skill(n);
+                    skill = ((Player_8CBC8 *)gMatch->batter.batting)->skill(n);
                 }
                 word = Text_GetPlateResultWord(skill);
                 for (j = 0; (lbl_1_rodata_14CF4 & *word) != lbl_1_rodata_14CF4; word++, j++) {
@@ -339,7 +331,7 @@ extern "C" void SkillStrip_Refresh(Strip_8CBC8 *self, u32 type) {
             self->text->setText(text);
             if (self->source == 0) {
                 s16 *pos;
-                if (gAtBat[0x375D8] == 2) {
+                if (((AtBatState *)gAtBat)->view == 2) {
                     pos = Layout_GetPlace(FILE_env_game_batter_result, 0x4000F810);
                 } else if (gMatch->leftBatter != 0) {
                     pos = Layout_GetPlace(FILE_env_game_batter_result, 0x4000F808);
@@ -368,7 +360,7 @@ void SkillStrip_Build(void *, void *);
 #pragma cplusplus on
 /* Shows or hides the strip of abilities. */
 extern "C" void SkillStrip_SetVisible(void *arg0, s32 on) {
-    ((VCallObjA9020 *)((u8 *)arg0 + 0x10))->vf10(on);
+    ((VCallObjA9020 *)(((SkillStrip *)arg0)->obj10))->vf10(on);
 }
 #pragma cplusplus reset
 
@@ -394,7 +386,7 @@ extern "C" void SkillStrip_Build(void *arg0, void *parent) {
     s16 *pos;
     Screen_AttachNode(self->all, (void *)parent);
     if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
-        if (gAtBat[0x375D8] == 1) {
+        if (((AtBatState *)gAtBat)->view == 1) {
             self->texture = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(self->texture, FILE_env_game_batter_result, 0x400105F4);
             Screen_AttachNode(self->back, (void *)self->all);

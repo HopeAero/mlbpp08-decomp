@@ -445,11 +445,12 @@ void *OutsPanel_New(void *arg0) {
 }
 
 typedef struct OutsPanel {
-    /* 0000 */ u8 pad0[0x10];
+    /* 000 */ void *unk0;
+    u8 pad4[0xC];
     /* 0010 */ u8 obj10[0xE0];
-    /* 00F0 */ void *unkF0;
+    /* 00F0 */ void *images;
     /* 00F4 */ u8 padF4[0xC];
-    /* 0100 */ u8 obj100[0x100];
+    /* 0100 */ u8 picture[0x100];
     /* 0200 */ u8 obj200[0x100];
     /* 0300 */ u8 obj300[0x100];
     /* 0400 */ f32 unk400;
@@ -458,14 +459,14 @@ typedef struct OutsPanel {
 /* Frees the lamps of the outs. */
 extern "C" void *OutsPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VCallObj96324 *obj = ((VCallObj96324 *)((OutsPanel *)arg0)->unkF0);
-        *(void **)arg0 = ((u8 *)lbl_1_data_B688);
+        VCallObj96324 *obj = ((VCallObj96324 *)((OutsPanel *)arg0)->images);
+        ((OutsPanel *)arg0)->unk0 = ((u8 *)lbl_1_data_B688);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            ((OutsPanel *)arg0)->unkF0 = 0;
+            ((OutsPanel *)arg0)->images = 0;
         }
         __destroy_arr(((OutsPanel *)arg0)->obj200, (void *)Picture_Destroy, 0x100, 2);
-        Picture_Destroy(((OutsPanel *)arg0)->obj100, -1);
+        Picture_Destroy(((OutsPanel *)arg0)->picture, -1);
         Pane_Destroy(((OutsPanel *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -487,7 +488,7 @@ extern "C" void OutsPanel_SetOuts(u8 *arg0, u32 arg1) {
                 if (((OutsPanel *)arg0)->unk400 > 0.0f) {
                     f32 alpha = ((OutsPanel *)arg0)->unk400 - 0.1f;
                     ((OutsPanel *)arg0)->unk400 = alpha < 0.0f ? 0.0f : alpha;
-                    Node_SetAlpha(((OutsPanel *)arg0)->obj100, ((OutsPanel *)arg0)->unk400);
+                    Node_SetAlpha(((OutsPanel *)arg0)->picture, ((OutsPanel *)arg0)->unk400);
                     Node_SetAlpha(arg0 + 0x200, ((OutsPanel *)arg0)->unk400);
                     Node_SetAlpha(arg0 + 0x300, ((OutsPanel *)arg0)->unk400);
                 }
@@ -514,11 +515,11 @@ extern "C" void OutsPanel_Build(void *self, void *parent) {
     s32 i;
     Screen_AttachNode(((OutsPanel *)arg0)->obj10, (void *)parent);
     Pane_SetPosXY(arg0 + 0x10, 43.0f, 65.0f);
-    ((OutsPanel *)arg0)->unkF0 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(((OutsPanel *)arg0)->unkF0, FILE_env_game, 0x40042F58);
-    Screen_AttachNode(((OutsPanel *)arg0)->obj100, (void *)(arg0 + 0x10));
+    ((OutsPanel *)arg0)->images = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((OutsPanel *)arg0)->images, FILE_env_game, 0x40042F58);
+    Screen_AttachNode(((OutsPanel *)arg0)->picture, (void *)(arg0 + 0x10));
     Pane_SetRoot(arg0 + 0x100, 0);
-    Picture_SetData(arg0 + 0x100, SurfBuilder_Build(((OutsPanel *)arg0)->unkF0, 1));
+    Picture_SetData(arg0 + 0x100, SurfBuilder_Build(((OutsPanel *)arg0)->images, 1));
     for (i = 0; i < 2; i++) {
         u8 *p = arg0 + 0x200 + i * 0x100;
         Screen_AttachNode(p, (void *)(arg0 + 0x10));

@@ -1,5 +1,6 @@
 /* ProfileFielderRecordMenu and PLACE. Code from 0x51C928 to 0x51EFF0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/profile/types.h"
 #include "game/screen.h"
@@ -126,16 +127,16 @@ void * ProfileFielderRecordMenu_Create(void * self_) {
     s16 k;
     MenuScreen_Create(self);
     self->vt = ((u8 *)lbl_1_data_144C04);
-    TableSlide_Create(p + 0x3310);
-    ((void (*)(void *))Pane_Create)(p + 0x33D0);
-    __construct_array(p + 0x34B0, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 6);
-    __construct_array(p + 0x39F0, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 6);
-    __construct_array(p + 0x3F30, (void *)Fader_Create, (void *)Fader_Destroy, 0x58, 2);
-    __construct_array(p + 0x4000, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 0x20);
-    Picture_Create(p + 0x5D10);
-    Picture_Create(p + 0x5E20);
-    __construct_array(p + 0x5F20, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 0x20);
-    Picture_Create(p + 0x80E0);
+    TableSlide_Create(((ProfileFielderRecordMenu *)p)->obj3310);
+    ((void (*)(void *))Pane_Create)(((ProfileFielderRecordMenu *)p)->obj33D0);
+    __construct_array(((ProfileFielderRecordMenu *)p)->obj34B0, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 6);
+    __construct_array(((ProfileFielderRecordMenu *)p)->obj39F0, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 6);
+    __construct_array(((ProfileFielderRecordMenu *)p)->obj3F30, (void *)Fader_Create, (void *)Fader_Destroy, 0x58, 2);
+    __construct_array(((ProfileFielderRecordMenu *)p)->obj4000, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 0x20);
+    Picture_Create(((ProfileFielderRecordMenu *)p)->obj5D10);
+    Picture_Create(((ProfileFielderRecordMenu *)p)->obj5E20);
+    __construct_array(((ProfileFielderRecordMenu *)p)->obj5F20, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 0x20);
+    Picture_Create(((ProfileFielderRecordMenu *)p)->obj80E0);
     self->x3ff4 = 0;
     for (i = 0; i < 32; i++) {
         self->a5c00[i] = 0;
@@ -902,7 +903,7 @@ extern "C" void ProfileFielderRecordMenu_ShowNumbers(u8 *self) {
     f32 h;
 
     for (i = 0; i < 11; i++) {
-        h = Node_GetAlpha(self + ((i + ((ProfileFielderRecordMenu *)self)->unk3308) << 8) + 0x5F20);
+        h = Node_GetAlpha(self + ((i + ((ProfileFielderRecordMenu *)self)->unk3308) << 8) + OFFSET_OF(ProfileFielderRecordMenu, obj5F20));
         for (j = 0; j < 7; j++) {
             Pane_SetPosXY(((G51EA14 *)self)->obj[i][j],
                         ((ProfileFielderRecordMenu *)self)->unk3FE4 + ((ProfileFielderRecordMenu *)self)->unk3FE8 * (f32)(j + ((ProfileFielderRecordMenu *)self)->unk3306),

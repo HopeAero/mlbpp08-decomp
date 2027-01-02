@@ -1,5 +1,6 @@
 /* DraftMenu, DraftBoard and DraftRosterSummaryMenu. Code from 0x646588 to 0x647600 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -34,22 +35,7 @@
 #include "game/season/player_generator.h"
 
 /* Draft Menu: 0x2C10 bytes. */
-typedef struct DraftMenu {
-    u8 pad0[0x2BA4];
-    /* 2BA4 */ s32 unk2BA4;
-    u8 pad2BA8[0x4];
-    /* 2BAC */ s32 unk2BAC;
-    /* 2BB0 */ s32 unk2BB0;
-    /* 2BB4 */ u8 unk2BB4;
-    u8 pad2BB5[0x3F];
-    /* 2BF4 */ void *draftBoard2BF4;
-    /* 2BF8 */ void *draftBoard2BF8;
-    u8 pad2BFC[0x4];
-    /* 2C00 */ void *passingPicture;
-    /* 2C04 */ void *unk2C04;
-    /* 2C08 */ s32 unk2C08;
-    u8 pad2C0C[0x4];
-} DraftMenu;
+#include "game/season/menu/draft_menu_data.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -173,17 +159,17 @@ extern "C" void DraftMenu_New(void *arg0) {
 /* Prepares the draft boards, counters and slides. */
 void *DraftMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_157058);
-    *(s32 *)((u8 *)arg0 + 0x2BA4) = -1;
-    *(s32 *)((u8 *)arg0 + 0x2BA8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BAC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BB0) = 0;
-    *(u8 *)((u8 *)arg0 + 0x2BB4) = 0;
-    __construct_array((u8 *)arg0 + 0x2BBC, SlideGroup_Create, SlideGroup_Destroy, 0x1C, 2);
-    *(s32 *)((u8 *)arg0 + 0x2C00) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2C04) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2C08) = 0;
-    memset((u8 *)arg0 + 0x2BF4, 0, 8);
+    ((DraftMenu *)arg0)->vtable = ((u8 *)lbl_1_data_157058);
+    ((DraftMenu *)arg0)->unk2BA4 = -1;
+    ((DraftMenu *)arg0)->unk2BA8 = 0;
+    ((DraftMenu *)arg0)->unk2BAC = 0;
+    ((DraftMenu *)arg0)->unk2BB0 = 0;
+    ((DraftMenu *)arg0)->unk2BB4 = 0;
+    __construct_array(((DraftMenu *)arg0)->obj2BBC, SlideGroup_Create, SlideGroup_Destroy, 0x1C, 2);
+    *(s32 *)&((DraftMenu *)arg0)->passingPicture = 0;
+    *(s32 *)&((DraftMenu *)arg0)->unk2C04 = 0;
+    ((DraftMenu *)arg0)->unk2C08 = 0;
+    memset((u8 *)&((DraftMenu *)arg0)->draftBoard2BF4, 0, 8);
     if ((s32)Draft_Get() == 0) {
         DraftScoutingText_GetOrCreate();
         SeasonModeTask_Get();
@@ -251,7 +237,7 @@ extern "C" void *DraftMenu_Destroy(Obj646698 *self, int flag) {
 /* Starts entering the draft board and hides its prompt. */
 extern "C" void DraftMenu_StartEnter(u8 *arg0) {
     fn_1_14348(arg0);
-    (*(VObj64B **)(arg0 + 0x2C00))->vf10(0);
+    (((VObj64B *)((DraftMenu *)arg0)->passingPicture))->vf10(0);
 }
 
 #pragma cplusplus on
@@ -259,14 +245,14 @@ extern "C" void DraftMenu_Refresh(DraftMenu *self) {
     SeasonScreen_Refresh((u8 *)self);
     if (Draft_HasNotStarted((void *)(Draft_GetBoard((void *)Draft_Get())))) {
         PassingPicture_Start(self->passingPicture);
-        (*(VObj64B **)((u8 *)self + 0x2C00))->vf10(1);
+        (((VObj64B *)((DraftMenu *)self)->passingPicture))->vf10(1);
     }
 }
 #pragma cplusplus reset
 /* Starts leaving the draft board and hides its prompt. */
 extern "C" void DraftMenu_StartLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(VObj64B **)(arg0 + 0x2C00))->vf10(0);
+    (((VObj64B *)((DraftMenu *)arg0)->passingPicture))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -345,7 +331,7 @@ extern "C" void DraftMenu_SetStep(void *arg0, s32 arg1) {
 /* Installs the active draft board behavior. */
 extern "C" void DraftMenu_InstallStepMethod(void *__restrict arg0, Unk556F1C_Entry *__restrict arg1) {
     s32 *__restrict src = (s32 *)arg1;
-    s32 *__restrict dst = (s32 *)((u8 *)arg0 + 0x2B98);
+    s32 *__restrict dst = (s32 *)((DraftMenu *)arg0)->obj2B98;
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
@@ -373,8 +359,8 @@ extern "C" void DraftMenu_AdvancePickClock(DraftMenu *self) {
 
 /* Opens the prospect list for the player's draft pick. */
 extern "C" void DraftMenu_OpenProspectPicker(VObj652B *self) {
-    if (SeasonPicture_IsMoving(*(void **)((u8 *)self + 0x2BFC)) == 0) {
-        SeasonPicture_StartLeave(*(void **)((u8 *)self + 0x2BFC));
+    if (SeasonPicture_IsMoving(((DraftMenu *)self)->unk2BFC) == 0) {
+        SeasonPicture_StartLeave(((DraftMenu *)self)->unk2BFC);
         self->vfC0(0xEA, 0);
         Screen_SetState((u8 *)self, 7);
     }
@@ -401,7 +387,7 @@ extern "C" void DraftMenu_UpdateRound(DraftMenu *self) {
     if ((Draft_GetRound((u8 *)(Draft_GetBoard((void *)Draft_Get()))) == 0 && self->unk2BAC % 10 == 0) || Input_IsAcceptPressed(0) != 0) {
         Draft_NextRound((u8 *)(Draft_GetBoard((void *)Draft_Get())));
         if (Draft_IsOver((void *)(Draft_GetBoard((void *)Draft_Get()))) != 0) {
-            YesNoWindow_Open(*(void **)((u8 *)self + 0x2C08), 1, 1);
+            YesNoWindow_Open(((void *)((DraftMenu *)self)->unk2C08), 1, 1);
             DraftMenu_SetStep((u8 *)self, 5);
         } else {
             Draft_ResetPickInRound((u8 *)(Draft_GetBoard((void *)Draft_Get())));
@@ -422,11 +408,11 @@ extern "C" u16 Draft_PickForTeam(int, s32);
 extern "C" void RosterPlan_LoadTeam(void *, void *, s32);
 /* Finishes sliding between the two draft-round views. */
 extern "C" void DraftMenu_UpdateRoundSlide(u8 *arg0) {
-    SlideGroup_Update(arg0 + 0x2BBC);
-    SlideGroup_Update(arg0 + 0x2BD8);
-    if (SlideGroup_IsOver(arg0 + 0x2BBC) != 0 && SlideGroup_IsOver(arg0 + 0x2BD8) != 0) {
-        ((VObj64B **)(arg0 + 0x2BF4))[((DraftMenu *)arg0)->unk2BB4]->vf10(0);
-        *(bool *)(arg0 + 0x2BB4) = !((DraftMenu *)arg0)->unk2BB4;
+    SlideGroup_Update(((DraftMenu *)arg0)->obj2BBC);
+    SlideGroup_Update(((DraftMenu *)arg0)->obj2BD8);
+    if (SlideGroup_IsOver((u8 *)&((DraftMenu *)arg0)->vtable + OFFSET_OF(DraftMenu, obj2BBC)) != 0 && SlideGroup_IsOver((u8 *)&((DraftMenu *)arg0)->vtable + OFFSET_OF(DraftMenu, obj2BD8)) != 0) {
+        ((VObj64B * *)&((DraftMenu *)arg0)->draftBoard2BF4)[((DraftMenu *)arg0)->unk2BB4]->vf10(0);
+        *(bool *)(arg0 + OFFSET_OF(DraftMenu, unk2BB4)) = !((DraftMenu *)arg0)->unk2BB4;
         if (Draft_GetPickInRound((u8 *)(Draft_GetBoard((void *)Draft_Get()))) >= ((DraftMenu *)arg0)->unk2BB0) {
             DraftMenu_SetStep(arg0, 3);
         } else {
@@ -600,28 +586,28 @@ void DraftMenu_FillCurrentRound(void * self_) {
     if (Draft_GetRound((u8 *)(Draft_GetBoard((void *)Draft_Get()))) == 0) {
         for (i = 0; i < total; i++) {
             u16 id = Draft_GetPick((u8 *)(Draft_GetBoard((void *)Draft_Get())), i);
-            DraftBoard_ShowPick(*(void **)(self + 0x2BF4), i, id != 0 ? PlayerTable_GetById(id) : 0);
+            DraftBoard_ShowPick(((DraftMenu *)self)->draftBoard2BF4, i, id != 0 ? PlayerTable_GetById(id) : 0);
         }
-        (*(A6473A4 **)(self + 0x2BF8))->v2(0);
+        (((A6473A4 *)((DraftMenu *)self)->draftBoard2BF8))->v2(0);
         self[0x2BB4] = 0;
     } else {
-        for (i = 0; i < *(s32 *)(self + 0x2BB0); i++) {
+        for (i = 0; i < ((DraftMenu *)self)->unk2BB0; i++) {
             u16 id = Draft_GetPick((u8 *)(Draft_GetBoard((void *)Draft_Get())), i);
-            DraftBoard_ShowPick(*(void **)(self + 0x2BF4), i, id != 0 ? PlayerTable_GetById(id) : 0);
+            DraftBoard_ShowPick(((DraftMenu *)self)->draftBoard2BF4, i, id != 0 ? PlayerTable_GetById(id) : 0);
         }
         for (i = 0; i < total; i++) {
             u16 id = Draft_GetPick((u8 *)(Draft_GetBoard((void *)Draft_Get())), i + 0x20);
-            DraftBoard_ShowPick(*(void **)(self + 0x2BF8), i, id != 0 ? PlayerTable_GetById(id) : 0);
+            DraftBoard_ShowPick(((DraftMenu *)self)->draftBoard2BF8, i, id != 0 ? PlayerTable_GetById(id) : 0);
         }
-        (*(A6473A4 **)(self + 0x2BF4))->v2(0);
+        (((A6473A4 *)((DraftMenu *)self)->draftBoard2BF4))->v2(0);
         self[0x2BB4] = 1;
     }
-    PassingPicture_SetPicture(*(void **)(self + 0x2C00), *(void **)(self + 0x2C04), 40.0f);
+    PassingPicture_SetPicture(((DraftMenu *)self)->passingPicture, ((DraftMenu *)self)->unk2C04, 40.0f);
     if (Draft_HasNotStarted((void *)(Draft_GetBoard((void *)Draft_Get()))) != 0) {
         DraftMenu_SetStep(self, 0);
-        Window_AddPictureArray(*(void **)(self + 0x2C04), FILE_season_draft, ((u8 *)lbl_1_data_157040), 2,
+        Window_AddPictureArray(((DraftMenu *)self)->unk2C04, FILE_season_draft, ((u8 *)lbl_1_data_157040), 2,
             FILE_season_draft, lbl_1_data_157050);
-    } else if (total >= *(s32 *)(self + 0x2BB0)) {
+    } else if (total >= ((DraftMenu *)self)->unk2BB0) {
         DraftMenu_SetStep(self, 3);
         DraftMenu_SetBoardPromptsPressed(self, 0);
     } else {

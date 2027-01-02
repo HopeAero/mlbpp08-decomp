@@ -38,11 +38,15 @@ typedef struct LeagueScheduleMenu {
     /* 2C10 */ s32 unk2C10;
     /* 2C14 */ s32 unk2C14;
     /* 2C18 */ s32 unk2C18;
-    u8 pad2C1C[0x120];
+    /* 2C1C */ u8 obj2C1C[0x120];
     /* 2D3C */ s32 unk2D3C;
     /* 2D40 */ s32 unk2D40;
     /* 2D44 */ s32 unk2D44;
-    u8 pad2D48[0x9C];
+    /* 2D48 */ u8 pad2D48[0x8];
+    /* 2D50 */ u8 obj2D50[0x80];
+    /* 2DD0 */ f32 unk2DD0;
+    /* 2DD4 */ u8 pad2DD4[0xC];
+    /* 2DE0 */ s32 unk2DE0;
     /* 2DE4 */ void *messageWindow;
     u8 pad2DE8[0x8];
 } LeagueScheduleMenu;

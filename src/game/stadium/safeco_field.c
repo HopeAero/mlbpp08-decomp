@@ -19,16 +19,18 @@
 #include "game/match/field/play_scene.h"
 #include "engine/memory.h"
 #include "engine/system/task.h"
+#include "game/match/field/field_play.h"
+#include "engine/scene/types.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 #pragma cplusplus on
 static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
+    step = ((Node3D *)part)->position.y + step;
+    ((Node3D *)part)->position.y = step;
     if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
+        ((Node3D *)part)->position.y = limit;
         Node3D_SetChanged(part, 1);
     }
 }
@@ -572,16 +574,23 @@ typedef struct SafecoField {
     /* 0000 */ u8 pad0[0x40];
     /* 0040 */ u8 obj40[0x3A0];
     /* 03E0 */ u8 obj3E0[0x210];
-    /* 05F0 */ void *unk5F0;
+    /* 5F0 */ void *parts;
     /* 05F4 */ u8 pad5F4[0xA8];
     /* 069C */ void *unk69C;
     /* 06A0 */ u8 pad6A0[0x18];
     /* 06B8 */ u8 *unk6B8;
-    /* 06BC */ u8 pad6BC[0x180];
-    /* 083C */ s32 *unk83C;
-    /* 0840 */ void *unk840;
-    /* 0844 */ s32 unk844;
-    /* 0848 */ s32 unk848;
+    u8 pad6BC[0xD8];
+    /* 794 */ u8 unk794;
+    u8 pad795[0x43];
+    /* 7D8 */ u8 unk7D8;
+    /* 7D9 */ u8 unk7D9;
+    /* 7DA */ u8 unk7DA;
+    /* 7DB */ u8 unk7DB;
+    u8 pad7DC[0x60];
+    /* 83C */ s32 *roofParts;
+    /* 840 */ void *roofStarts;
+    /* 844 */ s32 roofPartCount;
+    /* 848 */ s32 roofState;
     /* 084C */ s32 unk84C;
     /* 0850 */ u8 obj850[0x4];
 } SafecoField;
@@ -595,12 +604,12 @@ extern "C" void SafecoField_SetFieldView(u8 *arg0) {
         if (Camera_TestPlane(((SafecoField *)arg0)->obj3E0, ((SafecoField *)arg0)->obj850) > 0) {
             flag = 0;
         }
-        for (i = 0; i < ((SafecoField *)arg0)->unk844; i++) {
-            (((SafecoField *)arg0)->unk6B8)[(((SafecoField *)arg0)->unk83C)[i]] = flag;
+        for (i = 0; i < ((SafecoField *)arg0)->roofPartCount; i++) {
+            (((SafecoField *)arg0)->unk6B8)[(((SafecoField *)arg0)->roofParts)[i]] = flag;
         }
     } else {
-        for (i = 0; i < ((SafecoField *)arg0)->unk844; i++) {
-            (((SafecoField *)arg0)->unk6B8)[(((SafecoField *)arg0)->unk83C)[i]] = 1;
+        for (i = 0; i < ((SafecoField *)arg0)->roofPartCount; i++) {
+            (((SafecoField *)arg0)->unk6B8)[(((SafecoField *)arg0)->roofParts)[i]] = 1;
         }
     }
 }
@@ -715,33 +724,33 @@ void SafecoField_OpenRoof(u8 * self_, s32 arg1) {
     s32 i;
     O70D8E4 *o;
     s32 j;
-    if (self->roofState == 2) {
+    if (((SafecoField *)self)->roofState == 2) {
         return;
     }
     if (arg1 == 0) {
-        for (i = 0; i < self->roofPartCount; i++) {
-            o = self->parts[self->roofParts[i]];
-            o->x = 1019.2384f + self->roofStarts[i].x;
-            o->z = -1055.4479f + self->roofStarts[i].y;
+        for (i = 0; i < ((SafecoField *)self)->roofPartCount; i++) {
+            o = ((O70D8E4 **)((SafecoField *)self)->parts)[((SafecoField *)self)->roofParts[i]];
+            o->x = 1019.2384f + ((P70D8E4 *)((SafecoField *)self)->roofStarts)[i].x;
+            o->z = -1055.4479f + ((P70D8E4 *)((SafecoField *)self)->roofStarts)[i].y;
             Node3D_SetChanged(o, 1);
             o->v4();
         }
-        self->roofState = 2;
-    } else if (self->roofState == 1) {
-        for (j = 0; j < self->roofPartCount; j++) {
-            o = self->parts[self->roofParts[j]];
+        ((SafecoField *)self)->roofState = 2;
+    } else if (((SafecoField *)self)->roofState == 1) {
+        for (j = 0; j < ((SafecoField *)self)->roofPartCount; j++) {
+            o = ((O70D8E4 **)((SafecoField *)self)->parts)[((SafecoField *)self)->roofParts[j]];
             o->x += 0.33974615f;
             o->z += -0.35181597f;
-            if (o->x > 1019.2384f + self->roofStarts[j].x) {
-                o->x = 1019.2384f + self->roofStarts[j].x;
-                o->z = -1055.4479f + self->roofStarts[j].y;
-                self->roofState = 2;
+            if (o->x > 1019.2384f + ((P70D8E4 *)((SafecoField *)self)->roofStarts)[j].x) {
+                o->x = 1019.2384f + ((P70D8E4 *)((SafecoField *)self)->roofStarts)[j].x;
+                o->z = -1055.4479f + ((P70D8E4 *)((SafecoField *)self)->roofStarts)[j].y;
+                ((SafecoField *)self)->roofState = 2;
             }
             Node3D_SetChanged(o, 1);
             o->v4();
         }
-    } else if (self->roofState == 3) {
-        self->roofState = 1;
+    } else if (((SafecoField *)self)->roofState == 3) {
+        ((SafecoField *)self)->roofState = 1;
     }
 }
 #pragma dont_inline reset
@@ -779,36 +788,36 @@ extern "C" void SafecoField_CloseRoof(u8 *self, s32 n) {
     O70DAD8 *q;
     s32 i;
 
-    if (((SafecoField *)self)->unk848 == 3) {
+    if (((SafecoField *)self)->roofState == 3) {
         return;
     }
     if (n == 0) {
-        j = 0; for (; j < ((SafecoField *)self)->unk844; j++) {
-            o = (((O70DAD8 **)((SafecoField *)self)->unk5F0))[(((SafecoField *)self)->unk83C)[j]];
-            o->x = (((P70DAD8 *)((SafecoField *)self)->unk840))[j].x;
-            o->y = (((P70DAD8 *)((SafecoField *)self)->unk840))[j].y;
+        j = 0; for (; j < ((SafecoField *)self)->roofPartCount; j++) {
+            o = (((O70DAD8 **)((SafecoField *)self)->parts))[(((SafecoField *)self)->roofParts)[j]];
+            o->x = (((P70DAD8 *)((SafecoField *)self)->roofStarts))[j].x;
+            o->y = (((P70DAD8 *)((SafecoField *)self)->roofStarts))[j].y;
             Node3D_SetChanged(o, 1);
             ((V70DAD8 *)o)->f18();
         }
-        ((SafecoField *)self)->unk848 = 3;
-        self[0x794] = 1;
-    } else if (((SafecoField *)self)->unk848 == 4) {
-        for (i = 0; i < ((SafecoField *)self)->unk844; i++) {
-            q = (((O70DAD8 **)((SafecoField *)self)->unk5F0))[(((SafecoField *)self)->unk83C)[i]];
+        ((SafecoField *)self)->roofState = 3;
+        ((SafecoField *)self)->unk794 = 1;
+    } else if (((SafecoField *)self)->roofState == 4) {
+        for (i = 0; i < ((SafecoField *)self)->roofPartCount; i++) {
+            q = (((O70DAD8 **)((SafecoField *)self)->parts))[(((SafecoField *)self)->roofParts)[i]];
             q->x -= 0.33974615f;
             q->y -= -0.35181597f;
-            if (q->x < (((P70DAD8 *)((SafecoField *)self)->unk840))[i].x) {
-                q->x = (((P70DAD8 *)((SafecoField *)self)->unk840))[i].x;
-                q->y = (((P70DAD8 *)((SafecoField *)self)->unk840))[i].y;
-                ((SafecoField *)self)->unk848 = 3;
-                self[0x794] = 1;
+            if (q->x < (((P70DAD8 *)((SafecoField *)self)->roofStarts))[i].x) {
+                q->x = (((P70DAD8 *)((SafecoField *)self)->roofStarts))[i].x;
+                q->y = (((P70DAD8 *)((SafecoField *)self)->roofStarts))[i].y;
+                ((SafecoField *)self)->roofState = 3;
+                ((SafecoField *)self)->unk794 = 1;
             }
             Node3D_SetChanged(q, 1);
             ((V70DAD8 *)q)->f18();
         }
         (((SafecoField *)self)->unk84C)++;
-    } else if (((SafecoField *)self)->unk848 == 2) {
-        ((SafecoField *)self)->unk848 = 4;
+    } else if (((SafecoField *)self)->roofState == 2) {
+        ((SafecoField *)self)->roofState = 4;
         ((SafecoField *)self)->unk84C = 0;
     }
 }
@@ -830,31 +839,31 @@ void SafecoField_SetRoofFrame(u8 *self, s32 n) {
     if (n == -2) {
         ((V70DCB0 *)self)->fAC(0);
     } else {
-        ((SafecoField *)self)->unk848 = 3;
+        ((SafecoField *)self)->roofState = 3;
         SafecoField_OpenRoof(self, 0);
-        ((SafecoField *)self)->unk848 = 4;
+        ((SafecoField *)self)->roofState = 4;
         for (i = 0; i < n; i++) {
-            for (j = 0; j < ((SafecoField *)self)->unk844; j++) {
-                o = (((O70DCB0 **)((SafecoField *)self)->unk5F0))[(((SafecoField *)self)->unk83C)[j]];
+            for (j = 0; j < ((SafecoField *)self)->roofPartCount; j++) {
+                o = (((O70DCB0 **)((SafecoField *)self)->parts))[(((SafecoField *)self)->roofParts)[j]];
                 o->x = o->x - 0.33974615f;
                 o->y -= -0.35181597f;
-                if (o->x < (((P70DCB0 *)((SafecoField *)self)->unk840))[j].x) {
-                    o->x = (((P70DCB0 *)((SafecoField *)self)->unk840))[j].x;
-                    o->y = (((P70DCB0 *)((SafecoField *)self)->unk840))[j].y;
-                    ((SafecoField *)self)->unk848 = 3;
+                if (o->x < (((P70DCB0 *)((SafecoField *)self)->roofStarts))[j].x) {
+                    o->x = (((P70DCB0 *)((SafecoField *)self)->roofStarts))[j].x;
+                    o->y = (((P70DCB0 *)((SafecoField *)self)->roofStarts))[j].y;
+                    ((SafecoField *)self)->roofState = 3;
                 }
             }
         }
-        for (k = 0; k < ((SafecoField *)self)->unk844; k++) {
-            o = (((O70DCB0 **)((SafecoField *)self)->unk5F0))[(((SafecoField *)self)->unk83C)[k ] ];
+        for (k = 0; k < ((SafecoField *)self)->roofPartCount; k++) {
+            o = (((O70DCB0 **)((SafecoField *)self)->parts))[(((SafecoField *)self)->roofParts)[k ] ];
             Node3D_SetChanged(o, 1);
             ((V70DCB0 *)o)->f18();
         }
     }
-    self[0x7DA] = 0;
-    self[0x7D8] = 1;
-    self[0x7D9] = 1;
-    self[0x7DB] = 1;
+    ((SafecoField *)self)->unk7DA = 0;
+    ((SafecoField *)self)->unk7D8 = 1;
+    ((SafecoField *)self)->unk7D9 = 1;
+    ((SafecoField *)self)->unk7DB = 1;
     LampGlare_Show(((SafecoField *)self)->unk69C, 1);
 }
 #pragma function_align reset
@@ -864,7 +873,7 @@ void SafecoField_SetRoofFrame(u8 *self, s32 n) {
 
 /* Tells how far the roof of Safeco Field (Seattle) has closed. */
 s32 SafecoField_GetRoofFrame(void *arg0) {
-    s32 state = ((SafecoField *)arg0)->unk848;
+    s32 state = ((SafecoField *)arg0)->roofState;
     if (state == 2) {
         return -1;
     }
@@ -913,8 +922,8 @@ public:
     virtual void v54(s32 a);
 };
 typedef struct SeasonStadium {
-    /* 0000 */ u8 pad0[0x780];
-    /* 0780 */ u8 obj780[0x4];
+    /* 000 */ s32 unk0[480];
+    /* 0780 */ u8 stadiumTree[0x4];
 } SeasonStadium;
 /* Prepares the small field seen behind the Season screens once its files are loaded: only the pieces, without
    scoreboard, crowd or collision. */
@@ -923,9 +932,9 @@ extern "C" void SeasonStadium_Build(VObj54 *self) {
     Stadium_LoadLightSets(self);
     Stadium_LoadTurfDetail(self);
     Stadium_BuildPieces(self);
-    StadiumTree_Load(((SeasonStadium *)self)->obj780, ((s32 *)self)[0x7E4 / 4], ((s32 *)self)[0x838 / 4]);
+    StadiumTree_Load(((SeasonStadium *)self)->stadiumTree, ((SeasonStadium *)self)->unk0[0x7E4 / 4], ((SeasonStadium *)self)->unk0[0x838 / 4]);
     self->v54(0);
-    ((s32 *)self)[0x5C4 / 4] = 6;
+    ((SeasonStadium *)self)->unk0[0x5C4 / 4] = 6;
 }
 
 #pragma cplusplus on
@@ -1011,7 +1020,7 @@ void AttPark_ChangeWind(u8 *arg0, s32 arg1) {
 
 /* Hides the ball when a home run leaves AT&T Park (San Francisco) and falls into the water of the bay. */
 void AttPark_HideSplashedBall(void) {
-    if (gField->leftStadium == 1 && gField->outOfSight != 0 && Play_GetScene() != 0) {
+    if (((FieldPlay *)gField)->unk272 == 1 && ((FieldPlay *)gField)->outOfSight != 0 && Play_GetScene() != 0) {
         PlayScene_HideBall(Play_GetScene());
         PlayScene_HideBallShadow(Play_GetScene());
     }

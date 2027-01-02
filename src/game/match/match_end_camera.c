@@ -149,13 +149,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
@@ -960,7 +960,7 @@ typedef struct MatchEndCamera {
 /* Prepares the camera of the scene of the end of the match. */
 void *MatchEndCamera_Create(void *arg0) {
     RecordedCamera_Create((f32 *)arg0);
-    *(s32 *)((u8 *)&((MatchEndCamera *)arg0)->unk8C) = 0;
+    *(s32 *)&((MatchEndCamera *)arg0)->unk8C = 0;
     ((MatchEndCamera *)arg0)->unkA8 = 0.0f;
     ((MatchEndCamera *)arg0)->unkA4 = 0.0f;
     ((MatchEndCamera *)arg0)->unkA0 = 0.0f;

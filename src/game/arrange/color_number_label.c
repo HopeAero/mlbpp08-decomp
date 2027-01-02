@@ -1,5 +1,6 @@
 /* ColorNumberLabel and MarkNameLabel. Code from 0x25024 to 0x255A4 of ovl_main. */
 #include "common.h"
+#include "game/arrange/mark_name_label_data.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -224,8 +225,8 @@ void *MarkNameLabel_Create(void *arg0, s32 arg1) {
 /* Prepares the empty label with the name of a mark. */
 void *MarkNameLabel_Init(void *arg0) {
     Picture_Create(arg0);
-    *(void **)arg0 = lbl_1_data_2D74;
-    *(s32 *)((char *)arg0 + 0xF4) = 0;
+    ((MarkNameLabel *)arg0)->vtable = lbl_1_data_2D74;
+    *(s32 *)&((MarkNameLabel *)arg0)->numberText = 0;
     return arg0;
 }
 
@@ -233,11 +234,11 @@ void *MarkNameLabel_Init(void *arg0) {
 /* Destroys the label with the name of a team mark. */
 extern "C" void *MarkNameLabel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj *obj = *(VObj **)((char *)arg0 + 0xF4);
-        *(void **)arg0 = lbl_1_data_2D74;
+        VObj *obj = ((VObj *)((MarkNameLabel *)arg0)->numberText);
+        ((MarkNameLabel *)arg0)->vtable = lbl_1_data_2D74;
         if (obj != 0) {
             delete obj;
-            *(VObj **)((char *)arg0 + 0xF4) = 0;
+            ((VObj *)((MarkNameLabel *)arg0)->numberText) = 0;
         }
         Picture_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -248,7 +249,7 @@ extern "C" void *MarkNameLabel_Destroy(void *arg0, s32 arg1) {
 extern "C" void MarkNameLabel_SetMark(void *arg0, s32 arg1) {
     Picture_SetAutoPos(arg0, 0);
     Picture_Load(arg0, FILE_env_arrange_original_common, MarkNameLabel_GetPicture(arg0, arg1));
-    (*(VObj **)((char *)arg0 + 0xF4))->vf10(0);
+    (((VObj *)((MarkNameLabel *)arg0)->numberText))->vf10(0);
 }
 extern "C" void MarkNameLabel_ShowNone(void *arg0);
 #pragma cplusplus on
@@ -265,7 +266,7 @@ extern "C" void MarkNameLabel_ShowTeam(void *arg0, u8 *arg1) {
 /* Shows dashes in place of the name of the mark. */
 extern "C" void MarkNameLabel_ShowNone(void *arg0) {
     Picture_SetData(arg0, 0);
-    (*(VObj **)((char *)arg0 + 0xF4))->vf10(1);
+    (((VObj *)((MarkNameLabel *)arg0)->numberText))->vf10(1);
 }
 #pragma cplusplus reset
 #pragma function_align 4

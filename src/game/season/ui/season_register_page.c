@@ -1,5 +1,6 @@
 /* SeasonRegisterPage. Code from 0x6C08EC to 0x6C0EC0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -366,7 +367,8 @@ public:
 #pragma cplusplus reset
 
 typedef struct SeasonRegisterPage {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
     /* 00E0 */ u16 unkE0;
     /* 00E2 */ u16 unkE2;
@@ -390,8 +392,8 @@ void *SeasonRegisterPage_Create(void *arg0) {
     int i, j;
     char *p = arg0;
     Pane_Create(p);
-    fn_1_6BF854((void **)(p + 0xDC));
-    *(void **)p = ((u8 *)lbl_1_data_161E88);
+    fn_1_6BF854((void **)((u8 *)&((SeasonRegisterPage *)p)->vtable + OFFSET_OF(SeasonRegisterPage, unkDC)));
+    ((SeasonRegisterPage *)p)->vtable = ((u8 *)lbl_1_data_161E88);
     ((SeasonRegisterPage *)p)->unkDC = ((u8 *)lbl_1_data_161E88) + 0x3C;
     Math_ClearVec4(((SeasonRegisterPage *)p)->obj580);
     ((SeasonRegisterPage *)p)->unk598 = 0;
@@ -400,7 +402,7 @@ void *SeasonRegisterPage_Create(void *arg0) {
     ((SeasonRegisterPage *)p)->unk59E = 0;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 6; j++) {
-            *(s32 *)(p + (u16)i * 0x18 + (u16)j * 4 + 0xF4) = 0;
+            *(s32 *)((u8 *)&((SeasonRegisterPage *)p)->vtable + (u16)i * 0x18 + (u16)j * 4 + OFFSET_OF(SeasonRegisterPage, objF4)) = 0;
             memset(p + 0x13C + (u16)i * 0x168 + (u16)j * 0x3C, 0, 0x3C);
         }
     }
@@ -418,7 +420,7 @@ void *SeasonRegisterPage_Create(void *arg0) {
 
 void *SeasonRegisterPage_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        fn_1_6BF864((int)arg0 + 0xDC, 0);
+        fn_1_6BF864((s32)&((SeasonRegisterPage *)arg0)->unkDC, 0);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -489,7 +491,7 @@ extern "C" void SeasonRegisterPage_DestroyNames(u8 *arg0) {
     s32 j;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 6; j++) {
-            slot = (VObj6C0C24 **)(arg0 + (u16)i * 0x18 + (u16)j * 4) + 0x3D;
+            slot = (VObj6C0C24 **)((u8 *)&((SeasonRegisterPage *)arg0)->vtable + (u16)i * 0x18 + (u16)j * 4) + 0x3D;
             if (*slot != 0) {
                 delete *slot;
                 *slot = 0;

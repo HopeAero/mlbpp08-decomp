@@ -1,5 +1,10 @@
 /* ShopCardPlaceList, ShopCardPool and CardList. Code from 0x6E1450 to 0x6E2330 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/menu/card_entry_data.h"
+#include "game/menu/shop_card_place_list_data.h"
+#include "game/menu/shop_card_pool_data.h"
+#include "game/ui/list_types.h"
 #include "game/menu/types.h"
 #include "engine/memory.h"
 #include "pair.h"
@@ -12,13 +17,6 @@
 #include "game/menu/card_album_menu.h"
 #include "game/menu/card_list_data.h"
 
-/* Shop Card Pool: 0x268 bytes. */
-typedef struct ShopCardPool {
-    u8 pad0[0x254];
-    /* 254 */ s32 unk254;
-    /* 258 */ s32 pitcherTotal;
-    u8 pad25C[0xC];
-} ShopCardPool;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -96,27 +94,27 @@ void *ShopCardPool_Create(void *arg0) {
     s32 j;
     s32 n;
     u8 obj[0xE4];
-    *(void **)arg0 = ((u8 *)lbl_1_data_164610);
-    CardList_Create((u8 *)arg0 + 4);
-    ShopCardPlaceList_Create((u8 *)arg0 + 0x224);
-    ShopCardPlaceList_Create((u8 *)arg0 + 0x23C);
-    *(s32 *)((u8 *)arg0 + 0x254) = 0;
-    *(s32 *)((u8 *)arg0 + 0x258) = 0;
-    *(s32 *)((u8 *)arg0 + 0x25C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x260) = 0;
-    *(s32 *)((u8 *)arg0 + 0x264) = 0;
+    ((ShopCardPool *)arg0)->vtbl = ((u8 *)lbl_1_data_164610);
+    CardList_Create(&((ShopCardPool *)arg0)->cards);
+    ShopCardPlaceList_Create(&((ShopCardPool *)arg0)->shopCardPlaces224);
+    ShopCardPlaceList_Create(&((ShopCardPool *)arg0)->shopCardPlaces23C);
+    ((ShopCardPool *)arg0)->fielderTotal = 0;
+    ((ShopCardPool *)arg0)->pitcherTotal = 0;
+    ((ShopCardPool *)arg0)->mixedCards = 0;
+    ((ShopCardPool *)arg0)->fielderCards = 0;
+    ((ShopCardPool *)arg0)->pitcherCards = 0;
     ShopCardPool_Clear(arg0);
-    *(s32 *)((u8 *)arg0 + 0x254) = 0;
-    *(s32 *)((u8 *)arg0 + 0x258) = 0;
+    ((ShopCardPool *)arg0)->fielderTotal = 0;
+    ((ShopCardPool *)arg0)->pitcherTotal = 0;
     for (i = 1; i <= 30; i++) {
         n = CardCollection_GetCardCount(i);
         for (j = 0; j < n; j++) {
             Player_Create(obj);
             ShopCardPool_LoadPlayer(obj, (void *)i, (void *)j);
             if (Player_GetMainPosition(obj) == 1) {
-                (*(s32 *)((u8 *)arg0 + 0x258))++;
+                (((ShopCardPool *)arg0)->pitcherTotal)++;
             } else {
-                (*(s32 *)((u8 *)arg0 + 0x254))++;
+                (((ShopCardPool *)arg0)->fielderTotal)++;
             }
             Player_Destroy(obj, -1);
         }
@@ -128,14 +126,6 @@ void ShopCardPool_LoadPlayer(void *arg0, void *arg1, void *arg2) {
     CardCollection_LoadPlayer(arg0, CardCollection_GetPlayerId(arg1, arg2));
 }
 
-typedef struct ShopCardPlaceList {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ void *unk4;
-    /* 0008 */ void *unk8;
-    /* 000C */ int unkC;
-    /* 0010 */ u8 pad10[0x4];
-    /* 0014 */ int unk14;
-} ShopCardPlaceList;
 void *ShopCardPlaceList_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_16461C);
     ShopCardPlaceList_CreateEnd((u8 *)&((ShopCardPlaceList *)arg0)->unk4);
@@ -145,15 +135,15 @@ void *ShopCardPlaceList_Create(void *arg0) {
 
 void *ShopCardPlaceList_CreateEnd(void *arg0) {
     ShopCardPlaceList_InitLink(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_164628);
-    ((ShopCardPlaceList *)arg0)->unk8 = arg0;
-    ((ShopCardPlaceList *)arg0)->unk4 = arg0;
+    ((PointerLink *)arg0)->vtbl = ((unsigned char *)lbl_1_data_164628);
+    *(void * *)&((PointerLink *)arg0)->next = arg0;
+    *(void * *)&((PointerLink *)arg0)->prev = arg0;
     return arg0;
 }
 
 #pragma dont_inline on
 void ShopCardPlaceList_InitLink(void *arg0) {
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_164640);
+    ((PointerLink *)arg0)->vtbl = ((unsigned char *)lbl_1_data_164640);
 }
 #pragma dont_inline reset
 
@@ -172,7 +162,7 @@ void ShopCardPlaceList_FreeLink(void *arg0) {
 #pragma dont_inline on
 void *ShopCardPlaceList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_16461C);
+        ((ShopCardPlaceList *)arg0)->vtbl = ((u8 *)lbl_1_data_16461C);
         ShopCardPlaceList_Clear(arg0);
         *(int *)((u8 *)&((ShopCardPlaceList *)arg0)->unk8) = 0;
         ((ShopCardPlaceList *)arg0)->unkC = 0;
@@ -215,14 +205,14 @@ void ShopCardPlaceList_RemoveLast(void *arg0) {
 #pragma dont_inline reset
 
 void ShopCardPlaceList_InitPlace(int *, int);
-void ShopCardPlaceList_GetFirst(void *arg0, void *arg1) { ShopCardPlaceList_InitPlace((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+void ShopCardPlaceList_GetFirst(void *arg0, void *arg1) { ShopCardPlaceList_InitPlace((int *)arg0, ((ShopCardPlaceList *)arg1)->unkC); }
 
 #pragma dont_inline on
-void ShopCardPlaceList_InitPlace(int* arg0, int arg1) { *arg0 = arg1; }
+void ShopCardPlaceList_InitPlace(int* arg0, int arg1) { *(int *)&((ShopCardPlaceList *)arg0)->vtbl = arg1; }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void ShopCardPlaceList_GetEnd(void *arg0, void *arg1) { ShopCardPlaceList_InitPlace((int *)arg0, (int)((char *)arg1 + 4)); }
+void ShopCardPlaceList_GetEnd(void *arg0, void *arg1) { ShopCardPlaceList_InitPlace((int *)arg0, (int)&((ShopCardPlaceList *)arg1)->unk4); }
 #pragma dont_inline reset
 
 int ShopCardPlaceList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
@@ -230,9 +220,9 @@ int ShopCardPlaceList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0
 extern void *ShopCardPlaceList_Destroy(void *, int);
 void *ShopCardPool_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        ShopCardPlaceList_Destroy((u8 *)arg0 + 0x23c, -1);
-        ShopCardPlaceList_Destroy((u8 *)arg0 + 0x224, -1);
-        CardList_Destroy((u8 *)arg0 + 4, -1);
+        ShopCardPlaceList_Destroy(&((ShopCardPool *)arg0)->shopCardPlaces23C, -1);
+        ShopCardPlaceList_Destroy(&((ShopCardPool *)arg0)->shopCardPlaces224, -1);
+        CardList_Destroy(&((ShopCardPool *)arg0)->cards, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -363,17 +353,17 @@ void ShopCardPool_DrawCards(u8 *self, u8 *obj, s32 n, s32 a, s32 b, s32 c, s32 d
     ShopCardPlaceList_ClearPlace(&it);
     for (q1 = 0; q1 < w_; q1++) {
         s32 t1;
-        ShopCardPlaceList_GetFirst(&t1, self + 0x23c);
+        ShopCardPlaceList_GetFirst(&t1, self + OFFSET_OF(ShopCardPool, shopCardPlaces23C));
         ShopCardPlaceList_SetPlace(&it, &t1);
-        CardList_Add(obj, ((void *(*)(void *, s32))CardList_GetAt)(self + 4, *((s32 *(*)(void *))ShopCardPlaceList_GetEntry)(&it)));
-        ShopCardPlaceList_RemoveFirst(self + 0x23c);
+        CardList_Add(obj, ((void *(*)(void *, s32))CardList_GetAt)(self + OFFSET_OF(ShopCardPool, cards), *((s32 *(*)(void *))ShopCardPlaceList_GetEntry)(&it)));
+        ShopCardPlaceList_RemoveFirst(self + OFFSET_OF(ShopCardPool, shopCardPlaces23C));
     }
     for (q2 = 0; q2 < u_; q2++) {
         s32 t2;
-        ShopCardPlaceList_GetFirst(&t2, self + 0x224);
+        ShopCardPlaceList_GetFirst(&t2, self + OFFSET_OF(ShopCardPool, shopCardPlaces224));
         ShopCardPlaceList_SetPlace(&it, &t2);
-        CardList_Add(obj, ((void *(*)(void *, s32))CardList_GetAt)(self + 4, *((s32 *(*)(void *))ShopCardPlaceList_GetEntry)(&it)));
-        ShopCardPlaceList_RemoveFirst(self + 0x224);
+        CardList_Add(obj, ((void *(*)(void *, s32))CardList_GetAt)(self + OFFSET_OF(ShopCardPool, cards), *((s32 *(*)(void *))ShopCardPlaceList_GetEntry)(&it)));
+        ShopCardPlaceList_RemoveFirst(self + OFFSET_OF(ShopCardPool, shopCardPlaces224));
     }
 }
 #pragma use_lmw_stmw reset
@@ -381,7 +371,7 @@ void ShopCardPool_DrawCards(u8 *self, u8 *obj, s32 n, s32 a, s32 b, s32 c, s32 d
 
 void *ShopCardPool_Create(void *);
 s32 ShopCardPool_GetFielderTotal(void *arg0) {
-    return ((ShopCardPool *)arg0)->unk254;
+    return ((ShopCardPool *)arg0)->fielderTotal;
 }
 
 s32 ShopCardPool_GetPitcherTotal(void *arg0) {
@@ -466,11 +456,11 @@ void ShopCardPool_FillMissing(u8 *self) {
         n = CardCollection_GetCardCount(t);
         for (i = 0; i < n; i++) {
             if ((u8)((s32 (*)(s32, s32))CardCollection_GetState)(t, i) == 0) {
-                CardList_Add(self + 4, ((void *(*)(void *, s32, s32))CardEntry_Set)(&p, t, i));
+                CardList_Add(self + OFFSET_OF(ShopCardPool, cards), ((void *(*)(void *, s32, s32))CardEntry_Set)(&p, t, i));
             }
         }
     }
-    m = ((s32 (*)(void *))CardList_GetCount)(self + 4);
+    m = ((s32 (*)(void *))CardList_GetCount)(&((ShopCardPool *)self)->cards);
     ShopCardPlaceList_Create(&list);
     ((void (*)(s32 *))ShopCardPlaceList_ClearPlace)(&it);
     for (k = 0; k < m; k++) {
@@ -494,13 +484,13 @@ void ShopCardPool_FillMissing(u8 *self) {
             ((void (*)(void *, void *, s32))ShopCardPlaceList_MoveNext)(&old, &it, 0);
         }
         v = *((s32 *(*)(void *))ShopCardPlaceList_GetEntry)(&it);
-        ((void (*)(void *, void *))CardEntry_CopyTo)(&pair, ((void *(*)(void *, s32))CardList_GetAt)(self + 4, v));
+        ((void (*)(void *, void *))CardEntry_CopyTo)(&pair, ((void *(*)(void *, s32))CardList_GetAt)(self + OFFSET_OF(ShopCardPool, cards), v));
         Player_Create(&buf);
         ((void (*)(void *, s32, s32))ShopCardPool_LoadPlayer)(&buf, pair.a, pair.b);
         if ((u8)Player_GetMainPosition(&buf) == 1) {
-            ((void (*)(void *, void *))ShopCardPlaceList_Add)(self + 0x23C, &v);
+            ((void (*)(void *, void *))ShopCardPlaceList_Add)(self + OFFSET_OF(ShopCardPool, shopCardPlaces23C), &v);
         } else {
-            ((void (*)(void *, void *))ShopCardPlaceList_Add)(self + 0x224, &v);
+            ((void (*)(void *, void *))ShopCardPlaceList_Add)(self + OFFSET_OF(ShopCardPool, shopCardPlaces224), &v);
         }
         ((void (*)(void *, void *, void *))ShopCardPlaceList_RemoveAt)(&x, &list, ((void *(*)(void *, void *))ShopCardPlaceList_CopyPlace)(&y, &it));
         Player_Destroy(&buf, -1);
@@ -511,8 +501,8 @@ void ShopCardPool_FillMissing(u8 *self) {
 #pragma use_lmw_stmw reset
 
 void CardEntry_Set(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((CardEntry *)arg0)->unk0 = arg1;
+    ((CardEntry *)arg0)->unk4 = arg2;
 }
 
 void ShopCardPlaceList_Add(void *, void *);
@@ -522,8 +512,8 @@ void ShopCardPlaceList_Add(void *arg0, void *arg1) {
     if (node != 0) {
         node = ShopCardPlaceList_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = ((ShopCardPlaceList *)arg0)->unk8;
-    *(void **)((char *)node + 8) = (u8 *)&((ShopCardPlaceList *)arg0)->unk4;
+    ((ShopCardPlaceList *)node)->unk4 = ((ShopCardPlaceList *)arg0)->unk8;
+    ((ShopCardPlaceList *)node)->unk8 = (u8 *)&((ShopCardPlaceList *)arg0)->unk4;
     *(void **)((char *)((ShopCardPlaceList *)arg0)->unk8 + 8) = node;
     ((ShopCardPlaceList *)arg0)->unk8 = node;
     *(unsigned int *)((u8 *)&((ShopCardPlaceList *)arg0)->unk14) += 1;
@@ -531,10 +521,10 @@ void ShopCardPlaceList_Add(void *arg0, void *arg1) {
 
 void *ShopCardPlaceList_CreateLink(void *arg0, void *arg1) {
     ShopCardPlaceList_InitLink(arg0);
-    *(void **)((u8 *)&((ShopCardPlaceList *)arg0)->unkC) = arg1;
-    *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_164628);
-    ((ShopCardPlaceList *)arg0)->unk8 = arg0;
-    ((ShopCardPlaceList *)arg0)->unk4 = arg0;
+    *(void **)((u8 *)&((PointerLink *)arg0)->value) = arg1;
+    ((ShopCardPlaceList *)arg0)->vtbl = (void *)((unsigned char *)lbl_1_data_164628);
+    *(void * *)&((PointerLink *)arg0)->next = arg0;
+    *(void * *)&((PointerLink *)arg0)->prev = arg0;
     return arg0;
 }
 
@@ -559,7 +549,7 @@ extern "C" void ShopCardPlaceList_MoveNext(s32 *arg0, void **arg1) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma scheduling off
-void CardEntry_CopyTo(void *arg0, void *arg1) { *(D7CF0_Pair *)arg0 = *(D7CF0_Pair *)arg1; }
+void CardEntry_CopyTo(void *arg0, void *arg1) { *(D7CF0_Pair *)&((CardEntry *)arg0)->unk0 = *(D7CF0_Pair *)arg1; }
 #pragma scheduling reset
 #pragma cplusplus on
 #pragma dont_inline on
@@ -590,17 +580,17 @@ L5D0D0_Node *ShopCardPlaceList_GetLink(void *arg0, L5D0D0_Node **arg1);
 L5D0D0_Node *ShopCardPlaceList_GetLink(void *arg0, L5D0D0_Node **arg1) { return *arg1; }
 
 void ShopCardPool_Clear(u8 *arg0) {
-    CardList_Clear(arg0 + 4);
-    ShopCardPlaceList_Clear(arg0 + 0x224);
-    ShopCardPlaceList_Clear(arg0 + 0x23C);
+    CardList_Clear(&((ShopCardPool *)arg0)->cards);
+    ShopCardPlaceList_Clear(&((ShopCardPool *)arg0)->shopCardPlaces224);
+    ShopCardPlaceList_Clear(&((ShopCardPool *)arg0)->shopCardPlaces23C);
 }
 
 void CardEntry_Copy(void *arg0, void *arg1);
 int CardList_Append(CardList *self, void *arg1) {
     void CardEntry_Copy(void *, void *);
     int CardList_AddBlock(CardList *);
-    CardEntry_Copy(*(char **)((char *)self + 0x18) + self->unkC * 8 + 0xc, arg1);
-    self->unk4 += 1;
+    CardEntry_Copy(((char *)self->unk18) + *(s32 *)((u8 *)self + OFFSET_OF(CardList, unkC)) * 8 + 0xc, arg1);
+    *(s32 *)&self->entrieCount += 1;
     if (++self->unkC >= 0x40) {
         CardList_AddBlock(self);
     }
@@ -617,19 +607,19 @@ int CardList_AddBlock(CardList *self) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = self->unk18;
-    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    ((CardList *)node)->unk8 = self->unk18;
+    ((CardList *)node)->entrieCount = self->cardList;
     *(void **)((char *)self->unk18 + 4) = node;
     self->unk18 = node;
-    self->unk8 += 1;
+    *(s32 *)&self->unk8 += 1;
     self->unkC = 0;
     return 1;
 }
 
-int ShopCardPlaceList_GetPrevLink(int* arg0) { return arg0[1]; }
+int ShopCardPlaceList_GetPrevLink(int* arg0) { return (int)((PointerLink *)arg0)->prev; }
 
 s32 ShopCardPlaceList_GetNextLink(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return (s32)((PointerLink *)arg0)->next;
 }
 
 void *ShopCardPlaceList_GetLinkValue(void *arg0) {
@@ -646,7 +636,7 @@ void *ShopCardPlaceList_DestroyLink(void *arg0, int arg1) {
 }
 
 #pragma scheduling off
-void CardEntry_Copy(void *arg0, void *arg1) { *(D7CF0_Pair *)arg0 = *(D7CF0_Pair *)arg1; }
+void CardEntry_Copy(void *arg0, void *arg1) { *(D7CF0_Pair *)&((CardEntry *)arg0)->unk0 = *(D7CF0_Pair *)&((CardEntry *)arg1)->unk0; }
 #pragma scheduling reset
 
 #pragma dont_inline on

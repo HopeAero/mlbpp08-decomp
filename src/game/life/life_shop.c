@@ -1,5 +1,6 @@
 /* LifeShop and LifeShopItemList. Code from 0x4C9148 to 0x4CC068 of ovl_main. */
 #include "common.h"
+#include "game/life/life_shop_item_list_data.h"
 #include "game/life/types.h"
 #include "engine/memory.h"
 #include "pair.h"
@@ -366,13 +367,13 @@ void LifeShopItemList_Add(s32 *arg0, s32 arg1) {
     if (arg0[3] >= 0x40) {
         n = Memory_NewInHeap(0x10c, 1);
         if (n != NULL) {
-            n[0] = (s32) lbl_1_data_13860C;
-            n[2] = (s32) n;
-            n[1] = (s32) n;
+            *(s32 *)&((LifeShopItemList *)n)->vtbl = (s32) lbl_1_data_13860C;
+            ((LifeShopItemList *)n)->unk8 = (s32) n;
+            ((LifeShopItemList *)n)->count = (s32) n;
         }
         if (n != NULL) {
-            n[2] = arg0[6];
-            n[1] = (s32) (arg0 + 4);
+            ((LifeShopItemList *)n)->unk8 = arg0[6];
+            ((LifeShopItemList *)n)->count = (s32) (arg0 + 4);
             ((s32 *) arg0[6])[1] = (s32) n;
             arg0[6] = (s32) n;
             arg0[2] = arg0[2] + 1;

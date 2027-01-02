@@ -1,5 +1,10 @@
 /* SuccessSaveMenu and PlayerSaveList. Code from 0x1D6F5C to 0x1D7B94 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/roster/player.h"
+#include "game/success/success_state_data.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/success/types.h"
@@ -25,25 +30,28 @@
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
 
-/* Success Save Menu: 0x2CC0 bytes. */
+/* 0x2CC0 bytes */
 typedef struct SuccessSaveMenu {
-    /* 0000 */ void *unk0;
-    /* 0004 */ u8 pad4[0x2934];
+    /* 0000 */ MenuScreen menu;
     /* 2938 */ void *unk2938;
-    /* 293C */ u8 pad293C[0xC];
-    /* 2948 */ u8 obj2948[0x6C];
+    /* 293C */ u8 pad293C[0x8];
+    /* 2944 */ u8 unk2944;
+    /* 2948 */ ListCursor cursor;
     /* 29B4 */ u8 unk29B4;
-    /* 29B5 */ u8 pad29B5[0x3];
-    /* 29B8 */ u8 obj29B8[0xE8];
-    /* 2AA0 */ u8 obj2AA0[0x100];
-    /* 2BA0 */ u8 obj2BA0[0x100];
+    /* 29B8 */ Player player;
+    /* 2A9C */ u8 pad2A9C[0x4];
+    /* 2AA0 */ Picture picture2AA0;
+    /* 2B94 */ u8 pad2B94[0xC];
+    /* 2BA0 */ Picture picture2BA0;
+    /* 2C94 */ u8 pad2C94[0xC];
     /* 2CA0 */ void *unk2CA0;
     /* 2CA4 */ void *unk2CA4;
     /* 2CA8 */ void *unk2CA8;
     /* 2CAC */ void *unk2CAC;
     /* 2CB0 */ void *unk2CB0;
-    u8 pad2CB4[0xC];
+    /* 2CB4 */ u8 pad2CB4[0xC];
 } SuccessSaveMenu;
+
 #pragma dont_reuse_strings on
 #pragma dont_reuse_strings reset
 extern u8 lbl_1_bss_BA58[];
@@ -439,7 +447,7 @@ extern u8 lbl_1_bss_BA58[232];
 #pragma dont_inline reset
 
 static inline s32 fn_1_1CBA84_isMode34(void) {
-    return lbl_1_bss_BA58[0x13E] == 3 || lbl_1_bss_BA58[0x13E] == 4;
+    return ((SuccessState *)lbl_1_bss_BA58)->matchKind == 3 || ((SuccessState *)lbl_1_bss_BA58)->matchKind == 4;
 }
 
 extern u8 lbl_1_bss_BA58[];
@@ -652,15 +660,15 @@ void *SuccessSaveMenu_Create(void *arg, s32 side) {
     u8 *obj = (u8 *)arg;
 
     MenuScreen_Create(obj);
-    StepState_Create(obj + 0x2938);
-    ((SuccessSaveMenu *)obj)->unk0 = ((u8 *)lbl_1_data_49010);
+    StepState_Create(obj + OFFSET_OF(SuccessSaveMenu, unk2938));
+    *(void * *)&((SuccessSaveMenu *)obj)->menu.screen.base.task.vtbl = ((u8 *)lbl_1_data_49010);
     ((SuccessSaveMenu *)obj)->unk2938 = ((u8 *)lbl_1_data_49010) + 0xDC;
-    obj[0x2944] = side;
-    ListCursor_Create(((SuccessSaveMenu *)obj)->obj2948);
-    obj[0x29B4] = 0;
-    Player_CreateCopy(((SuccessSaveMenu *)obj)->obj29B8, (gMatch + 0x10000) + obj[0x2944] * 0xE4 - 0x1330);
-    Picture_Create(((SuccessSaveMenu *)obj)->obj2AA0);
-    Picture_Create(((SuccessSaveMenu *)obj)->obj2BA0);
+    ((SuccessSaveMenu *)obj)->unk2944 = side;
+    ListCursor_Create(&((SuccessSaveMenu *)obj)->cursor);
+    ((SuccessSaveMenu *)obj)->unk29B4 = 0;
+    Player_CreateCopy(&((SuccessSaveMenu *)obj)->player, (gMatch + 0x10000) + ((SuccessSaveMenu *)obj)->unk2944 * 0xE4 - 0x1330);
+    Picture_Create(&((SuccessSaveMenu *)obj)->picture2AA0);
+    Picture_Create(&((SuccessSaveMenu *)obj)->picture2BA0);
     *(s32 *)((u8 *)&((SuccessSaveMenu *)obj)->unk2CA0) = 0;
     *(s32 *)((u8 *)&((SuccessSaveMenu *)obj)->unk2CA4) = 0;
     *(s32 *)((u8 *)&((SuccessSaveMenu *)obj)->unk2CA8) = 0;
@@ -671,7 +679,7 @@ void *SuccessSaveMenu_Create(void *arg, s32 side) {
         Fade_StartTo(0.0f);
         Fade_StartUncover();
     }
-    ListCursor_InitLine(obj + 0x2948, 3, 1, 0);
+    ListCursor_InitLine(obj + OFFSET_OF(SuccessSaveMenu, cursor), 3, 1, 0);
     return obj;
 }
 
@@ -696,11 +704,11 @@ extern "C" void *SuccessSaveMenu_Destroy(u8 *arg0, s32 arg1) {
             if (c != 0) c->vf08(1);
             *(VDel1D704C **)((u8 *)&((SuccessSaveMenu *)arg0)->unk2CAC) = 0;
         }
-        Picture_Destroy(((SuccessSaveMenu *)arg0)->obj2BA0, -1);
-        Picture_Destroy(((SuccessSaveMenu *)arg0)->obj2AA0, -1);
-        Player_Destroy(((SuccessSaveMenu *)arg0)->obj29B8, -1);
-        ListCursor_Destroy(((SuccessSaveMenu *)arg0)->obj2948, -1);
-        StepState_Destroy(arg0 + 0x2938, 0);
+        Picture_Destroy(&((SuccessSaveMenu *)arg0)->picture2BA0, -1);
+        Picture_Destroy(&((SuccessSaveMenu *)arg0)->picture2AA0, -1);
+        Player_Destroy(&((SuccessSaveMenu *)arg0)->player, -1);
+        ListCursor_Destroy(&((SuccessSaveMenu *)arg0)->cursor, -1);
+        StepState_Destroy(arg0 + OFFSET_OF(SuccessSaveMenu, unk2938), 0);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -891,20 +899,20 @@ extern "C" void SuccessSaveMenu_UpdateQuestion(void *arg0) {
     case 0:
         (((V1B2C8C *)((SuccessSaveMenu *)obj)->unk2CAC))->vf10(1);
         YesNoWindow_Open(((SuccessSaveMenu *)obj)->unk2CAC, 1, 1);
-        StepState_GoToNextPart((s32 *)(obj + 0x2938));
+        StepState_GoToNextPart((s32 *)(obj + OFFSET_OF(SuccessSaveMenu, unk2938)));
         break;
     case 1:
         if (YesNoWindow_IsWaiting(((SuccessSaveMenu *)obj)->unk2CAC) == 0) {
             (((V1B2C8C *)((SuccessSaveMenu *)obj)->unk2CAC))->vf10(0);
             if (YesNoWindow_ReadAnswer(((SuccessSaveMenu *)obj)->unk2CAC) != 0) {
-                memset((gMatch + 0x10000) + obj[0x2944] * 0xE4 - 0x1330, 0, 0xE4);
+                memset((gMatch + 0x10000) + ((SuccessSaveMenu *)obj)->unk2944 * 0xE4 - 0x1330, 0, 0xE4);
                 PlayerSheet_SetInputLocked(((SuccessSaveMenu *)obj)->unk2CA4, 1);
                 (((V1B2C8C *)((SuccessSaveMenu *)obj)->unk2CA0))->vf10(0);
                 Screen_SetState(obj, 7);
             } else {
                 PlayerSheet_SetInputLocked(((SuccessSaveMenu *)obj)->unk2CA4, 0);
                 CursorFrame_SetStill(((SuccessSaveMenu *)obj)->unk2CA0, 0);
-                StepState_Set(obj + 0x2938, 0);
+                StepState_Set(obj + OFFSET_OF(SuccessSaveMenu, unk2938), 0);
             }
         }
         break;

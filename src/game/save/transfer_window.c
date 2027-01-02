@@ -1,5 +1,6 @@
 /* TransferWindow and TransferPanel. Code from 0x2E5940 to 0x2E8C38 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -22,7 +23,8 @@
 
 /* Transfer Window: 0x1C50 bytes. */
 typedef struct TransferWindow {
-    /* 0000 */ u8 pad0[0x470];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x46C];
     /* 0470 */ u8 obj470[0xE0];
     /* 0550 */ u8 obj550[0xE0];
     /* 0630 */ u8 obj630[0xE0];
@@ -368,7 +370,8 @@ extern "C" void *TransferPanel_New(void *arg0, void *arg1) {
 }
 
 typedef struct TransferPanel {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
     /* 00E0 */ u8 objE0[0x3C];
     /* 011C */ VObj2E22FC *unk11C;
@@ -397,7 +400,7 @@ void *TransferPanel_Create(void *arg0) {
     u8 *object = (u8 *)arg0;
     s32 slot;
     Pane_Create(object);
-    *(void **)object = ((u8 *)lbl_1_data_73FA0);
+    ((TransferPanel *)object)->vtable = ((u8 *)lbl_1_data_73FA0);
     *(u32 *)((u8 *)&((TransferPanel *)object)->unkDC) = 0;
     Pane_Create(((TransferPanel *)object)->obj140);
     Picture_Create(((TransferPanel *)object)->obj220);
@@ -429,17 +432,17 @@ extern "C" void *TransferPanel_Destroy(u8 *arg0, s32 arg1) {
     s32 off;
     s32 i;
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_73FA0);
+        ((TransferPanel *)arg0)->vtable = ((u8 *)lbl_1_data_73FA0);
         p = ((VDel316608 *)((TransferPanel *)arg0)->unkDC);
         if (p != 0) {
             delete p;
             *(VDel316608 **)((u8 *)&((TransferPanel *)arg0)->unkDC) = 0;
         }
         for (i = 0, off = 0; i < 15; i++, off += 4) {
-            p = *(VDel316608 **)(arg0 + off + 0xE0);
+            p = *(VDel316608 **)(arg0 + off + OFFSET_OF(TransferPanel, objE0));
             if (p != 0) {
                 delete p;
-                *(VDel316608 **)(arg0 + off + 0xE0) = 0;
+                *(VDel316608 **)(arg0 + off + OFFSET_OF(TransferPanel, objE0)) = 0;
             }
         }
         p = ((VDel316608 *)((TransferPanel *)arg0)->unk11C);
@@ -647,7 +650,7 @@ void TransferPanel_SetTeamTitle(void *arg0, s32 arg1) {
     Pair2E6280 s = lbl_1_rodata_25760;
     u8 *p = (u8 *)arg0;
     Picture_SetAutoPos(((TransferPanel *)p)->obj830, 0);
-    Picture_SetData(p + 0x830, Picture_ResolveData(FILE_env_data_etc_warning, s.v[arg1]));
+    Picture_SetData(p + OFFSET_OF(TransferPanel, obj830), Picture_ResolveData(FILE_env_data_etc_warning, s.v[arg1]));
 }
 
 extern void *TransferPanel_Create(void *);
@@ -700,16 +703,16 @@ void TransferPanel_SetMode(void * self_, void * mode_) {
     ((O2E6468 *)(((TransferPanel *)self)->obj620))->v10(0);
     ((O2E6468 *)(((TransferPanel *)self)->obj720))->v10(0);
     for (i = 0; i < 3; i++) {
-        q = self + i * 0x14;
+        q = (u8 *)&((TransferPanel *)self)->vtable + i * 0x14;
             for (j = 0; j < 5; j++, q += 4) {
-            (*(O2E6468 **)(q + 0xe0))->v10(0);
+            (*(O2E6468 * *)((TransferPanel *)q)->objE0)->v10(0);
         }
     }
     if (((TransferPanel *)self)->unk820 == 0) {
         for (j = 0, off = 0; j < ((TransferPanel *)self)->unk930; j++) {
-            q = self + off;
+            q = (u8 *)&((TransferPanel *)self)->vtable + off;
                 for (i = 0; i < ((TransferPanel *)self)->unk932; i++, q += 4) {
-                (*(O2E6468 **)(q + 0xe0))->v10(1);
+                (*(O2E6468 * *)((TransferPanel *)q)->objE0)->v10(1);
             }
             off += 0x14;
         }
@@ -749,16 +752,16 @@ extern "C" void TransferPanel_ShowKind(Panel_2E5D08 *self, s32 kind) {
     (&self->frame)->show(0);
     (&self->frame2)->show(0);
     for (i = 0; i < 3; i++) {
-        cell = (u8 *)self + i * 0x14;
+        cell = (u8 *)&((TransferPanel *)self)->vtable + i * 0x14;
         for (j = 0; j < 5; j++, cell += 4) {
-            (*(Node_2E5D08 **)(cell + 0xE0))->show(0); /* cells */
+            (*(Node_2E5D08 * *)((TransferPanel *)cell)->objE0)->show(0); /* cells */
         }
     }
     if (self->mode2 == 0) {
         for (j = 0, off = 0; j < self->rows; j++) {
-            cell = (u8 *)self + off;
+            cell = (u8 *)&((TransferPanel *)self)->vtable + off;
             for (i = 0; i < self->columns; i++, cell += 4) {
-                (*(Node_2E5D08 **)(cell + 0xE0))->show(1);
+                (*(Node_2E5D08 * *)((TransferPanel *)cell)->objE0)->show(1);
             }
             off += 0x14;
         }
@@ -804,7 +807,7 @@ extern "C" void TransferPanel_ShowAllPlates(void *p) {
     for (i = 0, off = 0; i < 3; i++, off += 0x14) {
         row = arg0 + off;
         for (j = 0; j < 5; j++, row += 4) {
-            (*(V3186A8 **)(row + 0xE0))->vf10(0);
+            (*(V3186A8 * *)((TransferPanel *)row)->objE0)->vf10(0);
         }
     }
     if (((TransferPanel *)arg0)->unk820 == 0) {
@@ -817,7 +820,7 @@ extern "C" void TransferPanel_ShowAllPlates(void *p) {
         for (k = 0, start = 0; k < ((TransferPanel *)arg0)->unk930; start += 0x14, k++) {
             cell = arg0 + start;
             for (l = 0; l < ((TransferPanel *)arg0)->unk932; cell += 4, l++) {
-                (*(V3186A8 **)(cell + 0xE0))->vf10(1);
+                (*(V3186A8 * *)((TransferPanel *)cell)->objE0)->vf10(1);
             }
         }
     }
@@ -825,7 +828,7 @@ extern "C" void TransferPanel_ShowAllPlates(void *p) {
 
 void *TransferWindow_Create(u8 *arg0, void *arg1) {
     MessageWindow_Create(arg0, 0, 3);
-    *(void **)arg0 = ((u8 *)lbl_1_data_73FE0);
+    ((TransferWindow *)arg0)->vtable = ((u8 *)lbl_1_data_73FE0);
     Pane_Create(((TransferWindow *)arg0)->obj470);
     __construct_array(((TransferWindow *)arg0)->obj550, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 2);
     __construct_array(((TransferWindow *)arg0)->obj710, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 6);
@@ -860,13 +863,13 @@ extern "C" void *TransferWindow_Destroy(u8 *arg0, s32 arg1) {
         s32 off;
         s32 i;
 
-        *(void **)arg0 = ((u8 *)lbl_1_data_73FE0);
+        ((TransferWindow *)arg0)->vtable = ((u8 *)lbl_1_data_73FE0);
         for (i = 0, off = 0; i < 2; i++, off += 4) {
-            p = *(VDel316608 **)(arg0 + off + 0x1C3C);
+            p = *(VDel316608 **)(arg0 + off + OFFSET_OF(TransferWindow, unk1C3C));
             if (p != 0) {
                 if (p != 0) {
                     delete p;
-                    *(VDel316608 **)(arg0 + off + 0x1C3C) = 0;
+                    *(VDel316608 **)(arg0 + off + OFFSET_OF(TransferWindow, unk1C3C)) = 0;
                 }
             }
         }
@@ -1353,31 +1356,31 @@ void TransferWindow_PlaceRemoteCursor(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void TransferWindow_ShowPlayer(u8 *arg0, s32 arg1, void *arg2, u8 arg3) {
     if (arg2 == 0 || Player_IsUsed(arg2) == 0) {
-        ((V2E81DC *)TransferPanel_GetPlate(*(u8 **)(arg0 + arg1 * 4 + 0x1C3C), arg3))->vf4C(0, 0x11, 6);
+        ((V2E81DC *)TransferPanel_GetPlate(*(u8 * *)((u8 *)&((TransferWindow *)arg0)->unk1C3C + arg1 * 4), arg3))->vf4C(0, 0x11, 6);
     } else {
-        ((V2E81DC *)TransferPanel_GetPlate(*(u8 **)(arg0 + arg1 * 4 + 0x1C3C), arg3))->vf44(arg2);
+        ((V2E81DC *)TransferPanel_GetPlate(*(u8 * *)((u8 *)&((TransferWindow *)arg0)->unk1C3C + arg1 * 4), arg3))->vf44(arg2);
     }
 }
 #pragma cplusplus reset
 
 void *TransferPanel_GetPlate(u8 *arg0, u16 arg1) {
-    return *(void **)(arg0 + (arg1 << 2) + 0xE0);
+    return *(void **)(((TransferPanel *)arg0)->objE0 + (arg1 << 2));
 }
 
 void TransferWindow_SetPlateMark(u8 *arg0, s32 arg1, s32 arg2, u16 arg3) {
-    u8 *p = arg0 + arg1 * 4;
-    if (TransferPanel_GetPlate(*(u8 **)(p + 0x1C3C), arg3) != 0) {
-        PlayerPlate_SetMarkVisible(TransferPanel_GetPlate(*(u8 **)(p + 0x1C3C), arg3), arg2);
+    u8 *p = (u8 *)&((TransferWindow *)arg0)->vtable + arg1 * 4;
+    if (TransferPanel_GetPlate(((TransferWindow *)p)->unk1C3C, arg3) != 0) {
+        PlayerPlate_SetMarkVisible(TransferPanel_GetPlate(((TransferWindow *)p)->unk1C3C, arg3), arg2);
     }
 }
 
 #pragma cplusplus on
 extern "C" void TransferWindow_ShowBlankPlate(u8 *arg0, s32 arg1, s32 arg2, u16 arg3) {
-    u8 *p = arg0 + arg1 * 4;
-    if (TransferPanel_HasPlainBlanks(*(u8 **)(p + 0x1C3C)) == 0) {
-        ((V2E81DC *)TransferPanel_GetPlate(*(u8 **)(p + 0x1C3C), arg3))->vf4C(0, arg2, 6);
+    u8 *p = (u8 *)&((TransferWindow *)arg0)->vtable + arg1 * 4;
+    if (TransferPanel_HasPlainBlanks(((TransferWindow *)p)->unk1C3C) == 0) {
+        ((V2E81DC *)TransferPanel_GetPlate(((TransferWindow *)p)->unk1C3C, arg3))->vf4C(0, arg2, 6);
     } else {
-        ((V2E81DC *)TransferPanel_GetPlate(*(u8 **)(p + 0x1C3C), arg3))->vf4C(0, 0x11, 6);
+        ((V2E81DC *)TransferPanel_GetPlate(((TransferWindow *)p)->unk1C3C, arg3))->vf4C(0, 0x11, 6);
     }
 }
 #pragma cplusplus reset
@@ -1507,18 +1510,18 @@ extern "C" void TransferPanel_SetNumberVisible(u8 *arg0, int arg1);
 extern "C" void TransferPanel_SetRemoteBoard(u8 *arg0, int arg1);
 extern "C" void TransferWindow_ShowProfile(u8 *arg0, s32 arg1, u32 arg2, s32 arg3) {
     struct Rod20 { u32 a, b, c, d, e; };
-    u8 *p = arg0 + arg1 * 4;
-    TransferPanel_SetProfileName(*(u8 **)(p + 0x1C3C), arg3);
+    u8 *p = (u8 *)&((TransferWindow *)arg0)->vtable + arg1 * 4;
+    TransferPanel_SetProfileName(((TransferWindow *)p)->unk1C3C, arg3);
     struct Rod20 s = *(struct Rod20 *)lbl_1_rodata_2585C;
     if (arg2 <= 4) {
-        TransferPanel_SetProfileNumber(*(u8 **)(p + 0x1C3C), ((s32 *)&s)[arg2]);
-        (*(V3186A8 **)(p + 0x1C3C))->vf10(1);
-        TransferPanel_SetNumberVisible(*(u8 **)(p + 0x1C3C), 1);
-        TransferPanel_SetRemoteBoard(*(u8 **)(p + 0x1C3C), 0);
+        TransferPanel_SetProfileNumber(((TransferWindow *)p)->unk1C3C, ((s32 *)&s)[arg2]);
+        (((V3186A8 *)((TransferWindow *)p)->unk1C3C))->vf10(1);
+        TransferPanel_SetNumberVisible(((TransferWindow *)p)->unk1C3C, 1);
+        TransferPanel_SetRemoteBoard(((TransferWindow *)p)->unk1C3C, 0);
     } else {
-        (*(V3186A8 **)(p + 0x1C3C))->vf10(1);
-        TransferPanel_SetNumberVisible(*(u8 **)(p + 0x1C3C), 0);
-        TransferPanel_SetRemoteBoard(*(u8 **)(p + 0x1C3C), 1);
+        (((V3186A8 *)((TransferWindow *)p)->unk1C3C))->vf10(1);
+        TransferPanel_SetNumberVisible(((TransferWindow *)p)->unk1C3C, 0);
+        TransferPanel_SetRemoteBoard(((TransferWindow *)p)->unk1C3C, 1);
     }
 }
 
@@ -1578,7 +1581,7 @@ extern "C" void TransferWindow_UpdateRemoteInput(TransferWindow *self) {
 #pragma cplusplus reset
 
 s32 TransferWindow_IsAccepted(u8 *arg0) {
-    return arg0[0x1C38];
+    return ((TransferWindow *)arg0)->obj1C38[0];
 }
 void TransferWindow_UpdateYesNoInput(void * self_) {
     u8 * self = (u8 *)self_;

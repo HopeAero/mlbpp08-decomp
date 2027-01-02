@@ -1,5 +1,7 @@
 /* LifeOfferPanel, LifeDraftNews and LifeTalkContractCall. Code from 0x458590 to 0x459888 of ovl_main. */
 #include "common.h"
+#include "engine/2d/types.h"
+#include "game/life/life_offer_data.h"
 #include "engine/file/files.h"
 #include "game/life/life_talk_stage.h"
 #include "game/life/types.h"
@@ -118,39 +120,48 @@ void InsertPanel_SetStepDone(void *, s32);
 
 extern s32 InsertPanel_GetParent(void *);
 
+/* 0x6C0 bytes */
 typedef struct LifeOfferPanel {
-    /* 0000 */ u8 pad0[0x180];
-    /* 0180 */ u8 obj180[0x100];
-    /* 0280 */ void *unk280;
-    /* 0284 */ void *unk284;
-    /* 0288 */ u8 pad288[0x8];
-    /* 0290 */ u8 obj290[0x100];
-    /* 0390 */ void *unk390;
-    /* 0394 */ u8 pad394[0xC];
-    /* 03A0 */ u8 obj3A0[0x100];
-    /* 04A0 */ u8 obj4A0[0x100];
-    /* 05A0 */ u8 obj5A0[0x10];
-    /* 05B0 */ s32 unk5B0;
-    /* 05B4 */ u8 pad5B4[0xC];
-    /* 05C0 */ u8 obj5C0[0x4];
+    /* 000 */ u32 vtbl;
+    /* 004 */ u8 pad4[0x16C];
+    /* 170 */ u8 obj170[16];
+    /* 180 */ Picture picture180;
+    /* 274 */ u8 pad274[0xC];
+    /* 280 */ void *unk280;
+    /* 284 */ void *unk284;
+    /* 288 */ u8 pad288[0x8];
+    /* 290 */ Picture picture290;
+    /* 384 */ u8 pad384[0xC];
+    /* 390 */ void *unk390;
+    /* 394 */ u8 pad394[0xC];
+    /* 3A0 */ Picture picture3A0;
+    /* 494 */ u8 pad494[0xC];
+    /* 4A0 */ Picture picture4A0;
+    /* 594 */ u8 pad594[0xC];
+    /* 5A0 */ u8 obj5A0[16];
+    /* 5B0 */ s32 unk5B0;
+    /* 5B4 */ u8 pad5B4[0xC];
+    /* 5C0 */ Picture picture5C0;
+    /* 6B4 */ u8 pad6B4[0xC];
 } LifeOfferPanel;
+
 /* Gives the panel with a contract offer of MLB Life its starting values. */
 #pragma dont_inline on
 void *LifeOfferPanel_Create(void *arg0, void *arg1, void *arg2) {
     u8 *p = (u8 *)arg0;
     InsertPanel_Create(arg0);
-    *(u32 *)p = (u32)((u8 *)lbl_1_data_13A2E8);
-    *(Unk13A2D0 *)(p + 0x170) = (*(Unk13A2D0 *)lbl_1_data_13A2D0);
-    Picture_Create(((LifeOfferPanel *)p)->obj180);
+    ((LifeOfferPanel *)p)->vtbl = (u32)((u8 *)lbl_1_data_13A2E8);
+    *(Unk13A2D0 *)&((LifeOfferPanel *)p)->obj170[0] = (*(Unk13A2D0 *)lbl_1_data_13A2D0);
+    Picture_Create(&((LifeOfferPanel *)p)->picture180);
     *(s32 *)((u8 *)&((LifeOfferPanel *)p)->unk280) = 0;
     *(s32 *)((u8 *)&((LifeOfferPanel *)p)->unk284) = 0;
-    Picture_Create(((LifeOfferPanel *)p)->obj290);
+    Picture_Create(&((LifeOfferPanel *)p)->picture290);
     *(s32 *)((u8 *)&((LifeOfferPanel *)p)->unk390) = 0;
-    Picture_Create(((LifeOfferPanel *)p)->obj3A0);
-    Picture_Create(((LifeOfferPanel *)p)->obj4A0);
+    Picture_Create(&((LifeOfferPanel *)p)->picture3A0);
+    Picture_Create(&((LifeOfferPanel *)p)->picture4A0);
     Math_ClearVec4(((LifeOfferPanel *)p)->obj5A0);
     ((LifeOfferPanel *)p)->unk5B0 = 0;
-    Picture_Create(((LifeOfferPanel *)p)->obj5C0);
+    Picture_Create(&((LifeOfferPanel *)p)->picture5C0);
     return arg0;
 }
 
@@ -158,11 +169,11 @@ void *LifeOfferPanel_Create(void *arg0, void *arg1, void *arg2) {
 #pragma dont_inline reset
 void *LifeOfferPanel_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy(((LifeOfferPanel *)arg0)->obj5C0, -1);
-        Picture_Destroy(((LifeOfferPanel *)arg0)->obj4A0, -1);
-        Picture_Destroy(((LifeOfferPanel *)arg0)->obj3A0, -1);
-        Picture_Destroy(((LifeOfferPanel *)arg0)->obj290, -1);
-        Picture_Destroy(((LifeOfferPanel *)arg0)->obj180, -1);
+        Picture_Destroy(&((LifeOfferPanel *)arg0)->picture5C0, -1);
+        Picture_Destroy(&((LifeOfferPanel *)arg0)->picture4A0, -1);
+        Picture_Destroy(&((LifeOfferPanel *)arg0)->picture3A0, -1);
+        Picture_Destroy(&((LifeOfferPanel *)arg0)->picture290, -1);
+        Picture_Destroy(&((LifeOfferPanel *)arg0)->picture180, -1);
         InsertPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -345,7 +356,7 @@ void LifeOfferPanel_Build(S45880C *self) {
 /* Gives the years of a contract offer of MLB Life. */
 #pragma dont_inline reset
 u8 LifeOffer_GetYears(u8 *arg0) {
-    return arg0[8];
+    return ((LifeOffer *)arg0)->years;
 }
 
 void InsertPanel_LoadFiles(void *, void *);
@@ -402,13 +413,20 @@ void Contract_ForceLifeRenewal(u8 *arg0) {
 void fn_1_459044(void) {
 }
 
+/* 0x48 bytes */
+typedef struct LifeDraftNews {
+    /* 00 */ void *vtbl;
+    /* 04 */ u8 pad4[0x40];
+    /* 44 */ u8 unk44;
+} LifeDraftNews;
+
 /* Gives the part of the season that tells the news of draft day in MLB Life its starting values. */
 void *LifeDraftNews_Create(void *arg0) {
     extern void *DayTasks_Create(void *);
     extern MenuCallback lbl_1_data_13A348[12];
     DayTasks_Create(arg0);
     *(void **)arg0 = lbl_1_data_13A348;
-    ((u8 *)arg0)[0x44] = 0;
+    ((LifeDraftNews *)arg0)->unk44 = 0;
     return arg0;
 }
 
@@ -592,9 +610,15 @@ s32 LifeTalkCall_GetNumber(s32 *arg0, s32 arg1) {
     return arg0[arg1];
 }
 
+/* 0x3C bytes */
+typedef struct LifeTalkContractCall {
+    /* 00 */ u8 pad0[0x38];
+    /* 38 */ s32 number;
+} LifeTalkContractCall;
+
 /* Sets which action about the contract a talk will do. */
 void LifeTalkContractCall_SetNumber(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    ((LifeTalkContractCall *)arg0)->number = arg1;
 }
 
 /* Keeps the offer of the club the player chose, to sign it at the end of the talk. */
@@ -644,10 +668,6 @@ extern "C" void WinterFreeAgents_SignFromRow(void *, s32);
 extern "C" void RosterRow_Copy(void *, void *);
 extern "C" u8 gLifeSignedOffer[];
 
-typedef struct LifeOffer {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ s32 unk38;
-} LifeOffer;
 /* Says how much the salary goes up or down with the new contract. */
 #pragma dont_inline on
 extern "C" void LifeOffer_TalkAboutRaise(u8 *arg0) {

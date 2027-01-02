@@ -1,5 +1,11 @@
 /* LifeFormPanel, LifeFormGroupList and LifeFormList. Code from 0x47F914 to 0x4825D8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/life/life_input_panel_data.h"
+#include "game/life/panel_picture_list_data.h"
+#include "game/ui/screen_types.h"
+#include "game/ui/slide_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -22,38 +28,52 @@
 #include "game/system/file_set.h"
 #include "game/ui/batter_grade_row.h"
 
-/* Life Form Panel: 0x2910 bytes. */
+/* 0x2910 bytes */
 typedef struct LifeFormPanel {
-    /* 0000 */ u8 pad0[0x134];
+    /* 0000 */ LifeInputPanel panel;
     /* 0134 */ void *unk134;
     /* 0138 */ u8 pad138[0x8];
-    /* 0140 */ u8 obj140[0x100];
+    /* 0140 */ Picture picture;
+    /* 0234 */ u8 pad234[0xC];
     /* 0240 */ void *unk240;
-    /* 0244 */ u8 obj244[0x6C];
-    /* 02B0 */ u8 obj2B0[0x120];
+    /* 0244 */ ListCursor cursor;
+    /* 02B0 */ PanelPictureList panelPictures2B0;
     /* 03D0 */ u32 unk3D0;
-    /* 03D4 */ u8 obj3D4[0x26C];
+    /* 03D4 */ PanelPictureList panelPictures3D4;
+    /* 04F4 */ u8 pad4F4[0x120];
+    /* 0614 */ s32 unk614;
+    /* 0618 */ s32 unk618;
+    /* 061C */ s32 unk61C;
+    /* 0620 */ s32 unk620;
+    /* 0624 */ s32 unk624;
+    /* 0628 */ s32 unk628;
+    /* 062C */ s32 unk62C;
+    /* 0630 */ s32 unk630;
+    /* 0634 */ s32 unk634;
+    /* 0638 */ s32 unk638;
+    /* 063C */ s32 unk63C;
     /* 0640 */ f32 unk640;
     /* 0644 */ f32 unk644;
-    u8 pad648[0x8];
+    /* 0648 */ u8 pad648[0x8];
     /* 0650 */ s32 unk650;
     /* 0654 */ s32 unk654;
     /* 0658 */ u8 unk658;
     /* 0659 */ u8 pad659[0x3];
     /* 065C */ u8 obj65C[0x120];
-    /* 077C */ u8 obj77C[0x1F40];
+    /* 077C */ u8 unk77C[10][0x320];
     /* 26BC */ u8 unk26BC;
     /* 26BD */ u8 unk26BD;
-    /* 26BE */ u8 pad26BE[0x2];
-    /* 26C0 */ u8 obj26C0[0xE0];
-    /* 27A0 */ u8 obj27A0[0xE0];
-    /* 2880 */ u8 obj2880[0x80];
+    /* 26C0 */ Pane pane26C0;
+    /* 279C */ u8 pad279C[0x4];
+    /* 27A0 */ Pane pane27A0;
+    /* 287C */ u8 pad287C[0x4];
+    /* 2880 */ Slide slide;
     /* 2900 */ u8 unk2900;
     /* 2901 */ u8 unk2901;
-    u8 pad2902[0x2];
     /* 2904 */ void *scrollBar;
-    u8 pad2908[0x8];
+    /* 2908 */ u8 pad2908[0x8];
 } LifeFormPanel;
+
 #pragma cplusplus on
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
@@ -154,53 +174,55 @@ struct Obj47F914 *LifeFormPanel_New(void *arg0, void *arg1) {
 struct Obj47F914 *LifeFormPanel_Create(void *arg0) {
     LifeInputPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13B680);
-    M2C_FIELD(arg0, s32 *, 0x134) = 0;
-    Picture_Create((u8 *)arg0 + 0x140);
-    M2C_FIELD(arg0, s32 *, 0x240) = 0;
-    ListCursor_Create((u8 *)arg0 + 0x244);
-    PanelPictureList_Create((u8 *)arg0 + 0x2B0);
-    M2C_FIELD(arg0, s32 *, 0x3D0) = 0;
-    __construct_array((u8 *)arg0 + 0x3D4, PanelPictureList_Create, fn_1_D8B7C, 0x120, 2);
-    M2C_FIELD(arg0, s32 *, 0x614) = 0;
-    Math_ClearVec4((u8 *)arg0 + 0x640);
-    M2C_FIELD(arg0, s32 *, 0x650) = 0;
-    M2C_FIELD(arg0, s32 *, 0x654) = 0;
-    M2C_FIELD(arg0, u8 *, 0x658) = 0;
-    LifeFormGroupList_Create((u8 *)arg0 + 0x65C);
-    __construct_array((u8 *)arg0 + 0x77C, LifeFormList_Create, LifeFormList_Destroy, 0x320, 10);
-    M2C_FIELD(arg0, u8 *, 0x26BC) = 1;
-    M2C_FIELD(arg0, u8 *, 0x26BD) = 0;
-    Pane_Create((u8 *)arg0 + 0x26C0);
-    Pane_Create((u8 *)arg0 + 0x27A0);
-    Slide_Create((u8 *)arg0 + 0x2880);
-    M2C_FIELD(arg0, u8 *, 0x2900) = 0;
-    M2C_FIELD(arg0, u8 *, 0x2901) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2904) = 0;
-    M2C_FIELD(arg0, s32 *, 0x618) = 0;
-    M2C_FIELD(arg0, s32 *, 0x61C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x620) = 0;
-    M2C_FIELD(arg0, s32 *, 0x624) = 0;
-    M2C_FIELD(arg0, s32 *, 0x628) = 0;
-    M2C_FIELD(arg0, s32 *, 0x62C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x630) = 0;
-    M2C_FIELD(arg0, s32 *, 0x634) = 0;
-    M2C_FIELD(arg0, s32 *, 0x638) = 0;
-    M2C_FIELD(arg0, s32 *, 0x63C) = 0;
+    ((LifeFormPanel *)arg0)->unk134 = 0;
+    Picture_Create(&((LifeFormPanel *)arg0)->picture);
+    ((LifeFormPanel *)arg0)->unk240 = 0;
+    ListCursor_Create(&((LifeFormPanel *)arg0)->cursor);
+    PanelPictureList_Create(&((LifeFormPanel *)arg0)->panelPictures2B0);
+    ((LifeFormPanel *)arg0)->unk3D0 = 0;
+    __construct_array(&((LifeFormPanel *)arg0)->panelPictures3D4, PanelPictureList_Create, fn_1_D8B7C, 0x120, 2);
+    ((LifeFormPanel *)arg0)->unk614 = 0;
+    Math_ClearVec4(&((LifeFormPanel *)arg0)->unk640);
+    ((LifeFormPanel *)arg0)->unk650 = 0;
+    ((LifeFormPanel *)arg0)->unk654 = 0;
+    ((LifeFormPanel *)arg0)->unk658 = 0;
+    LifeFormGroupList_Create(((LifeFormPanel *)arg0)->obj65C);
+    __construct_array(((LifeFormPanel *)arg0)->unk77C, LifeFormList_Create, LifeFormList_Destroy, 0x320, 10);
+    ((LifeFormPanel *)arg0)->unk26BC = 1;
+    ((LifeFormPanel *)arg0)->unk26BD = 0;
+    Pane_Create(&((LifeFormPanel *)arg0)->pane26C0);
+    Pane_Create(&((LifeFormPanel *)arg0)->pane27A0);
+    Slide_Create(&((LifeFormPanel *)arg0)->slide);
+    ((LifeFormPanel *)arg0)->unk2900 = 0;
+    ((LifeFormPanel *)arg0)->unk2901 = 0;
+    ((LifeFormPanel *)arg0)->scrollBar = 0;
+    ((LifeFormPanel *)arg0)->unk618 = 0;
+    ((LifeFormPanel *)arg0)->unk61C = 0;
+    ((LifeFormPanel *)arg0)->unk620 = 0;
+    ((LifeFormPanel *)arg0)->unk624 = 0;
+    ((LifeFormPanel *)arg0)->unk628 = 0;
+    ((LifeFormPanel *)arg0)->unk62C = 0;
+    ((LifeFormPanel *)arg0)->unk630 = 0;
+    ((LifeFormPanel *)arg0)->unk634 = 0;
+    ((LifeFormPanel *)arg0)->unk638 = 0;
+    ((LifeFormPanel *)arg0)->unk63C = 0;
     return arg0;
 }
 
 void *LifeFormGroupList_Init(void *);
+/* 0x120 bytes */
 typedef struct LifeFormGroupList {
-    /* 0000 */ void *unk0;
-    /* 0004 */ s32 unk4;
-    /* 0008 */ s32 unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
-    /* 0014 */ void *unk14;
-    /* 0018 */ void *unk18;
-    /* 001C */ u8 pad1C[0x100];
-    /* 011C */ u32 unk11C;
+    /* 000 */ void *vtbl;
+    /* 004 */ void *unk4;
+    /* 008 */ void *unk8;
+    /* 00C */ s32 unkC;
+    /* 010 */ u8 lifeFormGroupList[4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    /* 01C */ u8 pad1C[0x100];
+    /* 11C */ u32 unk11C;
 } LifeFormGroupList;
+
 extern void *lbl_1_data_13B6F0[];
 #pragma dont_inline reset
 /* Prepares the list of groups of forms, still empty. */
@@ -224,18 +246,20 @@ void *LifeFormGroupList_Destroy(register void *arg0, register int arg1) {
 }
 #pragma dont_inline reset
 
+/* 0x320 bytes */
 typedef struct LifeFormList {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ s32 unk4;
-    /* 0008 */ s32 unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
-    /* 0014 */ void *unk14;
-    /* 0018 */ void *unk18;
-    /* 001C */ u8 pad1C[0x2F0];
-    /* 030C */ u8 obj30C[0x10];
-    /* 031C */ void *unk31C;
+    /* 000 */ void *vtbl;
+    /* 004 */ void *unk4;
+    /* 008 */ void *unk8;
+    /* 00C */ s32 unkC;
+    /* 010 */ u8 lifeFormList[4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    /* 01C */ u8 pad1C[0x2F0];
+    /* 30C */ u8 obj30C[16];
+    /* 31C */ void *unk31C;
 } LifeFormList;
+
 /* Prepares the list of forms of a group, still empty. */
 void *LifeFormList_Create(void *arg0) {
     ((LifeFormList *)arg0)->unk31C = ((u8 *)lbl_1_data_13B6FC);
@@ -259,15 +283,15 @@ void *LifeFormList_Destroy(register void *arg0, register int arg1) {
 void *LifeFormPanel_Destroy(void *arg0, s32 arg1)
 {
     if (arg0 != 0) {
-        Slide_Destroy(((LifeFormPanel *)arg0)->obj2880, -1);
-        Pane_Destroy(((LifeFormPanel *)arg0)->obj27A0, -1);
-        Pane_Destroy(((LifeFormPanel *)arg0)->obj26C0, -1);
-        __destroy_arr(((LifeFormPanel *)arg0)->obj77C, LifeFormList_Destroy, 0x320, 0xA);
+        Slide_Destroy(&((LifeFormPanel *)arg0)->slide, -1);
+        Pane_Destroy(&((LifeFormPanel *)arg0)->pane27A0, -1);
+        Pane_Destroy(&((LifeFormPanel *)arg0)->pane26C0, -1);
+        __destroy_arr(((LifeFormPanel *)arg0)->unk77C, LifeFormList_Destroy, 0x320, 0xA);
         LifeFormGroupList_Destroy(((LifeFormPanel *)arg0)->obj65C, -1);
-        __destroy_arr(((LifeFormPanel *)arg0)->obj3D4, fn_1_D8B7C, 0x120, 2);
-        fn_1_D8B7C(((LifeFormPanel *)arg0)->obj2B0, -1);
-        ListCursor_Destroy(((LifeFormPanel *)arg0)->obj244, -1);
-        Picture_Destroy(((LifeFormPanel *)arg0)->obj140, -1);
+        __destroy_arr(&((LifeFormPanel *)arg0)->panelPictures3D4, fn_1_D8B7C, 0x120, 2);
+        fn_1_D8B7C(&((LifeFormPanel *)arg0)->panelPictures2B0, -1);
+        ListCursor_Destroy(&((LifeFormPanel *)arg0)->cursor, -1);
+        Picture_Destroy(&((LifeFormPanel *)arg0)->picture, -1);
         LifeInputPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -297,8 +321,8 @@ extern "C" void LifeFormPanel_Release(u8 *arg0) {
         *(Obj482E8C **)((u8 *)&((LifeFormPanel *)arg0)->unk240) = 0;
     }
     PanelPictureIter_Clear(it);
-    for (PanelPictureList_Begin(begin1, (u32)(((LifeFormPanel *)arg0)->obj2B0)), PanelPictureIter_Copy(it, begin1);
-         PanelPictureList_End(end1, arg0 + 0x2B0), PanelPictureIter_NotEqual(it, end1);
+    for (PanelPictureList_Begin(begin1, (u32)(&((LifeFormPanel *)arg0)->panelPictures2B0)), PanelPictureIter_Copy(it, begin1);
+         PanelPictureList_End(end1, arg0 + OFFSET_OF(LifeFormPanel, panelPictures2B0)), PanelPictureIter_NotEqual(it, end1);
          PanelPictureIter_Next(it)) {
         if (*(Obj482E8C **)PanelPictureIter_Get(it) != 0) {
             delete *(Obj482E8C **)PanelPictureIter_Get(it);
@@ -306,7 +330,7 @@ extern "C" void LifeFormPanel_Release(u8 *arg0) {
         }
     }
     for (i = 0; i < 2; i++) {
-        q = arg0 + 0x3D4 + i * 0x120;
+        q = arg0 + OFFSET_OF(LifeFormPanel, panelPictures3D4) + i * 0x120;
         PanelPictureList_Begin(begin2, (u32)q);
         PanelPictureIter_Copy(it, begin2);
         while (PanelPictureList_End(end2, q), PanelPictureIter_NotEqual(it, end2)) {
@@ -477,7 +501,7 @@ extern "C" void LifeFormPanel_Update(u8 *self)
     fn_1_4C05E4();
     if (SELF->v24()) {
         if (((LifeFormPanel *)self)->unk2900) {
-            if (((C4802DC *)(((LifeFormPanel *)self)->obj2880))->v1C()) {
+            if (((C4802DC *)(&((LifeFormPanel *)self)->slide))->v1C()) {
                 ((LifeFormPanel *)self)->unk2900 = 0;
                 ((LifeFormPanel *)self)->unk2901 = 0;
                 SUB->v10(1);
@@ -490,7 +514,7 @@ extern "C" void LifeFormPanel_Update(u8 *self)
             }
         }
         if (Input_IsUpPressed(0) && !((LifeFormPanel *)self)->unk2900) {
-            s32 r = (s32)ListCursor_MoveUp(((LifeFormPanel *)self)->obj244);
+            s32 r = (s32)ListCursor_MoveUp(&((LifeFormPanel *)self)->cursor);
             if (lbl_1_bss_1D814) {
                 LifeFormPanel_StartScroll(self);
                 if (r) {
@@ -501,7 +525,7 @@ extern "C" void LifeFormPanel_Update(u8 *self)
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         } else if (Input_IsDownPressed(0) && !((LifeFormPanel *)self)->unk2900) {
-            s32 r = (s32)ListCursor_MoveDown(((LifeFormPanel *)self)->obj244);
+            s32 r = (s32)ListCursor_MoveDown(&((LifeFormPanel *)self)->cursor);
             if (lbl_1_bss_1D814) {
                 LifeFormPanel_StartScroll(self);
                 if (r) {
@@ -512,7 +536,7 @@ extern "C" void LifeFormPanel_Update(u8 *self)
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         } else if (Input_IsLeftPressed(0) && !((LifeFormPanel *)self)->unk2900) {
-            s32 r = ListCursor_MoveLeft(((LifeFormPanel *)self)->obj244);
+            s32 r = ListCursor_MoveLeft(&((LifeFormPanel *)self)->cursor);
             if (lbl_1_bss_1D814) {
                 if (r) {
                     SELF->v64();
@@ -522,7 +546,7 @@ extern "C" void LifeFormPanel_Update(u8 *self)
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         } else if (Input_IsRightPressed(0) && !((LifeFormPanel *)self)->unk2900) {
-            s32 r = ListCursor_MoveRight(((LifeFormPanel *)self)->obj244);
+            s32 r = ListCursor_MoveRight(&((LifeFormPanel *)self)->cursor);
             if (lbl_1_bss_1D814) {
                 if (r) {
                     SELF->v64();
@@ -533,7 +557,7 @@ extern "C" void LifeFormPanel_Update(u8 *self)
             }
         } else if (Input_IsAcceptPressed(0) && !((LifeFormPanel *)self)->unk2900) {
             if (!lbl_1_bss_1D814) {
-                lbl_1_bss_1D810 = *LifeFormPanel_GetGroup(((LifeFormPanel *)self)->obj65C, ListCursor_GetIndex(((LifeFormPanel *)self)->obj244));
+                lbl_1_bss_1D810 = *LifeFormPanel_GetGroup(((LifeFormPanel *)self)->obj65C, ListCursor_GetIndex(&((LifeFormPanel *)self)->cursor));
                 lbl_1_bss_1D814 = 1;
                 LifeFormPanel_ShowForms((Screen47F *)self);
                 SELF->v64();
@@ -569,9 +593,9 @@ extern "C" void LifeFormPanel_Update(u8 *self)
         LifeFormPanel_PlaceCursor(self);
         if (lbl_1_bss_1D814) LifeFormPanel_ShowVisibleForms(self);
         if (lbl_1_bss_1D814) {
-            ListCursor_GetRow(((LifeFormPanel *)self)->obj244);
-            ListCursor_GetVisibleRow(self + 0x244);
-            ScrollBar_SetPosition(((LifeFormPanel *)self)->scrollBar, ListCursor_GetLastVisibleRow(self + 0x244), 0);
+            ListCursor_GetRow(&((LifeFormPanel *)self)->cursor);
+            ListCursor_GetVisibleRow(self + OFFSET_OF(LifeFormPanel, cursor));
+            ScrollBar_SetPosition(((LifeFormPanel *)self)->scrollBar, ListCursor_GetLastVisibleRow(self + OFFSET_OF(LifeFormPanel, cursor)), 0);
         }
     }
 }
@@ -592,12 +616,12 @@ void fn_1_4807B8(void) {
 /* Puts the frame over the chosen group or form. */
 void LifeFormPanel_PlaceCursor(u8 *arg0) {
     if (lbl_1_bss_1D814 != 0) {
-        f32 y = ((LifeFormPanel *)arg0)->unk644 + (f32)(((LifeFormPanel *)arg0)->unk654 * ListCursor_GetVisibleRow(((LifeFormPanel *)arg0)->obj244));
-        f32 x = ((LifeFormPanel *)arg0)->unk640 + (f32)(((LifeFormPanel *)arg0)->unk650 * ListCursor_GetColumn(arg0 + 0x244));
+        f32 y = ((LifeFormPanel *)arg0)->unk644 + (f32)(((LifeFormPanel *)arg0)->unk654 * ListCursor_GetVisibleRow(&((LifeFormPanel *)arg0)->cursor));
+        f32 x = ((LifeFormPanel *)arg0)->unk640 + (f32)(((LifeFormPanel *)arg0)->unk650 * ListCursor_GetColumn(arg0 + OFFSET_OF(LifeFormPanel, cursor)));
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeFormPanel *)arg0)->unk240, x, y);
     } else {
-        f32 y = ((LifeFormPanel *)arg0)->unk644 + (f32)(((LifeFormPanel *)arg0)->unk654 * ListCursor_GetRow(((LifeFormPanel *)arg0)->obj244));
-        f32 x = ((LifeFormPanel *)arg0)->unk640 + (f32)(((LifeFormPanel *)arg0)->unk650 * ListCursor_GetColumn(arg0 + 0x244));
+        f32 y = ((LifeFormPanel *)arg0)->unk644 + (f32)(((LifeFormPanel *)arg0)->unk654 * ListCursor_GetRow(&((LifeFormPanel *)arg0)->cursor));
+        f32 x = ((LifeFormPanel *)arg0)->unk640 + (f32)(((LifeFormPanel *)arg0)->unk650 * ListCursor_GetColumn(arg0 + OFFSET_OF(LifeFormPanel, cursor)));
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeFormPanel *)arg0)->unk240, x, y);
     }
 }
@@ -649,15 +673,15 @@ void *LifeFormList_GetAt(void *arg0, u32 arg1) {
 extern "C" void LifeFormPanel_ShowGroups(void *self)
 {
     u8 i;
-    for (i = 0; i < PanelPictureList_GetSize(((LifeFormPanel *)self)->obj2B0); i++) {
+    for (i = 0; i < PanelPictureList_GetSize(&((LifeFormPanel *)self)->panelPictures2B0); i++) {
         ((C4809E0 *)OBJ(0x2B0, i))->v10(0);
     }
-    for (i = 0; i < PanelPictureList_GetSize(((LifeFormPanel *)self)->obj3D4); i++) {
+    for (i = 0; i < PanelPictureList_GetSize(&((LifeFormPanel *)self)->panelPictures3D4); i++) {
         ((C4809E0 *)OBJ(0x3D4, i))->v10(0);
         ((C4809E0 *)OBJ(0x4F4, i))->v10(0);
     }
     if (((LifeFormPanel *)self)->unk658) {
-        Math_CopyVec4_F118((V4809E0 *)((u8 *)&((LifeFormPanel *)self)->unk640), &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400B3D80));
+        Math_CopyVec4_F118((V4809E0 *)((u8 *)&*(f32 *)((u8 *)((LifeFormPanel *)self) + OFFSET_OF(LifeFormPanel, unk640))), &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400B3D80));
         ((LifeFormPanel *)self)->unk650 = (s32)(SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input,
             0x400B3D84).x - ((LifeFormPanel *)self)->unk640);
         ((LifeFormPanel *)self)->unk654 = (s32)(SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input,
@@ -673,9 +697,9 @@ extern "C" void LifeFormPanel_ShowGroups(void *self)
                 ((C4809E0 *)OBJ(0x2B0, j))->v10(1);
             }
         }
-        ((s32 (*)(s32, s32, s32, s32, s32))ListCursor_InitGrid)((s32)(((LifeFormPanel *)self)->obj244), (s32)(NB(((LifeFormPanel *)self)->obj65C)), (s32)(3), (s32)(1), (s32)(0));
+        ((s32 (*)(s32, s32, s32, s32, s32))ListCursor_InitGrid)((s32)(&((LifeFormPanel *)self)->cursor), (s32)(NB(((LifeFormPanel *)self)->obj65C)), (s32)(3), (s32)(1), (s32)(0));
     } else {
-        Math_CopyVec4_F118((V4809E0 *)((u8 *)&((LifeFormPanel *)self)->unk640), &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400B3D80));
+        Math_CopyVec4_F118((V4809E0 *)((u8 *)&*(f32 *)((u8 *)((LifeFormPanel *)self) + OFFSET_OF(LifeFormPanel, unk640))), &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400B3D80));
         ((LifeFormPanel *)self)->unk650 = (s32)(SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input,
             0x400B3D84).x - ((LifeFormPanel *)self)->unk640);
         ((LifeFormPanel *)self)->unk654 = (s32)(SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input,
@@ -691,7 +715,7 @@ extern "C" void LifeFormPanel_ShowGroups(void *self)
                 ((C4809E0 *)OBJ(0x2B0, j))->v10(1);
             }
         }
-        ((s32 (*)(s32, s32, s32, s32, s32))ListCursor_InitGrid)((s32)(((LifeFormPanel *)self)->obj244), (s32)(NB(((LifeFormPanel *)self)->obj65C)), (s32)(3), (s32)(1), (s32)(0));
+        ((s32 (*)(s32, s32, s32, s32, s32))ListCursor_InitGrid)((s32)(&((LifeFormPanel *)self)->cursor), (s32)(NB(((LifeFormPanel *)self)->obj65C)), (s32)(3), (s32)(1), (s32)(0));
         ((s32 (*)(s32, s32, s32, s32))CursorFrame_FitPictureFromFile)((s32)(((LifeFormPanel *)self)->unk240),
             (s32)(FILE_mylife_myplayer_info_input), (s32)(0x400B44A0), (s32)(1));
     }
@@ -701,23 +725,23 @@ extern "C" void LifeFormPanel_ShowGroups(void *self)
             for (k = 0; k < NB(((LifeFormPanel *)self)->obj65C); k++) {
                 if (lbl_1_bss_1D810 == *LifeFormPanel_GetGroup(((LifeFormPanel *)self)->obj65C, k)) break;
             }
-            ListCursor_SetIndex(((LifeFormPanel *)self)->obj244, k);
+            ListCursor_SetIndex(&((LifeFormPanel *)self)->cursor, k);
         } else {
-            ListCursor_SetIndex(((LifeFormPanel *)self)->obj244, 0);
+            ListCursor_SetIndex(&((LifeFormPanel *)self)->cursor, 0);
         }
     } else {
         if (lbl_1_bss_1D810 <= 4) {
-            ListCursor_SetIndex(((LifeFormPanel *)self)->obj244, 0);
+            ListCursor_SetIndex(&((LifeFormPanel *)self)->cursor, 0);
         } else {
             u8 k;
             for (k = 0; k < NB(((LifeFormPanel *)self)->obj65C); k++) {
                 if (lbl_1_bss_1D810 == *LifeFormPanel_GetGroup(((LifeFormPanel *)self)->obj65C, k)) break;
             }
-            ListCursor_SetIndex(((LifeFormPanel *)self)->obj244, k);
+            ListCursor_SetIndex(&((LifeFormPanel *)self)->cursor, k);
         }
     }
     ((s32 (*)(s32))LifeFormPanel_PlaceCursor)((s32)(self));
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeFormPanel *)self)->obj27A0, 0.0f, 0.0f);
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(&((LifeFormPanel *)self)->pane27A0, 0.0f, 0.0f);
     ScrollBar_Show(((LifeFormPanel *)self)->scrollBar, 0);
 }
 #pragma ppc_iro_level reset
@@ -850,10 +874,10 @@ extern "C" void LifeFormPanel_ShowForms(Screen47F *self) {
 /* Shows only the forms near the cursor and hides the others. */
 extern "C" void LifeFormPanel_ShowVisibleForms(u8 *arg0) {
     u32 i;
-    s32 index = ListCursor_GetIndex(((LifeFormPanel *)arg0)->obj244);
-    s32 col = ListCursor_GetColumn(arg0 + 0x244);
-    s32 row = ListCursor_GetVisibleRow(arg0 + 0x244);
-    s32 count = LifeFormList_GetCount(arg0 + lbl_1_bss_1D810 * 0x320 + 0x77C);
+    s32 index = ListCursor_GetIndex(&((LifeFormPanel *)arg0)->cursor);
+    s32 col = ListCursor_GetColumn(arg0 + OFFSET_OF(LifeFormPanel, cursor));
+    s32 row = ListCursor_GetVisibleRow(arg0 + OFFSET_OF(LifeFormPanel, cursor));
+    s32 count = LifeFormList_GetCount(arg0 + lbl_1_bss_1D810 * 0x320 + OFFSET_OF(LifeFormPanel, unk77C));
     s32 offset = (row + 1) * -3 - col;
     s32 top = offset + index;
     u32 last = count - 1;
@@ -863,14 +887,14 @@ extern "C" void LifeFormPanel_ShowVisibleForms(u8 *arg0) {
     }
     if (((LifeFormPanel *)arg0)->unk2901 != 0) {
         for (i = 0; i < ((LifeFormPanel *)arg0)->unk3D0; i++) {
-            (*(Obj48AEAC **)PanelPictureList_At(arg0 + 0x2B0, (void *)i))->vf10(1);
+            (*(Obj48AEAC **)PanelPictureList_At(arg0 + OFFSET_OF(LifeFormPanel, panelPictures2B0), (void *)i))->vf10(1);
         }
     } else {
         for (i = 0; i < ((LifeFormPanel *)arg0)->unk3D0; i++) {
-            (*(Obj48AEAC **)PanelPictureList_At(arg0 + 0x2B0, (void *)i))->vf10(0);
+            (*(Obj48AEAC **)PanelPictureList_At(arg0 + OFFSET_OF(LifeFormPanel, panelPictures2B0), (void *)i))->vf10(0);
         }
         for (; first <= last; first++) {
-            (*(Obj48AEAC **)PanelPictureList_At(arg0 + 0x2B0, (void *)first))->vf10(1);
+            (*(Obj48AEAC **)PanelPictureList_At(arg0 + OFFSET_OF(LifeFormPanel, panelPictures2B0), (void *)first))->vf10(1);
         }
     }
 }
@@ -970,12 +994,13 @@ void LifeFormPanel_FillGroups(void *self_) {
 }
 #pragma dont_inline reset
 
+/* 0xC bytes */
 typedef struct LifeForm {
-    /* 0000 */ s16 unk0;
-    /* 0002 */ u8 pad2[0x2];
-    /* 0004 */ s32 unk4;
-    /* 0008 */ s32 unk8;
+    /* 00 */ s16 unk0;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
 } LifeForm;
+
 #pragma dont_inline on
 /* Leaves the data of one form empty. */
 void LifeForm_Init(void *arg0) {
@@ -1022,17 +1047,17 @@ public:
 /* Starts moving the list of forms towards the row of the cursor. */
 extern "C" void LifeFormPanel_StartScroll(void *arg) {
     u8 *self = (u8 *)arg;
-    s32 row = -(ListCursor_GetRow(((LifeFormPanel *)self)->obj244) - ListCursor_GetVisibleRow(self + 0x244));
-    f32 y = Pane_GetY(((LifeFormPanel *)self)->obj27A0);
+    s32 row = -(ListCursor_GetRow(&((LifeFormPanel *)self)->cursor) - ListCursor_GetVisibleRow(self + OFFSET_OF(LifeFormPanel, cursor)));
+    f32 y = Pane_GetY(&((LifeFormPanel *)self)->pane27A0);
     s32 diff = (f32)(row * ((LifeFormPanel *)self)->unk654) - y;
     if (__abs(diff) > ((LifeFormPanel *)self)->unk654) {
-        self[0x2901] = 1;
+        ((LifeFormPanel *)self)->unk2901 = 1;
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
     }
-    ((ScrollMove47F *)(((LifeFormPanel *)self)->obj2880))->reset();
-    ((ScrollMove47F *)(self + 0x2880))->moveBy(newScrollPos47F(0.0f, (f32)diff), 8);
-    ((ScrollMove47F *)(self + 0x2880))->apply(self + 0x27A0);
-    self[0x2900] = 1;
+    ((ScrollMove47F *)(&((LifeFormPanel *)self)->slide))->reset();
+    ((ScrollMove47F *)(self + OFFSET_OF(LifeFormPanel, slide)))->moveBy(newScrollPos47F(0.0f, (f32)diff), 8);
+    ((ScrollMove47F *)(self + OFFSET_OF(LifeFormPanel, slide)))->apply(self + OFFSET_OF(LifeFormPanel, pane27A0));
+    ((LifeFormPanel *)self)->unk2900 = 1;
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -1069,11 +1094,11 @@ void *LifeFormGroupList_Init(void *arg0) {
     extern void *lbl_1_data_13B714[];
     extern void LifeFormGroupList_InitBlock(void *);
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_13B714);
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    LifeFormGroupList_InitBlock(((LifeFormGroupList *)arg0)->obj10);
+    *(u32 *)&((LifeFormGroupList *)fields)->vtbl = (u32)((u8 *)lbl_1_data_13B714);
+    ((LifeFormGroupList *)fields)->unk4 = 0;
+    *(u32 *)&((LifeFormGroupList *)fields)->unk8 = 1;
+    ((LifeFormGroupList *)fields)->unkC = 0;
+    LifeFormGroupList_InitBlock(((LifeFormGroupList *)arg0)->lifeFormGroupList);
     return arg0;
 }
 #pragma dont_inline reset
@@ -1084,11 +1109,11 @@ void *LifeFormGroupList_DestroyBlock(void *, s32);
 /* Empties the list of groups of forms and deletes it. */
 void *LifeFormGroupList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_13B714);
+        ((LifeFormGroupList *)arg0)->vtbl = ((u8 *)lbl_1_data_13B714);
         LifeFormGroupList_Clear(arg0);
         *(int *)(((char *)((LifeFormGroupList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((LifeFormGroupList *)arg0)->unk18) = 0;
-        LifeFormGroupList_DestroyBlock(((LifeFormGroupList *)arg0)->obj10, -1);
+        LifeFormGroupList_DestroyBlock(((LifeFormGroupList *)arg0)->lifeFormGroupList, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1114,7 +1139,7 @@ s32 *LifeFormGroupList_FindEntry(void *, u32);
 s32 *LifeFormGroupList_FindEntry(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(LifeFormPanel, panel.task.unk4[12]);
     u32 i;
     for (i = 0; i < n; i++) {
         node = *(char **)(node + 4);
@@ -1124,7 +1149,7 @@ s32 *LifeFormGroupList_FindEntry(void *arg0, u32 arg1) {
 
 /* Reads how many entries the list of groups of forms has. */
 int LifeFormGroupList_ReadCount(int* arg0) {
-    return arg0[1];
+    return (int)((LifeFormGroupList *)arg0)->unk4;
 }
 
 #pragma cplusplus on
@@ -1137,10 +1162,10 @@ extern "C" int LifeFormGroupList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    ((LifeFormGroupList *)arg0)->unk18 = ((LifeFormGroupList *)arg0)->obj10;
-    ((LifeFormGroupList *)arg0)->unk14 = ((LifeFormGroupList *)arg0)->obj10;
+    ((LifeFormGroupList *)arg0)->unk18 = ((LifeFormGroupList *)arg0)->lifeFormGroupList;
+    ((LifeFormGroupList *)arg0)->unk14 = ((LifeFormGroupList *)arg0)->lifeFormGroupList;
     ((LifeFormGroupList *)arg0)->unk4 = 0;
-    ((LifeFormGroupList *)arg0)->unk8 = 1;
+    *(s32 *)&((LifeFormGroupList *)arg0)->unk8 = 1;
     ((LifeFormGroupList *)arg0)->unkC = 0;
     return 1;
 }
@@ -1156,11 +1181,11 @@ int LifeFormGroupList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((LifeFormGroupList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((LifeFormGroupList *)arg0)->obj10;
+    ((LifeFormGroupList *)node)->unk8 = ((LifeFormGroupList *)arg0)->unk18;
+    ((LifeFormGroupList *)node)->unk4 = ((LifeFormGroupList *)arg0)->lifeFormGroupList;
     *(void **)((char *)((LifeFormGroupList *)arg0)->unk18 + 4) = node;
     ((LifeFormGroupList *)arg0)->unk18 = node;
-    ((LifeFormGroupList *)arg0)->unk8 += 1;
+    *(s32 *)&((LifeFormGroupList *)arg0)->unk8 += 1;
     ((LifeFormGroupList *)arg0)->unkC = 0;
     return 1;
 }
@@ -1171,11 +1196,11 @@ void *LifeFormList_InitBlock(void *);
 /* Prepares the first part of the list of forms of a group. */
 void *LifeFormList_Init(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_13B72C);
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    LifeFormList_InitBlock(((LifeFormList *)arg0)->obj10);
+    *(u32 *)&((LifeFormList *)fields)->vtbl = (u32)((u8 *)lbl_1_data_13B72C);
+    ((LifeFormList *)fields)->unk4 = 0;
+    *(u32 *)&((LifeFormList *)fields)->unk8 = 1;
+    ((LifeFormList *)fields)->unkC = 0;
+    LifeFormList_InitBlock(((LifeFormList *)arg0)->lifeFormList);
     return arg0;
 }
 
@@ -1184,11 +1209,11 @@ void *LifeFormList_DestroyBlock(void *, s32);
 /* Empties the list of forms of a group and deletes it. */
 void *LifeFormList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_13B72C);
+        ((LifeFormList *)arg0)->vtbl = ((u8 *)lbl_1_data_13B72C);
         LifeFormList_Clear(arg0);
         *(int *)(((char *)((LifeFormList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((LifeFormList *)arg0)->unk18) = 0;
-        LifeFormList_DestroyBlock(((LifeFormList *)arg0)->obj10, -1);
+        LifeFormList_DestroyBlock(((LifeFormList *)arg0)->lifeFormList, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1197,7 +1222,7 @@ void *LifeFormList_DestroyBase(void *arg0, int arg1) {
 /* Writes one entry at the end of the list of forms of a group. */
 int LifeFormList_Append(void *arg0, int arg1) {
     LifeForm_Copy((char *)((LifeFormList *)arg0)->unk18 + ((LifeFormList *)arg0)->unkC * 12 + 12, (const void *)arg1);
-    ((LifeFormList *)arg0)->unk4 += 1;
+    *(s32 *)&((LifeFormList *)arg0)->unk4 += 1;
     ((LifeFormList *)arg0)->unkC += 1;
     if (((LifeFormList *)arg0)->unkC >= 0x40) {
         LifeFormList_AddBlock(arg0);
@@ -1210,7 +1235,7 @@ void *LifeFormList_FindEntry();
 void *LifeFormList_FindEntry(void *arg0, u32 arg1) {
     u32 count = arg1 >> 6;
     u32 index = arg1 & 0x3F;
-    void *node = ((LifeFormList *)arg0)->obj10;
+    void *node = ((LifeFormList *)arg0)->lifeFormList;
     u32 i;
     for (i = 0; i < count; i++) {
         node = *(void **)((char *)node + 4);
@@ -1220,7 +1245,7 @@ void *LifeFormList_FindEntry(void *arg0, u32 arg1) {
 
 /* Reads how many entries the list of forms of a group has. */
 int LifeFormList_ReadCount(int* arg0) {
-    return arg0[1];
+    return (int)((LifeFormList *)arg0)->unk4;
 }
 
 #pragma cplusplus on
@@ -1233,10 +1258,10 @@ extern "C" int LifeFormList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    ((LifeFormList *)arg0)->unk18 = ((LifeFormList *)arg0)->obj10;
-    ((LifeFormList *)arg0)->unk14 = ((LifeFormList *)arg0)->obj10;
+    ((LifeFormList *)arg0)->unk18 = ((LifeFormList *)arg0)->lifeFormList;
+    ((LifeFormList *)arg0)->unk14 = ((LifeFormList *)arg0)->lifeFormList;
     ((LifeFormList *)arg0)->unk4 = 0;
-    ((LifeFormList *)arg0)->unk8 = 1;
+    *(s32 *)&((LifeFormList *)arg0)->unk8 = 1;
     ((LifeFormList *)arg0)->unkC = 0;
     return 1;
 }
@@ -1252,30 +1277,30 @@ int LifeFormList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((LifeFormList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((LifeFormList *)arg0)->obj10;
+    ((LifeFormList *)node)->unk8 = ((LifeFormList *)arg0)->unk18;
+    ((LifeFormList *)node)->unk4 = ((LifeFormList *)arg0)->lifeFormList;
     *(void **)((char *)((LifeFormList *)arg0)->unk18 + 4) = node;
     ((LifeFormList *)arg0)->unk18 = node;
-    ((LifeFormList *)arg0)->unk8 += 1;
+    *(s32 *)&((LifeFormList *)arg0)->unk8 += 1;
     ((LifeFormList *)arg0)->unkC = 0;
     return 1;
 }
 
 /* Copies the data of one form. */
 void LifeForm_Copy(void *arg0, const void *arg1) {
-    M2C_FIELD(arg0, u16 *, 0) = M2C_FIELD(arg1, u16 *, 0);
-    ((LifeForm *)arg0)->unk4 = M2C_FIELD(arg1, s32 *, 4);
-    ((LifeForm *)arg0)->unk8 = M2C_FIELD(arg1, s32 *, 8);
+    *(u16 *)&((LifeForm *)arg0)->unk0 = ((LifeForm *)arg1)->unk0;
+    ((LifeForm *)arg0)->unk4 = ((LifeForm *)arg1)->unk4;
+    ((LifeForm *)arg0)->unk8 = ((LifeForm *)arg1)->unk8;
 }
 
 /* Prepares a new part of the list of forms of a group. */
 void *LifeFormList_InitBlock(void *arg0) {
-    char *p = (char *)arg0 + 0xC;
-    *(void **)arg0 = ((u8 *)lbl_1_data_13B738);
+    char *p = (void *)&((LifeFormList *)arg0)->unkC;
+    ((LifeFormList *)arg0)->vtbl = ((u8 *)lbl_1_data_13B738);
     do {
         LifeForm_Init(p);
         p += 0xC;
-    } while (p < (char *)arg0 + 0x30C);
+    } while (p < (void *)((LifeFormList *)arg0)->obj30C);
     *(void **)((u8 *)&((LifeFormList *)arg0)->unk8) = arg0;
     *(void **)((u8 *)&((LifeFormList *)arg0)->unk4) = arg0;
     return arg0;
@@ -1286,7 +1311,7 @@ void *LifeFormList_InitBlock(void *arg0) {
 extern "C" void *LifeFormList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj4824A8 *p;
-        *(void **)arg0 = ((u8 *)lbl_1_data_13B738);
+        ((LifeFormList *)arg0)->vtbl = ((u8 *)lbl_1_data_13B738);
         p = *(VObj4824A8 **)((u8 *)&((LifeFormList *)arg0)->unk4);
         if (p != 0) {
             delete p;
@@ -1301,9 +1326,9 @@ extern "C" void *LifeFormList_DestroyBlock(void *arg0, s32 arg1) {
 extern void *lbl_1_data_13B720[];
 /* Prepares a new part of the list of groups of forms. */
 void LifeFormGroupList_InitBlock(void *arg0) {
-    ((LifeFormGroupList *)arg0)->unk0 = ((u32 *)lbl_1_data_13B720);
-    ((LifeFormGroupList *)arg0)->unk8 = (s32)arg0;
-    ((LifeFormGroupList *)arg0)->unk4 = (s32)arg0;
+    ((LifeFormGroupList *)arg0)->vtbl = ((u32 *)lbl_1_data_13B720);
+    *(s32 *)&((LifeFormGroupList *)arg0)->unk8 = (s32)arg0;
+    *(s32 *)&((LifeFormGroupList *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on
@@ -1311,7 +1336,7 @@ void LifeFormGroupList_InitBlock(void *arg0) {
 extern "C" void *LifeFormGroupList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj4824A8 *p;
-        *(void **)arg0 = ((u32 *)lbl_1_data_13B720);
+        ((LifeFormGroupList *)arg0)->vtbl = ((u32 *)lbl_1_data_13B720);
         p = *(VObj4824A8 **)((u8 *)&((LifeFormGroupList *)arg0)->unk4);
         if (p != 0) {
             delete p;

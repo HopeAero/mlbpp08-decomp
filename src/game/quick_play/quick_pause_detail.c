@@ -16,10 +16,12 @@
 #include "engine/file/surf_builder.h"
 #include "game/arrange/arrange_teams_menu.h"
 #include "game/roster/player_code.h"
+#include "game/match/match_team.h"
 
 /* Quick Pause Detail: 0x110 bytes. */
 typedef struct QuickPauseDetail {
-    u8 pad0[0xDC];
+    /* 000 */ void *unk0;
+    u8 pad4[0xD8];
     /* 0DC */ void *panel;
     /* 0E0 */ void *surfBuilder;
     /* 0E4 */ void *empty;
@@ -62,13 +64,13 @@ extern "C" struct fn_1_515178_cls *QuickPauseDetail_New(s32 arg0) {
 
 void *QuickPauseDetail_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = lbl_1_data_144370;
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
+    ((QuickPauseDetail *)arg0)->unk0 = lbl_1_data_144370;
+    *(s32 *)&((QuickPauseDetail *)arg0)->panel = 0;
+    *(s32 *)&((QuickPauseDetail *)arg0)->surfBuilder = 0;
+    *(s32 *)&((QuickPauseDetail *)arg0)->empty = 0;
+    *(s32 *)&((QuickPauseDetail *)arg0)->playerPlate = 0;
     memset(((QuickPauseDetail *)arg0)->objEC, 0, 0x18);
-    M2C_FIELD(arg0, s32 *, 0x104) = 0;
+    *(s32 *)&((QuickPauseDetail *)arg0)->label = 0;
     return arg0;
 }
 
@@ -79,7 +81,7 @@ extern "C" void *QuickPauseDetail_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 off;
         s32 i;
-        *(void **)arg0 = (void *)lbl_1_data_144370;
+        ((QuickPauseDetail *)arg0)->unk0 = (void *)lbl_1_data_144370;
         for (i = 0, off = 0; i < 6; i++, off += 4) {
             if (*(VObjDel44E4D4 **)(arg0 + off + 0xEC)) {
                 delete *(VObjDel44E4D4 **)(arg0 + off + 0xEC);
@@ -88,23 +90,23 @@ extern "C" void *QuickPauseDetail_Destroy(u8 *arg0, s32 arg1) {
         }
         if (((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->label)) {
             delete ((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->label);
-            *(VObjDel44E4D4 **)((u8 *)&((QuickPauseDetail *)arg0)->label) = 0;
+            *(VObjDel44E4D4 **)&((QuickPauseDetail *)arg0)->label = 0;
         }
         if (((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->playerPlate)) {
             delete ((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->playerPlate);
-            *(VObjDel44E4D4 **)((u8 *)&((QuickPauseDetail *)arg0)->playerPlate) = 0;
+            *(VObjDel44E4D4 **)&((QuickPauseDetail *)arg0)->playerPlate = 0;
         }
         if (((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->empty)) {
             delete ((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->empty);
-            *(VObjDel44E4D4 **)((u8 *)&((QuickPauseDetail *)arg0)->empty) = 0;
+            *(VObjDel44E4D4 **)&((QuickPauseDetail *)arg0)->empty = 0;
         }
         if (((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->surfBuilder)) {
             delete ((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->surfBuilder);
-            *(VObjDel44E4D4 **)((u8 *)&((QuickPauseDetail *)arg0)->surfBuilder) = 0;
+            *(VObjDel44E4D4 **)&((QuickPauseDetail *)arg0)->surfBuilder = 0;
         }
         if (((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->panel)) {
             delete ((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->panel);
-            *(VObjDel44E4D4 **)((u8 *)&((QuickPauseDetail *)arg0)->panel) = 0;
+            *(VObjDel44E4D4 **)&((QuickPauseDetail *)arg0)->panel = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -247,7 +249,7 @@ extern "C" void QuickPauseDetail_ShowPlayer(void *self_, void *arg1, s32 arg2) {
     if (n == 1) {
         u8 *d = Match_GetRowPitchingRecord(p, arg2);
         u8 *e = Match_GetRowSeasonPitching(p, arg2);
-        SetA5153EC(t1->ec[0], Match_GetPlayerEra(p, p[arg2 * 6 + 8]));
+        SetA5153EC(t1->ec[0], Match_GetPlayerEra(p, ((MatchTeam *)p)->rows[arg2].player));
         NumberText_SetValue(t1->ec[1], *(u16 *)(d + 4), 1, 0);
         NumberText_SetValue(t1->ec[2], d[0x10], 1, 0);
         NumberText_SetValue(t1->ec[3], *(u16 *)(e + 4), 1, 0);

@@ -1,5 +1,7 @@
 /* SeasonScreen, SeasonPictureList and SeasonScreenSlotStorage. Code from 0x576F60 to 0x5786A0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "engine/file/files.h"
 #include "game/season/ui/types.h"
 #include "engine/sound/sound.h"
@@ -449,11 +451,16 @@ void *SeasonScreen_GetOverlayAnchor(void *arg0) {
     return ((SeasonScreen *)arg0)->obj1990;
 }
 
+typedef struct ScreenShade {
+    /* 0000 */ u8 pad0[0x100];
+    /* 0100 */ u8 obj100[0x38];
+    /* 0138 */ u8 unk138;
+} ScreenShade;
 void ScreenShade_SetColor(s32 arg0, void *arg1) {
     s32 i;
-    Math_CopyFourFloats((void *)(arg0 + 0x100));
+    Math_CopyFourFloats((void *)((ScreenShade *)arg0)->obj100);
     for (i = 0; i < 4; i++) {
-        Quad_SetCornerColor((void *)arg0, i, (void *)(arg0 + 0x100));
+        Quad_SetCornerColor((void *)arg0, i, (void *)(arg0 + OFFSET_OF(ScreenShade, obj100)));
     }
 }
 
@@ -507,14 +514,14 @@ void SeasonPictureList_GetBeginPosition(void *arg0, u32 arg1) {
 /* Sets a position in the screen’s registered picture list. */
 void SeasonPictureList_SetPosition(void *arg0, s32 arg1, s32 arg2) {
     ((SeasonPictureList *)arg0)->unk0 = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    *(s32 *)&((SeasonPictureList *)arg0)->unk4 = arg2;
 }
 
 s32 *SeasonPictureList_GetIndexedSlot(void *, u32);
 #pragma dont_inline on
 /* Retrieves the picture at the current position. */
 s32 *SeasonPictureList_GetPictureAtPosition(void *arg0) {
-    return SeasonPictureList_GetIndexedSlot(((void **)arg0)[1], ((u32 *)arg0)[0]);
+    return SeasonPictureList_GetIndexedSlot(((void * *)&((SeasonPictureList *)arg0)->unk0)[1], ((u32 *)arg0)[0]);
 }
 
 void SeasonPictureList_GetEndPosition(void *arg0, void *arg1);
@@ -906,7 +913,7 @@ extern "C" void SeasonScreen_FinishHelpOverlayFade(u8 *arg0) {
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-s32 ScreenShade_IsFading(u8 *self) { return self[0x138]; }
+s32 ScreenShade_IsFading(u8 *self) { return ((ScreenShade *)self)->unk138; }
 
 extern void *lbl_1_data_14B0C4[];
 void *SeasonScreenSlotStorage_Init(void *);
@@ -958,12 +965,12 @@ s32 *SeasonPictureList_GetIndexedSlot(void *, u32);
 s32 *SeasonPictureList_GetIndexedSlot(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(SeasonPictureList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 int SeasonScreenSlotStorage_GetCount(int* arg0) { return arg0[1]; }
@@ -996,8 +1003,8 @@ int SeasonScreenSlotStorage_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((SeasonScreenSlotStorage *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((SeasonScreenSlotStorage *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((SeasonScreenSlotStorage *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((SeasonScreenSlotStorage *)arg0)->obj10;
     *(void **)((char *)((SeasonScreenSlotStorage *)arg0)->unk18 + 4) = node;
     ((SeasonScreenSlotStorage *)arg0)->unk18 = node;
     ((SeasonScreenSlotStorage *)arg0)->unk8 += 1;

@@ -1,5 +1,8 @@
 /* LifeItemList, LifeRetirementScene and LifeRest. Code from 0x4C2C58 to 0x4C4620 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/life/life_retirement_scene_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -38,33 +41,6 @@
 #include "game/stadium/ballpark.h"
 #include "game/life/life_item_list_data.h"
 
-/* Life Retirement Scene: 0x1BC0 bytes. */
-typedef struct LifeRetirementScene {
-    u8 pad0[0x38];
-    /* 0038 */ s32 unk38;
-    u8 pad3C[0xC];
-    /* 0048 */ s32 unk48;
-    u8 pad4C[0x8];
-    /* 0054 */ void *scene;
-    /* 0058 */ u8 pad58[0x18];
-    /* 0070 */ u8 obj70[0x1994];
-    /* 1A04 */ void *fileList;
-    /* 1A08 */ u8 pad1A08[0x8];
-    /* 1A10 */ u8 obj1A10[0x3C];
-    /* 1A4C */ u8 unk1A4C;
-    u8 pad1A4D[0x43];
-    /* 1A90 */ void *sceneMan;
-    /* 1A94 */ s32 unk1A94;
-    /* 1A98 */ s32 unk1A98;
-    /* 1A9C */ s32 unk1A9C;
-    /* 1AA0 */ u8 obj1AA0[0x100];
-    /* 1BA0 */ s32 unk1BA0;
-    /* 1BA4 */ s32 unk1BA4;
-    /* 1BA8 */ u8 pad1BA8[0x4];
-    /* 1BAC */ s32 unk1BAC;
-    /* 1BB0 */ u8 unk1BB0;
-    u8 pad1BB1[0xF];
-} LifeRetirementScene;
 s32 FieldScene_CreateNodes(void *, s32);
 #include "pair.h"
 typedef struct { u16 id; u8 pad[0xA]; s32 val; u8 pad2[0x1C]; } Ent4C;
@@ -204,24 +180,30 @@ void *LifeStatsTitle_New(void *arg0, int arg1) {
     return p;
 }
 
+/* 0x600 bytes */
 typedef struct LifeStatsTitle {
-    /* 0000 */ u8 pad0[0xE0];
-    /* 00E0 */ u8 objE0[0x100];
-    /* 01E0 */ u8 obj1E0[0x100];
-    /* 02E0 */ void *unk2E0;
-    /* 02E4 */ u8 pad2E4[0xC];
-    /* 02F0 */ u8 obj2F0[0x100];
-    /* 03F0 */ u8 obj3F0[0x208];
-    /* 05F8 */ u32 unk5F8;
-    /* 05FC */ u32 unk5FC;
+    /* 000 */ Pane pane;
+    /* 0DC */ u8 padDC[0x4];
+    /* 0E0 */ Picture pictureE0;
+    /* 1D4 */ u8 pad1D4[0xC];
+    /* 1E0 */ Picture picture1E0;
+    /* 2D4 */ u8 pad2D4[0xC];
+    /* 2E0 */ void *unk2E0;
+    /* 2E4 */ u8 pad2E4[0xC];
+    /* 2F0 */ Picture picture2F0;
+    /* 3E4 */ u8 pad3E4[0xC];
+    /* 3F0 */ u8 obj3F0[0x208];
+    /* 5F8 */ u32 unk5F8;
+    /* 5FC */ u32 unk5FC;
 } LifeStatsTitle;
+
 void *LifeStatsTitle_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13EA88);
-    Picture_Create(((LifeStatsTitle *)arg0)->objE0);
-    Picture_Create(((LifeStatsTitle *)arg0)->obj1E0);
+    Picture_Create(&((LifeStatsTitle *)arg0)->pictureE0);
+    Picture_Create(&((LifeStatsTitle *)arg0)->picture1E0);
     *(u32 *)((u8 *)&((LifeStatsTitle *)arg0)->unk2E0) = 0;
-    Picture_Create(((LifeStatsTitle *)arg0)->obj2F0);
+    Picture_Create(&((LifeStatsTitle *)arg0)->picture2F0);
     __construct_array(((LifeStatsTitle *)arg0)->obj3F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
     ((LifeStatsTitle *)arg0)->unk5F8 = 0;
     ((LifeStatsTitle *)arg0)->unk5FC = 0;
@@ -239,9 +221,9 @@ extern "C" void *LifeStatsTitle_Destroy(void *arg0, s32 arg1) {
             *(VObj4D7978 **)((u8 *)&((LifeStatsTitle *)arg0)->unk2E0) = 0;
         }
         __destroy_arr(((LifeStatsTitle *)arg0)->obj3F0, (void *)Picture_Destroy, 0x100, 2);
-        Picture_Destroy(((LifeStatsTitle *)arg0)->obj2F0, -1);
-        Picture_Destroy(((LifeStatsTitle *)arg0)->obj1E0, -1);
-        Picture_Destroy(((LifeStatsTitle *)arg0)->objE0, -1);
+        Picture_Destroy(&((LifeStatsTitle *)arg0)->picture2F0, -1);
+        Picture_Destroy(&((LifeStatsTitle *)arg0)->picture1E0, -1);
+        Picture_Destroy(&((LifeStatsTitle *)arg0)->pictureE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -286,58 +268,58 @@ extern "C" void Life_BuildYearLabel(void *arg0)
     u8 *self = (u8 *)arg0;
 
     Math_ClearVec4(&v0);
-    *(s32 *)(self + 0x5F8) = ((s32 (*)(s32, s32))FileData_LoadPalette)(FILE_mylife_myrecord, K4C2E40[0]);
-    *(u8 **)(self + 0x5F4) = self + 0x5F8;
-    *(s32 *)(self + 0x5F0) = 1;
-    *(void **)(self + 0x2E0) = SurfBuilder_Create(0x40);
+    ((LifeRetirementScene *)self)->items[2].unk8 = ((s32 (*)(s32, s32))FileData_LoadPalette)(FILE_mylife_myrecord, K4C2E40[0]);
+    ((LifeRetirementScene *)self)->items[2].unk4 = &((LifeRetirementScene *)self)->items[2].unk8;
+    ((LifeRetirementScene *)self)->items[2].unk0 = 1;
+    ((LifeRetirementScene *)self)->surfBuilder = SurfBuilder_Create(0x40);
     if (Life_IsPitcher() != 0) {
         for (k = 0; k < 3; k++) {
-            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(*(void **)(self + 0x2E0), FILE_mylife_myrecord, B4C2E40[(u8)k]);
+            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((LifeRetirementScene *)self)->surfBuilder, FILE_mylife_myrecord, B4C2E40[(u8)k]);
         }
     } else {
         for (k = 0; k < 3; k++) {
-            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(*(void **)(self + 0x2E0), FILE_mylife_myrecord, C4C2E40[(u8)k]);
+            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((LifeRetirementScene *)self)->surfBuilder, FILE_mylife_myrecord, C4C2E40[(u8)k]);
         }
     }
-    Screen_AttachNode((void *)(self + 0x1E0), (void *)self);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0x1E0, 0);
-    Picture_Load(self + 0x1E0, FILE_mylife_myrecord, ((s32 (*)(void *, s32))SurfBuilder_Build)(*(void **)(self + 0x2E0), 1));
+    Screen_AttachNode((void *)((LifeRetirementScene *)self)->obj1E0, (void *)self);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeRetirementScene *)self)->obj1E0, 0);
+    Picture_Load(((LifeRetirementScene *)self)->obj1E0, FILE_mylife_myrecord, ((s32 (*)(void *, s32))SurfBuilder_Build)(((LifeRetirementScene *)self)->surfBuilder, 1));
     V4C2E40 v1;
-    Screen_AttachNode((void *)(self + 0xE0), (void *)self);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0xE0, 0);
-    Picture_Load(self + 0xE0, FILE_mylife_myrecord, lbl_1_data_13E9F0[*(s32 *)(self + 0x5FC)]);
+    Screen_AttachNode((void *)((LifeRetirementScene *)self)->objE0, (void *)self);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeRetirementScene *)self)->objE0, 0);
+    Picture_Load(((LifeRetirementScene *)self)->objE0, FILE_mylife_myrecord, lbl_1_data_13E9F0[((LifeRetirementScene *)self)->items[2].unkC]);
     SeasonLayout_GetPicturePosition(&v1, FILE_mylife_myrecord, H4C2E40[0]);
     Math_CopyVec4_F118(&v0, &v1);
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0xE0, v0.x, v0.y);
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeRetirementScene *)self)->objE0, v0.x, v0.y);
     if (Life_IsPitcher() == 0) {
-        ((void (*)(void *, s32, void *))Picture_LoadPalettes)(self + 0xE0, FILE_mylife_myrecord, self + 0x5F0);
+        ((void (*)(void *, s32, void *))Picture_LoadPalettes)(((LifeRetirementScene *)self)->objE0, FILE_mylife_myrecord, &((LifeRetirementScene *)self)->items[2]);
     }
-    if (*(s32 *)(self + 0x5FC) == 2) {
+    if (((LifeRetirementScene *)self)->items[2].unkC == 2) {
         V4C2E40 v2;
-        Screen_AttachNode((void *)(self + 0x2F0), (void *)self);
-        ((void (*)(void *, s32))Pane_SetRoot)(self + 0x2F0, 0);
-        Picture_Load(self + 0x2F0, FILE_mylife_myrecord, G4C2E40[0]);
+        Screen_AttachNode((void *)((LifeRetirementScene *)self)->obj2F0, (void *)self);
+        ((void (*)(void *, s32))Pane_SetRoot)(((LifeRetirementScene *)self)->obj2F0, 0);
+        Picture_Load(((LifeRetirementScene *)self)->obj2F0, FILE_mylife_myrecord, G4C2E40[0]);
         SeasonLayout_GetPicturePosition(&v2, FILE_mylife_myrecord, J4C2E40[0]);
         Math_CopyVec4_F118(&v0, &v2);
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x2F0, v0.x, v0.y);
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeRetirementScene *)self)->obj2F0, v0.x, v0.y);
         if (Life_IsPitcher() == 0) {
-            ((void (*)(void *, s32, void *))Picture_LoadPalettes)(self + 0x2F0, FILE_mylife_myrecord, self + 0x5F0);
+            ((void (*)(void *, s32, void *))Picture_LoadPalettes)(((LifeRetirementScene *)self)->obj2F0, FILE_mylife_myrecord, &((LifeRetirementScene *)self)->items[2]);
         }
-    } else if (1 <= *(s32 *)(self + 0x5FC) && *(s32 *)(self + 0x5FC) <= 6) {
+    } else if (1 <= ((LifeRetirementScene *)self)->items[2].unkC && ((LifeRetirementScene *)self)->items[2].unkC <= 6) {
         V4C2E40 v3;
-        if (*(s32 *)(self + 0x5FC) == 1) {
+        if (((LifeRetirementScene *)self)->items[2].unkC == 1) {
             where = J4C2E40[0];
         } else {
             where = I4C2E40[0];
         }
-        Screen_AttachNode((void *)(self + 0x2F0), (void *)self);
-        ((void (*)(void *, s32))Pane_SetRoot)(self + 0x2F0, 0);
-        Picture_Load(self + 0x2F0, FILE_mylife_myrecord, D4C2E40[0]);
+        Screen_AttachNode((void *)((LifeRetirementScene *)self)->obj2F0, (void *)self);
+        ((void (*)(void *, s32))Pane_SetRoot)(((LifeRetirementScene *)self)->obj2F0, 0);
+        Picture_Load(((LifeRetirementScene *)self)->obj2F0, FILE_mylife_myrecord, D4C2E40[0]);
         SeasonLayout_GetPicturePosition(&v3, FILE_mylife_myrecord, where);
         Math_CopyVec4_F118(&v0, &v3);
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x2F0, v0.x, v0.y);
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeRetirementScene *)self)->obj2F0, v0.x, v0.y);
         if (Life_IsPitcher() == 0) {
-            ((void (*)(void *, s32, void *))Picture_LoadPalettes)(self + 0x2F0, FILE_mylife_myrecord, self + 0x5F0);
+            ((void (*)(void *, s32, void *))Picture_LoadPalettes)(((LifeRetirementScene *)self)->obj2F0, FILE_mylife_myrecord, &((LifeRetirementScene *)self)->items[2]);
         }
         if ((Life_IsPitcher() ? ((s32 (*)(void))LifePitchingStatsMenu_GetReturnScene)() : ((s32 (*)(void))LifeBattingStatsMenu_GetReturnScene)()) == 0x14F) {
             void *who = (void *)Season_GetCalendar();
@@ -349,17 +331,17 @@ extern "C" void Life_BuildYearLabel(void *arg0)
             V4C2E40 c;
             V4C2E40 b;
             V4C2E40 a;
-            Screen_AttachNode((void *)(self + (u8)i * 0x100 + 0x3F0), (void *)self);
-            ((void (*)(void *, s32))Pane_SetRoot)(self + (u8)i * 0x100 + 0x3F0, 0);
+            Screen_AttachNode((void *)&((LifeRetirementScene *)self)->items[(u8)i], (void *)self);
+            ((void (*)(void *, s32))Pane_SetRoot)(&((LifeRetirementScene *)self)->items[(u8)i], 0);
             u32 digit = (u8)i == 0 ? year % 10 : year / 10;
-            Picture_Load((u8 *)self + 0x3F0 + (u8)i * 0x100, FILE_mylife_myrecord, E4C2E40[digit]);
+            Picture_Load(&((LifeRetirementScene *)self)->items[(u8)i], FILE_mylife_myrecord, E4C2E40[digit]);
             SeasonLayout_GetPicturePosition(&a, FILE_mylife_myrecord, where);
             SeasonLayout_GetPicturePosition(&b, FILE_mylife_myrecord, F4C2E40[(u8)i]);
             ((void (*)(V4C2E40 *, V4C2E40 *, V4C2E40 *))Vec_Add)(&c, &b, &a);
             Math_CopyVec4_F118(&v0, &c);
-            ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + (u8)i * 0x100 + 0x3F0, v0.x, v0.y);
+            ((void (*)(void *, f32, f32))Pane_SetPosXY)(&((LifeRetirementScene *)self)->items[(u8)i], v0.x, v0.y);
             if (Life_IsPitcher() == 0) {
-                ((void (*)(void *, s32, void *))Picture_LoadPalettes)(self + (u8)i * 0x100 + 0x3F0, FILE_mylife_myrecord, self + 0x5F0);
+                ((void (*)(void *, s32, void *))Picture_LoadPalettes)(&((LifeRetirementScene *)self)->items[(u8)i], FILE_mylife_myrecord, &((LifeRetirementScene *)self)->items[2]);
             }
         }
     }
@@ -734,12 +716,16 @@ void LifeItemList_RemoveAt(void *arg0, s32 arg1) {
 }
 
 void LifeItemListIter_Set(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    *(s32 *)&((LifeItemList *)arg0)->vtable = arg1;
+    *(s32 *)&((LifeItemList *)arg0)->unk4 = arg2;
 }
 
+typedef struct LifeItemListIter {
+    /* 00 */ int index;
+} LifeItemListIter;
+
 #pragma scheduling off
-void *LifeItemListIter_Copy(void *arg0, void *arg1) { *(D7CF0_Pair *)arg0 = *(D7CF0_Pair *)arg1; return arg0; }
+void *LifeItemListIter_Copy(void *arg0, void *arg1) { *(D7CF0_Pair *)&((LifeItemList *)arg0)->vtable = *(D7CF0_Pair *)&((LifeItemListIter *)arg1)->index; return arg0; }
 #pragma scheduling reset
 
 #pragma use_lmw_stmw on
@@ -763,7 +749,7 @@ void LifeItemList_Erase(void *arg0, void *arg1, int *arg2) {
 }
 #pragma inline_depth(smart)
 #pragma use_lmw_stmw reset
-int LifeItemListIter_GetIndex(int* arg0) { return *arg0; }
+int LifeItemListIter_GetIndex(int* arg0) { return ((LifeItemListIter *)arg0)->index; }
 
 #pragma dont_inline on
 void LifeItemList_PopBack(void *arg0) { LifeItemList_RemoveLast(arg0); }
@@ -779,18 +765,23 @@ void LifeItemList_GetEnd(void *arg0, void *arg1) {
 int LifeItemList_DropBlock(LifeItemList *);
 int LifeItemList_RemoveLast(void *arg0) {
     s32 *p = (s32 *)arg0;
-    p[1]--;
-    if (--p[3] < 0) {
+    (*(s32 *)&((LifeItemList *)p)->unk4)--;
+    if (--((LifeItemList *)p)->unkC < 0) {
         LifeItemList_DropBlock(arg0);
     }
     return 1;
 }
 
 s32 *LifeItemList_FindEntry_4C3EC8(void *, u32);
+typedef struct LifeRest {
+    /* 00 */ u8 pad0[0x10];
+    /* 10 */ u8 obj10[4];
+} LifeRest;
+
 s32 *LifeItemList_FindEntry_4C3EC8(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (void *)((LifeRest *)arg0)->obj10;
     u32 i;
     for (i = 0; i < n; i++) {
         node = *(char **)(node + 4);
@@ -800,8 +791,8 @@ s32 *LifeItemList_FindEntry_4C3EC8(void *arg0, u32 arg1) {
 
 #pragma cplusplus on
 extern "C" int LifeItemList_DropBlock(LifeItemList *self) {
-    DCF0Obj *node = M2C_FIELD(self, DCF0Obj **, 0x18);
-    if ((void *)node == (char *)self + 0x10) {
+    DCF0Obj *node = ((DCF0Obj *)self->unk18);
+    if ((void *)node == self->lifeItemList) {
         return 0;
     }
     node->prev->next = node->next;
@@ -812,7 +803,7 @@ extern "C" int LifeItemList_DropBlock(LifeItemList *self) {
         node->vf08(1);
     }
     self->unkC = 0x3f;
-    self->unk8 -= 1;
+    *(s32 *)&self->unk8 -= 1;
     return 1;
 }
 #pragma cplusplus reset
@@ -840,10 +831,10 @@ void *LifeRetirementScene_Create(void *a, void *b) {
     u8 *arg0 = (u8 *)a;
     FieldScene_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13EB10);
-    RecordedCamera_Create(((LifeRetirementScene *)arg0)->obj1A10);
+    RecordedCamera_Create(((LifeRetirementScene *)arg0)->recordedCamera);
     *(s32 *)((u8 *)&((LifeRetirementScene *)arg0)->sceneMan) = 0;
     ((LifeRetirementScene *)arg0)->unk1A9C = 0;
-    Scene_Init(((LifeRetirementScene *)arg0)->obj1AA0);
+    Scene_Init(&((LifeRetirementScene *)arg0)->scene1AA0);
     ((LifeRetirementScene *)arg0)->unk1BA0 = 0;
     ((LifeRetirementScene *)arg0)->unk1BA4 = 0;
     ((LifeRetirementScene *)arg0)->unk1BAC = 0;
@@ -860,7 +851,7 @@ void LifeRetirementScene_Destroy(LifeRetirementScene *self) {
     FieldScene_Release((u8 *)self);
     if (self->sceneMan != 0) {
         SceneMan_Destroy(self->sceneMan, 1);
-        *(s32 *)((u8 *)&((LifeRetirementScene *)self)->sceneMan) = 0;
+        *(s32 *)((u8 *)&self->sceneMan) = 0;
     }
     gLifeRetirementScene[0] = 0;
 }
@@ -902,7 +893,7 @@ void LifeRetirementScene_WaitFiles(LifeRetirementScene *self) {
             } else {
                 self->unk1A94 = *(s32 *)(gMatch + 0x20000 - 0x6078);
             }
-            MatchLooks_StartForScene(MatchLooks_Get(), (u8 *)&((LifeRetirementScene *)self)->unk1A94, (u8 *)s, 0, 0);
+            MatchLooks_StartForScene(MatchLooks_Get(), (u8 *)&self->unk1A94, (u8 *)s, 0, 0);
         }
         if (FileList_IsLoading(self->fileList) == 0) {
             self->unk38 = 3;
@@ -955,12 +946,12 @@ void LifeRetirementScene_Start(u8 *self) {
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 0);
     Ballpark_SetFieldView(gStadium, 0);
     Stadium_ShowOutside(Ballpark_GetStadium());
-    RecordedCamera_Load(((LifeRetirementScene *)self)->obj1A10, FILE_demo_myliferetire, 0x40011324);
+    RecordedCamera_Load(((LifeRetirementScene *)self)->recordedCamera, FILE_demo_myliferetire, 0x40011324);
     ModelSet_Init(((LifeRetirementScene *)self)->obj70, ((LifeRetirementScene *)self)->unk48, 0);
     p = Memory_New(0x70);
     if (p != 0) p = SceneMan_Create(p);
     ((LifeRetirementScene *)self)->sceneMan = p;
-    SceneMan_CreateModel(((LifeRetirementScene *)self)->sceneMan, self + 0x70, 1);
+    SceneMan_CreateModel(((LifeRetirementScene *)self)->sceneMan, self + OFFSET_OF(LifeRetirementScene, obj70), 1);
     SceneMan_SetVisible(((LifeRetirementScene *)self)->sceneMan, 1);
     SceneMan_Dress(((LifeRetirementScene *)self)->sceneMan, 5, team, ((LifeRetirementScene *)self)->unk1A94);
     Model_SetGloveShape(*(void **)((u8 *)((LifeRetirementScene *)self)->sceneMan + 0x18), 0);
@@ -970,7 +961,7 @@ void LifeRetirementScene_Start(u8 *self) {
     r = Ballpark_GetDugoutSpot(gStadium, 0);
     if (r.v < 0.0f) {
         ((LifeRetirementScene *)self)->unk1BB0 = 1;
-        ((LifeRetirementScene *)self)->unk1A4C = 1;
+        ((LifeRetirementScene *)self)->recordedCamera[60] = 1;
         fn_1_319FE8(*(void **)((u8 *)((LifeRetirementScene *)self)->sceneMan + 0x18), 1);
     }
         Fade_UncoverFrom(0x1E, 0, 0, 0);
@@ -991,9 +982,9 @@ static inline void setSequenceTex4C4438(u8 *self, u32 n)
     if (n < 7) {
         s32 kind = *(s32 *)((u8 *)gStadium + 0x44);
         if (kind == 9 || kind == 0x11) {
-            SceneMan_StartClip(*(void **)(self + 0x1A90), FILE_demo_myliferetire, texB.id[n], 0);
+            SceneMan_StartClip(((LifeRetirementScene *)self)->sceneMan, FILE_demo_myliferetire, texB.id[n], 0);
         } else {
-            SceneMan_StartClip(*(void **)(self + 0x1A90), FILE_demo_myliferetire, texA.id[n], 0);
+            SceneMan_StartClip(((LifeRetirementScene *)self)->sceneMan, FILE_demo_myliferetire, texA.id[n], 0);
         }
     }
 }
@@ -1008,16 +999,16 @@ void LifeRetirementScene_Update(u8 *self)
     }
     done = 0;
     FieldScene_Update(self);
-    if (RecordedCamera_Advance(((LifeRetirementScene *)self)->obj1A10) == 0) {
+    if (RecordedCamera_Advance(((LifeRetirementScene *)self)->recordedCamera) == 0) {
         if (((LifeRetirementScene *)self)->unk1BA0 >= 6) {
             done = 1;
         } else {
-            RecordedCamera_Start(self + 0x1A10, ++((LifeRetirementScene *)self)->unk1BA0);
+            RecordedCamera_Start(self + OFFSET_OF(LifeRetirementScene, recordedCamera), ++((LifeRetirementScene *)self)->unk1BA0);
             setSequenceTex4C4438(self, ++((LifeRetirementScene *)self)->unk1BA4);
             fn_1_319FE8(*(void **)((u8 *)((LifeRetirementScene *)self)->sceneMan + 0x18), ((LifeRetirementScene *)self)->unk1BB0);
         }
     }
-    RecordedCamera_Apply(self + 0x1A10, Scene_GetCamera(((LifeRetirementScene *)self)->scene, 0));
+    RecordedCamera_Apply(self + OFFSET_OF(LifeRetirementScene, recordedCamera), Scene_GetCamera(((LifeRetirementScene *)self)->scene, 0));
     SceneMan_Update(((LifeRetirementScene *)self)->sceneMan);
     player = gStadium;
     if (player != 0) {

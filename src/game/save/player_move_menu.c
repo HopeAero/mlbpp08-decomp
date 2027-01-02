@@ -1,5 +1,10 @@
 /* PlayerMoveMenu, PlayerMoveList and PlayerMovePage. Code from 0x2D21D0 to 0x2DA6E8 of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/save/save_port_data.h"
+#include "game/save/remote_save_block_data.h"
+#include "game/save/player_move_list_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/save/types.h"
 #include "game/screen.h"
@@ -439,11 +444,11 @@ void *PlayerMoveList_Create(s32 *arg0) {
     arg0[1] = 0;
     arg0[2] = 0;
     arg0[3] = 0;
-    Picture_Create(arg0 + 8);
-    __construct_array(arg0 + 0x48, PlayerMovePage_Create, PlayerMovePage_Destroy, 0x120, 2);
-    __construct_array((u8 *)arg0 + 0x360, Player_Create, Player_Destroy, 0xE4, 0xF);
+    Picture_Create(arg0 + OFFSET_OF(PlayerMoveList, obj8));
+    __construct_array(arg0 + OFFSET_OF(PlayerMoveList, obj48), PlayerMovePage_Create, PlayerMovePage_Destroy, 0x120, 2);
+    __construct_array(((PlayerMoveList *)arg0)->obj360, Player_Create, Player_Destroy, 0xE4, 0xF);
     arg0[5] = 0;
-    memset(arg0 + 0xD8, 0, 0xD5C);
+    memset(arg0 + OFFSET_OF(PlayerMoveList, objD8), 0, 0xD5C);
     return arg0;
 }
 
@@ -512,20 +517,24 @@ void PlayerMovePick_Create(void *arg0) {
     ((PlayerMovePick *)arg0)->unk4C = 0;
 }
 
+typedef struct PlayerMoveTarget {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u8 unk4;
+} PlayerMoveTarget;
 void PlayerMoveTarget_Create(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, u8 *, 4) = 0;
+    ((PlayerMoveTarget *)arg0)->unk0 = 0;
+    ((PlayerMoveTarget *)arg0)->unk4 = 0;
 }
 
 void PlayerMoveTarget_Clear(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 4) = 0;
+    ((PlayerMoveTarget *)arg0)->unk4 = 0;
 }
 
 void *PlayerMoveList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x360, Player_Destroy, 0xE4, 0xF);
-        __destroy_arr((u8 *)arg0 + 0x120, PlayerMovePage_Destroy, 0x120, 2);
-        Picture_Destroy((u8 *)arg0 + 0x20, -1);
+        __destroy_arr(((PlayerMoveList *)arg0)->obj360, Player_Destroy, 0xE4, 0xF);
+        __destroy_arr(((PlayerMoveList *)arg0)->obj120, PlayerMovePage_Destroy, 0x120, 2);
+        Picture_Destroy(((PlayerMoveList *)arg0)->obj20, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -542,7 +551,8 @@ extern void *lbl_1_data_739EC[];
 void *PlayerMoveList_Destroy(void *, s32);
 }
 typedef struct PlayerMoveMenu {
-    /* 0000 */ u8 pad0[0x2938];
+    /* 0000 */ u8 *vtable;
+    /* 0004 */ u8 pad4[0x2934];
     /* 2938 */ s32 unk2938;
     /* 293C */ s32 unk293C;
     /* 2940 */ s32 unk2940;
@@ -622,7 +632,8 @@ typedef struct PlayerMoveMenu {
     /* 1A3A8 */ u8 pad1A3A8[0x4];
     /* 1A3AC */ u32 unk1A3AC;
     /* 1A3B0 */ void *unk1A3B0;
-    /* 1A3B4 */ u8 pad1A3B4[0xD51];
+    /* 1A3B4 */ u8 pad1A3B4[0xD50];
+    /* 1B104 */ u8 unk1B104;
     /* 1B105 */ u8 unk1B105;
     /* 1B106 */ u8 pad1B106[0x2];
     /* 1B108 */ u8 obj1B108[0x4EF8];
@@ -647,20 +658,20 @@ extern "C" void *PlayerMoveMenu_Destroy(void *self, s32 arg1) {
     s32 row;
     s32 k;
     if (self != 0) {
-        *(u8 **)self = ((u8 *)lbl_1_data_739EC);
+        ((PlayerMoveMenu *)self)->vtable = ((u8 *)lbl_1_data_739EC);
         for (i = 0, off1 = 0, none1 = 0; i < 5; i++, off1 += 4) {
-            if (*(V2D2800 **)((u8 *)self + off1 + 0x2950)) {
-                if (*(V2D2800 **)((u8 *)self + off1 + 0x2950)) {
-                    delete *(V2D2800 **)((u8 *)self + off1 + 0x2950);
-                    *(V2D2800 **)((u8 *)self + off1 + 0x2950) = none1;
+            if (*(V2D2800 * *)((u8 *)&((PlayerMoveMenu *)self)->unk2950 + off1)) {
+                if (*(V2D2800 * *)((u8 *)&((PlayerMoveMenu *)self)->unk2950 + off1)) {
+                    delete *(V2D2800 **)((u8 *)&((PlayerMoveMenu *)self)->unk2950 + off1);
+                    *(V2D2800 * *)((u8 *)&((PlayerMoveMenu *)self)->unk2950 + off1) = none1;
                 }
             }
         }
         for (j = 0, off2 = 0, none2 = 0; j < 4; j++, off2 += 4) {
-            if (*(V2D2800 **)((u8 *)self + off2 + 0x3574)) {
-                if (*(V2D2800 **)((u8 *)self + off2 + 0x3574)) {
-                    delete *(V2D2800 **)((u8 *)self + off2 + 0x3574);
-                    *(V2D2800 **)((u8 *)self + off2 + 0x3574) = none2;
+            if (*(V2D2800 * *)((u8 *)&((PlayerMoveMenu *)self)->unk3574 + off2)) {
+                if (*(V2D2800 * *)((u8 *)&((PlayerMoveMenu *)self)->unk3574 + off2)) {
+                    delete *(V2D2800 **)((u8 *)&((PlayerMoveMenu *)self)->unk3574 + off2);
+                    *(V2D2800 * *)((u8 *)&((PlayerMoveMenu *)self)->unk3574 + off2) = none2;
                 }
             }
         }
@@ -675,7 +686,7 @@ extern "C" void *PlayerMoveMenu_Destroy(void *self, s32 arg1) {
             *(V2D2800 **)((u8 *)&((PlayerMoveMenu *)self)->unk36A8) = 0;
         }
         for (block = 0, blockOff = 0, none3 = 0; block < 2; block++, blockOff += 0x10C0) {
-            base = (u8 *)self + blockOff;
+            base = (u8 *)&((PlayerMoveMenu *)self)->vtable + blockOff;
             if (*(V2D2800 **)(base + 0x3764)) {
                 if (*(V2D2800 **)(base + 0x3764)) {
                     delete *(V2D2800 **)(base + 0x3764);
@@ -941,7 +952,7 @@ extern "C" void PlayerMoveMenu_Update(u8 *self)
     switch (((u32)((PlayerMoveMenu *)self)->unk36AC)) {
     case 0:
         if (SavedPlayersStore_IsBusy(((PlayerMoveMenu *)self)->obj5970) == 0) {
-            if (SavedPlayersStore_IsJobBusy((void **)(self + 0x5970)) == 0) {
+            if (SavedPlayersStore_IsJobBusy((void **)((u8 *)&((PlayerMoveMenu *)self)->vtable + OFFSET_OF(PlayerMoveMenu, obj5970))) == 0) {
                 ((PlayerMoveMenu *)self)->unk36AC = 1;
             }
         }
@@ -1423,7 +1434,7 @@ void PlayerMoveMenu_MoveUp(void *arg0) {
             ((PlayerMoveMenu *)arg0)->unk36BC = 0;
         }
     }
-    if (M2C_FIELD((u8 *)arg0 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0, s32 *, 0x3754) >= 13) {
+    if (*(s32 *)((u8 *)&((PlayerMoveMenu *)arg0)->unk3754 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0) >= 13) {
         ((PlayerMoveMenu *)arg0)->unk36B8 = 0;
     }
     PlayerMoveMenu_ShowCursors(arg0);
@@ -1440,7 +1451,7 @@ void PlayerMoveMenu_MoveDown(void *arg0) {
     } else if (((PlayerMoveMenu *)arg0)->unk36BC + ((PlayerMoveMenu *)arg0)->unk2940 - 1 > 4 && ((PlayerMoveMenu *)arg0)->unk36BC < 5) {
         ((PlayerMoveMenu *)arg0)->unk36BC = 5;
     }
-    if (M2C_FIELD((u8 *)arg0 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0, s32 *, 0x3754) >= 13) {
+    if (*(s32 *)((u8 *)&((PlayerMoveMenu *)arg0)->unk3754 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0) >= 13) {
         ((PlayerMoveMenu *)arg0)->unk36B8 = 0;
     }
     PlayerMoveMenu_ShowCursors(arg0);
@@ -1454,7 +1465,7 @@ void PlayerMoveMenu_MoveLeft(void *arg0) {
             ((PlayerMoveMenu *)arg0)->unk36B8 = 3 - ((PlayerMoveMenu *)arg0)->unk293C;
         }
     }
-    if (M2C_FIELD((u8 *)arg0 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0, s32 *, 0x3754) >= 13) {
+    if (*(s32 *)((u8 *)&((PlayerMoveMenu *)arg0)->unk3754 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0) >= 13) {
         ((PlayerMoveMenu *)arg0)->unk36B8 = 0;
     }
     PlayerMoveMenu_ShowCursors(arg0);
@@ -1469,7 +1480,7 @@ void PlayerMoveMenu_MoveRight(void *arg0) {
     if (((PlayerMoveMenu *)arg0)->unk36B8 + ((PlayerMoveMenu *)arg0)->unk293C - 1 > 2) {
         ((PlayerMoveMenu *)arg0)->unk36B8 = 0;
     }
-    if (M2C_FIELD((u8 *)arg0 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0, s32 *, 0x3754) >= 13) {
+    if (*(s32 *)((u8 *)&((PlayerMoveMenu *)arg0)->unk3754 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0) >= 13) {
         ((PlayerMoveMenu *)arg0)->unk36B8 = 0;
     }
     PlayerMoveMenu_ShowCursors(arg0);
@@ -1482,7 +1493,7 @@ void PlayerMoveMenu_AcceptCell(u8 *arg0) {
     if (PlayerMovePick_IsSet((u8 *)&((PlayerMoveMenu *)arg0)->unk58D0) != 0) {
         if (PlayerMoveMenu_CanPick(arg0, 1, &result) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            PlayerMovePick_Set((u8 *)&((PlayerMoveMenu *)arg0)->unk5920, PlayerMoveMenu_GetCursorList(arg0), (u8 *)PlayerMoveMenu_GetCursorCell(arg0), M2C_FIELD(arg0 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0, s32 *, 0x3754));
+            PlayerMovePick_Set((u8 *)&((PlayerMoveMenu *)arg0)->unk5920, PlayerMoveMenu_GetCursorList(arg0), (u8 *)PlayerMoveMenu_GetCursorCell(arg0), *(s32 *)((u8 *)&((PlayerMoveMenu *)arg0)->unk3754 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0));
             PlayerMoveMenu_AskConfirm((Screen2D21D0 *)arg0);
             PlayerMoveMenu_ShowCursors(arg0);
         } else {
@@ -1493,7 +1504,7 @@ void PlayerMoveMenu_AcceptCell(u8 *arg0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             ((PlayerMoveMenu *)arg0)->unk2944 = ((PlayerMoveMenu *)arg0)->unk293C;
             ((PlayerMoveMenu *)arg0)->unk2948 = ((PlayerMoveMenu *)arg0)->unk2940;
-            PlayerMovePick_Set(arg0 + 0x58D0, PlayerMoveMenu_GetCursorList(arg0), (u8 *)PlayerMoveMenu_GetCursorCell(arg0), M2C_FIELD(arg0 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0, s32 *, 0x3754));
+            PlayerMovePick_Set((u8 *)&((PlayerMoveMenu *)arg0)->vtable + OFFSET_OF(PlayerMoveMenu, unk58D0), PlayerMoveMenu_GetCursorList(arg0), (u8 *)PlayerMoveMenu_GetCursorCell(arg0), *(s32 *)((u8 *)&((PlayerMoveMenu *)arg0)->unk3754 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0));
             if (((PlayerMoveMenu *)arg0)->unk36B4 == 4) {
                 PlayerMoveMenu_AskConfirm((Screen2D21D0 *)arg0);
             }
@@ -1505,7 +1516,7 @@ void PlayerMoveMenu_AcceptCell(u8 *arg0) {
 }
 #pragma dont_inline reset
 void PlayerMovePick_Set(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
-    arg0[0x4C] = 1;
+    ((PlayerMovePick *)arg0)->unk4C = 1;
     ((PlayerMovePick *)arg0)->unk0 = arg1;
     *(u8 **)((u8 *)&((PlayerMovePick *)arg0)->unk4) = arg2;
     *(u8 **)((u8 *)&((PlayerMovePick *)arg0)->unk8) = arg2 + arg3 * 15;
@@ -1516,7 +1527,7 @@ void PlayerMovePick_Set(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
 void PlayerMoveMenu_CancelCell(u8 *arg0) {
     if (PlayerMovePick_IsSet((u8 *)&((PlayerMoveMenu *)arg0)->unk58D0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        PlayerMovePick_Clear(arg0 + 0x58D0);
+        PlayerMovePick_Clear((u8 *)&((PlayerMoveMenu *)arg0)->vtable + OFFSET_OF(PlayerMoveMenu, unk58D0));
         PlayerMoveMenu_ShowCursors(arg0);
     } else {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
@@ -1699,11 +1710,11 @@ extern "C" void PlayerMoveMenu_BuildArrows(u8 *self) {
     for (i = 0; i < 4; i++) {
         Math_ClearVec4(pos);
         Layout_LoadPoint(pos, FILE_env_data_etc_playermove, tbl.p[i].b);
-        *(void **)(self + i * 4 + 0x3574) = ((void *(*)(void *, s32))Screen_CreateButtonIcon)((void *)Screen_GetLayer(self, 0xD), tbl.p[i].a);
-        Pane_SetRoot(*(void **)(self + i * 4 + 0x3574), 0);
-        Pane_SetPosXY(*(void **)(self + i * 4 + 0x3574), pos[0], pos[1]);
-        Pane_SetRoot(*(void **)(self + i * 4 + 0x3574), 0);
-        ((void (*)(void *, s32))ButtonIcon_SetSynced)(*(void **)(self + i * 4 + 0x3574), 1);
+        *(void * *)((u8 *)&((PlayerMoveMenu *)self)->unk3574 + i * 4) = ((void *(*)(void *, s32))Screen_CreateButtonIcon)((void *)Screen_GetLayer(self, 0xD), tbl.p[i].a);
+        Pane_SetRoot(*(void * *)((u8 *)&((PlayerMoveMenu *)self)->unk3574 + i * 4), 0);
+        Pane_SetPosXY(*(void * *)((u8 *)&((PlayerMoveMenu *)self)->unk3574 + i * 4), pos[0], pos[1]);
+        Pane_SetRoot(*(void * *)((u8 *)&((PlayerMoveMenu *)self)->unk3574 + i * 4), 0);
+        ((void (*)(void *, s32))ButtonIcon_SetSynced)(*(void * *)((u8 *)&((PlayerMoveMenu *)self)->unk3574 + i * 4), 1);
     }
     (((V2D4848 *)((PlayerMoveMenu *)self)->unk357C))->vf10(0);
     (((V2D4848 *)((PlayerMoveMenu *)self)->unk3580))->vf10(0);
@@ -1721,10 +1732,10 @@ extern "C" void PlayerMoveMenu_BuildCursors(u8 *arg0) {
     s32 tbl[5] = { 0, 0, 0, 0, 0 };
     s32 i;
     for (i = 0; i < 5; i++) {
-        *(void **)(arg0 + i * 4 + 0x2950) = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xC), 0);
-        CursorFrame_SetKind(*(void **)(arg0 + i * 4 + 0x2950), tbl[i]);
-        Pane_SetRoot(*(void **)(arg0 + i * 4 + 0x2950), 0);
-        ((VCls2D4A68 *)(*(void **)(arg0 + i * 4 + 0x2950)))->vf10(1);
+        *(void * *)((u8 *)&((PlayerMoveMenu *)arg0)->vtable + i * 4 + OFFSET_OF(PlayerMoveMenu, unk2950)) = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xC), 0);
+        CursorFrame_SetKind(*(void * *)((u8 *)&((PlayerMoveMenu *)arg0)->vtable + i * 4 + OFFSET_OF(PlayerMoveMenu, unk2950)), tbl[i]);
+        Pane_SetRoot(*(void * *)((u8 *)&((PlayerMoveMenu *)arg0)->vtable + i * 4 + OFFSET_OF(PlayerMoveMenu, unk2950)), 0);
+        ((VCls2D4A68 *)(*(void * *)((u8 *)&((PlayerMoveMenu *)arg0)->vtable + i * 4 + OFFSET_OF(PlayerMoveMenu, unk2950))))->vf10(1);
     }
     CursorFrame_SetStill(((PlayerMoveMenu *)arg0)->unk2954, 1);
     CursorFrame_SetStill(((PlayerMoveMenu *)arg0)->unk2960, 1);
@@ -1816,7 +1827,7 @@ s32 PlayerMovePage_GetPlate(s32 *arg0, s32 arg1) {
 
 #pragma dont_inline on
 u8 *PlayerMoveList_GetPage(u8 *arg0) {
-    return arg0 + *(s32 *)(arg0 + 0xC) * 0x120 + 0x120;
+    return ((PlayerMoveList *)arg0)->obj120 + ((PlayerMoveList *)arg0)->unkC * 0x120;
 }
 #pragma dont_inline reset
 
@@ -1899,13 +1910,13 @@ extern "C" void PlayerMoveMenu_BuildCards(u8 *arg0) {
     Math_ClearVec4(pos);
     s32 textures[2] = { 0x40000080, 0x40000084 };
     for (i = 0; i < 2; i++) {
-        *(void **)(arg0 + i * 4 + 0x36A0) = PlayerCard_CreateIn(arg0, (void *)Screen_GetLayer(arg0, 0xA), 0, 0, 0);
+        *(void * *)((u8 *)&((PlayerMoveMenu *)arg0)->unk36A0 + i * 4) = PlayerCard_CreateIn(arg0, (void *)Screen_GetLayer(arg0, 0xA), 0, 0, 0);
         Layout_LoadPoint(pos, FILE_env_data_etc_playermove, textures[i]);
-        PlayerCard_SetPos(*(void **)(arg0 + i * 4 + 0x36A0), pos[0], pos[1]);
-        PlayerCard_SetVisible(*(void **)(arg0 + i * 4 + 0x36A0), 1);
-        CursorFrame_SetSize(*(void **)(arg0 + (i + 3) * 4 + 0x2950), 160.0f, 203.0f);
-        Pane_SetPosXY(*(void **)(arg0 + (i + 3) * 4 + 0x2950), pos[0], pos[1]);
-        (*(VCls2D4A68 **)(arg0 + (i + 3) * 4 + 0x2950))->vf10(0);
+        PlayerCard_SetPos(*(void * *)((u8 *)&((PlayerMoveMenu *)arg0)->unk36A0 + i * 4), pos[0], pos[1]);
+        PlayerCard_SetVisible(*(void * *)((u8 *)&((PlayerMoveMenu *)arg0)->unk36A0 + i * 4), 1);
+        CursorFrame_SetSize(*(void * *)((u8 *)&((PlayerMoveMenu *)arg0)->unk2950 + (i + 3) * 4), 160.0f, 203.0f);
+        Pane_SetPosXY(*(void * *)((u8 *)&((PlayerMoveMenu *)arg0)->unk2950 + (i + 3) * 4), pos[0], pos[1]);
+        (*(VCls2D4A68 * *)((u8 *)&((PlayerMoveMenu *)arg0)->unk2950 + (i + 3) * 4))->vf10(0);
     }
 }
 #pragma pop
@@ -1989,12 +2000,12 @@ extern "C" void PlayerMoveMenu_BuildLists(Screen2D21D0 *self) {
 
 #pragma dont_inline on
 u8 *PlayerMoveList_GetOtherPage(u8 *arg0) {
-    return arg0 + ((*(s32 *)(arg0 + 0xC) + 1) % 2) * 0x120 + 0x120;
+    return ((PlayerMoveList *)arg0)->obj120 + ((((PlayerMoveList *)arg0)->unkC + 1) % 2) * 0x120;
 }
 
 extern void PlayerMoveMenu_StartPageSlide(u8 *arg0, s32 arg1, s32 arg2);
 void PlayerMoveMenu_NextPage(u8 *arg0, s32 arg1) {
-    u8 *p = arg0 + 0x3750 + arg1 * 0x10C0;
+    u8 *p = ((PlayerMoveMenu *)arg0)->obj3750 + arg1 * 0x10C0;
     u8 *obj;
     if (++*(s32 *)(p + 4) > *(s32 *)(p + 8) - 1) {
         *(s32 *)(p + 4) = 0;
@@ -2004,7 +2015,7 @@ void PlayerMoveMenu_NextPage(u8 *arg0, s32 arg1) {
     Pane_SetX(obj, *(f32 *)(p + 0x10) + s_pageWidth[0]);
     PlayerMoveMenu_ShowPagePlayers(arg0, arg1, obj, *(s32 *)(p + 4));
     PlayerMoveMenu_StartPageSlide(arg0, arg1, 0);
-    if (*(s32 *)(arg0 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0 + 0x3754) >= 13) {
+    if (*(s32 *)((u8 *)&((PlayerMoveMenu *)arg0)->unk3754 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0) >= 13) {
         ((PlayerMoveMenu *)arg0)->unk36B8 = 0;
     }
     PlayerMoveMenu_ShowCursors(arg0);
@@ -2012,7 +2023,7 @@ void PlayerMoveMenu_NextPage(u8 *arg0, s32 arg1) {
 
 extern void PlayerMoveMenu_StartPageSlide(u8 *, s32, s32);
 void PlayerMoveMenu_PreviousPage(u8 *arg0, s32 arg1) {
-    u8 *p = arg0 + 0x3750 + arg1 * 0x10C0;
+    u8 *p = ((PlayerMoveMenu *)arg0)->obj3750 + arg1 * 0x10C0;
     u8 *obj;
     if (--*(s32 *)(p + 4) < 0) {
         *(s32 *)(p + 4) = *(s32 *)(p + 8) - 1;
@@ -2022,7 +2033,7 @@ void PlayerMoveMenu_PreviousPage(u8 *arg0, s32 arg1) {
     Pane_SetX(obj, *(f32 *)(p + 0x10) - s_pageWidth[0]);
     PlayerMoveMenu_ShowPagePlayers(arg0, arg1, obj, *(s32 *)(p + 4));
     PlayerMoveMenu_StartPageSlide(arg0, arg1, 1);
-    if (*(s32 *)(arg0 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0 + 0x3754) >= 13) {
+    if (*(s32 *)((u8 *)&((PlayerMoveMenu *)arg0)->unk3754 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0) >= 13) {
         ((PlayerMoveMenu *)arg0)->unk36B8 = 0;
     }
     PlayerMoveMenu_ShowCursors(arg0);
@@ -2050,7 +2061,7 @@ extern "C" void PlayerMoveMenu_UpdatePageSlide(u8 *arg0) {
     u8 *p;
     if (((VSub2D59C8 *)(((PlayerMoveMenu *)arg0)->obj36C0))->vf1C() != 0) {
         ((PlayerMoveMenu *)arg0)->unk36AC = ((PlayerMoveMenu *)arg0)->unk36B0;
-        p = arg0 + 0x3750 + ((PlayerMoveMenu *)arg0)->unk3740 * 0x10C0;
+        p = ((PlayerMoveMenu *)arg0)->obj3750 + ((PlayerMoveMenu *)arg0)->unk3740 * 0x10C0;
         PlayerMoveList_FlipPage(p);
         PlayerMoveMenu_ReadPagePlayers((S2D5AE4 *)arg0, p + 0x360, ((PlayerMoveMenu *)arg0)->unk3740, *(s32 *)(p + 4));
         ((VObj2D59C8 *)PlayerMoveList_GetOtherPage(p))->vf10(0);
@@ -2061,21 +2072,21 @@ extern "C" void PlayerMoveMenu_UpdatePageSlide(u8 *arg0) {
 
 #pragma dont_inline reset
 void PlayerMoveList_FlipPage(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xC) = (M2C_FIELD(arg0, s32 *, 0xC) + 1) % 2;
+    ((PlayerMoveList *)arg0)->unkC = (((PlayerMoveList *)arg0)->unkC + 1) % 2;
 }
 
 #pragma cplusplus on
 extern "C" void PlayerMoveMenu_StartPageSlide(u8 *arg0, s32 arg1, s32 arg2) {
-    u8 *p = arg0 + 0x3750 + arg1 * 0x10C0;
+    u8 *p = ((PlayerMoveMenu *)arg0)->obj3750 + arg1 * 0x10C0;
     f32 f = s_pageWidth[0];
     s32 old;
     if (arg2 == 0) {
         f = -f;
     }
     ((VSub2D59C8 *)(((PlayerMoveMenu *)arg0)->obj36C0))->vf28();
-    ((VSub2D59C8 *)(arg0 + 0x36C0))->vf10(8, f, 0.0f);
-    ((VSub2D59C8 *)(arg0 + 0x36C0))->vf18(PlayerMoveList_GetOtherPage(p));
-    ((VSub2D59C8 *)(arg0 + 0x36C0))->vf18(PlayerMoveList_GetPage(p));
+    ((VSub2D59C8 *)(arg0 + OFFSET_OF(PlayerMoveMenu, obj36C0)))->vf10(8, f, 0.0f);
+    ((VSub2D59C8 *)(arg0 + OFFSET_OF(PlayerMoveMenu, obj36C0)))->vf18(PlayerMoveList_GetOtherPage(p));
+    ((VSub2D59C8 *)(arg0 + OFFSET_OF(PlayerMoveMenu, obj36C0)))->vf18(PlayerMoveList_GetPage(p));
     old = ((PlayerMoveMenu *)arg0)->unk36AC;
     ((PlayerMoveMenu *)arg0)->unk3740 = arg1;
     ((PlayerMoveMenu *)arg0)->unk36B0 = old;
@@ -2225,21 +2236,21 @@ void PlayerMoveMenu_RefillLists(u8 *self) {
             ((void (*)(void))Popup_Get)();
             if (fn_1_B8908() == 0) {
                 W2D5F28(0x2938) = 1;
-                SavedPlayersStore_ResetPollFlags(self + 0x5970);
-                if (self[0x1B10C] != 0 && ((s32 (*)())SavedPlayersStore_GetLastResult)(self + 0x5970) == 2) {
-                    if (self[0x1B105] == 0) {
-                        SavedPlayersStore_ClearSlot(self + 0x5970, W2D5F28(0x1B108));
+                SavedPlayersStore_ResetPollFlags((u8 *)&((PlayerMoveMenu *)self)->vtable + OFFSET_OF(PlayerMoveMenu, obj5970));
+                if (((PlayerMoveMenu *)self)->obj1B108[4] != 0 && ((s32 (*)())SavedPlayersStore_GetLastResult)(self + OFFSET_OF(PlayerMoveMenu, obj5970)) == 2) {
+                    if (((PlayerMoveMenu *)self)->unk1B105 == 0) {
+                        SavedPlayersStore_ClearSlot(self + OFFSET_OF(PlayerMoveMenu, obj5970), W2D5F28(0x1B108));
                     }
                     self[0x1B105] = 0;
                 }
-                SavedPlayersStore_SetPaused(self + 0x5970, 0);
+                SavedPlayersStore_SetPaused(self + OFFSET_OF(PlayerMoveMenu, obj5970), 0);
             }
         }
         break;
     case 1: {
         s32 r = SavedPlayersStore_PollStatus(((PlayerMoveMenu *)self)->obj5970);
         if ((r & 0xC) == 0) {
-            self[0x1B105] = 0;
+            ((PlayerMoveMenu *)self)->unk1B105 = 0;
             W2D5F28(0x1A3A0) = r;
             W2D5F28(0x2938) = 2;
         }
@@ -2276,7 +2287,7 @@ void PlayerMoveMenu_RefillLists(u8 *self) {
         PlayerMoveMenu_ShowCursors(self);
         SavedPlayersStore_ResetPollFlags(((PlayerMoveMenu *)self)->obj5970);
         PlayerMoveTarget_Clear(((PlayerMoveMenu *)self)->obj1B108);
-        SavedPlayersStore_SetPaused(self + 0x5970, 0);
+        SavedPlayersStore_SetPaused((u8 *)&((PlayerMoveMenu *)self)->vtable + OFFSET_OF(PlayerMoveMenu, obj5970), 0);
         break;
     }
     }
@@ -2307,7 +2318,7 @@ void PlayerMoveMenu_LoadSlots(S2D61D8 *self_) {
         ((PlayerMoveMenu *)self)->unk36AC = 6;
         ((PlayerMoveMenu *)self)->unk2938 = 0;
         *(s32 *)((u8 *)&((PlayerMoveMenu *)self)->unk1A3AC) = 0;
-        self[0x1B104] = 0;
+        ((PlayerMoveMenu *)self)->unk1B104 = 0;
         break;
     }
 }
@@ -2378,13 +2389,13 @@ s32 PlayerMoveMenu_WatchSaves(u8 *arg0) {
     if (v & 0xC) {
         return 1;
     }
-    *(s32 *)(arg0 + 0x20000 - 0x5C54) = 0;
-    if ((*(u32 *)(arg0 + 0x20000 - 0x5C60) & 3) != (v & 3)) {
+    *(s32 *)&((PlayerMoveMenu *)arg0)->unk1A3AC = 0;
+    if ((((u32)((PlayerMoveMenu *)arg0)->unk1A3A0) & 3) != (v & 3)) {
         changed = 1;
     }
     if (changed != 0) {
-        SavedPlayersStore_SetPaused(arg0 + 0x5970, 1);
-        if (SavedPlayersStore_IsBusy(arg0 + 0x5970) == 0) {
+        SavedPlayersStore_SetPaused((u8 *)&((PlayerMoveMenu *)arg0)->vtable + OFFSET_OF(PlayerMoveMenu, obj5970), 1);
+        if (SavedPlayersStore_IsBusy(arg0 + OFFSET_OF(PlayerMoveMenu, obj5970)) == 0) {
             ((void (*)(void))Popup_Get)();
             if (fn_1_B8908() == 0) {
                 ((PlayerMoveMenu *)arg0)->unk36AC = 5;
@@ -2401,7 +2412,7 @@ s32 PlayerMoveMenu_WatchSaves(u8 *arg0) {
 void PlayerMoveMenu_UpdateConfirm(u8 *arg0) {
     if (Window_IsMoving(((PlayerMoveMenu *)arg0)->unk36A8) == 0) {
         if (TransferWindow_IsYesChosen(((PlayerMoveMenu *)arg0)->unk36A8) != 0) {
-            PlayerMoveTarget_Clear(arg0 + 0x20000 - 0x4EF8);
+            PlayerMoveTarget_Clear(((PlayerMoveMenu *)arg0)->obj1B108);
             switch (PlayerMoveMenu_GetAction(arg0)) {
             case 2:
                 PlayerMoveMenu_CopyPlayers(arg0);
@@ -2421,10 +2432,10 @@ void PlayerMoveMenu_UpdateConfirm(u8 *arg0) {
         } else {
             s32 i;
             for (i = 0; i < 15; i++) {
-                *(s32 *)(arg0 + 0x58E0 + i * 4) = 0xFFFF;
+                *(s32 *)((u8 *)&((PlayerMoveMenu *)arg0)->unk58E0 + i * 4) = 0xFFFF;
             }
             for (i = 0; i < 15; i++) {
-                *(s32 *)(arg0 + 0x5930 + i * 4) = 0xFFFF;
+                *(s32 *)(((PlayerMoveMenu *)arg0)->obj5930 + i * 4) = 0xFFFF;
             }
             ((PlayerMoveMenu *)arg0)->unk2944 = 1;
             ((PlayerMoveMenu *)arg0)->unk293C = 1;
@@ -3085,22 +3096,22 @@ s32 PlayerMoveMenu_ListCopyPlaces(u8 *self) {
             if (idx >= 0xc8) {
                 continue;
             }
-            if (SavedPlayersStore_GetPlayer(self + 0x5970, ((PlayerMoveMenu *)self)->unk58D0, idx) == 0) {
+            if (SavedPlayersStore_GetPlayer(self + OFFSET_OF(PlayerMoveMenu, obj5970), ((PlayerMoveMenu *)self)->unk58D0, idx) == 0) {
                 n = ((PlayerMoveMenu *)self)->unk5928 + (j + step);
-                if (n < 0xc8 && SavedPlayersStore_GetPlayer(self + 0x5970, ((PlayerMoveMenu *)self)->unk5920, n) != 0) {
-                    *(s32 *)(self + 0x58e0 + count * 4) = idx;
+                if (n < 0xc8 && SavedPlayersStore_GetPlayer(self + OFFSET_OF(PlayerMoveMenu, obj5970), ((PlayerMoveMenu *)self)->unk5920, n) != 0) {
+                    *(s32 *)(self + OFFSET_OF(PlayerMoveMenu, unk58E0) + count * 4) = idx;
                     count++;
                 }
                 continue;
             }
-            *(s32 *)(self + 0x58e0 + count * 4) = idx;
+            *(s32 *)(self + OFFSET_OF(PlayerMoveMenu, unk58E0) + count * 4) = idx;
             count++;
         }
         base += 5;
         step += 5;
     }
     ((void (*)(u8 *))PlayerMoveMenu_ListCopyTargets)(self);
-    SavedPlayersStore_SetSourceIndices((S2C712C *)(((PlayerMoveMenu *)self)->obj5970), ((PlayerMoveMenu *)self)->unk2944, ((PlayerMoveMenu *)self)->unk2948, (u16)count, (s32 *)(self + 0x58e0));
+    SavedPlayersStore_SetSourceIndices((S2C712C *)(((PlayerMoveMenu *)self)->obj5970), ((PlayerMoveMenu *)self)->unk2944, ((PlayerMoveMenu *)self)->unk2948, (u16)count, (s32 *)((u8 *)&((PlayerMoveMenu *)self)->vtable + OFFSET_OF(PlayerMoveMenu, unk58E0)));
     return 1;
 }
 #pragma dont_inline reset
@@ -3132,9 +3143,9 @@ s32 PlayerMoveMenu_ListSwapPlaces(u8 *arg0) {
         for (j = 0; j < ((PlayerMoveMenu *)arg0)->unk2948; j++) {
             index = j + (start + i * 5);
             if (index < 200) {
-                if (SavedPlayersStore_GetPlayer(arg0 + 0x5970, ((PlayerMoveMenu *)arg0)->unk58D0, index) == 0) {
+                if (SavedPlayersStore_GetPlayer(arg0 + OFFSET_OF(PlayerMoveMenu, obj5970), ((PlayerMoveMenu *)arg0)->unk58D0, index) == 0) {
                     s32 other = ((PlayerMoveMenu *)arg0)->unk5928 + (j + i * 5);
-                    if (other < 200 && SavedPlayersStore_GetPlayer(arg0 + 0x5970, ((PlayerMoveMenu *)arg0)->unk5920, other) != 0) {
+                    if (other < 200 && SavedPlayersStore_GetPlayer(arg0 + OFFSET_OF(PlayerMoveMenu, obj5970), ((PlayerMoveMenu *)arg0)->unk5920, other) != 0) {
                         ((s32 *)(arg0 + 0x58E0))[n] = index;
                     }
                     n++;
@@ -3146,7 +3157,7 @@ s32 PlayerMoveMenu_ListSwapPlaces(u8 *arg0) {
     }
     PlayerMoveMenu_ListSwapTargets(arg0);
     SavedPlayersStore_SetSourceIndices((S2C712C *)(((PlayerMoveMenu *)arg0)->obj5970), ((PlayerMoveMenu *)arg0)->unk2944, ((PlayerMoveMenu *)arg0)->unk2948, n,
-                (s32 *)(arg0 + 0x58E0));
+                (s32 *)((u8 *)&((PlayerMoveMenu *)arg0)->vtable + OFFSET_OF(PlayerMoveMenu, unk58E0)));
     return 1;
 }
 #pragma dont_inline reset
@@ -3202,7 +3213,7 @@ extern "C" s32 PlayerMoveMenu_IsOverPickedBlock(void *arg0) {
 
 s32 PlayerMoveMenu_IsRolePlaceMismatch(void *arg0) {
     u16 a = ((PlayerMoveMenu *)arg0)->unk58D8;
-    u16 b = M2C_FIELD((u8 *)arg0 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0, s32 *, 0x3754) * 15 + PlayerMoveMenu_GetCursorCell(arg0);
+    u16 b = *(s32 *)((u8 *)&((PlayerMoveMenu *)arg0)->unk3754 + PlayerMoveMenu_GetCursorList(arg0) * 0x10C0) * 15 + PlayerMoveMenu_GetCursorCell(arg0);
     if (((PlayerMoveMenu *)arg0)->unk58D0 == 0 && PlayerMoveMenu_GetCursorList(arg0) == 0 && PlayerMoveMenu_IsPitcherPlace(a) != PlayerMoveMenu_IsPitcherPlace(b)) {
         return 1;
     }
@@ -3231,14 +3242,14 @@ s32 PlayerMoveMenu_ListDeletePlaces(u8 *arg0) {
         for (j = 0; j < ((PlayerMoveMenu *)arg0)->unk2948; j++) {
             index = j + (start + i * 5);
             if (index < 200) {
-                if (SavedPlayersStore_GetPlayer(arg0 + 0x5970, ((PlayerMoveMenu *)arg0)->unk58D0, index) != 0) {
+                if (SavedPlayersStore_GetPlayer(arg0 + OFFSET_OF(PlayerMoveMenu, obj5970), ((PlayerMoveMenu *)arg0)->unk58D0, index) != 0) {
                     ((s32 *)(arg0 + 0x58E0))[n++] = index;
                 }
             }
         }
     }
     SavedPlayersStore_SetSourceIndices((S2C712C *)(((PlayerMoveMenu *)arg0)->obj5970), ((PlayerMoveMenu *)arg0)->unk2944, ((PlayerMoveMenu *)arg0)->unk2948, n,
-                (s32 *)(arg0 + 0x58E0));
+                (s32 *)((u8 *)&((PlayerMoveMenu *)arg0)->vtable + OFFSET_OF(PlayerMoveMenu, unk58E0)));
     return 1;
 }
 #pragma dont_inline reset
@@ -3274,7 +3285,7 @@ extern "C" s32 PlayerMoveMenu_CanPick(void *arg0, s32 moving, s32 *why) {
     List2D8B1C *list = (List2D8B1C *)((u8 *)((Screen2D8B1C *)arg0)->list + off);
     s32 state = (s32)SavedPlayersStore_GetSlotState(((Screen2D8B1C *)arg0)->teams, side);
     if (state == 5) return 0;
-    if ((u16)(((Screen2D8B1C *)arg0)->row * 3 + *(s32 *)((u8 *)arg0 + off + 0x3754) * 15) >= 200) return 0;
+    if ((u16)(((Screen2D8B1C *)arg0)->row * 3 + *(s32 *)((u8 *)&((PlayerMoveMenu *)arg0)->unk3754 + off) * 15) >= 200) return 0;
     if (moving == 0) {
         if (PlayerMoveMenu_IsBlankPlayer(list->players[PlayerMoveMenu_GetCursorCell(((Screen2D8B1C *)arg0))])) {
             ok = 0;
@@ -3542,14 +3553,14 @@ extern "C" s32 PlayerMoveMenu_CopyToMatch(u8 *arg0) {
     s32 i;
     void *p;
 
-    if (((VSub2D0964 *)(((PlayerMoveMenu *)arg0)->obj5970))->vf0C() == 0 || ((VSub2D0964 *)(arg0 + 0x5970))->vf0C() == 5) {
-        if (((s32 (*)(u8 *))SavedPlayersStore_HasSlot0)(arg0 + 0x5970) != 0) {
+    if (((VSub2D0964 *)(((PlayerMoveMenu *)arg0)->obj5970))->vf0C() == 0 || ((VSub2D0964 *)(arg0 + OFFSET_OF(PlayerMoveMenu, obj5970)))->vf0C() == 5) {
+        if (((s32 (*)(u8 *))SavedPlayersStore_HasSlot0)((u8 *)&((PlayerMoveMenu *)arg0)->vtable + OFFSET_OF(PlayerMoveMenu, obj5970)) != 0) {
             for (i = 0; i < 200; i++) {
-                p = SavedPlayersStore_GetPlayer(arg0 + 0x5970, 0, i);
+                p = SavedPlayersStore_GetPlayer(arg0 + OFFSET_OF(PlayerMoveMenu, obj5970), 0, i);
                 if (PlayerMoveMenu_IsBlankPlayer(p) != 0) {
-                    Player_Copy(gMatch + 0xECD0 + i * 0xE4, PlayerMoveMenu_GetBlankPlayer(i));
+                    Player_Copy((u8 *)((MatchState *)gMatch)->loaded[i].shortName, PlayerMoveMenu_GetBlankPlayer(i));
                 } else {
-                    Player_Copy(gMatch + 0xECD0 + i * 0xE4, p);
+                    Player_Copy((u8 *)((MatchState *)gMatch)->loaded[i].shortName, p);
                 }
             }
         }
@@ -3638,7 +3649,7 @@ extern "C" s32 PlayerMoveMenu_IsBlockOneRole(u8 *self) {
         for (q = 0; q < ((PlayerMoveMenu *)self)->unk2940; q++) {
             place = q + i;
             if (place < 200) {
-                void *player = SavedPlayersStore_GetPlayer(self + 0x5970, PlayerMoveMenu_GetCursorList(self), place);
+                void *player = SavedPlayersStore_GetPlayer(self + OFFSET_OF(PlayerMoveMenu, obj5970), PlayerMoveMenu_GetCursorList(self), place);
                 if (player) {
                     s32 r = ((u8 (*)(void *))Player_GetMainPosition)(player) == 1;
                     if (r) b++;
@@ -3700,7 +3711,7 @@ extern void PlayerMoveMenu_ReloadPlayers(void *);
 extern void TransferWindow_HideRemoteLight(void *, s32, s32);
 s32 SavePort_IsIdle(void *arg0) {
     s32 result = 0;
-    if (*(s32 *)((u8 *)arg0 + 0x38) == 4 && *(s32 *)((u8 *)arg0 + 0x3C) == 0) {
+    if (((SavePort *)arg0)->unk38 == 4 && ((SavePort *)arg0)->unk3C == 0) {
         result = 1;
     }
     return result;
@@ -3745,7 +3756,7 @@ void PlayerMoveMenu_UpdateSendConfirm(S2D9EBC *arg0) {
 }
 #pragma opt_loop_invariants reset
 void *PlayerMoveList_GetPlayer(void *arg0, s32 arg1) {
-    return (u8 *)arg0 + arg1 * 0xE4 + 0x360;
+    return ((PlayerMoveList *)arg0)->obj360 + arg1 * 0xE4;
 }
 
 #pragma cplusplus on
@@ -3900,11 +3911,11 @@ void PlayerMoveMenu_ReadRemoteKind(S2D9EBC *arg0) {
 
 s32 RemoteSaveBlock_GetDataKind(void *);
 s32 SavePort_GetRemoteDataKind(void *arg0) {
-    return RemoteSaveBlock_GetDataKind((u8 *)arg0 + 0x94);
+    return RemoteSaveBlock_GetDataKind(((SavePort *)arg0)->obj94);
 }
 
 s32 RemoteSaveBlock_GetDataKind(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1DC);
+    return ((RemoteSaveBlock *)arg0)->unk1DC;
 }
 
 void PlayerMoveMenu_PickRemoteConfirm(S2D9EBC *arg0) {

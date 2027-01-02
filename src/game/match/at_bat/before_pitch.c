@@ -23,11 +23,13 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/credits_screen.h"
 #include "engine/math/vec.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/celebration_data.h"
 u8 fn_1_73594C(void);
 void AtBat_NotifyPitcher(void *arg0);
-typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
-typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
-typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
+typedef struct PitchRecord0 { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord0;
+typedef struct PitchLog0 { PitchRecord0 rec[300]; s32 count; } PitchLog0;
+typedef struct PitchView { u8 pad[0x4FE0]; PitchLog0 log[2]; } PitchView;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
 extern u8 Batter_IsRecentering(void);
@@ -38,8 +40,8 @@ extern void Defense_UpdateBeforePitch(void);
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     return a && b;
 }
 
@@ -77,7 +79,7 @@ struct BatVec { f32 x, y, z, w; } __attribute__((aligned(16)));
 typedef struct BatVec BatVec;
 typedef struct { f32 x, y, z, w; } Vec16 __attribute__((aligned(16)));
 typedef struct { u8 pad0[0x30]; BatVec stick[5]; u8 pad80[0xF0]; } TeamInput;
-typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 swungInZone, takenInZone, swungOutside, takenOutside, firstPitchSwings; } SwingStats;
+typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 swungInZone, takenInZone, swungOutside, takenOutside, firstPitchSwings; } SwingStats0;
 typedef struct { u8 player; u8 pad1[0x17]; } BaseRunner;
 typedef struct {
     u8 pad0[0x37568];
@@ -214,7 +216,7 @@ typedef struct {
     u8 lastPitcherPlayer;
     u8 x37CD1;
     u8 pad37CD2[0x7F2];
-    SwingStats swingStats[2];
+    SwingStats0 swingStats[2];
 } PlayState;
 typedef struct {
     u8 x0;
@@ -266,11 +268,11 @@ typedef struct {
     u8* pitcher;
     u8 pad19FA4[0x8];
     s32 pitcherRecord;
-} GameState;
+} MatchView0;
 #define playState (*(PlayState **)gAtBat)
 /* The part of the play state the pitch aim uses: cursor, frames left and spread. */
 #define pitchAim (*(PitchAim **)gAtBat)
-#define gameState (*(GameState **)&((u8 *)gMatch))
+#define gameState (*(MatchView0 **)&((u8 *)gMatch))
 
 /* Cursor steps for the eight directions of the stick: normal swing and full swing. */
 
@@ -290,11 +292,11 @@ static inline s32 bat_input(void) {
     s32 r;
     if (gameState->cpuBats != 0) {
         r = 1;
-    } else if (playState->cursorMode == 1) {
+    } else if (((AtBatState *)playState)->batterInput == 1) {
         r = 2;
     } else {
         r = 1;
-        if (playState->cursorMode == 2) {
+        if (((AtBatState *)playState)->batterInput == 2) {
             r = 3;
         }
     }
@@ -330,9 +332,9 @@ extern u8 Pitcher_GetDeliveryStage(void);
 /* Ready stance while the pitch is on its way: swing, show bunt or keep moving the cursor. */
 
 static inline s32 count_foul(void) {
-    playState->swingMarks = 2;
-    playState->zone = 0;
-    playState->cursorColor = 0;
+    ((AtBatState *)playState)->swingMarks = 2;
+    ((AtBatState *)playState)->zone = 0;
+    ((AtBatState *)playState)->cursorColor = 0;
     Sound_PlayForBatter(0x2002);
     gameState->strikes++;
     return 1;
@@ -420,7 +422,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (gMatch->teams[1])[0x885] = 1;
+        ((MatchTeam *)gMatch->teams[1])->newPitcher = 1;
     }
 }
 
@@ -498,7 +500,7 @@ extern int Pitcher_IsNotSteppingOff(void *);
 
 #pragma dont_inline reset
 
-static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
+static inline u8 Get3756D(void) { return ((AtBatState *)gAtBat[0])->timer; }
 
 #pragma optimize_for_size on
 
@@ -564,14 +566,14 @@ void AtBat_NotifyCatcher(void *arg0);
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
     if (gMatch->strikes == 2 && gMatch->balls == 3 && gMatch->outs == 2) {
-        if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
-            *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
+        if (((AtBatState *)((s32 *)gAtBat)[0])->runner[0] == 1) {
+            ((AtBatState *)((s32 *)gAtBat)[0])->runner[0] = 2;
             Runner_OrderSteal(1);
-            if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37771) == 1) {
-                *(u8 *)(((s32 *)gAtBat)[0] + 0x37771) = 2;
+            if (((AtBatState *)((s32 *)gAtBat)[0])->runner[1] == 1) {
+                ((AtBatState *)((s32 *)gAtBat)[0])->runner[1] = 2;
                 Runner_OrderSteal(2);
-                if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37772) == 1) {
-                    *(u8 *)(((s32 *)gAtBat)[0] + 0x37772) = 2;
+                if (((AtBatState *)((s32 *)gAtBat)[0])->runner[2] == 1) {
+                    ((AtBatState *)((s32 *)gAtBat)[0])->runner[2] = 2;
                     Runner_OrderSteal(3);
                 }
             }
@@ -775,9 +777,9 @@ void Pitch_SetStartAtHand(void) {
         Model_GetBonePosition(&b, PlateGroup_GetPitcher(obj), 0x12);
         Math_CopyVec4_F118(&v, &b);
     }
-    *(f32 *)((u8 *)gAtBat[0] + 0x375E8) = *Math_GetVectorItem(&v, 0) / lbl_1_rodata_47A40[0];
-    *(f32 *)((u8 *)gAtBat[0] + 0x375EC) = *Math_GetVectorItem(&v, 1) / lbl_1_rodata_47A40[0];
-    *(f32 *)((u8 *)gAtBat[0] + 0x375F0) = *Math_GetVectorItem(&v, 2) / lbl_1_rodata_47A40[0];
+    ((AtBatState *)gAtBat[0])->pitchX = *Math_GetVectorItem(&v, 0) / lbl_1_rodata_47A40[0];
+    ((AtBatState *)gAtBat[0])->pitchY = *Math_GetVectorItem(&v, 1) / lbl_1_rodata_47A40[0];
+    ((AtBatState *)gAtBat[0])->pitchZ = *Math_GetVectorItem(&v, 2) / lbl_1_rodata_47A40[0];
 }
 const f32 lbl_1_rodata_47A3C[1] = { 1.0f };
 const f32 lbl_1_rodata_47A40[1] = { 0.5139f };
@@ -833,7 +835,7 @@ u8 Pitcher_HasReachedPickoffFrame(void) {
         return 0;
     }
     v = ((f32 (*)(s32))Anim_GetControllerFrame)(((s32 (*)(s32))PlateGroup_GetPitcherAnim)(((s32 (*)(void *))AtBatScene_GetPlateGroup)(AtBatScene_Get())));
-    t = *(u8 *)((u8 *)gAtBat[0] + 0x37584);
+    t = ((AtBatState *)gAtBat[0])->mode;
     if (t == 1) {
         if (gMatch->leftPitcher != 0) {
             return v >= 8.0f;
@@ -892,7 +894,7 @@ void AtBat_NotifyPitcherOfResult(void) {
             if (Match_GetBattingDeficit() >= 0) {
                 u8 *g = ((u8 *)gMatch);
                 u8 *h = g + 0x20000;
-                if ((*(u8 **)(h - 0x6110) + g[0])[0x806] == 0 || (*(u8 **)(h - 0x60fc))[0xb] == 0) {
+                if ((*(u8 **)(h - 0x6110) + ((MatchState *)g)->inning)[0x806] == 0 || (*(u8 **)(h - 0x60fc))[0xb] == 0) {
                     if (Match_GetBattingDeficit() > 0 && gMatch->inning >= gMatch->innings) {
                         AtBat_NotifyPitcher((void *)0x16);
                     } else {
@@ -903,9 +905,9 @@ void AtBat_NotifyPitcherOfResult(void) {
                 return;
             }
         } else if (gMatch->balls == 4
-                   && ((u8 *)gAtBat[0])[0x37857] == 0
-                   && ((u8 *)gAtBat[0])[0x375d7] == 0
-                   && ((u8 *)gAtBat[0])[0x37713] != 3) {
+                   && ((AtBatState *)gAtBat[0])->pitchOut == 0
+                   && ((AtBatState *)gAtBat[0])->intentionalWalk == 0
+                   && ((AtBatState *)gAtBat[0])->pressure != 3) {
             AtBat_NotifyPitcher((void *)0xb);
         } else {
             AtBat_NotifyPitcher((void *)0x17);
@@ -1003,7 +1005,7 @@ void Defense_UpdateBeforePitch(void) {
 
 /* Moves one fielder for one frame while the ball is not in play. */
 void Fielder_UpdateBeforePitch(s32 arg0) {
-    *(u8 *)(((s32 *)gAtBat)[0] + 0x375D5) = arg0;
+    ((AtBatState *)((s32 *)gAtBat)[0])->currentFielder = arg0;
     gFielderPrePitchStates[*(u8 *)(((s32 *)gAtBat)[0] + 0x30000 + arg0 * 0x24 + 0x79BC)]();
 }
 
@@ -1015,12 +1017,12 @@ void Fielder_StartBeforePitch(void *arg0) {
 
 /* A fielder waits between pitches, until the pitcher starts or he has to change his place. */
 void Fielder_UpdateIdleBeforePitch(void) {
-    u8 *p = (u8 *)gAtBat[0] + 0x30000;
+    u8 *p = &((AtBatState *)gAtBat[0])->pitches[1][33].tally[1].byPlace[4][3][1];
     u8 *q = p + p[0x75D5] * 0x24;
     gFielderIdleSteps[q[0x79BD]]();
-    if (Fielder_HasFormationChanged(*((u8 *)gAtBat[0] + 0x375D5))) {
+    if (Fielder_HasFormationChanged(((AtBatState *)gAtBat[0])->currentFielder)) {
         Fielder_SetStateBeforePitch(3);
-    } else if (*((u8 *)gAtBat[0] + 0x37719) == 1) {
+    } else if (((AtBatState *)gAtBat[0])->unk37719 == 1) {
         Fielder_SetStateBeforePitch(2);
     }
 }
@@ -1028,14 +1030,14 @@ void Fielder_UpdateIdleBeforePitch(void) {
 /* A fielder takes his waiting pose and sets how long until he makes some gesture. */
 void Fielder_StartIdleBeforePitch(void) {
     u8 *p = (u8 *)gAtBat[0];
-    u32 idx = p[0x375D5];
+    u32 idx = ((AtBatState *)p)->currentFielder;
     if (idx < 6 && (p[0x379BE + idx * 0x24] == 1 || p[0x379BE + idx * 0x24] == 6)) {
         Fielder_PlayMotionBeforePitch(idx, 0x14);
         Fielder_SetStepBeforePitch(3);
     } else {
         s32 r = Rand_RangeFromMatch(0x96);
         *(s32 *)((u32)p + p[0x375D5] * (int)0x24 + 0x379C4) = r;
-        Fielder_PlayMotionBeforePitch(*((u8 *)gAtBat[0] + 0x375D5), 0x1AD);
+        Fielder_PlayMotionBeforePitch(((AtBatState *)gAtBat[0])->currentFielder, 0x1AD);
         Fielder_NextStepBeforePitch();
     }
 }
@@ -1044,22 +1046,22 @@ void Fielder_StartIdleBeforePitch(void) {
 #define P ((u8 *)gAtBat[0] + 0x30000)
 /* After a while, the waiting fielder makes some gesture. */
 void Fielder_PlayIdleGesture(void) {
-    (*(s32 *)(P + P[0x75d5] * 0x24 + 0x79c4))--;
-    if (*(s32 *)(P + P[0x75d5] * 0x24 + 0x79c4) == 0) {
+    (*(s32 *)(P + ((AtBatState *)gAtBat[0])->currentFielder * 0x24 + 0x79c4))--;
+    if (*(s32 *)(P + ((AtBatState *)gAtBat[0])->currentFielder * 0x24 + 0x79c4) == 0) {
         s32 x = Random_GetBelow_8005F600(5);
         if (gMatch->rain != 0) {
             if (x < 2) {
-                ((s32 (*)())Fielder_PlayMotionBeforePitch)(P[0x75d5], 0x1ac);
+                ((s32 (*)())Fielder_PlayMotionBeforePitch)(((AtBatState *)gAtBat[0])->currentFielder, 0x1ac);
             } else if (x == 2) {
-                ((s32 (*)())Fielder_PlayMotionBeforePitch)(P[0x75d5], 0x1ae);
+                ((s32 (*)())Fielder_PlayMotionBeforePitch)(((AtBatState *)gAtBat[0])->currentFielder, 0x1ae);
             } else if (x == 3) {
-                ((s32 (*)())Fielder_PlayMotionBeforePitch)(P[0x75d5], 0x1b0);
+                ((s32 (*)())Fielder_PlayMotionBeforePitch)(((AtBatState *)gAtBat[0])->currentFielder, 0x1b0);
             }
         } else {
             if (x < 3) {
-                ((s32 (*)())Fielder_PlayMotionBeforePitch)(P[0x75d5], 0x1ac);
+                ((s32 (*)())Fielder_PlayMotionBeforePitch)(((AtBatState *)gAtBat[0])->currentFielder, 0x1ac);
             } else if (x < 4) {
-                ((s32 (*)())Fielder_PlayMotionBeforePitch)(P[0x75d5], 0x1ae);
+                ((s32 (*)())Fielder_PlayMotionBeforePitch)(((AtBatState *)gAtBat[0])->currentFielder, 0x1ae);
             }
         }
         Fielder_NextStepBeforePitch();
@@ -1070,7 +1072,7 @@ void Fielder_PlayIdleGesture(void) {
 
 /* Waits for the gesture of a fielder to end and starts again. */
 void Fielder_WaitIdleGesture(void) {
-    if (Fielder_IsMotionDoneBeforePitch(*((u8 *)gAtBat[0] + 0x375D5))) {
+    if (Fielder_IsMotionDoneBeforePitch(((AtBatState *)gAtBat[0])->currentFielder)) {
         Fielder_SetStepBeforePitch(0);
     }
 }
@@ -1081,17 +1083,17 @@ void fn_1_7367E0(void) {
 extern void (*lbl_1_data_168258[])(void);
 /* A fielder crouches ready while the pitcher throws. */
 void Fielder_UpdateReadyBeforePitch(void) {
-    u8 *p = (u8 *)gAtBat[0] + 0x30000;
+    u8 *p = &((AtBatState *)gAtBat[0])->pitches[1][33].tally[1].byPlace[4][3][1];
     u8 *q = p + p[0x75D5] * 0x24;
     lbl_1_data_168258[q[0x79BD]]();
-    if (Fielder_HasFormationChanged(*((u8 *)gAtBat[0] + 0x375D5))) {
+    if (Fielder_HasFormationChanged(((AtBatState *)gAtBat[0])->currentFielder)) {
         Fielder_SetStateBeforePitch(3);
     }
 }
 
 /* Puts a fielder in his ready crouch. */
 void Fielder_SetReadyBeforePitch(void) {
-    Fielder_PlayMotionBeforePitch(*((u8 *)gAtBat[0] + 0x375D5), 0x14);
+    Fielder_PlayMotionBeforePitch(((AtBatState *)gAtBat[0])->currentFielder, 0x14);
     Fielder_NextStepBeforePitch();
 }
 
@@ -1101,10 +1103,10 @@ void fn_1_736894(void) {
 extern void (*gFielderShiftSteps[])(void);
 /* A fielder walks to his new place when the formation changes. */
 void Fielder_UpdateShiftMove(void) {
-    u8 *p = (u8 *)gAtBat[0] + 0x30000;
+    u8 *p = &((AtBatState *)gAtBat[0])->pitches[1][33].tally[1].byPlace[4][3][1];
     u8 *q = p + p[0x75D5] * 0x24;
     gFielderShiftSteps[q[0x79BD]]();
-    if (Fielder_HasFormationChanged(*((u8 *)gAtBat[0] + 0x375D5))) {
+    if (Fielder_HasFormationChanged(((AtBatState *)gAtBat[0])->currentFielder)) {
         Fielder_SetStateBeforePitch(3);
     }
 }
@@ -1120,7 +1122,7 @@ void Fielder_StartShiftMove(void) {
     s16 angle;
 
     if (!Practice_IsBattingOrPitching() && !Match_IsHomeRunMode()) {
-        p = (u8 *)gAtBat[0] + 0x30000;
+        p = &((AtBatState *)gAtBat[0])->pitches[1][33].tally[1].byPlace[4][3][1];
         idx = p[0x75D5];
         q = p + idx * 0x24;
         if (idx < 6) {
@@ -1143,7 +1145,7 @@ void Fielder_StartShiftMove(void) {
 
 /* Turns a fielder little by little towards his new place. */
 void Fielder_TurnToShiftPlace(void) {
-    u8 *p = (u8 *)gAtBat[0] + 0x30000;
+    u8 *p = &((AtBatState *)gAtBat[0])->pitches[1][33].tally[1].byPlace[4][3][1];
     if (Fielder_TurnBeforePitch(p + p[0x75D5] * 0x24 + 0x79BC)) {
         Fielder_NextStepBeforePitch();
     }
@@ -1151,7 +1153,7 @@ void Fielder_TurnToShiftPlace(void) {
 
 /* A fielder starts to run to his new place. */
 void Fielder_StartShiftRun(void) {
-    Fielder_PlayMotionBeforePitch(*((u8 *)gAtBat[0] + 0x375D5), 0x177);
+    Fielder_PlayMotionBeforePitch(((AtBatState *)gAtBat[0])->currentFielder, 0x177);
     Fielder_NextStepBeforePitch();
 }
 

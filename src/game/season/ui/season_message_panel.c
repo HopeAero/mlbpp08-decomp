@@ -1,5 +1,6 @@
 /* SeasonMessagePanel, SeasonValueDisplay and MonthlyAwardsTabs. Code from 0x5786A0 to 0x579C54 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
@@ -248,7 +249,8 @@ extern void *lbl_1_data_14B0F4[];
 #pragma dont_inline on
 
 typedef struct SeasonMessagePanel {
-    /* 0000 */ u8 pad0[0xE8];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xE4];
     /* 00E8 */ u8 objE8[0x4];
     /* 00EC */ u8 objEC[0x4];
     /* 00F0 */ u8 objF0[0x4];
@@ -260,7 +262,7 @@ typedef struct SeasonMessagePanel {
 /* Prepares the sliding message panel. */
 void *SeasonMessagePanel_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14B130);
+    ((SeasonMessagePanel *)arg0)->vtable = ((u8 *)lbl_1_data_14B130);
     *(W578 *)((u8 *)arg0 + 0xDC) = (*(W578 *)lbl_1_data_14B0F4);
     NodeHolder_Init(((SeasonMessagePanel *)arg0)->objE8, 0);
     fn_1_D8974((int *)(((SeasonMessagePanel *)arg0)->objEC), 0);
@@ -405,13 +407,13 @@ extern "C" void SeasonMessagePanel_StartOpen(u8 *arg0) {
     S578Rect r;
     S578Rect t;
     NodeHolder_Access(((SeasonMessagePanel *)arg0)->objE8)->vf10(1);
-    Pane_SetPos(NodeHolder_Access(arg0 + 0xe8), ((SeasonMessagePanel *)arg0)->obj100);
+    Pane_SetPos(NodeHolder_Access((u8 *)&((SeasonMessagePanel *)arg0)->vtable + OFFSET_OF(SeasonMessagePanel, objE8)), ((SeasonMessagePanel *)arg0)->obj100);
     fn_1_D8A78(((SeasonMessagePanel *)arg0)->objEC)->vf28();
-    void *v = NodeHolder_Get(arg0 + 0xe8);
-    fn_1_D8A78(arg0 + 0xec)->vf18(v);
-    Vec_Scale(&t, arg0 + 0x100, (*(const f32 *)lbl_1_rodata_3A880));
+    void *v = NodeHolder_Get(arg0 + OFFSET_OF(SeasonMessagePanel, objE8));
+    fn_1_D8A78((u8 *)&((SeasonMessagePanel *)arg0)->vtable + OFFSET_OF(SeasonMessagePanel, objEC))->vf18(v);
+    Vec_Scale(&t, (u8 *)&((SeasonMessagePanel *)arg0)->vtable + OFFSET_OF(SeasonMessagePanel, obj100), (*(const f32 *)lbl_1_rodata_3A880));
     r = t;
-    fn_1_D8A78(arg0 + 0xec)->vf0c(&r, 8);
+    fn_1_D8A78(arg0 + OFFSET_OF(SeasonMessagePanel, objEC))->vf0c(&r, 8);
     Sound_PlayEffect(Engine_GetSound(), 0x100f);
     *(W578 *)(arg0 + 0xdc) = (*(W578 *)lbl_1_data_14B118);
 }
@@ -421,12 +423,12 @@ extern "C" void SeasonMessagePanel_StartOpen(u8 *arg0) {
 extern "C" void SeasonMessagePanel_StartClose(u8 *arg0) {
     S578Rect r;
     NodeHolder_Access(((SeasonMessagePanel *)arg0)->objE8)->vf10(1);
-    Pane_SetPosXY(NodeHolder_Access(arg0 + 0xe8), 0.0f, 0.0f);
+    Pane_SetPosXY(NodeHolder_Access((u8 *)&((SeasonMessagePanel *)arg0)->vtable + OFFSET_OF(SeasonMessagePanel, objE8)), 0.0f, 0.0f);
     fn_1_D8A78(((SeasonMessagePanel *)arg0)->objEC)->vf28();
-    void *v = NodeHolder_Get(arg0 + 0xe8);
-    fn_1_D8A78(arg0 + 0xec)->vf18(v);
+    void *v = NodeHolder_Get(arg0 + OFFSET_OF(SeasonMessagePanel, objE8));
+    fn_1_D8A78((u8 *)&((SeasonMessagePanel *)arg0)->vtable + OFFSET_OF(SeasonMessagePanel, objEC))->vf18(v);
     r = *(S578Rect *)(((SeasonMessagePanel *)arg0)->obj100);
-    fn_1_D8A78(arg0 + 0xec)->vf0c(&r, 8);
+    fn_1_D8A78(arg0 + OFFSET_OF(SeasonMessagePanel, objEC))->vf0c(&r, 8);
     Sound_PlayEffect(Engine_GetSound(), 0x1010);
     *(W578 *)(arg0 + 0xdc) = (*(W578 *)lbl_1_data_14B124);
 }
@@ -456,7 +458,7 @@ extern "C" void *SeasonMessagePanel_SetMessageText(u8 *arg0, void *arg1) {
 extern "C" void SeasonMessagePanel_SetChildVisibilityMode(u8 *arg0, int arg1) {
     if (arg1 == 0) {
         NodeHolder_Access(((SeasonMessagePanel *)arg0)->objE8)->vf10(1);
-        Pane_SetPosXY(NodeHolder_Access(arg0 + 0xE8), 0.0f, 0.0f);
+        Pane_SetPosXY(NodeHolder_Access((u8 *)&((SeasonMessagePanel *)arg0)->vtable + OFFSET_OF(SeasonMessagePanel, objE8)), 0.0f, 0.0f);
     } else if (arg1 == 1) {
         NodeHolder_Access(((SeasonMessagePanel *)arg0)->objE8)->vf10(0);
     }
@@ -469,7 +471,7 @@ void SeasonMessagePanel_InitDetailHolder(int* arg0, int arg1) { *arg0 = arg1; }
 /* Releases the detail control owned by the season message panel. */
 extern "C" void *SeasonMessagePanel_DestroyDetailHolder(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObjDel44E4D4 *p = *(VObjDel44E4D4 **)arg0;
+        VObjDel44E4D4 *p = ((VObjDel44E4D4 *)((SeasonMessagePanel *)arg0)->vtable);
         if (p != 0) {
             delete p;
         }
@@ -507,7 +509,7 @@ void SeasonMessagePanel_InitPromptHolder(int* arg0, int arg1) { *arg0 = arg1; }
 /* Releases the message panel's prompt control. */
 extern "C" void *SeasonMessagePanel_DestroyPromptHolder(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObjDel44E4D4 *p = *(VObjDel44E4D4 **)arg0;
+        VObjDel44E4D4 *p = ((VObjDel44E4D4 *)((SeasonMessagePanel *)arg0)->vtable);
         if (p != 0) {
             delete p;
         }
@@ -602,14 +604,14 @@ extern "C" void SeasonValueDisplay_Build(void *arg0) {
     u8 *p = (u8 *)arg0;
     Pane_SetRoot(arg0, 0);
     WindowHolder_Set(((SeasonValueDisplay *)p)->objE4, Window_New(arg0));
-    Pane_SetRoot(WindowHolder_Access(p + 0xE4), 0);
-    Window_SetImmediateDraw(WindowHolder_Access(p + 0xE4), 0);
+    Pane_SetRoot(WindowHolder_Access(p + OFFSET_OF(SeasonValueDisplay, objE4)), 0);
+    Window_SetImmediateDraw(WindowHolder_Access(p + OFFSET_OF(SeasonValueDisplay, objE4)), 0);
     NumberTextHolder_Set(((SeasonValueDisplay *)p)->objE0, NumberText_Create(arg0, 2, 0x10));
-    Pane_SetRoot(NumberTextHolder_Access(p + 0xE0), 0);
-    NumberText_SetAlign(NumberTextHolder_Access(p + 0xE0), 1);
+    Pane_SetRoot(NumberTextHolder_Access(p + OFFSET_OF(SeasonValueDisplay, objE0)), 0);
+    NumberText_SetAlign(NumberTextHolder_Access(p + OFFSET_OF(SeasonValueDisplay, objE0)), 1);
     NumberRollHolder_Set(((SeasonValueDisplay *)p)->objDC, MatchDisplayCounter_Create());
-    MatchDisplayCounter_SetNumberText(NumberRollHolder_Access(p + 0xDC), (void *)NumberTextHolder_Get(p + 0xE0));
-    MatchDisplayCounter_SetColors(NumberRollHolder_Access(p + 0xDC), 4, 1);
+    MatchDisplayCounter_SetNumberText(NumberRollHolder_Access(p + OFFSET_OF(SeasonValueDisplay, objDC)), (void *)NumberTextHolder_Get(p + OFFSET_OF(SeasonValueDisplay, objE0)));
+    MatchDisplayCounter_SetColors(NumberRollHolder_Access(p + OFFSET_OF(SeasonValueDisplay, objDC)), 4, 1);
     SeasonValueDisplay_SetTargetValue((O3A *)arg0, 0);
 }
 
@@ -697,7 +699,8 @@ void MonthlyAwardsTabs_Update(void) {
 }
 
 typedef struct MonthlyAwardsTabs {
-    /* 0000 */ u8 pad0[0x38];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x34];
     /* 0038 */ void *unk38;
 } MonthlyAwardsTabs;
 #pragma cplusplus on
@@ -729,10 +732,13 @@ extern "C" void MonthlyAwardsTabs_Release(void *arg0) {
 void MonthlyAwardsTabs_FillMonths(void *arg0) {
     u8 i;
     for (i = 0; i < 6; i++) {
-        MonthlyAwardsPage_FillAwardWinners(*(void **)((u8 *)arg0 + i * 4 + 0x38), (void *)i);
+        MonthlyAwardsPage_FillAwardWinners(*(void * *)((u8 *)&((MonthlyAwardsTabs *)arg0)->vtable + i * 4 + OFFSET_OF(MonthlyAwardsTabs, unk38)), (void *)i);
     }
 }
 
+typedef struct SeasonMatchNumberGrid {
+    /* 0000 */ void *vtable;
+} SeasonMatchNumberGrid;
 #pragma scheduling on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -753,7 +759,7 @@ extern "C" void *SeasonMatchNumberGrid_Destroy(void *arg0, s32 arg1) {
     s32 off2;
     s32 i;
     s32 j;
-        *(void **)arg0 = ((u8 *)lbl_1_data_14B238);
+        ((SeasonMatchNumberGrid *)arg0)->vtable = ((u8 *)lbl_1_data_14B238);
         for (i = 0, off = 0, none = 0; i < 2; i++, off += 16) {
             row = (u8 *)(off + (u32)arg0);
             for (j = 0, off2 = 0; j < 4; j++, off2 += 4) {
@@ -863,15 +869,20 @@ void MonthlyAwardsPage_FillAwardWinners(void *arg0, void *arg1) {
     MonthlyAwardDisplay_ShowReliever(((MonthlyAwardsPage *)arg0)->unkE8, arg1, 2);
 }
 
+typedef struct MonthIcon {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
+    /* 00DC */ void *unkDC;
+} MonthIcon;
 #pragma cplusplus on
 /* Destroys the window displaying player kind artwork. */
 extern "C" void *MonthIcon_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        V578DtorObj *obj = *(V578DtorObj **)((u8 *)arg0 + 0xDC);
-        *(void **)arg0 = ((u8 *)lbl_1_data_14B2B0);
+        V578DtorObj *obj = ((V578DtorObj *)((MonthIcon *)arg0)->unkDC);
+        ((MonthIcon *)arg0)->vtable = ((u8 *)lbl_1_data_14B2B0);
         if (obj != 0) {
             delete obj;
-            *(void **)((u8 *)arg0 + 0xDC) = 0;
+            ((MonthIcon *)arg0)->unkDC = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);

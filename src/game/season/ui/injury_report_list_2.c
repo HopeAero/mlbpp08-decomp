@@ -1,5 +1,7 @@
 /* InjuryReportList, MatchPlayerRecordCache and MatchInjury. Code from 0x574040 to 0x575228 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/season/match_player_record_cache_data.h"
 #include "engine/file/files.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
@@ -101,7 +103,10 @@ public:
 #pragma cplusplus reset
 
 typedef struct InjuryReportList {
-    /* 0000 */ u8 pad0[0xF04];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xE10];
+    /* 0E14 */ u8 objE14[0x4];
+    /* 0E18 */ u8 objE18[0xEC];
     /* 0F04 */ s32 unkF04;
     /* 0F08 */ void *unkF08;
     /* 0F0C */ u8 objF0C[0x2C];
@@ -113,9 +118,9 @@ typedef struct InjuryReportList {
 /* Prepares the injury report list. */
 void *InjuryReportList_Create(void *arg0) {
     TabbedRowList_Create(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_14AA8C);
+    ((InjuryReportList *)arg0)->vtable = ((unsigned char *)lbl_1_data_14AA8C);
     ((InjuryReportList *)arg0)->unkF04 = 0;
-    M2C_FIELD(arg0, s32 *, 0xF08) = 0;
+    *(s32 *)&((InjuryReportList *)arg0)->unkF08 = 0;
     memset(((InjuryReportList *)arg0)->objF0C, 0, 0x2C);
     memset(((InjuryReportList *)arg0)->objF38, 0, 0x2C);
     memset(((InjuryReportList *)arg0)->objFBC, 0, 0x58);
@@ -135,38 +140,38 @@ extern "C" void *InjuryReportList_Destroy(void *arg0, s32 arg1) {
         s32 off;
         s32 n;
         s32 i;
-        *(void **)arg0 = ((unsigned char *)lbl_1_data_14AA8C);
+        ((InjuryReportList *)arg0)->vtable = ((unsigned char *)lbl_1_data_14AA8C);
         for (n = 0, off = 0; n < 22; n++, off += 4) {
-            VObj5740D8 *obj = *(VObj5740D8 **)((u8 *)arg0 + off + 0xFBC);
+            VObj5740D8 *obj = *(VObj5740D8 * *)(((InjuryReportList *)arg0)->objFBC + off);
             if (obj != 0) {
                 delete obj;
-                *(VObj5740D8 **)((u8 *)arg0 + off + 0xFBC) = 0;
+                *(VObj5740D8 * *)(((InjuryReportList *)arg0)->objFBC + off) = 0;
             }
         }
         for (i = 0, off = 0; i < 11; i++, off += 4) {
-            u8 *slot = (u8 *)arg0 + off;
-            VObj5740D8 *obj = *(VObj5740D8 **)(slot + 0xF0C);
+            u8 *slot = (u8 *)&((InjuryReportList *)arg0)->vtable + off;
+            VObj5740D8 *obj = *(VObj5740D8 * *)((InjuryReportList *)slot)->objF0C;
             if (obj != 0) {
                 delete obj;
-                slot = (u8 *)arg0 + off;
-                *(VObj5740D8 **)(slot + 0xF0C) = 0;
+                slot = (u8 *)&((InjuryReportList *)arg0)->vtable + off;
+                *(VObj5740D8 * *)((InjuryReportList *)slot)->objF0C = 0;
             }
-            obj = *(VObj5740D8 **)(slot + 0xF38);
+            obj = *(VObj5740D8 * *)((InjuryReportList *)slot)->objF38;
             if (obj != 0) {
                 delete obj;
-                slot = (u8 *)arg0 + off;
-                *(VObj5740D8 **)(slot + 0xF38) = 0;
+                slot = (u8 *)&((InjuryReportList *)arg0)->vtable + off;
+                *(VObj5740D8 * *)((InjuryReportList *)slot)->objF38 = 0;
             }
-            obj = *(VObj5740D8 **)(slot + 0xF90);
+            obj = *(VObj5740D8 * *)((InjuryReportList *)slot)->objF90;
             if (obj != 0) {
                 delete obj;
-                slot = (u8 *)arg0 + off;
-                *(VObj5740D8 **)(slot + 0xF90) = 0;
+                slot = (u8 *)&((InjuryReportList *)arg0)->vtable + off;
+                *(VObj5740D8 * *)((InjuryReportList *)slot)->objF90 = 0;
             }
-            obj = *(VObj5740D8 **)(slot + 0xF64);
+            obj = *(VObj5740D8 * *)((InjuryReportList *)slot)->objF64;
             if (obj != 0) {
                 delete obj;
-                *(VObj5740D8 **)((u8 *)arg0 + off + 0xF64) = 0;
+                *(VObj5740D8 * *)(((InjuryReportList *)arg0)->objF64 + off) = 0;
             }
         }
         if (((VObj5740D8 *)((InjuryReportList *)arg0)->unkF08) != 0) {
@@ -325,8 +330,8 @@ void InjuryReportList_BuildRows(S574280 *self, void *arg1) {
 
 /* Adds a player’s injury report to the list. */
 void InjuryReportList_AppendReportEntry(void *arg0, void *arg1, s32 arg2) {
-    *(void **)((u8 *)arg0 + ((InjuryReportList *)arg0)->unkF04 * 8 + 0xE14) = arg1;
-    *(s32 *)((u8 *)arg0 + ((InjuryReportList *)arg0)->unkF04 * 8 + 0xE18) = arg2;
+    *(void * *)(((InjuryReportList *)arg0)->objE14 + ((InjuryReportList *)arg0)->unkF04 * 8) = arg1;
+    *(s32 *)(((InjuryReportList *)arg0)->objE18 + ((InjuryReportList *)arg0)->unkF04 * 8) = arg2;
     ((InjuryReportList *)arg0)->unkF04++;
 }
 
@@ -338,7 +343,7 @@ void InjuryReportList_ClearReportEntries(void *arg0) {
 /* Finds the player highlighted in the injury report. */
 u16 InjuryReportList_GetSelectedPlayer(void *arg0) {
     if (((InjuryReportList *)arg0)->unkF04 != 0) {
-        u8 *p = *(u8 **)((u8 *)arg0 + (s32)ScrollListBase_GetIndex(arg0) * 8 + 0xE14);
+        u8 *p = *(u8 * *)(((InjuryReportList *)arg0)->objE14 + (s32)ScrollListBase_GetIndex(arg0) * 8);
         if (p[0x15] == 2) {
             return 0;
         }
@@ -474,7 +479,7 @@ struct E574BDC {
 /* Destroys the shared match player record cache and its owned list. */
 extern "C" void *MatchPlayerRecordCache_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        s32 *p = (s32 *)arg0 + 1;
+        s32 *p = (s32 *)arg0 + OFFSET_OF(MatchPlayerRecordCache, obj1);
         if (p != 0) {
             if (p != 0) {
                 struct Obj574AE0 *o;
@@ -585,12 +590,18 @@ extern "C" O574D20 *MatchPlayerRecordCache_DestroyRecordList(O574D20 *arg0, s32 
 }
 #pragma cplusplus reset
 
+typedef struct MatchInjury {
+    /* 0000 */ u8 pad0[0x6];
+    /* 0006 */ u8 unk6;
+    /* 0007 */ u8 pad7[0xD];
+    /* 0014 */ u8 *unk14;
+} MatchInjury;
 /* Rolls an injury and sets the resulting flags on the match player. */
 extern "C" void MatchInjury_RollAndApply(void *arg0) {
-    u8 r = MatchInjury_RollPlayerFlags(*M2C_FIELD(arg0, u8 **, 0x14));
+    u8 r = MatchInjury_RollPlayerFlags(*((MatchInjury *)arg0)->unk14);
     if (r != 0) {
         lbl_1_bss_1344C = r;
-        M2C_FIELD(arg0, u8 *, 0x6) |= r;
+        ((MatchInjury *)arg0)->unk6 |= r;
     }
 }
 /* Rolls an injury mask for a match player according to the injury table. */
@@ -631,7 +642,7 @@ A574(arg1, arg0);
 #pragma cplusplus reset
 
 u8 MatchInjury_GetPartFlags(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x6);
+    return ((MatchInjury *)arg0)->unk6;
 }
 
 #pragma cplusplus on

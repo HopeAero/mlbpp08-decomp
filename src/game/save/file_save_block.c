@@ -1,5 +1,7 @@
 /* FileSaveBlock, NandFile and SaveLayout. Code from 0x63630 to 0x63E10 of ovl_main. */
 #include "common.h"
+#include "game/arrange/set_frame_data.h"
+#include "game/roster/offset_of.h"
 #include "game/types.h"
 #include "game/save/types.h"
 #include "engine/memory.h"
@@ -91,11 +93,11 @@ static inline u8 *Get_5A404(s32 i) {
 
 static inline void SetFrame_5A84C(u8 *arg0, s32 arg1) {
     u8 *p;
-    if (arg0[0x1E4] != (u32)arg1) {
-        p = (u8 *)ButtonIcon_GetKindData(*(u32 *)(arg0 + 0x1E0));
+    if (((SetFrame *)arg0)->unk1E4 != (u32)arg1) {
+        p = (u8 *)ButtonIcon_GetKindData(((SetFrame *)arg0)->unk1E0);
         if ((u32)arg1 < p[4]) {
-            arg0[0x1E4] = arg1;
-            *(s32 *)(arg0 + 0x1F8) = (s32)FileData_LoadPalette(*(s32 *)p, ((s32 *)(p + 0xC))[(u8)arg1]);
+            ((SetFrame *)arg0)->unk1E4 = arg1;
+            ((SetFrame *)arg0)->unk1F8 = (s32)FileData_LoadPalette(*(s32 *)p, ((s32 *)(p + 0xC))[(u8)arg1]);
         }
     }
 }
@@ -599,7 +601,7 @@ extern "C" void *FileSaveBlock_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         ((FileSaveBlock *)arg0)->unk38 = lbl_1_data_6C40;
         lbl_1_bss_7330[0] = 0;
-        L63688_Obj *p = M2C_FIELD(arg0, L63688_Obj **, 0x3C);
+        L63688_Obj *p = ((L63688_Obj *)((FileSaveBlock *)arg0)->unk3C);
         if (p != 0) {
             if (p != 0) p->vf08(1);
             ((FileSaveBlock *)arg0)->unk3C = 0;
@@ -625,8 +627,12 @@ extern "C" void FileSaveBlock_Prepare(L63734_Obj *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct NandFile {
+    /* 0000 */ u8 pad0[0x3FFF];
+    /* 3FFF */ u8 obj3FFF[0x4];
+} NandFile;
 u32 NandFile_SizeToBlocks(u32 arg0) {
-    return (arg0 + 0x3FFF) >> 14;
+    return (arg0 + OFFSET_OF(NandFile, obj3FFF)) >> 14;
 }
 
 void fn_1_63790(void) {
@@ -710,7 +716,7 @@ public:
     virtual u32 vf18();
 };
 extern "C" int FileSaveBlock_NextFile(L63734_Obj *arg0) {
-    u32 count = M2C_FIELD(arg0, L63A18_List **, 0x40)->vf18();
+    u32 count = ((L63A18_List *)((FileSaveBlock *)arg0)->unk40)->vf18();
     u32 idx = SaveBlock_GetFile((L602FC_Obj *)arg0);
     s32 k = ((s32 (*)(void *))SaveBlock_GetKind)(arg0);
     idx += 1;
@@ -718,7 +724,7 @@ extern "C" int FileSaveBlock_NextFile(L63734_Obj *arg0) {
         for (k = k + 1; (u32)k < 3; k++) {
             s32 mask = 1 << k;
             if (((FileSaveBlock *)arg0)->unk108 & mask) {
-                L63C9C_Item *item = M2C_FIELD(arg0, L63C9C_Item **, 0x3C);
+                L63C9C_Item *item = ((L63C9C_Item *)((FileSaveBlock *)arg0)->unk3C);
                 if (item != 0) {
                     delete item;
                     ((FileSaveBlock *)arg0)->unk3C = 0;
@@ -729,7 +735,7 @@ extern "C" int FileSaveBlock_NextFile(L63734_Obj *arg0) {
                     if (p != 0) {
                         p = MainSaveLayout_Create(p);
                     }
-                    M2C_FIELD(arg0, void **, 0x3C) = p;
+                    *(void * *)&((FileSaveBlock *)arg0)->unk3C = p;
                     break;
                 }
                 case 1: {
@@ -737,7 +743,7 @@ extern "C" int FileSaveBlock_NextFile(L63734_Obj *arg0) {
                     if (p != 0) {
                         p = SeasonSaveLayout_Create(p);
                     }
-                    M2C_FIELD(arg0, void **, 0x3C) = p;
+                    *(void * *)&((FileSaveBlock *)arg0)->unk3C = p;
                     break;
                 }
                 case 2: {
@@ -745,14 +751,14 @@ extern "C" int FileSaveBlock_NextFile(L63734_Obj *arg0) {
                     if (p != 0) {
                         p = LifeSaveLayout_Create(p);
                     }
-                    M2C_FIELD(arg0, void **, 0x3C) = p;
+                    *(void * *)((s8 *)(arg0) + OFFSET_OF(FileSaveBlock, unk3C)) = p;
                     break;
                 }
                 default:
                     FileSaveBlock_SetFailed(arg0, 0);
                     return 0;
                 }
-                SaveLayout_SetFile(M2C_FIELD(arg0, int **, 0x3C), 0);
+                SaveLayout_SetFile(((int *)((FileSaveBlock *)arg0)->unk3C), 0);
                 FileSaveBlock_SetLayout(arg0, ((FileSaveBlock *)arg0)->unk3C);
                 return 1;
             }
@@ -762,7 +768,7 @@ extern "C" int FileSaveBlock_NextFile(L63734_Obj *arg0) {
         arg0->vf58();
         return 0;
     }
-    SaveLayout_SetFile(M2C_FIELD(arg0, int **, 0x3C), idx);
+    SaveLayout_SetFile(((int *)((FileSaveBlock *)arg0)->unk3C), idx);
     return 1;
 }
 #pragma function_align reset
@@ -801,7 +807,7 @@ extern "C" void FileSaveBlock_Reset(L63734_Obj *arg0) {
 extern "C" void FileSaveBlock_StartKinds(L63734_Obj *arg0, s32 arg1) {
     ((FileSaveBlock *)arg0)->unk108 = arg1;
     if (arg1 & 7) {
-        L63C9C_Item *item = M2C_FIELD(arg0, L63C9C_Item **, 0x3C);
+        L63C9C_Item *item = ((L63C9C_Item *)((FileSaveBlock *)arg0)->unk3C);
         if (item != 0) {
             delete item;
             ((FileSaveBlock *)arg0)->unk3C = 0;
@@ -811,25 +817,25 @@ extern "C" void FileSaveBlock_StartKinds(L63734_Obj *arg0, s32 arg1) {
             if (p != 0) {
                 p = MainSaveLayout_Create(p);
             }
-            M2C_FIELD(arg0, void **, 0x3C) = p;
+            *(void * *)&((FileSaveBlock *)arg0)->unk3C = p;
         } else if (((FileSaveBlock *)arg0)->unk108 & 2) {
             void *p = Memory_NewInHeap(0x208, 1);
             if (p != 0) {
                 p = SeasonSaveLayout_Create(p);
             }
-            M2C_FIELD(arg0, void **, 0x3C) = p;
+            *(void * *)&((FileSaveBlock *)arg0)->unk3C = p;
         } else if (((FileSaveBlock *)arg0)->unk108 & 4) {
             void *p = Memory_NewInHeap(0x208, 1);
             if (p != 0) {
                 p = LifeSaveLayout_Create(p);
             }
-            M2C_FIELD(arg0, void **, 0x3C) = p;
+            *(void * *)((s8 *)(arg0) + OFFSET_OF(FileSaveBlock, unk3C)) = p;
         } else {
             FileSaveBlock_SetFailed(arg0, 0);
             ((FileSaveBlock *)arg0)->unk108 = 0;
             return;
         }
-        SaveLayout_SetFile(M2C_FIELD(arg0, int **, 0x3C), 0);
+        SaveLayout_SetFile(((int *)((FileSaveBlock *)arg0)->unk3C), 0);
         FileSaveBlock_SetLayout(arg0, ((FileSaveBlock *)arg0)->unk3C);
     } else {
         s32 r = arg0->vf64();

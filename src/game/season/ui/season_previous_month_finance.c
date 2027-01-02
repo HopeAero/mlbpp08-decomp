@@ -1,5 +1,6 @@
 /* SeasonPreviousMonthFinance, FinanceDisplayHolder and SeasonNoticeRule. Code from 0x67E884 to 0x67EF94 of ovl_main. */
 #include "common.h"
+#include "game/season/menu/office_menu_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -349,35 +350,35 @@ __declspec(weak) void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_SaveAdvanceChoices(void *);
     if (Input_IsMinusPressed(0) != 0) {
         OfficeMenu_ChangePanel(p);
-    } else if (Node_IsVisible(OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(*(u8 **)(p + 0x2BC8)) == 0) {
+    } else if (Node_IsVisible(OfficeActions_GetRootNode(((u8 *)((OfficeMenu *)p)->unk2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(((u8 *)((OfficeMenu *)p)->unk2BC8)) == 0) {
         if (Input_IsUpPressed(0) != 0) {
-            OfficeActions_MoveActionUp(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionUp(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDownPressed(0) != 0) {
-            OfficeActions_MoveActionDown(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionDown(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsRightPressed(0) != 0) {
-            OfficeActions_OpenActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_OpenActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsLeftPressed(0) != 0) {
-            OfficeActions_MoveActionLeft(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionLeft(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsCancelPressed(0) != 0) {
-            OfficeActions_CloseActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_CloseActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDeletePressed(0) != 0) {
-            if (OfficeActions_SaveAdvanceChoices(*(void **)(p + 0x2BC8)) != 0) {
+            if (OfficeActions_SaveAdvanceChoices(((OfficeMenu *)p)->unk2BC8) != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = 0xEF;
+                ((OfficeMenu *)p)->unk2BB0 = 0xEF;
                 Screen_SetState(p, 7);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
-            s32 r = OfficeActions_ChooseAction(*(void **)(p + 0x2BC8));
+            s32 r = OfficeActions_ChooseAction(((OfficeMenu *)p)->unk2BC8);
             if (r != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = r;
+                ((OfficeMenu *)p)->unk2BB0 = r;
                 if (r == 5) {
-                    YesNoWindow_SetText(*(void **)(p + 0x2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
-                    YesNoWindow_Open(*(void **)(p + 0x2BDC), 1, 1);
+                    YesNoWindow_SetText(((void *)((OfficeMenu *)p)->unk2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
+                    YesNoWindow_Open(((void *)((OfficeMenu *)p)->unk2BDC), 1, 1);
                     OfficeMenu_SetStep(p, 6);
                 } else {
                     Screen_SetState(p, 7);
@@ -1187,14 +1188,15 @@ extern void *FinanceDisplayHolder_Access(void *);
 void SeasonPreviousMonthFinance_SetProfitColor(void *, int);
 
 typedef struct SeasonPreviousMonthFinance {
-    /* 0000 */ u8 pad0[0x19C];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x198];
     /* 019C */ u8 obj19C[0x8];
     /* 01A4 */ u8 obj1A4[0x4];
     /* 01A8 */ u8 obj1A8[0x4];
 } SeasonPreviousMonthFinance;
 void *SeasonPreviousMonthFinance_Init(void *arg0, int arg1, int arg2) {
     EventPanel_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_15DDD0);
+    ((SeasonPreviousMonthFinance *)arg0)->vtable = ((u8 *)lbl_1_data_15DDD0);
     __construct_array(((SeasonPreviousMonthFinance *)arg0)->obj19C, FinanceDisplayHolder_InitNull, FinanceDisplayHolder_Destroy, 4, 2);
     WindowHolder_Init(((SeasonPreviousMonthFinance *)arg0)->obj1A4, 0);
     NumberTextHolder_Init(((SeasonPreviousMonthFinance *)arg0)->obj1A8, 0);
@@ -1259,7 +1261,7 @@ extern "C" void SeasonPreviousMonthFinance_Build(void * arg0_) {
     s32 i;
     u8 *self = arg0;
     EventPanel_Build(self);
-    p = self + 0x19C;
+    p = ((SeasonPreviousMonthFinance *)self)->obj19C;
     q = b.v;
     for (i = 0; i < 2; i++, q++, p += 4) {
         FinanceDisplayHolder_Set((VObjDel44E4D4 **)p, (VObjDel44E4D4 *)FinanceDisplay_New(TalkPanel_GetContent(self), (void *)i));
@@ -1267,15 +1269,15 @@ extern "C" void SeasonPreviousMonthFinance_Build(void * arg0_) {
         SeasonLayout_GetPicturePosition(buf1, FILE_season_event_money, *q);
         Pane_SetPos(FinanceDisplayHolder_Access(p), buf1);
     }
-    ((s32 (*)(s32, s32))WindowHolder_Set)((s32)(self + 0x1A4), (s32)(((s32 (*)(s32))Window_New)((s32)(TalkPanel_GetContent(self)))));
-    Window_AddTextArray(WindowHolder_Access(self + 0x1A4), FILE_season_event_money, a.v, 3, 0, 0);
-    NumberTextHolder_Set(self + 0x1A8, NumberText_Create(TalkPanel_GetContent(self), 2, 0x10));
-    Pane_SetRoot(NumberTextHolder_Access(self + 0x1A8), 0);
-    NumberText_SetAlign(NumberTextHolder_Access(self + 0x1A8), 1);
-    NumberText_SetColor(NumberTextHolder_Access(self + 0x1A8), 4);
-    NumberText_SetSymbol(NumberTextHolder_Access(self + 0x1A8), 0xC);
+    ((s32 (*)(s32, s32))WindowHolder_Set)((s32)(((SeasonPreviousMonthFinance *)self)->obj1A4), (s32)(((s32 (*)(s32))Window_New)((s32)(TalkPanel_GetContent(self)))));
+    Window_AddTextArray(WindowHolder_Access(((SeasonPreviousMonthFinance *)self)->obj1A4), FILE_season_event_money, a.v, 3, 0, 0);
+    NumberTextHolder_Set(((SeasonPreviousMonthFinance *)self)->obj1A8, NumberText_Create(TalkPanel_GetContent(self), 2, 0x10));
+    Pane_SetRoot(NumberTextHolder_Access(((SeasonPreviousMonthFinance *)self)->obj1A8), 0);
+    NumberText_SetAlign(NumberTextHolder_Access(((SeasonPreviousMonthFinance *)self)->obj1A8), 1);
+    NumberText_SetColor(NumberTextHolder_Access(((SeasonPreviousMonthFinance *)self)->obj1A8), 4);
+    NumberText_SetSymbol(NumberTextHolder_Access(((SeasonPreviousMonthFinance *)self)->obj1A8), 0xC);
     SeasonLayout_GetPicturePosition(buf2, FILE_season_event_money, 0x40000068);
-    Pane_SetPos(NumberTextHolder_Access(self + 0x1A8), buf2);
+    Pane_SetPos(NumberTextHolder_Access(((SeasonPreviousMonthFinance *)self)->obj1A8), buf2);
     ((VObj67EA14 *)self)->vf60();
 }
 #pragma cplusplus reset
@@ -1360,8 +1362,12 @@ s32 SeasonNoticeRule_IsForClub(s32 *arg0, s32 arg1) {
     return v == arg1;
 }
 
+typedef struct SeasonNoticeRule {
+    /* 0000 */ u8 pad0[0xC];
+    /* 000C */ u8 objC[0x4];
+} SeasonNoticeRule;
 s32 SeasonNoticeRule_IsInHelpTab(void *arg0, s32 arg1) {
-    return *(s32 *)((u8 *)arg0 + 0xC) == arg1;
+    return *(s32 *)((SeasonNoticeRule *)arg0)->objC == arg1;
 }
 
 s32 fn_1_67EE58(void *arg0, s32 arg1) {

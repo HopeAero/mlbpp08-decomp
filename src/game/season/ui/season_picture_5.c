@@ -1,5 +1,7 @@
 /* SeasonPictureBack, SeasonPictureTimes and SeasonPictureKind. Code from 0x5EC5C8 to 0x5ECD84 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/season_picture_lights_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -195,7 +197,8 @@ extern s32 lbl_1_data_152CD0[];
 extern void *lbl_1_data_152E40[];
 
 typedef struct SeasonPictureBack {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
     /* 00E0 */ void *unkE0;
     /* 00E4 */ void *unkE4;
@@ -209,7 +212,7 @@ typedef struct SeasonPictureBack {
 } SeasonPictureBack;
 extern "C" void *SeasonPictureBack_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u32 *)lbl_1_data_152E40);
+    ((SeasonPictureBack *)arg0)->vtable = ((u32 *)lbl_1_data_152E40);
     __construct_array((u8 *)&((SeasonPictureBack *)arg0)->unkDC, (void *)NodeHolder_InitNull, (void *)Memory_DestroyHolder, 4, 2);
     __construct_array((u8 *)&((SeasonPictureBack *)arg0)->unkE4, (void *)WindowHolder_InitNull, (void *)WindowHolder_Destroy, 4, 2);
     *(s32 *)((u8 *)&((SeasonPictureBack *)arg0)->unkEC) = 0;
@@ -329,8 +332,8 @@ void SeasonPictureBack_SetLeaving(u8 *arg0, s32 arg1) {
         ((SeasonPictureBack *)arg0)->unkF4 = 0.0f;
         ((SeasonPictureBack *)arg0)->unkF0 = v;
     }
-    Pane_SetX(((SeasonPictureBack *)arg0)->unkDC, *(f32 *)(arg0 + 0xF0));
-    Pane_SetX(((SeasonPictureBack *)arg0)->unkE0, -*(f32 *)(arg0 + 0xF0));
+    Pane_SetX(((SeasonPictureBack *)arg0)->unkDC, *(f32 *)(arg0 + OFFSET_OF(SeasonPictureBack, unkF0)));
+    Pane_SetX(((SeasonPictureBack *)arg0)->unkE0, -*(f32 *)(arg0 + OFFSET_OF(SeasonPictureBack, unkF0)));
 }
 
 #pragma cplusplus on
@@ -381,8 +384,12 @@ s32 SeasonPictureTimes_IsStart(u32 *arg0, u32 arg1) {
     return arg1 == arg0[0];
 }
 
+typedef struct SeasonPictureTimes {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+} SeasonPictureTimes;
 s32 SeasonPictureTimes_IsOver(u8 *arg0, s32 arg1) {
-    return arg1 >= *(s32 *)(arg0 + 0x38);
+    return arg1 >= ((SeasonPictureTimes *)arg0)->unk38;
 }
 
 typedef struct { s32 lo, hi; } Range5ECC04;
@@ -408,11 +415,11 @@ void SeasonPictureTimes_Reverse(S5ECC04 *self) {
 extern "C" void *SeasonPictureLights_Destroy(u8 *arg0, s32 arg1) {
     Obj5ED3 *o;
     if (arg0 != 0) {
-        if (arg0 + 0x12C != 0 && (o = *(Obj5ED3 **)(arg0 + 0x12C)) != 0 && o != 0) {
+        if ((u8 *)&((SeasonPictureLights *)arg0)->unk12C != 0 && (o = *(Obj5ED3 **)(arg0 + OFFSET_OF(SeasonPictureLights, unk12C))) != 0 && o != 0) {
             o->vf18(1);
         }
-        __destroy_arr(arg0 + 0x104, (void *)PictureHolder_Destroy, 4, 0xA);
-        __destroy_arr(arg0 + 0xDC, (void *)Memory_DestroyHolder, 4, 0xA);
+        __destroy_arr((u8 *)&((SeasonPictureLights *)arg0)->unk104, (void *)PictureHolder_Destroy, 4, 0xA);
+        __destroy_arr(((SeasonPictureLights *)arg0)->objDC, (void *)Memory_DestroyHolder, 4, 0xA);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

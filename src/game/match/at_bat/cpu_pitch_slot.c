@@ -4,6 +4,7 @@
 #include "game/types.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "engine/gfx/random.h"
+#include "game/match/at_bat/at_bat_state.h"
 
 extern u8 *gAtBat;
 extern MatchState *gMatch;
@@ -50,7 +51,7 @@ extern u32 Player_GetPitchType(void *, u8);
 /* 0 or 1 from the byte at ((u8 *)gMatch)+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
     s32 variant = gMatch->leftPitcher != 0;
-    if (gAtBat[0x375D8] == 1) {
+    if (((AtBatState *)gAtBat)->view == 1) {
         variant ^= 1;
     }
     return variant;
@@ -121,11 +122,11 @@ void CpuPitch_BalanceFastballs(void) {
     home = 0;
     away = 0;
     for (i = 1; i < 13; i++) {
-        s16 v = ((T262C54 *)gAtBat)->v[i];
+        s16 v = ((AtBatState *)gAtBat)->slotWeights[i];
         if (v > 0) {
             s32 t;
             k = (u8)Player_GetPitchType(obj, i);
-            if (k == 0x1C) k = obj[0xBE];
+            if (k == 0x1C) k = ((Player *)obj)->ownPitchType;
             t = Pitch_IsFastballVariant(k);
             if (t != 0) home += v;
             if (t == 0) away += v;
@@ -135,7 +136,7 @@ void CpuPitch_BalanceFastballs(void) {
         ratio = (f32)home / (f32)(home + away);
         w = ratio;
         rest = 1.0f - ratio;
-        if (Traits_GetPitchMix(obj + 0x7C) != 0) {
+        if (Traits_GetPitchMix((u8 *)((Player *)obj)->traits) != 0) {
             if (Traits_GetPitchMix(obj + 0x7C) > 0) {
                 if (ratio < lbl_1_rodata_21448[type]) w = lbl_1_rodata_21448[type];
             } else {
@@ -152,14 +153,14 @@ void CpuPitch_BalanceFastballs(void) {
         for (i = 1; i < 13; i++) {
                         s32 n;
             k = (u8)Player_GetPitchType(obj, i);
-            if (k == 0x1C) k = obj[0xBE];
-            v2 = ((T262C54 *)gAtBat)->v[i];
+            if (k == 0x1C) k = ((Player *)obj)->ownPitchType;
+            v2 = ((AtBatState *)gAtBat)->slotWeights[i];
             if (Pitch_IsFastballVariant(k) != 0) {
                 n = 0.5f + (f32)v2 * a;
             } else {
                 n = 0.5f + (f32)v2 * b;
             }
-            ((T262C54 *)gAtBat)->v[i] = n;
+            ((AtBatState *)gAtBat)->slotWeights[i] = n;
         }
     }
 }
@@ -177,28 +178,28 @@ void CpuPitch_PickSlotByWeight(void) {
     s16 v;
     s32 total = 0;
     s32 k;
-    team = *(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6060);
+    team = gMatch->fielder[0].who;
     for (i = 1; i < 0xD; i++) {
-        v = ((S262EFC *)gAtBat)->v[i];
+        v = ((AtBatState *)gAtBat)->slotWeights[i];
         if (!(u8)Player_GetPitchType(team, i)) {
             v = 0;
         } else if (v < 0) {
             v = 0;
         }
         total += v;
-        ((S262EFC *)gAtBat)->v[i] = v;
+        ((AtBatState *)gAtBat)->slotWeights[i] = v;
     }
     if (total > 0) {
         s32 r = Random_GetRange(0, total);
         for (k = 1; k < 0xD; k++) {
-            r -= ((S262EFC *)gAtBat)->v[k];
+            r -= ((AtBatState *)gAtBat)->slotWeights[k];
             if (r < 0) break;
         }
     } else {
         k = 1;
     }
-    ((S262EFC *)gAtBat)->b37854 = k;
-    ((S262EFC *)gAtBat)->b378b7 = 1;
+    ((AtBatState *)gAtBat)->cpuSlot = k;
+    ((AtBatState *)gAtBat)->unk378B7 = 1;
 }
 #pragma use_lmw_stmw reset
 

@@ -1,5 +1,9 @@
 /* EditAbilityMenu, EditNumberPanel and EditGradePanel. Code from 0x4F14F8 to 0x4FBA20 of ovl_main. */
 #include "common.h"
+#include "game/roster/block_list.h"
+#include "game/edit/q4_e5140_data.h"
+#include "game/edit/edit_session.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -39,7 +43,8 @@ inline void operator delete(void *p) { Memory_Delete(p); }
 
 /* Edit Grade Panel: 0x670 bytes. */
 typedef struct EditGradePanel {
-    /* 0000 */ u8 pad0[0x44];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x40];
     /* 0044 */ void *unk44;
     /* 048 */ void *gradeIcon;
     /* 04C */ void *buttonIcon4C;
@@ -70,7 +75,8 @@ typedef struct EditListPanel {
 
 /* Edit Zone Panel: 0x1AA0 bytes. */
 typedef struct EditZonePanel {
-    /* 0000 */ u8 pad0[0x44];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x40];
     /* 0044 */ void *unk44;
     /* 0048 */ void *unk48;
     /* 004C */ u8 pad4C[0x4];
@@ -111,16 +117,16 @@ static inline u16 *Q4E4CFC_At(const Q4E4CFC_It *it) {
     blk = it->idx / 200;
     off = it->idx % 200;
     node = it->cont + 0x10;
-    for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
-    return (u16 *)(node + 0xC) + off;
+    for (k = 0; k < blk; k++) node = (u8 *)((ListBlock *)node)->next;
+    return (u16 *)(node + OFFSET_OF(ListBlock, items)) + off;
 }
 static inline u16 Q4E5140_At(u8 *self, u32 i) {
     u32 blk = i / 200;
     u32 off = i % 200;
-    u8 *node = self + 0x14;
+    u8 *node = ((Q4E5140 *)self)->obj14;
     u32 k;
-    for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
-    return *(u16 *)(node + 0xC + off * 2);
+    for (k = 0; k < blk; k++) node = (u8 *)((ListBlock *)node)->next;
+    return *(u16 *)(node + OFFSET_OF(ListBlock, items) + off * 2);
 }
 extern void Screen_UpdateLeave(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -314,7 +320,7 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma cplusplus on
 
-static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
+static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = (u8 *)((ListBlock *)node)->next; return *(u16 *)(node + OFFSET_OF(ListBlock, items) + off * 2); }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1209,10 +1215,10 @@ extern "C" void *EditAbilityMenu_Destroy(Cls4F24D0 *self, s32 arg1) {
         self->vt = ((u8 *)lbl_1_data_142B20);
         SafeDelete502128(self->panel);
         for (i = 0, off = 0; i < 21; i++, off += 4) {
-            SafeDelete502128(*(VObj502128 **)((u8 *)self + off + 0x7AE0));
+            SafeDelete502128(*(VObj502128 * *)((u8 *)&((EditAbilityMenu *)self)->unk7AE0 + off));
         }
         for (s32 j = 0, joff = 0; j < 18; j++, joff += 4) {
-            SafeDelete502128(*(VObj502128 **)((u8 *)self + joff + 0x7B34));
+            SafeDelete502128(*(VObj502128 * *)((u8 *)&((EditAbilityMenu *)self)->unk7B34 + joff));
         }
         SafeDelete502128(self->batterKey);
         SafeDelete502128(self->pitcherKey);
@@ -1283,7 +1289,7 @@ extern "C" void EditAbilityMenu_Build(void *arg0) {
     s16 x;
     s16 pictureX;
     s16 step;
-    Player_Copy(self->player, (u8 *)EditSession_Get() + 0x24);
+    Player_Copy(self->player, &((EditSession *)EditSession_Get())->player);
     for (i = 0; i < 9; i++) {
         self->grades[i] = Player_GetAptitude(self->player, (u8)(i + 1));
     }
@@ -1489,13 +1495,13 @@ void EditAbilityMenu_ListPitcherLines(void* self_) {
     self[0x7CAF] = 1;
     self[0x7CB0] = (u8)((s32 (*)(void *, s32))Player_GetPitchType)(((EditAbilityMenu *)self)->obj7B98, 3) != 0;
     self[0x7CB3] = 1;
-    self[0x7CB4] = (u8)((s32 (*)(void *, s32))Player_GetPitchType)(self + 0x7B98, 6) != 0;
+    self[0x7CB4] = (u8)((s32 (*)(void *, s32))Player_GetPitchType)(self + OFFSET_OF(EditAbilityMenu, obj7B98), 6) != 0;
     self[0x7CAD] = 1;
-    self[0x7CAE] = (u8)((s32 (*)(void *, s32))Player_GetPitchType)(self + 0x7B98, 2) != 0;
+    self[0x7CAE] = (u8)((s32 (*)(void *, s32))Player_GetPitchType)(self + OFFSET_OF(EditAbilityMenu, obj7B98), 2) != 0;
     self[0x7CB5] = 1;
-    self[0x7CB6] = (u8)((s32 (*)(void *, s32))Player_GetPitchType)(self + 0x7B98, 5) != 0;
+    self[0x7CB6] = (u8)((s32 (*)(void *, s32))Player_GetPitchType)(self + OFFSET_OF(EditAbilityMenu, obj7B98), 5) != 0;
     self[0x7CB1] = 1;
-    self[0x7CB2] = (u8)((s32 (*)(void *, s32))Player_GetPitchType)(self + 0x7B98, 4) != 0;
+    self[0x7CB2] = (u8)((s32 (*)(void *, s32))Player_GetPitchType)(self + OFFSET_OF(EditAbilityMenu, obj7B98), 4) != 0;
     ((EditAbilityMenu *)self)->unk7C88 = 0;
     for (i = 0; i < 16; i++) {
         if (self[0x7CA7 + i] != 0) {
@@ -1528,12 +1534,12 @@ extern "C" void EditAbilityMenu_ShowPitch(u8 *arg0, int arg1, int arg2, int arg3
     if (kind != 0) {
         Picture_Load(obj, FILE_env_player_edit_ability, pitchPics[(u8)kind - 1]);
         Pane_SetPosXY(obj, (f32)((EditAbilityMenu *)arg0)->unk7CCA, (f32)y);
-        NumberText_SetValue(*(void **)(arg0 + arg3 * 4 + 0x7AE0), Player_GetPitchLevel(arg0 + 0x7B98, arg1), 1, 0);
-        (*(VArg4F9190 **)(arg0 + arg3 * 4 + 0x7AE0))->vf10(1);
+        NumberText_SetValue(*(void **)(arg0 + arg3 * 4 + OFFSET_OF(EditAbilityMenu, unk7AE0)), Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), arg1), 1, 0);
+        (*(VArg4F9190 **)(arg0 + arg3 * 4 + OFFSET_OF(EditAbilityMenu, unk7AE0)))->vf10(1);
     } else {
         Picture_Load(obj, FILE_env_player_edit_ability, zonePics[0]);
         Pane_SetPosXY(obj, (f32)((EditAbilityMenu *)arg0)->unk7CC8, (f32)y);
-        (*(VArg4F9190 **)(arg0 + arg3 * 4 + 0x7AE0))->vf10(0);
+        (*(VArg4F9190 * *)((u8 *)&((EditAbilityMenu *)arg0)->unk7AE0 + arg3 * 4))->vf10(0);
     }
 }
 #pragma cplusplus reset
@@ -1808,7 +1814,7 @@ extern "C" void EditAbilityMenu_Update(void *arg0) {
             SOUND_4F3E48(0x1000);
         } else if (Input_IsAcceptPressed(0)) {
             if (self->button != 0) {
-                Player_Copy((u8 *)EditSession_Get() + 0x24, self->player);
+                Player_Copy(&((EditSession *)EditSession_Get())->player, self->player);
             }
             ((Screen_4F27EC *)self)->leave(0x1A1, 0);
             Screen_SetState(self, 7);
@@ -1842,7 +1848,7 @@ void EditAbilityMenu_ShowHotZones(u8 *arg0) {
     v = 0;
     for (i = 2; i >= 0; i--) {
         for (j = 2; j >= 0; j--) {
-            if (Player_GetHotZone(arg0 + 0x7B98, j, i, mode)) {
+            if (Player_GetHotZone(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), j, i, mode)) {
                 v++;
             }
         }
@@ -1851,45 +1857,45 @@ void EditAbilityMenu_ShowHotZones(u8 *arg0) {
         v = 1;
     }
     x = (s16)Pane_GetX(((EditAbilityMenu *)arg0)->obj69E0);
-    y = (s16)Pane_GetY(arg0 + 0x69E0);
-    Picture_Load(arg0 + 0x69E0, FILE_env_player_edit_ability, zonePics[v]);
-    Pane_SetPosXY(arg0 + 0x69E0, (f32)x, (f32)y);
+    y = (s16)Pane_GetY(arg0 + OFFSET_OF(EditAbilityMenu, obj69E0));
+    Picture_Load(arg0 + OFFSET_OF(EditAbilityMenu, obj69E0), FILE_env_player_edit_ability, zonePics[v]);
+    Pane_SetPosXY(arg0 + OFFSET_OF(EditAbilityMenu, obj69E0), (f32)x, (f32)y);
 }
 
 /* Shows the main position of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowMainPosition(u8 *arg0) {
     s16 x = (s16)Pane_GetX(((EditAbilityMenu *)arg0)->obj6BE0);
-    s16 y = (s16)Pane_GetY(arg0 + 0x6BE0);
-    Picture_Load(arg0 + 0x6BE0, FILE_env_player_edit_ability, positionPics[Player_GetMainPosition(((EditAbilityMenu *)arg0)->obj7B98) - 1]);
-    Pane_SetPosXY(arg0 + 0x6BE0, (f32)x, (f32)y);
+    s16 y = (s16)Pane_GetY(arg0 + OFFSET_OF(EditAbilityMenu, obj6BE0));
+    Picture_Load(arg0 + OFFSET_OF(EditAbilityMenu, obj6BE0), FILE_env_player_edit_ability, positionPics[Player_GetMainPosition(((EditAbilityMenu *)arg0)->obj7B98) - 1]);
+    Pane_SetPosXY(arg0 + OFFSET_OF(EditAbilityMenu, obj6BE0), (f32)x, (f32)y);
 }
 
 /* Shows the batting side of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowBattingSide(u8 *arg0) {
     s16 x = (s16)Pane_GetX(((EditAbilityMenu *)arg0)->obj6AE0);
-    s16 y = (s16)Pane_GetY(arg0 + 0x6AE0);
-    Picture_Load(arg0 + 0x6AE0, FILE_env_player_edit_ability, handPics[Player_GetBattingSide(((EditAbilityMenu *)arg0)->obj7B98)]);
-    Pane_SetPosXY(arg0 + 0x6AE0, (f32)x, (f32)y);
+    s16 y = (s16)Pane_GetY(arg0 + OFFSET_OF(EditAbilityMenu, obj6AE0));
+    Picture_Load(arg0 + OFFSET_OF(EditAbilityMenu, obj6AE0), FILE_env_player_edit_ability, handPics[Player_GetBattingSide(((EditAbilityMenu *)arg0)->obj7B98)]);
+    Pane_SetPosXY(arg0 + OFFSET_OF(EditAbilityMenu, obj6AE0), (f32)x, (f32)y);
 }
 
 extern u8 Player_GetFielding(void *);
 /* Shows the trajectory of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowTrajectory(u8 *arg0) {
     GradeIcon_ShowPlayerValue(((EditAbilityMenu *)arg0)->unk7B34, ((EditAbilityMenu *)arg0)->obj7B98, 12);
-    NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7AE0, Player_GetTrajectory(arg0 + 0x7B98) + 1, 1, 0);
+    NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7AE0, Player_GetTrajectory(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98)) + 1, 1, 0);
 }
 
 /* Shows the contact of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowContact(u8 *arg0) {
     GradeIcon_ShowPlayerValue(((EditAbilityMenu *)arg0)->unk7B38, ((EditAbilityMenu *)arg0)->obj7B98, 0);
-    NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7AE4, Player_GetContact(arg0 + 0x7B98), 1, 0);
+    NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7AE4, Player_GetContact(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98)), 1, 0);
 }
 
 /* Shows the power of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowPower(u8 *arg0) {
     extern u8 Player_GetPower(void *);
     GradeIcon_ShowPlayerValue(((EditAbilityMenu *)arg0)->unk7B3C, ((EditAbilityMenu *)arg0)->obj7B98, 1);
-    NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7AE8, Player_GetPower(arg0 + 0x7B98), 1, 0);
+    NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7AE8, Player_GetPower(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98)), 1, 0);
 }
 
 extern u8 Player_GetThrowingHand(void *);
@@ -1898,25 +1904,25 @@ extern void Player_SetRoleAptitude(void *, s32, s32);
 void EditAbilityMenu_ShowRunSpeed(u8 *arg0) {
     extern u8 Player_GetRunSpeed(void *);
     GradeIcon_ShowPlayerValue(((EditAbilityMenu *)arg0)->unk7B40, ((EditAbilityMenu *)arg0)->obj7B98, 2);
-    NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7AEC, Player_GetRunSpeed(arg0 + 0x7B98), 1, 0);
+    NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7AEC, Player_GetRunSpeed(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98)), 1, 0);
 }
 
 /* Shows the arm strength of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowArmStrength(u8 *arg0) {
     GradeIcon_ShowPlayerValue(((EditAbilityMenu *)arg0)->unk7B44, ((EditAbilityMenu *)arg0)->obj7B98, 3);
-    NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7AF0, Player_GetArmStrength(arg0 + 0x7B98), 1, 0);
+    NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7AF0, Player_GetArmStrength(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98)), 1, 0);
 }
 
 /* Shows the fielding of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowFielding(u8 *arg0) {
     GradeIcon_ShowPlayerValue(((EditAbilityMenu *)arg0)->unk7B48, ((EditAbilityMenu *)arg0)->obj7B98, 4);
-    NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7AF4, Player_GetFielding(arg0 + 0x7B98), 1, 0);
+    NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7AF4, Player_GetFielding(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98)), 1, 0);
 }
 
 /* Shows the error resistance of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowErrorResistance(u8 *arg0) {
     GradeIcon_ShowPlayerValue(((EditAbilityMenu *)arg0)->unk7B4C, ((EditAbilityMenu *)arg0)->obj7B98, 5);
-    NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7AF8, Player_GetErrorResistance(arg0 + 0x7B98), 1, 0);
+    NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7AF8, Player_GetErrorResistance(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98)), 1, 0);
 }
 
 /* Shows the skill at pitcher of the player on its line of the ability editor. */
@@ -1967,9 +1973,9 @@ void EditAbilityMenu_ShowAptitudeLeftField(Obj4F4B64 *arg0) {
 /* Shows the throwing hand of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowThrowingHand(u8 *arg0) {
     s16 x = (s16)Pane_GetX(((EditAbilityMenu *)arg0)->obj6CE0);
-    s16 y = (s16)Pane_GetY(arg0 + 0x6CE0);
-    Picture_Load(arg0 + 0x6CE0, FILE_env_player_edit_ability, formPics[Player_GetThrowingHand(((EditAbilityMenu *)arg0)->obj7B98)]);
-    Pane_SetPosXY(arg0 + 0x6CE0, (f32)x, (f32)y);
+    s16 y = (s16)Pane_GetY(arg0 + OFFSET_OF(EditAbilityMenu, obj6CE0));
+    Picture_Load(arg0 + OFFSET_OF(EditAbilityMenu, obj6CE0), FILE_env_player_edit_ability, formPics[Player_GetThrowingHand(((EditAbilityMenu *)arg0)->obj7B98)]);
+    Pane_SetPosXY(arg0 + OFFSET_OF(EditAbilityMenu, obj6CE0), (f32)x, (f32)y);
 }
 
 /* Shows the fastball speed of the player on its line of the ability editor. */
@@ -1978,29 +1984,29 @@ void EditAbilityMenu_ShowPitchSpeed(u8 *arg0) {
     extern u32 Pitch_ClampSpeedKmh(u32);
     extern s32 Pitch_KmhToMph(u8);
     s16 x = (s16)Pane_GetX(((EditAbilityMenu *)arg0)->obj6DE0);
-    s16 y = (s16)Pane_GetY(arg0 + 0x6DE0);
+    s16 y = (s16)Pane_GetY(arg0 + OFFSET_OF(EditAbilityMenu, obj6DE0));
     u8 v;
     if (*(s8 *)Text_GetLanguage() == 0) {
-        Picture_Load(arg0 + 0x6DE0, FILE_env_player_edit_ability, unitPics[0]);
+        Picture_Load(arg0 + OFFSET_OF(EditAbilityMenu, obj6DE0), FILE_env_player_edit_ability, unitPics[0]);
         v = Pitch_ClampSpeedKmh(Player_GetPitchSpeed(((EditAbilityMenu *)arg0)->obj7B98));
     } else {
-        Picture_Load(arg0 + 0x6DE0, FILE_env_player_edit_ability, unitPics[1]);
+        Picture_Load(arg0 + OFFSET_OF(EditAbilityMenu, obj6DE0), FILE_env_player_edit_ability, unitPics[1]);
         v = Pitch_KmhToMph(Player_GetPitchSpeed(((EditAbilityMenu *)arg0)->obj7B98));
     }
-    Pane_SetPosXY(arg0 + 0x6DE0, (f32)x, (f32)y);
+    Pane_SetPosXY(arg0 + OFFSET_OF(EditAbilityMenu, obj6DE0), (f32)x, (f32)y);
     NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7AFC, v, 1, 0);
 }
 
 /* Shows the control of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowControl(u8 *arg0) {
     NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7B00, Player_GetControl(((EditAbilityMenu *)arg0)->obj7B98), 1, 0);
-    GradeIcon_ShowPlayerValue(((EditAbilityMenu *)arg0)->unk7B74, arg0 + 0x7B98, 6);
+    GradeIcon_ShowPlayerValue(((EditAbilityMenu *)arg0)->unk7B74, arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 6);
 }
 
 /* Shows the stamina of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowStamina(u8 *arg0) {
     NumberText_SetValue(((EditAbilityMenu *)arg0)->unk7B04, Player_GetStamina(((EditAbilityMenu *)arg0)->obj7B98), 1, 0);
-    GradeIcon_ShowPlayerValue(((EditAbilityMenu *)arg0)->unk7B78, arg0 + 0x7B98, 7);
+    GradeIcon_ShowPlayerValue(((EditAbilityMenu *)arg0)->unk7B78, arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 7);
 }
 
 /* Shows the kind of pitcher: starter, reliever, closer or none of the player on its line of the ability editor. */
@@ -2010,17 +2016,17 @@ void EditAbilityMenu_ShowPitcherRole(u8 *arg0) {
     s16 y;
     if (Player_GetRoleAptitude(((EditAbilityMenu *)arg0)->obj7B98, 0)) {
         v = 0;
-    } else if (Player_GetRoleAptitude(arg0 + 0x7B98, 1)) {
+    } else if (Player_GetRoleAptitude(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 1)) {
         v = 1;
-    } else if (Player_GetRoleAptitude(arg0 + 0x7B98, 2)) {
+    } else if (Player_GetRoleAptitude(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 2)) {
         v = 2;
     } else {
         v = 3;
     }
     x = (s16)Pane_GetX(((EditAbilityMenu *)arg0)->obj6EE0);
-    y = (s16)Pane_GetY(arg0 + 0x6EE0);
-    Picture_Load(arg0 + 0x6EE0, FILE_env_player_edit_ability, rolePics[v]);
-    Pane_SetPosXY(arg0 + 0x6EE0, (f32)x, (f32)y);
+    y = (s16)Pane_GetY(arg0 + OFFSET_OF(EditAbilityMenu, obj6EE0));
+    Picture_Load(arg0 + OFFSET_OF(EditAbilityMenu, obj6EE0), FILE_env_player_edit_ability, rolePics[v]);
+    Pane_SetPosXY(arg0 + OFFSET_OF(EditAbilityMenu, obj6EE0), (f32)x, (f32)y);
 }
 
 void EditAbilityMenu_ShowPitch(u8 *arg0, int a, int b, int c);
@@ -2109,12 +2115,12 @@ extern "C" void EditAbilityMenu_OpenHotZones(u8 *arg0, s16 arg1, s16 arg2) {
     }
     for (i = 2; i >= 0; i--) {
         for (j = 2; j >= 0; j--) {
-            EditZonePanel_SetZone(p, j + i * 3, Player_GetHotZone(arg0 + 0x7B98, j, i, mode));
+            EditZonePanel_SetZone(p, j + i * 3, Player_GetHotZone(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), j, i, mode));
         }
     }
     ((VArg4F9190 *)(p + 0xE50))->vf10(0);
     ((VArg4F9190 *)(p + 0xF50))->vf10(0);
-    switch (Player_GetBattingSide(arg0 + 0x7B98)) {
+    switch (Player_GetBattingSide(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98))) {
     case 0:
         ((VArg4F9190 *)(p + 0xE50))->vf10(1);
         break;
@@ -2543,9 +2549,9 @@ void EditAbilityMenu_OpenPitcherRole(u8 *arg0, s16 arg1, s16 arg2) {
     EditListPanel_Fill(var_r31, rolePics, 4, 0x22, 0);
     if (Player_GetRoleAptitude(((EditAbilityMenu *)arg0)->obj7B98, 0)) {
         v = 0;
-    } else if (Player_GetRoleAptitude(arg0 + 0x7B98, 1)) {
+    } else if (Player_GetRoleAptitude(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 1)) {
         v = 1;
-    } else if (Player_GetRoleAptitude(arg0 + 0x7B98, 2)) {
+    } else if (Player_GetRoleAptitude(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 2)) {
         v = 2;
     } else {
         v = 3;
@@ -2583,7 +2589,7 @@ void EditAbilityMenu_OpenSecondFastballLevel(u8 *arg0, s16 arg1, s16 arg2) {
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 3);
         p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 7) - 1]);
-        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 7));
+        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 7));
     }
     ((EditAbilityMenu *)arg0)->unk7B94 = var_r30;
 }
@@ -2616,7 +2622,7 @@ void EditAbilityMenu_OpenGloveSideDownPitchLevel(u8 *arg0, s16 arg1, s16 arg2) {
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
         p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 3) - 1]);
-        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 3));
+        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 3));
     }
     ((EditAbilityMenu *)arg0)->unk7B94 = var_r30;
 }
@@ -2649,7 +2655,7 @@ void EditAbilityMenu_OpenSecondGloveSideDownPitchLevel(u8 *arg0, s16 arg1, s16 a
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
         p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 9) - 1]);
-        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 9));
+        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 9));
     }
     ((EditAbilityMenu *)arg0)->unk7B94 = var_r30;
 }
@@ -2682,7 +2688,7 @@ void EditAbilityMenu_OpenArmSidePitchLevel(u8 *arg0, s16 arg1, s16 arg2) {
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
         p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 6) - 1]);
-        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 6));
+        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 6));
     }
     ((EditAbilityMenu *)arg0)->unk7B94 = var_r30;
 }
@@ -2715,7 +2721,7 @@ void EditAbilityMenu_OpenSecondArmSidePitchLevel(u8 *arg0, s16 arg1, s16 arg2) {
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
         p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 12) - 1]);
-        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 12));
+        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 12));
     }
     ((EditAbilityMenu *)arg0)->unk7B94 = var_r30;
 }
@@ -2748,7 +2754,7 @@ void EditAbilityMenu_OpenGloveSidePitchLevel(u8 *arg0, s16 arg1, s16 arg2) {
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
         p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 2) - 1]);
-        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 2));
+        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 2));
     }
     ((EditAbilityMenu *)arg0)->unk7B94 = var_r30;
 }
@@ -2781,7 +2787,7 @@ void EditAbilityMenu_OpenSecondGloveSidePitchLevel(u8 *arg0, s16 arg1, s16 arg2)
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
         p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 8) - 1]);
-        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 8));
+        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 8));
     }
     ((EditAbilityMenu *)arg0)->unk7B94 = var_r30;
 }
@@ -2814,7 +2820,7 @@ void EditAbilityMenu_OpenArmSideDownPitchLevel(u8 *arg0, s16 arg1, s16 arg2) {
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
         p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 5) - 1]);
-        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 5));
+        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 5));
     }
     ((EditAbilityMenu *)arg0)->unk7B94 = var_r30;
 }
@@ -2848,7 +2854,7 @@ void EditAbilityMenu_OpenSecondArmSideDownPitchLevel(u8 *arg0, s16 arg1, s16 arg
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
         p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 11) - 1]);
-        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 11));
+        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 11));
     }
     ((EditAbilityMenu *)arg0)->unk7B94 = var_r30;
 }
@@ -2881,7 +2887,7 @@ void EditAbilityMenu_OpenDownPitchLevel(u8 *arg0, s16 arg1, s16 arg2) {
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
         p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 4) - 1]);
-        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 4));
+        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 4));
     }
     ((EditAbilityMenu *)arg0)->unk7B94 = var_r30;
 }
@@ -2914,7 +2920,7 @@ void EditAbilityMenu_OpenSecondDownPitchLevel(u8 *arg0, s16 arg1, s16 arg2) {
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
         p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 10) - 1]);
-        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 10));
+        EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 10));
     }
     ((EditAbilityMenu *)arg0)->unk7B94 = var_r30;
 }
@@ -2937,7 +2943,7 @@ s32 EditAbilityMenu_StoreHotZones(u8 *arg0, u8 *arg1) {
         p = arg1 + off;
         p += 4;
         for (j = 2; j >= 0; j--) {
-            Player_SetHotZone(arg0 + 0x7B98, (s16)j, (s16)i, mode, *(s16 *)(p + 0x1A74));
+            Player_SetHotZone(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), (s16)j, (s16)i, mode, *(s16 *)(p + 0x1A74));
             p -= 2;
         }
     }
@@ -2973,9 +2979,9 @@ s32 EditAbilityMenu_StoreMainPosition(u8* arg0, u8* arg1) {
     v = *(s32*)(arg1 + 0x2454) + 2;
     Player_SetMainPosition(((EditAbilityMenu *)arg0)->obj7B98, v);
     for (i = 0; i < 9; i++) {
-        Player_SetAptitude(arg0 + 0x7B98, (u8)(i + 1), (u8)arg0[0x7CB7 + i]);
+        Player_SetAptitude(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), (u8)(i + 1), (u8)arg0[0x7CB7 + i]);
     }
-    Player_SetAptitude(arg0 + 0x7B98, (u8)v, 7);
+    Player_SetAptitude(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), (u8)v, 7);
     EditAbilityMenu_ListBatterLines(arg0);
     return -1;
 }
@@ -3129,14 +3135,14 @@ s32 EditAbilityMenu_StorePitcherRole(u8 *arg0, u8 *arg1) {
         Player_SetRoleAptitude(((EditAbilityMenu *)arg0)->obj7B98, 0, 0);
     }
     if (*(s32 *)(arg1 + 0x2454) == 1) {
-        Player_SetRoleAptitude(arg0 + 0x7B98, 1, 1);
+        Player_SetRoleAptitude(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 1, 1);
     } else {
-        Player_SetRoleAptitude(arg0 + 0x7B98, 1, 0);
+        Player_SetRoleAptitude(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 1, 0);
     }
     if (*(s32 *)(arg1 + 0x2454) == 2) {
-        Player_SetRoleAptitude(arg0 + 0x7B98, 2, 1);
+        Player_SetRoleAptitude(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 2, 1);
     } else {
-        Player_SetRoleAptitude(arg0 + 0x7B98, 2, 0);
+        Player_SetRoleAptitude(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 2, 0);
     }
     return -1;
 }
@@ -3147,8 +3153,8 @@ s32 EditAbilityMenu_StoreSecondFastball(u8* arg0, u8* arg1) {
     s32 n = *(s32*)(arg1 + 0x2454);
     if (n < 1) {
         Player_SetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 7, (u8)(n + 2));
-        if (!Player_GetPitchLevel(arg0 + 0x7B98, 7)) {
-            Player_SetPitchLevel(arg0 + 0x7B98, 7, 1);
+        if (!Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 7)) {
+            Player_SetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 7, 1);
         }
         EditAbilityMenu_ListPitcherLines(arg0);
         return 0x10;
@@ -3174,14 +3180,14 @@ s32 EditAbilityMenu_StoreGloveSideDownPitch(u8* arg0, u8* arg1) {
     s32 n = *(s32*)(arg1 + 0x2454);
     if (n < 5) {
         Player_SetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 3, (u8)breakingKinds[n]);
-        if (!Player_GetPitchLevel(arg0 + 0x7B98, 3)) {
-            Player_SetPitchLevel(arg0 + 0x7B98, 3, 1);
+        if (!Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 3)) {
+            Player_SetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 3, 1);
         }
         EditAbilityMenu_ListPitcherLines(arg0);
         return 0x13;
     } else {
         Player_SetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 3, 0);
-        Player_SetPitchType(arg0 + 0x7B98, 9, 0);
+        Player_SetPitchType(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 9, 0);
     }
     EditAbilityMenu_ListPitcherLines(arg0);
     return -1;
@@ -3202,8 +3208,8 @@ s32 EditAbilityMenu_StoreSecondGloveSideDownPitch(u8* arg0, u8* arg1) {
     s32 n = *(s32*)(arg1 + 0x2454);
     if (n < 5) {
         Player_SetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 9, (u8)breakingKinds[n]);
-        if (!Player_GetPitchLevel(arg0 + 0x7B98, 9)) {
-            Player_SetPitchLevel(arg0 + 0x7B98, 9, 1);
+        if (!Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 9)) {
+            Player_SetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 9, 1);
         }
         EditAbilityMenu_ListPitcherLines(arg0);
         return 0x14;
@@ -3228,14 +3234,14 @@ s32 EditAbilityMenu_StoreArmSidePitch(u8* arg0, u8* arg1) {
     s32 n = *(s32*)(arg1 + 0x2454);
     if (n < 3) {
         Player_SetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 6, (u8)(n + 0x17));
-        if (!Player_GetPitchLevel(arg0 + 0x7B98, 6)) {
-            Player_SetPitchLevel(arg0 + 0x7B98, 6, 1);
+        if (!Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 6)) {
+            Player_SetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 6, 1);
         }
         EditAbilityMenu_ListPitcherLines(arg0);
         return 0x17;
     } else {
         Player_SetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 6, 0);
-        Player_SetPitchType(arg0 + 0x7B98, 0xC, 0);
+        Player_SetPitchType(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 0xC, 0);
     }
     EditAbilityMenu_ListPitcherLines(arg0);
     return -1;
@@ -3255,8 +3261,8 @@ s32 EditAbilityMenu_StoreSecondArmSidePitch(u8* arg0, u8* arg1) {
     s32 n = *(s32*)(arg1 + 0x2454);
     if (n < 3) {
         Player_SetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 0xC, (u8)(n + 0x17));
-        if (!Player_GetPitchLevel(arg0 + 0x7B98, 0xC)) {
-            Player_SetPitchLevel(arg0 + 0x7B98, 0xC, 1);
+        if (!Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 0xC)) {
+            Player_SetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 0xC, 1);
         }
         EditAbilityMenu_ListPitcherLines(arg0);
         return 0x18;
@@ -3281,14 +3287,14 @@ s32 EditAbilityMenu_StoreGloveSidePitch(u8* arg0, u8* arg1) {
     s32 n = *(s32*)(arg1 + 0x2454);
     if (n < 3) {
         Player_SetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 2, (u8)(n + 3));
-        if (!Player_GetPitchLevel(arg0 + 0x7B98, 2)) {
-            Player_SetPitchLevel(arg0 + 0x7B98, 2, 1);
+        if (!Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 2)) {
+            Player_SetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 2, 1);
         }
         EditAbilityMenu_ListPitcherLines(arg0);
         return 0x11;
     } else {
         Player_SetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 2, 0);
-        Player_SetPitchType(arg0 + 0x7B98, 8, 0);
+        Player_SetPitchType(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 8, 0);
     }
     EditAbilityMenu_ListPitcherLines(arg0);
     return -1;
@@ -3308,8 +3314,8 @@ s32 EditAbilityMenu_StoreSecondGloveSidePitch(u8* arg0, u8* arg1) {
     s32 n = *(s32*)(arg1 + 0x2454);
     if (n < 3) {
         Player_SetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 8, (u8)(n + 3));
-        if (!Player_GetPitchLevel(arg0 + 0x7B98, 8)) {
-            Player_SetPitchLevel(arg0 + 0x7B98, 8, 1);
+        if (!Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 8)) {
+            Player_SetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 8, 1);
         }
         EditAbilityMenu_ListPitcherLines(arg0);
         return 0x12;
@@ -3334,14 +3340,14 @@ s32 EditAbilityMenu_StoreArmSideDownPitch(u8* arg0, u8* arg1) {
     s32 n = *(s32*)(arg1 + 0x2454);
     if (n < 3) {
         Player_SetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 5, (u8)(n + 0x14));
-        if (!Player_GetPitchLevel(arg0 + 0x7B98, 5)) {
-            Player_SetPitchLevel(arg0 + 0x7B98, 5, 1);
+        if (!Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 5)) {
+            Player_SetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 5, 1);
         }
         EditAbilityMenu_ListPitcherLines(arg0);
         return 0x19;
     } else {
         Player_SetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 5, 0);
-        Player_SetPitchType(arg0 + 0x7B98, 0xB, 0);
+        Player_SetPitchType(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 0xB, 0);
     }
     EditAbilityMenu_ListPitcherLines(arg0);
     return -1;
@@ -3362,8 +3368,8 @@ s32 EditAbilityMenu_StoreSecondArmSideDownPitch(u8* arg0, u8* arg1) {
     s32 n = *(s32*)(arg1 + 0x2454);
     if (n < 3) {
         Player_SetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 0xB, (u8)(n + 0x14));
-        if (!Player_GetPitchLevel(arg0 + 0x7B98, 0xB)) {
-            Player_SetPitchLevel(arg0 + 0x7B98, 0xB, 1);
+        if (!Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 0xB)) {
+            Player_SetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 0xB, 1);
         }
         EditAbilityMenu_ListPitcherLines(arg0);
         return 0x1A;
@@ -3388,14 +3394,14 @@ s32 EditAbilityMenu_StoreDownPitch(u8* arg0, u8* arg1) {
     s32 n = *(s32*)(arg1 + 0x2454);
     if (n < 8) {
         Player_SetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 4, (u8)(n + 0xC));
-        if (!Player_GetPitchLevel(arg0 + 0x7B98, 4)) {
-            Player_SetPitchLevel(arg0 + 0x7B98, 4, 1);
+        if (!Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 4)) {
+            Player_SetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 4, 1);
         }
         EditAbilityMenu_ListPitcherLines(arg0);
         return 0x15;
     } else {
         Player_SetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 4, 0);
-        Player_SetPitchType(arg0 + 0x7B98, 0xA, 0);
+        Player_SetPitchType(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 0xA, 0);
     }
     EditAbilityMenu_ListPitcherLines(arg0);
     return -1;
@@ -3415,8 +3421,8 @@ s32 EditAbilityMenu_StoreSecondDownPitch(u8* arg0, u8* arg1) {
     s32 n = *(s32*)(arg1 + 0x2454);
     if (n < 8) {
         Player_SetPitchType(((EditAbilityMenu *)arg0)->obj7B98, 0xA, (u8)(n + 0xC));
-        if (!Player_GetPitchLevel(arg0 + 0x7B98, 0xA)) {
-            Player_SetPitchLevel(arg0 + 0x7B98, 0xA, 1);
+        if (!Player_GetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 0xA)) {
+            Player_SetPitchLevel(arg0 + OFFSET_OF(EditAbilityMenu, obj7B98), 0xA, 1);
         }
         EditAbilityMenu_ListPitcherLines(arg0);
         return 0x16;
@@ -3574,7 +3580,7 @@ extern "C" void *lbl_1_data_142C38[];
 extern "C" void *EditListPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VCls501FE8 *obj = ((VCls501FE8 *)((EditListPanel *)arg0)->unk44);
-        *(void **)arg0 = lbl_1_data_142C38;
+        ((EditListPanel *)arg0)->vtable = lbl_1_data_142C38;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             *(VCls501FE8 **)((u8 *)&((EditListPanel *)arg0)->unk44) = 0;
@@ -3674,8 +3680,8 @@ void EditListPanel_SetChoice(u8 *arg0, s32 arg1) {
     EditListPanel *self = (EditListPanel *)arg0;
     f32 y;
     self->chosen = arg1;
-    y = Pane_GetY((u8 *)self + arg1 * 0x300 + 0x50);
-    Pane_SetPosXY(self->unk44, Pane_GetX((u8 *)self + self->chosen * 0x300 + 0x50), y);
+    y = Pane_GetY(((EditListPanel *)self)->obj50 + arg1 * 0x300);
+    Pane_SetPosXY(self->unk44, Pane_GetX((u8 *)self + self->chosen * 0x300 + OFFSET_OF(EditListPanel, obj50)), y);
 }
 #pragma cplusplus on
 extern "C" void *EditPanel_Create(void *, void *, s32, s16, s16);
@@ -3882,7 +3888,9 @@ NumberPanel_4F9A40::NumberPanel_4F9A40(void *window, s32 page, s16 x, s16 y) : P
 #pragma cplusplus reset
 
 typedef struct EditNumberPanel {
-    /* 0000 */ u8 pad0[0x50];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x40];
+    /* 0044 */ void *unk44[3];
     /* 0050 */ void *unk50;
     /* 0054 */ void *unk54;
     /* 0058 */ void *unk58;
@@ -3908,12 +3916,12 @@ extern "C" void *EditNumberPanel_Destroy(void *arg0, s32 arg1) {
         s32 off;
         s32 i;
         VDel4FB554 *o;
-        *(void **)self = ((u8 *)lbl_1_data_142C24);
+        ((EditNumberPanel *)self)->vtable = ((u8 *)lbl_1_data_142C24);
         for (i = 0, off = 0; i < 3; i++, off += 4) {
-            o = *(VDel4FB554 **)(self + (s32)off + 0x44);
+            o = *(VDel4FB554 **)(self + (s32)off + OFFSET_OF(EditNumberPanel, unk44));
             if (o != 0) {
                 if (o != 0) o->vf08(1);
-                *(void **)(self + off + 0x44) = 0;
+                *(void **)(self + off + OFFSET_OF(EditNumberPanel, unk44)) = 0;
             }
         }
         o = ((VDel4FB554 *)((EditNumberPanel *)self)->unk58);
@@ -4052,14 +4060,14 @@ extern "C" void EditNumberPanel_SetRange(u8 *arg0, s32 arg1, s32 arg2, s32 arg3,
 /* Puts the name of the ability in the window that changes a number. */
 extern "C" void EditNumberPanel_SetTitle(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     ((VCls5097CC *)(((EditNumberPanel *)arg0)->obj360))->vf10(1);
-    Picture_Load(arg0 + 0x360, FILE_env_player_edit_ability, arg3);
-    Pane_SetPosXY(arg0 + 0x360, (f32)arg1, (f32)arg2);
+    Picture_Load(arg0 + OFFSET_OF(EditNumberPanel, obj360), FILE_env_player_edit_ability, arg3);
+    Pane_SetPosXY(arg0 + OFFSET_OF(EditNumberPanel, obj360), (f32)arg1, (f32)arg2);
 }
 /* Puts the unit, km/h or MPH, next to the number of a window. */
 extern "C" void EditNumberPanel_SetUnit(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     ((VCls5097CC *)(((EditNumberPanel *)arg0)->obj760))->vf10(1);
-    Picture_Load(arg0 + 0x760, FILE_env_player_edit_ability, arg3);
-    Pane_SetPosXY(arg0 + 0x760, (f32)arg1, (f32)arg2);
+    Picture_Load(arg0 + OFFSET_OF(EditNumberPanel, obj760), FILE_env_player_edit_ability, arg3);
+    Pane_SetPosXY(arg0 + OFFSET_OF(EditNumberPanel, obj760), (f32)arg1, (f32)arg2);
 }
 
 /* Shows next to the number the letter that goes with it. */
@@ -4213,7 +4221,7 @@ extern "C" void *EditGradePanel_Destroy(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
         VDel4FB554 *o = ((VDel4FB554 *)((EditGradePanel *)self)->buttonIcon4C);
-        *(void **)self = ((u8 *)lbl_1_data_142C10);
+        ((EditGradePanel *)self)->vtable = ((u8 *)lbl_1_data_142C10);
         if (o != 0) {
             if (o != 0) o->vf08(1);
             ((EditGradePanel *)self)->buttonIcon4C = 0;
@@ -4281,15 +4289,15 @@ extern "C" s32 EditGradePanel_UpdateInput(u8 *arg0) {
 /* Puts the name of the position in the window of its skill. */
 extern "C" void EditGradePanel_SetTitle(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     ((VCls5097CC *)(((EditGradePanel *)arg0)->obj360))->vf10(1);
-    Picture_Load(arg0 + 0x360, FILE_env_player_edit_ability, arg3);
-    Pane_SetPosXY(arg0 + 0x360, (f32)arg1, (f32)arg2);
+    Picture_Load(arg0 + OFFSET_OF(EditGradePanel, obj360), FILE_env_player_edit_ability, arg3);
+    Pane_SetPosXY(arg0 + OFFSET_OF(EditGradePanel, obj360), (f32)arg1, (f32)arg2);
 }
 
 /* Shows the letter of the window and sets its lowest and highest grade. */
 extern "C" void EditGradePanel_SetRange(void *a0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 *arg0 = (u8 *)a0;
     ((VCls5097CC *)(((EditGradePanel *)arg0)->obj460))->vf10(1);
-    Pane_SetPosXY(arg0 + 0x460, (f32)arg1, (f32)arg2);
+    Pane_SetPosXY(arg0 + OFFSET_OF(EditGradePanel, obj460), (f32)arg1, (f32)arg2);
     ((VCls5097CC *)(((EditGradePanel *)arg0)->obj560))->vf10(1);
     (((VCls5097CC *)((EditGradePanel *)arg0)->gradeIcon))->vf10(1);
     Pane_SetPosXY(((EditGradePanel *)arg0)->gradeIcon, (f32)(arg1 + 1), (f32)(arg2 + 3));
@@ -4485,7 +4493,7 @@ extern "C" u8 *EditZonePanel_Create(ZonePanel_4FB120 *owner, void *window, s32 p
 extern "C" void *EditZonePanel_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         VDel4FB554 *p = ((VDel4FB554 *)((EditZonePanel *)arg0)->unk48);
-        *(void **)arg0 = ((u8 *)lbl_1_data_142BFC);
+        ((EditZonePanel *)arg0)->vtable = ((u8 *)lbl_1_data_142BFC);
         if (p != 0) {
             if (p != 0) {
                 p->vf08(1);
@@ -4599,7 +4607,7 @@ void EditZonePanel_Draw(ZonePanel_4F14F8 *self) {
 
 /* Gives the window the value of one zone. */
 void EditZonePanel_SetZone(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s16 *)(arg0 + arg1 * 2 + 0x1A74) = arg2;
+    *(s16 *)(((EditZonePanel *)arg0)->obj1A74 + arg1 * 2) = arg2;
 }
 
 extern void Screen_EndSheet(void *);

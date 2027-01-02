@@ -1,5 +1,6 @@
 /* LeagueMainMenu and League. Code from 0x395A84 to 0x3974B8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/league/types.h"
@@ -29,21 +30,7 @@
 #include "game/ui/batter_grade_row.h"
 
 /* League Main Menu: 0x2C20 bytes. */
-typedef struct LeagueMainMenu {
-    u8 pad0[0x2BB0];
-    /* 2BB0 */ s32 unk2BB0;
-    /* 2BB4 */ void *yesNoWindow;
-    /* 2BB8 */ s32 unk2BB8;
-    u8 pad2BBC[0x24];
-    /* 2BE0 */ void *picture;
-    /* 2BE4 */ void *numberText;
-    /* 2BE8 */ void *leagueMatchList;
-    u8 pad2BEC[0xC];
-    /* 2BF8 */ void *leagueRankBoard;
-    u8 pad2BFC[0x18];
-    /* 2C14 */ void *leagueStartWindow;
-    u8 pad2C18[0x8];
-} LeagueMainMenu;
+#include "game/league/league_main_menu_data.h"
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
@@ -555,12 +542,12 @@ void LeagueMainMenu_Build(u8 *arg0) {
     LeagueMainMenu_InitCursor(arg0);
     if (League_IsSkipping() != 0) {
         if (League_GetDay() == ((s32 (*)(void))League_GetSkipDay)()) {
-            League_StopSkip(LeagueAutoPress_Stop(arg0 + 0x2BA4));
+            League_StopSkip(LeagueAutoPress_Stop(((LeagueMainMenu *)arg0)->obj2BA4));
         } else {
             s32 count;
             s32 i;
-            LeagueAutoPress_Start(arg0 + 0x2BA4);
-            LeagueInput_SetWait(LeagueAutoPress_GetPort((int *)(arg0 + 0x2BA4)), 0x1E);
+            LeagueAutoPress_Start(((LeagueMainMenu *)arg0)->obj2BA4);
+            LeagueInput_SetWait(LeagueAutoPress_GetPort((int *)(arg0 + OFFSET_OF(LeagueMainMenu, obj2BA4))), 0x1E);
             LeagueMainMenu_SetFocus(arg0, 1);
             count = League_GetMatchesPerDay();
             for (i = 0; i < count; i++) {
@@ -598,12 +585,12 @@ public:
 extern "C" void LeagueMainMenu_UpdateStartWindow(V39729C *);
 extern "C" void LeagueMainMenu_Update(u8 *arg0) {
     Screen_Update(arg0);
-    if (LeagueAutoPress_IsOn(arg0 + 0x2BA4) != 0) {
-        if (LeagueAutoPress_IsCancelled(arg0 + 0x2BA4) != 0) {
-            League_StopSkip(LeagueAutoPress_Stop(arg0 + 0x2BA4));
+    if (LeagueAutoPress_IsOn(((LeagueMainMenu *)arg0)->obj2BA4) != 0) {
+        if (LeagueAutoPress_IsCancelled(arg0 + OFFSET_OF(LeagueMainMenu, obj2BA4)) != 0) {
+            League_StopSkip(LeagueAutoPress_Stop(arg0 + OFFSET_OF(LeagueMainMenu, obj2BA4)));
             return;
         }
-        LeagueAutoPress_Update(arg0 + 0x2BA4);
+        LeagueAutoPress_Update(arg0 + OFFSET_OF(LeagueMainMenu, obj2BA4));
     }
     switch (LeagueMainMenu_GetStep(arg0)) {
     case 0:
@@ -642,7 +629,7 @@ void LeagueMainMenu_StartLeave(u8 *arg0) {
     s32 i;
     fn_1_17308(arg0);
     for (i = 0; i < 2; i++) {
-        CursorFrame_SetStill(*(void **)(arg0 + 0x2BC4), 1);
+        CursorFrame_SetStill(((LeagueMainMenu *)arg0)->unk2BC4, 1);
         arg0 += 4;
     }
 }
@@ -890,10 +877,10 @@ void LeagueMainMenu_BuildCursors(void *arg0) {
     Math_SetPoint(pos[0], 65.0f, 45.0f);
     Math_SetPoint(pos[1], 266.0f, 87.0f);
     for (i = 0; i < 2; i++) {
-        *(void **)((u8 *)arg0 + i * 4 + 0x2BC4) = CursorFrame_New(h[i], 0);
-        Pane_SetRoot(*(void **)((u8 *)arg0 + i * 4 + 0x2BC4), 0);
-        CursorFrame_SetSize(*(void **)((u8 *)arg0 + i * 4 + 0x2BC4), pos[i][0], pos[i][1]);
-        CursorFrame_SetKind(*(void **)((u8 *)arg0 + i * 4 + 0x2BC4), ids[i]);
+        *(void * *)((u8 *)&((LeagueMainMenu *)arg0)->unk2BC4 + i * 4) = CursorFrame_New(h[i], 0);
+        Pane_SetRoot(*(void * *)((u8 *)&((LeagueMainMenu *)arg0)->unk2BC4 + i * 4), 0);
+        CursorFrame_SetSize(*(void * *)((u8 *)&((LeagueMainMenu *)arg0)->unk2BC4 + i * 4), pos[i][0], pos[i][1]);
+        CursorFrame_SetKind(*(void * *)((u8 *)&((LeagueMainMenu *)arg0)->unk2BC4 + i * 4), ids[i]);
     }
     }
 }
@@ -912,16 +899,16 @@ extern "C" void LeagueMainMenu_PlaceCursor(void *arg0) {
     Math_ClearVec4(pos);
     sel = LeagueMainMenu_GetSelected((u8 *)arg0);
     for (i = 0; i < 2; i++) {
-        (*(Obj3A1048 **)((u8 *)arg0 + i * 4 + 0x2BC4))->vf10(0);
+        (*(Obj3A1048 * *)((u8 *)&((LeagueMainMenu *)arg0)->unk2BC4 + i * 4))->vf10(0);
     }
     switch (LeagueMainMenu_GetFocus((u8 *)arg0)) {
     case 0:
-        obj = *(Obj3A1048 **)((u8 *)arg0 + 0x2BC4);
+        obj = ((Obj3A1048 *)((LeagueMainMenu *)arg0)->unk2BC4);
         Vec4_Set(size, 65.0f, 45.0f, 0.0f, 1.0f);
         LeagueMainMenu_GetButtonPosition(arg0, sel, pos);
         break;
     case 1:
-        obj = *(Obj3A1048 **)((u8 *)arg0 + 0x2BC8);
+        obj = ((Obj3A1048 *)((LeagueMainMenu *)arg0)->unk2BC8);
         Vec4_Set(size, 266.0f, 87.0f, 0.0f, 1.0f);
         LeagueMainMenu_GetMatchPosition(arg0, sel, pos);
         break;
@@ -1028,7 +1015,7 @@ void LeagueMainMenu_BuildDayNumber(u8 *arg0) {
 #pragma pool_data reset
 
 void LeagueMainMenu_SetDayNumber(u8 *arg0, s32 arg1) {
-    NumberText_SetValue((void *)(*(s32 *)(arg0 + 0x2BE4)), arg1, 1, 0);
+    NumberText_SetValue((void *)(((s32)((LeagueMainMenu *)arg0)->numberText)), arg1, 1, 0);
 }
 
 #pragma pool_data off
@@ -1062,7 +1049,7 @@ extern "C" void LeagueMainMenu_BuildMatchCards(void *arg) {
         *(void **)(p + 0x2BEC) = LeagueMainMatchCard_New((VCls39890C *)a);
         Pane_SetRoot(*(void **)(p + 0x2BEC), 0);
         ((VCls396C50P *)*(void **)(p + 0x2BEC))->vf3C(&copy);
-        LeagueMatchList_AddCard(*(void **)(arg0 + 0x2BE8), *(void **)(p + 0x2BEC));
+        LeagueMatchList_AddCard(((LeagueMainMenu *)arg0)->leagueMatchList, *(void **)(p + 0x2BEC));
     }
 }
 
@@ -1217,7 +1204,7 @@ void LeagueMainMenu_WaitSave(void *arg0) {
 }
 
 void LeagueMainMenu_AutoPress(void *arg0) {
-    LeagueInput_Press(LeagueAutoPress_GetPort((int *)((u8 *)arg0 + 0x2BA4)), 4);
+    LeagueInput_Press(LeagueAutoPress_GetPort((int *)((LeagueMainMenu *)arg0)->obj2BA4), 4);
 }
 
 void LeagueMainMenu_BuildStartWindow(void *arg0) {
@@ -1264,12 +1251,12 @@ s32 LeagueMainMenu_GetFocus(u8 *arg0) {
 s32 LeagueMainMenu_GetFocus(u8 *arg0);
 s32 LeagueMainMenu_GetCursorSlot(u8 *arg0, s32 arg1);
 void LeagueMainMenu_SetCursor(u8 *arg0, s32 arg1, s32 arg2) {
-    ((s32 *)(arg0 + 0x2BBC))[arg1] = arg2;
+    ((LeagueMainMenu *)arg0)->unk2BBC[arg1] = arg2;
     LeagueMainMenu_PlaceCursor(arg0);
 }
 
 s32 LeagueMainMenu_GetCursor(u8 *arg0, s32 arg1) {
-    return ((s32 *)(arg0 + 0x2BBC))[arg1];
+    return ((LeagueMainMenu *)arg0)->unk2BBC[arg1];
 }
 
 #pragma dont_inline on

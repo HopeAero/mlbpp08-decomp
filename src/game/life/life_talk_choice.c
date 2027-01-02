@@ -1,5 +1,7 @@
 /* LifeTalkChoice, LifeContact and LifeOffer. Code from 0x457A1C to 0x458414 of ovl_main. */
 #include "common.h"
+#include "game/life/life_contact_data.h"
+#include "game/life/life_offer_data.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/gfx/random.h"
@@ -168,7 +170,7 @@ int LifeTalkChoice_IsDressed(void) {
 /* Raises or lowers the trust or affection of a contact, 0 to 100. */
 void LifeContact_AddTrust(void *p, s32 d) {
     u8 *arg0 = p;
-    arg0[0x12] = LifeContact_LimitTrust(0, arg0[0x12] + (s8)d, 100);
+    ((LifeContact *)arg0)->trust = LifeContact_LimitTrust(0, ((LifeContact *)arg0)->trust + (s8)d, 100);
 }
 
 int LifeContact_GetLargerTrust(int a, int b);
@@ -239,10 +241,10 @@ s32 LifeTalkChoice_RateOffer(void) {
 }
 
 /* Gives the salary of a contract offer of MLB Life. */
-int LifeOffer_GetSalary(int* arg0) { return arg0[1]; }
+int LifeOffer_GetSalary(int* arg0) { return ((LifeOffer *)arg0)->salary; }
 
 /* Gives the salary a contract offer of MLB Life starts from. */
-int LifeOffer_GetBaseSalary(int* arg0) { return *arg0; }
+int LifeOffer_GetBaseSalary(int* arg0) { return ((LifeOffer *)arg0)->baseSalary; }
 
 u32 LifeSeason_GetOakley(void);
 void *fn_1_483C3C(void *, u16);
@@ -258,7 +260,7 @@ u8 LifeContact_GetOakleyTrust(void) {
 
 /* Tells the trust or affection of a contact. */
 u8 LifeContact_GetTrust(void *p) {
-    return ((u8 *)p)[0x12];
+    return ((LifeContact *)p)->trust;
 }
 
 /* Tells a talk of MLB Life if the girl who talks is the player's girlfriend. */

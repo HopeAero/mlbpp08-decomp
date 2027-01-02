@@ -1,5 +1,6 @@
 /* SeasonMapMenu and TravelMap. Code from 0x658024 to 0x658474 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/travel_map_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -260,7 +261,7 @@ void SeasonMapMenu_HandleMapInput(void *arg0) {
 
 #pragma dont_inline on
 void TravelMap_SetViewStep(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0x6EC) = arg1;
+    ((TravelMap *)arg0)->unk6EC = arg1;
 }
 
 /* Creates the travel map using the stadiums active in the league. */

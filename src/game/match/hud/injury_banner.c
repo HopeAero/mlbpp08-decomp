@@ -247,7 +247,8 @@ extern "C" void *InjuryBanner_New(void *arg0) {
 #pragma cplusplus reset
 
 typedef struct InjuryBanner {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 00 */ void *unk0;
+    u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
     /* 00E0 */ void *unkE0;
 } InjuryBanner;
@@ -256,7 +257,7 @@ typedef struct InjuryBanner {
 extern "C" void *InjuryBanner_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VCallObj96324 *obj = ((VCallObj96324 *)((InjuryBanner *)arg0)->unkDC);
-        *(void **)arg0 = ((u8 *)lbl_1_data_B5C0);
+        ((InjuryBanner *)arg0)->unk0 = ((u8 *)lbl_1_data_B5C0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             ((InjuryBanner *)arg0)->unkDC = 0;
@@ -701,7 +702,8 @@ void *FrontLayer_New(void *arg0) {
 }
 
 typedef struct FrontLayer {
-    /* 0000 */ u8 pad0[0x38];
+    /* 00 */ void *unk0;
+    u8 pad4[0x34];
     /* 0038 */ void *unk38;
 } FrontLayer;
 #pragma cplusplus on
@@ -709,7 +711,7 @@ typedef struct FrontLayer {
 extern "C" void *FrontLayer_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VCallObj96324 *obj = ((VCallObj96324 *)((FrontLayer *)arg0)->unk38);
-        *(void **)arg0 = ((u8 *)lbl_1_data_B620);
+        ((FrontLayer *)arg0)->unk0 = ((u8 *)lbl_1_data_B620);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             ((FrontLayer *)arg0)->unk38 = 0;

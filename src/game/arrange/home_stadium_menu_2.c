@@ -1,5 +1,6 @@
 /* HomeStadiumMenu, HomeRunMode and Save. Code from 0x51770 to 0x53218 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -22,7 +23,8 @@
 
 /* Home Stadium Menu: 0x55B0 bytes. */
 typedef struct HomeStadiumMenu {
-    /* 0000 */ u8 pad0[0x2A20];
+    /* 0000 */ void **vtable;
+    /* 0004 */ u8 pad4[0x2A1C];
     /* 2A20 */ u8 obj2A20[0xF0];
     /* 2B10 */ u8 obj2B10[0x80];
     /* 2B90 */ u8 unk2B90;
@@ -30,9 +32,11 @@ typedef struct HomeStadiumMenu {
     /* 2B9E */ s16 unk2B9E;
     /* 2BA0 */ u8 pad2BA0[0xC];
     /* 2BAC */ void *unk2BAC;
-    /* 2BB0 */ u8 pad2BB0[0x2760];
+    /* 2BB0 */ void *unk2BB0[2472];
+    /* 5250 */ s32 unk5250[48];
     /* 5310 */ s32 unk5310;
-    /* 5314 */ u8 pad5314[0x224];
+    /* 5314 */ u8 pad5314[0x20C];
+    /* 5520 */ void *unk5520[6];
     /* 5538 */ u8 obj5538[0x6C];
     /* 55A4 */ void *unk55A4;
     /* 55A8 */ u8 pad55A8[0x8];
@@ -141,7 +145,7 @@ HomeStadiumScene *HomeStadiumMenu_Create(HomeStadiumScene *s) {
     s32 i;
 
     MenuScreen_Create(s);
-    *(void ***)s = lbl_1_data_4DD8;
+    ((HomeStadiumMenu *)s)->vtable = lbl_1_data_4DD8;
     Pane_Create(s->rootNode);
     Pane_Create(s->listNode);
     Slide_Create(s->scroller);
@@ -255,7 +259,7 @@ extern "C" HomeStadiumScene *HomeStadiumMenu_Destroy(HomeStadiumScene *s, s32 ar
     u32 off2;
 
     if (s != 0) {
-        *(void ***)s = lbl_1_data_4DD8;
+        ((HomeStadiumMenu *)s)->vtable = lbl_1_data_4DD8;
         if (s->bg != 0) {
             delete (HsObj *)s->bg;
             s->bg = 0;
@@ -269,17 +273,17 @@ extern "C" HomeStadiumScene *HomeStadiumMenu_Destroy(HomeStadiumScene *s, s32 ar
             s->labels = 0;
         }
         for (i = 0, off = 0; i < 5; i++, off += 4) {
-            HsObj *o = *(HsObj **)((u8 *)s + off + 0x5520);
+            HsObj *o = *(HsObj * *)((u8 *)((HomeStadiumMenu *)s)->unk5520 + off);
             if (o != 0) {
                 delete o;
-                *(HsObj **)((u8 *)s + (s32)off + 0x5520) = 0;
+                *(HsObj * *)((u8 *)((HomeStadiumMenu *)s)->unk5520 + (s32)off) = 0;
             }
         }
         for (j = 0, off2 = 0; j < 38; j++, off2 += 4) {
-            HsObj *o = *(HsObj **)((u8 *)s + off2 + 0x2BB0);
+            HsObj *o = *(HsObj * *)((u8 *)((HomeStadiumMenu *)s)->unk2BB0 + off2);
             if (o != 0) {
                 delete o;
-                *(HsObj **)((u8 *)s + (s32)off2 + 0x2BB0) = 0;
+                *(HsObj * *)((u8 *)((HomeStadiumMenu *)s)->unk2BB0 + (s32)off2) = 0;
             }
         }
         if (s->arrow != 0) {
@@ -335,7 +339,7 @@ void HomeStadiumMenu_Release(void) {
 /* Asks for the files of the Home Stadium screen and for the photo of the chosen stadium. */
 void HomeStadiumMenu_LoadFiles(u8* arg0) {
     Scene_SetFiles(Scene_GetManager(), lbl_1_rodata_3598, 1);
-    HomeStadiumMenu_DrawPhoto(arg0, *(s32*)(arg0 + 0x5250 + ListCursor_GetIndex(((HomeStadiumMenu *)arg0)->obj5538) * 4), 1);
+    HomeStadiumMenu_DrawPhoto(arg0, ((HomeStadiumMenu *)arg0)->unk5250[ListCursor_GetIndex(((HomeStadiumMenu *)arg0)->obj5538)], 1);
     Screen_SetState(arg0, 2);
 }
 
@@ -792,8 +796,8 @@ extern "C" void HomeStadiumMenu_ScrollList(u8 *arg0) {
     f32 v = -y - (f32)(((HomeStadiumMenu *)arg0)->unk2B9E * ListCursor_GetFirstRow(((HomeStadiumMenu *)arg0)->obj5538));
     if (v) {
         ((VObj5309C *)(((HomeStadiumMenu *)arg0)->obj2B10))->vf28();
-        ((VObj5309C *)(arg0 + 0x2B10))->vf10(8, 0.0f, v);
-        ((VObj5309C *)(arg0 + 0x2B10))->vf18(arg0 + 0x2A20);
+        ((VObj5309C *)(arg0 + OFFSET_OF(HomeStadiumMenu, obj2B10)))->vf10(8, 0.0f, v);
+        ((VObj5309C *)(arg0 + OFFSET_OF(HomeStadiumMenu, obj2B10)))->vf18((u8 *)&((HomeStadiumMenu *)arg0)->vtable + OFFSET_OF(HomeStadiumMenu, obj2A20));
         ((HomeStadiumMenu *)arg0)->unk2B90 = 1;
     }
 }
@@ -807,7 +811,7 @@ void HomeStadiumMenu_PlaceList(s32 arg0) {
     f32 f = Pane_GetY((void*)((s32)((HomeStadiumMenu *)arg0)->obj2A20));
     f32 m = (f32)(((HomeStadiumMenu *)arg0)->unk2B9E * ListCursor_GetFirstRow((void*)((s32)((HomeStadiumMenu *)arg0)->obj5538)));
     if (-f - m) {
-        Pane_AddY((void*)(arg0 + 0x2A20));
+        Pane_AddY((void*)((u8 *)&((HomeStadiumMenu *)arg0)->vtable + OFFSET_OF(HomeStadiumMenu, obj2A20)));
     }
 }
 

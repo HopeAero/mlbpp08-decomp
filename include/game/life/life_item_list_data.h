@@ -5,15 +5,16 @@
 #include "common.h"
 
 /* Life Item List: 0x10C bytes. */
+/* 0x10C bytes */
 typedef struct LifeItemList {
     /* 000 */ void *vtable;
-    /* 004 */ s32 unk4;
-    /* 008 */ s32 unk8;
+    /* 004 */ void *unk4;
+    /* 008 */ void *unk8;
     /* 00C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 010 */ u8 lifeItemList[4];
     /* 014 */ void *unk14;
     /* 018 */ void *unk18;
-    u8 pad1C[0xF0];
+    /* 01C */ u8 pad1C[0xF0];
 } LifeItemList;
 
 #endif

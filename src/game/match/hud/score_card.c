@@ -26,29 +26,23 @@
 
 /* Score Card: 0xE60 bytes. */
 typedef struct ScoreCard {
-    /* 0000 */ u8 pad0[0x40];
+    /* 000 */ u32 *unk0;
+    u8 pad4[0x3C];
     /* 0040 */ u8 obj40[0x100];
     /* 0140 */ u8 obj140[0x2C0];
-    /* 0400 */ s32 unk400;
-    /* 0404 */ s32 unk404;
-    /* 0408 */ s32 unk408;
-    /* 040C */ f32 unk40C;
-    /* 0410 */ s32 unk410;
-    /* 0414 */ s32 unk414;
-    /* 0418 */ s32 unk418;
-    /* 041C */ s32 unk41C;
-    /* 0420 */ u8 obj420[0x1E0];
-    /* 0600 */ s32 unk600;
-    /* 0604 */ s32 unk604;
-    /* 0608 */ s32 unk608;
-    /* 060C */ s32 unk60C;
-    /* 0610 */ u8 obj610[0x1E0];
-    /* 07F0 */ s32 unk7F0;
-    /* 07F4 */ s32 unk7F4;
-    /* 07F8 */ s32 unk7F8;
-    /* 07FC */ s32 unk7FC;
-    /* 0800 */ s32 unk800;
-    /* 0804 */ s32 unk804;
+    /* 400 */ void *heap;
+    /* 404 */ s32 mode;
+    /* 408 */ s32 state;
+    /* 40C */ f32 time;
+    /* 410 */ void *texture;
+    /* 414 */ void *palette;
+    /* 418 */ void *flash;
+    /* 41C */ void *burst;
+    /* 420 */ u8 before[2][0xf0]; /* Part */
+    /* 600 */ void *beforeDigit[2][2];
+    /* 610 */ u8 after[2][0xf0]; /* Part */
+    /* 7F0 */ void *afterDigit[2][2];
+    /* 800 */ void *logo[2];
     /* 0808 */ u8 pad808[0x8];
     /* 0810 */ u8 obj810[0x200];
     /* 0A10 */ u8 objA10[0x200];
@@ -56,16 +50,16 @@ typedef struct ScoreCard {
     /* E30 */ s32 unkE30;
     /* E34 */ u8 unkE34;
     /* 0E35 */ u8 padE35[0x3];
-    /* 0E38 */ s32 unkE38;
-    /* 0E3C */ s32 unkE3C;
-    /* 0E40 */ s32 unkE40;
-    /* 0E44 */ s32 unkE44;
-    /* 0E48 */ u16 unkE48;
-    /* 0E4A */ u16 unkE4A;
-    /* 0E4C */ u8 padE4C[0x4];
-    /* 0E50 */ s32 unkE50;
-    /* 0E54 */ s32 unkE54;
-    /* 0E58 */ u8 padE58[0x8];
+    /* E38 */ s32 team[2];
+    /* E40 */ u8 *teamData[2];
+    /* E48 */ u16 score[2];
+    /* E4C */ u8 runs;
+    u8 padE4D[0x3];
+    /* E50 */ s32 side;
+    /* E54 */ s32 wait;
+    /* E58 */ u8 sounds[2];
+    /* E5A */ u8 digitSound[2];
+    u8 padE5C[0x4];
 } ScoreCard;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -220,58 +214,58 @@ void *ScoreCard_Create(void *p) {
     s32 j;
 
     UpdateTask_Create(p);
-    *(u32 **)p = (u32 *)((u8 *)lbl_1_data_9580);
+    ((ScoreCard *)p)->unk0 = (u32 *)((u8 *)lbl_1_data_9580);
     ((s32 (*)())Scene_Init)(((ScoreCard *)p)->obj40);
     ((s32 (*)())Camera_Create)(((ScoreCard *)p)->obj140);
-    ((ScoreCard *)p)->unk400 = 0;
-    ((ScoreCard *)p)->unk404 = 0;
-    ((ScoreCard *)p)->unk408 = 4;
-    ((ScoreCard *)p)->unk410 = 0;
-    ((ScoreCard *)p)->unk414 = 0;
-    ((ScoreCard *)p)->unk418 = 0;
-    ((ScoreCard *)p)->unk41C = 0;
-    __construct_array(((ScoreCard *)p)->obj420, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
-    __construct_array(((ScoreCard *)p)->obj610, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
+    ((ScoreCard *)p)->heap = 0;
+    ((ScoreCard *)p)->mode = 0;
+    ((ScoreCard *)p)->state = 4;
+    ((ScoreCard *)p)->texture = 0;
+    ((ScoreCard *)p)->palette = 0;
+    ((ScoreCard *)p)->flash = 0;
+    ((ScoreCard *)p)->burst = 0;
+    __construct_array(((ScoreCard *)p)->before[0], (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
+    __construct_array(((ScoreCard *)p)->after[0], (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
     __construct_array(((ScoreCard *)p)->obj810, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
     __construct_array(((ScoreCard *)p)->objA10, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
     __construct_array(((ScoreCard *)p)->objC10, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
     ((ScoreCard *)p)->unkE30 = 1;
-    ((ScoreCard *)p)->unkE50 = 1;
-    ((u8 *)p)[0xE34] = 0;
-    ((u8 *)p)[0xE4C] = 0;
-    ((ScoreCard *)p)->unkE54 = 0;
-    ((u8 *)p)[0xE58] = 0;
-    ((u8 *)p)[0xE59] = 0;
-    ((ScoreCard *)p)->unk600 = 0;
-    ((ScoreCard *)p)->unk604 = 0;
-    ((ScoreCard *)p)->unk7F0 = 0;
-    ((ScoreCard *)p)->unk7F4 = 0;
-    ((ScoreCard *)p)->unk800 = 0;
+    ((ScoreCard *)p)->side = 1;
+    ((ScoreCard *)p)->unkE34 = 0;
+    ((ScoreCard *)p)->runs = 0;
+    ((ScoreCard *)p)->wait = 0;
+    ((ScoreCard *)p)->sounds[0] = 0;
+    ((ScoreCard *)p)->sounds[1] = 0;
+    ((ScoreCard *)p)->beforeDigit[0][0] = 0;
+    ((ScoreCard *)p)->beforeDigit[0][1] = 0;
+    ((ScoreCard *)p)->afterDigit[0][0] = 0;
+    ((ScoreCard *)p)->afterDigit[0][1] = 0;
+    ((ScoreCard *)p)->logo[0] = 0;
     for (j = 0; j < 4; j++) {
         *(s32 *)((u8 *)p + 0x9F0 + j * 4) = 0;
         *(s32 *)((u8 *)p + 0xBF0 + j * 4) = 0;
         *(s32 *)((u8 *)p + 0xDF0 + j * 4) = 0;
         *(s32 *)((u8 *)p + 0xE10 + j * 4) = 0;
     }
-    ((ScoreCard *)p)->unkE38 = 0;
-    ((ScoreCard *)p)->unkE40 = 0;
-    *(s16 *)((u8 *)&((ScoreCard *)p)->unkE48) = 0;
-    ((u8 *)p)[0xE5A] = 0;
-    ((ScoreCard *)p)->unk608 = 0;
-    ((ScoreCard *)p)->unk60C = 0;
-    ((ScoreCard *)p)->unk7F8 = 0;
-    ((ScoreCard *)p)->unk7FC = 0;
-    ((ScoreCard *)p)->unk804 = 0;
+    ((ScoreCard *)p)->team[0] = 0;
+    ((ScoreCard *)p)->teamData[0] = 0;
+    ((ScoreCard *)p)->score[0] = 0;
+    ((ScoreCard *)p)->digitSound[0] = 0;
+    ((ScoreCard *)p)->beforeDigit[1][0] = 0;
+    ((ScoreCard *)p)->beforeDigit[1][1] = 0;
+    ((ScoreCard *)p)->afterDigit[1][0] = 0;
+    ((ScoreCard *)p)->afterDigit[1][1] = 0;
+    ((ScoreCard *)p)->logo[1] = 0;
     for (j = 0; j < 4; j++) {
         *(s32 *)((u8 *)p + 0xA00 + j * 4) = 0;
         *(s32 *)((u8 *)p + 0xC00 + j * 4) = 0;
         *(s32 *)((u8 *)p + 0xE00 + j * 4) = 0;
         *(s32 *)((u8 *)p + 0xE20 + j * 4) = 0;
     }
-    ((ScoreCard *)p)->unkE3C = 0;
-    ((ScoreCard *)p)->unkE44 = 0;
-    *(s16 *)((u8 *)&((ScoreCard *)p)->unkE4A) = 0;
-    ((u8 *)p)[0xE5B] = 0;
+    ((ScoreCard *)p)->team[1] = 0;
+    ((ScoreCard *)p)->teamData[1] = 0;
+    ((ScoreCard *)p)->score[1] = 0;
+    ((ScoreCard *)p)->digitSound[1] = 0;
     return p;
 }
 void ScoreCard_BuildLogos(void *card);
@@ -280,56 +274,56 @@ void ScoreCard_BuildEffects(void *card);
 void ScoreCard_Start(u8 *self, s32 a, s32 b) {
     u32 v;
 
-    ((ScoreCard *)self)->unk404 = a;
-    ((ScoreCard *)self)->unk600 = 0;
-    ((ScoreCard *)self)->unk604 = 0;
-    ((ScoreCard *)self)->unk7F0 = 0;
-    ((ScoreCard *)self)->unk7F4 = 0;
-    ((ScoreCard *)self)->unk608 = 0;
-    ((ScoreCard *)self)->unk60C = 0;
-    ((ScoreCard *)self)->unk7F8 = 0;
-    ((ScoreCard *)self)->unk7FC = 0;
+    ((ScoreCard *)self)->mode = a;
+    ((ScoreCard *)self)->beforeDigit[0][0] = 0;
+    ((ScoreCard *)self)->beforeDigit[0][1] = 0;
+    ((ScoreCard *)self)->afterDigit[0][0] = 0;
+    ((ScoreCard *)self)->afterDigit[0][1] = 0;
+    ((ScoreCard *)self)->beforeDigit[1][0] = 0;
+    ((ScoreCard *)self)->beforeDigit[1][1] = 0;
+    ((ScoreCard *)self)->afterDigit[1][0] = 0;
+    ((ScoreCard *)self)->afterDigit[1][1] = 0;
     Screen_AttachNode(((ScoreCard *)self)->obj40, (void *)GameRoot_GetCardLayer());
     Screen_AttachNode(((ScoreCard *)self)->obj140, (void *)((self + 0x40)));
-    *(u8 **)((u8 *)&((ScoreCard *)self)->unk400) = self + 0x40;
-    ((ScoreCard *)self)->unkE38 = **(u8 **)((u8 *)lbl_1_bss_12068 + 8);
-    ((ScoreCard *)self)->unkE3C = **(u8 **)((u8 *)lbl_1_bss_12068 + 0xC);
-    *(u8 **)((u8 *)&((ScoreCard *)self)->unkE40) = *(u8 **)((u8 *)lbl_1_bss_12068 + 8);
-    *(u8 **)((u8 *)&((ScoreCard *)self)->unkE44) = *(u8 **)((u8 *)lbl_1_bss_12068 + 0xC);
+    *(u8 **)&((ScoreCard *)self)->heap = self + 0x40;
+    ((ScoreCard *)self)->team[0] = **(u8 **)((u8 *)lbl_1_bss_12068 + 8);
+    ((ScoreCard *)self)->team[1] = **(u8 **)((u8 *)lbl_1_bss_12068 + 0xC);
+    ((ScoreCard *)self)->teamData[0] = *(u8 **)((u8 *)lbl_1_bss_12068 + 8);
+    ((ScoreCard *)self)->teamData[1] = *(u8 **)((u8 *)lbl_1_bss_12068 + 0xC);
     if (gMatch->bottom != 0) {
-        ((ScoreCard *)self)->unkE48 = (*(u8 **)((u8 *)lbl_1_bss_12068 + 8))[0x803];
-        ((ScoreCard *)self)->unkE4A = (*(u8 **)((u8 *)lbl_1_bss_12068 + 0xC))[0x803];
-        ((ScoreCard *)self)->unkE50 = 1;
-        if (gMatch->unk59 != 0) {
-            ((ScoreCard *)self)->unkE4A = ((ScoreCard *)self)->unkE4A - b;
+        ((ScoreCard *)self)->score[0] = (*(u8 **)((u8 *)lbl_1_bss_12068 + 8))[0x803];
+        ((ScoreCard *)self)->score[1] = (*(u8 **)((u8 *)lbl_1_bss_12068 + 0xC))[0x803];
+        ((ScoreCard *)self)->side = 1;
+        if (gMatch->walkOff != 0) {
+            ((ScoreCard *)self)->score[1] = ((ScoreCard *)self)->score[1] - b;
         }
     } else {
-        ((ScoreCard *)self)->unkE48 = (*(u8 **)((u8 *)lbl_1_bss_12068 + 8))[0x803];
-        ((ScoreCard *)self)->unkE4A = (*(u8 **)((u8 *)lbl_1_bss_12068 + 0xC))[0x803];
-        ((ScoreCard *)self)->unkE50 = 0;
+        ((ScoreCard *)self)->score[0] = (*(u8 **)((u8 *)lbl_1_bss_12068 + 8))[0x803];
+        ((ScoreCard *)self)->score[1] = (*(u8 **)((u8 *)lbl_1_bss_12068 + 0xC))[0x803];
+        ((ScoreCard *)self)->side = 0;
     }
     *(u16 *)(self + 0xE48) = *(u16 *)(self + 0xE48) > 0x63 ? 0x63 : *(u16 *)(self + 0xE48);
     *(u16 *)(self + 0xE4A) = *(u16 *)(self + 0xE4A) > 0x63 ? 0x63 : *(u16 *)(self + 0xE4A);
-    if (((ScoreCard *)self)->unk404 == 0) {
-        self[0xE4C] = 0;
-        ((ScoreCard *)self)->unk408 = 1;
+    if (((ScoreCard *)self)->mode == 0) {
+        ((ScoreCard *)self)->runs = 0;
+        ((ScoreCard *)self)->state = 1;
     } else {
-        self[0xE4C] = b;
-        ((ScoreCard *)self)->unk408 = 0;
+        ((ScoreCard *)self)->runs = b;
+        ((ScoreCard *)self)->state = 0;
     }
-    ((ScoreCard *)self)->unk40C = 0.0f;
-    *(void **)(self + 0x410) = FileData_LoadTexture(FILE_env_bigscore, 0x40000020);
-    *(void **)(self + 0x414) = FileData_LoadPalette(FILE_env_bigscore, 0x40040260);
+    ((ScoreCard *)self)->time = 0.0f;
+    ((ScoreCard *)self)->texture = FileData_LoadTexture(FILE_env_bigscore, 0x40000020);
+    ((ScoreCard *)self)->palette = FileData_LoadPalette(FILE_env_bigscore, 0x40040260);
     ((void (*)(u8 *))ScoreCard_BuildLogos)(self);
     ((void (*)(u8 *))ScoreCard_BuildEffects)(self);
     if (gMatch->phase == 6) {
         ScoreCard_SetOldScore(self, *(u16 *)(self + 0xE48), *(u16 *)(self + 0xE4A));
         ScoreCard_SetNewScore(self, *(u16 *)(self + 0xE48), *(u16 *)(self + 0xE4A));
     }
-    self[0xE58] = 0;
-    self[0xE59] = 0;
-    self[0xE5A] = 0;
-    self[0xE5B] = 0;
+    ((ScoreCard *)self)->sounds[0] = 0;
+    ((ScoreCard *)self)->sounds[1] = 0;
+    ((ScoreCard *)self)->digitSound[0] = 0;
+    ((ScoreCard *)self)->digitSound[1] = 0;
 }
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -361,13 +355,13 @@ extern "C" void ScoreCard_FreeParts(void *card) {
     s32 i;
     s32 j;
     for (i = 0; i < 2; i++) {
-        DROP_8DAF4(self->logo[i]);
+        DROP_8DAF4(((Quad8DAF4 *)((ScoreCard *)self)->logo[i]));
     }
     for (i = 0; i < 2; i++) {
-        DROP_8DAF4(self->beforeDigit[i][0]);
-        DROP_8DAF4(self->beforeDigit[i][1]);
-        DROP_8DAF4(self->afterDigit[i][0]);
-        DROP_8DAF4(self->afterDigit[i][1]);
+        DROP_8DAF4(((Quad8DAF4 *)((ScoreCard *)self)->beforeDigit[i][0]));
+        DROP_8DAF4(((Quad8DAF4 *)((ScoreCard *)self)->beforeDigit[i][1]));
+        DROP_8DAF4(((Quad8DAF4 *)((ScoreCard *)self)->afterDigit[i][0]));
+        DROP_8DAF4(((Quad8DAF4 *)((ScoreCard *)self)->afterDigit[i][1]));
         for (j = 0; j < 4; j++) {
             DROP_8DAF4(self->logoLight[i][j]);
             DROP_8DAF4(self->sparkRay[i][j]);
@@ -375,9 +369,9 @@ extern "C" void ScoreCard_FreeParts(void *card) {
             DROP_8DAF4(self->ringSmall[i][j]);
         }
     }
-    DROP_8DAF4(self->flash);
-    DROP_8DAF4(self->burst);
-    self->state = 4;
+    DROP_8DAF4(((Quad8DAF4 *)((ScoreCard *)self)->flash));
+    DROP_8DAF4(((Quad8DAF4 *)((ScoreCard *)self)->burst));
+    ((ScoreCard *)self)->state = 4;
 }
 #pragma cplusplus reset
 #pragma opt_propagation reset
@@ -391,8 +385,8 @@ void *ScoreCard_Destroy(u8 *self, s32 deleting) {
         __destroy_arr(((ScoreCard *)self)->objC10, Node3D_Destroy, 0xF0, 2);
         __destroy_arr(((ScoreCard *)self)->objA10, Node3D_Destroy, 0xF0, 2);
         __destroy_arr(((ScoreCard *)self)->obj810, Node3D_Destroy, 0xF0, 2);
-        __destroy_arr(((ScoreCard *)self)->obj610, Node3D_Destroy, 0xF0, 2);
-        __destroy_arr(((ScoreCard *)self)->obj420, Node3D_Destroy, 0xF0, 2);
+        __destroy_arr(((ScoreCard *)self)->after[0], Node3D_Destroy, 0xF0, 2);
+        __destroy_arr(((ScoreCard *)self)->before[0], Node3D_Destroy, 0xF0, 2);
         Camera_Destroy(((ScoreCard *)self)->obj140, -1);
         Scene_Destroy(((ScoreCard *)self)->obj40, -1);
         UpdateTask_Destroy(self, 0);
@@ -488,7 +482,7 @@ static inline f32 progress8DF28(Card8DF28 *self, f32 start, f32 end) {
     if (length < 0.0f) {
         length = 0.0f;
     }
-    past = self->time - start;
+    past = ((ScoreCard *)self)->time - start;
     if (past < 0.0f) {
         past = 0.0f;
     }
@@ -505,129 +499,129 @@ void ScoreCard_UpdateMotion(u8 *card) {
     f32 c;
     s32 i;
     u8 *q;
-    switch (self->state) {
+    switch (((ScoreCard *)self)->state) {
     case 0:
-        ScoreCard_SetOldScore(self, self->score[0], self->score[1]);
-        ScoreCard_SetNewScore(self, self->score[0], self->score[1]);
-        self->state = 1;
+        ScoreCard_SetOldScore(self, ((ScoreCard *)self)->score[0], ((ScoreCard *)self)->score[1]);
+        ScoreCard_SetNewScore(self, ((ScoreCard *)self)->score[0], ((ScoreCard *)self)->score[1]);
+        ((ScoreCard *)self)->state = 1;
     case 1:
-        self->wait = 0;
-        self->state = 2;
+        ((ScoreCard *)self)->wait = 0;
+        ((ScoreCard *)self)->state = 2;
     case 2:
-        if (++self->wait > 5) {
-            self->state = 3;
+        if (++((ScoreCard *)self)->wait > 5) {
+            ((ScoreCard *)self)->state = 3;
         }
         break;
     case 3:
-        self->time += 1.0f;
-        if (self->mode == 0) {
+        ((ScoreCard *)self)->time += 1.0f;
+        if (((ScoreCard *)self)->mode == 0) {
             a = progress8DF28(self, 0.0f, 15.0f);
-            Node_SetAlphaTree(self->logo[0], a);
-            Node_SetAlphaTree(self->logo[1], a);
+            Node_SetAlphaTree(((void *)((ScoreCard *)self)->logo[0]), a);
+            Node_SetAlphaTree(((void *)((ScoreCard *)self)->logo[1]), a);
             a = progress8DF28(self, 0.0f, 8.0f);
-            if (0.0f != a && self->sounds[0] == 0) {
+            if (0.0f != a && ((ScoreCard *)self)->sounds[0] == 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x2051);
-                self->sounds[0] = 1;
+                ((ScoreCard *)self)->sounds[0] = 1;
             }
-            Node_SetAlphaTree(&self->logoPlace[0], a);
+            Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->obj810, a);
             Node_SetAlphaTree(&self->logoPlace[1], a);
             b = progress8DF28(self, 8.0f, 15.0f);
             if (b > 0.0f) {
-                Node_SetAlphaTree(&self->logoPlace[0], 1.0f - b);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->obj810, 1.0f - b);
                 Node_SetAlphaTree(&self->logoPlace[1], 1.0f - b);
             }
             a = progress8DF28(self, 15.0f, 30.0f);
-            Node3D_SetUniformScale(&self->before[0], 3.0f - 2.2f * a);
-            Node_SetAlphaTree(&self->before[0], a);
+            Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->before[0], 3.0f - 2.2f * a);
+            Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->before[0], a);
             a = progress8DF28(self, 30.0f, 50.0f);
             if (a > 0.0f) {
-                Node3D_SetUniformScale(&self->before[0], 0.8f + 0.2f * a);
+                Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->before[0], 0.8f + 0.2f * a);
             }
             a = progress8DF28(self, 20.0f, 35.0f);
-            Node3D_SetUniformScale(&self->after[0], 3.0f - 2.2f * a);
-            Node_SetAlphaTree(&self->after[0], a);
+            Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->after[0], 3.0f - 2.2f * a);
+            Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->after[0], a);
             b = progress8DF28(self, 35.0f, 40.0f);
             if (b > 0.0f) {
-                if (self->digitSound[0] == 0) {
+                if (((ScoreCard *)self)->digitSound[0] == 0) {
                     Sound_PlayEffect(Engine_GetSound(), 0x2052);
-                    self->digitSound[0] = 1;
+                    ((ScoreCard *)self)->digitSound[0] = 1;
                 }
-                Node3D_SetUniformScale(&self->after[0], 0.8f + 0.2f * b);
-                Node_SetAlphaTree(&self->after[0], 1.0f - b);
+                Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->after[0], 0.8f + 0.2f * b);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->after[0], 1.0f - b);
             }
             a = progress8DF28(self, 40.0f, 50.0f);
             if (a > 0.0f) {
-                Node3D_SetUniformScale(&self->after[0], 1.0f + 0.2f * a);
-                Node_SetAlphaTree(&self->after[0], a);
+                Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->after[0], 1.0f + 0.2f * a);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->after[0], a);
             }
             b = progress8DF28(self, 50.0f, 60.0f);
             if (b > 0.0f) {
-                Node3D_SetUniformScale(&self->after[0], 1.2f - 0.2f * b);
-                Node_SetAlphaTree(&self->after[0], 1.0f - b);
+                Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->after[0], 1.2f - 0.2f * b);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->after[0], 1.0f - b);
             }
             b = progress8DF28(self, 10.0f, 60.0f);
-            Node3D_SetUniformScale(&self->ring[0], 3.0f * (1.0f - b));
-            Node3D_SetUniformScale(&self->spark[0], 3.0f * (1.0f - b));
-            Node3D_SetRotationZ(&self->spark[0], Angle_WrapOnce(3.1415927f * (-180.0f * b) / 180.0f));
+            Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->objC10, 3.0f * (1.0f - b));
+            Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->objA10, 3.0f * (1.0f - b));
+            Node3D_SetRotationZ((Part8DF28 *)((ScoreCard *)self)->objA10, Angle_WrapOnce(3.1415927f * (-180.0f * b) / 180.0f));
             a = progress8DF28(self, 20.0f, 40.0f);
-            Node_SetAlphaTree(&self->ring[0], a);
-            Node_SetAlphaTree(&self->spark[0], a);
+            Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->objC10, a);
+            Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->objA10, a);
             b = progress8DF28(self, 40.0f, 60.0f);
             if (b > 0.0f) {
-                Node_SetAlphaTree(&self->ring[0], 1.0f - b);
-                Node_SetAlphaTree(&self->spark[0], 1.0f - b);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->objC10, 1.0f - b);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->objA10, 1.0f - b);
             }
             a = progress8DF28(self, 50.0f, 60.0f);
-            Node_SetAlpha(self->flash + 0x160, a);
-            Node_SetAlpha(self->flash + 0x160, a);
+            Node_SetAlpha((u8 *)((ScoreCard *)self)->flash + 0x160, a);
+            Node_SetAlpha((u8 *)((ScoreCard *)self)->flash + 0x160, a);
             a = progress8DF28(self, 60.0f, 70.0f);
-            q = self->burst;
+            q = (u8 *)((ScoreCard *)self)->burst;
             *(f32 *)(q + 0x1C0) = 1.0f + 0.2f * a;
             Node3D_SetChanged(q + 0x160, 1);
-            q = self->burst;
+            q = (u8 *)((ScoreCard *)self)->burst;
             *(f32 *)(q + 0x1C4) = 1.0f + 0.2f * a;
             Node3D_SetChanged(q + 0x160, 1);
-            Node_SetAlpha(self->burst + 0x160, a);
-            Node_SetAlpha(self->burst + 0x160, a);
+            Node_SetAlpha((u8 *)((ScoreCard *)self)->burst + 0x160, a);
+            Node_SetAlpha((u8 *)((ScoreCard *)self)->burst + 0x160, a);
             b = progress8DF28(self, 70.0f, 80.0f);
             if (b > 0.0f) {
-                q = self->burst;
+                q = (u8 *)((ScoreCard *)self)->burst;
                 *(f32 *)(q + 0x1C0) = 1.2f - 0.2f * b;
                 Node3D_SetChanged(q + 0x160, 1);
-                q = self->burst;
+                q = (u8 *)((ScoreCard *)self)->burst;
                 *(f32 *)(q + 0x1C4) = 1.2f - 0.2f * b;
                 Node3D_SetChanged(q + 0x160, 1);
-                Node_SetAlpha(self->burst + 0x160, 1.0f - b);
-                Node_SetAlpha(self->burst + 0x160, 1.0f - b);
+                Node_SetAlpha((u8 *)((ScoreCard *)self)->burst + 0x160, 1.0f - b);
+                Node_SetAlpha((u8 *)((ScoreCard *)self)->burst + 0x160, 1.0f - b);
             }
             a = progress8DF28(self, 65.0f, 80.0f);
-            Node3D_SetUniformScale(&self->before[1], 3.0f - 2.2f * a);
-            Node_SetAlphaTree(&self->before[1], a);
+            Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->before[1], 3.0f - 2.2f * a);
+            Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->before[1], a);
             a = progress8DF28(self, 80.0f, 100.0f);
             if (a > 0.0f) {
-                Node3D_SetUniformScale(&self->before[1], 0.8f + 0.2f * a);
+                Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->before[1], 0.8f + 0.2f * a);
             }
             a = progress8DF28(self, 70.0f, 85.0f);
-            Node3D_SetUniformScale(&self->after[1], 3.0f - 2.2f * a);
-            Node_SetAlphaTree(&self->after[1], a);
+            Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->after[1], 3.0f - 2.2f * a);
+            Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->after[1], a);
             b = progress8DF28(self, 85.0f, 90.0f);
             if (b > 0.0f) {
-                if (self->digitSound[1] == 0) {
+                if (((ScoreCard *)self)->digitSound[1] == 0) {
                     Sound_PlayEffect(Engine_GetSound(), 0x2052);
-                    self->digitSound[1] = 1;
+                    ((ScoreCard *)self)->digitSound[1] = 1;
                 }
-                Node3D_SetUniformScale(&self->after[1], 0.8f + 0.2f * b);
-                Node_SetAlphaTree(&self->after[1], 1.0f - b);
+                Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->after[1], 0.8f + 0.2f * b);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->after[1], 1.0f - b);
             }
             a = progress8DF28(self, 90.0f, 100.0f);
             if (a > 0.0f) {
-                Node3D_SetUniformScale(&self->after[1], 1.0f + 0.2f * a);
-                Node_SetAlphaTree(&self->after[1], a);
+                Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->after[1], 1.0f + 0.2f * a);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->after[1], a);
             }
             b = progress8DF28(self, 100.0f, 110.0f);
             if (b > 0.0f) {
-                Node3D_SetUniformScale(&self->after[1], 1.2f - 0.2f * b);
-                Node_SetAlphaTree(&self->after[1], 1.0f - b);
+                Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->after[1], 1.2f - 0.2f * b);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->after[1], 1.0f - b);
             }
             b = progress8DF28(self, 60.0f, 110.0f);
             Node3D_SetUniformScale(&self->ring[1], 3.0f * (1.0f - b));
@@ -643,115 +637,115 @@ void ScoreCard_UpdateMotion(u8 *card) {
             }
         } else {
             a = progress8DF28(self, 0.0f, 15.0f);
-            Node_SetAlphaTree(self->logo[0], a);
-            Node_SetAlphaTree(self->logo[1], a);
+            Node_SetAlphaTree(((void *)((ScoreCard *)self)->logo[0]), a);
+            Node_SetAlphaTree(((void *)((ScoreCard *)self)->logo[1]), a);
             a = progress8DF28(self, 0.0f, 8.0f);
-            if (0.0f != a && self->sounds[0] == 0) {
+            if (0.0f != a && ((ScoreCard *)self)->sounds[0] == 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x2056);
-                self->sounds[0] = 1;
+                ((ScoreCard *)self)->sounds[0] = 1;
             }
-            Node_SetAlphaTree(&self->logoPlace[0], a);
+            Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->obj810, a);
             Node_SetAlphaTree(&self->logoPlace[1], a);
             b = progress8DF28(self, 8.0f, 15.0f);
             if (b > 0.0f) {
-                Node_SetAlphaTree(&self->logoPlace[0], 1.0f - b);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->obj810, 1.0f - b);
                 Node_SetAlphaTree(&self->logoPlace[1], 1.0f - b);
             }
             a = progress8DF28(self, 15.0f, 40.0f);
-            Node_SetAlpha(self->flash + 0x160, a);
+            Node_SetAlpha((u8 *)((ScoreCard *)self)->flash + 0x160, a);
             for (i = 0; i < 2; i++) {
-                Node_SetAlphaTree(&self->before[i], a);
-                Node_SetAlphaTree(&self->before[i], a);
-                Node3D_SetUniformScale(&self->before[i], 1.0f);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->before[i], a);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->before[i], a);
+                Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->before[i], 1.0f);
             }
             a = progress8DF28(self, 40.0f, 50.0f);
-            if (0.0f != a && self->sounds[1] == 0) {
+            if (0.0f != a && ((ScoreCard *)self)->sounds[1] == 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x2057);
-                self->sounds[1] = 1;
+                ((ScoreCard *)self)->sounds[1] = 1;
             }
-            q = self->burst;
+            q = (u8 *)((ScoreCard *)self)->burst;
             *(f32 *)(q + 0x1C0) = 1.0f + 0.2f * a;
             Node3D_SetChanged(q + 0x160, 1);
-            q = self->burst;
+            q = (u8 *)((ScoreCard *)self)->burst;
             *(f32 *)(q + 0x1C4) = 1.0f + 0.2f * a;
             Node3D_SetChanged(q + 0x160, 1);
-            Node_SetAlpha(self->burst + 0x160, a);
+            Node_SetAlpha((u8 *)((ScoreCard *)self)->burst + 0x160, a);
             for (i = 0; i < 2; i++) {
-                Node3D_SetUniformScale(&self->after[i], 1.0f + 0.2f * a);
-                Node_SetAlphaTree(&self->after[i], a);
+                Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->after[i], 1.0f + 0.2f * a);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->after[i], a);
             }
             c = progress8DF28(self, 50.0f, 60.0f);
             if (c > 0.0f) {
-                q = self->burst;
+                q = (u8 *)((ScoreCard *)self)->burst;
                 *(f32 *)(q + 0x1C0) = 1.2f - 0.2f * c;
                 Node3D_SetChanged(q + 0x160, 1);
-                q = self->burst;
+                q = (u8 *)((ScoreCard *)self)->burst;
                 *(f32 *)(q + 0x1C4) = 1.2f - 0.2f * c;
                 Node3D_SetChanged(q + 0x160, 1);
-                Node_SetAlpha(self->burst + 0x160, 1.0f - c);
+                Node_SetAlpha((u8 *)((ScoreCard *)self)->burst + 0x160, 1.0f - c);
                 for (i = 0; i < 2; i++) {
-                    Node3D_SetUniformScale(&self->after[i], 1.2f - 0.2f * c);
-                    Node_SetAlphaTree(&self->after[i], 1.0f - c);
+                    Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->after[i], 1.2f - 0.2f * c);
+                    Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->after[i], 1.0f - c);
                 }
-                Node_SetAlphaTree(&self->before[self->side], 1.0f - c);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->before[((ScoreCard *)self)->side], 1.0f - c);
             }
-            if (self->time >= 60.0f && self->time <= 61.0f) {
-                if (self->side == 0) {
-                    ScoreCard_SetOldScore(self, self->score[0] + self->runs, self->score[1]);
-                    ScoreCard_SetNewScore(self, self->score[0] + self->runs, self->score[1]);
+            if (((ScoreCard *)self)->time >= 60.0f && ((ScoreCard *)self)->time <= 61.0f) {
+                if (((ScoreCard *)self)->side == 0) {
+                    ScoreCard_SetOldScore(self, ((ScoreCard *)self)->score[0] + ((ScoreCard *)self)->runs, ((ScoreCard *)self)->score[1]);
+                    ScoreCard_SetNewScore(self, ((ScoreCard *)self)->score[0] + ((ScoreCard *)self)->runs, ((ScoreCard *)self)->score[1]);
                 } else {
-                    ScoreCard_SetOldScore(self, self->score[0], self->score[1] + self->runs);
-                    ScoreCard_SetNewScore(self, self->score[0], self->score[1] + self->runs);
+                    ScoreCard_SetOldScore(self, ((ScoreCard *)self)->score[0], ((ScoreCard *)self)->score[1] + ((ScoreCard *)self)->runs);
+                    ScoreCard_SetNewScore(self, ((ScoreCard *)self)->score[0], ((ScoreCard *)self)->score[1] + ((ScoreCard *)self)->runs);
                 }
             }
             a = progress8DF28(self, 60.0f, 75.0f);
             if (a > 0.0f) {
-                Node3D_SetUniformScale(&self->before[self->side], 3.0f - 2.2f * a);
-                Node_SetAlphaTree(&self->before[self->side], a);
+                Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->before[((ScoreCard *)self)->side], 3.0f - 2.2f * a);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->before[((ScoreCard *)self)->side], a);
             }
             a = progress8DF28(self, 75.0f, 95.0f);
             if (a > 0.0f) {
-                Node3D_SetUniformScale(&self->before[self->side], 0.8f + 0.2f * a);
+                Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->before[((ScoreCard *)self)->side], 0.8f + 0.2f * a);
             }
             a = progress8DF28(self, 65.0f, 80.0f);
             if (a > 0.0f) {
-                Node3D_SetUniformScale(&self->after[self->side], 3.0f - 2.2f * a);
-                Node_SetAlphaTree(&self->after[self->side], a);
+                Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->after[((ScoreCard *)self)->side], 3.0f - 2.2f * a);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->after[((ScoreCard *)self)->side], a);
             }
             c = progress8DF28(self, 80.0f, 85.0f);
             if (c > 0.0f) {
-                Node3D_SetUniformScale(&self->after[self->side], 0.8f + 0.2f * c);
-                Node_SetAlphaTree(&self->after[self->side], 1.0f - c);
+                Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->after[((ScoreCard *)self)->side], 0.8f + 0.2f * c);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->after[((ScoreCard *)self)->side], 1.0f - c);
             }
             a = progress8DF28(self, 85.0f, 95.0f);
             if (a > 0.0f) {
-                if (self->digitSound[self->side] == 0) {
+                if (((ScoreCard *)self)->digitSound[((ScoreCard *)self)->side] == 0) {
                     Sound_PlayEffect(Engine_GetSound(), 0x2058);
-                    self->digitSound[self->side] = 1;
+                    ((ScoreCard *)self)->digitSound[((ScoreCard *)self)->side] = 1;
                 }
-                Node3D_SetUniformScale(&self->after[self->side], 1.0f + 0.2f * a);
-                Node_SetAlphaTree(&self->after[self->side], a);
+                Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->after[((ScoreCard *)self)->side], 1.0f + 0.2f * a);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->after[((ScoreCard *)self)->side], a);
             }
             c = progress8DF28(self, 95.0f, 105.0f);
             if (c > 0.0f) {
-                Node3D_SetUniformScale(&self->after[self->side], 1.2f - 0.2f * c);
-                Node_SetAlphaTree(&self->after[self->side], 1.0f - c);
+                Node3D_SetUniformScale((Part8DF28 *)((ScoreCard *)self)->after[((ScoreCard *)self)->side], 1.2f - 0.2f * c);
+                Node_SetAlphaTree((Part8DF28 *)((ScoreCard *)self)->after[((ScoreCard *)self)->side], 1.0f - c);
             }
             c = progress8DF28(self, 55.0f, 105.0f);
-            Node3D_SetUniformScale(&self->ring[self->side], 3.0f * (1.0f - c));
-            Node3D_SetUniformScale(&self->spark[self->side], 3.0f * (1.0f - c));
-            Node3D_SetRotationZ(&self->spark[self->side], Angle_WrapOnce(3.1415927f * (-180.0f * c) / 180.0f));
+            Node3D_SetUniformScale(&self->ring[((ScoreCard *)self)->side], 3.0f * (1.0f - c));
+            Node3D_SetUniformScale(&self->spark[((ScoreCard *)self)->side], 3.0f * (1.0f - c));
+            Node3D_SetRotationZ(&self->spark[((ScoreCard *)self)->side], Angle_WrapOnce(3.1415927f * (-180.0f * c) / 180.0f));
             a = progress8DF28(self, 65.0f, 85.0f);
-            Node_SetAlphaTree(&self->ring[self->side], a);
-            Node_SetAlphaTree(&self->spark[self->side], a);
+            Node_SetAlphaTree(&self->ring[((ScoreCard *)self)->side], a);
+            Node_SetAlphaTree(&self->spark[((ScoreCard *)self)->side], a);
             c = progress8DF28(self, 85.0f, 105.0f);
             if (c > 0.0f) {
-                Node_SetAlphaTree(&self->ring[self->side], 1.0f - c);
-                Node_SetAlphaTree(&self->spark[self->side], 1.0f - c);
+                Node_SetAlphaTree(&self->ring[((ScoreCard *)self)->side], 1.0f - c);
+                Node_SetAlphaTree(&self->spark[((ScoreCard *)self)->side], 1.0f - c);
             }
         }
-        if (self->time > 120.0f) {
-            self->state = 4;
+        if (((ScoreCard *)self)->time > 120.0f) {
+            ((ScoreCard *)self)->state = 4;
         }
         break;
     }
@@ -832,20 +826,20 @@ void ScoreCard_BuildEffects(void *card) {
     void *texture;
     void *palette;
     f32 x;
-    if (self->flash == 0) {
-        self->flash = TexQuad_New(self->heap, self->texture, self->palette, 0x12,
+    if ((u8 *)((ScoreCard *)self)->flash == 0) {
+        *(u8 **)&((ScoreCard *)self)->flash = TexQuad_New(((void *)((ScoreCard *)self)->heap), ((void *)((ScoreCard *)self)->texture), ((void *)((ScoreCard *)self)->palette), 0x12,
                 copyColor8F80C(&cornerD, color8F80C(&d, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerC, color8F80C(&c, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerB, color8F80C(&b, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerA, color8F80C(&a, 1.0f, 1.0f, 1.0f, 1.0f)));
-        TexQuad_SetSize(self->flash, 126.0f, 64.0f);
-        TexQuad_SetUV(self->flash, 0.0f, 0.8f, 0.1f, 1.0f);
-        setNode8F80C(self->flash, 0x1A0, 0.0f);
-        setNode8F80C(self->flash, 0x1A4, 51.0f);
+        TexQuad_SetSize(((u8 *)((ScoreCard *)self)->flash), 126.0f, 64.0f);
+        TexQuad_SetUV(((u8 *)((ScoreCard *)self)->flash), 0.0f, 0.8f, 0.1f, 1.0f);
+        setNode8F80C(((u8 *)((ScoreCard *)self)->flash), 0x1A0, 0.0f);
+        setNode8F80C(((u8 *)((ScoreCard *)self)->flash), 0x1A4, 51.0f);
     }
-    Node_SetAlpha(self->flash + 0x160, 0.0f);
+    Node_SetAlpha((u8 *)((ScoreCard *)self)->flash + 0x160, 0.0f);
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->spark[i], (void *)self->heap);
+        Screen_AttachNode(&self->spark[i], (void *)(void *)((ScoreCard *)self)->heap);
         x = i == 0 ? -166.0f : 166.0f;
         Node3D_SetX(&self->spark[i], x);
         Node3D_SetY(&self->spark[i], 51.0f);
@@ -869,7 +863,7 @@ void ScoreCard_BuildEffects(void *card) {
         Node_SetAlphaTree(&self->spark[i], 0.0f);
     }
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->ring[i], (void *)self->heap);
+        Screen_AttachNode(&self->ring[i], (void *)(void *)((ScoreCard *)self)->heap);
         x = i == 0 ? -166.0f : 166.0f;
         Node3D_SetX(&self->ring[i], x);
         Node3D_SetY(&self->ring[i], 51.0f);
@@ -910,66 +904,66 @@ void ScoreCard_BuildEffects(void *card) {
         Node_SetAlphaTree(&self->ring[i], 0.0f);
     }
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->before[i], (void *)self->heap);
+        Screen_AttachNode((Part8F80C *)((ScoreCard *)self)->before[i], (void *)(void *)((ScoreCard *)self)->heap);
         x = i == 0 ? -166.0f : 166.0f;
-        Node3D_SetX(&self->before[i], x);
-        Node3D_SetY(&self->before[i], 51.0f);
-        if (self->beforeDigit[i][0] == 0) {
+        Node3D_SetX((Part8F80C *)((ScoreCard *)self)->before[i], x);
+        Node3D_SetY((Part8F80C *)((ScoreCard *)self)->before[i], 51.0f);
+        if (((ScoreCard *)self)->beforeDigit[i][0] == 0) {
             Color8F80C d, c, b, a;
-            self->beforeDigit[i][0] = TexQuad_New(&self->before[i], self->texture, self->palette, 0x12,
+            *(u8 **)&((ScoreCard *)self)->beforeDigit[i][0] = TexQuad_New((Part8F80C *)((ScoreCard *)self)->before[i], ((void *)((ScoreCard *)self)->texture), ((void *)((ScoreCard *)self)->palette), 0x12,
                 copyColor8F80C(&cornerD, color8F80C(&d, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerC, color8F80C(&c, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerB, color8F80C(&b, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerA, color8F80C(&a, 1.0f, 1.0f, 1.0f, 1.0f)));
-            TexQuad_SetIgnoreParent(self->beforeDigit[i][0], 0);
+            TexQuad_SetIgnoreParent(((u8 *)((ScoreCard *)self)->beforeDigit[i][0]), 0);
         }
-        if (self->beforeDigit[i][1] == 0) {
+        if (((ScoreCard *)self)->beforeDigit[i][1] == 0) {
             Color8F80C d, c, b, a;
-            self->beforeDigit[i][1] = TexQuad_New(&self->before[i], self->texture, self->palette, 0x12,
+            *(u8 **)&((ScoreCard *)self)->beforeDigit[i][1] = TexQuad_New((Part8F80C *)((ScoreCard *)self)->before[i], ((void *)((ScoreCard *)self)->texture), ((void *)((ScoreCard *)self)->palette), 0x12,
                 copyColor8F80C(&cornerD, color8F80C(&d, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerC, color8F80C(&c, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerB, color8F80C(&b, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerA, color8F80C(&a, 1.0f, 1.0f, 1.0f, 1.0f)));
-            TexQuad_SetIgnoreParent(self->beforeDigit[i][1], 0);
+            TexQuad_SetIgnoreParent(((u8 *)((ScoreCard *)self)->beforeDigit[i][1]), 0);
         }
-        Node_SetAlphaTree(&self->before[i], 0.0f);
+        Node_SetAlphaTree((Part8F80C *)((ScoreCard *)self)->before[i], 0.0f);
     }
-    if (self->burst == 0) {
+    if ((u8 *)((ScoreCard *)self)->burst == 0) {
         Color8F80C d, c, b, a;
-        self->burst = TexQuad_New(self->heap, self->texture, self->palette, 0x12,
+        *(u8 **)&((ScoreCard *)self)->burst = TexQuad_New(((void *)((ScoreCard *)self)->heap), ((void *)((ScoreCard *)self)->texture), ((void *)((ScoreCard *)self)->palette), 0x12,
                 copyColor8F80C(&cornerD, color8F80C(&d, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerC, color8F80C(&c, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerB, color8F80C(&b, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerA, color8F80C(&a, 1.0f, 1.0f, 1.0f, 1.0f)));
-        RenderState_SetBlendMode(TexQuad_GetRenderState(self->burst), 1);
-        TexQuad_SetSize(self->burst, 126.0f, 64.0f);
-        TexQuad_SetUV(self->burst, 0.0f, 0.8f, 0.1f, 1.0f);
-        setNode8F80C(self->burst, 0x1A0, 0.0f);
-        setNode8F80C(self->burst, 0x1A4, 51.0f);
-        Node_SetAlpha(self->burst + 0x160, 0.0f);
+        RenderState_SetBlendMode(TexQuad_GetRenderState(((u8 *)((ScoreCard *)self)->burst)), 1);
+        TexQuad_SetSize(((u8 *)((ScoreCard *)self)->burst), 126.0f, 64.0f);
+        TexQuad_SetUV(((u8 *)((ScoreCard *)self)->burst), 0.0f, 0.8f, 0.1f, 1.0f);
+        setNode8F80C(((u8 *)((ScoreCard *)self)->burst), 0x1A0, 0.0f);
+        setNode8F80C(((u8 *)((ScoreCard *)self)->burst), 0x1A4, 51.0f);
+        Node_SetAlpha((u8 *)((ScoreCard *)self)->burst + 0x160, 0.0f);
     }
     for (i = 0; i < 2; i++) {
-        if (self->afterDigit[i][0] == 0) {
+        if (((ScoreCard *)self)->afterDigit[i][0] == 0) {
             Color8F80C d, c, b, a;
-            self->afterDigit[i][0] = TexQuad_New(&self->after[i], self->texture, self->palette, 0x12,
+            *(u8 **)&((ScoreCard *)self)->afterDigit[i][0] = TexQuad_New((Part8F80C *)((ScoreCard *)self)->after[i], ((void *)((ScoreCard *)self)->texture), ((void *)((ScoreCard *)self)->palette), 0x12,
                 copyColor8F80C(&cornerD, color8F80C(&d, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerC, color8F80C(&c, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerB, color8F80C(&b, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerA, color8F80C(&a, 1.0f, 1.0f, 1.0f, 1.0f)));
-            TexQuad_SetIgnoreParent(self->afterDigit[i][0], 0);
-            RenderState_SetBlendMode(TexQuad_GetRenderState(self->afterDigit[i][0]), 1);
+            TexQuad_SetIgnoreParent(((u8 *)((ScoreCard *)self)->afterDigit[i][0]), 0);
+            RenderState_SetBlendMode(TexQuad_GetRenderState(((u8 *)((ScoreCard *)self)->afterDigit[i][0])), 1);
         }
-        if (self->afterDigit[i][1] == 0) {
+        if (((ScoreCard *)self)->afterDigit[i][1] == 0) {
             Color8F80C d, c, b, a;
-            self->afterDigit[i][1] = TexQuad_New(&self->after[i], self->texture, self->palette, 0x12,
+            *(u8 **)&((ScoreCard *)self)->afterDigit[i][1] = TexQuad_New((Part8F80C *)((ScoreCard *)self)->after[i], ((void *)((ScoreCard *)self)->texture), ((void *)((ScoreCard *)self)->palette), 0x12,
                 copyColor8F80C(&cornerD, color8F80C(&d, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerC, color8F80C(&c, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerB, color8F80C(&b, 1.0f, 1.0f, 1.0f, 1.0f)),
                 copyColor8F80C(&cornerA, color8F80C(&a, 1.0f, 1.0f, 1.0f, 1.0f)));
-            TexQuad_SetIgnoreParent(self->afterDigit[i][1], 0);
-            RenderState_SetBlendMode(TexQuad_GetRenderState(self->afterDigit[i][1]), 1);
+            TexQuad_SetIgnoreParent(((u8 *)((ScoreCard *)self)->afterDigit[i][1]), 0);
+            RenderState_SetBlendMode(TexQuad_GetRenderState(((u8 *)((ScoreCard *)self)->afterDigit[i][1])), 1);
         }
-        Node_SetAlphaTree(&self->after[i], 0.0f);
+        Node_SetAlphaTree((Part8F80C *)((ScoreCard *)self)->after[i], 0.0f);
     }
 }
 #pragma inline_depth(0)
@@ -1073,33 +1067,33 @@ void ScoreCard_SetOldScore(void *card, u16 first, u16 second) {
         if (score[i] < 10) {
             across[0] = 0.096f * ones;
             across[1] = 0.096f + across[0];
-            TexQuad_SetSize(self->beforeDigit[i][0], 164.0f, 217.0f);
-            TexQuad_SetUV(self->beforeDigit[i][0], across[0], down[0], across[1], down[1]);
-            Node3D_SetChanged(self->beforeDigit[i][0] + 0x160, 1);
-            TexQuad_Show(self->beforeDigit[i][0], 1);
-            TexQuad_SetSize(self->beforeDigit[i][1], 168.0f, 205.0f);
-            TexQuad_SetUV(self->beforeDigit[i][1], 0.0f, 0.0f, 1.0f, 1.0f);
-            TexQuad_Show(self->beforeDigit[i][1], 0);
+            TexQuad_SetSize(((u8 *)((ScoreCard *)self)->beforeDigit[i][0]), 164.0f, 217.0f);
+            TexQuad_SetUV(((u8 *)((ScoreCard *)self)->beforeDigit[i][0]), across[0], down[0], across[1], down[1]);
+            Node3D_SetChanged((u8 *)((ScoreCard *)self)->beforeDigit[i][0] + 0x160, 1);
+            TexQuad_Show(((u8 *)((ScoreCard *)self)->beforeDigit[i][0]), 1);
+            TexQuad_SetSize(((u8 *)((ScoreCard *)self)->beforeDigit[i][1]), 168.0f, 205.0f);
+            TexQuad_SetUV(((u8 *)((ScoreCard *)self)->beforeDigit[i][1]), 0.0f, 0.0f, 1.0f, 1.0f);
+            TexQuad_Show(((u8 *)((ScoreCard *)self)->beforeDigit[i][1]), 0);
         } else {
             {
                 across[0] = 0.096f * ones;
                 across[1] = 0.096f + across[0];
-                TexQuad_SetSize(self->beforeDigit[i][0], 121.0f, 217.0f);
-                TexQuad_SetUV(self->beforeDigit[i][0], across[0], down[0], across[1], down[1]);
-                digit = self->beforeDigit[i][0];
+                TexQuad_SetSize(((u8 *)((ScoreCard *)self)->beforeDigit[i][0]), 121.0f, 217.0f);
+                TexQuad_SetUV(((u8 *)((ScoreCard *)self)->beforeDigit[i][0]), across[0], down[0], across[1], down[1]);
+                digit = (u8 *)((ScoreCard *)self)->beforeDigit[i][0];
                 *(f32 *)(digit + 0x1A0) = i == 0 ? 48.0f : 72.0f;
                 Node3D_SetChanged(digit + 0x160, 1);
-                TexQuad_Show(self->beforeDigit[i][0], 1);
+                TexQuad_Show(((u8 *)((ScoreCard *)self)->beforeDigit[i][0]), 1);
             }
             {
                 across[0] = 0.096f * tens;
                 across[1] = 0.096f + across[0];
-                TexQuad_SetSize(self->beforeDigit[i][1], 121.0f, 217.0f);
-                TexQuad_SetUV(self->beforeDigit[i][1], across[0], down[0], across[1], down[1]);
-                digit = self->beforeDigit[i][1];
+                TexQuad_SetSize(((u8 *)((ScoreCard *)self)->beforeDigit[i][1]), 121.0f, 217.0f);
+                TexQuad_SetUV(((u8 *)((ScoreCard *)self)->beforeDigit[i][1]), across[0], down[0], across[1], down[1]);
+                digit = (u8 *)((ScoreCard *)self)->beforeDigit[i][1];
                 *(f32 *)(digit + 0x1A0) = i == 0 ? -72.0f : -48.0f;
                 Node3D_SetChanged(digit + 0x160, 1);
-                TexQuad_Show(self->beforeDigit[i][1], 1);
+                TexQuad_Show(((u8 *)((ScoreCard *)self)->beforeDigit[i][1]), 1);
             }
         }
     }
@@ -1199,42 +1193,42 @@ void ScoreCard_SetNewScore(void *card, u16 first, u16 second) {
         s32 ones;
         s32 tens;
         f32 x;
-        Screen_AttachNode(&self->after[i], (void *)self->heap);
+        Screen_AttachNode((Part90ACC_r90ACC *)((ScoreCard *)self)->after[i], (void *)(void *)((ScoreCard *)self)->heap);
         x = i == 0 ? -166.0f : 166.0f;
-        Node3D_SetX(&self->after[i], x);
-        Node3D_SetY(&self->after[i], 51.0f);
+        Node3D_SetX((Part90ACC_r90ACC *)((ScoreCard *)self)->after[i], x);
+        Node3D_SetY((Part90ACC_r90ACC *)((ScoreCard *)self)->after[i], 51.0f);
         ones = score[i] % 10;
         tens = score[i] / 10;
         if (score[i] < 10) {
             across[0] = 0.096f * ones;
             across[1] = 0.096f + across[0];
-            TexQuad_SetSize(self->afterDigit[i][0], 164.0f, 217.0f);
-            TexQuad_SetUV(self->afterDigit[i][0], across[0], down[0], across[1], down[1]);
-            Node3D_SetChanged(self->afterDigit[i][0] + 0x160, 1);
-            TexQuad_Show(self->afterDigit[i][0], 1);
-            TexQuad_SetSize(self->afterDigit[i][1], 168.0f, 205.0f);
-            TexQuad_SetUV(self->afterDigit[i][1], 0.0f, 0.0f, 1.0f, 1.0f);
-            TexQuad_Show(self->afterDigit[i][1], 0);
+            TexQuad_SetSize(((u8 *)((ScoreCard *)self)->afterDigit[i][0]), 164.0f, 217.0f);
+            TexQuad_SetUV(((u8 *)((ScoreCard *)self)->afterDigit[i][0]), across[0], down[0], across[1], down[1]);
+            Node3D_SetChanged((u8 *)((ScoreCard *)self)->afterDigit[i][0] + 0x160, 1);
+            TexQuad_Show(((u8 *)((ScoreCard *)self)->afterDigit[i][0]), 1);
+            TexQuad_SetSize(((u8 *)((ScoreCard *)self)->afterDigit[i][1]), 168.0f, 205.0f);
+            TexQuad_SetUV(((u8 *)((ScoreCard *)self)->afterDigit[i][1]), 0.0f, 0.0f, 1.0f, 1.0f);
+            TexQuad_Show(((u8 *)((ScoreCard *)self)->afterDigit[i][1]), 0);
         } else {
             {
                 across[0] = 0.096f * ones;
                 across[1] = 0.096f + across[0];
-                TexQuad_SetSize(self->afterDigit[i][0], 121.0f, 217.0f);
-                TexQuad_SetUV(self->afterDigit[i][0], across[0], down[0], across[1], down[1]);
-                digit = self->afterDigit[i][0];
+                TexQuad_SetSize(((u8 *)((ScoreCard *)self)->afterDigit[i][0]), 121.0f, 217.0f);
+                TexQuad_SetUV(((u8 *)((ScoreCard *)self)->afterDigit[i][0]), across[0], down[0], across[1], down[1]);
+                digit = (u8 *)((ScoreCard *)self)->afterDigit[i][0];
                 *(f32 *)(digit + 0x1A0) = i == 0 ? 48.0f : 72.0f;
                 Node3D_SetChanged(digit + 0x160, 1);
-                TexQuad_Show(self->afterDigit[i][0], 1);
+                TexQuad_Show(((u8 *)((ScoreCard *)self)->afterDigit[i][0]), 1);
             }
             {
                 across[0] = 0.096f * tens;
                 across[1] = 0.096f + across[0];
-                TexQuad_SetSize(self->afterDigit[i][1], 121.0f, 217.0f);
-                TexQuad_SetUV(self->afterDigit[i][1], across[0], down[0], across[1], down[1]);
-                digit = self->afterDigit[i][1];
+                TexQuad_SetSize(((u8 *)((ScoreCard *)self)->afterDigit[i][1]), 121.0f, 217.0f);
+                TexQuad_SetUV(((u8 *)((ScoreCard *)self)->afterDigit[i][1]), across[0], down[0], across[1], down[1]);
+                digit = (u8 *)((ScoreCard *)self)->afterDigit[i][1];
                 *(f32 *)(digit + 0x1A0) = i == 0 ? -72.0f : -48.0f;
                 Node3D_SetChanged(digit + 0x160, 1);
-                TexQuad_Show(self->afterDigit[i][1], 1);
+                TexQuad_Show(((u8 *)((ScoreCard *)self)->afterDigit[i][1]), 1);
             }
         }
     }
@@ -1298,18 +1292,18 @@ void ScoreCard_BuildLogos(void *card) {
     texture = FileData_LoadTexture(FILE_env_replay_catchy, 0x4000A480);
     palette = FileData_LoadPalette(FILE_env_replay_catchy, 0x4000E6C0);
     for (i = 0; i < 2; i++) {
-        if (self->logo[i] == 0) {
-            self->logo[i] = TeamWordmark_CreateIn(self->heap, 0, 0);
+        if (((ScoreCard *)self)->logo[i] == 0) {
+            ((ScoreCard *)self)->logo[i] = TeamWordmark_CreateIn(((void *)((ScoreCard *)self)->heap), 0, 0);
         }
-        Node_SetAlphaTree(self->logo[i], 0.0f);
+        Node_SetAlphaTree(((ScoreCard *)self)->logo[i], 0.0f);
         if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) {
-            TeamWordmark_ShowMatchTeam(self->logo[i], self->teamData[i]);
-        } else if (((s32 (*)(s32))Team_IsArrange)(self->team[i]) != 0) {
-            TeamWordmark_RefreshArrangeTeam(self->logo[i], (void *)Arrange_BuildMatchTeam(self->teamData[i]));
+            TeamWordmark_ShowMatchTeam(((ScoreCard *)self)->logo[i], ((ScoreCard *)self)->teamData[i]);
+        } else if (((s32 (*)(s32))Team_IsArrange)(((ScoreCard *)self)->team[i]) != 0) {
+            TeamWordmark_RefreshArrangeTeam(((ScoreCard *)self)->logo[i], (void *)Arrange_BuildMatchTeam(((ScoreCard *)self)->teamData[i]));
         } else {
-            TeamWordmark_SetTeam(self->logo[i], self->team[i]);
+            TeamWordmark_SetTeam(((ScoreCard *)self)->logo[i], ((ScoreCard *)self)->team[i]);
         }
-        Screen_AttachNode(&self->logoPlace[i], (void *)self->heap);
+        Screen_AttachNode(&self->logoPlace[i], (void *)(void *)((ScoreCard *)self)->heap);
         x = i == 0 ? -166.0f : 166.0f;
         Node3D_SetX(&self->logoPlace[i], x);
         Node3D_SetY(&self->logoPlace[i], -130.0f);
@@ -1330,8 +1324,8 @@ void ScoreCard_BuildLogos(void *card) {
         }
         Node_SetAlphaTree(&self->logoPlace[i], 0.0f);
     }
-    Pane_SetPosXY(self->logo[0], -3.0f, 273.0f);
-    Pane_SetPosXY(self->logo[1], 262.0f, 273.0f);
+    Pane_SetPosXY(((void *)((ScoreCard *)self)->logo[0]), -3.0f, 273.0f);
+    Pane_SetPosXY(((void *)((ScoreCard *)self)->logo[1]), 262.0f, 273.0f);
 }
 #pragma inline_depth(0)
 #pragma ppc_iro_level reset

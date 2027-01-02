@@ -1,5 +1,9 @@
 /* LineupMenu, LineupMenuFlags and LineupBackup. Code from 0xF6750 to 0xF7918 of ovl_main. */
 #include "common.h"
+#include "engine/2d/types.h"
+#include "game/menu/lineup_backup_data.h"
+#include "game/menu/lineup_menu_data.h"
+#include "game/menu/lineup_menu_flags_data.h"
 #include "engine/file/files.h"
 #include "game/menu/types.h"
 #include "engine/2d/update_task.h"
@@ -41,31 +45,38 @@ void *LineupCardSlot_Destroy(void *arg0, int arg1);
 /* Initializes the base lineup menu screen object. */
 void *LineupMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
-    M2C_FIELD(arg0, u32 *, 0) = (u32)((u8 *)lbl_1_data_18C48);
-    LineupMenuFlags_Init((u8 *)arg0 + 0x2938);
-    __construct_array((u8 *)arg0 + 0x2950, LineupCardSlot_Create, LineupCardSlot_Destroy, 0xF0, 2);
-    M2C_FIELD(arg0, s32 *, 0x2948) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2944) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B30) = 0;
+    *(u32 *)&((LineupMenu *)arg0)->menu.screen.base.task.vtbl = (u32)((u8 *)lbl_1_data_18C48);
+    LineupMenuFlags_Init((u8 *)&((LineupMenu *)arg0)->lineupMenuFlags);
+    __construct_array(((LineupMenu *)arg0)->items, LineupCardSlot_Create, LineupCardSlot_Destroy, 0xF0, 2);
+    ((LineupMenu *)arg0)->teamLogo = 0;
+    ((LineupMenu *)arg0)->teamCell = 0;
+    ((LineupMenu *)arg0)->unk2B30 = 0;
     return arg0;
 }
 #pragma dont_inline reset
 
 /* Clears all display flags on a lineup screen. */
 void LineupMenuFlags_Init(u8 *arg0) {
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[0] = 0;
-    arg0[3] = 0;
-    arg0[4] = 0;
-    *(s32 *)(arg0 + 8) = 0;
+    ((LineupMenuFlags *)arg0)->hasTeamBanner = 0;
+    ((LineupMenuFlags *)arg0)->controlTag = 0;
+    ((LineupMenuFlags *)arg0)->hasHeader = 0;
+    ((LineupMenuFlags *)arg0)->hasTeamLogo = 0;
+    ((LineupMenuFlags *)arg0)->hasCards = 0;
+    ((LineupMenuFlags *)arg0)->isPitcherCard = 0;
 }
+
+typedef struct LineupCardSlot {
+    /* 00 */ Pane pane;
+    /* DC */ u8 padDC[0x4];
+    /* E0 */ s32 unkE0;
+    /* E4 */ s32 unkE4;
+} LineupCardSlot;
 
 /* Initializes a player card container slot on a lineup screen. */
 void *LineupCardSlot_Create(void *arg0) {
     Pane_Create(arg0);
-    *(s32 *)((u8 *)arg0 + 0xE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE4) = 0;
+    ((LineupCardSlot *)arg0)->unkE0 = 0;
+    ((LineupCardSlot *)arg0)->unkE4 = 0;
     return arg0;
 }
 
@@ -83,7 +94,7 @@ void *LineupCardSlot_Destroy(void *arg0, int arg1) {
 /* Destroys the base lineup menu screen. */
 void *LineupMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x2950, LineupCardSlot_Destroy, 0xF0, 2);
+        __destroy_arr(((LineupMenu *)arg0)->items, LineupCardSlot_Destroy, 0xF0, 2);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -108,26 +119,26 @@ extern "C" void LineupMenu_Release(void *self) {
     s32 i;
     char *arg0 = (char *)self;
     VDelF68F4 *p;
-    if (*(int *)(arg0 + 0x2B30) != 0) {
-        LineupSnapshot_Destroy(*(int *)(arg0 + 0x2B30), 1);
-        *(void **)(arg0 + 0x2B30) = 0;
+    if (((LineupMenu *)arg0)->unk2B30 != 0) {
+        LineupSnapshot_Destroy((int)((LineupMenu *)arg0)->unk2B30, 1);
+        ((LineupMenu *)arg0)->unk2B30 = 0;
     }
-    p = *(VDelF68F4 **)(arg0 + 0x2944);
+    p = ((VDelF68F4 *)((LineupMenu *)arg0)->teamCell);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x2944) = 0;
+        ((LineupMenu *)arg0)->teamCell = 0;
     }
-    p = *(VDelF68F4 **)(arg0 + 0x2948);
+    p = ((VDelF68F4 *)((LineupMenu *)arg0)->teamLogo);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x2948) = 0;
+        ((LineupMenu *)arg0)->teamLogo = 0;
     }
     q = arg0;
     for (i = 0; i < 2; i++) {
-        p = *(VDelF68F4 **)(q + 0x2A34);
+        p = ((VDelF68F4 *)((LineupMenu *)arg0)->items[i].unkE4);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)(q + 0x2A34) = 0;
+            ((LineupMenu *)arg0)->items[i].unkE4 = 0;
         }
         q += 0xF0;
     }
@@ -230,27 +241,27 @@ extern "C" void LineupMenu_BuildParts(ObjF6EF4 *arg0) {
 
 /* Checks whether the lineup screen should show the top header banner. */
 u8 LineupMenuFlags_HasHeader(u8 *arg0) {
-    return *arg0;
+    return ((LineupMenuFlags *)arg0)->hasHeader;
 }
 
 /* Checks whether the lineup screen should show the team name banner. */
 u8 LineupMenuFlags_HasTeamBanner(u8 *arg0) {
-    return arg0[1];
+    return ((LineupMenuFlags *)arg0)->hasTeamBanner;
 }
 
 /* Checks whether the lineup screen should show the controller owner badge. */
 u8 LineupMenuFlags_HasControlTag(u8* arg0) {
-    return arg0[2];
+    return ((LineupMenuFlags *)arg0)->controlTag;
 }
 
 /* Checks whether the lineup screen should show the background team logo. */
 u8 LineupMenuFlags_HasTeamLogo(u8* arg0) {
-    return arg0[3];
+    return ((LineupMenuFlags *)arg0)->hasTeamLogo;
 }
 
 /* Checks whether the lineup screen should build the side player cards. */
 u8 LineupMenuFlags_HasCards(void *arg0) {
-    return ((u8 *)arg0)[4];
+    return ((LineupMenuFlags *)arg0)->hasCards;
 }
 
 #pragma cplusplus on
@@ -272,7 +283,7 @@ extern "C" void LineupMenu_BuildTeamBanner(ObjF6EF4 *arg0, void *arg1) {
 /* Creates the team name banner widget for the active lineup side. */
 extern "C" void LineupMenu_CreateTeamBanner(ObjF6EF4 *arg0, void *arg1, f32 x, f32 y) {
     s32 a = arg0->vfDC();
-    *(s32 *)((u8 *)arg0 + 0x2944) = TeamCell_CreateForMatch(arg1, arg0->vfE0(), a, 2, x, y);
+    *(s32 *)&((LineupMenu *)arg0)->teamCell = TeamCell_CreateForMatch(arg1, arg0->vfE0(), a, 2, x, y);
 }
 
 /* Adds the shared lineup header bar graphic to layer 7. */
@@ -286,7 +297,7 @@ extern "C" void LineupMenu_BuildHeader(void *arg0) {
 /* Creates the background team logo widget for the active lineup side. */
 extern "C" void LineupMenu_CreateTeamLogo(ObjF6EF4 *arg0, void *arg1, f32 x, f32 y) {
     s32 a = arg0->vfDC();
-    *(s32 *)((u8 *)arg0 + 0x2948) = (s32)TeamLogo_CreateForMatch(arg1, arg0->vfE0(), 2, a, x, y);
+    *(s32 *)&((LineupMenu *)arg0)->teamLogo = (s32)TeamLogo_CreateForMatch(arg1, arg0->vfE0(), 2, a, x, y);
 }
 #pragma cplusplus reset
 
@@ -319,7 +330,7 @@ void *LineupMenu_AppendTeamLogoFile(void *arg0, void *arg1) {
 
 /* Gets the background team logo widget of the lineup screen. */
 s32 LineupMenu_GetTeamLogo(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x2948);
+    return (s32)((LineupMenu *)arg0)->teamLogo;
 }
 
 #pragma cplusplus on
@@ -387,7 +398,7 @@ extern "C" void LineupMenu_BuildCards(void *arg0) {
 
 /* Checks whether the player cards should default to pitcher stats instead of batter stats. */
 BOOL LineupMenuFlags_IsPitcherCard(u8 *arg0) {
-    return *(s32 *)(arg0 + 0x8) != 0;
+    return ((LineupMenuFlags *)arg0)->isPitcherCard != 0;
 }
 
 /* Sets which controller port can switch pages on a player card. */
@@ -397,17 +408,17 @@ void PlayerCard_SetController(void *arg0, s32 arg1) {
 
 /* Gets the upper or lower player card widget of a lineup screen. */
 int LineupMenu_GetCard(u8 *arg0, int arg1) {
-    return *(int *)(arg0 + arg1 * 0xF0 + 0x2A30);
+    return ((LineupMenu *)arg0)->items[arg1].unkE0;
 }
 
 /* Gets the cursor frame around the upper or lower player card. */
 int LineupMenu_GetCardCursor(u8 *arg0, int arg1) {
-    return *(int *)(arg0 + arg1 * 0xF0 + 0x2A34);
+    return (int)((LineupMenu *)arg0)->items[arg1].unkE4;
 }
 
 /* Gets the layout container node of the upper or lower player card. */
 u8 *LineupMenu_GetCardSlot(u8 *arg0, s32 arg1) {
-    return arg0 + arg1 * 0xF0 + 0x2950;
+    return (u8 *)&((LineupMenu *)arg0)->items[arg1];
 }
 
 #pragma dont_inline on
@@ -573,7 +584,7 @@ extern "C" void LineupMenu_SaveBackup(F77F4Obj *arg0) {
 /* Clears a lineup backup buffer before storing roster entries and group counts. */
 void *LineupBackup_Init(void *arg0) {
     memset(arg0, 0, 0xF0);
-    memset((u8 *)arg0 + 0xF0, 0, 0x17);
+    memset(((LineupBackup *)arg0)->objF0, 0, 0x17);
     return arg0;
 }
 
@@ -647,7 +658,7 @@ u8 *LineupBackup_GetEntry(u8 *arg0, s32 arg1);
 u8 *LineupBackup_GetGroups(u8 *arg0);
 /* Gets a pointer to the saved group header block inside the lineup backup buffer. */
 u8 *LineupBackup_GetGroups(u8 *arg0) {
-    return arg0 + 0xF0;
+    return (((LineupBackup *)arg0)->objF0);
 }
 
 /* Creates the starting pitcher and bullpen editing screen. */

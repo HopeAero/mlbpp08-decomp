@@ -52,18 +52,21 @@ void LifeCutIn_Update(void *);
 void InsertPanel_SetStepDone(void *, s32);
 s32 LifeCutIn_IsOver(void *);
 
+/* 0x178 bytes */
 typedef struct LifeCutInPanel {
-    /* 0000 */ u8 pad0[0x170];
-    /* 0170 */ s32 unk170;
-    /* 0174 */ u8 obj174[0x4];
+    /* 000 */ void *vtbl;
+    /* 004 */ u8 pad4[0x16C];
+    /* 170 */ s32 unk170;
+    /* 174 */ void *lifeCutIn;
 } LifeCutInPanel;
+
 /* Starts the short animated picture of an MLB Life talk. */
 #pragma dont_inline on
 void *LifeCutInPanel_Create(void *arg0, int arg1, int arg2) {
     u8 *p = arg0;
     InsertPanel_Create(arg0);
-    *(MenuCallback **)p = lbl_1_data_13A020;
-    LifeCutInHolder_Init((int *)(((LifeCutInPanel *)p)->obj174), 0);
+    ((LifeCutInPanel *)p)->vtbl = lbl_1_data_13A020;
+    LifeCutInHolder_Init((int *)(&((LifeCutInPanel *)p)->lifeCutIn), 0);
     ((LifeCutInPanel *)p)->unk170 = arg2;
     return arg0;
 }
@@ -72,7 +75,7 @@ void *LifeCutInPanel_Create(void *arg0, int arg1, int arg2) {
 #pragma dont_inline reset
 void *LifeCutInPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        LifeCutInHolder_Destroy(((LifeCutInPanel *)arg0)->obj174, -1);
+        LifeCutInHolder_Destroy(&((LifeCutInPanel *)arg0)->lifeCutIn, -1);
         InsertPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -115,8 +118,8 @@ void LifeCutInPanel_Build(Obj457798 *arg0) {
 /* Moves the short animated picture and says when it is over. */
 #pragma opt_common_subs off
 void LifeCutInPanel_UpdateOpen(void *arg0) {
-    LifeCutIn_Update(LifeCutInHolder_Access(((LifeCutInPanel *)arg0)->obj174));
-    if (LifeCutIn_IsOver(LifeCutInHolder_Access(((LifeCutInPanel *)arg0)->obj174)) != 0) {
+    LifeCutIn_Update(LifeCutInHolder_Access(&((LifeCutInPanel *)arg0)->lifeCutIn));
+    if (LifeCutIn_IsOver(LifeCutInHolder_Access(&((LifeCutInPanel *)arg0)->lifeCutIn)) != 0) {
         InsertPanel_SetStepDone(arg0, 1);
     }
 }
@@ -124,7 +127,7 @@ void LifeCutInPanel_UpdateOpen(void *arg0) {
 /* Keeps the short animated picture moving once the text can go on. */
 #pragma opt_common_subs reset
 void LifeCutInPanel_UpdateDone(void *arg0) {
-    LifeCutIn_Update(LifeCutInHolder_Access(((LifeCutInPanel *)arg0)->obj174));
+    LifeCutIn_Update(LifeCutInHolder_Access(&((LifeCutInPanel *)arg0)->lifeCutIn));
 }
 
 /* Asks for the files of the short animated picture of a talk. */
@@ -139,14 +142,18 @@ void LifeCutInPanel_RequestFiles(void* arg0) {
 void fn_1_457928(void) {
 }
 
+typedef struct LifeCutInHolder {
+    /* 00 */ void *unk0;
+} LifeCutInHolder;
+
 /* Sets what the holder of the animated picture keeps. */
-void LifeCutInHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
+void LifeCutInHolder_Init(int* arg0, int arg1) { *(int *)&((LifeCutInHolder *)arg0)->unk0 = arg1; }
 
 #pragma cplusplus on
 /* Deletes the animated picture that its holder keeps. */
 extern "C" void *LifeCutInHolder_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObjDel4575E8 *p = *(VObjDel4575E8 **)arg0;
+        VObjDel4575E8 *p = ((VObjDel4575E8 *)((LifeCutInHolder *)arg0)->unk0);
         if (p != 0) {
             delete p;
         }
@@ -162,16 +169,16 @@ extern "C" void * LifeCutInHolder_Access(void *p) { return LifeCutInHolder_Get(p
 
 /* Gives the animated picture that its holder keeps. */
 extern "C" void *LifeCutInHolder_Get(void *p) {
-    return *(void **)p;
+    return ((LifeCutInHolder *)p)->unk0;
 }
 
 /* Changes the animated picture that a holder keeps and deletes the one before. */
 extern "C" void LifeCutInHolder_Set(void *arg0, void *arg1) {
-    VObjDel4575E8 *p = *(VObjDel4575E8 **)arg0;
+    VObjDel4575E8 *p = ((VObjDel4575E8 *)((LifeCutInHolder *)arg0)->unk0);
     if (p != 0 && p != arg1) {
         delete p;
     }
-    *(void **)arg0 = arg1;
+    ((LifeCutInHolder *)arg0)->unk0 = arg1;
 }
 #pragma cplusplus reset
 

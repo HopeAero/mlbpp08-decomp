@@ -15,9 +15,11 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_learn.h"
-typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
-typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
-typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/celebration_data.h"
+typedef struct PitchRecord0 { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord0;
+typedef struct PitchLog0 { PitchRecord0 rec[300]; s32 count; } PitchLog0;
+typedef struct PitchView { u8 pad[0x4FE0]; PitchLog0 log[2]; } PitchView;
 #define batterSlots ((BatterSlots *)((u8 *)(*(void **)&gAtBat) + 0x30000))
 #define pitchView ((PitchView *)((u8 *)(*(void **)&gAtBat) + 0x30000))
 
@@ -25,8 +27,8 @@ typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     return a && b;
 }
 
@@ -74,7 +76,7 @@ struct BatVec { f32 x, y, z, w; } __attribute__((aligned(16)));
 typedef struct BatVec BatVec;
 typedef struct { f32 x, y, z, w; } Vec16 __attribute__((aligned(16)));
 typedef struct { u8 pad0[0x30]; BatVec stick[5]; u8 pad80[0xF0]; } TeamInput;
-typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 x4C, x4E, x50, x52, x54; } SwingStats;
+typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 x4C, x4E, x50, x52, x54; } SwingStats0;
 typedef struct { u8 x0; u8 pad1[0x17]; } BaseRunner;
 typedef struct {
     u8 pad0[0x37568];
@@ -211,7 +213,7 @@ typedef struct {
     u8 x37CD0;
     u8 x37CD1;
     u8 pad37CD2[0x7F2];
-    SwingStats x384C4[2];
+    SwingStats0 x384C4[2];
 } PlayState;
 typedef struct {
     u8 x0;
@@ -263,11 +265,11 @@ typedef struct {
     u8* x19FA0;
     u8 pad19FA4[0x8];
     s32 x19FAC;
-} GameState;
+} MatchView0;
 #define playState (*(PlayState **)&gAtBat)
 /* The part of the play state the pitch aim uses: cursor, frames left and spread. */
 #define pitchAim (*(PitchAim **)&gAtBat)
-#define gameState (*(GameState **)&gMatch)
+#define gameState (*(MatchView0 **)&gMatch)
 
 /* Cursor steps for the eight directions of the stick: normal swing and full swing. */
 static const f32 cursorStep[16][2] = {
@@ -297,13 +299,13 @@ static const f32 halfTurn[2] = { 180.0f, 3.1415927f };
 
 static inline s32 bat_input(void) {
     s32 r;
-    if (gameState->x6C7 != 0) {
+    if (((MatchState *)gameState)->cpuBats != 0) {
         r = 1;
-    } else if (playState->x377AC == 1) {
+    } else if (((AtBatState *)playState)->batterInput == 1) {
         r = 2;
     } else {
         r = 1;
-        if (playState->x377AC == 2) {
+        if (((AtBatState *)playState)->batterInput == 2) {
             r = 3;
         }
     }
@@ -337,11 +339,11 @@ __declspec(section ".rodata") static CursorReach cursorReach = { { 0.8f, 1.3f, 2
 /* Ready stance while the pitch is on its way: swing, show bunt or keep moving the cursor. */
 
 static inline s32 count_foul(void) {
-    playState->x3767A = 2;
-    playState->x37714 = 0;
-    playState->x376B3 = 0;
+    ((AtBatState *)playState)->swingMarks = 2;
+    ((AtBatState *)playState)->zone = 0;
+    ((AtBatState *)playState)->cursorColor = 0;
     Sound_PlayForBatter(0x2002);
-    gameState->x1A++;
+    ((MatchState *)gameState)->strikes++;
     return 1;
 }
 /* Adds a strike when the ball was fouled off out of play. */
@@ -440,7 +442,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
+        ((MatchTeam *)((MatchState *)gMatch)->teams[1])->newPitcher = 1;
     }
 }
 
@@ -450,7 +452,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
 
 /* With three balls a careful pitcher may give up the strike zone. */
 static inline BOOL avoidsWalk(void) {
-    return gameState->x1B == 3 && Player_HasWildTrait(gameState->x19FA0);
+    return ((MatchState *)gameState)->balls == 3 && Player_HasWildTrait(((MatchState *)gameState)->fielder[0].who);
 }
 static inline BOOL keepsInZone(void) {
     return avoidsWalk() && Rand_Range(2) == 0;
@@ -519,7 +521,7 @@ extern s32 Match_IsSeasonMode(void);
 
 #pragma dont_inline reset
 
-static inline u8 Get3756D(void) { return ((u8 *)(*(void **)&gAtBat))[0x3756D]; }
+static inline u8 Get3756D(void) { return ((AtBatState *)*(void **)&gAtBat)->timer; }
 
 #pragma optimize_for_size on
 
@@ -670,14 +672,14 @@ static const u8 lbl_1_rodata_47818[6] = {0x01, 0x02, 0x03, 0x06, 0x08, 0x0A};
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
     if (((MatchState *)gMatch)->strikes == 2 && ((MatchState *)gMatch)->balls == 3 && ((MatchState *)gMatch)->outs == 2) {
-        if (*(u8 *)(((s32 *)&gAtBat)[0] + 0x37770) == 1) {
-            *(u8 *)(((s32 *)&gAtBat)[0] + 0x37770) = 2;
+        if (((AtBatState *)((s32 *)&gAtBat)[0])->runner[0] == 1) {
+            ((AtBatState *)((s32 *)&gAtBat)[0])->runner[0] = 2;
             Runner_OrderSteal(1);
-            if (*(u8 *)(((s32 *)&gAtBat)[0] + 0x37771) == 1) {
-                *(u8 *)(((s32 *)&gAtBat)[0] + 0x37771) = 2;
+            if (((AtBatState *)((s32 *)&gAtBat)[0])->runner[1] == 1) {
+                ((AtBatState *)((s32 *)&gAtBat)[0])->runner[1] = 2;
                 Runner_OrderSteal(2);
-                if (*(u8 *)(((s32 *)&gAtBat)[0] + 0x37772) == 1) {
-                    *(u8 *)(((s32 *)&gAtBat)[0] + 0x37772) = 2;
+                if (((AtBatState *)((s32 *)&gAtBat)[0])->runner[2] == 1) {
+                    ((AtBatState *)((s32 *)&gAtBat)[0])->runner[2] = 2;
                     Runner_OrderSteal(3);
                 }
             }
@@ -715,12 +717,12 @@ static inline s32 startForcedRunners(void) {
 #pragma dont_inline on
 
 static inline void SetSlotState(s32 state) {
-    u8 *p = (u8 *)((s32 *)&gAtBat)[0] + 0x30000;
+    u8 *p = &((AtBatState *)((s32 *)&gAtBat)[0])->pitches[1][33].tally[1].byPlace[4][3][1];
     *(u8 *)(p + p[0x75D5] * 0x24 + 0x79BC) = state;
 }
 
 static inline void SetSlotStep(s32 step) {
-    u8 *p = (u8 *)((s32 *)&gAtBat)[0] + 0x30000;
+    u8 *p = &((AtBatState *)((s32 *)&gAtBat)[0])->pitches[1][33].tally[1].byPlace[4][3][1];
     *(u8 *)(p + p[0x75D5] * 0x24 + 0x79BD) = step;
 }
 
@@ -809,7 +811,7 @@ typedef struct { u8 pad[0x19FA8]; E73E6E8 e[9]; } R73E6E8;
 static inline s32 Count73E6E8(void) {
     s32 n = 0;
     s32 k;
-    B73E6E8 *b = (B73E6E8 *)(GG + 0x18);
+    B73E6E8 *b = (B73E6E8 *)(&((MatchState *)GG)->leftBatter);
     for (k = 0; k < 3; k++) {
         if (((B73E6E8 *)((u8 *)&b[k] + 0x19F38))->id != 0xFF) n++;
     }
@@ -819,15 +821,15 @@ static inline s32 Count73E6E8(void) {
 void Pitcher_CountOut(void) {
     s32 i;
     s32 r;
-    if (GG[0x3D4] != 0) return;
-    if (MAIN->x8 < 0xFF) MAIN->x8++;
+    if (((MatchState *)GG)->isReplay != 0) return;
+    if (((MatchState *)GG)->fielder[0].pitching->outs < 0xFF) ((MatchState *)GG)->fielder[0].pitching->outs++;
     for (i = 0; i < 9; i++) {
-        S73E6E8 *p = ((R73E6E8 *)GG)->e[i].info;
-        if (p->x5 < 0xFF) p->x5++;
+        S73E6E8 *p = (S73E6E8 *)((MatchState *)GG)->fielder[i].batting;
+        if (((BattingLine *)p)->unk5 < 0xFF) ((BattingLine *)p)->unk5++;
     }
-    if (GG[0x18] != 0 && MAIN->x9 < 0xFF) MAIN->x9++;
-    if (MAIN->x26 < 0xFFFF) MAIN->x26++;
-    if (MAIN->x26 > MAIN->x28) MAIN->x28 = MAIN->x26;
+    if (((MatchState *)GG)->leftBatter != 0 && ((MatchState *)GG)->fielder[0].pitching->unk9 < 0xFF) ((MatchState *)GG)->fielder[0].pitching->unk9++;
+    if (((MatchState *)GG)->fielder[0].pitching->unk26 < 0xFFFF) ((MatchState *)GG)->fielder[0].pitching->unk26++;
+    if (((MatchState *)GG)->fielder[0].pitching->unk26 > ((S73E6E8 *)((MatchState *)GG)->fielder[0].pitching)->x28) ((S73E6E8 *)((MatchState *)GG)->fielder[0].pitching)->x28 = ((MatchState *)GG)->fielder[0].pitching->unk26;
     r = Match_GetBattingDeficit();
     if ((u8)(r >= 0 && r < Count73E6E8()) == 0) {
         G[0x375A3] = 0xFF;
@@ -853,18 +855,18 @@ void Decision_SetLeadChange(void) {
     if (G->x3d4) {
         return;
     }
-    if (H->x375a3 == 0xff) {
-        H->x375a2 = G->x19f98;
+    if (((AtBatState *)H)->unk375A3 == 0xff) {
+        ((AtBatState *)H)->unk375A2 = ((MatchState *)G)->fielder[0].player;
     } else {
         if (lbl_1_data_125A98 == 0xff || Match_IsSuccessMode()) {
-            H->x375a2 = H->x375a3;
+            ((AtBatState *)H)->unk375A2 = ((AtBatState *)H)->unk375A3;
         } else {
-            H->x375a2 = H->e[lbl_1_data_125A98].b;
+            ((AtBatState *)H)->unk375A2 = H->e[lbl_1_data_125A98].b;
         }
-        H->x375a3 = 0xff;
+        ((AtBatState *)H)->unk375A3 = 0xff;
     }
     ff = 1;
-    if (!Match_IsBattingSideStarterIn() || G->x1 < 6) {
+    if (!Match_IsBattingSideStarterIn() || ((MatchState *)G)->innings < 6) {
         ff = 0;
     }
     if (Match_IsSeasonMode() || Match_IsLifeMode()) {
@@ -872,18 +874,18 @@ void Decision_SetLeadChange(void) {
             ff = 0;
         }
     }
-    v = H->tbl[G->x3 ^ G->x2];
+    v = H->tbl[((MatchState *)G)->firstTeamHome ^ ((MatchState *)G)->bottom];
     if (v != 0xff) {
         if (!ff) {
-            H->c0 = v;
-            H->c1 = 0xff;
-            H->c2 = ((B73E918 *)G->x19f00)[v].x8;
-            H->c3 = 0;
-        } else if (G->x0 + G->x2 >= 6) {
-            H->c0 = v;
-            H->c1 = 0xff;
-            H->c2 = 0x2d;
-            H->c3 = 0;
+            ((AtBatState *)H)->winCandidate = v;
+            ((AtBatState *)H)->loseCandidate = 0xff;
+            ((AtBatState *)H)->winCandidateOuts = ((B73E918 *)G->x19f00)[v].x8;
+            ((AtBatState *)H)->unk3759F = 0;
+        } else if (((MatchState *)G)->inning + ((MatchState *)G)->bottom >= 6) {
+            ((AtBatState *)H)->winCandidate = v;
+            ((AtBatState *)H)->loseCandidate = 0xff;
+            ((AtBatState *)H)->winCandidateOuts = 0x2d;
+            ((AtBatState *)H)->unk3759F = 0;
         }
     }
     if (G->x19fa0[0x51] != 8) {
@@ -898,16 +900,16 @@ void Decision_SetLeadChange(void) {
 /* When the match is tied, forgets who would win it, lose it or save it. */
 void Decision_ClearOnTie(void) {
     if (((MatchState *)gMatch)->isReplay != 0) return;
-    *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759D) = 0xFF;
-    *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759C) = 0xFF;
-    *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759F) = 0;
-    *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759E) = 0;
-    *(u8 *)(((s32 *)&gAtBat)[0] + 0x375A0) = 0xFF;
-    *(u8 *)(((s32 *)&gAtBat)[0] + 0x375A1) = 0;
-    ((MatchState *)gMatch)->unk64 = 0xFF;
-    if ((((MatchState *)gMatch)->fielder[0].who)[0x51] == 8) return;
-    **(s16 **)(gMatch + 0x19FA4) -= 10;
-    ((u8 *)((MatchState *)gMatch)->fielder[0].unkC)[6] += 2;
+    ((AtBatState *)((s32 *)&gAtBat)[0])->loseCandidate = 0xFF;
+    ((AtBatState *)((s32 *)&gAtBat)[0])->winCandidate = 0xFF;
+    ((AtBatState *)((s32 *)&gAtBat)[0])->unk3759F = 0;
+    ((AtBatState *)((s32 *)&gAtBat)[0])->winCandidateOuts = 0;
+    ((AtBatState *)((s32 *)&gAtBat)[0])->unk375A0 = 0xFF;
+    ((AtBatState *)((s32 *)&gAtBat)[0])->unk375A1 = 0;
+    ((MatchState *)gMatch)->decidingPlayer = 0xFF;
+    if (((Player *)((MatchState *)gMatch)->fielder[0].who)->origin == 8) return;
+    ((MatchCondition *)(s16 *)((MatchState *)gMatch)->fielder[0].condition)->stamina -= 10;
+    ((MatchCondition *)((MatchState *)gMatch)->fielder[0].condition)->pressure += 2;
 }
 
 /* After five innings, gives the win for now to the starter whose team is ahead. */
@@ -916,14 +918,14 @@ void Decision_CheckStarterWin(void) {
     extern G73F324 *gAtBat;
 
     if (((MatchState *)gMatch)->isReplay == 0
-        && *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759A + (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom)) != 0xFF
+        && *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759A + (((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom)) != 0xFF
         && ((MatchState *)gMatch)->inning + ((MatchState *)gMatch)->bottom == 6
         && Match_GetBattingDeficit() < 0
         && Match_IsBattingSideStarterIn()) {
-        *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759C) = *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759A + (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom));
-        *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759D) = 0xFF;
-        *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759E) = 0x2D;
-        *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759F) = 0;
+        ((AtBatState *)((s32 *)&gAtBat)[0])->winCandidate = *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759A + (((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom));
+        ((AtBatState *)((s32 *)&gAtBat)[0])->loseCandidate = 0xFF;
+        ((AtBatState *)((s32 *)&gAtBat)[0])->winCandidateOuts = 0x2D;
+        ((AtBatState *)((s32 *)&gAtBat)[0])->unk3759F = 0;
     }
 }
 typedef struct { u8 p0[2]; u8 x2; u8 p1[5]; u8 x8; } Q73ECEC;
@@ -938,56 +940,56 @@ static inline u8 valid73ECEC(s32 x) {
 
 /* When a new pitcher comes in, brings the win and the possible save up to date. */
 void Decision_AddReliever(void) {
-    u8 v = H->tbl[G->x3 ^ G->x2 ^ 1];
+    u8 v = H->tbl[((MatchState *)G)->firstTeamHome ^ ((MatchState *)G)->bottom ^ 1];
     s32 x;
 
     if (v == 0xff) {
         return;
     }
     if (valid73ECEC(Match_GetBattingDeficit())) {
-        H->x375a3 = v;
+        ((AtBatState *)H)->unk375A3 = v;
     }
     x = Match_GetBattingDeficit();
     if (x > 0) {
-        Q73ECEC *q = *(Q73ECEC **)(G->x19ef4 + v * 0x2c + 0x110);
-        if (v == H->x375a0 && H->x375a1 == 0 && q->x8 != 0) {
-            q->x2 |= 0x40;
+        Q73ECEC *q = (Q73ECEC *)((MatchTeam *)((MatchState *)G)->teams[1])->players[v].pitching;
+        if (v == ((AtBatState *)H)->unk375A0 && ((AtBatState *)H)->unk375A1 == 0 && ((PitchingLine *)q)->outs != 0) {
+            ((PitchingLine *)q)->unk2 |= 0x40;
         }
     }
     if (x > 0) {
         if (!Match_IsStarterPitching()) {
-            if (H->c0 == v) {
-                H->c2 = G->x19f04[v].x8;
-            } else if (H->c3 < G->x19f04[v].x8) {
-                H->c1 = v;
-                H->c3 = G->x19f04[v].x8;
+            if (((AtBatState *)H)->winCandidate == v) {
+                ((AtBatState *)H)->winCandidateOuts = ((MatchState *)G)->pitchingLines[1][v].outs;
+            } else if (((AtBatState *)H)->unk3759F < ((MatchState *)G)->pitchingLines[1][v].outs) {
+                ((AtBatState *)H)->loseCandidate = v;
+                ((AtBatState *)H)->unk3759F = ((MatchState *)G)->pitchingLines[1][v].outs;
             }
-        } else if (G->x0 >= 6) {
-            H->c0 = v;
-            H->c1 = 0xff;
-            H->c2 = 0x2d;
-            H->c3 = 0;
+        } else if (((MatchState *)G)->inning >= 6) {
+            ((AtBatState *)H)->winCandidate = v;
+            ((AtBatState *)H)->loseCandidate = 0xff;
+            ((AtBatState *)H)->winCandidateOuts = 0x2d;
+            ((AtBatState *)H)->unk3759F = 0;
         }
     }
     if (x > 0) {
-        s32 a = G->x1;
-        s32 b = G->x0;
-        s32 c = G->x1c;
+        s32 a = ((MatchState *)G)->innings;
+        s32 b = ((MatchState *)G)->inning;
+        s32 c = ((MatchState *)G)->outs;
         if (x <= Count73E6E8() + 2) {
-            H->x375a0 = G->x19f98;
-            H->x375a1 = 0;
-            G->x19fac[1] |= 0x20;
+            ((AtBatState *)H)->unk375A0 = ((MatchState *)G)->fielder[0].player;
+            ((AtBatState *)H)->unk375A1 = 0;
+            ((MatchState *)G)->fielder[0].pitching->started |= 0x20;
         } else if (x <= 3) {
-            H->x375a0 = G->x19f98;
-            H->x375a1 = 3;
+            ((AtBatState *)H)->unk375A0 = ((MatchState *)G)->fielder[0].player;
+            ((AtBatState *)H)->unk375A1 = 3;
             if (b < a ? 1 : !c) {
-                G->x19fac[1] |= 0x20;
+                ((MatchState *)G)->fielder[0].pitching->started |= 0x20;
             }
         } else {
-            H->x375a0 = G->x19f98;
-            H->x375a1 = 9;
+            ((AtBatState *)H)->unk375A0 = ((MatchState *)G)->fielder[0].player;
+            ((AtBatState *)H)->unk375A1 = 9;
             if (c + (b - 1) * 3 <= (a - 3) * 3) {
-                G->x19fac[1] |= 0x20;
+                ((MatchState *)G)->fielder[0].pitching->started |= 0x20;
             }
         }
     }
@@ -1001,14 +1003,14 @@ void Decision_AddReliever(void) {
 void Decision_UpdateReliefWin(void) {
     if (((MatchState *)gMatch)->isReplay == 0) {
         if (Match_GetBattingDeficit() > 0 && Match_IsStarterPitching() == 0) {
-            if (*(((u8 **)&gAtBat)[0] + 0x3759C) == ((MatchState *)gMatch)->fielder[0].player) {
-                *(((u8 **)&gAtBat)[0] + 0x3759E) = (((MatchState *)gMatch)->fielder[0].record)[8];
-            } else if (*(((u8 **)&gAtBat)[0] + 0x3759F) < (((MatchState *)gMatch)->fielder[0].record)[8]) {
-                *(((u8 **)&gAtBat)[0] + 0x3759D) = ((MatchState *)gMatch)->fielder[0].player;
-                *(((u8 **)&gAtBat)[0] + 0x3759F) = (((MatchState *)gMatch)->fielder[0].record)[8];
+            if (((AtBatState *)((u8 **)&gAtBat)[0])->winCandidate == ((MatchState *)gMatch)->fielder[0].player) {
+                ((AtBatState *)((u8 **)&gAtBat)[0])->winCandidateOuts = ((PitchingLine *)((MatchState *)gMatch)->fielder[0].record)->outs;
+            } else if (((AtBatState *)((u8 **)&gAtBat)[0])->unk3759F < ((PitchingLine *)((MatchState *)gMatch)->fielder[0].record)->outs) {
+                ((AtBatState *)((u8 **)&gAtBat)[0])->loseCandidate = ((MatchState *)gMatch)->fielder[0].player;
+                ((AtBatState *)((u8 **)&gAtBat)[0])->unk3759F = ((PitchingLine *)((MatchState *)gMatch)->fielder[0].record)->outs;
             }
         }
-        *(((u8 **)&gAtBat)[0] + 0x375A3) = 0xFF;
+        ((AtBatState *)((u8 **)&gAtBat)[0])->unk375A3 = 0xFF;
     }
 }
 /* Writes in each fielder's record the position he plays now. */
@@ -1029,20 +1031,20 @@ void Lineup_KeepPositions(void) {
 /* Tells which pitcher of a team would win the match now. */
 u8 Decision_GetWinner(s32 arg0) {
     u8 *p = (u8 *)(*(void **)&gAtBat);
-    u8 a = p[0x3759C];
+    u8 a = ((AtBatState *)p)->winCandidate;
     u8 b;
     u8 r;
     if (a == 0xFF) {
-        b = p[0x3759D];
+        b = ((AtBatState *)p)->loseCandidate;
         if (b == 0xFF) {
             r = p[arg0 + 0x3759A];
         } else {
             r = b;
         }
     } else {
-        b = p[0x3759D];
+        b = ((AtBatState *)p)->loseCandidate;
         if (b != 0xFF) {
-            if (p[0x3759E] + 3 <= p[0x3759F]) {
+            if (((AtBatState *)p)->winCandidateOuts + 3 <= ((AtBatState *)p)->unk3759F) {
                 r = b;
             } else {
                 r = a;
@@ -1060,22 +1062,22 @@ typedef struct P73F324 { u8 x0; F73F324 b1, b2; u8 x3; u8 pad[0x2C]; } P73F324;
 extern u8 *gMatch;
 static inline u32 Next73F324(s32 b) {
     if (gAtBat->x759C == 0xFF) {
-        u32 next = gAtBat->x759D;
+        u32 next = ((AtBatState *)gAtBat)->loseCandidate;
         if (next == 0xFF) {
             return gAtBat->x759A[(u8)b];
         }
         return next;
     }
-    if (gAtBat->x759D != 0xFF) {
-        if (gAtBat->x759E + 3 <= gAtBat->x759F) {
-            return gAtBat->x759D;
+    if (((AtBatState *)gAtBat)->loseCandidate != 0xFF) {
+        if (((AtBatState *)gAtBat)->winCandidateOuts + 3 <= ((AtBatState *)gAtBat)->unk3759F) {
+            return ((AtBatState *)gAtBat)->loseCandidate;
         }
-        return gAtBat->x759C;
+        return ((AtBatState *)gAtBat)->winCandidate;
     }
     return gAtBat->x759C;
 }
 static inline T73F324 *Side73F324(s32 b) {
-    return &gAtBat->side[b];
+    return (T73F324 *)&((AtBatState *)gAtBat)->pitches[b][0];
 }
 #pragma function_align 4
 /* When the match ends, gives the win, the loss, the save and the finished games to the pitchers. */
@@ -1090,73 +1092,73 @@ void Decision_Finish(void) {
     u8 vb;
     int n = ((s32(*)(void))Match_GetBattingDeficit)();
     if (n > 0) {
-        a = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
+        a = ((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom;
         i = a ^ 1;
     } else {
-        i = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
+        i = ((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom;
         a = i ^ 1;
     }
     gAtBat->x759C = Next73F324(i);
-    if (gAtBat->x75A2 == 0xFF) {
-        if (gAtBat->x75A3 == 0xFF) {
-            gAtBat->x75A2 = gAtBat->x759A[a];
+    if (((AtBatState *)gAtBat)->unk375A2 == 0xFF) {
+        if (((AtBatState *)gAtBat)->unk375A3 == 0xFF) {
+            ((AtBatState *)gAtBat)->unk375A2 = gAtBat->x759A[a];
         } else {
-            gAtBat->x75A2 = gAtBat->x75A3;
+            ((AtBatState *)gAtBat)->unk375A2 = ((AtBatState *)gAtBat)->unk375A3;
         }
     }
-    if (gAtBat->x759C == gAtBat->x75A0 || gAtBat->x75A1 != 0) {
-        gAtBat->x75A0 = 0xFF;
+    if (((AtBatState *)gAtBat)->winCandidate == ((AtBatState *)gAtBat)->unk375A0 || ((AtBatState *)gAtBat)->unk375A1 != 0) {
+        ((AtBatState *)gAtBat)->unk375A0 = 0xFF;
     }
-    if (gAtBat->x38648[((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom] == 0xFF) {
-        gAtBat->x38648[((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom] = 0;
+    if (gAtBat->x38648[((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom] == 0xFF) {
+        gAtBat->x38648[((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom] = 0;
     }
-    if (gAtBat->x38648[((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1] == 0xFF) {
-        gAtBat->x38648[((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1] = 0;
+    if (gAtBat->x38648[((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom ^ 1] == 0xFF) {
+        gAtBat->x38648[((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom ^ 1] = 0;
     }
-    for (i = 0; i <= gAtBat->x38648[((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom]; i++) {
-        p = &(*(P73F324 **)(gMatch + 0x19F00))[Side73F324(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom)->r[i].id];
+    for (i = 0; i <= ((AtBatState *)gAtBat)->pitcherNumber[((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom]; i++) {
+        p = (P73F324 *)&((MatchState *)gMatch)->pitchingLines[0][Side73F324(((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom)->r[i].id];
         if (p->b2.f40) {
             p->x3 = 4;
         }
     }
-    for (i = 0; i <= gAtBat->x38648[((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1]; i++) {
-        p = &(*(P73F324 **)(gMatch + 0x19F04))[Side73F324(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1)->r[i].id];
+    for (i = 0; i <= ((AtBatState *)gAtBat)->pitcherNumber[((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom ^ 1]; i++) {
+        p = (P73F324 *)&((MatchState *)gMatch)->pitchingLines[1][Side73F324(((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom ^ 1)->r[i].id];
         if (p->b2.f40) {
             p->x3 = 4;
         }
     }
     for (a = 0; a < 2; ++a) {
-        base = a * 0x89C + (gMatch + 0x6D8);
+        base = (u8 *)&((MatchState *)gMatch)->teamData[a];
         for (last = 0xFF, i = 1; i < 40; ++i) {
             if (base[0x7D8 + i] != 0xFF) {
                 last = base[i + 0x7D8];
             }
         }
         if (last < 0x28) {
-            (*(P73F324 **)(0x110 + base + last * 0x2C))->b1.f10 = 1;
+            ((P73F324 *)((MatchTeam *)base)->players[last].pitching)->b1.f10 = 1;
         }
     }
-    va = gAtBat->x75A2;
-    vb = gAtBat->x75A0;
-    c = gAtBat->x759C;
-    ((MatchState *)gMatch)->unk52 = c;
-    ((MatchState *)gMatch)->unk53 = va;
-    ((MatchState *)gMatch)->unk54 = vb;
+    va = ((AtBatState *)gAtBat)->unk375A2;
+    vb = ((AtBatState *)gAtBat)->unk375A0;
+    c = ((AtBatState *)gAtBat)->winCandidate;
+    ((MatchState *)gMatch)->winningPitcher = c;
+    ((MatchState *)gMatch)->losingPitcher = va;
+    ((MatchState *)gMatch)->savingPitcher = vb;
     if (n != 0) {
         if (c < 0x28) {
-            p = *(P73F324 **)((u8 *)((MatchState *)gMatch)->winner + c * 0x2C + 0x110);
+            p = (P73F324 *)((MatchTeam *)((MatchState *)gMatch)->winner)->players[c].pitching;
             p->b1.f08 = p->x3 = 1;
             p->b2.f40 = 0;
             p->b1.f20 = 0;
         }
         if (va < 0x28) {
-            p = *(P73F324 **)(0x2C * va + (u8 *)((MatchState *)gMatch)->loser + 0x110);
+            p = (P73F324 *)((MatchTeam *)((MatchState *)gMatch)->loser)->players[va].pitching;
             p->x3 = 2;
             p->b1.f04 = 1;
             p->b2.f40 = 0;
         }
         if (vb < 0x28) {
-            p = *(P73F324 **)((u8 *)((MatchState *)gMatch)->winner + vb * 0x2C + 0x110);
+            p = (P73F324 *)((MatchTeam *)((MatchState *)gMatch)->winner)->players[vb].pitching;
             p->x3 = 3;
             p->b2.f80 = 1;
             p->b2.f40 = 0;
@@ -1189,20 +1191,20 @@ void Decision_MarkCompleteGames(void) {
     g = GS73F77C;
     a = *(u8 **)&gAtBat;
     for (i = 0; i < 40; i++) {
-        P73F77C *p = g->t[0].e[i].p;
-        if (p->h4 != 0 || p->b8 != 0) {
+        P73F77C *p = (P73F77C *)((MatchState *)g)->teamData[0].players[i].pitching;
+        if (((PitchingLine *)p)->pitches != 0 || ((PitchingLine *)p)->outs != 0) {
             cnt++;
-            if (i == ((S73F77C *)(a + 0x30000))->sel[0]) { found = 1; }
-            if (i != ((S73F77C *)(a + 0x30000))->sel[0]) { last = i; }
+            if (i == ((AtBatState *)a)->starter[0]) { found = 1; }
+            if (i != ((AtBatState *)a)->starter[0]) { last = i; }
         }
     }
     if (cnt == 1 && found) {
-        g->t[0].e[((S73F77C *)(a + 0x30000))->sel[0]].p->b1 |= 2;
-        if (GS73F77C->t[0].e[BS73F77C->sel[0]].p->bb == 0)
-            GS73F77C->t[0].e[BS73F77C->sel[0]].p->b1 |= 1;
+        ((MatchState *)g)->teamData[0].players[((AtBatState *)a)->starter[0]].pitching->started |= 2;
+        if (((MatchState *)GS73F77C)->teamData[0].players[((AtBatState *)*(void **)&gAtBat)->starter[0]].pitching->runs == 0)
+            ((MatchState *)GS73F77C)->teamData[0].players[((AtBatState *)*(void **)&gAtBat)->starter[0]].pitching->started |= 1;
     } else if (cnt == 2 && found) {
         Ent73F77C *e = g->t[0].e;
-        P73F77C *p = e[((S73F77C *)(a + 0x30000))->sel[0]].p;
+        P73F77C *p = e[((AtBatState *)a)->starter[0]].p;
         if (p->b8 == 0 && p->bb == 0 && e[last].p->bb == 0)
             e[last].p->b1 |= 1;
     }
@@ -1219,20 +1221,20 @@ void Decision_MarkCompleteGames(void) {
     a = *(u8 **)&gAtBat;
     g = GS73F77C;
     for (i = 0; i < 40; i++) {
-        P73F77C *p = g->t[1].e[i].p;
-        if (p->h4 != 0 || p->b8 != 0) {
+        P73F77C *p = (P73F77C *)((MatchState *)g)->teamData[1].players[i].pitching;
+        if (((PitchingLine *)p)->pitches != 0 || ((PitchingLine *)p)->outs != 0) {
             cnt++;
-            if (i == ((S73F77C *)(a + 0x30000))->sel[1]) { found = 1; }
-            if (i != ((S73F77C *)(a + 0x30000))->sel[1]) { last = i; }
+            if (i == ((AtBatState *)a)->starter[1]) { found = 1; }
+            if (i != ((AtBatState *)a)->starter[1]) { last = i; }
         }
     }
     if (cnt == 1 && found) {
-        g->t[1].e[((S73F77C *)(a + 0x30000))->sel[1]].p->b1 |= 2;
-        if (GS73F77C->t[1].e[BS73F77C->sel[1]].p->bb == 0)
-            GS73F77C->t[1].e[BS73F77C->sel[1]].p->b1 |= 1;
+        ((MatchState *)g)->teamData[1].players[((AtBatState *)a)->starter[1]].pitching->started |= 2;
+        if (((MatchState *)GS73F77C)->teamData[1].players[((AtBatState *)*(void **)&gAtBat)->starter[1]].pitching->runs == 0)
+            ((MatchState *)GS73F77C)->teamData[1].players[((AtBatState *)*(void **)&gAtBat)->starter[1]].pitching->started |= 1;
     } else if (cnt == 2 && found) {
         Ent73F77C *e = g->t[1].e;
-        P73F77C *p = e[((S73F77C *)(a + 0x30000))->sel[1]].p;
+        P73F77C *p = e[((AtBatState *)a)->starter[1]].p;
         if (p->b8 == 0 && p->bb == 0 && e[last].p->bb == 0)
             e[last].p->b1 |= 1;
     }

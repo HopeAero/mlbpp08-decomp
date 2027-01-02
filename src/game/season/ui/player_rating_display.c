@@ -1,5 +1,7 @@
 /* PlayerRatingDisplay, SeasonExpansionRoster and N. Code from 0x6826AC to 0x683AB8 of ovl_main. */
 #include "common.h"
+#include "game/season/menu/office_menu_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -369,35 +371,35 @@ __declspec(weak) void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_SaveAdvanceChoices(void *);
     if (Input_IsMinusPressed(0) != 0) {
         OfficeMenu_ChangePanel(p);
-    } else if (Node_IsVisible(OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(*(u8 **)(p + 0x2BC8)) == 0) {
+    } else if (Node_IsVisible(OfficeActions_GetRootNode(((u8 *)((OfficeMenu *)p)->unk2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(((u8 *)((OfficeMenu *)p)->unk2BC8)) == 0) {
         if (Input_IsUpPressed(0) != 0) {
-            OfficeActions_MoveActionUp(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionUp(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDownPressed(0) != 0) {
-            OfficeActions_MoveActionDown(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionDown(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsRightPressed(0) != 0) {
-            OfficeActions_OpenActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_OpenActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsLeftPressed(0) != 0) {
-            OfficeActions_MoveActionLeft(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionLeft(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsCancelPressed(0) != 0) {
-            OfficeActions_CloseActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_CloseActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDeletePressed(0) != 0) {
-            if (OfficeActions_SaveAdvanceChoices(*(void **)(p + 0x2BC8)) != 0) {
+            if (OfficeActions_SaveAdvanceChoices(((OfficeMenu *)p)->unk2BC8) != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = 0xEF;
+                ((OfficeMenu *)p)->unk2BB0 = 0xEF;
                 Screen_SetState(p, 7);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
-            s32 r = OfficeActions_ChooseAction(*(void **)(p + 0x2BC8));
+            s32 r = OfficeActions_ChooseAction(((OfficeMenu *)p)->unk2BC8);
             if (r != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = r;
+                ((OfficeMenu *)p)->unk2BB0 = r;
                 if (r == 5) {
-                    YesNoWindow_SetText(*(void **)(p + 0x2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
-                    YesNoWindow_Open(*(void **)(p + 0x2BDC), 1, 1);
+                    YesNoWindow_SetText(((void *)((OfficeMenu *)p)->unk2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
+                    YesNoWindow_Open(((void *)((OfficeMenu *)p)->unk2BDC), 1, 1);
                     OfficeMenu_SetStep(p, 6);
                 } else {
                     Screen_SetState(p, 7);
@@ -1295,7 +1297,8 @@ extern void fn_1_246018(void *, s32);
 extern void *lbl_1_data_15DFB8[];
 
 typedef struct PlayerRatingDisplay {
-    /* 0000 */ u8 pad0[0xF4];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xF0];
     /* 00F4 */ u8 objF4[0x4];
     /* 00F8 */ u8 objF8[0x4];
     /* 00FC */ u8 objFC[0x4];
@@ -1320,7 +1323,7 @@ typedef struct PlayerRatingDisplay {
 /* Prepares the rating display and its picture holders. */
 void *PlayerRatingDisplay_Create(void *arg0) {
     RatingDisplayBase_Create(arg0);
-    *(void **)arg0 = ((s32 *)lbl_1_data_15DFB8);
+    ((PlayerRatingDisplay *)arg0)->vtable = ((s32 *)lbl_1_data_15DFB8);
     NodeHolder_Init((int *)(((PlayerRatingDisplay *)arg0)->objF4), 0);
     PictureHolder_Init(((PlayerRatingDisplay *)arg0)->objF8, 0);
     PictureHolder_Init(((PlayerRatingDisplay *)arg0)->objFC, 0);
@@ -1394,49 +1397,49 @@ extern "C" void PlayerRatingDisplay_Build(u8 *self, void *arg1) {
     s32 a[2] = { 0x40041BF8, 0x40041BFC };
     s32 b[2] = { 0x4004460C, 0x40044654 };
     NodeHolder_Set(((PlayerRatingDisplay *)self)->objF4, Node_AddChild(self));
-    ((void (*)(void *, void *))(fn_1_2460A0))(((PlayerRatingDisplay *)self)->obj100, SeasonChangeGauge_New(NodeHolder_Get(self + 0xF4), 1));
+    ((void (*)(void *, void *))(fn_1_2460A0))(((PlayerRatingDisplay *)self)->obj100, SeasonChangeGauge_New(NodeHolder_Get(self + OFFSET_OF(PlayerRatingDisplay, objF4)), 1));
     SeasonLayout_GetPicturePosition(&v1, FILE_season_grow, a[0]);
-    Pane_SetPos(fn_1_246094(self + 0x100), &v1);
-    ((void (*)(void *, s32, s32 *))(SeasonGauge_SetWidthByPictures))(fn_1_246094(self + 0x100), FILE_season_grow, a);
-    ((void (*)(void *, f32))(SeasonGauge_SetValue))(fn_1_246094(self + 0x100), 0.5f);
-    PictureHolder_Set(((PlayerRatingDisplay *)self)->obj104, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
-    Picture_SetAutoPos(PictureHolder_Access(self + 0x104), 0);
+    Pane_SetPos(fn_1_246094(self + OFFSET_OF(PlayerRatingDisplay, obj100)), &v1);
+    ((void (*)(void *, s32, s32 *))(SeasonGauge_SetWidthByPictures))(fn_1_246094(self + OFFSET_OF(PlayerRatingDisplay, obj100)), FILE_season_grow, a);
+    ((void (*)(void *, f32))(SeasonGauge_SetValue))(fn_1_246094(self + OFFSET_OF(PlayerRatingDisplay, obj100)), 0.5f);
+    PictureHolder_Set(((PlayerRatingDisplay *)self)->obj104, Picture_AddEmpty(NodeHolder_Get(self + OFFSET_OF(PlayerRatingDisplay, objF4))));
+    Picture_SetAutoPos(PictureHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj104)), 0);
     SeasonLayout_GetPicturePosition(&v2, FILE_season_grow, 0x40041C00);
-    Pane_SetPos(PictureHolder_Access(self + 0x104), &v2);
-    PictureHolder_Set(((PlayerRatingDisplay *)self)->obj110, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
-    Picture_Load(PictureHolder_Access(self + 0x110), FILE_season_grow, b[((s32 (*)(void))(fn_1_605760))()]);
+    Pane_SetPos(PictureHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj104)), &v2);
+    PictureHolder_Set(((PlayerRatingDisplay *)self)->obj110, Picture_AddEmpty(NodeHolder_Get(self + OFFSET_OF(PlayerRatingDisplay, objF4))));
+    Picture_Load(PictureHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj110)), FILE_season_grow, b[((s32 (*)(void))(fn_1_605760))()]);
     SeasonLayout_GetPicturePosition(&v3, FILE_season_grow, 0x40041BEC);
-    Pane_SetPos(PictureHolder_Access(self + 0x110), &v3);
-    VF0(PictureHolder_Access(self + 0x110));
-    PictureHolder_Set(((PlayerRatingDisplay *)self)->obj114, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
+    Pane_SetPos(PictureHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj110)), &v3);
+    VF0(PictureHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj110)));
+    PictureHolder_Set(((PlayerRatingDisplay *)self)->obj114, Picture_AddEmpty(NodeHolder_Get(self + OFFSET_OF(PlayerRatingDisplay, objF4))));
     SeasonLayout_GetPicturePosition(&v4, FILE_season_grow, 0x40041BF4);
-    Pane_SetPos(PictureHolder_Access(self + 0x114), &v4);
-    Picture_SetAutoPos(PictureHolder_Access(self + 0x114), 0);
-    ((void (*)(void *, void *))(GradeIconHolder_Set))(((PlayerRatingDisplay *)self)->obj108, W(SeasonGradeIcon_New)(NodeHolder_Get(self + 0xF4)));
-    Pane_SetRoot(GradeIconHolder_Get(self + 0x108), 0);
+    Pane_SetPos(PictureHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj114)), &v4);
+    Picture_SetAutoPos(PictureHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj114)), 0);
+    ((void (*)(void *, void *))(GradeIconHolder_Set))(((PlayerRatingDisplay *)self)->obj108, W(SeasonGradeIcon_New)(NodeHolder_Get(self + OFFSET_OF(PlayerRatingDisplay, objF4))));
+    Pane_SetRoot(GradeIconHolder_Get(self + OFFSET_OF(PlayerRatingDisplay, obj108)), 0);
     SeasonLayout_GetPicturePosition(&v5, FILE_season_grow, 0x40041BE8);
-    Pane_SetPos(GradeIconHolder_Get(self + 0x108), &v5);
-    VF0(GradeIconHolder_Get(self + 0x108));
-    NumberTextHolder_Set(((PlayerRatingDisplay *)self)->obj10C, NumberText_Create(NodeHolder_Get(self + 0xF4), 2, 0x10));
-    Pane_SetRoot(NumberTextHolder_Access(self + 0x10C), 0);
-    NumberText_SetAlign(NumberTextHolder_Access(self + 0x10C), 1);
-    VF0(NumberTextHolder_Access(self + 0x10C));
-    PictureHolder_Set(((PlayerRatingDisplay *)self)->objF8, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
-    Picture_SetAutoPos(PictureHolder_Access(self + 0xF8), 0);
+    Pane_SetPos(GradeIconHolder_Get(self + OFFSET_OF(PlayerRatingDisplay, obj108)), &v5);
+    VF0(GradeIconHolder_Get(self + OFFSET_OF(PlayerRatingDisplay, obj108)));
+    NumberTextHolder_Set(((PlayerRatingDisplay *)self)->obj10C, NumberText_Create(NodeHolder_Get(self + OFFSET_OF(PlayerRatingDisplay, objF4)), 2, 0x10));
+    Pane_SetRoot(NumberTextHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj10C)), 0);
+    NumberText_SetAlign(NumberTextHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj10C)), 1);
+    VF0(NumberTextHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj10C)));
+    PictureHolder_Set(((PlayerRatingDisplay *)self)->objF8, Picture_AddEmpty(NodeHolder_Get(self + OFFSET_OF(PlayerRatingDisplay, objF4))));
+    Picture_SetAutoPos(PictureHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, objF8)), 0);
     SeasonLayout_GetPicturePosition(&v6, FILE_season_grow, 0x40041C50);
-    Pane_SetPos(PictureHolder_Access(self + 0xF8), &v6);
-    VF0(PictureHolder_Access(self + 0xF8));
-    PictureHolder_Set(self + 0xFC, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
-    Picture_Load(PictureHolder_Access(self + 0xFC), FILE_season_grow, 0x40042FD4);
-    VF0(PictureHolder_Access(self + 0xFC));
+    Pane_SetPos(PictureHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, objF8)), &v6);
+    VF0(PictureHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, objF8)));
+    PictureHolder_Set(((PlayerRatingDisplay *)self)->objFC, Picture_AddEmpty(NodeHolder_Get(self + OFFSET_OF(PlayerRatingDisplay, objF4))));
+    Picture_Load(PictureHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, objFC)), FILE_season_grow, 0x40042FD4);
+    VF0(PictureHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, objFC)));
     for (i = 0; i < 3; i++) {
-        void **p = (void **)(self + 0x118) + i;
-        NumberTextHolder_Set(p, NumberText_Create(NodeHolder_Get(self + 0xF4), 2, 0x10));
+        void **p = (void **)((PlayerRatingDisplay *)self)->obj118 + i;
+        NumberTextHolder_Set(p, NumberText_Create(NodeHolder_Get(self + OFFSET_OF(PlayerRatingDisplay, objF4)), 2, 0x10));
         Pane_SetRoot(NumberTextHolder_Access(p), 0);
         Pane_SetPosXY(NumberTextHolder_Access(p), 30.0f + 30.0f * (f32)i, -5.0f);
         VF0(NumberTextHolder_Access(p));
     }
-    NumberText_SetSymbol(NumberTextHolder_Access(self + 0x11C), 0xD);
+    NumberText_SetSymbol(NumberTextHolder_Access(((PlayerRatingDisplay *)self)->obj11C), 0xD);
 }
 #pragma fp_contract reset
 #pragma cplusplus reset
@@ -1463,7 +1466,7 @@ void PlayerRatingDisplay_RefreshGrade(void * p_) {
     if (SeasonChangeGauge_HasWrapped(fn_1_246094(((PlayerRatingDisplay *)p)->obj100)) != 0) {
         v = (s32)((s32 (*)())Player_GetValueByKey)(*(void **)((u8 *)&((PlayerRatingDisplay *)p)->unk138), ((PlayerRatingDisplay *)p)->unk134);
         if (((PlayerRatingDisplay *)p)->unk124 == 7) v = (u8)Pitch_KmhToMph(v);
-        if (SeasonChangeGauge_HasWrappedUp(fn_1_246094(p + 0x100)) != 0) {
+        if (SeasonChangeGauge_HasWrappedUp(fn_1_246094(p + OFFSET_OF(PlayerRatingDisplay, obj100))) != 0) {
             f = 0;
             if (((PlayerRatingDisplay *)p)->unk12C <= v) {
                 NumberText_SetColor(NumberTextHolder_Access(((PlayerRatingDisplay *)p)->obj10C), 3);
@@ -1476,7 +1479,7 @@ void PlayerRatingDisplay_RefreshGrade(void * p_) {
                 if (RatingDisplayBase_IsGlowing(p) == 0) ((void (*)(u8 *))RatingDisplayBase_StartPulse)(p);
                 Sound_PlayEffect(Engine_GetSound(), 0x21C1);
             }
-        } else if (SeasonChangeGauge_HasWrappedDown(fn_1_246094(p + 0x100)) != 0) {
+        } else if (SeasonChangeGauge_HasWrappedDown(fn_1_246094(p + OFFSET_OF(PlayerRatingDisplay, obj100))) != 0) {
             if (v <= ((PlayerRatingDisplay *)p)->unk12C) {
                 NumberText_SetColor(NumberTextHolder_Access(((PlayerRatingDisplay *)p)->obj10C), 1);
                 ((PlayerRatingDisplay *)p)->unk12C -= ((PlayerRatingDisplay *)p)->unk130;
@@ -1485,7 +1488,7 @@ void PlayerRatingDisplay_RefreshGrade(void * p_) {
         }
         NumberText_SetValue(NumberTextHolder_Access(((PlayerRatingDisplay *)p)->obj10C), ((PlayerRatingDisplay *)p)->unk12C, 1, 0);
         if (((S682D70 *)p)->x128 != -1) {
-            GradeIcon_ShowValue(GradeIconHolder_Get(((PlayerRatingDisplay *)p)->obj108), ((PlayerRatingDisplay *)p)->unk12C, *(s32 *)(p + 0x128));
+            GradeIcon_ShowValue(GradeIconHolder_Get(((PlayerRatingDisplay *)p)->obj108), ((PlayerRatingDisplay *)p)->unk12C, *(s32 *)(p + OFFSET_OF(PlayerRatingDisplay, unk128)));
         }
     }
 }
@@ -1542,7 +1545,7 @@ extern "C" void PlayerRatingDisplay_SetRatingMode(u8 *self, s32 mode, void *p5, 
     VF(GradeIconHolder_Get(((PlayerRatingDisplay *)self)->obj108), parts.v[kind].v[0]);
     x = parts.v[kind].v[1];
 
-    VF(NumberTextHolder_Access(self + 0x10C), x);
+    VF(NumberTextHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj10C)), x);
     y = parts.v[kind].v[2];
 
     VF(PictureHolder_Access(((PlayerRatingDisplay *)self)->obj110), y);
@@ -1551,7 +1554,7 @@ extern "C" void PlayerRatingDisplay_SetRatingMode(u8 *self, s32 mode, void *p5, 
     VF(PictureHolder_Access(((PlayerRatingDisplay *)self)->obj114), z);
     if (parts.v[kind].n != -1) {
         S(0x128) = parts.v[kind].n;
-        S(0x12C) = ((s32 (*)(void *, s32, void *, s32, void *))(SeasonGradeIcon_ShowPlayerValue))(GradeIconHolder_Get(self + 0x108), 0, p5, S(0x128), ((void *(*)(void *))(NumberTextHolder_Get))(self + 0x10C));
+        S(0x12C) = ((s32 (*)(void *, s32, void *, s32, void *))(SeasonGradeIcon_ShowPlayerValue))(GradeIconHolder_Get(self + OFFSET_OF(PlayerRatingDisplay, obj108)), 0, p5, S(0x128), ((void *(*)(void *))(NumberTextHolder_Get))(self + OFFSET_OF(PlayerRatingDisplay, obj10C)));
     }
     if (y != 0) {
         if (((s32 (*)(void))(fn_1_605788))() != 0) {
@@ -1559,13 +1562,13 @@ extern "C" void PlayerRatingDisplay_SetRatingMode(u8 *self, s32 mode, void *p5, 
         } else {
             S(0x12C) = (u8)Pitch_KmhToMph(((s32 (*)(void *))(Player_GetPitchSpeed))(p5));
         }
-        NumberText_SetValue(NumberTextHolder_Access(self + 0x10C), S(0x12C), 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj10C)), S(0x12C), 1, 0);
     }
     if (z != 0) {
         s32 pos = ((s32 (*)(void *, void *))(PitchSlot_MirrorForHand))(p6,
-            p5); Picture_Load(PictureHolder_Access(self + 0x114), FILE_season_grow, rankText.v[(u8)pos]);
+            p5); Picture_Load(PictureHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj114)), FILE_season_grow, rankText.v[(u8)pos]);
         S(0x12C) = (u8)((s32 (*)(void *, void *))(Player_GetPitchLevel))(p5, p6);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0x10C), S(0x12C), 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj10C)), S(0x12C), 1, 0);
         Picture_Load(PictureHolder_Access(((PlayerRatingDisplay *)self)->obj104), FILE_season_grow, groupText.v[(u8)((s32 (*)(void *,
             void *))(Player_GetPitchType))(p5, p6)]);
     }
@@ -1573,15 +1576,15 @@ extern "C" void PlayerRatingDisplay_SetRatingMode(u8 *self, s32 mode, void *p5, 
         if (y != 0) {
             Vec682EF0 v1;
             SeasonLayout_GetPicturePosition(&v1, FILE_season_grow, place.b);
-            Pane_SetPos(NumberTextHolder_Access(self + 0x10C), &v1);
+            Pane_SetPos(NumberTextHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj10C)), &v1);
         } else if (z != 0) {
             Vec682EF0 v2;
             SeasonLayout_GetPicturePosition(&v2, FILE_season_grow, place.c);
-            Pane_SetPos(NumberTextHolder_Access(self + 0x10C), &v2);
+            Pane_SetPos(NumberTextHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj10C)), &v2);
         } else {
             Vec682EF0 v3;
             SeasonLayout_GetPicturePosition(&v3, FILE_season_grow, place.a);
-            Pane_SetPos(NumberTextHolder_Access(self + 0x10C), &v3);
+            Pane_SetPos(NumberTextHolder_Access(self + OFFSET_OF(PlayerRatingDisplay, obj10C)), &v3);
         }
     }
     S(0x130) = 1;
@@ -1631,7 +1634,7 @@ extern "C" void PlayerRatingDisplay_ShowRatingComparison(u8 *p, s32 unused, void
     } else if (x > y) {
         PlayerRatingDisplay_SetComparisonMarkerArtwork(p, 1);
     } else {
-        ((V683430 *)PictureHolder_Access(p + 0xF8))->vf10(0);
+        ((V683430 *)PictureHolder_Access(p + OFFSET_OF(PlayerRatingDisplay, objF8)))->vf10(0);
     }
 }
 #pragma cplusplus reset

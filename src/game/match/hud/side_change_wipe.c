@@ -30,17 +30,17 @@ typedef struct SideChangeWipe {
     /* 0000 */ u8 pad0[0x40];
     /* 0040 */ u8 obj40[0x100];
     /* 0140 */ u8 obj140[0x2C0];
-    /* 0400 */ u8 obj400[0x100];
+    /* 0400 */ u8 quad[0x100];
     /* 0500 */ u8 obj500[0xE0];
     /* 05E0 */ s32 unk5E0;
     /* 05E4 */ u8 pad5E4[0xC];
-    /* 05F0 */ u8 obj5F0[0x100];
+    /* 05F0 */ u8 picture1[0x100];
     /* 06F0 */ s32 unk6F0;
     /* 06F4 */ u8 pad6F4[0xC];
-    /* 0700 */ u8 obj700[0x100];
+    /* 0700 */ u8 picture2[0x100];
     /* 0800 */ s32 unk800;
     /* 0804 */ u8 pad804[0xC];
-    /* 0810 */ u8 obj810[0x100];
+    /* 0810 */ u8 picture3[0x100];
     /* 0910 */ u8 obj910[0x1E0];
     /* 0AF0 */ s32 unkAF0;
     /* 0AF4 */ s32 unkAF4;
@@ -112,14 +112,14 @@ void *SideChangeWipe_Create(void *arg0, void *arg1) {
     *(void **)p = ((char *)lbl_1_data_10920);
     Scene_Init(((SideChangeWipe *)p)->obj40);
     Camera_Create(((SideChangeWipe *)p)->obj140);
-    Quad_Create(((SideChangeWipe *)p)->obj400);
+    Quad_Create(((SideChangeWipe *)p)->quad);
     Pane_Create(((SideChangeWipe *)p)->obj500);
     ((SideChangeWipe *)p)->unk5E0 = 0;
-    Picture_Create(((SideChangeWipe *)p)->obj5F0);
+    Picture_Create(((SideChangeWipe *)p)->picture1);
     ((SideChangeWipe *)p)->unk6F0 = 0;
-    Picture_Create(((SideChangeWipe *)p)->obj700);
+    Picture_Create(((SideChangeWipe *)p)->picture2);
     ((SideChangeWipe *)p)->unk800 = 0;
-    Picture_Create(((SideChangeWipe *)p)->obj810);
+    Picture_Create(((SideChangeWipe *)p)->picture3);
     __construct_array(((SideChangeWipe *)p)->obj910, Node3D_Init, Node3D_Destroy, 0xF0, 2);
     Node3D_Init(((SideChangeWipe *)p)->objB10);
     Node3D_Init(((SideChangeWipe *)p)->objC10);
@@ -245,11 +245,11 @@ extern "C" void *SideChangeWipe_Destroy(void *arg0, s32 arg1) {
         ((void (*)(void *, s32))Node3D_Destroy)(((SideChangeWipe *)self)->objC10, -1);
         ((void (*)(void *, s32))Node3D_Destroy)(((SideChangeWipe *)self)->objB10, -1);
         __destroy_arr(((SideChangeWipe *)self)->obj910, (void *)Node3D_Destroy, 0xF0, 2);
-        Picture_Destroy(((SideChangeWipe *)self)->obj810, -1);
-        Picture_Destroy(((SideChangeWipe *)self)->obj700, -1);
-        Picture_Destroy(((SideChangeWipe *)self)->obj5F0, -1);
+        Picture_Destroy(((SideChangeWipe *)self)->picture3, -1);
+        Picture_Destroy(((SideChangeWipe *)self)->picture2, -1);
+        Picture_Destroy(((SideChangeWipe *)self)->picture1, -1);
         Pane_Destroy(((SideChangeWipe *)self)->obj500, -1);
-        Quad_Destroy(((SideChangeWipe *)self)->obj400, -1);
+        Quad_Destroy(((SideChangeWipe *)self)->quad, -1);
         Camera_Destroy(((SideChangeWipe *)self)->obj140, -1);
         Scene_Destroy(((SideChangeWipe *)self)->obj40, -1);
         UpdateTask_Destroy(self, 0);
@@ -663,23 +663,23 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     Node3D_SetIgnoreParent(&self->emblem, 0);
     u8 *side;
     if (self->side == 0) {
-        side = *(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6108);
+        side = gMatch->away;
     } else {
-        side = *(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6104);
+        side = gMatch->home;
     }
-    u8 *team = *(u8 **)(side + 0x894);
+    u8 *team = ((MatchTeam *)side)->arrangeTeam;
     if (team != 0) {
         if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-            emblem = side[0];
+            emblem = ((MatchTeam *)side)->team;
         } else {
-            emblem = side[1];
+            emblem = ((MatchTeam *)side)->recordTeam;
         }
     } else {
-        emblem = side[0];
+        emblem = ((MatchTeam *)side)->team;
     }
     { Color_BB0DC scale; Node3D_SetScale(&self->emblem, Math_SetVec4(&scale, 1.0f, 0.8571f, 1.0f)); }
     if (Team_IsMii(emblem) != 0) {
-        u8 away = (gMatch->unk3 ^ gMatch->bottom) != 0;
+        u8 away = (gMatch->firstTeamHome ^ gMatch->bottom) != 0;
         image = FileData_LoadTexture(madeEmblems_BB0DC[12].file, madeEmblems_BB0DC[12].image);
         palette = FileData_LoadPalette(madeEmblems_BB0DC[12].file, madeEmblems_BB0DC[12].palette[away]);
             {

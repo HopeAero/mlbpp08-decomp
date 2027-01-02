@@ -14,16 +14,18 @@
 #include "engine/memory.h"
 #include "engine/model/skin_model.h"
 #include "game/screen.h"
+#include "game/stadium/fountains_data.h"
+#include "engine/scene/types.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 #pragma cplusplus on
 static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
+    step = ((Node3D *)part)->position.y + step;
+    ((Node3D *)part)->position.y = step;
     if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
+        ((Node3D *)part)->position.y = limit;
         Node3D_SetChanged(part, 1);
     }
 }
@@ -105,8 +107,8 @@ typedef struct O6FBC80 O6FBC80;
 void Fountains_SetFlow(void *arg0, f32 arg1, f32 arg2) {
     u8 *p;
     s32 i;
-    if (M2C_FIELD(arg0, s32 *, 0x90) != 0) {
-        p = (u8 *)arg0 + 0x10;
+    if (((Fountains *)arg0)->unk90 != 0) {
+        p = ((Fountains *)arg0)->obj10;
         for (i = 0; i < 2; i++) {
             TextureScroll_SetSpeed(p, arg1, arg2);
             p += 0x40;
@@ -116,16 +118,23 @@ void Fountains_SetFlow(void *arg0, f32 arg1, f32 arg2) {
 
 typedef struct FireworkBurst {
     /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ u8 obj4[0x1C];
-    /* 0020 */ u8 obj20[0x110];
-    /* 0130 */ void *unk130;
-    /* 0134 */ u8 obj134[0x18];
-    /* 014C */ u8 obj14C[0x18];
+    /* 0004 */ u8 pieceMesh[0x1C];
+    /* 0020 */ u8 modelNode[0x110];
+    /* 0130 */ void *textureTable;
+    /* 134 */ u8 front[3][8]; /* Slot */
+    /* 14C */ u8 back[3][8]; /* Slot */
     /* 0164 */ u8 *unk164;
-    /* 0168 */ u8 pad168[0x5];
+    u8 pad168[0x4];
+    /* 16C */ u8 unk16C;
     /* 016D */ s8 unk16D;
     /* 016E */ s8 unk16E;
-    /* 016F */ u8 pad16F[0x9];
+    u8 pad16F[0x1];
+    /* 170 */ u8 unk170;
+    /* 171 */ u8 unk171;
+    /* 172 */ u8 unk172;
+    /* 173 */ u8 unk173;
+    /* 174 */ u8 unk174;
+    u8 pad175[0x3];
     /* 0178 */ u8 *unk178;
 } FireworkBurst;
 #pragma use_lmw_stmw on
@@ -152,8 +161,8 @@ s32 FireworkBurst_Destroy(s32 arg0, s32 arg1) {
                 *(void **)((u8 *)arg0 + off + 0x178) = 0;
             }
         }
-        ModelNode_Destroy((void *)((s32)((FireworkBurst *)arg0)->obj20), -1);
-        PieceMesh_Destroy((void *)((s32)((FireworkBurst *)arg0)->obj4), -1);
+        ModelNode_Destroy((void *)((s32)((FireworkBurst *)arg0)->modelNode), -1);
+        PieceMesh_Destroy((void *)((s32)((FireworkBurst *)arg0)->pieceMesh), -1);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
@@ -247,31 +256,31 @@ extern "C" s32 FireworkBurst_Build(u8 *self, s32 arg1, s32 arg2) {
     X6FC48C x;
 
     for (i = 0; i < 3; i++) {
-        memset(&((Card6FC48C *)self)->front[i], 0, sizeof(Slot6FC48C));
-        memset(&((Card6FC48C *)self)->back[i], 0, sizeof(Slot6FC48C));
+        memset((Slot6FC48C *)((FireworkBurst *)self)->front[i], 0, sizeof(Slot6FC48C));
+        memset((Slot6FC48C *)((FireworkBurst *)self)->back[i], 0, sizeof(Slot6FC48C));
     }
     for (j = 0; j < 2; j++) {
-        *(void **)(self + j * 8 + 0x134) = FileData_LoadTexture(FILE_stadium_hanabi, lbl_1_data_1658F0);
-        *(void **)(self + j * 8 + 0x14C) = FileData_LoadPalette(FILE_stadium_hanabi, 0x40000040);
+        *(void **)(((FireworkBurst *)self)->front[j]) = FileData_LoadTexture(FILE_stadium_hanabi, lbl_1_data_1658F0);
+        *(void **)(((FireworkBurst *)self)->back[j]) = FileData_LoadPalette(FILE_stadium_hanabi, 0x40000040);
     }
-    PieceMesh_SetPieceCount(((FireworkBurst *)self)->obj4, 2);
-    Screen_AttachNode(((FireworkBurst *)self)->obj20, (void *)arg1);
-    ((void (*)(void *, const P6FC48C &))Node3D_SetPosition)(((FireworkBurst *)self)->obj20, P6FC48C(0.0f, 0.0f, 0.0f));
-    ModelNode_SetShader(((FireworkBurst *)self)->obj20, ((FireworkBurst *)self)->obj4);
-    ((FireworkBurst *)self)->unk130 = TextureTable_Create(2);
-    TextureTable_SetTextures(((FireworkBurst *)self)->unk130, ((FireworkBurst *)self)->obj134);
-    TextureTable_SetPalettes(((FireworkBurst *)self)->unk130, ((FireworkBurst *)self)->obj14C);
-    ((void (*)(void *, void *))ModelNode_SetTextureSet)(((FireworkBurst *)self)->obj20, ((FireworkBurst *)self)->unk130);
-    if (((FireworkBurst *)self)->unk130 != 0) {
-        c08_6FC48C(((FireworkBurst *)self)->unk130);
-        ((FireworkBurst *)self)->unk130 = 0;
+    PieceMesh_SetPieceCount(((FireworkBurst *)self)->pieceMesh, 2);
+    Screen_AttachNode(((FireworkBurst *)self)->modelNode, (void *)arg1);
+    ((void (*)(void *, const P6FC48C &))Node3D_SetPosition)(((FireworkBurst *)self)->modelNode, P6FC48C(0.0f, 0.0f, 0.0f));
+    ModelNode_SetShader(((FireworkBurst *)self)->modelNode, ((FireworkBurst *)self)->pieceMesh);
+    ((FireworkBurst *)self)->textureTable = TextureTable_Create(2);
+    TextureTable_SetTextures(((FireworkBurst *)self)->textureTable, ((FireworkBurst *)self)->front[0]);
+    TextureTable_SetPalettes(((FireworkBurst *)self)->textureTable, ((FireworkBurst *)self)->back[0]);
+    ((void (*)(void *, void *))ModelNode_SetTextureSet)(((FireworkBurst *)self)->modelNode, ((FireworkBurst *)self)->textureTable);
+    if (((FireworkBurst *)self)->textureTable != 0) {
+        c08_6FC48C(((FireworkBurst *)self)->textureTable);
+        ((FireworkBurst *)self)->textureTable = 0;
     }
-    m2 = (void *)PieceMesh_GetPiece(((FireworkBurst *)self)->obj4, 1);
+    m2 = (void *)PieceMesh_GetPiece(((FireworkBurst *)self)->pieceMesh, 1);
     MeshPiece_SetTexture(m2, 1);
     MeshPiece_AllocVertices(m2, 0, 8);
     cp_6FC48C(&a, &lbl_1_rodata_45660);
     cp_6FC48C(&b, &lbl_1_rodata_456E0);
-    m1 = (void *)PieceMesh_GetPiece(((FireworkBurst *)self)->obj4, 0);
+    m1 = (void *)PieceMesh_GetPiece(((FireworkBurst *)self)->pieceMesh, 0);
     MeshPiece_SetTexture(m1, 0);
     MeshPiece_AllocVertices(m1, 0, 8);
     MeshVertex_Init(&x);
@@ -302,15 +311,15 @@ extern "C" s32 FireworkBurst_Build(u8 *self, s32 arg1, s32 arg2) {
         RenderState_SetLighting(o, 0);
         RenderState_SetBlend(o, 1);
         RenderState_SetBlendMode(o, 1);
-        ModelNode_SetRenderState(((FireworkBurst *)self)->obj20, o);
-        Node_SetDrawPass(((FireworkBurst *)self)->obj20, 5);
+        ModelNode_SetRenderState(((FireworkBurst *)self)->modelNode, o);
+        Node_SetDrawPass(((FireworkBurst *)self)->modelNode, 5);
         if (o != 0) {
             c08_6FC48C(o);
         }
     } else {
-        ModelNode_SetRenderState(((FireworkBurst *)self)->obj20, (void *)arg2);
+        ModelNode_SetRenderState(((FireworkBurst *)self)->modelNode, (void *)arg2);
     }
-    c10_6FC48C(((FireworkBurst *)self)->obj20, 0);
+    c10_6FC48C(((FireworkBurst *)self)->modelNode, 0);
     FireworkBurst_CreatePalettes(self);
     ((FireworkBurst *)self)->unk16D = rand() % 5;
     ((FireworkBurst *)self)->unk16E = rand() % 5;
@@ -365,8 +374,8 @@ static inline void Set6FC8C8(C6FC8C8 *s, f64 x, f64 y, f64 z, f64 w) {
 /* Lights a burst at a place, with its size. */
 extern "C" void FireworkBurst_Start(u8 *arg0, f32 *__restrict arg1, f32 arg2, u8 arg3) {
     C6FC8C8 v __attribute__((aligned(16)));
-    C6FC8C8 *c = (C6FC8C8 *)(arg0 + 0x60);
-    C6FC8C8 *s = (C6FC8C8 *)(arg0 + 0x80);
+    C6FC8C8 *c = (C6FC8C8 *)(&((FireworkBurst *)arg0)->modelNode[64]);
+    C6FC8C8 *s = (C6FC8C8 *)(&((FireworkBurst *)arg0)->modelNode[96]);
     c->x = arg1[0];
     c->y = arg1[1];
     c->z = arg1[2];
@@ -379,11 +388,11 @@ extern "C" void FireworkBurst_Start(u8 *arg0, f32 *__restrict arg1, f32 arg2, u8
     s->y = (f32)(f64)v.x;
     s->z = (f32)(f64)v.x;
     s->w = v.w;
-    arg0[0x174] = arg3;
-    arg0[0x16C] = 0;
-    arg0[0x173] = 0;
-    Node3D_SetChanged(arg0 + 0x20, 1);
-    ((Vw6FC8C8 *)(arg0 + 0x20))->vf18();
+    ((FireworkBurst *)arg0)->unk174 = arg3;
+    ((FireworkBurst *)arg0)->unk16C = 0;
+    ((FireworkBurst *)arg0)->unk173 = 0;
+    Node3D_SetChanged(((FireworkBurst *)arg0)->modelNode, 1);
+    ((Vw6FC8C8 *)(((FireworkBurst *)arg0)->modelNode))->vf18();
 }
 #pragma dont_inline reset
 #pragma cplusplus on
@@ -444,25 +453,25 @@ extern "C" void FireworkBurst_Update(u8 *self) {
     u32 g;
     u32 b;
 
-    if (self[0x16C] != 0 || self[0x173] <= self[0x174]) {
-        self[0x173]++;
+    if (((FireworkBurst *)self)->unk16C != 0 || ((FireworkBurst *)self)->unk173 <= ((FireworkBurst *)self)->unk174) {
+        ((FireworkBurst *)self)->unk173++;
         return;
     }
     if (!((S6FC97C *)self)->f1) {
-        ((V6FC97C *)(((FireworkBurst *)self)->obj20))->v10(1);
+        ((V6FC97C *)(((FireworkBurst *)self)->modelNode))->v10(1);
     }
-    if (self[0x172] >= self[0x171]) {
-        self[0x172] = 0;
-        if (++self[0x170] >= 40) {
-            self[0x170] = 0;
-            self[0x16D] = rand() % 5;
-            self[0x16E] = rand() % 5;
-            ((V6FC97C *)(((FireworkBurst *)self)->obj20))->v10(0);
-            self[0x16C] = 1;
+    if (((FireworkBurst *)self)->unk172 >= ((FireworkBurst *)self)->unk171) {
+        ((FireworkBurst *)self)->unk172 = 0;
+        if (++((FireworkBurst *)self)->unk170 >= 40) {
+            ((FireworkBurst *)self)->unk170 = 0;
+            ((FireworkBurst *)self)->unk16D = rand() % 5;
+            ((FireworkBurst *)self)->unk16E = rand() % 5;
+            ((V6FC97C *)(((FireworkBurst *)self)->modelNode))->v10(0);
+            ((FireworkBurst *)self)->unk16C = 1;
             return;
         }
         for (s32 j = 0; j < 2; j++) {
-            n = self[0x170];
+            n = ((FireworkBurst *)self)->unk170;
             k = 40 - n;
             c = &((Col6FC97C *)lbl_1_data_165990)[self[0x16D + j]];
             r = (c->r0 * (f32)k + c->r1 * (f32)n) / 40.0f;
@@ -471,7 +480,7 @@ extern "C" void FireworkBurst_Update(u8 *self) {
             pal_6FC97C((S6FC97C *)self, j, r, g, b, n);
         }
     }
-    self[0x172]++;
+    ((FireworkBurst *)self)->unk172++;
 }
 #pragma fp_contract reset
 #pragma dont_inline reset

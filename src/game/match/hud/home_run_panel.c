@@ -13,6 +13,7 @@
 #include "engine/2d/pane.h"
 #include "game/roster/pitch_chart.h"
 #include "game/screen.h"
+#include "game/match/at_bat/at_bat_state.h"
 
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -168,13 +169,13 @@ typedef struct HomeRunPanel {
     /* 00E0 */ u8 objE0[0xE0];
     /* 01C0 */ s32 unk1C0;
     /* 01C4 */ u8 pad1C4[0xC];
-    /* 01D0 */ u8 obj1D0[0x100];
-    /* 02D0 */ u8 obj2D0[0x11C];
+    /* 01D0 */ u8 picture1[0x100];
+    /* 02D0 */ u8 picture2[0x11C];
     /* 03EC */ s32 unk3EC;
     /* 03F0 */ s32 unk3F0;
     /* 03F4 */ s32 unk3F4;
     /* 03F8 */ s32 unk3F8;
-    /* 03FC */ void *unk3FC;
+    /* 03FC */ void *numberText;
     /* 0400 */ void *unk400;
 } HomeRunPanel;
 /* Prepares the empty panel of Home Run mode. */
@@ -184,14 +185,14 @@ void *HomeRunPanel_Create(void *a) {
     *(void **)arg0 = ((u8 *)lbl_1_data_AA44);
     Pane_Create(((HomeRunPanel *)arg0)->objE0);
     ((HomeRunPanel *)arg0)->unk1C0 = 0;
-    Picture_Create(((HomeRunPanel *)arg0)->obj1D0);
-    Picture_Create(((HomeRunPanel *)arg0)->obj2D0);
+    Picture_Create(((HomeRunPanel *)arg0)->picture1);
+    Picture_Create(((HomeRunPanel *)arg0)->picture2);
     *(s32 *)((u8 *)&((HomeRunPanel *)arg0)->unk400) = 0;
     ((HomeRunPanel *)arg0)->unk3EC = 0;
     ((HomeRunPanel *)arg0)->unk3F0 = 0;
     ((HomeRunPanel *)arg0)->unk3F4 = 0;
     ((HomeRunPanel *)arg0)->unk3F8 = 0;
-    *(s32 *)((u8 *)&((HomeRunPanel *)arg0)->unk3FC) = 0;
+    *(s32 *)((u8 *)&((HomeRunPanel *)arg0)->numberText) = 0;
     return a;
 }
 
@@ -227,8 +228,8 @@ extern "C" void *HomeRunPanel_Destroy(void *arg0, s32 arg1) {
             }
             ((HomeRunPanel *)self)->unk400 = 0;
         }
-        Picture_Destroy(((HomeRunPanel *)self)->obj2D0, -1);
-        Picture_Destroy(((HomeRunPanel *)self)->obj1D0, -1);
+        Picture_Destroy(((HomeRunPanel *)self)->picture2, -1);
+        Picture_Destroy(((HomeRunPanel *)self)->picture1, -1);
         Pane_Destroy(((HomeRunPanel *)self)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -250,40 +251,40 @@ static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
 /* Writes the home runs and the distance of now and of the record, and how many pitches are left. */
 void HomeRunPanel_Refresh(u8 *self) {
     u16 n;
-    NumberText_SetValue(*(void **)((u8 *)&((HomeRunPanel *)self)->unk3EC), (u16)(*(u16 *)(gAtBat + 0x37C0E) > 999 ? 999 : *(u16 *)(gAtBat + 0x37C0E)), 1, 0);
-    { u16 b = (u16)(*(u8 *)(gAtBat + 0x37C10) > 999 ? 999 : *(u8 *)(gAtBat + 0x37C10)); u16 m = 3.2808f * b; NumberText_SetValue(*(void **)((u8 *)&((HomeRunPanel *)self)->unk3F0), (u16)(m > 999 ? 999 : m), 1, 0); }
-    NumberText_SetValue(*(void **)((u8 *)&((HomeRunPanel *)self)->unk3F4), (u16)(*(u16 *)(gAtBat + 0x37C0A) > 999 ? 999 : *(u16 *)(gAtBat + 0x37C0A)), 1, 0);
-    { u16 b = (u16)(*(u8 *)(gAtBat + 0x37C0C) > 999 ? 999 : *(u8 *)(gAtBat + 0x37C0C)); u16 m = 3.2808f * b; NumberText_SetValue(*(void **)((u8 *)&((HomeRunPanel *)self)->unk3F8), (u16)(m > 999 ? 999 : m), 1, 0); }
+    NumberText_SetValue(((void *)((HomeRunPanel *)self)->unk3EC), (u16)(((AtBatState *)gAtBat)->homeRuns > 999 ? 999 : ((AtBatState *)gAtBat)->homeRuns), 1, 0);
+    { u16 b = (u16)(((AtBatState *)gAtBat)->longestToday > 999 ? 999 : ((AtBatState *)gAtBat)->longestToday); u16 m = 3.2808f * b; NumberText_SetValue(((void *)((HomeRunPanel *)self)->unk3F0), (u16)(m > 999 ? 999 : m), 1, 0); }
+    NumberText_SetValue(((void *)((HomeRunPanel *)self)->unk3F4), (u16)(((AtBatState *)gAtBat)->mostHomeRuns > 999 ? 999 : ((AtBatState *)gAtBat)->mostHomeRuns), 1, 0);
+    { u16 b = (u16)(((AtBatState *)gAtBat)->longestHomeRun > 999 ? 999 : ((AtBatState *)gAtBat)->longestHomeRun); u16 m = 3.2808f * b; NumberText_SetValue(((void *)((HomeRunPanel *)self)->unk3F8), (u16)(m > 999 ? 999 : m), 1, 0); }
     {
         u8 *g = gAtBat;
-        n = (u16)(*(u16 *)(g + 0x37C08) > 99 ? 99 : *(u16 *)(g + 0x37C08));
-        if (*(u16 *)(g + 0x37C0E) > 9 && *(u16 *)(((MatchState *)gMatch)->fielder[0].record + 4) == *(u16 *)(g + 0x37C0E)) {
-            Picture_SetData(((HomeRunPanel *)self)->obj2D0, SurfBuilder_Build(((HomeRunPanel *)self)->unk400, 1));
-            V10_A0DC4(((HomeRunPanel *)self)->unk3FC, 0);
+        n = (u16)(((AtBatState *)g)->homeRunPitches > 99 ? 99 : ((AtBatState *)g)->homeRunPitches);
+        if (((AtBatState *)g)->homeRuns > 9 && ((PitchingLine *)((MatchState *)gMatch)->fielder[0].record)->pitches == ((AtBatState *)g)->homeRuns) {
+            Picture_SetData(((HomeRunPanel *)self)->picture2, SurfBuilder_Build(((HomeRunPanel *)self)->unk400, 1));
+            V10_A0DC4(((HomeRunPanel *)self)->numberText, 0);
             return;
         }
     }
     if (n == 1) {
-        Picture_Load(((HomeRunPanel *)self)->obj2D0, FILE_env_homerun_game, 0x400003B8);
+        Picture_Load(((HomeRunPanel *)self)->picture2, FILE_env_homerun_game, 0x400003B8);
     } else {
-        Picture_Load(((HomeRunPanel *)self)->obj2D0, FILE_env_homerun_game, 0x400002AC);
+        Picture_Load(((HomeRunPanel *)self)->picture2, FILE_env_homerun_game, 0x400002AC);
     }
-    V10_A0DC4(((HomeRunPanel *)self)->unk3FC, 1);
-    NumberText_SetValue(((HomeRunPanel *)self)->unk3FC, n, 1, 0);
+    V10_A0DC4(((HomeRunPanel *)self)->numberText, 1);
+    NumberText_SetValue(((HomeRunPanel *)self)->numberText, n, 1, 0);
 }
 #pragma pop
 #pragma pop
 
 /* Puts the count of Home Run mode as at the start: ten pitches and no home runs. */
 void HomeRunMode_Restart(void) {
-    *(u16 *)(gAtBat + 0x37C08) = 10;
-    *(u16 *)(gAtBat + 0x37C0E) = 0;
-    *(u8 *)(gAtBat + 0x37C10) = 0;
-    *(u16 *)(gAtBat + 0x37C12) = 0;
-    *(u8 *)(gAtBat + 0x37C14) = 0;
-    *(u16 *)(((MatchState *)gMatch)->fielder[0].record + 4) = 0;
-    *(u16 *)(gAtBat + 0x37C0A) = *(u16 *)(HomeRunMode_GetRankingEntry(0) + 0x18);
-    *(u8 *)(gAtBat + 0x37C0C) = HomeRunMode_GetRanking()[0x1A];
+    ((AtBatState *)gAtBat)->homeRunPitches = 10;
+    ((AtBatState *)gAtBat)->homeRuns = 0;
+    ((AtBatState *)gAtBat)->longestToday = 0;
+    ((AtBatState *)gAtBat)->markedHomeRuns = 0;
+    ((AtBatState *)gAtBat)->homeRunTens = 0;
+    ((PitchingLine *)((MatchState *)gMatch)->fielder[0].record)->pitches = 0;
+    ((AtBatState *)gAtBat)->mostHomeRuns = *(u16 *)(HomeRunMode_GetRankingEntry(0) + 0x18);
+    ((AtBatState *)gAtBat)->longestHomeRun = HomeRunMode_GetRanking()[0x1A];
     Sound_PlayEffect(Engine_GetSound(), 0x40F);
 }
 

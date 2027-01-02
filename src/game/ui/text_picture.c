@@ -1,5 +1,6 @@
 /* RogersCentre, TextPicture and StadiumTree. Code from 0x710038 to 0x7114D8 of ovl_main. */
 #include "common.h"
+#include "game/stadium/stadium_data.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "engine/2d/update_task.h"
@@ -16,15 +17,26 @@
 #include "engine/model/skin_model.h"
 #include "engine/system/task.h"
 
-/* Text Picture: 0x40 bytes. */
+/* 0x40 bytes */
 typedef struct TextPicture {
-    /* 0000 */ u8 pad0[0x14];
-    /* 0014 */ u32 unk14;
-    /* 0018 */ u32 unk18;
+    /* 00 */ u32 unk0;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ s32 unkC;
+    /* 10 */ s32 unk10;
+    /* 14 */ u32 unk14;
+    /* 18 */ u32 unk18;
     /* 1C */ s32 unk1C;
-    /* 0020 */ u32 unk20;
-    /* 0024 */ u8 pad24[0x1C];
+    /* 20 */ u32 unk20;
+    /* 24 */ s32 unk24;
+    /* 28 */ s32 unk28;
+    /* 2C */ s32 unk2C;
+    /* 30 */ s32 unk30;
+    /* 34 */ s32 unk34;
+    /* 38 */ s32 unk38;
+    /* 3C */ s32 unk3C;
 } TextPicture;
+
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -266,6 +278,14 @@ public:
 
 #pragma dont_inline on
 
+/* 0x860 bytes */
+typedef struct RogersCentre {
+    /* 000 */ Stadium stadium;
+    /* 838 */ s32 *unk838;
+    /* 83C */ s32 unk83C;
+    /* 840 */ s32 unk840[8];
+} RogersCentre;
+
 /* Creates Rogers Centre (Toronto) when that stadium is chosen. */
 s32 RogersCentre_Open(s32 arg0, s32 arg1, s32 arg2) {
     extern void *lbl_1_data_167438[];
@@ -274,13 +294,13 @@ s32 RogersCentre_Open(s32 arg0, s32 arg1, s32 arg2) {
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         *(u32 *)result = (u32)((u8 *)lbl_1_data_167438);
-        *(u32 *)(result + 0x40) = (u32)((u8 *)lbl_1_data_167438) + 0x1C;
-        *(s32 *)(result + 0x83C) = 0;
-        *(s32 *)(result + 0x840) = -1;
-        *(s32 *)(result + 0x844) = -1;
-        *(s32 *)(result + 0x84C) = 2;
-        *(s32 *)(result + 0x848) = -1;
-        *(s32 *)(result + 0x850) = 2;
+        *(u32 *)&((RogersCentre *)result)->stadium.unk40 = (u32)((u8 *)lbl_1_data_167438) + 0x1C;
+        ((RogersCentre *)result)->unk83C = 0;
+        ((RogersCentre *)result)->unk840[0] = -1;
+        ((RogersCentre *)result)->unk840[1] = -1;
+        ((RogersCentre *)result)->unk840[3] = 2;
+        ((RogersCentre *)result)->unk840[2] = -1;
+        ((RogersCentre *)result)->unk840[4] = 2;
         v[0] = 0.0f;
         v[1] = 13.0f;
         v[2] = 5.0f;
@@ -289,32 +309,22 @@ s32 RogersCentre_Open(s32 arg0, s32 arg1, s32 arg2) {
         *(f32 *)(result + 0x1E4) = v[1];
         *(f32 *)(result + 0x1E8) = v[2];
         *(f32 *)(result + 0x1EC) = v[3];
-        *(u8 *)(result + 0x797) = 0;
+        ((RogersCentre *)result)->stadium.obj780[23] = 0;
     }
     if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
-typedef struct RogersCentre {
-    /* 0000 */ u8 pad0[0x5C4];
-    /* 05C4 */ s32 unk5C4;
-    /* 05C8 */ u8 pad5C8[0xEC];
-    /* 06B4 */ u8 *unk6B4;
-    /* 06B8 */ u8 pad6B8[0x180];
-    /* 0838 */ s32 *unk838;
-    /* 083C */ s32 unk83C;
-    /* 0840 */ s32 unk840;
-} RogersCentre;
 /* Prepares Rogers Centre (Toronto) once its files are loaded and finds the two panels of its roof. */
 void RogersCentre_Build(void *arg0) {
     s32 off;
     s32 i;
     Stadium_Build(arg0);
-    if (((RogersCentre *)arg0)->unk5C4 != 7) {
+    if (((RogersCentre *)arg0)->stadium.unk5C4 != 7) {
         for (i = 0, off = 0; i < *((RogersCentre *)arg0)->unk838; off += 0x54, i++) {
-            s32 t = (((RogersCentre *)arg0)->unk6B4 + off)[0x53];
+            s32 t = (((RogersCentre *)arg0)->stadium.unk6B4 + off)[0x53];
             if (t > 0 && (u32)(t - 1) <= 1) {
-                *(s32 *)((u8 *)arg0 + t * 4 + 0x840) = i;
+                ((RogersCentre *)arg0)->unk840[t] = i;
             }
         }
     }
@@ -606,7 +616,7 @@ s32 RogersCentre_GetRoofFrame(void *arg0) {
     if (state == 3) {
         return -2;
     }
-    return ((RogersCentre *)arg0)->unk840;
+    return ((RogersCentre *)arg0)->unk840[0];
 }
 
 /* Removes Rogers Centre (Toronto) from memory. */
@@ -623,9 +633,17 @@ void *fn_1_710914(void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 
+typedef struct StadiumTree {
+    /* 00 */ void *unk0;
+    /* 04 */ u32 unk4;
+    /* 08 */ void *unk8;
+    /* 0C */ u32 unkC;
+    /* 10 */ u32 unk10;
+} StadiumTree;
+
 /* Sets up the search of visible pieces, still empty. */
 void StadiumTree_Create(void* arg0) {
-    *(s32*)((u8*)arg0 + 8) = 0;
+    ((StadiumTree *)arg0)->unk8 = 0;
 }
 
 /* Removes the search of visible pieces. */
@@ -648,19 +666,19 @@ void *StadiumTree_Destroy(void *arg0, s32 arg1) {
 void StadiumTree_Load(void *self, s32 file, s32 arg2) {
     u32 *arg0 = (u32 *)self;
     u32 *src = (u32 *)arg2;
-    arg0[3] = src[0];
-    arg0[0] = (u32)FileData_GetAddress(file, src[2]);
-    arg0[1] = (u32)FileData_GetAddress(file, src[3]);
-    arg0[2] = (u32)Memory_NewArray(arg0[3]);
-    memset((void *)arg0[2], -1, arg0[3]);
+    ((StadiumTree *)arg0)->unkC = src[0];
+    *(u32 *)&((StadiumTree *)arg0)->unk0 = (u32)FileData_GetAddress(file, src[2]);
+    ((StadiumTree *)arg0)->unk4 = (u32)FileData_GetAddress(file, src[3]);
+    *(u32 *)&((StadiumTree *)arg0)->unk8 = (u32)Memory_NewArray(((StadiumTree *)arg0)->unkC);
+    memset((void *)arg0[2], -1, ((StadiumTree *)arg0)->unkC);
 }
 
 /* Marks which pieces of the stadium the camera may see and gives the marks. */
 void *StadiumTree_FindVisible(u32 *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    memset((void *)arg0[2], -1, arg0[3]);
+    memset((void *)arg0[2], -1, ((StadiumTree *)arg0)->unkC);
     if (lbl_1_bss_25780[0] != 0) {
-        arg0[4] = arg1;
+        ((StadiumTree *)arg0)->unk10 = arg1;
         StadiumMesh_MarkInView(arg0, 0);
     } else {
         Stadium_MarkVisibleParts(arg0, 0, arg1);
@@ -761,14 +779,21 @@ void StadiumMesh_MarkInView(void *self, s32 index) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
+/* 0x840 bytes */
+typedef struct RfkStadium {
+    /* 000 */ Stadium stadium;
+    /* 838 */ u8 pad838[0x4];
+    /* 83C */ s32 unk83C;
+} RfkStadium;
+
 /* Creates RFK Stadium (Washington) when that stadium is chosen. */
 s32 RfkStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
     s32 result = (s32)Memory_New(0x840);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         *(u32 *)result = (u32)((u8 *)lbl_1_data_1674E8);
-        *(u32 *)(result + 0x40) = (u32)((u8 *)lbl_1_data_1674E8) + 0x1C;
-        *(s32 *)(result + 0x83C) = -1;
+        *(u32 *)&((RfkStadium *)result)->stadium.unk40 = (u32)((u8 *)lbl_1_data_1674E8) + 0x1C;
+        ((RfkStadium *)result)->unk83C = -1;
     }
     if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
@@ -849,22 +874,22 @@ void *fn_1_711108(void *arg0, s32 arg1) {
 /* Sets up an empty picture in which text can be written. */
 void TextPicture_Create(void *arg0) {
     s32 *p = (s32 *)arg0;
-    p[0] = 0;
-    p[2] = 0;
-    p[1] = 0;
-    p[4] = 0;
-    p[3] = 0;
-    p[6] = 0;
-    p[5] = 0;
-    p[7] = -1;
-    p[8] = 5;
-    p[9] = 0;
-    p[10] = 0;
-    p[11] = 0;
-    p[12] = 0;
-    p[13] = 0;
-    p[14] = 0;
-    p[15] = 0;
+    ((TextPicture *)p)->unk0 = 0;
+    ((TextPicture *)p)->unk8 = 0;
+    ((TextPicture *)p)->unk4 = 0;
+    ((TextPicture *)p)->unk10 = 0;
+    ((TextPicture *)p)->unkC = 0;
+    ((TextPicture *)p)->unk18 = 0;
+    ((TextPicture *)p)->unk14 = 0;
+    ((TextPicture *)p)->unk1C = -1;
+    ((TextPicture *)p)->unk20 = 5;
+    ((TextPicture *)p)->unk24 = 0;
+    ((TextPicture *)p)->unk28 = 0;
+    ((TextPicture *)p)->unk2C = 0;
+    ((TextPicture *)p)->unk30 = 0;
+    ((TextPicture *)p)->unk34 = 0;
+    ((TextPicture *)p)->unk38 = 0;
+    ((TextPicture *)p)->unk3C = 0;
 }
 /* a picture that text is drawn on (I8 or I4), and the blocks it owns */
 extern DeferredFree711110 *gDeferredFrees;
@@ -930,16 +955,16 @@ void *TextPicture_Destroy(TextImage711110 *self, s32 arg1) {
 
 /* Tells the size of the letters a text picture is made from. */
 void TextPicture_SetGlyphSize(u32 *arg0, s32 arg1, s32 arg2) {
-    arg0[1] = arg1;
-    arg0[2] = arg2;
-    arg0[0] |= 1;
+    ((TextPicture *)arg0)->unk4 = arg1;
+    ((TextPicture *)arg0)->unk8 = arg2;
+    ((TextPicture *)arg0)->unk0 |= 1;
 }
 
 /* Chooses whether a text picture has 16 or 256 tones. */
 void TextPicture_SetFormat(u32 *arg0, s32 arg1) {
     if ((u32)(arg1 - 0x13) <= 1) {
-        arg0[7] = arg1;
-        arg0[0] |= 2;
+        ((TextPicture *)arg0)->unk1C = arg1;
+        ((TextPicture *)arg0)->unk0 |= 2;
     }
 }
 
@@ -1005,7 +1030,7 @@ s32 TextPicture_SetSize(void *arg0, u32 arg1, u32 arg2) {
     if (!TextPicture_AllocBuffers((struct TextImage711110 *)arg0, size)) {
         return 0;
     }
-    *(u32 *)arg0 |= 4;
+    ((TextPicture *)arg0)->unk0 |= 4;
     return 1;
 }
 

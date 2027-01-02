@@ -1,5 +1,7 @@
 /* LifeTalk, LifeDayFlags and LifeStats. Code from 0x46474C to 0x46A4A4 of ovl_main. */
 #include "common.h"
+#include "game/life/life_day_flags_data.h"
+#include "game/life/life_difficulty_data.h"
 #include "game/life/types.h"
 #include "engine/gfx/random.h"
 #include "game/arrange/pitcher_select_menu.h"
@@ -1559,7 +1561,7 @@ u32 LifeDayFlags_IsTrustRaised(UnkBits_1_740 *arg0) {
 }
 
 u32 LifeDayFlags_IsTrustLowered(u32 *arg0) {
-    return (*arg0 >> 30) & 1;
+    return (((LifeDayFlags *)arg0)->unk0 >> 30) & 1;
 }
 
 u32 fn_1_469C34(u32 *p) {
@@ -1575,7 +1577,7 @@ u32 LifeDayFlags_IsSendDownAsked(UnkBits_1_1E8 *p) {
 }
 
 u32 LifeDayFlags_IsFirstStarter(u32 *p) {
-    return (p[0] >> 15) & 1;
+    return (((LifeDayFlags *)p)->unk0 >> 15) & 1;
 }
 
 u32 LifeDayFlags_IsDifficultyUp(UnkFlags40A9 *arg0) {
@@ -1583,7 +1585,7 @@ u32 LifeDayFlags_IsDifficultyUp(UnkFlags40A9 *arg0) {
 }
 
 u8 LifeDifficulty_GetLevel(u8 *arg0) {
-    return *arg0;
+    return ((LifeDifficulty *)arg0)->level;
 }
 
 u32 LifeDayFlags_IsDifficultyDown(UnkFlags40A9 *arg0) {
@@ -1595,11 +1597,11 @@ u32 LifeDayFlags_IsCallUpAsked(UnkBits_1_120 *p) {
 }
 
 u32 LifeDayFlags_IsTeamMoodRaised(u32 *arg0) {
-    return (*arg0 >> 29) & 1;
+    return (((LifeDayFlags *)arg0)->unk0 >> 29) & 1;
 }
 
 u32 LifeDayFlags_IsTeamMoodLowered(u32 *arg0) {
-    return (*arg0 >> 28) & 1;
+    return (((LifeDayFlags *)arg0)->unk0 >> 28) & 1;
 }
 #pragma opt_optimizecontrolflow off
 /* Tells the trip with the team by plane or bus, and how tired he got. */

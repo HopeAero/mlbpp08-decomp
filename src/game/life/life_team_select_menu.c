@@ -1,5 +1,7 @@
 /* LifeTeamSelectMenu and LifeVoiceMenu. Code from 0x454B68 to 0x45568C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/life/life_team_select_menu_data.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -141,10 +143,10 @@ void LifeTeamSelectMenu_Update(void *p) {
     Screen_Update(self);
     changed = 0;
     if (Input_IsAcceptPressed(0) != 0) {
-        if (((Obj454BF0 *)self)->fB8(TeamGrid_GetTeam(*(void **)(self + 0x2B9C), 0)) != 0) {
+        if (((Obj454BF0 *)self)->fB8(TeamGrid_GetTeam(((LifeTeamSelectMenu *)self)->teamGrid, 0)) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             r = Life_GetNewPlayer();
-            PackedPlayer_SetRecordTeam(r, (u8)TeamGrid_GetTeam(*(void **)(self + 0x2B9C), 0));
+            PackedPlayer_SetRecordTeam(r, (u8)TeamGrid_GetTeam(((LifeTeamSelectMenu *)self)->teamGrid, 0));
             Screen_SetState(self, 7);
         }
     } else if (Input_IsCancelPressed(0) != 0) {
@@ -154,19 +156,19 @@ void LifeTeamSelectMenu_Update(void *p) {
         }
     } else if (Input_IsLeftPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        TeamGrid_MoveLeft(*(void **)(self + 0x2B9C));
+        TeamGrid_MoveLeft(((LifeTeamSelectMenu *)self)->teamGrid);
         changed = 1;
     } else if (Input_IsRightPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        TeamGrid_MoveRight(*(void **)(self + 0x2B9C));
+        TeamGrid_MoveRight(((LifeTeamSelectMenu *)self)->teamGrid);
         changed = 1;
     } else if (Input_IsUpPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        TeamGrid_MoveUp(*(void **)(self + 0x2B9C));
+        TeamGrid_MoveUp(((LifeTeamSelectMenu *)self)->teamGrid);
         changed = 1;
     } else if (Input_IsDownPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        TeamGrid_MoveDown(*(void **)(self + 0x2B9C));
+        TeamGrid_MoveDown(((LifeTeamSelectMenu *)self)->teamGrid);
         changed = 1;
     } else if (Input_IsPreviousTabPressed(0) == 0) {
         Input_IsNextTabPressed(0);
@@ -180,7 +182,7 @@ void LifeTeamSelectMenu_Update(void *p) {
 
 #pragma cplusplus on
 extern "C" s32 LifeTeamSelectMenu_GoNext(VObj4556F8 *arg0) {
-    if (*(u8 *)((u8 *)arg0 + 0x2B98) != 0) {
+    if (((LifeTeamSelectMenu *)arg0)->unk2B98 != 0) {
         arg0->vfC0(0x146, 0);
     } else {
         arg0->vfC0(0x148, 0);
@@ -220,25 +222,25 @@ void LifeTeamSelectMenu_Build(void *self_) {
     s32 i;
     Screen_AddTitle(self, FILE_mylife_team_select, bank454E68);
     Screen_AddPicture(self, FILE_env_player_card_team_select, title454E68, 8);
-    *(void **)(self + 0x2b9c) = TeamGrid_New(self, (void *)Screen_GetLayer(self, 4), 0, 0xa, 3, 0x92, 0, 0, 0.0f);
-    fn_1_3EAEC(*(void **)(self + 0x2b9c), 0);
+    ((LifeTeamSelectMenu *)self)->teamGrid = TeamGrid_New(self, (void *)Screen_GetLayer(self, 4), 0, 0xa, 3, 0x92, 0, 0, 0.0f);
+    fn_1_3EAEC(((LifeTeamSelectMenu *)self)->teamGrid, 0);
     p = (s16 *)((s32 (*)())Layout_GetPlace)(FILE_env_player_card_team_select, (void *)0x40000088);
-    TeamGrid_SetPos(*(void **)(self + 0x2b9c), (f32)p[0], (f32)p[1]);
-    TeamGrid_SetIndex(*(void **)(self + 0x2b9c), 0, 0);
-    *(void **)(self + 0x2ba8) = TeamWordmark_CreateIn((void *)Screen_GetLayer(self, 8), 2, 0);
-    Pane_SetRoot(*(void **)(self + 0x2ba8), 0);
+    TeamGrid_SetPos(((LifeTeamSelectMenu *)self)->teamGrid, (f32)p[0], (f32)p[1]);
+    TeamGrid_SetIndex(((LifeTeamSelectMenu *)self)->teamGrid, 0, 0);
+    ((LifeTeamSelectMenu *)self)->teamWordmark = TeamWordmark_CreateIn((void *)Screen_GetLayer(self, 8), 2, 0);
+    Pane_SetRoot(((LifeTeamSelectMenu *)self)->teamWordmark, 0);
     p = (s16 *)((s32 (*)())Layout_GetPlace)(FILE_env_player_card_team_select, (void *)0x40000084);
-    Pane_SetPosXY(*(void **)(self + 0x2ba8), (f32)p[0], (f32)p[1]);
-    TeamWordmark_SetTeam(*(void **)(self + 0x2ba8), TeamGrid_GetTeam(*(void **)(self + 0x2b9c), 0));
-    *(void **)(self + 0x2ba0) = (void *)((s32 (*)())Screen_CreatePanel)((void *)Screen_GetLayer(self, 8), 4);
-    Pane_SetRoot(*(void **)(self + 0x2ba0), 0);
-    v3C454E68(*(void **)(self + 0x2ba0), 78.0f, 65.0f);
+    Pane_SetPosXY(((LifeTeamSelectMenu *)self)->teamWordmark, (f32)p[0], (f32)p[1]);
+    TeamWordmark_SetTeam(((LifeTeamSelectMenu *)self)->teamWordmark, TeamGrid_GetTeam(((LifeTeamSelectMenu *)self)->teamGrid, 0));
+    ((LifeTeamSelectMenu *)self)->panel = (void *)((s32 (*)())Screen_CreatePanel)((void *)Screen_GetLayer(self, 8), 4);
+    Pane_SetRoot(((LifeTeamSelectMenu *)self)->panel, 0);
+    v3C454E68(((LifeTeamSelectMenu *)self)->panel, 78.0f, 65.0f);
     p = (s16 *)((s32 (*)())Layout_GetPlace)(FILE_env_player_card_team_select, (void *)0x40000080);
-    Pane_SetPosXY(*(void **)(self + 0x2ba0), (f32)p[0], (f32)p[1]);
-    *(void **)(self + 0x2ba4) = TeamCell_Create(*(void **)(self + 0x2ba0), TeamGrid_GetTeam(*(void **)(self + 0x2b9c), 0), 2);
-    Pane_SetRoot(*(void **)(self + 0x2ba4), 0);
+    Pane_SetPosXY(((LifeTeamSelectMenu *)self)->panel, (f32)p[0], (f32)p[1]);
+    ((LifeTeamSelectMenu *)self)->teamCell = TeamCell_Create(((LifeTeamSelectMenu *)self)->panel, TeamGrid_GetTeam(((LifeTeamSelectMenu *)self)->teamGrid, 0), 2);
+    Pane_SetRoot(((LifeTeamSelectMenu *)self)->teamCell, 0);
     p = (s16 *)((s32 (*)())Layout_GetPlace)(FILE_env_common, (void *)0x40091500);
-    Pane_SetPosXY(*(void **)(self + 0x2ba4), (f32)p[0], (f32)p[1]);
+    Pane_SetPosXY(((LifeTeamSelectMenu *)self)->teamCell, (f32)p[0], (f32)p[1]);
     for (i = 0; i < 7; i++) {
         ((Self454E68 *)self)->numbers[i] = NumberText_Create((void *)Screen_GetLayer(self, 8), 0, 0x10);
         Pane_SetRoot(((Self454E68 *)self)->numbers[i], 0);
@@ -247,21 +249,21 @@ void LifeTeamSelectMenu_Build(void *self_) {
         Pane_SetPosXY(((Self454E68 *)self)->numbers[i], (f32)p[0], (f32)p[1]);
         NumberText_SetAlign(((Self454E68 *)self)->numbers[i], 1);
     }
-    *(void **)(self + 0x2bc8) = NumberText_Create((void *)Screen_GetLayer(self, 8), 0, 0x10);
-    Pane_SetRoot(*(void **)(self + 0x2bc8), 0);
-    NumberText_SetColor(*(void **)(self + 0x2bc8), 3);
+    ((LifeTeamSelectMenu *)self)->numberText = NumberText_Create((void *)Screen_GetLayer(self, 8), 0, 0x10);
+    Pane_SetRoot(((LifeTeamSelectMenu *)self)->numberText, 0);
+    NumberText_SetColor(((LifeTeamSelectMenu *)self)->numberText, 3);
     p = (s16 *)((s32 (*)())Layout_GetPlace)(FILE_env_player_card_team_select, (void *)priceSpot454E68);
-    Pane_SetPosXY(*(void **)(self + 0x2bc8), (f32)p[0], (f32)p[1]);
-    NumberText_SetAlign(*(void **)(self + 0x2bc8), 1);
-    Screen_AttachNode(self + 0x2bd0, (void *)Screen_GetLayer(self, 8));
-    Pane_SetRoot(self + 0x2bd0, 0);
+    Pane_SetPosXY(((LifeTeamSelectMenu *)self)->numberText, (f32)p[0], (f32)p[1]);
+    NumberText_SetAlign(((LifeTeamSelectMenu *)self)->numberText, 1);
+    Screen_AttachNode(&((LifeTeamSelectMenu *)self)->picture2BD0, (void *)Screen_GetLayer(self, 8));
+    Pane_SetRoot(self + OFFSET_OF(LifeTeamSelectMenu, picture2BD0), 0);
     p = (s16 *)((s32 (*)())Layout_GetPlace)(FILE_env_player_card_team_select, (void *)cursorSpot454E68);
-    Pane_SetPosXY(self + 0x2bd0, (f32)p[0], (f32)p[1]);
-    Picture_SetAutoPos(self + 0x2bd0, 0);
-    v10454E68(self + 0x2bd0, 1);
-    Screen_AttachNode(self + 0x2cd0, (void *)Screen_GetLayer(self, 8));
-    Picture_Load(self + 0x2cd0, FILE_env_player_card_team_select, rankPictures454E68[0]);
-    Pane_SetRoot(self + 0x2cd0, 0);
+    Pane_SetPosXY(self + OFFSET_OF(LifeTeamSelectMenu, picture2BD0), (f32)p[0], (f32)p[1]);
+    Picture_SetAutoPos(self + OFFSET_OF(LifeTeamSelectMenu, picture2BD0), 0);
+    v10454E68(self + OFFSET_OF(LifeTeamSelectMenu, picture2BD0), 1);
+    Screen_AttachNode(&((LifeTeamSelectMenu *)self)->picture2CD0, (void *)Screen_GetLayer(self, 8));
+    Picture_Load(self + OFFSET_OF(LifeTeamSelectMenu, picture2CD0), FILE_env_player_card_team_select, rankPictures454E68[0]);
+    Pane_SetRoot(self + OFFSET_OF(LifeTeamSelectMenu, picture2CD0), 0);
     ((void (*)(void *))LifeTeamSelectMenu_ShowTeam)(self);
     LifeTeamSelectMenu_ShowDivision(self);
 }
@@ -277,44 +279,44 @@ void LifeTeamSelectMenu_ShowTeam(u8 *self) {
     extern void NumberText_SetFloat(void *, s32, s32, s32, f32);
     struct { u8 b[8]; f32 f; } info;
     s16 *p;
-    TeamWordmark_SetTeam(*(void **)(self + 0x2ba8), TeamGrid_GetTeam(*(void **)(self + 0x2b9c), 0));
-    v444552C8(*(void **)(self + 0x2ba4), TeamGrid_GetTeam(*(void **)(self + 0x2b9c), 0));
-    CardTeamMenu_ReadTeamData(TeamGrid_GetTeam(*(void **)(self + 0x2b9c), 0), &info);
-    NumberText_SetValue(*(void **)(self + 0x2bb0), info.b[0], 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bb4), info.b[1], 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bac), info.b[2], 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bb8), info.b[3], 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bbc), info.b[4], 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bc0), info.b[6], 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bc4), info.b[5], 1, 0);
-    NumberText_SetFloat(*(void **)(self + 0x2bc8), 3, 0, 0, info.f);
+    TeamWordmark_SetTeam(((LifeTeamSelectMenu *)self)->teamWordmark, TeamGrid_GetTeam(((LifeTeamSelectMenu *)self)->teamGrid, 0));
+    v444552C8(((LifeTeamSelectMenu *)self)->teamCell, TeamGrid_GetTeam(((LifeTeamSelectMenu *)self)->teamGrid, 0));
+    CardTeamMenu_ReadTeamData(TeamGrid_GetTeam(((LifeTeamSelectMenu *)self)->teamGrid, 0), &info);
+    NumberText_SetValue(((LifeTeamSelectMenu *)self)->unk2BB0, info.b[0], 1, 0);
+    NumberText_SetValue(((LifeTeamSelectMenu *)self)->unk2BB4, info.b[1], 1, 0);
+    NumberText_SetValue(((LifeTeamSelectMenu *)self)->unk2BAC, info.b[2], 1, 0);
+    NumberText_SetValue(((LifeTeamSelectMenu *)self)->unk2BB8, info.b[3], 1, 0);
+    NumberText_SetValue(((LifeTeamSelectMenu *)self)->unk2BBC, info.b[4], 1, 0);
+    NumberText_SetValue(((LifeTeamSelectMenu *)self)->unk2BC0, info.b[6], 1, 0);
+    NumberText_SetValue(((LifeTeamSelectMenu *)self)->unk2BC4, info.b[5], 1, 0);
+    NumberText_SetFloat(((LifeTeamSelectMenu *)self)->numberText, 3, 0, 0, info.f);
     if (info.b[2] <= 3) {
-        Picture_Load(self + 0x2cd0, FILE_env_player_card_team_select, rankPictures454E68[info.b[2] - 1]);
+        Picture_Load(&((LifeTeamSelectMenu *)self)->picture2CD0, FILE_env_player_card_team_select, rankPictures454E68[info.b[2] - 1]);
     } else {
-        Picture_Load(self + 0x2cd0, FILE_env_player_card_team_select, rankPictures454E68[3]);
+        Picture_Load(&((LifeTeamSelectMenu *)self)->picture2CD0, FILE_env_player_card_team_select, rankPictures454E68[3]);
     }
     p = (s16 *)((s32 (*)())Layout_GetPlace)(FILE_env_player_card_team_select, (void *)0x4003afc4);
-    Pane_SetPosXY(self + 0x2cd0, (f32)p[0], (f32)p[1]);
+    Pane_SetPosXY(self + OFFSET_OF(LifeTeamSelectMenu, picture2CD0), (f32)p[0], (f32)p[1]);
 }
 #pragma pop
 
 
 #pragma pool_data off
 void LifeTeamSelectMenu_ShowDivision(u8 *arg0) {
-    s32 kind = TeamGrid_GetTeam(*(void **)(arg0 + 0x2B9C), 0);
+    s32 kind = TeamGrid_GetTeam(((LifeTeamSelectMenu *)arg0)->teamGrid, 0);
 
     if (kind >= 1 && kind <= 5) {
-        Picture_Load(arg0 + 0x2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[0]);
+        Picture_Load(&((LifeTeamSelectMenu *)arg0)->picture2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[0]);
     } else if (kind >= 6 && kind <= 10) {
-        Picture_Load(arg0 + 0x2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[1]);
+        Picture_Load(&((LifeTeamSelectMenu *)arg0)->picture2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[1]);
     } else if (kind >= 11 && kind <= 14) {
-        Picture_Load(arg0 + 0x2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[2]);
+        Picture_Load(&((LifeTeamSelectMenu *)arg0)->picture2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[2]);
     } else if (kind >= 15 && kind <= 19) {
-        Picture_Load(arg0 + 0x2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[3]);
+        Picture_Load(&((LifeTeamSelectMenu *)arg0)->picture2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[3]);
     } else if (kind >= 20 && kind <= 25) {
-        Picture_Load(arg0 + 0x2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[4]);
+        Picture_Load(&((LifeTeamSelectMenu *)arg0)->picture2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[4]);
     } else if (kind >= 15 && kind <= 30) {
-        Picture_Load(arg0 + 0x2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[5]);
+        Picture_Load(&((LifeTeamSelectMenu *)arg0)->picture2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[5]);
     }
 }
 #pragma pool_data reset

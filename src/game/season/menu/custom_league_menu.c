@@ -1,5 +1,12 @@
 /* CustomLeagueMenu, CustomLeague and SeasonSetup. Code from 0x642514 to 0x64433C of ovl_main. */
 #include "common.h"
+#include "game/season/l62_ad5_c_data.h"
+#include "game/season/set_level_data.h"
+#include "game/season/find_slot_data.h"
+#include "game/roster/offset_of.h"
+#include "game/season/l612_a14_data.h"
+#include "game/season/season_setup_data.h"
+#include "game/roster/player_stats.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -198,9 +205,9 @@ extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
-    *(void **)p = lbl_1_data_155190;
-    *(s32 *)((u8 *)p + 0xDC) = 0;
-    *(s32 *)((u8 *)p + 0xE0) = 0;
+    ((L612A14 *)p)->vtable = lbl_1_data_155190;
+    ((L612A14 *)p)->unkDC = 0;
+    ((L612A14 *)p)->unkE0 = 0;
     return p;
 }
 static inline u8 fn_1_slot14(void) { return 0x14; }
@@ -274,7 +281,7 @@ static inline u32 get60FB_rec2C(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x2C / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saveChances;
 }
 
 static inline u32 get60FB_rec28(s32 arg0) {
@@ -282,7 +289,7 @@ static inline u32 get60FB_rec28(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x28 / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saves;
 }
 
 extern void *memset(void *, int, unsigned long);
@@ -434,14 +441,14 @@ void BracketLine_SetLastStretch(void *, s32);
 static inline s32 FindSlot_612178(u8 *self, s32 chara) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (BracketLine_IsTeam(*(void **)(self + i * 4 + 0x38), chara) != 0) {
+        if (BracketLine_IsTeam(((FindSlot *)self)->unk38[i], chara) != 0) {
             return i;
         }
     }
     return 0;
 }
 static inline void SetLevel_612178(u8 *self, s32 chara, s32 level) {
-    BracketLine_SetLastStretch(*(void **)(self + FindSlot_612178(self, chara) * 4 + 0x38), level);
+    BracketLine_SetLastStretch(((SetLevel *)self)->unk38[FindSlot_612178(self, chara)], level);
 }
 #pragma cplusplus on
 static inline void CallVf20_612178(void *obj, s32 v) {
@@ -1420,7 +1427,7 @@ extern "C" s32 lbl_1_data_155BE8[];
 static inline L62AD5C_Rec *L62AD5C_GetRec(void *base, s32 row, s32 slot) {
     u8 *p = (u8 *)base + row * 0x100;
     p += slot * 0x10;
-    return (L62AD5C_Rec *)(p + 0x27D0);
+    return (L62AD5C_Rec *)((L62AD5C *)p)->obj27D0;
 }
 
 #pragma function_align 4
@@ -1791,7 +1798,8 @@ extern "C" inline void Math_ClearVec4(void *arg) {
 #pragma cplusplus reset
 
 typedef struct CustomLeagueMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ u8 obj2BA8[0x6C];
@@ -1823,7 +1831,7 @@ void *CustomLeagueMenu_Create(void *arg0) {
     u8 *b;
     u8 *e2;
     SeasonScreen_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_156D58);
+    ((CustomLeagueMenu *)p)->vtable = ((u8 *)lbl_1_data_156D58);
     ((CustomLeagueMenu *)p)->unk2BA4 = -1;
     ListCursor_Create(((CustomLeagueMenu *)p)->obj2BA8);
     ListCursor_Create(((CustomLeagueMenu *)p)->obj2C14);
@@ -1853,7 +1861,7 @@ void *CustomLeagueMenu_Create(void *arg0) {
     memset(((CustomLeagueMenu *)p)->obj3BD0, 0, 0xA8);
     memset((u8 *)&((CustomLeagueMenu *)p)->unk3BBC, 0, 8);
     memset(((CustomLeagueMenu *)p)->obj3C7C, 0, 0x18);
-    memset(p + 0x2FD8, 0, 0x5E8);
+    memset((u8 *)&((CustomLeagueMenu *)p)->vtable + OFFSET_OF(CustomLeagueMenu, obj2FD8), 0, 0x5E8);
     return arg0;
 }
 
@@ -2082,7 +2090,7 @@ void CustomLeagueMenu_HandleLayoutButtons(u8 *arg0) {
         if (ListCursor_GetIndex(((CustomLeagueMenu *)arg0)->obj2C14) == 0) {
             SeasonScreen_FinishWithSound(arg0, 0, 1);
         } else {
-            ListCursor_SetIndex(arg0 + 0x2C14, 0);
+            ListCursor_SetIndex((u8 *)&((CustomLeagueMenu *)arg0)->vtable + OFFSET_OF(CustomLeagueMenu, obj2C14), 0);
             CustomLeagueMenu_RefreshLayoutCursor(arg0, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         }
@@ -2115,12 +2123,12 @@ extern "C" void CustomLeagueMenu_HandleTeamGrid(u8 *arg0) {
 
     if (Input_IsUpPressed(0)) {
         if (ListCursor_MoveUp(((CustomLeagueMenu *)arg0)->obj2BA8)) {
-            CustomLeagueMenu_RefreshLayoutCursor(arg0, ListCursor_DidWrap(arg0 + 0x2BA8));
+            CustomLeagueMenu_RefreshLayoutCursor(arg0, ListCursor_DidWrap((u8 *)&((CustomLeagueMenu *)arg0)->vtable + OFFSET_OF(CustomLeagueMenu, obj2BA8)));
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(0)) {
         if (ListCursor_MoveDown(((CustomLeagueMenu *)arg0)->obj2BA8)) {
-            CustomLeagueMenu_RefreshLayoutCursor(arg0, ListCursor_DidWrap(arg0 + 0x2BA8));
+            CustomLeagueMenu_RefreshLayoutCursor(arg0, ListCursor_DidWrap((u8 *)&((CustomLeagueMenu *)arg0)->vtable + OFFSET_OF(CustomLeagueMenu, obj2BA8)));
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsLeftPressed(0)) {
@@ -2136,7 +2144,7 @@ extern "C" void CustomLeagueMenu_HandleTeamGrid(u8 *arg0) {
     } else if (Input_IsAcceptPressed(0)) {
         idx = ListCursor_GetIndex(((CustomLeagueMenu *)arg0)->obj2BA8);
         ((CustomLeagueMenu *)arg0)->unk2C80 = idx;
-        Pane_SetPos(((CustomLeagueMenu *)arg0)->unk3BBC, Pane_GetPos(*(void **)(arg0 + idx * 4 + 0x3BD0)));
+        Pane_SetPos(((CustomLeagueMenu *)arg0)->unk3BBC, Pane_GetPos(*(void * *)(((CustomLeagueMenu *)arg0)->obj3BD0 + idx * 4)));
         (((VCls621B58 *)((CustomLeagueMenu *)arg0)->unk3BBC))->vf10(1);
         CustomLeagueMenu_SetStep(arg0, 2);
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -2212,12 +2220,12 @@ void CustomLeagueMenu_RefreshLayoutCursor(void *arg0, s32 arg1) {
     if (arg1) {
         idx = ListCursor_GetIndex(((CustomLeagueMenu *)arg0)->obj2C14);
         CursorFrame_SetSizeKind(((CustomLeagueMenu *)arg0)->unk3BC0, 6);
-        Pane_SetPos(((CustomLeagueMenu *)arg0)->unk3BC0, Pane_GetPos(*(void **)((u8 *)arg0 + idx * 4 + 0x3BC4)));
+        Pane_SetPos(((CustomLeagueMenu *)arg0)->unk3BC0, Pane_GetPos(*(void * *)((u8 *)&((CustomLeagueMenu *)arg0)->unk3BC4 + idx * 4)));
         CustomLeagueMenu_SetStep(arg0, 0);
     } else {
         idx = ListCursor_GetIndex(((CustomLeagueMenu *)arg0)->obj2BA8);
         CursorFrame_SetSizeKind(((CustomLeagueMenu *)arg0)->unk3BC0, 8);
-        Pane_SetPos(((CustomLeagueMenu *)arg0)->unk3BC0, Pane_GetPos(*(void **)((u8 *)arg0 + idx * 4 + 0x3BD0)));
+        Pane_SetPos(((CustomLeagueMenu *)arg0)->unk3BC0, Pane_GetPos(*(void * *)(((CustomLeagueMenu *)arg0)->obj3BD0 + idx * 4)));
     }
 }
 
@@ -2273,7 +2281,7 @@ void CustomLeague_Confirm(void *arg0) {
 #pragma use_lmw_stmw reset
 
 void SeasonSetup_SetUserTeam(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x108) = arg1;
+    *(s32 *)&((SeasonSetup *)arg0)->unk108 = arg1;
 }
 
 extern void* SeasonSetup_Get(void);
@@ -2320,7 +2328,7 @@ void CustomLeague_LoadTeams(void *arg0) {
 #pragma pop
 
 void *SeasonSetup_GetTeamCount(void *arg0) {
-    return M2C_FIELD(arg0, void **, 0x104);
+    return ((void *)((SeasonSetup *)arg0)->unk104);
 }
 
 /* Replaces a league layout entry with another team’s details. */
@@ -2411,7 +2419,7 @@ void CustomLeagueMenu_ShowMissingTeams(void *a0, long arg1) {
     if (p[5][0] != 0) n++;
     if (p[6][0] != 0) n++;
     d = 4 - n;
-    NumberText_SetValue(*(void **)(arg0 + idx * 4 + 0x3C7C), d > 0 ? d : 0, 1, 0);
+    NumberText_SetValue(*(void * *)(((CustomLeagueMenu *)arg0)->obj3C7C + idx * 4), d > 0 ? d : 0, 1, 0);
 }
 #pragma cplusplus on
 struct V643970 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };

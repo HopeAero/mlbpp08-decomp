@@ -1,5 +1,8 @@
 /* UnsignedPlayersPanel and SeasonMessageExtraList. Code from 0x5E5E4C to 0x5E6384 of ovl_main. */
 #include "common.h"
+#include "game/roster/block_list.h"
+#include "game/roster/offset_of.h"
+#include "game/season/season_message_extra_list_data.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -65,7 +68,8 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 
 typedef struct UnsignedPlayersPanel {
-    /* 0000 */ u8 pad0[0x19C];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x198];
     /* 019C */ u8 obj19C[0x3C];
     /* 01D8 */ u8 obj1D8[0x4];
 } UnsignedPlayersPanel;
@@ -88,7 +92,7 @@ void UnsignedPlayersPanel_New(void *arg0, int arg1, int arg2) {
 
 void *UnsignedPlayersPanel_Create(void *arg0, int arg1, int arg2) {
     EventPanel_Create(arg0);
-    *(void **)arg0 = ((u32 *)lbl_1_data_152838);
+    ((UnsignedPlayersPanel *)arg0)->vtable = ((u32 *)lbl_1_data_152838);
     __construct_array(((UnsignedPlayersPanel *)arg0)->obj19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 0xF);
     __construct_array(((UnsignedPlayersPanel *)arg0)->obj1D8, WindowHolder_InitNull, WindowHolder_Destroy, 4, 0xF);
     return arg0;
@@ -229,12 +233,12 @@ int SeasonMessageExtraList_ReadCount(int* arg0) { return arg0[1]; }
 s32 *SeasonMessageExtraList_FindEntry(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(SeasonMessageExtraList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 32 + 0xc);
+    return (s32 *)(node + off * 32 + OFFSET_OF(ListBlock, items));
 }
 
 extern void TalkPanel_StepEnter(void *);

@@ -1,5 +1,6 @@
 /* PlayerGenerator, DayAdvance and Season. Code from 0x5FF6E0 to 0x604F98 of ovl_main. */
 #include "common.h"
+#include "game/season/day_advance_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -23,30 +24,9 @@ typedef void (*ScreenCallback)(void);
 
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/roster/packed_player_data.h"
 void Travel_MoveTeam(void *, void *);
 
-typedef struct S603C8C {
-    u8 pad0[0x5c];
-    u32 a5c : 22;
-    u32 type : 4;
-    u32 r5c : 6;
-    u8 pad60[8];
-    u32 a68 : 23;
-    u32 v68 : 4;
-    u32 r68 : 5;
-    u32 top : 8;
-    u32 v1 : 4;
-    u32 v2 : 4;
-    u32 v3 : 4;
-    u32 r6c : 12;
-    u8 pad70[4];
-    u32 a74 : 15;
-    u32 flag : 1;
-    u32 r74 : 16;
-    u32 a78 : 6;
-    u32 v78 : 8;
-    u32 r78 : 18;
-} S603C8C;
 /* Player record, word 0x5C: main fielding position (1 = pitcher). */
 static inline void SetPlayerPos(PlayerPos5C *player, u8 pos) {
     if (pos < 1) {
@@ -415,7 +395,7 @@ extern s32 PlayerGenerator_TryPitcherConsistency(void *arg0, u8 *arg1);
 extern s32 PlayerGenerator_TryPokerFace(void *arg0, u8 *arg1);
 extern s32 PlayerGenerator_TryPoorCloser(void *arg0, u8 *arg1);
 extern s32 PlayerGenerator_TryPoorSetPosition(void *arg0, u8 *arg1);
-extern s32 PlayerGenerator_TryPopular(void *self, S603C8C *p);
+extern s32 PlayerGenerator_TryPopular(void *self, PackedPlayer *p);
 extern s32 PlayerGenerator_TryPowerHitter(void *arg0, u8 *arg1);
 extern s32 PlayerGenerator_TryQuickRelease(void *arg0, u8 *arg1);
 extern s32 PlayerGenerator_TryRallyHitter(void *arg0, u8 *arg1);
@@ -534,7 +514,10 @@ void PlayerGenerator_Free(void) {
 }
 
 typedef struct PlayerGenerator {
-    /* 0000 */ u8 pad0[0x38];
+    /* 0000 */ u8 pad0[0x35];
+    /* 0035 */ u8 unk35;
+    /* 0036 */ u8 unk36;
+    /* 0037 */ u8 pad37[0x1];
     /* 0038 */ s32 unk38;
     /* 003C */ u8 obj3C[0x4];
     /* 0040 */ s32 unk40;
@@ -561,19 +544,19 @@ void* PlayerGenerator_Get(void) { return lbl_1_bss_20750[0]; }
 
 /* Asks for the pool of names of the maker of invented players. */
 void PlayerGenerator_LoadNames(u8 *arg0) {
-    if (((PlayerGenerator *)arg0)->unk38 == 0 && arg0[0x35] != 0) {
+    if (((PlayerGenerator *)arg0)->unk38 == 0 && ((PlayerGenerator *)arg0)->unk35 != 0) {
         *(void **)((u8 *)&((PlayerGenerator *)arg0)->unk38) = NamePool_New(arg0);
     }
 }
 
 /* Waits for the pool of names to be ready. */
 void PlayerGenerator_WaitNames(u8 *arg0) {
-    if (arg0[0x35] == 0) {
-        arg0[0x36] = 1;
+    if (((PlayerGenerator *)arg0)->unk35 == 0) {
+        ((PlayerGenerator *)arg0)->unk36 = 1;
     }
-    if (arg0[0x36] == 0) {
+    if (((PlayerGenerator *)arg0)->unk36 == 0) {
         if (*(s32 *)(*(u8 **)((u8 *)&((PlayerGenerator *)arg0)->unk38) + 0x38) == 2) {
-            arg0[0x36] = 1;
+            ((PlayerGenerator *)arg0)->unk36 = 1;
         }
     }
 }
@@ -695,83 +678,73 @@ void PlayerGenerator_CreatePlayer(void *arg0, S5FFB48 *arg1, void *arg2, s32 arg
 #pragma cplusplus on
 #pragma pool_data off
 #pragma function_align 4
-typedef struct P5FFC1C {
-    u8 pad0[0x32]; u16 h32; u8 pad34[0x18];
-    u32 a0 : 16; u32 a16 : 3; u32 a19 : 6; u32 a25 : 7;
-    u32 b0 : 4; u32 b4 : 1; u32 b5 : 8; u32 b13 : 19;
-    u8 pad54[8];
-    u32 pad5C : 22; u32 pos : 4; u32 pad5C_6 : 6;
-    u8 pad60[0x2C];
-    u32 c0 : 14; u32 c14 : 5; u32 c19 : 13;
-    s32 x90;
-} P5FFC1C;
 struct X8c5FFC1C { u8 d[0x14]; }; struct X70_5FFC1C { u8 d[0x1c]; }; struct X8_5FFC1C { s32 v; };
 struct C5FFC1C {
     u8 pad[0x38]; s32 x38;
-    void PlayerGenerator_TryClutch(P5FFC1C *);
-    void PlayerGenerator_TryVersusLefty(P5FFC1C *);
-    void PlayerGenerator_TryInjury(P5FFC1C *);
-    void PlayerGenerator_TryStealing(P5FFC1C *);
-    void PlayerGenerator_TryBaseRunning(P5FFC1C *);
-    void PlayerGenerator_TryThrowing(P5FFC1C *);
-    void PlayerGenerator_TryConsistency(P5FFC1C *);
-    void PlayerGenerator_TryPitcherConsistency(P5FFC1C *);
-    void PlayerGenerator_TryPinchPitching(P5FFC1C *);
-    void PlayerGenerator_TryVersusLeftyBatter(P5FFC1C *);
-    void PlayerGenerator_TryPoorSetPosition(P5FFC1C *);
-    void PlayerGenerator_TryAfterHit(P5FFC1C *);
-    void PlayerGenerator_TryFastballLife(P5FFC1C *);
-    void PlayerGenerator_TryBreakingSpin(P5FFC1C *);
-    void PlayerGenerator_TryQuickRelease(P5FFC1C *);
-    void PlayerGenerator_TryRecovery(P5FFC1C *);
-    void PlayerGenerator_TryHitForAvg(P5FFC1C *);
-    void PlayerGenerator_TryPowerHitter(P5FFC1C *);
-    void PlayerGenerator_TrySprayHitter(P5FFC1C *);
-    void PlayerGenerator_TryOppositeField(P5FFC1C *);
-    void PlayerGenerator_TryHotHitter(P5FFC1C *);
-    void PlayerGenerator_TryToughOut(P5FFC1C *);
-    void PlayerGenerator_TryBunt(P5FFC1C *);
-    void PlayerGenerator_TryInfieldHit(P5FFC1C *);
-    void PlayerGenerator_TryFirstPitch(P5FFC1C *);
-    void PlayerGenerator_TryTableSetter(P5FFC1C *);
-    void PlayerGenerator_TryTwoStrikeWeakness(P5FFC1C *);
-    void PlayerGenerator_TryBasesLoaded(P5FFC1C *);
-    void PlayerGenerator_TryWalkOff(P5FFC1C *);
-    void PlayerGenerator_TryRallyHitter(P5FFC1C *);
-    void PlayerGenerator_TryPinchHitter(P5FFC1C *);
-    void PlayerGenerator_TryHotZone(P5FFC1C *);
-    void PlayerGenerator_TryHeadfirstSlide(P5FFC1C *);
-    void PlayerGenerator_TryIntimidatingHitter(P5FFC1C *);
-    void PlayerGenerator_TryLaserBeam(P5FFC1C *);
-    void PlayerGenerator_TryGoldGlover(P5FFC1C *);
-    void PlayerGenerator_TryBlocker(P5FFC1C *);
-    void PlayerGenerator_TryCatcherSkill(P5FFC1C *);
-    void PlayerGenerator_TrySpiderCatch(P5FFC1C *);
-    void PlayerGenerator_TryGyroball(P5FFC1C *);
-    void PlayerGenerator_TryHeavyBall(P5FFC1C *);
-    void PlayerGenerator_TrySafePitch(P5FFC1C *);
-    void PlayerGenerator_TryPoorCloser(P5FFC1C *);
-    void PlayerGenerator_TryWild(P5FFC1C *);
-    void PlayerGenerator_TryStrongFinisher(P5FFC1C *);
-    void PlayerGenerator_TrySlowStarter(P5FFC1C *);
-    void PlayerGenerator_TryDrK(P5FFC1C *);
-    void PlayerGenerator_TryPickoff(P5FFC1C *);
-    void PlayerGenerator_TrySameDelivery(P5FFC1C *);
-    void PlayerGenerator_TryReflexes(P5FFC1C *);
-    void PlayerGenerator_TryLuck(P5FFC1C *);
-    void PlayerGenerator_TryShortTemper(P5FFC1C *);
-    void PlayerGenerator_TryBattler(P5FFC1C *);
-    void PlayerGenerator_TryPokerFace(P5FFC1C *);
-    void PlayerGenerator_TryNaturalCut(P5FFC1C *);
-    void PlayerGenerator_TryIntimidatingPitcher(P5FFC1C *);
-    void PlayerGenerator_TryPopular(P5FFC1C *);
-    void PlayerGenerator_TryMoodMaker(P5FFC1C *);
-    void PlayerGenerator_TryFirstBase(P5FFC1C *);
-    void PlayerGenerator_TryTackle(P5FFC1C *);
-    void PlayerGenerator_TryBreakup(P5FFC1C *);
-    void PlayerGenerator_TryTrashTalk(P5FFC1C *);
-    void PlayerGenerator_TryErrorProne(P5FFC1C *);
-    void PlayerGenerator_TryBuntTactic(P5FFC1C *);
+    void PlayerGenerator_TryClutch(PackedPlayer *);
+    void PlayerGenerator_TryVersusLefty(PackedPlayer *);
+    void PlayerGenerator_TryInjury(PackedPlayer *);
+    void PlayerGenerator_TryStealing(PackedPlayer *);
+    void PlayerGenerator_TryBaseRunning(PackedPlayer *);
+    void PlayerGenerator_TryThrowing(PackedPlayer *);
+    void PlayerGenerator_TryConsistency(PackedPlayer *);
+    void PlayerGenerator_TryPitcherConsistency(PackedPlayer *);
+    void PlayerGenerator_TryPinchPitching(PackedPlayer *);
+    void PlayerGenerator_TryVersusLeftyBatter(PackedPlayer *);
+    void PlayerGenerator_TryPoorSetPosition(PackedPlayer *);
+    void PlayerGenerator_TryAfterHit(PackedPlayer *);
+    void PlayerGenerator_TryFastballLife(PackedPlayer *);
+    void PlayerGenerator_TryBreakingSpin(PackedPlayer *);
+    void PlayerGenerator_TryQuickRelease(PackedPlayer *);
+    void PlayerGenerator_TryRecovery(PackedPlayer *);
+    void PlayerGenerator_TryHitForAvg(PackedPlayer *);
+    void PlayerGenerator_TryPowerHitter(PackedPlayer *);
+    void PlayerGenerator_TrySprayHitter(PackedPlayer *);
+    void PlayerGenerator_TryOppositeField(PackedPlayer *);
+    void PlayerGenerator_TryHotHitter(PackedPlayer *);
+    void PlayerGenerator_TryToughOut(PackedPlayer *);
+    void PlayerGenerator_TryBunt(PackedPlayer *);
+    void PlayerGenerator_TryInfieldHit(PackedPlayer *);
+    void PlayerGenerator_TryFirstPitch(PackedPlayer *);
+    void PlayerGenerator_TryTableSetter(PackedPlayer *);
+    void PlayerGenerator_TryTwoStrikeWeakness(PackedPlayer *);
+    void PlayerGenerator_TryBasesLoaded(PackedPlayer *);
+    void PlayerGenerator_TryWalkOff(PackedPlayer *);
+    void PlayerGenerator_TryRallyHitter(PackedPlayer *);
+    void PlayerGenerator_TryPinchHitter(PackedPlayer *);
+    void PlayerGenerator_TryHotZone(PackedPlayer *);
+    void PlayerGenerator_TryHeadfirstSlide(PackedPlayer *);
+    void PlayerGenerator_TryIntimidatingHitter(PackedPlayer *);
+    void PlayerGenerator_TryLaserBeam(PackedPlayer *);
+    void PlayerGenerator_TryGoldGlover(PackedPlayer *);
+    void PlayerGenerator_TryBlocker(PackedPlayer *);
+    void PlayerGenerator_TryCatcherSkill(PackedPlayer *);
+    void PlayerGenerator_TrySpiderCatch(PackedPlayer *);
+    void PlayerGenerator_TryGyroball(PackedPlayer *);
+    void PlayerGenerator_TryHeavyBall(PackedPlayer *);
+    void PlayerGenerator_TrySafePitch(PackedPlayer *);
+    void PlayerGenerator_TryPoorCloser(PackedPlayer *);
+    void PlayerGenerator_TryWild(PackedPlayer *);
+    void PlayerGenerator_TryStrongFinisher(PackedPlayer *);
+    void PlayerGenerator_TrySlowStarter(PackedPlayer *);
+    void PlayerGenerator_TryDrK(PackedPlayer *);
+    void PlayerGenerator_TryPickoff(PackedPlayer *);
+    void PlayerGenerator_TrySameDelivery(PackedPlayer *);
+    void PlayerGenerator_TryReflexes(PackedPlayer *);
+    void PlayerGenerator_TryLuck(PackedPlayer *);
+    void PlayerGenerator_TryShortTemper(PackedPlayer *);
+    void PlayerGenerator_TryBattler(PackedPlayer *);
+    void PlayerGenerator_TryPokerFace(PackedPlayer *);
+    void PlayerGenerator_TryNaturalCut(PackedPlayer *);
+    void PlayerGenerator_TryIntimidatingPitcher(PackedPlayer *);
+    void PlayerGenerator_TryPopular(PackedPlayer *);
+    void PlayerGenerator_TryMoodMaker(PackedPlayer *);
+    void PlayerGenerator_TryFirstBase(PackedPlayer *);
+    void PlayerGenerator_TryTackle(PackedPlayer *);
+    void PlayerGenerator_TryBreakup(PackedPlayer *);
+    void PlayerGenerator_TryTrashTalk(PackedPlayer *);
+    void PlayerGenerator_TryErrorProne(PackedPlayer *);
+    void PlayerGenerator_TryBuntTactic(PackedPlayer *);
 };
 extern "C" {
 void *memset(void *, int, unsigned long);
@@ -786,7 +759,7 @@ void Draft_RollProfile(void *, P600B4C *, s32);
 void PlayerGenerator_RollBatting(s32, const A601204 *, B601204 *);
 void Draft_RollPitchingAbilities(void *, const A601448 *, P601448 *);
 }
-typedef void (C5FFC1C::*M5FFC1C)(P5FFC1C *);
+typedef void (C5FFC1C::*M5FFC1C)(PackedPlayer *);
 struct Forms5FFC1C { M5FFC1C call[64]; };
 typedef struct { s32 v[6]; } T530_5FFC1C;
 extern T530_5FFC1C lbl_1_data_154530;
@@ -803,29 +776,29 @@ extern T620_5FFC1C lbl_1_data_154620;
 /* every change of form, by number */
 extern void *lbl_1_data_154630[];
 /* a form that any player can have */
-static inline void AnyForm5FFC1C(C5FFC1C *self, P5FFC1C *p) {
+static inline void AnyForm5FFC1C(C5FFC1C *self, PackedPlayer *p) {
     T530_5FFC1C list = lbl_1_data_154530;
     s32 form = list.v[Random_GetBelow(6)];
     Forms5FFC1C forms = (*(Forms5FFC1C *)lbl_1_data_154630);
     (self->*forms.call[form])(p);
 }
 /* a form of the batters */
-static inline void BatterForm5FFC1C(C5FFC1C *self, P5FFC1C *p) {
+static inline void BatterForm5FFC1C(C5FFC1C *self, PackedPlayer *p) {
     T548_5FFC1C list = lbl_1_data_154548;
     s32 form = list.v[Random_GetBelow(20)];
     Forms5FFC1C forms = (*(Forms5FFC1C *)lbl_1_data_154630);
     (self->*forms.call[form])(p);
 }
 /* a form of the pitchers */
-static inline void PitcherForm5FFC1C(C5FFC1C *self, P5FFC1C *p) {
+static inline void PitcherForm5FFC1C(C5FFC1C *self, PackedPlayer *p) {
     T598_5FFC1C list = lbl_1_data_154598;
     s32 form = list.v[Random_GetBelow(26)];
     Forms5FFC1C forms = (*(Forms5FFC1C *)lbl_1_data_154630);
     (self->*forms.call[form])(p);
 }
 /* a form of the position: catcher, infield, outfield */
-static inline void PositionForm5FFC1C(C5FFC1C *self, P5FFC1C *p) {
-    switch ((s32)p->pos) {
+static inline void PositionForm5FFC1C(C5FFC1C *self, PackedPlayer *p) {
+    switch ((s32)p->mainPosition) {
     case 2: {
         T600_5FFC1C list = lbl_1_data_154600;
         s32 form = list.v[Random_GetBelow(3)];
@@ -857,34 +830,34 @@ extern "C" void PlayerGenerator_FillPlayer(void *self_, const S5FFB48 *a, void *
     X8_5FFC1C x8;
     X8c5FFC1C x8c;
     u32 i;
-    P5FFC1C *p;
+    PackedPlayer *p;
     X70_5FFC1C x70;
-    p = (P5FFC1C *)p_;
+    p = (PackedPlayer *)p_;
     if (a->g != 0) {
         memset(p, 0, 0xB0);
     }
     {
-        p->a16 = 3;
-        p->a19 = 1;
-        p->a25 = 0;
-        p->b0 = 6;
-        p->b5 = a->a;
+        p->unk4C_16 = 3;
+        p->unk4C_19 = 1;
+        p->unk4C_25 = 0;
+        p->origin = 6;
+        p->recordTeam = a->a;
         h = NamePool_PickByCountry(ME->x38, a->b);
-        p->c14 = a->b;
+        p->unk8C_14 = a->b;
         memset(&x8c, 0, sizeof(x8c));
         memset(&x70, 0, sizeof(x70));
         NamePool_GetName((void *)ME->x38, h, Random_GetBelow(NamePool_CountForCountry(ME->x38, a->b)), &x8c, &x70, &x8);
-        p->x90 = x8.v;
+        p->voiceKey = x8.v;
         PackedPlayer_SetSavedName(p, &x8c);
         PackedPlayer_SetLastName(p, &x70);
-        p->h32 = 0xFFFF;
+        p->firstName[0] = 0xFFFF;
         PlayerGenerator_SetPosition(ME, (const u8 *)a, (PlayerPos5C *)p);
         Draft_RollProfile(ME, (P600B4C *)p, a->b);
         PlayerGenerator_RollBatting((s32)ME, (const A601204 *)a, (B601204 *)p);
         Draft_RollPitchingAbilities(ME, (const A601448 *)a, (P601448 *)p);
     }
     for (i = 0; i < a->f; i++) {
-        if (p->pos == 1) {
+        if (p->mainPosition == 1) {
             switch (Random_GetBelow(2)) {
             case 0: PitcherForm5FFC1C(ME, p); break;
             case 1: AnyForm5FFC1C(ME, p); break;
@@ -959,34 +932,34 @@ extern "C" void PlayerGenerator_FillNewPlayer(void *self_, const S5FFB48 *a, voi
     X8c5FFC1C x8c;
     s32 h;
     u32 i;
-    P5FFC1C *p;
+    PackedPlayer *p;
     X8_5FFC1C x8;
     X70_5FFC1C x70;
-    p = (P5FFC1C *)p_;
+    p = (PackedPlayer *)p_;
     if (a->g != 0) {
         memset(p, 0, 0xB0);
     }
     {
-        p->a16 = 3;
-        p->a19 = 1;
-        p->a25 = 0;
-        p->b0 = 6;
-        p->b5 = a->a;
+        p->unk4C_16 = 3;
+        p->unk4C_19 = 1;
+        p->unk4C_25 = 0;
+        p->origin = 6;
+        p->recordTeam = a->a;
         h = NamePool_PickByCountry(((C5FFC1C *)self_)->x38, a->b);
-        p->c14 = a->b;
+        p->unk8C_14 = a->b;
         if (*((u8 *)((C5FFC1C *)self_) + 0x35) != 0) {
             memset(&x8c, 0, sizeof(x8c));
             memset(&x70, 0, sizeof(x70));
 
             L600198 *list = &((L600198 *)((u8 *)self_ + 0x3C))[h];
             u32 r = Random_GetBelow(list->size);
-            NamePool_GetName((void *)(((C5FFC1C *)self_)->x38), h, ((Pools600198 *)self_)->read(h, r), &x8c, &x70, &x8);
+            NamePool_GetName((void *)((C5FFC1C *)self_)->x38, h, ((Pools600198 *)self_)->read(h, r), &x8c, &x70, &x8);
             ((Pools600198 *)self_)->lists[h].swap(r, list->size - 1);
             ((Pools600198 *)self_)->pop(h, ((Pools600198 *)self_)->lists[h]);
-            p->x90 = x8.v;
+            p->voiceKey = x8.v;
             PackedPlayer_SetSavedName(p, &x8c);
             PackedPlayer_SetLastName(p, &x70);
-            p->h32 = 0xFFFF;
+            p->firstName[0] = 0xFFFF;
         }
         PlayerGenerator_SetPosition(((C5FFC1C *)self_), (const u8 *)a, (PlayerPos5C *)p);
         Draft_RollProfile(((C5FFC1C *)self_), (P600B4C *)p, a->b);
@@ -994,7 +967,7 @@ extern "C" void PlayerGenerator_FillNewPlayer(void *self_, const S5FFB48 *a, voi
         Draft_RollPitchingAbilities(self_, (const A601448 *)a, (P601448 *)p);
     }
     for (i = 0; i < a->f; i++) {
-        if (p->pos == 1) {
+        if (p->mainPosition == 1) {
             switch (Random_GetBelow(2)) {
             case 0: PitcherForm5FFC1C((C5FFC1C *)self_, p); break;
             case 1: AnyForm5FFC1C((C5FFC1C *)self_, p); break;
@@ -1695,134 +1668,131 @@ u8 Draft_CalcPotential(s32 arg0, s32 arg1, s32 arg2) {
 
 /* May give a made-up player the special ability "hits for average". */
 s32 PlayerGenerator_TryHitForAvg(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x68) >> 5) & 0xF) < 8) {
+    if (((PackedPlayer *)arg1)->contact < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x70) |= 0x80000;
+    ((PackedPlayer *)arg1)->hitForAvg = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "power hitter". */
 s32 PlayerGenerator_TryPowerHitter(void *arg0, u8 *arg1) {
-    if ((*(u32 *)(arg1 + 0x6C) >> 24) < 0x78) {
+    if (((PackedPlayer *)arg1)->power < 0x78) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x70) |= 0x40000;
+    ((PackedPlayer *)arg1)->powerHitter = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "hits to all fields". */
 s32 PlayerGenerator_TrySprayHitter(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x68) >> 5) & 0xF) < 8) {
+    if (((PackedPlayer *)arg1)->contact < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x70) |= 0x400000;
+    ((PackedPlayer *)arg1)->sprayHitter = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "hits to the opposite field". */
 s32 PlayerGenerator_TryOppositeField(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x68) >> 5) & 0xF) < 8) {
+    if (((PackedPlayer *)arg1)->contact < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x70) |= 0x800000;
+    ((PackedPlayer *)arg1)->oppositeField = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "hot hitter". */
 s32 PlayerGenerator_TryHotHitter(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x68) >> 5) & 0xF) < 8) {
+    if (((PackedPlayer *)arg1)->contact < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x70) |= 0x4000000;
+    ((PackedPlayer *)arg1)->hotHitter = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "tough out". */
 s32 PlayerGenerator_TryToughOut(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x68) >> 5) & 0xF) < 8) {
+    if (((PackedPlayer *)arg1)->contact < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x70) |= 0x1000000;
+    ((PackedPlayer *)arg1)->toughOut = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "good at bunting (one of two grades)". */
 s32 PlayerGenerator_TryBunt(void *arg0, u8 *arg1) {
-    struct Bits70 { u32 pad0 : 17; u32 f : 2; u32 pad1 : 13; };
-    if ((s8)((*(u32 *)(arg1 + 0x70) >> 13) & 3) >= 1) {
+    if ((s8)((PackedPlayer *)arg1)->bunt >= 1) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
     if (Random_GetBelow(2) == 0) {
-        ((struct Bits70 *)(arg1 + 0x70))->f = 1;
+        ((PackedPlayer *)arg1)->bunt = 1;
     } else {
-        ((struct Bits70 *)(arg1 + 0x70))->f = 2;
+        ((PackedPlayer *)arg1)->bunt = 2;
     }
     return 1;
 }
 
 /* May give a made-up player the special ability "infield hits". */
 s32 PlayerGenerator_TryInfieldHit(void *arg0, u8 *arg1) {
-    struct Bits70 { u32 pad0 : 10; u32 f : 2; u32 pad1 : 20; };
-    if (((*(u32 *)(arg1 + 0x6C) >> 20) & 0xF) < 8) {
+    if (((PackedPlayer *)arg1)->runSpeed < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    ((struct Bits70 *)(arg1 + 0x70))->f = 1;
+    ((PackedPlayer *)arg1)->infieldHit = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "hits the first pitch". */
 s32 PlayerGenerator_TryFirstPitch(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x68) >> 5) & 0xF) < 8) {
+    if (((PackedPlayer *)arg1)->contact < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x70) |= 0x8000;
+    ((PackedPlayer *)arg1)->firstPitch = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "table setter". */
 s32 PlayerGenerator_TryTableSetter(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x68) >> 5) & 0xF) < 8) {
+    if (((PackedPlayer *)arg1)->contact < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 20) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x70) |= 0x80000000;
+    ((PackedPlayer *)arg1)->tableSetter = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "good with the bases loaded (one of three grades)". */
 s32 PlayerGenerator_TryBasesLoaded(void *arg0, u8 *arg1) {
-    struct Bits70 { u32 pad0 : 21; u32 f : 2; u32 pad1 : 9; };
-    if (((*(u32 *)(arg1 + 0x68) >> 5) & 0xF) < 8) {
+    if (((PackedPlayer *)arg1)->contact < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 20) {
@@ -1830,13 +1800,13 @@ s32 PlayerGenerator_TryBasesLoaded(void *arg0, u8 *arg1) {
     }
     switch (Random_GetBelow(3)) {
     case 0:
-        ((struct Bits70 *)(arg1 + 0x70))->f = 1;
+        ((PackedPlayer *)arg1)->basesLoaded = 1;
         break;
     case 1:
-        ((struct Bits70 *)(arg1 + 0x70))->f = 2;
+        ((PackedPlayer *)arg1)->basesLoaded = 2;
         break;
     case 2:
-        ((struct Bits70 *)(arg1 + 0x70))->f = 3;
+        ((PackedPlayer *)arg1)->basesLoaded = 3;
         break;
     }
     return 1;
@@ -1844,29 +1814,27 @@ s32 PlayerGenerator_TryBasesLoaded(void *arg0, u8 *arg1) {
 
 /* May give a made-up player the special ability "ends games with a hit (one of three grades)". */
 s32 PlayerGenerator_TryWalkOff(void *arg0, u8 *arg1) {
-    struct Bits70 { u32 pad0 : 19; u32 f : 2; u32 pad1 : 11; };
-    struct Bits68 { u32 pad0 : 23; u32 g : 4; u32 pad1 : 5; };
     u32 v;
-    if (((struct Bits68 *)(arg1 + 0x68))->g < 8) {
+    if (((PackedPlayer *)arg1)->contact < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 20) {
         return 0;
     }
-    v = ((struct Bits70 *)(arg1 + 0x70))->f | 2;
+    v = ((PackedPlayer *)arg1)->walkOff | 2;
     if (v > 3) {
         v = 3;
     }
-    ((struct Bits70 *)(arg1 + 0x70))->f = v;
+    ((PackedPlayer *)arg1)->walkOff = v;
     switch (Random_GetBelow(3)) {
     case 0:
-        ((struct Bits70 *)(arg1 + 0x70))->f = 1;
+        ((PackedPlayer *)arg1)->walkOff = 1;
         break;
     case 1:
-        ((struct Bits70 *)(arg1 + 0x70))->f = 2;
+        ((PackedPlayer *)arg1)->walkOff = 2;
         break;
     case 2:
-        ((struct Bits70 *)(arg1 + 0x70))->f = 3;
+        ((PackedPlayer *)arg1)->walkOff = 3;
         break;
     }
     return 1;
@@ -1877,40 +1845,38 @@ s32 PlayerGenerator_TryRallyHitter(void *arg0, u8 *arg1) {
     if ((s32)Random_GetBelow(100) < 20) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x70) |= 0x8000000;
+    ((PackedPlayer *)arg1)->rallyHitter = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "good pinch hitter". */
 s32 PlayerGenerator_TryPinchHitter(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x68) >> 5) & 0xF) < 8) {
+    if (((PackedPlayer *)arg1)->contact < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x70) |= 0x20000;
+    ((PackedPlayer *)arg1)->pinchHitter = 1;
     return 1;
 }
 
 /* May make the high inside pitch a hot or a cold zone of a made-up player. */
 s32 PlayerGenerator_TryHotZone(void *arg0, u8 *arg1) {
-    struct Bits64 { u32 pad0 : 27; u32 f : 2; u32 pad1 : 3; };
     if ((s32)Random_GetBelow(100) < 25) {
         return 0;
     }
     if (Random_GetBelow(2) == 0) {
-        ((struct Bits64 *)(arg1 + 0x64))->f = 1;
+        ((PackedPlayer *)arg1)->zoneUpIn = 1;
     } else {
-        ((struct Bits64 *)(arg1 + 0x64))->f = 3;
+        ((PackedPlayer *)arg1)->zoneUpIn = 3;
     }
     return 1;
 }
 
 /* May give a made-up player the special ability "headfirst slide (one of three kinds)". */
 s32 PlayerGenerator_TryHeadfirstSlide(void *arg0, u8 *arg1) {
-    struct Bits70 { u32 pad0 : 29; u32 f : 2; u32 pad1 : 1; };
-    if (((*(u32 *)(arg1 + 0x6C) >> 20) & 0xF) < 6) {
+    if (((PackedPlayer *)arg1)->runSpeed < 6) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 25) {
@@ -1918,13 +1884,13 @@ s32 PlayerGenerator_TryHeadfirstSlide(void *arg0, u8 *arg1) {
     }
     switch (Random_GetBelow(3)) {
     case 0:
-        ((struct Bits70 *)(arg1 + 0x70))->f = 1;
+        ((PackedPlayer *)arg1)->headfirstSlide = 1;
         break;
     case 1:
-        ((struct Bits70 *)(arg1 + 0x70))->f = 2;
+        ((PackedPlayer *)arg1)->headfirstSlide = 2;
         break;
     case 2:
-        ((struct Bits70 *)(arg1 + 0x70))->f = 3;
+        ((PackedPlayer *)arg1)->headfirstSlide = 3;
         break;
     }
     return 1;
@@ -1932,57 +1898,56 @@ s32 PlayerGenerator_TryHeadfirstSlide(void *arg0, u8 *arg1) {
 
 /* May give a made-up player the special ability "intimidating hitter". */
 s32 PlayerGenerator_TryIntimidatingHitter(void *arg0, u8 *arg1) {
-    if ((*(u32 *)(arg1 + 0x6C) >> 24) < 0x96) {
+    if (((PackedPlayer *)arg1)->power < 0x96) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 2) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x70) |= 0x80;
+    ((PackedPlayer *)arg1)->intimidatingHitter = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "laser beam throw". */
 s32 PlayerGenerator_TryLaserBeam(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x6C) >> 16) & 0xF) < 0xE) {
+    if (((PackedPlayer *)arg1)->armStrength < 0xE) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x74) |= 0x8000000;
+    ((PackedPlayer *)arg1)->laserBeam = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "gold glover". */
 s32 PlayerGenerator_TryGoldGlover(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x6C) >> 12) & 0xF) < 8) {
+    if (((PackedPlayer *)arg1)->fielding < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 20) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x74) |= 0x10000000;
+    ((PackedPlayer *)arg1)->goldGlover = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "blocks the plate". */
 s32 PlayerGenerator_TryBlocker(void *arg0, u8 *arg1) {
-    if (!(s8)((*(u32 *)(arg1 + 0x74) >> 22) & 7)) {
+    if (!(s8)((PackedPlayer *)arg1)->catcher) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x74) |= 0x200000;
+    ((PackedPlayer *)arg1)->blocker = 1;
     return 1;
 }
 
 /* May raise the catching ability of a made-up catcher to one of the two better grades. */
 s32 PlayerGenerator_TryCatcherSkill(void *arg0, u8 *arg1) {
-    struct Bits74 { u32 pad0 : 7; u32 f : 3; u32 pad1 : 22; };
     s32 r;
-    if ((s8)((*(u32 *)(arg1 + 0x74) >> 22) & 7) == 0) {
+    if ((s8)((PackedPlayer *)arg1)->catcher == 0) {
         return 0;
     }
     r = Random_GetBelow(100);
@@ -1990,61 +1955,59 @@ s32 PlayerGenerator_TryCatcherSkill(void *arg0, u8 *arg1) {
         return 0;
     }
     if (r % 5 == 0) {
-        ((struct Bits74 *)(arg1 + 0x74))->f = 4;
+        ((PackedPlayer *)arg1)->catcher = 4;
     } else {
-        ((struct Bits74 *)(arg1 + 0x74))->f = 3;
+        ((PackedPlayer *)arg1)->catcher = 3;
     }
     return 1;
 }
 
 /* May give a made-up player the special ability "spider catch". */
 s32 PlayerGenerator_TrySpiderCatch(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x6C) >> 12) & 0xF) < 4) {
+    if (((PackedPlayer *)arg1)->fielding < 4) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x74) |= 0x4000000;
+    ((PackedPlayer *)arg1)->spiderCatch = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "gyroball". */
 s32 PlayerGenerator_TryGyroball(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x78) >> 18) & 0xFF) < 0x9B) {
+    if (((PackedPlayer *)arg1)->pitchSpeed < 0x9B) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 5) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x7C) |= 0x200000;
+    ((PackedPlayer *)arg1)->gyroball = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "heavy or light ball". */
 s32 PlayerGenerator_TryHeavyBall(void *arg0, u8 *arg1) {
-    struct Bits7C { u32 pad0 : 2; u32 f : 2; u32 pad1 : 28; };
-    if (((*(u32 *)(arg1 + 0x78) >> 10) & 0xFF) < 0x87) {
+    if (((PackedPlayer *)arg1)->control < 0x87) {
         return 0;
     }
-    if (((*(u32 *)(arg1 + 0x78) >> 18) & 0xFF) < 0x87) {
+    if (((PackedPlayer *)arg1)->pitchSpeed < 0x87) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 20) {
         return 0;
     }
     if (Random_GetBelow(2) == 0) {
-        ((struct Bits7C *)(arg1 + 0x7C))->f = 1;
+        ((PackedPlayer *)arg1)->heavyBall = 1;
     } else {
-        ((struct Bits7C *)(arg1 + 0x7C))->f = 3;
+        ((PackedPlayer *)arg1)->heavyBall = 3;
     }
     return 1;
 }
 
 /* May give a made-up player the special ability "safe pitches, for better or worse". */
 s32 PlayerGenerator_TrySafePitch(void *arg0, u8 *arg1) {
-    struct Bits7C { u32 pad0 : 4; u32 f : 2; u32 pad1 : 26; };
-    if (((*(u32 *)(arg1 + 0x78) >> 10) & 0xFF) < 0x64) {
+    if (((PackedPlayer *)arg1)->control < 0x64) {
         return 0;
     }
     {
@@ -2053,9 +2016,9 @@ s32 PlayerGenerator_TrySafePitch(void *arg0, u8 *arg1) {
             return 0;
         }
         if (r % 2 == 0) {
-            ((struct Bits7C *)(arg1 + 0x7C))->f = 1;
+            ((PackedPlayer *)arg1)->safePitch = 1;
         } else {
-            ((struct Bits7C *)(arg1 + 0x7C))->f = 3;
+            ((PackedPlayer *)arg1)->safePitch = 3;
         }
     }
     return 1;
@@ -2063,25 +2026,25 @@ s32 PlayerGenerator_TrySafePitch(void *arg0, u8 *arg1) {
 
 /* May give a made-up player the special ability "strong finisher". */
 s32 PlayerGenerator_TryStrongFinisher(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x78) >> 2) & 0xFF) < 0x50) {
+    if (((PackedPlayer *)arg1)->stamina < 0x50) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x80) |= 0x20000000;
+    ((PackedPlayer *)arg1)->strongFinisher = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "strikeout pitcher". */
 s32 PlayerGenerator_TryDrK(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x78) >> 18) & 0xFF) < 0x87) {
+    if (((PackedPlayer *)arg1)->pitchSpeed < 0x87) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x7C) |= 0x20;
+    ((PackedPlayer *)arg1)->drK = 1;
     return 1;
 }
 
@@ -2090,43 +2053,43 @@ s32 PlayerGenerator_TryPickoff(void *arg0, u8 *arg1) {
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x7C) |= 0x100;
+    ((PackedPlayer *)arg1)->pickoff = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "same delivery for every pitch". */
 s32 PlayerGenerator_TrySameDelivery(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x78) >> 10) & 0xFF) < 0x87) {
+    if (((PackedPlayer *)arg1)->control < 0x87) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x7C) |= 0x80;
+    ((PackedPlayer *)arg1)->sameDelivery = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "good reflexes". */
 s32 PlayerGenerator_TryReflexes(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x6C) >> 8) & 0xF) >= 8) {
+    if (((PackedPlayer *)arg1)->errorResistance >= 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x80) |= 0x8000000;
+    ((PackedPlayer *)arg1)->reflexes = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "battler". */
 s32 PlayerGenerator_TryBattler(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x78) >> 18) & 0xFF) < 0x96) {
+    if (((PackedPlayer *)arg1)->pitchSpeed < 0x96) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 8) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x7C) |= 0x1;
+    ((PackedPlayer *)arg1)->battler = 1;
     return 1;
 }
 
@@ -2135,7 +2098,7 @@ s32 PlayerGenerator_TryPokerFace(void *arg0, u8 *arg1) {
     if ((s32)Random_GetBelow(100) < 20) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x7C) |= 0x4;
+    ((PackedPlayer *)arg1)->pokerFace = 1;
     return 1;
 }
 
@@ -2144,25 +2107,24 @@ s32 PlayerGenerator_TryNaturalCut(void *arg0, u8 *arg1) {
     if ((s32)Random_GetBelow(100) < 15) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x7C) |= 0x100000;
+    ((PackedPlayer *)arg1)->naturalCut = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "intimidating pitcher". */
 s32 PlayerGenerator_TryIntimidatingPitcher(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x78) >> 18) & 0xFF) < 0x9B) {
+    if (((PackedPlayer *)arg1)->pitchSpeed < 0x9B) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 2) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x7C) |= 0x2;
+    ((PackedPlayer *)arg1)->intimidatingPitcher = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "bats better or worse with runners in scoring position (-2 to 2)". */
 s32 PlayerGenerator_TryClutch(void *arg0, u8 *arg1) {
-    struct Bits6C { u32 pad0 : 29; s32 f : 3; };
     s8 v;
     if ((s32)Random_GetBelow(100) < 10) {
         return 0;
@@ -2174,15 +2136,14 @@ s32 PlayerGenerator_TryClutch(void *arg0, u8 *arg1) {
     if (v > 2) {
         v = 2;
     }
-    ((struct Bits6C *)(arg1 + 0x6C))->f = v;
+    ((PackedPlayer *)arg1)->clutch = v;
     return 1;
 }
 
 /* May give a made-up player the special ability "bats better or worse against left-handers (-2 to 2)". */
 s32 PlayerGenerator_TryVersusLefty(void *arg0, u8 *arg1) {
-    struct Bits6C { u32 pad0 : 26; s32 f : 3; u32 pad1 : 3; };
     s8 v;
-    if (((*(u32 *)(arg1 + 0x68) >> 5) & 0xF) < 8) {
+    if (((PackedPlayer *)arg1)->contact < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 15) {
@@ -2195,7 +2156,7 @@ s32 PlayerGenerator_TryVersusLefty(void *arg0, u8 *arg1) {
     if (v > 2) {
         v = 2;
     }
-    ((struct Bits6C *)(arg1 + 0x6C))->f = v;
+    ((PackedPlayer *)arg1)->versusLefty = v;
     return 1;
 }
 
@@ -2212,14 +2173,14 @@ s32 PlayerGenerator_TryInjury(void *arg0, u8 *arg1) {
     if (v > 1) {
         v = 1;
     }
-    ((Bits68603098 *)(arg1 + 0x68))->dir = v;
+    ((PackedPlayer *)arg1)->injury = v;
     return 1;
 }
 
 /* May give a made-up player the special ability "steals better or worse". */
 s32 PlayerGenerator_TryStealing(void *arg0, u8 *arg1) {
     s8 v;
-    if (((*(u32 *)(arg1 + 0x6C) >> 20) & 0xF) < 8) {
+    if (((PackedPlayer *)arg1)->runSpeed < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
@@ -2232,14 +2193,14 @@ s32 PlayerGenerator_TryStealing(void *arg0, u8 *arg1) {
     if (v > 1) {
         v = 1;
     }
-    ((Bits70603110 *)(arg1 + 0x70))->dir = v;
+    ((PackedPlayer *)arg1)->stealing = v;
     return 1;
 }
 
 /* May give a made-up player the special ability "runs the bases better or worse". */
 s32 PlayerGenerator_TryBaseRunning(void *arg0, u8 *arg1) {
     s8 v;
-    if (((*(u32 *)(arg1 + 0x6C) >> 20) & 0xF) < 8) {
+    if (((PackedPlayer *)arg1)->runSpeed < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
@@ -2252,7 +2213,7 @@ s32 PlayerGenerator_TryBaseRunning(void *arg0, u8 *arg1) {
     if (v > 1) {
         v = 1;
     }
-    ((Bits706031A0 *)(arg1 + 0x70))->dir = v;
+    ((PackedPlayer *)arg1)->baseRunning = v;
     return 1;
 }
 
@@ -2269,7 +2230,7 @@ s32 PlayerGenerator_TryThrowing(void *arg0, u8 *arg1) {
     if (v > 1) {
         v = 1;
     }
-    ((Bits74603230 *)(arg1 + 0x74))->dir = v;
+    ((PackedPlayer *)arg1)->throwing = v;
     return 1;
 }
 
@@ -2286,7 +2247,7 @@ s32 PlayerGenerator_TryConsistency(void *arg0, u8 *arg1) {
     if (v > 1) {
         v = 1;
     }
-    ((Bits6C6032A8 *)(arg1 + 0x6C))->dir = v;
+    ((PackedPlayer *)arg1)->consistency = v;
     return 1;
 }
 
@@ -2303,14 +2264,14 @@ s32 PlayerGenerator_TryPitcherConsistency(void *arg0, u8 *arg1) {
     if (v > 1) {
         v = 1;
     }
-    ((Bits7C603320 *)(arg1 + 0x7C))->dir = v;
+    ((PackedPlayer *)arg1)->pitcherConsistency = v;
     return 1;
 }
 
 /* May give a made-up player the special ability "pitches better or worse in trouble". */
 s32 PlayerGenerator_TryPinchPitching(void *arg0, u8 *arg1) {
     s8 v;
-    if (((*(u32 *)(arg1 + 0x78) >> 10) & 0xFF) < 0x64) {
+    if (((PackedPlayer *)arg1)->control < 0x64) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
@@ -2323,14 +2284,14 @@ s32 PlayerGenerator_TryPinchPitching(void *arg0, u8 *arg1) {
     if (v > 1) {
         v = 1;
     }
-    ((Bits7C603398 *)(arg1 + 0x7C))->dir = v;
+    ((PackedPlayer *)arg1)->pinchPitching = v;
     return 1;
 }
 
 /* May give a made-up player the special ability "pitches better or worse to left-handed batters". */
 s32 PlayerGenerator_TryVersusLeftyBatter(void *arg0, u8 *arg1) {
     s8 v;
-    if (((*(u32 *)(arg1 + 0x78) >> 10) & 0xFF) < 0x64) {
+    if (((PackedPlayer *)arg1)->control < 0x64) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
@@ -2343,19 +2304,19 @@ s32 PlayerGenerator_TryVersusLeftyBatter(void *arg0, u8 *arg1) {
     if (v > 1) {
         v = 1;
     }
-    ((Bits7C603428 *)(arg1 + 0x7C))->dir = v;
+    ((PackedPlayer *)arg1)->versusLeftyBatter = v;
     return 1;
 }
 
 /* May give a made-up player the special ability "poor from the set position". */
 s32 PlayerGenerator_TryPoorSetPosition(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x78) >> 10) & 0xFF) < 0x64) {
+    if (((PackedPlayer *)arg1)->control < 0x64) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x7C) |= 0x200;
+    ((PackedPlayer *)arg1)->poorSetPosition = 1;
     return 1;
 }
 
@@ -2372,14 +2333,14 @@ s32 PlayerGenerator_TryAfterHit(void *arg0, u8 *arg1) {
     if (v > 1) {
         v = 1;
     }
-    ((Bits7C603520 *)(arg1 + 0x7C))->dir = v;
+    ((PackedPlayer *)arg1)->afterHit = v;
     return 1;
 }
 
 /* May give a made-up player the special ability "fastball with more or less life". */
 s32 PlayerGenerator_TryFastballLife(void *arg0, u8 *arg1) {
     s8 v;
-    if (((*(u32 *)(arg1 + 0x78) >> 18) & 0xFF) < 0x96) {
+    if (((PackedPlayer *)arg1)->pitchSpeed < 0x96) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 10) {
@@ -2392,14 +2353,14 @@ s32 PlayerGenerator_TryFastballLife(void *arg0, u8 *arg1) {
     if (v > 1) {
         v = 1;
     }
-    ((Bits7C603598 *)(arg1 + 0x7C))->dir = v;
+    ((PackedPlayer *)arg1)->fastballLife = v;
     return 1;
 }
 
 /* May give a made-up player the special ability "breaking balls with more or less spin". */
 s32 PlayerGenerator_TryBreakingSpin(void *arg0, u8 *arg1) {
     s8 v;
-    if (((*(u32 *)(arg1 + 0x78) >> 18) & 0xFF) < 0x87) {
+    if (((PackedPlayer *)arg1)->pitchSpeed < 0x87) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 10) {
@@ -2412,15 +2373,14 @@ s32 PlayerGenerator_TryBreakingSpin(void *arg0, u8 *arg1) {
     if (v > 1) {
         v = 1;
     }
-    ((Bits7C603628 *)(arg1 + 0x7C))->dir = v;
+    ((PackedPlayer *)arg1)->breakingSpin = v;
     return 1;
 }
 
 /* May give a made-up player the special ability "quick or slow release". */
 s32 PlayerGenerator_TryQuickRelease(void *arg0, u8 *arg1) {
-    struct Bits7C { u32 pad0 : 18; s32 dir : 2; u32 pad1 : 12; };
     s8 v;
-    if (((*(u32 *)(arg1 + 0x78) >> 10) & 0xFF) < 0x64) {
+    if (((PackedPlayer *)arg1)->control < 0x64) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 20) {
@@ -2433,7 +2393,7 @@ s32 PlayerGenerator_TryQuickRelease(void *arg0, u8 *arg1) {
     if (v > 1) {
         v = 1;
     }
-    ((struct Bits7C *)(arg1 + 0x7C))->dir = v;
+    ((PackedPlayer *)arg1)->quickRelease = v;
     return 1;
 }
 
@@ -2450,19 +2410,19 @@ s32 PlayerGenerator_TryRecovery(void *arg0, u8 *arg1) {
     if (v > 1) {
         v = 1;
     }
-    ((Bits78603748 *)(arg1 + 0x78))->dir = v;
+    ((PackedPlayer *)arg1)->recovery = v;
     return 1;
 }
 
 /* May give a made-up player the special ability "weak with two strikes". */
 s32 PlayerGenerator_TryTwoStrikeWeakness(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x68) >> 5) & 0xF) < 8) {
+    if (((PackedPlayer *)arg1)->contact < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x70) |= 0x10000;
+    ((PackedPlayer *)arg1)->twoStrikeWeakness = 1;
     return 1;
 }
 
@@ -2472,7 +2432,7 @@ s32 PlayerGenerator_TryPoorCloser(void *arg0, u8 *arg1) {
     if ((s32)Random_GetBelow(30) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x80) |= 0x10000000;
+    ((PackedPlayer *)arg1)->poorCloser = 1;
     return 1;
 }
 
@@ -2481,7 +2441,7 @@ s32 PlayerGenerator_TryWild(void *arg0, u8 *arg1) {
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x7C) |= 0x10;
+    ((PackedPlayer *)arg1)->wild = 1;
     return 1;
 }
 
@@ -2490,7 +2450,7 @@ s32 PlayerGenerator_TrySlowStarter(void *arg0, u8 *arg1) {
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x80) |= 0x40000000;
+    ((PackedPlayer *)arg1)->slowStarter = 1;
     return 1;
 }
 
@@ -2507,7 +2467,7 @@ s32 PlayerGenerator_TryLuck(void *arg0, u8 *arg1) {
     if (v > 1) {
         v = 1;
     }
-    ((Bits7C603918 *)(arg1 + 0x7C))->dir = v;
+    ((PackedPlayer *)arg1)->luck = v;
     return 1;
 }
 
@@ -2517,7 +2477,7 @@ s32 PlayerGenerator_TryShortTemper(void *arg0, u8 *arg1) {
     if ((s32)Random_GetBelow(100) < 30) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x80) |= 0x80000000;
+    ((PackedPlayer *)arg1)->shortTemper = 1;
     return 1;
 }
 
@@ -2526,13 +2486,13 @@ s32 PlayerGenerator_TryMoodMaker(void *arg0, u8 *arg1) {
     if ((s32)Random_GetBelow(100) < 10) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x70) |= 0x10000000;
+    ((PackedPlayer *)arg1)->moodMaker = 1;
     return 1;
 }
 
 /* May let a strong made-up batter play first base too. */
 s32 PlayerGenerator_TryFirstBase(void *arg0, u8 *arg1) {
-    if ((*(u32 *)(arg1 + 0x6C) >> 24) < 0x8C) {
+    if (((PackedPlayer *)arg1)->power < 0x8C) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 30) {
@@ -2547,19 +2507,19 @@ s32 PlayerGenerator_TryTackle(void *arg0, u8 *arg1) {
     if ((s32)Random_GetBelow(100) < 20) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x70) |= 0x1;
+    ((PackedPlayer *)arg1)->tackle = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "breaks up double plays". */
 s32 PlayerGenerator_TryBreakup(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x6C) >> 20) & 0xF) < 8) {
+    if (((PackedPlayer *)arg1)->runSpeed < 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 20) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x74) |= 0x80000000;
+    ((PackedPlayer *)arg1)->breakup = 1;
     return 1;
 }
 
@@ -2568,19 +2528,19 @@ s32 PlayerGenerator_TryTrashTalk(void *arg0, u8 *arg1) {
     if ((s32)Random_GetBelow(100) < 20) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x74) |= 0x100000;
+    ((PackedPlayer *)arg1)->trashTalk = 1;
     return 1;
 }
 
 /* May give a made-up player the special ability "prone to errors". */
 s32 PlayerGenerator_TryErrorProne(void *arg0, u8 *arg1) {
-    if (((*(u32 *)(arg1 + 0x6C) >> 8) & 0xF) >= 8) {
+    if (((PackedPlayer *)arg1)->errorResistance >= 8) {
         return 0;
     }
     if ((s32)Random_GetBelow(100) < 20) {
         return 0;
     }
-    *(u32 *)(arg1 + 0x74) |= 0x2000000;
+    ((PackedPlayer *)arg1)->errorProne = 1;
     return 1;
 }
 
@@ -2597,12 +2557,12 @@ s32 PlayerGenerator_TryBuntTactic(void *arg0, u8 *arg1) {
     if (v > 1) {
         v = 1;
     }
-    ((Bits74603C14 *)(arg1 + 0x74))->dir = v;
+    ((PackedPlayer *)arg1)->buntTactic = v;
     return 1;
 }
 
 /* May make a very good made-up player popular with the fans. */
-s32 PlayerGenerator_TryPopular(void *self, S603C8C *p) {
+s32 PlayerGenerator_TryPopular(void *self, PackedPlayer *p) {
     s32 v0;
     s32 v1;
     s32 v2;
@@ -2611,16 +2571,16 @@ s32 PlayerGenerator_TryPopular(void *self, S603C8C *p) {
     s32 c0;
     s32 c1;
     s32 c2;
-    if (p->type == 1) {
-        if ((s32)p->v78 < 0x96) {
+    if (p->mainPosition == 1) {
+        if ((s32)p->pitchSpeed < 0x96) {
             return 0;
         }
     } else {
-        v0 = ((s32 (*)(s32, u32))Ability_GetLetter)(0, p->top);
-        v1 = ((s32 (*)(s32, u32))Ability_GetLetter)(2, p->v68);
-        v2 = ((s32 (*)(s32, u32))Ability_GetLetter)(1, p->v1);
-        v3 = ((s32 (*)(s32, u32))Ability_GetLetter)(1, p->v2);
-        v4 = ((s32 (*)(s32, u32))Ability_GetLetter)(1, p->v3);
+        v0 = ((s32 (*)(s32, u32))Ability_GetLetter)(0, p->power);
+        v1 = ((s32 (*)(s32, u32))Ability_GetLetter)(2, p->contact);
+        v2 = ((s32 (*)(s32, u32))Ability_GetLetter)(1, p->runSpeed);
+        v3 = ((s32 (*)(s32, u32))Ability_GetLetter)(1, p->armStrength);
+        v4 = ((s32 (*)(s32, u32))Ability_GetLetter)(1, p->fielding);
         c0 = 0;
         c1 = 0;
         c2 = 0;
@@ -2639,7 +2599,7 @@ s32 PlayerGenerator_TryPopular(void *self, S603C8C *p) {
     if ((s32)Random_GetBelow(100) < 15) {
         return 0;
     }
-    p->flag = 1;
+    p->popularBatter = 1;
     return 1;
 }
 
@@ -2651,27 +2611,27 @@ void Contract_CalcExpansionSalary(void *arg0) {
 void *DayAdvance_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     UpdateTask_Create(p);
-    *(void **)p = ((u8 *)lbl_1_data_154A38);
-    *(u32 *)(p + 0x38) = 0;
-    *(u32 *)(p + 0x3C) = 0;
-    *(u32 *)(p + 0x40) = 0;
-    *(u32 *)(p + 0x44) = 0;
-    p[0x4C] = 0;
-    p[0x4D] = 0;
-    p[0x4E] = 0;
-    p[0x4F] = 0;
-    p[0x50] = 0;
-    p[0x51] = 0;
-    p[0x52] = 1;
+    ((DayAdvance *)p)->vtable = ((u8 *)lbl_1_data_154A38);
+    ((DayAdvance *)p)->unk38 = 0;
+    ((DayAdvance *)p)->unk3C = 0;
+    *(u32 *)&((DayAdvance *)p)->unk40 = 0;
+    *(u32 *)&((DayAdvance *)p)->unk44 = 0;
+    ((DayAdvance *)p)->unk4C = 0;
+    ((DayAdvance *)p)->obj4D[0] = 0;
+    ((DayAdvance *)p)->obj4D[1] = 0;
+    ((DayAdvance *)p)->obj4D[2] = 0;
+    ((DayAdvance *)p)->obj4D[3] = 0;
+    ((DayAdvance *)p)->unk51 = 0;
+    ((DayAdvance *)p)->unk52 = 1;
     *(V603E84 *)(p + 0x54) = lbl_1_data_154950;
-    FrameBudget_Create((u32 *)(p + 0x60));
+    FrameBudget_Create((u32 *)((DayAdvance *)p)->obj60);
     return p;
 }
 
 /* Puts away the task that lets the days go by. */
 void *DayAdvance_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        FrameBudget_Destroy((s32)((u8 *)arg0 + 0x60), -1);
+        FrameBudget_Destroy((s32)(((DayAdvance *)arg0)->obj60), -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -2715,20 +2675,20 @@ void DayAdvance_ResetRecordSteps(s32 *arg0) {
     arg0[0x11] = 0;
 }
 
-void DayAdvance_SetRunning(u8 *arg0, s32 arg1) { arg0[0x52] = arg1; }
+void DayAdvance_SetRunning(u8 *arg0, s32 arg1) { ((DayAdvance *)arg0)->unk52 = arg1; }
 
 u8 DayAdvance_HasBegun(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x51);
+    return ((DayAdvance *)arg0)->unk51;
 }
 
 /* First step of a day: plays the other clubs' games and, on a regular season day, goes on to the tables of
    records. */
 s32 DayAdvance_StepBegin(void *arg0) {
     DayWork_GetManager()->vf10();
-    *((u8 *)arg0 + 0x51) = 1;
+    *((u8 *)&((DayAdvance *)arg0)->unk51) = 1;
     if (Season_GetPhaseAt(Season_GetCalendar(), ((s32 (*)(void))Season_GetToday)()) == 0
         && Season_IsRuleDay(Season_GetCalendar(), 1, ((s32 (*)(void))Season_GetToday)()) == 0
-        && *((u8 *)arg0 + 0x4D) != 0) {
+        && *(((DayAdvance *)arg0)->obj4D) != 0) {
         *(Tri32_604 *)((u8 *)arg0 + 0x54) = *(Tri32_604 *)((u8 *)lbl_1_data_15495C);
         return 1;
     }
@@ -2738,10 +2698,10 @@ s32 DayAdvance_StepBegin(void *arg0) {
 
 /* Works out one of the sixteen tables of best batting marks in a season in each step. */
 s32 DayAdvance_StepBattingRecords(u8 *arg0) {
-    arg0[0x50] = 1;
-    Record_UpdateSeasonBatting(*(s32 *)(arg0 + 0x40));
-    *(s32 *)(arg0 + 0x40) += 1;
-    if (*(s32 *)(arg0 + 0x40) >= 0x10) {
+    ((DayAdvance *)arg0)->obj4D[3] = 1;
+    Record_UpdateSeasonBatting(((DayAdvance *)arg0)->unk40);
+    ((DayAdvance *)arg0)->unk40 += 1;
+    if (((DayAdvance *)arg0)->unk40 >= 0x10) {
         *(Tri32_604 *)(arg0 + 0x54) = *(Tri32_604 *)&lbl_1_data_154974;
     }
     return 1;
@@ -2749,10 +2709,10 @@ s32 DayAdvance_StepBattingRecords(u8 *arg0) {
 
 /* Works out one of the sixteen tables of best pitching marks in a season in each step. */
 s32 DayAdvance_StepPitchingRecords(u8 *arg0) {
-    arg0[0x50] = 1;
-    Record_UpdateSeasonPitching(*(s32 *)(arg0 + 0x44));
-    *(s32 *)(arg0 + 0x44) += 1;
-    if (*(s32 *)(arg0 + 0x44) >= 0x10) {
+    ((DayAdvance *)arg0)->obj4D[3] = 1;
+    Record_UpdateSeasonPitching(((DayAdvance *)arg0)->unk44);
+    ((DayAdvance *)arg0)->unk44 += 1;
+    if (((DayAdvance *)arg0)->unk44 >= 0x10) {
         *(Tri32_604 *)(arg0 + 0x54) = *(Tri32_604 *)((u8 *)lbl_1_data_154980);
     }
     return 1;
@@ -2765,13 +2725,13 @@ s32 DayAdvance_StepRecordsDone(u8 *arg0) {
 
 /* After the tables of records, stops if only the games were asked for or goes on with the end of the day. */
 s32 DayAdvance_StepCheckStop(u8 *arg0) {
-    if (arg0[0x4E] != 0) {
-        arg0[0x4C] = 0;
+    if (((DayAdvance *)arg0)->obj4D[1] != 0) {
+        ((DayAdvance *)arg0)->unk4C = 0;
         *(Tri32_604 *)(arg0 + 0x54) = *(Tri32_604 *)((u8 *)lbl_1_data_154998);
     } else {
         *(Tri32_604 *)(arg0 + 0x54) = *(Tri32_604 *)((u8 *)lbl_1_data_1549A4);
     }
-    arg0[0x50] = 0;
+    ((DayAdvance *)arg0)->obj4D[3] = 0;
     return 1;
 }
 
@@ -2865,7 +2825,7 @@ extern "C" Tri32_604 lbl_1_data_154A04;
 extern "C" s32 Schedule_CountGames(void *);
 extern "C" void MessageQueue_Clear(void);
 extern "C" s32 DayAdvance_StepFinish(u8 *arg0) {
-    arg0[0x4C] = 0;
+    ((DayAdvance *)arg0)->unk4C = 0;
     *(Tri32_604 *)(arg0 + 0x54) = lbl_1_data_154A04;
     return 1;
 }
@@ -2879,17 +2839,17 @@ extern "C" void fn_1_6046C4(void *arg0) {
 extern "C" u8 DayAdvance_CheckGames(u8 *arg0) {
     s32 id = ((s32 (*)(void))Season_GetToday)();
     if (Season_IsInPeriod(Season_GetCalendar(), 0, id) == 0 && Season_IsInPeriod(Season_GetCalendar(), 1, id) == 0) {
-        arg0[0x4D] = 0;
+        ((DayAdvance *)arg0)->obj4D[0] = 0;
     }
     if (Schedule_CountGames((void *)id) == 0) {
-        arg0[0x4D] = 0;
+        ((DayAdvance *)arg0)->obj4D[0] = 0;
     }
-    return arg0[0x4D];
+    return ((DayAdvance *)arg0)->obj4D[0];
 }
 #pragma cplusplus reset
 
 extern "C" void DayAdvance_FlushMessages(u8 *arg0, s32 arg1) {
-    if (arg0[0x4F] != 0 || arg1 != 0) {
+    if (((DayAdvance *)arg0)->obj4D[2] != 0 || arg1 != 0) {
         SeasonMessage_GetQueue();
         MessageQueue_Clear();
     }
@@ -2926,7 +2886,7 @@ extern "C" void DayAdvance_StartRecordsOnly(Obj604570 *arg0) {
 
 /* Tells whether the days are going by. */
 u8 DayAdvance_IsActive(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x4c);
+    return ((DayAdvance *)arg0)->unk4C;
 }
 
 void fn_1_6048F0(void *arg0) {

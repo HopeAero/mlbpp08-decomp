@@ -17,6 +17,8 @@
 #include "game/anim/anim.h"
 #include "game/match/field/play_scene.h"
 #include "game/roster/player_card.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/field/play_scene_data.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
     StretchBar_LoadPictures(o, FILE_league_com, p->a, p->b, p->c);
@@ -108,11 +110,11 @@ extern s32 PlayScene_IsRunnerMotionDone(void *, s32);
 #pragma dont_inline off
 static inline s32 FindSpentRecord_3EB9E4(void) {
     s32 i;
-    if (*(s32 *)(gField + 0x11C) != 0) {
+    if (((FieldPlay *)gField)->on[1] != 0) {
         return -1;
     }
     for (i = 0; i < 3; i++) {
-        if (*(s8 *)(gField + 0x225E + i * 0xAC) <= 0) {
+        if (((FieldPlay *)gField)->runner[i].from <= 0) {
             return i;
         }
     }
@@ -939,13 +941,13 @@ extern u8 *gField;
 extern f32 umpireGoalB[4][2];
 extern f32 umpireGoalA[4][2];
 static inline void SetPos3B76D0(u8 i) {
-    gField[i * 0x150 + 0xEC1] = 2;
+    ((FieldPlay *)gField)->fielder[i + 9].going = 2;
     if (gMatch->leftBatter != 0) {
-        *(f32 *)(gField + i * 0x150 + 0xECC) = umpireGoalA[i][0];
-        *(f32 *)(gField + i * 0x150 + 0xED0) = umpireGoalA[i][1];
+        ((FieldPlay *)gField)->fielder[i + 9].baseX = umpireGoalA[i][0];
+        ((FieldPlay *)gField)->fielder[i + 9].baseZ = umpireGoalA[i][1];
     } else {
-        *(f32 *)(gField + i * 0x150 + 0xECC) = umpireGoalB[i][0];
-        *(f32 *)(gField + i * 0x150 + 0xED0) = umpireGoalB[i][1];
+        ((FieldPlay *)gField)->fielder[i + 9].baseX = umpireGoalB[i][0];
+        ((FieldPlay *)gField)->fielder[i + 9].baseZ = umpireGoalB[i][1];
     }
 }
 #pragma dont_inline off
@@ -985,7 +987,7 @@ extern float gArmThrowPace[16];
 #pragma opt_common_subs reset
 
 static inline void *fn_1_3D248C_Player(int i) {
-    return ((void **)((unsigned char *)Play_GetScene() + 0xf0))[i];
+    return ((PlayScene *)Play_GetScene())->fielders[i];
 }
 
 static inline void fn_1_3D248C_Seek(unsigned char *w, int i) {
@@ -1012,8 +1014,8 @@ static inline u32 Id3D567C(u32 i) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[(u8)i] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)i]), 0, 2);
         }
     }
     return r;
@@ -1028,8 +1030,8 @@ static inline u32 Id3D5718(u32 i) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[(u8)i] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)i]), 0, 2);
         }
     }
     return r;
@@ -1044,8 +1046,8 @@ inline u32 fn_1_3D5A34_GetSlotId(u8 slot) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[slot] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[slot], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[slot] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[slot]), 0, 2);
         }
     }
     return r;
@@ -1058,8 +1060,8 @@ inline u32 fn_1_3D5B74_GetSlotId(u8 slot) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[slot] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[slot], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[slot] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[slot]), 0, 2);
         }
     }
     return r;
@@ -1080,8 +1082,8 @@ static inline u32 Id3D6228(u32 i) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[(u8)i] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)i]), 0, 2);
         }
     }
     return r;
@@ -1098,8 +1100,8 @@ static inline u32 Id3D635C(u32 i) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[(u8)i] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)i]), 0, 2);
         }
     }
     return r;
@@ -1114,8 +1116,8 @@ static inline u32 Id3D63F4(u32 i) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[(u8)i] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)i]), 0, 2);
         }
     }
     return r;
@@ -1131,8 +1133,8 @@ inline u32 fn_1_3D652C_GetSlotId(u8 slot) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[slot] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[slot], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[slot] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[slot]), 0, 2);
         }
     }
     return r;
@@ -1195,12 +1197,12 @@ static inline s32 isNextBaseTaken(void) {
     extern f32 lbl_1_rodata_28B68;
     if ((s32)(u8)gCurrentRunner->from == 8) return 1;
     if ((s8)(u8)((FieldPlay *)gField)->overFence != 0) {
-        if (((FieldPlay *)gField)->nowRunner != 0 || ((u8 *)gMatch)[0x20000 - 0x60B0] == 0xFF || (s32)(u8)((FieldPlay *)gField)->runner[1].from != 3 || !(((FieldPlay *)gField)->runner[1].distFromBase < lbl_1_rodata_28B68)) {
+        if (((FieldPlay *)gField)->nowRunner != 0 || gMatch->runner[1].player == 0xFF || (s32)(u8)((FieldPlay *)gField)->runner[1].from != 3 || !(((FieldPlay *)gField)->runner[1].distFromBase < lbl_1_rodata_28B68)) {
             gCurrentRunner->unk86 = 1;
             return 0;
         }
     }
-    return *(s32 *)(gField + 0x118 + ((s8)(u8)gCurrentRunner->from + 1) * 4) != 0;
+    return ((FieldPlay *)gField)->on[(s8)(u8)gCurrentRunner->from + 1] != 0;
 }
 
 #pragma dont_inline off
@@ -1237,19 +1239,19 @@ void CpuRun_PressHurry(u8 unused0) {
 
     switch (gMatch->runLevel) {
     case 0:
-        if (((FieldPlay *)gField)->time % 11 == 0) *(u32 *)(gField + 0x28C) |= 0x200;
+        if (((FieldPlay *)gField)->time % 11 == 0) *(u32 *)&((FieldPlay *)gField)->unk28C |= 0x200;
         break;
     case 1:
-        if (((FieldPlay *)gField)->time % 9 == 0) *(u32 *)(gField + 0x28C) |= 0x200;
+        if (((FieldPlay *)gField)->time % 9 == 0) *(u32 *)&((FieldPlay *)gField)->unk28C |= 0x200;
         break;
     case 2:
-        if (((FieldPlay *)gField)->time % 7 == 0) *(u32 *)(gField + 0x28C) |= 0x200;
+        if (((FieldPlay *)gField)->time % 7 == 0) *(u32 *)&((FieldPlay *)gField)->unk28C |= 0x200;
         break;
     case 3:
-        if (((FieldPlay *)gField)->time % 5 == 0) *(u32 *)(gField + 0x28C) |= 0x200;
+        if (((FieldPlay *)gField)->time % 5 == 0) *(u32 *)&((FieldPlay *)gField)->unk28C |= 0x200;
         break;
     case 4:
-        if (((FieldPlay *)gField)->time % 3 == 0) *(u32 *)(gField + 0x28C) |= 0x200;
+        if (((FieldPlay *)gField)->time % 3 == 0) *(u32 *)&((FieldPlay *)gField)->unk28C |= 0x200;
         break;
     }
 }
@@ -1262,7 +1264,7 @@ void CpuRun_Update(void) {
         *(f32 *)(p + 0x227C) *= 1.1f;
     }
     if (((FieldPlay *)gField)->state != 0) {
-        gCpuRunFuncs[*((u8 *)gCurrentRunner)]();
+        gCpuRunFuncs[gCurrentRunner->state]();
     }
     CpuRun_PressHurry(((FieldPlay *)gField)->nowRunner);
 }
@@ -1279,28 +1281,28 @@ void CpuRun_TryDouble(void)
 {
     u8 *p = gField;
 
-    if (*(s32 *)(p + 0x128) != 0) {
+    if (((FieldPlay *)p)->on[4] != 0) {
         return;
     }
-    if (p[0x48] == 9) {
-        if (p[0x150] == 0) {
-            *(s32 *)(p + 0x28C) = 0x1020;
+    if (((FieldPlay *)p)->unk48 == 9) {
+        if (((FieldPlay *)p)->bases == 0) {
+            ((FieldPlay *)p)->unk28C = 0x1020;
             return;
         }
-    } else if ((u8)(p[0x3204] + 0xF9) <= 1 && (p[0x3201] != 0 || p[0x3202] == 0)) {
-        *(s32 *)(p + 0x28C) = 0x1020;
+    } else if ((u8)(((FieldPlay *)p)->chosen + 0xF9) <= 1 && (((FieldPlay *)p)->held != 0 || ((FieldPlay *)p)->thrown == 0)) {
+        ((FieldPlay *)p)->unk28C = 0x1020;
         return;
     }
-    if (*(s32 *)(p + 0x120) != 0) {
+    if (((FieldPlay *)p)->on[2] != 0) {
         return;
     }
-    if ((s8)p[0x3205] == 1) {
+    if ((s8)((FieldPlay *)p)->throwTarget == 1) {
         if (gCurrentRunner->cpuRatioFar > 3.5f) {
-            *(s32 *)(p + 0x28C) = 0x1020;
+            ((FieldPlay *)p)->unk28C = 0x1020;
         }
     } else {
         if (gCurrentRunner->cpuRatioFar > 2.3f) {
-            *(s32 *)(p + 0x28C) = 0x1020;
+            ((FieldPlay *)p)->unk28C = 0x1020;
         }
     }
 }
@@ -1404,36 +1406,36 @@ typedef struct Rules3EF434 {
 #pragma inline_depth(8)
 /* every other frame: the buttons that send the runner on */
 static inline void pressAdvance3EF434(void) {
-    if (play3EF434->frame % 2 == 0) {
+    if (((FieldPlay *)play3EF434)->time % 2 == 0) {
         switch (runner3EF434->from) {
-        case 2: case 3: play3EF434->buttons |= 0x812; break;
-        case 4: case 5: play3EF434->buttons |= 0x814; break;
-        case 6: case 7: play3EF434->buttons |= 0x818; break;
-        default: play3EF434->buttons = 0x1020; break;
+        case 2: case 3: *(u32 *)&((FieldPlay *)play3EF434)->unk28C |= 0x812; break;
+        case 4: case 5: *(u32 *)&((FieldPlay *)play3EF434)->unk28C |= 0x814; break;
+        case 6: case 7: *(u32 *)&((FieldPlay *)play3EF434)->unk28C |= 0x818; break;
+        default: ((FieldPlay *)play3EF434)->unk28C = 0x1020; break;
         }
     }
 }
 /* every other frame: the buttons that call the runner back */
 static inline void pressReturn3EF434(void) {
-    if (play3EF434->frame % 2 == 0) {
+    if (((FieldPlay *)play3EF434)->time % 2 == 0) {
         switch (runner3EF434->from) {
-        case 3: case 4: play3EF434->buttons |= 0x2041; break;
-        case 5: case 6: play3EF434->buttons |= 0x2042; break;
-        case 7: case 8: play3EF434->buttons |= 0x2044; break;
-        default: play3EF434->buttons = 0x4080; break;
+        case 3: case 4: *(u32 *)&((FieldPlay *)play3EF434)->unk28C |= 0x2041; break;
+        case 5: case 6: *(u32 *)&((FieldPlay *)play3EF434)->unk28C |= 0x2042; break;
+        case 7: case 8: *(u32 *)&((FieldPlay *)play3EF434)->unk28C |= 0x2044; break;
+        default: ((FieldPlay *)play3EF434)->unk28C = 0x4080; break;
         }
     }
 }
 /* every other frame: the button that stops him */
 static inline void pressStop3EF434(void) {
-    if (play3EF434->frame % 2 == 0) play3EF434->buttons = 0x100;
+    if (((FieldPlay *)play3EF434)->time % 2 == 0) ((FieldPlay *)play3EF434)->unk28C = 0x100;
 }
 static inline BOOL nextTaken3EF434(void) {
     Holder3EF434 *next;
     if (runner3EF434->from > 6) return FALSE;
     next = play3EF434->at[runner3EF434->from + 1];
     if (next != NULL) {
-        if (next->state == 3) return FALSE;
+        if (((FieldRunner *)next)->step == 3) return FALSE;
         return TRUE;
     }
     return FALSE;
@@ -1442,8 +1444,8 @@ static inline BOOL nextTaken3EF434(void) {
 #pragma auto_inline on
 static void ballClose3EF434(s32 mask, BOOL back) {
     Runner3EF434 *runner = ballRunner3EF434;
-    if (runner->dir == Math_GetEighthTo(runner->x, runner->z, ballPlay3EF434->ballX, ballPlay3EF434->ballZ) && ballPlay3EF434->unk3201 != 0
-        && Math_GetDistance(ballRunner3EF434->x, ballRunner3EF434->z, ballPlay3EF434->ballX, ballPlay3EF434->ballZ) < 7.0f) {
+    if (((FieldRunner *)runner)->dir == Math_GetEighthTo(((FieldRunner *)runner)->x, ((FieldRunner *)runner)->z, ((FieldPlay *)ballPlay3EF434)->ballX, ((FieldPlay *)ballPlay3EF434)->ballZ) && ((FieldPlay *)ballPlay3EF434)->held != 0
+        && Math_GetDistance(((FieldRunner *)ballRunner3EF434)->x, ((FieldRunner *)ballRunner3EF434)->z, ((FieldPlay *)ballPlay3EF434)->ballX, ((FieldPlay *)ballPlay3EF434)->ballZ) < 7.0f) {
         if (Rand_Get() & mask) {
             if (back) pressReturn3EF434();
             else pressAdvance3EF434();
@@ -1467,58 +1469,58 @@ void CpuRun_UpdateAdvance(void) {
         }
         return;
     }
-    if (play3EF434->unk3202 != 0 && nextTaken3EF434()) {
+    if (((FieldPlay *)play3EF434)->thrown != 0 && nextTaken3EF434()) {
         pressReturn3EF434();
         return;
     }
-    if (play3EF434->unk3202 != 0) {
+    if (((FieldPlay *)play3EF434)->thrown != 0) {
         if (runner3EF434->ratioNext < 2.3f && runner3EF434->forceDir == 0) {
             s32 last;
             if (runner3EF434->distFromBase > 18.0f) return;
             last = runner3EF434->from - 1;
             if (play3EF434->at[last] != NULL) return;
             last--;
-            if (play3EF434->at[last] != NULL && play3EF434->at[last]->kind == 1) return;
+            if (play3EF434->at[last] != NULL && ((FieldRunner *)play3EF434->at[last])->state == 1) return;
             if (runner3EF434->ratioBack < 3.5f) return;
             pressReturn3EF434();
             return;
         }
         if ((runner3EF434->from & 1) && runner3EF434->cpuRatioFar > limit) {
-            play3EF434->buttons = 0x1020;
+            ((FieldPlay *)play3EF434)->unk28C = 0x1020;
             return;
         }
         if (runner3EF434->ratioBack < 3.5f) {
             if (Runner_IsNextBaseTaken() == 0) return;
             if (runner3EF434->forceDir != 0) return;
-            if (runner3EF434->from == 5 && play3EF434->fielder >= 7) return;
+            if (runner3EF434->from == 5 && ((FieldPlay *)play3EF434)->chosen >= 7) return;
             pressReturn3EF434();
             return;
         }
         return;
     }
-    if (rules3EF434->level < 2 && play3EF434->unk050 == 0 && play3EF434->unk048 < 7 && play3EF434->fielder < 7 && runner3EF434->forceDir == 0) {
+    if (rules3EF434->level < 2 && ((FieldPlay *)play3EF434)->fly == 0 && ((FieldPlay *)play3EF434)->unk48 < 7 && ((FieldPlay *)play3EF434)->chosen < 7 && runner3EF434->forceDir == 0) {
         if (rules3EF434->unk3B == 4) {
-            if (*(s16 *)(gAtBat + 0x3767E) <= 10) return;
+            if (((AtBatState *)gAtBat)->hitLift <= 10) return;
             pressStop3EF434();
             return;
         }
         switch (runner3EF434->from) {
         case 5:
-            if (runner3EF434->startBase == 2 && !(1 < play3EF434->unk048 && play3EF434->unk048 < 5) && play3EF434->at[3] == NULL
-                && (play3EF434->unk150 != 1 || play3EF434->unk151 != 0)) {
+            if (runner3EF434->startBase == 2 && !(1 < ((FieldPlay *)play3EF434)->unk48 && ((FieldPlay *)play3EF434)->unk48 < 5) && (Holder3EF434 *)((FieldPlay *)play3EF434)->on[3] == NULL
+                && (((FieldPlay *)play3EF434)->bases != 1 || ((FieldPlay *)play3EF434)->unk151 != 0)) {
                 pressStop3EF434();
                 return;
             }
             break;
         case 7:
-            if (runner3EF434->startBase == 3 && (play3EF434->at[3] == NULL || play3EF434->at[5] == NULL) && *(s8 *)(gAtBat + 0x37784) == 0
-                && !(runner3EF434->ratioNext > 3.5f && play3EF434->unk31FE != 0)) {
-                if (!(play3EF434->fielder == 6 && Math_GetDistance(ballPlay3EF434->unk958, ballPlay3EF434->unk95C, ballPlay3EF434->ballX, ballPlay3EF434->ballZ) > 5.0f && play3EF434->ballZ < -19.4f)
-                    && play3EF434->unk048 == 5 && play3EF434->unk008 == 0) {
+            if (runner3EF434->startBase == 3 && ((Holder3EF434 *)((FieldPlay *)play3EF434)->on[3] == NULL || (Holder3EF434 *)((FieldPlay *)play3EF434)->on[5] == NULL) && ((AtBatState *)gAtBat)->stealTime[2] == 0
+                && !(runner3EF434->ratioNext > 3.5f && ((FieldPlay *)play3EF434)->bounces != 0)) {
+                if (!(((FieldPlay *)play3EF434)->chosen == 6 && Math_GetDistance(((FieldPlay *)ballPlay3EF434)->fielder[5].x, ((FieldPlay *)ballPlay3EF434)->fielder[5].z, ((FieldPlay *)ballPlay3EF434)->ballX, ((FieldPlay *)ballPlay3EF434)->ballZ) > 5.0f && ((FieldPlay *)play3EF434)->ballZ < -19.4f)
+                    && ((FieldPlay *)play3EF434)->unk48 == 5 && ((FieldPlay *)play3EF434)->foul == 0) {
                     pressReturn3EF434();
                     return;
                 }
-                if ((play3EF434->unk150 != 1 || play3EF434->unk151 != 0) && play3EF434->at[3] == NULL && !(rules3EF434->unk55 != 1 && rules3EF434->unk55 != 2)) {
+                if ((((FieldPlay *)play3EF434)->bases != 1 || ((FieldPlay *)play3EF434)->unk151 != 0) && (Holder3EF434 *)((FieldPlay *)play3EF434)->on[3] == NULL && !(rules3EF434->unk55 != 1 && rules3EF434->unk55 != 2)) {
                     pressStop3EF434();
                     return;
                 }
@@ -1526,35 +1528,35 @@ void CpuRun_UpdateAdvance(void) {
             break;
         }
     }
-    if (play3EF434->unk31FE != 0) {
-        if (runner3EF434->cpuRatioFar > limit) play3EF434->buttons = 0x1020;
+    if (((FieldPlay *)play3EF434)->bounces != 0) {
+        if (runner3EF434->cpuRatioFar > limit) ((FieldPlay *)play3EF434)->unk28C = 0x1020;
         return;
     }
-    if (rules3EF434->level < 2 && *(s16 *)(gAtBat + 0x3767E) <= 15 && rules3EF434->unk3A0 >= 20 && rules3EF434->unk3A0 <= 80
-        && play3EF434->unk150 == 0 && play3EF434->unk050 == 0 && play3EF434->unk048 < 7 && play3EF434->fielder < 7
-        && Play_IsWithinFrames(80) != 0 && play3EF434->unk160 <= rules3EF434->unk3A0) {
+    if (rules3EF434->level < 2 && ((AtBatState *)gAtBat)->hitLift <= 15 && rules3EF434->unk3A0 >= 20 && rules3EF434->unk3A0 <= 80
+        && ((FieldPlay *)play3EF434)->bases == 0 && ((FieldPlay *)play3EF434)->fly == 0 && ((FieldPlay *)play3EF434)->unk48 < 7 && ((FieldPlay *)play3EF434)->chosen < 7
+        && Play_IsWithinFrames(80) != 0 && ((FieldPlay *)play3EF434)->unk160 <= rules3EF434->unk3A0) {
         pressReturn3EF434();
         return;
     }
-    if (play3EF434->unk150 >= 2) {
-        if (rules3EF434->level < 2 && runner3EF434->startBase == 3 && play3EF434->unk050 != 0 && play3EF434->unk150 == 2 && runner3EF434->ratioBack < 5.0f) {
+    if (((FieldPlay *)play3EF434)->bases >= 2) {
+        if (rules3EF434->level < 2 && runner3EF434->startBase == 3 && ((FieldPlay *)play3EF434)->fly != 0 && ((FieldPlay *)play3EF434)->bases == 2 && runner3EF434->ratioBack < 5.0f) {
             pressStop3EF434();
             return;
         }
-        if (runner3EF434->cpuRatioFar > limit) play3EF434->buttons = 0x1020;
+        if (runner3EF434->cpuRatioFar > limit) ((FieldPlay *)play3EF434)->unk28C = 0x1020;
         return;
     }
     if (runner3EF434->forceDir == 0) {
-        if (play3EF434->unk05A != 0) {
+        if (((FieldPlay *)play3EF434)->infieldFly != 0) {
             pressReturn3EF434();
             return;
         }
-        if (rules3EF434->level < 2 && play3EF434->unk050 != 0) {
-            if (play3EF434->unk150 == 0 && play3EF434->unk153 != 0 && runner3EF434->startBase == 2 && play3EF434->unk194 / 27.43f > 2.75f) {
+        if (rules3EF434->level < 2 && ((FieldPlay *)play3EF434)->fly != 0) {
+            if (((FieldPlay *)play3EF434)->bases == 0 && ((FieldPlay *)play3EF434)->unk153 != 0 && runner3EF434->startBase == 2 && ((FieldPlay *)play3EF434)->fallToBase[3] / 27.43f > 2.75f) {
                 pressReturn3EF434();
                 return;
             }
-            if (play3EF434->unk048 < 7 && play3EF434->unk153 != 0 && play3EF434->unk150 == 0) {
+            if (((FieldPlay *)play3EF434)->unk48 < 7 && ((FieldPlay *)play3EF434)->unk153 != 0 && ((FieldPlay *)play3EF434)->bases == 0) {
                 pressReturn3EF434();
                 return;
             }
@@ -1564,7 +1566,7 @@ void CpuRun_UpdateAdvance(void) {
             }
         }
     }
-    if (rules3EF434->level == 2) play3EF434->buttons = 0x1020;
+    if (rules3EF434->level == 2) ((FieldPlay *)play3EF434)->unk28C = 0x1020;
 }
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -1587,23 +1589,23 @@ void CpuRun_UpdateReturn(void) {
         return;
     }
     if (play3EF434->at[runner3EF434->from - 1] != NULL) {
-        if (play3EF434->unk022 == 0 && play3EF434->unk31FE != 0) runner3EF434->marks |= 1;
+        if (((FieldPlay *)play3EF434)->unk22 == 0 && ((FieldPlay *)play3EF434)->bounces != 0) runner3EF434->marks |= 1;
         pressAdvance3EF434();
         return;
     }
     if (nextTaken3EF434()) return;
-    if (play3EF434->unk3202 != 0) {
+    if (((FieldPlay *)play3EF434)->thrown != 0) {
         if (runner3EF434->ratioNext > 3.5f) pressAdvance3EF434();
         return;
     }
-    if (rules3EF434->level < 2 && play3EF434->unk050 == 0 && play3EF434->unk048 < 7 && play3EF434->fielder < 7 && runner3EF434->from == 5) return;
-    if (play3EF434->unk31FE != 0) {
+    if (rules3EF434->level < 2 && ((FieldPlay *)play3EF434)->fly == 0 && ((FieldPlay *)play3EF434)->unk48 < 7 && ((FieldPlay *)play3EF434)->chosen < 7 && runner3EF434->from == 5) return;
+    if (((FieldPlay *)play3EF434)->bounces != 0) {
         if (runner3EF434->ratioNext > 3.5f) pressAdvance3EF434();
         return;
     }
-    if (play3EF434->unk048 < 7) return;
-    if (play3EF434->unk150 >= 3) pressAdvance3EF434();
-    if (play3EF434->unk150 == 2 && play3EF434->at[5] != NULL && play3EF434->at[5]->kind == 1) pressAdvance3EF434();
+    if (((FieldPlay *)play3EF434)->unk48 < 7) return;
+    if (((FieldPlay *)play3EF434)->bases >= 3) pressAdvance3EF434();
+    if (((FieldPlay *)play3EF434)->bases == 2 && (Holder3EF434 *)((FieldPlay *)play3EF434)->on[5] != NULL && ((FieldPlay *)play3EF434)->on[5]->state == 1) pressAdvance3EF434();
 }
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -1622,24 +1624,24 @@ void CpuRun_UpdateStopped(void) {
         else pressReturn3EF434();
         return;
     }
-    if (rules3EF434->unk3B == 2 && play3EF434->frame < 0x5A) {
+    if (rules3EF434->unk3B == 2 && ((FieldPlay *)play3EF434)->time < 0x5A) {
         if (Rand_Get() & 0x3FF) pressReturn3EF434();
         else pressAdvance3EF434();
         return;
     }
-    if (rules3EF434->unk3B == 4 && play3EF434->unk31FE == 0) return;
-    if (play3EF434->unk3202 != 0) {
+    if (rules3EF434->unk3B == 4 && ((FieldPlay *)play3EF434)->bounces == 0) return;
+    if (((FieldPlay *)play3EF434)->thrown != 0) {
         if (nextTaken3EF434()) pressReturn3EF434();
         else pressAdvance3EF434();
         return;
     }
-    if (rules3EF434->level < 2 && play3EF434->unk050 == 0 && play3EF434->unk048 < 7 && play3EF434->fielder < 7 && runner3EF434->from == 5) {
-        if (play3EF434->unk150 != 0 && !Fielder_FindLowBallFrame(play3EF434->fielder - 1, 3.0f) && play3EF434->frame <= 0xB4) return;
+    if (rules3EF434->level < 2 && ((FieldPlay *)play3EF434)->fly == 0 && ((FieldPlay *)play3EF434)->unk48 < 7 && ((FieldPlay *)play3EF434)->chosen < 7 && runner3EF434->from == 5) {
+        if (((FieldPlay *)play3EF434)->bases != 0 && !Fielder_FindLowBallFrame(((FieldPlay *)play3EF434)->chosen - 1, 3.0f) && ((FieldPlay *)play3EF434)->time <= 0xB4) return;
         pressReturn3EF434();
         return;
     }
-    if (play3EF434->unk31FE != 0) pressAdvance3EF434();
-    else if (play3EF434->unk05A != 0) pressReturn3EF434();
+    if (((FieldPlay *)play3EF434)->bounces != 0) pressAdvance3EF434();
+    else if (((FieldPlay *)play3EF434)->infieldFly != 0) pressReturn3EF434();
 }
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -1647,17 +1649,17 @@ void CpuRun_UpdateStopped(void) {
 #pragma inline_depth(8)
 static inline BOOL baseTaken3EF434(void) {
     if (runner3EF434->from == 8) return TRUE;
-    if (play3EF434->unk009 != 0) return FALSE;
-    return play3EF434->at[runner3EF434->from + 2] != NULL;
+    if (((FieldPlay *)play3EF434)->overFence != 0) return FALSE;
+    return (Holder3EF434 *)((FieldPlay *)play3EF434)->on[runner3EF434->from + 2] != NULL;
 }
 /* Decides whether a runner on a base tries for the next one. */
 void CpuRun_UpdateOnBase(void) {
-    if (play3EF434->unk31FE == 0 && play3EF434->unk039 == 0) return;
+    if (((FieldPlay *)play3EF434)->bounces == 0 && ((FieldPlay *)play3EF434)->firstTouch == 0) return;
     if (runner3EF434->forceDir == 1) {
         pressAdvance3EF434();
         return;
     }
-    if (runner3EF434->ratioNext > 3.15f && (play3EF434->unk3209 >= 7 || play3EF434->unk3205 < 0)) {
+    if (runner3EF434->ratioNext > 3.15f && (((FieldPlay *)play3EF434)->lastHolder >= 7 || ((FieldPlay *)play3EF434)->throwTarget < 0)) {
         if (runner3EF434->from == 2) {
             if (Runner_IsNextBaseTaken() != 0) return;
             if (baseTaken3EF434()) return;
@@ -1668,7 +1670,7 @@ void CpuRun_UpdateOnBase(void) {
         pressAdvance3EF434();
         return;
     }
-    if (runner3EF434->from == 6 && play3EF434->unk048 >= 7 && play3EF434->unk150 == 2 && play3EF434->at[5] != NULL && play3EF434->at[5]->kind == 1) {
+    if (runner3EF434->from == 6 && ((FieldPlay *)play3EF434)->unk48 >= 7 && ((FieldPlay *)play3EF434)->bases == 2 && (Holder3EF434 *)((FieldPlay *)play3EF434)->on[5] != NULL && ((FieldPlay *)play3EF434)->on[5]->state == 1) {
         pressAdvance3EF434();
     }
 }

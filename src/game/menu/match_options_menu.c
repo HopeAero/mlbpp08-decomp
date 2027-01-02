@@ -1,5 +1,12 @@
 /* MatchOptionsMenu, MatchOptionItem and MatchOptionsPane. Code from 0xE744C to 0xEBA14 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/life/option_list_data.h"
+#include "game/life/picture_option_data.h"
+#include "game/match/game_state.h"
+#include "game/menu/match_options_menu_data.h"
+#include "game/ui/slide_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
@@ -509,64 +516,53 @@ void *MatchOptionsMenu_New(void *arg0) {
     return p;
 }
 
-typedef struct MatchOptionsMenu {
-    /* 0000 */ u8 pad0[0x2938];
-    /* 2938 */ void *unk2938;
-    /* 293C */ void *unk293C;
-    /* 2940 */ void *unk2940;
-    /* 2944 */ u8 pad2944[0xC];
-    /* 2950 */ u8 obj2950[0x380];
-    /* 2CD0 */ u8 obj2CD0[0x3A0];
-    /* 3070 */ u8 obj3070[0x20];
-    /* 3090 */ s32 unk3090;
-    /* 3094 */ u8 unk3094;
-    /* 3095 */ u8 pad3095[0x3];
-    /* 3098 */ s32 unk3098;
-    /* 309C */ u8 obj309C[0xC0];
-    /* 315C */ u8 obj315C[0x19];
-    /* 3175 */ u8 obj3175[0x4];
-} MatchOptionsMenu;
 /* Initializes the match play-options screen object. */
 void *MatchOptionsMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_16A38);
     __construct_array(((MatchOptionsMenu *)arg0)->obj2950, MatchOptionsPane_Create, MatchOptionsPane_Destroy, 0x3A0, 2);
-    *(s32 *)((u8 *)&((MatchOptionsMenu *)arg0)->unk2938) = 0;
+    *(s32 *)((u8 *)&((MatchOptionsMenu *)arg0)->panel) = 0;
     ((MatchOptionsMenu *)arg0)->unk3098 = 0;
-    ((MatchOptionsMenu *)arg0)->unk3090 = 0;
+    ((MatchOptionsMenu *)arg0)->saveMode = 0;
     ((MatchOptionsMenu *)arg0)->unk3094 = 0;
     *(s32 *)((u8 *)&((MatchOptionsMenu *)arg0)->unk293C) = 0;
     *(s32 *)((u8 *)&((MatchOptionsMenu *)arg0)->unk2940) = 0;
     return arg0;
 }
 
+/* 0x3A0 bytes */
 typedef struct MatchOptionsPane {
-    /* 0000 */ s32 unk0;
-    /* 0004 */ void *unk4;
-    /* 0008 */ void *unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ void *unk10;
-    /* 0014 */ u8 pad14[0xC];
-    /* 0020 */ u8 obj20[0x100];
-    /* 0120 */ u8 obj120[0xE0];
-    /* 0200 */ u8 obj200[0xE0];
-    /* 02E0 */ u8 obj2E0[0x20];
-    /* 0300 */ u8 obj300[0x80];
-    /* 0380 */ u8 obj380[0x18];
-    /* 0398 */ u8 unk398;
-    /* 0399 */ u8 pad399[0x3];
-    /* 039C */ void *unk39C;
+    /* 000 */ s32 unk0;
+    /* 004 */ void *unk4;
+    /* 008 */ void *unk8;
+    /* 00C */ s32 unkC;
+    /* 010 */ void *unk10;
+    /* 014 */ u8 pad14[0xC];
+    /* 020 */ Picture picture;
+    /* 114 */ u8 pad114[0xC];
+    /* 120 */ Pane pane120;
+    /* 1FC */ u8 pad1FC[0x4];
+    /* 200 */ Pane pane200;
+    /* 2DC */ u8 pad2DC[0x4];
+    /* 2E0 */ u8 pictures[16]; /* PictureList */
+    /* 2F0 */ u8 pad2F0[0x10];
+    /* 300 */ Slide slide;
+    /* 380 */ OptionList options;
+    /* 394 */ u8 pad394[0x4];
+    /* 398 */ u8 canScrollUp;
+    /* 39C */ void *unk39C;
 } MatchOptionsPane;
+
 /* Destroys one side's option list panel on the match options screen. */
 void *MatchOptionsPane_Destroy(void *arg0, s32 arg1) {
     extern void OptionList_Destroy(void *, s32);
     if (arg0 != 0) {
-        OptionList_Destroy(((MatchOptionsPane *)arg0)->obj380, -1);
-        Slide_Destroy(((MatchOptionsPane *)arg0)->obj300, -1);
-        PictureList_Destroy(((MatchOptionsPane *)arg0)->obj2E0, -1);
-        Pane_Destroy(((MatchOptionsPane *)arg0)->obj200, -1);
-        Pane_Destroy(((MatchOptionsPane *)arg0)->obj120, -1);
-        Picture_Destroy(((MatchOptionsPane *)arg0)->obj20, -1);
+        OptionList_Destroy(&((MatchOptionsPane *)arg0)->options, -1);
+        Slide_Destroy(&((MatchOptionsPane *)arg0)->slide, -1);
+        PictureList_Destroy(((MatchOptionsPane *)arg0)->pictures, -1);
+        Pane_Destroy(&((MatchOptionsPane *)arg0)->pane200, -1);
+        Pane_Destroy(&((MatchOptionsPane *)arg0)->pane120, -1);
+        Picture_Destroy(&((MatchOptionsPane *)arg0)->picture, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -649,10 +645,10 @@ extern "C" void MatchOptionsMenu_Release(void *arg0) {
     s32 i;
     VObjDelE7AB4 *p;
     u8 *self = (u8 *)arg0;
-    p = ((VObjDelE7AB4 *)((MatchOptionsMenu *)self)->unk2938);
+    p = ((VObjDelE7AB4 *)((MatchOptionsMenu *)self)->panel);
     if (p != 0) {
         if (p != 0) p->v08(1);
-        *(VObjDelE7AB4 **)((u8 *)&((MatchOptionsMenu *)self)->unk2938) = 0;
+        *(VObjDelE7AB4 **)((u8 *)&((MatchOptionsMenu *)self)->panel) = 0;
     }
     p = ((VObjDelE7AB4 *)((MatchOptionsMenu *)self)->unk293C);
     if (p != 0) {
@@ -813,7 +809,7 @@ extern "C" void MatchOptionsMenu_StartLeave(E7DA0_Cls *arg0) {
 
 /* Returns the option panel data for the left or right side. */
 void *MatchOptionsMenu_GetSidePane(void *arg0, s32 arg1) {
-    return (u8 *)arg0 + arg1 * 0x3A0 + 0x2950;
+    return (u8 *)arg0 + arg1 * 0x3A0 + OFFSET_OF(MatchOptionsMenu, obj2950);
 }
 
 #pragma cplusplus on
@@ -931,14 +927,20 @@ extern "C" void MatchOptionsMenu_UpdateInput(SelfE7F6C *self)
 }
 #pragma pop
 
+typedef struct OptionWidget {
+    /* 00 */ u8 pad0[0xE8];
+    /* E8 */ s32 id;
+    /* EC */ s32 kind;
+} OptionWidget;
+
 /* Gets the identifier of an option item widget. */
 s32 OptionWidget_GetId(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xE8);
+    return ((OptionWidget *)arg0)->id;
 }
 
 /* Gets the currently highlighted option item in a side's option list. */
 s32 OptionList_GetCurrent(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+    return (s32)((OptionList *)arg0)->current;
 }
 
 #pragma cplusplus on
@@ -1025,7 +1027,7 @@ extern "C" s32 MatchOptionsMenu_MoveUp(void *arg0, s32 arg1) {
 
 /* Checks whether a side's option list can scroll further up. */
 int MatchOptionsPane_CanScrollUp(void *arg0) {
-    return ((MatchOptionsPane *)arg0)->unk398 != 0;
+    return ((MatchOptionsPane *)arg0)->canScrollUp != 0;
 }
 
 #pragma cplusplus on
@@ -1052,7 +1054,7 @@ extern "C" s32 MatchOptionsMenu_MoveDown(void *arg0, s32 arg1) {
 
 /* Checks whether a side's option list can scroll further down. */
 s32 MatchOptionsPane_CanScrollDown(void *arg0) {
-    return ((MatchOptionsPane *)arg0)->unk398 + 7 < 17;
+    return ((MatchOptionsPane *)arg0)->canScrollUp + 7 < 17;
 }
 
 #pragma cplusplus on
@@ -1271,7 +1273,7 @@ extern "C" void MatchOptionsMenu_PressAccept(VE8604 *arg0, s32 arg1) {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
         }
         if (((VOE8604 *)OptionList_Find(p + 0x380, (void *)(arg1 == 0 ? 1 : 0x18)))->v68() == 3) {
-            MatchOptionsMenu_ReadSideOptions(arg0, arg1, (u8 *)arg0 + arg1 * 0x19 + 0x315c);
+            MatchOptionsMenu_ReadSideOptions(arg0, arg1, (u8 *)arg0 + arg1 * 0x19 + OFFSET_OF(MatchOptionsMenu, unk315C));
         }
     }
 }
@@ -1281,28 +1283,21 @@ extern "C" void MatchOptionsMenu_PressAccept(VE8604 *arg0, s32 arg1) {
 void Math_ClearVec4(f32 *);
 /* Gets the widget kind of an option item. */
 s32 OptionWidget_GetKind(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xEC);
+    return ((OptionWidget *)arg0)->kind;
 }
 
+/* 0x230 bytes */
 typedef struct MatchOptionItem {
-    /* 0000 */ u8 pad0[0xF0];
-    /* 00F0 */ s32 unkF0;
-    /* 00F4 */ s32 unkF4;
-    /* 00F8 */ s32 unkF8;
-    /* 00FC */ s32 unkFC;
-    /* 0100 */ u8 pad100[0x104];
-    /* 0204 */ int unk204;
-    /* 0208 */ s32 unk208;
-    /* 020C */ s32 unk20C;
-    /* 0210 */ u8 unk210;
-    /* 0211 */ u8 pad211[0x7];
-    /* 0218 */ s32 unk218;
-    /* 021C */ s32 unk21C;
-    /* 0220 */ s32 unk220;
+    /* 000 */ PictureOption option;
+    /* 218 */ void *unk218;
+    /* 21C */ s32 unk21C;
+    /* 220 */ void *unk220;
+    /* 224 */ u8 pad224[0xC];
 } MatchOptionItem;
+
 /* Checks whether an option item can currently be changed. */
 u8 MatchOptionItem_IsEnabled(void *arg0) {
-    return ((MatchOptionItem *)arg0)->unk210;
+    return ((MatchOptionItem *)arg0)->option.unk210;
 }
 
 #pragma cplusplus on
@@ -1343,7 +1338,7 @@ extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(f32 *p) {
 /* Checks whether a split-row toggle hides its paired sub-option. */
 extern "C" s32 MatchOptionItem_IsWideMode(void *arg0) {
     s32 r;
-    s32 t = ((MatchOptionItem *)arg0)->unk220;
+    s32 t = (s32)((MatchOptionItem *)arg0)->unk220;
     if (t == 0) {
         return ((VEAD8C *)arg0)->vf68() == 0;
     }
@@ -1360,7 +1355,7 @@ extern "C" s32 MatchOptionItem_IsWideMode(void *arg0) {
 extern void *MatchOptionItem_Create(void *, void *, void *, void *);
 /* Gets the currently selected value index of an option item. */
 s32 MatchOptionItem_GetValue(void *arg0) {
-    return ((MatchOptionItem *)arg0)->unk208;
+    return ((MatchOptionItem *)arg0)->option.unk208;
 }
 
 #pragma cplusplus on
@@ -1430,8 +1425,8 @@ extern "C" void MatchOptionsMenu_ApplyPreset(void *self_, s32 side) {
     u8 *p;
 #define self ((u8 *)self_)
 
-    if (*(s32 *)(self + 0x3098) == 2) return;
-    if (side == 1 && self[0x3094] != 0) return;
+    if (*(s32 *)(self + OFFSET_OF(MatchOptionsMenu, unk3098)) == 2) return;
+    if (side == 1 && self[OFFSET_OF(MatchOptionsMenu, unk3094)] != 0) return;
     p = (u8 *)MatchOptionsMenu_GetSidePane(self, side);
     CE8A6C *o = PART_E8A6C(OptionList_Find(p + 0x380, (void *)(side == 0 ? 1 : 0x18)));
     base = (side == 0) ? 0 : 0x17;
@@ -1496,7 +1491,7 @@ extern "C" void MatchOptionsMenu_ApplyPreset(void *self_, s32 side) {
     case 3:
         SET_E8A6C(5, STATE_E8A6C(0x3160));
         SET_E8A6C(6, STATE_E8A6C(0x315f));
-        if (*(s8 *)(self + side * 0x19 + 0x315f) == 1) PART_E8A6C(MatchOptionsMenu_FindItem(self, (void *)(base + 5)))->f60(((u8 *)lbl_1_data_16718), 5, 0xa9);
+        if (*(s8 *)(self + side * 0x19 + OFFSET_OF(MatchOptionsMenu, unk315C[0][3])) == 1) PART_E8A6C(MatchOptionsMenu_FindItem(self, (void *)(base + 5)))->f60(((u8 *)lbl_1_data_16718), 5, 0xa9);
         SET_E8A6C(9, STATE_E8A6C(0x3162));
         SET_E8A6C(10, STATE_E8A6C(0x3161));
         if ((s32)STATE_E8A6C(0x3161) == 1) PART_E8A6C(MatchOptionsMenu_FindItem(self, (void *)(base + 9)))->f60(((u8 *)lbl_1_data_16718), 5, 0xa9);
@@ -1679,10 +1674,10 @@ extern "C" void MatchOptionsMenu_BuildParts(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
     Layout_LoadPoint(v, FILE_env_option, 0x40000080);
-    ((MatchOptionsMenu *)arg0)->unk2938 = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 1), 0);
-    Pane_SetRoot(((MatchOptionsMenu *)arg0)->unk2938, 0);
-    ((fn_1_E94B0_Obj *)((MatchOptionsMenu *)arg0)->unk2938)->vf3C(500.0f, 410.0f);
-    Pane_SetPosXY(((MatchOptionsMenu *)arg0)->unk2938, v[0], v[1]);
+    ((MatchOptionsMenu *)arg0)->panel = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 1), 0);
+    Pane_SetRoot(((MatchOptionsMenu *)arg0)->panel, 0);
+    ((fn_1_E94B0_Obj *)((MatchOptionsMenu *)arg0)->panel)->vf3C(500.0f, 410.0f);
+    Pane_SetPosXY(((MatchOptionsMenu *)arg0)->panel, v[0], v[1]);
     Screen_AddPictureGroup(arg0, FILE_env_option, 0x400006CC, 8);
     Screen_AddPictureGroup(arg0, FILE_env_option, lbl_1_data_16580, 8);
     Screen_AddPictureGroup(arg0, FILE_env_option, 0x400005C8, 0xD);
@@ -1919,12 +1914,12 @@ extern "C" void MatchOptionsMenu_BuildItems(void *self_) {
     RE9B1C *r;
     TE9B1C *d;
 
-    *(void **)(self + 0x293c) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x293c), FILE_env_option, 0x400007d0);
-    *(void **)(self + 0x3154) = SurfBuilder_Build(*(void **)(self + 0x293c), 1);
-    *(void **)(self + 0x2940) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x2940), FILE_env_option, 0x400008d4);
-    *(void **)(self + 0x3158) = SurfBuilder_Build(*(void **)(self + 0x2940), 1);
+    *(void **)(self + OFFSET_OF(MatchOptionsMenu, unk293C)) = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(*(void **)(self + OFFSET_OF(MatchOptionsMenu, unk293C)), FILE_env_option, 0x400007d0);
+    *(void **)(self + OFFSET_OF(MatchOptionsMenu, unk309C[46])) = SurfBuilder_Build(*(void **)(self + OFFSET_OF(MatchOptionsMenu, unk293C)), 1);
+    *(void **)(self + OFFSET_OF(MatchOptionsMenu, unk2940)) = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(*(void **)(self + OFFSET_OF(MatchOptionsMenu, unk2940)), FILE_env_option, 0x400008d4);
+    *(void **)(self + OFFSET_OF(MatchOptionsMenu, unk309C[47])) = SurfBuilder_Build(*(void **)(self + OFFSET_OF(MatchOptionsMenu, unk2940)), 1);
     Math_ClearVec4(pos[0].v);
     Math_ClearVec4(pos[1].v);
     Math_ClearVec4(pos2[0].v);
@@ -1936,8 +1931,8 @@ extern "C" void MatchOptionsMenu_BuildItems(void *self_) {
     for (i = 0; i < 0x2e; i++) {
         side = i < 0x17 ? 0 : 1;
         t = &((SelfE9B1C *)self)->side[side];
-        o = MatchOptionsMenu_GetWidgetDesc(*(void **)(self + 0x3098), i);
-        r = (RE9B1C *)MatchOptionsMenu_GetItemRule(*(s32 *)(self + 0x3098), i);
+        o = MatchOptionsMenu_GetWidgetDesc(*(void **)(self + OFFSET_OF(MatchOptionsMenu, unk3098)), i);
+        r = (RE9B1C *)MatchOptionsMenu_GetItemRule(*(s32 *)(self + OFFSET_OF(MatchOptionsMenu, unk3098)), i);
         d = (TE9B1C *)MatchOptionsMenu_GetItemPictures(*(s32 *)o);
         kind = r->x4;
         if (i == 0 || i == 0x17) {
@@ -1963,14 +1958,14 @@ extern "C" void MatchOptionsMenu_BuildItems(void *self_) {
         } else {
             Pane_SetPosXY(o, pos[side].v[0], pos[side].v[1]);
         }
-        n = Picture_AddFromImage(o, kind == 2 ? *(void **)(self + 0x3158) : *(void **)(self + 0x3154), 0);
+        n = Picture_AddFromImage(o, kind == 2 ? *(void **)(self + OFFSET_OF(MatchOptionsMenu, unk309C[47])) : *(void **)(self + OFFSET_OF(MatchOptionsMenu, unk309C[46])), 0);
         Node_SetAlpha(n, 0.5f);
         if (kind == 0) {
             ((Ob2E9B1C *)n)->m2(0);
         } else {
             ((ObE9B1C *)o)->m30(0);
         }
-        ((void **)(self + 0x309c))[i] = n;
+        ((void **)(self + OFFSET_OF(MatchOptionsMenu, unk309C)))[i] = n;
         ((ObE9B1C *)t->rows)->m2(n);
         OptionList_Add(((SelfE9B1C *)self)->side[r->x8].list, o);
         if (r->type != 1) {
@@ -2010,20 +2005,20 @@ void *MatchOptionItem_New(void *arg0, void *arg1, void *arg2, void *arg3) {
 void *MatchOptionItem_Create(void *arg0, void *arg1, void *arg2, void *arg3) {
     PictureOption_Create(arg0, (s32)arg1);
     *(void **)arg0 = ((u8 *)lbl_1_data_169AC);
-    M2C_FIELD(arg0, void **, 0x218) = arg2;
+    ((MatchOptionItem *)arg0)->unk218 = arg2;
     ((MatchOptionItem *)arg0)->unk21C = -1;
-    M2C_FIELD(arg0, void **, 0x220) = arg3;
+    ((MatchOptionItem *)arg0)->unk220 = arg3;
     return arg0;
 }
 
 /* Sets the base help graphic index for an option item. */
 void MatchOptionItem_SetHelpBase(void *arg0, s32 arg1) {
-    ((MatchOptionItem *)arg0)->unk20C = arg1;
+    ((MatchOptionItem *)arg0)->option.unk20C = arg1;
 }
 
 /* Enables or disables editing on an option item. */
 void MatchOptionItem_SetEnabled(void *arg0, u8 arg1) {
-    ((MatchOptionItem *)arg0)->unk210 = arg1;
+    ((MatchOptionItem *)arg0)->option.unk210 = arg1;
 }
 #pragma cplusplus on
 extern "C" void MatchOptionsMenu_WriteSideOptions(void *self, s32 side, u8 *d);
@@ -2043,9 +2038,9 @@ void MatchOptionsMenu_CopySideBackup(u8 *arg0, int arg1, void *arg2);
 extern "C" void MatchOptionsMenu_LoadSettings(u8 *self) {
     MatchOptionsMenu_CopySideBackup(self, 0, Match_GetOptions(0));
     MatchOptionsMenu_CopySideBackup(self, 1, Match_GetOptions(1));
-    ((s32 (*)(s32, s32, s32))MatchOptionsMenu_WriteSideOptions)((s32)(self), (s32)(0), (s32)(((MatchOptionsMenu *)self)->obj315C));
-    ((s32 (*)(s32, s32, s32))MatchOptionsMenu_WriteSideOptions)((s32)(self), (s32)(1), (s32)(((MatchOptionsMenu *)self)->obj3175));
-    if (self[0x3094] == 1) {
+    ((s32 (*)(s32, s32, s32))MatchOptionsMenu_WriteSideOptions)((s32)(self), (s32)(0), (s32)(((MatchOptionsMenu *)self)->unk315C));
+    ((s32 (*)(s32, s32, s32))MatchOptionsMenu_WriteSideOptions)((s32)(self), (s32)(1), (s32)(((MatchOptionsMenu *)self)->unk315C[1]));
+    if (((MatchOptionsMenu *)self)->unk3094 == 1) {
         ((WE9FA8 *)*(void **)((u8 *)MatchOptionsMenu_GetSidePane(self, 1) + 8))->m2(0);
         StretchFrame_SetStill(*(void **)((u8 *)MatchOptionsMenu_GetSidePane(self, 1) + 8), 1);
         *(s32 *)MatchOptionsMenu_GetSidePane(self, 1) = 1;
@@ -2099,9 +2094,9 @@ extern "C" void MatchOptionsMenu_LoadSettings(u8 *self) {
     }
     ((VE9FA8 *)self)->m56(0);
     ((VE9FA8 *)self)->m56(1);
-    OptionList_Select(((MatchOptionsMenu *)self)->obj2CD0, 0);
-    if (self[0x3094] == 0) {
-        OptionList_Select(((MatchOptionsMenu *)self)->obj3070, 0x17);
+    OptionList_Select(&((MatchOptionsMenu *)self)->options2CD0, 0);
+    if (((MatchOptionsMenu *)self)->unk3094 == 0) {
+        OptionList_Select(&((MatchOptionsMenu *)self)->options3070, 0x17);
     }
 }
 #pragma dont_inline reset
@@ -2160,7 +2155,7 @@ extern "C" void MatchOptionsMenu_RefreshSide(u8 *self, s32 side) {
     ObjEA37C *obj;
     s32 n;
     s32 h;
-    if (side == 1 && self[0x3094] != 0) {
+    if (side == 1 && ((MatchOptionsMenu *)self)->unk3094 != 0) {
         return;
     }
     e = (u8 *)MatchOptionsMenu_GetSidePane(self, side);
@@ -2181,7 +2176,7 @@ extern "C" void MatchOptionsMenu_RefreshSide(u8 *self, s32 side) {
         StretchFrame_SetInnerSize(*(void **)(e + 8), 128.0f, 30.0f);
     }
     ((ObjEA37C *)(e + 0x20))->v10(0);
-    if (self[0x3094] != 0) {
+    if (((MatchOptionsMenu *)self)->unk3094 != 0) {
         ((ObjEA37C *)((u8 *)MatchOptionsMenu_GetSidePane(self, 1) + 0x20))->v10(0);
     }
     if (MatchOptionsMenu_IsLeftHalfItem(n) != 0) {
@@ -2203,7 +2198,7 @@ extern "C" void MatchOptionsMenu_RefreshSide(u8 *self, s32 side) {
 
 /* Gets the base help graphic index of an option item. */
 s32 MatchOptionItem_GetHelpBase(void *arg0) {
-    return ((MatchOptionItem *)arg0)->unk20C;
+    return ((MatchOptionItem *)arg0)->option.unk20C;
 }
 
 #pragma push
@@ -2350,13 +2345,13 @@ extern "C" void MatchOptionsMenu_UpdateRumbleLock(void *arg0, int arg1) {
     int state = *(int *)((u8 *)entry + 4);
     VEA834Obj *obj = (VEA834Obj *)MatchOptionsMenu_FindItem(arg0, (void *)idx);
     if (Input_GetControllerType(arg1) == 2) {
-        ((VEA834Btn **)(((MatchOptionsMenu *)arg0)->obj309C))[idx]->vf10(1);
+        ((VEA834Btn **)(((MatchOptionsMenu *)arg0)->unk309C))[idx]->vf10(1);
         obj->vf80(0);
     } else if (state == 0 && PadManager_IsMotorEnabled((long)Engine_GetPad()) != 0) {
-        ((VEA834Btn **)(((MatchOptionsMenu *)arg0)->obj309C))[idx]->vf10(0);
+        ((VEA834Btn **)(((MatchOptionsMenu *)arg0)->unk309C))[idx]->vf10(0);
         obj->vf80(1);
     } else {
-        ((VEA834Btn **)(((MatchOptionsMenu *)arg0)->obj309C))[idx]->vf10(1);
+        ((VEA834Btn **)(((MatchOptionsMenu *)arg0)->unk309C))[idx]->vf10(1);
         obj->vf80(0);
     }
 }
@@ -2402,7 +2397,7 @@ extern "C" void MatchOptionsMenu_ScrollUp(void *self_, s32 idx, s32 flag) {
     o->v.v18(o->a200);
     Pane_SetRect(o->a120, lbl_1_bss_81E8);
     ScrollBar_SetPosition(o->c, n, 0);
-    if (((u8 *)self_)[0x3094]) {
+    if (((MatchOptionsMenu *)self_)->unk3094) {
         Obj_EA9AC *p = (Obj_EA9AC *)MatchOptionsMenu_GetSidePane(self_, 1);
         o->v.v18(p->a200);
         Pane_SetRect(p->a120, lbl_1_bss_81E8);
@@ -2454,7 +2449,7 @@ extern "C" void MatchOptionsMenu_ScrollDown(void *self_, s32 idx, s32 flag) {
     o->v.v18(o->a200);
     Pane_SetRect(o->a120, lbl_1_bss_81E8);
     ScrollBar_SetPosition(o->c, n, 0);
-    if (((u8 *)self_)[0x3094]) {
+    if (((MatchOptionsMenu *)self_)->unk3094) {
         Obj_EAB28 *p = (Obj_EAB28 *)MatchOptionsMenu_GetSidePane(self_, 1);
         o->v.v18(p->a200);
         Pane_SetRect(p->a120, lbl_1_bss_81E8);
@@ -2471,7 +2466,7 @@ extern "C" void MatchOptionsMenu_ScrollDown(void *self_, s32 idx, s32 flag) {
 #pragma inline_depth(0)
 /* Finds an option item widget by its identifier across both sides. */
 void *MatchOptionsMenu_FindItem(void *arg0, void *arg1) {
-    u8 *p = ((MatchOptionsMenu *)arg0)->obj2CD0;
+    u8 *p = (u8 *)&((MatchOptionsMenu *)arg0)->options2CD0;
     void *r;
     int i;
     for (i = 0; i < 2; i++) {
@@ -2512,25 +2507,25 @@ extern "C" void MatchOptionsMenu_SetItemValue(void *arg0, s32 arg1, void *arg2) 
 
 /* Saves a 25-byte backup copy of one side's match options inside the screen. */
 void MatchOptionsMenu_CopySideBackup(u8 *arg0, int arg1, void *arg2) {
-    MatchOptions_CopyBlock(arg0 + arg1 * 0x19 + 0x315C, arg2);
+    MatchOptions_CopyBlock(arg0 + arg1 * 0x19 + OFFSET_OF(MatchOptionsMenu, unk315C), arg2);
 }
 
 /* Copies a side's 25-byte match options block. */
 void MatchOptions_CopyBlock(u8 *dst, u8 *__restrict src) {
-    dst[0] = src[0]; dst[1] = src[1]; dst[2] = src[2]; dst[3] = src[3];
-    dst[4] = src[4]; dst[5] = src[5]; dst[6] = src[6]; dst[7] = src[7];
-    dst[8] = src[8]; dst[9] = src[9]; dst[10] = src[10]; dst[11] = src[11];
-    dst[12] = src[12]; dst[13] = src[13]; dst[14] = src[14]; dst[15] = src[15];
-    dst[16] = src[16]; dst[17] = src[17]; dst[18] = src[18]; dst[19] = src[19];
-    dst[20] = src[20]; dst[21] = src[21]; dst[22] = src[22]; dst[23] = src[23];
-    dst[24] = src[24];
+    ((MatchOptions *)dst)->unk0 = src[0]; ((MatchOptions *)dst)->unk1 = src[1]; ((MatchOptions *)dst)->unk2 = src[2]; ((MatchOptions *)dst)->cpuRuns = src[3];
+    ((MatchOptions *)dst)->runLevel = src[4]; ((MatchOptions *)dst)->cpuFields = src[5]; ((MatchOptions *)dst)->fieldLevel = src[6]; ((MatchOptions *)dst)->cpuBats = src[7];
+    ((MatchOptions *)dst)->batLevel = src[8]; ((MatchOptions *)dst)->cpuPitches = src[9]; ((MatchOptions *)dst)->pitchLevel = src[10]; ((MatchOptions *)dst)->cpuSubs = src[11];
+    ((MatchOptions *)dst)->swingHelp = src[12]; ((MatchOptions *)dst)->hidesLandingMark = src[13]; ((MatchOptions *)dst)->unkE = src[14]; ((MatchOptions *)dst)->unkF = src[15];
+    ((MatchOptions *)dst)->unk10 = src[16]; ((MatchOptions *)dst)->unk11 = src[17]; ((MatchOptions *)dst)->unk12 = src[18]; ((MatchOptions *)dst)->unk13 = src[19];
+    ((MatchOptions *)dst)->unk14 = src[20]; ((MatchOptions *)dst)->unk15 = src[21]; ((MatchOptions *)dst)->unk16 = src[22]; ((MatchOptions *)dst)->swingHelpLevel = src[23];
+    ((MatchOptions *)dst)->unk18 = src[24];
 }
 
 /* Copies the two controller-scheme option bytes into a side's backup. */
 void MatchOptionsMenu_CopyControlBackup(u8 *__restrict arg0, int arg1, u8 *__restrict arg2) {
     u8 *p = arg0 + arg1 * 0x19;
-    p[0x315C] = arg2[0];
-    p[0x315D] = arg2[1];
+    p[OFFSET_OF(MatchOptionsMenu, unk315C)] = arg2[0];
+    p[OFFSET_OF(MatchOptionsMenu, unk315C[0][1])] = arg2[1];
 }
 
 #pragma push
@@ -2711,19 +2706,19 @@ void MatchOptionsMenu_ApplySettings(void *arg0) {
 #pragma pop
 /* Initializes one side's option panel structure. */
 void *MatchOptionsPane_Create(void *arg0) {
-    Picture_Create(((MatchOptionsPane *)arg0)->obj20);
-    Pane_Create(((MatchOptionsPane *)arg0)->obj120);
-    Pane_Create(((MatchOptionsPane *)arg0)->obj200);
-    PictureList_Create(((MatchOptionsPane *)arg0)->obj2E0);
-    Slide_Create(((MatchOptionsPane *)arg0)->obj300);
-    OptionList_Create(((MatchOptionsPane *)arg0)->obj380);
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x8) = 0;
+    Picture_Create(&((MatchOptionsPane *)arg0)->picture);
+    Pane_Create(&((MatchOptionsPane *)arg0)->pane120);
+    Pane_Create(&((MatchOptionsPane *)arg0)->pane200);
+    PictureList_Create(((MatchOptionsPane *)arg0)->pictures);
+    Slide_Create(&((MatchOptionsPane *)arg0)->slide);
+    OptionList_Create(&((MatchOptionsPane *)arg0)->options);
+    ((MatchOptionsPane *)arg0)->unk10 = 0;
+    ((MatchOptionsPane *)arg0)->unk4 = 0;
+    ((MatchOptionsPane *)arg0)->unk8 = 0;
     ((MatchOptionsPane *)arg0)->unkC = 0;
     ((MatchOptionsPane *)arg0)->unk0 = 0;
-    ((MatchOptionsPane *)arg0)->unk398 = 0;
-    M2C_FIELD(arg0, s32 *, 0x39C) = 0;
+    ((MatchOptionsPane *)arg0)->canScrollUp = 0;
+    ((MatchOptionsPane *)arg0)->unk39C = 0;
     return arg0;
 }
 
@@ -2760,7 +2755,7 @@ extern "C" void MatchOptionsPane_Release(void *arg0) {
         }
         *(VObjDelEB740 **)((u8 *)&((MatchOptionsPane *)self)->unk39C) = 0;
     }
-    OptionList_Clear(((MatchOptionsPane *)self)->obj380);
+    OptionList_Clear(&((MatchOptionsPane *)self)->options);
 }
 #pragma cplusplus reset
 
@@ -2768,21 +2763,21 @@ extern "C" void MatchOptionsPane_Release(void *arg0) {
 #pragma dont_inline on
 /* Displays the selected option's help graphic in a side's help box. */
 extern "C" void MatchOptionsPane_SetHelpPicture(char *arg0, int arg1) {
-    ((fn_1_EB824_Sub *)(((MatchOptionsPane *)arg0)->obj20))->vf10(1);
-    Picture_SetAutoPos(arg0 + 0x20, 0);
-    Picture_Load(arg0 + 0x20, FILE_env_option, (s32)MatchOptionsMenu_GetHelpPicture(arg1));
+    ((fn_1_EB824_Sub *)(&((MatchOptionsPane *)arg0)->picture))->vf10(1);
+    Picture_SetAutoPos(arg0 + OFFSET_OF(MatchOptionsPane, picture), 0);
+    Picture_Load(arg0 + OFFSET_OF(MatchOptionsPane, picture), FILE_env_option, (s32)MatchOptionsMenu_GetHelpPicture(arg1));
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
 
 /* Gets the identifier of the option item directly below this one. */
 s32 MatchOptionItem_GetDownId(void *arg0) {
-    return ((MatchOptionItem *)arg0)->unkF4;
+    return ((MatchOptionItem *)arg0)->option.unkF4;
 }
 
 /* Gets the identifier of the option item directly above this one. */
 s32 MatchOptionItem_GetUpId(void *arg0) {
-    return ((MatchOptionItem *)arg0)->unkF0;
+    return ((MatchOptionItem *)arg0)->option.unkF0;
 }
 
 void fn_1_EB8A4(void) {
@@ -2802,7 +2797,7 @@ void fn_1_EB8B4(void) {
 
 /* Gets how many choices an option item cycles through. */
 int MatchOptionItem_GetChoiceCount(char *arg0) {
-    return ((MatchOptionItem *)arg0)->unk204;
+    return ((MatchOptionItem *)arg0)->option.unk204;
 }
 
 void MatchOptionItem_UpdateLayoutX(void *);
@@ -2831,7 +2826,7 @@ struct fn_1_EB8F4_Obj {
 #pragma dont_inline on
 /* Gets the option item to the right, blocking movement when in wide mode on the right side. */
 extern "C" s32 MatchOptionItem_GetRightId(fn_1_EB8F4_Obj *arg0) {
-    if (((MatchOptionItem *)arg0)->unk218 == 1 && arg0->vf88() != 0) {
+    if ((s32)((MatchOptionItem *)arg0)->unk218 == 1 && arg0->vf88() != 0) {
         return ((MatchOptionItem *)arg0)->unk21C;
     }
     return MatchOptionItem_GetBaseRightId(arg0);
@@ -2841,7 +2836,7 @@ extern "C" s32 MatchOptionItem_GetRightId(fn_1_EB8F4_Obj *arg0) {
 
 /* Gets the default option item to the right of this one. */
 s32 MatchOptionItem_GetBaseRightId(void *arg0) {
-    return ((MatchOptionItem *)arg0)->unkFC;
+    return ((MatchOptionItem *)arg0)->option.unkFC;
 }
 
 s32 MatchOptionItem_GetBaseLeftId(void *);
@@ -2870,7 +2865,7 @@ extern "C" s32 MatchOptionItem_GetLeftId(fn_1_EB958_Obj *arg0) {
 
 /* Gets the default option item to the left of this one. */
 s32 MatchOptionItem_GetBaseLeftId(void *arg0) {
-    return ((MatchOptionItem *)arg0)->unkF8;
+    return ((MatchOptionItem *)arg0)->option.unkF8;
 }
 
 /* Destroys a split-row option item widget. */

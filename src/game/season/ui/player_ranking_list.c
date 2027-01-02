@@ -1,5 +1,7 @@
 /* PlayerRankingList. Code from 0x58707C to 0x58801C of ovl_main. */
 #include "common.h"
+#include "game/season/q57_cc68_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -47,7 +49,7 @@ static inline int Q57C96C_EqVal(const Q57C96C_It *a, u8 *cont, u32 idx) {
 extern u8 *gGameState;
 static inline int Q57CC68_IsSpecial(u8 *arg0, void *p) {
     int flag = 0;
-    if (p == 0 && ((*(u32 *)(gGameState + 0x14C) >> 13) & 7) && arg0[0x16] != 0) {
+    if (p == 0 && ((*(u32 *)(gGameState + 0x14C) >> 13) & 7) && ((Q57CC68 *)arg0)->unk16 != 0) {
         flag = 1;
     }
     return flag;
@@ -369,12 +371,15 @@ public:
     virtual ~Part5871A8();
 };
 typedef struct PlayerRankingList {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ s32 unk4;
     /* 0008 */ u8 pad8[0xF50];
     /* 0F58 */ s32 unkF58;
     /* 0F5C */ s32 unkF5C;
-    /* 0F60 */ u8 padF60[0x380];
+    /* 0F60 */ u8 objF60[0x320];
+    /* 1280 */ Part5871A8 *unk1280[2];
+    /* 1288 */ Part5871A8 *unk1288[11];
+    /* 12B4 */ Part5871A8 *unk12B4[11];
     /* 12E0 */ u8 obj12E0[0x4];
 } PlayerRankingList;
 #pragma opt_common_subs off
@@ -385,8 +390,8 @@ extern "C" void *PlayerRankingList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Q57C96C_It it;
         Q57C96C_It end;
-        *(void **)self = ((u8 *)lbl_1_data_14C608);
-        for (NumberTextList_Begin(&it, (u32)(((PlayerRankingList *)self)->obj12E0)); NumberTextList_End(&end, self + 0x12E0), NumberTextIter_NotEqual(&it, &end); NumberTextIter_Next((s32 *)&it)) {
+        ((PlayerRankingList *)self)->vtable = ((u8 *)lbl_1_data_14C608);
+        for (NumberTextList_Begin(&it, (u32)(((PlayerRankingList *)self)->obj12E0)); NumberTextList_End(&end, self + OFFSET_OF(PlayerRankingList, obj12E0)), NumberTextIter_NotEqual(&it, &end); NumberTextIter_Next((s32 *)&it)) {
             if (*(Part5871A8 **)NumberTextIter_Get(&it) != 0) {
                 delete *(Part5871A8 **)NumberTextIter_Get(&it);
                 *(Part5871A8 **)NumberTextIter_Get(&it) = 0;
@@ -394,23 +399,23 @@ extern "C" void *PlayerRankingList_Destroy(void *arg0, s32 arg1) {
         }
         for (i = 0, off = 0; i < 11; i++, off += 4) {
             u8 *slot = self + off;
-            Part5871A8 *p = *(Part5871A8 **)(slot + 0x12B4);
+            Part5871A8 *p = ((PlayerRankingList *)slot)->unk12B4[0];
             if (p != 0) {
                 delete p;
                 slot = self + off;
-                *(Part5871A8 **)(slot + 0x12B4) = 0;
+                ((PlayerRankingList *)slot)->unk12B4[0] = 0;
             }
-            p = *(Part5871A8 **)(slot + 0x1288);
+            p = ((PlayerRankingList *)slot)->unk1288[0];
             if (p != 0) {
                 delete p;
-                *(Part5871A8 **)(self + off + 0x1288) = 0;
+                *(Part5871A8 **)(self + off + OFFSET_OF(PlayerRankingList, unk1288)) = 0;
             }
         }
         for (s32 i = 0, off = 0; i < 2; i++, off += 4) {
-            Part5871A8 *p = *(Part5871A8 **)(self + off + 0x1280);
+            Part5871A8 *p = *(Part5871A8 **)(self + off + OFFSET_OF(PlayerRankingList, unk1280));
             if (p != 0) {
                 delete p;
-                *(Part5871A8 **)(self + off + 0x1280) = 0;
+                *(Part5871A8 **)(self + off + OFFSET_OF(PlayerRankingList, unk1280)) = 0;
             }
         }
         NumberTextList_Destroy(((PlayerRankingList *)self)->obj12E0, -1);
@@ -790,7 +795,7 @@ void PlayerRankingList_WriteNumber(void *self, void *obj, s32 kind, u32 x) {
 
 void PlayerRankingList_CopyEntry();
 void PlayerRankingList_AppendPlayerRow(u8 *arg0) {
-    PlayerRankingList_CopyEntry(arg0 + ((PlayerRankingList *)arg0)->unkF58 * 8 + 0xF60);
+    PlayerRankingList_CopyEntry(((PlayerRankingList *)arg0)->objF60 + ((PlayerRankingList *)arg0)->unkF58 * 8);
     ((PlayerRankingList *)arg0)->unkF58 += 1;
 }
 
@@ -802,7 +807,7 @@ void PlayerRankingList_CopyEntry(void *arg0, void *__restrict arg1) {
 u16 PlayerRankingList_GetSelectedPlayer(u8 *arg0) {
     s32 ScrollListBase_GetIndex(void);
     if (((PlayerRankingList *)arg0)->unkF58 != 0) {
-        return *(u16 *)(arg0 + ScrollListBase_GetIndex() * 8 + 0xF60);
+        return *(u16 *)(((PlayerRankingList *)arg0)->objF60 + ScrollListBase_GetIndex() * 8);
     }
     return 0;
 }

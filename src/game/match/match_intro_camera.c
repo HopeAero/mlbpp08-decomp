@@ -700,7 +700,17 @@ void *MatchIntroCamera_Destroy(register void *arg0, s32 arg1) {
 }
 
 typedef struct MatchIntroCamera {
-    /* 0000 */ u8 pad0[0x3C];
+    /* 00 */ f32 unk0[4];
+    /* 10 */ f32 unk10;
+    /* 14 */ f32 unk14;
+    /* 18 */ f32 unk18;
+    /* 1C */ f32 unk1C;
+    /* 20 */ f32 unk20;
+    /* 24 */ f32 unk24;
+    /* 28 */ f32 unk28;
+    /* 2C */ f32 unk2C;
+    /* 30 */ f32 unk30;
+    u8 pad34[0x8];
     /* 003C */ u8 obj3C[0x44];
     /* 0080 */ u8 obj80[0x10];
     /* 0090 */ u8 obj90[0x14];
@@ -719,10 +729,10 @@ void MatchIntroCamera_StartOpening(void *p) {
     c[0] = 0.0f; c[1] = 50.0f; c[2] = 0.0f; c[3] = 1.0f;
     b[0] = 0.0f; b[1] = 700.0f; b[2] = -1200.0f; b[3] = 1.0f;
     a[0] = 0.0f; a[1] = -0.7f; a[2] = 0.0f; a[3] = 1.0f;
-    d[0x80 / 4] = c[0]; d[0x84 / 4] = c[1]; d[0x88 / 4] = c[2]; d[0x8C / 4] = c[3];
-    d[0x90 / 4] = b[0]; d[0x94 / 4] = b[1]; d[0x98 / 4] = b[2]; d[0x9C / 4] = b[3];
-    d[0xB0 / 4] = a[0]; d[0xB4 / 4] = a[1]; d[0xB8 / 4] = a[2]; d[0xBC / 4] = a[3];
-    d[0xA0 / 4] = 0.65f;
+    ((MatchIntroCamera *)d)->unk0[0x80 / 4] = c[0]; ((MatchIntroCamera *)d)->unk0[0x84 / 4] = c[1]; ((MatchIntroCamera *)d)->unk0[0x88 / 4] = c[2]; ((MatchIntroCamera *)d)->unk0[0x8C / 4] = c[3];
+    ((MatchIntroCamera *)d)->unk0[0x90 / 4] = b[0]; ((MatchIntroCamera *)d)->unk0[0x94 / 4] = b[1]; ((MatchIntroCamera *)d)->unk0[0x98 / 4] = b[2]; ((MatchIntroCamera *)d)->unk0[0x9C / 4] = b[3];
+    ((MatchIntroCamera *)d)->unk0[0xB0 / 4] = a[0]; ((MatchIntroCamera *)d)->unk0[0xB4 / 4] = a[1]; ((MatchIntroCamera *)d)->unk0[0xB8 / 4] = a[2]; ((MatchIntroCamera *)d)->unk0[0xBC / 4] = a[3];
+    ((MatchIntroCamera *)d)->unk0[0xA0 / 4] = 0.65f;
     ((MatchIntroCamera *)p)->unkC8 = 0;
     ((MatchIntroCamera *)p)->unkCC = 600;
     *(Tri323960 *)(((MatchIntroCamera *)p)->objD0) = (*(Tri323960 *)lbl_1_data_125A30);
@@ -773,22 +783,22 @@ void MatchIntroCamera_Apply(f32 *arg0, f32 *arg1) {
     f32 t;
     if (__ptmf_cmpr(((MatchIntroCamera *)arg0)->objD0, &(*(Tri323960 *)lbl_1_data_125A3C)) == 0) {
         RecordedCamera_Refresh(arg0);
-        t = arg0[12];
-        a[0] = arg0[4]; a[1] = arg0[5]; a[2] = arg0[6]; a[3] = arg0[7];
-        arg0[0x80 / 4] = a[0]; arg0[0x84 / 4] = a[1]; arg0[0x88 / 4] = a[2]; arg0[0x8C / 4] = a[3];
-        b[0] = arg0[8]; b[1] = arg0[9]; b[2] = arg0[10]; b[3] = arg0[11];
-        arg0[0x90 / 4] = b[0]; arg0[0x94 / 4] = b[1]; arg0[0x98 / 4] = b[2]; arg0[0x9C / 4] = b[3];
-        arg0[0xA0 / 4] = t;
+        t = ((MatchIntroCamera *)arg0)->unk30;
+        a[0] = ((MatchIntroCamera *)arg0)->unk10; a[1] = ((MatchIntroCamera *)arg0)->unk14; a[2] = ((MatchIntroCamera *)arg0)->unk18; a[3] = ((MatchIntroCamera *)arg0)->unk1C;
+        ((MatchIntroCamera *)arg0)->unk0[0x80 / 4] = a[0]; ((MatchIntroCamera *)arg0)->unk0[0x84 / 4] = a[1]; ((MatchIntroCamera *)arg0)->unk0[0x88 / 4] = a[2]; ((MatchIntroCamera *)arg0)->unk0[0x8C / 4] = a[3];
+        b[0] = ((MatchIntroCamera *)arg0)->unk20; b[1] = ((MatchIntroCamera *)arg0)->unk24; b[2] = ((MatchIntroCamera *)arg0)->unk28; b[3] = ((MatchIntroCamera *)arg0)->unk2C;
+        ((MatchIntroCamera *)arg0)->unk0[0x90 / 4] = b[0]; ((MatchIntroCamera *)arg0)->unk0[0x94 / 4] = b[1]; ((MatchIntroCamera *)arg0)->unk0[0x98 / 4] = b[2]; ((MatchIntroCamera *)arg0)->unk0[0x9C / 4] = b[3];
+        ((MatchIntroCamera *)arg0)->unk0[0xA0 / 4] = t;
     }
-    arg1[16] = arg0[0x80 / 4];
-    arg1[17] = arg0[0x84 / 4];
-    arg1[18] = arg0[0x88 / 4];
-    arg1[19] = arg0[0x8C / 4];
-    arg1[24] = arg0[0x90 / 4];
-    arg1[25] = arg0[0x94 / 4];
-    arg1[26] = arg0[0x98 / 4];
-    arg1[27] = arg0[0x9C / 4];
-    Camera_SetFov(arg1, arg0[0xA0 / 4]);
+    arg1[16] = ((MatchIntroCamera *)arg0)->unk0[0x80 / 4];
+    arg1[17] = ((MatchIntroCamera *)arg0)->unk0[0x84 / 4];
+    arg1[18] = ((MatchIntroCamera *)arg0)->unk0[0x88 / 4];
+    arg1[19] = ((MatchIntroCamera *)arg0)->unk0[0x8C / 4];
+    arg1[24] = ((MatchIntroCamera *)arg0)->unk0[0x90 / 4];
+    arg1[25] = ((MatchIntroCamera *)arg0)->unk0[0x94 / 4];
+    arg1[26] = ((MatchIntroCamera *)arg0)->unk0[0x98 / 4];
+    arg1[27] = ((MatchIntroCamera *)arg0)->unk0[0x9C / 4];
+    Camera_SetFov(arg1, ((MatchIntroCamera *)arg0)->unk0[0xA0 / 4]);
     Camera_SetChanged(arg1, 1);
 }
 
@@ -859,15 +869,15 @@ void MatchIntroCamera_StartRecorded(f32 *arg0, s32 arg1, Vec4f323834 *arg2) {
     Vec4f323834 v;
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
-    f32 *d = arg0 + 0x80 / 4;
-    f32 *s = arg0 + 0x10 / 4;
+    f32 *d = &((MatchIntroCamera *)arg0)->unk0[0x80 / 4];
+    f32 *s = &((MatchIntroCamera *)arg0)->unk0[0x10 / 4];
     f32 t;
     RecordedCamera_Start(arg0, arg1);
     v = *arg2;
-    arg0[0x50 / 4] = v.x; arg0[0x54 / 4] = v.y; arg0[0x58 / 4] = v.z; arg0[0x5C / 4] = v.w;
+    ((MatchIntroCamera *)arg0)->unk0[0x50 / 4] = v.x; ((MatchIntroCamera *)arg0)->unk0[0x54 / 4] = v.y; ((MatchIntroCamera *)arg0)->unk0[0x58 / 4] = v.z; ((MatchIntroCamera *)arg0)->unk0[0x5C / 4] = v.w;
     ((MatchIntroCamera *)arg0)->unkC8 = 0;
     ((MatchIntroCamera *)arg0)->unkCC = RecordedCamera_GetLength(arg0);
-    *(((MatchIntroCamera *)arg0)->obj3C) = 0;
+    ((MatchIntroCamera *)arg0)->obj3C[0] = 0;
     t = s[8];
     d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3];
     d[4] = s[4]; d[5] = s[5]; d[6] = s[6]; d[7] = s[7];
@@ -934,8 +944,8 @@ void MatchIntroCamera_UpdateLineupView(u8 *arg0) {
 void MatchIntroCamera_UpdateRecorded(f32 *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
-    f32 *d = arg0 + 0x80 / 4;
-    f32 *s = arg0 + 0x10 / 4;
+    f32 *d = &((MatchIntroCamera *)arg0)->unk0[0x80 / 4];
+    f32 *s = &((MatchIntroCamera *)arg0)->unk0[0x10 / 4];
     f32 t;
     RecordedCamera_Advance(arg0);
     t = s[8];

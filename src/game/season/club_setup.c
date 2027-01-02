@@ -1,5 +1,8 @@
 /* Season, Schedule and DeclineTrait. Code from 0x5FC0EC to 0x5FF6E0 of ovl_main. */
 #include "common.h"
+#include "game/season/schedule_data.h"
+#include "game/league/standings_calc_data.h"
+#include "game/season/season_state.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -753,7 +756,7 @@ extern u8 lbl_1_data_155618[24];
 void* StandingsCalc_Create(void* arg0) {
     void* result = arg0;
     StandingsCalc_CreateBase(result);
-    M2C_FIELD(result, void**, 0) = &lbl_1_data_155618;
+    ((StandingsCalc *)result)->vtable = &lbl_1_data_155618;
     return result;
 }
 
@@ -791,12 +794,15 @@ void *fn_1_5FC854(void *arg0) {
     return gTirednessRules;
 }
 
+typedef struct SeasonTirednessRules {
+    /* 0000 */ u8 *vtable;
+} SeasonTirednessRules;
 void* SeasonTirednessRules_Create(void* arg0) {
     void* result = arg0;
     u8* vtable;
     TirednessRules_Create(result);
     vtable = lbl_1_data_1563B0;
-    M2C_FIELD(result, u8**, 0) = vtable;
+    ((SeasonTirednessRules *)result)->vtable = vtable;
     return result;
 }
 
@@ -2296,69 +2302,69 @@ extern void* gSeasonState[];
 /* Gives the state of the season: date, year and marks. */
 void* Season_GetState(void) { return gSeasonState[0]; }
 
-void Season_SetOpened(s32 arg0) { ((struct { u8 pad[0xE]; u8 b : 1; u8 lo : 7; } *)gSeasonState[0])->b = arg0; }
+void Season_SetOpened(s32 arg0) { ((SeasonState *)gSeasonState[0])->opened = arg0; }
 
-u8 Season_IsOpened(void) { return ((struct { u8 pad[0xE]; u8 b : 1; u8 lo : 7; } *)gSeasonState[0])->b; }
+u8 Season_IsOpened(void) { return ((SeasonState *)gSeasonState[0])->opened; }
 
 void Season_SetDate(s16 arg0) { ((s16 **)gSeasonState)[0][3] = arg0; ((s16 **)gSeasonState)[0][2] = arg0; }
 
 /* Sets the number of the season. */
-void Season_SetYearIndex(s32 arg0) { ((u8 *)gSeasonState[0])[8] = arg0; }
+void Season_SetYearIndex(s32 arg0) { ((SeasonState *)gSeasonState[0])->yearIndex = arg0; }
 
 /* Goes on to the next year. */
-void Season_AdvanceYear(void) { ((u8 *)gSeasonState[0])[8] += 1; }
+void Season_AdvanceYear(void) { ((SeasonState *)gSeasonState[0])->yearIndex += 1; }
 
 /* Tells which season of the game it is; the first is 0. */
-s32 Season_GetYearIndex(void) { return ((s8 *)gSeasonState[0])[8]; }
+s32 Season_GetYearIndex(void) { return ((SeasonState *)gSeasonState[0])->yearIndex; }
 
-int Season_IsYearIndex(s32 arg0) { return arg0 == (s8)((u8 *)gSeasonState[0])[8]; }
+int Season_IsYearIndex(s32 arg0) { return arg0 == ((SeasonState *)gSeasonState[0])->yearIndex; }
 
 /* Tells the year with two digits. */
-s32 Season_GetShortYear(void) { return (s8)((u8 *)gSeasonState[0])[8] + 8; }
+s32 Season_GetShortYear(void) { return ((SeasonState *)gSeasonState[0])->yearIndex + 8; }
 
 /* Changes today's date. */
-void Season_SetToday(s32 arg0) { *(s16 *)((u8 *)gSeasonState[0] + 4) = arg0; }
+void Season_SetToday(s32 arg0) { ((SeasonState *)gSeasonState[0])->today = arg0; }
 
 /* Tells today's date as a day of the year. */
-u16 Season_GetToday(void) { return *(u16 *)((u8 *)gSeasonState[0] + 4); }
+u16 Season_GetToday(void) { return ((SeasonState *)gSeasonState[0])->today; }
 
 /* Notes how many playoff matches there are today. */
-void Postseason_SetGamesToday(s32 arg0) { ((u8 *)gSeasonState[0])[9] = arg0; }
+void Postseason_SetGamesToday(s32 arg0) { ((SeasonState *)gSeasonState[0])->playoffGamesToday = arg0; }
 
 /* Tells how many playoff matches there are today. */
-u8 Postseason_GetGamesToday(void) { return ((u8 *)gSeasonState[0])[9]; }
+u8 Postseason_GetGamesToday(void) { return ((SeasonState *)gSeasonState[0])->playoffGamesToday; }
 
 /* Notes which game of the day the user plays. */
-void Season_SetTodaysGameSlot(s8 arg0) { ((u8 *)gSeasonState[0])[0xA] = arg0; }
+void Season_SetTodaysGameSlot(s8 arg0) { ((SeasonState *)gSeasonState[0])->todaysGameSlot = arg0; }
 
-s32 Season_GetTodaysGameSlot(void) { return ((u8 *)gSeasonState[0])[0xA]; }
+s32 Season_GetTodaysGameSlot(void) { return ((SeasonState *)gSeasonState[0])->todaysGameSlot; }
 
-void fn_1_5FF624(void *arg0) { *(void **)gSeasonState[0] = arg0; }
+void fn_1_5FF624(void *arg0) { ((SeasonState *)gSeasonState[0])->unk0 = arg0; }
 
-void *fn_1_5FF634(void) { return *(void **)gSeasonState[0]; }
+void *fn_1_5FF634(void) { return ((SeasonState *)gSeasonState[0])->unk0; }
 
 /* Tells whether the user's magic number was lit yesterday. */
-u8 Season_WasMagicNumberLit(void) { return ((u8 *)gSeasonState[0])[0xD] & 1; }
+u8 Season_WasMagicNumberLit(void) { return ((SeasonState *)gSeasonState[0])->magicNumberLit; }
 
 /* Notes whether the user's magic number is lit. */
-void Season_SetMagicNumberLit(u8 arg0) { ((struct { u8 pad[0xD]; u8 hi : 7; u8 b : 1; } *)gSeasonState[0])->b = arg0; }
+void Season_SetMagicNumberLit(u8 arg0) { ((SeasonState *)gSeasonState[0])->magicNumberLit = arg0; }
 
 /* Tells how many times the user's magic number has lit this year. */
-u8 Season_GetMagicTimes(void) { return ((u8 *)gSeasonState[0])[0xB]; }
+u8 Season_GetMagicTimes(void) { return ((SeasonState *)gSeasonState[0])->magicTimes; }
 
 /* Notes how many times the user's magic number has lit. */
-void Season_SetMagicTimes(s8 arg0) { ((u8 *)gSeasonState[0])[0xB] = arg0; }
+void Season_SetMagicTimes(s8 arg0) { ((SeasonState *)gSeasonState[0])->magicTimes = arg0; }
 
 /* Gives the date of the first interleague game. */
-u8 Season_GetInterleagueDay(void) { return ((u8 *)gSeasonState[0])[0xC]; }
+u8 Season_GetInterleagueDay(void) { return ((SeasonState *)gSeasonState[0])->interleagueDay; }
 
-void Season_SetInterleagueDay(s8 arg0) { ((u8 *)gSeasonState[0])[0xC] = arg0; }
+void Season_SetInterleagueDay(s8 arg0) { ((SeasonState *)gSeasonState[0])->interleagueDay = arg0; }
 
 /* Notes the city where the user's team is. */
-void Travel_SetPlace(void *arg0) { ((struct { u8 pad[0xC]; u32 a : 8; u32 f : 7; u32 b : 17; } *)gSeasonState[0])->f = (u32)arg0; }
+void Travel_SetPlace(void *arg0) { ((SeasonState *)gSeasonState[0])->travelPlace = (u32)arg0; }
 
 /* Gives the city where the user's team is. */
-s32 Travel_GetPlace(void) { return ((struct { u8 pad[0xC]; u32 a : 8; s32 f : 7; u32 b : 17; } *)gSeasonState[0])->f; }
+s32 Travel_GetPlace(void) { return ((SeasonState *)gSeasonState[0])->travelPlace; }
 
 #pragma dont_inline off
 #pragma cplusplus on

@@ -1,5 +1,13 @@
 /* ControlMenu and ControllerNotice. Code from 0x2B0878 to 0x2B32B8 of ovl_main. */
 #include "common.h"
+#include "game/menu/controller_notice_data.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/match/game_state.h"
+#include "game/quick_play/mini_match_state.h"
+#define ScreenBase CommonScreenBase /* this file has a class of this name */
+#include "game/ui/screen_types.h"
+#undef ScreenBase
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -97,8 +105,8 @@ extern void Fade_CoverWith(s32, s32, s32, s32);
 extern MatchState *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (((u8 *)gMatch)[i * 0x18 + 0x1DF38] == 0xFF) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].state != 0) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].step >= 2) return 1;
     return 0;
 }
 
@@ -561,26 +569,29 @@ extern "C" void *ControlMenu_Create(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 typedef struct ControlMenu {
-    /* 0000 */ u8 pad0[0x2938];
+    /* 0000 */ MenuScreen menu;
     /* 2938 */ void *unk2938;
     /* 293C */ u8 pad293C[0x4];
     /* 2940 */ u8 obj2940[0x1C0];
     /* 2B00 */ void *unk2B00;
     /* 2B04 */ u8 pad2B04[0x8];
     /* 2B0C */ void *unk2B0C;
-    /* 2B10 */ u8 pad2B10[0x50];
+    /* 2B10 */ u8 pad2B10[0x40];
+    /* 2B50 */ void *unk2B50[4];
     /* 2B60 */ u8 obj2B60[0x300];
     /* 2E60 */ u8 obj2E60[0x300];
     /* 3160 */ u8 obj3160[0x300];
     /* 3460 */ u8 obj3460[0x300];
     /* 3760 */ u8 obj3760[0x300];
-    /* 3A60 */ u8 obj3A60[0x100];
-    /* 3B60 */ u8 obj3B60[0x100];
-    /* 3C60 */ u8 obj3C60[0x10C];
-    /* 3D6C */ u8 obj3D6C[0x24];
-    /* 3D90 */ u8 obj3D90[0xE0];
-    /* 3E70 */ u8 obj3E70[0x4];
+    /* 3A60 */ u8 obj3A60[0x30C];
+    /* 3D6C */ SlideGroup slides;
+    /* 3D88 */ u8 pad3D88[0x8];
+    /* 3D90 */ Pane pane;
+    /* 3E6C */ u8 pad3E6C[0x4];
+    /* 3E70 */ u8 quad[0x100];
+    /* 3F70 */ u8 pad3F70[0x40];
 } ControlMenu;
+
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma opt_propagation off
@@ -608,7 +619,7 @@ extern "C" void *ControlMenu_Destroy(void *arg0, s32 arg1) {
     s32 j;
     if (arg0 != 0) {
         *(void **)self = ((u8 *)lbl_1_data_6F628);
-        Screen_DetachNode(((ControlMenu *)self)->obj3D90);
+        Screen_DetachNode(&((ControlMenu *)self)->pane);
         for (i = 0, rowOff = 0, off = 0, none1 = 0; i < 2; i++, rowOff += 0xC, off += 4) {
             row = (u8 *)(rowOff + (u32)self);
             for (j = 0, columnOff = 0; j < 3; j++, columnOff += 4) {
@@ -617,30 +628,30 @@ extern "C" void *ControlMenu_Destroy(void *arg0, s32 arg1) {
                     *(Del28276C **)((u8 *)(columnOff + (u32)row) + 0x2B00) = none1;
                 }
             }
-            if (*(Del28276C **)(self + off + 0x3F70)) {
-                delete *(Del28276C **)(self + off + 0x3F70);
-                *(Del28276C **)(self + off + 0x3F70) = none1;
+            if (*(Del28276C **)(self + off + OFFSET_OF(ControlMenu, quad[256]))) {
+                delete *(Del28276C **)(self + off + OFFSET_OF(ControlMenu, quad[256]));
+                *(Del28276C **)(self + off + OFFSET_OF(ControlMenu, quad[256])) = none1;
             }
         }
         for (k = 0, slotOff = 0, none2 = 0; k < 2; k++, slotOff += 4) {
             slot = self + slotOff;
-            if (*(Del28276C **)(slot + 0x2B50)) {
-                if (*(Del28276C **)(slot + 0x2B50)) {
-                    delete *(Del28276C **)(slot + 0x2B50);
+            if (*(Del28276C **)(slot + OFFSET_OF(ControlMenu, unk2B50))) {
+                if (*(Del28276C **)(slot + OFFSET_OF(ControlMenu, unk2B50))) {
+                    delete *(Del28276C **)(slot + OFFSET_OF(ControlMenu, unk2B50));
                     slot = self + slotOff;
-                    *(Del28276C **)(slot + 0x2B50) = none2;
+                    *(Del28276C **)(slot + OFFSET_OF(ControlMenu, unk2B50)) = none2;
                 }
             }
-            if (*(Del28276C **)(slot + 0x3D60)) {
-                if (*(Del28276C **)(slot + 0x3D60)) {
-                    delete *(Del28276C **)(slot + 0x3D60);
-                    *(Del28276C **)(self + slotOff + 0x3D60) = none2;
+            if (*(Del28276C **)(slot + OFFSET_OF(ControlMenu, obj3A60[768]))) {
+                if (*(Del28276C **)(slot + OFFSET_OF(ControlMenu, obj3A60[768]))) {
+                    delete *(Del28276C **)(slot + OFFSET_OF(ControlMenu, obj3A60[768]));
+                    *(Del28276C **)(self + slotOff + OFFSET_OF(ControlMenu, obj3A60[768])) = none2;
                 }
             }
         }
-        Quad_Destroy(((ControlMenu *)self)->obj3E70, -1);
-        Pane_Destroy(((ControlMenu *)self)->obj3D90, -1);
-        SlideGroup_Destroy(((ControlMenu *)self)->obj3D6C, -1);
+        Quad_Destroy(((ControlMenu *)self)->quad, -1);
+        Pane_Destroy(&((ControlMenu *)self)->pane, -1);
+        SlideGroup_Destroy(&((ControlMenu *)self)->slides, -1);
         __destroy_arr(((ControlMenu *)self)->obj3A60, (void *)Picture_Destroy, 0x100, 3);
         __destroy_arr(((ControlMenu *)self)->obj3760, (void *)Picture_Destroy, 0x100, 3);
         __destroy_arr(((ControlMenu *)self)->obj3460, (void *)Picture_Destroy, 0x100, 3);
@@ -1311,8 +1322,8 @@ extern "C" void ControlMenu_SaveOptions(void *arg0) {
     DeviceScreen *self = (DeviceScreen *)arg0;
     s8 *team[2];
     s32 i;
-    team[0] = (s8 *)(gGameState + 0x22);
-    team[1] = (s8 *)(gGameState + 0x3B);
+    team[0] = (s8 *)((GameState *)gGameState)->options;
+    team[1] = (s8 *)&((GameState *)gGameState)->options[1];
     for (i = 0; i < 2; i++) {
         if (self->choice3[i] == 0) {
             team[i][2] = 0;
@@ -1330,15 +1341,15 @@ extern "C" void ControlMenu_SaveOptions(void *arg0) {
             team[i][1] = 1;
         }
     }
-    switch (gGameState[0xD]) {
+    switch (((GameState *)gGameState)->mode) {
         case 0:
-            if (gGameState[0xE] != 2) {
-                gGameState[0x54] = gGameState[0x22];
-                gGameState[0x56] = gGameState[0x24];
+            if (((GameState *)gGameState)->players != 2) {
+                ((GameState *)gGameState)->customOptions[0].unk0 = ((GameState *)gGameState)->options[0].unk0;
+                ((GameState *)gGameState)->customOptions[0].unk2 = ((GameState *)gGameState)->options[0].unk2;
             }
-            if (gGameState[0xE] == 1) {
-                gGameState[0x6D] = gGameState[0x3B];
-                gGameState[0x6F] = gGameState[0x3D];
+            if (((GameState *)gGameState)->players == 1) {
+                ((GameState *)gGameState)->customOptions[1].unk0 = ((GameState *)gGameState)->options[1].unk0;
+                ((GameState *)gGameState)->customOptions[1].unk2 = ((GameState *)gGameState)->options[1].unk2;
             }
             Match_ApplyPlaySettings();
             break;
@@ -1359,7 +1370,7 @@ extern "C" void ControlMenu_SaveOptions(void *arg0) {
                 MATCH_FLAGS = MATCH_FLAGS & ~4u;
             }
             if (MATCH_FLAGS != self->owner) {
-                gGameState[0x17] = 1;
+                ((GameState *)gGameState)->unk17 = 1;
             }
             Match_ApplyPlaySettings();
             break;
@@ -1368,9 +1379,9 @@ extern "C" void ControlMenu_SaveOptions(void *arg0) {
             Match_ApplyPlaySettings();
             break;
         case 4:
-            lbl_1_bss_E7B0[4] = gGameState[0x22];
-            lbl_1_bss_E7B0[6] = gGameState[0x24];
-            lbl_1_bss_E7B0[5] = gGameState[0x23];
+            lbl_1_bss_E7B0[4] = ((GameState *)gGameState)->options[0].unk0;
+            lbl_1_bss_E7B0[6] = ((GameState *)gGameState)->options[0].unk2;
+            lbl_1_bss_E7B0[5] = ((GameState *)gGameState)->options[0].unk1;
             Match_ApplyPlaySettings();
             break;
     }
@@ -1395,16 +1406,16 @@ extern "C" void ControlMenu_TestRumble(void *arg0, f32 arg1, f32 arg2, s32 arg3,
 
 /* Clears the movement of the panels before a new one. */
 void ControlMenu_ResetSlide(char *arg0, s32 arg1) {
-    SlideGroup_ShowAll(((ControlMenu *)arg0)->obj3D6C);
-    SlideGroup_Reset(arg0 + 0x3d6c);
+    SlideGroup_ShowAll(&((ControlMenu *)arg0)->slides);
+    SlideGroup_Reset(arg0 + OFFSET_OF(ControlMenu, slides));
 }
 
 #pragma cplusplus on
 /* Starts to slide a panel in or out. */
 extern "C" void ControlMenu_StartSlide(char *arg0, s32 arg1, VDelObj *arg2, s32 arg3) {
     arg2->vf10(1);
-    SlideGroup_AddFullScreen(((ControlMenu *)arg0)->obj3D6C, arg2);
-    SlideGroup_Start(arg0 + 0x3D6C, arg2, arg1, arg3, 0, 5);
+    SlideGroup_AddFullScreen(&((ControlMenu *)arg0)->slides, arg2);
+    SlideGroup_Start(arg0 + OFFSET_OF(ControlMenu, slides), arg2, arg1, arg3, 0, 5);
 }
 
 #pragma cplusplus on
@@ -1440,18 +1451,18 @@ void ControlMenu_UpdateConnected(void * self_, int idx_) {
     s32 i;
     u8 * self = (u8 *)self_;
     s32 idx = (s32)idx_;
-    if (self[0x3F79] == 0) {
+    if (((ControlMenu *)self)->quad[265] == 0) {
         
         for (i = 0; i < 3; i++) {
-            ((V2B3060 *)(self + 0x3A60 + i * 0x100))->vf10(1);
+            ((V2B3060 *)(self + OFFSET_OF(ControlMenu, obj3A60) + i * 0x100))->vf10(1);
         }
         if (MergedPad_GetDeviceKind(PadManager_GetMergedPad((s32)Engine_GetPad(), 0)) == 3) {
-            ((V2B3060 *)(((ControlMenu *)self)->obj3B60))->vf10(0);
+            ((V2B3060 *)(((ControlMenu *)self)->obj3A60 + 256))->vf10(0);
         } else if (MergedPad_GetDeviceKind(PadManager_GetMergedPad((s32)Engine_GetPad(), 0)) == 2) {
             ((V2B3060 *)(((ControlMenu *)self)->obj3A60))->vf10(0);
         }
         if (MergedPad_IsGcPadConnected(PadManager_GetMergedPad((s32)Engine_GetPad(), 0))) {
-            ((V2B3060 *)(((ControlMenu *)self)->obj3C60))->vf10(0);
+            ((V2B3060 *)(((ControlMenu *)self)->obj3A60 + 512))->vf10(0);
         }
     } else {
         
@@ -1472,7 +1483,7 @@ void ControlMenu_UpdateConnected(void * self_, int idx_) {
 
 /* Darkens the panel of a controller, or not. */
 extern "C" void ControllerNotice_SetDisabled(void *arg0) {
-    ((VObj2809DC *)((u8 *)arg0 + 0x1140))->vf10();
+    ((VObj2809DC *)((u8 *)arg0 + OFFSET_OF(ControllerNotice, picture1140)))->vf10();
 }
 
 #pragma use_lmw_stmw on

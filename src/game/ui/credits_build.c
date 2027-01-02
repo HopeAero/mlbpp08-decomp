@@ -1,5 +1,8 @@
 /* CreditsScreen, CreditsDaylight and SET. Code from 0x2B917C to 0x2BB170 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/quick_play/mini_match_state.h"
+#include "game/ui/credits_daylight_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -98,8 +101,8 @@ struct VDelObj {
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].state != 0) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].step >= 2) return 1;
     return 0;
 }
 
@@ -425,34 +428,34 @@ extern "C" void CreditsScreen_Build(u8 *self) {
     Math_ClearVec4(&up);
     Screen_Build(self);
     CreditsScreen_LoadTimeline(self);
-    Screen_AttachNode(self + 0x2930, GameRoot_GetScreenLayer());
+    Screen_AttachNode(&((CreditsScreen *)self)->scene2930, GameRoot_GetScreenLayer());
     CreditsScreen_BuildLights(self, 0x35);
-    SET_2B917C(self + 0x3AF0, t0, -12.6f, 16.2f, 214.0f);
+    SET_2B917C(((CreditsScreen *)self)->obj3AF0, t0, -12.6f, 16.2f, 214.0f);
     SET_2B917C(&target, t1, -12.6f, 16.2f, 1.0f);
     SET_2B917C(&up, t2, 0.0f, 1.0f, 0.0f);
-    Screen_AttachNode(self + 0x2A30, self + 0x2930);
-    Camera_SetLookAt(self + 0x2A30, self + 0x3AF0, &target, &up);
+    Screen_AttachNode(&((CreditsScreen *)self)->camera2A30, self + OFFSET_OF(CreditsScreen, scene2930));
+    Camera_SetLookAt(self + OFFSET_OF(CreditsScreen, camera2A30), self + OFFSET_OF(CreditsScreen, obj3AF0), &target, &up);
     SET_2B917C(&eye, t3, -12.6f, 16.2f, 214.0f);
     SET_2B917C(&target, t4, -12.6f, 16.2f, 1.0f);
     SET_2B917C(&up, t5, 0.0f, 1.0f, 0.0f);
-    Screen_AttachNode(self + 0x2CF0, self + 0x2930);
-    Camera_SetLookAt(self + 0x2CF0, &eye, &target, &up);
-    Screen_AttachNode(self + 0x2FB0, GameRoot_GetScreenLayer());
-    Screen_AttachNode(self + 0x30B0, self + 0x2FB0);
+    Screen_AttachNode(&((CreditsScreen *)self)->camera2CF0, self + OFFSET_OF(CreditsScreen, scene2930));
+    Camera_SetLookAt(self + OFFSET_OF(CreditsScreen, camera2CF0), &eye, &target, &up);
+    Screen_AttachNode(&((CreditsScreen *)self)->scene2FB0, GameRoot_GetScreenLayer());
+    Screen_AttachNode(&((CreditsScreen *)self)->camera30B0, self + OFFSET_OF(CreditsScreen, scene2FB0));
     SET_2B917C(&eye, t6, 0.0f, 50.0f, 400.0f);
     SET_2B917C(&target, t7, 0.0f, 50.0f, -2000.0f);
     SET_2B917C(&up, t8, 0.0f, 1.0f, 0.0f);
-    Camera_SetLookAt(self + 0x30B0, &eye, &target, &up);
-    Screen_AttachNode(self + 0x3370, self + 0x2A30);
-    Screen_AttachNode(self + 0x3550, self + 0x2A30);
-    Screen_AttachNode(self + 0x3460, self + 0x2CF0);
-    Screen_AttachNode(self + 0x3640, self + 0x2CF0);
-    Screen_AttachNode(self + 0x3730, self + 0x2CF0);
-    Screen_AttachNode(self + 0x3820, self + 0x30B0);
-    Screen_AttachNode(self + 0x3910, self + 0x30B0);
-    CreditsScreen_BuildSky(self, self + 0x3B00);
+    Camera_SetLookAt(self + OFFSET_OF(CreditsScreen, camera30B0), &eye, &target, &up);
+    Screen_AttachNode(&((CreditsScreen *)self)->node3370, self + OFFSET_OF(CreditsScreen, camera2A30));
+    Screen_AttachNode(((CreditsScreen *)self)->node3550, self + OFFSET_OF(CreditsScreen, camera2A30));
+    Screen_AttachNode(&((CreditsScreen *)self)->node3460, self + OFFSET_OF(CreditsScreen, camera2CF0));
+    Screen_AttachNode(&((CreditsScreen *)self)->node3550[1], self + OFFSET_OF(CreditsScreen, camera2CF0));
+    Screen_AttachNode(&((CreditsScreen *)self)->node3730, self + OFFSET_OF(CreditsScreen, camera2CF0));
+    Screen_AttachNode(&((CreditsScreen *)self)->node3820, self + OFFSET_OF(CreditsScreen, camera30B0));
+    Screen_AttachNode(&((CreditsScreen *)self)->pane, self + OFFSET_OF(CreditsScreen, camera30B0));
+    CreditsScreen_BuildSky(self, ((CreditsScreen *)self)->quad);
     CreditsScreen_BuildShade(self);
-    ((void (*)(void *, void *, void *))CreditsScreen_PlaceGlobe)(self, self + 0x55F10, self + 0x3460);
+    ((void (*)(void *, void *, void *))CreditsScreen_PlaceGlobe)(self, &((CreditsScreen *)self)->creditsModel, self + OFFSET_OF(CreditsScreen, node3460));
     switch (Scene_GetPrevious(Scene_GetManager())) {
         case 0x197:
             CreditsScreen_BuildBatter(self, 2, ((CreditsScreen *)self)->unk56248);
@@ -468,8 +471,8 @@ extern "C" void CreditsScreen_Build(u8 *self) {
     ((void (*)(void *))fn_1_2B9774)(self);
     CreditsScreen_BuildTitle(self);
     CreditsScreen_BuildBands(self);
-    CreditsDaylight_SetHour(self + 0x51A04, 7.0f);
-    CreditsDaylight_SetSpeed(self + 0x51A04, 0.0f);
+    CreditsDaylight_SetHour(&((CreditsScreen *)self)->creditsDaylight, 7.0f);
+    CreditsDaylight_SetSpeed(self + OFFSET_OF(CreditsScreen, creditsDaylight), 0.0f);
     VIEnableDimming(0);
     Screen_SetState(self, 5);
 }
@@ -477,11 +480,11 @@ extern "C" void CreditsScreen_Build(u8 *self) {
 #pragma cplusplus reset
 
 void CreditsDaylight_SetHour(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 8) = 3600.0f * farg0;
+    ((CreditsDaylight *)arg0)->time = 3600.0f * farg0;
 }
 
 void CreditsDaylight_SetSpeed(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 4) = farg0;
+    ((CreditsDaylight *)arg0)->speed = farg0;
 }
 
 extern u32 lbl_1_data_72750[];
@@ -489,10 +492,10 @@ void CreditsScreen_LoadTimeline(u8 *self) {
     u8 *p;
     u32 i;
     ((CreditsScreen *)self)->unk560A0 = FileData_GetAddress(FILE_env_credit_animetion, 0x40005864);
-    memset(self + 0x560B8, 0, 0x64);
+    memset(((CreditsScreen *)self)->unk560B8, 0, 0x64);
     p = self;
     for (i = 0; i < 0x2C; i++, p += 4) {
-        *(void **)(p + 0x560B8) = FileData_GetAddress(FILE_env_credit_animetion, lbl_1_data_72750[i]);
+        ((CreditsScreen *)self)->unk560B8[i] = FileData_GetAddress(FILE_env_credit_animetion, lbl_1_data_72750[i]);
     }
     ((CreditsScreen *)self)->unk560AC = FileData_GetAddress(FILE_env_credit_animetion, 0x400054E0);
     ((CreditsScreen *)self)->unk560B0 = FileData_GetAddress(FILE_env_credit_animetion, 0x40005608);
@@ -520,7 +523,7 @@ extern "C" void CreditsScreen_BuildSky(u8 *self, u8 *o) {
     v.v[1] = 0.0f;
     v.v[2] = Layout_GetWidth();
     v.v[3] = Layout_GetHeight();
-    Screen_AttachNode(o, self + 0x3370);
+    Screen_AttachNode(o, &((CreditsScreen *)self)->node3370);
     Pane_SetClipping(o, 1);
     Quad_SetRect(o, &v);
     Pane_SetX(o, 0.0f);
@@ -542,14 +545,14 @@ extern "C" int Surf_Create(int, u32 *, int, u32 *, int);
 extern "C" void CreditsScreen_BuildTitle(u8 *arg0) {
     ((CreditsScreen *)arg0)->unk3D00 = (u32)FileData_LoadTexture(FILE_env_credit, 0x40076F80);
     ((CreditsScreen *)arg0)->unk3D04 = (u32)FileData_LoadPalette(FILE_env_credit, 0x400871C0);
-    ((CreditsScreen *)arg0)->surf = Surf_Create(1, (u32 *)(arg0 + 0x3D00), 1, (u32 *)(arg0 + 0x3D04), 1);
+    ((CreditsScreen *)arg0)->surf = Surf_Create(1, (u32 *)(arg0 + OFFSET_OF(CreditsScreen, unk3D00)), 1, (u32 *)(arg0 + OFFSET_OF(CreditsScreen, unk3D04)), 1);
     Picture_SetPieceArea((void *)(((CreditsScreen *)arg0)->surf), 0, 0, 0, 0, 0x200, 0x50, 0);
-    Screen_AttachNode(arg0 + 0x3C00, arg0 + 0x3910);
-    Node_SetDrawPass(arg0 + 0x3C00, 9);
-    Pane_SetRoot(arg0 + 0x3C00, 0);
-    Picture_SetData(arg0 + 0x3C00, (void *)fn_1_B9BC8((void *)(((CreditsScreen *)arg0)->surf)));
-    Pane_SetY(arg0 + 0x3C00, (f32)((Layout_GetHeight() - 0x50) / 2));
-    ((VObj2B485C *)(arg0 + 0x3C00))->vf10(0);
+    Screen_AttachNode(((CreditsScreen *)arg0)->quad + 256, &((CreditsScreen *)arg0)->pane);
+    Node_SetDrawPass(arg0 + OFFSET_OF(CreditsScreen, quad[256]), 9);
+    Pane_SetRoot(arg0 + OFFSET_OF(CreditsScreen, quad[256]), 0);
+    Picture_SetData(arg0 + OFFSET_OF(CreditsScreen, quad[256]), (void *)fn_1_B9BC8((void *)(((CreditsScreen *)arg0)->surf)));
+    Pane_SetY(arg0 + OFFSET_OF(CreditsScreen, quad[256]), (f32)((Layout_GetHeight() - 0x50) / 2));
+    ((VObj2B485C *)(arg0 + OFFSET_OF(CreditsScreen, quad[256])))->vf10(0);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -566,17 +569,17 @@ extern "C" void CreditsScreen_BuildShade(u8 *self) {
     v.v[1] = 0.0f;
     v.v[2] = Layout_GetWidth();
     v.v[3] = Layout_GetHeight();
-    Screen_AttachNode(self + 0x59C90, self + 0x3910);
-    Pane_SetClipping(self + 0x59C90, 1);
-    Quad_SetRect(self + 0x59C90, &v);
-    Pane_SetX(self + 0x59C90, 0.0f);
-    Pane_SetY(self + 0x59C90, 0.0f);
-    Quad_SetCornerColor(self + 0x59C90, 0, Math_SetFourFloats(&c0, 0.0f, 0.0f, 0.0f, 1.0f));
-    Quad_SetCornerColor(self + 0x59C90, 1, Math_SetFourFloats(&c1, 0.0f, 0.0f, 0.0f, 1.0f));
-    Quad_SetCornerColor(self + 0x59C90, 2, Math_SetFourFloats(&c2, 0.0f, 0.0f, 0.0f, 1.0f));
-    Quad_SetCornerColor(self + 0x59C90, 3, Math_SetFourFloats(&c3, 0.0f, 0.0f, 0.0f, 1.0f));
-    ((C2B9890 *)(self + 0x59C90))->v10(1);
-    Node_SetDrawPass(self + 0x59C90, 9);
+    Screen_AttachNode(&((CreditsScreen *)self)->creditsShade, &((CreditsScreen *)self)->pane);
+    Pane_SetClipping(self + OFFSET_OF(CreditsScreen, creditsShade), 1);
+    Quad_SetRect(self + OFFSET_OF(CreditsScreen, creditsShade), &v);
+    Pane_SetX(self + OFFSET_OF(CreditsScreen, creditsShade), 0.0f);
+    Pane_SetY(self + OFFSET_OF(CreditsScreen, creditsShade), 0.0f);
+    Quad_SetCornerColor(self + OFFSET_OF(CreditsScreen, creditsShade), 0, Math_SetFourFloats(&c0, 0.0f, 0.0f, 0.0f, 1.0f));
+    Quad_SetCornerColor(self + OFFSET_OF(CreditsScreen, creditsShade), 1, Math_SetFourFloats(&c1, 0.0f, 0.0f, 0.0f, 1.0f));
+    Quad_SetCornerColor(self + OFFSET_OF(CreditsScreen, creditsShade), 2, Math_SetFourFloats(&c2, 0.0f, 0.0f, 0.0f, 1.0f));
+    Quad_SetCornerColor(self + OFFSET_OF(CreditsScreen, creditsShade), 3, Math_SetFourFloats(&c3, 0.0f, 0.0f, 0.0f, 1.0f));
+    ((C2B9890 *)(self + OFFSET_OF(CreditsScreen, creditsShade)))->v10(1);
+    Node_SetDrawPass(self + OFFSET_OF(CreditsScreen, creditsShade), 9);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -605,8 +608,8 @@ extern "C" void CreditsScreen_BuildBands(u8 *self) {
     area[2].v[2] = Layout_GetWidth();
     area[2].v[3] = Layout_GetHeight();
     for (i = 0; i < 3; i++) {
-        u8 *panel = self + 0x59DD0 + i * 0x100;
-        Screen_AttachNode(panel, self + 0x3910);
+        u8 *panel = self + OFFSET_OF(CreditsScreen, quads) + i * 0x100;
+        Screen_AttachNode(panel, self + OFFSET_OF(CreditsScreen, pane));
         Pane_SetClipping(panel, 1);
         Quad_SetRect(panel, &area[i]);
         Pane_SetX(panel, 0.0f);
@@ -679,7 +682,7 @@ extern "C" int CreditsScreen_GetBatterUniform(u8 *arg0, int arg1) {
         a = (s32)Life_GetPlayerRecord();
         b = PackedPlayer_GetRecordTeam((Bits50x *)a);
         Player_Unpack(buf, (void *)a);
-        Look_DressForClub(arg0 + 0x533B0, buf, 0);
+        Look_DressForClub(&((CreditsScreen *)arg0)->menuBatterModel, buf, 0);
         r = (s32)Uniform_GetClubUniform(b - 1, 0);
         Player_Destroy(buf, -1);
         return r;
@@ -822,7 +825,7 @@ extern "C" int CreditsScreen_BuildTextItem(u8 *self, u32 id, TextIcon_2B9FB4 *ic
     TexQuad_SetSize(icon->quad, width, height);
     TexQuad_SetTexelRect(icon->quad, 0, top, right, bottom);
     icon->vf10(1);
-    Screen_AttachNode(icon, self + 0x3820);
+    Screen_AttachNode(icon, &((CreditsScreen *)self)->node3820);
     Node3D_SetPosition(icon, icon->position);
     Node3D_SetScale(icon, icon->scale);
     Node3D_SetRotation(icon, icon->rotation);
@@ -900,14 +903,14 @@ extern "C" int CreditsScreen_BuildPictureItem(u8 *self, s32 id, s32 percent, Tex
     }
     if (id >= 0x18E && id <= 0x1AA) {
         Node_SetDrawPass(TexQuad_GetModel(icon->quad), 8);
-        Screen_AttachNode(icon, self + 0x3550);
+        Screen_AttachNode(icon, ((CreditsScreen *)self)->node3550);
     } else {
         RenderState_SetLighting(TexQuad_GetRenderState(icon->quad), 0);
         RenderState_SetDepthTest(TexQuad_GetRenderState(icon->quad), 1);
         RenderState_SetDepthWrite(TexQuad_GetRenderState(icon->quad), 1);
         RenderState_SetBlend(TexQuad_GetRenderState(icon->quad), 1);
         Node_SetDrawPass(TexQuad_GetModel(icon->quad), 8);
-        Screen_AttachNode(icon, self + 0x3460);
+        Screen_AttachNode(icon, &((CreditsScreen *)self)->node3460);
     }
     icon->vf10(1);
     Node3D_SetPosition(icon, icon->position);
@@ -945,41 +948,41 @@ extern void CreditsScreen_StartBatterMotion(u8 *, int, float);
 }
 /* Puts the player model in the scene and dresses it for the mode: 2 the created player, 0 and 1 a sample one. */
 extern "C" void CreditsScreen_BuildBatter(u8 *self, s32 kind, s32 unused) {
-    Screen_AttachNode(self + 0x55640, self + 0x3730);
-    ModelSet_Init(self + 0x51A20, self + 0x55640, 0);
-    ((Model_2BA978 *)(self + 0x533B0))->vf58(self + 0x51A20);
+    Screen_AttachNode(&((CreditsScreen *)self)->node55640, &((CreditsScreen *)self)->node3730);
+    ModelSet_Init(&((CreditsScreen *)self)->modelSet, self + OFFSET_OF(CreditsScreen, node55640), 0);
+    ((Model_2BA978 *)(self + OFFSET_OF(CreditsScreen, menuBatterModel)))->vf58(self + OFFSET_OF(CreditsScreen, modelSet));
     Vec4_2BA978 position, scale, rotation;
-    Model_SetPosition(self + 0x533B0, Math_SetVec4(position.v, 10.0f, 0.6f, 0.0f));
-    Model_SetScale(self + 0x533B0, Math_SetVec4(scale.v, 1.0f, 1.0f, 1.0f));
-    Model_SetRotation(self + 0x533B0, Math_SetVec4(rotation.v, 0.0f, 0.0f, 0.0f));
-    Model_SetFieldRole(self + 0x533B0, 2);
-    Model_SetGloveShape(self + 0x533B0, 0);
-    MenuBatterModel_SetSide(self + 0x533B0, 1);
-    ((Model_2BA978 *)(self + 0x533B0))->vf10(0);
-    Model_SetLoadsOwnFiles(self + 0x533B0, 1);
+    Model_SetPosition(&((CreditsScreen *)self)->menuBatterModel, Math_SetVec4(position.v, 10.0f, 0.6f, 0.0f));
+    Model_SetScale(self + OFFSET_OF(CreditsScreen, menuBatterModel), Math_SetVec4(scale.v, 1.0f, 1.0f, 1.0f));
+    Model_SetRotation(self + OFFSET_OF(CreditsScreen, menuBatterModel), Math_SetVec4(rotation.v, 0.0f, 0.0f, 0.0f));
+    Model_SetFieldRole(self + OFFSET_OF(CreditsScreen, menuBatterModel), 2);
+    Model_SetGloveShape(self + OFFSET_OF(CreditsScreen, menuBatterModel), 0);
+    MenuBatterModel_SetSide(self + OFFSET_OF(CreditsScreen, menuBatterModel), 1);
+    ((Model_2BA978 *)(self + OFFSET_OF(CreditsScreen, menuBatterModel)))->vf10(0);
+    Model_SetLoadsOwnFiles(self + OFFSET_OF(CreditsScreen, menuBatterModel), 1);
     switch (kind) {
         case 2: {
             u8 player[0xE4];
             Player_Create(player);
             Player_Unpack(player, (void *)Life_GetPlayerRecord());
-            Look_DressForClub(self + 0x533B0, player, 0);
+            Look_DressForClub(self + OFFSET_OF(CreditsScreen, menuBatterModel), player, 0);
             Player_Destroy(player, -1);
             break;
         }
         case 0:
             ((CreditsScreen *)self)->unk5569C = (s32)Look_GetSpecialUniform(7, 0);
-            Model_SetSkinColor(self + 0x533B0, 0);
-            Model_SetFace(self + 0x533B0, 0xF6);
-            Model_SetExpression(self + 0x533B0, 0);
+            Model_SetSkinColor(self + OFFSET_OF(CreditsScreen, menuBatterModel), 0);
+            Model_SetFace(self + OFFSET_OF(CreditsScreen, menuBatterModel), 0xF6);
+            Model_SetExpression(self + OFFSET_OF(CreditsScreen, menuBatterModel), 0);
             break;
         default:
             ((CreditsScreen *)self)->unk5569C = (s32)Look_GetSpecialUniform(5, 0);
-            Model_SetSkinColor(self + 0x533B0, 0);
-            Model_SetFace(self + 0x533B0, 0xF6);
-            Model_SetExpression(self + 0x533B0, 0);
+            Model_SetSkinColor(self + OFFSET_OF(CreditsScreen, menuBatterModel), 0);
+            Model_SetFace(self + OFFSET_OF(CreditsScreen, menuBatterModel), 0xF6);
+            Model_SetExpression(self + OFFSET_OF(CreditsScreen, menuBatterModel), 0);
             break;
     }
-    Model_SetUniform(self + 0x533B0, (void *)(((CreditsScreen *)self)->unk5569C));
+    Model_SetUniform(self + OFFSET_OF(CreditsScreen, menuBatterModel), (void *)(((CreditsScreen *)self)->unk5569C));
     ((CreditsScreen *)self)->unk55694 = 0.5f;
     ((CreditsScreen *)self)->unk55684 = 0x40072CC4;
     ((CreditsScreen *)self)->unk55688 = 0x40073844;
@@ -1068,19 +1071,19 @@ extern "C" void CreditsScreen_BuildLights(u8 *self, s32 index) {
     u32 i;
 
     set = (f32 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020) + index * 15;
-    ((void (*)(void *, void *))Node_SetColor)(self + 0x39F0, Math_SetFourFloats(&a, set[1], set[2], set[3], 1.0f));
-    Screen_AttachNode(self + 0x3A30, self + 0x2930);
-    ((void (*)(void *, void *))Node_SetColor)(self + 0x3A30, Math_SetFourFloats(&b, set[4], set[5], set[6], 1.0f));
-    Vec4_Set(self + 0x3A70, set[7], set[8], set[9], 1.0f);
-    Vec_NormalizeSelf(self + 0x3A70);
-    ((void (*)(void *, void *))Node_SetColor)(self + 0x3A90, Math_SetFourFloats(&c, set[10], set[11], set[12], 1.0f));
-    Vec4_Set(self + 0x3AD0, set[13], set[14], set[15], 1.0f);
-    Vec_NormalizeSelf(self + 0x3AD0);
-    Screen_AttachNode(self + 0x39F0, self + 0x2930);
-    ((void (*)(void *, void *))Node_SetColor)(self + 0x39F0, Math_SetFourFloats(&d, 0.63f, 0.63f, 0.63f, 1.0f));
-    for (i = 0, light = self + 0x3A30; i < 2; i++, *(u8 **)&light += 0x60) {
+    ((void (*)(void *, void *))Node_SetColor)(((CreditsScreen *)self)->ambientLight, Math_SetFourFloats(&a, set[1], set[2], set[3], 1.0f));
+    Screen_AttachNode(((CreditsScreen *)self)->directionalLights, &((CreditsScreen *)self)->scene2930);
+    ((void (*)(void *, void *))Node_SetColor)(self + OFFSET_OF(CreditsScreen, directionalLights), Math_SetFourFloats(&b, set[4], set[5], set[6], 1.0f));
+    Vec4_Set(((CreditsScreen *)self)->directionalLights[0].direction, set[7], set[8], set[9], 1.0f);
+    Vec_NormalizeSelf(self + OFFSET_OF(CreditsScreen, directionalLights[0].direction));
+    ((void (*)(void *, void *))Node_SetColor)(&((CreditsScreen *)self)->directionalLights[1], Math_SetFourFloats(&c, set[10], set[11], set[12], 1.0f));
+    Vec4_Set(((CreditsScreen *)self)->directionalLights[1].direction, set[13], set[14], set[15], 1.0f);
+    Vec_NormalizeSelf(self + OFFSET_OF(CreditsScreen, directionalLights[1].direction));
+    Screen_AttachNode(self + OFFSET_OF(CreditsScreen, ambientLight), self + OFFSET_OF(CreditsScreen, scene2930));
+    ((void (*)(void *, void *))Node_SetColor)(self + OFFSET_OF(CreditsScreen, ambientLight), Math_SetFourFloats(&d, 0.63f, 0.63f, 0.63f, 1.0f));
+    for (i = 0, light = self + OFFSET_OF(CreditsScreen, directionalLights); i < 2; i++, *(u8 **)&light += 0x60) {
         Screen_DetachNode(light);
-        Screen_AttachNode(light, self + 0x2930);
+        Screen_AttachNode(light, self + OFFSET_OF(CreditsScreen, scene2930));
         ((void (*)(void *, void *))Node_SetColor)(light, Math_SetFourFloats(&e, 0.4f, 0.4f, 0.4f, 1.0f));
     }
 }

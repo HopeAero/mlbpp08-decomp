@@ -11,6 +11,7 @@
 #include "game/roster/player_card.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "engine/file/file_data.h"
+#include "game/match/at_bat/at_bat_state.h"
 
 extern u32 Traits_HasToughOut(void *);
 extern u32 Traits_HasOppositeField(void *);
@@ -181,13 +182,13 @@ extern Unk2375Outer *gAtBat;
 /* CpuSub_GetEntryAtPosition, for the functions that have it inlined. */
 static inline Unk236EEntry *findEntry(s32 position) {
     Unk2375Outer *outer = gAtBat;
-    Unk2375Inner *inner = outer->unk38758;
+    Unk2375Inner *inner = (Unk2375Inner *)((AtBatState *)outer)->sub.groups;
     u32 i = inner->unk0;
     u32 end = i + inner->unkD;
     Unk236EEntry *found;
     for (; i < end; i++) {
-        found = &outer->unk38651[i];
-        if (found->unk2 == (u32)position) {
+        found = (Unk236EEntry *)&((AtBatState *)outer)->sub.rows[i];
+        if (((LineupRow *)found)->position == (u32)position) {
             break;
         }
     }
@@ -204,12 +205,12 @@ static inline Unk236EEntry *findEntry(s32 position) {
 /* CpuSub_GetEntryAtPosition for the other team. */
 static inline Unk236EEntry *findOtherTeamEntry(s32 position) {
     Unk2375Outer *outer = gAtBat;
-    Unk2375Inner *inner = outer->unk3875C;
+    Unk2375Inner *inner = (Unk2375Inner *)((AtBatState *)outer)->sub.otherGroups;
     u32 i = inner->unk0;
     u32 end = i + inner->unkD;
     Unk236EEntry *found;
     for (; i < end; i++) {
-        found = &outer->unk38748[i];
+        found = (Unk236EEntry *)&((LineupRow *)((AtBatState *)outer)->sub.otherRows)[i];
         if (found->unk2 == (u32)position) {
             break;
         }
@@ -228,13 +229,13 @@ static inline s32 fn_1_237088_find(void) {
     u32 target;
     s32 ret = -1;
     outer = gAtBat;
-    inner = outer->unk38758;
+    inner = (Unk2375Inner *)((AtBatState *)outer)->sub.groups;
     target = gMatch->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
-    p = &outer->unk38651[i];
+    p = (Unk236EEntry *)&((AtBatState *)outer)->sub.rows[i];
     for (; i < end; p++, i++) {
-        if (target == p->unk1) {
+        if (target == ((LineupRow *)p)->player) {
             ret = i;
             break;
         }
@@ -252,11 +253,11 @@ static inline s32 findOtherTeamIndex(void) {
     u32 target;
     s32 ret = -1;
     outer = gAtBat;
-    inner = outer->unk3875C;
+    inner = (Unk2375Inner *)((AtBatState *)outer)->sub.otherGroups;
     target = gMatch->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
-    p = &outer->unk38748[i];
+    p = (Unk236EEntry *)&((LineupRow *)((AtBatState *)outer)->sub.otherRows)[i];
     for (; i < end; p++, i++) {
         if (target == p->unk1) {
             ret = i;
@@ -366,18 +367,18 @@ static inline s32 canChooseReliever(void) {
 static inline s32 pitcherRating(u8 *info, u32 job) {
     extern const f32 lbl_1_rodata_1F568;
     extern const f32 lbl_1_rodata_1F56C;
-    u8 *player = *(u8 **)(info + 0xC);
-    u32 type = (u8)Traits_GetPitcherRole(player + 0x7C);
-    s32 ability = (player[0x90] - 80) * 5 + lbl_1_rodata_1F568 * (s32)player[0x91];
+    u8 *player = (u8 *)((MatchPlayer *)info)->player;
+    u32 type = (u8)Traits_GetPitcherRole((u8 *)((Player *)player)->traits);
+    s32 ability = (((Player *)player)->pitchSpeed - 80) * 5 + lbl_1_rodata_1F568 * (s32)((Player *)player)->control;
     s32 rating;
 
-    ability = ability + lbl_1_rodata_1F56C * (s32)player[0x92];
+    ability = ability + lbl_1_rodata_1F56C * (s32)((Player *)player)->stamina;
     rating = lbl_1_rodata_1EFA0[type][job] * 40;
-    rating += lbl_1_rodata_1EF90[info[3]] * 20;
+    rating += lbl_1_rodata_1EF90[((MatchPlayer *)info)->form] * 20;
     rating += ability * 2000 / 1215;
     switch (job) {
     case 7:
-        if (player[0x6E] > 3) {
+        if (((Player *)player)->closerAptitude > 3) {
             rating += 100;
         }
         break;
@@ -386,7 +387,7 @@ static inline s32 pitcherRating(u8 *info, u32 job) {
     case 4:
     case 5:
     case 6:
-        if (player[0x6D] > 3) {
+        if (((Player *)player)->relieverAptitude > 3) {
             rating += 100;
         }
         break;
@@ -454,15 +455,15 @@ static inline s32 hasFieldersLeft(void) {
 
 /* Somebody who isn't a pitcher is on the mound, and the pitcher may be changed. */
 static inline s32 needsRealPitcher(void) {
-    if (((u8 *)CpuSub_GetTeam())[0x885] != 0) {
+    if (((MatchTeam *)CpuSub_GetTeam())->newPitcher != 0) {
         return 0;
     }
-    return (*(u8 **)((u8 *)CpuSub_GetPlayerAtPosition(1) + 0xC))[0x62] != 1;
+    return ((Player *)(u8 *)((MatchPlayer *)CpuSub_GetPlayerAtPosition(1))->player)->mainPosition != 1;
 }
 
 /* CpuSub_HasPitchersLeft. */
 static inline s32 hasPitchersLeft(void) {
-    if (((u8 *)CpuSub_GetTeam())[0x885] != 0) {
+    if (((MatchTeam *)CpuSub_GetTeam())->newPitcher != 0) {
         return 0;
     }
     return CpuSub_CountPitchersLeft() != 0;
@@ -609,7 +610,7 @@ extern "C" s32 CpuSub_PickPinchHitter(u32 arg0, u32 arg1, s32 arg2) {
     end = i + CpuSub_GetReserveCount();
     for (; i < end; i++) {
         u8 *entry = CpuSub_GetEntry(i);
-        if (!(*entry & 1)) {
+        if (!(((LineupRow *)entry)->flags & 1)) {
             info = (MatchPlayerInfo *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry);
             p = info->player;
             if (p[0x62] != 1) {
@@ -786,7 +787,7 @@ s32 CpuSub_WillBatAgain(s32 arg0) {
     if (idx < 9) {
         return 0;
     }
-    start = ((u8 *)CpuSub_GetTeam())[5];
+    start = ((MatchTeam *)CpuSub_GetTeam())->current;
     end = start + 3 * (gMatch->innings - gMatch->inning);
     end += 3 - gMatch->outs;
     if (start <= idx && idx < end) {
@@ -813,8 +814,8 @@ s32 CpuSub_HasStrongerTeammate(void) {
     end = i + CpuSub_GetStarterCount();
     for (; i < end; i++) {
         u8 *entry = CpuSub_GetEntry(i);
-        u8 *p = *(u8 **)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0xC);
-        if (limit < p[0x73]) {
+        u8 *p = (u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry))->player;
+        if (limit < ((Player *)p)->power) {
             found = 1;
             break;
         }
@@ -835,10 +836,10 @@ u32 CpuSub_GetBestReserveContact(void) {
     end = i + CpuSub_GetReserveCount();
     for (; i < end; i++) {
         u8 *entry = CpuSub_GetEntry(i);
-        if (!(*entry & 1)) {
-            u8 *p = *(u8 **)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0xC);
-            score = p[0x72];
-            score += (s8)Traits_HasPinchHitterRole((u32 *)(p + 0x7C));
+        if (!(((LineupRow *)entry)->flags & 1)) {
+            u8 *p = (u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry))->player;
+            score = ((Player *)p)->contact;
+            score += (s8)Traits_HasPinchHitterRole((u32 *)((u8 *)((Player *)p)->traits));
             if (best < score) {
                 best = score;
             }
@@ -863,10 +864,10 @@ u32 CpuSub_GetBestReservePower(void) {
     end = i + CpuSub_GetReserveCount();
     for (; i < end; i++) {
         u8 *entry = CpuSub_GetEntry(i);
-        if (!(*entry & 1)) {
-            u8 *p = *(u8 **)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0xC);
-            score = p[0x73];
-            score += (s8)Traits_HasPinchHitterRole((u32 *)(p + 0x7C)) * 25;
+        if (!(((LineupRow *)entry)->flags & 1)) {
+            u8 *p = (u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry))->player;
+            score = ((Player *)p)->power;
+            score += (s8)Traits_HasPinchHitterRole((u32 *)((u8 *)((Player *)p)->traits)) * 25;
             if (best < score) {
                 best = score;
             }
@@ -888,20 +889,20 @@ s32 CpuSub_IsHalfInningStart_2394C4(void) {
 s32 CpuSub_AcceptAlways_2394DC(void) { return 1; }
 
 s32 CpuSub_HasBetterContactBat(void) {
-    u8 *p = *(u8 **)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)CpuSub_GetBatterEntry()) + 0xC);
+    u8 *p = (u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer((Unk236EEntry *)CpuSub_GetBatterEntry()))->player;
     if (CpuSub_HasStrongerTeammate() != 0) {
         return 0;
     }
-    return CpuSub_GetBestReserveContact() >= p[0x72];
+    return CpuSub_GetBestReserveContact() >= ((Player *)p)->contact;
 }
 
 s32 CpuSub_HasContactBatGoodBackup(void) {
     u8 *entry = CpuSub_GetBatterEntry();
-    u8 *p = *(u8 **)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0xC);
+    u8 *p = (u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry))->player;
     if (CpuSub_HasStrongerTeammate() != 0) {
         return 0;
     }
-    if (p[0x72] > CpuSub_GetBestReserveContact()) {
+    if (((Player *)p)->contact > CpuSub_GetBestReserveContact()) {
         return 0;
     }
     return CpuSub_HasBackupForPosition(entry[2], 6);
@@ -909,11 +910,11 @@ s32 CpuSub_HasContactBatGoodBackup(void) {
 
 s32 CpuSub_HasContactBatFairBackup(void) {
     u8 *entry = CpuSub_GetBatterEntry();
-    u8 *p = *(u8 **)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0xC);
+    u8 *p = (u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry))->player;
     if (CpuSub_HasStrongerTeammate() != 0) {
         return 0;
     }
-    if (p[0x72] > CpuSub_GetBestReserveContact()) {
+    if (((Player *)p)->contact > CpuSub_GetBestReserveContact()) {
         return 0;
     }
     return CpuSub_HasBackupForPosition(entry[2], 5);
@@ -923,11 +924,11 @@ s32 CpuSub_HasContactBatFairBackup(void) {
 #pragma inline_depth(0)
 s32 CpuSub_HasContactBatPoorBackup(void) {
     u8 *entry = CpuSub_GetBatterEntry();
-    u8 *p = *(u8 **)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0xC);
+    u8 *p = (u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry))->player;
     if (CpuSub_HasStrongerTeammate() != 0) {
         return 0;
     }
-    if (p[0x72] > CpuSub_GetBestReserveContact()) {
+    if (((Player *)p)->contact > CpuSub_GetBestReserveContact()) {
         return 0;
     }
     return CpuSub_HasBackupForPosition(entry[2], 4);
@@ -938,22 +939,22 @@ extern u32 CpuSub_GetBestReserveContact(void);
 #pragma push
 #pragma inline_depth(0)
 s32 CpuSub_HasBetterPowerBat(void) {
-    u8 *p = *(u8 **)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)CpuSub_GetBatterEntry()) + 0xC);
+    u8 *p = (u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer((Unk236EEntry *)CpuSub_GetBatterEntry()))->player;
     if (CpuSub_HasStrongerTeammate() != 0) {
         return 0;
     }
-    return p[0x73] <= CpuSub_GetBestReservePower();
+    return ((Player *)p)->power <= CpuSub_GetBestReservePower();
 }
 
 #pragma push
 #pragma inline_depth(0)
 s32 CpuSub_HasPowerBatGoodBackup(void) {
     u8 *entry = CpuSub_GetBatterEntry();
-    u8 *p = *(u8 **)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0xC);
+    u8 *p = (u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry))->player;
     if (CpuSub_HasStrongerTeammate() != 0) {
         return 0;
     }
-    if (p[0x73] > CpuSub_GetBestReservePower()) {
+    if (((Player *)p)->power > CpuSub_GetBestReservePower()) {
         return 0;
     }
     return CpuSub_HasBackupForPosition(entry[2], 6);
@@ -963,11 +964,11 @@ s32 CpuSub_HasPowerBatGoodBackup(void) {
 #pragma inline_depth(0)
 s32 CpuSub_HasPowerBatFairBackup(void) {
     u8 *entry = CpuSub_GetBatterEntry();
-    u8 *p = *(u8 **)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0xC);
+    u8 *p = (u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry))->player;
     if (CpuSub_HasStrongerTeammate() != 0) {
         return 0;
     }
-    if (p[0x73] > CpuSub_GetBestReservePower()) {
+    if (((Player *)p)->power > CpuSub_GetBestReservePower()) {
         return 0;
     }
     return CpuSub_HasBackupForPosition(entry[2], 5);
@@ -982,11 +983,11 @@ s32 CpuSub_HasPowerBatFairBackup(void) {
 #pragma inline_depth(0)
 s32 CpuSub_HasPowerBatPoorBackup(void) {
     u8 *entry = CpuSub_GetBatterEntry();
-    u8 *p = *(u8 **)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0xC);
+    u8 *p = (u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry))->player;
     if (CpuSub_HasStrongerTeammate() != 0) {
         return 0;
     }
-    if (p[0x73] > CpuSub_GetBestReservePower()) {
+    if (((Player *)p)->power > CpuSub_GetBestReservePower()) {
         return 0;
     }
     return CpuSub_HasBackupForPosition(entry[2], 4);
@@ -1006,7 +1007,7 @@ s32 CpuSub_CanHitForPitcher(void) {
     if (type[0x62] != 1) {
         return 1;
     }
-    flag = ((u8 *)CpuSub_GetTeam())[0x887];
+    flag = ((MatchTeam *)CpuSub_GetTeam())->unk887;
     status = *(u8 **)(entry + 0x18);
     if (flag == 0 && status[0xB] < 1) {
         return 0;
@@ -1018,7 +1019,7 @@ s32 CpuSub_CanHitForPitcher(void) {
 #pragma push
 #pragma inline_depth(0)
 s32 CpuSub_IsPitcherBattingInLastInning(void) {
-    if (gMatch->unk28 > gMatch->inning) {
+    if (gMatch->lastInning > gMatch->inning) {
         return 0;
     }
     return (*(u8 **)((u8 *)CpuSub_GetBatter() + 0xC))[0x62] == 1;
@@ -1071,8 +1072,8 @@ s32 CpuSub_HasOverduePinchHitter(void) {
     end = i + CpuSub_GetBenchCount();
     for (; i < end; i++) {
         u8 *entry = CpuSub_GetEntry(i);
-        if (!(*entry & 1)) {
-            u32 val = *(u32 *)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0x24);
+        if (!(((LineupRow *)entry)->flags & 1)) {
+            u32 val = ((MatchPlayer *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry))->unk24;
             if (((val >> 10) & 7) == 1) {
                 if (((val >> 5) & 0x1F) + 2 <= gMatch->inning) {
                     ret = 1;

@@ -18,6 +18,8 @@
 #include "game/season/season_dates.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/form_icon.h"
+#include "game/match/match_records.h"
+#include "game/match/match_team.h"
 
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
@@ -131,13 +133,14 @@ extern "C" void IntroCard_SetPlayer(VC1228 *arg0, void *team, u8 player);
 #pragma cplusplus reset
 
 typedef struct IntroCard {
-    /* 0000 */ u8 pad0[0x38];
+    /* 000 */ void *unk0;
+    u8 pad4[0x34];
     /* 0038 */ void *unk38;
     /* 003C */ u8 pad3C[0x4];
     /* 0040 */ u8 obj40[0xE0];
     /* 0120 */ void *unk120;
     /* 0124 */ u8 pad124[0xC];
-    /* 0130 */ u8 obj130[0x100];
+    /* 0130 */ u8 picture1[0x100];
     /* 0230 */ void *unk230;
     /* 0234 */ void *unk234;
     /* 0238 */ void *unk238;
@@ -146,12 +149,12 @@ typedef struct IntroCard {
     /* 0244 */ void *unk244;
     /* 0248 */ void *unk248;
     /* 024C */ u8 pad24C[0x4];
-    /* 0250 */ u8 obj250[0x100];
+    /* 0250 */ u8 picture2[0x100];
     /* 0350 */ void *unk350;
     /* 0354 */ void *unk354;
     /* 0358 */ void *unk358;
     /* 035C */ void *unk35C;
-    /* 0360 */ u8 obj360[0x100];
+    /* 0360 */ u8 picture3[0x100];
     /* 0460 */ void *unk460;
     /* 0464 */ void *unk464;
     /* 0468 */ void *unk468;
@@ -159,12 +162,12 @@ typedef struct IntroCard {
     /* 0470 */ void *unk470;
     /* 0474 */ void *unk474;
     /* 0478 */ u8 pad478[0x8];
-    /* 0480 */ u8 obj480[0x100];
+    /* 0480 */ u8 picture4[0x100];
     /* 0580 */ void *unk580;
     /* 0584 */ void *unk584;
     /* 0588 */ void *unk588;
     /* 058C */ s32 unk58C;
-    /* 0590 */ u8 obj590[0x58];
+    /* 0590 */ u8 fader[0x58];
     /* 05E8 */ s32 unk5E8;
     /* 05EC */ u8 pad5EC[0x4];
     /* 05F0 */ s32 unk5F0;
@@ -181,7 +184,7 @@ void *IntroCard_Create(void *self, void *arg1) {
     *(void **)arg0 = lbl_1_data_10B18;
     Pane_Create(((IntroCard *)arg0)->obj40);
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk120) = 0;
-    Picture_Create(((IntroCard *)arg0)->obj130);
+    Picture_Create(((IntroCard *)arg0)->picture1);
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk230) = 0;
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk234) = 0;
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk238) = 0;
@@ -189,24 +192,24 @@ void *IntroCard_Create(void *self, void *arg1) {
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk240) = 0;
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk244) = 0;
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk248) = 0;
-    Picture_Create(((IntroCard *)arg0)->obj250);
+    Picture_Create(((IntroCard *)arg0)->picture2);
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk350) = 0;
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk354) = 0;
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk358) = 0;
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk35C) = 0;
-    Picture_Create(((IntroCard *)arg0)->obj360);
+    Picture_Create(((IntroCard *)arg0)->picture3);
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk460) = 0;
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk464) = 0;
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk468) = 0;
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk46C) = 0;
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk470) = 0;
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk474) = 0;
-    Picture_Create(((IntroCard *)arg0)->obj480);
+    Picture_Create(((IntroCard *)arg0)->picture4);
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk580) = 0;
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk584) = 0;
     *(s32 *)((u8 *)&((IntroCard *)arg0)->unk588) = 0;
     ((IntroCard *)arg0)->unk58C = 2;
-    Fader_Create(((IntroCard *)arg0)->obj590);
+    Fader_Create(((IntroCard *)arg0)->fader);
     ((IntroCard *)arg0)->unk5E8 = 0;
     arg0[0x5EC] = 0;
     ((IntroCard *)arg0)->unk5F0 = 0;
@@ -224,138 +227,138 @@ extern void *lbl_1_data_10B18[];
 extern "C" void *IntroCard_Destroy(u8 *self, s16 flag)
 {
     if (self != 0) {
-        *(void **)self = lbl_1_data_10B18;
+        ((IntroCard *)self)->unk0 = lbl_1_data_10B18;
         if (((VDBF55C *)((IntroCard *)self)->unk120)) {
             if (((VDBF55C *)((IntroCard *)self)->unk120)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk120);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk120) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk120 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk230)) {
             if (((VDBF55C *)((IntroCard *)self)->unk230)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk230);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk230) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk230 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk234)) {
             if (((VDBF55C *)((IntroCard *)self)->unk234)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk234);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk234) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk234 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk238)) {
             if (((VDBF55C *)((IntroCard *)self)->unk238)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk238);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk238) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk238 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk23C)) {
             if (((VDBF55C *)((IntroCard *)self)->unk23C)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk23C);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk23C) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk23C = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk240)) {
             if (((VDBF55C *)((IntroCard *)self)->unk240)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk240);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk240) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk240 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk244)) {
             if (((VDBF55C *)((IntroCard *)self)->unk244)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk244);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk244) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk244 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk248)) {
             if (((VDBF55C *)((IntroCard *)self)->unk248)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk248);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk248) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk248 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk350)) {
             if (((VDBF55C *)((IntroCard *)self)->unk350)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk350);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk350) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk350 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk354)) {
             if (((VDBF55C *)((IntroCard *)self)->unk354)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk354);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk354) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk354 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk358)) {
             if (((VDBF55C *)((IntroCard *)self)->unk358)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk358);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk358) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk358 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk35C)) {
             if (((VDBF55C *)((IntroCard *)self)->unk35C)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk35C);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk35C) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk35C = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk460)) {
             if (((VDBF55C *)((IntroCard *)self)->unk460)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk460);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk460) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk460 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk464)) {
             if (((VDBF55C *)((IntroCard *)self)->unk464)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk464);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk464) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk464 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk468)) {
             if (((VDBF55C *)((IntroCard *)self)->unk468)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk468);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk468) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk468 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk46C)) {
             if (((VDBF55C *)((IntroCard *)self)->unk46C)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk46C);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk46C) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk46C = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk470)) {
             if (((VDBF55C *)((IntroCard *)self)->unk470)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk470);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk470) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk470 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk474)) {
             if (((VDBF55C *)((IntroCard *)self)->unk474)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk474);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk474) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk474 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk580)) {
             if (((VDBF55C *)((IntroCard *)self)->unk580)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk580);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk580) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk580 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk584)) {
             if (((VDBF55C *)((IntroCard *)self)->unk584)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk584);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk584) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk584 = 0;
             }
         }
         if (((VDBF55C *)((IntroCard *)self)->unk588)) {
             if (((VDBF55C *)((IntroCard *)self)->unk588)) {
                 delete ((VDBF55C *)((IntroCard *)self)->unk588);
-                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk588) = 0;
+                *(VDBF55C **)&((IntroCard *)self)->unk588 = 0;
             }
         }
-        Fader_Destroy(((IntroCard *)self)->obj590, -1);
-        Picture_Destroy(((IntroCard *)self)->obj480, -1);
-        Picture_Destroy(((IntroCard *)self)->obj360, -1);
-        Picture_Destroy(((IntroCard *)self)->obj250, -1);
-        Picture_Destroy(((IntroCard *)self)->obj130, -1);
+        Fader_Destroy(((IntroCard *)self)->fader, -1);
+        Picture_Destroy(((IntroCard *)self)->picture4, -1);
+        Picture_Destroy(((IntroCard *)self)->picture3, -1);
+        Picture_Destroy(((IntroCard *)self)->picture2, -1);
+        Picture_Destroy(((IntroCard *)self)->picture1, -1);
         Pane_Destroy(((IntroCard *)self)->obj40, -1);
         UpdateTask_Destroy(self, 0);
         if (flag > 0) Memory_Delete(self);
@@ -677,9 +680,9 @@ extern "C" void IntroCard_SetPlayer(VC1228 *arg0, void *team, u8 player) {
     Node_SetAlphaTree(&self->batter, 0.0f);
     self->oldNumbers = self->numbers;
     self->oldPlayer = self->player;
-    record = &((TeamC097C *)team)->rec[player];
+    record = (RecC097C *)&((MatchTeam *)team)->players[player];
     order = (u8 *)team + player * 6;
-    name = record->name;
+    name = ((MatchPlayer *)record)->player;
     mark = Match_GetPlayerForm(team, order[8]);
     if (order[9] == 1) {
         self->pitcherName->setPlayer(name);
@@ -692,37 +695,37 @@ extern "C" void IntroCard_SetPlayer(VC1228 *arg0, void *team, u8 player) {
                 NumberText_SetValue((void *)self->losses, 0, 1, 0);
                 NumberText_SetValue((void *)self->saves, 0, 1, 0);
             } else if (Season_IsPostseason((void *)Season_GetCalendar()) != 0) {
-                value = MonthStats_GetEra(record->id);
+                value = MonthStats_GetEra(((MatchPlayer *)record)->id);
                 if (value != 0) {
                     NumberText_SetEra(self->average, value, 0);
                 } else {
                     NumberText_SetEra(self->average, 0x3FFF, 1);
                 }
-                NumberText_SetValue((void *)self->games, (u16)MonthStats_GetStrikeouts(record->id), 1, 0);
-                total = MonthStats_GetWins(record->id);
+                NumberText_SetValue((void *)self->games, (u16)MonthStats_GetStrikeouts(((MatchPlayer *)record)->id), 1, 0);
+                total = MonthStats_GetWins(((MatchPlayer *)record)->id);
                 NumberText_SetValue((void *)self->wins, ATMOST_C097C(total, 99), 1, 0);
-                total = MonthStats_GetLosses(record->id);
+                total = MonthStats_GetLosses(((MatchPlayer *)record)->id);
                 NumberText_SetValue((void *)self->losses, ATMOST_C097C(total, 99), 1, 0);
-                total = MonthStats_GetSaves(record->id);
+                total = MonthStats_GetSaves(((MatchPlayer *)record)->id);
                 NumberText_SetValue((void *)self->saves, ATMOST_C097C(total, 999), 1, 0);
             } else {
-                value = RECORD_C097C(Player_GetSeasonEra)(record->id);
+                value = RECORD_C097C(Player_GetSeasonEra)(((MatchPlayer *)record)->id);
                 if (value != 0) {
                     NumberText_SetEra(self->average, value, 0);
                 } else {
                     NumberText_SetEra(self->average, 0x3FFF, 1);
                 }
-                NumberText_SetValue((void *)self->games, (u16)Player_GetSeasonStrikeouts(record->id), 1, 0);
-                total = RECORD_C097C(Player_GetSeasonWins)(record->id);
+                NumberText_SetValue((void *)self->games, (u16)Player_GetSeasonStrikeouts(((MatchPlayer *)record)->id), 1, 0);
+                total = RECORD_C097C(Player_GetSeasonWins)(((MatchPlayer *)record)->id);
                 NumberText_SetValue((void *)self->wins, ATMOST_C097C(total, 99), 1, 0);
-                total = RECORD_C097C(Player_GetSeasonLosses)(record->id);
+                total = RECORD_C097C(Player_GetSeasonLosses)(((MatchPlayer *)record)->id);
                 NumberText_SetValue((void *)self->losses, ATMOST_C097C(total, 99), 1, 0);
-                total = RECORD_C097C(Player_GetSeasonSaves)(record->id);
+                total = RECORD_C097C(Player_GetSeasonSaves)(((MatchPlayer *)record)->id);
                 NumberText_SetValue((void *)self->saves, ATMOST_C097C(total, 999), 1, 0);
             }
         } else {
             NumberText_SetEra(self->average, Match_GetPlayerEra(team, player), 0);
-            NumberText_SetValue((void *)self->games, (record->log)[0x10], 1, 0);
+            NumberText_SetValue((void *)self->games, ((PitchingLine *)(u8 *)((MatchPlayer *)record)->pitching)->strikeouts, 1, 0);
         }
         self->numbers = &self->pitching;
         self->player = &self->pitcher;
@@ -737,30 +740,30 @@ extern "C" void IntroCard_SetPlayer(VC1228 *arg0, void *team, u8 player) {
                 NumberText_SetValue((void *)self->runsBattedIn, 0, 1, 0);
                 NumberText_SetValue((void *)self->steals, 0, 1, 0);
             } else if (Season_IsPostseason((void *)Season_GetCalendar()) != 0) {
-                value = MonthStats_GetAverage(record->id);
+                value = MonthStats_GetAverage(((MatchPlayer *)record)->id);
                 if (value != 0) {
                     NumberText_SetAverage(self->battingAverage, value, 0);
                 } else {
                     NumberText_SetAverage(self->battingAverage, 0x3FF, 1);
                 }
-                value = MonthStats_GetHomeRuns(record->id);
+                value = MonthStats_GetHomeRuns(((MatchPlayer *)record)->id);
                 NumberText_SetValue((void *)self->homeRuns, (u16)ATMOST_C097C(value, 999), 1, 0);
-                value = MonthStats_GetRunsBattedIn(record->id);
+                value = MonthStats_GetRunsBattedIn(((MatchPlayer *)record)->id);
                 NumberText_SetValue((void *)self->runsBattedIn, (u16)ATMOST_C097C(value, 999), 1, 0);
-                total = MonthStats_GetSteals(record->id);
+                total = MonthStats_GetSteals(((MatchPlayer *)record)->id);
                 NumberText_SetValue((void *)self->steals, ATMOST_C097C(total, 999), 1, 0);
             } else {
-                value = RECORD_C097C(Player_GetSeasonAverage)(record->id);
+                value = RECORD_C097C(Player_GetSeasonAverage)(((MatchPlayer *)record)->id);
                 if (value != 0) {
                     NumberText_SetAverage(self->battingAverage, value, 0);
                 } else {
                     NumberText_SetAverage(self->battingAverage, 0x3FF, 1);
                 }
-                value = Player_GetSeasonHomeRuns((void *)record->id);
+                value = Player_GetSeasonHomeRuns((void *)((MatchPlayer *)record)->id);
                 NumberText_SetValue((void *)self->homeRuns, (u16)ATMOST_C097C(value, 999), 1, 0);
-                value = Player_GetSeasonRunsBattedIn((void *)record->id);
+                value = Player_GetSeasonRunsBattedIn((void *)((MatchPlayer *)record)->id);
                 NumberText_SetValue((void *)self->runsBattedIn, (u16)ATMOST_C097C(value, 999), 1, 0);
-                total = RECORD_C097C(Player_GetSeasonSteals)(record->id);
+                total = RECORD_C097C(Player_GetSeasonSteals)(((MatchPlayer *)record)->id);
                 NumberText_SetValue((void *)self->steals, ATMOST_C097C(total, 999), 1, 0);
             }
             PositionBadge_SetPosition(self->position, order[9]);

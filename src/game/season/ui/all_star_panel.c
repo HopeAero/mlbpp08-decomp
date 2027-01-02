@@ -1,5 +1,7 @@
 /* AllStarRowList, AllStarPanel and AllStarHeadingHolder. Code from 0x5C5004 to 0x5C5DB8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -16,7 +18,8 @@
 
 /* All Star Panel: 0xC70 bytes. */
 typedef struct AllStarPanel {
-    /* 0000 */ u8 pad0[0xE0];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xDC];
     /* 00E0 */ u8 objE0[0x4];
     /* 0E4 */ f32 unkE4;
     /* 00E8 */ u8 padE8[0x8];
@@ -438,7 +441,7 @@ const s32 lbl_1_rodata_3D060[8] = { 1, 1, 1, 1, 1, 3, 1, 1 };
 
 void *AllStarPanel_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = lbl_1_data_150148;
+    ((AllStarPanel *)arg0)->vtable = lbl_1_data_150148;
     Math_ClearVec4(((AllStarPanel *)arg0)->objE0);
     Math_ClearVec4(((AllStarPanel *)arg0)->objF0);
     *(s32 *)((u8 *)&((AllStarPanel *)arg0)->pageScrollList) = 0;
@@ -488,11 +491,11 @@ extern "C" void *AllStarPanel_Destroy(void *arg0, s32 arg1) {
     s32 off;
     s32 i;
     if (arg0 != 0) {
-        *(void **)arg0 = lbl_1_data_150148;
+        ((AllStarPanel *)arg0)->vtable = lbl_1_data_150148;
         for (i = 0, off = 0, none = 0; i < 10; i++, off += 0x120) {
-            AllStarRowList_Begin(it, (u32)((u8 *)arg0 + off + 0x12C));
-            list = (u8 *)arg0 + off;
-            while (AllStarRowList_End(end, list + 0x12C), ((int (*)(void *, void *))AllStarRowListIter_NotEqual)(it, end)) {
+            AllStarRowList_Begin(it, (u32)(((AllStarPanel *)arg0)->obj12C + off));
+            list = (u8 *)&((AllStarPanel *)arg0)->vtable + off;
+            while (AllStarRowList_End(end, ((AllStarPanel *)list)->obj12C), ((int (*)(void *, void *))AllStarRowListIter_NotEqual)(it, end)) {
                 if (*AllStarRowListIter_Get(it) != 0) {
                     o = (VDelObj5C5 *)*AllStarRowListIter_Get(it);
                     if (o != 0) {
@@ -527,8 +530,12 @@ int AllStarRowListIter_NotEqual(void) {
     return !AllStarRowListIter_Equal();
 }
 
+typedef struct AllStarRowListIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+} AllStarRowListIter;
 int AllStarRowListIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((AllStarRowListIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -542,12 +549,12 @@ void AllStarRowList_Begin(void *arg0, u32 arg1) {
 }
 
 void AllStarRowListIter_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((AllStarRowListIter *)arg0)->unk0 = arg1;
+    *(s32 *)&((AllStarRowListIter *)arg0)->unk4 = arg2;
 }
 
 s32 *AllStarRowListIter_Get(void *arg0) {
-    return AllStarRowList_FindEntry(*(void **)((u8 *)arg0 + 4), *(u32 *)arg0);
+    return AllStarRowList_FindEntry(((void *)((AllStarRowListIter *)arg0)->unk4), *(u32 *)arg0);
 }
 
 void AllStarRowListIter_Next(s32 *arg0) {
@@ -597,7 +604,7 @@ extern void *AllStarHeadingHolder_Access(void *);
 extern void AllStarHeading_SetPosition(void *, s32);
 void AllStarPanel_AddHeading(void *arg0, s32 arg1) {
     AllStarPanel *self = (AllStarPanel *)arg0;
-    void *p = (char *)self + 0x104 + arg1 * 4;
+    void *p = ((AllStarPanel *)self)->obj104 + arg1 * 4;
     AllStarHeadingHolder_Set(p, AllStarHeading_New(ScrollListBase_GetContentNode(self->pageScrollList)));
     Pane_SetRoot(AllStarHeadingHolder_Access(p), 0);
     AllStarHeading_SetPosition(AllStarHeadingHolder_Access(p), arg1);
@@ -611,7 +618,7 @@ int AllStarPanel_AddRow(u8 *arg0, s32 arg1) {
     obj = AllStarRow_New(ScrollListBase_GetContentNode(self->pageScrollList));
     Pane_SetRoot(obj, 0);
     Pane_SetY(obj, self->unkC6C);
-    AllStarRowList_Add((u8 *)self + arg1 * 0x120 + 0x12C, &obj);
+    AllStarRowList_Add(((AllStarPanel *)self)->obj12C + arg1 * 0x120, &obj);
     self->unkC6C = self->unkC6C + self->unkE4;
     return (int)obj;
 }
@@ -751,7 +758,7 @@ extern "C" void AllStarPanel_IsSliding(AllStarPanel *self) {
 #pragma cplusplus reset
 
 s32 AllStarPanel_GetScrollList(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x100);
+    return ((s32)((AllStarPanel *)arg0)->pageScrollList);
 }
 
 extern void *lbl_1_data_1501CC[3];
@@ -771,7 +778,7 @@ int AllStarRowList_Clear(AllStarRowList *);
 void *AllStarRowList_DestroyBlock(void *, s32);
 void *AllStarRowList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = lbl_1_data_1501CC;
+        ((AllStarRowList *)arg0)->vtable = lbl_1_data_1501CC;
         AllStarRowList_Clear(arg0);
         *(int *)(((char *)((AllStarRowList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((AllStarRowList *)arg0)->unk18) = 0;
@@ -799,12 +806,12 @@ s32 *AllStarRowList_FindEntry(void *, u32);
 s32 *AllStarRowList_FindEntry(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(AllStarRowList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 int AllStarRowList_ReadCount(int* arg0) {
@@ -837,8 +844,8 @@ int AllStarRowList_AddBlock(AllStarRowList *self) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = self->unk18;
-    *(void **)((char *)node + 4) = ((AllStarRowList *)self)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = self->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((AllStarRowList *)self)->obj10;
     *(void **)((char *)self->unk18 + 4) = node;
     self->unk18 = node;
     self->unk8 += 1;
@@ -918,7 +925,7 @@ extern "C" void AllStarHeading_SetPosition(void *arg0, s32 arg1);
 extern "C" void *AllStarRowList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VCls5B9 *p = *(VCls5B9 **)((u8 *)&((AllStarRowList *)arg0)->unk4);
-        *(void **)arg0 = lbl_1_data_1501D8;
+        ((AllStarRowList *)arg0)->vtable = lbl_1_data_1501D8;
         if (p != 0) {
             if (p != 0) p->vf08(1);
             *(VCls5B9 **)((u8 *)&((AllStarRowList *)arg0)->unk4) = 0;

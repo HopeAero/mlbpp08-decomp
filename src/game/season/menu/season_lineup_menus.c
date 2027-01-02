@@ -1,5 +1,7 @@
 /* PitcherRoleMap, LineupSnapshotMap and SeasonPitcherConditionList. Code from 0x67219C to 0x677A30 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -143,7 +145,8 @@ typedef struct SeasonBattingOrderMenu {
 
 /* Season Fielder Role Menu: 0x12700 bytes. */
 typedef struct SeasonFielderRoleMenu {
-    /* 0000 */ u8 pad0[0xFF34];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xFF30];
     /* FF34 */ void *unkFF34;
     /* FF38 */ u8 padFF38[0x27BC];
     /* 126F4 */ s32 unk126F4;
@@ -178,7 +181,8 @@ typedef struct SeasonPitcherMenu {
 
 /* Season Pitcher Role Menu: 0x69B0 bytes. */
 typedef struct SeasonPitcherRoleMenu {
-    /* 0000 */ u8 pad0[0x41D0];
+    /* 0000 */ u8 *vtable;
+    /* 0004 */ u8 pad4[0x41CC];
     /* 41D0 */ u8 *unk41D0;
     /* 41D4 */ u8 pad41D4[0x27BC];
     /* 6990 */ void *unk6990;
@@ -1070,8 +1074,8 @@ extern MenuCallback lbl_1_data_15C0D8[];
 void *SeasonFielderRoleMenu_Create(char *arg0) {
     void *p;
     FielderRoleMenu_Create(arg0);
-    SeasonRoster_Create(arg0 + 0xFF34);
-    *(void **)arg0 = ((u8 *)lbl_1_data_15C0D8);
+    SeasonRoster_Create((u8 *)&((SeasonFielderRoleMenu *)arg0)->vtable + OFFSET_OF(SeasonFielderRoleMenu, unkFF34));
+    ((SeasonFielderRoleMenu *)arg0)->vtable = ((u8 *)lbl_1_data_15C0D8);
     ((SeasonFielderRoleMenu *)arg0)->unkFF34 = ((u8 *)lbl_1_data_15C0D8) + 0x108;
     p = Season_GetUserTeam();
     *(void **)((u8 *)&((SeasonFielderRoleMenu *)arg0)->unk126F4) = p;
@@ -1629,7 +1633,7 @@ void *LineupSnapshotMap_InsertTreeEntry(T673 *, void *, void *);
 
 /* Prepares an empty collection. */
 void *LineupSnapshotMap_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_15C40C);
+    *(void * *)&((LineupSnapshotMap *)arg0)->unk0 = ((u8 *)lbl_1_data_15C40C);
     LineupSnapshotMap_InitTree((u8 *)&((LineupSnapshotMap *)arg0)->unk4);
     return arg0;
 }
@@ -1637,7 +1641,7 @@ void *LineupSnapshotMap_Create(void *arg0) {
 /* Releases the collection and its records. */
 void *LineupSnapshotMap_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15C40C);
+        *(void * *)&((LineupSnapshotMap *)arg0)->unk0 = ((u8 *)lbl_1_data_15C40C);
         LineupSnapshotMap_ClearRecords(arg0);
         LineupSnapshotMap_DestroyTree((s32)((u8 *)&((LineupSnapshotMap *)arg0)->unk4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -2121,23 +2125,23 @@ void *SeasonPitcherRoleMenu_New(void *arg0) {
 void *SeasonPitcherRoleMenu_Create(void *self) {
     u8 *arg0 = (u8 *)self;
     PitcherRoleMenu_Create(arg0);
-    SeasonRoster_Create(arg0 + 0x41D0);
-    *(u8 **)arg0 = ((u8 *)lbl_1_data_15C548);
+    SeasonRoster_Create((u8 *)&((SeasonPitcherRoleMenu *)arg0)->vtable + OFFSET_OF(SeasonPitcherRoleMenu, unk41D0));
+    ((SeasonPitcherRoleMenu *)arg0)->vtable = ((u8 *)lbl_1_data_15C548);
     ((SeasonPitcherRoleMenu *)arg0)->unk41D0 = ((u8 *)lbl_1_data_15C548) + 0x140;
     PitcherRoleMap_Create(((SeasonPitcherRoleMenu *)arg0)->obj6994);
     ((SeasonPitcherRoleMenu *)arg0)->unk6990 = Season_GetUserTeam();
-    PitcherRoleMap_ClearRecords(arg0 + 0x6994);
+    PitcherRoleMap_ClearRecords((u8 *)&((SeasonPitcherRoleMenu *)arg0)->vtable + OFFSET_OF(SeasonPitcherRoleMenu, obj6994));
     return arg0;
 }
 
 /* Cleans up the pitcher roles screen and its roster and role records. */
 void *SeasonPitcherRoleMenu_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15C548);
+        ((void *)((SeasonPitcherRoleMenu *)arg0)->vtable) = ((u8 *)lbl_1_data_15C548);
         *(void **)((u8 *)&((SeasonPitcherRoleMenu *)arg0)->unk41D0) = ((u8 *)lbl_1_data_15C548) + 0x140;
         PitcherRoleMap_ClearRecords(((SeasonPitcherRoleMenu *)arg0)->obj6994);
-        PitcherRoleMap_Destroy(arg0 + 0x6994, -1);
-        SeasonRoster_Destroy(arg0 + 0x41D0, 0);
+        PitcherRoleMap_Destroy((u8 *)&((SeasonPitcherRoleMenu *)arg0)->vtable + OFFSET_OF(SeasonPitcherRoleMenu, obj6994), -1);
+        SeasonRoster_Destroy((u8 *)&((SeasonPitcherRoleMenu *)arg0)->vtable + OFFSET_OF(SeasonPitcherRoleMenu, unk41D0), 0);
         PitcherRoleMenu_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -2161,7 +2165,7 @@ extern "C" void SeasonPitcherRoleMenu_Init(u8 *p) {
     Roster_RefreshCurrentTeam(1);
     PitcherRoleMenu_Init(p);
     RosterList_Fill((u8 *)&((SeasonPitcherRoleMenu *)p)->unk41D0, *(s32 *)((u8 *)&((SeasonPitcherRoleMenu *)p)->unk6990));
-    ((V673F64a *)(p + 0x41D0))->vf08(*(s32 *)((u8 *)&((SeasonPitcherRoleMenu *)p)->unk6990));
+    ((V673F64a *)(p + OFFSET_OF(SeasonPitcherRoleMenu, unk41D0)))->vf08(*(s32 *)((u8 *)&((SeasonPitcherRoleMenu *)p)->unk6990));
     base = ((V673F64b *)p)->vfE8();
     count = ((V673F64b *)p)->vfEC();
     for (i = 0; i < count; i++) {
@@ -2175,7 +2179,7 @@ extern "C" void SeasonPitcherRoleMenu_Init(u8 *p) {
                     s.id = id;
                     s.idx = i;
                     s.ptr = (void *)(base + i * 0xE4);
-                    PitcherRoleMap_InsertRecord(&tmp, p + 0x6994, &i, &s);
+                    PitcherRoleMap_InsertRecord(&tmp, p + OFFSET_OF(SeasonPitcherRoleMenu, obj6994), &i, &s);
                 }
             }
         }
@@ -2241,7 +2245,7 @@ void SeasonPitcherRoleMenu_SavePitcherRoles(u8 *arg0) {
     u32 j;
     u8 *r;
     PitcherRoleMenu_KeepRoles(arg0);
-    for (PitcherRoleMap_GetFirstPosition(&it, ((SeasonPitcherRoleMenu *)arg0)->obj6994); PitcherRoleMap_GetEndPosition(&end, arg0 + 0x6994), PitcherRoleMap_ArePositionsDifferent(&it, &end); PitcherRoleMap_AdvancePosition(&it)) {
+    for (PitcherRoleMap_GetFirstPosition(&it, ((SeasonPitcherRoleMenu *)arg0)->obj6994); PitcherRoleMap_GetEndPosition(&end, arg0 + OFFSET_OF(SeasonPitcherRoleMenu, obj6994)), PitcherRoleMap_ArePositionsDifferent(&it, &end); PitcherRoleMap_AdvancePosition(&it)) {
         PitcherRoleMap_GetRecordAtPosition(&it);
         a = PitcherRoleMap_GetRecordAtPosition(&it);
         Player_GetRoleSettings(*(void **)(PitcherRoleMap_GetRecordAtPosition(&it) + 0xc), (void *)(*(s32 *)(a + 8)));
@@ -2251,11 +2255,11 @@ void SeasonPitcherRoleMenu_SavePitcherRoles(u8 *arg0) {
         Rotation_SetPitcher(((SeasonPitcherRoleMenu *)arg0)->unk6990, 0, i);
     }
     p = RosterList_GetRotation((u8 *)&((SeasonPitcherRoleMenu *)arg0)->unk41D0);
-    cnt = *RosterList_GetRotationCount(arg0 + 0x41d0);
+    cnt = *RosterList_GetRotationCount((u8 *)&((SeasonPitcherRoleMenu *)arg0)->vtable + OFFSET_OF(SeasonPitcherRoleMenu, unk41D0));
     for (j = 0; j < cnt; j++, p++) {
         val = *p;
-        PitcherRoleMap_FindPlayerPosition(&it2, arg0 + 0x6994, &val);
-        PitcherRoleMap_GetEndPosition(&end2, arg0 + 0x6994);
+        PitcherRoleMap_FindPlayerPosition(&it2, arg0 + OFFSET_OF(SeasonPitcherRoleMenu, obj6994), &val);
+        PitcherRoleMap_GetEndPosition(&end2, arg0 + OFFSET_OF(SeasonPitcherRoleMenu, obj6994));
         if (PitcherRoleMap_ArePositionsDifferent(&it2, &end2)) {
             r = (u8 *)PitcherRoleMap_GetRecordAtPosition(&it2);
             Rotation_SetPitcher(((SeasonPitcherRoleMenu *)arg0)->unk6990, *(u16 *)(r + 4), n);
@@ -2307,17 +2311,17 @@ int *PitcherRoleMap_AdvancePosition(int *arg0) {
 
 /* Prepares an empty collection. */
 void *PitcherRoleMap_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_15C6A8);
-    PitcherRoleMap_InitTree((char *)arg0 + 4);
+    *(void * *)&((PitcherRoleMap *)arg0)->unk0 = ((u8 *)lbl_1_data_15C6A8);
+    PitcherRoleMap_InitTree((u8 *)&((PitcherRoleMap *)arg0)->unk4);
     return arg0;
 }
 
 /* Releases the collection and its records. */
 void *PitcherRoleMap_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15C6A8);
+        *(void * *)&((PitcherRoleMap *)arg0)->unk0 = ((u8 *)lbl_1_data_15C6A8);
         PitcherRoleMap_ClearRecords(arg0);
-        PitcherRoleMap_DestroyTree((s32)((char *)arg0 + 4), -1);
+        PitcherRoleMap_DestroyTree((s32)((u8 *)&((PitcherRoleMap *)arg0)->unk4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -2335,7 +2339,7 @@ extern void *PitcherRoleMap_FindFirstTreeEntry(void *);
 
 /* Removes all records from the collection. */
 void PitcherRoleMap_ClearRecords(void *arg0) {
-    PitcherRoleMap_ClearTree((char *)arg0 + 4);
+    PitcherRoleMap_ClearTree((u8 *)&((PitcherRoleMap *)arg0)->unk4);
 }
 
 /* Finds the first record in player ID order. */
@@ -2695,13 +2699,14 @@ void *SeasonOriginalTeamMenu_New(void *arg0) {
 }
 
 typedef struct SeasonOriginalTeamMenu {
-    /* 0000 */ u8 pad0[0x74A8];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x74A4];
     /* 74A8 */ void *unk74A8;
 } SeasonOriginalTeamMenu;
 /* Prepares the original team setup. */
 void *SeasonOriginalTeamMenu_Create(void *arg0) {
     OriginalTeamMenu_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_15C798);
+    ((SeasonOriginalTeamMenu *)arg0)->vtable = ((u8 *)lbl_1_data_15C798);
     *(s32 *)((u8 *)&((SeasonOriginalTeamMenu *)arg0)->unk74A8) = 0;
     return arg0;
 }
@@ -2711,7 +2716,7 @@ void *SeasonOriginalTeamMenu_Create(void *arg0) {
 extern "C" void *SeasonOriginalTeamMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         VObj674E54 *obj = ((VObj674E54 *)((SeasonOriginalTeamMenu *)arg0)->unk74A8);
-        *(void **)arg0 = ((u8 *)lbl_1_data_15C798);
+        ((SeasonOriginalTeamMenu *)arg0)->vtable = ((u8 *)lbl_1_data_15C798);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -3031,11 +3036,14 @@ void *SeasonFielderMenu_New(void *arg0) {
     return p;
 }
 
+typedef struct SeasonFielderMenu {
+    /* 0000 */ void *vtable;
+} SeasonFielderMenu;
 extern MenuCallback lbl_1_data_15CA88[];
 void* SeasonFielderMenu_Create(void* arg0) {
     register void* result = arg0;
     FielderMenu_Create(result);
-    M2C_FIELD(result, void**, 0) = ((u8 *)lbl_1_data_15CA88);
+    ((SeasonFielderMenu *)result)->vtable = ((u8 *)lbl_1_data_15CA88);
     return result;
 }
 
@@ -3466,7 +3474,7 @@ u16 *SeasonPitcherMenu_FindConditionEntry(u8 *arg0, u16 arg1) {
     s32 n = SeasonPitcherConditionList_GetStorageCount(((SeasonPitcherMenu *)arg0)->obj31B0);
     s32 i;
     for (i = 0; i < n; i++) {
-        u16 *e = (u16 *)SeasonPitcherConditionList_GetStorageEntry(arg0 + 0x31b0, i);
+        u16 *e = (u16 *)SeasonPitcherConditionList_GetStorageEntry(arg0 + OFFSET_OF(SeasonPitcherMenu, obj31B0), i);
         if (*e == arg1) {
             return e;
         }
@@ -3638,8 +3646,8 @@ int SeasonPitcherConditionList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((SeasonPitcherConditionList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((SeasonPitcherConditionList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((SeasonPitcherConditionList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((SeasonPitcherConditionList *)arg0)->obj10;
     *(void **)((char *)((SeasonPitcherConditionList *)arg0)->unk18 + 4) = node;
     ((SeasonPitcherConditionList *)arg0)->unk18 = node;
     ((SeasonPitcherConditionList *)arg0)->unk8 += 1;
@@ -3659,12 +3667,12 @@ int SeasonPitcherConditionList_AddBlock(void *arg0);
 void SeasonPitcherConditionList_CopyEntry();
 /* Initializes an empty block of pitcher condition entries. */
 void *SeasonPitcherConditionList_InitBlock(void *arg0) {
-    char *p = (char *)arg0 + 0xc;
+    char *p = (char *)arg0 + OFFSET_OF(SeasonPitcherConditionList, unkC);
     *(void **)arg0 = ((char *)lbl_1_data_15CEDC);
     do {
         SeasonPitcherConditionList_InitEntry(p);
         p += 4;
-    } while (p < (char *)arg0 + 0x10c);
+    } while (p < (char *)arg0 + OFFSET_OF(SeasonPitcherConditionList, obj10C));
     *(void **)((u8 *)&((SeasonPitcherConditionList *)arg0)->unk8) = arg0;
     *(void **)((u8 *)&((SeasonPitcherConditionList *)arg0)->unk4) = arg0;
     return arg0;
@@ -3692,12 +3700,12 @@ s32 *SeasonPitcherConditionList_GetAt(void *, u32);
 s32 *SeasonPitcherConditionList_GetAt(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(SeasonPitcherConditionList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 /* Opens the Season formations screen. */
@@ -3836,11 +3844,14 @@ void *SeasonGameSummaryMenu_New(void *arg0) {
     return p;
 }
 
+typedef struct SeasonGameSummaryMenu {
+    /* 0000 */ void *vtable;
+} SeasonGameSummaryMenu;
 extern MenuCallback lbl_1_data_15D0A8[];
 void* SeasonGameSummaryMenu_Create(void* arg0) {
     register void* result = arg0;
     GameSummary_Create(result);
-    M2C_FIELD(result, void**, 0) = ((u8 *)lbl_1_data_15D0A8);
+    ((SeasonGameSummaryMenu *)result)->vtable = ((u8 *)lbl_1_data_15D0A8);
     return result;
 }
 

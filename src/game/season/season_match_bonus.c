@@ -1,5 +1,6 @@
 /* SeasonMatchBonusManager, PostMatchIncome and Finance. Code from 0x699E74 to 0x69B08C of ovl_main. */
 #include "common.h"
+#include "game/season/finance_display_data.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -116,13 +117,13 @@ extern "C" void PostMatchIncome_CloseBreakdown(void) {
 #pragma cplusplus reset
 
 typedef struct PostMatchIncome {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0x1DC];
     /* 01E0 */ u8 obj1E0[0x4];
 } PostMatchIncome;
 /* Prepares empty categories and bonuses for the game earnings. */
 void *PostMatchIncome_InitBreakdown(void *arg0) {
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_15F730);
+    ((PostMatchIncome *)arg0)->vtable = ((unsigned char *)lbl_1_data_15F730);
     memset(((PostMatchIncome *)arg0)->obj4, 0, 0x1DC);
     memset(((PostMatchIncome *)arg0)->obj1E0, 0, 0x120);
     return arg0;
@@ -195,7 +196,7 @@ void * Finance_PostIncomeBreakdown(void * arg0) {
 /* Finds a game income category in the earnings breakdown. */
 s32 PostMatchIncome_GetCategoryEntry(void *arg0, s32 arg1) {
     if (arg1 < 0x11) {
-        return (s32)((u8 *)arg0 + arg1 * 0x1C + 4);
+        return (s32)(((PostMatchIncome *)arg0)->obj4 + arg1 * 0x1C);
     }
     return 0;
 }
@@ -203,7 +204,7 @@ s32 PostMatchIncome_GetCategoryEntry(void *arg0, s32 arg1) {
 /* Finds a supplemental reward in the earnings breakdown. */
 s32 PostMatchIncome_GetBonusEntry(void *arg0, s32 arg1) {
     if (arg1 < 0x24) {
-        return (s32)((u8 *)arg0 + arg1 * 8 + 0x1E0);
+        return (s32)(((PostMatchIncome *)arg0)->obj1E0 + arg1 * 8);
     }
     return 0;
 }
@@ -317,11 +318,14 @@ extern "C" void *FinanceReportPage_New(void *arg0) {
 }
 
 typedef struct FinanceReportPage {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0xD8];
     /* 00DC */ void *unkDC;
-    /* 00E0 */ u8 padE0[0x8];
+    /* 00E0 */ s32 unkE0;
+    /* 00E4 */ s32 unkE4;
     /* 00E8 */ void *unkE8;
+    /* 00EC */ s32 unkEC;
+    /* 00F0 */ s32 unkF0;
 } FinanceReportPage;
 extern "C" void FinanceReportPage_Build(void *arg0) {
     V69A5F8Tab local20 = *(V69A5F8Tab *)lbl_1_rodata_421E8;
@@ -492,7 +496,8 @@ void *FinanceReportTitle_Create(void **arg0, s32 arg1) {
 }
 
 typedef struct FinanceReportTitle {
-    /* 0000 */ u8 pad0[0x160];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x15C];
     /* 0160 */ void *unk160;
     /* 0164 */ void *unk164;
     /* 0168 */ s32 unk168;
@@ -501,7 +506,7 @@ typedef struct FinanceReportTitle {
 extern "C" void *FinanceReportTitle_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         V69AACCObj *obj = ((V69AACCObj *)((FinanceReportTitle *)arg0)->unk160);
-        *(void **)arg0 = ((u8 *)lbl_1_data_15F828);
+        ((FinanceReportTitle *)arg0)->vtable = ((u8 *)lbl_1_data_15F828);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             *(V69AACCObj **)((u8 *)&((FinanceReportTitle *)arg0)->unk160) = 0;
@@ -575,16 +580,24 @@ extern __declspec(section ".rodata") s32 gBalanceTierThresholds[];
 void Window_AddPicture(void *, s32, void *, s32, s32);
 s32 Finance_GetMoney(void *);
 s32 Finance_GetMonthlyItem(void *, s32);
+typedef struct MonthTitle {
+    /* 0000 */ u8 pad0[0x164];
+    /* 0164 */ void *unk164;
+} MonthTitle;
 void MonthTitle_Show(void *arg0, s32 arg1) {
-    Window_Clear(*(void **)((u8 *)arg0 + 0x164));
-    Window_AddPicture(*(void **)((u8 *)arg0 + 0x164), FILE_season_money, gMonthTitlePictures[arg1], 0, 0);
+    Window_Clear(((MonthTitle *)arg0)->unk164);
+    Window_AddPicture(((MonthTitle *)arg0)->unk164, FILE_season_money, gMonthTitlePictures[arg1], 0, 0);
 }
 
+typedef struct YearTitle {
+    /* 0000 */ u8 pad0[0x164];
+    /* 0164 */ void *unk164;
+} YearTitle;
 extern void *lbl_1_data_15F7D0[];
 /* Shows the year as the title of the accounts. */
 void YearTitle_Show(void *arg0, s32 arg1) {
-    Window_Clear(*(void **)((u8 *)arg0 + 0x164));
-    Window_AddPicture(*(void **)((u8 *)arg0 + 0x164), FILE_season_money, lbl_1_data_15F7D0[arg1], 0, 0);
+    Window_Clear(((YearTitle *)arg0)->unk164);
+    Window_AddPicture(((YearTitle *)arg0)->unk164, FILE_season_money, lbl_1_data_15F7D0[arg1], 0, 0);
 }
 
 /* Classifies the current balance using the finance thresholds. */

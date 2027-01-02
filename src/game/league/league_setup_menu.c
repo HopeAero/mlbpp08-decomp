@@ -1,5 +1,7 @@
 /* LeagueSetupMenu, LeagueSettings and LeagueSetupOption. Code from 0x3AC2F4 to 0x3AE400 of ovl_main. */
 #include "common.h"
+#include "game/league/league_setup_option_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
@@ -1113,14 +1115,14 @@ void *LeagueSetupMenu_Create(void *arg0, s32 arg1) {
     ((LeagueSetupMenu *)arg0)->unk2BB0 = 0;
     ((LeagueSetupMenu *)arg0)->unk2BB4 = 0;
     ((LeagueSetupMenu *)arg0)->unk2BB8 = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BBC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C1C) = 0;
+    *(s32 *)&((LeagueSetupMenu *)arg0)->window = 0;
+    *(s32 *)&((LeagueSetupMenu *)arg0)->leagueNumberInput = 0;
+    *(s32 *)&((LeagueSetupMenu *)arg0)->helpBox = 0;
+    *(s32 *)&((LeagueSetupMenu *)arg0)->yesNoWindow = 0;
     ((LeagueSetupMenu *)arg0)->isQuitting = 0;
     ((LeagueSetupMenu *)arg0)->unk2BE8 = 0;
     ((LeagueSetupMenu *)arg0)->unk2BE0 = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BE4) = 0;
+    *(s32 *)&((LeagueSetupMenu *)arg0)->cursorFrame = 0;
     ((LeagueSetupMenu *)arg0)->unk2BC0 = 0;
     ((LeagueSetupMenu *)arg0)->unk2BC4 = 0;
     ((LeagueSetupMenu *)arg0)->unk2BC8 = 0;
@@ -1384,7 +1386,7 @@ void LeagueSetupMenu_LoadOptions(void *__restrict arg0) {
     a[5] = ((s32 (*)(s32))LeagueSettings_GetReplayAmount)(t);
     a[11] = ((s32 (*)(s32))LeagueSettings_GetPitchSpeed)(t);
     for (i = 0; i < 12; i++) {
-        ((s32 (*)())LeagueSetupOption_SetValue)(*(void **)(self + i * 4 + 0x2BEC), LeagueSetupMenu_ToOptionValue((s32)self, i + 6, a[i]));
+        ((s32 (*)())LeagueSetupOption_SetValue)(*(void **)(self + i * 4 + OFFSET_OF(LeagueSetupMenu, unk2BEC)), LeagueSetupMenu_ToOptionValue((s32)self, i + 6, a[i]));
     }
     LeagueSetupMenu_SetGames(self, m * a[0]);
     LeagueSetupMenu_RefreshGameCount(self);
@@ -1475,7 +1477,7 @@ void LeagueSetupMenu_StoreOptions(void *arg0) {
 }
 
 s32 LeagueSetupOption_GetValue(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xE4);
+    return ((LeagueSetupOption *)arg0)->unkE4;
 }
 
 void LeagueSettings_SetSeriesCount(u8 *arg0, u8 arg1) { *arg0 = arg1; }
@@ -1487,37 +1489,50 @@ void LeagueSettings_SetRunningLevel(u8* arg0, u8 arg1) {
     arg0[2] = arg1;
 }
 
+typedef struct LeagueSettings {
+    /* 0000 */ u8 pad0[0x3];
+    /* 0003 */ u8 unk3;
+    /* 0004 */ u8 unk4;
+    /* 0005 */ u8 unk5;
+    /* 0006 */ u8 unk6;
+    /* 0007 */ u8 unk7;
+    /* 0008 */ u8 obj8[0x1];
+    /* 0009 */ u8 unk9;
+    /* 000A */ u8 unkA;
+    /* 000B */ u8 unkB;
+    /* 000C */ u8 unkC;
+} LeagueSettings;
 void LeagueSettings_SetFieldingLevel(u8 *arg0, u8 arg1) {
-    arg0[3] = arg1;
+    ((LeagueSettings *)arg0)->unk3 = arg1;
 }
 
 void LeagueSettings_SetBattingLevel(void *, s32);
 void LeagueSettings_SetBattingLevel(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x4) = arg1;
+    ((LeagueSettings *)arg0)->unk4 = arg1;
 }
 
 void LeagueSettings_SetPitchingLevel(void *arg0, u8 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x5) = arg1;
+    ((LeagueSettings *)arg0)->unk5 = arg1;
 }
 
 void LeagueSettings_SetRain(void *arg0, u8 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x6) = arg1;
+    ((LeagueSettings *)arg0)->unk6 = arg1;
 }
 
-void LeagueSettings_SetWind(u8 *arg0, u8 arg1) { arg0[7] = arg1; }
+void LeagueSettings_SetWind(u8 *arg0, u8 arg1) { ((LeagueSettings *)arg0)->unk7 = arg1; }
 
 void LeagueSettings_SetErrors(void *arg0, signed char arg1) {
-    *((char *)arg0 + 8) = arg1;
+    *(((LeagueSettings *)arg0)->obj8) = arg1;
 }
 
-void LeagueSettings_SetInjuries(u8 *arg0, u8 arg1) { arg0[9] = arg1; }
+void LeagueSettings_SetInjuries(u8 *arg0, u8 arg1) { ((LeagueSettings *)arg0)->unk9 = arg1; }
 
-void LeagueSettings_SetConditionShown(u8 *arg0, u8 arg1) { arg0[10] = arg1; }
+void LeagueSettings_SetConditionShown(u8 *arg0, u8 arg1) { ((LeagueSettings *)arg0)->unkA = arg1; }
 
-void LeagueSettings_SetReplayAmount(u8 *arg0, u8 arg1) { arg0[11] = arg1; }
+void LeagueSettings_SetReplayAmount(u8 *arg0, u8 arg1) { ((LeagueSettings *)arg0)->unkB = arg1; }
 
 void LeagueSettings_SetPitchSpeed(u8 *arg0, u8 arg1) {
-    arg0[0xC] = arg1;
+    ((LeagueSettings *)arg0)->unkC = arg1;
 }
 
 s32 LeagueSetupMenu_ToSettingValue(s32 arg0, s32 arg1, s32 arg2) {
@@ -1674,7 +1689,7 @@ extern "C" void LeagueSetupMenu_PressAccept(void *arg0)
 #pragma cplusplus reset
 
 void LeagueNumberInput_SetStride(void *arg0, void *arg1) {
-    ((void **)arg0)[0x54 / 4] = arg1;
+    ((void * *)&((LeagueNumberInput *)arg0)->vtable)[0x54 / 4] = arg1;
 }
 
 #pragma cplusplus on
@@ -1883,7 +1898,7 @@ void LeagueSetupMenu_BuildOptions(Screen3AC *self) {
 }
 
 void LeagueSetupOption_SetKind(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xDC) = arg1;
+    ((LeagueSetupOption *)arg0)->unkDC = arg1;
 }
 
 #pragma dont_inline on
@@ -1934,7 +1949,7 @@ s32 LeagueSetupOption_GetLastValue(void *arg0) {
 #pragma dont_inline reset
 
 s32 LeagueSetupOption_GetKind(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xDC);
+    return ((LeagueSetupOption *)arg0)->unkDC;
 }
 
 s32 LeagueSetupOption_GetFirstValue(void *arg0) {
@@ -1975,7 +1990,7 @@ void LeagueSetupMenu_GetItemPosition(void *arg0, s32 arg1, s32 arg2) {
 
 void *LeagueSetupMenu_GetOption(void *arg0, s32 arg1) {
     s32 b = LeagueSetupMenu_GetFirstOfGroup(arg0, 2);
-    return *(void **)((u8 *)arg0 + (arg1 - b) * 4 + 0x2BEC);
+    return *(void **)((u8 *)&((LeagueSetupMenu *)arg0)->unk2BEC + (arg1 - b) * 4);
 }
 
 void LeagueSetupMenu_BuildHelp(LeagueSetupMenu *self) {
@@ -2092,7 +2107,7 @@ s32 LeagueSetupMenu_GetGames(LeagueSetupMenu *self) {
     return LeagueNumberInput_GetValue(self->leagueNumberInput);
 }
 s32 LeagueNumberInput_GetValue(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x50);
+    return *(s32 *)&((LeagueNumberInput *)arg0)->unk50;
 }
 
 void LeagueSetupMenu_MarkQuit(u8 *arg0) { ((LeagueSetupMenu *)arg0)->isQuitting = 1; }

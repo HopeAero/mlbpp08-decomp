@@ -1,5 +1,6 @@
 /* Retirement. Code from 0x621490 to 0x62227C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -24,9 +25,7 @@ typedef struct PlayerListVt {
     void *pad0[2];
     s32 (*count)(void *); /* +8 */
 } PlayerListVt;
-typedef struct PlayerList {
-    PlayerListVt *vt;
-} PlayerList;
+#include "game/season/player_list_data.h"
 typedef struct RetireSeason {
     u8 pad0[0x38];
     PlayerList *list;     /* 0x38: candidate list */
@@ -223,7 +222,7 @@ extern "C" void fn_1_621630(void) {}
 
 /* First step of the retirements: makes room by retiring the players without a club who are not needed. */
 extern "C" void Retirement_StepStart(u8 *arg0) {
-    arg0[0x270] = 1;
+    ((Retirement *)arg0)->unk270 = 1;
     Retirement_PickFreeAgents(arg0);
     *(fn_1_1B812C_vec *)(arg0 + 0x25C) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_155684);
 }
@@ -270,8 +269,8 @@ extern "C" void Retirement_StepAnnounce(u8 *arg0) {
     u8 *msg;
     IdList_Begin(begin, ((Retirement *)arg0)->obj3C);
     IdListIter_Copy(((Retirement *)arg0)->obj268, begin);
-    fn_1_873A4(arg0 + 0x3C);
-    if (IdList_IsEmpty(arg0 + 0x3C) == 0) {
+    fn_1_873A4((u8 *)&((Retirement *)arg0)->unk0 + OFFSET_OF(Retirement, obj3C));
+    if (IdList_IsEmpty(arg0 + OFFSET_OF(Retirement, obj3C)) == 0) {
         if (Match_IsSeasonMode() != 0) {
             msg = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(SEV_RETIREMENT, 0);
         } else if (Match_IsLifeMode() != 0) {
@@ -281,7 +280,7 @@ extern "C" void Retirement_StepAnnounce(u8 *arg0) {
             *(struct Rod12_6155_ *)(arg0 + 0x25C) = (*(struct Rod12_6155_ *)lbl_1_data_1556A8);
             return;
         }
-        for (IdList_Begin(it, arg0 + 0x3C); IdList_End(end, arg0 + 0x3C), IdListIter_NotEqual(it, end) != 0; IdListIter_Next(it)) {
+        for (IdList_Begin(it, arg0 + OFFSET_OF(Retirement, obj3C)); IdList_End(end, arg0 + OFFSET_OF(Retirement, obj3C)), IdListIter_NotEqual(it, end) != 0; IdListIter_Next(it)) {
             u16 id = *(u16 *)IdListIter_Get(it);
             if ((s32)Player_GetTeam((void *)id) != 0x20) {
                 AwardEntry_InitPlayerEntry(entry);
@@ -289,9 +288,9 @@ extern "C" void Retirement_StepAnnounce(u8 *arg0) {
                 PlayerRecordList_Add(msg + 0x2BC, entry);
             }
         }
-        IdList_Begin(begin2, arg0 + 0x3C);
+        IdList_Begin(begin2, arg0 + OFFSET_OF(Retirement, obj3C));
         IdListIter_Copy(it, begin2);
-        for (; IdList_End(end2, arg0 + 0x3C), IdListIter_NotEqual(it, end2) != 0; IdListIter_Next(it)) {
+        for (; IdList_End(end2, arg0 + OFFSET_OF(Retirement, obj3C)), IdListIter_NotEqual(it, end2) != 0; IdListIter_Next(it)) {
             u16 id = *(u16 *)IdListIter_Get(it);
             if ((s32)Player_GetTeam((void *)id) == 0x20) {
                 AwardEntry_InitPlayerEntry(entry2);
@@ -301,7 +300,7 @@ extern "C" void Retirement_StepAnnounce(u8 *arg0) {
         }
     }
     NumberMap_Create(ids);
-    for (IdList_Begin(it2, arg0 + 0x3C); IdList_End(end3, arg0 + 0x3C), IdListIter_NotEqual(it2, end3) != 0; IdListIter_Next(it2)) {
+    for (IdList_Begin(it2, arg0 + OFFSET_OF(Retirement, obj3C)); IdList_End(end3, arg0 + OFFSET_OF(Retirement, obj3C)), IdListIter_NotEqual(it2, end3) != 0; IdListIter_Next(it2)) {
         NumberMap_End(&last, ids);
         NumberMap_Insert(&found, ids, (u16 *)IdListIter_Get(it2), (u16 *)IdListIter_Get(it2));
         NumberMap_AreSame(&found, &last);
@@ -322,12 +321,12 @@ extern "C" void Retirement_RemoveNext(u8 *arg0) {
     s32 tmp[3];
     IdList_End(tmp, ((Retirement *)arg0)->obj3C);
     if (IdListIter_Equal(((Retirement *)arg0)->obj268, tmp)) {
-        arg0[0x270] = 0;
+        ((Retirement *)arg0)->unk270 = 0;
         *(fn_1_1B812C_vec *)(arg0 + 0x25c) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_1556C0);
     } else {
-        u16 *p = (u16 *)IdListIter_Get(arg0 + 0x268);
+        u16 *p = (u16 *)IdListIter_Get((u8 *)&((Retirement *)arg0)->unk0 + OFFSET_OF(Retirement, obj268));
         Retirement_RemovePlayer(arg0, *p);
-        IdListIter_Next(arg0 + 0x268);
+        IdListIter_Next(arg0 + OFFSET_OF(Retirement, obj268));
     }
 }
 
@@ -354,7 +353,7 @@ extern "C" s32 fn_1_621B04(u8 *arg0) {
 /* Prepares the empty list of players who retire. */
 extern "C" void *Retirement_CreateList(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_155700);
+    ((Retirement *)arg0)->unk0 = ((u8 *)lbl_1_data_155700);
     *(s32 *)((u8 *)&((Retirement *)arg0)->unk38) = 0;
     IdList_Create(((Retirement *)arg0)->obj3C);
     return arg0;
@@ -366,7 +365,7 @@ extern "C" void *Retirement_CreateList(void *arg0) {
 extern "C" void *Retirement_DestroyList(void *arg0, int arg1) {
     if (arg0 != 0) {
         VCls621B58 *obj = ((VCls621B58 *)((Retirement *)arg0)->unk38);
-        *(void **)arg0 = ((u8 *)lbl_1_data_155700);
+        ((Retirement *)arg0)->unk0 = ((u8 *)lbl_1_data_155700);
         if (obj != 0) {
             if (obj != 0) obj->vf10(1);
             *(s32 *)((u8 *)&((Retirement *)arg0)->unk38) = 0;
@@ -431,7 +430,7 @@ void Retirement_PickFreeAgents(void * self_) {
         for (i = 0; i < PlayerRanking_GetCount(((Retirement *)self)->unk38); i++) {
             a = PlayerRanking_GetPlayer(((Retirement *)self)->unk38, i);
             if ((s32)Season_GetPlayerAge((u16)((void *)a)) >= 0x23 && PlayerWorth_Calc((void *)a, 0, 1) < 0xfa) {
-                List_AddPlayerId(self + 0x3c, &a);
+                List_AddPlayerId(self + OFFSET_OF(Retirement, obj3C), &a);
                 PlayerSearch_RemoveCandidate(((Retirement *)self)->unk38, a);
             }
         }
@@ -443,7 +442,7 @@ void Retirement_PickFreeAgents(void * self_) {
             PlayerList_SortByKey(((Retirement *)self)->unk38, 0x17, 1);
             for (j = 0; j < n; j++) {
                 b = PlayerRanking_GetPlayer(((Retirement *)self)->unk38, j);
-                List_AddPlayerId(self + 0x3c, &b);
+                List_AddPlayerId(self + OFFSET_OF(Retirement, obj3C), &b);
             }
         }
     }
@@ -453,7 +452,7 @@ void Retirement_PickFreeAgents(void * self_) {
 #pragma peephole reset
 void *Retirement_CreateCounts(void *arg0) {
     Retirement_CreateList(arg0);
-    *(u32 **)arg0 = ((u32 *)lbl_1_data_155750);
+    ((u32 *)((Retirement *)arg0)->unk0) = ((u32 *)lbl_1_data_155750);
     memset((u8 *)&((Retirement *)arg0)->unkDC, 0, 0x80);
     memset((u8 *)&((Retirement *)arg0)->unk15C, 0, 0x80);
     memset((u8 *)&((Retirement *)arg0)->unk1DC, 0, 0x80);
@@ -561,12 +560,12 @@ extern "C" void Retirement_PickPlayers(RetireSeason *season, s32 kind) {
 
 /* Tells if a team still has enough batters to let one retire. */
 u32 Retirement_CanLoseBatter(u8 *arg0, void *arg1) {
-    return *(s32 *)(arg0 + (s32)Player_GetTeam(arg1) * 4 + 0x15C) > 9;
+    return *(s32 *)((u8 *)&((Retirement *)arg0)->unk15C + (s32)Player_GetTeam(arg1) * 4) > 9;
 }
 
 /* Tells if a team still has enough pitchers to let one retire. */
 u32 Retirement_CanLosePitcher(u8 *arg0, void *arg1) {
-    return *(s32 *)(arg0 + (s32)Player_GetTeam(arg1) * 4 + 0x1DC) > 1;
+    return *(s32 *)((u8 *)&((Retirement *)arg0)->unk1DC + (s32)Player_GetTeam(arg1) * 4) > 1;
 }
 
 #pragma cplusplus on

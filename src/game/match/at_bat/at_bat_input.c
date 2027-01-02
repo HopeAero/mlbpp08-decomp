@@ -18,9 +18,12 @@
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/glyph_text.h"
-typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
-typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
-typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
+#include "game/match/game_state.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/celebration_data.h"
+typedef struct PitchRecord0 { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord0;
+typedef struct PitchLog0 { PitchRecord0 rec[300]; s32 count; } PitchLog0;
+typedef struct PitchView { u8 pad[0x4FE0]; PitchLog0 log[2]; } PitchView;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
 
@@ -28,8 +31,8 @@ typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     return a && b;
 }
 
@@ -71,7 +74,7 @@ struct BatVec { f32 x, y, z, w; } __attribute__((aligned(16)));
 typedef struct BatVec BatVec;
 typedef struct { f32 x, y, z, w; } Vec16 __attribute__((aligned(16)));
 typedef struct { u8 pad0[0x30]; BatVec stick[5]; u8 pad80[0xF0]; } TeamInput;
-typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 swungInZone, takenInZone, swungOutside, takenOutside, firstPitchSwings; } SwingStats;
+typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 swungInZone, takenInZone, swungOutside, takenOutside, firstPitchSwings; } SwingStats0;
 typedef struct { u8 player; u8 pad1[0x17]; } BaseRunner;
 typedef struct {
     u8 pad0[0x37568];
@@ -208,7 +211,7 @@ typedef struct {
     u8 lastPitcherPlayer;
     u8 x37CD1;
     u8 pad37CD2[0x7F2];
-    SwingStats swingStats[2];
+    SwingStats0 swingStats[2];
 } PlayState;
 typedef struct {
     u8 x0;
@@ -260,11 +263,11 @@ typedef struct {
     u8* pitcher;
     u8 pad19FA4[0x8];
     s32 pitcherRecord;
-} GameState;
+} MatchView0;
 #define playState (*(PlayState **)gAtBat)
 /* The part of the play state the pitch aim uses: cursor, frames left and spread. */
 #define pitchAim (*(PitchAim **)gAtBat)
-#define gameState (*(GameState **)&((u8 *)gMatch))
+#define gameState (*(MatchView0 **)&((u8 *)gMatch))
 
 /* Cursor steps for the eight directions of the stick: normal swing and full swing. */
 
@@ -283,11 +286,11 @@ static inline s32 bat_input(void) {
     s32 r;
     if (gameState->cpuBats != 0) {
         r = 1;
-    } else if (playState->cursorMode == 1) {
+    } else if (((AtBatState *)playState)->batterInput == 1) {
         r = 2;
     } else {
         r = 1;
-        if (playState->cursorMode == 2) {
+        if (((AtBatState *)playState)->batterInput == 2) {
             r = 3;
         }
     }
@@ -320,9 +323,9 @@ static inline s32 bat_input(void) {
 /* Ready stance while the pitch is on its way: swing, show bunt or keep moving the cursor. */
 
 static inline s32 count_foul(void) {
-    playState->swingMarks = 2;
-    playState->zone = 0;
-    playState->cursorColor = 0;
+    ((AtBatState *)playState)->swingMarks = 2;
+    ((AtBatState *)playState)->zone = 0;
+    ((AtBatState *)playState)->cursorColor = 0;
     Sound_PlayForBatter(0x2002);
     gameState->strikes++;
     return 1;
@@ -408,7 +411,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (gMatch->teams[1])[0x885] = 1;
+        ((MatchTeam *)gMatch->teams[1])->newPitcher = 1;
     }
 }
 
@@ -483,7 +486,7 @@ static inline BOOL throwsStrike(s32 speed) {
 
 #pragma dont_inline reset
 
-static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
+static inline u8 Get3756D(void) { return ((AtBatState *)gAtBat[0])->timer; }
 
 #pragma optimize_for_size on
 
@@ -545,14 +548,14 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
     if (gMatch->strikes == 2 && gMatch->balls == 3 && gMatch->outs == 2) {
-        if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
-            *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
+        if (((AtBatState *)((s32 *)gAtBat)[0])->runner[0] == 1) {
+            ((AtBatState *)((s32 *)gAtBat)[0])->runner[0] = 2;
             Runner_OrderSteal(1);
-            if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37771) == 1) {
-                *(u8 *)(((s32 *)gAtBat)[0] + 0x37771) = 2;
+            if (((AtBatState *)((s32 *)gAtBat)[0])->runner[1] == 1) {
+                ((AtBatState *)((s32 *)gAtBat)[0])->runner[1] = 2;
                 Runner_OrderSteal(2);
-                if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37772) == 1) {
-                    *(u8 *)(((s32 *)gAtBat)[0] + 0x37772) = 2;
+                if (((AtBatState *)((s32 *)gAtBat)[0])->runner[2] == 1) {
+                    ((AtBatState *)((s32 *)gAtBat)[0])->runner[2] = 2;
                     Runner_OrderSteal(3);
                 }
             }
@@ -590,12 +593,12 @@ static inline s32 startForcedRunners(void) {
 #pragma dont_inline on
 
 static inline void SetSlotState(s32 state) {
-    u8 *p = (u8 *)((s32 *)gAtBat)[0] + 0x30000;
+    u8 *p = &((u8 *)((AtBatState *)((s32 *)gAtBat)[0])->pitches[1][33].tally[1].byPlace[4][3])[1];
     *(u8 *)(p + p[0x75D5] * 0x24 + 0x79BC) = state;
 }
 
 static inline void SetSlotStep(s32 step) {
-    u8 *p = (u8 *)((s32 *)gAtBat)[0] + 0x30000;
+    u8 *p = &((u8 *)((AtBatState *)((s32 *)gAtBat)[0])->pitches[1][33].tally[1].byPlace[4][3])[1];
     *(u8 *)(p + p[0x75D5] * 0x24 + 0x79BD) = step;
 }
 
@@ -682,7 +685,7 @@ inline void Call738174(V738174 *self) { self->vf10(0); }
 static inline s32 Count73E6E8(void) {
     s32 n = 0;
     s32 k;
-    B73E6E8 *b = (B73E6E8 *)(GG + 0x18);
+    B73E6E8 *b = (B73E6E8 *)(&((MatchState *)GG)->leftBatter);
     for (k = 0; k < 3; k++) {
         if (((B73E6E8 *)((u8 *)&b[k] + 0x19F38))->id != 0xFF) n++;
     }
@@ -819,7 +822,7 @@ static inline s32 C744C98(s32 y) {
 #pragma opt_unroll_loops off
 #pragma function_align 4
 static inline s32 Count_74843C(void) { return (gMatch->hasDesignatedHitter != 0) + 9; }
-static inline s32 Attack_74843C(void) { return gMatch->unk3 ^ gMatch->bottom; }
+static inline s32 Attack_74843C(void) { return gMatch->firstTeamHome ^ gMatch->bottom; }
 static inline s32 Other_74843C(s32 side) { return side ^ 1; }
 
 #undef B
@@ -903,15 +906,15 @@ extern "C" void Input_ReadAtBat(void) {
     f32 ry;
     Input_KeepPads();
     g = ((u8 *)gMatch);
-    if (g[0x3D5]) {
-        Memory_ClearBytes(&PAD748934->kind0, 0x54);
+    if (((MatchState *)g)->unk3D5) {
+        Memory_ClearBytes(&((AtBatState *)PAD748934)->batterInput, 0x54);
         return;
     }
-    team0 = *(s8 **)(*(u8 **)(g + 0x19EF0) + 0x890);
-    team1 = *(s8 **)(*(u8 **)(g + 0x19EF4) + 0x890);
-    switch (gGameState[0xD]) {
+    team0 = ((MatchTeam *)((MatchState *)g)->teams[0])->options;
+    team1 = ((MatchTeam *)((MatchState *)g)->teams[1])->options;
+    switch (((GameState *)gGameState)->mode) {
     case 3:
-        switch (*(u16 *)(gGameState + 0x138)) {
+        switch (((GameState *)gGameState)->practiceKind) {
         case 0:
         case 3:
         case 4:
@@ -933,7 +936,7 @@ extern "C" void Input_ReadAtBat(void) {
         }
         break;
     default:
-        if ((g[3] || g[2]) && (!(*(u8 **)&((u8 *)gMatch))[3] || !(*(u8 **)&((u8 *)gMatch))[2])) {
+        if ((((MatchState *)g)->firstTeamHome || ((MatchState *)g)->bottom) && (!(*(u8 **)&((u8 *)gMatch))[3] || !(*(u8 **)&((u8 *)gMatch))[2])) {
             p0 = 1;
             p1 = 0;
         } else {
@@ -941,8 +944,8 @@ extern "C" void Input_ReadAtBat(void) {
             p1 = 1;
         }
     }
-    if (team0[1]) {
-        if (team0[0x11]) {
+    if (((MatchOptions *)team0)->unk1) {
+        if (((MatchOptions *)team0)->unk11) {
             kindA = 1;
         } else {
             kindA = 2;
@@ -950,8 +953,8 @@ extern "C" void Input_ReadAtBat(void) {
     } else {
         kindA = 0;
     }
-    if (team1[1]) {
-        if (team1[0x11]) {
+    if (((MatchOptions *)team1)->unk1) {
+        if (((MatchOptions *)team1)->unk11) {
             kindB = 1;
         } else {
             kindB = 2;
@@ -963,7 +966,7 @@ extern "C" void Input_ReadAtBat(void) {
         kindB = 0;
     }
     if ((gGameState + p0)[0x2B8] == 1) {
-        switch (team0[0x11]) {
+        switch (((MatchOptions *)team0)->unk11) {
         default:
             kindA = 1;
             break;
@@ -973,7 +976,7 @@ extern "C" void Input_ReadAtBat(void) {
         }
     }
     if ((gGameState + p1)[0x2B8] == 1) {
-        switch (team1[0x11]) {
+        switch (((MatchOptions *)team1)->unk11) {
         default:
             kindB = 1;
             break;
@@ -982,38 +985,38 @@ extern "C" void Input_ReadAtBat(void) {
             break;
         }
     }
-    PAD748934->kind0 = kindA;
-    PAD748934->kind1 = kindB;
+    ((AtBatState *)PAD748934)->batterInput = kindA;
+    ((AtBatState *)PAD748934)->pitcherInput = kindB;
     if ((gGameState + p0)[0x2B8] == 3) {
         Dev748934 *d;
         d = (Dev748934 *)PadManager_GetGcPad(Engine_GetPad(), p0);
-        PAD748934->stick[0][0] = 128.0f * d->axis(0);
+        ((f32 *)&((AtBatState *)PAD748934)->stick[0][0])[0] = 128.0f * d->axis(0);
         d = (Dev748934 *)PadManager_GetGcPad(Engine_GetPad(), p0);
-        PAD748934->stick[0][1] = -128.0f * d->axis(1);
-    } else if ((gGameState + p0)[0x2B8] != 0) {
+        ((f32 *)&((AtBatState *)PAD748934)->stick[0][0])[1] = -128.0f * d->axis(1);
+    } else if (((GameState *)gGameState)->controllers[p0] != 0) {
         Dev748934 *d;
         d = (Dev748934 *)PadManager_GetRemote(Engine_GetPad(), p0);
-        PAD748934->stick[0][0] = 128.0f * d->axis(0);
+        ((f32 *)&((AtBatState *)PAD748934)->stick[0][0])[0] = 128.0f * d->axis(0);
         d = (Dev748934 *)PadManager_GetRemote(Engine_GetPad(), p0);
-        PAD748934->stick[0][1] = -128.0f * d->axis(1);
+        ((f32 *)&((AtBatState *)PAD748934)->stick[0][0])[1] = -128.0f * d->axis(1);
     }
     if ((gGameState + p1)[0x2B8] == 3) {
         Dev748934 *d;
         d = (Dev748934 *)PadManager_GetGcPad(Engine_GetPad(), p1);
-        PAD748934->stick[1][0] = 128.0f * d->axis(0);
+        ((f32 *)&((AtBatState *)PAD748934)->stick[1][0])[0] = 128.0f * d->axis(0);
         d = (Dev748934 *)PadManager_GetGcPad(Engine_GetPad(), p1);
-        PAD748934->stick[1][1] = -128.0f * d->axis(1);
-    } else if ((gGameState + p1)[0x2B8] != 0) {
+        ((f32 *)&((AtBatState *)PAD748934)->stick[1][0])[1] = -128.0f * d->axis(1);
+    } else if (((GameState *)gGameState)->controllers[p1] != 0) {
         Dev748934 *d;
         d = (Dev748934 *)PadManager_GetRemote(Engine_GetPad(), p1);
-        PAD748934->stick[1][0] = 128.0f * d->axis(0);
+        ((f32 *)&((AtBatState *)PAD748934)->stick[1][0])[0] = 128.0f * d->axis(0);
         d = (Dev748934 *)PadManager_GetRemote(Engine_GetPad(), p1);
-        PAD748934->stick[1][1] = -128.0f * d->axis(1);
+        ((f32 *)&((AtBatState *)PAD748934)->stick[1][0])[1] = -128.0f * d->axis(1);
     }
-    lx = PAD748934->stick[0][0];
-    ly = PAD748934->stick[0][1];
-    rx = PAD748934->stick[1][0];
-    ry = PAD748934->stick[1][1];
+    lx = ((f32 *)&((AtBatState *)PAD748934)->stick[0][0])[0];
+    ly = ((f32 *)&((AtBatState *)PAD748934)->stick[0][0])[1];
+    rx = ((f32 *)&((AtBatState *)PAD748934)->stick[1][0])[0];
+    ry = ((f32 *)&((AtBatState *)PAD748934)->stick[1][0])[1];
     pad0 = Input_ReadHeldButtons(p0);
     pad1 = Input_ReadHeldButtons(p1);
     extra = 0;
@@ -1078,7 +1081,7 @@ extern "C" void Input_ReadAtBat(void) {
         lim_x = 0.5f;
         lim_y = -0.85f;
         lim_z = 0.1f;
-        if (PAD748934->mode == 8) {
+        if (((AtBatState *)PAD748934)->batterState == 8) {
             lim_y = -0.3f;
             lim_x = 0.7f;
             lim_z = 0.9f;
@@ -1120,7 +1123,7 @@ extern "C" void Input_ReadAtBat(void) {
     if ((gGameState + p1)[0x2B8] == 0) {
         Dev748934 *d;
         if (pad1 & 0x28) {
-            PAD748934->roll = 0.0f;
+            ((AtBatState *)PAD748934)->roll = 0.0f;
             out1 |= 0x80000;
         }
         if (pad1 & 0x4) out1 |= 0x20;
@@ -1131,9 +1134,9 @@ extern "C" void Input_ReadAtBat(void) {
         }
         d = (Dev748934 *)PadManager_GetRemote(Engine_GetPad(), p1);
         if (d->held(8)) {
-            PAD748934->roll = 4.2f;
+            ((AtBatState *)PAD748934)->roll = 4.2f;
         } else if (d->held(9)) {
-            PAD748934->roll = -4.2f;
+            ((AtBatState *)PAD748934)->roll = -4.2f;
         }
     } else {
         if (pad1 & 0x80) out1 |= 0x10;
@@ -1156,7 +1159,7 @@ extern "C" void Input_ReadAtBat(void) {
             if (pad1 & 0x40) out1 |= 0x8000;
         }
         if (pad1 & 0x340) out1 |= 0x80000;
-        if (team1[0] == 0) {
+        if (((MatchOptions *)team1)->unk0 == 0) {
             if (pad1 & 0x100) out1 |= 0x100;
             if (pad1 & 0x40) out1 |= 0x200;
             if (pad1 & 0x200) out1 |= 0x400;
@@ -1180,19 +1183,19 @@ extern "C" void Input_ReadAtBat(void) {
         bool high1;
         part0 = gMatch->cpuBats == 1;
         high0 = gMatch->cpuRuns == 1;
-        all1 = gMatch->unk6C5 != 0;
-        all0 = gMatch->unk6C4 != 0;
-        part1 = gMatch->unk6C8 == 1;
-        high1 = gMatch->unk6CE == 1;
+        all1 = gMatch->cpuFielding != 0;
+        all0 = gMatch->cpuBatting != 0;
+        part1 = gMatch->cpuPitches == 1;
+        high1 = gMatch->cpuFields == 1;
         s32 i;
         if (all0) {
-            PAD748934->stick[0][0] = 0.0f;
-            PAD748934->stick[0][1] = 0.0f;
+            ((f32 *)&((AtBatState *)PAD748934)->stick[0][0])[0] = 0.0f;
+            ((f32 *)&((AtBatState *)PAD748934)->stick[0][0])[1] = 0.0f;
             out0 = 0;
         } else {
             if (part0) {
-                PAD748934->stick[0][0] = 0.0f;
-                PAD748934->stick[0][1] = 0.0f;
+                ((f32 *)&((AtBatState *)PAD748934)->stick[0][0])[0] = 0.0f;
+                ((f32 *)&((AtBatState *)PAD748934)->stick[0][0])[1] = 0.0f;
                 out0 &= ~0x1FF;
             }
             if (high0) {
@@ -1200,13 +1203,13 @@ extern "C" void Input_ReadAtBat(void) {
             }
         }
         if (all1) {
-            PAD748934->stick[1][0] = 0.0f;
-            PAD748934->stick[1][1] = 0.0f;
+            ((f32 *)&((AtBatState *)PAD748934)->stick[1][0])[0] = 0.0f;
+            ((f32 *)&((AtBatState *)PAD748934)->stick[1][0])[1] = 0.0f;
             out1 = 0;
         } else {
             if (part1) {
-                PAD748934->stick[1][0] = 0.0f;
-                PAD748934->stick[1][1] = 0.0f;
+                ((f32 *)&((AtBatState *)PAD748934)->stick[1][0])[0] = 0.0f;
+                ((f32 *)&((AtBatState *)PAD748934)->stick[1][0])[1] = 0.0f;
                 out1 &= ~0x7FF;
             }
             if (high1) {
@@ -1221,12 +1224,12 @@ extern "C" void Input_ReadAtBat(void) {
             PAD748934->hist0[i] = PAD748934->hist0[last];
             PAD748934->hist1[i] = PAD748934->hist1[last];
         }
-        PAD748934->hist0[0] = PAD748934->cur0;
-        PAD748934->hist1[0] = PAD748934->cur1;
-        PAD748934->trg0 = out0 & ~PAD748934->cur0;
-        PAD748934->trg1 = out1 & ~PAD748934->cur1;
-        PAD748934->cur0 = out0;
-        PAD748934->cur1 = out1;
+        ((AtBatState *)PAD748934)->batterHistory[0] = ((AtBatState *)PAD748934)->batterHeld;
+        ((AtBatState *)PAD748934)->pitcherHistory[0] = ((AtBatState *)PAD748934)->pitcherHeld;
+        ((AtBatState *)PAD748934)->batterPressed = out0 & ~((AtBatState *)PAD748934)->batterHeld;
+        ((AtBatState *)PAD748934)->pitcherPressed = out1 & ~((AtBatState *)PAD748934)->pitcherHeld;
+        ((AtBatState *)PAD748934)->batterHeld = out0;
+        ((AtBatState *)PAD748934)->pitcherHeld = out1;
     }
 }
 #pragma fp_contract reset
@@ -1253,40 +1256,40 @@ s32 Input_IsStickChosen(u32 arg0) {
 
 /* Moves the at-bat on to its next stage. */
 void AtBat_NextState(void) {
-    *(u8 *)(((s32 *)gAtBat)[0] + 0x37568) += 1;
-    *(u8 *)(((s32 *)gAtBat)[0] + 0x37569) = 0;
-    *(u8 *)(((s32 *)gAtBat)[0] + 0x3756A) = 0;
+    ((AtBatState *)((s32 *)gAtBat)[0])->state += 1;
+    ((AtBatState *)((s32 *)gAtBat)[0])->stateStep = 0;
+    ((AtBatState *)((s32 *)gAtBat)[0])->step = 0;
 }
 
 /* Goes on to the next stage of the at-bat if the present one has already begun. */
 void AtBat_LeaveForNext(void) {
-    if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37569) != 0) {
-        *(u8 *)(((s32 *)gAtBat)[0] + 0x37568) += 1;
-        *(u8 *)(((s32 *)gAtBat)[0] + 0x37569) = 0;
-        *(u8 *)(((s32 *)gAtBat)[0] + 0x3756A) = 0;
+    if (((AtBatState *)((s32 *)gAtBat)[0])->stateStep != 0) {
+        ((AtBatState *)((s32 *)gAtBat)[0])->state += 1;
+        ((AtBatState *)((s32 *)gAtBat)[0])->stateStep = 0;
+        ((AtBatState *)((s32 *)gAtBat)[0])->step = 0;
     }
 }
 
 /* Puts the at-bat in a given stage. */
 void AtBat_SetState(s32 arg0) {
-    *(u8 *)(((s32 *)gAtBat)[0] + 0x37568) = arg0;
-    *(u8 *)(((s32 *)gAtBat)[0] + 0x37569) = 0;
-    *(u8 *)(((s32 *)gAtBat)[0] + 0x3756A) = 0;
+    ((AtBatState *)((s32 *)gAtBat)[0])->state = arg0;
+    ((AtBatState *)((s32 *)gAtBat)[0])->stateStep = 0;
+    ((AtBatState *)((s32 *)gAtBat)[0])->step = 0;
 }
 
 /* Puts the at-bat in another stage if the present one has already begun. */
 void AtBat_LeaveForState(u8 arg0) {
-    if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37569) != 0) {
-        *(u8 *)(((s32 *)gAtBat)[0] + 0x37568) = arg0;
-        *(u8 *)(((s32 *)gAtBat)[0] + 0x37569) = 0;
-        *(u8 *)(((s32 *)gAtBat)[0] + 0x3756A) = 0;
+    if (((AtBatState *)((s32 *)gAtBat)[0])->stateStep != 0) {
+        ((AtBatState *)((s32 *)gAtBat)[0])->state = arg0;
+        ((AtBatState *)((s32 *)gAtBat)[0])->stateStep = 0;
+        ((AtBatState *)((s32 *)gAtBat)[0])->step = 0;
     }
 }
 
 /* If the camera had moved for the batter who came up, puts it back. */
 void AtBat_RestoreCamera(void) {
     u8 *p = gAtBat[0];
-    if (p[0x375CE] != 0) {
+    if (((AtBatState *)p)->cameraReady != 0) {
         AtBat_ResetCamera();
     }
 }
@@ -1311,9 +1314,9 @@ f32 Pitch_GetZoneRight(void) {
 void SuccessMatch_MarkOwnCharge(u8 *arg0, s32 arg1) {
     if (Match_IsSuccessMode() != 0) {
         if (arg1 == 0) {
-            arg0[6] = 0;
-        } else if (gMatch->fielder[1].player == gMatch->unk1A0C8) {
-            arg0[6] = arg1;
+            ((RunnerCharge *)arg0)->byOwnPlayer = 0;
+        } else if (gMatch->fielder[1].player == gMatch->ownPlayer) {
+            ((RunnerCharge *)arg0)->byOwnPlayer = arg1;
         }
     }
 }
@@ -1344,47 +1347,47 @@ extern V7498D8 gColorBlack;
 #define B (*(u8 **)gAtBat)
 /* Empties all the data of the at-bat. */
 void AtBat_ClearMemory(void) {
-    memset(B + 0x37568, 0, 0x80);
-    memset(B + 0x375E8, 0, 0x6C);
-    memset(B + 0x37654, 0, 0x74);
-    memset(B + 0x376D0, 0, 0x80);
-    memset(B + 0x37750, 0, 0x20);
-    memset(B + 0x37770, 0, 0x3C);
-    memset(B + 0x377AC, 0, 0x54);
-    memset(B + 0x37800, 0, 0x100);
-    memset(B + 0x37900, 0, 0x94);
-    memset(B + 0x37994, 0, 3);
-    memset(B + 0x37998, 0, 0x24);
-    memset(B + 0x379BC, 0, 0x144);
-    memset(B + 0x37B00, 0, 0x90);
-    memset(B + 0x37B90, 0, 0x78);
-    memset(B + 0x37C08, 0, 0xE);
-    memset(B + 0x37C18, 0, 0x28);
+    memset(&((AtBatState *)B)->state, 0, 0x80);
+    memset((u8 *)&((AtBatState *)B)->pitchX, 0, 0x6C);
+    memset((u8 *)&((AtBatState *)B)->batterState, 0, 0x74);
+    memset((u8 *)&((AtBatState *)B)->catchX, 0, 0x80);
+    memset((u8 *)&((AtBatState *)B)->ballX, 0, 0x20);
+    memset(((AtBatState *)B)->runner, 0, 0x3C);
+    memset(&((AtBatState *)B)->batterInput, 0, 0x54);
+    memset((u8 *)&((AtBatState *)B)->cpuPitchState, 0, 0x100);
+    memset((u8 *)&((AtBatState *)B)->batPlan, 0, 0x94);
+    memset(&((AtBatState *)B)->stealPlanned, 0, 3);
+    memset(&((AtBatState *)B)->practicePitches, 0, 0x24);
+    memset((u8 *)&((AtBatState *)B)->fielder[0], 0, 0x144);
+    memset((u8 *)&((AtBatState *)B)->umpire[0], 0, 0x90);
+    memset((u8 *)&((AtBatState *)B)->man[0], 0, 0x78);
+    memset((u8 *)&((AtBatState *)B)->homeRunPitches, 0, 0xE);
+    memset((u8 *)&((AtBatState *)B)->looseBatX, 0, 0x28);
     {
-        V7498D8 *p = (V7498D8 *)(B + 0x37C40);
+        V7498D8 *p = (V7498D8 *)((u8 *)&((AtBatState *)B)->plateX);
         p->x = gColorBlack.x;
         p->y = gColorBlack.y;
         p->z = gColorBlack.z;
         p->w = gColorBlack.w;
     }
     {
-        V7498D8 *p = (V7498D8 *)(B + 0x37C50);
+        V7498D8 *p = (V7498D8 *)((u8 *)&((AtBatState *)B)->gloveX);
         p->x = gColorBlack.x;
         p->y = gColorBlack.y;
         p->z = gColorBlack.z;
         p->w = gColorBlack.w;
     }
-    memset(B + 0x37C60, 0, 0x6C);
-    memset(B + 0x37CCC, 0, 0x20);
+    memset((u8 *)&((AtBatState *)B)->viewBatterEntry, 0, 0x6C);
+    memset((u8 *)&((AtBatState *)B)->charge[0], 0, 0x20);
     memset(B, 0, 0x34FDE);
-    memset(B + 0x34FE0, 0, 0x2588);
-    memset(B + 0x37CEC, 0, 0x578);
-    memset(B + 0x38264, 0, 0x230);
-    memset(B + 0x38648, 0, 2);
-    memset(B + 0x3864A, 0, 2);
-    memset(B + 0x38494, 0, 0x30);
-    memset(B + 0x384C4, 0, 0xAC);
-    memset(B + 0x38570, 0, 0xD8);
+    memset((u8 *)&((AtBatState *)B)->log[0], 0, 0x2588);
+    memset((u8 *)((AtBatState *)B)->plateAppearances, 0, 0x578);
+    memset((u8 *)((AtBatState *)B)->lineupAppearances, 0, 0x230);
+    memset(((AtBatState *)B)->pitcherNumber, 0, 2);
+    memset(((AtBatState *)B)->batterUp, 0, 2);
+    memset(((AtBatState *)B)->obj38494, 0, 0x30);
+    memset((u8 *)&((AtBatState *)B)->swingStats[0], 0, 0xAC);
+    memset((u8 *)((AtBatState *)B)->resultsByPlace, 0, 0xD8);
 }
 #undef B
 

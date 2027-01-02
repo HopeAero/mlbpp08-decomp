@@ -10,6 +10,7 @@
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/roster/player_card.h"
+#include "game/match/at_bat/at_bat_state.h"
 
 extern u8 *gAtBat;
 extern MatchState *gMatch;
@@ -57,7 +58,7 @@ extern u32 Player_GetPitchType(void *, u8);
 /* 0 or 1 from the byte at ((u8 *)gMatch)+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
     s32 variant = gMatch->leftPitcher != 0;
-    if (gAtBat[0x375D8] == 1) {
+    if (((AtBatState *)gAtBat)->view == 1) {
         variant ^= 1;
     }
     return variant;
@@ -118,7 +119,7 @@ extern const u8 lbl_1_rodata_20A30[2][13];
 #pragma dont_inline off
 #pragma inline_depth(8)
 #define BATTERS_264D10(team) ((Batter264D10 *)(gAtBat + (team) * (s32)(41 * sizeof(Batter264D10))))
-static inline s32 team264D10(void) { return gMatch->unk3 ^ gMatch->bottom ^ 1; }
+static inline s32 team264D10(void) { return gMatch->firstTeamHome ^ gMatch->bottom ^ 1; }
 static inline s16 *kindWeight264D10(s32 kind) { return &PITCH_264D10->kind[kind]; }
 /* The computer batter gives more weight to the pitches this pitcher throws most. */
 void CpuBat_WeighPitcherHabits(void) {
@@ -162,28 +163,28 @@ void CpuBat_PickExpectedPitch(void) {
     s32 v;
     s32 total = 0;
     for (i = 1; i < 13; i++) {
-        v = ((G265010 *)gAtBat)->w[i];
+        v = ((AtBatState *)gAtBat)->batPlan.kindWeights[i];
         if ((u8)Player_GetPitchType(team, i) == 0) {
             v = 0;
         } else if (v < 0) {
             v = 0;
         }
         total += v;
-        ((G265010 *)gAtBat)->w[i] = v;
+        ((AtBatState *)gAtBat)->batPlan.kindWeights[i] = v;
     }
     r = Random_GetRange(0, total);
     {
         G265010 *g = (G265010 *)gAtBat;
         s32 k;
         for (k = 1; k < 13; k++) {
-            r -= g->w[k];
+            r -= ((AtBatState *)g)->batPlan.kindWeights[k];
             if (r < 0) {
                 break;
             }
         }
-        g->sel = k;
+        ((AtBatState *)g)->batPlan.guess = k;
     }
-    ((G265010 *)gAtBat)->done = 1;
+    ((AtBatState *)gAtBat)->batPlan.done = 1;
 }
 #pragma use_lmw_stmw reset
 #pragma function_align 4
@@ -192,13 +193,13 @@ void CpuBat_PickExpectedPitch(void) {
 #pragma inline_depth(8)
 extern u32 Player_GetPitchType(void *, u8);
 static inline E265184 *get265184(H265184 *h, s32 k) {
-    if (k >= 0 && k <= h->n) return &h->e[h->n - k];
+    if (k >= 0 && k <= h->n) return (E265184 *)&((PitchLog *)h)->rec[h->n - k];
     return 0;
 }
 /* The computer batter spots a repeated order of pitches and expects the next one. */
 void CpuBat_SpotPitchPattern(void)
 {
-    H265184 *h = (H265184 *)(gAtBat + 0x34fe0) + ((gMatch->unk3 ^ gMatch->bottom) ^ 1);
+    H265184 *h = (H265184 *)&((AtBatState *)gAtBat)->log[(gMatch->firstTeamHome ^ gMatch->bottom) ^ 1];
     E265184 *last = get265184(h, 1);
     s32 r = 0;
     if (last) {
@@ -230,7 +231,7 @@ void CpuBat_SpotPitchPattern(void)
             if (b && c && d && last->c == c->c && b->c == d->c && gMatch->strikes < 2) r = b->c;
         }
     }
-    if (r && (u8)Player_GetPitchType(*(void **)(((u8 *)gMatch) + 0x20000 - 0x6060), (u8)r)) gAtBat[0x37950] = r;
+    if (r && (u8)Player_GetPitchType(((void *)gMatch->fielder[0].who), (u8)r)) ((AtBatState *)gAtBat)->batPlan.guess = r;
 }
 #pragma pop
 #pragma function_align reset
@@ -298,7 +299,7 @@ static inline s32 zone265474(Zones265474 *batter, u32 row, u32 column, u8 leftHa
     if (column > 2) column = 2;
     if (row > 2) row = 2;
     if (leftHanded == 1) column = 2 - column;
-    return (&batter->zone[0][column])[row * 3];
+    return (s8)((Player *)batter)->hotZones[column + row * 3];
 }
 /* first weight of each place: a fixed table and the zones where the batter is weak */
 #pragma function_align 4
@@ -311,7 +312,7 @@ void CpuBat_InitPlaceWeights(void) {
     u8 side;
     side = gMatch->leftPitcher;
     leftHanded = gMatch->leftBatter;
-    batter = *(Zones265474 **)(((u8 *)gMatch) + 0x19FA0);
+    batter = (Zones265474 *)gMatch->fielder[0].who;
     for (i = 0, row = 0; i < 5; i++, row += 10) {
         for (j = 0; j < 5; j++) {
             *(s16 *)((u32)gAtBat + (row + j * sizeof(s16) + 0x37904)) = lbl_1_rodata_20A4C[side * 2 + leftHanded][i][j];
@@ -426,7 +427,7 @@ static s32 chance_265900(u32 level, u32 count, u32 random) {
 #pragma peephole off
 /* Turns the part of the zone the computer batter expects into a point. */
 void CpuBat_SetExpectedAim(void) {
-    u8 v = gAtBat[0x37951];
+    u8 v = ((AtBatState *)gAtBat)->batPlan.guessPlace;
     f32 a;
     f32 b;
     switch (v % 5) {
@@ -441,8 +442,8 @@ void CpuBat_SetExpectedAim(void) {
     case 3: b = 14.234056f; break;
     default: b = 10.26739f; break;
     }
-    *(f32 *)(gAtBat + 0x37964) = a;
-    *(f32 *)(gAtBat + 0x37968) = b;
+    ((AtBatState *)gAtBat)->batPlan.spotX = a;
+    ((AtBatState *)gAtBat)->batPlan.spotY = b;
 }
 #pragma peephole reset
 /* a player of the line-up, in the match's own copy of the team */
@@ -477,14 +478,14 @@ s32 CpuBat_CalcSwingTimer(void) {
     s32 result;
     s32 spread;
     u8 level;
-    if (PITCH_2659DC->guess == 0) {
+    if (((AtBatState *)PITCH_2659DC)->batPlan.guess == 0) {
         level = 1;
     } else {
-        level = Player_GetPitchType((void *)gMatch->fielder[0].who, PITCH_2659DC->guess);
+        level = Player_GetPitchType((void *)gMatch->fielder[0].who, ((AtBatState *)PITCH_2659DC)->batPlan.guess);
     }
     speed = Pitch_CalcSpeed(level);
     result = Pitch_CalcFlightFrames(speed, level);
-    result -= PITCH_2659DC->wantPower ? 7 : 8;
+    result -= ((AtBatState *)PITCH_2659DC)->batPlan.wantPower ? 7 : 8;
     result = Pitch_GetInsideOutside() - 2 + result;
     if (speed > 165.0f) {
         result += Random_GetRange(0, 6);
@@ -497,7 +498,7 @@ s32 CpuBat_CalcSwingTimer(void) {
     } else if (speed > 145.0f) {
         result += Random_GetRange(0, 2);
     }
-    spread = sSpread[gMatch->unk6D0];
+    spread = sSpread[gMatch->batLevel];
     return result + (spread - Random_GetRange(0, spread * 2 + 1));
 }
 #pragma opt_lifetimes reset
@@ -547,22 +548,22 @@ s32 CpuBat_ChooseSwingOrTake(void) {
     s32 lead;
     f32 near;
     f32 limit;
-    level = gMatch->unk6D0;
-    batter = *(Batter265B64 **)(((u8 *)gMatch) + 0x19F10);
+    level = gMatch->batLevel;
+    batter = (Batter265B64 *)gMatch->batter.who;
     balls = gMatch->balls;
     strikes = gMatch->strikes;
     lead = Match_GetFieldingLead();
     pitch = PITCH_265B64;
-    aimX = 0.050051667f * pitch->aimX;
-    aimY = 0.050051667f * pitch->aimY;
-    x = 0.050051667f * (pitch->ballX + Pitch_GetSlotBreakX(pitch->guess));
-    y = 0.050051667f * (PITCH_265B64->ballY + Pitch_GetSlotBreakY(pitch->guess));
+    aimX = 0.050051667f * ((AtBatState *)pitch)->batPlan.spotX;
+    aimY = 0.050051667f * ((AtBatState *)pitch)->batPlan.spotY;
+    x = 0.050051667f * (((AtBatState *)pitch)->ballX + Pitch_GetSlotBreakX(((AtBatState *)pitch)->batPlan.guess));
+    y = 0.050051667f * (((AtBatState *)PITCH_265B64)->ballY + Pitch_GetSlotBreakY(pitch->guess));
     miss = Math_GetPointDistance(aimX, aimY, x, y);
     limit = 0.0f;
     limit += sLevelLimit[level][strikes];
     limit += sCountLimit[balls][strikes];
     limit += 0.0039999997f * ((lead > -5 ? (lead < 5 ? lead : 5) : -5) + 5);
-    limit += 0.0026666666f * batter->patience;
+    limit += 0.0026666666f * ((Player *)batter)->contact;
     limit += 0.04f * ((s8)Traits_GetPatience(batter->record) + 1);
     if (gMatch->inning <= gMatch->innings) {
         limit += 0.04f * gMatch->inning / gMatch->innings;

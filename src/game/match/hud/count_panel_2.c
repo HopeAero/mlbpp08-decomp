@@ -15,6 +15,9 @@
 #include "engine/2d/picture.h"
 #include "engine/file/surf_builder.h"
 #include "game/ui/number_text.h"
+#include "game/match/game_state.h"
+#include "game/match/hud/count_panel_data.h"
+#include "game/match/hud/inning_board_data.h"
 extern u8 lbl_1_data_40EF8[];
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
@@ -74,45 +77,45 @@ void CountPanel_Build(void * self_) {
     s32 i;
     s32 j;
     s16 *p;
-    self->xE0 = SurfBuilder_Create(0x40);
-    for (i = (s32)lbl_1_data_40D08[(s8)gGameState[0x154]][self->xDC]; ((E1B226C *)i)->anim != 0; i += 8) {
+    ((CountPanel *)self)->images = SurfBuilder_Create(0x40);
+    for (i = (s32)lbl_1_data_40D08[(s8)((GameState *)gGameState)->displayStyle.language][((CountPanel *)self)->unkDC]; ((E1B226C *)i)->anim != 0; i += 8) {
         if (((E1B226C *)i)->pos != 0) {
-            SurfBuilder_AddGroupAtPlace(self->xE0, FILE_env_sbo_count, ((E1B226C *)i)->anim, FILE_env_sbo_count, ((E1B226C *)i)->pos);
+            SurfBuilder_AddGroupAtPlace(((CountPanel *)self)->images, FILE_env_sbo_count, ((E1B226C *)i)->anim, FILE_env_sbo_count, ((E1B226C *)i)->pos);
         } else {
-            SurfBuilder_AddGroup(self->xE0, FILE_env_sbo_count, ((E1B226C *)i)->anim);
+            SurfBuilder_AddGroup(((CountPanel *)self)->images, FILE_env_sbo_count, ((E1B226C *)i)->anim);
         }
     }
     ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(self->xF0), (s32)(self));
     Pane_SetRoot(self->xF0, 0);
-    Picture_SetData(self->xF0, SurfBuilder_Build(self->xE0, 1));
+    Picture_SetData(self->xF0, SurfBuilder_Build(((CountPanel *)self)->images, 1));
     for (i = 0; i < 2; i++) {
         ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(self->x1F0 + i * 0x100), (s32)(self));
         Pane_SetRoot(self->x1F0 + i * 0x100, 0);
-        Picture_Load(self->x1F0 + i * 0x100, FILE_env_sbo_count, lbl_1_data_40D78[(s8)gGameState[0x154]][self->xDC][i].anim);
-        p = Layout_GetPlace(FILE_env_sbo_count, lbl_1_data_40D78[(s8)gGameState[0x154]][self->xDC][i].pos);
+        Picture_Load(self->x1F0 + i * 0x100, FILE_env_sbo_count, lbl_1_data_40D78[(s8)((GameState *)gGameState)->displayStyle.language][((CountPanel *)self)->unkDC][i].anim);
+        p = Layout_GetPlace(FILE_env_sbo_count, lbl_1_data_40D78[(s8)((GameState *)gGameState)->displayStyle.language][((CountPanel *)self)->unkDC][i].pos);
         Pane_SetPosXY(self->x1F0 + i * 0x100, p[0], p[1]);
         ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(self->x6F0 + i * 0x100), (s32)(self));
         Pane_SetRoot(self->x6F0 + i * 0x100, 0);
-        Picture_Load(self->x6F0 + i * 0x100, FILE_env_sbo_count, lbl_1_data_40E78[(s8)gGameState[0x154]][self->xDC][i].anim);
-        p = Layout_GetPlace(FILE_env_sbo_count, lbl_1_data_40E78[(s8)gGameState[0x154]][self->xDC][i].pos);
+        Picture_Load(self->x6F0 + i * 0x100, FILE_env_sbo_count, lbl_1_data_40E78[(s8)((GameState *)gGameState)->displayStyle.language][((CountPanel *)self)->unkDC][i].anim);
+        p = Layout_GetPlace(FILE_env_sbo_count, lbl_1_data_40E78[(s8)((GameState *)gGameState)->displayStyle.language][((CountPanel *)self)->unkDC][i].pos);
         Pane_SetPosXY(self->x6F0 + i * 0x100, p[0], p[1]);
     }
     for (j = 0; j < 3; j++) {
         ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(self->x3F0 + j * 0x100), (s32)(self));
         Pane_SetRoot(self->x3F0 + j * 0x100, 0);
-        Picture_Load(self->x3F0 + j * 0x100, FILE_env_sbo_count, lbl_1_data_40E08[(s8)gGameState[0x154]][self->xDC][j].anim);
-        p = Layout_GetPlace(FILE_env_sbo_count, lbl_1_data_40E08[(s8)gGameState[0x154]][self->xDC][j].pos);
+        Picture_Load(self->x3F0 + j * 0x100, FILE_env_sbo_count, lbl_1_data_40E08[(s8)((GameState *)gGameState)->displayStyle.language][((CountPanel *)self)->unkDC][j].anim);
+        p = Layout_GetPlace(FILE_env_sbo_count, lbl_1_data_40E08[(s8)((GameState *)gGameState)->displayStyle.language][((CountPanel *)self)->unkDC][j].pos);
         Pane_SetPosXY(self->x3F0 + j * 0x100, p[0], p[1]);
     }
-    if (self->xDC == 0) {
-        self->x8F0 = NumberText_Create(self, 2, 0x10);
-        Pane_SetRoot(self->x8F0, 0);
-        NumberText_SetValue(self->x8F0, 0x3e7, 1, 0);
-        NumberText_SetAlign(self->x8F0, 1);
-        NumberText_SetColor(self->x8F0, 3);
-        NumberText_SetSpacing(self->x8F0, -2);
+    if (((CountPanel *)self)->unkDC == 0) {
+        ((CountPanel *)self)->numberText = NumberText_Create(self, 2, 0x10);
+        Pane_SetRoot(((CountPanel *)self)->numberText, 0);
+        NumberText_SetValue(((CountPanel *)self)->numberText, 0x3e7, 1, 0);
+        NumberText_SetAlign(((CountPanel *)self)->numberText, 1);
+        NumberText_SetColor(((CountPanel *)self)->numberText, 3);
+        NumberText_SetSpacing(((CountPanel *)self)->numberText, -2);
         p = Layout_GetPlace(FILE_env_sbo_count, 0x4000010c);
-        Pane_SetPosXY(self->x8F0, p[0], p[1]);
+        Pane_SetPosXY(((CountPanel *)self)->numberText, p[0], p[1]);
     }
 }
 #pragma opt_common_subs reset
@@ -122,7 +125,7 @@ extern "C" void CountPanel_SetStrikes(u8 *arg0, u8 arg1) {
     u8 *p;
     u8 v = arg1 > 2 ? 2 : arg1;
     s32 i;
-    p = arg0 + 0x1f0;
+    p = ((CountPanel *)arg0)->obj1F0;
     for (i = 0; i < 2; i++, p += 0x100) {
         ((V1B2794 *)p)->vf10(i < v);
     }
@@ -133,7 +136,7 @@ extern "C" void CountPanel_SetBalls(u8 *arg0, u8 arg1) {
     u8 *p;
     u8 v = arg1 > 3 ? 3 : arg1;
     s32 i;
-    p = arg0 + 0x3f0;
+    p = ((CountPanel *)arg0)->obj3F0;
     for (i = 0; i < 3; i++, p += 0x100) {
         ((V1B2794 *)p)->vf10(i < v);
     }
@@ -144,7 +147,7 @@ extern "C" void CountPanel_SetOuts(u8 *arg0, u8 arg1) {
     u8 *p;
     u8 v = arg1 > 2 ? 2 : arg1;
     s32 i;
-    p = arg0 + 0x6f0;
+    p = ((CountPanel *)arg0)->obj6F0;
     for (i = 0; i < 2; i++, p += 0x100) {
         ((V1B2794 *)p)->vf10(i < v);
     }
@@ -153,7 +156,7 @@ extern "C" void CountPanel_SetOuts(u8 *arg0, u8 arg1) {
 extern "C" void *InningBoard_Create(void *, s32, f32, f32, s32);
 /* Writes the minutes the match has lasted. */
 extern "C" void CountPanel_SetTime(u8 *arg0, void *arg1) {
-    void *p = *(void **)(arg0 + 0x8f0);
+    void *p = ((CountPanel *)arg0)->numberText;
     if (p != 0) {
         NumberText_SetValue(p, (s32)arg1, 1, 0);
     }
@@ -191,15 +194,15 @@ extern "C" void *InningBoard_Create(void *arg0, s32 arg1, f32 arg2, f32 arg3, s3
     s32 i;
 
     UpdateTask_Create(arg0);
-    *(void **)arg0 = lbl_1_data_40EF8;
-    *(s32 *)(p + 0x38) = arg1;
-    p[0x3C] = 1;
-    p[0x3D] = 0;
-    *(s16 *)(p + 0x3E) = 0;
-    *(f32 *)(p + 0x40) = arg2;
-    *(f32 *)(p + 0x44) = arg3;
-    p[0x48] = arg4;
-    Pane_Create(p + 0x50);
+    ((InningBoard *)arg0)->unk0 = lbl_1_data_40EF8;
+    ((InningBoard *)p)->unk38 = arg1;
+    ((InningBoard *)p)->unk3C = 1;
+    ((InningBoard *)p)->unk3D = 0;
+    ((InningBoard *)p)->unk3E = 0;
+    ((InningBoard *)p)->unk40 = arg2;
+    ((InningBoard *)p)->unk44 = arg3;
+    ((InningBoard *)p)->unk48 = arg4;
+    Pane_Create(((InningBoard *)p)->obj50);
     *(s32 *)(p + 0x130) = 0;
     Picture_Create(p + 0x140);
     *(s32 *)(p + 0x240) = 0;
@@ -225,7 +228,7 @@ extern "C" void *InningBoard_Destroy(void *arg0, s32 arg1) {
     s32 off;
     s32 i;
     if (arg0 != 0) {
-        *(void **)self = lbl_1_data_40EF8;
+        ((InningBoard *)self)->unk0 = lbl_1_data_40EF8;
         if (*(V1CE0EC **)(self + 0x130)) {
             delete *(V1CE0EC **)(self + 0x130);
             *(V1CE0EC **)(self + 0x130) = 0;
@@ -255,7 +258,7 @@ extern "C" void *InningBoard_Destroy(void *arg0, s32 arg1) {
             }
         }
         Picture_Destroy(self + 0x140, -1);
-        Pane_Destroy(self + 0x50, -1);
+        Pane_Destroy(((InningBoard *)self)->obj50, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -268,19 +271,19 @@ extern "C" void *InningBoard_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Makes the number of the inning being played blink. */
 extern "C" void InningBoard_Update(u8 *arg0) {
-    if (arg0[0x3C] != 0 && arg0[0x3D] != 0) {
+    if (((InningBoard *)arg0)->unk3C != 0 && ((InningBoard *)arg0)->unk3D != 0) {
         u32 inning = gMatch->inning <= 10 ? gMatch->inning : gMatch->inning - 10;
         u16 idx = inning;
-        if (gMatch->unk5F == 0) {
-            u32 n = *(u16 *)(arg0 + 0x3E) + 1;
-            *(u16 *)(arg0 + 0x3E) = n;
+        if (gMatch->matchOver == 0) {
+            u32 n = ((InningBoard *)arg0)->unk3E + 1;
+            ((InningBoard *)arg0)->unk3E = n;
             if (gMatch->bottom == 0) {
                 (*(V1B2C8C **)(arg0 + (idx - 1) * 4 + 0x2A8))->vf10((n >> 4) & 1);
             } else {
                 (*(V1B2C8C **)(arg0 + (idx - 1) * 4 + 0x2DC))->vf10((n >> 4) & 1);
             }
-            if (*(u16 *)(arg0 + 0x3E) >= 0xFF) {
-                *(u16 *)(arg0 + 0x3E) = 0;
+            if (((InningBoard *)arg0)->unk3E >= 0xFF) {
+                ((InningBoard *)arg0)->unk3E = 0;
             }
         }
     }

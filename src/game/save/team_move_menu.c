@@ -1,5 +1,6 @@
 /* TeamMoveMenu, PasswordNameScreen and TeamMovePick. Code from 0x2E17E4 to 0x2E5940 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -41,7 +42,8 @@
 
 /* Team Move Menu: 0x185E0 bytes. */
 typedef struct TeamMoveMenu {
-    /* 0000 */ u8 pad0[0x2938];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2934];
     /* 2938 */ void *unk2938;
     /* 293C */ u8 obj293C[0x6C];
     /* 29A8 */ s32 unk29A8;
@@ -413,7 +415,7 @@ void *TeamMoveMenu_Create(void *self) {
     u8 *arg0 = (u8 *)self;
 
     MenuScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_73EBC);
+    ((TeamMoveMenu *)arg0)->vtable = ((u8 *)lbl_1_data_73EBC);
     ListCursor_Create(((TeamMoveMenu *)arg0)->obj293C);
     __construct_array(((TeamMoveMenu *)arg0)->obj29D0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 5);
     __construct_array(((TeamMoveMenu *)arg0)->obj2EF0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
@@ -450,40 +452,40 @@ void *TeamMoveMenu_Create(void *self) {
     ((TeamMoveMenu *)arg0)->unk2EDC = 0;
     ((TeamMoveMenu *)arg0)->unk29BC = 0;
     ((TeamMoveMenu *)arg0)->unk2EE0 = 0;
-    *(s32 *)(arg0 + 0x20000 - 0x7E6C) = 0;
+    *(s32 *)((TeamMoveMenu *)arg0)->obj18194 = 0;
     *(s32 *)(arg0 + 0x20000 - 0x7D98) = 0;
     for (r = 0; r < 4; r++) {
-        row = arg0 + r * 0x14;
+        row = (u8 *)&((TeamMoveMenu *)arg0)->vtable + r * 0x14;
         for (c = 0; c < 5; c++) {
             *(s32 *)(row + 0x20000 - 0x7DE8 + c * 4) = 0;
             *(s32 *)(row + 0x20000 - 0x7D14 + c * 4) = 0;
         }
     }
     for (j = 0; j < 5; j++) {
-        row = arg0 + j * 0x20;
+        row = (u8 *)&((TeamMoveMenu *)arg0)->vtable + j * 0x20;
         for (c = 0; c < 8; c++) {
             *(s32 *)(row + 0x20000 - 0x7E68 + c * 4) = 0;
             *(s32 *)(row + 0x20000 - 0x7D94 + c * 4) = 0;
         }
     }
     *(s32 *)((u8 *)&((TeamMoveMenu *)arg0)->transferWindow) = 0;
-    *(s32 *)(arg0 + 0x20000 - 0x7CC4) = 0;
+    *(s32 *)&((TeamMoveMenu *)arg0)->unk1833C = 0;
     ((TeamMoveMenu *)arg0)->unk3730 = 0;
     *(s32 *)((u8 *)&((TeamMoveMenu *)arg0)->unk2938) = 0;
     *(s32 *)((u8 *)&((TeamMoveMenu *)arg0)->unk3500) = 0;
     ((TeamMoveMenu *)arg0)->unk372C = 4;
-    *(u8 *)(arg0 + 0x20000 - 0x7CC0) = 0;
+    ((TeamMoveMenu *)arg0)->unk18340 = 0;
     ((TeamMoveMenu *)arg0)->unk3714 = 0;
     ((TeamMoveMenu *)arg0)->unk3720 = 0;
     ((TeamMoveMenu *)arg0)->unk3724 = 0;
-    *(s32 *)(arg0 + 0x20000 - 0x7E6C) = 0;
+    *(s32 *)((TeamMoveMenu *)arg0)->obj18194 = 0;
     *(s32 *)(arg0 + 0x20000 - 0x7D98) = 0;
     ((TeamMoveMenu *)arg0)->unk3728 = 0;
     ((TeamMoveMenu *)arg0)->unk3710 = 0;
     ((TeamMoveMenu *)arg0)->unk3718 = 0;
     ((TeamMoveMenu *)arg0)->unk3734 = 0;
     SavedPlayersStore_Init((s32 *)(((TeamMoveMenu *)arg0)->obj375C), arg0, 2);
-    TeamMoveTarget_Clear(arg0 + 0x20000 - 0x7A30);
+    TeamMoveTarget_Clear((u8 *)&((TeamMoveMenu *)arg0)->unk185D0);
     ListCursor_SetOrientation(((TeamMoveMenu *)arg0)->obj293C, 1);
     fn_1_8216C(((TeamMoveMenu *)arg0)->obj293C, 0);
     ListCursor_SetVerticalMode(((TeamMoveMenu *)arg0)->obj293C, 2);
@@ -522,9 +524,14 @@ void TeamMoveTarget_Clear(u8 *arg0) {
     arg0[5] = 0;
 }
 
+typedef struct TeamMoveList {
+    /* 0000 */ u8 pad0[0x84];
+    /* 0084 */ u8 obj84[0x50];
+    /* 00D4 */ u8 objD4[0x4];
+} TeamMoveList;
 void *TeamMoveList_Create(void *arg0) {
-    u8 *end = (u8 *)arg0 + 0xD4;
-    u8 *p = (u8 *)arg0 + 0x84;
+    u8 *end = ((TeamMoveList *)arg0)->objD4;
+    u8 *p = ((TeamMoveList *)arg0)->obj84;
     do {
         TeamMoveList_InitCell((s32 *)p);
         p += 4;
@@ -558,7 +565,7 @@ extern "C" void *TeamMoveMenu_Destroy(u8 *self, s32 arg1) {
     ObjVt31F114 *q;
     if (self != 0) {
         q = ((ObjVt31F114 *)((TeamMoveMenu *)self)->unk2938);
-        *(void **)self = ((u8 *)lbl_1_data_73EBC);
+        ((TeamMoveMenu *)self)->vtable = ((u8 *)lbl_1_data_73EBC);
         if (q != 0) {
             if (q != 0) {
                 if (q != 0) {
@@ -568,12 +575,12 @@ extern "C" void *TeamMoveMenu_Destroy(u8 *self, s32 arg1) {
             }
         }
         for (i = 0, off = 0; i < 3; i++, off += 4) {
-            q = *(ObjVt31F114 **)(self + off + 0x29C0);
+            q = *(ObjVt31F114 **)(self + off + OFFSET_OF(TeamMoveMenu, unk29C0));
             if (q != 0) {
                 if (q != 0) {
                     q->vf08(1);
                 }
-                *(ObjVt31F114 **)(self + off + 0x29C0) = 0;
+                *(ObjVt31F114 **)(self + off + OFFSET_OF(TeamMoveMenu, unk29C0)) = 0;
             }
         }
         q = ((ObjVt31F114 *)((TeamMoveMenu *)self)->transferWindow);
@@ -587,33 +594,33 @@ extern "C" void *TeamMoveMenu_Destroy(u8 *self, s32 arg1) {
         }
         for (j = 0, joff = 0; j < 2; j++, joff += 4) {
             slot = self + joff;
-            q = *(ObjVt31F114 **)(slot + 0x29A8);
+            q = ((ObjVt31F114 *)((TeamMoveMenu *)slot)->unk29A8);
             if (q != 0) {
                 if (q != 0) {
                     if (q != 0) {
                         q->vf08(1);
                     }
                     slot = self + joff;
-                    *(ObjVt31F114 **)(slot + 0x29A8) = 0;
+                    *(ObjVt31F114 * *)&((TeamMoveMenu *)slot)->unk29A8 = 0;
                 }
             }
-            q = *(ObjVt31F114 **)(slot + 0x34F0);
+            q = ((ObjVt31F114 *)((TeamMoveMenu *)slot)->unk34F0);
             if (q != 0) {
                 if (q != 0) {
                     if (q != 0) {
                         q->vf08(1);
                     }
                     slot = self + joff;
-                    *(ObjVt31F114 **)(slot + 0x34F0) = 0;
+                    ((ObjVt31F114 *)((TeamMoveMenu *)slot)->unk34F0) = 0;
                 }
             }
-            q = *(ObjVt31F114 **)(slot + 0x34F8);
+            q = ((ObjVt31F114 *)((TeamMoveMenu *)slot)->unk34F8);
             if (q != 0) {
                 if (q != 0) {
                     if (q != 0) {
                         q->vf08(1);
                     }
-                    *(ObjVt31F114 **)(self + joff + 0x34F8) = 0;
+                    *(ObjVt31F114 **)(self + joff + OFFSET_OF(TeamMoveMenu, unk34F8)) = 0;
                 }
             }
         }
@@ -632,22 +639,22 @@ extern "C" void *TeamMoveMenu_Destroy(u8 *self, s32 arg1) {
         }
         for (m = 0, moff = 0; m < 4; m++, moff += 4) {
             slot = self + moff;
-            q = *(ObjVt31F114 **)(slot + 0x29B0);
+            q = ((ObjVt31F114 *)((TeamMoveMenu *)slot)->unk29B0);
             if (q != 0) {
                 if (q != 0) {
                     if (q != 0) {
                         q->vf08(1);
                     }
                     slot = self + moff;
-                    *(ObjVt31F114 **)(slot + 0x29B0) = 0;
+                    *(ObjVt31F114 * *)&((TeamMoveMenu *)slot)->unk29B0 = 0;
                 }
             }
-            q = *(ObjVt31F114 **)(slot + 0x2ED4);
+            q = ((ObjVt31F114 *)((TeamMoveMenu *)slot)->unk2ED4);
             if (q != 0) {
                 if (q != 0) {
                     q->vf08(1);
                 }
-                *(ObjVt31F114 **)(self + moff + 0x2ED4) = 0;
+                *(ObjVt31F114 **)(self + moff + OFFSET_OF(TeamMoveMenu, unk2ED4)) = 0;
             }
         }
         q = ((ObjVt31F114 *)((TeamMoveMenu *)self)->unk3500);
@@ -659,13 +666,13 @@ extern "C" void *TeamMoveMenu_Destroy(u8 *self, s32 arg1) {
                 *(ObjVt31F114 **)((u8 *)&((TeamMoveMenu *)self)->unk3500) = 0;
             }
         }
-        q = *(ObjVt31F114 **)(self + 0x20000 - 0x7CC4);
+        q = ((ObjVt31F114 *)((TeamMoveMenu *)self)->unk1833C);
         if (q != 0) {
             if (q != 0) {
                 if (q != 0) {
                     q->vf08(1);
                 }
-                *(ObjVt31F114 **)(self + 0x20000 - 0x7CC4) = 0;
+                ((ObjVt31F114 *)((TeamMoveMenu *)self)->unk1833C) = 0;
             }
         }
         SavedPlayersStore_Destroy(((TeamMoveMenu *)self)->obj375C, -1);
@@ -848,17 +855,17 @@ extern "C" void TeamMoveMenu_BuildPanels(u8 *arg0) {
         for (i = 0; i < 2; i++) {
             VObj2E22FC *p;
             Layout_LoadPoint(a, FILE_env_data_etc_teammove, ids[0][i * 2]);
-            p = (VObj2E22FC *)Screen_CreatePanel(arg0 + i * 0x100 + 0x3510, 0);
-            *(VObj2E22FC **)(arg0 + i * 8 + 0x2ED4) = p;
+            p = (VObj2E22FC *)Screen_CreatePanel(((TeamMoveMenu *)arg0)->obj3510 + i * 0x100, 0);
+            *(VObj2E22FC * *)((u8 *)&((TeamMoveMenu *)arg0)->unk2ED4 + i * 8) = p;
             p->vf3C(484.0f, 156.0f);
-            Pane_SetRoot(*(void **)(arg0 + i * 8 + 0x2ED4), 0);
-            Pane_SetPosXY(*(void **)(arg0 + i * 8 + 0x2ED4), a[0], a[1]);
+            Pane_SetRoot(*(void * *)((u8 *)&((TeamMoveMenu *)arg0)->unk2ED4 + i * 8), 0);
+            Pane_SetPosXY(*(void * *)((u8 *)&((TeamMoveMenu *)arg0)->unk2ED4 + i * 8), a[0], a[1]);
             Layout_LoadPoint(a, FILE_env_data_etc_teammove, (&ids[0][i * 2])[1]);
-            p = (VObj2E22FC *)Screen_CreatePanel(arg0 + i * 0x100 + 0x3510, 1);
-            *(VObj2E22FC **)(arg0 + (i * 2 + 1) * 4 + 0x2ED4) = p;
+            p = (VObj2E22FC *)Screen_CreatePanel(((TeamMoveMenu *)arg0)->obj3510 + i * 0x100, 1);
+            *(VObj2E22FC * *)((u8 *)&((TeamMoveMenu *)arg0)->unk2ED4 + (i * 2 + 1) * 4) = p;
             p->vf3C(464.0f, 105.0f);
-            Pane_SetRoot(*(void **)(arg0 + (i * 2 + 1) * 4 + 0x2ED4), 0);
-            Pane_SetPosXY(*(void **)(arg0 + (i * 2 + 1) * 4 + 0x2ED4), a[0], a[1]);
+            Pane_SetRoot(*(void * *)((u8 *)&((TeamMoveMenu *)arg0)->unk2ED4 + (i * 2 + 1) * 4), 0);
+            Pane_SetPosXY(*(void * *)((u8 *)&((TeamMoveMenu *)arg0)->unk2ED4 + (i * 2 + 1) * 4), a[0], a[1]);
         }
     }
 }
@@ -899,7 +906,7 @@ extern "C" void TeamMoveMenu_BuildCells(S2E2480 *self) {
         Math_ClearVec4(&v.x);
         Layout_LoadPoint(&v.x, FILE_env_data_etc_teammove, p[i]);
         G2E2480 *g = &self->g[i];
-        b = (u8 *)self + i * 0x100;
+        b = (u8 *)&((TeamMoveMenu *)self)->vtable + i * 0x100;
         for (s32 j = 0; j < 20; j++) {
             s = (W2E2480 **)((u8 *)g + j * 4 + 0x84);
             s32 id = TeamMoveMenu_GetBlankTeam(j);
@@ -970,10 +977,10 @@ extern "C" s32 SavedPlayersStore_GetStub(u8 *, s32, s32);
 #pragma opt_lifetimes off
 extern "C" void TeamMoveMenu_ReadList(u8 *arg0, s32 arg1) {
     s32 n = 0x14;
-    s32 *p = (s32 *)(arg0 + 0x20000 + arg1 * 0xD4 - 0x7E6C);
+    s32 *p = (s32 *)(((TeamMoveMenu *)arg0)->obj18194 + arg1 * 0xD4);
     s32 i;
     for (i = 0; i < 0x20; i++) {
-        p[i + 1] = SavedPlayersStore_GetStub(arg0 + 0x375C, arg1, i);
+        p[i + 1] = SavedPlayersStore_GetStub(arg0 + OFFSET_OF(TeamMoveMenu, obj375C), arg1, i);
     }
     if (*p != 0) {
         n = 0xC;
@@ -992,7 +999,7 @@ extern "C" void TeamMoveMenu_ReadList(u8 *arg0, s32 arg1) {
 extern "C" void TeamMoveMenu_ShowList(u8 *arg0, s32 arg1) {
     u8 *q;
     s32 n = 0x14;
-    s32 *p = (s32 *)(arg0 + 0x20000 + arg1 * 0xD4 - 0x7E6C);
+    s32 *p = (s32 *)(((TeamMoveMenu *)arg0)->obj18194 + arg1 * 0xD4);
     s32 i;
     if (*p != 0) {
         n = 0xC;
@@ -1012,7 +1019,7 @@ extern "C" void TeamMoveMenu_ShowList(u8 *arg0, s32 arg1) {
 extern "C" void fn_1_2C83B4(void *, s32);
 extern "C" void TeamMoveMenu_ClearList(u8 *arg0, s32 arg1) {
     u8 *q;
-    s32 *p = (s32 *)(arg0 + 0x20000 + arg1 * 0xD4 - 0x7E6C);
+    s32 *p = (s32 *)(((TeamMoveMenu *)arg0)->obj18194 + arg1 * 0xD4);
     s32 i;
     q = (u8 *)p;
     for (i = 0; i < 0x14; i++) {
@@ -1034,10 +1041,10 @@ extern "C" void TeamMoveMenu_BuildTabs(u8 *arg0) {
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        Screen_AttachNode(arg0 + 0x29D0 + i * 0x100, (void *)Screen_GetLayer(arg0, 0xC));
-        Picture_Load(arg0 + 0x29D0 + i * 0x100, FILE_env_data_etc_teammove, tbl.v[i]);
-        Pane_SetPosXY(arg0 + 0x29D0 + i * 0x100, i * 0x3A + 0xD4, 15.0f);
-        Pane_SetRoot(arg0 + 0x29D0 + i * 0x100, 0);
+        Screen_AttachNode(((TeamMoveMenu *)arg0)->obj29D0 + i * 0x100, (void *)Screen_GetLayer(arg0, 0xC));
+        Picture_Load(((TeamMoveMenu *)arg0)->obj29D0 + i * 0x100, FILE_env_data_etc_teammove, tbl.v[i]);
+        Pane_SetPosXY(((TeamMoveMenu *)arg0)->obj29D0 + i * 0x100, i * 0x3A + 0xD4, 15.0f);
+        Pane_SetRoot(((TeamMoveMenu *)arg0)->obj29D0 + i * 0x100, 0);
     }
 }
 
@@ -1279,12 +1286,12 @@ extern "C" s32 TeamMoveMenu_UpdateTabs(Screen_2E22FC *self) {
 extern "C" void TeamMoveMenu_SlidePageIn(u8 *arg0) {
     switch (((TeamMoveMenu *)arg0)->unk3718) {
     case 0:
-        Pane_SetPosXY(arg0 + ((TeamMoveMenu *)arg0)->unk3720 * 0x100 + 0x3510, 0.0f, 0.0f);
-        SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + ((TeamMoveMenu *)arg0)->unk3720 * 0x100 + 0x3510);
+        Pane_SetPosXY(((TeamMoveMenu *)arg0)->obj3510 + ((TeamMoveMenu *)arg0)->unk3720 * 0x100, 0.0f, 0.0f);
+        SlideGroup_Add(Screen_GetTransitions(arg0), (u8 *)&((TeamMoveMenu *)arg0)->vtable + ((TeamMoveMenu *)arg0)->unk3720 * 0x100 + OFFSET_OF(TeamMoveMenu, obj3510));
         if (((TeamMoveMenu *)arg0)->unk3724 == 1 || ((TeamMoveMenu *)arg0)->unk3724 == 3) {
-            SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + ((TeamMoveMenu *)arg0)->unk3720 * 0x100 + 0x3510, 1, 2, 0, 5);
+            SlideGroup_Start(Screen_GetTransitions(arg0), (u8 *)&((TeamMoveMenu *)arg0)->vtable + ((TeamMoveMenu *)arg0)->unk3720 * 0x100 + OFFSET_OF(TeamMoveMenu, obj3510), 1, 2, 0, 5);
         } else {
-            SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + ((TeamMoveMenu *)arg0)->unk3720 * 0x100 + 0x3510, 1, 3, 0, 5);
+            SlideGroup_Start(Screen_GetTransitions(arg0), (u8 *)&((TeamMoveMenu *)arg0)->vtable + ((TeamMoveMenu *)arg0)->unk3720 * 0x100 + OFFSET_OF(TeamMoveMenu, obj3510), 1, 3, 0, 5);
         }
         (((TeamMoveMenu *)arg0)->unk3718)++;
         break;
@@ -1306,11 +1313,11 @@ extern "C" void TeamMoveMenu_ShowTeams(void *);
 extern "C" void TeamMoveMenu_SlidePageOut(u8 *arg0) {
     switch (((TeamMoveMenu *)arg0)->unk3718) {
     case 0:
-        SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + ((TeamMoveMenu *)arg0)->unk3720 * 0x100 + 0x3510);
+        SlideGroup_Add(Screen_GetTransitions(arg0), ((TeamMoveMenu *)arg0)->obj3510 + ((TeamMoveMenu *)arg0)->unk3720 * 0x100);
         if (((TeamMoveMenu *)arg0)->unk3724 == 2 || ((TeamMoveMenu *)arg0)->unk3724 == 4) {
-            SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + ((TeamMoveMenu *)arg0)->unk3720 * 0x100 + 0x3510, 2, 2, 0, 5);
+            SlideGroup_Start(Screen_GetTransitions(arg0), (u8 *)&((TeamMoveMenu *)arg0)->vtable + ((TeamMoveMenu *)arg0)->unk3720 * 0x100 + OFFSET_OF(TeamMoveMenu, obj3510), 2, 2, 0, 5);
         } else {
-            SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + ((TeamMoveMenu *)arg0)->unk3720 * 0x100 + 0x3510, 2, 3, 0, 5);
+            SlideGroup_Start(Screen_GetTransitions(arg0), (u8 *)&((TeamMoveMenu *)arg0)->vtable + ((TeamMoveMenu *)arg0)->unk3720 * 0x100 + OFFSET_OF(TeamMoveMenu, obj3510), 2, 3, 0, 5);
         }
         (((TeamMoveMenu *)arg0)->unk3718)++;
         break;
@@ -1402,19 +1409,19 @@ void TeamMoveMenu_MoveUp(u8 *arg0) {
     extern s32 ListCursor_MoveUp(void *);
     extern s32 TeamMoveMenu_GetCursorList(void *);
     s32 prev = ListCursor_GetIndex(((TeamMoveMenu *)arg0)->obj293C);
-    ListCursor_MoveUp(arg0 + 0x293C);
-    if ((ListCursor_GetIndex(arg0 + 0x293C) >= 0xC && ListCursor_GetIndex(arg0 + 0x293C) <= 0x13)
-        || (ListCursor_GetIndex(arg0 + 0x293C) >= 0x20 && ListCursor_GetIndex(arg0 + 0x293C) <= 0x27)) {
-        if (*(s32 *)(arg0 + 0x20000 + TeamMoveMenu_GetCursorList(arg0) * 0xD4 - 0x7E6C) == 1) {
+    ListCursor_MoveUp((u8 *)&((TeamMoveMenu *)arg0)->vtable + OFFSET_OF(TeamMoveMenu, obj293C));
+    if ((ListCursor_GetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C)) >= 0xC && ListCursor_GetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C)) <= 0x13)
+        || (ListCursor_GetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C)) >= 0x20 && ListCursor_GetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C)) <= 0x27)) {
+        if (*(s32 *)(((TeamMoveMenu *)arg0)->obj18194 + TeamMoveMenu_GetCursorList(arg0) * 0xD4) == 1) {
             if (TeamMoveMenu_GetCursorList(arg0) == 0) {
-                ListCursor_SetIndex(arg0 + 0x293C, 0xB);
+                ListCursor_SetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C), 0xB);
             } else {
-                ListCursor_SetIndex(arg0 + 0x293C, 0x1F);
+                ListCursor_SetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C), 0x1F);
             }
         }
     }
     TeamMoveMenu_ShowCursors(arg0);
-    if (prev != ListCursor_GetIndex(arg0 + 0x293C)) {
+    if (prev != ListCursor_GetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C))) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
 }
@@ -1423,19 +1430,19 @@ void TeamMoveMenu_MoveDown(u8 *arg0) {
     extern s32 ListCursor_MoveDown(void *);
     extern s32 TeamMoveMenu_GetCursorList(void *);
     s32 prev = ListCursor_GetIndex(((TeamMoveMenu *)arg0)->obj293C);
-    ListCursor_MoveDown(arg0 + 0x293C);
-    if ((ListCursor_GetIndex(arg0 + 0x293C) >= 0xC && ListCursor_GetIndex(arg0 + 0x293C) <= 0x13)
-        || (ListCursor_GetIndex(arg0 + 0x293C) >= 0x20 && ListCursor_GetIndex(arg0 + 0x293C) <= 0x27)) {
-        if (*(s32 *)(arg0 + 0x20000 + TeamMoveMenu_GetCursorList(arg0) * 0xD4 - 0x7E6C) == 1) {
+    ListCursor_MoveDown((u8 *)&((TeamMoveMenu *)arg0)->vtable + OFFSET_OF(TeamMoveMenu, obj293C));
+    if ((ListCursor_GetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C)) >= 0xC && ListCursor_GetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C)) <= 0x13)
+        || (ListCursor_GetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C)) >= 0x20 && ListCursor_GetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C)) <= 0x27)) {
+        if (*(s32 *)(((TeamMoveMenu *)arg0)->obj18194 + TeamMoveMenu_GetCursorList(arg0) * 0xD4) == 1) {
             if (TeamMoveMenu_GetCursorList(arg0) == 0) {
-                ListCursor_SetIndex(arg0 + 0x293C, 0xB);
+                ListCursor_SetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C), 0xB);
             } else {
-                ListCursor_SetIndex(arg0 + 0x293C, 0x1F);
+                ListCursor_SetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C), 0x1F);
             }
         }
     }
     TeamMoveMenu_ShowCursors(arg0);
-    if (prev != ListCursor_GetIndex(arg0 + 0x293C)) {
+    if (prev != ListCursor_GetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C))) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
 }
@@ -1450,11 +1457,11 @@ void TeamMoveMenu_MoveRight(u8 *arg0) {
     extern s32 ListCursor_MoveRight(void *);
     extern s32 TeamMoveMenu_GetCursorList(void *);
     ListCursor_MoveRight(((TeamMoveMenu *)arg0)->obj293C);
-    if ((ListCursor_GetIndex(arg0 + 0x293C) >= 0xC && ListCursor_GetIndex(arg0 + 0x293C) <= 0x13)
-        || (ListCursor_GetIndex(arg0 + 0x293C) >= 0x20 && ListCursor_GetIndex(arg0 + 0x293C) <= 0x27)) {
-        if (*(s32 *)(arg0 + 0x20000 + TeamMoveMenu_GetCursorList(arg0) * 0xD4 - 0x7E6C) == 1) {
+    if ((ListCursor_GetIndex((u8 *)&((TeamMoveMenu *)arg0)->vtable + OFFSET_OF(TeamMoveMenu, obj293C)) >= 0xC && ListCursor_GetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C)) <= 0x13)
+        || (ListCursor_GetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C)) >= 0x20 && ListCursor_GetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C)) <= 0x27)) {
+        if (*(s32 *)(((TeamMoveMenu *)arg0)->obj18194 + TeamMoveMenu_GetCursorList(arg0) * 0xD4) == 1) {
             TeamMoveMenu_GetCursorList(arg0);
-            ListCursor_SetIndex(arg0 + 0x293C, ListCursor_GetIndex(arg0 + 0x293C) - 0xA);
+            ListCursor_SetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C), ListCursor_GetIndex(arg0 + OFFSET_OF(TeamMoveMenu, obj293C)) - 0xA);
         }
     }
     TeamMoveMenu_ShowCursors(arg0);
@@ -1496,7 +1503,7 @@ void TeamMoveMenu_AcceptCell(u8 *self) {
     } else {
         if (((s32 (*)(void *, s32, s32))TeamMoveMenu_CanPick)(self, 0, 0)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            TeamMovePick_Set(self + 0x373c, TeamMoveMenu_GetCursorList(self), n);
+            TeamMovePick_Set((u8 *)&((TeamMoveMenu *)self)->vtable + OFFSET_OF(TeamMoveMenu, unk373C), TeamMoveMenu_GetCursorList(self), n);
             ((TeamMoveMenu *)self)->unk3748 = ((E2E3B20 *)(self + 0x18194))[TeamMoveMenu_GetCursorList(self)].v;
             if (((TeamMoveMenu *)self)->unk3730 == 4) {
                 TeamMoveMenu_AskConfirm((struct Screen_2E22FC *)self);
@@ -1528,7 +1535,7 @@ void TeamMovePick_Clear(void *arg0);
 void TeamMoveMenu_CancelCell(u8 *arg0) {
     if (TeamMovePick_IsSet((u8 *)&((TeamMoveMenu *)arg0)->unk373C)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        TeamMovePick_Clear(arg0 + 0x373C);
+        TeamMovePick_Clear((u8 *)&((TeamMoveMenu *)arg0)->vtable + OFFSET_OF(TeamMoveMenu, unk373C));
         TeamMoveMenu_ShowCursors(arg0);
     } else {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
@@ -1672,8 +1679,8 @@ void TeamMoveMenu_RefillLists(u8 *arg0) {
     case 1:
         if (((s32 (*)())SavedPlayersStore_IsBusy)(((TeamMoveMenu *)arg0)->obj375C) == 0 && ((s32 (*)(s32))fn_1_B8908)(Popup_Get()) == 0) {
             I(0x3710) = 2;
-            SavedPlayersStore_ResetPollFlags(arg0 + 0x375C);
-            if (B(0x7A2C) != 0 && SavedPlayersStore_GetLastResult(arg0 + 0x375C) == 2) {
+            SavedPlayersStore_ResetPollFlags((u8 *)&((TeamMoveMenu *)arg0)->vtable + OFFSET_OF(TeamMoveMenu, obj375C));
+            if (B(0x7A2C) != 0 && SavedPlayersStore_GetLastResult(arg0 + OFFSET_OF(TeamMoveMenu, obj375C)) == 2) {
                 if (B(0x7A2B) != 0) {
                     TeamMoveMenu_ClearList(arg0, 0);
                     TeamMoveMenu_ClearList(arg0, 1);
@@ -1682,7 +1689,7 @@ void TeamMoveMenu_RefillLists(u8 *arg0) {
                 }
                 B(0x7A27) = 1;
             }
-            ((s32 (*)())SavedPlayersStore_SetPaused)(arg0 + 0x375C, 0);
+            ((s32 (*)())SavedPlayersStore_SetPaused)(arg0 + OFFSET_OF(TeamMoveMenu, obj375C), 0);
         }
         break;
     case 2:
@@ -1721,9 +1728,9 @@ void TeamMoveMenu_RefillLists(u8 *arg0) {
         I(0x3710) = 0;
         TeamMoveMenu_ShowCursors(arg0);
         SavedPlayersStore_ResetPollFlags(((TeamMoveMenu *)arg0)->obj375C);
-        TeamMoveTarget_Clear(arg0 + 0x20000 - 0x7A30);
+        TeamMoveTarget_Clear((u8 *)&((TeamMoveMenu *)arg0)->unk185D0);
         B(0x7A27) = 0;
-        ((s32 (*)())SavedPlayersStore_SetPaused)(arg0 + 0x375C, 0);
+        ((s32 (*)())SavedPlayersStore_SetPaused)((u8 *)&((TeamMoveMenu *)arg0)->vtable + OFFSET_OF(TeamMoveMenu, obj375C), 0);
         break;
     }
 }
@@ -1825,8 +1832,8 @@ s32 TeamMoveMenu_WatchSaves(u8 *arg0) {
         changed = 1;
     }
     if (changed != 0) {
-        SavedPlayersStore_SetPaused(arg0 + 0x375C, 1);
-        if (SavedPlayersStore_IsBusy(arg0 + 0x375C) == 0) {
+        SavedPlayersStore_SetPaused((u8 *)&((TeamMoveMenu *)arg0)->vtable + OFFSET_OF(TeamMoveMenu, obj375C), 1);
+        if (SavedPlayersStore_IsBusy(arg0 + OFFSET_OF(TeamMoveMenu, obj375C)) == 0) {
             Popup_Get();
             if (fn_1_B8908() == 0) {
                 ((TeamMoveMenu *)arg0)->unk3728 = 8;
@@ -1845,7 +1852,7 @@ s32 TeamMoveMenu_WatchSaves(u8 *arg0) {
 void TeamMoveMenu_UpdateConfirm(u8 *arg0) {
     if (Window_IsMoving(((TeamMoveMenu *)arg0)->transferWindow) == 0) {
         if (TransferWindow_IsYesChosen((u8 *)((TeamMoveMenu *)arg0)->transferWindow) != 0) {
-            TeamMoveTarget_Clear(arg0 + 0x20000 - 0x7A30);
+            TeamMoveTarget_Clear((u8 *)&((TeamMoveMenu *)arg0)->unk185D0);
             switch (TeamMoveMenu_GetAction(arg0)) {
             case 2:
                 TeamMoveMenu_CopyTeam(arg0);
@@ -1959,7 +1966,7 @@ void TeamMoveTarget_SetBoth(void *arg0) {
 s32 SavedPlayersStore_DeletePlayer(u8 *, u32, s32);
 void TeamMoveMenu_DeleteTeam(void *arg0) {
     SavedPlayersStore_DeletePlayer(((TeamMoveMenu *)arg0)->obj375C, ((TeamMoveMenu *)arg0)->unk373C, ((TeamMoveMenu *)arg0)->unk3744);
-    TeamMoveTarget_SetList((u8 *)arg0 + 0x20000 - 0x7A30, ((TeamMoveMenu *)arg0)->unk373C);
+    TeamMoveTarget_SetList((u8 *)&((TeamMoveMenu *)arg0)->unk185D0, ((TeamMoveMenu *)arg0)->unk373C);
 }
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -1977,8 +1984,8 @@ s32 TeamMoveMenu_CanPick(u8 *self, s32 mode, s32 *out) {
     base = ((E2E4C18 *)(((TeamMoveMenu *)self)->obj18194))[TeamMoveMenu_GetCursorList(self)].v * 0x14;
     n = ListCursor_GetIndex(((TeamMoveMenu *)self)->obj293C) % 0x14;
     n = (u8)(n + base);
-    p = (void *)SavedPlayersStore_GetStub(self + 0x375c, TeamMoveMenu_GetCursorList(self), n);
-    if (((s32 (*)(void *, s32))SavedPlayersStore_GetSlotState)(self + 0x375c, TeamMoveMenu_GetCursorList(self)) == 5) {
+    p = (void *)SavedPlayersStore_GetStub((u8 *)&((TeamMoveMenu *)self)->vtable + OFFSET_OF(TeamMoveMenu, obj375C), TeamMoveMenu_GetCursorList(self), n);
+    if (((s32 (*)(void *, s32))SavedPlayersStore_GetSlotState)(self + OFFSET_OF(TeamMoveMenu, obj375C), TeamMoveMenu_GetCursorList(self)) == 5) {
         return 0;
     }
     if (mode == 0) {
@@ -1988,7 +1995,7 @@ s32 TeamMoveMenu_CanPick(u8 *self, s32 mode, s32 *out) {
             }
         }
     } else {
-        void *q = (void *)SavedPlayersStore_GetStub(self + 0x375c, ((TeamMoveMenu *)self)->unk373C, ((TeamMoveMenu *)self)->unk3744);
+        void *q = (void *)SavedPlayersStore_GetStub(self + OFFSET_OF(TeamMoveMenu, obj375C), ((TeamMoveMenu *)self)->unk373C, ((TeamMoveMenu *)self)->unk3744);
         switch (TeamMoveMenu_GetAction(self)) {
         case 3: {
             s32 a = TeamMoveMenu_GetCursorList(self);
@@ -2047,10 +2054,10 @@ struct O2E4EB4 : B2E4EB4 { virtual void v08(); virtual s32 v0C(); };
 extern "C" s32 SavedPlayersStore_HasSlot0(void *);
 extern "C" s32 TeamMoveMenu_CopyToGameState(u8 *self) {
     s32 i;
-    if (((O2E4EB4 *)(((TeamMoveMenu *)self)->obj375C))->v0C() == 0 || ((O2E4EB4 *)(self + 0x375c))->v0C() == 5) {
-        if (SavedPlayersStore_HasSlot0(self + 0x375c)) {
+    if (((O2E4EB4 *)(((TeamMoveMenu *)self)->obj375C))->v0C() == 0 || ((O2E4EB4 *)(self + OFFSET_OF(TeamMoveMenu, obj375C)))->v0C() == 5) {
+        if (SavedPlayersStore_HasSlot0((u8 *)&((TeamMoveMenu *)self)->vtable + OFFSET_OF(TeamMoveMenu, obj375C))) {
             for (i = 0; i < 0x20; i++) {
-                void *p = (void *)SavedPlayersStore_GetStub(self + 0x375c, 0, i);
+                void *p = (void *)SavedPlayersStore_GetStub(self + OFFSET_OF(TeamMoveMenu, obj375C), 0, i);
                 if (((s32 (*)(void *))TeamMoveMenu_IsTeamUsed)(p)) {
                     memcpy(gGameState + i * 0x2448 + 0x3ac, p, 0x2448);
                 } else {
@@ -2098,7 +2105,7 @@ extern "C" void TeamMoveMenu_UpdateView(u8 *self) {
                 }
             }
             ((void (*)(void *))SavedPlayerBrowser_Open)(((TeamMoveMenu *)self)->unk1833C);
-            ((void (*)(void *, void *, u8))SavedPlayerBrowser_SetPlayers)(*(void **)(self + 0x1833c), p + 0x7c, count);
+            ((void (*)(void *, void *, u8))SavedPlayerBrowser_SetPlayers)(*(void * *)((u8 *)&((TeamMoveMenu *)self)->vtable + OFFSET_OF(TeamMoveMenu, unk1833C)), p + 0x7c, count);
             self[0x18340]++;
         }
         break;

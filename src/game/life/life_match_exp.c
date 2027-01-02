@@ -204,9 +204,13 @@ static inline void Del49D4FC(fn_1_49E8A0_child **p) {
 extern void LifeMatchExp_AddPitching(void *);
 extern void LifeMatchExp_AddBatting(void *);
 
+typedef struct LifeMatchExp {
+    /* 00 */ void *vtbl;
+} LifeMatchExp;
+
 void **LifeMatchExp_Create(void **arg0) {
     extern void *lbl_1_data_13D4B4[];
-    *arg0 = ((unsigned char *)lbl_1_data_13D4B4);
+    ((LifeMatchExp *)arg0)->vtbl = ((unsigned char *)lbl_1_data_13D4B4);
     return arg0;
 }
 

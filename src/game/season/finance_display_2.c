@@ -1,5 +1,6 @@
 /* Finance. Code from 0x698C6C to 0x6993A8 of ovl_main. */
 #include "common.h"
+#include "game/season/finance_data.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
@@ -341,7 +342,7 @@ s32 Finance_CalcLevelBonusAmount(void *arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline off
 /* Calculates a match-event bonus amount with mode scaling. */
 s32 Finance_CalcEventBonusAmount(void *arg0, s32 arg1) {
-    s32 price = M2C_FIELD(arg0, u16 *, 4);
+    s32 price = ((Finance *)arg0)->unk4;
     s32 flag;
     if (arg1 != 0 && lbl_1_bss_1EC3C == 0) {
         flag = 0;
@@ -384,37 +385,37 @@ void Finance_ChangeMoney(s32 *arg0, s32 arg1) {
 
 /* Sets a monthly ledger entry to the specified amount. */
 void Finance_SetMonthlyItem(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    *(s32 *)((u8 *)arg0 + 0x1E4 + (arg1 - 1) * 0x2c + arg2 * 4) = arg3;
+    *(s32 *)(((Finance *)arg0)->obj1E4 + (arg1 - 1) * 0x2c + arg2 * 4) = arg3;
 }
 
 /* Adds an amount to a monthly ledger entry. */
 void Finance_AddMonthlyItem(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    *(s32 *)((u8 *)arg0 + 0x1E4 + (arg1 - 1) * 0x2c + arg2 * 4) += arg3;
+    *(s32 *)(((Finance *)arg0)->obj1E4 + (arg1 - 1) * 0x2c + arg2 * 4) += arg3;
 }
 
 /* Reads the stored value of a monthly ledger entry. */
 s32 Finance_ReadMonthlyItem(void *arg0, void *arg1, s32 arg2) {
-    return *(s32 *)((u8 *)arg0 + 0x1E4 + ((s32)arg1 - 1) * 0x2c + arg2 * 4);
+    return *(s32 *)(((Finance *)arg0)->obj1E4 + ((s32)arg1 - 1) * 0x2c + arg2 * 4);
 }
 
 /* Sets the amount for a yearly income or expense entry. */
 void Finance_SetYearlyItem(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((s32 (*)[11])((u8 *)arg0 + 0x2c))[arg1][arg2] = arg3;
+    ((s32 (*)[11])(((Finance *)arg0)->obj2C))[arg1][arg2] = arg3;
 }
 
 /* Adds an amount to a yearly ledger entry. */
 void Finance_AddYearlyItem(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((s32 (*)[11])((u8 *)arg0 + 0x2c))[arg1][arg2] += arg3;
+    ((s32 (*)[11])(((Finance *)arg0)->obj2C))[arg1][arg2] += arg3;
 }
 
 /* Reads the stored amount for a yearly ledger entry. */
 s32 Finance_ReadYearlyItem(void *arg0, void *arg1, s32 arg2) {
-    return ((s32 (*)[11])((u8 *)arg0 + 0x2c))[(s32)arg1][arg2];
+    return ((s32 (*)[11])(((Finance *)arg0)->obj2C))[(s32)arg1][arg2];
 }
 
 /* Stores the roster payroll for the selected year. */
 void Finance_StorePayrollForYear(void *arg0, void *arg1, s32 arg2) {
-    *(s32 *)((u8 *)arg0 + (s32)arg1 * 4 + 4) = arg2;
+    *(s32 *)((u8 *)&((Finance *)arg0)->unk4 + (s32)arg1 * 4) = arg2;
 }
 
 /* Reads the stored payroll for the selected year. */

@@ -1,5 +1,8 @@
 /* LifeCalendar, LifeRosterWork and LifeMove. Code from 0x409C40 to 0x40B230 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/life/life_condition_gauge_data.h"
+#include "game/life/life_mode_tools_data.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/scene/node.h"
@@ -89,35 +92,11 @@ void *LifeConditionGauge_Create(void *arg0);
 
 #pragma cplusplus reset
 
-typedef struct LifeConditionGauge {
-    /* 0000 */ void *unk0;
-    /* 0004 */ u8 pad4[0x31];
-    /* 0035 */ u8 unk35;
-    /* 0036 */ u8 pad36[0xA];
-    /* 0040 */ f32 unk40;
-    /* 0044 */ f32 unk44;
-    /* 0048 */ f32 unk48;
-    /* 004C */ f32 unk4C;
-    /* 0050 */ f32 unk50;
-    /* 0054 */ f32 unk54;
-    /* 0058 */ f32 unk58;
-    /* 005C */ f32 unk5C;
-    /* 0060 */ int unk60;
-    /* 0064 */ f32 unk64;
-    /* 0068 */ u8 pad68[0x8];
-    /* 0070 */ u8 obj70[0xE0];
-    /* 0150 */ u8 obj150[0x100];
-    /* 0250 */ u8 obj250[0x100];
-    /* 0350 */ int unk350;
-    /* 0354 */ int unk354;
-    /* 0358 */ int unk358;
-    /* 035C */ int unk35C;
-} LifeConditionGauge;
 /* Starts the gauge that shows the player's form and where it is going. */
 void *LifeConditionGauge_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    ((LifeConditionGauge *)arg0)->unk0 = (void *)((u8 *)lbl_1_data_1333E0);
-    ((LifeConditionGauge *)arg0)->unk35 = 0;
+    *(void * *)&((LifeConditionGauge *)arg0)->task.vtbl = (void *)((u8 *)lbl_1_data_1333E0);
+    *(u8 *)((u8 *)((LifeConditionGauge *)arg0) + 0x35) = 0;
     ((LifeConditionGauge *)arg0)->unk48 = 0.0f;
     ((LifeConditionGauge *)arg0)->unk44 = 0.0f;
     ((LifeConditionGauge *)arg0)->unk40 = 0.0f;
@@ -127,10 +106,10 @@ void *LifeConditionGauge_Create(void *arg0) {
     ((LifeConditionGauge *)arg0)->unk50 = 0.0f;
     ((LifeConditionGauge *)arg0)->unk5C = 1.0f;
     ((LifeConditionGauge *)arg0)->unk60 = 0;
-    ((LifeConditionGauge *)arg0)->unk64 = 0.5f;
-    Pane_Create(((LifeConditionGauge *)arg0)->obj70);
-    Picture_Create(((LifeConditionGauge *)arg0)->obj150);
-    Picture_Create(((LifeConditionGauge *)arg0)->obj250);
+    ((LifeConditionGauge *)arg0)->travel = 0.5f;
+    Pane_Create(&((LifeConditionGauge *)arg0)->pane);
+    Picture_Create(&((LifeConditionGauge *)arg0)->picture150);
+    Picture_Create(&((LifeConditionGauge *)arg0)->picture250);
     ((LifeConditionGauge *)arg0)->unk350 = 0;
     ((LifeConditionGauge *)arg0)->unk354 = 0;
     ((LifeConditionGauge *)arg0)->unk358 = 0;
@@ -165,9 +144,9 @@ extern "C" void *LifeConditionGauge_Destroy(void *arg0, s32 arg1) {
             delete o;
             *(s32 *)((u8 *)&((LifeConditionGauge *)p)->unk35C) = 0;
         }
-        Picture_Destroy(((LifeConditionGauge *)p)->obj250, -1);
-        Picture_Destroy(((LifeConditionGauge *)p)->obj150, -1);
-        Pane_Destroy(((LifeConditionGauge *)p)->obj70, -1);
+        Picture_Destroy(&((LifeConditionGauge *)p)->picture250, -1);
+        Picture_Destroy(&((LifeConditionGauge *)p)->picture150, -1);
+        Pane_Destroy(&((LifeConditionGauge *)p)->pane, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -267,24 +246,24 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
     u8 *self;
 //END
     self = (u8 *)self_;
-    Screen_AttachNode(((LifeConditionGauge *)self)->obj70, (void *)src);
-    Pane_SetRoot(self + 0x70, 0);
-    Screen_AttachNode(((LifeConditionGauge *)self)->obj150, (void *)((self + 0x70)));
-    Pane_SetRoot(self + 0x150, 0);
-    Picture_SetAutoPos(self + 0x150, 0);
+    Screen_AttachNode(&((LifeConditionGauge *)self)->pane, (void *)src);
+    Pane_SetRoot(self + OFFSET_OF(LifeConditionGauge, pane), 0);
+    Screen_AttachNode(&((LifeConditionGauge *)self)->picture150, (void *)((self + OFFSET_OF(LifeConditionGauge, pane))));
+    Pane_SetRoot(self + OFFSET_OF(LifeConditionGauge, picture150), 0);
+    Picture_SetAutoPos(self + OFFSET_OF(LifeConditionGauge, picture150), 0);
     P40A054(0x350) = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(P40A054(0x350), FILE_mylife_camp_info, s00_40A);
     SurfBuilder_AddFromFile(P40A054(0x350), FILE_mylife_camp_info, s04_40A);
     SurfBuilder_AddFromFile(P40A054(0x350), FILE_mylife_camp_info, s08_40A);
-    Picture_SetData(self + 0x150, SurfBuilder_Build(P40A054(0x350), 1));
-    Screen_AttachNode(((LifeConditionGauge *)self)->obj250, (void *)((self + 0x70)));
-    Pane_SetRoot(self + 0x250, 0);
-    Pane_SetClipping(self + 0x250, 1);
-    Pane_SetRectTransformed(self + 0x250, 1);
+    Picture_SetData(self + OFFSET_OF(LifeConditionGauge, picture150), SurfBuilder_Build(P40A054(0x350), 1));
+    Screen_AttachNode(&((LifeConditionGauge *)self)->picture250, (void *)((self + OFFSET_OF(LifeConditionGauge, pane))));
+    Pane_SetRoot(self + OFFSET_OF(LifeConditionGauge, picture250), 0);
+    Pane_SetClipping(self + OFFSET_OF(LifeConditionGauge, picture250), 1);
+    Pane_SetRectTransformed(self + OFFSET_OF(LifeConditionGauge, picture250), 1);
     {
         Vec40A054 v;
         SeasonLayout_GetPictureBoundsByPair(&v, FILE_mylife_camp_info, s30_40A);
-        Pane_SetRect(self + 0x250, &v);
+        Pane_SetRect(self + OFFSET_OF(LifeConditionGauge, picture250), &v);
     }
     P40A054(0x354) = SurfBuilder_Create(0x40);
     flag = Life_GetConditionTrend();
@@ -378,18 +357,18 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
             F40A054(0x5C) = v.w;
         }
     }
-    Picture_SetData(self + 0x250, SurfBuilder_Build(P40A054(0x354), 1));
-    P40A054(0x358) = FormIcon_New(self + 0x70, self);
+    Picture_SetData(self + OFFSET_OF(LifeConditionGauge, picture250), SurfBuilder_Build(P40A054(0x354), 1));
+    P40A054(0x358) = FormIcon_New(self + OFFSET_OF(LifeConditionGauge, pane), self);
     Pane_SetRoot(P40A054(0x358), 0);
     FormIcon_SetPlaying(P40A054(0x358), 0);
     FormIcon_SetForm(P40A054(0x358), B40A054(0x69));
     Node_SetAlphaTree(P40A054(0x358), 0.5f);
     Pane_SetPos(P40A054(0x358), (u8 *)&((LifeConditionGauge *)self)->unk40);
-    P40A054(0x35C) = FormIcon_New(self + 0x70, self);
+    P40A054(0x35C) = FormIcon_New(self + OFFSET_OF(LifeConditionGauge, pane), self);
     Pane_SetRoot(P40A054(0x35C), 0);
     FormIcon_SetForm(P40A054(0x35C), B40A054(0x69));
     FormIcon_SetPlaying(P40A054(0x35C), 0);
-    Pane_SetPos(P40A054(0x35C), self + 0x40);
+    Pane_SetPos(P40A054(0x35C), self + OFFSET_OF(LifeConditionGauge, unk40));
 }
 #undef P40A054
 #undef B40A054
@@ -404,14 +383,19 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
 
 /* Puts the gauge of the player's form in its place. */
 s32 LifeConditionGauge_SetPos(void* arg0, f32 arg1, f32 arg2) {
-    return Pane_SetPosXY(((LifeConditionGauge *)arg0)->obj70);
+    return Pane_SetPosXY(&((LifeConditionGauge *)arg0)->pane);
 }
+
+/* 0x4 bytes */
+typedef struct LifePlayerFilter {
+    /* 00 */ void *unk0;
+} LifePlayerFilter;
 
 void* LifePlayerFilter_Create(void* arg0) {
     register void* table;
     fn_1_544330(arg0);
     table = ((u8 *)lbl_1_data_133400);
-    M2C_FIELD(arg0, void**, 0) = table;
+    ((LifePlayerFilter *)arg0)->unk0 = table;
     return arg0;
 }
 
@@ -438,11 +422,13 @@ int fn_1_40A704(void) { return 1; }
 
 void fn_1_40A818(void *arg0);
 
+/* 0x1C70 bytes */
 typedef struct LifeRosterWork {
     /* 0000 */ void *unk0;
     /* 0004 */ u8 pad4[0x1C68];
     /* 1C6C */ s32 unk1C6C;
 } LifeRosterWork;
+
 /* Starts the daily work on the rosters in MLB Life. */
 void* LifeRosterWork_Create(void* arg0) {
     RosterWork_Create(arg0);
@@ -622,7 +608,7 @@ extern void *lbl_1_data_133448[];
 extern void **Calendar_Create(void *);
 void* LifeCalendar_Create(void* arg0) {
     Calendar_Create(arg0);
-    M2C_FIELD(arg0, u32*, 0) = (u32)((u8 *)lbl_1_data_133448);
+    *(u32 *)&((LifeModeTools *)arg0)->vtbl = (u32)((u8 *)lbl_1_data_133448);
     return arg0;
 }
 
@@ -680,10 +666,16 @@ s32 fn_1_40AC2C(void) { return 0; }
 
 s32 fn_1_40AC34(void) { return 0; }
 
+/* 0x8 bytes */
+typedef struct LifeDayWork {
+    /* 00 */ u32 vtbl;
+    /* 04 */ u8 pad4[0x4];
+} LifeDayWork;
+
 /* Starts the work done each day in MLB Life. */
 u32* LifeDayWork_Create(u32* arg0) {
     DayWork_Create(arg0);
-    *arg0 = (u32)((u8 *)lbl_1_data_133488);
+    ((LifeDayWork *)arg0)->vtbl = (u32)((u8 *)lbl_1_data_133488);
     return arg0;
 }
 
@@ -856,7 +848,7 @@ void fn_1_40B160(void) {}
 
 u32* LifeModeData_Create(u32* arg0) {
     ModeData_Create(arg0);
-    *arg0 = (u32)&((u8 *)lbl_1_data_1334D0)[0];
+    *(u32 *)&((LifeModeTools *)arg0)->vtbl = (u32)&((u8 *)lbl_1_data_1334D0)[0];
     return arg0;
 }
 

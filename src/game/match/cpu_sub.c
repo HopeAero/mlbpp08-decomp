@@ -8,6 +8,8 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/team_score_list.h"
 #include "game/league/league_team_entry_menu.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
 
 extern u32 Bases_GetMask(void);
 /* How well each kind of pitcher (row) does each pitching job (column). */
@@ -258,15 +260,15 @@ static SubstituteCondition sPitcherConditions[10] = {
 
 /* Somebody who isn't a pitcher is on the mound, and the pitcher may be changed. */
 static inline s32 needsRealPitcher(void) {
-    if (((u8 *)CpuSub_GetTeam())[0x885] != 0) {
+    if (((MatchTeam *)CpuSub_GetTeam())->newPitcher != 0) {
         return 0;
     }
-    return (*(u8 **)((u8 *)CpuSub_GetPlayerAtPosition(1) + 0xC))[0x62] != 1;
+    return ((Player *)(u8 *)((MatchPlayer *)CpuSub_GetPlayerAtPosition(1))->player)->mainPosition != 1;
 }
 
 /* CpuSub_HasPitchersLeft. */
 static inline s32 hasPitchersLeft(void) {
-    if (((u8 *)CpuSub_GetTeam())[0x885] != 0) {
+    if (((MatchTeam *)CpuSub_GetTeam())->newPitcher != 0) {
         return 0;
     }
     return CpuSub_CountPitchersLeft() != 0;
@@ -330,11 +332,11 @@ void CpuSub_PickPitcher(void) {
         const PitcherChangeRule *rule;
 
         Bases_GetMask();
-        stat0B = (*(u8 **)(info + 0x18))[0xB];
+        stat0B = ((PitchingLine *)(u8 *)((MatchPlayer *)info)->pitching)->runs;
         stat1F = gMatch->unk1F;
-        stat04 = *(u16 *)(*(u8 **)(info + 0x18) + 4);
+        stat04 = ((PitchingLine *)(u8 *)((MatchPlayer *)info)->pitching)->pitches;
         for (rule = sPitcherChangeRules[level]; rule->positions != 0; rule++) {
-            if ((rule->positions & (1 << team[0x887])) == 0) {
+            if ((rule->positions & (1 << ((MatchTeam *)team)->unk887)) == 0) {
                 continue;
             }
             if (rule->firstInning != 0 && rule->firstInning > inning) {
@@ -396,10 +398,10 @@ s32 CpuSub_PickReliever(u32 arg0, s32 arg1) {
     end = i + CpuSub_GetBullpenCount();
     for (; i < end; i++) {
         u8 *entry = CpuSub_GetEntry(i);
-        if (!(*entry & 1)) {
+        if (!(((LineupRow *)entry)->flags & 1)) {
             info = CpuSub_GetEntryPlayer((Unk236EEntry *)entry);
-            p = *(u8 **)(info + 0xC);
-            if (p[0x62] == 1) {
+            p = (u8 *)((MatchPlayer *)info)->player;
+            if (((Player *)p)->mainPosition == 1) {
                 s32 value = CpuSub_RateReliever(info, arg0, 0);
                 if (bestRating < value) {
                     best = i;
@@ -412,7 +414,7 @@ s32 CpuSub_PickReliever(u32 arg0, s32 arg1) {
         best = cur;
     }
     if (best < 0x28 && best != cur) {
-        gAtBat->pad3864D[1] = arg0;
+        ((AtBatState *)gAtBat)->sub.rule = arg0;
         CpuSub_ReplacePlayer(cur, best, 1);
         return 1;
     }
@@ -429,24 +431,24 @@ s32 CpuSub_PickReliever(u32 arg0, s32 arg1) {
 //PRAGMA
 extern u32 Traits_GetPitcherRole(void *); extern const u8 lbl_1_rodata_1EFA0[][8]; extern const u8 lbl_1_rodata_1EF90[]; extern s32 CpuSub_IsPitcherOverworked(void *); extern u8 *gGameState; extern MatchState *gMatch;
 static inline s32 Apt239(u8 t, u32 j) { return lbl_1_rodata_1EFA0[t][j]; }
-static inline s32 Cond239(void *i) { return lbl_1_rodata_1EF90[((u8 *)i)[3]]; }
+static inline s32 Cond239(void *i) { return lbl_1_rodata_1EF90[((MatchPlayer *)i)->form]; }
 #pragma fp_contract off
 #pragma opt_lifetimes off
 /* Gives points to a pitcher for a job: role, condition, speed, control, stamina and how tired he is. */
 s32 CpuSub_RateReliever(void *info, u32 job, s32 current) {
-    u8 *player = *(u8 **)((u8 *)info + 0xC);
-    u8 *stats = *(u8 **)((u8 *)info + 0x10);
-    s16 type = Traits_GetPitcherRole(player + 0x7C);
-    int b = player[0x91];
-    int a = (player[0x90] - 80) * 5;
+    u8 *player = (u8 *)((MatchPlayer *)info)->player;
+    u8 *stats = (u8 *)((MatchPlayer *)info)->condition;
+    s16 type = Traits_GetPitcherRole((u8 *)((Player *)player)->traits);
+    int b = ((Player *)player)->control;
+    int a = (((Player *)player)->pitchSpeed - 80) * 5;
     s32 ability = a + 1.8f * b;
     s32 rating = Apt239(type, job) * 40 + 20 * Cond239(info);
-    b = player[0x92];
+    b = ((Player *)player)->stamina;
     ability += 1.2f * b;
     rating += 2000 * ability / 1215;
     switch (job) {
     case 7:
-        if (player[0x6E] > 3) {
+        if (((Player *)player)->closerAptitude > 3) {
             rating += 100;
         }
         break;
@@ -455,34 +457,34 @@ s32 CpuSub_RateReliever(void *info, u32 job, s32 current) {
     case 4:
     case 5:
     case 6:
-        if (player[0x6D] > 3) {
+        if (((Player *)player)->relieverAptitude > 3) {
             rating += 100;
         }
         break;
     }
-    if ((*(u8 **)((u8 *)info + 0xC))[0x62] == 1) {
+    if (((Player *)(u8 *)((MatchPlayer *)info)->player)->mainPosition == 1) {
         rating += 1000;
     }
     if (!CpuSub_IsPitcherOverworked(info)) {
         rating += 1000;
     }
-    if ((*(u32 *)(gGameState + 0x14C) >> 6) & 1) {
+    if ((((GameState *)gGameState)->rules >> 6) & 1) {
         if (current != 0) {
             rating += 500;
-        } else if (*(u16 *)(stats + 2) < 1000) {
-            rating += *(u16 *)(stats + 2) * 1000 / 1000;
+        } else if ((u16)((MatchCondition *)stats)->unk2 < 1000) {
+            rating += *(u16 *)&((MatchCondition *)stats)->unk2 * 1000 / 1000;
         } else {
             rating += 1000;
         }
     }
     if (current != 0) {
-        if (*(s16 *)stats <= -50) {
+        if (((MatchCondition *)stats)->stamina <= -50) {
             rating -= 1000;
-        } else if (*(s16 *)stats <= 30) {
-            rating -= (30 - *(s16 *)stats) * 1000 / 80;
+        } else if (((MatchCondition *)stats)->stamina <= 30) {
+            rating -= (30 - ((MatchCondition *)stats)->stamina) * 1000 / 80;
         }
     } else {
-        u32 state = *(u32 *)((u8 *)info + 0x24);
+        u32 state = ((MatchPlayer *)info)->unk24;
         if (((state >> 10) & 7) == 2 && ((state >> 5) & 0x1F) <= gMatch->inning) {
             rating = 0xFFFF;
         }
@@ -497,7 +499,7 @@ s32 CpuSub_RateReliever(void *info, u32 job, s32 current) {
 #pragma dont_inline on
 /* Tells whether the team can still change its pitcher. */
 s32 CpuSub_HasPitchersLeft(void) {
-    if (((u8 *)CpuSub_GetTeam())[0x885] != 0) {
+    if (((MatchTeam *)CpuSub_GetTeam())->newPitcher != 0) {
         return 0;
     }
     return CpuSub_CountPitchersLeft() != 0;
@@ -513,7 +515,7 @@ s32 CpuSub_HasRelieversLeft(void) {
     u32 end;
     u32 i;
 
-    if (((u8 *)CpuSub_GetTeam())[0x885] != 0) {
+    if (((MatchTeam *)CpuSub_GetTeam())->newPitcher != 0) {
         return 0;
     }
 
@@ -522,9 +524,9 @@ s32 CpuSub_HasRelieversLeft(void) {
     end = i + CpuSub_GetBullpenCount();
     for (; i < end; i++) {
         u8 *entry = CpuSub_GetEntry(i);
-        if (!(*entry & 1)) {
-            u8 *p = *(u8 **)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0xC);
-            if (p[0x62] == 1 && ((1u << (u8)Traits_GetPitcherRole(p + 0x7C)) & 0xFC)) {
+        if (!(((LineupRow *)entry)->flags & 1)) {
+            u8 *p = (u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry))->player;
+            if (((Player *)p)->mainPosition == 1 && ((1u << (u8)Traits_GetPitcherRole((u8 *)((Player *)p)->traits)) & 0xFC)) {
                 found = 1;
                 break;
             }
@@ -550,19 +552,19 @@ s32 CpuSub_IsPitcherOverworked(void *arg) {
     u8 *obj;
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
         if (Season_IsRegularSeason(Season_GetCalendar()) != 0 && Season_IsAllStarDay(Season_GetCalendar()) == 0) {
-            n = TeamRecord_GetGamesPlayed(p[3]);
+            n = TeamRecord_GetGamesPlayed(((MatchTeam *)p)->seasonTeam);
         }
     } else if (Match_IsLeagueMode() != 0) {
-        n = LeagueTeam_GetGamesPlayed((void *)p[3]);
+        n = LeagueTeam_GetGamesPlayed((void *)((MatchTeam *)p)->seasonTeam);
     } else {
         return 0;
     }
     if (n < 0x28) {
         return 0;
     }
-    r = (f32)*(u16 *)(*(u8 **)(self + 0x20) + 0x12) / (f32)n;
-    obj = *(u8 **)(self + 0xC);
-    if (Traits_GetRecovery(obj + 0x7C) > 0) {
+    r = (f32)*(u16 *)(((MatchPlayer *)self)->unk20 + 0x12) / (f32)n;
+    obj = (u8 *)((MatchPlayer *)self)->player;
+    if (Traits_GetRecovery((u8 *)((Player *)obj)->traits) > 0) {
         return r > 0.5f;
     }
     if (Traits_GetRecovery(obj + 0x7C) < 0) {
@@ -591,9 +593,9 @@ s32 CpuSub_NeedsLeftySpecialist(void) {
         end = i + CpuSub_GetBullpenCount();
         for (; i < end; i++) {
             u8 *entry = CpuSub_GetEntry(i);
-            if (!(*entry & 1)) {
-                u8 *p = *(u8 **)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0xC);
-                if ((1u << (u8)Traits_GetPitcherRole(p + 0x7C)) & 0x10) {
+            if (!(((LineupRow *)entry)->flags & 1)) {
+                u8 *p = (u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry))->player;
+                if ((1u << (u8)Traits_GetPitcherRole((u8 *)((Player *)p)->traits)) & 0x10) {
                     found = 1;
                     break;
                 }
@@ -613,9 +615,9 @@ s32 CpuSub_NeedsLeftySpecialist(void) {
         end = i + CpuSub_GetBullpenCount();
         for (; i < end; i++) {
             u8 *entry = CpuSub_GetEntry(i);
-            if (!(*entry & 1)) {
-                u8 *p = *(u8 **)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0xC);
-                if (p[0x62] == 1 && ((1u << (u8)Traits_GetPitcherRole(p + 0x7C)) & 0xC0)) {
+            if (!(((LineupRow *)entry)->flags & 1)) {
+                u8 *p = (u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry))->player;
+                if (((Player *)p)->mainPosition == 1 && ((1u << (u8)Traits_GetPitcherRole((u8 *)((Player *)p)->traits)) & 0xC0)) {
                     found = 1;
                     break;
                 }
@@ -630,33 +632,33 @@ s32 CpuSub_NeedsLeftySpecialist(void) {
 
 /* Tells whether the pitcher has already faced two batters. */
 s32 CpuSub_HasFacedTwoBatters(void) {
-    return (*(u8 **)((u8 *)CpuSub_GetPlayerAtPosition(1) + 0x18))[0x19] >= 2;
+    return ((PitchingLine *)(u8 *)((MatchPlayer *)CpuSub_GetPlayerAtPosition(1))->pitching)->battersFaced >= 2;
 }
 
 /* Tells whether the one on the mound is not a pitcher. */
 s32 CpuSub_IsFielderPitching(void) {
-    return (*(u8 **)((u8 *)CpuSub_GetPlayerAtPosition(1) + 0xC))[0x62] != 1;
+    return ((Player *)(u8 *)((MatchPlayer *)CpuSub_GetPlayerAtPosition(1))->player)->mainPosition != 1;
 }
 
 /* Tells whether the pitcher has no strength left. */
 s32 CpuSub_IsPitcherTired(void) {
-    return **(s16 **)((u8 *)CpuSub_GetPlayerAtPosition(1) + 0x10) <= 0;
+    return ((MatchCondition *)(s16 *)((MatchPlayer *)CpuSub_GetPlayerAtPosition(1))->condition)->stamina <= 0;
 }
 
 /* Tells whether the pitcher is far beyond his strength. */
 s32 CpuSub_IsPitcherExhausted(void) {
-    return **(s16 **)((u8 *)CpuSub_GetPlayerAtPosition(1) + 0x10) <= -50;
+    return ((MatchCondition *)(s16 *)((MatchPlayer *)CpuSub_GetPlayerAtPosition(1))->condition)->stamina <= -50;
 }
 
 s32 fn_1_23A590(void) {
-    return (*(u8 **)((u8 *)CpuSub_GetPlayerAtPosition(1) + 0x10))[5] != 0;
+    return ((MatchCondition *)((MatchPlayer *)CpuSub_GetPlayerAtPosition(1))->condition)->unk5 != 0;
 }
 
 s32 fn_1_23A5C8(void) {
     u8 *p = (u8 *)CpuSub_GetPlayerAtPosition(1);
-    return ((*(u32 *)(p + 0x24) >> 3) & 1) == 0
+    return ((((MatchPlayer *)p)->unk24 >> 3) & 1) == 0
         ? 0
-        : (*(u8 **)(p + 0x18))[8] >= 9;
+        : ((PitchingLine *)(u8 *)((MatchPlayer *)p)->pitching)->outs >= 9;
 }
 
 #pragma push
@@ -676,8 +678,8 @@ s32 fn_1_23A64C(void) {
     end = i + CpuSub_GetBullpenCount();
     for (; i < end; i++) {
         u8 *entry = CpuSub_GetEntry(i);
-        if (!(*entry & 1)) {
-            u32 val = *(u32 *)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0x24);
+        if (!(((LineupRow *)entry)->flags & 1)) {
+            u32 val = ((MatchPlayer *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry))->unk24;
             if (((val >> 10) & 7) == 2) {
                 if (((val >> 5) & 0x1F) + 2 <= gMatch->inning) {
                     ret = 1;

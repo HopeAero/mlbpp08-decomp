@@ -36,6 +36,13 @@
 #include "game/model/model_set.h"
 #include "game/sound/commentary_queue.h"
 #include "game/match/player_change_scene_data.h"
+#include "game/match/game_state.h"
+#include "game/match/match_records.h"
+#include "game/match/match_state.h"
+#include "game/match/match_team.h"
+#include "game/quick_play/mini_match_state.h"
+#include "game/stadium/stadium_data.h"
+#include "engine/gfx/types.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -89,8 +96,8 @@ extern u8 Player_GetThrowingHand(void *);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].state != 0) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].step >= 2) return 1;
     return 0;
 }
 
@@ -467,54 +474,54 @@ extern "C" void PlayerChangeScene_ShowNewPitcher(void *arg0) {
         SceneMan_CreateModel(model, self->unk70, 1);
         SceneMan_SetVisible(model, 1);
         fn_1_2AACAC(model, 1);
-        self->models[i] = model;
+        ((PlayerChangeScene *)self)->models[i] = model;
     }
-    SceneMan_Dress(self->models[0], 2, MATCH_2ADBE4->fielding, ChangeList_GetEntering(&self->changes, 0));
-    SceneMan_Dress(self->models[1], 5, MATCH_2ADBE4->fielding, (s32)FieldScene_FindFielder(self, MATCH_2ADBE4->fielding, 2));
-    SceneMan_SetSpot(self->models[1], FieldScene_GetSpot(2), 1);
-    SceneMan_FacePlace(self->models[1], Math_SetVec4((f32 *)&tmp1, 0.0f, 0.0f, 0.0f));
-    if (MATCH_2ADBE4->bases[0].slot != 0xFF && MATCH_2ADBE4->bases[0].player != 0) {
-        SceneMan_Dress(self->models[2], 4, MATCH_2ADBE4->batting, MATCH_2ADBE4->bases[0].player);
-        SceneMan_SetSpot(self->models[2], FieldScene_GetSpot(16), 1);
-        SceneMan_FacePlace(self->models[2], Math_SetVec4((f32 *)&tmp2, 0.0f, 0.0f, 0.0f));
+    SceneMan_Dress(((PlayerChangeScene *)self)->models[0], 2, ((Team_2ADBE4 *)((MatchState *)MATCH_2ADBE4)->teams[1]), ChangeList_GetEntering((Changes_2ADBE4 *)((PlayerChangeScene *)self)->changes, 0));
+    SceneMan_Dress(((PlayerChangeScene *)self)->models[1], 5, ((Team_2ADBE4 *)((MatchState *)MATCH_2ADBE4)->teams[1]), (s32)FieldScene_FindFielder(self, ((Team_2ADBE4 *)((MatchState *)MATCH_2ADBE4)->teams[1]), 2));
+    SceneMan_SetSpot(((PlayerChangeScene *)self)->models[1], FieldScene_GetSpot(2), 1);
+    SceneMan_FacePlace(((PlayerChangeScene *)self)->models[1], Math_SetVec4((f32 *)&tmp1, 0.0f, 0.0f, 0.0f));
+    if (((MatchState *)MATCH_2ADBE4)->runner[1].player != 0xFF && ((MatchState *)MATCH_2ADBE4)->runner[1].who != 0) {
+        SceneMan_Dress(((PlayerChangeScene *)self)->models[2], 4, ((Team_2ADBE4 *)((MatchState *)MATCH_2ADBE4)->teams[0]), ((s32)((MatchState *)MATCH_2ADBE4)->runner[1].who));
+        SceneMan_SetSpot(((PlayerChangeScene *)self)->models[2], FieldScene_GetSpot(16), 1);
+        SceneMan_FacePlace(((PlayerChangeScene *)self)->models[2], Math_SetVec4((f32 *)&tmp2, 0.0f, 0.0f, 0.0f));
     } else {
-        SceneMan_SetVisible(self->models[2], 0);
+        SceneMan_SetVisible(((PlayerChangeScene *)self)->models[2], 0);
     }
     coach = MatchLoad_GetCrew((void *)MatchLoad_Get());
-    SceneMan_Dress(self->models[3], 8, MATCH_2ADBE4->batting, (s32)MatchCrew_GetFirstCoach(coach));
-    SceneMan_SetSpot(self->models[3], FieldScene_GetSpot(9), 1);
-    SceneMan_FacePlace(self->models[3], Math_SetVec4((f32 *)&tmp3, 0.0f, 0.0f, -199.18736f));
-    SceneMan_Dress(self->models[4], 7, MATCH_2ADBE4->batting, (s32)MatchCrew_GetFirstUmpire(coach));
-    SceneMan_SetSpot(self->models[4], FieldScene_GetSpot(12), 1);
-    SceneMan_FacePlace(self->models[4], Math_SetVec4((f32 *)&tmp4, 0.0f, 0.0f, 0.0f));
+    SceneMan_Dress(((PlayerChangeScene *)self)->models[3], 8, ((Team_2ADBE4 *)((MatchState *)MATCH_2ADBE4)->teams[0]), (s32)MatchCrew_GetFirstCoach(coach));
+    SceneMan_SetSpot(((PlayerChangeScene *)self)->models[3], FieldScene_GetSpot(9), 1);
+    SceneMan_FacePlace(((PlayerChangeScene *)self)->models[3], Math_SetVec4((f32 *)&tmp3, 0.0f, 0.0f, -199.18736f));
+    SceneMan_Dress(((PlayerChangeScene *)self)->models[4], 7, ((Team_2ADBE4 *)((MatchState *)MATCH_2ADBE4)->teams[0]), (s32)MatchCrew_GetFirstUmpire(coach));
+    SceneMan_SetSpot(((PlayerChangeScene *)self)->models[4], FieldScene_GetSpot(12), 1);
+    SceneMan_FacePlace(((PlayerChangeScene *)self)->models[4], Math_SetVec4((f32 *)&tmp4, 0.0f, 0.0f, 0.0f));
 
     object = (Object_2ADBE4 *)Memory_New(0x110);
     if (object != 0) {
         object = (Object_2ADBE4 *)ModelNode_Init(object);
     }
-    self->ball = object;
-    Screen_AttachNode(self->ball, self->unk4C);
-    SceneObject_SetShape(self->ball, FILE_model_game, 0x40000020);
-    self->ball->setVisible(0);
+    *(Object_2ADBE4 **)&((PlayerChangeScene *)self)->ball = object;
+    Screen_AttachNode(((Object_2ADBE4 *)((PlayerChangeScene *)self)->ball), ((PlayerChangeScene *)self)->unk4C);
+    SceneObject_SetShape(((Object_2ADBE4 *)((PlayerChangeScene *)self)->ball), FILE_model_game, 0x40000020);
+    ((Object_2ADBE4 *)((PlayerChangeScene *)self)->ball)->setVisible(0);
     material = (Object_2ADBE4 *)RenderState_Create();
     RenderState_SetLighting(material, 0);
     RenderState_SetCulling(material, 1);
-    ModelNode_SetRenderState(self->ball, material);
+    ModelNode_SetRenderState(((Object_2ADBE4 *)((PlayerChangeScene *)self)->ball), material);
 
     object = (Object_2ADBE4 *)Memory_New(0x110);
     if (object != 0) {
         object = (Object_2ADBE4 *)ModelNode_Init(object);
     }
-    self->shadow = object;
-    Screen_AttachNode(self->shadow, self->unk44);
-    SceneObject_SetShape(self->shadow, FILE_model_game, 0x40003400);
-    self->shadow->unk44 = 0.05f;
-    self->shadow->unk64 = 0.0f;
-    Node3D_SetChanged(self->shadow, 1);
-    Node_SetColor(self->shadow, Math_SetFourFloats(&tmp5, 0.0f, 0.0f, 0.0f, 1.0f));
-    Node_SetAlpha(self->shadow, 0.2f);
-    ModelNode_SetRenderState(self->shadow, material);
-    self->shadow->setVisible(0);
+    *(Object_2ADBE4 **)&((PlayerChangeScene *)self)->shadow = object;
+    Screen_AttachNode(((Object_2ADBE4 *)((PlayerChangeScene *)self)->shadow), ((PlayerChangeScene *)self)->unk44);
+    SceneObject_SetShape(((Object_2ADBE4 *)((PlayerChangeScene *)self)->shadow), FILE_model_game, 0x40003400);
+    ((Object_2ADBE4 *)((PlayerChangeScene *)self)->shadow)->unk44 = 0.05f;
+    ((Object_2ADBE4 *)((PlayerChangeScene *)self)->shadow)->unk64 = 0.0f;
+    Node3D_SetChanged(((Object_2ADBE4 *)((PlayerChangeScene *)self)->shadow), 1);
+    Node_SetColor(((Object_2ADBE4 *)((PlayerChangeScene *)self)->shadow), Math_SetFourFloats(&tmp5, 0.0f, 0.0f, 0.0f, 1.0f));
+    Node_SetAlpha(((Object_2ADBE4 *)((PlayerChangeScene *)self)->shadow), 0.2f);
+    ModelNode_SetRenderState(((Object_2ADBE4 *)((PlayerChangeScene *)self)->shadow), material);
+    ((Object_2ADBE4 *)((PlayerChangeScene *)self)->shadow)->setVisible(0);
     if (material != 0) {
         material->release();
     }
@@ -523,52 +530,52 @@ extern "C" void PlayerChangeScene_ShowNewPitcher(void *arg0) {
     if (object != 0) {
         object = (Object_2ADBE4 *)RecordedModel_Create(object);
     }
-    self->unk1B08 = object;
-    RecordedModel_Load(self->unk1B08, FILE_model_game, 0x400128A0, FILE_demo_changepitcher, 0x400139B4, 1);
-    RecordedModel_AttachTo(self->unk1B08, self->unk48);
-    RecordedModel_SetVisible(self->unk1B08, 0);
+    ((PlayerChangeScene *)self)->unk1B08 = object;
+    RecordedModel_Load(((PlayerChangeScene *)self)->unk1B08, FILE_model_game, 0x400128A0, FILE_demo_changepitcher, 0x400139B4, 1);
+    RecordedModel_AttachTo(((PlayerChangeScene *)self)->unk1B08, ((PlayerChangeScene *)self)->unk48);
+    RecordedModel_SetVisible(((PlayerChangeScene *)self)->unk1B08, 0);
     copyVec_2ADBE4(&spot, FieldScene_GetSpot(0));
     Math_SetVec4((f32 *)&position, spot.x, 2.5f, spot.y);
-    SceneMan_SetPosition(self->models[0], &position, 1);
+    SceneMan_SetPosition(((PlayerChangeScene *)self)->models[0], &position, 1);
     fn_1_2AACB4(self->view, position);
     RecordedCamera_SetFrame(self->view, 2, 0);
     motion = 0;
-    self->runnersOn = 0;
-    Base_2ADBE4 *runner = &MATCH_2ADBE4->bases[0];
-    if (runner[0].slot != 0xFF && runner[0].player != 0) {
-        self->runnersOn = 1;
+    ((PlayerChangeScene *)self)->runnersOn = 0;
+    Base_2ADBE4 *runner = (Base_2ADBE4 *)&((MatchState *)MATCH_2ADBE4)->runner[1];
+    if (((MatchSlot *)runner)->player != 0xFF && ((MatchSlot *)runner)->who != 0) {
+        ((PlayerChangeScene *)self)->runnersOn = 1;
         motion = 0x1B;
     } else if (runner[1].slot != 0xFF && runner[1].player != 0) {
-        self->runnersOn = 1;
+        ((PlayerChangeScene *)self)->runnersOn = 1;
         motion = 0x1B;
     } else if (runner[2].slot != 0xFF && runner[2].player != 0) {
-        self->runnersOn = 1;
+        ((PlayerChangeScene *)self)->runnersOn = 1;
         motion = 0x1B;
     }
     pitcher = MotionFiles_GetPitchingForm(MotionFiles_Get(), 0);
-    SceneMan_StartClip(self->models[0], PitchingForm_GetFile(pitcher), PitchingForm_GetMotion(pitcher, motion), 0);
-    if (self->unk1B08 != 0) {
+    SceneMan_StartClip(((PlayerChangeScene *)self)->models[0], PitchingForm_GetFile(pitcher), PitchingForm_GetMotion(pitcher, motion), 0);
+    if (((PlayerChangeScene *)self)->unk1B08 != 0) {
         position.y += 0.5f;
-        RecordedModel_SetVisible(self->unk1B08, 1);
-        ((void (*)(void *, void *))fn_1_2AE26C)(self->unk1B08, &position);
-        fn_1_2AE274(self->unk1B08, 0.0f);
-        RecordedModel_Start(self->unk1B08, 0);
+        RecordedModel_SetVisible(((PlayerChangeScene *)self)->unk1B08, 1);
+        ((void (*)(void *, void *))fn_1_2AE26C)(((PlayerChangeScene *)self)->unk1B08, &position);
+        fn_1_2AE274(((PlayerChangeScene *)self)->unk1B08, 0.0f);
+        RecordedModel_Start(((PlayerChangeScene *)self)->unk1B08, 0);
     }
-    player = ChangeList_GetEntering(&self->changes, 0);
+    player = ChangeList_GetEntering((Changes_2ADBE4 *)((PlayerChangeScene *)self)->changes, 0);
     if (lbl_1_bss_EB04 != 0 || Player_GetThrowingHand((void *)player) == 1) {
-        fn_1_319FE8((u8 *)((void *)fn_1_2AA894(self->models[0])), 1);
-        fn_1_2AE27C(self->unk1B08, 1);
+        fn_1_319FE8((u8 *)((void *)fn_1_2AA894(((PlayerChangeScene *)self)->models[0])), 1);
+        fn_1_2AE27C(((PlayerChangeScene *)self)->unk1B08, 1);
         fn_1_2AACBC(self->view, lbl_1_bss_EB05);
     } else {
-        fn_1_319FE8((u8 *)((void *)fn_1_2AA894(self->models[0])), 0);
-        fn_1_2AE27C(self->unk1B08, 0);
+        fn_1_319FE8((u8 *)((void *)fn_1_2AA894(((PlayerChangeScene *)self)->models[0])), 0);
+        fn_1_2AE27C(((PlayerChangeScene *)self)->unk1B08, 0);
         fn_1_2AACBC(self->view, 0);
     }
-    object = (Object_2ADBE4 *)fn_1_2AA894(self->models[0]);
+    object = (Object_2ADBE4 *)fn_1_2AA894(((PlayerChangeScene *)self)->models[0]);
     object->setSpeed(2.5f);
-    self->ball->setVisible(1);
-    self->throws = 0;
-    self->step = 0;
+    ((Object_2ADBE4 *)((PlayerChangeScene *)self)->ball)->setVisible(1);
+    ((PlayerChangeScene *)self)->throws = 0;
+    ((PlayerChangeScene *)self)->step = 0;
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -749,9 +756,9 @@ extern "C" void PlayerChangeScene_WalkNewBatter(void *arg0, void *batter) {
         if (object != 0) {
             object = RecordedModel_Create(object);
         }
-        self->unk1AF4 = object;
-        RecordedModel_Load(self->unk1AF4, FILE_demo_changebatter, 0x4000002C, FILE_demo_changebatter, 0x40007F54, 1);
-        RecordedModel_AttachTo(self->unk1AF4, self->unk48);
+        ((PlayerChangeScene *)self)->unk1AF4 = object;
+        RecordedModel_Load(((PlayerChangeScene *)self)->unk1AF4, FILE_demo_changebatter, 0x4000002C, FILE_demo_changebatter, 0x40007F54, 1);
+        RecordedModel_AttachTo(((PlayerChangeScene *)self)->unk1AF4, ((PlayerChangeScene *)self)->unk48);
     }
     copyPoint_2ADBE4(&place, Ballpark_GetBattingOnDeckSpot(Stadium_Get()));
     Math_SetVec4((f32 *)&position, 10.26739f * place.x, 0.0f, 10.26739f * place.y);
@@ -767,16 +774,16 @@ extern "C" void PlayerChangeScene_WalkNewBatter(void *arg0, void *batter) {
     Model_SetRotation(player, &angle);
     fn_1_2AACB4(self->view, position);
     fn_1_2AEA24(self->view, -angle.y);
-    if (self->unk1AF4 != 0) {
-        ((void (*)(void *, void *))fn_1_2AE26C)(self->unk1AF4, &position);
-        fn_1_2AE274(self->unk1AF4, -angle.y);
-        if (MATCH_2ADBE4->unk18 != 0) {
-            fn_1_2AE27C(self->unk1AF4, 1);
+    if (((PlayerChangeScene *)self)->unk1AF4 != 0) {
+        ((void (*)(void *, void *))fn_1_2AE26C)(((PlayerChangeScene *)self)->unk1AF4, &position);
+        fn_1_2AE274(((PlayerChangeScene *)self)->unk1AF4, -angle.y);
+        if (((MatchState *)MATCH_2ADBE4)->leftBatter != 0) {
+            fn_1_2AE27C(((PlayerChangeScene *)self)->unk1AF4, 1);
         }
-        RecordedModel_Start(self->unk1AF4, 0);
+        RecordedModel_Start(((PlayerChangeScene *)self)->unk1AF4, 0);
     }
-    player->setPlayer(1, MATCH_2ADBE4->batting, batter);
-    if (MATCH_2ADBE4->unk18 != 0) {
+    player->setPlayer(1, ((Team_2ADBE4 *)((MatchState *)MATCH_2ADBE4)->teams[0]), batter);
+    if (((MatchState *)MATCH_2ADBE4)->leftBatter != 0) {
         fn_1_319FE8((u8 *)player, 1);
         fn_1_2AACBC(self->view, 1);
         Model_SetSide(player, 1);
@@ -785,13 +792,13 @@ extern "C" void PlayerChangeScene_WalkNewBatter(void *arg0, void *batter) {
     if (object != 0) {
         object = BatModel_Create(object);
     }
-    self->batModel = (Object_2ADBE4 *)object;
-    BatModel_Attach(self->batModel, (s32)ModelSet_GetScene(self->unk70), (s32)ModelSet_GetScene(self->unk70), 1);
-    BatModel_SetType(self->batModel, Player_GetBatType(batter));
-    self->batModel->setVisible(1);
+    *(Object_2ADBE4 **)&((PlayerChangeScene *)self)->batModel = (Object_2ADBE4 *)object;
+    BatModel_Attach(((Object_2ADBE4 *)((PlayerChangeScene *)self)->batModel), (s32)ModelSet_GetScene(self->unk70), (s32)ModelSet_GetScene(self->unk70), 1);
+    BatModel_SetType(((Object_2ADBE4 *)((PlayerChangeScene *)self)->batModel), Player_GetBatType(batter));
+    ((Object_2ADBE4 *)((PlayerChangeScene *)self)->batModel)->setVisible(1);
     player->play(1);
-    self->player = player;
-    BenchPlayers_Build(self->unk1B14, MATCH_2ADBE4->batting, self->unk70, 1, 7);
+    *(Object_2ADBE4 **)&((PlayerChangeScene *)self)->player = player;
+    BenchPlayers_Build(self->unk1B14, ((Team_2ADBE4 *)((MatchState *)MATCH_2ADBE4)->teams[0]), self->unk70, 1, 7);
 }
 #pragma fp_contract reset
 #pragma dont_inline reset
@@ -835,41 +842,41 @@ extern "C" void PlayerChangeScene_ShowPinchRunners(void *arg0) {
         ASSIGN_2ADBE4(&spots[0], Math_SetVec4((f32 *)&a0, base.x - 8.0f * side, 0.0f, 15.0f + base.z));
         ASSIGN_2ADBE4(&spots[1], Math_SetVec4((f32 *)&a1, base.x, 0.0f, base.z));
         ASSIGN_2ADBE4(&spots[2], Math_SetVec4((f32 *)&a2, base.x + 8.0f * side, 0.0f, base.z - 15.0f));
-        self->startFrames[0] = frames[0];
-        self->startFrames[1] = frames[1];
-        self->startFrames[2] = frames[2];
+        ((PlayerChangeScene *)self)->startFrames[0] = frames[0];
+        ((PlayerChangeScene *)self)->startFrames[1] = frames[1];
+        ((PlayerChangeScene *)self)->startFrames[2] = frames[2];
     } else {
         ASSIGN_2ADBE4(&spots[0], Math_SetVec4((f32 *)&b0, base.x + 8.0f * side, 0.0f, base.z - 15.0f));
         ASSIGN_2ADBE4(&spots[1], Math_SetVec4((f32 *)&b1, base.x, 0.0f, base.z));
         ASSIGN_2ADBE4(&spots[2], Math_SetVec4((f32 *)&b2, base.x - 8.0f * side, 0.0f, 15.0f + base.z));
-        self->startFrames[0] = frames[2];
-        self->startFrames[1] = frames[1];
-        self->startFrames[2] = frames[0];
+        ((PlayerChangeScene *)self)->startFrames[0] = frames[2];
+        ((PlayerChangeScene *)self)->startFrames[1] = frames[1];
+        ((PlayerChangeScene *)self)->startFrames[2] = frames[0];
     }
     for (i = 0; i < fn_1_AB514(self->changes.data); i++) {
         model = Memory_New(0x70);
         if (model != 0) {
             model = SceneMan_Create(model);
         }
-        self->models[i] = model;
-        SceneMan_CreateModel(self->models[i], self->unk70, 1);
-        SceneMan_Dress(self->models[i], 4, MATCH_2ADBE4->batting, ChangeList_GetEntering(&self->changes, i));
+        ((PlayerChangeScene *)self)->models[i] = model;
+        SceneMan_CreateModel(((PlayerChangeScene *)self)->models[i], self->unk70, 1);
+        SceneMan_Dress(((PlayerChangeScene *)self)->models[i], 4, ((Team_2ADBE4 *)((MatchState *)MATCH_2ADBE4)->teams[0]), ChangeList_GetEntering((Changes_2ADBE4 *)((PlayerChangeScene *)self)->changes, i));
         Math_ClearVec4(&angle);
-        if (ChangeList_GetKind(&self->changes, i) == 2) {
+        if (ChangeList_GetKind((Changes_2ADBE4 *)((PlayerChangeScene *)self)->changes, i) == 2) {
             ASSIGN_2ADBE4(&angle, Math_SetVec4((f32 *)&t0, turns[0].x, 0.0f, turns[0].y));
-        } else if (ChangeList_GetKind(&self->changes, i) == 3) {
+        } else if (ChangeList_GetKind((Changes_2ADBE4 *)((PlayerChangeScene *)self)->changes, i) == 3) {
             ASSIGN_2ADBE4(&angle, Math_SetVec4((f32 *)&t1, turns[1].x, 0.0f, turns[1].y));
-        } else if (ChangeList_GetKind(&self->changes, i) == 4) {
+        } else if (ChangeList_GetKind((Changes_2ADBE4 *)((PlayerChangeScene *)self)->changes, i) == 4) {
             ASSIGN_2ADBE4(&angle, Math_SetVec4((f32 *)&t2, turns[2].x, 0.0f, turns[2].y));
         }
-        SceneMan_SetPosition(self->models[i], &spots[i], 1);
-        SceneMan_WalkTo(self->models[i], &angle, 2, 1);
-        SceneMan_SkipRandomFrames(self->models[i]);
-        fn_1_2AAA20((int *)self->models[i]);
-        SceneMan_SetVisible(self->models[i], 0);
+        SceneMan_SetPosition(((PlayerChangeScene *)self)->models[i], &spots[i], 1);
+        SceneMan_WalkTo(((PlayerChangeScene *)self)->models[i], &angle, 2, 1);
+        SceneMan_SkipRandomFrames(((PlayerChangeScene *)self)->models[i]);
+        fn_1_2AAA20((int *)((PlayerChangeScene *)self)->models[i]);
+        SceneMan_SetVisible(((PlayerChangeScene *)self)->models[i], 0);
     }
     Math_SetVec4((f32 *)&center, 10.26739f * place.x, 0.0f, 10.26739f * place.y);
-    camera = (u8 *)Scene_GetCamera(self->cameras, 0);
+    camera = (u8 *)Scene_GetCamera(((PlayerChangeScene *)self)->scene, 0);
     ASSIGN_2ADBE4(camera + 0x40, Math_SetVec4((f32 *)&eye, center.x - 118.0f * side, 24.9f, center.z - 49.0f * side));
     ASSIGN_2ADBE4(camera + 0x60, Math_SetVec4((f32 *)&aim, center.x + 132.0f * side, -10.3f, center.z + 69.0f * side));
     Camera_SetFov(camera, 0.6f);
@@ -877,7 +884,7 @@ extern "C" void PlayerChangeScene_ShowPinchRunners(void *arg0) {
     if (fn_1_2AB80C(Stadium_Get()) == 5 && center.x < 0.0f) {
         ASSIGN_2ADBE4(camera + 0x40, Math_SetVec4((f32 *)&far, center.x - 200.0f * side, 24.9f, center.z - 10.0f * side));
     }
-    BenchPlayers_Build(self->unk1B14, MATCH_2ADBE4->batting, self->unk70, 1, 7);
+    BenchPlayers_Build(self->unk1B14, ((Team_2ADBE4 *)((MatchState *)MATCH_2ADBE4)->teams[0]), self->unk70, 1, 7);
 }
 #pragma fp_contract reset
 #pragma dont_inline reset
@@ -885,7 +892,7 @@ extern "C" void PlayerChangeScene_ShowPinchRunners(void *arg0) {
 
 /* Sets how near a camera starts to see. */
 void Camera_SetNearPlane(u8 *arg0, f32 arg1) {
-    *(f32 *)(arg0 + 0x1D0) = arg1;
+    ((Camera *)arg0)->nearPlane = arg1;
     Camera_SetChanged(arg0, 1);
 }
 
@@ -965,26 +972,26 @@ extern "C" void PlayerChangeScene_ShowNewFielders(void *arg0) {
     }
     count = 0;
     for (i = 0; i < fn_1_AB514(self->changes.data); i++) {
-        if (self->shown[i]) {
+        if (((PlayerChangeScene *)self)->shown[i]) {
             model = Memory_New(0x70);
             if (model != 0) {
                 model = SceneMan_Create(model);
             }
             SceneMan_CreateModel(model, self->unk70, 1);
-            copyVec_2ADBE4(&spot, FieldScene_GetSpot(ChangeList_GetNewPosition((u8 *)&self->changes, (u8)i) - 1));
+            copyVec_2ADBE4(&spot, FieldScene_GetSpot(ChangeList_GetNewPosition((u8 *)((PlayerChangeScene *)self)->changes, (u8)i) - 1));
             Math_SetVec4((f32 *)&look, spot.x, 0.0f, spot.y);
             SceneMan_SetPosition(model, &base, 1);
             SceneMan_WalkTo(model, &look, 2, 1);
             kind = 5;
-            if (ChangeList_GetNewPosition((u8 *)&self->changes, (u8)i) == 2) {
+            if (ChangeList_GetNewPosition((u8 *)((PlayerChangeScene *)self)->changes, (u8)i) == 2) {
                 kind = 3;
             }
             SceneMan_SkipRandomFrames(model);
-            SceneMan_Dress(model, kind, MATCH_2ADBE4->fielding, ChangeList_GetEntering(&self->changes, i));
+            SceneMan_Dress(model, kind, ((Team_2ADBE4 *)((MatchState *)MATCH_2ADBE4)->teams[1]), ChangeList_GetEntering((Changes_2ADBE4 *)((PlayerChangeScene *)self)->changes, i));
             fn_1_2AAA20((int *)model);
             SceneMan_SetVisible(model, 0);
-            self->models[count] = model;
-            self->startFrames[count] = 60;
+            ((PlayerChangeScene *)self)->models[count] = model;
+            ((PlayerChangeScene *)self)->startFrames[count] = 60;
             count++;
             if (count >= 4) {
                 break;
@@ -992,9 +999,9 @@ extern "C" void PlayerChangeScene_ShowNewFielders(void *arg0) {
         }
     }
     for (j = 0, n = 0; j < fn_1_AB514(self->changes.data); j++) {
-        if (n < count && self->shown[j]) {
-            if (self->models[n] != 0) {
-                Math_CopyPoint(&from, (void *)fn_1_2AF534((s32)self->models[n]));
+        if (n < count && ((PlayerChangeScene *)self)->shown[j]) {
+            if (((PlayerChangeScene *)self)->models[n] != 0) {
+                Math_CopyPoint(&from, (void *)fn_1_2AF534((s32)((PlayerChangeScene *)self)->models[n]));
                 angles[j] = Math_GetAbsoluteFloat(180.0f * Math_Atan2(from.x, -from.z) / 3.1415927f);
                 n++;
             }
@@ -1007,10 +1014,10 @@ extern "C" void PlayerChangeScene_ShowNewFielders(void *arg0) {
     for (j = 0; j < count; j++) {
         Math_CopyPoint(&to, &base);
         PlayerChangeScene_SpreadFielders((u8 *)self, (f32 *)&to, angles, j);
-        SceneMan_SetPosition(self->models[j], &to, 0);
+        SceneMan_SetPosition(((PlayerChangeScene *)self)->models[j], &to, 0);
     }
     Math_SetVec4((f32 *)&center, 10.26739f * place.x, 0.0f, 10.26739f * place.y);
-    camera = (u8 *)Scene_GetCamera(self->cameras, 0);
+    camera = (u8 *)Scene_GetCamera(((PlayerChangeScene *)self)->scene, 0);
     ASSIGN_2ADBE4(camera + 0x40, Math_SetVec4((f32 *)&eye, center.x - 118.0f * side, 24.9f, center.z - 49.0f * side));
     ASSIGN_2ADBE4(camera + 0x60, Math_SetVec4((f32 *)&aim, center.x + 132.0f * side, -10.3f, center.z + 69.0f * side));
     Camera_SetFov(camera, 0.6f);
@@ -1018,7 +1025,7 @@ extern "C" void PlayerChangeScene_ShowNewFielders(void *arg0) {
     if (fn_1_2AB80C(Stadium_Get()) == 5 && center.x < 0.0f) {
         ASSIGN_2ADBE4(camera + 0x40, Math_SetVec4((f32 *)&far, center.x - 200.0f * side, 24.9f, center.z - 10.0f * side));
     }
-    BenchPlayers_Build(self->unk1B14, MATCH_2ADBE4->fielding, self->unk70, 1, 7);
+    BenchPlayers_Build(self->unk1B14, ((Team_2ADBE4 *)((MatchState *)MATCH_2ADBE4)->teams[1]), self->unk70, 1, 7);
 }
 #pragma fp_contract reset
 #pragma dont_inline reset
@@ -1034,8 +1041,8 @@ void PlayerChangeScene_ShowFieldView(PlayerChangeScene *self) {
     extern void PlayCamera_GetPlace(void *, void *, s32);
     extern void Camera_SetFov(void *, f32);
     u8 *p = (u8 *)Scene_GetCamera(self->scene, 0);
-    PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, p + 0x40, 1);
-    PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, p + 0x60, 9);
+    PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, p + 0x40, 1);
+    PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, p + 0x60, 9);
     Camera_SetFov(p, 0.5f);
 }
 #pragma cplusplus on
@@ -1124,7 +1131,7 @@ extern "C" void PlayerChangeScene_Update(void *arg0) {
 extern "C" void PlayerChangeScene_WaitFadeOut(PlayerChangeScene *self) {
     ((VObjG *)self)->vf34();
     if (Fade_IsRunning() == 0) {
-        if (self->unk1A0C == 0) {
+        if (self->kind == 0) {
             if (CommentaryTask_Get() != 0) {
                 CommentaryTask_UpdateBigMoment(CommentaryTask_Get());
                 CommentaryTask_ResetBatter(CommentaryTask_Get());
@@ -1143,8 +1150,8 @@ extern "C" u8 *PlayerChangeScene_FindByPosition(void *arg0, u8 (*arg1)[6], u32 a
     u8 *ret = 0;
     u8 i;
     for (i = 0; i < 40; i++) {
-        if (arg2 == arg1[i][2]) {
-            ret = arg1[i];
+        if (arg2 == ((LineupRow *)arg1)[i].position) {
+            ret = (u8 *)&((LineupRow *)arg1)[i];
             break;
         }
     }
@@ -1165,8 +1172,8 @@ void fn_1_2AFD24(u8 *, u8);
 /* Lists the fielders who changed: for each position, who plays there now and who did before. */
 extern "C" void PlayerChangeScene_ListFielderChanges(Scene_2ADBE4 *self) {
     s32 count = 0;
-    Slot_2ADBE4 *before = (Slot_2ADBE4 *)(gGameState + 0x2BC);
-    Slot_2ADBE4 *now = MATCH_2ADBE4->fielding->slots;
+    Slot_2ADBE4 *before = (Slot_2ADBE4 *)((u8 *)&((GameState *)gGameState)->savedRows[0]);
+    Slot_2ADBE4 *now = ((Team_2ADBE4 *)((MatchState *)MATCH_2ADBE4)->teams[1])->slots;
     s32 anyNew = 0;
     s32 position;
 
@@ -1174,8 +1181,8 @@ extern "C" void PlayerChangeScene_ListFielderChanges(Scene_2ADBE4 *self) {
         Slot_2ADBE4 *in = (Slot_2ADBE4 *)PlayerChangeScene_FindByPosition(self, (u8 (*)[6])now, (u8)position);
         Slot_2ADBE4 *out = (Slot_2ADBE4 *)PlayerChangeScene_FindByPosition(self, (u8 (*)[6])before, (u8)position);
         if (out->player != in->player) {
-            u8 *inRecord = MATCH_2ADBE4->fielding->players[in->player].record;
-            u8 *outRecord = MATCH_2ADBE4->fielding->players[out->player].record;
+            u8 *inRecord = (u8 *)((MatchTeam *)((MatchState *)MATCH_2ADBE4)->teams[1])->players[in->player].player;
+            u8 *outRecord = (u8 *)((MatchTeam *)((MatchState *)MATCH_2ADBE4)->teams[1])->players[out->player].player;
             s32 replaced = 0;
             s32 oldPosition;
             u8 i;
@@ -1184,7 +1191,7 @@ extern "C" void PlayerChangeScene_ListFielderChanges(Scene_2ADBE4 *self) {
             }
             oldPosition = 0;
             for (i = 0; i < 40; i++) {
-                if (inRecord == MATCH_2ADBE4->fielding->players[before[i].player].record) {
+                if (inRecord == (u8 *)((MatchTeam *)((MatchState *)MATCH_2ADBE4)->teams[1])->players[before[i].player].player) {
                     oldPosition = before[i].position;
                     break;
                 }
@@ -1201,11 +1208,11 @@ extern "C" void PlayerChangeScene_ListFielderChanges(Scene_2ADBE4 *self) {
             count++;
         }
     }
-    if (self->kind == 3 && !anyNew) {
-        self->kind = 4;
+    if (((PlayerChangeScene *)self)->kind == 3 && !anyNew) {
+        ((PlayerChangeScene *)self)->kind = 4;
     }
     fn_1_2AFD24(self->changes.data, count);
-    self->unk1BCC = (s32)MATCH_2ADBE4->fielding;
+    ((PlayerChangeScene *)self)->unk1BCC = (s32)(Team_2ADBE4 *)((MatchState *)MATCH_2ADBE4)->teams[1];
 }
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
@@ -1243,69 +1250,69 @@ void fn_1_2AFD24(u8 *arg0, u8 arg1) { *arg0 = arg1; }
 #pragma dont_inline off
 /* Lists the pinch hitter and the pinch runners (request: which of them, and their places in the order). */
 extern "C" void PlayerChangeScene_ListPinchChanges(Scene_2ADBE4 *self, u8 *request) {
-    Team_2ADBE4 *team = MATCH_2ADBE4->batting;
+    Team_2ADBE4 *team = (Team_2ADBE4 *)((MatchState *)MATCH_2ADBE4)->teams[0];
     s32 count = 0;
-    Slot_2ADBE4 *before = (Slot_2ADBE4 *)(gGameState + 0x2BC);
+    Slot_2ADBE4 *before = (Slot_2ADBE4 *)((u8 *)&((GameState *)gGameState)->savedRows[0]);
     Slot_2ADBE4 *now = team->slots;
 
     if (request[0xB1] & 1) {
-        s32 slot = team->unk5;
+        s32 slot = ((MatchTeam *)team)->current;
         s32 replaced = 0;
-        Slot_2ADBE4 *out = &before[slot];
-        Slot_2ADBE4 *in = &now[slot];
+        Slot_2ADBE4 *out = (Slot_2ADBE4 *)&((LineupRow *)before)[slot];
+        Slot_2ADBE4 *in = (Slot_2ADBE4 *)&((LineupRow *)now)[slot];
         if (out->flags & 2) {
             replaced = 1;
         }
-        PlayerChangeList_SetOut(&self->changes, count, (s32)team->players[out->player].record, out->position, replaced);
-        PlayerChangeList_SetIn(&self->changes, count, (s32)team->players[in->player].record,
-                    MATCH_2ADBE4->batter.unk10[0x36] ? MATCH_2ADBE4->batter.unk10[0x36] : in->position, 0);
+        PlayerChangeList_SetOut((Changes_2ADBE4 *)((PlayerChangeScene *)self)->changes, count, (s32)(u8 *)((MatchTeam *)team)->players[out->player].player, out->position, replaced);
+        PlayerChangeList_SetIn(&self->changes, count, (s32)(u8 *)((MatchTeam *)team)->players[in->player].player,
+                    ((MatchState *)MATCH_2ADBE4)->batter.batting->firstPosition ? ((MatchState *)MATCH_2ADBE4)->batter.batting->firstPosition : in->position, 0);
         PlayerChangeList_SetKind(&self->changes, count, 1);
         count++;
     }
     if (request[0xB1] & 2) {
         s32 slot = request[0xB4];
         s32 replaced = 0;
-        Slot_2ADBE4 *out = &before[slot];
-        Slot_2ADBE4 *in = &now[slot];
+        Slot_2ADBE4 *out = (Slot_2ADBE4 *)&((LineupRow *)before)[slot];
+        Slot_2ADBE4 *in = (Slot_2ADBE4 *)&((LineupRow *)now)[slot];
         if (out->flags & 2) {
             replaced = 1;
         }
-        PlayerChangeList_SetOut(&self->changes, count, (s32)team->players[out->player].record, out->position, replaced);
-        PlayerChangeList_SetIn(&self->changes, count, (s32)team->players[in->player].record,
-                    MATCH_2ADBE4->bases[0].unk10[0x36] ? MATCH_2ADBE4->bases[0].unk10[0x36] : in->position, 0);
+        PlayerChangeList_SetOut((Changes_2ADBE4 *)((PlayerChangeScene *)self)->changes, count, (s32)(u8 *)((MatchTeam *)team)->players[out->player].player, out->position, replaced);
+        PlayerChangeList_SetIn(&self->changes, count, (s32)(u8 *)((MatchTeam *)team)->players[in->player].player,
+                    ((MatchState *)MATCH_2ADBE4)->runner[1].batting->firstPosition ? ((MatchState *)MATCH_2ADBE4)->runner[1].batting->firstPosition : in->position, 0);
         PlayerChangeList_SetKind(&self->changes, count, 2);
         count++;
     }
     if (request[0xB1] & 4) {
         s32 slot = request[0xB6];
         s32 replaced = 0;
-        Slot_2ADBE4 *out = &before[slot];
-        Slot_2ADBE4 *in = &now[slot];
+        Slot_2ADBE4 *out = (Slot_2ADBE4 *)&((LineupRow *)before)[slot];
+        Slot_2ADBE4 *in = (Slot_2ADBE4 *)&((LineupRow *)now)[slot];
         if (out->flags & 2) {
             replaced = 1;
         }
-        PlayerChangeList_SetOut(&self->changes, count, (s32)team->players[out->player].record, out->position, replaced);
-        PlayerChangeList_SetIn(&self->changes, count, (s32)team->players[in->player].record,
-                    MATCH_2ADBE4->bases[1].unk10[0x36] ? MATCH_2ADBE4->bases[1].unk10[0x36] : in->position, 0);
+        PlayerChangeList_SetOut((Changes_2ADBE4 *)((PlayerChangeScene *)self)->changes, count, (s32)(u8 *)((MatchTeam *)team)->players[out->player].player, out->position, replaced);
+        PlayerChangeList_SetIn(&self->changes, count, (s32)(u8 *)((MatchTeam *)team)->players[in->player].player,
+                    ((MatchState *)MATCH_2ADBE4)->runner[2].batting->firstPosition ? ((MatchState *)MATCH_2ADBE4)->runner[2].batting->firstPosition : in->position, 0);
         PlayerChangeList_SetKind(&self->changes, count, 3);
         count++;
     }
     if (request[0xB1] & 8) {
         s32 slot = request[0xB8];
         s32 replaced = 0;
-        Slot_2ADBE4 *out = &before[slot];
-        Slot_2ADBE4 *in = &now[slot];
+        Slot_2ADBE4 *out = (Slot_2ADBE4 *)&((LineupRow *)before)[slot];
+        Slot_2ADBE4 *in = (Slot_2ADBE4 *)&((LineupRow *)now)[slot];
         if (out->flags & 2) {
             replaced = 1;
         }
-        PlayerChangeList_SetOut(&self->changes, count, (s32)team->players[out->player].record, out->position, replaced);
-        PlayerChangeList_SetIn(&self->changes, count, (s32)team->players[in->player].record,
-                    MATCH_2ADBE4->bases[2].unk10[0x36] ? MATCH_2ADBE4->bases[2].unk10[0x36] : in->position, 0);
+        PlayerChangeList_SetOut((Changes_2ADBE4 *)((PlayerChangeScene *)self)->changes, count, (s32)(u8 *)((MatchTeam *)team)->players[out->player].player, out->position, replaced);
+        PlayerChangeList_SetIn(&self->changes, count, (s32)(u8 *)((MatchTeam *)team)->players[in->player].player,
+                    ((MatchState *)MATCH_2ADBE4)->runner[3].batting->firstPosition ? ((MatchState *)MATCH_2ADBE4)->runner[3].batting->firstPosition : in->position, 0);
         PlayerChangeList_SetKind(&self->changes, count, 4);
         count++;
     }
     fn_1_2AFD24(self->changes.data, count);
-    self->unk1BCC = (s32)MATCH_2ADBE4->batting;
+    ((PlayerChangeScene *)self)->unk1BCC = (s32)(Team_2ADBE4 *)((MatchState *)MATCH_2ADBE4)->teams[0];
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -1314,8 +1321,8 @@ extern "C" void PlayerChangeScene_ListPinchChanges(Scene_2ADBE4 *self, u8 *reque
 /* Removes the scene of a change. */
 void *PlayerChangeScene_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        BenchPlayers_Destroy((u8 *)arg0 + 0x1B14, -1);
-        RecordedCamera_Destroy((u8 *)arg0 + 0x1A10, -1);
+        BenchPlayers_Destroy(((PlayerChangeScene *)arg0)->benchPlayers, -1);
+        RecordedCamera_Destroy(((PlayerChangeScene *)arg0)->view, -1);
         FieldScene_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

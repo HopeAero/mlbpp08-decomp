@@ -18,6 +18,7 @@
 #include "game/stadium/stadium.h"
 #include "engine/memory.h"
 #include "engine/system/task.h"
+#include "engine/scene/types.h"
 
 
 extern void Node3D_SetChanged(void *, s32);
@@ -25,10 +26,10 @@ extern void Node3D_SetChanged(void *, s32);
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 #pragma cplusplus on
 static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
+    step = ((Node3D *)part)->position.y + step;
+    ((Node3D *)part)->position.y = step;
     if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
+        ((Node3D *)part)->position.y = limit;
         Node3D_SetChanged(part, 1);
     }
 }
@@ -227,7 +228,7 @@ s32 AngelStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
 
 typedef struct AngelStadium {
     /* 0000 */ u8 pad0[0x40];
-    /* 0040 */ u8 obj40[0x284];
+    /* 0040 */ u8 playCamera[0x284];
     /* 02C4 */ s32 unk2C4;
     /* 02C8 */ u8 pad2C8[0x300];
     /* 05C8 */ void *unk5C8;
@@ -239,7 +240,7 @@ typedef struct AngelStadium {
     /* 06BC */ u8 pad6BC[0x17C];
     /* 0838 */ s32 *unk838;
     /* 083C */ u8 pad83C[0x4];
-    /* 0840 */ u8 obj840[0x40];
+    /* 0840 */ u8 textureScroll[0x40];
     /* 0880 */ void *unk880;
     /* 0884 */ u8 unk884;
     /* 0885 */ u8 unk885;
@@ -264,8 +265,8 @@ void AngelStadium_RequestFiles(void *arg0) {
 void AngelStadium_Update(void *arg0) {
     s32 p;
     Stadium_Update(arg0);
-    TextureScroll_Update(((AngelStadium *)arg0)->obj840);
-    p = *(s32 *)((u8 *)&((AngelStadium *)arg0)->unk880);
+    TextureScroll_Update(((AngelStadium *)arg0)->textureScroll);
+    p = (s32)((AngelStadium *)arg0)->unk880;
     if (p != 0) {
         if (((AngelStadium *)arg0)->unk884 != 0) Fountains_UpdateRun(p);
         else Fountains_UpdateStop(p);
@@ -431,7 +432,7 @@ extern f32 lbl_1_bss_25740[4] ;
 extern "C" void AngelStadium_StartHomeRunCamera(void *arg0, s32 arg1) {
     Self6FF95C *self = (Self6FF95C *)arg0;
     if (self->showOn != 0) {
-        PlayCamera_UsePlace(((AngelStadium *)self)->obj40, 1);
+        PlayCamera_UsePlace(((AngelStadium *)self)->playCamera, 1);
         self->cameraFrames = 0xFA;
         if (!guard6FF95C) {
             lbl_1_bss_25740[0] = -135.61f;
@@ -445,10 +446,10 @@ extern "C" void AngelStadium_StartHomeRunCamera(void *arg0, s32 arg1) {
         ((FieldPlay *)gField)->cameraToZ = lbl_1_bss_25740[2] / 10.26739f;
         ((FieldPlay *)gField)->cameraToY = lbl_1_bss_25740[1] / 10.26739f;
         k = 15.5f;
-        ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((AngelStadium *)self)->obj40);
+        ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((AngelStadium *)self)->playCamera);
         self->state = &V6FF95C::v9;
     } else {
-        PlayCamera_StartHomeRunTrot(((AngelStadium *)self)->obj40);
+        PlayCamera_StartHomeRunTrot(((AngelStadium *)self)->playCamera);
     }
 }
 #pragma cplusplus reset
@@ -459,12 +460,12 @@ extern "C" void AngelStadium_StartHomeRunCamera(void *arg0, s32 arg1) {
 void AngelStadium_UpdateHomeRunCamera(void *arg0, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
     if (((AngelStadium *)arg0)->unk885 == 0) {
-        PlayCamera_UpdateHomeRunTrot(((AngelStadium *)arg0)->obj40);
-    } else if (PlayCamera_TryCutGameEndingTrot(((AngelStadium *)arg0)->obj40) == 0) {
+        PlayCamera_UpdateHomeRunTrot(((AngelStadium *)arg0)->playCamera);
+    } else if (PlayCamera_TryCutGameEndingTrot(((AngelStadium *)arg0)->playCamera) == 0) {
         if (((AngelStadium *)arg0)->unk2C4 > 0) {
             f32 k;
             ((AngelStadium *)arg0)->unk2C4 -= 1;
-            PlayCamera_Approach(((AngelStadium *)arg0)->obj40, 0.1f);
+            PlayCamera_Approach(((AngelStadium *)arg0)->playCamera, 0.1f);
             v[0] = -135.61f;
             v[1] = 242.77f;
             v[2] = -970.914f;
@@ -473,9 +474,9 @@ void AngelStadium_UpdateHomeRunCamera(void *arg0, s32 arg1) {
             ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
             ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
             k = 15.5f;
-            ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((AngelStadium *)arg0)->obj40);
+            ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((AngelStadium *)arg0)->playCamera);
         } else if (((AngelStadium *)arg0)->unk2C4 == 0) {
-            PlayCamera_StartHomeRunThirdBase(((AngelStadium *)arg0)->obj40);
+            PlayCamera_StartHomeRunThirdBase(((AngelStadium *)arg0)->playCamera);
         }
     }
 }
@@ -483,7 +484,7 @@ void AngelStadium_UpdateHomeRunCamera(void *arg0, s32 arg1) {
 /* Removes Angel Stadium (Anaheim) from memory. */
 void *AngelStadium_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        TextureScroll_Destroy(((AngelStadium *)arg0)->obj840, -1);
+        TextureScroll_Destroy(((AngelStadium *)arg0)->textureScroll, -1);
         Stadium_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

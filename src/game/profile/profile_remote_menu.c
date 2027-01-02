@@ -1,5 +1,6 @@
 /* ProfileStepList, ProfileRemoteMenu and PLACE. Code from 0x521F44 to 0x524D90 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/profile/types.h"
 #include "game/screen.h"
@@ -109,7 +110,8 @@ void *ProfileRemoteMenu_New(void *arg0) {
 }
 
 typedef struct ProfileRemoteMenu {
-    /* 0000 */ u8 pad0[0x2938];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2934];
     /* 2938 */ void *unk2938;
     /* 293C */ void *unk293C;
     /* 2940 */ s32 unk2940;
@@ -145,7 +147,7 @@ typedef struct ProfileRemoteMenu {
 } ProfileRemoteMenu;
 void *ProfileRemoteMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_145030);
+    ((ProfileRemoteMenu *)arg0)->vtable = ((u8 *)lbl_1_data_145030);
     *(s32 *)((u8 *)&((ProfileRemoteMenu *)arg0)->unk2938) = 0;
     *(s32 *)((u8 *)&((ProfileRemoteMenu *)arg0)->unk293C) = 0;
     ((ProfileRemoteMenu *)arg0)->unk2940 = 0;
@@ -249,7 +251,7 @@ void ProfileStepList_ClearLinks(void *arg0) {
 #pragma cplusplus on
 extern "C" void ProfileStepList_RemoveLast(void *arg0) {
     int *list = (int *)arg0;
-    int *sentinel = list + 1;
+    int *sentinel = list + OFFSET_OF(ProfileStepList, obj1);
     int *node = (int *)list[2];
     *(int **)(node[1] + 8) = sentinel;
     list[2] = *(int *)(list[2] + 4);
@@ -287,7 +289,7 @@ extern "C" void *ProfileRemoteMenu_Destroy(void *arg0, s32 arg1) {
 
     if (arg0 != 0) {
         V52373C *obj = *(V52373C **)((u8 *)&((ProfileRemoteMenu *)self)->unk52DC);
-        *(void **)self = ((u8 *)lbl_1_data_145030);
+        ((ProfileRemoteMenu *)self)->vtable = ((u8 *)lbl_1_data_145030);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             *(void **)((u8 *)&((ProfileRemoteMenu *)self)->unk52DC) = 0;
@@ -321,19 +323,19 @@ extern "C" void *ProfileRemoteMenu_Destroy(void *arg0, s32 arg1) {
             V52373C *a = *(V52373C **)(slot + 0x2944);
             if (a != 0) {
                 if (a != 0) a->vf08(1);
-                slot = self + (s32)off;
+                slot = (u8 *)&((ProfileRemoteMenu *)self)->vtable + (s32)off;
                 *(V52373C **)(slot + 0x2944) = 0;
             }
             V52373C *b = *(V52373C **)(slot + 0x2E60);
             if (b != 0) {
                 if (b != 0) b->vf08(1);
-                slot = self + (s32)off;
+                slot = (u8 *)&((ProfileRemoteMenu *)self)->vtable + (s32)off;
                 *(V52373C **)(slot + 0x2E60) = 0;
             }
             V52373C *c = *(V52373C **)(slot + 0x2E74);
             if (c != 0) {
                 if (c != 0) c->vf08(1);
-                *(V52373C **)(self + (s32)off + 0x2E74) = 0;
+                *(V52373C * *)((u8 *)&((ProfileRemoteMenu *)self)->vtable + (s32)off + OFFSET_OF(ProfileRemoteMenu, unk2E74)) = 0;
             }
         }
         ProfileSaveJob_Stop();
@@ -1312,7 +1314,7 @@ s32 ProfileRemoteMenu_UnpackPlayer(void *arg0, void *arg1, void *arg2) {
 int ProfileStepList_GetPrevLink(int* arg0) { return arg0[1]; }
 
 s32 ProfileStepList_GetNextLink(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((s32)((ProfileStepList *)arg0)->unk8);
 }
 
 void *ProfileStepList_GetLinkValue(void *arg0) {

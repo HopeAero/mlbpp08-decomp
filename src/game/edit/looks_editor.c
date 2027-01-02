@@ -324,10 +324,12 @@ extern void *lbl_1_data_1EB0[];
 void *LookPreview_Create(void *);
 void *SlideGroup_Create(void *);
 typedef struct LooksEditor {
-    /* 0000 */ u8 pad0[0x293C];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2938];
     /* 293C */ u8 obj293C[0xE4];
     /* 2A20 */ s32 unk2A20;
-    /* 2A24 */ u8 pad2A24[0x15C];
+    /* 2A24 */ u8 pad2A24[0x12C];
+    /* 2B50 */ void *unk2B50[12];
     /* 2B80 */ u8 obj2B80[0xA00];
     /* 3580 */ u8 obj3580[0xB00];
     /* 4080 */ u8 obj4080[0x4A00];
@@ -356,7 +358,7 @@ typedef struct LooksEditor {
 /* Starts the screen where the look of a player is chosen. */
 void *LooksEditor_Create(void *arg0) {
     MenuScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1EB0);
+    ((LooksEditor *)arg0)->vtable = ((u8 *)lbl_1_data_1EB0);
     Player_Create(((LooksEditor *)arg0)->obj293C);
     __construct_array(((LooksEditor *)arg0)->obj2B80, Picture_Create, Picture_Destroy, 0x100, 10);
     __construct_array(((LooksEditor *)arg0)->obj3580, Picture_Create, Picture_Destroy, 0x100, 11);
@@ -390,13 +392,13 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void *LooksEditor_Destroy(Menu10D54 *m, s32 flag) {
 
     if (m) {
-        *(void **)m = ((u8 *)lbl_1_data_1EB0);
+        ((LooksEditor *)m)->vtable = ((u8 *)lbl_1_data_1EB0);
         s32 offset, i;
         for (i = 0, offset = 0; i < 10; i++, offset += 4) {
-            D6A40_Del *number = (D6A40_Del *)*(void **)((u8 *)m + offset + 0x2B50);
+            D6A40_Del *number = (D6A40_Del *)*(void **)((u8 *)((LooksEditor *)m)->unk2B50 + offset);
             if (number) {
                 delete number;
-                *(void **)((u8 *)m + offset + 0x2B50) = 0;
+                *(void * *)((u8 *)((LooksEditor *)m)->unk2B50 + offset) = 0;
             }
         }
         SlideGroup_Reset(m->timer);

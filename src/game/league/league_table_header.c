@@ -1,5 +1,6 @@
 /* LeagueTableHeader. Code from 0x3A416C to 0x3A467C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
@@ -722,10 +723,11 @@ static s32 cellTex3A4[3] = { 0x400213B0, 0x4002115C, 0x40021604 };
 static s32 titleTex3A4[4] = { 0x40021C18, 0x40021B60, 0x40021CD0, 0x40021D88 };
 
 typedef struct LeagueTableHeader {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
     /* 00E0 */ void *unkE0;
-    /* 00E4 */ u8 padE4[0x8];
+    /* 00E4 */ void *unkE4[2];
     /* 00EC */ s32 unkEC;
     /* 00F0 */ s32 unkF0;
     /* 00F4 */ s32 unkF4;
@@ -755,7 +757,7 @@ extern "C" void *LeagueTableHeader_Destroy(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
         Obj3979C4 *a = ((Obj3979C4 *)((LeagueTableHeader *)self)->unkDC);
-        *(void **)self = ((u32 *)lbl_1_data_12BAB0);
+        ((LeagueTableHeader *)self)->vtable = ((u32 *)lbl_1_data_12BAB0);
         if (a != 0) {
             if (a != 0) {
                 a->v08(1);
@@ -770,12 +772,12 @@ extern "C" void *LeagueTableHeader_Destroy(void *arg0, s32 arg1) {
             ((LeagueTableHeader *)self)->unkE0 = 0;
         }
         for (i = 0, off = 0; i < 6; i++, off += 4) {
-            Obj3979C4 *q = *(Obj3979C4 **)(self + off + 0xE4);
+            Obj3979C4 *q = *(Obj3979C4 **)(self + off + OFFSET_OF(LeagueTableHeader, unkE4));
             if (q != 0) {
                 if (q != 0) {
                     q->v08(1);
                 }
-                *(Obj3979C4 **)(self + off + 0xE4) = 0;
+                *(Obj3979C4 **)(self + off + OFFSET_OF(LeagueTableHeader, unkE4)) = 0;
             }
         }
         Pane_Destroy(arg0, 0);
@@ -851,10 +853,10 @@ void LeagueTableHeader_BuildLogos(void *arg0) {
     t = (u8 *)League_GetStandings();
     for (i = 0; i < ((s32 (*)(void))League_GetTeamCount)(); i++) {
         void *p = SeasonTeamCell_New(arg0, 0, 0);
-        *(void **)((u8 *)arg0 + i * 4 + 0xE4) = p;
+        ((LeagueTableHeader *)arg0)->unkE4[i] = p;
         Pane_SetRoot(p, 0);
-        Pane_SetPosXY(*(void **)((u8 *)arg0 + i * 4 + 0xE4), v[0] + 78.0f + (f32)(i * 0x44), v[1]);
-        SeasonTeamCell_SetTeam(*(void **)((u8 *)arg0 + i * 4 + 0xE4), StandingsRow_GetTeam(t + i * 4), 2, 0);
+        Pane_SetPosXY(((LeagueTableHeader *)arg0)->unkE4[i], v[0] + 78.0f + (f32)(i * 0x44), v[1]);
+        SeasonTeamCell_SetTeam(((LeagueTableHeader *)arg0)->unkE4[i], StandingsRow_GetTeam(t + i * 4), 2, 0);
     }
 }
 

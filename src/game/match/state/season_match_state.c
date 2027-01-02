@@ -34,15 +34,20 @@
 #include "game/season/player_generator.h"
 #include "game/match/announcer.h"
 #include "game/roster/player_code.h"
+#include "game/match/game_state.h"
 
 /* Season Match State: 0x3AE8 bytes. */
 typedef struct SeasonMatchState {
-    /* 0000 */ u8 pad0[0x5C];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x58];
     /* 005C */ u8 obj5C[0x4];
     /* 0060 */ s32 unk60;
-    /* 0064 */ u8 pad64[0x3A44];
+    u8 pad64[0x1];
+    /* 0065 */ u8 unk65;
+    /* 0066 */ u8 unk66;
+    u8 pad67[0x3A41];
     /* 3AA8 */ void *unk3AA8;
-    /* 3AAC */ u8 obj3AAC[0x38];
+    /* 3AAC */ u8 steps[0x38];
     /* 3AE4 */ u8 unk3AE4;
     u8 pad3AE5[0x3];
 } SeasonMatchState;
@@ -163,13 +168,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
@@ -651,8 +656,8 @@ void *SeasonMatchState_Create(void *p) {
     void SeasonMatchState_CreateSteps(s32 *);
     void fn_1_308EF0(int *, int);
     MatchState_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_124250);
-    SeasonMatchState_CreateSteps((s32 *)((s32)((SeasonMatchState *)arg0)->obj3AAC));
+    ((SeasonMatchState *)arg0)->unk0 = ((u8 *)lbl_1_data_124250);
+    SeasonMatchState_CreateSteps((s32 *)((s32)((SeasonMatchState *)arg0)->steps));
     ((SeasonMatchState *)arg0)->unk3AE4 = 0;
     fn_1_308EF0((int *)(arg0 + 0x3aac), arg0);
     return (void *)arg0;
@@ -661,7 +666,7 @@ void *SeasonMatchState_Create(void *p) {
 /* Takes apart a Season match. */
 void *SeasonMatchState_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        SeasonMatchState_DestroySteps((int)(((SeasonMatchState *)arg0)->obj3AAC), -1);
+        SeasonMatchState_DestroySteps((int)(((SeasonMatchState *)arg0)->steps), -1);
         MatchState_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
@@ -695,8 +700,8 @@ s32 SeasonMatchState_Init(void *arg0) {
 /* Tells whether the user's team has just won a title. */
 s32 SeasonMatchState_HasWonTitle(u8 *arg0) {
     ((SeasonMatchState *)arg0)->unk3AE4 = 0;
-    if ((u8 *)((MatchState *)gMatch)->winner == gMatch + 0x6d8) {
-        ((SeasonMatchState *)arg0)->unk3AE4 = ((u8 *)((MatchState *)gMatch)->winner)[0x884];
+    if ((u8 *)((MatchState *)gMatch)->winner == (u8 *)&((MatchState *)gMatch)->teamData[0]) {
+        ((SeasonMatchState *)arg0)->unk3AE4 = ((MatchTeam *)((MatchState *)gMatch)->winner)->unk884;
     }
     if (((SeasonMatchState *)arg0)->unk3AE4 == 0) {
         return 0;
@@ -736,7 +741,7 @@ void SeasonMatchState_RunStates(void *self) {
     }
     arg0[0x65] = 0;
     arg0[0x66] = 0;
-    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->obj3AAC, lbl_1_data_123950, 5);
+    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->steps, lbl_1_data_123950, 5);
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
@@ -749,11 +754,11 @@ void SeasonMatchState_ChooseStart(u8 *arg0) {
     case 0:
     case 3:
         MatchState_SetPlayedWhole(1);
-        SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 1);
+        SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 1);
         break;
     case 1:
         MatchState_SetPlayedWhole(0);
-        SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 2);
+        SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 2);
         break;
     default:
         MatchState_SetPlayedWhole(0);
@@ -796,7 +801,7 @@ extern "C" void SeasonMatchState_RunField(void *self) {
         lbl_1_data_1239F8[5].v = lbl_1_data_123A94;
         lbl_1_bss_11FA9 = 1;
     }
-    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->obj3AAC, lbl_1_data_1239F8, 6);
+    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->steps, lbl_1_data_1239F8, 6);
 }
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
@@ -813,7 +818,7 @@ void SeasonMatchState_CreateField(void *arg0) {
     MatchState_ResetForStart(arg0);
     fn_1_304370();
     ModeFormations_Load();
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* Steps of this scene; the first call fills in their member pointers. */
@@ -867,7 +872,7 @@ void SeasonMatchState_RunLoad(u8 *arg0) {
         lbl_1_data_123AD0[10].v = lbl_1_data_123BF8;
         lbl_1_bss_11FAA = 1;
     }
-    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->obj3AAC, lbl_1_data_123AD0, 11);
+    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->steps, lbl_1_data_123AD0, 11);
     if (SeasonMatchState_IsInnerOver(arg0 + 0x3AAC, 11) != 0) {
         SeasonMatchState_NextStep(arg0 + 0x3AAC);
     }
@@ -879,14 +884,14 @@ void SeasonMatchState_NextStep(void *);
 void SeasonMatchState_RequestBallpark(u8 *arg0)
 {
     MatchState_RequestBallpark();
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* Waits until the ballpark is ready (Season). */
 void SeasonMatchState_WaitBallpark(u8 *arg0)
 {
     if (MatchState_IsBallparkLoaded() != 0) {
-        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
     }
 }
 
@@ -895,7 +900,7 @@ void SeasonMatchState_RequestMotionFiles(u8 *arg0)
 {
     MotionFiles_Get();
     MotionFiles_RequestShared();
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* Waits until the motions of the players are loaded (Season). */
@@ -903,7 +908,7 @@ void SeasonMatchState_WaitMotionFiles(u8 *arg0)
 {
     MotionFiles_Get();
     if (MotionFiles_WaitShared() != 0) {
-        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
     }
 }
 
@@ -912,7 +917,7 @@ void SeasonMatchState_NextStep(void *);
 void SeasonMatchState_RequestPanels(u8 *arg0)
 {
     Match_RequestHudFiles();
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* Waits until the files of the panels are loaded (Season). */
@@ -920,7 +925,7 @@ void SeasonMatchState_WaitPanels(u8 *arg0)
 {
     Scene_GetManager();
     if (Scene_AreFilesLoaded() != 0) {
-        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
     }
 }
 
@@ -932,14 +937,14 @@ void SeasonMatchState_CreateCutIns(u8 *arg0) {
     } else {
         CutIn_New(arg0, 1);
     }
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* Waits until the cut-in pictures are ready (Season). */
 void SeasonMatchState_WaitCutIns(u8 *arg0) {
     extern s32 CutIn_IsLoaded(void *);
     if (MatchState_GetCutIns() != 0 && CutIn_IsLoaded(MatchState_GetCutIns()) != 0) {
-        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
     }
 }
 
@@ -949,14 +954,14 @@ void SeasonMatchState_RequestLastFiles(u8 *arg0) {
     extern const s32 lbl_1_rodata_25F88[];
     MatchState_SetFileLists(arg0, ((u8 *)lbl_1_rodata_25F80), ((u8 *)lbl_1_rodata_25F88));
     MatchState_EnterLoad(arg0);
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* Waits until the last files of a Season match are loaded. */
 void SeasonMatchState_WaitLastFiles(u8 *arg0)
 {
     if (MatchState_IsLoadOver() != 0) {
-        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
     }
 }
 
@@ -969,7 +974,7 @@ void SeasonMatchState_PrepareMatch(u8 *arg0) {
     MatchState_SetBallparkTime();
     MatchState_ResetView(arg0);
     Uniform_BuildForMatch();
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 extern s8 lbl_1_bss_11FAB;
@@ -997,7 +1002,7 @@ void SeasonMatchState_RunFaces(u8 *arg0) {
         lbl_1_data_123C10[2].v = lbl_1_data_123C58;
         lbl_1_bss_11FAB = 1;
     }
-    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->obj3AAC, lbl_1_data_123C10, 3);
+    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->steps, lbl_1_data_123C10, 3);
     if (SeasonMatchState_IsInnerOver(arg0 + 0x3AAC, 3) != 0) {
         MatchState_SetPhase(arg0, 2);
         SeasonMatchState_NextStep(arg0 + 0x3AAC);
@@ -1010,7 +1015,7 @@ void SeasonMatchState_StartFaces(u8 *arg0)
 {
     MatchLooks_Get();
     MatchLooks_StartAll();
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* Waits until the heads are loaded (Season). */
@@ -1018,7 +1023,7 @@ void SeasonMatchState_WaitFaces(u8 *arg0)
 {
     MatchLooks_Get();
     if (MatchLooks_IsAllDone() != 0) {
-        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
     }
 }
 
@@ -1050,7 +1055,7 @@ extern "C" void SeasonMatchState_RunIntro(u8 *arg0) {
         lbl_1_data_123C70[2].v = lbl_1_data_123CB8;
         lbl_1_bss_11FAC = 1;
     }
-    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->obj3AAC, lbl_1_data_123C70, 3);
+    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->steps, lbl_1_data_123C70, 3);
     if (SeasonMatchState_IsInnerOver(arg0 + 0x3AAC, 3) != 0) {
         SeasonMatchState_NextStep(arg0 + 0x3AAC);
     }
@@ -1062,14 +1067,14 @@ extern "C" void SeasonMatchState_RunIntro(u8 *arg0) {
 void SeasonMatchState_StartIntro(u8 *arg0)
 {
     MatchState_EnterIntro();
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* Waits until the opening scene ends (Season). */
 void SeasonMatchState_WaitIntro(u8 *arg0)
 {
     if (MatchState_IsIntroOver() != 0) {
-        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
     }
 }
 
@@ -1152,8 +1157,8 @@ void SeasonMatchState_RunPlay(u8 *arg0) {
         lbl_1_data_123D18[19].v = lbl_1_data_123F3C;
         lbl_1_bss_11FAD = 1;
     }
-    arg0[0x65] = 1;
-    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->obj3AAC, lbl_1_data_123D18, 20);
+    ((SeasonMatchState *)arg0)->unk65 = 1;
+    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->steps, lbl_1_data_123D18, 20);
 }
 #pragma use_lmw_stmw reset
 
@@ -1167,7 +1172,7 @@ void SeasonMatchState_StartNewFaces(u8 *arg0)
 {
     MatchLooks_Get();
     MatchLooks_StartAll();
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* Waits until those heads are loaded (Season). */
@@ -1175,7 +1180,7 @@ void SeasonMatchState_WaitNewFaces(u8 *arg0)
 {
     MatchLooks_Get();
     if (MatchLooks_IsAllDone() != 0) {
-        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
     }
 }
 
@@ -1183,7 +1188,7 @@ void SeasonMatchState_WaitNewFaces(u8 *arg0)
 void SeasonMatchState_StartPreparation(u8 *arg0)
 {
     MatchState_EnterPreparation();
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* With the at-bat ready starts the game, or goes where it is needed (Season). */
@@ -1191,14 +1196,14 @@ void SeasonMatchState_WaitPreparation(u8 *arg0) {
     if (MatchState_IsPreparationOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 2:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 5);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 5);
             break;
         case 3:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0xB);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0xB);
             break;
         case 11:
         case 12:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0xF);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0xF);
             break;
         }
     }
@@ -1208,7 +1213,7 @@ void SeasonMatchState_WaitPreparation(u8 *arg0) {
 void SeasonMatchState_StartPlay(u8 *arg0)
 {
     MatchState_EnterPlay();
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* When the game stops, goes to what made it stop: change of sides, end, injury, pause or replay (Season). */
@@ -1216,30 +1221,30 @@ void SeasonMatchState_WaitPlay(u8 *arg0) {
     if (MatchState_IsPlayOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 4:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 7);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 7);
             break;
         case 5:
             if (SeasonMatchState_HasWonTitle(arg0) == 0) {
-                SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 9);
+                SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 9);
             } else {
-                SeasonMatchState_SetLevelStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0, 3);
+                SeasonMatchState_SetLevelStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0, 3);
                 SeasonMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 1, 4);
                 Fade_CoverWith(0xc, 0, 0, 0);
             }
             break;
         case 3:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0xB);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0xB);
             break;
         case 6:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0xD);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0xD);
             break;
         case 10:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0x12);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0x12);
             break;
         case 11:
         case 12:
             MatchState_SetPlayedWhole(0);
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0xF);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0xF);
             break;
         }
     }
@@ -1249,7 +1254,7 @@ void SeasonMatchState_WaitPlay(u8 *arg0) {
 void SeasonMatchState_StartSideChange(u8 *arg0)
 {
     MatchState_EnterSideChange();
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* After the change of sides goes to the at-bat or to a substitution (Season). */
@@ -1257,13 +1262,13 @@ void SeasonMatchState_WaitSideChange(u8 *arg0) {
     if (MatchState_IsSideChangeOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 1:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0);
             break;
         case 7:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0xD);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0xD);
             break;
         case 6:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0xD);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0xD);
             break;
         }
     }
@@ -1273,13 +1278,13 @@ void SeasonMatchState_WaitSideChange(u8 *arg0) {
 void SeasonMatchState_StartMatchEnd(u8 *arg0)
 {
     MatchState_EnterMatchEnd();
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* Waits until the end of a Season match is over. */
 void SeasonMatchState_WaitMatchEnd(u8 *arg0) {
     if (MatchState_IsMatchEndOver(arg0) != 0) {
-        SeasonMatchState_SetLevelStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0, 4);
+        SeasonMatchState_SetLevelStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0, 4);
     }
 }
 
@@ -1287,7 +1292,7 @@ void SeasonMatchState_WaitMatchEnd(u8 *arg0) {
 void SeasonMatchState_StartInjury(u8 *arg0)
 {
     MatchState_EnterInjury();
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* After the injury goes to the change of the player or to the at-bat (Season). */
@@ -1295,13 +1300,13 @@ void SeasonMatchState_WaitInjury(u8 *arg0) {
     if (MatchState_IsInjuryOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 1:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0);
             break;
         case 7:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0xD);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0xD);
             break;
         case 6:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0xD);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0xD);
             break;
         }
     }
@@ -1317,24 +1322,24 @@ void SeasonMatchState_StartPause(u8 *arg0) {
         MatchState_EnterPause(arg0, 1);
         break;
     }
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* After the pause goes on, shows a replay or leaves (Season). */
 void SeasonMatchState_WaitPause(u8 *arg0) {
     if (MatchState_IsPauseOver(arg0) != 0) {
         if (MatchState_GetPhase(arg0) == 4) {
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0x11);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0x11);
         } else {
             switch (MatchState_GetResult(arg0)) {
             case 1:
-                SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0);
+                SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0);
                 break;
             case 2:
-                SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 5);
+                SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 5);
                 break;
             case 9:
-                SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0x12);
+                SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0x12);
                 break;
             }
         }
@@ -1351,7 +1356,7 @@ void SeasonMatchState_StartHandOver(u8 *arg0) {
         MatchState_EnterHandOver(arg0, 1);
         break;
     }
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* Waits until the field is closed and goes to quick play (Season). */
@@ -1359,11 +1364,11 @@ void SeasonMatchState_WaitHandOver(u8 *arg0) {
     if (MatchState_IsHandOverOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 3:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0xB);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0xB);
             break;
         case 11:
         case 12:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0x11);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0x11);
             break;
         }
     }
@@ -1377,7 +1382,7 @@ void SeasonMatchState_GoToQuickPlay(u8 *arg0) {
     MatchState_ReleaseStadium(arg0);
     MatchState_ReleaseFiles(arg0);
     MatchState_SetPlayedWhole(0);
-    SeasonMatchState_SetLevelStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0, 2);
+    SeasonMatchState_SetLevelStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0, 2);
     SeasonMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 1, 1);
 }
 
@@ -1385,7 +1390,7 @@ void SeasonMatchState_GoToQuickPlay(u8 *arg0) {
 void SeasonMatchState_StartReplay(u8 *arg0)
 {
     MatchState_EnterReplay();
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* After the replay goes to the change of sides or to the at-bat (Season). */
@@ -1393,10 +1398,10 @@ void SeasonMatchState_WaitReplay(u8 *arg0) {
     if (MatchState_IsReplayOver() != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 4:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 7);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 7);
             break;
         case 1:
-            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0);
+            SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0);
             break;
         }
     }
@@ -1450,8 +1455,8 @@ void SeasonMatchState_RunQuickPlay(u8 *arg0) {
         lbl_1_data_123F78[10].v = lbl_1_data_1240A0;
         lbl_1_bss_11FAE = 1;
     }
-    arg0[0x66] = 1;
-    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->obj3AAC, lbl_1_data_123F78, 11);
+    ((SeasonMatchState *)arg0)->unk66 = 1;
+    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->steps, lbl_1_data_123F78, 11);
 }
 #pragma use_lmw_stmw reset
 
@@ -1459,7 +1464,7 @@ void SeasonMatchState_RunQuickPlay(u8 *arg0) {
 void SeasonMatchState_OpenQuickPlay(u8 *arg0) {
     fn_1_304370();
     ((SeasonMatchState *)arg0)->unk3AA8 = fn_1_506554(0, arg0, Engine_GetRootNode(), -1);
-    SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 2);
+    SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 2);
 }
 
 /* Opens quick play again, after playing in the field (Season). */
@@ -1467,7 +1472,7 @@ void SeasonMatchState_ReopenQuickPlay(u8 *arg0) {
     Fade_SetOpacity((*(const f32 *)lbl_1_rodata_25F90));
     fn_1_304370();
     ((SeasonMatchState *)arg0)->unk3AA8 = fn_1_506554(1, arg0, Engine_GetRootNode(), -1);
-    SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 2);
+    SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 2);
 }
 
 /* Steps of this scene; the first call fills in their member pointers. */
@@ -1494,7 +1499,7 @@ void SeasonMatchState_RunQuickPlayLoad(void *self) {
         lbl_1_data_1240B8[2].v = lbl_1_data_124100;
         lbl_1_bss_11FAF = 1;
     }
-    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->obj3AAC, lbl_1_data_1240B8, 3);
+    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->steps, lbl_1_data_1240B8, 3);
     if (SeasonMatchState_IsInnerOver(arg0 + 0x3AAC, 3) != 0) {
         MatchState_SetPhase(arg0, 2);
         QuickPlayScreen_StartBuilding(((SeasonMatchState *)arg0)->unk3AA8);
@@ -1508,14 +1513,14 @@ void SeasonMatchState_RunQuickPlayLoad(void *self) {
 void SeasonMatchState_StartQuickPlayLoad(u8 *arg0) {
     QuickPlayScreen_StartLoading(((SeasonMatchState *)arg0)->unk3AA8);
     LoadingSign_Show(1);
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* Waits until the quick play screen is loaded (Season). */
 void SeasonMatchState_WaitQuickPlayLoad(u8 *arg0) {
     if (fn_1_506668(((SeasonMatchState *)arg0)->unk3AA8) != 0) {
         LoadingSign_Show(0);
-        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
     }
 }
 
@@ -1537,19 +1542,19 @@ void SeasonMatchState_UpdateQuickPlay(u8 *arg0) {
             }
             Sound_FadeOutMusic(Engine_GetSound(), 0x408);
             Fade_CoverWith(0xC, 0, 0, 0);
-            SeasonMatchState_SetLevelStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0, 3);
+            SeasonMatchState_SetLevelStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0, 3);
             SeasonMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 1, 0);
         } else {
             MatchState_SetPhase(arg0, 3);
-            SeasonMatchState_SetLevelStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0, 4);
+            SeasonMatchState_SetLevelStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0, 4);
         }
     } else if (QuickPlay_WantsField(((SeasonMatchState *)arg0)->unk3AA8) != 0) {
         QuickPlayScreen_ReleaseFiles(((SeasonMatchState *)arg0)->unk3AA8);
         Task_Kill(((SeasonMatchState *)arg0)->unk3AA8);
         Sound_FadeOutMusic(Engine_GetSound(), 0x408);
-        SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 4);
+        SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 4);
     } else if (QuickPlay_WantsScreen((u8 *)((SeasonMatchState *)arg0)->unk3AA8) != 0) {
-        SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 8);
+        SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 8);
     }
 }
 
@@ -1570,7 +1575,7 @@ void SeasonMatchState_RecreateField(u8 *arg0) {
     if (Announcer_Get() != 0) {
         Announcer_CallSideChange(Announcer_Get());
     }
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
     LoadingSign_Show(1);
 }
 
@@ -1579,7 +1584,7 @@ void SeasonMatchState_EnterField(u8 *arg0) {
     LoadingSign_Show(0);
     ((void (*)(void *))MatchState_SetBallparkTime)(arg0);
     Uniform_BuildForMatch();
-    SeasonMatchState_SetLevelStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0, 1);
+    SeasonMatchState_SetLevelStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0, 1);
     SeasonMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 1, 5);
     SeasonMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 2, 0);
 }
@@ -1591,7 +1596,7 @@ void SeasonMatchState_LeaveQuickPlay(u8 *arg0) {
     Task_Kill(((SeasonMatchState *)arg0)->unk3AA8);
     MatchSub_SaveBackup();
     Scene_RequestChange(Scene_GetManager(), v);
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* Back from that screen applies the changes and opens quick play again (Season). */
@@ -1600,7 +1605,7 @@ void SeasonMatchState_WaitScreen(void *arg0) {
     if (Scene_IsMatchBack() != 0) {
         Match_RefreshFielders();
         LineupChange_Resolve(((SeasonMatchState *)arg0)->obj5C);
-        SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 1);
+        SeasonMatchState_SetStep((s32 *)(((SeasonMatchState *)arg0)->steps), 1);
     }
 }
 
@@ -1651,7 +1656,7 @@ void SeasonMatchState_RunCelebration(u8 *arg0) {
         lbl_1_data_124138[9].v = lbl_1_data_124244;
         lbl_1_bss_11FB0 = 1;
     }
-    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->obj3AAC, lbl_1_data_124138, 10);
+    SeasonMatchState_RunLevel(((SeasonMatchState *)arg0)->steps, lbl_1_data_124138, 10);
 }
 #pragma use_lmw_stmw reset
 
@@ -1662,7 +1667,7 @@ void SeasonMatchState_CreateSceneField(u8 *arg0) {
         MatchState_CreateStadium(arg0);
         MatchState_CreateCommentary(arg0);
         MatchState_CreateClubData(arg0);
-        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
         LoadingSign_Show(1);
     }
 }
@@ -1672,7 +1677,7 @@ void SeasonMatchState_PrepareSceneField(u8 *arg0)
 {
     MatchState_SetBallparkTime();
     Uniform_BuildForMatch();
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* Closes the replay recorder and the views of the match before that scene (Season). */
@@ -1696,7 +1701,7 @@ void SeasonMatchState_CloseMatchViews(u8 *arg0)
         MatchState_ReleaseFiles(arg0);
         Stadium_Get();
         Ballpark_ShowFinalScore();
-        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
     }
 }
 
@@ -1705,14 +1710,14 @@ void SeasonMatchState_OpenCelebration(u8 *arg0)
 {
     extern void Celebration_Open(u8 *, s32, s32);
     Celebration_Open(arg0, 0, 0);
-    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
 }
 
 /* Waits until the celebration is loaded (Season). */
 void SeasonMatchState_WaitCelebrationFiles(u8 *arg0)
 {
     if (Celebration_IsLoaded(Celebration_Get()) != 0) {
-        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
     }
 }
 typedef union { u64 v; f32 f[2]; } U308BD0;
@@ -1738,10 +1743,10 @@ void SeasonMatchState_StartCelebration(u8 *self) {
         kind = 3;
         break;
     }
-    if (*(u16 *)((u8 *)gGameState + 4) != 0) {
-        team = gMatch + 0xf74;
+    if (((GameState *)gGameState)->firstTeamHome != 0) {
+        team = (u8 *)&((MatchState *)gMatch)->teamData[1];
     } else {
-        team = gMatch + 0x6d8;
+        team = (u8 *)&((MatchState *)gMatch)->teamData[0];
     }
     t.v = ((u64 (*)(void *, s32))Ballpark_GetDugoutSpot)(Stadium_Get(), 0);
     if ((u8 *)((MatchState *)gMatch)->winner == team) {
@@ -1752,7 +1757,7 @@ void SeasonMatchState_StartCelebration(u8 *self) {
             ((void (*)(void *, s32))fn_1_306208)(Celebration_Get(), 0);
         }
     } else {
-    if (*(u32 *)(gMatch + 0x19efc) == *(u32 *)(gMatch + 0x19ef0)) {
+    if ((u32)((MatchState *)gMatch)->home == (u32)((MatchState *)gMatch)->teams[0]) {
         ((void (*)(void *, s32))fn_1_306200)(Celebration_Get(), 0);
         ((void (*)(void *, s32))Celebration_SetLastPitcher)(Celebration_Get(), ((MatchState *)gMatch)->hitter);
     } else {
@@ -1769,7 +1774,7 @@ void SeasonMatchState_StartCelebration(u8 *self) {
     ((void (*)(void *, void *))fn_1_306210)(Celebration_Get(), ((u8 *(*)(void))Season_GetYearIndex)() + 0x7d8);
     ((void (*)(void *))Celebration_Start)(Celebration_Get());
     ((void (*)(s32, s32, s32, s32))Fade_UncoverFrom)(0xc, 0, 0, 0);
-    SeasonMatchState_NextStep(((SeasonMatchState *)self)->obj3AAC);
+    SeasonMatchState_NextStep(((SeasonMatchState *)self)->steps);
 }
 
 /* Waits until the celebration ends (Season). */
@@ -1777,7 +1782,7 @@ void SeasonMatchState_WaitCelebration(u8 *arg0)
 {
     Celebration_Get();
     if (FieldScene_IsOver() != 0) {
-        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->obj3AAC);
+        SeasonMatchState_NextStep(((SeasonMatchState *)arg0)->steps);
     }
 }
 
@@ -1792,7 +1797,7 @@ void SeasonMatchState_CloseCelebration(u8 *arg0) {
         MatchState_ReleaseClubData(arg0);
         MatchState_ReleaseBallpark(arg0);
         MatchState_SetPhase(arg0, 3);
-        SeasonMatchState_SetLevelStep((s32 *)(((SeasonMatchState *)arg0)->obj3AAC), 0, 4);
+        SeasonMatchState_SetLevelStep((s32 *)(((SeasonMatchState *)arg0)->steps), 0, 4);
     }
 }
 

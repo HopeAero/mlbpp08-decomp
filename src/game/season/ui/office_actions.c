@@ -1,5 +1,7 @@
 /* OfficeActions, OfficeActionList and WindowBoxHolder. Code from 0x6925E0 to 0x694114 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -32,25 +34,7 @@
 #include "game/season/day_simulator.h"
 
 /* Office Actions: 0x3F4 bytes. */
-typedef struct OfficeActions {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ u8 obj38[0xC];
-    /* 044 */ s32 unk44;
-    /* 0048 */ u8 obj48[0x6C];
-    /* 00B4 */ u8 objB4[0x6C];
-    /* 0120 */ u8 obj120[0x240];
-    /* 0360 */ u8 obj360[0x4];
-    /* 364 */ f32 unk364;
-    /* 0368 */ u8 obj368[0x4];
-    /* 036C */ u8 obj36C[0x4];
-    /* 0370 */ u8 obj370[0x4];
-    /* 0374 */ u8 obj374[0x38];
-    /* 03AC */ u8 obj3AC[0x38];
-    /* 03E4 */ u8 obj3E4[0x4];
-    /* 03E8 */ u8 obj3E8[0x4];
-    /* 03EC */ u8 obj3EC[0x4];
-    /* 03F0 */ u8 obj3F0[0x4];
-} OfficeActions;
+#include "game/season/ui/office_actions_data.h"
 typedef struct { u32 value; } Deque693C80_Elem;
 typedef struct Deque693C80_Node {
     void *vtable;
@@ -153,7 +137,7 @@ const s32 lbl_1_rodata_41BF8[5][8] = {
 /* Prepares the office action lists and their cursors. */
 void *OfficeActions_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_15F288);
+    ((OfficeActions *)arg0)->vtable = ((u8 *)lbl_1_data_15F288);
     ((OfficeActions *)arg0)->unk44 = 0;
     __construct_array(((OfficeActions *)arg0)->obj48, ListCursor_Create, ListCursor_Destroy, 0x6C, 2);
     __construct_array(((OfficeActions *)arg0)->obj120, OfficeActionList_InitStorage, OfficeActionList_DestroyStorage, 0x120, 2);
@@ -295,8 +279,8 @@ void OfficeActions_UpdateActionWindow(u8 *arg0) {
     }
     Node_SetAlphaTree(NodeHolder_Access(((OfficeActions *)arg0)->obj370), ((OfficeActions *)arg0)->unk364);
     for (i = 0; i < 7; i++) {
-        if (Node_IsVisible(PictureHolder_Access(arg0 + i * 4 + 0x374)) != 0) {
-            Node_SetAlpha(PictureHolder_Access(arg0 + i * 4 + 0x3AC), ((OfficeActions *)arg0)->unk364);
+        if (Node_IsVisible(PictureHolder_Access(((OfficeActions *)arg0)->obj374 + i * 4)) != 0) {
+            Node_SetAlpha(PictureHolder_Access(((OfficeActions *)arg0)->obj3AC + i * 4), ((OfficeActions *)arg0)->unk364);
         }
     }
 }
@@ -310,16 +294,26 @@ s32 OfficeActions_IsActionWindowClosed(void *arg0) {
     return ret;
 }
 
+typedef struct WindowBox {
+    /* 0000 */ u8 pad0[0x134];
+    /* 0134 */ f32 unk134;
+    /* 0138 */ f32 unk138;
+    /* 013C */ f32 unk13C;
+    /* 0140 */ f32 unk140;
+    /* 0144 */ u8 pad144[0xC];
+    /* 0150 */ f32 unk150;
+    /* 0154 */ f32 unk154;
+} WindowBox;
 void WindowBox_GetOuterSize(u8 *arg0, f32 *arg1) {
     WindowBox_GetShownSize(arg0, arg1);
-    arg1[0] += *(f32 *)(arg0 + 0x134);
-    arg1[0] += *(f32 *)(arg0 + 0x138);
-    arg1[1] += *(f32 *)(arg0 + 0x13C);
-    arg1[1] += *(f32 *)(arg0 + 0x140);
+    arg1[0] += ((WindowBox *)arg0)->unk134;
+    arg1[0] += ((WindowBox *)arg0)->unk138;
+    arg1[1] += ((WindowBox *)arg0)->unk13C;
+    arg1[1] += ((WindowBox *)arg0)->unk140;
 }
 
 void WindowBox_GetShownSize(u8 *arg0, void *arg1) {
-    Vec4_Set(arg1, *(f32 *)(arg0 + 0x150), *(f32 *)(arg0 + 0x154), 0.0f, 1.0f);
+    Vec4_Set(arg1, ((WindowBox *)arg0)->unk150, ((WindowBox *)arg0)->unk154, 0.0f, 1.0f);
 }
 
 extern int Window_IsOpen(void *);
@@ -327,7 +321,7 @@ extern void OfficeActions_SetSubmenuOpen(void *, s32);
 extern s32 *OfficeActionList_GetMainAction(void *, u32);
 /* Moves the office selection up and redraws its highlight. */
 void OfficeActions_MoveActionUp(u8 *arg0) {
-    if (ListCursor_MoveUp(arg0 + lbl_1_bss_22A88[0] * 0x6C + 0x48) != 0) {
+    if (ListCursor_MoveUp(((OfficeActions *)arg0)->obj48 + lbl_1_bss_22A88[0] * 0x6C) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
     OfficeActions_RefreshActionCursor(arg0);
@@ -336,7 +330,7 @@ void OfficeActions_MoveActionUp(u8 *arg0) {
 extern s32 ListCursor_MoveDown(void *);
 /* Moves the office selection down and redraws its highlight. */
 void OfficeActions_MoveActionDown(u8 *arg0) {
-    if (ListCursor_MoveDown(arg0 + lbl_1_bss_22A88[0] * 0x6C + 0x48) != 0) {
+    if (ListCursor_MoveDown(((OfficeActions *)arg0)->obj48 + lbl_1_bss_22A88[0] * 0x6C) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
     OfficeActions_RefreshActionCursor(arg0);
@@ -373,12 +367,12 @@ s32 OfficeActions_ChooseAction(u8 *arg0) {
     extern const s32 lbl_1_rodata_41A48[108];
     s32 r;
     s32 i;
-    r = lbl_1_rodata_41A48[*OfficeActionList_GetStoredAction(arg0 + lbl_1_bss_22A88[0] * 0x120 + 0x120, ListCursor_GetIndex(arg0 + lbl_1_bss_22A88[0] * 0x6C + 0x48)) * 3];
+    r = lbl_1_rodata_41A48[*OfficeActionList_GetStoredAction(((OfficeActions *)arg0)->obj120 + lbl_1_bss_22A88[0] * 0x120, ListCursor_GetIndex(((OfficeActions *)arg0)->obj48 + lbl_1_bss_22A88[0] * 0x6C)) * 3];
     if (r == 0) {
         OfficeActions_OpenActionSubmenu(arg0);
     } else {
         for (i = 0; i < 2; i++) {
-            ((s32 *)lbl_1_bss_22A80)[i] = ListCursor_GetIndex(arg0 + 0x48 + i * 0x6C);
+            ((s32 *)lbl_1_bss_22A80)[i] = ListCursor_GetIndex(arg0 + OFFSET_OF(OfficeActions, obj48) + i * 0x6C);
         }
     }
     return r;
@@ -392,7 +386,7 @@ s32 OfficeActions_SaveAdvanceChoices(u8 *arg0) {
         return 0;
     }
     for (i = 0; i < 2; i++) {
-        ((s32 *)lbl_1_bss_22A80)[i] = ListCursor_GetIndex(arg0 + 0x48 + i * 0x6C);
+        ((s32 *)lbl_1_bss_22A80)[i] = ListCursor_GetIndex(((OfficeActions *)arg0)->obj48 + i * 0x6C);
     }
     Sound_PlayEffect(Engine_GetSound(), 0x1001);
     return 1;
@@ -430,16 +424,16 @@ extern "C" void OfficeActions_RefreshActionCursor(void *arg0) {
     s32 i;
 
     ((void (*)(void *, void *))Pane_SetPos)(CursorFrameHolder_Access(((OfficeActions *)arg0)->obj3E4),
-        Pane_GetPos(PictureHolder_Access((u8 *)arg0 + 0x374 + ListCursor_GetIndex(((OfficeActions *)arg0)->obj48) * 4)));
+        Pane_GetPos(PictureHolder_Access(((OfficeActions *)arg0)->obj374 + ListCursor_GetIndex(((OfficeActions *)arg0)->obj48) * 4)));
     if (lbl_1_bss_22A88[0] == 0) {
         CursorFrame_SetStill(CursorFrameHolder_Access(((OfficeActions *)arg0)->obj3E4), 0);
         ((VObj693180 *)NodeHolder_Access(((OfficeActions *)arg0)->obj370))->vf10(0);
         for (i = 0; i < 7; i++) {
-            ((VObj693180 *)PictureHolder_Access((u8 *)arg0 + 0x3AC + i * 4))->vf10(0);
+            ((VObj693180 *)PictureHolder_Access(((OfficeActions *)arg0)->obj3AC + i * 4))->vf10(0);
         }
     } else {
         ((void (*)(void *, void *))Pane_SetPos)(CursorFrameHolder_Access(((OfficeActions *)arg0)->obj3E8),
-            Pane_GetPos(PictureHolder_Access((u8 *)arg0 + 0x390 + ListCursor_GetIndex(((OfficeActions *)arg0)->objB4) * 4)));
+            Pane_GetPos(PictureHolder_Access(&((OfficeActions *)arg0)->obj374[28] + ListCursor_GetIndex(((OfficeActions *)arg0)->objB4) * 4)));
         ((VObj693180 *)CursorFrameHolder_Access(((OfficeActions *)arg0)->obj3E8))->vf10(lbl_1_bss_22A88[0]);
         ((VObj693180 *)NodeHolder_Access(((OfficeActions *)arg0)->obj370))->vf10(1);
         CursorFrame_SetStill(CursorFrameHolder_Access(((OfficeActions *)arg0)->obj3E4), lbl_1_bss_22A88[0]);
@@ -476,8 +470,8 @@ extern "C" void OfficeActions_FillActionSubmenu(void *arg0) {
         break;
     }
     for (i = 0; i < 7; i++) {
-        if (Node_IsVisible(PictureHolder_Access((u8 *)arg0 + 0x374 + i * 4)) != 0 && i != idx) {
-            ((VObj693180 *)PictureHolder_Access((u8 *)arg0 + 0x3AC + i * 4))->vf10(1);
+        if (Node_IsVisible(PictureHolder_Access(((OfficeActions *)arg0)->obj374 + i * 4)) != 0 && i != idx) {
+            ((VObj693180 *)PictureHolder_Access(((OfficeActions *)arg0)->obj3AC + i * 4))->vf10(1);
         }
     }
     OfficeActions_BuildActionRows(arg0, mode, 1);
@@ -578,8 +572,8 @@ extern "C" void OfficeActions_BuildActionRows(void *arg0, s32 arg1, s32 arg2) {
         Pane_SetY(WindowBoxHolder_Get(frame), height / 2);
     }
     offset = arg2 * 4;
-    ((VObj693270 *)WindowBoxHolder_Get((u8 *)arg0 + offset + 0x3EC))->vf3C(width, height);
-    ((VObj693270 *)NodeHolder_Access((u8 *)arg0 + offset + 0x36C))->vf10(1);
+    ((VObj693270 *)WindowBoxHolder_Get(((OfficeActions *)arg0)->obj3EC + offset))->vf3C(width, height);
+    ((VObj693270 *)NodeHolder_Access(((OfficeActions *)arg0)->obj36C + offset))->vf10(1);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -717,7 +711,7 @@ s32 OfficeActions_IsChoiceAvailable(void *arg0, s32 arg1) {
 /* Finds the destination for the highlighted office action. */
 s32 OfficeActions_GetSelectedDestination(u8 *arg0) {
     extern const s32 lbl_1_rodata_41A48[108];
-    return lbl_1_rodata_41A48[*OfficeActionList_GetStoredAction_6938B0(arg0 + lbl_1_bss_22A88[0] * 0x120 + 0x120, ListCursor_GetIndex(arg0 + lbl_1_bss_22A88[0] * 0x6C + 0x48)) * 3 + 2];
+    return lbl_1_rodata_41A48[*OfficeActionList_GetStoredAction_6938B0(((OfficeActions *)arg0)->obj120 + lbl_1_bss_22A88[0] * 0x120, ListCursor_GetIndex(((OfficeActions *)arg0)->obj48 + lbl_1_bss_22A88[0] * 0x6C)) * 3 + 2];
 }
 
 s32 *OfficeActionList_GetStoredAction_6938B0(void *arg0, s32 arg1) {
@@ -816,7 +810,7 @@ void *OfficeActionList_DestroyActionBlockHead(void *, s32);
 /* Cleans up the list of office actions. */
 void *OfficeActionList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15F2B4);
+        ((OfficeActionList *)arg0)->unk0 = ((u8 *)lbl_1_data_15F2B4);
         OfficeActionList_ClearActions(arg0);
         *(int *)(((char *)((OfficeActionList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((OfficeActionList *)arg0)->unk18) = 0;
@@ -843,12 +837,12 @@ s32 *OfficeActionList_GetMainAction(void *, u32);
 s32 *OfficeActionList_GetMainAction(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(OfficeActionList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 s32 *OfficeActionList_GetNestedAction(void *, u32);
@@ -856,12 +850,12 @@ s32 *OfficeActionList_GetNestedAction(void *, u32);
 s32 *OfficeActionList_GetNestedAction(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(OfficeActionList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 int OfficeActionList_GetCount(int* arg0) { return arg0[1]; }
@@ -959,7 +953,7 @@ void OfficeActionList_InitActionBlockHead(void *arg0) {
 extern "C" void *OfficeActionList_DestroyActionBlockHead(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj08 *obj = *(VObj08 **)((u8 *)&((OfficeActionList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_15F2C0);
+        ((OfficeActionList *)arg0)->unk0 = ((u32 *)lbl_1_data_15F2C0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);

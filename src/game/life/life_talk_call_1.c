@@ -1,5 +1,6 @@
 /* LifeTalkFriendCall and LifeTalkCall. Code from 0x459894 to 0x45B7E0 of ovl_main. */
 #include "common.h"
+#include "game/life/life_talk_call_data.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -130,9 +131,15 @@ void* LifeTalkFriendCall_New(void *arg0, s32 *arg1) {
     return p;
 }
 
+/* 0x3C bytes */
+typedef struct LifeTalkFriendCall {
+    /* 00 */ u8 pad0[0x38];
+    /* 38 */ s32 number;
+} LifeTalkFriendCall;
+
 #pragma dont_inline on
 void LifeTalkFriendCall_SetNumber(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    ((LifeTalkFriendCall *)arg0)->number = arg1;
 }
 #pragma dont_inline reset
 
@@ -156,7 +163,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
     struct Item4599DC { u16 a; u8 b; u8 c; };
 
     fn_1_5E7784(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 1) {
+    if (((LifeTalkCall *)arg0)->unk38 == 1) {
         LifeMsg4599DC *msg;
         u16 *str;
         if (LifeContactBook_FindPerson(LifeContactBook_Get(), 2) == 0) {
@@ -181,16 +188,16 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             }
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 2) {
+    if (((LifeTalkCall *)arg0)->unk38 == 2) {
         ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf18(EV_CP_NEGOTIATOR_TUTORIAL_1, 1);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 5) {
+    if (((LifeTalkCall *)arg0)->unk38 == 5) {
         if (gLifeTalkCallContact) LifeContact_AddTrust((void *)gLifeTalkCallContact, 5);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 6) {
+    if (((LifeTalkCall *)arg0)->unk38 == 6) {
         if (gLifeTalkCallContact) LifeContact_AddTrust((void *)gLifeTalkCallContact, -5);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x10) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x10) {
         u16 id = M2C_FIELD((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()), u16 *, 4);
         void *p = fn_1_483C3C(LifeContactBook_Get(), id);
         if (!p) {
@@ -201,7 +208,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_FRIEND_UP, 1)->id = id;
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x11) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x11) {
         u16 id = M2C_FIELD((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()), u16 *, 6);
         void *p = fn_1_483C3C(LifeContactBook_Get(), id);
         if (!p) {
@@ -212,7 +219,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_FRIEND_UP, 1)->id = id;
         }
     }
-    if (0x13 <= M2C_FIELD(arg0, s32 *, 0x38) && M2C_FIELD(arg0, s32 *, 0x38) <= 0x19) {
+    if (0x13 <= ((LifeTalkCall *)arg0)->unk38 && ((LifeTalkCall *)arg0)->unk38 <= 0x19) {
         struct Item4599DC s;
         LifeMsg4599DC *msg;
         u16 *str;
@@ -229,10 +236,10 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         LifeItemEntry_Create(&s);
         s.a = 0x44;
         s.c = 0xF;
-        s.b = M2C_FIELD(arg0, s32 *, 0x38) - 0x13;
-        if (M2C_FIELD(arg0, s32 *, 0x38) == 0x15) {
+        s.b = ((LifeTalkCall *)arg0)->unk38 - 0x13;
+        if (((LifeTalkCall *)arg0)->unk38 == 0x15) {
             s.b = 3;
-        } else if (M2C_FIELD(arg0, s32 *, 0x38) == 0x16) {
+        } else if (((LifeTalkCall *)arg0)->unk38 == 0x16) {
             s.b = 2;
         }
         LifeItemEntry_Copy(&msg->item, &s);
@@ -243,7 +250,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             if (str[i] == 0xFFFF) break;
         }
     }
-    if (0x1A <= M2C_FIELD(arg0, s32 *, 0x38) && M2C_FIELD(arg0, s32 *, 0x38) <= 0x20) {
+    if (0x1A <= ((LifeTalkCall *)arg0)->unk38 && ((LifeTalkCall *)arg0)->unk38 <= 0x20) {
         struct Item4599DC s;
         LifeMsg4599DC *msg;
         u16 *str;
@@ -260,7 +267,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         LifeItemEntry_Create(&s);
         s.a = 0x45;
         s.c = 0xF;
-        s.b = M2C_FIELD(arg0, s32 *, 0x38) - 0x1A;
+        s.b = ((LifeTalkCall *)arg0)->unk38 - 0x1A;
         LifeItemEntry_Copy(&msg->item, &s);
         msg->value = LifeItem_GetPrice(0x45) * 100;
         str = (u16 *)LifeText_FormatDollars((u32)msg->value);
@@ -269,7 +276,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             if (str[i] == 0xFFFF) break;
         }
     }
-    if (0x21 <= M2C_FIELD(arg0, s32 *, 0x38) && M2C_FIELD(arg0, s32 *, 0x38) <= 0x2A) {
+    if (0x21 <= ((LifeTalkCall *)arg0)->unk38 && ((LifeTalkCall *)arg0)->unk38 <= 0x2A) {
         struct Item4599DC s;
         LifeMsg4599DC *msg;
         u16 *str;
@@ -286,7 +293,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         LifeItemEntry_Create(&s);
         s.a = 0x50;
         s.c = 1;
-        s.b = M2C_FIELD(arg0, s32 *, 0x38) - 0x21;
+        s.b = ((LifeTalkCall *)arg0)->unk38 - 0x21;
         LifeItemEntry_Copy(&msg->item, &s);
         msg->value = LifeItem_GetPrice(0x50) * 100;
         str = (u16 *)LifeText_FormatDollars((u32)msg->value);
@@ -295,7 +302,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             if (str[i] == 0xFFFF) break;
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x2B) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x2B) {
         s32 ok = 0;
         if (Life_GetSponsorGearCount() > 6) {
             u32 lim = LifeItem_GetPrice(0x46);
@@ -333,10 +340,10 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             }
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x2C) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x2C) {
         Life_AddSponsorGearCount(1);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x39) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x39) {
         s32 done = 0;
         if (gLifeTalkCallContact && LifeContact_GetKind((int *)gLifeTalkCallContact) == 1) {
             s32 ids[2] = {0x13D, 0x13E};
@@ -376,7 +383,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             }
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x40) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x40) {
         s32 a;
         s32 b;
         s32 day;
@@ -394,19 +401,19 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         msg->value2 = v2;
         msg->unk10 = a;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x3E) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x3E) {
         if (LifeContactBook_FindPerson(LifeContactBook_Get(), 0x15) == 0) {
             LifeContact_AddPerson(0x15, 1, 5, 1);
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x3A) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x3A) {
         if (Life_GetFatigue()) {
             Life_AddFatigue(-10);
         } else {
             Life_AddEnergy(30);
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x3B) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x3B) {
         if (Life_HasItem(0x84, 1, 1)) {
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_TRAINER_GOODS_ALREADY, 1);
         } else {
@@ -437,7 +444,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             }
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x3C) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x3C) {
         if (Life_HasItem(0x85, 1, 1)) {
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_TRAINER_GOODS_ALREADY, 1);
         } else {
@@ -467,32 +474,32 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             }
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x44) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x44) {
         Life_SetPitcherRole(0);
         ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_ROLE_STARTER, 1);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x45) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x45) {
         Life_SetPitcherRole(1);
         ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_ROLE_SETUPPER, 1);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x46) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x46) {
         Life_SetPitcherRole(2);
         ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_ROLE_CLOSER, 1);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x47) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x47) {
         Life_SetWantedOrder(1);
         ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_ORDER_LEADOFF, 1);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x48) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x48) {
         Life_SetWantedOrder(2);
         ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_ORDER_CLEANUP, 1);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x3F) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x3F) {
         u8 k = LifeGrowth_GetPhase(Life_GetPlayerAge(), Life_GetGrowthType());
         s32 ids[6] = {0x91, 0x8D, 0x8E, 0x8F, 0x92, 0x90};
         ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(ids[k], 1);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x4B) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x4B) {
         s32 side = Life_IsPlayerInMajors();
         s32 ids[2] = {0xF, 0xD};
         if (fn_1_4A3EB0()) {
@@ -504,7 +511,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_ROLE_REFUSE, 1);
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x4C) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x4C) {
         s32 side = Life_IsPlayerInMajors();
         s32 ids[2] = {0xF, 0xD};
         if (fn_1_4A3EB0()) {
@@ -516,10 +523,10 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_ROLE_REFUSE, 1);
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x4D) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x4D) {
         LifeContact_AddTrust((void *)LifeContactBook_FindPerson(LifeContactBook_Get(), 7), 5);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x4E) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x4E) {
         s32 before = Life_GetSkillLevel(5);
         s32 got = LifeHobby_PlayChess(1);
         s32 after = Life_GetSkillLevel(5);
@@ -545,10 +552,10 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf14(EV_ADD_MATTHEW_CHESS_LOSE, 1);
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x51) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x51) {
         Life_StartDating(6);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x52) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x52) {
         if (Life_GetSponsorGearCount() > 6) {
             u32 lim = LifeItem_GetPrice(0x44);
             if (Life_GetMoney() < lim) {
@@ -560,7 +567,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_SELECT_BAT, 1);
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x53) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x53) {
         if (Life_GetSponsorGearCount() > 6) {
             u32 lim = LifeItem_GetPrice(0x45);
             if (Life_GetMoney() < lim) {
@@ -572,7 +579,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_GLOVE, 1);
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x54) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x54) {
         if (Life_GetSponsorGearCount() > 6) {
             u32 lim = LifeItem_GetPrice(0x50);
             if (Life_GetMoney() < lim) {

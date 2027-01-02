@@ -1,5 +1,8 @@
 /* SeasonSaveReader, WinterFreeAgents and PlayerMover. Code from 0x5F1088 to 0x5F4B5C of ovl_main. */
 #include "common.h"
+#include "game/season/season_state.h"
+#include "game/roster/block_list.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -38,6 +41,8 @@
 #include "game/season/ui/season_change_gauge.h"
 #include "game/season/season_save_reader_data.h"
 #include "game/season/season_event_ids.h"
+#include "game/roster/roster_slot.h"
+#include "game/season/season_data_data.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 /* Player record, word 0x5C: main fielding position (1 = pitcher). */
 extern void FreeAgents_ListUserPlayers(u8 *);
@@ -453,13 +458,19 @@ extern void *SeasonMessage_GetQueue(void);
 
 #pragma cplusplus on
 
+typedef struct WeeklyAwardPanel {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x198];
+    /* 019C */ s32 unk19C;
+    /* 01A0 */ s32 unk1A0;
+} WeeklyAwardPanel;
 extern "C" void *WeeklyAwardPanel_New(void *arg0, void *arg1, void *arg2) {
     u8 *p = (u8 *)Memory_New(0x1A4);
     if (p != 0) {
         EventPanel_Create(p, arg1, arg2);
-        *(void **)p = ((u32 *)lbl_1_data_153DB8);
-        *(s32 *)(p + 0x19C) = 0;
-        *(s32 *)(p + 0x1A0) = 0;
+        ((WeeklyAwardPanel *)p)->vtable = ((u32 *)lbl_1_data_153DB8);
+        ((WeeklyAwardPanel *)p)->unk19C = 0;
+        ((WeeklyAwardPanel *)p)->unk1A0 = 0;
     }
     if (p != 0) {
         Task_Start(p, arg0, -1);
@@ -533,7 +544,9 @@ void WeeklyAwardPanel_RequestFiles(void* arg0) {
 const s32 lbl_1_rodata_3DEA4 = 0xD57;
 
 typedef struct WinterFreeAgents {
-    /* 0000 */ u8 pad0[0x5D24];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x4C98];
+    /* 4C9C */ u8 obj4C9C[0x1088];
     /* 5D24 */ u8 obj5D24[0x10];
     /* 5D34 */ u8 obj5D34[0x36D4];
     /* 9408 */ u8 obj9408[0x80];
@@ -543,7 +556,7 @@ typedef struct WinterFreeAgents {
 void *WinterFreeAgents_Init(void *arg0) {
     u8 *p = (u8 *)arg0;
     FreeAgents_Create(arg0);
-    *(void **)p = ((u32 *)lbl_1_data_153E1C);
+    ((WinterFreeAgents *)p)->vtable = ((u32 *)lbl_1_data_153E1C);
     memset(((WinterFreeAgents *)p)->obj9408, 0, 0x80);
     memset(((WinterFreeAgents *)p)->obj9488, 0, 0x80);
     memset(((WinterFreeAgents *)p)->obj9508, 0, 0x80);
@@ -637,7 +650,7 @@ void WinterFreeAgents_AnswerOffers(u8 *self) {
         s->c[i] = (u8)Roster_CountPitchers((void *)i);
     }
     RosterIdList_Create(obj);
-    for (FreeAgentMap_Begin(it, ((WinterFreeAgents *)self)->obj5D24); FreeAgentMap_End(&end10, self + 0x5D24), FreeAgentMapIter_AreDifferent(it, &end10); FreeAgentMapIter_Next(it)) {
+    for (FreeAgentMap_Begin(it, ((WinterFreeAgents *)self)->obj5D24); FreeAgentMap_End(&end10, self + OFFSET_OF(WinterFreeAgents, obj5D24)), FreeAgentMapIter_AreDifferent(it, &end10); FreeAgentMapIter_Next(it)) {
         E5F14F8 *e;
         s32 t;
         if (v14_5F14F8(PlayerFilter_Get(), *(u16 *)FreeAgentMapIter_GetNode((s32 *)it)) == 0) continue;
@@ -670,13 +683,13 @@ void WinterFreeAgents_AnswerOffers(u8 *self) {
         RosterIdList_Add(obj, (u16 *)FreeAgentMapIter_GetNode((s32 *)it));
         t = PlayerTable_IsPitcher((void *)e->id);
         if (e->from < 0x20) {
-            S5F14F8 *k = (S5F14F8 *)(self + e->from * 4);
+            S5F14F8 *k = (S5F14F8 *)((u8 *)&((WinterFreeAgents *)self)->vtable + e->from * 4);
             k->a[0]--;
             if (t) k->c[0]--;
             else k->b[0]--;
         }
         if (e->to < 0x20) {
-            S5F14F8 *m = (S5F14F8 *)(self + e->to * 4);
+            S5F14F8 *m = (S5F14F8 *)((u8 *)&((WinterFreeAgents *)self)->vtable + e->to * 4);
             m->a[0]++;
             if (t) m->c[0]++;
             else m->b[0]++;
@@ -686,11 +699,11 @@ void WinterFreeAgents_AnswerOffers(u8 *self) {
     for (((void (*)(void *, void *))PlayerIdList_GetFirst)(it28, obj); PlayerIdList_GetEnd(it20, obj), ((int (*)(void *, void *))PlayerIdList_AreDifferent)(it28, it20); PlayerIdList_MoveNext(it28)) {
         s32 p;
         s32 q;
-        FreeAgentMap_Find(&it14, self + 0x5D24, PlayerIdList_GetEntry(it28));
+        FreeAgentMap_Find(&it14, self + OFFSET_OF(WinterFreeAgents, obj5D24), PlayerIdList_GetEntry(it28));
         p = FreeAgentMapIter_GetNode((s32 *)&it14);
         q = FreeAgentMapIter_GetNode((s32 *)&it14);
-        FreeAgentMap_Insert(&t0c, self + 0x5D34, q, p + 4);
-        fn_1_5F218C(self + 0x5D24, (int *)fn_1_5F1938(&t8, &it14));
+        FreeAgentMap_Insert(&t0c, self + OFFSET_OF(WinterFreeAgents, obj5D34), q, p + 4);
+        fn_1_5F218C(self + OFFSET_OF(WinterFreeAgents, obj5D24), (int *)fn_1_5F1938(&t8, &it14));
     }
     RosterIdList_Destroy(obj, -1);
 }
@@ -702,8 +715,12 @@ int PlayerIdList_AreDifferent(void) {
     return !PlayerIdList_AreSame();
 }
 
+typedef struct PlayerIdList {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+} PlayerIdList;
 int PlayerIdList_AreSame(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((PlayerIdList *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -717,16 +734,16 @@ void PlayerIdList_GetFirst(void *arg0, u32 arg1) {
 }
 
 void PlayerIdList_SetPlace(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((PlayerIdList *)arg0)->unk0 = arg1;
+    *(s32 *)&((PlayerIdList *)arg0)->unk4 = arg2;
 }
 
 extern void *RosterIdList_Get(void *, void *);
 void *PlayerIdList_GetEntry();
 void *PlayerIdList_GetEntry(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((void *)((PlayerIdList *)arg0)->unk4);
+    register void *value = ((void *)((PlayerIdList *)base)->unk0);
     return RosterIdList_Get(field, value);
 }
 
@@ -794,10 +811,10 @@ extern "C" void WinterFreeAgents_RecordSigning(u8 *arg0, void *arg1) {
     *(s32 *)(e + 0xC) = *(s32 *)((u8 *)OfferRowIter_Get(arg1) + 8);
     *(s32 *)(e + 8) = *(s32 *)((u8 *)OfferRowIter_Get(arg1) + 4);
     *(s32 *)(e + 0x18) = team;
-    NumberMap_Insert(&tmp, arg0 + team * 0x88 + 0x4C9C, &id, &id);
+    NumberMap_Insert(&tmp, ((WinterFreeAgents *)arg0)->obj4C9C + team * 0x88, &id, &id);
     WinterFreeAgents_DropFromOtherTeams(arg0, team, id);
     if (((VObj53EA30 *)PlayerFilter_Get())->vf10(team) == 0) {
-        RosterIdList_Add(arg0 + 0x10000 - 0x6C70, &id);
+        RosterIdList_Add(&((WinterFreeAgents *)arg0)->obj5D34[13916], &id);
         Contract_SetYears((void *)id, (s32)(*(s32 *)(e + 0xC) & 0xFF));
         Contract_SetNextSalary(id, (u16) * (s32 *)(e + 8));
     }
@@ -812,7 +829,7 @@ void WinterFreeAgents_DropFromOtherTeams(u8 *arg0, s32 arg1, u16 arg2) {
     s32 i;
     for (i = 0; i < n; p++, i++) {
         if (*p != 0x2c && *p != arg1) {
-            NumberMap_Erase(arg0 + *p * 0x88 + 0x4c9c, &sp8);
+            NumberMap_Erase((u8 *)&((WinterFreeAgents *)arg0)->vtable + *p * 0x88 + OFFSET_OF(WinterFreeAgents, obj4C9C), &sp8);
         }
     }
 }
@@ -864,23 +881,23 @@ extern "C" void WinterFreeAgents_ApplySignings(void *self) {
     int end2;
     s32 beg3;
     int end3;
-    for (FreeAgentMap_Begin(&it, ((WinterFreeAgents *)arg0)->obj5D34); FreeAgentMap_End(&end, arg0 + 0x5D34), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
+    for (FreeAgentMap_Begin(&it, ((WinterFreeAgents *)arg0)->obj5D34); FreeAgentMap_End(&end, arg0 + OFFSET_OF(WinterFreeAgents, obj5D34)), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
         i = *(u16 *)(FreeAgentMapIter_GetNode((s32 *)&it) + 0x10);
         s32 t = (s32)Player_GetTeam((void *)i);
         PlayerMover_TakeOut(r30, i, (s32)Roster_GetPlayerSlot((void *)i));
         Roster_CompactPlace(Roster_GetManager(), t);
     }
-    FreeAgentMap_Begin(&beg2, arg0 + 0x5D34);
+    FreeAgentMap_Begin(&beg2, (u8 *)&((WinterFreeAgents *)arg0)->vtable + OFFSET_OF(WinterFreeAgents, obj5D34));
     fn_1_5F1ED8(&it, &beg2);
-    for (; FreeAgentMap_End(&end2, arg0 + 0x5D34), FreeAgentMapIter_AreDifferent(&it, &end2); FreeAgentMapIter_Next(&it)) {
+    for (; FreeAgentMap_End(&end2, arg0 + OFFSET_OF(WinterFreeAgents, obj5D34)), FreeAgentMapIter_AreDifferent(&it, &end2); FreeAgentMapIter_Next(&it)) {
         i = *(u16 *)(FreeAgentMapIter_GetNode((s32 *)&it) + 0x10);
         s32 f = *(s32 *)(FreeAgentMapIter_GetNode((s32 *)&it) + 0x18);
         if (f == 0x2C) f = 0x20;
         PlayerMover_AfterMove(r30, i, f);
     }
-    FreeAgentMap_Begin(&beg3, arg0 + 0x5D34);
+    FreeAgentMap_Begin(&beg3, arg0 + OFFSET_OF(WinterFreeAgents, obj5D34));
     fn_1_5F1ED8(&it, &beg3);
-    for (; FreeAgentMap_End(&end3, arg0 + 0x5D34), FreeAgentMapIter_AreDifferent(&it, &end3); FreeAgentMapIter_Next(&it)) {
+    for (; FreeAgentMap_End(&end3, arg0 + OFFSET_OF(WinterFreeAgents, obj5D34)), FreeAgentMapIter_AreDifferent(&it, &end3); FreeAgentMapIter_Next(&it)) {
         i = *(u16 *)(FreeAgentMapIter_GetNode((s32 *)&it) + 0x10);
         s32 f = *(s32 *)(FreeAgentMapIter_GetNode((s32 *)&it) + 0x18);
         if (f == 0x2C) f = 0x20;
@@ -930,12 +947,12 @@ extern "C" void WinterFreeAgents_EndDay(u8 *arg0) {
     }
     n = (s32)Season_GetUserTeam();
     i = 0;
-    for (FreeAgentMap_Begin(&it, ((WinterFreeAgents *)arg0)->obj5D34); FreeAgentMap_End(&end, arg0 + 0x5D34), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
+    for (FreeAgentMap_Begin(&it, ((WinterFreeAgents *)arg0)->obj5D34); FreeAgentMap_End(&end, arg0 + OFFSET_OF(WinterFreeAgents, obj5D34)), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
         if (n == *(s32 *)(FreeAgentMapIter_GetNode((s32 *)&it) + 0x18)) {
             i++;
         }
     }
-    if (MarketMap_IsEmpty(arg0 + 0x5D34) == 0) {
+    if (MarketMap_IsEmpty((u8 *)&((WinterFreeAgents *)arg0)->vtable + OFFSET_OF(WinterFreeAgents, obj5D34)) == 0) {
         msg = 0;
         if (i == 0) {
             msg = ((MsgMgr5F1EE4 *)SeasonMessage_GetQueue())->vf08(SEV_FA_01, 0);
@@ -945,9 +962,9 @@ extern "C" void WinterFreeAgents_EndDay(u8 *arg0) {
         }
         if (msg != 0) {
             PlayerScoreList_Create(players);
-            FreeAgentMap_Begin(&beg, arg0 + 0x5D34);
+            FreeAgentMap_Begin(&beg, arg0 + OFFSET_OF(WinterFreeAgents, obj5D34));
             fn_1_5F1ED8(&it, &beg);
-            for (; FreeAgentMap_End(&end2, arg0 + 0x5D34), FreeAgentMapIter_AreDifferent(&it, &end2); FreeAgentMapIter_Next(&it)) {
+            for (; FreeAgentMap_End(&end2, arg0 + OFFSET_OF(WinterFreeAgents, obj5D34)), FreeAgentMapIter_AreDifferent(&it, &end2); FreeAgentMapIter_Next(&it)) {
                 u16 id = *(u16 *)FreeAgentMapIter_GetNode((s32 *)&it);
                 PlayerScoreList_Add(players, PlayerScoreEntry_Init(info, id, 0));
             }
@@ -957,8 +974,8 @@ extern "C" void WinterFreeAgents_EndDay(u8 *arg0) {
             n = PlayerRanking_GetCount(sorter);
             for (i = 0; i < n && i < 6; i++) {
                 key = PlayerRanking_GetPlayer(sorter, i);
-                FreeAgentMap_Find(&found, arg0 + 0x5D34, &key);
-                FreeAgentMap_End(&end3, arg0 + 0x5D34);
+                FreeAgentMap_Find(&found, arg0 + OFFSET_OF(WinterFreeAgents, obj5D34), &key);
+                FreeAgentMap_End(&end3, arg0 + OFFSET_OF(WinterFreeAgents, obj5D34));
                 if (FreeAgentMapIter_AreSame(&found, &end3) == 0) {
                     AwardEntry_InitPlayerEntry(item);
                     SeasonPlayerRecord_SetPlayerId(item, (void *)key);
@@ -1028,8 +1045,8 @@ int PlayerRecordList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((PlayerRecordList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((PlayerRecordList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((PlayerRecordList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((PlayerRecordList *)arg0)->obj10;
     *(void **)((char *)((PlayerRecordList *)arg0)->unk18 + 4) = node;
     ((PlayerRecordList *)arg0)->unk18 = node;
     ((PlayerRecordList *)arg0)->unk8 += 1;
@@ -1156,9 +1173,13 @@ void PlayerMover_Free(void) {
     gPlayerMover = 0;
 }
 
+typedef struct PlayerMover {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ u8 obj10[0x4];
+} PlayerMover;
 void *PlayerMover_Init(void *arg0) {
     SlotMap_Create(arg0);
-    SlotMap_Create((u8 *)arg0 + 0x10);
+    SlotMap_Create(((PlayerMover *)arg0)->obj10);
     SlotMap_Clear(arg0);
     return arg0;
 }
@@ -1166,7 +1187,7 @@ void *PlayerMover_Init(void *arg0) {
 void *PlayerMover_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         SlotMap_Clear(arg0);
-        SlotMap_Destroy((u8 *)arg0 + 0x10, -1);
+        SlotMap_Destroy(((PlayerMover *)arg0)->obj10, -1);
         SlotMap_Destroy(arg0, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1214,13 +1235,13 @@ int PlayerMover_TakeOut(void *arg0, s32 arg1, s32 arg2) {
 
 /* Writes in a roster slot which team the player belongs to. */
 void Roster_SetSlotTeam(void *arg0, int arg1) {
-    struct { u32 b0 : 18; u32 b18 : 8; u32 rest : 6; } *p = arg0;
-    p->b18 = arg1;
+    RosterSlot *p = arg0;
+    p->team = arg1;
 }
 
 void Roster_SetSlotUniformNumber(void *arg0, int arg1) {
-    struct { u32 unk0; u32 b0 : 12; u32 rest : 20; } *p = arg0;
-    p->b0 = arg1;
+    RosterSlot *p = arg0;
+    p->uniformNumber = arg1;
 }
 
 int SlotMap_AreSame(void *arg0, void *arg1);
@@ -1709,29 +1730,29 @@ void *SeasonSaveReader_Init(void *arg0, void *arg1, void *arg2) {
     u8 *p;
     u8 *q;
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_153E48);
-    *(void **)((u8 *)arg0 + 0x44) = arg1;
-    *(void **)((u8 *)arg0 + 0x48) = arg2;
-    *(u32 *)((u8 *)arg0 + 0x4C) = 0;
-    *((u8 *)arg0 + 0x50) = 0;
-    *((u8 *)arg0 + 0x51) = 0;
-    *((u8 *)arg0 + 0x55) = 0;
-    *((u8 *)arg0 + 0x56) = 0;
-    *((u8 *)arg0 + 0x57) = 0;
-    *(u32 *)((u8 *)arg0 + 0x60) = 0;
-    *(u32 *)((u8 *)arg0 + 0x64) = 0;
-    p = (u8 *)arg0 + 0x68;
+    ((SeasonSaveReader *)arg0)->vtable = ((u8 *)lbl_1_data_153E48);
+    *(void * *)&((SeasonSaveReader *)arg0)->unk44 = arg1;
+    *(void * *)&((SeasonSaveReader *)arg0)->unk48 = arg2;
+    *(u32 *)&((SeasonSaveReader *)arg0)->unk4C = 0;
+    *((u8 *)&((SeasonSaveReader *)arg0)->unk50) = 0;
+    *((u8 *)&((SeasonSaveReader *)arg0)->unk51) = 0;
+    *((u8 *)&((SeasonSaveReader *)arg0)->unk55) = 0;
+    *((u8 *)&((SeasonSaveReader *)arg0)->unk56) = 0;
+    *((u8 *)&((SeasonSaveReader *)arg0)->unk57) = 0;
+    *(u32 *)&((SeasonSaveReader *)arg0)->unk60 = 0;
+    *(u32 *)&((SeasonSaveReader *)arg0)->unk64 = 0;
+    p = ((SeasonSaveReader *)arg0)->obj68;
     do {
         SeasonSaveSummary_Clear((Unk5F36E4 *)p);
         p += 0x60;
-    } while (p < (u8 *)arg0 + 0x188);
-    q = (u8 *)arg0 + 0x188;
+    } while (p < ((SeasonSaveReader *)arg0)->obj188);
+    q = ((SeasonSaveReader *)arg0)->obj188;
     do {
         LifeSaveSummary_Clear(q);
         q += 0xBC;
-    } while (q < (u8 *)arg0 + 0x3BC);
+    } while (q < (u8 *)arg0 + OFFSET_OF(SeasonSaveReader, slotSavePort));
     ((struct Obj5F3620 *)arg0)->unk3BC = 0;
-    memset((u8 *)arg0 + 0x52, 0, 3);
+    memset((u8 *)&((SeasonSaveReader *)arg0)->unk52, 0, 3);
     SeasonSaveReader_ClearSummaries(arg0);
     return arg0;
 }
@@ -1781,7 +1802,7 @@ void* SeasonSaveReader_Destroy(void* arg0, int arg1) {
 void SeasonSaveReader_Start(u8 *arg0) {
     void *p;
     if (((SeasonSaveReader *)arg0)->unk44 == 0) {
-        *(s32 *)(arg0 + 0x3BC) = SlotSavePort_New(arg0, 1, 0);
+        *(s32 *)&((SeasonSaveReader *)arg0)->slotSavePort = SlotSavePort_New(arg0, 1, 0);
         if (((SeasonSaveReader *)arg0)->unk48 == 1) {
             p = Memory_New(0x119888);
             if (p != 0) {
@@ -1790,7 +1811,7 @@ void SeasonSaveReader_Start(u8 *arg0) {
             ((SeasonSaveReader *)arg0)->unk60 = p;
         }
     } else if (((SeasonSaveReader *)arg0)->unk44 == 1) {
-        *(s32 *)(arg0 + 0x3BC) = SlotSavePort_New(arg0, 2, 0);
+        *(s32 *)&((SeasonSaveReader *)arg0)->slotSavePort = SlotSavePort_New(arg0, 2, 0);
         if (((SeasonSaveReader *)arg0)->unk48 == 1) {
             p = Memory_New(0xF2264);
             if (p != 0) {
@@ -1802,9 +1823,13 @@ void SeasonSaveReader_Start(u8 *arg0) {
     SeasonSaveReader_SetStep(arg0, 0xD);
 }
 
+typedef struct SeasonSaveBlock {
+    /* 0000 */ u8 pad0[0x60];
+    /* 0060 */ u8 obj60[0x4];
+} SeasonSaveBlock;
 void *SeasonSaveBlock_Init(u8 *arg0) {
     SeasonSaveSummary_Clear((Unk5F36E4 *)arg0);
-    SeasonData_Clear(arg0 + 0x60);
+    SeasonData_Clear(((SeasonSaveBlock *)arg0)->obj60);
     return arg0;
 }
 
@@ -1844,19 +1869,7 @@ Unk5F3978 *SeasonState_Init(Unk5F3978 *arg0) {
     return arg0;
 }
 
-typedef struct SeasonUserData {
-    /* 0000 */ u8 pad0[0xD];
-    /* 000D */ u8 objD[0x22];
-    /* 002F */ u8 obj2F[0x1];
-    /* 0030 */ s32 unk30;
-    /* 0034 */ s32 unk34;
-    /* 0038 */ s32 unk38;
-    /* 003C */ u8 pad3C[0x500];
-    /* 053C */ u8 unk53C;
-    /* 053D */ u8 pad53D[0x3];
-    /* 0540 */ u8 obj540[0x3F4];
-    /* 0934 */ u8 obj934[0x4];
-} SeasonUserData;
+#include "game/season/season_user_data_data.h"
 void *SeasonUserData_Init(u8 *arg0) {
     u8 *end;
     u8 *p;
@@ -1935,7 +1948,7 @@ void fn_1_5F3B54(u32 *raw) {
 
 void *SeasonData_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        SeasonUserData_Destroy((u8 *)arg0 + 0x47EA4, -1);
+        SeasonUserData_Destroy((u8 *)&((SeasonData *)arg0)->state.messagesShown[9], -1);
         SeasonData_DestroyLeague(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1948,9 +1961,13 @@ void *LifeData_ClearCareer(void *);
 void *SeasonSaveBlock_Destroy(void *, int);
 void *LifeSaveBlock_Destroy(void *, int);
 
+typedef struct LifeSaveBlock {
+    /* 0000 */ u8 pad0[0xBC];
+    /* 00BC */ u8 objBC[0x4];
+} LifeSaveBlock;
 void *LifeSaveBlock_Init(u8 *arg0) {
     LifeSaveSummary_Clear(arg0);
-    LifeData_ClearCareer(arg0 + 0xBC);
+    LifeData_ClearCareer(((LifeSaveBlock *)arg0)->objBC);
     return arg0;
 }
 
@@ -1967,7 +1984,7 @@ void SeasonSaveReader_Release(u8 *arg0) {
 
 void *SeasonSaveBlock_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        SeasonData_Destroy((char *)arg0 + 0x60, -1);
+        SeasonData_Destroy(((SeasonSaveBlock *)arg0)->obj60, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -1977,7 +1994,7 @@ void *SeasonSaveBlock_Destroy(void *arg0, int arg1) {
 
 void *LifeSaveBlock_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        LifeData_DestroyCareer((char *)arg0 + 0xBC, -1);
+        LifeData_DestroyCareer(((LifeSaveBlock *)arg0)->objBC, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -2022,7 +2039,7 @@ extern void SeasonSaveReader_CopyStep(void *, Unk5F3E24_Entry *);
 extern void SeasonSaveReader_UpdateSlotStates();
 
 u8 *SeasonSaveReader_GetSeasonSummary(u8 *arg0, s32 arg1) {
-    return arg0 + arg1 * 0x60 + 0x68;
+    return ((SeasonSaveReader *)arg0)->obj68 + arg1 * 0x60;
 }
 
 void *SeasonSaveReader_GetSeasonBlock(void *arg0) {
@@ -2030,7 +2047,7 @@ void *SeasonSaveReader_GetSeasonBlock(void *arg0) {
 }
 
 u8 *SeasonSaveReader_GetLifeSummary(u8 *arg0, s32 arg1) {
-    return arg0 + arg1 * 0xBC + 0x188;
+    return ((SeasonSaveReader *)arg0)->obj188 + arg1 * 0xBC;
 }
 
 void *SeasonSaveReader_GetLifeBlock(void *arg0) {
@@ -2051,7 +2068,7 @@ void SeasonSaveReader_SetStep(void *arg0, s32 arg1) {
 }
 
 void SeasonSaveReader_CopyStep(void *__restrict arg0, Unk5F3E24_Entry *__restrict arg1) {
-    s32 *dst = (s32 *)((u8 *)arg0 + 0x38);
+    s32 *dst = (s32 *)((SeasonSaveReader *)arg0)->obj38;
     s32 *src = (s32 *)arg1;
     dst[0] = src[0];
     dst[1] = src[1];
@@ -2100,17 +2117,17 @@ void SeasonSaveReader_StepReadSummaries(u8 *arg0) {
     if (SavePort_IsBusy(((SeasonSaveReader *)arg0)->slotSavePort) == 0) {
         SeasonSaveReader_ClearSummaries(arg0);
         if (((SeasonSaveReader *)arg0)->unk44 == 0) {
-            SlotSavePort_StartSummaryRead(((SeasonSaveReader *)arg0)->slotSavePort, arg0 + 0x68, arg0 + 0xC8, arg0 + 0x128, 0x60);
+            SlotSavePort_StartSummaryRead(((SeasonSaveReader *)arg0)->slotSavePort, ((SeasonSaveReader *)arg0)->obj68, ((SeasonSaveReader *)arg0)->objC8, ((SeasonSaveReader *)arg0)->obj128, 0x60);
         } else if (((SeasonSaveReader *)arg0)->unk44 == 1) {
-            SlotSavePort_StartSummaryRead(((SeasonSaveReader *)arg0)->slotSavePort, arg0 + 0x188, arg0 + 0x244, arg0 + 0x300, 0xBC);
+            SlotSavePort_StartSummaryRead(((SeasonSaveReader *)arg0)->slotSavePort, ((SeasonSaveReader *)arg0)->obj188, ((SeasonSaveReader *)arg0)->obj244, ((SeasonSaveReader *)arg0)->obj300, 0xBC);
         }
         SeasonSaveReader_SetStep(arg0, 5);
     }
 }
 
 void SeasonSaveReader_ClearSummaries(u8 *arg0) {
-    memset(arg0 + 0x68, 0, 0x120);
-    memset(arg0 + 0x188, 0, 0x234);
+    memset(((SeasonSaveReader *)arg0)->obj68, 0, 0x120);
+    memset(((SeasonSaveReader *)arg0)->obj188, 0, 0x234);
 }
 void SeasonSaveReader_StepEndSummaries(u8 *self) {
     void NandSavePort_StartCheck(void *);
@@ -2215,9 +2232,9 @@ void SeasonSaveReader_StepWrite(u8 *arg0) {
     SavePort_GetResult(((SeasonSaveReader *)arg0)->slotSavePort);
     if (SavePort_IsBusy(((SeasonSaveReader *)arg0)->slotSavePort) == 0) {
         if (((SeasonSaveReader *)arg0)->unk44 == 0) {
-            SlotSavePort_StartWrite(((SeasonSaveReader *)arg0)->slotSavePort, ((SeasonSaveReader *)arg0)->unk4C, (void *)(*(s32 *)(arg0 + 0x60)), 0x119888);
+            SlotSavePort_StartWrite(((SeasonSaveReader *)arg0)->slotSavePort, ((SeasonSaveReader *)arg0)->unk4C, (void *)(((s32)((SeasonSaveReader *)arg0)->unk60)), 0x119888);
         } else if (((SeasonSaveReader *)arg0)->unk44 == 1) {
-            SlotSavePort_StartWrite(((SeasonSaveReader *)arg0)->slotSavePort, ((SeasonSaveReader *)arg0)->unk4C, (void *)(*(s32 *)(arg0 + 0x64)), 0xF2264);
+            SlotSavePort_StartWrite(((SeasonSaveReader *)arg0)->slotSavePort, ((SeasonSaveReader *)arg0)->unk4C, (void *)(((s32)((SeasonSaveReader *)arg0)->unk64)), 0xF2264);
         }
         SeasonSaveReader_SetStep(arg0, 9);
     }
@@ -2275,9 +2292,9 @@ void SeasonSaveReader_StepRead(u8 *arg0) {
     SavePort_GetResult(((SeasonSaveReader *)arg0)->slotSavePort);
     if (SavePort_IsBusy(((SeasonSaveReader *)arg0)->slotSavePort) == 0) {
         if (((SeasonSaveReader *)arg0)->unk44 == 0) {
-            SlotSavePort_StartRead(((SeasonSaveReader *)arg0)->slotSavePort, ((SeasonSaveReader *)arg0)->unk4C, (void *)(*(s32 *)(arg0 + 0x60)), 0x119888);
+            SlotSavePort_StartRead(((SeasonSaveReader *)arg0)->slotSavePort, ((SeasonSaveReader *)arg0)->unk4C, (void *)(((s32)((SeasonSaveReader *)arg0)->unk60)), 0x119888);
         } else if (((SeasonSaveReader *)arg0)->unk44 == 1) {
-            SlotSavePort_StartRead(((SeasonSaveReader *)arg0)->slotSavePort, ((SeasonSaveReader *)arg0)->unk4C, (void *)(*(s32 *)(arg0 + 0x64)), 0xF2264);
+            SlotSavePort_StartRead(((SeasonSaveReader *)arg0)->slotSavePort, ((SeasonSaveReader *)arg0)->unk4C, (void *)(((s32)((SeasonSaveReader *)arg0)->unk64)), 0xF2264);
         }
         SeasonSaveReader_SetStep(arg0, 0xC);
     }
@@ -2365,6 +2382,11 @@ typedef struct D5F47E4 { u32 e : 7; u32 f : 7; u32 s : 18; } D5F47E4;
 typedef struct SeasonSave {
     /* 0000 */ u8 pad0[0x44];
     /* 0044 */ s32 unk44;
+    /* 0048 */ u8 pad48[0x40];
+    /* 0088 */ u8 obj88[0x4];
+    /* 008C */ u8 obj8C[0x100];
+    /* 018C */ u8 obj18C[0x4];
+    /* 0190 */ u8 obj190[0x4];
 } SeasonSave;
 extern "C" void SeasonSave_CompareThree(void *self, s32 *a, s32 *b, s32 *c);
 /* Finds the newest of the three saved seasons. */
@@ -2377,7 +2399,7 @@ extern "C" s32 SeasonSave_FindNewest(u8 *self) {
         if (self[0x52 + i] == 0) {
             skip[i] = 1;
         } else if (((SeasonSave *)self)->unk44 == 0) {
-            A5F47E4 *q = (A5F47E4 *)(self + 0x88 + i * 0x60);
+            A5F47E4 *q = (A5F47E4 *)(((SeasonSave *)self)->obj88 + i * 0x60);
             v[i][0] = q->a;
             v[i][1] = q->b;
             v[i][2] = q->c;
@@ -2385,7 +2407,7 @@ extern "C" s32 SeasonSave_FindNewest(u8 *self) {
             v[i][4] = ((C5F47E4 *)(self + 0x8C + i * 0x60))->e;
             v[i][5] = ((C5F47E4 *)(self + 0x8C + i * 0x60))->f;
         } else if (((SeasonSave *)self)->unk44 == 1) {
-            B5F47E4 *q = (B5F47E4 *)(self + 0x18C + i * 0xBC);
+            B5F47E4 *q = (B5F47E4 *)(((SeasonSave *)self)->obj18C + i * 0xBC);
             v[i][0] = q->a;
             v[i][1] = q->b;
             v[i][2] = q->c;

@@ -1,5 +1,6 @@
 /* DressedFieldModel and FieldModel. Code from 0x319C4C to 0x319FF0 of ovl_main. */
 #include "common.h"
+#include "game/model/field_model_data.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/memory.h"
@@ -882,7 +883,7 @@ void FieldModel_SetPlayer(void *o, s32 n, s32 a, u8 *p) {
     } else if (p != 0) {
         Look_DressForMatch(o, p, a);
     }
-    *(s32 *)((u8 *)o + 0x1C1C) = n;
+    ((DressedFieldModel *)o)->kind = n;
     if (p != 0) {
         if (n == 1 || n == 4) {
             if (p[0x70] == 2) {
@@ -916,16 +917,16 @@ void FieldModel_SetPlayer(void *o, s32 n, s32 a, u8 *p) {
 
 /* Gives a character of the scenes a motion taken from a file. */
 void DressedFieldModel_SetClip(u8 *arg0, s32 file, s32 offset) {
-    Anim_SetMotion(arg0 + 0x250, file, offset, 0, 2);
-    *(s32 *)(arg0 + 0x1C20) = 0;
+    Anim_SetMotion(&((DressedFieldModel *)arg0)->model.model.anim, file, offset, 0, 2);
+    ((DressedFieldModel *)arg0)->motion = 0;
 }
 
 /* Gives a character of the scenes one of the numbered motions. */
 void DressedFieldModel_SetMotion(void *arg0, void *arg1) {
     s32 a = (s32)MotionClips_GetEntry((s32)arg1);
     s32 b = MotionClips_GetFile();
-    Anim_SetMotion((u8 *)arg0 + 0x250, b, a, 0, 2);
-    *(void **)((u8 *)arg0 + 0x1C20) = arg1;
+    Anim_SetMotion(&((DressedFieldModel *)arg0)->model.model.anim, b, a, 0, 2);
+    *(void * *)&((DressedFieldModel *)arg0)->motion = arg1;
 }
 
 extern void Anim_UpdateBlend();
@@ -937,15 +938,15 @@ void fn_1_319FC0(u8 *arg0) {
 
 /* Moves the motion of a character of the scenes on and tells whether it has ended. */
 s32 DressedFieldModel_AdvanceMotion(u8 *arg0, int arg1, f32 arg2) {
-    return Anim_Advance(arg0 + 0x250, arg1, 0, 2, arg2);
+    return Anim_Advance(&((DressedFieldModel *)arg0)->model.model.anim, arg1, 0, 2, arg2);
 }
 
 /* Tells how many frames the motion of a character of the scenes lasts. */
 s32 DressedFieldModel_GetMotionLength(u8 *arg0) {
-    return Anim_GetLength(arg0 + 0x250, 0, 2);
+    return Anim_GetLength(&((DressedFieldModel *)arg0)->model.model.anim, 0, 2);
 }
 
 extern void Anim_SetMirrored(void *);
 void fn_1_319FE8(u8 *arg0, s32 arg1) {
-    Anim_SetMirrored(arg0 + 0x250);
+    Anim_SetMirrored(&((DressedFieldModel *)arg0)->model.model.anim);
 }

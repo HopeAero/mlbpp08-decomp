@@ -21,26 +21,10 @@
 #include "game/quick_play/mini_match.h"
 #include "game/ui/batter_grade_row.h"
 #include "engine/file/file_data.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
 
-/* Effect: 0x118 bytes. */
-typedef struct Effect {
-    u8 pad0[0x38];
-    /* 038 */ s32 archive;
-    /* 03C */ u8 pooled;
-    u8 pad3D[0x33];
-    /* 070 */ s32 unk70;
-    u8 pad74[0x54];
-    /* 0C8 */ s32 sparkNext;
-    u8 padCC[0x10];
-    /* 0DC */ s32 burstNext;
-    u8 padE0[0x10];
-    /* 0F0 */ s32 unkF0;
-    /* 0F4 */ s32 unkF4;
-    /* 0F8 */ s32 unkF8;
-    /* 0FC */ s32 unkFC;
-    u8 pad100[0x14];
-    /* 114 */ s32 unk114;
-} Effect;
+#include "game/match/effect_data.h"
 
 static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
     dst->a = src->a;
@@ -175,13 +159,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
@@ -1107,7 +1091,7 @@ void Effect_SetParent(void *arg0, void *arg1) {
 
 /* Tells whether effects such as dust may be shown now. */
 s32 Effect_AreEnabled(void) {
-    if (((MatchState *)gMatch)->unk22 != 0 && ((u8 *)gGameState)[0xD] != 3) {
+    if (((MatchState *)gMatch)->menuTeam != 0 && ((GameState *)gGameState)->mode != 3) {
         return 0;
     }
     return 1;
@@ -1738,7 +1722,7 @@ extern "C" void Effect_ShowOverFielder(void *arg0, s32 arg1) {
     f32 *b;
     Vt31D254 *obj;
     u8 *e;
-    *((u8 *)gField + 0x2FE4) = arg1 + 1;
+    ((FieldPlay *)gField)->unk2FE4 = arg1 + 1;
     p = FlipSprite_Create(arg0);
     if (p != NULL) {
         FlipSprite_Load(p, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001CEE0, 0, ((Effect *)arg0)->unk114);
@@ -2014,7 +1998,7 @@ extern "C" s32 Effect_SwingPressure(void *arg0) {
     extern u16 lbl_1_bss_11FEC[];
     f32 *spin = FlipSprite_GetWork(arg0);
     Vt31D254 *model = (Vt31D254 *)FlipSprite_GetModelNode(arg0);
-    if (gAtBat[0x375D8] != 0) {
+    if (((AtBatState *)gAtBat)->view != 0) {
         if (model) {
             model->vf10(0);
         }
@@ -2038,7 +2022,7 @@ extern "C" s32 Effect_SwingPressure(void *arg0) {
     if ((u8)AtBatScene_IsPitcherReacting(AtBatScene_Get()) == 0) {
         return 0;
     }
-    if (gAtBat[0x37713] == 0) {
+    if (((AtBatState *)gAtBat)->pressure == 0) {
         return 0;
     }
     return 1;
@@ -2051,7 +2035,7 @@ extern "C" s32 Effect_SwingHeavyPressure(void *arg0) {
     extern u16 lbl_1_bss_11FEC[];
     f32 *spin = FlipSprite_GetWork(arg0);
     Vt31D254 *model = (Vt31D254 *)FlipSprite_GetModelNode(arg0);
-    if (gAtBat[0x375D8] != 0) {
+    if (((AtBatState *)gAtBat)->view != 0) {
         if (model) {
             model->vf10(0);
         }
@@ -2075,7 +2059,7 @@ extern "C" s32 Effect_SwingHeavyPressure(void *arg0) {
     if ((u8)AtBatScene_IsPitcherReacting(AtBatScene_Get()) == 0) {
         return 0;
     }
-    if (gAtBat[0x37713] == 0) {
+    if (((AtBatState *)gAtBat)->pressure == 0) {
         return 0;
     }
     return 1;

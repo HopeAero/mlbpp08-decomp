@@ -1,5 +1,6 @@
 /* LifeItemIcon, LifeItem and LifeEquipment. Code from 0x493A1C to 0x494C68 of ovl_main. */
 #include "common.h"
+#include "game/life/life_item_icon_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -601,26 +602,16 @@ typedef struct { s32 n; s32 *p; } P493FB8;
 static s32 dimTex493 = 0x40006734;
 static s32 frameTex493 = 0x400066C8;
 static s32 iconPos493 = 0x40000084;
-typedef struct LifeItemIcon {
-    /* 0000 */ u8 pad0[0xF4];
-    /* 00F4 */ s32 unkF4;
-    /* 00F8 */ void *unkF8;
-    /* 00FC */ s32 unkFC;
-    /* 0100 */ s32 unk100;
-    /* 0104 */ u8 pad104[0xC];
-    /* 0110 */ u8 unk110;
-    /* 0111 */ u8 obj111[0x4];
-} LifeItemIcon;
 /* Gives the picture of an article of MLB Life its starting values. */
 void *LifeItemIcon_Create(void *arg0) {
     Picture_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13C494);
     ((LifeItemIcon *)arg0)->unkF4 = 0;
-    *(s32 *)((u8 *)&((LifeItemIcon *)arg0)->unkF8) = 0;
+    *(s32 *)((u8 *)&((LifeItemIcon *)arg0)->numberText) = 0;
     ((LifeItemIcon *)arg0)->unkFC = 0;
     ((LifeItemIcon *)arg0)->unk100 = 0;
     *((u8 *)&((LifeItemIcon *)arg0)->unk110) = 1;
-    *(((LifeItemIcon *)arg0)->obj111) = 1;
+    *((&((LifeItemIcon *)arg0)->unk111)) = 1;
     return arg0;
 }
 
@@ -638,12 +629,12 @@ extern "C" void *LifeItemIcon_Destroy(void *arg0, s32 arg1) {
             }
             ((LifeItemIcon *)p)->unkF4 = 0;
         }
-        o = ((VObj483D20 *)((LifeItemIcon *)p)->unkF8);
+        o = ((VObj483D20 *)((LifeItemIcon *)p)->numberText);
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(s32 *)((u8 *)&((LifeItemIcon *)p)->unkF8) = 0;
+            *(s32 *)((u8 *)&((LifeItemIcon *)p)->numberText) = 0;
         }
         o = *(VObj483D20 **)((u8 *)&((LifeItemIcon *)p)->unk100);
         if (o != 0) {
@@ -677,13 +668,13 @@ extern "C" void LifeItemIcon_Build(void *arg0) {
     o = (VObj493B94 *)Picture_AddEmpty(arg0);
     *(VObj493B94 **)((u8 *)&((LifeItemIcon *)p)->unk100) = o;
     o->vf10(0);
-    ((LifeItemIcon *)p)->unkF8 = NumberText_Create(arg0, 0xE, 2);
-    ((void (*)(void *, s32))Pane_SetRoot)(((LifeItemIcon *)p)->unkF8, 0);
-    (((VObj493B94 *)((LifeItemIcon *)p)->unkF8))->vf10(0);
-    NumberText_SetAlign(((LifeItemIcon *)p)->unkF8, 1);
+    ((LifeItemIcon *)p)->numberText = NumberText_Create(arg0, 0xE, 2);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeItemIcon *)p)->numberText, 0);
+    (((VObj493B94 *)((LifeItemIcon *)p)->numberText))->vf10(0);
+    NumberText_SetAlign(((LifeItemIcon *)p)->numberText, 1);
     {
         s16 *pos = Layout_GetPlace(FILE_mylife_item, iconPos493);
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeItemIcon *)p)->unkF8, pos[0], pos[1]);
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeItemIcon *)p)->numberText, pos[0], pos[1]);
     }
     o = (VObj493B94 *)Picture_AddEmpty(arg0);
     *(VObj493B94 **)((u8 *)&((LifeItemIcon *)p)->unkFC) = o;
@@ -836,21 +827,26 @@ void LifeItemIcon_SetOwnItem(S493FB8 *self, D493FB8 *d)
 #pragma cplusplus on
 /* Writes the number of uses on the picture of an article. */
 extern "C" void LifeItemIcon_SetUses(u8 *arg0, s32 arg1) {
-    NumberText_SetValue(((LifeItemIcon *)arg0)->unkF8, arg1, 1, 0);
+    NumberText_SetValue(((LifeItemIcon *)arg0)->numberText, arg1, 1, 0);
 }
 /* Shows or hides the number of uses of an article. */
 extern "C" void LifeItemIcon_SetUsesVisible(u8 *arg0, u8 arg1) {
-    ((VObj3C *)((LifeItemIcon *)arg0)->unkF8)->vf10();
+    ((VObj3C *)((LifeItemIcon *)arg0)->numberText)->vf10();
     ((LifeItemIcon *)arg0)->unk110 = arg1;
 }
 /* Shows or hides the frame over the picture of an article. */
 extern "C" void LifeItemIcon_SetFrameVisible(u8 *arg0) {
     ((VObj3C *)*(void **)((u8 *)&((LifeItemIcon *)arg0)->unkFC))->vf10();
 }
+typedef struct LifeItem {
+    /* 00 */ u16 unk0;
+    /* 02 */ u16 unk2;
+} LifeItem;
+
 #pragma cplusplus reset
 /* Tells if one article goes after another when they are put in order; empty places go last. */
 int LifeItem_IsAfter(void *arg0_, void *arg1_) {
-    u16 a = *(u16 *)arg0_;
+    u16 a = ((LifeItem *)arg0_)->unk0;
     u16 b = *(u16 *)arg1_;
     if (a == 0) {
         a = a + 0xD3;
@@ -866,7 +862,7 @@ s32 LifeItem_TakeMedicine(u8 *self)
     u32 Math_GetSmallerUnsigned(u32 a, u32 b);
     s32 r = 0;
     s32 flag;
-    u16 kind = *(u16 *)self;
+    u16 kind = ((LifeItem *)self)->unk0;
     s32 a;
     s32 n;
 
@@ -1031,8 +1027,8 @@ void LifeHome_SortItems(void) {
 /* Copies one article with its uses. */
 void LifeItem_Copy(void *__restrict dst, void *__restrict src)
 {
-    ((u16 *)dst)[0] = ((u16 *)src)[0];
-    ((u16 *)dst)[1] = ((u16 *)src)[1];
+    ((LifeItem *)dst)->unk0 = ((LifeItem *)src)->unk0;
+    ((LifeItem *)dst)->unk2 = ((LifeItem *)src)->unk2;
 }
 
 #pragma use_lmw_stmw off

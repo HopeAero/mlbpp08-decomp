@@ -1,5 +1,7 @@
 /* SuccessItem, SuccessItemMenu and Success. Code from 0x1EC2B8 to 0x1EE4BC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"
@@ -415,13 +417,13 @@ extern "C" void *SuccessItemMenu_Create(Obj1EA *obj, void *arg1, s32 arg2) {
     u8 *arg0 = (u8 *)obj;
     SuccessWindow_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_50598);
-    *(void **)(arg0 + 0x5C) = arg1;
+    ((SuccessItemMenu *)arg0)->unk5C = arg1;
     if (arg2 == 0) {
         arg2 = 1;
     }
-    *(s32 *)(arg0 + 0x64) = arg2;
-    arg0[0xF3] = 0;
-    arg0[0xF4] = 0;
+    ((SuccessItemMenu *)arg0)->unk64 = arg2;
+    ((SuccessItemMenu *)arg0)->unkF3 = 0;
+    ((SuccessItemMenu *)arg0)->unkF4 = 0;
     SuccessItemMenu_Init(arg0);
     obj->vf1C(0);
     return arg0;
@@ -466,7 +468,7 @@ extern "C" void SuccessItemMenu_Update(void *arg0) {
     extern int SuccessItemMenu_UpdateUse(Obj1EA *);
     extern int SuccessItemMenu_WaitExit(void *);
     extern int SuccessItemMenu_Finish(void *);
-    switch (((SuccessItemMenu *)arg0)->unk35) {
+    switch (*(s8 *)((u8 *)((SuccessItemMenu *)arg0) + 0x35)) {
     case 0:
         if ((u32)fn_1_1EC58C() == 1) ((MenuStateObj *)arg0)->vf1C(1);
         break;
@@ -509,10 +511,10 @@ extern "C" int SuccessItemMenu_UpdateUse(Obj1EA *obj) {
     u8 *arg0 = (u8 *)obj;
     u8 raw;
     s32 r = 0;
-    raw = arg0[0xF4];
+    raw = ((SuccessItemMenu *)arg0)->unkF4;
     if ((s8)raw != 0) {
-        if (!*(f32 *)(arg0 + 0xD0)) {
-            arg0[0xF4] = raw - 1;
+        if (!((SuccessItemMenu *)arg0)->unkD0) {
+            ((SuccessItemMenu *)arg0)->unkF4 = raw - 1;
             if ((s8)(u8)(raw - 1) == 0) {
                 r = 1;
             }
@@ -557,14 +559,14 @@ s32 SuccessItemMenu_ReadButtons(void * p_) {
     void SuccessItemMenu_MoveCursor(void *p, s32 arg1);
     s32 SuccessItemMenu_UseSelected(SuccessItemMenu *);
     u8 * p = (u8 *)p_;
-    if (*(s8 *)(p + 0xE4) != 0 || *(s8 *)(p + 0xEC) != 0 || *(f32 *)(p + 0xD0)) {
+    if ((s8)((SuccessItemMenu *)p)->unkE4 != 0 || ((SuccessItemMenu *)p)->unkEC != 0 || ((SuccessItemMenu *)p)->unkD0) {
         return 0;
     }
     if (Input_IsAcceptPressed(0) != 0) {
         return ((s32 (*)(void *))SuccessItemMenu_UseSelected)(p);
     }
     if (Input_IsCancelPressed(0) != 0) {
-        if (*(s32 *)(p + 0x64) == 2) {
+        if (((SuccessItemMenu *)p)->unk64 == 2) {
             if (((s32 (*)(void *))SuccessItem_CountBag)(lbl_1_bss_E850) < 12) {
                 Sound_Post(0x1002);
                 return -1;
@@ -572,13 +574,13 @@ s32 SuccessItemMenu_ReadButtons(void * p_) {
             Sound_Post(0x1003);
         } else {
             Sound_Post(0x1002);
-            if (*(s32 *)(p + 0x64) == 3) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = 0;
+            if (((SuccessItemMenu *)p)->unk64 == 3) {
+                ((SuccessState *)lbl_1_bss_BA58)->eventResult = 0;
             }
             return -1;
         }
     } else if (Input_IsDeletePressed(0) != 0) {
-        if (*(s32 *)(p + 0x64) != 3) {
+        if (((SuccessItemMenu *)p)->unk64 != 3) {
             if (((s32 (*)(void *, s32))SuccessItemMenu_DiscardSelected)(p, 1) == 1u) {
                 Sound_Post(0x1001);
             }
@@ -600,37 +602,37 @@ s32 SuccessItemMenu_ReadButtons(void * p_) {
 /* Moves the cursor over the two rows of six items. */
 extern "C" void SuccessItemMenu_MoveCursor(void *p, s32 arg1) {
     s8 *arg0 = (s8 *)p;
-    s32 old = arg0[0x40];
+    s32 old = *(s8 *)&((SuccessItemMenu *)arg0)->window.unk40;
     switch (arg1) {
     case 1:
-        arg0[0x40]++;
-        arg0[0x40] %= 12;
-        if (((u8 *)arg0 + arg0[0x40])[0xD8] == 0) {
-            arg0[0x40] = 0;
+        (*(s8 *)&((SuccessItemMenu *)arg0)->window.unk40)++;
+        *(s8 *)&((SuccessItemMenu *)arg0)->window.unk40 %= 12;
+        if (((u8 *)arg0 + (s8)((SuccessItemMenu *)arg0)->window.unk40)[0xD8] == 0) {
+            ((SuccessItemMenu *)arg0)->window.unk40 = 0;
         }
         break;
     case 2:
-        arg0[0x40]--;
-        if (arg0[0x40] < 0) {
-            arg0[0x40] = 11;
+        (*(s8 *)&((SuccessItemMenu *)arg0)->window.unk40)--;
+        if ((s8)((SuccessItemMenu *)arg0)->window.unk40 < 0) {
+            ((SuccessItemMenu *)arg0)->window.unk40 = 11;
         }
-        while (((u8 *)arg0 + arg0[0x40])[0xD8] == 0) {
-            arg0[0x40]--;
-            if (arg0[0x40] == 0) {
+        while (((u8 *)arg0 + (s8)((SuccessItemMenu *)arg0)->window.unk40)[0xD8] == 0) {
+            (*(s8 *)&((SuccessItemMenu *)arg0)->window.unk40)--;
+            if ((s8)((SuccessItemMenu *)arg0)->window.unk40 == 0) {
                 break;
             }
         }
         break;
     case 3:
     case 4:
-        arg0[0x40] += 6;
-        arg0[0x40] %= 12;
-        if (((u8 *)arg0 + arg0[0x40])[0xD8] == 0) {
-            arg0[0x40] = old;
+        *(s8 *)&((SuccessItemMenu *)arg0)->window.unk40 += 6;
+        *(s8 *)&((SuccessItemMenu *)arg0)->window.unk40 %= 12;
+        if (((u8 *)arg0 + (s8)((SuccessItemMenu *)arg0)->window.unk40)[0xD8] == 0) {
+            ((SuccessItemMenu *)arg0)->window.unk40 = old;
         }
         break;
     }
-    if (old != arg0[0x40]) {
+    if (old != (s8)((SuccessItemMenu *)arg0)->window.unk40) {
         Sound_Post(0x1000);
         ((Obj1EA *)p)->vf24();
         SuccessItemMenu_DrawDescription(arg0);
@@ -641,10 +643,10 @@ extern "C" void SuccessItemMenu_MoveCursor(void *p, s32 arg1) {
 extern "C" s32 SuccessItemMenu_UseSelected(SuccessItemMenu *self) {
     s32 result;
     s32 item;
-    if (self->unkD0 || (item = ((u8 *)self + (s8)self->unk40)[0xD8]) == 0) {
+    if (self->unkD0 || (item = ((u8 *)self + (s8)self->window.unk40)[0xD8]) == 0) {
         return 0;
     }
-    ((u8 *)self)[0xF3] = item;
+    self->unkF3 = item;
     switch (self->unk64) {
     case 0:
     case 1:
@@ -670,7 +672,7 @@ extern "C" s32 SuccessItemMenu_UseSelected(SuccessItemMenu *self) {
         if (SuccessItem_IsPresent((u8 *)self, self->unkF3) != 0) {
             self->unkF4 = 0x17;
             SuccessItemMenu_StartIconJump((u8 *)self);
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = self->unkF3;
+            ((SuccessState *)lbl_1_bss_BA58)->eventResult = self->unkF3;
             Sound_Post(0x1001);
         } else {
             Sound_Post(0x1003);
@@ -685,16 +687,16 @@ extern "C" s32 SuccessItemMenu_UseSelected(SuccessItemMenu *self) {
 /* Takes the item being pointed at out of the bag, asking first when it is thrown away. */
 s32 SuccessItemMenu_DiscardSelected(u8 *arg0, s32 arg1) {
     SuccessItemMenu *self = (SuccessItemMenu *)arg0;
-    if (self->unkD0 || ((u8 *)self + (s8)self->unk40)[0xD8] == 0) {
+    if (self->unkD0 || ((u8 *)self + (s8)self->window.unk40)[0xD8] == 0) {
         Sound_Post(0x1003);
         return 0;
     }
     if (arg1 != 0) {
         SuccessItemMenu_AskDiscard((u8 *)self);
     } else if ((s8)self->unk68 == 0) {
-        SuccessItem_RemoveBagPlace(lbl_1_bss_E850, (s8)self->unk40);
+        SuccessItem_RemoveBagPlace(lbl_1_bss_E850, (s8)self->window.unk40);
     } else {
-        SuccessItem_RemoveFromBag(lbl_1_bss_E850, ((u8 *)self + (s8)self->unk40)[0xD8]);
+        SuccessItem_RemoveFromBag(lbl_1_bss_E850, ((u8 *)self + (s8)self->window.unk40)[0xD8]);
     }
     return 1;
 }
@@ -875,10 +877,10 @@ s32 SuccessItem_Use(void *arg0, s32 id, s32 fl) {
 
 /* POWERIN: gives back a little vitality. */
 s32 SuccessItem_UsePowerin(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x64) == 4 || *(s16 *)(lbl_1_bss_BA58 + 0xE8) >= *(s16 *)(lbl_1_bss_BA58 + 0xEA)) {
+    if (((SuccessItemMenu *)arg0)->unk64 == 4 || ((SuccessState *)lbl_1_bss_BA58)->player.vitality >= ((SuccessState *)lbl_1_bss_BA58)->player.maxVitality) {
         return 0;
     }
-    if (arg0[0xF2] == 1) {
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
         return SuccessParam_AddVitality(lbl_1_bss_E854, 10);
     }
     return 1;
@@ -886,10 +888,10 @@ s32 SuccessItem_UsePowerin(u8 *arg0) {
 
 /* POWERIN DX: gives back more vitality. */
 s32 SuccessItem_UsePowerinDx(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x64) == 4 || *(s16 *)(lbl_1_bss_BA58 + 0xE8) >= *(s16 *)(lbl_1_bss_BA58 + 0xEA)) {
+    if (((SuccessItemMenu *)arg0)->unk64 == 4 || ((SuccessState *)lbl_1_bss_BA58)->player.vitality >= ((SuccessState *)lbl_1_bss_BA58)->player.maxVitality) {
         return 0;
     }
-    if (arg0[0xF2] == 1) {
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
         return SuccessParam_AddVitality(lbl_1_bss_E854, 20);
     }
     return 1;
@@ -897,12 +899,12 @@ s32 SuccessItem_UsePowerinDx(u8 *arg0) {
 
 /* POWERIN Special: gives back vitality and motivation and helps injuries heal. */
 s32 SuccessItem_UsePowerinSpecial(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x64) == 4 || (*(s16 *)(lbl_1_bss_BA58 + 0xE8) >= *(s16 *)(lbl_1_bss_BA58 + 0xEA) && lbl_1_bss_BA58[0xE6] == 0)) {
+    if (((SuccessItemMenu *)arg0)->unk64 == 4 || (((SuccessState *)lbl_1_bss_BA58)->player.vitality >= ((SuccessState *)lbl_1_bss_BA58)->player.maxVitality && ((SuccessState *)lbl_1_bss_BA58)->player.condition == 0)) {
         return 0;
     }
-    if (arg0[0xF2] == 1) {
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
         s32 a, b;
-        ((Flags2C2C_1ED000 *)(lbl_1_bss_BA58 + 0x2C2C))->st = 4;
+        ((Flags2C2C_1ED000 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->st = 4;
         a = SuccessParam_AddMotivation(lbl_1_bss_E854, 1);
         b = SuccessParam_AddVitality(lbl_1_bss_E854, 0x1E);
         return (a | b) != 0;
@@ -918,10 +920,10 @@ s32 SuccessItem_UsePowerinBuilderDx(void) { return 0; }
 
 /* Bat-shining Towel: the bat in use will hardly break in a game. */
 s32 SuccessItem_UseBatTowel(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x64) == 4 || ((lbl_1_bss_BA58[0x2C2D] >> 7) & 1) || lbl_1_bss_BA58[0x2A54] == 0) {
+    if (((SuccessItemMenu *)arg0)->unk64 == 4 || ((lbl_1_bss_BA58[0x2C2D] >> 7) & 1) || ((SuccessState *)lbl_1_bss_BA58)->bat == 0) {
         return 0;
     }
-    if (arg0[0xF2] == 1) {
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
         lbl_1_bss_BA58[0x2C2D] |= 0x80;
     }
     return 1;
@@ -933,27 +935,27 @@ s32 SuccessItem_UseShuffleWhistle(void) { return 0; }
 /* Legendary Players of Baseball: teaches one great ability to a pitcher or a batter. */
 s32 SuccessItem_UseLegendaryPlayers(u8 *arg0) {
     s32 ret = 1;
-    if (arg0[0xF2] == 1) {
-        if (*(s32 *)(arg0 + 0x60) == 1) {
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
+        if (((SuccessItemMenu *)arg0)->unk60 == 1) {
             if ((u32)SuccessParam_SetAbility((s32)lbl_1_bss_E854, 0xE, 4) == 1) {
-                *(s16 *)(arg0 + 0xF6) = 1;
+                ((SuccessItemMenu *)arg0)->unkF6 = 1;
             } else if ((u32)SuccessParam_SetAbility((s32)lbl_1_bss_E854, 0xF, 4) == 1) {
-                *(s16 *)(arg0 + 0xF6) = 2;
+                ((SuccessItemMenu *)arg0)->unkF6 = 2;
             } else {
                 ret = 0;
             }
         } else {
             if ((u32)SuccessParam_SetAbility((s32)lbl_1_bss_E854, 0x12, 4) == 1) {
-                *(s16 *)(arg0 + 0xF6) = 3;
+                ((SuccessItemMenu *)arg0)->unkF6 = 3;
             } else if ((u32)SuccessParam_SetAbility((s32)lbl_1_bss_E854, 0x13, 4) == 1) {
-                *(s16 *)(arg0 + 0xF6) = 4;
+                ((SuccessItemMenu *)arg0)->unkF6 = 4;
             } else {
                 ret = 0;
             }
         }
         return ret;
     }
-    if (*(s32 *)(arg0 + 0x60) == 1) {
+    if (((SuccessItemMenu *)arg0)->unk60 == 1) {
         if ((u32)SuccessParam_HasAbility((s32)lbl_1_bss_E854, 0xE, 4) == 1 && (u32)SuccessParam_HasAbility((s32)lbl_1_bss_E854, 0xF, 4) == 1) {
             ret = 0;
         }
@@ -967,16 +969,16 @@ s32 SuccessItem_UseLegendaryPlayers(u8 *arg0) {
 
 /* Chocolate Sponge Cake: more experience in the next practice, with a risk of toothache. */
 s32 SuccessItem_UseChocolateCake(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x64) == 4 || ((Flags13A_1ED358 *)(lbl_1_bss_BA58 + 0x2C2D))->f25) {
+    if (((SuccessItemMenu *)arg0)->unk64 == 4 || ((Flags13A_1ED358 *)(lbl_1_bss_BA58 + 0x2C2D))->f25) {
         return 0;
     }
-    if (arg0[0xF2] == 1) {
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
         ((Flags13A_1ED358 *)(lbl_1_bss_BA58 + 0x2C2D))->f25 = 1;
-        if (!((Flags13A_1ED358 *)(lbl_1_bss_BA58 + 0x13A))->f25 && Rand_Range(0x63) < 0x1E) {
-            *(s16 *)(arg0 + 0xF6) = 6;
-            ((Flags13A_1ED358 *)(lbl_1_bss_BA58 + 0x13A))->f25 = 1;
+        if (!((Flags13A_1ED358 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->f25 && Rand_Range(0x63) < 0x1E) {
+            ((SuccessItemMenu *)arg0)->unkF6 = 6;
+            ((Flags13A_1ED358 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->f25 = 1;
         } else {
-            *(s16 *)(arg0 + 0xF6) = 5;
+            ((SuccessItemMenu *)arg0)->unkF6 = 5;
         }
     }
     return 1;
@@ -984,16 +986,16 @@ s32 SuccessItem_UseChocolateCake(u8 *arg0) {
 
 /* Invincible Chocolate: hardly any injuries in the next practice, with a risk of toothache. */
 s32 SuccessItem_UseInvincibleChocolate(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x64) == 4 || ((Flags2C2D *)(lbl_1_bss_BA58 + 0x2C2D))->f26) {
+    if (((SuccessItemMenu *)arg0)->unk64 == 4 || ((Flags2C2D *)(lbl_1_bss_BA58 + 0x2C2D))->f26) {
         return 0;
     }
-    if (*(u8 *)(arg0 + 0xF2) == 1) {
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
         ((Flags2C2D *)(lbl_1_bss_BA58 + 0x2C2D))->f26 = 1;
-        if (!((Flags13A_1ED358 *)(lbl_1_bss_BA58 + 0x13A))->f25 && Rand_Range(0x63) < 0x1E) {
-            *(s16 *)(arg0 + 0xF6) = 8;
-            ((Flags13A_1ED358 *)(lbl_1_bss_BA58 + 0x13A))->f25 = 1;
+        if (!((Flags13A_1ED358 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->f25 && Rand_Range(0x63) < 0x1E) {
+            ((SuccessItemMenu *)arg0)->unkF6 = 8;
+            ((Flags13A_1ED358 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->f25 = 1;
         } else {
-            *(s16 *)(arg0 + 0xF6) = 7;
+            ((SuccessItemMenu *)arg0)->unkF6 = 7;
         }
     }
     return 1;
@@ -1001,22 +1003,22 @@ s32 SuccessItem_UseInvincibleChocolate(u8 *arg0) {
 
 /* Shiny Fragrance: for some weeks it is easier to impress scouts and managers. */
 s32 SuccessItem_UseShinyFragrance(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x64) == 4 || ((Flags1ED404 *)(lbl_1_bss_BA58 + 0x2C2C))->state != 0) {
+    if (((SuccessItemMenu *)arg0)->unk64 == 4 || ((Flags1ED404 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->state != 0) {
         return 0;
     }
-    if (((u8 *)arg0)[0xF2] == 1) {
-        ((Flags1ED404 *)(lbl_1_bss_BA58 + 0x2C2C))->state = 4;
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
+        ((Flags1ED404 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->state = 4;
     }
     return 1;
 }
 
 /* Booster Supplement: for some weeks practice takes little vitality. */
 s32 SuccessItem_UseBoosterSupplement(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x64) == 4 || ((Flags1ED404 *)(lbl_1_bss_BA58 + 0x2C2C))->state2 != 0) {
+    if (((SuccessItemMenu *)arg0)->unk64 == 4 || ((Flags1ED404 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->state2 != 0) {
         return 0;
     }
-    if (((u8 *)arg0)[0xF2] == 1) {
-        ((Flags1ED404 *)(lbl_1_bss_BA58 + 0x2C2C))->state2 = 4;
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
+        ((Flags1ED404 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->state2 = 4;
     }
     return 1;
 }
@@ -1060,9 +1062,9 @@ s32 SuccessItem_UseSecretsOfHitting(u8 *arg0) {
     if (i >= 15) {
         return 0;
     }
-    if (arg0[0xF2] == 1) {
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
         SuccessParam_SetAbility((s32)lbl_1_bss_E854, lbl_1_rodata_17FFC[index], 4);
-        *(s16 *)(arg0 + 0xF6) = index + 9;
+        ((SuccessItemMenu *)arg0)->unkF6 = index + 9;
     }
     return 1;
 }
@@ -1094,9 +1096,9 @@ s32 SuccessItem_UseSecretsOfDefense(u8 *arg0) {
     if (i >= 5) {
         return 0;
     }
-    if (arg0[0xF2] == 1) {
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
         SuccessParam_SetAbility((s32)lbl_1_bss_E854, t, 4);
-        *(s16 *)(arg0 + 0xF6) = lbl_1_rodata_1800C[off + index * 2 + 1];
+        ((SuccessItemMenu *)arg0)->unkF6 = lbl_1_rodata_1800C[off + index * 2 + 1];
     }
     return 1;
 }
@@ -1116,9 +1118,9 @@ s32 SuccessItem_UseSecretsOfPitching(u8 *arg0) {
     if (i >= 11) {
         return 0;
     }
-    if (arg0[0xF2] == 1) {
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
         SuccessParam_SetAbility((s32)lbl_1_bss_E854, lbl_1_rodata_1802C[index], 4);
-        *(s16 *)(arg0 + 0xF6) = index + 0x24;
+        ((SuccessItemMenu *)arg0)->unkF6 = index + 0x24;
     }
     return 1;
 }
@@ -1129,7 +1131,7 @@ s32 SuccessItem_UseDiscountCoupon(void *arg0) {
     if ((lbl_1_bss_BA58[0x2C2D] >> 4) & 1) {
         return 0;
     }
-    if (((u8 *)arg0)[0xF2] == 1) {
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
         lbl_1_bss_BA58[0x2C2D] |= 0x10;
     }
     return 1;
@@ -1137,14 +1139,21 @@ s32 SuccessItem_UseDiscountCoupon(void *arg0) {
 
 /* Nailcare Set: for some weeks it protects the nails. */
 s32 SuccessItem_UseNailcareSet(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x64) == 4 || ((Flags1ED7B0 *)(lbl_1_bss_BA58 + 0x2C30))->state != 0) {
+    if (((SuccessItemMenu *)arg0)->unk64 == 4 || ((Flags1ED7B0 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->state != 0) {
         return 0;
     }
-    if (((u8 *)arg0)[0xF2] == 1) {
-        ((Flags1ED7B0 *)(lbl_1_bss_BA58 + 0x2C30))->state = 4;
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
+        ((Flags1ED7B0 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->state = 4;
     }
     return 1;
 }
+
+typedef struct SuccessItem {
+    /* 00 */ u8 pad0[0xF2];
+    /* F2 */ u8 unkF2;
+    /* F3 */ u8 padF3[0x3];
+    /* F6 */ s16 unkF6;
+} SuccessItem;
 
 extern const u8 lbl_1_rodata_18038[47];
 /* Gives a random object from the surprise bag that the player does not have yet. */
@@ -1169,10 +1178,10 @@ s32 Success_OpenSurpriseBag(u8 *arg0) {
     if (i >= 0x2E) {
         return 0;
     }
-    if (arg0[0xF2] == 1) {
+    if (((SuccessItem *)arg0)->unkF2 == 1) {
         SuccessItemMenu_DiscardSelected(arg0, 0);
         SuccessItem_Add(lbl_1_bss_E850, id);
-        *(s16 *)(arg0 + 0xF6) = index + 0x34;
+        ((SuccessItem *)arg0)->unkF6 = index + 0x34;
     }
     return 1;
 }
@@ -1194,22 +1203,22 @@ s32 SuccessItem_UseAnniePaper(void) { return 0; }
 
 /* The Player I Loved: Sarah's album makes the player more consistent. */
 s32 SuccessItem_UsePlayerILoved(u8 *arg0) {
-    if (arg0[0xF2] == 1) {
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
         s32 ret = 0;
-        if (*(s32 *)(arg0 + 0x60) == 1) {
+        if (((SuccessItemMenu *)arg0)->unk60 == 1) {
             if ((u32)SuccessParam_SetAbility((s32)lbl_1_bss_E854, 9, 4) == 1) {
-                *(s16 *)(arg0 + 0xF6) = 0x30;
+                ((SuccessItemMenu *)arg0)->unkF6 = 0x30;
                 ret = 1;
             }
         } else {
             if ((u32)SuccessParam_SetAbility((s32)lbl_1_bss_E854, 8, 4) == 1) {
-                *(s16 *)(arg0 + 0xF6) = 0x31;
+                ((SuccessItemMenu *)arg0)->unkF6 = 0x31;
                 ret = 1;
             }
         }
         return ret;
     }
-    if (*(s32 *)(arg0 + 0x60) == 1) {
+    if (((SuccessItemMenu *)arg0)->unk60 == 1) {
         return SuccessParam_HasAbility((s32)lbl_1_bss_E854, 9, 4) ^ 1;
     }
     return SuccessParam_HasAbility((s32)lbl_1_bss_E854, 8, 4) ^ 1;
@@ -1220,28 +1229,28 @@ s32 SuccessItem_UseAutographedBall(void) { return 0; }
 
 /* Compress: for some weeks jammed fingers and bruises heal faster. */
 s32 SuccessItem_UseCompress(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x64) == 4 || (((Flags13A *)(lbl_1_bss_BA58 + 0x13A))->f28 == 0 && ((Flags13A *)(lbl_1_bss_BA58 + 0x13A))->f29 == 0)) {
+    if (((SuccessItemMenu *)arg0)->unk64 == 4 || (((Flags13A *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->f28 == 0 && ((Flags13A *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->f29 == 0)) {
         return 0;
     }
-    if (((Flags1EDA18 *)(lbl_1_bss_BA58 + 0x2C30))->state != 0) {
+    if (((Flags1EDA18 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->state != 0) {
         return 0;
     }
-    if (((u8 *)arg0)[0xF2] == 1) {
-        ((Flags1EDA18 *)(lbl_1_bss_BA58 + 0x2C30))->state = 4;
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
+        ((Flags1EDA18 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->state = 4;
     }
     return 1;
 }
 
 /* Painkiller: for some weeks an injury does not cost experience. */
 s32 SuccessItem_UsePainkiller(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x64) == 4 || (((Flags13A *)(lbl_1_bss_BA58 + 0x13A))->f28 == 0 && ((Flags13A *)(lbl_1_bss_BA58 + 0x13A))->f29 == 0)) {
+    if (((SuccessItemMenu *)arg0)->unk64 == 4 || (((Flags13A *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->f28 == 0 && ((Flags13A *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->f29 == 0)) {
         return 0;
     }
-    if (((Flags1EDA84 *)(lbl_1_bss_BA58 + 0x2C30))->state != 0) {
+    if (((Flags1EDA84 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->state != 0) {
         return 0;
     }
-    if (((u8 *)arg0)[0xF2] == 1) {
-        ((Flags1EDA84 *)(lbl_1_bss_BA58 + 0x2C30))->state = 4;
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
+        ((Flags1EDA84 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->state = 4;
     }
     return 1;
 }
@@ -1251,10 +1260,10 @@ s32 SuccessItem_UseCourageBooster(void) { return 0; }
 
 /* Inspiration Medicine: cures laziness. */
 s32 SuccessItem_UseInspirationMedicine(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x64) != 4) {
-        if (((Flags13A *)(lbl_1_bss_BA58 + 0x13A))->f27 != 0) {
-            if (*((u8 *)arg0 + 0xF2) == 1) {
-                ((Flags13A *)(lbl_1_bss_BA58 + 0x13A))->f27 = 0;
+    if (((SuccessItemMenu *)arg0)->unk64 != 4) {
+        if (((Flags13A *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->f27 != 0) {
+            if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
+                ((Flags13A *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->f27 = 0;
             }
             return 1;
         }
@@ -1267,10 +1276,10 @@ s32 SuccessItem_UseHeadStraightener(void) { return 0; }
 
 /* Candy: gives back a tiny bit of vitality. */
 s32 SuccessItem_UseCandy(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x64) == 4 || *(s16 *)(lbl_1_bss_BA58 + 0xE8) >= *(s16 *)(lbl_1_bss_BA58 + 0xEA)) {
+    if (((SuccessItemMenu *)arg0)->unk64 == 4 || ((SuccessState *)lbl_1_bss_BA58)->player.vitality >= ((SuccessState *)lbl_1_bss_BA58)->player.maxVitality) {
         return 0;
     }
-    if (arg0[0xF2] == 1) {
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
         return SuccessParam_AddVitality(lbl_1_bss_E854, 1);
     }
     return 1;
@@ -1278,7 +1287,7 @@ s32 SuccessItem_UseCandy(u8 *arg0) {
 
 /* Bat Wax: the bat in use gives more power. */
 void SuccessItem_UseBatWax(void *arg0) {
-    SuccessItem_ImproveGear(arg0, lbl_1_bss_BA58 + (s8)lbl_1_bss_BA58[0x2A55] * 9 + 0x2A5C, 2, 3);
+    SuccessItem_ImproveGear(arg0, &((SuccessState *)lbl_1_bss_BA58)->bats[(s8)lbl_1_bss_BA58[0x2A55]], 2, 3);
 }
 
 /* Finds where to write a better bonus on a piece of gear. */
@@ -1310,7 +1319,7 @@ s32 SuccessItem_ImproveGear(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     if (index < 0) {
         return 0;
     }
-    if (((u8 *)arg0)[0xF2] == 1) {
+    if (((SuccessItem *)arg0)->unkF2 == 1) {
         u8 *record = (u8 *)arg1 + index;
         record[1] = arg2;
         if ((s8)(record[5] = record[5] + arg3) >= 100) {
@@ -1329,40 +1338,40 @@ void SuccessItem_UseGloveWax(u8 *arg0) {
     s32 a;
     s32 b;
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
-        *(s16 *)(arg0 + 0xF6) = 0x32;
+        ((SuccessItemMenu *)arg0)->unkF6 = 0x32;
         a = 8;
         b = 2;
     } else {
-        *(s16 *)(arg0 + 0xF6) = 0x33;
+        ((SuccessItemMenu *)arg0)->unkF6 = 0x33;
         a = 6;
         b = 1;
     }
-    SuccessItem_ImproveGear(arg0, lbl_1_bss_BA58 + 0x2A89 + (s8)lbl_1_bss_BA58[0x2A57] * 9, a, b);
+    SuccessItem_ImproveGear(arg0, &((SuccessState *)lbl_1_bss_BA58)->gloves[(s8)lbl_1_bss_BA58[0x2A57]], a, b);
 }
 
 /* Spikes Wax: the spikes in use give more running speed. */
 void SuccessItem_UseSpikesWax(void *arg0) {
-    SuccessItem_ImproveGear(arg0, lbl_1_bss_BA58 + (s8)lbl_1_bss_BA58[0x2A59] * 9 + 0x2AB6, 4, 1);
+    SuccessItem_ImproveGear(arg0, &((SuccessState *)lbl_1_bss_BA58)->spikesList[(s8)lbl_1_bss_BA58[0x2A59]], 4, 1);
 }
 
 /* Active Drink: gives more energy. */
 s32 SuccessItem_UseActiveDrink(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x64) == 4 || *(s8 *)(lbl_1_bss_BA58 + 0x2C4C) >= 100) {
+    if (((SuccessItemMenu *)arg0)->unk64 == 4 || ((SuccessState *)lbl_1_bss_BA58)->unk2C4C >= 100) {
         return 0;
     }
-    if (((u8 *)arg0)[0xF2] == 1) {
-        *(s8 *)(lbl_1_bss_BA58 + 0x2C4C) += 2;
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
+        ((SuccessState *)lbl_1_bss_BA58)->unk2C4C += 2;
     }
     return 1;
 }
 
 /* Carryover Chocolate: for some weeks changes how the leftover points work. */
 s32 SuccessItem_UseCarryoverChocolate(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x64) == 4 || ((Flags1EDE44 *)(lbl_1_bss_BA58 + 0x2C30))->state != 0) {
+    if (((SuccessItemMenu *)arg0)->unk64 == 4 || ((Flags1EDE44 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->state != 0) {
         return 0;
     }
-    if (((u8 *)arg0)[0xF2] == 1) {
-        ((Flags1EDE44 *)(lbl_1_bss_BA58 + 0x2C30))->state = 4;
+    if (((SuccessItemMenu *)arg0)->unkF2 == 1) {
+        ((Flags1EDE44 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->state = 4;
     }
     return 1;
 }
@@ -1389,7 +1398,7 @@ s32 SuccessItem_IsPresent(void *arg0, s32 arg1) {
         break;
     case 61:
     case 85:
-        if (*(s16 *)(lbl_1_bss_BA58 + 0x2D32) != 0) {
+        if (((SuccessState *)lbl_1_bss_BA58)->eventResult != 0) {
             result = 1;
         }
         break;
@@ -1400,37 +1409,37 @@ s32 SuccessItem_IsPresent(void *arg0, s32 arg1) {
 /* Clears the bag screen and notes whether the player is a pitcher. */
 void SuccessItemMenu_Init(void *p) {
     u8 *arg0 = p;
-    *(s32 *)(arg0 + 0x6C) = 0;
-    *(s32 *)(arg0 + 0x70) = 0;
-    *(s32 *)(arg0 + 0x74) = 0;
-    *(s32 *)(arg0 + 0x78) = 0;
-    *(s32 *)(arg0 + 0x7C) = 0;
-    *(s32 *)(arg0 + 0x80) = 0;
-    *(s32 *)(arg0 + 0x84) = 0;
-    *(s32 *)(arg0 + 0x88) = 0;
-    *(s32 *)(arg0 + 0x8C) = 0;
-    *(s32 *)(arg0 + 0x90) = 0;
-    *(s32 *)(arg0 + 0x94) = 0;
-    *(s32 *)(arg0 + 0x98) = 0;
-    *(s32 *)(arg0 + 0x9C) = 0;
-    *(s32 *)(arg0 + 0xA0) = 0;
-    *(s32 *)(arg0 + 0xAC) = 0;
-    *(s32 *)(arg0 + 0xA4) = 0;
-    *(s32 *)(arg0 + 0xA8) = 0;
-    *(s32 *)(arg0 + 0xB0) = 0;
-    *(s32 *)(arg0 + 0xB4) = 0;
-    *(s32 *)(arg0 + 0xB8) = 0;
-    *(s32 *)(arg0 + 0xC0) = 0;
-    *(s32 *)(arg0 + 0xBC) = 0;
-    *(s32 *)(arg0 + 0xC4) = 0;
-    *(s32 *)(arg0 + 0xC8) = 0;
+    ((SuccessItemMenu *)arg0)->surfBuilders[0] = 0;
+    ((SuccessItemMenu *)arg0)->surfBuilders[1] = 0;
+    ((SuccessItemMenu *)arg0)->surfBuilders[2] = 0;
+    ((SuccessItemMenu *)arg0)->surfBuilders[3] = 0;
+    ((SuccessItemMenu *)arg0)->surfBuilders[4] = 0;
+    ((SuccessItemMenu *)arg0)->surfBuilders[5] = 0;
+    ((SuccessItemMenu *)arg0)->successWindow = 0;
+    ((SuccessItemMenu *)arg0)->unk88 = 0;
+    ((SuccessItemMenu *)arg0)->unk8C = 0;
+    ((SuccessItemMenu *)arg0)->unk90 = 0;
+    ((SuccessItemMenu *)arg0)->unk94 = 0;
+    ((SuccessItemMenu *)arg0)->unk98 = 0;
+    ((SuccessItemMenu *)arg0)->surfBuilder9C = 0;
+    ((SuccessItemMenu *)arg0)->emptyA0 = 0;
+    ((SuccessItemMenu *)arg0)->textAC = 0;
+    ((SuccessItemMenu *)arg0)->surfBuilder = 0;
+    ((SuccessItemMenu *)arg0)->emptyA8 = 0;
+    ((SuccessItemMenu *)arg0)->textB0 = 0;
+    ((SuccessItemMenu *)arg0)->unkB4 = 0;
+    ((SuccessItemMenu *)arg0)->unkB8 = 0;
+    ((SuccessItemMenu *)arg0)->unkC0 = 0;
+    ((SuccessItemMenu *)arg0)->unkBC = 0;
+    ((SuccessItemMenu *)arg0)->surfBuilderC4 = 0;
+    ((SuccessItemMenu *)arg0)->emptyC8 = 0;
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
-        *(s32 *)(arg0 + 0x60) = 1;
+        ((SuccessItemMenu *)arg0)->unk60 = 1;
     } else {
-        *(s32 *)(arg0 + 0x60) = 0;
+        ((SuccessItemMenu *)arg0)->unk60 = 0;
     }
-    arg0[0x68] = 0;
-    arg0[0x40] = 0;
+    ((SuccessItemMenu *)arg0)->unk68 = 0;
+    ((SuccessItemMenu *)arg0)->window.unk40 = 0;
 }
 
 #pragma cplusplus on

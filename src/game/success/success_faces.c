@@ -1,5 +1,9 @@
 /* SuccessFaces, SuccessStreaks and SuccessMark. Code from 0x1CF488 to 0x1D17A8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_face_files_data.h"
+#include "game/success/success_stage_data.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -718,7 +722,7 @@ namespace q1CAEFC { extern "C" struct G1CAEFC lbl_1_bss_BA58; }
 
 extern u8 Player_GetMainPosition(void *);
 static inline s32 fn_1_1CBA84_isMode34(void) {
-    return lbl_1_bss_BA58[0x13E] == 3 || lbl_1_bss_BA58[0x13E] == 4;
+    return ((SuccessState *)lbl_1_bss_BA58)->matchKind == 3 || ((SuccessState *)lbl_1_bss_BA58)->matchKind == 4;
 }
 
 extern u8 lbl_1_bss_BA58[];
@@ -800,12 +804,12 @@ extern "C" s32 lbl_1_data_48AF0[];
 /* Puts a background on the stage. */
 extern "C" void SuccessBackground_Draw(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     V1B2C8C *p;
-    arg0[0x105] = arg0[0x105] | (arg1 << 1);
-    p = *(V1B2C8C **)(arg0 + arg1 * 4 + 0x5C);
+    ((SuccessStage *)arg0)->unk105 = ((SuccessStage *)arg0)->unk105 | (arg1 << 1);
+    p = *(V1B2C8C **)(arg0 + arg1 * 4 + OFFSET_OF(SuccessStage, unk5C));
     if (arg2 >= 0x31 && arg2 <= 0x34) {
         Picture_Load(p, FILE_ScsDispBase1, lbl_1_data_48AF0[(u32)(arg2 - 0x31)]);
     } else {
-        Picture_Load(p, SuccessBackground_GetFile(*(void **)(arg0 + 0xFC), arg3), SuccessBackground_GetPicture(*(void **)(arg0 + 0xFC), arg3));
+        Picture_Load(p, SuccessBackground_GetFile(((SuccessStage *)arg0)->unkFC, arg3), SuccessBackground_GetPicture(((SuccessStage *)arg0)->unkFC, arg3));
     }
     Pane_SetPosXY(p, 0.0f, 0.0f);
     p->vf10(1);
@@ -815,7 +819,7 @@ extern "C" void SuccessBackground_Draw(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 /* Tells whether the background is changing or files are being loaded. */
 s32 SuccessBackground_IsChanging(void *arg0)
 {
-    if (*(s8 *)((u8 *)arg0 + 0x104) != 0 || FileLoader_IsBusy(Engine_GetFiles()) != 0) {
+    if (((SuccessStage *)arg0)->unk104 != 0 || FileLoader_IsBusy(Engine_GetFiles()) != 0) {
         return 1;
     }
     return 0;
@@ -830,17 +834,25 @@ s32 SuccessBackground_IsSetByEvent(void *arg0) {
     return -1;
 }
 
+typedef struct SuccessStreaks {
+    /* 000 */ u8 pad0[0x116];
+    /* 116 */ u8 unk116;
+    /* 117 */ u8 unk117;
+    /* 118 */ u8 unk118;
+    /* 119 */ u8 unk119;
+} SuccessStreaks;
+
 /* Starts or ends the moving coloured streaks behind the characters of a scene. */
 void SuccessStreaks_Set(u8 *arg0, s32 arg1, s32 arg2) {
     if (arg1 != 0) {
         arg2 %= 5;
-        arg0[0x116] = 1;
-        arg0[0x117] = arg2;
+        ((SuccessStreaks *)arg0)->unk116 = 1;
+        ((SuccessStreaks *)arg0)->unk117 = arg2;
     } else {
-        arg0[0x116] = 20;
+        ((SuccessStreaks *)arg0)->unk116 = 20;
     }
-    arg0[0x118] = 0;
-    arg0[0x119] = 0;
+    ((SuccessStreaks *)arg0)->unk118 = 0;
+    ((SuccessStreaks *)arg0)->unk119 = 0;
 }
 
 #pragma opt_propagation off
@@ -916,7 +928,7 @@ void SuccessStreaks_Update(u8 * arg0_) {
 #pragma cplusplus on
 /* Draws one of the two parts of the coloured streaks. */
 extern "C" void SuccessStreaks_Draw(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    V1B2C8C *p = *(V1B2C8C **)(arg0 + arg1 * 4 + 0x64);
+    V1B2C8C *p = ((V1B2C8C *)((SuccessStage *)arg0)->unk64[arg1]);
     int flag;
     if (arg2 != 0) {
         u8 value = Picture_GetPaletteOffset(p);
@@ -944,17 +956,22 @@ int SuccessStreaks_IsOpening(u8 *arg0) {
 }
 
 void SuccessFaces_ClearEntry(u8 *arg0, u8 *arg1);
+/* 0x1C8 bytes */
 typedef struct SuccessFaces {
-    /* 0000 */ u8 pad0[0x6C];
-    /* 006C */ void *unk6C;
-    /* 0070 */ u8 pad70[0x90];
-    /* 0100 */ void *unk100;
-    /* 0104 */ u8 pad104[0x16];
-    /* 011A */ u8 obj11A[0x50];
-    /* 016A */ u8 obj16A[0x54];
-    /* 01BE */ u8 obj1BE[0x8];
-    /* 01C6 */ u8 unk1C6;
+    /* 000 */ u8 unk0[0x6C];
+    /* 06C */ void *unk6C;
+    /* 070 */ u8 pad70[0x90];
+    /* 100 */ void *unk100;
+    /* 104 */ u8 pad104[0x16];
+    /* 11A */ u8 obj11A[0x50];
+    /* 16A */ u8 obj16A[0x50];
+    /* 1BA */ u8 unk1BA[4];
+    /* 1BE */ u8 unk1BE[6];
+    /* 1C4 */ u8 unk1C4;
+    /* 1C5 */ u8 pad1C5[0x1];
+    /* 1C6 */ u8 unk1C6;
 } SuccessFaces;
+
 /* Takes a character off the stage. */
 void SuccessFaces_Remove(u8 *arg0, u16 arg1) {
     int i;
@@ -1021,12 +1038,12 @@ void SuccessFaces_Load(u8 *arg0, s32 arg1, s32 arg2) {
         }
     }
     if (arg1 != 0) {
-        cur = arg0[0x1C4];
-        (((SuccessFaces *)arg0)->obj1BE)[(s8)cur] = arg2;
-        arg0[0x1C4] = (s8)(u8)(cur + 1) % 6;
+        cur = ((SuccessFaces *)arg0)->unk1C4;
+        (((SuccessFaces *)arg0)->unk1BE)[(s8)cur] = arg2;
+        ((SuccessFaces *)arg0)->unk1C4 = (s8)(u8)(cur + 1) % 6;
     }
     SuccessFaceFiles_Load(((SuccessFaces *)arg0)->unk100, arg2);
-    arg0[0x1C6] |= 1;
+    ((SuccessFaces *)arg0)->unk1C6 |= 1;
 }
 
 u32 SuccessFaces_GetActualCharacter(u8 *arg0, u32 arg1);
@@ -1035,11 +1052,11 @@ u32 SuccessFaces_GetActualCharacter(u8 *arg0, u32 arg1);
 s32 SuccessFaces_IsNeeded(u8 *arg0, s32 arg1, s32 arg2) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        s32 id = SuccessFaces_GetActualCharacter(arg0, arg0[i * 0x14 + 0x11C]);
+        s32 id = SuccessFaces_GetActualCharacter(arg0, arg0[i * 0x14 + OFFSET_OF(SuccessFaces, obj11A[2])]);
         if (id == arg2) {
             return 1;
         }
-        if (arg2 == arg0[i + 0x1BA]) {
+        if (arg2 == arg0[i + OFFSET_OF(SuccessFaces, unk1BA)]) {
             return 1;
         }
     }
@@ -1047,7 +1064,7 @@ s32 SuccessFaces_IsNeeded(u8 *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     for (i = 0; i < 6; i++) {
-        if (arg2 == arg0[i + 0x1BE]) {
+        if (arg2 == arg0[i + OFFSET_OF(SuccessFaces, unk1BE)]) {
             return 1;
         }
     }
@@ -1253,24 +1270,24 @@ extern void SuccessFaces_Draw(void *, s32, s32);
 /* Draws the characters in order when their files are ready. */
 extern "C" void SuccessFaces_Update(u8 *arg0) {
     s32 i;
-    if (arg0[0x1C6] & 2) {
+    if (((SuccessStage *)arg0)->unk1C6 & 2) {
         if (FileLoader_IsBusy(Engine_GetFiles()) != 0) {
             return;
         }
-        arg0[0x1C6] ^= 2;
+        ((SuccessStage *)arg0)->unk1C6 ^= 2;
     }
     if (SuccessFaceFiles_IsLoading(((SuccessFaces *)arg0)->unk100) != 0) {
         return;
     }
-    arg0[0x1C6] = 0;
-    arg0[0x1C5] = 0;
+    ((SuccessStage *)arg0)->unk1C6 = 0;
+    ((SuccessStage *)arg0)->unk1C5 = 0;
     for (i = 3; i >= 0; i--) {
         s32 res = SuccessFaces_TakeNext(arg0);
         if (res >= 0) {
             SuccessFaces_Draw(arg0, i, res);
         } else {
             arg0[0x1BA + i] = 0;
-            (*(V1B2C8C **)(arg0 + i * 4 + 0x6C))->vf10(0);
+            (((V1B2C8C *)((SuccessStage *)arg0)->unk64[i + 2]))->vf10(0);
         }
     }
 }
@@ -1278,7 +1295,7 @@ extern "C" void SuccessFaces_Update(u8 *arg0) {
 
 /* Tells whether the file of a character is being loaded. */
 s32 SuccessFaceFiles_IsLoading(void* arg0) {
-    return *(u8*)((u8*)arg0 + 0x54);
+    return ((SuccessFaceFiles *)arg0)->isLoading;
 }
 
 #pragma cplusplus on
@@ -1292,7 +1309,7 @@ s32 SuccessFaces_TakeNext(void *arg0) {
     s32 best_val = -1;
     s32 i;
     for (i = 0; i < 4; i++) {
-        if ((p[0x1C5] & (1 << i)) == 0 && p[0x11C + i * 0x14] != 0) {
+        if ((((SuccessStage *)p)->unk1C5 & (1 << i)) == 0 && p[0x11C + i * 0x14] != 0) {
             s32 val = p[0x11A + i * 0x14];
             if (val > best_val) {
                 best_idx = i;
@@ -1301,7 +1318,7 @@ s32 SuccessFaces_TakeNext(void *arg0) {
         }
     }
     if (best_idx >= 0) {
-        p[0x1C5] = p[0x1C5] | (1 << best_idx);
+        ((SuccessStage *)p)->unk1C5 = ((SuccessStage *)p)->unk1C5 | (1 << best_idx);
     }
     return best_idx;
 }
@@ -1461,19 +1478,30 @@ void SuccessFaces_BringToFront(u8 *arg0, s32 id) {
 s32 SuccessFaces_Find(u8 *arg0, s32 arg1) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (arg1 == arg0[i * 0x14 + 0x11C])
+        if (arg1 == arg0[i * 0x14 + OFFSET_OF(SuccessFaces, obj11A[2])])
             return i;
     }
     return -1;
 }
+
+typedef struct SuccessMark {
+    /* 000 */ u8 pad0[0x11B];
+    /* 11B */ struct { u8 unk0; u8 unk1; u8 pad2[0x12]; } items[4];
+    /* 16B */ u8 pad16B[0x64];
+    /* 1CF */ u8 unk1CF;
+    /* 1D0 */ u8 unk1D0;
+    /* 1D1 */ u8 unk1D1;
+    /* 1D2 */ u8 unk1D2;
+    /* 1D3 */ u8 unk1D3;
+} SuccessMark;
 
 /* Tells in which place of the stage a character is. */
 u32 SuccessFaces_GetPlaceOf(u8 *arg0, u16 arg1) {
     u8 *p = arg0;
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (arg1 == p[0x11C]) {
-            return arg0[i * 0x14 + 0x11B];
+        if (arg1 == ((SuccessMark *)arg0)->items[i].unk1) {
+            return ((SuccessMark *)arg0)->items[i].unk0;
         }
         p += 0x14;
     }
@@ -1483,8 +1511,8 @@ u32 SuccessFaces_GetPlaceOf(u8 *arg0, u16 arg1) {
 /* Tells the place of the character of an entry. */
 s32 SuccessFaces_GetPlaceOfEntry(void *arg0, s32 index) {
     u8 *entry = (u8 *)arg0 + (index % 4) * 0x14;
-    if (entry[0x11C] != 0) {
-        return entry[0x11B];
+    if (entry[OFFSET_OF(SuccessFaces, obj11A[2])] != 0) {
+        return entry[OFFSET_OF(SuccessFaces, obj11A[1])];
     }
     return -1;
 }
@@ -1496,8 +1524,8 @@ s32 SuccessFaces_GetAtPlace(u8 *arg0, s32 arg1) {
     s32 i;
     arg1 %= 6;
     for (i = 0; i < 4; i++) {
-        if (arg1 == p[0x11B]) {
-            return arg0[i * 0x14 + 0x11C];
+        if (arg1 == p[OFFSET_OF(SuccessFaces, obj11A[1])]) {
+            return arg0[i * 0x14 + OFFSET_OF(SuccessFaces, obj11A[2])];
         }
         p += 0x14;
     }
@@ -1532,8 +1560,8 @@ void SuccessFaces_MoveVertically(u8 *arg0, u16 arg1, s32 arg2) {
         }
         sv = v;
         p = arg0 + idx * 0x14;
-        *(s16 *)(p + 0x128) = v;
-        old = *(s16 *)(p + 0x124);
+        *(s16 *)(p + OFFSET_OF(SuccessFaces, obj11A[14])) = v;
+        old = *(s16 *)(p + OFFSET_OF(SuccessFaces, obj11A[10]));
         if (old != sv) {
             d = sv - old;
             if (d < 0) {
@@ -1543,7 +1571,7 @@ void SuccessFaces_MoveVertically(u8 *arg0, u16 arg1, s32 arg2) {
             if (d <= 0) {
                 d = 1;
             }
-            *(s16 *)(p + 0x12C) = d;
+            *(s16 *)(p + OFFSET_OF(SuccessFaces, obj11A[18])) = d;
         }
     }
 }
@@ -1558,18 +1586,18 @@ void SuccessFaces_SetSpeed(u8 *arg0, u16 arg1, s32 arg2) {
         } else if (arg2 > 0x7F) {
             arg2 = 0x7F;
         }
-        arg0[idx * 0x14 + 0x120] = arg2;
+        arg0[idx * 0x14 + OFFSET_OF(SuccessFaces, obj11A[6])] = arg2;
     }
 }
 
 /* Starts the little sign of feeling next to a character. */
 void SuccessMark_Start(u8 *arg0, s32 arg1, u16 arg2) {
     u8 t = arg1 - 0x10000 + 0xEF4;
-    arg0[0x1D0] = (s8)t % 7;
-    arg0[0x1D1] = (SuccessFaces_GetPlaceOf(arg0, arg2) - 1) & 3;
-    arg0[0x1D2] = 0;
-    arg0[0x1D3] = 0;
-    arg0[0x1CF] = 1;
+    ((SuccessMark *)arg0)->unk1D0 = (s8)t % 7;
+    ((SuccessMark *)arg0)->unk1D1 = (SuccessFaces_GetPlaceOf(arg0, arg2) - 1) & 3;
+    ((SuccessMark *)arg0)->unk1D2 = 0;
+    ((SuccessMark *)arg0)->unk1D3 = 0;
+    ((SuccessMark *)arg0)->unk1CF = 1;
 }
 const s16 markPos1D0CD4[2][4][2] = { { { 156, 184 }, { 236, 184 }, { 272, 184 }, { 352, 184 } }, { { 52, 208 }, { 132, 208 }, { 384, 208 }, { 464, 208 } } };
 #pragma cplusplus on
@@ -1741,28 +1769,28 @@ extern "C" void SuccessFaces_Reset(u8 *arg0) {
         SuccessFaces_ClearEntry(arg0, p);
         p += 0x14;
     }
-    arg0[0x1C6] = 0;
-    arg0[0x1C7] = 0x26;
-    arg0[0x1C8] = 0x26;
-    arg0[0x1C9] = 0x26;
-    arg0[0x1CA] = 0x26;
-    arg0[0x1CB] = 0;
-    arg0[0x1CC] = 0;
-    arg0[0x1CD] = 0;
-    arg0[0x1CE] = 0;
+    ((SuccessStage *)arg0)->unk1C6 = 0;
+    ((SuccessStage *)arg0)->unk1C7 = 0x26;
+    ((SuccessStage *)arg0)->unk1C8 = 0x26;
+    ((SuccessStage *)arg0)->unk1C9 = 0x26;
+    ((SuccessStage *)arg0)->unk1CA = 0x26;
+    ((SuccessStage *)arg0)->unk1CB = 0;
+    ((SuccessStage *)arg0)->unk1CC = 0;
+    ((SuccessStage *)arg0)->unk1CD = 0;
+    ((SuccessStage *)arg0)->unk1CE = 0;
     for (i = 0; i < 4; i++) {
-        arg0[i + 0x1BA] = 0;
-        if (*(V1B2C8C **)(arg0 + i * 4 + 0x6C) != 0) {
-            (*(V1B2C8C **)(arg0 + i * 4 + 0x6C))->vf10(0);
+        arg0[i + OFFSET_OF(SuccessStage, unk1BA)] = 0;
+        if (((SuccessStage *)arg0)->unk64[i + 2] != 0) {
+            (((V1B2C8C *)((SuccessStage *)arg0)->unk64[i + 2]))->vf10(0);
         }
     }
-    arg0[0x1BE] = 0;
-    arg0[0x1BF] = 0;
-    arg0[0x1C0] = 0;
-    arg0[0x1C1] = 0;
-    arg0[0x1C2] = 0;
-    arg0[0x1C3] = 0;
-    arg0[0x1C4] = 0;
+    ((SuccessStage *)arg0)->unk1BE = 0;
+    ((SuccessStage *)arg0)->unk1BF = 0;
+    ((SuccessStage *)arg0)->unk1C0 = 0;
+    ((SuccessStage *)arg0)->unk1C1 = 0;
+    ((SuccessStage *)arg0)->unk1C2 = 0;
+    ((SuccessStage *)arg0)->unk1C3 = 0;
+    ((SuccessStage *)arg0)->unk1C4 = 0;
 }
 #pragma cplusplus reset
 
@@ -1820,13 +1848,13 @@ extern u8 lbl_1_bss_93EC;
 extern void *SuccessTalk_Open(void *, void *);
 /* Gives the player's name for the dialogue. */
 void *SuccessStage_GetPlayerName(void *p) {
-    return (u8 *)p + 0x1D4;
+    return (((SuccessStage *)p)->obj1D4);
 }
 
 /* Plays an event of the story. */
 void SuccessStage_PlayEvent(void *arg0, void *arg1) {
     lbl_1_bss_93EC = Player_GetMainPosition(lbl_1_bss_BA58);
-    M2C_FIELD(arg0, void **, 0x3C) = SuccessTalk_Open((void *)gMatch->unk1A0AC, arg1);
+    ((SuccessStage *)arg0)->successTalk = SuccessTalk_Open((void *)gMatch->unk1A0AC, arg1);
 }
 
 /* Creates the model of the player seen while he is being made and at the end menu. */

@@ -1,5 +1,6 @@
 /* NandSavePort, MainSavePort and SlotSavePort. Code from 0x65FF0 to 0x70AA4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/save/types.h"
@@ -539,11 +540,15 @@ extern "C" s32 SaveWindow_IsClosed(void *);
 
 #pragma cplusplus reset
 
+typedef struct SilentSaveHandler {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ void *unk10;
+} SilentSaveHandler;
 void *SilentSaveHandler_Create(void *arg0) {
     extern void SaveHandler_Create(void *);
     extern ScreenCallback lbl_1_data_7190[];
     SaveHandler_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_1_data_7190);
+    ((SilentSaveHandler *)arg0)->unk10 = ((u8 *)lbl_1_data_7190);
     return arg0;
 }
 
@@ -569,12 +574,18 @@ void SilentSaveHandler_OnError(void *arg0, s32 arg1) {
 void SilentSaveHandler_Init(void) {
 }
 
+typedef struct SuccessSaveHandler {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ void *unk10;
+    /* 0014 */ u8 pad14[0x4];
+    /* 0018 */ s32 unk18;
+} SuccessSaveHandler;
 void *SuccessSaveHandler_Create(void *arg0) {
     extern void *WriteSaveHandler_Create(void *);
     extern ScreenCallback lbl_1_data_71B8[];
     WriteSaveHandler_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_1_data_71B8);
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    ((SuccessSaveHandler *)arg0)->unk10 = ((u8 *)lbl_1_data_71B8);
+    ((SuccessSaveHandler *)arg0)->unk18 = 0;
     return arg0;
 }
 
@@ -591,7 +602,7 @@ void* SuccessSaveHandler_Destroy(void* arg0, int arg1) {
 #pragma pop
 void FileSaveHandler_Init(void *);
 void SuccessSaveHandler_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32)MainSaveBlock_Get(arg0);
+    ((SuccessSaveHandler *)arg0)->unk18 = (s32)MainSaveBlock_Get(arg0);
     FileSaveHandler_Init(arg0);
 }
 
@@ -691,7 +702,8 @@ extern "C" void FileSaveHandler_OnMessageClosed(V662EC *arg0, s32 arg1) {
 #pragma dont_inline off
 struct V663A8 { s32 x0; void *x4; u8 pad[8]; virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); };
 typedef struct RemoteSavePort {
-    /* 0000 */ u8 pad0[0x40];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x3C];
     /* 0040 */ u8 obj40[0x54];
     /* 0094 */ s32 unk94;
     /* 0098 */ u8 pad98[0x8];
@@ -1153,7 +1165,7 @@ extern "C" void FileSaveHandler_ShowNoSpace(void *arg0) {
     typedef struct { s32 v[2][4]; } T6;
     extern s32 lbl_1_rodata_3CA8[];
     T6 t = *(T6 *)((u8 *)lbl_1_rodata_3CA8);
-    void *p = M2C_FIELD(arg0, void **, 0x14);
+    void *p = ((void *)((FileSaveHandler *)arg0)->unk14);
     int b = M2C_FIELD(p, u8 *, 0x10C);
     SaveWindow_ShowMessage(((FileSaveHandler *)arg0)->unk4, t.v[b][SaveBlock_GetKind(p)]);
 }
@@ -1248,11 +1260,15 @@ void SummarySaveHandler_OnError(void *arg0, s32 arg1) {
     }
 }
 
+typedef struct QuietSaveHandler {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ void *unk10;
+} QuietSaveHandler;
 #pragma scheduling on
 void *QuietSaveHandler_Create(void *arg0) {
     extern ScreenCallback lbl_1_data_7288[];
     FileSaveHandler_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_1_data_7288);
+    ((QuietSaveHandler *)arg0)->unk10 = ((u8 *)lbl_1_data_7288);
     return arg0;
 }
 #pragma scheduling reset
@@ -1382,11 +1398,18 @@ extern "C" void CheckSaveHandler_OnNoSpaceAnswer(void *arg0) {
 #pragma scheduling reset
 #pragma cplusplus reset
 
+typedef struct WriteSaveHandler {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ s32 *unk8;
+    /* 000C */ u8 padC[0x4];
+    /* 0010 */ void *unk10;
+} WriteSaveHandler;
 #pragma scheduling on
 void *WriteSaveHandler_Create(void *arg0) {
     extern ScreenCallback lbl_1_data_72F8[];
     FileSaveHandler_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_1_data_72F8);
+    ((WriteSaveHandler *)arg0)->unk10 = ((u8 *)lbl_1_data_72F8);
     return arg0;
 }
 #pragma scheduling reset
@@ -1404,16 +1427,16 @@ void *WriteSaveHandler_Destroy(register void *arg0, register int arg1) {
 void WriteSaveHandler_OnMessageClosed(void *arg0, s32 arg1) {
     void SaveWindow_ShowMessage(void *, s32);
     void SaveHandler_Fail(void *, s32);
-    s32 r = ((s32 (*)(void *))SaveWindow_IsYes)(*(void **)((u8 *)arg0 + 4));
+    s32 r = ((s32 (*)(void *))SaveWindow_IsYes)(((WriteSaveHandler *)arg0)->unk4);
     switch (arg1) {
     case 0x2F:
-        SaveWindow_ShowMessage(*(void **)((u8 *)arg0 + 4), 0x3B);
+        SaveWindow_ShowMessage(((WriteSaveHandler *)arg0)->unk4, 0x3B);
         break;
     case 0x3B:
         if (r != 0) {
             SaveHandler_Fail(arg0, 1);
         } else {
-            **(s32 **)((u8 *)arg0 + 8) = 2;
+            *((WriteSaveHandler *)arg0)->unk8 = 2;
         }
         break;
     default:
@@ -1426,7 +1449,7 @@ void WriteSaveHandler_OnError(void *arg0, s32 arg1) {
     void SaveWindow_ShowMessage(void *, s32);
     void FileSaveHandler_OnError(void *, s32);
     if (arg1 == -3) {
-        SaveWindow_ShowMessage(*(void **)((u8 *)arg0 + 4), 0x2F);
+        SaveWindow_ShowMessage(((WriteSaveHandler *)arg0)->unk4, 0x2F);
     } else {
         FileSaveHandler_OnError(arg0, arg1);
     }
@@ -1435,12 +1458,12 @@ void WriteSaveHandler_OnError(void *arg0, s32 arg1) {
 void WriteSaveHandler_OnNoSpaceAnswer(void *arg0) {
     s32 SaveWindow_GetOption(void *);
     void SaveWindow_ShowMessage(void *, s32);
-    switch (SaveWindow_GetOption(*(void **)((u8 *)arg0 + 4))) {
+    switch (SaveWindow_GetOption(((WriteSaveHandler *)arg0)->unk4)) {
     case 0:
-        SaveWindow_ShowMessage(*(void **)((u8 *)arg0 + 4), 0x3B);
+        SaveWindow_ShowMessage(((WriteSaveHandler *)arg0)->unk4, 0x3B);
         break;
     case 1:
-        **(s32 **)((u8 *)arg0 + 8) = 5;
+        *((WriteSaveHandler *)arg0)->unk8 = 5;
         break;
     }
 }
@@ -1448,12 +1471,12 @@ void WriteSaveHandler_OnNoSpaceAnswer(void *arg0) {
 void WriteSaveHandler_OnCorruptedAnswer(void *arg0) {
     s32 SaveWindow_GetOption(void *);
     void SaveWindow_ShowMessage(void *, s32);
-    switch (SaveWindow_GetOption(*(void **)((u8 *)arg0 + 4))) {
+    switch (SaveWindow_GetOption(((WriteSaveHandler *)arg0)->unk4)) {
     case 0:
-        SaveWindow_ShowMessage(*(void **)((u8 *)arg0 + 4), 0x3B);
+        SaveWindow_ShowMessage(((WriteSaveHandler *)arg0)->unk4, 0x3B);
         break;
     case 1:
-        **(s32 **)((u8 *)arg0 + 8) = 4;
+        *((WriteSaveHandler *)arg0)->unk8 = 4;
         break;
     }
 }
@@ -1559,7 +1582,7 @@ extern void SaveHandler_Fail(void *, s32);
 extern void SaveHandler_OnMessageClosed(void *, s32);
 extern void SaveStep_SetStatus(void *, int);
 void MainSaveAskStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32)MainSaveBlock_Get(arg0);
+    *(s32 *)&((MainSaveAskStep *)arg0)->unk10 = (s32)MainSaveBlock_Get(arg0);
 }
 
 #pragma scheduling on
@@ -1615,6 +1638,11 @@ extern "C" void MainSaveAskStep_Ask(void *arg0) {
         SaveStep_Fail(arg0, 0);
     }
 }
+typedef struct PastReadStep {
+    /* 0000 */ u8 pad0[0xC];
+    /* 000C */ void *unkC;
+    /* 0010 */ s32 unk10;
+} PastReadStep;
 #pragma pop
 #pragma cplusplus reset
 void *PastReadStep_Create(void *arg0) {
@@ -1622,8 +1650,8 @@ void *PastReadStep_Create(void *arg0) {
     void *SectionReadStep_Create(void *);
     register void *result = arg0;
     SectionReadStep_Create(result);
-    *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_73A0);
-    *(s32 *)((u8 *)result + 0x10) = 0;
+    ((PastReadStep *)result)->unkC = ((u8 *)lbl_1_data_73A0);
+    ((PastReadStep *)result)->unk10 = 0;
     return result;
 }
 
@@ -1640,7 +1668,7 @@ void* PastReadStep_Destroy(void* arg0, int arg1) {
 }
 #pragma pop
 void PastReadStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32)MainSaveBlock_Get(arg0);
+    ((PastReadStep *)arg0)->unk10 = (s32)MainSaveBlock_Get(arg0);
 }
 
 void PastReadStep_OnGood(void *arg0) {
@@ -1767,7 +1795,7 @@ void WriteStep_OnDone(void *, int);
 #pragma scheduling on
 void SuccessWriteStep_OnDone(void *arg0, int arg1) {
     int r = 0;
-    if (((SuccessWriteStep *)arg0)->unk10 == 1 && M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 0x31C) == 6) {
+    if (((SuccessWriteStep *)arg0)->unk10 == 1 && M2C_FIELD(((void *)((SuccessWriteStep *)arg0)->unk20), s32 *, 0x31C) == 6) {
         r = 1;
     }
     if (r) {
@@ -2014,9 +2042,13 @@ s32 SaveResetStep_Destroy(s32 arg0, int arg1) {
     }
     return arg0;
 }
+typedef struct SaveResetStep {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ s32 unk10;
+} SaveResetStep;
 #pragma scheduling reset
 void SaveResetStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32)FileSaveBlock_Get(arg0);
+    ((SaveResetStep *)arg0)->unk10 = (s32)FileSaveBlock_Get(arg0);
 }
 
 #pragma scheduling on
@@ -2039,13 +2071,18 @@ void SaveResetStep_OnError(void *arg0) {
     SaveStep_SetStatus(arg0, 1);
 }
 
+typedef struct HeaderReadStep {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ void *unk8;
+    /* 000C */ void *unkC;
+} HeaderReadStep;
 #pragma scheduling on
 void *HeaderReadStep_Create(void *arg0) {
     extern ScreenCallback lbl_1_data_75D0[];
     void HeaderStep_Create(void *);
     register void *result = arg0;
     HeaderStep_Create(result);
-    *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_75D0);
+    ((HeaderReadStep *)result)->unkC = ((u8 *)lbl_1_data_75D0);
     return result;
 }
 #pragma scheduling reset
@@ -2064,7 +2101,7 @@ s32 HeaderReadStep_Destroy(s32 arg0, int arg1) {
 
 #pragma scheduling on
 void HeaderReadStep_ShowCorrupted(void *arg0) {
-    SaveWindow_ShowMessage(M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 4), SaveMessage_PickCorrupted(arg0));
+    SaveWindow_ShowMessage(M2C_FIELD(((HeaderReadStep *)arg0)->unk8, void **, 4), SaveMessage_PickCorrupted(arg0));
 }
 #pragma scheduling reset
 
@@ -2115,7 +2152,7 @@ void FileCheckStep_OnMessage(void *arg0, s32 arg1) {
 void FileCheckStep_OnError(void *arg0, s32 arg1) {
     extern void SaveStep_OnError(void *, void *);
     if (arg1 == -3) {
-        SaveBlock_SetFileState(M2C_FIELD(arg0, void **, 0x10), 0);
+        SaveBlock_SetFileState(((void *)((FileCheckStep *)arg0)->unk10), 0);
         SaveStep_SetStatus(arg0, 1);
     } else {
         SaveStep_OnError(arg0, (void *)arg1);
@@ -2261,9 +2298,13 @@ s32 QuietHeaderStep_Destroy(s32 arg0, int arg1) {
     }
     return arg0;
 }
+typedef struct QuietHeaderStep {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ s32 unk10;
+} QuietHeaderStep;
 #pragma scheduling reset
 void QuietHeaderStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32)FileSaveBlock_Get(arg0);
+    ((QuietHeaderStep *)arg0)->unk10 = (s32)FileSaveBlock_Get(arg0);
 }
 
 #pragma scheduling on
@@ -2273,7 +2314,7 @@ void QuietHeaderStep_OnError(L693D0_Arg *arg0) {
 }
 void QuietHeaderStep_OnHeaderBad(L693D0_Arg *arg0) {
     extern void FileSaveBlock_Clear(void *);
-    FileSaveBlock_Clear(M2C_FIELD(arg0, void **, 0x10));
+    FileSaveBlock_Clear(((void *)((QuietHeaderStep *)arg0)->unk10));
     SaveBlock_SetFileState(arg0->ctx->unkC, 1);
     SaveStep_SetStatus(arg0, 1);
 }
@@ -2314,7 +2355,7 @@ s32 SuccessHeaderStep_Destroy(s32 arg0, int arg1) {
 
 #pragma scheduling on
 void SuccessHeaderStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32)MainSaveBlock_Get(arg0);
+    *(s32 *)&((SuccessHeaderStep *)arg0)->unk14 = (s32)MainSaveBlock_Get(arg0);
     WriteCheckStep_TakeBlock(arg0);
 }
 
@@ -2491,7 +2532,7 @@ s32 BannerWriteStep_Destroy(s32 arg0, int arg1) {
 }
 #pragma scheduling reset
 void BannerWriteStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xF0C0) = (s32)FileSaveBlock_Get(arg0);
+    *(s32 *)&((BannerWriteStep *)arg0)->unkF0C0 = (s32)FileSaveBlock_Get(arg0);
 }
 #pragma opt_strength_reduction off
 #pragma dont_inline off
@@ -2551,7 +2592,7 @@ extern "C" void BannerWriteStep_Start(void *arg0) {
         memcpy(((A68A70 *)self)->a[i], (void *)(*e)[2], 0x1200);
     }
     t = *((T **)((BannerWriteStep *)self)->unk8);
-    if (t->v34(((void *(*)(void *))FileSaveLayout_GetBannerPath)(obj), self + 0x20, ((s32 (*)(void *))FileSaveLayout_GetBannerSize)(obj), 0x34) != 0) {
+    if (t->v34(((void *(*)(void *))FileSaveLayout_GetBannerPath)(obj), (u8 *)&((BannerWriteStep *)self)->unk0 + OFFSET_OF(BannerWriteStep, obj20), ((s32 (*)(void *))FileSaveLayout_GetBannerSize)(obj), 0x34) != 0) {
         *(s32 *)self = 1;
     } else {
         SaveStep_CountTry(self);
@@ -2736,7 +2777,7 @@ extern "C" void FileCreateStep_ShowSaving(void *arg0) {
     void *p;
     void *value;
     s32 id;
-    value = M2C_FIELD(((Ret *)M2C_FIELD(arg0, C67708A **, 0x10)->v4C())->v34(), void **, 0x14);
+    value = M2C_FIELD(((Ret *)((C67708A *)((FileCreateStep *)arg0)->unk10)->v4C())->v34(), void **, 0x14);
     p = M2C_FIELD(((FileCreateStep *)arg0)->unk8, void **, 0xC);
     switch (SaveBlock_GetKind(p)) {
     case 0:
@@ -2766,11 +2807,16 @@ void FileCreateStep_OnFailed(void *arg0) {
     }
 }
 
+typedef struct FileDeleteStep {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ void *unk8;
+    /* 000C */ void *unkC;
+} FileDeleteStep;
 #pragma scheduling on
 void *FileDeleteStep_Create(void *arg0) {
     register void *result = arg0;
     SaveStep_Create(result);
-    *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_78C0);
+    ((FileDeleteStep *)result)->unkC = ((u8 *)lbl_1_data_78C0);
     return result;
 }
 #pragma scheduling reset
@@ -2827,7 +2873,7 @@ void FileDeleteStep_OnMessage(void *arg0, int arg1) {
 }
 
 void FileDeleteStep_OnDone(void *arg0, s32 arg1) {
-    SaveBlock_SetFileState(M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 0xC), 0);
+    SaveBlock_SetFileState(M2C_FIELD(((FileDeleteStep *)arg0)->unk8, void **, 0xC), 0);
     SaveStep_OnDone(arg0, arg1);
 }
 
@@ -3001,10 +3047,15 @@ void SummaryReadStep_OnStarted(void) {
 
 extern ScreenCallback lbl_1_data_79B8[];
 void *SectionReadStep_Create(void *);
+typedef struct QuietReadStep {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ u8 *unk8;
+    /* 000C */ void *unkC;
+} QuietReadStep;
 void *QuietReadStep_Create(void *arg0) {
     register void *result = arg0;
     SectionReadStep_Create(result);
-    *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_79B8);
+    ((QuietReadStep *)result)->unkC = ((u8 *)lbl_1_data_79B8);
     return result;
 }
 
@@ -3023,7 +3074,7 @@ void* QuietReadStep_Destroy(void* arg0, int arg1) {
 #pragma cplusplus on
 #pragma scheduling on
 extern "C" void QuietReadStep_OnGood(L693D0_Arg *arg0) {
-    C6735C *obj = *(C6735C **)(*(u8 **)((u8 *)arg0 + 8) + 0xC);
+    C6735C *obj = *(C6735C **)(((QuietReadStep *)arg0)->unk8 + 0xC);
     if (obj->v24() != 0) {
         SaveStep_Fail(arg0, 0);
     } else {
@@ -3267,7 +3318,7 @@ void *MenuReadJob_Create(void *arg0) {
     extern ScreenCallback lbl_1_data_7AD8[];
     SectionReadJob_Create(arg0);
     ((MenuReadJob *)arg0)->unk10 = ((u8 *)lbl_1_data_7AD8);
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    *(s32 *)&((MenuReadJob *)arg0)->unk24 = 0;
     return arg0;
 }
 #pragma scheduling reset
@@ -3286,7 +3337,7 @@ void SectionReadJob_ClearSteps(void *);
 void *SuccessReadStep_Create(void *);
 void SaveStepsJob_FailBadState(void *);
 void MenuReadJob_ClearSteps(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    *(s32 *)&((MenuReadJob *)arg0)->unk24 = 0;
     SectionReadJob_ClearSteps(arg0);
 }
 
@@ -3321,12 +3372,16 @@ extern "C" int MenuReadJob_BuildReadSteps(C6B468 *self) {
 }
 #pragma cplusplus reset
 
+typedef struct PastReadJob {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ void *unk10;
+} PastReadJob;
 #pragma scheduling on
 void *PastReadJob_Create(void *arg0) {
     extern RET_6B374 SectionReadJob_Create(void *);
     extern ScreenCallback lbl_1_data_7B18[];
     SectionReadJob_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_1_data_7B18);
+    ((PastReadJob *)arg0)->unk10 = ((u8 *)lbl_1_data_7B18);
     return arg0;
 }
 #pragma scheduling reset
@@ -3346,11 +3401,15 @@ void *PastReadJob_NewReadStep(void) {
     return p;
 }
 
+typedef struct SuccessReadJob {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ void *unk10;
+} SuccessReadJob;
 void *SuccessReadJob_Create(void *arg0) {
     extern RET_6B374 SectionReadJob_Create(void *);
     extern ScreenCallback lbl_1_data_7B58[];
     SectionReadJob_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_1_data_7B58);
+    ((SuccessReadJob *)arg0)->unk10 = ((u8 *)lbl_1_data_7B58);
     return arg0;
 }
 
@@ -3418,11 +3477,17 @@ void MainWriteJob_Restart(void *arg0) {
     void **p = ((MainWriteJob *)arg0)->unk4;
     SaveStepsJob_Begin(arg0, p[0], ((MainWriteJob *)arg0)->unk14, p[1]);
 }
+typedef struct SuccessWriteJob {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ u8 pad8[0x8];
+    /* 0010 */ void *unk10;
+} SuccessWriteJob;
 #pragma scheduling on
 void *SuccessWriteJob_Create(void *arg0) {
     extern ScreenCallback lbl_1_data_7BE0[];
     MainWriteJob_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_1_data_7BE0);
+    ((SuccessWriteJob *)arg0)->unk10 = ((u8 *)lbl_1_data_7BE0);
     return arg0;
 }
 #pragma scheduling reset
@@ -3434,14 +3499,14 @@ void* SuccessWriteJob_Destroy(void* arg0, int arg1) {
 }
 
 int SuccessWriteJob_CreateHandler(void *arg0) {
-    if (*(void **)((char *)arg0 + 4) == 0) {
+    if (((SuccessWriteJob *)arg0)->unk4 == 0) {
         void *p = Memory_NewInHeap(0x1C, 1);
         if (p != 0) {
             p = SuccessSaveHandler_Create(p);
         }
-        *(void **)((char *)arg0 + 4) = p;
+        ((SuccessWriteJob *)arg0)->unk4 = p;
     }
-    return *(void **)((char *)arg0 + 4) != 0;
+    return *(void **)&((SuccessWriteJob *)arg0)->unk4 != 0;
 }
 
 void SuccessWriteJob_NewHeaderStep(void) {
@@ -3461,11 +3526,17 @@ void SuccessWriteJob_NewWriteStep(void) {
     }
 }
 
+typedef struct SuccessCreateJob {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ u8 pad8[0x8];
+    /* 0010 */ void *unk10;
+} SuccessCreateJob;
 void *SuccessCreateJob_Create(void *arg0) {
     extern void *FileCreateJob_Create(void *);
     extern ScreenCallback lbl_1_data_7C28[];
     FileCreateJob_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_1_data_7C28);
+    ((SuccessCreateJob *)arg0)->unk10 = ((u8 *)lbl_1_data_7C28);
     return arg0;
 }
 
@@ -3480,14 +3551,14 @@ extern "C" void *SuccessCreateJob_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 int SuccessCreateJob_CreateHandler(void *arg0) {
-    if (*(void **)((char *)arg0 + 4) == 0) {
+    if (((SuccessCreateJob *)arg0)->unk4 == 0) {
         void *p = Memory_NewInHeap(0x1C, 1);
         if (p != 0) {
             p = SuccessSaveHandler_Create(p);
         }
-        *(void **)((char *)arg0 + 4) = p;
+        ((SuccessCreateJob *)arg0)->unk4 = p;
     }
-    return *(void **)((char *)arg0 + 4) != 0;
+    return *(void **)&((SuccessCreateJob *)arg0)->unk4 != 0;
 }
 void SuccessCreateJob_NewWriteStep(void) {
     void *obj = Memory_NewInHeap(0x28, 1);
@@ -3496,7 +3567,7 @@ void SuccessCreateJob_NewWriteStep(void) {
     }
 }
 typedef struct SummaryReadJob {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ void *unk4;
     /* 0008 */ s32 unk8;
     /* 000C */ u8 padC[0x4];
@@ -3553,10 +3624,10 @@ extern "C" int SummaryReadJob_BuildSteps(C6B468 *self) {
     if (c != 0) {
         c = SummaryReadStep_Create(c);
     }
-    M2C_FIELD(self, void **, 0x28) = c;
+    *(void * *)&((SummaryReadJob *)self)->unk28 = c;
     if (self->p20 != 0 && ((SummaryReadJob *)self)->unk24 != 0 && c != 0) {
         SaveStep_SetNext(self->p20, ((SummaryReadJob *)self)->unk24);
-        SaveStep_SetNext(((SummaryReadJob *)self)->unk24, M2C_FIELD(self, void **, 0x28));
+        SaveStep_SetNext(((SummaryReadJob *)self)->unk24, ((void *)((SummaryReadJob *)self)->unk28));
         self->v18(self->p20);
     } else {
         SaveStepsJob_FailNoMemory(self);
@@ -3583,7 +3654,7 @@ int SummaryReadJob_CreateHandler(void *arg0) {
 #pragma scheduling reset
 void SummaryReadJob_ClearSteps(void *arg0) {
     ((SummaryReadJob *)arg0)->unk20 = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    *(s32 *)&((SummaryReadJob *)arg0)->unk24 = 0;
     ((SummaryReadJob *)arg0)->unk28 = 0;
 }
 
@@ -3600,7 +3671,7 @@ void SummaryReadJob_OnStepDone(void *arg0) {
         b = SaveBlock_GetKind(((SummaryReadJob *)arg0)->unk14);
         ok = SaveStates_Get(((u8 *)((SummaryReadJob *)arg0)->unk14) + 0x10, b, a) == 2;
         if (!ok) {
-            SaveStep_DeleteNext(*(void **)arg0);
+            SaveStep_DeleteNext(((SummaryReadJob *)arg0)->vtable);
             r = 0;
         }
     }
@@ -3639,7 +3710,7 @@ void *BootReadJob_Create(void *arg0) {
     ((BootReadJob *)arg0)->unk24 = 0;
     ((BootReadJob *)arg0)->unk28 = 0;
     ((BootReadJob *)arg0)->unk2C = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    *(s32 *)&((BootReadJob *)arg0)->unk30 = 0;
     return arg0;
 }
 #pragma scheduling reset
@@ -3675,7 +3746,7 @@ extern "C" int BootReadJob_BuildSteps(C6B2A8 *arg0) {
             MissingSpaceStep_Create(b);
             M2C_FIELD(b, void **, 0xC) = ((u8 *)lbl_1_data_7CA0);
         }
-        M2C_FIELD(arg0, void **, 0x2C) = b;
+        *(void * *)&((BootReadJob *)arg0)->unk2C = b;
         if (b != 0) {
             arg0->v18(b);
             return 1;
@@ -3695,7 +3766,7 @@ extern "C" int BootReadJob_BuildSteps(C6B2A8 *arg0) {
         if (b != 0) {
             b = QuietReadStep_Create(b);
         }
-        M2C_FIELD(arg0, void **, 0x28) = b;
+        *(void * *)&((BootReadJob *)arg0)->unk28 = b;
         if (((BootReadJob *)arg0)->unk30 != 0 && b != 0) {
             SaveStep_SetNext(((BootReadJob *)arg0)->unk30, b);
             arg0->v18(((BootReadJob *)arg0)->unk30);
@@ -3727,7 +3798,7 @@ int BootReadJob_CreateHandler(void *arg0) {
 void BootReadJob_ClearSteps(void *arg0) {
     ((BootReadJob *)arg0)->unk28 = 0;
     ((BootReadJob *)arg0)->unk2C = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    *(s32 *)&((BootReadJob *)arg0)->unk30 = 0;
     FileCheckJob_ClearSteps(arg0);
 }
 
@@ -3835,10 +3906,16 @@ s32 AllSpaceStep_Destroy(register s32 arg0, register int arg1) {
     return arg0;
 }
 
+typedef struct BannerCheckJob {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ void *unk10;
+    /* 0014 */ u8 pad14[0x8];
+    /* 001C */ s32 unk1C;
+} BannerCheckJob;
 void *BannerCheckJob_Create(void *arg0) {
     NandJob_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_1_data_7D30);
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    ((BannerCheckJob *)arg0)->unk10 = ((u8 *)lbl_1_data_7D30);
+    ((BannerCheckJob *)arg0)->unk1C = 0;
     return arg0;
 }
 
@@ -3866,14 +3943,20 @@ extern "C" int BannerCheckJob_BuildSteps(C6AB1C *arg0) {
 #pragma cplusplus reset
 
 void BannerCheckJob_ClearSteps(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    ((BannerCheckJob *)arg0)->unk1C = 0;
 }
 
+typedef struct SaveResetJob {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ void *unk10;
+    /* 0014 */ u8 pad14[0x8];
+    /* 001C */ s32 unk1C;
+} SaveResetJob;
 extern ScreenCallback lbl_1_data_7D68[];
 void *SaveResetJob_Create(void *arg0) {
     NandJob_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_1_data_7D68);
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    ((SaveResetJob *)arg0)->unk10 = ((u8 *)lbl_1_data_7D68);
+    ((SaveResetJob *)arg0)->unk1C = 0;
     return arg0;
 }
 
@@ -3900,7 +3983,7 @@ extern "C" int SaveResetJob_BuildSteps(C6AB1C *arg0) {
 #pragma cplusplus reset
 
 void SaveResetJob_ClearSteps(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    ((SaveResetJob *)arg0)->unk1C = 0;
 }
 
 typedef struct FileCheckJob {
@@ -4327,7 +4410,7 @@ extern "C" int SlotCheckJob_BuildSteps(C6B2A8 *arg0) {
         if (b != 0) {
             b = MissingSpaceStep_Create(b);
         }
-        M2C_FIELD(arg0, void **, 0x28) = b;
+        *(void * *)&((SlotCheckJob *)arg0)->unk28 = b;
         if (b != 0) {
             SaveStep_SetNext(arg0->p1C, b);
             arg0->v18(arg0->p1C);
@@ -4786,11 +4869,15 @@ void *RemoteReadJob_NewHeaderStep(void) {
     return p;
 }
 
+typedef struct RemoteQuietReadJob {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ void *unk10;
+} RemoteQuietReadJob;
 void *RemoteQuietReadJob_Create(void *arg0) {
     extern void *RemoteReadJob_Create(void *);
     extern ScreenCallback lbl_1_data_7FE8[];
     RemoteReadJob_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_1_data_7FE8);
+    ((RemoteQuietReadJob *)arg0)->unk10 = ((u8 *)lbl_1_data_7FE8);
     return arg0;
 }
 
@@ -4984,10 +5071,15 @@ struct V6C980 : P6C980 { virtual void v08(); virtual void v0C(); virtual void v1
 
 extern ScreenCallback lbl_1_data_80A8[];
 void *RemoteHeaderStep_Create(void *);
+typedef struct RemoteWriteCheckStep {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ void *unk8;
+    /* 000C */ void *unkC;
+} RemoteWriteCheckStep;
 void *RemoteWriteCheckStep_Create(void *arg0) {
     register void *result = arg0;
     RemoteHeaderStep_Create(result);
-    *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_80A8);
+    ((RemoteWriteCheckStep *)result)->unkC = ((u8 *)lbl_1_data_80A8);
     return result;
 }
 
@@ -5001,7 +5093,7 @@ void* RemoteWriteCheckStep_Destroy(register void* arg0, register int arg1) {
 }
 
 void RemoteWriteCheckStep_OnMessage(void *arg0, s32 arg1) {
-    s32 r = ((s32 (*)(void *))SaveWindow_IsYes)(*(void **)((u8 *)(*(void **)((u8 *)arg0 + 8)) + 4));
+    s32 r = ((s32 (*)(void *))SaveWindow_IsYes)(*(void **)((u8 *)(((RemoteWriteCheckStep *)arg0)->unk8) + 4));
     switch (arg1) {
     case 0xB8:
     case 0xB9:
@@ -5029,10 +5121,10 @@ void RemoteWriteCheckStep_OnMessage(void *arg0, s32 arg1) {
 void RemoteWriteCheckStep_OnError(void *arg0, s32 arg1) {
     switch (arg1) {
     case -101:
-        SaveWindow_ShowMessage(*(void **)((u8 *)(*(void **)((u8 *)arg0 + 8)) + 4), 0xB6);
+        SaveWindow_ShowMessage(*(void **)((u8 *)(((RemoteWriteCheckStep *)arg0)->unk8) + 4), 0xB6);
         break;
     case -102:
-        SaveWindow_ShowMessage(*(void **)((u8 *)(*(void **)((u8 *)arg0 + 8)) + 4), 0xB5);
+        SaveWindow_ShowMessage(*(void **)((u8 *)(((RemoteWriteCheckStep *)arg0)->unk8) + 4), 0xB5);
         break;
     default:
         SaveStep_OnError(arg0, (void *)arg1);
@@ -5054,14 +5146,19 @@ extern "C" void RemoteWriteCheckStep_OnHeaderGood(C6C618 *arg0) {
 #pragma cplusplus reset
 
 void RemoteWriteCheckStep_OnHeaderBad(void *arg0) {
-    SaveWindow_ShowMessage(M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 4), 0xB5);
+    SaveWindow_ShowMessage(M2C_FIELD(((RemoteWriteCheckStep *)arg0)->unk8, void **, 4), 0xB5);
 }
 
+typedef struct RemoteQuietHeaderStep {
+    /* 0000 */ u8 pad0[0xC];
+    /* 000C */ void *unkC;
+    /* 0010 */ void *unk10;
+} RemoteQuietHeaderStep;
 extern ScreenCallback lbl_1_data_8100[];
 void *RemoteQuietHeaderStep_Create(void *arg0) {
     register void *result = arg0;
     RemoteHeaderStep_Create(result);
-    *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_8100);
+    ((RemoteQuietHeaderStep *)result)->unkC = ((u8 *)lbl_1_data_8100);
     return result;
 }
 
@@ -5120,7 +5217,7 @@ extern "C" void RemoteQuietHeaderStep_OnHeaderBad(V6C980 *self) {
 }
 
 extern "C" void RemoteQuietHeaderStep_EndWith(void *arg0, s32 arg1, int arg2) {
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), s32 *, 0x1DC) = arg1;
+    M2C_FIELD(((RemoteQuietHeaderStep *)arg0)->unk10, s32 *, 0x1DC) = arg1;
     if (arg2 != 0) {
         SaveStep_SetStatus(arg0, 1);
     } else {
@@ -5186,7 +5283,7 @@ s32 RemoteAddressStep_Destroy(s32 arg0, int arg1) {
 }
 
 void RemoteAddressStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32)RemoteSaveBlock_Get(arg0);
+    *(s32 *)&((RemoteAddressStep *)arg0)->unk10 = (s32)RemoteSaveBlock_Get(arg0);
 }
 
 #pragma cplusplus on
@@ -5256,12 +5353,17 @@ extern "C" void SameRemoteStep_Wait(void *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct RemoteTitleStep {
+    /* 0000 */ u8 pad0[0xC];
+    /* 000C */ void *unkC;
+    /* 0010 */ s32 unk10;
+} RemoteTitleStep;
 void *RemoteTitleStep_Create(void *arg0) {
     extern ScreenCallback lbl_1_data_8238[];
     extern void *SaveStep_Create(void *);
     SaveStep_Create(arg0);
-    *(void **)((u8 *)arg0 + 0xC) = ((u8 *)lbl_1_data_8238);
-    *(s32 *)((u8 *)arg0 + 0x10) = 0;
+    ((RemoteTitleStep *)arg0)->unkC = ((u8 *)lbl_1_data_8238);
+    ((RemoteTitleStep *)arg0)->unk10 = 0;
     return arg0;
 }
 
@@ -5274,7 +5376,7 @@ s32 RemoteTitleStep_Destroy(s32 arg0, int arg1) {
 }
 
 void RemoteTitleStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32)RemoteSaveBlock_Get(arg0);
+    ((RemoteTitleStep *)arg0)->unk10 = (s32)RemoteSaveBlock_Get(arg0);
 }
 
 extern void *SaveBlock_BuildPath(void *);
@@ -5379,10 +5481,16 @@ extern "C" void RemoteWriteStep_ShowSaving(void *arg0) {
     void *c = *(void **)(((RemoteWriteStep *)arg0)->unk8 + 4);
     SaveWindow_ShowProgress(c, 0xB1, v, 0);
 }
+typedef struct RemoteConnectedStep {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ u8 *unk8;
+    /* 000C */ void *unkC;
+    /* 0010 */ u8 *unk10;
+} RemoteConnectedStep;
 #pragma cplusplus reset
 void *RemoteConnectedStep_Create(void *arg0) {
     RemoteAddressStep_Create(arg0);
-    *(void **)((u8 *)arg0 + 0xC) = ((u8 *)lbl_1_data_8320);
+    ((RemoteConnectedStep *)arg0)->unkC = ((u8 *)lbl_1_data_8320);
     return arg0;
 }
 
@@ -5405,21 +5513,26 @@ void RemoteConnectedStep_OnMessage(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void RemoteConnectedStep_Wait(void *arg0) {
-    V6D410 *o = *(V6D410 **)*(u8 **)((u8 *)arg0 + 8);
+    V6D410 *o = *(V6D410 **)*(u8 **)&((RemoteConnectedStep *)arg0)->unk8;
     s32 i = o->v1C();
-    if (RemoteAddress_IsSet(*(u8 **)((u8 *)arg0 + 0x10) + i * 12 + 0x3C)) {
+    if (RemoteAddress_IsSet(((RemoteConnectedStep *)arg0)->unk10 + i * 12 + 0x3C)) {
         SaveStep_SetStatus(arg0, 1);
     } else {
-        SaveWindow_ShowMessage(*(void **)(*(u8 **)((u8 *)arg0 + 8) + 4), 0xBF);
+        SaveWindow_ShowMessage(*(void **)(((RemoteConnectedStep *)arg0)->unk8 + 4), 0xBF);
     }
 }
 #pragma cplusplus reset
 
+typedef struct RemoteNewTitleStep {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ u8 *unk8;
+    /* 000C */ void *unkC;
+} RemoteNewTitleStep;
 extern ScreenCallback lbl_1_data_8368[];
 void *RemoteNewTitleStep_Create(void *arg0) {
     register void *result = arg0;
     RemoteTitleStep_Create(result);
-    *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_8368);
+    ((RemoteNewTitleStep *)result)->unkC = ((u8 *)lbl_1_data_8368);
     return result;
 }
 
@@ -5437,7 +5550,7 @@ s32 RemoteNewTitleStep_Destroy(register s32 arg0, register int arg1) {
 
 #pragma cplusplus on
 extern "C" void RemoteNewTitleStep_Start(void *arg0) {
-    (*(X6D520 **)(*(u8 **)((u8 *)arg0 + 8) + 0xC))->v34();
+    (*(X6D520 **)(((RemoteNewTitleStep *)arg0)->unk8 + 0xC))->v34();
     RemoteTitleStep_Start((W6CF88 *)arg0);
 }
 
@@ -5452,9 +5565,15 @@ extern "C" void *NandSavePort_Create(void *arg0, void *arg1) {
 
 #pragma cplusplus reset
 
+typedef struct NandSavePort {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ u8 pad3C[0x58];
+    /* 0094 */ u8 obj94[0x4];
+} NandSavePort;
 void *NandSavePort_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        SaveFile_Destroy((u8 *)arg0 + 0x94, -1);
+        SaveFile_Destroy(((NandSavePort *)arg0)->obj94, -1);
         SavePort_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -5462,7 +5581,7 @@ void *NandSavePort_Destroy(void *arg0, s32 arg1) {
 }
 
 void NandSavePort_Close(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x38) > 2) {
+    if (((NandSavePort *)arg0)->unk38 > 2) {
         FileLoader_ReleaseList(Engine_GetFiles(), ((u8 *)lbl_1_rodata_3E00));
     }
     SavePort_Close(arg0);
@@ -5597,7 +5716,7 @@ s32 NandSavePort_StartResetJob(void *arg0) {
 
 int NandSavePort_NeedsFiles(void) { return 1; }
 
-void *NandSavePort_GetDevice(u8 *arg0) { return arg0 + 0x94; }
+void *NandSavePort_GetDevice(u8 *arg0) { return ((NandSavePort *)arg0)->obj94; }
 
 extern void *MainSaveBlock_Create(void *);
 extern void *MainSaveBlock_Destroy(void *, s32);
@@ -5605,7 +5724,8 @@ extern ScreenCallback lbl_1_data_8428[];
 extern void *lbl_1_bss_7380[2];
 void * lbl_1_bss_7380[2];
 typedef struct MainSavePort {
-    /* 0000 */ u8 pad0[0x40];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x3C];
     /* 0040 */ u8 obj40[0x54];
     /* 0094 */ u8 obj94[0x1EC];
     /* 0280 */ s32 unk280;
@@ -5617,7 +5737,7 @@ typedef struct MainSavePort {
 } MainSavePort;
 void *MainSavePort_Create(void *arg0, void *arg1) {
     NandSavePort_Create(arg0, arg1);
-    *(void **)arg0 = ((u8 *)lbl_1_data_8428);
+    ((MainSavePort *)arg0)->vtable = ((u8 *)lbl_1_data_8428);
     MainSaveBlock_Create((u8 *)&((MainSavePort *)arg0)->unk280);
     lbl_1_bss_7380[0] = arg0;
     return arg0;
@@ -5641,8 +5761,8 @@ extern "C" void *MainSavePort_New(s32 arg0, void *arg1) {
     V6E0F0 *p = (V6E0F0 *)Memory_NewInHeap(0x5c0, 1);
     if (p != 0) {
         NandSavePort_Create(p, arg1);
-        *(void **)p = ((u8 *)lbl_1_data_8428);
-        MainSaveBlock_Create((u8 *)p + 0x280);
+        ((MainSavePort *)p)->vtable = ((u8 *)lbl_1_data_8428);
+        MainSaveBlock_Create((u8 *)&((MainSavePort *)p)->unk280);
         lbl_1_bss_7380[0] = p;
     }
     if (p != 0) {
@@ -5754,7 +5874,7 @@ extern "C" int MainSavePort_StartCheck(W6DE2C *arg0) {
 void MainSavePort_GetFileState(char *arg0) { SaveStates_Get(((MainSavePort *)arg0)->obj290, 0, 0); }
 
 void MainSavePort_BeginJob(void *arg0) {
-    SaveStepsJob_Begin(((void **)arg0)[0x3c / 4], ((MainSavePort *)arg0)->obj94, (u8 *)&((MainSavePort *)arg0)->unk280, ((MainSavePort *)arg0)->obj40);
+    SaveStepsJob_Begin(((void * *)&((MainSavePort *)arg0)->vtable)[0x3c / 4], ((MainSavePort *)arg0)->obj94, (u8 *)&((MainSavePort *)arg0)->unk280, ((MainSavePort *)arg0)->obj40);
 }
 
 int MainSavePort_IsCheckRequest(void *arg0) {
@@ -5813,9 +5933,9 @@ void MainSavePort_StartQuietReadJob(void *arg0) {
     SavePort_StartJob(arg0, p);
 }
 
-void* MainSavePort_GetFileBlock(u8* arg0) { return arg0 + 0x280; }
+void* MainSavePort_GetFileBlock(u8* arg0) { return (u8 *)&((MainSavePort *)arg0)->unk280; }
 
-void* MainSavePort_GetBlock(u8* arg0) { return arg0 + 0x280; }
+void* MainSavePort_GetBlock(u8* arg0) { return (u8 *)&((MainSavePort *)arg0)->unk280; }
 
 extern s32 lbl_1_bss_7388[2];
 extern void *MainSavePort_Destroy(void*, int);
@@ -5830,6 +5950,10 @@ void* BootSavePort_Destroy(void* arg0, int arg1) {
     return arg0;
 }
 
+typedef struct BootSavePort {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x5BC];
+} BootSavePort;
 extern ScreenCallback lbl_1_data_84A0[];
 #pragma cplusplus on
 extern "C" void *BootSavePort_New(s32 arg0, void *arg1) {
@@ -5839,7 +5963,7 @@ extern "C" void *BootSavePort_New(s32 arg0, void *arg1) {
     V6E0F0 *p = (V6E0F0 *)Memory_NewInHeap(0x5c0, 1);
     if (p != 0) {
         MainSavePort_Create(p, arg1);
-        *(void **)p = ((u8 *)lbl_1_data_84A0);
+        ((BootSavePort *)p)->vtable = ((u8 *)lbl_1_data_84A0);
         lbl_1_bss_7388[0] = (s32)p;
     }
     if (p != 0) {
@@ -5954,10 +6078,15 @@ int MenuSavePort_StartCheck(struct W6DE2C *arg0) {
     return MainSavePort_StartCheck(arg0);
 }
 
+typedef struct MenuSavePort {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x598];
+    /* 059C */ s32 unk59C;
+} MenuSavePort;
 void MenuSavePort_StartRequestJob(void *arg0) {
     extern void *MenuReadJob_Create(void *);
     void *p;
-    if (*(s32 *)((u8 *)arg0 + 0x59C) == 0) {
+    if (((MenuSavePort *)arg0)->unk59C == 0) {
         p = Memory_NewInHeap(0x28, 1);
         if (p != 0) {
             p = MenuReadJob_Create(p);
@@ -6023,10 +6152,15 @@ extern "C" int PastSavePort_StartRead(W6DE2C *arg0, void *arg1_, s32 arg2) {
 }
 #pragma cplusplus reset
 
+typedef struct PastSavePort {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x598];
+    /* 059C */ s32 unk59C;
+} PastSavePort;
 void PastSavePort_StartRequestJob(void *arg0) {
     extern void *PastReadJob_Create(void *);
     void *p;
-    if (*(s32 *)((u8 *)arg0 + 0x59C) == 3) {
+    if (((PastSavePort *)arg0)->unk59C == 3) {
         p = Memory_NewInHeap(0x24, 1);
         if (p != 0) {
             p = PastReadJob_Create(p);
@@ -6048,6 +6182,10 @@ void* SuccessSavePort_Destroy(void* arg0, int arg1) {
     return arg0;
 }
 
+typedef struct SuccessSavePort {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x5BC];
+} SuccessSavePort;
 extern ScreenCallback lbl_1_data_8610[];
 #pragma cplusplus on
 extern "C" void *SuccessSavePort_New(s32 arg0, void *arg1) {
@@ -6057,7 +6195,7 @@ extern "C" void *SuccessSavePort_New(s32 arg0, void *arg1) {
     V6E0F0 *p = (V6E0F0 *)Memory_NewInHeap(0x5c0, 1);
     if (p != 0) {
         MainSavePort_Create(p, arg1);
-        *(void **)p = ((u8 *)lbl_1_data_8610);
+        ((SuccessSavePort *)p)->vtable = ((u8 *)lbl_1_data_8610);
         lbl_1_bss_73A0[0] = (s32)p;
     }
     if (p != 0) {
@@ -6141,7 +6279,7 @@ extern void *lbl_1_bss_73A8[2];
 extern void *SlotSavePort_Destroy(void*, int);
 void * lbl_1_bss_73A8[2];
 typedef struct SlotSavePort {
-    /* 0000 */ u8 pad0[0x40];
+    /* 0000 */ void *vtable0[16];
     /* 0040 */ u8 obj40[0x54];
     /* 0094 */ u8 obj94[0x1EC];
     /* 0280 */ u8 obj280[0x10];
@@ -6173,8 +6311,8 @@ extern "C" void *SlotSavePort_New(s32 arg0, void *arg1, void *arg2) {
     V6E0F0 *p = (V6E0F0 *)Memory_NewInHeap(0x3c0, 1);
     if (p != 0) {
         NandSavePort_Create(p, arg2);
-        *(void **)p = ((u8 *)lbl_1_data_8688);
-        SlotSaveBlock_Create((u8 *)p + 0x280, arg1);
+        ((SlotSavePort *)p)->vtable0[0] = ((u8 *)lbl_1_data_8688);
+        SlotSaveBlock_Create(((SlotSavePort *)p)->obj280, arg1);
         lbl_1_bss_73A8[0] = p;
     }
     if (p != 0) {
@@ -6300,7 +6438,7 @@ extern "C" int SlotSavePort_HasAnyFile(W6DE2C *owner) {
 void SlotSavePort_OnJobBegun(void) { NandSavePort_OnJobBegun(); }
 
 void SlotSavePort_BeginJob(void *arg0) {
-    SaveStepsJob_Begin(((void **)arg0)[0x3c / 4], ((SlotSavePort *)arg0)->obj94, ((SlotSavePort *)arg0)->obj280, ((SlotSavePort *)arg0)->obj40);
+    SaveStepsJob_Begin(((SlotSavePort *)arg0)->vtable0[0x3c / 4], ((SlotSavePort *)arg0)->obj94, ((SlotSavePort *)arg0)->obj280, ((SlotSavePort *)arg0)->obj40);
 }
 
 s32 SlotSavePort_IsCheckRequest(void *arg0) {
@@ -6349,15 +6487,15 @@ void SlotSavePort_StartFilesCheckJob(void *arg0) {
     SavePort_StartJob(arg0, p);
 }
 
-void* SlotSavePort_GetFileBlock(u8* arg0) { return arg0 + 0x280; }
+void* SlotSavePort_GetFileBlock(u8* arg0) { return ((SlotSavePort *)arg0)->obj280; }
 
-void* SlotSavePort_GetBlock(u8* arg0) { return arg0 + 0x280; }
+void* SlotSavePort_GetBlock(u8* arg0) { return ((SlotSavePort *)arg0)->obj280; }
 
 #pragma cplusplus on
 s32 lbl_1_bss_73B0[2];
 extern "C" void *RemoteSavePort_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = lbl_1_data_8708;
+        ((RemoteSavePort *)arg0)->vtable = lbl_1_data_8708;
         ((V6EFF4 *)arg0)->v18();
         lbl_1_bss_73B0[0] = 0;
         RemoteSaveFile_Destroy(((RemoteSavePort *)arg0)->obj274, -1);
@@ -6376,9 +6514,9 @@ extern "C" void *RemoteSavePort_New(s32 arg0, void *arg1) {
     V6E0F0 *p = (V6E0F0 *)Memory_NewInHeap(0x2e8, 1);
     if (p != 0) {
         SavePort_Create(p);
-        *(void **)p = lbl_1_data_8708;
-        RemoteSaveBlock_Create((u8 *)p + 0x94, lbl_1_data_8708);
-        RemoteSaveFile_Create((u8 *)p + 0x274);
+        ((RemoteSavePort *)p)->vtable = lbl_1_data_8708;
+        RemoteSaveBlock_Create((u8 *)&((RemoteSavePort *)p)->unk94, lbl_1_data_8708);
+        RemoteSaveFile_Create((u8 *)p + OFFSET_OF(RemoteSavePort, obj274));
         lbl_1_bss_73B0[0] = (s32)p;
         ((O6F08C *)p)->sub.v18(arg1);
     }
@@ -6468,7 +6606,7 @@ extern "C" int RemoteSavePort_TryFirstJob(void *arg0) {
 #pragma cplusplus reset
 
 void RemoteSavePort_BeginJob(void *arg0) {
-    SaveStepsJob_Begin(((void **)arg0)[0x3c / 4], ((RemoteSavePort *)arg0)->obj274, (u8 *)&((RemoteSavePort *)arg0)->unk94, ((RemoteSavePort *)arg0)->obj40);
+    SaveStepsJob_Begin(((void * *)&((RemoteSavePort *)arg0)->vtable)[0x3c / 4], ((RemoteSavePort *)arg0)->obj274, (u8 *)&((RemoteSavePort *)arg0)->unk94, ((RemoteSavePort *)arg0)->obj40);
 }
 
 void RemoteSavePort_OnJobBegun(void) {}
@@ -6526,9 +6664,9 @@ void RemoteSavePort_StartCreateJob(void *arg0) {
 
 s32 RemoteSavePort_CanDropJob(void) { return 0; }
 
-void *RemoteSavePort_GetBlock(u8 *arg0) { return arg0 + 0x94; }
+void *RemoteSavePort_GetBlock(u8 *arg0) { return (u8 *)&((RemoteSavePort *)arg0)->unk94; }
 
-void *RemoteSavePort_GetDevice(u8 *arg0) { return arg0 + 0x274; }
+void *RemoteSavePort_GetDevice(u8 *arg0) { return ((RemoteSavePort *)arg0)->obj274; }
 
 #pragma cplusplus on
 extern "C" S6F7C8 *SaveWindow_Create(S6F7C8 *self) {
@@ -6579,7 +6717,9 @@ extern "C" s32 SaveWindow_TakeClosed(void *arg0) {
 }
 
 typedef struct SaveWindow {
-    /* 0000 */ u8 pad0[0xC];
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 unk4;
+    /* 0005 */ u8 pad5[0x7];
     /* 000C */ s32 unkC;
     /* 0010 */ u8 pad10[0xC];
     /* 001C */ void *unk1C;
@@ -6793,7 +6933,7 @@ extern "C" s32 SaveWindow_KeepsOpen(S6F7C8 *arg0)
     q = ((SaveWindow *)o)->unk38;
     if (IsC6FE7C(*(u8 **)(q + 0x500))) {
         ret = 1;
-    } else if (((SaveWindow *)o)->unkC > 0 || o[4] == 0) {
+    } else if (((SaveWindow *)o)->unkC > 0 || ((SaveWindow *)o)->unk4 == 0) {
         if (q[0x776] != 0) {
             ret = 1;
         } else if (q[0x775] != 0) {
@@ -6876,11 +7016,15 @@ extern "C" void SaveWindow_UpdateProgress(S6F7C8 *arg0_)
 }
 #pragma cplusplus reset
 
+typedef struct SlotSaveLayout {
+    /* 0000 */ u8 pad0[0x104];
+    /* 0104 */ void *unk104;
+} SlotSaveLayout;
 extern void *FileSaveLayout_Create(void *);
 extern ScreenCallback lbl_1_data_87A0[];
 void *SlotSaveLayout_Create(void *arg0) {
     FileSaveLayout_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x104) = ((u8 *)lbl_1_data_87A0);
+    ((SlotSaveLayout *)arg0)->unk104 = ((u8 *)lbl_1_data_87A0);
     return arg0;
 }
 
@@ -7035,6 +7179,15 @@ void ButtonCodeTask_Update(void *arg0) {
 extern "C" int PadManager_GetMergedPad(...);
 #pragma use_lmw_stmw on
 struct V7078C { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual s32 v18(s32); virtual void v1C(); virtual void v20(); virtual void v24(); virtual s32 v28(); };
+typedef struct ButtonCodeTask {
+    /* 0000 */ u8 pad0[0x35];
+    /* 0035 */ u8 unk35;
+    /* 0036 */ u8 unk36;
+    /* 0037 */ u8 pad37[0x1B9];
+    /* 01F0 */ s32 unk1F0[21];
+    /* 0244 */ s32 unk244[27];
+    /* 02B0 */ s32 unk2B0[1];
+} ButtonCodeTask;
 extern "C" s32 lbl_1_data_8810[];
 extern "C" void ButtonCodeTask_CheckCodes(void *self_) {
     s32 n;
@@ -7042,39 +7195,39 @@ extern "C" void ButtonCodeTask_CheckCodes(void *self_) {
     V7078C *obj;
     u8 *self = (u8 *)self_;
     s32 k;
-    for (n = self[0x35]; n <= self[0x36]; n++) {
+    for (n = ((ButtonCodeTask *)self)->unk35; n <= ((ButtonCodeTask *)self)->unk36; n++) {
         obj = (V7078C *)((void *(*)(void *, s32))PadManager_GetMergedPad)(((void *(*)(void))Engine_GetPad)(), n);
         for (i = 0; i < 0x15; i++) {
-            switch (*(s32 *)(self + i * 4 + 0x1f0)) {
+            switch (((ButtonCodeTask *)self)->unk1F0[i]) {
             case 0:
-                *(s32 *)(self + i * 4 + 0x244) = 0;
+                ((ButtonCodeTask *)self)->unk244[i] = 0;
                 self[i + 0x298] = 0;
-                *(s32 *)(self + i * 4 + 0x2b0) = 0;
-                *(s32 *)(self + i * 4 + 0x1f0) = 1;
+                ((ButtonCodeTask *)self)->unk2B0[i] = 0;
+                ((ButtonCodeTask *)self)->unk1F0[i] = 1;
             case 1:
                 if (obj->v28()) {
-                    u8 c = self[i * 0x15 + *(s32 *)(self + i * 4 + 0x244) + 0x37];
+                    u8 c = self[i * 0x15 + ((ButtonCodeTask *)self)->unk244[i] + 0x37];
                     if (c != 0xe) {
                         if (obj->v18(lbl_1_data_8810[c])) {
-                            u8 c2 = self[i * 0x15 + ++*(s32 *)(self + i * 4 + 0x244) + 0x37];
-                            *(s32 *)(self + i * 4 + 0x2b0) = 0;
+                            u8 c2 = self[i * 0x15 + ++((ButtonCodeTask *)self)->unk244[i] + 0x37];
+                            ((ButtonCodeTask *)self)->unk2B0[i] = 0;
                             if (c2 == 0xe) {
                                 self[i + 0x298] = 1;
                                 for (k = 0; k < 0x15; k++) {
-                                    *(s32 *)(self + k * 4 + 0x1f0) = 0;
+                                    ((ButtonCodeTask *)self)->unk1F0[k] = 0;
                                 }
                                 return;
                             }
                         } else {
                             if (lbl_1_data_8810[c] == 0xc && obj->v18(lbl_1_data_8810[8])) break;
                             if (lbl_1_data_8810[c] == 0xd && obj->v18(lbl_1_data_8810[9])) break;
-                            *(s32 *)(self + i * 4 + 0x1f0) = 0;
+                            ((ButtonCodeTask *)self)->unk1F0[i] = 0;
                         }
                     }
                 } else {
-                    if (*(s32 *)(self + i * 4 + 0x244) != 0) {
-                        if (++*(s32 *)(self + i * 4 + 0x2b0) > 0x3c) {
-                            *(s32 *)(self + i * 4 + 0x1f0) = 0;
+                    if (((ButtonCodeTask *)self)->unk244[i] != 0) {
+                        if (++((ButtonCodeTask *)self)->unk2B0[i] > 0x3c) {
+                            ((ButtonCodeTask *)self)->unk1F0[i] = 0;
                         }
                     }
                 }

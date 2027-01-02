@@ -17,7 +17,8 @@
 
 /* Season Team Cell: 0x110 bytes. */
 typedef struct SeasonTeamCell {
-    /* 0000 */ u8 pad0[0xF4];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xF0];
     /* 00F4 */ s32 unkF4;
     /* 0F8 */ void *panel;
     /* 0FC */ void *numberText;
@@ -63,10 +64,10 @@ extern void *lbl_1_data_14F698[];
 
 void *SeasonTeamCell_Create(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
     TeamCell_Init(arg0, arg1, arg2, 0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14F698);
+    ((SeasonTeamCell *)arg0)->vtable = ((u8 *)lbl_1_data_14F698);
     ((SeasonTeamCell *)arg0)->unkF4 = 0x2C;
-    M2C_FIELD(arg0, s32 *, 0xF8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xFC) = 0;
+    *(s32 *)&((SeasonTeamCell *)arg0)->panel = 0;
+    *(s32 *)&((SeasonTeamCell *)arg0)->numberText = 0;
     ((SeasonTeamCell *)arg0)->unk100 = arg2;
     ((SeasonTeamCell *)arg0)->unk104 = arg3;
     return arg0;
@@ -76,7 +77,7 @@ void *SeasonTeamCell_Create(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
 extern "C" void *SeasonTeamCell_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Obj5B912C *obj = ((Obj5B912C *)((SeasonTeamCell *)arg0)->panel);
-        *(void **)arg0 = ((u8 *)lbl_1_data_14F698);
+        ((SeasonTeamCell *)arg0)->vtable = ((u8 *)lbl_1_data_14F698);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             ((SeasonTeamCell *)arg0)->panel = 0;

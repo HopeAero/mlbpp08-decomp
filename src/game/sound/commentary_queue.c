@@ -13,6 +13,7 @@
 #include "engine/system/engine.h"
 #include "game/roster/player_sheet.h"
 #include "game/sound/commentary_data.h"
+#include "game/match/at_bat/at_bat_state.h"
 extern u8 fn_1_2B8E28(void);
 f32 CommentaryFacts_GetRightFieldMetres(void *, void *);
 f32 CommentaryFacts_GetLeftFieldMetres(void *, void *);
@@ -387,11 +388,11 @@ f32 Commentary_GetBallHeight(void) {
 }
 
 s32 Commentary_GetHitLift(void) {
-    return *(s16 *)(gAtBat + 0x3767E);
+    return ((AtBatState *)gAtBat)->hitLift;
 }
 
 f32 Commentary_GetHitSpeed(void) {
-    return *(f32 *)(gAtBat + 0x375A4);
+    return ((AtBatState *)gAtBat)->hitSpeed;
 }
 
 /* two numbers that no code left in the file reads */
@@ -421,12 +422,12 @@ f32 Commentary_GetLandingX(void) {
 f32 Commentary_GetLandingX(void);
 int Commentary_GetStadium(void);
 void *Commentary_GetFacts(u8 *arg0) {
-    return *(void **)(arg0 + 0x214);
+    return (void *)((Commentary *)arg0)->commentaryFacts;
 }
 
 int Commentary_GetStadium(void) {
     extern u8 *gMatch;
-    return ((MatchState *)gMatch)->unk4;
+    return ((MatchState *)gMatch)->stadium;
 }
 
 #pragma dont_inline on
@@ -467,9 +468,9 @@ void *Commentary_Create(void *arg0) {
     extern void *lbl_1_data_3D7F4[];
     Entry3AFD0 tmp;
     Task_Init(arg0);
-    *(void **)arg0 = lbl_1_data_3E080;
-    *(Entry3AFD0 *)((u8 *)arg0 + 0x218) = (*(Entry3AFD0 *)lbl_1_data_3D7E8);
-    *(s32 *)((u8 *)arg0 + 0x214) = 0;
+    ((Commentary *)arg0)->unk0 = lbl_1_data_3E080;
+    *(Entry3AFD0 *)(((Commentary *)arg0)->obj218) = (*(Entry3AFD0 *)lbl_1_data_3D7E8);
+    ((Commentary *)arg0)->commentaryFacts = 0;
     Sound_PlayEffect((void *)Engine_GetSound(), 0x413);
     Sound_PlayEffect((void *)Engine_GetSound(), 0x412);
     Commentary_Reset(arg0);
@@ -479,7 +480,7 @@ void *Commentary_Create(void *arg0) {
 }
 
 void Commentary_SetStep(void *__restrict arg0, Entry3AFD0 *__restrict arg1) {
-    Entry3AFD0 *__restrict dst = (Entry3AFD0 *)((u8 *)arg0 + 0x218);
+    Entry3AFD0 *__restrict dst = (Entry3AFD0 *)(((Commentary *)arg0)->obj218);
     dst->unk_0x0 = arg1->unk_0x0;
     dst->unk_0x4 = arg1->unk_0x4;
     dst->unk_0x8 = arg1->unk_0x8;
@@ -491,8 +492,8 @@ extern s64 Commentary_TakeNext(void *);
 extern s32 Commentary_IsAtBat(void);
 extern s32 Commentary_IsPitcherSteppingOff(void);
 void fn_1_18283C(u8 *arg0) {
-    arg0[0x1F1] = 0;
-    *(s32 *)(arg0 + 0x1F4) = 0;
+    ((Commentary *)arg0)->unk1F1 = 0;
+    ((Commentary *)arg0)->unk1F4 = 0;
 }
 
 extern void fn_1_188690(u8 *);
@@ -506,8 +507,8 @@ void Commentary_Update(u8 *arg0) {
             Sound_PlayEffect((void *)Engine_GetSound(), *(s32 *)&v);
         }
     }
-    *(s32 *)(arg0 + 0x334) = 0;
-    *(s32 *)(arg0 + 0x338) = 0;
+    ((Commentary *)arg0)->unk334 = 0;
+    ((Commentary *)arg0)->unk338 = 0;
 }
 
 void Commentary_CountStepOffs(u8 *arg0) {
@@ -532,7 +533,7 @@ extern void *Commentary_Destroy(void *arg0, s32 arg1);
 
 s32 Commentary_IsAtBat(void) { return ((MatchState *)gMatch)->unk2B == 1; }
 
-s32 Commentary_IsPitcherSteppingOff(void) { return gAtBat[0x37568] == 0x19; }
+s32 Commentary_IsPitcherSteppingOff(void) { return ((AtBatState *)gAtBat)->state == 0x19; }
 
 void Commentary_Reset(void * self_) {
     void Commentary_ResetPlay(u8 *arg0);
@@ -543,157 +544,157 @@ void Commentary_Reset(void * self_) {
     u16 i;
     s32 j;
     s32 k;
-    if (*(s32 *)(self + 0x214) == 0) {
+    if (((Commentary *)self)->commentaryFacts == 0) {
         void *p = Memory_New(1);
         if (p != 0) p = (void *)((s32 (*)(void *))CommentaryFacts_Create)(p);
-        *(void **)(self + 0x214) = p;
+        *(void **)&((Commentary *)self)->commentaryFacts = p;
     }
-    self[0x225] = 0;
-    *(s32 *)(self + 0x228) = 0;
+    ((Commentary *)self)->unk225 = 0;
+    ((Commentary *)self)->unk228 = 0;
     for (i = 0; i < 30; i++) {
         ((S18297C *)self)->e[i].a = 0;
         ((S18297C *)self)->e[i].b = 0;
         ((S18297C *)self)->e[i].c = 0;
     }
-    self[0x19D] = 0;
-    self[0x1E5] = 0;
-    self[0x1D3] = 0;
-    self[0x1E4] = 0;
-    self[0x31C] = 0;
-    self[0x31D] = 0;
-    self[0x1FB] = 0;
-    self[0x1BC] = 0;
-    self[0x1BE] = 0;
-    self[0x1BD] = 0;
-    self[0x1BF] = 0;
-    self[0x1FC] = 0;
-    *(u16 *)(self + 0x1FE) = 0;
-    *(u16 *)(self + 0x202) = 0;
-    *(u16 *)(self + 0x200) = 0;
-    *(u16 *)(self + 0x204) = 0;
-    self[0x1C1] = 0;
-    self[0x1C2] = 0;
-    self[0x1C3] = 0;
-    self[0x1C6] = 0;
-    self[0x1C4] = 0;
-    self[0x17E] = 0xFF;
-    self[0x17F] = 0xFF;
-    self[0x180] = 0xFF;
-    self[0x17C] = 0xFF;
-    self[0x17D] = 0xFF;
-    for (k = 0; k < 40; k++) ((f32 *)(self + 0x3C))[k] = 0.0f;
-    for (k = 0; k < 40; k++) ((f32 *)(self + 0xDC))[k] = 0.0f;
-    self[0x36] = 0;
+    ((Commentary *)self)->unk19D = 0;
+    ((Commentary *)self)->unk1E5 = 0;
+    ((Commentary *)self)->unk1D3 = 0;
+    ((Commentary *)self)->unk1E4 = 0;
+    ((Commentary *)self)->unk31C = 0;
+    ((Commentary *)self)->unk31D = 0;
+    ((Commentary *)self)->unk1FB = 0;
+    ((Commentary *)self)->unk1BC = 0;
+    ((Commentary *)self)->unk1BE = 0;
+    ((Commentary *)self)->unk1BD = 0;
+    ((Commentary *)self)->unk1BF = 0;
+    ((Commentary *)self)->unk1FC = 0;
+    ((Commentary *)self)->unk1FE = 0;
+    ((Commentary *)self)->unk202 = 0;
+    ((Commentary *)self)->unk200 = 0;
+    ((Commentary *)self)->unk204 = 0;
+    ((Commentary *)self)->unk1C1 = 0;
+    ((Commentary *)self)->unk1C2 = 0;
+    ((Commentary *)self)->unk1C3 = 0;
+    ((Commentary *)self)->unk1C6 = 0;
+    ((Commentary *)self)->unk1C4 = 0;
+    ((Commentary *)self)->unk17E = 0xFF;
+    ((Commentary *)self)->unk17F = 0xFF;
+    ((Commentary *)self)->unk180 = 0xFF;
+    ((Commentary *)self)->unk17C = 0xFF;
+    ((Commentary *)self)->unk17D = 0xFF;
+    for (k = 0; k < 40; k++) ((Commentary *)self)->unk3C[k] = 0.0f;
+    for (k = 0; k < 40; k++) ((Commentary *)self)->unkDC[k] = 0.0f;
+    ((Commentary *)self)->unk36 = 0;
     Commentary_ResetSide(self);
-    for (k = 0; k < 7; k++) ((s32 *)(self + 0x320))[k] = 0;
-    for (k = 0; k < 15; k++) ((s32 *)(self + 0x3B0))[k] = 0;
-    for (j = 0; j < 259; j++) ((S18297C *)self)->w[j] = 0;
-    *(s32 *)(self + 0x878) = 0;
-    self[0x87C] = 0;
-    self[0x1E7] = 0;
-    self[0x1E8] = 0;
+    for (k = 0; k < 7; k++) ((Commentary *)self)->unk324[k - 1] = 0;
+    for (k = 0; k < 15; k++) ((Commentary *)self)->unk3B0[k] = 0;
+    for (j = 0; j < 259; j++) ((Commentary *)self)->unk3EC[j] = 0;
+    ((Commentary *)self)->unk878 = 0;
+    ((Commentary *)self)->unk87C = 0;
+    ((Commentary *)self)->unk1E7 = 0;
+    ((Commentary *)self)->unk1E8 = 0;
     Commentary_ResetSide(self);
     Commentary_ResetBatter(self);
     Commentary_ResetPitch(self);
     Commentary_ResetPlay(self);
-    *(s32 *)(self + 0x184) = 0;
-    self[0x188] = 0;
-    self[0x1F8] = 0;
-    self[0x1F9] = 0;
-    self[0x1EA] = 0;
-    self[0x20F] = 0;
-    self[0x34] = 0;
-    self[0x20E] = 0;
-    self[0x210] = 0;
-    self[0x1EF] = 0;
+    ((Commentary *)self)->unk184 = 0;
+    ((Commentary *)self)->unk188 = 0;
+    ((Commentary *)self)->unk1F8 = 0;
+    ((Commentary *)self)->unk1F9 = 0;
+    ((Commentary *)self)->unk1EA = 0;
+    ((Commentary *)self)->unk20F = 0;
+    ((Commentary *)self)->unk34 = 0;
+    ((Commentary *)self)->unk20E = 0;
+    ((Commentary *)self)->unk210 = 0;
+    ((Commentary *)self)->unk1EF = 0;
 }
 
 void Commentary_ResetSide(u8 *arg0) {
-    arg0[0x1C1] = 0;
-    arg0[0x1C2] = 0;
-    arg0[0x1C3] = 0;
-    arg0[0x1C6] = 0;
-    arg0[0x1C4] = 0;
-    *(s32 *)(arg0 + 0x320) = 0;
-    *(s32 *)(arg0 + 0x324) = 0;
-    *(s32 *)(arg0 + 0x328) = 0;
-    *(s32 *)(arg0 + 0x32C) = 0;
-    *(s32 *)(arg0 + 0x330) = 0;
-    *(s32 *)(arg0 + 0x1CC) = 1;
-    arg0[0x1FA] = 0;
+    ((Commentary *)arg0)->unk1C1 = 0;
+    ((Commentary *)arg0)->unk1C2 = 0;
+    ((Commentary *)arg0)->unk1C3 = 0;
+    ((Commentary *)arg0)->unk1C6 = 0;
+    ((Commentary *)arg0)->unk1C4 = 0;
+    ((Commentary *)arg0)->unk320 = 0;
+    ((Commentary *)arg0)->unk324[0] = 0;
+    ((Commentary *)arg0)->unk324[1] = 0;
+    ((Commentary *)arg0)->unk324[2] = 0;
+    ((Commentary *)arg0)->unk324[3] = 0;
+    ((Commentary *)arg0)->unk1CC = 1;
+    ((Commentary *)arg0)->unk1FA = 0;
 }
 
 extern void CommentaryFacts_RefreshLeaders(void *);
 #pragma dont_inline on
 void Commentary_ResetBatter(u8 *arg0) {
-    arg0[0x208] = 0;
-    arg0[0x1D4] = 0;
-    arg0[0x20C] = 0;
-    arg0[0x20B] = 0;
-    arg0[0x1BB] = 0;
-    arg0[0x191] = 0;
-    *(s32 *)(arg0 + 0x320) = 0;
-    *(s32 *)(arg0 + 0x324) = 0;
-    *(s32 *)(arg0 + 0x328) = 0;
-    *(s32 *)(arg0 + 0x32C) = 0;
-    *(s32 *)(arg0 + 0x330) = 0;
+    ((Commentary *)arg0)->unk208 = 0;
+    ((Commentary *)arg0)->unk1D4 = 0;
+    ((Commentary *)arg0)->unk20C = 0;
+    ((Commentary *)arg0)->unk20B = 0;
+    ((Commentary *)arg0)->unk1BB = 0;
+    ((Commentary *)arg0)->unk191 = 0;
+    ((Commentary *)arg0)->unk320 = 0;
+    ((Commentary *)arg0)->unk324[0] = 0;
+    ((Commentary *)arg0)->unk324[1] = 0;
+    ((Commentary *)arg0)->unk324[2] = 0;
+    ((Commentary *)arg0)->unk324[3] = 0;
     CommentaryFacts_RefreshLeaders(Commentary_GetFacts(arg0));
-    arg0[0x37] = 0;
-    arg0[0x39] = 0;
-    arg0[0x38] = 0;
-    arg0[0x1E7] = 0;
-    arg0[0x1E8] = 0;
-    arg0[0x210] = 0;
-    arg0[0x1EF] = 0;
+    ((Commentary *)arg0)->unk37 = 0;
+    ((Commentary *)arg0)->unk39 = 0;
+    ((Commentary *)arg0)->unk38 = 0;
+    ((Commentary *)arg0)->unk1E7 = 0;
+    ((Commentary *)arg0)->unk1E8 = 0;
+    ((Commentary *)arg0)->unk210 = 0;
+    ((Commentary *)arg0)->unk1EF = 0;
 }
 
 void Commentary_ResetPitch(u8 *arg0) {
-    arg0[0x190] = 0;
-    arg0[0x1c7] = 0;
-    arg0[0x1d2] = 0;
-    arg0[0x1e9] = 0;
-    arg0[0x19d] = 0;
-    arg0[0x1e5] = 0;
-    arg0[0x33c] = 0;
-    arg0[0x1c5] = 0;
-    arg0[0x199] = 0;
-    *(u32 *)(arg0 + 0x320) = 0;
-    *(u32 *)(arg0 + 0x324) = 0;
-    *(u32 *)(arg0 + 0x328) = 0;
-    *(u32 *)(arg0 + 0x32c) = 0;
-    *(u32 *)(arg0 + 0x330) = 0;
-    arg0[0x1c8] = 0;
-    arg0[0x1c9] = 0;
-    arg0[0x1ca] = 0;
-    *(u32 *)(arg0 + 0x1cc) = fn_1_2B8E28();
-    arg0[0x1d0] = 0;
-    arg0[0x1d1] = 0;
-    arg0[0x19a] = 0;
-    arg0[0x189] = 0;
-    arg0[0x18a] = 0;
-    arg0[0x18b] = 0;
-    *(u32 *)(arg0 + 0x194) = 0;
-    arg0[0x19b] = 0;
-    arg0[0x19c] = 0;
-    *(u32 *)(arg0 + 0x1a0) = 0;
-    *(u32 *)(arg0 + 0x1a4) = 0;
-    arg0[0x1b4] = 0;
-    arg0[0x1b5] = 0;
-    arg0[0x1b6] = 0;
-    arg0[0x1b7] = 0;
-    arg0[0x1b8] = 0;
-    arg0[0x1b9] = 0;
-    arg0[0x1ba] = 0;
-    *(u32 *)(arg0 + 0x3ac) = 0;
-    *(u32 *)(arg0 + 0x18c) = 0;
-    arg0[0x198] = 0;
-    *(u32 *)(arg0 + 0x1a8) = 0;
-    *(u32 *)(arg0 + 0x1ac) = 0;
-    arg0[0x1c0] = 0;
-    arg0[0x209] = 0;
-    arg0[0x1eb] = 0;
-    arg0[0x1ea] = 0;
-    arg0[0x20e] = 0;
+    ((Commentary *)arg0)->unk190 = 0;
+    ((Commentary *)arg0)->unk1C7 = 0;
+    ((Commentary *)arg0)->unk1D2 = 0;
+    ((Commentary *)arg0)->unk1E9 = 0;
+    ((Commentary *)arg0)->unk19D = 0;
+    ((Commentary *)arg0)->unk1E5 = 0;
+    ((Commentary *)arg0)->unk33C = 0;
+    ((Commentary *)arg0)->unk1C5 = 0;
+    ((Commentary *)arg0)->unk199 = 0;
+    ((Commentary *)arg0)->unk320 = 0;
+    ((Commentary *)arg0)->unk324[0] = 0;
+    ((Commentary *)arg0)->unk324[1] = 0;
+    ((Commentary *)arg0)->unk324[2] = 0;
+    ((Commentary *)arg0)->unk324[3] = 0;
+    ((Commentary *)arg0)->unk1C8 = 0;
+    ((Commentary *)arg0)->unk1C9 = 0;
+    ((Commentary *)arg0)->unk1CA = 0;
+    ((Commentary *)arg0)->unk1CC = fn_1_2B8E28();
+    ((Commentary *)arg0)->unk1D0 = 0;
+    ((Commentary *)arg0)->unk1D1 = 0;
+    ((Commentary *)arg0)->unk19A = 0;
+    ((Commentary *)arg0)->unk189 = 0;
+    ((Commentary *)arg0)->unk18A = 0;
+    ((Commentary *)arg0)->unk18B = 0;
+    ((Commentary *)arg0)->unk194 = 0;
+    ((Commentary *)arg0)->unk19B = 0;
+    ((Commentary *)arg0)->unk19C = 0;
+    ((Commentary *)arg0)->unk1A0 = 0;
+    ((Commentary *)arg0)->unk1A4 = 0;
+    ((Commentary *)arg0)->unk1B4 = 0;
+    ((Commentary *)arg0)->unk1B5 = 0;
+    ((Commentary *)arg0)->unk1B6 = 0;
+    ((Commentary *)arg0)->unk1B7 = 0;
+    ((Commentary *)arg0)->unk1B8 = 0;
+    ((Commentary *)arg0)->unk1B9 = 0;
+    ((Commentary *)arg0)->unk1BA = 0;
+    ((Commentary *)arg0)->unk3AC = 0;
+    ((Commentary *)arg0)->unk18C = 0;
+    ((Commentary *)arg0)->unk198 = 0;
+    ((Commentary *)arg0)->unk1A8 = 0;
+    ((Commentary *)arg0)->unk1AC = 0;
+    ((Commentary *)arg0)->unk1C0 = 0;
+    ((Commentary *)arg0)->unk209 = 0;
+    ((Commentary *)arg0)->unk1EB = 0;
+    ((Commentary *)arg0)->unk1EA = 0;
+    ((Commentary *)arg0)->unk20E = 0;
 }
 
 #pragma dont_inline reset
@@ -735,16 +736,16 @@ u16 Commentary_CanSendPhrase(void *arg0) {
 u8 Commentary_IsNextReady(void *p) {
     u8 *arg0 = p;
     s32 r = 0;
-    u8 s = arg0[0x232];
+    u8 s = ((Commentary *)arg0)->unk232;
     if (s == 1 || s == 2 || s == 3 || s == 4 || s == 6) {
         r = 1;
     } else if (s == 5) {
-        if (*(s32 *)(arg0 + 0x228) == 0) {
-            *(s32 *)(arg0 + 0x228) = *(u16 *)(arg0 + 0x230);
+        if (((Commentary *)arg0)->unk228 == 0) {
+            ((Commentary *)arg0)->unk228 = ((Commentary *)arg0)->unk230;
         } else {
-            *(s32 *)(arg0 + 0x228) -= 1;
-            if (*(s32 *)(arg0 + 0x228) <= 0) {
-                *(s32 *)(arg0 + 0x228) = 0;
+            ((Commentary *)arg0)->unk228 -= 1;
+            if (((Commentary *)arg0)->unk228 <= 0) {
+                ((Commentary *)arg0)->unk228 = 0;
                 Commentary_TakeNext(arg0);
             }
         }
@@ -757,17 +758,17 @@ s64 Commentary_TakeNext(void * self_) {
     S183094 * self = (S183094 *)self_;
     E183094 t;
     u16 i;
-    t.a = self->e[0].a;
-    t.b = self->e[0].b;
-    t.c = self->e[0].c;
+    t.a = ((Commentary *)self)->unk22C;
+    t.b = ((Commentary *)self)->unk230;
+    t.c = ((Commentary *)self)->unk232;
     for (i = 0; i < 29; i++) {
         self->e[i].a = self->e[i + 1].a;
         self->e[i].b = self->e[i + 1].b;
         self->e[i].c = self->e[i + 1].c;
     }
-    self->e[29].a = 0;
-    self->e[29].b = 0;
-    self->e[29].c = 0;
+    ((Commentary *)self)->unk314 = 0;
+    ((Commentary *)self)->unk318 = 0;
+    ((Commentary *)self)->unk31A = 0;
     return *(long long *)&t;
 }
 
@@ -798,8 +799,8 @@ void Commentary_QueuePhrase(void *arg0, s32 arg1) {
                     e[0x232] = 1;
                 }
             }
-            if (p[0x225] < i + 1) {
-                p[0x225] = i + 1;
+            if (((Commentary *)p)->unk225 < i + 1) {
+                ((Commentary *)p)->unk225 = i + 1;
             }
             return;
         }
@@ -1394,15 +1395,15 @@ void *Commentary_Destroy(void *arg0, s32 arg1) {
     extern void CommentaryFacts_Destroy(void *, s32);
     extern void *lbl_1_data_3E080[];
     if (arg0 != 0) {
-        void *obj = *(void **)((u8 *)arg0 + 0x214);
-        *(void **)arg0 = lbl_1_data_3E080;
+        void *obj = (void *)((Commentary *)arg0)->commentaryFacts;
+        ((Commentary *)arg0)->unk0 = lbl_1_data_3E080;
         if (obj != 0) {
             if (obj != 0) {
                 CommentaryFacts_Destroy(obj, 1);
-                *(s32 *)((u8 *)arg0 + 0x214) = 0;
+                ((Commentary *)arg0)->commentaryFacts = 0;
             }
         }
-        *(s32 *)((u8 *)arg0 + 0x214) = 0;
+        ((Commentary *)arg0)->commentaryFacts = 0;
         Sound_PlayEffect((void *)Engine_GetSound(), 0x413);
         Sound_PlayEffect((void *)Engine_GetSound(), 0x412);
         Task_Destroy(arg0, 0);
@@ -1453,27 +1454,27 @@ s32 Commentary_GetFramesLeft(void *arg0) {
 
 #pragma dont_inline on
 s32 Commentary_UsesFirstVoice(void *arg0) {
-    return *(u8 *)((u8 *)arg0 + 0x224);
+    return ((Commentary *)arg0)->unk224;
 }
 #pragma dont_inline reset
 
 void Commentary_NoteTopic(void *arg0, u16 arg1) {
     s32 v = Commentary_GetBattingPlayer();
     if (arg1 >= 1 && arg1 <= 9) {
-        *(u8 *)((u8 *)arg0 + 0x1FC) = v;
-        *(u16 *)((u8 *)arg0 + 0x1FE) = Commentary_GetPlateAppearanceCount(v);
-        *(u16 *)((u8 *)arg0 + 0x200) = arg1;
+        ((Commentary *)arg0)->unk1FC = v;
+        ((Commentary *)arg0)->unk1FE = Commentary_GetPlateAppearanceCount(v);
+        ((Commentary *)arg0)->unk200 = arg1;
     } else if (arg1 >= 10 && arg1 <= 33) {
-        *(u8 *)((u8 *)arg0 + 0x1FC) = v;
-        *(u16 *)((u8 *)arg0 + 0x202) = Commentary_GetPlateAppearanceCount(v);
-        *(u16 *)((u8 *)arg0 + 0x204) = arg1;
+        ((Commentary *)arg0)->unk1FC = v;
+        ((Commentary *)arg0)->unk202 = Commentary_GetPlateAppearanceCount(v);
+        ((Commentary *)arg0)->unk204 = arg1;
     }
 }
 
 extern u8 *gMatch;
 #pragma dont_inline on
 s32 Commentary_GetBattingPlayer(void) {
-    return ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
+    return ((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom;
 }
 
 u32 Commentary_GetPlateAppearanceCount(u32 arg0) {
@@ -1491,17 +1492,17 @@ s32 Commentary_IsTopicRecent(u8 *arg0, u16 arg1) {
     s32 hit = 0;
     u32 val = 0;
     if (arg1 >= 1 && arg1 <= 9) {
-        if (*(u16 *)(arg0 + 0x200) == arg1) {
-            val = *(u16 *)(arg0 + 0x1FE);
+        if (((Commentary *)arg0)->unk200 == arg1) {
+            val = ((Commentary *)arg0)->unk1FE;
             hit = 1;
         }
     } else if (arg1 >= 10 && arg1 <= 33) {
-        if (*(u16 *)(arg0 + 0x204) == arg1) {
+        if (((Commentary *)arg0)->unk204 == arg1) {
             hit = 1;
-            val = *(u16 *)(arg0 + 0x202);
+            val = ((Commentary *)arg0)->unk202;
         }
     }
-    if (hit != 0 && *(u8 *)(arg0 + 0x1FC) == v) {
+    if (hit != 0 && ((Commentary *)arg0)->unk1FC == v) {
         if (arg1 >= 30 && arg1 <= 33) {
             if (val == Commentary_GetPlateAppearanceCount(v)) {
                 ret = 1;
@@ -1539,7 +1540,7 @@ s32 Commentary_IsRunnerOnFirst(s32 arg0) {
 s32 Commentary_GetRunnerPlace(s32 arg0) {
     s32 ret = 0;
     if (Commentary_IsRunnerIndex(arg0) != 0) {
-        ret = *((s8 *)gField + arg0 * 0xAC + 0x225E);
+        ret = ((FieldPlay *)gField)->runner[arg0].from;
     }
     return ret;
 }
@@ -1564,18 +1565,18 @@ s32 Commentary_GetPlayerName(void *arg0, s32 arg1, s32 arg2) {
 
 void Commentary_SetTeamName(void *arg0, s32 arg1, s32 arg2) {
     if (arg2 == 0) {
-        *(s32 *)((u8 *)arg0 + 0x320) = Commentary_GetTeamNameA(arg0, arg1);
+        ((Commentary *)arg0)->unk320 = Commentary_GetTeamNameA(arg0, arg1);
     } else {
-        *(s32 *)((u8 *)arg0 + 0x320) = Commentary_GetTeamNameB(arg0, arg1);
+        ((Commentary *)arg0)->unk320 = Commentary_GetTeamNameB(arg0, arg1);
     }
 }
 
 #pragma dont_inline on
 void Commentary_AddPlayerName(void *arg0, void *arg1) {
     u8 *p = arg0;
-    if (*(u32 *)(p + 0x334) < 4) {
-        *(s32 *)(p + 0x324 + *(u32 *)(p + 0x334) * 4) = Commentary_GetPlayerName(arg0, (s32)arg1, 0);
-        *(u32 *)(p + 0x334) += 1;
+    if (((Commentary *)p)->unk334 < 4) {
+        ((Commentary *)p)->unk324[((Commentary *)p)->unk334] = Commentary_GetPlayerName(arg0, (s32)arg1, 0);
+        ((Commentary *)p)->unk334 += 1;
     }
 }
 
@@ -1637,7 +1638,7 @@ void Commentary_QueueNameThenPhrase(u8 *arg0, s32 arg1, u8 arg2) {
             if (n > i) {
                 s32 v;
                 ((Commentary *)arg0)->unk338 = i + 1;
-                v = *(s32 *)(arg0 + 0x324 + i * 4);
+                v = ((Commentary *)arg0)->unk324[i];
                 if (v != 0) {
                     if (arg2 == 1) {
                         v = Voice_GetExcitedName(v);
@@ -1659,7 +1660,7 @@ void Commentary_QueuePhraseThenName(u8 *arg0, s32 arg1, u32 arg2) {
             if (n > i) {
                 s32 v;
                 ((Commentary *)arg0)->unk338 = i + 1;
-                v = *(s32 *)(arg0 + 0x324 + i * 4);
+                v = ((Commentary *)arg0)->unk324[i];
                 if (v != 0) {
                     if (arg2 == 1) {
                         v = Voice_GetExcitedName(v);
@@ -1675,14 +1676,14 @@ void Commentary_QueuePhraseThenName(u8 *arg0, s32 arg1, u32 arg2) {
 #pragma dont_inline on
 void Commentary_QueueKeptTeamThenPhrase(u8 *arg0, s32 arg1) {
     if (Commentary_CountFreeEntries(arg0) >= 2) {
-        Commentary_QueuePhrase(arg0, *(s32 *)(arg0 + 0x320));
+        Commentary_QueuePhrase(arg0, ((Commentary *)arg0)->unk320);
         Commentary_QueuePhrase(arg0, arg1);
     }
 }
 
 void Commentary_QueuePhraseThenKeptTeam(u8 *arg0, s32 arg1) {
     if (Commentary_CountFreeEntries(arg0) >= 2) {
-        s32 prev = *(s32 *)(arg0 + 0x320);
+        s32 prev = ((Commentary *)arg0)->unk320;
         Commentary_QueuePhrase(arg0, arg1);
         Commentary_QueuePhrase(arg0, prev);
     }
@@ -1706,7 +1707,7 @@ void Commentary_QueueFullNameThenPhrase(u8 *arg0, s32 arg1) {
             u32 i = ((Commentary *)arg0)->unk338;
             if (n > i) {
                 ((Commentary *)arg0)->unk338 = i + 1;
-                Commentary_QueueFullVoiceThenPhrase(arg0, *(s32 *)(arg0 + 0x324 + i * 4), arg1);
+                Commentary_QueueFullVoiceThenPhrase(arg0, ((Commentary *)arg0)->unk324[i], arg1);
             }
         }
     }
@@ -1780,7 +1781,7 @@ void Commentary_QueuePhraseThenFullName(u8 *arg0, s32 arg1) {
             u32 i = ((Commentary *)arg0)->unk338;
             if (n > i) {
                 ((Commentary *)arg0)->unk338 = i + 1;
-                Commentary_QueuePhraseThenFullVoice(arg0, *(s32 *)(arg0 + 0x324 + i * 4), arg1);
+                Commentary_QueuePhraseThenFullVoice(arg0, ((Commentary *)arg0)->unk324[i], arg1);
             }
         }
     }
@@ -1837,7 +1838,7 @@ void Commentary_QueuePairedNameThenPhrase(u8 *arg0, s32 arg1, u32 arg2) {
         u32 n = ((Commentary *)arg0)->unk334;
         if (n != 0) {
             if (n > ((Commentary *)arg0)->unk338) {
-                s32 v = Voice_GetPairedName(*(void **)(arg0 + 0x324 + ((Commentary *)arg0)->unk338 * 4), Commentary_UsesFirstVoice(arg0));
+                s32 v = Voice_GetPairedName(((void *)((Commentary *)arg0)->unk324[((Commentary *)arg0)->unk338]), Commentary_UsesFirstVoice(arg0));
                 if (v != 0) {
                     ((Commentary *)arg0)->unk338 = ((Commentary *)arg0)->unk338 + 1;
                     if (arg2 == 1) {
@@ -1858,7 +1859,7 @@ void Commentary_QueuePhraseThenPairedName(u8 *arg0, s32 arg1, u32 arg2) {
         u32 n = ((Commentary *)arg0)->unk334;
         if (n != 0) {
             if (n > ((Commentary *)arg0)->unk338) {
-                s32 v = Voice_GetPairedName(*(void **)(arg0 + 0x324 + ((Commentary *)arg0)->unk338 * 4), Commentary_UsesFirstVoice(arg0));
+                s32 v = Voice_GetPairedName(((void *)((Commentary *)arg0)->unk324[((Commentary *)arg0)->unk338]), Commentary_UsesFirstVoice(arg0));
                 if (v != 0) {
                     ((Commentary *)arg0)->unk338 = ((Commentary *)arg0)->unk338 + 1;
                     if (arg2 == 1) {
@@ -1937,11 +1938,11 @@ void *Commentary_GetFieldingTeam(void) {
 }
 
 s32 Commentary_GetBatter(void) {
-    return *(s32 *)(gMatch + 0x19F10);
+    return (s32)((MatchState *)gMatch)->batter.who;
 }
 
 s32 Commentary_GetPitcher(void) {
-    return *(s32 *)(gMatch + 0x19FA0);
+    return (s32)((MatchState *)gMatch)->fielder[0].who;
 }
 
 void Commentary_SayInjury(void *arg0, void *arg1) {
@@ -1987,7 +1988,7 @@ s32 Commentary_HasBounced(void) {
 }
 
 u8 Commentary_HasBatTouchedBall(void) {
-    return gAtBat[0x3768A];
+    return ((AtBatState *)gAtBat)->unk3768A;
 }
 
 extern s32 Commentary_IsInfieldNormal(void);
@@ -2018,16 +2019,16 @@ s32 Commentary_IsInfieldNormal(void) { return ((MatchState *)gMatch)->infieldFor
 
 s32 Commentary_HasInfieldMoved(void) {
     s32 ret = 0;
-    if (*(f32 *)(gAtBat + 0x37A1C) || *(f32 *)(gAtBat + 0x37A24)) {
+    if (((AtBatState *)gAtBat)->fielder[2].unk18 || ((AtBatState *)gAtBat)->fielder[2].unk20) {
         ret = 1;
     }
-    if (*(f32 *)(gAtBat + 0x37A40) || *(f32 *)(gAtBat + 0x37A48)) {
+    if (((AtBatState *)gAtBat)->fielder[3].unk18 || ((AtBatState *)gAtBat)->fielder[3].unk20) {
         ret = 1;
     }
-    if (*(f32 *)(gAtBat + 0x37A64) || *(f32 *)(gAtBat + 0x37A6C)) {
+    if (((AtBatState *)gAtBat)->fielder[4].unk18 || ((AtBatState *)gAtBat)->fielder[4].unk20) {
         ret = 1;
     }
-    if (*(f32 *)(gAtBat + 0x37A88) || *(f32 *)(gAtBat + 0x37A90)) {
+    if (((AtBatState *)gAtBat)->fielder[5].unk18 || ((AtBatState *)gAtBat)->fielder[5].unk20) {
         ret = 1;
     }
     return ret;
@@ -2039,13 +2040,13 @@ s32 Commentary_IsOutfieldDeep(void) { return ((MatchState *)gMatch)->outfieldFor
 
 s32 Commentary_HasOutfieldMoved(void) {
     s32 ret = 0;
-    if (*(f32 *)(gAtBat + 0x37AAC) || *(f32 *)(gAtBat + 0x37AB4)) {
+    if (((AtBatState *)gAtBat)->fielder[6].unk18 || ((AtBatState *)gAtBat)->fielder[6].unk20) {
         ret = 1;
     }
-    if (*(f32 *)(gAtBat + 0x37AD0) || *(f32 *)(gAtBat + 0x37AD8)) {
+    if (((AtBatState *)gAtBat)->fielder[7].unk18 || ((AtBatState *)gAtBat)->fielder[7].unk20) {
         ret = 1;
     }
-    if (*(f32 *)(gAtBat + 0x37AF4) || *(f32 *)(gAtBat + 0x37AFC)) {
+    if (((AtBatState *)gAtBat)->fielder[8].unk18 || ((AtBatState *)gAtBat)->fielder[8].unk20) {
         ret = 1;
     }
     return ret;
@@ -2059,7 +2060,7 @@ void Commentary_NoteHomeRunDistance(void *arg0) {
 }
 
 #pragma dont_inline on
-s32 Commentary_GetFirstTeam(void) { return (s32)(gMatch + 0x6D8); }
+s32 Commentary_GetFirstTeam(void) { return (s32)((u8 *)&((MatchState *)gMatch)->teamData[0]); }
 #pragma dont_inline reset
 
 s32 Commentary_GetBatterSlot(void) {
@@ -2074,18 +2075,18 @@ f32 Commentary_GetHitDistance(void) { return ((MatchState *)gMatch)->hitDistance
 
 void Commentary_AddVoiceName(void *arg0, void *arg1) {
     u8 *self = (u8 *)arg0;
-    if (*(u32 *)(self + 0x334) < 4) {
+    if (((Commentary *)self)->unk334 < 4) {
         void *r = (void *)Voice_GetMainName(arg1);
-        s32 i = *(s32 *)(self + 0x334);
-        *(s32 *)(self + 0x334) = i + 1;
-        *(void **)(self + i * 4 + 0x324) = r;
+        s32 i = ((Commentary *)self)->unk334;
+        ((Commentary *)self)->unk334 = i + 1;
+        *(void **)&((Commentary *)self)->unk324[i] = r;
     }
 }
 
 u32 Commentary_GetKeptName(void *arg0, u32 arg1) {
     u32 ret = 0;
     if (arg1 < 4 && ((Commentary *)arg0)->unk334 < 4) {
-        ret = *(u32 *)((u8 *)arg0 + arg1 * 4 + 0x324);
+        ret = ((Commentary *)arg0)->unk324[arg1];
     }
     return ret;
 }
@@ -2570,11 +2571,11 @@ void *Commentary_GetLosingTeam(void) {
 s32 Commentary_GetPitchingHero(void) {
     s32 result = 0;
     if (Commentary_HasPitchingHero() != 0) {
-        u8 idx = ((MatchState *)gMatch)->unk1A085;
+        u8 idx = ((MatchState *)gMatch)->battingHero.player;
         if (idx < 0x28) {
-            u8 *tbl = ((MatchState *)gMatch)->unk1A080;
+            u8 *tbl = ((MatchState *)gMatch)->battingHero.team;
             if (tbl != 0) {
-                result = *(s32 *)(tbl + idx * 0x2C + 0x104);
+                result = (s32)((MatchTeam *)tbl)->players[idx].player;
             }
         }
     }
@@ -2589,17 +2590,17 @@ s32 Commentary_HasPitchingHero(void) {
 }
 
 u8 Commentary_GetPitchingHeroReason(void) {
-    return ((MatchState *)gMatch)->unk1A084;
+    return ((MatchState *)gMatch)->battingHero.kind;
 }
 
 s32 Commentary_GetBattingHero(void) {
     s32 result = 0;
     if (Commentary_HasBattingHero() != 0) {
-        u8 idx = ((MatchState *)gMatch)->unk1A075;
+        u8 idx = ((MatchState *)gMatch)->pitchingHero.player;
         if (idx < 0x28) {
-            u8 *tbl = ((MatchState *)gMatch)->unk1A070;
+            u8 *tbl = ((MatchState *)gMatch)->pitchingHero.team;
             if (tbl != 0) {
-                result = *(s32 *)(tbl + idx * 0x2C + 0x104);
+                result = (s32)((MatchTeam *)tbl)->players[idx].player;
             }
         }
     }
@@ -2613,7 +2614,7 @@ s32 Commentary_HasBattingHero(void) {
 }
 
 u8 Commentary_GetBattingHeroReason(void) {
-    return ((MatchState *)gMatch)->unk1A074;
+    return ((MatchState *)gMatch)->pitchingHero.kind;
 }
 
 void *Commentary_GetFielder(u32 arg0) {
@@ -2621,7 +2622,7 @@ void *Commentary_GetFielder(u32 arg0) {
     extern s32 fn_1_186570();
     void *ret = 0;
     if (fn_1_186570(arg0) != 0) {
-        ret = *(void **)((u8 *)gField + arg0 * 0x150 + 0x164);
+        ret = ((FieldPlay *)gField)->fielder[arg0 - 1].player;
     }
     return ret;
 }
@@ -2641,7 +2642,7 @@ s32 Commentary_GetRunner(void *arg0) {
     extern u8 *gMatch;
     s32 ret = 0;
     if ((u32)arg0 < 4) {
-        ret = *(s32 *)(gMatch + 0x20000 - 0x60C0 + (u32)arg0 * 0x18);
+        ret = *(s32 *)&((MatchState *)gMatch)->runner[(u32)arg0].who;
     }
     return ret;
 }
@@ -2650,8 +2651,8 @@ s32 Commentary_GetWinningPitcher(void) {
     extern u8 *gMatch;
     s32 ret = 0;
     if (Commentary_GetWinningTeam() != 0) {
-        if (((MatchState *)gMatch)->unk52 != 0xFF) {
-            ret = *(s32 *)((u8 *)Commentary_GetWinningTeam() + ((MatchState *)gMatch)->unk52 * 0x2C + 0x104);
+        if (((MatchState *)gMatch)->winningPitcher != 0xFF) {
+            ret = *(s32 *)((u8 *)Commentary_GetWinningTeam() + ((MatchState *)gMatch)->winningPitcher * 0x2C + 0x104);
         }
     }
     return ret;
@@ -2660,8 +2661,8 @@ s32 Commentary_GetWinningPitcher(void) {
 s32 Commentary_GetLosingPitcher(void) {
     s32 ret = 0;
     if (Commentary_GetLosingTeam() != 0) {
-        if (((MatchState *)gMatch)->unk53 != 0xFF) {
-            ret = *(s32 *)((u8 *)Commentary_GetLosingTeam() + ((MatchState *)gMatch)->unk53 * 0x2C + 0x104);
+        if (((MatchState *)gMatch)->losingPitcher != 0xFF) {
+            ret = *(s32 *)((u8 *)Commentary_GetLosingTeam() + ((MatchState *)gMatch)->losingPitcher * 0x2C + 0x104);
         }
     }
     return ret;
@@ -2670,8 +2671,8 @@ s32 Commentary_GetLosingPitcher(void) {
 s32 Commentary_GetSavingPitcher(void) {
     s32 ret = 0;
     if (Commentary_GetWinningTeam() != 0) {
-        if (((MatchState *)gMatch)->unk54 != 0xFF) {
-            ret = *(s32 *)((u8 *)Commentary_GetWinningTeam() + ((MatchState *)gMatch)->unk54 * 0x2C + 0x104);
+        if (((MatchState *)gMatch)->savingPitcher != 0xFF) {
+            ret = *(s32 *)((u8 *)Commentary_GetWinningTeam() + ((MatchState *)gMatch)->savingPitcher * 0x2C + 0x104);
         }
     }
     return ret;

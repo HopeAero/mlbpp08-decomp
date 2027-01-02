@@ -26,6 +26,8 @@
 #include "game/ui/number_text.h"
 #include "engine/2d/picture_group.h"
 #include "game/success/success_game_over.h"
+#include "game/match/match_team.h"
+#include "game/match/table_row_list_data.h"
 
 extern void *NumberPaneList_DestroyLink(void*, int);
 extern void NumberPaneList_FreeLink(void*);
@@ -76,7 +78,7 @@ void *BattingBoxScore_Create(void *arg0) {
 }
 
 typedef struct NumberPaneList {
-    /* 0000 */ u8 pad0[0x4];
+    /* 00 */ void *unk0;
     /* 0004 */ void *unk4;
     /* 0008 */ void *unk8;
     /* 000C */ int unkC;
@@ -84,7 +86,7 @@ typedef struct NumberPaneList {
     /* 0014 */ int unk14;
 } NumberPaneList;
 void *NumberPaneList_Create(void *arg0) {
-    *(void **)arg0 = lbl_1_data_3F928;
+    ((NumberPaneList *)arg0)->unk0 = lbl_1_data_3F928;
     NumberPaneList_CreateItems((u8 *)&((NumberPaneList *)arg0)->unk4);
     return arg0;
 }
@@ -92,7 +94,7 @@ void *NumberPaneList_Create(void *arg0) {
 extern void * lbl_1_data_3F948[];
 
 void *NumberPaneList_CreateItems(void *arg0) {
-    *(void **)arg0 = lbl_1_data_3F948;
+    ((NumberPaneList *)arg0)->unk0 = lbl_1_data_3F948;
     NumberPaneList_CreateEnd((u8 *)&((NumberPaneList *)arg0)->unk4);
     ((NumberPaneList *)arg0)->unk14 = 0;
     return arg0;
@@ -100,7 +102,7 @@ void *NumberPaneList_CreateItems(void *arg0) {
 
 void *NumberPaneList_CreateEnd(void *arg0) {
     NumberPaneList_InitLink(arg0);
-    *(void **)arg0 = lbl_1_data_3F958;
+    ((NumberPaneList *)arg0)->unk0 = lbl_1_data_3F958;
     ((NumberPaneList *)arg0)->unk8 = arg0;
     ((NumberPaneList *)arg0)->unk4 = arg0;
     return arg0;
@@ -109,7 +111,7 @@ void *NumberPaneList_CreateEnd(void *arg0) {
 #pragma cplusplus on
 #pragma dont_inline on
 void NumberPaneList_InitLink(void *arg0) {
-    *(void **)arg0 = lbl_1_data_3F970;
+    ((NumberPaneList *)arg0)->unk0 = lbl_1_data_3F970;
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -123,9 +125,9 @@ void NumberPaneList_FreeLink(void *arg0) { Memory_Delete(arg0); }
 #pragma dont_inline on
 void *NumberPaneList_DestroyItems(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = lbl_1_data_3F948;
+        ((NumberPaneList *)arg0)->unk0 = lbl_1_data_3F948;
         NumberPaneList_ClearLinks(arg0);
-        *(int *)((u8 *)&((NumberPaneList *)arg0)->unk8) = 0;
+        *(int *)&((NumberPaneList *)arg0)->unk8 = 0;
         ((NumberPaneList *)arg0)->unkC = 0;
         NumberPaneList_DestroyEnd((u8 *)&((NumberPaneList *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -173,7 +175,7 @@ int NumberPaneList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 !=
 #pragma dont_inline on
 extern "C" void *NumberPaneList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = lbl_1_data_3F928;
+        ((NumberPaneList *)arg0)->unk0 = lbl_1_data_3F928;
         ((V1A2508 *)arg0)->vf18();
         NumberPaneList_DestroyItems((u8 *)&((NumberPaneList *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -348,13 +350,17 @@ extern "C" s32 BattingBoxScore_SwitchTeam(Obj1A283C *arg0) {
 
 /* Batting Box Score: 0x38C0 bytes. */
 typedef struct BattingBoxScore {
-    /* 0000 */ u8 pad0[0x2B3C];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x2B38];
     /* 2B3C */ u8 obj2B3C[0x1B4];
     /* 2CF0 */ s32 unk2CF0;
     /* 2CF4 */ u8 pad2CF4[0x4];
     /* 2CF8 */ s32 unk2CF8;
     /* 2CFC */ s32 unk2CFC;
-    /* 2D00 */ u8 pad2D00[0xB84];
+    u8 pad2D00[0xA80];
+    /* 3780 */ u8 obj3780[0x1C];
+    /* 379C */ u8 obj379C[0x1C];
+    /* 37B8 */ u8 obj37B8[0xCC];
     /* 3884 */ u8 obj3884[0x1C];
     /* 38A0 */ u8 obj38A0[0x4];
     /* 38A4 */ u8 pad38A4[0x1C];
@@ -496,7 +502,7 @@ extern "C" void BattingBoxScore_BuildTable(BattingBoxScore *self) {
     Pane_SetRoot(obj, 0);
     TableRow_AddCell(obj, 0, (f32)PlayerPlate_GetWidth(), pos1[0], pos1[1]);
     TableRow_BuildPicture(obj);
-    ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x37b8))->vf10(obj);
+    ((VObj1A32E4Sub *)(self->obj37B8))->vf10(obj);
 
     x = pos1[0] + (f32)PlayerPlate_GetWidth();
     y = pos1[1];
@@ -506,10 +512,10 @@ extern "C" void BattingBoxScore_BuildTable(BattingBoxScore *self) {
         Pane_SetRoot(obj, 0);
         TableRow_AddCell(obj, 0, col->width, x, y);
         TableRow_BuildPicture(obj);
-        ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x37b8))->vf10(obj);
+        ((VObj1A32E4Sub *)(self->obj37B8))->vf10(obj);
         void *lbl = Picture_AddFromFileAt(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 3),
             FILE_env_result_pitcher_batter, col->id, x + col->offX, y + 5.0f);
-        ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x3884))->vf10(lbl);
+        ((VObj1A32E4Sub *)(self->obj3884))->vf10(lbl);
         x += col->width;
     }
 
@@ -518,7 +524,7 @@ extern "C" void BattingBoxScore_BuildTable(BattingBoxScore *self) {
     for (s32 row = 0; row < count; row++) {
         u8 playerIdx = PlayerRowList_GetAt(orderList, row);
         u8 *stats = Match_GetBattingStats(((Obj1A283C *)self)->vfDC(), playerIdx);
-        u32 nameId = *(u32 *)(team + playerIdx * 0x2c + 0x104);
+        u32 nameId = (u32)((MatchTeam *)team)->players[playerIdx].player;
         x = pos3[0];
         f32 dy = rowHeight_1A3DA4 * row;
         y = pos3[1] + dy;
@@ -526,7 +532,7 @@ extern "C" void BattingBoxScore_BuildTable(BattingBoxScore *self) {
         Pane_SetRoot(nameObj, 0);
         Pane_SetPosXY(nameObj, x, y);
         nameObj->vf44(nameId);
-        ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x3780))->vf10(nameObj);
+        ((VObj1A32E4Sub *)(self->obj3780))->vf10(nameObj);
 
         obj = TableRow_New(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 4));
         Pane_SetRoot(obj, 0);
@@ -540,18 +546,18 @@ extern "C" void BattingBoxScore_BuildTable(BattingBoxScore *self) {
             x += col->width;
         }
         TableRow_BuildPicture(obj);
-        ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x379c))->vf10(obj);
+        ((VObj1A32E4Sub *)(self->obj379C))->vf10(obj);
     }
 
     obj = TableRow_New(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 2));
     Pane_SetRoot(obj, 0);
     TableRow_AddCell(obj, 0, (f32)PlayerPlate_GetWidth(), pos2[0], pos2[1]);
     TableRow_BuildPicture(obj);
-    ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x37b8))->vf10(obj);
+    ((VObj1A32E4Sub *)(self->obj37B8))->vf10(obj);
 
     void *totLbl = Picture_AddFromFile(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 2),
         FILE_env_result_pitcher_batter, lbl_1_data_3F784, 0x40000064);
-    ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x3884))->vf10(totLbl);
+    ((VObj1A32E4Sub *)(self->obj3884))->vf10(totLbl);
 
     x = pos2[0] + (f32)PlayerPlate_GetWidth();
     y = pos2[1];
@@ -567,17 +573,17 @@ extern "C" void BattingBoxScore_BuildTable(BattingBoxScore *self) {
         x += col->width;
     }
     TableRow_BuildPicture(obj);
-    ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x37b8))->vf10(obj);
+    ((VObj1A32E4Sub *)(self->obj37B8))->vf10(obj);
 
     self->unk2CF8 = 16;
     self->unk2CFC = count + 1;
 
     void *dummyRow = TableRow_New(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 4));
     ((VObj1A1D54 *)dummyRow)->vf10(0);
-    ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x379c))->vf10(dummyRow);
+    ((VObj1A32E4Sub *)(self->obj379C))->vf10(dummyRow);
 
     void *dummyName = PlayerPlate_New(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 1), 1);
-    ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x3780))->vf10(dummyName);
+    ((VObj1A32E4Sub *)(self->obj3780))->vf10(dummyName);
 
     ScrollBar_SetPageRows((void *)(BoxScore_GetScrollBar((u8 *)((Obj1A283C *)self), 1)), 8);
     ScrollBar_SetPageRows((void *)(BoxScore_GetScrollBar((u8 *)((Obj1A283C *)self), 0)), 10);
@@ -634,7 +640,7 @@ s32 BoxScore_GetScrollBar(u8 *arg0, s32 arg1) {
 void TableRowList_AddLink(void *, void *);
 void TableRowList_Add(void *arg0, void *arg1) {
     void *local = arg1;
-    TableRowList_AddLink((char *)arg0 + 4, &local);
+    TableRowList_AddLink((char *)&((TableRowList *)arg0)->unk4, &local);
 }
 
 void *TableRowList_CreateLink(void *, void *);
@@ -643,27 +649,27 @@ void TableRowList_AddLink(void *arg0, void *arg1) {
     if (node != 0) {
         node = TableRowList_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    *(void **)((char *)node + 4) = ((TableRowList *)arg0)->unk8;
+    *(void **)((char *)node + 8) = (char *)&((TableRowList *)arg0)->unk4;
+    *(void **)((char *)((TableRowList *)arg0)->unk8 + 8) = node;
+    ((TableRowList *)arg0)->unk8 = node;
+    *(unsigned int *)&((TableRowList *)arg0)->unk14 += 1;
 }
 
 extern void * lbl_1_data_3F988[];
 void TableRowList_InitLink(void *);
 void *TableRowList_CreateLink(void *arg0, void *arg1) {
     TableRowList_InitLink(arg0);
-    *(void **)((char *)arg0 + 0xc) = arg1;
-    *(void **)arg0 = (void *)((u8 *)lbl_1_data_3F988);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((TableRowList *)arg0)->unkC = arg1;
+    ((TableRowList *)arg0)->unk0 = (void *)((u8 *)lbl_1_data_3F988);
+    ((TableRowList *)arg0)->unk8 = arg0;
+    ((TableRowList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
 extern s32 lbl_1_data_3F9A0[];
 void TableRowList_InitLink(void *arg0) {
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_3F9A0);
+    ((TableRowList *)arg0)->unk0 = ((unsigned char *)lbl_1_data_3F9A0);
 }
 
 #pragma cplusplus on
@@ -880,7 +886,7 @@ extern "C" void *BattingBoxScore_CreateTotal(Obj1A283C *arg0, void *arg1, u8 *ar
     if (ResultScreen_ShowsSeasonStats((u8 *)arg0) != 0) {
         u16 a;
         u16 b;
-        s32 teamId = team[3];
+        s32 teamId = ((MatchTeam *)team)->seasonTeam;
         if (arg3 == 14) {
             ModeMatch_Get();
             a = Roster_SumSeasonAtBats(teamId);
@@ -1017,14 +1023,14 @@ void TableRowList_FreeLink(void *arg0) {
     Memory_Delete(arg0);
 }
 
-int TableRowList_GetPrevLink(int* arg0) { return arg0[1]; }
+int TableRowList_GetPrevLink(int* arg0) { return (int)((TableRowList *)arg0)->unk4; }
 
 s32 TableRowList_GetNextLink(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 8);
 }
 
 void *TableRowList_GetLinkValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (char *)&((TableRowList *)arg0)->unkC;
 }
 
 void *NumberPaneList_CreateLink(void *, void *);
@@ -1037,7 +1043,7 @@ void NumberPaneList_AddLink(void *arg0, void *arg1) {
     *(void **)((char *)node + 8) = (u8 *)&((NumberPaneList *)arg0)->unk4;
     *(void **)((char *)((NumberPaneList *)arg0)->unk8 + 8) = node;
     ((NumberPaneList *)arg0)->unk8 = node;
-    *(unsigned int *)((u8 *)&((NumberPaneList *)arg0)->unk14) += 1;
+    *(unsigned int *)&((NumberPaneList *)arg0)->unk14 += 1;
 }
 
 s32 NumberPaneList_CountLinks(void *arg0) {
@@ -1064,8 +1070,8 @@ void *TableRowList_DestroyLink(void *arg0, int arg1) {
 
 void *NumberPaneList_CreateLink(void *arg0, void *arg1) {
     NumberPaneList_InitLink(arg0);
-    *(void **)((u8 *)&((NumberPaneList *)arg0)->unkC) = arg1;
-    *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_3F958);
+    *(void **)&((NumberPaneList *)arg0)->unkC = arg1;
+    ((NumberPaneList *)arg0)->unk0 = (void *)((unsigned char *)lbl_1_data_3F958);
     ((NumberPaneList *)arg0)->unk8 = arg0;
     ((NumberPaneList *)arg0)->unk4 = arg0;
     return arg0;

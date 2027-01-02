@@ -265,7 +265,7 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma cplusplus on
 
-static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
+static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = (u8 *)&((GlyphText *)self)->list.head; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1006,7 +1006,7 @@ extern "C" void QuickLifePanel_Refresh(void *arg0) {
         break;
     }
     for (k = 1; k < 4; k++) {
-        if (((u8 *)gMatch)[k * 0x18 + 0x19F38] != 0xFF) {
+        if (gMatch->runner[k].player != 0xFF) {
             pos = Layout_GetPlace(FILE_mylife_high_speed_game, basePlaceIds_511864[k - 1]);
             SurfBuilder_AddFromFileAt(self->baseImages, FILE_mylife_high_speed_game, runnerId_511864, pos[0], pos[1]);
         }

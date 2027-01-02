@@ -1,5 +1,7 @@
 /* OfficeStandingsWidgetList, OfficeStandingsValueList and OfficeDivisionStandings. Code from 0x694E90 to 0x6966CC of ovl_main. */
 #include "common.h"
+#include "game/roster/block_list.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -20,19 +22,7 @@
 #include "game/season/menu/season_options_menu.h"
 
 /* Office Division Standings: 0x940 bytes. */
-typedef struct OfficeDivisionStandings {
-    /* 000 */ void *vtable;
-    u8 pad4[0xD8];
-    /* 0DC */ void *unkDC;
-    /* 0E0 */ void *unkE0;
-    /* 0E4 */ void *unkE4;
-    /* 0E8 */ void *unkE8;
-    /* 00EC */ u8 objEC[0x320];
-    /* 040C */ u8 obj40C[0x520];
-    /* 92C */ void *unk92C;
-    /* 930 */ s32 unk930;
-    u8 pad934[0xC];
-} OfficeDivisionStandings;
+#include "game/season/ui/office_division_standings_data.h"
 
 /* Office Standings Widget List: 0x50C bytes. */
 typedef struct OfficeStandingsWidgetList {
@@ -167,7 +157,7 @@ void *OfficeDivisionStandings_Init(void *arg0, void *arg1, void *arg2)
 {
     Pane_Create(arg0);
     ((OfficeDivisionStandings *)arg0)->vtable = ((u8 *)lbl_1_data_15F368);
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
+    *(s32 *)&((OfficeDivisionStandings *)arg0)->unkDC = 0;
     OfficeStandingsValueList_InitStorage(((OfficeDivisionStandings *)arg0)->objEC);
     OfficeStandingsWidgetList_InitStorage(((OfficeDivisionStandings *)arg0)->obj40C);
     ((OfficeDivisionStandings *)arg0)->unk92C = arg1;
@@ -237,22 +227,22 @@ extern "C" void *OfficeStandingsValueList_DestroyStorage(void *, int);
 extern "C" void *OfficeDivisionStandings_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 i;
-        *(void **)arg0 = ((u8 *)lbl_1_data_15F368);
+        ((OfficeDivisionStandings *)arg0)->vtable = ((u8 *)lbl_1_data_15F368);
         for (i = 0; i < ((OfficeDivisionStandings *)arg0)->unk930; i++) {
-            if (((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + 0x40C, (void *)i))->a != 0) {
-                VObj69503C *p = ((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + 0x40C, (void *)i))->a;
+            if (((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + OFFSET_OF(OfficeDivisionStandings, obj40C), (void *)i))->a != 0) {
+                VObj69503C *p = ((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + OFFSET_OF(OfficeDivisionStandings, obj40C), (void *)i))->a;
                 if (p != 0) p->vf8(1);
-                ((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + 0x40C, (void *)i))->a = 0;
+                ((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + OFFSET_OF(OfficeDivisionStandings, obj40C), (void *)i))->a = 0;
             }
-            if (((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + 0x40C, (void *)i))->b != 0) {
-                VObj69503C *p = ((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + 0x40C, (void *)i))->b;
+            if (((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + OFFSET_OF(OfficeDivisionStandings, obj40C), (void *)i))->b != 0) {
+                VObj69503C *p = ((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + OFFSET_OF(OfficeDivisionStandings, obj40C), (void *)i))->b;
                 if (p != 0) p->vf8(1);
-                ((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + 0x40C, (void *)i))->b = 0;
+                ((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + OFFSET_OF(OfficeDivisionStandings, obj40C), (void *)i))->b = 0;
             }
-            if (((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + 0x40C, (void *)i))->c != 0) {
-                VObj69503C *p = ((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + 0x40C, (void *)i))->c;
+            if (((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + OFFSET_OF(OfficeDivisionStandings, obj40C), (void *)i))->c != 0) {
+                VObj69503C *p = ((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + OFFSET_OF(OfficeDivisionStandings, obj40C), (void *)i))->c;
                 if (p != 0) p->vf8(1);
-                ((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + 0x40C, (void *)i))->c = 0;
+                ((Ent69503C *)OfficeStandingsWidgetList_GetStoredEntry(arg0 + OFFSET_OF(OfficeDivisionStandings, obj40C), (void *)i))->c = 0;
             }
         }
         VObj69503C *o = ((VObj69503C *)((OfficeDivisionStandings *)arg0)->unkE0);
@@ -265,8 +255,8 @@ extern "C" void *OfficeDivisionStandings_Destroy(u8 *arg0, s32 arg1) {
         if (o != 0) { if (o != 0) o->vf8(1); ((OfficeDivisionStandings *)arg0)->unkE8 = 0; }
         OfficeStandingsValueList_ClearStorage(((OfficeDivisionStandings *)arg0)->objEC);
         OfficeStandingsWidgetList_ClearStorage(((OfficeDivisionStandings *)arg0)->obj40C);
-        OfficeStandingsWidgetList_DestroyStorage(arg0 + 0x40C, -1);
-        OfficeStandingsValueList_DestroyStorage(arg0 + 0xEC, -1);
+        OfficeStandingsWidgetList_DestroyStorage(arg0 + OFFSET_OF(OfficeDivisionStandings, obj40C), -1);
+        OfficeStandingsValueList_DestroyStorage(arg0 + OFFSET_OF(OfficeDivisionStandings, objEC), -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -430,7 +420,7 @@ void OfficeDivisionStandings_RefreshRows(void * self_) {
     V695524 vd;
     OfficeStandingsWidgetList_CursorBegin(&it, (s32)(((OfficeDivisionStandings *)self)->obj40C));
     OfficeStandingsValueList_CursorBegin(&it2, (s32)(((OfficeDivisionStandings *)self)->objEC));
-    for (; (OfficeStandingsWidgetList_CursorEnd(&end, (int *)(self + 0x40c)), ((int( *)(void *, void *))OfficeStandingsWidgetList_CursorNotEqual)(&it, &end)) && (OfficeStandingsValueList_CursorEnd(&end2, self + 0xec), ((int( *)(void *, void *))OfficeStandingsValueList_CursorNotEqual)(&it2, &end2)); i += 1, OfficeStandingsWidgetList_CursorAdvance((s32 *)&it), OfficeStandingsValueList_CursorAdvance((s32 *)&it2)) {
+    for (; (OfficeStandingsWidgetList_CursorEnd(&end, (int *)(self + OFFSET_OF(OfficeDivisionStandings, obj40C))), ((int( *)(void *, void *))OfficeStandingsWidgetList_CursorNotEqual)(&it, &end)) && (OfficeStandingsValueList_CursorEnd(&end2, self + OFFSET_OF(OfficeDivisionStandings, objEC)), ((int( *)(void *, void *))OfficeStandingsValueList_CursorNotEqual)(&it2, &end2)); i += 1, OfficeStandingsWidgetList_CursorAdvance((s32 *)&it), OfficeStandingsValueList_CursorAdvance((s32 *)&it2)) {
         E695524 *e = (E695524 *)OfficeStandingsWidgetList_CursorGet(&it);
         void *second = OfficeStandingsValueList_CursorGet(&it2);
         Q695524 *q = (Q695524 *)second;
@@ -495,7 +485,7 @@ void OfficeDivisionStandings_RefreshRows(void * self_) {
             }
         }
     }
-    OfficeStandingsValueList_ClearStorage(0xec + self);
+    OfficeStandingsValueList_ClearStorage(OFFSET_OF(OfficeDivisionStandings, objEC) + self);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -562,7 +552,7 @@ void *OfficeStandingsWidgetList_CursorGet();
 void *OfficeStandingsWidgetList_CursorGet(void *arg0) {
     register void *base = arg0;
     register void *field = *(void **)((u8 *)&((OfficeStandingsWidgetList *)arg0)->unk4);
-    register void *value = *(void **)base;
+    register void *value = ((void *)((OfficeStandingsWidgetList *)base)->unk0);
     return OfficeStandingsWidgetList_GetAt(field, value);
 }
 
@@ -572,7 +562,7 @@ void *OfficeStandingsValueList_CursorGet();
 void *OfficeStandingsValueList_CursorGet(void *arg0) {
     register void *base = arg0;
     register void *field = *(void **)((u8 *)&((OfficeStandingsValueList *)arg0)->unk4);
-    register void *value = *(void **)base;
+    register void *value = ((void *)((OfficeStandingsValueList *)base)->unk0);
     return OfficeStandingsValueList_GetAt(field, value);
 }
 
@@ -729,7 +719,7 @@ void *OfficeStandingsWidgetList_DestroyBlockChain(void *, s32);
 /* Clears and destroys the standings display list. */
 void *OfficeStandingsWidgetList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15F3BC);
+        *(void * *)&((OfficeStandingsWidgetList *)arg0)->unk0 = ((u8 *)lbl_1_data_15F3BC);
         OfficeStandingsWidgetList_Clear(arg0);
         *(int *)(((char *)((OfficeStandingsWidgetList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((OfficeStandingsWidgetList *)arg0)->unk18) = 0;
@@ -758,9 +748,9 @@ void *OfficeStandingsWidgetList_GetAt(void *arg0, void *arg1) {
     u8 *p = ((OfficeStandingsWidgetList *)arg0)->obj10;
     u32 i;
     for (i = 0; i < n; i++) {
-        p = *(u8 **)(p + 4);
+        p = (u8 *)((ListBlock *)p)->next;
     }
-    return p + idx * 0x14 + 0xC;
+    return p + idx * 0x14 + OFFSET_OF(ListBlock, items);
 }
 
 void *OfficeStandingsWidgetList_GetEntry(void *arg0, void *arg1) {
@@ -796,8 +786,8 @@ int OfficeStandingsWidgetList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((OfficeStandingsWidgetList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((OfficeStandingsWidgetList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((OfficeStandingsWidgetList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((OfficeStandingsWidgetList *)arg0)->obj10;
     *(void **)((char *)((OfficeStandingsWidgetList *)arg0)->unk18 + 4) = node;
     ((OfficeStandingsWidgetList *)arg0)->unk18 = node;
     ((OfficeStandingsWidgetList *)arg0)->unk8 += 1;
@@ -827,7 +817,7 @@ void *OfficeStandingsValueList_DestroyBlockChain(void *, s32);
 /* Clears and destroys the standings value list. */
 void *OfficeStandingsValueList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15F3D4);
+        *(void * *)&((OfficeStandingsValueList *)arg0)->unk0 = ((u8 *)lbl_1_data_15F3D4);
         OfficeStandingsValueList_Clear(arg0);
         *(int *)(((char *)((OfficeStandingsValueList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((OfficeStandingsValueList *)arg0)->unk18) = 0;
@@ -893,8 +883,8 @@ int OfficeStandingsValueList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((OfficeStandingsValueList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((OfficeStandingsValueList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((OfficeStandingsValueList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((OfficeStandingsValueList *)arg0)->obj10;
     *(void **)((char *)((OfficeStandingsValueList *)arg0)->unk18 + 4) = node;
     ((OfficeStandingsValueList *)arg0)->unk18 = node;
     ((OfficeStandingsValueList *)arg0)->unk8 += 1;
@@ -905,17 +895,17 @@ int OfficeStandingsValueList_AddBlock(void *arg0) {
 /* Copies the fields of a standings value record. */
 void OfficeStandingsValueList_CopyRecord(s32 *arg0, const s32 *arg1) {
     *(D7CF0_Pair *)arg0 = *(const D7CF0_Pair *)arg1;
-    ((f32 *)arg0)[2] = ((const f32 *)arg1)[2];
+    ((f32 *)&((OfficeStandingsValueList *)arg0)->unk0)[2] = ((const f32 *)arg1)[2];
 }
 
 /* Initializes a block of standings value records. */
 void *OfficeStandingsValueList_InitBlock(void *arg0) {
-    char *p = (char *)arg0 + 0xC;
-    *(void **)arg0 = ((u8 *)lbl_1_data_15F3E0);
+    char *p = (char *)arg0 + OFFSET_OF(OfficeStandingsValueList, unkC);
+    *(void * *)&((OfficeStandingsValueList *)arg0)->unk0 = ((u8 *)lbl_1_data_15F3E0);
     do {
         OfficeMenu_InitDivisionStandingRow((s32)p);
         p += 0xC;
-    } while (p < (char *)arg0 + 0x30C);
+    } while (p < (char *)arg0 + OFFSET_OF(OfficeStandingsValueList, obj30C));
     *(void **)((u8 *)&((OfficeStandingsValueList *)arg0)->unk8) = arg0;
     *(void **)((u8 *)&((OfficeStandingsValueList *)arg0)->unk4) = arg0;
     return arg0;
@@ -926,7 +916,7 @@ void *OfficeStandingsValueList_InitBlock(void *arg0) {
 extern "C" void *OfficeStandingsValueList_DestroyBlockChain(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Obj696570 *p;
-        *(void **)arg0 = ((u8 *)lbl_1_data_15F3E0);
+        *(void * *)&((OfficeStandingsValueList *)arg0)->unk0 = ((u8 *)lbl_1_data_15F3E0);
         p = *(Obj696570 **)((u8 *)&((OfficeStandingsValueList *)arg0)->unk4);
         if (p != 0) {
             delete p;
@@ -958,7 +948,7 @@ void OfficeStandingsWidgetList_CopyRecord(Rec6965FC *__restrict arg0, Rec6965FC 
 extern void *lbl_1_data_15F3C8[];
 /* Initializes a block of standings display records. */
 RET628 OfficeStandingsWidgetList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_15F3C8);
+    *(void * *)&((OfficeStandingsWidgetList *)arg0)->unk0 = ((u32 *)lbl_1_data_15F3C8);
     ((OfficeStandingsWidgetList *)arg0)->unk8 = (s32)arg0;
     ((OfficeStandingsWidgetList *)arg0)->unk4 = (s32)arg0;
     RETURN628
@@ -969,7 +959,7 @@ RET628 OfficeStandingsWidgetList_InitBlock(void *arg0) {
 extern "C" void *OfficeStandingsWidgetList_DestroyBlockChain(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj08 *obj = *(VObj08 **)((u8 *)&((OfficeStandingsWidgetList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_15F3C8);
+        *(void * *)&((OfficeStandingsWidgetList *)arg0)->unk0 = ((u32 *)lbl_1_data_15F3C8);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);

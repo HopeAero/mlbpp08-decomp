@@ -1,5 +1,10 @@
 /* CalendarMonth, CalendarDay and SeasonAwardEntry. Code from 0x6257A8 to 0x6279FC of ovl_main. */
 #include "common.h"
+#include "game/season/set_level_data.h"
+#include "game/season/find_slot_data.h"
+#include "game/roster/offset_of.h"
+#include "game/season/l612_a14_data.h"
+#include "game/roster/player_stats.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -227,9 +232,9 @@ extern s32 Season_GetYearIndex(void);
 extern s32 Season_IsInPeriod(void *, s32, s32);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
-    *(void **)p = lbl_1_data_155190;
-    *(s32 *)((u8 *)p + 0xDC) = 0;
-    *(s32 *)((u8 *)p + 0xE0) = 0;
+    ((L612A14 *)p)->vtable = lbl_1_data_155190;
+    ((L612A14 *)p)->unkDC = 0;
+    ((L612A14 *)p)->unkE0 = 0;
     return p;
 }
 static inline u8 fn_1_slot14(void) { return 0x14; }
@@ -289,7 +294,7 @@ static inline u32 get60FB_rec2C(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x2C / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saveChances;
 }
 
 static inline u32 get60FB_rec28(s32 arg0) {
@@ -297,7 +302,7 @@ static inline u32 get60FB_rec28(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x28 / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saves;
 }
 
 #pragma dont_inline on
@@ -447,14 +452,14 @@ public:
 static inline s32 FindSlot_612178(u8 *self, s32 chara) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (BracketLine_IsTeam(*(void **)(self + i * 4 + 0x38), chara) != 0) {
+        if (BracketLine_IsTeam(((FindSlot *)self)->unk38[i], chara) != 0) {
             return i;
         }
     }
     return 0;
 }
 static inline void SetLevel_612178(u8 *self, s32 chara, s32 level) {
-    BracketLine_SetLastStretch(*(void **)(self + FindSlot_612178(self, chara) * 4 + 0x38), level);
+    BracketLine_SetLastStretch(((SetLevel *)self)->unk38[FindSlot_612178(self, chara)], level);
 }
 #pragma cplusplus on
 static inline void CallVf20_612178(void *obj, s32 v) {
@@ -1301,7 +1306,7 @@ u32 markPlace_155A40 = 0x40072E68;
 void *CalendarDay_Create(void *arg0) {
     Pane_Create(arg0);
     ((CalendarDay *)arg0)->vtable = ((u8 *)lbl_1_data_155A48);
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
+    *(s32 *)&((CalendarDay *)arg0)->unkDC = 0;
     ((CalendarDay *)arg0)->unkE0 = 0;
     ((CalendarDay *)arg0)->unkE4 = 0;
     ((CalendarDay *)arg0)->unkE8 = 0;
@@ -1328,20 +1333,20 @@ extern "C" void *CalendarDay_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 off;
         u32 i;
-        *(void **)arg0 = (void *)((u8 *)lbl_1_data_155A48);
+        ((CalendarDay *)arg0)->vtable = (void *)((u8 *)lbl_1_data_155A48);
         for (i = 0, off = 0; i < 10; i++, off += 4) {
-            if (*(VObjDel44E4D4 **)(arg0 + off + 0xF4)) {
-                delete *(VObjDel44E4D4 **)(arg0 + off + 0xF4);
-                *(VObjDel44E4D4 **)(arg0 + off + 0xF4) = 0;
+            if (*(VObjDel44E4D4 * *)((u8 *)&((CalendarDay *)arg0)->unkF4 + off)) {
+                delete *(VObjDel44E4D4 **)((u8 *)&((CalendarDay *)arg0)->unkF4 + off);
+                *(VObjDel44E4D4 * *)((u8 *)&((CalendarDay *)arg0)->unkF4 + off) = 0;
             }
         }
         {
             u32 j;
             s32 off2;
             for (j = 0, off2 = 0; j < 2; j++, off2 += 4) {
-                if (*(VObjDel44E4D4 **)(arg0 + off2 + 0xEC)) {
-                    delete *(VObjDel44E4D4 **)(arg0 + off2 + 0xEC);
-                    *(VObjDel44E4D4 **)(arg0 + off2 + 0xEC) = 0;
+                if (*(VObjDel44E4D4 * *)((u8 *)&((CalendarDay *)arg0)->unkEC + off2)) {
+                    delete *(VObjDel44E4D4 **)((u8 *)&((CalendarDay *)arg0)->unkEC + off2);
+                    *(VObjDel44E4D4 * *)((u8 *)&((CalendarDay *)arg0)->unkEC + off2) = 0;
                 }
             }
         }
@@ -1517,7 +1522,7 @@ extern "C" s32 Node_IsVisible(void *);
 extern "C" void CalendarDay_SetLabel(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 found;
     s32 i;
-    (*(L625D6C_Vf **)(arg0 + arg1 * 4 + 0xF4))->vf10(1);
+    (*(L625D6C_Vf * *)((u8 *)&((CalendarDay *)arg0)->unkF4 + arg1 * 4))->vf10(1);
     if (arg2 != 0x2c) {
         SeasonTeamCell_SetTeam(*(void **)((u8 *)&((CalendarDay *)arg0)->unkE4), (s32)arg2, 2, 0);
     }
@@ -1526,10 +1531,10 @@ extern "C" void CalendarDay_SetLabel(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     found = 0;
     for (i = 9; i >= 0; i--) {
-        if (!found && Node_IsVisible(*(void **)(arg0 + i * 4 + 0xF4))) {
+        if (!found && Node_IsVisible(*(void * *)((u8 *)&((CalendarDay *)arg0)->vtable + i * 4 + OFFSET_OF(CalendarDay, unkF4)))) {
             found = 1;
         } else if (found) {
-            (*(L625D6C_Vf **)(arg0 + i * 4 + 0xF4))->vf10(0);
+            (*(L625D6C_Vf * *)((u8 *)&((CalendarDay *)arg0)->vtable + i * 4 + OFFSET_OF(CalendarDay, unkF4)))->vf10(0);
         }
     }
 }

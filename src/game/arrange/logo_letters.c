@@ -1,5 +1,6 @@
 /* LogoLetters and OriginalTeamMenu. Code from 0x448C0 to 0x4511C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -102,7 +103,8 @@ extern void *lbl_1_data_42F8[];
 #pragma cplusplus on
 
 typedef struct LogoLetters {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
     /* 00E0 */ u8 objE0[0x110];
     /* 01F0 */ u8 obj1F0[0xC];
@@ -117,10 +119,10 @@ typedef struct LogoLetters {
 extern "C" void *LogoLetters_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObjDel41418 *obj = ((VObjDel41418 *)((LogoLetters *)arg0)->unkDC);
-        *(void **)arg0 = lbl_1_data_42F8;
+        ((LogoLetters *)arg0)->vtable = lbl_1_data_42F8;
         if (obj != 0) {
             if (obj != 0) obj->v08(1);
-            M2C_FIELD(arg0, VObjDel41418 **, 0xDC) = 0;
+            ((VObjDel41418 *)((LogoLetters *)arg0)->unkDC) = 0;
         }
         Pane_Destroy(((LogoLetters *)arg0)->obj210, -1);
         Sprite_Destroy(((LogoLetters *)arg0)->objE0, -1);
@@ -159,18 +161,18 @@ extern "C" void LogoLetters_Build(void *arg0) {
     v.x = v.y = v.z = 0.0f;
     v.w = 1.0f;
     Screen_AttachNode(((LogoLetters *)self)->obj210, self);
-    Pane_SetRoot(self + 0x210, 0);
+    Pane_SetRoot((u8 *)&((LogoLetters *)self)->vtable + OFFSET_OF(LogoLetters, obj210), 0);
     ((LogoLetters *)self)->unk20C = 1;
-    Pane_SetPosXY(self + 0x210, -79.0f, -43.0f);
-    Layout_LoadPoint(&v, FILE_env_arrange_teamlogo, platePos44[self[0x2F4]]);
-    static Rec44970 info = { 0x53505244, 0x1C, 0x40000020, 0x400080A0, 0, 0, plateUv44[self[0x2F4]][0], plateUv44[self[0x2F4]][1], plateSize44[self[0x2F4]][0], plateSize44[self[0x2F4]][1] };
+    Pane_SetPosXY(self + OFFSET_OF(LogoLetters, obj210), -79.0f, -43.0f);
+    Layout_LoadPoint(&v, FILE_env_arrange_teamlogo, platePos44[((LogoLetters *)self)->unk2F4]);
+    static Rec44970 info = { 0x53505244, 0x1C, 0x40000020, 0x400080A0, 0, 0, plateUv44[((LogoLetters *)self)->unk2F4][0], plateUv44[((LogoLetters *)self)->unk2F4][1], plateSize44[((LogoLetters *)self)->unk2F4][0], plateSize44[((LogoLetters *)self)->unk2F4][1] };
     ((Rec44970 *)(((LogoLetters *)self)->obj1F0))->Set(info);
-    Screen_AttachNode(((LogoLetters *)self)->objE0, self + 0x210);
-    Pane_SetRoot(self + 0xE0, 0);
-    Pane_SetPosXY(self + 0xE0, v.x, v.y);
-    Sprite_LoadImage(self + 0xE0, FILE_env_arrange_teamlogo, self + 0x1F0);
+    Screen_AttachNode(((LogoLetters *)self)->objE0, self + OFFSET_OF(LogoLetters, obj210));
+    Pane_SetRoot((u8 *)&((LogoLetters *)self)->vtable + OFFSET_OF(LogoLetters, objE0), 0);
+    Pane_SetPosXY(self + OFFSET_OF(LogoLetters, objE0), v.x, v.y);
+    Sprite_LoadImage(self + OFFSET_OF(LogoLetters, objE0), FILE_env_arrange_teamlogo, (u8 *)&((LogoLetters *)self)->vtable + OFFSET_OF(LogoLetters, obj1F0));
     Layout_LoadPoint(&v, FILE_env_arrange_teamlogo, 0x40008390);
-    ((LogoLetters *)self)->unkDC = LogoText_CreateIn(self + 0x210, 7, lbl_1_rodata_14CE8);
+    ((LogoLetters *)self)->unkDC = LogoText_CreateIn(self + OFFSET_OF(LogoLetters, obj210), 7, lbl_1_rodata_14CE8);
     Pane_SetRoot(((LogoLetters *)self)->unkDC, 0);
     Pane_SetPosXY(((LogoLetters *)self)->unkDC, v.x, v.y);
     (((u8 *)((LogoLetters *)self)->unkDC))[0x190] = 1;

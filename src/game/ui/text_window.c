@@ -1,5 +1,9 @@
 /* TextWindow, TextWindowLine and Label. Code from 0x27F380 to 0x2826B4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/label_data.h"
+#include "game/quick_play/mini_match_state.h"
+#include "game/ui/text_window_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -20,53 +24,6 @@
 #include "game/roster/player_table.h"
 #include "game/season/injuries_and_player_worth.h"
 
-/* Text Window: 0x1A844 bytes. */
-typedef struct TextWindow {
-    /* 0000 */ u8 pad0[0xA8];
-    /* 00A8 */ u8 objA8[0xC];
-    /* 000B4 */ void *unkB4;
-    /* 00B8 */ void *unkB8;
-    /* 00BC */ u8 padBC[0xC];
-    /* 00C8 */ void *unkC8;
-    /* 000CC */ void *unkCC;
-    /* 00D0 */ void *unkD0;
-    /* 00D4 */ void *unkD4;
-    /* 00D8 */ u8 padD8[0x14];
-    /* 00EC */ s32 unkEC;
-    /* 00F0 */ u8 padF0[0x4];
-    /* 00F4 */ u8 * *unkF4;
-    /* 00F8 */ u8 padF8[0xEC];
-    /* 01E4 */ u8 ** *unk1E4;
-    /* 01E8 */ u8 pad1E8[0x4];
-    /* 01EC */ s32 unk1EC;
-    /* 01F0 */ u8 pad1F0[0x1A];
-    /* 020A */ u8 obj20A[0x1A600];
-    /* 1A80A */ u16 unk1A80A;
-    /* 1A80C */ u8 pad1A80C[0x2];
-    /* 1A80E */ u16 unk1A80E;
-    /* 1A810 */ s32 unk1A810;
-    /* 1A814 */ u8 pad1A814[0x4];
-    /* 1A818 */ u16 unk1A818;
-    /* 1A81A */ s16 unk1A81A;
-    /* 1A81C */ u16 unk1A81C;
-    /* 1A81E */ u8 pad1A81E[0x2];
-    /* 1A820 */ u32 unk1A820;
-    /* 1A824 */ s32 unk1A824;
-    u8 pad1A828[0x4];
-    /* 1A82C */ f32 unk1A82C;
-    /* 1A830 */ u8 pad1A830[0x4];
-    /* 1A834 */ f32 unk1A834;
-    /* 1A838 */ f32 unk1A838;
-    /* 1A83C */ u8 unk1A83C;
-    /* 1A83D */ u8 unk1A83D;
-    /* 1A83E */ u8 unk1A83E;
-    /* 1A83F */ u8 pad1A83F[0x2];
-    /* 1A841 */ u8 unk1A841;
-    /* 1A842 */ u8 unk1A842;
-    u8 pad1A843[0x1];
-    /* 1A844 */ u8 pad1A844[0x57BC];
-    /* 20000 */ u8 obj20000[0x4];
-} TextWindow;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -167,15 +124,15 @@ static inline void AllocWork_29509C(void) {
 }
 static inline void ClearWork_29509C(void) {
     memset(gMiniMatch, 0, 0x1C4);
-    memset(gMiniMatch + 0x1C4, 0, 4);
-    memset(gMiniMatch + 0x1C8, 0, 0x16);
-    memset(gMiniMatch + 0x1DE, 0, 1);
-    memset(gMiniMatch + 0x1DF, 0, 0x1A);
-    memset(gMiniMatch + 0x1FC, 0, 0x2C4);
-    memset(gMiniMatch + 0x4C0, 0, 0x3F0);
-    memset(gMiniMatch + 0x8B0, 0, 0x1C0);
-    memset(gMiniMatch + 0xA70, 0, 0x230);
-    memset(gMiniMatch + 0xCA0, 0, 2);
+    memset(&((MiniMatchState *)gMiniMatch)->unk1C4, 0, 4);
+    memset(((MiniMatchState *)gMiniMatch)->obj1C8, 0, 0x16);
+    memset(&((MiniMatchState *)gMiniMatch)->unk1DE, 0, 1);
+    memset(((MiniMatchState *)gMiniMatch)->obj1DF, 0, 0x1A);
+    memset(&((MiniMatchState *)gMiniMatch)->ballState, 0, 0x2C4);
+    memset(((MiniMatchState *)gMiniMatch)->man, 0, 0x3F0);
+    memset(((MiniMatchState *)gMiniMatch)->run, 0, 0x1C0);
+    memset(((MiniMatchState *)gMiniMatch)->marks, 0, 0x230);
+    memset(&((MiniMatchState *)gMiniMatch)->unkCA0, 0, 2);
 }
 #pragma pop
 extern const u8 lbl_1_rodata_230F8[4];
@@ -214,8 +171,8 @@ int Match_IsSeasonMode(void);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].state != 0) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].step >= 2) return 1;
     return 0;
 }
 
@@ -419,12 +376,12 @@ extern "C" void TextWindow_Build(void *self_) {
     struct { f32 a[4] __attribute__((aligned(16))); } v;
     void *p;
     U32(0x1A828) = U32(0x1A824) = SeasonLayout_GetMarkerHeight((void *)FILE_season_window_message, firstLine27F380, secondLine27F380);
-    if (self[0x1A83C] >= 0x14) {
-        self[0x1A83C] = 0x14;
+    if (self[OFFSET_OF(TextWindow, unk1A83C)] >= 0x14) {
+        self[OFFSET_OF(TextWindow, unk1A83C)] = 0x14;
     }
     for (i = 0; i < U32(0x1A820); i++) {
         for (j = 0; j < 20; j++) {
-            if (j < self[0x1A83C]) {
+            if (j < self[OFFSET_OF(TextWindow, unk1A83C)]) {
                 p = Memory_NewInHeap(0x78, 1);
                 if (p != 0) {
                     p = TextWindowLine_Create((u8 *)p);
@@ -462,7 +419,7 @@ extern "C" void TextWindow_Build(void *self_) {
     }
     PTR(0xD4) = p;
     for (i = 0; i < U32(0x1A820); i++) {
-        for (j = 0; j < self[0x1A83C]; j++) {
+        for (j = 0; j < self[OFFSET_OF(TextWindow, unk1A83C)]; j++) {
             if ((Item27F6FC *)ITEM != 0 && ((Item27F6FC *)ITEM)->obj == 0) {
                 ((Item27F6FC *)ITEM)->obj = Label_Add(((Self27F6FC *)self)->bc[i], 0x33, 0x31);
                 Pane_SetRoot(((Item27F6FC *)ITEM)->obj, 0);
@@ -494,16 +451,25 @@ extern "C" void TextWindow_Build(void *self_) {
 #undef U32
 #pragma cplusplus reset
 
+/* 0x78 bytes */
+typedef struct TextWindowLine {
+    /* 00 */ s32 unk0;
+    /* 04 */ u8 unk4;
+    /* 05 */ u8 pad5[0x1];
+    /* 06 */ u8 obj6[0x6E];
+    /* 74 */ u8 unk74;
+} TextWindowLine;
+
 u8 *TextWindowLine_Create(u8 *arg0) {
-    *(s32 *)arg0 = 0;
-    arg0[4] = 0;
-    arg0[0x74] = 0;
-    memset(arg0 + 6, 0xFFFF, 0x6E);
+    ((TextWindowLine *)arg0)->unk0 = 0;
+    ((TextWindowLine *)arg0)->unk4 = 0;
+    ((TextWindowLine *)arg0)->unk74 = 0;
+    memset(((TextWindowLine *)arg0)->obj6, 0xFFFF, 0x6E);
     return arg0;
 }
 
 void TextWindow_SetState(u8 *arg0, s32 arg1) {
-    ((TextWindow *)arg0)->unkEC = arg1;
+    ((TextWindow *)arg0)->state = arg1;
 }
 
 void TextWindow_SetStep(u8 *__restrict arg0, Vec12 *__restrict arg1) {
@@ -515,7 +481,7 @@ void TextWindow_SetStep(u8 *__restrict arg0, Vec12 *__restrict arg1) {
 
 void TextWindow_Update(u8 *arg0) {
     ((TextWindow *)arg0)->unk1A842 = 0;
-    if (((TextWindow *)arg0)->unk1A841 != 0) {
+    if (((TextWindow *)arg0)->running != 0) {
         TextWindow_RunStep(arg0);
         ((TextWindow *)arg0)->unk1A82C += Engine_GetFrameTime();
     }
@@ -548,14 +514,14 @@ extern "C" void TextWindow_End(u8 *arg0) {
     }
     for (u32 i = 0; i < 3; i++) {
         for (u32 j = 0; j < 20; j++) {
-            if (*(Del27FBFC ***)(arg0 + i * 0x50 + j * 4 + 0xF4) != 0) {
-                if (**(Del27FBFC ***)(arg0 + i * 0x50 + j * 4 + 0xF4) != 0) {
-                    delete **(Del27FBFC ***)(arg0 + i * 0x50 + j * 4 + 0xF4);
-                    **(Del27FBFC ***)(arg0 + i * 0x50 + j * 4 + 0xF4) = 0;
+            if (*(Del27FBFC ***)(arg0 + i * 0x50 + j * 4 + OFFSET_OF(TextWindow, unkF4)) != 0) {
+                if (**(Del27FBFC ***)(arg0 + i * 0x50 + j * 4 + OFFSET_OF(TextWindow, unkF4)) != 0) {
+                    delete **(Del27FBFC ***)(arg0 + i * 0x50 + j * 4 + OFFSET_OF(TextWindow, unkF4));
+                    **(Del27FBFC ***)(arg0 + i * 0x50 + j * 4 + OFFSET_OF(TextWindow, unkF4)) = 0;
                 }
-                if (*(s32 **)(arg0 + i * 0x50 + j * 4 + 0xF4) != 0) {
-                    Memory_Delete(*(s32 **)(arg0 + i * 0x50 + j * 4 + 0xF4));
-                    *(s32 *)(arg0 + i * 0x50 + j * 4 + 0xF4) = 0;
+                if (*(s32 **)(arg0 + i * 0x50 + j * 4 + OFFSET_OF(TextWindow, unkF4)) != 0) {
+                    Memory_Delete(*(s32 **)(arg0 + i * 0x50 + j * 4 + OFFSET_OF(TextWindow, unkF4)));
+                    *(s32 *)(arg0 + i * 0x50 + j * 4 + OFFSET_OF(TextWindow, unkF4)) = 0;
                 }
             }
         }
@@ -569,9 +535,9 @@ extern "C" void TextWindow_End(u8 *arg0) {
         *(Del27FBFC **)((u8 *)&((TextWindow *)arg0)->unkCC) = 0;
     }
     for (u32 k = 0; k < 3; k++) {
-        if (*(Del27FBFC **)(arg0 + k * 4 + 0xBC) != 0) {
-            delete *(Del27FBFC **)(arg0 + k * 4 + 0xBC);
-            *(Del27FBFC **)(arg0 + k * 4 + 0xBC) = 0;
+        if (((TextWindow *)arg0)->unkBC[k] != 0) {
+            delete ((Del27FBFC *)((TextWindow *)arg0)->unkBC[k]);
+            ((TextWindow *)arg0)->unkBC[k] = 0;
         }
     }
     if (((Del27FBFC *)((TextWindow *)arg0)->unkB4) != 0) {
@@ -584,7 +550,7 @@ extern "C" void TextWindow_End(u8 *arg0) {
 #pragma cplusplus reset
 
 void TextWindow_SetCursorEnabled(u8* arg0, u8 arg1) {
-    arg0[0xE0] = arg1;
+    ((TextWindow *)arg0)->cursorEnabled = arg1;
 }
 
 extern void TextWindow_StepType(void *);
@@ -626,21 +592,21 @@ extern "C" void *Picture_GetData(void *);
 extern "C" void TextWindow_StepType(void *self_) {
     u8 *self = (u8 *)self_;
     s32 i;
-    self[0xA4] = 0;
-    self[0xA5] = 0;
-    if (self[0xDB]) {
-        self[0x1A842] = 1;
+    ((TextWindow *)self)->unkA4 = 0;
+    ((TextWindow *)self)->unkA5 = 0;
+    if (((TextWindow *)self)->unkDB) {
+        ((TextWindow *)self)->unk1A842 = 1;
         TextWindow_SetState(self, 3);
         ((void (*)(void *))TextWindow_ShowWaitMark)(self);
         {
             Vec12_27FE44 s = lbl_1_data_6DC4C;
             ((void (*)(void *, void *))TextWindow_SetStep)(self, &s);
         }
-    } else if ((((TextWindow *)self)->unk1A818 == self[0x1A83C] && *(u16 *)((u8 *)&((TextWindow *)self)->unk1A81A) == self[0x1A83D] - 1) ||
-               (((TextWindow *)self)->unk1A818 == self[0x1A83C] && self[0xDC]) || self[0xDD]) {
+    } else if ((((TextWindow *)self)->unk1A818 == self[OFFSET_OF(TextWindow, unk1A83C)] && *(u16 *)((u8 *)&((TextWindow *)self)->unk1A81A) == ((TextWindow *)self)->unk1A83D - 1) ||
+               (((TextWindow *)self)->unk1A818 == self[OFFSET_OF(TextWindow, unk1A83C)] && ((TextWindow *)self)->unkDC) || ((TextWindow *)self)->unkDD) {
         ((void (*)(void *))TextWindow_ShowWaitMark)(self);
         TextWindow_SetState(self, 2);
-        self[0xDF] = 1;
+        ((TextWindow *)self)->unkDF = 1;
         {
             Vec12_27FE44 s = lbl_1_data_6DC58;
             ((void (*)(void *, void *))TextWindow_SetStep)(self, &s);
@@ -648,7 +614,7 @@ extern "C" void TextWindow_StepType(void *self_) {
     } else {
         ((S27FE44 *)self)->v24();
     }
-    for (i = 0; i < self[0x1A83C]; i++) {
+    for (i = 0; i < self[OFFSET_OF(TextWindow, unk1A83C)]; i++) {
         Item27FE44 *it = ITEM;
         if (it != 0 && it->b4) {
             it->obj->v10(1);
@@ -657,19 +623,19 @@ extern "C" void TextWindow_StepType(void *self_) {
             ITEM->b4 = 0;
         }
     }
-    if (!self[0xDB] && ((TextWindow *)self)->unk1A834 > TextWindow_GetSpeed(self, 2) &&
-        ((TextWindow *)self)->unk1A838 > TextWindow_GetSpeed(self, 2) && ((TextWindow *)self)->unk1A818 < self[0x1A83C] &&
-        self[0xE0]) {
+    if (!((TextWindow *)self)->unkDB && ((TextWindow *)self)->unk1A834 > TextWindow_GetSpeed(self, 2) &&
+        ((TextWindow *)self)->unk1A838 > TextWindow_GetSpeed(self, 2) && ((TextWindow *)self)->unk1A818 < self[OFFSET_OF(TextWindow, unk1A83C)] &&
+        ((TextWindow *)self)->cursorEnabled) {
         u16 idx;
         s32 right;
         void *text;
         s32 width;
         (((V27FE44 *)((TextWindow *)self)->unkC8))->v10(1);
-        idx = *(u16 *)(self + 0x1A818);
-        if (idx >= self[0x1A83C]) {
-            idx = self[0x1A83C] - 1;
+        idx = *(u16 *)(self + OFFSET_OF(TextWindow, unk1A818));
+        if (idx >= self[OFFSET_OF(TextWindow, unk1A83C)]) {
+            idx = self[OFFSET_OF(TextWindow, unk1A83C)] - 1;
         }
-        text = ((Item27FE44 ***)(self + 0x1E4))[0][idx]->obj;
+        text = ((Item27FE44 **)((TextWindow *)self)->unk1E4)[idx]->obj;
         Screen_AttachNode(((TextWindow *)self)->unkC8, text);
         right = ((s32 (*)(void *))Label_GetWidth)(text) + Text_GetLetterSpacing(text);
         width = right - Text_GetLetterSpacing(text);
@@ -679,7 +645,7 @@ extern "C" void TextWindow_StepType(void *self_) {
     } else {
         (((V27FE44 *)((TextWindow *)self)->unkC8))->v10(0);
     }
-    if (self[0xA5]) {
+    if (((TextWindow *)self)->unkA5) {
         ((TextWindow *)self)->unk1A838 = ((TextWindow *)self)->unk1A834;
     }
 }
@@ -688,7 +654,7 @@ extern "C" void TextWindow_StepType(void *self_) {
 
 f32 TextWindow_GetSpeed(u8 *arg0, s32 arg1) {
     if (arg1 == 4) {
-        return 60.0f * (f32)(*(u8 *)(arg0 + 0x20000 - 0x57C4) * 0x31 - 1);
+        return 60.0f * (f32)(((TextWindow *)arg0)->unk1A83C * 0x31 - 1);
     }
     return lbl_1_rodata_230B0[arg1];
 }
@@ -706,8 +672,8 @@ extern void *lbl_1_data_6DC64[];
 extern "C" void TextWindow_StepWait(u8 *arg0) {
     s32 start;
     Vec12 s;
-    if (arg0[0xDB] != 0) {
-        arg0[0xDB] = 0;
+    if (((TextWindow *)arg0)->unkDB != 0) {
+        ((TextWindow *)arg0)->unkDB = 0;
     } else if (TextWindow_GetState(arg0) == 2) {
         start = 0;
         if (Input_IsFastTextHeld() != 0 || fn_1_7A70C() != 0) {
@@ -720,9 +686,9 @@ extern "C" void TextWindow_StepWait(u8 *arg0) {
             start = 0;
         }
         if (start != 0) {
-            arg0[0xD8] = 0;
+            ((TextWindow *)arg0)->unkD8 = 0;
             AcceptPrompt_SetVisible(((TextWindow *)arg0)->unkD0, 0);
-            if (arg0[0xDF] != 0) {
+            if (((TextWindow *)arg0)->unkDF != 0) {
                 TextWindow_ScrollPage(arg0);
             } else {
                 ((V280C88 *)arg0)->vf30();
@@ -742,7 +708,7 @@ extern "C" void TextWindow_StepWait(u8 *arg0) {
 extern f32 TextWindow_GetSpeed();
 
 s32 TextWindow_GetState(void *arg0) {
-    return ((TextWindow *)arg0)->unkEC;
+    return ((TextWindow *)arg0)->state;
 }
 #pragma cplusplus on
 extern "C" void TextWindow_ColorLetter(u8 *arg0, u16 *arg1);
@@ -859,11 +825,11 @@ void TextWindow_SetText(S280318 *self, u16 *src, s32 cur, s32 mode, s32 force) {
 }
 #pragma dont_inline reset
 
-s32 TextWindow_IsInState(void *arg0, s32 arg1) { return ((TextWindow *)arg0)->unkEC == arg1; }
+s32 TextWindow_IsInState(void *arg0, s32 arg1) { return ((TextWindow *)arg0)->state == arg1; }
 
 void TextWindow_SetSpeed(u8 *arg0, s32 a1) {
     ((TextWindow *)arg0)->unk1A838 = ((TextWindow *)arg0)->unk1A834;
-    *(f32 *)(arg0 + 0x1A834) = TextWindow_GetSpeed(arg0, a1);
+    *(f32 *)(arg0 + OFFSET_OF(TextWindow, unk1A834)) = TextWindow_GetSpeed(arg0, a1);
 }
 
 extern f32 TextWindow_GetSpeed();
@@ -881,7 +847,7 @@ extern void Pane_SetRect(void *, void *);
 extern s32 Text_GetLetterSpacing(void *);
 s32 Label_GetLetterWidth(u8 *arg0);
 s32 Label_GetLetterHeight(u8 *arg0) {
-    return *(u16 *)(arg0 + 0x17A);
+    return *(u16 *)(arg0 + OFFSET_OF(Label, unk17A));
 }
 
 void TextWindow_SetPos(void *arg0, f32 *arg1) {
@@ -899,7 +865,7 @@ void TextWindow_UpdateClipping(void *arg0) {
     f32 rect[4];
     if (Pane_IsClipping(((TextWindow *)obj)->unkB8) != 0) {
         s32 width;
-        u8 *item = *((TextWindow *)obj)->unkF4;
+        u8 *item = *((u8 * *)((TextWindow *)obj)->unkF4);
         s32 height = Label_GetLetterWidth(item) + Text_GetLetterSpacing(item);
         s32 margin;
         width = ((TextWindow *)obj)->unk1A824;
@@ -917,7 +883,7 @@ void TextWindow_UpdateClipping(void *arg0) {
 extern void Text_SetLetterSpacing(void *, s32);
 extern f32 TextWindow_GetSpeed();
 s32 Label_GetLetterWidth(u8 *arg0) {
-    return M2C_FIELD(arg0, u16 *, 0x178);
+    return M2C_FIELD(arg0, u16 *, OFFSET_OF(Label, unk178));
 }
 
 void TextWindow_SetClipping(u8 *arg0, s32 arg1) {
@@ -962,7 +928,7 @@ void TextWindow_SetLineHeight(u8 *arg0, void *file, s32 *arg2) {
         for (j = 0; j < ((TextWindow *)arg0)->unk1A83C; j++) {
             void **e = *(void ***)(q + 0xF4);
             if (e != 0) {
-                Pane_SetY(*e, *(u32 *)(arg0 + 0x1A824) * j);
+                Pane_SetY(*e, *(u32 *)(arg0 + OFFSET_OF(TextWindow, unk1A824)) * j);
             }
             q += 4;
         }
@@ -983,7 +949,7 @@ struct Hold280B3C { u8 pad[0xcc]; VObj2809DC *obj; };
 extern "C" void TextWindow_ShowChoiceBar(Hold280B3C *, s32);
 #pragma cplusplus reset
 void TextWindow_SetWaitMarkEnabled(u8 *arg0, s32 arg1) {
-    arg0[0xd9] = arg1;
+    ((TextWindow *)arg0)->unkD9 = arg1;
     if ((u8)arg1 != 0) {
         return;
     }
@@ -995,8 +961,8 @@ void TextWindow_SetChoiceRow(u8 *arg0, s32 arg1) {
     f32 rect[4];
 
     TextWindow_ShowChoiceBar((struct Hold280B3C *)arg0, 1);
-    Math_SetRect(rect, Label_GetLetterWidth(**((TextWindow *)arg0)->unk1E4), 0.0f,
-               Label_GetLetterWidth(**((TextWindow *)arg0)->unk1E4) * 0x2F, Label_GetLetterHeight(**((TextWindow *)arg0)->unk1E4));
+    Math_SetRect(rect, Label_GetLetterWidth(**((u8 * * *)((TextWindow *)arg0)->unk1E4)), 0.0f,
+               Label_GetLetterWidth(**((u8 * * *)((TextWindow *)arg0)->unk1E4)) * 0x2F, Label_GetLetterHeight(**((u8 * * *)((TextWindow *)arg0)->unk1E4)));
     fn_1_22B944(((TextWindow *)arg0)->unkCC, rect);
     Pane_SetY(((TextWindow *)arg0)->unkCC, arg1 * ((TextWindow *)arg0)->unk1A824);
 }
@@ -1009,9 +975,9 @@ extern "C" void TextWindow_ShowChoiceBar(Hold280B3C *arg0, s32 arg1) {
 }
 
 extern "C" void TextWindow_ResetPlace(u8 *arg0) {
-    arg0[0xDE] = 0;
-    *(u16 *)(arg0 + 0x20000 - 0x57E8) = 0;
-    *(u16 *)(arg0 + 0x20000 - 0x57E6) = 0;
+    ((TextWindow *)arg0)->unkDE = 0;
+    ((TextWindow *)arg0)->unk1A818 = 0;
+    ((TextWindow *)arg0)->unk1A81A = 0;
     void *obj = *(void **)(arg0 + ((TextWindow *)arg0)->unk1EC * 4 + 0xBC);
     Pane_SetY(obj, 0.0f);
 }
@@ -1038,9 +1004,9 @@ extern "C" void TextWindow_ClearLines(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void TextWindowLine_Clear(u8 *arg0) {
-    memset(arg0 + 6, 0xFFFF, 0x6E);
-    arg0[4] = 0;
-    arg0[0x74] = 0;
+    memset(((TextWindowLine *)arg0)->obj6, 0xFFFF, 0x6E);
+    ((TextWindowLine *)arg0)->unk4 = 0;
+    ((TextWindowLine *)arg0)->unk74 = 0;
 }
 
 #pragma cplusplus on
@@ -1299,16 +1265,16 @@ void TextWindow_ShowWaitMark(void *p_, s32 unused1) {
     u16 idx;
 
     p = (u8 *)p_;
-    if (p[0xD9] != 0 && AcceptPrompt_IsVisible(((TextWindow *)p)->unkD0) == 0) {
+    if (((TextWindow *)p)->unkD9 != 0 && AcceptPrompt_IsVisible(((TextWindow *)p)->unkD0) == 0) {
         AcceptPrompt_SetVisible(((TextWindow *)p)->unkD0, 1);
         idx = ((TextWindow *)p)->unk1A818;
-        n = p[0x1A83C];
+        n = ((TextWindow *)p)->unk1A83C;
         if (idx >= n) {
             idx = n - 1;
         }
         q = ((u8 **)((TextWindow *)p)->unk1E4);
         side = q[idx][0x74];
-        if (side == p[0x1A83D]) {
+        if (side == ((TextWindow *)p)->unk1A83D) {
             idx++;
         }
         a = Pane_GetY(*(void **)q[idx]);
@@ -1321,17 +1287,17 @@ void TextWindow_ShowWaitMark(void *p_, s32 unused1) {
 #pragma opt_propagation reset
 
 void TextWindow_SetBaseColor(u8 *arg0, s32 arg1) {
-    arg0[0xF1] = arg1 - 0xD02A;
+    ((TextWindow *)arg0)->unkF1 = arg1 - 0xD02A;
 }
 
 /* bits 13 to 15 of a character: its color */
 
 #pragma dont_inline on
 void TextWindow_ColorLetter(u8 *arg0, u16 *arg1) {
-    if (arg0[0xF0] != 0) {
+    if (((TextWindow *)arg0)->unkF0 != 0) {
         u32 v = *arg1 & 0x1FFF;
         *arg1 = v;
-        *arg1 = v | colorBits281768[arg0[0xF0]];
+        *arg1 = v | colorBits281768[((TextWindow *)arg0)->unkF0];
     }
 }
 
@@ -1413,9 +1379,9 @@ void TextWindow_WriteText(u8 *arg0, u16 *src, s32 *pos) {
 #pragma use_lmw_stmw reset
 void TextWindow_SetColor(u8 *arg0, s32 arg1) {
     if (arg1 == 0xD032) {
-        arg0[0xF0] = arg0[0xF1];
+        ((TextWindow *)arg0)->unkF0 = ((TextWindow *)arg0)->unkF1;
     } else {
-        arg0[0xF0] = arg1 - 0x10000 + 0x2FD6;
+        ((TextWindow *)arg0)->unkF0 = arg1 - 0x10000 + 0x2FD6;
     }
 }
 #pragma ppc_iro_level 1
@@ -1544,7 +1510,7 @@ void TextWindow_WriteNumber(u8 *arg0, u32 arg1, s32 *arg2) {
     u32 digits;
     u32 n;
     u32 i;
-    if (arg0[0xF1] == arg0[0xF0]) {
+    if (((TextWindow *)arg0)->unkF1 == ((TextWindow *)arg0)->unkF0) {
         TextWindow_SetColor(arg0, 0xD02D);
         changed = 1;
     }
@@ -1565,7 +1531,7 @@ void TextWindow_WriteNumber(u8 *arg0, u32 arg1, s32 *arg2) {
         *arg2 = *arg2 + digits - 1;
     }
     if (changed) {
-        TextWindow_SetColor(arg0, arg0[0xF1] + 0xD02A);
+        TextWindow_SetColor(arg0, ((TextWindow *)arg0)->unkF1 + 0xD02A);
     }
 }
 #pragma use_lmw_stmw reset
@@ -1692,7 +1658,7 @@ void TextWindow_WriteEarnedRunAverage(u8 *arg0, u32 arg1, s32 *arg2) {
             if (i != 3) {
                 (*arg2)++;
             }
-            (*(u16 *)(arg0 + 0x1A80A))++;
+            (*(u16 *)(arg0 + OFFSET_OF(TextWindow, unk1A80A)))++;
         }
     } else if (arg1 >= 1000) {
         TextWindow_WriteHundredths(arg0, 2, arg1, arg2);
@@ -1727,7 +1693,7 @@ void TextWindow_WriteHundredths(u8 *p, s32 n, u32 num, s32 *idx) {
             } else {
                 *(u16 *)(p + (*idx)++ * 2 + 0x20A) |= 0xCB;
             }
-            (*(u16 *)(p + 0x1A80A))++;
+            (*(u16 *)(p + OFFSET_OF(TextWindow, unk1A80A)))++;
         }
         TextWindow_WriteNumber(p, num, idx);
     } else {
@@ -1744,7 +1710,7 @@ void TextWindow_WriteHundredths(u8 *p, s32 n, u32 num, s32 *idx) {
                 scale = sub;
                 sub /= 10;
             }
-            (*(u16 *)(p + 0x1A80A))++;
+            (*(u16 *)(p + OFFSET_OF(TextWindow, unk1A80A)))++;
         }
     }
 }
@@ -1754,14 +1720,14 @@ void TextWindow_WriteHundredths(u8 *p, s32 n, u32 num, s32 *idx) {
 
 void TextWindow_SetWaiting(void *arg0, s32 arg1) {
     TextWindow_ShowWaitMark(arg0, arg1);
-    M2C_FIELD(arg0, u8 *, 0xD8) = arg1;
+    ((TextWindow *)arg0)->unkD8 = arg1;
 }
 
-void TextWindow_SetFastTextAllowed(u8 *p, s32 v) { p[0x1A83F] = v; }
+void TextWindow_SetFastTextAllowed(u8 *p, s32 v) { ((TextWindow *)p)->fastTextAllowed = v; }
 
-void TextWindow_SetSkipAllowed(u8 *p, s32 v) { p[0x1A840] = v; }
+void TextWindow_SetSkipAllowed(u8 *p, s32 v) { ((TextWindow *)p)->skipAllowed = v; }
 
-void TextWindow_SetRunning(u8 *p, s32 v) { ((TextWindow *)p)->unk1A841 = v; }
+void TextWindow_SetRunning(u8 *p, s32 v) { ((TextWindow *)p)->running = v; }
 
 void *lbl_1_data_6DC64[3] = { 0, (void *)0xffffffff, (void *)TextWindow_StepType };
 void *lbl_1_data_6DC70[4] = { 0, (void *)0xffffffff, (void *)TextWindow_StepType, 0 };

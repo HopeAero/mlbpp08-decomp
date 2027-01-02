@@ -1,5 +1,6 @@
 /* SeasonPictureLogo and DRAW. Code from 0x5ED1A8 to 0x5ED5CC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -211,6 +212,8 @@ typedef struct SeasonPictureLogo {
     /* 00F4 */ f32 unkF4;
     /* 00F8 */ u8 padF8[0x8];
     /* 0100 */ f32 unk100;
+    /* 0104 */ u8 pad104[0xC];
+    /* 0110 */ u8 unk110;
 } SeasonPictureLogo;
 #pragma cplusplus on
 extern "C" void SeasonPictureLogo_Build(u8 *arg0) {
@@ -249,13 +252,13 @@ extern "C" void SeasonPictureLogo_SetKind(u8 *arg0, u32 arg1) {
 #pragma cplusplus reset
 
 void SeasonPictureLogo_SetLeaving(u8 *arg0, s32 arg1) {
-    arg0[0x110] = arg1;
+    ((SeasonPictureLogo *)arg0)->unk110 = arg1;
     if ((u8)arg1 != 0) {
         Vec4_Set((u8 *)&((SeasonPictureLogo *)arg0)->unkF0, 0.0f, -1.5707964f, 0.0f, 1.0f);
         Vec4_Set((u8 *)&((SeasonPictureLogo *)arg0)->unk100, 1.0f, 0.0f, 0.0f, 1.0f);
     } else {
-        Vec4_Set(arg0 + 0xF0, 1.5707964f, 0.0f, 0.0f, 1.0f);
-        Vec4_Set(arg0 + 0x100, 0.0f, 1.0f, 0.0f, 1.0f);
+        Vec4_Set(arg0 + OFFSET_OF(SeasonPictureLogo, unkF0), 1.5707964f, 0.0f, 0.0f, 1.0f);
+        Vec4_Set(arg0 + OFFSET_OF(SeasonPictureLogo, unk100), 0.0f, 1.0f, 0.0f, 1.0f);
     }
     Pane_SetRotX(((SeasonPictureLogo *)arg0)->unkDC, ((SeasonPictureLogo *)arg0)->unkF0);
     Node_SetAlphaTree(((SeasonPictureLogo *)arg0)->unkDC, ((SeasonPictureLogo *)arg0)->unk100);
@@ -274,7 +277,7 @@ extern "C" int SeasonPictureLogo_UpdateTurn(u8 *arg0) {
     ((Obj5EB660 *)((SeasonPictureLogo *)arg0)->unkE0)->vf10();
     p = ((SeasonPictureLogo *)arg0)->unkDC;
     Pane_SetRotX(p, ((f32 (*)(void *))TimedValue_GetCurrentValue)(((SeasonPictureLogo *)arg0)->unkE0));
-    if (arg0[0x110] != 0) {
+    if (((SeasonPictureLogo *)arg0)->unk110 != 0) {
         p = ((SeasonPictureLogo *)arg0)->unkDC;
         Node_SetAlphaTree(p, 1.0f - ((f32 (*)(void *))TimedValue_GetProgress)(((SeasonPictureLogo *)arg0)->unkE0));
     } else {

@@ -18,6 +18,8 @@
 #include "engine/model/model_node.h"
 #include "game/screen.h"
 #include "game/ui/stretch_frame.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -205,17 +207,17 @@ typedef struct FieldingPracticePanel {
     /* 003C */ s32 unk3C;
     /* 0040 */ s32 unk40;
     /* 0044 */ u8 pad44[0xC];
-    /* 0050 */ u8 obj50[0x100];
-    /* 0150 */ u8 obj150[0x100];
-    /* 0250 */ u8 obj250[0x100];
+    /* 0050 */ u8 picture1[0x100];
+    /* 0150 */ u8 picture2[0x100];
+    /* 0250 */ u8 picture3[0x100];
     /* 0350 */ s32 unk350;
     /* 0354 */ u8 pad354[0xC];
-    /* 0360 */ u8 obj360[0x100];
+    /* 0360 */ u8 picture4[0x100];
     /* 0460 */ u8 obj460[0x200];
-    /* 0660 */ u8 obj660[0x110];
+    /* 0660 */ u8 modelNode[0x110];
     /* 0770 */ s32 unk770;
     /* 0774 */ u8 pad774[0xC];
-    /* 0780 */ u8 obj780[0x100];
+    /* 0780 */ u8 picture5[0x100];
     /* 0880 */ u8 obj880[0x600];
     /* 0E80 */ u8 objE80[0x300];
     /* 1180 */ void *unk1180;
@@ -231,15 +233,15 @@ void *FieldingPracticePanel_Create(void *arg0, int arg1, int arg2) {
     ((FieldingPracticePanel *)p)->unk38 = arg1;
     ((FieldingPracticePanel *)p)->unk3C = arg2;
     ((FieldingPracticePanel *)p)->unk40 = 0;
-    Picture_Create(((FieldingPracticePanel *)p)->obj50);
-    Picture_Create(((FieldingPracticePanel *)p)->obj150);
-    Picture_Create(((FieldingPracticePanel *)p)->obj250);
+    Picture_Create(((FieldingPracticePanel *)p)->picture1);
+    Picture_Create(((FieldingPracticePanel *)p)->picture2);
+    Picture_Create(((FieldingPracticePanel *)p)->picture3);
     ((FieldingPracticePanel *)p)->unk350 = 0;
-    Picture_Create(((FieldingPracticePanel *)p)->obj360);
+    Picture_Create(((FieldingPracticePanel *)p)->picture4);
     __construct_array(((FieldingPracticePanel *)p)->obj460, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
-    ModelNode_Init(((FieldingPracticePanel *)p)->obj660);
+    ModelNode_Init(((FieldingPracticePanel *)p)->modelNode);
     ((FieldingPracticePanel *)p)->unk770 = 0;
-    Picture_Create(((FieldingPracticePanel *)p)->obj780);
+    Picture_Create(((FieldingPracticePanel *)p)->picture5);
     __construct_array(((FieldingPracticePanel *)p)->obj880, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 6);
     __construct_array(((FieldingPracticePanel *)p)->objE80, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
     for (i = 0; i < 33; i++) {
@@ -277,13 +279,13 @@ extern "C" void *FieldingPracticePanel_Destroy(void *arg0, s32 arg1) {
         }
         __destroy_arr(((FieldingPracticePanel *)p)->objE80, (void *)Picture_Destroy, 0x100, 3);
         __destroy_arr(((FieldingPracticePanel *)p)->obj880, (void *)Picture_Destroy, 0x100, 6);
-        Picture_Destroy(((FieldingPracticePanel *)p)->obj780, -1);
-        ModelNode_Destroy(((FieldingPracticePanel *)p)->obj660, -1);
+        Picture_Destroy(((FieldingPracticePanel *)p)->picture5, -1);
+        ModelNode_Destroy(((FieldingPracticePanel *)p)->modelNode, -1);
         __destroy_arr(((FieldingPracticePanel *)p)->obj460, (void *)Picture_Destroy, 0x100, 2);
-        Picture_Destroy(((FieldingPracticePanel *)p)->obj360, -1);
-        Picture_Destroy(((FieldingPracticePanel *)p)->obj250, -1);
-        Picture_Destroy(((FieldingPracticePanel *)p)->obj150, -1);
-        Picture_Destroy(((FieldingPracticePanel *)p)->obj50, -1);
+        Picture_Destroy(((FieldingPracticePanel *)p)->picture4, -1);
+        Picture_Destroy(((FieldingPracticePanel *)p)->picture3, -1);
+        Picture_Destroy(((FieldingPracticePanel *)p)->picture2, -1);
+        Picture_Destroy(((FieldingPracticePanel *)p)->picture1, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -499,7 +501,7 @@ static inline f32 C93D04(f32 v, f32 lo, f32 hi) { if (v < lo) return lo; if (v >
 /* Shows the height, the direction and the force chosen for the hit. */
 extern "C" void FieldingPracticePanel_Update(void *arg0) {
     WindPanel934EC *self = (WindPanel934EC *)arg0;
-    f32 y = Y93D04(*(s16 *)(gAtBat + 0x3767E));
+    f32 y = Y93D04(((AtBatState *)gAtBat)->hitLift);
     s32 n;
     u8 *frame;
 
@@ -511,14 +513,14 @@ extern "C" void FieldingPracticePanel_Update(void *arg0) {
     Pane_SetPosXY(&self->needle, 399.0f, y - 7.0f);
     self->arrow[0].vf10((u8)Input_IsStickChosen(0) ? SHOW93D04_e : HIDE93D04_e);
     self->arrow[1].vf10((u8)Input_IsStickChosen(0) ? HIDE93D04_e : SHOW93D04_e);
-    n = gAtBat[0x379AF];
+    n = ((AtBatState *)gAtBat)->unk379AF;
     n = (s8)n;
     if (n > 13) n = 13;
     if (n < 0) n = 0;
     frame = Picture_GetData(&self->ball);
     *(s16 *)(frame + 0x16) = n + 1;
-    f32 rx = -(1.2f * (f32)*(s16 *)(gAtBat + 0x37680));
-    y = (f32)*(s16 *)(gAtBat + 0x3767E) / 2.0f;
+    f32 rx = -(1.2f * (f32)((AtBatState *)gAtBat)->hitDirection);
+    y = (f32)((AtBatState *)gAtBat)->hitLift / 2.0f;
     f32 ay = rad93D04(y);
     f32 ax = rad93D04(rx);
     self->speed.rotY = ax;
@@ -545,7 +547,7 @@ extern "C" {
 struct Edit93F00 { u8 pad0[0x1B]; u8 flags; u8 pad1C[0x2B - 0x1C]; u8 left; u8 right; };
 struct Player93F00 { u8 unk0; u8 number; u8 pad2[0x894 - 2]; Edit93F00 *edit; };
 struct Game93F00 { u8 pad0[0x19EF0]; Player93F00 *player; };
-static inline Player93F00 *curPlayer93F00(void) { return ((Game93F00 *)((u8 *)gMatch))->player; }
+static inline Player93F00 *curPlayer93F00(void) { return (Player93F00 *)gMatch->teams[0]; }
 /* While the button is held, shows the help to put runners on the bases, with the colours of their uniform. */
 extern "C" void FieldingPracticePanel_UpdateRunners(void *arg0) {
     s32 mask;
@@ -560,31 +562,31 @@ extern "C" void FieldingPracticePanel_UpdateRunners(void *arg0) {
     self = (WindPanel934EC *)arg0;
 
     self->runnerBase.vf10(0);
-    if (gMatch->unk21 == 0 && gMatch->unk22 == 0) {
-        switch (gGameState[0x2B8]) {
+    if (gMatch->pauseBlocked == 0 && gMatch->menuTeam == 0) {
+        switch (((GameState *)gGameState)->controllers[0]) {
         case 3: mask = 0x10; break;
         case 1: mask = 0x10; break;
         case 2: mask = 0x20; break;
         }
-        if (gMatch->unk3E0 & mask) {
+        if (gMatch->pads[0].held & mask) {
             self->runnerBase.vf10(1);
             for (i = 0; i < 3; i++) {
                 if (gAtBat[0x37770 + i] != 0) {
-                    player = ((Game93F00 *)((u8 *)gMatch))->player;
-                    edit = player->edit;
+                    player = (Player93F00 *)gMatch->teams[0];
+                    edit = (Edit93F00 *)((MatchTeam *)player)->arrangeTeam;
                     if (edit != 0) {
                         if (edit->flags & 4) {
                             left = edit->left;
                             right = edit->right;
                         } else {
-                            slot = Uniform_FindHomeVariant(player->number - 1);
-                            left = Team_GetMarkerCapColor(player->number, slot);
-                            right = Team_GetMarkerShirtColor(player->number, slot);
+                            slot = Uniform_FindHomeVariant(((MatchTeam *)player)->recordTeam - 1);
+                            left = Team_GetMarkerCapColor(((MatchTeam *)player)->recordTeam, slot);
+                            right = Team_GetMarkerShirtColor(((MatchTeam *)player)->recordTeam, slot);
                         }
                     } else {
-                        slot = Uniform_FindHomeVariant(player->number - 1);
-                        left = Team_GetMarkerCapColor(player->number, slot);
-                        right = Team_GetMarkerShirtColor(player->number, slot);
+                        slot = Uniform_FindHomeVariant(((MatchTeam *)player)->recordTeam - 1);
+                        left = Team_GetMarkerCapColor(((MatchTeam *)player)->recordTeam, slot);
+                        right = Team_GetMarkerShirtColor(((MatchTeam *)player)->recordTeam, slot);
                     }
                     self->digits[i][0].ids = &self->digitTex[left];
                     Picture_SetPalettes(&self->number[i][0], &self->digits[i][0]);

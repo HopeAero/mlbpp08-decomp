@@ -1,5 +1,6 @@
 /* PitchNameKeyboard, PageCounter and PitchNameTask. Code from 0xFDFC8 to 0x1000CC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/file/surf_builder.h"
@@ -27,7 +28,8 @@
 
 /* Page Counter: 0xF0 bytes. */
 typedef struct PageCounter {
-    u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* DC */ void *numberTextDC;
     /* E0 */ void *numberTextE0;
     /* E4 */ void *numberTextE4;
@@ -36,7 +38,8 @@ typedef struct PageCounter {
 
 /* Pitch Name Keyboard: 0x5B0 bytes. */
 typedef struct PitchNameKeyboard {
-    u8 pad0[0x38];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x34];
     /* 038 */ void *surfBuilder38;
     /* 03C */ void *surfBuilder3C;
     /* 040 */ void *surfBuilder40;
@@ -335,7 +338,7 @@ extern "C" void *PitchNameKeyboard_Create(void * arg0, void *__restrict arg1, s3
     u8 *p;
     p = (u8 *)arg0;
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_196A0);
+    ((PitchNameKeyboard *)arg0)->vtable = ((u8 *)lbl_1_data_196A0);
     __construct_array(((PitchNameKeyboard *)p)->obj50, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 4);
     Pane_Create(((PitchNameKeyboard *)p)->obj480);
     SlideGroup_Create(((PitchNameKeyboard *)p)->obj560);
@@ -414,8 +417,8 @@ extern "C" void PitchNameKeyboard_Build(u8 *self) {
     s32 i;
     Screen_AttachNode(((PitchNameKeyboard *)self)->obj480, (void *)(((PitchNameKeyboard *)self)->unk470));
     for (i = 0; i < 4; i++) {
-        Screen_DetachNode(self + 0x50 + i * 0x100);
-        *(s32 *)(self + i * 4 + 0x38) = 0;
+        Screen_DetachNode(self + OFFSET_OF(PitchNameKeyboard, obj50) + i * 0x100);
+        *(s32 *)(self + i * 4 + OFFSET_OF(PitchNameKeyboard, surfBuilder38)) = 0;
     }
     {
         void *p = Memory_New(0x100);
@@ -423,7 +426,7 @@ extern "C" void PitchNameKeyboard_Build(u8 *self) {
             p = Quad_Create(p);
         }
         ((PitchNameKeyboard *)self)->unk468 = p;
-        Screen_AttachNode(p, (void *)((self + 0x480)));
+        Screen_AttachNode(p, (void *)((self + OFFSET_OF(PitchNameKeyboard, obj480))));
     }
     {
         VecFE250 t;
@@ -453,117 +456,121 @@ extern "C" void PitchNameKeyboard_Build(u8 *self) {
         ((void (*)(void *, void *))Color_Copy)(&c, Math_SetFourFloats(&t, 0.0f, 0.0f, 0.0f, 1.0f));
         Quad_SetCornerColor(((PitchNameKeyboard *)self)->unk468, 3, ((void *(*)(void *, f32))Color_SetAlpha)(&c, 0.0f));
     }
-    Screen_AttachNode(((PitchNameKeyboard *)self)->obj50, (void *)((self + 0x480)));
+    Screen_AttachNode(((PitchNameKeyboard *)self)->obj50, (void *)((self + OFFSET_OF(PitchNameKeyboard, obj480))));
     ((PitchNameKeyboard *)self)->surfBuilder38 = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(((PitchNameKeyboard *)self)->surfBuilder38, FILE_ScsOriginalBall, 0x40040470);
     SurfBuilder_AddGroup(((PitchNameKeyboard *)self)->surfBuilder38, FILE_ScsOriginalBall, 0x40000CC4);
     SurfBuilder_AddGroup(((PitchNameKeyboard *)self)->surfBuilder38, FILE_ScsOriginalBall, 0x400427A0);
     SurfBuilder_AddGroup(((PitchNameKeyboard *)self)->surfBuilder38, FILE_ScsOriginalBall, 0x40005A30);
-    Picture_Load(self + 0x50, FILE_ScsOriginalBall, (s32)SurfBuilder_Build(((PitchNameKeyboard *)self)->surfBuilder38, 1));
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0x50, 0);
+    Picture_Load(self + OFFSET_OF(PitchNameKeyboard, obj50), FILE_ScsOriginalBall, (s32)SurfBuilder_Build(((PitchNameKeyboard *)self)->surfBuilder38, 1));
+    ((void (*)(void *, s32))Pane_SetRoot)(self + OFFSET_OF(PitchNameKeyboard, obj50), 0);
     switch (((u8 *)gGameState)[0x2B8]) {
     case 1:
-            Screen_AttachNode(((PitchNameKeyboard *)self)->obj150, (void *)((self + 0x480)));
+            Screen_AttachNode(((PitchNameKeyboard *)self)->obj150, (void *)((self + OFFSET_OF(PitchNameKeyboard, obj480))));
             ((PitchNameKeyboard *)self)->surfBuilder3C = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(((PitchNameKeyboard *)self)->surfBuilder3C, FILE_ScsOriginalBall, 0x40027658);
-            Picture_Load(self + 0x150, FILE_ScsOriginalBall, (s32)SurfBuilder_Build(((PitchNameKeyboard *)self)->surfBuilder3C, 1));
+            Picture_Load(self + OFFSET_OF(PitchNameKeyboard, obj150), FILE_ScsOriginalBall, (s32)SurfBuilder_Build(((PitchNameKeyboard *)self)->surfBuilder3C, 1));
             {
                 s16 *q = (s16 *)Layout_GetPlace(FILE_ScsOriginalBall, 0x400000A4);
-                ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x150, (f32)q[0], (f32)q[1]);
+                ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + OFFSET_OF(PitchNameKeyboard, obj150), (f32)q[0], (f32)q[1]);
             }
-            ((void (*)(void *, s32))Pane_SetRoot)(self + 0x150, 0);
-            Screen_AttachNode(((PitchNameKeyboard *)self)->obj250, (void *)((self + 0x480)));
+            ((void (*)(void *, s32))Pane_SetRoot)(self + OFFSET_OF(PitchNameKeyboard, obj150), 0);
+            Screen_AttachNode(((PitchNameKeyboard *)self)->obj250, (void *)((self + OFFSET_OF(PitchNameKeyboard, obj480))));
             ((PitchNameKeyboard *)self)->surfBuilder40 = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(((PitchNameKeyboard *)self)->surfBuilder40, FILE_ScsOriginalBall, 0x400276C4);
-            Picture_Load(self + 0x250, FILE_ScsOriginalBall, (s32)SurfBuilder_Build(((PitchNameKeyboard *)self)->surfBuilder40, 1));
+            Picture_Load(self + OFFSET_OF(PitchNameKeyboard, obj250), FILE_ScsOriginalBall, (s32)SurfBuilder_Build(((PitchNameKeyboard *)self)->surfBuilder40, 1));
             {
                 s16 *q = (s16 *)Layout_GetPlace(FILE_ScsOriginalBall, 0x400000A8);
-                ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x250, (f32)q[0], (f32)q[1]);
+                ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + OFFSET_OF(PitchNameKeyboard, obj250), (f32)q[0], (f32)q[1]);
             }
-            ((void (*)(void *, s32))Pane_SetRoot)(self + 0x250, 0);
+            ((void (*)(void *, s32))Pane_SetRoot)(self + OFFSET_OF(PitchNameKeyboard, obj250), 0);
         break;
     case 2:
-            Screen_AttachNode(((PitchNameKeyboard *)self)->obj150, (void *)((self + 0x480)));
+            Screen_AttachNode(((PitchNameKeyboard *)self)->obj150, (void *)((self + OFFSET_OF(PitchNameKeyboard, obj480))));
             ((PitchNameKeyboard *)self)->surfBuilder3C = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(((PitchNameKeyboard *)self)->surfBuilder3C, FILE_ScsOriginalBall, 0x40032A74);
-            Picture_Load(self + 0x150, FILE_ScsOriginalBall, (s32)SurfBuilder_Build(((PitchNameKeyboard *)self)->surfBuilder3C, 1));
+            Picture_Load(self + OFFSET_OF(PitchNameKeyboard, obj150), FILE_ScsOriginalBall, (s32)SurfBuilder_Build(((PitchNameKeyboard *)self)->surfBuilder3C, 1));
             {
                 s16 *q = (s16 *)Layout_GetPlace(FILE_ScsOriginalBall, 0x400000A4);
-                ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x150, (f32)q[0], (f32)q[1]);
+                ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + OFFSET_OF(PitchNameKeyboard, obj150), (f32)q[0], (f32)q[1]);
             }
-            ((void (*)(void *, s32))Pane_SetRoot)(self + 0x150, 0);
-            Screen_AttachNode(((PitchNameKeyboard *)self)->obj250, (void *)((self + 0x480)));
+            ((void (*)(void *, s32))Pane_SetRoot)(self + OFFSET_OF(PitchNameKeyboard, obj150), 0);
+            Screen_AttachNode(((PitchNameKeyboard *)self)->obj250, (void *)((self + OFFSET_OF(PitchNameKeyboard, obj480))));
             ((PitchNameKeyboard *)self)->surfBuilder40 = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(((PitchNameKeyboard *)self)->surfBuilder40, FILE_ScsOriginalBall, 0x40032AE0);
-            Picture_Load(self + 0x250, FILE_ScsOriginalBall, (s32)SurfBuilder_Build(((PitchNameKeyboard *)self)->surfBuilder40, 1));
+            Picture_Load(self + OFFSET_OF(PitchNameKeyboard, obj250), FILE_ScsOriginalBall, (s32)SurfBuilder_Build(((PitchNameKeyboard *)self)->surfBuilder40, 1));
             {
                 s16 *q = (s16 *)Layout_GetPlace(FILE_ScsOriginalBall, 0x400000A8);
-                ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x250, (f32)q[0], (f32)q[1]);
+                ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + OFFSET_OF(PitchNameKeyboard, obj250), (f32)q[0], (f32)q[1]);
             }
-            ((void (*)(void *, s32))Pane_SetRoot)(self + 0x250, 0);
+            ((void (*)(void *, s32))Pane_SetRoot)(self + OFFSET_OF(PitchNameKeyboard, obj250), 0);
         break;
     case 3:
-            Screen_AttachNode(((PitchNameKeyboard *)self)->obj150, (void *)((self + 0x480)));
+            Screen_AttachNode(((PitchNameKeyboard *)self)->obj150, (void *)((self + OFFSET_OF(PitchNameKeyboard, obj480))));
             ((PitchNameKeyboard *)self)->surfBuilder3C = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(((PitchNameKeyboard *)self)->surfBuilder3C, FILE_ScsOriginalBall, 0x4003B74C);
-            Picture_Load(self + 0x150, FILE_ScsOriginalBall, (s32)SurfBuilder_Build(((PitchNameKeyboard *)self)->surfBuilder3C, 1));
+            Picture_Load(self + OFFSET_OF(PitchNameKeyboard, obj150), FILE_ScsOriginalBall, (s32)SurfBuilder_Build(((PitchNameKeyboard *)self)->surfBuilder3C, 1));
             {
                 s16 *q = (s16 *)Layout_GetPlace(FILE_ScsOriginalBall, 0x400000A4);
-                ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x150, (f32)q[0], (f32)q[1]);
+                ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + OFFSET_OF(PitchNameKeyboard, obj150), (f32)q[0], (f32)q[1]);
             }
-            ((void (*)(void *, s32))Pane_SetRoot)(self + 0x150, 0);
-            Screen_AttachNode(self + 0x250, (void *)((self + 0x480)));
+            ((void (*)(void *, s32))Pane_SetRoot)(self + OFFSET_OF(PitchNameKeyboard, obj150), 0);
+            Screen_AttachNode(((PitchNameKeyboard *)self)->obj250, (void *)((self + OFFSET_OF(PitchNameKeyboard, obj480))));
             ((PitchNameKeyboard *)self)->surfBuilder40 = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(((PitchNameKeyboard *)self)->surfBuilder40, FILE_ScsOriginalBall, 0x4003B7B8);
-            Picture_Load(self + 0x250, FILE_ScsOriginalBall, (s32)SurfBuilder_Build(((PitchNameKeyboard *)self)->surfBuilder40, 1));
+            Picture_Load(self + OFFSET_OF(PitchNameKeyboard, obj250), FILE_ScsOriginalBall, (s32)SurfBuilder_Build(((PitchNameKeyboard *)self)->surfBuilder40, 1));
             {
                 s16 *q = (s16 *)Layout_GetPlace(FILE_ScsOriginalBall, 0x400000A8);
-                ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x250, (f32)q[0], (f32)q[1]);
+                ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + OFFSET_OF(PitchNameKeyboard, obj250), (f32)q[0], (f32)q[1]);
             }
-            ((void (*)(void *, s32))Pane_SetRoot)(self + 0x250, 0);
+            ((void (*)(void *, s32))Pane_SetRoot)(self + OFFSET_OF(PitchNameKeyboard, obj250), 0);
         break;
     }
     {
         s16 *q = (s16 *)Layout_GetPlace(FILE_ScsOriginalBall, 0x400000A0);
         ((PitchNameKeyboard *)self)->unk460 = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, f32,
-            f32))BlinkPicture_New)(self, self + 0x480, FILE_ScsOriginalBall, 0x40000E08, 0x40000E74, 8, 0, (f32)q[0],
+            f32))BlinkPicture_New)(self, self + OFFSET_OF(PitchNameKeyboard, obj480), FILE_ScsOriginalBall, 0x40000E08, 0x40000E74, 8, 0, (f32)q[0],
             (f32)q[1]);
     }
     {
         s16 *q = (s16 *)Layout_GetPlace(FILE_ScsOriginalBall, 0x400000AC);
         ((PitchNameKeyboard *)self)->unk464 = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, f32,
-            f32))BlinkPicture_New)(self, self + 0x480, FILE_ScsOriginalBall, 0x40000EE0, 0x40000F4C, 8, 0, (f32)q[0],
+            f32))BlinkPicture_New)(self, self + OFFSET_OF(PitchNameKeyboard, obj480), FILE_ScsOriginalBall, 0x40000EE0, 0x40000F4C, 8, 0, (f32)q[0],
             (f32)q[1]);
     }
     {
         s16 *q = (s16 *)Layout_GetPlace(FILE_ScsOriginalBall, 0x400000B0);
         ((PitchNameKeyboard *)self)->unk458 = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, f32,
-            f32))BlinkPicture_New)(self, self + 0x480, FILE_ScsOriginalBall, 0x40000D30, 0x40000D9C, 8, 0, (f32)q[0],
+            f32))BlinkPicture_New)(self, self + OFFSET_OF(PitchNameKeyboard, obj480), FILE_ScsOriginalBall, 0x40000D30, 0x40000D9C, 8, 0, (f32)q[0],
             (f32)q[1]);
     }
     {
         s16 *q = (s16 *)Layout_GetPlace(FILE_ScsOriginalBall, 0x400056D0);
         ((PitchNameKeyboard *)self)->unk454 = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, f32,
-            f32))BlinkPicture_New)(self, self + 0x480, FILE_ScsOriginalBall, 0x40005B08, 0x40005A9C, 8, 0, (f32)q[0],
+            f32))BlinkPicture_New)(self, self + OFFSET_OF(PitchNameKeyboard, obj480), FILE_ScsOriginalBall, 0x40005B08, 0x40005A9C, 8, 0, (f32)q[0],
             (f32)q[1]);
     }
     ((PitchNameKeyboard *)self)->unk45C = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, f32,
-        f32))BlinkPicture_New)(self, self + 0x480, FILE_ScsOriginalBall, 0x4000610C, 0x40005E8C, 8, 0, 0.0f, 0.0f);
-    ((PitchNameKeyboard *)self)->bigText = BigText_Add((s32)(self + 0x480), 0x80, (u16)lbl_1_rodata_14CE8, 0, 0);
+        f32))BlinkPicture_New)(self, self + OFFSET_OF(PitchNameKeyboard, obj480), FILE_ScsOriginalBall, 0x4000610C, 0x40005E8C, 8, 0, 0.0f, 0.0f);
+    ((PitchNameKeyboard *)self)->bigText = BigText_Add((s32)(self + OFFSET_OF(PitchNameKeyboard, obj480)), 0x80, (u16)lbl_1_rodata_14CE8, 0, 0);
     ((void (*)(void *, s32))Pane_SetRoot)(((PitchNameKeyboard *)self)->bigText, 0);
     Text_SetLetterSpacing(((PitchNameKeyboard *)self)->bigText, -4);
     {
         s16 *q = (s16 *)Layout_GetPlace(FILE_ScsOriginalBall, 0x400000B0);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(((PitchNameKeyboard *)self)->bigText, (f32)(q[0] - 1), (f32)(q[1] - 3));
     }
-    SlideGroup_Add(self + 0x560, self + 0x480);
-    SlideGroup_Start(self + 0x560, self + 0x480, 1, 1, 0, 5);
+    SlideGroup_Add(((PitchNameKeyboard *)self)->obj560, self + OFFSET_OF(PitchNameKeyboard, obj480));
+    SlideGroup_Start(self + OFFSET_OF(PitchNameKeyboard, obj560), self + OFFSET_OF(PitchNameKeyboard, obj480), 1, 1, 0, 5);
 }
 #pragma cplusplus reset
 
+typedef struct Color {
+    /* 0000 */ u8 pad0[0xC];
+    /* 000C */ f32 unkC;
+} Color;
 /* Sets the transparency value of a four-component color. */
 void Color_SetAlpha(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0xC) = arg1;
+    ((Color *)arg0)->unkC = arg1;
 }
 
 extern void Color_CopyFloats(f32 *, f32 *);
@@ -862,28 +869,40 @@ extern "C" void PitchNameKeyboard_UpdateCursors(SFF258 *self)
 #pragma ppc_iro_level reset
 #pragma pop
 
+typedef struct BlinkPicture {
+    /* 0000 */ u8 pad0[0x130];
+    /* 0130 */ u8 obj130[0x108];
+    /* 0238 */ f32 unk238;
+    /* 023C */ f32 unk23C;
+    /* 0240 */ u8 pad240[0x4];
+    /* 0244 */ u8 obj244[0x4];
+    /* 0248 */ s32 unk248;
+    /* 024C */ u8 pad24C[0x4];
+    /* 0250 */ f32 unk250;
+    /* 0254 */ f32 unk254;
+} BlinkPicture;
 /* Hides a blinking picture widget. */
 void BlinkPicture_Hide(void *arg0) {
-    *((u8 *)arg0 + 0x244) = 0;
+    *(((BlinkPicture *)arg0)->obj244) = 0;
 }
 
 /* Stops a blinking picture on a specific frame. */
 void BlinkPicture_SetFrame(u8 *arg0, s32 arg1) {
-    arg0[0x245] = 0;
-    *(s32 *)(arg0 + 0x248) = arg1;
+    ((BlinkPicture *)arg0)->obj244[1] = 0;
+    ((BlinkPicture *)arg0)->unk248 = arg1;
 }
 
 /* Shows a blinking picture widget and starts it blinking. */
 void BlinkPicture_Show(u8 *arg0) {
-    arg0[0x244] = 1;
-    arg0[0x245] = 1;
+    ((BlinkPicture *)arg0)->obj244[0] = 1;
+    ((BlinkPicture *)arg0)->obj244[1] = 1;
 }
 
 /* Moves a blinking picture widget to a new screen position. */
 void BlinkPicture_SetPos(u8 *arg0, f32 arg1, f32 arg2) {
-    *(f32 *)(arg0 + 0x238) = arg1;
-    *(f32 *)(arg0 + 0x23C) = arg2;
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(arg0 + 0x130, (f32)(f64)arg1 - *(f32 *)(arg0 + 0x250), (f32)(f64)arg2 - *(f32 *)(arg0 + 0x254));
+    ((BlinkPicture *)arg0)->unk238 = arg1;
+    ((BlinkPicture *)arg0)->unk23C = arg2;
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((BlinkPicture *)arg0)->obj130, (f32)(f64)arg1 - ((BlinkPicture *)arg0)->unk250, (f32)(f64)arg2 - ((BlinkPicture *)arg0)->unk254);
 }
 
 /* Checks whether the player has entered at least one character for the pitch name. */
@@ -907,7 +926,7 @@ extern "C" void PitchNameKeyboard_Cleanup(void *arg0) {
     Screen_DetachNode(((PitchNameKeyboard *)arg0)->obj480);
     if (((VObj10D868 *)((PitchNameKeyboard *)arg0)->unk468) != 0) {
         delete ((VObj10D868 *)((PitchNameKeyboard *)arg0)->unk468);
-        M2C_FIELD(arg0, VObj10D868 **, 0x468) = 0;
+        ((VObj10D868 *)((PitchNameKeyboard *)arg0)->unk468) = 0;
     }
     if (((PitchNameKeyboard *)arg0)->unk454 != 0) {
         Task_Kill(((PitchNameKeyboard *)arg0)->unk454);
@@ -930,7 +949,7 @@ extern "C" void PitchNameKeyboard_Cleanup(void *arg0) {
         ((PitchNameKeyboard *)arg0)->unk464 = 0;
     }
     for (i = 0; i < 4; i++) {
-        Screen_DetachNode((u8 *)arg0 + 0x50 + i * 0x100);
+        Screen_DetachNode(((PitchNameKeyboard *)arg0)->obj50 + i * 0x100);
         if (((SFF600 *)arg0)->objs[i] != 0) {
             delete ((SFF600 *)arg0)->objs[i];
             ((SFF600 *)arg0)->objs[i] = 0;
@@ -938,7 +957,7 @@ extern "C" void PitchNameKeyboard_Cleanup(void *arg0) {
     }
     if (((VObj10D868 *)((PitchNameKeyboard *)arg0)->bigText) != 0) {
         delete ((VObj10D868 *)((PitchNameKeyboard *)arg0)->bigText);
-        M2C_FIELD(arg0, VObj10D868 **, 0x450) = 0;
+        ((VObj10D868 *)((PitchNameKeyboard *)arg0)->bigText) = 0;
     }
 }
 #pragma use_lmw_stmw reset
@@ -1024,11 +1043,11 @@ void PitchNameTask_Update(void *arg0) {
         break;
     case 6:
         if (PitchNameKeyboard_IsDone(((PitchNameTask *)arg0)->pitchNameKeyboard)) {
-            for (len = 0; ((u16 *)PitchNameKeyboard_GetText(*(char **)((u8 *)arg0 + 0x48)))[len] != 0xFFFF; len++) {
-                PitchNameKeyboard_GetText(*(char **)((u8 *)arg0 + 0x48));
+            for (len = 0; ((u16 *)PitchNameKeyboard_GetText(((char *)((PitchNameTask *)arg0)->pitchNameKeyboard)))[len] != 0xFFFF; len++) {
+                PitchNameKeyboard_GetText(((char *)((PitchNameTask *)arg0)->pitchNameKeyboard));
             }
             for (i = 0; i < 10; i++) {
-                ((BssFF8E0 *)lbl_1_bss_BA58)->name[i] = ((u16 *)PitchNameKeyboard_GetText(*(char **)((u8 *)arg0 + 0x48)))[i];
+                ((BssFF8E0 *)lbl_1_bss_BA58)->name[i] = ((u16 *)PitchNameKeyboard_GetText(((char *)((PitchNameTask *)arg0)->pitchNameKeyboard)))[i];
                 if (((BssFF8E0 *)lbl_1_bss_BA58)->name[i] == 0xFFFF) {
                     ((BssFF8E0 *)lbl_1_bss_BA58)->name[i] = lbl_1_rodata_14CF4;
                 }
@@ -1051,7 +1070,7 @@ s32 PitchNameKeyboard_IsDone(PitchNameKeyboard *self) { return self->unk46C == 7
 
 /* Returns the text buffer holding the entered pitch name. */
 char *PitchNameKeyboard_GetText(char *p) {
-    return p + 0x590;
+    return p + OFFSET_OF(PitchNameKeyboard, obj590);
 }
 
 void fn_1_FFA3C(void) {
@@ -1092,10 +1111,10 @@ void fn_1_FFA4C(void) {
 /* Initializes a page counter widget that displays current and total page numbers. */
 void *PageCounter_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_19738);
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
+    ((PageCounter *)arg0)->vtable = ((u8 *)lbl_1_data_19738);
+    *(s32 *)&((PageCounter *)arg0)->numberTextDC = 0;
+    *(s32 *)&((PageCounter *)arg0)->numberTextE0 = 0;
+    *(s32 *)&((PageCounter *)arg0)->numberTextE4 = 0;
     return arg0;
 }
 #pragma dont_inline reset
@@ -1110,11 +1129,11 @@ void *PageCounter_Create(void *arg0) {
 extern "C" void *PageCounter_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 off, i;
-        *(void **)arg0 = ((u8 *)lbl_1_data_19738);
+        ((PageCounter *)arg0)->vtable = ((u8 *)lbl_1_data_19738);
         for (i = 0, off = 0; i < 3; i++, off += 4) {
-            if (*(VObjFFA9C **)((u8 *)arg0 + off + 0xDC) != 0) {
-                delete *(VObjFFA9C **)((u8 *)arg0 + off + 0xDC);
-                *(VObjFFA9C **)((u8 *)arg0 + off + 0xDC) = 0;
+            if (*(VObjFFA9C * *)((u8 *)&((PageCounter *)arg0)->numberTextDC + off) != 0) {
+                delete *(VObjFFA9C **)((u8 *)&((PageCounter *)arg0)->numberTextDC + off);
+                *(VObjFFA9C * *)((u8 *)&((PageCounter *)arg0)->numberTextDC + off) = 0;
             }
         }
         Pane_Destroy(arg0, 0);
@@ -1152,7 +1171,7 @@ extern "C" void PageCounter_Build(PageCounter *self, s32 arg1) {
 
 /* Positions one of the three parts of a page counter widget. */
 void PageCounter_SetPartPos(u8 *arg0, s32 arg1, f32 arg2, f32 arg3) {
-    Pane_SetPosXY(*(void **)(arg0 + arg1 * 4 + 0xDC));
+    Pane_SetPosXY(*(void * *)((u8 *)&((PageCounter *)arg0)->numberTextDC + arg1 * 4));
 }
 
 /* Updates the current page number shown by a page counter. */

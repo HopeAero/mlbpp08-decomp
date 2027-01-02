@@ -37,6 +37,8 @@
 #include "game/save/save_jobs.h"
 #include "game/save/saved_player_browser.h"
 #include "game/ui/blinker.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
 
 /* Home Run Menu: 0x3DB0 bytes. */
 typedef struct HomeRunMenu {
@@ -58,12 +60,12 @@ typedef struct HomeRunMenu {
     /* 3360 */ u8 obj3360[0x100];
     /* 3460 */ u8 obj3460[0x100];
     /* 3560 */ u8 obj3560[0x100];
-    /* 3660 */ u8 obj3660[0x200];
+    /* 3660 */ u8 picture1[0x200];
     /* 3860 */ u8 obj3860[0x100];
     /* 3960 */ u8 obj3960[0x100];
-    /* 3A60 */ u8 obj3A60[0x100];
-    /* 3B60 */ u8 obj3B60[0x100];
-    /* 3C60 */ u8 obj3C60[0x114];
+    /* 3A60 */ u8 picture2[0x100];
+    /* 3B60 */ u8 picture3[0x100];
+    /* 3C60 */ u8 picture4[0x114];
     /* 3D74 */ s32 unk3D74;
     /* 3D78 */ s32 unk3D78;
     /* 3D7C */ s32 unk3D7C;
@@ -73,8 +75,8 @@ typedef struct HomeRunMenu {
     /* 3D90 */ u8 obj3D90[0x8];
     /* 3D98 */ s32 unk3D98;
     /* 3D9C */ s32 unk3D9C;
-    /* 3DA0 */ void *unk3DA0;
-    /* 3DA4 */ void *unk3DA4;
+    /* 3DA0 */ void *yesNoWindow1;
+    /* 3DA4 */ void *yesNoWindow2;
     u8 pad3DA8[0x8];
 } HomeRunMenu;
 /* not from their header: this file has another function of it with other types */
@@ -254,13 +256,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
@@ -1011,9 +1013,9 @@ static inline void Init3241D4(void) {
     ((MatchState *)gMatch)->unk1E = 0;
     ((MatchState *)gMatch)->unk1F = 0;
     for (i = 0; i < 5; i++) {
-        gMatch[0x3E + i] = 0xFF;
-        gMatch[0x43 + i] = 0;
-        gMatch[0x48 + i] = 0xFF;
+        ((MatchState *)gMatch)->lastResults[i] = 0xFF;
+        ((MatchState *)gMatch)->lastRuns[i] = 0;
+        ((MatchState *)gMatch)->lastPitchers[i] = 0xFF;
     }
 }
 
@@ -1024,9 +1026,9 @@ static inline void Init324300(void) {
     ((MatchState *)gMatch)->unk1E = 0;
     ((MatchState *)gMatch)->unk1F = 0;
     for (i = 0; i < 5; i++) {
-        gMatch[0x3E + i] = 0xFF;
-        gMatch[0x43 + i] = 0;
-        gMatch[0x48 + i] = 0xFF;
+        ((MatchState *)gMatch)->lastResults[i] = 0xFF;
+        ((MatchState *)gMatch)->lastRuns[i] = 0;
+        ((MatchState *)gMatch)->lastPitchers[i] = 0xFF;
     }
 }
 
@@ -1079,7 +1081,7 @@ static inline u8 *GetTableEntry328CA4(u8 *table, s32 index) {
 
 /* Fills a slot from the team member at batting-order position `order`. */
 static inline void SetSlotFromOrder(u8 *dst, u8 *team, s32 order) {
-    Match_FillSlot(dst, team, (team + order * 6)[8]);
+    Match_FillSlot(dst, team, ((MatchTeam *)team)->rows[order].player);
 }
 
 #pragma push
@@ -1607,7 +1609,7 @@ int fn_1_32EEF0(u8 c) {
 }
 
 void fn_1_32EF40(s32 *arg0) {
-    gGameState[0x1F] = *arg0;
+    ((GameState *)gGameState)->stadium = *arg0;
     fn_1_32EF58();
 }
 
@@ -1617,9 +1619,9 @@ void fn_1_32EF54(void) {
 
 void fn_1_32EF58(void) {
     extern u8 *gMatch;
-    ((MatchState *)gMatch)->unk4 = gGameState[0x1F];
-    (*(u8 **)&gHomeRunMode)[0x100E] = gGameState[0x1F];
-    (*(u8 **)&gHomeRunMode)[0xFEF] = gGameState[0x1F];
+    ((MatchState *)gMatch)->stadium = ((GameState *)gGameState)->stadium;
+    (*(u8 **)&gHomeRunMode)[0x100E] = ((GameState *)gGameState)->stadium;
+    (*(u8 **)&gHomeRunMode)[0xFEF] = ((GameState *)gGameState)->stadium;
 }
 #pragma opt_propagation off
 typedef struct { u32 a : 3; u32 b : 2; u32 c : 4; u32 d : 1; u32 e : 1; u32 f : 2; u32 g : 1; u32 h : 1; u32 i : 1; u32 j : 3; u32 k : 6; u32 l : 1; u32 m : 6; } Flags32EF98;
@@ -1634,21 +1636,21 @@ void HomeRunMode_StartTry(void) {
         (*(u16 *)(gHomeRunMode[0] + 0xFF0))++;
     }
     on = 1;
-    ((u8 *)gGameState)[0x17] = on;
-    v = ((u8 *)gGameState)[0x1F] - 1;
+    ((GameState *)gGameState)->unk17 = on;
+    v = ((GameState *)gGameState)->stadium - 1;
     HomeRunMode_GetRankingEntry(0xA)[0x1C] = v;
-    ((Flags32EF98 *)(gGameState + 0x14C))->a = on;
-    ((Flags32EF98 *)(gGameState + 0x14C))->b = 0;
-    ((Flags32EF98 *)(gGameState + 0x14C))->j = 0;
-    ((Flags32EF98 *)(gGameState + 0x14C))->c = 0;
-    ((Flags32EF98 *)(gGameState + 0x14C))->d = 0;
-    ((Flags32EF98 *)(gGameState + 0x14C))->e = 0;
-    ((Flags32EF98 *)(gGameState + 0x14C))->f = 0;
-    ((Flags32EF98 *)(gGameState + 0x14C))->g = 0;
-    ((Flags32EF98 *)(gGameState + 0x14C))->i = 0;
-    ((Flags32EF98 *)(gGameState + 0x14C))->l = 0;
-    *(u16 *)(gAtBat + 0x37C0A) = *(u16 *)(HomeRunMode_GetRankingEntry(0) + 0x18);
-    gAtBat[0x37C0C] = HomeRunMode_GetRanking()[0x1A];
+    ((Flags32EF98 *)((s8 *)&((GameState *)gGameState)->rules))->a = on;
+    ((Flags32EF98 *)((s8 *)&((GameState *)gGameState)->rules))->b = 0;
+    ((Flags32EF98 *)((s8 *)&((GameState *)gGameState)->rules))->j = 0;
+    ((Flags32EF98 *)((s8 *)&((GameState *)gGameState)->rules))->c = 0;
+    ((Flags32EF98 *)((s8 *)&((GameState *)gGameState)->rules))->d = 0;
+    ((Flags32EF98 *)((s8 *)&((GameState *)gGameState)->rules))->e = 0;
+    ((Flags32EF98 *)((s8 *)&((GameState *)gGameState)->rules))->f = 0;
+    ((Flags32EF98 *)((s8 *)&((GameState *)gGameState)->rules))->g = 0;
+    ((Flags32EF98 *)((s8 *)&((GameState *)gGameState)->rules))->i = 0;
+    ((Flags32EF98 *)((s8 *)&((GameState *)gGameState)->rules))->l = 0;
+    ((AtBatState *)gAtBat)->mostHomeRuns = *(u16 *)(HomeRunMode_GetRankingEntry(0) + 0x18);
+    ((AtBatState *)gAtBat)->longestHomeRun = HomeRunMode_GetRanking()[0x1A];
     DisplayStyle_Reset();
 }
 #pragma opt_propagation reset
@@ -1704,8 +1706,8 @@ void HomeRunMode_SetPlayer(s32 arg0, s32 arg1, void *arg2) {
     ((Info32F0E8 *)HomeRunMode_GetRankingEntry(10))->x1 = arg0;
     CopyValues32F0E8(arg2);
     ((Info32F0E8 *)HomeRunMode_GetRankingEntry(10))->x16 = Player_GetPlateBack(arg2);
-    ((Info32F0E8 *)HomeRunMode_GetRankingEntry(10))->x18 = *(u16 *)(gAtBat + 0x37C0E);
-    ((Info32F0E8 *)HomeRunMode_GetRankingEntry(10))->x1a = *(gAtBat + 0x37C10);
+    ((Info32F0E8 *)HomeRunMode_GetRankingEntry(10))->x18 = ((AtBatState *)gAtBat)->homeRuns;
+    ((Info32F0E8 *)HomeRunMode_GetRankingEntry(10))->x1a = ((AtBatState *)gAtBat)->longestToday;
     ((Info32F0E8 *)HomeRunMode_GetRankingEntry(10))->x1b = ((u8 (*)(void *))Player_GetPower)(arg2);
     ((Info32F0E8 *)HomeRunMode_GetRankingEntry(10))->x20 = *(s32 *)HomeRunMode_GetCurrentResult();
     ((Info32F0E8 *)HomeRunMode_GetRankingEntry(10))->x24 = Player_GetOriginIcon(arg2);
@@ -1742,12 +1744,12 @@ void HomeRunMode_SetPlayer(s32 arg0, s32 arg1, void *arg2) {
         ents[0].f4 = PackedPlayer_GetMainPosition(ents[0].x4);
         ents[0].b8 = 1;
         Lineup_InitRequest(info);
-        info[0] = gMatch[0x6DE];
+        info[0] = ((MatchState *)gMatch)->teamData[0].unk6;
         info[1] = gMatch[0xF60];
         info[3] = 0;
         Match_BuildTeamFromList(0, ents, n, info);
-        ((MatchState *)gMatch)->teamData[0].unk1 = arg0;
-        ((MatchState *)gMatch)->teamData[1].unk1 = arg0;
+        ((MatchState *)gMatch)->teamData[0].recordTeam = arg0;
+        ((MatchState *)gMatch)->teamData[1].recordTeam = arg0;
     } else {
         Ent32F0E8 ents[44];
         Big32F0E8 big;
@@ -1789,7 +1791,7 @@ void HomeRunMode_SetPlayer(s32 arg0, s32 arg1, void *arg2) {
         ents[0].f4 = PackedPlayer_GetMainPosition(ents[0].x4);
         ents[0].b8 = 1;
         Lineup_InitRequest(info);
-        info[0] = gMatch[0x6DE];
+        info[0] = ((MatchState *)gMatch)->teamData[0].unk6;
         info[1] = gMatch[0xF60];
         info[3] = 0;
         Match_BuildTeamFromList(0, ents, n, info);
@@ -1800,13 +1802,13 @@ void HomeRunMode_SetPlayer(s32 arg0, s32 arg1, void *arg2) {
                 Player_SetRecordTeam(*(void **)((u8 *)Lineup_GetPlayerInRow((u8)i, k) + 0xC), h);
             }
         }
-        ((MatchState *)gMatch)->teamData[0].unk1 = h;
-        ((MatchState *)gMatch)->teamData[1].unk1 = h;
+        ((MatchState *)gMatch)->teamData[0].recordTeam = h;
+        ((MatchState *)gMatch)->teamData[1].recordTeam = h;
     }
-    *(s32 *)(gMatch + 0xF6C) = 0;
-    *(s32 *)(gMatch + 0x1808) = 0;
-    gGameState[0x18] = 0;
-    gGameState[0x19] = 0;
+    *(s32 *)&((MatchState *)gMatch)->teamData[0].arrangeTeam = 0;
+    *(s32 *)&((MatchState *)gMatch)->teamData[1].arrangeTeam = 0;
+    ((GameState *)gGameState)->uniforms[0] = 0;
+    ((GameState *)gGameState)->uniforms[1] = 0;
     HomeRunMode_GetSettings()[1] = arg0;
     HomeRunMode_GetSettings()[2] = arg1;
 }
@@ -1837,11 +1839,11 @@ void * HomeRunMenu_Create(void * self_) {
     __construct_array(((HomeRunMenu *)self)->obj2950, Picture_Create, Picture_Destroy, 0x100, 3);
     __construct_array(((HomeRunMenu *)self)->obj2C60, Picture_Create, Picture_Destroy, 0x100, 5);
     __construct_array(((HomeRunMenu *)self)->obj3160, Picture_Create, Picture_Destroy, 0x100, 5);
-    __construct_array(((HomeRunMenu *)self)->obj3660, Picture_Create, Picture_Destroy, 0x100, 2);
+    __construct_array(((HomeRunMenu *)self)->picture1, Picture_Create, Picture_Destroy, 0x100, 2);
     __construct_array(((HomeRunMenu *)self)->obj3860, Picture_Create, Picture_Destroy, 0x100, 2);
-    Picture_Create(((HomeRunMenu *)self)->obj3A60);
-    Picture_Create(((HomeRunMenu *)self)->obj3B60);
-    Picture_Create(((HomeRunMenu *)self)->obj3C60);
+    Picture_Create(((HomeRunMenu *)self)->picture2);
+    Picture_Create(((HomeRunMenu *)self)->picture3);
+    Picture_Create(((HomeRunMenu *)self)->picture4);
     switch (((s32 (*)(void *))Scene_GetPrevious)(Scene_GetManager())) {
     case 0x38:
         ((HomeRunMenu *)self)->unk2948 = 0;
@@ -1866,8 +1868,8 @@ void * HomeRunMenu_Create(void * self_) {
         Player_SetSavedNameLetter(HomeRunMode_GetPlayerData() + 8, 0, 0xFFFF);
         *(s32 *)((u8 *)&((HomeRunMenu *)self)->unk2944) |= 1;
     }
-    gGameState[0x22] = (*HomeRunMode_GetSettings() >> 1) & 1;
-    gGameState[0x24] = *HomeRunMode_GetSettings() & 1;
+    ((GameState *)gGameState)->options[0].unk0 = (*HomeRunMode_GetSettings() >> 1) & 1;
+    ((GameState *)gGameState)->options[0].unk2 = *HomeRunMode_GetSettings() & 1;
     *(s32 *)((u8 *)&((HomeRunMenu *)self)->unk2C50) = 0;
     *(s32 *)((u8 *)&((HomeRunMenu *)self)->unk2C54) = 0;
     *(s32 *)((u8 *)&((HomeRunMenu *)self)->unk2C58) = 0;
@@ -1878,8 +1880,8 @@ void * HomeRunMenu_Create(void * self_) {
     ((HomeRunMenu *)self)->unk3D84 = 0;
     ((HomeRunMenu *)self)->unk3D98 = 0;
     ((HomeRunMenu *)self)->unk3D9C = 0;
-    *(s32 *)((u8 *)&((HomeRunMenu *)self)->unk3DA0) = 0;
-    *(s32 *)((u8 *)&((HomeRunMenu *)self)->unk3DA4) = 0;
+    *(s32 *)((u8 *)&((HomeRunMenu *)self)->yesNoWindow1) = 0;
+    *(s32 *)((u8 *)&((HomeRunMenu *)self)->yesNoWindow2) = 0;
     return self;
 }
 #pragma cplusplus reset
@@ -1914,11 +1916,11 @@ extern "C" void *HomeRunMenu_Destroy(void *arg0, s32 arg1) {
                 *(ObjVt31F114 **)(self + (u32)off2 + 0x3DA0) = 0;
             }
         }
-        Picture_Destroy(((HomeRunMenu *)self)->obj3C60, -1);
-        Picture_Destroy(((HomeRunMenu *)self)->obj3B60, -1);
-        Picture_Destroy(((HomeRunMenu *)self)->obj3A60, -1);
+        Picture_Destroy(((HomeRunMenu *)self)->picture4, -1);
+        Picture_Destroy(((HomeRunMenu *)self)->picture3, -1);
+        Picture_Destroy(((HomeRunMenu *)self)->picture2, -1);
         __destroy_arr(((HomeRunMenu *)self)->obj3860, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr(((HomeRunMenu *)self)->obj3660, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((HomeRunMenu *)self)->picture1, (void *)Picture_Destroy, 0x100, 2);
         __destroy_arr(((HomeRunMenu *)self)->obj3160, (void *)Picture_Destroy, 0x100, 5);
         __destroy_arr(((HomeRunMenu *)self)->obj2C60, (void *)Picture_Destroy, 0x100, 5);
         __destroy_arr(((HomeRunMenu *)self)->obj2950, (void *)Picture_Destroy, 0x100, 3);
@@ -1974,9 +1976,9 @@ void HomeRunMenu_Update(u8 *self) {
     s16 *p;
     Screen_Update(self);
     if (((u32)Engine_GetFrameCount() >> 3) & 1) {
-        Picture_SetPalettes(((HomeRunMenu *)self)->obj3C60, ((HomeRunMenu *)self)->obj3D88);
+        Picture_SetPalettes(((HomeRunMenu *)self)->picture4, ((HomeRunMenu *)self)->obj3D88);
     } else {
-        Picture_SetPalettes(((HomeRunMenu *)self)->obj3C60, ((HomeRunMenu *)self)->obj3D90);
+        Picture_SetPalettes(((HomeRunMenu *)self)->picture4, ((HomeRunMenu *)self)->obj3D90);
     }
     if (Input_IsLeftPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -2018,7 +2020,7 @@ void HomeRunMenu_Update(u8 *self) {
         case 3:
             if (Node_IsVisible(((HomeRunMenu *)self)->obj3960) == 0) {
                 ((HomeRunMenu *)self)->unk293C = 3;
-                YesNoWindow_Open(((HomeRunMenu *)self)->unk3DA4, 1, 1);
+                YesNoWindow_Open(((HomeRunMenu *)self)->yesNoWindow2, 1, 1);
                 Screen_SetState(self, 0xf);
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
@@ -2040,7 +2042,7 @@ void HomeRunMenu_Update(u8 *self) {
         if (HomeRunMode_GetSettings()[0x14] != 0) {
             ((HomeRunMenu *)self)->unk2940 = 2;
             ((HomeRunMenu *)self)->unk293C = 0;
-            YesNoWindow_Open(((HomeRunMenu *)self)->unk3DA0, 1, 1);
+            YesNoWindow_Open(((HomeRunMenu *)self)->yesNoWindow1, 1, 1);
             Screen_SetState(self, 0xf);
         } else {
             vB32FC74(self, 0x1a1, 0);
@@ -2061,8 +2063,8 @@ void HomeRunMenu_UpdateSave(u8 *self) {
     s16 *p;
     switch (((HomeRunMenu *)self)->unk293C) {
     case 0:
-        if (YesNoWindow_IsWaiting(((HomeRunMenu *)self)->unk3DA0) == 0) {
-            if (YesNoWindow_ReadAnswer(((HomeRunMenu *)self)->unk3DA0) != 0) {
+        if (YesNoWindow_IsWaiting(((HomeRunMenu *)self)->yesNoWindow1) == 0) {
+            if (YesNoWindow_ReadAnswer(((HomeRunMenu *)self)->yesNoWindow1) != 0) {
                 ((HomeRunMenu *)self)->unk293C = 1;
             } else {
                 if (((HomeRunMenu *)self)->unk2940 == 2) {
@@ -2094,8 +2096,8 @@ void HomeRunMenu_UpdateSave(u8 *self) {
         }
         break;
     case 3:
-        if (YesNoWindow_IsWaiting(((HomeRunMenu *)self)->unk3DA4) == 0) {
-            if (YesNoWindow_ReadAnswer(((HomeRunMenu *)self)->unk3DA4) != 0) {
+        if (YesNoWindow_IsWaiting(((HomeRunMenu *)self)->yesNoWindow2) == 0) {
+            if (YesNoWindow_ReadAnswer(((HomeRunMenu *)self)->yesNoWindow2) != 0) {
                 ((HomeRunMenu *)self)->unk293C = 4;
             } else {
                 Screen_SetState(self, 6);
@@ -2116,8 +2118,8 @@ void HomeRunMenu_UpdateSave(u8 *self) {
         HomeRunMode_GetPlayerData()[4] = 0xff;
         HomeRunMode_GetPlayerData()[5] = 0xff;
         fn_1_32EDD4();
-        *(s16 *)(gAtBat + 0x37c0a) = 0;
-        gAtBat[0x37c0c] = 0;
+        ((AtBatState *)gAtBat)->mostHomeRuns = 0;
+        ((AtBatState *)gAtBat)->longestHomeRun = 0;
         ((HomeRunMenu *)self)->unk2944 |= 3;
         ((HomeRunMenu *)self)->unk293C = 5;
         NumberText_SetValue(((HomeRunMenu *)self)->unk2C50, *(u16 *)(HomeRunMode_GetRankingEntry(0) + 0x18), 1, 0);
@@ -2125,7 +2127,7 @@ void HomeRunMenu_UpdateSave(u8 *self) {
         NumberText_SetValue(((HomeRunMenu *)self)->unk2C58, *(s32 *)(HomeRunMode_GetPointsRow(0) + 0x20), 1, 0);
         ((HomeRunMenu *)self)->unk2948 = 0;
         p = Layout_GetPlace(FILE_env_homerun_mainmenu, ((HomeRunMenu *)self)->unk3D74);
-        Pane_SetPosXY(((HomeRunMenu *)self)->obj3C60, p[0], p[1]);
+        Pane_SetPosXY(((HomeRunMenu *)self)->picture4, p[0], p[1]);
         HomeRunMode_GetSettings()[0x14] = 1;
         HomeRunMenu_ShadeOptions(self);
         break;
@@ -2207,11 +2209,11 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
     self->x3d60[2] = a[2];
     self->x3d60[3] = a[3];
     self->x3d60[4] = a[4];
-    self->x3d60[5] = a[5];
-    self->x3d60[6] = a[6];
-    self->x3d60[7] = a[7];
-    self->x3d60[8] = a[8];
-    self->x3d60[9] = a[9];
+    ((HomeRunMenu *)self)->unk3D74 = a[5];
+    ((HomeRunMenu *)self)->unk3D78 = a[6];
+    ((HomeRunMenu *)self)->unk3D7C = a[7];
+    ((HomeRunMenu *)self)->unk3D80 = a[8];
+    ((HomeRunMenu *)self)->unk3D84 = a[9];
     Screen_AddPicture(self, FILE_env_homerun_mainmenu, b[0], 1);
     Screen_AddTitle(self, FILE_env_homerun_mainmenu, b[1]);
     Screen_AddPicture(self, FILE_env_homerun_mainmenu, b[2], 1);
@@ -2249,8 +2251,8 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
     }
     {
         s32 n = Input_GetControllerType(0);
-        Picture_Load(self->x3660[0], FILE_env_homerun_mainmenu, 0x400959AC);
-        Picture_Load(self->x3660[1], FILE_env_homerun_mainmenu, 0x400959F4);
+        Picture_Load((u8 *)((HomeRunMenu *)self)->picture1, FILE_env_homerun_mainmenu, 0x400959AC);
+        Picture_Load((u8 *)&((HomeRunMenu *)self)->picture1[256], FILE_env_homerun_mainmenu, 0x400959F4);
         for (i = 0; i < 2; i++) {
             Screen_AttachNode(self->x3660[i], (void *)Screen_GetLayer(self, 0xB));
             Pane_SetRoot(self->x3660[i], 0);
@@ -2271,7 +2273,7 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
         Pane_SetPosXY(self->x3860[i], p[0], p[1]);
     }
     {
-        s16 *p = Layout_GetPlace(FILE_env_homerun_mainmenu, self->x3d60[5 + self->x2948]);
+        s16 *p = Layout_GetPlace(FILE_env_homerun_mainmenu, self->x3d60[5 + ((HomeRunMenu *)self)->unk2948]);
         Screen_AttachNode(self->x3c60, self->x3a60);
         Picture_Load(self->x3c60, FILE_env_homerun_mainmenu, 0x400009C0);
         Pane_SetRoot(self->x3c60, 0);
@@ -2304,13 +2306,13 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
         self->x2c50[i]->vf10(1);
         Screen_AttachNode(self->x2c50[i], (void *)Screen_GetLayer(self, 0xA));
     }
-    NumberText_SetValue(self->x2c50[0], *(u16 *)(HomeRunMode_GetRankingEntry(0) + 0x18), 1, 0);
-    NumberText_SetValue(self->x2c50[1], (s32)(3.2808f * HomeRunMode_GetRanking()[0x1A]), 1, 0);
-    NumberText_SetValue(self->x2c50[2], *(s32 *)(HomeRunMode_GetPointsRow(0) + 0x20), 1, 0);
+    NumberText_SetValue(((O330568 *)((HomeRunMenu *)self)->unk2C50), *(u16 *)(HomeRunMode_GetRankingEntry(0) + 0x18), 1, 0);
+    NumberText_SetValue(((O330568 *)((HomeRunMenu *)self)->unk2C54), (s32)(3.2808f * HomeRunMode_GetRanking()[0x1A]), 1, 0);
+    NumberText_SetValue(((O330568 *)((HomeRunMenu *)self)->unk2C58), *(s32 *)(HomeRunMode_GetPointsRow(0) + 0x20), 1, 0);
     for (i = 0; i < 3; i++) self->x2c50[i]->vf10(1);
     for (i = 0; i < 2; i++) self->x3da0[i] = YesNoWindow_Add((void *)Screen_GetLayer(self, 0xD), 1, 5, 0, 0);
-    YesNoWindow_SetText(self->x3da0[0], HomeRunMenu_GetText(1), 1, 1, 0x19);
-    YesNoWindow_SetText(self->x3da0[1], HomeRunMenu_GetText(0), 1, 1, 0x19);
+    YesNoWindow_SetText(((HomeRunMenu *)self)->yesNoWindow1, HomeRunMenu_GetText(1), 1, 1, 0x19);
+    YesNoWindow_SetText(((HomeRunMenu *)self)->yesNoWindow2, HomeRunMenu_GetText(0), 1, 1, 0x19);
 }
 #pragma cplusplus reset
 
@@ -2319,16 +2321,16 @@ extern "C" int Node_IsVisible(void *);
 extern "C" void HomeRunMenu_ShadeOptions(u8 *arg0) {
     ((V3186A8 *)(((HomeRunMenu *)arg0)->obj3860))->vf10(HomeRunMode_GetSettings()[0x14] == 0);
     ((V3186A8 *)(((HomeRunMenu *)arg0)->obj3960))->vf10(HomeRunMode_GetRanking()[0] == 0);
-    Screen_AttachNode(((HomeRunMenu *)arg0)->obj3160, ((HomeRunMenu *)arg0)->obj3A60);
+    Screen_AttachNode(((HomeRunMenu *)arg0)->obj3160, ((HomeRunMenu *)arg0)->picture2);
     Screen_AttachNode(((HomeRunMenu *)arg0)->obj3260, arg0 + 0x3A60);
     Screen_AttachNode(((HomeRunMenu *)arg0)->obj3560, arg0 + 0x3A60);
     if (Node_IsVisible(arg0 + 0x3860)) {
-        Screen_AttachNode(((HomeRunMenu *)arg0)->obj3360, ((HomeRunMenu *)arg0)->obj3B60);
+        Screen_AttachNode(((HomeRunMenu *)arg0)->obj3360, ((HomeRunMenu *)arg0)->picture3);
     } else {
         Screen_AttachNode(((HomeRunMenu *)arg0)->obj3360, arg0 + 0x3A60);
     }
     if (Node_IsVisible(arg0 + 0x3960)) {
-        Screen_AttachNode(((HomeRunMenu *)arg0)->obj3460, ((HomeRunMenu *)arg0)->obj3B60);
+        Screen_AttachNode(((HomeRunMenu *)arg0)->obj3460, ((HomeRunMenu *)arg0)->picture3);
     } else {
         Screen_AttachNode(((HomeRunMenu *)arg0)->obj3460, arg0 + 0x3A60);
     }

@@ -1,5 +1,6 @@
 /* TeamMarkPicture and TeamMark. Code from 0x48DB4 to 0x493F8 of ovl_main. */
 #include "common.h"
+#include "game/arrange/team_mark_data.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -203,7 +204,8 @@ extern "C" void *TeamMarkPicture_Create(void *arg0, s32 index) {
 #pragma cplusplus reset
 
 typedef struct TeamMarkPicture {
-    /* 0000 */ u8 pad0[0xE0];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xDC];
     /* 00E0 */ s32 unkE0;
     /* 00E4 */ u8 padE4[0x14];
     /* 00F8 */ void *unkF8;
@@ -217,7 +219,7 @@ extern void *lbl_1_data_48E0[16];
 extern "C" void *TeamMarkPicture_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObjDel4A8B4 *obj = ((VObjDel4A8B4 *)((TeamMarkPicture *)arg0)->unkF8);
-        *(void **)arg0 = lbl_1_data_48A0;
+        ((TeamMarkPicture *)arg0)->vtable = lbl_1_data_48A0;
         if (obj != 0) {
             if (obj != 0) obj->v08(1);
             ((TeamMarkPicture *)arg0)->unkF8 = 0;
@@ -271,22 +273,22 @@ void *TeamMarkPicture_GetFile(s32 arg0) {
 /* Prepares the small icon of a team, empty. */
 void *TeamMark_Create(u8 *arg0, s32 arg1, u8 arg2) {
     Pane_Create(arg0);
-    *(void **)arg0 = lbl_1_data_48E0;
-    *(s32 *)(arg0 + 0xDC) = arg1;
-    Picture_Create(arg0 + 0xE0);
-    *(s32 *)(arg0 + 0x1E0) = -1;
-    *(s32 *)(arg0 + 0x1E4) = 0;
-    *(u8 *)(arg0 + 0x1E8) = arg2;
-    Pane_Create(arg0 + 0x1F0);
-    Picture_Create(arg0 + 0x2D0);
-    *(s32 *)(arg0 + 0x3D8) = 0;
-    Picture_Create(arg0 + 0x3E0);
-    *(s32 *)(arg0 + 0x4E8) = 0;
-    *(s32 *)(arg0 + 0x4EC) = 0;
-    *(s32 *)(arg0 + 0x4F0) = 0;
-    *(s32 *)(arg0 + 0x4F4) = 0;
-    *(s32 *)(arg0 + 0x4F8) = 0;
-    *(s32 *)(arg0 + 0x4FC) = 0;
+    ((TeamMark *)arg0)->vtable = lbl_1_data_48E0;
+    ((TeamMark *)arg0)->unkDC = arg1;
+    Picture_Create(((TeamMark *)arg0)->objE0);
+    *(s32 *)&((TeamMark *)arg0)->unk1E0 = -1;
+    ((TeamMark *)arg0)->unk1E4 = 0;
+    ((TeamMark *)arg0)->unk1E8 = arg2;
+    Pane_Create(((TeamMark *)arg0)->obj1F0);
+    Picture_Create(((TeamMark *)arg0)->obj2D0);
+    ((TeamMark *)arg0)->unk3D8 = 0;
+    Picture_Create(((TeamMark *)arg0)->obj3E0);
+    ((TeamMark *)arg0)->unk4E8 = 0;
+    *(s32 *)&((TeamMark *)arg0)->unk4EC = 0;
+    *(s32 *)&((TeamMark *)arg0)->unk4F0 = 0;
+    *(s32 *)&((TeamMark *)arg0)->unk4F4 = 0;
+    ((TeamMark *)arg0)->unk4F8 = 0;
+    *(s32 *)&((TeamMark *)arg0)->unk4FC = 0;
     return arg0;
 }
 
@@ -295,26 +297,26 @@ void *TeamMark_Create(u8 *arg0, s32 arg1, u8 arg2) {
 extern "C" void *TeamMark_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         u8 *p = (u8 *)arg0;
-        VObjDel4A8B4 *a = *(VObjDel4A8B4 **)(p + 0x4EC);
-        *(void **)arg0 = lbl_1_data_48E0;
+        VObjDel4A8B4 *a = ((VObjDel4A8B4 *)((TeamMark *)p)->unk4EC);
+        ((TeamMark *)arg0)->vtable = lbl_1_data_48E0;
         if (a != 0) {
             if (a != 0) a->v08(1);
-            *(void **)(p + 0x4EC) = 0;
+            ((TeamMark *)p)->unk4EC = 0;
         }
-        VObjDel4A8B4 *b = *(VObjDel4A8B4 **)(p + 0x4F0);
+        VObjDel4A8B4 *b = ((VObjDel4A8B4 *)((TeamMark *)p)->unk4F0);
         if (b != 0) {
             if (b != 0) b->v08(1);
-            *(void **)(p + 0x4F0) = 0;
+            ((TeamMark *)p)->unk4F0 = 0;
         }
-        VObjDel4A8B4 *c = *(VObjDel4A8B4 **)(p + 0x4FC);
+        VObjDel4A8B4 *c = ((VObjDel4A8B4 *)((TeamMark *)p)->unk4FC);
         if (c != 0) {
             if (c != 0) c->v08(1);
-            *(void **)(p + 0x4FC) = 0;
+            ((TeamMark *)p)->unk4FC = 0;
         }
-        Picture_Destroy(p + 0x3E0, -1);
-        Picture_Destroy(p + 0x2D0, -1);
-        Pane_Destroy(p + 0x1F0, -1);
-        Picture_Destroy(p + 0xE0, -1);
+        Picture_Destroy(((TeamMark *)p)->obj3E0, -1);
+        Picture_Destroy(((TeamMark *)p)->obj2D0, -1);
+        Pane_Destroy(((TeamMark *)p)->obj1F0, -1);
+        Picture_Destroy(((TeamMark *)p)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

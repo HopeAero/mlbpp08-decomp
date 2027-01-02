@@ -1,5 +1,9 @@
 /* PlateBatterModel, PlateCatcherModel and BatModel. Code from 0x16FAE0 to 0x170878 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/model/model_data.h"
+#include "game/model/plate_batter_model_data.h"
+#include "game/model/plate_catcher_model_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/model/types.h"
@@ -18,16 +22,6 @@
 #include "game/model/model_set.h"
 #include "game/screen.h"
 #include "game/model/bat_model_data.h"
-
-/* Plate Batter Model: 0x22A0 bytes. */
-typedef struct PlateBatterModel {
-    u8 pad0[0x1B78];
-    /* 1B78 */ s32 unk1B78;
-    /* 1B7C */ u8 pad1B7C[0xB4];
-    /* 1C30 */ u8 obj1C30[0x660];
-    /* 2290 */ u8 obj2290[0x4];
-    /* 2294 */ u8 pad2294[0xC];
-} PlateBatterModel;
 
 extern void *lbl_1_data_26920[];
 extern void *PlateModel_Create(void*);
@@ -130,10 +124,10 @@ GEAR_SETTER(setHairStyle, 0x1BA8)
 GEAR_SETTER(setBeard, 0x1BAC)
 GEAR_SETTER(setGlasses, 0x1BB0)
 static inline void setCatcherGear(u8 *p, s32 value) {
-    s32 role = *(s32 *)(p + 0x1B74);
+    s32 role = ((Model *)p)->unk1B74;
     if (role == 0 || role == 3 || role == 6) {
-        *(s32 *)(p + 0x1B84) = value;
-        p[0x1BC4] = 1;
+        ((Model *)p)->unk1B84 = value;
+        ((Model *)p)->unk1BC4 = 1;
     }
 }
 
@@ -256,7 +250,7 @@ int arg1;
 
 /* Gets which of the 13 bats it is. */
 __declspec(weak) s32 BatModel_GetType(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x28C);
+    return ((BatModel *)arg0)->type;
 }
 
 #pragma auto_inline off
@@ -282,28 +276,28 @@ extern "C" void BatModel_SetShadow(void *arg0, s32 arg1);
 extern "C" void BatModel_SetOpacity(u8 *arg0, f32 alpha) {
     VObj16683C *p;
     if (alpha < 1.0f) {
-        if (arg0[0x291] == 0) {
+        if (((BatModel *)arg0)->unk291 == 0) {
             p = (VObj16683C *)RenderState_Create();
             RenderState_SetLighting(p, 1);
             RenderState_SetCulling(p, 1);
             RenderState_SetBlend(p, 1);
-            ModelNode_SetRenderState(arg0 + 0x40, p);
+            ModelNode_SetRenderState(&((BatModel *)arg0)->model40, p);
             if (p != 0) {
                 p->vf08();
             }
-            arg0[0x291] = 1;
+            ((BatModel *)arg0)->unk291 = 1;
         }
-    } else if (arg0[0x291] != 0) {
+    } else if (((BatModel *)arg0)->unk291 != 0) {
         p = (VObj16683C *)RenderState_Create();
         RenderState_SetLighting(p, 1);
         RenderState_SetCulling(p, 1);
-        ModelNode_SetRenderState(arg0 + 0x40, p);
+        ModelNode_SetRenderState(&((BatModel *)arg0)->model40, p);
         if (p != 0) {
             p->vf08();
         }
-        arg0[0x291] = 0;
+        ((BatModel *)arg0)->unk291 = 0;
     }
-    Node_SetAlpha(arg0 + 0x40, alpha);
+    Node_SetAlpha(&((BatModel *)arg0)->model40, alpha);
 }
 #pragma cplusplus reset
 
@@ -328,45 +322,45 @@ void ModelNode_SetShader(void *, void *);
 
 /* Readies the bat: the right-handed and left-handed models, a shadow for each, and, if asked, the reflection. */
 extern "C" void BatModel_Init(u8 *self, s32 light, s32 shines) {
-    Screen_AttachNode(self + 0x40, (void *)self);
-    ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x40036C4C));
-    Screen_AttachNode(self + 0x150, (void *)self);
-    ModelNode_SetModel(self + 0x150, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4004D0F4));
+    Screen_AttachNode(&((BatModel *)self)->model40, (void *)self);
+    ModelNode_SetModel(self + OFFSET_OF(BatModel, model40), (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x40036C4C));
+    Screen_AttachNode(&((BatModel *)self)->model150, (void *)self);
+    ModelNode_SetModel(self + OFFSET_OF(BatModel, model150), (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4004D0F4));
     void *fade = (VObj16683C *)RenderState_Create();
     RenderState_SetLighting(fade, 1);
     RenderState_SetCulling(fade, 1);
-    ModelNode_SetRenderState(self + 0x40, fade);
-    ModelNode_SetRenderState(self + 0x150, fade);
+    ModelNode_SetRenderState(self + OFFSET_OF(BatModel, model40), fade);
+    ModelNode_SetRenderState(self + OFFSET_OF(BatModel, model150), fade);
     if (fade) {
         ((Dropped16FC48 *)fade)->drop();
     }
-    ModelNode_SetShaderMode(self + 0x40, 1);
+    ModelNode_SetShaderMode(self + OFFSET_OF(BatModel, model40), 1);
     BAT(0x40)->show(1);
-    Node3D_SetChanged(self + 0x40, 0);
-    ModelNode_SetShaderMode(self + 0x150, 1);
+    Node3D_SetChanged(self + OFFSET_OF(BatModel, model40), 0);
+    ModelNode_SetShaderMode(self + OFFSET_OF(BatModel, model150), 1);
     BAT(0x150)->show(1);
-    Node3D_SetChanged(self + 0x150, 0);
+    Node3D_SetChanged(self + OFFSET_OF(BatModel, model150), 0);
     void *colour = TextureSet_Create();
-    ModelNode_SetTextureSet(self + 0x40, colour);
-    ModelNode_SetTextureSet(self + 0x150, colour);
-    TextureSet_AddHook(colour, self + 0x260);
+    ModelNode_SetTextureSet(self + OFFSET_OF(BatModel, model40), colour);
+    ModelNode_SetTextureSet(self + OFFSET_OF(BatModel, model150), colour);
+    TextureSet_AddHook(colour, &((BatModel *)self)->textureSwap);
     if (colour) {
         ((Dropped16FC48 *)colour)->drop();
     }
-    Screen_AttachNode(self + 0x2A0, (void *)light);
+    Screen_AttachNode(((BatModel *)self)->shadow2A0, (void *)light);
     BAT(0x2A0)->setModel(FILE_PWM_mdl_main_Common, 0x40052DD0);
-    Node_SetAlpha(self + 0x2A0, 0.5f);
-    Shadow_SetProjected(self + 0x2A0, 1);
-    Shadow_SetGroundHeight(self + 0x2A0, 0.0f);
-    Shadow_SetFlatten(self + 0x2A0, 1);
-    Node3D_SetChanged(self + 0x2A0, 0);
-    Screen_AttachNode(self + 0x470, (void *)light);
+    Node_SetAlpha(self + OFFSET_OF(BatModel, shadow2A0), 0.5f);
+    Shadow_SetProjected(self + OFFSET_OF(BatModel, shadow2A0), 1);
+    Shadow_SetGroundHeight(self + OFFSET_OF(BatModel, shadow2A0), 0.0f);
+    Shadow_SetFlatten(self + OFFSET_OF(BatModel, shadow2A0), 1);
+    Node3D_SetChanged(self + OFFSET_OF(BatModel, shadow2A0), 0);
+    Screen_AttachNode(((BatModel *)self)->shadow470, (void *)light);
     BAT(0x470)->setModel(FILE_PWM_mdl_main_Common, 0x40053E3C);
-    Node_SetAlpha(self + 0x470, 0.5f);
-    Shadow_SetProjected(self + 0x470, 0);
-    Shadow_SetGroundHeight(self + 0x470, 0.0f);
-    Shadow_SetFlatten(self + 0x470, 1);
-    Node3D_SetChanged(self + 0x470, 0);
+    Node_SetAlpha(self + OFFSET_OF(BatModel, shadow470), 0.5f);
+    Shadow_SetProjected(self + OFFSET_OF(BatModel, shadow470), 0);
+    Shadow_SetGroundHeight(self + OFFSET_OF(BatModel, shadow470), 0.0f);
+    Shadow_SetFlatten(self + OFFSET_OF(BatModel, shadow470), 1);
+    Node3D_SetChanged(self + OFFSET_OF(BatModel, shadow470), 0);
     ((BatModel *)self)->unk641 = shines;
     if ((u8)shines) {
         ((BatModel *)self)->additiveShader644 = AdditiveShader_Create();
@@ -377,12 +371,12 @@ extern "C" void BatModel_Init(u8 *self, s32 light, s32 shines) {
         AdditiveShader_SetPalette(((BatModel *)self)->additiveShader644, palette);
         AdditiveShader_SetTexture(((BatModel *)self)->additiveShader648, texture);
         AdditiveShader_SetPalette(((BatModel *)self)->additiveShader648, palette);
-        ModelNode_SetShader(self + 0x40, ((BatModel *)self)->additiveShader644);
-        ModelNode_SetShader(self + 0x150, ((BatModel *)self)->additiveShader648);
-        AdditiveShader_SetModel(((BatModel *)self)->additiveShader644, (void *)ModelNode_GetModel(self + 0x40));
-        ((BatModel *)self)->unk64C = (void *)ModelNode_GetModel(self + 0x40);
-        AdditiveShader_SetModel(((BatModel *)self)->additiveShader648, (void *)ModelNode_GetModel(self + 0x150));
-        ((BatModel *)self)->unk650 = (void *)ModelNode_GetModel(self + 0x150);
+        ModelNode_SetShader(self + OFFSET_OF(BatModel, model40), ((BatModel *)self)->additiveShader644);
+        ModelNode_SetShader(self + OFFSET_OF(BatModel, model150), ((BatModel *)self)->additiveShader648);
+        AdditiveShader_SetModel(((BatModel *)self)->additiveShader644, (void *)ModelNode_GetModel(self + OFFSET_OF(BatModel, model40)));
+        ((BatModel *)self)->unk64C = (void *)ModelNode_GetModel(self + OFFSET_OF(BatModel, model40));
+        AdditiveShader_SetModel(((BatModel *)self)->additiveShader648, (void *)ModelNode_GetModel(self + OFFSET_OF(BatModel, model150)));
+        ((BatModel *)self)->unk650 = (void *)ModelNode_GetModel(self + OFFSET_OF(BatModel, model150));
     }
 }
 #pragma cplusplus reset
@@ -395,43 +389,43 @@ public:
 };
 /* Puts the model of the bat for its state: whole, broken in two or cracked, for a right-handed or a left-handed batter. */
 extern "C" void BatModel_RefreshModel(u8 *self) {
-    switch (((BatModel *)self)->unk284) {
+    switch (((BatModel *)self)->state) {
     case 0:
         if (((BatModel *)self)->unk288 == 0) {
-            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x40036C4C));
+            ModelNode_SetModel(&((BatModel *)self)->model40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x40036C4C));
         } else {
-            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4002E7EC));
+            ModelNode_SetModel(&((BatModel *)self)->model40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4002E7EC));
         }
         BAT(0x2A0)->setModel(FILE_PWM_mdl_main_Common, 0x40052DD0);
         break;
     case 1:
         if (((BatModel *)self)->unk288 == 0) {
-            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4004AE94));
-            ModelNode_SetModel(self + 0x150, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4004D0F4));
+            ModelNode_SetModel(&((BatModel *)self)->model40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4004AE94));
+            ModelNode_SetModel(&((BatModel *)self)->model150, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4004D0F4));
         } else {
-            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x40040074));
-            ModelNode_SetModel(self + 0x150, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x400422D4));
+            ModelNode_SetModel(&((BatModel *)self)->model40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x40040074));
+            ModelNode_SetModel(&((BatModel *)self)->model150, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x400422D4));
         }
         BAT(0x2A0)->setModel(FILE_PWM_mdl_main_Common, 0x40054C58);
         break;
     case 2:
         if (((BatModel *)self)->unk288 == 0) {
-            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x40045C90));
+            ModelNode_SetModel(&((BatModel *)self)->model40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x40045C90));
         } else {
-            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4003AE70));
+            ModelNode_SetModel(&((BatModel *)self)->model40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4003AE70));
         }
         BAT(0x2A0)->setModel(FILE_PWM_mdl_main_Common, 0x40052DD0);
         break;
     }
-    if (((BatModel *)self)->additiveShader644 && ((BatModel *)self)->unk64C != (void *)ModelNode_GetModel(self + 0x40)) {
-        AdditiveShader_SetModel(((BatModel *)self)->additiveShader644, (void *)ModelNode_GetModel(self + 0x40));
-        ((BatModel *)self)->unk64C = (void *)ModelNode_GetModel(self + 0x40);
+    if (((BatModel *)self)->additiveShader644 && ((BatModel *)self)->unk64C != (void *)ModelNode_GetModel(&((BatModel *)self)->model40)) {
+        AdditiveShader_SetModel(((BatModel *)self)->additiveShader644, (void *)ModelNode_GetModel(self + OFFSET_OF(BatModel, model40)));
+        ((BatModel *)self)->unk64C = (void *)ModelNode_GetModel(self + OFFSET_OF(BatModel, model40));
     }
-    if (((BatModel *)self)->additiveShader648 && ((BatModel *)self)->unk650 != (void *)ModelNode_GetModel(self + 0x150)) {
-        AdditiveShader_SetModel(((BatModel *)self)->additiveShader648, (void *)ModelNode_GetModel(self + 0x150));
-        ((BatModel *)self)->unk650 = (void *)ModelNode_GetModel(self + 0x150);
+    if (((BatModel *)self)->additiveShader648 && ((BatModel *)self)->unk650 != (void *)ModelNode_GetModel(&((BatModel *)self)->model150)) {
+        AdditiveShader_SetModel(((BatModel *)self)->additiveShader648, (void *)ModelNode_GetModel(self + OFFSET_OF(BatModel, model150)));
+        ((BatModel *)self)->unk650 = (void *)ModelNode_GetModel(self + OFFSET_OF(BatModel, model150));
     }
-    ((BatHolder *)self)->show((((BatModel *)self)->unk64 >> 6) & 1);
+    ((BatHolder *)self)->show((*(u8 *)((u8 *)((BatModel *)self) + 0x64) >> 6) & 1);
 }
 #pragma cplusplus reset
 
@@ -439,8 +433,8 @@ extern "C" void BatModel_RefreshModel(u8 *self) {
 void *PlateBatterModel_Create(void *arg0) {
     PlateModel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_26868);
-    BatModel_Create(((PlateBatterModel *)arg0)->obj1C30);
-    *(((PlateBatterModel *)arg0)->obj2290) = 0;
+    BatModel_Create(&((PlateBatterModel *)arg0)->batModel);
+    *((&((PlateBatterModel *)arg0)->unk2290)) = 0;
     return arg0;
 }
 #pragma dont_inline reset
@@ -449,7 +443,7 @@ void *PlateBatterModel_Create(void *arg0) {
 /* Destroys the batter of the at-bat, with his bat. */
 void *PlateBatterModel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        BatModel_Destroy(((PlateBatterModel *)arg0)->obj1C30, -1);
+        BatModel_Destroy(&((PlateBatterModel *)arg0)->batModel, -1);
         PlateModel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -465,13 +459,13 @@ extern "C" int PlateBatterModel_Init(u8 *arg0, void *arg1, s32 arg2) {
     s32 a;
     Model_Init(arg0);
     a = (s32)ModelSet_GetShadowLayer(arg1);
-    BatModel_Attach(((PlateBatterModel *)arg0)->obj1C30, (s32)ModelSet_GetBatLayer(arg1), a, arg2);
+    BatModel_Attach(&((PlateBatterModel *)arg0)->batModel, (s32)ModelSet_GetBatLayer(arg1), a, arg2);
     Model_SetDetail(arg0, 0);
     Model_SetRoleAndGear(arg0, 1);
-    if (((PlateBatterModel *)arg0)->unk1B78 == 0) {
-        BatModel_SetSide(arg0 + 0x1C30, 0);
+    if (((PlateBatterModel *)arg0)->model.model.model.side == 0) {
+        BatModel_SetSide(arg0 + OFFSET_OF(PlateBatterModel, batModel), 0);
     } else {
-        BatModel_SetSide(arg0 + 0x1C30, 1);
+        BatModel_SetSide(arg0 + OFFSET_OF(PlateBatterModel, batModel), 1);
     }
     Model_SetShadowMode(arg0, 3);
     ((VObj1705D8 *)arg0)->vf50(1);
@@ -486,18 +480,18 @@ void PlateBatterModel_PlaceBat(void *arg0) {
     extern void BatModel_SetTransform(void *, void *);
     u8 buf[0x30];
     Model_GetBoneTransform(buf, arg0, 0x12);
-    BatModel_SetTransform(((PlateBatterModel *)arg0)->obj1C30, buf);
+    BatModel_SetTransform(&((PlateBatterModel *)arg0)->batModel, buf);
 }
 
 /* Gets the bat of the batter of the at-bat. */
 void *PlateBatterModel_GetBat(void *arg0) {
-    return ((PlateBatterModel *)arg0)->obj1C30;
+    return (&((PlateBatterModel *)arg0)->batModel);
 }
 
 #pragma cplusplus on
 /* Shows or hides the batter of the at-bat with his bat. */
 extern "C" void PlateBatterModel_SetVisible(VObj1703A4 *arg0, int arg1) {
-    ((VObj1703A4 *)(((PlateBatterModel *)arg0)->obj1C30))->vf10();
+    ((VObj1703A4 *)(&((PlateBatterModel *)arg0)->batModel))->vf10();
     DressedModel_SetVisible(arg0, arg1);
 }
 #pragma cplusplus reset
@@ -505,33 +499,33 @@ extern "C" void PlateBatterModel_SetVisible(VObj1703A4 *arg0, int arg1) {
 /* Chooses the side the batter of the at-bat hits from, also for his bat. */
 void PlateBatterModel_SetSide(void *arg0, s32 arg1) {
     if (arg1 == 0) {
-        BatModel_SetSide(((PlateBatterModel *)arg0)->obj1C30, 0);
+        BatModel_SetSide(&((PlateBatterModel *)arg0)->batModel, 0);
     } else {
-        BatModel_SetSide(((PlateBatterModel *)arg0)->obj1C30, 1);
+        BatModel_SetSide(&((PlateBatterModel *)arg0)->batModel, 1);
     }
     Model_SetSide(arg0, arg1);
 }
 
 /* Gives the batter of the at-bat one of the 13 bats. */
 void PlateBatterModel_SetBatType(void *arg0, s32 arg1) {
-    BatModel_SetType(((PlateBatterModel *)arg0)->obj1C30);
+    BatModel_SetType(&((PlateBatterModel *)arg0)->batModel);
 }
 
 #pragma dont_inline on
 /* Shows or hides the shadow of the batter and of his bat. */
 void PlateBatterModel_SetShadowVisible(void *arg0, s32 arg1) {
-    BatModel_SetShadow(((PlateBatterModel *)arg0)->obj1C30, arg1);
+    BatModel_SetShadow(&((PlateBatterModel *)arg0)->batModel, arg1);
     Model_SetShadowVisible(arg0, arg1);
 }
 /* Tells at which height the shadows of the batter and his bat are. */
 void PlateBatterModel_SetShadowHeight(void *arg0, f32 arg1) {
-    BatModel_SetShadowHeight(((PlateBatterModel *)arg0)->obj1C30, arg1);
+    BatModel_SetShadowHeight(&((PlateBatterModel *)arg0)->batModel, arg1);
     Model_SetShadowHeight(arg0, arg1);
 }
 
 /* Tells which way the light comes from for the batter and his bat. */
 void PlateBatterModel_SetShadowDirection(void *arg0, s32 arg1) {
-    BatModel_SetShadowDirection(((PlateBatterModel *)arg0)->obj1C30);
+    BatModel_SetShadowDirection(&((PlateBatterModel *)arg0)->batModel);
     Model_SetShadowDirection(arg0, (void *)arg1);
 }
 
@@ -539,7 +533,7 @@ void PlateBatterModel_SetShadowDirection(void *arg0, s32 arg1) {
 void *PlateCatcherModel_Create(u8 *arg0) {
     PlateModel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_268C8);
-    *(s32 *)(arg0 + 0x340) = 4;
+    ((PlateCatcherModel *)arg0)->model.model.model.unk340 = 4;
     return arg0;
 }
 

@@ -1,5 +1,15 @@
 /* RenewalMenu, RenewalRowStorage and RenewalContractList. Code from 0x640C70 to 0x642514 of ovl_main. */
 #include "common.h"
+#include "game/season/renewal_contract_list_data.h"
+#include "game/season/l62_ad5_c_data.h"
+#include "game/season/set_level_data.h"
+#include "game/season/find_slot_data.h"
+#include "game/roster/offset_of.h"
+#include "game/quick_play/yes_no_window_data.h"
+#include "game/season/ui/offer_dialog_data.h"
+#include "game/season/ui/roster_panel_data.h"
+#include "game/season/l612_a14_data.h"
+#include "game/roster/player_stats.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -166,9 +176,9 @@ extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
-    *(void **)p = lbl_1_data_155190;
-    *(s32 *)((u8 *)p + 0xDC) = 0;
-    *(s32 *)((u8 *)p + 0xE0) = 0;
+    ((L612A14 *)p)->vtable = lbl_1_data_155190;
+    ((L612A14 *)p)->unkDC = 0;
+    ((L612A14 *)p)->unkE0 = 0;
     return p;
 }
 int RenewalRowStorage_AppendRow(void *);
@@ -247,7 +257,7 @@ static inline u32 get60FB_rec2C(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x2C / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saveChances;
 }
 
 static inline u32 get60FB_rec28(s32 arg0) {
@@ -255,7 +265,7 @@ static inline u32 get60FB_rec28(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x28 / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saves;
 }
 
 extern void *memset(void *, int, unsigned long);
@@ -409,14 +419,14 @@ void BracketLine_SetLastStretch(void *, s32);
 static inline s32 FindSlot_612178(u8 *self, s32 chara) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (BracketLine_IsTeam(*(void **)(self + i * 4 + 0x38), chara) != 0) {
+        if (BracketLine_IsTeam(((FindSlot *)self)->unk38[i], chara) != 0) {
             return i;
         }
     }
     return 0;
 }
 static inline void SetLevel_612178(u8 *self, s32 chara, s32 level) {
-    BracketLine_SetLastStretch(*(void **)(self + FindSlot_612178(self, chara) * 4 + 0x38), level);
+    BracketLine_SetLastStretch(((SetLevel *)self)->unk38[FindSlot_612178(self, chara)], level);
 }
 #pragma cplusplus on
 static inline void CallVf20_612178(void *obj, s32 v) {
@@ -1394,7 +1404,7 @@ void* PlayerTable_GetById();
 static inline L62AD5C_Rec *L62AD5C_GetRec(void *base, s32 row, s32 slot) {
     u8 *p = (u8 *)base + row * 0x100;
     p += slot * 0x10;
-    return (L62AD5C_Rec *)(p + 0x27D0);
+    return (L62AD5C_Rec *)((L62AD5C *)p)->obj27D0;
 }
 
 #pragma function_align 4
@@ -1726,7 +1736,8 @@ extern "C" void RenewalMenu_New(void *arg0) {
 }
 
 typedef struct RenewalMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ u8 unk2BA8;
@@ -1752,7 +1763,7 @@ typedef struct RenewalMenu {
 extern "C" void *RenewalMenu_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     SeasonScreen_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_156C50);
+    ((RenewalMenu *)p)->vtable = ((u8 *)lbl_1_data_156C50);
     ((RenewalMenu *)p)->unk2BA4 = -1;
     ((RenewalMenu *)p)->unk2BA8 = 0;
     ((RenewalMenu *)p)->unk2BA9 = 0;
@@ -1790,15 +1801,15 @@ void *RenewalMenu_Destroy(u8 *arg0, s32 arg1) {
     s32 team;
     int i;
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_156C50);
+        ((RenewalMenu *)arg0)->vtable = ((u8 *)lbl_1_data_156C50);
         RosterFiller_New();
         team = (s32)Season_GetUserTeam();
         RenewalContractList_InitStorage(list);
         for (i = 0; i < ((RenewalMenu *)arg0)->unk2E70; i++) {
-            if (*(u8 *)(arg0 + i + 0x2e78) != 0) {
+            if (*(u8 *)(arg0 + i + OFFSET_OF(RenewalMenu, obj2E78)) != 0) {
                 Renewal_ReleasePlayer(RosterFiller_Get(), *(u16 *)(arg0 + i * 0x18 + 0x2ea4), team);
             } else {
-                RosterRow_CreateWithValues(ent, *(s32 *)(arg0 + i * 4 + 0x2bb0), *(s32 *)(arg0 + i * 4 + 0x2c60),
+                RosterRow_CreateWithValues(ent, *(s32 *)((u8 *)&((RenewalMenu *)arg0)->vtable + i * 4 + OFFSET_OF(RenewalMenu, obj2BB0)), *(s32 *)((u8 *)&((RenewalMenu *)arg0)->vtable + i * 4 + OFFSET_OF(RenewalMenu, obj2C60)),
                             *(u16 *)(arg0 + i * 0x18 + 0x2ea4), team, team, 0);
                 RenewalContractList_AppendRow(list, ent);
             }
@@ -1818,7 +1829,7 @@ void *RenewalMenu_Destroy(u8 *arg0, s32 arg1) {
 
 /* Initializes the contract list's row storage. */
 void *RenewalContractList_InitStorage(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0xD2C) = (u32)((u8 *)lbl_1_data_156C40);
+    ((RenewalContractList *)arg0)->unkD2C = (u32)((u8 *)lbl_1_data_156C40);
     RenewalRowStorage_Create(arg0);
     return arg0;
 }
@@ -1849,8 +1860,8 @@ void RenewalContractList_CursorBegin(void *arg0, u32 arg1) {
 
 /* Stores a contract list cursor's index and owner. */
 void RenewalContractList_CursorSet(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    *(s32 *)&((RenewalContractList *)arg0)->vtable = arg1;
+    *(s32 *)&((RenewalContractList *)arg0)->unk4 = arg2;
 }
 
 extern s32 RenewalContractList_GetCount(void *);
@@ -1870,9 +1881,9 @@ extern "C" void RenewalMenu_Release(u8 *arg0) {
     s32 i;
     fn_1_E4D1C(arg0);
     for (i = 0; i < 2; i++) {
-        if (*(V6344C4 **)(arg0 + i * 4 + 0x32C8) != 0) {
-            delete *(V6344C4 **)(arg0 + i * 4 + 0x32C8);
-            *(V6344C4 **)(arg0 + i * 4 + 0x32C8) = 0;
+        if (*(V6344C4 * *)((u8 *)&((RenewalMenu *)arg0)->vtable + i * 4 + OFFSET_OF(RenewalMenu, unk32C8)) != 0) {
+            delete *(V6344C4 **)((u8 *)&((RenewalMenu *)arg0)->vtable + i * 4 + OFFSET_OF(RenewalMenu, unk32C8));
+            *(V6344C4 * *)((u8 *)&((RenewalMenu *)arg0)->vtable + i * 4 + OFFSET_OF(RenewalMenu, unk32C8)) = 0;
         }
     }
     if (((V6344C4 *)((RenewalMenu *)arg0)->unk32C4) != 0) {
@@ -2122,7 +2133,7 @@ extern s32 SlideGroup_IsOver(void *);
 extern void OfferDialog_StartInput(void *);
 extern u8 PackedPlayer_GetMainPosition();
 int YesNoWindow_IsCancelled(void *arg0) {
-    return *(u8 *)((u8 *)arg0 + 0x580);
+    return *(u8 *)&((YesNoWindow *)arg0)->unk580;
 }
 
 #pragma cplusplus on
@@ -2137,17 +2148,17 @@ extern "C" void RenewalMenu_StartOfferSlide(void *arg0) {
     }
     Screen_GetTransitions(arg0);
     SlideGroup_Reset();
-    SlideGroup_Add(Screen_GetTransitions(arg0), OfferDialog_GetRoot(*(void **)((u8 *)arg0 + ((RenewalMenu *)arg0)->unk2BA8 * 4 + 0x32d0)));
+    SlideGroup_Add(Screen_GetTransitions(arg0), OfferDialog_GetRoot(*(void * *)(((RenewalMenu *)arg0)->obj32D0 + ((RenewalMenu *)arg0)->unk2BA8 * 4)));
     SlideGroup_StartAll(Screen_GetTransitions(arg0), mode, 1, 1, 5);
     RenewalMenu_SetStep(arg0, 3);
-    ((VObj64160C *)OfferDialog_GetRoot(*(void **)((u8 *)arg0 + ((RenewalMenu *)arg0)->unk2BA8 * 4 + 0x32d0)))->vf10(1);
+    ((VObj64160C *)OfferDialog_GetRoot(*(void * *)((u8 *)&((RenewalMenu *)arg0)->vtable + ((RenewalMenu *)arg0)->unk2BA8 * 4 + OFFSET_OF(RenewalMenu, obj32D0))))->vf10(1);
 }
 #pragma cplusplus reset
 
 struct S641998 { s32 a; s32 b; s32 c; s16 d; u8 pad[0x3e]; };
 
 void *OfferDialog_GetRoot(void *arg0) {
-    return *(void **)((u8 *)arg0 + 0xBC);
+    return *(void **)((OfferDialog *)arg0)->objBC;
 }
 
 #pragma cplusplus on
@@ -2156,12 +2167,12 @@ extern "C" void RenewalMenu_FinishOfferSlide(void *arg0) {
     SlideGroup_Update(Screen_GetTransitions(arg0));
     if (SlideGroup_IsOver(Screen_GetTransitions(arg0))) {
         if (((RenewalMenu *)arg0)->unk2BA9 != 0) {
-            VObj64160C *o = (VObj64160C *)OfferDialog_GetRoot(*(void **)((u8 *)arg0 + 0x32d0 + ((RenewalMenu *)arg0)->unk2BA8 * 4));
+            VObj64160C *o = (VObj64160C *)OfferDialog_GetRoot(*(void * *)(((RenewalMenu *)arg0)->obj32D0 + ((RenewalMenu *)arg0)->unk2BA8 * 4));
             o->vf10(0);
             ((RenewalMenu *)arg0)->unk2BA9 = 0;
             RenewalMenu_SetStep(arg0, 0);
         } else {
-            OfferDialog_StartInput(*(void **)((u8 *)arg0 + 0x32d0 + ((RenewalMenu *)arg0)->unk2BA8 * 4));
+            OfferDialog_StartInput(*(void * *)(((RenewalMenu *)arg0)->obj32D0 + ((RenewalMenu *)arg0)->unk2BA8 * 4));
             ((RenewalMenu *)arg0)->unk2BA9 = 1;
             RenewalMenu_SetStep(arg0, 4);
         }
@@ -2177,19 +2188,19 @@ extern "C" s32 RenewalMenu_AreOffersUnchanged(void *);
 extern "C" void *TabbedRowList_GetCursor(void *);
 /* Keeps what was decided for a player on the screen of contracts to renew. */
 extern "C" void RenewalMenu_TakeAnswer(void *arg0) {
-    s32 r = OfferDialog_GetChoice(*(void **)((u8 *)arg0 + ((RenewalMenu *)arg0)->unk2BA8 * 4 + 0x32d0));
+    s32 r = OfferDialog_GetChoice(*(void * *)(((RenewalMenu *)arg0)->obj32D0 + ((RenewalMenu *)arg0)->unk2BA8 * 4));
     if (r == 2) {
-        *(s32 *)((u8 *)arg0 + ((RenewalMenu *)arg0)->unk2BAC * 4 + 0x2bb0) = OfferDialog_GetSalary(*(void **)((u8 *)arg0 + ((RenewalMenu *)arg0)->unk2BA8 * 4 + 0x32d0));
-        *(s32 *)((u8 *)arg0 + ((RenewalMenu *)arg0)->unk2BAC * 4 + 0x2c60) = (s32)OfferDialog_GetYears(*(void **)((u8 *)arg0 + ((RenewalMenu *)arg0)->unk2BA8 * 4 + 0x32d0));
-        *(u8 *)((u8 *)arg0 + ((RenewalMenu *)arg0)->unk2BAC + 0x2e78) = 0;
+        *(s32 *)(((RenewalMenu *)arg0)->obj2BB0 + ((RenewalMenu *)arg0)->unk2BAC * 4) = OfferDialog_GetSalary(*(void * *)((u8 *)&((RenewalMenu *)arg0)->vtable + ((RenewalMenu *)arg0)->unk2BA8 * 4 + OFFSET_OF(RenewalMenu, obj32D0)));
+        *(s32 *)(((RenewalMenu *)arg0)->obj2C60 + ((RenewalMenu *)arg0)->unk2BAC * 4) = (s32)OfferDialog_GetYears(*(void * *)((u8 *)&((RenewalMenu *)arg0)->vtable + ((RenewalMenu *)arg0)->unk2BA8 * 4 + OFFSET_OF(RenewalMenu, obj32D0)));
+        *(u8 *)(((RenewalMenu *)arg0)->obj2E78 + ((RenewalMenu *)arg0)->unk2BAC) = 0;
         RenewalPlayerList_SetSalaryFigures((VCls58 *)((RenewalMenu *)arg0)->unk32D8, ((RenewalMenu *)arg0)->unk2BAC,
-                    *(s32 *)((u8 *)arg0 + ((RenewalMenu *)arg0)->unk2BAC * 4 + 0x2bb0),
-                    *(s32 *)((u8 *)arg0 + ((RenewalMenu *)arg0)->unk2BAC * 4 + 0x2c60));
+                    *(s32 *)((u8 *)&((RenewalMenu *)arg0)->vtable + ((RenewalMenu *)arg0)->unk2BAC * 4 + OFFSET_OF(RenewalMenu, obj2BB0)),
+                    *(s32 *)((u8 *)&((RenewalMenu *)arg0)->vtable + ((RenewalMenu *)arg0)->unk2BAC * 4 + OFFSET_OF(RenewalMenu, obj2C60)));
     } else if (r == 3) {
-        *(u8 *)((u8 *)arg0 + ((RenewalMenu *)arg0)->unk2BAC + 0x2e78) = 1;
+        *(u8 *)(((RenewalMenu *)arg0)->obj2E78 + ((RenewalMenu *)arg0)->unk2BAC) = 1;
     }
     if (r != 0) {
-        RenewalPlayerList_SetRenewalChoice((VCls58 *)((RenewalMenu *)arg0)->unk32D8, ((RenewalMenu *)arg0)->unk2BAC, *(u8 *)((u8 *)arg0 + ((RenewalMenu *)arg0)->unk2BAC + 0x2e78));
+        RenewalPlayerList_SetRenewalChoice((VCls58 *)((RenewalMenu *)arg0)->unk32D8, ((RenewalMenu *)arg0)->unk2BAC, *(u8 *)(((RenewalMenu *)arg0)->obj2E78 + ((RenewalMenu *)arg0)->unk2BAC));
         CursorFrame_SetStill(TabbedRowList_GetCursor(((RenewalMenu *)arg0)->unk32D8), 0);
         Menu_SetButtonDisabled(((RenewalMenu *)arg0)->unk32CC, RenewalMenu_AreOffersUnchanged(arg0));
         RenewalMenu_RefreshProjectedRoster(arg0);
@@ -2199,7 +2210,7 @@ extern "C" void RenewalMenu_TakeAnswer(void *arg0) {
 #pragma cplusplus reset
 
 s32 OfferDialog_GetChoice(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xB8);
+    return ((OfferDialog *)arg0)->unkB8;
 }
 
 /* Fills the renewal offer display for the selected player. */
@@ -2210,9 +2221,9 @@ void RenewalMenu_ShowSelectedOffer(void *arg0, int arg1) {
     ((RenewalMenu *)arg0)->unk2BA8 = (PackedPlayer_GetMainPosition() != 1);
     RosterRow_Create(&s);
     s.d = id;
-    s.b = *(s32 *)((u8 *)arg0 + arg1 * 4 + 0x2bb0);
-    s.c = *(s32 *)((u8 *)arg0 + arg1 * 4 + 0x2c60);
-    OfferDialog_ShowPlayer(*(void **)((u8 *)arg0 + 0x32d0 + ((RenewalMenu *)arg0)->unk2BA8 * 4), &s);
+    s.b = *(s32 *)(((RenewalMenu *)arg0)->obj2BB0 + arg1 * 4);
+    s.c = *(s32 *)(((RenewalMenu *)arg0)->obj2C60 + arg1 * 4);
+    OfferDialog_ShowPlayer(*(void * *)(((RenewalMenu *)arg0)->obj32D0 + ((RenewalMenu *)arg0)->unk2BA8 * 4), &s);
 }
 typedef struct R641A40 { u16 id; u8 unk2[0x16]; } R641A40;
 typedef struct S641A40 { u8 unk0[0x2bb0]; s32 sal[0xb0]; s32 count; s32 base; u8 flag[0x2c]; R641A40 row[44]; u8 pad[0x32dc - 0x2ea4 - 44 * 0x18]; void *f32dc; } S641A40;
@@ -2347,7 +2358,7 @@ extern "C" void RenewalMenu_BuildRenewalControls(void *arg0) {
 #pragma cplusplus reset
 
 void RosterPanel_SetMode(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xE4) = arg1;
+    ((RosterPanel *)arg0)->unkE4 = arg1;
 }
 
 typedef struct { f32 x, y, z, w; } Vec4_641EC4;
@@ -2467,7 +2478,7 @@ void *RenewalRowStorage_InitPageRows(void *);
 extern void *lbl_1_data_156D4C[];
 int RenewalRowStorage_NewPage(void *);
 typedef struct RenewalRowStorage {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ s32 unk4;
     /* 0008 */ s32 unk8;
     /* 000C */ s32 unkC;
@@ -2493,7 +2504,7 @@ void *RenewalRowStorage_DestroyPage(void *, s32);
 /* Cleans up the collection of renewal rows. */
 void *RenewalRowStorage_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_156D40);
+        ((RenewalRowStorage *)arg0)->vtable = ((u8 *)lbl_1_data_156D40);
         RenewalRowStorage_ClearRows(arg0);
         *(int *)(((char *)((RenewalRowStorage *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((RenewalRowStorage *)arg0)->unk18) = 0;
@@ -2560,12 +2571,12 @@ int RenewalRowStorage_NewPage(void *arg0) {
 
 /* Prepares all the empty rows in a renewal list page. */
 void *RenewalRowStorage_InitPageRows(void *arg0) {
-    char *p = (char *)arg0 + 0xc;
-    *(void **)arg0 = ((u8 *)lbl_1_data_156D4C);
+    char *p = (char *)arg0 + OFFSET_OF(RenewalRowStorage, unkC);
+    ((RenewalRowStorage *)arg0)->vtable = ((u8 *)lbl_1_data_156D4C);
     do {
         RosterRow_Create(p);
         p += 0x4c;
-    } while (p < (char *)arg0 + 0xd1c);
+    } while (p < (char *)arg0 + OFFSET_OF(RenewalRowStorage, objD1C));
     *(void **)((u8 *)&((RenewalRowStorage *)arg0)->unk8) = arg0;
     *(void **)((u8 *)&((RenewalRowStorage *)arg0)->unk4) = arg0;
     return arg0;
@@ -2579,7 +2590,7 @@ public:
 extern "C" void *RenewalRowStorage_DestroyPage(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj642438 *p;
-        *(void **)arg0 = ((u8 *)lbl_1_data_156D4C);
+        ((RenewalRowStorage *)arg0)->vtable = ((u8 *)lbl_1_data_156D4C);
         p = *(VObj642438 **)((u8 *)&((RenewalRowStorage *)arg0)->unk4);
         if (p != 0) {
             delete p;

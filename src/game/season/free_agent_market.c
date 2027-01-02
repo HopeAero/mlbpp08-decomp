@@ -1,5 +1,6 @@
 /* FreeAgentMarket, BracketSegment and FreeAgentTree. Code from 0x5C9C80 to 0x5CC69C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -196,7 +197,8 @@ extern s32 RosterPlan_GetRole(void *, void *);
 #pragma dont_inline reset
 
 typedef struct BracketSegment {
-    /* 0000 */ u8 pad0[0xF0];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xEC];
     /* 00F0 */ f32 unkF0;
     /* 00F4 */ f32 unkF4;
     /* 00F8 */ f32 unkF8;
@@ -210,6 +212,7 @@ typedef struct BracketSegment {
     /* 0118 */ f32 unk118;
     /* 011C */ f32 unk11C;
     /* 0120 */ f32 unk120;
+    /* 0124 */ u8 unk124;
 } BracketSegment;
 #pragma dont_inline on
 #pragma cplusplus on
@@ -256,11 +259,11 @@ extern "C" void *BracketSegment_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 off;
         u32 i;
-        *(void **)arg0 = ((u8 *)lbl_1_data_1505F0);
+        ((BracketSegment *)arg0)->vtable = ((u8 *)lbl_1_data_1505F0);
         for (i = 0, off = 0; i < 2; i++, off += 4) {
-            if (*(VObjDel44E4D4 **)((u8 *)arg0 + off + 0x104)) {
-                delete *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0x104);
-                *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0x104) = 0;
+            if (*(VObjDel44E4D4 * *)((u8 *)&((BracketSegment *)arg0)->unk104 + off)) {
+                delete *(VObjDel44E4D4 **)((u8 *)&((BracketSegment *)arg0)->unk104 + off);
+                *(VObjDel44E4D4 * *)((u8 *)&((BracketSegment *)arg0)->unk104 + off) = 0;
             }
         }
         if (((VObjDel44E4D4 *)((BracketSegment *)arg0)->unk100)) {
@@ -290,17 +293,17 @@ extern "C" void *BracketSegment_New(void *arg0) {
     if (p != 0) {
         s32 i;
         Pane_Create(p);
-        *(void **)p = ((u8 *)lbl_1_data_1505F0);
+        ((BracketSegment *)p)->vtable = ((u8 *)lbl_1_data_1505F0);
         *(Pmf5C9D58 *)(p + 0xDC) = (*(Pmf5C9D58 *)lbl_1_data_1505B4);
-        *(f32 *)(p + 0xF0) = *(f32 *)(p + 0xF4) = *(f32 *)(p + 0xF8) = 0.0f;
-        *(f32 *)(p + 0xFC) = 1.0f;
-        *(s32 *)(p + 0x100) = 0;
-        *(f32 *)(p + 0x120) = 0.0f;
-        *(p + 0x124) = 0;
+        ((BracketSegment *)p)->unkF0 = ((BracketSegment *)p)->unkF4 = ((BracketSegment *)p)->unkF8 = 0.0f;
+        ((BracketSegment *)p)->unkFC = 1.0f;
+        *(s32 *)&((BracketSegment *)p)->unk100 = 0;
+        ((BracketSegment *)p)->unk120 = 0.0f;
+        *((u8 *)&((BracketSegment *)p)->unk124) = 0;
         for (i = 0; i < 2; i++) {
-            ((s32 *)(p + 0x104))[i] = 0;
-            ((f32 *)(p + 0x110))[i] = 0.0f;
-            ((f32 *)(p + 0x118))[i] = 0.0f;
+            ((s32 *)&((BracketSegment *)p)->unk104)[i] = 0;
+            ((f32 *)&((BracketSegment *)p)->unk110)[i] = 0.0f;
+            ((f32 *)&((BracketSegment *)p)->unk118)[i] = 0.0f;
         }
     }
     if (p != 0) {
@@ -323,7 +326,7 @@ extern "C" void BracketSegment_Build(void *arg0) {
     ((BracketSegment *)arg0)->unk100 = Node_AddChild(arg0);
     for (i = 0; i < 2; i++) {
         Obj5C9E40 *q = (Obj5C9E40 *)BracketPiece_New(((BracketSegment *)arg0)->unk100);
-        ((void **)arg0)[0x41 + i] = q;
+        ((void * *)&((BracketSegment *)arg0)->vtable)[0x41 + i] = q;
         Pane_SetRoot(q, 0);
         q->vf10(0);
     }
@@ -473,7 +476,7 @@ void BracketSegment_GrowDown(u8 *arg0) {
     if (Pane_GetScaleY(((BracketSegment *)arg0)->unk108) >= ((BracketSegment *)arg0)->unk11C) {
         Pane_SetScaleY(((BracketSegment *)arg0)->unk108, ((BracketSegment *)arg0)->unk11C);
         *(Pmf5CA408 *)(arg0 + 0xDC) = (*(Pmf5CA408 *)lbl_1_data_1505E4);
-        arg0[0x124] = 0;
+        ((BracketSegment *)arg0)->unk124 = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x21BC);
     }
 }
@@ -496,7 +499,7 @@ void *FreeAgentNeeds_Create(void *arg0) {
     extern void *RosterIdList_Create(void *);
     extern void fn_1_5CA5C8(void *);
     RosterIdList_Create(arg0);
-    NumberMap_Create((u8 *)arg0 + 0x78);
+    NumberMap_Create((u8 *)arg0 + OFFSET_OF(FreeAgentNeeds, obj78));
     fn_1_5CA5C8(arg0);
     NumberMap_Clear(((Obj *)arg0)->m78);
     return arg0;
@@ -537,7 +540,8 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 
 typedef struct FreeAgentMarket {
-    /* 0000 */ u8 pad0[0x4C24];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x4C20];
     /* 4C24 */ u8 obj4C24[0x1100];
     /* 5D24 */ u8 obj5D24[0x10];
     /* 5D34 */ u8 obj5D34[0x10];
@@ -547,7 +551,7 @@ typedef struct FreeAgentMarket {
 } FreeAgentMarket;
 void *FreeAgentMarket_Create(void *arg0) {
     PlayerOffers_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_150630);
+    ((FreeAgentMarket *)arg0)->vtable = ((u8 *)lbl_1_data_150630);
     __construct_array(((FreeAgentMarket *)arg0)->obj4C24, FreeAgentNeeds_Create, FreeAgentNeeds_Destroy, 0x88, 0x20);
     FreeAgentMap_Create(((FreeAgentMarket *)arg0)->obj5D24);
     FreeAgentMap_Create(((FreeAgentMarket *)arg0)->obj5D34);
@@ -588,11 +592,11 @@ void FreeAgentMarket_LoadRows(u8 *arg0, void *arg1, void *arg2) {
     void *a;
     void *b;
     FreeAgentMap_GetCount(((FreeAgentMarket *)arg0)->obj5D24);
-    FreeAgentMap_Clear(arg0 + 0x5D24);
+    FreeAgentMap_Clear((u8 *)&((FreeAgentMarket *)arg0)->vtable + OFFSET_OF(FreeAgentMarket, obj5D24));
     for (RosterRowIter_Copy(&it, arg1); RosterRowIter_AreDifferent(&it, arg2); RosterRowIter_Next((s32 *)&it)) {
         a = RosterRowIter_Get(&it);
         b = RosterRowIter_Get(&it);
-        FreeAgentMap_Insert(&end, arg0 + 0x5D24, (u8 *)b + 0xC, a);
+        FreeAgentMap_Insert(&end, arg0 + OFFSET_OF(FreeAgentMarket, obj5D24), (u8 *)b + 0xC, a);
     }
 }
 
@@ -632,7 +636,7 @@ void RosterRowIter_Next(s32 *arg0) {
 void *FreeAgentMarket_FindRow(u8 *arg0, u32 arg1) {
     int it;
     int end;
-    for (FreeAgentMap_Begin(&it, ((FreeAgentMarket *)arg0)->obj5D24); FreeAgentMap_End(&end, arg0 + 0x5D24), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
+    for (FreeAgentMap_Begin(&it, ((FreeAgentMarket *)arg0)->obj5D24); FreeAgentMap_End(&end, arg0 + OFFSET_OF(FreeAgentMarket, obj5D24)), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
         if (arg1 == *(u16 *)FreeAgentMapIter_GetNode(&it)) {
             return (u8 *)FreeAgentMapIter_GetNode(&it) + 4;
         }
@@ -706,7 +710,7 @@ void FreeAgentMarket_ListRows(u8 *arg0, void *arg1) {
     int it;
     int end;
     fn_1_81B80(arg1);
-    for (FreeAgentMap_Begin(&it, ((FreeAgentMarket *)arg0)->obj5D24); FreeAgentMap_End(&end, arg0 + 0x5D24), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
+    for (FreeAgentMap_Begin(&it, ((FreeAgentMarket *)arg0)->obj5D24); FreeAgentMap_End(&end, arg0 + OFFSET_OF(FreeAgentMarket, obj5D24)), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
         fn_1_81B84(arg1, (u8 *)FreeAgentMapIter_GetNode(&it) + 4);
     }
 }
@@ -748,7 +752,7 @@ void FreeAgentMarket_MakeOffers(u8 *arg0) {
     FreeAgentMarket_AddNewFreeAgents(arg0);
     NumberMap_Create(a);
     NumberMap_Create(b);
-    for (FreeAgentMap_Begin(&it, ((FreeAgentMarket *)arg0)->obj5D24); FreeAgentMap_End(&end, arg0 + 0x5D24), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
+    for (FreeAgentMap_Begin(&it, ((FreeAgentMarket *)arg0)->obj5D24); FreeAgentMap_End(&end, arg0 + OFFSET_OF(FreeAgentMarket, obj5D24)), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
         v = *(u16 *)(FreeAgentMapIter_GetNode(&it) + 0x10);
         if (RosterRow_HasNewTeam((u8 *)(FreeAgentMapIter_GetNode(&it) + 4)) == 0) {
             *(s32 *)(FreeAgentMapIter_GetNode(&it) + 0x1C) = 0;
@@ -765,8 +769,8 @@ void FreeAgentMarket_MakeOffers(u8 *arg0) {
         s32 team = (s32)teams[i];
         if (team != 0x2c && wantsTeam5CACD0(team) != 0) {
             RosterPlan_LoadTeam(mgr, (void *)team, 0);
-            PlayerSearch_SetCandidates(arg0 + 0x5D44, a, 0, 1);
-            PlayerSearch_SetCandidates(arg0 + 0x7820, b, 0, 1);
+            PlayerSearch_SetCandidates(arg0 + OFFSET_OF(FreeAgentMarket, obj5D44), a, 0, 1);
+            PlayerSearch_SetCandidates(arg0 + OFFSET_OF(FreeAgentMarket, obj7820), b, 0, 1);
             FreeAgentMarket_PlanTeamOffers(arg0);
         }
     }
@@ -930,7 +934,7 @@ void FreeAgentMarket_AddNewFreeAgents(u8 *arg0) {
                 Player_GetTeam((void *)id);
                 RosterRow_CreateWithValues(row, Contract_GetNextSalary((u16)((void *)id)), Contract_PickYears(arg0, (void *)id), id, (s32)team, 0x2c,
                             (s32)Roster_GetSlot(team, j));
-                FreeAgentMap_Insert(&end, arg0 + 0x5D24, &id, row);
+                FreeAgentMap_Insert(&end, arg0 + OFFSET_OF(FreeAgentMarket, obj5D24), &id, row);
             }
         }
     }
@@ -1150,10 +1154,10 @@ extern "C" void *FreeAgentMarket_FindBatter(u8 *arg0, s32 arg1, s32 arg2, s32 ar
     CObj5CBC04 *obj = (CObj5CBC04 *)(((FreeAgentMarket *)arg0)->obj5D44);
 
     obj->vf0C();
-    PlayerSearch_SetPositionFilter(arg0 + 0x5D44, arg1);
-    entry = ((CObj5CBC04 *)(arg0 + 0x5D44))->vf08();
+    PlayerSearch_SetPositionFilter((u8 *)&((FreeAgentMarket *)arg0)->vtable + OFFSET_OF(FreeAgentMarket, obj5D44), arg1);
+    entry = ((CObj5CBC04 *)(arg0 + OFFSET_OF(FreeAgentMarket, obj5D44)))->vf08();
     if (entry != 0) {
-        result = RosterPlan_PickFromList(manager, arg0 + 0x5D44, arg2, entry, arg3);
+        result = RosterPlan_PickFromList(manager, arg0 + OFFSET_OF(FreeAgentMarket, obj5D44), arg2, entry, arg3);
     }
     return result;
 }
@@ -1170,23 +1174,23 @@ extern "C" void *FreeAgentMarket_FindPitcher(u8 *arg0, s32 arg1, s32 arg2, s32 a
     o->vf0C();
     switch (arg2) {
     case 15:
-        PlayerSearch_SetPitcherType(arg0 + 0x7820, 0);
+        PlayerSearch_SetPitcherType((u8 *)&((FreeAgentMarket *)arg0)->vtable + OFFSET_OF(FreeAgentMarket, obj7820), 0);
         break;
     case 16:
     case 17:
     case 18:
-        PlayerSearch_ExcludePitcherType(arg0 + 0x7820, 0);
+        PlayerSearch_ExcludePitcherType((u8 *)&((FreeAgentMarket *)arg0)->vtable + OFFSET_OF(FreeAgentMarket, obj7820), 0);
         break;
     case 19:
-        PlayerSearch_SetPitcherType(arg0 + 0x7820, 2);
+        PlayerSearch_SetPitcherType((u8 *)&((FreeAgentMarket *)arg0)->vtable + OFFSET_OF(FreeAgentMarket, obj7820), 2);
         break;
     }
     if (arg1 != 0) {
-        PlayerSearch_SetThrowingHandFilter(arg0 + 0x7820, 1);
+        PlayerSearch_SetThrowingHandFilter((u8 *)&((FreeAgentMarket *)arg0)->vtable + OFFSET_OF(FreeAgentMarket, obj7820), 1);
     }
-    r6 = ((CObj5CBC04 *)(arg0 + 0x7820))->vf08();
+    r6 = ((CObj5CBC04 *)(arg0 + OFFSET_OF(FreeAgentMarket, obj7820)))->vf08();
     if (r6 != 0) {
-        r30 = RosterPlan_PickFromList(r31, arg0 + 0x7820, arg3, r6, arg4);
+        r30 = RosterPlan_PickFromList(r31, (u8 *)&((FreeAgentMarket *)arg0)->vtable + OFFSET_OF(FreeAgentMarket, obj7820), arg3, r6, arg4);
     }
     return r30;
 }
@@ -1351,7 +1355,7 @@ void *FreeAgentTree_Find(void *arg0, void *key) {
     return 0;
 }
 void *FreeAgentTree_GetFirst(void *arg0) {
-    Node5CBE84 *node = *(Node5CBE84 **)arg0;
+    Node5CBE84 *node = ((Node5CBE84 *)((FreeAgentTree *)arg0)->unk0);
     if (node != 0) {
         while (node->unk58 != 0) {
             node = node->unk58;

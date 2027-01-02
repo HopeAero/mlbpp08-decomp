@@ -3,19 +3,20 @@
 #define GAME_LIFE_LIFE_GOALS_MENU_DATA_H
 
 #include "common.h"
+#include "game/life/life_career_sheet_menu_data.h"
 
 /* Life Goals Menu: 0x3680 bytes. */
+/* 0x3680 bytes */
 typedef struct LifeGoalsMenu {
-    /* 0000 */ void *vtable;
-    u8 pad4[0x2BB4];
+    /* 0000 */ LifeCareerSheetMenu menu;
     /* 2BB8 */ s32 unk2BB8;
     /* 2BBC */ void *unk2BBC;
     /* 2BC0 */ void *unk2BC0;
-    /* 2BC4 */ s32 unk2BC4;
+    /* 2BC4 */ void *unk2BC4;
     /* 2BC8 */ void *unk2BC8;
     /* 2BCC */ void *unk2BCC;
-    u8 pad2BD0[0x370];
-    /* 2F40 */ s32 unk2F40;
+    /* 2BD0 */ void *scrollLists[0xDC];
+    /* 2F40 */ void *unk2F40;
     /* 2F44 */ s32 unk2F44;
     /* 2F48 */ s32 unk2F48;
     /* 2F4C */ s32 unk2F4C;
@@ -36,7 +37,8 @@ typedef struct LifeGoalsMenu {
     /* 2F88 */ s32 unk2F88;
     /* 2F8C */ s32 unk2F8C;
     /* 2F90 */ u32 unk2F90;
-    u8 pad2F94[0x1C];
+    /* 2F94 */ u8 pad2F94[0xC];
+    /* 2FA0 */ u8 obj2FA0[16];
     /* 2FB0 */ u16 unk2FB0;
     /* 2FB2 */ s16 unk2FB2;
     /* 2FB4 */ s16 unk2FB4;
@@ -58,12 +60,12 @@ typedef struct LifeGoalsMenu {
     /* 2FD4 */ s16 unk2FD4;
     /* 2FD6 */ s16 unk2FD6;
     /* 2FD8 */ s16 unk2FD8;
-    u8 pad2FDA[0x372];
+    /* 2FDC */ s32 unk2FDC[0xDC];
     /* 334C */ u8 unk334C;
-    u8 pad334D[0x3];
     /* 3350 */ s32 unk3350;
     /* 3354 */ s32 unk3354;
-    u8 pad3358[0x328];
+    /* 3358 */ void *unk3358[0xC8];
+    /* 3678 */ u8 pad3678[0x8];
 } LifeGoalsMenu;
 
 #endif

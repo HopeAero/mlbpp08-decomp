@@ -1,5 +1,7 @@
 /* RulesMenu. Code from 0x755F3C to 0x75834C of ovl_main. */
 #include "common.h"
+#include "game/ui/screen_types.h"
+#include "game/match/game_state.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
@@ -620,6 +622,58 @@ extern "C" void *fn_1_755FAC(void *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
+typedef struct RulesMenu {
+    /* 0000 */ MenuScreen menu;
+    /* 2938 */ u8 pad2938[4];
+    /* 293C */ int unk293C;
+    /* 2940 */ u8 obj2940[0x6C];
+    /* 29AC */ int unk29AC;
+    /* 29B0 */ u8 pad29B0[0x60];
+    /* 2A10 */ u8 obj2A10[0xE0];
+    /* 2AF0 */ u8 obj2AF0[0xE0];
+    /* 2BD0 */ u8 obj2BD0[0x100];
+    /* 2CD0 */ void *unk2CD0;
+    /* 2CD4 */ u8 pad2CD4[0x4C];
+    /* 2D20 */ u8 obj2D20[0x1000];
+    /* 3D20 */ u8 obj3D20[0xE00];
+    /* 4B20 */ u8 obj4B20[0x1300];
+    /* 5E20 */ u8 obj5E20[0x1004];
+    /* 6E24 */ void *unk6E24;
+    /* 6E28 */ int unk6E28;
+    /* 6E2C */ u8 pad6E2C[0x4];
+    /* 6E30 */ u8 obj6E30[0x84];
+    /* 6EB4 */ s32 unk6EB4;
+    /* 6EB8 */ s32 unk6EB8;
+    /* 6EBC */ s32 unk6EBC;
+    /* 6EC0 */ u8 pad6EC0[0x4];
+    /* 6EC4 */ s32 unk6EC4;
+    /* 6EC8 */ s32 unk6EC8;
+    /* 6ECC */ s32 unk6ECC;
+    /* 6ED0 */ s32 unk6ED0;
+    /* 6ED4 */ s32 unk6ED4;
+    /* 6ED8 */ s32 unk6ED8;
+    /* 6EDC */ s32 unk6EDC;
+    /* 6EE0 */ s32 unk6EE0;
+    /* 6EE4 */ s32 unk6EE4;
+    /* 6EE8 */ s32 unk6EE8;
+    /* 6EEC */ s32 unk6EEC;
+    /* 6EF0 */ u8 pad6EF0[0x4];
+    /* 6EF4 */ s32 unk6EF4;
+    /* 6EF8 */ s32 unk6EF8;
+    /* 6EFC */ s32 unk6EFC;
+    /* 6F00 */ u8 pad6F00[0x4];
+    /* 6F04 */ s32 unk6F04;
+    /* 6F08 */ s32 unk6F08;
+    /* 6F0C */ s32 unk6F0C;
+    /* 6F10 */ s32 unk6F10;
+    /* 6F14 */ s32 unk6F14;
+    /* 6F18 */ s32 unk6F18;
+    /* 6F1C */ s32 unk6F1C;
+    /* 6F20 */ s32 unk6F20;
+    /* 6F24 */ s32 unk6F24;
+    /* 6F28 */ s32 unk6F28;
+    /* 6F2C */ s32 unk6F2C;
+} RulesMenu;
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void *fn_1_7565D0(void *arg0, s32 arg1) {
@@ -630,12 +684,12 @@ extern "C" void *fn_1_7565D0(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
         *(void **)self = ((u8 *)lbl_1_data_168DB4);
-        VDelObj75CB *p = *(VDelObj75CB **)(self + 0x2CD0);
+        VDelObj75CB *p = ((VDelObj75CB *)((RulesMenu *)self)->unk2CD0);
         if (p != 0) {
             if (p != 0) {
                 p->vf08(1);
             }
-            *(VDelObj75CB **)(self + 0x2CD0) = 0;
+            *(VDelObj75CB **)((u8 *)&((RulesMenu *)self)->unk2CD0) = 0;
         }
         for (i = 0, off = 0; i < 16; i++, off += 4) {
             VDelObj75CB *q = *(VDelObj75CB **)(self + off + 0x2CD4);
@@ -646,22 +700,22 @@ extern "C" void *fn_1_7565D0(void *arg0, s32 arg1) {
                 *(VDelObj75CB **)(self + (u32)off + 0x2CD4) = 0;
             }
         }
-        VDelObj75CB *r = *(VDelObj75CB **)(self + 0x6E24);
+        VDelObj75CB *r = ((VDelObj75CB *)((RulesMenu *)self)->unk6E24);
         if (r != 0) {
             if (r != 0) {
                 r->vf08(1);
             }
-            *(VDelObj75CB **)(self + 0x6E24) = 0;
+            *(VDelObj75CB **)((u8 *)&((RulesMenu *)self)->unk6E24) = 0;
         }
-        Slide_Destroy(self + 0x6E30, -1);
-        __destroy_arr(self + 0x5E20, (void *)Picture_Destroy, 0x100, 0x10);
-        __destroy_arr(self + 0x4B20, (void *)Picture_Destroy, 0x100, 0x13);
-        __destroy_arr(self + 0x3D20, (void *)Pane_Destroy, 0xE0, 0x10);
-        __destroy_arr(self + 0x2D20, (void *)Picture_Destroy, 0x100, 0x10);
-        Picture_Destroy(self + 0x2BD0, -1);
-        Pane_Destroy(self + 0x2AF0, -1);
-        Pane_Destroy(self + 0x2A10, -1);
-        ListCursor_Destroy(self + 0x2940, -1);
+        Slide_Destroy(((RulesMenu *)self)->obj6E30, -1);
+        __destroy_arr(((RulesMenu *)self)->obj5E20, (void *)Picture_Destroy, 0x100, 0x10);
+        __destroy_arr(((RulesMenu *)self)->obj4B20, (void *)Picture_Destroy, 0x100, 0x13);
+        __destroy_arr(((RulesMenu *)self)->obj3D20, (void *)Pane_Destroy, 0xE0, 0x10);
+        __destroy_arr(((RulesMenu *)self)->obj2D20, (void *)Picture_Destroy, 0x100, 0x10);
+        Picture_Destroy(((RulesMenu *)self)->obj2BD0, -1);
+        Pane_Destroy(((RulesMenu *)self)->obj2AF0, -1);
+        Pane_Destroy(((RulesMenu *)self)->obj2A10, -1);
+        ListCursor_Destroy(((RulesMenu *)self)->obj2940, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -910,32 +964,32 @@ extern "C" void fn_1_756810(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_1_75706C(u8 *arg0) {
-    (*(VDelObj75CB **)(arg0 + 0x6E24))->vf10(1);
+    (((VDelObj75CB *)((RulesMenu *)arg0)->unk6E24))->vf10(1);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_1_757084(u8 *arg0) {
-    (*(VDelObj75CB **)(arg0 + 0x6E24))->vf10(0);
+    (((VDelObj75CB *)((RulesMenu *)arg0)->unk6E24))->vf10(0);
 }
 
 #pragma cplusplus reset
 void fn_1_75709C(char *arg0) {
-    switch (*(int *)(arg0 + 0x29AC)) {
+    switch (((RulesMenu *)arg0)->unk29AC) {
     case 0:
         fn_1_757A50(arg0);
-        if (fn_1_757CC0(arg0) == 0 || (*(int *)(arg0 + 0x293C) != 1 && *(int *)(arg0 + 0x293C) != 0)) {
+        if (fn_1_757CC0(arg0) == 0 || (((RulesMenu *)arg0)->unk293C != 1 && ((RulesMenu *)arg0)->unk293C != 0)) {
             Screen_SetState(arg0, 7);
         } else {
-            *(int *)(arg0 + 0x29AC) = 1;
+            ((RulesMenu *)arg0)->unk29AC = 1;
         }
         break;
     case 1:
-        MainSavePort_StartWrite(*(int *)(arg0 + 0x6E28), 3, gGameState + 0x150, 4);
-        *(int *)(arg0 + 0x29AC) = 2;
+        MainSavePort_StartWrite(((RulesMenu *)arg0)->unk6E28, 3, &((GameState *)gGameState)->rules2, 4);
+        ((RulesMenu *)arg0)->unk29AC = 2;
         break;
     case 2:
-        if (SavePort_IsBusy(*(int *)(arg0 + 0x6E28)) == 0) {
+        if (SavePort_IsBusy(((RulesMenu *)arg0)->unk6E28) == 0) {
             Screen_SetState(arg0, 7);
         }
         break;
@@ -1068,11 +1122,11 @@ extern "C" void RulesMenu_Build(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_1_757964(u8 *arg0) {
-    f32 y = Pane_GetY(arg0 + 0x2AF0);
-    f32 product = 36.0f * ListCursor_GetFirstRow(arg0 + 0x2940);
+    f32 y = Pane_GetY(((RulesMenu *)arg0)->obj2AF0);
+    f32 product = 36.0f * ListCursor_GetFirstRow(((RulesMenu *)arg0)->obj2940);
     f32 v = -y - product;
     if (v) {
-        ((Obj757964 *)(arg0 + 0x6E30))->vf28();
+        ((Obj757964 *)(((RulesMenu *)arg0)->obj6E30))->vf28();
         ((Obj757964 *)(arg0 + 0x6E30))->vf10(8, 0.0f, v);
         ((Obj757964 *)(arg0 + 0x6E30))->vf18(arg0 + 0x2AF0);
         arg0[0x6F30] = 1;
@@ -1117,13 +1171,13 @@ void fn_1_757A50(void *arg0) {
 }
 
 int fn_1_757CC0(u8 *p) {
-    if (*(s32 *)(p + 0x293C) == 1) {
-        if ( *(s32 *)(p + 0x6f08) != *(s32 *)(p + 0x6ec8) || *(s32 *)(p + 0x6f18) != *(s32 *)(p + 0x6ed8) || *(s32 *)(p + 0x6f20) != *(s32 *)(p + 0x6ee0) || *(s32 *)(p + 0x6ef4) != *(s32 *)(p + 0x6eb4) || *(s32 *)(p + 0x6efc) != *(s32 *)(p + 0x6ebc) || *(s32 *)(p + 0x6f04) != *(s32 *)(p + 0x6ec4) || *(s32 *)(p + 0x6f14) != *(s32 *)(p + 0x6ed4) || *(s32 *)(p + 0x6f0c) != *(s32 *)(p + 0x6ecc) || *(s32 *)(p + 0x6f10) != *(s32 *)(p + 0x6ed0) || *(s32 *)(p + 0x6f2c) != *(s32 *)(p + 0x6eec) || *(s32 *)(p + 0x6f28) != *(s32 *)(p + 0x6ee8) || *(s32 *)(p + 0x6f1c) != *(s32 *)(p + 0x6edc) || *(s32 *)(p + 0x6f24) != *(s32 *)(p + 0x6ee4)) {
+    if (((s32)((RulesMenu *)p)->unk293C) == 1) {
+        if ( ((RulesMenu *)p)->unk6F08 != ((RulesMenu *)p)->unk6EC8 || ((RulesMenu *)p)->unk6F18 != ((RulesMenu *)p)->unk6ED8 || ((RulesMenu *)p)->unk6F20 != ((RulesMenu *)p)->unk6EE0 || ((RulesMenu *)p)->unk6EF4 != ((RulesMenu *)p)->unk6EB4 || ((RulesMenu *)p)->unk6EFC != ((RulesMenu *)p)->unk6EBC || ((RulesMenu *)p)->unk6F04 != ((RulesMenu *)p)->unk6EC4 || ((RulesMenu *)p)->unk6F14 != ((RulesMenu *)p)->unk6ED4 || ((RulesMenu *)p)->unk6F0C != ((RulesMenu *)p)->unk6ECC || ((RulesMenu *)p)->unk6F10 != ((RulesMenu *)p)->unk6ED0 || ((RulesMenu *)p)->unk6F2C != ((RulesMenu *)p)->unk6EEC || ((RulesMenu *)p)->unk6F28 != ((RulesMenu *)p)->unk6EE8 || ((RulesMenu *)p)->unk6F1C != ((RulesMenu *)p)->unk6EDC || ((RulesMenu *)p)->unk6F24 != ((RulesMenu *)p)->unk6EE4) {
             return 1;
         }
         return 0;
     } else {
-        if (*(s32 *)(p + 0x6ef8) != *(s32 *)(p + 0x6eb8) ||  *(s32 *)(p + 0x6f08) != *(s32 *)(p + 0x6ec8) || *(s32 *)(p + 0x6f18) != *(s32 *)(p + 0x6ed8) || *(s32 *)(p + 0x6f20) != *(s32 *)(p + 0x6ee0) || *(s32 *)(p + 0x6ef4) != *(s32 *)(p + 0x6eb4) || *(s32 *)(p + 0x6efc) != *(s32 *)(p + 0x6ebc) || *(s32 *)(p + 0x6f04) != *(s32 *)(p + 0x6ec4) || *(s32 *)(p + 0x6f14) != *(s32 *)(p + 0x6ed4) || *(s32 *)(p + 0x6f0c) != *(s32 *)(p + 0x6ecc) || *(s32 *)(p + 0x6f10) != *(s32 *)(p + 0x6ed0) || *(s32 *)(p + 0x6f2c) != *(s32 *)(p + 0x6eec) || *(s32 *)(p + 0x6f28) != *(s32 *)(p + 0x6ee8) || *(s32 *)(p + 0x6f1c) != *(s32 *)(p + 0x6edc) || *(s32 *)(p + 0x6f24) != *(s32 *)(p + 0x6ee4)) {
+        if (((RulesMenu *)p)->unk6EF8 != ((RulesMenu *)p)->unk6EB8 ||  ((RulesMenu *)p)->unk6F08 != ((RulesMenu *)p)->unk6EC8 || ((RulesMenu *)p)->unk6F18 != ((RulesMenu *)p)->unk6ED8 || ((RulesMenu *)p)->unk6F20 != ((RulesMenu *)p)->unk6EE0 || ((RulesMenu *)p)->unk6EF4 != ((RulesMenu *)p)->unk6EB4 || ((RulesMenu *)p)->unk6EFC != ((RulesMenu *)p)->unk6EBC || ((RulesMenu *)p)->unk6F04 != ((RulesMenu *)p)->unk6EC4 || ((RulesMenu *)p)->unk6F14 != ((RulesMenu *)p)->unk6ED4 || ((RulesMenu *)p)->unk6F0C != ((RulesMenu *)p)->unk6ECC || ((RulesMenu *)p)->unk6F10 != ((RulesMenu *)p)->unk6ED0 || ((RulesMenu *)p)->unk6F2C != ((RulesMenu *)p)->unk6EEC || ((RulesMenu *)p)->unk6F28 != ((RulesMenu *)p)->unk6EE8 || ((RulesMenu *)p)->unk6F1C != ((RulesMenu *)p)->unk6EDC || ((RulesMenu *)p)->unk6F24 != ((RulesMenu *)p)->unk6EE4) {
             return 1;
         }
         return 0;
@@ -1205,7 +1259,7 @@ void fn_1_7580E8(s32 arg0) {
 
 extern void *memcpy(void *, const void *, u32);
 void fn_1_758334(void *arg0) {
-    memcpy(gGameState + 0x150, arg0, 4);
+    memcpy(&((GameState *)gGameState)->rules2, arg0, 4);
 }
 
 const u8 lbl_1_rodata_48370[136] = { /* Play against the computer.\nUse this mode to brush up your skills! */

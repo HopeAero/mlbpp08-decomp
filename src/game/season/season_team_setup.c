@@ -1,5 +1,8 @@
 /* SeasonTeamSetupList, SeasonSetup and SeasonTeamSetupSort. Code from 0x69D844 to 0x69F64C of ovl_main. */
 #include "common.h"
+#include "game/roster/block_list.h"
+#include "game/roster/offset_of.h"
+#include "game/season/season_setup_data.h"
 #include "game/season/types.h"
 #include "engine/memory.h"
 #include "pair.h"
@@ -123,18 +126,18 @@ void* SeasonSetup_Get(void) { return gSeasonSetup[0]; }
 
 /* Initializes season setup and its three team lists. */
 void *SeasonSetup_Init(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_15F95C);
-    *(u32 *)((u8 *)arg0 + 0x104) = 0;
-    *(u32 *)((u8 *)arg0 + 0x108) = 0;
-    *(u32 *)((u8 *)arg0 + 0x10C) = 0;
-    *((u8 *)arg0 + 0x110) = 0;
-    *((u8 *)arg0 + 0x111) = 0;
-    *((u8 *)arg0 + 0x112) = 0;
-    *((u8 *)arg0 + 0x114) = 0;
-    SeasonTeamSetupList_InitStorage((u8 *)arg0 + 0x11C);
-    SeasonTeamSetupList_InitStorage((u8 *)arg0 + 0xA3C);
-    SeasonTeamSetupList_InitStorage((u8 *)arg0 + 0x135C);
-    memset((u8 *)arg0 + 4, 0, 0x80);
+    ((SeasonSetup *)arg0)->vtable = ((u8 *)lbl_1_data_15F95C);
+    *(u32 *)&((SeasonSetup *)arg0)->unk104 = 0;
+    ((SeasonSetup *)arg0)->unk108 = 0;
+    ((SeasonSetup *)arg0)->unk10C = 0;
+    *(((SeasonSetup *)arg0)->obj110) = 0;
+    *((u8 *)&((SeasonSetup *)arg0)->unk111) = 0;
+    *(((SeasonSetup *)arg0)->obj112) = 0;
+    *(((SeasonSetup *)arg0)->obj114) = 0;
+    SeasonTeamSetupList_InitStorage(((SeasonSetup *)arg0)->obj11C);
+    SeasonTeamSetupList_InitStorage(((SeasonSetup *)arg0)->objA3C);
+    SeasonTeamSetupList_InitStorage(((SeasonSetup *)arg0)->obj135C);
+    memset((u8 *)((SeasonSetup *)arg0)->unk4, 0, 0x80);
     return arg0;
 }
 
@@ -174,9 +177,9 @@ void *SeasonTeamSetupList_DestroyStorage(register void *arg0, register int arg1)
 /* Destroys the three team lists owned by season setup. */
 void *SeasonSetup_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        SeasonTeamSetupList_DestroyStorage((u8 *)arg0 + 0x135c, -1);
-        SeasonTeamSetupList_DestroyStorage((u8 *)arg0 + 0xa3c, -1);
-        SeasonTeamSetupList_DestroyStorage((u8 *)arg0 + 0x11c, -1);
+        SeasonTeamSetupList_DestroyStorage(((SeasonSetup *)arg0)->obj135C, -1);
+        SeasonTeamSetupList_DestroyStorage(((SeasonSetup *)arg0)->objA3C, -1);
+        SeasonTeamSetupList_DestroyStorage(((SeasonSetup *)arg0)->obj11C, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -186,8 +189,8 @@ void *SeasonSetup_Destroy(void *arg0, int arg1) {
 
 /* Stores the expansion options and rebuilds the setup lists. */
 void SeasonSetup_SetExpansionOptions(u8 *arg0, s32 arg1, s32 arg2) {
-    arg0[0x110] = arg2;
-    arg0[0x113] = arg1;
+    ((SeasonSetup *)arg0)->obj110[0] = arg2;
+    ((SeasonSetup *)arg0)->obj112[1] = arg1;
     SeasonSetup_RebuildTeamLists(arg0);
 }
 
@@ -197,17 +200,17 @@ extern void SeasonSetup_StageExpansionTeam(void *, s32, s32, s32, s32);
 /* Rebuilds the working and saved team lists from divisions and expansion settings. */
 void SeasonSetup_RebuildTeamLists(void *arg0) {
     u8 *p = arg0;
-    fn_1_69DB6C(p + 0x11C);
-    fn_1_69DB6C(p + 0xA3C);
-    fn_1_69DB6C(p + 0x135C);
-    *(s32 *)(p + 0x104) = p[0x113] ? 0x20 : 0x1E;
+    fn_1_69DB6C(((SeasonSetup *)p)->obj11C);
+    fn_1_69DB6C(((SeasonSetup *)p)->objA3C);
+    fn_1_69DB6C(((SeasonSetup *)p)->obj135C);
+    ((SeasonSetup *)p)->unk104 = ((SeasonSetup *)p)->obj112[1] ? 0x20 : 0x1E;
     SeasonSetup_LoadDivisionClubs(p, 0, 0);
     SeasonSetup_LoadDivisionClubs(p, 0, 1);
-    if (p[0x113]) {
+    if (((SeasonSetup *)p)->obj112[1]) {
         SeasonSetup_StageExpansionTeam(p, 0x41, 0x1E, 0, 1);
     }
     SeasonSetup_LoadDivisionClubs(p, 0, 2);
-    if (p[0x113]) {
+    if (((SeasonSetup *)p)->obj112[1]) {
         SeasonSetup_StageExpansionTeam(p, 0x42, 0x1F, 0, 2);
     }
     SeasonSetup_LoadDivisionClubs(p, 1, 0);
@@ -235,10 +238,10 @@ void SeasonSetup_LoadDivisionClubs(u8 *arg0, s32 arg1, s32 arg2) {
         buf[0] = *p;
         buf[2] = arg1;
         buf[3] = arg2;
-        buf[8] = *(s32 *)(arg0 + *p * 4);
-        SeasonTeamSetupList_AddRow(arg0 + 0x11C, buf);
-        SeasonTeamSetupList_AddRow(arg0 + 0xA3C, buf);
-        SeasonTeamSetupList_AddRow(arg0 + 0x135C, buf);
+        buf[8] = *(s32 *)((u8 *)&((SeasonSetup *)arg0)->vtable + *p * 4);
+        SeasonTeamSetupList_AddRow(arg0 + OFFSET_OF(SeasonSetup, obj11C), buf);
+        SeasonTeamSetupList_AddRow(arg0 + OFFSET_OF(SeasonSetup, objA3C), buf);
+        SeasonTeamSetupList_AddRow(arg0 + OFFSET_OF(SeasonSetup, obj135C), buf);
     }
 }
 
@@ -257,9 +260,9 @@ void SeasonSetup_StageExpansionTeam(void *arg0, s32 arg1, s32 arg2, s32 arg3, s3
     buf[3] = arg4;
     Season_GetPlaceRecord(arg2);
     buf[4] = fn_1_2B9FAC();
-    SeasonTeamSetupList_AddRow((u8 *)arg0 + 0x11C, buf);
-    SeasonTeamSetupList_AddRow((u8 *)arg0 + 0xA3C, buf);
-    SeasonTeamSetupList_AddRow((u8 *)arg0 + 0x135C, buf);
+    SeasonTeamSetupList_AddRow(((SeasonSetup *)arg0)->obj11C, buf);
+    SeasonTeamSetupList_AddRow(((SeasonSetup *)arg0)->objA3C, buf);
+    SeasonTeamSetupList_AddRow(((SeasonSetup *)arg0)->obj135C, buf);
 }
 
 void SeasonSetup_CalcTeamPayrolls(u8 *arg0) {
@@ -267,8 +270,8 @@ void SeasonSetup_CalcTeamPayrolls(u8 *arg0) {
     int i;
     int j;
     int n;
-    if (arg0[0x114] == 0) {
-        p = (int *)(arg0 + 4);
+    if (((SeasonSetup *)arg0)->obj114[0] == 0) {
+        p = (int *)((SeasonSetup *)arg0)->unk4;
         for (i = 1; i <= 30; i++) {
             n = Roster_CountTeamPlayers((u8)i);
             for (j = 0; j < n; j++) {
@@ -280,8 +283,8 @@ void SeasonSetup_CalcTeamPayrolls(u8 *arg0) {
             }
             p++;
         }
-        SeasonTeamSetupSort_SortKeys(arg0 + 0x84, arg0 + 0xfc);
-        arg0[0x114] = 1;
+        SeasonTeamSetupSort_SortKeys(((SeasonSetup *)arg0)->obj84, ((SeasonSetup *)arg0)->objFC);
+        ((SeasonSetup *)arg0)->obj114[0] = 1;
     }
 }
 
@@ -592,7 +595,7 @@ void SeasonSetup_RankSetupTeams(u8 *arg0) {
     s32 count;
     s32 i;
     SeasonTeamSetupList_InitStorage(buf);
-    SeasonTeamSetupList_Assign(buf, arg0 + 0x11C);
+    SeasonTeamSetupList_Assign(buf, ((SeasonSetup *)arg0)->obj11C);
     count = 0;
     for (i = 0; i < 32; i++) {
         for (SeasonTeamSetupList_CursorBegin(&it, (s32)buf); (SeasonTeamSetupList_CursorEnd(&end, (int *)buf), SeasonTeamSetupList_CursorNotEqual(&it, &end)); SeasonTeamSetupList_CursorAdvance((s32 *)&it)) {
@@ -615,8 +618,8 @@ void SeasonSetup_SortTeamsByPayroll(u8 *arg0) {
     s32 count;
     s32 i;
     SeasonTeamSetupList_InitStorage(buf);
-    SeasonTeamSetupList_Assign(buf, arg0 + 0x11C);
-    p = (s32 *)(arg0 + 0x7C);
+    SeasonTeamSetupList_Assign(buf, ((SeasonSetup *)arg0)->obj11C);
+    p = (s32 *)((SeasonSetup *)arg0)->obj7C;
     count = 0;
     for (i = 31; i >= 0; i--, p--) {
         for (SeasonTeamSetupList_CursorBegin(&it, (s32)buf); (SeasonTeamSetupList_CursorEnd(&end, (int *)buf), SeasonTeamSetupList_CursorNotEqual(&it, &end)); SeasonTeamSetupList_CursorAdvance((s32 *)&it)) {
@@ -661,8 +664,8 @@ int SeasonTeamSetupList_RangeMatchesRows(void *it, void *end, s32 *arg2);
 int SeasonSetup_MatchesBaselineTeams(u8 *arg0, s32 *arg1) {
     D7CF0_Pair begin;
     D7CF0_Pair end;
-    SeasonTeamSetupList_CursorEnd(&end, (int *)(arg0 + 0xA3C));
-    SeasonTeamSetupList_CursorBegin(&begin, (s32)(arg0 + 0xA3C));
+    SeasonTeamSetupList_CursorEnd(&end, (int *)((SeasonSetup *)arg0)->objA3C);
+    SeasonTeamSetupList_CursorBegin(&begin, (s32)((u8 *)&((SeasonSetup *)arg0)->vtable + OFFSET_OF(SeasonSetup, objA3C)));
     return SeasonTeamSetupList_RangeMatchesRows(&begin, &end, arg1);
 }
 
@@ -696,9 +699,9 @@ void SeasonSetup_RestoreDefaultTeamList(u8 *arg0) {
     D7CF0_Pair c;
     D7CF0_Pair b;
     D7CF0_Pair a;
-    SeasonTeamSetupList_CursorBegin(&a, (s32)(arg0 + 0x11C));
-    SeasonTeamSetupList_CursorEnd(&b, (int *)(arg0 + 0xA3C));
-    SeasonTeamSetupList_CursorBegin(&c, (s32)(arg0 + 0xA3C));
+    SeasonTeamSetupList_CursorBegin(&a, (s32)(((SeasonSetup *)arg0)->obj11C));
+    SeasonTeamSetupList_CursorEnd(&b, (int *)((SeasonSetup *)arg0)->objA3C);
+    SeasonTeamSetupList_CursorBegin(&c, (s32)((u8 *)&((SeasonSetup *)arg0)->vtable + OFFSET_OF(SeasonSetup, objA3C)));
     SeasonTeamSetupList_CopyRange(&res, &c, &b, &a);
 }
 #pragma dont_inline reset
@@ -711,7 +714,7 @@ void SeasonSetup_WriteTeamEntry(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     p->c = arg4;
     p->d = 0;
     if ((u32)(arg2 - 1) <= 29) {
-        p->e = *(s32 *)(arg0 + (arg2 - 1) * 4 + 4);
+        p->e = *(s32 *)((u8 *)((SeasonSetup *)arg0)->unk4 + (arg2 - 1) * 4);
     }
 }
 
@@ -744,9 +747,9 @@ void *SeasonSetup_FindTeamEntryByCode(u8 *arg0, s32 arg1) {
     D7CF0_Pair begin;
     D7CF0_Pair end;
     SeasonTeamSetupList_CursorClear(&it);
-    SeasonTeamSetupList_CursorBegin(&begin, (s32)(arg0 + 0x11C));
+    SeasonTeamSetupList_CursorBegin(&begin, (s32)(((SeasonSetup *)arg0)->obj11C));
     SeasonTeamSetupList_CopySearchCursor(&it, &begin);
-    for (; (SeasonTeamSetupList_CursorEnd(&end, (int *)(arg0 + 0x11C)), SeasonTeamSetupList_CursorNotEqual(&it, &end)); SeasonTeamSetupList_CursorAdvance((s32 *)&it)) {
+    for (; (SeasonTeamSetupList_CursorEnd(&end, (int *)(arg0 + OFFSET_OF(SeasonSetup, obj11C))), SeasonTeamSetupList_CursorNotEqual(&it, &end)); SeasonTeamSetupList_CursorAdvance((s32 *)&it)) {
         if (arg1 == *(s32 *)SeasonTeamSetupList_CursorGet(&it)) break;
     }
     return SeasonTeamSetupList_CursorGet(&it);
@@ -767,7 +770,7 @@ void SeasonTeamSetupList_CopySearchCursor(void *arg0, void *arg1) {
 void *SeasonTeamSetupList_RowAt(void *arg0, u32 arg1);
 #pragma dont_inline on
 void *SeasonSetup_GetTeamEntry(u8 *arg0, u32 arg1) {
-    return SeasonTeamSetupList_RowAt(arg0 + 0x11c, arg1);
+    return SeasonTeamSetupList_RowAt(((SeasonSetup *)arg0)->obj11C, arg1);
 }
 #pragma dont_inline reset
 
@@ -778,7 +781,7 @@ void *SeasonTeamSetupList_RowAt(void *arg0, u32 arg1) {
 #pragma dont_inline reset
 
 void *SeasonSetup_GetUserTeamEntry(u8 *arg0) {
-    return SeasonSetup_GetTeamEntry(arg0, *(u32 *)(arg0 + 0x108));
+    return SeasonSetup_GetTeamEntry(arg0, ((SeasonSetup *)arg0)->unk108);
 }
 
 #pragma scheduling on
@@ -858,16 +861,16 @@ void SeasonSetup_MoveTeamToEnd(u8 *arg0, s32 arg1) {
     D7CF0_Pair cpy;
     int i;
     SeasonTeamEntry_Init(buf);
-    SeasonTeamSetupList_CursorBegin(&it, (s32)(arg0 + 0x11C));
-    for (i = 0; i < *(s32 *)(arg0 + 0x104); i++) {
+    SeasonTeamSetupList_CursorBegin(&it, (s32)(((SeasonSetup *)arg0)->obj11C));
+    for (i = 0; i < ((SeasonSetup *)arg0)->unk104; i++) {
         if (arg1 == *(s32 *)SeasonTeamSetupList_CursorGet(&it)) {
             CustomLeagueMenu_AssignTeamEntry(buf, SeasonTeamSetupList_CursorGet(&it));
-            SeasonTeamSetupList_EraseRow(&ret, arg0 + 0x11C, ((void *(*)(void *, void *))SeasonTeamSetupList_CursorCopy)(&cpy, &it));
+            SeasonTeamSetupList_EraseRow(&ret, (u8 *)&((SeasonSetup *)arg0)->vtable + OFFSET_OF(SeasonSetup, obj11C), ((void *(*)(void *, void *))SeasonTeamSetupList_CursorCopy)(&cpy, &it));
             break;
         }
         SeasonTeamSetupList_CursorAdvance((s32 *)&it);
     }
-    SeasonTeamSetupList_AddRow(arg0 + 0x11C, buf);
+    SeasonTeamSetupList_AddRow((u8 *)&((SeasonSetup *)arg0)->vtable + OFFSET_OF(SeasonSetup, obj11C), buf);
 }
 #pragma dont_inline reset
 #pragma scheduling off
@@ -921,7 +924,7 @@ void *SeasonTeamSetupList_DestroyBlockChain(void *, s32);
 /* Clears team setup list storage and optionally frees the list. */
 void *SeasonTeamSetupList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15F974);
+        *(void * *)&((SeasonTeamSetupList *)arg0)->unk0 = ((u8 *)lbl_1_data_15F974);
         SeasonTeamSetupList_ClearRows(arg0);
         *(int *)(((char *)((SeasonTeamSetupList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((SeasonTeamSetupList *)arg0)->unk18) = 0;
@@ -1015,8 +1018,8 @@ int SeasonTeamSetupList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((SeasonTeamSetupList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((SeasonTeamSetupList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((SeasonTeamSetupList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((SeasonTeamSetupList *)arg0)->obj10;
     *(void **)((char *)((SeasonTeamSetupList *)arg0)->unk18 + 4) = node;
     ((SeasonTeamSetupList *)arg0)->unk18 = node;
     ((SeasonTeamSetupList *)arg0)->unk8 += 1;
@@ -1046,9 +1049,9 @@ int SeasonTeamSetupList_DropLastBlock(void *arg0) {
 
 /* Initializes a linked block of 64 team setup records. */
 void *SeasonTeamSetupList_InitBlock(void *arg0) {
-    char *end = (char *)arg0 + 0x90c;
-    char *p = (char *)arg0 + 0xc;
-    *(void **)arg0 = ((u8 *)lbl_1_data_15F980);
+    char *end = (char *)arg0 + OFFSET_OF(SeasonTeamSetupList, obj90C);
+    char *p = (char *)arg0 + OFFSET_OF(SeasonTeamSetupList, unkC);
+    *(void * *)&((SeasonTeamSetupList *)arg0)->unk0 = ((u8 *)lbl_1_data_15F980);
     do {
         SeasonTeamEntry_Init(p);
         p += 0x24;
@@ -1063,7 +1066,7 @@ void *SeasonTeamSetupList_InitBlock(void *arg0) {
 extern "C" void *SeasonTeamSetupList_DestroyBlockChain(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         V69F32C *obj = *(V69F32C **)((u8 *)&((SeasonTeamSetupList *)arg0)->unk4);
-        *(void **)arg0 = ((u8 *)lbl_1_data_15F980);
+        *(void * *)&((SeasonTeamSetupList *)arg0)->unk0 = ((u8 *)lbl_1_data_15F980);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);

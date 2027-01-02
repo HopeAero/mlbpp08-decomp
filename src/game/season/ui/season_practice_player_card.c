@@ -1,5 +1,9 @@
 /* SeasonPracticeRoster, SeasonPracticePlayerCard and SeasonPracticeSavedList. Code from 0x6B6320 to 0x6B9E88 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/season_practice_entry_list_data.h"
+#include "game/season/ui/season_practice_pick_list_data.h"
+#include "game/roster/offset_of.h"
+#include "game/season/ui/season_practice_roster_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -321,24 +325,24 @@ extern "C" int SeasonPracticePitcherPageHolder_Get(int* arg0);
 extern "C" int SeasonPracticePitchesPageHolder_Get(int* arg0);
 extern "C" void SeasonPracticePlayerCard_Init(u8 *self, void *arg1) {
     NodeHolder_Set(((SeasonPracticePlayerCard *)self)->obj48, Node_AddChild(arg1));
-    NodeHolder_Set(((SeasonPracticePlayerCard *)self)->obj4C, Node_AddChild(NodeHolder_Get(self + 0x48)));
-    NodeHolder_Set(((SeasonPracticePlayerCard *)self)->obj50, Node_AddChild(NodeHolder_Get(self + 0x4c)));
-    SeasonOptionsTabHolder_Replace(((SeasonPracticePlayerCard *)self)->obj58, TabPanel_New(NodeHolder_Get(self + 0x50), 3, 0));
-    Pane_SetRoot((void *)SeasonOptionsTabHolder_Get(self + 0x58), 0);
-    SeasonHelpArrows_SetButtonPositions((void *)SeasonOptionsTabHolder_Get(self + 0x58), FILE_season_practice, (s32 *)barPos6B65DC);
-    PageArrows_MoveIconsToLayout((void *)SeasonOptionsTabHolder_Get(self + 0x58), FILE_season_practice, (s32 *)cursorPos6B65DC);
-    TabPanel_SetAllTabTexts((void *)SeasonOptionsTabHolder_Get(self + 0x58), 0x13a, digitTex6B65DC, 3);
-    SeasonHelpArrows_SetButtonPair((void *)SeasonOptionsTabHolder_Get(self + 0x58), 1);
+    NodeHolder_Set(((SeasonPracticePlayerCard *)self)->obj4C, Node_AddChild(NodeHolder_Get(self + OFFSET_OF(SeasonPracticePlayerCard, obj48))));
+    NodeHolder_Set(((SeasonPracticePlayerCard *)self)->obj50, Node_AddChild(NodeHolder_Get(self + OFFSET_OF(SeasonPracticePlayerCard, obj4C))));
+    SeasonOptionsTabHolder_Replace(((SeasonPracticePlayerCard *)self)->obj58, TabPanel_New(NodeHolder_Get(self + OFFSET_OF(SeasonPracticePlayerCard, obj50)), 3, 0));
+    Pane_SetRoot((void *)SeasonOptionsTabHolder_Get(self + OFFSET_OF(SeasonPracticePlayerCard, obj58)), 0);
+    SeasonHelpArrows_SetButtonPositions((void *)SeasonOptionsTabHolder_Get(self + OFFSET_OF(SeasonPracticePlayerCard, obj58)), FILE_season_practice, (s32 *)barPos6B65DC);
+    PageArrows_MoveIconsToLayout((void *)SeasonOptionsTabHolder_Get(self + OFFSET_OF(SeasonPracticePlayerCard, obj58)), FILE_season_practice, (s32 *)cursorPos6B65DC);
+    TabPanel_SetAllTabTexts((void *)SeasonOptionsTabHolder_Get(self + OFFSET_OF(SeasonPracticePlayerCard, obj58)), 0x13a, digitTex6B65DC, 3);
+    SeasonHelpArrows_SetButtonPair((void *)SeasonOptionsTabHolder_Get(self + OFFSET_OF(SeasonPracticePlayerCard, obj58)), 1);
     ((SeasonPracticePlayerCard *)self)->unk80 = 0.0f;
     ((SeasonPracticePlayerCard *)self)->unk84 = 150.0f;
-    SeasonPracticeFielderPageHolder_Set((VObjDel44E4D4 **)(((SeasonPracticePlayerCard *)self)->obj5C), (VObjDel44E4D4 *)SeasonPracticeFielderPage_New(NodeHolder_Get(self + 0x50)));
-    SeasonPracticePitcherPageHolder_Set((VObjDel44E4D4 **)(((SeasonPracticePlayerCard *)self)->obj60), (VObjDel44E4D4 *)SeasonPracticePitcherPage_New(NodeHolder_Get(self + 0x50)));
-    SeasonPracticePitchesPageHolder_Set((VObjDel44E4D4 **)(((SeasonPracticePlayerCard *)self)->obj64), (VObjDel44E4D4 *)SeasonPracticePitchesPage_New(NodeHolder_Get(self + 0x50)));
-    SeasonFriendshipChartHolder_Set((VObjDel44E4D4 **)(((SeasonPracticePlayerCard *)self)->obj54), (VObjDel44E4D4 *)SeasonFriendshipChart_New(NodeHolder_Get(self + 0x4c)));
-    ((V6B65DC *)SeasonFriendshipChartHolder_Access(self + 0x54))->f10(0);
-    ((SeasonPracticePlayerCard *)self)->unk44 = SeasonPracticeFielderPageHolder_Get((int *)(self + 0x5c));
-    ((SeasonPracticePlayerCard *)self)->unk3C = SeasonPracticePitcherPageHolder_Get((int *)(self + 0x60));
-    ((SeasonPracticePlayerCard *)self)->unk40 = SeasonPracticePitchesPageHolder_Get((int *)(self + 0x64));
+    SeasonPracticeFielderPageHolder_Set((VObjDel44E4D4 **)(((SeasonPracticePlayerCard *)self)->obj5C), (VObjDel44E4D4 *)SeasonPracticeFielderPage_New(NodeHolder_Get(self + OFFSET_OF(SeasonPracticePlayerCard, obj50))));
+    SeasonPracticePitcherPageHolder_Set((VObjDel44E4D4 **)(((SeasonPracticePlayerCard *)self)->obj60), (VObjDel44E4D4 *)SeasonPracticePitcherPage_New(NodeHolder_Get(self + OFFSET_OF(SeasonPracticePlayerCard, obj50))));
+    SeasonPracticePitchesPageHolder_Set((VObjDel44E4D4 **)(((SeasonPracticePlayerCard *)self)->obj64), (VObjDel44E4D4 *)SeasonPracticePitchesPage_New(NodeHolder_Get(self + OFFSET_OF(SeasonPracticePlayerCard, obj50))));
+    SeasonFriendshipChartHolder_Set((VObjDel44E4D4 **)(((SeasonPracticePlayerCard *)self)->obj54), (VObjDel44E4D4 *)SeasonFriendshipChart_New(NodeHolder_Get(self + OFFSET_OF(SeasonPracticePlayerCard, obj4C))));
+    ((V6B65DC *)SeasonFriendshipChartHolder_Access(self + OFFSET_OF(SeasonPracticePlayerCard, obj54)))->f10(0);
+    ((SeasonPracticePlayerCard *)self)->unk44 = SeasonPracticeFielderPageHolder_Get((int *)(self + OFFSET_OF(SeasonPracticePlayerCard, obj5C)));
+    ((SeasonPracticePlayerCard *)self)->unk3C = SeasonPracticePitcherPageHolder_Get((int *)(self + OFFSET_OF(SeasonPracticePlayerCard, obj60)));
+    ((SeasonPracticePlayerCard *)self)->unk40 = SeasonPracticePitchesPageHolder_Get((int *)(self + OFFSET_OF(SeasonPracticePlayerCard, obj64)));
     void *p = Memory_New(0x80);
     if (p != 0) p = Slide_Create(p);
     fn_1_D8AA4(((SeasonPracticePlayerCard *)self)->obj68, p);
@@ -395,7 +399,7 @@ public:
 };
 typedef struct Vec6B69B0 { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6B69B0;
 extern "C" void SeasonPracticePlayerCard_StepSlide(u8 *arg0) {
-    if (fn_1_D8A78(((SeasonPracticePlayerCard *)arg0)->obj68)->v1C() == 0 || fn_1_D8A78(arg0 + 0x68)->v2C() != 0) {
+    if (fn_1_D8A78(((SeasonPracticePlayerCard *)arg0)->obj68)->v1C() == 0 || fn_1_D8A78(arg0 + OFFSET_OF(SeasonPracticePlayerCard, obj68))->v2C() != 0) {
         return;
     }
     if (((SeasonPracticePlayerCard *)arg0)->unk70 == 0) {
@@ -426,14 +430,14 @@ extern "C" void SeasonPracticePlayerCard_StartSlide(u8 *arg0, s32 arg1) {
         ((VObj6B69B0 *)fn_1_D8A78(((SeasonPracticePlayerCard *)arg0)->obj68))->v28();
         SeasonPracticePlayerCard_RefreshPages(arg0, 1);
         void *v = NodeHolder_Get(((SeasonPracticePlayerCard *)arg0)->obj4C);
-        ((VObj6B69B0 *)fn_1_D8A78(arg0 + 0x68))->v18(v);
+        ((VObj6B69B0 *)fn_1_D8A78(arg0 + OFFSET_OF(SeasonPracticePlayerCard, obj68)))->v18(v);
         if (((SeasonPracticePlayerCard *)arg0)->unk70 == 0) {
             Vec6B69B0 t;
-            Vec_Scale(&t, arg0 + 0x80, -1.0f);
-            Pane_SetPos(NodeHolder_Access(arg0 + 0x4C), &t);
-            ((VObj6B69B0 *)fn_1_D8A78(arg0 + 0x68))->v14(8, ((SeasonPracticePlayerCard *)arg0)->unk80, ((SeasonPracticePlayerCard *)arg0)->unk84);
+            Vec_Scale(&t, arg0 + OFFSET_OF(SeasonPracticePlayerCard, unk80), -1.0f);
+            Pane_SetPos(NodeHolder_Access(arg0 + OFFSET_OF(SeasonPracticePlayerCard, obj4C)), &t);
+            ((VObj6B69B0 *)fn_1_D8A78(arg0 + OFFSET_OF(SeasonPracticePlayerCard, obj68)))->v14(8, ((SeasonPracticePlayerCard *)arg0)->unk80, ((SeasonPracticePlayerCard *)arg0)->unk84);
         } else {
-            ((VObj6B69B0 *)fn_1_D8A78(arg0 + 0x68))->v14(8, -((SeasonPracticePlayerCard *)arg0)->unk80, -((SeasonPracticePlayerCard *)arg0)->unk84);
+            ((VObj6B69B0 *)fn_1_D8A78(arg0 + OFFSET_OF(SeasonPracticePlayerCard, obj68)))->v14(8, -((SeasonPracticePlayerCard *)arg0)->unk80, -((SeasonPracticePlayerCard *)arg0)->unk84);
         }
     }
 }
@@ -444,7 +448,7 @@ extern "C" void SeasonPracticePlayerCard_RefreshPages(u8 *arg0, s32 arg1) {
     u8 *p = arg0;
     s32 i;
     for (i = 0; i < 3; i++) {
-        if (i == PageArrows_GetIndex((void *)SeasonOptionsTabHolder_Get(arg0 + 0x58))) {
+        if (i == PageArrows_GetIndex((void *)SeasonOptionsTabHolder_Get(arg0 + OFFSET_OF(SeasonPracticePlayerCard, obj58)))) {
             (*(VObjB **)((u8 *)&((SeasonPracticePlayerCard *)p)->unk3C))->f10(1);
         } else {
             (*(VObjB **)((u8 *)&((SeasonPracticePlayerCard *)p)->unk3C))->f10(0);
@@ -552,22 +556,22 @@ void SeasonPracticePlayerCard_ShowPractice(u8 *self, s32 arg1) {
     GrowthIndexList_Begin(it, (s32)&v);
     for (; GrowthIndexList_End(end, &v), ((s32 (*)(s32 *, s32 *))GrowthIndexIter_NotEqual)(it, end); GrowthIndexIter_Next(it)) {
         switch (*(u32 *)GrowthIndexIter_Get(it)) {
-            case 0: SeasonPracticeFielderPage_StartArrow(SeasonPracticeFielderPageHolder_Access((int *)(self + 0x5c)), 0); break;
-            case 1: SeasonPracticeFielderPage_StartArrow(SeasonPracticeFielderPageHolder_Access((int *)(self + 0x5c)), 1); break;
-            case 2: SeasonPracticeFielderPage_StartArrow(SeasonPracticeFielderPageHolder_Access((int *)(self + 0x5c)), 2); break;
-            case 3: SeasonPracticeFielderPage_StartArrow(SeasonPracticeFielderPageHolder_Access((int *)(self + 0x5c)), 3); break;
-            case 4: SeasonPracticeFielderPage_StartArrow(SeasonPracticeFielderPageHolder_Access((int *)(self + 0x5c)), 4); break;
-            case 5: SeasonPracticeFielderPage_StartArrow(SeasonPracticeFielderPageHolder_Access((int *)(self + 0x5c)), 5); break;
-            case 6: SeasonPracticeFielderPage_StartArrow(SeasonPracticeFielderPageHolder_Access((int *)(self + 0x5c)), 6); break;
-            case 7: SeasonPracticePitcherPage_StartArrow((u8 *)SeasonPracticePitcherPageHolder_Access((int *)(self + 0x60)), 0); break;
-            case 8: SeasonPracticePitcherPage_StartArrow((u8 *)SeasonPracticePitcherPageHolder_Access((int *)(self + 0x60)), 2); break;
-            case 9: SeasonPracticePitcherPage_StartArrow((u8 *)SeasonPracticePitcherPageHolder_Access((int *)(self + 0x60)), 1); break;
+            case 0: SeasonPracticeFielderPage_StartArrow(SeasonPracticeFielderPageHolder_Access((int *)(self + OFFSET_OF(SeasonPracticePlayerCard, obj5C))), 0); break;
+            case 1: SeasonPracticeFielderPage_StartArrow(SeasonPracticeFielderPageHolder_Access((int *)(self + OFFSET_OF(SeasonPracticePlayerCard, obj5C))), 1); break;
+            case 2: SeasonPracticeFielderPage_StartArrow(SeasonPracticeFielderPageHolder_Access((int *)(self + OFFSET_OF(SeasonPracticePlayerCard, obj5C))), 2); break;
+            case 3: SeasonPracticeFielderPage_StartArrow(SeasonPracticeFielderPageHolder_Access((int *)(self + OFFSET_OF(SeasonPracticePlayerCard, obj5C))), 3); break;
+            case 4: SeasonPracticeFielderPage_StartArrow(SeasonPracticeFielderPageHolder_Access((int *)(self + OFFSET_OF(SeasonPracticePlayerCard, obj5C))), 4); break;
+            case 5: SeasonPracticeFielderPage_StartArrow(SeasonPracticeFielderPageHolder_Access((int *)(self + OFFSET_OF(SeasonPracticePlayerCard, obj5C))), 5); break;
+            case 6: SeasonPracticeFielderPage_StartArrow(SeasonPracticeFielderPageHolder_Access((int *)(self + OFFSET_OF(SeasonPracticePlayerCard, obj5C))), 6); break;
+            case 7: SeasonPracticePitcherPage_StartArrow((u8 *)SeasonPracticePitcherPageHolder_Access((int *)(self + OFFSET_OF(SeasonPracticePlayerCard, obj60))), 0); break;
+            case 8: SeasonPracticePitcherPage_StartArrow((u8 *)SeasonPracticePitcherPageHolder_Access((int *)(self + OFFSET_OF(SeasonPracticePlayerCard, obj60))), 2); break;
+            case 9: SeasonPracticePitcherPage_StartArrow((u8 *)SeasonPracticePitcherPageHolder_Access((int *)(self + OFFSET_OF(SeasonPracticePlayerCard, obj60))), 1); break;
         }
     }
     if (((s32 (*)())SeasonPractice_GetKind)(arg1) == 3) {
         s32 r = (s32)SeasonPractice_GetPitchType(arg1);
-        SeasonPracticePitcherPage_StartPitchArrow((u8 *)SeasonPracticePitcherPageHolder_Access((int *)(self + 0x60)), (u8)r);
-        SeasonPracticePitcherPage_StartPitchArrow((u8 *)SeasonPracticePitchesPageHolder_Access((int *)(self + 0x64)), (u8)r);
+        SeasonPracticePitcherPage_StartPitchArrow((u8 *)SeasonPracticePitcherPageHolder_Access((int *)(self + OFFSET_OF(SeasonPracticePlayerCard, obj60))), (u8)r);
+        SeasonPracticePitcherPage_StartPitchArrow((u8 *)SeasonPracticePitchesPageHolder_Access((int *)(self + OFFSET_OF(SeasonPracticePlayerCard, obj64))), (u8)r);
     }
     GrowthIndexList_Destroy(&v, -1);
 }
@@ -577,8 +581,12 @@ int GrowthIndexIter_NotEqual(void) {
     return !GrowthIndexIter_Equal();
 }
 
+typedef struct GrowthIndexIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+} GrowthIndexIter;
 int GrowthIndexIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((GrowthIndexIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -593,16 +601,16 @@ void GrowthIndexList_Begin(void *arg0, s32 arg1) {
 
 #pragma dont_inline on
 void GrowthIndexIter_Set(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((GrowthIndexIter *)arg0)->unk0 = arg1;
+    *(s32 *)&((GrowthIndexIter *)arg0)->unk4 = arg2;
 }
 #pragma dont_inline reset
 
 void *GrowthIndexIter_Get();
 void *GrowthIndexIter_Get(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((void *)((GrowthIndexIter *)arg0)->unk4);
+    register void *value = ((void *)((GrowthIndexIter *)base)->unk0);
     return (void *)GrowthIndexList_GetAt(field, (u32)value);
 }
 
@@ -626,7 +634,7 @@ s32 SeasonPracticePlayerCard_IsSliding(u8 *arg0) {
 }
 
 void SeasonPracticePlayerCard_SetMenu(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    *(s32 *)&((SeasonPracticePlayerCard *)arg0)->unk38 = arg1;
 }
 
 #pragma cplusplus on
@@ -796,39 +804,39 @@ void *SeasonPracticeRoster_Create(void *arg0) {
     u8 *p;
     u8 *end;
     u32 i;
-    *(void **)self = ((unsigned int *)lbl_1_data_161AA8);
-    *(u16 *)(self + 4) = 0;
-    __construct_array(self + 0x8, SeasonPracticeEntryList_Create, SeasonPracticeEntryList_Destroy, 0x18, 0xC);
-    __construct_array(self + 0x128, SeasonPracticeEntryList_Create, SeasonPracticeEntryList_Destroy, 0x18, 0x2C);
-    SeasonPracticePickList_Create(self + 0x548);
-    p = self + 0x668;
-    end = self + 0x674;
+    ((SeasonPracticeRoster *)self)->vtable = ((unsigned int *)lbl_1_data_161AA8);
+    ((SeasonPracticeRoster *)self)->unk4 = 0;
+    __construct_array(((SeasonPracticeRoster *)self)->obj8, SeasonPracticeEntryList_Create, SeasonPracticeEntryList_Destroy, 0x18, 0xC);
+    __construct_array(((SeasonPracticeRoster *)self)->obj128, SeasonPracticeEntryList_Create, SeasonPracticeEntryList_Destroy, 0x18, 0x2C);
+    SeasonPracticePickList_Create(((SeasonPracticeRoster *)self)->obj548);
+    p = ((SeasonPracticeRoster *)self)->obj668;
+    end = ((SeasonPracticeRoster *)self)->obj674;
     do {
         SeasonPracticeFullFlag_Clear((Flag6B7614 *)p);
         p += 1;
     } while (p < end);
     self[0x674] = 8;
-    self[0x675] = 0;
-    p = self + 0x678;
-    end = self + 0xBF8;
+    ((SeasonPracticeRoster *)self)->obj674[1] = 0;
+    p = ((SeasonPracticeRoster *)self)->obj678;
+    end = ((SeasonPracticeRoster *)self)->objBF8;
     do {
         SeasonPracticeEntry_Create(p);
         p += 0x20;
     } while (p < end);
     __construct_array(end, SeasonPracticeSavedList_Create, SeasonPracticeSavedList_Destroy, 0x34, 0xC);
     for (i = 0; i < 0x2C; i++) {
-        SeasonPracticeEntryList_Clear(self + (u8)i * 0x18 + 0x128);
+        SeasonPracticeEntryList_Clear((u8 *)&((SeasonPracticeRoster *)self)->vtable + (u8)i * 0x18 + OFFSET_OF(SeasonPracticeRoster, obj128));
     }
     for (i = 0; i < 0xC; i++) {
-        ((Flag6B7614 *)(self + (u8)i + 0x668))->flag = 0;
-        SeasonPracticeEntryList_Clear(self + (u8)i * 0x18 + 0x8);
+        ((Flag6B7614 *)(self + (u8)i + OFFSET_OF(SeasonPracticeRoster, obj668)))->flag = 0;
+        SeasonPracticeEntryList_Clear((u8 *)&((SeasonPracticeRoster *)self)->vtable + (u8)i * 0x18 + OFFSET_OF(SeasonPracticeRoster, obj8));
     }
     return arg0;
 }
 #pragma dont_inline reset
 
 void *SeasonPracticePickList_Create(void *arg0) {
-    *(void **)((char *)arg0 + 0x11C) = lbl_1_data_161AF0;
+    ((SeasonPracticePickList *)arg0)->unk11C = lbl_1_data_161AF0;
     SeasonPracticePickList_Init(arg0);
     return arg0;
 }
@@ -845,7 +853,7 @@ void *SeasonPracticePickList_Destroy(register void *arg0, register int arg1) {
 }
 
 typedef struct SeasonPracticeSavedList {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ void *unk4;
     /* 0008 */ void *unk8;
     /* 000C */ int unkC;
@@ -853,7 +861,7 @@ typedef struct SeasonPracticeSavedList {
     /* 0030 */ int unk30;
 } SeasonPracticeSavedList;
 void *SeasonPracticeSavedList_Create(void *arg0) {
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_161AB4);
+    ((SeasonPracticeSavedList *)arg0)->vtable = ((unsigned int *)lbl_1_data_161AB4);
     SeasonPracticeSavedList_CreateEnd((u8 *)&((SeasonPracticeSavedList *)arg0)->unk4);
     ((SeasonPracticeSavedList *)arg0)->unk30 = 0;
     return arg0;
@@ -866,14 +874,14 @@ void SeasonPracticeSavedList_CreateLinkBase(void *arg0);
 #pragma dont_inline on
 void *SeasonPracticeSavedList_CreateEnd(void *arg0) {
     SeasonPracticeSavedList_CreateLinkBase(arg0);
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_161AC0);
+    ((SeasonPracticeSavedList *)arg0)->vtable = ((unsigned int *)lbl_1_data_161AC0);
     SeasonPracticeEntry_Create((u8 *)&((SeasonPracticeSavedList *)arg0)->unkC);
     ((SeasonPracticeSavedList *)arg0)->unk8 = arg0;
     ((SeasonPracticeSavedList *)arg0)->unk4 = arg0;
     return arg0;
 }
 void SeasonPracticeSavedList_CreateLinkBase(void *arg0) {
-    *(void **)arg0 = lbl_1_data_161AD8;
+    ((SeasonPracticeSavedList *)arg0)->vtable = lbl_1_data_161AD8;
 }
 #pragma dont_inline reset
 extern void *SeasonPracticeSavedLink_DestroyBase(void *, int);
@@ -894,7 +902,7 @@ void SeasonPracticeSavedList_DeleteLink(void *arg0) {
 void SeasonPracticeSavedList_Clear(void *);
 void *SeasonPracticeSavedList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((unsigned int *)lbl_1_data_161AB4);
+        ((SeasonPracticeSavedList *)arg0)->vtable = ((unsigned int *)lbl_1_data_161AB4);
         SeasonPracticeSavedList_Clear(arg0);
         *(int *)((u8 *)&((SeasonPracticeSavedList *)arg0)->unk8) = 0;
         ((SeasonPracticeSavedList *)arg0)->unkC = 0;
@@ -944,22 +952,22 @@ extern void *SeasonPracticeSavedList_Destroy(void *, int);
 #pragma dont_inline on
 void *SeasonPracticeRoster_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0xBF8, SeasonPracticeSavedList_Destroy, 0x34, 0xC);
-        SeasonPracticePickList_Destroy((u8 *)arg0 + 0x548, -1);
-        __destroy_arr((u8 *)arg0 + 0x128, SeasonPracticeEntryList_Destroy, 0x18, 0x2C);
-        __destroy_arr((u8 *)arg0 + 0x8, SeasonPracticeEntryList_Destroy, 0x18, 0xC);
+        __destroy_arr(((SeasonPracticeRoster *)arg0)->objBF8, SeasonPracticeSavedList_Destroy, 0x34, 0xC);
+        SeasonPracticePickList_Destroy(((SeasonPracticeRoster *)arg0)->obj548, -1);
+        __destroy_arr(((SeasonPracticeRoster *)arg0)->obj128, SeasonPracticeEntryList_Destroy, 0x18, 0x2C);
+        __destroy_arr(((SeasonPracticeRoster *)arg0)->obj8, SeasonPracticeEntryList_Destroy, 0x18, 0xC);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
 }
 
 int SeasonPracticeRoster_HasPicked(u8 *arg0) {
-    return !SeasonPracticePickList_IsEmpty(arg0 + 0x548);
+    return !SeasonPracticePickList_IsEmpty(((SeasonPracticeRoster *)arg0)->obj548);
 }
 
 s32 *SeasonPracticeRoster_GetLastPicked(u8 *arg0) {
     s32 buf[2];
-    SeasonPracticePickList_GetLast(buf, arg0 + 0x548);
+    SeasonPracticePickList_GetLast(buf, ((SeasonPracticeRoster *)arg0)->obj548);
     return *(s32 **)SeasonPracticePickIter_Get(buf);
 }
 
@@ -969,11 +977,11 @@ s32 SeasonPracticeRoster_GetOpenPlaces(u8 *arg0, s32 arg1) {
         return -1;
     }
     r = SeasonPracticeKind_GetPlaces(arg1);
-    return r - SeasonPracticeEntryList_GetCount(arg0 + arg1 * 0x18 + 8);
+    return r - SeasonPracticeEntryList_GetCount(((SeasonPracticeRoster *)arg0)->obj8 + arg1 * 0x18);
 }
 
 void SeasonPracticeRoster_SetGroupRoom(void *arg0, u8 arg1) {
-    *((u8 *)arg0 + 0x674) = arg1;
+    *(((SeasonPracticeRoster *)arg0)->obj674) = arg1;
 }
 
 void SeasonPracticeRoster_ResetEntryForm(void *arg0, u8 *arg1, int arg2, int arg3) {
@@ -995,7 +1003,7 @@ void SeasonPracticeRoster_ResetEntryForm(void *arg0, u8 *arg1, int arg2, int arg
 
 void SeasonPracticeRoster_DisbandGroup(u8 *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    u8 *list = arg0 + 0x128 + arg1 * 0x18;
+    u8 *list = ((SeasonPracticeRoster *)arg0)->obj128 + arg1 * 0x18;
     s32 it;
     while (!SeasonPracticeEntryList_IsEmpty(list)) {
         SeasonPracticeEntryList_GetFirst(&it, list);
@@ -1043,7 +1051,7 @@ void SeasonPracticeRoster_LeaveGroup(void * arg0_, s32 arg1_) {
             SeasonPracticeRoster_ResetEntryForm(self, *(u8 **)SeasonPracticeEntryList_GetEntry(&it1), n, 0);
         }
         SeasonPracticeEntryList_Clear(list);
-        self[0x674] += 2;
+        ((SeasonPracticeRoster *)self)->obj674[0] += 2;
     } else {
         for (SeasonPracticeEntryList_GetFirst(&it2, list); (N6B7D10 *)*SeasonPracticeEntryList_GetEntry(&it2) != p; SeasonPracticeEntryList_MoveNext(&it2)) {
         }
@@ -1068,7 +1076,7 @@ void SeasonPracticeRoster_LeaveGroup(void * arg0_, s32 arg1_) {
         }
         {
             u8 *l2 = (u8 *)&((S6B7D10 *)self)->a[n];
-            self[0x674] += 1;
+            ((SeasonPracticeRoster *)self)->obj674[0] += 1;
             for (SeasonPracticeEntryList_GetFirst(&it3, l2); (N6B7D10 *)*SeasonPracticeEntryList_GetEntry(&it3) != p; SeasonPracticeEntryList_MoveNext(&it3)) {
             }
             SeasonPracticeEntryList_RemoveAt((int *)&t8, l2, (L5D0D0_Node **)((void *(*)(void *, void *))SeasonPracticeEntryList_CopyPlace)(&t9, &it3));
@@ -1141,9 +1149,9 @@ s32 SeasonPracticeRoster_JoinGroup(u8 *self, u32 idx) {
         SeasonPracticeEntryList_MoveNext(&b);
     }
     if (*(s32 **)SeasonPracticeEntryList_GetEntry(&a) == key) return 3;
-    if ((s8)self[0x674] <= 0) return 2;
+    if ((s8)((SeasonPracticeRoster *)self)->obj674[0] <= 0) return 2;
     if (SeasonPracticeEntry_IsInGroup((void *)*SeasonPracticeEntryList_GetEntry(&a)) && SeasonPracticeEntryList_GetCount(L2((u8)SeasonPracticeEntry_GetGroup((void *)*SeasonPracticeEntryList_GetEntry(&a)))) >= 3) return 4;
-    if (!SeasonPracticeEntry_IsInGroup((void *)*SeasonPracticeEntryList_GetEntry(&a)) && (s32)self[0x674] == 1) return 2;
+    if (!SeasonPracticeEntry_IsInGroup((void *)*SeasonPracticeEntryList_GetEntry(&a)) && (s32)((SeasonPracticeRoster *)self)->obj674[0] == 1) return 2;
     SeasonPracticeEntryList_GetFirst(&c, list);
     while (*(s32 **)SeasonPracticeEntryList_GetEntry(&c) != key) SeasonPracticeEntryList_MoveNext(&c);
     if (SeasonPracticeEntryList_AreSame(&b, &c)) SeasonPracticeEntryList_MoveNext(&b);
@@ -1155,7 +1163,7 @@ s32 SeasonPracticeRoster_JoinGroup(u8 *self, u32 idx) {
         i = SeasonPracticeEntry_GetGroup((void *)*SeasonPracticeEntryList_GetEntry(&a));
         list = ((S6B8148 *)self)->l2[(u8)i];
         SeasonPracticeEntry_SetGroup((void *)key, (u8)i, SeasonPracticeEntryList_GetCount(list));
-        self[0x674]--;
+        ((SeasonPracticeRoster *)self)->obj674[0]--;
         SeasonPracticeEntryList_GetFirst(&d, list);
         goto L1_6B8148;
         L0_6B8148: SeasonPracticeEntryList_MoveNext(&d);
@@ -1179,7 +1187,7 @@ s32 SeasonPracticeRoster_JoinGroup(u8 *self, u32 idx) {
         SeasonPracticeEntryList_Add(l, SeasonPracticeEntryList_GetEntry(&a));
         SeasonPracticeEntry_SetGroup((void *)key, (u8)idx, SeasonPracticeEntryList_GetCount(l));
         SeasonPracticeEntryList_Add(l, &key);
-        self[0x674] -= 2;
+        ((SeasonPracticeRoster *)self)->obj674[0] -= 2;
     }
     SeasonPracticeEntryList_GetFirst(&f, L2((u8)SeasonPracticeEntry_GetGroup((void *)*SeasonPracticeEntryList_GetEntry(&a))));
     while ((SeasonPracticeEntryList_GetEnd(&t8, L2((u8)SeasonPracticeEntry_GetGroup((void *)*SeasonPracticeEntryList_GetEntry(&a)))), SeasonPracticeEntryList_AreDifferent(&f, &t8))) {
@@ -1226,7 +1234,7 @@ int SeasonPracticeRoster_IsOverLimit(void *arg0, s32 arg1, u32 arg2) {
         return 0;
     }
     v = SeasonPracticeKind_GetPlaces(arg1);
-    sum = arg2 + SeasonPracticeEntryList_GetCount((u8 *)arg0 + arg1 * 0x18 + 8);
+    sum = arg2 + SeasonPracticeEntryList_GetCount(((SeasonPracticeRoster *)arg0)->obj8 + arg1 * 0x18);
     return ((s32)(sum << __cntlzw(sum ^ v))) < 0;
 }
 
@@ -1264,7 +1272,7 @@ s32 SeasonPracticeRoster_HasChanged(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 
         s32 off = no * 0x18;
         Self *row;
         saved = ((Self *)arg0)->saved[no];
-        row = (Self *)(arg0 + off);
+        row = (Self *)((u8 *)&((SeasonPracticeRoster *)arg0)->vtable + off);
         hand = row->hands[0];
         if (SeasonPracticeEntryList_GetCount(hand) != SeasonPracticeSavedList_GetCount(saved)) {
             return 1;
@@ -1379,7 +1387,7 @@ void SeasonPracticeSavedList_Add(u8 *arg0, const S6B8CF0 *arg1) {
 void SeasonPracticeSavedList_CreateLinkBase();
 void *SeasonPracticeSavedList_CreateLink(void *, S6B8CF0);
 void SeasonPracticeEntry_Copy(void *, void *);
-void *SeasonPracticeSavedList_CreateLink(void *arg0, S6B8CF0 arg1) { SeasonPracticeSavedList_CreateLinkBase(); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_161AC0); SeasonPracticeEntry_Copy((u8 *)&((SeasonPracticeSavedList *)arg0)->unkC, &arg1); ((SeasonPracticeSavedList *)arg0)->unk8 = arg0; ((SeasonPracticeSavedList *)arg0)->unk4 = arg0; return arg0; }
+void *SeasonPracticeSavedList_CreateLink(void *arg0, S6B8CF0 arg1) { SeasonPracticeSavedList_CreateLinkBase(); ((SeasonPracticeSavedList *)arg0)->vtable = (void *)((unsigned int *)lbl_1_data_161AC0); SeasonPracticeEntry_Copy((u8 *)&((SeasonPracticeSavedList *)arg0)->unkC, &arg1); ((SeasonPracticeSavedList *)arg0)->unk8 = arg0; ((SeasonPracticeSavedList *)arg0)->unk4 = arg0; return arg0; }
 
 void SeasonPracticeEntry_Copy(void *p0, void *__restrict p1) {
     S6B8E04 *arg0 = (S6B8E04 *)p0;
@@ -1435,7 +1443,7 @@ void SeasonPracticeRoster_SetEntry(u8 *arg0, s32 arg1, u16 arg2, s32 arg3, s32 a
     if (arg8) {
         count = 0;
     }
-    row = (Self *)(arg0 + off);
+    row = (Self *)((u8 *)&((SeasonPracticeRoster *)arg0)->vtable + off);
     e = row->entries;
     SeasonPracticeEntry_SetGroup(e, arg5, count);
     if (SeasonPracticeEntry_IsInGroup(e)) {
@@ -1458,11 +1466,11 @@ void SeasonPracticeEntryList_AddFirst(void *arg0, void *arg1) {
     if (node != 0) {
         node = SeasonPracticeEntryList_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0xC);
-    *(void **)((char *)node + 4) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 0xC) + 4) = node;
-    *(void **)((char *)arg0 + 0xC) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    *(void **)((char *)node + 8) = ((SeasonPracticeEntryList *)arg0)->unkC;
+    *(void **)((char *)node + 4) = (u8 *)&((SeasonPracticeEntryList *)arg0)->unk4;
+    *(void **)((char *)*(void **)&((SeasonPracticeEntryList *)arg0)->unkC + 4) = node;
+    ((SeasonPracticeEntryList *)arg0)->unkC = node;
+    *(unsigned int *)&((SeasonPracticeEntryList *)arg0)->unk14 += 1;
 }
 
 void SeasonPracticeRoster_SaveGroups(void *arg0) {
@@ -1473,7 +1481,7 @@ void SeasonPracticeRoster_SaveGroups(void *arg0) {
     void *obj = SeasonPracticeManager_Get();
     int i;
     SeasonPracticeManager_ClearGroups(obj);
-    list = (u8 *)arg0 + 0x128;
+    list = ((SeasonPracticeRoster *)arg0)->obj128;
     for (i = 0; i < 0x2C; i++, list = (u8 *)list + 0x18) {
         for (SeasonPracticeEntryList_GetFirst(&it, list); SeasonPracticeEntryList_GetEnd(&end, list), SeasonPracticeEntryList_AreDifferent(&it, &end); SeasonPracticeEntryList_MoveNext(&it)) {
             u16 *e = (u16 *)*SeasonPracticeEntryList_GetEntry(&it);
@@ -1493,7 +1501,7 @@ void SeasonPracticeRoster_Save(u8 *arg0) {
     int b;
     s32 a;
     u8 *q = arg0;
-    u8 *p = arg0 + 0x678;
+    u8 *p = ((SeasonPracticeRoster *)arg0)->obj678;
     int i;
     u16 id;
     for (i = 0; i < 0x2c; i++) {
@@ -1513,7 +1521,7 @@ s32 SeasonPracticeRoster_IsPicked(void *arg0, s32 arg1, s32 arg2) {
     D7CF0_Pair it;
     D7CF0_Pair end;
     u8 *self = (u8 *)arg0;
-    for (SeasonPracticePickList_Begin(&it, (u32)(self + 0x548)); SeasonPracticePickList_End(&end, self + 0x548), SeasonPracticePickIter_NotEqual(&it, &end); SeasonPracticePickIter_Next((s32 *)&it)) {
+    for (SeasonPracticePickList_Begin(&it, (u32)(((SeasonPracticeRoster *)self)->obj548)); SeasonPracticePickList_End(&end, self + OFFSET_OF(SeasonPracticeRoster, obj548)), SeasonPracticePickIter_NotEqual(&it, &end); SeasonPracticePickIter_Next((s32 *)&it)) {
         u32 v = *(u32 *)SeasonPracticePickIter_Get(&it);
         if (v == (u32)arg1) {
             return 1;
@@ -1554,7 +1562,7 @@ void SeasonPracticePickIter_Next(s32 *arg0) {
 s32 SeasonPracticeRoster_IsGroupPicked(s32 arg0, int arg1) {
     u32 it;
     u32 end;
-    void *list = (void *)(arg0 + arg1 * 0x18 + 0x128);
+    void *list = (void *)(((SeasonPracticeRoster *)arg0)->obj128 + arg1 * 0x18);
     for (SeasonPracticeEntryList_GetFirst(&it, list); SeasonPracticeEntryList_GetEnd(&end, list), SeasonPracticeEntryList_AreDifferent(&it, &end); SeasonPracticeEntryList_MoveNext(&it)) {
         if (SeasonPracticeRoster_IsPicked((void *)arg0, *SeasonPracticeEntryList_GetEntry(&it), arg1)) {
             return 1;
@@ -1566,7 +1574,7 @@ s32 SeasonPracticeRoster_IsGroupPicked(s32 arg0, int arg1) {
 u8 SeasonPracticeRoster_IsPickedAt(void *arg0_, void *arg1_, s32 arg2) {
     s32 arg0 = (s32)arg0_;
     int arg1 = (int)arg1_;
-    void *list = (void *)(arg0 + arg1 * 0x18 + 8);
+    void *list = (void *)(((SeasonPracticeRoster *)arg0)->obj8 + arg1 * 0x18);
     if (arg2 >= SeasonPracticeEntryList_GetCount(list)) {
         return 0;
     }
@@ -1576,7 +1584,7 @@ u8 SeasonPracticeRoster_IsPickedAt(void *arg0_, void *arg1_, s32 arg2) {
 s32 SeasonPracticeRoster_UnpickGroup(s32 arg0, int arg1) {
     u32 it;
     u32 end;
-    void *list = (void *)(arg0 + arg1 * 0x18 + 0x128);
+    void *list = (void *)(((SeasonPracticeRoster *)arg0)->obj128 + arg1 * 0x18);
     s32 result = 1;
     for (SeasonPracticeEntryList_GetFirst(&it, list); SeasonPracticeEntryList_GetEnd(&end, list), SeasonPracticeEntryList_AreDifferent(&it, &end); SeasonPracticeEntryList_MoveNext(&it)) {
         if (SeasonPracticeRoster_Unpick((void *)arg0, *SeasonPracticeEntryList_GetEntry(&it)) == 3) {
@@ -1587,7 +1595,7 @@ s32 SeasonPracticeRoster_UnpickGroup(s32 arg0, int arg1) {
 }
 
 s32 SeasonPracticeRoster_UnpickAt(s32 arg0, int arg1, u32 arg2) {
-    void *list = (void *)(arg0 + arg1 * 0x18 + 8);
+    void *list = (void *)(((SeasonPracticeRoster *)arg0)->obj8 + arg1 * 0x18);
     s32 v;
     if (arg2 == SeasonPracticeEntryList_GetCount(list)) {
         return 1;
@@ -1603,11 +1611,11 @@ s32 SeasonPracticeRoster_Unpick(void *arg0, s32 arg1) {
     D7CF0_Pair end;
     u8 *self = (u8 *)arg0;
     if (((u8 *)arg1)[0x14] != 0) {
-        for (SeasonPracticePickList_Begin(&it, (u32)(self + 0x548)); SeasonPracticePickList_End(&end, self + 0x548), SeasonPracticePickIter_NotEqual(&it, &end); SeasonPracticePickIter_Next((s32 *)&it)) {
+        for (SeasonPracticePickList_Begin(&it, (u32)(((SeasonPracticeRoster *)self)->obj548)); SeasonPracticePickList_End(&end, self + OFFSET_OF(SeasonPracticeRoster, obj548)), SeasonPracticePickIter_NotEqual(&it, &end); SeasonPracticePickIter_Next((s32 *)&it)) {
             if ((u32)arg1 == *(u32 *)SeasonPracticePickIter_Get(&it)) {
                 arg1 = 0;
                 (*(u8 **)SeasonPracticePickIter_Get(&it))[0x14] = arg1;
-                SeasonPracticePickList_RemoveAt(&t18, self + 0x548, SeasonPracticePickIter_Copy(&t10, &it));
+                SeasonPracticePickList_RemoveAt(&t18, (u8 *)&((SeasonPracticeRoster *)self)->vtable + OFFSET_OF(SeasonPracticeRoster, obj548), SeasonPracticePickIter_Copy(&t10, &it));
                 return 3;
             }
         }
@@ -1663,13 +1671,13 @@ void SeasonPracticePickList_RemoveLast(void *arg0) {
 }
 
 void *SeasonPracticeRoster_GetPickList(u8 *arg0) {
-    return arg0 + 0x548;
+    return ((SeasonPracticeRoster *)arg0)->obj548;
 }
 
 s32 SeasonPracticeRoster_PickGroup(s32 arg0, int arg1) {
     u32 it;
     u32 end;
-    void *list = (void *)(arg0 + arg1 * 0x18 + 0x128);
+    void *list = (void *)(((SeasonPracticeRoster *)arg0)->obj128 + arg1 * 0x18);
     s32 result = 1;
     for (SeasonPracticeEntryList_GetFirst(&it, list); SeasonPracticeEntryList_GetEnd(&end, list), SeasonPracticeEntryList_AreDifferent(&it, &end); SeasonPracticeEntryList_MoveNext(&it)) {
         s32 r = SeasonPracticeRoster_Pick((void *)arg0, (void *)*SeasonPracticeEntryList_GetEntry(&it));
@@ -1694,7 +1702,7 @@ extern void SeasonPracticeRoster_LeaveGroup(void *, s32);
 extern s32 SeasonPracticeEntryList_IsEmpty(void *);
 s32* SeasonPracticeRoster_GetLastPicked();
 s32 SeasonPracticeRoster_PickAt(s32 arg0, int arg1, u32 arg2) {
-    void *list = (void *)(arg0 + arg1 * 0x18 + 8);
+    void *list = (void *)(((SeasonPracticeRoster *)arg0)->obj8 + arg1 * 0x18);
     s32 v;
     if (arg2 == SeasonPracticeEntryList_GetCount(list)) {
         return 1;
@@ -1711,7 +1719,7 @@ s32 SeasonPracticeRoster_Pick(void *arg0, void *arg1) {
     } else {
         s32 r;
         *((u8 *)arg1 + 0x14) = 1;
-        SeasonPracticePickList_Add((char *)arg0 + 0x548, &p);
+        SeasonPracticePickList_Add(((SeasonPracticeRoster *)arg0)->obj548, &p);
         r = SeasonPracticeEntry_IsInGroup(SeasonPracticeRoster_GetLastPicked(arg0));
         ret = 0;
         if (r != 0) {
@@ -1787,21 +1795,21 @@ s32 SeasonPracticeRoster_MovePicked(u8 *self, s32 a, s32 b) {
     s32 r;
 
     type = *(s32 *)((u8 *)SeasonPracticeRoster_GetLastPicked(self) + 4);
-    if (SeasonPracticeRoster_IsOverLimit(self, a, SeasonPracticePickList_GetSize(self + 0x548)) && type != a) return 1;
-    SeasonPracticePickList_GetSize(self + 0x548);
+    if (SeasonPracticeRoster_IsOverLimit(self, a, SeasonPracticePickList_GetSize(((SeasonPracticeRoster *)self)->obj548)) && type != a) return 1;
+    SeasonPracticePickList_GetSize((u8 *)&((SeasonPracticeRoster *)self)->vtable + OFFSET_OF(SeasonPracticeRoster, obj548));
     SeasonPracticeEntryMap_Create((void *)mid);
-    SeasonPracticePickList_Begin((void *)&it60, (u32)(self + 0x548));
-    while ((SeasonPracticePickList_End((void *)&t50, self + 0x548), SeasonPracticePickIter_NotEqual((void *)&it60, (void *)&t50))) {
+    SeasonPracticePickList_Begin((void *)&it60, (u32)(self + OFFSET_OF(SeasonPracticeRoster, obj548)));
+    while ((SeasonPracticePickList_End((void *)&t50, self + OFFSET_OF(SeasonPracticeRoster, obj548)), SeasonPracticePickIter_NotEqual((void *)&it60, (void *)&t50))) {
         SeasonPracticeEntryMap_Insert((void *)&t1c, (void *)mid, (void *)*(s32 *)SeasonPracticePickIter_Get((void *)&it60), (void *)SeasonPracticePickIter_Get((void *)&it60));
         SeasonPracticePickIter_Next((s32 *)&it60);
     }
-    SeasonPracticePickList_Clear(self + 0x548);
+    SeasonPracticePickList_Clear(self + OFFSET_OF(SeasonPracticeRoster, obj548));
     IdList_Create(bigB);
     while (!SeasonPracticeEntryMap_IsEmpty((void *)mid)) {
         SeasonPracticeEntryMap_GetFirst((void *)&t34, (void *)mid);
         cur = *(void **)(SeasonPracticeEntryMap_GetNode((void *)&t34) + 4);
         if (!SeasonPracticeEntry_IsInGroup(cur)) {
-            SeasonPracticePickList_Add(self + 0x548, (void *)&cur);
+            SeasonPracticePickList_Add(self + OFFSET_OF(SeasonPracticeRoster, obj548), (void *)&cur);
             SeasonPracticeEntryMap_RemoveAt((void *)mid, (void *)SeasonPracticeEntryMap_CopyPosition((void *)&t18, (void *)&t34));
         }
         {
@@ -1812,7 +1820,7 @@ s32 SeasonPracticeRoster_MovePicked(u8 *self, s32 a, s32 b) {
                 while ((SeasonPracticeEntryMap_GetEnd((void *)&t14, (void *)mid), SeasonPracticeEntryMap_ArePositionsDifferent((void *)&it2c, (void *)&t14))) {
                     cur2 = *(void **)(SeasonPracticeEntryMap_GetNode((void *)&it2c) + 4);
                     if (SeasonPracticeEntry_IsInGroup(cur2) && g == (u8)SeasonPracticeEntry_GetGroup(cur2) && n == SeasonPracticeEntry_GetGroupPlace((void *)cur2)) {
-                        SeasonPracticePickList_Add(self + 0x548, (void *)&cur2);
+                        SeasonPracticePickList_Add(self + OFFSET_OF(SeasonPracticeRoster, obj548), (void *)&cur2);
                         List_AddPlayerId(bigB, SeasonPracticeEntryMap_GetNode((void *)&it2c));
                     }
                     SeasonPracticeEntryMap_MoveNext((void *)&it2c);
@@ -1825,13 +1833,13 @@ s32 SeasonPracticeRoster_MovePicked(u8 *self, s32 a, s32 b) {
             }
         }
     }
-    SeasonPracticePickList_Begin((void *)&it40, (u32)(self + 0x548));
+    SeasonPracticePickList_Begin((void *)&it40, (u32)(self + OFFSET_OF(SeasonPracticeRoster, obj548)));
     SeasonPracticePickIter_Assign((void *)&it60, (void *)&it40);
-    l1 = self + 8 + a * 0x18;
-    l1b = self + 8 + type * 0x18;
-    while ((SeasonPracticePickList_End((void *)&t38, self + 0x548), SeasonPracticePickIter_NotEqual((void *)&it60, (void *)&t38))) {
+    l1 = ((SeasonPracticeRoster *)self)->obj8 + a * 0x18;
+    l1b = (u8 *)&((SeasonPracticeRoster *)self)->vtable + OFFSET_OF(SeasonPracticeRoster, obj8) + type * 0x18;
+    while ((SeasonPracticePickList_End((void *)&t38, self + OFFSET_OF(SeasonPracticeRoster, obj548)), SeasonPracticePickIter_NotEqual((void *)&it60, (void *)&t38))) {
         SeasonPracticePickIter_Get((void *)&it60);
-        self[0x675] = 1;
+        ((SeasonPracticeRoster *)self)->obj674[1] = 1;
         SeasonPracticeEntryList_Add(l1, SeasonPracticePickIter_Get((void *)&it60));
         if (SeasonPracticeEntry_IsInGroup(*(void **)SeasonPracticePickIter_Get((void *)&it60))) {
             if (a == 0xb) {
@@ -1839,7 +1847,7 @@ s32 SeasonPracticeRoster_MovePicked(u8 *self, s32 a, s32 b) {
             } else {
                 u8 *l2;
                 s32 group = (u8)SeasonPracticeEntry_GetGroup(*(void **)SeasonPracticePickIter_Get((void *)&it60));
-                l2 = self + 0x128 + group * 0x18;
+                l2 = self + OFFSET_OF(SeasonPracticeRoster, obj128) + group * 0x18;
                 SeasonPracticeEntryList_GetFirst((void *)&it24, l2);
                 while ((SeasonPracticeEntryList_GetEnd((void *)&t10, l2), SeasonPracticeEntryList_AreDifferent((void *)&it24, (void *)&t10))) {
                     if (*(u32 *)SeasonPracticeEntryList_GetEntry((void *)&it24) != *(u32 *)SeasonPracticePickIter_Get((void *)&it60) && !SeasonPracticeRoster_IsPicked(self, *(s32 *)SeasonPracticeEntryList_GetEntry((void *)&it24), group)) {

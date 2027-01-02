@@ -1,5 +1,6 @@
 /* EditTraitMenu, EditSelectMenu and EditSession. Code from 0x502238 to 0x50498C of ovl_main. */
 #include "common.h"
+#include "game/edit/edit_session.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/edit/types.h"
@@ -147,7 +148,7 @@ void *EditSelectMenu_Create(void *arg0) {
     *(void **)arg0 = ((u32 *)lbl_1_data_143394);
     Picture_Create(((EditSelectMenu *)arg0)->obj2CD0);
     if (Scene_GetPrevious(Scene_GetManager()) == 0x6C) {
-        if (fn_1_502F74(arg0, (u8 *)EditSession_Get() + 0x24, (u8 *)EditSession_Get() + 0x108) != 0) {
+        if (fn_1_502F74(arg0, &((EditSession *)EditSession_Get())->player, &((EditSession *)EditSession_Get())->unk108) != 0) {
             *((u8 *)EditSession_Get() + 1) = 1;
         } else {
             *((u8 *)EditSession_Get() + 1) = 0;
@@ -159,8 +160,8 @@ void *EditSelectMenu_Create(void *arg0) {
     v = 0;
     *((u8 *)&((EditSelectMenu *)arg0)->unk2DD0) = v;
     *(((EditSelectMenu *)arg0)->obj2DD1) = v;
-    Player_SetSavedNameLetter((u8 *)EditSession_Get() + 0x24, 0, 0xFFFF);
-    ((EditSelectMenu *)arg0)->unk2938 = *(s32 *)((u8 *)EditSession_Get() + 0xC);
+    Player_SetSavedNameLetter(&((EditSession *)EditSession_Get())->player, 0, 0xFFFF);
+    ((EditSelectMenu *)arg0)->unk2938 = ((EditSession *)EditSession_Get())->unkC;
     ((EditSelectMenu *)arg0)->unk293C = v;
     ((EditSelectMenu *)arg0)->unk2DDC = -1;
     return arg0;
@@ -175,9 +176,9 @@ void *EditSelectMenu_Destroy(void *arg0, s32 arg1) {
         u16 b;
         *(void **)arg0 = ((u32 *)lbl_1_data_143394);
         a = ((EditSelectMenu *)arg0)->unk2938;
-        *(s32 *)((u8 *)EditSession_Get() + 0xc) = a;
+        ((EditSession *)EditSession_Get())->unkC = a;
         b = Player_GetId(((EditSelectMenu *)arg0)->obj2954);
-        *(s32 *)((u8 *)EditSession_Get() + 0x10) = b;
+        ((EditSession *)EditSession_Get())->unk10 = b;
         Picture_Destroy(((EditSelectMenu *)arg0)->obj2CD0, -1);
         HomeRunPlayerMenu_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -230,7 +231,7 @@ extern "C" void *Player_Copy(void *, void *);
 extern "C" void EditSelectMenu_Build(u8 *arg0) {
     HomeRunPlayerMenu_Build(arg0);
     EditSelectMenu_BuildReset(arg0);
-    if (*(s32 *)((u8 *)EditSession_Get() + 0x10) != 0) {
+    if (((EditSession *)EditSession_Get())->unk10 != 0) {
         u8 found[0xE4];
         s32 count;
         s32 i;
@@ -246,7 +247,7 @@ extern "C" void EditSelectMenu_Build(u8 *arg0) {
 
                 Player_Copy(found, &entry);
                 Player_Destroy(&entry, -1);
-                if (Player_GetId(found) == *(s32 *)((u8 *)EditSession_Get() + 0x10)) {
+                if (Player_GetId(found) == ((EditSession *)EditSession_Get())->unk10) {
                     ((EditSelectMenu *)arg0)->unk293C = i;
                     break;
                 }
@@ -1431,9 +1432,10 @@ s32 EditTraitMenu_GetPullHitterChoice(void *arg0) {
 
 extern s32 Traits_HasPullHitter(void *);
 
+#include "game/edit/edit_trait_menu_data.h"
 /* Tells whether the player often pulls the ball. */
 s8 EditTraitMenu_HasPullHitter(void *arg0) {
-    return Traits_HasPullHitter((u8 *)arg0 + 0x7C);
+    return Traits_HasPullHitter(((EditTraitMenu *)arg0)->obj7C);
 }
 
 /* Tells the special ability editor whether the player is a smart hitter with a great swing. */
@@ -1684,12 +1686,12 @@ void *EditTraitMenu_New(void *arg0) {
 /* Prepares the special ability editor. */
 void *EditTraitMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
-    *(void **)arg0 = lbl_1_data_143678;
-    __construct_array((u8 *)arg0 + 0x2940, Picture_Create, Picture_Destroy, 0x100, 2);
-    __construct_array((u8 *)arg0 + 0x2B40, Picture_Create, Picture_Destroy, 0x100, 0x18);
-    __construct_array((u8 *)arg0 + 0x4340, Picture_Create, Picture_Destroy, 0x100, 5);
-    __construct_array((u8 *)arg0 + 0x4840, Picture_Create, Picture_Destroy, 0x100, 0xB);
-    Player_Create((u8 *)arg0 + 0x53E4);
+    ((EditTraitMenu *)arg0)->vtable = lbl_1_data_143678;
+    __construct_array(((EditTraitMenu *)arg0)->obj2940, Picture_Create, Picture_Destroy, 0x100, 2);
+    __construct_array(((EditTraitMenu *)arg0)->obj2B40, Picture_Create, Picture_Destroy, 0x100, 0x18);
+    __construct_array(((EditTraitMenu *)arg0)->obj4340, Picture_Create, Picture_Destroy, 0x100, 5);
+    __construct_array(((EditTraitMenu *)arg0)->obj4840, Picture_Create, Picture_Destroy, 0x100, 0xB);
+    Player_Create(((EditTraitMenu *)arg0)->obj53E4);
     return arg0;
 }
 
@@ -1721,21 +1723,21 @@ extern "C" void *EditTraitMenu_Destroy(Cls5046FC *self, s32 arg1) {
         SafeDelete502128(self->choicePicture);
         SafeDelete502128(self->help);
         for (i = 0, off = 0; i < 25; i++, off += 4) {
-            SafeDelete502128(*(VObj502128 **)((u8 *)self + off + 0x5354));
+            SafeDelete502128(*(VObj502128 * *)(((EditTraitMenu *)self)->obj5354 + off));
         }
         for (s32 j = 0, joff = 0; j < 9; j++, joff += 4) {
-            SafeDelete502128(*(VObj502128 **)((u8 *)self + joff + 0x53B8));
+            SafeDelete502128(*(VObj502128 * *)(((EditTraitMenu *)self)->obj53B8 + joff));
         }
         SafeDelete502128(self->unk534C);
         SafeDelete502128(self->unk5350);
         SafeDelete502128(self->unk5344);
         SafeDelete502128(self->unk5348);
         SafeDelete502128(self->cursor);
-        Player_Destroy((u8 *)self + 0x53E4, -1);
-        __destroy_arr((u8 *)self + 0x4840, (void *)Picture_Destroy, 0x100, 11);
-        __destroy_arr((u8 *)self + 0x4340, (void *)Picture_Destroy, 0x100, 5);
-        __destroy_arr((u8 *)self + 0x2B40, (void *)Picture_Destroy, 0x100, 24);
-        __destroy_arr((u8 *)self + 0x2940, (void *)Picture_Destroy, 0x100, 2);
+        Player_Destroy(((EditTraitMenu *)self)->obj53E4, -1);
+        __destroy_arr(((EditTraitMenu *)self)->obj4840, (void *)Picture_Destroy, 0x100, 11);
+        __destroy_arr(((EditTraitMenu *)self)->obj4340, (void *)Picture_Destroy, 0x100, 5);
+        __destroy_arr(((EditTraitMenu *)self)->obj2B40, (void *)Picture_Destroy, 0x100, 24);
+        __destroy_arr(((EditTraitMenu *)self)->obj2940, (void *)Picture_Destroy, 0x100, 2);
         MenuScreen_Destroy(self, 0);
         if (arg1 > 0) {
             Memory_Delete(self);

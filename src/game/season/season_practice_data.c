@@ -1,5 +1,7 @@
 /* SeasonPracticeManager, SeasonPracticeFreeList and SeasonPractice. Code from 0x6A9628 to 0x6AE30C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -69,9 +71,9 @@ static inline void *chunk6A28F4_get(Chunk6A28F4 *list, u32 idx) {
     u8 *node = (u8 *)list + 0x10;
     u32 k;
     for (k = 0; k < n; k++) {
-        node = *(u8 **)(node + 4);
+        node = (u8 *)((ListBlock *)node)->next;
     }
-    return *(void **)(node + off * 8 + 0xC);
+    return *(void **)(node + off * 8 + OFFSET_OF(ListBlock, items));
 }
 static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib) {
     if (a == b && ia == ib) {
@@ -444,7 +446,8 @@ extern void SeasonFriendshipFaceHolder_Init(int *, int);
 extern void PlayerPlateHolder_Init(void *, s32);
 
 typedef struct SeasonFriendshipPlayer {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ u8 *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ u8 objDC[0x4];
     /* 00E0 */ u8 objE0[0x4];
     /* 00E4 */ u8 objE4[0x4];
@@ -452,7 +455,7 @@ typedef struct SeasonFriendshipPlayer {
 } SeasonFriendshipPlayer;
 void *SeasonFriendshipPlayer_Create(u8 *arg0) {
     Pane_Create(arg0);
-    *(u8 **)arg0 = ((u8 *)lbl_1_data_160760);
+    ((SeasonFriendshipPlayer *)arg0)->vtable = ((u8 *)lbl_1_data_160760);
     PlayerPlateHolder_Init(((SeasonFriendshipPlayer *)arg0)->objDC, 0);
     PaletteWindowHolder_Init((s32 *)(((SeasonFriendshipPlayer *)arg0)->objE0), 0);
     SeasonFriendshipFaceHolder_Init((int *)(((SeasonFriendshipPlayer *)arg0)->objE4), 0);
@@ -491,11 +494,11 @@ extern "C" void *SeasonFriendshipPlayer_New(void *arg0) {
 void SeasonFriendshipPlayer_Build(u8 *arg0) {
     Pane_SetRoot(arg0, 0);
     PlayerPlateHolder_Set(((SeasonFriendshipPlayer *)arg0)->objDC, PlayerPlate_New(arg0, 1));
-    Pane_SetRoot(PlayerPlateHolder_Access(arg0 + 0xDC), 0);
+    Pane_SetRoot(PlayerPlateHolder_Access(arg0 + OFFSET_OF(SeasonFriendshipPlayer, objDC)), 0);
     PaletteWindowHolder_Set(((SeasonFriendshipPlayer *)arg0)->objE0, PaletteWindow_New(arg0));
-    Pane_SetRoot(PaletteWindowHolder_Access(arg0 + 0xE0), 0);
+    Pane_SetRoot(PaletteWindowHolder_Access(arg0 + OFFSET_OF(SeasonFriendshipPlayer, objE0)), 0);
     SeasonFriendshipFaceHolder_Set(((SeasonFriendshipPlayer *)arg0)->objE4, SeasonFriendshipFace_New(arg0));
-    Pane_SetRoot(SeasonFriendshipFaceHolder_Access(arg0 + 0xE4), 0);
+    Pane_SetRoot(SeasonFriendshipFaceHolder_Access(arg0 + OFFSET_OF(SeasonFriendshipPlayer, objE4)), 0);
 }
 
 void SeasonFriendshipPlayer_SetIndex(void *arg0, s32 arg1) {
@@ -597,7 +600,8 @@ void SeasonFriendshipPlayerHolder_InitNull(s32 *arg0) {
 }
 
 typedef struct SeasonFriendshipChart {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
     /* 00E0 */ void *unkE0;
     /* 00E4 */ void *unkE4;
@@ -630,11 +634,11 @@ extern "C" Unk6A9C4C *SeasonFriendshipChart_New(void *arg0) {
     Unk6A9C4C *obj = (Unk6A9C4C *)Memory_New(0x100);
     if (obj != 0) {
         Pane_Create(obj);
-        *(void **)obj = ((u8 *)lbl_1_data_160818);
-        *(s32 *)((u8 *)obj + 0xDC) = 0;
-        *(s32 *)((u8 *)obj + 0xE0) = 0;
-        __construct_array((u8 *)obj + 0xE4, (void *)SeasonFriendshipPlayerHolder_InitNull, (void *)SeasonFriendshipPlayerHolder_Destroy, 4, 3);
-        *(s32 *)((u8 *)obj + 0xF0) = 0;
+        ((SeasonFriendshipChart *)obj)->vtable = ((u8 *)lbl_1_data_160818);
+        *(s32 *)&((SeasonFriendshipChart *)obj)->unkDC = 0;
+        *(s32 *)&((SeasonFriendshipChart *)obj)->unkE0 = 0;
+        __construct_array((u8 *)&((SeasonFriendshipChart *)obj)->unkE4, (void *)SeasonFriendshipPlayerHolder_InitNull, (void *)SeasonFriendshipPlayerHolder_Destroy, 4, 3);
+        ((SeasonFriendshipChart *)obj)->unkF0 = 0;
     }
     if (obj != 0) {
         Screen_AttachNode(obj, arg0);
@@ -828,13 +832,13 @@ void *SeasonPracticeGroupMap_Destroy(void *, int);
 void *SeasonPracticeRecordMap_Destroy(void *, int);
 void *SeasonPracticeFreeList_Destroy(void *, int);
 typedef struct SeasonPracticeManager {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0x120];
     /* 0124 */ u8 obj124[0x10];
     /* 0134 */ u8 obj134[0x4];
 } SeasonPracticeManager;
 void *SeasonPracticeManager_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_1608D8);
+    ((SeasonPracticeManager *)arg0)->vtable = ((u8 *)lbl_1_data_1608D8);
     SeasonPracticeFreeList_Create(((SeasonPracticeManager *)arg0)->obj4);
     SeasonPracticeRecordMap_Create(((SeasonPracticeManager *)arg0)->obj124);
     SeasonPracticeGroupMap_Create(((SeasonPracticeManager *)arg0)->obj134);
@@ -974,7 +978,7 @@ int SeasonPracticeManager_HasPlayer(void *arg0_, s32 arg1) {
     s16 key;
     key = arg1;
     SeasonPracticeRecordMap_Find(&found, (void *)((s32)((SeasonPracticeManager *)arg0)->obj124), &key);
-    SeasonPracticeRecordMap_GetEnd(&end, (void *)(arg0 + 0x124));
+    SeasonPracticeRecordMap_GetEnd(&end, (void *)((u8 *)&((SeasonPracticeManager *)arg0)->vtable + OFFSET_OF(SeasonPracticeManager, obj124)));
     return !SeasonPracticeRecordMap_ArePositionsEqual(&found, &end);
 }
 
@@ -988,7 +992,7 @@ void SeasonPracticeManager_FillFriendships(s32 arg0, u16 arg1) {
     u8 *obj = (u8 *)SeasonPracticeManager_GetRecord(arg0, arg1);
     S3 *e;
     int i = 0;
-    for (SeasonPracticeRecordMap_GetFirst(&it, (void *)((s32)((SeasonPracticeManager *)arg0)->obj124)); SeasonPracticeRecordMap_GetEnd(&end, (void *)(arg0 + 0x124)), SeasonPracticeRecordMap_ArePositionsDifferent(&it, &end); SeasonPracticeRecordMap_MoveNext(&it)) {
+    for (SeasonPracticeRecordMap_GetFirst(&it, (void *)((s32)((SeasonPracticeManager *)arg0)->obj124)); SeasonPracticeRecordMap_GetEnd(&end, (void *)(arg0 + OFFSET_OF(SeasonPracticeManager, obj124))), SeasonPracticeRecordMap_ArePositionsDifferent(&it, &end); SeasonPracticeRecordMap_MoveNext(&it)) {
         u16 id = *(u16 *)SeasonPracticeRecordMap_GetNode(&it);
         if (id != arg1) {
             SeasonPracticeRecord_SetFriendAt(obj, i++, id, 0);
@@ -1026,7 +1030,7 @@ void FriendshipEntry_Copy(S3 *dst, const S3 *src) {
 void SeasonPracticeManager_AddToFriendships(s32 arg0, u32 arg1) {
     int it;
     int end;
-    for (SeasonPracticeRecordMap_GetFirst(&it, (void *)((s32)((SeasonPracticeManager *)arg0)->obj124)); SeasonPracticeRecordMap_GetEnd(&end, (void *)(arg0 + 0x124)), SeasonPracticeRecordMap_ArePositionsDifferent(&it, &end); SeasonPracticeRecordMap_MoveNext(&it)) {
+    for (SeasonPracticeRecordMap_GetFirst(&it, (void *)((s32)((SeasonPracticeManager *)arg0)->obj124)); SeasonPracticeRecordMap_GetEnd(&end, (void *)(arg0 + OFFSET_OF(SeasonPracticeManager, obj124))), SeasonPracticeRecordMap_ArePositionsDifferent(&it, &end); SeasonPracticeRecordMap_MoveNext(&it)) {
         s32 node = *(s32 *)(SeasonPracticeRecordMap_GetNode(&it) + 4);
         if (arg1 != *(u16 *)(node + 0x40)) {
             SeasonPracticeRecord_AddFriend((void *)*(s32 *)(SeasonPracticeRecordMap_GetNode(&it) + 4), arg1, 0);
@@ -1071,12 +1075,12 @@ void SeasonPracticeManager_Load(u8 *self, s32 flag) {
             } else {
                 p = (u8 *)SeasonPracticeData_FindRecord(n, id);
             }
-            SeasonPracticeRecordMap_Insert(&it, self + 0x124, &id, &p);
+            SeasonPracticeRecordMap_Insert(&it, self + OFFSET_OF(SeasonPracticeManager, obj124), &id, &p);
         }
     }
     for (i = 0; i < 0x2C; i++) {
         p2 = (u8 *)SeasonPracticeData_GetRecordAt(n, i);
-        if (*(u16 *)(p2 + 0x40) == 0) ((void (*)(void *, u8 **))SeasonPracticeFreeList_Add)(self + 4, &p2);
+        if (*(u16 *)(p2 + 0x40) == 0) ((void (*)(void *, u8 **))SeasonPracticeFreeList_Add)(self + OFFSET_OF(SeasonPracticeManager, obj4), &p2);
     }
     for (i = 0; i < 0x2C; i++) {
         u8 *q = (u8 *)SeasonPracticeData_GetRecordAt(n, i);
@@ -1100,7 +1104,7 @@ s32 SeasonPracticeManager_GetRecord(s32 arg0, u16 arg1) {
     int it;
     int end;
     SeasonPracticeRecordMap_Find(&it, (void *)((s32)((SeasonPracticeManager *)arg0)->obj124), &arg1);
-    SeasonPracticeRecordMap_GetEnd(&end, (void *)(arg0 + 0x124));
+    SeasonPracticeRecordMap_GetEnd(&end, (void *)((u8 *)&((SeasonPracticeManager *)arg0)->vtable + OFFSET_OF(SeasonPracticeManager, obj124)));
     if (SeasonPracticeRecordMap_ArePositionsEqual(&it, &end)) {
         return 0;
     }
@@ -1130,13 +1134,13 @@ void SeasonPracticeManager_RemoveAllPlayers(u8 *arg0) {
     char end2[8];
     u16 id;
     IdList_Create(list);
-    for (SeasonPracticeRecordMap_GetFirst(&it, ((SeasonPracticeManager *)arg0)->obj124); SeasonPracticeRecordMap_GetEnd(&end, arg0 + 0x124), SeasonPracticeRecordMap_ArePositionsDifferent(&it, &end); SeasonPracticeRecordMap_MoveNext(&it)) {
+    for (SeasonPracticeRecordMap_GetFirst(&it, ((SeasonPracticeManager *)arg0)->obj124); SeasonPracticeRecordMap_GetEnd(&end, arg0 + OFFSET_OF(SeasonPracticeManager, obj124)), SeasonPracticeRecordMap_ArePositionsDifferent(&it, &end); SeasonPracticeRecordMap_MoveNext(&it)) {
         id = *(u16 *)SeasonPracticeRecordMap_GetNode(&it);
         SeasonPracticeManager_RemovePlayer(arg0, id, 0);
         List_AddPlayerId(list, (void *)SeasonPracticeRecordMap_GetNode(&it));
     }
     for (IdList_Begin(it2, list); IdList_End(end2, list), IdListIter_NotEqual(it2, end2); IdListIter_Next(it2)) {
-        SeasonPracticeRecordMap_Remove(arg0 + 0x124, IdListIter_Get(it2));
+        SeasonPracticeRecordMap_Remove(arg0 + OFFSET_OF(SeasonPracticeManager, obj124), IdListIter_Get(it2));
     }
     IdList_Destroy(list, -1);
 }
@@ -1154,7 +1158,7 @@ void SeasonPracticeManager_RemovePlayer(u8 *arg0, u16 arg1, int arg2) {
     SeasonPracticeRecord_Copy((void *)*(s32 *)(SeasonPracticeRecordMap_GetNode(&it) + 4), tmp);
     SeasonPracticeRecord_Destroy(tmp, -1);
     if (arg2 != 0) {
-        SeasonPracticeRecordMap_RemoveAt(arg0 + 0x124, (int *)SeasonPracticeRecordMap_CopyPosition(&x, (s32 *)&it));
+        SeasonPracticeRecordMap_RemoveAt((u8 *)&((SeasonPracticeManager *)arg0)->vtable + OFFSET_OF(SeasonPracticeManager, obj124), (int *)SeasonPracticeRecordMap_CopyPosition(&x, (s32 *)&it));
     }
     ((void (*)(void *, void *))SeasonPracticeFreeList_Add)(((SeasonPracticeManager *)arg0)->obj4, &node);
 }
@@ -1168,7 +1172,8 @@ typedef struct S6AAE68 {
 void *Growth_CopyValues();
 
 typedef struct SeasonPracticeRecord {
-    /* 0000 */ u8 pad0[0x40];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x3C];
     /* 0040 */ u16 unk40;
     /* 0042 */ u8 pad42[0x2];
     /* 0044 */ s32 unk44;
@@ -1310,7 +1315,7 @@ int SeasonPracticeManager_GetTeacher(s32 p, u16 id) {
     }
     c = SeasonPracticeRecord_GetGroup(a);
     SeasonPracticeGroupMap_Find(t18, (void *)((s32)((SeasonPracticeManager *)p)->obj134), &c);
-    ((void (*)(int *, void *))SeasonPracticeGroupMap_GetEnd)(t10, (u8 *)p + 0x134);
+    ((void (*)(int *, void *))SeasonPracticeGroupMap_GetEnd)(t10, (u8 *)&((SeasonPracticeManager *)p)->vtable + OFFSET_OF(SeasonPracticeManager, obj134));
     if (SeasonPracticeGroupMap_ArePositionsEqual(t18, t10) != 0) {
         return 0;
     }
@@ -1348,11 +1353,11 @@ void SeasonPracticeManager_JoinGroup(u8 *arg0, u8 arg1, s32 arg2, u32 arg3) {
     SeasonPracticeRecord_SetGroup(obj, sp8, 0);
     SeasonPracticeRecord_SetGroupLeader(obj, arg2);
     SeasonPracticeGroupMap_Find(sp14, ((SeasonPracticeManager *)arg0)->obj134, &sp8);
-    ((void (*)(int *, void *))SeasonPracticeGroupMap_GetEnd)(sp10, arg0 + 0x134);
+    ((void (*)(int *, void *))SeasonPracticeGroupMap_GetEnd)(sp10, (u8 *)&((SeasonPracticeManager *)arg0)->vtable + OFFSET_OF(SeasonPracticeManager, obj134));
     if (SeasonPracticeGroupMap_ArePositionsEqual(sp14, sp10) != 0) {
         ShortBag_Create(sp18);
         ShortBag_Add(sp18, &spA);
-        SeasonPracticeGroupMap_Insert(spC, arg0 + 0x134, &sp8, sp18);
+        SeasonPracticeGroupMap_Insert(spC, arg0 + OFFSET_OF(SeasonPracticeManager, obj134), &sp8, sp18);
         ShortBag_Destroy(sp18, -1);
     } else {
         ShortBag_Add((u8 *)SeasonPracticeGroupMap_GetNode(sp14) + 4, &spA);
@@ -1366,7 +1371,7 @@ void SeasonPracticeManager_LeaveGroup(void * self, u16 id) {
         s32 it, p, end, e1, r, t, b2, e2;
         u8 b = SeasonPracticeRecord_GetGroup(o);
         SeasonPracticeRecord_ClearGroup(o);
-        ((void (*)(void *, void *, void *))SeasonPracticeGroupMap_Find)(&it, (u8 *)((s32)self + 0x134), &b);
+        ((void (*)(void *, void *, void *))SeasonPracticeGroupMap_Find)(&it, (u8 *)((u8 *)&((SeasonPracticeManager *)self)->vtable + OFFSET_OF(SeasonPracticeManager, obj134)), &b);
         ((void (*)(void *, void *))SeasonPracticeGroupMap_GetEnd)(&end, ((SeasonPracticeManager *)self)->obj134);
         if (!SeasonPracticeGroupMap_ArePositionsEqual(&it, &end)) {
             o = (u8 *)SeasonPracticeGroupMap_GetNode((int *)&it) + 4;
@@ -1583,7 +1588,7 @@ void *SeasonPracticeFreeList_Init(void *arg0) {
 
 void *SeasonPracticeFreeList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_160908);
+        ((SeasonPracticeFreeList *)arg0)->unk0 = ((u8 *)lbl_1_data_160908);
         SeasonPracticeFreeList_FreeBlocks(arg0);
         *(int *)(((char *)((SeasonPracticeFreeList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((SeasonPracticeFreeList *)arg0)->unk18) = 0;
@@ -1620,12 +1625,12 @@ s32 *SeasonPracticeFreeList_GetAt(void *, u32);
 s32 *SeasonPracticeFreeList_GetAt(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(SeasonPracticeFreeList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 int SeasonPracticeFreeList_GetCount(int* arg0) { return arg0[1]; }
@@ -1656,8 +1661,8 @@ int SeasonPracticeFreeList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((SeasonPracticeFreeList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((SeasonPracticeFreeList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((SeasonPracticeFreeList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((SeasonPracticeFreeList *)arg0)->obj10;
     *(void **)((char *)((SeasonPracticeFreeList *)arg0)->unk18 + 4) = node;
     ((SeasonPracticeFreeList *)arg0)->unk18 = node;
     ((SeasonPracticeFreeList *)arg0)->unk8 += 1;
@@ -1695,7 +1700,7 @@ void SeasonPracticeFreeList_InitBlock(void *arg0) {
 extern "C" void *SeasonPracticeFreeList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj08 *obj = *(VObj08 **)((u8 *)&((SeasonPracticeFreeList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_160914);
+        ((SeasonPracticeFreeList *)arg0)->unk0 = ((u32 *)lbl_1_data_160914);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -1806,7 +1811,7 @@ void *SeasonPracticeGroupTree_Find(void *arg0, void *key) {
 void SeasonPracticeGroupTree_SplitNode(u8 *arg0, u8 *arg1) {
     *(s32 *)(*(u8 **)(arg1 + 0x24) + 0x1c) = 0;
     *(s32 *)(*(u8 **)(arg1 + 0x28) + 0x1c) = 0;
-    if (arg1 != *(u8 **)arg0) {
+    if (arg1 != ((u8 *)((SeasonPracticeGroupTree *)arg0)->unk0)) {
         *(s32 *)(arg1 + 0x1c) = 1;
         if (*(s32 *)(*(u8 **)(arg1 + 0x20) + 0x1c) == 1) {
             SeasonPracticeGroupTree_Rebalance(arg0, arg1);
@@ -1959,7 +1964,7 @@ void SeasonPracticeGroupTree_Rebalance(void *arg0, void *arg1) {
             great->unk10 = a[1];
         }
     } else {
-        *(N6AC154 **)arg0 = a[1];
+        *(N6AC154 * *)&((SeasonPracticeGroupTree *)arg0)->unk0 = a[1];
     }
     a[1]->unkC = a[0];
     a[1]->unk10 = a[2];
@@ -2297,9 +2302,9 @@ D8008_Node *SeasonPracticeGroupTree_InitNode(D8008_Node *arg0, u8 *arg1, void *a
 {
     SeasonPracticeGroupTree_CreatePair((u8 *)arg0, arg1, arg2);
     ((SeasonPracticeGroupTree *)arg0)->unk1C = arg3;
-    ((D8008_Node **)arg0)[8] = arg4;
-    ((D8008_Node **)arg0)[9] = arg5;
-    ((D8008_Node **)arg0)[10] = arg6;
+    ((D8008_Node * *)&((SeasonPracticeGroupTree *)arg0)->unk0)[8] = arg4;
+    ((D8008_Node * *)&((SeasonPracticeGroupTree *)arg0)->unk0)[9] = arg5;
+    ((D8008_Node * *)&((SeasonPracticeGroupTree *)arg0)->unk0)[10] = arg6;
     return arg0;
 }
 #pragma optimize_for_size reset
@@ -2307,9 +2312,9 @@ D8008_Node *SeasonPracticeRecordTree_InitNode(D8008_Node *arg0, s32 *arg1, s32 *
 {
     SeasonPracticeRecordTree_SetPair(arg0, (u16 *)arg1, arg2);
     ((SeasonPracticeRecordTree *)arg0)->unk8 = arg3;
-    ((D8008_Node **)arg0)[3] = arg4;
-    ((D8008_Node **)arg0)[4] = arg5;
-    ((D8008_Node **)arg0)[5] = arg6;
+    ((D8008_Node * *)&((SeasonPracticeRecordTree *)arg0)->unk0)[3] = arg4;
+    ((D8008_Node * *)&((SeasonPracticeRecordTree *)arg0)->unk0)[4] = arg5;
+    ((D8008_Node * *)&((SeasonPracticeRecordTree *)arg0)->unk0)[5] = arg6;
     return arg0;
 }
 
@@ -2384,7 +2389,7 @@ int FriendshipEntry_Destroy(int arg0, int arg1) {
 
 void *SeasonPracticeRecord_Create(void *arg0) {
     Growth_CreateRecord(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_160920);
+    ((SeasonPracticeRecord *)arg0)->vtable = ((u8 *)lbl_1_data_160920);
     ((SeasonPracticeRecord *)arg0)->unk40 = 0;
     ((SeasonPracticeRecord *)arg0)->unk44 = 0x72;
     ((SeasonPracticeRecord *)arg0)->unk48 = 0x72;
@@ -2407,7 +2412,7 @@ u8 *SeasonPracticeRecord_FindFriend(void *arg0, s32 arg1) {
     s32 i;
     for (i = 0; i < 0x2C; i++) {
         if ((u32)arg1 == ((SeasonPracticeRecord *)p)->unk4C) {
-            return (u8 *)arg0 + i * 4 + 0x4C;
+            return (u8 *)&((SeasonPracticeRecord *)arg0)->unk4C + i * 4;
         }
         p += 4;
     }
@@ -2442,15 +2447,15 @@ void SeasonPracticeRecord_AddFriend(void *arg0, u32 arg1, int arg2) {
 #pragma function_align reset
 
 void SeasonPracticeRecord_ClearGroup(u8 *arg0) {
-    arg0[0xFC] = 0x16;
+    ((SeasonPracticeRecord *)arg0)->objFC[0] = 0x16;
 }
 
 int SeasonPracticeRecord_IsInGroup(u8 *arg0) {
-    return arg0[0xFC] != 0x16;
+    return ((SeasonPracticeRecord *)arg0)->objFC[0] != 0x16;
 }
 
 void SeasonPracticeRecord_SetGroup(u8 *arg0, u8 arg1, s32 arg2) {
-    arg0[0xFC] = arg1;
+    ((SeasonPracticeRecord *)arg0)->objFC[0] = arg1;
     SeasonPracticeRecord_SetGroupLeader(arg0, arg2);
 }
 
@@ -2468,7 +2473,7 @@ void SeasonPracticeRecord_SetGroupLeader(void *arg0, s32 arg1) {
 
 void SeasonPracticeRecord_SetFriendAt(void *, int, u32, int);
 int SeasonPracticeRecord_IsGroupLeader(u8 *arg0) {
-    return (arg0[0xFC] >> 7) & 1;
+    return (((SeasonPracticeRecord *)arg0)->objFC[0] >> 7) & 1;
 }
 
 typedef struct SeasonPracticeData {
@@ -2503,7 +2508,7 @@ u8 SeasonPracticeData_GetItemDays(void *arg0, void *arg1) {
 }
 
 u8 *SeasonPracticeData_GetRecordAt(u8 *arg0, s32 arg1) {
-    return arg0 + arg1 * 0x100 + 0x30;
+    return ((SeasonPracticeData *)arg0)->obj30 + arg1 * 0x100;
 }
 
 u8 *SeasonPracticeData_FindRecord(u8 *arg0, u32 arg1) {
@@ -2511,7 +2516,7 @@ u8 *SeasonPracticeData_FindRecord(u8 *arg0, u32 arg1) {
     s32 i;
     for (i = 0; i < 0x2C; i++) {
         if (arg1 == ((SeasonPracticeData *)p)->unk70) {
-            return arg0 + i * 0x100 + 0x30;
+            return ((SeasonPracticeData *)arg0)->obj30 + i * 0x100;
         }
         p += 0x100;
     }
@@ -2626,7 +2631,8 @@ s32 Growth_MirrorPitchForLefty(void *arg0, s32 arg1) {
 }
 
 typedef struct PracticeGrowth {
-    /* 0000 */ u8 pad0[0x14];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x10];
     /* 0014 */ u8 *unk14;
     /* 0018 */ s32 unk18;
     /* 001C */ u16 unk1C;
@@ -2636,7 +2642,7 @@ typedef struct PracticeGrowth {
 extern void *lbl_1_data_160960[];
 void *PracticeGrowth_Create(void *arg0) {
     GrowthSource_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_160960);
+    ((PracticeGrowth *)arg0)->vtable = ((u8 *)lbl_1_data_160960);
     *(s32 *)((u8 *)&((PracticeGrowth *)arg0)->unk14) = 0;
     ((PracticeGrowth *)arg0)->unk18 = 0x72;
     *(s16 *)((u8 *)&((PracticeGrowth *)arg0)->unk1C) = 0;
@@ -2681,7 +2687,7 @@ void PracticeGrowth_AddDay(u8 *arg0) {
     a = (s32)Season_GetUserTeam();
     n = Roster_GetTeamSize(a, 0x2c);
     for (i = 0; i < n; i++) {
-        GrowthValues_Reset(arg0 + 0x20);
+        GrowthValues_Reset(arg0 + OFFSET_OF(PracticeGrowth, obj20));
         ((PracticeGrowth *)arg0)->unk1C = fn_1_107A00(a, i, 0x2c);
         *(u16 *)((u8 *)&((PracticeGrowth *)arg0)->unk1E) = SeasonPracticeManager_GetTeacher((s32)SeasonPracticeManager_Get(), ((PracticeGrowth *)arg0)->unk1C);
         p = (u8 *)SeasonPracticeManager_GetRecord((s32)SeasonPracticeManager_Get(), ((PracticeGrowth *)arg0)->unk1C);
@@ -2694,7 +2700,7 @@ void PracticeGrowth_AddDay(u8 *arg0) {
             x = *(s32 *)(p + 0x48);
         }
         PracticeGrowth_CalcPlayer(arg0, y, x);
-        GrowthSource_AddPlayer(arg0, ((PracticeGrowth *)arg0)->unk1C, arg0 + 0x20);
+        GrowthSource_AddPlayer(arg0, ((PracticeGrowth *)arg0)->unk1C, arg0 + OFFSET_OF(PracticeGrowth, obj20));
     }
     SeasonAutoPractice_Close();
     ((void (*)(void *))fn_1_6AD948)(arg0);
@@ -2826,7 +2832,8 @@ extern void PictureHolder_Init(void *, s32);
 extern void *lbl_1_data_160998[];
 
 typedef struct SeasonFieldViewStatus {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ u8 objDC[0x4];
     /* 00E0 */ u8 objE0[0x4];
     /* 00E4 */ u8 objE4[0x4];
@@ -2837,7 +2844,7 @@ typedef struct SeasonFieldViewStatus {
 #pragma dont_inline on
 void *SeasonFieldViewStatus_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_160998);
+    ((SeasonFieldViewStatus *)arg0)->vtable = ((u8 *)lbl_1_data_160998);
     NodeHolder_Init(((SeasonFieldViewStatus *)arg0)->objDC, 0);
     WindowHolder_Init(((SeasonFieldViewStatus *)arg0)->objE0, 0);
     PictureHolder_Init(((SeasonFieldViewStatus *)arg0)->objE4, 0);
@@ -2932,7 +2939,7 @@ extern "C" void SeasonFieldViewStatus_ShowMessage(u8 *arg0, s32 arg1) {
     } else if (arg1 < 4) {
         ((V6A6918 *)PictureHolder_Access(((SeasonFieldViewStatus *)arg0)->objE4))->vf10(1);
         ((V6A6918 *)WindowHolder_Access(((SeasonFieldViewStatus *)arg0)->objE0))->vf10(1);
-        Picture_Load(PictureHolder_Access(arg0 + 0xE4), FILE_season_practice, lbl_1_data_160978[arg1]);
+        Picture_Load(PictureHolder_Access(arg0 + OFFSET_OF(SeasonFieldViewStatus, objE4)), FILE_season_practice, lbl_1_data_160978[arg1]);
     }
     if (arg1 == 2 || arg1 == 3) {
         ((V6A6918 *)NodeHolder_Access(((SeasonFieldViewStatus *)arg0)->objE8))->vf10(1);

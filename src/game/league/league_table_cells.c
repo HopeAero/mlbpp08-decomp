@@ -1,5 +1,6 @@
 /* LeagueTableCell, LeagueTableMenu and LeagueTableNumberCell. Code from 0x3A308C to 0x3A416C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/league/types.h"
@@ -550,9 +551,10 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 typedef struct LeagueTableRecordCell {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0xDC];
     /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4[1];
 } LeagueTableRecordCell;
 #pragma cplusplus on
 extern "C" void MenuScreen_BuildBackground(void *);
@@ -632,7 +634,8 @@ extern "C" void *LeagueStatsTeamButton_New(void *arg0) {
 }
 
 typedef struct LeagueStatsTeamButton {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
     /* 00E0 */ void *unkE0;
     /* 00E4 */ void *unkE4;
@@ -725,24 +728,29 @@ void LeagueTableMenu_GetPartPosition(void *arg0, s32 arg1, s32 arg2) {
     SeasonLayout_GetPicturePosition(arg0, FILE_league_record, ((s32 *)((u8 *)lbl_1_data_12B758))[arg2]);
 }
 
+typedef struct LeagueTableCell {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
+    /* 00DC */ s32 unkDC;
+} LeagueTableCell;
 extern void LeagueTableMenu_PressCancel(void *);
 void *LeagueTableCell_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_12BA20);
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
+    ((LeagueTableCell *)arg0)->vtable = ((u8 *)lbl_1_data_12BA20);
+    ((LeagueTableCell *)arg0)->unkDC = 0;
     return arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *LeagueTableCell_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Obj3A35B8 *obj = *(Obj3A35B8 **)((u8 *)arg0 + 0xDC);
-        *(void **)arg0 = ((u8 *)lbl_1_data_12BA20);
+        Obj3A35B8 *obj = ((Obj3A35B8 *)((LeagueTableCell *)arg0)->unkDC);
+        ((LeagueTableCell *)arg0)->vtable = ((u8 *)lbl_1_data_12BA20);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0xDC) = 0;
+            *(void * *)&((LeagueTableCell *)arg0)->unkDC = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -924,7 +932,7 @@ extern "C" void *LeagueTableRecordCell_Destroy(void *arg0, s32 arg1) {
     s32 i;
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        *(void **)self = ((u32 *)lbl_1_data_12B900);
+        ((LeagueTableRecordCell *)self)->vtable = ((u32 *)lbl_1_data_12B900);
         Obj3979C4 *p = ((Obj3979C4 *)((LeagueTableRecordCell *)self)->unkE0);
         if (p != 0) {
             if (p != 0) {
@@ -933,12 +941,12 @@ extern "C" void *LeagueTableRecordCell_Destroy(void *arg0, s32 arg1) {
             ((LeagueTableRecordCell *)self)->unkE0 = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
-            Obj3979C4 *q = *(Obj3979C4 **)(self + off + 0xE4);
+            Obj3979C4 *q = *(Obj3979C4 **)(self + off + OFFSET_OF(LeagueTableRecordCell, unkE4));
             if (q != 0) {
                 if (q != 0) {
                     q->v08(1);
                 }
-                *(Obj3979C4 **)(self + off + 0xE4) = 0;
+                *(Obj3979C4 **)(self + off + OFFSET_OF(LeagueTableRecordCell, unkE4)) = 0;
             }
         }
         LeagueTableCell_Destroy(arg0, 0);

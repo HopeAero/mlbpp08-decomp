@@ -1,5 +1,8 @@
 /* OriginalTeamMenu, TeamMarkMenu and OriginalTeamBackground. Code from 0x4511C to 0x477AC of ovl_main. */
 #include "common.h"
+#include "game/arrange/uniform_view_data.h"
+#include "game/arrange/team_mark_menu_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -231,21 +234,21 @@ extern "C" void *OriginalTeamMenu_Create(void *arg0) {
     OriginalTeamMenu_ClearMode(((OriginalTeamMenu *)arg0)->obj3A90);
     UniformPainter_Create(((OriginalTeamMenu *)arg0)->obj3AA0);
     ((OriginalTeamMenu *)arg0)->unk2938 = 0;
-    M2C_FIELD(arg0, s32 *, 0x293C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x335C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3360) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3364) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3368) = 0;
-    M2C_FIELD(arg0, s32 *, 0x336C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x33DC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x33E0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x33E4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x33E8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x33EC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x33F0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3A80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3A98) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3A9C) = 0;
+    *(s32 *)&((OriginalTeamMenu *)arg0)->unk293C = 0;
+    *(s32 *)&((OriginalTeamMenu *)arg0)->unk335C = 0;
+    *(s32 *)&((OriginalTeamMenu *)arg0)->unk3360 = 0;
+    *(s32 *)&((OriginalTeamMenu *)arg0)->unk3364 = 0;
+    *(s32 *)&((OriginalTeamMenu *)arg0)->unk3368 = 0;
+    *(s32 *)&((OriginalTeamMenu *)arg0)->unk336C = 0;
+    *(s32 *)&((OriginalTeamMenu *)arg0)->unk33DC = 0;
+    *(s32 *)&((OriginalTeamMenu *)arg0)->unk33E0 = 0;
+    *(s32 *)&((OriginalTeamMenu *)arg0)->unk33E4 = 0;
+    *(s32 *)&((OriginalTeamMenu *)arg0)->unk33E8 = 0;
+    *(s32 *)&((OriginalTeamMenu *)arg0)->unk33EC = 0;
+    *(s32 *)&((OriginalTeamMenu *)arg0)->unk33F0 = 0;
+    *(s32 *)&((OriginalTeamMenu *)arg0)->unk3A80 = 0;
+    *(s32 *)&((OriginalTeamMenu *)arg0)->unk3A98 = 0;
+    *(s32 *)&((OriginalTeamMenu *)arg0)->unk3A9C = 0;
     Arrange_MarkIfChanged();
     p = Arrange_GetEditedRecord();
     if (!(p[0x1B] & 1)) {
@@ -472,7 +475,7 @@ void OriginalTeamMenu_WaitFigures(void *arg0) {
 
 /* Gives the figure that wears the uniform. */
 void *UniformView_GetModel(void *arg0) {
-    return (char *)arg0 + 0x1ED0;
+    return ((UniformView *)arg0)->obj1ED0;
 }
 
 void OriginalTeamMenu_DrawCursor(void *);
@@ -521,7 +524,7 @@ void OriginalTeamMenu_HideFigures(void *arg0) {
 extern "C" void OriginalTeamMenu_SlideBackgroundIn(u8 *arg0) {
     fn_1_14340(arg0);
     SlideGroup_Add(Screen_GetTransitions(arg0), ((OriginalTeamMenu *)arg0)->obj37C0);
-    SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x37C0, 1, 0, 0, 5);
+    SlideGroup_Start(Screen_GetTransitions(arg0), (u8 *)&((OriginalTeamMenu *)arg0)->unk0 + OFFSET_OF(OriginalTeamMenu, obj37C0), 1, 0, 0, 5);
     ((VObj41F54 *)(((OriginalTeamMenu *)arg0)->obj3980))->v10(1);
 }
 #pragma cplusplus reset
@@ -530,7 +533,7 @@ extern "C" void OriginalTeamMenu_SlideBackgroundIn(u8 *arg0) {
 void OriginalTeamMenu_SlideBackgroundOut(u8 *arg0) {
     fn_1_14330(arg0);
     SlideGroup_Add(Screen_GetTransitions(arg0), ((OriginalTeamMenu *)arg0)->obj37C0);
-    SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x37C0, 2, 0, 0, 5);
+    SlideGroup_Start(Screen_GetTransitions(arg0), (u8 *)&((OriginalTeamMenu *)arg0)->unk0 + OFFSET_OF(OriginalTeamMenu, obj37C0), 2, 0, 0, 5);
 }
 
 #pragma cplusplus on
@@ -693,16 +696,16 @@ extern "C" void OriginalTeamMenu_BuildParts(void *arg0) {
 /* Creates the picture that slides behind the uniforms. */
 extern "C" void OriginalTeamMenu_BuildBackground(u8 *arg0) {
     Screen_AttachNode(((OriginalTeamMenu *)arg0)->obj3400, GameRoot_GetScreenLayer());
-    Screen_AttachNode(((OriginalTeamMenu *)arg0)->obj3500, arg0 + 0x3400);
-    Screen_AttachNode(((OriginalTeamMenu *)arg0)->obj37C0, arg0 + 0x3400);
-    Screen_AttachNode(((OriginalTeamMenu *)arg0)->obj38A0, arg0 + 0x3400);
+    Screen_AttachNode(((OriginalTeamMenu *)arg0)->obj3500, (u8 *)&((OriginalTeamMenu *)arg0)->unk0 + OFFSET_OF(OriginalTeamMenu, obj3400));
+    Screen_AttachNode(((OriginalTeamMenu *)arg0)->obj37C0, arg0 + OFFSET_OF(OriginalTeamMenu, obj3400));
+    Screen_AttachNode(((OriginalTeamMenu *)arg0)->obj38A0, arg0 + OFFSET_OF(OriginalTeamMenu, obj3400));
     ((OriginalTeamMenu *)arg0)->unk3A80 = SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(((OriginalTeamMenu *)arg0)->unk3A80, FILE_env_arrange_original_main, 0x40042434);
     SurfBuilder_AddFromFile(((OriginalTeamMenu *)arg0)->unk3A80, FILE_env_arrange_original_main, 0x4004247C);
-    Screen_AttachNode(((OriginalTeamMenu *)arg0)->obj3980, arg0 + 0x37C0);
-    Pane_SetRoot(arg0 + 0x3980, 0);
-    ((VObj41F54 *)(arg0 + 0x3980))->v10(0);
-    Picture_SetData(arg0 + 0x3980, SurfBuilder_Build(((OriginalTeamMenu *)arg0)->unk3A80, 1));
+    Screen_AttachNode(((OriginalTeamMenu *)arg0)->obj3980, (u8 *)&((OriginalTeamMenu *)arg0)->unk0 + OFFSET_OF(OriginalTeamMenu, obj37C0));
+    Pane_SetRoot((u8 *)&((OriginalTeamMenu *)arg0)->unk0 + OFFSET_OF(OriginalTeamMenu, obj3980), 0);
+    ((VObj41F54 *)(arg0 + OFFSET_OF(OriginalTeamMenu, obj3980)))->v10(0);
+    Picture_SetData(arg0 + OFFSET_OF(OriginalTeamMenu, obj3980), SurfBuilder_Build(((OriginalTeamMenu *)arg0)->unk3A80, 1));
 }
 
 #pragma cplusplus on
@@ -869,7 +872,7 @@ extern "C" void OriginalTeamMenu_DrawCursor(void *arg0) {
     s32 n;
     ((VObj41F54 *)((OriginalTeamMenu *)arg0)->unk293C)->v10(1);
     n = ListCursor_GetIndex(((OriginalTeamMenu *)arg0)->obj3370);
-    Pane_GetWorldPos(v, (u8 *)arg0 + (n << 8) + 0x2940);
+    Pane_GetWorldPos(v, ((OriginalTeamMenu *)arg0)->obj2940 + (n << 8));
     Pane_SetPosXY(((OriginalTeamMenu *)arg0)->unk293C, v[0], v[1]);
 }
 #pragma cplusplus reset
@@ -1134,7 +1137,7 @@ void OriginalTeamMenu_AskAccept(u8 *arg0) {
         } else {
             YesNoWindow_SetText(((OriginalTeamMenu *)arg0)->unk33F0, Arrange_GetHelpText(0), 1, 0, 0x19);
         }
-        YesNoWindow_Open(*(void **)(arg0 + 0x33F0), 1, 1);
+        YesNoWindow_Open(*(void * *)((u8 *)&((OriginalTeamMenu *)arg0)->unk0 + OFFSET_OF(OriginalTeamMenu, unk33F0)), 1, 1);
         ((OriginalTeamMenu *)arg0)->unk2938 = 1;
     }
 }
@@ -1146,7 +1149,7 @@ void OriginalTeamMenu_AskCancel(u8 *arg0) {
     } else {
         YesNoWindow_SetText(((OriginalTeamMenu *)arg0)->unk33F0, Arrange_GetHelpText(0), 1, 0, 0x19);
     }
-    YesNoWindow_Open(*(void **)(arg0 + 0x33F0), 1, 1);
+    YesNoWindow_Open(*(void * *)((u8 *)&((OriginalTeamMenu *)arg0)->unk0 + OFFSET_OF(OriginalTeamMenu, unk33F0)), 1, 1);
     ((OriginalTeamMenu *)arg0)->unk2938 = 2;
 }
 
@@ -1165,84 +1168,84 @@ extern u8 lbl_1_data_4430[224];
 /* Prepares the Team Mark screen with its 38 marks. */
 void *TeamMarkMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = lbl_1_data_4430;
-    ListCursor_Create((u8 *)arg0 + 0x293C);
-    ListCursor_Create((u8 *)arg0 + 0x29A8);
-    Picture_Create((u8 *)arg0 + 0x2A50);
-    Picture_Create((u8 *)arg0 + 0x2B50);
-    Picture_Create((u8 *)arg0 + 0x2C50);
-    Picture_Create((u8 *)arg0 + 0x2D50);
-    Picture_Create((u8 *)arg0 + 0x2E50);
-    Picture_Create((u8 *)arg0 + 0x2F50);
-    __construct_array((u8 *)arg0 + 0x3050, Picture_Create, Picture_Destroy, 0x100, 0x26);
-    __construct_array((u8 *)arg0 + 0x56F0, Picture_Create, Picture_Destroy, 0x100, 3);
-    M2C_FIELD(arg0, s32 *, 0x2938) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2A30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2A34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2A24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2A28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2A2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2A40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2A44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2A14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2A18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2A1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5650) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5654) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5658) = 0;
-    M2C_FIELD(arg0, s32 *, 0x565C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5660) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5664) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5668) = 0;
-    M2C_FIELD(arg0, s32 *, 0x566C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5670) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5674) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5678) = 0;
-    M2C_FIELD(arg0, s32 *, 0x567C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5680) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5684) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5688) = 0;
-    M2C_FIELD(arg0, s32 *, 0x568C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5690) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5694) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5698) = 0;
-    M2C_FIELD(arg0, s32 *, 0x569C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56A0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56A4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56A8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56B0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56B4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56B8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56BC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56C0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56C4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56C8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56CC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56D0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56D4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56D8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56DC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56E0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x56E4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2A38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2A3C) = 0;
+    ((TeamMarkMenu *)arg0)->vtable = lbl_1_data_4430;
+    ListCursor_Create(((TeamMarkMenu *)arg0)->obj293C);
+    ListCursor_Create(((TeamMarkMenu *)arg0)->obj29A8);
+    Picture_Create(((TeamMarkMenu *)arg0)->obj2A50);
+    Picture_Create(((TeamMarkMenu *)arg0)->obj2B50);
+    Picture_Create(((TeamMarkMenu *)arg0)->obj2C50);
+    Picture_Create(((TeamMarkMenu *)arg0)->obj2D50);
+    Picture_Create(((TeamMarkMenu *)arg0)->obj2E50);
+    Picture_Create(((TeamMarkMenu *)arg0)->obj2F50);
+    __construct_array(((TeamMarkMenu *)arg0)->obj3050, Picture_Create, Picture_Destroy, 0x100, 0x26);
+    __construct_array(((TeamMarkMenu *)arg0)->obj56F0, Picture_Create, Picture_Destroy, 0x100, 3);
+    *(s32 *)&((TeamMarkMenu *)arg0)->unk2938 = 0;
+    ((TeamMarkMenu *)arg0)->unk2A30 = 0;
+    *(s32 *)&((TeamMarkMenu *)arg0)->helpBox = 0;
+    *(s32 *)&((TeamMarkMenu *)arg0)->panel2A24 = 0;
+    *(s32 *)&((TeamMarkMenu *)arg0)->panel2A28 = 0;
+    *(s32 *)&((TeamMarkMenu *)arg0)->panel2A2C = 0;
+    ((TeamMarkMenu *)arg0)->unk2A40 = 0;
+    ((TeamMarkMenu *)arg0)->unk2A44 = 0;
+    ((TeamMarkMenu *)arg0)->unk2A14 = 0;
+    ((TeamMarkMenu *)arg0)->unk2A18 = 0;
+    ((TeamMarkMenu *)arg0)->unk2A1C = 0;
+    ((TeamMarkMenu *)arg0)->unk5650 = 0;
+    ((TeamMarkMenu *)arg0)->unk5654 = 0;
+    ((TeamMarkMenu *)arg0)->unk5658 = 0;
+    ((TeamMarkMenu *)arg0)->unk565C = 0;
+    ((TeamMarkMenu *)arg0)->unk5660 = 0;
+    ((TeamMarkMenu *)arg0)->unk5664 = 0;
+    ((TeamMarkMenu *)arg0)->unk5668 = 0;
+    ((TeamMarkMenu *)arg0)->unk566C = 0;
+    ((TeamMarkMenu *)arg0)->unk5670 = 0;
+    ((TeamMarkMenu *)arg0)->unk5674 = 0;
+    ((TeamMarkMenu *)arg0)->unk5678 = 0;
+    ((TeamMarkMenu *)arg0)->unk567C = 0;
+    ((TeamMarkMenu *)arg0)->unk5680 = 0;
+    ((TeamMarkMenu *)arg0)->unk5684 = 0;
+    ((TeamMarkMenu *)arg0)->unk5688 = 0;
+    ((TeamMarkMenu *)arg0)->unk568C = 0;
+    ((TeamMarkMenu *)arg0)->unk5690 = 0;
+    ((TeamMarkMenu *)arg0)->unk5694 = 0;
+    ((TeamMarkMenu *)arg0)->unk5698 = 0;
+    ((TeamMarkMenu *)arg0)->unk569C = 0;
+    ((TeamMarkMenu *)arg0)->unk56A0 = 0;
+    ((TeamMarkMenu *)arg0)->unk56A4 = 0;
+    ((TeamMarkMenu *)arg0)->unk56A8 = 0;
+    ((TeamMarkMenu *)arg0)->unk56AC = 0;
+    ((TeamMarkMenu *)arg0)->unk56B0 = 0;
+    ((TeamMarkMenu *)arg0)->unk56B4 = 0;
+    ((TeamMarkMenu *)arg0)->unk56B8 = 0;
+    ((TeamMarkMenu *)arg0)->unk56BC = 0;
+    ((TeamMarkMenu *)arg0)->unk56C0 = 0;
+    ((TeamMarkMenu *)arg0)->unk56C4 = 0;
+    ((TeamMarkMenu *)arg0)->unk56C8 = 0;
+    ((TeamMarkMenu *)arg0)->unk56CC = 0;
+    ((TeamMarkMenu *)arg0)->unk56D0 = 0;
+    ((TeamMarkMenu *)arg0)->unk56D4 = 0;
+    ((TeamMarkMenu *)arg0)->unk56D8 = 0;
+    ((TeamMarkMenu *)arg0)->unk56DC = 0;
+    ((TeamMarkMenu *)arg0)->unk56E0 = 0;
+    ((TeamMarkMenu *)arg0)->unk56E4 = 0;
+    ((TeamMarkMenu *)arg0)->unk2A38 = 0;
+    ((TeamMarkMenu *)arg0)->unk2A3C = 0;
     return arg0;
 }
 
 /* Destroys the Team Mark screen. */
 void *TeamMarkMenu_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr(arg0 + 0x56F0, Picture_Destroy, 0x100, 3);
-        __destroy_arr(arg0 + 0x3050, Picture_Destroy, 0x100, 0x26);
-        Picture_Destroy(arg0 + 0x2F50, -1);
-        Picture_Destroy(arg0 + 0x2E50, -1);
-        Picture_Destroy(arg0 + 0x2D50, -1);
-        Picture_Destroy(arg0 + 0x2C50, -1);
-        Picture_Destroy(arg0 + 0x2B50, -1);
-        Picture_Destroy(arg0 + 0x2A50, -1);
-        ListCursor_Destroy(arg0 + 0x29A8, -1);
-        ListCursor_Destroy(arg0 + 0x293C, -1);
+        __destroy_arr(((TeamMarkMenu *)arg0)->obj56F0, Picture_Destroy, 0x100, 3);
+        __destroy_arr(((TeamMarkMenu *)arg0)->obj3050, Picture_Destroy, 0x100, 0x26);
+        Picture_Destroy(((TeamMarkMenu *)arg0)->obj2F50, -1);
+        Picture_Destroy(((TeamMarkMenu *)arg0)->obj2E50, -1);
+        Picture_Destroy(((TeamMarkMenu *)arg0)->obj2D50, -1);
+        Picture_Destroy(((TeamMarkMenu *)arg0)->obj2C50, -1);
+        Picture_Destroy(((TeamMarkMenu *)arg0)->obj2B50, -1);
+        Picture_Destroy(((TeamMarkMenu *)arg0)->obj2A50, -1);
+        ListCursor_Destroy(((TeamMarkMenu *)arg0)->obj29A8, -1);
+        ListCursor_Destroy(((TeamMarkMenu *)arg0)->obj293C, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1268,33 +1271,33 @@ struct S475A4 { u8 a[0x2A38]; O475A4 *two[2]; u8 b[0x5650 - 0x2A40]; O475A4 *man
 extern "C" void TeamMarkMenu_Release(void *self) {
     u8 *s = (u8 *)self;
     s32 i;
-    if (*(O475A4 **)(s + 0x2938) != 0) {
-        delete *(O475A4 **)(s + 0x2938);
-        *(O475A4 **)(s + 0x2938) = 0;
+    if (((O475A4 *)((TeamMarkMenu *)s)->unk2938) != 0) {
+        delete *(O475A4 **)&((TeamMarkMenu *)s)->unk2938;
+        ((O475A4 *)((TeamMarkMenu *)s)->unk2938) = 0;
     }
-    if (*(O475A4 **)(s + 0x2a30) != 0) {
-        delete *(O475A4 **)(s + 0x2a30);
-        *(O475A4 **)(s + 0x2a30) = 0;
+    if (((O475A4 *)((TeamMarkMenu *)s)->unk2A30) != 0) {
+        delete *(O475A4 **)&((TeamMarkMenu *)s)->unk2A30;
+        *(O475A4 * *)&((TeamMarkMenu *)s)->unk2A30 = 0;
     }
-    if (*(O475A4 **)(s + 0x2a34) != 0) {
-        delete *(O475A4 **)(s + 0x2a34);
-        *(O475A4 **)(s + 0x2a34) = 0;
+    if (((O475A4 *)((TeamMarkMenu *)s)->helpBox) != 0) {
+        delete *(O475A4 **)&((TeamMarkMenu *)s)->helpBox;
+        ((O475A4 *)((TeamMarkMenu *)s)->helpBox) = 0;
     }
-    if (*(O475A4 **)(s + 0x2a24) != 0) {
-        delete *(O475A4 **)(s + 0x2a24);
-        *(O475A4 **)(s + 0x2a24) = 0;
+    if (((O475A4 *)((TeamMarkMenu *)s)->panel2A24) != 0) {
+        delete *(O475A4 **)&((TeamMarkMenu *)s)->panel2A24;
+        ((O475A4 *)((TeamMarkMenu *)s)->panel2A24) = 0;
     }
-    if (*(O475A4 **)(s + 0x2a28) != 0) {
-        delete *(O475A4 **)(s + 0x2a28);
-        *(O475A4 **)(s + 0x2a28) = 0;
+    if (((O475A4 *)((TeamMarkMenu *)s)->panel2A28) != 0) {
+        delete *(O475A4 **)&((TeamMarkMenu *)s)->panel2A28;
+        ((O475A4 *)((TeamMarkMenu *)s)->panel2A28) = 0;
     }
-    if (*(O475A4 **)(s + 0x2a2c) != 0) {
-        delete *(O475A4 **)(s + 0x2a2c);
-        *(O475A4 **)(s + 0x2a2c) = 0;
+    if (((O475A4 *)((TeamMarkMenu *)s)->panel2A2C) != 0) {
+        delete *(O475A4 **)&((TeamMarkMenu *)s)->panel2A2C;
+        ((O475A4 *)((TeamMarkMenu *)s)->panel2A2C) = 0;
     }
-    if (*(O475A4 **)(s + 0x2a40) != 0) {
-        delete *(O475A4 **)(s + 0x2a40);
-        *(O475A4 **)(s + 0x2a40) = 0;
+    if (((O475A4 *)((TeamMarkMenu *)s)->unk2A40) != 0) {
+        delete *(O475A4 **)&((TeamMarkMenu *)s)->unk2A40;
+        *(O475A4 * *)&((TeamMarkMenu *)s)->unk2A40 = 0;
     }
     for (i = 0; i < 0x26; i++) {
         if (((S475A4 *)self)->many[i] != 0) {

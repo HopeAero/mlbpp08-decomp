@@ -1,5 +1,8 @@
 /* LifeLoadMenu, LifeSaveCardHolder and SeasonSaveReader. Code from 0x432278 to 0x433024 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -25,17 +28,18 @@
 #include "game/ui/stretch_frame.h"
 #include "game/season/season_save_reader_data.h"
 
-/* Life Load Menu: 0x2C70 bytes. */
+/* 0x2C70 bytes */
 typedef struct LifeLoadMenu {
-    /* 0000 */ u8 pad0[0x2BB0];
-    /* 2BB0 */ u8 obj2BB0[0x30];
+    /* 0000 */ SeasonScreen season;
+    /* 2B98 */ u8 obj2B98[24];
+    /* 2BB0 */ PaneVec unk2BB0[3];
     /* 2BE0 */ s32 unk2BE0;
-    /* 2BE4 */ u8 obj2BE4[0x6C];
+    /* 2BE4 */ ListCursor cursor;
     /* 2C50 */ s32 unk2C50;
     /* 2C54 */ void *empty;
-    /* 2C58 */ u8 obj2C58[0x4];
-    /* 2C5C */ u8 obj2C5C[0x4];
-    /* 2C60 */ u8 obj2C60[0x4];
+    /* 2C58 */ void *lifeSaveCard2C58;
+    /* 2C5C */ void *lifeSaveCard2C5C;
+    /* 2C60 */ void *lifeSaveCard2C60;
     /* 2C64 */ u8 pad2C64[0xC];
 } LifeLoadMenu;
 
@@ -183,15 +187,15 @@ void *LifeLoadMenu_Create(void *arg0) {
     u8 *p;
     SeasonScreen_Create(arg0);
     *(void **)arg0 = lbl_1_data_135B28;
-    p = ((LifeLoadMenu *)arg0)->obj2BB0;
+    p = (u8 *)((LifeLoadMenu *)arg0)->unk2BB0;
     do {
         Math_ClearVec4(p);
         p += 0x10;
     } while (p < (u8 *)&((LifeLoadMenu *)arg0)->unk2BE0);
-    ListCursor_Create(((LifeLoadMenu *)arg0)->obj2BE4);
+    ListCursor_Create(&((LifeLoadMenu *)arg0)->cursor);
     ((LifeLoadMenu *)arg0)->unk2C50 = 0;
     *(s32 *)((u8 *)&((LifeLoadMenu *)arg0)->empty) = 0;
-    __construct_array(((LifeLoadMenu *)arg0)->obj2C58, LifeSaveCardHolder_InitNull, LifeSaveCardHolder_Destroy, 4, 3);
+    __construct_array(&((LifeLoadMenu *)arg0)->lifeSaveCard2C58, LifeSaveCardHolder_InitNull, LifeSaveCardHolder_Destroy, 4, 3);
     return arg0;
 }
 
@@ -205,8 +209,8 @@ void LifeSaveCardHolder_InitNull(int *arg0) {
 /* Deletes the screen that loads a saved MLB Life game. */
 void *LifeLoadMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        __destroy_arr(((LifeLoadMenu *)arg0)->obj2C58, LifeSaveCardHolder_Destroy, 4, 3);
-        ListCursor_Destroy(((LifeLoadMenu *)arg0)->obj2BE4, -1);
+        __destroy_arr(&((LifeLoadMenu *)arg0)->lifeSaveCard2C58, LifeSaveCardHolder_Destroy, 4, 3);
+        ListCursor_Destroy(&((LifeLoadMenu *)arg0)->cursor, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -302,7 +306,7 @@ void LifeLoadMenu_SetState(void *arg0, int arg1) {
 
 /* Keeps the function that runs each frame in the screen that loads a game. */
 void LifeLoadMenu_SetHandler(void *arg0, Unk54CB10 arg1) {
-    *(Unk54CB10 *)((u8 *)arg0 + 0x2B98) = arg1;
+    *(Unk54CB10 *)&((LifeLoadMenu *)arg0)->obj2B98[0] = arg1;
 }
 
 int SeasonSaveReader_IsDone(void *arg0);
@@ -328,16 +332,16 @@ void LifeLoadMenu_WaitRead(void *arg0) {
             if (SeasonSaveReader_HasSucceeded(p) != 0) {
                 a = ((s32 (*)(void *, s32))SeasonSaveReader_IsSlotUsable)(p, 0);
                 b = (s32)SeasonSaveReader_GetLifeSummary(p, 0);
-                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(((LifeLoadMenu *)self)->obj2C58), 0, (void *)b, a);
+                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(&((LifeLoadMenu *)self)->lifeSaveCard2C58), 0, (void *)b, a);
                 a = ((s32 (*)(void *, s32))SeasonSaveReader_IsSlotUsable)(p, 1);
                 b = (s32)SeasonSaveReader_GetLifeSummary(p, 1);
-                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(((LifeLoadMenu *)self)->obj2C5C), 1, (void *)b, a);
+                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(&((LifeLoadMenu *)self)->lifeSaveCard2C5C), 1, (void *)b, a);
                 b = ((s32 (*)(void *, s32))SeasonSaveReader_IsSlotUsable)(p, 2);
                 a = (s32)SeasonSaveReader_GetLifeSummary(p, 2);
-                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(((LifeLoadMenu *)self)->obj2C60), 2, (void *)a, b);
+                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(&((LifeLoadMenu *)self)->lifeSaveCard2C60), 2, (void *)a, b);
                 v = ((s32 (*)(void *))SeasonSaveReader_GetLastSlot)(p);
                 if (v != -1) {
-                    ListCursor_SetIndex(((LifeLoadMenu *)self)->obj2BE4, v);
+                    ListCursor_SetIndex(&((LifeLoadMenu *)self)->cursor, v);
                 }
                 LifeLoadMenu_PlaceCursor(self);
             }
@@ -381,22 +385,22 @@ void* SeasonSaveReader_GetLastSlot(void *arg0) { return gSeasonSaveLastSlot[0]; 
 extern "C" void LifeLoadMenu_UpdateChoice(u8 *arg0) {
     s32 idx;
     if (SeasonSaveReader_MustReload(SeasonSaveReader_Get()) != 0) {
-        LifeSaveCard_SetSave(LifeSaveCardHolder_Get(((LifeLoadMenu *)arg0)->obj2C58), 0, 0, 1);
-        LifeSaveCard_SetSave(LifeSaveCardHolder_Get(((LifeLoadMenu *)arg0)->obj2C5C), 1, 0, 1);
-        LifeSaveCard_SetSave(LifeSaveCardHolder_Get(((LifeLoadMenu *)arg0)->obj2C60), 2, 0, 1);
+        LifeSaveCard_SetSave(LifeSaveCardHolder_Get(&((LifeLoadMenu *)arg0)->lifeSaveCard2C58), 0, 0, 1);
+        LifeSaveCard_SetSave(LifeSaveCardHolder_Get(&((LifeLoadMenu *)arg0)->lifeSaveCard2C5C), 1, 0, 1);
+        LifeSaveCard_SetSave(LifeSaveCardHolder_Get(&((LifeLoadMenu *)arg0)->lifeSaveCard2C60), 2, 0, 1);
         CursorFrame_SetStill((void *)(((LifeLoadMenu *)arg0)->unk2C50), 1);
         LifeLoadMenu_SetState(arg0, 0);
     } else if (Input_IsUpPressed(0)) {
-        ListCursor_MoveUp(((LifeLoadMenu *)arg0)->obj2BE4);
+        ListCursor_MoveUp(&((LifeLoadMenu *)arg0)->cursor);
         LifeLoadMenu_PlaceCursor(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0)) {
-        ListCursor_MoveDown(((LifeLoadMenu *)arg0)->obj2BE4);
+        ListCursor_MoveDown(&((LifeLoadMenu *)arg0)->cursor);
         LifeLoadMenu_PlaceCursor(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsAcceptPressed(0)) {
-        idx = ListCursor_GetIndex(((LifeLoadMenu *)arg0)->obj2BE4);
-        if (LifeSaveCard_HasSave(LifeSaveCardHolder_Get(arg0 + idx * 4 + 0x2C58)) != 0) {
+        idx = ListCursor_GetIndex(&((LifeLoadMenu *)arg0)->cursor);
+        if (LifeSaveCard_HasSave(LifeSaveCardHolder_Get(arg0 + idx * 4 + OFFSET_OF(LifeLoadMenu, lifeSaveCard2C58))) != 0) {
             SeasonSaveReader_StartLoad(SeasonSaveReader_Get(), idx);
             CursorFrame_SetStill((void *)(((LifeLoadMenu *)arg0)->unk2C50), 1);
             LifeLoadMenu_SetState(arg0, 2);
@@ -438,9 +442,9 @@ extern "C" void LifeLoadMenu_WaitLoad(Obj427380 *arg0) {
                 Screen_SetState(arg0, 7);
             } else {
                 if (SeasonSaveReader_WasRefused(SeasonSaveReader_Get()) == 0) {
-                    LifeSaveCard_SetSave(LifeSaveCardHolder_Get(((LifeLoadMenu *)arg0)->obj2C58), 0, 0, 1);
-                    LifeSaveCard_SetSave(LifeSaveCardHolder_Get(((LifeLoadMenu *)arg0)->obj2C5C), 1, 0, 1);
-                    LifeSaveCard_SetSave(LifeSaveCardHolder_Get(((LifeLoadMenu *)arg0)->obj2C60), 2, 0, 1);
+                    LifeSaveCard_SetSave(LifeSaveCardHolder_Get(&((LifeLoadMenu *)arg0)->lifeSaveCard2C58), 0, 0, 1);
+                    LifeSaveCard_SetSave(LifeSaveCardHolder_Get(&((LifeLoadMenu *)arg0)->lifeSaveCard2C5C), 1, 0, 1);
+                    LifeSaveCard_SetSave(LifeSaveCardHolder_Get(&((LifeLoadMenu *)arg0)->lifeSaveCard2C60), 2, 0, 1);
                 }
                 CursorFrame_SetStill((void *)(((LifeLoadMenu *)arg0)->unk2C50), 0);
                 LifeLoadMenu_SetState(arg0, 1);
@@ -493,9 +497,9 @@ extern "C" void LifeLoadMenu_BuildCards(u8 *arg0) {
     void *slot;
     u8 i;
     for (i = 0; i < 3; i++) {
-        slot = arg0 + 0x2C58 + i * 4;
+        slot = arg0 + OFFSET_OF(LifeLoadMenu, lifeSaveCard2C58) + i * 4;
         LifeSaveCardHolder_Set(slot, LifeSaveCard_New((void *)i, (void *)Screen_GetLayer(arg0, 8)));
-        Pane_SetPos(LifeSaveCardHolder_Get(slot), arg0 + 0x2BB0 + i * 0x10);
+        Pane_SetPos(LifeSaveCardHolder_Get(slot), arg0 + OFFSET_OF(LifeLoadMenu, unk2BB0) + i * 0x10);
         ((Obj425D84 *)LifeSaveCardHolder_Get(slot))->vf10(1);
     }
 }
@@ -507,7 +511,7 @@ extern "C" void LifeLoadMenu_BuildCursor(u8 *arg0) {
     Obj425D84 *obj = (Obj425D84 *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
     *(Obj425D84 **)((u8 *)&((LifeLoadMenu *)arg0)->unk2C50) = obj;
     Pane_SetRoot(obj, 0);
-    Pane_SetPos(*(void **)((u8 *)&((LifeLoadMenu *)arg0)->unk2C50), arg0 + 0x2BB0 + ListCursor_GetIndex(((LifeLoadMenu *)arg0)->obj2BE4) * 0x10);
+    Pane_SetPos(*(void **)((u8 *)&((LifeLoadMenu *)arg0)->unk2C50), arg0 + OFFSET_OF(LifeLoadMenu, unk2BB0) + ListCursor_GetIndex(&((LifeLoadMenu *)arg0)->cursor) * 0x10);
     CursorFrame_SetSize(*(void **)((u8 *)&((LifeLoadMenu *)arg0)->unk2C50), 492.0f, 108.0f);
     CursorFrame_SetStill((void *)(((LifeLoadMenu *)arg0)->unk2C50), 1);
     (*(Obj425D84 **)((u8 *)&((LifeLoadMenu *)arg0)->unk2C50))->vf10(1);
@@ -515,26 +519,30 @@ extern "C" void LifeLoadMenu_BuildCursor(u8 *arg0) {
 
 /* Puts the cursor of the screen that loads a saved MLB Life game on the chosen option. */
 extern "C" void LifeLoadMenu_PlaceCursor(u8 *arg0) {
-    Pane_SetPos(*(void **)((u8 *)&((LifeLoadMenu *)arg0)->unk2C50), arg0 + 0x2BB0 + ListCursor_GetIndex(((LifeLoadMenu *)arg0)->obj2BE4) * 0x10);
+    Pane_SetPos(*(void **)((u8 *)&((LifeLoadMenu *)arg0)->unk2C50), arg0 + OFFSET_OF(LifeLoadMenu, unk2BB0) + ListCursor_GetIndex(&((LifeLoadMenu *)arg0)->cursor) * 0x10);
 }
 
 /* Prepares the choice among the three saved games. */
 void LifeLoadMenu_InitCursor(void *arg0) {
     u8 *p = (u8 *)arg0;
-    ListCursor_SetOrientation(((LifeLoadMenu *)p)->obj2BE4, 0);
-    fn_1_C7D24(p + 0x2BE4, 0);
-    fn_1_C7D2C(p + 0x2BE4, 0);
-    ListCursor_SetCount(p + 0x2BE4, 3);
-    ListCursor_SetColumns(p + 0x2BE4, 3);
+    ListCursor_SetOrientation(&((LifeLoadMenu *)p)->cursor, 0);
+    fn_1_C7D24(p + OFFSET_OF(LifeLoadMenu, cursor), 0);
+    fn_1_C7D2C(p + OFFSET_OF(LifeLoadMenu, cursor), 0);
+    ListCursor_SetCount(p + OFFSET_OF(LifeLoadMenu, cursor), 3);
+    ListCursor_SetColumns(p + OFFSET_OF(LifeLoadMenu, cursor), 3);
 }
 
+typedef struct LifeSaveCardHolder {
+    /* 00 */ void *unk0;
+} LifeSaveCardHolder;
+
 /* Keeps the card of a saved game of MLB Life in an empty place. */
-void LifeSaveCardHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
+void LifeSaveCardHolder_Init(int* arg0, int arg1) { *(int *)&((LifeSaveCardHolder *)arg0)->unk0 = arg1; }
 
 /* Deletes the card of a saved game of MLB Life that a screen keeps. */
 extern "C" void *LifeSaveCardHolder_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        D6A40_Del *p = *(D6A40_Del **)arg0;
+        D6A40_Del *p = ((D6A40_Del *)((LifeSaveCardHolder *)arg0)->unk0);
         if (p != 0) {
             delete p;
         }
@@ -549,7 +557,7 @@ extern "C" void * LifeSaveCardHolder_Access(void *arg0);
 extern "C" void * LifeSaveCardHolder_Get(void *arg0) { return LifeSaveCardHolder_Access(arg0); }
 
 /* Reads the kept card of a saved game of MLB Life. */
-extern "C" void *LifeSaveCardHolder_Access(void *arg0) { return *(void **)arg0; }
+extern "C" void *LifeSaveCardHolder_Access(void *arg0) { return ((LifeSaveCardHolder *)arg0)->unk0; }
 
 /* Keeps a new card of a saved game of MLB Life and deletes the old one. */
 extern "C" void LifeSaveCardHolder_Set(void *a0, void *a1) {

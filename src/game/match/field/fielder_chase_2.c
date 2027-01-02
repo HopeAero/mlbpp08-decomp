@@ -11,6 +11,7 @@
 #include "game/match/field/fielder_speed_and_look.h"
 #include "game/match/field/fielder_with_ball.h"
 #include "game/match/field/play_scene.h"
+#include "game/match/at_bat/at_bat_state.h"
 extern f32 gFielderProbe[];
 
 extern u16 Fielder_GetStickDir(u8);
@@ -455,7 +456,7 @@ void Fielder_StartRunFromStand(void) {
 #pragma fp_contract reset
 static inline u8 Pressed35F24C(void) {
     u32 b;
-    if (gAtBat[0x37584] != 0) return 1;
+    if (((AtBatState *)gAtBat)->mode != 0) return 1;
     b = gMatch->flags & 0x7E;
     if (b != 0) {
         gCurrentFielder->buttons |= b;

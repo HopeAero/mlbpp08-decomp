@@ -128,13 +128,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
@@ -452,18 +452,44 @@ extern "C" void *SmokeEmitter_New(void *self, void *a, P2ED31C *p, s32 d) {
 #pragma cplusplus reset
 
 typedef struct SmokeEmitter {
-    /* 0000 */ u8 pad0[0x58];
+    u8 pad0[0x55];
+    /* 055 */ u8 active;
+    u8 pad56[0x2];
     /* 0058 */ f32 unk58;
     /* 005C */ u8 pad5C[0x18];
     /* 0074 */ u8 *unk74;
-    /* 0078 */ u8 pad78[0x13C];
-    /* 01B4 */ f32 unk1B4;
-    /* 01B8 */ u8 pad1B8[0x48];
+    u8 pad78[0x134];
+    /* 1AC */ u8 unk1AC;
+    u8 pad1AD[0x3];
+    /* 1B0 */ s32 count;
+    /* 1B4 */ f32 period;
+    /* 1B8 */ f32 unk1B8;
+    /* 1BC */ f32 unk1BC;
+    /* 1C0 */ f32 unk1C0;
+    /* 1C4 */ f32 unk1C4;
+    /* 1C8 */ f32 unk1C8;
+    /* 1CC */ f32 unk1CC;
+    /* 1D0 */ f32 unk1D0;
+    /* 1D4 */ f32 unk1D4;
+    /* 1D8 */ f32 unk1D8;
+    /* 1DC */ f32 unk1DC;
+    /* 1E0 */ u8 randomColor;
+    u8 pad1E1[0x3];
+    /* 1E4 */ f32 unk1E4;
+    /* 1E8 */ f32 unk1E8;
+    /* 1EC */ f32 unk1EC;
+    /* 1F0 */ f32 unk1F0;
+    u8 pad1F4[0xC];
     /* 0200 */ f32 unk200;
     /* 0204 */ f32 unk204;
     /* 0208 */ f32 unk208;
     /* 020C */ f32 unk20C;
-    /* 0210 */ u8 pad210[0xB0];
+    u8 pad210[0x10];
+    /* 220 */ u8 obj220[0x20];
+    /* 240 */ u8 obj240[0x20];
+    /* 260 */ u8 obj260[0x20];
+    /* 280 */ u8 obj280[0x20];
+    /* 2A0 */ u8 obj2A0[0x20];
     /* 02C0 */ f32 unk2C0;
     /* 02C4 */ f32 unk2C4;
     /* 02C8 */ f32 unk2C8;
@@ -471,18 +497,18 @@ typedef struct SmokeEmitter {
 #pragma optimize_for_size on
 #pragma optimize_for_size on
 void SmokeEmitter_Update(u8 *arg0) {
-    if (arg0[0x55] != 0) {
+    if (((SmokeEmitter *)arg0)->active != 0) {
         ParticleEmitter_UpdateParticles(arg0);
     }
-    if (arg0[0x1AC] != 0) {
-        if (((SmokeEmitter *)arg0)->unk2C4 > ((SmokeEmitter *)arg0)->unk1B4) {
+    if (((SmokeEmitter *)arg0)->unk1AC != 0) {
+        if (((SmokeEmitter *)arg0)->unk2C4 > ((SmokeEmitter *)arg0)->period) {
             ((SmokeEmitter *)arg0)->unk2C4 = 0.0f;
             SmokeEmitter_Emit(arg0);
         }
         ((SmokeEmitter *)arg0)->unk2C4 += ((SmokeEmitter *)arg0)->unk58;
         ((SmokeEmitter *)arg0)->unk2C0 += ((SmokeEmitter *)arg0)->unk58;
         if (((SmokeEmitter *)arg0)->unk2C8 > 0.0f && ((SmokeEmitter *)arg0)->unk2C8 < ((SmokeEmitter *)arg0)->unk2C0) {
-            arg0[0x1AC] = 0;
+            ((SmokeEmitter *)arg0)->unk1AC = 0;
             ((SmokeEmitter *)arg0)->unk2C8 = -1.0f;
         }
     }
@@ -538,20 +564,20 @@ extern "C" void SmokeEmitter_Emit(void *arg0) {
     s32 i;
     Emitter2ED6A8 *self = (Emitter2ED6A8 *)arg0;
 
-    for (i = 0; i < self->count; i++) {
+    for (i = 0; i < ((SmokeEmitter *)self)->count; i++) {
         RandomIn2ED6A8(self->range[0]);
         p.v90 = Vec_Add(&self->range[0], v);
         RandomIn2ED6A8(self->range[1]);
         p.vA0 = Vec_Add(&self->range[1], v);
         RandomIn2ED6A8(self->range[2]);
         p.vC0 = Vec_Add(&self->range[2], v);
-        if (self->randomColor == 0) {
+        if (((SmokeEmitter *)self)->randomColor == 0) {
             p.color = self->color;
         } else {
-            p.color.r = self->color.r * tenth2ED6A8();
-            p.color.g = self->color.g * tenth2ED6A8();
-            p.color.b = self->color.b * tenth2ED6A8();
-            p.color.a = self->color.a;
+            p.color.r = ((SmokeEmitter *)self)->unk1E4 * tenth2ED6A8();
+            p.color.g = ((SmokeEmitter *)self)->unk1E8 * tenth2ED6A8();
+            p.color.b = ((SmokeEmitter *)self)->unk1EC * tenth2ED6A8();
+            p.color.a = ((SmokeEmitter *)self)->unk1F0;
         }
         RandomIn2ED6A8(self->range[3]);
         p.vB0 = Vec_Add(&self->range[3], v);
@@ -559,14 +585,14 @@ extern "C" void SmokeEmitter_Emit(void *arg0) {
         p.vD0 = Vec_Add(&self->range[4], v);
         RandomIn2ED6A8(self->range[5]);
         p.vE0 = Vec_Add(&self->range[5], v);
-        p.life = self->x1D0 + self->x1D4 * spread2ED6A8();
-        p.size = self->x1D8 + self->x1DC * spread2ED6A8();
-        p.f8 = self->x1B8 + self->x1C4 * spread2ED6A8();
-        p.fC = self->x1BC + self->x1C8 * spread2ED6A8();
-        p.f100 = self->x1C0 + self->x1CC * spread2ED6A8();
+        p.life = ((SmokeEmitter *)self)->unk1D0 + ((SmokeEmitter *)self)->unk1D4 * spread2ED6A8();
+        p.size = ((SmokeEmitter *)self)->unk1D8 + ((SmokeEmitter *)self)->unk1DC * spread2ED6A8();
+        p.f8 = ((SmokeEmitter *)self)->unk1B8 + ((SmokeEmitter *)self)->unk1C4 * spread2ED6A8();
+        p.fC = ((SmokeEmitter *)self)->unk1BC + ((SmokeEmitter *)self)->unk1C8 * spread2ED6A8();
+        p.f100 = ((SmokeEmitter *)self)->unk1C0 + ((SmokeEmitter *)self)->unk1CC * spread2ED6A8();
         ParticleEmitter_AddParticle(self, &p);
     }
-    self->active = 1;
+    ((SmokeEmitter *)self)->active = 1;
 }
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -743,7 +769,47 @@ void SmokeSettings_SetGrowth(u8 *__restrict arg0, f32 *__restrict arg1, f32 *__r
 }
 
 typedef struct SmokeSettings {
-    /* 0000 */ u8 pad0[0x100];
+    u8 pad0[0x60];
+    /* 060 */ f32 unk60;
+    /* 064 */ f32 unk64;
+    /* 068 */ f32 unk68;
+    /* 06C */ f32 unk6C;
+    /* 070 */ f32 unk70;
+    /* 074 */ f32 unk74;
+    /* 078 */ f32 unk78;
+    /* 07C */ f32 unk7C;
+    /* 080 */ f32 unk80;
+    /* 084 */ f32 unk84;
+    /* 088 */ f32 unk88;
+    /* 08C */ f32 unk8C;
+    /* 090 */ f32 unk90;
+    /* 094 */ f32 unk94;
+    /* 098 */ f32 unk98;
+    /* 09C */ f32 unk9C;
+    /* 0A0 */ f32 unkA0;
+    /* 0A4 */ f32 unkA4;
+    /* 0A8 */ f32 unkA8;
+    /* 0AC */ f32 unkAC;
+    /* 0B0 */ f32 unkB0;
+    /* 0B4 */ f32 unkB4;
+    /* 0B8 */ f32 unkB8;
+    /* 0BC */ f32 unkBC;
+    /* 0C0 */ f32 unkC0;
+    /* 0C4 */ f32 unkC4;
+    /* 0C8 */ f32 unkC8;
+    /* 0CC */ f32 unkCC;
+    /* 0D0 */ f32 unkD0;
+    /* 0D4 */ f32 unkD4;
+    /* 0D8 */ f32 unkD8;
+    /* 0DC */ f32 unkDC;
+    /* 0E0 */ f32 unkE0;
+    /* 0E4 */ f32 unkE4;
+    /* 0E8 */ f32 unkE8;
+    /* 0EC */ f32 unkEC;
+    /* 0F0 */ f32 unkF0;
+    /* 0F4 */ f32 unkF4;
+    /* 0F8 */ f32 unkF8;
+    /* 0FC */ f32 unkFC;
     /* 0100 */ f32 unk100;
     /* 0104 */ f32 unk104;
     /* 0108 */ f32 unk108;

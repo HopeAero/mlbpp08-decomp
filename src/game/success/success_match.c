@@ -1,5 +1,11 @@
 /* SuccessAbilityList, SuccessStatusPanel and SuccessMatch. Code from 0x1F7214 to 0x1FB230 of ovl_main. */
 #include "common.h"
+#include "game/success/success_data.h"
+#include "game/roster/offset_of.h"
+#include "game/menu/pitcher_menu_data.h"
+#include "game/menu/pre_match_menu_data.h"
+#include "game/success/success_match_data.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
@@ -260,16 +266,16 @@ extern "C" void SuccessMatch_SetupTeams(void) {
     }
     n = 0;
     for (place = 0; place < 40; place++) {
-        player = &((Player1F7400 *)(lbl_1_bss_BA58 + 0x17C))[place];
+        player = &((Player1F7400 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, mates)))[place];
         if (SuccessMate_IsUsed(player) == 0) {
             continue;
         }
-        switch (*(u16 *)(lbl_1_bss_BA58 + place * 0x104 + 0x260)) {
+        switch (*(u16 *)(lbl_1_bss_BA58 + place * 0x104 + OFFSET_OF(SuccessState, mates[0].player.character))) {
         case 2:
-            if (lbl_1_bss_BA58[0xFE] == 0) {
+            if (lbl_1_bss_BA58[OFFSET_OF(SuccessState, player.unkFE)] == 0) {
                 continue;
             }
-            if (lbl_1_bss_BA58[0xFE] == 1) {
+            if (lbl_1_bss_BA58[OFFSET_OF(SuccessState, player.unkFE)] == 1) {
                 recs[n].one = 1;
             } else if (Player_GetMainPosition(lbl_1_bss_BA58) != 8) {
                 recs[n].t0 = 1;
@@ -286,7 +292,7 @@ extern "C" void SuccessMatch_SetupTeams(void) {
             }
             break;
         case 6:
-            if (lbl_1_bss_BA58[0xFE] == 1) {
+            if (lbl_1_bss_BA58[OFFSET_OF(SuccessState, player.unkFE)] == 1) {
                 recs[n].one = 1;
             } else if (Player_GetMainPosition(lbl_1_bss_BA58) != 1) {
                 recs[n].t0 = 1;
@@ -297,7 +303,7 @@ extern "C" void SuccessMatch_SetupTeams(void) {
             }
             break;
         case 7:
-            if (lbl_1_bss_BA58[0xFE] == 2) {
+            if (lbl_1_bss_BA58[OFFSET_OF(SuccessState, player.unkFE)] == 2) {
                 if (Player_GetMainPosition(lbl_1_bss_BA58) != Player_GetMainPosition(player)) {
                     recs[n].t0 = 1;
                     recs[n].t1 = 1;
@@ -322,7 +328,7 @@ extern "C" void SuccessMatch_SetupTeams(void) {
             }
             break;
         case 8:
-            if (lbl_1_bss_BA58[0xFE] == 2) {
+            if (lbl_1_bss_BA58[OFFSET_OF(SuccessState, player.unkFE)] == 2) {
                 if (Player_GetMainPosition(lbl_1_bss_BA58) != Player_GetMainPosition(player)) {
                     recs[n].t0 = 1;
                     recs[n].t1 = 1;
@@ -347,7 +353,7 @@ extern "C" void SuccessMatch_SetupTeams(void) {
             }
             break;
         case 9:
-            if (lbl_1_bss_BA58[0xFE] == 2) {
+            if (lbl_1_bss_BA58[OFFSET_OF(SuccessState, player.unkFE)] == 2) {
                 if (Player_GetMainPosition(lbl_1_bss_BA58) != Player_GetMainPosition(player)) {
                     recs[n].t0 = 1;
                     recs[n].t1 = 1;
@@ -372,7 +378,7 @@ extern "C" void SuccessMatch_SetupTeams(void) {
             }
             break;
         case 10:
-            if (lbl_1_bss_BA58[0xFE] == 2) {
+            if (lbl_1_bss_BA58[OFFSET_OF(SuccessState, player.unkFE)] == 2) {
                 if (Player_GetMainPosition(lbl_1_bss_BA58) != Player_GetMainPosition(player)) {
                     recs[n].t0 = 1;
                     recs[n].t1 = 1;
@@ -408,7 +414,7 @@ extern "C" void SuccessMatch_SetupTeams(void) {
     recs[n].who = &tmp;
     recs[n].lv = SuccessMate_GetCondition(lbl_1_bss_BA58);
     recs[n].on = 1;
-    mode = lbl_1_bss_BA58[0xFE];
+    mode = lbl_1_bss_BA58[OFFSET_OF(SuccessState, player.unkFE)];
     if (mode != 0) {
         recs[n].e0 = 1;
         recs[n].e1 = 1;
@@ -433,7 +439,7 @@ extern "C" void SuccessMatch_SetupTeams(void) {
             recs[n].m = 6;
         }
     }
-    if (lbl_1_bss_BA58[0xFE] == 1) {
+    if (lbl_1_bss_BA58[OFFSET_OF(SuccessState, player.unkFE)] == 1) {
         for (i = 0; i < n + 1; i++) {
             if (Player_IsUsed(recs[i].who) != 0 && ((u8 *)hdr.used)[Player_GetMainPosition(recs[i].who) - 1] == 0) {
                 recs[i].t0 = 1;
@@ -451,7 +457,7 @@ extern "C" void SuccessMatch_SetupTeams(void) {
             ((Career1F7400 *)lbl_1_bss_BA58)->x167[i] = 0;
         } else {
             for (j = 0; j < 40; j++) {
-                if (((u16 (*)(void *))Player_GetId)(slot->xC) == ((u16 (*)(void *))Player_GetId)(&((Player1F7400 *)(lbl_1_bss_BA58 + 0x17C))[j])) {
+                if (((u16 (*)(void *))Player_GetId)(slot->xC) == ((u16 (*)(void *))Player_GetId)(&((Player1F7400 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, mates)))[j])) {
                     ((Career1F7400 *)lbl_1_bss_BA58)->x167[i] = j + 1;
                     break;
                 }
@@ -464,7 +470,7 @@ extern "C" void SuccessMatch_SetupTeams(void) {
             ((Career1F7400 *)lbl_1_bss_BA58)->x170[i] = 0;
         } else {
             for (j = 0; j < 40; j++) {
-                if (((u16 (*)(void *))Player_GetId)(slot->xC) == ((u16 (*)(void *))Player_GetId)(&((Player1F7400 *)(lbl_1_bss_BA58 + 0x17C))[j])) {
+                if (((u16 (*)(void *))Player_GetId)(slot->xC) == ((u16 (*)(void *))Player_GetId)(&((Player1F7400 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, mates)))[j])) {
                     ((Career1F7400 *)lbl_1_bss_BA58)->x170[i] = j + 1;
                     break;
                 }
@@ -481,207 +487,18 @@ extern "C" void SuccessMatch_SetupTeams(void) {
 
 extern "C" void __construct_array(void *, s32 (*)(s32), void *(*)(void *, int), u32, u32);
 
-typedef struct SuccessState {
-    /* 0000 */ u8 pad0[0x100];
-    /* 0100 */ u32 unk100;
-    /* 0104 */ u16 unk104;
-    /* 0106 */ u8 unk106;
-    /* 0107 */ u8 unk107;
-    /* 0108 */ u8 unk108;
-    /* 0109 */ u8 pad109[0x1A];
-    /* 0123 */ u8 unk123;
-    /* 0124 */ u8 unk124;
-    /* 0125 */ u8 pad125[0x11];
-    /* 0136 */ u8 unk136;
-    /* 0137 */ u8 unk137;
-    /* 0138 */ u8 unk138;
-    /* 0139 */ u8 unk139;
-    /* 013A */ u8 unk13A;
-    /* 013B */ u8 unk13B;
-    /* 013C */ u8 unk13C;
-    /* 013D */ u8 unk13D;
-    /* 013E */ u8 unk13E;
-    /* 013F */ u8 unk13F;
-    /* 0140 */ u8 unk140;
-    /* 0141 */ u8 unk141;
-    /* 0142 */ u8 unk142;
-    /* 0143 */ u8 unk143;
-    /* 0144 */ s16 unk144;
-    /* 0146 */ u8 pad146[0x11];
-    /* 0157 */ u8 unk157;
-    /* 0158 */ u8 unk158;
-    /* 0159 */ u8 unk159;
-    /* 015A */ u8 unk15A;
-    /* 015B */ u8 unk15B;
-    /* 015C */ u8 unk15C;
-    /* 015D */ u8 unk15D;
-    /* 015E */ u8 unk15E;
-    /* 015F */ u8 unk15F;
-    /* 0160 */ u8 unk160;
-    /* 0161 */ u8 unk161;
-    /* 0162 */ u8 unk162;
-    /* 0163 */ u8 unk163;
-    /* 0164 */ u8 unk164;
-    /* 0165 */ u8 unk165;
-    /* 0166 */ u8 unk166;
-    /* 0167 */ u8 pad167[0x15];
-    /* 017C */ u8 obj17C[0x28A0];
-    /* 2A1C */ u8 unk2A1C;
-    /* 2A1D */ u8 unk2A1D;
-    /* 2A1E */ s16 unk2A1E;
-    /* 2A20 */ s16 unk2A20;
-    /* 2A22 */ s16 unk2A22;
-    /* 2A24 */ s16 unk2A24;
-    /* 2A26 */ s16 unk2A26;
-    /* 2A28 */ f32 unk2A28;
-    /* 2A2C */ u8 unk2A2C;
-    /* 2A2D */ u8 unk2A2D;
-    /* 2A2E */ u8 unk2A2E;
-    /* 2A2F */ u8 pad2A2F[0x1];
-    /* 2A30 */ s16 unk2A30;
-    /* 2A32 */ s16 unk2A32;
-    /* 2A34 */ s16 unk2A34;
-    /* 2A36 */ u8 pad2A36[0x12];
-    /* 2A48 */ u16 unk2A48;
-    /* 2A4A */ s16 unk2A4A;
-    /* 2A4C */ u8 unk2A4C;
-    /* 2A4D */ u8 unk2A4D;
-    /* 2A4E */ u8 unk2A4E;
-    /* 2A4F */ u8 unk2A4F;
-    /* 2A50 */ u8 unk2A50;
-    /* 2A51 */ u8 pad2A51[0x1F7];
-    /* 2C48 */ u8 unk2C48;
-    /* 2C49 */ u8 unk2C49;
-    /* 2C4A */ u8 unk2C4A;
-    /* 2C4B */ u8 unk2C4B;
-    /* 2C4C */ u8 unk2C4C;
-    /* 2C4D */ u8 unk2C4D;
-    /* 2C4E */ u8 pad2C4E[0x2];
-    /* 2C50 */ u32 unk2C50;
-    /* 2C54 */ u16 unk2C54;
-    /* 2C56 */ u16 unk2C56;
-    /* 2C58 */ u16 unk2C58;
-    /* 2C5A */ u16 unk2C5A;
-    /* 2C5C */ u16 unk2C5C;
-    /* 2C5E */ u16 unk2C5E;
-    /* 2C60 */ u16 unk2C60;
-    /* 2C62 */ u16 unk2C62;
-    /* 2C64 */ u16 unk2C64;
-    /* 2C66 */ u16 unk2C66;
-    /* 2C68 */ u16 unk2C68;
-    /* 2C6A */ u8 pad2C6A[0xA];
-    /* 2C74 */ u16 unk2C74;
-    /* 2C76 */ u16 unk2C76;
-    /* 2C78 */ u16 unk2C78;
-    /* 2C7A */ u16 unk2C7A;
-    /* 2C7C */ u16 unk2C7C;
-    /* 2C7E */ u16 unk2C7E;
-    /* 2C80 */ u8 unk2C80;
-    /* 2C81 */ u8 unk2C81;
-    /* 2C82 */ u8 unk2C82;
-    /* 2C83 */ u8 unk2C83;
-    /* 2C84 */ u8 unk2C84;
-    /* 2C85 */ u8 unk2C85;
-    /* 2C86 */ u8 unk2C86;
-    /* 2C87 */ u8 unk2C87;
-    /* 2C88 */ u8 unk2C88;
-    /* 2C89 */ u8 unk2C89;
-    /* 2C8A */ u8 unk2C8A;
-    /* 2C8B */ u8 unk2C8B;
-    /* 2C8C */ u8 unk2C8C;
-    /* 2C8D */ u8 unk2C8D;
-    /* 2C8E */ u16 unk2C8E;
-    /* 2C90 */ u16 unk2C90;
-    /* 2C92 */ u16 unk2C92;
-    /* 2C94 */ u16 unk2C94;
-    /* 2C96 */ u16 unk2C96;
-    /* 2C98 */ u16 unk2C98;
-    /* 2C9A */ u16 unk2C9A;
-    /* 2C9C */ u16 unk2C9C;
-    /* 2C9E */ u16 unk2C9E;
-    /* 2CA0 */ u16 unk2CA0;
-    /* 2CA2 */ u16 unk2CA2;
-    /* 2CA4 */ u16 unk2CA4;
-    /* 2CA6 */ u16 unk2CA6;
-    /* 2CA8 */ u16 unk2CA8;
-    /* 2CAA */ u16 unk2CAA;
-    /* 2CAC */ u16 unk2CAC;
-    /* 2CAE */ u16 unk2CAE;
-    /* 2CB0 */ u8 pad2CB0[0x40];
-    /* 2CF0 */ s16 unk2CF0;
-    /* 2CF2 */ s16 unk2CF2;
-    /* 2CF4 */ u8 unk2CF4;
-    /* 2CF5 */ u8 pad2CF5[0x9];
-    /* 2CFE */ u8 unk2CFE;
-    /* 2CFF */ u8 unk2CFF;
-    /* 2D00 */ u8 unk2D00;
-    /* 2D01 */ u8 unk2D01;
-    /* 2D02 */ u8 unk2D02;
-    /* 2D03 */ u8 unk2D03;
-    /* 2D04 */ u8 unk2D04;
-    /* 2D05 */ u8 unk2D05;
-    /* 2D06 */ u8 unk2D06;
-    /* 2D07 */ u8 unk2D07;
-    /* 2D08 */ u8 unk2D08;
-    /* 2D09 */ u8 unk2D09;
-    /* 2D0A */ s16 unk2D0A;
-    /* 2D0C */ u8 unk2D0C;
-    /* 2D0D */ u8 unk2D0D;
-    /* 2D0E */ s16 unk2D0E;
-    /* 2D10 */ u8 unk2D10;
-    /* 2D11 */ u8 unk2D11;
-    /* 2D12 */ s16 unk2D12;
-    /* 2D14 */ u8 unk2D14;
-    /* 2D15 */ u8 unk2D15;
-    /* 2D16 */ u8 unk2D16;
-    /* 2D17 */ u8 unk2D17;
-    /* 2D18 */ u8 unk2D18;
-    /* 2D19 */ u8 unk2D19;
-    /* 2D1A */ u8 unk2D1A;
-    /* 2D1B */ u8 pad2D1B[0x1];
-    /* 2D1C */ s16 unk2D1C;
-    /* 2D1E */ s16 unk2D1E;
-    /* 2D20 */ s16 unk2D20;
-    /* 2D22 */ s16 unk2D22;
-    /* 2D24 */ u8 unk2D24;
-    /* 2D25 */ u8 unk2D25;
-    /* 2D26 */ s16 unk2D26;
-    /* 2D28 */ s16 unk2D28;
-    /* 2D2A */ s16 unk2D2A;
-    /* 2D2C */ s16 unk2D2C;
-    /* 2D2E */ s16 unk2D2E;
-    /* 2D30 */ s16 unk2D30;
-    /* 2D32 */ s16 unk2D32;
-    /* 2D34 */ s16 unk2D34;
-    /* 2D36 */ s16 unk2D36;
-    /* 2D38 */ s16 unk2D38;
-    /* 2D3A */ s16 unk2D3A;
-    /* 2D3C */ s16 unk2D3C;
-    /* 2D3E */ s16 unk2D3E;
-    /* 2D40 */ s16 unk2D40;
-    /* 2D42 */ s16 unk2D42;
-    /* 2D44 */ s16 unk2D44;
-    /* 2D46 */ s16 unk2D46;
-    /* 2D48 */ s16 unk2D48;
-    /* 2D4A */ s16 unk2D4A;
-    /* 2D4C */ s16 unk2D4C;
-    /* 2D4E */ s16 unk2D4E;
-    /* 2D50 */ s16 unk2D50;
-    /* 2D52 */ u8 pad2D52[0x2];
-    /* 2D54 */ u32 unk2D54;
-} SuccessState;
 /* Prepares a whole Success game record: the player and his 40 mates. */
 #pragma use_lmw_stmw reset
 extern "C" s32 SuccessState_Create(s32 arg0) {
     SuccessPlayer_Create(arg0);
-    __construct_array(((SuccessState *)arg0)->obj17C, SuccessMate_Create, SuccessMate_Destroy, 0x104, 0x28);
+    __construct_array(((SuccessState *)arg0)->mates, SuccessMate_Create, SuccessMate_Destroy, 0x104, 0x28);
     return arg0;
 }
 
 /* Destroys a whole Success game record. */
 extern "C" void *SuccessState_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr(((SuccessState *)arg0)->obj17C, (void (*)(void *, int))SuccessMate_Destroy, 0x104, 0x28);
+        __destroy_arr(((SuccessState *)arg0)->mates, (void (*)(void *, int))SuccessMate_Destroy, 0x104, 0x28);
         SuccessPlayer_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -703,202 +520,202 @@ extern "C" void *SuccessState_Copy(void *dst, void *src) {
     u8 *s = (u8 *)src;
     u8 *d = (u8 *)dst;
     SuccessPlayer_Copy(d, s);
-    ((SuccessState *)d)->unk100 = *(u32 *)(s + 0x100);
-    ((SuccessState *)d)->unk104 = *(u16 *)(s + 0x104);
-    ((SuccessState *)d)->unk106 = *(u8 *)(s + 0x106);
-    ((SuccessState *)d)->unk107 = *(u8 *)(s + 0x107);
-    ((SuccessState *)d)->unk108 = *(u8 *)(s + 0x108);
-    *(Bytes9_1F7CFC *)(d + 0x109) = *(Bytes9_1F7CFC *)(s + 0x109);
-    *(Bytes17_1F7CFC *)(d + 0x112) = *(Bytes17_1F7CFC *)(s + 0x112);
-    ((SuccessState *)d)->unk123 = *(u8 *)(s + 0x123);
-    ((SuccessState *)d)->unk124 = *(u8 *)(s + 0x124);
-    *(Bytes17_1F7CFC *)(d + 0x125) = *(Bytes17_1F7CFC *)(s + 0x125);
-    ((SuccessState *)d)->unk136 = *(u8 *)(s + 0x136);
-    ((SuccessState *)d)->unk137 = *(u8 *)(s + 0x137);
-    ((SuccessState *)d)->unk138 = *(u8 *)(s + 0x138);
-    ((SuccessState *)d)->unk139 = *(u8 *)(s + 0x139);
-    ((SuccessState *)d)->unk13A = *(u8 *)(s + 0x13a);
-    ((SuccessState *)d)->unk13B = *(u8 *)(s + 0x13b);
-    ((SuccessState *)d)->unk13C = *(u8 *)(s + 0x13c);
-    ((SuccessState *)d)->unk13D = *(u8 *)(s + 0x13d);
-    ((SuccessState *)d)->unk13E = *(u8 *)(s + 0x13e);
-    ((SuccessState *)d)->unk13F = *(u8 *)(s + 0x13f);
-    ((SuccessState *)d)->unk140 = *(u8 *)(s + 0x140);
-    ((SuccessState *)d)->unk141 = *(u8 *)(s + 0x141);
-    ((SuccessState *)d)->unk142 = *(u8 *)(s + 0x142);
-    ((SuccessState *)d)->unk143 = *(u8 *)(s + 0x143);
-    ((SuccessState *)d)->unk144 = *(s16 *)(s + 0x144);
-    *(Bytes17_1F7CFC *)(d + 0x146) = *(Bytes17_1F7CFC *)(s + 0x146);
-    ((SuccessState *)d)->unk157 = *(u8 *)(s + 0x157);
-    ((SuccessState *)d)->unk158 = *(u8 *)(s + 0x158);
-    ((SuccessState *)d)->unk159 = *(u8 *)(s + 0x159);
-    ((SuccessState *)d)->unk15A = *(u8 *)(s + 0x15a);
-    ((SuccessState *)d)->unk15B = *(u8 *)(s + 0x15b);
-    ((SuccessState *)d)->unk15C = *(u8 *)(s + 0x15c);
-    ((SuccessState *)d)->unk15D = *(u8 *)(s + 0x15d);
-    ((SuccessState *)d)->unk15E = *(u8 *)(s + 0x15e);
-    ((SuccessState *)d)->unk15F = *(u8 *)(s + 0x15f);
-    ((SuccessState *)d)->unk160 = *(u8 *)(s + 0x160);
-    ((SuccessState *)d)->unk161 = *(u8 *)(s + 0x161);
-    ((SuccessState *)d)->unk162 = *(u8 *)(s + 0x162);
-    ((SuccessState *)d)->unk163 = *(u8 *)(s + 0x163);
-    ((SuccessState *)d)->unk164 = *(u8 *)(s + 0x164);
-    ((SuccessState *)d)->unk165 = *(u8 *)(s + 0x165);
-    ((SuccessState *)d)->unk166 = *(u8 *)(s + 0x166);
-    *(Rec10_1F7CFC *)(d + 0x167) = *(Rec10_1F7CFC *)(s + 0x167);
-    *(Rec10_1F7CFC *)(d + 0x171) = *(Rec10_1F7CFC *)(s + 0x171);
+    ((SuccessState *)d)->playTime = (u32)((SuccessState *)s)->playTime;
+    ((SuccessState *)d)->unk104 = ((SuccessState *)s)->unk104;
+    ((SuccessState *)d)->unk106 = ((SuccessState *)s)->unk106;
+    ((SuccessState *)d)->unk107 = ((SuccessState *)s)->unk107;
+    ((SuccessState *)d)->unk108 = ((SuccessState *)s)->unk108;
+    *(Bytes9_1F7CFC *)&((SuccessState *)d)->outings[0] = *(Bytes9_1F7CFC *)&((SuccessState *)s)->outings[0];
+    *(Bytes17_1F7CFC *)&((SuccessState *)d)->placeEvents[0] = *(Bytes17_1F7CFC *)&((SuccessState *)s)->placeEvents[0];
+    ((SuccessState *)d)->unk123 = ((SuccessState *)s)->unk123;
+    ((SuccessState *)d)->unk124 = ((SuccessState *)s)->unk124;
+    *(Bytes17_1F7CFC *)&((SuccessState *)d)->unk125[0] = *(Bytes17_1F7CFC *)&((SuccessState *)s)->unk125[0];
+    ((SuccessState *)d)->unk136 = ((SuccessState *)s)->unk136;
+    ((SuccessState *)d)->unk137 = ((SuccessState *)s)->unk137;
+    ((SuccessState *)d)->flags138 = ((SuccessState *)s)->flags138;
+    ((SuccessState *)d)->flags139 = ((SuccessState *)s)->flags139;
+    ((SuccessState *)d)->ailments = ((SuccessState *)s)->ailments;
+    ((SuccessState *)d)->unk13B = ((SuccessState *)s)->unk13B;
+    ((SuccessState *)d)->unk13C = ((SuccessState *)s)->unk13C;
+    ((SuccessState *)d)->unk13D = ((SuccessState *)s)->unk13D;
+    ((SuccessState *)d)->matchKind = ((SuccessState *)s)->matchKind;
+    ((SuccessState *)d)->rival = ((SuccessState *)s)->rival;
+    ((SuccessState *)d)->isVisitor = ((SuccessState *)s)->isVisitor;
+    ((SuccessState *)d)->score = ((SuccessState *)s)->score;
+    ((SuccessState *)d)->rivalScore = ((SuccessState *)s)->rivalScore;
+    ((SuccessState *)d)->unk143 = ((SuccessState *)s)->unk143;
+    ((SuccessState *)d)->practiceCount = ((SuccessState *)s)->practiceCount;
+    *(Bytes17_1F7CFC *)&((SuccessState *)d)->unk146[0] = *(Bytes17_1F7CFC *)&((SuccessState *)s)->unk146[0];
+    ((SuccessState *)d)->unk157[0] = ((SuccessState *)s)->unk157[0];
+    ((SuccessState *)d)->unk157[1] = ((SuccessState *)s)->unk157[1];
+    ((SuccessState *)d)->unk157[2] = ((SuccessState *)s)->unk157[2];
+    ((SuccessState *)d)->unk157[3] = ((SuccessState *)s)->unk157[3];
+    ((SuccessState *)d)->unk157[4] = ((SuccessState *)s)->unk157[4];
+    ((SuccessState *)d)->unk157[5] = ((SuccessState *)s)->unk157[5];
+    ((SuccessState *)d)->unk157[6] = ((SuccessState *)s)->unk157[6];
+    ((SuccessState *)d)->unk157[7] = ((SuccessState *)s)->unk157[7];
+    ((SuccessState *)d)->unk157[8] = ((SuccessState *)s)->unk157[8];
+    ((SuccessState *)d)->unk157[9] = ((SuccessState *)s)->unk157[9];
+    ((SuccessState *)d)->unk157[10] = ((SuccessState *)s)->unk157[10];
+    ((SuccessState *)d)->unk157[11] = ((SuccessState *)s)->unk157[11];
+    ((SuccessState *)d)->unk157[12] = ((SuccessState *)s)->unk157[12];
+    ((SuccessState *)d)->unk157[13] = ((SuccessState *)s)->unk157[13];
+    ((SuccessState *)d)->unk157[14] = ((SuccessState *)s)->unk157[14];
+    ((SuccessState *)d)->stadium = ((SuccessState *)s)->stadium;
+    *(Rec10_1F7CFC *)&((SuccessState *)d)->orders[0][0] = *(Rec10_1F7CFC *)&((SuccessState *)s)->orders[0][0];
+    *(Rec10_1F7CFC *)&((SuccessState *)d)->orders[1][0] = *(Rec10_1F7CFC *)&((SuccessState *)s)->orders[1][0];
     {
         u8 *end;
         u8 *a;
         u8 *b;
-        a = ((SuccessState *)d)->obj17C;
-        b = s + 0x17C;
-        end = d + 0x2A1C;
+        a = (u8 *)((SuccessState *)d)->mates;
+        b = (u8 *)((SuccessState *)s)->mates;
+        end = (u8 *)&((SuccessState *)d)->unk2A1C;
         do {
             SuccessMate_Copy(a, b);
             a += 0x104;
             b += 0x104;
         } while (a < end);
     }
-    ((SuccessState *)d)->unk2A1C = *(u8 *)(s + 0x2A1C);
-    ((SuccessState *)d)->unk2A1D = *(u8 *)(s + 0x2a1d);
-    ((SuccessState *)d)->unk2A1E = *(s16 *)(s + 0x2a1e);
-    ((SuccessState *)d)->unk2A20 = *(s16 *)(s + 0x2a20);
-    ((SuccessState *)d)->unk2A22 = *(s16 *)(s + 0x2a22);
-    ((SuccessState *)d)->unk2A24 = *(s16 *)(s + 0x2a24);
-    ((SuccessState *)d)->unk2A26 = *(s16 *)(s + 0x2a26);
-    ((SuccessState *)d)->unk2A28 = *(f32 *)(s + 0x2a28);
-    ((SuccessState *)d)->unk2A2C = *(u8 *)(s + 0x2a2c);
-    ((SuccessState *)d)->unk2A2D = *(u8 *)(s + 0x2a2d);
-    ((SuccessState *)d)->unk2A2E = *(u8 *)(s + 0x2a2e);
-    ((SuccessState *)d)->unk2A30 = *(s16 *)(s + 0x2a30);
-    ((SuccessState *)d)->unk2A32 = *(s16 *)(s + 0x2a32);
-    ((SuccessState *)d)->unk2A34 = *(s16 *)(s + 0x2a34);
-    *(Halves9_1F7CFC *)(d + 0x2A36) = *(Halves9_1F7CFC *)(s + 0x2A36);
-    ((SuccessState *)d)->unk2A48 = *(u16 *)(s + 0x2a48);
-    ((SuccessState *)d)->unk2A4A = *(s16 *)(s + 0x2a4a);
-    ((SuccessState *)d)->unk2A4C = *(u8 *)(s + 0x2a4c);
-    ((SuccessState *)d)->unk2A4D = *(u8 *)(s + 0x2a4d);
-    ((SuccessState *)d)->unk2A4E = *(u8 *)(s + 0x2a4e);
-    ((SuccessState *)d)->unk2A4F = *(u8 *)(s + 0x2a4f);
-    ((SuccessState *)d)->unk2A50 = *(u8 *)(s + 0x2a50);
-    *(Words125_1F7CFC *)(d + 0x2A54) = *(Words125_1F7CFC *)(s + 0x2A54);
-    ((SuccessState *)d)->unk2C48 = *(u8 *)(s + 0x2c48);
-    ((SuccessState *)d)->unk2C49 = *(u8 *)(s + 0x2c49);
-    ((SuccessState *)d)->unk2C4A = *(u8 *)(s + 0x2c4a);
-    ((SuccessState *)d)->unk2C4B = *(u8 *)(s + 0x2c4b);
-    ((SuccessState *)d)->unk2C4C = *(u8 *)(s + 0x2c4c);
-    ((SuccessState *)d)->unk2C4D = *(u8 *)(s + 0x2c4d);
-    ((SuccessState *)d)->unk2C50 = *(u32 *)(s + 0x2c50);
-    ((SuccessState *)d)->unk2C54 = *(u16 *)(s + 0x2c54);
-    ((SuccessState *)d)->unk2C56 = *(u16 *)(s + 0x2c56);
-    ((SuccessState *)d)->unk2C58 = *(u16 *)(s + 0x2c58);
-    ((SuccessState *)d)->unk2C5A = *(u16 *)(s + 0x2c5a);
-    ((SuccessState *)d)->unk2C5C = *(u16 *)(s + 0x2c5c);
-    ((SuccessState *)d)->unk2C5E = *(u16 *)(s + 0x2c5e);
-    ((SuccessState *)d)->unk2C60 = *(u16 *)(s + 0x2c60);
-    ((SuccessState *)d)->unk2C62 = *(u16 *)(s + 0x2c62);
-    ((SuccessState *)d)->unk2C64 = *(u16 *)(s + 0x2c64);
-    ((SuccessState *)d)->unk2C66 = *(u16 *)(s + 0x2c66);
-    ((SuccessState *)d)->unk2C68 = *(u16 *)(s + 0x2c68);
-    *(Halves5_1F7CFC *)(d + 0x2C6A) = *(Halves5_1F7CFC *)(s + 0x2C6A);
-    ((SuccessState *)d)->unk2C74 = *(u16 *)(s + 0x2c74);
-    ((SuccessState *)d)->unk2C76 = *(u16 *)(s + 0x2c76);
-    ((SuccessState *)d)->unk2C78 = *(u16 *)(s + 0x2c78);
-    ((SuccessState *)d)->unk2C7A = *(u16 *)(s + 0x2c7a);
-    ((SuccessState *)d)->unk2C7C = *(u16 *)(s + 0x2c7c);
-    ((SuccessState *)d)->unk2C7E = *(u16 *)(s + 0x2c7e);
-    ((SuccessState *)d)->unk2C80 = *(u8 *)(s + 0x2c80);
-    ((SuccessState *)d)->unk2C81 = *(u8 *)(s + 0x2c81);
-    ((SuccessState *)d)->unk2C82 = *(u8 *)(s + 0x2c82);
-    ((SuccessState *)d)->unk2C83 = *(u8 *)(s + 0x2c83);
-    ((SuccessState *)d)->unk2C84 = *(u8 *)(s + 0x2c84);
-    ((SuccessState *)d)->unk2C85 = *(u8 *)(s + 0x2c85);
-    ((SuccessState *)d)->unk2C86 = *(u8 *)(s + 0x2c86);
-    ((SuccessState *)d)->unk2C87 = *(u8 *)(s + 0x2c87);
-    ((SuccessState *)d)->unk2C88 = *(u8 *)(s + 0x2c88);
-    ((SuccessState *)d)->unk2C89 = *(u8 *)(s + 0x2c89);
-    ((SuccessState *)d)->unk2C8A = *(u8 *)(s + 0x2c8a);
-    ((SuccessState *)d)->unk2C8B = *(u8 *)(s + 0x2c8b);
-    ((SuccessState *)d)->unk2C8C = *(u8 *)(s + 0x2c8c);
-    ((SuccessState *)d)->unk2C8D = *(u8 *)(s + 0x2c8d);
-    ((SuccessState *)d)->unk2C8E = *(u16 *)(s + 0x2c8e);
-    ((SuccessState *)d)->unk2C90 = *(u16 *)(s + 0x2c90);
-    ((SuccessState *)d)->unk2C92 = *(u16 *)(s + 0x2c92);
-    ((SuccessState *)d)->unk2C94 = *(u16 *)(s + 0x2c94);
-    ((SuccessState *)d)->unk2C96 = *(u16 *)(s + 0x2c96);
-    ((SuccessState *)d)->unk2C98 = *(u16 *)(s + 0x2c98);
-    ((SuccessState *)d)->unk2C9A = *(u16 *)(s + 0x2c9a);
-    ((SuccessState *)d)->unk2C9C = *(u16 *)(s + 0x2c9c);
-    ((SuccessState *)d)->unk2C9E = *(u16 *)(s + 0x2c9e);
-    ((SuccessState *)d)->unk2CA0 = *(u16 *)(s + 0x2ca0);
-    ((SuccessState *)d)->unk2CA2 = *(u16 *)(s + 0x2ca2);
-    ((SuccessState *)d)->unk2CA4 = *(u16 *)(s + 0x2ca4);
-    ((SuccessState *)d)->unk2CA6 = *(u16 *)(s + 0x2ca6);
-    ((SuccessState *)d)->unk2CA8 = *(u16 *)(s + 0x2ca8);
-    ((SuccessState *)d)->unk2CAA = *(u16 *)(s + 0x2caa);
-    ((SuccessState *)d)->unk2CAC = *(u16 *)(s + 0x2cac);
-    ((SuccessState *)d)->unk2CAE = *(u16 *)(s + 0x2cae);
-    *(Longs16_1F7CFC *)(d + 0x2CB0) = *(Longs16_1F7CFC *)(s + 0x2CB0);
-    ((SuccessState *)d)->unk2CF0 = *(s16 *)(s + 0x2cf0);
-    ((SuccessState *)d)->unk2CF2 = *(s16 *)(s + 0x2cf2);
-    ((SuccessState *)d)->unk2CF4 = *(u8 *)(s + 0x2cf4);
-    *(Bytes9_1F7CFC *)(d + 0x2CF5) = *(Bytes9_1F7CFC *)(s + 0x2CF5);
-    ((SuccessState *)d)->unk2CFE = *(u8 *)(s + 0x2cfe);
-    ((SuccessState *)d)->unk2CFF = *(u8 *)(s + 0x2cff);
-    ((SuccessState *)d)->unk2D00 = *(u8 *)(s + 0x2d00);
-    ((SuccessState *)d)->unk2D01 = *(u8 *)(s + 0x2d01);
-    ((SuccessState *)d)->unk2D02 = *(u8 *)(s + 0x2d02);
-    ((SuccessState *)d)->unk2D03 = *(u8 *)(s + 0x2d03);
-    ((SuccessState *)d)->unk2D04 = *(u8 *)(s + 0x2d04);
-    ((SuccessState *)d)->unk2D05 = *(u8 *)(s + 0x2d05);
-    ((SuccessState *)d)->unk2D06 = *(u8 *)(s + 0x2d06);
-    ((SuccessState *)d)->unk2D07 = *(u8 *)(s + 0x2d07);
-    ((SuccessState *)d)->unk2D08 = *(u8 *)(s + 0x2d08);
-    ((SuccessState *)d)->unk2D09 = *(u8 *)(s + 0x2d09);
-    ((SuccessState *)d)->unk2D0A = *(s16 *)(s + 0x2d0a);
-    ((SuccessState *)d)->unk2D0C = *(u8 *)(s + 0x2d0c);
-    ((SuccessState *)d)->unk2D0D = *(u8 *)(s + 0x2d0d);
-    ((SuccessState *)d)->unk2D0E = *(s16 *)(s + 0x2d0e);
-    ((SuccessState *)d)->unk2D10 = *(u8 *)(s + 0x2d10);
-    ((SuccessState *)d)->unk2D11 = *(u8 *)(s + 0x2d11);
-    ((SuccessState *)d)->unk2D12 = *(s16 *)(s + 0x2d12);
-    ((SuccessState *)d)->unk2D14 = *(u8 *)(s + 0x2d14);
-    ((SuccessState *)d)->unk2D15 = *(u8 *)(s + 0x2d15);
-    ((SuccessState *)d)->unk2D16 = *(u8 *)(s + 0x2d16);
-    ((SuccessState *)d)->unk2D17 = *(u8 *)(s + 0x2d17);
-    ((SuccessState *)d)->unk2D18 = *(u8 *)(s + 0x2d18);
-    ((SuccessState *)d)->unk2D19 = *(u8 *)(s + 0x2d19);
-    ((SuccessState *)d)->unk2D1A = *(u8 *)(s + 0x2d1a);
-    ((SuccessState *)d)->unk2D1C = *(s16 *)(s + 0x2d1c);
-    ((SuccessState *)d)->unk2D1E = *(s16 *)(s + 0x2d1e);
-    ((SuccessState *)d)->unk2D20 = *(s16 *)(s + 0x2d20);
-    ((SuccessState *)d)->unk2D22 = *(s16 *)(s + 0x2d22);
-    ((SuccessState *)d)->unk2D24 = *(u8 *)(s + 0x2d24);
-    ((SuccessState *)d)->unk2D25 = *(u8 *)(s + 0x2d25);
-    ((SuccessState *)d)->unk2D26 = *(s16 *)(s + 0x2d26);
-    ((SuccessState *)d)->unk2D28 = *(s16 *)(s + 0x2d28);
-    ((SuccessState *)d)->unk2D2A = *(s16 *)(s + 0x2d2a);
-    ((SuccessState *)d)->unk2D2C = *(s16 *)(s + 0x2d2c);
-    ((SuccessState *)d)->unk2D2E = *(s16 *)(s + 0x2d2e);
-    ((SuccessState *)d)->unk2D30 = *(s16 *)(s + 0x2d30);
-    ((SuccessState *)d)->unk2D32 = *(s16 *)(s + 0x2d32);
-    ((SuccessState *)d)->unk2D34 = *(s16 *)(s + 0x2d34);
-    ((SuccessState *)d)->unk2D36 = *(s16 *)(s + 0x2d36);
-    ((SuccessState *)d)->unk2D38 = *(s16 *)(s + 0x2d38);
-    ((SuccessState *)d)->unk2D3A = *(s16 *)(s + 0x2d3a);
-    ((SuccessState *)d)->unk2D3C = *(s16 *)(s + 0x2d3c);
-    ((SuccessState *)d)->unk2D3E = *(s16 *)(s + 0x2d3e);
-    ((SuccessState *)d)->unk2D40 = *(s16 *)(s + 0x2d40);
-    ((SuccessState *)d)->unk2D42 = *(s16 *)(s + 0x2d42);
-    ((SuccessState *)d)->unk2D44 = *(s16 *)(s + 0x2d44);
-    ((SuccessState *)d)->unk2D46 = *(s16 *)(s + 0x2d46);
-    ((SuccessState *)d)->unk2D48 = *(s16 *)(s + 0x2d48);
-    ((SuccessState *)d)->unk2D4A = *(s16 *)(s + 0x2d4a);
-    ((SuccessState *)d)->unk2D4C = *(s16 *)(s + 0x2d4c);
-    ((SuccessState *)d)->unk2D4E = *(s16 *)(s + 0x2d4e);
-    ((SuccessState *)d)->unk2D50 = *(s16 *)(s + 0x2d50);
-    ((SuccessState *)d)->unk2D54 = *(u32 *)(s + 0x2d54);
+    *(u8 *)((u8 *)((SuccessState *)d) + OFFSET_OF(SuccessState, unk2A1C)) = *(u8 *)(s + OFFSET_OF(SuccessState, unk2A1C));
+    ((SuccessState *)d)->unk2A1D = ((SuccessState *)s)->unk2A1D;
+    ((SuccessState *)d)->experience[0] = ((SuccessState *)s)->experience[0];
+    ((SuccessState *)d)->experience[1] = ((SuccessState *)s)->experience[1];
+    ((SuccessState *)d)->experience[2] = ((SuccessState *)s)->experience[2];
+    ((SuccessState *)d)->experience[3] = ((SuccessState *)s)->experience[3];
+    ((SuccessState *)d)->experience[4] = ((SuccessState *)s)->experience[4];
+    ((SuccessState *)d)->unk2A28 = ((SuccessState *)s)->unk2A28;
+    ((SuccessState *)d)->motivation = ((SuccessState *)s)->motivation;
+    ((SuccessState *)d)->recordTeam = ((SuccessState *)s)->recordTeam;
+    ((SuccessState *)d)->unk2A2E = ((SuccessState *)s)->unk2A2E;
+    ((SuccessState *)d)->ratings[0] = ((SuccessState *)s)->ratings[0];
+    ((SuccessState *)d)->ratings[1] = ((SuccessState *)s)->ratings[1];
+    ((SuccessState *)d)->unk2A34 = ((SuccessState *)s)->unk2A34;
+    *(Halves9_1F7CFC *)&((SuccessState *)d)->pitchName[0] = *(Halves9_1F7CFC *)&((SuccessState *)s)->pitchName[0];
+    ((SuccessState *)d)->unk2A48 = ((SuccessState *)s)->unk2A48;
+    ((SuccessState *)d)->unk2A4A = ((SuccessState *)s)->unk2A4A;
+    ((SuccessState *)d)->unk2A4C[0] = ((SuccessState *)s)->unk2A4C[0];
+    ((SuccessState *)d)->unk2A4C[1] = ((SuccessState *)s)->unk2A4C[1];
+    ((SuccessState *)d)->unk2A4C[2] = ((SuccessState *)s)->unk2A4C[2];
+    ((SuccessState *)d)->unk2A4C[3] = ((SuccessState *)s)->unk2A4C[3];
+    ((SuccessState *)d)->unk2A4C[4] = ((SuccessState *)s)->unk2A4C[4];
+    *(Words125_1F7CFC *)&((SuccessState *)d)->bat = *(Words125_1F7CFC *)&((SuccessState *)s)->bat;
+    ((SuccessState *)d)->year = ((SuccessState *)s)->year;
+    ((SuccessState *)d)->month = ((SuccessState *)s)->month;
+    ((SuccessState *)d)->week = ((SuccessState *)s)->week;
+    ((SuccessState *)d)->unk2C4B = ((SuccessState *)s)->unk2C4B;
+    ((SuccessState *)d)->unk2C4C = ((SuccessState *)s)->unk2C4C;
+    ((SuccessState *)d)->unk2C4D = ((SuccessState *)s)->unk2C4D;
+    ((SuccessState *)d)->money = (u32)((SuccessState *)s)->money;
+    ((SuccessState *)d)->unk2C54[0] = ((SuccessState *)s)->unk2C54[0];
+    ((SuccessState *)d)->unk2C54[1] = ((SuccessState *)s)->unk2C54[1];
+    ((SuccessState *)d)->unk2C54[2] = ((SuccessState *)s)->unk2C54[2];
+    ((SuccessState *)d)->unk2C54[3] = ((SuccessState *)s)->unk2C54[3];
+    ((SuccessState *)d)->unk2C54[4] = ((SuccessState *)s)->unk2C54[4];
+    ((SuccessState *)d)->unk2C54[5] = ((SuccessState *)s)->unk2C54[5];
+    ((SuccessState *)d)->unk2C54[6] = ((SuccessState *)s)->unk2C54[6];
+    ((SuccessState *)d)->unk2C54[7] = ((SuccessState *)s)->unk2C54[7];
+    ((SuccessState *)d)->unk2C54[8] = ((SuccessState *)s)->unk2C54[8];
+    ((SuccessState *)d)->unk2C54[9] = ((SuccessState *)s)->unk2C54[9];
+    ((SuccessState *)d)->unk2C54[10] = ((SuccessState *)s)->unk2C54[10];
+    *(Halves5_1F7CFC *)&((SuccessState *)d)->unk2C54[11] = *(Halves5_1F7CFC *)&((SuccessState *)s)->unk2C54[11];
+    ((SuccessState *)d)->unk2C54[16] = ((SuccessState *)s)->unk2C54[16];
+    ((SuccessState *)d)->unk2C54[17] = ((SuccessState *)s)->unk2C54[17];
+    ((SuccessState *)d)->unk2C54[18] = ((SuccessState *)s)->unk2C54[18];
+    ((SuccessState *)d)->unk2C54[19] = ((SuccessState *)s)->unk2C54[19];
+    ((SuccessState *)d)->unk2C54[20] = ((SuccessState *)s)->unk2C54[20];
+    ((SuccessState *)d)->unk2C54[21] = ((SuccessState *)s)->unk2C54[21];
+    ((SuccessState *)d)->unk2C80[0] = ((SuccessState *)s)->unk2C80[0];
+    ((SuccessState *)d)->unk2C80[1] = ((SuccessState *)s)->unk2C80[1];
+    ((SuccessState *)d)->unk2C80[2] = ((SuccessState *)s)->unk2C80[2];
+    ((SuccessState *)d)->unk2C80[3] = ((SuccessState *)s)->unk2C80[3];
+    ((SuccessState *)d)->unk2C80[4] = ((SuccessState *)s)->unk2C80[4];
+    ((SuccessState *)d)->unk2C80[5] = ((SuccessState *)s)->unk2C80[5];
+    ((SuccessState *)d)->unk2C80[6] = ((SuccessState *)s)->unk2C80[6];
+    ((SuccessState *)d)->unk2C80[7] = ((SuccessState *)s)->unk2C80[7];
+    ((SuccessState *)d)->unk2C80[8] = ((SuccessState *)s)->unk2C80[8];
+    ((SuccessState *)d)->unk2C80[9] = ((SuccessState *)s)->unk2C80[9];
+    ((SuccessState *)d)->unk2C80[10] = ((SuccessState *)s)->unk2C80[10];
+    ((SuccessState *)d)->unk2C80[11] = ((SuccessState *)s)->unk2C80[11];
+    ((SuccessState *)d)->unk2C80[12] = ((SuccessState *)s)->unk2C80[12];
+    ((SuccessState *)d)->unk2C80[13] = ((SuccessState *)s)->unk2C80[13];
+    ((SuccessState *)d)->unk2C8E[0] = ((SuccessState *)s)->unk2C8E[0];
+    ((SuccessState *)d)->unk2C8E[1] = ((SuccessState *)s)->unk2C8E[1];
+    ((SuccessState *)d)->unk2C8E[2] = ((SuccessState *)s)->unk2C8E[2];
+    ((SuccessState *)d)->unk2C8E[3] = ((SuccessState *)s)->unk2C8E[3];
+    ((SuccessState *)d)->unk2C8E[4] = ((SuccessState *)s)->unk2C8E[4];
+    ((SuccessState *)d)->unk2C8E[5] = ((SuccessState *)s)->unk2C8E[5];
+    ((SuccessState *)d)->unk2C8E[6] = ((SuccessState *)s)->unk2C8E[6];
+    ((SuccessState *)d)->unk2C8E[7] = ((SuccessState *)s)->unk2C8E[7];
+    ((SuccessState *)d)->unk2C8E[8] = ((SuccessState *)s)->unk2C8E[8];
+    ((SuccessState *)d)->unk2C8E[9] = ((SuccessState *)s)->unk2C8E[9];
+    ((SuccessState *)d)->unk2C8E[10] = ((SuccessState *)s)->unk2C8E[10];
+    ((SuccessState *)d)->unk2C8E[11] = ((SuccessState *)s)->unk2C8E[11];
+    ((SuccessState *)d)->unk2C8E[12] = ((SuccessState *)s)->unk2C8E[12];
+    ((SuccessState *)d)->unk2C8E[13] = ((SuccessState *)s)->unk2C8E[13];
+    ((SuccessState *)d)->unk2C8E[14] = ((SuccessState *)s)->unk2C8E[14];
+    ((SuccessState *)d)->unk2C8E[15] = ((SuccessState *)s)->unk2C8E[15];
+    *(u16 *)&((SuccessState *)d)->points = *(u16 *)&((SuccessState *)s)->points;
+    *(Longs16_1F7CFC *)&((SuccessState *)d)->eventFlags[0] = *(Longs16_1F7CFC *)&((SuccessState *)s)->eventFlags[0];
+    ((SuccessState *)d)->lastRival = ((SuccessState *)s)->lastRival;
+    ((SuccessState *)d)->injuryRate = ((SuccessState *)s)->injuryRate;
+    ((SuccessState *)d)->unk2CF4 = ((SuccessState *)s)->unk2CF4;
+    *(Bytes9_1F7CFC *)&((SuccessState *)d)->practiceResults[0] = *(Bytes9_1F7CFC *)&((SuccessState *)s)->practiceResults[0];
+    ((SuccessState *)d)->practiceResults[9] = ((SuccessState *)s)->practiceResults[9];
+    ((SuccessState *)d)->unk2CFF = ((SuccessState *)s)->unk2CFF;
+    ((SuccessState *)d)->unk2D00 = ((SuccessState *)s)->unk2D00;
+    ((SuccessState *)d)->affections[0] = ((SuccessState *)s)->affections[0];
+    ((SuccessState *)d)->affections[1] = ((SuccessState *)s)->affections[1];
+    ((SuccessState *)d)->affections[2] = ((SuccessState *)s)->affections[2];
+    ((SuccessState *)d)->unk2D04 = ((SuccessState *)s)->unk2D04;
+    ((SuccessState *)d)->unk2D05 = ((SuccessState *)s)->unk2D05;
+    ((SuccessState *)d)->unk2D06 = ((SuccessState *)s)->unk2D06;
+    ((SuccessState *)d)->unk2D07 = ((SuccessState *)s)->unk2D07;
+    ((SuccessState *)d)->unk2D08 = ((SuccessState *)s)->unk2D08;
+    ((SuccessState *)d)->unk2D09 = ((SuccessState *)s)->unk2D09;
+    ((SuccessState *)d)->unk2D0A = ((SuccessState *)s)->unk2D0A;
+    ((SuccessState *)d)->unk2D0C = ((SuccessState *)s)->unk2D0C;
+    ((SuccessState *)d)->unk2D0D = ((SuccessState *)s)->unk2D0D;
+    ((SuccessState *)d)->unk2D0E = ((SuccessState *)s)->unk2D0E;
+    ((SuccessState *)d)->unk2D10 = ((SuccessState *)s)->unk2D10;
+    ((SuccessState *)d)->unk2D11 = ((SuccessState *)s)->unk2D11;
+    ((SuccessState *)d)->unk2D12 = ((SuccessState *)s)->unk2D12;
+    ((SuccessState *)d)->rivals[0] = ((SuccessState *)s)->rivals[0];
+    ((SuccessState *)d)->rivals[1] = ((SuccessState *)s)->rivals[1];
+    ((SuccessState *)d)->rivals[2] = ((SuccessState *)s)->rivals[2];
+    ((SuccessState *)d)->rivals[3] = ((SuccessState *)s)->rivals[3];
+    ((SuccessState *)d)->rivals[4] = ((SuccessState *)s)->rivals[4];
+    ((SuccessState *)d)->rivals[5] = ((SuccessState *)s)->rivals[5];
+    ((SuccessState *)d)->unk2D1A = ((SuccessState *)s)->unk2D1A;
+    ((SuccessState *)d)->gift = ((SuccessState *)s)->gift;
+    ((SuccessState *)d)->unk2D1E = ((SuccessState *)s)->unk2D1E;
+    ((SuccessState *)d)->unk2D20 = ((SuccessState *)s)->unk2D20;
+    ((SuccessState *)d)->unk2D22 = ((SuccessState *)s)->unk2D22;
+    ((SuccessState *)d)->unk2D24 = ((SuccessState *)s)->unk2D24;
+    ((SuccessState *)d)->unk2D25 = ((SuccessState *)s)->unk2D25;
+    ((SuccessState *)d)->unk2D26[0] = ((SuccessState *)s)->unk2D26[0];
+    ((SuccessState *)d)->unk2D26[1] = ((SuccessState *)s)->unk2D26[1];
+    ((SuccessState *)d)->unk2D26[2] = ((SuccessState *)s)->unk2D26[2];
+    ((SuccessState *)d)->unk2D26[3] = ((SuccessState *)s)->unk2D26[3];
+    ((SuccessState *)d)->unk2D26[4] = ((SuccessState *)s)->unk2D26[4];
+    ((SuccessState *)d)->unk2D26[5] = ((SuccessState *)s)->unk2D26[5];
+    ((SuccessState *)d)->eventResult = ((SuccessState *)s)->eventResult;
+    ((SuccessState *)d)->eventValues[0] = ((SuccessState *)s)->eventValues[0];
+    ((SuccessState *)d)->eventValues[1] = ((SuccessState *)s)->eventValues[1];
+    ((SuccessState *)d)->eventValues[2] = ((SuccessState *)s)->eventValues[2];
+    ((SuccessState *)d)->eventValues[3] = ((SuccessState *)s)->eventValues[3];
+    ((SuccessState *)d)->eventValues[4] = ((SuccessState *)s)->eventValues[4];
+    ((SuccessState *)d)->eventValues[5] = ((SuccessState *)s)->eventValues[5];
+    ((SuccessState *)d)->eventValues[6] = ((SuccessState *)s)->eventValues[6];
+    ((SuccessState *)d)->eventValues[7] = ((SuccessState *)s)->eventValues[7];
+    ((SuccessState *)d)->eventValues[8] = ((SuccessState *)s)->eventValues[8];
+    ((SuccessState *)d)->eventValues[9] = ((SuccessState *)s)->eventValues[9];
+    ((SuccessState *)d)->eventValues[10] = ((SuccessState *)s)->eventValues[10];
+    ((SuccessState *)d)->eventValues[11] = ((SuccessState *)s)->eventValues[11];
+    ((SuccessState *)d)->eventValues[12] = ((SuccessState *)s)->eventValues[12];
+    ((SuccessState *)d)->eventValues[13] = ((SuccessState *)s)->eventValues[13];
+    ((SuccessState *)d)->eventValues[14] = ((SuccessState *)s)->eventValues[14];
+    ((SuccessState *)d)->unk2D54 = ((SuccessState *)s)->unk2D54;
     return d;
 }
 #pragma legacy_struct_alignment reset
@@ -976,12 +793,12 @@ extern "C" void SuccessMatch_SetupRivals(void) {
             Player_SetMainPosition(&sSquad[i], positions[i]);
         }
     }
-    switch (lbl_1_bss_BA58[0x2C48]) {
+    switch (((SuccessState *)lbl_1_bss_BA58)->year) {
     case 1:
-        presets = ((Preset (*)[10])FileData_GetAddress(FILE_ScsEnemyData1, 0x400001F8))[lbl_1_bss_BA58[0x13F] - 0x49];
+        presets = ((Preset (*)[10])FileData_GetAddress(FILE_ScsEnemyData1, 0x400001F8))[lbl_1_bss_BA58[OFFSET_OF(SuccessState, rival)] - 0x49];
         break;
     case 2:
-        presets = ((Preset (*)[10])FileData_GetAddress(FILE_ScsEnemyData2, 0x400001F8))[lbl_1_bss_BA58[0x13F] - 0x44];
+        presets = ((Preset (*)[10])FileData_GetAddress(FILE_ScsEnemyData2, 0x400001F8))[lbl_1_bss_BA58[OFFSET_OF(SuccessState, rival)] - 0x44];
         if (SuccessEvent_IsFlagSet(0xC)) {
             presets += 10;
         }
@@ -1000,7 +817,7 @@ extern "C" void SuccessMatch_SetupRivals(void) {
             }
         }
     }
-    n = NamePool_CountNames(*(s32 *)(((MatchState *)gMatch)->unk1A0AC + 0x9F4), 0);
+    n = NamePool_CountNames(*(s32 *)(((MatchState *)gMatch)->unk1A0AC + OFFSET_OF(Success, namePool)), 0);
     if (n > 100) {
         start = Rand_Range(n / 100 - 1) * 100;
         end = start + 99;
@@ -1023,7 +840,7 @@ extern "C" void SuccessMatch_SetupRivals(void) {
                 ShortBag_CreateCopy(&a2, &voices);
                 voice = ShortBag_PickRandom(&a2);
                 ShortBag_Destroy(&a2, -1);
-                SuccessMates_RollPlayer(&sSquad[i3], lbl_1_bss_BA58[0x13F], Player_GetMainPosition(&sSquad[i3]), (u16)voice, (u16)(i3 + 0xFE4), (u16)face);
+                SuccessMates_RollPlayer(&sSquad[i3], lbl_1_bss_BA58[OFFSET_OF(SuccessState, rival)], Player_GetMainPosition(&sSquad[i3]), (u16)voice, (u16)(i3 + 0xFE4), (u16)face);
                 ShortBag_CreateCopy(&a3, &faces);
                 ShortBag_Remove(&a4, &a3, (u16)face);
                 ShortBag_Assign(&faces, &a4);
@@ -1040,7 +857,7 @@ extern "C" void SuccessMatch_SetupRivals(void) {
         }
     }
     for (i4 = 0; i4 < 40; i4++) {
-        Player_SetRecordTeam(&sSquad[i4], lbl_1_bss_BA58[0x13F]);
+        Player_SetRecordTeam(&sSquad[i4], lbl_1_bss_BA58[OFFSET_OF(SuccessState, rival)]);
         fn_1_7750(&sSquad[i4], 0);
     }
     count = 0;
@@ -1100,7 +917,7 @@ extern "C" void SuccessMatch_SetPlayerControl(u8 *p) {
     s32 i;
     ((S *)&lbl_1_bss_E858)->a = 0;
     if ((u8)Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
-        on = lbl_1_bss_BA58[0xFE];
+        on = ((SuccessState *)lbl_1_bss_BA58)->player.unkFE;
         if (on != 0) {
             ((S *)&lbl_1_bss_E858)->b = 1;
         } else {
@@ -1113,7 +930,7 @@ extern "C" void SuccessMatch_SetPlayerControl(u8 *p) {
         ((S *)&lbl_1_bss_E858)->g = 0;
     } else {
         ((S *)&lbl_1_bss_E858)->b = 0;
-        on = lbl_1_bss_BA58[0xFE];
+        on = ((SuccessState *)lbl_1_bss_BA58)->player.unkFE;
         if (on != 0) {
             ((S *)&lbl_1_bss_E858)->c = 1;
         } else {
@@ -1126,7 +943,7 @@ extern "C" void SuccessMatch_SetPlayerControl(u8 *p) {
     }
     if (on != 0) {
         for (i = 0; i < 40; i++) {
-            if (p != 0 && *(void **)(p + 8) != 0 && (u16)((s32 (*)(void *))Player_GetId)(*(void **)(p + 8)) == 0xFA1) {
+            if (p != 0 && ((SuccessMatch *)p)->unk8 != 0 && (u16)((s32 (*)(void *))Player_GetId)(((SuccessMatch *)p)->unk8) == 0xFA1) {
                 ((S *)&lbl_1_bss_E858)->first = i;
                 ((S *)&lbl_1_bss_E858)->last = i;
                 break;
@@ -1355,7 +1172,7 @@ extern "C" void SuccessMatch_SetupRules(void) {
 #pragma use_lmw_stmw reset
 #pragma opt_common_subs reset
 extern "C" void SuccessMatch_RollStats(u8 *arg0) {
-    if (lbl_1_bss_BA58[0x13E] == 1 && lbl_1_bss_BA58[0x2C49] == 4) {
+    if (((SuccessState *)lbl_1_bss_BA58)->matchKind == 1 && ((SuccessState *)lbl_1_bss_BA58)->month == 4) {
         Player_SetBattingAverage(arg0, 0x3FF);
         Player_SetEarnedRunAverage(arg0, 0x3FFF);
     } else {
@@ -1400,13 +1217,13 @@ extern "C" void SuccessMatch_SetupPractice(void) {
     s32 n;
     s32 i;
     u32 want;
-    lbl_1_bss_BA58[0x13E] = 3;
-    lbl_1_bss_BA58[0x166] = SuccessMatch_GetTeamStadium(Player_GetRecordTeam(lbl_1_bss_BA58));
-    *(s16 *)(lbl_1_bss_BA58 + 0x2CF0) = lbl_1_bss_BA58[0x13F];
-    lbl_1_bss_BA58[0x13F] = Player_GetRecordTeam(lbl_1_bss_BA58);
-    lbl_1_bss_BA58[0x140] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->matchKind = 3;
+    ((SuccessState *)lbl_1_bss_BA58)->stadium = SuccessMatch_GetTeamStadium(Player_GetRecordTeam(lbl_1_bss_BA58));
+    ((SuccessState *)lbl_1_bss_BA58)->lastRival = ((SuccessState *)lbl_1_bss_BA58)->rival;
+    ((SuccessState *)lbl_1_bss_BA58)->rival = Player_GetRecordTeam(lbl_1_bss_BA58);
+    ((SuccessState *)lbl_1_bss_BA58)->isVisitor = 0;
     SuccessMatch_SetupRules();
-    lbl_1_bss_BA58[0x13C] = 2;
+    ((SuccessState *)lbl_1_bss_BA58)->unk13C = 2;
     ((MatchState *)gMatch)->unk1A0B4 = 0;
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
         ((MatchState *)gMatch)->unk1A0B3 = 1;
@@ -1443,13 +1260,13 @@ extern "C" void SuccessMatch_SetupPractice(void) {
     }
     recs[n].cl = 1;
     recs[n].f13 = 1;
-    recs[n].lv = lbl_1_bss_BA58[0xE6];
+    recs[n].lv = ((SuccessState *)lbl_1_bss_BA58)->player.condition;
     recs[n].on = 1;
     Match_BuildTeamFromList(0, recs, n + 1, &hdr);
     Player_Create(&other);
     want = Player_GetMainPosition(lbl_1_bss_BA58) == 1 ? 2 : 6;
     for (i = 0; i < 40; i++) {
-        if (want == *(u16 *)(lbl_1_bss_BA58 + i * 0x104 + 0x260)) {
+        if (want == ((SuccessState *)lbl_1_bss_BA58)->mates[i].player.character) {
             recs[n].who = &((P *)&lbl_1_bss_BA58[0x17C])[i];
             recs[n].e0 = 1;
             recs[n].e1 = 1;
@@ -1461,7 +1278,7 @@ extern "C" void SuccessMatch_SetupPractice(void) {
             }
             recs[n].cl = 1;
             recs[n].f13 = 1;
-            recs[n].lv = *(lbl_1_bss_BA58 + i * 0x104 + 0x262);
+            recs[n].lv = ((SuccessState *)lbl_1_bss_BA58)->mates[i].player.condition;
             recs[n].on = 1;
             break;
         }
@@ -1485,13 +1302,13 @@ extern "C" void SuccessMatch_SetupChallenge(void) {
     s32 n;
     s32 i;
     u32 want;
-    lbl_1_bss_BA58[0x13E] = 2;
-    lbl_1_bss_BA58[0x166] = SuccessMatch_GetTeamStadium(Player_GetRecordTeam(lbl_1_bss_BA58));
-    *(s16 *)(lbl_1_bss_BA58 + 0x2CF0) = lbl_1_bss_BA58[0x13F];
-    lbl_1_bss_BA58[0x13F] = Player_GetRecordTeam(lbl_1_bss_BA58);
-    lbl_1_bss_BA58[0x140] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->matchKind = 2;
+    ((SuccessState *)lbl_1_bss_BA58)->stadium = SuccessMatch_GetTeamStadium(Player_GetRecordTeam(lbl_1_bss_BA58));
+    ((SuccessState *)lbl_1_bss_BA58)->lastRival = ((SuccessState *)lbl_1_bss_BA58)->rival;
+    ((SuccessState *)lbl_1_bss_BA58)->rival = Player_GetRecordTeam(lbl_1_bss_BA58);
+    ((SuccessState *)lbl_1_bss_BA58)->isVisitor = 0;
     SuccessMatch_SetupRules();
-    lbl_1_bss_BA58[0x13C] = 3;
+    ((SuccessState *)lbl_1_bss_BA58)->unk13C = 3;
     *(s16 *)(((u8 **)gGameState)[0] + 0x138) = 0;
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
         ((MatchState *)gMatch)->unk1A0B3 = 1;
@@ -1504,7 +1321,7 @@ extern "C" void SuccessMatch_SetupChallenge(void) {
     hdr.x3 = 1;
     n = 0;
     for (i = 0; i < 40; i++) {
-        if (*(u16 *)(lbl_1_bss_BA58 + i * 0x104 + 0x260) != 0) {
+        if (*(u16 *)(lbl_1_bss_BA58 + i * 0x104 + OFFSET_OF(SuccessState, mates[0].player.character)) != 0) {
             recs[n].who = &((P *)&lbl_1_bss_BA58[0x17C])[i];
             recs[n].e0 = 1;
             recs[n].e1 = 1;
@@ -1526,13 +1343,13 @@ extern "C" void SuccessMatch_SetupChallenge(void) {
     }
     recs[n].cl = 1;
     recs[n].f13 = 1;
-    recs[n].lv = lbl_1_bss_BA58[0xE6];
+    recs[n].lv = ((SuccessState *)lbl_1_bss_BA58)->player.condition;
     recs[n].on = 1;
     Match_BuildTeamFromList(0, recs, n + 1, &hdr);
     Player_Create(&other);
     want = Player_GetMainPosition(lbl_1_bss_BA58) == 1 ? 2 : 6;
     for (i = 0; i < 40; i++) {
-        if (want == *(u16 *)(lbl_1_bss_BA58 + i * 0x104 + 0x260)) {
+        if (want == *(u16 *)(lbl_1_bss_BA58 + i * 0x104 + OFFSET_OF(SuccessState, mates[0].player.character))) {
             recs[n].who = &((P *)&lbl_1_bss_BA58[0x17C])[i];
             recs[n].e0 = 1;
             recs[n].e1 = 1;
@@ -1544,7 +1361,7 @@ extern "C" void SuccessMatch_SetupChallenge(void) {
             }
             recs[n].cl = 1;
             recs[n].f13 = 1;
-            recs[n].lv = *(lbl_1_bss_BA58 + i * 0x104 + 0x262);
+            recs[n].lv = *(lbl_1_bss_BA58 + i * 0x104 + OFFSET_OF(SuccessState, mates[0].player.condition));
             recs[n].on = 1;
             break;
         }
@@ -1566,10 +1383,15 @@ extern "C" void *SuccessPreMatchMenu_New(void *arg0) {
     return p;
 }
 
+/* 0x3180 bytes */
+typedef struct SuccessPreMatchMenu {
+    /* 0000 */ PreMatchMenu menu;
+} SuccessPreMatchMenu;
+
 /* Prepares the menu before a Success match. */
 extern "C" void *SuccessPreMatchMenu_Create(void *arg0) {
     PreMatchMenu_Create(arg0);
-    *(u8 **)arg0 = (u8 *)lbl_1_data_53668;
+    *(u8 * *)&((SuccessPreMatchMenu *)arg0)->menu.menu.menu.screen.base.task.vtbl = (u8 *)lbl_1_data_53668;
     if (Fade_GetOpacity() != (*(const f32 *)lbl_1_rodata_18580)) {
         Fade_StartTo((*(const f32 *)lbl_1_rodata_18580));
     }
@@ -1799,6 +1621,13 @@ extern "C" s32 SuccessPitcherMenu_GoBack(Obj1F73C8 *arg0) {
 
 Unk8003E330 *SuccessPasswordInput_Create(Unk8003E330 *);
 
+/* 0x258E0 bytes */
+typedef struct SuccessPasswordInput {
+    /* 0000 */ u8 pad0[0x258D3];
+    /* 258D3 */ u8 unk258D3;
+    /* 258D4 */ u8 pad258D4[0xC];
+} SuccessPasswordInput;
+
 /* Makes the screen to type a player's password inside Success. */
 u8 *SuccessPasswordInput_New(void *arg0) {
     u8 *p = Memory_NewInHeap(0x258E0, 1);
@@ -1808,7 +1637,7 @@ u8 *SuccessPasswordInput_New(void *arg0) {
     if (p == 0) {
         return 0;
     }
-    p[0x258D3] = 0;
+    ((SuccessPasswordInput *)p)->unk258D3 = 0;
     Task_Start(p, arg0, -1);
     return p;
 }
@@ -1869,7 +1698,7 @@ void* SuccessAbilityList_Get(void) { return gSuccessAbilityList[0]; }
 /* Prepares the page of abilities. */
 void *SuccessAbilityList_Create(void *arg0, void *arg1) {
     SuccessBlinkWindow_Create(arg0);
-    *(void **)((u8 *)arg0 + 0xEC) = arg1;
+    *(void **)((u8 *)arg0 + OFFSET_OF(SuccessAbilityList, window.unkEC)) = arg1;
     *(void **)arg0 = ((u8 *)lbl_1_data_53A78);
     SuccessAbilityList_Init(arg0);
     ((struct Unk21E318 *)arg0)->vf1C(1);
@@ -1907,7 +1736,7 @@ int SuccessAbilityList_Finish(void *);
 #pragma cplusplus on
 /* Runs the page of abilities through its steps. */
 extern "C" void SuccessAbilityList_Update(void *arg0) {
-    switch (((SuccessAbilityList *)arg0)->unk35) {
+    switch (*(s8 *)((u8 *)((SuccessAbilityList *)arg0) + 0x35)) {
     case 1:
         if ((u32)SuccessAbilityList_StartEntry(arg0) == 1) ((V1FA7A0 *)arg0)->vf1C(2);
         break;
@@ -1991,22 +1820,22 @@ extern "C" s32 SuccessAbilityList_ReadButtons(u8 *p) {
     }
     if (Input_IsNextTabPressed(0) != 0) {
         if (((SuccessAbilityList *)p)->unk23B != 0) {
-            (p + ((SuccessAbilityList *)p)->unkF4)[0x1E4] = ((SuccessAbilityList *)p)->unk3C;
+            (p + ((SuccessAbilityList *)p)->unkF4)[0x1E4] = ((SuccessAbilityList *)p)->window.unk3C;
         }
-        p[0xF4]++;
+        (*(u8 *)&((SuccessAbilityList *)p)->unkF4)++;
         if (((SuccessAbilityList *)p)->unkF4 >= 4) {
-            p[0xF4] = 0;
+            ((SuccessAbilityList *)p)->unkF4 = 0;
         }
         SuccessAbilityList_ShowPage(p);
         Sound_Post(0x1004);
         ((V *)p)->v24();
     } else if (Input_IsPreviousTabPressed(0) != 0) {
         if (((SuccessAbilityList *)p)->unk23B != 0) {
-            (p + ((SuccessAbilityList *)p)->unkF4)[0x1E4] = ((SuccessAbilityList *)p)->unk3C;
+            (p + ((SuccessAbilityList *)p)->unkF4)[0x1E4] = ((SuccessAbilityList *)p)->window.unk3C;
         }
-        p[0xF4]--;
+        (*(u8 *)&((SuccessAbilityList *)p)->unkF4)--;
         if (((SuccessAbilityList *)p)->unkF4 < 0) {
-            p[0xF4] = 3;
+            ((SuccessAbilityList *)p)->unkF4 = 3;
         }
         SuccessAbilityList_ShowPage(p);
         Sound_Post(0x1004);
@@ -2127,7 +1956,7 @@ extern "C" u32 SuccessAbilityList_SetFocus(V1FAE0C *arg0, s32 arg1) {
 
 /* Tells whether the page of abilities has finished coming in. */
 s32 SuccessAbilityList_IsReady(u8 *arg0) {
-    return ((SuccessAbilityList *)arg0)->unk35 >= 3;
+    return *(s8 *)((u8 *)((SuccessAbilityList *)arg0) + 0x35) >= 3;
 }
 
 /* Opens the panel at the bottom with vitality, money, motivation and abilities. */
@@ -2161,8 +1990,8 @@ void* SuccessStatusPanel_Get(void) { return gSuccessStatusPanel[0]; }
 void *SuccessStatusPanel_Create(void *arg0) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_53AD0);
-    *(void **)((u8 *)arg0 + 0x38) = SuccessStage_Get();
-    *((u8 *)arg0 + 0x3C) = 0;
+    ((SuccessStatusPanel *)arg0)->unk38 = SuccessStage_Get();
+    ((SuccessStatusPanel *)arg0)->unk3C = 0;
     SuccessStatusPanel_Build(arg0);
     return arg0;
 }
@@ -2218,7 +2047,7 @@ void SuccessStatusPanel_ReadButtons(void *arg0) {
     extern void SuccessStatusPanel_DrawAbilities(void *);
     extern s32 Input_IsHeld(void *, s32);
     extern u8 *gGameState[];
-    s8 v = *(s8 *)((u8 *)arg0 + 0x3D);
+    s8 v = *(s8 *)&((SuccessStatusPanel *)arg0)->unk3D;
     if (v != 0) {
         ((SuccessStatusPanel *)arg0)->unk3D = v - 1;
     } else if (((SuccessStatusPanel *)arg0)->unk40 >= 3) {

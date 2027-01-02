@@ -288,7 +288,8 @@ static inline u8 Low592924(Self59269C *self, s32 i) {
 #pragma dont_inline reset
 
 typedef struct SeasonGauge {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ s32 unkDC;
     /* 00E0 */ VDel592E6C *unkE0;
     /* 00E4 */ VDel592E6C *unkE4;
@@ -301,7 +302,7 @@ typedef struct SeasonGauge {
 void *SeasonGauge_Create(void *arg0, s32 arg1) {
     f32 zero;
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14CC70);
+    ((SeasonGauge *)arg0)->vtable = ((u8 *)lbl_1_data_14CC70);
     zero = 0.0f;
     ((SeasonGauge *)arg0)->unkDC = arg1;
     *(s32 *)((u8 *)&((SeasonGauge *)arg0)->unkE0) = 0;
@@ -320,13 +321,13 @@ void *SeasonGauge_Destroy(void *arg0, int arg1) {
     s32 off;
     s32 i;
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_14CC70);
+        ((SeasonGauge *)arg0)->vtable = ((u8 *)lbl_1_data_14CC70);
         for (i = 0, off = 0; i < 3; i++, off += 4) {
-            if (*(VDel592E6C **)((u8 *)arg0 + off + 0xE8) != 0) {
-                if (*(VDel592E6C **)((u8 *)arg0 + off + 0xE8) != 0) {
-                    (*(VDel592E6C **)((u8 *)arg0 + off + 0xE8))->vf08(1);
+            if (*(VDel592E6C * *)((u8 *)&((SeasonGauge *)arg0)->unkE8 + off) != 0) {
+                if (*(VDel592E6C * *)((u8 *)&((SeasonGauge *)arg0)->unkE8 + off) != 0) {
+                    (*(VDel592E6C * *)((u8 *)&((SeasonGauge *)arg0)->unkE8 + off))->vf08(1);
                 }
-                *(VDel592E6C **)((u8 *)arg0 + off + 0xE8) = 0;
+                *(VDel592E6C * *)((u8 *)&((SeasonGauge *)arg0)->unkE8 + off) = 0;
             }
         }
         if (((SeasonGauge *)arg0)->unkE4 != 0) {
@@ -357,16 +358,16 @@ extern "C" void *SeasonGauge_New(void *arg0, s32 arg1) {
     if (p != 0) {
         f32 zero;
         Pane_Create(p);
-        *(void **)p = ((u8 *)lbl_1_data_14CC70);
+        ((SeasonGauge *)p)->vtable = ((u8 *)lbl_1_data_14CC70);
         zero = 0.0f;
-        *(s32 *)((u8 *)p + 0xDC) = arg1;
-        *(s32 *)((u8 *)p + 0xE0) = 0;
-        *(s32 *)((u8 *)p + 0xE4) = 0;
-        *(f32 *)((u8 *)p + 0xF4) = zero;
-        *(f32 *)((u8 *)p + 0xF8) = zero;
-        *(s32 *)((u8 *)p + 0xE8) = 0;
-        *(s32 *)((u8 *)p + 0xEC) = 0;
-        *(s32 *)((u8 *)p + 0xF0) = 0;
+        ((SeasonGauge *)p)->unkDC = arg1;
+        *(s32 *)&((SeasonGauge *)p)->unkE0 = 0;
+        *(s32 *)&((SeasonGauge *)p)->unkE4 = 0;
+        ((SeasonGauge *)p)->unkF4 = zero;
+        ((SeasonGauge *)p)->unkF8 = zero;
+        ((SeasonGauge *)p)->unkE8 = 0;
+        ((SeasonGauge *)p)->unkEC = 0;
+        ((SeasonGauge *)p)->unkF0 = 0;
     }
     if (p != 0) {
         Screen_AttachNode(p, arg0);
@@ -636,7 +637,7 @@ void SeasonGauge_SetBarValue(void *arg0, int arg1, f32 arg2) {
     if (v > 0.0f && v < full) {
         v = full;
     }
-    obj = *(u8 **)((u8 *)arg0 + 0xE8 + arg1 * 4);
+    obj = *(u8 * *)((u8 *)&((SeasonGauge *)arg0)->unkE8 + arg1 * 4);
     if (*(s32 *)(obj + 0x150) == 0) {
         *(f32 *)(obj + 0x154) = v;
         StretchBar_Layout(obj, v);

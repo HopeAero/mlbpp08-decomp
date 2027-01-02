@@ -1,5 +1,6 @@
 /* ProfilePitchingMenu and Layout. Code from 0x519A30 to 0x51B438 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/profile/types.h"
 #include "game/screen.h"
@@ -33,12 +34,13 @@ extern void *lbl_1_data_144690[];
 #pragma use_lmw_stmw reset
 
 typedef struct ProfilePitchingMenu {
-    /* 0000 */ u8 pad0[0x2938];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2934];
     /* 2938 */ void *unk2938;
     /* 293C */ void *unk293C;
     /* 2940 */ void *unk2940;
     /* 2944 */ void *unk2944;
-    /* 2948 */ u8 pad2948[0xB8];
+    /* 2948 */ void *unk2948[46];
     /* 2A00 */ u8 obj2A00[0xE00];
     /* 3800 */ u8 obj3800[0x3500];
     /* 6D00 */ s32 unk6D00;
@@ -47,7 +49,7 @@ typedef struct ProfilePitchingMenu {
 void *ProfilePitchingMenu_Create(void *arg0) {
     u8 *p = arg0;
     MenuScreen_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_1447FC);
+    ((ProfilePitchingMenu *)p)->vtable = ((u8 *)lbl_1_data_1447FC);
     __construct_array(((ProfilePitchingMenu *)p)->obj2A00, Picture_Create, Picture_Destroy, 0x100, 0xE);
     __construct_array(((ProfilePitchingMenu *)p)->obj3800, Picture_Create, Picture_Destroy, 0x100, 0x35);
     return arg0;
@@ -59,7 +61,7 @@ extern "C" void *ProfilePitchingMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         u32 off;
         s32 i;
-        *(void **)arg0 = ((u8 *)lbl_1_data_1447FC);
+        ((ProfilePitchingMenu *)arg0)->vtable = ((u8 *)lbl_1_data_1447FC);
         if (((Fn51F124Del *)((ProfilePitchingMenu *)arg0)->unk2938) != 0) {
             delete ((Fn51F124Del *)((ProfilePitchingMenu *)arg0)->unk2938);
             *(Fn51F124Del **)((u8 *)&((ProfilePitchingMenu *)arg0)->unk2938) = 0;
@@ -77,8 +79,8 @@ extern "C" void *ProfilePitchingMenu_Destroy(void *arg0, s32 arg1) {
             *(Fn51F124Del **)((u8 *)&((ProfilePitchingMenu *)arg0)->unk2944) = 0;
         }
         for (i = 0, off = 0; i < 0x2D; i++, off += 4) {
-            if (*(Fn51F124Del **)((u8 *)arg0 + (s32)off + 0x2948) != 0) {
-                delete *(Fn51F124Del **)((u8 *)arg0 + (s32)off + 0x2948);
+            if (*(Fn51F124Del * *)((u8 *)&((ProfilePitchingMenu *)arg0)->vtable + (s32)off + OFFSET_OF(ProfilePitchingMenu, unk2948)) != 0) {
+                delete *(Fn51F124Del **)((u8 *)&((ProfilePitchingMenu *)arg0)->vtable + (s32)off + OFFSET_OF(ProfilePitchingMenu, unk2948));
                 *(Fn51F124Del **)((u8 *)((u32)arg0 + (s32)off) + 0x2948) = 0;
             }
         }
@@ -356,10 +358,10 @@ void ProfilePitchingMenu_Update(void *p) {
         }
     }
     if (a != ((ProfilePitchingMenu *)self)->unk6D00 || b != ((ProfilePitchingMenu *)self)->unk6D04) {
-        Pane_SetPosXY(((ProfilePitchingMenu *)self)->unk2938, Pane_GetX(self + (((ProfilePitchingMenu *)self)->unk6D00 << 8) + 0x2A00),
-                    Pane_GetY(self + (((ProfilePitchingMenu *)self)->unk6D00 << 8) + 0x2A00));
-        Pane_SetPosXY(((ProfilePitchingMenu *)self)->unk293C, Pane_GetX(self + (((ProfilePitchingMenu *)self)->unk6D04 << 8) + 0x3800),
-                    Pane_GetY(self + (((ProfilePitchingMenu *)self)->unk6D04 << 8) + 0x3800));
+        Pane_SetPosXY(((ProfilePitchingMenu *)self)->unk2938, Pane_GetX(((ProfilePitchingMenu *)self)->obj2A00 + (((ProfilePitchingMenu *)self)->unk6D00 << 8)),
+                    Pane_GetY((u8 *)&((ProfilePitchingMenu *)self)->vtable + (((ProfilePitchingMenu *)self)->unk6D00 << 8) + OFFSET_OF(ProfilePitchingMenu, obj2A00)));
+        Pane_SetPosXY(((ProfilePitchingMenu *)self)->unk293C, Pane_GetX(((ProfilePitchingMenu *)self)->obj3800 + (((ProfilePitchingMenu *)self)->unk6D04 << 8)),
+                    Pane_GetY((u8 *)&((ProfilePitchingMenu *)self)->vtable + (((ProfilePitchingMenu *)self)->unk6D04 << 8) + OFFSET_OF(ProfilePitchingMenu, obj3800)));
         ProfilePitchingMenu_ShowStats(self);
     }
     if (Input_IsCancelPressed(0) != 0) {
@@ -382,9 +384,9 @@ void ProfilePitchingMenu_PlaceAtOffset(s32 arg0, void *arg1, s32 arg2, s32 arg3,
 #pragma dont_inline on
 void ProfilePitchingMenu_ShowPercent(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg3 <= 0) {
-        NumberText_SetValue(*(void **)((u8 *)arg0 + arg1 * 4 + 0x2948), 0, 1, 0);
+        NumberText_SetValue(((ProfilePitchingMenu *)arg0)->unk2948[arg1], 0, 1, 0);
     } else {
-        NumberText_SetValue(*(void **)((u8 *)arg0 + arg1 * 4 + 0x2948), arg2 * 100 / arg3, 1, 0);
+        NumberText_SetValue(((ProfilePitchingMenu *)arg0)->unk2948[arg1], arg2 * 100 / arg3, 1, 0);
     }
 }
 #pragma dont_inline reset

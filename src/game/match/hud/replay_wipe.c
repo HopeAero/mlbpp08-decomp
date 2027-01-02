@@ -25,6 +25,7 @@
 #include "engine/gfx/camera.h"
 #include "engine/file/surf_builder.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "game/menu/types.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -501,16 +502,16 @@ typedef struct ReplayWipe {
     /* 0000 */ u8 pad0[0x40];
     /* 0040 */ u8 obj40[0x100];
     /* 0140 */ u8 obj140[0x2C0];
-    /* 0400 */ u8 obj400[0x100];
+    /* 0400 */ u8 quad[0x100];
     /* 0500 */ s32 unk500;
     /* 0504 */ u8 pad504[0xC];
-    /* 0510 */ u8 obj510[0x100];
+    /* 0510 */ u8 picture1[0x100];
     /* 0610 */ s32 unk610;
     /* 0614 */ u8 pad614[0xC];
-    /* 0620 */ u8 obj620[0x100];
+    /* 0620 */ u8 picture2[0x100];
     /* 0720 */ s32 unk720;
     /* 0724 */ u8 pad724[0xC];
-    /* 0730 */ u8 obj730[0x100];
+    /* 0730 */ u8 picture3[0x100];
     /* 0830 */ u8 obj830[0x1E0];
     /* 0A10 */ s32 unkA10;
     /* 0A14 */ s32 unkA14;
@@ -566,13 +567,13 @@ extern "C" void *ReplayWipe_Create(void *arg0) {
     *(void **)p = ((u8 *)lbl_1_data_F608);
     Scene_Init(((ReplayWipe *)p)->obj40);
     Camera_Create(((ReplayWipe *)p)->obj140);
-    Quad_Create(((ReplayWipe *)p)->obj400);
+    Quad_Create(((ReplayWipe *)p)->quad);
     ((ReplayWipe *)p)->unk500 = 0;
-    Picture_Create(((ReplayWipe *)p)->obj510);
+    Picture_Create(((ReplayWipe *)p)->picture1);
     ((ReplayWipe *)p)->unk610 = 0;
-    Picture_Create(((ReplayWipe *)p)->obj620);
+    Picture_Create(((ReplayWipe *)p)->picture2);
     ((ReplayWipe *)p)->unk720 = 0;
-    Picture_Create(((ReplayWipe *)p)->obj730);
+    Picture_Create(((ReplayWipe *)p)->picture3);
     __construct_array(((ReplayWipe *)p)->obj830, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
     __construct_array(((ReplayWipe *)p)->objA30, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
     __construct_array(((ReplayWipe *)p)->objC30, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
@@ -1042,26 +1043,26 @@ extern "C" void ReplayWipe_Update(Presentation_B61B8 *self) {
 extern "C" void Node3D_SetChanged(void *, s32);
 /* Puts a flat picture at a place from left to right. */
 extern "C" void Quad_SetX(u8 *arg0, f32 arg1) {
-    *(f32 *)(arg0 + 0x1A0) = arg1;
-    Node3D_SetChanged(arg0 + 0x160, 1);
+    *(f32 *)(&((Quad *)arg0)->node.unk4[60]) = arg1;
+    Node3D_SetChanged((u8 *)&((Quad *)arg0)->node, 1);
 }
 
 /* Puts a flat picture at a height. */
 extern "C" void Quad_SetY(u8 *arg0, f32 arg1) {
-    *(f32 *)(arg0 + 0x1A4) = arg1;
-    Node3D_SetChanged(arg0 + 0x160, 1);
+    *(f32 *)(&((Quad *)arg0)->node.unk4[64]) = arg1;
+    Node3D_SetChanged((u8 *)&((Quad *)arg0)->node, 1);
 }
 
 /* Changes the width of a flat picture. */
 extern "C" void Quad_SetScaleX(u8 *arg0, f32 arg1) {
-    *(f32 *)(arg0 + 0x1C0) = arg1;
-    Node3D_SetChanged(arg0 + 0x160, 1);
+    *(f32 *)(&((Quad *)arg0)->node.unk58[8]) = arg1;
+    Node3D_SetChanged((u8 *)&((Quad *)arg0)->node, 1);
 }
 
 /* Changes the height of a flat picture. */
 extern "C" void Quad_SetScaleY(u8 *arg0, f32 arg1) {
-    *(f32 *)(arg0 + 0x1C4) = arg1;
-    Node3D_SetChanged(arg0 + 0x160, 1);
+    *(f32 *)(&((Quad *)arg0)->node.unk58[12]) = arg1;
+    Node3D_SetChanged((u8 *)&((Quad *)arg0)->node, 1);
 }
 
 #pragma cplusplus reset
@@ -1183,12 +1184,12 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
         u8 *team = gMatch->teamData[i].arrangeTeam;
         if (team != 0) {
             if (Match_IsSeasonMode() != 0) {
-                emblem = ((u8 *)gMatch)[i * 0x89C + 0x6D8];
+                emblem = gMatch->teamData[i].team;
             } else {
-                emblem = ((u8 *)gMatch)[i * 0x89C + 0x6D9];
+                emblem = gMatch->teamData[i].recordTeam;
             }
         } else {
-            emblem = ((u8 *)gMatch)[i * 0x89C + 0x6D8];
+            emblem = gMatch->teamData[i].team;
         }
         { Color_B61B8 scale; Node3D_SetScale(&self->emblem[i], Math_SetVec4(&scale, 1.0f, 0.8571f, 1.0f)); }
         if (Team_IsMii(emblem) != 0) {
@@ -1285,13 +1286,13 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
 
 /* Turns a flat picture. */
 void Quad_SetAngle(u8 *arg0, f32 arg1) {
-    *(f32 *)(arg0 + 0x1B8) = arg1;
-    Node3D_SetChanged(arg0 + 0x160, 1);
+    *(f32 *)(((Quad *)arg0)->node.unk58) = arg1;
+    Node3D_SetChanged((u8 *)&((Quad *)arg0)->node, 1);
 }
 
 /* Sets how see-through a picture of a menu scene is. */
 void Screen_SetQuadAlpha(u8 *arg0, f32 f) {
-    Node_SetAlpha(arg0 + 0x160, f);
+    Node_SetAlpha((u8 *)&((Quad *)arg0)->node, f);
 }
 
 /* Tells how much of a stretch of the curtain of a replay has gone by, from 0 to 1. */
@@ -1318,10 +1319,10 @@ f32 ReplayWipe_GetProgress(void *arg0, f32 a, f32 b) {
 #pragma cplusplus on
 /* Starts the curtain of a replay, if it was not moving. */
 extern "C" s32 ReplayWipe_Start(u8 *arg0) {
-    if (arg0[0x113E] != 0) {
+    if (((ReplayWipe *)arg0)->unk113E != 0) {
         ((VObjB8094Cls *)(((ReplayWipe *)arg0)->obj140))->vf10(1);
-        arg0[0x113D] = 0;
-        arg0[0x113E] = 0;
+        ((ReplayWipe *)arg0)->unk113D = 0;
+        ((ReplayWipe *)arg0)->unk113E = 0;
         ((ReplayWipe *)arg0)->unk1134 = 0.0f;
         return 1;
     }

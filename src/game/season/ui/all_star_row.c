@@ -1,5 +1,6 @@
 /* AllStarRow and PlaceNumberHolder. Code from 0x5C4610 to 0x5C5004 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -415,7 +416,8 @@ s32 rankPlace_150078 = 0x40081040;
 static s32 pointsPlace = 0x40081048;
 s32 numberPlaces_150080[2][3] = { { 0x40081050, 0x40081054, 0x40081058 }, { 0x40082160, 0x40082164, 0x40082168 } };
 typedef struct AllStarRow {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ u8 objDC[0x4];
     /* 00E0 */ u8 objE0[0x4];
     /* 00E4 */ u8 objE4[0x4];
@@ -428,7 +430,7 @@ typedef struct AllStarRow {
 } AllStarRow;
 void *AllStarRow_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_150098);
+    ((AllStarRow *)arg0)->vtable = ((u8 *)lbl_1_data_150098);
     NodeHolder_Init(((AllStarRow *)arg0)->objDC, 0);
     PictureHolder_Init(((AllStarRow *)arg0)->objE0, 0);
     __construct_array(((AllStarRow *)arg0)->objE4, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 3);
@@ -565,13 +567,13 @@ int AllStarRow_ShowCandidate(s32 self_, void *a, s32 b, s32 c, s32 d) {
         return 0;
     }
     Window_Clear(WindowHolder_Access(((AllStarRow *)self)->objF8));
-    Window_AddPicture(WindowHolder_Access(self + 0xf8), FILE_season_stats_all_star, tb[0], FILE_season_stats_all_star, tb[4]);
-    Window_AddPicture(WindowHolder_Access(self + 0xf8), FILE_season_stats_all_star, tb[1], FILE_season_stats_all_star, tb[5]);
-    Window_FlushBatch(WindowHolder_Access(self + 0xf8));
+    Window_AddPicture(WindowHolder_Access((u8 *)&((AllStarRow *)self)->vtable + OFFSET_OF(AllStarRow, objF8)), FILE_season_stats_all_star, tb[0], FILE_season_stats_all_star, tb[4]);
+    Window_AddPicture(WindowHolder_Access(self + OFFSET_OF(AllStarRow, objF8)), FILE_season_stats_all_star, tb[1], FILE_season_stats_all_star, tb[5]);
+    Window_FlushBatch(WindowHolder_Access(self + OFFSET_OF(AllStarRow, objF8)));
     info = (u8 *)((int (*)(s32, s32, s32))AllStar_GetVoteCandidate)((s32)a, b, c);
     A5C47E8((int)NodeHolder_Access(((AllStarRow *)self)->objDC), 1);
     ((void (*)(s32, s32))RankNumber_SetRank)(PlaceNumberHolder_Access((s32 *)(((AllStarRow *)self)->objFC)), c);
-    A5C47E8((int)PlaceNumberHolder_Access((s32 *)(self + 0xfc)), 1);
+    A5C47E8((int)PlaceNumberHolder_Access((s32 *)((u8 *)&((AllStarRow *)self)->vtable + OFFSET_OF(AllStarRow, objFC))), 1);
     ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(NumberTextHolder_Access(((AllStarRow *)self)->objF0), *(s32 *)(info + 0x28), 1, 0);
     ((void (*)(s32, void *))PlayerNameCard_ShowRecord)(((int (*)(void *))PlayerRowHolder_Get)(((AllStarRow *)self)->objF4), info);
     if (MonthlyAwardDisplay_IsPitchingAward(info)) {

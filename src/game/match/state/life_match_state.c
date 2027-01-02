@@ -39,16 +39,22 @@
 #include "engine/gfx/file_loader.h"
 #include "game/roster/player_code.h"
 #include "game/match/celebration_data.h"
+#include "game/match/game_state.h"
+#include "game/quick_play/mini_match_state.h"
 
 /* Life Match State: 0x3AE8 bytes. */
 typedef struct LifeMatchState {
-    /* 0000 */ u8 pad0[0x5C];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x58];
     /* 005C */ u8 obj5C[0x4];
     /* 0060 */ s32 unk60;
-    /* 0064 */ u8 pad64[0x3A0C];
+    u8 pad64[0x2];
+    /* 0066 */ u8 unk66;
+    /* 0067 */ u8 unk67;
+    u8 pad68[0x3A08];
     /* 3A70 */ u8 obj3A70[0x38];
     /* 3AA8 */ void *unk3AA8;
-    /* 3AAC */ u8 obj3AAC[0x38];
+    /* 3AAC */ u8 steps[0x38];
     /* 3AE4 */ u8 unk3AE4;
     u8 pad3AE5[0x3];
 } LifeMatchState;
@@ -181,13 +187,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
@@ -623,8 +629,8 @@ void *LifeMatchState_Create(void *p) {
     void LifeMatchState_CreateSteps(s32 *);
     void fn_1_306574(int *, int);
     MatchState_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_123910);
-    LifeMatchState_CreateSteps((s32 *)((s32)((LifeMatchState *)arg0)->obj3AAC));
+    ((LifeMatchState *)arg0)->unk0 = ((u8 *)lbl_1_data_123910);
+    LifeMatchState_CreateSteps((s32 *)((s32)((LifeMatchState *)arg0)->steps));
     ((LifeMatchState *)arg0)->unk3AE4 = 0;
     fn_1_306574((int *)(arg0 + 0x3aac), arg0);
     return (void *)arg0;
@@ -633,7 +639,7 @@ void *LifeMatchState_Create(void *p) {
 /* Takes apart an MLB Life match. */
 void *LifeMatchState_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        LifeMatchState_DestroySteps((int)(((LifeMatchState *)arg0)->obj3AAC), -1);
+        LifeMatchState_DestroySteps((int)(((LifeMatchState *)arg0)->steps), -1);
         MatchState_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
@@ -676,8 +682,8 @@ u8 *LifeMatchState_GetHudFiles(void) {
 /* Tells whether the team of your player has just won a title. */
 s32 LifeMatchState_HasWonTitle(u8 *arg0) {
     ((LifeMatchState *)arg0)->unk3AE4 = 0;
-    if ((u8 *)((MatchState *)gMatch)->winner == gMatch + 0x6d8) {
-        ((LifeMatchState *)arg0)->unk3AE4 = ((u8 *)((MatchState *)gMatch)->winner)[0x884];
+    if ((u8 *)((MatchState *)gMatch)->winner == (u8 *)&((MatchState *)gMatch)->teamData[0]) {
+        ((LifeMatchState *)arg0)->unk3AE4 = ((MatchTeam *)((MatchState *)gMatch)->winner)->unk884;
     }
     if (((LifeMatchState *)arg0)->unk3AE4 == 0) {
         return 0;
@@ -719,7 +725,7 @@ void LifeMatchState_RunStates(void *self) {
     }
     arg0[0x65] = 0;
     arg0[0x66] = 0;
-    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->obj3AAC, lbl_1_data_122F10, 6);
+    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->steps, lbl_1_data_122F10, 6);
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
@@ -754,7 +760,7 @@ void LifeMatchState_RunSetup(void *self) {
         lbl_1_data_122FD0[4].v = lbl_1_data_123050;
         lbl_1_bss_11F99 = 1;
     }
-    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->obj3AAC, lbl_1_data_122FD0, 5);
+    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->steps, lbl_1_data_122FD0, 5);
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
@@ -764,7 +770,7 @@ void LifeMatchState_CreateBallpark(u8 *arg0) {
     extern void LifeMatchState_NextStep(void *);
     MatchState_CreateBallpark(arg0);
     ((void (*)(void *))MatchState_RequestBallpark)(arg0);
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* Waits until the ballpark is ready (MLB Life). */
@@ -773,7 +779,7 @@ void LifeMatchState_WaitBallpark(u8 *arg0) {
     extern s32 Ballpark_Show(void *, s32);
     if (MatchState_IsBallparkLoaded() != 0) {
         Ballpark_Show(Stadium_Get(), 0);
-        LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+        LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
     }
 }
 
@@ -784,16 +790,16 @@ void LifeMatchState_RequestEmblems(u8 *arg0) {
     extern void *Stadium_GetRunnerDiagramFile(void);
     extern void LifeMatchState_NextStep(void *);
     u8 *p = gMatch;
-    if (p[0x6D9] > p[0xF75]) {
-        *(void **)(lbl_1_data_122ED0 + 0xC) = Team_GetNameFile(p + 0xF74);
-        *(void **)(lbl_1_data_122ED0 + 0x10) = Team_GetNameFile(gMatch + 0x6D8);
+    if (((MatchState *)p)->teamData[0].recordTeam > ((MatchState *)p)->teamData[1].recordTeam) {
+        *(void **)(lbl_1_data_122ED0 + 0xC) = Team_GetNameFile((u8 *)&((MatchState *)p)->teamData[1]);
+        *(void **)(lbl_1_data_122ED0 + 0x10) = Team_GetNameFile((u8 *)&((MatchState *)gMatch)->teamData[0]);
     } else {
-        *(void **)(lbl_1_data_122ED0 + 0xC) = Team_GetNameFile(p + 0x6D8);
-        *(void **)(lbl_1_data_122ED0 + 0x10) = Team_GetNameFile(gMatch + 0xF74);
+        *(void **)(lbl_1_data_122ED0 + 0xC) = Team_GetNameFile((u8 *)&((MatchState *)p)->teamData[0]);
+        *(void **)(lbl_1_data_122ED0 + 0x10) = Team_GetNameFile((u8 *)&((MatchState *)gMatch)->teamData[1]);
     }
     *(void **)(lbl_1_data_122ED0 + 0x14) = Stadium_GetRunnerDiagramFile();
     FileLoader_RequestList(Engine_GetFiles(), (s32)lbl_1_data_122ED0);
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* Waits until those files are loaded in MLB Life. */
@@ -801,7 +807,7 @@ void LifeMatchState_WaitEmblems(u8 *arg0) {
     extern u8 lbl_1_data_122ED0[36];
     extern void LifeMatchState_NextStep(void *);
     if (FileLoader_AreLoaded(Engine_GetFiles(), (void *)lbl_1_data_122ED0) != 0) {
-        LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+        LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
     }
 }
 
@@ -821,12 +827,12 @@ extern "C" void LifeMatchState_ChooseStart(u8 *arg0) {
     MatchCrew_Generate(((LifeMatchState *)arg0)->unk60);
     MatchState_SetPlayedWhole(0);
     mode = ((s32 (*)(void))Season_GetPlayStyle)();
-    if (*(u16 *)(gGameState + 4) == 0) {
-        a = gMatch + 0x6D8;
-        b = gMatch + 0xF74;
+    if (((GameState *)gGameState)->firstTeamHome == 0) {
+        a = (u8 *)&((MatchState *)gMatch)->teamData[0];
+        b = (u8 *)&((MatchState *)gMatch)->teamData[1];
     } else {
-        a = gMatch + 0xF74;
-        b = gMatch + 0x6D8;
+        a = (u8 *)&((MatchState *)gMatch)->teamData[1];
+        b = (u8 *)&((MatchState *)gMatch)->teamData[0];
     }
     r = ((V304098 *)ModeMatch_Get())->v18(MatchTeam_GetSeasonTeam(b), MatchTeam_GetSeasonTeam(a));
     if (Life_IsPlayerInMinors() != 0) {
@@ -838,10 +844,10 @@ extern "C" void LifeMatchState_ChooseStart(u8 *arg0) {
     switch (mode) {
     case 0:
     case 3:
-        LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0, 1);
+        LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->steps), 0, 1);
         break;
     case 1:
-        LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0, 2);
+        LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->steps), 0, 2);
         break;
     }
 }
@@ -894,7 +900,7 @@ void LifeMatchState_RunField(void *self) {
         lbl_1_data_123078[5].v = lbl_1_data_123114;
         lbl_1_bss_11F9A = 1;
     }
-    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->obj3AAC, lbl_1_data_123078, 6);
+    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->steps, lbl_1_data_123078, 6);
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
@@ -905,9 +911,9 @@ void LifeMatchState_CreateField(u8 *arg0) {
     MatchState_CreateCommentary(arg0);
     MatchState_CreateClubData(arg0);
     MatchState_ResetForStart(arg0);
-    gMiniMatch[0x1A1] = 1;
+    ((MiniMatchState *)gMiniMatch)->playsOwnPart = 1;
     fn_1_304370();
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 void fn_1_304370(void) {
@@ -958,7 +964,7 @@ void LifeMatchState_RunLoad(u8 *arg0) {
         lbl_1_data_123148[8].v = lbl_1_data_123238;
         lbl_1_bss_11F9B = 1;
     }
-    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->obj3AAC, lbl_1_data_123148, 9);
+    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->steps, lbl_1_data_123148, 9);
     if (LifeMatchState_IsInnerOver(arg0 + 0x3AAC, 9) != 0) {
         LifeMatchState_NextStep(arg0 + 0x3AAC);
     }
@@ -970,7 +976,7 @@ void LifeMatchState_RequestMotionFiles(u8 *arg0)
 {
     MotionFiles_Get();
     MotionFiles_RequestShared();
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* Waits until the motions of the players are loaded (MLB Life). */
@@ -978,7 +984,7 @@ void LifeMatchState_WaitMotionFiles(u8 *arg0)
 {
     MotionFiles_Get();
     if (MotionFiles_WaitShared() != 0) {
-        LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+        LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
     }
 }
 
@@ -987,7 +993,7 @@ void LifeMatchState_NextStep(void *);
 void LifeMatchState_RequestPanels(u8 *arg0)
 {
     Match_RequestHudFiles();
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* Waits until the files of the panels are loaded (MLB Life). */
@@ -995,7 +1001,7 @@ void LifeMatchState_WaitPanels(u8 *arg0)
 {
     Scene_GetManager();
     if (Scene_AreFilesLoaded() != 0) {
-        LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+        LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
     }
 }
 
@@ -1007,14 +1013,14 @@ void LifeMatchState_CreateCutIns(u8 *arg0) {
     } else {
         CutIn_New(arg0, 1);
     }
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* Waits until the cut-in pictures are ready (MLB Life). */
 void LifeMatchState_WaitCutIns(u8 *arg0) {
     extern s32 CutIn_IsLoaded(void *);
     if (MatchState_GetCutIns() != 0 && CutIn_IsLoaded(MatchState_GetCutIns()) != 0) {
-        LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+        LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
     }
 }
 
@@ -1024,7 +1030,7 @@ void LifeMatchState_RequestLastFiles(u8 *arg0) {
     extern const s32 lbl_1_rodata_25F70[];
     MatchState_SetFileLists(arg0, ((u8 *)lbl_1_rodata_25F68), ((u8 *)lbl_1_rodata_25F70));
     MatchState_EnterLoad(arg0);
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* Waits until the last files of an MLB Life match are loaded. */
@@ -1033,7 +1039,7 @@ void LifeMatchState_WaitLastFiles(u8 *arg0)
     extern s32 Ballpark_Show(void *, s32);
     if (MatchState_IsLoadOver() != 0) {
         Ballpark_Show(Stadium_Get(), 1);
-        LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+        LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
     }
 }
 
@@ -1050,7 +1056,7 @@ void LifeMatchState_PrepareMatch(u8 *arg0) {
     ((void (*)(void *))MatchState_SetBallparkTime)(arg0);
     MatchState_ResetView(arg0);
     Uniform_BuildForMatch();
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 extern void LifeMatchState_NextStep(void *);
@@ -1077,7 +1083,7 @@ void LifeMatchState_RunFaces(u8 *arg0) {
         lbl_1_data_123250[2].v = lbl_1_data_123298;
         lbl_1_bss_11F9C = 1;
     }
-    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->obj3AAC, lbl_1_data_123250, 3);
+    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->steps, lbl_1_data_123250, 3);
     if (LifeMatchState_IsInnerOver(arg0 + 0x3AAC, 3) != 0) {
         MatchState_SetPhase(arg0, 2);
         LifeMatchState_NextStep(arg0 + 0x3AAC);
@@ -1090,7 +1096,7 @@ void LifeMatchState_StartFaces(u8 *arg0)
 {
     MatchLooks_Get();
     MatchLooks_StartAll();
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* Waits until the heads are loaded (MLB Life). */
@@ -1098,7 +1104,7 @@ void LifeMatchState_WaitFaces(u8 *arg0)
 {
     MatchLooks_Get();
     if (MatchLooks_IsAllDone() != 0) {
-        LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+        LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
     }
 }
 
@@ -1131,7 +1137,7 @@ void LifeMatchState_RunIntro(void *self) {
         lbl_1_data_1232B0[2].v = lbl_1_data_1232F8;
         lbl_1_bss_11F9D = 1;
     }
-    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->obj3AAC, lbl_1_data_1232B0, 3);
+    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->steps, lbl_1_data_1232B0, 3);
     if (LifeMatchState_IsInnerOver(arg0 + 0x3AAC, 3) != 0) {
         LifeMatchState_NextStep(arg0 + 0x3AAC);
     }
@@ -1144,14 +1150,14 @@ void LifeMatchState_NextStep(void *);
 void LifeMatchState_StartIntro(u8 *arg0)
 {
     MatchState_EnterIntro();
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* Waits until the opening scene ends (MLB Life). */
 void LifeMatchState_WaitIntro(u8 *arg0)
 {
     if (MatchState_IsIntroOver() != 0) {
-        LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+        LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
     }
 }
 
@@ -1236,7 +1242,7 @@ void LifeMatchState_RunPlay(void *self) {
         lbl_1_bss_11F9E = 1;
     }
     arg0[0x65] = 1;
-    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->obj3AAC, lbl_1_data_123358, 20);
+    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->steps, lbl_1_data_123358, 20);
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
@@ -1251,7 +1257,7 @@ void LifeMatchState_StartNewFaces(u8 *arg0)
 {
     MatchLooks_Get();
     MatchLooks_StartAll();
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* Waits until those heads are loaded (MLB Life). */
@@ -1262,7 +1268,7 @@ void LifeMatchState_WaitNewFaces(u8 *arg0)
         if (Life_IsPlayerInMinors() != 0) {
             Sound_PlayMusic(Engine_GetSound(), 0x3C2C, 0);
         }
-        LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+        LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
     }
 }
 
@@ -1270,7 +1276,7 @@ void LifeMatchState_WaitNewFaces(u8 *arg0)
 void LifeMatchState_StartPreparation(u8 *arg0)
 {
     MatchState_EnterPreparation();
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* With the at-bat ready starts the game, or goes where it is needed (MLB Life). */
@@ -1278,14 +1284,14 @@ void LifeMatchState_WaitPreparation(u8 *arg0) {
     if (MatchState_IsPreparationOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 2:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 5);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 5);
             break;
         case 3:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0xB);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0xB);
             break;
         case 11:
         case 12:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0xF);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0xF);
             break;
         }
     }
@@ -1295,7 +1301,7 @@ void LifeMatchState_WaitPreparation(u8 *arg0) {
 void LifeMatchState_StartPlay(u8 *arg0)
 {
     MatchState_EnterPlay();
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* When the game stops, goes to what made it stop: change of sides, end, injury, pause or replay (MLB Life). */
@@ -1303,29 +1309,29 @@ void LifeMatchState_WaitPlay(u8 *arg0) {
     if (MatchState_IsPlayOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 4:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 7);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 7);
             break;
         case 5:
             if (LifeMatchState_HasWonTitle(arg0) != 0) {
-                LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0, 3);
+                LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->steps), 0, 3);
                 LifeMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 1, 2);
                 Fade_CoverWith(0xc, 0, 0, 0);
             } else {
-                LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 9);
+                LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 9);
             }
             break;
         case 3:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0xB);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0xB);
             break;
         case 6:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0xD);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0xD);
             break;
         case 10:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0x12);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0x12);
             break;
         case 11:
         case 12:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0xF);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0xF);
             break;
         }
     }
@@ -1335,7 +1341,7 @@ void LifeMatchState_WaitPlay(u8 *arg0) {
 void LifeMatchState_StartSideChange(u8 *arg0)
 {
     MatchState_EnterSideChange();
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* After the change of sides goes to the at-bat or to a substitution (MLB Life). */
@@ -1343,13 +1349,13 @@ void LifeMatchState_WaitSideChange(u8 *arg0) {
     if (MatchState_IsSideChangeOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 1:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0);
             break;
         case 7:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0xD);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0xD);
             break;
         case 6:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0xD);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0xD);
             break;
         }
     }
@@ -1359,13 +1365,13 @@ void LifeMatchState_WaitSideChange(u8 *arg0) {
 void LifeMatchState_StartMatchEnd(u8 *arg0)
 {
     MatchState_EnterMatchEnd();
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* Waits until the end of an MLB Life match is over. */
 void LifeMatchState_WaitMatchEnd(u8 *arg0) {
     if (MatchState_IsMatchEndOver(arg0) != 0) {
-        LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0, 5);
+        LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->steps), 0, 5);
     }
 }
 
@@ -1376,13 +1382,13 @@ void LifeMatchState_ChooseAfterMatch(u8 *arg0) {
             Injury_MarkAllPending();
         }
         Injury_ResolvePending();
-        LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0, 4);
+        LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->steps), 0, 4);
         LifeMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 1, 2);
         Fade_CoverWith(0xc, 0, 0, 0);
         MatchState_NextStep(((LifeMatchState *)arg0)->obj3A70);
     } else {
         MatchState_ChooseAfterMatch(arg0);
-        LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0, 5);
+        LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->steps), 0, 5);
     }
 }
 
@@ -1390,7 +1396,7 @@ void LifeMatchState_ChooseAfterMatch(u8 *arg0) {
 void LifeMatchState_StartInjury(u8 *arg0)
 {
     MatchState_EnterInjury();
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* After the injury goes to the change of the player or to the at-bat (MLB Life). */
@@ -1398,13 +1404,13 @@ void LifeMatchState_WaitInjury(u8 *arg0) {
     if (MatchState_IsInjuryOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 1:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0);
             break;
         case 7:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0xD);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0xD);
             break;
         case 6:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0xD);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0xD);
             break;
         }
     }
@@ -1420,7 +1426,7 @@ void LifeMatchState_StartPause(u8 *arg0) {
         MatchState_EnterPause(arg0, 1);
         break;
     }
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* After the pause goes on, shows a replay or leaves (MLB Life). */
@@ -1429,13 +1435,13 @@ void LifeMatchState_WaitPause(u8 *arg0) {
         MatchState_GetPhase(arg0);
         switch (MatchState_GetResult(arg0)) {
         case 1:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0);
             break;
         case 2:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 5);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 5);
             break;
         case 9:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0x12);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0x12);
             break;
         }
     }
@@ -1451,7 +1457,7 @@ void LifeMatchState_StartHandOver(u8 *arg0) {
         MatchState_EnterHandOver(arg0, 1);
         break;
     }
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* Waits until the field is closed and goes to quick play (MLB Life). */
@@ -1459,11 +1465,11 @@ void LifeMatchState_WaitHandOver(u8 *arg0) {
     if (MatchState_IsHandOverOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 3:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0xB);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0xB);
             break;
         case 11:
         case 12:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0x11);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0x11);
             break;
         }
     }
@@ -1482,7 +1488,7 @@ void LifeMatchState_GoToQuickPlay(u8 *arg0) {
     }
     MatchState_ReleaseFiles(arg0);
     Ballpark_Show(Stadium_Get(), 0);
-    LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0, 2);
+    LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->steps), 0, 2);
     LifeMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 1, 1);
 }
 
@@ -1490,7 +1496,7 @@ void LifeMatchState_GoToQuickPlay(u8 *arg0) {
 void LifeMatchState_StartReplay(u8 *arg0)
 {
     MatchState_EnterReplay();
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* After the replay goes to the change of sides or to the at-bat (MLB Life). */
@@ -1498,10 +1504,10 @@ void LifeMatchState_WaitReplay(u8 *arg0) {
     if (MatchState_IsReplayOver() != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 4:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 7);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 7);
             break;
         case 1:
-            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0);
+            LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 0);
             break;
         }
     }
@@ -1555,8 +1561,8 @@ void LifeMatchState_RunQuickPlay(u8 *arg0) {
         lbl_1_data_1235B8[10].v = lbl_1_data_1236E0;
         lbl_1_bss_11F9F = 1;
     }
-    arg0[0x66] = 1;
-    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->obj3AAC, lbl_1_data_1235B8, 11);
+    ((LifeMatchState *)arg0)->unk66 = 1;
+    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->steps, lbl_1_data_1235B8, 11);
 }
 #pragma use_lmw_stmw reset
 
@@ -1564,7 +1570,7 @@ void LifeMatchState_RunQuickPlay(u8 *arg0) {
 void LifeMatchState_OpenQuickPlay(u8 *arg0) {
     fn_1_304370();
     ((LifeMatchState *)arg0)->unk3AA8 = fn_1_506554(2, arg0, Engine_GetRootNode(), -1);
-    LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 2);
+    LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 2);
 }
 
 /* Opens quick play again, after playing in the field (MLB Life). */
@@ -1572,7 +1578,7 @@ void LifeMatchState_ReopenQuickPlay(u8 *arg0) {
     Fade_SetOpacity((*(const f32 *)lbl_1_rodata_25F78));
     fn_1_304370();
     ((LifeMatchState *)arg0)->unk3AA8 = fn_1_506554(3, arg0, Engine_GetRootNode(), -1);
-    LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 2);
+    LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 2);
 }
 
 /* Steps of this scene; the first call fills in their member pointers. */
@@ -1599,7 +1605,7 @@ void LifeMatchState_RunQuickPlayLoad(void *self) {
         lbl_1_data_1236F8[2].v = lbl_1_data_123740;
         lbl_1_bss_11FA0 = 1;
     }
-    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->obj3AAC, lbl_1_data_1236F8, 3);
+    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->steps, lbl_1_data_1236F8, 3);
     if (LifeMatchState_IsInnerOver(arg0 + 0x3AAC, 3) != 0) {
         MatchState_SetPhase(arg0, 2);
         QuickPlayScreen_StartBuilding(((LifeMatchState *)arg0)->unk3AA8);
@@ -1613,14 +1619,14 @@ void LifeMatchState_RunQuickPlayLoad(void *self) {
 void LifeMatchState_StartQuickPlayLoad(u8 *arg0) {
     QuickPlayScreen_StartLoading(((LifeMatchState *)arg0)->unk3AA8);
     LoadingSign_Show(1);
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* Waits until the quick play screen is loaded (MLB Life). */
 void LifeMatchState_WaitQuickPlayLoad(u8 *arg0) {
     if (fn_1_506668(((LifeMatchState *)arg0)->unk3AA8) != 0) {
         LoadingSign_Show(0);
-        LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+        LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
     }
 }
 
@@ -1646,24 +1652,24 @@ void LifeMatchState_UpdateQuickPlay(u8 *self) {
             }
             Sound_FadeOutMusic(Engine_GetSound(), 0x408);
             Fade_CoverWith(0xC, 0, 0, 0);
-            LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)self)->obj3AAC), 0, 3);
+            LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)self)->steps), 0, 3);
             LifeMatchState_SetLevelStep((s32 *)(self + 0x3AAC), 1, 0);
         } else if (r != 0) {
             Sound_FadeOutMusic(Engine_GetSound(), 0x408);
             Fade_CoverWith(0xC, 0, 0, 0);
-            LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)self)->obj3AAC), 0, 4);
+            LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)self)->steps), 0, 4);
             LifeMatchState_SetLevelStep((s32 *)(self + 0x3AAC), 1, 0);
         } else {
             MatchState_SetPhase(self, 3);
-            LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)self)->obj3AAC), 0, 5);
+            LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)self)->steps), 0, 5);
         }
     } else if (QuickPlay_WantsField(((LifeMatchState *)self)->unk3AA8) != 0) {
         QuickPlayScreen_ReleaseFiles(((LifeMatchState *)self)->unk3AA8);
         Task_Kill(((LifeMatchState *)self)->unk3AA8);
         Sound_FadeOutMusic(Engine_GetSound(), 0x408);
-        LifeMatchState_SetStep((s32 *)(((LifeMatchState *)self)->obj3AAC), 4);
+        LifeMatchState_SetStep((s32 *)(((LifeMatchState *)self)->steps), 4);
     } else if (QuickPlay_WantsScreen((u8 *)((LifeMatchState *)self)->unk3AA8) != 0) {
-        LifeMatchState_SetStep((s32 *)(((LifeMatchState *)self)->obj3AAC), 8);
+        LifeMatchState_SetStep((s32 *)(((LifeMatchState *)self)->steps), 8);
     }
 }
 
@@ -1686,7 +1692,7 @@ void LifeMatchState_RecreateField(u8 *arg0) {
     if (Announcer_Get() != 0) {
         Announcer_CallSideChange(Announcer_Get());
     }
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
     LoadingSign_Show(1);
 }
 
@@ -1695,7 +1701,7 @@ void LifeMatchState_EnterField(u8 *arg0) {
     LoadingSign_Show(0);
     ((void (*)(void *))MatchState_SetBallparkTime)(arg0);
     Uniform_BuildForMatch();
-    LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0, 1);
+    LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->steps), 0, 1);
     LifeMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 1, 5);
     LifeMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 2, 0);
 }
@@ -1707,7 +1713,7 @@ void LifeMatchState_LeaveQuickPlay(u8 *arg0) {
     Task_Kill(((LifeMatchState *)arg0)->unk3AA8);
     MatchSub_SaveBackup();
     Scene_RequestChange(Scene_GetManager(), v);
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* Back from that screen applies the changes and opens quick play again (MLB Life). */
@@ -1717,7 +1723,7 @@ void LifeMatchState_WaitScreen(u8 *arg0) {
     if (Scene_IsMatchBack() != 0) {
         Match_RefreshFielders();
         LineupChange_Resolve(((LifeMatchState *)arg0)->obj5C);
-        LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 1);
+        LifeMatchState_SetStep((s32 *)(((LifeMatchState *)arg0)->steps), 1);
     }
 }
 
@@ -1767,7 +1773,7 @@ extern "C" void LifeMatchState_RunCelebration(u8 *arg0) {
         lbl_1_data_123770[7].v = lbl_1_data_123844;
         lbl_1_bss_11FA1 = 1;
     }
-    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->obj3AAC, lbl_1_data_123770, 8);
+    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->steps, lbl_1_data_123770, 8);
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
@@ -1780,7 +1786,7 @@ void LifeMatchState_CreateSceneField(u8 *arg0) {
         MatchState_CreateStadium(arg0);
         MatchState_CreateCommentary(arg0);
         MatchState_CreateClubData(arg0);
-        LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+        LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
         LoadingSign_Show(1);
     }
 }
@@ -1790,7 +1796,7 @@ void LifeMatchState_PrepareSceneField(u8 *arg0)
 {
     MatchState_SetBallparkTime();
     Uniform_BuildForMatch();
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* Closes the replay recorder and the views of the match before that scene (MLB Life). */
@@ -1814,7 +1820,7 @@ void LifeMatchState_CloseMatchViews(u8 *arg0)
         MatchState_ReleaseFiles(arg0);
         Stadium_Get();
         Ballpark_ShowFinalScore();
-        LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+        LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
     }
 }
 
@@ -1823,14 +1829,14 @@ void LifeMatchState_OpenCelebration(u8 *arg0)
 {
     extern void Celebration_Open(u8 *, s32, s32);
     Celebration_Open(arg0, 0, 0);
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* Waits until the celebration is loaded (MLB Life). */
 void LifeMatchState_WaitCelebrationFiles(u8 *arg0)
 {
     if (Celebration_IsLoaded(Celebration_Get()) != 0) {
-        LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+        LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
     }
 }
 
@@ -1874,10 +1880,10 @@ k3:
 k4:
     kind = 3;
 done:
-    if (*(u16 *)(gGameState + 4) != 0) {
-        p = gMatch + 0xF74;
+    if (((GameState *)gGameState)->firstTeamHome != 0) {
+        p = (u8 *)&((MatchState *)gMatch)->teamData[1];
     } else {
-        p = gMatch + 0x6D8;
+        p = (u8 *)&((MatchState *)gMatch)->teamData[0];
     }
     v = Ballpark_GetDugoutSpot(Stadium_Get(), 0);
     if ((u8 *)((MatchState *)gMatch)->winner == p) {
@@ -1888,7 +1894,7 @@ done:
             fn_1_306208(Celebration_Get(), 0);
         }
     } else {
-        if (*(u32 *)(gMatch + 0x19EFC) == *(u32 *)(gMatch + 0x19EF0)) {
+        if ((u32)((MatchState *)gMatch)->home == (u32)((MatchState *)gMatch)->teams[0]) {
             fn_1_306200(Celebration_Get(), 0);
             Celebration_SetLastPitcher(Celebration_Get(), ((MatchState *)gMatch)->hitter);
         } else {
@@ -1906,7 +1912,7 @@ done:
     fn_1_306210(Celebration_Get(), n + 0x7D8);
     Celebration_Start(Celebration_Get());
     Fade_UncoverFrom(0xC, 0, 0, 0);
-    LifeMatchState_NextStep(((LifeMatchState *)self)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)self)->steps);
 }
 #pragma opt_optimizecontrolflow reset
 
@@ -1927,7 +1933,7 @@ void LifeMatchState_WaitCelebration(u8 *arg0)
 {
     Celebration_Get();
     if (FieldScene_IsOver() != 0) {
-        LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+        LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
     }
 }
 
@@ -1939,13 +1945,13 @@ void LifeMatchState_CloseCelebration(u8 *arg0) {
             Task_Kill(p);
         }
         if (Life_IsRetirementDay() != 0) {
-            LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0, 4);
+            LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->steps), 0, 4);
             LifeMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 1, 3);
         } else {
             MatchState_ReleaseCommentary(arg0);
             ((void (*)(void *))MatchState_ReleaseClubData)(arg0);
             MatchState_SetPhase(arg0, 3);
-            LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0, 5);
+            LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->steps), 0, 5);
         }
     }
 }
@@ -1983,7 +1989,7 @@ void LifeMatchState_RunRetirement(void *self) {
         lbl_1_data_123868[5].v = lbl_1_data_123904;
         lbl_1_bss_11FA2 = 1;
     }
-    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->obj3AAC, lbl_1_data_123868, 6);
+    LifeMatchState_RunLevel(((LifeMatchState *)arg0)->steps, lbl_1_data_123868, 6);
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
@@ -1994,7 +2000,7 @@ void LifeMatchState_OpenRetirementScene(u8 *arg0) {
     extern s32 Ballpark_Show(void *, s32);
     LifeRetirementScene_Open(arg0, 0);
     Ballpark_Show(Stadium_Get(), 1);
-    LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+    LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
 }
 
 /* Waits until the retirement scene ends. */
@@ -2002,7 +2008,7 @@ void LifeMatchState_WaitRetirementScene(u8 *arg0)
 {
     LifeRetirementScene_Get();
     if (FieldScene_IsOver() != 0) {
-        LifeMatchState_NextStep(((LifeMatchState *)arg0)->obj3AAC);
+        LifeMatchState_NextStep(((LifeMatchState *)arg0)->steps);
     }
 }
 
@@ -2016,7 +2022,7 @@ void LifeMatchState_CloseRetirementScene(u8 *arg0) {
         MatchState_ReleaseCommentary(arg0);
         MatchState_ReleaseClubData(arg0);
         MatchState_SetPhase(arg0, 3);
-        LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->obj3AAC), 0, 5);
+        LifeMatchState_SetLevelStep((s32 *)(((LifeMatchState *)arg0)->steps), 0, 5);
     }
 }
 

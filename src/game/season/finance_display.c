@@ -187,18 +187,18 @@ extern "C" void FinanceDisplay_Build(void *self_) {
     u32 q3[2] = { 0x40000120, 0x40000124 };
     s32 type;
     s32 i, w;
-    *(void **)(self + 0xdc) = (void *)Window_New(self);
-    Pane_SetRoot(*(void **)(self + 0xdc), 0);
-    type = *(s32 *)(self + 0x160);
-    Window_AddPanelByIds(*(void **)(self + 0xdc), FILE_season_money, (u32)pa[type][0], (u32)pa[type][1], 0, (void *)n[type]);
-    if (*(s32 *)(self + 0x160) == 2) Window_AddPanelByPair(*(void **)(self + 0xdc), FILE_season_money, q3, 1, 0);
-    Window_AddTextArray(*(void **)(self + 0xdc), FILE_season_money, pb[*(s32 *)(self + 0x160)], m[*(s32 *)(self + 0x160)], 0, 0);
+    *(void * *)&((FinanceDisplay *)self)->unkDC = (void *)Window_New(self);
+    Pane_SetRoot(((void *)((FinanceDisplay *)self)->unkDC), 0);
+    type = ((FinanceDisplay *)self)->unk160;
+    Window_AddPanelByIds(((void *)((FinanceDisplay *)self)->unkDC), FILE_season_money, (u32)pa[type][0], (u32)pa[type][1], 0, (void *)n[type]);
+    if (((FinanceDisplay *)self)->unk160 == 2) Window_AddPanelByPair(((void *)((FinanceDisplay *)self)->unkDC), FILE_season_money, q3, 1, 0);
+    Window_AddTextArray(((void *)((FinanceDisplay *)self)->unkDC), FILE_season_money, pb[((FinanceDisplay *)self)->unk160], m[((FinanceDisplay *)self)->unk160], 0, 0);
     w = SeasonLayout_GetMarkerHeight(FILE_season_money, 0x400000e0, 0x400000e4);
     for (i = 0; i < 16; i++) {
         s32 f = 0;
-        if (*(s32 *)(self + 0x160) == 0) {
+        if (((FinanceDisplay *)self)->unk160 == 0) {
             if ((u32)i <= 4 || i == 10) f = 1;
-        } else if (*(s32 *)(self + 0x160) == 1) {
+        } else if (((FinanceDisplay *)self)->unk160 == 1) {
             if ((u32)(i - 5) <= 4 || i == 11) f = 1;
         } else if ((u32)(i - 12) <= 3) {
             f = 1;
@@ -306,7 +306,7 @@ extern "C" void FinanceDisplay_SetLedgerAmount(void *arg0, s32 arg1, s32 arg2) {
     if (arg1 == 0xB || arg1 == 0xD) {
         arg2 -= arg2 * 2;
     }
-    q = (u8 *)arg0 + arg1 * 4;
+    q = (u8 *)&((FinanceDisplay *)arg0)->vtable + arg1 * 4;
     NumberText_SetValue(M2C_FIELD(q, void **, 0xE0), arg2, 1, 0);
     if (arg2 > 0) {
         if (arg1 == 0xF) {
@@ -330,7 +330,7 @@ extern u32 lbl_1_data_15F538[4];
 
 /* Changes the heading of a financial report category. */
 void FinanceDisplay_SetCategoryLabel(void *arg0, s32 arg1, s32 arg2) {
-    Picture_Load(M2C_FIELD((u8 *)arg0 + arg1 * 4, void **, 0x120), FILE_season_money, lbl_1_data_15F538[arg2]);
+    Picture_Load(*(void * *)((u8 *)&((FinanceDisplay *)arg0)->unk120 + arg1 * 4), FILE_season_money, lbl_1_data_15F538[arg2]);
 }
 
 #pragma dont_inline off

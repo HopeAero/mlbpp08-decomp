@@ -1,5 +1,7 @@
 /* TimedValue and SeasonAnimatedPicture. Code from 0x5713B0 to 0x5718C8 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/timed_value_data.h"
+#include "game/season/ui/season_animated_picture_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -374,11 +376,11 @@ void TimedValue_Create(void **arg0)
   void **new_var;
   f32 f;
   arg0[0] = lbl_1_data_149FD0;
-  ((f32 *) arg0)[1] = 0.0f;
+  ((TimedValue *)arg0)->unk0[1] = 0.0f;
   new_var = arg0;
-  ((f32 *) arg0)[2] = 0.0f;
-  ((f32 *) new_var)[3] = 0.0f;
-  ((f32 *) new_var)[4] = 0.0f;
+  ((TimedValue *)arg0)->unk0[2] = 0.0f;
+  ((TimedValue *)new_var)->unk0[3] = 0.0f;
+  ((TimedValue *)new_var)->unk0[4] = 0.0f;
   ((u8 *) new_var)[0x14] = 0;
 }
 
@@ -399,10 +401,10 @@ void *TimedValue_New(void) {
     void **p = (void **)Memory_New(0x18);
     if (p != NULL) {
         p[0] = lbl_1_data_149FD0;
-        ((f32 *)p)[1] = 0.0f;
-        ((f32 *)p)[2] = 0.0f;
-        ((f32 *)p)[3] = 0.0f;
-        ((f32 *)p)[4] = 0.0f;
+        ((TimedValue *)p)->unk0[1] = 0.0f;
+        ((TimedValue *)p)->unk0[2] = 0.0f;
+        ((TimedValue *)p)->unk0[3] = 0.0f;
+        ((TimedValue *)p)->unk0[4] = 0.0f;
         ((u8 *)p)[0x14] = 0;
     }
     return p;
@@ -417,11 +419,11 @@ extern "C" void TimedValue_StartTimer(Obj571478 *arg0, f32 arg1) {
 
 /* Starts changing from the current value to the target. */
 void TimedValue_Start(u8 *arg0, f32 f1, f32 f2, f32 f3) {
-    *(f32 *)(arg0 + 4) = f1;
-    *(f32 *)(arg0 + 8) = f2;
-    *(f32 *)(arg0 + 0xC) = f3;
+    ((TimedValue *)arg0)->unk4 = f1;
+    ((TimedValue *)arg0)->unk8 = f2;
+    ((TimedValue *)arg0)->unkC = f3;
     arg0[0x14] = 1;
-    *(f32 *)(arg0 + 0x10) = 0.0f;
+    ((TimedValue *)arg0)->unk10 = 0.0f;
 }
 
 /* Advances the timed change by one step. */
@@ -429,8 +431,8 @@ u8 TimedValue_Advance(u8 *arg0) {
     if (arg0[0x14] == 0) {
         return 0;
     }
-    *(f32 *)(arg0 + 0x10) += 1.0f;
-    if (*(f32 *)(arg0 + 0x10) >= *(f32 *)(arg0 + 0xC)) {
+    ((TimedValue *)arg0)->unk10 += 1.0f;
+    if (((TimedValue *)arg0)->unk10 >= ((TimedValue *)arg0)->unkC) {
         arg0[0x14] = 0;
     }
     return arg0[0x14];
@@ -443,19 +445,19 @@ f32 TimedValue_GetCurrentValue(void *arg0) {
     u8 *p = (u8 *)arg0;
     f32 t;
     if (p[0x14] == 0) {
-        return *(f32 *)(p + 8);
+        return *(f32 *)&((TimedValue *)p)->unk8;
     }
-    t = *(f32 *)(p + 0x10) / *(f32 *)(p + 0xC);
+    t = ((TimedValue *)p)->unk10 / ((TimedValue *)p)->unkC;
     if (t >= 1.0f) {
-        return *(f32 *)(p + 8);
+        return *(f32 *)&((TimedValue *)p)->unk8;
     }
-    return *(f32 *)(p + 4) + t * (*(f32 *)(p + 8) - *(f32 *)(p + 4));
+    return *(f32 *)&((TimedValue *)p)->unk4 + t * (((TimedValue *)p)->unk8 - ((TimedValue *)p)->unk4);
 }
 #pragma fp_contract reset
 
 /* Finds how much of the change is complete. */
 f32 TimedValue_GetProgress(u8 *arg0) {
-    f32 v = *(f32 *)(arg0 + 0x10) / *(f32 *)(arg0 + 0xC);
+    f32 v = ((TimedValue *)arg0)->unk10 / ((TimedValue *)arg0)->unkC;
     if (v >= 1.0f) {
         v = 1.0f;
     }
@@ -467,15 +469,15 @@ f32 TimedValue_GetProgress(u8 *arg0) {
 /* Initializes the animated season picture and its visual references. */
 void *SeasonAnimatedPicture_Init(void *arg0) {
     Pane_Create();
-    *(void **)arg0 = ((u8 *)lbl_1_data_14A008);
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xEC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF4) = 0;
-    *(u8 *)((u8 *)arg0 + 0xF8) = 0;
+    ((SeasonAnimatedPicture *)arg0)->vtable = ((u8 *)lbl_1_data_14A008);
+    *(s32 *)&((SeasonAnimatedPicture *)arg0)->unkDC = 0;
+    *(s32 *)&((SeasonAnimatedPicture *)arg0)->unkE0 = 0;
+    ((SeasonAnimatedPicture *)arg0)->unkE4 = 0;
+    ((SeasonAnimatedPicture *)arg0)->unkE8 = 0;
+    ((SeasonAnimatedPicture *)arg0)->unkEC = 0;
+    ((SeasonAnimatedPicture *)arg0)->unkF0 = 0;
+    ((SeasonAnimatedPicture *)arg0)->unkF4 = 0;
+    ((SeasonAnimatedPicture *)arg0)->unkF8 = 0;
     return arg0;
 }
 
@@ -533,22 +535,22 @@ extern "C" void SeasonAnimatedPicture_Build(void *arg0, s32 file, s32 arg2, s32 
     if (p != 0) {
         p = Slide_Create(p);
     }
-    *(void **)(self + 0xE4) = p;
+    *(void * *)&((SeasonAnimatedPicture *)self)->unkE4 = p;
     p = Memory_New(0x58);
     if (p != 0) {
         p = Fader_Create(p);
     }
-    *(void **)(self + 0xEC) = p;
-    *(void **)(self + 0xE8) = TimedValue_New();
-    *(void **)(self + 0xDC) = Node_AddChild(arg0);
+    *(void * *)&((SeasonAnimatedPicture *)self)->unkEC = p;
+    *(void * *)&((SeasonAnimatedPicture *)self)->unkE8 = TimedValue_New();
+    ((SeasonAnimatedPicture *)self)->unkDC = Node_AddChild(arg0);
     if (arg3 != 0) {
         SeasonLayout_GetPicturePosition(buf, (void *)file, arg3);
-        Pane_SetPos(*(void **)(self + 0xDC), buf);
+        Pane_SetPos(((SeasonAnimatedPicture *)self)->unkDC, buf);
     }
-    *(void **)(self + 0xE0) = Picture_AddEmpty(*(void **)(self + 0xDC));
-    ((Unk56093C *)*(void **)(self + 0xE0))->vf10(0);
+    ((SeasonAnimatedPicture *)self)->unkE0 = Picture_AddEmpty(((SeasonAnimatedPicture *)self)->unkDC);
+    ((Unk56093C *)*(void **)&((SeasonAnimatedPicture *)self)->unkE0)->vf10(0);
     if (arg2 != 0) {
-        Picture_Load(*(void **)(self + 0xE0), file, arg2);
+        Picture_Load(((SeasonAnimatedPicture *)self)->unkE0, file, arg2);
     }
 }
 #pragma dont_inline reset
@@ -562,8 +564,8 @@ void SeasonAnimatedPicture_PlaceSelectedArtwork(void) {
 void SeasonAnimatedPicture_PlacePicture(void *self, s32 file, s32 arg2, s32 arg3) {
     u8 buf[16] __attribute__((aligned(16)));
     SeasonLayout_GetPicturePosition(buf, (void *)FILE_season_parts_character_common, arg3);
-    Pane_SetPos(((void **)self)[0xDC / 4], buf);
-    Picture_Load(((void **)self)[0xE0 / 4], file, arg2);
+    Pane_SetPos(((void * *)&((SeasonAnimatedPicture *)self)->vtable)[0xDC / 4], buf);
+    Picture_Load(((void * *)&((SeasonAnimatedPicture *)self)->vtable)[0xE0 / 4], file, arg2);
 }
 #pragma dont_inline reset
 

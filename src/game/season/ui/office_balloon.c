@@ -14,7 +14,8 @@
 
 /* Office Balloon: 0x3A0 bytes. */
 typedef struct OfficeBalloon {
-    u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 0DC */ s32 unkDC;
     /* 00E0 */ u8 padE0[0x30];
     /* 0110 */ u8 obj110[0x220];
@@ -394,22 +395,22 @@ extern "C" void *OfficeBalloon_Destroy(u8 *arg0, s32 arg1) {
         u8 *slot;
         s32 off;
         s32 i;
-        *(void **)arg0 = (void *)((u8 *)lbl_1_data_14DFB8);
+        ((OfficeBalloon *)arg0)->vtable = (void *)((u8 *)lbl_1_data_14DFB8);
         for (i = 0, off = 0; i < 3; i++, off += 4) {
-            slot = arg0 + off;
-            if (*(VObjDel44E4D4 **)(slot + 0x348)) {
-                delete *(VObjDel44E4D4 **)(slot + 0x348);
-                slot = arg0 + off;
-                *(VObjDel44E4D4 **)(slot + 0x348) = 0;
+            slot = (u8 *)&((OfficeBalloon *)arg0)->vtable + off;
+            if (((VObjDel44E4D4 *)((OfficeBalloon *)slot)->unk348)) {
+                delete *(VObjDel44E4D4 **)&((OfficeBalloon *)slot)->unk348;
+                slot = (u8 *)&((OfficeBalloon *)arg0)->vtable + off;
+                ((VObjDel44E4D4 *)((OfficeBalloon *)slot)->unk348) = 0;
             }
-            if (*(VObjDel44E4D4 **)(slot + 0x33C)) {
-                delete *(VObjDel44E4D4 **)(slot + 0x33C);
-                slot = arg0 + off;
-                *(VObjDel44E4D4 **)(slot + 0x33C) = 0;
+            if (((VObjDel44E4D4 *)((OfficeBalloon *)slot)->unk33C)) {
+                delete *(VObjDel44E4D4 **)&((OfficeBalloon *)slot)->unk33C;
+                slot = (u8 *)&((OfficeBalloon *)arg0)->vtable + off;
+                ((VObjDel44E4D4 *)((OfficeBalloon *)slot)->unk33C) = 0;
             }
-            if (*(VObjDel44E4D4 **)(slot + 0x330)) {
-                delete *(VObjDel44E4D4 **)(slot + 0x330);
-                *(VObjDel44E4D4 **)(arg0 + off + 0x330) = 0;
+            if (((VObjDel44E4D4 *)((OfficeBalloon *)slot)->unk330)) {
+                delete *(VObjDel44E4D4 **)&((OfficeBalloon *)slot)->unk330;
+                *(VObjDel44E4D4 * *)((u8 *)&((OfficeBalloon *)arg0)->unk330 + off) = 0;
             }
         }
         o = (O5A8A04 *)(((OfficeBalloon *)arg0)->obj110);

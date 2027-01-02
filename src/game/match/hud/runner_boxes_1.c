@@ -26,18 +26,11 @@
 #include "engine/math/vec.h"
 #include "game/roster/player_code.h"
 #include "game/screen.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
 
-/* Runner Boxes: 0xC1C0 bytes. */
-typedef struct RunnerBoxes {
-    u8 pad0[0xC0];
-    /* 00C0 */ u8 unkC0;
-    /* 00C1 */ u8 unkC1;
-    u8 padC2[0x31E];
-    /* 03E0 */ void *unk3E0;
-    /* 03E4 */ void *unk3E4;
-    /* 03E8 */ void *unk3E8;
-    u8 pad3EC[0xBDD4];
-} RunnerBoxes;
+#include "game/match/hud/runner_boxes_data.h"
+#include "game/match/at_bat/at_bat_scene_data.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -758,7 +751,7 @@ extern "C" void RunnerBoxes_Build(void *self_) {
         Screen_AttachNode(&self->sprite[j], (void *)self->nodeA);
         Picture_SetAutoPos(&self->sprite[j], 0);
         Picture_SetData(&self->sprite[j], fn_1_B9BC8(self->mat[j]));
-        if (gAtBat[0x375D8] == 1) {
+        if (((AtBatState *)gAtBat)->view == 1) {
             xy = Layout_GetPlace(FILE_env_game, cardPos_B92C8[1][j]);
         } else {
             xy = Layout_GetPlace(FILE_env_game, cardPos_B92C8[0][j]);
@@ -772,7 +765,7 @@ extern "C" void RunnerBoxes_Build(void *self_) {
         RunnerModel_Init(&self->model[j], &self->view[j]);
         Model_SetDetail(&self->model[j], 3);
         if (look_B92C8(j + 1) != 0) {
-            Look_DressForMatch(&self->model[j], look_B92C8(j + 1), GAME_B92C8->uniform);
+            Look_DressForMatch(&self->model[j], look_B92C8(j + 1), ((s32)((MatchState *)GAME_B92C8)->teams[0]));
             if ((*(u8 **)lbl_1_bss_12068)[0xFD + rec_B92C8(j, 1)->kind * 0x2C] == 0) {
                 RunnerModel_SetSide(&self->model[j], 0);
             } else {
@@ -786,9 +779,9 @@ extern "C" void RunnerBoxes_Build(void *self_) {
     for (s32 j = 0; j < 3; j++) {
         s16 *xy;
         self->mark[j] = (Node_B92C8 *)PlayerPlate_New(self->nodeB, 1);
-        self->mark[j]->v44(GAME_B92C8->rec[j + 4].look);
+        self->mark[j]->v44(((s32)((MatchState *)GAME_B92C8)->fielder[j].who));
         PlayerPlate_SetBackVisible(self->mark[j], 0);
-        if (gAtBat[0x375D8] == 1) {
+        if (((AtBatState *)gAtBat)->view == 1) {
             xy = Layout_GetPlace(FILE_env_game, markPos_B92C8[1][j]);
         } else {
             xy = Layout_GetPlace(FILE_env_game, markPos_B92C8[0][j]);
@@ -798,9 +791,9 @@ extern "C" void RunnerBoxes_Build(void *self_) {
     }
     for (s32 j = 0; j < 3; j++) {
         Screen_AttachNode(&self->card[j], (void *)self->nodeB);
-        u8 kind = Input_GetControllerType((((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1);
+        u8 kind = Input_GetControllerType((((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom) ^ 1);
         if (kind == 5) kind = 0;
-        s32 (*e)[20] = gAtBat[0x375D8] == 1 ? &lbl_1_data_FCE0[kind][j] : &lbl_1_data_F920[kind][j];
+        s32 (*e)[20] = ((AtBatState *)gAtBat)->view == 1 ? &lbl_1_data_FCE0[kind][j] : &lbl_1_data_F920[kind][j];
         if (*(s8 *)*(u8 **)(*(u8 **)(lbl_1_bss_12068 + 4) + 0x890) == 0) {
             if ((*e)[1] != 0) {
                 Screen_AttachNode(&self->part[j][0], (void *)&self->card[j]);
@@ -813,7 +806,7 @@ extern "C" void RunnerBoxes_Build(void *self_) {
             }
         } else {
             s32 n;
-            list[0] = ((s32 (*)(s32))fn_1_79B98)((((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3) ^ 1) ? &(*e)[8] : &(*e)[4];
+            list[0] = ((s32 (*)(s32))fn_1_79B98)((((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->firstTeamHome) ^ 1) ? &(*e)[8] : &(*e)[4];
             list[1] = &(*e)[12];
             list[2] = &(*e)[16];
             for (n = 0; n < 3; n++) {
@@ -883,26 +876,26 @@ extern "C" void RunnerBoxes_Update(u8 *self) {
     Math_ClearVec4(&pos);
     Math_ClearVec4(&rot);
     for (s32 i = 0; i < 3; i++) {
-        if (i == 1 && gAtBat[0x375d8] != 1) continue;
-        if (gAtBat[0x37b90 + i * 0x28] == 0) continue;
+        if (i == 1 && ((AtBatState *)gAtBat)->view != 1) continue;
+        if (((AtBatState *)gAtBat)->man[i].on == 0) continue;
         Runner_GetModelPos((u8)i, &pos);
         Model_SetPosition(self + 0x6d30 + i * 0x1c30, &pos);
         fn_1_751650((u8)i, &rot);
         Model_SetRotation(self + 0x6d30 + i * 0x1c30, &rot);
         Anim_CopyBones((void *)fn_1_B9BD0(self + 0x6d30 + i * 0x1c30), (void *)fn_1_B9BD0((AtBatScene_GetRunnerModel)((AtBatScene_Get)(), (u8)i)));
-        if (gAtBat[0x3777a] == 0) {
+        if (((AtBatState *)gAtBat)->unk3777A == 0) {
             (*(VtB9BFC **)(self + i * 4 + 0x3e0))->v10(0);
         }
-        if (gAtBat[0x37b91 + i * 0x28] == 2 && gAtBat[0x3777a] <= 10) {
+        if (((AtBatState *)gAtBat)->man[i].state == 2 && ((AtBatState *)gAtBat)->unk3777A <= 10) {
             (*(VtB9BFC **)(self + i * 4 + 0x3e0))->v10(0);
         }
     }
     if ((s32)*(u8 *)((A0B9BFC *)lbl_1_bss_12068)->p4->p890 == 1) {
         for (s32 i = 0; i < 3; i++) {
             s32 (*e)[20];
-            s32 side = (((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3) ^ 1;
+            s32 side = (((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->firstTeamHome) ^ 1;
             u8 n = Input_GetControllerType(side);
-            if (gAtBat[0x375d8] == 1) e = &lbl_1_data_FCE0[n][i];
+            if (((AtBatState *)gAtBat)->view == 1) e = &lbl_1_data_FCE0[n][i];
             else e = &lbl_1_data_F920[n][i];
             s32 *p = ((s32 (*)(s32))fn_1_79B98)((s32)(side)) != 0 ? &(*e)[8] : &(*e)[4];
             if (p[1] != 0) {
@@ -916,7 +909,7 @@ extern "C" void RunnerBoxes_Update(u8 *self) {
 
 /* Gives the model of the runner of a base in the at-bat. */
 void *AtBatScene_GetRunnerModel(void *arg0, s32 arg1) {
-    return (char *)arg0 + 0x10000 + arg1 * 0x1C30 - 0x6930;
+    return (char *)((AtBatScene *)arg0)->runnerModels[arg1];
 }
 
 #pragma cplusplus on
@@ -937,20 +930,20 @@ struct Scene_B9E64 { u8 pad0[0x3E0]; void *mark[4]; u8 card[3][0xE0]; };
 #define SCENE ((Scene_B9E64 *)self)
 static inline Rec_B9E64 *rec_B9E64(s32 i, s32 n) { return &((Game_B9E64 *)gMatch)->rec[i + n]; }
 static inline const s32 &look_B9E64(s32 n) { return ((Game_B9E64 *)gMatch)->rec[n].look; }
-static inline s32 mode_B9E64(u8 *p) { return p[9]; }
+static inline s32 mode_B9E64(u8 *p) { return ((MatchOptions *)p)->cpuPitches; }
 /* Shows the windows of the bases that have a runner, with his model and his name. */
 extern "C" void RunnerBoxes_Refresh(u8 *self) {
     s32 i;
-    s32 x = (((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3) ^ 1;
+    s32 x = (((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->firstTeamHome) ^ 1;
     for (i = 0; i < 3; i++) {
         if (Practice_IsFielding() != 0) {
             v2_B9E64(self + 0x3f0 + i * 0xe0, 0);
-        } else if (i == 1 && gAtBat[0x375d8] != 1) {
+        } else if (i == 1 && ((AtBatState *)gAtBat)->view != 1) {
             RunnerBoxes_SetBoxVisible((ObjBA5D0 *)self, i, 0);
             v2_B9E64(SCENE->mark[i], 0);
             v2_B9E64(self + 0x3f0 + i * 0xe0, 0);
             v2_B9E64(self + 0xf90 + i * 0x100, 0);
-        } else if (gAtBat[0x37b90 + i * 0x28] == 0) {
+        } else if (((AtBatState *)gAtBat)->man[i].on == 0) {
             RunnerBoxes_SetBoxVisible((ObjBA5D0 *)self, i, 0);
             v2_B9E64(SCENE->mark[i], 0);
             v2_B9E64(self + 0x3f0 + i * 0xe0, 0);
@@ -964,7 +957,7 @@ extern "C" void RunnerBoxes_Refresh(u8 *self) {
                 RunnerModel_SetSide(self + 0x6d30 + i * 0x1c30, 1);
             }
             if (look_B9E64(i + 1) != 0) {
-                Look_DressForMatch(self + 0x6d30 + i * 0x1c30, look_B9E64(i + 1), GAME->uniform);
+                Look_DressForMatch(self + 0x6d30 + i * 0x1c30, look_B9E64(i + 1), ((s32)((MatchState *)GAME)->teams[0]));
             }
             RunnerBoxes_SetBoxVisible((ObjBA5D0 *)self, i, 1);
             v2_B9E64(SCENE->mark[i], 1);
@@ -979,7 +972,7 @@ extern "C" void RunnerBoxes_Refresh(u8 *self) {
     if (Practice_IsFielding() != 0) {
         RunnerBoxes_HideNames(self);
     }
-    if (gAtBat[0x375d8] == 2) {
+    if (((AtBatState *)gAtBat)->view == 2) {
         RunnerBoxes_SetVisible(self, 0);
     }
 }
@@ -1008,16 +1001,16 @@ extern "C" void RunnerBoxes_PlaceRunners(u8 *self) {
     Math_ClearVec4(&pos);
     Math_ClearVec4(&rot);
     for (i = 0; i < 3; i++) {
-        if (gAtBat[0x37B90 + i * 0x28] != 0) {
+        if (((AtBatState *)gAtBat)->man[i].on != 0) {
             Runner_GetModelPos(i, &pos);
             Model_SetPosition(&SCENE->model[i], &pos);
             fn_1_751650(i, &rot);
             Model_SetRotation(&SCENE->model[i], &rot);
             Anim_CopyBones(fn_1_B9BD0(&SCENE->model[i]), fn_1_B9BD0(AtBatScene_GetRunnerModel(AtBatScene_Get(), (u8)i)));
-            if (gAtBat[0x3777A] == 0) {
+            if (((AtBatState *)gAtBat)->unk3777A == 0) {
                 SCENE->mark[i]->v10(0);
             }
-            if (gAtBat[0x37B91 + i * 0x28] == 2 && gAtBat[0x3777A] <= 10) {
+            if (((AtBatState *)gAtBat)->man[i].state == 2 && ((AtBatState *)gAtBat)->unk3777A <= 10) {
                 SCENE->mark[i]->v10(0);
             }
         }
@@ -1044,8 +1037,8 @@ struct ObjBA5D0 {
 extern "C" void RunnerBoxes_HideParts(u8 *arg0) {
     if (((RunnerBoxes *)arg0)->unkC1 != 0) {
         u8 *p = arg0;
-        u8 *q = arg0 + 0xE0;
-        u8 *r = arg0 + 0x3F0;
+        u8 *q = ((RunnerBoxes *)arg0)->objE0;
+        u8 *r = ((RunnerBoxes *)arg0)->obj3F0;
         s32 i;
         for (i = 0; i < 3; i++) {
             (*(VCallObjBA2D4 **)(p + 0x3E0))->vf10(0);
@@ -1073,13 +1066,13 @@ extern "C" void RunnerBoxes_HideNames(u8 *arg0) {
 /* Shows the names of the runners that are on base. */
 extern "C" void RunnerBoxes_ShowNames(u8 *arg0) {
     if (((RunnerBoxes *)arg0)->unkC1 != 0) {
-        if (gAtBat[0x37B90] != 0) {
+        if (((AtBatState *)gAtBat)->man[0].on != 0) {
             ((VObjB8094Cls *)((RunnerBoxes *)arg0)->unk3E0)->vf10(1);
         }
-        if (gAtBat[0x37BB8] != 0 && gAtBat[0x375D8] == 1) {
+        if (((AtBatState *)gAtBat)->man[1].on != 0 && ((AtBatState *)gAtBat)->view == 1) {
             ((VObjB8094Cls *)((RunnerBoxes *)arg0)->unk3E4)->vf10(1);
         }
-        if (gAtBat[0x37BE0] != 0) {
+        if (((AtBatState *)gAtBat)->man[2].on != 0) {
             ((VObjB8094Cls *)((RunnerBoxes *)arg0)->unk3E8)->vf10(1);
         }
     }
@@ -1094,25 +1087,25 @@ extern "C" void RunnerBoxes_SetBoxVisible(ObjBA5D0 *, s32, s32);
 /* Shows or hides the little windows of the runners. */
 extern "C" void RunnerBoxes_SetVisible(void *arg0, s32 arg1) {
     ((RunnerBoxes *)arg0)->unkC0 = arg1;
-    if (gAtBat[0x37B90] != 0) {
+    if (((AtBatState *)gAtBat)->man[0].on != 0) {
         RunnerBoxes_SetBoxVisible((ObjBA5D0 *)arg0, 0, arg1);
     }
-    if (gAtBat[0x37BB8] != 0 && gAtBat[0x375D8] == 1) {
+    if (((AtBatState *)gAtBat)->man[1].on != 0 && ((AtBatState *)gAtBat)->view == 1) {
         RunnerBoxes_SetBoxVisible((ObjBA5D0 *)arg0, 1, arg1);
     }
-    if (gAtBat[0x37BE0] != 0) {
+    if (((AtBatState *)gAtBat)->man[2].on != 0) {
         RunnerBoxes_SetBoxVisible((ObjBA5D0 *)arg0, 2, arg1);
     }
-    ((VCallObjBA2D4 *)((u8 *)arg0 + 0x40))->vf10(arg1);
-    ((VCallObjBA2D4 *)((u8 *)arg0 + 0x80))->vf10(arg1);
-    if (*(VCallObjBA2D4 **)((u8 *)arg0 + 0x3C) != 0) {
-        (*(VCallObjBA2D4 **)((u8 *)arg0 + 0x3C))->vf10(arg1);
+    ((VCallObjBA2D4 *)(((RunnerBoxes *)arg0)->obj40))->vf10(arg1);
+    ((VCallObjBA2D4 *)(((RunnerBoxes *)arg0)->obj80))->vf10(arg1);
+    if (((RunnerBoxes *)arg0)->unk3C != 0) {
+        ((VCallObjBA2D4 *)((RunnerBoxes *)arg0)->unk3C)->vf10(arg1);
     }
 }
 
 /* Shows one little window or hides it; from behind the pitcher it stays faint. */
 extern "C" void RunnerBoxes_SetBoxVisible(ObjBA5D0 *arg0, s32 arg1, s32 arg2) {
-    if (gAtBat[0x375D8] == 1) {
+    if (((AtBatState *)gAtBat)->view == 1) {
         f32 f = (arg2 != 0) ? 1.0f : 0.5f;
         Node_SetAlpha(&arg0->items[arg1], f);
         arg0->items[arg1].vf10(1);
@@ -1160,7 +1153,7 @@ extern "C" void RunnerBoxes_PlaceCameras(u8 *self) {
     Math_ClearVec4(&pos);
     for (i = 0; i < 3; i++) {
         obj = &((Scene_B92C8 *)self)->world[i];
-        if (gAtBat[0x375D8] == 1) {
+        if (((AtBatState *)gAtBat)->view == 1) {
             p = ((s16 *(*)(s32, s32))Layout_GetPlace)(FILE_env_game, cardPos_B92C8[1][i]);
         } else {
             p = ((s16 *(*)(s32, s32))Layout_GetPlace)(FILE_env_game, cardPos_B92C8[0][i]);
@@ -1202,7 +1195,7 @@ extern "C" void RunnerBoxes_PlaceWindows(ObjBA958 *arg0) {
 
     Math_ClearRect(rect);
     for (i = 0; i < 3; i++) {
-        if (gAtBat[0x375D8] == 1) {
+        if (((AtBatState *)gAtBat)->view == 1) {
             xy = Layout_GetPlace(FILE_env_game, cardPos_B92C8[1][i]);
         } else {
             xy = Layout_GetPlace(FILE_env_game, cardPos_B92C8[0][i]);

@@ -1,5 +1,7 @@
 /* SeasonPracticePitchRow and SeasonPracticeArrowHolder. Code from 0x6A8430 to 0x6A87E8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/season/ui/season_practice_pitch_row_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -203,25 +205,25 @@ extern u32 Player_GetPitchType(void *arg0, u32 arg1);
 extern u8 Player_GetThrowingHand(void *arg0);
 void SeasonPracticePitchRow_ShowPitch(u8 *self, s32 b, void *c) {
     s32 y; s32 x;
-    ((void (*)(void *))Window_ClearDrawLists)(WindowHolder_Access(self + 0xDC));
+    ((void (*)(void *))Window_ClearDrawLists)(WindowHolder_Access(((SeasonPracticePitchRow *)self)->objDC));
     self[0xE8] = ((u32 (*)(void *, u8))Player_GetPitchType)(c, b);
-    ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(WindowHolder_Access(self + 0xDC), FILE_season_practice,
+    ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(WindowHolder_Access(self + OFFSET_OF(SeasonPracticePitchRow, objDC)), FILE_season_practice,
         lbl_1_data_1604F8, 0, 0);
-    ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(WindowHolder_Access(self + 0xDC), FILE_season_practice,
+    ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(WindowHolder_Access(self + OFFSET_OF(SeasonPracticePitchRow, objDC)), FILE_season_practice,
         lbl_1_data_1604FC[self[0xE8]], FILE_season_practice, lbl_1_data_1605A4);
     if (((u8 (*)(void *))Player_GetThrowingHand)(c) == 1) {
         x = ((u8 (*)(u8))PitchSlot_Mirror)(b);
-        ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(WindowHolder_Access(self + 0xDC),
+        ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(WindowHolder_Access(self + OFFSET_OF(SeasonPracticePitchRow, objDC)),
             FILE_season_practice, lbl_1_data_160570[x], FILE_season_practice, lbl_1_data_1605A8);
     } else {
-        ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(WindowHolder_Access(self + 0xDC),
+        ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(WindowHolder_Access(self + OFFSET_OF(SeasonPracticePitchRow, objDC)),
             FILE_season_practice, lbl_1_data_160570[b], FILE_season_practice, lbl_1_data_1605A8);
     }
     {
         y = ((u8 (*)(void *, u8))Player_GetPitchLevel)(c, b);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0xE0), y, 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonPracticePitchRow *)self)->objE0), y, 1, 0);
     }
-    ((void (*)(void *))Window_FlushBatch)(WindowHolder_Access(self + 0xDC));
+    ((void (*)(void *))Window_FlushBatch)(WindowHolder_Access(self + OFFSET_OF(SeasonPracticePitchRow, objDC)));
 }
 #pragma use_lmw_stmw reset
 
@@ -251,13 +253,13 @@ u8 SeasonPracticePitchRow_GetPitchType(u8 *arg0) {
 extern "C" void SeasonPracticeArrow_Start(void);
 #pragma cplusplus reset
 void SeasonPracticePitchRow_StartArrow(u8 *arg0) {
-    SeasonPracticeArrowHolder_Access(arg0 + 0xE4)->vf10(1);
-    SeasonPracticeArrowHolder_Access(arg0 + 0xE4);
+    SeasonPracticeArrowHolder_Access(((SeasonPracticePitchRow *)arg0)->objE4)->vf10(1);
+    SeasonPracticeArrowHolder_Access(arg0 + OFFSET_OF(SeasonPracticePitchRow, objE4));
     SeasonPracticeArrow_Start();
 }
 
 void SeasonPracticePitchRow_HideArrow(u8 *arg0) {
-    SeasonPracticeArrowHolder_Access(arg0 + 0xE4)->vf10(0);
+    SeasonPracticeArrowHolder_Access(((SeasonPracticePitchRow *)arg0)->objE4)->vf10(0);
 }
 
 void SeasonPracticeArrowHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }

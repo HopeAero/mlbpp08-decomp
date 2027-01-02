@@ -1,5 +1,6 @@
 /* DreamDraftTeam, DraftBoard and DraftHelpBox. Code from 0x6797B0 to 0x67A880 of ovl_main. */
 #include "common.h"
+#include "game/season/menu/office_menu_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -376,35 +377,35 @@ __declspec(weak) void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_SaveAdvanceChoices(void *);
     if (Input_IsMinusPressed(0) != 0) {
         OfficeMenu_ChangePanel(p);
-    } else if (Node_IsVisible(OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(*(u8 **)(p + 0x2BC8)) == 0) {
+    } else if (Node_IsVisible(OfficeActions_GetRootNode(((u8 *)((OfficeMenu *)p)->unk2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(((u8 *)((OfficeMenu *)p)->unk2BC8)) == 0) {
         if (Input_IsUpPressed(0) != 0) {
-            OfficeActions_MoveActionUp(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionUp(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDownPressed(0) != 0) {
-            OfficeActions_MoveActionDown(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionDown(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsRightPressed(0) != 0) {
-            OfficeActions_OpenActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_OpenActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsLeftPressed(0) != 0) {
-            OfficeActions_MoveActionLeft(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionLeft(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsCancelPressed(0) != 0) {
-            OfficeActions_CloseActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_CloseActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDeletePressed(0) != 0) {
-            if (OfficeActions_SaveAdvanceChoices(*(void **)(p + 0x2BC8)) != 0) {
+            if (OfficeActions_SaveAdvanceChoices(((OfficeMenu *)p)->unk2BC8) != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = 0xEF;
+                ((OfficeMenu *)p)->unk2BB0 = 0xEF;
                 Screen_SetState(p, 7);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
-            s32 r = OfficeActions_ChooseAction(*(void **)(p + 0x2BC8));
+            s32 r = OfficeActions_ChooseAction(((OfficeMenu *)p)->unk2BC8);
             if (r != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = r;
+                ((OfficeMenu *)p)->unk2BB0 = r;
                 if (r == 5) {
-                    YesNoWindow_SetText(*(void **)(p + 0x2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
-                    YesNoWindow_Open(*(void **)(p + 0x2BDC), 1, 1);
+                    YesNoWindow_SetText(((void *)((OfficeMenu *)p)->unk2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
+                    YesNoWindow_Open(((void *)((OfficeMenu *)p)->unk2BDC), 1, 1);
                     OfficeMenu_SetStep(p, 6);
                 } else {
                     Screen_SetState(p, 7);
@@ -1209,7 +1210,8 @@ extern "C" void *DraftBoard_New(void *arg0, void *arg1, void *arg2, void *arg3) 
 #pragma cplusplus reset
 
 typedef struct DraftBoard {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
     /* 00E0 */ void *unkE0;
     /* 00E4 */ void *unkE4;
@@ -1225,7 +1227,7 @@ typedef struct DraftBoard {
 void *DraftBoard_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     Pane_Create(arg0);
-    *(void **)p = ((u32 *)lbl_1_data_15D448);
+    ((DraftBoard *)p)->vtable = ((u32 *)lbl_1_data_15D448);
     *(s32 *)((u8 *)&((DraftBoard *)p)->unkDC) = 0;
     *(s32 *)((u8 *)&((DraftBoard *)p)->unkE0) = 0;
     memset((u8 *)&((DraftBoard *)p)->unkE4, 0, 8);
@@ -1267,44 +1269,44 @@ extern "C" void *DraftBoard_Destroy(u8 *self, s32 flag) {
         s32 n;
         s32 i;
         s32 off;
-        *(void **)self = ((u32 *)lbl_1_data_15D448);
+        ((DraftBoard *)self)->vtable = ((u32 *)lbl_1_data_15D448);
         for (i = 0, off = 0; i < 32; i++, off += 4) {
-            u8 *slot = self + off;
-            Icon6798F0 *icon = *(Icon6798F0 **)(slot + 0xEC);
+            u8 *slot = (u8 *)&((DraftBoard *)self)->vtable + off;
+            Icon6798F0 *icon = *(Icon6798F0 * *)((DraftBoard *)slot)->objEC;
             if (icon != 0) {
                 delete icon;
-                slot = self + off;
-                *(Icon6798F0 **)(slot + 0xEC) = 0;
+                slot = (u8 *)&((DraftBoard *)self)->vtable + off;
+                *(Icon6798F0 * *)((DraftBoard *)slot)->objEC = 0;
             }
-            icon = *(Icon6798F0 **)(slot + 0x16C);
+            icon = *(Icon6798F0 * *)((DraftBoard *)slot)->obj16C;
             if (icon != 0) {
                 delete icon;
-                slot = self + off;
-                *(Icon6798F0 **)(slot + 0x16C) = 0;
+                slot = (u8 *)&((DraftBoard *)self)->vtable + off;
+                *(Icon6798F0 * *)((DraftBoard *)slot)->obj16C = 0;
             }
-            icon = *(Icon6798F0 **)(slot + 0x1EC);
+            icon = *(Icon6798F0 * *)((DraftBoard *)slot)->obj1EC;
             if (icon != 0) {
                 delete icon;
-                slot = self + off;
-                *(Icon6798F0 **)(slot + 0x1EC) = 0;
+                slot = (u8 *)&((DraftBoard *)self)->vtable + off;
+                *(Icon6798F0 * *)((DraftBoard *)slot)->obj1EC = 0;
             }
-            icon = *(Icon6798F0 **)(slot + 0x26C);
+            icon = *(Icon6798F0 * *)((DraftBoard *)slot)->obj26C;
             if (icon != 0) {
                 delete icon;
-                slot = self + off;
-                *(Icon6798F0 **)(slot + 0x26C) = 0;
+                slot = (u8 *)&((DraftBoard *)self)->vtable + off;
+                *(Icon6798F0 * *)((DraftBoard *)slot)->obj26C = 0;
             }
-            icon = *(Icon6798F0 **)(slot + 0x2EC);
+            icon = *(Icon6798F0 * *)((DraftBoard *)slot)->obj2EC;
             if (icon != 0) {
                 delete icon;
-                *(Icon6798F0 **)(self + off + 0x2EC) = 0;
+                *(Icon6798F0 * *)(((DraftBoard *)self)->obj2EC + off) = 0;
             }
         }
         for (n = 0, off = 0; n < 2; n++, off += 4) {
-            Icon6798F0 *icon = *(Icon6798F0 **)(self + off + 0xE4);
+            Icon6798F0 *icon = *(Icon6798F0 * *)((u8 *)&((DraftBoard *)self)->unkE4 + off);
             if (icon != 0) {
                 delete icon;
-                *(Icon6798F0 **)(self + off + 0xE4) = 0;
+                *(Icon6798F0 * *)((u8 *)&((DraftBoard *)self)->unkE4 + off) = 0;
             }
         }
         if (((Icon6798F0 *)((DraftBoard *)self)->unkE0) != 0) {
@@ -1356,18 +1358,18 @@ extern "C" void DraftBoard_ShowPick(u8 *arg0, s32 idx, void *arg2_) {
     s32 off;
     if (arg2 != 0) {
         off = idx * 4;
-        p = arg0 + off;
-        (*(VObj679AF0 **)(p + 0xEC))->vf48(arg2);
-        (*(VObj679AF0 **)(p + 0xEC))->vf10(1);
-        (*(VObj679AF0 **)(p + 0x16C))->vf10(0);
+        p = (u8 *)&((DraftBoard *)arg0)->vtable + off;
+        (*(VObj679AF0 * *)((DraftBoard *)p)->objEC)->vf48(arg2);
+        (*(VObj679AF0 * *)((DraftBoard *)p)->objEC)->vf10(1);
+        (*(VObj679AF0 * *)((DraftBoard *)p)->obj16C)->vf10(0);
     } else {
         off = idx * 4;
-        p = arg0 + off;
-        Picture_Load(*(void **)(p + 0x16C), FILE_season_draft, ((u32 *)lbl_1_data_15D400)[1]);
-        (*(VObj679AF0 **)(p + 0x16C))->vf10(1);
+        p = (u8 *)&((DraftBoard *)arg0)->vtable + off;
+        Picture_Load(*(void * *)((DraftBoard *)p)->obj16C, FILE_season_draft, ((u32 *)lbl_1_data_15D400)[1]);
+        (*(VObj679AF0 * *)((DraftBoard *)p)->obj16C)->vf10(1);
         SeasonLayout_GetColumnFirstCellPosition(buf, FILE_season_draft, ((u8 *)lbl_1_data_15D40C), idx, 0xB);
-        Pane_SetPos(*(void **)(p + 0x16C), buf);
-        (*(VObj679AF0 **)(p + 0xEC))->vf10(0);
+        Pane_SetPos(*(void * *)((DraftBoard *)p)->obj16C, buf);
+        (*(VObj679AF0 * *)((DraftBoard *)p)->objEC)->vf10(0);
     }
     Picture_LoadPalettes(At679AF0(arg0, off), FILE_season_draft, ((DraftBoard *)arg0)->obj36C);
 
@@ -1479,7 +1481,8 @@ void* DraftHelpBox_Destroy(void* arg0, int arg1) {
 }
 
 typedef struct DraftHelpBox {
-    /* 0000 */ u8 pad0[0x158];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x154];
     /* 0158 */ void *unk158;
 } DraftHelpBox;
 #pragma cplusplus on

@@ -1,5 +1,7 @@
 /* LifeRecordsMenu. Code from 0x442644 to 0x4435E0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
@@ -25,15 +27,15 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/edit/looks_editor.h"
 
-/* Life Records Menu: 0x2CA0 bytes. */
+/* 0x2CA0 bytes */
 typedef struct LifeRecordsMenu {
-    u8 pad0[0x2B98];
+    /* 0000 */ SeasonScreen season;
     /* 2B98 */ s32 unk2B98;
     /* 2B9C */ s32 unk2B9C;
     /* 2BA0 */ s32 unk2BA0;
     /* 2BA4 */ void *unk2BA4;
-    /* 2BA8 */ u8 obj2BA8[0x6C];
-    /* 2C14 */ u8 obj2C14[0x6C];
+    /* 2BA8 */ ListCursor cursor2BA8;
+    /* 2C14 */ ListCursor cursor2C14;
     /* 2C80 */ f32 unk2C80;
     /* 2C84 */ f32 unk2C84;
     /* 2C88 */ u8 pad2C88[0x8];
@@ -41,7 +43,7 @@ typedef struct LifeRecordsMenu {
     /* 2C92 */ s16 unk2C92;
     /* 2C94 */ void *unk2C94;
     /* 2C98 */ void *unk2C98;
-    u8 pad2C9C[0x4];
+    /* 2C9C */ u8 pad2C9C[0x4];
 } LifeRecordsMenu;
 
 extern void SeasonScreen_Init(void *);
@@ -252,7 +254,7 @@ void *LifeRecordsMenu_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_137B80);
     ((LifeRecordsMenu *)arg0)->unk2B98 = 0;
     *(s32 *)((u8 *)&((LifeRecordsMenu *)arg0)->unk2BA4) = 0;
-    __construct_array(((LifeRecordsMenu *)arg0)->obj2BA8, ListCursor_Create, ListCursor_Destroy, 0x6C, 2);
+    __construct_array(&((LifeRecordsMenu *)arg0)->cursor2BA8, ListCursor_Create, ListCursor_Destroy, 0x6C, 2);
     Math_ClearVec4((u8 *)&((LifeRecordsMenu *)arg0)->unk2C80);
     ((LifeRecordsMenu *)arg0)->unk2C90 = 0;
     ((LifeRecordsMenu *)arg0)->unk2C92 = 0;
@@ -265,7 +267,7 @@ void *LifeRecordsMenu_Create(void *arg0) {
 
 void *LifeRecordsMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr(((LifeRecordsMenu *)arg0)->obj2BA8, ListCursor_Destroy, 0x6C, 2);
+        __destroy_arr(&((LifeRecordsMenu *)arg0)->cursor2BA8, ListCursor_Destroy, 0x6C, 2);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -359,15 +361,15 @@ extern "C" void LifeRecordsMenu_BuildStep(u8 *arg0) {
     SeasonScreen_Build(arg0);
     LifeRecordsMenu_Build(arg0);
     LifeRecordsMenu_ShowYears(arg0);
-    ListCursor_InitGrid(((LifeRecordsMenu *)arg0)->obj2BA8, 0xC, 3, 1, 0);
-    fn_1_82174(arg0 + 0x2BA8, 1);
-    ListCursor_DisableEntry(arg0 + 0x2BA8, 5);
-    ListCursor_DisableEntry(arg0 + 0x2BA8, 0xB);
-    ListCursor_SetIndex(arg0 + 0x2BA8, gLifeRecordsCursors[0]);
-    ListCursor_InitGrid(((LifeRecordsMenu *)arg0)->obj2C14, 8, 2, 1, 0);
-    fn_1_82174(arg0 + 0x2C14, 1);
-    ListCursor_DisableEntry(arg0 + 0x2C14, 5);
-    ListCursor_SetIndex(arg0 + 0x2C14, gLifeRecordsCursors[1]);
+    ListCursor_InitGrid(&((LifeRecordsMenu *)arg0)->cursor2BA8, 0xC, 3, 1, 0);
+    fn_1_82174(arg0 + OFFSET_OF(LifeRecordsMenu, cursor2BA8), 1);
+    ListCursor_DisableEntry(arg0 + OFFSET_OF(LifeRecordsMenu, cursor2BA8), 5);
+    ListCursor_DisableEntry(arg0 + OFFSET_OF(LifeRecordsMenu, cursor2BA8), 0xB);
+    ListCursor_SetIndex(arg0 + OFFSET_OF(LifeRecordsMenu, cursor2BA8), gLifeRecordsCursors[0]);
+    ListCursor_InitGrid(&((LifeRecordsMenu *)arg0)->cursor2C14, 8, 2, 1, 0);
+    fn_1_82174(arg0 + OFFSET_OF(LifeRecordsMenu, cursor2C14), 1);
+    ListCursor_DisableEntry(arg0 + OFFSET_OF(LifeRecordsMenu, cursor2C14), 5);
+    ListCursor_SetIndex(arg0 + OFFSET_OF(LifeRecordsMenu, cursor2C14), gLifeRecordsCursors[1]);
     (*(V442940 **)((u8 *)&((LifeRecordsMenu *)arg0)->unk2B98))->vf40(gLifeRecordsTab);
     LifeRecordsMenu_UpdateTab(arg0);
     LifeRecordsMenu_PlaceCursor(arg0);
@@ -390,19 +392,19 @@ extern "C" void LifeRecordsMenu_OpenChosen(void *);
 extern "C" void LifeRecordsMenu_Update(u8 *arg0) {
     Screen_Update(arg0);
     if (Input_IsUpPressed(0)) {
-        if (ListCursor_MoveUp(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8)) {
+        if (ListCursor_MoveUp(arg0 + gLifeRecordsTab * 0x6C + OFFSET_OF(LifeRecordsMenu, cursor2BA8))) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(0)) {
-        if (ListCursor_MoveDown(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8)) {
+        if (ListCursor_MoveDown(arg0 + gLifeRecordsTab * 0x6C + OFFSET_OF(LifeRecordsMenu, cursor2BA8))) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8)) {
+        if (ListCursor_MoveLeft(arg0 + gLifeRecordsTab * 0x6C + OFFSET_OF(LifeRecordsMenu, cursor2BA8))) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8)) {
+        if (ListCursor_MoveRight(arg0 + gLifeRecordsTab * 0x6C + OFFSET_OF(LifeRecordsMenu, cursor2BA8))) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsCancelPressed(0)) {
@@ -415,7 +417,7 @@ extern "C" void LifeRecordsMenu_Update(u8 *arg0) {
     } else if (Input_IsAcceptPressed(0)) {
         u32 i;
         for (i = 0; i < 2; i++) {
-            gLifeRecordsCursors[(u8)i] = ListCursor_GetIndex(arg0 + (u8)i * 0x6C + 0x2BA8);
+            gLifeRecordsCursors[(u8)i] = ListCursor_GetIndex(arg0 + (u8)i * 0x6C + OFFSET_OF(LifeRecordsMenu, cursor2BA8));
         }
         gLifeRecordsTab = PageArrows_GetIndex((void *)(((LifeRecordsMenu *)arg0)->unk2B98));
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -433,8 +435,8 @@ extern "C" void LifeRecordsMenu_Update(u8 *arg0) {
 
 void LifeRecordsMenu_PlaceCursor(void *p) {
     u8 *arg0 = p;
-    f32 x = ((LifeRecordsMenu *)arg0)->unk2C84 + (f32)(*(u16 *)((u8 *)&((LifeRecordsMenu *)arg0)->unk2C92) * ListCursor_GetRow(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8));
-    f32 y = ((LifeRecordsMenu *)arg0)->unk2C80 + (f32)(*(u16 *)((u8 *)&((LifeRecordsMenu *)arg0)->unk2C90) * ListCursor_GetColumn(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8));
+    f32 x = ((LifeRecordsMenu *)arg0)->unk2C84 + (f32)(*(u16 *)((u8 *)&((LifeRecordsMenu *)arg0)->unk2C92) * ListCursor_GetRow(arg0 + gLifeRecordsTab * 0x6C + OFFSET_OF(LifeRecordsMenu, cursor2BA8)));
+    f32 y = ((LifeRecordsMenu *)arg0)->unk2C80 + (f32)(*(u16 *)((u8 *)&((LifeRecordsMenu *)arg0)->unk2C90) * ListCursor_GetColumn(arg0 + gLifeRecordsTab * 0x6C + OFFSET_OF(LifeRecordsMenu, cursor2BA8)));
     Pane_SetPosXY(((LifeRecordsMenu *)arg0)->unk2BA4, y, x);
 }
 
@@ -445,11 +447,11 @@ extern "C" void LifeRecordsMenu_UpdateTab(void *arg) {
     if (Input_IsNextTabPressed(0) != 0) {
         (*(V442A54 **)((u8 *)&((LifeRecordsMenu *)arg0)->unk2B98))->vf48();
         gLifeRecordsTab = (u8)PageArrows_GetIndex((void *)(((LifeRecordsMenu *)arg0)->unk2B98));
-        ListCursor_SetIndex(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8, 0);
+        ListCursor_SetIndex(arg0 + gLifeRecordsTab * 0x6C + OFFSET_OF(LifeRecordsMenu, cursor2BA8), 0);
     } else if (Input_IsPreviousTabPressed(0) != 0) {
         (*(V442A54 **)((u8 *)&((LifeRecordsMenu *)arg0)->unk2B98))->vf44();
         gLifeRecordsTab = (u8)PageArrows_GetIndex((void *)(((LifeRecordsMenu *)arg0)->unk2B98));
-        ListCursor_SetIndex(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8, 0);
+        ListCursor_SetIndex(arg0 + gLifeRecordsTab * 0x6C + OFFSET_OF(LifeRecordsMenu, cursor2BA8), 0);
     }
     if (gLifeRecordsTab == 0) {
         (((VBase658 *)((LifeRecordsMenu *)arg0)->unk2C94))->vf10(0);
@@ -484,9 +486,9 @@ extern "C" void LifeRecordsMenu_OpenChosen(void *arg) {
     Table442F34 second = *(Table442F34 *)&secondIds442;
 
     if (gLifeRecordsTab == 0) {
-        ((V442A54 *)arg0)->vfC0(first.v[ListCursor_GetIndex(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8)], 0);
+        ((V442A54 *)arg0)->vfC0(first.v[ListCursor_GetIndex(arg0 + gLifeRecordsTab * 0x6C + OFFSET_OF(LifeRecordsMenu, cursor2BA8))], 0);
     } else {
-        ((V442A54 *)arg0)->vfC0(second.v[ListCursor_GetIndex(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8)], 0);
+        ((V442A54 *)arg0)->vfC0(second.v[ListCursor_GetIndex(arg0 + gLifeRecordsTab * 0x6C + OFFSET_OF(LifeRecordsMenu, cursor2BA8))], 0);
     }
     Screen_SetState(arg0, 7);
 }

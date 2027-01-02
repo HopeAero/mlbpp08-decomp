@@ -1,5 +1,7 @@
 /* SeasonEnergyBar and TeamPlayerStatsList. Code from 0x571AE8 to 0x572120 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/season/ui/team_player_stats_list_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
@@ -409,7 +411,8 @@ extern "C" void *SeasonEnergyBar_New(void *arg0) {
 }
 
 typedef struct SeasonEnergyBar {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ V571C28 *unkDC;
     /* 00E0 */ V571C28 *unkE0;
     /* 00E4 */ f32 unkE4;
@@ -470,14 +473,14 @@ extern "C" void *TeamPlayerStatsList_New(void *arg0, void *arg1) {
 void *TeamPlayerStatsList_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     StatsRowList_Create(arg0);
-    *(void **)p = lbl_1_data_14A6A0;
-    *(s32 *)(p + 0xF58) = 0;
-    memset(p + 0x106C, 0, 0x2C);
-    memset(p + 0x100C, 0, 8);
-    memset(p + 0x10C4, 0, 0x18C);
-    memset(p + 0x1098, 0, 0x2C);
-    memset(p + 0x1014, 0, 0x58);
-    memset(p + 0x1250, 0, 0x210);
+    ((TeamPlayerStatsList *)p)->vtable = lbl_1_data_14A6A0;
+    ((TeamPlayerStatsList *)p)->unkF58 = 0;
+    memset((u8 *)((TeamPlayerStatsList *)p)->unk106C, 0, 0x2C);
+    memset((u8 *)((TeamPlayerStatsList *)p)->unk100C, 0, 8);
+    memset((u8 *)((TeamPlayerStatsList *)p)->unk10C4, 0, 0x18C);
+    memset((u8 *)((TeamPlayerStatsList *)p)->unk1098, 0, 0x2C);
+    memset((u8 *)((TeamPlayerStatsList *)p)->unk1014, 0, 0x58);
+    memset((u8 *)((TeamPlayerStatsList *)p)->unk1250, 0, 0x210);
     return arg0;
 }
 
@@ -490,59 +493,59 @@ extern "C" void *TeamPlayerStatsList_Destroy(void *arg0, s32 arg1) {
     s32 i;
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        *(void **)self = lbl_1_data_14A6A0;
+        ((TeamPlayerStatsList *)self)->vtable = lbl_1_data_14A6A0;
         for (i = 0, off = 0; i < 11; i++, off += 4) {
             u8 *slot = self + off;
-            V570E68 *p = *(V570E68 **)(slot + 0x106C);
+            V570E68 *p = *(V570E68 * *)&((TeamPlayerStatsList *)slot)->unk106C[0];
             if (p != 0) {
                 if (p != 0) {
                     p->v08(1);
                 }
                 slot = self + off;
-                *(V570E68 **)(slot + 0x106C) = 0;
+                *(V570E68 * *)&((TeamPlayerStatsList *)slot)->unk106C[0] = 0;
             }
-            p = *(V570E68 **)(slot + 0x1098);
+            p = *(V570E68 * *)&((TeamPlayerStatsList *)slot)->unk1098[0];
             if (p != 0) {
                 if (p != 0) {
                     p->v08(1);
                 }
-                *(V570E68 **)(self + off + 0x1098) = 0;
+                *(V570E68 **)(self + off + OFFSET_OF(TeamPlayerStatsList, unk1098)) = 0;
             }
         }
         for (s32 i = 0, off = 0; i < 22; i++, off += 4) {
-            V570E68 *p = *(V570E68 **)(self + off + 0x1014);
+            V570E68 *p = *(V570E68 **)(self + off + OFFSET_OF(TeamPlayerStatsList, unk1014));
             if (p != 0) {
                 if (p != 0) {
                     p->v08(1);
                 }
-                *(V570E68 **)(self + off + 0x1014) = 0;
+                *(V570E68 **)(self + off + OFFSET_OF(TeamPlayerStatsList, unk1014)) = 0;
             }
         }
         for (s32 i = 0, off = 0; i < 99; i++, off += 4) {
-            V570E68 *p = *(V570E68 **)(self + off + 0x10C4);
+            V570E68 *p = *(V570E68 **)(self + off + OFFSET_OF(TeamPlayerStatsList, unk10C4));
             if (p != 0) {
                 if (p != 0) {
                     p->v08(1);
                 }
-                *(V570E68 **)(self + off + 0x10C4) = 0;
+                *(V570E68 **)(self + off + OFFSET_OF(TeamPlayerStatsList, unk10C4)) = 0;
             }
         }
         for (s32 i = 0, off = 0; i < 132; i++, off += 4) {
-            V570E68 *p = *(V570E68 **)(self + off + 0x1250);
+            V570E68 *p = *(V570E68 **)(self + off + OFFSET_OF(TeamPlayerStatsList, unk1250));
             if (p != 0) {
                 if (p != 0) {
                     p->v08(1);
                 }
-                *(V570E68 **)(self + off + 0x1250) = 0;
+                *(V570E68 **)(self + off + OFFSET_OF(TeamPlayerStatsList, unk1250)) = 0;
             }
         }
         for (s32 i = 0, off = 0; i < 2; i++, off += 4) {
-            V570E68 *p = *(V570E68 **)(self + off + 0x100C);
+            V570E68 *p = *(V570E68 **)(self + off + OFFSET_OF(TeamPlayerStatsList, unk100C));
             if (p != 0) {
                 if (p != 0) {
                     p->v08(1);
                 }
-                *(V570E68 **)(self + off + 0x100C) = 0;
+                *(V570E68 **)(self + off + OFFSET_OF(TeamPlayerStatsList, unk100C)) = 0;
             }
         }
         StatsRowList_Destroy(arg0, 0);

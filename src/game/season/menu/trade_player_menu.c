@@ -1,5 +1,7 @@
 /* TradePlayerMenu, DEL and TradeTeamMenu. Code from 0x6707D4 to 0x6712CC of ovl_main. */
 #include "common.h"
+#include "game/season/menu/office_menu_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -42,7 +44,7 @@ typedef struct TradePlayerMenu {
     /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
-    u8 pad2BA8[0x58];
+    /* 2BA8 */ u16 unk2BA8[44];
     /* 2C00 */ s32 unk2C00;
     /* 2C04 */ s32 unk2C04;
     /* 2C08 */ void *unk2C08;
@@ -420,35 +422,35 @@ __declspec(weak) void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_SaveAdvanceChoices(void *);
     if (Input_IsMinusPressed(0) != 0) {
         OfficeMenu_ChangePanel(p);
-    } else if (Node_IsVisible(OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(*(u8 **)(p + 0x2BC8)) == 0) {
+    } else if (Node_IsVisible(OfficeActions_GetRootNode(((u8 *)((OfficeMenu *)p)->unk2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(((u8 *)((OfficeMenu *)p)->unk2BC8)) == 0) {
         if (Input_IsUpPressed(0) != 0) {
-            OfficeActions_MoveActionUp(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionUp(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDownPressed(0) != 0) {
-            OfficeActions_MoveActionDown(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionDown(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsRightPressed(0) != 0) {
-            OfficeActions_OpenActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_OpenActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsLeftPressed(0) != 0) {
-            OfficeActions_MoveActionLeft(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionLeft(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsCancelPressed(0) != 0) {
-            OfficeActions_CloseActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_CloseActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDeletePressed(0) != 0) {
-            if (OfficeActions_SaveAdvanceChoices(*(void **)(p + 0x2BC8)) != 0) {
+            if (OfficeActions_SaveAdvanceChoices(((OfficeMenu *)p)->unk2BC8) != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = 0xEF;
+                ((OfficeMenu *)p)->unk2BB0 = 0xEF;
                 Screen_SetState(p, 7);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
-            s32 r = OfficeActions_ChooseAction(*(void **)(p + 0x2BC8));
+            s32 r = OfficeActions_ChooseAction(((OfficeMenu *)p)->unk2BC8);
             if (r != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = r;
+                ((OfficeMenu *)p)->unk2BB0 = r;
                 if (r == 5) {
-                    YesNoWindow_SetText(*(void **)(p + 0x2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
-                    YesNoWindow_Open(*(void **)(p + 0x2BDC), 1, 1);
+                    YesNoWindow_SetText(((void *)((OfficeMenu *)p)->unk2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
+                    YesNoWindow_Open(((void *)((OfficeMenu *)p)->unk2BDC), 1, 1);
                     OfficeMenu_SetStep(p, 6);
                 } else {
                     Screen_SetState(p, 7);
@@ -1138,9 +1140,9 @@ void *TradePlayerMenu_Create(void *arg0) {
     self->unk2BA4 = -1;
     self->unk2C00 = 0;
     self->unk2C04 = 0;
-    M2C_FIELD(self, s32 *, 0x2C08) = 0;
+    *(s32 *)&((TradePlayerMenu *)self)->unk2C08 = 0;
     self->unk2C0C = 0;
-    M2C_FIELD(self, s32 *, 0x2CC0) = 0;
+    *(s32 *)&((TradePlayerMenu *)self)->seasonPlayerCard = 0;
     memset(((TradePlayerMenu *)self)->obj2C10, 0, 0xB0);
     memset(((TradePlayerMenu *)self)->obj2CC4, 0, 0xB0);
     return self;
@@ -1155,13 +1157,13 @@ extern "C" void TradePlayerMenu_Release(u8 *arg0) {
     s32 i;
     fn_1_E4D1C(arg0);
     for (i = 0; i < 0x2C; i++) {
-        if (*(Obj657618 **)(arg0 + i * 4 + 0x2C10) != 0) {
-            delete *(Obj657618 **)(arg0 + i * 4 + 0x2C10);
-            *(Obj657618 **)(arg0 + i * 4 + 0x2C10) = 0;
+        if (*(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradePlayerMenu, obj2C10)) != 0) {
+            delete *(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradePlayerMenu, obj2C10));
+            *(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradePlayerMenu, obj2C10)) = 0;
         }
-        if (*(Obj657618 **)(arg0 + i * 4 + 0x2CC4) != 0) {
-            delete *(Obj657618 **)(arg0 + i * 4 + 0x2CC4);
-            *(Obj657618 **)(arg0 + i * 4 + 0x2CC4) = 0;
+        if (*(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradePlayerMenu, obj2CC4)) != 0) {
+            delete *(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradePlayerMenu, obj2CC4));
+            *(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradePlayerMenu, obj2CC4)) = 0;
         }
     }
     if (*(Obj657618 **)((u8 *)&((TradePlayerMenu *)arg0)->unk2C0C) != 0) {
@@ -1249,13 +1251,13 @@ void TradePlayerMenu_InstallStepMethod(void *__restrict arg0, void *__restrict a
 #pragma dont_inline off
 void TradePlayerMenu_SelectPlayer(TradePlayerMenu *self) {
     s32 row = (s32)ScrollListBase_GetIndex(self->unk2C08);
-    u16 id = *(u16 *)((u8 *)self + row * 2 + 0x2BA8);
+    u16 id = ((TradePlayerMenu *)self)->unk2BA8[row];
     fn670C34_v4C(self->unk2C08);
     if (fn670C34_v4C(self->unk2C08) == 1) {
         SeasonPlayerCard_ShowById(self->seasonPlayerCard, id);
     } else if (fn670C34_v3C(self->unk2C08) == 0) {
         if (Input_IsAcceptPressed(0) != 0) {
-            if (PlayerNameCard_IsMarkVisible(*(void **)((u8 *)self + row * 4 + 0x2C10)) != 0) {
+            if (PlayerNameCard_IsMarkVisible(*(void * *)(((TradePlayerMenu *)self)->obj2C10 + row * 4)) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
                 SeasonTradeState_SetSelectedPlayer(SeasonTradeState_Get(), id);

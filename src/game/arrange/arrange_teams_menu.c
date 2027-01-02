@@ -1,5 +1,7 @@
 /* ArrangeTeamsMenu, UniformNumberMenu and DeleteTeamMenu. Code from 0x5791C to 0x5AD18 of ovl_main. */
 #include "common.h"
+#include "game/arrange/set_frame_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -1141,7 +1143,7 @@ void ArrangeTeamsMenu_SetNotice(void *arg0, s32 arg1) {
 /* Changes the title for the tab that is open. */
 extern "C" void ArrangeTeamsMenu_DrawTitle(void *arg0, s32 arg1) {
     L598A0_Tbl t = *(L598A0_Tbl *)lbl_1_rodata_3900;
-    ((L59A28_VObj *)((char *)arg0 + 0x2AC0))->vf10(1);
+    ((L59A28_VObj *)((char *)arg0 + OFFSET_OF(ArrangeTeamsMenu, unk2AC0)))->vf10(1);
     Picture_Load(&((ArrangeTeamsMenu *)arg0)->unk2AC0, FILE_env_arrange_top, t.v[arg1]);
 }
 #pragma cplusplus reset
@@ -1379,7 +1381,8 @@ void *UniformNumberMenu_New(void *arg0) {
 }
 
 typedef struct UniformNumberMenu {
-    /* 0000 */ u8 pad0[0x2E58];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2E54];
     /* 2E58 */ s32 unk2E58;
     /* 2E5C */ u8 pad2E5C[0x288];
     /* 30E4 */ u8 obj30E4[0x4];
@@ -1388,7 +1391,7 @@ typedef struct UniformNumberMenu {
 void *UniformNumberMenu_Create(void *arg0) {
     extern void __construct_array(void *, void *, void *, s32, s32);
     SeasonUniformNumberMenu_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_5410);
+    ((UniformNumberMenu *)arg0)->vtable = ((u8 *)lbl_1_data_5410);
     __construct_array(((UniformNumberMenu *)arg0)->obj30E4, Player_Create, Player_Destroy, 0xE4, 0x28);
     return arg0;
 }
@@ -1457,7 +1460,7 @@ void UniformNumberMenu_OpenSheet(void *arg0) {
     extern void *fn_1_E4E08(void *);
     extern void PlayerSheet_ShowPlayer(void *, void *);
     extern void MenuScreen_OpenSheet(void *);
-    u8 *p = (u8 *)arg0 + SeasonUniformNumberMenu_GetSelectedRosterIndex(arg0) * 0xE4;
+    u8 *p = (u8 *)&((UniformNumberMenu *)arg0)->vtable + SeasonUniformNumberMenu_GetSelectedRosterIndex(arg0) * 0xE4;
     PlayerSheet_ShowPlayer(fn_1_E4E08(arg0), p + 0x30E4);
     MenuScreen_OpenSheet(arg0);
 }
@@ -1514,7 +1517,7 @@ void UniformNumberMenu_ListNumbers(u8 *self, s32 *n1, s32 *n2, s32 *out) {
             if (out[*n1] == 0) {
                 out[*n1] = 0x400;
             }
-            Player_Copy(self + *n1 * 0xE4 + 0x30E4, p);
+            Player_Copy((u8 *)&((UniformNumberMenu *)self)->vtable + *n1 * 0xE4 + OFFSET_OF(UniformNumberMenu, obj30E4), p);
             (*n1)++;
         }
     }
@@ -1525,7 +1528,7 @@ void UniformNumberMenu_ListNumbers(u8 *self, s32 *n1, s32 *n2, s32 *out) {
             if (out[*n2 + *n1] == 0) {
                 out[*n2 + *n1] = 0x400;
             }
-            Player_Copy(self + (*n2 + *n1) * 0xE4 + 0x30E4, p);
+            Player_Copy((u8 *)&((UniformNumberMenu *)self)->vtable + (*n2 + *n1) * 0xE4 + OFFSET_OF(UniformNumberMenu, obj30E4), p);
             (*n2)++;
         }
     }
@@ -1548,7 +1551,7 @@ extern "C" s32 UniformNumberMenu_FillRows(s32 *self) {
         ((Item5A580 *)UniformNumberMenu_GetRow(self, i))->v10(0);
         mode = PageArrows_GetIndex((void *)UniformNumberMenu_GetTabs(self));
         if ((mode == 0 && fn_1_16EA4(&items[i]) == 1) || (mode == 1 && fn_1_16EA4(&items[i]) == 2)) {
-            ((Item5A580 *)UniformNumberMenu_GetRow(self, count))->v44((u8 *)self + 0x30E4 + i * 0xE4);
+            ((Item5A580 *)UniformNumberMenu_GetRow(self, count))->v44((u8 *)&((UniformNumberMenu *)self)->vtable + OFFSET_OF(UniformNumberMenu, obj30E4) + i * 0xE4);
             ((Item5A580 *)UniformNumberMenu_GetRow(self, count))->v10(1);
             count++;
         }
@@ -1585,7 +1588,9 @@ typedef struct ButtonIcon {
     /* 01E4 */ u8 unk1E4;
     /* 01E5 */ u8 pad1E5[0x3];
     /* 01E8 */ s32 unk1E8;
-    /* 01EC */ u8 pad1EC[0x4];
+    /* 01EC */ u8 unk1EC;
+    /* 01ED */ u8 unk1ED;
+    /* 01EE */ u8 pad1EE[0x2];
     /* 01F0 */ s32 unk1F0;
     /* 01F4 */ void *unk1F4;
     /* 01F8 */ s32 unk1F8;
@@ -1625,17 +1630,17 @@ extern void* gFrameCount[];
 static inline void SetFrame_5A84C(u8 *arg0, s32 arg1) {
     u8 *p;
     if (arg0[0x1E4] != (u32)arg1) {
-        p = (u8 *)ButtonIcon_GetKindData(*(u32 *)(arg0 + 0x1E0));
+        p = (u8 *)ButtonIcon_GetKindData(((SetFrame *)arg0)->unk1E0);
         if ((u32)arg1 < p[4]) {
-            arg0[0x1E4] = arg1;
-            *(s32 *)(arg0 + 0x1F8) = (s32)FileData_LoadPalette(*(s32 *)p, ((s32 *)(p + 0xC))[(u8)arg1]);
+            ((SetFrame *)arg0)->unk1E4 = arg1;
+            ((SetFrame *)arg0)->unk1F8 = (s32)FileData_LoadPalette(*(s32 *)p, ((s32 *)(p + 0xC))[(u8)arg1]);
         }
     }
 }
 /* Makes the small picture of a button or arrow blink. */
 extern "C" void ButtonIcon_Update(u8 *arg0) {
-    if (arg0[0x1ED] != 0) {
-        if (arg0[0x1EC] != 0) {
+    if (((ButtonIcon *)arg0)->unk1ED != 0) {
+        if (((ButtonIcon *)arg0)->unk1EC != 0) {
             u8 *p = (u8 *)ButtonIcon_GetKindData(((ButtonIcon *)arg0)->unk1E0);
             u32 t = (u32)gFrameCount[0];
             if ((t & 7) == 0) {
@@ -1645,7 +1650,7 @@ extern "C" void ButtonIcon_Update(u8 *arg0) {
         }
     } else {
         if (++((ButtonIcon *)arg0)->unk1E8 >= 8) {
-            if (arg0[0x1EC] != 0) {
+            if (((ButtonIcon *)arg0)->unk1EC != 0) {
                 u8 *p = (u8 *)ButtonIcon_GetKindData(((ButtonIcon *)arg0)->unk1E0);
                 u8 idx = arg0[0x1E4] + 1;
                 if (idx >= p[4]) idx = 0;
@@ -1661,22 +1666,22 @@ extern "C" void ButtonIcon_Update(u8 *arg0) {
 extern "C" void ButtonIcon_Build(u8 *arg0) {
     u8 *p;
     Screen_AttachNode(((ButtonIcon *)arg0)->objE0, arg0);
-    Pane_SetRoot(arg0 + 0xE0, 0);
+    Pane_SetRoot(arg0 + OFFSET_OF(ButtonIcon, objE0), 0);
     p = (u8 *)ButtonIcon_GetKindData(((s32)((ButtonIcon *)arg0)->unk1E0));
     if (p != 0 && p[4] != 0) {
-        Picture_SetData(arg0 + 0xE0, Picture_ResolveData(*(s32 *)p, (u32)(*(void **)(p + 8))));
+        Picture_SetData(arg0 + OFFSET_OF(ButtonIcon, objE0), Picture_ResolveData(*(s32 *)p, (u32)(*(void **)(p + 8))));
         ((ButtonIcon *)arg0)->unk1F8 = (s32)FileData_LoadPalette(*(s32 *)p, *(s32 *)(p + 0xC));
         ((ButtonIcon *)arg0)->unk1F0 = 1;
-        ((ButtonIcon *)arg0)->unk1F4 = arg0 + 0x1F8;
-        Picture_SetPalettes(arg0 + 0xE0, arg0 + 0x1F0);
-        if (arg0[0x1E4] != 0) {
+        ((ButtonIcon *)arg0)->unk1F4 = arg0 + OFFSET_OF(ButtonIcon, unk1F8);
+        Picture_SetPalettes(arg0 + OFFSET_OF(ButtonIcon, objE0), arg0 + OFFSET_OF(ButtonIcon, unk1F0));
+        if (((ButtonIcon *)arg0)->unk1E4 != 0) {
             u8 *q = (u8 *)ButtonIcon_GetKindData(((s32)((ButtonIcon *)arg0)->unk1E0));
             if (q[4] != 0) {
-                arg0[0x1E4] = 0;
+                ((ButtonIcon *)arg0)->unk1E4 = 0;
                 ((ButtonIcon *)arg0)->unk1F8 = (s32)FileData_LoadPalette(*(s32 *)q, *(s32 *)(q + 0xC));
             }
         }
-        arg0[0x1ED] = 1;
+        ((ButtonIcon *)arg0)->unk1ED = 1;
         Pane_SetPosXY(arg0, 0.0f, 0.0f);
     }
 }
@@ -1723,10 +1728,10 @@ void ButtonIcon_SetKind(u8 *arg0, s32 arg1) {
         Picture_SetData(((ButtonIcon *)arg0)->objE0, Picture_ResolveData(*(s32 *)p, (u32)(*(void **)(p + 8))));
         ((ButtonIcon *)arg0)->unk1F8 = (s32)FileData_LoadPalette(*(s32 *)p, *(s32 *)(p + 0xC));
         ((ButtonIcon *)arg0)->unk1F0 = 1;
-        ((ButtonIcon *)arg0)->unk1F4 = arg0 + 0x1F8;
-        Picture_SetPalettes(arg0 + 0xE0, arg0 + 0x1F0);
-        idx = (arg0[0x1E4] < p[4]) ? arg0[0x1E4] : 0;
-        arg0[0x1E4] = 0xFF;
+        ((ButtonIcon *)arg0)->unk1F4 = arg0 + OFFSET_OF(ButtonIcon, unk1F8);
+        Picture_SetPalettes(arg0 + OFFSET_OF(ButtonIcon, objE0), arg0 + OFFSET_OF(ButtonIcon, unk1F0));
+        idx = (((ButtonIcon *)arg0)->unk1E4 < p[4]) ? ((ButtonIcon *)arg0)->unk1E4 : 0;
+        ((ButtonIcon *)arg0)->unk1E4 = 0xFF;
         ButtonIcon_SetFrame(arg0, idx);
     }
 }

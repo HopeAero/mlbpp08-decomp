@@ -1,5 +1,6 @@
 /* MonthlyAward, AwardScore and Awards. Code from 0x5CE86C to 0x5D1604 of ovl_main. */
 #include "common.h"
+#include "game/season/league_bests_data.h"
 #include "game/season/types.h"
 #include "engine/memory.h"
 #include "game/match/hud/pause_stats.h"

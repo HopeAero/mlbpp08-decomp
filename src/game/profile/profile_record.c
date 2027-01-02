@@ -1,5 +1,6 @@
 /* ProfileRecord. Code from 0x10CC28 to 0x10D6BC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "game/types.h"
 #include "engine/memory.h"
 #include "game/menu/boot_scene.h"
@@ -919,7 +920,7 @@ void ProfileRecord_AddTeamPlayCount(void *arg0, s32 arg1) {
 /* Returns how many times a profile has played with a specific MLB team. */
 u16 ProfileRecord_GetTeamPlayCount(u8 *arg0, s32 arg1) {
     if (Team_IsMlb(arg1)) {
-        return *(u16 *)(arg0 + (u8)(arg1 - 1) * 2 + 0x1094);
+        return *(u16 *)((u8 *)&((ProfileRecord *)arg0)->unk1094 + (u8)(arg1 - 1) * 2);
     }
     return 0;
 }
@@ -927,63 +928,63 @@ u16 ProfileRecord_GetTeamPlayCount(u8 *arg0, s32 arg1) {
 /* Sets the play count for a specific MLB team on a profile record. */
 void ProfileRecord_SetTeamPlayCount(u8 *arg0, s32 arg1, u16 arg2) {
     if (Team_IsMlb(arg1)) {
-        *(u16 *)(arg0 + (u8)(arg1 - 1) * 2 + 0x1094) = arg2;
+        *(u16 *)((u8 *)&((ProfileRecord *)arg0)->unk1094 + (u8)(arg1 - 1) * 2) = arg2;
     }
 }
 
 /* Returns a profile's win-loss-tie record against another profile slot. */
 u8 *ProfileRecord_GetVersusRecord(u8 *arg0, s32 arg1) {
-    return arg0 + arg1 * 8 + 0x2E;
+    return (u8 *)&((ProfileRecord *)arg0)->unk2E + arg1 * 8;
 }
 
 /* Returns a profile's overall win-loss-tie record across all versus matches. */
 u8 *ProfileRecord_GetTotalRecord(u8 *arg0) {
-    return arg0 + 0x1E;
+    return (u8 *)&((ProfileRecord *)arg0)->unk1E;
 }
 
 /* Returns a profile's overall win-loss-tie record against the CPU. */
 u8 *ProfileRecord_GetCpuRecord(u8 *arg0) {
-    return arg0 + 0x26;
+    return (u8 *)&((ProfileRecord *)arg0)->unk26;
 }
 
 /* Returns a profile's secondary head-to-head win-loss-tie record against another profile slot. */
 u8 *ProfileRecord_GetFilteredVersusRecord(u8 *arg0, s32 arg1) {
-    return arg0 + arg1 * 8 + 0x66;
+    return (u8 *)&((ProfileRecord *)arg0)->unk66 + arg1 * 8;
 }
 
 /* Returns a profile's secondary overall win-loss-tie record. */
 u8 *ProfileRecord_GetFilteredTotalRecord(u8 *arg0) {
-    return arg0 + 0x56;
+    return (u8 *)&((ProfileRecord *)arg0)->unk56;
 }
 
 /* Returns a profile's secondary win-loss-tie record against the CPU. */
 u8 *ProfileRecord_GetFilteredCpuRecord(u8 *arg0) {
-    return arg0 + 0x5E;
+    return (u8 *)&((ProfileRecord *)arg0)->unk5E;
 }
 
 /* Returns the main statistics block inside a profile record. */
 s32 ProfileRecord_GetStatsBlock(s32 arg0) {
-    return arg0 + 0x90;
+    return arg0 + OFFSET_OF(ProfileRecord, obj90);
 }
 
 /* Returns the summary statistics section of a profile record. */
 void *ProfileRecord_GetSummaryStats(u8 *arg0) {
-    return arg0 + 0x7C0;
+    return &((ProfileRecord *)arg0)->obj90[1840];
 }
 
 /* Returns the numbers by type of pitch stored inside a profile record. */
 s32 ProfileRecord_GetPitchTypeStats(s32 arg0) {
-    return arg0 + 0x90;
+    return arg0 + OFFSET_OF(ProfileRecord, obj90);
 }
 
 /* Returns the detailed statistics subsection starting at offset 0x528 of a profile record. */
 u8 *ProfileRecord_GetBattedBallStats(u8 *arg0) {
-    return arg0 + 0x528;
+    return &((ProfileRecord *)arg0)->obj90[1176];
 }
 
 /* Returns a profile's per-team match statistics entry for a given MLB team. */
 u8 *ProfileRecord_GetTeamStats(u8 *arg0, s32 arg1) {
-    return arg0 + (arg1 - 1) * 0x44 + 0x814;
+    return ((ProfileRecord *)arg0)->obj814 + (arg1 - 1) * 0x44;
 }
 
 /* one record of the table */

@@ -12,6 +12,10 @@
 #include "game/match/injury_scene.h"
 #include "game/quick_play/mini_match.h"
 #include "game/roster/player_card.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/field/play_scene_data.h"
+#include "game/match/game_state.h"
+#include "game/model/field_model_data.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void PlayScene_SetFielderPartMotion(void *, s32, s32, s32, s32, s32);
@@ -69,7 +73,7 @@ static inline s32 fn_1_368984_check(void) {
     u8 *p = ((void *)gField);
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (*(s16 *)(p + i * 0xAC + 0x2262) < 0) {
+        if (((FieldPlay *)p)->runner[i].flags < 0) {
             return 0;
         }
     }
@@ -116,7 +120,7 @@ static inline void setVisible3797F0(VObj3858A4 *self, int visible) {
 
 static inline s32 noFlags339F08(void) {
     u8 *p = (u8 *)gMatch;
-    if (p[0x1E] == 0 && p[0x1A] == 0 && p[0x1B] == 0 && p[0x1C] == 0) {
+    if (((MatchState *)p)->unk1E == 0 && ((MatchState *)p)->strikes == 0 && ((MatchState *)p)->balls == 0 && ((MatchState *)p)->outs == 0) {
         return 1;
     }
     return 0;
@@ -143,8 +147,8 @@ void Runner_PlayStandMotion(u32 arg0) {
     if (arg0 < 4) {
         if (Play_GetScene() != 0) {
             u32 off = (u8)arg0 * 4;
-            if (*(s32 *)((u8 *)Play_GetScene() + off + 0xD0) != 0) {
-                s32 r = FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + off + 0xD0), 0, 2);
+            if (((PlayScene *)Play_GetScene())->runners[(u8)arg0] != 0) {
+                s32 r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[(u8)arg0]), 0, 2);
                 if ((u32)(r - 0x2A7) <= 5 || (u32)(r - 0x2B1) <= 2 || r == 0x2BA || r == 0x2B5) {
                     if (QuickPlay_IsActive() != 0) {
                         MiniMatch_PlayMovement(1, arg0, 1);
@@ -179,8 +183,8 @@ void Runner_PlayStoppedMotion(u32 arg0) {
     if (arg0 < 4) {
         if (Play_GetScene() != 0) {
             u32 off = (u8)arg0 * 4;
-            if (*(s32 *)((u8 *)Play_GetScene() + off + 0xD0) != 0) {
-                u32 r = FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + off + 0xD0), 0, 2);
+            if (((PlayScene *)Play_GetScene())->runners[(u8)arg0] != 0) {
+                u32 r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[(u8)arg0]), 0, 2);
                 if (r - 0x29D > 2 && r - 0x2A5 > 1) {
                     PlayScene_SetRunnerMotion(Play_GetScene(), arg0, 0x29D);
                 }
@@ -201,9 +205,9 @@ void Runner_RaiseTurnDust(u32 arg0) {
     if (arg0 < 4) {
         if (Play_GetScene() != 0) {
             u32 off = (u8)arg0 * 4;
-            if (*(s32 *)((u8 *)Play_GetScene() + off + 0xD0) != 0) {
-                FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + off + 0xD0), 0, 2);
-                t = Anim_GetFrame(*(u8 **)((u8 *)Play_GetScene() + off + 0xD0) + 0x250, 0, 2);
+            if (((PlayScene *)Play_GetScene())->runners[(u8)arg0] != 0) {
+                FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[(u8)arg0]), 0, 2);
+                t = Anim_GetFrame((u8 *)&((PlayScene *)Play_GetScene())->runners[(u8)arg0]->model.model.anim, 0, 2);
                 if (0.0f <= t && t < 1.0f) {
                     Runner_RaiseFootDust(0, arg0);
                 }
@@ -232,9 +236,9 @@ void Runner_PlayBrakeMotion(u8 arg0) {
     if (arg0 < 4) {
         if (Play_GetScene() != 0) {
             u32 off = (u8)arg0 * 4;
-            if (*(s32 *)((u8 *)Play_GetScene() + off + 0xD0) != 0) {
+            if (((PlayScene *)Play_GetScene())->runners[(u8)arg0] != 0) {
                 u8 kind = gField->runner[arg0].state;
-                u32 r = FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + off + 0xD0), 0, 2);
+                u32 r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[(u8)arg0]), 0, 2);
                 if (r - 0x2A5 > 1 && r != 0x29D) {
                     if (kind == 1) {
                         PlayScene_SetRunnerMotion(Play_GetScene(), arg0, 0x2A5);
@@ -256,8 +260,8 @@ extern void PlayScene_SetSlideMotion(void *, s32);
 /* The runner slides into the base, in one of several ways by the play at home. */
 void Runner_PlaySlideMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
-        if (*((s8 *)gField + arg0 * 0xAC + 0x225E) == 7 && gField->runner[arg0].distFromBase > 10.0f) {
-            if (Match_IsPracticeMode() != 0 && *(u16 *)(gGameState + 0x138) == 3) {
+        if (gField->runner[arg0].from == 7 && gField->runner[arg0].distFromBase > 10.0f) {
+            if (Match_IsPracticeMode() != 0 && ((GameState *)gGameState)->practiceKind == 3) {
                 switch (Rand_Range(3)) {
                 case 0:
                     PlayScene_SetHomeSlideMotion(Play_GetScene(), arg0);
@@ -269,7 +273,7 @@ void Runner_PlaySlideMotion(s32 arg0) {
                     PlayScene_SetSlideMotion(Play_GetScene(), arg0);
                     break;
                 }
-            } else if (*((u8 *)gField + 0x3201) != 0 && *((u8 *)gField + 0x3208) == 2 && *((s8 *)gField + 0x443) == 4) {
+            } else if (gField->held != 0 && gField->holder == 2 && gField->fielder[1].base == 4) {
                 PlayScene_SetSlideMotion(Play_GetScene(), arg0);
             } else if (gField->toBase[4] < 6.0f) {
                 PlayScene_SetCloseHomeSlideMotion(Play_GetScene(), arg0);
@@ -278,7 +282,7 @@ void Runner_PlaySlideMotion(s32 arg0) {
             } else {
                 PlayScene_SetSlideMotion(Play_GetScene(), arg0);
             }
-        } else if (M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x2230) == 2) {
+        } else if (gField->runner[arg0].state == 2) {
             PlayScene_SetRunnerMotion(Play_GetScene(), arg0, 0x2AB);
         } else {
             PlayScene_SetSlideMotion(Play_GetScene(), arg0);
@@ -287,7 +291,7 @@ void Runner_PlaySlideMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(1, arg0, 0x10);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0xAC, s16 *, 0x2252) = 0xB4;
+    gField->runner[arg0].look = 0xB4;
     gField->runner[arg0].tiltTo = 0;
 }
 
@@ -301,7 +305,7 @@ void Runner_PlayTakeoutSlideMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(1, arg0, 0x10);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0xAC, s16 *, 0x2252) = 0xB4;
+    gField->runner[arg0].look = 0xB4;
     gField->runner[arg0].tiltTo = 0;
 }
 
@@ -312,7 +316,7 @@ void Runner_PlayFallMotion(s32 arg0) {
     extern void PlayScene_SetFallAtFirstMotion(void *, s32);
     extern void PlayScene_SetFallMotion(void *, s32);
     if (Runner_IsInFallMotion() == 0 && Play_GetScene() != 0) {
-        if ((u8)(M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x225E) - 1) <= 1) {
+        if ((u8)(gField->runner[arg0].from - 1) <= 1) {
             PlayScene_SetFallAtFirstMotion(Play_GetScene(), arg0);
         } else {
             PlayScene_SetFallMotion(Play_GetScene(), arg0);
@@ -326,7 +330,7 @@ void Runner_KeepLyingOnBase(s32 arg0)
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(1, arg0, 1);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0xAC, s16 *, 0x2252) = 0xB4;
+    gField->runner[arg0].look = 0xB4;
     gField->runner[arg0].tiltTo = 0;
 }
 
@@ -338,13 +342,13 @@ void Runner_PlayDustOffMotion(s32 arg0) {
     if (Runner_IsInSlideMotion() == 0 && Play_GetScene() != 0) {
         PlayScene_SetRunnerDustOffMotion(Play_GetScene(), arg0);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0xAC, s16 *, 0x2252) = 0xB4;
+    gField->runner[arg0].look = 0xB4;
     gField->runner[arg0].tiltTo = 0;
 }
 extern FieldRunner *gCurrentRunner;
 extern void PlayScene_SetRunnerDustOffMotion(void *, s32);
 static inline void turn_33C404(s32 arg0, s32 deg) {
-    M2C_FIELD((u8 *)gField + arg0 * 0xAC, s16 *, 0x224E) = Math_WrapWholeDegrees(gField->runner[arg0].way + deg);
+    gField->runner[arg0].way = Math_WrapWholeDegrees(gField->runner[arg0].way + deg);
     gField->runner[arg0].goal = gField->runner[arg0].way;
 }
 /* A runner lying on his base gets up, turned to the right side. */
@@ -352,11 +356,11 @@ void Runner_GetUpOnBase(u32 arg0) {
     if (arg0 >= 4) {
         return;
     }
-    if ((u8)((u8)gCurrentRunner->from - 7) <= 1 && Traits_HasTackle((u8 *)gCurrentRunner + 0x98) != 0
+    if ((u8)((u8)gCurrentRunner->from - 7) <= 1 && Traits_HasTackle(gCurrentRunner->action) != 0
         && gCurrentRunner->state == 4 && gCurrentRunner->step == 2) {
         return;
     }
-    if (*((s8 *)gField + 0x3205) == -1 && gField->held == 0 && gCurrentRunner->flags < 0) {
+    if (gField->throwTarget == -1 && gField->held == 0 && gCurrentRunner->flags < 0) {
         return;
     }
     switch (Runner_GetMotion(arg0)) {
@@ -401,7 +405,7 @@ void Runner_PlayWalkOffMotion(s32 arg0) {
     case 0x2C6:
         return;
     case 0x16F:
-        if (*((u8 *)gField + arg0 * 0xAC + 0x2284) < 3) {
+        if (gField->runner[arg0].paceLevel < 3) {
             if (Play_GetScene() != 0) {
                 PlayScene_SetRunnerMotion(Play_GetScene(), arg0, 0x171);
             }
@@ -411,7 +415,7 @@ void Runner_PlayWalkOffMotion(s32 arg0) {
         return;
     default:
         if (Play_GetScene() != 0) {
-            if (*((s8 *)gField + arg0 * 0xAC + 0x225E) == -1) {
+            if (gField->runner[arg0].from == -1) {
                 PlayScene_SetRunnerPartMotion(Play_GetScene(), arg0, 0x17D, 0, 1, 0);
                 PlayScene_SetRunnerPartMotion(Play_GetScene(), arg0, 0x2C4, 0, 0, 0);
             } else {
@@ -425,7 +429,7 @@ void Runner_PlayWalkOffMotion(s32 arg0) {
 /* The runner starts to walk off the field. */
 void Runner_StartWalkOffMotion(s32 arg0) {
     extern void Runner_PlayWalkOffMotion(s32);
-    M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) = 0;
+    gField->runner[arg0].unk5F = 0;
     Runner_PlayWalkOffMotion(arg0);
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(1, arg0, 2);
@@ -447,10 +451,10 @@ void Runner_UpdateWalkOffMotion(s32 arg0) {
     if (M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228E)-- != 0) {
         return;
     }
-    if (++M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) > 5) {
-        M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) = 0;
+    if (++gField->runner[arg0].unk5F > 5) {
+        gField->runner[arg0].unk5F = 0;
     }
-    if (Traits_HasOwnManner((u8 *)gField + arg0 * 0xAC + 0x22C8) != 0) {
+    if (Traits_HasOwnManner(gField->runner[arg0].action) != 0) {
         Runner_PlayOwnWalkOffMotion(arg0);
     } else {
         Runner_PlayWalkOffMotion(arg0);
@@ -494,7 +498,7 @@ static inline s16 runnerFlags_33C864(s32 n) {
     return game->run[n].unk2262;
 }
 static inline u16 runnerWay_33C864(s32 n) {
-    return GAME_33C864->run[n].unk224E;
+    return ((FieldPlay *)GAME_33C864)->runner[n].way;
 }
 /* Chooses how a runner runs: at full speed, starting from a stop, slowing near the base or looking for a sign. */
 void Runner_PlayRunMotion(s32 arg0) {
@@ -508,10 +512,10 @@ void Runner_PlayRunMotion(s32 arg0) {
     case 2:
     case 3: {
         u32 off = (u8)arg0 * 4;
-        if (*(void **)((u8 *)Play_GetScene() + off + 0xD0) == 0) {
+        if (((PlayScene *)Play_GetScene())->runners[(u8)arg0] == 0) {
             return;
         }
-        id = FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + off + 0xD0), 0, 2);
+        id = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[(u8)arg0]), 0, 2);
         switch (id) {
         case 0x29D:
         case 0x29E:
@@ -564,7 +568,7 @@ void Runner_PlayRunMotion(s32 arg0) {
                                 && Math_GetDistance(gBasePositions[2], gBasePositions[3], game_33C864()->unk3210, game_33C864()->unk3214) > 50.0f
                                 && game_33C864()->run[arg0].unk226C > 18.0f)
                                || (game_33C864()->run[arg0].unk225E == 1 && Match_IsPracticeMode() != 0
-                                   && *(u16 *)(gGameState + 0x138) == 3
+                                   && ((GameState *)gGameState)->practiceKind == 3
                                    && game_33C864()->run[arg0].unk226C > 18.0f)
                                || (game_33C864()->run[arg0].unk225E != 1 && game_33C864()->run[arg0].unk226C > 18.0f))
                            && !(game_33C864()->run[arg0].unk2230 == 4 && game_33C864()->run[arg0].unk2231 == 8)
@@ -662,7 +666,7 @@ void Runner_PlayOwnWalkOffMotion(s32 arg0) {
     case 1:
     case 2:
     case 3:
-        if (*((s8 *)gField + arg0 * 0xAC + 0x225E) == -1) {
+        if (gField->runner[arg0].from == -1) {
             PlayScene_SetRunnerJogMotion(Play_GetScene(), arg0);
         } else {
             PlayScene_SetRunnerPartMotion(Play_GetScene(), arg0, 0x17C, 0, 1, 1);
@@ -682,9 +686,9 @@ extern void PlayScene_SetTackleMotion(void *, s32);
 /* The runner charges the catcher at home. */
 void Runner_PlayTackleMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
-        M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) = 0;
+        gField->runner[arg0].unk5F = 0;
         PlayScene_SetTackleMotion(Play_GetScene(), arg0);
-        M2C_FIELD((u8 *)gField + arg0 * 0xAC, s16 *, 0x2252) = 0xB4;
+        gField->runner[arg0].look = 0xB4;
         gField->runner[arg0].tiltTo = 0;
         if (QuickPlay_IsActive() != 0) {
             MiniMatch_PlayMovement(1, arg0, 2);
@@ -698,8 +702,8 @@ void Runner_PlayRunOntoBase(u32 arg0) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     if (arg0 < 4) {
         if (Play_GetScene() != 0) {
-            if (*(void **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xD0) != 0) {
-                u32 result = FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xD0), 0, 2);
+            if (((PlayScene *)Play_GetScene())->runners[(u8)arg0] != 0) {
+                u32 result = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[(u8)arg0]), 0, 2);
                 if (result - 0x2AF <= 6 || result - 0x2A7 <= 5) {
                     if (QuickPlay_IsActive() != 0) {
                         MiniMatch_PlayMovement(1, arg0, 2);
@@ -708,9 +712,9 @@ void Runner_PlayRunOntoBase(u32 arg0) {
                 }
             }
         }
-        M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) = 0;
+        gField->runner[arg0].unk5F = 0;
         Runner_PlayRunMotion(arg0);
-        M2C_FIELD((u8 *)gField + arg0 * 0xAC, s16 *, 0x2252) = 0xB4;
+        gField->runner[arg0].look = 0xB4;
         gField->runner[arg0].tiltTo = 0;
         if (QuickPlay_IsActive() != 0) {
             MiniMatch_PlayMovement(1, arg0, 2);
@@ -720,9 +724,9 @@ void Runner_PlayRunOntoBase(u32 arg0) {
 
 /* The runner starts to run. */
 void Runner_StartRunMotion(s32 arg0) {
-    M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) = 0;
+    gField->runner[arg0].unk5F = 0;
     Runner_PlayRunMotion(arg0);
-    M2C_FIELD((u8 *)gField + arg0 * 0xAC, s16 *, 0x2252) = 0xB4;
+    gField->runner[arg0].look = 0xB4;
     gField->runner[arg0].tiltTo = 0;
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(1, arg0, 2);
@@ -733,7 +737,7 @@ extern void PlayScene_SetRunnerJogMotion(void *, s32);
 /* The runner starts to jog off the field. */
 void Runner_StartJogOffMotion(u32 arg0) {
     if (Play_GetScene() != NULL) {
-        M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) = 0;
+        gField->runner[arg0].unk5F = 0;
         switch (arg0) {
         case 0:
         case 1:
@@ -762,7 +766,7 @@ void Runner_StartJogOffMotion(u32 arg0) {
             PlayScene_SetCoachRunMotion(Play_GetScene(), arg0 - 5);
             break;
         }
-        M2C_FIELD((u8 *)gField + arg0 * 0xAC, s16 *, 0x2252) = 0xB4;
+        gField->runner[arg0].look = 0xB4;
         gField->runner[arg0].tiltTo = 0;
         if (QuickPlay_IsActive() != 0) {
             MiniMatch_PlayMovement(1, arg0, 2);
@@ -773,13 +777,13 @@ extern u8 Play_IsRunnerMotionDone(s32);
 /* same steps as Runner_UpdateRunMotion, which comes later in the file */
 static inline void nextStep_33D1BC(s32 arg0) {
     s16 var;
-    if (++M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) > 5) {
-        M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) = 0;
+    if (++gField->runner[arg0].unk5F > 5) {
+        gField->runner[arg0].unk5F = 0;
     }
     var = gField->runner[arg0].flags;
     if (var >= 0 && (var & 4)) {
         Runner_PlayWalkOffMotion(arg0);
-    } else if (*((s8 *)gField + 9) == 0) {
+    } else if (gField->overFence == 0) {
         Runner_PlayRunMotion(arg0);
     }
 }
@@ -788,8 +792,8 @@ void Runner_UpdateStepOnMotion(u32 arg0) {
     if (arg0 < 4) {
         if (Play_GetScene() != 0) {
             u32 off = (u8)arg0 * 4;
-            if (*(void **)((u8 *)Play_GetScene() + off + 0xD0) != 0) {
-                switch (FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + off + 0xD0), 0, 2)) {
+            if (((PlayScene *)Play_GetScene())->runners[(u8)arg0] != 0) {
+                switch (FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[(u8)arg0]), 0, 2)) {
                 case 0x2A7:
                 case 0x2AB:
                 case 0x2AF:
@@ -823,13 +827,13 @@ void Runner_UpdateStepOnMotion(u32 arg0) {
 /* Keeps the running movement of a runner going. */
 void Runner_UpdateRunMotion(s32 arg0) {
     s16 var;
-    if (++M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) > 5) {
-        M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) = 0;
+    if (++gField->runner[arg0].unk5F > 5) {
+        gField->runner[arg0].unk5F = 0;
     }
     var = gField->runner[arg0].flags;
     if (var >= 0 && (var & 4)) {
         Runner_PlayWalkOffMotion(arg0);
-    } else if (*((s8 *)gField + 9) == 0) {
+    } else if (gField->overFence == 0) {
         Runner_PlayRunMotion(arg0);
     }
 }
@@ -1008,7 +1012,7 @@ void Fielder_SnapLookToBall(s32 arg0, f32 arg1, f32 arg2) {
     }
     CLAMP_33D420(d)
     field_33BB5C->fielder[arg0].look = d + 180;
-    field_33BB5C->fielder[arg0].head = M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6);
+    field_33BB5C->fielder[arg0].head = gField->fielder[arg0].look;
     field_33BB5C->fielder[arg0].tilt = field_33BB5C->fielder[arg0].tiltTo;
 }
 #pragma fp_contract reset
@@ -1017,12 +1021,12 @@ void Fielder_SnapLookToBall(s32 arg0, f32 arg1, f32 arg2) {
 #pragma dont_inline on
 /* The fielder looks towards where he is throwing. */
 void Fielder_LookAtThrowTarget(s32 arg0) {
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = Math_WrapWholeDegrees((s16)((M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x396) + 360 - gField->fielder[arg0].way) % 360) + 180);
+    gField->fielder[arg0].look = Math_WrapWholeDegrees((s16)((gField->fielder[arg0].unkE6 + 360 - gField->fielder[arg0].way) % 360) + 180);
     if (gField->fielder[arg0].look > 225) {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 225;
+        gField->fielder[arg0].look = 225;
     }
     if (gField->fielder[arg0].look < 135) {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 135;
+        gField->fielder[arg0].look = 135;
     }
 }
 
@@ -1173,12 +1177,12 @@ void Fielder_PlayStandMotion(s32 arg0) {
     now = Fielder_GetMotion(arg0);
     me = arg0 + 1;
     ready = 0;
-    if (G_33E0F4(0x3204, u8) == me && Fielder_WillBallPassNear(arg0) != 0
-        && (G_33E0F4(0x31FE, u8) != 0 || G_33E0F4(2, u16) + 18 >= gMatch->lowFrame) && Fielder_IsThrowForHim(arg0) != 0) {
+    if (gField->chosen == me && Fielder_WillBallPassNear(arg0) != 0
+        && (gField->bounces != 0 || gField->time + 18 >= gMatch->lowFrame) && Fielder_IsThrowForHim(arg0) != 0) {
         ready = 1;
     }
-    if (G_33E0F4(0x3201, u8) == 0 && G_33E0F4(0x3202, u8) == 0 && G_33E0F4(6, s16) == 0 && G_33E0F4(8, u8) == 0 && G_33E0F4(0x3200, u8) == 0
-        && G_33E0F4(2, u16) < 10 && !(F_33E0F4(0x399, u8) & 1) && Defense_IsInfielder(arg0) != 0) {
+    if (gField->held == 0 && gField->thrown == 0 && gField->fairMark == 0 && gField->foul == 0 && gField->outOfField == 0
+        && gField->time < 10 && !(F_33E0F4(0x399, u8) & 1) && Defense_IsInfielder(arg0) != 0) {
         if (!(F_33E0F4(0x399, u8) & 1)) {
             if (Play_GetScene() != 0) {
                 PlayScene_SetReadyMotion(Play_GetScene(), arg0);
@@ -1190,10 +1194,10 @@ void Fielder_PlayStandMotion(s32 arg0) {
         }
         return;
     }
-    if (gMatch->play == 1 && G_33E0F4(0x3205, s8) == 2 && G_33E0F4(0x3201, u8) == 0
-        && Math_GetDistance(F_33E0F4(0x2C8, f32), F_33E0F4(0x2CC, f32), 0.0f, -18.4f) < 2.0f
-        && Math_GetDistance(G_33E0F4(0x418, f32), G_33E0F4(0x41C, f32), 0.0f, 0.0f) < 4.0f && G_33E0F4(0x3209, u8) == 2 && G_33E0F4(0x1CC, u32) == 1
-        && (F_33E0F4(0x2E2, u16) <= 90 || (F_33E0F4(0x2E2, u16) >= 270 && field_33BB5C->fielder[arg0].way <= 360)) && arg0 == 0) {
+    if (gMatch->play == 1 && gField->throwTarget == 2 && gField->held == 0
+        && Math_GetDistance(gField->fielder[arg0].x, gField->fielder[arg0].z, 0.0f, -18.4f) < 2.0f
+        && Math_GetDistance(gField->fielder[1].x, gField->fielder[1].z, 0.0f, 0.0f) < 4.0f && gField->lastHolder == 2 && gField->throwCount == 1
+        && (gField->fielder[arg0].way <= 90 || (F_33E0F4(0x2E2, u16) >= 270 && field_33BB5C->fielder[arg0].way <= 360)) && arg0 == 0) {
         if (Play_GetScene() != 0) {
             PlayScene_SetPitcherDuckMotion(Play_GetScene(), arg0);
         }
@@ -1202,7 +1206,7 @@ void Fielder_PlayStandMotion(s32 arg0) {
         }
         return;
     }
-    if (G_33E0F4(0x3201, u8) == 0 && G_33E0F4(0x3204, u8) == me && G_33E0F4(0x3200, u8) == 0 && F_33E0F4(0x3A8, u16) < 11 && ready != 0) {
+    if (gField->held == 0 && gField->chosen == me && gField->outOfField == 0 && gField->fielder[arg0].reachPoint < 11 && ready != 0) {
         if (Play_GetScene() != 0) {
             Fielder_PlayCatchMotion(arg0, 1, 0);
         }
@@ -1212,15 +1216,15 @@ void Fielder_PlayStandMotion(s32 arg0) {
         }
         return;
     }
-    if (G_33E0F4(0x3201, u8) == 0 && G_33E0F4(0x3202, u8) == 0 && G_33E0F4(0x3200, u8) == 0 && G_33E0F4(0x31FF, u8) == 0 && G_33E0F4(8, u8) == 0
-        && F_33E0F4(0x3A8, u16) < 30) {
-        if (F_33E0F4(0x3B4, f32) > 0.5f && M2C_FIELD(gAtBat, s16 *, 0x3767E) > 20 && G_33E0F4(0x31FE, u8) == 0) {
-            if (M2C_FIELD(gAtBat, s16 *, 0x3767E) > 25) {
+    if (gField->held == 0 && gField->thrown == 0 && gField->outOfField == 0 && gField->hitFence == 0 && gField->foul == 0
+        && gField->fielder[arg0].reachPoint < 30) {
+        if (gField->fielder[arg0].catchY > 0.5f && ((AtBatState *)gAtBat)->hitLift > 20 && gField->bounces == 0) {
+            if (((AtBatState *)gAtBat)->hitLift > 25) {
                 PLAY_33E0F4(0x73)
             } else {
                 PLAY_33E0F4(0x72)
             }
-        } else if (F_33E0F4(0x3B4, f32) > 0.5f) {
+        } else if (gField->fielder[arg0].catchY > 0.5f) {
             PLAY_33E0F4(0x5F)
         } else {
             PLAY_33E0F4(0x14)
@@ -1231,13 +1235,13 @@ void Fielder_PlayStandMotion(s32 arg0) {
         return;
     }
     if (now - 0x238 > 1 && now - 0x246 > 1 && now != 0xCC && Fielder_IsInRelayMotion(arg0) == 0) {
-        if (G_33E0F4(0x3208, u8) == me && G_33E0F4(0xD, u8) == 0 && Bases_HasRunnerInPlay() != 0) {
+        if (gField->holder == me && gField->inningOver == 0 && Bases_HasRunnerInPlay() != 0) {
             if (now - 0x177 <= 1) {
                 PLAY_33E0F4(0xCC)
             } else {
                 PLAY_33E0F4(0x11)
             }
-        } else if (F_33E0F4(0x2F3, s8) > 0 || G_33E0F4(0x3204, u8) == me || Bases_HasRunnerInPlay() != 0) {
+        } else if (gField->fielder[arg0].base > 0 || gField->chosen == me || Bases_HasRunnerInPlay() != 0) {
             PLAY_33E0F4(0x12)
         } else {
             PLAY_33E0F4(0x13)
@@ -1255,8 +1259,8 @@ void Pitcher_PlayHomeRunReaction(s32 arg0) {
     s32 f = Play_GetHomeRunKind();
     if (v - 0x2FC > 1) {
         if (f & 0x60) {
-            M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E0) = 0;
-            M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E2) = 0;
+            gField->fielder[arg0].goal = 0;
+            gField->fielder[arg0].way = 0;
             gField->fielder[arg0].dir = 0;
             if (Play_GetScene() != 0) {
                 PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x2FC);
@@ -1433,7 +1437,7 @@ void Fielder_PlayGetUpFromSlide(u8 arg0) {
     extern void *Play_GetScene(void);
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     if (arg0 < 9 && Play_GetScene() != 0) {
-        u32 r = FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + arg0 * 4 + 0xF0), 0, 2);
+        u32 r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[arg0]), 0, 2);
         if (r - 0x200 <= 5) {
             if (Bases_HasRunnerInPlay() == 0) {
                 if (arg0 + 1 == gField->holder) {
@@ -1467,9 +1471,9 @@ void Fielder_PlayGetUpMotion(s32 arg0) {
         switch (Fielder_GetMotion(arg0)) {
         case 0xA8: case 0xA9: case 0xAA: case 0xAB: case 0xAC: case 0xAD:
             if (gCurrentFielder->flags & 0x20) {
-                M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E2) = Math_WrapWholeDegrees(gField->fielder[arg0].way + 0x5A);
+                gField->fielder[arg0].way = Math_WrapWholeDegrees(gField->fielder[arg0].way + 0x5A);
             } else {
-                M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E2) = Math_WrapWholeDegrees(gField->fielder[arg0].way - 0x5A);
+                gField->fielder[arg0].way = Math_WrapWholeDegrees(gField->fielder[arg0].way - 0x5A);
             }
             if (Bases_HasRunnerInPlay() == 0) {
                 if (arg0 + 1 == gField->holder) {
@@ -1495,9 +1499,9 @@ void Fielder_PlayGetUpMotion(s32 arg0) {
             break;
         case 0xAE: case 0xAF: case 0xB0: case 0xB1: case 0xB2: case 0xB3:
             if (gCurrentFielder->flags & 0x20) {
-                M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E2) = Math_WrapWholeDegrees(gField->fielder[arg0].way - 0x5A);
+                gField->fielder[arg0].way = Math_WrapWholeDegrees(gField->fielder[arg0].way - 0x5A);
             } else {
-                M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E2) = Math_WrapWholeDegrees(gField->fielder[arg0].way + 0x5A);
+                gField->fielder[arg0].way = Math_WrapWholeDegrees(gField->fielder[arg0].way + 0x5A);
             }
             if (Bases_HasRunnerInPlay() == 0) {
                 if (arg0 + 1 == gField->holder) {
@@ -1597,9 +1601,9 @@ void Fielder_PlayGetUpAfterWall(s32 arg0) {
         switch (Fielder_GetMotion(arg0)) {
         case 0xA8: case 0xA9: case 0xAA: case 0xAB: case 0xAC: case 0xAD:
             if (gCurrentFielder->flags & 0x20) {
-                M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E2) = Math_WrapWholeDegrees(gField->fielder[arg0].way + 0x5A);
+                gField->fielder[arg0].way = Math_WrapWholeDegrees(gField->fielder[arg0].way + 0x5A);
             } else {
-                M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E2) = Math_WrapWholeDegrees(gField->fielder[arg0].way - 0x5A);
+                gField->fielder[arg0].way = Math_WrapWholeDegrees(gField->fielder[arg0].way - 0x5A);
             }
             if (Bases_HasRunnerInPlay() == 0) {
                 if (arg0 + 1 == gField->holder) {
@@ -1625,9 +1629,9 @@ void Fielder_PlayGetUpAfterWall(s32 arg0) {
             break;
         case 0xAE: case 0xAF: case 0xB0: case 0xB1: case 0xB2: case 0xB3:
             if (gCurrentFielder->flags & 0x20) {
-                M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E2) = Math_WrapWholeDegrees(gField->fielder[arg0].way - 0x5A);
+                gField->fielder[arg0].way = Math_WrapWholeDegrees(gField->fielder[arg0].way - 0x5A);
             } else {
-                M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E2) = Math_WrapWholeDegrees(gField->fielder[arg0].way + 0x5A);
+                gField->fielder[arg0].way = Math_WrapWholeDegrees(gField->fielder[arg0].way + 0x5A);
             }
             if (Bases_HasRunnerInPlay() == 0) {
                 if (arg0 + 1 == gField->holder) {
@@ -1764,7 +1768,7 @@ static inline f32 throwSpeed_33F8D8(s32 arg0, u8 n, f32 dist) {
     i = 0;
     d = dist;
     for (; i < n; i++) {
-        if (gMatch->unk60 != 0) {
+        if (gMatch->pickoff != 0) {
             sum += (lbl_1_data_131B1C + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[i];
         } else {
             sum += (lbl_1_data_131AF8 + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[i];
@@ -1835,7 +1839,7 @@ void Fielder_PlayFakeThrowMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x27B);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 /* The infielder fakes a throw once more. */
@@ -1843,7 +1847,7 @@ void Fielder_RepeatFakeThrowMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x27D);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 #pragma function_align 4
 /* Starts the movement of a throw after having faked one. */
@@ -1885,7 +1889,7 @@ void Fielder_StartRunningFakeMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderPartMotion(Play_GetScene(), arg0, 0x281, 0, 0, 0);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 /* Keeps the arm up while the fielder runs faking a throw. */
@@ -1908,7 +1912,7 @@ void Fielder_UpdateRunningFakeMotion(s32 arg0) {
         if (Play_GetScene() != 0) {
             PlayScene_SetFielderPartMotion(Play_GetScene(), arg0, v, 0, 0, 0);
         }
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+        gField->fielder[arg0].look = 0xB4;
     }
 }
 /* The running fielder fakes a throw once more. */
@@ -1920,7 +1924,7 @@ void Fielder_RepeatRunningFakeMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderPartMotion(Play_GetScene(), arg0, 0x287, 0, 0, 0);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 extern f32 Math_GetDistanceSquared(f32, f32, f32, f32);
@@ -1930,7 +1934,7 @@ void Fielder_PlayReceiveMotion(s32 arg0) {
     u8 *game = (u8 *)gField;
     u8 *p = game + off;
 
-    if (Math_GetDistanceSquared(*(f32 *)(p + 0x2C8), *(f32 *)(p + 0x2CC), *(f32 *)(game + 0x3210), *(f32 *)(game + 0x3214)) < 100.0f) {
+    if (Math_GetDistanceSquared(*(f32 *)(p + 0x2C8), *(f32 *)(p + 0x2CC), ((FieldPlay *)game)->ballX, ((FieldPlay *)game)->ballZ) < 100.0f) {
         Fielder_PlayCatchMotion(arg0, 1, 0);
         if (QuickPlay_IsActive() != 0) {
             MiniMatch_PlayMovement(0, arg0, 11);
@@ -1940,14 +1944,14 @@ void Fielder_PlayReceiveMotion(s32 arg0) {
     }
     game = (u8 *)gField;
     p = game + off;
-    if (*(s8 *)(p + 0x2F3) != 0 || game[0x3209] < 7) {
+    if (*(s8 *)(p + 0x2F3) != 0 || ((FieldPlay *)game)->lastHolder < 7) {
         Fielder_PlayStandMotion(arg0);
         return;
     }
     if ((u32)Fielder_GetMotion(arg0) != 0x309 && Play_GetScene() != 0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x308);
     }
-    *(s16 *)((u8 *)gField + off + 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 /* The fielder holds up the glove, ready to catch. */
@@ -1956,7 +1960,7 @@ void Fielder_PlayCatchReadyMotion(u8 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 0xB);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 /* The man at the base stretches towards a throw that is on its way. */
@@ -1975,7 +1979,7 @@ u8 Fielder_ShouldStretch(s32 arg0) {
     s32 flag = 0;
     if (Play_IsLongInfieldThrow() != 0
         && (u8)((u8)gField->runner[0].from - 1) <= 1
-        && (s32)M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x2F3) == 1
+        && (s32)gField->fielder[arg0].base == 1
         && gField->throwsCaught <= 2) {
         r = 0;
         if (Play_GetScene() != 0) {
@@ -1993,8 +1997,8 @@ u8 Fielder_ShouldStretch(s32 arg0) {
 #pragma dont_inline on
 /* The fielder running away from home catches a fly over his shoulder. */
 void Fielder_PlayOverShoulderCatch(s32 arg0) {
-    if ((M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x2EA) >= 4 && !(field_33BB5C->fielder[arg0].flags & 0x20))
-        || (M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x2EA) < 4 && (field_33BB5C->fielder[arg0].flags & 0x20))) {
+    if ((gField->fielder[arg0].headDir >= 4 && !(field_33BB5C->fielder[arg0].flags & 0x20))
+        || (gField->fielder[arg0].headDir < 4 && (field_33BB5C->fielder[arg0].flags & 0x20))) {
         if (Play_GetScene() != 0) {
             PlayScene_SetCatchMotion(Play_GetScene(), arg0);
         }
@@ -2025,7 +2029,7 @@ void Fielder_PlayLowMissArmSideMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 7);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 /* The fielder misses a low ball on the side of his glove. */
@@ -2036,7 +2040,7 @@ void Fielder_PlayLowMissGloveSideMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 7);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 /* The fielder with the ball on his base puts down the glove to tag the runner coming. */
@@ -2054,7 +2058,7 @@ void Fielder_PlayTagPoseMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 8);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 /* The fielder catches a low ball in front of him. */
@@ -2063,7 +2067,7 @@ void Fielder_PlayLowCatchMotion(u8 arg0) {
     s32 flag = 0;
     if (Play_IsLongInfieldThrow() != 0
         && (u8)((u8)gField->runner[0].from - 1) <= 1
-        && (s32)M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x2F3) == 1
+        && (s32)gField->fielder[arg0].base == 1
         && gField->throwsCaught <= 2) {
         r = 0;
         if (Play_GetScene() != 0) {
@@ -2085,7 +2089,7 @@ void Fielder_PlayLowCatchMotion(u8 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 8);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 /* The fielder catches a low ball on the side of his throwing hand. */
@@ -2097,9 +2101,9 @@ void Fielder_PlayLowCatchArmSideMotion(s32 arg0) {
         MiniMatch_PlayMovement(0, arg0, 8);
     }
     if (gField->fielder[arg0].flags & 0x20) {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xE1;
+        gField->fielder[arg0].look = 0xE1;
     } else {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0x87;
+        gField->fielder[arg0].look = 0x87;
     }
 }
 
@@ -2112,9 +2116,9 @@ void Fielder_PlayLowCatchGloveSideMotion(s32 arg0) {
         MiniMatch_PlayMovement(0, arg0, 8);
     }
     if (gField->fielder[arg0].flags & 0x20) {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0x87;
+        gField->fielder[arg0].look = 0x87;
     } else {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xE1;
+        gField->fielder[arg0].look = 0xE1;
     }
 }
 
@@ -2124,7 +2128,7 @@ void Fielder_PlayHighCatchMotion(u8 arg0) {
     s32 flag = 0;
     if (Play_IsLongInfieldThrow() != 0
         && (u8)((u8)gField->runner[0].from - 1) <= 1
-        && (s32)M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x2F3) == 1
+        && (s32)gField->fielder[arg0].base == 1
         && gField->throwsCaught <= 2) {
         r = 0;
         if (Play_GetScene() != 0) {
@@ -2146,11 +2150,11 @@ void Fielder_PlayHighCatchMotion(u8 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 10);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
     if ((s32)gField->unk22 != 0 && (s32)gField->throwsCaught == 0) {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2EC) = 0x2D;
+        gField->fielder[arg0].tiltTo = 0x2D;
     } else {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2EC) = 0;
+        gField->fielder[arg0].tiltTo = 0;
     }
 }
 
@@ -2163,9 +2167,9 @@ void Fielder_PlayHighCatchArmSideMotion(u8 arg0) {
         MiniMatch_PlayMovement(0, arg0, 0xA);
     }
     if (gField->fielder[arg0].flags & 0x20) {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xE1;
+        gField->fielder[arg0].look = 0xE1;
     } else {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0x87;
+        gField->fielder[arg0].look = 0x87;
     }
     if (gField->unk22 != 0 && gField->throwsCaught == 0) {
         gField->fielder[arg0].tiltTo = 0x2D;
@@ -2183,9 +2187,9 @@ void Fielder_PlayHighCatchGloveSideMotion(u8 arg0) {
         MiniMatch_PlayMovement(0, arg0, 10);
     }
     if (gField->fielder[arg0].flags & 0x20) {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0x87;
+        gField->fielder[arg0].look = 0x87;
     } else {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xE1;
+        gField->fielder[arg0].look = 0xE1;
     }
     if (gField->unk22 != 0 && gField->throwsCaught == 0) {
         gField->fielder[arg0].tiltTo = 0x2D;
@@ -2202,7 +2206,7 @@ void Fielder_PlayMidMissMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 9);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 /* The fielder misses a ball at body height on the side of his throwing hand. */
@@ -2213,7 +2217,7 @@ void Fielder_PlayMidMissArmSideMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 9);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 /* The fielder misses a ball at body height on the side of his glove. */
@@ -2224,7 +2228,7 @@ void Fielder_PlayMidMissGloveSideMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 9);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 /* Under a fly about to fall, the fielder puts his glove where the ball will come. */
@@ -2246,7 +2250,7 @@ void Fielder_PlayFlyWaitMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 9);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 extern void PlayScene_SetHighGloveMotion(void *, s32);
@@ -2258,7 +2262,7 @@ void Fielder_PlayGloveUpMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 9);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 extern void PlayScene_SetHighGloveArmSide(void *, s32);
@@ -2270,7 +2274,7 @@ void Fielder_PlayHighMissArmSideMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 9);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 extern void PlayScene_SetHighGloveGloveSide(void *, s32);
@@ -2282,7 +2286,7 @@ void Fielder_PlayHighMissGloveSideMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 9);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 /* The fielder catches a throw. */
@@ -2301,7 +2305,7 @@ void Fielder_PlayCampMotion(u8 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 0xD);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 /* The outfielder climbs the wall, by the height of the wall. */
@@ -2319,9 +2323,9 @@ void Fielder_PlayWallClimbMotion(s32 arg0) {
         }
     }
     if (gField->fielder[arg0].flags & 0x20) {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0x2D;
+        gField->fielder[arg0].look = 0x2D;
     } else {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0x13B;
+        gField->fielder[arg0].look = 0x13B;
     }
 }
 
@@ -2413,7 +2417,7 @@ void Fielder_PlayJumpFromWallMotion(s32 arg0) {
         PlayScene_ClearBallInGlove(Play_GetScene());
     }
     if (Fielder_GetWallHeightClass(arg0) == 2) {
-        kinds = (u8 *)gField + 0x3B8;
+        kinds = gField->fielder[0].unk108;
         switch (kinds[arg0 * 0x150]) {
         case 1:
         case 2:
@@ -2436,7 +2440,7 @@ void Fielder_PlayJumpFromWallMotion(s32 arg0) {
             break;
         }
     } else {
-        kinds = (u8 *)gField + 0x3B8;
+        kinds = gField->fielder[0].unk108;
         switch (kinds[arg0 * 0x150]) {
         case 1:
         case 2:
@@ -2660,8 +2664,8 @@ void Fielder_PlayJumpCatchMotion(s32 arg0) {
     }
     if (Play_GetScene() != 0) {
         u32 off = (u8)arg0 * 4;
-        if (*(void **)((u8 *)Play_GetScene() + off + 0xF0) != 0) {
-            switch (FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + off + 0xF0), 0, 2)) {
+        if (((PlayScene *)Play_GetScene())->fielders[(u8)arg0] != 0) {
+            switch (FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)arg0]), 0, 2)) {
             case 0x1C9 ... 0x1DA:
             case 0x1DC ... 0x1DE:
             case 0x22B ... 0x233:
@@ -2703,9 +2707,9 @@ void Fielder_PlayJumpCatchMotion(s32 arg0) {
 void Fielder_PlayDiveMotion(s32 arg0) {
     s32 facing;
     u8 kind = Fielder_GetBallSide(arg0);
-    s16 near = Math_GetEighth(Math_WrapWholeDegrees((s16)gField->ballWay - M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E2)));
+    s16 near = Math_GetEighth(Math_WrapWholeDegrees((s16)gField->ballWay - (s16)gField->fielder[arg0].way));
     facing = Fielder_IsBallOnGloveSide(arg0);
-    if (M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x384) == 1) {
+    if (gField->fielder[arg0].catching == 1) {
         if (facing != 0) {
             if (near < 3 || near > 5) {
                 if (Play_GetScene() != 0) {
@@ -2928,8 +2932,8 @@ void Fielder_PlayCatchInSlideMotion(s32 arg0) {
     extern FieldPlay *gField;
     if (Play_GetScene() != 0) {
         PlayScene_MarkBallInGlove(Play_GetScene(), arg0);
-        if (*(s32 *)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0) != 0) {
-            FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0), 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[(u8)arg0] != 0) {
+            FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)arg0]), 0, 2);
             if (Fielder_IsInDiveMotion(arg0) == 0 && Fielder_IsRisingFromDive(arg0) == 0) {
                 switch (Fielder_GetBallSide(arg0)) {
                 case 1:
@@ -2958,7 +2962,7 @@ void Fielder_PlayCatchInSlideMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 0xE);
     }
-    *(s16 *)((u8 *)gField + arg0 * 0x150 + 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 extern void Fielder_PlayDiveMotion(s32);
@@ -2980,8 +2984,8 @@ void Fielder_PlayDiveCatchMotion(s32 arg0) {
         PlayScene_MarkBallInGlove(Play_GetScene(), arg0);
     }
     if (Play_GetScene() != 0) {
-        if (*(s32 *)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0) != 0) {
-            FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0), 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[(u8)arg0] != 0) {
+            FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)arg0]), 0, 2);
             if (Fielder_IsInDiveMotion(arg0) == 0 && Fielder_IsRisingFromDive(arg0) == 0) {
                 Fielder_PlayDiveMotion(arg0);
             }
@@ -2990,7 +2994,7 @@ void Fielder_PlayDiveCatchMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 0xF);
     }
-    *(s16 *)((u8 *)gField + arg0 * 0x150 + 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 /* The fielder run over by a runner falls holding the ball. */
@@ -3001,7 +3005,7 @@ void Fielder_PlayKnockedDownWithBall(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetKnockedDownMotion(Play_GetScene(), arg0);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 /* The fielder run over by a runner falls without the ball. */
@@ -3010,7 +3014,7 @@ void Fielder_PlayKnockedDownMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetKnockedDownMotion(Play_GetScene(), arg0);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
 }
 
 /* The catcher stands firm against the runner who crashes into him. */
@@ -3019,9 +3023,9 @@ void Fielder_PlayBlockHomeMotion(s32 arg0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x10D);
     }
     if (gField->fielder[arg0].flags & 0x20) {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0x87;
+        gField->fielder[arg0].look = 0x87;
     } else {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xE1;
+        gField->fielder[arg0].look = 0xE1;
     }
 }
 
@@ -3034,8 +3038,8 @@ extern void PlayScene_SetStillTagMotion(void *, u8);
 void Fielder_PlayTagReachMotion(u8 arg0) {
     u8 *p = (u8 *)gField;
     s32 offset = arg0 * 0x150;
-    s16 flags = M2C_FIELD(p, s16 *, 0x2262) | M2C_FIELD(p, s16 *, 0x230E) | M2C_FIELD(p, s16 *, 0x23BA) | M2C_FIELD(p, s16 *, 0x2466);
-    if (M2C_FIELD(p + offset, s8 *, 0x2F3) > 0 && (flags & 0x1000)) {
+    s16 flags = ((FieldPlay *)p)->runner[0].flags | ((FieldPlay *)p)->runner[1].flags | ((FieldPlay *)p)->runner[2].flags | ((FieldPlay *)p)->runner[3].flags;
+    if (((FieldPlay *)p)->fielder[arg0].base > 0 && (flags & 0x1000)) {
         if (Play_GetScene() != 0) {
             PlayScene_SetTagAtBaseMotion(Play_GetScene(), arg0);
         }
@@ -3082,7 +3086,7 @@ void Fielder_PlayWallReadyMotion(u8 arg0) {
     M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2EC) = 0;
     gField->fielder[arg0].tilt = 0;
     if (Fielder_GetWallHeightClass(arg0) == 2) {
-        kinds = (u8 *)gField + 0x3B8;
+        kinds = gField->fielder[0].unk108;
         switch (kinds[arg0 * 0x150]) {
         case 1:
         case 2:
@@ -3105,7 +3109,7 @@ void Fielder_PlayWallReadyMotion(u8 arg0) {
             break;
         }
     } else {
-        kinds = (u8 *)gField + 0x3B8;
+        kinds = gField->fielder[0].unk108;
         switch (kinds[arg0 * 0x150]) {
         case 1:
         case 2:
@@ -3195,16 +3199,16 @@ static inline s32 atMost_3431F8(s32 v, s32 hi) {
 /* The fielder runs, with or without the ball, by his pace. */
 void Fielder_PlayPlainRunMotion(s32 arg0) {
     u8 kind = Fielder_GetRunPace(arg0);
-    if (Play_GetScene() != 0 && *(void **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0) != 0) {
+    if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[(u8)arg0] != 0) {
     if (gField->holder == arg0 + 1) {
         u8 to = Math_GetEighthTo(gField->fielder[arg0].x, field_33BB5C->fielder[arg0].z, 19.4f, -19.4f);
-        s32 turn = (to + 8 - ((u8 (*)[336])((u8 *)gField + 0x2E4))[arg0][0] ) & 7;
+        s32 turn = (to + 8 - gField->fielder[arg0].dir ) & 7;
         s32 ahead = 0;
         if (((s8)turn >= 0 && turn <= 1) || turn == 7) {
             ahead = 1;
         }
         if ((u32)arg0 == 2 && gField->runner[0].from == 1 && ahead != 0 && !(gCurrentFielder->flags & 0x20)
-            && Math_GetDistanceSquared(((f32 (*)[84])((u8 *)gField + 0x2C8))[arg0][0] , gField->fielder[arg0].z, 19.4f, -19.4f) < 25.0f && gField->runner[0].distFromBase < 18.0f) {
+            && Math_GetDistanceSquared(gField->fielder[arg0].x , gField->fielder[arg0].z, 19.4f, -19.4f) < 25.0f && gField->runner[0].distFromBase < 18.0f) {
             PlayScene_SetRunToFirstMotion(Play_GetScene(), arg0);
             return;
         }
@@ -3289,8 +3293,8 @@ void Fielder_PlayRunMotion(s32 arg0) {
     }
     if (Play_GetScene() != 0) {
         u32 off = (u8)arg0 * 4;
-        if (*(void **)((u8 *)Play_GetScene() + off + 0xF0) != 0) {
-            FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + off + 0xF0), 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[(u8)arg0] != 0) {
+            FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)arg0]), 0, 2);
             Fielder_GetGoalTurn(arg0);
             kind = Fielder_GetRunPace(arg0);
             if (gField->held == 0 && gField->fielder[arg0].reach < 4.0f && gMatch->phase != 0 && gField->outOfField == 0
@@ -3308,8 +3312,8 @@ void Fielder_PlayRunMotion(s32 arg0) {
                 }
                 if (gField->ballVy < 0.0f) {
                     gField->unk23 = 1;
-                    if (gField->bounces == 0 && gField->throwsCaught == 0 && isSide_34349C(M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x2EA))) {
-                        if ((M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x2EA) >= 4 && !(field_33BB5C->fielder[arg0].flags & 0x20)) || M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x2EA) < 4) {
+                    if (gField->bounces == 0 && gField->throwsCaught == 0 && isSide_34349C(gField->fielder[arg0].headDir)) {
+                        if ((gField->fielder[arg0].headDir >= 4 && !(field_33BB5C->fielder[arg0].flags & 0x20)) || gField->fielder[arg0].headDir < 4) {
                             Fielder_PlayCatchMotion(arg0, 1, 0);
                             return;
                         }
@@ -3320,7 +3324,7 @@ void Fielder_PlayRunMotion(s32 arg0) {
                     return;
                 }
             }
-            if (gField->holder == me && gField->holder < 7 && gField->inningOver == 0 && M2C_FIELD(((void *)gField), s32 *, 0x40) != 0) {
+            if (gField->holder == me && gField->holder < 7 && gField->inningOver == 0 && gField->lead != 0) {
                 if (Play_GetScene() != 0) {
                     ;
                     PlayScene_SetFielderPartMotion(Play_GetScene(), arg0, Fielder_GetRunMotion(arg0), 0, 0, 1);
@@ -3512,13 +3516,13 @@ static inline BOOL isKind1Or7(u8 kind) {
 /* The running fielder juggles a fly ball he is about to drop. */
 void Fielder_PlayBobbleRunMotion(s32 arg0) {
     u8 *base = (u8 *)gField;
-    if (M2C_FIELD(base + arg0 * 0x150, u8 *, 0x332) > 1) {
+    if (((FieldPlay *)base)->fielder[arg0].gait > 1) {
         if (Play_GetScene() != 0) {
             PlayScene_SetHolderFastRunMotion(Play_GetScene(), arg0);
         }
-    } else if (base[0x23] != 0) {
-        if (base[0xB0] == 0 && base[0x22] != 0 && isKind1Or7(M2C_FIELD(base + arg0 * 0x150, u8 *, 0x2EA))) {
-            u8 k = M2C_FIELD(base + arg0 * 0x150, u8 *, 0x2EA);
+    } else if (((FieldPlay *)base)->unk23 != 0) {
+        if (((FieldPlay *)base)->throwsCaught == 0 && ((FieldPlay *)base)->unk22 != 0 && isKind1Or7(((FieldPlay *)base)->fielder[arg0].headDir)) {
+            u8 k = ((FieldPlay *)base)->fielder[arg0].headDir;
             if ((k >= 4 && (gField->fielder[arg0].flags & 0x20) == 0) ||
                 (k < 4 && (gField->fielder[arg0].flags & 0x20) != 0)) {
                 if (Play_GetScene() != 0) {
@@ -3593,8 +3597,8 @@ void *Fielder_PlayShortTossMotion(u8 arg0) {
 void Fielder_PlayRunningFlipMotion(s32 arg0) {
     Fielder_LookAhead();
     gField->fielder[arg0].step2 = 0;
-    field_33BB5C->fielder[arg0].pace2 = (lbl_1_data_131AD4 + lbl_1_data_126AB8[ M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x308)] * 5)[ ((u8 (*)[336])((u8 *)gField + 0x33B))[arg0][0] ];
-    switch (((u8 (*)[336])((u8 *)gField + 0x38F))[arg0][0] ) {
+    field_33BB5C->fielder[arg0].pace2 = (lbl_1_data_131AD4 + lbl_1_data_126AB8[ gField->fielder[arg0].fielding] * 5)[ gField->fielder[arg0].step2 ];
+    switch (gField->fielder[arg0].throwSide ) {
     case 0:
         if (Play_GetScene() != 0) {
             PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x13A);
@@ -3815,7 +3819,7 @@ void Fielder_PlayThrowOverRunnerMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
-    if (gMatch->unk60 != 0) {
+    if (gMatch->pickoff != 0) {
         gField->fielder[arg0].pace2 = (lbl_1_data_131B1C + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[gField->fielder[arg0].step2];
     } else {
         gField->fielder[arg0].pace2 = (lbl_1_data_131AF8 + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[gField->fielder[arg0].step2];
@@ -3832,7 +3836,7 @@ void Fielder_PlayChargingThrowMotion(u8 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
-    if (gMatch->unk60 != 0) {
+    if (gMatch->pickoff != 0) {
         gField->fielder[arg0].pace2 = (lbl_1_data_131B1C + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[gField->fielder[arg0].step2];
     } else {
         gField->fielder[arg0].pace2 = (lbl_1_data_131AF8 + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[gField->fielder[arg0].step2];
@@ -3849,7 +3853,7 @@ void Fielder_PlayLongQuickThrowMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
-    if (gMatch->unk60 != 0) {
+    if (gMatch->pickoff != 0) {
         gField->fielder[arg0].pace2 = (lbl_1_data_131B1C + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[gField->fielder[arg0].step2];
     } else {
         gField->fielder[arg0].pace2 = (lbl_1_data_131AF8 + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[gField->fielder[arg0].step2];
@@ -3866,7 +3870,7 @@ static inline s32 above_345914(u16 v, u16 lo) {
 /* Starts the movement of a throw made before getting up from a dive. */
 void Fielder_PlayGroundThrowMotion(s32 arg0, s32 arg1) {
     u32 id;
-    u16 way = M2C_FIELD((u8 *)gField + arg0 * 0x150, u16 *, 0x390);
+    u16 way = gField->fielder[arg0].unkE0;
     field_33BB5C->fielder[arg0].step2 = 0;
     if (way < 46 || way > 314) {
         id = 0x275;
@@ -3927,7 +3931,7 @@ void Fielder_PlayQuickThrowMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
-    if (gMatch->unk60 != 0) {
+    if (gMatch->pickoff != 0) {
         gField->fielder[arg0].pace2 = (lbl_1_data_131B1C + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[gField->fielder[arg0].step2];
     } else {
         gField->fielder[arg0].pace2 = (lbl_1_data_131AF8 + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[gField->fielder[arg0].step2];
@@ -3967,7 +3971,7 @@ static inline f32 speed_345FF8(s32 arg0, u8 n, f32 dist) {
     i = 0;
     d = dist;
     for (; i < n; i++) {
-        if (gMatch->unk60 != 0) {
+        if (gMatch->pickoff != 0) {
             sum += (lbl_1_data_131B1C + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[i];
         } else {
             sum += (lbl_1_data_131AF8 + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[i];
@@ -3988,26 +3992,26 @@ void Pitcher_PlayPickoffMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotionAt(Play_GetScene(), arg0, 0x129, 27, 0);
         gField->throwMotionSpeed = speed_345FF8(arg0, 4, 28.0f);
-        if (*(u8 **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0) != 0) {
+        if (((PlayScene *)Play_GetScene())->fielders[(u8)arg0] != 0) {
             Vec_345FF8 to;
             Vec_345FF8 *at;
             f32 turn, s, c;
             if (!(gField->fielder[arg0].flags & 0x20)) {
-                Model_SetSide(*(u8 **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0), 0);
-                Anim_SetMirrored(*(u8 **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0) + 0x250, 0);
+                Model_SetSide(((u8 *)((PlayScene *)Play_GetScene())->fielders[(u8)arg0]), 0);
+                Anim_SetMirrored((u8 *)&((PlayScene *)Play_GetScene())->fielders[(u8)arg0]->model.model.anim, 0);
             } else {
-                Model_SetSide(*(u8 **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0), 1);
-                Anim_SetMirrored(*(u8 **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0) + 0x250, 1);
+                Model_SetSide(((u8 *)((PlayScene *)Play_GetScene())->fielders[(u8)arg0]), 1);
+                Anim_SetMirrored((u8 *)&((PlayScene *)Play_GetScene())->fielders[(u8)arg0]->model.model.anim, 1);
             }
             PlayScene_TurnFielder(Play_GetScene(), arg0);
-            turn = Model_GetRotation(*(u8 **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0))[1];
+            turn = Model_GetRotation(((u8 *)((PlayScene *)Play_GetScene())->fielders[(u8)arg0]))[1];
             s = -5.0f * (f32)sin(turn);
             c = -10.0f * (f32)cos(turn);
             at = set_345FF8(&to, s + 10.26739f * gField->fielder[arg0].x, 10.26739f * (0.02f + gField->fielder[arg0].y), c + 10.26739f * gField->fielder[arg0].z);
-            Model_SetPosition(*(u8 **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0), at);
-            Anim_UpdateBlend(*(u8 **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0) + 0x250, 1);
+            Model_SetPosition(((u8 *)((PlayScene *)Play_GetScene())->fielders[(u8)arg0]), at);
+            Anim_UpdateBlend((u8 *)&((PlayScene *)Play_GetScene())->fielders[(u8)arg0]->model.model.anim, 1);
             PlayScene_PutBallInHand(Play_GetScene(), arg0, 0);
-            Anim_UpdateBlend(*(u8 **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0) + 0x250, 1);
+            Anim_UpdateBlend((u8 *)&((PlayScene *)Play_GetScene())->fielders[(u8)arg0]->model.model.anim, 1);
         }
     }
     if (QuickPlay_IsActive() != 0) {
@@ -4030,7 +4034,7 @@ void Fielder_PlayShortThrowMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
-    if (gMatch->unk60 != 0 && arg0 == 0) {
+    if (gMatch->pickoff != 0 && arg0 == 0) {
         gField->fielder[arg0].pace2 = (lbl_1_data_131B1C + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[gField->fielder[arg0].step2];
     } else {
         gField->fielder[arg0].pace2 = (lbl_1_data_131AF8 + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[gField->fielder[arg0].step2];
@@ -4186,12 +4190,12 @@ void Fielder_PlaySidewaysThrowMotion(s32 arg0) {
 
 /* Counts the poses of the throw to the stands. */
 u8 Fielder_StepStandsThrowPose(s32 arg0) {
-    if (M2C_FIELD((u8 *)gField + arg0 * (u32)0x150, u8 *, 0x33A) == 0) {
+    if (gField->fielder[arg0].pace2 == 0) {
         if (gField->fielder[arg0].step2 >= 4U) {
             return 0;
         }
         gField->fielder[arg0].step2 += 1;
-        if (gMatch->unk60 != 0) {
+        if (gMatch->pickoff != 0) {
             gField->fielder[arg0].pace2 = (lbl_1_data_131B1C + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[gField->fielder[arg0].step2];
         } else {
             gField->fielder[arg0].pace2 = (lbl_1_data_131AF8 + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[gField->fielder[arg0].step2];
@@ -4214,7 +4218,7 @@ void Fielder_PlayMediumThrowMotion(u8 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 3);
     }
-    if (gMatch->unk60 != 0) {
+    if (gMatch->pickoff != 0) {
         u8 *p = (u8 *)gField + arg0 * 0x150;
         p[0x33A] = (lbl_1_data_131BBC + lbl_1_data_126AB8[p[0x308]] * 7)[p[0x33B]];
     } else {
@@ -4263,7 +4267,7 @@ void Fielder_PlayDeepThrowMotion(u8 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 3);
     }
-    if (gMatch->unk60 != 0) {
+    if (gMatch->pickoff != 0) {
         gField->fielder[arg0].pace2 = (lbl_1_data_131C90 + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 8)[gField->fielder[arg0].step2];
     } else {
         gField->fielder[arg0].pace2 = (lbl_1_data_131C58 + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 8)[gField->fielder[arg0].step2];
@@ -4283,7 +4287,7 @@ void Coach_PlayIdleMotion(u8 arg0) {
 void Coach_PlayClosePlaySign(u8 arg0) {
     extern void *Play_GetScene(void);
     extern void PlayScene_SetCoachClosePlaySign(void *, s32);
-    M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) = 1;
+    gField->runner[arg0].unk5F = 1;
     if (Play_GetScene() != 0) {
         PlayScene_SetCoachClosePlaySign(Play_GetScene(), (u8)(arg0 - 5));
     }
@@ -4293,7 +4297,7 @@ void Coach_PlayClosePlaySign(u8 arg0) {
 void Coach_PlayWaveHomeSign(u8 arg0) {
     extern void *Play_GetScene(void);
     extern void PlayScene_SetCoachWaveHomeSign(void *, s32);
-    M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) = 1;
+    gField->runner[arg0].unk5F = 1;
     if (Play_GetScene() != 0) {
         PlayScene_SetCoachWaveHomeSign(Play_GetScene(), (u8)(arg0 - 5));
     }
@@ -4303,7 +4307,7 @@ void Coach_PlayWaveHomeSign(u8 arg0) {
 void Coach_PlayHomeRunSign(u8 arg0) {
     extern void *Play_GetScene(void);
     extern void PlayScene_SetCoachHomeRunSign(void *, s32);
-    M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) = 1;
+    gField->runner[arg0].unk5F = 1;
     if (Play_GetScene() != 0) {
         PlayScene_SetCoachHomeRunSign(Play_GetScene(), (u8)(arg0 - 5));
     }
@@ -4321,8 +4325,8 @@ void Umpire_PlayStandMotion(u32 arg0) {
     if (arg0 < 4) {
         if (Play_GetScene() != 0) {
             u32 off = (u8)arg0 * 4;
-            if (*(s32 *)((u8 *)Play_GetScene() + off + 0xE0) != 0) {
-                u32 r = FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + off + 0xE0), 0, 2);
+            if (((PlayScene *)Play_GetScene())->umpires[(u8)arg0] != 0) {
+                u32 r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->umpires[(u8)arg0]), 0, 2);
                 if (r == 0x2CF) {
                     PlayScene_SetUmpireMotion(Play_GetScene(), arg0, 0x2D3);
                 }
@@ -4389,8 +4393,8 @@ void Umpire_PlaySafeSign(u32 arg0) {
     if (arg0 < 4) {
         if (Play_GetScene() != 0) {
             u32 off = (u8)arg0 * 4;
-            if (*(s32 *)((u8 *)Play_GetScene() + off + 0xE0) != 0) {
-                u32 r = FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + off + 0xE0), 0, 2);
+            if (((PlayScene *)Play_GetScene())->umpires[(u8)arg0] != 0) {
+                u32 r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->umpires[(u8)arg0]), 0, 2);
                 if (r - 0x2CE <= 1) {
                     if (arg0 == 0) {
                         PlayScene_SetUmpireMotion(Play_GetScene(), arg0, 0x2D2);
@@ -4431,8 +4435,8 @@ void Umpire_PlayOutSign(u32 arg0) {
     if (arg0 < 4) {
         if (Play_GetScene() != 0) {
             u32 off = (u8)arg0 * 4;
-            if (*(s32 *)((u8 *)Play_GetScene() + off + 0xE0) != 0) {
-                u32 r = FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + off + 0xE0), 0, 2);
+            if (((PlayScene *)Play_GetScene())->umpires[(u8)arg0] != 0) {
+                u32 r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->umpires[(u8)arg0]), 0, 2);
                 if (r - 0x2CE <= 1) {
                     PlayScene_SetUmpireMotion(Play_GetScene(), arg0, 0x2D0);
                 } else {
@@ -4516,14 +4520,14 @@ void fn_1_3481D0(u32 arg0) {
 
 void fn_1_348228(u8 arg0) {
     gField->fielder[arg0].step2 = 0;
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, f32 *, 0x3E0) = 41.0f;
+    gField->fielder[arg0].unk130 = 41.0f;
     if (Play_GetScene() != 0) {
         fn_1_3813A8(Play_GetScene(), arg0);
     }
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
-    if (gMatch->unk60 != 0) {
+    if (gMatch->pickoff != 0) {
         gField->fielder[arg0].pace2 = (lbl_1_data_131B1C + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[gField->fielder[arg0].step2];
     } else {
         gField->fielder[arg0].pace2 = (lbl_1_data_131AF8 + lbl_1_data_126AB8[gField->fielder[arg0].fielding] * 5)[gField->fielder[arg0].step2];
@@ -4533,7 +4537,7 @@ void fn_1_348228(u8 arg0) {
 #pragma function_align 4
 void fn_1_348348(s32 arg0) {
     gField->fielder[arg0].step2 = 0;
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, f32 *, 0x3E0) = 70.0f;
+    gField->fielder[arg0].unk130 = 70.0f;
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x12A);
     }
@@ -4552,7 +4556,7 @@ void Fielder_PlayChestCatchMotion(u8 arg0) {
     s32 flag = 0;
     if (Play_IsLongInfieldThrow() != 0
         && (u8)((u8)gField->runner[0].from - 1) <= 1
-        && (s32)M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x2F3) == 1
+        && (s32)gField->fielder[arg0].base == 1
         && gField->throwsCaught <= 2) {
         r = 0;
         if (Play_GetScene() != 0) {
@@ -4574,11 +4578,11 @@ void Fielder_PlayChestCatchMotion(u8 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 8);
     }
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xB4;
+    gField->fielder[arg0].look = 0xB4;
     if (gField->unk22 != 0 && gField->throwsCaught == 0) {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2EC) = 0x2D;
+        gField->fielder[arg0].tiltTo = 0x2D;
     } else {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2EC) = 0;
+        gField->fielder[arg0].tiltTo = 0;
     }
 }
 
@@ -4592,9 +4596,9 @@ void Fielder_PlayChestCatchArmSideMotion(u8 arg0) {
         MiniMatch_PlayMovement(0, arg0, 8);
     }
     if (gField->fielder[arg0].flags & 0x20) {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xE1;
+        gField->fielder[arg0].look = 0xE1;
     } else {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0x87;
+        gField->fielder[arg0].look = 0x87;
     }
     if (gField->unk22 != 0 && gField->throwsCaught == 0) {
         gField->fielder[arg0].tiltTo = 0x2D;
@@ -4613,9 +4617,9 @@ void Fielder_PlayChestCatchGloveSideMotion(u8 arg0) {
         MiniMatch_PlayMovement(0, arg0, 8);
     }
     if (gField->fielder[arg0].flags & 0x20) {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0x87;
+        gField->fielder[arg0].look = 0x87;
     } else {
-        M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E6) = 0xE1;
+        gField->fielder[arg0].look = 0xE1;
     }
     if (gField->unk22 != 0 && gField->throwsCaught == 0) {
         gField->fielder[arg0].tiltTo = 0x2D;
@@ -4635,8 +4639,8 @@ void Fielder_PlayWallCrashMotion(s32 arg0) {
     extern void PlayScene_SetWallCrashAtEase(void *, s32);
     extern void PlayScene_SetWallCrashHeld(void *, s32);
     extern void PlayScene_SetWallCrash(void *, s32);
-    if (Play_GetScene() != 0 && *(void **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0) != 0) {
-        u32 r = FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0), 0, 2);
+    if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[(u8)arg0] != 0) {
+        u32 r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)arg0]), 0, 2);
         if (r - 0x1C9 > 9) {
             if (gField->held != 0) {
                 if (Bases_HasNoRunnerInPlay(arg0) != 0 && gField->holder == arg0 + 1) {
@@ -4735,7 +4739,7 @@ void Fielder_PlayAimedCatchMotion(u8 arg0) {
     s32 flag = 0;
     if (Play_IsLongInfieldThrow() != 0
         && (u8)((u8)gField->runner[0].from - 1) <= 1
-        && (s32)M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x2F3) == 1
+        && (s32)gField->fielder[arg0].base == 1
         && gField->throwsCaught <= 2) {
         r = 0;
         if (Play_GetScene() != 0) {
@@ -4785,7 +4789,7 @@ s32 Fielder_WillBallPassNear(s32 arg0) {
     s32 i;
     near = 2.0f * 2.0f;
     if (gField->bounces == 2) {
-        if ((s8)abs(((State343BA8 *)((void *)gField))->fielders[arg0].position - Math_GetEighth(gField->ballWay)) <= 1) {
+        if ((s8)abs(gField->fielder[arg0].dir - Math_GetEighth(gField->ballWay)) <= 1) {
             near = 0.4f * 0.4f;
             n = 6;
         }
@@ -4820,7 +4824,7 @@ s32 Fielder_IsThrowForHim(s32 arg0) {
     if ((u8)gField->throwTarget > 4) {
         return 1;
     }
-    if (gField->throwTarget == M2C_FIELD((u8 *)gField + arg0 * 0x150, s8 *, 0x2F3)) {
+    if (gField->throwTarget == gField->fielder[arg0].base) {
         return 1;
     }
     taken = 0;

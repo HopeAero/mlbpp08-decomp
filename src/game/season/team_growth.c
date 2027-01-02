@@ -1,5 +1,9 @@
 /* TeamGrowth, GrowthDetailRowList and GrowthDetailPanel. Code from 0x689648 to 0x68D55C of ovl_main. */
 #include "common.h"
+#include "game/season/growth_row_group_data.h"
+#include "game/roster/block_list.h"
+#include "game/season/growth_result_list_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -62,13 +66,7 @@ typedef struct PitchResultTree {
 } PitchResultTree;
 
 /* Team Growth: 0x1EAD8 bytes. */
-typedef struct TeamGrowth {
-    u8 pad0[0x1EA28];
-    /* 1EA28 */ s32 unk1EA28;
-    /* 1EA2C */ s32 unk1EA2C;
-    /* 1EA30 */ void *unk1EA30;
-    u8 pad1EA34[0xA4];
-} TeamGrowth;
+#include "game/season/team_growth_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -260,7 +258,7 @@ void PitchResults_AddMatch(u8 *self, u8 *data) {
             if ((u16)(r->id + 0xFFE5) <= 3) {
                 delta -= 3;
             }
-            map = (self + 4) + kind * 16;
+            map = (self + OFFSET_OF(PitchResults, obj4)) + kind * 16;
             PitchResultMap_Find(&it, map, &key);
             PitchResultMap_GetEnd(&end, map);
             if (((int (*)(void *, void *))PitchResultMap_ArePositionsDifferent)(&it, &end) != 0) {
@@ -292,7 +290,7 @@ int PitchResults_GetPoints(char *arg0, u8 arg1, const u16 *arg2, char *arg3) {
     char *map;
     char *cnt;
     arg0 += arg1 << 4;
-    map = arg0 + 4;
+    map = arg0 + OFFSET_OF(PitchResults, obj4);
     cnt = arg3 + 2;
     PitchResultMap_Find(&it, map, &key);
     PitchResultMap_GetEnd(&end, map);
@@ -556,32 +554,32 @@ void *TeamGrowthResults_Destroy(void *arg0, int arg1);
 void *TeamGrowth_Create(u8 *arg0)
 {
     TeamGrowthResults_Create(arg0);
-    *(void **)arg0 = lbl_1_data_15E630;
-    *(s32 *)(arg0 + 0x1E9F4) = 0;
-    *(s32 *)(arg0 + 0x1E9F8) = 0;
-    *(s32 *)(arg0 + 0x1E9FC) = 0;
-    *(u16 *)(arg0 + 0x1EA00) = 0;
-    *(s32 *)(arg0 + 0x1EA04) = 0x1B;
-    *(s32 *)(arg0 + 0x1EA08) = 0x72;
-    *(s32 *)(arg0 + 0x1EA0C) = 0;
-    *(s32 *)(arg0 + 0x1EA10) = 0;
-    *(s32 *)(arg0 + 0x1EA14) = 0;
-    *(s32 *)(arg0 + 0x1EA18) = 0;
-    *(s32 *)(arg0 + 0x1EA1C) = 0;
-    *(s32 *)(arg0 + 0x1EA20) = 0;
-    *(s32 *)(arg0 + 0x1EA24) = 0;
-    *(s32 *)(arg0 + 0x1EA28) = 0;
-    *(s32 *)(arg0 + 0x1EA2C) = 0;
-    *(s32 *)(arg0 + 0x1EA30) = 0;
-    IdList_Create(arg0 + 0x1EA34);
-    *(u8 *)(arg0 + 0x1EAD4) = 0;
+    ((TeamGrowth *)arg0)->vtable = lbl_1_data_15E630;
+    *(s32 *)&((TeamGrowth *)arg0)->unk1E9F4 = 0;
+    ((TeamGrowth *)arg0)->unk1E9F8 = 0;
+    ((TeamGrowth *)arg0)->unk1E9FC = 0;
+    ((TeamGrowth *)arg0)->unk1EA00 = 0;
+    ((TeamGrowth *)arg0)->unk1EA04 = 0x1B;
+    ((TeamGrowth *)arg0)->unk1EA08 = 0x72;
+    ((TeamGrowth *)arg0)->unk1EA0C = 0;
+    ((TeamGrowth *)arg0)->unk1EA10 = 0;
+    ((TeamGrowth *)arg0)->unk1EA14 = 0;
+    ((TeamGrowth *)arg0)->unk1EA18 = 0;
+    ((TeamGrowth *)arg0)->unk1EA1C = 0;
+    ((TeamGrowth *)arg0)->unk1EA20 = 0;
+    ((TeamGrowth *)arg0)->unk1EA24 = 0;
+    ((TeamGrowth *)arg0)->unk1EA28 = 0;
+    ((TeamGrowth *)arg0)->unk1EA2C = 0;
+    *(s32 *)&((TeamGrowth *)arg0)->unk1EA30 = 0;
+    IdList_Create(((TeamGrowth *)arg0)->obj1EA34);
+    ((TeamGrowth *)arg0)->unk1EAD4 = 0;
     return arg0;
 }
 
 void *TeamGrowth_Destroy(u8 *arg0, s32 arg1)
 {
     if (arg0 != 0) {
-        IdList_Destroy(arg0 + 0x1EA34, -1);
+        IdList_Destroy(((TeamGrowth *)arg0)->obj1EA34, -1);
         TeamGrowthResults_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -634,7 +632,7 @@ void TeamGrowth_Init(u8 *arg0) {
 }
 
 s32 TeamGrowth_HasSaved(u8 *arg0) {
-    return *(u8 *)(arg0 + 0x1EAD4);
+    return *(u8 *)&((TeamGrowth *)arg0)->unk1EAD4;
 }
 
 void TeamGrowth_Run(void *arg0) {
@@ -645,7 +643,7 @@ void TeamGrowth_Run(void *arg0) {
         Growth_CollectUserPoints(arg0);
         TeamGrowth_ApplyPoints(arg0);
         TeamGrowth_SaveValues(arg0);
-        for (GrowthReviewMap_GetFirstPosition(&it, (void *)(self + 0x1E9E4)); GrowthReviewMap_GetEndPosition(&end, (void *)(self + 0x1E9E4)), GrowthReviewMap_ArePositionsDifferent(&it, &end); GrowthReviewMap_AdvancePosition(&it)) {
+        for (GrowthReviewMap_GetFirstPosition(&it, (void *)((TeamGrowth *)self)->obj1E9E4); GrowthReviewMap_GetEndPosition(&end, (void *)(self + OFFSET_OF(TeamGrowth, obj1E9E4))), GrowthReviewMap_ArePositionsDifferent(&it, &end); GrowthReviewMap_AdvancePosition(&it)) {
             int *p = (int *)GrowthReviewMap_GetRecordAtPosition(&it);
             if (GrowthResultList_HasEntries(p[1]) == 0) {
                 DayEvents_AddUserFlag(Season_GetChangeFlags(), 0x40);
@@ -690,7 +688,7 @@ void TeamGrowth_SaveValues(u8 *arg0) {
         }
         self->m1E9FC++;
     }
-    *((u8 *)self + 0x1EAD4) = 1;
+    *((u8 *)&((TeamGrowth *)self)->unk1EAD4) = 1;
 }
 
 #pragma cplusplus on
@@ -777,26 +775,26 @@ extern void GrowthResult_Init(s32 *, s32, s32, s32);
 #pragma opt_lifetimes off
 void TeamGrowth_ApplyAbility(u8 *self) {
     s32 s[10];
-    s32 a = *(s32 *)(self + 0x1EA0C);
-    s32 b = *(s32 *)(self + 0x1EA10);
+    s32 a = ((TeamGrowth *)self)->unk1EA0C;
+    s32 b = ((TeamGrowth *)self)->unk1EA10;
     s32 v;
     s32 n;
     s32 m;
     s32 k;
 
     if (((int (*)(s32, s32))PlayerValue_IsInRange)(a, b) != 0 && ((int (*)(s32, s32))PlayerValue_IsOutOfRange)(a, b) == 0) {
-        v = *(s32 *)(self + 0x1EA24) + b;
-        *(s32 *)(self + 0x1EA1C) = *(s32 *)(self + 0x1EA20) - *(s32 *)(self + 0x1EA18);
+        v = ((TeamGrowth *)self)->unk1EA24 + b;
+        ((TeamGrowth *)self)->unk1EA1C = ((TeamGrowth *)self)->unk1EA20 - ((TeamGrowth *)self)->unk1EA18;
         if (a == 0xF) {
             n = ((u8 (*)(u8))Pitch_KmhToMph)(v);
             m = ((u8 (*)(u8))Pitch_KmhToMph)(b);
             if (n == m) {
-                if (*(s32 *)(self + 0x1EA24) >= 0) {
+                if (*(s32 *)((u8 *)&((TeamGrowth *)self)->vtable + OFFSET_OF(TeamGrowth, unk1EA24)) >= 0) {
                     v = (u8)((int (*)(u8))Pitch_MphToKmh)(n + 1);
                     k = ((u8 (*)(u8))Pitch_KmhToMph)(((int (*)(s32))PlayerValue_GetMax)(a));
                     if (((int (*)(s32, s32))PlayerValue_IsOutOfRange)(a, v) != 0 || m >= k) {
                         v = ((int (*)(s32))PlayerValue_GetMax)(a);
-                        *(s32 *)(self + 0x1EA14) = 0xFF;
+                        ((TeamGrowth *)self)->unk1EA14 = 0xFF;
                     }
                     n = ((int (*)(s32, s32))Math_LimitTop)(n + 1, k);
                 } else {
@@ -804,19 +802,19 @@ void TeamGrowth_ApplyAbility(u8 *self) {
                     k = ((u8 (*)(u8))Pitch_KmhToMph)(((int (*)(s32))PlayerValue_GetMin)(a));
                     if (((int (*)(s32, s32))PlayerValue_IsOutOfRange)(a, v) != 0 || m <= k) {
                         v = ((int (*)(s32))PlayerValue_GetMin)(a);
-                        *(s32 *)(self + 0x1EA14) = 0;
+                        ((TeamGrowth *)self)->unk1EA14 = 0;
                     }
                     n = ((int (*)(s32, s32))Math_LimitBottom)(n - 1, k);
                 }
             }
-            *(s32 *)(self + 0x1EA24) = n - m;
+            *(s32 *)((u8 *)&((TeamGrowth *)self)->vtable + OFFSET_OF(TeamGrowth, unk1EA24)) = n - m;
         }
-        ((void (*)(s32, u16, s32))Player_SetValueByKey)(a, *(u16 *)(self + 0x1EA00), v);
+        ((void (*)(s32, u16, s32))Player_SetValueByKey)(a, ((TeamGrowth *)self)->unk1EA00, v);
         if (a == 0xF) {
             k = ((u8 (*)(u8))Pitch_KmhToMph)(v);
             if (k == ((u8 (*)(u8))Pitch_KmhToMph)(b)) return;
         }
-        GrowthResult_Init(s, ((s32 *)((u8 *)lbl_1_data_15E480))[*(s32 *)(self + 0x1EA04)], *(s32 *)(self + 0x1EA08), 0);
+        GrowthResult_Init(s, ((s32 *)((u8 *)lbl_1_data_15E480))[((TeamGrowth *)self)->unk1EA04], ((TeamGrowth *)self)->unk1EA08, 0);
         s[2] = b;
         s[3] = v;
         if (((int (*)(s32))PlayerValue_IsGraded)(a) != 0) {
@@ -830,8 +828,8 @@ void TeamGrowth_ApplyAbility(u8 *self) {
             s[5] = v;
         }
         s[9] = a;
-        ((void (*)(void *, void *))GrowthResultList_Add)(self + *(s32 *)(self + 0x1E9FC) * 0xA20 + 0x2C64, s);
-        List_AddPlayerId(self + 0x1EA34, self + 0x1EA00);
+        ((void (*)(void *, void *))GrowthResultList_Add)(((TeamGrowth *)self)->obj2C64 + ((TeamGrowth *)self)->unk1E9FC * 0xA20, s);
+        List_AddPlayerId(((TeamGrowth *)self)->obj1EA34, (u8 *)&((TeamGrowth *)self)->vtable + OFFSET_OF(TeamGrowth, unk1EA00));
         ((void (*)(void *, s32))GrowthResult_Destroy)(s, -1);
     }
 }
@@ -863,25 +861,25 @@ void TeamGrowth_ApplyBattingStyle(void *arg0) {
     s32 s[10];
     s32 t[10];
     int id;
-    if (*(s32 *)((char *)arg0 + 0x1EA08) == 0x45) {
-        GrowthResult_Init(s, 0xe, *(s32 *)((char *)arg0 + 0x1EA08), 0);
-        if (PackedPlayer_GetBattingSide(*(void **)((char *)arg0 + 0x1EA30)) != 2 && TeamGrowth_RollChance(arg0, 0x50)) {
-            PackedPlayer_SetBattingSide(*(void **)((char *)arg0 + 0x1EA30), 2);
+    if (((TeamGrowth *)arg0)->unk1EA08 == 0x45) {
+        GrowthResult_Init(s, 0xe, ((TeamGrowth *)arg0)->unk1EA08, 0);
+        if (PackedPlayer_GetBattingSide(((TeamGrowth *)arg0)->unk1EA30) != 2 && TeamGrowth_RollChance(arg0, 0x50)) {
+            PackedPlayer_SetBattingSide(((TeamGrowth *)arg0)->unk1EA30, 2);
             s[1] = 1;
         }
-        ((void (*)(void *, void *))GrowthResultList_Add)((char *)arg0 + *(s32 *)((char *)arg0 + 0x1E9FC) * 0xa20 + 0x2c64, s);
+        ((void (*)(void *, void *))GrowthResultList_Add)(((TeamGrowth *)arg0)->obj2C64 + ((TeamGrowth *)arg0)->unk1E9FC * 0xa20, s);
         ((int (*)(void *, int))GrowthResult_Destroy)(s, -1);
     } else {
-        GrowthResult_Init(t, 0xc, *(s32 *)((char *)arg0 + 0x1EA08), 0);
-        id = Growth_GetChosenBattingForm(*(void **)((char *)arg0 + 0x1E9F4));
-        if ((u16)id != (u16)PackedPlayer_GetBattingForm(*(void **)((char *)arg0 + 0x1EA30)) && TeamGrowth_RollChance(arg0, 0x50)) {
-            PackedPlayer_SetBattingForm(*(void **)((char *)arg0 + 0x1EA30), id);
+        GrowthResult_Init(t, 0xc, ((TeamGrowth *)arg0)->unk1EA08, 0);
+        id = Growth_GetChosenBattingForm(((TeamGrowth *)arg0)->unk1E9F4);
+        if ((u16)id != (u16)PackedPlayer_GetBattingForm(((TeamGrowth *)arg0)->unk1EA30) && TeamGrowth_RollChance(arg0, 0x50)) {
+            PackedPlayer_SetBattingForm(((TeamGrowth *)arg0)->unk1EA30, id);
             t[1] = 1;
         }
         if (GrowthResult_HasSucceeded(t)) {
-            List_AddPlayerId((char *)arg0 + 0x1EA34, (char *)arg0 + 0x1EA00);
+            List_AddPlayerId(((TeamGrowth *)arg0)->obj1EA34, (u8 *)&((TeamGrowth *)arg0)->unk1EA00);
         }
-        ((void (*)(void *, void *))GrowthResultList_Add)((char *)arg0 + *(s32 *)((char *)arg0 + 0x1E9FC) * 0xa20 + 0x2c64, t);
+        ((void (*)(void *, void *))GrowthResultList_Add)(((TeamGrowth *)arg0)->obj2C64 + ((TeamGrowth *)arg0)->unk1E9FC * 0xa20, t);
         ((int (*)(void *, int))GrowthResult_Destroy)(t, -1);
     }
 }
@@ -897,16 +895,16 @@ int TeamGrowth_ConvertToFielder(void *arg0, void *arg1, void *arg2);
 void TeamGrowth_ApplyPitchingForm(void *arg0) {
     s32 s[10];
     int id;
-    GrowthResult_Init(s, 0xd, *(s32 *)((char *)arg0 + 0x1EA08), 0);
-    id = Growth_GetChosenPitchingForm(*(void **)((char *)arg0 + 0x1E9F4));
-    if ((u16)id != (u16)PackedPlayer_GetPitchingForm(*(void **)((char *)arg0 + 0x1EA30)) && TeamGrowth_RollChance(arg0, 0x50)) {
-        PackedPlayer_SetPitchingForm(*(void **)((char *)arg0 + 0x1EA30), id);
+    GrowthResult_Init(s, 0xd, ((TeamGrowth *)arg0)->unk1EA08, 0);
+    id = Growth_GetChosenPitchingForm(((TeamGrowth *)arg0)->unk1E9F4);
+    if ((u16)id != (u16)PackedPlayer_GetPitchingForm(((TeamGrowth *)arg0)->unk1EA30) && TeamGrowth_RollChance(arg0, 0x50)) {
+        PackedPlayer_SetPitchingForm(((TeamGrowth *)arg0)->unk1EA30, id);
         s[1] = 1;
     }
     if (GrowthResult_HasSucceeded(s)) {
-        List_AddPlayerId((char *)arg0 + 0x1EA34, (char *)arg0 + 0x1EA00);
+        List_AddPlayerId(((TeamGrowth *)arg0)->obj1EA34, (u8 *)&((TeamGrowth *)arg0)->unk1EA00);
     }
-    ((void (*)(void *, void *))GrowthResultList_Add)((char *)arg0 + *(s32 *)((char *)arg0 + 0x1E9FC) * 0xa20 + 0x2c64, s);
+    ((void (*)(void *, void *))GrowthResultList_Add)(((TeamGrowth *)arg0)->obj2C64 + ((TeamGrowth *)arg0)->unk1E9FC * 0xa20, s);
     ((int (*)(void *, int))GrowthResult_Destroy)(s, -1);
 }
 #pragma opt_common_subs reset
@@ -925,44 +923,44 @@ void TeamGrowth_ApplyNewPitch(u8 *self) {
     s32 b;
     s32 c;
 
-    GrowthResult_Init(obj, 0xF, *(s32 *)(self + 0x1EA08), 0);
-    a = SeasonPractice_GetPitchType(*(s32 *)(self + 0x1EA08));
+    GrowthResult_Init(obj, 0xF, ((TeamGrowth *)self)->unk1EA08, 0);
+    a = SeasonPractice_GetPitchType(*(s32 *)((u8 *)&((TeamGrowth *)self)->vtable + OFFSET_OF(TeamGrowth, unk1EA08)));
     b = PitchSlot_GetForType((u8)a, 0);
     if ((u8)a == 0 || (u8)b == 0) {
         ((void (*)(void *, s32))GrowthResult_Destroy)(obj, -1);
         return;
     }
-    if (TeamGrowth_RollChance(self, PlayerTable_IsPitcher(*(u16 *)(self + 0x1EA00)) != 0 ? 0x1E : 1) == 0) {
-        ((void (*)(void *, void *))GrowthResultList_Add)(self + *(s32 *)(self + 0x1E9FC) * 0xA20 + 0x2C64, obj);
+    if (TeamGrowth_RollChance(self, PlayerTable_IsPitcher(((TeamGrowth *)self)->unk1EA00) != 0 ? 0x1E : 1) == 0) {
+        ((void (*)(void *, void *))GrowthResultList_Add)(((TeamGrowth *)self)->obj2C64 + ((TeamGrowth *)self)->unk1E9FC * 0xA20, obj);
         ((void (*)(void *, s32))GrowthResult_Destroy)(obj, -1);
         return;
     }
     if ((u8)b == 1 || (u8)b == 7) {
-        if ((u8)PackedPlayer_GetPitchType(*(void **)(self + 0x1EA30), 7) == 0) {
+        if ((u8)PackedPlayer_GetPitchType(((TeamGrowth *)self)->unk1EA30, 7) == 0) {
             ((void (*)(void *, s32, s32))TeamGrowth_LearnPitch)(self, 7, 2);
             obj[1] = 1;
         }
     } else {
         c = PitchSlot_GetSecondForType((u8)a, 0);
-        if ((u8)PackedPlayer_GetPitchType(*(void **)(self + 0x1EA30), (u8)b) == 0) {
+        if ((u8)PackedPlayer_GetPitchType(((TeamGrowth *)self)->unk1EA30, (u8)b) == 0) {
             ((void (*)(void *, s32, s32))TeamGrowth_LearnPitch)(self, (u8)b, (u8)a);
             obj[1] = 1;
-        } else if ((u8)PackedPlayer_GetPitchType(*(void **)(self + 0x1EA30), (u8)c) == 0) {
+        } else if ((u8)PackedPlayer_GetPitchType(*(void * *)((u8 *)&((TeamGrowth *)self)->vtable + OFFSET_OF(TeamGrowth, unk1EA30)), (u8)c) == 0) {
             ((void (*)(void *, s32, s32))TeamGrowth_LearnPitch)(self, (u8)c, (u8)a);
             obj[1] = 1;
         }
     }
     if (GrowthResult_HasSucceeded(obj) != 0) {
-        List_AddPlayerId(self + 0x1EA34, self + 0x1EA00);
+        List_AddPlayerId(((TeamGrowth *)self)->obj1EA34, (u8 *)&((TeamGrowth *)self)->vtable + OFFSET_OF(TeamGrowth, unk1EA00));
     }
-    ((void (*)(void *, void *))GrowthResultList_Add)(self + *(s32 *)(self + 0x1E9FC) * 0xA20 + 0x2C64, obj);
+    ((void (*)(void *, void *))GrowthResultList_Add)(((TeamGrowth *)self)->obj2C64 + ((TeamGrowth *)self)->unk1E9FC * 0xA20, obj);
     ((void (*)(void *, s32))GrowthResult_Destroy)(obj, -1);
 }
 
 #pragma opt_common_subs off
 void TeamGrowth_LearnPitch(void *arg0, void *arg1, s32 arg2) {
-    ((void (*)(void *, void *, s32))PackedPlayer_SetPitchType)(*(void **)((char *)arg0 + 0x1EA30), arg1, arg2);
-    PackedPlayer_SetPitchLevel(*(void **)((char *)arg0 + 0x1EA30), arg1, 1);
+    ((void (*)(void *, void *, s32))PackedPlayer_SetPitchType)(((TeamGrowth *)arg0)->unk1EA30, arg1, arg2);
+    PackedPlayer_SetPitchLevel(((TeamGrowth *)arg0)->unk1EA30, arg1, 1);
 }
 #pragma opt_common_subs reset
 
@@ -973,12 +971,12 @@ void TeamGrowth_ApplyPosition(void *arg0) {
     u32 b;
     u8 v;
     int r;
-    GrowthResult_Init(s, 0x10, *(s32 *)((char *)arg0 + 0x1EA08), 0);
-    a = SeasonPractice_GetPosition(*(void **)((char *)arg0 + 0x1EA08));
-    b = PackedPlayer_GetMainPosition(*(void **)((char *)arg0 + 0x1EA30));
+    GrowthResult_Init(s, 0x10, ((TeamGrowth *)arg0)->unk1EA08, 0);
+    a = SeasonPractice_GetPosition(((void *)((TeamGrowth *)arg0)->unk1EA08));
+    b = PackedPlayer_GetMainPosition(((TeamGrowth *)arg0)->unk1EA30);
     v = (u8)a;
     if (v == b) {
-        ((void (*)(void *, void *))GrowthResultList_Add)((char *)arg0 + *(s32 *)((char *)arg0 + 0x1E9FC) * 0xa20 + 0x2c64, s);
+        ((void (*)(void *, void *))GrowthResultList_Add)(((TeamGrowth *)arg0)->obj2C64 + ((TeamGrowth *)arg0)->unk1E9FC * 0xa20, s);
         ((int (*)(void *, int))GrowthResult_Destroy)(s, -1);
         return;
     }
@@ -988,13 +986,13 @@ void TeamGrowth_ApplyPosition(void *arg0) {
         r = ((int (*)(void *, void *, u8))TeamGrowth_ConvertToFielder)(arg0, s, v);
     }
     if (r == 0) {
-        ((void (*)(void *, void *))GrowthResultList_Add)((char *)arg0 + *(s32 *)((char *)arg0 + 0x1E9FC) * 0xa20 + 0x2c64, s);
+        ((void (*)(void *, void *))GrowthResultList_Add)(((TeamGrowth *)arg0)->obj2C64 + ((TeamGrowth *)arg0)->unk1E9FC * 0xa20, s);
         ((int (*)(void *, int))GrowthResult_Destroy)(s, -1);
         return;
     }
     s[1] = 1;
-    List_AddPlayerId((char *)arg0 + 0x1EA34, (char *)arg0 + 0x1EA00);
-    ((void (*)(void *, void *))GrowthResultList_Add)((char *)arg0 + *(s32 *)((char *)arg0 + 0x1E9FC) * 0xa20 + 0x2c64, s);
+    List_AddPlayerId(((TeamGrowth *)arg0)->obj1EA34, (u8 *)&((TeamGrowth *)arg0)->unk1EA00);
+    ((void (*)(void *, void *))GrowthResultList_Add)(((TeamGrowth *)arg0)->obj2C64 + ((TeamGrowth *)arg0)->unk1E9FC * 0xa20, s);
     ((int (*)(void *, int))GrowthResult_Destroy)(s, -1);
 }
 #pragma opt_common_subs reset
@@ -1046,21 +1044,21 @@ void TeamGrowth_ApplyTrait(void *arg0) {
     u8 obj[0x10];
     u8 v;
 
-    GrowthResult_Init(s, 0xa, *(s32 *)((char *)arg0 + 0x1EA08), 0);
-    v = Growth_GetChosenTrait(*(void **)((char *)arg0 + 0x1E9F4));
+    GrowthResult_Init(s, 0xa, ((TeamGrowth *)arg0)->unk1EA08, 0);
+    v = Growth_GetChosenTrait(((TeamGrowth *)arg0)->unk1E9F4);
     GrowthTraitCheck_Create(obj);
     s[7] = fn_1_63BACC(v);
-    s[8] = Growth_GetTraitGrade(v, (void *)(*(u16 *)((char *)arg0 + 0x1EA00)), 1);
-    if ((s32)GrowthTraitCheck_CanGain(obj, v, (void *)(*(u16 *)((char *)arg0 + 0x1EA00))) == 0) {
-        ((void (*)(void *, void *))GrowthResultList_Add)((char *)arg0 + *(s32 *)((char *)arg0 + 0x1E9FC) * 0xa20 + 0x2c64, s);
+    s[8] = Growth_GetTraitGrade(v, (void *)(((TeamGrowth *)arg0)->unk1EA00), 1);
+    if ((s32)GrowthTraitCheck_CanGain(obj, v, (void *)(((TeamGrowth *)arg0)->unk1EA00)) == 0) {
+        ((void (*)(void *, void *))GrowthResultList_Add)(((TeamGrowth *)arg0)->obj2C64 + ((TeamGrowth *)arg0)->unk1E9FC * 0xa20, s);
         GrowthTraitCheck_Destroy(obj, -1);
         ((int (*)(void *, int))GrowthResult_Destroy)(s, -1);
         return;
     }
-    s[8] = Growth_GiveTrait(v, (void *)(*(u16 *)((char *)arg0 + 0x1EA00)), 1);
+    s[8] = Growth_GiveTrait(v, (void *)(((TeamGrowth *)arg0)->unk1EA00), 1);
     s[1] = 1;
-    ((void (*)(void *, void *))GrowthResultList_Add)((char *)arg0 + *(s32 *)((char *)arg0 + 0x1E9FC) * 0xa20 + 0x2c64, s);
-    List_AddPlayerId((char *)arg0 + 0x1EA34, (char *)arg0 + 0x1EA00);
+    ((void (*)(void *, void *))GrowthResultList_Add)(((TeamGrowth *)arg0)->obj2C64 + ((TeamGrowth *)arg0)->unk1E9FC * 0xa20, s);
+    List_AddPlayerId(((TeamGrowth *)arg0)->obj1EA34, (u8 *)&((TeamGrowth *)arg0)->unk1EA00);
     GrowthTraitCheck_Destroy(obj, -1);
     ((int (*)(void *, int))GrowthResult_Destroy)(s, -1);
 }
@@ -1073,10 +1071,10 @@ void GrowthResultMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3) {
 }
 
 int GrowthResultList_Push(void *arg0) {
-    ((void (*)(void *))GrowthResult_Copy)((char *)*(void **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 0x28 + 12);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    *(s32 *)((char *)arg0 + 0xc) += 1;
-    if (*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    ((void (*)(void *))GrowthResult_Copy)((char *)*(void **)&((GrowthResultList *)arg0)->lastBlock + ((GrowthResultList *)arg0)->lastCount * 0x28 + 12);
+    ((GrowthResultList *)arg0)->count += 1;
+    ((GrowthResultList *)arg0)->lastCount += 1;
+    if (((GrowthResultList *)arg0)->lastCount >= 0x40) {
         GrowthResultList_AddBlock(arg0);
     }
     return 1;
@@ -1090,19 +1088,19 @@ int GrowthResultList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    (*(void **)&((ListBlock *)node)->prev) = ((GrowthResultList *)arg0)->lastBlock;
+    (*(void **)&((ListBlock *)node)->next) = ((GrowthResultList *)arg0)->firstBlock;
+    *(void **)((char *)*(void **)&((GrowthResultList *)arg0)->lastBlock + 4) = node;
+    ((GrowthResultList *)arg0)->lastBlock = node;
+    ((GrowthResultList *)arg0)->blockCount += 1;
+    ((GrowthResultList *)arg0)->lastCount = 0;
     return 1;
 }
 
 void *GrowthResultList_InitBlock(void *arg0) {
     void **fields = (void **)arg0;
     fields[0] = lbl_1_data_15E644;
-    __construct_array((u8 *)arg0 + 0xC, GrowthResult_Create, GrowthResult_Destroy, 0x28, 0x40);
+    __construct_array((u8 *)&((GrowthResultList *)arg0)->lastCount, GrowthResult_Create, GrowthResult_Destroy, 0x28, 0x40);
     fields[2] = arg0;
     fields[1] = arg0;
     return arg0;
@@ -1305,15 +1303,15 @@ extern void *lbl_1_data_15E644[3];
 #pragma cplusplus on
 extern "C" void *GrowthResultList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj6905E4 *obj = *(VObj6905E4 **)((char *)arg0 + 4);
-        *(void **)arg0 = lbl_1_data_15E644;
+        VObj6905E4 *obj = ((VObj6905E4 *)((GrowthResultList *)arg0)->count);
+        ((GrowthResultList *)arg0)->vtable = lbl_1_data_15E644;
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VObj6905E4 **)((char *)arg0 + 4) = 0;
+            *(VObj6905E4 * *)&((GrowthResultList *)arg0)->count = 0;
         }
-        __destroy_arr((char *)arg0 + 0xC, GrowthResult_Destroy, 0x28, 0x40);
+        __destroy_arr((u8 *)&((GrowthResultList *)arg0)->lastCount, GrowthResult_Destroy, 0x28, 0x40);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1383,7 +1381,8 @@ void GrowthDetailRowIter_Create(void *arg0) {
 }
 
 typedef struct GrowthDetailPanel {
-    /* 0000 */ u8 pad0[0x214];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x210];
     /* 0214 */ u8 obj214[0x120];
     /* 0334 */ u8 obj334[0x8];
     /* 033C */ s32 unk33C;
@@ -1434,11 +1433,11 @@ extern "C" void GrowthDetailPanel_StepIdle(void) {
 extern "C" void GrowthDetailPanel_StepNextRow(u8 *arg0) {
     V68BCEC tmp;
     PlayerRatingDisplay_SetComparisonMarkerVisible(*(void **)GrowthDetailRowIter_Get(((GrowthDetailPanel *)arg0)->obj334), 0);
-    PlayerRatingDisplay_StartChange(*(char **)GrowthDetailRowIter_Get(arg0 + 0x334));
+    PlayerRatingDisplay_StartChange(*(char **)GrowthDetailRowIter_Get((u8 *)&((GrowthDetailPanel *)arg0)->vtable + OFFSET_OF(GrowthDetailPanel, obj334)));
     ((GrowthDetailPanel *)arg0)->unk33C = 0;
-    GrowthDetailRowIter_Next((s32 *)(arg0 + 0x334));
+    GrowthDetailRowIter_Next((s32 *)(arg0 + OFFSET_OF(GrowthDetailPanel, obj334)));
     GrowthDetailRowList_End(&tmp, ((GrowthDetailPanel *)arg0)->obj214);
-    if (GrowthDetailRowIter_Equal(arg0 + 0x334, &tmp)) {
+    if (GrowthDetailRowIter_Equal(arg0 + OFFSET_OF(GrowthDetailPanel, obj334), &tmp)) {
         *(V68BCEC *)(arg0 + 0x208) = *(V68BCEC *)((u8 *)lbl_1_data_15E660);
     } else {
         *(V68BCEC *)(arg0 + 0x208) = *(V68BCEC *)((u8 *)lbl_1_data_15E66C);
@@ -1644,7 +1643,7 @@ int GrowthDetailRowList_Clear(void *);
 void *GrowthDetailRowList_DestroyBlock(void *, s32);
 void *GrowthDetailRowList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15E728);
+        ((GrowthDetailRowList *)arg0)->unk0 = ((u8 *)lbl_1_data_15E728);
         GrowthDetailRowList_Clear(arg0);
         *(int *)(((char *)((GrowthDetailRowList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((GrowthDetailRowList *)arg0)->unk18) = 0;
@@ -1671,12 +1670,12 @@ int GrowthDetailRowList_Append(s32 *__restrict arg0, s32 *__restrict arg1) {
 void *GrowthDetailRowList_GetAt(void *arg0, void *arg1) {
     u32 n = (u32)arg1 >> 6;
     u32 off = (u32)arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(GrowthDetailRowList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return node + off * 4 + 0xc;
+    return node + off * 4 + OFFSET_OF(ListBlock, items);
 }
 
 int GrowthDetailRowList_GetCount(int* arg0) { return arg0[1]; }
@@ -1707,8 +1706,8 @@ int GrowthDetailRowList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((GrowthDetailRowList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((GrowthDetailRowList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((GrowthDetailRowList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((GrowthDetailRowList *)arg0)->obj10;
     *(void **)((char *)((GrowthDetailRowList *)arg0)->unk18 + 4) = node;
     ((GrowthDetailRowList *)arg0)->unk18 = node;
     ((GrowthDetailRowList *)arg0)->unk8 += 1;
@@ -1727,7 +1726,7 @@ void GrowthDetailRowList_InitBlock(void *arg0) {
 extern "C" void *GrowthDetailRowList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj08 *obj = *(VObj08 **)((u8 *)&((GrowthDetailRowList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_15E734);
+        ((GrowthDetailRowList *)arg0)->unk0 = ((u32 *)lbl_1_data_15E734);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -1741,20 +1740,21 @@ extern "C" void *GrowthDetailRowList_DestroyBlock(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 typedef struct TeamGrowthResults {
-    /* 0000 */ u8 pad0[0x2C64];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2C60];
     /* 2C64 */ u8 obj2C64[0x1BD80];
     /* 1E9E4 */ u8 obj1E9E4[0x4];
 } TeamGrowthResults;
 void *TeamGrowthResults_Create(void *arg0) {
     TeamGrowthBase_Create(arg0);
-    *(void **)arg0 = lbl_1_data_15E740;
+    ((TeamGrowthResults *)arg0)->vtable = lbl_1_data_15E740;
     __construct_array(((TeamGrowthResults *)arg0)->obj2C64, GrowthResultList_Create, GrowthResultList_Destroy, 0xA20, 0x2C);
     GrowthResultMap_Create(((TeamGrowthResults *)arg0)->obj1E9E4);
     return arg0;
 }
 
 void *GrowthResultList_Create(void *arg0) {
-    *(void **)((u8 *)arg0 + 0xA1C) = ((u8 *)lbl_1_data_15E754);
+    ((GrowthResultList *)arg0)->unkA1C = ((u8 *)lbl_1_data_15E754);
     GrowthResultList_Init(arg0);
     return arg0;
 }
@@ -1771,7 +1771,7 @@ void *GrowthResultList_Destroy(void *arg0, int arg1) {
 
 void *TeamGrowthResults_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        GrowthResultMap_Destroy((char *)arg0 + 0x20000 - 0x161c, -1);
+        GrowthResultMap_Destroy(((TeamGrowthResults *)arg0)->obj1E9E4, -1);
         __destroy_arr(((TeamGrowthResults *)arg0)->obj2C64, GrowthResultList_Destroy, 0xa20, 0x2c);
         TeamGrowthBase_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -1780,7 +1780,7 @@ void *TeamGrowthResults_Destroy(void *arg0, int arg1) {
 }
 
 void *TeamGrowth_GetResultMap(void *arg0) {
-    return (char *)arg0 + 0x20000 - 0x161c;
+    return ((TeamGrowth *)arg0)->obj1E9E4;
 }
 
 void *GrowthResultMap_Create(void *arg0) {
@@ -1811,7 +1811,7 @@ void *GrowthResultList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    GrowthResultList_InitBlock((char *)arg0 + 0x10);
+    GrowthResultList_InitBlock(((GrowthResultList *)arg0)->firstBlock);
     return arg0;
 }
 
@@ -1821,11 +1821,11 @@ void *GrowthResultList_DestroyBlock(void *, s32);
 #pragma dont_inline on
 void *GrowthResultList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15E76C);
+        ((GrowthResultList *)arg0)->vtable = ((u8 *)lbl_1_data_15E76C);
         GrowthResultList_FreeBlocks(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        GrowthResultList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((GrowthResultList *)arg0)->lastBlock) + 4) = 0;
+        *(int *)&((GrowthResultList *)arg0)->lastBlock = 0;
+        GrowthResultList_DestroyBlock(((GrowthResultList *)arg0)->firstBlock, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1835,17 +1835,17 @@ void *GrowthResultList_Free(void *arg0, int arg1) {
 #pragma cplusplus on
 extern "C" int GrowthResultList_FreeBlocks(void *arg0) {
     VObj08 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj08 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((GrowthResultList *)arg0)->lastBlock) + 4) = 0;
+    *(s32 *)&((GrowthResultList *)arg0)->lastBlock = 0;
+    p = ((VObj08 *)((GrowthResultList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((GrowthResultList *)arg0)->lastBlock = ((GrowthResultList *)arg0)->firstBlock;
+    ((GrowthResultList *)arg0)->unk14 = ((GrowthResultList *)arg0)->firstBlock;
+    ((GrowthResultList *)arg0)->count = 0;
+    ((GrowthResultList *)arg0)->blockCount = 1;
+    ((GrowthResultList *)arg0)->lastCount = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1902,7 +1902,8 @@ extern "C" void *GrowthReviewPage_New(void *arg0, void *arg1) {
     return obj;
 }
 typedef struct GrowthReviewPage {
-    /* 0000 */ u8 pad0[0x66C];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x668];
     /* 066C */ void *unk66C;
     /* 0670 */ u8 obj670[0x120];
     /* 0790 */ u8 obj790[0x10];
@@ -1912,7 +1913,7 @@ typedef struct GrowthReviewPage {
 #pragma cplusplus reset
 void *GrowthReviewPage_Create(void *arg0) {
     PageScrollList_Create(arg0, 0);
-    *(void **)arg0 = lbl_1_data_15E7A0;
+    ((GrowthReviewPage *)arg0)->vtable = lbl_1_data_15E7A0;
     *(s32 *)((u8 *)&((GrowthReviewPage *)arg0)->unk66C) = 0;
     GrowthRowGroupList_Create(((GrowthReviewPage *)arg0)->obj670);
     Math_ClearVec4(((GrowthReviewPage *)arg0)->obj790);
@@ -2001,10 +2002,10 @@ void GrowthReviewPage_AddRows(char *arg0) {
     u32 i;
     s32 it[2];
     s32 end[2];
-    for (i = 0; i < (u32)GrowthRowGroupList_GetSize((int *)(arg0 + 0x670)); i++) {
-        ((GrowthReviewPage *)arg0)->unk7B0 += GrowthRowGroup_GetRowCount((void *)*((s32 *(*)(void *, u32))GrowthRowGroupList_At)(arg0 + 0x670, i));
-        GrowthRowList_Begin(it, (s32)GrowthRowGroup_GetRows((void *)*((s32 *(*)(void *, u32))GrowthRowGroupList_At)(arg0 + 0x670, i)));
-        for (; GrowthRowList_End(end, (s32)GrowthRowGroup_GetRows((void *)*((s32 *(*)(void *, u32))GrowthRowGroupList_At)(arg0 + 0x670, i))), ((int (*)(void *, void *))GrowthRowIter_NotEqual)(it, end); GrowthRowIter_Next(it)) {
+    for (i = 0; i < (u32)GrowthRowGroupList_GetSize((int *)(arg0 + OFFSET_OF(GrowthReviewPage, obj670))); i++) {
+        ((GrowthReviewPage *)arg0)->unk7B0 += GrowthRowGroup_GetRowCount((void *)*((s32 *(*)(void *, u32))GrowthRowGroupList_At)(arg0 + OFFSET_OF(GrowthReviewPage, obj670), i));
+        GrowthRowList_Begin(it, (s32)GrowthRowGroup_GetRows((void *)*((s32 *(*)(void *, u32))GrowthRowGroupList_At)(arg0 + OFFSET_OF(GrowthReviewPage, obj670), i)));
+        for (; GrowthRowList_End(end, (s32)GrowthRowGroup_GetRows((void *)*((s32 *(*)(void *, u32))GrowthRowGroupList_At)(arg0 + OFFSET_OF(GrowthReviewPage, obj670), i))), ((int (*)(void *, void *))GrowthRowIter_NotEqual)(it, end); GrowthRowIter_Next(it)) {
             if (**(s32 **)GrowthRowIter_Get(it) != 0) {
                 ScrollListBase_AddRowNode(arg0, (void *)**(s32 **)GrowthRowIter_Get(it), 1);
             }
@@ -2014,15 +2015,19 @@ void GrowthReviewPage_AddRows(char *arg0) {
 }
 
 void *GrowthRowGroup_GetRows(void *arg0) {
-    return (char *)arg0 + 0xE0;
+    return ((GrowthRowGroup *)arg0)->objE0;
 }
 
 int GrowthRowIter_NotEqual(void) {
     return !GrowthRowIter_Equal();
 }
 
+typedef struct GrowthRowIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+} GrowthRowIter;
 int GrowthRowIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((GrowthRowIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -2042,16 +2047,16 @@ void GrowthRowList_Begin(void *arg0, s32 arg1) {
 }
 
 void GrowthRowIter_Set(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((GrowthRowIter *)arg0)->unk0 = arg1;
+    *(s32 *)&((GrowthRowIter *)arg0)->unk4 = arg2;
 }
 
 extern void *GrowthRowList_GetAt(void *, void *);
 void *GrowthRowIter_Get();
 void *GrowthRowIter_Get(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((void *)((GrowthRowIter *)arg0)->unk4);
+    register void *value = ((void *)((GrowthRowIter *)base)->unk0);
     return GrowthRowList_GetAt(field, value);
 }
 
@@ -2085,13 +2090,13 @@ extern void fn_1_59AF60(void *);
 extern "C" void GrowthReviewPage_Release(char *arg0) {
     u32 i = 0;
     s32 *zero = 0;
-    for (; i < (u32)GrowthRowGroupList_GetSize((int *)(arg0 + 0x670)); i++) {
-        if (*((s32 *(*)(void *, u32))GrowthRowGroupList_At)(arg0 + 0x670, i) != 0) {
-            VObj08 *p = (VObj08 *)*((s32 *(*)(void *, u32))GrowthRowGroupList_At)(arg0 + 0x670, i);
+    for (; i < (u32)GrowthRowGroupList_GetSize((int *)(arg0 + OFFSET_OF(GrowthReviewPage, obj670))); i++) {
+        if (*((s32 *(*)(void *, u32))GrowthRowGroupList_At)(arg0 + OFFSET_OF(GrowthReviewPage, obj670), i) != 0) {
+            VObj08 *p = (VObj08 *)*((s32 *(*)(void *, u32))GrowthRowGroupList_At)(arg0 + OFFSET_OF(GrowthReviewPage, obj670), i);
             if (p != 0) {
                 p->vf08(1);
             }
-            *((s32 *(*)(void *, u32))GrowthRowGroupList_At)(arg0 + 0x670, i) = (s32)zero;
+            *((s32 *(*)(void *, u32))GrowthRowGroupList_At)(arg0 + OFFSET_OF(GrowthReviewPage, obj670), i) = (s32)zero;
         }
     }
     {
@@ -2107,15 +2112,19 @@ extern "C" void GrowthReviewPage_Release(char *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct GrowthRowList {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ u8 obj10[0x4];
+} GrowthRowList;
 void *GrowthRowList_GetAt(void *arg0, void *arg1) {
     u32 n = (u32)arg1 >> 6;
     u32 off = (u32)arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(GrowthRowList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return node + off * 4 + 0xc;
+    return node + off * 4 + OFFSET_OF(ListBlock, items);
 }
 
 int GrowthRowList_GetCount(int* arg0) { return arg0[1]; }
@@ -2137,7 +2146,7 @@ int GrowthRowGroupList_Clear(void *);
 void *GrowthRowGroupList_DestroyBlock(void *, s32);
 void *GrowthRowGroupList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15E858);
+        ((GrowthRowGroupList *)arg0)->vtable = ((u8 *)lbl_1_data_15E858);
         GrowthRowGroupList_Clear(arg0);
         *(int *)(((char *)((GrowthRowGroupList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((GrowthRowGroupList *)arg0)->unk18) = 0;
@@ -2195,8 +2204,8 @@ int GrowthRowGroupList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((GrowthRowGroupList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((GrowthRowGroupList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((GrowthRowGroupList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((GrowthRowGroupList *)arg0)->obj10;
     *(void **)((char *)((GrowthRowGroupList *)arg0)->unk18 + 4) = node;
     ((GrowthRowGroupList *)arg0)->unk18 = node;
     ((GrowthRowGroupList *)arg0)->unk8 += 1;
@@ -2218,7 +2227,7 @@ void *GrowthRowGroupList_InitBlock(void *arg0) {
 extern "C" void *GrowthRowGroupList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj08 *obj = *(VObj08 **)((u8 *)&((GrowthRowGroupList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_15E864);
+        ((GrowthRowGroupList *)arg0)->vtable = ((u32 *)lbl_1_data_15E864);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -2247,12 +2256,12 @@ s32 *GrowthRowGroupList_FindEntry(void *, u32);
 s32 *GrowthRowGroupList_FindEntry(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(GrowthRowGroupList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 #pragma cplusplus on
 extern "C" {

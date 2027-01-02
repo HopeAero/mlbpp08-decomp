@@ -1,5 +1,6 @@
 /* SaveBlock, SaveStep and SaveFile. Code from 0x5F5A0 to 0x622AC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/save/types.h"
@@ -405,13 +406,17 @@ extern "C" void Input_GetButtonPicture(s32, void *);
 
 #pragma scheduling on
 
+typedef struct ButtonPicture {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xFC];
+} ButtonPicture;
 #pragma scheduling on
 /* Makes a picture of a button for the controller in use. */
 extern "C" void *ButtonPicture_New(void *arg0) {
     void *p = Memory_NewInHeap(0x100, 1);
     if (p != 0) {
         Picture_Create(p);
-        *(void **)p = ((u8 *)lbl_1_data_6784);
+        ((ButtonPicture *)p)->vtable = ((u8 *)lbl_1_data_6784);
     }
     {
         s32 saved;
@@ -619,11 +624,17 @@ void SaveFile_IsBusy(void* arg0) {
     NandFile_IsBusy((char*)arg0 + 8);
 }
 
+typedef struct RemoteSaveFile {
+    /* 0000 */ void *vtable0[2];
+    /* 0008 */ u8 obj8[0xC];
+    /* 0014 */ u8 obj14[0x8];
+    /* 001C */ s32 unk1C;
+} RemoteSaveFile;
 #pragma scheduling on
 void* RemoteSaveFile_Create(void* arg0) {
     ((s32*)arg0)[0] = 0;
-    ((void**)arg0)[1] = ((u8 *)lbl_1_data_6808);
-    RemoteData_Create((char*)arg0 + 8);
+    ((RemoteSaveFile *)arg0)->vtable0[1] = ((u8 *)lbl_1_data_6808);
+    RemoteData_Create(((RemoteSaveFile *)arg0)->obj8);
     lbl_1_bss_7318[0] = arg0;
     return arg0;
 }
@@ -631,7 +642,7 @@ void* RemoteSaveFile_Create(void* arg0) {
 void* RemoteSaveFile_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
         lbl_1_bss_7318[0] = 0;
-        RemoteData_Destroy((char*)arg0 + 8, -1);
+        RemoteData_Destroy(((RemoteSaveFile *)arg0)->obj8, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -669,39 +680,39 @@ void RemoteSaveFile_ReadResult(s32* arg0) {
 
 extern void RemoteData_StartSetTitle(void*);
 void RemoteSaveFile_StartSetTitle(void* arg0) {
-    RemoteData_StartSetTitle((char*)arg0 + 8);
+    RemoteData_StartSetTitle(((RemoteSaveFile *)arg0)->obj8);
 }
 
 extern void RemoteData_StartGetTitle(void*);
 void RemoteSaveFile_StartGetTitle(void* arg0) {
-    RemoteData_StartGetTitle((char*)arg0 + 8);
+    RemoteData_StartGetTitle(((RemoteSaveFile *)arg0)->obj8);
 }
 
 extern void RemoteData_StartWrite(void*);
 void RemoteSaveFile_StartWrite(void* arg0) {
-    RemoteData_StartWrite((char*)arg0 + 8);
+    RemoteData_StartWrite(((RemoteSaveFile *)arg0)->obj8);
 }
 
 extern void RemoteData_StartRead(void*);
 void RemoteSaveFile_StartRead(void* arg0) {
-    RemoteData_StartRead((char*)arg0 + 8);
+    RemoteData_StartRead(((RemoteSaveFile *)arg0)->obj8);
 }
 
 s32 RemoteSaveFile_GetChannel(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+    return ((RemoteSaveFile *)arg0)->unk1C;
 }
 
 extern void RemoteData_SetChannel(void*);
 void RemoteSaveFile_SetChannel(void* arg0) {
-    RemoteData_SetChannel((char*)arg0 + 8);
+    RemoteData_SetChannel(((RemoteSaveFile *)arg0)->obj8);
 }
 
 void RemoteSaveFile_Update(void* arg0) {
-    RemoteData_Update((char*)arg0 + 8);
+    RemoteData_Update(((RemoteSaveFile *)arg0)->obj8);
 }
 
 s32 RemoteSaveFile_IsBusy(void *arg0) {
-    return *(s32 *)((char *)arg0 + 0x14) == 1;
+    return *(s32 *)((RemoteSaveFile *)arg0)->obj14 == 1;
 }
 
 typedef struct SaveBlock {
@@ -723,7 +734,7 @@ void *SaveBlock_Create(void *arg0) {
     f[2] = 0;
     *((u8 *)&((SaveBlock *)arg0)->unkC) = 0;
     *((u8 *)&((SaveBlock *)arg0)->unkD) = 0;
-    SaveStates_Create(f + 4);
+    SaveStates_Create(f + OFFSET_OF(SaveBlock, unk4));
     *(((SaveBlock *)arg0)->obj34) = 1;
     SaveStates_Reset(((SaveBlock *)arg0)->obj10, 3);
     return arg0;
@@ -844,7 +855,7 @@ extern "C" void SaveBlock_BeginRequest(V5FEB0 *arg0) {
 
 extern void *memset(void *, int, unsigned long);
 void SaveBlock_ClearRequest(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    *(s32 *)&((SaveBlock *)arg0)->unk4 = 0;
     ((SaveBlock *)arg0)->unkD = 0;
 }
 
@@ -1090,10 +1101,15 @@ s32 SaveDevice_StartGetTitle(void) { return 0; }
 
 s32 SaveDevice_StartSetTitle(void) { return 0; }
 
+typedef struct SaveLayout {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u8 obj4[0x100];
+    /* 0104 */ void *unk104;
+} SaveLayout;
 void *SaveLayout_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0x104) = ((u8 *)lbl_1_data_68C8);
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    memset((u8 *)arg0 + 4, 0, 0x100);
+    ((SaveLayout *)arg0)->unk104 = ((u8 *)lbl_1_data_68C8);
+    ((SaveLayout *)arg0)->unk0 = 0;
+    memset(((SaveLayout *)arg0)->obj4, 0, 0x100);
     return arg0;
 }
 
@@ -1110,7 +1126,7 @@ int SaveLayout_Destroy(void *arg0_, int arg1) {
 s32 SaveLayout_GetHeaderOffset(void) { return 0; }
 
 void SaveLayout_ClearPath(void *arg0) {
-    memset((u8 *)arg0 + 4, 0, 0x100);
+    memset(((SaveLayout *)arg0)->obj4, 0, 0x100);
 }
 
 void **FileStates_Create(void **arg0) {
@@ -1407,11 +1423,15 @@ void SaveStep_OnTimeout(void *arg0) {
     p[0xC] = 0;
 }
 
+typedef struct HeaderStep {
+    /* 0000 */ u8 pad0[0xC];
+    /* 000C */ void *unkC;
+} HeaderStep;
 extern void *lbl_1_data_6968[];
 void *HeaderStep_Create(void *arg0) {
     register void *result = arg0;
     SaveStep_Create(result);
-    *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_6968);
+    ((HeaderStep *)result)->unkC = ((u8 *)lbl_1_data_6968);
     return result;
 }
 
@@ -1476,11 +1496,15 @@ extern "C" void HeaderStep_OnHeaderBad(L61490_Obj *arg0) {
 
 int fn_1_6124C(void) { return 1; }
 
+typedef struct MessageStep {
+    /* 0000 */ u8 pad0[0xC];
+    /* 000C */ void *unkC;
+} MessageStep;
 extern void *lbl_1_data_69C0[];
 void *MessageStep_Create(void *arg0) {
     register void *result = arg0;
     SaveStep_Create(result);
-    *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_69C0);
+    ((MessageStep *)result)->unkC = ((u8 *)lbl_1_data_69C0);
     return result;
 }
 
@@ -1504,11 +1528,15 @@ extern "C" void MessageStep_Start(L612F0_Obj *arg0) {
     arg0->vf44((void *)SaveWindow_GetMessage(arg0->unk8->unk4));
 }
 
+typedef struct ReadStep {
+    /* 0000 */ u8 pad0[0xC];
+    /* 000C */ void *unkC;
+} ReadStep;
 #pragma cplusplus reset
 void *ReadStep_Create(void *arg0) {
     register void *result = arg0;
     SaveStep_Create(result);
-    *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_6A08);
+    ((ReadStep *)result)->unkC = ((u8 *)lbl_1_data_6A08);
     return result;
 }
 
@@ -1852,7 +1880,7 @@ void NandJob_TakeBlock(void *arg0) {
     void *FileSaveBlock_Get(void);
     void SaveStepsJob_FailBadState(void *);
     void *p = FileSaveBlock_Get();
-    M2C_FIELD(arg0, void **, 0x14) = p;
+    *(void * *)&((NandJob *)arg0)->unk14 = p;
     if (p == 0) {
         SaveStepsJob_FailBadState(arg0);
     }
@@ -1924,7 +1952,7 @@ void RemoteJob_TakeBlock(void *arg0) {
     void *RemoteSaveBlock_Get(void);
     void SaveStepsJob_FailBadState(void *);
     void *p = RemoteSaveBlock_Get();
-    M2C_FIELD(arg0, void **, 0x14) = p;
+    *(void * *)&((RemoteJob *)arg0)->unk14 = p;
     if (p == 0) {
         SaveStepsJob_FailBadState(arg0);
     }

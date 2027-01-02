@@ -226,10 +226,16 @@ void *LifeRankingsMenu_New(void *arg0) {
     return p;
 }
 
+/* 0x4750 bytes */
+typedef struct LifeRankingsMenu {
+    /* 0000 */ u32 vtbl;
+    /* 0004 */ u8 pad4[0x474C];
+} LifeRankingsMenu;
+
 /* Starts the player rankings, in MLB Life. */
 void *LifeRankingsMenu_Create(void *arg0) {
     PlayerRankingsMenu_Create(arg0, 0, 1);
-    *(u32 *)arg0 = (u32)((u8 *)lbl_1_data_1375E8);
+    ((LifeRankingsMenu *)arg0)->vtbl = (u32)((u8 *)lbl_1_data_1375E8);
     return arg0;
 }
 
@@ -281,11 +287,18 @@ void LifeBracketMenu_NewBracket(void *arg0) { LifeBracket_New(arg0); }
 
 extern void PlayoffDayMenu_Destroy(void*, int);
 
+/* 0x2E20 bytes */
+typedef struct LifePlayoffDayMenu {
+    /* 0000 */ void *vtbl;
+    /* 0004 */ u8 pad4[0x2E18];
+    /* 2E1C */ s32 unk2E1C;
+} LifePlayoffDayMenu;
+
 /* Starts the bracket after a day of the postseason, in MLB Life. */
 void *LifePlayoffDayMenu_Create(void *arg0) {
     PlayoffDayMenu_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1377E0);
-    *(s32 *)((u8 *)arg0 + 0x2E1C) = 2;
+    ((LifePlayoffDayMenu *)arg0)->unk2E1C = 2;
     return arg0;
 }
 
@@ -310,7 +323,7 @@ void *LifePlayoffDayMenu_New(void *arg0) {
 /* Leaves at once when there were no games that day. */
 void LifePlayoffDayMenu_Init(void *arg0) {
     SeasonScreen_Init(arg0);
-    if (LifeDay_CheckResults((u8 *)arg0 + 0x2e1c) != 0) {
+    if (LifeDay_CheckResults(&((LifePlayoffDayMenu *)arg0)->unk2E1C) != 0) {
         PlayoffDayMenu_Finish(arg0, 0);
     }
 }
@@ -325,7 +338,7 @@ void LifePlayoffDayMenu_NewBracket(void *arg0) { LifeBracket_New(arg0); }
 
 #pragma dont_inline reset
 
-s32 fn_1_442308(void *arg0) { return *(s32 *)((u8 *)arg0 + 0x2E1C); }
+s32 fn_1_442308(void *arg0) { return ((LifePlayoffDayMenu *)arg0)->unk2E1C; }
 
 s32 fn_1_442310(void) { return 0; }
 
@@ -337,13 +350,20 @@ s32 fn_1_442324(void) { return 0; }
 
 s32 fn_1_44232C(void) { return 0; }
 
+/* 0x2E30 bytes */
+typedef struct LifePlayoffOtherDayMenu {
+    /* 0000 */ LifePlayoffDayMenu menu;
+    /* 2E20 */ s32 unk2E20;
+    /* 2E24 */ u8 pad2E24[0xC];
+} LifePlayoffOtherDayMenu;
+
 extern void *lbl_1_data_137908[];
 #pragma dont_inline on
 /* Starts the bracket after a postseason day the player's team does not play. */
 void *LifePlayoffOtherDayMenu_Create(void *arg0) {
     LifePlayoffDayMenu_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_137908);
-    *(s32 *)((u8 *)arg0 + 0x2E20) = 2;
+    ((LifePlayoffOtherDayMenu *)arg0)->unk2E20 = 2;
     return arg0;
 }
 
@@ -375,7 +395,7 @@ void LifePlayoffOtherDayMenu_Release(void *arg0) { PlayoffDayMenu_Release(arg0);
 
 /* Asks for the files of the bracket, or leaves when there were no games. */
 void LifePlayoffOtherDayMenu_RequestFiles(void *arg0) {
-    if (LifeDay_CheckOtherResults((u8 *)arg0 + 0x2E20) != 0) {
+    if (LifeDay_CheckOtherResults(&((LifePlayoffOtherDayMenu *)arg0)->unk2E20) != 0) {
         PlayoffDayMenu_Finish(arg0, 0);
     } else {
         PlayoffDayMenu_RequestFiles(arg0);
@@ -386,7 +406,7 @@ extern void PlayoffDayMenu_Build(void);
 extern void PlayoffDayMenu_Update(void);
 void LifePlayoffOtherDayMenu_BuildStep(void) { PlayoffDayMenu_Build(); }
 
-s32 fn_1_442490(void *arg0) { return *(s32 *)((u8 *)arg0 + 0x2E20); }
+s32 fn_1_442490(void *arg0) { return ((LifePlayoffOtherDayMenu *)arg0)->unk2E20; }
 
 void LifePlayoffOtherDayMenu_Update(void) { PlayoffDayMenu_Update(); }
 

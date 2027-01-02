@@ -1,5 +1,7 @@
 /* Player and SuccessAbilityList. Code from 0x1FFC70 to 0x201500 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/player.h"
 #include "engine/file/files.h"
 #include "engine/2d/picture.h"
 #include "engine/2d/pane.h"
@@ -191,8 +193,8 @@ extern "C" void SuccessAbilityList_DrawOtherPage(void *arg0) {
 void SuccessAbilityList_AddStatePlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 != 0) {
         SuccessAbilityList_DrawStatePlate(arg0, 3, arg2, lbl_1_rodata_18968[arg3][0], lbl_1_rodata_18968[arg3][1]);
-        arg0[arg3 * 2 + 0x1E8] = arg1;
-        arg0[arg3 * 2 + 0x1E9] = 0x7F;
+        arg0[arg3 * 2 + OFFSET_OF(SuccessAbilityList, obj1E8)] = arg1;
+        arg0[arg3 * 2 + OFFSET_OF(SuccessAbilityList, obj1E8[1])] = 0x7F;
     } else {
         SuccessAbilityList_DrawFramePicture(arg0, 3, 4, lbl_1_rodata_18968[arg3][0], lbl_1_rodata_18968[arg3][1]);
     }
@@ -286,76 +288,76 @@ void SuccessAbilityList_DrawTacticPlates(void *arg0) {
 
 /* Tells whether the player is a good pinch runner. */
 s8 Player_HasPinchRunnerTrait(void *arg0) {
-    return Traits_HasPinchRunnerRole((u32 *)((u8 *)arg0 + 0x7C));
+    return Traits_HasPinchRunnerRole((u32 *)((Player *)arg0)->traits);
 }
 
 /* Tells whether the player is a good defensive replacement. */
 s8 Player_HasDefensiveSubTrait(void *arg0) {
-    return Traits_HasDefensiveSubRole((u32 *)((u8 *)arg0 + 0x7C));
+    return Traits_HasDefensiveSubRole((u32 *)((Player *)arg0)->traits);
 }
 
 extern s32 Traits_HasDefensiveLiability(void *);
 /* Tells whether the player is a liability on defense. */
 s8 Player_HasDefensiveLiabilityTrait(void *arg0) {
-    return Traits_HasDefensiveLiability((u8 *)arg0 + 0x7C);
+    return Traits_HasDefensiveLiability(((Player *)arg0)->traits);
 }
 
 /* Tells whether the pitcher is a favourite of the fans. */
 s8 Player_HasPopularPitcherTrait(void *arg0) {
-    return Traits_HasPopularPitcher((u8 *)arg0 + 0x7C);
+    return Traits_HasPopularPitcher(((Player *)arg0)->traits);
 }
 
 extern s32 Traits_GetSwing(void *);
 /* Tells whether the player often swings for power or for contact. */
 s8 Player_GetSwingTrait(void *arg0) {
-    return Traits_GetSwing((u8 *)arg0 + 0x7C);
+    return Traits_GetSwing(((Player *)arg0)->traits);
 }
 
 /* Tells whether the player swings from the first pitch or waits for his pitch. */
 s8 Player_GetPatienceTrait(void *arg0) {
-    return Traits_GetPatience((u8 *)arg0 + 0x7C);
+    return Traits_GetPatience(((Player *)arg0)->traits);
 }
 
 /* Tells whether the player steals often or seldom. */
 s8 Player_GetStealTacticTrait(void *arg0) {
-    return Traits_GetStealTactic((u8 *)arg0 + 0x7C);
+    return Traits_GetStealTactic(((Player *)arg0)->traits);
 }
 
 /* Tells whether the player runs the bases aggressively. */
 s8 Player_HasAggressiveRunningTrait(void *arg0) {
-    return Traits_HasAggressiveRunning((u8 *)arg0 + 0x7C);
+    return Traits_HasAggressiveRunning(((Player *)arg0)->traits);
 }
 
 /* Tells whether the player fields aggressively. */
 s8 Player_HasAggressiveFieldingTrait(void *arg0) {
-    return Traits_HasAggressiveFielding((u8 *)arg0 + 0x7C);
+    return Traits_HasAggressiveFielding(((Player *)arg0)->traits);
 }
 
 extern s32 Traits_GetPitchMix(void *);
 /* Tells whether the pitcher throws mostly fastballs or mostly breaking balls. */
 s8 Player_GetPitchMixTrait(void *arg0) {
-    return Traits_GetPitchMix((u8 *)arg0 + 0x7C);
+    return Traits_GetPitchMix(((Player *)arg0)->traits);
 }
 
 /* Tells whether the pitcher works at a quick tempo. */
 s8 Player_HasQuickTempoTrait(void *arg0) {
-    return Traits_HasQuickTempo((u8 *)arg0 + 0x7C);
+    return Traits_HasQuickTempo(((Player *)arg0)->traits);
 }
 
 /* Tells whether the player's batting changes the mood of the team. */
 s8 Player_HasMoodMakerTrait(void *arg0) {
-    return Traits_HasMoodMaker((u8 *)arg0 + 0x7C);
+    return Traits_HasMoodMaker(((Player *)arg0)->traits);
 }
 
 /* Tells whether the player lifts or lowers the morale of the team. */
 s8 Player_GetTeamMoraleTrait(void *arg0) {
-    return Traits_GetTeamMorale((u8 *)arg0 + 0x7C);
+    return Traits_GetTeamMorale(((Player *)arg0)->traits);
 }
 
 extern s32 Traits_GetBuntTactic(void *);
 /* Tells whether the player bunts to advance runners or never does. */
 s8 Player_GetBuntTacticTrait(void *arg0) {
-    return Traits_GetBuntTactic((u8 *)arg0 + 0x7C);
+    return Traits_GetBuntTactic(((Player *)arg0)->traits);
 }
 
 extern const s16 sPos18968_189F8[][2];
@@ -364,8 +366,8 @@ extern const s16 sPos18968_189F8[][2];
 void SuccessAbilityList_AddTacticPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg3 != 0) {
         SuccessAbilityList_PlacePlate(arg0, arg1, arg2, arg3, lbl_1_rodata_18968[arg4][0], lbl_1_rodata_18968[arg4][1]);
-        arg0[arg4 * 2 + 0x1E8] = arg2;
-        arg0[arg4 * 2 + 0x1E9] = arg3;
+        arg0[arg4 * 2 + OFFSET_OF(SuccessAbilityList, obj1E8)] = arg2;
+        arg0[arg4 * 2 + OFFSET_OF(SuccessAbilityList, obj1E8[1])] = arg3;
     } else {
         SuccessAbilityList_DrawFramePicture(arg0, 3, 4, lbl_1_rodata_18968[arg4][0], lbl_1_rodata_18968[arg4][1]);
     }
@@ -377,28 +379,28 @@ void SuccessAbilityList_AddTacticPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s
 s32 SuccessAbilityList_MoveOnOther(s8 *arg0, s32 arg1) {
     switch (arg1) {
     case 1:
-        ((SuccessAbilityList *)arg0)->unk3C++;
-        if (arg0[0x3C] >= 30) {
-            ((SuccessAbilityList *)arg0)->unk3C = 0;
+        (*(u8 *)&((SuccessAbilityList *)arg0)->window.unk3C)++;
+        if (((SuccessAbilityList *)arg0)->window.unk3C >= 30) {
+            ((SuccessAbilityList *)arg0)->window.unk3C = 0;
         }
         break;
     case 2:
-        ((SuccessAbilityList *)arg0)->unk3C--;
-        if (arg0[0x3C] < 0) {
-            ((SuccessAbilityList *)arg0)->unk3C = 29;
+        (*(u8 *)&((SuccessAbilityList *)arg0)->window.unk3C)--;
+        if (((SuccessAbilityList *)arg0)->window.unk3C < 0) {
+            ((SuccessAbilityList *)arg0)->window.unk3C = 29;
         }
         break;
     case 3:
-        if (arg0[0x3C] < 5) {
+        if (((SuccessAbilityList *)arg0)->window.unk3C < 5) {
             return 0;
         }
-        ((SuccessAbilityList *)arg0)->unk3C -= 5;
+        *(u8 *)&((SuccessAbilityList *)arg0)->window.unk3C -= 5;
         break;
     case 4:
-        if (arg0[0x3C] >= 25) {
+        if (((SuccessAbilityList *)arg0)->window.unk3C >= 25) {
             return 0;
         }
-        ((SuccessAbilityList *)arg0)->unk3C += 5;
+        *(u8 *)&((SuccessAbilityList *)arg0)->window.unk3C += 5;
         break;
     }
     return 1;
@@ -409,7 +411,7 @@ extern void CursorFrame_SetSize(void *, f32, f32);
 void SuccessAbilityList_PlaceOtherCursor(u8 *arg0) {
     s8 i;
     CursorFrame_SetSize(((SuccessAbilityList *)arg0)->unk1E0, 98.0f, 28.0f);
-    i = ((SuccessAbilityList *)arg0)->unk3C;
+    i = ((SuccessAbilityList *)arg0)->window.unk3C;
     Pane_SetPosXY(((SuccessAbilityList *)arg0)->unk1E0, (f32)lbl_1_rodata_18968[i][0], (f32)lbl_1_rodata_18968[i][1]);
     SuccessAbilityList_PickDescription(arg0);
 }
@@ -482,113 +484,113 @@ void SuccessAbilityList_DrawPitchingPage(void *arg0) {
 
 /* Tells how the pitcher does with runners in scoring position. */
 s8 Player_GetPinchPitchingTrait(void *arg0) {
-    return Traits_GetPinchPitching((u8 *)arg0 + 0x7C);
+    return Traits_GetPinchPitching(((Player *)arg0)->traits);
 }
 
 /* Tells how the pitcher does against left-handed batters. */
 s8 Player_GetVersusLeftyBatterTrait(void *arg0) {
-    return Traits_GetVersusLeftyBatter((u8 *)arg0 + 0x7C);
+    return Traits_GetVersusLeftyBatter(((Player *)arg0)->traits);
 }
 
 /* Tells whether the pitcher does badly with runners on base. */
 s8 Player_HasPoorSetPositionTrait(void *arg0) {
-    return Traits_HasPoorSetPosition((u8 *)arg0 + 0x7C);
+    return Traits_HasPoorSetPosition(((Player *)arg0)->traits);
 }
 
 /* Tells how quick the pitcher delivers with runners on. */
 s8 Player_GetQuickReleaseTrait(void *arg0) {
-    return Traits_GetQuickRelease((u8 *)arg0 + 0x7C);
+    return Traits_GetQuickRelease(((Player *)arg0)->traits);
 }
 
 /* Tells how fast the pitcher recovers from being tired. */
 s8 Player_GetRecoveryTrait(void *arg0) {
-    return Traits_GetRecovery((u8 *)arg0 + 0x7C);
+    return Traits_GetRecovery(((Player *)arg0)->traits);
 }
 
 /* Tells how much the condition changes what the pitcher does. */
 s8 Player_GetPitcherConsistencyTrait(void *arg0) {
-    return Traits_GetPitcherConsistency((u8 *)arg0 + 0x7C);
+    return Traits_GetPitcherConsistency(((Player *)arg0)->traits);
 }
 
 /* Tells whether the pitcher controls low pitches well. */
 s8 Player_HasLowPitchTrait(void *arg0) {
-    return Traits_HasLowPitch((u8 *)arg0 + 0x7C);
+    return Traits_HasLowPitch(((Player *)arg0)->traits);
 }
 
 /* Tells whether a pitcher throws a heavy ball, hard to hit far, or a light one. */
 s8 Player_GetHeavyBallTrait(void *arg0) {
-    return Traits_GetHeavyBall((u8 *)arg0 + 0x7C);
+    return Traits_GetHeavyBall(((Player *)arg0)->traits);
 }
 
 /* Tells whether a badly thrown pitch tends to miss the middle or go right there. */
 s8 Player_GetSafePitchTrait(void *arg0) {
-    return Traits_GetSafePitch((u8 *)arg0 + 0x7C);
+    return Traits_GetSafePitch(((Player *)arg0)->traits);
 }
 
 /* Tells whether the pitcher does badly when closing out a game. */
 s8 Player_HasPoorCloserTrait(void *arg0) {
-    return Traits_HasPoorCloser((u8 *)arg0 + 0x7C);
+    return Traits_HasPoorCloser(((Player *)arg0)->traits);
 }
 
 /* Tells whether the pitcher walks many batters. */
 s8 Player_HasWildTrait(void *arg0) {
-    return Traits_HasWild((u8 *)arg0 + 0x7C);
+    return Traits_HasWild(((Player *)arg0)->traits);
 }
 
 /* Tells whether the pitcher does well in the late innings. */
 s8 Player_HasStrongFinisherTrait(void *arg0) {
-    return Traits_HasStrongFinisher((u8 *)arg0 + 0x7C);
+    return Traits_HasStrongFinisher(((Player *)arg0)->traits);
 }
 
 extern s32 Traits_HasSlowStarter(void *);
 /* Tells whether the pitcher is slow at getting going. */
 s8 Player_HasSlowStarterTrait(void *arg0) {
-    return Traits_HasSlowStarter((u8 *)arg0 + 0x7C);
+    return Traits_HasSlowStarter(((Player *)arg0)->traits);
 }
 
 /* Tells whether the pitcher does well with two strikes. */
 s8 Player_HasDrKTrait(void *arg0) {
-    return Traits_HasDrK((u8 *)arg0 + 0x7C);
+    return Traits_HasDrK(((Player *)arg0)->traits);
 }
 
 /* Tells whether a pitcher is good at throwing to the bases. */
 s8 Player_HasPickoffTrait(void *arg0) {
-    return Traits_HasPickoff((u8 *)arg0 + 0x7C);
+    return Traits_HasPickoff(((Player *)arg0)->traits);
 }
 
 /* Tells whether the pitcher's motion hides what he throws. */
 s8 Player_HasSameDeliveryTrait(void *arg0) {
-    return Traits_HasSameDelivery((u8 *)arg0 + 0x7C);
+    return Traits_HasSameDelivery(((Player *)arg0)->traits);
 }
 
 /* Tells whether the pitcher fields well the balls hit back to him. */
 s8 Player_HasReflexesTrait(void *arg0) {
-    return Traits_HasReflexes((u8 *)arg0 + 0x7C);
+    return Traits_HasReflexes(((Player *)arg0)->traits);
 }
 
 /* Tells whether the pitcher tends to win or to lose games by luck. */
 s8 Player_GetLuckTrait(void *arg0) {
-    return Traits_GetLuck((u8 *)arg0 + 0x7C);
+    return Traits_GetLuck(((Player *)arg0)->traits);
 }
 
 /* Tells whether the pitcher makes batters nervous. */
 s8 Player_HasIntimidatingPitcherTrait(void *arg0) {
-    return Traits_HasIntimidatingPitcher((u8 *)arg0 + 0x7C);
+    return Traits_HasIntimidatingPitcher(((Player *)arg0)->traits);
 }
 
 /* Tells whether the pitcher's ball spins like a gyroscope. */
 s8 Player_HasGyroballTrait(void *arg0) {
-    return Traits_HasGyroball((u8 *)arg0 + 0x7C);
+    return Traits_HasGyroball(((Player *)arg0)->traits);
 }
 
 /* Tells whether the pitcher's fastball sometimes turns inside or outside. */
 s8 Player_HasNaturalCutTrait(void *arg0) {
-    return Traits_HasNaturalCut((u8 *)arg0 + 0x7C);
+    return Traits_HasNaturalCut(((Player *)arg0)->traits);
 }
 
 /* Tells whether the pitcher relaxes too much against weak batters. */
 s8 Player_HasCarelessTrait(void *arg0) {
-    return Traits_HasCareless((u8 *)arg0 + 0x7C);
+    return Traits_HasCareless(((Player *)arg0)->traits);
 }
 
 #pragma cplusplus on
@@ -596,8 +598,8 @@ s8 Player_HasCarelessTrait(void *arg0) {
 extern "C" void SuccessAbilityList_AddPitchingPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg3 != 0) {
         SuccessAbilityList_PlacePlate(arg0, arg1, arg2, arg3, sPos18968_189F8[arg4][0], sPos18968_189F8[arg4][1]);
-        arg0[arg4 * 2 + 0x1E8] = arg2;
-        arg0[arg4 * 2 + 0x1E9] = arg3;
+        arg0[arg4 * 2 + OFFSET_OF(SuccessAbilityList, obj1E8)] = arg2;
+        arg0[arg4 * 2 + OFFSET_OF(SuccessAbilityList, obj1E8[1])] = arg3;
     } else {
         SuccessAbilityList_DrawFramePicture(arg0, 1, 4, sPos18968_189F8[arg4][0], sPos18968_189F8[arg4][1]);
         ((SuccessAbilityList *)arg0)->unk239++;
@@ -609,19 +611,19 @@ extern "C" void SuccessAbilityList_AddPitchingPlate(u8 *arg0, s32 arg1, s32 arg2
 extern "C" s32 SuccessAbilityList_MoveOnPitching(u8 *p, s32 dir) {
     switch (dir) {
     case 1:
-        ((SuccessAbilityList *)p)->unk3C++;
-        if ((s8)((SuccessAbilityList *)p)->unk3C >= (s8)((SuccessAbilityList *)p)->unk238) {
-            ((SuccessAbilityList *)p)->unk3C = 0;
+        (*(u8 *)&((SuccessAbilityList *)p)->window.unk3C)++;
+        if ((s8)((SuccessAbilityList *)p)->window.unk3C >= (s8)((SuccessAbilityList *)p)->unk238) {
+            ((SuccessAbilityList *)p)->window.unk3C = 0;
         }
         break;
     case 2:
-        ((SuccessAbilityList *)p)->unk3C--;
-        if ((s8)((SuccessAbilityList *)p)->unk3C < 0) {
-            ((SuccessAbilityList *)p)->unk3C = ((SuccessAbilityList *)p)->unk238 - 1;
+        (*(u8 *)&((SuccessAbilityList *)p)->window.unk3C)--;
+        if ((s8)((SuccessAbilityList *)p)->window.unk3C < 0) {
+            ((SuccessAbilityList *)p)->window.unk3C = ((SuccessAbilityList *)p)->unk238 - 1;
         }
         break;
     case 3:
-        switch ((s8)((SuccessAbilityList *)p)->unk3C) {
+        switch ((s8)((SuccessAbilityList *)p)->window.unk3C) {
         case 0:
         case 1:
         case 2:
@@ -635,30 +637,30 @@ extern "C" s32 SuccessAbilityList_MoveOnPitching(u8 *p, s32 dir) {
         case 9:
         case 10:
         case 11:
-            ((SuccessAbilityList *)p)->unk3C -= 4;
+            *(u8 *)&((SuccessAbilityList *)p)->window.unk3C -= 4;
             break;
         case 12:
-            ((SuccessAbilityList *)p)->unk3C = 8;
+            ((SuccessAbilityList *)p)->window.unk3C = 8;
             break;
         case 13:
-            ((SuccessAbilityList *)p)->unk3C = 9;
+            ((SuccessAbilityList *)p)->window.unk3C = 9;
             break;
         case 14:
-            ((SuccessAbilityList *)p)->unk3C = 0xA;
+            ((SuccessAbilityList *)p)->window.unk3C = 0xA;
             break;
         case 15:
-            ((SuccessAbilityList *)p)->unk3C = 0xA;
+            ((SuccessAbilityList *)p)->window.unk3C = 0xA;
             break;
         case 16:
-            ((SuccessAbilityList *)p)->unk3C = 0xB;
+            ((SuccessAbilityList *)p)->window.unk3C = 0xB;
             break;
         default:
-            ((SuccessAbilityList *)p)->unk3C -= 5;
+            *(u8 *)&((SuccessAbilityList *)p)->window.unk3C -= 5;
             break;
         }
         break;
     case 4:
-        switch ((s8)((SuccessAbilityList *)p)->unk3C) {
+        switch ((s8)((SuccessAbilityList *)p)->window.unk3C) {
         case 0:
         case 1:
         case 2:
@@ -667,19 +669,19 @@ extern "C" s32 SuccessAbilityList_MoveOnPitching(u8 *p, s32 dir) {
         case 5:
         case 6:
         case 7:
-            ((SuccessAbilityList *)p)->unk3C += 4;
+            *(u8 *)&((SuccessAbilityList *)p)->window.unk3C += 4;
             break;
         case 8:
-            ((SuccessAbilityList *)p)->unk3C = 0xC;
+            ((SuccessAbilityList *)p)->window.unk3C = 0xC;
             break;
         case 9:
-            ((SuccessAbilityList *)p)->unk3C = 0xD;
+            ((SuccessAbilityList *)p)->window.unk3C = 0xD;
             break;
         case 10:
-            ((SuccessAbilityList *)p)->unk3C = 0xE;
+            ((SuccessAbilityList *)p)->window.unk3C = 0xE;
             break;
         case 11:
-            ((SuccessAbilityList *)p)->unk3C = 0x10;
+            ((SuccessAbilityList *)p)->window.unk3C = 0x10;
             break;
         case 0x1B:
         case 0x1C:
@@ -688,7 +690,7 @@ extern "C" s32 SuccessAbilityList_MoveOnPitching(u8 *p, s32 dir) {
         case 0x1F:
             return 0;
         default:
-            ((SuccessAbilityList *)p)->unk3C += 5;
+            *(u8 *)&((SuccessAbilityList *)p)->window.unk3C += 5;
             break;
         }
         break;

@@ -1,6 +1,8 @@
 /* Who chooses how detailed each character is drawn by how far it is from the camera. */
 #pragma cplusplus on
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
@@ -31,15 +33,30 @@ extern void *lbl_1_data_24B60[10];
 }
 
 extern "C" {
+/* 0x88 bytes */
+typedef struct ModelDetail {
+    /* 00 */ UpdateTask task;
+    /* 38 */ s32 camera;
+    /* 3C */ u8 unk3C;
+    /* 3D */ u8 pad3D[0x3];
+    /* 40 */ u8 obj40[12];
+    /* 4C */ void *unk4C;
+    /* 50 */ u8 pad50[0x4];
+    /* 54 */ s32 unk54;
+    /* 58 */ s32 unk58;
+    /* 5C */ s32 unk5C;
+    /* 60 */ u8 pad60[0x28];
+} ModelDetail;
+
 /* Creates the one who chooses how detailed each character is drawn by how far the camera is. */
 void *ModelDetail_Create(void *arg0) {
     s32 *p = (s32 *)Memory_New(0x88);
     if (p != 0) {
         s32 i;
         UpdateTask_Create(p);
-        p[0] = (s32)lbl_1_data_24B60;
+        *(s32 *)&((ModelDetail *)p)->task.vtbl = (s32)lbl_1_data_24B60;
         p[0x38 / 4] = 0;
-        ((u8 *)p)[0x3C] = 0;
+        ((ModelDetail *)p)->unk3C = 0;
         p[0x40 / 4] = (s32)lbl_1_data_1D95C;
         p[0x44 / 4] = 0;
         p[0x48 / 4] = 0;
@@ -64,34 +81,28 @@ void *ModelDetail_Create(void *arg0) {
 
 /* Turns on or off the choice of detail by distance. */
 void ModelDetail_SetOn(char *arg0, s32 arg1) {
-    arg0[0x3C] = arg1;
+    ((ModelDetail *)arg0)->unk3C = arg1;
     if ((u8)arg1 != 0) {
-        *(s32 *)(arg0 + 0x54) = 1;
-        *(s32 *)(arg0 + 0x58) = 0;
-        *(s32 *)(arg0 + 0x5C) = 0;
+        ((ModelDetail *)arg0)->unk54 = 1;
+        ((ModelDetail *)arg0)->unk58 = 0;
+        ((ModelDetail *)arg0)->unk5C = 0;
     } else {
-        *(s32 *)(arg0 + 0x54) = 0;
-        *(s32 *)(arg0 + 0x58) = 0;
-        *(s32 *)(arg0 + 0x5C) = 0;
+        ((ModelDetail *)arg0)->unk54 = 0;
+        ((ModelDetail *)arg0)->unk58 = 0;
+        ((ModelDetail *)arg0)->unk5C = 0;
     }
 }
 
-typedef struct ModelDetail {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ s32 unk38;
-    /* 003C */ u8 pad3C[0x10];
-    /* 004C */ u8 *unk4C;
-} ModelDetail;
 /* Tells which camera the distances are measured from. */
 void ModelDetail_SetCamera(void *arg0, s32 arg1) {
-    ((ModelDetail *)arg0)->unk38 = arg1;
+    ((ModelDetail *)arg0)->camera = arg1;
 }
 
 #pragma optimize_for_size on
 /* Adds a character to those whose detail depends on the distance. */
 void ModelDetail_AddModel(char *arg0, char *arg1) {
     char *next;
-    char *node = arg0 + 0x40;
+    char *node = arg0 + OFFSET_OF(ModelDetail, obj40);
     for (;;) {
         next = *(char **)(node + 0xC);
         if (next == 0) {
@@ -176,7 +187,7 @@ void ModelDetail_UpdateAll(u8 *arg0) {
     s32 lvl;
     void *item;
     u8 *node;
-    for (node = ((ModelDetail *)arg0)->unk4C; node != 0; node = *(u8 **)(node + 0xC)) {
+    for (node = ((u8 *)((ModelDetail *)arg0)->unk4C); node != 0; node = *(u8 **)(node + 0xC)) {
         f32 buf[4] __attribute__((aligned(16)));
         f32 v[4] __attribute__((aligned(16)));
         f32 *src;
@@ -184,13 +195,13 @@ void ModelDetail_UpdateAll(u8 *arg0) {
         f32 scale;
         item = *(void **)(node + 4);
         lvl = 1;
-        src = Camera_GetEye(*(void **)((u8 *)&((ModelDetail *)arg0)->unk38));
+        src = Camera_GetEye(*(void **)((u8 *)&((ModelDetail *)arg0)->camera));
         v[0] = src[0];
         v[1] = src[1];
         v[2] = src[2];
         v[3] = src[3];
         Model_GetBonePosition(buf, item, 6);
-        scale = *(f32 *)(*(u8 **)((u8 *)&((ModelDetail *)arg0)->unk38) + 0x1D8);
+        scale = *(f32 *)(*(u8 **)((u8 *)&((ModelDetail *)arg0)->camera) + 0x1D8);
         d = Vec_GetDistance(v, buf);
         d *= scale;
         if (d >= lbl_1_bss_8398) {

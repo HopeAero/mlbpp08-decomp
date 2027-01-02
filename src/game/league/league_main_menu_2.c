@@ -1,5 +1,7 @@
 /* LeagueMode, LeagueMatchCard and LeagueMainMatchCard. Code from 0x3974B8 to 0x398330 of ovl_main. */
 #include "common.h"
+#include "game/league/league_main_match_card_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/league/types.h"
@@ -560,7 +562,8 @@ void LeagueMode_WaitLoad(LeagueMode *self) {
 }
 
 typedef struct LeagueMatchCard {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ s32 unkDC;
     /* 00E0 */ void *unkE0;
     /* 00E4 */ s32 unkE4;
@@ -574,7 +577,7 @@ typedef struct LeagueMatchCard {
 } LeagueMatchCard;
 void *LeagueMatchCard_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = lbl_1_data_12A270;
+    ((LeagueMatchCard *)arg0)->vtable = lbl_1_data_12A270;
     ((LeagueMatchCard *)arg0)->unkDC = -1;
     *(s32 *)((u8 *)&((LeagueMatchCard *)arg0)->unkE0) = 0;
     ((LeagueMatchCard *)arg0)->unkE4 = 0;
@@ -591,7 +594,7 @@ extern "C" void *LeagueMatchCard_Destroy(void *arg0, s32 arg1) {
     s32 i;
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        *(void **)self = lbl_1_data_12A270;
+        ((LeagueMatchCard *)self)->vtable = lbl_1_data_12A270;
         Obj3979C4 *p = ((Obj3979C4 *)((LeagueMatchCard *)self)->unkE0);
         if (p != 0) {
             if (p != 0) {
@@ -600,12 +603,12 @@ extern "C" void *LeagueMatchCard_Destroy(void *arg0, s32 arg1) {
             ((LeagueMatchCard *)self)->unkE0 = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
-            Obj3979C4 *q = *(Obj3979C4 **)(self + off + 0xE4);
+            Obj3979C4 *q = *(Obj3979C4 **)(self + off + OFFSET_OF(LeagueMatchCard, unkE4));
             if (q != 0) {
                 if (q != 0) {
                     q->v08(1);
                 }
-                *(Obj3979C4 **)(self + off + 0xE4) = 0;
+                *(Obj3979C4 **)(self + off + OFFSET_OF(LeagueMatchCard, unkE4)) = 0;
             }
         }
         Pane_Destroy(arg0, 0);
@@ -721,7 +724,7 @@ extern "C" void LeagueMatchCard_SetMatch(void *obj, s32 *__restrict arg) {
 void *LeagueMainMatchCard_Create(void *arg0) {
     s32 *p = (s32 *)arg0;
     LeagueMatchCard_Create(arg0);
-    *(void **)arg0 = lbl_1_data_12A22C;
+    ((LeagueMainMatchCard *)arg0)->vtable = lbl_1_data_12A22C;
     p[0x10C / 4] = 0;
     p[0x110 / 4] = 0;
     p[0xEC / 4] = 0;
@@ -789,7 +792,7 @@ void LeagueMainMatchCard_Build(void *arg0) {
 
 extern void LeagueMatchCard_SetMatch();
 void LeagueMainMatchCard_SetGameNumber(u8 *arg0, s32 arg1) {
-    NumberText_SetValue((void *)(*(s32 *)(arg0 + 0x114)), arg1, 1, 0);
+    NumberText_SetValue((void *)(((LeagueMainMatchCard *)arg0)->unk114), arg1, 1, 0);
 }
 
 void LeagueMainMatchCard_SetWins(void *arg0, s32 arg1, s32 arg2) {
@@ -797,7 +800,7 @@ void LeagueMainMatchCard_SetWins(void *arg0, s32 arg1, s32 arg2) {
     if (arg1 == 0) {
         idx = 1;
     }
-    NumberText_SetValue((void *)(*(s32 *)((u8 *)arg0 + idx * 4 + 0x114)), arg2, 1, 0);
+    NumberText_SetValue((void *)(*(s32 *)((u8 *)&((LeagueMainMatchCard *)arg0)->unk114 + idx * 4)), arg2, 1, 0);
 }
 
 void LeagueMainMatchCard_SetMatch(void *arg0, u8 *arg1) {

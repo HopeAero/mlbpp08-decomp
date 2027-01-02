@@ -1,5 +1,10 @@
 /* LifeMessageQueue, LifeChoicePanel and LifeGrowthPanel. Code from 0x45FD20 to 0x460B18 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/life/life_growth_chart_data.h"
+#include "game/life/life_item_entry_data.h"
+#include "game/season/season_message_extra_list_data.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -27,23 +32,33 @@
 inline void operator delete(void *p) { Memory_Delete(p); }
 #pragma cplusplus reset
 
-/* Life Choice Panel: 0x1A0 bytes. */
+/* 0x1A0 bytes */
 typedef struct LifeChoicePanel {
-    u8 pad0[0x19C];
+    /* 000 */ void *vtbl;
+    /* 004 */ u8 pad4[0x198];
     /* 19C */ u8 sub;
-    u8 pad19D[0x3];
 } LifeChoicePanel;
 
-/* Life Growth Panel: 0x330 bytes. */
+typedef struct LifeAbilityExp {
+    /* 00 */ u8 pad0[0x14];
+    /* 14 */ u8 obj14[0x62];
+    /* 76 */ u8 obj76[26];
+    /* 90 */ u8 obj90[4];
+} LifeAbilityExp;
+
+/* 0x330 bytes */
 typedef struct LifeGrowthPanel {
-    /* 0000 */ u8 pad0[0x19A];
-    /* 019A */ u8 obj19A[0xA2];
+    /* 000 */ void *vtbl;
+    /* 004 */ u8 pad4[0x196];
+    /* 19A */ LifeAbilityExp lifeAbilityExp;
+    /* 22E */ u8 pad22E[0xE];
     /* 23C */ s32 unk23C;
     /* 240 */ void *lifeGrowthChart;
-    /* 0244 */ u8 pad244[0xC];
-    /* 0250 */ u8 obj250[0x4];
-    /* 0254 */ u8 pad254[0xDC];
+    /* 244 */ u8 pad244[0xC];
+    /* 250 */ Pane pane;
+    /* 32C */ u8 pad32C[0x4];
 } LifeGrowthPanel;
+
 extern u8 lbl_1_bss_1D770;
 #pragma cplusplus on
 inline void VObj4615B0_vf10(void *p, int a) {
@@ -78,8 +93,8 @@ void LifeAbilityExp_Clear();
 void *LifeGrowthPanel_Create(u8 *arg0, int arg1, int arg2) {
     TalkPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13A948);
-    LifeAbilityExp_Create((s32)(((LifeGrowthPanel *)arg0)->obj19A));
-    Pane_Create(((LifeGrowthPanel *)arg0)->obj250);
+    LifeAbilityExp_Create((s32)(&((LifeGrowthPanel *)arg0)->lifeAbilityExp));
+    Pane_Create(&((LifeGrowthPanel *)arg0)->pane);
     return arg0;
 }
 
@@ -92,15 +107,15 @@ s32 LifeAbilityExp_Create(s32 arg0) {
 /* Puts all the experience of the abilities at zero. */
 void LifeAbilityExp_Clear(u8 *arg0) {
     memset(arg0, 0, 0x14);
-    memset(arg0 + 0x14, 0, 0x62);
-    memset(arg0 + 0x76, 0, 0x1A);
-    memset(arg0 + 0x90, 0, 0x12);
+    memset(((LifeAbilityExp *)arg0)->obj14, 0, 0x62);
+    memset(((LifeAbilityExp *)arg0)->obj76, 0, 0x1A);
+    memset(((LifeAbilityExp *)arg0)->obj90, 0, 0x12);
 }
 
 /* Deletes the panel that shows what the player gained in the day and what it holds. */
 void *LifeGrowthPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Pane_Destroy(((LifeGrowthPanel *)arg0)->obj250, -1);
+        Pane_Destroy(&((LifeGrowthPanel *)arg0)->pane, -1);
         TalkPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -130,10 +145,10 @@ void LifeAbilityExp_Copy(u16 *dst, u16 *src);
 void LifeGrowthPanel_Build(u8 *arg0) {
     void *p;
     TalkPanel_Build(arg0);
-    Screen_AttachNode(((LifeGrowthPanel *)arg0)->obj250, TalkPanel_GetContent(arg0));
-    Pane_SetRoot(arg0 + 0x250, 0);
-    VObj4615B0_vf10(arg0 + 0x250, 1);
-    LifeAbilityExp_Copy((u16 *)(((LifeGrowthPanel *)arg0)->obj19A), Life_GetAbilityExp());
+    Screen_AttachNode(&((LifeGrowthPanel *)arg0)->pane, TalkPanel_GetContent(arg0));
+    Pane_SetRoot(arg0 + OFFSET_OF(LifeGrowthPanel, pane), 0);
+    VObj4615B0_vf10(arg0 + OFFSET_OF(LifeGrowthPanel, pane), 1);
+    LifeAbilityExp_Copy((u16 *)(&((LifeGrowthPanel *)arg0)->lifeAbilityExp), Life_GetAbilityExp());
     ((LifeGrowthPanel *)arg0)->lifeGrowthChart = LifeGrowthChart_New(arg0);
     p = Life_GetPlayerRecord();
     LifeGrowthChart_SetPlayer(((LifeGrowthPanel *)arg0)->lifeGrowthChart, TalkPanel_GetContent(arg0), p);
@@ -191,13 +206,13 @@ void LifeGrowthPanel_UpdateOpen(LifeGrowthPanel *self) {
 
 /* Tells if the bars of the basic abilities have finished moving. */
 s32 LifeGrowthChart_AreBasicsDone(u8 *arg0) {
-    return arg0[0x6A6];
+    return ((LifeGrowthChart *)arg0)->areBasicsDone;
 }
 
 /* Tells if everything in the growth chart has finished moving. */
 s32 LifeGrowthChart_IsDone(u8 *arg0) {
     s32 ret = 0;
-    if (arg0[0x6A6] != 0 && arg0[0x6AA] != 0) {
+    if (((LifeGrowthChart *)arg0)->areBasicsDone != 0 && ((LifeGrowthChart *)arg0)->unk6AA != 0) {
         ret = 1;
     }
     return ret;
@@ -262,12 +277,18 @@ s32 LifeMessageQueue_AddSixthPack(void *arg0, void *arg1, void *arg2) {
     return MessageQueue_Add(arg0, arg1, 5, arg2);
 }
 
+/* 0xB20 bytes */
+typedef struct LifeMessageQueue {
+    /* 000 */ void *vtbl;
+    /* 004 */ u8 obj4[0xB1C];
+} LifeMessageQueue;
+
 /* Gives the talk that is first in the queue, or nothing if it is empty. */
 void *LifeMessageQueue_GetFirst(u8 *arg0) {
-    if (SeasonMessageList_IsEmpty(arg0 + 4)) {
+    if (SeasonMessageList_IsEmpty(((LifeMessageQueue *)arg0)->obj4)) {
         return 0;
     }
-    return SeasonMessageList_GetFront(arg0 + 4);
+    return SeasonMessageList_GetFront(arg0 + OFFSET_OF(LifeMessageQueue, obj4));
 }
 
 s32 SeasonMessageList_GetCount(void *);
@@ -308,18 +329,23 @@ void *LifeMessage_New(void) {
     return p;
 }
 
+/* 0xAE8 bytes */
 typedef struct LifeMessage {
-    /* 0000 */ u8 pad0[0xADC];
-    /* 0ADC */ u8 objADC[0x4];
-    /* 0AE0 */ s32 unkAE0;
-    /* 0AE4 */ s16 unkAE4;
-    /* 0AE6 */ s16 unkAE6;
+    /* 000 */ void *vtbl;
+    /* 004 */ u8 pad4[0x164];
+    /* 168 */ u8 obj168[0x154];
+    /* 2BC */ SeasonMessageExtraList seasonMessageExtras;
+    /* ADC */ LifeItemEntry lifeItemEntry;
+    /* AE0 */ s32 unkAE0;
+    /* AE4 */ s16 unkAE4;
+    /* AE6 */ s16 unkAE6;
 } LifeMessage;
+
 /* Gives the details that go with a talk of MLB Life its starting values. */
 void *LifeMessage_Create(void *arg0) {
     SeasonMessage_CreateDetails(arg0);
-    *(void **)arg0 = ((u32 *)lbl_1_data_13A9E0);
-    LifeItemEntry_Create(((LifeMessage *)arg0)->objADC);
+    ((LifeMessage *)arg0)->vtbl = ((u32 *)lbl_1_data_13A9E0);
+    LifeItemEntry_Create(&((LifeMessage *)arg0)->lifeItemEntry);
     ((LifeMessage *)arg0)->unkAE0 = 0;
     ((LifeMessage *)arg0)->unkAE4 = 0;
     ((LifeMessage *)arg0)->unkAE6 = 0;
@@ -330,8 +356,8 @@ void *LifeMessage_Create(void *arg0) {
 /* Deletes the details that go with a talk of the season. */
 void *SeasonMessage_DestroyDetails(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        SeasonMessageExtraList_Destroy((u8 *)arg0 + 0x2BC, -1);
-        __destroy_arr((u8 *)arg0 + 0x168, IdList_DestroyMember, 0xA8, 2);
+        SeasonMessageExtraList_Destroy(&((LifeMessage *)arg0)->seasonMessageExtras, -1);
+        __destroy_arr(((LifeMessage *)arg0)->obj168, IdList_DestroyMember, 0xA8, 2);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -370,11 +396,11 @@ void *SeasonMessageExtraList_DestroyBlock(void *, s32);
 /* Empties the extra list that goes with a talk of the season and deletes it. */
 void *SeasonMessageExtraList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_13A9EC);
+        ((SeasonMessageExtraList *)arg0)->vtable = ((u8 *)lbl_1_data_13A9EC);
         SeasonMessageExtraList_Clear(arg0);
         *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
         *(int *)((char *)arg0 + 0x18) = 0;
-        SeasonMessageExtraList_DestroyBlock((char *)arg0 + 0x10, -1);
+        SeasonMessageExtraList_DestroyBlock(((SeasonMessageExtraList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -390,10 +416,10 @@ extern "C" int SeasonMessageExtraList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
+    *(void **)((char *)arg0 + 0x18) = ((SeasonMessageExtraList *)arg0)->obj10;
+    *(void **)((char *)arg0 + 0x14) = ((SeasonMessageExtraList *)arg0)->obj10;
+    ((SeasonMessageExtraList *)arg0)->unk4 = 0;
+    *(s32 *)&((SeasonMessageExtraList *)arg0)->unk8 = 1;
     *(s32 *)((char *)arg0 + 0xc) = 0;
     return 1;
 }
@@ -404,11 +430,11 @@ extern "C" int SeasonMessageExtraList_Clear(void *arg0) {
 extern "C" void *SeasonMessageExtraList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj46065C *p;
-        *(void **)arg0 = ((u32 *)lbl_1_data_13A9F8);
-        p = *(VObj46065C **)((char *)arg0 + 4);
+        ((SeasonMessageExtraList *)arg0)->vtable = ((u32 *)lbl_1_data_13A9F8);
+        p = ((VObj46065C *)((SeasonMessageExtraList *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(VObj46065C **)((char *)arg0 + 4) = 0;
+            ((SeasonMessageExtraList *)arg0)->unk4 = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -465,7 +491,7 @@ void LifeChoicePanel_Build(LifeChoicePanel *self) {
     void *q;
     TalkPanel_Build(self);
     q = TalkPanel_GetKind(self);
-    LifeChoiceListHolder_Set((u8 *)&((LifeChoicePanel *)self)->sub, LifeChoiceList_New(TalkPanel_GetContent(self), self, q));
+    LifeChoiceListHolder_Set((u8 *)&self->sub, LifeChoiceList_New(TalkPanel_GetContent(self), self, q));
     p = Layout_GetPlace(FILE_mylife_disp_event, 0x4000004C);
     Pane_SetPosXY(LifeChoiceListHolder_Get(&self->sub), (f32)p[0], (f32)p[1]);
 }
@@ -498,11 +524,11 @@ extern "C" void LifeChoicePanel_UpdateOpen(u8 *arg0) {
         return;
     }
     if (Input_IsUpPressed(0) != 0) {
-        LifeChoiceList_MoveUp((u8 *)LifeChoiceListHolder_Get(arg0 + 0x19C));
+        LifeChoiceList_MoveUp((u8 *)LifeChoiceListHolder_Get(arg0 + OFFSET_OF(LifeChoicePanel, sub)));
     } else if (Input_IsDownPressed(0) != 0) {
-        LifeChoiceList_MoveDown((u8 *)LifeChoiceListHolder_Get(arg0 + 0x19C));
+        LifeChoiceList_MoveDown((u8 *)LifeChoiceListHolder_Get(arg0 + OFFSET_OF(LifeChoicePanel, sub)));
     } else if (Input_IsAcceptPressed(0) != 0) {
-        LifeChoiceList_Accept((u8 *)LifeChoiceListHolder_Get(arg0 + 0x19C));
+        LifeChoiceList_Accept((u8 *)LifeChoiceListHolder_Get(arg0 + OFFSET_OF(LifeChoicePanel, sub)));
         ((Obj460934 *)arg0)->vf60();
         InsertPanel_SetStepDone(arg0, 1);
     }

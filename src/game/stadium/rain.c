@@ -12,6 +12,7 @@
 #include "engine/memory.h"
 #include "engine/system/model_textures.h"
 #include "engine/system/task.h"
+#include "engine/scene/types.h"
 
 #pragma cplusplus on
 struct VObj08 {
@@ -24,10 +25,10 @@ extern void Node3D_SetChanged(void *, s32);
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 #pragma cplusplus on
 static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
+    step = ((Node3D *)part)->position.y + step;
+    ((Node3D *)part)->position.y = step;
     if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
+        ((Node3D *)part)->position.y = limit;
         Node3D_SetChanged(part, 1);
     }
 }
@@ -281,16 +282,16 @@ struct T6FFDDC {
 
 typedef struct Rain {
     /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ void *unk38;
-    /* 003C */ u8 obj3C[0x24];
-    /* 0060 */ u8 obj60[0x790];
-    /* 07F0 */ u8 obj7F0[0x4];
+    /* 038 */ void *group;
+    /* 03C */ u8 geometry[0x24];
+    /* 0060 */ u8 modelNode[0x790];
+    /* 07F0 */ u8 meshVertex[0x4];
 } Rain;
 /* Removes the rain. */
 void *Rain_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ModelNode_Destroy(((Rain *)arg0)->obj60, -1);
-        PieceMesh_Destroy(((Rain *)arg0)->obj3C, -1);
+        ModelNode_Destroy(((Rain *)arg0)->modelNode, -1);
+        PieceMesh_Destroy(((Rain *)arg0)->geometry, -1);
         Task_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -417,12 +418,12 @@ extern "C" s32 Rain_Build(Fall706480 *self) {
     if (p != 0) {
         p = Node_Init(p);
     }
-    self->group = (VT706480 *)p;
-    Screen_AttachNode(self->group, (void *)self->layer);
-    self->group->v10(0);
+    *(VT706480 **)&((Rain *)self)->group = (VT706480 *)p;
+    Screen_AttachNode(((VT706480 *)((Rain *)self)->group), (void *)self->layer);
+    ((VT706480 *)((Rain *)self)->group)->v10(0);
     Rain_SetSlant(self, 0, 0);
     PieceMesh_SetPieceCount(self->geometry, 1);
-    Screen_AttachNode(self->model, self->group);
+    Screen_AttachNode(self->model, ((VT706480 *)((Rain *)self)->group));
     Node3D_SetPosition(self->model, AVec706480(-360.0f, 240.0f, 0.0f, 1.0f));
     ModelNode_SetShader(self->model, self->geometry);
     VT706480 *a = (VT706480 *)NullTextures_Get();
@@ -457,12 +458,12 @@ extern "C" s32 Rain_Build(Fall706480 *self) {
         AVec706480 v(stepX[i], stepY[i], 0.0f, 1.0f);
         Vec_NormalizeSelf(&v);
         Vec_ScaleSelf(&v, 40.0f);
-        self->corner[0][i] = AVec706480(-v.x, v.y, 0.0f, 1.0f);
-        self->corner[1][i] = AVec706480(v.x, -v.y, 0.0f, 1.0f);
-        self->corner[2][i] = AVec706480(1.1f + v.x, -v.y, 0.0f, 1.0f);
-        self->corner[3][i] = AVec706480(1.1f + -v.x, v.y, 0.0f, 1.0f);
+        ((Vec706480 *)&((Rain *)self)->modelNode[1104])[i] = AVec706480(-v.x, v.y, 0.0f, 1.0f);
+        ((Vec706480 *)&((Rain *)self)->modelNode[1312])[i] = AVec706480(v.x, -v.y, 0.0f, 1.0f);
+        ((Vec706480 *)&((Rain *)self)->modelNode[1520])[i] = AVec706480(1.1f + v.x, -v.y, 0.0f, 1.0f);
+        ((Vec706480 *)&((Rain *)self)->modelNode[1728])[i] = AVec706480(1.1f + -v.x, v.y, 0.0f, 1.0f);
     }
-    MeshVertex_Init(((Rain *)self)->obj7F0);
+    MeshVertex_Init(((Rain *)self)->meshVertex);
     self->unk81C = 0.1f;
     return 1;
 }
@@ -473,13 +474,13 @@ extern "C" s32 Rain_Build(Fall706480 *self) {
 #pragma cplusplus on
 /* Frees the rain. */
 extern "C" void Rain_Release(u8 *arg0) {
-    Screen_DetachNode(((Rain *)arg0)->obj60);
-    VObj08 *p = ((VObj08 *)((Rain *)arg0)->unk38);
+    Screen_DetachNode(((Rain *)arg0)->modelNode);
+    VObj08 *p = ((VObj08 *)((Rain *)arg0)->group);
     if (p != 0) {
         if (p != 0) {
             p->vf08(1);
         }
-        *(VObj08 **)((u8 *)&((Rain *)arg0)->unk38) = 0;
+        *(VObj08 **)&((Rain *)arg0)->group = 0;
     }
 }
 #pragma cplusplus on

@@ -109,7 +109,8 @@ void *TeamNameMarkMenu_New(void *arg0) {
 }
 
 typedef struct TeamNameMarkMenu {
-    /* 0000 */ u8 pad0[0x2938];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2934];
     /* 2938 */ void *unk2938;
     /* 293C */ u8 pad293C[0x4];
     /* 2940 */ u8 obj2940[0x800];
@@ -138,7 +139,7 @@ typedef struct TeamNameMarkMenu {
 /* Prepares the Team Name/Mark screen, with eight options. */
 void *TeamNameMarkMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
-    *(void **)arg0 = lbl_1_data_4A30;
+    ((TeamNameMarkMenu *)arg0)->vtable = lbl_1_data_4A30;
     __construct_array(((TeamNameMarkMenu *)arg0)->obj2940, Picture_Create, Picture_Destroy, 0x100, 8);
     __construct_array(((TeamNameMarkMenu *)arg0)->obj3140, Picture_Create, Picture_Destroy, 0x100, 8);
     Picture_Create(((TeamNameMarkMenu *)arg0)->obj3940);
@@ -888,7 +889,7 @@ extern "C" void TeamNameMarkMenu_DrawCursor(void *arg0) {
     f32 v[2] __attribute__((aligned(16)));
     ((VObj4CF14Sub *)((TeamNameMarkMenu *)arg0)->unk2938)->vf10(1);
     idx = ListCursor_GetIndex(((TeamNameMarkMenu *)arg0)->obj3D54);
-    Pane_GetWorldPos(v, (u8 *)arg0 + (idx << 8) + 0x2940);
+    Pane_GetWorldPos(v, ((TeamNameMarkMenu *)arg0)->obj2940 + (idx << 8));
     Pane_SetPosXY(((TeamNameMarkMenu *)arg0)->unk2938, v[0], v[1]);
     TeamNameMarkMenu_DrawHelp(arg0, idx);
 }

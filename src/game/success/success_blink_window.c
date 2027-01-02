@@ -1,5 +1,7 @@
 /* SuccessBlinkWindow. Code from 0x1EFBD0 to 0x1EFFEC of ovl_main. */
 #include "common.h"
+#include "game/success/success_blink_window_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"
 #include "game/roster/player_sheet.h"
@@ -107,11 +109,11 @@ extern "C" void SuccessBlinkWindow_SetBlinkGroup(u8 *arg0, s32 file, s32 arg2, v
         Picture_SetPaletteOffset(p, arg5);
         list = (L1EFCA8_List *)Picture_GetData(p);
         dst = arg0 + arg2 * 12;
-        *(f32 *)(dst + 0xB8) = 3.1415927f;
-        dst[0xC0] = list->ents[0].r;
-        dst[0xC1] = list->ents[0].g;
-        dst[0xC2] = list->ents[0].b;
-        dst[0xC3] = arg6;
+        *(f32 *)(dst + OFFSET_OF(SuccessBlinkWindow, groups[0].phase)) = 3.1415927f;
+        ((SuccessBlinkWindow *)arg0)->groups[arg2].r = list->ents[0].r;
+        ((SuccessBlinkWindow *)arg0)->groups[arg2].g = list->ents[0].g;
+        ((SuccessBlinkWindow *)arg0)->groups[arg2].b = list->ents[0].b;
+        ((SuccessBlinkWindow *)arg0)->groups[arg2].speed = arg6;
         if (p != 0) {
             delete p;
         }
@@ -127,7 +129,7 @@ extern "C" void SuccessBlinkWindow_StopBlink(L1EFCA8_Obj *arg0, s32 arg1, s32 ar
         s32 i;
         arg0->vf44(arg1, 0);
         list = (L1EFCA8_List *)Picture_GetData((void *)arg3);
-        src = (Row *)((u8 *)arg0 + 0xC0) + arg2;
+        src = (Row *)&((SuccessBlinkWindow *)arg0)->groups[0].r + arg2;
         for (i = 0; i < list->count; i++) {
             list->ents[i].r = src->r;
             list->ents[i].g = src->g;
@@ -138,12 +140,12 @@ extern "C" void SuccessBlinkWindow_StopBlink(L1EFCA8_Obj *arg0, s32 arg1, s32 ar
 #pragma cplusplus reset
 /* Turns the colour change of a part on or off. */
 extern "C" void SuccessBlinkWindow_SetBlinkOn(u8 *arg0, int idx, u8 val) {
-    *(u8 *)(arg0 + (idx << 3) + 0x5E) = val;
+    ((SuccessBlinkWindow *)arg0)->blinks[idx].on = val;
 }
 
 /* Tells whether a part is changing colour. */
 extern "C" u8 SuccessBlinkWindow_IsBlinkOn(u8 *arg0, int idx) {
-    return *(u8 *)(arg0 + (idx << 3) + 0x5E);
+    return ((SuccessBlinkWindow *)arg0)->blinks[idx].on;
 }
 
 /* Makes a part of the screen change colour with a group. */
@@ -153,10 +155,10 @@ extern "C" void SuccessBlinkWindow_StartBlink(u8 *arg0, int idx, s32 a, u8 b, u8
         return;
     }
     p = arg0 + (idx << 3);
-    p[0x5E] = 1;
-    *(s32 *)(p + 0x58) = a;
-    p[0x5C] = b;
-    p[0x5D] = c;
+    p[OFFSET_OF(SuccessBlinkWindow, blinks[0].on)] = 1;
+    *(s32 *)(p + OFFSET_OF(SuccessBlinkWindow, blinks)) = a;
+    p[OFFSET_OF(SuccessBlinkWindow, blinks[0].unk0[4])] = b;
+    p[OFFSET_OF(SuccessBlinkWindow, blinks[0].unk0[5])] = c;
 }
 
 #pragma cplusplus on

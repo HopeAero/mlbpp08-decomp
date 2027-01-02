@@ -1,5 +1,9 @@
 /* LifeSettings, LifeGoal and LifeTalkFace. Code from 0x4D846C to 0x4DAFBC of ovl_main. */
 #include "common.h"
+#include "game/life/life_stats_grid_data.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/life/life_settings_data.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -278,7 +282,7 @@ extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 
 extern "C" inline void *LifeStatsGrid_InitSetup(void *arg0) {
     Unk4D1F98 *p = (Unk4D1F98 *)arg0;
-    u8 *rects = (u8 *)arg0 + 0x10;
+    u8 *rects = (u8 *)arg0 + OFFSET_OF(LifeStatsGrid, task.unk4[12]);
     f32 screen[4], first[4], second[4];
 
     p->a = 0;
@@ -289,11 +293,11 @@ extern "C" inline void *LifeStatsGrid_InitSetup(void *arg0) {
     p->c3 = 0;
     p->c4 = 0;
     Math_ClearRect(rects);
-    Math_ClearRect(rects + 0x10);
-    Math_ClearRect(rects + 0x20);
+    Math_ClearRect(rects + OFFSET_OF(LifeStatsGrid, task.unk4[12]));
+    Math_ClearRect(rects + OFFSET_OF(LifeStatsGrid, task.unk4[28]));
     Math_CopyVec4(rects, Math_SetRect(screen, 0.0f, 0.0f, Layout_GetWidth(), Layout_GetHeight()));
-    Math_CopyVec4(rects + 0x10, Math_SetRect(first, 0.0f, 0.0f, 0.0f, 0.0f));
-    Math_CopyVec4(rects + 0x20, Math_SetRect(second, 0.0f, 0.0f, 0.0f, 0.0f));
+    Math_CopyVec4(rects + OFFSET_OF(LifeStatsGrid, task.unk4[12]), Math_SetRect(first, 0.0f, 0.0f, 0.0f, 0.0f));
+    Math_CopyVec4(rects + OFFSET_OF(LifeStatsGrid, task.unk4[28]), Math_SetRect(second, 0.0f, 0.0f, 0.0f, 0.0f));
     return arg0;
 }
 
@@ -690,7 +694,7 @@ void LifeSettings_SetAutoDifficulty(Unk4D8540 *arg0, s32 arg1) {
 }
 
 u32 LifeSettings_GetAutoDifficulty(u32 *arg0) {
-    return *arg0 >> 28;
+    return ((LifeSettings *)arg0)->unk0 >> 28;
 }
 
 void fn_1_4D855C(Unk4D8540 *arg0, s32 arg1) {
@@ -838,7 +842,7 @@ void LifeSettings_SetPitchMark(Unk4D8724 *arg0, s32 arg1) {
 }
 
 s32 LifeSettings_GetPitchMark(u32 *arg0) {
-    return arg0[2] >> 28;
+    return ((LifeSettings *)arg0)->unk8 >> 28;
 }
 
 void fn_1_4D8740(Unk4D8724 *arg0, s32 arg1) {
@@ -919,6 +923,14 @@ void LifeDifficulty_Apply(void *arg0, s32 side, s32 level) {
     }
 }
 
+/* 0x1E0 bytes */
+typedef struct LifeTalkFace {
+    /* 000 */ Pane pane;
+    /* 0DC */ void *unkDC;
+    /* 0E0 */ Picture picture;
+    /* 1D4 */ u8 pad1D4[0xC];
+} LifeTalkFace;
+
 #pragma cplusplus on
 extern "C" void *LifeTalkFace_New(void *arg0) {
     extern void *lbl_1_data_140C58[];
@@ -926,8 +938,8 @@ extern "C" void *LifeTalkFace_New(void *arg0) {
     if (p != 0) {
         Pane_Create(p);
         *(void **)p = ((u8 *)lbl_1_data_140C58);
-        *(s32 *)((u8 *)p + 0xDC) = 0;
-        Picture_Create((u8 *)p + 0xE0);
+        ((LifeTalkFace *)p)->unkDC = 0;
+        Picture_Create(&((LifeTalkFace *)p)->picture);
     }
     if (p == 0) return 0;
     Screen_AttachNode(p, (void *)arg0);
@@ -935,15 +947,10 @@ extern "C" void *LifeTalkFace_New(void *arg0) {
     return p;
 }
 
-typedef struct LifeTalkFace {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ void *unkDC;
-    /* 00E0 */ u8 objE0[0x4];
-} LifeTalkFace;
 extern "C" void *LifeTalkFace_Destroy(S4D89B0 *arg0, s32 arg1) {
     if (arg0 != 0) {
         Unk4D8918 *o;
-        Picture_Destroy(((LifeTalkFace *)arg0)->objE0, -1);
+        Picture_Destroy(&((LifeTalkFace *)arg0)->picture, -1);
         if (&arg0->obj != 0 && (o = arg0->obj) != 0 && o != 0) {
             o->vf08(1);
         }
@@ -957,8 +964,8 @@ extern "C" void LifeTalkFace_Build(u8 *arg0) {
     Unk4D8918 *obj;
     Unk4D8918 *old;
     ((void (*)(void *, s32))Pane_SetRoot)(arg0, 0);
-    Screen_AttachNode(((LifeTalkFace *)arg0)->objE0, (void *)arg0);
-    ((void (*)(void *, s32))Pane_SetRoot)(arg0 + 0xE0, 0);
+    Screen_AttachNode(&((LifeTalkFace *)arg0)->picture, (void *)arg0);
+    ((void (*)(void *, s32))Pane_SetRoot)(arg0 + OFFSET_OF(LifeTalkFace, picture), 0);
     obj = (Unk4D8918 *)SurfBuilder_Create(0x40);
     old = ((Unk4D8918 *)((LifeTalkFace *)arg0)->unkDC);
     if (old != 0 && old != obj) {
@@ -998,25 +1005,29 @@ extern "C" void LifeTalkFace_SetPicture(u8 *arg0, s32 arg1, s32 arg2) {
             return;
         }
     }
-    Picture_SetData(((LifeTalkFace *)arg0)->objE0, SurfBuilder_Build(*(void **)(arg0 + 0xDC), 1));
+    Picture_SetData(&((LifeTalkFace *)arg0)->picture, SurfBuilder_Build(*(void **)(arg0 + OFFSET_OF(LifeTalkFace, unkDC)), 1));
 }
 #pragma cplusplus reset
 
+/* 0x1EC bytes */
 typedef struct LifeGoalLine {
-    /* 0000 */ u8 pad0[0x100];
-    /* 0100 */ u8 obj100[0xE8];
-    /* 01E8 */ Unk4D8918 *unk1E8;
+    /* 000 */ Picture picture;
+    /* 0F4 */ u8 padF4[0xC];
+    /* 100 */ Pane pane;
+    /* 1DC */ u8 pad1DC[0xC];
+    /* 1E8 */ void *unk1E8;
 } LifeGoalLine;
+
 extern "C" void *LifeGoalLine_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_140D54[];
     if (arg0 != 0) {
-        Unk4D8918 *obj = ((LifeGoalLine *)arg0)->unk1E8;
+        Unk4D8918 *obj = ((Unk4D8918 *)((LifeGoalLine *)arg0)->unk1E8);
         *(void **)arg0 = ((u8 *)lbl_1_data_140D54);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             *(void **)((u8 *)&((LifeGoalLine *)arg0)->unk1E8) = 0;
         }
-        Pane_Destroy(((LifeGoalLine *)arg0)->obj100, -1);
+        Pane_Destroy(&((LifeGoalLine *)arg0)->pane, -1);
         Picture_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1284,7 +1295,7 @@ s32 LifeGoal_Has(s32, u32);
 void LifeGoalEntry_SetToday(Unk4D9E20 *);
 
 void LifeGoalLine_SetPos(u8 *arg0, void *arg1) {
-    Pane_SetPos(((LifeGoalLine *)arg0)->obj100);
+    Pane_SetPos(&((LifeGoalLine *)arg0)->pane);
 }
 
 /* Tells if a team has already won the World Series. */
@@ -1369,13 +1380,19 @@ extern void LifeGoal_CheckLeader(void *);
 extern void LifeGoal_CheckProgress(void *);
 extern void LifeGoal_CheckSeasonEnd(void *);
 void LifeGoal_CheckMvp(u16 *arg0);
+typedef struct LifeGoal {
+    /* 00 */ u8 pad0[0x4];
+    /* 04 */ u16 unk4;
+    /* 06 */ u16 unk6;
+} LifeGoal;
+
 /* Looks if a goal was reached, with the test of its kind. */
 void LifeGoal_Check(u16 *arg0) {
     s32 v;
-    if (arg0[3] == 1) {
-        v = arg0[2];
+    if (((LifeGoal *)arg0)->unk6 == 1) {
+        v = ((LifeGoal *)arg0)->unk4;
         if (v == 0x4f && fn_1_4A3A94() != 0) {
-            arg0[3] = 3;
+            ((LifeGoal *)arg0)->unk6 = 3;
             return;
         }
         switch (LifeGoal_GetTestKind(v)) {
@@ -1403,7 +1420,7 @@ void *Season_GetToday(void);
 /* Looks if a goal about a prize was reached. */
 void LifeGoal_CheckAward(void *arg0) {
     u16 *p = arg0;
-    s32 v = p[2];
+    s32 v = ((LifeGoal *)p)->unk4;
     s32 found;
     s32 i;
     if (Season_IsEventDay(Season_GetCalendar(), 0x17, (u32)Season_GetToday()) != 0) {
@@ -1435,9 +1452,9 @@ void LifeGoal_CheckAward(void *arg0) {
             break;
         }
         if (found != 0) {
-            p[3] = 2;
+            ((LifeGoal *)p)->unk6 = 2;
         } else {
-            p[3] = 3;
+            ((LifeGoal *)p)->unk6 = 3;
         }
     }
 }
@@ -1451,16 +1468,16 @@ void *lbl_1_data_140D54[15] = {
 void LifeGoal_CheckLeader(void *arg0) {
     extern s32 Leaders_IsPlayerIn(s32, s32, u16);
     u16 *p = arg0;
-    s32 v = p[2];
+    s32 v = ((LifeGoal *)p)->unk4;
     s32 type;
     if (Season_IsEventDay(Season_GetCalendar(), 0x17, (u32)Season_GetToday()) != 0) {
         if (v == 0x3D) {
             if (Leaders_IsPlayerIn(0, Life_GetPlayerLeague(), Life_GetPlayerId()) != 0 &&
                 Leaders_IsPlayerIn(1, Life_GetPlayerLeague(), Life_GetPlayerId()) != 0 &&
                 Leaders_IsPlayerIn(2, Life_GetPlayerLeague(), Life_GetPlayerId()) != 0) {
-                p[3] = 2;
+                ((LifeGoal *)p)->unk6 = 2;
             } else {
-                p[3] = 3;
+                ((LifeGoal *)p)->unk6 = 3;
             }
         } else {
             type = 0xA;
@@ -1494,9 +1511,9 @@ void LifeGoal_CheckLeader(void *arg0) {
                 break;
             }
             if (Leaders_IsPlayerIn(type, Life_GetPlayerLeague(), Life_GetPlayerId()) != 0) {
-                p[3] = 2;
+                ((LifeGoal *)p)->unk6 = 2;
             } else {
-                p[3] = 3;
+                ((LifeGoal *)p)->unk6 = 3;
             }
         }
     }
@@ -1510,7 +1527,7 @@ void LifeGoal_CheckProgress(void *arg0) {
     int Season_IsRuleDay();
     s32 Season_GetLastSpringDay(void);
     void *MonthlyAward_GetPlayer(void *, s32, s32);
-    u16 kind = *(u16 *)((u8 *)arg0 + 4);
+    u16 kind = ((LifeGoal *)arg0)->unk4;
     u8 *a = (u8 *)((s32 (*)(void))Life_GetDayPitching)();
     u8 *b = (u8 *)((s32 (*)(void))Life_GetDayBatting)();
     u32 team = (s32)Season_GetYear(Season_GetCalendar());
@@ -1711,11 +1728,11 @@ void LifeGoal_CheckProgress(void *arg0) {
         break;
     }
     if (r) {
-        *(u16 *)((u8 *)arg0 + 6) = 2;
+        ((LifeGoal *)arg0)->unk6 = 2;
     } else {
         s32 lim = Season_GetEventDate(Season_GetCalendar(), 0x13);
         if ((s32)Season_GetToday() >= lim) {
-            *(u16 *)((u8 *)arg0 + 6) = 3;
+            ((LifeGoal *)arg0)->unk6 = 3;
         }
     }
 }
@@ -1730,7 +1747,7 @@ void LifeGoal_CheckSeasonEnd(void *self_) {
     u16 v;
     u8 *self = (u8 *)self_;
 
-    v = *(u16 *)(self + 4);
+    v = ((LifeGoal *)self)->unk4;
     t = Season_GetToday();
 
     if (Season_IsEventDay(Season_GetCalendar(), 0x13, (u32)t)) {
@@ -1770,22 +1787,22 @@ void LifeGoal_CheckSeasonEnd(void *self_) {
         }
         }
         if (flag) {
-            *(u16 *)(self + 6) = 2;
+            ((LifeGoal *)self)->unk6 = 2;
         } else {
-            *(u16 *)(self + 6) = 3;
+            ((LifeGoal *)self)->unk6 = 3;
         }
     }
 }
 
 /* Looks if the goal of being MVP of the World Series or of the All-Star Game was reached. */
 void LifeGoal_CheckMvp(u16 *arg0) {
-    switch (arg0[2]) {
+    switch (((LifeGoal *)arg0)->unk4) {
     case 0x15:
         if (Postseason_IsWorldSeriesWon() != 0) {
             if (Postseason_IsMvp((u16)Life_GetPlayerId()) != 0) {
-                arg0[3] = 2;
+                ((LifeGoal *)arg0)->unk6 = 2;
             } else {
-                arg0[3] = 3;
+                ((LifeGoal *)arg0)->unk6 = 3;
             }
         }
         break;
@@ -1793,9 +1810,9 @@ void LifeGoal_CheckMvp(u16 *arg0) {
         void *v = Season_GetToday();
         if (Season_IsRuleDay(Season_GetCalendar(), 1, v) != 0) {
             if (AllStar_IsMvp((u16)Life_GetPlayerId()) != 0) {
-                arg0[3] = 2;
+                ((LifeGoal *)arg0)->unk6 = 2;
             } else {
-                arg0[3] = 3;
+                ((LifeGoal *)arg0)->unk6 = 3;
             }
         }
         break;

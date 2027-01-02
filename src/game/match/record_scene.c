@@ -161,8 +161,8 @@ struct Single528884 : Base528884 {
 #pragma use_lmw_stmw on
 static inline u16 find529D50(L529D50 *l, u32 id) {
     for (u8 i = 0; i < 40; i++) {
-        P529D50 *e = &l->e[i];
-        if (e->id == id) return e->v;
+        P529D50 *e = (P529D50 *)&((MatchTeam *)l)->players[i];
+        if ((u32)((MatchPlayer *)e)->player == id) return ((MatchPlayer *)e)->id;
     }
     return 0;
 }
@@ -259,14 +259,14 @@ typedef struct RecordScene {
     /* 003C */ u8 pad3C[0x18];
     /* 0054 */ void *unk54;
     /* 0058 */ u8 pad58[0x18];
-    /* 0070 */ u8 obj70[0x1994];
+    /* 0070 */ u8 modelSet[0x1994];
     /* 1A04 */ void *unk1A04;
     /* 1A08 */ u8 pad1A08[0x8];
-    /* 1A10 */ u8 obj1A10[0x80];
+    /* 1A10 */ u8 recordedCamera[0x80];
     /* 1A90 */ void *unk1A90;
     /* 1A94 */ u8 pad1A94[0x48];
     /* 1ADC */ void *unk1ADC;
-    /* 1AE0 */ u8 obj1AE0[0x4];
+    /* 1AE0 */ u8 benchPlayers[0x4];
 } RecordScene;
 extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, s32);
@@ -294,7 +294,7 @@ extern "C" void RecordScene_Release(u8 *arg0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(Dtor52A7CC **)((u8 *)&((RecordScene *)arg0)->unk1ADC) = 0;
+            *(Dtor52A7CC **)&((RecordScene *)arg0)->unk1ADC = 0;
         }
     }
     gRecordScene[0] = 0;
@@ -383,23 +383,23 @@ extern "C" void RecordScene_Build(S_52A8C0 *self) {
     Ballpark_SetFieldView(gStadium, 0);
     Stadium_ShowOutside(Ballpark_GetStadium());
     self->st = 0;
-    b = G_52A8C0(0x6110);
-    switch (GAME_52A8C0->kind) {
+    b = (u32)gMatch->teams[0];
+    switch (((MatchState *)GAME_52A8C0)->unk90) {
     case 7:
     case 11:
     case 19:
     case 27:
     case 35:
         self->st = 5;
-        b = G_52A8C0(0x610c);
+        b = (u32)gMatch->teams[1];
         break;
     case 8: case 9: case 10: case 12: case 13: case 14: case 15: case 16: case 17: case 18: case 20: case 21: case 22: case 23: case 24: case 25: case 26: case 28: case 29: case 30: case 31: case 32: case 33: case 34: break;
     }
     if (self->st == 0) {
         u32 base;
         for (base = 1; base < 4; base++) {
-            Runner_52A8C0 *q = &GAME_52A8C0->runner[base];
-            if (q->id == GAME_52A8C0->hero) {
+            Runner_52A8C0 *q = (Runner_52A8C0 *)&((MatchState *)GAME_52A8C0)->runner[base].who;
+            if (q->id == ((MatchState *)GAME_52A8C0)->unk94) {
                 self->st = base;
                 break;
             }
@@ -467,7 +467,7 @@ extern "C" void RecordScene_Build(S_52A8C0 *self) {
         ang += 3.1415927f;
         ang = Angle_Wrap(ang);
         k = 0xf;
-        BenchPlayers_Build(self->x1ae0, G_52A8C0(0x610c), self->x70, 1, 7);
+        BenchPlayers_Build(self->x1ae0, ((u32)gMatch->teams[1]), self->x70, 1, 7);
         if (pos.x < 0.0f) BenchPlayers_SetSide(self->x1ae0, 1);
         else BenchPlayers_SetSide(self->x1ae0, 0);
         break;
@@ -491,13 +491,13 @@ extern "C" void RecordScene_Build(S_52A8C0 *self) {
             self->o[n] = (O_52A8C0 *)p;
             SceneMan_CreateModel(p, self->x70, 1);
             if (n == k) {
-                SceneMan_Dress(self->o[n], i, b, GAME_52A8C0->hero);
+                SceneMan_Dress(self->o[n], i, b, ((u32)((MatchState *)GAME_52A8C0)->unk94));
                 setPoint_52A8C0(&v1, pos.x, 0.0f, pos.y);
                 SceneMan_SetPosition(self->o[n], &v1, 1);
                 setPoint_52A8C0(&v2, 0.0f, ang, 0.0f);
                 Model_SetRotation(self->o[n]->x18, &v2);
                 SceneMan_StartClip(self->o[n], FILE_demo_record, 0x40000024, 0);
-                if (self->st != 5 && GAME_52A8C0->cheer != 0) Model_SetSide(self->o[n]->x18, 1);
+                if (self->st != 5 && ((MatchState *)GAME_52A8C0)->unk98 != 0) Model_SetSide(self->o[n]->x18, 1);
             } else {
                 if (SceneMan_SetupMember(self->o[n], n, (void *)a, 0) == 0) SceneMan_SetVisible(self->o[n], 0);
                 e0 = *(V4_52A8C0 *)FieldScene_GetSpot(n);
@@ -528,7 +528,7 @@ void RecordScene_Update(u8 *arg0) {
     void *p;
     if (((RecordScene *)arg0)->unk38 == 5) {
         FieldScene_Update();
-        if (RecordedCamera_Advance(((RecordScene *)arg0)->obj1A10) == 0) {
+        if (RecordedCamera_Advance(((RecordScene *)arg0)->recordedCamera) == 0) {
             Fade_CoverWith(10, 0, 0, 0);
             ((RecordScene *)arg0)->unk38 = 6;
         } else {
@@ -546,10 +546,10 @@ void RecordScene_Update(u8 *arg0) {
 
 u8 *RecordScene_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        BenchPlayers_Destroy(((RecordScene *)arg0)->obj1AE0, -1);
-        RecordedCamera_Destroy(((RecordScene *)arg0)->obj1A10, -1);
+        BenchPlayers_Destroy(((RecordScene *)arg0)->benchPlayers, -1);
+        RecordedCamera_Destroy(((RecordScene *)arg0)->recordedCamera, -1);
         if (arg0 != 0) {
-            ModelSet_Destroy(((RecordScene *)arg0)->obj70, -1);
+            ModelSet_Destroy(((RecordScene *)arg0)->modelSet, -1);
             UpdateTask_Destroy(arg0, 0);
         }
         if (arg1 > 0) Memory_Delete(arg0);

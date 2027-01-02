@@ -1,5 +1,6 @@
 /* OfficeHeader, Roster and OfficeActions. Code from 0x6912E8 to 0x6925E0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
@@ -25,7 +26,8 @@
 
 /* Office Header: 0x150 bytes. */
 typedef struct OfficeHeader {
-    u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 0DC */ u32 unkDC;
     /* 00E0 */ void *unkE0;
     /* 00E4 */ void *unkE4;
@@ -121,7 +123,7 @@ extern "C" void *OfficeHeader_Create(void *arg0) {
 void *OfficeHeader_InitDisplay(void *arg0) {
     u8 *p = (u8 *)arg0;
     Pane_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_15F17C);
+    ((OfficeHeader *)p)->vtable = ((u8 *)lbl_1_data_15F17C);
     *(s32 *)((u8 *)&((OfficeHeader *)p)->unkDC) = 0;
     *(s32 *)((u8 *)&((OfficeHeader *)p)->unkE0) = 0;
     *(s32 *)((u8 *)&((OfficeHeader *)p)->unkE4) = 0;
@@ -144,7 +146,7 @@ void *OfficeHeader_InitDisplay(void *arg0) {
 /* Cleans up the office header and its display labels. */
 extern "C" void *OfficeHeader_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15F17C);
+        ((OfficeHeader *)arg0)->vtable = ((u8 *)lbl_1_data_15F17C);
         if (((VObjDel44E4D4 *)((OfficeHeader *)arg0)->unkF8) != 0) {
             delete ((VObjDel44E4D4 *)((OfficeHeader *)arg0)->unkF8);
             *(VObjDel44E4D4 **)((u8 *)&((OfficeHeader *)arg0)->unkF8) = 0;
@@ -439,7 +441,7 @@ void OfficeHeader_UpdateFundsCount(u8 *arg0) {
         ((OfficeHeader *)arg0)->unk14C = 0;
         OfficeHeader_UpdateFundsCount(arg0);
     } else {
-        OfficeHeader_SetFunds(arg0, (s32)Math_Mix((f32 *)((u8 *)&((OfficeHeader *)arg0)->unk140), (f32 *)((u8 *)&((OfficeHeader *)arg0)->unk144), (f32 *)(arg0 + 0x148)), 0);
+        OfficeHeader_SetFunds(arg0, (s32)Math_Mix((f32 *)((u8 *)&((OfficeHeader *)arg0)->unk140), (f32 *)((u8 *)&((OfficeHeader *)arg0)->unk144), (f32 *)((u8 *)&((OfficeHeader *)arg0)->vtable + OFFSET_OF(OfficeHeader, unk148))), 0);
     }
 }
 

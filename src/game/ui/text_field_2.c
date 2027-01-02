@@ -1,5 +1,7 @@
 /* TextField, Voice and MenuScreen. Code from 0xE39AC to 0xE4C78 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
@@ -451,7 +453,7 @@ void fn_1_E4188(void *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Shows or hides the cursor of the text box. */
 extern "C" void TextField_ShowCursor(u8 *arg0, s32 arg1) {
-    ((E5BA8Obj *)(arg0 + 0xF0))->vf10();
+    ((E5BA8Obj *)(arg0 + OFFSET_OF(TextField, quad)))->vf10();
 }
 #pragma cplusplus reset
 
@@ -460,7 +462,7 @@ extern "C" void TextField_ShowCursor(u8 *arg0, s32 arg1) {
 void TextField_PlaceCursor(void *arg0) {
     TextField *self = (TextField *)arg0;
     s32 a = *(s32 *)TextField_GetSizeKind(self, self->unk1F4);
-    Pane_SetX((u8 *)self + 0xF0, (f32)(self->cursor * a + 1));
+    Pane_SetX(self->quad, (f32)(self->cursor * a + 1));
 }
 
 extern void Math_CopyFourFloats(void *, void *);
@@ -479,7 +481,7 @@ void TextField_Draw(u8 *arg0) {
         Math_CopyFourFloats(m, Math_SetFourFloats(a, 1.0f, 1.0f, 1.0f, 1.0f));
     }
     for (i = 0; i < 4; i++) {
-        Quad_SetCornerColor(arg0 + 0xF0, i, m);
+        Quad_SetCornerColor(((TextField *)arg0)->quad, i, m);
     }
     Pane_Draw(arg0);
 }
@@ -507,13 +509,13 @@ extern "C" void TextField_MarkCells(u8 *arg0, s32 arg1, s32 arg2) {
     s32 end;
     s32 i;
 
-    n = ((VListE4408 *)(arg0 + 0x214))->v0C();
+    n = ((VListE4408 *)(arg0 + OFFSET_OF(TextField, pictures214)))->v0C();
     end = arg1 + arg2;
     for (i = 0; i < n; i++) {
         if (arg1 <= i && i <= end) {
-            ((VListE4408 *)(arg0 + 0x214))->v14(i)->v10(1);
+            ((VListE4408 *)(arg0 + OFFSET_OF(TextField, pictures214)))->v14(i)->v10(1);
         } else {
-            ((VListE4408 *)(arg0 + 0x214))->v14(i)->v10(0);
+            ((VListE4408 *)(arg0 + OFFSET_OF(TextField, pictures214)))->v14(i)->v10(0);
         }
     }
 }
@@ -526,9 +528,9 @@ extern "C" void TextField_UnmarkCells(u8 *arg0) {
     s32 n;
     VItemE4408 *item;
 
-    n = ((VListE4408 *)(arg0 + 0x214))->v0C();
+    n = ((VListE4408 *)(arg0 + OFFSET_OF(TextField, pictures214)))->v0C();
     for (i = 0; i < n; i++) {
-        item = ((VListE4408 *)(arg0 + 0x214))->v14(i);
+        item = ((VListE4408 *)(arg0 + OFFSET_OF(TextField, pictures214)))->v14(i);
         item->v10(0);
     }
 }
@@ -726,9 +728,9 @@ void *MenuScreen_Create(void *arg0) {
     u8 *p = arg0;
     Screen_Create(p);
     *(void **)p = ((u8 *)lbl_1_data_161F0);
-    MenuScreen_InitMarks(p + 0x2929);
-    *(int *)(p + 0x2930) = 0;
-    *(int *)(p + 0x2934) = 0;
+    MenuScreen_InitMarks(((MenuScreen *)p)->screen.parts);
+    ((MenuScreen *)p)->helpBar = 0;
+    ((MenuScreen *)p)->sheet = 0;
     return arg0;
 }
 
@@ -738,7 +740,7 @@ void MenuScreen_InitMarks(u8 *arg0) {
     arg0[1] = 1;
     arg0[2] = 1;
     arg0[3] = 1;
-    arg0[4] = 0;
+    ((MenuScreen *)arg0)->screen.base.task.unk4[0] = 0;
 }
 
 #pragma cplusplus on
@@ -749,13 +751,13 @@ class VObjE4BE0 { public: virtual void vf08(int); };
 /* Destroys the base of a menu screen and its help bar. */
 extern "C" void *MenuScreen_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        VObjE4BE0 *obj = *(VObjE4BE0 **)((u8 *)arg0 + 0x2930);
+        VObjE4BE0 *obj = ((VObjE4BE0 *)((MenuScreen *)arg0)->helpBar);
         *(void **)arg0 = ((u8 *)lbl_1_data_161F0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0x2930) = 0;
+            ((MenuScreen *)arg0)->helpBar = 0;
         }
         Screen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);

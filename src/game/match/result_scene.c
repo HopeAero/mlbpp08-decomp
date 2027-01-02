@@ -34,6 +34,8 @@
 #include "game/anim/anim.h"
 #include "game/league/league_info_menus.h"
 #include "game/match/result_scene_data.h"
+#include "game/match/field/field_play.h"
+#include "game/match/game_state.h"
 extern void *InningBoard_Add(void *arg0, s32 arg1, f32 arg2, f32 arg3);
 
 static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
@@ -171,13 +173,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
@@ -964,9 +966,9 @@ static inline void Init3241D4(void) {
     ((MatchState *)gMatch)->unk1E = 0;
     ((MatchState *)gMatch)->unk1F = 0;
     for (i = 0; i < 5; i++) {
-        gMatch[0x3E + i] = 0xFF;
-        gMatch[0x43 + i] = 0;
-        gMatch[0x48 + i] = 0xFF;
+        ((MatchState *)gMatch)->lastResults[i] = 0xFF;
+        ((MatchState *)gMatch)->lastRuns[i] = 0;
+        ((MatchState *)gMatch)->lastPitchers[i] = 0xFF;
     }
 }
 
@@ -977,9 +979,9 @@ static inline void Init324300(void) {
     ((MatchState *)gMatch)->unk1E = 0;
     ((MatchState *)gMatch)->unk1F = 0;
     for (i = 0; i < 5; i++) {
-        gMatch[0x3E + i] = 0xFF;
-        gMatch[0x43 + i] = 0;
-        gMatch[0x48 + i] = 0xFF;
+        ((MatchState *)gMatch)->lastResults[i] = 0xFF;
+        ((MatchState *)gMatch)->lastRuns[i] = 0;
+        ((MatchState *)gMatch)->lastPitchers[i] = 0xFF;
     }
 }
 
@@ -1032,7 +1034,7 @@ static inline u8 *GetTableEntry328CA4(u8 *table, s32 index) {
 
 /* Fills a slot from the team member at batting-order position `order`. */
 static inline void SetSlotFromOrder(u8 *dst, u8 *team, s32 order) {
-    Match_FillSlot(dst, team, (team + order * 6)[8]);
+    Match_FillSlot(dst, team, ((MatchTeam *)team)->rows[order].player);
 }
 
 #pragma push
@@ -1226,9 +1228,9 @@ typedef struct {
 
 void ResultScene_RequestFiles(u8 *arg0) {
     FieldScene_RequestFiles(arg0);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_herodemo);
-    FileList_SetLoading(*(void **)(arg0 + 0x1A04), 1);
-    *(int *)(arg0 + 0x38) = 2;
+    FileList_AddFile(*(void **)(&((ResultScene *)arg0)->modelSet[6548]), FILE_herodemo);
+    FileList_SetLoading(*(void **)(&((ResultScene *)arg0)->modelSet[6548]), 1);
+    ((ResultScene *)arg0)->unk38 = 2;
 }
 typedef struct { f32 x; u32 y; } R32D2FC;
 extern R32D2FC Ballpark_GetDugoutSpot(void *, s32);
@@ -1251,16 +1253,16 @@ void ResultScene_Build(u8 *self)
             Replay_StartClosing(Replay_Get(), 0);
         }
     }
-    CAM32CD84(0x74) = -111.758064f;
-    CAM32CD84(0x7C) = 10.168068f;
-    CAM32CD84(0x78) = -6.028f;
-    CAM32CD84(0x6C) = 46.437218f;
-    CAM32CD84(0x80) = -110.78822f;
-    CAM32CD84(0x88) = 9.687341f;
-    CAM32CD84(0x84) = -30.752945f;
+    ((FieldPlay *)gField)->aimX = -111.758064f;
+    ((FieldPlay *)gField)->unk7C = 10.168068f;
+    ((FieldPlay *)gField)->aimZ = -6.028f;
+    ((FieldPlay *)gField)->unk6C = 46.437218f;
+    ((FieldPlay *)gField)->cameraX = -110.78822f;
+    ((FieldPlay *)gField)->cameraY = 9.687341f;
+    ((FieldPlay *)gField)->cameraZ = -30.752945f;
     r = Ballpark_GetDugoutSpot(Stadium_Get(), 0);
     flag = 0;
-    if (GL32CD84->p19efc[0x803] >= GL32CD84->p19ef8[0x803]) {
+    if (((MatchTeam *)((MatchState *)GL32CD84)->home)->runs >= ((MatchTeam *)((MatchState *)GL32CD84)->away)->runs) {
         if (r.x > 0.0f) {
             flag = 1;
         }
@@ -1270,47 +1272,47 @@ void ResultScene_Build(u8 *self)
         }
     }
     if (flag) {
-        CAM32CD84(0x74) *= -1.0f;
-        CAM32CD84(0x80) *= -1.0f;
+        ((FieldPlay *)gField)->aimX *= -1.0f;
+        ((FieldPlay *)gField)->cameraX *= -1.0f;
     }
-    Math_CopyVec4_F118((u8 *)((ResultScene *)self)->unk58 + 0x40, Math_SetVec4(a.v, CAM32CD84(0x74), CAM32CD84(0x7C), CAM32CD84(0x78)));
-    Math_CopyVec4_F118((u8 *)((ResultScene *)self)->unk58 + 0x60, Math_SetVec4(b.v, CAM32CD84(0x80), CAM32CD84(0x88), CAM32CD84(0x84)));
-    Camera_SetFov(((ResultScene *)self)->unk58, 3.1415927f * CAM32CD84(0x6C) / 180.0f);
+    Math_CopyVec4_F118((u8 *)((ResultScene *)self)->unk58 + 0x40, Math_SetVec4(a.v, ((FieldPlay *)gField)->aimX, ((FieldPlay *)gField)->unk7C, ((FieldPlay *)gField)->aimZ));
+    Math_CopyVec4_F118((u8 *)((ResultScene *)self)->unk58 + 0x60, Math_SetVec4(b.v, ((FieldPlay *)gField)->cameraX, ((FieldPlay *)gField)->cameraY, ((FieldPlay *)gField)->cameraZ));
+    Camera_SetFov(((ResultScene *)self)->unk58, 3.1415927f * ((FieldPlay *)gField)->unk6C / 180.0f);
     Camera_SetChanged(((ResultScene *)self)->unk58, 1);
     CameraDirector_UseCamera(Stadium_Get(), ((ResultScene *)self)->unk58);
     if (Stadium_Get() != 0) {
         u8 *g = (u8 *)gGameState;
-        Ballpark_SetTimeOfDay(Stadium_Get(), (*(u32 *)(g + 0x14C) >> 19) & 3, g[0x12], gMatch);
+        Ballpark_SetTimeOfDay(Stadium_Get(), (((GameState *)g)->rules >> 19) & 3, ((GameState *)g)->night, gMatch);
         Ballpark_ShowFinalScore(Stadium_Get());
     }
     Stadium_SetHighView(Ballpark_GetStadium(), 0);
     Ballpark_SetFieldView(Stadium_Get(), 0);
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 0);
-    ((MatchState *)gMatch)->unk5F = 1;
-    ((ResultScene *)self)->unk1B14 = ((s32 (*)(void *))FeatBanner_New)(GameRoot_GetScreenLayer());
+    ((MatchState *)gMatch)->matchOver = 1;
+    ((ResultScene *)self)->featBanner = ((s32 (*)(void *))FeatBanner_New)(GameRoot_GetScreenLayer());
     FeatBanner_Show();
-    if (*(s32 *)(self + 0x1B10) == 0) {
-        Screen_AttachNode(self + 0x1A30, GameRoot_GetScreenLayer());
+    if (((ResultScene *)self)->unk1B10 == 0) {
+        Screen_AttachNode(((ResultScene *)self)->obj1A30, GameRoot_GetScreenLayer());
         ((ResultScene *)self)->unk1B10 = ((void *(*)(void *, void *, f32, f32))InningBoard_Add)(self, self + 0x1A30, 49.0f, 16.0f);
         fn_1_1B332C(((ResultScene *)self)->unk1B10, 0);
         fn_1_A52D0(((ResultScene *)self)->unk1B10, 1);
     }
-    if (GL32CD84->side[0].a == 0xFF) {
+    if (((MatchState *)GL32CD84)->pitchingHero.kind == 0xFF) {
         ((ResultScene *)self)->unk1A24 = 0;
-        ((ResultScene *)self)->unk1B18 = GL32CD84->side[1].list;
+        ((ResultScene *)self)->unk1B18 = ((MatchState *)GL32CD84)->battingHero.team;
         ((ResultScene *)self)->unk1A28 = 6;
-        ((ResultScene *)self)->unk1B1C = *(s32 *)(((ResultScene *)self)->unk1B18 + GL32CD84->side[1].b * 0x2C + 0x104);
-    } else if (GL32CD84->side[1].a == 0xFF) {
+        ((ResultScene *)self)->unk1B1C = *(s32 *)(((ResultScene *)self)->unk1B18 + ((MatchState *)GL32CD84)->battingHero.player * 0x2C + 0x104);
+    } else if (((MatchState *)GL32CD84)->battingHero.kind == 0xFF) {
         ((ResultScene *)self)->unk1A24 = 0;
-        ((ResultScene *)self)->unk1B18 = GL32CD84->side[0].list;
+        ((ResultScene *)self)->unk1B18 = ((MatchState *)GL32CD84)->pitchingHero.team;
         ((ResultScene *)self)->unk1A28 = 6;
-        ((ResultScene *)self)->unk1B1C = *(s32 *)(((ResultScene *)self)->unk1B18 + GL32CD84->side[0].b * 0x2C + 0x104);
+        ((ResultScene *)self)->unk1B1C = *(s32 *)(((ResultScene *)self)->unk1B18 + ((MatchState *)GL32CD84)->pitchingHero.player * 0x2C + 0x104);
     } else {
         ((ResultScene *)self)->unk1A24 = 1;
         ((ResultScene *)self)->unk1A28 = 4;
-        ((ResultScene *)self)->unk1B18 = GL32CD84->side[0].list;
-        ((ResultScene *)self)->unk1B1C = *(s32 *)(GL32CD84->side[0].list + GL32CD84->side[0].b * 0x2C + 0x104);
-        *(s32 *)(self + 0x1B20) = *(s32 *)(GL32CD84->side[1].list + GL32CD84->side[1].b * 0x2C + 0x104);
+        ((ResultScene *)self)->unk1B18 = ((MatchState *)GL32CD84)->pitchingHero.team;
+        ((ResultScene *)self)->unk1B1C = (s32)((MatchTeam *)((MatchState *)GL32CD84)->pitchingHero.team)->players[((MatchState *)GL32CD84)->pitchingHero.player].player;
+        *(s32 *)&((ResultScene *)self)->unk1B20 = (s32)((MatchTeam *)((MatchState *)GL32CD84)->battingHero.team)->players[((MatchState *)GL32CD84)->battingHero.player].player;
     }
     n = 0;
     if (ResultScene_NeedsLook(self, *(void **)(self + 0x1B1C))) {
@@ -1322,7 +1324,7 @@ void ResultScene_Build(u8 *self)
         n++;
     }
     if (n != 0) {
-        MatchLooks_StartMatchEnd(((void *(*)(void))MatchLooks_Get)(), self + 0x1B24, *(void **)(self + 0x1B18), 0, 0);
+        MatchLooks_StartMatchEnd(((void *(*)(void))MatchLooks_Get)(), (u8 *)&((ResultScene *)self)->unk1B24, *(void **)(self + 0x1B18), 0, 0);
     }
 }
 
@@ -1353,30 +1355,30 @@ void ResultScene_ShowHeroes(void * arg0_) {
     R32D2FC r;
     s32 i;
     r = Ballpark_GetDugoutSpot(Stadium_Get(), 0);
-    arg0[0x1A2C] = 0;
+    ((ResultScene *)arg0)->unk1A2C = 0;
     if (((MatchTeam *)((MatchState *)gMatch)->home)->runs >= ((MatchTeam *)((MatchState *)gMatch)->away)->runs) {
         if (r.x > 0.0f) {
-            arg0[0x1A2C] = 1;
+            ((ResultScene *)arg0)->unk1A2C = 1;
         }
     } else {
         if (r.x < 0.0f) {
-            arg0[0x1A2C] = 1;
+            ((ResultScene *)arg0)->unk1A2C = 1;
         }
     }
-    ModelSet_Init(arg0 + 0x70, (void *)(*(s32 *)(arg0 + 0x48)), 0);
-    for (i = 0; i < *(s32 *)(arg0 + 0x1A28); i++) {
+    ModelSet_Init(((ResultScene *)arg0)->modelSet, (void *)(((ResultScene *)arg0)->unk48), 0);
+    for (i = 0; i < ((ResultScene *)arg0)->unk1A28; i++) {
         ((S32D2FC *)arg0)->list[i] = HeroModel_New(arg0 + 0x70);
-        if (arg0[0x1A2C] != 0) {
+        if (((ResultScene *)arg0)->unk1A2C != 0) {
             fn_1_319FE8(((S32D2FC *)arg0)->list[i], 1);
         }
         Call32D2FC(((S32D2FC *)arg0)->list[i]);
     }
-    if (*(s32 *)(arg0 + 0x1A24) == 0) {
+    if (((ResultScene *)arg0)->unk1A24 == 0) {
         ResultScene_PlaceSingleHero(arg0);
     } else {
         ResultScene_PlaceTwoHeroes(arg0);
     }
-    arg0[0x1A2D] = 1;
+    ((ResultScene *)arg0)->unk1A2D = 1;
     Fade_UncoverFrom(0xF, 0, 0, 0);
 }
 #pragma dont_inline reset
@@ -1387,8 +1389,8 @@ s32 ResultScene_PickTeammate(u8 * arg0, s32 team_, s32 * flags_) {
     s32 i;
     for (i = 0; i < 40; i++) {
         if (flags[i] == 0) {
-            p = *(void **)(team + team[i * 6 + 8] * 0x2C + 0x104);
-            if (p != *(void **)(arg0 + 0x1B1C) && p != ((ResultScene *)arg0)->unk1B20) {
+            p = ((MatchTeam *)team)->players[((MatchTeam *)team)->rows[i].player].player;
+            if (p != (void *)((ResultScene *)arg0)->unk1B1C && p != ((ResultScene *)arg0)->unk1B20) {
                 flags[i] = 1;
                 break;
             }
@@ -1407,13 +1409,13 @@ extern "C" void ResultScene_PlaceSingleHero(u8 *arg0) {
     s32 work[10] = {0};
     u32 i;
 
-    (*(V32D594 **)(arg0 + 0x1A0C))->vf58(5, *(s32 *)(arg0 + 0x1B18), ((ResultScene *)arg0)->unk1B1C);
+    ((V32D594 *)((ResultScene *)arg0)->unk1A0C)->vf58(5, ((s32)((ResultScene *)arg0)->unk1B18), ((ResultScene *)arg0)->unk1B1C);
     DressedFieldModel_SetClip(((ResultScene *)arg0)->unk1A0C, FILE_herodemo, ids.v[0]);
     HeroModel_Update((void *)((ResultScene *)arg0)->unk1A0C);
     HeroModel_SetKind(((ResultScene *)arg0)->unk1A10, 1);
     for (i = 1; i < 6; i++) {
-        s32 value = ResultScene_PickTeammate(arg0, *(s32 *)(arg0 + 0x1B18), work);
-        (*(V32D594 **)(arg0 + i * 4 + 0x1A0C))->vf58(5, *(s32 *)(arg0 + 0x1B18), value);
+        s32 value = ResultScene_PickTeammate(arg0, ((s32)((ResultScene *)arg0)->unk1B18), work);
+        (*(V32D594 **)(arg0 + i * 4 + 0x1A0C))->vf58(5, ((s32)((ResultScene *)arg0)->unk1B18), value);
         DressedFieldModel_SetClip(*(u8 **)(arg0 + i * 4 + 0x1A0C), FILE_herodemo, ids.v[i]);
         HeroModel_Update(*(void **)(arg0 + i * 4 + 0x1A0C));
     }
@@ -1431,7 +1433,7 @@ extern void Model_SetExpression(void *, int);
 extern void *lbl_1_data_125C70[];
 extern int lbl_1_data_125C38[];
 void HeroModel_SetKind(u8 *arg0, int arg1) {
-    *(int *)((u8 *)&((HeroModel *)arg0)->unk1C2C) = arg1;
+    ((HeroModel *)arg0)->unk1C2C = arg1;
 }
 #pragma cplusplus on
 typedef struct { s32 v[4]; } Poses32D6E8;
@@ -1444,15 +1446,15 @@ extern "C" void ResultScene_PlaceTwoHeroes(u8 *self)
     s32 team;
     u32 i;
 
-    (*(V32D594 **)(self + 0x1A0C))->vf58(5, *(s32 *)(gMatch + 0x1A070), ((ResultScene *)self)->unk1B1C);
+    ((V32D594 *)((ResultScene *)self)->unk1A0C)->vf58(5, ((s32)((MatchState *)gMatch)->pitchingHero.team), ((ResultScene *)self)->unk1B1C);
     DressedFieldModel_SetClip(((ResultScene *)self)->unk1A0C, FILE_herodemo, poses.v[0]);
     HeroModel_SetKind(((ResultScene *)self)->unk1A0C, 2);
     HeroModel_Update((void *)((ResultScene *)self)->unk1A0C);
-    (*(V32D594 **)(self + 0x1A10))->vf58(5, *(s32 *)(gMatch + 0x1A080), *(s32 *)(self + 0x1B20));
+    ((V32D594 *)((ResultScene *)self)->unk1A10)->vf58(5, ((s32)((MatchState *)gMatch)->battingHero.team), ((s32)((ResultScene *)self)->unk1B20));
     DressedFieldModel_SetClip(((ResultScene *)self)->unk1A10, FILE_herodemo, poses.v[1]);
     HeroModel_Update((void *)((ResultScene *)self)->unk1A10);
-    ((u8 *)used)[((MatchState *)gMatch)->unk1A085] = 1;
-    team = *(s32 *)(gMatch + 0x1A070);
+    ((u8 *)used)[((MatchState *)gMatch)->battingHero.player] = 1;
+    team = (s32)((MatchState *)gMatch)->pitchingHero.team;
     for (i = 2; i < 4; i++) {
         s32 player = ResultScene_PickTeammate(self, team, used);
         (*(V32D594 **)(self + i * 4 + 0x1A0C))->vf58(0, team, player);
@@ -1465,7 +1467,7 @@ extern "C" void ResultScene_PlaceTwoHeroes(u8 *self)
 
 void *ResultScene_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Pane_Destroy((u8 *)arg0 + 0x1A30, -1);
+        Pane_Destroy(((ResultScene *)arg0)->obj1A30, -1);
         FieldScene_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1520,8 +1522,8 @@ int HeroModel_Init(u8 *arg0, int arg1, int arg2) {
     DressedFieldModel_Init(arg0, arg1, arg2);
     Model_SetExpression(arg0, 0);
     v = Random_GetBelow_8005F600(7);
-    *(int *)((u8 *)&((HeroModel *)arg0)->unk1C28) = v;
-    *(int *)((u8 *)&((HeroModel *)arg0)->unk1C24) = Random_GetBelow_8005F600(lbl_1_data_125C38[v * 2]);
+    ((HeroModel *)arg0)->unk1C28 = v;
+    ((HeroModel *)arg0)->unk1C24 = Random_GetBelow_8005F600(lbl_1_data_125C38[v * 2]);
     return 1;
 }
 

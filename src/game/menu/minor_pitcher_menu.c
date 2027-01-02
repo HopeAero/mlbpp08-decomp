@@ -1,5 +1,12 @@
 /* MinorPitcherMenu and MinorPitcherColumn. Code from 0xF9848 to 0xFC944 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/arrange/player_number_list_data.h"
+#include "game/menu/lineup_menu_data.h"
+#include "game/menu/row_node_list_data.h"
+#include "game/ui/screen_types.h"
+#include "game/ui/slide_data.h"
 #include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -27,45 +34,47 @@
 #include "game/edit/looks_editor.h"
 #include "game/success/success_game_over.h"
 
-/* Minor Pitcher Menu: 0x3330 bytes. */
+/* 0x3330 bytes */
 typedef struct MinorPitcherMenu {
-    /* 0000 */ s32 unk0;
-    /* 0004 */ s32 unk4;
-    /* 0008 */ u8 unk8;
-    /* 0009 */ u8 pad9[0x2B37];
-    /* 2B40 */ u8 obj2B40[0x200];
-    /* 2D40 */ u8 obj2D40[0x1C];
-    /* 2D5C */ u8 obj2D5C[0x6C];
+    /* 0000 */ LineupMenu menu;
+    /* 2B34 */ u8 pad2B34[0xC];
+    /* 2B40 */ u8 unk2B40[2][0x100];
+    /* 2D40 */ u8 cursorList[16];
+    /* 2D50 */ u8 pad2D50[0xC];
+    /* 2D5C */ ListCursor cursor;
     /* 2DC8 */ s32 unk2DC8;
     /* 2DCC */ s32 unk2DCC;
     /* 2DD0 */ s32 unk2DD0;
-    /* 2DD4 */ u8 obj2DD4[0xC];
-    /* 2DE0 */ u8 obj2DE0[0x80];
+    /* 2DD4 */ u8 minorPitcherMenu[12];
+    /* 2DE0 */ Slide slide;
     /* 2E60 */ void *playerRow;
-    /* 2E64 */ u8 obj2E64[0x1C];
-    /* 2E80 */ u8 obj2E80[0x1C];
+    /* 2E64 */ RowNodeList rowNodes2E64;
+    /* 2E80 */ RowNodeList rowNodes2E80;
     /* 2E9C */ u8 unk2E9C;
-    /* 2E9D */ u8 pad2E9D[0x3];
-    /* 2EA0 */ u8 obj2EA0[0x60];
-    /* 2F00 */ u8 obj2F00[0x60];
+    /* 2EA0 */ PlayerNumberList playerNumbers2EA0;
+    /* 2F00 */ PlayerNumberList playerNumbers2F00;
     /* 2F60 */ s32 unk2F60;
     /* 2F64 */ s32 unk2F64;
     /* 2F68 */ s32 unk2F68;
-    u8 pad2F6C[0x4];
+    /* 2F6C */ u8 pad2F6C[0x4];
     /* 2F70 */ void *panel2F70;
     /* 2F74 */ s32 unk2F74;
     /* 2F78 */ u8 pad2F78[0x8];
-    /* 2F80 */ u8 obj2F80[0xE0];
-    /* 3060 */ u8 obj3060[0xE0];
+    /* 2F80 */ Pane pane2F80;
+    /* 305C */ u8 pad305C[0x4];
+    /* 3060 */ Pane pane3060;
+    /* 313C */ u8 pad313C[0x4];
     /* 3140 */ s32 unk3140;
-    u8 pad3144[0xC];
+    /* 3144 */ u8 pad3144[0xC];
     /* 3150 */ void *panel3150;
     /* 3154 */ s32 unk3154;
     /* 3158 */ u8 pad3158[0x8];
-    /* 3160 */ u8 obj3160[0xE0];
-    /* 3240 */ u8 obj3240[0xE0];
+    /* 3160 */ Pane pane3160;
+    /* 323C */ u8 pad323C[0x4];
+    /* 3240 */ Pane pane3240;
+    /* 331C */ u8 pad331C[0x4];
     /* 3320 */ s32 unk3320;
-    u8 pad3324[0xC];
+    /* 3324 */ u8 pad3324[0xC];
 } MinorPitcherMenu;
 
 const s32 lbl_1_rodata_EC98[12] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_order_common,
@@ -141,15 +150,15 @@ void *MinorPitcherMenu_New(void *arg0) {
 void *MinorPitcherMenu_Create(void *arg0) {
     LineupMenu_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_18EE4);
-    __construct_array(((MinorPitcherMenu *)arg0)->obj2B40, Picture_Create, Picture_Destroy, 0x100, 2);
-    CursorList_Create(((MinorPitcherMenu *)arg0)->obj2D40);
-    ListCursor_Create(((MinorPitcherMenu *)arg0)->obj2D5C);
-    MinorPitcherMenu_InitPick(((MinorPitcherMenu *)arg0)->obj2DD4);
-    Slide_Create(((MinorPitcherMenu *)arg0)->obj2DE0);
-    RowNodeList_Create(((MinorPitcherMenu *)arg0)->obj2E64);
-    RowNodeList_Create(((MinorPitcherMenu *)arg0)->obj2E80);
-    PlayerNumberList_Create(((MinorPitcherMenu *)arg0)->obj2EA0);
-    PlayerNumberList_Create(((MinorPitcherMenu *)arg0)->obj2F00);
+    __construct_array(((MinorPitcherMenu *)arg0)->unk2B40, Picture_Create, Picture_Destroy, 0x100, 2);
+    CursorList_Create(((MinorPitcherMenu *)arg0)->cursorList);
+    ListCursor_Create(&((MinorPitcherMenu *)arg0)->cursor);
+    MinorPitcherMenu_InitPick(((MinorPitcherMenu *)arg0)->minorPitcherMenu);
+    Slide_Create(&((MinorPitcherMenu *)arg0)->slide);
+    RowNodeList_Create(&((MinorPitcherMenu *)arg0)->rowNodes2E64);
+    RowNodeList_Create(&((MinorPitcherMenu *)arg0)->rowNodes2E80);
+    PlayerNumberList_Create(&((MinorPitcherMenu *)arg0)->playerNumbers2EA0);
+    PlayerNumberList_Create(&((MinorPitcherMenu *)arg0)->playerNumbers2F00);
     __construct_array((u8 *)&((MinorPitcherMenu *)arg0)->panel2F70, MinorPitcherColumn_Create, MinorPitcherColumn_Destroy, 0x1E0, 2);
     *(int *)((u8 *)&((MinorPitcherMenu *)arg0)->unk2DC8) = 0;
     *(int *)((u8 *)&((MinorPitcherMenu *)arg0)->unk2DCC) = 0;
@@ -164,24 +173,28 @@ void *MinorPitcherMenu_Create(void *arg0) {
 
 /* Initializes the held-pitcher selection state on the minor-league pitcher screen. */
 void MinorPitcherMenu_InitPick(void *arg0) {
-    *(s32 *)arg0 = 0;
-    ((MinorPitcherMenu *)arg0)->unk4 = 0;
-    ((MinorPitcherMenu *)arg0)->unk8 = 0;
+    ((MinorPitcherMenu *)arg0)->menu.menu.screen.base.task.vtbl = 0;
+    *(s32 *)((u8 *)((MinorPitcherMenu *)arg0) + 0x4) = 0;
+    ((MinorPitcherMenu *)arg0)->menu.menu.screen.base.task.unk4[4] = 0;
 }
 
+/* 0x1D4 bytes */
 typedef struct MinorPitcherColumn {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ s32 unk4;
-    /* 0008 */ u8 pad8[0x8];
-    /* 0010 */ u8 obj10[0xE0];
-    /* 00F0 */ u8 objF0[0xE0];
-    /* 01D0 */ s32 unk1D0;
+    /* 000 */ s32 unk0;
+    /* 004 */ s32 unk4;
+    /* 008 */ u8 pad8[0x8];
+    /* 010 */ Pane pane10;
+    /* 0EC */ u8 padEC[0x4];
+    /* 0F0 */ Pane paneF0;
+    /* 1CC */ u8 pad1CC[0x4];
+    /* 1D0 */ s32 unk1D0;
 } MinorPitcherColumn;
+
 /* Initializes one major- or minor-league pitcher scroll panel. */
 void *MinorPitcherColumn_Create(void *arg0) {
-    Pane_Create(((MinorPitcherColumn *)arg0)->obj10);
-    Pane_Create(((MinorPitcherColumn *)arg0)->objF0);
-    *(s32 *)arg0 = 0;
+    Pane_Create(&((MinorPitcherColumn *)arg0)->pane10);
+    Pane_Create(&((MinorPitcherColumn *)arg0)->paneF0);
+    ((MinorPitcherColumn *)arg0)->unk0 = 0;
     ((MinorPitcherColumn *)arg0)->unk4 = 0;
     ((MinorPitcherColumn *)arg0)->unk1D0 = 0;
     return arg0;
@@ -190,8 +203,8 @@ void *MinorPitcherColumn_Create(void *arg0) {
 /* Destroys one major- or minor-league pitcher scroll panel. */
 void *MinorPitcherColumn_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Pane_Destroy(((MinorPitcherColumn *)arg0)->objF0, -1);
-        Pane_Destroy(((MinorPitcherColumn *)arg0)->obj10, -1);
+        Pane_Destroy(&((MinorPitcherColumn *)arg0)->paneF0, -1);
+        Pane_Destroy(&((MinorPitcherColumn *)arg0)->pane10, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -206,14 +219,14 @@ void *ListCursor_Destroy(void *, s32);
 void *MinorPitcherMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         __destroy_arr((u8 *)&((MinorPitcherMenu *)arg0)->panel2F70, MinorPitcherColumn_Destroy, 0x1E0, 2);
-        PlayerNumberList_Destroy(((MinorPitcherMenu *)arg0)->obj2F00, -1);
-        PlayerNumberList_Destroy(((MinorPitcherMenu *)arg0)->obj2EA0, -1);
-        RowNodeList_Destroy(((MinorPitcherMenu *)arg0)->obj2E80, -1);
-        RowNodeList_Destroy(((MinorPitcherMenu *)arg0)->obj2E64, -1);
-        Slide_Destroy(((MinorPitcherMenu *)arg0)->obj2DE0, -1);
-        ListCursor_Destroy(((MinorPitcherMenu *)arg0)->obj2D5C, -1);
-        CursorList_Destroy(((MinorPitcherMenu *)arg0)->obj2D40, -1);
-        __destroy_arr(((MinorPitcherMenu *)arg0)->obj2B40, Picture_Destroy, 0x100, 2);
+        PlayerNumberList_Destroy(&((MinorPitcherMenu *)arg0)->playerNumbers2F00, -1);
+        PlayerNumberList_Destroy(&((MinorPitcherMenu *)arg0)->playerNumbers2EA0, -1);
+        RowNodeList_Destroy(&((MinorPitcherMenu *)arg0)->rowNodes2E80, -1);
+        RowNodeList_Destroy(&((MinorPitcherMenu *)arg0)->rowNodes2E64, -1);
+        Slide_Destroy(&((MinorPitcherMenu *)arg0)->slide, -1);
+        ListCursor_Destroy(&((MinorPitcherMenu *)arg0)->cursor, -1);
+        CursorList_Destroy(((MinorPitcherMenu *)arg0)->cursorList, -1);
+        __destroy_arr(((MinorPitcherMenu *)arg0)->unk2B40, Picture_Destroy, 0x100, 2);
         LineupMenu_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -572,13 +585,13 @@ extern "C" void MinorPitcherMenu_BuildParts(u8 *self) {
     Pane_SetRoot(((MinorPitcherMenu *)self)->panel2F70, 0);
     (((SprFA30C *)((MinorPitcherMenu *)self)->panel2F70))->v3C(184.0f, 328.0f);
     Pane_SetPosXY(((MinorPitcherMenu *)self)->panel2F70, v0.x, v0.y);
-    Screen_AttachNode(((MinorPitcherMenu *)self)->obj2F80, (void *)Screen_GetLayer(self, 10));
-    Pane_SetRoot(self + 0x2F80, 0);
-    Pane_SetRect(self + 0x2F80, lbl_1_bss_82C8);
-    Pane_SetRectTransformed(self + 0x2F80, 1);
-    Pane_SetClipping(self + 0x2F80, 1);
-    Screen_AttachNode(((MinorPitcherMenu *)self)->obj3060, self + 0x2F80);
-    Pane_SetRoot(self + 0x3060, 0);
+    Screen_AttachNode(&((MinorPitcherMenu *)self)->pane2F80, (void *)Screen_GetLayer(self, 10));
+    Pane_SetRoot(self + OFFSET_OF(MinorPitcherMenu, pane2F80), 0);
+    Pane_SetRect(self + OFFSET_OF(MinorPitcherMenu, pane2F80), lbl_1_bss_82C8);
+    Pane_SetRectTransformed(self + OFFSET_OF(MinorPitcherMenu, pane2F80), 1);
+    Pane_SetClipping(self + OFFSET_OF(MinorPitcherMenu, pane2F80), 1);
+    Screen_AttachNode(&((MinorPitcherMenu *)self)->pane3060, self + OFFSET_OF(MinorPitcherMenu, pane2F80));
+    Pane_SetRoot(self + OFFSET_OF(MinorPitcherMenu, pane3060), 0);
     VecFA30C v1;
     Math_ClearVec4(&v1);
     VecFA30C v2;
@@ -596,13 +609,13 @@ extern "C" void MinorPitcherMenu_BuildParts(u8 *self) {
     Pane_SetRoot(((MinorPitcherMenu *)self)->panel3150, 0);
     (((SprFA30C *)((MinorPitcherMenu *)self)->panel3150))->v3C(157.0f, 328.0f);
     Pane_SetPosXY(((MinorPitcherMenu *)self)->panel3150, v3.x, v3.y);
-    Screen_AttachNode(((MinorPitcherMenu *)self)->obj3160, (void *)Screen_GetLayer(self, 9));
-    Pane_SetRoot(self + 0x3160, 0);
-    Pane_SetRect(self + 0x3160, lbl_1_bss_82D8);
-    Pane_SetRectTransformed(self + 0x3160, 1);
-    Pane_SetClipping(self + 0x3160, 1);
-    Screen_AttachNode(((MinorPitcherMenu *)self)->obj3240, self + 0x3160);
-    Pane_SetRoot(self + 0x3240, 0);
+    Screen_AttachNode(&((MinorPitcherMenu *)self)->pane3160, (void *)Screen_GetLayer(self, 9));
+    Pane_SetRoot(self + OFFSET_OF(MinorPitcherMenu, pane3160), 0);
+    Pane_SetRect(self + OFFSET_OF(MinorPitcherMenu, pane3160), lbl_1_bss_82D8);
+    Pane_SetRectTransformed(self + OFFSET_OF(MinorPitcherMenu, pane3160), 1);
+    Pane_SetClipping(self + OFFSET_OF(MinorPitcherMenu, pane3160), 1);
+    Screen_AttachNode(&((MinorPitcherMenu *)self)->pane3240, self + OFFSET_OF(MinorPitcherMenu, pane3160));
+    Pane_SetRoot(self + OFFSET_OF(MinorPitcherMenu, pane3240), 0);
     VecFA30C v4;
     Math_ClearVec4(&v4);
     VecFA30C v5;
@@ -630,31 +643,31 @@ extern "C" void MinorPitcherMenu_BuildParts(u8 *self) {
     Math_ClearVec4(&v7);
     Layout_LoadPoint(&v7, FILE_env_order, 0x40049388);
     for (s32 i = 0; i < 16; i++) {
-        void *p = PlayerRow_New(self + 0x3060, self, 1, 1);
+        void *p = PlayerRow_New(self + OFFSET_OF(MinorPitcherMenu, pane3060), self, 1, 1);
         Pane_SetRoot(p, 0);
         Pane_SetPosXY(p, v7.x, v7.y + (f32)(i * PlayerPlate_GetHeight()));
         PlayerRow_SetRolePictureFromFile(p, FILE_env_order, 0x40048B58);
-        ((ListFA30C *)(self + 0x2E64))->add(p);
+        ((ListFA30C *)(self + OFFSET_OF(MinorPitcherMenu, rowNodes2E64)))->add(p);
     }
     VecFA30C v8;
     Math_ClearVec4(&v8);
     Layout_LoadPoint(&v8, FILE_env_order, 0x4004938C);
     for (s32 j = 0; j < 30; j++) {
-        void *p = PlayerRow_New(self + 0x3240, self, 1, 1);
+        void *p = PlayerRow_New(self + OFFSET_OF(MinorPitcherMenu, pane3240), self, 1, 1);
         Pane_SetRoot(p, 0);
         Pane_SetPosXY(p, v8.x, v8.y + (f32)(j * PlayerPlate_GetHeight()));
         PlayerRow_SetRolePictureFromFile(p, FILE_env_order, 0x40048B58);
-        ((ListFA30C *)(self + 0x2E80))->add(p);
+        ((ListFA30C *)(self + OFFSET_OF(MinorPitcherMenu, rowNodes2E80)))->add(p);
     }
     ((SelfFA30C *)self)->vF0();
     s32 ids[3] = { 6, 1, 1 };
     for (s32 k = 0; k < 3; k++) {
         void *o = CursorFrame_New((void *)Screen_GetLayer(self, 12), *(s32 *)((u8 *)ids + k * sizeof(s32)));
         Pane_SetRoot(o, 0);
-        ((ListFA30C *)(self + 0x2D40))->add(o);
+        ((ListFA30C *)(self + OFFSET_OF(MinorPitcherMenu, cursorList)))->add(o);
     }
-    CursorFrame_SetStill(((ListFA30C *)(((MinorPitcherMenu *)self)->obj2D40))->get(1), 1);
-    ((ListFA30C *)(self + 0x2D40))->show(0);
+    CursorFrame_SetStill(((ListFA30C *)(((MinorPitcherMenu *)self)->cursorList))->get(1), 1);
+    ((ListFA30C *)(self + OFFSET_OF(MinorPitcherMenu, cursorList)))->show(0);
 }
 #pragma pool_data reset
 #pragma cplusplus reset
@@ -675,12 +688,12 @@ extern "C" void MinorPitcherMenu_BuildTopButtons(u8 *arg0) {
     Layout_LoadPoint(pos[1], FILE_env_order, 0x400493B0);
     s32 ids[2] = { 0, 1 };
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(arg0 + 0x2B40 + i * 0x100, (void *)Screen_GetLayer(arg0, 12));
-        Pane_SetRoot(arg0 + 0x2B40 + i * 0x100, 0);
-        Picture_SetData(arg0 + 0x2B40 + i * 0x100, LineupMenu_GetButtonPicture(ids[i]));
-        Pane_SetPosXY(arg0 + 0x2B40 + i * 0x100, pos[i][0], pos[i][1]);
+        Screen_AttachNode(arg0 + OFFSET_OF(MinorPitcherMenu, unk2B40) + i * 0x100, (void *)Screen_GetLayer(arg0, 12));
+        Pane_SetRoot(arg0 + OFFSET_OF(MinorPitcherMenu, unk2B40) + i * 0x100, 0);
+        Picture_SetData(arg0 + OFFSET_OF(MinorPitcherMenu, unk2B40) + i * 0x100, LineupMenu_GetButtonPicture(ids[i]));
+        Pane_SetPosXY(arg0 + OFFSET_OF(MinorPitcherMenu, unk2B40) + i * 0x100, pos[i][0], pos[i][1]);
     }
-    ListCursor_InitLine(((MinorPitcherMenu *)arg0)->obj2D5C, 2, 1, 0);
+    ListCursor_InitLine(&((MinorPitcherMenu *)arg0)->cursor, 2, 1, 0);
 }
 
 class FAE80Sub {
@@ -746,42 +759,42 @@ extern "C" void MinorPitcherMenu_FillLists(u8 *self) {
     const s32 &p = (s32)Match_GetSide(((VObj *)c_0)->v53());
     s32 *t0 = (s32 *)((u8 *)&((MinorPitcherMenu *)c_0)->unk2F64);
     count = 0;
-    ((LstFAA48 *)(((MinorPitcherMenu *)c_0)->obj2E64))->v1C(0);
-    ((LstFAA48 *)(((MinorPitcherMenu *)c_0)->obj2E80))->v1C(0);
+    ((LstFAA48 *)(&((MinorPitcherMenu *)c_0)->rowNodes2E64))->v1C(0);
+    ((LstFAA48 *)(&((MinorPitcherMenu *)c_0)->rowNodes2E80))->v1C(0);
     ((MinorPitcherMenu *)c_0)->unk2F60 = 0;
-    c_0[0x2E9C] = *t0 = 0;
-    PlayerNumberList_ClearAll(((MinorPitcherMenu *)c_0)->obj2EA0);
-    PlayerNumberList_ClearAll(((MinorPitcherMenu *)c_0)->obj2F00);
+    ((MinorPitcherMenu *)c_0)->unk2E9C = *t0 = 0;
+    PlayerNumberList_ClearAll(&((MinorPitcherMenu *)c_0)->playerNumbers2EA0);
+    PlayerNumberList_ClearAll(&((MinorPitcherMenu *)c_0)->playerNumbers2F00);
     int i = (u8)Lineup_CountStarters((u8 *)p);
     n = i;
     for (i = 0; n > i; i++) {
         if ((u8)Match_GetRowPosition((void *)p, (s32)((u8)i)) == 1) {
             ((void( *)(u8 *, void *, u8))MinorPitcherMenu_FillRow)(c_0, ((MinorPitcherMenu *)c_0)->playerRow, i);
-            c_0[0x2E9C] = i;
+            ((MinorPitcherMenu *)c_0)->unk2E9C = i;
             break;
         }
     }
     for (i = 0; i < n; i++) {
         if ((u8)Match_GetRowPosition((void *)p, (s32)((u8)i)) != 1 && (u8)Player_GetMainPosition(Match_GetRowPlayerRecord(p, (void *)(u8)i)) == 1) {
-            ((void( *)(u8 *, void *, u8))MinorPitcherMenu_FillRow)(c_0, ((LstFAA48 *)(c_0 + 0x2E64))->v14(count), i);
+            ((void( *)(u8 *, void *, u8))MinorPitcherMenu_FillRow)(c_0, ((LstFAA48 *)(c_0 + OFFSET_OF(MinorPitcherMenu, rowNodes2E64)))->v14(count), i);
             count++;
             n0 = i;
-            PlayerNumberList_Add(c_0 + 0x2EA0, &n0);
+            PlayerNumberList_Add(c_0 + OFFSET_OF(MinorPitcherMenu, playerNumbers2EA0), &n0);
         }
     }
     n_0 = Match_CountTeamRelievers((u8 *)p);
     for (i = n_0, n = 0; n < i; n++) {
-        void *o = ((LstFAA48 *)(c_0 + 0x2E64))->v14(count);
+        void *o = ((LstFAA48 *)(c_0 + OFFSET_OF(MinorPitcherMenu, rowNodes2E64)))->v14(count);
         s32 who = ((u8 (*)(s32, s32))Match_GetRelieverIndex)(p, n);
         n2 = Lineup_FindRowOfPlayer(((VObj *)c_0)->v53(), who);
         ((void( *)(u8 *, void *, u8))MinorPitcherMenu_FillRow)(c_0, o, n2);
         count++;
-        PlayerNumberList_Add(c_0 + 0x2EA0, &n2);
+        PlayerNumberList_Add(c_0 + OFFSET_OF(MinorPitcherMenu, playerNumbers2EA0), &n2);
     }
     ((MinorPitcherMenu *)c_0)->unk2F60 = count;
     count = MinorPitcherMenu_GetFreeMajorSlots((VObj *)c_0);
     if (count > 0) {
-        void *o = ((LstFAA48 *)(c_0 + 0x2E64))->v14(((MinorPitcherMenu *)c_0)->unk2F60);
+        void *o = ((LstFAA48 *)(c_0 + OFFSET_OF(MinorPitcherMenu, rowNodes2E64)))->v14(((MinorPitcherMenu *)c_0)->unk2F60);
         ((LstFAA48 *)o)->v10(1);
         ((SubFAA48 *)PlayerRow_GetPlate(o))->v4C(0, 0x10, 6);
         PlayerPlate_SetNumberVisible(PlayerRow_GetPlate(o), 1);
@@ -793,12 +806,12 @@ extern "C" void MinorPitcherMenu_FillLists(u8 *self) {
     for (s32 q = 0; q < *t0; q++) {
         s32 who = ((u8 (*)(s32, s32))Match_GetMinorPitcherIndex)(p, q);
         n1 = Lineup_FindRowOfPlayer(((VObj *)c_0)->v53(), who);
-        ((void( *)(u8 *, void *, u8))MinorPitcherMenu_FillRow)(c_0, ((LstFAA48 *)(c_0 + 0x2E80))->v14(q), n1);
-        PlayerNumberList_Add(c_0 + 0x2F00, &n1);
+        ((void( *)(u8 *, void *, u8))MinorPitcherMenu_FillRow)(c_0, ((LstFAA48 *)(c_0 + OFFSET_OF(MinorPitcherMenu, rowNodes2E80)))->v14(q), n1);
+        PlayerNumberList_Add(c_0 + OFFSET_OF(MinorPitcherMenu, playerNumbers2F00), &n1);
     }
     const s32 &extra = MinorPitcherMenu_GetSendablePitchers((VObj *)c_0);
     if (extra > 0) {
-        void *o = ((LstFAA48 *)(c_0 + 0x2E80))->v14(*t0);
+        void *o = ((LstFAA48 *)(c_0 + OFFSET_OF(MinorPitcherMenu, rowNodes2E80)))->v14(*t0);
         ((LstFAA48 *)o)->v10(1);
         ((SubFAA48 *)PlayerRow_GetPlate(o))->v4C(0, 0x10, 6);
         PlayerPlate_SetNumberVisible(PlayerRow_GetPlate(o), 1);
@@ -856,32 +869,32 @@ void MinorPitcherMenu_DrawCursor(void *self_) {
     void *o;
     u8 *self = (u8 *)self_;
     Math_ClearVec4(&a);
-    CFAF4C(((MinorPitcherMenu *)self)->obj2D40, 0);
+    CFAF4C(((MinorPitcherMenu *)self)->cursorList, 0);
     if (((MinorPitcherMenu *)self)->unk2DC8 == 0) {
         TFAF4C b;
-        o = BFAF4C(((MinorPitcherMenu *)self)->obj2D40, 0);
+        o = BFAF4C(((MinorPitcherMenu *)self)->cursorList, 0);
         AFAF4C(o, 1);
-        b = Pane_GetWorldPos(self + ListCursor_GetIndex(((MinorPitcherMenu *)self)->obj2D5C) * 0x100 + 0x2B40);
+        b = Pane_GetWorldPos(self + ListCursor_GetIndex(&((MinorPitcherMenu *)self)->cursor) * 0x100 + OFFSET_OF(MinorPitcherMenu, unk2B40));
         Math_CopyVec4_F118(&a, &b);
         Pane_SetPosXY(o, a.x, a.y);
     } else if (((MinorPitcherMenu *)self)->unk2DC8 == 1) {
-        if (MinorPitcherMenu_HasPick(((MinorPitcherMenu *)self)->obj2DD4)) {
-            if (MinorPitcherMenu_GetPickColumn((int *)(((MinorPitcherMenu *)self)->obj2DD4)) == 0) {
+        if (MinorPitcherMenu_HasPick(((MinorPitcherMenu *)self)->minorPitcherMenu)) {
+            if (MinorPitcherMenu_GetPickColumn((int *)(((MinorPitcherMenu *)self)->minorPitcherMenu)) == 0) {
                 TFAF4C c;
                 c = Pane_GetWorldPos(PlayerRow_GetPlate(((MinorPitcherMenu *)self)->playerRow));
                 Math_CopyVec4_F118(&a, &c);
-            } else if (MinorPitcherMenu_GetPickColumn((int *)(((MinorPitcherMenu *)self)->obj2DD4)) == 1) {
+            } else if (MinorPitcherMenu_GetPickColumn((int *)(((MinorPitcherMenu *)self)->minorPitcherMenu)) == 1) {
                 TFAF4C d;
-                d = Pane_GetWorldPos(PlayerRow_GetPlate(BFAF4C(((MinorPitcherMenu *)self)->obj2E64, MinorPitcherMenu_GetPickIndex((int *)(((MinorPitcherMenu *)self)->obj2DD4)))));
+                d = Pane_GetWorldPos(PlayerRow_GetPlate(BFAF4C(&((MinorPitcherMenu *)self)->rowNodes2E64, MinorPitcherMenu_GetPickIndex((int *)(((MinorPitcherMenu *)self)->minorPitcherMenu)))));
                 Math_CopyVec4_F118(&a, &d);
-            } else if (MinorPitcherMenu_GetPickColumn((int *)(((MinorPitcherMenu *)self)->obj2DD4)) == 2) {
+            } else if (MinorPitcherMenu_GetPickColumn((int *)(((MinorPitcherMenu *)self)->minorPitcherMenu)) == 2) {
                 TFAF4C e;
-                e = Pane_GetWorldPos(PlayerRow_GetPlate(BFAF4C(((MinorPitcherMenu *)self)->obj2E80, MinorPitcherMenu_GetPickIndex((int *)(((MinorPitcherMenu *)self)->obj2DD4)))));
+                e = Pane_GetWorldPos(PlayerRow_GetPlate(BFAF4C(&((MinorPitcherMenu *)self)->rowNodes2E80, MinorPitcherMenu_GetPickIndex((int *)(((MinorPitcherMenu *)self)->minorPitcherMenu)))));
                 Math_CopyVec4_F118(&a, &e);
             }
-            AFAF4C(BFAF4C(((MinorPitcherMenu *)self)->obj2D40, 1), 1);
-            CursorFrame_SetSizeKind(BFAF4C(((MinorPitcherMenu *)self)->obj2D40, 1), 4);
-            Pane_SetPosXY(BFAF4C(((MinorPitcherMenu *)self)->obj2D40, 1), a.x, a.y);
+            AFAF4C(BFAF4C(((MinorPitcherMenu *)self)->cursorList, 1), 1);
+            CursorFrame_SetSizeKind(BFAF4C(((MinorPitcherMenu *)self)->cursorList, 1), 4);
+            Pane_SetPosXY(BFAF4C(((MinorPitcherMenu *)self)->cursorList, 1), a.x, a.y);
         }
         if (((MinorPitcherMenu *)self)->unk2F68 == 0) {
             TFAF4C f;
@@ -889,16 +902,16 @@ void MinorPitcherMenu_DrawCursor(void *self_) {
             Math_CopyVec4_F118(&a, &f);
         } else if (((MinorPitcherMenu *)self)->unk2F68 == 1) {
             TFAF4C g;
-            g = Pane_GetWorldPos(PlayerRow_GetPlate(BFAF4C(((MinorPitcherMenu *)self)->obj2E64, ((MinorPitcherMenu *)self)->unk2DD0 + ((MinorPitcherMenu *)self)->unk3140)));
+            g = Pane_GetWorldPos(PlayerRow_GetPlate(BFAF4C(&((MinorPitcherMenu *)self)->rowNodes2E64, ((MinorPitcherMenu *)self)->unk2DD0 + ((MinorPitcherMenu *)self)->unk3140)));
             Math_CopyVec4_F118(&a, &g);
         } else if (((MinorPitcherMenu *)self)->unk2F68 == 2) {
             TFAF4C h;
-            h = Pane_GetWorldPos(PlayerRow_GetPlate(BFAF4C(((MinorPitcherMenu *)self)->obj2E80, ((MinorPitcherMenu *)self)->unk2DD0 + ((MinorPitcherMenu *)self)->unk3320)));
+            h = Pane_GetWorldPos(PlayerRow_GetPlate(BFAF4C(&((MinorPitcherMenu *)self)->rowNodes2E80, ((MinorPitcherMenu *)self)->unk2DD0 + ((MinorPitcherMenu *)self)->unk3320)));
             Math_CopyVec4_F118(&a, &h);
         }
-        AFAF4C(BFAF4C(((MinorPitcherMenu *)self)->obj2D40, 2), 1);
-        CursorFrame_SetSizeKind(BFAF4C(((MinorPitcherMenu *)self)->obj2D40, 2), 4);
-        Pane_SetPosXY(BFAF4C(((MinorPitcherMenu *)self)->obj2D40, 2), a.x, a.y);
+        AFAF4C(BFAF4C(((MinorPitcherMenu *)self)->cursorList, 2), 1);
+        CursorFrame_SetSizeKind(BFAF4C(((MinorPitcherMenu *)self)->cursorList, 2), 4);
+        Pane_SetPosXY(BFAF4C(((MinorPitcherMenu *)self)->cursorList, 2), a.x, a.y);
     }
     MinorPitcherMenu_RefreshCards(self);
 }
@@ -908,12 +921,12 @@ void MinorPitcherMenu_DrawCursor(void *self_) {
 #pragma dont_inline on
 /* Checks whether a pitcher is currently picked up for a majors/minors move. */
 int MinorPitcherMenu_HasPick(u8 *arg0) {
-    return arg0[8];
+    return ((MinorPitcherMenu *)arg0)->menu.menu.screen.base.task.unk4[4];
 }
 #pragma dont_inline reset
 
 /* Gets which list (starter, bullpen, or minors) the picked-up pitcher came from. */
-int MinorPitcherMenu_GetPickColumn(int* arg0) { return *arg0; }
+int MinorPitcherMenu_GetPickColumn(int* arg0) { return (int)((MinorPitcherMenu *)arg0)->menu.menu.screen.base.task.vtbl; }
 
 /* Gets the row index of the picked-up pitcher. */
 int MinorPitcherMenu_GetPickIndex(int* arg0) { return arg0[1]; }
@@ -935,7 +948,7 @@ void MinorPitcherMenu_RefreshCards(u8 *arg0) {
             LineupMenu_ShowCardPlayer(arg0, 0, (u8)index);
             LineupMenu_ShowSheetPlayer(arg0, (u8)index);
         }
-        if (MinorPitcherMenu_HasPick(((MinorPitcherMenu *)arg0)->obj2DD4)) {
+        if (MinorPitcherMenu_HasPick(((MinorPitcherMenu *)arg0)->minorPitcherMenu)) {
             index = MinorPitcherMenu_GetPickedPlayer(arg0);
             if (index >= 0) {
                 LineupMenu_SetCardVisible(arg0, 1, 1);
@@ -1017,7 +1030,7 @@ void MinorPitcherMenu_MoveDown(VObj * obj_) {
     u8 * obj = (u8 *)obj_;
     s32 upd = 0;
     if (S(0x2F68) == 0) {
-        if (MinorPitcherMenu_HasPick(((MinorPitcherMenu *)obj)->obj2DD4)) {
+        if (MinorPitcherMenu_HasPick(((MinorPitcherMenu *)obj)->minorPitcherMenu)) {
             if (S(0x2F60) > 0) {
                 S(0x2F68) = 1;
                 S(0x2DD0) = 0;
@@ -1027,7 +1040,7 @@ void MinorPitcherMenu_MoveDown(VObj * obj_) {
         } else {
             if (S(0x2F60) == 0) {
                 S(0x2DC8) = 0;
-                ListCursor_SetIndex(((MinorPitcherMenu *)obj)->obj2D5C, 0);
+                ListCursor_SetIndex(&((MinorPitcherMenu *)obj)->cursor, 0);
             } else {
                 S(0x2F68) = 1;
                 S(0x2DD0) = 0;
@@ -1043,11 +1056,11 @@ void MinorPitcherMenu_MoveDown(VObj * obj_) {
         }
         if (S(0x3140) + S(0x2DD0) < S(0x2F60) - 1) {
             S(0x2DD0) += 1;
-        } else if (MinorPitcherMenu_HasPick(((MinorPitcherMenu *)obj)->obj2DD4)) {
+        } else if (MinorPitcherMenu_HasPick(((MinorPitcherMenu *)obj)->minorPitcherMenu)) {
             S(0x2F68) = 0;
         } else {
             S(0x2DC8) = 0;
-            ListCursor_SetIndex(((MinorPitcherMenu *)obj)->obj2D5C, 0);
+            ListCursor_SetIndex(&((MinorPitcherMenu *)obj)->cursor, 0);
         }
         upd = 1;
     } else if (S(0x2F68) == 2) {
@@ -1058,12 +1071,12 @@ void MinorPitcherMenu_MoveDown(VObj * obj_) {
         }
         if (S(0x3320) + S(0x2DD0) < S(0x2F64) - 1) {
             S(0x2DD0) += 1;
-        } else if (MinorPitcherMenu_HasPick(((MinorPitcherMenu *)obj)->obj2DD4)) {
+        } else if (MinorPitcherMenu_HasPick(((MinorPitcherMenu *)obj)->minorPitcherMenu)) {
             S(0x2DD0) = 0;
             MinorPitcherMenu_ClampMinorsRow(obj);
         } else {
             S(0x2DC8) = 0;
-            ListCursor_SetIndex(((MinorPitcherMenu *)obj)->obj2D5C, 1);
+            ListCursor_SetIndex(&((MinorPitcherMenu *)obj)->cursor, 1);
         }
         upd = 1;
     }
@@ -1089,7 +1102,7 @@ extern "C" int MinorPitcherMenu_GetSendablePitchers(VObj *arg0);
 #pragma dont_inline on
 /* Moves the cursor from the major-league pitcher list to the minor-league pitcher list. */
 extern "C" void MinorPitcherMenu_MoveRight(VObj *arg0) {
-    if (MinorPitcherMenu_HasPick(((MinorPitcherMenu *)arg0)->obj2DD4) == 0 && ((MinorPitcherMenu *)arg0)->unk2F64 != 0) {
+    if (MinorPitcherMenu_HasPick(((MinorPitcherMenu *)arg0)->minorPitcherMenu) == 0 && ((MinorPitcherMenu *)arg0)->unk2F64 != 0) {
         s32 v = ((MinorPitcherMenu *)arg0)->unk2F68;
         if (v == 0) {
             ((MinorPitcherMenu *)arg0)->unk2DD0 = 0;
@@ -1105,7 +1118,7 @@ extern "C" void MinorPitcherMenu_MoveRight(VObj *arg0) {
 
 /* Moves the cursor from the minor-league pitcher list back to the major-league pitcher list. */
 extern "C" void MinorPitcherMenu_MoveLeft(VObj *arg0) {
-    if (MinorPitcherMenu_HasPick(((MinorPitcherMenu *)arg0)->obj2DD4) == 0 && ((MinorPitcherMenu *)arg0)->unk2F68 == 2) {
+    if (MinorPitcherMenu_HasPick(((MinorPitcherMenu *)arg0)->minorPitcherMenu) == 0 && ((MinorPitcherMenu *)arg0)->unk2F68 == 2) {
         s32 v = ((MinorPitcherMenu *)arg0)->unk2DD0;
         if (v == 0) {
             ((MinorPitcherMenu *)arg0)->unk2F68 = 0;
@@ -1142,11 +1155,11 @@ void MinorPitcherMenu_PressAccept(VObj * arg0_) {
     u8 *obj;
     obj = arg0;
     Match_GetSide(((VFB8D0 *)obj)->vDC());
-    if (MinorPitcherMenu_HasPick(obj + 0x2DD4)) {
+    if (MinorPitcherMenu_HasPick(((MinorPitcherMenu *)obj)->minorPitcherMenu)) {
         if (MinorPitcherMenu_ApplyMove(obj)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             ((VFB8D0 *)obj)->vE8();
-            switch (*(s32 *)(obj + 0x2F68)) {
+            switch (((MinorPitcherMenu *)obj)->unk2F68) {
             case 1:
                 MinorPitcherMenu_ClampBullpenRow(obj);
                 break;
@@ -1154,42 +1167,42 @@ void MinorPitcherMenu_PressAccept(VObj * arg0_) {
                 MinorPitcherMenu_ClampMinorsRow(obj);
                 break;
             }
-            MinorPitcherMenu_ClearPick(obj + 0x2DD4);
+            MinorPitcherMenu_ClearPick(obj + OFFSET_OF(MinorPitcherMenu, minorPitcherMenu));
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
             return;
         }
     } else {
         sum = 0;
-        if (*(s32 *)(obj + 0x2F68) == 0) {
-            if (*(s32 *)(obj + 0x2F64) > 0) {
+        if (((MinorPitcherMenu *)obj)->unk2F68 == 0) {
+            if (((MinorPitcherMenu *)obj)->unk2F64 > 0) {
                 kind = 0;
-                *(s32 *)(obj + 0x2F68) = 2;
+                ((MinorPitcherMenu *)obj)->unk2F68 = 2;
                 sum = 0;
-                *(s32 *)(obj + 0x2DD0) = 0;
+                ((MinorPitcherMenu *)obj)->unk2DD0 = 0;
                 MinorPitcherMenu_ClampMinorsRow(obj);
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
                 return;
             }
-        } else if (*(s32 *)(obj + 0x2F68) == 1) {
-            if (*(s32 *)(obj + 0x2F64) > 0) {
-                sum = *(s32 *)(obj + 0x2DD0) + *(s32 *)(obj + 0x3140);
-                *(s32 *)(obj + 0x2F68) = 2;
+        } else if (((MinorPitcherMenu *)obj)->unk2F68 == 1) {
+            if (((MinorPitcherMenu *)obj)->unk2F64 > 0) {
+                sum = ((MinorPitcherMenu *)obj)->unk2DD0 + ((MinorPitcherMenu *)obj)->unk3140;
+                ((MinorPitcherMenu *)obj)->unk2F68 = 2;
                 kind = 1;
-                *(s32 *)(obj + 0x2DD0) = 0;
+                ((MinorPitcherMenu *)obj)->unk2DD0 = 0;
                 MinorPitcherMenu_ClampMinorsRow(obj);
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
                 return;
             }
-        } else if (*(s32 *)(obj + 0x2F68) == 2) {
+        } else if (((MinorPitcherMenu *)obj)->unk2F68 == 2) {
             kind = 2;
-            sum = *(s32 *)(obj + 0x2DD0) + *(s32 *)(obj + 0x3320);
-            *(s32 *)(obj + 0x2F68) = 0;
-            *(s32 *)(obj + 0x2DD0) = 0;
+            sum = ((MinorPitcherMenu *)obj)->unk2DD0 + ((MinorPitcherMenu *)obj)->unk3320;
+            ((MinorPitcherMenu *)obj)->unk2F68 = 0;
+            ((MinorPitcherMenu *)obj)->unk2DD0 = 0;
         }
-        MinorPitcherMenu_SetPick(obj + 0x2DD4, sum, kind);
+        MinorPitcherMenu_SetPick(obj + OFFSET_OF(MinorPitcherMenu, minorPitcherMenu), sum, kind);
         Sound_PlayEffect(Engine_GetSound(), 0x100A);
     }
     ((VFB8D0 *)obj)->vEC();
@@ -1200,15 +1213,15 @@ void MinorPitcherMenu_PressAccept(VObj * arg0_) {
 
 /* Clears the picked-up pitcher selection. */
 void MinorPitcherMenu_ClearPick(void *arg0) {
-    ((MinorPitcherMenu *)arg0)->unk4 = 0;
-    ((MinorPitcherMenu *)arg0)->unk8 = 0;
+    *(s32 *)((u8 *)((MinorPitcherMenu *)arg0) + 0x4) = 0;
+    ((MinorPitcherMenu *)arg0)->menu.menu.screen.base.task.unk4[4] = 0;
 }
 
 /* Stores the picked-up pitcher's list and row index. */
 void MinorPitcherMenu_SetPick(void *arg0, s32 arg1, s32 arg2) {
-    ((MinorPitcherMenu *)arg0)->unk4 = arg1;
-    ((MinorPitcherMenu *)arg0)->unk0 = arg2;
-    ((MinorPitcherMenu *)arg0)->unk8 = 1;
+    *(s32 *)((u8 *)((MinorPitcherMenu *)arg0) + 0x4) = arg1;
+    *(s32 *)&((MinorPitcherMenu *)arg0)->menu.menu.screen.base.task.vtbl = arg2;
+    ((MinorPitcherMenu *)arg0)->menu.menu.screen.base.task.unk4[4] = 1;
 }
 
 #pragma cplusplus on
@@ -1304,7 +1317,7 @@ extern "C" void MinorPitcherMenu_ScrollBullpenUp(FBD24_Obj *arg0) {
     f32 v = PlayerPlate_GetHeight();
     arg0->sub.vf28();
     arg0->sub.vf10(8, lbl_1_rodata_ECF0[0], v);
-    arg0->sub.vf18(((MinorPitcherMenu *)arg0)->obj3060);
+    arg0->sub.vf18(&((MinorPitcherMenu *)arg0)->pane3060);
     ScrollBar_SetPosition((void *)((MinorPitcherMenu *)arg0)->unk2F74, --((MinorPitcherMenu *)arg0)->unk3140 + 7, 0);
     ((MinorPitcherMenu *)arg0)->unk2DC8 = 2;
     ((MinorPitcherMenu *)arg0)->unk2DCC = 1;
@@ -1315,7 +1328,7 @@ extern "C" void MinorPitcherMenu_ScrollBullpenDown(FBD24_Obj *arg0) {
     f32 v = -PlayerPlate_GetHeight();
     arg0->sub.vf28();
     arg0->sub.vf10(8, lbl_1_rodata_ECF0[0], v);
-    arg0->sub.vf18(((MinorPitcherMenu *)arg0)->obj3060);
+    arg0->sub.vf18(&((MinorPitcherMenu *)arg0)->pane3060);
     ScrollBar_SetPosition((void *)((MinorPitcherMenu *)arg0)->unk2F74, ++((MinorPitcherMenu *)arg0)->unk3140 + 7, 0);
     ((MinorPitcherMenu *)arg0)->unk2DC8 = 2;
     ((MinorPitcherMenu *)arg0)->unk2DCC = 1;
@@ -1326,7 +1339,7 @@ extern "C" void MinorPitcherMenu_ScrollMinorsUp(FBD24_Obj *arg0) {
     f32 v = PlayerPlate_GetHeight();
     arg0->sub.vf28();
     arg0->sub.vf10(8, lbl_1_rodata_ECF0[0], v);
-    arg0->sub.vf18(((MinorPitcherMenu *)arg0)->obj3240);
+    arg0->sub.vf18(&((MinorPitcherMenu *)arg0)->pane3240);
     ScrollBar_SetPosition((void *)((MinorPitcherMenu *)arg0)->unk3154, --((MinorPitcherMenu *)arg0)->unk3320 + 9, 0);
     ((MinorPitcherMenu *)arg0)->unk2DC8 = 3;
     ((MinorPitcherMenu *)arg0)->unk2DCC = 1;
@@ -1337,7 +1350,7 @@ extern "C" void MinorPitcherMenu_ScrollMinorsDown(FBD24_Obj *arg0) {
     f32 v = -PlayerPlate_GetHeight();
     arg0->sub.vf28();
     arg0->sub.vf10(8, lbl_1_rodata_ECF0[0], v);
-    arg0->sub.vf18(((MinorPitcherMenu *)arg0)->obj3240);
+    arg0->sub.vf18(&((MinorPitcherMenu *)arg0)->pane3240);
     ScrollBar_SetPosition((void *)((MinorPitcherMenu *)arg0)->unk3154, ++((MinorPitcherMenu *)arg0)->unk3320 + 9, 0);
     ((MinorPitcherMenu *)arg0)->unk2DC8 = 3;
     ((MinorPitcherMenu *)arg0)->unk2DCC = 1;
@@ -1350,12 +1363,12 @@ extern "C" void MinorPitcherMenu_ScrollBullpenToTop(void *p, s32 arg1) {
         f32 v = PlayerPlate_GetHeight() * ((MinorPitcherMenu *)arg0)->unk3140;
         arg0->sub.vf28();
         arg0->sub.vf10(8, lbl_1_rodata_ECF0[0], v);
-        arg0->sub.vf18(((MinorPitcherMenu *)arg0)->obj3060);
+        arg0->sub.vf18(&((MinorPitcherMenu *)arg0)->pane3060);
         ((MinorPitcherMenu *)arg0)->unk3140 = 0;
         ScrollBar_SetPosition((void *)((MinorPitcherMenu *)arg0)->unk2F74, 7, 0);
         ((MinorPitcherMenu *)arg0)->unk2DC8 = 2;
         ((MinorPitcherMenu *)arg0)->unk2DCC = arg1;
-        ((FBD24_Sub *)(((MinorPitcherMenu *)arg0)->obj2D40))->vf1C(0);
+        ((FBD24_Sub *)(((MinorPitcherMenu *)arg0)->cursorList))->vf1C(0);
     }
 }
 
@@ -1486,7 +1499,7 @@ extern "C" s32 MinorPitcherMenu_GetFocusedPlayer(u8 *p) {
         if (MinorPitcherMenu_IsOpenBullpenRow(arg0, v)) {
             r = -1;
         } else {
-            u8 c = *(u8 *)PlayerNumberList_GetAt(((MinorPitcherMenu *)arg0)->obj2EA0, v);
+            u8 c = *(u8 *)PlayerNumberList_GetAt(&((MinorPitcherMenu *)arg0)->playerNumbers2EA0, v);
             r = Lineup_GetPlayerIndex(arg0->v53(), c);
         }
     } else if (((MinorPitcherMenu *)arg0)->unk2F68 == 2) {
@@ -1494,7 +1507,7 @@ extern "C" s32 MinorPitcherMenu_GetFocusedPlayer(u8 *p) {
         if (MinorPitcherMenu_IsOpenMinorsRow(arg0, v)) {
             r = -2;
         } else {
-            u8 c = *(u8 *)PlayerNumberList_GetAt(((MinorPitcherMenu *)arg0)->obj2F00, v);
+            u8 c = *(u8 *)PlayerNumberList_GetAt(&((MinorPitcherMenu *)arg0)->playerNumbers2F00, v);
             r = Lineup_GetPlayerIndex(arg0->v53(), c);
         }
     }
@@ -1511,20 +1524,20 @@ extern "C" int MinorPitcherMenu_IsOpenMinorsRow(void *arg0, int arg1);
 /* Gets the roster index of the picked-up pitcher, or a negative code for an open slot row. */
 extern "C" s32 MinorPitcherMenu_GetPickedPlayer(u8 *self) {
     s32 ret = -1;
-    if (((int (*)(int *))MinorPitcherMenu_ReadPickColumn)((int *)(((MinorPitcherMenu *)self)->obj2DD4)) == 0) {
+    if (((int (*)(int *))MinorPitcherMenu_ReadPickColumn)((int *)(((MinorPitcherMenu *)self)->minorPitcherMenu)) == 0) {
         ret = (s16)Lineup_GetPlayerIndex(((VFC690 *)self)->vDC(), ((MinorPitcherMenu *)self)->unk2E9C);
-    } else if (((int (*)(int *))MinorPitcherMenu_ReadPickColumn)((int *)(self + 0x2DD4)) == 1) {
-        if (MinorPitcherMenu_IsOpenBullpenRow(self, ((int (*)(int *))MinorPitcherMenu_GetPickIndex)((int *)(self + 0x2DD4)))) {
+    } else if (((int (*)(int *))MinorPitcherMenu_ReadPickColumn)((int *)(self + OFFSET_OF(MinorPitcherMenu, minorPitcherMenu))) == 1) {
+        if (MinorPitcherMenu_IsOpenBullpenRow(self, ((int (*)(int *))MinorPitcherMenu_GetPickIndex)((int *)(self + OFFSET_OF(MinorPitcherMenu, minorPitcherMenu))))) {
             ret = -1;
         } else {
-            u8 id = *(u8 *)PlayerNumberList_GetAt(((MinorPitcherMenu *)self)->obj2EA0, ((int (*)(int *))MinorPitcherMenu_GetPickIndex)((int *)(self + 0x2DD4)));
+            u8 id = *(u8 *)PlayerNumberList_GetAt(&((MinorPitcherMenu *)self)->playerNumbers2EA0, ((int (*)(int *))MinorPitcherMenu_GetPickIndex)((int *)(self + OFFSET_OF(MinorPitcherMenu, minorPitcherMenu))));
             ret = (s16)Lineup_GetPlayerIndex(((VFC690 *)self)->vDC(), id);
         }
-    } else if (((int (*)(int *))MinorPitcherMenu_ReadPickColumn)((int *)(self + 0x2DD4)) == 2) {
-        if (MinorPitcherMenu_IsOpenMinorsRow(self, ((int (*)(int *))MinorPitcherMenu_GetPickIndex)((int *)(self + 0x2DD4)))) {
+    } else if (((int (*)(int *))MinorPitcherMenu_ReadPickColumn)((int *)(self + OFFSET_OF(MinorPitcherMenu, minorPitcherMenu))) == 2) {
+        if (MinorPitcherMenu_IsOpenMinorsRow(self, ((int (*)(int *))MinorPitcherMenu_GetPickIndex)((int *)(self + OFFSET_OF(MinorPitcherMenu, minorPitcherMenu))))) {
             ret = -2;
         } else {
-            u8 id = *(u8 *)PlayerNumberList_GetAt(((MinorPitcherMenu *)self)->obj2F00, ((int (*)(int *))MinorPitcherMenu_GetPickIndex)((int *)(self + 0x2DD4)));
+            u8 id = *(u8 *)PlayerNumberList_GetAt(&((MinorPitcherMenu *)self)->playerNumbers2F00, ((int (*)(int *))MinorPitcherMenu_GetPickIndex)((int *)(self + OFFSET_OF(MinorPitcherMenu, minorPitcherMenu))));
             ret = (s16)Lineup_GetPlayerIndex(((VFC690 *)self)->vDC(), id);
         }
     }
@@ -1534,17 +1547,17 @@ extern "C" s32 MinorPitcherMenu_GetPickedPlayer(u8 *self) {
 
 
 /* Gets which pitcher list the picked-up entry belongs to. */
-int MinorPitcherMenu_ReadPickColumn(int* arg0) { return *arg0; }
+int MinorPitcherMenu_ReadPickColumn(int* arg0) { return (int)((MinorPitcherMenu *)arg0)->menu.menu.screen.base.task.vtbl; }
 
 int PlayerNumberList_GetCount(int *arg0);
 /* Checks whether a bullpen row index points to the open major-league slot entry. */
 int MinorPitcherMenu_IsOpenBullpenRow(void *arg0, int arg1) {
-    return PlayerNumberList_GetCount((int *)(((MinorPitcherMenu *)arg0)->obj2EA0)) <= arg1;
+    return PlayerNumberList_GetCount((int *)(&((MinorPitcherMenu *)arg0)->playerNumbers2EA0)) <= arg1;
 }
 
 /* Checks whether a minors row index points to the open minor-league slot entry. */
 int MinorPitcherMenu_IsOpenMinorsRow(void *arg0, int arg1) {
-    return PlayerNumberList_GetCount((int *)(((MinorPitcherMenu *)arg0)->obj2F00)) <= arg1;
+    return PlayerNumberList_GetCount((int *)(&((MinorPitcherMenu *)arg0)->playerNumbers2F00)) <= arg1;
 }
 
 #pragma cplusplus on

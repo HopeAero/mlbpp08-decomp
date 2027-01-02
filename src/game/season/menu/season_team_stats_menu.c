@@ -249,7 +249,8 @@ void SeasonTeamStatsMenu_New(void *arg0) {
 }
 
 typedef struct SeasonTeamStatsMenu {
-    /* 0000 */ u8 pad0[0x2BA4];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2BA0];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ void *unk2BA8;
     /* 2BAC */ s32 unk2BAC;
@@ -301,7 +302,7 @@ typedef struct SeasonTeamStatsMenu {
 void *SeasonTeamStatsMenu_Create(void *arg0) {
     s32 *p = (s32 *)arg0;
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1497F8);
+    ((SeasonTeamStatsMenu *)arg0)->vtable = ((u8 *)lbl_1_data_1497F8);
     p[0x2BA4 / 4] = 0;
     p[0x2BA8 / 4] = 0;
     Math_ClearVec4(((SeasonTeamStatsMenu *)arg0)->obj2BC0);
@@ -564,7 +565,7 @@ extern "C" void SeasonTeamStatsMenu_HandleTabInput(void *self) {
             }
             ((SeasonTeamStatsMenu *)self)->unk2BA4 = v;
         }
-        Pane_SetPos(((SeasonTeamStatsMenu *)self)->unk2BE4, ((void *(*)(void *))Pane_GetPos)(*(void **)((u8 *)self + 0x2d9c + ((SeasonTeamStatsMenu *)self)->unk2BA4 * 4)));
+        Pane_SetPos(((SeasonTeamStatsMenu *)self)->unk2BE4, ((void *(*)(void *))Pane_GetPos)(*(void * *)(((SeasonTeamStatsMenu *)self)->obj2D9C + ((SeasonTeamStatsMenu *)self)->unk2BA4 * 4)));
     } else if (Input_IsRightPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         if (Match_IsSeasonMode() || Match_IsLifeMode()) {
@@ -578,7 +579,7 @@ extern "C" void SeasonTeamStatsMenu_HandleTabInput(void *self) {
             }
             ((SeasonTeamStatsMenu *)self)->unk2BA4 = v;
         }
-        Pane_SetPos(((SeasonTeamStatsMenu *)self)->unk2BE4, ((void *(*)(void *))Pane_GetPos)(*(void **)((u8 *)self + 0x2d9c + ((SeasonTeamStatsMenu *)self)->unk2BA4 * 4)));
+        Pane_SetPos(((SeasonTeamStatsMenu *)self)->unk2BE4, ((void *(*)(void *))Pane_GetPos)(*(void * *)(((SeasonTeamStatsMenu *)self)->obj2D9C + ((SeasonTeamStatsMenu *)self)->unk2BA4 * 4)));
     } else if (Input_IsAcceptPressed(0)) {
         if (((SeasonTeamStatsMenu *)self)->unk2BDC != ((SeasonTeamStatsMenu *)self)->unk2BA4) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);

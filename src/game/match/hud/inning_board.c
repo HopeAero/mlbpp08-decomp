@@ -199,7 +199,7 @@ void InningBoard_Build(void *arg0) {
 /* Shows or hides the board with the innings. */
 extern "C" void InningBoard_Show(InningBoard *self, int arg1) {
     self->unk3C = arg1;
-    ((V1B3314 *)((u8 *)self + 0x50))->vf10(arg1);
+    ((V1B3314 *)(self->obj50))->vf10(arg1);
 }
 #pragma cplusplus reset
 void fn_1_1B332C(void *arg0, s32 arg1) {
@@ -273,7 +273,7 @@ void InningBoard_Refresh(void *arg0) {
             }
         }
     }
-    if ((gMatch->unk5F != 0 && ((MatchTeam *)gMatch->home)->runs > ((MatchTeam *)gMatch->away)->runs) || (((MatchTeam *)gMatch->home)->runs > ((MatchTeam *)gMatch->away)->runs && (Match_IsSuccessMode() != 0 || Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) && gMatch->unk88 != 0 && gMatch->unk84 == 0xFF)) {
+    if ((gMatch->matchOver != 0 && ((MatchTeam *)gMatch->home)->runs > ((MatchTeam *)gMatch->away)->runs) || (((MatchTeam *)gMatch->home)->runs > ((MatchTeam *)gMatch->away)->runs && (Match_IsSuccessMode() != 0 || Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) && gMatch->unk88 != 0 && gMatch->unk84 == 0xFF)) {
             i = (u16)(gMatch->inning > 10 ? gMatch->inning - 10 : gMatch->inning) - 1;
             T1B3334(p->w[1][i], 1);
             if (gMatch->bottom == 0) {
@@ -343,14 +343,15 @@ void InningBoard_SetNumber(void *arg0, u32 i, s32 j, u32 n, u32 big) {
 #pragma fp_contract reset
 
 typedef struct StepTask {
-    /* 0000 */ u8 pad0[0x38];
+    /* 00 */ void *unk0;
+    u8 pad4[0x34];
     /* 0038 */ s32 unk38;
     /* 003C */ s32 unk3C;
 } StepTask;
 /* Sets up the base of a job done step by step. */
 void *StepTask_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_40F58);
+    ((StepTask *)arg0)->unk0 = ((u8 *)lbl_1_data_40F58);
     ((StepTask *)arg0)->unk38 = 1;
     return arg0;
 }

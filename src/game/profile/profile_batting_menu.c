@@ -1,5 +1,6 @@
 /* ProfileBattingMenu. Code from 0x51B438 to 0x51C928 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/profile/types.h"
 #include "game/screen.h"
@@ -55,7 +56,8 @@ void *ProfileBattingMenu_New(void *arg0) {
 }
 
 typedef struct ProfileBattingMenu {
-    /* 0000 */ u8 pad0[0x2940];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x293C];
     /* 2940 */ u8 obj2940[0xE0];
     /* 2A20 */ void *unk2A20;
     /* 2A24 */ u8 pad2A24[0xC];
@@ -79,7 +81,7 @@ void *ProfileBattingMenu_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     s32 i;
     MenuScreen_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_144AA0);
+    ((ProfileBattingMenu *)p)->vtable = ((u8 *)lbl_1_data_144AA0);
     Pane_Create(((ProfileBattingMenu *)p)->obj2940, ((u8 *)lbl_1_data_144AA0));
     *(s32 *)((u8 *)&((ProfileBattingMenu *)p)->unk2A20) = 0;
     Picture_Create(((ProfileBattingMenu *)p)->obj2A30);
@@ -111,7 +113,7 @@ extern "C" void *ProfileBattingMenu_Destroy(void *arg0, s32 arg1) {
 
     if (arg0 != 0) {
         V52373C *obj = ((V52373C *)((ProfileBattingMenu *)self)->unk2A20);
-        *(void **)self = ((u8 *)lbl_1_data_144AA0);
+        ((ProfileBattingMenu *)self)->vtable = ((u8 *)lbl_1_data_144AA0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -119,12 +121,12 @@ extern "C" void *ProfileBattingMenu_Destroy(void *arg0, s32 arg1) {
             *(V52373C **)((u8 *)&((ProfileBattingMenu *)self)->unk2A20) = 0;
         }
         for (i = 0, off = 0; i < 24; i++, off += 4) {
-            V52373C *a = *(V52373C **)(self + off + 0x2B30);
+            V52373C *a = *(V52373C **)(self + off + OFFSET_OF(ProfileBattingMenu, obj2B30));
             if (a != 0) {
                 if (a != 0) {
                     a->vf08(1);
                 }
-                *(V52373C **)(self + (u32)off + 0x2B30) = 0;
+                *(V52373C **)(self + (u32)off + OFFSET_OF(ProfileBattingMenu, obj2B30)) = 0;
             }
         }
         V52373C *b = ((V52373C *)((ProfileBattingMenu *)self)->unk2D90);

@@ -1,5 +1,8 @@
 /* StrengthChart, TeamStrengthMenu and Layout. Code from 0x3D4F8 to 0x3E650 of ovl_main. */
 #include "common.h"
+#include "game/arrange/chunk_list_data.h"
+#include "game/roster/block_list.h"
+#include "game/arrange/team_strength_menu_data.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -25,17 +28,17 @@
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
     u32 chunk = i >> 6;
     u32 idx = i & 0x3F;
-    u8 *node = list + 0x14;
+    u8 *node = ((ChunkList *)list)->obj14;
     u32 j;
     for (j = 0; j < chunk; j++) {
-        node = *(u8 **)(node + 4);
+        node = (u8 *)((ListBlock *)node)->next;
     }
     return node + idx * 0x70;
 }
 static inline Rank3D0B0 *ChunkList_70_At(u8 *list, u32 i) {
     u32 chunk = i >> 6;
     u32 idx = i & 0x3F;
-    RankNode3D0B0 *node = (RankNode3D0B0 *)(list + 0x14);
+    RankNode3D0B0 *node = (RankNode3D0B0 *)((ChunkList *)list)->obj14;
     u32 j;
     for (j = 0; j < chunk; j++) {
         node = node->next;
@@ -44,7 +47,7 @@ static inline Rank3D0B0 *ChunkList_70_At(u8 *list, u32 i) {
 }
 static inline Rank3D0B0 *ChunkList_70_Find(u8 *list, s32 id) {
     s32 i;
-    for (i = 0; i < *(s32 *)(list + 8); i++) {
+    for (i = 0; i < ((ChunkList *)list)->unk8; i++) {
         Rank3D0B0 *elem;
         if (id == ChunkList_70_At(list, i)->id) {
             elem = ChunkList_70_At(list, i);
@@ -128,7 +131,8 @@ static inline void Add3CA60(List3CA60 *self, Item3CA60 &e) {
 extern "C" void *lbl_1_data_39F0[];
 
 typedef struct StrengthChart {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ s32 unkDC;
     /* 00E0 */ s32 unkE0;
     /* 00E4 */ u8 padE4[0xC];
@@ -144,6 +148,7 @@ typedef struct StrengthChart {
     /* 0680 */ u8 obj680[0x140C];
     /* 1A8C */ f32 unk1A8C;
     /* 1A90 */ f32 unk1A90;
+    /* 1A94 */ f32 unk1A94[1];
 } StrengthChart;
 /* Prepares the empty figure of a team's strength, with every bar in the middle. */
 extern "C" void *StrengthChart_Create(void *self) {
@@ -161,7 +166,7 @@ extern "C" void *StrengthChart_Create(void *self) {
     s32 i;
     s32 j;
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_39F0);
+    ((StrengthChart *)arg0)->vtable = ((u8 *)lbl_1_data_39F0);
     Picture_Create(((StrengthChart *)arg0)->objF0);
     Picture_Create(((StrengthChart *)arg0)->obj200);
     Picture_Create(((StrengthChart *)arg0)->obj3C0);
@@ -195,7 +200,7 @@ extern "C" void *StrengthChart_Destroy(u8 *arg0, s32 arg1) {
     s32 off2;
     if (arg0 != 0) {
         VCls3D3DC *obj = *(VCls3D3DC **)((u8 *)&((StrengthChart *)arg0)->unkDC);
-        *(void **)arg0 = ((u8 *)lbl_1_data_39F0);
+        ((StrengthChart *)arg0)->vtable = ((u8 *)lbl_1_data_39F0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             *(void **)((u8 *)&((StrengthChart *)arg0)->unkDC) = 0;
@@ -495,8 +500,8 @@ void StrengthChart_SetBar(u8 *arg0, u32 arg1, f32 arg2) {
         } else if (arg2 > 100.0f) {
             arg2 = 100.0f;
         }
-        *(f32 *)(arg0 + 0x1A94 + arg1 * 4) = arg2;
-        Pane_SetScaleX(arg0 + arg1 * 0x100 + 0x680, ((StrengthChart *)arg0)->unk1A8C * *(f32 *)(arg0 + 0x1A94 + arg1 * 4) / 100.0f / ((StrengthChart *)arg0)->unk1A90);
+        ((StrengthChart *)arg0)->unk1A94[arg1] = arg2;
+        Pane_SetScaleX(((StrengthChart *)arg0)->obj680 + arg1 * 0x100, ((StrengthChart *)arg0)->unk1A8C * ((StrengthChart *)arg0)->unk1A94[arg1] / 100.0f / ((StrengthChart *)arg0)->unk1A90);
     }
 }
 /* Writes the place of the team beside a value, or dashes. */
@@ -564,11 +569,11 @@ void *TeamStrengthMenu_New(s32 arg0) {
 /* Prepares the screen that compares the strength of the teams. */
 void *TeamStrengthMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_3A30);
-    StrengthTable_Create((u8 *)arg0 + 0x293C);
-    *(int *)((u8 *)arg0 + 0x2938) = 0;
-    *(int *)((u8 *)arg0 + 0x45B0) = 0;
-    *(int *)((u8 *)arg0 + 0x45B4) = 0;
+    ((TeamStrengthMenu *)arg0)->vtable = ((u8 *)lbl_1_data_3A30);
+    StrengthTable_Create(((TeamStrengthMenu *)arg0)->obj293C);
+    *(int *)&((TeamStrengthMenu *)arg0)->unk2938 = 0;
+    *(int *)&((TeamStrengthMenu *)arg0)->teamGrid = 0;
+    *(int *)&((TeamStrengthMenu *)arg0)->unk45B4 = 0;
     return arg0;
 }
 
@@ -576,18 +581,18 @@ void *TeamStrengthMenu_Create(void *arg0) {
 /* Frees the screen that compares the strength of the teams. */
 extern "C" void *TeamStrengthMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VCls3D3DC *obj = *(VCls3D3DC **)((char *)arg0 + 0x2938);
-        *(void **)arg0 = ((u8 *)lbl_1_data_3A30);
+        VCls3D3DC *obj = ((VCls3D3DC *)((TeamStrengthMenu *)arg0)->unk2938);
+        ((TeamStrengthMenu *)arg0)->vtable = ((u8 *)lbl_1_data_3A30);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0x2938) = 0;
+            ((TeamStrengthMenu *)arg0)->unk2938 = 0;
         }
-        obj = *(VCls3D3DC **)((char *)arg0 + 0x45B4);
+        obj = ((VCls3D3DC *)((TeamStrengthMenu *)arg0)->unk45B4);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0x45B4) = 0;
+            ((TeamStrengthMenu *)arg0)->unk45B4 = 0;
         }
-        StrengthTable_Destroy((u8 *)arg0 + 0x293C, -1);
+        StrengthTable_Destroy(((TeamStrengthMenu *)arg0)->obj293C, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

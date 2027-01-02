@@ -1,5 +1,6 @@
 /* RunsFlip. Code from 0x50EE88 to 0x50F420 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
@@ -220,7 +221,7 @@ extern __declspec(section ".data") u32 gLifeStats;
 
 #pragma cplusplus on
 
-static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
+static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = (u8 *)&((GlyphText *)self)->list.head; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -582,23 +583,17 @@ extern f32 lbl_1_rodata_35918[8];
 
 struct Cls50EE88 { virtual void vf08(); virtual void vf0C(); virtual s32 vf10(); };
 
+/* 0x38 bytes */
 typedef struct RunsFlip {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ s32 unk4;
-    /* 0008 */ VDel4FB554 *unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ s32 unk10;
-    /* 0014 */ s32 unk14;
-    /* 0018 */ s32 unk18;
-    /* 001C */ s32 unk1C;
-    /* 0020 */ s32 unk20;
-    /* 0024 */ s32 unk24;
-    /* 0028 */ s32 unk28;
-    /* 002C */ s32 unk2C;
-    /* 0030 */ u8 unk30;
-    /* 0031 */ u8 pad31[0x3];
-    /* 0034 */ f32 unk34;
+    /* 00 */ void *vtbl;
+    /* 04 */ s32 unk4;
+    /* 08 */ void *unk8;
+    /* 0C */ void *unkC[7];
+    /* 28 */ void *unk28[2];
+    /* 30 */ u8 unk30;
+    /* 34 */ f32 unk34;
 } RunsFlip;
+
 /* Shows or hides the big runs of both teams of the quick play. */
 extern "C" void RunsFlip_SetVisible(void *arg0, int arg1) {
     Cls50EE88 *o = ((Cls50EE88 *)((RunsFlip *)arg0)->unk8);
@@ -712,20 +707,20 @@ void RunsFlip_Start(void *arg0, u8 arg1) {
 /* Prepares the big runs of both teams. */
 void *RunsFlip_Create(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    *(void **)arg0 = lbl_1_data_143E28;
+    ((RunsFlip *)arg0)->vtbl = lbl_1_data_143E28;
     ((RunsFlip *)arg0)->unk4 = arg1;
     *(s32 *)((u8 *)&((RunsFlip *)arg0)->unk8) = 0;
     ((RunsFlip *)arg0)->unk30 = 0;
     ((RunsFlip *)arg0)->unk34 = 0.0f;
-    ((RunsFlip *)arg0)->unkC = 0;
-    ((RunsFlip *)arg0)->unk10 = 0;
-    ((RunsFlip *)arg0)->unk14 = 0;
-    ((RunsFlip *)arg0)->unk18 = 0;
-    ((RunsFlip *)arg0)->unk1C = 0;
-    ((RunsFlip *)arg0)->unk20 = 0;
-    ((RunsFlip *)arg0)->unk24 = 0;
-    ((RunsFlip *)arg0)->unk28 = 0;
-    ((RunsFlip *)arg0)->unk2C = 0;
+    ((RunsFlip *)arg0)->unkC[0] = 0;
+    ((RunsFlip *)arg0)->unkC[1] = 0;
+    ((RunsFlip *)arg0)->unkC[2] = 0;
+    ((RunsFlip *)arg0)->unkC[3] = 0;
+    ((RunsFlip *)arg0)->unkC[4] = 0;
+    ((RunsFlip *)arg0)->unkC[5] = 0;
+    ((RunsFlip *)arg0)->unkC[6] = 0;
+    ((RunsFlip *)arg0)->unk28[0] = 0;
+    ((RunsFlip *)arg0)->unk28[1] = 0;
     fn_1_50F418(arg0);
     return arg0;
 }
@@ -736,16 +731,16 @@ void *RunsFlip_Create(void *arg0, void *arg1_) {
 extern "C" void *RunsFlip_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         u8 *self = (u8 *)arg0;
-        *(void **)self = lbl_1_data_143E28;
+        ((RunsFlip *)self)->vtbl = lbl_1_data_143E28;
         {
             u8 *q;
             u32 i;
             for (i = 0, q = self; i < 7; i++, q += 4) {
-                if (*(VDel4FB554 **)(q + 0xC) != 0) {
-                    if (*(VDel4FB554 **)(q + 0xC) != 0) {
-                        (*(VDel4FB554 **)(q + 0xC))->vf08(1);
+                if (*(VDel4FB554 **)(q + OFFSET_OF(RunsFlip, unkC)) != 0) {
+                    if (*(VDel4FB554 **)(q + OFFSET_OF(RunsFlip, unkC)) != 0) {
+                        (*(VDel4FB554 **)(q + OFFSET_OF(RunsFlip, unkC)))->vf08(1);
                     }
-                    *(VDel4FB554 **)(q + 0xC) = 0;
+                    *(VDel4FB554 **)(q + OFFSET_OF(RunsFlip, unkC)) = 0;
                 }
             }
         }
@@ -753,17 +748,17 @@ extern "C" void *RunsFlip_Destroy(void *arg0, s32 arg1) {
             u32 i;
             u8 *q;
             for (i = 0, q = self; i < 2; i++, q += 4) {
-                if (*(VDel4FB554 **)(q + 0x28) != 0) {
-                    if (*(VDel4FB554 **)(q + 0x28) != 0) {
-                        (*(VDel4FB554 **)(q + 0x28))->vf08(1);
+                if (((RunsFlip *)self)->unk28[i] != 0) {
+                    if (((RunsFlip *)self)->unk28[i] != 0) {
+                        (((VDel4FB554 *)((RunsFlip *)self)->unk28[i]))->vf08(1);
                     }
-                    *(VDel4FB554 **)(q + 0x28) = 0;
+                    ((RunsFlip *)self)->unk28[i] = 0;
                 }
             }
         }
         if (((RunsFlip *)self)->unk8 != 0) {
             if (((RunsFlip *)self)->unk8 != 0) {
-                (((RunsFlip *)self)->unk8)->vf08(1);
+                (((VDel4FB554 *)((RunsFlip *)self)->unk8))->vf08(1);
             }
             ((RunsFlip *)self)->unk8 = 0;
         }

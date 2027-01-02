@@ -164,7 +164,7 @@ s32 SheaStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
 
 typedef struct SheaStadium {
     /* 0000 */ u8 pad0[0x40];
-    /* 0040 */ u8 obj40[0x284];
+    /* 0040 */ u8 playCamera[0x284];
     /* 02C4 */ s32 unk2C4;
     /* 02C8 */ u8 pad2C8[0x2FC];
     /* 05C4 */ s32 unk5C4;
@@ -239,22 +239,22 @@ extern "C" void SheaStadium_RunHomeRunShow(u8 *arg0, s32 arg1) {
     extern void Node3D_SetChanged(void *, s32);
     s32 idx;
 
-    if (arg1 == 1 && arg0[0x83C] != 0 && ((SheaStadium *)arg0)->unk840 >= 0) {
+    if (arg1 == 1 && ((SheaStadium *)arg0)->unk83C != 0 && ((SheaStadium *)arg0)->unk840 >= 0) {
         u8 *obj = (((SheaStadium *)arg0)->unk5F0)[((SheaStadium *)arg0)->unk840];
         *(f32 *)(obj + 0x44) += 0.2f;
         if (*(f32 *)(obj + 0x44) >= 46.250999f) *(f32 *)(obj + 0x44) = 46.250999f;
         Node3D_SetChanged(obj, 1);
     } else if (arg1 == 0) {
         if (((V6F6068 *)arg0)->vf6C() == 3) {
-            arg0[0x83C] = 1;
-            *(W6F6068 *)(arg0 + 0xFC) = lbl_1_data_166228;
+            ((SheaStadium *)arg0)->unk83C = 1;
+            *(W6F6068 *)(&((SheaStadium *)arg0)->playCamera[188]) = lbl_1_data_166228;
         }
     } else if (arg1 == 2) {
         if (((SheaStadium *)arg0)->unk840 >= 0) {
             u8 *obj = (((SheaStadium *)arg0)->unk5F0)[((SheaStadium *)arg0)->unk840];
             *(f32 *)(obj + 0x44) = 0.0f;
             Node3D_SetChanged(obj, 1);
-            arg0[0x83C] = 0;
+            ((SheaStadium *)arg0)->unk83C = 0;
         }
     }
 }
@@ -267,7 +267,7 @@ void SheaStadium_StartHomeRunCamera(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     if (((SheaStadium *)arg0)->unk83C != 0) {
         f32 k;
-        PlayCamera_UsePlace(((SheaStadium *)arg0)->obj40, 2);
+        PlayCamera_UsePlace(((SheaStadium *)arg0)->playCamera, 2);
         v[0] = 200.0f;
         v[1] = 40.0f;
         v[2] = -1280.0f;
@@ -277,10 +277,10 @@ void SheaStadium_StartHomeRunCamera(void *arg0) {
         ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
         ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
         k = 5.5f;
-        ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((SheaStadium *)arg0)->obj40);
-        *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_166234;
+        ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((SheaStadium *)arg0)->playCamera);
+        *(Vec3u_6F61B0 *)(&((SheaStadium *)arg0)->playCamera[188]) = *(Vec3u_6F61B0 *)lbl_1_data_166234;
     } else {
-        PlayCamera_StartHomeRunTrot(((SheaStadium *)arg0)->obj40);
+        PlayCamera_StartHomeRunTrot(((SheaStadium *)arg0)->playCamera);
     }
 }
 
@@ -288,12 +288,12 @@ void SheaStadium_StartHomeRunCamera(void *arg0) {
 void SheaStadium_UpdateHomeRunCamera(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     if (((SheaStadium *)arg0)->unk83C == 0) {
-        PlayCamera_UpdateHomeRunTrot(((SheaStadium *)arg0)->obj40);
-    } else if (PlayCamera_TryCutGameEndingTrot(((SheaStadium *)arg0)->obj40) == 0) {
+        PlayCamera_UpdateHomeRunTrot(((SheaStadium *)arg0)->playCamera);
+    } else if (PlayCamera_TryCutGameEndingTrot(((SheaStadium *)arg0)->playCamera) == 0) {
         if (((SheaStadium *)arg0)->unk2C4 > 0) {
             f32 k;
             ((SheaStadium *)arg0)->unk2C4 -= 1;
-            PlayCamera_Approach(((SheaStadium *)arg0)->obj40, 0.1f);
+            PlayCamera_Approach(((SheaStadium *)arg0)->playCamera, 0.1f);
             v[0] = 200.0f;
             v[1] = 40.0f;
             v[2] = -1280.0f;
@@ -302,9 +302,9 @@ void SheaStadium_UpdateHomeRunCamera(void *arg0) {
             ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
             ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
             k = 5.5f;
-            ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((SheaStadium *)arg0)->obj40);
+            ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((SheaStadium *)arg0)->playCamera);
         } else if (((SheaStadium *)arg0)->unk2C4 == 0) {
-            PlayCamera_StartHomeRunThirdBase(((SheaStadium *)arg0)->obj40);
+            PlayCamera_StartHomeRunThirdBase(((SheaStadium *)arg0)->playCamera);
         }
     }
 }

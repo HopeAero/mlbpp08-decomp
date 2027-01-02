@@ -1,5 +1,6 @@
 /* LifeStatsSectionList, LifeStatsList and IdList. Code from 0x4CEDF8 to 0x4CFD88 of ovl_main. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/2d/update_task.h"
@@ -22,34 +23,34 @@
 #include "game/life/life_pitching_stats_menu.h"
 #include "game/screen.h"
 
-/* Life Stats List: 0x260 bytes. */
-typedef struct LifeStatsList {
+/* 0x120 bytes */
+typedef struct LifeStatsSectionList {
     /* 000 */ void *vtable;
-    /* 0004 */ u8 pad4[0x3C];
-    /* 0040 */ u8 obj40[0xE0];
-    /* 0120 */ u8 obj120[0x120];
+    /* 004 */ void *unk4;
+    /* 008 */ void *unk8;
+    /* 00C */ s32 unkC;
+    /* 010 */ u8 lifeStatsSectionList[4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    /* 01C */ u8 pad1C[0x100];
+    /* 11C */ u32 unk11C;
+} LifeStatsSectionList;
+
+/* 0x260 bytes */
+typedef struct LifeStatsList {
+    /* 000 */ UpdateTask task;
+    /* 038 */ u8 pad38[0x8];
+    /* 040 */ Pane pane;
+    /* 11C */ u8 pad11C[0x4];
+    /* 120 */ LifeStatsSectionList lifeStatsSections;
     /* 240 */ s32 unk240;
     /* 244 */ s32 unk244;
     /* 248 */ s32 unk248;
     /* 24C */ u8 unk24C;
-    /* 024D */ u8 pad24D[0x3];
-    /* 0250 */ u8 obj250[0x4];
-    /* 0254 */ u8 pad254[0xC];
+    /* 24D */ u8 pad24D[0x3];
+    /* 250 */ u8 lifeStatsList[16];
 } LifeStatsList;
 
-/* Life Stats Section List: 0x10C bytes. */
-typedef struct LifeStatsSectionList {
-    /* 000 */ void *vtable;
-    /* 004 */ s32 unk4;
-    /* 008 */ s32 unk8;
-    /* 00C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
-    /* 014 */ void *unk14;
-    /* 018 */ void *unk18;
-    u8 pad1C[0xF0];
-    /* 010C */ u8 pad10C[0x10];
-    /* 011C */ u32 unk11C;
-} LifeStatsSectionList;
 #pragma cplusplus on
 static inline void Unk4CE03C_vf24(Unk4CE03C *self) { self->vf24(); }
 static inline void Unk4DC208_vf10(Unk4DC208 *self, int a) { self->vf10(a); }
@@ -361,12 +362,12 @@ void *LifeStatsList_Create(void *arg0) {
     extern void *Pane_Create(void *);
     extern void *LifeStatsSectionList_Create(void *);
     UpdateTask_Create(self);
-    self->vtable = ((u8 *)lbl_1_data_13F030);
-    Pane_Create(((LifeStatsList *)self)->obj40);
-    LifeStatsSectionList_Create(((LifeStatsList *)self)->obj120);
+    *(void * *)&self->task.vtbl = ((u8 *)lbl_1_data_13F030);
+    Pane_Create(&self->pane);
+    LifeStatsSectionList_Create(&self->lifeStatsSections);
     self->unk248 = 0;
     self->unk24C = 0;
-    Vec2_InitZero(((LifeStatsList *)self)->obj250);
+    Vec2_InitZero(self->lifeStatsList);
     self->unk240 = 0;
     self->unk244 = 0;
     return self;
@@ -394,8 +395,8 @@ void *LifeStatsSectionList_Destroy(register void *arg0, register int arg1) {
 /* Deletes the long list with all the tables of statistics and what it holds. */
 void *LifeStatsList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        LifeStatsSectionList_Destroy(((LifeStatsList *)arg0)->obj120, -1);
-        Pane_Destroy(((LifeStatsList *)arg0)->obj40, -1);
+        LifeStatsSectionList_Destroy(&((LifeStatsList *)arg0)->lifeStatsSections, -1);
+        Pane_Destroy(&((LifeStatsList *)arg0)->pane, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -409,23 +410,23 @@ void fn_1_4CF00C(void *arg0) {
 #pragma cplusplus on
 /* Shows or hides the list of tables of statistics. */
 extern "C" void LifeStatsList_SetVisible(void *arg0, s32 arg1) {
-    ((Obj4CD330 *)(((LifeStatsList *)arg0)->obj40))->vf10(arg1);
+    ((Obj4CD330 *)(&((LifeStatsList *)arg0)->pane))->vf10(arg1);
 }
 #pragma cplusplus reset
 
 /* Sets over or under what the list of tables is drawn. */
 s32 LifeStatsList_SetLevel(void* arg0) {
-    return Pane_SetRoot(((LifeStatsList *)arg0)->obj40);
+    return Pane_SetRoot(&((LifeStatsList *)arg0)->pane);
 }
 
 /* Moves the list of tables to a place. */
 s32 LifeStatsList_SetPos(void* arg0) {
-    return Pane_SetPosXY(((LifeStatsList *)arg0)->obj40);
+    return Pane_SetPosXY(&((LifeStatsList *)arg0)->pane);
 }
 
 /* Moves the list of tables to a point already prepared. */
 s32 LifeStatsList_SetPoint(void* arg0) {
-    return Pane_SetPos(((LifeStatsList *)arg0)->obj40);
+    return Pane_SetPos(&((LifeStatsList *)arg0)->pane);
 }
 
 /* Stops the list of tables from reading the buttons. */
@@ -489,10 +490,10 @@ extern "C" void LifeStatsList_Build(void *arg0, s32 arg1) {
     V4CF040 r90;
     u32 n;
     ((void (*)(void *))Math_ClearVec4)(&vA0);
-    Screen_AttachNode(((LifeStatsList *)arg0)->obj40, (void *)arg1);
-    ((void (*)(void *, s32))Pane_SetRoot)(((LifeStatsList *)arg0)->obj40, 0);
+    Screen_AttachNode(&((LifeStatsList *)arg0)->pane, (void *)arg1);
+    ((void (*)(void *, s32))Pane_SetRoot)(&((LifeStatsList *)arg0)->pane, 0);
     for (i = 0; i < 2; i++) {
-        (&s->x240)[i] = (R4CF040 *)PageScrollList_New(s, ((LifeStatsList *)arg0)->obj40, 0);
+        (&s->x240)[i] = (R4CF040 *)PageScrollList_New(s, &((LifeStatsList *)arg0)->pane, 0);
     }
     total = 0;
     height = 0;
@@ -516,7 +517,7 @@ extern "C" void LifeStatsList_Build(void *arg0, s32 arg1) {
                 o->v28(0.0f, (f32)height);
                 total += (u32)LifeStatsTable_GetLineCount(o);
                 height += (u32)LifeStatsTable_GetHeight(o);
-                ((void (*)(void *, void *))LifeStatsSectionList_Add)(((LifeStatsList *)s)->obj120, &o);
+                ((void (*)(void *, void *))LifeStatsSectionList_Add)(&((LifeStatsList *)s)->lifeStatsSections, &o);
             }
         }
     } else {
@@ -533,13 +534,13 @@ extern "C" void LifeStatsList_Build(void *arg0, s32 arg1) {
                 o->v28(0.0f, (f32)height);
                 total += (u32)LifeStatsTable_GetLineCount(o);
                 height += (u32)LifeStatsTable_GetHeight(o);
-                ((void (*)(void *, void *))LifeStatsSectionList_Add)(((LifeStatsList *)s)->obj120, &o);
+                ((void (*)(void *, void *))LifeStatsSectionList_Add)(&((LifeStatsList *)s)->lifeStatsSections, &o);
             }
         }
     }
-    n = ((u32 (*)(void *))LifeStatsSectionList_GetCount)(((LifeStatsList *)s)->obj120);
+    n = ((u32 (*)(void *))LifeStatsSectionList_GetCount)(&((LifeStatsList *)s)->lifeStatsSections);
     for (u32 q = 0; q < n; q++) {
-        s->x248 += (u32)LifeStatsTable_GetLineCount((void *)*LifeStatsSectionList_GetAt(((LifeStatsList *)s)->obj120, q));
+        s->x248 += (u32)LifeStatsTable_GetLineCount((void *)*LifeStatsSectionList_GetAt(&((LifeStatsList *)s)->lifeStatsSections, q));
     }
     {
         u8 base = 0xC - skip_4CF040(n, s->x248);
@@ -550,7 +551,7 @@ extern "C" void LifeStatsList_Build(void *arg0, s32 arg1) {
         y = 0;
         k = 0;
         for (a = 0; a < n; a++) {
-            u32 m = (u32)LifeStatsTable_GetLineCount((void *)*LifeStatsSectionList_GetAt(((LifeStatsList *)s)->obj120, a));
+            u32 m = (u32)LifeStatsTable_GetLineCount((void *)*LifeStatsSectionList_GetAt(&((LifeStatsList *)s)->lifeStatsSections, a));
             for (j = 0; j < m; j++) {
                 V4CF040 t80, t70, t60, t50;
                 if (s->x248 - 1 - base == k + j) {
@@ -565,8 +566,8 @@ extern "C" void LifeStatsList_Build(void *arg0, s32 arg1) {
                     s->x240->v1C(Math_SetPoint(&t50, 0.0f, 28.0f));
                     y += 0x1C;
                 }
-                ScrollListBase_AddRowNode(s->x240, LifeStatsTable_GetLine((void *)*LifeStatsSectionList_GetAt(((LifeStatsList *)s)->obj120, a), 0, j), 0);
-                ScrollListBase_AddRowNode(s->x244, LifeStatsTable_GetLine((void *)*LifeStatsSectionList_GetAt(((LifeStatsList *)s)->obj120, a), 1, j), 0);
+                ScrollListBase_AddRowNode(s->x240, LifeStatsTable_GetLine((void *)*LifeStatsSectionList_GetAt(&((LifeStatsList *)s)->lifeStatsSections, a), 0, j), 0);
+                ScrollListBase_AddRowNode(s->x244, LifeStatsTable_GetLine((void *)*LifeStatsSectionList_GetAt(&((LifeStatsList *)s)->lifeStatsSections, a), 1, j), 0);
             }
             k += m;
         }
@@ -576,7 +577,7 @@ extern "C" void LifeStatsList_Build(void *arg0, s32 arg1) {
             ScrollListBase_SetExtraRows((&s->x240)[i], 1);
             ScrollListBase_AddScrollBarByIds((&s->x240)[i], FILE_mylife_myrecord, listPlace_4CF040, 1);
             SeasonLayout_GetPicturePosition(&t20, FILE_mylife_myrecord, listPlace_4CF040[0]);
-            Vec_Subtract(&t30, &t20, ((LifeStatsList *)s)->obj250);
+            Vec_Subtract(&t30, &t20, ((LifeStatsList *)s)->lifeStatsList);
             ((void (*)(void *, void *))Pane_SetPos)(ScrollListBase_GetLayerNode((&s->x240)[i], 6), &t30);
             PageScrollList_SetWrapFade((&s->x240)[i], 0);
             Math_ClearRect(&r90);
@@ -616,7 +617,7 @@ s32 *LifeStatsSectionList_GetAt(void *arg0, u32 arg1) {
 extern "C" void LifeStatsList_Update(u8 *arg0) {
     u32 i;
     fn_1_32EB0(arg0);
-    if (arg0[0x24C] == 0) {
+    if (((LifeStatsList *)arg0)->unk24C == 0) {
         for (i = 0; i < 2; i++) {
             (*(Unk4CF644 **)((u8 *)&((LifeStatsList *)arg0)->unk240))->vf50(1, 1);
             arg0 += 4;
@@ -632,7 +633,7 @@ extern "C" void LifeStatsList_Update(u8 *arg0) {
 extern "C" void LifeStatsList_CopyPlace(void *__restrict arg0, s32 arg1);
 /* Keeps where the list of tables begins. */
 extern "C" void LifeStatsList_SetPlace(void *__restrict arg0, s32 arg1) {
-    LifeStatsList_CopyPlace(((LifeStatsList *)arg0)->obj250, arg1);
+    LifeStatsList_CopyPlace(((LifeStatsList *)arg0)->lifeStatsList, arg1);
 }
 /* Copies the four numbers of a place. */
 extern "C" void LifeStatsList_CopyPlace(void *__restrict arg0, s32 arg1) {
@@ -723,11 +724,11 @@ void *LifeStatsSectionList_InitBlock(void *);
 /* Prepares the first part of the list of tables that are shown. */
 void *LifeStatsSectionList_Init(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_13F070);
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    LifeStatsSectionList_InitBlock(((LifeStatsSectionList *)arg0)->obj10);
+    *(u32 *)&((LifeStatsSectionList *)fields)->vtable = (u32)((u8 *)lbl_1_data_13F070);
+    ((LifeStatsSectionList *)fields)->unk4 = 0;
+    *(u32 *)&((LifeStatsSectionList *)fields)->unk8 = 1;
+    ((LifeStatsSectionList *)fields)->unkC = 0;
+    LifeStatsSectionList_InitBlock(((LifeStatsSectionList *)arg0)->lifeStatsSectionList);
     return arg0;
 }
 
@@ -736,11 +737,11 @@ void *LifeStatsSectionList_DestroyBlock(void *, s32);
 /* Empties the list of tables that are shown and deletes it. */
 void *LifeStatsSectionList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_13F070);
+        ((LifeStatsSectionList *)arg0)->vtable = ((u8 *)lbl_1_data_13F070);
         LifeStatsSectionList_Clear(arg0);
         *(int *)(((char *)((LifeStatsSectionList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((LifeStatsSectionList *)arg0)->unk18) = 0;
-        LifeStatsSectionList_DestroyBlock(((LifeStatsSectionList *)arg0)->obj10, -1);
+        LifeStatsSectionList_DestroyBlock(((LifeStatsSectionList *)arg0)->lifeStatsSectionList, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -766,7 +767,7 @@ s32 *LifeStatsSectionList_FindEntry(void *, u32);
 s32 *LifeStatsSectionList_FindEntry(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (void *)((LifeStatsSectionList *)arg0)->lifeStatsSectionList;
     u32 i;
     for (i = 0; i < n; i++) {
         node = *(char **)(node + 4);
@@ -775,22 +776,22 @@ s32 *LifeStatsSectionList_FindEntry(void *arg0, u32 arg1) {
 }
 
 /* Reads how many entries the list of tables that are shown has. */
-int LifeStatsSectionList_ReadCount(int* arg0) { return arg0[1]; }
+int LifeStatsSectionList_ReadCount(int* arg0) { return (int)((LifeStatsSectionList *)arg0)->unk4; }
 
 #pragma cplusplus on
 /* Empties the list of tables that are shown. */
 extern "C" int LifeStatsSectionList_Clear(LifeStatsSectionList *self) {
     Unk4C36EC *p;
-    *(s32 *)(((char *)((LifeStatsSectionList *)self)->unk18) + 4) = 0;
-    *(s32 *)((u8 *)&((LifeStatsSectionList *)self)->unk18) = 0;
-    p = ((Unk4C36EC *)((LifeStatsSectionList *)self)->unk14);
+    *(s32 *)(((char *)self->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&self->unk18) = 0;
+    p = ((Unk4C36EC *)self->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    self->unk18 = ((LifeStatsSectionList *)self)->obj10;
-    self->unk14 = ((LifeStatsSectionList *)self)->obj10;
+    self->unk18 = self->lifeStatsSectionList;
+    self->unk14 = self->lifeStatsSectionList;
     self->unk4 = 0;
-    self->unk8 = 1;
+    *(s32 *)&self->unk8 = 1;
     self->unkC = 0;
     return 1;
 }
@@ -805,11 +806,11 @@ int LifeStatsSectionList_AddBlock(LifeStatsSectionList *self) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = self->unk18;
-    *(void **)((char *)node + 4) = ((LifeStatsSectionList *)self)->obj10;
+    ((LifeStatsSectionList *)node)->unk8 = self->unk18;
+    ((LifeStatsSectionList *)node)->unk4 = self->lifeStatsSectionList;
     *(void **)((char *)self->unk18 + 4) = node;
     self->unk18 = node;
-    self->unk8 += 1;
+    *(s32 *)&self->unk8 += 1;
     self->unkC = 0;
     return 1;
 }
@@ -819,8 +820,8 @@ extern void *lbl_1_data_13F07C[];
 void *LifeStatsSectionList_InitBlock(void *arg0) {
     LifeStatsSectionList *self = (LifeStatsSectionList *)arg0;
     self->vtable = ((u32 *)lbl_1_data_13F07C);
-    self->unk8 = (s32)self;
-    self->unk4 = (s32)self;
+    *(s32 *)&self->unk8 = (s32)self;
+    *(s32 *)&self->unk4 = (s32)self;
     return self;
 }
 
@@ -829,7 +830,7 @@ void *LifeStatsSectionList_InitBlock(void *arg0) {
 extern "C" void *LifeStatsSectionList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Unk4C36EC *obj = *(Unk4C36EC **)((u8 *)&((LifeStatsSectionList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_13F07C);
+        ((LifeStatsSectionList *)arg0)->vtable = ((u32 *)lbl_1_data_13F07C);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);

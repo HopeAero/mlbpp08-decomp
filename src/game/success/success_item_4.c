@@ -1,5 +1,7 @@
 /* SuccessItemMenu and SuccessBlinkWindow. Code from 0x1EE4BC to 0x1EFBD0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_blink_window_data.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"
@@ -403,7 +405,7 @@ extern "C" u32 SuccessItemMenu_Slide(void *arg0, int arg1) {
         }
     }
     r = ((VObj1E9440 *)arg0)->vf34();
-    Pane_SetPosXY(((SuccessItemMenu *)arg0)->successWindow, 0.0f, ((SuccessItemMenu *)arg0)->unk44);
+    Pane_SetPosXY(((SuccessItemMenu *)arg0)->successWindow, 0.0f, ((SuccessItemMenu *)arg0)->window.slides[0].current);
     return r != 0;
 }
 
@@ -418,38 +420,38 @@ extern "C" void SuccessItemMenu_Refresh(void *p) {
     s32 i;
     s32 on;
 
-    *(s32 *)(arg0 + 0xD4) = 0;
+    ((SuccessItemMenu *)arg0)->unkD4 = 0;
     for (i = 0; i < 12; i++) {
-        if (*(s8 *)(arg0 + 0x68) == 0) {
+        if ((s8)((SuccessItemMenu *)arg0)->unk68 == 0) {
             (arg0 + i)[0xD8] = lbl_1_bss_BA58[0x2AE3 + i];
-        } else if (*(s8 *)(arg0 + 0x68) == 1) {
+        } else if ((s8)((SuccessItemMenu *)arg0)->unk68 == 1) {
             (arg0 + i)[0xD8] = SuccessItemMenu_TakeNextSorted(arg0);
         }
     }
-    cursor = *(Obj1EBD04 **)(arg0 + 0xBC);
-    *(f32 *)(arg0 + 0xD0) = 0.0f;
+    cursor = ((Obj1EBD04 *)((SuccessItemMenu *)arg0)->unkBC);
+    ((SuccessItemMenu *)arg0)->unkD0 = 0.0f;
     if (cursor != 0) {
         cursor->vf10(0);
     }
     for (i = 1; i <= 3; i++) {
-        if (*(Obj1F01B0 **)(arg0 + i * 4 + 0x6C) != 0) {
-            delete *(Obj1F01B0 **)(arg0 + i * 4 + 0x6C);
-            *(Obj1F01B0 **)(arg0 + i * 4 + 0x6C) = 0;
+        if (*(Obj1F01B0 **)(arg0 + i * 4 + OFFSET_OF(SuccessItemMenu, surfBuilders)) != 0) {
+            delete *(Obj1F01B0 **)(arg0 + i * 4 + OFFSET_OF(SuccessItemMenu, surfBuilders));
+            *(Obj1F01B0 **)(arg0 + i * 4 + OFFSET_OF(SuccessItemMenu, surfBuilders)) = 0;
         }
-        *(void **)(arg0 + i * 4 + 0x6C) = SurfBuilder_Create(0x40);
+        *(void **)(arg0 + i * 4 + OFFSET_OF(SuccessItemMenu, surfBuilders)) = SurfBuilder_Create(0x40);
     }
-    arg0[0xCC] = 0;
+    ((SuccessItemMenu *)arg0)->unkCC = 0;
     for (i = 0; i < 12; i++) {
         SuccessItemMenu_DrawPlace(arg0, i);
     }
     for (i = 1; i <= 3; i++) {
-        if (arg0[0xCC] & (1 << i)) {
-            Picture_SetData(*(void **)(arg0 + i * 4 + 0x84), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + i * 4 + 0x6C)), 1)));
+        if (((SuccessItemMenu *)arg0)->unkCC & (1 << i)) {
+            Picture_SetData(*(void **)(arg0 + i * 4 + OFFSET_OF(SuccessItemMenu, successWindow)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + i * 4 + OFFSET_OF(SuccessItemMenu, surfBuilders))), 1)));
             on = 1;
         } else {
             on = 0;
         }
-        (*(Obj1EBD04 **)(arg0 + i * 4 + 0x84))->vf10(on);
+        (*(Obj1EBD04 **)(arg0 + i * 4 + OFFSET_OF(SuccessItemMenu, successWindow)))->vf10(on);
     }
     SuccessItemMenu_DrawDescription(arg0);
 }
@@ -464,13 +466,13 @@ extern "C" s32 SuccessItemMenu_TakeNextSorted(u8 *arg0) {
     s32 i;
     for (i = 0; i < 12; i++) {
         v = lbl_1_bss_BA58[0x2AE3 + i];
-        if (!(*(u32 *)(arg0 + 0xD4) & (1 << i)) && v != 0 && v < min) {
+        if (!(((SuccessItemMenu *)arg0)->unkD4 & (1 << i)) && v != 0 && v < min) {
             min = v;
             idx = i;
         }
     }
     if (min != 0x80) {
-        *(u32 *)(arg0 + 0xD4) |= 1 << idx;
+        ((SuccessItemMenu *)arg0)->unkD4 |= 1 << idx;
         return min;
     }
     return 0;
@@ -488,7 +490,7 @@ extern "C" void SuccessItemMenu_DrawPlace(u8 *arg0, s32 arg1) {
     if (item != 0) {
         s32 ok;
         SuccessItemMenu_DrawPicture(arg0, 1, item < 0x50 ? 4 : 5, arg1);
-        SuccessItem_AddIcon(item, ((SuccessItemMenu *)arg0)->unk74, lbl_1_data_505F8[arg1 * 2] + 2, lbl_1_data_505F8[arg1 * 2 + 1] + 2);
+        SuccessItem_AddIcon(item, ((SuccessItemMenu *)arg0)->surfBuilders[2], lbl_1_data_505F8[arg1 * 2] + 2, lbl_1_data_505F8[arg1 * 2 + 1] + 2);
         ok = 1;
         ((SuccessItemMenu *)arg0)->unkCC |= 4;
         if (((SuccessItemMenu *)arg0)->unk64 == 3) {
@@ -511,7 +513,7 @@ extern s32 lbl_1_data_505D0[];
 /* Draws one picture at a place of the bag. */
 extern "C" void SuccessItemMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SuccessItemMenu *self = (SuccessItemMenu *)arg0;
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)((u8 *)self + 0x6C + arg1 * 4)), FILE_ScsDispBase1, lbl_1_data_505D0[arg2],
+    SurfBuilder_AddGroupAt((void *)((s32)self->surfBuilders[arg1]), FILE_ScsDispBase1, lbl_1_data_505D0[arg2],
         lbl_1_data_505F8[arg3 * 2], lbl_1_data_505F8[arg3 * 2 + 1]);
     self->unkCC = self->unkCC | (1 << arg1);
 }
@@ -528,8 +530,8 @@ extern int Input_IsLeftPressed(int);
 void SuccessItemMenu_StartIconJump(void *arg0)
 {
     u8 *obj = (u8 *)arg0;
-    *(f32 *)(obj + 0xD0) = 0.2f;
-    SuccessItem_ShowIcon(*(void **)(obj + 0xBC), ((Items1EE9F0 *)obj)->items[*(s8 *)(obj + 0x40)], 0, 0);
+    ((SuccessItemMenu *)obj)->unkD0 = 0.2f;
+    SuccessItem_ShowIcon(((SuccessItemMenu *)obj)->unkBC, ((Items1EE9F0 *)obj)->items[(s8)((SuccessItemMenu *)obj)->window.unk40], 0, 0);
     SuccessItemMenu_UpdateIconJump(obj);
 }
 
@@ -578,10 +580,10 @@ extern "C" void SuccessItemMenu_RefreshAfterRemoval(u8 *arg0) {
     Obj1EF804 *self = (Obj1EF804 *)arg0;
     s32 idx;
     SuccessItemMenu_Refresh(arg0);
-    idx = (s8)((SuccessItemMenu *)arg0)->unk40;
+    idx = (s8)((SuccessItemMenu *)arg0)->window.unk40;
     if ((arg0 + idx)[0xD8] == 0) {
         if (idx != 0) {
-            ((SuccessItemMenu *)arg0)->unk40 = ((SuccessItemMenu *)arg0)->unk40 - 1;
+            ((SuccessItemMenu *)arg0)->window.unk40 = ((SuccessItemMenu *)arg0)->window.unk40 - 1;
         }
         self->vf24();
         SuccessItemMenu_DrawDescription(arg0);
@@ -598,7 +600,7 @@ extern "C" void SuccessItemMenu_DrawDescription(void *arg0) {
     };
     typedef struct { s32 name, text; u8 a[8]; } Item;
     u8 *p = (u8 *)arg0;
-    s32 id = (p + *(s8 *)(p + 0x40))[0xD8];
+    s32 id = (p + (s8)((SuccessItemMenu *)p)->window.unk40)[0xD8];
     Item *it;
     s32 off;
     s32 k;
@@ -607,16 +609,16 @@ extern "C" void SuccessItemMenu_DrawDescription(void *arg0) {
     }
     off = 0;
     if (id != 0) {
-        if (*(V **)(p + 0x80) != 0) {
-            V *o = *(V **)(p + 0x80);
+        if (((SuccessItemMenu *)p)->surfBuilders[5] != 0) {
+            V *o = ((V *)((SuccessItemMenu *)p)->surfBuilders[5]);
             if (o != 0) {
                 o->v08(1);
             }
-            *(V **)(p + 0x80) = 0;
+            ((SuccessItemMenu *)p)->surfBuilders[5] = 0;
         }
-        *(void **)(p + 0x80) = (void *)SurfBuilder_Create(0x40);
+        ((SuccessItemMenu *)p)->surfBuilders[5] = (void *)SurfBuilder_Create(0x40);
         k = id < 0x50 ? 4 : 5;
-        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddGroupAt)((s32)(*(V **)(p + 0x80)), (s32)(FILE_ScsDispBase1),
+        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddGroupAt)((s32)(((SuccessItemMenu *)p)->surfBuilders[5]), (s32)(FILE_ScsDispBase1),
             (s32)(((s32 *)lbl_1_data_505D0)[k]), (s32)(0x24), (s32)(0xC4));
         k = ((s32 (*)(s32))Text_CountLetters)((s32)(it->name));
         if (k < 0x18) {
@@ -629,21 +631,21 @@ extern "C" void SuccessItemMenu_DrawDescription(void *arg0) {
             k = 9;
             off = 3;
         }
-        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddGroupAt)((s32)(*(V **)(p + 0x80)), (s32)(FILE_ScsDispBase1),
+        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddGroupAt)((s32)(((SuccessItemMenu *)p)->surfBuilders[5]), (s32)(FILE_ScsDispBase1),
             (s32)(((s32 *)lbl_1_data_505D0)[k]), (s32)(0x50), (s32)(0xC4));
-        Picture_SetData(*(V **)(p + 0x98), (void *)(((s32 (*)(s32, s32))SurfBuilder_Build)((s32)(*(V **)(p + 0x80)), (s32)(1))));
-        (*(V **)(p + 0x98))->v10(1);
-        SuccessItem_ShowIcon(*(V **)(p + 0xC0), id, 0x26, 0xC6);
+        Picture_SetData(((SuccessItemMenu *)p)->unk98, (void *)(((s32 (*)(s32, s32))SurfBuilder_Build)((s32)(((SuccessItemMenu *)p)->surfBuilders[5]), (s32)(1))));
+        (((V *)((SuccessItemMenu *)p)->unk98))->v10(1);
+        SuccessItem_ShowIcon(((SuccessItemMenu *)p)->unkC0, id, 0x26, 0xC6);
     } else {
-        (*(V **)(p + 0x98))->v10(0);
-        (*(V **)(p + 0xC0))->v10(0);
+        (((V *)((SuccessItemMenu *)p)->unk98))->v10(0);
+        (((V *)((SuccessItemMenu *)p)->unkC0))->v10(0);
     }
     if (id != 0) {
-        ((s32 (*)(s32, s32, s32, s32))SuccessWindow_ShowText)((s32)(*(V **)(p + 0xB4)), (s32)(it->name), (s32)(off + 0x5A), (s32)(0xCC));
+        ((s32 (*)(s32, s32, s32, s32))SuccessWindow_ShowText)((s32)(((SuccessItemMenu *)p)->unkB4), (s32)(it->name), (s32)(off + 0x5A), (s32)(0xCC));
     } else {
-        (*(V **)(p + 0xB4))->v10(0);
+        (((V *)((SuccessItemMenu *)p)->unkB4))->v10(0);
     }
-    ((s32 (*)(s32, s32, s32, s32))SuccessWindow_ShowText)((s32)(*(V **)(p + 0xB8)), (s32)(id != 0 ? it->text : (s32)lbl_1_data_50628), (s32)(0x30), (s32)(0xF5));
+    ((s32 (*)(s32, s32, s32, s32))SuccessWindow_ShowText)((s32)(((SuccessItemMenu *)p)->unkB8), (s32)(id != 0 ? it->text : (s32)lbl_1_data_50628), (s32)(0x30), (s32)(0xF5));
 }
 #pragma cplusplus reset
 
@@ -651,25 +653,25 @@ extern "C" void SuccessItemMenu_DrawDescription(void *arg0) {
 /* Draws the cursor of the bag screen. */
 extern "C" void SuccessItemMenu_DrawCursor(SuccessItemMenu *self) {
     s32 flag = 0;
-    if (((u8 *)self + (s8)self->unk40)[0xD8] != 0) {
+    if (((u8 *)self + (s8)self->window.unk40)[0xD8] != 0) {
         Obj1F01B0 *obj;
         s32 idx;
         if ((s8)self->unkE4 != 0 || self->unkEC != 0) {
-            self->unk42 = 1;
+            self->window.unk42 = 1;
         }
-        obj = *(Obj1F01B0 **)((u8 *)self + 0x38);
+        obj = ((Obj1F01B0 *)self->window.unk38);
         if (obj != 0) {
             delete obj;
-            *(Obj1F01B0 **)((u8 *)self + 0x38) = 0;
+            self->window.unk38 = 0;
         }
-        self->surfBuilder38 = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(self->surfBuilder38, FILE_ScsDispBase1, lbl_1_data_505D0[(s8)self->unk42]);
-        Picture_SetData(self->unk3C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0x38)), 1)));
-        idx = (s8)self->unk40 * 2;
-        Pane_SetPosXY(self->unk3C, (f32)lbl_1_data_505F8[idx], (f32)lbl_1_data_505F8[idx + 1]);
+        self->window.unk38 = SurfBuilder_Create(0x40);
+        SurfBuilder_AddGroup(self->window.unk38, FILE_ScsDispBase1, lbl_1_data_505D0[(s8)self->window.unk42]);
+        Picture_SetData(self->window.picture, (void *)((s32)SurfBuilder_Build((void *)((s32)self->window.unk38), 1)));
+        idx = (s8)self->window.unk40 * 2;
+        Pane_SetPosXY(self->window.picture, (f32)lbl_1_data_505F8[idx], (f32)lbl_1_data_505F8[idx + 1]);
         flag = 1;
     }
-    (*(Obj1EBD04 **)((u8 *)self + 0x3C))->vf10(flag);
+    (((Obj1EBD04 *)self->window.picture))->vf10(flag);
 }
 
 #pragma cplusplus on
@@ -691,7 +693,7 @@ extern "C" void SuccessItemMenu_BuildDiscardWindow(SuccessItemMenu *self) {
     self->surfBuilderC4 = SurfBuilder_Create(0x40);
     self->emptyC8 = Picture_AddEmpty(self->successWindow);
     SurfBuilder_AddFromFile(self->surfBuilderC4, FILE_ScsDispBase1, 0x4000C704);
-    Picture_SetData(self->emptyC8, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0xC4)), 1)));
+    Picture_SetData(self->emptyC8, (void *)((s32)SurfBuilder_Build((void *)((s32)self->surfBuilderC4), 1)));
     ((Obj1EBD04 *)self->emptyC8)->vf10(0);
     self->unkE4 = 0;
 }
@@ -707,7 +709,7 @@ extern "C" void SuccessItemMenu_AskDiscard(SuccessItemMenu *self) {
     self->unkE6 = -0x50;
     SuccessItemMenu_PlaceDiscardWindow((u8 *)self);
     self->unkE8 = 0;
-    ((u8 *)self)[0xE9] = 0;
+    self->unkE9 = 0;
 }
 
 #pragma cplusplus on
@@ -716,41 +718,41 @@ extern "C" s32 SuccessItemMenu_AnswerDiscard(u8 *arg0);
 /* Moves the discard question in and out and waits for the answer. */
 extern "C" void SuccessItemMenu_UpdateDiscard(void *p) {
     u8 *arg0 = (u8 *)p;
-    s8 state = arg0[0xE4];
+    s8 state = ((SuccessItemMenu *)arg0)->unkE4;
     if (state != 0) {
         if (state == 1) {
-            *(s16 *)(arg0 + 0xE6) += 0x14;
-            if (*(s16 *)(arg0 + 0xE6) >= 0xF) {
-                *(s16 *)(arg0 + 0xE6) = 0xF;
-                arg0[0xE8] = 1;
-                arg0[0xEA] = 0xC;
-                arg0[0xEB] = 0;
-                arg0[0xE4]++;
+            ((SuccessItemMenu *)arg0)->unkE6 += 0x14;
+            if (((SuccessItemMenu *)arg0)->unkE6 >= 0xF) {
+                ((SuccessItemMenu *)arg0)->unkE6 = 0xF;
+                ((SuccessItemMenu *)arg0)->unkE8 = 1;
+                ((SuccessItemMenu *)arg0)->unkEA = 0xC;
+                ((SuccessItemMenu *)arg0)->unkEB = 0;
+                ((SuccessItemMenu *)arg0)->unkE4++;
             }
             SuccessItemMenu_PlaceDiscardWindow(arg0);
         } else if (state < 0x5A) {
             if (SuccessItemMenu_AnswerDiscard(arg0) != 0) {
-                arg0[0xE8] = 0;
+                ((SuccessItemMenu *)arg0)->unkE8 = 0;
                 SuccessItemMenu_BlinkDiscardChoice(arg0);
-                arg0[0xE4] = 0x5A;
+                ((SuccessItemMenu *)arg0)->unkE4 = 0x5A;
             }
         } else if (state == 0x5A) {
-            *(s16 *)(arg0 + 0xE6) -= 0x14;
+            ((SuccessItemMenu *)arg0)->unkE6 -= 0x14;
             SuccessItemMenu_PlaceDiscardWindow(arg0);
-            if (*(s16 *)(arg0 + 0xE6) <= -0x50) {
-                ((Obj1EBD04 *)*(void **)(arg0 + 0xA0))->vf10(0);
-                ((Obj1EBD04 *)*(void **)(arg0 + 0xAC))->vf10(0);
-                arg0[0xE4] = 0;
+            if (((SuccessItemMenu *)arg0)->unkE6 <= -0x50) {
+                ((Obj1EBD04 *)((SuccessItemMenu *)arg0)->emptyA0)->vf10(0);
+                ((Obj1EBD04 *)((SuccessItemMenu *)arg0)->textAC)->vf10(0);
+                ((SuccessItemMenu *)arg0)->unkE4 = 0;
             }
         } else {
-            arg0[0xE4]++;
+            ((SuccessItemMenu *)arg0)->unkE4++;
         }
-        if (*(s8 *)(arg0 + 0xE8) != 0) {
-            u8 count = arg0[0xEA] + 1;
-            arg0[0xEA] = count;
+        if ((s8)((SuccessItemMenu *)arg0)->unkE8 != 0) {
+            u8 count = ((SuccessItemMenu *)arg0)->unkEA + 1;
+            ((SuccessItemMenu *)arg0)->unkEA = count;
             if ((s8)count >= 0xC) {
-                arg0[0xEA] = 0;
-                arg0[0xEB] ^= 1;
+                ((SuccessItemMenu *)arg0)->unkEA = 0;
+                ((SuccessItemMenu *)arg0)->unkEB ^= 1;
                 SuccessItemMenu_BlinkDiscardChoice(arg0);
             }
         }
@@ -765,7 +767,7 @@ extern "C" s32 SuccessItemMenu_AnswerDiscard(u8 *arg0) {
     if (Input_IsAcceptPressed(0) != 0) {
         Sound_Post(0x1001);
         if (((SuccessItemMenu *)arg0)->unkE9 == 0) {
-            SuccessItem_RemoveFromBag(lbl_1_bss_E850, (arg0 + (s8)((SuccessItemMenu *)arg0)->unk40)[0xD8]);
+            SuccessItem_RemoveFromBag(lbl_1_bss_E850, (arg0 + (s8)((SuccessItemMenu *)arg0)->window.unk40)[0xD8]);
             SuccessItemMenu_RefreshAfterRemoval(arg0);
             return 1;
         }
@@ -785,7 +787,7 @@ extern "C" s32 SuccessItemMenu_AnswerDiscard(u8 *arg0) {
         }
     }
     if (flip != 0) {
-        arg0[0xE9] ^= 1;
+        *(u8 *)&((SuccessItemMenu *)arg0)->unkE9 ^= 1;
         ((SuccessItemMenu *)arg0)->unkEA = 0;
         ((SuccessItemMenu *)arg0)->unkEB = 1;
         SuccessItemMenu_BlinkDiscardChoice(arg0);
@@ -800,7 +802,7 @@ extern "C" s32 SuccessItemMenu_AnswerDiscard(u8 *arg0) {
 /* Places the discard window at its current height. */
 extern "C" void SuccessItemMenu_PlaceDiscardWindow(void *p) {
     u8 *arg0 = (u8 *)p;
-    Pane_SetPosXY(*(void **)(arg0 + 0xA0), 0.0f, (f32)*(s16 *)(arg0 + 0xE6));
+    Pane_SetPosXY(((SuccessItemMenu *)arg0)->emptyA0, 0.0f, (f32)*(s16 *)&((SuccessItemMenu *)arg0)->unkE6);
 }
 
 #pragma cplusplus on
@@ -811,7 +813,7 @@ extern "C" void SuccessItemMenu_PlaceDiscardWindow(void *);
 extern "C" void SuccessItemMenu_BlinkDiscardChoice(u8 *arg0) {
     SuccessItemMenu *self = (SuccessItemMenu *)arg0;
     s32 on;
-    if ((s8)self->unkE8 != 0 && *(s8 *)((u8 *)self + 0xEB) != 0) {
+    if ((s8)self->unkE8 != 0 && (s8)self->unkEB != 0) {
         Pane_SetPosXY(self->emptyC8, (f32)(self->unkE9 * 0x47 + 0x116), 17.0f);
         on = 1;
     } else {
@@ -825,7 +827,7 @@ extern "C" void SuccessItemMenu_BlinkDiscardChoice(u8 *arg0) {
 extern "C" void SuccessItemMenu_BuildMessage(SuccessItemMenu *self) {
     self->emptyA8 = Picture_AddEmpty(self->successWindow);
     self->textB0 = SuccessWindow_CreateText(self->successWindow, 0x2E, 0x17, 0);
-    ((u8 *)self)[0xEC] = 0;
+    self->unkEC = 0;
     self->unkEE = 0x200;
     SuccessItemMenu_PlaceMessage((u8 *)self);
 }
@@ -842,12 +844,12 @@ extern "C" void SuccessItemMenu_ShowMessage(void *p, s32 result) {
     s32 mgr;
 
     if (result == 1) {
-        if (*(s16 *)(arg0 + 0xF6) != 0) {
+        if (((SuccessItemMenu *)arg0)->unkF6 != 0) {
             const u16 **table = (const u16 **)(data + 0x2304);
             text = table[*(s16 *)(arg0 + 0xF6) - 1];
         } else {
             const u16 **table = (const u16 **)(data + 0x2268);
-            s8 kind = *(s8 *)(arg0 + 0xF3);
+            s8 kind = ((SuccessItemMenu *)arg0)->unkF3;
             s32 item = kind;
             s32 index = item - 0x29;
             text = table[index];
@@ -858,26 +860,26 @@ extern "C" void SuccessItemMenu_ShowMessage(void *p, s32 result) {
             text = (const u16 *)(data + 0x124);
         }
     }
-    obj = *(Obj1F01B0 **)(arg0 + 0xA4);
+    obj = ((Obj1F01B0 *)((SuccessItemMenu *)arg0)->surfBuilder);
     if (obj != 0) {
         delete obj;
-        *(Obj1F01B0 **)(arg0 + 0xA4) = 0;
+        ((SuccessItemMenu *)arg0)->surfBuilder = 0;
     }
-    *(void **)(arg0 + 0xA4) = SurfBuilder_Create(0x40);
+    ((SuccessItemMenu *)arg0)->surfBuilder = SurfBuilder_Create(0x40);
     if (Text_CountLetters(text) <= 0x39) {
-        *(s16 *)(arg0 + 0xF0) = 0xFF;
+        *(s16 *)(arg0 + OFFSET_OF(SuccessItemMenu, unkF0)) = 0xFF;
         wide = 0;
     } else {
-        *(s16 *)(arg0 + 0xF0) = 0xFD;
+        *(s16 *)(arg0 + OFFSET_OF(SuccessItemMenu, unkF0)) = 0xFD;
         wide = 1;
     }
     mgr = (s32)SuccessStage_Get();
     if (mgr != 0) {
-        SuccessWindow_SetHelpBox((void *)mgr, *(void **)(arg0 + 0xA8), *(void **)(arg0 + 0xA4), wide, 0xE, 6);
+        SuccessWindow_SetHelpBox((void *)mgr, ((SuccessItemMenu *)arg0)->emptyA8, ((SuccessItemMenu *)arg0)->surfBuilder, wide, 0xE, 6);
     }
-    SuccessWindow_ShowText(*(void **)(arg0 + 0xB0), (void *)text, *(s16 *)(arg0 + 0xEE) + 0x26, *(s16 *)(arg0 + 0xF0));
+    SuccessWindow_ShowText(((SuccessItemMenu *)arg0)->textB0, (void *)text, ((SuccessItemMenu *)arg0)->unkEE + 0x26, *(s16 *)(arg0 + OFFSET_OF(SuccessItemMenu, unkF0)));
     SuccessItemMenu_PlaceMessage(arg0);
-    arg0[0xEC] = 1;
+    ((SuccessItemMenu *)arg0)->unkEC = 1;
 }
 #pragma opt_propagation reset
 #pragma cplusplus reset
@@ -885,54 +887,54 @@ extern "C" void SuccessItemMenu_ShowMessage(void *p, s32 result) {
 /* Places the message at its current position. */
 extern "C" void SuccessItemMenu_PlaceMessage(void *p) {
     u8 *arg0 = (u8 *)p;
-    Pane_SetPosXY(*(void **)(arg0 + 0xA8), (f32)*(s16 *)(arg0 + 0xEE), 232.0f);
-    Pane_SetPosXY(*(void **)(arg0 + 0xB0), (f32)(*(s16 *)(arg0 + 0xEE) + 0x26), (f32)*(s16 *)(arg0 + 0xF0));
+    Pane_SetPosXY(((SuccessItemMenu *)arg0)->emptyA8, (f32)*(s16 *)&((SuccessItemMenu *)arg0)->unkEE, 232.0f);
+    Pane_SetPosXY(((SuccessItemMenu *)arg0)->textB0, (f32)(((SuccessItemMenu *)arg0)->unkEE + 0x26), (f32)*(s16 *)&((SuccessItemMenu *)arg0)->unkF0);
 }
 
 /* Slides the message in, waits for a button or a second and a half, and slides it out. */
 void SuccessItemMenu_UpdateMessage(void * p_) {
     u8 * p = (u8 *)p_;
-    switch (*(s8 *)(p + 0xEC)) {
+    switch (((SuccessItemMenu *)p)->unkEC) {
     case 0:
         break;
     case 1:
-        p[0xED] = 0x5A;
-        p[0xEC]++;
+        ((SuccessItemMenu *)p)->unkED = 0x5A;
+        (*(u8 *)&((SuccessItemMenu *)p)->unkEC)++;
         break;
     case 2:
-        *(s16 *)(p + 0xEE) -= 0x60;
-        if (*(s16 *)(p + 0xEE) <= 0) {
-            *(s16 *)(p + 0xEE) = 0;
-            if (*(s32 *)(p + 0xF8) != 0) {
-                Sound_Post(*(s32 *)(p + 0xF8));
+        ((SuccessItemMenu *)p)->unkEE -= 0x60;
+        if (((SuccessItemMenu *)p)->unkEE <= 0) {
+            ((SuccessItemMenu *)p)->unkEE = 0;
+            if (((SuccessItemMenu *)p)->unkF8 != 0) {
+                Sound_Post(((SuccessItemMenu *)p)->unkF8);
             }
-            p[0xEC]++;
+            (*(u8 *)&((SuccessItemMenu *)p)->unkEC)++;
         }
         SuccessItemMenu_PlaceMessage(p);
         break;
     case 3:
         if (Input_IsAcceptPressed(0) != 0) {
             Sound_Post(0x1002);
-            p[0xEC]++;
+            (*(u8 *)&((SuccessItemMenu *)p)->unkEC)++;
         } else if (Input_IsCancelPressed(0) != 0) {
             Sound_Post(0x1002);
-            p[0xEC]++;
-        } else if (*(s8 *)(p + 0xED) != 0) {
-            p[0xED]--;
+            (*(u8 *)&((SuccessItemMenu *)p)->unkEC)++;
+        } else if ((s8)((SuccessItemMenu *)p)->unkED != 0) {
+            ((SuccessItemMenu *)p)->unkED--;
         } else {
-            p[0xEC]++;
+            (*(u8 *)&((SuccessItemMenu *)p)->unkEC)++;
         }
         break;
     case 4:
-        *(s16 *)(p + 0xEE) += 0x60;
-        if (*(s16 *)(p + 0xEE) >= 0x200) {
-            *(s16 *)(p + 0xEE) = 0x200;
-            p[0xEC] = 0;
+        ((SuccessItemMenu *)p)->unkEE += 0x60;
+        if (((SuccessItemMenu *)p)->unkEE >= 0x200) {
+            ((SuccessItemMenu *)p)->unkEE = 0x200;
+            ((SuccessItemMenu *)p)->unkEC = 0;
         }
         SuccessItemMenu_PlaceMessage(p);
         break;
     default:
-        p[0xEC] = 0;
+        ((SuccessItemMenu *)p)->unkEC = 0;
         break;
     }
 }
@@ -966,11 +968,11 @@ extern "C" void *SuccessBlinkWindow_Create(void *arg0) {
 /* Destroys the base of a Success screen with blinking parts. */
 extern "C" void *SuccessBlinkWindow_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Obj1EF804 *obj = *(Obj1EF804 **)((char *)arg0 + 0x38);
+        Obj1EF804 *obj = ((Obj1EF804 *)((SuccessBlinkWindow *)arg0)->picture);
         *(void **)arg0 = ((u8 *)lbl_1_data_52A58);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0x38) = 0;
+            ((SuccessBlinkWindow *)arg0)->picture = 0;
         }
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -985,10 +987,10 @@ void SuccessBlinkWindow_SetState(void *arg0, u8 arg1) { *((u8 *)arg0 + 0x35) = a
 #pragma cplusplus on
 /* Creates the cursor of the screen at a choice. */
 extern "C" void SuccessBlinkWindow_CreateCursor(Obj1EF804 *self, void *arg1, u8 arg2) {
-    *(u8 *)((char *)self + 0x3C) = arg2;
-    *(u8 *)((char *)self + 0x3E) = 0;
-    *(u8 *)((char *)self + 0x3D) = 0;
-    *(void **)((char *)self + 0x38) = Picture_AddEmpty(arg1);
+    ((SuccessBlinkWindow *)self)->unk3C = arg2;
+    ((SuccessBlinkWindow *)self)->unk3E = 0;
+    ((SuccessBlinkWindow *)self)->unk3D = 0;
+    ((SuccessBlinkWindow *)self)->picture = Picture_AddEmpty(arg1);
     self->vf24();
 }
 #pragma cplusplus reset
@@ -997,10 +999,10 @@ extern "C" void SuccessBlinkWindow_CreateCursor(Obj1EF804 *self, void *arg1, u8 
 /* Makes the cursor blink every nine frames. */
 extern "C" void SuccessBlinkWindow_BlinkCursor(Obj1EF804 *self) {
     u8 *p = (u8 *)self;
-    p[0x3D]++;
+    ((SuccessBlinkWindow *)p)->unk3D++;
     if ((s8)p[0x3D] < 9) return;
-    p[0x3D] = 0;
-    p[0x3E] ^= 1;
+    ((SuccessBlinkWindow *)p)->unk3D = 0;
+    ((SuccessBlinkWindow *)p)->unk3E ^= 1;
     self->vf24();
 }
 
@@ -1009,10 +1011,10 @@ extern "C" void fn_1_1EF9B0(void) {
 
 /* Deletes the cursor of the screen. */
 extern "C" void SuccessBlinkWindow_DestroyCursor(u8 *arg0) {
-    Obj1F01B0 *p = *(Obj1F01B0 **)(arg0 + 0x38);
+    Obj1F01B0 *p = ((Obj1F01B0 *)((SuccessBlinkWindow *)arg0)->picture);
     if (p != 0) {
         delete p;
-        *(Obj1F01B0 **)(arg0 + 0x38) = 0;
+        ((SuccessBlinkWindow *)arg0)->picture = 0;
     }
 }
 
@@ -1070,10 +1072,10 @@ extern "C" void SuccessBlinkWindow_InitBlinks(L1EFCA8_Obj *arg0) {
     for (i = 0; i < 12; i++) {
         arg0->vf44(i, 0);
     }
-    ((u8 *)arg0)[0xC3] = 0;
-    ((u8 *)arg0)[0xCF] = 0;
-    ((u8 *)arg0)[0xDB] = 0;
-    ((u8 *)arg0)[0xE7] = 0;
+    ((SuccessBlinkWindow *)arg0)->groups[0].speed = 0;
+    ((SuccessBlinkWindow *)arg0)->groups[1].speed = 0;
+    ((SuccessBlinkWindow *)arg0)->groups[2].speed = 0;
+    ((SuccessBlinkWindow *)arg0)->groups[3].speed = 0;
 }
 
 extern "C" void SuccessBlinkWindow_StopBlink(void *, s32, s32, s32);

@@ -1,5 +1,8 @@
 /* CleanupList, TeamNews and SpeechBalloon. Code from 0x5A6190 to 0x5A7108 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/league/team_news_data.h"
+#include "game/season/speech_balloon_data.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -85,7 +88,7 @@ void *TeamNews_GetInjury(s32 arg0, s32 arg1) {
 
 s32 TeamNews_GetInjuryCount(s32 arg0) {
     u8 *p = (u8 *)(gTeamNews + gTeamNewsSize[0] * arg0);
-    return *(s32 *)(p + 0xD98);
+    return *(s32 *)&((TeamNews *)p)->injuryCount;
 }
 
 #pragma use_lmw_stmw on
@@ -100,8 +103,8 @@ void TeamNews_ClearInjuries(void) {
         for (; j >= 0; j--) {
             p = (u8 *)(gTeamNews + gTeamNewsSize[0] * i);
             memset(p + off, 0, 0x28);
-            if (*(s32 *)(p + 0xD98) != 0) {
-                *(s32 *)(p + 0xD98) -= 1;
+            if (((TeamNews *)p)->injuryCount != 0) {
+                ((TeamNews *)p)->injuryCount -= 1;
             }
             off -= 0x28;
         }
@@ -145,18 +148,18 @@ void TeamNews_AddLevelMove(void *arg0_, void *arg1) {
     u8 *p;
     s32 n;
     p = (u8 *)(gTeamNews + gTeamNewsSize[0] * arg0);
-    q = (Rec5A63E0 *)(p + 0x4B0);
+    q = (Rec5A63E0 *)((TeamNews *)p)->levelMoves;
     d = &q[29];
     for (i = 29; i >= 1; i--) {
         memcpy(d, &q[i - 1], sizeof(Rec5A63E0));
         d--;
     }
     memcpy(q, arg1, sizeof(Rec5A63E0));
-    n = *(s32 *)(p + 0xD9C);
+    n = ((TeamNews *)p)->levelMoveCount;
     if (n < 0x1E) {
         n++;
     }
-    *(s32 *)(p + 0xD9C) = n;
+    ((TeamNews *)p)->levelMoveCount = n;
 }
 #pragma pop
 
@@ -180,9 +183,9 @@ void TeamNews_ClearLevelMoves(void) {
         off = 0x414;
         for (; j >= 0; j--) {
             p = (u8 *)(gTeamNews + gTeamNewsSize[0] * i);
-            memset(p + off + 0x4B0, 0, 0x24);
-            if (*(s32 *)(p + 0xD9C) != 0) {
-                *(s32 *)(p + 0xD9C) -= 1;
+            memset(p + off + OFFSET_OF(TeamNews, levelMoves), 0, 0x24);
+            if (((TeamNews *)p)->levelMoveCount != 0) {
+                ((TeamNews *)p)->levelMoveCount -= 1;
             }
             off -= 0x24;
         }
@@ -218,7 +221,7 @@ void TeamNews_AddTrade(s32 arg0, void *arg1) {
     u8 *p;
     s32 n;
     p = (u8 *)(gTeamNews + gTeamNewsSize[0] * arg0);
-    q = (E5A6190 *)(p + 0x8E8);
+    q = (E5A6190 *)((TeamNews *)p)->trades;
     dst = &q[29];
     for (i = 29; i >= 1; i--) {
         s32 prev = i - 1;
@@ -226,11 +229,11 @@ void TeamNews_AddTrade(s32 arg0, void *arg1) {
         dst--;
     }
     memcpy(q, arg1, sizeof(E5A6190));
-    n = *(s32 *)(p + 0xDA0);
+    n = ((TeamNews *)p)->tradeCount;
     if (n < 30) {
         n++;
     }
-    *(s32 *)(p + 0xDA0) = n;
+    ((TeamNews *)p)->tradeCount = n;
 }
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
@@ -256,9 +259,9 @@ void TeamNews_ClearTrades(void) {
         off = 0x488;
         for (; j >= 0; j--) {
             p = (u8 *)(gTeamNews + gTeamNewsSize[0] * i);
-            memset(p + off + 0x8E8, 0, 0x28);
-            if (*(s32 *)(p + 0xDA0) != 0) {
-                *(s32 *)(p + 0xDA0) -= 1;
+            memset(p + off + OFFSET_OF(TeamNews, trades), 0, 0x28);
+            if (((TeamNews *)p)->tradeCount != 0) {
+                ((TeamNews *)p)->tradeCount -= 1;
             }
             off -= 0x28;
         }
@@ -379,7 +382,7 @@ void CleanupList_ClearLinks(void *arg0) {
 struct V5A6B0C { virtual void vf08(int); };
 extern "C" void CleanupList_RemoveFirst(void *arg0) {
     int *list = (int *)arg0;
-    int *sentinel = list + 1;
+    int *sentinel = list + OFFSET_OF(CleanupList, obj1);
     int *node = (int *)list[2];
     *(int **)(node[1] + 8) = sentinel;
     list[2] = *(int *)(list[2] + 4);
@@ -473,7 +476,7 @@ void *CleanupList_CreateLink(void *arg0, void *arg1) {
 int CleanupList_GetPrevLink(int* arg0) { return arg0[1]; }
 
 s32 CleanupList_GetNextLink(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((s32)((CleanupList *)arg0)->unk8);
 }
 
 void *CleanupList_GetLinkValue(void *arg0) {
@@ -491,21 +494,21 @@ void *CleanupList_DestroyLink(void *arg0, int arg1) {
 
 void *SpeechBalloon_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = lbl_1_data_14DEE0;
-    *(s32 *)((char *)arg0 + 0xDC) = 1;
-    *(s32 *)((char *)arg0 + 0xE0) = 0;
-    *(s32 *)((char *)arg0 + 0xE4) = 0;
-    *(s32 *)((char *)arg0 + 0xE8) = 0;
-    *(u8 *)((char *)arg0 + 0xEC) = 1;
-    *(s32 *)((char *)arg0 + 0xF0) = 0;
-    *(s32 *)((char *)arg0 + 0xF4) = 0;
-    *(s32 *)((char *)arg0 + 0x108) = 0;
-    *(s32 *)((char *)arg0 + 0xF8) = 0;
-    *(s32 *)((char *)arg0 + 0xFC) = 0;
-    *(s32 *)((char *)arg0 + 0x100) = 0;
-    *(s32 *)((char *)arg0 + 0x104) = 0;
-    *(s32 *)((char *)arg0 + 0x10C) = 1;
-    *(s32 *)((char *)arg0 + 0xE4) = (s32)lbl_1_data_14DEB8[1];
+    ((SpeechBalloon *)arg0)->vtable = lbl_1_data_14DEE0;
+    ((SpeechBalloon *)arg0)->unkDC = 1;
+    ((SpeechBalloon *)arg0)->unkE0 = 0;
+    ((SpeechBalloon *)arg0)->unkE4 = 0;
+    ((SpeechBalloon *)arg0)->unkE8 = 0;
+    ((SpeechBalloon *)arg0)->unkEC = 1;
+    *(s32 *)&((SpeechBalloon *)arg0)->unkF0 = 0;
+    *(s32 *)&((SpeechBalloon *)arg0)->unkF4 = 0;
+    ((SpeechBalloon *)arg0)->unk108 = 0;
+    ((SpeechBalloon *)arg0)->unkF8 = 0;
+    ((SpeechBalloon *)arg0)->unkFC = 0;
+    ((SpeechBalloon *)arg0)->unk100 = 0;
+    ((SpeechBalloon *)arg0)->unk104 = 0;
+    ((SpeechBalloon *)arg0)->unk10C = 1;
+    ((SpeechBalloon *)arg0)->unkE4 = (s32)lbl_1_data_14DEB8[1];
     return arg0;
 }
 
@@ -517,21 +520,21 @@ extern "C" void *SpeechBalloon_Destroy(void *arg0, s32 arg1) {
     int i;
     register u8 *self = (u8 *)arg0;
     if (arg0) {
-        Obj5A6EB4 *p = *(Obj5A6EB4 **)(self + 0xF4);
-        *(void **)self = lbl_1_data_14DEE0;
+        Obj5A6EB4 *p = ((Obj5A6EB4 *)((SpeechBalloon *)self)->unkF4);
+        ((SpeechBalloon *)self)->vtable = lbl_1_data_14DEE0;
         if (p) {
             if (p) {
                 p->v08(1);
             }
-            *(void **)(self + 0xF4) = 0;
+            ((SpeechBalloon *)self)->unkF4 = 0;
         }
         for (i = 0, off = 0; i < 4; i++, off += 4) {
-            Obj5A6EB4 *q = *(Obj5A6EB4 **)(self + off + 0xF8);
+            Obj5A6EB4 *q = *(Obj5A6EB4 **)(self + off + OFFSET_OF(SpeechBalloon, unkF8));
             if (q) {
                 if (q) {
                     q->v08(1);
                 }
-                *(Obj5A6EB4 **)(self + (u32)off + 0xF8) = 0;
+                *(Obj5A6EB4 **)(self + (u32)off + OFFSET_OF(SpeechBalloon, unkF8)) = 0;
             }
         }
         Pane_Destroy(arg0, 0);
@@ -576,8 +579,8 @@ extern "C" void SpeechBalloon_Update(Obj5A7008 *arg0) {
 }
 
 extern "C" void SpeechBalloon_StartPulse(void *arg0) {
-    *(s32 *)((char *)arg0 + 0xE8) = 0;
-    *(s32 *)((char *)arg0 + 0x108) = 1;
+    ((SpeechBalloon *)arg0)->unkE8 = 0;
+    ((SpeechBalloon *)arg0)->unk108 = 1;
 }
 
 void *lbl_1_data_14DE18[3] = { 0, 0, (void *)CleanupList_Destroy };

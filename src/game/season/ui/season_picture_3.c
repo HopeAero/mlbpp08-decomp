@@ -1,5 +1,7 @@
 /* SeasonPictureFrame, SeasonPicturePanel and SeasonPictureLightsHolder. Code from 0x5EB2E4 to 0x5EBED8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/season/ui/season_picture_panel_data.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -15,7 +17,8 @@
 
 /* Season Picture Frame: 0x8C bytes. */
 typedef struct SeasonPictureFrame {
-    u8 pad0[0x38];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x34];
     /* 38 */ s32 unk38;
     /* 3C */ s32 unk3C;
     /* 40 */ s32 unk40;
@@ -227,29 +230,29 @@ extern "C" void SeasonPicturePanel_Build(u8 *arg0) {
     Obj5ED3 *n;
     Obj5ED3 *old;
     n = (Obj5ED3 *)Node_AddChild(arg0);
-    old = *(Obj5ED3 **)(arg0 + 0x154);
+    old = ((Obj5ED3 *)((SeasonPicturePanel *)arg0)->unk154);
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
     }
-    *(Obj5ED3 **)(arg0 + 0x154) = n;
+    ((Obj5ED3 *)((SeasonPicturePanel *)arg0)->unk154) = n;
     n = (Obj5ED3 *)Node_AddChild(n);
-    old = *(Obj5ED3 **)(arg0 + 0x158);
+    old = ((Obj5ED3 *)((SeasonPicturePanel *)arg0)->unk158);
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
     }
-    *(Obj5ED3 **)(arg0 + 0x158) = n;
+    ((Obj5ED3 *)((SeasonPicturePanel *)arg0)->unk158) = n;
     n = (Obj5ED3 *)Picture_AddEmpty(n);
-    old = *(Obj5ED3 **)(arg0 + 0x15C);
+    old = ((Obj5ED3 *)((SeasonPicturePanel *)arg0)->unk15C);
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
     }
-    *(Obj5ED3 **)(arg0 + 0x15C) = n;
+    ((Obj5ED3 *)((SeasonPicturePanel *)arg0)->unk15C) = n;
     n = (Obj5ED3 *)TimedValue_New();
-    old = *(Obj5ED3 **)(arg0 + 0x160);
+    old = ((Obj5ED3 *)((SeasonPicturePanel *)arg0)->unk160);
     if (old != 0 && old != n && old != 0) {
         old->vf18(1);
     }
-    *(Obj5ED3 **)(arg0 + 0x160) = n;
+    ((Obj5ED3 *)((SeasonPicturePanel *)arg0)->unk160) = n;
     SeasonPictureFigure_Build(arg0);
 }
 
@@ -264,43 +267,43 @@ extern "C" void SeasonPicturePanel_SetKind(u8 *arg0, int arg1) {
     Obj5ED3 *o;
     SeasonPictureFigure_SetKind(arg0);
     if (SeasonPictureKind_GetFile(arg1) == 0) {
-        ((Obj5ED3 *)*(void **)(arg0 + 0x15C))->vf10(0);
+        ((Obj5ED3 *)*(void **)&((SeasonPicturePanel *)arg0)->unk15C)->vf10(0);
     } else {
-        ((Obj5ED3 *)*(void **)(arg0 + 0x15C))->vf10(1);
-        o = *(Obj5ED3 **)(arg0 + 0x15C);
+        ((Obj5ED3 *)*(void **)&((SeasonPicturePanel *)arg0)->unk15C)->vf10(1);
+        o = ((Obj5ED3 *)((SeasonPicturePanel *)arg0)->unk15C);
         r = (void *)SeasonPictureKind_GetFrontPicture(arg0, arg1);
         Picture_Load(o, SeasonPictureKind_GetFile(arg1), (s32)r);
     }
 }
 #pragma cplusplus reset
 void SeasonPicturePanel_SetLeaving(u8 *arg0, s32 arg1) {
-    *(u8 *)(arg0 + 0x180) = arg1;
+    ((SeasonPicturePanel *)arg0)->unk180 = arg1;
     SeasonPictureFigure_SetLeaving((u8 *)arg0, (u8)arg1);
-    if (*(u8 *)(arg0 + 0x180) != 0) {
-        *(f32 *)(arg0 + 0x170) = 1.0f; *(f32 *)(arg0 + 0x174) = 0.0f;
+    if (((SeasonPicturePanel *)arg0)->unk180 != 0) {
+        ((SeasonPicturePanel *)arg0)->unk170 = 1.0f; ((SeasonPicturePanel *)arg0)->unk174 = 0.0f;
     } else {
-        *(f32 *)(arg0 + 0x170) = 0.0f; *(f32 *)(arg0 + 0x174) = 1.0f;
+        ((SeasonPicturePanel *)arg0)->unk170 = 0.0f; ((SeasonPicturePanel *)arg0)->unk174 = 1.0f;
     }
-    Node_SetAlphaTree(*(void **)(arg0 + 0x158), *(f32 *)(arg0 + 0x170));
+    Node_SetAlphaTree(((SeasonPicturePanel *)arg0)->unk158, *(f32 *)(arg0 + OFFSET_OF(SeasonPicturePanel, unk170)));
 }
 
 #pragma cplusplus on
 extern "C" void SeasonPicturePanel_StartFade(u8 *arg0, s32 arg1) {
-    ((Obj5ED4 *)*(void **)(arg0 + 0x160))->vf08(*(f32 *)(arg0 + 0x170), *(f32 *)(arg0 + 0x174), (f32)arg1);
+    ((Obj5ED4 *)*(void **)&((SeasonPicturePanel *)arg0)->unk160)->vf08(((SeasonPicturePanel *)arg0)->unk170, ((SeasonPicturePanel *)arg0)->unk174, (f32)arg1);
 }
 
 #pragma cplusplus on
 extern "C" int SeasonPicturePanel_UpdateFade(u8 *arg0) {
-    Obj5EB660 *o = *(Obj5EB660 **)(arg0 + 0x160);
+    Obj5EB660 *o = ((Obj5EB660 *)((SeasonPicturePanel *)arg0)->unk160);
     void *p;
     if (o->vf14() == 0) {
         return 0;
     }
-    ((Obj5EB660 *)*(void **)(arg0 + 0x160))->vf10();
-    p = *(void **)(arg0 + 0x158);
-    TimedValue_GetCurrentValue(*(void **)(arg0 + 0x160));
+    ((Obj5EB660 *)*(void **)&((SeasonPicturePanel *)arg0)->unk160)->vf10();
+    p = ((SeasonPicturePanel *)arg0)->unk158;
+    TimedValue_GetCurrentValue(((SeasonPicturePanel *)arg0)->unk160);
     ((void (*)(void *))Node_SetAlphaTree)(p);
-    return ((Obj5EB660 *)*(void **)(arg0 + 0x160))->vf14();
+    return ((Obj5EB660 *)*(void **)&((SeasonPicturePanel *)arg0)->unk160)->vf14();
 }
 
 #pragma cplusplus on
@@ -324,7 +327,7 @@ extern "C" void *TimedValueHolder_Destroy(void *arg0, s32 arg1) {
 
 void *SeasonPictureFrame_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u32 *)lbl_1_data_152DA8);
+    ((SeasonPictureFrame *)arg0)->vtable = ((u32 *)lbl_1_data_152DA8);
     __construct_array((u8 *)&((SeasonPictureFrame *)arg0)->unk38, SeasonPictureBandHolder_InitNull, SeasonPictureBandHolder_Destroy, 4, 3);
     __construct_array((u8 *)&((SeasonPictureFrame *)arg0)->unk44, SeasonPictureLightsHolder_InitNull, SeasonPictureLightsHolder_Destroy, 4, 2);
     return arg0;

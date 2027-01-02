@@ -32,6 +32,8 @@
 #include "engine/2d/picture_group.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/sound/voice_letter_menu_data.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/ui/big_text_data.h"
 
 extern void *lbl_1_data_65B1C[];
 extern void VoiceLetterMenu_ChooseName(u8 *);
@@ -101,7 +103,7 @@ extern "C" void *Label_Add(void *, void *, void *);
 /* 0 or 1 from the byte at ((u8 *)gMatch)+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
     s32 variant = gMatch->leftPitcher != 0;
-    if (gAtBat[0x375D8] == 1) {
+    if (((AtBatState *)gAtBat)->view == 1) {
         variant ^= 1;
     }
     return variant;
@@ -141,7 +143,7 @@ extern "C" {
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline E265184 *get265184(H265184 *h, s32 k) {
-    if (k >= 0 && k <= h->n) return &h->e[h->n - k];
+    if (k >= 0 && k <= ((PitchLog *)h)->count) return (E265184 *)&((PitchLog *)h)->rec[((PitchLog *)h)->count - k];
     return 0;
 }
 
@@ -363,60 +365,60 @@ void *VoiceLetterMenu_Create(void *arg0, s32 arg1, s32 arg2) {
     u8 *p;
     MenuScreen_Create(arg0);
     p = (u8 *)arg0;
-    *(void **)p = ((u8 *)lbl_1_data_65B1C);
-    ListCursor_Create(p + 0x2950);
-    Picture_Create(p + 0x29D0);
-    Pane_Create(p + 0x2AE0);
-    Picture_Create(p + 0x2BC0);
-    Pane_Create(p + 0x2CE0);
-    Picture_Create(p + 0x2DC0);
-    VoicePreview_Create(p + 0x2ECC);
-    Pane_Create(p + 0x2F00);
-    *(s32 *)(p + 0x2938) = arg2;
-    *(s32 *)(p + 0x2944) = 0;
-    *(s32 *)(p + 0x2940) = arg1;
-    *(u8 *)(p + 0x293C) = 0;
-    *(s32 *)(p + 0x2CD0) = 0;
-    *(s32 *)(p + 0x2CD4) = 0;
-    *(s32 *)(p + 0x2EC4) = 0;
-    *(s32 *)(p + 0x2EC8) = 0;
-    *(s32 *)(p + 0x2948) = 0;
-    *(s32 *)(p + 0x29BC) = 0;
-    *(s32 *)(p + 0x29C0) = 0;
-    *(s32 *)(p + 0x29C4) = 0;
-    *(s32 *)(p + 0x29C8) = 0;
-    *(s32 *)(p + 0x2AD8) = 0;
-    *(s32 *)(p + 0x2AD4) = 0;
-    *(s32 *)(p + 0x2AD0) = 0;
-    *(s32 *)(p + 0x29CC) = 0;
-    *(s32 *)(p + 0x2CC0) = 0;
-    *(s32 *)(p + 0x2EC0) = 0;
-    *(s32 *)(p + 0x2FE0) = 0;
-    *(s32 *)(p + 0x294C) = 0;
-    *(s32 *)(p + 0x2CC4) = 0;
-    *(s32 *)(p + 0x2CC8) = 0;
-    *(s32 *)(p + 0x2CCC) = 0;
-    *(s32 *)(p + 0x2EE0) = 0;
-    *(s32 *)(p + 0x2EE4) = 0;
-    *(s32 *)(p + 0x2EE8) = 0;
-    *(s32 *)(p + 0x2EEC) = 0;
-    *(s32 *)(p + 0x2EF0) = 0;
+    ((VoiceLetterMenu *)p)->unk0 = ((u8 *)lbl_1_data_65B1C);
+    ListCursor_Create(((VoiceLetterMenu *)p)->obj2950);
+    Picture_Create(((VoiceLetterMenu *)p)->obj29D0);
+    Pane_Create(((VoiceLetterMenu *)p)->obj2AE0);
+    Picture_Create(((VoiceLetterMenu *)p)->obj2BC0);
+    Pane_Create(((VoiceLetterMenu *)p)->obj2CE0);
+    Picture_Create(((VoiceLetterMenu *)p)->obj2DC0);
+    VoicePreview_Create(((VoiceLetterMenu *)p)->obj2ECC);
+    Pane_Create(((VoiceLetterMenu *)p)->obj2F00);
+    *(s32 *)&((VoiceLetterMenu *)p)->unk2938 = arg2;
+    ((VoiceLetterMenu *)p)->unk2944 = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk2940 = arg1;
+    ((VoiceLetterMenu *)p)->unk293C = 0;
+    ((VoiceLetterMenu *)p)->unk2CD0 = 0;
+    ((VoiceLetterMenu *)p)->unk2CD4 = 0;
+    ((VoiceLetterMenu *)p)->unk2EC4 = 0;
+    ((VoiceLetterMenu *)p)->unk2EC8 = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->stretchFrame = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk29BC = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk29C0 = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk29C4 = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk29C8 = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk2AD8 = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk2AD4 = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk2AD0 = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk29CC = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk2CC0 = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk2EC0 = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->yesNoWindow = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk294C = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk2CC4[0] = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk2CC4[1] = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk2CC4[2] = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk2EE0[0] = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk2EE0[1] = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk2EE0[2] = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk2EE0[3] = 0;
+    *(s32 *)&((VoiceLetterMenu *)p)->unk2EE0[4] = 0;
     VoiceMenu_LowerPhrases();
     return arg0;
 }
 
 void *VoiceLetterMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_65B1C);
+        ((VoiceLetterMenu *)arg0)->unk0 = ((u8 *)lbl_1_data_65B1C);
         VoiceMenu_RestorePhrases();
-        Pane_Destroy((u8 *)arg0 + 0x2F00, -1);
-        VoicePreview_Destroy((u8 *)arg0 + 0x2ECC, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2DC0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2CE0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2BC0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2AE0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x29D0, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2950, -1);
+        Pane_Destroy(((VoiceLetterMenu *)arg0)->obj2F00, -1);
+        VoicePreview_Destroy(((VoiceLetterMenu *)arg0)->obj2ECC, -1);
+        Picture_Destroy(((VoiceLetterMenu *)arg0)->obj2DC0, -1);
+        Pane_Destroy(((VoiceLetterMenu *)arg0)->obj2CE0, -1);
+        Picture_Destroy(((VoiceLetterMenu *)arg0)->obj2BC0, -1);
+        Pane_Destroy(((VoiceLetterMenu *)arg0)->obj2AE0, -1);
+        Picture_Destroy(((VoiceLetterMenu *)arg0)->obj29D0, -1);
+        ListCursor_Destroy(((VoiceLetterMenu *)arg0)->obj2950, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -505,7 +507,7 @@ void VoiceLetterMenu_Refresh(void *arg0) {
 #pragma cplusplus on
 extern "C" void VoiceLetterMenu_StartLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(VObj2777 **)(arg0 + 0x2948))->vf10(0);
+    ((VObj2777 *)((VoiceLetterMenu *)arg0)->stretchFrame)->vf10(0);
 }
 #pragma cplusplus reset
 s32 Input_IsRightPressed(s32);
@@ -539,7 +541,7 @@ extern "C" void VoiceLetterMenu_UpdateLetters(void *a) {
     if (Input_IsAcceptPressed(0)) {
         if (VoiceLetterMenu_HasNames(arg0)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            *(s32 *)(arg0 + 0x2944) = 1;
+            ((VoiceLetterMenu *)arg0)->unk2944 = 1;
             VoiceLetterMenu_OpenLetter(arg0);
             VoiceLetterMenu_RefreshStep(arg0);
         } else {
@@ -551,11 +553,11 @@ extern "C" void VoiceLetterMenu_UpdateLetters(void *a) {
             Screen_SetState(arg0, 7);
         }
     } else if (Input_IsPreviousTabPressed(0)) {
-        if (VoicePreview_ChooseMain(arg0 + 0x2ECC)) {
+        if (VoicePreview_ChooseMain(((VoiceLetterMenu *)arg0)->obj2ECC)) {
             VoiceLetterMenu_PlayVoice(arg0);
         }
     } else if (Input_IsNextTabPressed(0)) {
-        if (VoicePreview_ChooseColor(arg0 + 0x2ECC)) {
+        if (VoicePreview_ChooseColor(((VoiceLetterMenu *)arg0)->obj2ECC)) {
             VoiceLetterMenu_PlayVoice(arg0);
         }
     } else if (Input_IsLeftPressed(0)) {
@@ -587,18 +589,18 @@ void VoiceLetterMenu_UpdateList(void *a) {
     if (Input_IsAcceptPressed(0)) {
         VoiceLetterMenu_ChooseName(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        VoicePreview_Reset(arg0 + 0x2ECC);
+        VoicePreview_Reset(((VoiceLetterMenu *)arg0)->obj2ECC);
     } else if (Input_IsCancelPressed(0)) {
-        *(s32 *)(arg0 + 0x2944) = 0;
+        ((VoiceLetterMenu *)arg0)->unk2944 = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
         VoiceLetterMenu_RefreshStep(arg0);
-        VoicePreview_Reset(arg0 + 0x2ECC);
+        VoicePreview_Reset(((VoiceLetterMenu *)arg0)->obj2ECC);
     } else if (Input_IsPreviousTabPressed(0)) {
-        if (VoicePreview_ChooseMain(arg0 + 0x2ECC)) {
+        if (VoicePreview_ChooseMain(((VoiceLetterMenu *)arg0)->obj2ECC)) {
             VoiceLetterMenu_PlayVoice(arg0);
         }
     } else if (Input_IsNextTabPressed(0)) {
-        if (VoicePreview_ChooseColor(arg0 + 0x2ECC)) {
+        if (VoicePreview_ChooseColor(((VoiceLetterMenu *)arg0)->obj2ECC)) {
             VoiceLetterMenu_PlayVoice(arg0);
         }
     } else if (Input_IsUpPressed(0)) {
@@ -613,7 +615,7 @@ void VoiceLetterMenu_UpdateList(void *a) {
     if (done) {
         VoiceLetterMenu_RefreshStep(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        VoicePreview_Reset(arg0 + 0x2ECC);
+        VoicePreview_Reset(((VoiceLetterMenu *)arg0)->obj2ECC);
     }
 }
 
@@ -657,15 +659,15 @@ s32 VoiceLetterMenu_MoveDown(u8 *arg0) {
 #pragma cplusplus on
 /* Asks whether to keep the chosen player's recorded name and saves it with yes. */
 extern "C" void VoiceLetterMenu_Confirm(u8 *arg0) {
-    (*(VObj2777 **)(arg0 + 0x2FE0))->vf10(1);
+    ((VObj2777 *)((VoiceLetterMenu *)arg0)->yesNoWindow)->vf10(1);
     if (YesNoWindow_IsWaiting(((VoiceLetterMenu *)arg0)->yesNoWindow) == 0) {
         if (YesNoWindow_ReadAnswer(((VoiceLetterMenu *)arg0)->yesNoWindow) != 0) {
             if (((VObj270154 *)arg0)->vfB8(0) != 0) {
-                **(s32 **)(arg0 + 0x2940) = ((s32 (*)(void *))VoiceLetterMenu_GetCursorKey)(arg0);
+                *((VoiceLetterMenu *)arg0)->unk2940 = ((s32 (*)(void *))VoiceLetterMenu_GetCursorKey)(arg0);
                 ((VoiceLetterMenu *)arg0)->unk293C = 1;
                 Screen_SetState(arg0, 7);
             }
-            (*(VObj27386C **)(arg0 + 0x2AD4))->vf40(Voice_GetPlayerNameText((s32)VoiceLetterMenu_GetCursorIndex(arg0)));
+            ((VObj27386C *)((VoiceLetterMenu *)arg0)->unk2AD4)->vf40(Voice_GetPlayerNameText((s32)VoiceLetterMenu_GetCursorIndex(arg0)));
         } else {
             Pair272E88 tmp;
             ((VoiceLetterMenu *)arg0)->unk2944 = 1;
@@ -674,7 +676,7 @@ extern "C" void VoiceLetterMenu_Confirm(u8 *arg0) {
             u16 *src = (u16 *)noText2722;
             tmp.a[0] = *src++;
             tmp.a[1] = *src;
-            (*(VObj270154b **)(arg0 + 0x2AD8))->vf40(&tmp);
+            ((VObj270154b *)((VoiceLetterMenu *)arg0)->unk2AD8)->vf40(&tmp);
         }
     }
 }
@@ -698,12 +700,12 @@ void VoiceLetterMenu_OpenLetter(u8 *arg0) {
 /* Takes the name under the cursor and opens the question to keep it. */
 extern "C" void VoiceLetterMenu_ChooseName(u8 *arg0) {
     VoiceLetterMenu *self = (VoiceLetterMenu *)arg0;
-    (*(VObj2777 **)((u8 *)self + 0x2FE0))->vf10(0);
+    ((VObj2777 *)self->yesNoWindow)->vf10(0);
     YesNoWindow_Open(self->yesNoWindow, 0, 0);
     self->unk2944 = 2;
     VoiceLetterMenu_RefreshStep((u8 *)self);
     StretchFrame_SetStill(self->stretchFrame, 1);
-    (*(VObj27386C **)((u8 *)self + 0x2AD8))->vf40(Voice_GetPlayerNameText((s32)VoiceLetterMenu_GetCursorIndex((u8 *)self)));
+    ((VObj27386C *)self->unk2AD8)->vf40(Voice_GetPlayerNameText((s32)VoiceLetterMenu_GetCursorIndex((u8 *)self)));
 }
 #pragma cplusplus reset
 
@@ -733,64 +735,64 @@ void VoiceLetterMenu_BuildParts(void * self__) {
     self = self_;
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, FILE_env_voice, 0x40005AD0);
-    *(void **)(self + 0x29BC) = Screen_CreatePanel(Screen_GetLayer(self, 0xC), 0);
-    Pane_SetRoot(*(void **)(self + 0x29BC), 0);
-    (*(V2730C8 **)(self + 0x29BC))->v3C(484.0f, 82.0f);
-    Pane_SetPosXY(*(void **)(self + 0x29BC), pos[0], pos[1]);
-    Panel_SetPalette(*(void **)(self + 0x29BC), 3);
-    *(void **)(self + 0x29CC) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x29CC), FILE_env_voice, 0x40006624);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), FILE_env_voice, 0x40006868);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), FILE_env_voice, sheetTexA);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), FILE_env_voice, sheetTexB);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), FILE_env_voice, sheetTexC);
+    ((VoiceLetterMenu *)self)->unk29BC = Screen_CreatePanel(Screen_GetLayer(self, 0xC), 0);
+    Pane_SetRoot(((VoiceLetterMenu *)self)->unk29BC, 0);
+    ((V2730C8 *)((VoiceLetterMenu *)self)->unk29BC)->v3C(484.0f, 82.0f);
+    Pane_SetPosXY(((VoiceLetterMenu *)self)->unk29BC, pos[0], pos[1]);
+    Panel_SetPalette(((VoiceLetterMenu *)self)->unk29BC, 3);
+    ((VoiceLetterMenu *)self)->unk29CC = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((VoiceLetterMenu *)self)->unk29CC, FILE_env_voice, 0x40006624);
+    SurfBuilder_AddFromFile(((VoiceLetterMenu *)self)->unk29CC, FILE_env_voice, 0x40006868);
+    SurfBuilder_AddFromFile(((VoiceLetterMenu *)self)->unk29CC, FILE_env_voice, sheetTexA);
+    SurfBuilder_AddFromFile(((VoiceLetterMenu *)self)->unk29CC, FILE_env_voice, sheetTexB);
+    SurfBuilder_AddFromFile(((VoiceLetterMenu *)self)->unk29CC, FILE_env_voice, sheetTexC);
     {
-        s32 k = Voice_GetNameList(**(s32 **)(self + 0x2940));
+        s32 k = Voice_GetNameList(*((VoiceLetterMenu *)self)->unk2940);
         if (k == 1) {
-            SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), FILE_env_voice, sheetTexKind1);
+            SurfBuilder_AddFromFile(((VoiceLetterMenu *)self)->unk29CC, FILE_env_voice, sheetTexKind1);
         } else if (k == 2) {
-            SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), FILE_env_voice, sheetTexKind2);
+            SurfBuilder_AddFromFile(((VoiceLetterMenu *)self)->unk29CC, FILE_env_voice, sheetTexKind2);
         }
     }
-    Screen_AttachNode(self + 0x29D0, Screen_GetLayer(self, 0xC));
-    Pane_SetRoot(self + 0x29D0, 0);
-    Picture_SetData(self + 0x29D0, SurfBuilder_Build(*(void **)(self + 0x29CC), 1));
+    Screen_AttachNode(((VoiceLetterMenu *)self)->obj29D0, Screen_GetLayer(self, 0xC));
+    Pane_SetRoot(((VoiceLetterMenu *)self)->obj29D0, 0);
+    Picture_SetData(((VoiceLetterMenu *)self)->obj29D0, SurfBuilder_Build(((VoiceLetterMenu *)self)->unk29CC, 1));
     Layout_LoadPoint(pos, FILE_env_voice, 0x40005AD8);
-    *(void **)(self + 0x29C0) = Screen_CreatePanel(Screen_GetLayer(self, 3), 0);
-    Pane_SetRoot(*(void **)(self + 0x29C0), 0);
-    (*(V2730C8 **)(self + 0x29C0))->v3C(145.0f, 85.0f);
-    Pane_SetPosXY(*(void **)(self + 0x29C0), pos[0], pos[1]);
+    ((VoiceLetterMenu *)self)->unk29C0 = Screen_CreatePanel(Screen_GetLayer(self, 3), 0);
+    Pane_SetRoot(((VoiceLetterMenu *)self)->unk29C0, 0);
+    ((V2730C8 *)((VoiceLetterMenu *)self)->unk29C0)->v3C(145.0f, 85.0f);
+    Pane_SetPosXY(((VoiceLetterMenu *)self)->unk29C0, pos[0], pos[1]);
     Layout_LoadPoint(pos, FILE_env_voice, 0x40005AD4);
-    *(void **)(self + 0x29C4) = Screen_CreatePanel(Screen_GetLayer(self, 2), 0);
-    Pane_SetRoot(*(void **)(self + 0x29C4), 0);
-    (*(V2730C8 **)(self + 0x29C4))->v3C(337.0f, 170.0f);
-    Pane_SetPosXY(*(void **)(self + 0x29C4), pos[0], pos[1]);
+    ((VoiceLetterMenu *)self)->unk29C4 = Screen_CreatePanel(Screen_GetLayer(self, 2), 0);
+    Pane_SetRoot(((VoiceLetterMenu *)self)->unk29C4, 0);
+    ((V2730C8 *)((VoiceLetterMenu *)self)->unk29C4)->v3C(337.0f, 170.0f);
+    Pane_SetPosXY(((VoiceLetterMenu *)self)->unk29C4, pos[0], pos[1]);
     Layout_LoadPoint(pos, FILE_env_voice, 0x40005AE4);
-    *(void **)(self + 0x29C8) = Screen_CreatePanel(Screen_GetLayer(self, 2), 1);
-    Pane_SetRoot(*(void **)(self + 0x29C8), 0);
-    (*(V2730C8 **)(self + 0x29C8))->v3C(325.0f, 158.0f);
-    Pane_SetPosXY(*(void **)(self + 0x29C8), pos[0], pos[1]);
+    ((VoiceLetterMenu *)self)->unk29C8 = Screen_CreatePanel(Screen_GetLayer(self, 2), 1);
+    Pane_SetRoot(((VoiceLetterMenu *)self)->unk29C8, 0);
+    ((V2730C8 *)((VoiceLetterMenu *)self)->unk29C8)->v3C(325.0f, 158.0f);
+    Pane_SetPosXY(((VoiceLetterMenu *)self)->unk29C8, pos[0], pos[1]);
     Screen_AddTitle(self, FILE_env_voice, 0x40006DF0);
     Screen_AddPicture(self, FILE_env_voice, 0x40027BFC, 0xA);
     Layout_LoadPoint(pos, FILE_env_voice, 0x400000F8);
-    *(void **)(self + 0x2AD0) = HelpBox_New(Screen_GetLayer(self, 4), 0x100, 0x30);
-    Pane_SetRoot(*(void **)(self + 0x2AD0), 0);
-    Pane_SetPosXY(*(void **)(self + 0x2AD0), pos[0], pos[1]);
-    HelpBox_SetLines(*(void **)(self + 0x2AD0), 2);
+    ((VoiceLetterMenu *)self)->unk2AD0 = HelpBox_New(Screen_GetLayer(self, 4), 0x100, 0x30);
+    Pane_SetRoot(((VoiceLetterMenu *)self)->unk2AD0, 0);
+    Pane_SetPosXY(((VoiceLetterMenu *)self)->unk2AD0, pos[0], pos[1]);
+    HelpBox_SetLines(((VoiceLetterMenu *)self)->unk2AD0, 2);
     Layout_LoadPoint(pos, FILE_env_voice, 0x40005B04);
-    *(void **)(self + 0x2AD4) = Label_Add(Screen_GetLayer(self, 0xC), (void *)0x20, (void *)(u16)lbl_1_rodata_14CE8);
-    Pane_SetRoot(*(void **)(self + 0x2AD4), 0);
-    Pane_SetPosXY(*(void **)(self + 0x2AD4), pos[0], pos[1]);
+    ((VoiceLetterMenu *)self)->unk2AD4 = Label_Add(Screen_GetLayer(self, 0xC), (void *)0x20, (void *)(u16)lbl_1_rodata_14CE8);
+    Pane_SetRoot(((VoiceLetterMenu *)self)->unk2AD4, 0);
+    Pane_SetPosXY(((VoiceLetterMenu *)self)->unk2AD4, pos[0], pos[1]);
     Layout_LoadPoint(pos, FILE_env_voice, 0x40005B0C);
-    *(void **)(self + 0x2AD8) = Label_Add(Screen_GetLayer(self, 0xC), (void *)0x20, (void *)(u16)lbl_1_rodata_14CE8);
-    Pane_SetRoot(*(void **)(self + 0x2AD8), 0);
-    Pane_SetPosXY(*(void **)(self + 0x2AD8), pos[0], pos[1]);
+    ((VoiceLetterMenu *)self)->unk2AD8 = Label_Add(Screen_GetLayer(self, 0xC), (void *)0x20, (void *)(u16)lbl_1_rodata_14CE8);
+    Pane_SetRoot(((VoiceLetterMenu *)self)->unk2AD8, 0);
+    Pane_SetPosXY(((VoiceLetterMenu *)self)->unk2AD8, pos[0], pos[1]);
     VoiceLetterMenu_BuildLetters(self);
     VoiceLetterMenu_BuildList(self);
     VoiceLetterMenu_BuildQuestion(self);
-    *(void **)(self + 0x2948) = StretchFrame_New(Screen_GetLayer(self, 0xD), 1);
-    Pane_SetRoot(*(void **)(self + 0x2948), 0);
-    (*(V2730C8 **)(self + 0x2948))->v10(0);
+    ((VoiceLetterMenu *)self)->stretchFrame = StretchFrame_New(Screen_GetLayer(self, 0xD), 1);
+    Pane_SetRoot(((VoiceLetterMenu *)self)->stretchFrame, 0);
+    ((V2730C8 *)((VoiceLetterMenu *)self)->stretchFrame)->v10(0);
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -799,16 +801,16 @@ void VoiceLetterMenu_BuildParts(void * self__) {
 /* Shows the recorded name the player has now, before choosing a letter. */
 extern "C" void VoiceLetterMenu_DrawCurrentName(void *p0) {
     u8 *arg0 = (u8 *)p0;
-    void *p = Voice_GetNameText(**(s32 **)(arg0 + 0x2940));
+    void *p = Voice_GetNameText(*((VoiceLetterMenu *)arg0)->unk2940);
     if (p != 0) {
-        (*(VObj2777 **)(arg0 + 0x2AD4))->vf10(1);
-        (*(VObj270154b **)(arg0 + 0x2AD4))->vf40(p);
+        ((VObj2777 *)((VoiceLetterMenu *)arg0)->unk2AD4)->vf10(1);
+        ((VObj270154b *)((VoiceLetterMenu *)arg0)->unk2AD4)->vf40(p);
     } else {
-        (*(VObj2777 **)(arg0 + 0x2AD4))->vf10(0);
+        ((VObj2777 *)((VoiceLetterMenu *)arg0)->unk2AD4)->vf10(0);
     }
-    ((VObj2777 *)(arg0 + 0x2AE0))->vf10(1);
-    ((VObj2777 *)(arg0 + 0x2CE0))->vf10(0);
-    ((VObj2777 *)(arg0 + 0x2F00))->vf10(0);
+    ((VObj2777 *)(((VoiceLetterMenu *)arg0)->obj2AE0))->vf10(1);
+    ((VObj2777 *)(((VoiceLetterMenu *)arg0)->obj2CE0))->vf10(0);
+    ((VObj2777 *)(((VoiceLetterMenu *)arg0)->obj2F00))->vf10(0);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -824,33 +826,33 @@ extern "C" void VoiceLetterMenu_RefreshStep(void *arg0) {
     u8 *self = (u8 *)arg0;
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    ((V2735C0 *)(self + 0x2AE0))->v10(0);
-    ((V2735C0 *)(self + 0x2CE0))->v10(0);
-    ((V2735C0 *)(self + 0x2F00))->v10(0);
-    (*(V2735C0 **)(self + 0x2948))->v10(0);
-    switch (*(s32 *)(self + 0x2944)) {
+    ((V2735C0 *)(((VoiceLetterMenu *)self)->obj2AE0))->v10(0);
+    ((V2735C0 *)(((VoiceLetterMenu *)self)->obj2CE0))->v10(0);
+    ((V2735C0 *)(((VoiceLetterMenu *)self)->obj2F00))->v10(0);
+    ((V2735C0 *)((VoiceLetterMenu *)self)->stretchFrame)->v10(0);
+    switch (((VoiceLetterMenu *)self)->unk2944) {
     case 0:
-        ((V2735C0 *)(self + 0x2AE0))->v10(1);
+        ((V2735C0 *)(((VoiceLetterMenu *)self)->obj2AE0))->v10(1);
         Layout_LoadPoint(pos, FILE_env_voice, tilePos2722);
-        (*(V2735C0 **)(self + 0x2948))->v10(1);
-        StretchFrame_SetSize(*(void **)(self + 0x2948), 33.0f, 38.0f);
-        Pane_SetPosXY(*(void **)(self + 0x2948), -5.0f + pos[0] + (f32)(*(s32 *)(self + 0x2CD0) * 0x19), -5.0f + pos[1] + (f32)(*(s32 *)(self + 0x2CD4) * 0x1E));
-        HelpBox_SetText(*(void **)(self + 0x2AD0), VoiceMenu_GetHelpText(4));
+        ((V2735C0 *)((VoiceLetterMenu *)self)->stretchFrame)->v10(1);
+        StretchFrame_SetSize(((VoiceLetterMenu *)self)->stretchFrame, 33.0f, 38.0f);
+        Pane_SetPosXY(((VoiceLetterMenu *)self)->stretchFrame, -5.0f + pos[0] + (f32)(((VoiceLetterMenu *)self)->unk2CD0 * 0x19), -5.0f + pos[1] + (f32)(((VoiceLetterMenu *)self)->unk2CD4 * 0x1E));
+        HelpBox_SetText(((VoiceLetterMenu *)self)->unk2AD0, VoiceMenu_GetHelpText(4));
         break;
     case 1:
-        ((V2735C0 *)(self + 0x2CE0))->v10(1);
+        ((V2735C0 *)(((VoiceLetterMenu *)self)->obj2CE0))->v10(1);
         VoiceLetterMenu_DrawList(self);
         Layout_LoadPoint(pos, FILE_env_voice, 0x40005AFC);
-        (*(V2735C0 **)(self + 0x2948))->v10(1);
-        StretchFrame_SetSize(*(void **)(self + 0x2948), 300.0f, 36.0f);
-        Pane_SetPosXY(*(void **)(self + 0x2948), -3.0f + pos[0], -3.0f + pos[1] + (f32)(*(s32 *)(self + 0x2EC4) * 0x1E));
-        ScrollBar_SetPosition(*(void **)(self + 0x294C), *(s32 *)(self + 0x2EC8) + 4, 1);
-        HelpBox_SetText(*(void **)(self + 0x2AD0), VoiceMenu_GetHelpText(5));
+        ((V2735C0 *)((VoiceLetterMenu *)self)->stretchFrame)->v10(1);
+        StretchFrame_SetSize(((VoiceLetterMenu *)self)->stretchFrame, 300.0f, 36.0f);
+        Pane_SetPosXY(((VoiceLetterMenu *)self)->stretchFrame, -3.0f + pos[0], -3.0f + pos[1] + (f32)(((VoiceLetterMenu *)self)->unk2EC4 * 0x1E));
+        ScrollBar_SetPosition(((VoiceLetterMenu *)self)->unk294C, ((VoiceLetterMenu *)self)->unk2EC8 + 4, 1);
+        HelpBox_SetText(((VoiceLetterMenu *)self)->unk2AD0, VoiceMenu_GetHelpText(5));
         break;
     case 2: {
-        ((V2735C0 *)(self + 0x2F00))->v10(1);
+        ((V2735C0 *)(((VoiceLetterMenu *)self)->obj2F00))->v10(1);
         P2735C0 p = lbl_1_rodata_2204C;
-        HelpBox_SetText(*(void **)(self + 0x2AD0), &p);
+        HelpBox_SetText(((VoiceLetterMenu *)self)->unk2AD0, &p);
         break;
     }
     }
@@ -883,8 +885,8 @@ extern "C" void VoiceLetterMenu_BuildLetters(u8 *self) {
     s32 i;
 
     Math_ClearVec4(&pos);
-    Screen_AttachNode(self + 0x2ae0, (Screen_GetLayer)(self, 9));
-    Pane_SetRoot(self + 0x2ae0, 0);
+    Screen_AttachNode(((VoiceLetterMenu *)self)->obj2AE0, (Screen_GetLayer)(self, 9));
+    Pane_SetRoot(((VoiceLetterMenu *)self)->obj2AE0, 0);
     Layout_LoadPoint(&pos, FILE_env_voice, tilePos2722);
     ((VoiceLetterMenu *)self)->unk2CC0 = ((void *(*)(s32))SurfBuilder_Create)(0x40);
     for (i = 0; i < 3; i++) {
@@ -899,9 +901,9 @@ extern "C" void VoiceLetterMenu_BuildLetters(u8 *self) {
             }
         }
     }
-    Screen_AttachNode(self + 0x2bc0, self + 0x2ae0);
-    Pane_SetRoot(self + 0x2bc0, 0);
-    ((void (*)(void *, void *))Picture_SetData)(self + 0x2bc0, ((void *(*)(void *, s32))SurfBuilder_Build)(((VoiceLetterMenu *)self)->unk2CC0, 1));
+    Screen_AttachNode(((VoiceLetterMenu *)self)->obj2BC0, ((VoiceLetterMenu *)self)->obj2AE0);
+    Pane_SetRoot(((VoiceLetterMenu *)self)->obj2BC0, 0);
+    ((void (*)(void *, void *))Picture_SetData)(((VoiceLetterMenu *)self)->obj2BC0, ((void *(*)(void *, s32))SurfBuilder_Build)(((VoiceLetterMenu *)self)->unk2CC0, 1));
     for (i = 0; i < 3; i++) {
         T2738DC buf = lbl_1_rodata_22070;
         ((void (*)(void *, const void *))Text_Copy)(&buf, keyRows2722[i]);
@@ -919,19 +921,19 @@ extern "C" void VoiceLetterMenu_BuildLetters(u8 *self) {
             }
         }
 
-        ((S2738DC *)self)->o[i] = (O2738DC *)((void *(*)(void *, s32, s32, s32, s32))BigText_Add)(self + 0x2ae0, 0x80, 9, 0, 0);
-        Pane_SetRoot(((S2738DC *)self)->o[i], 0);
-        ((void (*)(void *, s32))BigText_SetLetterWidth)(((S2738DC *)self)->o[i], 0x17);
-        ((void (*)(void *, s32))Text_SetLetterSpacing)(((S2738DC *)self)->o[i], 2);
-        Pane_SetPosXY(((S2738DC *)self)->o[i], pos.x, pos.y + (i * 30));
-        ((S2738DC *)self)->o[i]->m40(&buf);
+        *(O2738DC **)&((VoiceLetterMenu *)self)->unk2CC4[i] = (O2738DC *)((void *(*)(void *, s32, s32, s32, s32))BigText_Add)(((VoiceLetterMenu *)self)->obj2AE0, 0x80, 9, 0, 0);
+        Pane_SetRoot(((O2738DC *)((VoiceLetterMenu *)self)->unk2CC4[i]), 0);
+        ((void (*)(void *, s32))BigText_SetLetterWidth)(((O2738DC *)((VoiceLetterMenu *)self)->unk2CC4[i]), 0x17);
+        ((void (*)(void *, s32))Text_SetLetterSpacing)(((O2738DC *)((VoiceLetterMenu *)self)->unk2CC4[i]), 2);
+        Pane_SetPosXY(((O2738DC *)((VoiceLetterMenu *)self)->unk2CC4[i]), pos.x, pos.y + (i * 30));
+        ((O2738DC *)((VoiceLetterMenu *)self)->unk2CC4[i])->m40(&buf);
     }
 }
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
 
 void BigText_SetLetterWidth(void *p, s16 v) {
-    *(s16 *)((u8 *)p + 0x1AA) = v;
+    ((BigText *)p)->letterWidth = v;
 }
 #pragma cplusplus on
 struct O273C38 { virtual void p08(); virtual void p0C(); virtual void p10(); virtual void p14(); virtual void p18(); virtual void p1C(); virtual void p20(); virtual void p24(); virtual void p28(); virtual void p2C(); virtual void p30(); virtual void p34(); virtual void p38(); virtual void p3C(); virtual void m40(void *); };
@@ -954,28 +956,28 @@ extern "C" void VoiceLetterMenu_BuildList(u8 *self) {
     Math_ClearVec4(&a);
     V273C38 b;
     Math_ClearVec4(&b);
-    Screen_AttachNode(self + 0x2ce0, (Screen_GetLayer)(self, 9));
-    Pane_SetRoot(self + 0x2ce0, 0);
+    Screen_AttachNode(((VoiceLetterMenu *)self)->obj2CE0, (Screen_GetLayer)(self, 9));
+    Pane_SetRoot(((VoiceLetterMenu *)self)->obj2CE0, 0);
     ((VoiceLetterMenu *)self)->unk2EC0 = ((void *(*)(s32))SurfBuilder_Create)(0x40);
-    Screen_AttachNode(self + 0x2dc0, self + 0x2ce0);
-    Pane_SetRoot(self + 0x2dc0, 0);
+    Screen_AttachNode(((VoiceLetterMenu *)self)->obj2DC0, ((VoiceLetterMenu *)self)->obj2CE0);
+    Pane_SetRoot(((VoiceLetterMenu *)self)->obj2DC0, 0);
     Layout_LoadPoint(&a, FILE_env_voice, 0x40005b10);
     Layout_LoadPoint(&b, FILE_env_voice, 0x40005afc);
     for (s32 i = 0; i < 5; i++) {
-        ((S273C38 *)self)->o[i] = (O273C38 *)((void *(*)(void *, s32, u16))Label_Add)(self + 0x2ce0, 0x80, lbl_1_rodata_14CE8);
-        Pane_SetRoot(((S273C38 *)self)->o[i], 0);
-        Pane_SetPosXY(((S273C38 *)self)->o[i], a.x, a.y + (i * 30));
+        *(O273C38 **)&((VoiceLetterMenu *)self)->unk2EE0[i] = (O273C38 *)((void *(*)(void *, s32, u16))Label_Add)(((VoiceLetterMenu *)self)->obj2CE0, 0x80, lbl_1_rodata_14CE8);
+        Pane_SetRoot(((O273C38 *)((VoiceLetterMenu *)self)->unk2EE0[i]), 0);
+        Pane_SetPosXY(((O273C38 *)((VoiceLetterMenu *)self)->unk2EE0[i]), a.x, a.y + (i * 30));
         T273C38 buf = lbl_1_rodata_22088;
-        ((S273C38 *)self)->o[i]->m40(&buf);
+        ((O273C38 *)((VoiceLetterMenu *)self)->unk2EE0[i])->m40(&buf);
         addPart273C38(((VoiceLetterMenu *)self)->unk2EC0, FILE_env_voice, 0x4000682c, b.x, b.y + (i * 30));
     }
-    ((void (*)(void *, void *))Picture_SetData)(self + 0x2dc0, ((void *(*)(void *, s32))SurfBuilder_Build)(((VoiceLetterMenu *)self)->unk2EC0, 1));
+    ((void (*)(void *, void *))Picture_SetData)(((VoiceLetterMenu *)self)->obj2DC0, ((void *(*)(void *, s32))SurfBuilder_Build)(((VoiceLetterMenu *)self)->unk2EC0, 1));
     V273C38 c, d;
     Math_ClearVec4(&c);
     Math_ClearVec4(&d);
     Layout_LoadPoint(&c, FILE_env_voice, 0x40005af0);
     Layout_LoadPoint(&d, FILE_env_voice, 0x40005af4);
-    ((VoiceLetterMenu *)self)->unk294C = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, s32, f32))ScrollBar_Add)(self, self + 0x2ce0, (s32)((u32 (*)(void *))VoiceLetterMenu_CountNames)(self), 5, 4, (s32)(d.y - c.y), 0, 0, 0.125f);
+    ((VoiceLetterMenu *)self)->unk294C = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, s32, f32))ScrollBar_Add)(self, ((VoiceLetterMenu *)self)->obj2CE0, (s32)((u32 (*)(void *))VoiceLetterMenu_CountNames)(self), 5, 4, (s32)(d.y - c.y), 0, 0, 0.125f);
     Pane_SetRoot(((void *(*)(void *))fn_1_10D1C)(((VoiceLetterMenu *)self)->unk294C), 0);
     ((void (*)(void *, f32, f32))ScrollBar_SetPos)(((VoiceLetterMenu *)self)->unk294C, c.x, c.y);
 }
@@ -989,10 +991,10 @@ void VoiceLetterMenu_BuildQuestion(u8 *arg0) {
     VoiceLetterMenu *self = (VoiceLetterMenu *)arg0;
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Screen_AttachNode((u8 *)self + 0x2F00, Screen_GetLayer((u8 *)self, 9));
-    Pane_SetRoot((u8 *)self + 0x2F00, 0);
+    Screen_AttachNode(self->obj2F00, Screen_GetLayer((u8 *)self, 9));
+    Pane_SetRoot(self->obj2F00, 0);
     Layout_LoadPoint(pos, FILE_env_voice, 0x40005AE4);
-    self->yesNoWindow = YesNoWindow_Add((u8 *)self + 0x2F00, 0, 1, 0, 0);
+    self->yesNoWindow = YesNoWindow_Add(self->obj2F00, 0, 1, 0, 0);
     fn_1_4C488(self->yesNoWindow, 0);
     YesNoWindow_SetPictureFromFile(self->yesNoWindow, FILE_env_voice, iconTex2722, 1, 0x19);
     YesNoWindow_SetBoxSize(self->yesNoWindow, 0x145, 0x9E);
@@ -1069,10 +1071,10 @@ void VoiceLetterMenu_PlayVoice(u8 *arg0) {
     if (((VoiceLetterMenu *)arg0)->unk2944 == 1) {
         x = ((void *(*)(void))VoiceLetterMenu_GetCursorKey)();
     } else {
-        x = **(void ***)(arg0 + 0x2940);
+        x = *(void **)((VoiceLetterMenu *)arg0)->unk2940;
     }
     if (Voice_IsSet((s32)x) != 0) {
-        VoicePreview_Play(arg0 + 0x2ECC, x);
+        VoicePreview_Play(((VoiceLetterMenu *)arg0)->obj2ECC, x);
     }
 }
 

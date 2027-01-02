@@ -1,5 +1,8 @@
 /* HeadToHeadMenu and StandingsNumber. Code from 0x54E640 to 0x550678 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/screen_types.h"
+#include "game/ui/window_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/file/surf_builder.h"
@@ -28,10 +31,10 @@
 #include "game/season/menu/season_player_edit.h"
 #include "game/season/ui/row_widgets.h"
 
-/* Head To Head Menu: 0x4820 bytes. */
+/* 0x4820 bytes */
 typedef struct HeadToHeadMenu {
-    /* 0000 */ u8 pad0[0x2B98];
-    /* 2B98 */ u8 obj2B98[0x14];
+    /* 0000 */ SeasonScreen season;
+    /* 2B98 */ u8 pad2B98[0x14];
     /* 2BAC */ s32 unk2BAC;
     /* 2BB0 */ s32 unk2BB0;
     /* 2BB4 */ s32 unk2BB4;
@@ -40,9 +43,9 @@ typedef struct HeadToHeadMenu {
     /* 2BC0 */ s32 unk2BC0;
     /* 2BC4 */ u8 pad2BC4[0xC];
     /* 2BD0 */ u8 obj2BD0[0x40];
-    /* 2C10 */ u8 obj2C10[0x10];
-    /* 2C20 */ u8 obj2C20[0x10];
-    /* 2C30 */ u8 obj2C30[0x10];
+    /* 2C10 */ u8 obj2C10[16];
+    /* 2C20 */ u8 obj2C20[16];
+    /* 2C30 */ u8 obj2C30[16];
     /* 2C40 */ u8 obj2C40[0x40];
     /* 2C80 */ void *unk2C80;
     /* 2C84 */ u8 pad2C84[0x8];
@@ -51,16 +54,16 @@ typedef struct HeadToHeadMenu {
     /* 385C */ u8 obj385C[0x5E8];
     /* 3E44 */ u8 obj3E44[0xA8];
     /* 3EEC */ u8 obj3EEC[0x150];
-    /* 403C */ u8 obj403C[0x1C];
-    /* 4058 */ u8 obj4058[0x1C];
+    /* 403C */ u8 obj403C[28];
+    /* 4058 */ u8 obj4058[28];
     /* 4074 */ void *unk4074;
     /* 4078 */ u8 obj4078[0xA8];
     /* 4120 */ u8 obj4120[0x30];
     /* 4150 */ u8 obj4150[0x5E8];
     /* 4738 */ u8 obj4738[0xA8];
-    /* 47E0 */ u8 obj47E0[0x4];
-    /* 47E4 */ u8 pad47E4[0x3C];
+    /* 47E0 */ u8 obj47E0[0x40];
 } HeadToHeadMenu;
+
 extern void *PlayerTable_GetById(u16);
 
 #define HAVE_S549738
@@ -89,29 +92,29 @@ static inline void *L542CA4_Deref(L542CA4_Iter *it) {
 static inline void *L542CA4_Back(void *self) {
     L542CA4_Iter it;
     L542CA4_Iter *p;
-    u32 size = *(u32 *)((char *)self + 0xDC + 4);
+    u32 size = ((Window *)self)->unkE0;
     if (size == 0) {
         it.idx = size;
-        it.list = (char *)self + 0xDC;
+        it.list = ((Window *)self)->objDC;
         p = &it;
     } else {
         it.idx = size - 1;
-        it.list = (char *)self + 0xDC;
+        it.list = ((Window *)self)->objDC;
         p = &it;
     }
     return L542CA4_Deref(p);
 }
 static inline int L542CA4_Empty(void *self) {
-    return M2C_FIELD(self, s32 *, 0xE0) == 0;
+    return (s32)((Window *)self)->unkE0 == 0;
 }
 static inline void *L542CA4_Get(void *self) {
     void *obj;
-    if (M2C_FIELD(self, u8 *, 0x43C) != 0) {
+    if (((Window *)self)->immediateDraw != 0) {
         return SurfBuilder_Create(0x40);
     }
     if (L542CA4_Empty(self)) {
         obj = SurfBuilder_Create(0x40);
-        M2C_FIELD(self, u8 *, 0x43D) = 1;
+        ((Window *)self)->unk43D = 1;
         return obj;
     }
     return L542CA4_Back(self);
@@ -129,14 +132,14 @@ static inline void *L543C28_Deref(L542CA4_Iter *it) {
 static inline void *L543C28_Back(void *self) {
     L542CA4_Iter *p;
     L542CA4_Iter it;
-    u32 size = *(u32 *)((char *)self + 0xDC + 4);
+    u32 size = ((Window *)self)->unkE0;
     if (size == 0) {
         it.idx = size;
-        it.list = (char *)self + 0xDC;
+        it.list = ((Window *)self)->objDC;
         p = &it;
     } else {
         it.idx = size - 1;
-        it.list = (char *)self + 0xDC;
+        it.list = ((Window *)self)->objDC;
         p = &it;
     }
     return L543C28_Deref(p);
@@ -149,22 +152,22 @@ static inline void *L543C28_Get(void *self) {
     L542CA4_Iter it;
     L542CA4_Iter *p;
     u32 size;
-    if (M2C_FIELD(self, u8 *, 0x43C) != 0) {
+    if (((Window *)self)->immediateDraw != 0) {
         return SurfBuilder_Create(0x40);
     }
     if (L542CA4_Empty(self)) {
         obj = SurfBuilder_Create(0x40);
-        M2C_FIELD(self, u8 *, 0x43D) = 1;
+        ((Window *)self)->unk43D = 1;
         return obj;
     }
-    size = *(u32 *)((char *)self + 0xDC + 4);
+    size = ((Window *)self)->unkE0;
     if (size == 0) {
         it.idx = size;
-        it.list = (char *)self + 0xDC;
+        it.list = ((Window *)self)->objDC;
         p = &it;
     } else {
         it.idx = size - 1;
-        it.list = (char *)self + 0xDC;
+        it.list = ((Window *)self)->objDC;
         p = &it;
     }
     return L543C28_Deref(p);
@@ -257,26 +260,26 @@ static inline Q542A8C_It *Q542A8C_Last(u8 *self, Q542A8C_It *tmp) {
 static inline void *L542CA4_Back_542A8C(void *self) {
     L542CA4_Iter it;
     L542CA4_Iter *p;
-    u32 size = *(u32 *)((char *)self + 0xDC + 4);
+    u32 size = ((Window *)self)->unkE0;
     if (size == 0) {
         it.idx = size;
-        it.list = (char *)self + 0xDC;
+        it.list = ((Window *)self)->objDC;
         p = &it;
     } else {
         it.idx = size - 1;
-        it.list = (char *)self + 0xDC;
+        it.list = ((Window *)self)->objDC;
         p = &it;
     }
     return L542CA4_Deref(p);
 }
 static inline void *L542CA4_Get_542A8C(void *self) {
     void *obj;
-    if (M2C_FIELD(self, u8 *, 0x43C) != 0) {
+    if (((Window *)self)->immediateDraw != 0) {
         return SurfBuilder_Create(0x40);
     }
     if (L542CA4_Empty(self)) {
         obj = SurfBuilder_Create(0x40);
-        M2C_FIELD(self, u8 *, 0x43D) = 1;
+        ((Window *)self)->unk43D = 1;
         return obj;
     }
     return L542CA4_Back_542A8C(self);
@@ -566,59 +569,59 @@ extern "C" void HeadToHeadMenu_Release(u8 *self)
     for (i = 0; i < 7; i++) {
         for (j = 0; j < 27; j++) {
             u8 *p = self + i * 0x6C + j * 4;
-            if (*(V54E810 **)(p + 0x2C8C)) {
-                delete *(V54E810 **)(p + 0x2C8C);
-                *(V54E810 **)(p + 0x2C8C) = 0;
+            if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj2C8C))) {
+                delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj2C8C));
+                *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj2C8C)) = 0;
             }
-            if (*(V54E810 **)(p + 0x2F80)) {
-                delete *(V54E810 **)(p + 0x2F80);
-                *(V54E810 **)(p + 0x2F80) = 0;
+            if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj2C8C[756]))) {
+                delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj2C8C[756]));
+                *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj2C8C[756])) = 0;
             }
-            if (*(V54E810 **)(p + 0x3274)) {
-                delete *(V54E810 **)(p + 0x3274);
-                *(V54E810 **)(p + 0x3274) = 0;
+            if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3274))) {
+                delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3274));
+                *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3274)) = 0;
             }
-            if (*(V54E810 **)(p + 0x3568)) {
-                delete *(V54E810 **)(p + 0x3568);
-                *(V54E810 **)(p + 0x3568) = 0;
+            if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3274[756]))) {
+                delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3274[756]));
+                *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3274[756])) = 0;
             }
-            if (*(V54E810 **)(p + 0x385C)) {
-                delete *(V54E810 **)(p + 0x385C);
-                *(V54E810 **)(p + 0x385C) = 0;
+            if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj385C))) {
+                delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj385C));
+                *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj385C)) = 0;
             }
-            if (*(V54E810 **)(p + 0x3B50)) {
-                delete *(V54E810 **)(p + 0x3B50);
-                *(V54E810 **)(p + 0x3B50) = 0;
+            if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj385C[756]))) {
+                delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj385C[756]));
+                *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj385C[756])) = 0;
             }
-            if (*(V54E810 **)(p + 0x4150)) {
-                delete *(V54E810 **)(p + 0x4150);
-                *(V54E810 **)(p + 0x4150) = 0;
+            if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4150))) {
+                delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4150));
+                *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4150)) = 0;
             }
-            if (*(V54E810 **)(p + 0x4444)) {
-                delete *(V54E810 **)(p + 0x4444);
-                *(V54E810 **)(p + 0x4444) = 0;
+            if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4150[756]))) {
+                delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4150[756]));
+                *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4150[756])) = 0;
             }
         }
         for (j = 0; j < 6; j++) {
             u8 *p = self + i * 0x18 + j * 4;
-            if (*(V54E810 **)(p + 0x3EEC)) {
-                delete *(V54E810 **)(p + 0x3EEC);
-                *(V54E810 **)(p + 0x3EEC) = 0;
+            if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3EEC))) {
+                delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3EEC));
+                *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3EEC)) = 0;
             }
-            if (*(V54E810 **)(p + 0x3F94)) {
-                delete *(V54E810 **)(p + 0x3F94);
-                *(V54E810 **)(p + 0x3F94) = 0;
+            if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3EEC[168]))) {
+                delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3EEC[168]));
+                *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3EEC[168])) = 0;
             }
         }
         {
             u8 *p = self + i * 4;
-            if (*(V54E810 **)(p + 0x4058)) {
-                delete *(V54E810 **)(p + 0x4058);
-                *(V54E810 **)(p + 0x4058) = 0;
+            if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4058))) {
+                delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4058));
+                *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4058)) = 0;
             }
-            if (*(V54E810 **)(p + 0x403C)) {
-                delete *(V54E810 **)(p + 0x403C);
-                *(V54E810 **)(p + 0x403C) = 0;
+            if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj403C))) {
+                delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj403C));
+                *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj403C)) = 0;
             }
         }
     }
@@ -628,48 +631,48 @@ extern "C" void HeadToHeadMenu_Release(u8 *self)
     }
     for (j = 0; j < 21; j++) {
         u8 *p = self + j * 4;
-        if (*(V54E810 **)(p + 0x3E44)) {
-            delete *(V54E810 **)(p + 0x3E44);
-            *(V54E810 **)(p + 0x3E44) = 0;
+        if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3E44))) {
+            delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3E44));
+            *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3E44)) = 0;
         }
-        if (*(V54E810 **)(p + 0x3E98)) {
-            delete *(V54E810 **)(p + 0x3E98);
-            *(V54E810 **)(p + 0x3E98) = 0;
+        if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3E44[84]))) {
+            delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3E44[84]));
+            *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj3E44[84])) = 0;
         }
-        if (*(V54E810 **)(p + 0x4078)) {
-            delete *(V54E810 **)(p + 0x4078);
-            *(V54E810 **)(p + 0x4078) = 0;
+        if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4078))) {
+            delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4078));
+            *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4078)) = 0;
         }
-        if (*(V54E810 **)(p + 0x40CC)) {
-            delete *(V54E810 **)(p + 0x40CC);
-            *(V54E810 **)(p + 0x40CC) = 0;
+        if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4078[84]))) {
+            delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4078[84]));
+            *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4078[84])) = 0;
         }
-        if (*(V54E810 **)(p + 0x4738)) {
-            delete *(V54E810 **)(p + 0x4738);
-            *(V54E810 **)(p + 0x4738) = 0;
+        if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4738))) {
+            delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4738));
+            *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4738)) = 0;
         }
-        if (*(V54E810 **)(p + 0x478C)) {
-            delete *(V54E810 **)(p + 0x478C);
-            *(V54E810 **)(p + 0x478C) = 0;
+        if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4738[84]))) {
+            delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4738[84]));
+            *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4738[84])) = 0;
         }
     }
     for (j = 0; j < 7; j++) {
         u8 *p = self + j * 4;
-        if (*(V54E810 **)(p + 0x4120)) {
-            delete *(V54E810 **)(p + 0x4120);
-            *(V54E810 **)(p + 0x4120) = 0;
+        if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4120))) {
+            delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4120));
+            *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4120)) = 0;
         }
-        if (*(V54E810 **)(p + 0x4138)) {
-            delete *(V54E810 **)(p + 0x4138);
-            *(V54E810 **)(p + 0x4138) = 0;
+        if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4120[24]))) {
+            delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4120[24]));
+            *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj4120[24])) = 0;
         }
-        if (*(V54E810 **)(p + 0x47E0)) {
-            delete *(V54E810 **)(p + 0x47E0);
-            *(V54E810 **)(p + 0x47E0) = 0;
+        if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj47E0))) {
+            delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj47E0));
+            *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj47E0)) = 0;
         }
-        if (*(V54E810 **)(p + 0x47FC)) {
-            delete *(V54E810 **)(p + 0x47FC);
-            *(V54E810 **)(p + 0x47FC) = 0;
+        if (*(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj47E0[28]))) {
+            delete *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj47E0[28]));
+            *(V54E810 **)(p + OFFSET_OF(HeadToHeadMenu, obj47E0[28])) = 0;
         }
     }
 }
@@ -717,7 +720,7 @@ void HeadToHeadMenu_Build(u8 *self) {
     SeasonScreen_Build(self);
     ((void (*)(void *, s32, s32))Screen_AddTitle)(self, FILE_season_team_stats, lbl_1_data_146AB0);
     ((HeadToHeadMenu *)self)->unk2BAC = ((s32 (*)(void))Season_GetUserTeam)();
-    ((void (*)(s32, void *, void *))Team_GetLeagueAndDivision)(((HeadToHeadMenu *)self)->unk2BAC, self + 0x2bb4, self + 0x2bb8);
+    ((void (*)(s32, void *, void *))Team_GetLeagueAndDivision)(((HeadToHeadMenu *)self)->unk2BAC, self + OFFSET_OF(HeadToHeadMenu, unk2BB4), self + OFFSET_OF(HeadToHeadMenu, unk2BB8));
     if (((HeadToHeadMenu *)self)->unk2BB4 == 0) {
         switch (((HeadToHeadMenu *)self)->unk2BB8) {
         case 0: ((HeadToHeadMenu *)self)->unk2BB0 = 0x22; break;
@@ -762,9 +765,9 @@ void HeadToHeadMenu_SetTableStep(void *arg0, s32 arg1) {
 
 /* Installs the behavior for the chosen standings step. */
 void HeadToHeadMenu_InstallTableStepMethod(void *__restrict arg0, void *__restrict arg1) {
-    ((Unk54CB10 *)(((HeadToHeadMenu *)arg0)->obj2B98))->v[0] = ((Unk54CB10 *)arg1)->v[0];
-    ((Unk54CB10 *)(((HeadToHeadMenu *)arg0)->obj2B98))->v[1] = ((Unk54CB10 *)arg1)->v[1];
-    ((Unk54CB10 *)(((HeadToHeadMenu *)arg0)->obj2B98))->v[2] = ((Unk54CB10 *)arg1)->v[2];
+    ((Unk54CB10 *)(((HeadToHeadMenu *)arg0)->pad2B98))->v[0] = ((Unk54CB10 *)arg1)->v[0];
+    ((Unk54CB10 *)(((HeadToHeadMenu *)arg0)->pad2B98))->v[1] = ((Unk54CB10 *)arg1)->v[1];
+    ((Unk54CB10 *)(((HeadToHeadMenu *)arg0)->pad2B98))->v[2] = ((Unk54CB10 *)arg1)->v[2];
 }
 
 /* Handles the team selector and the buttons for leaving the table. */

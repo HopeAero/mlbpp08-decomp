@@ -1,5 +1,7 @@
 /* Stadium, AbilityPlate and StadiumPicture. Code from 0x232AAC to 0x233AFC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/menu/ability_plate_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -227,26 +229,6 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on
 
-typedef struct AbilityPlate {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ s32 unkDC;
-    /* 00E0 */ s32 unkE0;
-    /* 00E4 */ u8 padE4[0xC];
-    /* 00F0 */ u8 objF0[0x1C0];
-    /* 02B0 */ u8 obj2B0[0x24];
-    /* 02D4 */ u8 unk2D4;
-    /* 02D5 */ u8 pad2D5[0xDB];
-    /* 03B0 */ u8 obj3B0[0x100];
-    /* 04B0 */ u8 obj4B0[0x100];
-    /* 05B0 */ s32 unk5B0;
-    /* 05B4 */ u8 pad5B4[0x4];
-    /* 05B8 */ s32 unk5B8;
-    /* 05BC */ u8 pad5BC[0x4];
-    /* 05C0 */ s32 unk5C0;
-    /* 05C4 */ s32 unk5C4;
-    /* 05C8 */ u8 pad5C8[0x8];
-    /* 05D0 */ u8 obj5D0[0x4];
-} AbilityPlate;
 #pragma cplusplus on
 extern "C" MenuCallback lbl_1_data_60A70[];
 /* Prepares the plate of an ability: back, frame, name, icon and mark. */
@@ -260,27 +242,27 @@ extern "C" void *AbilityPlate_Create(void *arg0) {
     ((AbilityPlate *)self)->unkDC = 0;
     ((AbilityPlate *)self)->unkE0 = 3;
     __construct_array(((AbilityPlate *)self)->objF0, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 2);
-    Picture_Create(((AbilityPlate *)self)->obj2B0);
-    Picture_Create(((AbilityPlate *)self)->obj3B0);
-    Picture_Create(((AbilityPlate *)self)->obj4B0);
+    Picture_Create(&((AbilityPlate *)self)->picture2B0);
+    Picture_Create(&((AbilityPlate *)self)->picture3B0);
+    Picture_Create(&((AbilityPlate *)self)->picture4B0);
     ((AbilityPlate *)self)->unk5C0 = 0;
     ((AbilityPlate *)self)->unk5C4 = 0;
-    Picture_Create(((AbilityPlate *)self)->obj5D0);
-    self[0x6D0] = 0;
-    self[0x6D1] = 0;
+    Picture_Create(&((AbilityPlate *)self)->picture5D0);
+    ((AbilityPlate *)self)->unk6D0 = 0;
+    ((AbilityPlate *)self)->unk6D1 = 0;
     ((AbilityPlate *)self)->unk5B0 = 1;
     ((AbilityPlate *)self)->unk5B8 = 1;
     i = 0;
     off = 0;
     for (; i < 2; i++) {
-        p = self + 0xF0 + off;
+        p = self + OFFSET_OF(AbilityPlate, objF0) + off;
         Screen_AttachNode(p, self);
         Pane_SetRoot(p, 0);
         off += 0xE0;
     }
-    ((VObj231058 *)(self + 0x2B0))->vf10(0);
-    ((VObj231058 *)(self + 0x3B0))->vf10(0);
-    ((VObj231058 *)(self + 0x5D0))->vf10(0);
+    ((VObj231058 *)(self + OFFSET_OF(AbilityPlate, picture2B0)))->vf10(0);
+    ((VObj231058 *)(self + OFFSET_OF(AbilityPlate, picture3B0)))->vf10(0);
+    ((VObj231058 *)(self + OFFSET_OF(AbilityPlate, picture5D0)))->vf10(0);
     return arg0;
 }
 #pragma cplusplus reset
@@ -291,10 +273,10 @@ void *AbilityPlate_Create(void *);
 /* Puts away the plate of an ability. */
 s32 AbilityPlate_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy(((AbilityPlate *)arg0)->obj5D0, -1);
-        Picture_Destroy(((AbilityPlate *)arg0)->obj4B0, -1);
-        Picture_Destroy(((AbilityPlate *)arg0)->obj3B0, -1);
-        Picture_Destroy(((AbilityPlate *)arg0)->obj2B0, -1);
+        Picture_Destroy(&((AbilityPlate *)arg0)->picture5D0, -1);
+        Picture_Destroy(&((AbilityPlate *)arg0)->picture4B0, -1);
+        Picture_Destroy(&((AbilityPlate *)arg0)->picture3B0, -1);
+        Picture_Destroy(&((AbilityPlate *)arg0)->picture2B0, -1);
         __destroy_arr(((AbilityPlate *)arg0)->objF0, Pane_Destroy, 0xE0, 2);
         Pane_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -409,7 +391,7 @@ void *fn_1_232F88(void *arg0) {
 
 /* Gives the picture that goes next to the name of the ability on a plate. */
 void *AbilityPlate_GetNamePicture(void *arg0) {
-    if ((((AbilityPlate *)arg0)->unk2D4 >> 6) & 1) {
+    if ((*(u8 *)((u8 *)((AbilityPlate *)arg0) + 0x2D4) >> 6) & 1) {
         return Picture_ResolveData(FILE_env_special_ability, 0x40000BCC);
     }
     return Picture_ResolveData(FILE_env_special_ability, 0x40000A6C);
@@ -451,12 +433,12 @@ void fn_1_233064(void *arg0_, s32 arg1, void *arg2_, void *arg3_) {
     Layout_CreatePictures(arg0, arg1, arg2, arg3, 1);
 }
 
-typedef struct StadiumPicture {
+typedef struct StadiumPicturePane {
     /* 0000 */ u8 pad0[0xF0];
     /* 00F0 */ void *unkF0;
     /* 00F4 */ u8 padF4[0xC];
     /* 0100 */ u8 obj100[0x4];
-} StadiumPicture;
+} StadiumPicturePane;
 #pragma cplusplus on
 extern "C" void *StadiumPicture_Destroy(void *arg0, s32 arg1);
 extern "C" void Pane_Update(void *);
@@ -755,13 +737,13 @@ extern "C" void *StadiumPicture_New(void *arg0) {
 /* Puts away the picture of a ballpark. */
 extern "C" void *StadiumPicture_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj231348 *obj = ((VObj231348 *)((StadiumPicture *)arg0)->unkF0);
+        VObj231348 *obj = ((VObj231348 *)((StadiumPicturePane *)arg0)->unkF0);
         *(void **)arg0 = ((u8 *)lbl_1_data_61218);
         if (obj != 0) {
             delete obj;
-            ((StadiumPicture *)arg0)->unkF0 = 0;
+            ((StadiumPicturePane *)arg0)->unkF0 = 0;
         }
-        Picture_Destroy(((StadiumPicture *)arg0)->obj100, -1);
+        Picture_Destroy(((StadiumPicturePane *)arg0)->obj100, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

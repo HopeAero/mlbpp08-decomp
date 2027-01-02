@@ -1,5 +1,9 @@
 /* RemoteGuide. Code from 0x2B00C0 to 0x2B0878 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/match/game_state.h"
+#include "game/quick_play/mini_match_state.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -18,10 +22,9 @@
 #include "game/ui/number_text.h"
 #include "game/edit/looks_editor.h"
 
-/* Remote Guide: 0x2D70 bytes. */
+/* 0x2D70 bytes */
 typedef struct RemoteGuide {
-    /* 0000 */ void *vtable;
-    u8 pad4[0x2934];
+    /* 0000 */ MenuScreen menu;
     /* 2938 */ u8 unk2938;
     /* 2939 */ u8 pad2939[0x7];
     /* 2940 */ u8 obj2940[0x100];
@@ -32,9 +35,9 @@ typedef struct RemoteGuide {
     /* 2B50 */ u8 obj2B50[0x100];
     /* 2C50 */ u8 obj2C50[0x100];
     /* 2D50 */ s32 unk2D50;
-    /* 2D54 */ u8 obj2D54[0x4];
-    /* 2D58 */ u8 pad2D58[0x18];
+    /* 2D54 */ SlideGroup slides;
 } RemoteGuide;
+
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12] ;
 extern MSortState I296;
@@ -76,8 +79,8 @@ extern void Screen_AddHelpButton(void *, s32, s32);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].state != 0) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].step >= 2) return 1;
     return 0;
 }
 
@@ -343,12 +346,12 @@ void *RemoteGuide_OpenForPauser(void *arg0) {
 void *RemoteGuide_Create(void *arg0, int arg1) {
     extern void __construct_array(void *, void *, void *, s32, s32);
     MenuScreen_Create(arg0);
-    ((RemoteGuide *)arg0)->vtable = ((u8 *)lbl_1_data_6F468);
+    *(void * *)&((RemoteGuide *)arg0)->menu.screen.base.task.vtbl = ((u8 *)lbl_1_data_6F468);
     ((RemoteGuide *)arg0)->unk2938 = 1;
     __construct_array(((RemoteGuide *)arg0)->obj2940, Picture_Create, Picture_Destroy, 0x100, 2);
     __construct_array(((RemoteGuide *)arg0)->obj2B50, Picture_Create, Picture_Destroy, 0x100, 2);
     ((RemoteGuide *)arg0)->unk2D50 = 0;
-    SlideGroup_Create(((RemoteGuide *)arg0)->obj2D54);
+    SlideGroup_Create(&((RemoteGuide *)arg0)->slides);
     ((RemoteGuide *)arg0)->unk2B40 = 0;
     ((RemoteGuide *)arg0)->unk2B44 = 0;
     return arg0;
@@ -364,16 +367,16 @@ extern "C" void *RemoteGuide_Destroy(void *arg0, int arg1) {
     s32 off;
     s32 i;
     if (arg0 != 0) {
-        ((RemoteGuide *)arg0)->vtable = ((u8 *)lbl_1_data_6F468);
+        *(void * *)&((RemoteGuide *)arg0)->menu.screen.base.task.vtbl = ((u8 *)lbl_1_data_6F468);
         for (i = 0, off = 0; i < 2; i++, off += 4) {
-            if (*(VDelObj **)((u8 *)arg0 + off + 0x2B40) != 0) {
-                if (*(VDelObj **)((u8 *)arg0 + off + 0x2B40) != 0) {
-                    (*(VDelObj **)((u8 *)arg0 + off + 0x2B40))->vf08(1);
+            if (*(VDelObj **)((u8 *)arg0 + off + OFFSET_OF(RemoteGuide, unk2B40)) != 0) {
+                if (*(VDelObj **)((u8 *)arg0 + off + OFFSET_OF(RemoteGuide, unk2B40)) != 0) {
+                    (*(VDelObj **)((u8 *)arg0 + off + OFFSET_OF(RemoteGuide, unk2B40)))->vf08(1);
                 }
-                *(VDelObj **)((u8 *)arg0 + off + 0x2B40) = 0;
+                *(VDelObj **)((u8 *)arg0 + off + OFFSET_OF(RemoteGuide, unk2B40)) = 0;
             }
         }
-        SlideGroup_Destroy(((RemoteGuide *)arg0)->obj2D54, -1);
+        SlideGroup_Destroy(&((RemoteGuide *)arg0)->slides, -1);
         __destroy_arr(((RemoteGuide *)arg0)->obj2B50, Picture_Destroy, 0x100, 2);
         __destroy_arr(((RemoteGuide *)arg0)->obj2940, Picture_Destroy, 0x100, 2);
         MenuScreen_Destroy(arg0, 0);
@@ -435,12 +438,12 @@ public:
 extern "C" void RemoteGuide_Update(u8 *self) {
     u8 id;
     Screen_Update(self);
-    SlideGroup_Update(((RemoteGuide *)self)->obj2D54);
+    SlideGroup_Update(&((RemoteGuide *)self)->slides);
     id = 0;
     if (((RemoteGuide *)self)->unk2938 == 0) {
-        id = gGameState[9];
+        id = ((GameState *)gGameState)->pausePad;
     }
-    if (SlideGroup_IsOver(self + 0x2D54) == 0) {
+    if (SlideGroup_IsOver(self + OFFSET_OF(RemoteGuide, slides)) == 0) {
         return;
     }
     if (Input_IsRightPressed(id) != 0 && ((RemoteGuide *)self)->unk2D50 == 0) {
@@ -509,7 +512,7 @@ void RemoteGuide_BuildPages(void *s) {
     }
     n = 0;
     if (*((u8 *)&((RemoteGuide *)s)->unk2938) == 0) {
-        n = gGameState[9];
+        n = (u8)((GameState *)gGameState)->pausePad;
     }
     if (n == (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom)) {
         A2B05D0(s);
@@ -525,16 +528,16 @@ void RemoteGuide_BuildPages(void *s) {
 extern void SlideGroup_ShowAll(void *);
 /* Clears the movement of the pages before a new one. */
 void RemoteGuide_ResetSlide(char *arg0) {
-    SlideGroup_ShowAll(((RemoteGuide *)arg0)->obj2D54);
-    SlideGroup_Reset(arg0 + 0x2D54);
+    SlideGroup_ShowAll(&((RemoteGuide *)arg0)->slides);
+    SlideGroup_Reset(arg0 + OFFSET_OF(RemoteGuide, slides));
 }
 
 #pragma cplusplus on
 /* Starts to slide a page in or out. */
 extern "C" void RemoteGuide_StartSlide(char *arg0, s32 arg1, VDelObj *arg2, s32 arg3) {
     arg2->vf10(1);
-    SlideGroup_AddFullScreen(((RemoteGuide *)arg0)->obj2D54, arg2);
-    SlideGroup_Start(arg0 + 0x2D54, arg2, arg1, arg3, 0, 5);
+    SlideGroup_AddFullScreen(&((RemoteGuide *)arg0)->slides, arg2);
+    SlideGroup_Start(arg0 + OFFSET_OF(RemoteGuide, slides), arg2, arg1, arg3, 0, 5);
 }
 #pragma cplusplus reset
 

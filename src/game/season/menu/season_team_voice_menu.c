@@ -443,12 +443,15 @@ s32 SeasonLayout_GetMarkerHeight(void *file, s32 arg1, s32 arg2) {
     return d >= lbl_1_rodata_39FE8[0] ? d : -d;
 }
 
+typedef struct SeasonLayout {
+    /* 0000 */ u16 unk0[2];
+} SeasonLayout;
 /* Adds up the widths of the pictures in a strip. */
 s32 SeasonLayout_MeasurePictureStripWidth(void *arg0) {
     s32 buf[4];
     s32 sum = 0;
     u32 i = 0;
-    while (i < ((u16 *)arg0)[0xB]) {
+    while (i < ((SeasonLayout *)arg0)->unk0[0xB]) {
         Picture_CalcPartRect(buf, arg0, i);
         sum += Rect_GetWidth(buf);
         i++;
@@ -661,7 +664,8 @@ void *lbl_1_data_149C48[64] = {
 };
 
 typedef struct SeasonTeamVoiceMenu {
-    /* 0000 */ u8 pad0[0x3134];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x3130];
     /* 3134 */ u8 obj3134[0xC638];
     /* F76C */ u8 objF76C[0x2730];
     /* 11E9C */ u16 unk11E9C;
@@ -669,7 +673,7 @@ typedef struct SeasonTeamVoiceMenu {
 /* Prepares the Season team voice editor. */
 void *SeasonTeamVoiceMenu_Create(void *arg0) {
     VoiceTeamMenu_Create(arg0, 3);
-    *(void **)arg0 = lbl_1_data_149C48;
+    ((SeasonTeamVoiceMenu *)arg0)->vtable = lbl_1_data_149C48;
     __construct_array(((SeasonTeamVoiceMenu *)arg0)->objF76C, Player_Create, Player_Destroy, 0xE4, 0x2C);
     return arg0;
 }
@@ -756,7 +760,7 @@ void SeasonTeamVoiceMenu_LoadRosterCopies(Obj56FF88 *self) {
     for (j = 0; j < n; j++) {
         void *info = PlayerTable_GetById(self->ids[j]);
         Player_UnpackWithRosterEntry(&self->items[j], Roster_GetSlot(team, j), info);
-        VoiceTeamMenu_AddPlayer((u8 *)self, (u8 *)self + 0xF76C + j * 0xE4);
+        VoiceTeamMenu_AddPlayer((u8 *)self, ((SeasonTeamVoiceMenu *)self)->objF76C + j * 0xE4);
     }
 }
 
@@ -764,7 +768,7 @@ void SeasonTeamVoiceMenu_LoadRosterCopies(Obj56FF88 *self) {
 #pragma cplusplus on
 /* Shows the current player’s salary, time with the club and injury status. */
 extern "C" void SeasonTeamVoiceMenu_ShowRosterPlayerCard(u8 *arg0, void *arg1, s32 arg2) {
-    u32 id = *(u16 *)(arg0 + 0x11E9C + arg2 * 2);
+    u32 id = *(u16 *)((u8 *)&((SeasonTeamVoiceMenu *)arg0)->unk11E9C + arg2 * 2);
     void *obj = ((VObj570080 *)Season_GetMode())->vf24(id);
     void *a = PlayerTable_GetById(id);
     void *b = Roster_GetSlot(obj, Roster_FindPlayer(obj, id));

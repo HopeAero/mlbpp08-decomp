@@ -1,5 +1,6 @@
 /* Condition. Code from 0x5C133C to 0x5C1738 of ovl_main. */
 #include "common.h"
+#include "game/season/condition_data.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -37,21 +38,8 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-typedef struct Unk4D8724 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 4;
-    u32 unk8_4 : 4;
-    u32 unk8_8 : 24;
-} Unk4D8724;
 
-extern void Condition_AddEnergy(Unk5C15B0 *, s32);
-typedef struct Unk5C16D0 {
-    u32 unk0;
-    u32 fatigue : 8;
-    s32 form : 6;
-    u32 unk4_14 : 18;
-} Unk5C16D0;
+extern void Condition_AddEnergy(Condition *, s32);
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -230,7 +218,7 @@ static const s32 d_5BEDF0[30] = { 3, 2, 17, 18, 11, 25, 30, 20, 13, 15, 28, 22, 
 
 #pragma dont_inline reset
 
-void Condition_SetEnergy(Unk5C15B0 *arg0, s32 arg1);
+void Condition_SetEnergy(Condition *arg0, s32 arg1);
 
 #pragma dont_inline on
 
@@ -311,7 +299,7 @@ void Condition_Init(Bf5C133C *arg0) {
     arg0->absence = 0;
 }
 
-void Condition_Reset(Unk5C15B0 *arg0) {
+void Condition_Reset(Condition *arg0) {
     arg0->unk4_24 = 0;
     arg0->fatigue = 0;
     arg0->energy = (s32)SeasonTuning_GetValue(0, 0);
@@ -323,12 +311,12 @@ void Condition_Reset(Unk5C15B0 *arg0) {
     }
 }
 
-void Condition_SetEnergy(Unk5C15B0 *arg0, s32 arg1) {
+void Condition_SetEnergy(Condition *arg0, s32 arg1) {
     s32 m = (s32)SeasonTuning_GetValue(0, 0);
     arg0->energy = arg1 < m ? arg1 : m;
 }
 
-void Condition_AddEnergy(Unk5C15B0 *arg0, s32 arg1) {
+void Condition_AddEnergy(Condition *arg0, s32 arg1) {
     s32 v = arg0->energy + arg1;
     s32 m = (s32)SeasonTuning_GetValue(0, 0);
     if (m < v) {
@@ -338,10 +326,10 @@ void Condition_AddEnergy(Unk5C15B0 *arg0, s32 arg1) {
 }
 
 void *Condition_GetEnergy(void *arg0) {
-    return (void *)((Unk5C15B0 *)arg0)->energy;
+    return (void *)((Condition *)arg0)->energy;
 }
 
-void Condition_SetFatigue(Unk5C15B0 *arg0, s32 arg1, s32 arg2) {
+void Condition_SetFatigue(Condition *arg0, s32 arg1, s32 arg2) {
     int value = arg1;
     int base = (s32)SeasonTuning_GetValue(3, 7);
     int max = base + (s32)SeasonTuning_GetValue(3, 0);
@@ -364,15 +352,15 @@ void Condition_SetFatigue(Unk5C15B0 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-s32 Condition_GetFatigue(Unk5C15B0 *arg0) {
+s32 Condition_GetFatigue(Condition *arg0) {
     return arg0->fatigue;
 }
 
-s32 Condition_GetFatigue_5C15BC(Unk5C15B0 *arg0) {
+s32 Condition_GetFatigue_5C15BC(Condition *arg0) {
     return arg0->fatigue;
 }
 
-void Condition_LowerFatigue(Unk5C15B0 *arg0, s32 arg1) {
+void Condition_LowerFatigue(Condition *arg0, s32 arg1) {
     if (arg0->fatigue != 0) {
         s32 v = arg0->fatigue - (s32)SeasonTuning_GetValue(3, 7);
         arg0->fatigue = v & ~(v >> 31);
@@ -384,7 +372,7 @@ void Condition_LowerFatigue(Unk5C15B0 *arg0, s32 arg1) {
     }
 }
 
-void fn_1_5C1668(Unk5C15B0 *arg0, s32 arg1) {
+void fn_1_5C1668(Condition *arg0, s32 arg1) {
     s32 v = 10;
     if (arg1 < 10) {
         v = arg1;
@@ -392,30 +380,30 @@ void fn_1_5C1668(Unk5C15B0 *arg0, s32 arg1) {
     arg0->unk4_24 = v;
 }
 
-s32 fn_1_5C1688(Unk5C15B0 *arg0) {
+s32 fn_1_5C1688(Condition *arg0) {
     return arg0->unk4_24;
 }
 
 void fn_1_5C1694(void *arg0, int arg1) {
-    struct { u32 w0; u32 pad : 24; u32 f : 4; u32 rest : 4; } *p = arg0;
+    Condition *p = arg0;
     int v = 10;
-    int t = p->f + arg1;
+    int t = p->unk4_24 + arg1;
     if (t < 10) {
         v = t;
     }
-    p->f = v;
+    p->unk4_24 = v;
 }
 
 void Condition_SetForm(void *arg0, int arg1) {
-    struct { u32 w0; u32 pad : 8; u32 f : 6; u32 rest : 18; } *p = arg0;
-    p->f = arg1;
+    Condition *p = arg0;
+    p->form = arg1;
 }
 
-s32 Condition_GetForm(Unk5C16D0 *arg0) {
+s32 Condition_GetForm(Condition *arg0) {
     return arg0->form;
 }
 
-void Condition_AddForm(Unk5C16D0 *arg0, s32 arg1) {
+void Condition_AddForm(Condition *arg0, s32 arg1) {
     s32 v = arg0->form + arg1;
     s32 r;
     if (v > 4) {
@@ -430,11 +418,11 @@ void Condition_AddForm(Unk5C16D0 *arg0, s32 arg1) {
 
 /* Tells if a player is out: 1 injured, 2 resting. */
 u32 Condition_GetAbsence(u32 *arg0) {
-    return arg0[2] >> 28;
+    return ((Condition *)arg0)->absence;
 }
 
-void Condition_SetAbsence(Unk4D8724 *arg0, u32 arg1) {
-    arg0->unk8_0 = arg1;
+void Condition_SetAbsence(Condition *arg0, u32 arg1) {
+    arg0->absence = arg1;
 }
 
 #pragma cplusplus on

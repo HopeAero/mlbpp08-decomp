@@ -15,6 +15,7 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/menu/display_style_menu.h"
+#include "game/home_run/home_run_stadium_menu_data.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void *memset(void *, int, u32);
@@ -27,7 +28,7 @@ static inline s32 fn_1_368984_check(void) {
     u8 *p = ((void *)gField);
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (*(s16 *)(p + i * 0xAC + 0x2262) < 0) {
+        if (((FieldPlay *)p)->runner[i].flags < 0) {
             return 0;
         }
     }
@@ -75,7 +76,7 @@ extern void *lbl_1_data_126278[];
 #pragma cplusplus on
 extern "C" VObj3334CC *HomeRunStadiumMenu_Create(VObj3334CC *arg0) {
     HomeStadiumMenu_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_126278);
+    ((HomeRunStadiumMenu *)arg0)->unk0 = ((u8 *)lbl_1_data_126278);
     arg0->vfC0(0x1A1, 0);
     return arg0;
 }
@@ -103,7 +104,7 @@ extern "C" s32 HomeRunStadiumMenu_SelectOption(VObj3334CC *arg0) {
 #pragma cplusplus reset
 
 void *HomeRunStadiumMenu_GetChosen(void *arg0) {
-    return (u8 *)arg0 + 0x5250 + ListCursor_GetIndex((u8 *)arg0 + 0x5538) * 4;
+    return (u8 *)arg0 + 0x5250 + ListCursor_GetIndex(((HomeRunStadiumMenu *)arg0)->obj5538) * 4;
 }
 
 void *gHomeRunMode[2];

@@ -1,5 +1,7 @@
 /* ModeMatch, LineupFiller and Match. Code from 0x57C428 to 0x57D69C of ovl_main. */
 #include "common.h"
+#include "game/season/q57_cc68_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/season/types.h"
@@ -79,7 +81,7 @@ extern s32 lbl_1_bss_12060;
 extern s32 lbl_1_bss_12064;
 static inline int Q57CC68_IsSpecial(u8 *arg0, void *p) {
     int flag = 0;
-    if (p == 0 && ((*(u32 *)(gGameState + 0x14C) >> 13) & 7) && arg0[0x16] != 0) {
+    if (p == 0 && ((*(u32 *)(gGameState + 0x14C) >> 13) & 7) && ((Q57CC68 *)arg0)->unk16 != 0) {
         flag = 1;
     }
     return flag;
@@ -143,15 +145,19 @@ extern s32 MatchTeam_GetSeasonTeam(u8 *);
 void *gLineupFiller[2];
 extern void *lbl_1_data_14B650[];
 void *LineupFiller_Create(void *);
+typedef struct LineupFiller {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 obj4[0x4];
+} LineupFiller;
 void *LineupFiller_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_14B650);
-    PlayerRanking_Create((char *)arg0 + 4);
+    ((LineupFiller *)arg0)->vtable = ((u8 *)lbl_1_data_14B650);
+    PlayerRanking_Create(((LineupFiller *)arg0)->obj4);
     return arg0;
 }
 
 void *LineupFiller_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        PlayerRanking_Destroy((char *)arg0 + 4, -1);
+        PlayerRanking_Destroy(((LineupFiller *)arg0)->obj4, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -206,10 +212,10 @@ extern "C" void LineupFiller_ReplaceInjured(u8 *arg0, void *arg1, void *arg2) {
     s32 i;
     Entry *entry = (Entry *)arg2;
 
-    PlayerSearch_FillFromTeam(arg0 + 4, arg1, 4, 0, 1, 1);
-    ((VObj586D98 *)(arg0 + 4))->vf0C();
-    PlayerSearch_SetPositionFilter(arg0 + 4, 0xB);
-    ((VObj586D98 *)(arg0 + 4))->vf08();
+    PlayerSearch_FillFromTeam(((LineupFiller *)arg0)->obj4, arg1, 4, 0, 1, 1);
+    ((VObj586D98 *)(arg0 + OFFSET_OF(LineupFiller, obj4)))->vf0C();
+    PlayerSearch_SetPositionFilter((u8 *)&((LineupFiller *)arg0)->vtable + OFFSET_OF(LineupFiller, obj4), 0xB);
+    ((VObj586D98 *)(arg0 + OFFSET_OF(LineupFiller, obj4)))->vf08();
     for (i = 0; i < 2; i++) {
         LineupFiller_ExcludeSavedLineup(arg0, (s32)arg1, i != 0);
     }
@@ -240,22 +246,22 @@ extern "C" u16 LineupFiller_PickSubstitute(u8 *arg0, void *arg1, u32 arg2) {
     u16 id;
 
     filter = LineupFiller_GetPositionFilter(arg0, arg2);
-    ((List *)(arg0 + 4))->clear();
-    PlayerSearch_SetPositionFilter(arg0 + 4, filter);
-    if (((List *)(arg0 + 4))->count() == 0 && filter != 0xB) {
+    ((List *)(arg0 + OFFSET_OF(LineupFiller, obj4)))->clear();
+    PlayerSearch_SetPositionFilter(((LineupFiller *)arg0)->obj4, filter);
+    if (((List *)(arg0 + OFFSET_OF(LineupFiller, obj4)))->count() == 0 && filter != 0xB) {
         filter = LineupFiller_GetWiderFilter(arg0, arg2);
-        ((List *)(arg0 + 4))->clear();
-        PlayerSearch_SetPositionFilter(arg0 + 4, filter);
-        ((List *)(arg0 + 4))->count();
-        if (((List *)(arg0 + 4))->count() == 0 && filter != 0xB) {
-            ((List *)(arg0 + 4))->clear();
-            PlayerSearch_SetPositionFilter(arg0 + 4, 0xB);
-            ((List *)(arg0 + 4))->count();
+        ((List *)(arg0 + OFFSET_OF(LineupFiller, obj4)))->clear();
+        PlayerSearch_SetPositionFilter((u8 *)&((LineupFiller *)arg0)->vtable + OFFSET_OF(LineupFiller, obj4), filter);
+        ((List *)(arg0 + OFFSET_OF(LineupFiller, obj4)))->count();
+        if (((List *)(arg0 + OFFSET_OF(LineupFiller, obj4)))->count() == 0 && filter != 0xB) {
+            ((List *)(arg0 + OFFSET_OF(LineupFiller, obj4)))->clear();
+            PlayerSearch_SetPositionFilter(arg0 + OFFSET_OF(LineupFiller, obj4), 0xB);
+            ((List *)(arg0 + OFFSET_OF(LineupFiller, obj4)))->count();
         }
     }
-    id = PlayerSearch_GetResultId(arg0 + 4, 0);
+    id = PlayerSearch_GetResultId((u8 *)&((LineupFiller *)arg0)->vtable + OFFSET_OF(LineupFiller, obj4), 0);
     if (id != 0) {
-        PlayerSearch_RemoveCandidate(arg0 + 4, id);
+        PlayerSearch_RemoveCandidate(arg0 + OFFSET_OF(LineupFiller, obj4), id);
     }
     return id;
 }
@@ -273,7 +279,7 @@ void LineupFiller_ExcludeSavedLineup(u8 *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 9; i++) {
         u16 val = *(u16 *)(p + i * 4);
         if (val != 0) {
-            PlayerSearch_RemoveCandidate(arg0 + 4, val);
+            PlayerSearch_RemoveCandidate(arg0 + OFFSET_OF(LineupFiller, obj4), val);
         }
     }
 }
@@ -319,7 +325,8 @@ s32 PaletteWindow_Destroy(s32 arg0, int arg1) {
 }
 
 typedef struct PaletteWindow {
-    /* 0000 */ u8 pad0[0x440];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x43C];
     /* 0440 */ s32 unk440;
     /* 0444 */ u8 *unk444;
     /* 0448 */ s32 unk448;
@@ -332,12 +339,12 @@ void PaletteWindow_SetPalette(u8 *self, s32 file, s32 offset) {
     Q57C96C_It it;
     u8 *cont;
     ((PaletteWindow *)self)->unk448 = (s32)FileData_LoadPalette(file, offset);
-    ((PaletteWindow *)self)->unk444 = self + 0x448;
+    ((PaletteWindow *)self)->unk444 = (u8 *)&((PaletteWindow *)self)->vtable + OFFSET_OF(PaletteWindow, unk448);
     cont = (u8 *)Window_GetPictureList(self);
     it.idx = 0;
     it.cont = cont;
     while (!Q57C96C_EqVal(&it, cont, *(u32 *)(cont + 4))) {
-        Picture_LoadPalettes(Q57C96C_At(&it), file, self + 0x440);
+        Picture_LoadPalettes(Q57C96C_At(&it), file, self + OFFSET_OF(PaletteWindow, unk440));
         it.idx++;
     }
 }

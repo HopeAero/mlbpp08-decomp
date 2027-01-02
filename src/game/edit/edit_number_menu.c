@@ -1,5 +1,8 @@
 /* EditNumberMenu and UsedNumberList. Code from 0x4FF6E8 to 0x502238 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
+#include "game/edit/edit_session.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/edit/types.h"
@@ -49,7 +52,8 @@
 
 /* Edit Number Menu: 0x5910 bytes. */
 typedef struct EditNumberMenu {
-    u8 pad0[0x21C];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x218];
     /* 021C */ u32 unk21C;
     u8 pad220[0x271C];
     /* 293C */ void *unk293C;
@@ -230,9 +234,9 @@ void * EditNumberMenu_Create(void * o_) {
     void *EditNumberMenu_DestroyList(register void *arg0, register int arg1);
     void *EditNumberMenu_CreateList(void *arg0);
     u8 * o = (u8 *)o_;
-#define W(off) (*(s32 *)(o + (off)))
+#define W(off) (*(s32 *)((u8 *)&((EditNumberMenu *)o)->vtable + (off)))
     MenuScreen_Create(o);
-    *(void **)o = ((u8 *)lbl_1_data_14328C);
+    ((EditNumberMenu *)o)->vtable = ((u8 *)lbl_1_data_14328C);
     __construct_array(((EditNumberMenu *)o)->obj2A00, Picture_Create, Picture_Destroy, 0x100, 0x10);
     __construct_array(((EditNumberMenu *)o)->obj3A00, Picture_Create, Picture_Destroy, 0x100, 7);
     __construct_array(((EditNumberMenu *)o)->obj4100, Picture_Create, Picture_Destroy, 0x100, 0xE);
@@ -383,7 +387,7 @@ extern "C" void *EditNumberMenu_Destroy(NumberScreen_4FF6E8 *self, int flag) {
     NumberScreen_4FF6E8 *row;
 
     if (self != 0) {
-        *(void **)self = ((u8 *)lbl_1_data_14328C);
+        ((EditNumberMenu *)self)->vtable = ((u8 *)lbl_1_data_14328C);
         if (self->upArrow != 0) {
             delete (Screen4FF9D0 *)self->upArrow;
             self->upArrow = 0;
@@ -402,18 +406,18 @@ extern "C" void *EditNumberMenu_Destroy(NumberScreen_4FF6E8 *self, int flag) {
         }
         s32 offset, i, none;
         for (i = 0, offset = 0, none = 0; i < 2; i++, offset += 4) {
-            row = (NumberScreen_4FF6E8 *)((u8 *)self + offset);
+            row = (NumberScreen_4FF6E8 *)((u8 *)&((EditNumberMenu *)self)->vtable + offset);
             if (row->numbers[0] != 0) {
                 delete (Screen4FF9D0 *)row->numbers[0];
-                row = (NumberScreen_4FF6E8 *)((u8 *)self + offset);
+                row = (NumberScreen_4FF6E8 *)((u8 *)&((EditNumberMenu *)self)->vtable + offset);
                 row->numbers[0] = (void *)none;
             }
         }
         for (s32 i = 0, offset = 0, none = 0; i < 4; i++, offset += 4) {
-            row = (NumberScreen_4FF6E8 *)((u8 *)self + offset);
+            row = (NumberScreen_4FF6E8 *)((u8 *)&((EditNumberMenu *)self)->vtable + offset);
             if (row->numberPanel != 0) {
                 delete (Screen4FF9D0 *)row->numberPanel;
-                row = (NumberScreen_4FF6E8 *)((u8 *)self + offset);
+                row = (NumberScreen_4FF6E8 *)((u8 *)&((EditNumberMenu *)self)->vtable + offset);
                 row->numberPanel = (void *)none;
             }
         }
@@ -432,15 +436,15 @@ extern "C" void *EditNumberMenu_Destroy(NumberScreen_4FF6E8 *self, int flag) {
             self->usedTexts = 0;
         }
         for (s32 i = 0, offset = 0, none = 0; i < 16; i++, offset += 4) {
-            row = (NumberScreen_4FF6E8 *)((u8 *)self + offset);
+            row = (NumberScreen_4FF6E8 *)((u8 *)&((EditNumberMenu *)self)->vtable + offset);
             if (row->rowNumbers[0] != 0) {
                 delete (Screen4FF9D0 *)row->rowNumbers[0];
-                row = (NumberScreen_4FF6E8 *)((u8 *)self + offset);
+                row = (NumberScreen_4FF6E8 *)((u8 *)&((EditNumberMenu *)self)->vtable + offset);
                 row->rowNumbers[0] = (void *)none;
             }
             if (row->rowNames[0] != 0) {
                 delete (Screen4FF9D0 *)row->rowNames[0];
-                row = (NumberScreen_4FF6E8 *)((u8 *)self + offset);
+                row = (NumberScreen_4FF6E8 *)((u8 *)&((EditNumberMenu *)self)->vtable + offset);
                 row->rowNames[0] = (void *)none;
             }
         }
@@ -583,7 +587,7 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 3);
     Screen_AddHelpItem(self, 4);
-    Player_Copy(self->player, (u8 *)EditSession_Get() + 0x24);
+    Player_Copy(self->player, &((EditSession *)EditSession_Get())->player);
     self->team = Player_GetRecordTeam(self->player);
     self->page = 0;
     self->mode = 2;
@@ -973,7 +977,7 @@ extern "C" void EditNumberMenu_Update(void *arg0) {
         switch (self->mode) {
         case 0: {
             u16 number = Player_GetUniformNumber(self->player);
-            Player_SetUniformNumber((u8 *)EditSession_Get() + 0x24, number);
+            Player_SetUniformNumber(&((EditSession *)EditSession_Get())->player, number);
             ((Scene_4FF6E8 *)self)->vfC0(0x1A1, 0);
             Screen_SetState(self, 7);
             break;
@@ -1118,8 +1122,8 @@ void EditNumberMenu_CheckNumber(u8 *arg0, u32 arg1) {
     s32 lo;
     ((EditNumberMenu *)arg0)->unk576C = 0;
     for (i = 0; i < 2; i++) {
-        for (j = fn_1_50188C((int *)(arg0 + 0x5300)) - 1; j >= 0; j--) {
-            if (arg1 == *(u16 *)((u8 *)fn_1_501890(arg0 + 0x5300, j) + 6)) {
+        for (j = fn_1_50188C((int *)(arg0 + OFFSET_OF(EditNumberMenu, obj5300))) - 1; j >= 0; j--) {
+            if (arg1 == *(u16 *)((u8 *)fn_1_501890(arg0 + OFFSET_OF(EditNumberMenu, obj5300), j) + 6)) {
                 ((EditNumberMenu *)arg0)->unk576C = 3;
             }
         }
@@ -1179,7 +1183,7 @@ extern "C" void EditNumberMenu_DrawList(u8 *self) {
     s32 start;
     s32 i;
     s32 *e;
-    n = fn_1_50188C((int *)(self + ((EditNumberMenu *)self)->unk5744 * 0x220 + 0x5300));
+    n = fn_1_50188C((int *)(((EditNumberMenu *)self)->obj5300 + ((EditNumberMenu *)self)->unk5744 * 0x220));
     ((EditNumberMenu *)self)->unk5758 = n;
     if (n % 2 == 0) {
         ((EditNumberMenu *)self)->unk5758 = n / 2;
@@ -1199,7 +1203,7 @@ extern "C" void EditNumberMenu_DrawList(u8 *self) {
     }
     ScrollBar_SetPosition(((EditNumberMenu *)self)->unk29D8, a, 1);
     start = ((EditNumberMenu *)self)->unk5750 * 2;
-    top = fn_1_50188C((int *)(self + ((EditNumberMenu *)self)->unk5744 * 0x220 + 0x5300)) - start;
+    top = fn_1_50188C((int *)((u8 *)&((EditNumberMenu *)self)->vtable + ((EditNumberMenu *)self)->unk5744 * 0x220 + OFFSET_OF(EditNumberMenu, obj5300))) - start;
     if (top > 16) {
         top = 16;
     }
@@ -1207,7 +1211,7 @@ extern "C" void EditNumberMenu_DrawList(u8 *self) {
         ((V10_501B28 *)(((EditNumberMenu *)self)->obj2A00))[i].v10(0);
     }
     for (top--; top >= 0; top--) {
-        e = fn_1_501890(self + ((EditNumberMenu *)self)->unk5744 * 0x220 + 0x5300, start + top);
+        e = fn_1_501890((u8 *)&((EditNumberMenu *)self)->vtable + ((EditNumberMenu *)self)->unk5744 * 0x220 + OFFSET_OF(EditNumberMenu, obj5300), start + top);
         ((V10_501B28 *)(self + 0x2a00))[top].v10(1);
         NumberText_SetUniformNumber(((T501B28 *)self)->a[top], *(u16 *)((u8 *)e + 6), 0);
         (((T501B28 *)self)->b[top])->v48(e[0]);
@@ -1221,7 +1225,7 @@ extern "C" void EditNumberMenu_DrawList(u8 *self) {
 void EditNumberMenu_DrawPage(u8 *arg0) {
     s32 i;
     for (i = 0; i < 14; i++) {
-        Picture_Load(arg0 + 0x4100 + i * 0x100, FILE_season_uniform_number, headingIds_4FF6E8[((EditNumberMenu *)arg0)->unk5744][i]);
+        Picture_Load(((EditNumberMenu *)arg0)->obj4100 + i * 0x100, FILE_season_uniform_number, headingIds_4FF6E8[((EditNumberMenu *)arg0)->unk5744][i]);
     }
     Picture_Load(((EditNumberMenu *)arg0)->obj4F00, FILE_season_uniform_number, titleIds_4FF6E8[((EditNumberMenu *)arg0)->unk5744 ^ 1]);
 }
@@ -1272,7 +1276,7 @@ void *UsedNumberList_DestroyBlock(void *, s32);
 /* Frees a list of uniform numbers in use. */
 void *UsedNumberList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_143374);
+        ((UsedNumberList *)arg0)->vtable = ((u8 *)lbl_1_data_143374);
         UsedNumberList_Empty(arg0);
         *(int *)(((char *)((UsedNumberList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((UsedNumberList *)arg0)->unk18) = 0;
@@ -1331,8 +1335,8 @@ int UsedNumberList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((UsedNumberList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((UsedNumberList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((UsedNumberList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((UsedNumberList *)arg0)->obj10;
     *(void **)((char *)((UsedNumberList *)arg0)->unk18 + 4) = node;
     ((UsedNumberList *)arg0)->unk18 = node;
     ((UsedNumberList *)arg0)->unk8 += 1;
@@ -1361,7 +1365,7 @@ void *UsedNumberList_CreateBlock(void *arg0) {
 extern "C" void *UsedNumberList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj502128 *p;
-        *(void **)arg0 = ((u32 *)lbl_1_data_143380);
+        ((UsedNumberList *)arg0)->vtable = ((u32 *)lbl_1_data_143380);
         p = *(VObj502128 **)((u8 *)&((UsedNumberList *)arg0)->unk4);
         if (p != 0) {
             delete p;
@@ -1377,12 +1381,12 @@ extern "C" void *UsedNumberList_DestroyBlock(void *arg0, s32 arg1) {
 s32 *UsedNumberList_FindEntry(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(UsedNumberList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 8 + 0xc);
+    return (s32 *)(node + off * 8 + OFFSET_OF(ListBlock, items));
 }
 
 #pragma cplusplus on

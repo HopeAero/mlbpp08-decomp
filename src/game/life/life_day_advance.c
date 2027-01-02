@@ -1,5 +1,7 @@
 /* LifeDayAdvance and LifeNightfall. Code from 0x4BD70C to 0x4BDBC0 of ovl_main. */
 #include "common.h"
+#include "engine/2d/types.h"
+#include "game/life/life_day_advance_data.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -9,13 +11,6 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/life/life_day_plan.h"
 
-/* Life Day Advance: 0x78 bytes. */
-typedef struct LifeDayAdvance {
-    u8 pad0[0x38];
-    /* 38 */ void *lifeRosterWork;
-    /* 3C */ void *lifeDraftNews;
-    u8 pad40[0x38];
-} LifeDayAdvance;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -56,7 +51,7 @@ extern void *DayAdvance_CreateLong(void *);
 /* Gives the task that lets the days of MLB Life go by its starting values. */
 void* LifeDayAdvance_Create(void* arg0) {
     DayAdvance_CreateLong(arg0);
-    M2C_FIELD(arg0, void**, 0) = lbl_1_data_13DCC0;
+    ((LifeDayAdvance *)arg0)->vtbl = lbl_1_data_13DCC0;
     return arg0;
 }
 
@@ -150,6 +145,14 @@ void* LifeNightfall_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { UpdateTask_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
+/* 0x4C bytes */
+typedef struct LifeNightfall {
+    /* 00 */ UpdateTask task;
+    /* 38 */ u8 obj38[12];
+    /* 44 */ void *unk44;
+    /* 48 */ u8 isBusy;
+} LifeNightfall;
+
 /* Creates the task that passes from the morning to the time of the match. */
 void *LifeNightfall_New(void *arg0) {
     int *p = Memory_New(0x4c);
@@ -158,7 +161,7 @@ void *LifeNightfall_New(void *arg0) {
         *(void **)p = lbl_1_data_13DD74;
         *(L4BD99C_Vec *)(p + 0x38 / 4) = *(L4BD99C_Vec *)lbl_1_data_13DD38;
         p[0x44 / 4] = 0;
-        *((char *)p + 0x48) = 0;
+        ((LifeNightfall *)p)->isBusy = 0;
     }
     if (p != 0) {
         Task_Start(p, arg0, -1);
@@ -176,14 +179,10 @@ void fn_1_4BDA6C(void) {}
 
 void fn_1_4BDA70(void) {}
 
-typedef struct LifeNightfall {
-    /* 0000 */ u8 pad0[0x44];
-    /* 0044 */ void *unk44;
-} LifeNightfall;
 /* Waits until the tables of the day games are worked out. */
 void LifeNightfall_WaitDayGames(u8 *arg0) {
     if (DayAdvance_IsActive(((LifeNightfall *)arg0)->unk44) == 0) {
-        *(L4BDAC8_Tri *)(arg0 + 0x38) = *(L4BDAC8_Tri *)lbl_1_data_13DD44;
+        *(L4BDAC8_Tri *)&((LifeNightfall *)arg0)->obj38[0] = *(L4BDAC8_Tri *)lbl_1_data_13DD44;
     }
 }
 
@@ -193,24 +192,24 @@ struct V4BDAC8 { virtual void vf08(); virtual void vf0C(); };
 extern "C" void LifeNightfall_Finish(u8 *arg0) {
     LifeSeason_SetDayPart(1);
     ((V4BDAC8 *)DayWork_GetManager())->vf0C();
-    arg0[0x48] = 0;
-    *(L4BDAC8_Tri *)(arg0 + 0x38) = *(L4BDAC8_Tri *)lbl_1_data_13DD50;
+    ((LifeNightfall *)arg0)->isBusy = 0;
+    *(L4BDAC8_Tri *)&((LifeNightfall *)arg0)->obj38[0] = *(L4BDAC8_Tri *)lbl_1_data_13DD50;
 }
 
 /* Starts passing to the time of the match, after the day games if there are any. */
 extern "C" void LifeNightfall_Start(u8 *arg0) {
-    arg0[0x48] = 1;
+    ((LifeNightfall *)arg0)->isBusy = 1;
     if (Schedule_CountGamesByTime(0, -1) == 0) {
-        *(L4BDAC8_Tri *)(arg0 + 0x38) = *(L4BDAC8_Tri *)lbl_1_data_13DD5C;
+        *(L4BDAC8_Tri *)&((LifeNightfall *)arg0)->obj38[0] = *(L4BDAC8_Tri *)lbl_1_data_13DD5C;
     } else {
         DayAdvance_StartRecordsOnly(((LifeNightfall *)arg0)->unk44);
-        *(L4BDAC8_Tri *)(arg0 + 0x38) = *(L4BDAC8_Tri *)lbl_1_data_13DD68;
+        *(L4BDAC8_Tri *)&((LifeNightfall *)arg0)->obj38[0] = *(L4BDAC8_Tri *)lbl_1_data_13DD68;
     }
 }
 
 /* Tells if it is still passing to the time of the match. */
 extern "C" u8 LifeNightfall_IsBusy(u8 *arg0) {
-    return arg0[0x48];
+    return ((LifeNightfall *)arg0)->isBusy;
 }
 #pragma cplusplus reset
 

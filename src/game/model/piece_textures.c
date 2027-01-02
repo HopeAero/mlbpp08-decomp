@@ -1,5 +1,7 @@
 /* PieceTextures, TextureSwap and TextureHook. Code from 0x158E04 to 0x159878 of ovl_main. */
 #include "common.h"
+#include "game/model/piece_textures_data.h"
+#include "game/model/texture_swap_data.h"
 #include "game/types.h"
 #include "engine/memory.h"
 #include "game/model/uniform_painter.h"
@@ -9,15 +11,6 @@
 typedef void (SeqOwner159::*SeqOwnerFn159)();
 typedef struct SeqStep159 { SeqOwnerFn159 fn; s32 unkC; } SeqStep159;
 static inline void SeqStep159_call(SeqOwner159 *self, SeqStep159 *step) { (self->*(step->fn))(); }
-typedef struct PieceTextures {
-    /* 0000 */ void *unk0;
-    /* 0004 */ void * *unk4;
-    /* 0008 */ u8 *unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ s32 unk10;
-    /* 0014 */ s32 unk14;
-    /* 0018 */ s32 unk18;
-} PieceTextures;
 #pragma cplusplus reset
 extern void *lbl_1_data_25910[];
 extern void *lbl_1_data_258F8[];
@@ -25,8 +18,8 @@ extern void* PieceTextures_Destroy(void*, s32);
 /* Prepares what gives a piece of a character its pictures and colours when it is drawn. */
 void PieceTextures_Create(void *arg0) {
     extern void *lbl_1_data_258E0[];
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((PieceTextures *)arg0)->unk0 = 0;
+    ((PieceTextures *)arg0)->unk4 = 0;
     ((PieceTextures *)arg0)->unkC = 0;
     ((PieceTextures *)arg0)->unk8 = ((u8 *)lbl_1_data_258E0);
     ((PieceTextures *)arg0)->unk10 = -1;
@@ -293,11 +286,11 @@ void PieceTextures_Apply(TexBinder158FB4 *arg0, TexSlot158FB4 *arg1, TexSlot158F
 void PieceTextures_AfterDraw(s32 *arg0, s32 arg1, s32 arg2) {
     void *p = (void *)arg0[5];
     if (p == NULL) return;
-    switch (arg0[4]) {
-    case 0: fn_1_157384(p, arg1, arg2, arg0[6]); break;
-    case 1: fn_1_157A58(p, arg1, arg2, arg0[6]); break;
-    case 7: UniformCanvas_SetTarget(p, arg1, arg2, arg0[6]); break;
-    case 8: UniformCanvas_SetTarget(p, arg1, arg2, arg0[6]); break;
+    switch (((PieceTextures *)arg0)->unk10) {
+    case 0: fn_1_157384(p, arg1, arg2, ((PieceTextures *)arg0)->unk18); break;
+    case 1: fn_1_157A58(p, arg1, arg2, ((PieceTextures *)arg0)->unk18); break;
+    case 7: UniformCanvas_SetTarget(p, arg1, arg2, ((PieceTextures *)arg0)->unk18); break;
+    case 8: UniformCanvas_SetTarget(p, arg1, arg2, ((PieceTextures *)arg0)->unk18); break;
     }
 }
 
@@ -309,11 +302,13 @@ void fn_1_1595CC(void) {
 
 void fn_1_1595D0(void) {}
 
+/* 0xC bytes */
 typedef struct TextureHook {
-    /* 0000 */ void *unk0;
-    /* 0004 */ void * *unk4;
-    /* 0008 */ u8 *unk8;
+    /* 00 */ void *unk0;
+    /* 04 */ void *unk4;
+    /* 08 */ void *unk8;
 } TextureHook;
+
 /* Takes an object that changes pictures at drawing time out of the list it was in. */
 void *TextureHook_Destroy(void *arg0, s32 arg1) {
     void *next;
@@ -337,22 +332,12 @@ void *TextureHook_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-typedef struct TextureSwap {
-    /* 0000 */ void *unk0;
-    /* 0004 */ void * *unk4;
-    /* 0008 */ u8 *unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ s32 unk10;
-    /* 0014 */ s32 unk14;
-    /* 0018 */ s32 unk18;
-    /* 001C */ s32 unk1C;
-} TextureSwap;
 extern void TextureSwap_Create(void *);
 /* Prepares a change of pictures and colours for a simple object, such as the bat. */
 void TextureSwap_Create(void *arg0) {
     extern void *lbl_1_data_25920[];
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((TextureSwap *)arg0)->unk0 = 0;
+    ((TextureSwap *)arg0)->unk4 = 0;
     ((TextureSwap *)arg0)->unkC = 0;
     ((TextureSwap *)arg0)->unk8 = ((u8 *)lbl_1_data_25920);
     ((TextureSwap *)arg0)->unk10 = 0;

@@ -1,5 +1,7 @@
 /* LifePastPlayerOptions. Code from 0x40D2AC to 0x40D870 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -14,16 +16,14 @@
 #include "engine/2d/picture.h"
 #include "engine/2d/picture_group.h"
 
-/* Life Past Player Options: 0x970 bytes. */
+/* 0x970 bytes */
 typedef struct LifePastPlayerOptions {
-    /* 0000 */ u8 pad0[0xE0];
-    /* 00E0 */ u8 objE0[0x80];
-    /* 160 */ void *unk160;
-    /* 164 */ void *unk164;
-    /* 0168 */ u8 pad168[0x8];
-    /* 0170 */ u8 obj170[0x4];
-    /* 0174 */ u8 pad174[0x7FC];
+    /* 000 */ Pane pane;
+    /* 0DC */ u8 padDC[0x4];
+    /* 0E0 */ struct { void *unk0; void *unk4; u8 pad8[0x8]; } itemsE0[9];
+    /* 170 */ u8 unk170[8][0x100];
 } LifePastPlayerOptions;
+
 extern void __construct_array(void *, void *, void *, int, int);
 extern void __destroy_arr(void *, void *, int, int);
 #include "pair.h"
@@ -139,36 +139,36 @@ void *LifePastPlayerOptions_Create(u8 *arg0) {
     u8 *p;
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_133744);
-    p = ((LifePastPlayerOptions *)arg0)->objE0;
+    p = (u8 *)((LifePastPlayerOptions *)arg0)->itemsE0;
     do {
         Math_ClearVec4(p);
         p += 0x10;
-    } while (p < (u8 *)&((LifePastPlayerOptions *)arg0)->unk160);
-    *(s32 *)(arg0 + 0x160) = 0;
-    *(s32 *)((u8 *)&((LifePastPlayerOptions *)arg0)->unk164) = 0;
-    __construct_array(((LifePastPlayerOptions *)arg0)->obj170, Picture_Create, Picture_Destroy, 0x100, 8);
+    } while (p < (u8 *)&((LifePastPlayerOptions *)arg0)->itemsE0[8].unk0);
+    *(s32 *)(arg0 + OFFSET_OF(LifePastPlayerOptions, itemsE0[8].unk0)) = 0;
+    *(s32 *)((u8 *)&((LifePastPlayerOptions *)arg0)->itemsE0[8].unk4) = 0;
+    __construct_array(((LifePastPlayerOptions *)arg0)->unk170, Picture_Create, Picture_Destroy, 0x100, 8);
     return arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *LifePastPlayerOptions_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        V40D3C4Obj *p = ((V40D3C4Obj *)((LifePastPlayerOptions *)arg0)->unk160);
+        V40D3C4Obj *p = ((V40D3C4Obj *)((LifePastPlayerOptions *)arg0)->itemsE0[8].unk0);
         u16 i;
         *(void **)arg0 = ((u8 *)lbl_1_data_133744);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            ((LifePastPlayerOptions *)arg0)->unk160 = 0;
+            ((LifePastPlayerOptions *)arg0)->itemsE0[8].unk0 = 0;
         }
-        p = ((V40D3C4Obj *)((LifePastPlayerOptions *)arg0)->unk164);
+        p = ((V40D3C4Obj *)((LifePastPlayerOptions *)arg0)->itemsE0[8].unk4);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            ((LifePastPlayerOptions *)arg0)->unk164 = 0;
+            ((LifePastPlayerOptions *)arg0)->itemsE0[8].unk4 = 0;
         }
         for (i = 0; i < 8; i++) {
-            Screen_DetachNode(arg0 + 0x170 + i * 0x100);
+            Screen_DetachNode(arg0 + OFFSET_OF(LifePastPlayerOptions, unk170) + i * 0x100);
         }
-        __destroy_arr(((LifePastPlayerOptions *)arg0)->obj170, (void *)Picture_Destroy, 0x100, 8);
+        __destroy_arr(((LifePastPlayerOptions *)arg0)->unk170, (void *)Picture_Destroy, 0x100, 8);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -211,21 +211,21 @@ extern "C" void LifePastPlayerOptions_BuildLabels(void *arg0) {
     step.y = c.y - a.y;
     ((void (*)(void *, void *))(Math_CopyVec4_F118))(&cur, &a);
     for (i = 0; i < 4; i++) {
-        ((void (*)(void *, void *))(Math_CopyVec4_F118))(self + 0xE0 + (u16)i * 16, &cur);
+        ((void (*)(void *, void *))(Math_CopyVec4_F118))(self + OFFSET_OF(LifePastPlayerOptions, itemsE0) + (u16)i * 16, &cur);
         cur.x += step.x;
     }
     ((void (*)(void *, void *))(Math_CopyVec4_F118))(&cur, &a);
     cur.y += step.y;
     for (i = 4; i < 8; i++) {
-        ((void (*)(void *, void *))(Math_CopyVec4_F118))(self + 0xE0 + (u16)i * 16, &cur);
+        ((void (*)(void *, void *))(Math_CopyVec4_F118))(self + OFFSET_OF(LifePastPlayerOptions, itemsE0) + (u16)i * 16, &cur);
         cur.x += step.x;
     }
     for (j = 0; j < 8; j++) {
-        Pane_SetRoot(self + 0x170 + (u16)j * 256, 0);
-        ((void (*)(void *, void *))(Screen_AttachNode))(self + 0x170 + (u16)j * 256, self);
-        Picture_Load(self + 0x170 + (u16)j * 256, slotFile40D, (s32)slotTexts40D[(u16)j]);
-        Pane_SetPos(self + 0x170 + (u16)j * 256, self + 0xE0 + (u16)j * 16);
-        ((VObj40D4FC *)(self + 0x170 + (u16)j * 256))->vf10(1);
+        Pane_SetRoot(self + OFFSET_OF(LifePastPlayerOptions, unk170) + (u16)j * 256, 0);
+        ((void (*)(void *, void *))(Screen_AttachNode))(self + OFFSET_OF(LifePastPlayerOptions, unk170) + (u16)j * 256, self);
+        Picture_Load(self + OFFSET_OF(LifePastPlayerOptions, unk170) + (u16)j * 256, slotFile40D, (s32)slotTexts40D[(u16)j]);
+        Pane_SetPos(self + OFFSET_OF(LifePastPlayerOptions, unk170) + (u16)j * 256, self + OFFSET_OF(LifePastPlayerOptions, itemsE0) + (u16)j * 16);
+        ((VObj40D4FC *)(self + OFFSET_OF(LifePastPlayerOptions, unk170) + (u16)j * 256))->vf10(1);
     }
 }
 #pragma opt_common_subs reset
@@ -247,16 +247,16 @@ extern "C" void LifePastPlayerOptions_BuildFrames(LifePastPlayerOptions *self) {
     Layout_LoadPoint(&b, (s32)slotFile40D, (s32)boxAPos40D[1]);
     Layout_LoadPoint(&c, (s32)slotFile40D, (s32)boxBPos40D[0]);
     Layout_LoadPoint(&d, (s32)slotFile40D, (s32)boxBPos40D[1]);
-    self->unk160 = (Screen_CreatePanel)((u8 *)self, 0);
-    Pane_SetRoot(self->unk160, 0);
-    (((VObj40D6F0 *)((LifePastPlayerOptions *)self)->unk160))->vf3C(b.x - a.x, b.y - a.y);
-    Pane_SetPos(self->unk160, &a);
-    (((VObj40D6F0 *)((LifePastPlayerOptions *)self)->unk160))->vf10(1);
-    self->unk164 = (Screen_CreatePanel)((u8 *)self, 1);
-    Pane_SetRoot(self->unk164, 0);
-    (((VObj40D6F0 *)((LifePastPlayerOptions *)self)->unk164))->vf3C(d.x - c.x, d.y - c.y);
-    Pane_SetPos(self->unk164, &c);
-    (((VObj40D6F0 *)((LifePastPlayerOptions *)self)->unk164))->vf10(1);
+    self->itemsE0[8].unk0 = (Screen_CreatePanel)((u8 *)self, 0);
+    Pane_SetRoot(self->itemsE0[8].unk0, 0);
+    (((VObj40D6F0 *)self->itemsE0[8].unk0))->vf3C(b.x - a.x, b.y - a.y);
+    Pane_SetPos(self->itemsE0[8].unk0, &a);
+    (((VObj40D6F0 *)self->itemsE0[8].unk0))->vf10(1);
+    self->itemsE0[8].unk4 = (Screen_CreatePanel)((u8 *)self, 1);
+    Pane_SetRoot(self->itemsE0[8].unk4, 0);
+    (((VObj40D6F0 *)self->itemsE0[8].unk4))->vf3C(d.x - c.x, d.y - c.y);
+    Pane_SetPos(self->itemsE0[8].unk4, &c);
+    (((VObj40D6F0 *)self->itemsE0[8].unk4))->vf10(1);
 }
 #pragma cplusplus reset
 #pragma cplusplus reset

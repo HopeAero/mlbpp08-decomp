@@ -1,5 +1,10 @@
 /* Success, SuccessMatch and MatchResult. Code from 0x1F17E8 to 0x1F43D4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/match/match_result_data.h"
+#include "game/success/success_data.h"
+#include "game/success/success_match_data.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
@@ -590,19 +595,19 @@ void Success_OpenScreen(u32 id) {
         Task_Start(p, (void *)((MatchState *)gMatch)->unk1A0AC, -1);
         break;
     case 5:
-        *(s32 *)&lbl_1_bss_9530 = SuccessEndMenu_Open(((MatchState *)gMatch)->unk1A0AC, ((MatchState *)gMatch)->unk1A0AC + 0x380);
+        *(s32 *)&lbl_1_bss_9530 = SuccessEndMenu_Open(((MatchState *)gMatch)->unk1A0AC, &((Success *)((MatchState *)gMatch)->unk1A0AC)->layer);
         break;
     case 10:
-        *(s32 *)&lbl_1_bss_9530 = SuccessSettings_Open(((MatchState *)gMatch)->unk1A0AC, ((MatchState *)gMatch)->unk1A0AC + 0x380);
+        *(s32 *)&lbl_1_bss_9530 = SuccessSettings_Open(((MatchState *)gMatch)->unk1A0AC, &((Success *)((MatchState *)gMatch)->unk1A0AC)->layer);
         break;
     case 11:
-        *(s32 *)&lbl_1_bss_9530 = SuccessNameEntry_New(((MatchState *)gMatch)->unk1A0AC, ((MatchState *)gMatch)->unk1A0AC + 0x380);
+        *(s32 *)&lbl_1_bss_9530 = SuccessNameEntry_New(((MatchState *)gMatch)->unk1A0AC, &((Success *)((MatchState *)gMatch)->unk1A0AC)->layer);
         break;
     case 12:
-        *(s32 *)&lbl_1_bss_9530 = SuccessCharMake_Open(((MatchState *)gMatch)->unk1A0AC, ((MatchState *)gMatch)->unk1A0AC + 0x380);
+        *(s32 *)&lbl_1_bss_9530 = SuccessCharMake_Open(((MatchState *)gMatch)->unk1A0AC, &((Success *)((MatchState *)gMatch)->unk1A0AC)->layer);
         break;
     case 15:
-        *(s32 *)&lbl_1_bss_9530 = SuccessGameOver_Open(((MatchState *)gMatch)->unk1A0AC, ((MatchState *)gMatch)->unk1A0AC + 0x380);
+        *(s32 *)&lbl_1_bss_9530 = SuccessGameOver_Open(((MatchState *)gMatch)->unk1A0AC, &((Success *)((MatchState *)gMatch)->unk1A0AC)->layer);
         break;
     default:
         *(s32 *)&lbl_1_bss_9530 = 0;
@@ -614,8 +619,8 @@ void Success_OpenScreen(u32 id) {
 void Success_ForgetChild(void *arg0, void *arg1) {
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (((void *(*)(void))Task_GetCaller)() == M2C_FIELD(arg0, void **, 0x9F0)) {
-            M2C_FIELD(arg0, void **, 0x9F0) = 0;
+        if (((void *(*)(void))Task_GetCaller)() == ((Success *)arg0)->stage) {
+            ((Success *)arg0)->stage = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -642,10 +647,10 @@ void Success_FreeHeroFaces(void *arg0);
 
 /* Loads the data of the characters and of the rival teams. */
 s32 Success_LoadPlayerData(u8 *arg0) {
-    if (arg0[0x150] != 0) {
+    if (((Success *)arg0)->unk150 != 0) {
         return 0;
     }
-    arg0[0x150] = 1;
+    ((Success *)arg0)->unk150 = 1;
     FileLoader_Request(Engine_GetFiles(), FILE_ScsPlayerData);
     Success_LoadHeroFaces(arg0);
     FileLoader_Request(Engine_GetFiles(), FILE_ScsEnemyData1);
@@ -676,10 +681,10 @@ s32 Success_FreeBuffers(u8 *arg0) {
     FileLoader_Release(Engine_GetFiles(), (void *)FILE_ScsPlayerData);
     FileLoader_Release(Engine_GetFiles(), (void *)FILE_ScsEnemyData1);
     FileLoader_Release(Engine_GetFiles(), (void *)FILE_ScsEnemyData2);
-    arg0[0x150] = 0;
-    if (*(void **)(arg0 + 0x160) != 0) {
-        Memory_Free(*(void **)(arg0 + 0x160));
-        *(void **)(arg0 + 0x160) = 0;
+    ((Success *)arg0)->unk150 = 0;
+    if (((Success *)arg0)->unk160 != 0) {
+        Memory_Free(((Success *)arg0)->unk160);
+        ((Success *)arg0)->unk160 = 0;
     }
     return 1;
 }
@@ -716,7 +721,7 @@ void Success_FreeHeroFaces(void *arg0) {
 
 /* Tells which look of the characters to use: from December of the first year on, the one of the second team. */
 s32 Success_GetTeamFaceSet(void) {
-    if (lbl_1_bss_BA58[0x2C48] == 2 || lbl_1_bss_BA58[0x2C49] == 12) {
+    if (((SuccessState *)lbl_1_bss_BA58)->year == 2 || ((SuccessState *)lbl_1_bss_BA58)->month == 12) {
         return 0x36;
     }
     return 1;
@@ -778,65 +783,65 @@ extern "C" void * Success_Create(void * arg0, void * mode_) {
     s32 t;
     UpdateTask_Create(p);
     *(void **)p = (void *)((u8 *)lbl_1_data_52FD0);
-    ((s32 (*)(s32))Picture_Create)((s32)(p + 0x50));
-    ((s32 (*)(s32))Node_Init)((s32)(p + 0x1E0));
-    ((s32 (*)(s32))Node_Init)((s32)(p + 0x220));
-    ((s32 (*)(s32))Node_Init)((s32)(p + 0x260));
-    ((s32 (*)(s32))Node_Init)((s32)(p + 0x2A0));
-    ((s32 (*)(s32))OriginNode_Create)((s32)(p + 0x2E0));
-    ((s32 (*)(s32))OriginNode_Create)((s32)(p + 0x330));
-    ((s32 (*)(s32))Pane_Create)((s32)(p + 0x380));
-    ((s32 (*)(s32))Pane_Create)((s32)(p + 0x460));
-    ((s32 (*)(s32))Pane_Create)((s32)(p + 0x540));
-    ((s32 (*)(s32))Scene_Init)((s32)(p + 0x630));
-    ((s32 (*)(s32))Camera_Create)((s32)(p + 0x730));
-    *(PMF *)(p + 0xA08) = *(PMF *)((u8 *)&lbl_1_data_52C58);
-    p[0x150] = 0;
+    ((s32 (*)(s32))Picture_Create)((s32)(p + OFFSET_OF(Success, picture)));
+    ((s32 (*)(s32))Node_Init)((s32)(p + OFFSET_OF(Success, root)));
+    ((s32 (*)(s32))Node_Init)((s32)(p + OFFSET_OF(Success, node220)));
+    ((s32 (*)(s32))Node_Init)((s32)(p + OFFSET_OF(Success, node260)));
+    ((s32 (*)(s32))Node_Init)((s32)(p + OFFSET_OF(Success, node2A0)));
+    ((s32 (*)(s32))OriginNode_Create)((s32)(p + OFFSET_OF(Success, origin2E0)));
+    ((s32 (*)(s32))OriginNode_Create)((s32)(p + OFFSET_OF(Success, origin330)));
+    ((s32 (*)(s32))Pane_Create)((s32)(p + OFFSET_OF(Success, layer)));
+    ((s32 (*)(s32))Pane_Create)((s32)(p + OFFSET_OF(Success, layer460)));
+    ((s32 (*)(s32))Pane_Create)((s32)(p + OFFSET_OF(Success, layer540)));
+    ((s32 (*)(s32))Scene_Init)((s32)(p + OFFSET_OF(Success, scene)));
+    ((s32 (*)(s32))Camera_Create)((s32)(p + OFFSET_OF(Success, camera)));
+    *(PMF *)&((Success *)p)->step[0] = *(PMF *)((u8 *)&lbl_1_data_52C58);
+    ((Success *)p)->unk150 = 0;
     g[0x19] = 0;
-    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + 0x630), (s32)(((s32 (*)(void))GameRoot_GetScreenLayer)()));
-    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + 0x730), (s32)(p + 0x630));
-    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + 0x1E0), (s32)(((s32 (*)(void))Engine_GetRootNode)()));
-    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + 0x220), (s32)(p + 0x1E0));
-    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + 0x260), (s32)(p + 0x1E0));
-    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + 0x2A0), (s32)(p + 0x1E0));
-    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + 0x2E0), (s32)(p + 0x220));
-    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + 0x330), (s32)(p + 0x2A0));
-    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + 0x460), (s32)(p + 0x2E0));
-    Pane_SetPosXY(p + 0x460, 0.0f, 0.0f);
-    ((s32 (*)(s32, f32))Pane_SetZ)((s32)(p + 0x460), *(f32 *)((u8 *)lbl_1_rodata_184AC));
-    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + 0x380), (s32)(p + 0x330));
-    Pane_SetPosXY(p + 0x380, 0.0f, 0.0f);
-    ((s32 (*)(s32, f32))Pane_SetZ)((s32)(p + 0x380), 0.0f);
-    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + 0x540), (s32)(p + 0x330));
-    Pane_SetPosXY(p + 0x540, 0.0f, 0.0f);
-    ((s32 (*)(s32, f32))Pane_SetZ)((s32)(p + 0x540), 0.0f);
-    *(s32 *)(p + 0xA00) = 0;
-    Screen_DetachNode(p + 0x50);
-    *(s32 *)(p + 0x9F0) = 0;
+    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + OFFSET_OF(Success, scene)), (s32)(((s32 (*)(void))GameRoot_GetScreenLayer)()));
+    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + OFFSET_OF(Success, camera)), (s32)(p + OFFSET_OF(Success, scene)));
+    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + OFFSET_OF(Success, root)), (s32)(((s32 (*)(void))Engine_GetRootNode)()));
+    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + OFFSET_OF(Success, node220)), (s32)(p + OFFSET_OF(Success, root)));
+    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + OFFSET_OF(Success, node260)), (s32)(p + OFFSET_OF(Success, root)));
+    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + OFFSET_OF(Success, node2A0)), (s32)(p + OFFSET_OF(Success, root)));
+    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + OFFSET_OF(Success, origin2E0)), (s32)(p + OFFSET_OF(Success, node220)));
+    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + OFFSET_OF(Success, origin330)), (s32)(p + OFFSET_OF(Success, node2A0)));
+    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + OFFSET_OF(Success, layer460)), (s32)(p + OFFSET_OF(Success, origin2E0)));
+    Pane_SetPosXY((u8 *)&((Success *)p)->layer460, 0.0f, 0.0f);
+    ((s32 (*)(s32, f32))Pane_SetZ)((s32)(p + OFFSET_OF(Success, layer460)), *(f32 *)((u8 *)lbl_1_rodata_184AC));
+    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + OFFSET_OF(Success, layer)), (s32)(p + OFFSET_OF(Success, origin330)));
+    Pane_SetPosXY((u8 *)&((Success *)p)->layer, 0.0f, 0.0f);
+    ((s32 (*)(s32, f32))Pane_SetZ)((s32)(p + OFFSET_OF(Success, layer)), 0.0f);
+    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + OFFSET_OF(Success, layer540)), (s32)(p + OFFSET_OF(Success, origin330)));
+    Pane_SetPosXY((u8 *)&((Success *)p)->layer540, 0.0f, 0.0f);
+    ((s32 (*)(s32, f32))Pane_SetZ)((s32)(p + OFFSET_OF(Success, layer540)), 0.0f);
+    ((Success *)p)->unkA00 = 0;
+    Screen_DetachNode((u8 *)&((Success *)p)->picture);
+    ((Success *)p)->stage = 0;
     ((s32 (*)(s32))LoadingSign_Show)((s32)(1));
-    *(s32 *)(p + 0x9F4) = (s32)((s32 (*)(s32))NamePool_New)((s32)(p));
+    *(s32 *)&((Success *)p)->namePool = (s32)((s32 (*)(s32))NamePool_New)((s32)(p));
     Scene_AddFile(Scene_GetManager(), FILE_env_common);
     Scene_AddFile(Scene_GetManager(), FILE_env_menu_common);
-    *(s32 *)(p + 0x9FC) = (s32)Heap_AllocFromTail(gMem1Heap, 0x400, 0x40);
-    *(s32 *)(p + 0x9F8) = (s32)SuccessSavePort_New(p, 0);
+    *(s32 *)&((Success *)p)->buffer = (s32)Heap_AllocFromTail(gMem1Heap, 0x400, 0x40);
+    *(s32 *)&((Success *)p)->savePort = (s32)SuccessSavePort_New(p, 0);
     if (mode == 1) {
         Success_AllocateBuffers(p);
         Success_LoadPlayerData(p);
         t = (s32)Engine_GetFrameCount();
         t -= *(s32 *)(g + 0x30);
-        *(s32 *)(lbl_1_bss_BA58 + 0x100) += t;
-        ((s32 (*)(s32, s32))MatchResult_Copy)((s32)(p + 0x164), (s32)(gMatch + 0x1A0B0));
-        if (lbl_1_bss_BA58[0x13C] == 0) {
+        ((SuccessState *)lbl_1_bss_BA58)->playTime += t;
+        ((s32 (*)(s32, s32))MatchResult_Copy)((s32)&((Success *)p)->matchResult, (s32)(gMatch + 0x1A0B0));
+        if (((SuccessState *)lbl_1_bss_BA58)->unk13C == 0) {
             SuccessMatch_RecordResult();
         }
     }
     ((V *)PadManager_GetMergedPad(Engine_GetPad(), 0))->v5C(0);
-    *(s32 *)(p + 0x38) = mode;
+    ((Success *)p)->unk38 = mode;
     *(s16 *)(g + 0x14) = 0;
     *(s32 *)(g + 8) = 0;
     *(s32 *)(g + 4) = 0;
-    *(s32 *)(p + 0x3C) = 0;
-    *(s32 *)(p + 0x40) = 0;
+    ((Success *)p)->unk3C = 0;
+    ((Success *)p)->unk40 = 0;
     return arg0;
 }
 #pragma pool_data reset
@@ -862,7 +867,7 @@ struct Record1F2030 {
 };
 /* Copies a block of results of the match. */
 extern "C" void MatchResult_Copy(Record1F2030 *dst, const Record1F2030 *src) {
-    *dst = *src;
+    *(Record1F2030 *)&((MatchResult *)dst)->unk0 = *(Record1F2030 *)&((MatchResult *)src)->unk0;
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -874,18 +879,18 @@ extern void OriginNode_Destroy(void *, int);
 /* Destroys the Success game. */
 void *Success_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Camera_Destroy((u8 *)arg0 + 0x730, -1);
-        Scene_Destroy((u8 *)arg0 + 0x630, -1);
-        Pane_Destroy((u8 *)arg0 + 0x540, -1);
-        Pane_Destroy((u8 *)arg0 + 0x460, -1);
-        Pane_Destroy((u8 *)arg0 + 0x380, -1);
-        OriginNode_Destroy((u8 *)arg0 + 0x330, -1);
-        OriginNode_Destroy((u8 *)arg0 + 0x2E0, -1);
-        Node_Destroy((u8 *)arg0 + 0x2A0, -1);
-        Node_Destroy((u8 *)arg0 + 0x260, -1);
-        Node_Destroy((u8 *)arg0 + 0x220, -1);
-        Node_Destroy((u8 *)arg0 + 0x1E0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x50, -1);
+        Camera_Destroy(&((Success *)arg0)->camera, -1);
+        Scene_Destroy(&((Success *)arg0)->scene, -1);
+        Pane_Destroy(&((Success *)arg0)->layer540, -1);
+        Pane_Destroy(&((Success *)arg0)->layer460, -1);
+        Pane_Destroy(&((Success *)arg0)->layer, -1);
+        OriginNode_Destroy(((Success *)arg0)->origin330, -1);
+        OriginNode_Destroy(((Success *)arg0)->origin2E0, -1);
+        Node_Destroy(&((Success *)arg0)->node2A0, -1);
+        Node_Destroy(&((Success *)arg0)->node260, -1);
+        Node_Destroy(&((Success *)arg0)->node220, -1);
+        Node_Destroy(&((Success *)arg0)->root, -1);
+        Picture_Destroy(&((Success *)arg0)->picture, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -907,7 +912,7 @@ struct Obj1F2698 {
 /* Runs one frame of the current step and counts the time played. */
 extern "C" void Success_Update(Obj1F2698 *arg0) {
     (arg0->*arg0->callback)();
-    ++*(s32 *)(lbl_1_bss_BA58 + 0x100);
+    ++((SuccessState *)lbl_1_bss_BA58)->playTime;
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -928,28 +933,28 @@ extern "C" void FileLoader_ReleaseList(void *, void *);
 extern "C" void Success_Release(u8 *arg0) {
     Obj1F01B0 *obj;
 
-    if (*(void **)(arg0 + 0x9F0) != 0) {
-        Task_Kill(*(void **)(arg0 + 0x9F0));
-        *(void **)(arg0 + 0x9F0) = 0;
+    if (((Success *)arg0)->stage != 0) {
+        Task_Kill(((Success *)arg0)->stage);
+        ((Success *)arg0)->stage = 0;
     }
-    if (*(void **)(arg0 + 0x9FC) != 0) {
-        Memory_Free(*(void **)(arg0 + 0x9FC));
-        *(void **)(arg0 + 0x9FC) = 0;
+    if (((Success *)arg0)->buffer != 0) {
+        Memory_Free(((Success *)arg0)->buffer);
+        ((Success *)arg0)->buffer = 0;
     }
-    obj = *(Obj1F01B0 **)(arg0 + 0xA00);
+    obj = ((Obj1F01B0 *)((Success *)arg0)->unkA00);
     if (obj != 0) {
         delete obj;
-        *(Obj1F01B0 **)(arg0 + 0xA00) = 0;
+        ((Success *)arg0)->unkA00 = 0;
     }
-    Screen_DetachNode(arg0 + 0x50);
-    Screen_DetachNode(arg0 + 0x2E0);
-    Screen_DetachNode(arg0 + 0x330);
-    Screen_DetachNode(arg0 + 0x460);
-    Screen_DetachNode(arg0 + 0x380);
-    Screen_DetachNode(arg0 + 0x220);
-    Screen_DetachNode(arg0 + 0x260);
-    Screen_DetachNode(arg0 + 0x2A0);
-    Screen_DetachNode(arg0 + 0x1E0);
+    Screen_DetachNode(&((Success *)arg0)->picture);
+    Screen_DetachNode(((Success *)arg0)->origin2E0);
+    Screen_DetachNode(((Success *)arg0)->origin330);
+    Screen_DetachNode(&((Success *)arg0)->layer460);
+    Screen_DetachNode(&((Success *)arg0)->layer);
+    Screen_DetachNode(&((Success *)arg0)->node220);
+    Screen_DetachNode(&((Success *)arg0)->node260);
+    Screen_DetachNode(&((Success *)arg0)->node2A0);
+    Screen_DetachNode(&((Success *)arg0)->root);
     Success_FreeBuffers(arg0);
     Scene_AddFile(Scene_GetManager(), FILE_env_common);
     Scene_AddFile(Scene_GetManager(), FILE_env_menu_common);
@@ -969,14 +974,14 @@ void Success_SetStep(void *arg0, struct Unk12 *arg1);
 void Success_StepWaitSystem(u8 *arg0) {
     extern void Sound_LoadGroup(void *, s32);
     struct Unk12 s;
-    if (SavePort_IsBusy(*(void **)(arg0 + 0x9F8)) == 0 && FileLoader_IsBusy(Engine_GetFiles()) == 0) {
+    if (SavePort_IsBusy(((Success *)arg0)->savePort) == 0 && FileLoader_IsBusy(Engine_GetFiles()) == 0) {
         if (fn_1_DA32C(Scene_GetManager()) != 0) {
-            arg0[0x15C] = 0;
+            ((Success *)arg0)->unk15C = 0;
         } else {
             Scene_ShowBackground(Scene_GetManager());
-            arg0[0x15C] = 1;
+            ((Success *)arg0)->unk15C = 1;
         }
-        *(s32 *)(arg0 + 0x158) = 0;
+        ((Success *)arg0)->unk158 = 0;
         Sound_LoadGroup(Engine_GetSound(), 2);
         s = (*(struct Unk12 *)&lbl_1_data_52C64);
         Success_SetStep(arg0, &s);
@@ -987,7 +992,7 @@ void Success_StepWaitSystem(u8 *arg0) {
 #pragma dont_inline on
 /* Sets the function that runs every frame from now on. */
 void Success_SetStep(void *__restrict arg0, struct Unk12 *__restrict arg1) {
-    struct Unk12 *__restrict dst = (struct Unk12 *)((u8 *)arg0 + 0xA08);
+    struct Unk12 *__restrict dst = (struct Unk12 *)((Success *)arg0)->step;
     dst->a = arg1->a;
     dst->b = arg1->b;
     dst->c = arg1->c;
@@ -1004,9 +1009,9 @@ void Success_StepStart(void *arg0) {
         return;
     }
     MenuBackground_GetColor(ray);
-    Camera_SetClearColor(p + 0x730, ray);
-    Screen_DetachNode(p + 0x50);
-    { s32 st = *(s32 *)(p + 0x38);
+    Camera_SetClearColor(&((Success *)p)->camera, ray);
+    Screen_DetachNode(&((Success *)p)->picture);
+    { s32 st = ((Success *)p)->unk38;
     if (st == 0) goto c0; if (st == 1) goto c1; return;
     c0:
         Success_ClearState();
@@ -1015,8 +1020,8 @@ void Success_StepStart(void *arg0) {
         ((void (*)(void *, SceneMethod))Success_SetStep)(arg0, sStep2);
         return;
     c1:
-        if (*(s32 *)(p + 0x9F0) == 0) {
-            *(s32 *)(p + 0x9F0) = (s32)((s32 (*)())SuccessStage_Open)((void *)((MatchState *)gMatch)->unk1A0AC, p + 0x380);
+        if (((Success *)p)->stage == 0) {
+            *(s32 *)&((Success *)p)->stage = (s32)((s32 (*)())SuccessStage_Open)((void *)((MatchState *)gMatch)->unk1A0AC, &((Success *)p)->layer);
         }
         if (((GS *)lbl_1_bss_BA58)->x13C == 0) {
             ((void (*)(void *, SceneMethod))Success_SetStep)(arg0, sStep3);
@@ -1035,8 +1040,8 @@ void Success_StepBeginExit(u8 *arg0)
     extern void Success_SetStep();
     struct Unk12 s;
     Sound_Post(0x40A);
-    Screen_DetachNode(arg0 + 0x50);
-    *(s32 *)(arg0 + 0xA04) = 10;
+    Screen_DetachNode(&((Success *)arg0)->picture);
+    ((Success *)arg0)->unkA04 = 10;
     s = (*(struct Unk12 *)&lbl_1_data_52C94);
     Success_SetStep(arg0, &s);
 }
@@ -1049,8 +1054,8 @@ void Success_StepFadeExit(u8 *arg0)
     extern void Success_SetStep();
     extern void Sound_LoadGroup(void *, s32);
     struct Unk12 s;
-    s32 v = *(s32 *)(arg0 + 0xA04) - 1;
-    *(s32 *)(arg0 + 0xA04) = v;
+    s32 v = ((Success *)arg0)->unkA04 - 1;
+    ((Success *)arg0)->unkA04 = v;
     if (v == 0) {
         Sound_Post(0x400);
         LoadingSign_Show(1);
@@ -1070,11 +1075,11 @@ void Success_StepExit(u8 *arg0)
     s32 v;
     Engine_GetSound();
     if (Sound_IsLoading() == 0) {
-        v = *(s32 *)(arg0 + 0x158);
+        v = ((Success *)arg0)->unk158;
         if (v == 0) {
             Scene_RequestChange(Scene_GetManager(), 5);
         } else {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2CAE) = v;
+            ((SuccessState *)lbl_1_bss_BA58)->points = v;
             Scene_RequestChange(Scene_GetManager(), 0x139);
         }
         LoadingSign_Show(0);
@@ -1132,7 +1137,7 @@ void Success_StepChoosePhase(void *arg0) {
         ((void (*)(void *, SceneMethod))Success_SetStep)(arg0, sStep10);
         break;
     case 3:
-        *(s32 *)(p + 0x158) = 0;
+        ((Success *)p)->unk158 = 0;
         ((void (*)(void *, SceneMethod))Success_SetStep)(arg0, sStep11);
         break;
     case 9:
@@ -1146,15 +1151,15 @@ void Success_StepChoosePhase(void *arg0) {
         ((void (*)(void *, SceneMethod))Success_SetStep)(arg0, sStep14);
         break;
     case 4:
-        if (p[0x150] == 0) {
+        if (((Success *)p)->unk150 == 0) {
             Success_AllocateBuffers(p);
             Success_LoadPlayerData(p);
         }
         if (*(s32 *)&lbl_1_bss_9524 == 0xC) {
             ((GS *)lbl_1_bss_BA58)->b1 = 0;
         }
-        if (*(s32 *)(p + 0x9F0) == 0) {
-            *(s32 *)(p + 0x9F0) = (s32)((s32 (*)())SuccessStage_Open)((void *)((MatchState *)gMatch)->unk1A0AC, p + 0x380);
+        if (((Success *)p)->stage == 0) {
+            *(s32 *)&((Success *)p)->stage = (s32)((s32 (*)())SuccessStage_Open)((void *)((MatchState *)gMatch)->unk1A0AC, &((Success *)p)->layer);
         }
         ((void (*)(void *, SceneMethod))Success_SetStep)(arg0, sStep15);
         break;
@@ -1185,9 +1190,9 @@ void Success_StepChoosePhase(void *arg0) {
         ((void (*)(void *, SceneMethod))Success_SetStep)(arg0, sStep23);
         break;
     case 13:
-        *(s32 *)(p + 0x158) = 0;
+        ((Success *)p)->unk158 = 0;
         if ((s32)((GS *)lbl_1_bss_BA58)->x13B == 1) {
-            *(s32 *)(p + 0x158) = 0x1F4;
+            ((Success *)p)->unk158 = 0x1F4;
             if (++((u32 *)lbl_1_bss_E7B0)[3] > 0x7FFFFFFE) {
                 ((u32 *)lbl_1_bss_E7B0)[3] = 0x7FFFFFFF;
             }
@@ -1283,7 +1288,7 @@ void Success_StepOpenPrologue(void *arg0) {
     void SuccessPrologue_Open();
     void Success_SetStep();
     struct Unk12 s;
-    SuccessPrologue_Open(arg0, ((MatchState *)gMatch)->unk1A0AC + 0x380);
+    SuccessPrologue_Open(arg0, &((Success *)((MatchState *)gMatch)->unk1A0AC)->layer);
     s = (*(struct Unk12 *)lbl_1_data_52E8C);
     Success_SetStep(arg0, &s);
 }
@@ -1309,9 +1314,9 @@ void Success_StepSetFirstWeek(void *arg0) {
     extern s32 gSuccessPhase;
     void Success_SetStep();
     struct Unk12 s;
-    lbl_1_bss_BA58[0x2C48] = 1;
-    lbl_1_bss_BA58[0x2C49] = 2;
-    lbl_1_bss_BA58[0x2C4A] = 1;
+    ((SuccessState *)lbl_1_bss_BA58)->year = 1;
+    ((SuccessState *)lbl_1_bss_BA58)->month = 2;
+    ((SuccessState *)lbl_1_bss_BA58)->week = 1;
     gSuccessPhase = 4;
     s = (*(struct Unk12 *)lbl_1_data_52EA4);
     Success_SetStep(arg0, &s);
@@ -1390,7 +1395,7 @@ void SuccessMatch_StepShowVersus(u8 *arg0) {
     if (Fade_IsRunning() == 0) {
         fn_1_226210();
         mode = 0;
-        switch (lbl_1_bss_BA58[0x2C48]) {
+        switch (((SuccessState *)lbl_1_bss_BA58)->year) {
             case 1:
                 mode = 0x26;
                 break;
@@ -1398,17 +1403,17 @@ void SuccessMatch_StepShowVersus(u8 *arg0) {
                 mode = 0x27;
                 break;
         }
-        *(void **)(arg0 + 0x154) = SuccessVersus_Open(
+        ((SuccessMatch *)arg0)->unk154 = SuccessVersus_Open(
             arg0,
-            (s32)(arg0 + 0x460),
-            (s32)(arg0 + 0x460),
+            (s32)(arg0 + OFFSET_OF(SuccessMatch, obj460)),
+            (s32)(arg0 + OFFSET_OF(SuccessMatch, obj460)),
             0,
             (u8)SuccessMatch_GetSeriesGame(),
             Player_GetRecordTeam(lbl_1_bss_BA58),
-            lbl_1_bss_BA58[0x13F],
+            ((SuccessState *)lbl_1_bss_BA58)->rival,
             mode
         );
-        *(s32 *)(arg0 + 0xA04) = 0;
+        ((SuccessMatch *)arg0)->unkA04 = 0;
         s = (*(struct Unk12 *)lbl_1_data_52ED4);
         Success_SetStep(arg0, &s);
     }
@@ -1421,11 +1426,11 @@ void SuccessMatch_StepHoldVersus(u8 *arg0) {
     extern void SuccessVersus_Close();
     void Success_SetStep();
     struct Unk12 s;
-    if (SuccessVersus_IsBusy(*(void **)(arg0 + 0x154)) == 0) {
-        s32 n = *(s32 *)(arg0 + 0xA04) + 1;
-        *(s32 *)(arg0 + 0xA04) = n;
+    if (SuccessVersus_IsBusy(((SuccessMatch *)arg0)->unk154) == 0) {
+        s32 n = ((SuccessMatch *)arg0)->unkA04 + 1;
+        ((SuccessMatch *)arg0)->unkA04 = n;
         if (n > 0x3C) {
-            SuccessVersus_Close(*(void **)(arg0 + 0x154));
+            SuccessVersus_Close(((SuccessMatch *)arg0)->unk154);
             s = (*(struct Unk12 *)lbl_1_data_52EE0);
             Success_SetStep(arg0, &s);
         }
@@ -1453,7 +1458,7 @@ void SuccessMatch_StepGoToField(void *arg0) {
     extern void Scene_RequestChange();
     extern void SuccessMatchTask_Open();
     extern void UpdateTask_SetFinished();
-    lbl_1_bss_BA58[0x13C] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->unk13C = 0;
     lbl_1_bss_9550 = (s32)Engine_GetFrameCount();
     lbl_1_bss_9539 = 1;
     Scene_RequestChange(Scene_GetManager(), 0x19F);
@@ -1495,7 +1500,7 @@ void SuccessMatch_StepShowResult(u8 *arg0) {
     void SuccessVersus_SetScore(void *, s32, s32);
     void Success_SetStep(void *, struct Unk12 *);
 
-    if ((u8)SuccessMatch_GetSeriesGame() == 3 && lbl_1_bss_BA58[0x13D] == 1) {
+    if ((u8)SuccessMatch_GetSeriesGame() == 3 && ((SuccessState *)lbl_1_bss_BA58)->unk13D == 1) {
         struct Unk12 s;
         lbl_1_bss_9538 = 1;
         s = (*(struct Unk12 *)lbl_1_data_52EF8);
@@ -1504,7 +1509,7 @@ void SuccessMatch_StepShowResult(u8 *arg0) {
         struct Unk12 s;
         s32 mode = 0;
         void *result;
-        switch (lbl_1_bss_BA58[0x2C48]) {
+        switch (((SuccessState *)lbl_1_bss_BA58)->year) {
             case 1:
                 mode = 0x26;
                 break;
@@ -1514,17 +1519,17 @@ void SuccessMatch_StepShowResult(u8 *arg0) {
         }
         result = SuccessVersus_Open(
             arg0,
-            (s32)(arg0 + 0x460),
-            (s32)(arg0 + 0x460),
+            (s32)(arg0 + OFFSET_OF(SuccessMatch, obj460)),
+            (s32)(arg0 + OFFSET_OF(SuccessMatch, obj460)),
             3,
             (u8)SuccessMatch_GetSeriesGame(),
             Player_GetRecordTeam(lbl_1_bss_BA58),
-            lbl_1_bss_BA58[0x13F],
+            ((SuccessState *)lbl_1_bss_BA58)->rival,
             mode
         );
-        *(void **)(arg0 + 0x154) = result;
-        SuccessVersus_SetScore(result, lbl_1_bss_BA58[0x141], lbl_1_bss_BA58[0x142]);
-        *(s32 *)(arg0 + 0xA04) = 0;
+        ((SuccessMatch *)arg0)->unk154 = result;
+        SuccessVersus_SetScore(result, ((SuccessState *)lbl_1_bss_BA58)->score, ((SuccessState *)lbl_1_bss_BA58)->rivalScore);
+        ((SuccessMatch *)arg0)->unkA04 = 0;
         s = (*(struct Unk12 *)lbl_1_data_52F04);
         Success_SetStep(arg0, &s);
     }
@@ -1537,11 +1542,11 @@ void SuccessMatch_StepHoldResult(u8 *arg0) {
     extern void SuccessVersus_Close();
     void Success_SetStep();
     struct Unk12 s;
-    if (SuccessVersus_IsBusy(*(void **)(arg0 + 0x154)) == 0) {
-        s32 n = *(s32 *)(arg0 + 0xA04) + 1;
-        *(s32 *)(arg0 + 0xA04) = n;
+    if (SuccessVersus_IsBusy(((SuccessMatch *)arg0)->unk154) == 0) {
+        s32 n = ((SuccessMatch *)arg0)->unkA04 + 1;
+        ((SuccessMatch *)arg0)->unkA04 = n;
         if (n > 0x1E) {
-            SuccessVersus_Close(*(void **)(arg0 + 0x154));
+            SuccessVersus_Close(((SuccessMatch *)arg0)->unk154);
             s = (*(struct Unk12 *)lbl_1_data_52F10);
             Success_SetStep(arg0, &s);
         }
@@ -1569,12 +1574,12 @@ void SuccessMatch_StepReturnToStory(u8* arg0) {
     void* SuccessStage_Open(void*, void*);
     void Success_SetStep(void*, struct Unk12*);
     struct Unk12 s;
-    if (arg0[0x150] == 0) {
+    if (((SuccessMatch *)arg0)->unk150 == 0) {
         Success_AllocateBuffers(arg0);
         Success_LoadPlayerData(arg0);
     }
-    if (*(void**)(arg0 + 0x9F0) == 0) {
-        *(void**)(arg0 + 0x9F0) = SuccessStage_Open(*(void**)(gMatch + 0x20000 - 0x5F54), arg0 + 0x380);
+    if (((SuccessMatch *)arg0)->successStage == 0) {
+        ((SuccessMatch *)arg0)->successStage = SuccessStage_Open(*(void**)(gMatch + 0x20000 - 0x5F54), ((SuccessMatch *)arg0)->obj380);
     }
     s = (*(struct Unk12 *)lbl_1_data_52F28);
     Success_SetStep(arg0, &s);
@@ -1592,7 +1597,7 @@ void Success_StepOpenEnding(void *arg0) {
     s32 Fade_StartUncover(void);
     void Success_SetStep(void *, struct Unk12 *);
     struct Unk12 s;
-    lbl_1_bss_BA58[0x138] |= 0x40;
+    ((SuccessState *)lbl_1_bss_BA58)->flags138 |= 0x40;
     fn_1_226210();
     if (0.0f != Fade_GetOpacity()) {
         Fade_SetFrames(30);
@@ -1620,14 +1625,14 @@ void Success_StepRegisterPlayer(void *arg0) {
     void Success_SetStep(void *, struct Unk12 *);
     struct Unk12 s;
 
-    Player_SetRecordTeam(lbl_1_bss_BA58, lbl_1_bss_BA58[0x2A2D]);
+    Player_SetRecordTeam(lbl_1_bss_BA58, ((SuccessState *)lbl_1_bss_BA58)->recordTeam);
     lbl_1_bss_9558 = Success_StoreCreatedPlayer(lbl_1_bss_BA58);
     FileLoader_RequestList(Engine_GetFiles(), ((u8 *)lbl_1_data_52BE8));
     Memory_Clear(lbl_1_bss_BA58, 0x2D58);
-    memcpy(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x160), lbl_1_bss_E7B0, 0x10);
-    memcpy(*(u8 **)(((MatchState *)gMatch)->unk1A0AC + 0x160) + 0x10, lbl_1_bss_BA58, 0x2D58);
-    SuccessSavePort_StartWrite(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9F8), 8,
-               *(void **)(((MatchState *)gMatch)->unk1A0AC + 0x160), 0x2D68);
+    memcpy(((Success *)((MatchState *)gMatch)->unk1A0AC)->unk160, lbl_1_bss_E7B0, 0x10);
+    memcpy(((u8 *)((Success *)((MatchState *)gMatch)->unk1A0AC)->unk160) + 0x10, lbl_1_bss_BA58, 0x2D58);
+    SuccessSavePort_StartWrite(((Success *)((MatchState *)gMatch)->unk1A0AC)->savePort, 8,
+               ((Success *)((MatchState *)gMatch)->unk1A0AC)->unk160, 0x2D68);
     s = (*(struct Unk12 *)lbl_1_data_52F40);
     Success_SetStep(arg0, &s);
 }
@@ -1645,15 +1650,15 @@ void Success_StepOpenSaveMenu(u8 *arg0) {
     struct Unk12 s;
 
     if (FileLoader_IsBusy(Engine_GetFiles()) == 0 &&
-        SavePort_IsBusy(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9F8)) == 0) {
-        if (*(void **)(arg0 + 0x9F0) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x9F0));
-            *(void **)(arg0 + 0x9F0) = 0;
+        SavePort_IsBusy(((Success *)((MatchState *)gMatch)->unk1A0AC)->savePort) == 0) {
+        if (((Success *)arg0)->stage != 0) {
+            Task_Kill(((Success *)arg0)->stage);
+            ((Success *)arg0)->stage = 0;
         }
         fn_1_226210();
-        if (*(void **)(arg0 + 0x9F8) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x9F8));
-            *(void **)(arg0 + 0x9F8) = 0;
+        if (((Success *)arg0)->savePort != 0) {
+            Task_Kill(((Success *)arg0)->savePort);
+            ((Success *)arg0)->savePort = 0;
         }
         lbl_1_bss_9554 = SuccessSaveMenu_Open(arg0, (u8)lbl_1_bss_9558);
         s = (*(struct Unk12 *)lbl_1_data_52F4C);
@@ -1718,11 +1723,11 @@ void Success_StepOpenPasswordInput(u8* arg0) {
     void Success_SetStep();
     struct Unk12 s;
     if (FileLoader_IsBusy(Engine_GetFiles()) == 0) {
-        if (*(void**)(arg0 + 0x9f8) != 0) {
-            Task_Kill(*(void**)(arg0 + 0x9f8));
-            *(void**)(arg0 + 0x9f8) = 0;
+        if (((Success *)arg0)->savePort != 0) {
+            Task_Kill(((Success *)arg0)->savePort);
+            ((Success *)arg0)->savePort = 0;
         }
-        ((struct Flags138*)(lbl_1_bss_BA58 + 0x138))->b6 = 1;
+        ((struct Flags138*)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags138)))->b6 = 1;
         lbl_1_bss_955C = SuccessPasswordInput_New(arg0);
         s = (*(struct Unk12 *)lbl_1_data_52F7C);
         Success_SetStep(arg0, &s);
@@ -1750,7 +1755,7 @@ void Success_StepClosePasswordInput(void *arg0) {
 void Success_StepRestartSaveTask(void *arg0)
 {
     struct Unk12 s;
-    *(s32 *)((u8 *)arg0 + 0x9F8) = SuccessSavePort_New(arg0, 0);
+    *(s32 *)&((Success *)arg0)->savePort = SuccessSavePort_New(arg0, 0);
     s = (*(struct Unk12 *)lbl_1_data_52F94);
     Success_SetStep(arg0, &s);
 }
@@ -1763,7 +1768,7 @@ void Success_StepReturnToStart(void *arg0) {
     void FileLoader_ReleaseList(void *, void *);
     void Success_SetStep(void *, struct Unk12 *);
     struct Unk12 s;
-    if (SavePort_IsBusy(*(void **)((u8 *)arg0 + 0x9F8)) == 0) {
+    if (SavePort_IsBusy(((Success *)arg0)->savePort) == 0) {
         FileLoader_ReleaseList(Engine_GetFiles(), ((u8 *)lbl_1_data_52C00));
         gSuccessPhase = 2;
         s = (*(struct Unk12 *)lbl_1_data_52FA0);
@@ -1791,7 +1796,7 @@ void Success_StepOpenGameOver(void *arg0) {
     struct Unk12 s;
     if (Fade_IsRunning() == 0) {
         fn_1_226210();
-        Screen_DetachNode((u8 *)arg0 + 0x50);
+        Screen_DetachNode(&((Success *)arg0)->picture);
         gSuccessScreenToOpen = 15;
         s = (*(struct Unk12 *)lbl_1_data_52FB8);
         Success_SetStep(arg0, &s);

@@ -1,5 +1,9 @@
 /* PitcherSelectMenu, ArrangeSearchMenu and ArrangeSearchFilterMenu. Code from 0x32908 to 0x34F04 of ovl_main. */
 #include "common.h"
+#include "game/arrange/kept_team_data.h"
+#include "game/season/search_session_data.h"
+#include "game/arrange/player_search_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -56,7 +60,8 @@
 
 /* Position Board: 0x210 bytes. */
 typedef struct PositionBoard {
-    u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 0DC */ void *unkDC;
     /* 00E0 */ s32 unkE0;
     /* 00E4 */ s32 unkE4;
@@ -207,7 +212,7 @@ struct VCallObj32CC0 {
 /* Frees the place where a team is kept while the search is open. */
 s32 KeptTeam_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x8, Player_Destroy, 0xE4, 0x28);
+        __destroy_arr(((KeptTeam *)arg0)->obj8, Player_Destroy, 0xE4, 0x28);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
@@ -220,17 +225,7 @@ void *Arrange_GetHelpText(s32 arg0) {
 }
 #pragma dont_inline reset
 
-typedef struct UniformView {
-    /* 0000 */ u8 pad0[0x40];
-    /* 0040 */ u8 obj40[0x100];
-    /* 0140 */ u8 obj140[0x2C0];
-    /* 0400 */ u8 obj400[0x40];
-    /* 0440 */ u8 obj440[0xC0];
-    /* 0500 */ u8 obj500[0x40];
-    /* 0540 */ u8 obj540[0x1990];
-    /* 1ED0 */ u8 obj1ED0[0x250];
-    /* 2120 */ u8 obj2120[0x4];
-} UniformView;
+#include "game/arrange/uniform_view_data.h"
 /* Frees the window with the figure that wears the team's uniform. */
 s32 UniformView_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -482,7 +477,7 @@ extern "C" void PitcherSelectMenu_FillOwnTeam(u8 *self, s32 arg1, u8 *list, s32 
     PickPage_Clear(list);
     n = (s32)EditTeam_GetPlayerCount(((PitcherSelectMenu *)self)->objA9D0);
     for (i = 0; i < n; i++) {
-        Player_CreateCopy(tmp, EditTeam_GetPlayerAt(self + 0xa9d0, i));
+        Player_CreateCopy(tmp, EditTeam_GetPlayerAt(self + OFFSET_OF(PitcherSelectMenu, objA9D0), i));
         if (Player_GetMainPosition((s32)tmp) != 1) {
             Player_Destroy(tmp, -1);
             continue;
@@ -698,14 +693,14 @@ extern "C" void PitcherSelectMenu_FillClub(u8 *self, s32 unused, u8 *list, s32 t
 /* Tells whether the pitcher held and the one under the cursor can be exchanged: one must stay in the majors. */
 s32 PitcherSelectMenu_CanExchange(u8 *arg0) {
     void *batter = PickSide_GetPlayer(PlayerPickMenu_GetCursorSide(arg0), PlayerPickMenu_GetCursorIndex(arg0));
-    void *pitcher = PickSide_GetPlayer(arg0 + PickHold_GetSide(((PitcherSelectMenu *)arg0)->obj2D5C) * 0x3E30 + 0x2D70, PickHold_GetIndex((int *)(arg0 + 0x2D5C)));
-    if (((PitcherSelectMenu *)arg0)->unk2B34 == 1 && PickHold_GetSide(arg0 + 0x2D5C) == 1) {
+    void *pitcher = PickSide_GetPlayer(&((PitcherSelectMenu *)arg0)->obj2D5C[20] + PickHold_GetSide(((PitcherSelectMenu *)arg0)->obj2D5C) * 0x3E30, PickHold_GetIndex((int *)(arg0 + OFFSET_OF(PitcherSelectMenu, obj2D5C))));
+    if (((PitcherSelectMenu *)arg0)->unk2B34 == 1 && PickHold_GetSide(arg0 + OFFSET_OF(PitcherSelectMenu, obj2D5C)) == 1) {
         return 0;
     }
     if (PlayerPickMenu_IsPlaceFree(arg0, batter) != 0 && PlayerPickMenu_IsPlaceFree(arg0, pitcher) != 0) {
         return 0;
     }
-    if (TeamCounts_GetPitchers((int *)EditTeam_CountGroups(arg0 + 0x10000 - 0x5630)) <= 1 && ((PitcherSelectMenu *)arg0)->unk2B34 == PickHold_GetSide(arg0 + 0x2D5C)) {
+    if (TeamCounts_GetPitchers((int *)EditTeam_CountGroups(((PitcherSelectMenu *)arg0)->objA9D0)) <= 1 && ((PitcherSelectMenu *)arg0)->unk2B34 == PickHold_GetSide(arg0 + OFFSET_OF(PitcherSelectMenu, obj2D5C))) {
         if ((PlayerPickMenu_IsPlaceFree(arg0, batter) != 0 && fn_1_16EA4(batter) == 2 && fn_1_16EA4(pitcher) == 1) ||
             (PlayerPickMenu_IsPlaceFree(arg0, pitcher) != 0 && fn_1_16EA4(pitcher) == 2 && fn_1_16EA4(batter) == 1)) {
             return 0;
@@ -741,7 +736,7 @@ extern "C" void PitcherSelectMenu_ReplacePlayer(u8 *arg0, s32 arg1, void *arg2, 
 /* Runs the option chosen at the left of Pitcher Select: OK, fielders, remove a player or search. */
 extern "C" void PitcherSelectMenu_AcceptOption(void *arg0) {
     if (ListCursor_GetIndex(((PitcherSelectMenu *)arg0)->obj2B4C) == 2) {
-        if (((VObj33BC4 *)arg0)->vf15C() == 0 && TeamCounts_GetMinorPitchers((s32 *)(EditTeam_CountGroups((char *)arg0 + 0x10000 - 0x5630))) == 0) {
+        if (((VObj33BC4 *)arg0)->vf15C() == 0 && TeamCounts_GetMinorPitchers((s32 *)(EditTeam_CountGroups(((PitcherSelectMenu *)arg0)->objA9D0))) == 0) {
             ((VObj33BC4 *)arg0)->vf160();
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
             ((PitcherSelectMenu *)arg0)->unk2B40 = ((PitcherSelectMenu *)arg0)->unk2B3C;
@@ -769,7 +764,7 @@ extern "C" void PitcherSelectMenu_AcceptOption(void *arg0) {
 void PitcherSelectMenu_OpenSearch(void) { ArrangeRosterMenu_OpenSearch(); SearchedPlayers_SetPosition(1); }
 
 /* Tells whether a pitcher of the majors can be removed: one has to stay. */
-int PitcherSelectMenu_CanRemove(u8 *arg0) { int x = TeamCounts_GetPitchers(EditTeam_CountGroups(arg0 + 0x10000 - 0x5630)); return x > 1; }
+int PitcherSelectMenu_CanRemove(u8 *arg0) { int x = TeamCounts_GetPitchers(EditTeam_CountGroups(((PitcherSelectMenu *)arg0)->objA9D0)); return x > 1; }
 
 #pragma scheduling reset
 /* Writes the team of the screen in the edited team and mends its rotation. */
@@ -800,7 +795,7 @@ extern "C" void PitcherSelectMenu_ShowLimitNotice(u8 *arg0) {
 extern "C" s32 PitcherSelectMenu_AddMajorsPlace(void *arg0, u8 *arg1) {
     u8 temp[0xE4];
     void *a;
-    void *p = EditTeam_CountGroups((u8 *)arg0 + 0x10000 - 0x5630);
+    void *p = EditTeam_CountGroups(((PitcherSelectMenu *)arg0)->objA9D0);
     s32 first, n, i;
     if (TeamCounts_GetMajors(p) < 25 && TeamCounts_GetPitchers((int *)p) < 16) {
         first = 0;
@@ -1079,12 +1074,12 @@ void ArrangeSearchMenu_KeepResults(void) {
 
 /* Tells how many players the search found. */
 s32 PlayerSearch_GetResultCount(u8* arg0) {
-    return *(s32*)(arg0 + 0x704);
+    return *(s32*)&((SearchSession *)arg0)->unk704;
 }
 
 /* Gives the number of one of the players found. */
 u16 PlayerSearch_GetResult(u8* arg0, s32 arg1) {
-    return ((u16*)(arg0 + 0x708))[arg1];
+    return ((u16 *)&((SearchSession *)arg0)->unk708)[arg1];
 }
 
 void fn_1_34748(void) {
@@ -1225,7 +1220,7 @@ void ArrangeSearchNameMenu_LoadFiles(void *arg0) {
 void *PositionBoard_Create(void *arg0) {
     u8 *p = arg0;
     Pane_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_3848);
+    ((PositionBoard *)p)->vtable = ((u8 *)lbl_1_data_3848);
     Picture_Create(((PositionBoard *)p)->obj110);
     *(s32 *)((u8 *)&((PositionBoard *)p)->unkDC) = 0;
     ((PositionBoard *)p)->unkE0 = 0;
@@ -1251,7 +1246,7 @@ extern "C" void *PositionBoard_Destroy(void *arg0, s32 arg1) {
     s32 i;
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        *(void **)self = ((u8 *)lbl_1_data_3848);
+        ((PositionBoard *)self)->vtable = ((u8 *)lbl_1_data_3848);
         Obj3979C4_34BB8 *p = ((Obj3979C4_34BB8 *)((PositionBoard *)self)->unkDC);
         if (p != 0) {
             if (p != 0) {
@@ -1260,12 +1255,12 @@ extern "C" void *PositionBoard_Destroy(void *arg0, s32 arg1) {
             ((PositionBoard *)self)->unkDC = 0;
         }
         for (i = 0, off = 0; i < 0x9; i++, off += 4) {
-            Obj3979C4_34BB8 *q = *(Obj3979C4_34BB8 **)(self + off + 0xE0);
+            Obj3979C4_34BB8 *q = *(Obj3979C4_34BB8 **)(self + off + OFFSET_OF(PositionBoard, unkE0));
             if (q != 0) {
                 if (q != 0) {
                     q->v08(1);
                 }
-                *(Obj3979C4_34BB8 **)(self + off + 0xE0) = 0;
+                *(Obj3979C4_34BB8 **)(self + off + OFFSET_OF(PositionBoard, unkE0)) = 0;
             }
         }
         Picture_Destroy(((PositionBoard *)self)->obj110, -1);
@@ -1321,7 +1316,7 @@ void PositionBoard_Build(u8 *self) {
 
 /* Writes one of the nine numbers of the board. */
 void PositionBoard_SetNumber(u8 *arg0, s32 arg1, s32 arg2) {
-    NumberText_SetValue((void *)(*(s32 *)(arg0 + arg1 * 4 + 0xE0)), arg2, 1, 0);
+    NumberText_SetValue((void *)(*(s32 *)((u8 *)&((PositionBoard *)arg0)->unkE0 + arg1 * 4)), arg2, 1, 0);
 }
 
 /* Writes how many players of a position there are. */

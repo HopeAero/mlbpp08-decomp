@@ -1,5 +1,9 @@
 /* SuccessMatchTask and MatchTask. Code from 0x773B00 to 0x77499C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/match/game_state.h"
+#include "game/menu/team_select_menu_data.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -19,17 +23,14 @@
 #include "engine/system/task.h"
 #include "game/profile/profile_table.h"
 
-/* Success Match Task: 0x78 bytes. */
+/* 0x78 bytes */
 typedef struct SuccessMatchTask {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ u8 obj4[0xC];
-    /* 0010 */ s32 unk10;
-    /* 0014 */ u8 pad14[0x24];
+    /* 00 */ UpdateTask task;
     /* 38 */ s32 unk38;
-    /* 003C */ s32 unk3C;
-    /* 0040 */ u8 obj40[0x4];
-    /* 0044 */ u8 pad44[0x34];
+    /* 3C */ s32 unk3C;
+    /* 40 */ u8 successMatchTask[0x38];
 } SuccessMatchTask;
+
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 #include "FCE6CWidget.h"
@@ -391,8 +392,8 @@ static inline void Obj758954_ClearSide(Obj758954 *self, u32 i) {
 static inline void Obj758954_SetupSide(Obj758954 *self, u32 i) {
     self->f2A32[i] = 0;
     self->f2A30[i] = 0;
-    if (gGameState[i + 0x1A] < 4) {
-        self->f294C[i] = gGameState[i + 0x1A];
+    if (((GameState *)gGameState)->optionPresets[i] < 4) {
+        self->f294C[i] = ((GameState *)gGameState)->optionPresets[i];
     } else {
         self->f294C[i] = 1;
     }
@@ -463,7 +464,7 @@ static inline void V7606Obj_vf58(void *obj, s32 arg, void *p) { ((V7606Obj *)obj
 #pragma cplusplus reset
 #pragma inline_depth(smart)
 static inline void Attach7606Child(u8 *child, u8 *screen, s32 side) {
-    Screen_AttachNode(child, side == 0 ? screen + 0x5B90 : screen + 0x5C70);
+    Screen_AttachNode(child, side == 0 ? (&((TeamSelectMenu *)screen)->pane5B90) : (&((TeamSelectMenu *)screen)->pane5C70));
 }
 
 #pragma inline_depth(0)
@@ -598,12 +599,12 @@ void* SuccessMatchTask_Get(void) { return gSuccessMatchTask[0]; }
 
 s32 SuccessMatchTask_IsInPreMatchMenu(u8 *arg0) {
     s32 SuccessMatchTask_GetLevelStep(s32 *, s32);
-    return SuccessMatchTask_GetLevelStep((s32 *)(((SuccessMatchTask *)arg0)->obj40), 0) == 1;
+    return SuccessMatchTask_GetLevelStep((s32 *)(((SuccessMatchTask *)arg0)->successMatchTask), 0) == 1;
 }
 
 void SuccessMatchTask_StartMatch(u8 *arg0) {
     void SuccessMatchTask_SetLevelStep(s32 *, s32, s32);
-    SuccessMatchTask_SetLevelStep((s32 *)(((SuccessMatchTask *)arg0)->obj40), 0, 2);
+    SuccessMatchTask_SetLevelStep((s32 *)(((SuccessMatchTask *)arg0)->successMatchTask), 0, 2);
 }
 
 extern void *lbl_1_data_16ACF0[];
@@ -615,8 +616,8 @@ void *SuccessMatchTask_Create(void *arg0) {
     *(void **)self = ((s32 *)lbl_1_data_16ACF0);
     *(int *)((u8 *)&((SuccessMatchTask *)self)->unk38) = -1;
     *(int *)((u8 *)&((SuccessMatchTask *)self)->unk3C) = 0;
-    SuccessMatchTask_CreateSteps((s32 *)(((SuccessMatchTask *)self)->obj40));
-    SuccessMatchTask_SetStepOwner((int *)(self + 0x40), (int)self);
+    SuccessMatchTask_CreateSteps((s32 *)(((SuccessMatchTask *)self)->successMatchTask));
+    SuccessMatchTask_SetStepOwner((int *)(self + OFFSET_OF(SuccessMatchTask, successMatchTask)), (int)self);
     return self;
 }
 
@@ -624,7 +625,7 @@ extern void SuccessMatchTask_RunSteps(u8 *);
 void *SuccessMatchTask_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         gSuccessMatchTask[0] = 0;
-        SuccessMatchTask_DestroySteps((int)(((SuccessMatchTask *)arg0)->obj40), -1);
+        SuccessMatchTask_DestroySteps((int)(((SuccessMatchTask *)arg0)->successMatchTask), -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -636,7 +637,7 @@ void SuccessMatchTask_Update(void) { ((void (*)(void))SuccessMatchTask_RunSteps)
 void fn_1_773CF8(void) {}
 
 s32 SuccessMatchTask_Init(void *arg0, s32 arg1) {
-    if (gGameState[0xD] != 4) gGameState[0xD] = 4;
+    if (((GameState *)gGameState)->mode != 4) ((GameState *)gGameState)->mode = 4;
     ((SuccessMatchTask *)arg0)->unk38 = arg1;
     return 1;
 }
@@ -672,8 +673,8 @@ void SuccessMatchTask_RunSteps(u8 *arg0) {
         lbl_1_data_16AAC0[6].v = lbl_1_data_16AB78;
         lbl_1_bss_25A3C = 1;
     }
-    SuccessMatchTask_RunLevel(((SuccessMatchTask *)arg0)->obj40, lbl_1_data_16AAC0, 7);
-    if (SuccessMatchTask_IsInnerOver(arg0 + 0x40, 7) != 0) {
+    SuccessMatchTask_RunLevel(((SuccessMatchTask *)arg0)->successMatchTask, lbl_1_data_16AAC0, 7);
+    if (SuccessMatchTask_IsInnerOver(arg0 + OFFSET_OF(SuccessMatchTask, successMatchTask), 7) != 0) {
         UpdateTask_SetFinished(arg0, 1);
     }
 }
@@ -688,15 +689,15 @@ void SuccessMatchTask_StepChoose(u8 *arg0) {
     void SuccessMatchTask_SetStep(s32 *p, s32 val);
     switch (((SuccessMatchTask *)arg0)->unk38) {
     case 0:
-        *(s16 *)(gGameState + 0x138) = 8;
+        ((GameState *)gGameState)->practiceKind = 8;
         if (fn_1_1CBA60() != 0 || fn_1_1CBA58() != 0 || ((SuccessMatchTask *)arg0)->unk38 == 1) {
-            SuccessMatchTask_RunNextStep(((SuccessMatchTask *)arg0)->obj40);
+            SuccessMatchTask_RunNextStep(((SuccessMatchTask *)arg0)->successMatchTask);
         } else {
-            SuccessMatchTask_SetStep((s32 *)(((SuccessMatchTask *)arg0)->obj40), 2);
+            SuccessMatchTask_SetStep((s32 *)(((SuccessMatchTask *)arg0)->successMatchTask), 2);
         }
         break;
     case 1:
-        SuccessMatchTask_SetStep((s32 *)(((SuccessMatchTask *)arg0)->obj40), 3);
+        SuccessMatchTask_SetStep((s32 *)(((SuccessMatchTask *)arg0)->successMatchTask), 3);
         break;
     }
 }
@@ -717,7 +718,7 @@ extern "C" void SuccessMatchTask_StepPreMatchMenu(u8 *arg0) {
         lbl_1_data_16AB90[1].v = lbl_1_data_16ABBC;
         lbl_1_bss_25A3D = 1;
     }
-    SuccessMatchTask_RunLevel(((SuccessMatchTask *)arg0)->obj40, lbl_1_data_16AB90, 2);
+    SuccessMatchTask_RunLevel(((SuccessMatchTask *)arg0)->successMatchTask, lbl_1_data_16AB90, 2);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -726,7 +727,7 @@ void SuccessMatchTask_OpenPreMatchMenu(u8 *arg0) {
     extern void SuccessMatchTask_NextStep(void *);
     Scene_RequestChange(Scene_GetManager(), 0x138);
     Sound_PlayMusic(Engine_GetSound(), 0x3c54, 0);
-    SuccessMatchTask_NextStep(((SuccessMatchTask *)arg0)->obj40);
+    SuccessMatchTask_NextStep(((SuccessMatchTask *)arg0)->successMatchTask);
 }
 
 void fn_1_773FB8(void) {}
@@ -751,7 +752,7 @@ extern "C" void SuccessMatchTask_StepMatch(u8 *arg0) {
         lbl_1_data_16ABD8[2].v = lbl_1_data_16AC20;
         lbl_1_bss_25A3E = 1;
     }
-    SuccessMatchTask_RunLevel(((SuccessMatchTask *)arg0)->obj40, lbl_1_data_16ABD8, 3);
+    SuccessMatchTask_RunLevel(((SuccessMatchTask *)arg0)->successMatchTask, lbl_1_data_16ABD8, 3);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -759,7 +760,7 @@ extern "C" void SuccessMatchTask_StepMatch(u8 *arg0) {
 void SuccessMatchTask_OpenMatch(u8 *arg0) {
     extern void SuccessMatchTask_NextStep(void *);
     ((SuccessMatchTask *)arg0)->unk3C = MatchLoad_Open(4, arg0, -1);
-    SuccessMatchTask_NextStep(((SuccessMatchTask *)arg0)->obj40);
+    SuccessMatchTask_NextStep(((SuccessMatchTask *)arg0)->successMatchTask);
 }
 
 void SuccessMatchTask_WaitMatch(u8 *arg0) {
@@ -770,7 +771,7 @@ void SuccessMatchTask_WaitMatch(u8 *arg0) {
             Task_Kill((void *)(((SuccessMatchTask *)arg0)->unk3C));
             *(void **)((u8 *)&((SuccessMatchTask *)arg0)->unk3C) = 0;
         }
-        SuccessMatchTask_SetLevelStep((s32 *)(((SuccessMatchTask *)arg0)->obj40), 0, 4);
+        SuccessMatchTask_SetLevelStep((s32 *)(((SuccessMatchTask *)arg0)->successMatchTask), 0, 4);
     }
 }
 
@@ -800,7 +801,7 @@ void SuccessMatchTask_StepPractice(u8 *arg0) {
         lbl_1_data_16AC38[2].v = lbl_1_data_16AC80;
         lbl_1_bss_25A3F = 1;
     }
-    SuccessMatchTask_RunLevel(((SuccessMatchTask *)arg0)->obj40, lbl_1_data_16AC38, 3);
+    SuccessMatchTask_RunLevel(((SuccessMatchTask *)arg0)->successMatchTask, lbl_1_data_16AC38, 3);
 }
 #pragma use_lmw_stmw reset
 #pragma scheduling reset
@@ -809,7 +810,7 @@ void SuccessMatchTask_StepPractice(u8 *arg0) {
 void SuccessMatchTask_OpenPractice(u8 *arg0) {
     extern void SuccessMatchTask_NextStep(void *);
     ((SuccessMatchTask *)arg0)->unk3C = MatchLoad_Open(5, arg0, -1);
-    SuccessMatchTask_NextStep(((SuccessMatchTask *)arg0)->obj40);
+    SuccessMatchTask_NextStep(((SuccessMatchTask *)arg0)->successMatchTask);
 }
 
 void SuccessMatchTask_WaitPractice(u8 *arg0) {
@@ -820,7 +821,7 @@ void SuccessMatchTask_WaitPractice(u8 *arg0) {
             Task_Kill((void *)(((SuccessMatchTask *)arg0)->unk3C));
             *(void **)((u8 *)&((SuccessMatchTask *)arg0)->unk3C) = 0;
         }
-        SuccessMatchTask_SetLevelStep((s32 *)(((SuccessMatchTask *)arg0)->obj40), 0, 4);
+        SuccessMatchTask_SetLevelStep((s32 *)(((SuccessMatchTask *)arg0)->successMatchTask), 0, 4);
     }
 }
 
@@ -876,7 +877,7 @@ void SuccessMatchTask_StepReturn(u8 *arg0) {
     extern void Success_New(void *, s32);
     Scene_RequestChange(Scene_GetManager(), 0x1A0);
     Success_New(Scene_GetManager(), 1);
-    SuccessMatchTask_SetStep((s32 *)(((SuccessMatchTask *)arg0)->obj40), 6);
+    SuccessMatchTask_SetStep((s32 *)(((SuccessMatchTask *)arg0)->successMatchTask), 6);
 }
 
 void fn_1_7743C8(void) {
@@ -904,13 +905,13 @@ int SuccessMatchTask_DestroySteps(int arg0, int arg1) {
     return arg0;
 }
 
-void SuccessMatchTask_SetStepOwner(int* arg0, int arg1) { *arg0 = arg1; }
+void SuccessMatchTask_SetStepOwner(int* arg0, int arg1) { *(int *)&((SuccessMatchTask *)arg0)->task.vtbl = arg1; }
 
 void SuccessMatchTask_SetStep(s32 *p, s32 val)
 {
     s32 i;
 
-    p[p[4] + 1] = val;
+    p[p[OFFSET_OF(SuccessMatchTask, task.unk4)] + 1] = val;
     for (i = p[4] + 1; i < 3; i++) {
         p[i + 1] = 0;
     }
@@ -919,7 +920,7 @@ void SuccessMatchTask_SetStep(s32 *p, s32 val)
 void SuccessMatchTask_NextStep(void *arg0) {
     s32 *p = arg0;
     s32 i;
-    p[p[4] + 1]++;
+    p[p[OFFSET_OF(SuccessMatchTask, task.unk4)] + 1]++;
     for (i = p[4] + 1; i < 3; i++) {
         p[i + 1] = 0;
     }
@@ -979,12 +980,12 @@ s32 SuccessMatchTask_IsInnerOver(void *arg0, s32 arg1) {
 }
 
 s32 SuccessMatchTask_GetStep(void *arg0) {
-    return ((s32 *)(((SuccessMatchTask *)arg0)->obj4))[((SuccessMatchTask *)arg0)->unk10];
+    return ((s32 *)(((SuccessMatchTask *)arg0)->task.unk4))[*(s32 *)((u8 *)((SuccessMatchTask *)arg0) + 0x10)];
 }
 
 s32 SuccessMatchTask_GetInnerStep(void *arg0) {
-    u32 i = ((SuccessMatchTask *)arg0)->unk10 + 1;
-    return ((s32 *)(((SuccessMatchTask *)arg0)->obj4))[i];
+    u32 i = *(s32 *)((u8 *)((SuccessMatchTask *)arg0) + 0x10) + 1;
+    return ((s32 *)(((SuccessMatchTask *)arg0)->task.unk4))[i];
 }
 
 #pragma optimize_for_size on

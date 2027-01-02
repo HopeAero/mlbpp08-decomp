@@ -1,5 +1,6 @@
 /* InitialMenu, TeamInitial and LogoText. Code from 0x41298 to 0x42524 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -111,8 +112,8 @@ void *InitialMenu_Create(InitialMenu *self) {
     ListCursor_Create(((InitialMenu *)self)->obj2B5C);
     PictureList_Create(((InitialMenu *)self)->obj2BD0);
     Picture_Create(((InitialMenu *)self)->obj2BF0);
-    M2C_FIELD(self, s32 *, 0x2BCC) = 0;
-    M2C_FIELD(self, s32 *, 0x2B50) = 0;
+    *(s32 *)&((InitialMenu *)self)->teamPanel = 0;
+    *(s32 *)&((InitialMenu *)self)->cursorFrame = 0;
     self->unk2B54 = 0;
     self->unk2B58 = 0;
     self->unk2BC8 = 0;
@@ -259,7 +260,7 @@ void InitialMenu_UpdateButtons(void * self_) {
         goto done;
     s1:
         if (KeyboardScreen_CompareText((u16 *)(((InitialMenu *)self)->obj2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(self)), 1) != 0) {
-            fn_1_E4000(fn_1_CA6FC(self), self + 0x2CF0);
+            fn_1_E4000(fn_1_CA6FC(self), (u8 *)&((InitialMenu *)self)->vtable + OFFSET_OF(InitialMenu, obj2CF0));
             ((s32 (*)(s32, s32))TeamPanel_ShowInitial)((s32)(((InitialMenu *)self)->teamPanel), (s32)(*(u16 *)TextField_GetChars(fn_1_CA6FC(self))));
             M10_41698(((InitialMenu *)self)->obj2BF0, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
@@ -269,7 +270,7 @@ void InitialMenu_UpdateButtons(void * self_) {
         goto done;
     s2:
         if (N3C_41698(fn_1_CA6FC(self)) != 0) {
-            if (FB8_41698(self, ((s32 (*)(s32))ListCursor_GetIndex)((s32)(self + 0x2B5C))) != 0) {
+            if (FB8_41698(self, ((s32 (*)(s32))ListCursor_GetIndex)((s32)((u8 *)&((InitialMenu *)self)->vtable + OFFSET_OF(InitialMenu, obj2B5C)))) != 0) {
                 FF4_41698(self);
                 Screen_SetState(self, 7);
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -281,7 +282,7 @@ void InitialMenu_UpdateButtons(void * self_) {
     } else if (Input_IsCancelPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
         if (((s32 (*)(s32))ListCursor_GetIndex)((s32)(((InitialMenu *)self)->obj2B5C)) != 2) {
-            ListCursor_SetIndex(self + 0x2B5C, 2);
+            ListCursor_SetIndex((u8 *)&((InitialMenu *)self)->vtable + OFFSET_OF(InitialMenu, obj2B5C), 2);
             FF0_41698(self);
         } else if (FBC_41698(self) != 0) {
             Screen_SetState(self, 7);
@@ -442,13 +443,13 @@ extern "C" void InitialMenu_BuildButtons(u8 *arg0) {
     Screen_GetLayer(arg0, 0xC);
     tbl = lbl_1_rodata_2C94;
     for (i = 0; i < 3; i++) {
-        ((V41E48 *)(arg0 + 0x2BD0))->vf10(Picture_AddFromFile(Screen_GetLayer(arg0, 0xB), FILE_env_arrange_team_initial, tbl.a[i], 0));
+        ((V41E48 *)(arg0 + OFFSET_OF(InitialMenu, obj2BD0)))->vf10(Picture_AddFromFile(Screen_GetLayer(arg0, 0xB), FILE_env_arrange_team_initial, tbl.a[i], 0));
     }
     ListCursor_InitLine(((InitialMenu *)arg0)->obj2B5C, 3, 0, 0);
     Screen_AttachNode(((InitialMenu *)arg0)->obj2BF0, (void *)Screen_GetLayer(arg0, 0xB));
-    Pane_SetRoot(arg0 + 0x2BF0, 0);
-    Picture_Load(arg0 + 0x2BF0, FILE_env_arrange_team_initial, 0x400004C0);
-    ((V41E48 *)(arg0 + 0x2BF0))->vf10((void *)1);
+    Pane_SetRoot((u8 *)&((InitialMenu *)arg0)->vtable + OFFSET_OF(InitialMenu, obj2BF0), 0);
+    Picture_Load(arg0 + OFFSET_OF(InitialMenu, obj2BF0), FILE_env_arrange_team_initial, 0x400004C0);
+    ((V41E48 *)(arg0 + OFFSET_OF(InitialMenu, obj2BF0)))->vf10((void *)1);
 }
 #pragma cplusplus reset
 

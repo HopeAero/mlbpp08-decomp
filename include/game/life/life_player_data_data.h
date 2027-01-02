@@ -1,0 +1,124 @@
+/* LifePlayerData: the structure of the objects. */
+#ifndef GAME_LIFE_LIFE_PLAYER_DATA_DATA_H
+#define GAME_LIFE_LIFE_PLAYER_DATA_DATA_H
+
+#include "common.h"
+#include "engine/2d/types.h"
+
+/* 0x68D4 bytes */
+typedef struct LifePlayerData {
+    /* 0000 */ u16 playerId;
+    /* 0002 */ u16 unk2;
+    /* 0004 */ u16 energy;
+    /* 0006 */ u16 secondMood;
+    /* 0008 */ u16 rankPoints;
+    /* 000A */ u16 condition;
+    /* 000C */ u16 conditionSteps;
+    /* 000E */ u16 conditionDays;
+    /* 0010 */ u16 recoveryDays;
+    /* 0012 */ u16 unk12;
+    /* 0014 */ u16 renewalOffers;
+    /* 0016 */ u16 sponsorGearCount;
+    /* 0018 */ s8 routineDays1;
+    /* 0019 */ u8 routineDays2;
+    /* 001A */ s8 routineDays3;
+    /* 001B */ s8 routineDays4;
+    /* 001C */ u8 unk1C;
+    /* 001D */ s8 dayRankPoints;
+    /* 001E */ u8 minorsMatches;
+    /* 001F */ u8 unk1F;
+    /* 0020 */ u8 unk20;
+    /* 0021 */ u8 unk21;
+    /* 0022 */ u8 unk22;
+    /* 0023 */ u8 unk23;
+    /* 0024 */ u8 unk24;
+    /* 0025 */ u8 unk25;
+    /* 0026 */ u8 unk26;
+    /* 0027 */ u8 unk27;
+    /* 0028 */ u16 housePayment;
+    /* 002A */ u16 houseMonthsLeft;
+    /* 002C */ u16 agent;
+    /* 002E */ u16 spouse;
+    /* 0030 */ u16 unk30;
+    /* 0032 */ u16 pledgeAmount;
+    /* 0034 */ u16 fiancee;
+    /* 0036 */ u16 matchGuest;
+    /* 0038 */ u16 unk38;
+    /* 003A */ u16 retirementDay;
+    /* 003C */ u16 lastPitchDay;
+    /* 003E */ u16 unk3E;
+    /* 0040 */ u16 unk40;
+    /* 0042 */ u16 unk42;
+    /* 0044 */ s32 salary;
+    /* 0048 */ s32 nextSalary;
+    /* 004C */ s32 yearTax;
+    /* 0050 */ s32 money;
+    /* 0054 */ s32 yearEarnings;
+    /* 0058 */ s32 unk58;
+    /* 005C */ s32 yearDonations;
+    /* 0060 */ s32 unk60;
+    /* 0064 */ s32 unk64;
+    /* 0068 */ s32 fanCount;
+    /* 006C */ s32 babyDueDay;
+    /* 0070 */ s32 unk70;
+    /* 0074 */ s32 monthIncome;
+    /* 0078 */ void *monthExpenses;
+    /* 007C */ s32 unk7C;
+    /* 0080 */ s32 unk80;
+    /* 0084 */ s32 unk84;
+    /* 0088 */ s32 unk88;
+    /* 008C */ u8 growthType;
+    /* 008D */ u8 batterType;
+    /* 008E */ u8 pitcherType;
+    /* 008F */ u8 draftRound;
+    /* 0090 */ u8 school;
+    /* 0091 */ u8 hobby;
+    /* 0092 */ u8 house;
+    /* 0093 */ u8 nickname;
+    /* 0094 */ u8 unk94;
+    /* 0095 */ u8 unk95;
+    /* 0096 */ u8 unk96;
+    /* 0097 */ u8 unk97;
+    /* 0098 */ u8 unk98;
+    /* 0099 */ u8 unk99;
+    /* 009A */ u8 unk9A;
+    /* 009B */ u8 unk9B;
+    /* 009C */ u8 unk9C;
+    /* 009D */ s8 unk9D[17];
+    /* 00AE */ u8 objAE[0x20];
+    /* 00CE */ u16 unkCE;
+    /* 00D0 */ u8 objD0[0xFA0];
+    /* 1070 */ u8 lifePlayerData1070[0xA2];
+    /* 1112 */ u8 lifePlayerData1112[0xA2];
+    /* 11B4 */ u8 lifePlayerData11B4[0xA6];
+    /* 125A */ u8 careerClubCount;
+    /* 125C */ u32 unk125C[2];
+    /* 1264 */ u8 obj1264[8];
+    /* 126C */ u8 obj126C[8];
+    /* 1274 */ u8 obj1274[8];
+    /* 127C */ u8 obj127C[8];
+    /* 1284 */ u8 obj1284[8];
+    /* 128C */ s32 unk128C;
+    /* 1290 */ u16 historyCount;
+    /* 1292 */ u8 pad1292[0x2];
+    /* 1294 */ u8 obj1294[0x12C0];
+    /* 2554 */ u16 titleCount;
+    /* 2556 */ u8 pad2556[0x2];
+    /* 2558 */ u8 obj2558[0x12C0];
+    /* 3818 */ u16 rumorCount;
+    /* 381A */ u8 pad381A[0x2];
+    /* 381C */ u8 obj381C[0x12C0];
+    /* 4ADC */ u16 goalCount;
+    /* 4AE0 */ PaneVec unk4AE0[0xC8];
+    /* 5760 */ u8 obj5760[0x24];
+    /* 5784 */ u8 obj5784[0x140];
+    /* 58C4 */ u8 unk58C4[6][8];
+    /* 58F4 */ u8 unk58F4[21][0xB0];
+    /* 6764 */ struct { u8 pad0[0x18]; s32 unk18; s32 unk1C; } items6764[11];
+    /* 68C4 */ s32 unk68C4;
+    /* 68C8 */ s32 unk68C8;
+    /* 68CC */ s32 unk68CC;
+    /* 68D0 */ s32 unk68D0;
+} LifePlayerData;
+
+#endif

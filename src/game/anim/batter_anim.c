@@ -8,6 +8,7 @@
 #include "game/model/model.h"
 #include "game/anim/anim.h"
 #include "game/sound/commentary_queue.h"
+#include "game/model/plate_group_data.h"
 /* motion numbers, ten per case; BatterAnim_StartHomeRunWatch picks the table and homeRunPose the entry */
 const s32 lbl_1_rodata_11990_t[10] = { 0, 4, 8, 12, 16, 20, 24, 28, 32, 36 };
 static const s32 lbl_1_rodata_119B8_t[10] = { 2, 6, 10, 14, 18, 22, 26, 30, 34, 38 };
@@ -763,7 +764,7 @@ extern void *lbl_1_data_1BDF0[];
 #pragma dont_inline on
 
 typedef struct BatterAnim {
-    /* 0000 */ u8 pad0[0x4];
+    /* 00 */ void *unk0;
     /* 0004 */ void *unk4;
     /* 0008 */ s32 unk8;
     /* 000C */ void *unkC;
@@ -777,10 +778,15 @@ typedef struct BatterAnim {
     /* 002C */ s32 unk2C;
     /* 0030 */ f32 unk30;
     /* 0034 */ f32 unk34;
-    /* 0038 */ u8 pad38[0x4];
-    /* 003C */ u8 obj3C[0x20];
+    /* 38 */ f32 unk38;
+    /* 003C */ u8 swingReach[0x20];
     /* 005C */ s32 unk5C;
-    /* 0060 */ u8 pad60[0xC];
+    /* 60 */ s32 unk60;
+    /* 64 */ u8 unk64;
+    /* 65 */ u8 unk65;
+    /* 66 */ u8 unk66;
+    u8 pad67[0x1];
+    /* 68 */ f32 unk68;
     /* 006C */ u8 unk6C;
 } BatterAnim;
 /* Creates the part that moves the batter at the plate. */
@@ -791,27 +797,27 @@ void *BatterAnim_Create(void *arg0) {
     f32 f1;
     Anim_CreateMover(arg0);
     f1 = 0.0f;
-    ((void **)arg0)[0] = ((u8 *)lbl_1_data_1BDF0);
-    ((s32 *)arg0)[3] = zero;
-    ((s32 *)arg0)[4] = zero;
-    ((s32 *)arg0)[5] = zero;
-    ((s32 *)arg0)[6] = zero;
-    ((s32 *)arg0)[7] = zero;
-    ((s32 *)arg0)[8] = neg;
-    ((s32 *)arg0)[9] = neg;
-    ((s32 *)arg0)[10] = zero;
-    ((s32 *)arg0)[11] = zero;
-    ((f32 *)arg0)[12] = f1;
-    ((f32 *)arg0)[13] = f1;
-    ((f32 *)arg0)[14] = 1.0f;
-    SwingReach_Create(((BatterAnim *)arg0)->obj3C);
-    ((s32 *)arg0)[0x17] = zero;
-    ((s32 *)arg0)[0x18] = zero;
-    ((u8 *)arg0)[0x64] = zero;
-    ((u8 *)arg0)[0x65] = zero;
-    ((u8 *)arg0)[0x66] = zero;
-    ((f32 *)arg0)[0x1A] = 1.0f;
-    ((u8 *)arg0)[0x6c] = zero;
+    ((BatterAnim *)arg0)->unk0 = ((u8 *)lbl_1_data_1BDF0);
+    *(s32 *)&((BatterAnim *)arg0)->unkC = zero;
+    ((BatterAnim *)arg0)->unk10 = zero;
+    *(s32 *)&((BatterAnim *)arg0)->unk14 = zero;
+    ((BatterAnim *)arg0)->unk18 = zero;
+    ((BatterAnim *)arg0)->unk1C = zero;
+    ((BatterAnim *)arg0)->unk20 = neg;
+    ((BatterAnim *)arg0)->unk24 = neg;
+    ((BatterAnim *)arg0)->unk28 = zero;
+    ((BatterAnim *)arg0)->unk2C = zero;
+    ((BatterAnim *)arg0)->unk30 = f1;
+    ((BatterAnim *)arg0)->unk34 = f1;
+    ((BatterAnim *)arg0)->unk38 = 1.0f;
+    SwingReach_Create(((BatterAnim *)arg0)->swingReach);
+    ((BatterAnim *)arg0)->unk5C = zero;
+    ((BatterAnim *)arg0)->unk60 = zero;
+    ((BatterAnim *)arg0)->unk64 = zero;
+    ((BatterAnim *)arg0)->unk65 = zero;
+    ((BatterAnim *)arg0)->unk66 = zero;
+    ((BatterAnim *)arg0)->unk68 = 1.0f;
+    ((BatterAnim *)arg0)->unk6C = zero;
     ((s32 *)arg0)[0x20] = neg;
     ((s32 *)arg0)[0x21] = neg;
     ((s32 *)arg0)[0x24] = zero;
@@ -834,7 +840,7 @@ void *BatterAnim_Create(void *arg0) {
 /* Puts away the part that moves the batter at the plate. */
 void *BatterAnim_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        SwingReach_Destroy(((BatterAnim *)arg0)->obj3C, -1);
+        SwingReach_Destroy(((BatterAnim *)arg0)->swingReach, -1);
         Anim_DestroyMover(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1083,10 +1089,10 @@ void BatterAnim_SetModel(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, v
     s32 arg5 = (s32)arg5_;
     ((BatterAnim *)arg0)->unkC = arg1;
     ((BatterAnim *)arg0)->unk10 = arg2;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg3;
+    *(s32 *)&((BatterAnim *)arg0)->unk14 = arg3;
     ((BatterAnim *)arg0)->unk18 = arg4;
     ((BatterAnim *)arg0)->unk1C = arg5;
-    Anim_SetPoseChange((u8 *)arg1 + 0x250, ((BatterAnim *)arg0)->obj3C);
+    Anim_SetPoseChange((u8 *)&((PlateGroup *)arg1)->model.model.model.model.anim, ((BatterAnim *)arg0)->swingReach);
     Anim_SetMoverControl(arg0, (s32)((u8 *)((BatterAnim *)arg0)->unkC + 0x250));
 }
 #pragma dont_inline reset
@@ -1323,7 +1329,7 @@ void BatterAnim_UpdateReach(void *self, int motion, f32 t, f32 scale, f32 blend,
     }
     c = curveOne123474(self, t, cpx, cpy, cx, cy);
     PoseChange_SetOn((void *)((u32)self + 0x3C), 1);
-    SwingReach_SetAim(((BatterAnim *)self)->obj3C, pose, a, blend, b, c);
+    SwingReach_SetAim(((BatterAnim *)self)->swingReach, pose, a, blend, b, c);
 }
 #pragma function_align reset
 #pragma pop
@@ -1522,9 +1528,9 @@ void BatterAnim_WaitSettle(Unk126CF4 *arg0) {
 void BatterAnim_WaitSettleGesture(Unk126CF4 *arg0) {
     s32 i;
     s32 a;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, 1.0f)) {
-        arg0->motion = 0x38;
-        arg0->nextMotion = -1;
+    if (Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f)) {
+        ((BatterAnim *)arg0)->unk20 = 0x38;
+        ((BatterAnim *)arg0)->unk24 = -1;
         arg0->count[arg0->index] = 3;
         for (i = arg0->index + 1; i < 3; i++) {
             arg0->count[i] = 0;
@@ -1533,12 +1539,12 @@ void BatterAnim_WaitSettleGesture(Unk126CF4 *arg0) {
             ((BatterAnim *)arg0)->unk28 = 0xB4;
         }
     }
-    if (arg0->nextMotion == 0x3A) {
-        arg0->motion = 0x38;
-        arg0->nextMotion = -1;
-        a = BattingForm_GetMotion(arg0->form, 1);
-        Anim_StartMotion(arg0->anim, BattingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 1, 0, 2);
+    if (((BatterAnim *)arg0)->unk24 == 0x3A) {
+        ((BatterAnim *)arg0)->unk20 = 0x38;
+        ((BatterAnim *)arg0)->unk24 = -1;
+        a = BattingForm_GetMotion(((void *)((BatterAnim *)arg0)->unk10), 1);
+        Anim_StartMotion(((BatterAnim *)arg0)->unk4, BattingForm_GetFile(((void *)((BatterAnim *)arg0)->unk10)), a, 0, 2);
+        PlateModel_NoteMotion(((BatterAnim *)arg0)->unkC, 1, 1, 0, 2);
         arg0->count[arg0->index] = 3;
         for (i = arg0->index + 1; i < 3; i++) {
             arg0->count[i] = 0;
@@ -1550,20 +1556,20 @@ void BatterAnim_WaitSettleGesture(Unk126CF4 *arg0) {
 void BatterAnim_LoopSettleGesture(Unk126CF4 *arg0) {
     s32 i;
     s32 a;
-    Anim_Advance(arg0->anim, 1, 0, 2, 1.0f);
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 1, 0, 2, 1.0f);
     if (((BatterAnim *)arg0)->unk6C != 0) {
         if (((BatterAnim *)arg0)->unk28 <= 0) {
-            arg0->nextMotion = 0x39;
+            ((BatterAnim *)arg0)->unk24 = 0x39;
         } else {
             ((BatterAnim *)arg0)->unk28 -= 1;
         }
     }
-    if (arg0->nextMotion == 0x39) {
-        arg0->motion = arg0->nextMotion;
-        arg0->nextMotion = -1;
-        a = BattingForm_GetMotion(arg0->form, 2);
-        Anim_StartMotion(arg0->anim, BattingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 2, 0, 2);
+    if (((BatterAnim *)arg0)->unk24 == 0x39) {
+        ((BatterAnim *)arg0)->unk20 = ((BatterAnim *)arg0)->unk24;
+        ((BatterAnim *)arg0)->unk24 = -1;
+        a = BattingForm_GetMotion(((void *)((BatterAnim *)arg0)->unk10), 2);
+        Anim_StartMotion(((BatterAnim *)arg0)->unk4, BattingForm_GetFile(((void *)((BatterAnim *)arg0)->unk10)), a, 0, 2);
+        PlateModel_NoteMotion(((BatterAnim *)arg0)->unkC, 1, 2, 0, 2);
         arg0->count[arg0->index] = 4;
         for (i = arg0->index + 1; i < 3; i++) {
             arg0->count[i] = 0;
@@ -1792,23 +1798,23 @@ void BatterAnim_WaitWaggle(s32 *arg0) {
 void BatterAnim_PauseWaggle(Unk126CF4 *arg0) {
     s32 i;
     s32 a;
-    if (arg0->nextMotion == 2) {
-        a = BattingForm_GetMotion(arg0->form, 0x11);
-        Anim_FadeToMotion(arg0->anim, BattingForm_GetFile(arg0->form), a, 1, 10.0f);
-        PlateModel_NotePartMotion(arg0->model, 1, 0x11, 1);
-        arg0->motion = arg0->nextMotion;
-        arg0->nextMotion = -1;
+    if (((BatterAnim *)arg0)->unk24 == 2) {
+        a = BattingForm_GetMotion(((void *)((BatterAnim *)arg0)->unk10), 0x11);
+        Anim_FadeToMotion(((BatterAnim *)arg0)->unk4, BattingForm_GetFile(((void *)((BatterAnim *)arg0)->unk10)), a, 1, 10.0f);
+        PlateModel_NotePartMotion(((BatterAnim *)arg0)->unkC, 1, 0x11, 1);
+        ((BatterAnim *)arg0)->unk20 = ((BatterAnim *)arg0)->unk24;
+        ((BatterAnim *)arg0)->unk24 = -1;
         arg0->count[arg0->index] = 6;
         for (i = arg0->index + 1; i < 3; i++) {
             arg0->count[i] = 0;
         }
     } else if (((BatterAnim *)arg0)->unk28 <= 0) {
-        a = BattingForm_GetMotion(arg0->form, 4);
-        Anim_StartMotion(arg0->anim, BattingForm_GetFile(arg0->form), a, 0, 0);
-        PlateModel_NoteMotion(arg0->model, 1, 4, 0, 0);
-        a = BattingForm_GetMotion(arg0->form, 3);
-        Anim_StartMotion(arg0->anim, BattingForm_GetFile(arg0->form), a, 0, 1);
-        PlateModel_NoteMotion(arg0->model, 1, 3, 0, 1);
+        a = BattingForm_GetMotion(((void *)((BatterAnim *)arg0)->unk10), 4);
+        Anim_StartMotion(((BatterAnim *)arg0)->unk4, BattingForm_GetFile(((void *)((BatterAnim *)arg0)->unk10)), a, 0, 0);
+        PlateModel_NoteMotion(((BatterAnim *)arg0)->unkC, 1, 4, 0, 0);
+        a = BattingForm_GetMotion(((void *)((BatterAnim *)arg0)->unk10), 3);
+        Anim_StartMotion(((BatterAnim *)arg0)->unk4, BattingForm_GetFile(((void *)((BatterAnim *)arg0)->unk10)), a, 0, 1);
+        PlateModel_NoteMotion(((BatterAnim *)arg0)->unkC, 1, 3, 0, 1);
         arg0->count[arg0->index] = 3;
         for (i = arg0->index + 1; i < 3; i++) {
             arg0->count[i] = 0;
@@ -1856,23 +1862,23 @@ void BatterAnim_PauseWaggleSteps(Unk126CF4 *arg0) {
     s32 i;
     s32 a;
     f32 f;
-    Anim_Advance(arg0->anim, 1, 0, 1, 1.0f);
-    if (arg0->nextMotion == 1) {
-        a = BattingForm_GetMotion(arg0->form, 3);
-        Anim_FadeToMotion(arg0->anim, BattingForm_GetFile(arg0->form), a, 1, 10.0f);
-        PlateModel_NotePartMotion(arg0->model, 1, 3, 1);
-        f = Anim_GetFrame(arg0->anim, 0, 0);
-        Anim_SetFrame(arg0->anim, 0, 1, f);
-        arg0->motion = arg0->nextMotion;
-        arg0->nextMotion = -1;
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 1, 0, 1, 1.0f);
+    if (((BatterAnim *)arg0)->unk24 == 1) {
+        a = BattingForm_GetMotion(((void *)((BatterAnim *)arg0)->unk10), 3);
+        Anim_FadeToMotion(((BatterAnim *)arg0)->unk4, BattingForm_GetFile(((void *)((BatterAnim *)arg0)->unk10)), a, 1, 10.0f);
+        PlateModel_NotePartMotion(((BatterAnim *)arg0)->unkC, 1, 3, 1);
+        f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 0);
+        Anim_SetFrame(((BatterAnim *)arg0)->unk4, 0, 1, f);
+        ((BatterAnim *)arg0)->unk20 = ((BatterAnim *)arg0)->unk24;
+        ((BatterAnim *)arg0)->unk24 = -1;
         arg0->count[arg0->index] = 4;
         for (i = arg0->index + 1; i < 3; i++) {
             arg0->count[i] = 0;
         }
     } else if (((BatterAnim *)arg0)->unk28 <= 0) {
-        a = BattingForm_GetMotion(arg0->form, 4);
-        Anim_StartMotion(arg0->anim, BattingForm_GetFile(arg0->form), a, 0, 0);
-        PlateModel_NoteMotion(arg0->model, 1, 4, 0, 0);
+        a = BattingForm_GetMotion(((void *)((BatterAnim *)arg0)->unk10), 4);
+        Anim_StartMotion(((BatterAnim *)arg0)->unk4, BattingForm_GetFile(((void *)((BatterAnim *)arg0)->unk10)), a, 0, 0);
+        PlateModel_NoteMotion(((BatterAnim *)arg0)->unkC, 1, 4, 0, 0);
         arg0->count[arg0->index] = 5;
         for (i = arg0->index + 1; i < 3; i++) {
             arg0->count[i] = 0;
@@ -2117,7 +2123,7 @@ extern "C" void BatterAnim_RunSwing(StepRun *arg0) {
     arg0->count[arg0->level] = -1;
     arg0->level--;
     Anim_UpdateBlend(arg0->anim, 0);
-    PoseChange_SetOn(((BatterAnim *)arg0)->obj3C, 0);
+    PoseChange_SetOn(((BatterAnim *)arg0)->swingReach, 0);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -2132,15 +2138,15 @@ void BatterAnim_StartSwing(Counter3C *arg0) {
     s32 i;
     f32 scale;
     f32 f;
-    Anim_StartMotion(arg0->anim, BattingForm_GetFile(((void **)arg0)[4]), BattingForm_GetMotion(((void **)arg0)[4], 6), 0, 2);
-    PlateModel_NoteMotion(((void **)arg0)[3], 1, 6, 0, 2);
+    Anim_StartMotion(((BatterAnim *)arg0)->unk4, BattingForm_GetFile(((void *)((BatterAnim *)arg0)->unk10)), BattingForm_GetMotion(((void *)((BatterAnim *)arg0)->unk10), 6), 0, 2);
+    PlateModel_NoteMotion(((BatterAnim *)arg0)->unkC, 1, 6, 0, 2);
     if (((BatterAnim *)arg0)->unk24 == 6) {
-        Anim_SetFrame(arg0->anim, 0, 2, 8.0f);
+        Anim_SetFrame(((BatterAnim *)arg0)->unk4, 0, 2, 8.0f);
         ((BatterAnim *)arg0)->unk24 = -1;
     }
-    scale = StepRun_jump(((BatterAnim *)arg0)->unk34, Anim_GetFrame(arg0->anim, 0, 2));
-    f = Anim_GetFrame(arg0->anim, 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 0, f, ((BatterAnim *)arg0)->unk30, scale, (void *)Anim_IsMirrored(arg0->anim));
+    scale = StepRun_jump(((BatterAnim *)arg0)->unk34, Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2));
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 0, f, ((BatterAnim *)arg0)->unk30, scale, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
     ((BatterAnim *)arg0)->unk20 = 5;
     arg0->count[arg0->index] += 1;
     for (i = arg0->index + 1; i < 3; i++) {
@@ -2171,9 +2177,9 @@ void BatterAnim_HoldSwing(Counter3C *arg0) {
     } else {
         ((BatterAnim *)arg0)->unk28 = ((BatterAnim *)arg0)->unk28 - 1;
     }
-    scale = StepRun_jump(((BatterAnim *)arg0)->unk34, Anim_GetFrame(arg0->anim, 0, 2));
-    f = Anim_GetFrame(arg0->anim, 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 0, f, ((BatterAnim *)arg0)->unk30, scale, (void *)Anim_IsMirrored(arg0->anim));
+    scale = StepRun_jump(((BatterAnim *)arg0)->unk34, Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2));
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 0, f, ((BatterAnim *)arg0)->unk30, scale, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 #pragma cplusplus on
 typedef struct S127F1C { u8 p0[4]; void *anim; s32 mirrored; void *model; void *form; u8 p14[0xC]; s32 motion; s32 nextMotion; u8 p28[8]; f32 reachSide, reachHeight, rate; u8 p3C[0x34]; void *owner; s32 first[3]; s32 level; s32 step[3]; void *table[3]; } S127F1C;
@@ -2349,12 +2355,12 @@ void BatterAnim_WaitPullFinish(Seq1293E0 *arg0) {
 /* Plays the finish of a ball hit to the other side. */
 void BatterAnim_PlayOppositeFinish(void **arg0) {
     f32 f;
-    if (Anim_GetClip(arg0[1], 1, 2) != 0) {
-        Anim_Advance(arg0[1], 0, 1, 2, 1.0f);
+    if (Anim_GetClip(((BatterAnim *)arg0)->unk4, 1, 2) != 0) {
+        Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 1, 2, 1.0f);
     }
-    Anim_Advance(arg0[1], 0, 0, 2, 1.0f);
-    f = Anim_GetFrame(arg0[1], 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 2, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0[1]));
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f);
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 2, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 #pragma fp_contract reset
@@ -2362,59 +2368,59 @@ void BatterAnim_PlayOppositeFinish(void **arg0) {
 /* Plays the finish of a miss at a pitch close to the body: he spins round. */
 void BatterAnim_PlayInsideMissFinish(void **arg0) {
     f32 f;
-    Anim_Advance(arg0[1], 0, 0, 2, 1.0f);
-    f = Anim_GetFrame(arg0[1], 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 3, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0[1]));
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f);
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 3, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 #pragma opt_common_subs off
 /* Plays the finish of a miss at a pitch far outside. */
 void BatterAnim_PlayOutsideMissFinish(void **arg0) {
     f32 f;
-    if (Anim_GetClip(arg0[1], 1, 2) != 0) {
-        Anim_Advance(arg0[1], 0, 1, 2, 1.0f);
+    if (Anim_GetClip(((BatterAnim *)arg0)->unk4, 1, 2) != 0) {
+        Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 1, 2, 1.0f);
     }
-    Anim_Advance(arg0[1], 0, 0, 2, 1.0f);
-    f = Anim_GetFrame(arg0[1], 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 4, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0[1]));
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f);
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 4, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 #pragma opt_common_subs reset
 /* Plays the finish of motion 0xB (form slots 0x1B-0x1D by height), a miss that nothing asks for. */
 void BatterAnim_PlayUnusedMissFinish(void **arg0) {
     f32 f;
-    if (Anim_GetClip(arg0[1], 1, 2) != 0) {
-        Anim_Advance(arg0[1], 0, 1, 2, 1.0f);
+    if (Anim_GetClip(((BatterAnim *)arg0)->unk4, 1, 2) != 0) {
+        Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 1, 2, 1.0f);
     }
-    Anim_Advance(arg0[1], 0, 0, 2, 1.0f);
-    f = Anim_GetFrame(arg0[1], 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 5, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0[1]));
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f);
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 5, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 /* Plays the short finish of a common miss. */
 void BatterAnim_PlayShortFinish(void **arg0) {
     f32 f;
-    Anim_Advance(arg0[1], 0, 0, 2, 1.0f);
-    f = Anim_GetFrame(arg0[1], 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 6, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0[1]));
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f);
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 6, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 /* Plays the first finish of a swinging strikeout. */
 void BatterAnim_PlayStrikeoutFinishA(void **arg0) {
     f32 f;
-    Anim_Advance(arg0[1], 0, 0, 2, 1.0f);
-    f = Anim_GetFrame(arg0[1], 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 7, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0[1]));
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f);
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 7, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 /* Plays the finish of a miss at a pitch that drops low, bending down. */
 void BatterAnim_PlayLowMissFinish(void **arg0) {
     f32 f;
-    if (Anim_GetClip(arg0[1], 1, 2) != 0) {
-        Anim_Advance(arg0[1], 0, 1, 2, 1.0f);
+    if (Anim_GetClip(((BatterAnim *)arg0)->unk4, 1, 2) != 0) {
+        Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 1, 2, 1.0f);
     }
-    Anim_Advance(arg0[1], 0, 0, 2, 1.0f);
-    f = Anim_GetFrame(arg0[1], 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 8, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0[1]));
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f);
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 8, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 #pragma fp_contract reset
@@ -2423,7 +2429,7 @@ void BatterAnim_WaitSwingReturn(Counter3C *arg0) {
     s32 i;
     s32 j;
     f32 f;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, 1.0f)) {
+    if (Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f)) {
         j = arg0->index - 1;
         arg0->count[j] = 2;
         for (i = arg0->index; i < 3; i++) {
@@ -2431,39 +2437,39 @@ void BatterAnim_WaitSwingReturn(Counter3C *arg0) {
         }
         ((BatterAnim *)arg0)->unk24 = 1;
     }
-    f = Anim_GetFrame(arg0->anim, 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 9, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0->anim));
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 9, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 /* Plays the full finish of a good hit, starting towards first base. */
 void BatterAnim_PlayFullFinish(void **arg0) {
     f32 f;
-    Anim_Advance(arg0[1], 0, 0, 2, 1.0f);
-    f = Anim_GetFrame(arg0[1], 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 10, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0[1]));
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f);
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 10, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 /* Plays the finish of a powerful and long hit, watching the ball. */
 void BatterAnim_PlayBigHitFinish(void **arg0) {
     f32 f;
-    Anim_Advance(arg0[1], 0, 0, 2, 1.0f);
-    f = Anim_GetFrame(arg0[1], 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 11, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0[1]));
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f);
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 11, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 /* Plays the finish of a clean hit that does not go very high to the batter's own side. */
 void BatterAnim_PlayLowHitFinish(void **arg0) {
     f32 f;
-    Anim_Advance(arg0[1], 0, 0, 2, 1.0f);
-    f = Anim_GetFrame(arg0[1], 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 12, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0[1]));
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f);
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 12, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 /* Plays the end of a power swing before going back to the stance. */
 void BatterAnim_WaitPowerFinish(Counter3C *arg0) {
     s32 i;
     f32 f;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, 1.0f)) {
+    if (Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f)) {
         if (((BatterAnim *)arg0)->unk24 == 0x14) {
             ((BatterAnim *)arg0)->unk28 = ((BatterAnim *)arg0)->unk2C;
             if (((BatterAnim *)arg0)->unk6C != 0) {
@@ -2475,8 +2481,8 @@ void BatterAnim_WaitPowerFinish(Counter3C *arg0) {
             }
         }
     }
-    f = Anim_GetFrame(arg0->anim, 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 0xd, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0->anim));
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 0xd, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 /* Holds the end of a power swing for a moment and starts the way back. */
@@ -2515,7 +2521,7 @@ void BatterAnim_WaitPowerReturn(Counter3C *arg0) {
     s32 slot;
     s32 i;
     f32 frame;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, 1.0f)) {
+    if (Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f)) {
         slot = arg0->index - 1;
         arg0->count[slot] = 2;
         for (i = arg0->index; i < 3; i++) {
@@ -2523,17 +2529,17 @@ void BatterAnim_WaitPowerReturn(Counter3C *arg0) {
         }
         ((BatterAnim *)arg0)->unk24 = 1;
     }
-    left = 1.7f * Anim_GetFrame(arg0->anim, 0, 2);
-    left = (f32)(u32)Anim_GetLength(arg0->anim, 0, 2) - left;
+    left = 1.7f * Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    left = (f32)(u32)Anim_GetLength(((BatterAnim *)arg0)->unk4, 0, 2) - left;
     left += 8.0f;
     if (left < 0.0f) {
         left = 0.0f;
     }
-    if (left > (f32)(u32)Anim_GetLength(arg0->anim, 0, 2)) {
-        left = (f32)(u32)Anim_GetLength(arg0->anim, 0, 2);
+    if (left > (f32)(u32)Anim_GetLength(((BatterAnim *)arg0)->unk4, 0, 2)) {
+        left = (f32)(u32)Anim_GetLength(((BatterAnim *)arg0)->unk4, 0, 2);
     }
-    frame = Anim_GetFrame(arg0->anim, 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 0xe, frame, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0->anim));
+    frame = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 0xe, frame, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 #pragma dont_inline reset
 #pragma dont_inline reset
@@ -2541,49 +2547,49 @@ void BatterAnim_WaitPowerReturn(Counter3C *arg0) {
 /* Plays the finish of a swing that broke the bat. */
 void BatterAnim_PlayBrokenBatFinish(void **arg0) {
     f32 f;
-    Anim_Advance(arg0[1], 0, 0, 2, 1.0f);
-    f = Anim_GetFrame(arg0[1], 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 15, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0[1]));
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f);
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 15, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 /* Plays the batter falling to the ground after a foul off his own body. */
 void BatterAnim_PlayFoulPainFall(void **arg0) {
     f32 f;
-    Anim_Advance(arg0[1], 0, 0, 2, 1.0f);
-    f = Anim_GetFrame(arg0[1], 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 16, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0[1]));
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f);
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 16, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 /* Plays the batter doubled up after a foul off his own body. */
 void BatterAnim_PlayFoulPainCrouch(void **arg0) {
     f32 f;
-    Anim_Advance(arg0[1], 0, 0, 2, 1.0f);
-    f = Anim_GetFrame(arg0[1], 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 17, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0[1]));
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f);
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 17, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 /* Plays the batter falling on his back after a huge miss. */
 void BatterAnim_PlayMissFall(void **arg0) {
     f32 f;
-    Anim_Advance(arg0[1], 0, 0, 2, 1.0f);
-    f = Anim_GetFrame(arg0[1], 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 18, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0[1]));
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f);
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 18, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 /* Plays the second finish of a swinging strikeout, looking at the bat. */
 void BatterAnim_PlayStrikeoutFinishB(void **arg0) {
     f32 f;
-    Anim_Advance(arg0[1], 0, 0, 2, 1.0f);
-    f = Anim_GetFrame(arg0[1], 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 19, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0[1]));
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f);
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 19, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 /* Plays the third finish of a swinging strikeout, letting go with one hand. */
 void BatterAnim_PlayStrikeoutFinishC(void **arg0) {
     f32 f;
-    Anim_Advance(arg0[1], 0, 0, 2, 1.0f);
-    f = Anim_GetFrame(arg0[1], 0, 2);
-    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 20, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(arg0[1]));
+    Anim_Advance(((BatterAnim *)arg0)->unk4, 0, 0, 2, 1.0f);
+    f = Anim_GetFrame(((BatterAnim *)arg0)->unk4, 0, 2);
+    ((void (*)(void *, int, f32, f32, f32, void *))BatterAnim_UpdateReach)(arg0, 20, f, ((BatterAnim *)arg0)->unk30, 0.0f, (void *)Anim_IsMirrored(((BatterAnim *)arg0)->unk4));
 }
 
 /* Once the swing has ended, starts the finish the play asks for. */
@@ -3346,7 +3352,7 @@ void BatterAnim_StartCalledStrikeout(Unk12E824 *arg0) {
 /* Waits for the end of the reaction to being struck out without swinging. */
 extern "C" void BatterAnim_WaitCalledStrikeout(Counter3C *arg0) {
     s32 i;
-    if (Anim_Advance(((void **)arg0)[1], 0, 0, 2, 1.0f)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, 1.0f)) {
         arg0->count[arg0->index]++;
         for (i = arg0->index + 1; i < 3; i++) {
             arg0->count[i] = 0;
@@ -4089,8 +4095,8 @@ static inline s32 isMode_131B14(u8 mode, u16 kind) {
 void BatterAnim_StartHomeRunWatch(Obj_131B14 *self) {
     s32 i;
     u8 *game = gMatch->batter.who;
-    u8 mode = game[0x51];
-    u16 kind = *(u16 *)(game + 0x4C);
+    u8 mode = ((Player *)game)->origin;
+    u16 kind = ((Player *)game)->id;
     if (mode == 1 && self->mirrored == 0) {
         play_131B14(self, lbl_1_rodata_119E0_t[self->homeRunPose]);
     } else if (isMode_131B14(mode, kind)) {
@@ -4139,8 +4145,8 @@ void BatterAnim_EndHomeRunWatch(void) {
 void BatterAnim_StartHomeRunJoy(Obj_131B14 *self) {
     s32 i;
     u8 *game = gMatch->batter.who;
-    u8 mode = game[0x51];
-    u16 kind = *(u16 *)(game + 0x4C);
+    u8 mode = ((Player *)game)->origin;
+    u16 kind = ((Player *)game)->id;
     if (mode == 1 && self->mirrored == 0) {
         play_131B14(self, lbl_1_rodata_11A80_t[self->homeRunPose]);
     } else if (isMode_131B14(mode, kind)) {

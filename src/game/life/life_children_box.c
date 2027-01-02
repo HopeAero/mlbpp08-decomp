@@ -1,5 +1,7 @@
 /* LifeChildrenBox. Code from 0x47E368 to 0x47E98C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -11,15 +13,15 @@
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
 
-/* Life Children Box: 0x750 bytes. */
+/* 0x750 bytes */
 typedef struct LifeChildrenBox {
-    /* 0000 */ u8 pad0[0xE0];
-    /* 00E0 */ u8 objE0[0x60];
+    /* 000 */ Pane pane;
+    /* 0DC */ u8 padDC[0x4];
+    /* 0E0 */ u8 objE0[0x60];
     /* 140 */ void *unk140;
     /* 144 */ void *unk144;
-    /* 0148 */ u8 pad148[0x8];
-    /* 0150 */ u8 obj150[0x4];
-    /* 0154 */ u8 pad154[0x5FC];
+    /* 148 */ u8 pad148[0x8];
+    /* 150 */ u8 unk150[6][0x100];
 } LifeChildrenBox;
 
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -87,9 +89,9 @@ void *LifeChildrenBox_Create(u8 *arg0) {
         Math_ClearVec4(p);
         p += 0x10;
     } while (p < (u8 *)&((LifeChildrenBox *)arg0)->unk140);
-    *(s32 *)(arg0 + 0x140) = 0;
+    *(s32 *)(arg0 + OFFSET_OF(LifeChildrenBox, unk140)) = 0;
     *(s32 *)((u8 *)&((LifeChildrenBox *)arg0)->unk144) = 0;
-    __construct_array(((LifeChildrenBox *)arg0)->obj150, Picture_Create, Picture_Destroy, 0x100, 6);
+    __construct_array(((LifeChildrenBox *)arg0)->unk150, Picture_Create, Picture_Destroy, 0x100, 6);
     return arg0;
 }
 
@@ -109,9 +111,9 @@ extern "C" void *LifeChildrenBox_Destroy(u8 *arg0, s32 arg1) {
             ((LifeChildrenBox *)arg0)->unk144 = 0;
         }
         for (i = 0; i < 6; i++) {
-            Screen_DetachNode(arg0 + 0x150 + i * 0x100);
+            Screen_DetachNode(arg0 + OFFSET_OF(LifeChildrenBox, unk150) + i * 0x100);
         }
-        __destroy_arr(((LifeChildrenBox *)arg0)->obj150, (void *)Picture_Destroy, 0x100, 6);
+        __destroy_arr(((LifeChildrenBox *)arg0)->unk150, (void *)Picture_Destroy, 0x100, 6);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

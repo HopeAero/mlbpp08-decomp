@@ -29,25 +29,28 @@
 #include "game/menu/fielder_menu.h"
 #include "game/edit/looks_editor.h"
 #include "game/ui/stretch_frame.h"
+#include "game/match/game_state.h"
 
 /* Match Pitchers Menu: 0x3FC0 bytes. */
 typedef struct MatchPitchersMenu {
-    /* 0000 */ u8 pad0[0x2B40];
+    /* 0000 */ void *vt;
+    u8 pad4[0x2B3C];
     /* 2B40 */ u8 obj2B40[0x500];
     /* 3040 */ u8 obj3040[0x500];
     /* 3540 */ s32 unk3540;
     /* 3544 */ s32 unk3544;
-    /* 3548 */ u8 obj3548[0x6C];
+    /* 3548 */ u8 listCursor[0x6C];
     /* 35B4 */ s32 unk35B4;
     /* 35B8 */ s32 activeSide;
     /* 35BC */ s32 unk35BC;
-    /* 35C0 */ void *unk35C0;
+    /* 35C0 */ void *cursorFrame;
     /* 35C4 */ u8 pad35C4[0xC];
-    /* 35D0 */ u8 obj35D0[0x80];
-    /* 3650 */ u8 obj3650[0x1C0];
+    /* 35D0 */ u8 slide[0x80];
+    /* 3650 */ u8 pitcherStatsPanel[0x1C0];
     /* 3810 */ void *unk3810;
-    /* 3814 */ u8 pad3814[0x13C];
-    /* 3950 */ u8 obj3950[0x660];
+    u8 pad3814[0x10C];
+    /* 3920 */ void *unk3920[12];
+    /* 3950 */ u8 sides[2][0x330]; /* T */
     /* 3FB0 */ u8 unk3FB0;
     u8 pad3FB1[0x3];
     /* 3FB4 */ s32 unk3FB4;
@@ -88,7 +91,7 @@ void *ListCursor_Destroy(void *, s32);
 /* Checks whether the player is allowed to jump from the pitchers overview into substitution screens. */
 s32 MatchPitchersMenu_CanEditSubs(void) {
     if (Match_IsExhibitionMode() != 0 || Match_IsLeagueMode() != 0) {
-        if (gGameState[0xE] == 2) {
+        if (((GameState *)gGameState)->players == 2) {
             return 0;
         }
     } else if (Match_IsSuccessMode() != 0) {
@@ -126,16 +129,16 @@ void *MatchPitchersMenu_Create(void *arg0) {
     *(void **)p = ((u8 *)lbl_1_data_64F98);
     __construct_array(((MatchPitchersMenu *)p)->obj2B40, Picture_Create, Picture_Destroy, 0x100, 5);
     __construct_array(((MatchPitchersMenu *)p)->obj3040, Picture_Create, Picture_Destroy, 0x100, 5);
-    ListCursor_Create(((MatchPitchersMenu *)p)->obj3548);
-    Slide_Create(((MatchPitchersMenu *)p)->obj35D0);
-    PitcherStatsPanel_Create(((MatchPitchersMenu *)p)->obj3650);
-    __construct_array(((MatchPitchersMenu *)p)->obj3950, MatchPitchersSide_Create, MatchPitchersSide_Destroy, 0x330, 2);
+    ListCursor_Create(((MatchPitchersMenu *)p)->listCursor);
+    Slide_Create(((MatchPitchersMenu *)p)->slide);
+    PitcherStatsPanel_Create(((MatchPitchersMenu *)p)->pitcherStatsPanel);
+    __construct_array(((MatchPitchersMenu *)p)->sides[0], MatchPitchersSide_Create, MatchPitchersSide_Destroy, 0x330, 2);
     ((MatchPitchersMenu *)p)->unk3540 = 0;
     ((MatchPitchersMenu *)p)->unk3544 = 0;
     ((MatchPitchersMenu *)p)->unk35B4 = 0;
     ((MatchPitchersMenu *)p)->activeSide = 0;
     ((MatchPitchersMenu *)p)->unk35BC = 0;
-    *(s32 *)((u8 *)&((MatchPitchersMenu *)p)->unk35C0) = 0;
+    *(s32 *)((u8 *)&((MatchPitchersMenu *)p)->cursorFrame) = 0;
     p[0x3FB0] = ((struct Flags *)Match_GetRules())->b;
     ((MatchPitchersMenu *)p)->unk3FB4 = p[0x3FB0] ? 5 : 8;
     ((MatchPitchersMenu *)p)->unk3FB8 = 0;
@@ -147,7 +150,7 @@ typedef struct PitcherStatsPanel {
     /* 00E0 */ u8 objE0[0xE0];
     /* 01C0 */ s32 unk1C0;
     /* 01C4 */ u8 pad1C4[0xC];
-    /* 01D0 */ u8 obj1D0[0x100];
+    /* 01D0 */ u8 picture[0x100];
     /* 02D0 */ s32 unk2D0;
     /* 02D4 */ s32 unk2D4;
     /* 02D8 */ s32 unk2D8;
@@ -163,7 +166,7 @@ typedef struct PitcherStatsPanel {
 void *PitcherStatsPanel_Create(u8 *arg0) {
     Pane_Create(arg0);
     Pane_Create(((PitcherStatsPanel *)arg0)->objE0);
-    Picture_Create(((PitcherStatsPanel *)arg0)->obj1D0);
+    Picture_Create(((PitcherStatsPanel *)arg0)->picture);
     ((PitcherStatsPanel *)arg0)->unk1C0 = 0;
     ((PitcherStatsPanel *)arg0)->unk2D0 = 0;
     ((PitcherStatsPanel *)arg0)->unk2D4 = 0;
@@ -191,7 +194,7 @@ typedef struct MatchPitchersSide {
     /* 02B8 */ s32 unk2B8;
     /* 02BC */ u8 pad2BC[0x4];
     /* 02C0 */ s32 unk2C0;
-    /* 02C4 */ u8 obj2C4[0x1C];
+    /* 02C4 */ u8 rowNodeList[0x1C];
     /* 02E0 */ u8 obj2E0[0x50];
     /* 0330 */ u8 obj330[0x4];
 } MatchPitchersSide;
@@ -202,7 +205,7 @@ void* MatchPitchersSide_Create(u8* arg0) {
     Pane_Create(arg0);
     Pane_Create(((MatchPitchersSide *)arg0)->objE0);
     Pane_Create(((MatchPitchersSide *)arg0)->obj1C0);
-    RowNodeList_Create(((MatchPitchersSide *)arg0)->obj2C4);
+    RowNodeList_Create(((MatchPitchersSide *)arg0)->rowNodeList);
     p = ((MatchPitchersSide *)arg0)->obj2E0;
     do {
         MatchPitchersEntry_Init(p);
@@ -229,7 +232,7 @@ void* MatchPitchersEntry_Init(u8* arg0) {
 /* Destroys the in-game pitching statistics box on the pitchers overview screen. */
 void* PitcherStatsPanel_Destroy(u8* arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy(((PitcherStatsPanel *)arg0)->obj1D0, -1);
+        Picture_Destroy(((PitcherStatsPanel *)arg0)->picture, -1);
         Pane_Destroy(((PitcherStatsPanel *)arg0)->objE0, -1);
         Pane_Destroy(arg0, -1);
         if (arg1 > 0) {
@@ -242,7 +245,7 @@ void* PitcherStatsPanel_Destroy(u8* arg0, s32 arg1) {
 /* Destroys one team's pitcher column on the in-match pitchers overview screen. */
 void* MatchPitchersSide_Destroy(u8* arg0, s32 arg1) {
     if (arg0 != 0) {
-        RowNodeList_Destroy(((MatchPitchersSide *)arg0)->obj2C4, -1);
+        RowNodeList_Destroy(((MatchPitchersSide *)arg0)->rowNodeList, -1);
         Pane_Destroy(((MatchPitchersSide *)arg0)->obj1C0, -1);
         Pane_Destroy(((MatchPitchersSide *)arg0)->objE0, -1);
         Pane_Destroy(arg0, -1);
@@ -257,10 +260,10 @@ void* MatchPitchersSide_Destroy(u8* arg0, s32 arg1) {
 /* Destroys the in-match pitchers overview screen. */
 void *MatchPitchersMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        __destroy_arr(((MatchPitchersMenu *)arg0)->obj3950, MatchPitchersSide_Destroy, 0x330, 2);
-        PitcherStatsPanel_Destroy(((MatchPitchersMenu *)arg0)->obj3650, -1);
-        Slide_Destroy(((MatchPitchersMenu *)arg0)->obj35D0, -1);
-        ListCursor_Destroy(((MatchPitchersMenu *)arg0)->obj3548, -1);
+        __destroy_arr(((MatchPitchersMenu *)arg0)->sides[0], MatchPitchersSide_Destroy, 0x330, 2);
+        PitcherStatsPanel_Destroy(((MatchPitchersMenu *)arg0)->pitcherStatsPanel, -1);
+        Slide_Destroy(((MatchPitchersMenu *)arg0)->slide, -1);
+        ListCursor_Destroy(((MatchPitchersMenu *)arg0)->listCursor, -1);
         __destroy_arr(((MatchPitchersMenu *)arg0)->obj3040, Picture_Destroy, 0x100, 5);
         __destroy_arr(((MatchPitchersMenu *)arg0)->obj2B40, Picture_Destroy, 0x100, 5);
         LineupMenu_Destroy(arg0, 0);
@@ -302,12 +305,12 @@ extern "C" void MatchPitchersMenu_Release(u8 *self) {
         DEL257FB8(g->d);
     }
     for (i = 0; i < 10; i++) {
-        DEL257FB8(((S257FB8 *)self)->arr[i]);
+        DEL257FB8(((Obj257FB8 *)((MatchPitchersMenu *)self)->unk3920[i]));
     }
     DEL257FB8(((Obj257FB8 *)((MatchPitchersMenu *)self)->unk3810));
-    DEL257FB8(*(Obj257FB8 **)((u8 *)&((MatchPitchersMenu *)self)->unk3544));
-    DEL257FB8(*(Obj257FB8 **)((u8 *)&((MatchPitchersMenu *)self)->unk3540));
-    DEL257FB8(((Obj257FB8 *)((MatchPitchersMenu *)self)->unk35C0));
+    DEL257FB8((*(Obj257FB8 **)&((MatchPitchersMenu *)self)->unk3544));
+    DEL257FB8((*(Obj257FB8 **)&((MatchPitchersMenu *)self)->unk3540));
+    DEL257FB8(((Obj257FB8 *)((MatchPitchersMenu *)self)->cursorFrame));
     ((void (*)(void *))LineupMenu_Release)(self);
 }
 #pragma cplusplus reset
@@ -495,20 +498,20 @@ extern "C" void MatchPitchersMenu_UpdateTopButtons(Unk2593B8 *arg0) {
         }
     } else if (Input_IsUpPressed(pad)) {
         Unk2593B8Page *page;
-        arg0->unk35B4 = 1;
-        arg0->unk35BC = 0;
+        ((MatchPitchersMenu *)arg0)->unk35B4 = 1;
+        ((MatchPitchersMenu *)arg0)->unk35BC = 0;
         if (ListCursor_GetIndex(arg0->unk3548) < 2) {
-            arg0->unk35B8 = 0;
+            ((MatchPitchersMenu *)arg0)->activeSide = 0;
         } else {
-            arg0->unk35B8 = 1;
+            ((MatchPitchersMenu *)arg0)->activeSide = 1;
         }
-        page = &arg0->unk3950[MatchPitchersMenu_GetActiveSide(arg0)];
+        page = (Unk2593B8Page *)((MatchPitchersMenu *)arg0)->sides[MatchPitchersMenu_GetActiveSide(arg0)];
         if (page->unk2B8 > 0) {
             page->unk2C0 = 2;
-            arg0->unk35BC = arg0->unk3FB4 - 1;
+            ((MatchPitchersMenu *)arg0)->unk35BC = ((MatchPitchersMenu *)arg0)->unk3FB4 - 1;
             MatchPitchersMenu_ClampCursor(arg0);
-        } else if (arg0->unk3FB0 != 0) {
-            arg0->unk3FB8 = 1;
+        } else if (((MatchPitchersMenu *)arg0)->unk3FB0 != 0) {
+            ((MatchPitchersMenu *)arg0)->unk3FB8 = 1;
             page->unk2C0 = 1;
         } else {
             page->unk2C0 = 0;
@@ -517,14 +520,14 @@ extern "C" void MatchPitchersMenu_UpdateTopButtons(Unk2593B8 *arg0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(pad)) {
         Unk2593B8Page *page;
-        arg0->unk35B4 = 1;
-        arg0->unk35BC = 0;
+        ((MatchPitchersMenu *)arg0)->unk35B4 = 1;
+        ((MatchPitchersMenu *)arg0)->unk35BC = 0;
         if (ListCursor_GetIndex(arg0->unk3548) < 2) {
-            arg0->unk35B8 = 0;
+            ((MatchPitchersMenu *)arg0)->activeSide = 0;
         } else {
-            arg0->unk35B8 = 1;
+            ((MatchPitchersMenu *)arg0)->activeSide = 1;
         }
-        page = &arg0->unk3950[MatchPitchersMenu_GetActiveSide(arg0)];
+        page = (Unk2593B8Page *)((MatchPitchersMenu *)arg0)->sides[MatchPitchersMenu_GetActiveSide(arg0)];
         page->unk2C0 = 0;
         arg0->unkF0();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -574,9 +577,9 @@ extern "C" void MatchPitchersMenu_MoveUp(Unk2593B8 *arg0) {
     extern s32 MatchPitchersSide_CanScrollUp(void *);
     extern void MatchPitchersMenu_ScrollUp(u8 *);
     extern void *Match_GetRules(void);
-    Unk2593B8Page *page = &arg0->unk3950[MatchPitchersMenu_GetActiveSide(arg0)];
+    Unk2593B8Page *page = (Unk2593B8Page *)((MatchPitchersMenu *)arg0)->sides[MatchPitchersMenu_GetActiveSide(arg0)];
     if (page->unk2C0 == 0) {
-        arg0->unk35B4 = 0;
+        ((MatchPitchersMenu *)arg0)->unk35B4 = 0;
         if (MatchPitchersMenu_GetActiveSide(arg0) == 0) {
             ListCursor_SetIndex(arg0->unk3548, 0);
         } else if (!((struct Flags *)Match_GetRules())->b) {
@@ -587,23 +590,23 @@ extern "C" void MatchPitchersMenu_MoveUp(Unk2593B8 *arg0) {
         arg0->unkF0();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (page->unk2C0 == 1) {
-        if (arg0->unk3FB8 == 0) {
+        if (((MatchPitchersMenu *)arg0)->unk3FB8 == 0) {
             page->unk2C0 = 0;
         } else {
-            arg0->unk3FB8 = 0;
+            ((MatchPitchersMenu *)arg0)->unk3FB8 = 0;
         }
         arg0->unkF0();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (page->unk2C0 == 2) {
-        if (MatchPitchersSide_CanScrollUp(page) != 0 && arg0->unk35BC == 1) {
+        if (MatchPitchersSide_CanScrollUp(page) != 0 && ((MatchPitchersMenu *)arg0)->unk35BC == 1) {
             MatchPitchersMenu_ScrollUp((u8 *)arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             return;
         }
-        if (arg0->unk35BC > 0) {
-            arg0->unk35BC--;
-        } else if (arg0->unk3FB0 != 0) {
-            arg0->unk3FB8 = 1;
+        if (((MatchPitchersMenu *)arg0)->unk35BC > 0) {
+            ((MatchPitchersMenu *)arg0)->unk35BC--;
+        } else if (((MatchPitchersMenu *)arg0)->unk3FB0 != 0) {
+            ((MatchPitchersMenu *)arg0)->unk3FB8 = 1;
             page->unk2C0 = 1;
         } else {
             page->unk2C0 = 0;
@@ -650,37 +653,37 @@ static inline void msg2589C0(S2589C0 *self) {
 /* Moves the cursor down across starter, warm-up pitchers, and relievers in the active team column. */
 extern "C" void MatchPitchersMenu_MoveDown(Unk2593B8 *self_) {
     S2589C0 *self = (S2589C0 *)self_;
-    T2589C0 *t = &self->sides[MatchPitchersMenu_GetActiveSide(self)];
+    T2589C0 *t = (T2589C0 *)((MatchPitchersMenu *)self)->sides[MatchPitchersMenu_GetActiveSide(self)];
     if (t->state == 0) {
-        if (self->b3fb0) {
-            self->x3fb8 = 0;
+        if (((MatchPitchersMenu *)self)->unk3FB0) {
+            ((MatchPitchersMenu *)self)->unk3FB8 = 0;
             t->state = 1;
             VC2589C0(self);
         } else if (t->x2b8 > 0) {
             t->state = 2;
-            self->x35bc = 0;
+            ((MatchPitchersMenu *)self)->unk35BC = 0;
             MatchPitchersMenu_ClampCursor(self);
             VC2589C0(self);
         }
     } else if (t->state == 1) {
-        if (self->x3fb8 == 1) {
+        if (((MatchPitchersMenu *)self)->unk3FB8 == 1) {
             if (t->x2b8 > 0) {
                 t->state = 2;
             } else {
                 msg2589C0(self);
             }
         } else {
-            self->x3fb8 = 1;
+            ((MatchPitchersMenu *)self)->unk3FB8 = 1;
         }
         VC2589C0(self);
     } else if (t->state == 2) {
-        if (MatchPitchersSide_CanScrollDown((u8 *)t, self->b3fb0) != 0 && self->x35bc == self->x3fb4 - 2) {
+        if (MatchPitchersSide_CanScrollDown((u8 *)t, ((MatchPitchersMenu *)self)->unk3FB0) != 0 && ((MatchPitchersMenu *)self)->unk35BC == ((MatchPitchersMenu *)self)->unk3FB4 - 2) {
             MatchPitchersMenu_ScrollDown((u8 *)self);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             return;
         }
-        if (self->x35bc + t->x2b4 < t->x2b8 - 1) {
-            self->x35bc++;
+        if (((MatchPitchersMenu *)self)->unk35BC + t->x2b4 < t->x2b8 - 1) {
+            ((MatchPitchersMenu *)self)->unk35BC++;
         } else {
             msg2589C0(self);
         }
@@ -774,7 +777,7 @@ extern "C" void MatchPitchersMenu_MoveLeft(Unk2593B8 *arg0) {
 /* Returns cursor focus from the pitcher lists back to the top tabs. */
 extern "C" void MatchPitchersMenu_PressCancel(Unk2593B8 *arg0) {
     Sound_PlayEffect(Engine_GetSound(), 0x1002);
-    arg0->unk35B4 = 0;
+    ((MatchPitchersMenu *)arg0)->unk35B4 = 0;
     ListCursor_SetIndex(arg0->unk3548, 0);
     arg0->unkF0();
 }
@@ -955,7 +958,7 @@ u8 MatchPitchersMenu_GetFocusedRow(void *arg0) {
     extern u8 Match_FindPitcherRow(s32);
     s32 MatchPitchersMenu_GetActiveSide(void *);
     s32 idx = MatchPitchersMenu_GetActiveSide(self);
-    Elem *p = &((Elem *)(((MatchPitchersMenu *)self)->obj3950))[idx];
+    Elem *p = &((Elem *)(((MatchPitchersMenu *)self)->sides[0]))[idx];
     if (p->unk2C0 == 0) {
         return Match_FindPitcherRow(idx);
     }
@@ -1099,9 +1102,9 @@ extern "C" void MatchPitchersMenu_BuildParts(Unk2593B8 *arg0) {
     MatchPitchersMenu_BuildTeamHeaders(arg0);
     MatchPitchersMenu_BuildStatsPanel(arg0);
     MatchPitchersMenu_BuildSideLists(arg0);
-    *(Unk2593B8Sub **)((u8 *)&((MatchPitchersMenu *)arg0)->unk35C0) = (Unk2593B8Sub *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xC), 6);
-    Pane_SetRoot(((Unk2593B8Sub *)((MatchPitchersMenu *)arg0)->unk35C0), 0);
-    (((Unk2593B8Sub *)((MatchPitchersMenu *)arg0)->unk35C0))->unk10(0);
+    *(Unk2593B8Sub **)&((MatchPitchersMenu *)arg0)->cursorFrame = (Unk2593B8Sub *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xC), 6);
+    Pane_SetRoot(((Unk2593B8Sub *)((MatchPitchersMenu *)arg0)->cursorFrame), 0);
+    (((Unk2593B8Sub *)((MatchPitchersMenu *)arg0)->cursorFrame))->unk10(0);
     Math_ClearVec4(v);
     Layout_LoadPoint(v, FILE_env_time_pitcherdata, L259414_cursorPlace);
     Pane_SetPosXY(LineupMenu_GetCardSlot(arg0, 0), v[0], v[1]);
@@ -1191,7 +1194,7 @@ extern "C" void MatchPitchersMenu_BuildTopButtons(void *arg0) {
     if (MatchPitchersMenu_CanEditSubs() == 0) {
         self->iconsOff[1].show(1);
         self->iconsOff[2].show(1);
-        if (((ScreenFlags_259548 *)(gGameState + 0x14C))->wide) self->iconsOff[4].show(1);
+        if (((ScreenFlags_259548 *)((u8 *)&((GameState *)gGameState)->rules))->wide) self->iconsOff[4].show(1);
     }
 }
 #pragma dont_inline reset
@@ -1214,7 +1217,7 @@ extern "C" void MatchPitchersMenu_BuildTeamHeaders(void *arg0) {
     } else {
         Layout_LoadPoint((f32 *)&away, FILE_env_time_pitcherdata, L259414_logo1B);
     }
-    self->logos[1] = TeamCell_CreateForMatch((void *)Screen_GetLayer(self, 12), *(u8 *)Match_GetSide(1), 1, 2, away.x, away.y);
+    self->logos[1] = TeamCell_CreateForMatch((void *)Screen_GetLayer(self, 12), ((MatchTeam *)Match_GetSide(1))->team, 1, 2, away.x, away.y);
     name = ControlTag_PickOwner(Match_GetGameMode(), Match_GetControlMode(), 1);
     if (!((ScreenFlags_259548 *)Match_GetRules())->wide) {
         Layout_LoadPoint((f32 *)&away, FILE_env_time_pitcherdata, lbl_1_data_64F54);
@@ -1234,7 +1237,7 @@ extern "C" void MatchPitchersMenu_BuildTeamHeaders(void *arg0) {
     } else {
         Layout_LoadPoint((f32 *)&home, FILE_env_time_pitcherdata, L259414_logo0);
     }
-    self->logos[0] = TeamCell_CreateForMatch((void *)Screen_GetLayer(self, 12), *(u8 *)Match_GetSide(0), 0, 2, home.x, home.y);
+    self->logos[0] = TeamCell_CreateForMatch((void *)Screen_GetLayer(self, 12), ((MatchTeam *)Match_GetSide(0))->team, 0, 2, home.x, home.y);
     name = ControlTag_PickOwner(Match_GetGameMode(), Match_GetControlMode(), 0);
     if (!((ScreenFlags_259548 *)Match_GetRules())->wide) {
         Layout_LoadPoint((f32 *)&origin, FILE_env_order_common, 0x40019660);
@@ -1435,10 +1438,10 @@ extern "C" void MatchPitchersMenu_FillLists(void *arg0) {
                 u8 id = ((u8 (*)(u8 *, s32))Match_GetRelieverRow)(staff, j);
                 if ((Match_GetRowMark(staff, id) & 1) == 0 && (Match_GetRowMark(staff, id) & 2) == 0) {
                     Match_GetRowPlayer(staff, id);
-                    if (staff[0x801] == staff[id * 6 + 8]) {
+                    if (((MatchTeam *)staff)->warmUps[0] == ((MatchTeam *)staff)->rows[id].player) {
                         side->closerIds[0] = id;
                         MatchPitchersMenu_FillRow(self, i, (Unk2593B8Sub *)side->closers[0], id, 0);
-                    } else if (staff[0x802] == staff[id * 6 + 8]) {
+                    } else if (((MatchTeam *)staff)->warmUps[1] == ((MatchTeam *)staff)->rows[id].player) {
                         side->closerIds[1] = id;
                         MatchPitchersMenu_FillRow(self, i, (Unk2593B8Sub *)side->closers[1], id, 0);
                     }
@@ -1515,13 +1518,13 @@ void MatchPitchersMenu_CollectSideRelievers(u8 *self, s32 idx) {
     u8 fav;
     u8 first;
     s32 last;
-    e = &((S25A5EC *)self)->el[idx];
+    e = (E25A5EC *)((MatchPitchersMenu *)self)->sides[idx];
     p = Match_GetSide(idx);
     t = (u8 *)Match_GetLineupGroups(idx);
     fav = Match_FindPitcherRow(idx);
     first = Match_GetStarterCount(idx);
     n = 0;
-    for (c = first; c <= t[5]; c++) {
+    for (c = first; c <= ((LineupGroups *)t)->unk5; c++) {
         s32 x;
         if (c >= 0x28) break;
         if (((MatchPitchersMenu *)self)->unk3FB0 != 0) {
@@ -1537,7 +1540,7 @@ void MatchPitchersMenu_CollectSideRelievers(u8 *self, s32 idx) {
         s32 x;
         if (((MatchPitchersMenu *)self)->unk3FB0 != 0) {
             u8 *row = p + ((u8 (*)(u8 *, s32))Match_GetRelieverRow)(p, i) * 6;
-            if (p[0x801] == row[8] || p[0x802] == row[8]) continue;
+            if (((MatchTeam *)p)->warmUps[0] == row[8] || ((MatchTeam *)p)->warmUps[1] == row[8]) continue;
         }
         x = Match_GetRowPlayerRecord(p, (u8)i);
         if (i != fav && Player_GetMainPosition(x) == 1) {
@@ -1545,7 +1548,7 @@ void MatchPitchersMenu_CollectSideRelievers(u8 *self, s32 idx) {
             n++;
         }
     }
-    for (last = first; last <= t[5]; last++) {
+    for (last = first; last <= ((LineupGroups *)t)->unk5; last++) {
         s32 x;
         u8 *q;
         u8 k;
@@ -1623,7 +1626,7 @@ extern "C" void MatchPitchersMenu_ScrollUp(u8 *arg0) {
     u8 *e = arg0 + MatchPitchersMenu_GetActiveSide(arg0) * 0x330;
     f32 v = PlayerPlate_GetHeight();
     s32 n;
-    ((Unk25A8F0Sub *)(((MatchPitchersMenu *)arg0)->obj35D0))->vf28();
+    ((Unk25A8F0Sub *)(((MatchPitchersMenu *)arg0)->slide))->vf28();
     ((Unk25A8F0Sub *)(arg0 + 0x35D0))->vf10(8, 0.0f, v);
     ((Unk25A8F0Sub *)(arg0 + 0x35D0))->vf18(e + 0x3B10);
     n = --*(s32 *)(e + 0x3C04);
@@ -1636,7 +1639,7 @@ extern "C" void MatchPitchersMenu_ScrollDown(u8 *arg0) {
     u8 *e = arg0 + MatchPitchersMenu_GetActiveSide(arg0) * 0x330;
     f32 v = -PlayerPlate_GetHeight();
     s32 n;
-    ((Unk25A8F0Sub *)(((MatchPitchersMenu *)arg0)->obj35D0))->vf28();
+    ((Unk25A8F0Sub *)(((MatchPitchersMenu *)arg0)->slide))->vf28();
     ((Unk25A8F0Sub *)(arg0 + 0x35D0))->vf10(8, 0.0f, v);
     ((Unk25A8F0Sub *)(arg0 + 0x35D0))->vf18(e + 0x3B10);
     n = ++*(s32 *)(e + 0x3C04);
@@ -1679,7 +1682,7 @@ extern "C" void MatchPitchersMenu_UpdateScroll(void *arg0) {
     Unk25AAD4 *self = (Unk25AAD4 *)arg0;
     if (self->sub35D0.vf1C() != 0) {
         self->sub35D0.vf28();
-        self->unk35B4 = 1;
+        ((MatchPitchersMenu *)self)->unk35B4 = 1;
         self->vfF0();
     }
     self->sub35D0.vf2C();
@@ -1693,7 +1696,7 @@ void MatchPitchersMenu_ClampCursor(void *arg0) {
     s32 MatchPitchersMenu_GetActiveSide(void *);
     s32 MatchPitchersSide_CanScrollUp(void *);
     s32 MatchPitchersSide_CanScrollDown(u8 *, s32);
-    Elem *p = &((Elem *)(((MatchPitchersMenu *)arg0)->obj3950))[MatchPitchersMenu_GetActiveSide(arg0)];
+    Elem *p = &((Elem *)(((MatchPitchersMenu *)arg0)->sides[0]))[MatchPitchersMenu_GetActiveSide(arg0)];
     if (p->unk2C0 == 2) {
         if (((MatchPitchersMenu *)arg0)->unk35BC == 0 && MatchPitchersSide_CanScrollUp(p) != 0) {
             ((MatchPitchersMenu *)arg0)->unk35BC = 1;

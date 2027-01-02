@@ -828,21 +828,21 @@ void SeasonCharacter_ResetPosition(void *arg0) {
 }
 
 s32 SeasonCharacter_PlayEffect(void *arg0, s32 arg1) {
-    return ((s32 (*)(void *))CharacterEffects_Play)(M2C_FIELD(arg0, void **, 0xF4));
+    return ((s32 (*)(void *))CharacterEffects_Play)(((SeasonCharacter *)arg0)->unkF4);
 }
 
 #pragma dont_inline on
 s32 SeasonCharacter_IsEffectPlaying(Flag540 *arg0) {
     if (!arg0->b1) {
-        CharacterEffects_Stop(M2C_FIELD(arg0, void **, 0xF4));
+        CharacterEffects_Stop(((SeasonCharacter *)arg0)->unkF4);
         return 0;
     }
-    return CharacterEffects_IsPlaying(M2C_FIELD(arg0, void **, 0xF4));
+    return CharacterEffects_IsPlaying(((SeasonCharacter *)arg0)->unkF4);
 }
 #pragma dont_inline reset
 
 s32 SeasonCharacter_StopEffect(void *arg0) {
-    return CharacterEffects_Stop(M2C_FIELD(arg0, void **, 0xF4));
+    return CharacterEffects_Stop(((SeasonCharacter *)arg0)->unkF4);
 }
 
 void *lbl_1_data_14623C[3] = { 0, (void *)0xffffffff, (void *)SeasonCharacter_WaitBlink };

@@ -1,5 +1,7 @@
 /* SuccessBoostMenu, SuccessGamble and SuccessBoost. Code from 0x2088F0 to 0x20D50C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_auto_boost_data.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"
 #include "engine/scene/node.h"
@@ -88,97 +90,97 @@ extern void SuccessBoostMenu_DestroyParts(void *);
 void SuccessBoostMenu_Init(void *arg0) {
     u8 *p = (u8 *)arg0;
     s32 i;
-    *(s32 *)(p + 0x7C) = 0;
-    *(s32 *)(p + 0x80) = 0;
-    *(s32 *)(p + 0x84) = 0;
-    *(s32 *)(p + 0x88) = 0;
-    *(s32 *)(p + 0x8C) = 0;
-    *(s32 *)(p + 0x90) = 0;
-    *(s32 *)(p + 0x94) = 0;
-    *(s32 *)(p + 0x98) = 0;
-    *(s32 *)(p + 0x9C) = 0;
-    *(s32 *)(p + 0xA0) = 0;
-    *(s32 *)(p + 0xA4) = 0;
-    *(s32 *)(p + 0xA8) = 0;
-    *(s32 *)(p + 0xAC) = 0;
-    *(s32 *)(p + 0xB0) = 0;
-    *(s32 *)(p + 0xB4) = 0;
-    *(s32 *)(p + 0xB8) = 0;
-    *(s32 *)(p + 0xBC) = 0;
-    *(s32 *)(p + 0xC0) = 0;
-    *(s32 *)(p + 0xC4) = 0;
-    *(s32 *)(p + 0xCC) = 0;
-    *(s32 *)(p + 0xD0) = 0;
-    *(s32 *)(p + 0xD4) = 0;
-    *(s32 *)(p + 0xD8) = 0;
-    *(s32 *)(p + 0xDC) = 0;
-    *(s32 *)(p + 0xE0) = 0;
-    *(s32 *)(p + 0xE4) = 0;
-    *(s32 *)(p + 0xE8) = 0;
-    *(s32 *)(p + 0xEC) = 0;
-    *(s32 *)(p + 0xF0) = 0;
-    *(s32 *)(p + 0xF4) = 0;
-    *(s32 *)(p + 0xF8) = 0;
-    *(s32 *)(p + 0xFC) = 0;
-    *(s32 *)(p + 0x100) = 0;
-    *(s32 *)(p + 0x104) = 0;
-    *(s32 *)(p + 0x108) = 0;
-    *(s32 *)(p + 0x10C) = 0;
-    *(s32 *)(p + 0x110) = 0;
-    *(s32 *)(p + 0x114) = 0;
-    *(s32 *)(p + 0x118) = 0;
-    *(s32 *)(p + 0x11C) = 0;
-    *(s32 *)(p + 0x120) = 0;
-    *(s32 *)(p + 0x124) = 0;
-    *(s32 *)(p + 0x128) = 0;
-    *(s32 *)(p + 0x12C) = 0;
-    *(s32 *)(p + 0x130) = 0;
-    *(s32 *)(p + 0x134) = 0;
-    *(s32 *)(p + 0x138) = 0;
-    *(s32 *)(p + 0x13C) = 0;
-    *(s32 *)(p + 0x140) = 0;
-    *(s32 *)(p + 0x144) = 0;
-    *(s32 *)(p + 0x148) = 0;
-    *(s32 *)(p + 0x14C) = 0;
-    *(s32 *)(p + 0x150) = 0;
-    *(s32 *)(p + 0x154) = 0;
-    *(s32 *)(p + 0x18C) = 0;
-    *(s32 *)(p + 0x190) = 0;
-    *(s32 *)(p + 0x194) = 0;
-    *(s32 *)(p + 0x198) = 0;
-    *(s32 *)(p + 0x1C8) = 0;
-    *(s32 *)(p + 0x1CC) = 0;
-    *(s32 *)(p + 0x1D0) = 0;
-    *(s32 *)(p + 0x1D4) = 0;
-    *(s32 *)(p + 0x15C) = 0;
-    *(s32 *)(p + 0x160) = 0;
-    *(s32 *)(p + 0x170) = 0;
-    *(s32 *)(p + 0x174) = 0;
-    *(s32 *)(p + 0x178) = 0;
-    *(s32 *)(p + 0x1A0) = 0;
-    *(s32 *)(p + 0x1A4) = 0;
-    *(s32 *)(p + 0x1A8) = 0;
-    *(s32 *)(p + 0x1AC) = 0;
-    *(s32 *)(p + 0x188) = 0;
-    *(s32 *)(p + 0x164) = 0;
-    *(s32 *)(p + 0x6C) = 0;
+    ((SuccessBoostMenu *)p)->unk7C[0] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[1] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[2] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[3] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[4] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[5] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[6] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[7] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[8] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[9] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[10] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[11] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[12] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[13] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[14] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[15] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[16] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[17] = 0;
+    ((SuccessBoostMenu *)p)->unk7C[18] = 0;
+    ((SuccessBoostMenu *)p)->unkCC = 0;
+    ((SuccessBoostMenu *)p)->unkD0 = 0;
+    ((SuccessBoostMenu *)p)->unkD4 = 0;
+    ((SuccessBoostMenu *)p)->unkD8 = 0;
+    ((SuccessBoostMenu *)p)->unkDC = 0;
+    ((SuccessBoostMenu *)p)->unkE0 = 0;
+    ((SuccessBoostMenu *)p)->unkE4 = 0;
+    ((SuccessBoostMenu *)p)->unkE8 = 0;
+    ((SuccessBoostMenu *)p)->unkEC = 0;
+    ((SuccessBoostMenu *)p)->unkF0 = 0;
+    ((SuccessBoostMenu *)p)->unkF4 = 0;
+    ((SuccessBoostMenu *)p)->unkF8 = 0;
+    ((SuccessBoostMenu *)p)->unkFC = 0;
+    ((SuccessBoostMenu *)p)->unk100 = 0;
+    ((SuccessBoostMenu *)p)->unk104 = 0;
+    ((SuccessBoostMenu *)p)->unk108 = 0;
+    ((SuccessBoostMenu *)p)->unk10C = 0;
+    ((SuccessBoostMenu *)p)->unk110 = 0;
+    ((SuccessBoostMenu *)p)->unk114 = 0;
+    ((SuccessBoostMenu *)p)->unk118 = 0;
+    ((SuccessBoostMenu *)p)->unk11C = 0;
+    ((SuccessBoostMenu *)p)->unk120 = 0;
+    ((SuccessBoostMenu *)p)->unk124 = 0;
+    ((SuccessBoostMenu *)p)->unk128 = 0;
+    ((SuccessBoostMenu *)p)->unk12C = 0;
+    ((SuccessBoostMenu *)p)->unk130 = 0;
+    ((SuccessBoostMenu *)p)->unk134 = 0;
+    ((SuccessBoostMenu *)p)->unk138 = 0;
+    ((SuccessBoostMenu *)p)->unk13C = 0;
+    ((SuccessBoostMenu *)p)->unk140 = 0;
+    ((SuccessBoostMenu *)p)->unk144 = 0;
+    ((SuccessBoostMenu *)p)->unk148 = 0;
+    ((SuccessBoostMenu *)p)->unk14C = 0;
+    ((SuccessBoostMenu *)p)->unk150 = 0;
+    ((SuccessBoostMenu *)p)->unk154 = 0;
+    ((SuccessBoostMenu *)p)->unk18C = 0;
+    ((SuccessBoostMenu *)p)->unk190 = 0;
+    ((SuccessBoostMenu *)p)->unk194 = 0;
+    ((SuccessBoostMenu *)p)->unk198 = 0;
+    ((SuccessBoostMenu *)p)->unk1C8 = 0;
+    ((SuccessBoostMenu *)p)->unk1CC = 0;
+    ((SuccessBoostMenu *)p)->unk1D0[0] = 0;
+    ((SuccessBoostMenu *)p)->unk1D0[1] = 0;
+    ((SuccessBoostMenu *)p)->surfBuilder15C = 0;
+    ((SuccessBoostMenu *)p)->unk160 = 0;
+    ((SuccessBoostMenu *)p)->surfBuilder170 = 0;
+    ((SuccessBoostMenu *)p)->unk174 = 0;
+    ((SuccessBoostMenu *)p)->unk178 = 0;
+    ((SuccessBoostMenu *)p)->unk1A0[0] = 0;
+    ((SuccessBoostMenu *)p)->unk1A0[1] = 0;
+    ((SuccessBoostMenu *)p)->pictures[0] = 0;
+    ((SuccessBoostMenu *)p)->pictures[1] = 0;
+    ((SuccessBoostMenu *)p)->unk188 = 0;
+    ((SuccessBoostMenu *)p)->unk164 = 0;
+    ((SuccessBoostMenu *)p)->unk6C = 0;
     if ((u8)Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
-        *(s32 *)(p + 0x70) = 1;
+        *(s32 *)(p + OFFSET_OF(SuccessBoostMenu, unk70)) = 1;
     } else {
-        *(s32 *)(p + 0x70) = 0;
+        *(s32 *)(p + OFFSET_OF(SuccessBoostMenu, unk70)) = 0;
     }
-    if (*(s32 *)(p + 0x70) == 0) {
-        p[0x74] = 2;
+    if (*(s32 *)(p + OFFSET_OF(SuccessBoostMenu, unk70)) == 0) {
+        *(u8 *)&((SuccessBoostMenu *)p)->unk74 = 2;
     } else {
-        p[0x74] = 0;
+        *(u8 *)&((SuccessBoostMenu *)p)->unk74 = 0;
     }
-    p[0x75] = 0;
+    ((SuccessBoostMenu *)p)->unk75 = 0;
     for (i = 0; i < 6; i++) {
         p[0x1B8 + i] = 0;
         p[0x1BE + i] = 0;
     }
-    (p + *(s8 *)(p + 0x74))[0x1BE] = 0;
-    p[0x1C4] = 0;
+    (p + *(s8 *)(p + OFFSET_OF(SuccessBoostMenu, unk74)))[0x1BE] = 0;
+    ((SuccessBoostMenu *)p)->unk1C4 = 0;
 }
 #pragma cplusplus on
 /* Deletes the windows, plates and texts of the boost screen. */
@@ -364,7 +366,7 @@ extern "C" u32 SuccessBoostMenu_Slide(void *arg0, int arg1) {
         }
     }
     r = ((VObj_1FE2B0 *)arg0)->vf34();
-    Pane_SetPosXY(((SuccessBoostMenu *)arg0)->unkA0, ((SuccessBoostMenu *)arg0)->unk56, *(const f32 *)&lbl_1_rodata_18B38);
+    Pane_SetPosXY(((void *)((SuccessBoostMenu *)arg0)->unk7C[9]), ((SuccessBoostMenu *)arg0)->window.slides[3].current, *(const f32 *)&lbl_1_rodata_18B38);
     return r != 0;
 }
 
@@ -621,10 +623,10 @@ extern "C" void SuccessBoostMenu_UpdateScrollBar(void *);
 extern s32 SuccessBoost_GetPitchSlot(u32 arg0);
 extern u8 Player_GetThrowingHand(void *);
 static inline s32 Less206D1C(u8 *p) {
-    return Rand_Range(0x63) < *(s8 *)(p + 0x42) * 15;
+    return Rand_Range(0x63) < ((SuccessAutoBoost *)p)->unk42 * 15;
 }
 static inline s32 Chk2_206D1C(u8 *p) {
-    if (*(s8 *)(p + 0x42) >= 14 || Rand_Range(0x63) < *(s8 *)(p + 0x42) * 4) {
+    if (((SuccessAutoBoost *)p)->unk42 >= 14 || Rand_Range(0x63) < ((SuccessAutoBoost *)p)->unk42 * 4) {
         return 1;
     }
     return 0;
@@ -668,7 +670,7 @@ extern "C" void SuccessBoostMenu_Refresh(void *self, s32 mode) {
         } else {
             ((SuccessBoostMenu *)self)->unk75 = 0;
         }
-        ((SuccessBoostMenu *)self)->unk1C4 = ((SuccessBoostMenu *)self)->unk40 = ((S209294 *)self)->x1be[((SuccessBoostMenu *)self)->unk74];
+        ((SuccessBoostMenu *)self)->unk1C4 = ((SuccessBoostMenu *)self)->window.unk40 = ((S209294 *)self)->x1be[((SuccessBoostMenu *)self)->unk74];
         if (((S209294 *)self)->icon[0]) {
             if (((S209294 *)self)->icon[0]) ((S209294 *)self)->icon[0]->v08(1);
             ((S209294 *)self)->icon[0] = 0;
@@ -698,11 +700,11 @@ extern "C" void SuccessBoostMenu_Refresh(void *self, s32 mode) {
     }
     SuccessWindow_DrawButton(3, (s32)(((S209294 *)self)->icon[3]), 0x1a, !((SuccessBoostMenu *)self)->unk75 ? 0x98 : 0x78);
     y = !((SuccessBoostMenu *)self)->unk75 ? 0xb8 : 0x98;
-    SuccessBoostMenu_DrawPoints((int)self, 3, ((SuccessBoostMenu *)self)->unk325A, 0x8b, y, 0);
-    SuccessBoostMenu_DrawPoints((int)self, 3, ((SuccessBoostMenu *)self)->unk325C, 0xcf, y, 0);
-    SuccessBoostMenu_DrawPoints((int)self, 3, ((SuccessBoostMenu *)self)->unk325E, 0x113, y, 0);
-    SuccessBoostMenu_DrawPoints((int)self, 3, ((SuccessBoostMenu *)self)->unk3262, 0x157, y, 0);
-    SuccessBoostMenu_DrawPoints((int)self, 3, ((SuccessBoostMenu *)self)->unk3260, 0x19b, y, 0);
+    SuccessBoostMenu_DrawPoints((int)self, 3, ((SuccessBoostMenu *)self)->successState.experience[0], 0x8b, y, 0);
+    SuccessBoostMenu_DrawPoints((int)self, 3, ((SuccessBoostMenu *)self)->successState.experience[1], 0xcf, y, 0);
+    SuccessBoostMenu_DrawPoints((int)self, 3, ((SuccessBoostMenu *)self)->successState.experience[2], 0x113, y, 0);
+    SuccessBoostMenu_DrawPoints((int)self, 3, ((SuccessBoostMenu *)self)->successState.experience[4], 0x157, y, 0);
+    SuccessBoostMenu_DrawPoints((int)self, 3, ((SuccessBoostMenu *)self)->successState.experience[3], 0x19b, y, 0);
     switch (((SuccessBoostMenu *)self)->unk74) {
     case 0:
     case 2:
@@ -743,7 +745,7 @@ extern "C" void SuccessBoostMenu_Refresh(void *self, s32 mode) {
 /* Works out the cost, the chance and the next level of the ability pointed at. */
 extern "C" void SuccessBoostMenu_RateSelected(u8 *p) {
     s32 id = SuccessBoostMenu_GetAbility(p, ((SuccessBoostMenu *)p)->unk1C4);
-    p[0x83B] = SuccessBoostMenu_CalcChance(p, id);
+    ((SuccessBoostMenu *)p)->unk83B = SuccessBoostMenu_CalcChance(p, id);
     ((SuccessBoostMenu *)p)->unk838 = id;
     if (id <= 7 || (id >= 0x2F && id <= 0x7B)) {
         if (id >= 0x32 && id <= 0x7B && *(s8 *)&lbl_1_bss_B983 != 0) {
@@ -758,7 +760,7 @@ extern "C" void SuccessBoostMenu_RateSelected(u8 *p) {
         } else {
             ((SuccessBoostMenu *)p)->unk83A = 1;
         }
-        ((SuccessBoostMenu *)p)->unk839 = (u8)Player_GetAbilityLevel(p + 0x83C, *(u16 *)((u8 *)gSuccessBoostTable + (id - 1) * 0x1C + 0xC)) + 1;
+        *(u8 *)((u8 *)((SuccessBoostMenu *)p) + OFFSET_OF(SuccessBoostMenu, unk839)) = (u8)Player_GetAbilityLevel((u8 *)&((SuccessBoostMenu *)p)->successState, *(u16 *)((u8 *)gSuccessBoostTable + (id - 1) * 0x1C + 0xC)) + 1;
     }
 }
 
@@ -778,8 +780,8 @@ extern "C" void SuccessBoostMenu_DrawComparison(void *arg0) {
     s32 id;
     s32 kind = -1;
     u8 *p = (u8 *)arg0;
-    id = p[0x838];
-    if (*(s8 *)(p + 0x75) == 0) {
+    id = ((SuccessBoostMenu *)p)->unk838;
+    if (((SuccessBoostMenu *)p)->unk75 == 0) {
         if (id >= 1 && id <= 7) {
             kind = 1;
         } else if (id >= 0x2F && id <= 0x31) {
@@ -798,11 +800,11 @@ extern "C" void SuccessBoostMenu_DrawComparison(void *arg0) {
     for (i = 0; i < 2; i++) {
         ((S *)p)->one[i]->v10(0);
     }
-    p[0x159] = 0;
+    ((SuccessBoostMenu *)p)->unk159 = 0;
     for (i = 0; i < 2; i++) {
         ((S *)p)->two[i]->v10(0);
     }
-    p[0x19D] = 0;
+    ((SuccessBoostMenu *)p)->unk19D = 0;
     switch (kind) {
     case 0:
         ((s32 (*)(s32, s32))SuccessBoostMenu_ComparePitching)((s32)(p), (s32)(id));
@@ -827,17 +829,17 @@ extern "C" void SuccessBoostMenu_DrawList(u8 *arg0) {
     s8 c;
     p = arg0;
     for (i = 0; i < 6; i++) {
-        (*(V1FC75C **)(p + 0xCC))->vf10(0);
+        (*(V1FC75C **)(p + OFFSET_OF(SuccessBoostMenu, unkCC)))->vf10(0);
         p += 4;
     }
-    arg0[0x158] = 0;
+    ((SuccessBoostMenu *)arg0)->unk158 = 0;
     p = arg0;
     for (i = 0; i < 29; i++) {
-        (*(V1FC75C **)(p + 0xE4))->vf10(0);
+        (*(V1FC75C **)(p + OFFSET_OF(SuccessBoostMenu, unkE4)))->vf10(0);
         p += 4;
     }
     c = (u8)((SuccessBoostMenu *)arg0)->unk74;
-    arg0[0x19C] = 0;
+    ((SuccessBoostMenu *)arg0)->unk19C = 0;
     p = arg0 + c;
     if ((s8)p[0x1B8] >= (s8)p[0x816] - 5) {
         n = 5;
@@ -869,7 +871,7 @@ extern "C" void SuccessBoostMenu_DrawLine(void *arg0, s32 arg1, s32 arg2, s32 ar
     }
         (*(void (*)(u8 *, s32, s32, s32, s32))SuccessBoostMenu_DrawPicture)((u8 *)arg0, 3, 0, 0x1a, y);
     rank = SuccessBoostMenu_CalcChance((u8 *)arg0, arg3);
-    mark = Player_GetAbilityLevel((u8 *)arg0 + 0x83c, *(u16 *)((u8 *)gSuccessBoostTable + (arg3 - 1) * 0x1c + 0xc));
+    mark = Player_GetAbilityLevel((u8 *)&((SuccessBoostMenu *)arg0)->successState, *(u16 *)((u8 *)gSuccessBoostTable + (arg3 - 1) * 0x1c + 0xc));
     if (rank != 0) {
         mark++;
         if (mark == 3) mark = 4;
@@ -879,15 +881,15 @@ extern "C" void SuccessBoostMenu_DrawLine(void *arg0, s32 arg1, s32 arg2, s32 ar
         (*(void (*)(u8 *, s32, s32, s32, s32))SuccessBoostMenu_DrawPicture)((u8 *)arg0, 6, 2, 0x1a, y);
     } else {
         arg3 = (u32)(rank - 1) <= 0x62;
-        if (arg3 && gSuccessBoostCosts[0] != 0 && ((SuccessBoostMenu *)arg0)->unk325A < gSuccessBoostCosts[0]) v = 1; else v = 0;
+        if (arg3 && gSuccessBoostCosts[0] != 0 && ((SuccessBoostMenu *)arg0)->successState.experience[0] < gSuccessBoostCosts[0]) v = 1; else v = 0;
         SuccessBoostMenu_DrawPoints((int)arg0, 4, gSuccessBoostCosts[0], 0x8b, y + 4, v);
-        if (arg3 && gSuccessBoostCosts[1] != 0 && ((SuccessBoostMenu *)arg0)->unk325C < gSuccessBoostCosts[1]) v = 1; else v = 0;
+        if (arg3 && gSuccessBoostCosts[1] != 0 && ((SuccessBoostMenu *)arg0)->successState.experience[1] < gSuccessBoostCosts[1]) v = 1; else v = 0;
         SuccessBoostMenu_DrawPoints((int)arg0, 4, gSuccessBoostCosts[1], 0xcf, y + 4, v);
-        if (arg3 && gSuccessBoostCosts[2] != 0 && ((SuccessBoostMenu *)arg0)->unk325E < gSuccessBoostCosts[2]) v = 1; else v = 0;
+        if (arg3 && gSuccessBoostCosts[2] != 0 && ((SuccessBoostMenu *)arg0)->successState.experience[2] < gSuccessBoostCosts[2]) v = 1; else v = 0;
         SuccessBoostMenu_DrawPoints((int)arg0, 4, gSuccessBoostCosts[2], 0x113, y + 4, v);
-        if (arg3 && gSuccessBoostCosts[3] != 0 && ((SuccessBoostMenu *)arg0)->unk3262 < gSuccessBoostCosts[3]) v = 1; else v = 0;
+        if (arg3 && gSuccessBoostCosts[3] != 0 && ((SuccessBoostMenu *)arg0)->successState.experience[4] < gSuccessBoostCosts[3]) v = 1; else v = 0;
         SuccessBoostMenu_DrawPoints((int)arg0, 4, gSuccessBoostCosts[3], 0x157, y + 4, v);
-        if (arg3 && gSuccessBoostCosts[4] != 0 && ((SuccessBoostMenu *)arg0)->unk3260 < gSuccessBoostCosts[4]) v = 1; else v = 0;
+        if (arg3 && gSuccessBoostCosts[4] != 0 && ((SuccessBoostMenu *)arg0)->successState.experience[3] < gSuccessBoostCosts[4]) v = 1; else v = 0;
         SuccessBoostMenu_DrawPoints((int)arg0, 4, gSuccessBoostCosts[4], 0x19b, y + 4, v);
         ((SuccessBoostMenu *)arg0)->unkC8 |= 0x10;
         if (rank == -1) {
@@ -926,7 +928,7 @@ extern "C" void SuccessBoostMenu_DrawNamePicture(void *arg0, s32 arg1, s32 arg2,
     if (arg1 != 0) {
         p = *(Unk1FEB54 **)((u8 *)arg0 + ((SuccessBoostMenu *)arg0)->unk159++ * 4 + 0x18C);
     } else {
-        p = *(Unk1FEB54 **)((u8 *)arg0 + ((u8 *)arg0)[0x158]++ * 4 + 0xCC);
+        p = *(Unk1FEB54 **)((u8 *)arg0 + (*(u8 *)&((SuccessBoostMenu *)arg0)->unk158)++ * 4 + OFFSET_OF(SuccessBoostMenu, unkCC));
     }
     Picture_Load(p, FILE_ScsPmUpName, *(u32 *)arg3);
     Pane_SetPosXY(p, (f32)arg4, (f32)arg5);
@@ -950,9 +952,9 @@ extern "C" void SuccessBoostMenu_DrawPlate(void *a0, s32 arg1, s32 arg2, s32 arg
         flag = 0;
     }
     if (arg1 != 0) {
-        p = *(Unk1FEB54 **)(arg0 + arg0[0x19D]++ * 4 + 0x194);
+        p = *(Unk1FEB54 **)(arg0 + ((SuccessBoostMenu *)arg0)->unk19D++ * 4 + 0x194);
     } else {
-        p = *(Unk1FEB54 **)(arg0 + arg0[0x19C]++ * 4 + 0xE4);
+        p = *(Unk1FEB54 **)(arg0 + (*(u8 *)&((SuccessBoostMenu *)arg0)->unk19C)++ * 4 + OFFSET_OF(SuccessBoostMenu, unkE4));
     }
     if (arg3 < 0) {
         arg3 = 0;
@@ -1021,8 +1023,8 @@ extern "C" void SuccessBoostMenu_DrawGridCell(void *arg0, s32 id, s32 st, s32 x,
 /* Draws one picture on a layer of the boost screen. */
 #pragma pool_data off
 void SuccessBoostMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    u16 *flags = (u16 *)(arg0 + 0xC8);
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x7C + arg1 * 4)), FILE_ScsPmUp, lbl_1_data_59800[arg2], arg3, arg4);
+    u16 *flags = (u16 *)&((SuccessBoostMenu *)arg0)->unkC8;
+    SurfBuilder_AddGroupAt((void *)(((SuccessBoostMenu *)arg0)->unk7C[arg1]), FILE_ScsPmUp, lbl_1_data_59800[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 #pragma pool_data reset
@@ -1030,7 +1032,7 @@ void SuccessBoostMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 ar
 /* Draws a digit or small sign on a layer of the boost screen. */
 #pragma pool_data off
 void SuccessBoostMenu_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x7C)), FILE_ScsPmUp, lbl_1_data_598D8[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(((SuccessBoostMenu *)arg0)->unk7C[arg1]), FILE_ScsPmUp, lbl_1_data_598D8[arg2], arg3, arg4);
 }
 #pragma pool_data reset
 
@@ -1042,7 +1044,7 @@ void SuccessBoostMenu_DrawLetter(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
     } else if (arg5 >= 10) {
         arg3 -= 2;
     }
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x7C)), FILE_ScsParamPlate, lbl_1_data_59990[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(((SuccessBoostMenu *)arg0)->unk7C[arg1]), FILE_ScsParamPlate, lbl_1_data_59990[arg2], arg3, arg4);
 }
 #pragma pool_data reset
 
@@ -1142,12 +1144,12 @@ void SuccessBoostMenu_BuildScrollBar(u8 *arg0) {
     ((SuccessBoostMenu *)arg0)->unk1B0 = 0;
     ((SuccessBoostMenu *)arg0)->unk1B1 = 1;
     for (i = 0; i < 2; i++) {
-        *(s32 *)(p + 0x1A0) = (s32)SurfBuilder_Create(0x40);
-        *(void **)(p + 0x1A8) = Picture_AddEmpty(((SuccessBoostMenu *)arg0)->unkA0);
+        ((SuccessBoostMenu *)arg0)->unk1A0[i] = (s32)SurfBuilder_Create(0x40);
+        ((SuccessBoostMenu *)arg0)->pictures[i] = Picture_AddEmpty(((void *)((SuccessBoostMenu *)arg0)->unk7C[9]));
         p += 4;
     }
-    SurfBuilder_AddGroupAt((void *)(((SuccessBoostMenu *)arg0)->unk1A4), FILE_ScsPmUp, lbl_1_data_59800[7], 0, 0);
-    Picture_SetData((void *)(((SuccessBoostMenu *)arg0)->unk1AC), (void *)((s32)SurfBuilder_Build((void *)(((SuccessBoostMenu *)arg0)->unk1A4), 1)));
+    SurfBuilder_AddGroupAt((void *)(((SuccessBoostMenu *)arg0)->unk1A0[1]), FILE_ScsPmUp, lbl_1_data_59800[7], 0, 0);
+    Picture_SetData((void *)((s32)((SuccessBoostMenu *)arg0)->pictures[1]), (void *)((s32)SurfBuilder_Build((void *)(((SuccessBoostMenu *)arg0)->unk1A0[1]), 1)));
     a = Layout_GetPlace(FILE_ScsPmUp, 0x40021F04);
     b = Layout_GetPlace(FILE_ScsPmUp, 0x40021F08);
     ((SuccessBoostMenu *)arg0)->unk1B4 = b[1] - a[1];
@@ -1176,18 +1178,18 @@ extern "C" void SuccessBoostMenu_DrawArrows(void *obj) {
     u8 *p = arg0;
     s32 i;
     if ((s8)arg0[0x75] == 0) {
-        SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x1A0)), FILE_ScsPmUp, lbl_1_data_59800[lbl_1_data_599BC[(s8)arg0[0x1B1]]], 0, 4);
-        SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x1A0)), FILE_ScsPmUp,
+        SurfBuilder_AddGroupAt((void *)(((SuccessBoostMenu *)arg0)->unk1A0[0]), FILE_ScsPmUp, lbl_1_data_59800[lbl_1_data_599BC[(s8)arg0[0x1B1]]], 0, 4);
+        SurfBuilder_AddGroupAt((void *)(((SuccessBoostMenu *)arg0)->unk1A0[0]), FILE_ScsPmUp,
             lbl_1_data_59800[(lbl_1_data_599BC + (s8)arg0[0x1B1])[2]], 0, 0);
-        Picture_SetData((void *)(*(s32 *)(arg0 + 0x1A8)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x1A0)), 1)));
-        Pane_SetY(*(void **)(arg0 + 0x1A8), (-48.0f));
+        Picture_SetData((void *)((s32)((SuccessBoostMenu *)arg0)->pictures[0]), (void *)((s32)SurfBuilder_Build((void *)(((SuccessBoostMenu *)arg0)->unk1A0[0]), 1)));
+        Pane_SetY(((SuccessBoostMenu *)arg0)->pictures[0], (-48.0f));
         for (i = 0; i < 2; i++) {
-            (*(V1FC75C **)(p + 0x1A8))->vf10(1);
+            (((V1FC75C *)((SuccessBoostMenu *)arg0)->pictures[i]))->vf10(1);
             p += 4;
         }
     } else {
         for (i = 0; i < 2; i++) {
-            (*(V1FC75C **)(p + 0x1A8))->vf10(0);
+            (((V1FC75C *)((SuccessBoostMenu *)arg0)->pictures[i]))->vf10(0);
             p += 4;
         }
     }
@@ -2759,7 +2761,7 @@ extern "C" void SuccessBoostMenu_UpdateHighlight(Obj20ABB0 *obj) {
         s32 i;
         u8 *p = (u8 *)obj;
         for (i = 0; i < 2; i++) {
-            (*(V1FC75C **)(p + 0x1D0))->vf10(0);
+            (((V1FC75C *)((SuccessBoostMenu *)obj)->unk1D0[i]))->vf10(0);
             p += 4;
         }
     } else {
@@ -2845,28 +2847,28 @@ extern "C" void SuccessBoostMenu_PickDescription(u8 *p) {
     if (rec->text == 0) {
         u32 k = rec->kind;
         if (k <= 0x11) {
-            n = Player_GetAbilityLevel(p + 0x83C, k) + 1;
+            n = Player_GetAbilityLevel((u8 *)&((SuccessBoostMenu *)p)->successState, k) + 1;
         }
-        ((SuccessBoostMenu *)p)->unk180 = ((s32 (*)(s32, s32))Text_GetAbilityHelp)(k, (u8)n);
+        *(s32 *)&((SuccessBoostMenu *)p)->unk180 = ((s32 (*)(s32, s32))Text_GetAbilityHelp)(k, (u8)n);
     } else if (id >= 0x32 && id <= 0x7B) {
         s32 v;
         n = SuccessBoost_GetPitchSlot(id) + 1;
         if (SuccessBoost_IsSecondPitch(p, id) == 1u) {
             n += 6;
         }
-        v = (u8)Player_GetPitchLevel(p + 0x83C, (u8)n);
+        v = (u8)Player_GetPitchLevel(&((SuccessBoostMenu *)p)->successState, (u8)n);
         if (n == 1) {
             v = 0;
         }
         if (v == 0) {
-            ((SuccessBoostMenu *)p)->unk180 = rec->none;
+            *(s32 *)&((SuccessBoostMenu *)p)->unk180 = rec->none;
         } else if (*(s8 *)&lbl_1_bss_B983 != 0) {
-            ((SuccessBoostMenu *)p)->unk180 = rec->big;
+            *(s32 *)&((SuccessBoostMenu *)p)->unk180 = rec->big;
         } else {
-            ((SuccessBoostMenu *)p)->unk180 = rec->plain;
+            *(s32 *)&((SuccessBoostMenu *)p)->unk180 = rec->plain;
         }
     } else {
-        ((SuccessBoostMenu *)p)->unk180 = rec->plain;
+        *(s32 *)&((SuccessBoostMenu *)p)->unk180 = rec->plain;
     }
 }
 
@@ -2874,27 +2876,27 @@ extern "C" void SuccessBoostMenu_PickDescription(u8 *p) {
 extern "C" void SuccessBoostMenu_UpdateDescription(u8 *arg0) {
     if (((SuccessBoostMenu *)arg0)->unk17C == 0 || (u32)((SuccessBoostMenu *)arg0)->unk180 == 0) {
         ((SuccessBoostMenu *)arg0)->unk17D = 0;
-        (*(V1FC75C **)(arg0 + 0x174))->vf10(0);
-        (*(V1FC75C **)(arg0 + 0x178))->vf10(0);
-    } else if (((SuccessBoostMenu *)arg0)->unk184 != (u32)((SuccessBoostMenu *)arg0)->unk180) {
+        (((V1FC75C *)((SuccessBoostMenu *)arg0)->unk174))->vf10(0);
+        (((V1FC75C *)((SuccessBoostMenu *)arg0)->unk178))->vf10(0);
+    } else if (((SuccessBoostMenu *)arg0)->unk184 != (u32)(s32)((SuccessBoostMenu *)arg0)->unk180) {
         s32 wide;
         s32 x;
         S1FC120Obj *obj;
         void *mgr;
-        ((SuccessBoostMenu *)arg0)->unk184 = (u32)((SuccessBoostMenu *)arg0)->unk180;
-        wide = Text_CountLetters(*(const u16 **)(arg0 + 0x180)) > 0x37;
+        ((SuccessBoostMenu *)arg0)->unk184 = (u32)(s32)((SuccessBoostMenu *)arg0)->unk180;
+        wide = Text_CountLetters(((SuccessBoostMenu *)arg0)->unk180) > 0x37;
         x = 0x17C - wide * 0x1A;
-        obj = *(S1FC120Obj **)(arg0 + 0x170);
+        obj = ((S1FC120Obj *)((SuccessBoostMenu *)arg0)->surfBuilder170);
         if (obj != 0) {
             delete obj;
-            *(S1FC120Obj **)(arg0 + 0x170) = 0;
+            ((SuccessBoostMenu *)arg0)->surfBuilder170 = 0;
         }
         ((SuccessBoostMenu *)arg0)->surfBuilder170 = (s32)SurfBuilder_Create(0x40);
         mgr = SuccessStage_Get();
         if (mgr != 0) {
-            SuccessWindow_SetHelpBox(mgr, ((SuccessBoostMenu *)arg0)->unk174, *(void **)(arg0 + 0x170), wide, 0xE, x);
+            SuccessWindow_SetHelpBox(mgr, ((SuccessBoostMenu *)arg0)->unk174, ((void *)((SuccessBoostMenu *)arg0)->surfBuilder170), wide, 0xE, x);
         }
-        SuccessWindow_ShowText(((SuccessBoostMenu *)arg0)->unk178, (void *)(((SuccessBoostMenu *)arg0)->unk180), 0x28, x + 0x12 - wide * 2);
+        SuccessWindow_ShowText(((SuccessBoostMenu *)arg0)->unk178, (void *)((s32)((SuccessBoostMenu *)arg0)->unk180), 0x28, x + 0x12 - wide * 2);
     }
 }
 
@@ -2903,11 +2905,11 @@ extern "C" void SuccessBoostMenu_UpdateDescription(u8 *arg0) {
 #pragma pool_data off
 #pragma pool_data off
 extern "C" void SuccessBoostMenu_BuildLeaveQuestion(u8 *arg0) {
-    S1FC120Obj *obj = *(S1FC120Obj **)(arg0 + 0x15C);
+    S1FC120Obj *obj = ((S1FC120Obj *)((SuccessBoostMenu *)arg0)->surfBuilder15C);
     s32 i;
     if (obj != 0) {
         delete obj;
-        *(S1FC120Obj **)(arg0 + 0x15C) = 0;
+        ((SuccessBoostMenu *)arg0)->surfBuilder15C = 0;
     }
     ((SuccessBoostMenu *)arg0)->surfBuilder15C = (s32)SurfBuilder_Create(0x40);
     SurfBuilder_AddGroupAt((void *)(((SuccessBoostMenu *)arg0)->surfBuilder15C), FILE_ScsPmUp, lbl_1_data_59800[0x30], 0, 0);
@@ -2925,8 +2927,8 @@ extern "C" void SuccessBoostMenu_BuildLeaveQuestion(u8 *arg0) {
         SurfBuilder_AddFromFileAt((void *)(((SuccessBoostMenu *)arg0)->surfBuilder15C), FILE_ScsPmUp,
             lbl_1_data_598D8[i + 0x1E], p[0], p[1] - 4);
     }
-    Picture_SetData((void *)(((SuccessBoostMenu *)arg0)->unk160), (void *)((s32)SurfBuilder_Build((void *)(((SuccessBoostMenu *)arg0)->surfBuilder15C), 1)));
-    (*(Unk1FEB54 **)(arg0 + 0x160))->vf10(1);
+    Picture_SetData((void *)((s32)((SuccessBoostMenu *)arg0)->unk160), (void *)((s32)SurfBuilder_Build((void *)(((SuccessBoostMenu *)arg0)->surfBuilder15C), 1)));
+    (((Unk1FEB54 *)((SuccessBoostMenu *)arg0)->unk160))->vf10(1);
 }
 #pragma pool_data reset
 #pragma pool_data reset
@@ -3055,7 +3057,7 @@ extern "C" void SuccessBoostMenu_ComparePitching(void *arg0, s32 id) {
             n = SuccessBoost_GetPitchSlot(id);
             ((S *)arg0)->x += 0xB6;
             col = n % 6;
-            if ((Player_GetThrowingHand((u8 *)arg0 + 0x83C) & 1) == 0) {
+            if ((Player_GetThrowingHand(&((SuccessBoostMenu *)arg0)->successState) & 1) == 0) {
                 col = n != 0 ? 6 - col : 0;
             }
             ((S *)arg0)->x += col % 6 * 0x29;
@@ -3180,13 +3182,13 @@ void SuccessBoostMenu_CalcPitching(void *arg0, s32 id) {
         } else if (((s16 *)&lbl_1_bss_B954)[i] > 0xFF) {
             ((s16 *)&lbl_1_bss_B954)[i] = 0xFF;
         }
-        p[i + 0x834] = Ability_GetLetter(3, ((u16 *)&lbl_1_bss_B954)[i]);
+        p[i + OFFSET_OF(SuccessBoostMenu, unk834)] = Ability_GetLetter(3, ((u16 *)&lbl_1_bss_B954)[i]);
         if (((s16 *)&lbl_1_bss_B958)[i] < 0) {
             ((s16 *)&lbl_1_bss_B958)[i] = 0;
         } else if (((s16 *)&lbl_1_bss_B958)[i] > 0xFF) {
             ((s16 *)&lbl_1_bss_B958)[i] = 0xFF;
         }
-        p[i + 0x836] = Ability_GetLetter(4, ((u16 *)&lbl_1_bss_B958)[i]);
+        p[i + OFFSET_OF(SuccessBoostMenu, unk836)] = Ability_GetLetter(4, ((u16 *)&lbl_1_bss_B958)[i]);
         SuccessBoostMenu_DrawPitchingRow(p, i);
     }
 }
@@ -3206,7 +3208,7 @@ void SuccessBoostMenu_DrawPitchingRow(u8 *self, s32 team) {
     SuccessBoostMenu_DrawValue((int)self, 8, ((s16 *)lbl_1_bss_B954)[team], 0x96, y, lbl_1_bss_B978[10]);
     SuccessBoostMenu_DrawLetter(self, 8, self[0x836 + team], 0xc7, y, ((s16 *)lbl_1_bss_B958)[team]);
     SuccessBoostMenu_DrawValue((int)self, 8, ((s16 *)lbl_1_bss_B958)[team], 0xd3, y, lbl_1_bss_B978[9]);
-    flag = Player_GetThrowingHand((u8 *)self + 0x83c) & 1;
+    flag = Player_GetThrowingHand(&((SuccessBoostMenu *)self)->successState) & 1;
     for (i = 1; i <= 6; i++) {
         lim = i == 1 ? 3 : 7;
         if (((s8 (*)[13])lbl_1_bss_B95C)[team][i] > lim) ((s8 (*)[13])lbl_1_bss_B95C)[team][i] = lim;
@@ -3327,50 +3329,50 @@ void SuccessBoostMenu_CalcBatting(void *self_, s32 sel) {
         } else if (lbl_1_bss_B938[i] > 15) {
             lbl_1_bss_B938[i] = 15;
         }
-        self[i + 0x828] = Ability_GetLetter(2, lbl_1_bss_B938[i]);
+        self[i + OFFSET_OF(SuccessBoostMenu, unk828)] = Ability_GetLetter(2, lbl_1_bss_B938[i]);
         if (lbl_1_bss_B93C[i] < 0) {
             lbl_1_bss_B93C[i] = 0;
         } else if (lbl_1_bss_B93C[i] > 255) {
             lbl_1_bss_B93C[i] = 255;
         }
-        self[i + 0x82a] = Ability_GetLetter(0, lbl_1_bss_B93C[i]);
+        self[i + OFFSET_OF(SuccessBoostMenu, unk82A)] = Ability_GetLetter(0, lbl_1_bss_B93C[i]);
         if (lbl_1_bss_B940[i] < 1) {
             lbl_1_bss_B940[i] = 1;
         } else if (lbl_1_bss_B940[i] > 15) {
             lbl_1_bss_B940[i] = 15;
         }
-        self[i + 0x82c] = Ability_GetLetter(1, lbl_1_bss_B940[i]);
+        self[i + OFFSET_OF(SuccessBoostMenu, unk82C)] = Ability_GetLetter(1, lbl_1_bss_B940[i]);
         if (lbl_1_bss_B944[i] < 1) {
             lbl_1_bss_B944[i] = 1;
         } else if (lbl_1_bss_B944[i] > 15) {
             lbl_1_bss_B944[i] = 15;
         }
-        self[i + 0x82e] = Ability_GetLetter(1, lbl_1_bss_B944[i]);
+        self[i + OFFSET_OF(SuccessBoostMenu, unk82E)] = Ability_GetLetter(1, lbl_1_bss_B944[i]);
         if (lbl_1_bss_B948[i] < 1) {
             lbl_1_bss_B948[i] = 1;
         } else if (lbl_1_bss_B948[i] > 15) {
             lbl_1_bss_B948[i] = 15;
         }
-        self[i + 0x830] = Ability_GetLetter(1, lbl_1_bss_B948[i]);
+        self[i + OFFSET_OF(SuccessBoostMenu, unk830)] = Ability_GetLetter(1, lbl_1_bss_B948[i]);
         if (lbl_1_bss_B94C[i] < 1) {
             lbl_1_bss_B94C[i] = 1;
         } else if (lbl_1_bss_B94C[i] > 15) {
             lbl_1_bss_B94C[i] = 15;
         }
-        self[i + 0x832] = Ability_GetLetter(1, lbl_1_bss_B94C[i]);
+        self[i + OFFSET_OF(SuccessBoostMenu, unk832)] = Ability_GetLetter(1, lbl_1_bss_B94C[i]);
         D318(self, 8, lbl_1_bss_B934[i] % 4 + 7, 0x4d, i * 0x27 + 0x48, 0);
         D4A8(self, 8, lbl_1_bss_B934[i] + 1, 0x59, i * 0x27 + 0x48, lbl_1_bss_B978[3]);
-        D318(self, 8, self[i + 0x828], 0x8a, i * 0x27 + 0x48, lbl_1_bss_B938[i]);
+        D318(self, 8, self[i + OFFSET_OF(SuccessBoostMenu, unk828)], 0x8a, i * 0x27 + 0x48, lbl_1_bss_B938[i]);
         D4A8(self, 8, lbl_1_bss_B938[i], 0x96, i * 0x27 + 0x48, lbl_1_bss_B978[1]);
-        D318(self, 8, self[i + 0x82a], 0xc7, i * 0x27 + 0x48, lbl_1_bss_B93C[i]);
+        D318(self, 8, self[i + OFFSET_OF(SuccessBoostMenu, unk82A)], 0xc7, i * 0x27 + 0x48, lbl_1_bss_B93C[i]);
         D4A8(self, 8, lbl_1_bss_B93C[i], 0xd3, i * 0x27 + 0x48, lbl_1_bss_B978[2]);
-        D318(self, 8, self[i + 0x82c], 0x104, i * 0x27 + 0x48, lbl_1_bss_B940[i]);
+        D318(self, 8, self[i + OFFSET_OF(SuccessBoostMenu, unk82C)], 0x104, i * 0x27 + 0x48, lbl_1_bss_B940[i]);
         D4A8(self, 8, lbl_1_bss_B940[i], 0x110, i * 0x27 + 0x48, lbl_1_bss_B978[4]);
-        D318(self, 8, self[i + 0x82e], 0x141, i * 0x27 + 0x48, lbl_1_bss_B944[i]);
+        D318(self, 8, self[i + OFFSET_OF(SuccessBoostMenu, unk82E)], 0x141, i * 0x27 + 0x48, lbl_1_bss_B944[i]);
         D4A8(self, 8, lbl_1_bss_B944[i], 0x14d, i * 0x27 + 0x48, lbl_1_bss_B978[5]);
-        D318(self, 8, self[i + 0x830], 0x17e, i * 0x27 + 0x48, lbl_1_bss_B948[i]);
+        D318(self, 8, self[i + OFFSET_OF(SuccessBoostMenu, unk830)], 0x17e, i * 0x27 + 0x48, lbl_1_bss_B948[i]);
         D4A8(self, 8, lbl_1_bss_B948[i], 0x18a, i * 0x27 + 0x48, lbl_1_bss_B978[6]);
-        D318(self, 8, self[i + 0x832], 0x1bb, i * 0x27 + 0x48, lbl_1_bss_B94C[i]);
+        D318(self, 8, self[i + OFFSET_OF(SuccessBoostMenu, unk832)], 0x1bb, i * 0x27 + 0x48, lbl_1_bss_B94C[i]);
         D4A8(self, 8, lbl_1_bss_B94C[i], 0x1c7, i * 0x27 + 0x48, lbl_1_bss_B978[7]);
     }
 }
@@ -3463,7 +3465,7 @@ public:
 /* Prepares the gamble board. */
 void *SuccessGamble_Create(void *arg0, s32 arg1) {
     SuccessBlinkWindow_Create(arg0);
-    *(s32 *)((u8 *)arg0 + 0xEC) = arg1;
+    *(s32 *)((u8 *)arg0 + OFFSET_OF(SuccessGamble, window.unkEC)) = arg1;
     *(void **)arg0 = ((u8 *)lbl_1_data_599D8);
     SuccessGamble_Init(arg0);
     ((struct Unk21E318 *)arg0)->vf1C(1);
@@ -3491,7 +3493,7 @@ void fn_1_20C78C(void *arg0, void *arg1) {
 #pragma cplusplus on
 /* Runs the gamble board through its steps. */
 extern "C" void SuccessGamble_Update(void *arg0) {
-    switch (((SuccessGamble *)arg0)->unk35) {
+    switch (*(s8 *)((u8 *)((SuccessGamble *)arg0) + 0x35)) {
     case 1:
         if ((u32)SuccessGamble_StartEntry(arg0) == 1) ((V20C7E0 *)arg0)->vf1C(2);
         break;
@@ -3559,10 +3561,10 @@ s32 SuccessGamble_UpdateExit(struct Unk20CA1C * arg0_) {
     void * arg0 = (void *)arg0_;
     s32 on = 0;
     u8 *p = (u8 *)arg0;
-    if (*(s16 *)(p + 0x1EE) > 0) {
-        *(s16 *)(p + 0x1EE) -= 0x20;
-        if (*(s16 *)(p + 0x1EE) <= 0) {
-            *(s16 *)(p + 0x1EE) = 0;
+    if (((SuccessGamble *)p)->unk1EE > 0) {
+        ((SuccessGamble *)p)->unk1EE -= 0x20;
+        if (((SuccessGamble *)p)->unk1EE <= 0) {
+            ((SuccessGamble *)p)->unk1EE = 0;
             on = 1;
         }
         SuccessGamble_FadeMessage(p);
@@ -3619,20 +3621,20 @@ s32 SuccessGamble_ReadButtons(u8 *arg0) {
 #pragma cplusplus on
 /* Moves the cursor between yes and no. */
 extern "C" void SuccessGamble_MoveCursor(u8 *arg0, s32 arg1) {
-    s8 old = ((SuccessGamble *)arg0)->unk3C;
+    s8 old = (u8)((SuccessGamble *)arg0)->window.unk3C;
     switch (arg1) {
     case 1:
         if (old == 0) {
-            ((SuccessGamble *)arg0)->unk3C ^= 1;
+            *(u8 *)&((SuccessGamble *)arg0)->window.unk3C ^= 1;
         }
         break;
     case 2:
         if (old != 0) {
-            ((SuccessGamble *)arg0)->unk3C ^= 1;
+            *(u8 *)&((SuccessGamble *)arg0)->window.unk3C ^= 1;
         }
         break;
     }
-    if (old != (s8)((SuccessGamble *)arg0)->unk3C) {
+    if (old != (s8)((SuccessGamble *)arg0)->window.unk3C) {
         Sound_Post(0x1000);
         SuccessGamble_DrawAnswers(arg0);
         ((V20C968 *)arg0)->vf24();
@@ -3642,7 +3644,7 @@ extern "C" void SuccessGamble_MoveCursor(u8 *arg0, s32 arg1) {
 
 /* Takes the answer: gamble or leave. */
 s32 SuccessGamble_Confirm(u8 *arg0) {
-    if ((s8)((SuccessGamble *)arg0)->unk3C == 0) {
+    if ((s8)((SuccessGamble *)arg0)->window.unk3C == 0) {
         Sound_Post(0x2351);
         return 1;
     }
@@ -3655,42 +3657,42 @@ u32 SuccessGamble_UpdatePlay(void * p_) {
     s32 SuccessGamble_UpdateMessage(u8 *arg0);
     void SuccessGamble_SetLamp(u8 *p, s32 value);
     u8 * p = (u8 *)p_;
-    switch (*(s8 *)(p + 0xF8)) {
+    switch ((s8)((SuccessGamble *)p)->unkF8) {
     case 0:
         break;
     case 1:
         ((s32 (*)(void *, s32))SuccessGamble_Slide)(p, 2);
-        p[0xF8]++;
+        ((SuccessGamble *)p)->unkF8++;
         break;
     case 2:
         if (((s32 (*)(void *, s32))SuccessGamble_Slide)(p, 0) == 0) {
-            *(s16 *)(p + 0x232) = 0;
-            p[0x234] = 0;
-            p[0x235] = 0;
-            p[0xF8]++;
+            ((SuccessGamble *)p)->unk232 = 0;
+            ((SuccessGamble *)p)->unk234 = 0;
+            ((SuccessGamble *)p)->unk235 = 0;
+            ((SuccessGamble *)p)->unkF8++;
         }
         break;
     case 3:
         if (SuccessGamble_UpdateWheel(p) == 1u) {
-            p[0xF8]++;
+            ((SuccessGamble *)p)->unkF8++;
         }
         break;
     case 4: {
         void *q;
-        *(s8 *)(p + 0x1ED) = -1;
+        ((SuccessGamble *)p)->unk1ED = -1;
         q = (void *)SuccessBoostMenu_Get();
         if (q != 0) {
-            p[0x1ED] = SuccessGamble_ApplyResult(q, *(s8 *)(p + 0x236) != 0);
+            ((SuccessGamble *)p)->unk1ED = SuccessGamble_ApplyResult(q, ((SuccessGamble *)p)->unk236 != 0);
         }
-        SuccessGamble_SetLamp(p, 2 - *(s8 *)(p + 0x236));
-        p[0xF8]++;
+        SuccessGamble_SetLamp(p, 2 - ((SuccessGamble *)p)->unk236);
+        ((SuccessGamble *)p)->unkF8++;
         break;
     }
     case 0x3C:
-        if (*(s8 *)(p + 0x1ED) == -1) {
-            p[0xF8]++;
+        if (((SuccessGamble *)p)->unk1ED == -1) {
+            ((SuccessGamble *)p)->unkF8++;
         } else {
-            p[0xF8] += 2;
+            ((SuccessGamble *)p)->unkF8 += 2;
         }
         break;
     case 0x3D:
@@ -3699,13 +3701,13 @@ u32 SuccessGamble_UpdatePlay(void * p_) {
         }
         break;
     case 0x3E:
-        p[0x1EC] = 0;
-        p[0xF8]++;
+        ((SuccessGamble *)p)->unk1EC = 0;
+        ((SuccessGamble *)p)->unkF8++;
         break;
     case 0x3F:
         return SuccessGamble_UpdateMessage(p);
     default:
-        p[0xF8]++;
+        ((SuccessGamble *)p)->unkF8++;
         break;
     }
     return 0;
@@ -3714,31 +3716,31 @@ u32 SuccessGamble_UpdatePlay(void * p_) {
 /* Clears the parts of the gamble board. */
 void SuccessGamble_Init(void *arg0) {
     s32 *p = (s32 *) arg0;
-    p[0x3F] = 0; p[0x40] = 0; p[0x41] = 0; p[0x42] = 0; p[0x43] = 0;
-    p[0x44] = 0; p[0x45] = 0; p[0x46] = 0; p[0x47] = 0; p[0x48] = 0;
-    p[0x61] = 0; p[0x62] = 0;
-    p[0x49] = 0; p[0x4A] = 0; p[0x4B] = 0; p[0x4C] = 0; p[0x4D] = 0;
-    p[0x4E] = 0; p[0x4F] = 0; p[0x50] = 0; p[0x51] = 0; p[0x52] = 0;
-    p[0x53] = 0; p[0x54] = 0; p[0x55] = 0; p[0x56] = 0; p[0x57] = 0;
-    p[0x58] = 0; p[0x59] = 0; p[0x5A] = 0; p[0x5B] = 0; p[0x5C] = 0;
-    p[0x5D] = 0; p[0x5E] = 0; p[0x5F] = 0; p[0x60] = 0;
-    p[0x63] = 0; p[0x64] = 0; p[0x65] = 0; p[0x66] = 0; p[0x67] = 0;
-    p[0x68] = 0; p[0x69] = 0; p[0x6A] = 0; p[0x6B] = 0; p[0x6C] = 0;
-    p[0x6D] = 0; p[0x6E] = 0; p[0x6F] = 0; p[0x70] = 0; p[0x71] = 0;
-    p[0x76] = 0; p[0x72] = 0; p[0x77] = 0; p[0x73] = 0; p[0x78] = 0;
-    p[0x74] = 0; p[0x79] = 0; p[0x75] = 0; p[0x7A] = 0;
-    p[0x7C] = 0; p[0x7D] = 0; p[0x7E] = 0;
-    *(s16 *)((u8 *)p + 0x1EE) = -1;
-    p[0x7F] = 0; p[0x80] = 0;
-    p[0x3C] = 0;
+    ((SuccessGamble *)p)->unkFC = 0; ((SuccessGamble *)p)->unk100 = 0; ((SuccessGamble *)p)->unk104 = 0; ((SuccessGamble *)p)->unk108 = 0; ((SuccessGamble *)p)->unk10C = 0;
+    ((SuccessGamble *)p)->unk110 = 0; ((SuccessGamble *)p)->unk114 = 0; ((SuccessGamble *)p)->unk118 = 0; ((SuccessGamble *)p)->unk11C = 0; ((SuccessGamble *)p)->unk120 = 0;
+    ((SuccessGamble *)p)->unk184 = 0; ((SuccessGamble *)p)->unk188 = 0;
+    ((SuccessGamble *)p)->picture = 0; ((SuccessGamble *)p)->unk128 = 0; ((SuccessGamble *)p)->unk12C = 0; ((SuccessGamble *)p)->unk130 = 0; ((SuccessGamble *)p)->unk134 = 0;
+    ((SuccessGamble *)p)->unk138 = 0; ((SuccessGamble *)p)->unk13C = 0; ((SuccessGamble *)p)->unk140 = 0; ((SuccessGamble *)p)->unk144 = 0; ((SuccessGamble *)p)->unk148 = 0;
+    ((SuccessGamble *)p)->unk14C = 0; ((SuccessGamble *)p)->unk150 = 0; ((SuccessGamble *)p)->unk154 = 0; ((SuccessGamble *)p)->unk158 = 0; ((SuccessGamble *)p)->unk15C = 0;
+    ((SuccessGamble *)p)->unk160 = 0; ((SuccessGamble *)p)->unk164 = 0; ((SuccessGamble *)p)->unk168 = 0; ((SuccessGamble *)p)->unk16C = 0; ((SuccessGamble *)p)->unk170 = 0;
+    ((SuccessGamble *)p)->unk174 = 0; ((SuccessGamble *)p)->unk178 = 0; ((SuccessGamble *)p)->unk17C = 0; ((SuccessGamble *)p)->unk180 = 0;
+    ((SuccessGamble *)p)->unk18C = 0; ((SuccessGamble *)p)->unk190[0] = 0; ((SuccessGamble *)p)->unk190[1] = 0; ((SuccessGamble *)p)->unk198[0] = 0; ((SuccessGamble *)p)->unk198[1] = 0;
+    ((SuccessGamble *)p)->unk198[2] = 0; ((SuccessGamble *)p)->unk198[3] = 0; ((SuccessGamble *)p)->unk198[4] = 0; ((SuccessGamble *)p)->unk198[5] = 0; ((SuccessGamble *)p)->unk198[6] = 0;
+    ((SuccessGamble *)p)->unk198[7] = 0; ((SuccessGamble *)p)->unk1B8 = 0; ((SuccessGamble *)p)->empty1BC = 0; ((SuccessGamble *)p)->unk1C0 = 0; ((SuccessGamble *)p)->unk1C4 = 0;
+    ((SuccessGamble *)p)->unk1D8 = 0; ((SuccessGamble *)p)->unk1C8 = 0; ((SuccessGamble *)p)->unk1DC = 0; ((SuccessGamble *)p)->unk1CC = 0; ((SuccessGamble *)p)->unk1E0 = 0;
+    ((SuccessGamble *)p)->unk1D0 = 0; ((SuccessGamble *)p)->unk1E4 = 0; ((SuccessGamble *)p)->unk1D4 = 0; ((SuccessGamble *)p)->unk1E8 = 0;
+    ((SuccessGamble *)p)->surfBuilder = 0; ((SuccessGamble *)p)->empty1F4 = 0; ((SuccessGamble *)p)->text = 0;
+    ((SuccessGamble *)p)->unk1EE = -1;
+    ((SuccessGamble *)p)->unk1FC = 0; ((SuccessGamble *)p)->unk200 = 0;
+    ((SuccessGamble *)p)->unkF0 = 0;
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
-        p[0x3D] = 1;
+        ((SuccessGamble *)p)->unkF4 = 1;
     } else {
-        p[0x3D] = 0;
+        ((SuccessGamble *)p)->unkF4 = 0;
     }
-    *((u8 *)p + 0x3C) = 1;
-    *((u8 *)p + 0xF8) = 0;
-    *((s8 *)p + 0x236) = -1;
+    ((SuccessGamble *)p)->window.unk3C = 1;
+    ((SuccessGamble *)p)->unkF8 = 0;
+    ((SuccessGamble *)p)->unk236 = -1;
 }
 #pragma cplusplus on
 /* Deletes the pictures and texts of the gamble board. */

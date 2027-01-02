@@ -143,7 +143,10 @@ extern "C" void *RosterEventList_New(s32 arg0, s32 arg1, void *arg2) {
 #pragma cplusplus reset
 
 typedef struct RosterEventList {
-    /* 0000 */ u8 pad0[0xF04];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xE10];
+    /* 0E14 */ u8 objE14[0x4];
+    /* 0E18 */ u8 objE18[0xEC];
     /* 0F04 */ void *unkF04;
     /* 0F08 */ s32 unkF08;
     /* 0F0C */ void *unkF0C;
@@ -157,7 +160,7 @@ extern void *lbl_1_data_14AE68[];
 /* Prepares empty rows for a roster event list. */
 void *RosterEventList_Create(void *arg0, void *arg1) {
     TabbedRowList_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14AE68);
+    ((RosterEventList *)arg0)->vtable = ((u8 *)lbl_1_data_14AE68);
     ((RosterEventList *)arg0)->unkF04 = arg1;
     ((RosterEventList *)arg0)->unkF08 = 0;
     *(s32 *)((u8 *)&((RosterEventList *)arg0)->unkF0C) = 0;
@@ -185,38 +188,38 @@ extern "C" void *RosterEventList_Destroy(void *arg0, s32 arg1) {
         s32 off;
         s32 n;
         s32 i;
-        *(void **)arg0 = ((u8 *)lbl_1_data_14AE68);
+        ((RosterEventList *)arg0)->vtable = ((u8 *)lbl_1_data_14AE68);
         for (n = 0, off = 0; n < 22; n++, off += 4) {
-            VObj5740D8_576440 *obj = *(VObj5740D8_576440 **)((u8 *)arg0 + off + 0xF94);
+            VObj5740D8_576440 *obj = *(VObj5740D8_576440 * *)(((RosterEventList *)arg0)->objF94 + off);
             if (obj != 0) {
                 delete obj;
-                *(VObj5740D8_576440 **)((u8 *)arg0 + off + 0xF94) = 0;
+                *(VObj5740D8_576440 * *)(((RosterEventList *)arg0)->objF94 + off) = 0;
             }
         }
         for (i = 0, off = 0; i < 11; i++, off += 4) {
-            u8 *slot = (u8 *)arg0 + off;
-            VObj5740D8_576440 *obj = *(VObj5740D8_576440 **)(slot + 0xF10);
+            u8 *slot = (u8 *)&((RosterEventList *)arg0)->vtable + off;
+            VObj5740D8_576440 *obj = *(VObj5740D8_576440 * *)((RosterEventList *)slot)->objF10;
             if (obj != 0) {
                 delete obj;
-                slot = (u8 *)arg0 + off;
-                *(VObj5740D8_576440 **)(slot + 0xF10) = 0;
+                slot = (u8 *)&((RosterEventList *)arg0)->vtable + off;
+                *(VObj5740D8_576440 * *)((RosterEventList *)slot)->objF10 = 0;
             }
-            obj = *(VObj5740D8_576440 **)(slot + 0xF3C);
+            obj = *(VObj5740D8_576440 * *)((RosterEventList *)slot)->objF3C;
             if (obj != 0) {
                 delete obj;
-                slot = (u8 *)arg0 + off;
-                *(VObj5740D8_576440 **)(slot + 0xF3C) = 0;
+                slot = (u8 *)&((RosterEventList *)arg0)->vtable + off;
+                *(VObj5740D8_576440 * *)((RosterEventList *)slot)->objF3C = 0;
             }
-            obj = *(VObj5740D8_576440 **)(slot + 0xF68);
+            obj = *(VObj5740D8_576440 * *)((RosterEventList *)slot)->objF68;
             if (obj != 0) {
                 delete obj;
-                slot = (u8 *)arg0 + off;
-                *(VObj5740D8_576440 **)(slot + 0xF68) = 0;
+                slot = (u8 *)&((RosterEventList *)arg0)->vtable + off;
+                *(VObj5740D8_576440 * *)((RosterEventList *)slot)->objF68 = 0;
             }
-            obj = *(VObj5740D8_576440 **)(slot + 0xFEC);
+            obj = *(VObj5740D8_576440 * *)((RosterEventList *)slot)->objFEC;
             if (obj != 0) {
                 delete obj;
-                *(VObj5740D8_576440 **)((u8 *)arg0 + off + 0xFEC) = 0;
+                *(VObj5740D8_576440 * *)(((RosterEventList *)arg0)->objFEC + off) = 0;
             }
         }
         if (((VObj5740D8_576440 *)((RosterEventList *)arg0)->unkF0C) != 0) {
@@ -372,8 +375,8 @@ const s32 lbl_1_rodata_3A780[2] = { 3, 0 };   /* no function of the file reads i
 
 /* Adds a team’s event to the roster news list. */
 void RosterEventList_AppendEvent(void *arg0, void *arg1, s32 arg2) {
-    *(void **)((u8 *)arg0 + ((RosterEventList *)arg0)->unkF08 * 8 + 0xE14) = arg1;
-    *(s32 *)((u8 *)arg0 + ((RosterEventList *)arg0)->unkF08 * 8 + 0xE18) = arg2;
+    *(void * *)(((RosterEventList *)arg0)->objE14 + ((RosterEventList *)arg0)->unkF08 * 8) = arg1;
+    *(s32 *)(((RosterEventList *)arg0)->objE18 + ((RosterEventList *)arg0)->unkF08 * 8) = arg2;
     ((RosterEventList *)arg0)->unkF08++;
 }
 
@@ -385,7 +388,7 @@ void RosterEventList_ClearEvents(void *arg0) {
 /* Finds the player associated with the highlighted event. */
 u16 RosterEventList_GetSelectedPlayer(void *arg0) {
     if (((RosterEventList *)arg0)->unkF08 != 0) {
-        u8 *p = *(u8 **)((u8 *)arg0 + (s32)ScrollListBase_GetIndex((u8 *)arg0) * 8 + 0xE14);
+        u8 *p = *(u8 * *)(((RosterEventList *)arg0)->objE14 + (s32)ScrollListBase_GetIndex((u8 *)arg0) * 8);
         if (p[0x15] == 2) {
             return 0;
         }

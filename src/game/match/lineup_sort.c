@@ -6,6 +6,8 @@
 #include "game/match/types.h"
 #include "engine/memory.h"
 #include "game/match/match_queries.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
 
 static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
     dst->a = src->a;
@@ -138,13 +140,13 @@ extern MatchState *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->batter.form < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
+    if (Traits_HasOppositeField((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->batter.form < 4) {
         return 1;
     }
     return 0;
@@ -1116,13 +1118,13 @@ static inline s32 InBullpen314F98(void) {
     u8 player;
 
     plan = H314F98;
-    team = plan + *(u16 *)(plan + 6) * 0x17;
+    team = plan + ((GameState *)plan)->menuSide * 0x17;
     i = team[0x105];
     end = i + (team[0x111] + team[0x113]);
-    player = (&(gMatch->teams[1])[plan[0x28B] * 6])[8];
+    player = ((MatchTeam *)gMatch->teams[1])->rows[((GameState *)plan)->pitcherRow].player;
     found = 0;
     for (; i < end; i++) {
-        if (player == plan[i * 6 + 0x2BD]) {
+        if (player == ((GameState *)plan)->savedRows[i].player) {
             found = 1;
             break;
         }
@@ -1142,11 +1144,11 @@ static inline s32 ChangePitcher314F98(void) {
     m = ((MatchTeam *)q)->current;
     e = q + m * 6;
     v = e[8];
-    if (v != H314F98[0x2A2]) {
+    if (v != ((GameState *)H314F98)->savedBatter) {
         p = q + v * 0x2C;
         (*(u8 **)(p + 0x10C))[0x36] = 0xB;
         (*(u8 **)(p + 0x10C))[0x37] = 0xB;
-        Lineup_AddAppearance(*(u16 *)(H314F98 + 6), m, v);
+        Lineup_AddAppearance(((GameState *)H314F98)->menuSide, m, v);
         return 1;
     }
     return 0;
@@ -1156,31 +1158,31 @@ void LineupChange_Resolve(void *self) {
     s32 turn;
     s32 id;
 
-    if (MODE314F98 != 0x1A && MODE314F98 != 0x25 && MODE314F98 != 0x1C && MODE314F98 != 0) {
-        MODE314F98 = 7;
+    if (((AtBatState *)gAtBat)->state != 0x1A && ((AtBatState *)gAtBat)->state != 0x25 && ((AtBatState *)gAtBat)->state != 0x1C && ((AtBatState *)gAtBat)->state != 0) {
+        ((AtBatState *)gAtBat)->state = 7;
     }
-    turn = gMatch->unk3 ^ gMatch->bottom;
-    id = (u8)*(u16 *)(H314F98 + 6);
+    turn = gMatch->firstTeamHome ^ gMatch->bottom;
+    id = (u8)((GameState *)H314F98)->menuSide;
     if (turn ^ id) {
         LineupChange_ApplyFielders(self);
         if (LineupChange_HasNewPitcher(self)) {
             if (InBullpen314F98()) {
-                MODE314F98 = 0x1A;
+                ((AtBatState *)gAtBat)->state = 0x1A;
             } else {
-                MODE314F98 = 0x25;
+                ((AtBatState *)gAtBat)->state = 0x25;
             }
         }
     } else {
         LineupChange_ApplyRunners(self);
         if (ChangePitcher314F98()) {
-            if (MODE314F98 != 0x1A && MODE314F98 != 0x25) {
-                MODE314F98 = 0x1C;
+            if (((AtBatState *)gAtBat)->state != 0x1A && ((AtBatState *)gAtBat)->state != 0x25) {
+                ((AtBatState *)gAtBat)->state = 0x1C;
             }
         }
     }
-    gMatch->unk22 = 0;
-    if (gMatch->inning == 1 && gAtBat[0x375D0] == 1) {
-        MODE314F98 = 0;
+    gMatch->menuTeam = 0;
+    if (gMatch->inning == 1 && ((AtBatState *)gAtBat)->unk375D0 == 1) {
+        ((AtBatState *)gAtBat)->state = 0;
     }
 }
 #undef MODE314F98
@@ -1200,7 +1202,7 @@ void LineupChange_ApplyFielders(void *self) {
     u8 *b;
     s32 i;
 
-    b = (u8 *)gGameState + *(u16 *)((u8 *)gGameState + 6) * 0x17;
+    b = (u8 *)gGameState + ((GameState *)gGameState)->menuSide * 0x17;
     first = b[0x103];
     n = b[0x110];
     end = first + n;
@@ -1208,11 +1210,11 @@ void LineupChange_ApplyFielders(void *self) {
         u8 *t = Lineup3151D4();
         u8 x = t[i * 6 + 8];
         u8 y = t[i * 6 + 9];
-        if (x != ((u8 *)gGameState)[i * 6 + 0x2BD]) {
+        if (x != ((GameState *)gGameState)->savedRows[i].player) {
             *(u8 *)(*(u8 **)(t + x * 0x2C + 0x10C) + 0x36) = y;
             *(u8 *)(*(u8 **)(t + x * 0x2C + 0x10C) + 0x37) = y;
             if (y != 1) {
-                Lineup_AddAppearance(*(u16 *)((u8 *)gGameState + 6), i, x);
+                Lineup_AddAppearance(((GameState *)gGameState)->menuSide, i, x);
             }
         }
     }
@@ -1221,8 +1223,8 @@ void LineupChange_ApplyFielders(void *self) {
         u8 *e = t + i * 6;
         u8 y = e[9];
         u8 x = e[8];
-        if (y != ((u8 *)gGameState)[i * 6 + 0x2BE]) {
-            *(u8 *)(*(u8 **)(t + x * 0x2C + 0x10C) + 0x37) = y;
+        if (y != ((GameState *)gGameState)->savedRows[i].position) {
+            ((BattingLine *)(u8 *)((MatchTeam *)t)->players[x].batting)->position = y;
         }
     }
 }
@@ -1244,7 +1246,7 @@ static inline u8 SlotOf3152F8(s32 off) {
     n = gMatch->hasDesignatedHitter;
     n += 9;
     for (i = 0; i < n; i++) {
-        if (v == (gMatch->teams[0])[i * 6 + 8]) {
+        if (v == ((MatchTeam *)gMatch->teams[0])->rows[i].player) {
             found = i;
             break;
         }
@@ -1263,7 +1265,7 @@ static inline void MoveRunner3152F8(s32 off, s32 cur) {
         p[0xFD] = *(u8 *)(*(u8 **)(p + 0x104) + 0x70) == 1;
         (*(u8 **)(p + 0x10C))[0x36] = 0xC;
         (*(u8 **)(p + 0x10C))[0x37] = 0xC;
-        Lineup_AddAppearance(*(u16 *)(H3152F8 + 6), SlotOf3152F8(off), v);
+        Lineup_AddAppearance(((GameState *)H3152F8)->menuSide, SlotOf3152F8(off), v);
     }
 }
 /* the three runners: first, second and third base */
@@ -1288,7 +1290,7 @@ static inline s32 InBullpen315554(u8 player, u8 *plan, u16 id) {
     i = team[0x105];
     end = i + (team[0x111] + team[0x113]);
     for (; i < end; i++) {
-        if (player == plan[i * 6 + 0x2BD]) {
+        if (player == ((GameState *)plan)->savedRows[i].player) {
             found = 1;
             break;
         }
@@ -1307,12 +1309,12 @@ s32 LineupChange_HasNewPitcher(void *self) {
     s32 m;
     p = (u8 *)gGameState;
     table = ((u8 *)gMatch) + 0x20000;
-    q = p + *(u16 *)(p + 6) * 0x17;
+    q = p + ((GameState *)p)->menuSide * 0x17;
     i = q[0x103];
     end = i + q[0x110];
     for (; i < end; i++) {
         if ((&(*(u8 **)(table - 0x610C))[i * 6])[9] == 1) {
-            p[0x28B] = i;
+            ((GameState *)p)->pitcherRow = i;
             break;
         }
     }
@@ -1322,19 +1324,19 @@ s32 LineupChange_HasNewPitcher(void *self) {
     s32 team;
         plan = (u8 *)gGameState;
         g = gMatch->teams[1];
-        slot = plan[0x28B];
-        v = g[slot * 6 + 8];
-        if (v != plan[0x294]) {
-            if (InBullpen315554(v, plan, *(u16 *)(plan + 6))) {
-                Lineup_AddAppearance(*(u16 *)(plan + 6), plan[0x28B], v);
+        slot = ((GameState *)plan)->pitcherRow;
+        v = ((MatchTeam *)g)->rows[slot].player;
+        if (v != ((GameState *)plan)->savedPitcher) {
+            if (InBullpen315554(v, plan, ((GameState *)plan)->menuSide)) {
+                Lineup_AddAppearance(((GameState *)plan)->menuSide, ((GameState *)plan)->pitcherRow, v);
             }
             return 1;
         }
     }
     {
-        u8 *s = ((MatchTeam *)g)->players[v].unk18;
-        if (*(u16 *)(s + 4) == 0 && s[8] == 0) {
-            return *(u8 *)((u8 *)gAtBat + 0x37734) == 0;
+        PitchingLine *s = ((MatchTeam *)g)->players[v].pitching;
+        if (s->pitches == 0 && s->outs == 0) {
+            return ((AtBatState *)gAtBat)->warmUp == 0;
         }
     }
     return 0;

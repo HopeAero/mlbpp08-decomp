@@ -193,10 +193,16 @@ extern void *Season_GetCalendar(void);
 
 s32 LifePlan_GetDetail(void *arg0);
 
+typedef struct LifePlan {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 detail;
+} LifePlan;
+
 void LifePlan_Init(s32 *arg0) {
-    arg0[0] = 4;
-    arg0[1] = 4;
-    arg0[2] = 0;
+    ((LifePlan *)arg0)->unk0 = 4;
+    ((LifePlan *)arg0)->unk4 = 4;
+    ((LifePlan *)arg0)->detail = 0;
 }
 
 extern u32 lbl_1_bss_1DFD8[];
@@ -227,28 +233,28 @@ void fn_1_4C7988(void *arg0) {
 
 s32 LifePlan_GetAct(s32 *arg0, s32 arg1) {
     if (arg1 & 1) {
-        return arg0[0];
+        return ((LifePlan *)arg0)->unk0;
     }
     if (arg1 & 2) {
-        return arg0[1];
+        return ((LifePlan *)arg0)->unk4;
     }
     return 4;
 }
 
 void LifePlan_SetAct(s32 *arg0, u32 arg1, s32 arg2, s32 arg3) {
     if (arg1 & 1) {
-        arg0[0] = arg2;
+        ((LifePlan *)arg0)->unk0 = arg2;
     }
     if (arg1 & 2) {
-        arg0[1] = arg2;
+        ((LifePlan *)arg0)->unk4 = arg2;
     }
-    arg0[2] = arg3;
+    ((LifePlan *)arg0)->detail = arg3;
 }
 
-int LifePlan_IsSplit(int *arg0) { return arg0[0] != arg0[1]; }
+int LifePlan_IsSplit(int *arg0) { return ((LifePlan *)arg0)->unk0 != ((LifePlan *)arg0)->unk4; }
 
 s32 LifePlan_GetDetail(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((LifePlan *)arg0)->detail;
 }
 #pragma cplusplus on
 extern "C" s32 Season_GetNextDay(void *, s32);

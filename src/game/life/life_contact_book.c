@@ -151,6 +151,19 @@ extern "C" Obj483D20 *LifeContactStore_Destroy(Obj483D20 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
+/* 0xFC4 bytes */
+typedef struct LifeContactBook {
+    /* 000 */ u8 pad0[0x4];
+    /* 004 */ u8 obj4[4];
+    /* 008 */ s32 count;
+    /* 00C */ s32 unkC;
+    /* 010 */ s32 unk10;
+    /* 014 */ u8 obj14[4];
+    /* 018 */ s32 unk18;
+    /* 01C */ s32 unk1C;
+    /* 020 */ u8 obj20[0xFA4];
+} LifeContactBook;
+
 /* Deletes the list of all the people the player knows and what it holds. */
 extern "C" void *LifeContactBook_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -248,7 +261,7 @@ void *LifeContactBook_Create(void) {
             p->one = 1;
             p->z10 = 0;
             p->vt14 = lbl_1_data_13B784;
-            n = (Node4827C4 *)((u8 *)p + 0x20);
+            n = (Node4827C4 *)((LifeContactBook *)p)->obj20;
             do {
                 n->hi = 0;
                 n->a = 0;
@@ -292,14 +305,9 @@ extern "C" void LifeContactBook_Close(void) {
 }
 #pragma cplusplus reset
 
-typedef struct LifeContactBook {
-    /* 0000 */ u8 pad0[0x5];
-    /* 0005 */ u8 obj5[0x3];
-    /* 0008 */ s32 unk8;
-} LifeContactBook;
 /* Tells how many people the player knows. */
 s32 LifeContactBook_GetCount(void *arg0) {
-    return ((LifeContactBook *)arg0)->unk8;
+    return ((LifeContactBook *)arg0)->count;
 }
 
 #pragma cplusplus on
@@ -338,16 +346,16 @@ void LifeContactBook_Clear(s32 *arg0) {
     struct Obj482F7C *o;
     ((s32 *) arg0[7])[1] = 0;
     o = (struct Obj482F7C *) arg0[6];
-    arg0[7] = 0;
+    ((LifeContactBook *)arg0)->unk1C = 0;
     if (o != NULL) {
         o->vf08(1);
     }
-    p = arg0 + 5;
-    arg0[7] = (s32) p;
-    arg0[6] = (s32) p;
-    arg0[2] = 0;
-    arg0[3] = 1;
-    arg0[4] = 0;
+    p = (void *)((LifeContactBook *)arg0)->obj14;
+    ((LifeContactBook *)arg0)->unk1C = (s32) p;
+    ((LifeContactBook *)arg0)->unk18 = (s32) p;
+    ((LifeContactBook *)arg0)->count = 0;
+    ((LifeContactBook *)arg0)->unkC = 1;
+    ((LifeContactBook *)arg0)->unk10 = 0;
 }
 
 #pragma cplusplus on
@@ -738,16 +746,21 @@ extern "C" Obj483D20 *LifeContactStore_DestroyBase(Obj483D20 *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 
+typedef struct LifeContactStore {
+    /* 00 */ void *vtbl;
+    /* 04 */ void *unk4;
+} LifeContactStore;
+
 #pragma cplusplus on
 /* Deletes one block of contacts and those after it. */
 extern "C" void *LifeContactStore_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj4824A8 *p;
-        *(void **)arg0 = lbl_1_data_13B784;
-        p = *(VObj4824A8 **)((char *)arg0 + 4);
+        ((LifeContactStore *)arg0)->vtbl = lbl_1_data_13B784;
+        p = ((VObj4824A8 *)((LifeContactStore *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(VObj4824A8 **)((char *)arg0 + 4) = 0;
+            ((LifeContactStore *)arg0)->unk4 = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

@@ -17,6 +17,7 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/points_screen.h"
 #include "game/match/at_bat/pitch_flight.h"
+#include "game/match/at_bat/at_bat_state.h"
 
 extern u8 Player_GetOwnPitchType(void *);
 extern u8 *gAtBat;
@@ -68,7 +69,7 @@ extern void* gRemoteShake[];
 /* 0 or 1 from the byte at ((u8 *)gMatch)+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
     s32 variant = gMatch->leftPitcher != 0;
-    if (gAtBat[0x375D8] == 1) {
+    if (((AtBatState *)gAtBat)->view == 1) {
         variant ^= 1;
     }
     return variant;
@@ -94,19 +95,19 @@ extern void Pitch_RollArrivalPoint(void);
 extern void Pitcher_SpendStamina(void);
 void Pitch_RollDelivery(void) {
     void Pitch_SetSpeed(void);
-    gAtBat[0x37715] = 0;
-    gAtBat[0x37730] = 0;
-    gAtBat[0x37731] = 0;
-    if (gAtBat[0x37732] == 0) {
-        if (gAtBat[0x37711] == 1 && (s8)Player_HasGyroballTrait((void *)gMatch->fielder[0].who) != 0 && gMatch->fielder[0].unk3 < 4) {
-            gAtBat[0x37730] = 1;
-            gAtBat[0x37711] = 0x1B;
+    ((AtBatState *)gAtBat)->pitchFlags = 0;
+    ((AtBatState *)gAtBat)->gyroball = 0;
+    ((AtBatState *)gAtBat)->naturalCut = 0;
+    if (((AtBatState *)gAtBat)->intentionalBall == 0) {
+        if (((AtBatState *)gAtBat)->pitchKind == 1 && (s8)Player_HasGyroballTrait((void *)gMatch->fielder[0].who) != 0 && gMatch->fielder[0].form < 4) {
+            ((AtBatState *)gAtBat)->gyroball = 1;
+            ((AtBatState *)gAtBat)->pitchKind = 0x1B;
         }
-        if (gAtBat[0x37711] == 1 && (s8)Player_HasNaturalCutTrait((void *)gMatch->fielder[0].who) != 0) {
-            if (gMatch->fielder[0].unk3 < 2) {
-                gAtBat[0x37731] = Rand_TestChance(0.15f);
+        if (((AtBatState *)gAtBat)->pitchKind == 1 && (s8)Player_HasNaturalCutTrait((void *)gMatch->fielder[0].who) != 0) {
+            if (gMatch->fielder[0].form < 2) {
+                ((AtBatState *)gAtBat)->naturalCut = Rand_TestChance(0.15f);
             } else {
-                gAtBat[0x37731] = Rand_TestChance(0.3f);
+                ((AtBatState *)gAtBat)->naturalCut = Rand_TestChance(0.3f);
             }
         }
     }
@@ -133,30 +134,30 @@ static s32 rollChance(f32 chance) {
     return Random_Next() % 0xFFFF < limit;
 }
 f32 Pitch_CalcSpeed(u8 kind) {
-    f32 best = (u32)Player_GetPitchSpeed(PITCHER);
+    f32 best = (u32)Player_GetPitchSpeed(((void *)gMatch->fielder[0].who));
     s32 adjust = 0;
-    f32 speed = PITCH_F32(0x376F0);
+    f32 speed = ((AtBatState *)gAtBat)->topSpeed;
     f32 loss;
-    switch (gAtBat[0x37713]) {
+    switch (((AtBatState *)gAtBat)->pressure) {
         case 3:
             adjust = -10;
             break;
         case 2:
-            if (Player_HasShortTemperTrait(PITCHER) != 0) {
+            if (Player_HasShortTemperTrait(((void *)gMatch->fielder[0].who)) != 0) {
                 adjust = -5;
             } else {
                 adjust = -7;
             }
             break;
         case 1:
-            if (Player_HasShortTemperTrait(PITCHER) != 0) {
+            if (Player_HasShortTemperTrait(((void *)gMatch->fielder[0].who)) != 0) {
                 adjust = -2;
             } else {
                 adjust = -4;
             }
             break;
     }
-    if (fn_1_762E0(PITCHER) == 1) {
+    if (fn_1_762E0(((void *)gMatch->fielder[0].who)) == 1) {
         adjust += 4;
     }
     adjust -= Trait_IsPoorCloserActive() * 2;
@@ -168,15 +169,15 @@ f32 Pitch_CalcSpeed(u8 kind) {
     adjust += Trait_IsCarelessActive() * 3;
     adjust -= Rand_GetUpTo(4);
     speed = Math_ClampFloat(80.0f, speed + adjust, best);
-    loss = gAtBat[0x37732] != 0 ? 16.0f : (f32)Pitch_GetSpeedCut(kind);
+    loss = ((AtBatState *)gAtBat)->intentionalBall != 0 ? 16.0f : (f32)Pitch_GetSpeedCut(kind);
     speed -= loss * (speed - 80.0f) / 80.0f;
-    speed -= 0.125f * PITCH_F32(0x37700) * (best - 80.0f);
+    speed -= 0.125f * ((AtBatState *)gAtBat)->timing * (best - 80.0f);
     return speed;
 }
 #pragma fp_contract reset
 
 void Pitch_SetSpeed(void) {
-    *(f32 *)(gAtBat + 0x376F4) = Pitch_CalcSpeed(gAtBat[0x37711]);
+    ((AtBatState *)gAtBat)->speed = Pitch_CalcSpeed(((AtBatState *)gAtBat)->pitchKind);
 }
 #pragma push
 #pragma ppc_iro_level 0
@@ -186,20 +187,20 @@ void Pitch_ScatterTarget(f32 control) {
     f32 spread = 0.0f;
     f32 dx, dist, dy, angle;
     f32 controlLoss;
-    miss = 0.75f - 0.25f * PITCH_F32(0x37700) + (3.0f + PITCH_F32(0x376FC)) * PITCH_F32(0x37708);
+    miss = 0.75f - 0.25f * ((AtBatState *)gAtBat)->timing + (3.0f + ((AtBatState *)gAtBat)->unk376FC) * ((AtBatState *)gAtBat)->unk37708;
     miss *= 1.5f;
     spread += 0.75f * (1.0f - control);
-    if (Player_HasWildTrait(PITCHER) != 0 && gMatch->balls == 3) {
+    if (Player_HasWildTrait(((void *)gMatch->fielder[0].who)) != 0 && gMatch->balls == 3) {
         spread += 0.75f;
     }
-    if (PITCH_F32(0x376D4) < 10.26739f && (Player_HasLowPitchTrait(PITCHER) == 0 || gMatch->fielder[0].unk3 >= 4)) {
+    if (((AtBatState *)gAtBat)->catchY < 10.26739f && (Player_HasLowPitchTrait(((void *)gMatch->fielder[0].who)) == 0 || gMatch->fielder[0].form >= 4)) {
         spread += 0.75f;
     }
-    dx = Math_GetAbsoluteFloat(PITCH_F32(0x376D0));
-    dy = Math_GetAbsoluteFloat(PITCH_F32(0x376D4) - 10.26739f);
+    dx = Math_GetAbsoluteFloat(((AtBatState *)gAtBat)->catchX);
+    dy = Math_GetAbsoluteFloat(((AtBatState *)gAtBat)->catchY - 10.26739f);
     spread += 0.1f * Math_Sqrt(Math_Square(dx) + Math_Square(dy) / (Math_Square(10.5f) + Math_Square(11.9f)));
-    controlLoss = (255.0f - PITCH_F32(0x376F8)) / 255.0f;
-    if (gMatch->unk6C8 != 0) {
+    controlLoss = (255.0f - ((AtBatState *)gAtBat)->control) / 255.0f;
+    if (gMatch->cpuPitches != 0) {
         spread += controlLoss * (0.8f * (u32)(4 - (gMatch->cpuPitchLevel <= 4 ? gMatch->cpuPitchLevel : 4)));
     } else {
         spread += 3.0f * controlLoss;
@@ -208,8 +209,8 @@ void Pitch_ScatterTarget(f32 control) {
     dist = (miss + spread) * Math_Sqrt((Rand_GetUpTo(601) + Rand_GetUpTo(401)) / 1000.0f);
     dist *= 0.037f;
     dist *= 19.979355f;
-    PITCH_F32(0x37768) = PITCH_F32(0x37750) = PITCH_F32(0x376D0) + dist * Math_CosFloat(angle);
-    PITCH_F32(0x3776C) = PITCH_F32(0x37754) = PITCH_F32(0x376D4) + dist * Math_SinFloat(angle);
+    ((AtBatState *)gAtBat)->aimX = ((AtBatState *)gAtBat)->ballX = ((AtBatState *)gAtBat)->catchX + dist * Math_CosFloat(angle);
+    ((AtBatState *)gAtBat)->aimY = ((AtBatState *)gAtBat)->ballY = ((AtBatState *)gAtBat)->catchY + dist * Math_SinFloat(angle);
 }
 #pragma fp_contract reset
 #pragma pop
@@ -222,11 +223,11 @@ extern s32 Trait_CalcFieldingMorale(void);
 static const f32 s_formBonus[5] = { -0.03f, -0.005f, 0.0f, 0.005f, 0.015f };
 f32 Pitch_CalcControlChance(void) {
     f32 chance = 1.0f;
-    s32 stamina = **(s16 **)(((u8 *)gMatch) + 0x19FA4);
-    s32 control = (s32)PITCH_F32(0x376F8);
-    u32 kind = gAtBat[0x37711];
+    s32 stamina = ((MatchCondition *)(s16 *)gMatch->fielder[0].condition)->stamina;
+    s32 control = (s32)((AtBatState *)gAtBat)->control;
+    u32 kind = ((AtBatState *)gAtBat)->pitchKind;
     if (kind == 0x1C) {
-        kind = Player_GetOwnPitchType(PITCHER);
+        kind = Player_GetOwnPitchType(((void *)gMatch->fielder[0].who));
     }
     switch (kind) {
         case 1:
@@ -257,16 +258,16 @@ f32 Pitch_CalcControlChance(void) {
     chance += 0.005f * Trait_CalcStrongFinish();
     chance += 0.005f * Trait_CalcSlowStart();
     chance += 0.005f * Trait_GetVersusLefty();
-    switch (gAtBat[0x37713]) {
+    switch (((AtBatState *)gAtBat)->pressure) {
         case 1:
-            if (Player_HasShortTemperTrait(PITCHER) != 0) {
+            if (Player_HasShortTemperTrait(((void *)gMatch->fielder[0].who)) != 0) {
                 chance -= 0.018f;
             } else {
                 chance -= 0.012f;
             }
             break;
         case 2:
-            if (Player_HasShortTemperTrait(PITCHER) != 0) {
+            if (Player_HasShortTemperTrait(((void *)gMatch->fielder[0].who)) != 0) {
                 chance -= 0.026f;
             } else {
                 chance -= 0.016f;
@@ -287,7 +288,7 @@ f32 Pitch_CalcControlChance(void) {
     } else {
         chance += 0.1f;
     }
-    if (gAtBat[0x37713] == 3) {
+    if (((AtBatState *)gAtBat)->pressure == 3) {
         return Math_ClampFloat(0.67f, chance, 0.82f);
     } else if (stamina < -30) {
         return Math_ClampFloat(0.67f, chance, 0.82f);
@@ -305,24 +306,24 @@ extern s32 Trait_IsLostWinActive(void);
 extern s32 Pitcher_IsFielderPitching(void);
 extern f32 Pitch_CalcControlChance(void);
 void Pitch_RollArrivalPoint(void) {
-    s32 control = (s32)PITCH_F32(0x376F8);
+    s32 control = (s32)((AtBatState *)gAtBat)->control;
     f32 chance = Pitch_CalcControlChance();
     f32 left, right, outside;
     s32 span;
     if (Match_IsHomeRunMode() != 0 || Practice_IsBatting() != 0) {
-        PITCH_F32(0x37750) = PITCH_F32(0x376D0);
-        PITCH_F32(0x37754) = PITCH_F32(0x376D4);
+        ((AtBatState *)gAtBat)->ballX = ((AtBatState *)gAtBat)->catchX;
+        ((AtBatState *)gAtBat)->ballY = ((AtBatState *)gAtBat)->catchY;
     } else if (Practice_IsPitching() != 0) {
         Pitch_ScatterTarget(chance);
-    } else if (gMatch->unk26 == 0 || Rand_TestChance(chance) != 0 || gAtBat[0x37732] != 0) {
+    } else if (gMatch->errors == 0 || Rand_TestChance(chance) != 0 || ((AtBatState *)gAtBat)->intentionalBall != 0) {
         Pitch_ScatterTarget(chance);
     } else {
-        gAtBat[0x37712] = gAtBat[0x37711];
+        ((AtBatState *)gAtBat)->slotSelected = ((AtBatState *)gAtBat)->pitchKind;
         chance = 1.0f;
-        gAtBat[0x37710] = 0;
-        gAtBat[0x37711] = 1;
-        if (Player_GetSafePitchTrait(PITCHER) != 0) {
-            if (Player_GetSafePitchTrait(PITCHER) > 0) {
+        ((AtBatState *)gAtBat)->pitchSlot = 0;
+        ((AtBatState *)gAtBat)->pitchKind = 1;
+        if (Player_GetSafePitchTrait(((void *)gMatch->fielder[0].who)) != 0) {
+            if (Player_GetSafePitchTrait(((void *)gMatch->fielder[0].who)) > 0) {
                 chance *= 0.9f;
             } else {
                 chance *= 0.5f;
@@ -337,19 +338,19 @@ void Pitch_RollArrivalPoint(void) {
             chance *= 0.5f;
         }
         if (Rand_TestChance(chance) != 0) {
-            gAtBat[0x37715] |= 0x20;
-            PITCH_F32(0x376F4) -= 10.0f;
-            PITCH_F32(0x37750) = Rand_Range(50) / 100.0f;
-            PITCH_F32(0x37754) = 10.26739f + Rand_Range(50) / 50.0f - 0.5f;
-        } else if (gAtBat[0x37712] != 1 && Rand_TestChance(0.5f) != 0) {
-            gAtBat[0x37715] |= 2;
-            PITCH_F32(0x376F4) -= 10.0f;
-            PITCH_F32(0x37750) = PITCH_F32(0x376D0);
-            PITCH_F32(0x37754) = PITCH_F32(0x376D4);
+            ((AtBatState *)gAtBat)->pitchFlags |= 0x20;
+            ((AtBatState *)gAtBat)->speed -= 10.0f;
+            ((AtBatState *)gAtBat)->ballX = Rand_Range(50) / 100.0f;
+            ((AtBatState *)gAtBat)->ballY = 10.26739f + Rand_Range(50) / 50.0f - 0.5f;
+        } else if (((AtBatState *)gAtBat)->slotSelected != 1 && Rand_TestChance(0.5f) != 0) {
+            ((AtBatState *)gAtBat)->pitchFlags |= 2;
+            ((AtBatState *)gAtBat)->speed -= 10.0f;
+            ((AtBatState *)gAtBat)->ballX = ((AtBatState *)gAtBat)->catchX;
+            ((AtBatState *)gAtBat)->ballY = ((AtBatState *)gAtBat)->catchY;
         } else {
-            gAtBat[0x37715] |= 2;
-            PITCH_F32(0x37750) = PITCH_F32(0x376D0);
-            PITCH_F32(0x37754) = PITCH_F32(0x376D4);
+            ((AtBatState *)gAtBat)->pitchFlags |= 2;
+            ((AtBatState *)gAtBat)->ballX = ((AtBatState *)gAtBat)->catchX;
+            ((AtBatState *)gAtBat)->ballY = ((AtBatState *)gAtBat)->catchY;
             span = (240 - control) / 4;
             if (span > 36) {
                 span = 36;
@@ -362,27 +363,27 @@ void Pitch_RollArrivalPoint(void) {
             right = Pitch_GetZoneRight();
             switch (Rand_Get() & 3) {
                 case 0:
-                    PITCH_F32(0x37750) = left - outside;
-                    if (PITCH_F32(0x37750) < -10.65f) {
-                        PITCH_F32(0x37750) = -10.65f;
+                    ((AtBatState *)gAtBat)->ballX = left - outside;
+                    if (((AtBatState *)gAtBat)->ballX < -10.65f) {
+                        ((AtBatState *)gAtBat)->ballX = -10.65f;
                     }
                     break;
                 case 1:
-                    PITCH_F32(0x37750) = right + outside;
-                    if (PITCH_F32(0x37750) > 10.65f) {
-                        PITCH_F32(0x37750) = 10.65f;
+                    ((AtBatState *)gAtBat)->ballX = right + outside;
+                    if (((AtBatState *)gAtBat)->ballX > 10.65f) {
+                        ((AtBatState *)gAtBat)->ballX = 10.65f;
                     }
                     break;
                 case 2:
-                    PITCH_F32(0x37754) = 16.21739f + outside;
-                    if (PITCH_F32(0x37754) > 20.61739f) {
-                        PITCH_F32(0x37754) = 20.61739f;
+                    ((AtBatState *)gAtBat)->ballY = 16.21739f + outside;
+                    if (((AtBatState *)gAtBat)->ballY > 20.61739f) {
+                        ((AtBatState *)gAtBat)->ballY = 20.61739f;
                     }
                     break;
                 default:
-                    PITCH_F32(0x37754) = 4.3173904f - outside;
-                    if (PITCH_F32(0x37754) < 2.8173904f) {
-                        PITCH_F32(0x37754) = 2.8173904f;
+                    ((AtBatState *)gAtBat)->ballY = 4.3173904f - outside;
+                    if (((AtBatState *)gAtBat)->ballY < 2.8173904f) {
+                        ((AtBatState *)gAtBat)->ballY = 2.8173904f;
                     }
                     break;
             }

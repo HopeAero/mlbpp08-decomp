@@ -1,5 +1,6 @@
 /* LifeSceneQueue, Life and SceneList. Code from 0x498B98 to 0x498FA8 of ovl_main. */
 #include "common.h"
+#include "game/ui/scene_list_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -61,11 +62,18 @@ void *LifeSceneQueue_Create(void *arg0) {
 
 void *SceneList_Destroy(void *, s32);
 
+/* 0x1C bytes */
+typedef struct LifeSceneQueue {
+    /* 00 */ u8 pad0[0x4];
+    /* 04 */ SceneList scenes;
+    /* 14 */ u8 pad14[0x8];
+} LifeSceneQueue;
+
 /* Deletes the queue of the next screens of MLB Life and what it holds. */
 #pragma dont_inline reset
 void *LifeSceneQueue_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        SceneList_Destroy((char *)arg0 + 4, -1);
+        SceneList_Destroy(&((LifeSceneQueue *)arg0)->scenes, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -114,11 +122,11 @@ s32 fn_1_DA118(void *);
 /* Tells if there is a screen waiting in the queue. */
 #pragma dont_inline reset
 s32 LifeSceneQueue_HasNext(void *arg0) {
-    return fn_1_DA118((char *)arg0 + 4) != 0;
+    return fn_1_DA118(&((LifeSceneQueue *)arg0)->scenes) != 0;
 }
 
 /* Takes every screen out of the queue. */
-void *LifeSceneQueue_Clear(void *arg0) { extern void *SceneList_Clear(void *); return SceneList_Clear((char *)arg0 + 4); }
+void *LifeSceneQueue_Clear(void *arg0) { extern void *SceneList_Clear(void *); return SceneList_Clear(&((LifeSceneQueue *)arg0)->scenes); }
 
 void *SceneList_GetFront(void *);
 void SceneList_PopFront(void *);
@@ -143,8 +151,8 @@ struct V498E6C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 
 /* Gives the first screen of a list. */
 extern "C" void *SceneList_GetFront(void *arg0) {
-    V498E6C *node = M2C_FIELD(arg0, V498E6C **, 0xC);
-    if (node != (V498E6C *)((char *)arg0 + 4)) {
+    V498E6C *node = ((V498E6C *)((SceneList *)arg0)->unkC);
+    if (node != (V498E6C *)&((SceneList *)arg0)->unk4) {
         return node->vf14();
     }
     return lbl_1_bss_81AC;
@@ -173,7 +181,7 @@ extern "C" void SceneList_PopFront(void *arg0) {
 /* Puts a screen at the end of the queue. */
 void LifeSceneQueue_Add(void *arg0, void *arg1) {
     void *local = arg1;
-    SceneList_Add((char *)arg0 + 4, &local);
+    SceneList_Add(&((LifeSceneQueue *)arg0)->scenes, &local);
 }
 
 /* Queues the four screens that close the day. */

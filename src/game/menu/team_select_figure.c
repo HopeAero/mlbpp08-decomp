@@ -1,5 +1,7 @@
 /* TeamSelectFigure and SeasonMessageWindow. Code from 0x22B4A8 to 0x22BE8C of ovl_main. */
 #include "common.h"
+#include "engine/2d/types.h"
+#include "game/menu/team_select_figure_data.h"
 #include "engine/file/files.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
@@ -114,6 +116,20 @@ extern "C" void *SeasonMessageWindow_Destroy(Obj22B4A8 *self, s32 flags) {
 #pragma use_lmw_stmw reset
 #pragma opt_strength_reduction reset
 
+/* 0x110 bytes */
+typedef struct SeasonMessageWindow {
+    /* 000 */ Pane pane;
+    /* 0DC */ u8 objDC[12];
+    /* 0E8 */ void *node;
+    /* 0EC */ void *unkEC;
+    /* 0F0 */ void *unkF0;
+    /* 0F4 */ void *picture;
+    /* 0F8 */ s32 unkF8;
+    /* 0FC */ f32 unkFC;
+    /* 100 */ f32 unk100;
+    /* 104 */ u8 pad104[0xC];
+} SeasonMessageWindow;
+
 #pragma pool_data off
 extern "C" void *SeasonMessageWindow_New(void *arg0) {
     u8 *obj = (u8 *)Memory_NewInHeap(0x110, 1);
@@ -121,14 +137,14 @@ extern "C" void *SeasonMessageWindow_New(void *arg0) {
     if (obj != 0) {
         Pane_Create(obj);
         *(void **)obj = ((u8 *)lbl_1_data_5FF5C);
-        *(Data60090 *)(obj + 0xDC) = ((Data60090 *)&lbl_1_data_5FF2C)[0];
-        *(void **)(obj + 0xE8) = 0;
-        *(void **)(obj + 0xF4) = 0;
-        *(s32 *)(obj + 0xF8) = 1;
-        *(f32 *)(obj + 0xFC) = 0.0f;
-        *(f32 *)(obj + 0x100) = ((f32 *)&lbl_1_data_5FF1C)[0];
-        *(void **)(obj + 0xEC) = 0;
-        *(void **)(obj + 0xF0) = 0;
+        *(Data60090 *)&((SeasonMessageWindow *)obj)->objDC[0] = ((Data60090 *)&lbl_1_data_5FF2C)[0];
+        ((SeasonMessageWindow *)obj)->node = 0;
+        ((SeasonMessageWindow *)obj)->picture = 0;
+        ((SeasonMessageWindow *)obj)->unkF8 = 1;
+        ((SeasonMessageWindow *)obj)->unkFC = 0.0f;
+        ((SeasonMessageWindow *)obj)->unk100 = ((f32 *)&lbl_1_data_5FF1C)[0];
+        ((SeasonMessageWindow *)obj)->unkEC = 0;
+        ((SeasonMessageWindow *)obj)->unkF0 = 0;
     }
 
     if (obj != 0) {
@@ -139,15 +155,6 @@ extern "C" void *SeasonMessageWindow_New(void *arg0) {
 }
 #pragma pool_data reset
 
-typedef struct SeasonMessageWindow {
-    /* 0000 */ u8 pad0[0xE8];
-    /* 00E8 */ void *unkE8;
-    /* 00EC */ u8 padEC[0x4];
-    /* 00F0 */ void *unkF0;
-    /* 00F4 */ void *unkF4;
-    /* 00F8 */ u8 padF8[0x4];
-    /* 00FC */ f32 unkFC;
-} SeasonMessageWindow;
 extern "C" void *Node_AddChild(void);
 extern "C" void Window_AddText(void *, s32, u32, s32, s32);
 extern "C" s32 Match_IsLifeMode(void);
@@ -158,11 +165,11 @@ extern "C" void SeasonMessageWindow_Build(void *arg0) {
     u32 *tbl = (u32 *)&(*(Data5FF00 *)lbl_1_data_5FF00);
     void **p;
     s32 i;
-    ((SeasonMessageWindow *)self)->unkE8 = Node_AddChild();
-    Pane_SetPosXY(((SeasonMessageWindow *)self)->unkE8, (-10.0f), 0.0f);
+    ((SeasonMessageWindow *)self)->node = Node_AddChild();
+    Pane_SetPosXY(((SeasonMessageWindow *)self)->node, (-10.0f), 0.0f);
     p = (void **)arg0;
     for (i = 0; i < 2; i++) {
-        p[0xEC / 4] = Window_New(((SeasonMessageWindow *)self)->unkE8);
+        p[0xEC / 4] = Window_New(((SeasonMessageWindow *)self)->node);
         if (Match_IsLifeMode()) {
             Window_AddText(p[0xEC / 4], FILE_season_window_message, tbl[2], 0, 0);
         } else {
@@ -171,7 +178,7 @@ extern "C" void SeasonMessageWindow_Build(void *arg0) {
         p++;
     }
     ((VObj22E214 *)((SeasonMessageWindow *)self)->unkF0)->vf10(0);
-    ((SeasonMessageWindow *)self)->unkF4 = Picture_AddFromFile(((SeasonMessageWindow *)self)->unkE8, FILE_season_window_message, tbl[0], 0);
+    ((SeasonMessageWindow *)self)->picture = Picture_AddFromFile(((SeasonMessageWindow *)self)->node, FILE_season_window_message, tbl[0], 0);
 }
 #pragma pool_data reset
 
@@ -187,12 +194,12 @@ extern "C" void SeasonMessageWindow_StartSlide(u8 *arg0) {
     } else {
         ((SeasonMessageWindow *)arg0)->unkFC += lbl_1_data_5FF14;
     }
-    Pane_AddX(((SeasonMessageWindow *)arg0)->unkF4, ((SeasonMessageWindow *)arg0)->unkFC);
-    if (Pane_GetX(((SeasonMessageWindow *)arg0)->unkF4) >= 0.0f) {
-        Pane_SetX(((SeasonMessageWindow *)arg0)->unkF4, 0.0f);
-        *(Data60090 *)(arg0 + 0xdc) = lbl_1_data_5FF38;
+    Pane_AddX(((SeasonMessageWindow *)arg0)->picture, ((SeasonMessageWindow *)arg0)->unkFC);
+    if (Pane_GetX(((SeasonMessageWindow *)arg0)->picture) >= 0.0f) {
+        Pane_SetX(((SeasonMessageWindow *)arg0)->picture, 0.0f);
+        *(Data60090 *)&((SeasonMessageWindow *)arg0)->objDC[0] = lbl_1_data_5FF38;
     }
-    *(Data60090 *)(arg0 + 0xdc) = lbl_1_data_5FF44;
+    *(Data60090 *)&((SeasonMessageWindow *)arg0)->objDC[0] = lbl_1_data_5FF44;
 }
 
 #pragma cplusplus reset
@@ -202,10 +209,10 @@ void SeasonMessageWindow_UpdateSlide(u8 *arg0) {
     } else {
         ((SeasonMessageWindow *)arg0)->unkFC += lbl_1_data_5FF14;
     }
-    Pane_AddX(((SeasonMessageWindow *)arg0)->unkF4, ((SeasonMessageWindow *)arg0)->unkFC);
-    if (Pane_GetX(((SeasonMessageWindow *)arg0)->unkF4) >= 0.0f) {
-        Pane_SetX(((SeasonMessageWindow *)arg0)->unkF4, 0.0f);
-        *(Data60090 *)(arg0 + 0xdc) = lbl_1_data_5FF50;
+    Pane_AddX(((SeasonMessageWindow *)arg0)->picture, ((SeasonMessageWindow *)arg0)->unkFC);
+    if (Pane_GetX(((SeasonMessageWindow *)arg0)->picture) >= 0.0f) {
+        Pane_SetX(((SeasonMessageWindow *)arg0)->picture, 0.0f);
+        *(Data60090 *)&((SeasonMessageWindow *)arg0)->objDC[0] = lbl_1_data_5FF50;
     }
 }
 
@@ -215,7 +222,7 @@ void fn_1_22B948(void *arg0, void *arg1) {}
 
 u32* TeamSelectFigure_Create(u32* arg0) {
     DressedModel_Create(arg0);
-    *arg0 = (u32)((u8 *)lbl_1_data_5FFF8);
+    *(u32 *)&((TeamSelectFigure *)arg0)->model.model.node.vtbl = (u32)((u8 *)lbl_1_data_5FFF8);
     return arg0;
 }
 
@@ -228,11 +235,6 @@ void* TeamSelectFigure_Destroy(register void* arg0, s32 arg1) {
     return arg0;
 }
 
-typedef struct TeamSelectFigure {
-    /* 0000 */ u8 pad0[0x250];
-    /* 0250 */ u8 obj250[0x19CC];
-    /* 1C1C */ s32 unk1C1C;
-} TeamSelectFigure;
 extern void Model_Init();
 extern void Model_SetLoadsOwnFiles(void *, s32);
 extern void TeamSelectFigure_SetRole();
@@ -338,14 +340,14 @@ void TeamSelectFigure_SetRole(void *arg0, s32 arg1) {
 
 #pragma dont_inline on
 void TeamSelectFigure_SetMotion(void *arg0, void *arg1) {
-    void *p = ((TeamSelectFigure *)arg0)->obj250;
+    void *p = &((TeamSelectFigure *)arg0)->model.model.anim;
     Anim_SetMotion(p, FILE_PWM_team_select, lbl_1_data_5FFE0[M2C_FIELD(arg1, s32 *, 0x30)], 0, 2);
     Anim_SetFrame(p, 0, 2, M2C_FIELD(arg1, f32 *, 8));
     Anim_SetMirrored(p, M2C_FIELD(arg1, u8 *, 0xc));
 }
 
 void TeamSelectFigure_FadeToMotion(void *arg0, void *arg1, f32 arg2) {
-    void *p = ((TeamSelectFigure *)arg0)->obj250;
+    void *p = &((TeamSelectFigure *)arg0)->model.model.anim;
     Anim_FadeToMotion(p, FILE_PWM_team_select, lbl_1_data_5FFEC[M2C_FIELD(arg1, s32 *, 0x30)], 2);
     Anim_SetFrame(p, 0, 2, M2C_FIELD(arg1, f32 *, 8));
     Anim_SetMirrored(p, M2C_FIELD(arg1, u8 *, 0xc));
@@ -354,7 +356,7 @@ void TeamSelectFigure_FadeToMotion(void *arg0, void *arg1, f32 arg2) {
 
 #pragma dont_inline on
 void TeamSelectFigure_UpdateMotion(u8 *arg0) {
-    Anim_UpdateBlend(((TeamSelectFigure *)arg0)->obj250, 0);
+    Anim_UpdateBlend(&((TeamSelectFigure *)arg0)->model.model.anim, 0);
 }
 
 s32 TeamSelectFigure_IsBatter(u8 *arg0) {

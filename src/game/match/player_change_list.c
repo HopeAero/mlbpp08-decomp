@@ -19,6 +19,9 @@
 #include "game/match/hud/change_board.h"
 #include "game/roster/player_code.h"
 #include "game/match/player_change_scene_data.h"
+#include "game/match/game_state.h"
+#include "game/quick_play/mini_match_state.h"
+#include "game/stadium/stadium_data.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 extern MSortState I296;
@@ -63,8 +66,8 @@ extern void FileList_AddFile(void *, s32);
 extern MatchState *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (((u8 *)gMatch)[i * 0x18 + 0x1DF38] == 0xFF) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].state != 0) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].step >= 2) return 1;
     return 0;
 }
 
@@ -309,23 +312,23 @@ void* PlayerChangeScene_Create(void* arg0, void* arg1) {
     u8 *p = (u8 *)arg0;
     s32 i;
     FieldScene_Create(arg0);
-    *(void **)p = lbl_1_data_6F3E0;
-    ((void (*)(void *))RecordedCamera_Create)(p + 0x1A10);
-    *(s32 *)(p + 0x1AEC) = 0;
-    *(s32 *)(p + 0x1AF0) = 0;
-    *(s32 *)(p + 0x1AF4) = 0;
-    *(s32 *)(p + 0x1AF8) = 0;
-    *(s32 *)(p + 0x1B00) = 0;
-    *(s32 *)(p + 0x1B04) = 0;
-    *(s32 *)(p + 0x1B08) = 0;
-    BenchPlayers_Create(p + 0x1B14);
-    *(s32 *)(p + 0x1B24) = 0;
-    PlayerChangeList_Create((s32)(p + 0x1B28));
-    *(s32 *)(p + 0x38) = 1;
-    *(s32 *)(p + 0x1BCC) = 0;
+    ((PlayerChangeScene *)p)->unk0 = lbl_1_data_6F3E0;
+    ((void (*)(void *))RecordedCamera_Create)(((PlayerChangeScene *)p)->view);
+    *(s32 *)&((PlayerChangeScene *)p)->player = 0;
+    *(s32 *)&((PlayerChangeScene *)p)->batModel = 0;
+    *(s32 *)&((PlayerChangeScene *)p)->unk1AF4 = 0;
+    ((PlayerChangeScene *)p)->frame = 0;
+    *(s32 *)&((PlayerChangeScene *)p)->ball = 0;
+    *(s32 *)&((PlayerChangeScene *)p)->shadow = 0;
+    *(s32 *)&((PlayerChangeScene *)p)->unk1B08 = 0;
+    BenchPlayers_Create(((PlayerChangeScene *)p)->benchPlayers);
+    ((PlayerChangeScene *)p)->unk1B24 = 0;
+    PlayerChangeList_Create((s32)(((PlayerChangeScene *)p)->changes));
+    ((PlayerChangeScene *)p)->unk38 = 1;
+    ((PlayerChangeScene *)p)->unk1BCC = 0;
     for (i = 0; i < 10; i++) {
-        *(s32 *)(p + 0x1A90 + i * 4) = 0;
-        *(u8 *)(p + 0x1AE0 + i) = 0;
+        *(s32 *)&((PlayerChangeScene *)p)->models[i] = 0;
+        ((PlayerChangeScene *)p)->shown[i] = 0;
     }
     return arg0;
 }
@@ -458,7 +461,7 @@ class VCls2AD784 { public: virtual void vf08(); virtual void vf0C(); virtual voi
 
 #pragma cplusplus on
 extern "C" void fn_1_2AD784(u8 *arg0, s32 arg1) {
-    VCls2AD784 *obj = *(VCls2AD784 **)(arg0 + 0x5F4);
+    VCls2AD784 *obj = (VCls2AD784 *)((Stadium *)arg0)->unk5F4;
     if (obj != 0) {
         obj->vf10();
     }
@@ -471,11 +474,11 @@ void PlayerChangeScene_RequestFiles(u8 *arg0) {
     FieldScene_RequestFiles(arg0);
     p = (u8 *)Match_GetChangeState();
     if (p[0xB1] & 1) {
-        FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_demo_changebatter);
+        FileList_AddFile(*(void **)(&((PlayerChangeScene *)arg0)->modelSet[6548]), FILE_demo_changebatter);
     } else if (*(s32 *)(p + 0xA8) != 0) {
-        FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_demo_changepitcher);
+        FileList_AddFile(*(void **)(&((PlayerChangeScene *)arg0)->modelSet[6548]), FILE_demo_changepitcher);
     }
-    FileList_SetLoading(*(void **)(arg0 + 0x1A04), 1);
+    FileList_SetLoading(*(void **)(&((PlayerChangeScene *)arg0)->modelSet[6548]), 1);
 }
 #pragma use_lmw_stmw on
 /* Builds the scene of a change: new batter, pinch runners, new pitcher or new fielders, and what the commentators
@@ -492,30 +495,30 @@ void PlayerChangeScene_Build(u8 *self) {
     Stadium_SetDistantDrawing(((s32 (*)())Ballpark_GetStadium)(((s32 (*)())Stadium_Get)()), 1);
     ((s32 (*)())fn_1_2AD784)(((s32 (*)())Ballpark_GetStadium)(((s32 (*)())Stadium_Get)()), 0);
     Stadium_ShowOutside(((s32 (*)())Ballpark_GetStadium)(((s32 (*)())Stadium_Get)()));
-    ModelSet_Init(self + 0x70, ((PlayerChangeScene *)self)->unk48, 0);
+    ModelSet_Init(((PlayerChangeScene *)self)->modelSet, ((PlayerChangeScene *)self)->unk48, 0);
     o = (u8 *)Match_GetChangeState();
     if (o[0xB1] & 1) {
-        ((PlayerChangeScene *)self)->unk1A0C = 0;
+        ((PlayerChangeScene *)self)->kind = 0;
         PlayerChangeScene_ListPinchChanges(self, o);
         PlayerChangeScene_WalkNewBatter(self, (void *)gMatch->batter.who);
     } else if (o[0xB1] & 0xE) {
-        ((PlayerChangeScene *)self)->unk1A0C = 1;
+        ((PlayerChangeScene *)self)->kind = 1;
         PlayerChangeScene_ListPinchChanges(self, o);
         PlayerChangeScene_ShowPinchRunners(self);
     } else if (*(s32 *)(o + 0xA8) != 0) {
-        ((PlayerChangeScene *)self)->unk1A0C = 2;
+        ((PlayerChangeScene *)self)->kind = 2;
         PlayerChangeScene_ListFielderChanges(self, o);
         PlayerChangeScene_ShowNewPitcher(self);
     } else if (o[0xA5] != 0) {
-        ((PlayerChangeScene *)self)->unk1A0C = 3;
+        ((PlayerChangeScene *)self)->kind = 3;
         PlayerChangeScene_ListFielderChanges(self, o);
-        if (((PlayerChangeScene *)self)->unk1A0C == 3) {
+        if (((PlayerChangeScene *)self)->kind == 3) {
             PlayerChangeScene_ShowNewFielders(self);
         } else {
             PlayerChangeScene_ShowFieldView(self);
         }
     }
-    switch (((PlayerChangeScene *)self)->unk1A0C) {
+    switch (((PlayerChangeScene *)self)->kind) {
     case 2:
         if (Announcer_Get() != 0) {
             Announcer_IntroducePitcher(Announcer_Get(), ((s32 *)lbl_1_bss_12068)[1], (void *)gMatch->fielder[0].who);
@@ -533,16 +536,16 @@ void PlayerChangeScene_Build(u8 *self) {
     case 1:
         if (CommentaryTask_Get() != 0) {
             CommentaryTask_CallPinchRunners(CommentaryTask_Get());
-            if (gGameState[0x299] & 2) CommentaryTask_CallPinchRunnerAtFirst(CommentaryTask_Get());
-            if (gGameState[0x299] & 4) CommentaryTask_CallPinchRunnerAtSecond(CommentaryTask_Get());
-            if (gGameState[0x299] & 8) CommentaryTask_CallPinchRunnerAtThird(CommentaryTask_Get());
+            if (((GameState *)gGameState)->unk299 & 2) CommentaryTask_CallPinchRunnerAtFirst(CommentaryTask_Get());
+            if (((GameState *)gGameState)->unk299 & 4) CommentaryTask_CallPinchRunnerAtSecond(CommentaryTask_Get());
+            if (((GameState *)gGameState)->unk299 & 8) CommentaryTask_CallPinchRunnerAtThird(CommentaryTask_Get());
         }
         break;
     case 3:
     case 4:
         if (CommentaryTask_Get() != 0) {
             p = CommentaryTask_Get();
-            if (fn_1_AB514(self + 0x1B28) < 3) {
+            if (fn_1_AB514(((PlayerChangeScene *)self)->changes) < 3) {
                 CommentaryTask_CallFewFielderChanges(p);
                 for (i = 0; i < fn_1_AB514(self + 0x1B28); i++) {
                     a = ChangeList_GetLeaving(self + 0x1B28, i);

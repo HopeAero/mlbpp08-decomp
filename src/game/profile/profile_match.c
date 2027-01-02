@@ -1,5 +1,6 @@
 /* ProfileMatch, Anim and ProfileCard. Code from 0x111A2C to 0x1146D0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -1250,7 +1251,8 @@ void *ProfileCard_Create(s32 arg0) {
 }
 
 typedef struct ProfileCard {
-    /* 0000 */ u8 pad0[0xE0];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xDC];
     /* 00E0 */ u8 objE0[0x100];
     /* 01E0 */ u8 obj1E0[0x100];
     /* 02E0 */ u8 obj2E0[0x100];
@@ -1268,7 +1270,7 @@ extern "C" void *ProfileCard_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         u8 *p = (u8 *)arg0;
         VObjFDA2C *a = ((VObjFDA2C *)((ProfileCard *)p)->unk6E4);
-        *(void **)arg0 = ((u8 *)lbl_1_data_1A1F0);
+        ((ProfileCard *)arg0)->vtable = ((u8 *)lbl_1_data_1A1F0);
         if (a != 0) {
             if (a != 0) a->vf08(1);
             ((ProfileCard *)p)->unk6E4 = 0;
@@ -1339,7 +1341,7 @@ extern "C" void ProfileCard_Show(u8 *self, s32 idx) {
             Picture_Load(((ProfileCard *)self)->obj3E0, FILE_env_profile_plate, idTitle);
             O(0x4E0)->vf10(1);
             Picture_SetAutoPos(((ProfileCard *)self)->obj4E0, 0);
-            Picture_Load(self + 0x4E0, FILE_env_profile_plate, idRow[(u8)idx]);
+            Picture_Load((u8 *)&((ProfileCard *)self)->vtable + OFFSET_OF(ProfileCard, obj4E0), FILE_env_profile_plate, idRow[(u8)idx]);
             P(0x6E8)->vf10(1);
             P(0x6E8)->vf40(p);
         } else {
@@ -1349,7 +1351,7 @@ extern "C" void ProfileCard_Show(u8 *self, s32 idx) {
             Picture_Load(((ProfileCard *)self)->obj3E0, FILE_env_profile_plate, idTitle);
             O(0x4E0)->vf10(1);
             Picture_SetAutoPos(((ProfileCard *)self)->obj4E0, 0);
-            Picture_Load(self + 0x4E0, FILE_env_profile_plate, idRow[(u8)idx]);
+            Picture_Load((u8 *)&((ProfileCard *)self)->vtable + OFFSET_OF(ProfileCard, obj4E0), FILE_env_profile_plate, idRow[(u8)idx]);
             P(0x6E8)->vf10(1);
             P(0x6E8)->vf40(p);
             O(0x2E0)->vf10(1);
@@ -1385,9 +1387,9 @@ extern "C" void ProfileCard_SetEmptyMark(u8 *arg0, s32 arg1) {
 extern "C" void ProfileCard_SetPrompt(u8 *arg0, s32 arg1, u8 arg2) {
     ((VObj11412C *)(((ProfileCard *)arg0)->obj5E0))->vf10(0);
     if (arg1 != 0) {
-        ((VObj11412C *)(arg0 + 0x5E0))->vf10(1);
-        Picture_SetAutoPos(arg0 + 0x5E0, 0);
-        Picture_Load(arg0 + 0x5E0, FILE_env_menu_common, idPrompt[arg2]);
+        ((VObj11412C *)(arg0 + OFFSET_OF(ProfileCard, obj5E0)))->vf10(1);
+        Picture_SetAutoPos((u8 *)&((ProfileCard *)arg0)->vtable + OFFSET_OF(ProfileCard, obj5E0), 0);
+        Picture_Load(arg0 + OFFSET_OF(ProfileCard, obj5E0), FILE_env_menu_common, idPrompt[arg2]);
     }
 }
 #pragma cplusplus reset
@@ -1408,38 +1410,38 @@ extern "C" void ProfileCard_Build(void *arg0) {
     v.x = v.y = v.z = 0.0f;
     v.w = 1.0f;
     Screen_AttachNode(((ProfileCard *)self)->objE0, (void *)self);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0xE0, 0);
-    Picture_Load(self + 0xE0, FILE_env_profile_plate, idPane);
+    ((void (*)(void *, s32))Pane_SetRoot)((u8 *)&((ProfileCard *)self)->vtable + OFFSET_OF(ProfileCard, objE0), 0);
+    Picture_Load(self + OFFSET_OF(ProfileCard, objE0), FILE_env_profile_plate, idPane);
     ((ProfileCard *)self)->unk6E0 = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(((ProfileCard *)self)->unk6E0, FILE_env_profile_plate, idFrameAnim);
     Screen_AttachNode(((ProfileCard *)self)->obj1E0, (void *)self);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0x1E0, 0);
-    Picture_SetData(self + 0x1E0, (void *)((s32)SurfBuilder_Build(((ProfileCard *)self)->unk6E0, 1)));
-    ((V1141CC *)(self + 0x1E0))->vf10(0);
+    ((void (*)(void *, s32))Pane_SetRoot)((u8 *)&((ProfileCard *)self)->vtable + OFFSET_OF(ProfileCard, obj1E0), 0);
+    Picture_SetData(self + OFFSET_OF(ProfileCard, obj1E0), (void *)((s32)SurfBuilder_Build(((ProfileCard *)self)->unk6E0, 1)));
+    ((V1141CC *)(self + OFFSET_OF(ProfileCard, obj1E0)))->vf10(0);
     Layout_LoadPoint(&v, FILE_env_profile_plate, idCursorPos);
     ((ProfileCard *)self)->unk6E8 = Label_Add(self, 0x20, (u16)lbl_1_rodata_14CE8);
     ((void (*)(void *, s32))Pane_SetRoot)(((ProfileCard *)self)->unk6E8, 0);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(((ProfileCard *)self)->unk6E8, v.x, v.y);
     Screen_AttachNode(((ProfileCard *)self)->obj3E0, (void *)self);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0x3E0, 0);
-    Picture_Load(self + 0x3E0, FILE_env_profile_plate, idTitle);
+    ((void (*)(void *, s32))Pane_SetRoot)((u8 *)&((ProfileCard *)self)->vtable + OFFSET_OF(ProfileCard, obj3E0), 0);
+    Picture_Load(self + OFFSET_OF(ProfileCard, obj3E0), FILE_env_profile_plate, idTitle);
     Layout_LoadPoint(&v, FILE_env_profile_plate, idTitlePos);
     Screen_AttachNode(((ProfileCard *)self)->obj4E0, (void *)self);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0x4E0, 0);
-    Picture_Load(self + 0x4E0, FILE_env_profile_plate, idRow[0]);
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x4E0, v.x, v.y);
+    ((void (*)(void *, s32))Pane_SetRoot)((u8 *)&((ProfileCard *)self)->vtable + OFFSET_OF(ProfileCard, obj4E0), 0);
+    Picture_Load(self + OFFSET_OF(ProfileCard, obj4E0), FILE_env_profile_plate, idRow[0]);
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + OFFSET_OF(ProfileCard, obj4E0), v.x, v.y);
     Layout_LoadPoint(&v, FILE_env_profile_plate, idPromptPos);
     Screen_AttachNode(((ProfileCard *)self)->obj5E0, (void *)self);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0x5E0, 0);
-    Picture_Load(self + 0x5E0, FILE_env_menu_common, idPrompt[0]);
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x5E0, v.x, v.y);
-    ((V1141CC *)(self + 0x5E0))->vf10(0);
+    ((void (*)(void *, s32))Pane_SetRoot)((u8 *)&((ProfileCard *)self)->vtable + OFFSET_OF(ProfileCard, obj5E0), 0);
+    Picture_Load(self + OFFSET_OF(ProfileCard, obj5E0), FILE_env_menu_common, idPrompt[0]);
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + OFFSET_OF(ProfileCard, obj5E0), v.x, v.y);
+    ((V1141CC *)(self + OFFSET_OF(ProfileCard, obj5E0)))->vf10(0);
     ((ProfileCard *)self)->unk6E4 = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(((ProfileCard *)self)->unk6E4, FILE_env_profile_plate, idMarkAnim);
     Screen_AttachNode(((ProfileCard *)self)->obj2E0, (void *)self);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0x2E0, 0);
-    Picture_SetData(self + 0x2E0, (void *)((s32)SurfBuilder_Build(((ProfileCard *)self)->unk6E4, 1)));
-    ((V1141CC *)(self + 0x2E0))->vf10(0);
+    ((void (*)(void *, s32))Pane_SetRoot)((u8 *)&((ProfileCard *)self)->vtable + OFFSET_OF(ProfileCard, obj2E0), 0);
+    Picture_SetData(self + OFFSET_OF(ProfileCard, obj2E0), (void *)((s32)SurfBuilder_Build(((ProfileCard *)self)->unk6E4, 1)));
+    ((V1141CC *)(self + OFFSET_OF(ProfileCard, obj2E0)))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -1495,11 +1497,18 @@ void fn_1_11457C(void) {
 }
 
 extern void *lbl_1_data_1A230[];
+/* Moves an animation for the profile card: the object of Anim_CreateMover. */
+typedef struct AnimMover {
+    /* 0 */ void *vtable;
+    /* 4 */ void *anim; /* Anim */
+    /* 8 */ s32 mirrored;
+} AnimMover;
+
 /* Prepares the part that all the motion controllers share: no model yet and right-handed. */
 void Anim_CreateMover(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_1A230);
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((AnimMover *)arg0)->vtable = ((u8 *)lbl_1_data_1A230);
+    ((AnimMover *)arg0)->anim = 0;
+    ((AnimMover *)arg0)->mirrored = 0;
 }
 
 #pragma dont_inline on
@@ -1516,40 +1525,40 @@ void *Anim_DestroyMover(void *arg0, int arg1) {
 
 /* Tells a motion controller which character it moves. */
 void Anim_SetMoverControl(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    ((AnimMover *)arg0)->anim = (void *)arg1;
 }
 
 /* Chooses whether the character moves as a left-hander, with every motion turned around. */
 void Anim_SetMoverMirrored(s32 *arg0, s32 arg1) {
-    arg0[2] = arg1;
+    ((AnimMover *)arg0)->mirrored = arg1;
     if (arg1 == 0) {
-        Anim_SetMirrored((void *)arg0[1], 0);
+        Anim_SetMirrored(((AnimMover *)arg0)->anim, 0);
     } else {
-        Anim_SetMirrored((void *)arg0[1], 1);
+        Anim_SetMirrored(((AnimMover *)arg0)->anim, 1);
     }
 }
 
 /* Tells whether the character is moving as a left-hander. */
 s32 Anim_IsMoverMirrored(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((AnimMover *)arg0)->mirrored;
 }
 
 /* Tells whether the motion of a character has reached its last frame. */
 s32 Anim_IsMoverMotionOver(s32 *arg0) {
-    return Anim_IsAtEnd((void *)arg0[1], 0, 2);
+    return Anim_IsAtEnd(((AnimMover *)arg0)->anim, 0, 2);
 }
 
 /* Tells which frame of its motion a character is on. */
 f32 Anim_GetControllerFrame(s32 *arg0) {
-    return Anim_GetFrame((void *)arg0[1], 0, 2);
+    return Anim_GetFrame(((AnimMover *)arg0)->anim, 0, 2);
 }
 
 #pragma dont_inline on
 /* Tells whether a motion is passing now through a given frame, so that something can happen just then. */
 s32 Anim_IsOnFrame(void *arg0, f32 arg1) {
     s32 result = 0;
-    if (arg1 >= Anim_GetFrame(((void **)arg0)[1], 0, 2) - (*(f32 *)lbl_1_rodata_115F0)
-        && arg1 < (*(f32 *)lbl_1_rodata_115F0) + Anim_GetFrame(((void **)arg0)[1], 0, 2)) {
+    if (arg1 >= Anim_GetFrame(((AnimMover *)arg0)->anim, 0, 2) - (*(f32 *)lbl_1_rodata_115F0)
+        && arg1 < (*(f32 *)lbl_1_rodata_115F0) + Anim_GetFrame(((AnimMover *)arg0)->anim, 0, 2)) {
         result = 1;
     }
     return result;

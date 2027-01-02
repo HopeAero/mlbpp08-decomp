@@ -1,5 +1,6 @@
 /* SeasonMovingCharacter. Code from 0x53C8FC to 0x53C9DC of ovl_main. */
 #include "common.h"
+#include "game/season/ui/season_moving_character_data.h"
 #include "game/types.h"
 #include "game/season/ui/season_character.h"
 #include "game/ui/batter_grade_row.h"
@@ -299,14 +300,14 @@ public:
 #pragma dont_inline reset
 
 extern "C" void SeasonMovingCharacter_FadeIn(void *arg0) {
-    (*(Cls53C8FCSub **)((u8 *)arg0 + 0x11C))->vf14(0.0f);
-    (*(Cls53C8FCSub **)((u8 *)arg0 + 0x11C))->vf0C(1.0f, 5);
+    (((Cls53C8FCSub *)((SeasonMovingCharacter *)arg0)->unk11C))->vf14(0.0f);
+    (((Cls53C8FCSub *)((SeasonMovingCharacter *)arg0)->unk11C))->vf0C(1.0f, 5);
     ((Cls53C8FC *)arg0)->vf10(1);
 }
 
 extern "C" void SeasonMovingCharacter_FadeOut(void *arg0) {
-    (*(Cls53C8FCSub **)((u8 *)arg0 + 0x11C))->vf14(1.0f);
-    (*(Cls53C8FCSub **)((u8 *)arg0 + 0x11C))->vf0C(0.0f, 5);
+    (((Cls53C8FCSub *)((SeasonMovingCharacter *)arg0)->unk11C))->vf14(1.0f);
+    (((Cls53C8FCSub *)((SeasonMovingCharacter *)arg0)->unk11C))->vf0C(0.0f, 5);
 }
 #pragma cplusplus reset
 

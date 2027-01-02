@@ -1,5 +1,7 @@
 /* DayAdvanceFade, SeasonInserts and SeasonMessageQueue. Code from 0x67BFFC to 0x67D6B8 of ovl_main. */
 #include "common.h"
+#include "game/season/menu/office_menu_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -47,11 +49,13 @@
 
 /* Day Advance Fade: 0x18C bytes. */
 typedef struct DayAdvanceFade {
-    /* 0000 */ u8 pad0[0x17C];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x178];
     /* 017C */ u8 obj17C[0x4];
     /* 0180 */ u8 obj180[0x4];
     /* 184 */ s32 unk184;
-    u8 pad188[0x4];
+    /* 0188 */ u8 unk188;
+    /* 0189 */ u8 pad189[0x3];
 } DayAdvanceFade;
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
@@ -550,35 +554,35 @@ __declspec(weak) void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_SaveAdvanceChoices(void *);
     if (Input_IsMinusPressed(0) != 0) {
         OfficeMenu_ChangePanel(p);
-    } else if (Node_IsVisible(OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(*(u8 **)(p + 0x2BC8)) == 0) {
+    } else if (Node_IsVisible(OfficeActions_GetRootNode(((u8 *)((OfficeMenu *)p)->unk2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(((u8 *)((OfficeMenu *)p)->unk2BC8)) == 0) {
         if (Input_IsUpPressed(0) != 0) {
-            OfficeActions_MoveActionUp(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionUp(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDownPressed(0) != 0) {
-            OfficeActions_MoveActionDown(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionDown(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsRightPressed(0) != 0) {
-            OfficeActions_OpenActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_OpenActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsLeftPressed(0) != 0) {
-            OfficeActions_MoveActionLeft(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionLeft(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsCancelPressed(0) != 0) {
-            OfficeActions_CloseActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_CloseActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDeletePressed(0) != 0) {
-            if (OfficeActions_SaveAdvanceChoices(*(void **)(p + 0x2BC8)) != 0) {
+            if (OfficeActions_SaveAdvanceChoices(((OfficeMenu *)p)->unk2BC8) != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = 0xEF;
+                ((OfficeMenu *)p)->unk2BB0 = 0xEF;
                 Screen_SetState(p, 7);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
-            s32 r = OfficeActions_ChooseAction(*(void **)(p + 0x2BC8));
+            s32 r = OfficeActions_ChooseAction(((OfficeMenu *)p)->unk2BC8);
             if (r != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = r;
+                ((OfficeMenu *)p)->unk2BB0 = r;
                 if (r == 5) {
-                    YesNoWindow_SetText(*(void **)(p + 0x2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
-                    YesNoWindow_Open(*(void **)(p + 0x2BDC), 1, 1);
+                    YesNoWindow_SetText(((void *)((OfficeMenu *)p)->unk2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
+                    YesNoWindow_Open(((void *)((OfficeMenu *)p)->unk2BDC), 1, 1);
                     OfficeMenu_SetStep(p, 6);
                 } else {
                     Screen_SetState(p, 7);
@@ -1774,13 +1778,17 @@ void* SeasonDayTasks_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { DayTasks_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
+typedef struct SeasonDayTasks {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x40];
+} SeasonDayTasks;
 #pragma cplusplus on
 /* Creates the day-work object used by season travel. */
 extern "C" void *SeasonDayTasks_New(void *arg0) {
     void *p = Memory_New(0x44);
     if (p != 0) {
         DayTasks_Create(p);
-        *(void **)p = ((u8 *)lbl_1_data_15DC58);
+        ((SeasonDayTasks *)p)->vtable = ((u8 *)lbl_1_data_15DC58);
     }
     if (p != 0) {
         Task_Start(p, arg0, -1);
@@ -1831,7 +1839,7 @@ void SeasonDayTasks_IsBusy(void *arg0) {
 /* Prepares the day-advance fade and its initial action. */
 void *DayAdvanceFade_Create(void *arg0, int arg1, int arg2) {
     InsertPanel_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_15DCB8);
+    ((DayAdvanceFade *)arg0)->vtable = ((u8 *)lbl_1_data_15DCB8);
     *(struct Rod12 *)((u8 *)arg0 + 0x170) = (*(struct Rod12 *)lbl_1_data_15DC88);
     FaderHolder_Init((int *)(((DayAdvanceFade *)arg0)->obj17C), 0);
     WindowHolder_Init(((DayAdvanceFade *)arg0)->obj180, 0);
@@ -1875,8 +1883,8 @@ void DayAdvanceFade_Build(u8 *arg0) {
     struct Rod8_67D s = lbl_1_rodata_40D70;
     ((void (*)(void *))InsertPanel_GetParent)(arg0);
     WindowHolder_Set(((DayAdvanceFade *)arg0)->obj180, Window_New());
-    Pane_SetRoot(WindowHolder_Access(arg0 + 0x180), 0);
-    Window_AddText(WindowHolder_Access(arg0 + 0x180), FILE_season_game_finish, ((u32 *)&s)[((DayAdvanceFade *)arg0)->unk184], 0, 0);
+    Pane_SetRoot(WindowHolder_Access((u8 *)&((DayAdvanceFade *)arg0)->vtable + OFFSET_OF(DayAdvanceFade, obj180)), 0);
+    Window_AddText(WindowHolder_Access(arg0 + OFFSET_OF(DayAdvanceFade, obj180)), FILE_season_game_finish, ((u32 *)&s)[((DayAdvanceFade *)arg0)->unk184], 0, 0);
     p = Memory_New(0x58);
     if (p != 0) {
         p = Fader_Create(p);
@@ -1899,7 +1907,7 @@ void DayAdvanceFade_UpdateIdle(void) {
 /* Advances the day-advance sequence when the current fade is complete. */
 void DayAdvanceFade_FinishFadeStep(u8 *arg0) {
     if (FaderHolder_Get(((DayAdvanceFade *)arg0)->obj17C)->vf1C() != 0) {
-        switch (FaderHolder_Get(arg0 + 0x17C)->vf28()) {
+        switch (FaderHolder_Get((u8 *)&((DayAdvanceFade *)arg0)->vtable + OFFSET_OF(DayAdvanceFade, obj17C))->vf28()) {
         case 0:
             InsertPanel_SetStepDone(arg0, 1);
             *(struct S67D17C *)(arg0 + 0x170) = (*(struct S67D17C *)lbl_1_data_15DC94);
@@ -1919,10 +1927,10 @@ void DayAdvanceFade_StartFadeIn(u8 *arg0) {
     s32 v;
     ((struct VObj67DB *)FaderHolder_Get(((DayAdvanceFade *)arg0)->obj17C))->vf24();
     Node_SetAlphaTree(WindowHolder_Access(((DayAdvanceFade *)arg0)->obj180), 0.0f);
-    v = WindowHolder_Get(arg0 + 0x180);
-    ((struct VObj67DB *)FaderHolder_Get(arg0 + 0x17C))->vf18(v);
-    ((struct VObj67DB *)FaderHolder_Get(arg0 + 0x17C))->vf0C(5, 1.0f);
-    arg0[0x188] = 0;
+    v = WindowHolder_Get((u8 *)&((DayAdvanceFade *)arg0)->vtable + OFFSET_OF(DayAdvanceFade, obj180));
+    ((struct VObj67DB *)FaderHolder_Get((u8 *)&((DayAdvanceFade *)arg0)->vtable + OFFSET_OF(DayAdvanceFade, obj17C)))->vf18(v);
+    ((struct VObj67DB *)FaderHolder_Get(arg0 + OFFSET_OF(DayAdvanceFade, obj17C)))->vf0C(5, 1.0f);
+    ((DayAdvanceFade *)arg0)->unk188 = 0;
     *(struct S67D17C *)(arg0 + 0x170) = (*(struct S67D17C *)lbl_1_data_15DCA0);
 }
 
@@ -1932,9 +1940,9 @@ void DayAdvanceFade_StartFadeOut(u8 *arg0) {
     s32 v;
     ((struct VObj67DB *)FaderHolder_Get(((DayAdvanceFade *)arg0)->obj17C))->vf24();
     Node_SetAlphaTree(WindowHolder_Access(((DayAdvanceFade *)arg0)->obj180), 1.0f);
-    v = WindowHolder_Get(arg0 + 0x180);
-    ((struct VObj67DB *)FaderHolder_Get(arg0 + 0x17C))->vf18(v);
-    ((struct VObj67DB *)FaderHolder_Get(arg0 + 0x17C))->vf0C(5, 0.0f);
+    v = WindowHolder_Get((u8 *)&((DayAdvanceFade *)arg0)->vtable + OFFSET_OF(DayAdvanceFade, obj180));
+    ((struct VObj67DB *)FaderHolder_Get((u8 *)&((DayAdvanceFade *)arg0)->vtable + OFFSET_OF(DayAdvanceFade, obj17C)))->vf18(v);
+    ((struct VObj67DB *)FaderHolder_Get(arg0 + OFFSET_OF(DayAdvanceFade, obj17C)))->vf0C(5, 0.0f);
     InsertPanel_SetStepDone(arg0, 0);
     *(struct S67D17C *)(arg0 + 0x170) = (*(struct S67D17C *)lbl_1_data_15DCAC);
 }

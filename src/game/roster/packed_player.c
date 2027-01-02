@@ -1,7 +1,11 @@
 /* PackedPlayer, Player and CardAlbumMenu. Code from 0x4E56A8 to 0x4E60D4 of ovl_main. */
 #pragma ipa file
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
+#include "game/edit/q4_e5140_data.h"
 #include "game/types.h"
+#include "game/roster/packed_player_data.h"
 #include "game/screen.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -31,27 +35,6 @@ extern u32 lbl_1_data_1417A8[3];
 extern u32 lbl_1_data_1417B4[3];
 extern u32 lbl_1_data_1417C0[3];
 extern u32 lbl_1_data_1417CC[3];
-typedef struct {
-    u32 v : 14;
-    u32 pad : 18;
-} BitWord8C;
-typedef struct {
-    u32 pad : 15;
-    u32 v : 10;
-    u32 pad2 : 7;
-} BitWord84;
-typedef struct {
-    u32 a : 10;
-    u32 b : 10;
-    u32 pad : 12;
-} BitWord88;
-typedef struct {
-    u32 pad : 21;
-    u32 a : 3;
-    u32 b : 3;
-    u32 c : 3;
-    u32 pad2 : 2;
-} BitWord60;
 static inline int Q4E4CFC_AtEnd(const Q4E4CFC_It *it, u8 *cont, u32 size) {
     return it->cont == cont && it->idx == size;
 }
@@ -63,20 +46,17 @@ static inline u16 *Q4E4CFC_At(const Q4E4CFC_It *it) {
     blk = it->idx / 200;
     off = it->idx % 200;
     node = it->cont + 0x10;
-    for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
-    return (u16 *)(node + 0xC) + off;
+    for (k = 0; k < blk; k++) node = (u8 *)((ListBlock *)node)->next;
+    return (u16 *)(node + OFFSET_OF(ListBlock, items)) + off;
 }
 static inline u16 Q4E5140_At(u8 *self, u32 i) {
     u32 blk = i / 200;
     u32 off = i % 200;
-    u8 *node = self + 0x14;
+    u8 *node = ((Q4E5140 *)self)->obj14;
     u32 k;
-    for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
-    return *(u16 *)(node + 0xC + off * 2);
+    for (k = 0; k < blk; k++) node = (u8 *)((ListBlock *)node)->next;
+    return *(u16 *)(node + OFFSET_OF(ListBlock, items) + off * 2);
 }
-typedef struct Bits4E59C8 { u32 f0 : 3; u32 f1 : 3; u32 f2 : 3; u32 f3 : 3; u32 f4 : 3; u32 f5 : 3; u32 f6 : 3; u32 f7 : 3; u32 f8 : 3; u32 pad : 5; } Bits4E59C8;
-typedef struct Bits5C { u32 pad : 26; u32 f0 : 3; u32 f1 : 3; } Bits5C;
-typedef struct Bits60 { u32 f0 : 3; u32 f1 : 3; u32 f2 : 3; u32 f3 : 3; u32 f4 : 3; u32 f5 : 3; u32 f6 : 3; u32 f7 : 3; u32 f8 : 3; u32 f9 : 3; u32 pad : 2; } Bits60;
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern s32 PictureGroup_Show(void *, s32, void *);
@@ -320,8 +300,8 @@ static inline const u16 & glyphAt(GlyphText *self, u32 i) {
     u32 off;
     u8 *node;
     blk = i / 200; off = i - blk * 200; node = (u8 *)&self->list.head;
-    for (u32 q = 0; q < blk; q++) node = *(u8 **)(node + 4);
-    return *((u16 *)(node + 0xC) + off);
+    for (u32 q = 0; q < blk; q++) node = (u8 *)((ListBlock *)node)->next;
+    return *((u16 *)(node + OFFSET_OF(ListBlock, items)) + off);
 }
 static inline void appendGlyph(s32 *self, const u16 &v) {
     s32 *n;
@@ -360,7 +340,7 @@ static inline void appendGlyph(s32 *self, const u16 &v) {
 #pragma cplusplus on
 
 #pragma cplusplus reset
-static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
+static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = (u8 *)((ListBlock *)node)->next; return *(u16 *)(node + OFFSET_OF(ListBlock, items) + off * 2); }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -495,108 +475,100 @@ extern "C" u8 Player_PickPositionByRank(u8 idx, u8 n, u8 p0, u8 p1, u8 p2, u8 p3
 #pragma function_align reset
 #pragma legacy_struct_alignment reset
 
-void fn_1_4E59C8(Bits4E59C8 *arg0, u32 arg1, u32 arg2) {
-    Bits4E59C8 *p = (Bits4E59C8 *)((char *)arg0 + 0x64);
+void fn_1_4E59C8(PackedPlayer *arg0, u32 arg1, u32 arg2) {
     switch (arg1) {
-    case 0: p->f0 = arg2; break;
-    case 1: p->f1 = arg2; break;
-    case 2: p->f2 = arg2; break;
-    case 3: p->f3 = arg2; break;
-    case 4: p->f4 = arg2; break;
-    case 5: p->f5 = arg2; break;
-    case 6: p->f6 = arg2; break;
-    case 7: p->f7 = arg2; break;
-    case 8: p->f8 = arg2; break;
+    case 0: ((PackedPlayer *)arg0)->unk64_0 = arg2; break;
+    case 1: ((PackedPlayer *)arg0)->unk64_3 = arg2; break;
+    case 2: ((PackedPlayer *)arg0)->unk64_6 = arg2; break;
+    case 3: ((PackedPlayer *)arg0)->unk64_9 = arg2; break;
+    case 4: ((PackedPlayer *)arg0)->unk64_12 = arg2; break;
+    case 5: ((PackedPlayer *)arg0)->unk64_15 = arg2; break;
+    case 6: ((PackedPlayer *)arg0)->unk64_18 = arg2; break;
+    case 7: ((PackedPlayer *)arg0)->unk64_21 = arg2; break;
+    case 8: ((PackedPlayer *)arg0)->unk64_24 = arg2; break;
     }
 }
 
 u32 fn_1_4E5A78(void *arg0, u32 arg1) {
-    Bits4E59C8 *p = (Bits4E59C8 *)((char *)arg0 + 0x64);
     u32 r = 0;
     switch (arg1) {
-    case 0: r = p->f0; break;
-    case 1: r = p->f1; break;
-    case 2: r = p->f2; break;
-    case 3: r = p->f3; break;
-    case 4: r = p->f4; break;
-    case 5: r = p->f5; break;
-    case 6: r = p->f6; break;
-    case 7: r = p->f7; break;
-    case 8: r = p->f8; break;
+    case 0: r = ((PackedPlayer *)arg0)->unk64_0; break;
+    case 1: r = ((PackedPlayer *)arg0)->unk64_3; break;
+    case 2: r = ((PackedPlayer *)arg0)->unk64_6; break;
+    case 3: r = ((PackedPlayer *)arg0)->unk64_9; break;
+    case 4: r = ((PackedPlayer *)arg0)->unk64_12; break;
+    case 5: r = ((PackedPlayer *)arg0)->unk64_15; break;
+    case 6: r = ((PackedPlayer *)arg0)->unk64_18; break;
+    case 7: r = ((PackedPlayer *)arg0)->unk64_21; break;
+    case 8: r = ((PackedPlayer *)arg0)->unk64_24; break;
     }
     return r;
 }
 
 /* Tells how well a player handles a position, 0 to 7, from his stored record. */
 Ret4E5B0C PackedPlayer_GetAptitude(void *arg0, s32 arg1) {
-    Bits5C *a = (Bits5C *)((char *)arg0 + 0x5C);
-    Bits60 *p = (Bits60 *)((char *)arg0 + 0x60);
     u8 r = 0;
     switch (arg1) {
-    case 1: r = a->f0; break;
-    case 2: r = a->f1; break;
-    case 3: r = p->f0; break;
-    case 4: r = p->f1; break;
-    case 5: r = p->f2; break;
-    case 6: r = p->f3; break;
-    case 7: r = p->f4; break;
-    case 8: r = p->f5; break;
-    case 9: r = p->f6; break;
+    case 1: r = ((PackedPlayer *)arg0)->aptitude1; break;
+    case 2: r = ((PackedPlayer *)arg0)->aptitude2; break;
+    case 3: r = ((PackedPlayer *)arg0)->aptitude3; break;
+    case 4: r = ((PackedPlayer *)arg0)->aptitude4; break;
+    case 5: r = ((PackedPlayer *)arg0)->aptitude5; break;
+    case 6: r = ((PackedPlayer *)arg0)->aptitude6; break;
+    case 7: r = ((PackedPlayer *)arg0)->aptitude7; break;
+    case 8: r = ((PackedPlayer *)arg0)->aptitude8; break;
+    case 9: r = ((PackedPlayer *)arg0)->aptitude9; break;
     }
     return r;
 }
 
 /* Sets how well a player handles a position in his stored record. */
 void PackedPlayer_SetAptitude(void *arg0, u8 arg1, u8 arg2) {
-    Bits5C *a = (Bits5C *)((char *)arg0 + 0x5C);
-    Bits60 *p = (Bits60 *)((char *)arg0 + 0x60);
     if (arg2 > 7) {
         arg2 = 7;
     }
     switch (arg1) {
-    case 1: a->f0 = arg2; break;
-    case 2: a->f1 = arg2; break;
-    case 3: p->f0 = arg2; break;
-    case 4: p->f1 = arg2; break;
-    case 5: p->f2 = arg2; break;
-    case 6: p->f3 = arg2; break;
-    case 7: p->f4 = arg2; break;
-    case 8: p->f5 = arg2; break;
-    case 9: p->f6 = arg2; break;
+    case 1: ((PackedPlayer *)arg0)->aptitude1 = arg2; break;
+    case 2: ((PackedPlayer *)arg0)->aptitude2 = arg2; break;
+    case 3: ((PackedPlayer *)arg0)->aptitude3 = arg2; break;
+    case 4: ((PackedPlayer *)arg0)->aptitude4 = arg2; break;
+    case 5: ((PackedPlayer *)arg0)->aptitude5 = arg2; break;
+    case 6: ((PackedPlayer *)arg0)->aptitude6 = arg2; break;
+    case 7: ((PackedPlayer *)arg0)->aptitude7 = arg2; break;
+    case 8: ((PackedPlayer *)arg0)->aptitude8 = arg2; break;
+    case 9: ((PackedPlayer *)arg0)->aptitude9 = arg2; break;
     }
 }
 
 u32 PackedPlayer_GetRoleAptitude(void *arg0, s32 arg1) {
-    Bits60 *p = (Bits60 *)((char *)arg0 + 0x60);
     u32 r = 0;
     switch (arg1) {
-    case 0: r = p->f7; break;
-    case 1: r = p->f8; break;
-    case 2: r = p->f9; break;
+    case 0: r = ((PackedPlayer *)arg0)->starterAptitude; break;
+    case 1: r = ((PackedPlayer *)arg0)->relieverAptitude; break;
+    case 2: r = ((PackedPlayer *)arg0)->closerAptitude; break;
     }
     return r;
 }
 
 void PackedPlayer_SetRoleAptitude(u8 *arg0, u8 arg1, u8 arg2) {
-    BitWord60 *p = (BitWord60 *)(arg0 + 0x60);
     if (arg2 > 7) {
         arg2 = 7;
     }
     switch (arg1) {
     case 0:
-        p->a = arg2;
+        ((PackedPlayer *)arg0)->starterAptitude = arg2;
         break;
     case 1:
-        p->b = arg2;
+        ((PackedPlayer *)arg0)->relieverAptitude = arg2;
         break;
     case 2:
-        p->c = arg2;
+        ((PackedPlayer *)arg0)->closerAptitude = arg2;
         break;
     }
 }
 
 u32 PackedPlayer_GetRunsBattedIn(u8 *arg0) {
-    u32 v = ((BitWord88 *)(arg0 + 0x88))->a;
+    u32 v = ((PackedPlayer *)arg0)->runsBattedIn;
     if (v == 0x3FF) {
         return 0x3FF;
     }
@@ -607,21 +579,20 @@ u32 PackedPlayer_GetRunsBattedIn(u8 *arg0) {
 }
 
 void PackedPlayer_SetRunsBattedIn(u8 *arg0, u32 arg1) {
-    BitWord88 *p = (BitWord88 *)(arg0 + 0x88);
     if (arg1 == 0x3FF) {
-        p->a = 0x3FF;
+        ((PackedPlayer *)arg0)->runsBattedIn = 0x3FF;
         return;
     }
     if (arg1 <= 0x3E7) {
-        p->a = arg1;
+        ((PackedPlayer *)arg0)->runsBattedIn = arg1;
         return;
     }
-    p->a = 0x3E7;
+    ((PackedPlayer *)arg0)->runsBattedIn = 0x3E7;
 }
 
 u32 PackedPlayer_GetHomeRuns(u8 *arg0) {
     u32 r = 0x3E7;
-    u32 v = ((BitWord88 *)(arg0 + 0x88))->b;
+    u32 v = ((PackedPlayer *)arg0)->homeRuns;
     if (v == 0x3FF) {
         return 0x3FF;
     }
@@ -632,21 +603,20 @@ u32 PackedPlayer_GetHomeRuns(u8 *arg0) {
 }
 
 void PackedPlayer_SetHomeRuns(u8 *arg0, u32 arg1) {
-    BitWord88 *p = (BitWord88 *)(arg0 + 0x88);
     if (arg1 == 0x3FF) {
-        p->b = 0x3FF;
+        ((PackedPlayer *)arg0)->homeRuns = 0x3FF;
         return;
     }
     if (arg1 <= 0x3E7) {
-        p->b = arg1;
+        ((PackedPlayer *)arg0)->homeRuns = arg1;
         return;
     }
-    p->b = 0x3E7;
+    ((PackedPlayer *)arg0)->homeRuns = 0x3E7;
 }
 
 u32 PackedPlayer_GetBattingAverage(u8 *arg0) {
     u32 ret = 0x3E8;
-    u32 v = ((BitWord84 *)(arg0 + 0x84))->v;
+    u32 v = ((PackedPlayer *)arg0)->battingAverage;
     if (v == 0x3FF) {
         return 0x3FF;
     }
@@ -657,20 +627,19 @@ u32 PackedPlayer_GetBattingAverage(u8 *arg0) {
 }
 
 void PackedPlayer_SetBattingAverage(u8 *arg0, u32 arg1) {
-    BitWord84 *p = (BitWord84 *)(arg0 + 0x84);
     if (arg1 == 0x3FF) {
-        p->v = 0x3FF;
+        ((PackedPlayer *)arg0)->battingAverage = 0x3FF;
         return;
     }
     if (arg1 <= 0x3E8) {
-        p->v = arg1;
+        ((PackedPlayer *)arg0)->battingAverage = arg1;
         return;
     }
-    p->v = 0x3E8;
+    ((PackedPlayer *)arg0)->battingAverage = 0x3E8;
 }
 
 u32 PackedPlayer_GetEarnedRunAverage(u8 *arg0) {
-    u32 v = *(u32 *)(arg0 + 0x8C) >> 18;
+    u32 v = ((PackedPlayer *)arg0)->earnedRunAverage;
     if (v > 0x3FFF) {
         return 0x3FFF;
     }
@@ -678,90 +647,89 @@ u32 PackedPlayer_GetEarnedRunAverage(u8 *arg0) {
 }
 
 void PackedPlayer_SetEarnedRunAverage(u8 *arg0, u32 arg1) {
-    BitWord8C *p = (BitWord8C *)(arg0 + 0x8C);
     if (arg1 <= 0x3FFF) {
-        p->v = arg1;
+        ((PackedPlayer *)arg0)->earnedRunAverage = arg1;
         return;
     }
-    p->v = 0x3FFE;
+    ((PackedPlayer *)arg0)->earnedRunAverage = 0x3FFE;
 }
 
 void fn_1_4E5E9C(u8 *arg0, u8 *arg1) {
     if (arg1 != 0) {
-        arg0[0xA0] = arg1[0];
-        arg0[0xA1] = arg1[1];
-        arg0[0xA2] = arg1[2];
-        arg0[0xA3] = arg1[3];
-        arg0[0xA4] = arg1[4];
-        arg0[0xA5] = arg1[5];
-        arg0[0xA6] = arg1[6];
-        arg0[0xA7] = arg1[7];
-        arg0[0xA8] = arg1[8];
+        ((PackedPlayer *)arg0)->ownPitchName[0] = arg1[0];
+        ((PackedPlayer *)arg0)->ownPitchName[1] = arg1[1];
+        ((PackedPlayer *)arg0)->ownPitchName[2] = arg1[2];
+        ((PackedPlayer *)arg0)->ownPitchName[3] = arg1[3];
+        ((PackedPlayer *)arg0)->ownPitchName[4] = arg1[4];
+        ((PackedPlayer *)arg0)->ownPitchName[5] = arg1[5];
+        ((PackedPlayer *)arg0)->ownPitchName[6] = arg1[6];
+        ((PackedPlayer *)arg0)->ownPitchName[7] = arg1[7];
+        ((PackedPlayer *)arg0)->ownPitchName[8] = arg1[8];
     }
 }
 
 /* Tells if a player's stored record is in use. */
 s32 PackedPlayer_IsUsed(u8 *arg0) {
-    if (*(u16 *)(arg0 + 2) == 0xFFFF) {
+    if (((PackedPlayer *)arg0)->savedName[0] == 0xFFFF) {
         return 0;
     }
-    return (*(u32 *)(arg0 + 0x50) >> 28) != 0;
+    return ((PackedPlayer *)arg0)->origin != 0;
 }
 
 void PackedPlayer_SetSavedName(u8 *arg0, u16 *arg1) {
     if (arg1 == 0) {
         return;
     }
-    *(u16 *)(arg0 + 2) = arg1[0];
-    *(u16 *)(arg0 + 4) = arg1[1];
-    *(u16 *)(arg0 + 6) = arg1[2];
-    *(u16 *)(arg0 + 8) = arg1[3];
-    *(u16 *)(arg0 + 0xA) = arg1[4];
-    *(u16 *)(arg0 + 0xC) = arg1[5];
-    *(u16 *)(arg0 + 0xE) = arg1[6];
-    *(u16 *)(arg0 + 0x10) = arg1[7];
-    *(u16 *)(arg0 + 0x12) = arg1[8];
-    *(u16 *)(arg0 + 0x14) = arg1[9];
+    ((PackedPlayer *)arg0)->savedName[0] = arg1[0];
+    ((PackedPlayer *)arg0)->savedName[1] = arg1[1];
+    ((PackedPlayer *)arg0)->savedName[2] = arg1[2];
+    ((PackedPlayer *)arg0)->savedName[3] = arg1[3];
+    ((PackedPlayer *)arg0)->savedName[4] = arg1[4];
+    ((PackedPlayer *)arg0)->savedName[5] = arg1[5];
+    ((PackedPlayer *)arg0)->savedName[6] = arg1[6];
+    ((PackedPlayer *)arg0)->savedName[7] = arg1[7];
+    ((PackedPlayer *)arg0)->savedName[8] = arg1[8];
+    ((PackedPlayer *)arg0)->savedName[9] = arg1[9];
 }
 
 void PackedPlayer_SetLastName(u8 *arg0, u16 *arg1) {
     if (arg1 == 0) {
         return;
     }
-    *(u16 *)(arg0 + 0x16) = arg1[0];
-    *(u16 *)(arg0 + 0x18) = arg1[1];
-    *(u16 *)(arg0 + 0x1A) = arg1[2];
-    *(u16 *)(arg0 + 0x1C) = arg1[3];
-    *(u16 *)(arg0 + 0x1E) = arg1[4];
-    *(u16 *)(arg0 + 0x20) = arg1[5];
-    *(u16 *)(arg0 + 0x22) = arg1[6];
-    *(u16 *)(arg0 + 0x24) = arg1[7];
-    *(u16 *)(arg0 + 0x26) = arg1[8];
-    *(u16 *)(arg0 + 0x28) = arg1[9];
-    *(u16 *)(arg0 + 0x2A) = arg1[10];
-    *(u16 *)(arg0 + 0x2C) = arg1[11];
-    *(u16 *)(arg0 + 0x2E) = arg1[12];
-    *(u16 *)(arg0 + 0x30) = arg1[13];
+    ((PackedPlayer *)arg0)->lastName[0] = arg1[0];
+    ((PackedPlayer *)arg0)->lastName[1] = arg1[1];
+    ((PackedPlayer *)arg0)->lastName[2] = arg1[2];
+    ((PackedPlayer *)arg0)->lastName[3] = arg1[3];
+    ((PackedPlayer *)arg0)->lastName[4] = arg1[4];
+    ((PackedPlayer *)arg0)->lastName[5] = arg1[5];
+    ((PackedPlayer *)arg0)->lastName[6] = arg1[6];
+    ((PackedPlayer *)arg0)->lastName[7] = arg1[7];
+    ((PackedPlayer *)arg0)->lastName[8] = arg1[8];
+    ((PackedPlayer *)arg0)->lastName[9] = arg1[9];
+    ((PackedPlayer *)arg0)->lastName[10] = arg1[10];
+    ((PackedPlayer *)arg0)->lastName[11] = arg1[11];
+    ((PackedPlayer *)arg0)->lastName[12] = arg1[12];
+    ((PackedPlayer *)arg0)->lastName[13] = arg1[13];
 }
 
 void PackedPlayer_SetFirstName(u8 *arg0, u16 *arg1) {
     if (arg1 == 0) {
         return;
     }
-    *(u16 *)(arg0 + 0x32) = arg1[0];
-    *(u16 *)(arg0 + 0x34) = arg1[1];
-    *(u16 *)(arg0 + 0x36) = arg1[2];
-    *(u16 *)(arg0 + 0x38) = arg1[3];
-    *(u16 *)(arg0 + 0x3A) = arg1[4];
-    *(u16 *)(arg0 + 0x3C) = arg1[5];
-    *(u16 *)(arg0 + 0x3E) = arg1[6];
-    *(u16 *)(arg0 + 0x40) = arg1[7];
-    *(u16 *)(arg0 + 0x42) = arg1[8];
-    *(u16 *)(arg0 + 0x44) = arg1[9];
-    *(u16 *)(arg0 + 0x46) = arg1[10];
-    *(u16 *)(arg0 + 0x48) = arg1[11];
-    *(u16 *)(arg0 + 0x4A) = arg1[12];
-    *(u16 *)(arg0 + 0x4C) = arg1[13];
+    ((PackedPlayer *)arg0)->firstName[0] = arg1[0];
+    ((PackedPlayer *)arg0)->firstName[1] = arg1[1];
+    ((PackedPlayer *)arg0)->firstName[2] = arg1[2];
+    ((PackedPlayer *)arg0)->firstName[3] = arg1[3];
+    ((PackedPlayer *)arg0)->firstName[4] = arg1[4];
+    ((PackedPlayer *)arg0)->firstName[5] = arg1[5];
+    ((PackedPlayer *)arg0)->firstName[6] = arg1[6];
+    ((PackedPlayer *)arg0)->firstName[7] = arg1[7];
+    ((PackedPlayer *)arg0)->firstName[8] = arg1[8];
+    ((PackedPlayer *)arg0)->firstName[9] = arg1[9];
+    ((PackedPlayer *)arg0)->firstName[10] = arg1[10];
+    ((PackedPlayer *)arg0)->firstName[11] = arg1[11];
+    ((PackedPlayer *)arg0)->firstName[12] = arg1[12];
+    ((PackedPlayer *)arg0)->firstName[13] = arg1[13];
 }
 
 void *CardAlbumMenu_New(void *arg0) {

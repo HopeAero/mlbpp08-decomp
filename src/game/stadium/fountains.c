@@ -15,6 +15,7 @@
 #include "engine/memory.h"
 #include "engine/system/task.h"
 #include "game/stadium/fountains.h"
+#include "game/stadium/fountains_data.h"
 
 const f32 fadeSteps_6FBED0[15][2] = {
     { 1.5f, 0.0f },
@@ -49,13 +50,13 @@ extern void Fountains_Build(void *, void *, void *, void *, void *);
 /* Removes the fountains of a stadium. */
 s32 Fountains_Destroy(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
-        if (*(void **)arg0 != 0) {
-            if (*(void **)arg0 != 0) {
-                Memory_DeleteArray(*(void **)arg0);
-                *(s32 *)arg0 = 0;
+        if (((Fountains *)arg0)->unk0 != 0) {
+            if (((Fountains *)arg0)->unk0 != 0) {
+                Memory_DeleteArray(((Fountains *)arg0)->unk0);
+                *(s32 *)&((Fountains *)arg0)->unk0 = 0;
             }
         }
-        __destroy_arr((u8 *)arg0 + 0x10, TextureScroll_Destroy, 0x40, 2);
+        __destroy_arr(((Fountains *)arg0)->obj10, TextureScroll_Destroy, 0x40, 2);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
@@ -109,49 +110,49 @@ void Fountains_Build(void * self_, void * n_, void * src_, void * objs_, void * 
 
     for (i = 0; i < n; i++) {
         if (src[i].kind == 0x18) {
-            self->count++;
+            ((Fountains *)self)->unk4++;
         }
     }
-    if (self->count == 0) {
+    if (((Fountains *)self)->unk4 == 0) {
         return;
     }
-    self->list = Memory_NewArray(self->count * 8);
+    *(Ent6FBC80 **)&((Fountains *)self)->unk0 = Memory_NewArray(((Fountains *)self)->unk4 * 8);
     k = 0;
     for (i = 0; i < n; i++) {
         if (src[i].kind == 0x18) {
             V6FBC80 v __attribute__((aligned(16)));
-            self->list[k].obj = objs[i];
+            ((Ent6FBC80 *)((Fountains *)self)->unk0)[k].obj = objs[i];
             v.x = 0.0f;
             v.y = 0.0f;
             v.z = 0.0f;
             v.w = 1.0f;
             {
-                V6FBC80 *c = (V6FBC80 *)((u8 *)self->list[k].obj + 0x60);
+                V6FBC80 *c = (V6FBC80 *)((u8 *)((Ent6FBC80 *)((Fountains *)self)->unk0)[k].obj + 0x60);
                 c->x = v.x;
                 c->y = v.y;
                 c->z = v.z;
                 c->w = v.w;
             }
-            Node3D_SetChanged(self->list[k].obj, 1);
-            F18_6FBC80(self->list[k].obj);
-            self->list[k].t = -Random_GetBelow_8005F600(10);
+            Node3D_SetChanged(((Ent6FBC80 *)((Fountains *)self)->unk0)[k].obj, 1);
+            F18_6FBC80(((Ent6FBC80 *)((Fountains *)self)->unk0)[k].obj);
+            ((Ent6FBC80 *)((Fountains *)self)->unk0)[k].t = -Random_GetBelow_8005F600(10);
             k++;
         }
     }
-    first = self->list[0].obj;
+    first = ((Ent6FBC80 *)((Fountains *)self)->unk0)[0].obj;
     m = (O6FBC80 *)((void *(*)(void))TextureSet_Create)();
     for (i = 0; i < 2; i++) {
         ((void (*)(void *, void *))TextureScroll_SetTexture)(self->work[i], (*(void ***)(*(u8 **)(((u8 *(*)(void *))ModelNode_GetModel)(first) + 0xC) + 8))[i * 2]);
         ((void (*)(void *, void *))TextureSet_AddHook)(m, self->work[i]);
         ((s32 (*)(s32, f32, f32))TextureScroll_SetSpeed)((s32)(self->work[i]), 0.0f, (*(f32 *)lbl_1_data_1658E8));
     }
-    for (j = 0; j < self->count; j++) {
-        ((void (*)(void *, void *))ModelNode_SetTextureSet)(self->list[j].obj, m);
+    for (j = 0; j < ((Fountains *)self)->unk4; j++) {
+        ((void (*)(void *, void *))ModelNode_SetTextureSet)(((Ent6FBC80 *)((Fountains *)self)->unk0)[j].obj, m);
     }
     if (m != 0) {
         F08_6FBC80(m);
     }
-    self->done = 1;
+    ((Fountains *)self)->unk90 = 1;
 }
 
 #pragma dont_inline reset
@@ -194,15 +195,15 @@ static inline void setScale_6FBED0(Obj6FBED0 *o, f32 x, f32 y, f32 z, f32 w) {
 /* Lets the fountains die down one frame. */
 extern "C" void Fountains_UpdateStop(void *self_) {
     S6FBED0 *self = (S6FBED0 *)self_;
-    if (self->state != 0 && self->state != 1) {
-        TextureScroll_Update((u8 *)self + 0x10);
-        TextureScroll_Update((u8 *)self + 0x50);
+    if (((Fountains *)self)->unk90 != 0 && ((Fountains *)self)->unk90 != 1) {
+        TextureScroll_Update(((Fountains *)self)->obj10);
+        TextureScroll_Update(((Fountains *)self)->obj50);
         s32 done = 1;
         Obj6FBED0 *o;
         s32 i;
-        for (i = 0; i < self->count; i++) {
-            o = self->list[i].obj;
-            s8 p = self->list[i].phase;
+        for (i = 0; i < ((Fountains *)self)->unk4; i++) {
+            o = ((E6FBED0 *)((Fountains *)self)->unk0)[i].obj;
+            s8 p = ((E6FBED0 *)((Fountains *)self)->unk0)[i].phase;
             if (p >= 0 && p < 15) {
                 setScale_6FBED0(o, fadeSteps_6FBED0[p][0], fadeSteps_6FBED0[p][1], 0.0f, 1.0f);
                 done = 0;
@@ -211,12 +212,12 @@ extern "C" void Fountains_UpdateStop(void *self_) {
             } else {
                 o->vf10(0);
             }
-            self->list[i].phase--;
+            ((E6FBED0 *)((Fountains *)self)->unk0)[i].phase--;
         }
         if (done) {
-            self->state = 1;
+            ((Fountains *)self)->unk90 = 1;
         } else {
-            self->state = 3;
+            ((Fountains *)self)->unk90 = 3;
         }
     }
 }

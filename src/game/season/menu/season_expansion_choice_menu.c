@@ -1,5 +1,6 @@
 /* SeasonExpansionChoiceMenu. Code from 0x6587C8 to 0x659188 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -200,7 +201,8 @@ void SeasonExpansionChoiceMenu_New(void *arg0) {
 }
 
 typedef struct SeasonExpansionChoiceMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ int unk2BA4;
     /* 2BA8 */ u8 obj2BA8[0x6C];
@@ -213,7 +215,7 @@ typedef struct SeasonExpansionChoiceMenu {
 /* Prepares the expansion choice. */
 void *SeasonExpansionChoiceMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_158DB0);
+    ((SeasonExpansionChoiceMenu *)arg0)->vtable = ((u8 *)lbl_1_data_158DB0);
     ((SeasonExpansionChoiceMenu *)arg0)->unk2BA4 = -1;
     ListCursor_Create(((SeasonExpansionChoiceMenu *)arg0)->obj2BA8);
     *(int *)((u8 *)&((SeasonExpansionChoiceMenu *)arg0)->unk2C14) = 0;
@@ -241,15 +243,15 @@ extern "C" void SeasonExpansionChoiceMenu_Release(u8 *arg0) {
     s32 i;
     fn_1_E4D1C(arg0);
     for (i = 0; i < 2; i++) {
-        if (*(Obj657618 **)(arg0 + i * 4 + 0x2C1C) != 0) {
-            delete *(Obj657618 **)(arg0 + i * 4 + 0x2C1C);
-            *(Obj657618 **)(arg0 + i * 4 + 0x2C1C) = 0;
+        if (*(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(SeasonExpansionChoiceMenu, unk2C1C)) != 0) {
+            delete *(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(SeasonExpansionChoiceMenu, unk2C1C));
+            *(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(SeasonExpansionChoiceMenu, unk2C1C)) = 0;
         }
     }
     for (i = 0; i < 2; i++) {
-        if (*(Obj657618 **)(arg0 + i * 4 + 0x2C24) != 0) {
-            delete *(Obj657618 **)(arg0 + i * 4 + 0x2C24);
-            *(Obj657618 **)(arg0 + i * 4 + 0x2C24) = 0;
+        if (*(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(SeasonExpansionChoiceMenu, obj2C24)) != 0) {
+            delete *(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(SeasonExpansionChoiceMenu, obj2C24));
+            *(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(SeasonExpansionChoiceMenu, obj2C24)) = 0;
         }
     }
     if (((Obj657618 *)((SeasonExpansionChoiceMenu *)arg0)->unk2C14) != 0) {
@@ -317,7 +319,7 @@ void SeasonExpansionChoiceMenu_InstallStepMethod(void *, Unk55CDA8);
 /* Selects the active step for the expansion choice display. */
 void SeasonExpansionChoiceMenu_SetStep(void *arg0, s32 arg1) {
     Unk55CDA8 tbl[1];
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    *(s32 *)&((SeasonExpansionChoiceMenu *)arg0)->unk2BA4 = arg1;
     tbl[0] = ((Unk55CDA8 *)lbl_1_rodata_40130)[0];
     SeasonExpansionChoiceMenu_InstallStepMethod(arg0, tbl[arg1]);
 }
@@ -356,7 +358,7 @@ extern "C" void SeasonExpansionChoiceMenu_SelectExpansionOption(VObj652B *arg0) 
         if (ListCursor_GetIndex(((SeasonExpansionChoiceMenu *)p)->obj2BA8) == 0) {
             arg0->vfC0(0xC4, 0);
             SeasonSetup_SetExpansionOptions(SeasonSetup_Get(), 0, 0);
-        } else if (ListCursor_GetIndex(p + 0x2BA8) == 1) {
+        } else if (ListCursor_GetIndex(p + OFFSET_OF(SeasonExpansionChoiceMenu, obj2BA8)) == 1) {
             arg0->vfC0(0xC1, 0);
             SeasonSetup_SetExpansionOptions(SeasonSetup_Get(), 1, 0);
             SeasonExpansionRoster_PickPresetClubs();
@@ -375,9 +377,9 @@ extern "C" void SeasonExpansionChoiceMenu_RefreshOptionHelp(void *self) {
     u8 *arg0 = (u8 *)self;
     u8 *p;
     s32 idx = ListCursor_GetIndex(((SeasonExpansionChoiceMenu *)arg0)->obj2BA8);
-    p = arg0 + idx * 4;
-    CursorFrame_SetSize(((SeasonExpansionChoiceMenu *)arg0)->unk2C14, Math_GetRectWidth((*(VObj655F5C **)(p + 0x2C24))->vf38()), Math_GetRectHeight((*(VObj655F5C **)(p + 0x2C24))->vf38()));
-    Pane_SetPos(((SeasonExpansionChoiceMenu *)arg0)->unk2C14, ((void *(*)(void *))Pane_GetPos)(*(void **)(p + 0x2C24)));
+    p = (u8 *)&((SeasonExpansionChoiceMenu *)arg0)->vtable + idx * 4;
+    CursorFrame_SetSize(((SeasonExpansionChoiceMenu *)arg0)->unk2C14, Math_GetRectWidth((*(VObj655F5C * *)((SeasonExpansionChoiceMenu *)p)->obj2C24)->vf38()), Math_GetRectHeight((*(VObj655F5C * *)((SeasonExpansionChoiceMenu *)p)->obj2C24)->vf38()));
+    Pane_SetPos(((SeasonExpansionChoiceMenu *)arg0)->unk2C14, ((void *(*)(void *))Pane_GetPos)(*(void * *)((SeasonExpansionChoiceMenu *)p)->obj2C24));
     HelpBox_SetText(((SeasonExpansionChoiceMenu *)arg0)->unk2C18, Text_GetSeasonText(0xB, idx));
 }
 #pragma cplusplus reset

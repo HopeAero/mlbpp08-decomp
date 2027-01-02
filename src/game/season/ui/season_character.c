@@ -1,5 +1,7 @@
 /* SeasonMovingCharacter, AbilityChoiceList and BattedBallTab. Code from 0x53B0EC to 0x53C8FC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/season/ui/season_moving_character_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -275,7 +277,8 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma use_lmw_stmw reset
 
 typedef struct BattedBallTab {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void **vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ s32 unkDC;
     /* 00E0 */ u8 objE0[0x100];
     /* 01E0 */ void *unk1E0;
@@ -283,7 +286,7 @@ typedef struct BattedBallTab {
 } BattedBallTab;
 void *BattedBallTab_Create(void *p, s32 arg1) {
     Pane_Create(p);
-    *(void ***)p = lbl_1_data_1459A0;
+    ((BattedBallTab *)p)->vtable = lbl_1_data_1459A0;
     ((BattedBallTab *)p)->unkDC = arg1;
     Picture_Create(((BattedBallTab *)p)->objE0);
     *(s32 *)((u8 *)&((BattedBallTab *)p)->unk1E0) = 0;
@@ -296,7 +299,7 @@ void *BattedBallTab_Create(void *p, s32 arg1) {
 extern "C" void *BattedBallTab_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Dtor53F298 *obj = ((Dtor53F298 *)((BattedBallTab *)arg0)->unk1E0);
-        *(void **)arg0 = lbl_1_data_1459A0;
+        ((void *)((BattedBallTab *)arg0)->vtable) = lbl_1_data_1459A0;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             ((BattedBallTab *)arg0)->unk1E0 = 0;
@@ -360,8 +363,8 @@ void BattedBallTab_BuildPicture(void *self_) {
         SurfBuilder_AddSurfAt(((BattedBallTab *)self)->unk1E0, p, (s16)(t2[i] - p->x), (s16)(t3[i] - p->y));
     }
     Screen_AttachNode(((BattedBallTab *)self)->objE0, self);
-    Pane_SetRoot(self + 0xE0, 0);
-    Picture_SetData(self + 0xE0, SurfBuilder_Build(((BattedBallTab *)self)->unk1E0, 1));
+    Pane_SetRoot(self + OFFSET_OF(BattedBallTab, objE0), 0);
+    Picture_SetData(self + OFFSET_OF(BattedBallTab, objE0), SurfBuilder_Build(((BattedBallTab *)self)->unk1E0, 1));
 }
 #pragma use_lmw_stmw reset
 
@@ -481,7 +484,8 @@ extern "C" void *SeasonPlayerCard_New(void *arg0, s32 arg1, s32 arg2, s32 arg3, 
 #pragma use_lmw_stmw reset
 
 typedef struct SeasonPlayerCard {
-    /* 0000 */ u8 pad0[0xD40];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD3C];
     /* 0D40 */ u8 objD40[0x4];
 } SeasonPlayerCard;
 extern void *lbl_1_data_1459E0[];
@@ -490,7 +494,7 @@ extern void CursorFrameHolder_Init(void *, s32);
 void *SeasonPlayerCard_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     PlayerCard_Create(p);
-    *(void **)p = lbl_1_data_1459E0;
+    ((SeasonPlayerCard *)p)->vtable = lbl_1_data_1459E0;
     CursorFrameHolder_Init(((SeasonPlayerCard *)p)->objD40, 0);
     return p;
 }
@@ -515,8 +519,8 @@ extern void CursorFrame_SetSizeKind(void *, s32);
 void SeasonPlayerCard_Build(u8 *arg0) {
     PlayerCard_Build(arg0);
     CursorFrameHolder_Set(((SeasonPlayerCard *)arg0)->objD40, CursorFrame_New((void *)PlayerCard_GetNode(arg0), 0));
-    Pane_SetRoot(CursorFrameHolder_Access(arg0 + 0xD40), 0);
-    CursorFrame_SetSizeKind(CursorFrameHolder_Access(arg0 + 0xD40), 7);
+    Pane_SetRoot(CursorFrameHolder_Access(arg0 + OFFSET_OF(SeasonPlayerCard, objD40)), 0);
+    CursorFrame_SetSizeKind(CursorFrameHolder_Access(arg0 + OFFSET_OF(SeasonPlayerCard, objD40)), 7);
 }
 
 #pragma cplusplus on
@@ -564,6 +568,9 @@ void SeasonPlayerCard_SetFrameStill(u8 *arg0, s32 arg1) {
     CursorFrame_SetStill(CursorFrameHolder_Access(((SeasonPlayerCard *)arg0)->objD40), arg1);
 }
 
+typedef struct SeasonGradeIcon {
+    /* 0000 */ void *vtable;
+} SeasonGradeIcon;
 extern void *lbl_1_data_145A00[];
 #pragma dont_inline on
 void* SeasonGradeIcon_Create(void* arg0) {
@@ -571,7 +578,7 @@ void* SeasonGradeIcon_Create(void* arg0) {
     register u8* table;
     GradeIcon_Create(result);
     table = ((u8 *)lbl_1_data_145A00);
-    M2C_FIELD(result, void**, 0) = table;
+    ((SeasonGradeIcon *)result)->vtable = table;
     return result;
 }
 #pragma dont_inline reset
@@ -761,10 +768,10 @@ extern "C" void *AbilityChoiceList_Destroy(Obj53BF98 *self, s32 flags) {
     if (self != 0) {
         s32 off;
         s32 i;
-        *(void **)self = ((u8 *)lbl_1_data_145A5C);
+        ((AbilityChoiceList *)self)->vtable = ((u8 *)lbl_1_data_145A5C);
         for (i = 0, off = 0; i < 12; i++, off += 4) {
-            if (*(VDel53BF98 **)((char *)self + off + 0x934) != 0) {
-                delete *(VDel53BF98 **)((char *)self + off + 0x934);
+            if (*(VDel53BF98 * *)(((AbilityChoiceList *)self)->obj934 + off) != 0) {
+                delete *(VDel53BF98 **)(((AbilityChoiceList *)self)->obj934 + off);
                 *(VDel53BF98 **)((char *)self->arr + off) = 0;
             }
         }
@@ -955,7 +962,7 @@ extern "C" void AbilityChoiceList_BuildRows(void *self_) {
 #pragma dont_inline on
 Unk53C6Obj *SeasonMovingCharacter_Create(Unk53C6Obj *arg0) {
     SeasonCharacter_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_145AC0);
+    ((SeasonMovingCharacter *)arg0)->vtable = ((u8 *)lbl_1_data_145AC0);
     arg0->unk118 = 0;
     arg0->unk11C = 0;
     return arg0;
@@ -964,7 +971,7 @@ Unk53C6Obj *SeasonMovingCharacter_Create(Unk53C6Obj *arg0) {
 Unk53C6Obj *SeasonMovingCharacter_Destroy(Unk53C6Obj *arg0, s32 arg1) {
     if (arg0 != 0) {
         Unk53C4Sub *obj = (Unk53C4Sub *)arg0->unk11C;
-        *(void **)arg0 = ((u8 *)lbl_1_data_145AC0);
+        ((SeasonMovingCharacter *)arg0)->vtable = ((u8 *)lbl_1_data_145AC0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             arg0->unk11C = 0;
@@ -1057,7 +1064,7 @@ public:
 #pragma cplusplus reset
 
 s32 SeasonMovingCharacter_GetPlace(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x100);
+    return ((SeasonMovingCharacter *)arg0)->unk100;
 }
 
 #pragma cplusplus on
@@ -1067,7 +1074,7 @@ extern "C" void SeasonMovingCharacter_SlideToPlace(void *arg0, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
     SeasonMovingCharacter_CalcPlaceOffset(arg0, v, arg1);
-    (*(Cls53C874 **)((u8 *)arg0 + 0x118))->vf14(5, v[0], v[1]);
+    (((Cls53C874 *)((SeasonMovingCharacter *)arg0)->unk118))->vf14(5, v[0], v[1]);
     SeasonMovingCharacter_SetPlaceIndex(arg0, arg1);
 }
 #pragma dont_inline reset
@@ -1075,7 +1082,7 @@ extern "C" void SeasonMovingCharacter_SlideToPlace(void *arg0, s32 arg1) {
 
 #pragma dont_inline on
 void SeasonMovingCharacter_SetPlaceIndex(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0x100) = arg1;
+    ((SeasonMovingCharacter *)arg0)->unk100 = arg1;
 }
 #pragma dont_inline reset
 #pragma cplusplus on
@@ -1085,7 +1092,7 @@ extern "C" void SeasonMovingCharacter_SlideToPlaceFast(void *arg0, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
     SeasonMovingCharacter_CalcPlaceOffset(arg0, v, arg1);
-    (*(Cls53C874 **)((u8 *)arg0 + 0x118))->vf14(2, v[0], v[1]);
+    (((Cls53C874 *)((SeasonMovingCharacter *)arg0)->unk118))->vf14(2, v[0], v[1]);
     SeasonMovingCharacter_SetPlaceIndex(arg0, arg1);
 }
 #pragma dont_inline reset

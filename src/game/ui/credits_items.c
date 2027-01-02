@@ -1,5 +1,12 @@
 /* CreditsScreen, CreditsDaylight and CreditsCurveMove. Code from 0x2BF1E4 to 0x2C2980 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/quick_play/mini_match_state.h"
+#include "game/ui/credits_circle_move_data.h"
+#include "game/ui/credits_curve_move_data.h"
+#include "game/ui/credits_daylight_data.h"
+#include "game/ui/credits_item_data.h"
+#include "game/ui/credits_line_move_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
@@ -70,8 +77,8 @@ typedef struct S2C23C8 { s32 a, b, c; f32 d, e; } S2C23C8;
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].state != 0) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].step >= 2) return 1;
     return 0;
 }
 
@@ -669,7 +676,7 @@ void CreditsScreen_RunCues(u8 *arg0) {
         case 0xFFB7:
         case 0xFFB8:
             m = CUE2BF1E4.id - 0xFFB0;
-            M2C_FIELD(arg0 + m * 0x130, s32 *, 0x3E1C) = 1;
+            M2C_FIELD(arg0 + m * 0x130, s32 *, OFFSET_OF(CreditsScreen, creditsCuedPictures[268])) = 1;
             break;
         case 0xFF90:
         case 0xFF91:
@@ -706,16 +713,16 @@ float CreditsDaylight_GetTime(u8 *arg0);
 
 #pragma fp_contract off
 void CreditsDaylight_SetTarget(u8 *arg0, u32 arg1, u32 arg2, u32 arg3) {
-    *(f32 *)(arg0 + 0xC) = (f32)arg3 + (60.0f * (f32)arg2 + (3600.0f * (f32)arg1 + 86400.0f * (f32)CreditsDaylight_GetDay(arg0)));
-    if (*(f32 *)(arg0 + 0xC) < CreditsDaylight_GetTime(arg0)) {
-        *(f32 *)(arg0 + 0xC) += 86400.0f;
+    ((CreditsDaylight *)arg0)->unkC = (f32)arg3 + (60.0f * (f32)arg2 + (3600.0f * (f32)arg1 + 86400.0f * (f32)CreditsDaylight_GetDay(arg0)));
+    if (((CreditsDaylight *)arg0)->unkC < CreditsDaylight_GetTime(arg0)) {
+        ((CreditsDaylight *)arg0)->unkC += 86400.0f;
     }
-    arg0[0x10] = 1;
+    ((CreditsDaylight *)arg0)->unk10 = 1;
 }
 #pragma fp_contract reset
 
 float CreditsDaylight_GetTime(u8 *arg0) {
-    return *(float *)(arg0 + 8);
+    return *(float *)&((CreditsDaylight *)arg0)->time;
 }
 
 s32 CreditsScreen_BuildTextItem(void *, u32, u8 *);
@@ -724,29 +731,29 @@ s32 CreditsScreen_BuildPictureItem(void *, u32, s32, u8 *);
 #pragma cplusplus on
 extern "C" s32 CreditsScreen_AddItem(u8 *arg0, u32 arg1, s32 arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     f32 v[4] __attribute__((aligned(16)));
-    u8 *obj = arg0 + 0x3E40;
+    u8 *obj = (u8 *)((CreditsScreen *)arg0)->creditsItems;
     s32 i;
     for (i = 0; i < 60; i++, obj += 0xF70) {
-        if (obj[0xF60] == 0) {
+        if (((CreditsItem *)obj)->unkF60 == 0) {
             if (arg1 - 0x18E <= 0x25) {
                 CreditsScreen_BuildPictureItem(arg0, arg1, arg8, obj);
             } else if (arg1 <= 0x18D) {
                 CreditsScreen_BuildTextItem(arg0, arg1, obj);
             }
-            *(s32 *)(obj + 0xE38) = 0;
-            obj[0xF67] = 0;
-            *(s32 *)(obj + 0xE30) = arg2;
-            *(s32 *)(obj + 0xE34) = arg1;
-            *(s32 *)(obj + 0xE2C) = arg3;
-            Math_CopyVec4_F118(obj + 0xDF0, Math_SetVec4(v, 0.0f, 0.0f, 0.0f));
-            *(f32 *)(obj + 0xE08) = 0.0f;
-            Node3D_SetPosition(obj, (f32 *)(obj + 0x100));
+            ((CreditsItem *)obj)->unkE38 = 0;
+            ((CreditsItem *)obj)->unkF67 = 0;
+            ((CreditsItem *)obj)->unkE30 = arg2;
+            ((CreditsItem *)obj)->unkE34 = arg1;
+            ((CreditsItem *)obj)->unkE2C = arg3;
+            Math_CopyVec4_F118(((CreditsItem *)obj)->objDF0, Math_SetVec4(v, 0.0f, 0.0f, 0.0f));
+            ((CreditsItem *)obj)->unkE08 = 0.0f;
+            Node3D_SetPosition(obj, (f32 *)&((CreditsItem *)obj)->sprite.unk100);
             ((VObj2B485C *)obj)->vf10(1);
-            Math_CopyVec4_F118(obj + 0xDE0, arg4);
-            *(s32 *)(obj + 0xE24) = arg5;
-            *(s32 *)(obj + 0xE20) = arg6;
-            *(s32 *)(obj + 0xE3C) = arg7;
-            *(s32 *)(obj + 0xF54) = arg8;
+            Math_CopyVec4_F118(&((CreditsItem *)obj)->unkDE0, arg4);
+            ((CreditsItem *)obj)->unkE24 = arg5;
+            ((CreditsItem *)obj)->unkE20 = arg6;
+            ((CreditsItem *)obj)->unkE3C = arg7;
+            ((CreditsItem *)obj)->unkF54 = arg8;
             return i;
         }
     }
@@ -836,12 +843,12 @@ f32 Math_SinFloat_2BFD3C(f32 x) {
 }
 
 void CreditsScreen_StartBatterMotion(u8 *arg0, int arg1, float arg2) {
-    *(float *)(arg0 + 0x55694) = arg2;
-    ((CreditsScreen *)arg0)->unk55680 = fn_1_B9BD0(arg0 + 0x533B0);
-    Anim_SetMotion(*(void **)(arg0 + 0x55680), FILE_env_credit, (s32)(*(void **)(arg0 + 0x55684 + arg1 * 4)), 0, 2);
-    Anim_SetMirrored(*(void **)(arg0 + 0x55680), 1);
-    Anim_UpdateBlend(*(void **)(arg0 + 0x55680), 0);
-    MenuBatterModel_PlaceBat(arg0 + 0x533B0);
+    *(float *)&((CreditsScreen *)arg0)->unk55694 = arg2;
+    ((CreditsScreen *)arg0)->unk55680 = fn_1_B9BD0(&((CreditsScreen *)arg0)->menuBatterModel);
+    Anim_SetMotion(*(void **)(arg0 + OFFSET_OF(CreditsScreen, unk55680)), FILE_env_credit, (s32)(*(void **)(arg0 + OFFSET_OF(CreditsScreen, unk55684) + arg1 * 4)), 0, 2);
+    Anim_SetMirrored(*(void **)(arg0 + OFFSET_OF(CreditsScreen, unk55680)), 1);
+    Anim_UpdateBlend(*(void **)(arg0 + OFFSET_OF(CreditsScreen, unk55680)), 0);
+    MenuBatterModel_PlaceBat(arg0 + OFFSET_OF(CreditsScreen, menuBatterModel));
 }
 
 void CreditsScreen_CalcCurvePoint(void *, f32, void *, void *, void *, void *, void *);
@@ -851,22 +858,22 @@ void CreditsScreen_MoveItemOnCurve(void *arg0, u8 *arg1, u8 *arg2) {
     f32 b[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
 
-    if (arg1[0xF67] == 0) {
-        *(f32 *)(arg1 + 0xE6C) = *(f32 *)(arg2 + 0xC);
-        *(f32 *)(arg1 + 0xE70) = *(f32 *)(arg2 + 0x10);
-        Math_CopyVec4_F118(arg1 + 0xE80, arg1 + 0x100);
-        Vec_Add(d, arg1 + 0x100, arg2 + 0x30);
-        Math_CopyVec4_F118(arg1 + 0xE90, d);
-        Math_CopyVec4_F118(arg1 + 0xEA0, arg2 + 0x40);
-        Math_CopyVec4_F118(arg1 + 0xEB0, arg2 + 0x50);
-        *(f32 *)(arg1 + 0xE0C) = 0.0f;
-        arg1[0xF67] = 1;
+    if (((CreditsItem *)arg1)->unkF67 == 0) {
+        *(f32 *)(arg1 + OFFSET_OF(CreditsItem, creditsCurveMove.unkC)) = *(f32 *)(arg2 + 0xC);
+        *(f32 *)(arg1 + OFFSET_OF(CreditsItem, creditsCurveMove.unk10)) = *(f32 *)(arg2 + 0x10);
+        Math_CopyVec4_F118(((CreditsItem *)arg1)->creditsCurveMove.obj20, &((CreditsItem *)arg1)->sprite.unk100);
+        Vec_Add(d, &((CreditsItem *)arg1)->sprite.unk100, arg2 + 0x30);
+        Math_CopyVec4_F118(((CreditsItem *)arg1)->creditsCurveMove.obj30, d);
+        Math_CopyVec4_F118(((CreditsItem *)arg1)->creditsCurveMove.obj40, arg2 + 0x40);
+        Math_CopyVec4_F118(((CreditsItem *)arg1)->creditsCurveMove.obj50, arg2 + 0x50);
+        ((CreditsItem *)arg1)->unkE0C = 0.0f;
+        ((CreditsItem *)arg1)->unkF67 = 1;
     }
-    *(f32 *)(arg1 + 0xE0C) = *(f32 *)(arg1 + 0xE0C) + *(f32 *)(arg1 + 0xE6C);
-    CreditsScreen_CalcCurvePoint(c, *(f32 *)(arg1 + 0xE0C), arg0, arg1 + 0xE80, arg1 + 0xE90, arg1 + 0xEA0, arg1 + 0xEB0);
-    Math_CopyVec4_F118(arg1 + 0x100, c);
-    Vec_Add(a, arg1 + 0x100, arg1 + 0xDF0);
-    Vec_Add(b, a, arg1 + 0xDB0);
+    ((CreditsItem *)arg1)->unkE0C = ((CreditsItem *)arg1)->unkE0C + *(f32 *)(arg1 + OFFSET_OF(CreditsItem, creditsCurveMove.unkC));
+    CreditsScreen_CalcCurvePoint(c, ((CreditsItem *)arg1)->unkE0C, arg0, ((CreditsItem *)arg1)->creditsCurveMove.obj20, ((CreditsItem *)arg1)->creditsCurveMove.obj30, ((CreditsItem *)arg1)->creditsCurveMove.obj40, ((CreditsItem *)arg1)->creditsCurveMove.obj50);
+    Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk100, c);
+    Vec_Add(a, &((CreditsItem *)arg1)->sprite.unk100, ((CreditsItem *)arg1)->objDF0);
+    Vec_Add(b, a, &((CreditsItem *)arg1)->unkDB0);
     Node3D_SetPosition(arg1, b);
 }
 
@@ -902,26 +909,26 @@ void CreditsScreen_MoveItemOnCircle(void *arg0, u8 *arg1, u8 *arg2) {
     f32 b[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
 
-    if (arg1[0xF67] == 0) {
-        *(f32 *)(arg1 + 0xECC) = *(f32 *)(arg2 + 0xC);
-        Math_CopyVec4_F118(arg1 + 0xEE0, arg2 + 0x20);
-        *(f32 *)(arg1 + 0xED0) = *(f32 *)(arg2 + 0x10);
-        Vec_Add(d, arg1 + 0x100, arg2 + 0x20);
-        Math_CopyVec4_F118(arg1 + 0xEF0, d);
-        *(f32 *)(arg1 + 0xE0C) = 0.0f;
-        arg1[0xF67] = 1;
+    if (((CreditsItem *)arg1)->unkF67 == 0) {
+        *(f32 *)(arg1 + OFFSET_OF(CreditsItem, creditsCircleMove.unkC)) = *(f32 *)(arg2 + 0xC);
+        Math_CopyVec4_F118(((CreditsItem *)arg1)->creditsCircleMove.obj20, arg2 + 0x20);
+        *(f32 *)(arg1 + OFFSET_OF(CreditsItem, creditsCircleMove.unk10)) = *(f32 *)(arg2 + 0x10);
+        Vec_Add(d, &((CreditsItem *)arg1)->sprite.unk100, arg2 + 0x20);
+        Math_CopyVec4_F118(((CreditsItem *)arg1)->creditsCircleMove.obj30, d);
+        ((CreditsItem *)arg1)->unkE0C = 0.0f;
+        ((CreditsItem *)arg1)->unkF67 = 1;
     }
     Math_ClearVec4(e);
-    Vec_Subtract(c, arg1 + 0x100, arg1 + 0xEF0);
+    Vec_Subtract(c, &((CreditsItem *)arg1)->sprite.unk100, ((CreditsItem *)arg1)->creditsCircleMove.obj30);
     Math_CopyVec4_F118(e, c);
     Math_CopyVec4_F118(e, Vec_NormalizeSelf(e));
-    Vec_ScaleSelf(e, *(f32 *)(arg1 + 0xED0));
-    *(f32 *)(arg1 + 0x100) = *(f32 *)(arg1 + 0x100) + e[1];
-    *(f32 *)(arg1 + 0x104) = *(f32 *)(arg1 + 0x104) + -e[0];
-    Vec_Add(a, arg1 + 0x100, arg1 + 0xDF0);
-    Vec_Add(b, a, arg1 + 0xDB0);
+    Vec_ScaleSelf(e, *(f32 *)(arg1 + OFFSET_OF(CreditsItem, creditsCircleMove.unk10)));
+    ((CreditsItem *)arg1)->sprite.unk100 = ((CreditsItem *)arg1)->sprite.unk100 + e[1];
+    ((CreditsItem *)arg1)->sprite.unk104 = ((CreditsItem *)arg1)->sprite.unk104 + -e[0];
+    Vec_Add(a, &((CreditsItem *)arg1)->sprite.unk100, ((CreditsItem *)arg1)->objDF0);
+    Vec_Add(b, a, &((CreditsItem *)arg1)->unkDB0);
     Node3D_SetPosition(arg1, b);
-    *(f32 *)(arg1 + 0xE0C) = *(f32 *)(arg1 + 0xE0C) + *(f32 *)(arg1 + 0xECC);
+    ((CreditsItem *)arg1)->unkE0C = ((CreditsItem *)arg1)->unkE0C + *(f32 *)(arg1 + OFFSET_OF(CreditsItem, creditsCircleMove.unkC));
 }
 
 void CreditsScreen_BlendPoints(void *, void *, f32, void *, void *);
@@ -931,21 +938,21 @@ void CreditsScreen_MoveItemOnLine(void *arg0, u8 *arg1, u8 *arg2) {
     f32 b[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
 
-    if (arg1[0xF67] == 0) {
-        *(f32 *)(arg1 + 0xF0C) = *(f32 *)(arg2 + 0xC);
-        Math_CopyVec4_F118(arg1 + 0xF20, arg1 + 0x100);
-        Math_CopyVec4_F118(arg1 + 0xF40, arg2 + 0x40);
-        Vec_Add(d, arg1 + 0x100, arg1 + 0xF40);
-        Math_CopyVec4_F118(arg1 + 0xF30, d);
-        *(f32 *)(arg1 + 0xF10) = *(f32 *)(arg2 + 0x10);
-        *(f32 *)(arg1 + 0xE0C) = 0.0f;
-        arg1[0xF67] = 1;
+    if (((CreditsItem *)arg1)->unkF67 == 0) {
+        *(f32 *)(arg1 + OFFSET_OF(CreditsItem, creditsLineMove.unkC)) = *(f32 *)(arg2 + 0xC);
+        Math_CopyVec4_F118(((CreditsItem *)arg1)->creditsLineMove.obj20, &((CreditsItem *)arg1)->sprite.unk100);
+        Math_CopyVec4_F118(((CreditsItem *)arg1)->creditsLineMove.obj40, arg2 + 0x40);
+        Vec_Add(d, &((CreditsItem *)arg1)->sprite.unk100, ((CreditsItem *)arg1)->creditsLineMove.obj40);
+        Math_CopyVec4_F118(((CreditsItem *)arg1)->creditsLineMove.obj30, d);
+        *(f32 *)(arg1 + OFFSET_OF(CreditsItem, creditsLineMove.unk10)) = *(f32 *)(arg2 + 0x10);
+        ((CreditsItem *)arg1)->unkE0C = 0.0f;
+        ((CreditsItem *)arg1)->unkF67 = 1;
     }
-    *(f32 *)(arg1 + 0xE0C) = *(f32 *)(arg1 + 0xE0C) + *(f32 *)(arg1 + 0xF0C);
-    CreditsScreen_BlendPoints(c, arg0, *(f32 *)(arg1 + 0xE0C), arg1 + 0xF20, arg1 + 0xF30);
-    Math_CopyVec4_F118(arg1 + 0x100, c);
-    Vec_Add(a, arg1 + 0x100, arg1 + 0xDF0);
-    Vec_Add(b, a, arg1 + 0xDB0);
+    ((CreditsItem *)arg1)->unkE0C = ((CreditsItem *)arg1)->unkE0C + *(f32 *)(arg1 + OFFSET_OF(CreditsItem, creditsLineMove.unkC));
+    CreditsScreen_BlendPoints(c, arg0, ((CreditsItem *)arg1)->unkE0C, ((CreditsItem *)arg1)->creditsLineMove.obj20, ((CreditsItem *)arg1)->creditsLineMove.obj30);
+    Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk100, c);
+    Vec_Add(a, &((CreditsItem *)arg1)->sprite.unk100, ((CreditsItem *)arg1)->objDF0);
+    Vec_Add(b, a, &((CreditsItem *)arg1)->unkDB0);
     Node3D_SetPosition(arg1, b);
 }
 
@@ -970,14 +977,14 @@ void CreditsScreen_HoldItem(void *arg0, u8 *arg1, u8 *arg2) {
     f32 b[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
 
-    if (arg1[0xF67] == 0) {
-        *(f32 *)(arg1 + 0xE0C) = 0.0f;
-        arg1[0xF67] = 1;
-        *(f32 *)(arg1 + 0xE4C) = *(f32 *)(arg2 + 0xC);
+    if (((CreditsItem *)arg1)->unkF67 == 0) {
+        ((CreditsItem *)arg1)->unkE0C = 0.0f;
+        ((CreditsItem *)arg1)->unkF67 = 1;
+        ((CreditsItem *)arg1)->unkE4C = *(f32 *)(arg2 + 0xC);
     }
-    *(f32 *)(arg1 + 0xE0C) = *(f32 *)(arg1 + 0xE0C) + *(f32 *)(arg1 + 0xE4C);
-    Vec_Add(a, arg1 + 0x100, arg1 + 0xDF0);
-    Vec_Add(b, a, arg1 + 0xDB0);
+    ((CreditsItem *)arg1)->unkE0C = ((CreditsItem *)arg1)->unkE0C + ((CreditsItem *)arg1)->unkE4C;
+    Vec_Add(a, &((CreditsItem *)arg1)->sprite.unk100, ((CreditsItem *)arg1)->objDF0);
+    Vec_Add(b, a, &((CreditsItem *)arg1)->unkDB0);
     Node3D_SetPosition(arg1, b);
 }
 
@@ -986,16 +993,16 @@ extern "C" void Node3D_SetScale(void *, void *);
 extern "C" void CreditsScreen_PutItem(void *arg0, u8 *arg1, u8 *arg2) {
     u8 *p;
     s32 i;
-    Math_CopyVec4_F118(arg1 + 0x100, arg2 + 0x20);
-    Vec_AddSelf(arg1 + 0x100, arg1 + 0xDE0);
-    Node3D_SetPosition(arg1, (f32 *)(arg1 + 0x100));
-    *(f32 *)(arg1 + 0xE0C) = 1.0f;
-    if (*(u8 *)(arg1 + 0xF63) != 0) {
-        p = arg1 + 0x230;
+    Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk100, arg2 + 0x20);
+    Vec_AddSelf(arg1 + OFFSET_OF(CreditsItem, sprite.unk100), &((CreditsItem *)arg1)->unkDE0);
+    Node3D_SetPosition(arg1, (f32 *)(arg1 + OFFSET_OF(CreditsItem, sprite.unk100)));
+    ((CreditsItem *)arg1)->unkE0C = 1.0f;
+    if (((CreditsItem *)arg1)->unkF63 != 0) {
+        p = (u8 *)((CreditsItem *)arg1)->node230;
         for (i = 0; i < 12; i++) {
-            Node3D_SetPosition(p, (f32 *)(arg1 + 0x100));
-            Node3D_SetRotation(p, arg1 + 0x120);
-            Node3D_SetScale(p, arg1 + 0x130);
+            Node3D_SetPosition(p, (f32 *)(arg1 + OFFSET_OF(CreditsItem, sprite.unk100)));
+            Node3D_SetRotation(p, arg1 + OFFSET_OF(CreditsItem, sprite.unk120));
+            Node3D_SetScale(p, arg1 + OFFSET_OF(CreditsItem, sprite.unk130));
             ((VObj2B485C *)p)->vf10(1);
             p += 0xF0;
         }
@@ -1017,11 +1024,11 @@ extern "C" void CreditsScreen_StartItemEffect(void *arg0, u8 *arg1, u8 *arg2) {
     f32 e2[4] __attribute__((aligned(16)));
     u32 i;
 
-    switch (M2C_FIELD(arg1, u32 *, 0xF54)) {
+    switch (((CreditsItem *)arg1)->unkF54) {
     case 0:
         break;
     case 6:
-        M2C_FIELD(arg1, s32 *, 0xE10) = 35;
+        ((CreditsItem *)arg1)->unkE10 = 35;
         break;
     case 3:
         fn_1_2B9FB0(arg0, 0, arg1);
@@ -1029,87 +1036,87 @@ extern "C" void CreditsScreen_StartItemEffect(void *arg0, u8 *arg1, u8 *arg2) {
     case 1:
     case 4:
     case 5:
-        M2C_FIELD(arg1, f32 *, 0xE00) = 0.7f;
+        ((CreditsItem *)arg1)->unkE00 = 0.7f;
         break;
     case 15:
     case 16:
     case 17:
-        M2C_FIELD(arg1, f32 *, 0xE00) = 3.5f;
+        ((CreditsItem *)arg1)->unkE00 = 3.5f;
         break;
     case 7:
-        M2C_FIELD(arg1, f32 *, 0xE00) = 4.0f;
+        ((CreditsItem *)arg1)->unkE00 = 4.0f;
         Vec_Scale2(a1, arg2 + 0x160, 0.75f);
-        Math_CopyVec4_F118(arg1 + 0x110, a1);
-        if (M2C_FIELD(arg1, s32 *, 0xE24) & 1) {
-            M2C_FIELD(arg1, f32 *, 0x110) *= -1.0f;
+        Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk110, a1);
+        if (((CreditsItem *)arg1)->unkE24 & 1) {
+            ((CreditsItem *)arg1)->sprite.unk110 *= -1.0f;
         }
-        M2C_FIELD(arg1, f32 *, 0x114) += 7.0f;
-        M2C_FIELD(arg1, f32 *, 0x118) = -15.0f;
-        arg1[0xF61] = 0;
-        Math_CopyVec4_F118(arg1 + 0xDC0, Math_SetVec4(a2, 0.3f, 0.45f, 0.6f));
+        ((CreditsItem *)arg1)->sprite.unk114 += 7.0f;
+        ((CreditsItem *)arg1)->sprite.unk118 = -15.0f;
+        ((CreditsItem *)arg1)->unkF61 = 0;
+        Math_CopyVec4_F118(&((CreditsItem *)arg1)->unkDC0, Math_SetVec4(a2, 0.3f, 0.45f, 0.6f));
         break;
     case 8:
-        M2C_FIELD(arg1, f32 *, 0xE00) = 4.0f;
+        ((CreditsItem *)arg1)->unkE00 = 4.0f;
         Vec_Scale2(b1, arg2 + 0x160, 0.75f);
-        Math_CopyVec4_F118(arg1 + 0x110, b1);
-        if (M2C_FIELD(arg1, s32 *, 0xE24) & 1) {
-            M2C_FIELD(arg1, f32 *, 0x110) *= -1.0f;
+        Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk110, b1);
+        if (((CreditsItem *)arg1)->unkE24 & 1) {
+            ((CreditsItem *)arg1)->sprite.unk110 *= -1.0f;
         }
-        M2C_FIELD(arg1, f32 *, 0x114) += 7.0f;
-        M2C_FIELD(arg1, f32 *, 0x118) = -30.0f;
-        arg1[0xF61] = 0;
+        ((CreditsItem *)arg1)->sprite.unk114 += 7.0f;
+        ((CreditsItem *)arg1)->sprite.unk118 = -30.0f;
+        ((CreditsItem *)arg1)->unkF61 = 0;
         if (M2C_FIELD(arg2, f32 *, 0x164) > 0.0f) {
-            Math_CopyVec4_F118(arg1 + 0xDC0, Math_SetVec4(b2, 0.0f, 0.0f, 0.65f));
+            Math_CopyVec4_F118(&((CreditsItem *)arg1)->unkDC0, Math_SetVec4(b2, 0.0f, 0.0f, 0.65f));
         } else {
-            Math_CopyVec4_F118(arg1 + 0xDC0, Math_SetVec4(b3, 0.0f, 0.0f, -0.65f));
+            Math_CopyVec4_F118(&((CreditsItem *)arg1)->unkDC0, Math_SetVec4(b3, 0.0f, 0.0f, -0.65f));
         }
         break;
     case 9:
         Sound_PlayEffect(Engine_GetSound(), 0x2061);
-        M2C_FIELD(arg1, f32 *, 0xE00) = 4.0f;
+        ((CreditsItem *)arg1)->unkE00 = 4.0f;
         Vec_Scale2(c1, arg2 + 0x160, 0.75f);
-        Math_CopyVec4_F118(arg1 + 0x110, c1);
-        M2C_FIELD(arg1, f32 *, 0x110) *= -1.0f;
-        M2C_FIELD(arg1, f32 *, 0x114) *= -1.0f;
-        M2C_FIELD(arg1, f32 *, 0x114) -= 7.0f;
-        M2C_FIELD(arg1, f32 *, 0x118) = -30.0f;
-        arg1[0xF61] = 0;
-        Math_CopyVec4_F118(arg1 + 0xDC0, Math_SetVec4(c2, 0.0f, 0.0f, 0.0f));
+        Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk110, c1);
+        ((CreditsItem *)arg1)->sprite.unk110 *= -1.0f;
+        ((CreditsItem *)arg1)->sprite.unk114 *= -1.0f;
+        ((CreditsItem *)arg1)->sprite.unk114 -= 7.0f;
+        ((CreditsItem *)arg1)->sprite.unk118 = -30.0f;
+        ((CreditsItem *)arg1)->unkF61 = 0;
+        Math_CopyVec4_F118(&((CreditsItem *)arg1)->unkDC0, Math_SetVec4(c2, 0.0f, 0.0f, 0.0f));
         break;
     case 10:
         Sound_PlayEffect(Engine_GetSound(), 0x2062);
-        M2C_FIELD(arg1, f32 *, 0xE00) = 4.0f;
-        Math_CopyVec4_F118(arg1 + 0x110, arg2 + 0x160);
-        M2C_FIELD(arg1, f32 *, 0x118) = -20.0f;
-        Math_CopyVec4_F118(arg1 + 0xDC0, Math_SetVec4(d1, 0.0f, 0.0f, 0.0f));
-        arg1[0xF61] = 0;
+        ((CreditsItem *)arg1)->unkE00 = 4.0f;
+        Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk110, arg2 + 0x160);
+        ((CreditsItem *)arg1)->sprite.unk118 = -20.0f;
+        Math_CopyVec4_F118(&((CreditsItem *)arg1)->unkDC0, Math_SetVec4(d1, 0.0f, 0.0f, 0.0f));
+        ((CreditsItem *)arg1)->unkF61 = 0;
         break;
     case 11:
         Vec_Add(e1, arg2 + 0x160, Math_SetVec4(e2, 0.0f, 20.0f, 0.0f));
-        Math_CopyVec4_F118(arg1 + 0x110, e1);
-        if (M2C_FIELD(arg1, s32 *, 0xE24) & 1) {
-            M2C_FIELD(arg1, f32 *, 0x110) *= -1.0f;
+        Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk110, e1);
+        if (((CreditsItem *)arg1)->unkE24 & 1) {
+            ((CreditsItem *)arg1)->sprite.unk110 *= -1.0f;
         }
-        M2C_FIELD(arg1, f32 *, 0x118) = -60.0f;
-        arg1[0xF61] = 0;
+        ((CreditsItem *)arg1)->sprite.unk118 = -60.0f;
+        ((CreditsItem *)arg1)->unkF61 = 0;
         break;
     case 12:
-        arg1[0xF62] = 1;
-        M2C_FIELD(arg1, s32 *, 0xE10) = 35;
+        ((CreditsItem *)arg1)->unkF62 = 1;
+        ((CreditsItem *)arg1)->unkE10 = 35;
         break;
     case 13:
-        arg1[0xF61] = 0;
-        M2C_FIELD(arg1, s32 *, 0xE18) = 128;
+        ((CreditsItem *)arg1)->unkF61 = 0;
+        ((CreditsItem *)arg1)->unkE18 = 128;
         break;
     case 14:
-        arg1[0xF61] = 0;
-        M2C_FIELD(arg1, s32 *, 0xE18) = 0;
+        ((CreditsItem *)arg1)->unkF61 = 0;
+        ((CreditsItem *)arg1)->unkE18 = 0;
         break;
     case 2:
         for (i = 0; i < 30; i++) {
             u8 *p = CreditsScreen_FindFreeModel((u8 *)arg0);
             if (p != 0) {
-                Math_CopyVec4_F118(p + 0x140, arg1 + 0x100);
+                Math_CopyVec4_F118(p + 0x140, &((CreditsItem *)arg1)->sprite.unk100);
                 M2C_FIELD(p, f32 *, 0x160) = Random_GetFloatRange_800195E4(-5.0f, 5.0f);
                 M2C_FIELD(p, f32 *, 0x164) = Random_GetFloatRange_800195E4(0.0f, 10.0f);
                 M2C_FIELD(p, f32 *, 0x168) = Random_GetFloatRange_800195E4(0.0f, 20.0f);
@@ -1122,11 +1129,11 @@ extern "C" void CreditsScreen_StartItemEffect(void *arg0, u8 *arg1, u8 *arg2) {
         }
         break;
     }
-    if (M2C_FIELD(arg1, s32 *, 0xE2C) != 7) {
+    if (((CreditsItem *)arg1)->unkE2C != 7) {
         fn_1_2B9FB0(arg0, 0, arg1);
         fn_1_2B9FB0(arg0, 3, arg1);
-        if (M2C_FIELD(arg1, s32 *, 0xE2C) != 8) {
-            fn_1_2B9FB0(arg0, M2C_FIELD(arg1, s32 *, 0xE2C), arg1);
+        if (((CreditsItem *)arg1)->unkE2C != 8) {
+            fn_1_2B9FB0(arg0, ((CreditsItem *)arg1)->unkE2C, arg1);
         }
     }
 }
@@ -1145,13 +1152,13 @@ extern "C" void CreditsScreen_FlattenItem(void *, u8 *);
 extern "C" void CreditsScreen_EndItem(void *, void *);
 extern "C" void CreditsScreen_SwellItem(void *, u8 *);
 extern "C" void CreditsScreen_UpdateItemEffect(void *arg0, u8 *arg1, u32 arg2) {
-    if (arg1[0xF65] != 0) {
+    if (((CreditsItem *)arg1)->unkF65 != 0) {
         CreditsScreen_PulseItem(arg0, arg1);
     }
-    if (arg1[0xF64] != 0) {
+    if (((CreditsItem *)arg1)->unkF64 != 0) {
         CreditsScreen_SquashItem(arg0, arg1);
     }
-    if (arg1[0xF62] != 0) {
+    if (((CreditsItem *)arg1)->unkF62 != 0) {
         switch (arg2) {
         case 6:
             CreditsScreen_SquashItem(arg0, arg1);
@@ -1200,17 +1207,17 @@ extern "C" void CreditsScreen_PulseItem(void *arg0, u8 *arg1) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     f32 c[4] __attribute__((aligned(16)));
-    s32 n = *(s32 *)(arg1 + 0xE14) + 1;
-    *(s32 *)(arg1 + 0xE14) = n;
+    s32 n = ((CreditsItem *)arg1)->unkE14 + 1;
+    ((CreditsItem *)arg1)->unkE14 = n;
     if (n < 0x60) {
         if (n % 16 / 8 == 0) {
-            Math_CopyVec4_F118(arg1 + 0x130, Math_SetVec4(a, 1.0f, 1.0f, 1.0f));
+            Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk130, Math_SetVec4(a, 1.0f, 1.0f, 1.0f));
         } else {
-            Math_CopyVec4_F118(arg1 + 0x130, Math_SetVec4(b, 1.2f, 1.2f, 1.0f));
+            Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk130, Math_SetVec4(b, 1.2f, 1.2f, 1.0f));
         }
     } else {
-        Math_CopyVec4_F118(arg1 + 0x130, Math_SetVec4(c, 1.0f, 1.0f, 1.0f));
-        arg1[0xF65] = 0;
+        Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk130, Math_SetVec4(c, 1.0f, 1.0f, 1.0f));
+        ((CreditsItem *)arg1)->unkF65 = 0;
     }
 }
 
@@ -1221,26 +1228,26 @@ void CreditsScreen_SquashItem(void *arg0, u8 *arg1) {
     f32 t;
     s32 n;
 
-    M2C_FIELD(arg1, f32 *, 0xDB0) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0xDB4) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0xDB8) = 0.0f;
-    n = --M2C_FIELD(arg1, s32 *, 0xE10);
+    ((CreditsItem *)arg1)->unkDB0 = 0.0f;
+    ((CreditsItem *)arg1)->unkDB4 = 0.0f;
+    ((CreditsItem *)arg1)->unkDB8 = 0.0f;
+    n = --((CreditsItem *)arg1)->unkE10;
     if (n >= 26) {
         t = 3.1415927f * (35.0f - (f32)n) / 9.0f;
-        M2C_FIELD(arg1, f32 *, 0x130) = 1.0f + Math_SinFloat(t);
-        M2C_FIELD(arg1, f32 *, 0x134) = 0.5f + fn_1_18A9D0(0.5f * Math_CosFloat(t));
-        M2C_FIELD(arg1, f32 *, 0x138) = 1.0f;
+        ((CreditsItem *)arg1)->sprite.unk130 = 1.0f + Math_SinFloat(t);
+        ((CreditsItem *)arg1)->unk134 = 0.5f + fn_1_18A9D0(0.5f * Math_CosFloat(t));
+        ((CreditsItem *)arg1)->unk138 = 1.0f;
     } else if (n >= 16) {
         t = 3.1415927f * (25.0f - (f32)n) / 9.0f;
-        M2C_FIELD(arg1, f32 *, 0x130) = 0.5f + fn_1_18A9D0(0.5f * Math_CosFloat(t));
-        M2C_FIELD(arg1, f32 *, 0x134) = 1.0f + Math_SinFloat(t);
-        M2C_FIELD(arg1, f32 *, 0x138) = 1.0f;
+        ((CreditsItem *)arg1)->sprite.unk130 = 0.5f + fn_1_18A9D0(0.5f * Math_CosFloat(t));
+        ((CreditsItem *)arg1)->unk134 = 1.0f + Math_SinFloat(t);
+        ((CreditsItem *)arg1)->unk138 = 1.0f;
     } else if (n <= 0) {
-        M2C_FIELD(arg1, f32 *, 0xDB0) = 0.0f;
-        arg1[0xF64] = 0;
-        Math_CopyVec4_F118(arg1 + 0x130, Math_SetVec4(c, 1.0f, 1.0f, 1.0f));
+        ((CreditsItem *)arg1)->unkDB0 = 0.0f;
+        ((CreditsItem *)arg1)->unkF64 = 0;
+        Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk130, Math_SetVec4(c, 1.0f, 1.0f, 1.0f));
     }
-    Node3D_SetScale(arg1, arg1 + 0x130);
+    Node3D_SetScale(arg1, &((CreditsItem *)arg1)->sprite.unk130);
 }
 #pragma fp_contract reset
 
@@ -1265,8 +1272,8 @@ void CreditsScreen_BounceItemAway(void *arg0, u8 *arg1) {
             p->rot[2] -= 3.1415927f;
         }
     }
-    Vec_Add(a, p->pos, arg1 + 0xDF0);
-    Vec_Add(b, a, arg1 + 0xDB0);
+    Vec_Add(a, p->pos, ((CreditsItem *)arg1)->objDF0);
+    Vec_Add(b, a, &((CreditsItem *)arg1)->unkDB0);
     Node3D_SetPosition(p, b);
     Node3D_SetRotation(p, p->rot);
 }
@@ -1290,53 +1297,53 @@ void CreditsScreen_DropItemFlat(void *arg0, u8 *arg1) {
     f32 a[4] __attribute__((aligned(16)));
     f32 t;
 
-    if (M2C_FIELD(arg1, f32 *, 0x104) - 0.04f * M2C_FIELD(arg1, f32 *, 0x108) < -20.0f) {
-        if (fn_1_18A9D0(M2C_FIELD(arg1, f32 *, 0x114)) > 3.0f) {
+    if (((CreditsItem *)arg1)->sprite.unk104 - 0.04f * ((CreditsItem *)arg1)->sprite.unk108 < -20.0f) {
+        if (fn_1_18A9D0(((CreditsItem *)arg1)->sprite.unk114) > 3.0f) {
             Sound_PlayEffect(Engine_GetSound(), 0x205F);
         }
-        Vec_ScaleSelf(arg1 + 0xDC0, -0.8f);
-        if (Vec_GetLength(arg1 + 0xDC0) < 0.2f) {
-            Math_CopyVec4_F118(arg1 + 0x110, Math_SetVec4(d, 0.0f, 0.0f, 0.0f));
-            M2C_FIELD(arg1, f32 *, 0x120) = 1.4922565f;
-            M2C_FIELD(arg1, f32 *, 0x128) = 0.0f;
-            t = fn_1_18A9D0(M2C_FIELD(arg1, f32 *, 0xDC0));
+        Vec_ScaleSelf(&((CreditsItem *)arg1)->unkDC0, -0.8f);
+        if (Vec_GetLength(&((CreditsItem *)arg1)->unkDC0) < 0.2f) {
+            Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk110, Math_SetVec4(d, 0.0f, 0.0f, 0.0f));
+            ((CreditsItem *)arg1)->sprite.unk120 = 1.4922565f;
+            ((CreditsItem *)arg1)->sprite.unk128 = 0.0f;
+            t = fn_1_18A9D0(((CreditsItem *)arg1)->unkDC0);
             if (t < 0.1f) {
                 t = 0.1f;
             }
-            if (M2C_FIELD(arg1, f32 *, 0x124) > 0.0f) {
-                if (M2C_FIELD(arg1, f32 *, 0x124) > 3.1415927f * t) {
-                    M2C_FIELD(arg1, f32 *, 0x124) = 3.1415927f * t;
+            if (((CreditsItem *)arg1)->sprite.unk124 > 0.0f) {
+                if (((CreditsItem *)arg1)->sprite.unk124 > 3.1415927f * t) {
+                    ((CreditsItem *)arg1)->sprite.unk124 = 3.1415927f * t;
                 }
-                if (M2C_FIELD(arg1, f32 *, 0x124) < 3.1415927f * (1.0f - t)) {
-                    M2C_FIELD(arg1, f32 *, 0x124) = 3.1415927f * (1.0f - t);
+                if (((CreditsItem *)arg1)->sprite.unk124 < 3.1415927f * (1.0f - t)) {
+                    ((CreditsItem *)arg1)->sprite.unk124 = 3.1415927f * (1.0f - t);
                 }
             } else {
-                if (M2C_FIELD(arg1, f32 *, 0x124) < -3.1415927f * t) {
-                    M2C_FIELD(arg1, f32 *, 0x124) = -3.1415927f * t;
+                if (((CreditsItem *)arg1)->sprite.unk124 < -3.1415927f * t) {
+                    ((CreditsItem *)arg1)->sprite.unk124 = -3.1415927f * t;
                 }
-                if (M2C_FIELD(arg1, f32 *, 0x124) > -3.1415927f * (1.0f - t)) {
-                    M2C_FIELD(arg1, f32 *, 0x124) = -3.1415927f * (1.0f - t);
+                if (((CreditsItem *)arg1)->sprite.unk124 > -3.1415927f * (1.0f - t)) {
+                    ((CreditsItem *)arg1)->sprite.unk124 = -3.1415927f * (1.0f - t);
                 }
             }
-            M2C_FIELD(arg1, f32 *, 0xE00) -= 0.05f;
-            if (M2C_FIELD(arg1, f32 *, 0xE00) <= 0.0f) {
+            ((CreditsItem *)arg1)->unkE00 -= 0.05f;
+            if (((CreditsItem *)arg1)->unkE00 <= 0.0f) {
                 CreditsScreen_RemoveItem(arg0, arg1);
                 return;
             }
-            Screen_SetQuadAlpha(*(void **)(arg1 + 0xF0), M2C_FIELD(arg1, f32 *, 0xE00));
+            Screen_SetQuadAlpha(((CreditsItem *)arg1)->sprite.unkF0, ((CreditsItem *)arg1)->unkE00);
         } else {
-            M2C_FIELD(arg1, f32 *, 0x114) *= -0.3f;
-            M2C_FIELD(arg1, f32 *, 0x104) = -20.0f + 0.04f * M2C_FIELD(arg1, f32 *, 0x108);
+            ((CreditsItem *)arg1)->sprite.unk114 *= -0.3f;
+            ((CreditsItem *)arg1)->sprite.unk104 = -20.0f + 0.04f * ((CreditsItem *)arg1)->sprite.unk108;
         }
     } else {
-        Vec_AddSelf(arg1 + 0x100, arg1 + 0x110);
-        Vec_AddSelf(arg1 + 0x110, Math_SetVec4(c, 0.0f, -0.48f, 0.0f));
+        Vec_AddSelf(&((CreditsItem *)arg1)->sprite.unk100, &((CreditsItem *)arg1)->sprite.unk110);
+        Vec_AddSelf(&((CreditsItem *)arg1)->sprite.unk110, Math_SetVec4(c, 0.0f, -0.48f, 0.0f));
         TURN_2C0DC4(arg1)
     }
-    Vec_Add(a, arg1 + 0x100, arg1 + 0xDF0);
-    Vec_Add(b, a, arg1 + 0xDB0);
+    Vec_Add(a, &((CreditsItem *)arg1)->sprite.unk100, ((CreditsItem *)arg1)->objDF0);
+    Vec_Add(b, a, &((CreditsItem *)arg1)->unkDB0);
     Node3D_SetPosition(arg1, b);
-    Node3D_SetRotation(arg1, arg1 + 0x120);
+    Node3D_SetRotation(arg1, &((CreditsItem *)arg1)->sprite.unk120);
 }
 #pragma fp_contract reset
 #pragma fp_contract off
@@ -1346,49 +1353,49 @@ void CreditsScreen_DropItemOnEdge(void *arg0, u8 *arg1) {
     f32 b[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
 
-    if (M2C_FIELD(arg1, f32 *, 0x104) - 0.04f * M2C_FIELD(arg1, f32 *, 0x108) < -20.0f) {
-        if (fn_1_18A9D0(M2C_FIELD(arg1, f32 *, 0x114)) > 0.0f) {
+    if (((CreditsItem *)arg1)->sprite.unk104 - 0.04f * ((CreditsItem *)arg1)->sprite.unk108 < -20.0f) {
+        if (fn_1_18A9D0(((CreditsItem *)arg1)->sprite.unk114) > 0.0f) {
             Sound_PlayEffect(Engine_GetSound(), 0x2060);
         }
-        Math_CopyVec4_F118(arg1 + 0x110, Math_SetVec4(d, 0.0f, 0.0f, 0.0f));
-        M2C_FIELD(arg1, f32 *, 0x120) = 0.0f;
-        M2C_FIELD(arg1, f32 *, 0x124) = 0.0f;
-        if (M2C_FIELD(arg1, f32 *, 0xDC8) > 0.0f) {
-            if (M2C_FIELD(arg1, f32 *, 0x128) < 1.2566371f) {
-                M2C_FIELD(arg1, f32 *, 0x128) = 1.2566371f;
+        Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk110, Math_SetVec4(d, 0.0f, 0.0f, 0.0f));
+        ((CreditsItem *)arg1)->sprite.unk120 = 0.0f;
+        ((CreditsItem *)arg1)->sprite.unk124 = 0.0f;
+        if (((CreditsItem *)arg1)->unkDC8 > 0.0f) {
+            if (((CreditsItem *)arg1)->sprite.unk128 < 1.2566371f) {
+                ((CreditsItem *)arg1)->sprite.unk128 = 1.2566371f;
             }
-            if (M2C_FIELD(arg1, f32 *, 0x128) > 1.4137167f) {
-                M2C_FIELD(arg1, f32 *, 0x128) = 1.4137167f;
+            if (((CreditsItem *)arg1)->sprite.unk128 > 1.4137167f) {
+                ((CreditsItem *)arg1)->sprite.unk128 = 1.4137167f;
             }
         } else {
-            if (M2C_FIELD(arg1, f32 *, 0x128) < 1.7278761f) {
-                M2C_FIELD(arg1, f32 *, 0x128) = 1.7278761f;
+            if (((CreditsItem *)arg1)->sprite.unk128 < 1.7278761f) {
+                ((CreditsItem *)arg1)->sprite.unk128 = 1.7278761f;
             }
-            if (M2C_FIELD(arg1, f32 *, 0x128) > 1.8849558f) {
-                M2C_FIELD(arg1, f32 *, 0x128) = 1.8849558f;
+            if (((CreditsItem *)arg1)->sprite.unk128 > 1.8849558f) {
+                ((CreditsItem *)arg1)->sprite.unk128 = 1.8849558f;
             }
         }
-        M2C_FIELD(arg1, f32 *, 0xE00) -= 0.05f;
-        if (M2C_FIELD(arg1, f32 *, 0xE00) <= 0.0f) {
+        ((CreditsItem *)arg1)->unkE00 -= 0.05f;
+        if (((CreditsItem *)arg1)->unkE00 <= 0.0f) {
             CreditsScreen_RemoveItem(arg0, arg1);
             return;
         }
-        if (M2C_FIELD(arg1, f32 *, 0xE00) > 1.0f) {
-            Screen_SetQuadAlpha(*(void **)(arg1 + 0xF0), 1.0f);
-        } else if (M2C_FIELD(arg1, f32 *, 0xE00) > 0.0f) {
-            Screen_SetQuadAlpha(*(void **)(arg1 + 0xF0), M2C_FIELD(arg1, f32 *, 0xE00));
+        if (((CreditsItem *)arg1)->unkE00 > 1.0f) {
+            Screen_SetQuadAlpha(((CreditsItem *)arg1)->sprite.unkF0, 1.0f);
+        } else if (((CreditsItem *)arg1)->unkE00 > 0.0f) {
+            Screen_SetQuadAlpha(((CreditsItem *)arg1)->sprite.unkF0, ((CreditsItem *)arg1)->unkE00);
         } else {
-            Screen_SetQuadAlpha(*(void **)(arg1 + 0xF0), 0.0f);
+            Screen_SetQuadAlpha(((CreditsItem *)arg1)->sprite.unkF0, 0.0f);
         }
     } else {
-        Vec_AddSelf(arg1 + 0x100, arg1 + 0x110);
-        Vec_AddSelf(arg1 + 0x110, Math_SetVec4(c, 0.0f, -0.48f, 0.0f));
+        Vec_AddSelf(&((CreditsItem *)arg1)->sprite.unk100, &((CreditsItem *)arg1)->sprite.unk110);
+        Vec_AddSelf(&((CreditsItem *)arg1)->sprite.unk110, Math_SetVec4(c, 0.0f, -0.48f, 0.0f));
         TURN_2C0DC4(arg1)
     }
-    Vec_Add(a, arg1 + 0x100, arg1 + 0xDF0);
-    Vec_Add(b, a, arg1 + 0xDB0);
+    Vec_Add(a, &((CreditsItem *)arg1)->sprite.unk100, ((CreditsItem *)arg1)->objDF0);
+    Vec_Add(b, a, &((CreditsItem *)arg1)->unkDB0);
     Node3D_SetPosition(arg1, b);
-    Node3D_SetRotation(arg1, arg1 + 0x120);
+    Node3D_SetRotation(arg1, &((CreditsItem *)arg1)->sprite.unk120);
 }
 #pragma fp_contract reset
 
@@ -1397,23 +1404,23 @@ void CreditsScreen_FlyItemUp(void *arg0, u8 *arg1) {
     f32 b[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
 
-    Vec_AddSelf(arg1 + 0x100, arg1 + 0x110);
-    Vec_SubtractSelf(arg1 + 0x110, Math_SetVec4(c, 0.0f, -0.48f, 0.0f));
-    M2C_FIELD(arg1, f32 *, 0x128) += 0.05f;
-    if (M2C_FIELD(arg1, f32 *, 0x128) > 1.5707964f) {
-        M2C_FIELD(arg1, f32 *, 0x128) = 1.5707964f;
+    Vec_AddSelf(&((CreditsItem *)arg1)->sprite.unk100, &((CreditsItem *)arg1)->sprite.unk110);
+    Vec_SubtractSelf(&((CreditsItem *)arg1)->sprite.unk110, Math_SetVec4(c, 0.0f, -0.48f, 0.0f));
+    ((CreditsItem *)arg1)->sprite.unk128 += 0.05f;
+    if (((CreditsItem *)arg1)->sprite.unk128 > 1.5707964f) {
+        ((CreditsItem *)arg1)->sprite.unk128 = 1.5707964f;
     }
-    if (M2C_FIELD(arg1, f32 *, 0x128) > 3.1415927f) {
-        M2C_FIELD(arg1, f32 *, 0x128) -= 3.1415927f;
+    if (((CreditsItem *)arg1)->sprite.unk128 > 3.1415927f) {
+        ((CreditsItem *)arg1)->sprite.unk128 -= 3.1415927f;
     }
-    if (M2C_FIELD(arg1, f32 *, 0x128) < -3.1415927f) {
-        M2C_FIELD(arg1, f32 *, 0x128) += 3.1415927f;
+    if (((CreditsItem *)arg1)->sprite.unk128 < -3.1415927f) {
+        ((CreditsItem *)arg1)->sprite.unk128 += 3.1415927f;
     }
-    Vec_Add(a, arg1 + 0x100, arg1 + 0xDF0);
-    Vec_Add(b, a, arg1 + 0xDB0);
+    Vec_Add(a, &((CreditsItem *)arg1)->sprite.unk100, ((CreditsItem *)arg1)->objDF0);
+    Vec_Add(b, a, &((CreditsItem *)arg1)->unkDB0);
     Node3D_SetPosition(arg1, b);
-    Node3D_SetRotation(arg1, arg1 + 0x120);
-    if (M2C_FIELD(arg1, f32 *, 0x104) > 1000.0f) {
+    Node3D_SetRotation(arg1, &((CreditsItem *)arg1)->sprite.unk120);
+    if (((CreditsItem *)arg1)->sprite.unk104 > 1000.0f) {
         CreditsScreen_RemoveItem(arg0, arg1);
     }
 }
@@ -1423,23 +1430,23 @@ void CreditsScreen_FlyItemUp_2C1474(void *arg0, u8 *arg1) {
     f32 b[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
 
-    Vec_AddSelf(arg1 + 0x100, arg1 + 0x110);
-    Vec_SubtractSelf(arg1 + 0x110, Math_SetVec4(c, 0.0f, -0.48f, 0.0f));
-    M2C_FIELD(arg1, f32 *, 0x128) += 0.05f;
-    if (M2C_FIELD(arg1, f32 *, 0x128) > 1.5707964f) {
-        M2C_FIELD(arg1, f32 *, 0x128) = 1.5707964f;
+    Vec_AddSelf(&((CreditsItem *)arg1)->sprite.unk100, &((CreditsItem *)arg1)->sprite.unk110);
+    Vec_SubtractSelf(&((CreditsItem *)arg1)->sprite.unk110, Math_SetVec4(c, 0.0f, -0.48f, 0.0f));
+    ((CreditsItem *)arg1)->sprite.unk128 += 0.05f;
+    if (((CreditsItem *)arg1)->sprite.unk128 > 1.5707964f) {
+        ((CreditsItem *)arg1)->sprite.unk128 = 1.5707964f;
     }
-    if (M2C_FIELD(arg1, f32 *, 0x128) > 3.1415927f) {
-        M2C_FIELD(arg1, f32 *, 0x128) -= 3.1415927f;
+    if (((CreditsItem *)arg1)->sprite.unk128 > 3.1415927f) {
+        ((CreditsItem *)arg1)->sprite.unk128 -= 3.1415927f;
     }
-    if (M2C_FIELD(arg1, f32 *, 0x128) < -3.1415927f) {
-        M2C_FIELD(arg1, f32 *, 0x128) += 3.1415927f;
+    if (((CreditsItem *)arg1)->sprite.unk128 < -3.1415927f) {
+        ((CreditsItem *)arg1)->sprite.unk128 += 3.1415927f;
     }
-    Vec_Add(a, arg1 + 0x100, arg1 + 0xDF0);
-    Vec_Add(b, a, arg1 + 0xDB0);
+    Vec_Add(a, &((CreditsItem *)arg1)->sprite.unk100, ((CreditsItem *)arg1)->objDF0);
+    Vec_Add(b, a, &((CreditsItem *)arg1)->unkDB0);
     Node3D_SetPosition(arg1, b);
-    Node3D_SetRotation(arg1, arg1 + 0x120);
-    if (M2C_FIELD(arg1, f32 *, 0x104) > 1000.0f) {
+    Node3D_SetRotation(arg1, &((CreditsItem *)arg1)->sprite.unk120);
+    if (((CreditsItem *)arg1)->sprite.unk104 > 1000.0f) {
         CreditsScreen_RemoveItem(arg0, arg1);
     }
 }
@@ -1452,15 +1459,15 @@ void CreditsScreen_SpinItem(void *arg0, u8 *arg1, u32 arg2) {
     switch (arg2) {
     case 1:
     case 15:
-        Node3D_AddRotationX(arg1, M2C_FIELD(arg1, f32 *, 0xE00));
+        Node3D_AddRotationX(arg1, ((CreditsItem *)arg1)->unkE00);
         break;
     case 4:
     case 16:
-        Node3D_AddRotationY(arg1, M2C_FIELD(arg1, f32 *, 0xE00));
+        Node3D_AddRotationY(arg1, ((CreditsItem *)arg1)->unkE00);
         break;
     case 5:
     case 17:
-        Node3D_AddRotationZ(arg1, M2C_FIELD(arg1, f32 *, 0xE00));
+        Node3D_AddRotationZ(arg1, ((CreditsItem *)arg1)->unkE00);
         break;
     case 0:
     case 2:
@@ -1503,24 +1510,24 @@ void CreditsScreen_SpinItem(void *arg0, u8 *arg1, u32 arg2) {
     case 14:
         break;
     }
-    if (M2C_FIELD(arg1, f32 *, 0xE00) < 0.19999999f) {
+    if (((CreditsItem *)arg1)->unkE00 < 0.19999999f) {
         if (v > -0.4f && v < 0.0f) {
-            arg1[0xF62] = 0;
+            ((CreditsItem *)arg1)->unkF62 = 0;
             switch (arg2) {
             case 1:
             case 15:
                 Node3D_SetRotationX(arg1, 0.0f);
-                M2C_FIELD(arg1, f32 *, 0x120) = Node3D_GetRotation(arg1)[0];
+                ((CreditsItem *)arg1)->sprite.unk120 = Node3D_GetRotation(arg1)[0];
                 break;
             case 4:
             case 16:
                 Node3D_SetRotationY(arg1, 0.0f);
-                M2C_FIELD(arg1, f32 *, 0x124) = Node3D_GetRotation(arg1)[1];
+                ((CreditsItem *)arg1)->sprite.unk124 = Node3D_GetRotation(arg1)[1];
                 break;
             case 5:
             case 17:
                 Node3D_SetRotationZ(arg1, 0.0f);
-                M2C_FIELD(arg1, f32 *, 0x128) = Node3D_GetRotation(arg1)[2];
+                ((CreditsItem *)arg1)->sprite.unk128 = Node3D_GetRotation(arg1)[2];
                 break;
             case 0:
             case 2:
@@ -1538,7 +1545,7 @@ void CreditsScreen_SpinItem(void *arg0, u8 *arg1, u32 arg2) {
             }
         }
     } else {
-        M2C_FIELD(arg1, f32 *, 0xE00) -= 0.02f;
+        ((CreditsItem *)arg1)->unkE00 -= 0.02f;
     }
 }
 #pragma ppc_iro_level reset
@@ -1548,17 +1555,17 @@ void CreditsScreen_FlattenItem(void *arg0, u8 *arg1) {
     f32 b[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
     f32 u, t, v;
-    s32 n = --M2C_FIELD(arg1, s32 *, 0xE10);
+    s32 n = --((CreditsItem *)arg1)->unkE10;
 
     if (n >= 26) {
         t = 1.5707964f * CreditsScreen_CalcProgress(arg0, n, 35.0f, 26.0f);
         u = 0.1f + fn_1_18A9D0(0.9f * Math_CosFloat(t));
-        Math_CopyVec4_F118(arg1 + 0x130, Math_SetVec4(b, 1.0f + 5.0f * Math_SinFloat(t), u, 1.0f));
-        Node3D_SetScale(arg1, arg1 + 0x130);
+        Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk130, Math_SetVec4(b, 1.0f + 5.0f * Math_SinFloat(t), u, 1.0f));
+        Node3D_SetScale(arg1, &((CreditsItem *)arg1)->sprite.unk130);
     } else if (n >= 16) {
         v = 1.5707964f * CreditsScreen_CalcProgress(arg0, n, 25.0f, 16.0f);
-        Math_CopyVec4_F118(arg1 + 0x130, Math_SetVec4(a, 0.1f + 5.9f * Math_CosFloat(v), 0.1f, 1.0f));
-        Node3D_SetScale(arg1, arg1 + 0x130);
+        Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk130, Math_SetVec4(a, 0.1f + 5.9f * Math_CosFloat(v), 0.1f, 1.0f));
+        Node3D_SetScale(arg1, &((CreditsItem *)arg1)->sprite.unk130);
     } else if (n >= 8) {
         CreditsScreen_RemoveItem(arg0, arg1);
     }
@@ -1580,21 +1587,21 @@ void CreditsScreen_SwellItem(void *arg0, u8 *arg1) {
     f32 a[4] __attribute__((aligned(16)));
     f32 scale;
 
-    if (++M2C_FIELD(arg1, s32 *, 0xE18) < 120) {
-        scale = 1.0f + 1.5f * ((f32)M2C_FIELD(arg1, s32 *, 0xE18) / 120.0f);
-        Math_CopyVec4_F118(arg1 + 0x130, Math_SetVec4(c, scale, scale, 1.0f));
-        M2C_FIELD(arg1, f32 *, 0x100) += Random_GetFloatRange_800195E4(-2.0f, 2.0f);
-        M2C_FIELD(arg1, f32 *, 0x104) += Random_GetFloatRange_800195E4(-2.0f, 2.0f);
+    if (++((CreditsItem *)arg1)->unkE18 < 120) {
+        scale = 1.0f + 1.5f * ((f32)((CreditsItem *)arg1)->unkE18 / 120.0f);
+        Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk130, Math_SetVec4(c, scale, scale, 1.0f));
+        ((CreditsItem *)arg1)->sprite.unk100 += Random_GetFloatRange_800195E4(-2.0f, 2.0f);
+        ((CreditsItem *)arg1)->sprite.unk104 += Random_GetFloatRange_800195E4(-2.0f, 2.0f);
     } else {
         fn_1_2B9FB0(arg0, 3, arg1);
         CreditsScreen_RemoveItem(arg0, arg1);
         return;
     }
-    M2C_FIELD(arg1, f32 *, 0xE08) += 0.1f;
-    M2C_FIELD(arg1, f32 *, 0xDF4) = 10.0f * Math_SinFloat_2BFD3C(M2C_FIELD(arg1, f32 *, 0xE08));
-    Node3D_SetScale(arg1, arg1 + 0x130);
-    Vec_Add(a, arg1 + 0x100, arg1 + 0xDF0);
-    Vec_Add(b, a, arg1 + 0xDB0);
+    ((CreditsItem *)arg1)->unkE08 += 0.1f;
+    ((CreditsItem *)arg1)->unkDF4 = 10.0f * Math_SinFloat_2BFD3C(((CreditsItem *)arg1)->unkE08);
+    Node3D_SetScale(arg1, &((CreditsItem *)arg1)->sprite.unk130);
+    Vec_Add(a, &((CreditsItem *)arg1)->sprite.unk100, ((CreditsItem *)arg1)->objDF0);
+    Vec_Add(b, a, &((CreditsItem *)arg1)->unkDB0);
     Node3D_SetPosition(arg1, b);
 }
 #pragma fp_contract reset
@@ -1660,37 +1667,37 @@ void CreditsScreen_UpdateItem(void *arg0, u8 *arg1) {
     Step2C1A28 *step;
     f32 r, v;
 
-    if (arg1[0xF60] == 0) {
+    if (((CreditsItem *)arg1)->unkF60 == 0) {
         return;
     }
-    list = *(Step2C1A28 **)&((u8 *)arg0 + 0x50000 + M2C_FIELD(arg1, s32 *, 0xE30) * 4)[0x60B8];
-    step = &list[M2C_FIELD(arg1, s32 *, 0xE38)];
+    list = *(Step2C1A28 **)&((u8 *)&((CreditsScreen *)arg0)->creditsColoredSprites4FCE0[1].obj150[M2C_FIELD(arg1, s32 *, OFFSET_OF(CreditsItem, unkE30)) * 4])[0x60B8];
+    step = &list[((CreditsItem *)arg1)->unkE38];
     if (step->kind == 9) {
         step = &list[(s32)step->a[0]];
     }
-    CreditsScreen_UpdateItemEffect(arg0, arg1, M2C_FIELD(arg1, u32 *, 0xF54));
-    if (arg1[0xF61] == 0) {
+    CreditsScreen_UpdateItemEffect(arg0, arg1, ((CreditsItem *)arg1)->unkF54);
+    if (((CreditsItem *)arg1)->unkF61 == 0) {
         return;
     }
     CreditsScreen_SwayItem(arg0, (Fly2BFA9C *)arg1, step->move);
     switch ((u32)step->kind) {
     case 6:
         CreditsScreen_PopItem(arg0, arg1);
-        if (arg1[0xF68] == 0) {
-            M2C_FIELD(arg1, f32 *, 0x128) = M2C_FIELD(arg1, f32 *, 0xDE0);
-            arg1[0xF68] = 1;
+        if (((CreditsItem *)arg1)->unkF68 == 0) {
+            ((CreditsItem *)arg1)->sprite.unk128 = ((CreditsItem *)arg1)->unkDE0;
+            ((CreditsItem *)arg1)->unkF68 = 1;
         }
         Math_ClearVec4(&q1b0);
-        M2C_FIELD(arg1, f32 *, 0x120) = 0.0f;
-        M2C_FIELD(arg1, f32 *, 0x124) = 0.0f;
-        M2C_FIELD(arg1, f32 *, 0x128) += 0.0001f * (f32)M2C_FIELD(arg1, s32 *, 0xE3C);
-        if (M2C_FIELD(arg1, f32 *, 0x128) > 6.2831855f) {
-            M2C_FIELD(arg1, f32 *, 0x128) -= 6.2831855f;
+        M2C_FIELD(arg1, f32 *, OFFSET_OF(CreditsItem, sprite.unk120)) = 0.0f;
+        ((CreditsItem *)arg1)->sprite.unk124 = 0.0f;
+        ((CreditsItem *)arg1)->sprite.unk128 += 0.0001f * (f32)((CreditsItem *)arg1)->unkE3C;
+        if (((CreditsItem *)arg1)->sprite.unk128 > 6.2831855f) {
+            ((CreditsItem *)arg1)->sprite.unk128 -= 6.2831855f;
         }
-        if (M2C_FIELD(arg1, s32 *, 0xE34) == 0x1A3) {
+        if (((CreditsItem *)arg1)->unkE34 == 0x1A3) {
             Math_CopyVec4_F118(&q1b0, Math_SetVec4((f32 *)&q1a0, 0.0f, 0.0f, 0.42920363f));
         } else {
-            Vec_Add(&q190, Math_SetVec4((f32 *)&q180, 0.0f, 0.0f, -1.5707964f), arg1 + 0x120);
+            Vec_Add(&q190, Math_SetVec4((f32 *)&q180, 0.0f, 0.0f, -1.5707964f), (u8 *)&((CreditsItem *)arg1)->sprite.unk120);
             Math_CopyVec4_F118(&q1b0, &q190);
         }
         if (q1b0.z > 3.1415927f) {
@@ -1700,40 +1707,40 @@ void CreditsScreen_UpdateItem(void *arg0, u8 *arg1) {
             q1b0.z += 6.2831855f;
         }
         Node3D_SetRotation(arg1, &q1b0);
-        r = M2C_FIELD(arg1, f32 *, 0xDE4) * Math_CosFloat(M2C_FIELD(arg1, f32 *, 0x128));
+        r = ((CreditsItem *)arg1)->unkDE4 * Math_CosFloat(((CreditsItem *)arg1)->sprite.unk128);
         Vec_Add(&q170, Math_SetVec4((f32 *)&q160, 10.0f, -48.0f, 0.0f), Math_SetVec4((f32 *)&q150, 0.0f, -5.0f, 0.0f));
         v = q170.x;
-        M2C_FIELD(arg1, f32 *, 0x100) = 3.0f + v + r;
-        r = M2C_FIELD(arg1, f32 *, 0xDE4) * Math_SinFloat(M2C_FIELD(arg1, f32 *, 0x128));
+        M2C_FIELD(arg1, f32 *, OFFSET_OF(CreditsItem, sprite.unk100)) = 3.0f + v + r;
+        r = ((CreditsItem *)arg1)->unkDE4 * Math_SinFloat(((CreditsItem *)arg1)->sprite.unk128);
         Vec_Add(&q140, Math_SetVec4((f32 *)&q130, 10.0f, -48.0f, 0.0f), Math_SetVec4((f32 *)&q120, 0.0f, -5.0f, 0.0f));
-        M2C_FIELD(arg1, f32 *, 0x104) = q140.y + r;
-        M2C_FIELD(arg1, f32 *, 0x108) = M2C_FIELD(arg1, f32 *, 0xDE8);
-        Node3D_SetPosition(arg1, (f32 *)(arg1 + 0x100));
+        ((CreditsItem *)arg1)->sprite.unk104 = q140.y + r;
+        ((CreditsItem *)arg1)->sprite.unk108 = ((CreditsItem *)arg1)->unkDE8;
+        Node3D_SetPosition(arg1, (f32 *)(arg1 + OFFSET_OF(CreditsItem, sprite.unk100)));
         break;
     case 5:
         CreditsScreen_PopItem(arg0, arg1);
-        if (arg1[0xF68] == 0) {
-            M2C_FIELD(arg1, f32 *, 0x120) = M2C_FIELD(arg1, f32 *, 0xDE0);
-            M2C_FIELD(arg1, f32 *, 0x128) = M2C_FIELD(arg1, f32 *, 0xDE8);
-            arg1[0xF68] = 1;
+        if (((CreditsItem *)arg1)->unkF68 == 0) {
+            M2C_FIELD(arg1, f32 *, OFFSET_OF(CreditsItem, sprite.unk120)) = ((CreditsItem *)arg1)->unkDE0;
+            ((CreditsItem *)arg1)->sprite.unk128 = ((CreditsItem *)arg1)->unkDE8;
+            ((CreditsItem *)arg1)->unkF68 = 1;
         }
-        M2C_FIELD(arg1, f32 *, 0x120) = M2C_FIELD(arg1, f32 *, 0x120) + 0.0001f * (f32)M2C_FIELD(arg1, s32 *, 0xE3C);
-        M2C_FIELD(arg1, f32 *, 0x124) = 0.0f;
-        if (M2C_FIELD(arg1, f32 *, 0x120) > 6.2831855f) {
-            M2C_FIELD(arg1, f32 *, 0x120) -= 6.2831855f;
+        M2C_FIELD(arg1, f32 *, OFFSET_OF(CreditsItem, sprite.unk120)) = M2C_FIELD(arg1, f32 *, OFFSET_OF(CreditsItem, sprite.unk120)) + 0.0001f * (f32)((CreditsItem *)arg1)->unkE3C;
+        ((CreditsItem *)arg1)->sprite.unk124 = 0.0f;
+        if (M2C_FIELD(arg1, f32 *, OFFSET_OF(CreditsItem, sprite.unk120)) > 6.2831855f) {
+            M2C_FIELD(arg1, f32 *, OFFSET_OF(CreditsItem, sprite.unk120)) -= 6.2831855f;
         }
-        Node3D_SetRotation(arg1, Math_SetVec4((f32 *)&q110, 1.5707964f + -M2C_FIELD(arg1, f32 *, 0x120), 0.0f, -M2C_FIELD(arg1, f32 *, 0x128)));
+        Node3D_SetRotation(arg1, Math_SetVec4((f32 *)&q110, 1.5707964f + -M2C_FIELD(arg1, f32 *, OFFSET_OF(CreditsItem, sprite.unk120)), 0.0f, -((CreditsItem *)arg1)->sprite.unk128));
         Vec_Add(&q100, Math_SetVec4((f32 *)&qf0, 10.0f, -48.0f, 0.0f), Math_SetVec4((f32 *)&qe0, 0.0f, -5.0f, 0.0f));
-        M2C_FIELD(arg1, f32 *, 0x100) = q100.x;
+        M2C_FIELD(arg1, f32 *, OFFSET_OF(CreditsItem, sprite.unk100)) = q100.x;
         Vec_Add(&qd0, Math_SetVec4((f32 *)&qc0, 10.0f, -48.0f, 0.0f), Math_SetVec4((f32 *)&qb0, 0.0f, -5.0f, 0.0f));
-        M2C_FIELD(arg1, f32 *, 0x104) = qd0.y;
+        ((CreditsItem *)arg1)->sprite.unk104 = qd0.y;
         Vec_Add(&qa0, Math_SetVec4((f32 *)&q90, 10.0f, -48.0f, 0.0f), Math_SetVec4((f32 *)&q80, 0.0f, -5.0f, 0.0f));
-        M2C_FIELD(arg1, f32 *, 0x108) = qa0.z;
-        M2C_FIELD(arg1, f32 *, 0x100) += M2C_FIELD(arg1, f32 *, 0xDE4) * Math_SinFloat(M2C_FIELD(arg1, f32 *, 0x128));
-        M2C_FIELD(arg1, f32 *, 0x104) += M2C_FIELD(arg1, f32 *, 0xDE4) * Math_SinFloat(M2C_FIELD(arg1, f32 *, 0x120)) * Math_CosFloat(M2C_FIELD(arg1, f32 *, 0x128));
-        M2C_FIELD(arg1, f32 *, 0x108) += M2C_FIELD(arg1, f32 *, 0xDE4) * Math_CosFloat(M2C_FIELD(arg1, f32 *, 0x120));
-        Node3D_SetPosition(arg1, (f32 *)(arg1 + 0x100));
-        if (M2C_FIELD(arg1, void **, 0xD70) != 0) {
+        ((CreditsItem *)arg1)->sprite.unk108 = qa0.z;
+        M2C_FIELD(arg1, f32 *, OFFSET_OF(CreditsItem, sprite.unk100)) += ((CreditsItem *)arg1)->unkDE4 * Math_SinFloat(((CreditsItem *)arg1)->sprite.unk128);
+        ((CreditsItem *)arg1)->sprite.unk104 += ((CreditsItem *)arg1)->unkDE4 * Math_SinFloat(M2C_FIELD(arg1, f32 *, OFFSET_OF(CreditsItem, sprite.unk120))) * Math_CosFloat(((CreditsItem *)arg1)->sprite.unk128);
+        ((CreditsItem *)arg1)->sprite.unk108 += ((CreditsItem *)arg1)->unkDE4 * Math_CosFloat(M2C_FIELD(arg1, f32 *, OFFSET_OF(CreditsItem, sprite.unk120)));
+        Node3D_SetPosition(arg1, (f32 *)(arg1 + OFFSET_OF(CreditsItem, sprite.unk100)));
+        if (((CreditsItem *)arg1)->unkD70 != 0) {
             f32 t = (Node3D_GetPosition(arg1)[2] - 10.0f) / 10.0f;
             if (t > 1.0f) {
                 t = 1.0f;
@@ -1741,7 +1748,7 @@ void CreditsScreen_UpdateItem(void *arg0, u8 *arg1) {
             if (t < 0.0f) {
                 t = 0.0f;
             }
-            TexQuad_SetColor(M2C_FIELD(arg1, void **, 0xD70), 0.0f, 0.0f, 0.0f, 0.4f * t);
+            TexQuad_SetColor(((CreditsItem *)arg1)->unkD70, 0.0f, 0.0f, 0.0f, 0.4f * t);
         }
         break;
     case 4:
@@ -1761,13 +1768,13 @@ void CreditsScreen_UpdateItem(void *arg0, u8 *arg1) {
         curve.p[3].x = step->d[0];
         curve.p[3].y = step->d[1];
         curve.p[3].z = step->d[2];
-        if (M2C_FIELD(arg1, s32 *, 0xE24) & 1) {
+        if (((CreditsItem *)arg1)->unkE24 & 1) {
             curve.p[0].x *= -1.0f;
             curve.p[1].x *= -1.0f;
             curve.p[2].x *= -1.0f;
             curve.p[3].x *= -1.0f;
         }
-        if (M2C_FIELD(arg1, s32 *, 0xE24) & 0x10) {
+        if (((CreditsItem *)arg1)->unkE24 & 0x10) {
             curve.p[0].y = -curve.p[0].y + Math_SetVec4((f32 *)&q70, 0.0f, 112.5f, -1500.0f)[1];
             curve.p[1].y = -curve.p[1].y + Math_SetVec4((f32 *)&q60, 0.0f, 112.5f, -1500.0f)[1];
             curve.p[2].y = -curve.p[2].y + Math_SetVec4((f32 *)&q50, 0.0f, 112.5f, -1500.0f)[1];
@@ -1783,10 +1790,10 @@ void CreditsScreen_UpdateItem(void *arg0, u8 *arg1) {
         push.p[0].x = step->a[0];
         push.p[0].y = step->a[1];
         push.p[0].z = step->a[2];
-        if (M2C_FIELD(arg1, s32 *, 0xE24) & 1) {
+        if (((CreditsItem *)arg1)->unkE24 & 1) {
             push.p[0].x *= -1.0f;
         }
-        if (M2C_FIELD(arg1, s32 *, 0xE24) & 0x10) {
+        if (((CreditsItem *)arg1)->unkE24 & 0x10) {
             push.p[0].y = -push.p[0].y + Math_SetVec4((f32 *)&q30, 0.0f, 112.5f, -1500.0f)[1];
         }
         CreditsScreen_MoveItemOnCircle(arg0, arg1, (u8 *)&push);
@@ -1804,10 +1811,10 @@ void CreditsScreen_UpdateItem(void *arg0, u8 *arg1) {
         line.p[2].x = step->c[0];
         line.p[2].y = step->c[1];
         line.p[2].z = step->c[2];
-        if (M2C_FIELD(arg1, s32 *, 0xE24) & 1) {
+        if (((CreditsItem *)arg1)->unkE24 & 1) {
             line.p[2].x *= -1.0f;
         }
-        if (M2C_FIELD(arg1, s32 *, 0xE24) & 0x10) {
+        if (((CreditsItem *)arg1)->unkE24 & 0x10) {
             line.p[2].y = -line.p[2].y + Math_SetVec4((f32 *)&q20, 0.0f, 112.5f, -1500.0f)[1];
         }
         CreditsScreen_MoveItemOnLine(arg0, arg1, (u8 *)&line);
@@ -1817,10 +1824,10 @@ void CreditsScreen_UpdateItem(void *arg0, u8 *arg1) {
         put.p[0].x = step->a[0];
         put.p[0].y = step->a[1];
         put.p[0].z = step->a[2];
-        if (M2C_FIELD(arg1, s32 *, 0xE24) & 1) {
+        if (((CreditsItem *)arg1)->unkE24 & 1) {
             put.p[0].x *= -1.0f;
         }
-        if (M2C_FIELD(arg1, s32 *, 0xE24) & 0x10) {
+        if (((CreditsItem *)arg1)->unkE24 & 0x10) {
             put.p[0].y = -put.p[0].y + Math_SetVec4((f32 *)&q10, 0.0f, 112.5f, -1500.0f)[1];
         }
         CreditsScreen_PutItem(arg0, arg1, (u8 *)&put);
@@ -1829,14 +1836,14 @@ void CreditsScreen_UpdateItem(void *arg0, u8 *arg1) {
         CreditsScreen_RemoveItem(arg0, arg1);
         return;
     }
-    if (0 <= M2C_FIELD(arg1, s32 *, 0xE34) && M2C_FIELD(arg1, s32 *, 0xE34) <= 0x18D && M2C_FIELD(arg1, s32 *, 0xE30) != 0x29 && M2C_FIELD(arg1, s32 *, 0xE30) != 0x2A) {
+    if (0 <= ((CreditsItem *)arg1)->unkE34 && ((CreditsItem *)arg1)->unkE34 <= 0x18D && ((CreditsItem *)arg1)->unkE30 != 0x29 && ((CreditsItem *)arg1)->unkE30 != 0x2A) {
         CreditsScreen_FadeItemAtSides(arg0, arg1);
     }
-    Node3D_SetScale(arg1, arg1 + 0x130);
-    if (M2C_FIELD(arg1, f32 *, 0xE0C) >= 1.0f) {
-        M2C_FIELD(arg1, s32 *, 0xE38)++;
-        M2C_FIELD(arg1, f32 *, 0xE0C) = 0.0f;
-        arg1[0xF67] = 0;
+    Node3D_SetScale(arg1, &((CreditsItem *)arg1)->sprite.unk130);
+    if (((CreditsItem *)arg1)->unkE0C >= 1.0f) {
+        ((CreditsItem *)arg1)->unkE38++;
+        ((CreditsItem *)arg1)->unkE0C = 0.0f;
+        ((CreditsItem *)arg1)->unkF67 = 0;
     }
 }
 #pragma fp_contract reset
@@ -1844,17 +1851,17 @@ void CreditsScreen_UpdateItem(void *arg0, u8 *arg1) {
 
 extern void *CreditsCurveMove_Create(void *);
 void *CreditsCurveMove_Create(void *arg0) {
-    Math_ClearVec4((char *)arg0 + 0x20);
-    Math_ClearVec4((char *)arg0 + 0x30);
-    Math_ClearVec4((char *)arg0 + 0x40);
-    Math_ClearVec4((char *)arg0 + 0x50);
+    Math_ClearVec4(((CreditsCurveMove *)arg0)->obj20);
+    Math_ClearVec4(((CreditsCurveMove *)arg0)->obj30);
+    Math_ClearVec4(((CreditsCurveMove *)arg0)->obj40);
+    Math_ClearVec4(((CreditsCurveMove *)arg0)->obj50);
     return arg0;
 }
 
 extern void *CreditsCircleMove_Create(void *);
 void *CreditsCircleMove_Create(void *arg0) {
-    Math_ClearVec4((char *)arg0 + 0x20);
-    Math_ClearVec4((char *)arg0 + 0x30);
+    Math_ClearVec4(((CreditsCircleMove *)arg0)->obj20);
+    Math_ClearVec4(((CreditsCircleMove *)arg0)->obj30);
     return arg0;
 }
 
@@ -1868,14 +1875,19 @@ void CreditsHoldMove_Copy(S2C23C8 *__restrict arg0, S2C23C8 *__restrict arg1) {
 
 extern void *CreditsLineMove_Create(void *);
 void *CreditsLineMove_Create(void *arg0) {
-    Math_ClearVec4((char *)arg0 + 0x20);
-    Math_ClearVec4((char *)arg0 + 0x30);
-    Math_ClearVec4((char *)arg0 + 0x40);
+    Math_ClearVec4(((CreditsLineMove *)arg0)->obj20);
+    Math_ClearVec4(((CreditsLineMove *)arg0)->obj30);
+    Math_ClearVec4(((CreditsLineMove *)arg0)->obj40);
     return arg0;
 }
 
+typedef struct CreditsPutMove {
+    /* 00 */ u8 pad0[0x20];
+    /* 20 */ u8 obj20[4];
+} CreditsPutMove;
+
 void *CreditsPutMove_Create(u8 *arg0) {
-    Math_ClearVec4(arg0 + 0x20);
+    Math_ClearVec4(((CreditsPutMove *)arg0)->obj20);
     return arg0;
 }
 
@@ -1888,7 +1900,7 @@ extern "C" s32 CreditsScreen_FadeItemAtSides(void *arg0, u8 *arg1) {
     f32 r[4];
     f32 base = -120.0f;
 
-    switch (*(s32 *)(arg1 + 0xE34)) {
+    switch (((CreditsItem *)arg1)->unkE34) {
     case 0x15A:
         base += -80.0f;
         break;
@@ -1913,15 +1925,15 @@ extern "C" s32 CreditsScreen_FadeItemAtSides(void *arg0, u8 *arg1) {
     r[1] = 50.0f + base;
     r[2] = base - 50.0f;
     r[3] = base - 150.0f;
-    if (*(f32 *)(arg1 + 0x100) >= r[1]) {
-        Screen_SetQuadAlpha(*(void **)(arg1 + 0xF0), CreditsScreen_CalcFade(*(f32 *)(arg1 + 0x100), r[0], r[1]));
+    if (((CreditsItem *)arg1)->sprite.unk100 >= r[1]) {
+        Screen_SetQuadAlpha(((CreditsItem *)arg1)->sprite.unkF0, CreditsScreen_CalcFade(((CreditsItem *)arg1)->sprite.unk100, r[0], r[1]));
         return 1;
     }
-    if (*(f32 *)(arg1 + 0x100) <= r[2]) {
-        Screen_SetQuadAlpha(*(void **)(arg1 + 0xF0), CreditsScreen_CalcFade(*(f32 *)(arg1 + 0x100), r[3], r[2]));
+    if (((CreditsItem *)arg1)->sprite.unk100 <= r[2]) {
+        Screen_SetQuadAlpha(((CreditsItem *)arg1)->sprite.unkF0, CreditsScreen_CalcFade(((CreditsItem *)arg1)->sprite.unk100, r[3], r[2]));
         return 1;
     }
-    Screen_SetQuadAlpha(*(void **)(arg1 + 0xF0), 1.0f);
+    Screen_SetQuadAlpha(((CreditsItem *)arg1)->sprite.unkF0, 1.0f);
     return 0;
 }
 #pragma ppc_iro_level reset
@@ -1961,63 +1973,63 @@ void CreditsScreen_PopItem(void *arg0, u8 *arg1) {
     FQuat2AB260 d;
     f32 t, v;
 
-    switch (M2C_FIELD(arg1, s32 *, 0xF58)) {
+    switch (((CreditsItem *)arg1)->unkF58) {
     case 0:
-        Math_CopyVec4_F118(arg1 + 0x130, Math_SetVec4((f32 *)&a, 0.0f, 0.0f, 1.0f));
-        M2C_FIELD(arg1, s32 *, 0xF58) = 1;
-        M2C_FIELD(arg1, f32 *, 0xF5C) = 0.0f;
-        M2C_FIELD(arg1, f32 *, 0xE0C) = 0.0f;
+        Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk130, Math_SetVec4((f32 *)&a, 0.0f, 0.0f, 1.0f));
+        ((CreditsItem *)arg1)->unkF58 = 1;
+        ((CreditsItem *)arg1)->unkF5C = 0.0f;
+        ((CreditsItem *)arg1)->unkE0C = 0.0f;
         break;
     case 1:
-        M2C_FIELD(arg1, f32 *, 0xF5C) += 0.05f;
-        t = 1.0f + 1.2f * Math_CosFloat(M2C_FIELD(arg1, f32 *, 0xF5C));
-        v = Math_SinFloat(M2C_FIELD(arg1, f32 *, 0xF5C));
+        ((CreditsItem *)arg1)->unkF5C += 0.05f;
+        t = 1.0f + 1.2f * Math_CosFloat(((CreditsItem *)arg1)->unkF5C);
+        v = Math_SinFloat(((CreditsItem *)arg1)->unkF5C);
         v *= t;
         /* these seven kinds change both ways, the others only the height */
-        if (M2C_FIELD(arg1, u32 *, 0xE34) - 0x18E <= 6) {
-            Math_CopyVec4_F118(arg1 + 0x130, Math_SetVec4((f32 *)&b1, v, v, 0.0f));
+        if ((u32)((CreditsItem *)arg1)->unkE34 - 0x18E <= 6) {
+            Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk130, Math_SetVec4((f32 *)&b1, v, v, 0.0f));
         } else {
-            Math_CopyVec4_F118(arg1 + 0x130, Math_SetVec4((f32 *)&b2, 1.0f, v, 0.0f));
+            Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk130, Math_SetVec4((f32 *)&b2, 1.0f, v, 0.0f));
         }
-        if (M2C_FIELD(arg1, f32 *, 0xF5C) >= 1.5707964f) {
-            M2C_FIELD(arg1, f32 *, 0xF5C) = 1.5707964f;
-            Math_CopyVec4_F118(arg1 + 0x130, Math_SetVec4((f32 *)&b, 1.0f, 1.0f, 1.0f));
-            M2C_FIELD(arg1, s32 *, 0xF58) = 2;
+        if (((CreditsItem *)arg1)->unkF5C >= 1.5707964f) {
+            ((CreditsItem *)arg1)->unkF5C = 1.5707964f;
+            Math_CopyVec4_F118(arg1 + OFFSET_OF(CreditsItem, sprite.unk130), Math_SetVec4((f32 *)&b, 1.0f, 1.0f, 1.0f));
+            ((CreditsItem *)arg1)->unkF58 = 2;
         }
         break;
     case 2:
-        M2C_FIELD(arg1, f32 *, 0xE0C) += 1.0f / (f32)M2C_FIELD(arg1, s32 *, 0xE20);
-        if (M2C_FIELD(arg1, f32 *, 0xE0C) >= 1.0f) {
-            M2C_FIELD(arg1, f32 *, 0xE0C) = 0.0f;
-            M2C_FIELD(arg1, s32 *, 0xF58) = 3;
+        ((CreditsItem *)arg1)->unkE0C += 1.0f / (f32)((CreditsItem *)arg1)->unkE20;
+        if (((CreditsItem *)arg1)->unkE0C >= 1.0f) {
+            ((CreditsItem *)arg1)->unkE0C = 0.0f;
+            ((CreditsItem *)arg1)->unkF58 = 3;
         }
         break;
     case 3:
-        Math_CopyVec4_F118(arg1 + 0x130, Math_SetVec4((f32 *)&c, 1.0f, 1.0f, 1.0f));
-        M2C_FIELD(arg1, s32 *, 0xF58) = 4;
-        M2C_FIELD(arg1, f32 *, 0xF5C) = 1.5707964f;
+        Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk130, Math_SetVec4((f32 *)&c, 1.0f, 1.0f, 1.0f));
+        ((CreditsItem *)arg1)->unkF58 = 4;
+        ((CreditsItem *)arg1)->unkF5C = 1.5707964f;
         break;
     case 4:
-        M2C_FIELD(arg1, f32 *, 0xF5C) -= 0.05f;
-        t = 1.0f + 1.2f * Math_CosFloat(M2C_FIELD(arg1, f32 *, 0xF5C));
-        v = Math_SinFloat(M2C_FIELD(arg1, f32 *, 0xF5C));
+        ((CreditsItem *)arg1)->unkF5C -= 0.05f;
+        t = 1.0f + 1.2f * Math_CosFloat(((CreditsItem *)arg1)->unkF5C);
+        v = Math_SinFloat(((CreditsItem *)arg1)->unkF5C);
         v *= t;
         /* these seven kinds change both ways, the others only the height */
-        if (M2C_FIELD(arg1, u32 *, 0xE34) - 0x18E <= 6) {
-            Math_CopyVec4_F118(arg1 + 0x130, Math_SetVec4((f32 *)&d1, v, v, 0.0f));
+        if ((u32)((CreditsItem *)arg1)->unkE34 - 0x18E <= 6) {
+            Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk130, Math_SetVec4((f32 *)&d1, v, v, 0.0f));
         } else {
-            Math_CopyVec4_F118(arg1 + 0x130, Math_SetVec4((f32 *)&d2, 1.0f, v, 0.0f));
+            Math_CopyVec4_F118(&((CreditsItem *)arg1)->sprite.unk130, Math_SetVec4((f32 *)&d2, 1.0f, v, 0.0f));
         }
-        if (M2C_FIELD(arg1, f32 *, 0xF5C) <= 0.0f) {
-            M2C_FIELD(arg1, f32 *, 0xF5C) = 0.0f;
-            Math_CopyVec4_F118(arg1 + 0x130, Math_SetVec4((f32 *)&d, 0.0f, 0.0f, 0.0f));
-            M2C_FIELD(arg1, s32 *, 0xF58) = 5;
+        if (((CreditsItem *)arg1)->unkF5C <= 0.0f) {
+            ((CreditsItem *)arg1)->unkF5C = 0.0f;
+            Math_CopyVec4_F118(arg1 + OFFSET_OF(CreditsItem, sprite.unk130), Math_SetVec4((f32 *)&d, 0.0f, 0.0f, 0.0f));
+            ((CreditsItem *)arg1)->unkF58 = 5;
         }
         break;
     case 5:
-        M2C_FIELD(arg1, s32 *, 0xE38)++;
-        M2C_FIELD(arg1, f32 *, 0xE0C) = 0.0f;
-        arg1[0xF67] = 0;
+        ((CreditsItem *)arg1)->unkE38++;
+        ((CreditsItem *)arg1)->unkE0C = 0.0f;
+        ((CreditsItem *)arg1)->unkF67 = 0;
         break;
     }
 }

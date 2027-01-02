@@ -1,5 +1,8 @@
 /* CardAlbumMenu, CardEntryList and CardRecord. Code from 0x4E60D4 to 0x4E94CC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
@@ -34,48 +37,54 @@
 #include "game/ui/panel.h"
 #include "game/ui/team_logo.h"
 
-/* Card Album Menu: 0x58E0 bytes. */
+/* 0x120 bytes */
+typedef struct CardEntryList {
+    /* 000 */ void *vtable;
+    /* 004 */ void *unk4;
+    /* 008 */ void *unk8;
+    /* 00C */ s32 unkC;
+    /* 010 */ u8 cardEntryList[4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    /* 01C */ u8 pad1C[0x100];
+    /* 11C */ u32 unk11C;
+} CardEntryList;
+
+/* 0x58E0 bytes */
 typedef struct CardAlbumMenu {
-    u8 pad0[0x293C];
+    /* 0000 */ MenuScreen menu;
+    /* 2938 */ u8 unk2938;
     /* 293C */ s32 unk293C;
     /* 2940 */ s32 unk2940;
     /* 2944 */ s32 unk2944;
-    /* 2948 */ u8 obj2948[0x120];
-    /* 2A68 */ u8 obj2A68[0x120];
+    /* 2948 */ CardEntryList cardEntries;
+    /* 2A68 */ u8 playerPointerList[0x10C];
+    /* 2B74 */ u8 pad2B74[0x14];
     /* 2B88 */ s32 unk2B88;
-    /* 2B8C */ u8 obj2B8C[0x1C];
-    /* 2BA8 */ u8 obj2BA8[0x1C];
-    /* 2BC4 */ u8 obj2BC4[0x1C];
-    /* 2BE0 */ u8 obj2BE0[0x2970];
+    /* 2B8C */ SlideGroup slides2B8C;
+    /* 2BA8 */ SlideGroup slides2BA8;
+    /* 2BC4 */ SlideGroup slides2BC4;
+    /* 2BE0 */ SlideGroup slides2BE0;
+    /* 2BFC */ u8 pad2BFC[0x2952];
+    /* 554E */ u8 unk554E;
+    /* 554F */ u8 unk554F;
     /* 5550 */ void *unk5550;
     /* 5554 */ u8 pad5554[0xC];
-    /* 5560 */ u8 obj5560[0xE0];
-    /* 5640 */ void *unk5640;
-    /* 5644 */ void *unk5644;
+    /* 5560 */ Pane pane5560;
+    /* 563C */ u8 pad563C[0x4];
+    /* 5640 */ void *unk5640[2];
     /* 5648 */ u8 pad5648[0x8];
-    /* 5650 */ u8 obj5650[0xE0];
+    /* 5650 */ Pane pane5650;
+    /* 572C */ u8 pad572C[0x4];
     /* 5730 */ s32 unk5730;
     /* 5734 */ u8 pad5734[0xC];
-    /* 5740 */ u8 obj5740[0xE0];
+    /* 5740 */ Pane pane5740;
+    /* 581C */ u8 pad581C[0x4];
     /* 5820 */ s32 unk5820;
-    /* 5824 */ u8 obj5824[0x58];
-    /* 587C */ u8 obj587C[0x4];
-    /* 5880 */ u8 pad5880[0x60];
+    /* 5824 */ s32 unk5824[22];
+    /* 587C */ s32 unk587C[22];
+    /* 58D4 */ u8 pad58D4[0xC];
 } CardAlbumMenu;
-
-/* Card Entry List: 0x10C bytes. */
-typedef struct CardEntryList {
-    /* 000 */ void *vtable;
-    /* 004 */ s32 unk4;
-    /* 008 */ s32 unk8;
-    /* 00C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
-    /* 014 */ void *unk14;
-    /* 018 */ void *unk18;
-    u8 pad1C[0xF0];
-    /* 010C */ u8 pad10C[0x10];
-    /* 011C */ u32 unk11C;
-} CardEntryList;
 
 extern void *lbl_1_data_141874[];
 struct T4E671C { u32 w[15]; };
@@ -335,7 +344,7 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma cplusplus on
 
-static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
+static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = (u8 *)&((GlyphText *)self)->list.head; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -362,29 +371,29 @@ void *CardAlbumMenu_Create(void *arg0) {
 
     MenuScreen_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_141874);
-    CardEntryList_Create(((CardAlbumMenu *)p)->obj2948);
-    PlayerPointerList_Create(((CardAlbumMenu *)p)->obj2A68);
-    SlideGroup_Create(((CardAlbumMenu *)p)->obj2B8C);
-    SlideGroup_Create(((CardAlbumMenu *)p)->obj2BA8);
-    SlideGroup_Create(((CardAlbumMenu *)p)->obj2BC4);
-    SlideGroup_Create(((CardAlbumMenu *)p)->obj2BE0);
-    Pane_Create(((CardAlbumMenu *)p)->obj5560);
-    Pane_Create(((CardAlbumMenu *)p)->obj5650);
-    Pane_Create(((CardAlbumMenu *)p)->obj5740);
+    CardEntryList_Create(&((CardAlbumMenu *)p)->cardEntries);
+    PlayerPointerList_Create(((CardAlbumMenu *)p)->playerPointerList);
+    SlideGroup_Create(&((CardAlbumMenu *)p)->slides2B8C);
+    SlideGroup_Create(&((CardAlbumMenu *)p)->slides2BA8);
+    SlideGroup_Create(&((CardAlbumMenu *)p)->slides2BC4);
+    SlideGroup_Create(&((CardAlbumMenu *)p)->slides2BE0);
+    Pane_Create(&((CardAlbumMenu *)p)->pane5560);
+    Pane_Create(&((CardAlbumMenu *)p)->pane5650);
+    Pane_Create(&((CardAlbumMenu *)p)->pane5740);
     *(s32 *)((u8 *)&((CardAlbumMenu *)p)->unk5550) = 0;
     ((CardAlbumMenu *)p)->unk2940 = 0;
     ((CardAlbumMenu *)p)->unk2944 = 0;
     ((CardAlbumMenu *)p)->unk5730 = 0;
     ((CardAlbumMenu *)p)->unk5820 = 0;
-    p[0x2938] = 0;
-    p[0x554E] = 0;
-    CardEntryList_Clear(p + 0x2948);
-    fn_1_4E62E0(p + 0x2A68);
-    *(s32 *)((u8 *)&((CardAlbumMenu *)p)->unk5640) = 0;
-    *(s32 *)((u8 *)&((CardAlbumMenu *)p)->unk5644) = 0;
+    ((CardAlbumMenu *)p)->unk2938 = 0;
+    ((CardAlbumMenu *)p)->unk554E = 0;
+    CardEntryList_Clear(p + OFFSET_OF(CardAlbumMenu, cardEntries));
+    fn_1_4E62E0(p + OFFSET_OF(CardAlbumMenu, playerPointerList));
+    *(s32 *)((u8 *)&((CardAlbumMenu *)p)->unk5640[0]) = 0;
+    *(s32 *)((u8 *)&((CardAlbumMenu *)p)->unk5640[1]) = 0;
     for (i = 0; i < 22; i++) {
-        ((s32 *)(((CardAlbumMenu *)p)->obj5824))[i] = 0;
-        ((s32 *)(((CardAlbumMenu *)p)->obj587C))[i] = 0;
+        ((s32 *)(((CardAlbumMenu *)p)->unk5824))[i] = 0;
+        ((s32 *)(((CardAlbumMenu *)p)->unk587C))[i] = 0;
     }
     return arg0;
 }
@@ -547,15 +556,15 @@ extern "C" void *CardAlbumMenu_Destroy(void *arg0, s32 arg1) {
             node = slot->m587C[0];
             if (node != 0) { delete node; AT_4E62E4(offset)->m587C[0] = 0; }
         }
-        Pane_Destroy(((CardAlbumMenu *)self)->obj5740, -1);
-        Pane_Destroy(((CardAlbumMenu *)self)->obj5650, -1);
-        Pane_Destroy(((CardAlbumMenu *)self)->obj5560, -1);
-        SlideGroup_Destroy(((CardAlbumMenu *)self)->obj2BE0, -1);
-        SlideGroup_Destroy(((CardAlbumMenu *)self)->obj2BC4, -1);
-        SlideGroup_Destroy(((CardAlbumMenu *)self)->obj2BA8, -1);
-        SlideGroup_Destroy(((CardAlbumMenu *)self)->obj2B8C, -1);
-        PlayerPointerList_Destroy(((CardAlbumMenu *)self)->obj2A68, -1);
-        ((void (*)(void *, s32))CardEntryList_Destroy)(((CardAlbumMenu *)self)->obj2948, -1);
+        Pane_Destroy(&((CardAlbumMenu *)self)->pane5740, -1);
+        Pane_Destroy(&((CardAlbumMenu *)self)->pane5650, -1);
+        Pane_Destroy(&((CardAlbumMenu *)self)->pane5560, -1);
+        SlideGroup_Destroy(&((CardAlbumMenu *)self)->slides2BE0, -1);
+        SlideGroup_Destroy(&((CardAlbumMenu *)self)->slides2BC4, -1);
+        SlideGroup_Destroy(&((CardAlbumMenu *)self)->slides2BA8, -1);
+        SlideGroup_Destroy(&((CardAlbumMenu *)self)->slides2B8C, -1);
+        PlayerPointerList_Destroy(((CardAlbumMenu *)self)->playerPointerList, -1);
+        ((void (*)(void *, s32))CardEntryList_Destroy)(&((CardAlbumMenu *)self)->cardEntries, -1);
         MenuScreen_Destroy(self, 0);
         if (arg1 > 0) {
             Memory_Delete(self);
@@ -897,7 +906,19 @@ s32 CardRecord_GetDebut(s32 arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-u16 CardRecord_GetPlayerId(void *arg0) { return *(u16 *)arg0; }
+typedef struct CardRecord {
+    /* 00 */ u16 playerId;
+    /* 02 */ u8 pad2[0x1];
+    /* 03 */ s8 position;
+    /* 04 */ short uniformNumber;
+    /* 06 */ s8 battingSide;
+    /* 07 */ s8 throwingHand;
+    /* 08 */ s16 height;
+    /* 0A */ s16 weight;
+    /* 0C */ u8 objC[4];
+} CardRecord;
+
+u16 CardRecord_GetPlayerId(void *arg0) { return ((CardRecord *)arg0)->playerId; }
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -905,7 +926,7 @@ u16 CardRecord_GetPlayerId(void *arg0) { return *(u16 *)arg0; }
 #pragma legacy_struct_alignment on
 #pragma use_lmw_stmw on
 extern "C" void CardRecord_Copy(Record_4E62E4 *to, const Record_4E62E4 *from) {
-    *to = *from;
+    *(Record_4E62E4 *)&((CardRecord *)to)->playerId = *(Record_4E62E4 *)&((CardRecord *)from)->playerId;
 }
 #pragma use_lmw_stmw reset
 #pragma legacy_struct_alignment reset
@@ -1300,30 +1321,30 @@ extern "C" char *fn_1_4E8958(char *p) { return p + 0xda; }
 
 extern "C" s32 fn_1_4E8960(s8 *p) { return p[2]; }
 
-extern "C" s32 CardRecord_GetPosition(s8 *p) { return p[3]; }
+extern "C" s32 CardRecord_GetPosition(s8 *p) { return ((CardRecord *)p)->position; }
 
 extern "C" short CardRecord_GetUniformNumber(short *p) {
-    return p[2];
+    return ((CardRecord *)p)->uniformNumber;
 }
 
-extern "C" s32 CardRecord_GetBattingSide(s8 *p) { return p[6]; }
+extern "C" s32 CardRecord_GetBattingSide(s8 *p) { return ((CardRecord *)p)->battingSide; }
 
 extern "C" s32 CardRecord_GetThrowingHand(s8 *arg0) {
-    return arg0[7];
+    return ((CardRecord *)arg0)->throwingHand;
 }
 
 extern "C" s16 CardRecord_GetHeight(u8 *arg0) {
-    return *(s16 *)(arg0 + 8);
+    return ((CardRecord *)arg0)->height;
 }
 
 extern "C" s16 CardRecord_GetWeight(u8 *arg0) {
-    return *(s16 *)(arg0 + 0xA);
+    return ((CardRecord *)arg0)->weight;
 }
 
 #pragma cplusplus reset
 
 void *CardRecord_GetBirthDate(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (((CardRecord *)arg0)->objC);
 }
 
 u8* fn_1_4E89B0(u8* arg0) {
@@ -1395,31 +1416,31 @@ extern "C" void CardAlbumMenu_FillPage(Album_4E62E4 *self, s32 next, s32 entry) 
 extern "C" void CardAlbumMenu_TogglePage(u8 *arg0) {
     s32 i;
     s32 count;
-    if (arg0[0x554E] != 0) {
-        arg0[0x554E] = 0;
-        arg0[0x554F] = 1;
+    if (((CardAlbumMenu *)arg0)->unk554E != 0) {
+        ((CardAlbumMenu *)arg0)->unk554E = 0;
+        ((CardAlbumMenu *)arg0)->unk554F = 1;
         for (i = 0; i < 2; i++) {
-            Screen_AttachNode(*(void **)(arg0 + i * 4 + 0x5640), (void *)Screen_GetLayer(arg0, 0xD));
+            Screen_AttachNode(((CardAlbumMenu *)arg0)->unk5640[i], (void *)Screen_GetLayer(arg0, 0xD));
         }
         ScreenShade_Fade(((CardAlbumMenu *)arg0)->unk5550, 8, 0.5f, 0.0f);
     } else {
-        count = CardEntryList_GetCount((int *)(((CardAlbumMenu *)arg0)->obj2948));
+        count = CardEntryList_GetCount((int *)(&((CardAlbumMenu *)arg0)->cardEntries));
         if (((CardAlbumMenu *)arg0)->unk2B88 == 0) {
-            (((VCls5097CC *)((CardAlbumMenu *)arg0)->unk5640))->vf10(0);
+            (((VCls5097CC *)((CardAlbumMenu *)arg0)->unk5640[0]))->vf10(0);
         } else {
-            (((VCls5097CC *)((CardAlbumMenu *)arg0)->unk5640))->vf10(1);
+            (((VCls5097CC *)((CardAlbumMenu *)arg0)->unk5640[0]))->vf10(1);
         }
         if (((CardAlbumMenu *)arg0)->unk2B88 == count - 1) {
-            (((VCls5097CC *)((CardAlbumMenu *)arg0)->unk5644))->vf10(0);
+            (((VCls5097CC *)((CardAlbumMenu *)arg0)->unk5640[1]))->vf10(0);
         } else {
-            (((VCls5097CC *)((CardAlbumMenu *)arg0)->unk5644))->vf10(1);
+            (((VCls5097CC *)((CardAlbumMenu *)arg0)->unk5640[1]))->vf10(1);
         }
         for (i = 0; i < 2; i++) {
-            Screen_AttachNode(*(void **)(arg0 + i * 4 + 0x5640), (void *)Screen_GetLayer(arg0, 0xD));
+            Screen_AttachNode(((CardAlbumMenu *)arg0)->unk5640[i], (void *)Screen_GetLayer(arg0, 0xD));
         }
-        arg0[0x554E] = 1;
-        arg0[0x554F] = 1;
-        ((VCls5097CC *)(((CardAlbumMenu *)arg0)->obj5560))->vf10(1);
+        ((CardAlbumMenu *)arg0)->unk554E = 1;
+        ((CardAlbumMenu *)arg0)->unk554F = 1;
+        ((VCls5097CC *)(&((CardAlbumMenu *)arg0)->pane5560))->vf10(1);
         ScreenShade_Fade(((CardAlbumMenu *)arg0)->unk5550, 8, 0.0f, 0.5f);
     }
 }
@@ -1538,11 +1559,11 @@ void *CardEntryList_Init(void *);
 void *CardEntryList_InitBlock(void *);
 void *CardEntryList_Init(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_14195C);
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    CardEntryList_InitBlock(((CardEntryList *)arg0)->obj10);
+    *(u32 *)&((CardEntryList *)fields)->vtable = (u32)((u8 *)lbl_1_data_14195C);
+    ((CardEntryList *)fields)->unk4 = 0;
+    *(u32 *)&((CardEntryList *)fields)->unk8 = 1;
+    ((CardEntryList *)fields)->unkC = 0;
+    CardEntryList_InitBlock(((CardEntryList *)arg0)->cardEntryList);
     return arg0;
 }
 
@@ -1550,11 +1571,11 @@ int CardEntryList_FreeBlocks(void *);
 void *CardEntryList_DestroyBlock(void *, s32);
 void *CardEntryList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_14195C);
+        ((CardEntryList *)arg0)->vtable = ((u8 *)lbl_1_data_14195C);
         CardEntryList_FreeBlocks(arg0);
         *(int *)(((char *)((CardEntryList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((CardEntryList *)arg0)->unk18) = 0;
-        CardEntryList_DestroyBlock(((CardEntryList *)arg0)->obj10, -1);
+        CardEntryList_DestroyBlock(((CardEntryList *)arg0)->cardEntryList, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1579,7 +1600,7 @@ s32 *CardEntryList_FindEntry(void *, u32);
 s32 *CardEntryList_FindEntry(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (void *)((CardEntryList *)arg0)->cardEntryList;
     u32 i;
     for (i = 0; i < n; i++) {
         node = *(char **)(node + 4);
@@ -1587,7 +1608,7 @@ s32 *CardEntryList_FindEntry(void *arg0, u32 arg1) {
     return (s32 *)(node + off * 4 + 0xc);
 }
 
-int CardEntryList_ReadCount(int* arg0) { return arg0[1]; }
+int CardEntryList_ReadCount(int* arg0) { return (int)((CardEntryList *)arg0)->unk4; }
 
 #pragma cplusplus on
 extern "C" int CardEntryList_FreeBlocks(void *arg0) {
@@ -1598,10 +1619,10 @@ extern "C" int CardEntryList_FreeBlocks(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    ((CardEntryList *)arg0)->unk18 = ((CardEntryList *)arg0)->obj10;
-    ((CardEntryList *)arg0)->unk14 = ((CardEntryList *)arg0)->obj10;
+    ((CardEntryList *)arg0)->unk18 = ((CardEntryList *)arg0)->cardEntryList;
+    ((CardEntryList *)arg0)->unk14 = ((CardEntryList *)arg0)->cardEntryList;
     ((CardEntryList *)arg0)->unk4 = 0;
-    ((CardEntryList *)arg0)->unk8 = 1;
+    *(s32 *)&((CardEntryList *)arg0)->unk8 = 1;
     ((CardEntryList *)arg0)->unkC = 0;
     return 1;
 }
@@ -1615,11 +1636,11 @@ int CardEntryList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((CardEntryList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((CardEntryList *)arg0)->obj10;
+    ((CardEntryList *)node)->unk8 = ((CardEntryList *)arg0)->unk18;
+    ((CardEntryList *)node)->unk4 = ((CardEntryList *)arg0)->cardEntryList;
     *(void **)((char *)((CardEntryList *)arg0)->unk18 + 4) = node;
     ((CardEntryList *)arg0)->unk18 = node;
-    ((CardEntryList *)arg0)->unk8 += 1;
+    *(s32 *)&((CardEntryList *)arg0)->unk8 += 1;
     ((CardEntryList *)arg0)->unkC = 0;
     return 1;
 }
@@ -1627,8 +1648,8 @@ int CardEntryList_AddBlock(void *arg0) {
 extern void *lbl_1_data_141968[];
 void *CardEntryList_InitBlock(void *arg0) {
     ((CardEntryList *)arg0)->vtable = ((u32 *)lbl_1_data_141968);
-    ((CardEntryList *)arg0)->unk8 = (s32)arg0;
-    ((CardEntryList *)arg0)->unk4 = (s32)arg0;
+    *(s32 *)&((CardEntryList *)arg0)->unk8 = (s32)arg0;
+    *(s32 *)&((CardEntryList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -1636,7 +1657,7 @@ void *CardEntryList_InitBlock(void *arg0) {
 extern "C" void *CardEntryList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VCls501FE8 *obj = *(VCls501FE8 **)((u8 *)&((CardEntryList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_141968);
+        ((CardEntryList *)arg0)->vtable = ((u32 *)lbl_1_data_141968);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);

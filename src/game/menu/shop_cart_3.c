@@ -1,5 +1,9 @@
 /* ShopCart, ShopCardPool and SoundOptions. Code from 0x6E2330 to 0x6E2FF0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/match/game_state.h"
+#include "game/menu/shop_card_pool_data.h"
+#include "game/menu/shop_cart_entry_data.h"
 #include "game/menu/types.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
@@ -112,21 +116,28 @@ extern void *lbl_1_data_164658[];
 #pragma scheduling off
 #pragma scheduling reset
 
+/* 0x2E4 bytes */
+typedef struct ShopCart {
+    /* 000 */ void *vtbl;
+    /* 004 */ u8 obj4[0x2DE];
+    /* 2E2 */ u8 obj2E2[2];
+} ShopCart;
+
 void *ShopCart_Create(void *arg0) {
-    u8 *end = (u8 *)arg0 + 0x2e2;
-    u8 *p = (u8 *)arg0 + 4;
-    *(void **)arg0 = ((u8 *)lbl_1_data_164658);
+    u8 *end = ((ShopCart *)arg0)->obj2E2;
+    u8 *p = (u8 *)((ShopCart *)arg0)->obj4;
+    ((ShopCart *)arg0)->vtbl = ((u8 *)lbl_1_data_164658);
     do {
         ShopCartEntry_Init(p);
         p += 2;
     } while (p < end);
-    memset((void *)((u32)arg0 + 4), 0, 0x2de);
+    memset((void *)((u32)arg0 + OFFSET_OF(ShopCart, obj4)), 0, 0x2de);
     return arg0;
 }
 
 void* ShopCartEntry_Init(u8* arg0) {
-    arg0[0] = 0;
-    arg0[1] = 0;
+    ((ShopCartEntry *)arg0)->unk0 = 0;
+    ((ShopCartEntry *)arg0)->amount = 0;
     return arg0;
 }
 
@@ -263,27 +274,27 @@ void ShopCardPool_ClearOrders(void *arg0) {
 }
 
 void ShopCardPool_ClearMixedCards(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x25C) = 0;
+    ((ShopCardPool *)arg0)->mixedCards = 0;
 }
 
 void ShopCardPool_ClearFielderCards(void *arg0) {
-    *(s32 *)((char *)arg0 + 0x260) = 0;
+    ((ShopCardPool *)arg0)->fielderCards = 0;
 }
 
 void ShopCardPool_ClearPitcherCards(void *arg0) {
-    *(s32 *)((char *)arg0 + 0x264) = 0;
+    ((ShopCardPool *)arg0)->pitcherCards = 0;
 }
 
 void ShopCardPool_AddMixedCards(void *arg0, s32 arg1) {
-    *(s32 *)((char *)arg0 + 0x25C) += arg1;
+    ((ShopCardPool *)arg0)->mixedCards += arg1;
 }
 
 void ShopCardPool_AddFielderCards(void *arg0, s32 arg1) {
-    *(s32 *)((char *)arg0 + 0x260) += arg1;
+    ((ShopCardPool *)arg0)->fielderCards += arg1;
 }
 
 void ShopCardPool_AddPitcherCards(void *arg0, s32 arg1) {
-    *(s32 *)((char *)arg0 + 0x264) += arg1;
+    ((ShopCardPool *)arg0)->pitcherCards += arg1;
 }
 
 s32 ShopCart_IsGroupOwned(void *arg0, s32 arg1) {
@@ -309,7 +320,7 @@ s32 ShopCart_IsGroupOwned(void *arg0, s32 arg1) {
 
 void *ShopCart_GetEntry(void *arg0, s32 arg1) {
     if ((u32)arg1 <= 0x16E) {
-        return (char *)arg0 + arg1 * 2 + 4;
+        return (char *)arg0 + arg1 * 2 + OFFSET_OF(ShopCart, obj4);
     }
     return 0;
 }
@@ -324,22 +335,22 @@ void SoundOptions_Reset(void) {
     extern void SoundLevels_SetCheering(s32);
     extern void SoundLevels_SetCrowd(s32);
     s8 *p = (s8 *)gGameState;
-    s8 *q = p + 0x15F;
+    s8 *q = p + OFFSET_OF(GameState, sound.levels);
     s32 mode;
-    p[0x15C] = ((s32 (*)())Sound_GetOutputMode)(Engine_GetSound());
-    p[0x15D] = 0;
-    p[0x15E] = 1;
+    p[OFFSET_OF(GameState, sound)] = ((s32 (*)())Sound_GetOutputMode)(Engine_GetSound());
+    p[OFFSET_OF(GameState, sound.unk1)] = 0;
+    p[OFFSET_OF(GameState, sound.isDefault)] = 1;
     q[0] = 3;
     q[1] = 2;
     q[2] = 2;
     q[3] = 3;
     q[4] = 3;
-    p[0x164] = q[0];
-    p[0x165] = q[1];
-    p[0x166] = q[2];
-    p[0x167] = q[3];
-    p[0x168] = q[4];
-    mode = p[0x15C];
+    p[OFFSET_OF(GameState, sound.customLevels)] = q[0];
+    p[OFFSET_OF(GameState, sound.customLevels[1])] = q[1];
+    p[OFFSET_OF(GameState, sound.customLevels[2])] = q[2];
+    p[OFFSET_OF(GameState, sound.customLevels[3])] = q[3];
+    p[OFFSET_OF(GameState, sound.customLevels[4])] = q[4];
+    mode = p[OFFSET_OF(GameState, sound)];
     switch (mode) {
     case 0:
         Sound_SetOutputMode(Engine_GetSound(), 0);
@@ -354,12 +365,12 @@ void SoundOptions_Reset(void) {
         Sound_SetOutputMode(Engine_GetSound(), 1);
         break;
     }
-    if (p[0x15E] == 0) {
-        SoundLevels_SetVoice(p[0x15F]);
-        fn_80023FF8(p[0x160]);
-        fn_8002402C(p[0x161]);
-        SoundLevels_SetCheering(p[0x162]);
-        SoundLevels_SetCrowd(p[0x163]);
+    if (p[OFFSET_OF(GameState, sound.isDefault)] == 0) {
+        SoundLevels_SetVoice(p[OFFSET_OF(GameState, sound.levels)]);
+        fn_80023FF8(p[OFFSET_OF(GameState, sound.levels[1])]);
+        fn_8002402C(p[OFFSET_OF(GameState, sound.levels[2])]);
+        SoundLevels_SetCheering(p[OFFSET_OF(GameState, sound.levels[3])]);
+        SoundLevels_SetCrowd(p[OFFSET_OF(GameState, sound.levels[4])]);
     } else {
         SoundLevels_SetVoice(3);
         fn_80023FF8(2);
@@ -378,7 +389,7 @@ void SoundOptions_Apply(void) {
     extern void SoundLevels_SetCheering(s32);
     extern void SoundLevels_SetCrowd(s32);
     s8 *p = (s8 *)gGameState;
-    switch (p[0x15C]) {
+    switch (p[OFFSET_OF(GameState, sound)]) {
     case 0:
         Sound_SetOutputMode(Engine_GetSound(), 0);
         break;
@@ -392,12 +403,12 @@ void SoundOptions_Apply(void) {
         Sound_SetOutputMode(Engine_GetSound(), 1);
         break;
     }
-    if (p[0x15E] == 0) {
-        SoundLevels_SetVoice(p[0x15F]);
-        fn_80023FF8(p[0x160]);
-        fn_8002402C(p[0x161]);
-        SoundLevels_SetCheering(p[0x162]);
-        SoundLevels_SetCrowd(p[0x163]);
+    if (p[OFFSET_OF(GameState, sound.isDefault)] == 0) {
+        SoundLevels_SetVoice(p[OFFSET_OF(GameState, sound.levels)]);
+        fn_80023FF8(p[OFFSET_OF(GameState, sound.levels[1])]);
+        fn_8002402C(p[OFFSET_OF(GameState, sound.levels[2])]);
+        SoundLevels_SetCheering(p[OFFSET_OF(GameState, sound.levels[3])]);
+        SoundLevels_SetCrowd(p[OFFSET_OF(GameState, sound.levels[4])]);
     } else {
         SoundLevels_SetVoice(3);
         fn_80023FF8(2);
@@ -420,8 +431,8 @@ void SoundOptions_StartMatch(void) {
     S6E2A70 cfg;
     void *q;
     const u8 *p = gGameState;
-    if (p[0xD] != 0x80) {
-        *(S6E2A70 *)(p + 0x169) = cfg = *(const S6E2A70 *)(p + 0x15C);
+    if (p[OFFSET_OF(GameState, mode)] != 0x80) {
+        *(S6E2A70 *)(p + OFFSET_OF(GameState, soundAtStart)) = cfg = *(const S6E2A70 *)(p + OFFSET_OF(GameState, sound));
         mode = cfg.a;
         switch (mode) {
         case 0:
@@ -516,7 +527,7 @@ void SoundOptions_Load(void *arg0) {
     extern void SoundLevels_SetCrowd(s32);
     s32 mode;
     s32 old;
-    s8 *p = (s8 *)gGameState + 0x15C;
+    s8 *p = (void *)&((GameState *)gGameState)->sound;
     memset(p, 0, 0xD);
     memcpy(p, arg0, 0xD);
     old = p[0];

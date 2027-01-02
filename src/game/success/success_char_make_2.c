@@ -1,5 +1,8 @@
 /* SuccessCharMake, SuccessGameOver and SuccessPage. Code from 0x1BB800 to 0x1BDC48 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_page_data.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/success/types.h"
@@ -25,14 +28,15 @@
 #include "game/screen.h"
 #include "game/success/success_char_make_data.h"
 
-/* Success Game Over: 0x84 bytes. */
+/* 0x84 bytes */
 typedef struct SuccessGameOver {
-    u8 pad0[0x6C];
+    /* 00 */ SuccessPage page;
+    /* 44 */ u8 pad44[0x28];
     /* 6C */ s32 unk6C;
-    u8 pad70[0x10];
+    /* 70 */ u8 pad70[0x10];
     /* 80 */ u8 unk80;
-    u8 pad81[0x3];
 } SuccessGameOver;
+
 extern void SuccessCharMake_ListFormGroups(u8 *arg0);
 extern void *SuccessPage_CreateButton(void *, void *, void *, void *, void *);
 extern void SuccessCharMake_OpenPage(void *);
@@ -290,7 +294,7 @@ void *SuccessGameOver_Create(void *arg0, void *arg1) {
     self[0x74 / 4] = 0;
     self[0x78 / 4] = 0;
     *(f32 *)&self[0x7C / 4] = 1.0f;
-    if (lbl_1_bss_BA58[0x2C48] == 1) {
+    if (((SuccessState *)lbl_1_bss_BA58)->year == 1) {
         ((SuccessGameOver *)arg0)->unk80 = 0;
     } else {
         ((SuccessGameOver *)arg0)->unk80 = 1;
@@ -511,7 +515,7 @@ extern "C" void SuccessGameOver_Build(void *arg0) {
 
 /* Gives the layer where a full-screen scene of Success draws. */
 s32 SuccessPage_GetLayer(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x38);
+    return ((SuccessPage *)arg0)->layer;
 }
 
 /* Closes the Game Over scene and goes on to the next phase. */
@@ -649,8 +653,8 @@ extern "C" void *SuccessCharMake_Create(void *arg0, void *arg1) {
     u8 *p = (u8 *)arg0;
     ((s32 (*)(s32))SuccessWindow_Create)((s32)(p));
     *(void **)p = (void *)&(*(void * *)lbl_1_data_458D0);
-    *(void **)(p + 0x5C) = arg1;
-    *(s32 *)(p + 0x60) = 0;
+    ((SuccessCharMake *)p)->unk5C = arg1;
+    ((SuccessCharMake *)p)->successModel = 0;
     Player_SetSkinColor(lbl_1_bss_BA58, 0);
     Player_SetBattingSide(lbl_1_bss_BA58, 0);
     Player_SetThrowingHand(lbl_1_bss_BA58, 0);
@@ -683,9 +687,9 @@ extern "C" void *SuccessCharMake_Create(void *arg0, void *arg1) {
     Player_SetGlassesColor(lbl_1_bss_BA58, 0);
     Player_SetEarringSide(lbl_1_bss_BA58, 0);
     Player_SetEarringColor(lbl_1_bss_BA58, 0);
-    lbl_1_bss_BA58[0x138] |= 0x40;
+    ((SuccessState *)lbl_1_bss_BA58)->flags138 |= 0x40;
     for (j = 0; j < 30; j++) {
-        p[j + 0x24B] = Team_GetByListPlace(j + 1);
+        p[j + OFFSET_OF(SuccessCharMake, unk24B)] = Team_GetByListPlace(j + 1);
     }
     SuccessCharMake_Init(p);
     ((V *)p)->v1C(0);
@@ -698,11 +702,11 @@ void *SuccessCharMake_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = &(*(void * *)lbl_1_data_458D0);
         gSuccessCharMake[0] = 0;
-        if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
-            Task_Kill((void *)M2C_FIELD(arg0, s32 *, 0x60));
-            M2C_FIELD(arg0, s32 *, 0x60) = 0;
+        if (((SuccessCharMake *)arg0)->successModel != 0) {
+            Task_Kill((void *)(s32)((SuccessCharMake *)arg0)->successModel);
+            ((SuccessCharMake *)arg0)->successModel = 0;
         }
-        ((struct Flags1BC *)&lbl_1_bss_BA58[0x138])->b1 = 0;
+        ((struct Flags1BC *)&((SuccessState *)lbl_1_bss_BA58)->flags138)->b1 = 0;
         SuccessWindow_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1002,7 +1006,7 @@ extern "C" void SuccessCharMake_MoveCursor(void *arg0, s32 dir) {
         SuccessCharMake_TryBattingForm((s8 *)p, p->x180[9]);
         break;
     case 22:
-        lbl_1_bss_BA58[0x2A2D] = p->x24B[n % 30];
+        ((SuccessState *)lbl_1_bss_BA58)->recordTeam = p->x24B[n % 30];
         if (top == p->x1B4) {
             ((s32 (*)(s32, s32))SuccessCharMake_DrawLeagueMark)((s32)(p), (s32)(1));
         }
@@ -1016,7 +1020,7 @@ extern "C" void SuccessCharMake_MoveCursor(void *arg0, s32 dir) {
 
 /* Shows the pitching form under the cursor on the model. */
 void SuccessCharMake_TryPitchingForm(s8 *arg0, s32 arg1) {
-    s32 a = arg0[arg1 % 5 + 0x1BA];
+    s32 a = ((SuccessCharMake *)arg0)->unk1BA[arg1 % 5];
     s32 k = a + 4;
     s32 b = (arg0 + k)[0x180];
     s32 c = (arg0 + b)[0x1C4];
@@ -1031,7 +1035,7 @@ void SuccessCharMake_TryPitchingForm(s8 *arg0, s32 arg1) {
 
 /* Shows the batting form under the cursor on the model. */
 void SuccessCharMake_TryBattingForm(s8 *arg0, s32 arg1) {
-    s32 a = arg0[arg1 % 9 + 0x1BA];
+    s32 a = ((SuccessCharMake *)arg0)->unk1BA[arg1 % 9];
     s32 k = a + 10;
     s32 b = (arg0 + k)[0x180];
     s32 c = (arg0 + b)[0x1C4];
@@ -1102,10 +1106,10 @@ extern "C" s32 SuccessCharMake_Accept(void *arg0) {
         } else {
             n = 0;
         }
-        lbl_1_bss_BA58[0x2A1C] = lbl_1_rodata_14E20[n];
+        ((SuccessState *)lbl_1_bss_BA58)->unk2A1C = lbl_1_rodata_14E20[n];
         i = p->x180[0x16];
         i %= 30;
-        lbl_1_bss_BA58[0x2A2D] = p->x24B[i];
+        ((SuccessState *)lbl_1_bss_BA58)->recordTeam = p->x24B[i];
         p->x42 = 1;
         p->x41 = 0;
         ((V *)p)->v24();
@@ -1179,18 +1183,18 @@ s32 SuccessCharMake_GoBack(void * p_) {
     if ((s8)p[0x17E] == 0) {
         return -1;
     }
-    p[0x17F] = p[0x17E];
+    ((SuccessCharMake *)p)->unk17F = ((SuccessCharMake *)p)->unk17E;
     (p + (s8)p[0x17E])[0x180] = 0;
     switch ((s8)p[0x17E]) {
     case 1:
-        p[0x17E]--;
+        ((SuccessCharMake *)p)->unk17E--;
         break;
     case 2:
         SuccessCharMake_ShowPosition(p, 0);
-        p[0x17E]--;
+        ((SuccessCharMake *)p)->unk17E--;
         break;
     case 3:
-        p[0x17E]--;
+        ((SuccessCharMake *)p)->unk17E--;
         ((s32 (*)())SuccessCharMake_TryPitchingForm)(p, 0);
         break;
     case 4:
@@ -1198,10 +1202,10 @@ s32 SuccessCharMake_GoBack(void * p_) {
     case 6:
     case 7:
     case 8:
-        p[0x17E] = 3;
+        ((SuccessCharMake *)p)->unk17E = 3;
         break;
     case 9:
-        p[0x17E] = 2;
+        ((SuccessCharMake *)p)->unk17E = 2;
         ((s32 (*)())SuccessCharMake_TryBattingForm)(p, 0);
         break;
     case 10:
@@ -1213,32 +1217,32 @@ s32 SuccessCharMake_GoBack(void * p_) {
     case 16:
     case 17:
     case 18:
-        p[0x17E] = 9;
+        ((SuccessCharMake *)p)->unk17E = 9;
         break;
     case 19:
         if ((s8)p[0x182] < 3) {
-            p[0x17E] = (p + (s8)p[0x183])[0x1BA] + 4;
+            ((SuccessCharMake *)p)->unk17E = (p + (s8)p[0x183])[0x1BA] + 4;
         } else {
-            p[0x17E] = (p + (s8)p[0x189])[0x1BA] + 10;
+            ((SuccessCharMake *)p)->unk17E = (p + (s8)p[0x189])[0x1BA] + 10;
         }
         break;
     case 20:
     case 21:
-        p[0x17E] = 0x13;
+        ((SuccessCharMake *)p)->unk17E = 0x13;
         break;
     case 22:
         if ((s8)p[0x193] != 0) {
             if ((s8)p[0x182] < 3) {
-                p[0x17E] = 0x14;
+                ((SuccessCharMake *)p)->unk17E = 0x14;
             } else {
-                p[0x17E] = 0x15;
+                ((SuccessCharMake *)p)->unk17E = 0x15;
             }
         } else {
-            p[0x17E] = 0x13;
+            ((SuccessCharMake *)p)->unk17E = 0x13;
         }
         break;
     case 23:
-        p[0x17E]--;
+        ((SuccessCharMake *)p)->unk17E--;
         break;
     }
     SuccessCharMake_OpenPage(p);

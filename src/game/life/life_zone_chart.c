@@ -1,5 +1,7 @@
 /* LifeZoneChart and LifeAgent. Code from 0x400B98 to 0x4012FC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
@@ -13,22 +15,24 @@
 #include "game/ui/scroll_window.h"
 #include "engine/file/file_data.h"
 
-/* Life Zone Chart: 0x2A0 bytes. */
+/* 0x2A0 bytes */
 typedef struct LifeZoneChart {
-    u8 pad0[0x38];
-    /* 038 */ u8 *unk38;
+    /* 000 */ UpdateTask task;
+    /* 038 */ void *unk38;
     /* 03C */ u8 unk3C;
-    u8 pad3D[0x3];
     /* 040 */ s32 unk40;
-    /* 0044 */ u8 pad44[0xC];
-    /* 0050 */ u8 obj50[0xE0];
-    /* 0130 */ void *unk130;
-    /* 0134 */ void *unk134;
-    /* 0138 */ u8 obj138[0x24];
-    /* 015C */ u8 obj15C[0x34];
-    /* 0190 */ u8 obj190[0x4];
-    /* 0194 */ u8 pad194[0x10C];
+    /* 044 */ u8 pad44[0xC];
+    /* 050 */ Pane pane;
+    /* 12C */ u8 pad12C[0x4];
+    /* 130 */ void *unk130;
+    /* 134 */ void *unk134;
+    /* 138 */ s32 unk138[9];
+    /* 15C */ s32 unk15C[2];
+    /* 164 */ u8 pad164[0x2C];
+    /* 190 */ Picture picture;
+    /* 284 */ u8 pad284[0x1C];
 } LifeZoneChart;
+
 extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_AddText(void *, s32, u32, s32, u32);
 extern void *lbl_1_data_132470[];
@@ -725,15 +729,15 @@ void *LifeZoneChart_Create(void *arg0) {
     *(s32 *)((u8 *)&((LifeZoneChart *)p)->unk38) = 0;
     ((LifeZoneChart *)p)->unk3C = 0;
     ((LifeZoneChart *)p)->unk40 = 0;
-    Pane_Create(((LifeZoneChart *)p)->obj50);
+    Pane_Create(&((LifeZoneChart *)p)->pane);
     *(s32 *)((u8 *)&((LifeZoneChart *)p)->unk130) = 0;
     *(s32 *)((u8 *)&((LifeZoneChart *)p)->unk134) = 0;
-    Picture_Create(((LifeZoneChart *)p)->obj190);
+    Picture_Create(&((LifeZoneChart *)p)->picture);
     for (i = 0; i < 9; i++) {
-        ((s32 *)(((LifeZoneChart *)p)->obj138))[i] = 0;
+        ((s32 *)(((LifeZoneChart *)p)->unk138))[i] = 0;
     }
     for (i = 0; i < 2; i++) {
-        ((s32 *)(((LifeZoneChart *)p)->obj15C))[i] = 0;
+        ((s32 *)(((LifeZoneChart *)p)->unk15C))[i] = 0;
     }
     return arg0;
 }
@@ -756,21 +760,21 @@ extern "C" void *LifeZoneChart_Destroy(void *arg0, s32 arg1) {
             *(VObjDel44E4D4 **)((u8 *)&((LifeZoneChart *)self)->unk134) = 0;
         }
         for (i = 0, off = 0; i < 9; i++, off += 4) {
-            obj = *(VObjDel44E4D4 **)(self + off + 0x138);
+            obj = *(VObjDel44E4D4 **)(self + off + OFFSET_OF(LifeZoneChart, unk138));
             if (obj != 0) {
                 delete obj;
-                *(VObjDel44E4D4 **)(self + (u32)off + 0x138) = 0;
+                *(VObjDel44E4D4 **)(self + (u32)off + OFFSET_OF(LifeZoneChart, unk138)) = 0;
             }
         }
         for (s32 i = 0, off = 0; i < 2; i++, off += 4) {
-            obj = *(VObjDel44E4D4 **)(self + off + 0x15C);
+            obj = *(VObjDel44E4D4 **)(self + off + OFFSET_OF(LifeZoneChart, unk15C));
             if (obj != 0) {
                 delete obj;
-                *(VObjDel44E4D4 **)(self + (u32)off + 0x15C) = 0;
+                *(VObjDel44E4D4 **)(self + (u32)off + OFFSET_OF(LifeZoneChart, unk15C)) = 0;
             }
         }
-        Picture_Destroy(((LifeZoneChart *)self)->obj190, -1);
-        Pane_Destroy(((LifeZoneChart *)self)->obj50, -1);
+        Picture_Destroy(&((LifeZoneChart *)self)->picture, -1);
+        Pane_Destroy(&((LifeZoneChart *)self)->pane, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -779,7 +783,7 @@ extern "C" void *LifeZoneChart_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void LifeZoneChart_Update(LifeZoneChart *self) {
-    if (self->unk3C != 1 && ((*(u32 *)(self->unk38 + 0x68) >> 16) & 3) == 2) {
+    if (*(u8 *)((u8 *)self + OFFSET_OF(LifeZoneChart, unk3C)) != 1 && ((*(u32 *)(((u8 *)self->unk38) + 0x68) >> 16) & 3) == 2) {
         if (self->unk40 >= 0x78) {
             self->unk40 = 0;
         }
@@ -907,7 +911,7 @@ extern "C" void LifeZoneChart_ShowSide(void *arg0, s32 side) {
 #pragma opt_propagation reset
 
 void LifeZoneChart_SetPos(void *arg0, void *arg1) {
-    Pane_SetPos(((LifeZoneChart *)arg0)->obj50);
+    Pane_SetPos(&((LifeZoneChart *)arg0)->pane);
 }
 
 void LifeAgent_GetName(int arg0) {

@@ -1,5 +1,6 @@
 /* SeasonAnimatedPicture and SeasonHelpSet. Code from 0x5718C8 to 0x571AE8 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/season_animated_picture_data.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
 #include "game/season/ui/season_animated_picture.h"
@@ -360,11 +361,11 @@ extern "C" void SeasonAnimatedPicture_StartAnimation(Obj57191C *self) {
 }
 
 extern "C" s32 SeasonAnimatedPicture_IsPlaying(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0xF0) == 1;
+    return *(s32 *)&((SeasonAnimatedPicture *)arg0)->unkF0 == 1;
 }
 
 extern "C" void SeasonAnimatedPicture_Stop(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
+    ((SeasonAnimatedPicture *)arg0)->unkF0 = 0;
 }
 
 #pragma cplusplus reset
@@ -378,7 +379,7 @@ extern "C" void SeasonAnimatedPicture_Finish(Unk5719BC *self) {
     if (((u8 *)self)[0xF8] != 0) {
         self->vf44();
     } else {
-        *(s32 *)((u8 *)self + 0xF0) = 0;
+        ((SeasonAnimatedPicture *)self)->unkF0 = 0;
     }
 }
 #pragma dont_inline reset

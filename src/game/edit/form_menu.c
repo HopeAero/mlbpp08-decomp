@@ -1,5 +1,8 @@
 /* FormMenu and IdList. Code from 0x86460 to 0x8843C of ovl_main. */
 #include "common.h"
+#include "game/roster/block_list.h"
+#include "game/roster/offset_of.h"
+#include "game/edit/edit_session.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -92,7 +95,8 @@ int fn_1_88310(int *);
 typedef struct FormEntry { void *name; u32 id; } FormEntry;
 
 typedef struct FormMenu {
-    /* 0000 */ u8 pad0[0x2938];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2934];
     /* 2938 */ u8 obj2938[0xE4];
     /* 2A1C */ char *unk2A1C;
     /* 2A20 */ char *unk2A20;
@@ -128,7 +132,7 @@ void *FormMenu_Create(void *arg0) {
     extern FormEntry lbl_1_bss_75B0[];
     u8 *p = (u8 *)arg0;
     MenuScreen_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_90CC);
+    ((FormMenu *)p)->vtable = ((u8 *)lbl_1_data_90CC);
     Player_Create(((FormMenu *)p)->obj2938);
     IdList_Create(((FormMenu *)p)->obj2A24);
     LookPreview_Create(((FormMenu *)p)->obj2AE0);
@@ -140,7 +144,7 @@ void *FormMenu_Create(void *arg0) {
     __construct_array(((FormMenu *)p)->objCBF0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
     *(void **)((u8 *)&((FormMenu *)p)->unk2A1C) = lbl_1_bss_7548;
     *(void **)((u8 *)&((FormMenu *)p)->unk2A20) = lbl_1_bss_75B0;
-    fn_1_86644(p + 0x2A24);
+    fn_1_86644(p + OFFSET_OF(FormMenu, obj2A24));
     ((FormMenu *)p)->unk2AC8 = 0;
     ((FormMenu *)p)->unk2AD0 = -1;
     ((FormMenu *)p)->unk2AC4 = 0;
@@ -153,7 +157,7 @@ void *FormMenu_Create(void *arg0) {
 
 /* Creates an empty list of small numbers, such as those of players or forms. */
 void *IdList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x9C) = (u32)((u8 *)lbl_1_data_91A8);
+    ((IdList *)arg0)->unk9C = (u32)((u8 *)lbl_1_data_91A8);
     IdList_Init(arg0);
     return arg0;
 }
@@ -179,27 +183,27 @@ int fn_1_86644(void *arg0) {
 extern "C" void *FormMenu_Destroy(u8 *arg0, s32 arg1) {
     extern void *lbl_1_data_90CC[];
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_90CC);
+        ((FormMenu *)arg0)->vtable = ((u8 *)lbl_1_data_90CC);
         fn_1_86644(((FormMenu *)arg0)->obj2A24);
         if (((VDel86648 *)((FormMenu *)arg0)->unkCF00) != 0) {
             delete ((VDel86648 *)((FormMenu *)arg0)->unkCF00);
-            *(VDel86648 **)(arg0 + 0xCF00) = 0;
+            *(VDel86648 * *)((u8 *)&((FormMenu *)arg0)->vtable + OFFSET_OF(FormMenu, unkCF00)) = 0;
         }
         if (((VDel86648 *)((FormMenu *)arg0)->unkCEFC) != 0) {
             delete ((VDel86648 *)((FormMenu *)arg0)->unkCEFC);
-            *(VDel86648 **)(arg0 + 0xCEFC) = 0;
+            *(VDel86648 * *)((u8 *)&((FormMenu *)arg0)->vtable + OFFSET_OF(FormMenu, unkCEFC)) = 0;
         }
         if (((VDel86648 *)((FormMenu *)arg0)->unkCEF8) != 0) {
             delete ((VDel86648 *)((FormMenu *)arg0)->unkCEF8);
-            *(VDel86648 **)(arg0 + 0xCEF8) = 0;
+            *(VDel86648 * *)((u8 *)&((FormMenu *)arg0)->vtable + OFFSET_OF(FormMenu, unkCEF8)) = 0;
         }
         if (((VDel86648 *)((FormMenu *)arg0)->unkCEF4) != 0) {
             delete ((VDel86648 *)((FormMenu *)arg0)->unkCEF4);
-            *(VDel86648 **)(arg0 + 0xCEF4) = 0;
+            *(VDel86648 * *)((u8 *)&((FormMenu *)arg0)->vtable + OFFSET_OF(FormMenu, unkCEF4)) = 0;
         }
         if (((VDel86648 *)((FormMenu *)arg0)->unkCEF0) != 0) {
             delete ((VDel86648 *)((FormMenu *)arg0)->unkCEF0);
-            *(VDel86648 **)(arg0 + 0xCEF0) = 0;
+            *(VDel86648 * *)((u8 *)&((FormMenu *)arg0)->vtable + OFFSET_OF(FormMenu, unkCEF0)) = 0;
         }
         __destroy_arr(((FormMenu *)arg0)->objCBF0, (void *)Picture_Destroy, 0x100, 3);
         __destroy_arr(((FormMenu *)arg0)->objA4F0, (void *)Picture_Destroy, 0x100, 0x27);
@@ -208,7 +212,7 @@ extern "C" void *FormMenu_Destroy(u8 *arg0, s32 arg1) {
         Picture_Destroy(((FormMenu *)arg0)->obj98F0, -1);
         __destroy_arr(((FormMenu *)arg0)->obj96F0, (void *)Picture_Destroy, 0x100, 2);
         LookPreview_Destroy(((FormMenu *)arg0)->obj2AE0, -1);
-        IdList_Destroy(arg0 + 0x2A24, -1);
+        IdList_Destroy((u8 *)&((FormMenu *)arg0)->vtable + OFFSET_OF(FormMenu, obj2A24), -1);
         Player_Destroy(((FormMenu *)arg0)->obj2938, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
@@ -656,7 +660,7 @@ extern void LookPreview_Update(void *);
 /* Waits until the player has his face and uniform before the list of forms comes in. */
 void FormMenu_UpdateEnter(u8 *arg0) {
     LookPreview_Update(((FormMenu *)arg0)->obj2AE0);
-    if (fn_1_1430C(arg0 + 0x2ae0) != 0) {
+    if (fn_1_1430C((u8 *)&((FormMenu *)arg0)->vtable + OFFSET_OF(FormMenu, obj2AE0)) != 0) {
         Screen_UpdateEnter(arg0);
     }
 }
@@ -672,7 +676,7 @@ void FormMenu_TryForm(void *arg0, u32 arg1) {
     u16 *entry;
     u16 v;
     if (arg1 < (u32)fn_1_873A4((int *)(((FormMenu *)base)->obj2A24))) {
-        entry = (u16 *)fn_1_87FE8(base + 0x2a24, arg1);
+        entry = (u16 *)fn_1_87FE8((u8 *)&((FormMenu *)base)->vtable + OFFSET_OF(FormMenu, obj2A24), arg1);
         v = *entry;
         if (v & 0x8000) {
             ((FormMenu *)base)->unk2AD0 = *(s32 *)(((FormMenu *)base)->unk2A20 + 4) + (v & 0x7FFF);
@@ -680,9 +684,9 @@ void FormMenu_TryForm(void *arg0, u32 arg1) {
             ((FormMenu *)base)->unk2AD0 = *(s32 *)(((FormMenu *)base)->unk2A1C + (v << 3) + 4);
         }
         if (((FormMenu *)base)->unk2AC4 == 2) {
-            LookPreview_ShowPitchingForm(((FormMenu *)base)->obj2AE0, (u16)ShopItem_GetPitchingForm((s32)(*(void **)(base + 0x2ad0))));
+            LookPreview_ShowPitchingForm(((FormMenu *)base)->obj2AE0, (u16)ShopItem_GetPitchingForm((s32)(*(void * *)((u8 *)&((FormMenu *)base)->vtable + OFFSET_OF(FormMenu, unk2AD0)))));
         } else {
-            LookPreview_ShowBattingForm(((FormMenu *)base)->obj2AE0, ShopItem_GetBattingForm(*(void **)(base + 0x2ad0)));
+            LookPreview_ShowBattingForm(((FormMenu *)base)->obj2AE0, ShopItem_GetBattingForm(*(void * *)((u8 *)&((FormMenu *)base)->vtable + OFFSET_OF(FormMenu, unk2AD0))));
         }
     }
 }
@@ -697,22 +701,22 @@ void FormMenu_FindPresentForm(u8 *arg0) {
     s32 b = 0;
     s32 idx;
     u32 i = 0;
-    for (; i < (u32)fn_1_873A4((int *)(arg0 + 0x2a24)); i++) {
+    for (; i < (u32)fn_1_873A4((int *)(arg0 + OFFSET_OF(FormMenu, obj2A24))); i++) {
         idx = b + a;
-        if (fn_1_873A4((int *)(arg0 + 0x2a24)) == 0) {
+        if (fn_1_873A4((int *)(arg0 + OFFSET_OF(FormMenu, obj2A24))) == 0) {
             break;
         }
-        if ((u32)idx == (u32)(fn_1_873A4((int *)(arg0 + 0x2a24)) - 1)) {
+        if ((u32)idx == (u32)(fn_1_873A4((int *)(arg0 + OFFSET_OF(FormMenu, obj2A24))) - 1)) {
             break;
         }
-        if ((u32)b < (u32)(fn_1_873A4((int *)(arg0 + 0x2a24)) - 13) && a >= 11) {
+        if ((u32)b < (u32)(fn_1_873A4((int *)(arg0 + OFFSET_OF(FormMenu, obj2A24))) - 13) && a >= 11) {
             b++;
-        } else if ((u32)a < (u32)(fn_1_873A4((int *)(arg0 + 0x2a24)) - 1) && a < 12) {
+        } else if ((u32)a < (u32)(fn_1_873A4((int *)(arg0 + OFFSET_OF(FormMenu, obj2A24))) - 1) && a < 12) {
             a++;
         }
         if (FormMenu_IsPresentForm(arg0, b + a) != 0) {
-            *(s32 *)(arg0 + 0x10000 - 0x30EC) = a;
-            *(s32 *)(arg0 + 0x10000 - 0x30E8) = b;
+            ((FormMenu *)arg0)->unkCF14 = a;
+            ((FormMenu *)arg0)->unkCF18 = b;
             break;
         }
     }
@@ -729,7 +733,7 @@ int FormMenu_IsPresentForm(void *arg0, int arg1)
     u32 id;
 
     if ((u32)arg1 < (u32)fn_1_873A4((int *)(((FormMenu *)base)->obj2A24))) {
-        entry = (u16 *)fn_1_87FE8(base + 0x2A24, arg1);
+        entry = (u16 *)fn_1_87FE8((u8 *)&((FormMenu *)base)->vtable + OFFSET_OF(FormMenu, obj2A24), arg1);
         v = *entry;
         if (v & 0x8000) {
             ((FormMenu *)base)->unk2AD0 = *(s32 *)(((FormMenu *)base)->unk2A20 + 4) + (v & 0x7FFF);
@@ -737,14 +741,14 @@ int FormMenu_IsPresentForm(void *arg0, int arg1)
             ((FormMenu *)base)->unk2AD0 = *(s32 *)(((FormMenu *)base)->unk2A1C + (v << 3) + 4);
         }
         if (((FormMenu *)base)->unk2AC4 == 2) {
-            id = (u16)ShopItem_GetPitchingForm((s32)(*(void **)(base + 0x2AD0)));
-            actual = Player_GetPitchingForm((u8 *)EditSession_Get() + 0x24);
+            id = (u16)ShopItem_GetPitchingForm((s32)(*(void * *)((u8 *)&((FormMenu *)base)->vtable + OFFSET_OF(FormMenu, unk2AD0))));
+            actual = Player_GetPitchingForm(&((EditSession *)EditSession_Get())->player);
             if (actual == id) {
                 return 1;
             }
         } else {
-            id = (u16)ShopItem_GetBattingForm(*(void **)(base + 0x2AD0));
-            actual = Player_GetBattingForm((u8 *)EditSession_Get() + 0x24);
+            id = (u16)ShopItem_GetBattingForm(*(void * *)((u8 *)&((FormMenu *)base)->vtable + OFFSET_OF(FormMenu, unk2AD0)));
+            actual = Player_GetBattingForm(&((EditSession *)EditSession_Get())->player);
             if (actual == id) {
                 return 1;
             }
@@ -762,7 +766,7 @@ void *IdList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    IdList_InitBlock((char *)arg0 + 0x10);
+    IdList_InitBlock(((IdList *)arg0)->obj10);
     return arg0;
 }
 
@@ -770,11 +774,11 @@ void *IdList_DestroyBlock(void *, s32);
 /* Frees the blocks of a list of small numbers. */
 void *IdList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_91B4);
+        *(void * *)&((IdList *)arg0)->unk0 = ((u8 *)lbl_1_data_91B4);
         IdList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        IdList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((IdList *)arg0)->unk18) + 4) = 0;
+        *(int *)&((IdList *)arg0)->unk18 = 0;
+        IdList_DestroyBlock(((IdList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -785,12 +789,12 @@ void *IdList_Free(void *arg0, int arg1) {
 void *IdList_Get(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(IdList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (void *)(node + off * 2 + 0xc);
+    return (void *)(node + off * 2 + OFFSET_OF(ListBlock, items));
 }
 #pragma dont_inline reset
 
@@ -804,14 +808,14 @@ int fn_1_88310(int* arg0) { return arg0[1]; }
 /* Empties a list of small numbers. */
 extern "C" int IdList_Clear(IdList *self) {
     VCallObjA3C48 *p;
-    *(s32 *)(*(char **)((char *)self + 0x18) + 4) = 0;
-    *(s32 *)((char *)self + 0x18) = 0;
-    p = *(VCallObjA3C48 **)((char *)self + 0x14);
+    *(s32 *)(((char *)((IdList *)self)->unk18) + 4) = 0;
+    *(s32 *)&((IdList *)self)->unk18 = 0;
+    p = ((VCallObjA3C48 *)((IdList *)self)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    self->unk18 = (char *)self + 0x10;
-    self->unk14 = (char *)self + 0x10;
+    self->unk18 = ((IdList *)self)->obj10;
+    self->unk14 = ((IdList *)self)->obj10;
     self->unk4 = 0;
     self->unk8 = 1;
     self->unkC = 0;
@@ -823,7 +827,7 @@ extern void *lbl_1_data_91C0[];
 /* Prepares a block of a list of small numbers. */
 void IdList_InitBlock(void *arg0) {
     IdList *self = (IdList *)arg0;
-    M2C_FIELD(self, void **, 0) = ((u32 *)lbl_1_data_91C0);
+    *(void * *)&((IdList *)self)->unk0 = ((u32 *)lbl_1_data_91C0);
     self->unk8 = (s32)self;
     self->unk4 = (s32)self;
 }
@@ -832,13 +836,13 @@ void IdList_InitBlock(void *arg0) {
 /* Frees a block of a list of small numbers and the ones after it. */
 extern "C" void *IdList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VCallObj89274 *obj = *(VCallObj89274 **)((char *)arg0 + 4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_91C0);
+        VCallObj89274 *obj = ((VCallObj89274 *)((IdList *)arg0)->unk4);
+        *(void * *)&((IdList *)arg0)->unk0 = ((u32 *)lbl_1_data_91C0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VCallObj89274 **)((char *)arg0 + 4) = 0;
+            *(VCallObj89274 * *)&((IdList *)arg0)->unk4 = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

@@ -15,9 +15,12 @@
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/sound/commentary_task.h"
-typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
-typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
-typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
+#include "game/match/celebration_data.h"
+typedef struct PitchRecord0 { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord0;
+typedef struct PitchLog0 { PitchRecord0 rec[300]; s32 count; } PitchLog0;
+typedef struct PitchView { u8 pad[0x4FE0]; PitchLog0 log[2]; } PitchView;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
 
@@ -25,8 +28,8 @@ typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     return a && b;
 }
 
@@ -62,7 +65,7 @@ struct BatVec { f32 x, y, z, w; } __attribute__((aligned(16)));
 typedef struct BatVec BatVec;
 typedef struct { f32 x, y, z, w; } Vec16 __attribute__((aligned(16)));
 typedef struct { u8 pad0[0x30]; BatVec stick[5]; u8 pad80[0xF0]; } TeamInput;
-typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 x4C, x4E, x50, x52, x54; } SwingStats;
+typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 x4C, x4E, x50, x52, x54; } SwingStats0;
 typedef struct { u8 x0; u8 pad1[0x17]; } BaseRunner;
 typedef struct {
     u8 pad0[0x37568];
@@ -199,7 +202,7 @@ typedef struct {
     u8 x37CD0;
     u8 x37CD1;
     u8 pad37CD2[0x7F2];
-    SwingStats x384C4[2];
+    SwingStats0 x384C4[2];
 } PlayState;
 typedef struct {
     u8 x0;
@@ -251,11 +254,11 @@ typedef struct {
     u8* x19FA0;
     u8 pad19FA4[0x8];
     s32 x19FAC;
-} GameState;
+} MatchView0;
 #define playState (*(PlayState **)gAtBat)
 /* The part of the play state the pitch aim uses: cursor, frames left and spread. */
 #define pitchAim (*(PitchAim **)gAtBat)
-#define gameState (*(GameState **)&gMatch)
+#define gameState (*(MatchView0 **)&gMatch)
 
 /* Cursor steps for the eight directions of the stick: normal swing and full swing. */
 static const f32 cursorStep[16][2] = {
@@ -285,13 +288,13 @@ static const f32 halfTurn[2] = { 180.0f, 3.1415927f };
 
 static inline s32 bat_input(void) {
     s32 r;
-    if (gameState->x6C7 != 0) {
+    if (((MatchState *)gameState)->cpuBats != 0) {
         r = 1;
-    } else if (playState->x377AC == 1) {
+    } else if (((AtBatState *)playState)->batterInput == 1) {
         r = 2;
     } else {
         r = 1;
-        if (playState->x377AC == 2) {
+        if (((AtBatState *)playState)->batterInput == 2) {
             r = 3;
         }
     }
@@ -325,11 +328,11 @@ __declspec(section ".rodata") static CursorReach cursorReach = { { 0.8f, 1.3f, 2
 /* Ready stance while the pitch is on its way: swing, show bunt or keep moving the cursor. */
 
 static inline s32 count_foul(void) {
-    playState->x3767A = 2;
-    playState->x37714 = 0;
-    playState->x376B3 = 0;
+    ((AtBatState *)playState)->swingMarks = 2;
+    ((AtBatState *)playState)->zone = 0;
+    ((AtBatState *)playState)->cursorColor = 0;
     Sound_PlayForBatter(0x2002);
-    gameState->x1A++;
+    ((MatchState *)gameState)->strikes++;
     return 1;
 }
 /* Adds a strike when the ball was fouled off out of play. */
@@ -428,7 +431,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
+        ((MatchTeam *)((MatchState *)gMatch)->teams[1])->newPitcher = 1;
     }
 }
 
@@ -438,7 +441,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
 
 /* With three balls a careful pitcher may give up the strike zone. */
 static inline BOOL avoidsWalk(void) {
-    return gameState->x1B == 3 && Player_HasWildTrait(gameState->x19FA0);
+    return ((MatchState *)gameState)->balls == 3 && Player_HasWildTrait(((MatchState *)gameState)->fielder[0].who);
 }
 static inline BOOL keepsInZone(void) {
     return avoidsWalk() && Rand_Range(2) == 0;
@@ -503,7 +506,7 @@ static inline BOOL throwsStrike(s32 speed) {
 
 #pragma dont_inline reset
 
-static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
+static inline u8 Get3756D(void) { return ((AtBatState *)gAtBat[0])->timer; }
 
 #pragma optimize_for_size on
 
@@ -566,14 +569,14 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
     if (((MatchState *)gMatch)->strikes == 2 && ((MatchState *)gMatch)->balls == 3 && ((MatchState *)gMatch)->outs == 2) {
-        if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
-            *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
+        if (((AtBatState *)((s32 *)gAtBat)[0])->runner[0] == 1) {
+            ((AtBatState *)((s32 *)gAtBat)[0])->runner[0] = 2;
             Runner_OrderSteal(1);
-            if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37771) == 1) {
-                *(u8 *)(((s32 *)gAtBat)[0] + 0x37771) = 2;
+            if (((AtBatState *)((s32 *)gAtBat)[0])->runner[1] == 1) {
+                ((AtBatState *)((s32 *)gAtBat)[0])->runner[1] = 2;
                 Runner_OrderSteal(2);
-                if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37772) == 1) {
-                    *(u8 *)(((s32 *)gAtBat)[0] + 0x37772) = 2;
+                if (((AtBatState *)((s32 *)gAtBat)[0])->runner[2] == 1) {
+                    ((AtBatState *)((s32 *)gAtBat)[0])->runner[2] = 2;
                     Runner_OrderSteal(3);
                 }
             }
@@ -611,12 +614,12 @@ static inline s32 startForcedRunners(void) {
 #pragma dont_inline on
 
 static inline void SetSlotState(s32 state) {
-    u8 *p = (u8 *)((s32 *)gAtBat)[0] + 0x30000;
+    u8 *p = &((AtBatState *)((s32 *)gAtBat)[0])->pitches[1][33].tally[1].byPlace[4][3][1];
     *(u8 *)(p + p[0x75D5] * 0x24 + 0x79BC) = state;
 }
 
 static inline void SetSlotStep(s32 step) {
-    u8 *p = (u8 *)((s32 *)gAtBat)[0] + 0x30000;
+    u8 *p = &((AtBatState *)((s32 *)gAtBat)[0])->pitches[1][33].tally[1].byPlace[4][3][1];
     *(u8 *)(p + p[0x75D5] * 0x24 + 0x79BD) = step;
 }
 
@@ -703,7 +706,7 @@ inline void Call738174(void *o) { ((V738174 *)o)->vf10(0); }
 static inline s32 Count73E6E8(void) {
     s32 n = 0;
     s32 k;
-    B73E6E8 *b = (B73E6E8 *)(GG + 0x18);
+    B73E6E8 *b = (B73E6E8 *)(&((MatchState *)GG)->leftBatter);
     for (k = 0; k < 3; k++) {
         if (((B73E6E8 *)((u8 *)&b[k] + 0x19F38))->id != 0xFF) n++;
     }
@@ -823,16 +826,16 @@ extern const s32 lbl_1_rodata_47E58[];
 void Voice_CallStrike(void) {
     if (Match_CountsForStats() != 0) {
         u8 *g = gMatch;
-        u8 t = g[0x1A];
+        u8 t = ((MatchState *)g)->strikes;
         if (t == 3) {
-            if (g[2] == 0) {
+            if (((MatchState *)g)->bottom == 0) {
                 if (Bases_HasScoringRunner() == 0) Sound_Post(0x2093);
                 else Sound_Post(0x2094);
             } else {
                 if (Bases_HasScoringRunner() == 0) Sound_Post(0x20AE);
                 else Sound_Post(0x20AF);
             }
-        } else if (g[2] == 0) {
+        } else if (((MatchState *)g)->bottom == 0) {
             if (t == 1) {
                 if (Match_IsHomeRunMode() == 0) Sound_Post(0x2091);
             } else if (t == 2) {
@@ -901,7 +904,7 @@ s32 Match_IsNoHitter(void) {
 
 /* Reads, while the pitch is on its way, to which base the player wants the catcher to throw at a stealing runner. */
 void Catcher_ReadThrowOrder(void) {
-    u8 *g = (u8 *)gAtBat[0] + 0x30000;
+    u8 *g = &((AtBatState *)gAtBat[0])->pitches[1][33].tally[1].byPlace[4][3][1];
     u32 f;
     if ((g[0x7770] | g[0x7771] | g[0x7772]) <= 1) return;
     if (((MatchState *)gMatch)->flags != 0) return;
@@ -921,10 +924,10 @@ u8 AtBat_PickView(void) {
     u8 *p23118 = gGameState;
     u8 *p12058 = gMatch;
     u8 *p259A8 = gAtBat[0];
-    u8 *a = *(u8 **)(p12058 + 0x19EF0);
-    u8 *b = *(u8 **)(p12058 + 0x19EF4);
-    s32 r = p259A8[0x375D8];
-    switch (p23118[0xD]) {
+    u8 *a = ((MatchState *)p12058)->teams[0];
+    u8 *b = ((MatchState *)p12058)->teams[1];
+    s32 r = ((AtBatState *)p259A8)->view;
+    switch (((GameState *)p23118)->mode) {
     case 0:
     case 1:
     case 2:
@@ -932,7 +935,7 @@ u8 AtBat_PickView(void) {
     case 0xB:
         if (a[4] != 0) {
             if (b[4] == 0) {
-                if (*(s8 *)(p23118 + 0x156) == 1) {
+                if (((GameState *)p23118)->displayStyle.unk2 == 1) {
                     r = 1;
                 } else {
                     r = 0;
@@ -943,9 +946,9 @@ u8 AtBat_PickView(void) {
         }
         break;
     case 3: {
-        s32 h = *(u16 *)(p23118 + 0x138);
+        s32 h = ((GameState *)p23118)->practiceKind;
         if (h == 1 || h == 5) {
-            r = (*(s8 *)(p23118 + 0x156) == 1);
+            r = (((GameState *)p23118)->displayStyle.unk2 == 1);
         }
         break;
     }
@@ -956,13 +959,13 @@ u8 AtBat_PickView(void) {
 /* Sets from which side the at-bat is seen. */
 void AtBat_SetView(void) {
     u8 v = AtBat_PickView();
-    *((u8 *)gAtBat[0] + 0x375D8) = v;
+    ((AtBatState *)gAtBat[0])->view = v;
 }
 
 /* Plays the sound of the bat, wood or metal. */
 void Sound_PlayBatHit(s32 a) {
     s32 i = 0;
-    u8 t = *(u8 *)(((MatchState *)gMatch)->batter.who + 0x57);
+    u8 t = ((Player *)((MatchState *)gMatch)->batter.who)->batType;
     if ((u8)(t + 249) <= 3) {
         i = 1;
     }
@@ -971,36 +974,36 @@ void Sound_PlayBatHit(s32 a) {
 
 /* Keeps where the ball starts and with what speed, for the play that follows. */
 void Ball_KeepStart(void) {
-    *(f32 *)(((s32 *)gAtBat)[0] + 0x3762C) = *(f32 *)(((s32 *)gAtBat)[0] + 0x375E8);
-    *(f32 *)(((s32 *)gAtBat)[0] + 0x37630) = *(f32 *)(((s32 *)gAtBat)[0] + 0x375EC);
-    *(f32 *)(((s32 *)gAtBat)[0] + 0x37634) = *(f32 *)(((s32 *)gAtBat)[0] + 0x375F4);
-    *(f32 *)(((s32 *)gAtBat)[0] + 0x37638) = *(f32 *)(((s32 *)gAtBat)[0] + 0x375F8);
-    *(f32 *)(((s32 *)gAtBat)[0] + 0x3763C) = *(f32 *)(((s32 *)gAtBat)[0] + 0x375FC);
+    ((AtBatState *)((s32 *)gAtBat)[0])->keptX = ((AtBatState *)((s32 *)gAtBat)[0])->pitchX;
+    ((AtBatState *)((s32 *)gAtBat)[0])->keptY = ((AtBatState *)((s32 *)gAtBat)[0])->pitchY;
+    ((AtBatState *)((s32 *)gAtBat)[0])->keptZ = ((AtBatState *)((s32 *)gAtBat)[0])->velX;
+    ((AtBatState *)((s32 *)gAtBat)[0])->keptVelX = ((AtBatState *)((s32 *)gAtBat)[0])->velY;
+    ((AtBatState *)((s32 *)gAtBat)[0])->keptVelY = ((AtBatState *)((s32 *)gAtBat)[0])->velZ;
 }
 
 /* Before the match, empties who would win, lose or save it and who has pitched. */
 void Decision_Reset(void) {
     extern u8 *lbl_1_bss_259A8_p;
     if (((MatchState *)gMatch)->isReplay != 0) return;
-    ((u8 *)((s32 *)gAtBat)[0])[0x375A0] = 0xFF;
-    ((u8 *)((s32 *)gAtBat)[0])[0x3759C] = 0xFF;
-    ((u8 *)((s32 *)gAtBat)[0])[0x3759D] = 0xFF;
-    ((u8 *)((s32 *)gAtBat)[0])[0x375A2] = 0xFF;
-    ((u8 *)((s32 *)gAtBat)[0])[0x37598] = 0xFF;
-    ((u8 *)((s32 *)gAtBat)[0])[0x37599] = 0xFF;
-    ((u8 *)((s32 *)gAtBat)[0])[0x3759A] = 0xFF;
-    ((u8 *)((s32 *)gAtBat)[0])[0x3759B] = 0xFF;
-    ((u8 *)((s32 *)gAtBat)[0])[0x375A1] = 0;
-    ((u8 *)((s32 *)gAtBat)[0])[0x375A3] = 0xFF;
-    ((u8 *)((s32 *)gAtBat)[0])[0x3759E] = 0;
-    ((u8 *)((s32 *)gAtBat)[0])[0x3759F] = 0;
+    ((AtBatState *)((s32 *)gAtBat)[0])->unk375A0 = 0xFF;
+    ((AtBatState *)((s32 *)gAtBat)[0])->winCandidate = 0xFF;
+    ((AtBatState *)((s32 *)gAtBat)[0])->loseCandidate = 0xFF;
+    ((AtBatState *)((s32 *)gAtBat)[0])->unk375A2 = 0xFF;
+    ((AtBatState *)((s32 *)gAtBat)[0])->starter[0] = 0xFF;
+    ((AtBatState *)((s32 *)gAtBat)[0])->starter[1] = 0xFF;
+    ((AtBatState *)((s32 *)gAtBat)[0])->pitcher[0] = 0xFF;
+    ((AtBatState *)((s32 *)gAtBat)[0])->pitcher[1] = 0xFF;
+    ((AtBatState *)((s32 *)gAtBat)[0])->unk375A1 = 0;
+    ((AtBatState *)((s32 *)gAtBat)[0])->unk375A3 = 0xFF;
+    ((AtBatState *)((s32 *)gAtBat)[0])->winCandidateOuts = 0;
+    ((AtBatState *)((s32 *)gAtBat)[0])->unk3759F = 0;
 }
 #define B (*(B74843C **)gAtBat)
 #define T(k) (lbl_1_bss_12068[k])
 #pragma opt_unroll_loops off
 #pragma function_align 4
 static inline s32 Count_74843C(void) { return (((MatchState *)gMatch)->hasDesignatedHitter != 0) + 9; }
-static inline s32 Attack_74843C(void) { return ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom; }
+static inline s32 Attack_74843C(void) { return ((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom; }
 static inline s32 Other_74843C(s32 side) { return side ^ 1; }
 /* At the start of a match, notes the first pitcher and the starting line-ups for the box score. */
 void Match_NoteStarters(void) {
@@ -1013,23 +1016,23 @@ void Match_NoteStarters(void) {
     s32 u;
     u8 v;
 
-    t = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
+    t = ((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom;
     u = Other_74843C(Attack_74843C());
     B->a[u] = ((MatchState *)gMatch)->fielder[0].player;
     B->b[u] = 0;
     B->c[u] = 0xFF;
     if (((MatchState *)gMatch)->bottom == 0) {
         n = Count_74843C();
-        B->cnt[0] = B->cnt[1] = 0;
+        ((AtBatState *)B)->lineupAppearanceCount[0] = ((AtBatState *)B)->lineupAppearanceCount[1] = 0;
         for (i = 0; i < n; i++) {
             u8 v;
 
             v = T(0)[i * 6 + 8];
-            r = &B->rec[t][B->cnt[t]];
-            r->flag = 0xFE;
-            r->idx = i;
-            r->id = v;
-            B->cnt[t]++;
+            r = (R74843C *)&((AtBatState *)B)->lineupAppearances[t][((AtBatState *)B)->lineupAppearanceCount[t]];
+            ((LineupAppearance *)r)->flag = 0xFE;
+            ((LineupAppearance *)r)->spot = i;
+            ((LineupAppearance *)r)->player = v;
+            ((AtBatState *)B)->lineupAppearanceCount[t]++;
             c = T(0)[i * 6 + 9];
             *(*(u8 **)(T(0) + v * 0x2C + 0x10C) + 0x37) = c;
             *(*(u8 **)(T(0) + v * 0x2C + 0x10C) + 0x36) = c;
@@ -1040,11 +1043,11 @@ void Match_NoteStarters(void) {
     R74843C *r;
 
             v = T(1)[j * 6 + 8];
-            r = &B->rec[u][B->cnt[u]];
-            r->flag = 0xFE;
-            r->idx = j;
-            r->id = v;
-            B->cnt[u]++;
+            r = (R74843C *)&((AtBatState *)B)->lineupAppearances[u][((AtBatState *)B)->lineupAppearanceCount[u]];
+            ((LineupAppearance *)r)->flag = 0xFE;
+            ((LineupAppearance *)r)->spot = j;
+            ((LineupAppearance *)r)->player = v;
+            ((AtBatState *)B)->lineupAppearanceCount[u]++;
             c = T(1)[j * 6 + 9];
             *(*(u8 **)(T(1) + v * 0x2C + 0x10C) + 0x37) = c;
             *(*(u8 **)(T(1) + v * 0x2C + 0x10C) + 0x36) = c;
@@ -1064,7 +1067,7 @@ void Lineup_AddAppearance(u8 n_, u8 kind, u8 value) {
     if (G->count[n] >= 40) return;
     G->recs[n][G->count[n]].value = value;
     G->recs[n][G->count[n]].flag = 0xFE;
-    G->recs[n][G->count[n]].mode = *gMatch;
+    G->recs[n][G->count[n]].mode = ((MatchState *)gMatch)->inning;
     G->recs[n][G->count[n]].kind = kind;
     G->count[n]++;
     if (G->count[n] < 40) G->recs[n][G->count[n]].flag = 0xFF;
@@ -1075,7 +1078,7 @@ void Lineup_AddAppearance(u8 n_, u8 kind, u8 value) {
 /* Tells whether the pitcher of the team at bat is still the one who started. */
 u8 Match_IsBattingSideStarterIn(void) {
     int home = ((MatchState *)gMatch)->bottom;
-    int half = ((MatchState *)gMatch)->unk3;
+    int half = ((MatchState *)gMatch)->firstTeamHome;
     int side = half ^ home;
     u8 *base = (u8 *)gAtBat[0];
     u8 *slots = base + 0x30000 + side;
@@ -1091,7 +1094,7 @@ u8 Match_IsBattingSideStarterIn(void) {
 /* Tells whether the man on the mound is the one who started the match. */
 u8 Match_IsStarterPitching(void) {
     int home = ((MatchState *)gMatch)->bottom;
-    int half = ((MatchState *)gMatch)->unk3;
+    int half = ((MatchState *)gMatch)->firstTeamHome;
     int side = half ^ home ^ 1;
     u8 *base = (u8 *)gAtBat[0];
     u8 *slots = base + 0x30000 + side;
@@ -1110,7 +1113,7 @@ s32 Match_GetBattingDeficit(void) {
 /* Tells how many frames the pitcher needs to throw to a base, fewer with the pickoff ability. */
 s32 Pitcher_GetPickoffFrames(void) {
     s32 r;
-    u8 m = *((u8 *)gAtBat[0] + 0x37584);
+    u8 m = ((AtBatState *)gAtBat[0])->mode;
     if (m == 1) {
         if (((MatchState *)gMatch)->leftPitcher != 0) {
             r = 9;
@@ -1122,7 +1125,7 @@ s32 Pitcher_GetPickoffFrames(void) {
     } else if (m == 3) {
         r = (((MatchState *)gMatch)->leftPitcher != 0) + 9;
     }
-    if (Traits_HasPickoff(((MatchState *)gMatch)->fielder[0].who + 0x7C)) {
+    if (Traits_HasPickoff((u8 *)((Player *)((MatchState *)gMatch)->fielder[0].who)->traits)) {
         r = (u8)(r - 2);
     }
     return r;

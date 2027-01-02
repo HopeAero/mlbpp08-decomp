@@ -11,6 +11,7 @@
 #include "engine/math/mtx.h"
 #include "engine/model/model_node.h"
 #include "engine/file/file_data.h"
+#include "game/match/game_state.h"
 
 static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
     dst->a = src->a;
@@ -154,13 +155,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
@@ -963,13 +964,13 @@ static inline s32 InBullpen314F98(void) {
     u8 player;
 
     plan = H314F98;
-    team = plan + *(u16 *)(plan + 6) * 0x17;
+    team = plan + ((GameState *)plan)->menuSide * 0x17;
     i = team[0x105];
     end = i + (team[0x111] + team[0x113]);
-    player = (&(((MatchState *)gMatch)->teams[1])[plan[0x28B] * 6])[8];
+    player = ((MatchTeam *)((MatchState *)gMatch)->teams[1])->rows[((GameState *)plan)->pitcherRow].player;
     found = 0;
     for (; i < end; i++) {
-        if (player == plan[i * 6 + 0x2BD]) {
+        if (player == ((GameState *)plan)->savedRows[i].player) {
             found = 1;
             break;
         }
@@ -987,13 +988,13 @@ static inline s32 ChangePitcher314F98(void) {
 
     q = ((MatchState *)gMatch)->teams[0];
     m = ((MatchTeam *)q)->current;
-    e = q + m * 6;
+    e = &((MatchTeam *)q)->rows[m - 2].unk5;
     v = e[8];
-    if (v != H314F98[0x2A2]) {
+    if (v != ((GameState *)H314F98)->savedBatter) {
         p = q + v * 0x2C;
         (*(u8 **)(p + 0x10C))[0x36] = 0xB;
         (*(u8 **)(p + 0x10C))[0x37] = 0xB;
-        Lineup_AddAppearance(*(u16 *)(H314F98 + 6), m, v);
+        Lineup_AddAppearance(((GameState *)H314F98)->menuSide, m, v);
         return 1;
     }
     return 0;
@@ -1029,7 +1030,7 @@ static inline u8 SlotOf3152F8(s32 off) {
     n = ((MatchState *)gMatch)->hasDesignatedHitter;
     n += 9;
     for (i = 0; i < n; i++) {
-        if (v == (((MatchState *)gMatch)->teams[0])[i * 6 + 8]) {
+        if (v == ((MatchTeam *)((MatchState *)gMatch)->teams[0])->rows[i].player) {
             found = i;
             break;
         }
@@ -1048,7 +1049,7 @@ static inline void MoveRunner3152F8(s32 off, s32 cur) {
         p[0xFD] = *(u8 *)(*(u8 **)(p + 0x104) + 0x70) == 1;
         (*(u8 **)(p + 0x10C))[0x36] = 0xC;
         (*(u8 **)(p + 0x10C))[0x37] = 0xC;
-        Lineup_AddAppearance(*(u16 *)(H3152F8 + 6), SlotOf3152F8(off), v);
+        Lineup_AddAppearance(((GameState *)H3152F8)->menuSide, SlotOf3152F8(off), v);
     }
 }
 /* the three runners: first, second and third base */
@@ -1069,7 +1070,7 @@ static inline s32 InBullpen315554(u8 player, u8 *plan, u16 id) {
     i = team[0x105];
     end = i + (team[0x111] + team[0x113]);
     for (; i < end; i++) {
-        if (player == plan[i * 6 + 0x2BD]) {
+        if (player == ((GameState *)plan)->savedRows[i].player) {
             found = 1;
             break;
         }
@@ -1107,13 +1108,19 @@ void Vec_AddSelf(void *, void *);
 #pragma function_align reset
 
 typedef struct RecordedModel {
-    /* 0000 */ u8 pad0[0x12];
-    /* 0012 */ u8 unk12;
-    /* 0013 */ u8 pad13[0x31];
-    /* 0044 */ s32 unk44;
-    /* 0048 */ u8 pad48[0x4];
-    /* 004C */ s32 unk4C;
-    /* 0050 */ s32 unk50;
+    /* 00 */ void *model;
+    /* 04 */ void *file;
+    /* 08 */ void *entries;
+    u8 padC[0x4];
+    /* 10 */ u8 pos[0x10]; /* Vec */
+    /* 20 */ u8 rot[0x10]; /* Vec */
+    /* 30 */ u8 scale[0x10]; /* Vec */
+    /* 40 */ s32 step;
+    /* 44 */ s32 count;
+    /* 48 */ u8 mirror;
+    u8 pad49[0x3];
+    /* 4C */ s32 index;
+    /* 50 */ s32 frame;
 } RecordedModel;
 void RecordedModel_Create(f32 *arg0) {
     *(s32 *)arg0 = 0;
@@ -1143,9 +1150,9 @@ extern "C" void *RecordedModel_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 s32 RecordedModel_Start(u8 *arg0, s32 arg1) {
-    if (arg1 >= 0 && arg1 < ((RecordedModel *)arg0)->unk44) {
-        ((RecordedModel *)arg0)->unk4C = arg1;
-        ((RecordedModel *)arg0)->unk50 = 0;
+    if (arg1 >= 0 && arg1 < ((RecordedModel *)arg0)->count) {
+        ((RecordedModel *)arg0)->index = arg1;
+        ((RecordedModel *)arg0)->frame = 0;
         RecordedModel_SetFrame(arg0, arg1, 0);
         return 1;
     }
@@ -1153,9 +1160,9 @@ s32 RecordedModel_Start(u8 *arg0, s32 arg1) {
 }
 
 s32 RecordedModel_Advance(void *arg0) {
-    ((RecordedModel *)arg0)->unk50 += 1;
-    if (RecordedModel_SetFrame(arg0, ((RecordedModel *)arg0)->unk4C, ((RecordedModel *)arg0)->unk50) == 0) {
-        ((RecordedModel *)arg0)->unk50 -= 1;
+    ((RecordedModel *)arg0)->frame += 1;
+    if (RecordedModel_SetFrame(arg0, ((RecordedModel *)arg0)->index, ((RecordedModel *)arg0)->frame) == 0) {
+        ((RecordedModel *)arg0)->frame -= 1;
         return 0;
     }
     return 1;
@@ -1193,24 +1200,24 @@ extern "C" void RecordedModel_Load(u8 *self, s32 arg1, s32 arg2, void *arg3, voi
     VObj2E5244 *state;
     int i, j;
 
-    *(void **)(self + 0x0) = p;
+    ((RecordedModel *)self)->model = p;
     ModelNode_SetModel(p, FileData_LoadModel(arg1, arg2));
     state = (VObj2E5244 *)RenderState_Create();
     RenderState_SetCulling(state, 1);
-    ModelNode_SetRenderState(*(void **)(self + 0x0), state);
+    ModelNode_SetRenderState(((RecordedModel *)self)->model, state);
     if (state != 0) {
         state->vf08();
     }
-    *(void **)(self + 0x4) = arg3;
-    *(s32 *)(self + 0x44) = arg5;
-    *(void **)(self + 0x8) = FileData_GetAddress((s32)arg3, (s32)arg4);
+    ((RecordedModel *)self)->file = arg3;
+    ((RecordedModel *)self)->count = arg5;
+    ((RecordedModel *)self)->entries = FileData_GetAddress((s32)arg3, (s32)arg4);
     for (i = 0; i < arg5; i++) {
         for (j = 0; j < 9; j++) {
-            *(void **)(*(u8 **)(self + 0x8) + i * 0x30 + j * 4) =
-                FileData_GetAddress((s32)(*(void **)(self + 0x4)), (s32)(*(void **)(*(u8 **)(self + 0x8) + i * 0x30 + j * 4)));
+            *(void **)((u8 *)((RecordedModel *)self)->entries + i * 0x30 + j * 4) =
+                FileData_GetAddress((s32)(((RecordedModel *)self)->file), (s32)(*(void **)((u8 *)((RecordedModel *)self)->entries + i * 0x30 + j * 4)));
         }
     }
-    *(s32 *)(self + 0x40) = (*(u8 **)(self + 0x8))[0x26];
+    ((RecordedModel *)self)->step = ((u8 *)((RecordedModel *)self)->entries)[0x26];
 }
 #pragma pop
 #pragma cplusplus reset
@@ -1271,10 +1278,10 @@ static f32 Value31610C(Self31610C *self, Key31610C *entry, s32 channel, s32 fram
     if (frame == 0) {
         return data[0];
     }
-    if (self->step == 1) {
+    if (((RecordedModel *)self)->step == 1) {
         return data[frame];
     }
-    step = self->step;
+    step = ((RecordedModel *)self)->step;
     key = frame / step;
     next = key + 1;
     slope = (data[next] - data[key]) / step;
@@ -1283,9 +1290,9 @@ static f32 Value31610C(Self31610C *self, Key31610C *entry, s32 channel, s32 fram
         if (prev < 0) {
             prev = 0;
         }
-        slope = (data[prev + 1] - data[prev]) / self->step;
+        slope = (data[prev + 1] - data[prev]) / ((RecordedModel *)self)->step;
     }
-    return data[key] + slope * (frame % self->step);
+    return data[key] + slope * (frame % ((RecordedModel *)self)->step);
 }
 
 s32 RecordedModel_SetFrame(void *self_, s32 index, s32 frame) {
@@ -1298,22 +1305,22 @@ s32 RecordedModel_SetFrame(void *self_, s32 index, s32 frame) {
     f32 ang;
     f32 len;
 
-    if (index >= self->count) {
+    if (index >= ((RecordedModel *)self)->count) {
         return 0;
     }
-    entry = &self->entries[index];
+    entry = &((Key31610C *)((RecordedModel *)self)->entries)[index];
     if (frame > entry->count) {
         return 0;
     }
-    out[0] = &self->pos.x;
-    out[1] = &self->pos.y;
-    out[2] = &self->pos.z;
-    out[3] = &self->rot.x;
-    out[4] = &self->rot.y;
-    out[5] = &self->rot.z;
-    out[6] = &self->scale.x;
-    out[7] = &self->scale.y;
-    out[8] = &self->scale.z;
+    out[0] = (f32 *)((RecordedModel *)self)->pos;
+    out[1] = (f32 *)&((RecordedModel *)self)->pos[4];
+    out[2] = (f32 *)&((RecordedModel *)self)->pos[8];
+    out[3] = (f32 *)((RecordedModel *)self)->rot;
+    out[4] = (f32 *)&((RecordedModel *)self)->rot[4];
+    out[5] = (f32 *)&((RecordedModel *)self)->rot[8];
+    out[6] = (f32 *)((RecordedModel *)self)->scale;
+    out[7] = (f32 *)&((RecordedModel *)self)->scale[4];
+    out[8] = (f32 *)&((RecordedModel *)self)->scale[8];
     for (i = 0; i < 9; i++) {
         if (entry->fixed[i] != 0) {
             *out[i] = *entry->data[i];
@@ -1321,7 +1328,7 @@ s32 RecordedModel_SetFrame(void *self_, s32 index, s32 frame) {
             *out[i] = Value31610C(self, entry, i, frame);
         }
     }
-    if (self->mirror != 0) {
+    if (((RecordedModel *)self)->mirror != 0) {
         self->pos.x *= -1.0f;
         self->rot.x *= -1.0f;
         self->rot.y *= -1.0f;
@@ -1337,7 +1344,7 @@ s32 RecordedModel_SetFrame(void *self_, s32 index, s32 frame) {
     ang = ((f32 (*)(f32))Angle_Wrap)(ang);
     self->pos.x = len * (f32)((double (*)(f32))cos)(ang);
     self->pos.z = len * (f32)((double (*)(f32))sin)(ang);
-    Vec_AddSelf(&self->pos, &self->origin);
+    Vec_AddSelf((Vec31610C *)((RecordedModel *)self)->pos, &self->origin);
     {
         f32 x = self->rot.x;
         f32 pi = 3.1415927f;
@@ -1345,13 +1352,13 @@ s32 RecordedModel_SetFrame(void *self_, s32 index, s32 frame) {
         self->rot.y = pi * self->rot.y / 180.0f;
         self->rot.z = pi * self->rot.z / 180.0f;
     }
-    Angle_WrapVec3(&self->rot);
+    Angle_WrapVec3((Vec31610C *)((RecordedModel *)self)->rot);
     Mtx_SetIdentity(&mtx);
-    Mtx_RotateXYZVec(&mtx, &self->rot);
+    Mtx_RotateXYZVec(&mtx, (Vec31610C *)((RecordedModel *)self)->rot);
     Mtx_RotateY(&mtx, -self->angle);
-    Mtx_ScaleColumns(&mtx, &self->scale);
-    Mtx_Translate(&mtx, &self->pos);
-    Node3D_SetLocalMatrix(self->model, &mtx);
+    Mtx_ScaleColumns(&mtx, (Vec31610C *)((RecordedModel *)self)->scale);
+    Mtx_Translate(&mtx, (Vec31610C *)((RecordedModel *)self)->pos);
+    Node3D_SetLocalMatrix(((RecordedModel *)self)->model, &mtx);
     return 1;
 }
 #pragma inline_max_auto_size reset

@@ -1,5 +1,8 @@
 /* LifeSchoolPanel and LifeCar. Code from 0x408BE8 to 0x40942C of ovl_main. */
 #include "common.h"
+#include "engine/2d/types.h"
+#include "game/life/life_input_panel_data.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -19,18 +22,18 @@
 #include "engine/2d/picture.h"
 #include "engine/file/surf_builder.h"
 
-/* Life School Panel: 0x5B0 bytes. */
+/* 0x5B0 bytes */
 typedef struct LifeSchoolPanel {
-    /* 000 */ void *vtable;
-    u8 pad4[0x130];
-    /* 134 */ u32 unk134;
-    /* 0138 */ u8 pad138[0x8];
-    /* 0140 */ u8 obj140[0x100];
-    /* 0240 */ u8 obj240[0x300];
-    /* 540 */ u32 unk540;
-    /* 0544 */ u8 obj544[0x4];
-    /* 0548 */ u8 pad548[0x68];
+    /* 000 */ LifeInputPanel panel;
+    /* 134 */ void *unk134;
+    /* 138 */ u8 pad138[0x8];
+    /* 140 */ Picture picture;
+    /* 234 */ u8 pad234[0xC];
+    /* 240 */ u8 obj240[0x300];
+    /* 540 */ void *unk540;
+    /* 544 */ ListCursor cursor;
 } LifeSchoolPanel;
+
 extern void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus on
 class VObj408E18 {
@@ -148,21 +151,21 @@ extern "C" void *LifeSchoolPanel_New(void *arg0, void *arg1) {
 /* Starts the panel that asks what the new player did before: high school, college or other. */
 void *LifeSchoolPanel_Create(void *arg0) {
     LifeInputPanel_Create(arg0);
-    ((LifeSchoolPanel *)arg0)->vtable = ((u8 *)lbl_1_data_133248);
+    *(void * *)&((LifeSchoolPanel *)arg0)->panel.task.vtbl = ((u8 *)lbl_1_data_133248);
     ((LifeSchoolPanel *)arg0)->unk134 = 0;
-    Picture_Create(((LifeSchoolPanel *)arg0)->obj140);
+    Picture_Create(&((LifeSchoolPanel *)arg0)->picture);
     __construct_array(((LifeSchoolPanel *)arg0)->obj240, Picture_Create, Picture_Destroy, 0x100, 3);
     ((LifeSchoolPanel *)arg0)->unk540 = 0;
-    ListCursor_Create(((LifeSchoolPanel *)arg0)->obj544);
+    ListCursor_Create(&((LifeSchoolPanel *)arg0)->cursor);
     return arg0;
 }
 
 /* Deletes the panel that asks what the new player did before: high school, college or other. */
 void *LifeSchoolPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy(((LifeSchoolPanel *)arg0)->obj544, -1);
+        ListCursor_Destroy(&((LifeSchoolPanel *)arg0)->cursor, -1);
         __destroy_arr(((LifeSchoolPanel *)arg0)->obj240, Picture_Destroy, 0x100, 3);
-        Picture_Destroy(((LifeSchoolPanel *)arg0)->obj140, -1);
+        Picture_Destroy(&((LifeSchoolPanel *)arg0)->picture, -1);
         LifeInputPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -174,19 +177,19 @@ void *LifeSchoolPanel_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Frees everything the panel that asks what the new player did before: high school, college or other built. */
 extern "C" void LifeSchoolPanel_Release(void *arg0) {
-    VObj408E18 *p = M2C_FIELD(arg0, VObj408E18 **, 0x134);
+    VObj408E18 *p = ((VObj408E18 *)((LifeSchoolPanel *)arg0)->unk134);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        M2C_FIELD(arg0, s32 *, 0x134) = 0;
+        ((LifeSchoolPanel *)arg0)->unk134 = 0;
     }
-    p = M2C_FIELD(arg0, VObj408E18 **, 0x540);
+    p = ((VObj408E18 *)((LifeSchoolPanel *)arg0)->unk540);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        M2C_FIELD(arg0, s32 *, 0x540) = 0;
+        ((LifeSchoolPanel *)arg0)->unk540 = 0;
     }
     LifeInputPanel_Release(arg0);
 }
@@ -295,10 +298,10 @@ void LifeSchoolPanel_PlaceCursor(void *arg0) {
     SeasonLayout_GetPicturePosition(a, FILE_mylife_myplayer_info_input, (void *)0x40051670);
     SeasonLayout_GetPicturePosition(b, FILE_mylife_myplayer_info_input, (void *)0x40051674);
     Vec_Subtract(d, b, a);
-    y = a[1] + d[1] * (f32)ListCursor_GetIndex(((LifeSchoolPanel *)arg0)->obj544);
+    y = a[1] + d[1] * (f32)ListCursor_GetIndex(&((LifeSchoolPanel *)arg0)->cursor);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(
         *(void **)((u8 *)&((LifeSchoolPanel *)arg0)->unk540),
-        a[0] + d[0] * (f32)ListCursor_GetIndex(((LifeSchoolPanel *)arg0)->obj544),
+        a[0] + d[0] * (f32)ListCursor_GetIndex(&((LifeSchoolPanel *)arg0)->cursor),
         y
     );
 }
@@ -310,7 +313,7 @@ void LifeSchoolPanel_PlaceCursor(void *arg0) {
 #pragma cplusplus on
 /* Shows or hides the cursor of the panel about where he comes from. */
 extern "C" void LifeSchoolPanel_ShowCursor(void *arg0) {
-    M2C_FIELD(arg0, VObj408C88 **, 0x540)->v10();
+    ((VObj408C88 *)((LifeSchoolPanel *)arg0)->unk540)->v10();
 }
 #pragma cplusplus reset
 
@@ -367,12 +370,12 @@ extern "C" void LifeSchoolPanel_Update(char *p) {
         return;
     }
     if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft(((LifeSchoolPanel *)p)->obj544)) {
+        if (ListCursor_MoveLeft(&((LifeSchoolPanel *)p)->cursor)) {
             self->vf64();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight(((LifeSchoolPanel *)p)->obj544)) {
+        if (ListCursor_MoveRight(&((LifeSchoolPanel *)p)->cursor)) {
             self->vf64();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
@@ -399,7 +402,7 @@ void fn_1_4093F0(void *arg0) {
 /* Keeps where the new player comes from. */
 void LifeSchoolPanel_KeepChoice(char *arg0) {
     LifeInputPanel_KeepChoice(arg0);
-    ListCursor_GetIndex(((LifeSchoolPanel *)arg0)->obj544);
+    ListCursor_GetIndex(&((LifeSchoolPanel *)arg0)->cursor);
     Life_SetSchool();
 }
 

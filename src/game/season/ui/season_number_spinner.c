@@ -1,5 +1,6 @@
 /* SeasonNumberSpinner and NumberSpinner. Code from 0x57B64C to 0x57C428 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
@@ -238,24 +239,24 @@ extern void NumberText_SetAlign(void *, s32);
 void *SeasonNumberSpinner_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *p = (u8 *)arg0;
     UpdateTask_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_14B630);
-    *(s32 *)(p + 0x44) = 1;
-    ListCursor_Create(p + 0x48);
-    *(s32 *)(p + 0xB4) = arg1;
-    *(s32 *)(p + 0xB8) = 0;
-    *(s32 *)(p + 0xBC) = 0;
-    *(s32 *)(p + 0xC0) = 0;
-    *(s32 *)(p + 0xC4) = 0;
-    *(s32 *)(p + 0xD0) = 0;
-    *(s32 *)(p + 0xD8) = arg2;
-    *(s32 *)(p + 0xDC) = arg3;
-    *(s32 *)(p + 0xE0) = 0;
-    *(s32 *)(p + 0xE8) = 0;
-    *(s32 *)(p + 0xEC) = 0;
-    *(s32 *)(p + 0xF0) = 0;
-    *(s32 *)(p + 0xF4) = 0;
-    memset(p + 0xC8, 0, 8);
-    memset(p + 0xF8, 0, 8);
+    ((SeasonNumberSpinner *)p)->vtable = ((u8 *)lbl_1_data_14B630);
+    ((SeasonNumberSpinner *)p)->unk44 = 1;
+    ListCursor_Create(((SeasonNumberSpinner *)p)->obj48);
+    ((SeasonNumberSpinner *)p)->unkB4 = arg1;
+    ((SeasonNumberSpinner *)p)->unkB8 = 0;
+    ((SeasonNumberSpinner *)p)->unkBC = 0;
+    ((SeasonNumberSpinner *)p)->unkC0 = 0;
+    ((SeasonNumberSpinner *)p)->unkC4 = 0;
+    ((SeasonNumberSpinner *)p)->unkD0 = 0;
+    ((SeasonNumberSpinner *)p)->unkD8 = arg2;
+    ((SeasonNumberSpinner *)p)->unkDC = arg3;
+    ((SeasonNumberSpinner *)p)->unkE0 = 0;
+    *(s32 *)&((SeasonNumberSpinner *)p)->unkE8 = 0;
+    *(s32 *)&((SeasonNumberSpinner *)p)->unkEC = 0;
+    *(s32 *)&((SeasonNumberSpinner *)p)->unkF0 = 0;
+    *(s32 *)&((SeasonNumberSpinner *)p)->unkF4 = 0;
+    memset((u8 *)&((SeasonNumberSpinner *)p)->unkC8, 0, 8);
+    memset((u8 *)((SeasonNumberSpinner *)p)->unkF8, 0, 8);
     return arg0;
 }
 
@@ -267,30 +268,30 @@ extern "C" void *SeasonNumberSpinner_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 off;
         s32 i;
-        *(void **)arg0 = ((u8 *)lbl_1_data_14B630);
+        ((SeasonNumberSpinner *)arg0)->vtable = ((u8 *)lbl_1_data_14B630);
         for (i = 0, off = 0; i < 2; i++, off += 4) {
-            if (*(VObjDel44E4D4 **)(arg0 + off + 0xF8)) {
-                delete *(VObjDel44E4D4 **)(arg0 + off + 0xF8);
-                *(VObjDel44E4D4 **)(arg0 + off + 0xF8) = 0;
+            if (*(VObjDel44E4D4 * *)((u8 *)((SeasonNumberSpinner *)arg0)->unkF8 + off)) {
+                delete *(VObjDel44E4D4 **)((u8 *)((SeasonNumberSpinner *)arg0)->unkF8 + off);
+                *(VObjDel44E4D4 * *)((u8 *)((SeasonNumberSpinner *)arg0)->unkF8 + off) = 0;
             }
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xE8)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xE8);
-            *(VObjDel44E4D4 **)(arg0 + 0xE8) = 0;
+        if (((VObjDel44E4D4 *)((SeasonNumberSpinner *)arg0)->unkE8)) {
+            delete *(VObjDel44E4D4 **)&((SeasonNumberSpinner *)arg0)->unkE8;
+            ((VObjDel44E4D4 *)((SeasonNumberSpinner *)arg0)->unkE8) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xEC)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xEC);
-            *(VObjDel44E4D4 **)(arg0 + 0xEC) = 0;
+        if (((VObjDel44E4D4 *)((SeasonNumberSpinner *)arg0)->unkEC)) {
+            delete *(VObjDel44E4D4 **)&((SeasonNumberSpinner *)arg0)->unkEC;
+            ((VObjDel44E4D4 *)((SeasonNumberSpinner *)arg0)->unkEC) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xF0)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xF0);
-            *(VObjDel44E4D4 **)(arg0 + 0xF0) = 0;
+        if (((VObjDel44E4D4 *)((SeasonNumberSpinner *)arg0)->unkF0)) {
+            delete *(VObjDel44E4D4 **)&((SeasonNumberSpinner *)arg0)->unkF0;
+            ((VObjDel44E4D4 *)((SeasonNumberSpinner *)arg0)->unkF0) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xF4)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xF4);
-            *(VObjDel44E4D4 **)(arg0 + 0xF4) = 0;
+        if (((VObjDel44E4D4 *)((SeasonNumberSpinner *)arg0)->unkF4)) {
+            delete *(VObjDel44E4D4 **)&((SeasonNumberSpinner *)arg0)->unkF4;
+            ((VObjDel44E4D4 *)((SeasonNumberSpinner *)arg0)->unkF4) = 0;
         }
-        ListCursor_Destroy(arg0 + 0x48, -1);
+        ListCursor_Destroy(((SeasonNumberSpinner *)arg0)->obj48, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -327,7 +328,7 @@ void SeasonNumberSpinner_SetStep(void *arg0, int arg1) {
 
 /* Installs the behavior for the active step of the Season number selector. */
 void SeasonNumberSpinner_InstallStepMethod(void *__restrict arg0, L57B958_Ptmf *__restrict arg1) {
-    s32 *dst = (s32 *)((u8 *)arg0 + 0x38);
+    s32 *dst = (s32 *)((SeasonNumberSpinner *)arg0)->obj38;
     s32 *src = (s32 *)arg1;
     dst[0] = src[0];
     dst[1] = src[1];
@@ -370,25 +371,25 @@ void SeasonNumberSpinner_UpdateDigits(void *arg0) {
     }
     ((SeasonNumberSpinner *)arg0)->unkC8++;
     Node_SetColor(((SeasonNumberSpinner *)arg0)->unkEC, v);
-    n = ((SeasonNumberSpinner *)arg0)->unkB4 - 1 - ListCursor_GetIndex((char *)arg0 + 0x48);
+    n = ((SeasonNumberSpinner *)arg0)->unkB4 - 1 - ListCursor_GetIndex(((SeasonNumberSpinner *)arg0)->obj48);
     if (Input_IsUpPressed(0)) {
         NumberSpinner_SetValue(arg0, SeasonNumberSpinner_StepSelectedDigit(arg0, ((SeasonNumberSpinner *)arg0)->unkB8, n, 1));
     } else if (Input_IsDownPressed(0)) {
         NumberSpinner_SetValue(arg0, SeasonNumberSpinner_StepSelectedDigit(arg0, ((SeasonNumberSpinner *)arg0)->unkB8, n, 0));
     } else if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft((char *)arg0 + 0x48)) {
+        if (ListCursor_MoveLeft(((SeasonNumberSpinner *)arg0)->obj48)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
-        if (((SeasonNumberSpinner *)arg0)->unkE0 == 1 && ListCursor_DidWrap((char *)arg0 + 0x48)) {
+        if (((SeasonNumberSpinner *)arg0)->unkE0 == 1 && ListCursor_DidWrap(((SeasonNumberSpinner *)arg0)->obj48)) {
             SeasonNumberSpinner_FinishEditing(arg0, 3);
         } else {
             SeasonNumberSpinner_PlaceDigitCursor(arg0);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight((char *)arg0 + 0x48)) {
+        if (ListCursor_MoveRight(((SeasonNumberSpinner *)arg0)->obj48)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
-        if (((SeasonNumberSpinner *)arg0)->unkE0 == 1 && ListCursor_DidWrap((char *)arg0 + 0x48)) {
+        if (((SeasonNumberSpinner *)arg0)->unkE0 == 1 && ListCursor_DidWrap(((SeasonNumberSpinner *)arg0)->obj48)) {
             SeasonNumberSpinner_FinishEditing(arg0, 3);
         } else {
             SeasonNumberSpinner_PlaceDigitCursor(arg0);
@@ -474,13 +475,13 @@ int SeasonNumberSpinner_StepSelectedDigit(void *p, int cur, int arg, int inc) {
     rest = cur - start;
     rest += delta;
     v = start + rest;
-    min = *(s32 *)(self + 0xC0);
+    min = ((SeasonNumberSpinner *)self)->unkC0;
     if (v < min) v = min;
-    if (v > *(s32 *)(self + 0xBC)) v = *(s32 *)(self + 0xBC);
-    if (cur == v && v == min) v = *(s32 *)(self + 0xBC);
-    if (cur == v && v == *(s32 *)(self + 0xBC)) v = min;
+    if (v > ((SeasonNumberSpinner *)self)->unkBC) v = ((SeasonNumberSpinner *)self)->unkBC;
+    if (cur == v && v == min) v = ((SeasonNumberSpinner *)self)->unkBC;
+    if (cur == v && v == ((SeasonNumberSpinner *)self)->unkBC) v = min;
     Sound_PlayEffect(Engine_GetSound(), 0x1000);
-    *(s32 *)(self + 0xD0) = v;
+    ((SeasonNumberSpinner *)self)->unkD0 = v;
     return v;
 }
 
@@ -496,7 +497,7 @@ extern "C" void SeasonNumberSpinner_RefreshDigitCursor(void *arg0) {
         (*(V578B **)(p + 0xF8))->vf10(1);
         p += 4;
     }
-    (*(V578B **)((u8 *)arg0 + 0xEC))->vf10(1);
+    (((V578B *)((SeasonNumberSpinner *)arg0)->unkEC))->vf10(1);
     ((SeasonNumberSpinner *)arg0)->unk44 = 1;
     SeasonNumberSpinner_PlaceDigitCursor(arg0);
     ((SeasonNumberSpinner *)arg0)->unkE4 = 0;
@@ -512,20 +513,33 @@ static inline void set57BEBC(u8 *p) { ((void (*)(void *, s32))ListCursor_SetInde
 extern "C" void SeasonNumberSpinner_FinishEditing(void *arg0, int arg1) {
     u8 *p = (u8 *)arg0;
     s32 i;
-    if (*(s32 *)(p + 0xE0) != 1 && arg1 == 2) {
-        NumberSpinner_SetValue(arg0, *(s32 *)(p + 0xC4));
-        *(s32 *)(p + 0xB8) = *(s32 *)(p + 0xC4);
-        *(s32 *)(p + 0xD0) = *(s32 *)(p + 0xC4);
+    if (((SeasonNumberSpinner *)p)->unkE0 != 1 && arg1 == 2) {
+        NumberSpinner_SetValue(arg0, ((SeasonNumberSpinner *)p)->unkC4);
+        ((SeasonNumberSpinner *)p)->unkB8 = ((SeasonNumberSpinner *)p)->unkC4;
+        ((SeasonNumberSpinner *)p)->unkD0 = ((SeasonNumberSpinner *)p)->unkC4;
     }
     set57BEBC(p);
     SeasonNumberSpinner_PlaceDigitCursor(arg0);
     for (i = 0; i < 2; i++) {
-        (*(V57BEBC **)(p + i * 4 + 0xF8))->v10(0);
+        (*(V57BEBC * *)((u8 *)&((SeasonNumberSpinner *)p)->vtable + i * 4 + OFFSET_OF(SeasonNumberSpinner, unkF8)))->v10(0);
     }
-    (*(V57BEBC **)(p + 0xEC))->v10(0);
-    *(s32 *)(p + 0xE4) = arg1;
+    (((V57BEBC *)((SeasonNumberSpinner *)p)->unkEC))->v10(0);
+    ((SeasonNumberSpinner *)p)->unkE4 = arg1;
     SeasonNumberSpinner_SetStep(arg0, 0);
 }
+typedef struct NumberSpinner {
+    /* 0000 */ u8 pad0[0xB8];
+    /* 00B8 */ s32 unkB8;
+    /* 00BC */ s32 unkBC;
+    /* 00C0 */ s32 unkC0;
+    /* 00C4 */ u8 padC4[0xC];
+    /* 00D0 */ s32 unkD0;
+    /* 00D4 */ u8 padD4[0x4];
+    /* 00D8 */ s32 unkD8;
+    /* 00DC */ u8 padDC[0x14];
+    /* 00F0 */ void *unkF0;
+    /* 00F4 */ void *unkF4;
+} NumberSpinner;
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -533,22 +547,22 @@ extern "C" void SeasonNumberSpinner_FinishEditing(void *arg0, int arg1) {
 void NumberSpinner_SetValue(void *arg0, int arg1) {
     u8 *p = (u8 *)arg0;
     s32 mode;
-    if (arg1 < *(s32 *)(p + 0xC0)) {
-        arg1 = *(s32 *)(p + 0xC0);
+    if (arg1 < ((NumberSpinner *)p)->unkC0) {
+        arg1 = ((NumberSpinner *)p)->unkC0;
     }
-    if (arg1 > *(s32 *)(p + 0xBC)) {
-        arg1 = *(s32 *)(p + 0xBC);
+    if (arg1 > ((NumberSpinner *)p)->unkBC) {
+        arg1 = ((NumberSpinner *)p)->unkBC;
     }
-    mode = *(s32 *)(p + 0xD8);
-    *(s32 *)(p + 0xB8) = arg1;
-    *(s32 *)(p + 0xD0) = arg1;
+    mode = ((NumberSpinner *)p)->unkD8;
+    ((NumberSpinner *)p)->unkB8 = arg1;
+    ((NumberSpinner *)p)->unkD0 = arg1;
     if (mode == 0 || mode == 2) {
-        NumberText_SetValue(*(void **)(p + 0xF0), *(s32 *)(p + 0xB8), 1, 0);
+        NumberText_SetValue(((NumberSpinner *)p)->unkF0, ((NumberSpinner *)p)->unkB8, 1, 0);
     }
-    if (*(s32 *)(p + 0xD8) == 1) {
-        GradeIcon_SetPicture(*(void **)(p + 0xF4), lbl_1_rodata_3A8C0[*(s32 *)(p + 0xB8)]);
-    } else if (*(s32 *)(p + 0xD8) == 2) {
-        GradeIcon_SetPicture(*(void **)(p + 0xF4), lbl_1_rodata_3A8B0[*(s32 *)(p + 0xB8) - 1]);
+    if (((NumberSpinner *)p)->unkD8 == 1) {
+        GradeIcon_SetPicture(((NumberSpinner *)p)->unkF4, lbl_1_rodata_3A8C0[((NumberSpinner *)p)->unkB8]);
+    } else if (((NumberSpinner *)p)->unkD8 == 2) {
+        GradeIcon_SetPicture(((NumberSpinner *)p)->unkF4, lbl_1_rodata_3A8B0[((NumberSpinner *)p)->unkB8 - 1]);
     }
 }
 
@@ -567,10 +581,10 @@ extern "C" void SeasonNumberSpinner_SetValueRange(void *arg0, int arg1, int arg2
 #pragma cplusplus reset
 
 void SeasonNumberSpinner_SetDigitSpacing(u8 *arg0, s32 arg1) {
-    s32 mode = *(s32 *)(arg0 + 0xD8);
-    *(s32 *)(arg0 + 0xD4) = arg1;
+    s32 mode = ((SeasonNumberSpinner *)arg0)->unkD8;
+    ((SeasonNumberSpinner *)arg0)->unkD4 = arg1;
     if (mode == 0 || mode == 2) {
-        fn_1_A433C(*(void **)(arg0 + 0xF0), (s16)*(s32 *)(arg0 + 0xD4));
+        fn_1_A433C(((SeasonNumberSpinner *)arg0)->unkF0, (s16)*(s32 *)&((SeasonNumberSpinner *)arg0)->unkD4);
     }
 }
 
@@ -579,15 +593,15 @@ void SeasonNumberSpinner_BuildNumberDisplay(void *, void *);
 
 /* Resets the selected digit and refreshes the cursor position. */
 void SeasonNumberSpinner_ResetDigitCursor(u8 *arg0, u8 arg1) {
-    ListCursor_SetIndex(arg0 + 0x48);
+    ListCursor_SetIndex(((SeasonNumberSpinner *)arg0)->obj48);
     SeasonNumberSpinner_PlaceDigitCursor(arg0);
 }
 
 /* Sets up the cursor used to choose a digit. */
 void SeasonNumberSpinner_InitDigitCursor(u8 *arg0) {
     ((void (*)(void *))SeasonNumberSpinner_BuildNumberDisplay)(arg0);
-    ListCursor_InitLine(arg0 + 0x48, ((SeasonNumberSpinner *)arg0)->unkB4, 1, 0);
-    ListCursor_SetHorizontalMode(arg0 + 0x48, 0);
+    ListCursor_InitLine(((SeasonNumberSpinner *)arg0)->obj48, ((SeasonNumberSpinner *)arg0)->unkB4, 1, 0);
+    ListCursor_SetHorizontalMode((u8 *)&((SeasonNumberSpinner *)arg0)->vtable + OFFSET_OF(SeasonNumberSpinner, obj48), 0);
     SeasonNumberSpinner_FinishEditing(arg0, 1);
 }
 
@@ -613,23 +627,23 @@ void SeasonNumberSpinner_SetDigitSpacing(u8 *, s32);
 extern "C" void SeasonNumberSpinner_BuildNumberDisplay(void *self_, void *arg1) {
     s32 i;
     u8 *self = (u8 *)self_;
-    *(void **)(self + 0xE8) = Node_AddChild(arg1);
-    *(void **)(self + 0xEC) = Picture_AddFromFile(*(void **)(self + 0xE8), FILE_season_common, lbl_1_data_14B628, 0);
-    (*(Obj57C14Cs **)(self + 0xEC))->v10(0);
-    if (*(s32 *)(self + 0xD8) == 0 || *(s32 *)(self + 0xD8) == 2) {
+    ((SeasonNumberSpinner *)self)->unkE8 = Node_AddChild(arg1);
+    ((SeasonNumberSpinner *)self)->unkEC = Picture_AddFromFile(((SeasonNumberSpinner *)self)->unkE8, FILE_season_common, lbl_1_data_14B628, 0);
+    (((Obj57C14Cs *)((SeasonNumberSpinner *)self)->unkEC))->v10(0);
+    if (((SeasonNumberSpinner *)self)->unkD8 == 0 || ((SeasonNumberSpinner *)self)->unkD8 == 2) {
         f32 a[4] __attribute__((aligned(16)));
         Math_ClearVec4(a);
-        *(void **)(self + 0xF0) = NumberText_Create(*(void **)(self + 0xE8), 0, 0x10);
-        Pane_SetRoot(*(void **)(self + 0xF0), 0);
-        NumberText_SetAlign(*(void **)(self + 0xF0), 1);
+        ((SeasonNumberSpinner *)self)->unkF0 = NumberText_Create(((SeasonNumberSpinner *)self)->unkE8, 0, 0x10);
+        Pane_SetRoot(((SeasonNumberSpinner *)self)->unkF0, 0);
+        NumberText_SetAlign(((SeasonNumberSpinner *)self)->unkF0, 1);
         SeasonNumberSpinner_SetDigitSpacing(self, 0x14);
-        if (*(s32 *)(self + 0xD8) == 0) {
-            SeasonNumberSpinner_SetValueRange(self, Math_IntPower(0xA, *(s32 *)(self + 0xB4)) - 1, 0);
+        if (((SeasonNumberSpinner *)self)->unkD8 == 0) {
+            SeasonNumberSpinner_SetValueRange(self, Math_IntPower(0xA, ((SeasonNumberSpinner *)self)->unkB4) - 1, 0);
         }
     }
-    if (*(s32 *)(self + 0xD8) == 1 || *(s32 *)(self + 0xD8) == 2) {
+    if (((SeasonNumberSpinner *)self)->unkD8 == 1 || ((SeasonNumberSpinner *)self)->unkD8 == 2) {
         u8 *p;
-        if (*(s32 *)(self + 0xDC) == 0) {
+        if (((SeasonNumberSpinner *)self)->unkDC == 0) {
             p = (u8 *)&lbl_1_bss_1EA50;
         } else {
             p = (u8 *)&lbl_1_bss_1EA60;
@@ -638,23 +652,23 @@ extern "C" void SeasonNumberSpinner_BuildNumberDisplay(void *self_, void *arg1) 
         Math_CopyPoint(b, p);
         f32 c[4] __attribute__((aligned(16)));
         Math_ClearVec4(c);
-        *(void **)(self + 0xF4) = GradeIcon_CreateIn(*(void **)(self + 0xE8));
-        Pane_SetRoot(*(void **)(self + 0xF4), 0);
-        if (*(s32 *)(self + 0xD8) == 1) {
+        ((SeasonNumberSpinner *)self)->unkF4 = GradeIcon_CreateIn(((SeasonNumberSpinner *)self)->unkE8);
+        Pane_SetRoot(((SeasonNumberSpinner *)self)->unkF4, 0);
+        if (((SeasonNumberSpinner *)self)->unkD8 == 1) {
             c[0] = 2.0f + -b[0];
             c[1] = 1.0f + -b[1];
             SeasonNumberSpinner_SetValueRange(self, 6, 0);
-        } else if (*(s32 *)(self + 0xD8) == 2) {
-            s32 n = *(s32 *)(self + 0xD4);
+        } else if (((SeasonNumberSpinner *)self)->unkD8 == 2) {
+            s32 n = ((SeasonNumberSpinner *)self)->unkD4;
             c[0] = 5.0f + (-b[0] - (f32)(n - n * 2));
             c[1] = 1.0f + -b[1];
             SeasonNumberSpinner_SetValueRange(self, 4, 1);
         }
-        Pane_SetPos(*(void **)(self + 0xF4), c);
+        Pane_SetPos(((SeasonNumberSpinner *)self)->unkF4, c);
     }
     for (i = 0; i < 2; i++) {
-        void *obj = Screen_CreateButtonIcon(*(void **)(self + 0xE8), i ? 5 : 4);
-        *(void **)(self + i * 4 + 0xF8) = obj;
+        void *obj = Screen_CreateButtonIcon(((SeasonNumberSpinner *)self)->unkE8, i ? 5 : 4);
+        ((SeasonNumberSpinner *)self)->unkF8[i] = obj;
         Pane_SetRoot(obj, 0);
     }
 }

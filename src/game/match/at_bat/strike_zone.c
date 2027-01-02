@@ -12,6 +12,9 @@
 #include "game/menu/name_keyboard.h"
 #include "game/match/state/exhibition_match_state.h"
 #include "engine/gfx/texture_scroll.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
+#include "game/match/at_bat/strike_zone_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -386,26 +389,26 @@ void *fn_1_2359B4(u8 *arg0, void *arg1_, void *arg2_, void *arg3_) {
     s32 arg1 = (s32)arg1_;
     s32 arg2 = (s32)arg2_;
     s32 arg3 = (s32)arg3_;
-    *(s32 *)(arg0 + 0x0) = arg1;
-    *(s32 *)(arg0 + 0x4) = arg2;
-    PieceMesh_Init(arg0 + 0x8);
-    ModelNode_Init(arg0 + 0x20);
-    PieceMesh_Init(arg0 + 0x130);
-    ModelNode_Init(arg0 + 0x150);
-    *(s32 *)(arg0 + 0x260) = arg3;
-    arg0[0x264] = 0;
-    *(s32 *)(arg0 + 0x268) = 0;
-    *(s32 *)(arg0 + 0x26C) = 0;
-    arg0[0x270] = 1;
+    ((StrikeZone *)arg0)->unk0 = arg1;
+    ((StrikeZone *)arg0)->unk4 = arg2;
+    PieceMesh_Init(((StrikeZone *)arg0)->obj8);
+    ModelNode_Init(((StrikeZone *)arg0)->obj20);
+    PieceMesh_Init(((StrikeZone *)arg0)->obj130);
+    ModelNode_Init(((StrikeZone *)arg0)->obj150);
+    *(s32 *)&((StrikeZone *)arg0)->unk260 = arg3;
+    ((StrikeZone *)arg0)->unk264 = 0;
+    ((StrikeZone *)arg0)->unk268 = 0;
+    ((StrikeZone *)arg0)->unk26C = 0;
+    ((StrikeZone *)arg0)->unk270 = 1;
     return arg0;
 }
 
 void *fn_1_235A30(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ModelNode_Destroy((char *)arg0 + 0x150, -1);
-        PieceMesh_Destroy((char *)arg0 + 0x130, -1);
-        ModelNode_Destroy((char *)arg0 + 0x20, -1);
-        PieceMesh_Destroy((char *)arg0 + 0x8, -1);
+        ModelNode_Destroy((char *)((StrikeZone *)arg0)->obj150, -1);
+        PieceMesh_Destroy((char *)((StrikeZone *)arg0)->obj130, -1);
+        ModelNode_Destroy((char *)((StrikeZone *)arg0)->obj20, -1);
+        PieceMesh_Destroy((char *)((StrikeZone *)arg0)->obj8, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -413,17 +416,17 @@ void *fn_1_235A30(void *arg0, s32 arg1) {
 
 extern void Node3D_SetPosition(void *, void *);
 void fn_1_235AB0(void *arg0, s32 arg1) {
-    Node3D_SetPosition((char *)arg0 + 0x20, (void *)arg1);
-    Node3D_SetPosition((char *)arg0 + 0x150, (void *)arg1);
+    Node3D_SetPosition((char *)((StrikeZone *)arg0)->obj20, (void *)arg1);
+    Node3D_SetPosition((char *)((StrikeZone *)arg0)->obj150, (void *)arg1);
 }
 
 #pragma cplusplus on
 extern "C" void fn_1_235AF8(u8 *arg0, s32 arg1) {
-    arg0[0x270] = arg1;
+    ((StrikeZone *)arg0)->unk270 = arg1;
     if (arg1 != 0) {
         return;
     }
-    ((VObj231524 *)(arg0 + 0x20))->vf10();
+    ((VObj231524 *)(((StrikeZone *)arg0)->obj20))->vf10();
 }
 
 /* corner of a square; only x, y and z are copied by an assignment */
@@ -481,22 +484,22 @@ Vec_235EE4 lbl_1_bss_E930[4] = {
 extern "C" void fn_1_236258(void *);
 extern "C" void fn_1_235B18(u8 *arg0, void *arg1) {
     fn_1_236258(arg0);
-    if (gAtBat[0x37568] == 7) {
+    if (((AtBatState *)gAtBat)->state == 7) {
         s32 wait = fadeWait_235EE4;
-        if (arg0[0x264] == 0) {
-            *(s32 *)(arg0 + 0x268) = wait;
-            arg0[0x264] = 1;
+        if (((StrikeZone *)arg0)->unk264 == 0) {
+            ((StrikeZone *)arg0)->unk268 = wait;
+            ((StrikeZone *)arg0)->unk264 = 1;
         }
     }
-    if ((arg0[0x174] >> 6) & 1) {
-        Node3D_SetChanged(arg0 + 0x150, 0);
+    if ((((StrikeZone *)arg0)->unk174 >> 6) & 1) {
+        Node3D_SetChanged(((StrikeZone *)arg0)->obj150, 0);
         Node3D_SetLocalMatrix(arg0 + 0x150, arg1);
     }
-    if ((arg0[0x44] >> 6) & 1) {
-        if (arg0[0x264] != 0) {
-            s32 count = *(s32 *)(arg0 + 0x268);
+    if ((((StrikeZone *)arg0)->unk44 >> 6) & 1) {
+        if (((StrikeZone *)arg0)->unk264 != 0) {
+            s32 count = ((StrikeZone *)arg0)->unk268;
             if (count == 0) {
-                f32 rest = Node_GetAlpha(arg0 + 0x20) - fadeStep_235EE4;
+                f32 rest = Node_GetAlpha(((StrikeZone *)arg0)->obj20) - fadeStep_235EE4;
                 if (rest < 0.0f) {
                     Node_SetAlpha(arg0 + 0x20, 1.0f);
                     ((VObj231058 *)(arg0 + 0x20))->vf10(0);
@@ -504,17 +507,17 @@ extern "C" void fn_1_235B18(u8 *arg0, void *arg1) {
                     Node_SetAlpha(arg0 + 0x20, rest);
                 }
             } else {
-                *(s32 *)(arg0 + 0x268) = count - 1;
+                ((StrikeZone *)arg0)->unk268 = count - 1;
             }
         }
-        Node3D_SetChanged(arg0 + 0x20, 0);
+        Node3D_SetChanged(((StrikeZone *)arg0)->obj20, 0);
         Node3D_SetLocalMatrix(arg0 + 0x20, arg1);
     }
 }
 #pragma cplusplus reset
 
 extern "C" void fn_1_235C4C(u8 *arg0, u32 arg1) {
-    if (arg0[0x270] == 0) {
+    if (((StrikeZone *)arg0)->unk270 == 0) {
         return;
     }
     if (arg1 != 0 && gMatch->unk9A != 0) {
@@ -523,10 +526,10 @@ extern "C" void fn_1_235C4C(u8 *arg0, u32 arg1) {
     if (arg1 != 0) {
         gMatch->unk9A = 1;
     }
-    if (arg1 != ((arg0[0x44] >> 6) & 1)) {
-        Node_SetAlpha(arg0 + 0x20, 1.0f);
+    if (arg1 != ((((StrikeZone *)arg0)->unk44 >> 6) & 1)) {
+        Node_SetAlpha(((StrikeZone *)arg0)->obj20, 1.0f);
         ((VObj231058 *)(arg0 + 0x20))->vf10(arg1);
-        arg0[0x264] = 0;
+        ((StrikeZone *)arg0)->unk264 = 0;
     }
 }
 
@@ -541,53 +544,53 @@ extern "C" void fn_1_235D00(u8 *arg0) {
     f32 *color;
     void *node;
 
-    PieceMesh_SetPieceCount(arg0 + 0x130, 1);
-    Screen_AttachNode(arg0 + 0x150, *(void **)arg0);
+    PieceMesh_SetPieceCount(((StrikeZone *)arg0)->obj130, 1);
+    Screen_AttachNode(((StrikeZone *)arg0)->obj150, ((void *)((StrikeZone *)arg0)->unk0));
     color = backColor;
     color[0] = 0.0f;
     color[1] = 0.0f;
     color[2] = 0.0f;
     color[3] = 1.0f;
-    Node3D_SetPosition(arg0 + 0x150, (void *)color);
-    ModelNode_SetShader(arg0 + 0x150, arg0 + 0x130);
-    node = (void *)PieceMesh_GetPiece(arg0 + 0x130, 0);
+    Node3D_SetPosition(((StrikeZone *)arg0)->obj150, (void *)color);
+    ModelNode_SetShader(((StrikeZone *)arg0)->obj150, ((StrikeZone *)arg0)->obj130);
+    node = (void *)PieceMesh_GetPiece(((StrikeZone *)arg0)->obj130, 0);
     MeshPiece_SetTexture(node, 0);
     MeshPiece_AllocVertices(node, 0, 0x14);
     MeshPiece_SetTexture(node, -1);
 
-    PieceMesh_SetPieceCount(arg0 + 0x8, 1);
-    Screen_AttachNode(arg0 + 0x20, *(void **)(arg0 + 4));
+    PieceMesh_SetPieceCount(((StrikeZone *)arg0)->obj8, 1);
+    Screen_AttachNode(((StrikeZone *)arg0)->obj20, ((void *)((StrikeZone *)arg0)->unk4));
     color = frontColor;
     color[0] = 0.0f;
     color[1] = 0.0f;
     color[2] = 0.0f;
     color[3] = 1.0f;
-    Node3D_SetPosition(arg0 + 0x20, (void *)color);
-    ModelNode_SetShader(arg0 + 0x20, arg0 + 0x8);
-    node = (void *)PieceMesh_GetPiece(arg0 + 0x8, 0);
+    Node3D_SetPosition(((StrikeZone *)arg0)->obj20, (void *)color);
+    ModelNode_SetShader(((StrikeZone *)arg0)->obj20, ((StrikeZone *)arg0)->obj8);
+    node = (void *)PieceMesh_GetPiece(((StrikeZone *)arg0)->obj8, 0);
     MeshPiece_SetTexture(node, 0);
     MeshPiece_AllocVertices(node, 0, 0x38);
     MeshPiece_SetTexture(node, -1);
 
-    ModelNode_SetRenderState(arg0 + 0x150, *(void **)(arg0 + 0x260));
-    ModelNode_SetRenderState(arg0 + 0x20, *(void **)(arg0 + 0x260));
+    ModelNode_SetRenderState(((StrikeZone *)arg0)->obj150, ((StrikeZone *)arg0)->unk260);
+    ModelNode_SetRenderState(((StrikeZone *)arg0)->obj20, ((StrikeZone *)arg0)->unk260);
     VObj22FCAC *anim = (VObj22FCAC *)NullTextures_Get();
-    ModelNode_SetTextureSet(arg0 + 0x150, anim);
-    ModelNode_SetTextureSet(arg0 + 0x20, anim);
+    ModelNode_SetTextureSet(((StrikeZone *)arg0)->obj150, anim);
+    ModelNode_SetTextureSet(((StrikeZone *)arg0)->obj20, anim);
     if (anim != 0) {
         anim->vf08();
     }
     fn_1_235EE4(arg0);
     fn_1_236258(arg0);
-    ((VObj22FCAC *)(arg0 + 0x150))->vf10(0);
-    ((VObj22FCAC *)(arg0 + 0x20))->vf10(0);
+    ((VObj22FCAC *)(((StrikeZone *)arg0)->obj150))->vf10(0);
+    ((VObj22FCAC *)(((StrikeZone *)arg0)->obj20))->vf10(0);
 }
 #pragma cplusplus reset
 
 extern "C" void fn_1_235EE4(void *arg0) {
-    switch (gAtBat[0x375D8]) {
+    switch (((AtBatState *)gAtBat)->view) {
     case 0:
-        switch ((s8)gGameState[0x155]) {
+        switch ((s8)((GameState *)gGameState)->displayStyle.batterView) {
         case 0: StrikeZone_DrawFrame(arg0, lbl_1_bss_E870, 0); break;
         case 1: StrikeZone_DrawFrame(arg0, lbl_1_bss_E8B0, 1); break;
         case 2: StrikeZone_DrawFrame(arg0, lbl_1_bss_E8F0, 2); break;
@@ -619,7 +622,7 @@ extern "C" void StrikeZone_DrawFrame(void *arg0, void *arg1, s32 kind) {
         borders_235EE4[3][2] = 0.17f;
         borders_235EE4[3][3] = 0.17f;
     }
-    void *shape = (void *)PieceMesh_GetPiece((u8 *)arg0 + 0x130, 0);
+    void *shape = (void *)PieceMesh_GetPiece(((StrikeZone *)arg0)->obj130, 0);
     MeshPiece_Reset(shape);
     f32 width = borders_235EE4[kind][3] + (box[0].x - box[2].x + borders_235EE4[kind][2]);
     f32 height = borders_235EE4[kind][1] + (box[0].y - box[2].y + borders_235EE4[kind][0]);
@@ -635,9 +638,9 @@ extern "C" void StrikeZone_DrawFrame(void *arg0, void *arg1, s32 kind) {
 extern "C" void fn_1_23630C(void *, void *, f32);
 extern "C" void fn_1_23630C(void *, void *, f32);
 extern "C" void fn_1_236258(void *arg0) {
-    switch (gAtBat[0x375D8]) {
+    switch (((AtBatState *)gAtBat)->view) {
     case 0:
-        switch ((s8)gGameState[0x155]) {
+        switch ((s8)((GameState *)gGameState)->displayStyle.batterView) {
         case 0: fn_1_23630C(arg0, lbl_1_bss_E870, lbl_1_data_613B0); break;
         case 1: fn_1_23630C(arg0, lbl_1_bss_E8B0, lbl_1_data_613B0); break;
         case 2: fn_1_23630C(arg0, lbl_1_bss_E8F0, lbl_1_data_613B0); break;
@@ -660,7 +663,7 @@ extern "C" s32 MeshPiece_AddVertex(void *, void *);
 /* draws the nine cells of the zone: the lines between them, then the hot and the cold ones */
 extern "C" void fn_1_23630C(void *arg0, void *arg1, f32 gap) {
     Vec_235EE4 *box = (Vec_235EE4 *)arg1;
-    void *shape = (void *)PieceMesh_GetPiece((u8 *)arg0 + 8, 0);
+    void *shape = (void *)PieceMesh_GetPiece(((StrikeZone *)arg0)->obj8, 0);
     MeshPiece_Reset(shape);
     f32 width = (box[0].x - box[2].x - 2.0f * gap) / 3.0f;
     f32 height = (box[0].y - box[2].y - 2.0f * gap) / 3.0f;

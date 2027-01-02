@@ -1,5 +1,6 @@
 /* CursorFrame. Code from 0x73CF8 to 0x7462C of ovl_main. */
 #include "common.h"
+#include "game/ui/cursor_frame_data.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "game/screen.h"
@@ -823,45 +824,38 @@ void *CursorFrame_New(void *arg0, s32 arg1) {
     p = Memory_NewInHeap(0xF0, 1);
     if (p != 0) {
         Pane_Create(p);
-        *(void ***)p = lbl_1_data_8B14;
-        *(s32 *)(p + 0xDC) = arg1;
-        *(f32 *)(p + 0xE4) = 0.0f;
-        *(f32 *)(p + 0xE8) = 0.0f;
+        ((CursorFrame *)p)->pane.node.vtbl = lbl_1_data_8B14;
+        ((CursorFrame *)p)->unkDC = arg1;
+        ((CursorFrame *)p)->unkE4 = 0.0f;
+        ((CursorFrame *)p)->unkE8 = 0.0f;
     }
     if (p == 0) {
         return 0;
     }
     Screen_AttachNode(p, arg0);
-    *(void **)(p + 0xE0) = StretchFrame_New(p, lbl_1_data_8AA8[*(s32 *)(p + 0xDC)].id);
-    Pane_SetRoot(*(void **)(p + 0xE0), 0);
-    StretchFrame_SetInnerSize(*(void **)(p + 0xE0), lbl_1_data_8AA8[*(s32 *)(p + 0xDC)].x, lbl_1_data_8AA8[*(s32 *)(p + 0xDC)].y);
-    StretchFrame_SetPos(*(void **)(p + 0xE0), 0.0f, 0.0f);
-    *(f32 *)(p + 0xE4) = lbl_1_data_8AA8[*(s32 *)(p + 0xDC)].x;
-    *(f32 *)(p + 0xE8) = lbl_1_data_8AA8[*(s32 *)(p + 0xDC)].y;
+    ((CursorFrame *)p)->stretchFrame = StretchFrame_New(p, lbl_1_data_8AA8[((CursorFrame *)p)->unkDC].id);
+    Pane_SetRoot(((CursorFrame *)p)->stretchFrame, 0);
+    StretchFrame_SetInnerSize(((CursorFrame *)p)->stretchFrame, lbl_1_data_8AA8[((CursorFrame *)p)->unkDC].x, lbl_1_data_8AA8[((CursorFrame *)p)->unkDC].y);
+    StretchFrame_SetPos(((CursorFrame *)p)->stretchFrame, 0.0f, 0.0f);
+    ((CursorFrame *)p)->unkE4 = lbl_1_data_8AA8[((CursorFrame *)p)->unkDC].x;
+    ((CursorFrame *)p)->unkE8 = lbl_1_data_8AA8[((CursorFrame *)p)->unkDC].y;
     return p;
 }
 
 #pragma cplusplus on
 
-typedef struct CursorFrame {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ s32 unkDC;
-    /* 00E0 */ void *unkE0;
-    /* 00E4 */ f32 unkE4;
-    /* 00E8 */ f32 unkE8;
-} CursorFrame;
 /* Puts away the frame that marks the chosen option. */
 extern "C" void *CursorFrame_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj73E20 *obj = ((VObj73E20 *)((CursorFrame *)arg0)->unkE0);
-        *(void ***)arg0 = lbl_1_data_8B14;
+        VObj73E20 *obj = ((VObj73E20 *)((CursorFrame *)arg0)->stretchFrame);
+        ((CursorFrame *)arg0)->pane.node.vtbl = lbl_1_data_8B14;
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            ((CursorFrame *)arg0)->unkE0 = 0;
+            ((CursorFrame *)arg0)->stretchFrame = 0;
         }
-        ((CursorFrame *)arg0)->unkE0 = 0;
+        ((CursorFrame *)arg0)->stretchFrame = 0;
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -881,9 +875,9 @@ void CursorFrame_SetSizeKind(u8 *arg0, s32 arg1) {
     f32 y;
     f32 x;
     ((CursorFrame *)arg0)->unkDC = arg1;
-    StretchFrame_SetKind(((CursorFrame *)arg0)->unkE0, t[arg1].id);
-    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, t[((CursorFrame *)arg0)->unkDC].x, t[((CursorFrame *)arg0)->unkDC].y);
-    StretchFrame_SetPos(((CursorFrame *)arg0)->unkE0, 0.0f, 0.0f);
+    StretchFrame_SetKind(((CursorFrame *)arg0)->stretchFrame, t[arg1].id);
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->stretchFrame, t[((CursorFrame *)arg0)->unkDC].x, t[((CursorFrame *)arg0)->unkDC].y);
+    StretchFrame_SetPos(((CursorFrame *)arg0)->stretchFrame, 0.0f, 0.0f);
     e = &t[((CursorFrame *)arg0)->unkDC];
     x = e->x;
     y = e->y;
@@ -896,11 +890,11 @@ void CursorFrame_SetSizeKind(u8 *arg0, s32 arg1) {
 void CursorFrame_SetKind(u8 *arg0, s32 arg1) {
     f32 x;
     f32 y;
-    StretchFrame_SetKind(((CursorFrame *)arg0)->unkE0, arg1);
+    StretchFrame_SetKind(((CursorFrame *)arg0)->stretchFrame, arg1);
     y = ((CursorFrame *)arg0)->unkE8;
     x = ((CursorFrame *)arg0)->unkE4;
-    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, x, y);
-    StretchFrame_SetPos(((CursorFrame *)arg0)->unkE0, 0.0f, 0.0f);
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->stretchFrame, x, y);
+    StretchFrame_SetPos(((CursorFrame *)arg0)->stretchFrame, 0.0f, 0.0f);
     ((CursorFrame *)arg0)->unkE4 = x;
     ((CursorFrame *)arg0)->unkE8 = y;
 }
@@ -910,12 +904,12 @@ void CursorFrame_SetOwnPicture(void *self, void *source) {
     u8 *arg0 = (u8 *)self;
     f32 x;
     f32 y;
-    StretchFrame_SetOwnPicture(((u8 *)((CursorFrame *)arg0)->unkE0), source);
-    StretchFrame_SetColorStep(((CursorFrame *)arg0)->unkE0, 0);
+    StretchFrame_SetOwnPicture(((u8 *)((CursorFrame *)arg0)->stretchFrame), source);
+    StretchFrame_SetColorStep(((CursorFrame *)arg0)->stretchFrame, 0);
     y = ((CursorFrame *)arg0)->unkE8;
     x = ((CursorFrame *)arg0)->unkE4;
-    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, x, y);
-    StretchFrame_SetPos(((CursorFrame *)arg0)->unkE0, 0.0f, 0.0f);
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->stretchFrame, x, y);
+    StretchFrame_SetPos(((CursorFrame *)arg0)->stretchFrame, 0.0f, 0.0f);
     ((CursorFrame *)arg0)->unkE4 = x;
     ((CursorFrame *)arg0)->unkE8 = y;
 }
@@ -924,8 +918,8 @@ void CursorFrame_SetOwnPicture(void *self, void *source) {
 void CursorFrame_SetSizeVector(u8 *arg0, Vec2f pos) {
     f32 x = pos.x;
     f32 y = pos.y;
-    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, x, y);
-    StretchFrame_SetPos(((CursorFrame *)arg0)->unkE0, 0.0f, 0.0f);
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->stretchFrame, x, y);
+    StretchFrame_SetPos(((CursorFrame *)arg0)->stretchFrame, 0.0f, 0.0f);
     ((CursorFrame *)arg0)->unkE4 = x;
     ((CursorFrame *)arg0)->unkE8 = y;
 }
@@ -935,8 +929,8 @@ typedef struct D742A0 { u8 pad0[0xC]; s16 x, y; u8 pad1[6]; u16 n; } D742A0;
 void CursorFrame_FitPicture(void *, D742A0 *, s32);
 /* Changes the size of the cursor to that of the option it marks. */
 void CursorFrame_SetSize(u8 *arg0, f32 x, f32 y) {
-    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, x, y);
-    StretchFrame_SetPos(((CursorFrame *)arg0)->unkE0, 0.0f, 0.0f);
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->stretchFrame, x, y);
+    StretchFrame_SetPos(((CursorFrame *)arg0)->stretchFrame, 0.0f, 0.0f);
     ((CursorFrame *)arg0)->unkE4 = x;
     ((CursorFrame *)arg0)->unkE8 = y;
 }
@@ -945,8 +939,8 @@ void CursorFrame_SetSize(u8 *arg0, f32 x, f32 y) {
 void CursorFrame_SetWidth(u8 *arg0, f32 x) {
     f32 y;
     y = ((CursorFrame *)arg0)->unkE8;
-    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, x, y);
-    StretchFrame_SetPos(((CursorFrame *)arg0)->unkE0, 0.0f, 0.0f);
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->stretchFrame, x, y);
+    StretchFrame_SetPos(((CursorFrame *)arg0)->stretchFrame, 0.0f, 0.0f);
     ((CursorFrame *)arg0)->unkE4 = x;
     ((CursorFrame *)arg0)->unkE8 = y;
 }
@@ -955,8 +949,8 @@ void CursorFrame_SetWidth(u8 *arg0, f32 x) {
 void CursorFrame_SetHeight(u8 *arg0, f32 y) {
     f32 x;
     x = ((CursorFrame *)arg0)->unkE4;
-    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, x, y);
-    StretchFrame_SetPos(((CursorFrame *)arg0)->unkE0, 0.0f, 0.0f);
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->stretchFrame, x, y);
+    StretchFrame_SetPos(((CursorFrame *)arg0)->stretchFrame, 0.0f, 0.0f);
     ((CursorFrame *)arg0)->unkE4 = x;
     ((CursorFrame *)arg0)->unkE8 = y;
 }
@@ -1028,18 +1022,18 @@ extern "C" void CursorFrame_FitPicture(void *o_, D742A0 *d_, s32 move) {
 /* Makes the cursor wider. */
 void CursorFrame_AddWidth(u8 *arg0, f32 arg1) {
     ((CursorFrame *)arg0)->unkE4 += arg1;
-    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, ((CursorFrame *)arg0)->unkE4, ((CursorFrame *)arg0)->unkE8);
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->stretchFrame, ((CursorFrame *)arg0)->unkE4, ((CursorFrame *)arg0)->unkE8);
 }
 
 /* Makes the cursor taller. */
 void CursorFrame_AddHeight(u8 *arg0, f32 arg1) {
     ((CursorFrame *)arg0)->unkE8 += arg1;
-    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, ((CursorFrame *)arg0)->unkE4, ((CursorFrame *)arg0)->unkE8);
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->stretchFrame, ((CursorFrame *)arg0)->unkE4, ((CursorFrame *)arg0)->unkE8);
 }
 
 /* Leaves the cursor still, with one colour, or makes it blink again. */
 void CursorFrame_SetStill(u8 *arg0, s32 arg1) {
-    u8 *p = ((u8 *)((CursorFrame *)arg0)->unkE0);
+    u8 *p = ((u8 *)((CursorFrame *)arg0)->stretchFrame);
     if (arg1) {
         p[0x10C] = 0;
         StretchFrame_SetColorStep(p, 0);
@@ -1050,7 +1044,7 @@ void CursorFrame_SetStill(u8 *arg0, s32 arg1) {
 
 /* Tells whether the cursor is blinking, that is, whether it has the buttons. */
 s32 CursorFrame_IsBlinking(u8 *arg0) {
-    return (((u8 *)((CursorFrame *)arg0)->unkE0))[0x10C];
+    return (((u8 *)((CursorFrame *)arg0)->stretchFrame))[0x10C];
 }
 
 extern void Pane_Update(void *);

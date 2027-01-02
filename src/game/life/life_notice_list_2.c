@@ -1,5 +1,7 @@
 /* LifeNoticeEntryListNode, LifeNoticeEntryList and LifeNoticeEntryListIter. Code from 0x4BDBC0 to 0x4BE6FC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -16,16 +18,35 @@
 #include "game/roster/pitch_chart.h"
 #include "game/ui/number_text.h"
 
-/* Life Notice List: 0x310 bytes. */
+/* 0x14 bytes */
+typedef struct LifeNoticeEntryListNode {
+    /* 00 */ void *vtbl;
+    /* 04 */ void *previous;
+    /* 08 */ void *next;
+    /* 0C */ u8 objC[8];
+} LifeNoticeEntryListNode;
+
+/* 0x1C bytes */
+typedef struct LifeNoticeEntryList {
+    /* 00 */ void *vtbl;
+    /* 04 */ LifeNoticeEntryListNode lifeNoticeEntryListNode;
+    /* 18 */ int unk18;
+} LifeNoticeEntryList;
+
+/* 0x310 bytes */
 typedef struct LifeNoticeList {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ u8 objDC[0x24];
-    /* 0100 */ u8 obj100[0xE0];
-    /* 01E0 */ u8 obj1E0[0x100];
-    /* 02E0 */ u8 obj2E0[0x1C];
-    /* 02FC */ u8 obj2FC[0x4];
+    /* 000 */ Pane pane_;
+    /* 0DC */ LifeNoticeEntryList lifeNoticeEntries;
+    /* 0F8 */ u8 padF8[0x8];
+    /* 100 */ Pane pane;
+    /* 1DC */ u8 pad1DC[0x4];
+    /* 1E0 */ Picture picture;
+    /* 2D4 */ u8 pad2D4[0xC];
+    /* 2E0 */ u8 numberPaneList[16];
+    /* 2F0 */ u8 pad2F0[0xC];
+    /* 2FC */ void *composedPicture;
     /* 300 */ s32 place;
-    u8 pad304[0xC];
+    /* 304 */ u8 pad304[0xC];
 } LifeNoticeList;
 
 #pragma cplusplus on
@@ -61,29 +82,21 @@ void *LifeNoticeEntryList_Create(void *);
 void *LifeNoticeList_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13DE48);
-    LifeNoticeEntryList_Create(((LifeNoticeList *)arg0)->objDC);
-    Pane_Create(((LifeNoticeList *)arg0)->obj100);
-    Picture_Create(((LifeNoticeList *)arg0)->obj1E0);
-    NumberPaneList_Create(((LifeNoticeList *)arg0)->obj2E0);
-    ComposedPictureHolder_Init(((LifeNoticeList *)arg0)->obj2FC, 0);
+    LifeNoticeEntryList_Create(&((LifeNoticeList *)arg0)->lifeNoticeEntries);
+    Pane_Create(&((LifeNoticeList *)arg0)->pane);
+    Picture_Create(&((LifeNoticeList *)arg0)->picture);
+    NumberPaneList_Create(((LifeNoticeList *)arg0)->numberPaneList);
+    ComposedPictureHolder_Init(&((LifeNoticeList *)arg0)->composedPicture, 0);
     return arg0;
 }
 
 extern void *lbl_1_data_13DEE8[];
 void *LifeNoticeEntryList_Create(void *);
 void *LifeNoticeEntryListNode_InitSentinel(void *);
-typedef struct LifeNoticeEntryList {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ u8 obj4[0x4];
-    /* 0008 */ void *unk8;
-    /* 000C */ int unkC;
-    /* 0010 */ u8 pad10[0x8];
-    /* 0018 */ int unk18;
-} LifeNoticeEntryList;
 /* Prepares the list of notices, still empty. */
 void *LifeNoticeEntryList_Create(void *arg0) {
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_13DEE8);
-    LifeNoticeEntryListNode_InitSentinel(((LifeNoticeEntryList *)arg0)->obj4);
+    ((LifeNoticeEntryList *)arg0)->vtbl = ((unsigned int *)lbl_1_data_13DEE8);
+    LifeNoticeEntryListNode_InitSentinel(&((LifeNoticeEntryList *)arg0)->lifeNoticeEntryListNode);
     ((LifeNoticeEntryList *)arg0)->unk18 = 0;
     return arg0;
 }
@@ -93,9 +106,9 @@ void LifeNoticeEntryListNode_InitBase(void *);
 /* Prepares the mark that closes the list of notices. */
 void *LifeNoticeEntryListNode_InitSentinel(void *arg0) {
     LifeNoticeEntryListNode_InitBase(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_13DEF8);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((LifeNoticeEntryListNode *)arg0)->vtbl = ((unsigned char *)lbl_1_data_13DEF8);
+    ((LifeNoticeEntryListNode *)arg0)->next = arg0;
+    ((LifeNoticeEntryListNode *)arg0)->previous = arg0;
     return arg0;
 }
 
@@ -103,7 +116,7 @@ extern s32 lbl_1_data_13DF10[];
 #pragma dont_inline on
 /* Prepares the common part of an entry of the list of notices. */
 void LifeNoticeEntryListNode_InitBase(void *arg0) {
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_13DF10);
+    ((LifeNoticeEntryListNode *)arg0)->vtbl = ((unsigned char *)lbl_1_data_13DF10);
 }
 #pragma dont_inline reset
 
@@ -124,11 +137,11 @@ void LifeNoticeEntryList_Clear(void *);
 /* Deletes the list of notices with all its entries. */
 void *LifeNoticeEntryList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((unsigned int *)lbl_1_data_13DEE8);
+        ((LifeNoticeEntryList *)arg0)->vtbl = ((unsigned int *)lbl_1_data_13DEE8);
         LifeNoticeEntryList_Clear(arg0);
-        *(int *)((u8 *)&((LifeNoticeEntryList *)arg0)->unk8) = 0;
-        ((LifeNoticeEntryList *)arg0)->unkC = 0;
-        LifeNoticeEntryListNode_Destroy(((LifeNoticeEntryList *)arg0)->obj4, -1);
+        *(int *)((u8 *)&((LifeNoticeEntryList *)arg0)->lifeNoticeEntryListNode.previous) = 0;
+        ((LifeNoticeEntryList *)arg0)->lifeNoticeEntryListNode.next = 0;
+        LifeNoticeEntryListNode_Destroy(&((LifeNoticeEntryList *)arg0)->lifeNoticeEntryListNode, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -162,33 +175,37 @@ void LifeNoticeEntryList_Clear(void *arg0) {
 /* Takes the last entry out of the list of notices and deletes it. */
 extern "C" void LifeNoticeEntryList_PopBack(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = ((LifeNoticeEntryList *)list)->obj4;
+    u8 *sentinel = (u8 *)&((LifeNoticeEntryList *)list)->lifeNoticeEntryListNode;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
-    list[2] = *(s32 *)(list[2] + 4);
+    *(s32 *)&((LifeNoticeEntryList *)list)->lifeNoticeEntryListNode.previous = *(s32 *)((s32)((LifeNoticeEntryList *)list)->lifeNoticeEntryListNode.previous + 4);
     if (node != sentinel) {
         *(s32 *)(node + 8) = 0;
         *(s32 *)(node + 4) = 0;
         delete (L4BDE78_Del *)node;
     }
-    list[6]--;
+    ((LifeNoticeEntryList *)list)->unk18--;
 }
 #pragma cplusplus reset
 
 void LifeNoticeEntryListIter_Set(int* arg0, int arg1);
 /* Gives the first place of the list of notices. */
-void LifeNoticeEntryList_GetBegin(void *arg0, void *arg1) { LifeNoticeEntryListIter_Set((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+void LifeNoticeEntryList_GetBegin(void *arg0, void *arg1) { LifeNoticeEntryListIter_Set((int *)arg0, (int)((LifeNoticeEntryList *)arg1)->lifeNoticeEntryListNode.next); }
 
 /* Points at one place of the list of notices. */
-void LifeNoticeEntryListIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
+void LifeNoticeEntryListIter_Set(int* arg0, int arg1) { *(int *)&((LifeNoticeEntryList *)arg0)->vtbl = arg1; }
 
 #pragma dont_inline on
 /* Gives the place after the last one of the list of notices. */
-void LifeNoticeEntryList_GetEnd(void *arg0, void *arg1) { LifeNoticeEntryListIter_Set((int *)arg0, (int)((char *)arg1 + 4)); }
+void LifeNoticeEntryList_GetEnd(void *arg0, void *arg1) { LifeNoticeEntryListIter_Set((int *)arg0, (int)&((LifeNoticeEntryList *)arg1)->lifeNoticeEntryListNode); }
 #pragma dont_inline reset
 
+typedef struct LifeNoticeEntryListIter {
+    /* 00 */ void *unk0;
+} LifeNoticeEntryListIter;
+
 /* Tells if two places of the list of notices are different. */
-int LifeNoticeEntryListIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
+int LifeNoticeEntryListIter_NotEqual(void *arg0, void *arg1) { return (int)((LifeNoticeEntryListIter *)arg0)->unk0 != *(int *)arg1; }
 
 #pragma cplusplus on
 struct V4BDFC8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
@@ -197,11 +214,11 @@ struct V4BDFC8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int
 /* Deletes the notices of the home screen and what it holds. */
 void *LifeNoticeList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        ComposedPictureHolder_Destroy(((LifeNoticeList *)arg0)->obj2FC, -1);
-        NumberPaneList_Destroy(((LifeNoticeList *)arg0)->obj2E0, -1);
-        Picture_Destroy(((LifeNoticeList *)arg0)->obj1E0, -1);
-        Pane_Destroy(((LifeNoticeList *)arg0)->obj100, -1);
-        LifeNoticeEntryList_Destroy(((LifeNoticeList *)arg0)->objDC, -1);
+        ComposedPictureHolder_Destroy(&((LifeNoticeList *)arg0)->composedPicture, -1);
+        NumberPaneList_Destroy(((LifeNoticeList *)arg0)->numberPaneList, -1);
+        Picture_Destroy(&((LifeNoticeList *)arg0)->picture, -1);
+        Pane_Destroy(&((LifeNoticeList *)arg0)->pane, -1);
+        LifeNoticeEntryList_Destroy(&((LifeNoticeList *)arg0)->lifeNoticeEntries, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -212,12 +229,12 @@ void *LifeNoticeList_Destroy(void *arg0, int arg1) {
 /* Prepares the place of the notices of the home screen. */
 extern "C" void LifeNoticeList_Build(u8 *self) {
     Pane_SetRoot(self, 0);
-    Screen_AttachNode(((LifeNoticeList *)self)->obj1E0, self);
-    Pane_SetRoot(self + 0x1e0, 0);
-    ((V4BDFC8 *)(self + 0x1e0))->vf10(0);
-    Screen_AttachNode(((LifeNoticeList *)self)->obj100, self + 0x1e0);
-    Pane_SetRoot(self + 0x100, 0);
-    ComposedPictureHolder_Set(((LifeNoticeList *)self)->obj2FC, SurfBuilder_Create(0x40));
+    Screen_AttachNode(&((LifeNoticeList *)self)->picture, self);
+    Pane_SetRoot(self + OFFSET_OF(LifeNoticeList, picture), 0);
+    ((V4BDFC8 *)(self + OFFSET_OF(LifeNoticeList, picture)))->vf10(0);
+    Screen_AttachNode(&((LifeNoticeList *)self)->pane, self + OFFSET_OF(LifeNoticeList, picture));
+    Pane_SetRoot(self + OFFSET_OF(LifeNoticeList, pane), 0);
+    ComposedPictureHolder_Set(&((LifeNoticeList *)self)->composedPicture, SurfBuilder_Create(0x40));
     ((LifeNoticeList *)self)->place = Layout_GetPlace(FILE_mylife_main, 0x4000004c)[1];
     ((LifeNoticeList *)self)->place -= Layout_GetPlace(FILE_mylife_main, 0x40000048)[1];
 }
@@ -231,18 +248,18 @@ extern "C" void LifeNoticeList_SetNotice(u8 *arg0, s32 *arg1) {
     s32 b;
     s32 d;
     LifeNoticeEntryListIter_InitNull(&it);
-    LifeNoticeEntryList_GetBegin(&a, ((LifeNoticeList *)arg0)->objDC);
+    LifeNoticeEntryList_GetBegin(&a, &((LifeNoticeList *)arg0)->lifeNoticeEntries);
     LifeNoticeEntryListIter_Copy(&it, &a);
-    while (LifeNoticeEntryList_GetEnd(&d, arg0 + 0xdc), LifeNoticeEntryListIter_NotEqual(&it, &d)) {
+    while (LifeNoticeEntryList_GetEnd(&d, arg0 + OFFSET_OF(LifeNoticeList, lifeNoticeEntries)), LifeNoticeEntryListIter_NotEqual(&it, &d)) {
         LifeNotice_Copy(tmp, (s32 *)LifeNoticeEntryListIter_GetValue(&it));
         if (tmp[0] == *arg1) {
-            LifeNoticeEntryList_Erase(&c, arg0 + 0xdc, (L5D0D0_Node **)LifeNoticeEntryListIter_MakeConst(&b, &it));
+            LifeNoticeEntryList_Erase(&c, arg0 + OFFSET_OF(LifeNoticeList, lifeNoticeEntries), (L5D0D0_Node **)LifeNoticeEntryListIter_MakeConst(&b, &it));
             LifeNoticeEntryListIter_Copy(&it, &c);
         } else {
             LifeNoticeEntryListIter_Next(&it);
         }
     }
-    LifeNoticeEntryList_PushBack(arg0 + 0xdc, (const Unk4BE2C4Entry *)arg1);
+    LifeNoticeEntryList_PushBack(arg0 + OFFSET_OF(LifeNoticeList, lifeNoticeEntries), (const Unk4BE2C4Entry *)arg1);
     LifeNoticeList_Draw(arg0);
 }
 
@@ -252,11 +269,11 @@ extern "C" void LifeNoticeList_SetNotice(u8 *arg0, s32 *arg1) {
 
 /* Leaves a place of the list of notices pointing at nothing. */
 void LifeNoticeEntryListIter_InitNull(s32 *arg0) {
-    *arg0 = 0;
+    ((LifeNoticeEntryListIter *)arg0)->unk0 = 0;
 }
 
 /* Copies one place of the list of notices. */
-void LifeNoticeEntryListIter_Copy(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
+void LifeNoticeEntryListIter_Copy(s32 *arg0, s32 *arg1) { *(s32 *)&((LifeNoticeEntryListIter *)arg0)->unk0 = (s32)((LifeNoticeEntryListIter *)arg1)->unk0; }
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -267,7 +284,7 @@ class V4BE18C { public: virtual void vf08(); virtual void vf0C(); virtual void v
 #pragma dont_inline on
 /* Gives what is kept at one place of the list of notices. */
 extern "C" void *LifeNoticeEntryListIter_GetValue(void *arg0) {
-    return (*(V4BE18C **)arg0)->vf14();
+    return (((V4BE18C *)((LifeNoticeEntryListIter *)arg0)->unk0))->vf14();
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -279,7 +296,7 @@ void LifeNotice_Copy(s32 *arg0, const s32 *arg1) {
 }
 
 /* Copies a place of the list of notices to take that notice out. */
-s32 *LifeNoticeEntryListIter_MakeConst(s32 *arg0, s32 *arg1) { *arg0 = *arg1; return arg0; }
+s32 *LifeNoticeEntryListIter_MakeConst(s32 *arg0, s32 *arg1) { *(s32 *)&((LifeNoticeEntryListIter *)arg0)->unk0 = *arg1; return arg0; }
 
 typedef struct L5D0D0_Node L5D0D0_Node;
 struct L5D0D0_Node { void **vtable; L5D0D0_Node *prev; L5D0D0_Node *next; };
@@ -297,7 +314,7 @@ extern "C" void LifeNoticeEntryList_Erase(void *arg0, void *arg1, L5D0D0_Node **
     node->prev = 0;
     node->next = 0;
     if (node != 0) ((V4BE1C0 *)node)->vf08(1);
-    *(int *)((char *)arg1 + 0x18) -= 1;
+    ((LifeNoticeEntryList *)arg1)->unk18 -= 1;
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -308,7 +325,7 @@ L5D0D0_Node *LifeNoticeEntryListIter_GetNode(void *arg0, L5D0D0_Node **arg1) { r
 class Obj4BE280 { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
 /* Moves on to the next entry of the list of notices. */
 extern "C" void *LifeNoticeEntryListIter_Next(void *arg0) {
-    *(void **)arg0 = (*(Obj4BE280 **)arg0)->vf10();
+    *(void **)arg0 = (((Obj4BE280 *)((LifeNoticeEntryListIter *)arg0)->unk0))->vf10();
     return arg0;
 }
 #pragma cplusplus reset
@@ -320,20 +337,20 @@ void LifeNoticeEntryList_PushBack(void *arg0, const Unk4BE2C4Entry *arg1) {
     if (value != 0) {
         value = LifeNoticeEntryListNode_Create(value, *arg1);
     }
-    *(void **)((char *)value + 4) = ((LifeNoticeEntryList *)arg0)->unk8;
-    *(void **)((char *)value + 8) = ((LifeNoticeEntryList *)arg0)->obj4;
-    *(void **)((char *)((LifeNoticeEntryList *)arg0)->unk8 + 8) = value;
-    ((LifeNoticeEntryList *)arg0)->unk8 = value;
+    *(void **)((char *)value + 4) = ((LifeNoticeEntryList *)arg0)->lifeNoticeEntryListNode.previous;
+    *(void **)((char *)value + 8) = &((LifeNoticeEntryList *)arg0)->lifeNoticeEntryListNode;
+    *(void **)((char *)((LifeNoticeEntryList *)arg0)->lifeNoticeEntryListNode.previous + 8) = value;
+    ((LifeNoticeEntryList *)arg0)->lifeNoticeEntryListNode.previous = value;
     *(unsigned int *)((u8 *)&((LifeNoticeEntryList *)arg0)->unk18) += 1;
 }
 
 /* Makes one entry of the list of notices with its value. */
 void *LifeNoticeEntryListNode_Create(void *arg0, const Unk4BE2C4Entry arg1) {
     LifeNoticeEntryListNode_InitBase(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_13DEF8);
-    *(Unk4BE2C4Entry *)((char *)arg0 + 0xC) = arg1;
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((LifeNoticeEntryListNode *)arg0)->vtbl = ((unsigned char *)lbl_1_data_13DEF8);
+    *(Unk4BE2C4Entry *)&((LifeNoticeEntryListNode *)arg0)->objC[0] = arg1;
+    ((LifeNoticeEntryListNode *)arg0)->next = arg0;
+    ((LifeNoticeEntryListNode *)arg0)->previous = arg0;
     return arg0;
 }
 #pragma cplusplus on
@@ -358,33 +375,33 @@ extern "C" void LifeNoticeList_Draw(void *arg0) {
     void *p;
     s32 n;
     LifeNoticeEntryListIter_InitNull(it);
-    LifeNoticeEntryList_GetBegin(beg, ((LifeNoticeList *)self)->objDC);
+    LifeNoticeEntryList_GetBegin(beg, &((LifeNoticeList *)self)->lifeNoticeEntries);
     LifeNoticeEntryListIter_Copy(it, beg);
-    SurfBuilder_Clear(ComposedPictureHolder_Get(((LifeNoticeList *)self)->obj2FC));
-    ((V4BE3AC *)(((LifeNoticeList *)self)->obj1E0))->v10(0);
-    ((V4BE3AC *)(((LifeNoticeList *)self)->obj2E0))->v18();
-    for (n = 0; LifeNoticeEntryList_GetEnd(end, self + 0xdc), LifeNoticeEntryListIter_NotEqual(it, end); LifeNoticeEntryListIter_Next(it), n++) {
+    SurfBuilder_Clear(ComposedPictureHolder_Get(&((LifeNoticeList *)self)->composedPicture));
+    ((V4BE3AC *)(&((LifeNoticeList *)self)->picture))->v10(0);
+    ((V4BE3AC *)(((LifeNoticeList *)self)->numberPaneList))->v18();
+    for (n = 0; LifeNoticeEntryList_GetEnd(end, self + OFFSET_OF(LifeNoticeList, lifeNoticeEntries)), LifeNoticeEntryListIter_NotEqual(it, end); LifeNoticeEntryListIter_Next(it), n++) {
 
         LifeNotice_Copy(tmp, (s32 *)LifeNoticeEntryListIter_GetValue(it));
         s32 k = tmp[0];
-        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x2fc), FILE_mylife_main,
+        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + OFFSET_OF(LifeNoticeList, composedPicture)), FILE_mylife_main,
             tblC4BE3AC[lbl_1_data_13DD90[k]], 0, (s16)(n * ((LifeNoticeList *)self)->place));
-        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x2fc), FILE_mylife_main, tblB4BE3AC[k], 0,
+        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + OFFSET_OF(LifeNoticeList, composedPicture)), FILE_mylife_main, tblB4BE3AC[k], 0,
             (s16)(n * ((LifeNoticeList *)self)->place));
         if (k >= 3) {
-            p = NumberText_Create(self + 0x100, 2, 0x10);
+            p = NumberText_Create(self + OFFSET_OF(LifeNoticeList, pane), 2, 0x10);
             Pane_SetRoot(p, 0);
             NumberText_SetColor(p, tblD4BE3AC[lbl_1_data_13DD90[k]]);
             NumberText_SetAlign(p, 1);
             NumberText_SetValue(p, tmp[1], 1, 0);
             s16 *q = Layout_GetPlace(FILE_mylife_main, tblE4BE3AC[k][0]);
             Pane_SetPosXY(p, q[0], q[1] + n * ((LifeNoticeList *)self)->place);
-            ((V4BE3AC *)(self + 0x2e0))->v10(p);
+            ((V4BE3AC *)(self + OFFSET_OF(LifeNoticeList, numberPaneList)))->v10(p);
         }
     }
     if (n != 0) {
-        Picture_SetData(self + 0x1e0, SurfBuilder_Build(ComposedPictureHolder_Get(self + 0x2fc), 1));
-        ((V4BE3AC *)(self + 0x1e0))->v10((void *)1);
+        Picture_SetData(self + OFFSET_OF(LifeNoticeList, picture), SurfBuilder_Build(ComposedPictureHolder_Get(self + OFFSET_OF(LifeNoticeList, composedPicture)), 1));
+        ((V4BE3AC *)(self + OFFSET_OF(LifeNoticeList, picture)))->v10((void *)1);
     }
 }
 #pragma dont_inline reset
@@ -392,16 +409,16 @@ extern "C" void LifeNoticeList_Draw(void *arg0) {
 #pragma opt_propagation reset
 
 /* Gives the entry before this one in the list of notices. */
-int LifeNoticeEntryListNode_GetPrevious(int* arg0) { return arg0[1]; }
+int LifeNoticeEntryListNode_GetPrevious(int* arg0) { return (int)((LifeNoticeEntryListNode *)arg0)->previous; }
 
 /* Gives the entry after this one in the list of notices. */
 s32 LifeNoticeEntryListNode_GetNext(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return (s32)((LifeNoticeEntryListNode *)arg0)->next;
 }
 
 /* Gives what one entry of the list of notices keeps. */
 void *LifeNoticeEntryListNode_GetValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (((LifeNoticeEntryListNode *)arg0)->objC);
 }
 
 /* Deletes the common part of an entry of the list of notices. */

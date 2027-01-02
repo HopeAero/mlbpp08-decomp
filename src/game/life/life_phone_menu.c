@@ -1,5 +1,9 @@
 /* LifePhoneMenu and LifeTeamSelectMenu. Code from 0x4542EC to 0x454B68 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/life/life_team_select_menu_data.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -61,28 +65,35 @@ void *LifePhoneMenu_New(void *arg0) {
     return p;
 }
 
+/* 0x2E70 bytes */
 typedef struct LifePhoneMenu {
-    /* 0000 */ u8 pad0[0x2BA0];
-    /* 2BA0 */ u8 obj2BA0[0xE0];
-    /* 2C80 */ u8 obj2C80[0xE0];
-    /* 2D60 */ u8 obj2D60[0x100];
+    /* 0000 */ SeasonScreen season;
+    /* 2B98 */ u8 pad2B98[0x8];
+    /* 2BA0 */ Pane pane2BA0;
+    /* 2C7C */ u8 pad2C7C[0x4];
+    /* 2C80 */ Pane pane2C80;
+    /* 2D5C */ u8 pad2D5C[0x4];
+    /* 2D60 */ Picture picture;
+    /* 2E54 */ u8 pad2E54[0xC];
     /* 2E60 */ void *unk2E60;
+    /* 2E64 */ u8 pad2E64[0xC];
 } LifePhoneMenu;
+
 void *LifePhoneMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_138A98);
-    Pane_Create(((LifePhoneMenu *)arg0)->obj2BA0);
-    Pane_Create(((LifePhoneMenu *)arg0)->obj2C80);
-    Picture_Create(((LifePhoneMenu *)arg0)->obj2D60);
+    Pane_Create(&((LifePhoneMenu *)arg0)->pane2BA0);
+    Pane_Create(&((LifePhoneMenu *)arg0)->pane2C80);
+    Picture_Create(&((LifePhoneMenu *)arg0)->picture);
     *(s32 *)((u8 *)&((LifePhoneMenu *)arg0)->unk2E60) = 0;
     return arg0;
 }
 
 void *LifePhoneMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy(((LifePhoneMenu *)arg0)->obj2D60, -1);
-        Pane_Destroy(((LifePhoneMenu *)arg0)->obj2C80, -1);
-        Pane_Destroy(((LifePhoneMenu *)arg0)->obj2BA0, -1);
+        Picture_Destroy(&((LifePhoneMenu *)arg0)->picture, -1);
+        Pane_Destroy(&((LifePhoneMenu *)arg0)->pane2C80, -1);
+        Pane_Destroy(&((LifePhoneMenu *)arg0)->pane2BA0, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -255,20 +266,20 @@ extern "C" void LifePhoneMenu_Build(void *arg0) {
     f32 b[2] __attribute__((aligned(16)));
     VObj454778 *obj;
     Math_ClearVec4(a);
-    Screen_AttachNode(((LifePhoneMenu *)self)->obj2BA0, (void *)Screen_GetLayer(self, 0xB));
-    Pane_SetRoot(((LifePhoneMenu *)self)->obj2BA0, 0);
-    obj = LifeContactPanel_New(self, ((LifePhoneMenu *)self)->obj2BA0, 1);
+    Screen_AttachNode(&((LifePhoneMenu *)self)->pane2BA0, (void *)Screen_GetLayer(self, 0xB));
+    Pane_SetRoot(&((LifePhoneMenu *)self)->pane2BA0, 0);
+    obj = LifeContactPanel_New(self, &((LifePhoneMenu *)self)->pane2BA0, 1);
     *(VObj454778 **)((u8 *)&((LifePhoneMenu *)self)->unk2E60) = obj;
     obj->vf1C(0);
     SeasonLayout_GetPicturePosition(b, FILE_mylife_important_base, 0x4000009C);
     Math_CopyVec4_F118(a, b);
     (((VObj454778 *)((LifePhoneMenu *)self)->unk2E60))->vf28(a[0], a[1]);
-    Screen_AttachNode(((LifePhoneMenu *)self)->obj2C80, (void *)Screen_GetLayer(self, 0xC));
-    Pane_SetRoot(((LifePhoneMenu *)self)->obj2C80, 0);
-    Pane_SetPosXY(((LifePhoneMenu *)self)->obj2C80, a[0], a[1]);
-    Screen_AttachNode(((LifePhoneMenu *)self)->obj2D60, ((LifePhoneMenu *)self)->obj2C80);
-    Pane_SetRoot(((LifePhoneMenu *)self)->obj2D60, 0);
-    Picture_Load(((LifePhoneMenu *)self)->obj2D60, FILE_mylife_friend, 0x40003A88);
+    Screen_AttachNode(&((LifePhoneMenu *)self)->pane2C80, (void *)Screen_GetLayer(self, 0xC));
+    Pane_SetRoot(&((LifePhoneMenu *)self)->pane2C80, 0);
+    Pane_SetPosXY(&((LifePhoneMenu *)self)->pane2C80, a[0], a[1]);
+    Screen_AttachNode(&((LifePhoneMenu *)self)->picture, &((LifePhoneMenu *)self)->pane2C80);
+    Pane_SetRoot(&((LifePhoneMenu *)self)->picture, 0);
+    Picture_Load(&((LifePhoneMenu *)self)->picture, FILE_mylife_friend, 0x40003A88);
 }
 #pragma cplusplus reset
 
@@ -287,21 +298,21 @@ Unk8003E330* LifeTeamSelectMenu_Create(Unk8003E330* arg0) {
     u8 *p = (u8 *)arg0;
     SeasonScreen_Create(arg0);
     arg0->unk0 = lbl_1_data_138BE8;
-    Picture_Create(p + 0x2BD0);
-    Picture_Create(p + 0x2CD0);
-    *(s32 *)(p + 0x2B9C) = 0;
-    *(s32 *)(p + 0x2BA0) = 0;
-    *(s32 *)(p + 0x2BA4) = 0;
-    *(s32 *)(p + 0x2BA8) = 0;
-    *(s32 *)(p + 0x2BAC) = 0;
-    *(s32 *)(p + 0x2BB0) = 0;
-    *(s32 *)(p + 0x2BB4) = 0;
-    *(s32 *)(p + 0x2BB8) = 0;
-    *(s32 *)(p + 0x2BBC) = 0;
-    *(s32 *)(p + 0x2BC0) = 0;
-    *(s32 *)(p + 0x2BC4) = 0;
-    *(s32 *)(p + 0x2BC8) = 0;
-    *(u8 *)(p + 0x2B98) = 0;
+    Picture_Create(&((LifeTeamSelectMenu *)p)->picture2BD0);
+    Picture_Create(&((LifeTeamSelectMenu *)p)->picture2CD0);
+    ((LifeTeamSelectMenu *)p)->teamGrid = 0;
+    ((LifeTeamSelectMenu *)p)->panel = 0;
+    ((LifeTeamSelectMenu *)p)->teamCell = 0;
+    ((LifeTeamSelectMenu *)p)->teamWordmark = 0;
+    ((LifeTeamSelectMenu *)p)->unk2BAC = 0;
+    ((LifeTeamSelectMenu *)p)->unk2BB0 = 0;
+    ((LifeTeamSelectMenu *)p)->unk2BB4 = 0;
+    ((LifeTeamSelectMenu *)p)->unk2BB8 = 0;
+    ((LifeTeamSelectMenu *)p)->unk2BBC = 0;
+    ((LifeTeamSelectMenu *)p)->unk2BC0 = 0;
+    ((LifeTeamSelectMenu *)p)->unk2BC4 = 0;
+    ((LifeTeamSelectMenu *)p)->numberText = 0;
+    ((LifeTeamSelectMenu *)p)->unk2B98 = 0;
     return arg0;
 }
 
@@ -312,36 +323,36 @@ extern "C" void *LifeTeamSelectMenu_Destroy(void *arg0, s32 arg1) {
     u32 off;
     s32 i;
     if (arg0 != 0) {
-        VObj454994 *obj = *(VObj454994 **)(self + 0x2BA0);
+        VObj454994 *obj = ((VObj454994 *)((LifeTeamSelectMenu *)self)->panel);
         *(void **)self = lbl_1_data_138BE8;
         if (obj != 0) {
             if (obj != 0) obj->v08(1);
-            *(void **)(self + 0x2BA0) = 0;
+            ((LifeTeamSelectMenu *)self)->panel = 0;
         }
-        obj = *(VObj454994 **)(self + 0x2BA4);
+        obj = ((VObj454994 *)((LifeTeamSelectMenu *)self)->teamCell);
         if (obj != 0) {
             if (obj != 0) obj->v08(1);
-            *(void **)(self + 0x2BA4) = 0;
+            ((LifeTeamSelectMenu *)self)->teamCell = 0;
         }
-        obj = *(VObj454994 **)(self + 0x2BA8);
+        obj = ((VObj454994 *)((LifeTeamSelectMenu *)self)->teamWordmark);
         if (obj != 0) {
             if (obj != 0) obj->v08(1);
-            *(void **)(self + 0x2BA8) = 0;
+            ((LifeTeamSelectMenu *)self)->teamWordmark = 0;
         }
         for (i = 0, off = 0; i < 7; i++, off += 4) {
-            obj = *(VObj454994 **)(self + off + 0x2BAC);
+            obj = *(VObj454994 **)(self + off + OFFSET_OF(LifeTeamSelectMenu, unk2BAC));
             if (obj != 0) {
                 if (obj != 0) obj->v08(1);
-                *(VObj454994 **)(self + (s32)off + 0x2BAC) = 0;
+                *(VObj454994 **)(self + (s32)off + OFFSET_OF(LifeTeamSelectMenu, unk2BAC)) = 0;
             }
         }
-        obj = *(VObj454994 **)(self + 0x2BC8);
+        obj = ((VObj454994 *)((LifeTeamSelectMenu *)self)->numberText);
         if (obj != 0) {
             if (obj != 0) obj->v08(1);
-            *(void **)(self + 0x2BC8) = 0;
+            ((LifeTeamSelectMenu *)self)->numberText = 0;
         }
-        Picture_Destroy(self + 0x2CD0, -1);
-        Picture_Destroy(self + 0x2BD0, -1);
+        Picture_Destroy(&((LifeTeamSelectMenu *)self)->picture2CD0, -1);
+        Picture_Destroy(&((LifeTeamSelectMenu *)self)->picture2BD0, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -356,9 +367,9 @@ void LifeTeamSelectMenu_Init(void *arg0) {
     SeasonScreen_Init(arg0);
     mode = Scene_GetPrevious(Scene_GetManager());
     if (mode == 0x140 || mode == 0x146) {
-        *((u8 *)arg0 + 0x2B98) = 1;
+        ((LifeTeamSelectMenu *)arg0)->unk2B98 = 1;
     } else {
-        *((u8 *)arg0 + 0x2B98) = 0;
+        ((LifeTeamSelectMenu *)arg0)->unk2B98 = 0;
     }
 }
 

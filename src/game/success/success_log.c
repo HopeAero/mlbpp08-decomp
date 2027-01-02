@@ -1,5 +1,9 @@
 /* SuccessLog, SuccessStage and SuccessBackground. Code from 0x1CE27C to 0x1CF488 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_background_data.h"
+#include "game/success/success_stage_data.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -720,7 +724,7 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) O1CB218;
 #pragma dont_inline reset
 
 static inline s32 fn_1_1CBA84_isMode34(void) {
-    return lbl_1_bss_BA58[0x13E] == 3 || lbl_1_bss_BA58[0x13E] == 4;
+    return ((SuccessState *)lbl_1_bss_BA58)->matchKind == 3 || ((SuccessState *)lbl_1_bss_BA58)->matchKind == 4;
 }
 
 extern u8 lbl_1_bss_BA58[];
@@ -785,21 +789,22 @@ extern "C" void SuccessWindow_SetHelpBox(void *arg0, V1B2C8C *arg1, void *arg2, 
     arg1->vf10(1);
 }
 
+/* 0x30B0 bytes */
 typedef struct SuccessLog {
     /* 0000 */ u8 pad0[0x58];
     /* 0058 */ void *unk58;
     /* 005C */ u8 pad5C[0x1D8];
-    /* 0234 */ V1CE0EC *unk234;
+    /* 0234 */ void *unk234;
     /* 0238 */ void *unk238;
     /* 023C */ u8 pad23C[0x38];
     /* 0274 */ void *unk274;
-    /* 0278 */ V1CE0EC *unk278;
+    /* 0278 */ void *unk278;
     /* 027C */ void *unk27C;
     /* 0280 */ void *unk280;
     /* 0284 */ u8 pad284[0x2E1C];
     /* 30A0 */ s16 unk30A0;
     /* 30A2 */ s8 unk30A2;
-    /* 30A3 */ s8 unk30A3;
+    /* 30A3 */ s8 isOpen;
     /* 30A4 */ s16 unk30A4;
     /* 30A6 */ s16 unk30A6;
     /* 30A8 */ s16 unk30A8;
@@ -807,6 +812,7 @@ typedef struct SuccessLog {
     /* 30AC */ s16 unk30AC;
     /* 30AE */ s16 unk30AE;
 } SuccessLog;
+
 extern "C" void SuccessLog_DrawArrows(void *log);
 extern "C" void SuccessLog_DrawBar(void *log);
 #pragma push
@@ -839,8 +845,8 @@ extern "C" void SuccessLog_Build(u8 *arg0) {
         ((SuccessLog *)q)->unk27C = Picture_AddEmpty(((SuccessLog *)arg0)->unk58);
         q += 4;
     }
-    arg0[0x30CC] = 0;
-    arg0[0x30CD] = 0;
+    ((SuccessStage *)arg0)->unk30CC = 0;
+    ((SuccessStage *)arg0)->unk30CD = 0;
     SuccessLog_DrawArrows(arg0);
     SuccessLog_DrawBar(arg0);
 }
@@ -851,13 +857,13 @@ extern "C" void SuccessLog_Build(u8 *arg0) {
 extern "C" void SuccessLog_DestroyParts(u8 *arg0) {
     s32 i;
     for (i = 0; i < 3; i++) {
-        if (*(V1CE0EC **)(arg0 + i * 4 + 0x27C) != 0) {
-            delete *(V1CE0EC **)(arg0 + i * 4 + 0x27C);
-            *(V1CE0EC **)(arg0 + i * 4 + 0x27C) = 0;
+        if (((SuccessStage *)arg0)->unk27C[i] != 0) {
+            delete ((V1CE0EC *)((SuccessStage *)arg0)->unk27C[i]);
+            ((SuccessStage *)arg0)->unk27C[i] = 0;
         }
     }
     if (((SuccessLog *)arg0)->unk278 != 0) {
-        delete ((SuccessLog *)arg0)->unk278;
+        delete ((V1CE0EC *)((SuccessLog *)arg0)->unk278);
         ((SuccessLog *)arg0)->unk278 = 0;
     }
     if (((V1CE0EC *)((SuccessLog *)arg0)->unk274) != 0) {
@@ -865,13 +871,13 @@ extern "C" void SuccessLog_DestroyParts(u8 *arg0) {
         *(V1CE0EC **)((u8 *)&((SuccessLog *)arg0)->unk274) = 0;
     }
     for (i = 0; i < 15; i++) {
-        if (*(V1CE0EC **)(arg0 + i * 4 + 0x238) != 0) {
-            delete *(V1CE0EC **)(arg0 + i * 4 + 0x238);
-            *(V1CE0EC **)(arg0 + i * 4 + 0x238) = 0;
+        if (((SuccessStage *)arg0)->unk238[i] != 0) {
+            delete ((V1CE0EC *)((SuccessStage *)arg0)->unk238[i]);
+            ((SuccessStage *)arg0)->unk238[i] = 0;
         }
     }
     if (((SuccessLog *)arg0)->unk234 != 0) {
-        delete ((SuccessLog *)arg0)->unk234;
+        delete ((V1CE0EC *)((SuccessLog *)arg0)->unk234);
         ((SuccessLog *)arg0)->unk234 = 0;
     }
 }
@@ -890,22 +896,22 @@ extern "C" void SuccessLog_Update(u8 *p) {
     typedef struct { u8 a : 1; u8 b : 1; u8 c : 6; } F;
     typedef struct { u8 a[0x234]; void *back; V *w[15]; } S;
     s32 i;
-    if (!((F *)(lbl_1_bss_BA58 + 0x138))->b && ((s32 (*)(s32))SuccessWipe_GetStep)((s32)(p)) == 0 && SuccessMain_Get() != 0 && ((SuccessLog *)p)->unk30A8 != -1 && Input_IsLogHeld() != 0) {
-        if (((SuccessLog *)p)->unk30A3 == 0) {
+    if (!((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags138)))->b && ((s32 (*)(s32))SuccessWipe_GetStep)((s32)(p)) == 0 && SuccessMain_Get() != 0 && ((SuccessLog *)p)->unk30A8 != -1 && Input_IsLogHeld() != 0) {
+        if (((SuccessLog *)p)->isOpen == 0) {
             ((SuccessLog *)p)->unk30A4 = 0;
-            p[0x30A3] = 1;
+            ((SuccessStage *)p)->unk30A3 = 1;
             SuccessLog_Build(p);
         }
-        p[0x30A2] = 1;
+        p[OFFSET_OF(SuccessStage, unk30A2)] = 1;
     } else {
-        p[0x30A2] = 0;
+        p[OFFSET_OF(SuccessStage, unk30A2)] = 0;
     }
-    switch (((SuccessLog *)p)->unk30A3) {
+    switch (((SuccessLog *)p)->isOpen) {
     case 1:
         ((SuccessLog *)p)->unk30A4 = ((s32 (*)(f32, s32, void *, s32, s32))SuccessWindow_FadeShade)(0.8f, 0, ((S *)p)->back, 0x100, ((SuccessLog *)p)->unk30A4);
         if (((SuccessLog *)p)->unk30A4 >= 0xFF) {
             SuccessLog_Fill(p);
-            p[0x30A3]++;
+            ((SuccessStage *)p)->unk30A3++;
         }
         break;
     case 2:
@@ -916,18 +922,18 @@ extern "C" void SuccessLog_Update(u8 *p) {
                 ((S *)p)->w[i]->v10(0);
             }
             ((SuccessLog *)p)->unk30A4 = ((s32 (*)(f32, s32, void *, s32, s32))SuccessWindow_FadeShade)(0.8f, 1, ((S *)p)->back, 0x100, ((SuccessLog *)p)->unk30A4);
-            p[0x30A3]++;
+            ((SuccessStage *)p)->unk30A3++;
         }
         break;
     case 3:
         ((SuccessLog *)p)->unk30A4 = ((s32 (*)(f32, s32, void *, s32, s32))SuccessWindow_FadeShade)(0.8f, 1, ((S *)p)->back, 0x100, ((SuccessLog *)p)->unk30A4);
         if (((SuccessLog *)p)->unk30A4 == 0) {
             SuccessLog_DestroyParts(p);
-            p[0x30A3] = 0;
+            ((SuccessStage *)p)->unk30A3 = 0;
         }
         break;
     default:
-        p[0x30A3] = 0;
+        ((SuccessStage *)p)->unk30A3 = 0;
         break;
     }
 }
@@ -1063,7 +1069,7 @@ extern "C" void SuccessLog_DrawLine(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void SuccessLog_DrawArrows(void *);
 /* Tells whether the message log is on the screen. */
 s32 SuccessLog_IsOpen(void *arg0) {
-    return ((SuccessLog *)arg0)->unk30A3 != 0;
+    return ((SuccessLog *)arg0)->isOpen != 0;
 }
 
 #pragma dont_inline on
@@ -1104,10 +1110,10 @@ void SuccessLog_AddLine(void *arg0, u16 *arg1, s32 arg2) {
 
 /* Makes the arrows of the log blink. */
 void SuccessLog_BlinkArrows(u8 *arg0) {
-    arg0[0x30CC]++;
+    ((SuccessStage *)arg0)->unk30CC++;
     if ((s8)arg0[0x30CC] >= 13) {
-        arg0[0x30CC] = 0;
-        arg0[0x30CD] ^= 1;
+        ((SuccessStage *)arg0)->unk30CC = 0;
+        ((SuccessStage *)arg0)->unk30CD ^= 1;
         SuccessLog_DrawArrows(arg0);
     }
 }
@@ -1169,28 +1175,28 @@ extern "C" void SuccessLog_DrawBar(void *arg0) {
 
 /* Prepares the stage for a scene: takes the characters out and starts fading it in. */
 void SuccessStage_StartEvent(u8 *arg0) {
-    arg0[0xF8] = 1;
-    *(s16 *)(arg0 + 0xFA) = 0;
-    arg0[0xF9] = 0;
-    *(s16 *)(arg0 + 0x10E) = 0;
-    *(s16 *)(arg0 + 0x10C) = 0;
-    *(s16 *)(arg0 + 0x10A) = 0;
-    arg0[0x106] = 0;
-    arg0[0x104] = 0;
-    arg0[0x116] = 0;
-    arg0[0x1CF] = 0;
+    ((SuccessStage *)arg0)->fade = 1;
+    ((SuccessStage *)arg0)->unkFA = 0;
+    ((SuccessStage *)arg0)->unkF9 = 0;
+    ((SuccessStage *)arg0)->unk10E = 0;
+    ((SuccessStage *)arg0)->unk10C = 0;
+    ((SuccessStage *)arg0)->unk10A = 0;
+    ((SuccessStage *)arg0)->unk106 = 0;
+    ((SuccessStage *)arg0)->unk104 = 0;
+    ((SuccessStage *)arg0)->unk116 = 0;
+    ((SuccessStage *)arg0)->unk1CF = 0;
     SuccessFaces_Reset(arg0);
     SuccessLog_AddBlankLine(arg0);
 }
 
 /* Starts fading out what a scene put on the stage. */
 void SuccessStage_EndEvent(u8 *arg0) {
-    *(s8 *)(arg0 + 0xF8) = -1;
+    ((SuccessStage *)arg0)->fade = -1;
 }
 
 /* Holds or lets go the fade of the stage. */
 void SuccessStage_HoldFade(u8 *arg0, u8 arg1) {
-    arg0[0xF9] = arg1;
+    ((SuccessStage *)arg0)->unkF9 = arg1;
 }
 #pragma cplusplus on
 /* Fades the background and the characters in or out. */
@@ -1254,7 +1260,7 @@ void SuccessStage_UpdateFade(u8 * arg0_) {
 
 /* Tells whether the stage is fading in or out. */
 s32 SuccessStage_GetFade(void *arg0) {
-    return *(s8 *)((u8 *)arg0 + 0xF8);
+    return ((SuccessStage *)arg0)->fade;
 }
 
 void SuccessBackground_StartChange(void *, s32);
@@ -1298,7 +1304,7 @@ void SuccessBackground_StartChange(void *p, s32 arg1) {
 
 /* Tells which background is in one of the two places. */
 s32 SuccessBackground_GetLoaded(void *arg0, u8 arg1) {
-    return *(s32 *)((u8 *)arg0 + (arg1 << 2) + 0x3C);
+    return *(s32 *)((u8 *)arg0 + (arg1 << 2) + OFFSET_OF(SuccessBackground, unk3C));
 }
 
 #pragma cplusplus on
@@ -1313,24 +1319,24 @@ void SuccessBackground_Update(u8 * arg0_) {
     u8 *p = (u8 *)arg0;
     s32 k;
     s32 snd;
-    if (*(s8 *)(p + 0x104) == 0) {
-        if (*(s16 *)(p + 0x10E) != 0) {
-            SuccessBackground_StartChange(p, *(s16 *)(p + 0x10E));
+    if (((SuccessStage *)p)->unk104 == 0) {
+        if (((SuccessStage *)p)->unk10E != 0) {
+            SuccessBackground_StartChange(p, ((SuccessStage *)p)->unk10E);
         }
         return;
     }
-    if (*(s8 *)(p + 0x104) == 1 && ((s32 (*)(s32))SuccessBackground_IsLoading)((s32)(*(void **)(p + 0xFC))) == 0 && FileLoader_IsBusy(Engine_GetFiles()) == 0) {
-        p[0x104]++;
+    if (((SuccessStage *)p)->unk104 == 1 && ((s32 (*)(s32))SuccessBackground_IsLoading)((s32)(((SuccessStage *)p)->unkFC)) == 0 && FileLoader_IsBusy(Engine_GetFiles()) == 0) {
+        (*(u8 *)&((SuccessStage *)p)->unk104)++;
     }
-    if (*(s8 *)(p + 0x104) == 2) {
-        if (*(s16 *)(p + 0x10C) != 0) {
-            SuccessBackground_Draw(p, 0, *(s16 *)(p + 0x10C), *(s16 *)(p + 0x108));
+    if (((SuccessStage *)p)->unk104 == 2) {
+        if (((SuccessStage *)p)->unk10C != 0) {
+            SuccessBackground_Draw(p, 0, ((SuccessStage *)p)->unk10C, ((SuccessStage *)p)->unk108);
         }
-        if (*(s16 *)(p + 0x10A) < 0x31) {
-            *(s16 *)(p + 0x108) = SuccessBackground_GetLoaded(*(void **)(p + 0xFC), p[0x106]);
-            p[0x106] ^= 1;
+        if (((SuccessStage *)p)->unk10A < 0x31) {
+            ((SuccessStage *)p)->unk108 = SuccessBackground_GetLoaded(((SuccessStage *)p)->unkFC, ((SuccessStage *)p)->unk106);
+            ((SuccessStage *)p)->unk106 ^= 1;
         }
-        SuccessBackground_Draw(p, 1, *(s16 *)(p + 0x10A), *(s16 *)(p + 0x108));
+        SuccessBackground_Draw(p, 1, ((SuccessStage *)p)->unk10A, ((SuccessStage *)p)->unk108);
         k = 0;
         if (((s32 (*)(s32))SuccessWipe_GetStep)((s32)(p)) != 0) {
             k = 1;
@@ -1339,19 +1345,19 @@ void SuccessBackground_Update(u8 * arg0_) {
             k = ((s32 (*)(void))SuccessMain_GetWeekPictureStep)();
         }
         if (k != 0) {
-            *(s16 *)(p + 0x114) = 0xFF;
+            *(s16 *)(p + OFFSET_OF(SuccessStage, unk114)) = 0xFF;
         } else {
-            *(s16 *)(p + 0x114) = 0;
+            *(s16 *)(p + OFFSET_OF(SuccessStage, unk114)) = 0;
         }
-        Picture_SetAlpha(*(V **)(p + 0x60), *(s16 *)(p + 0x114));
-        p[0x104]++;
-    } else if (*(s8 *)(p + 0x104) == 3) {
-        *(s16 *)(p + 0x114) += 0x15;
-        if (*(s16 *)(p + 0x114) >= 0xFF) {
-            *(s16 *)(p + 0x114) = 0xFF;
-            (*(V **)(p + 0x5C))->v10(0);
-            p[0x104] = 0;
-            switch (*(s16 *)(p + 0x10A)) {
+        Picture_SetAlpha(((SuccessStage *)p)->unk60, *(s16 *)(p + OFFSET_OF(SuccessStage, unk114)));
+        (*(u8 *)&((SuccessStage *)p)->unk104)++;
+    } else if (((SuccessStage *)p)->unk104 == 3) {
+        *(s16 *)(p + OFFSET_OF(SuccessStage, unk114)) += 0x15;
+        if (*(s16 *)(p + OFFSET_OF(SuccessStage, unk114)) >= 0xFF) {
+            *(s16 *)(p + OFFSET_OF(SuccessStage, unk114)) = 0xFF;
+            (((V *)((SuccessStage *)p)->unk5C))->v10(0);
+            ((SuccessStage *)p)->unk104 = 0;
+            switch (((SuccessStage *)p)->unk10A) {
             case 0x1B:
                 snd = 0x23C3;
                 break;
@@ -1374,14 +1380,14 @@ void SuccessBackground_Update(u8 * arg0_) {
                 Sound_Post(snd);
             }
         }
-        Picture_SetAlpha(*(V **)(p + 0x60), *(s16 *)(p + 0x114));
+        Picture_SetAlpha(((SuccessStage *)p)->unk60, *(s16 *)(p + OFFSET_OF(SuccessStage, unk114)));
     }
 }
 #pragma cplusplus reset
 
 /* Tells whether a background is being loaded. */
 u8 SuccessBackground_IsLoading(u8* arg0) {
-    return arg0[0x44];
+    return ((SuccessBackground *)arg0)->isLoading;
 }
 
 #pragma cplusplus on

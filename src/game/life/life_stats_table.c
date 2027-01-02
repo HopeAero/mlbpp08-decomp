@@ -1,5 +1,8 @@
 /* LifeStatsTable, LifeStatsKind and LifeStatsGrid. Code from 0x40B230 to 0x40B9B0 of ovl_main. */
 #include "common.h"
+#include "game/life/life_stats_grid_data.h"
+#include "game/roster/offset_of.h"
+#include "game/life/life_stats_table_data.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/2d/update_task.h"
@@ -69,29 +72,17 @@ extern "C" B230Obj *LifeStatsTable_New(void *arg0, void *arg1, void *arg2) {
     return p;
 }
 
-typedef struct LifeStatsTable {
-    /* 0000 */ void *unk0;
-    /* 0004 */ u8 pad4[0x3C];
-    /* 0040 */ u8 obj40[0xE0];
-    /* 0120 */ void *unk120;
-    /* 0124 */ void *unk124;
-    /* 0128 */ u8 pad128[0x8];
-    /* 0130 */ u8 obj130[0xE0];
-    /* 0210 */ s32 unk210;
-    /* 0214 */ s32 unk214;
-    /* 0218 */ s32 unk218;
-} LifeStatsTable;
 /* Starts one table of the player's stats. */
 void *LifeStatsTable_Create(void *arg0) {
     void *p = arg0;
     UpdateTask_Create(p);
-    ((LifeStatsTable *)p)->unk0 = (void *)((u8 *)lbl_1_data_13355C);
-    Pane_Create(((LifeStatsTable *)p)->obj40);
-    M2C_FIELD(p, int *, 0x120) = 0;
-    M2C_FIELD(p, int *, 0x124) = 0;
-    Pane_Create(((LifeStatsTable *)p)->obj130);
-    M2C_FIELD(p, int *, 0x210) = 0;
-    M2C_FIELD(p, int *, 0x214) = 0;
+    *(void * *)&((LifeStatsTable *)p)->task.vtbl = (void *)((u8 *)lbl_1_data_13355C);
+    Pane_Create(&((LifeStatsTable *)p)->pane40);
+    ((LifeStatsTable *)p)->lifeStatsTitle = 0;
+    ((LifeStatsTable *)p)->unk124 = 0;
+    Pane_Create(&((LifeStatsTable *)p)->pane130);
+    ((LifeStatsTable *)p)->height = 0;
+    ((LifeStatsTable *)p)->unk214 = 0;
     LifeStatsKind_Clear((u8 *)&((LifeStatsTable *)p)->unk218);
     return p;
 }
@@ -106,8 +97,8 @@ void LifeStatsKind_Clear(void *arg0) {
 /* Deletes one table of the player's stats. */
 void *LifeStatsTable_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Pane_Destroy(((LifeStatsTable *)arg0)->obj130, -1);
-        Pane_Destroy(((LifeStatsTable *)arg0)->obj40, -1);
+        Pane_Destroy(&((LifeStatsTable *)arg0)->pane130, -1);
+        Pane_Destroy(&((LifeStatsTable *)arg0)->pane40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -124,10 +115,10 @@ public:
 
 /* Frees the title of a table of stats. */
 extern "C" void LifeStatsTable_Release(void *arg0) {
-    VObj40B3C0 *o = ((VObj40B3C0 *)((LifeStatsTable *)arg0)->unk120);
+    VObj40B3C0 *o = ((VObj40B3C0 *)((LifeStatsTable *)arg0)->lifeStatsTitle);
     if (o != 0) {
         delete o;
-        M2C_FIELD(arg0, int *, 0x120) = 0;
+        ((LifeStatsTable *)arg0)->lifeStatsTitle = 0;
     }
     UpdateTask_End_4B1C(arg0);
 }
@@ -147,7 +138,7 @@ void LifeStatsTable_Update(void *arg0) {
 #pragma cplusplus on
 /* Shows or hides a table of stats. */
 extern "C" void LifeStatsTable_Show(void *arg0, s32 arg1) {
-    ((VObj40B424 *)(((LifeStatsTable *)arg0)->obj40))->vf10(arg1);
+    ((VObj40B424 *)(&((LifeStatsTable *)arg0)->pane40))->vf10(arg1);
 }
 #pragma cplusplus reset
 
@@ -155,41 +146,41 @@ extern void Pane_SetRoot(void *, s32);
 
 /* Puts a table of stats in front of or behind the other pictures. */
 void LifeStatsTable_SetLevel(void* arg0, s32 arg1) {
-    Pane_SetRoot(((LifeStatsTable *)arg0)->obj40, arg1);
+    Pane_SetRoot(&((LifeStatsTable *)arg0)->pane40, arg1);
 }
 
 /* Puts a table of stats in its place. */
 s32 LifeStatsTable_SetPos(void* arg0) {
-    return Pane_SetPosXY(((LifeStatsTable *)arg0)->obj40);
+    return Pane_SetPosXY(&((LifeStatsTable *)arg0)->pane40);
 }
 
 extern void Pane_SetPos(void *, void *);
 
 void LifeStatsTable_SetPoint(void* arg0, void *arg1) {
-    Pane_SetPos(((LifeStatsTable *)arg0)->obj40, arg1);
+    Pane_SetPos(&((LifeStatsTable *)arg0)->pane40, arg1);
 }
 
 extern void *Pane_GetPos(void *);
 
 s32 LifeStatsTable_GetPoint(void* arg0) {
-    return (s32)Pane_GetPos(((LifeStatsTable *)arg0)->obj40);
+    return (s32)Pane_GetPos(&((LifeStatsTable *)arg0)->pane40);
 }
 
 extern s32 Pane_GetX(void*);
 
 s32 LifeStatsTable_GetX(void* arg0) {
-    return Pane_GetX(((LifeStatsTable *)arg0)->obj40);
+    return Pane_GetX(&((LifeStatsTable *)arg0)->pane40);
 }
 
 extern s32 Pane_GetY(void*);
 
 s32 LifeStatsTable_GetY(void* arg0) {
-    return Pane_GetY(((LifeStatsTable *)arg0)->obj40);
+    return Pane_GetY(&((LifeStatsTable *)arg0)->pane40);
 }
 
 /* Tells how tall a table of stats is. */
 void *LifeStatsTable_GetHeight(void *arg0) {
-    return M2C_FIELD(arg0, void **, 0x210);
+    return ((LifeStatsTable *)arg0)->height;
 }
 
 /* Tells how many lines a table of stats has. */
@@ -200,10 +191,10 @@ void *LifeStatsTable_GetLineCount(u8 *arg0) {
 /* Gives one line of a table of stats. */
 void *LifeStatsTable_GetLine(u8 *arg0, s32 arg1, u32 arg2) {
     if (arg2 == 0) {
-        return ((LifeStatsTable *)arg0)->unk120;
+        return ((LifeStatsTable *)arg0)->lifeStatsTitle;
     }
     if (arg2 == ((u32)((LifeStatsTable *)arg0)->unk214) - 1) {
-        return arg0 + 0x130;
+        return (&((LifeStatsTable *)arg0)->pane130);
     }
     return LifeStatsGrid_GetLine(((LifeStatsTable *)arg0)->unk124, arg1, arg2 - 1);
 }
@@ -233,11 +224,11 @@ void LifeStatsTable_Build(u8 *self, s32 arg1) {
     u8 i;
 
     Math_ClearVec4(&pos);
-    Screen_AttachNode(((LifeStatsTable *)self)->obj40, (void *)arg1);
-    Pane_SetRoot(((LifeStatsTable *)self)->obj40, 0);
-    ((LifeStatsTable *)self)->unk120 = LifeStatsTitle_New(((LifeStatsTable *)self)->obj40, ((LifeStatsTable *)self)->unk218);
-    Pane_SetRoot(((LifeStatsTable *)self)->unk120, 0);
-    ((LifeStatsTable *)self)->unk210 = 0x29;
+    Screen_AttachNode(&((LifeStatsTable *)self)->pane40, (void *)arg1);
+    Pane_SetRoot(&((LifeStatsTable *)self)->pane40, 0);
+    ((LifeStatsTable *)self)->lifeStatsTitle = LifeStatsTitle_New(&((LifeStatsTable *)self)->pane40, ((LifeStatsTable *)self)->unk218);
+    Pane_SetRoot(((LifeStatsTable *)self)->lifeStatsTitle, 0);
+    *(s32 *)&((LifeStatsTable *)self)->height = 0x29;
     (((LifeStatsTable *)self)->unk214)++;
     LifeStatsGrid_InitSetup((u8 *)&s);
     s.a = LifeStatsTable_GetLayout(self, ((u32)((LifeStatsTable *)self)->unk218));
@@ -253,7 +244,7 @@ void LifeStatsTable_Build(u8 *self, s32 arg1) {
     }
     s.e = 5;
     s.f = 0x1F;
-    o = LifeStatsGrid_New(self, ((LifeStatsTable *)self)->obj40, &s);
+    o = LifeStatsGrid_New(self, &((LifeStatsTable *)self)->pane40, &s);
     ((LifeStatsTable *)self)->unk124 = o;
     vA40B4AC(o, 0);
     SeasonLayout_GetPicturePosition(&off, FILE_mylife_myrecord, lbl_1_data_1334F8);
@@ -263,12 +254,12 @@ void LifeStatsTable_Build(u8 *self, s32 arg1) {
     ((LifeStatsTable *)self)->unk214 += LifeStatsGrid_GetLineCount(((LifeStatsTable *)self)->unk124);
     for (i = 0; i < (u32)(((LifeStatsTable *)self)->unk214 - 1); i++) {
         add = i == 0 ? 0x20 : 0x1C;
-        ((LifeStatsTable *)self)->unk210 += add;
+        *(s32 *)&((LifeStatsTable *)self)->height += add;
     }
     (((LifeStatsTable *)self)->unk214)++;
-    ((LifeStatsTable *)self)->unk210 += 0x1C;
-    Screen_AttachNode(((LifeStatsTable *)self)->obj130, (void *)((((LifeStatsTable *)self)->obj40)));
-    Pane_SetRoot(((LifeStatsTable *)self)->obj130, 0);
+    *(s32 *)&((LifeStatsTable *)self)->height += 0x1C;
+    Screen_AttachNode(&((LifeStatsTable *)self)->pane130, (void *)((&((LifeStatsTable *)self)->pane40)));
+    Pane_SetRoot(&((LifeStatsTable *)self)->pane130, 0);
 }
 
 extern s32 Layout_GetWidth(void);
@@ -283,17 +274,17 @@ void *LifeStatsGrid_InitSetup(u8 *arg0) {
     f32 rect2[4];
     *(s32 *)(arg0 + 0) = 0;
     *(s32 *)(arg0 + 4) = 1;
-    arg0[8] = 0;
-    arg0[9] = 0;
-    arg0[0xA] = 0;
-    arg0[0xB] = 0;
-    arg0[0xC] = 0;
-    Math_ClearRect(arg0 + 0x10);
-    Math_ClearRect(arg0 + 0x20);
-    Math_ClearRect(arg0 + 0x30);
-    Math_CopyVec4(arg0 + 0x10, Math_SetRect(screen, 0.0f, 0.0f, (f32)Layout_GetWidth(), (f32)Layout_GetHeight()));
-    Math_CopyVec4(arg0 + 0x20, Math_SetRect(rect1, 0.0f, 0.0f, 0.0f, 0.0f));
-    Math_CopyVec4(arg0 + 0x30, Math_SetRect(rect2, 0.0f, 0.0f, 0.0f, 0.0f));
+    arg0[OFFSET_OF(LifeStatsGrid, task.unk4[4])] = 0;
+    arg0[OFFSET_OF(LifeStatsGrid, task.unk4[5])] = 0;
+    arg0[OFFSET_OF(LifeStatsGrid, task.unk4[6])] = 0;
+    arg0[OFFSET_OF(LifeStatsGrid, task.unk4[7])] = 0;
+    arg0[OFFSET_OF(LifeStatsGrid, task.unk4[8])] = 0;
+    Math_ClearRect(arg0 + OFFSET_OF(LifeStatsGrid, task.unk4[12]));
+    Math_ClearRect(arg0 + OFFSET_OF(LifeStatsGrid, task.unk4[28]));
+    Math_ClearRect(arg0 + OFFSET_OF(LifeStatsGrid, task.unk4[44]));
+    Math_CopyVec4(arg0 + OFFSET_OF(LifeStatsGrid, task.unk4[12]), Math_SetRect(screen, 0.0f, 0.0f, (f32)Layout_GetWidth(), (f32)Layout_GetHeight()));
+    Math_CopyVec4(arg0 + OFFSET_OF(LifeStatsGrid, task.unk4[28]), Math_SetRect(rect1, 0.0f, 0.0f, 0.0f, 0.0f));
+    Math_CopyVec4(arg0 + OFFSET_OF(LifeStatsGrid, task.unk4[44]), Math_SetRect(rect2, 0.0f, 0.0f, 0.0f, 0.0f));
     return arg0;
 }
 void LifeStatsKind_Copy(void *__restrict arg0, void *__restrict arg1);

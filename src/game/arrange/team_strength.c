@@ -1,5 +1,8 @@
 /* StrengthTable, TeamStrength and SearchedPlayers. Code from 0x3ABF8 to 0x3D4F8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/arrange/chunk_list_data.h"
+#include "game/roster/block_list.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/memory.h"
@@ -14,17 +17,17 @@
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
     u32 chunk = i >> 6;
     u32 idx = i & 0x3F;
-    u8 *node = list + 0x14;
+    u8 *node = list + OFFSET_OF(ChunkList, obj14);
     u32 j;
     for (j = 0; j < chunk; j++) {
-        node = *(u8 **)(node + 4);
+        node = (u8 *)((ListBlock *)node)->next;
     }
     return node + idx * 0x70;
 }
 static inline Rank3D0B0 *ChunkList_70_At(u8 *list, u32 i) {
     u32 chunk = i >> 6;
     u32 idx = i & 0x3F;
-    RankNode3D0B0 *node = (RankNode3D0B0 *)(list + 0x14);
+    RankNode3D0B0 *node = (RankNode3D0B0 *)(list + OFFSET_OF(ChunkList, obj14));
     u32 j;
     for (j = 0; j < chunk; j++) {
         node = node->next;
@@ -33,7 +36,7 @@ static inline Rank3D0B0 *ChunkList_70_At(u8 *list, u32 i) {
 }
 static inline Rank3D0B0 *ChunkList_70_Find(u8 *list, s32 id) {
     s32 i;
-    for (i = 0; i < *(s32 *)(list + 8); i++) {
+    for (i = 0; i < ((ChunkList *)list)->unk8; i++) {
         Rank3D0B0 *elem;
         if (id == ChunkList_70_At(list, i)->id) {
             elem = ChunkList_70_At(list, i);
@@ -84,7 +87,7 @@ int SearchedPlayers_Destroy(void *arg0_, int arg1) {
 
 void *TeamStrength_Create(void *arg0);
 typedef struct TeamStrength {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u32 unk4;
     /* 0008 */ u8 pad8[0x4];
     /* 000C */ s32 unkC;
@@ -97,7 +100,7 @@ typedef struct TeamStrength {
 #pragma cplusplus on
 /* Prepares the empty strength values of a team. */
 extern "C" void *TeamStrength_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_39A8);
+    ((TeamStrength *)arg0)->vtable = ((u8 *)lbl_1_data_39A8);
     *(s32 *)((u8 *)&((TeamStrength *)arg0)->unk4) = 0;
     ((TeamStrength *)arg0)->unkC = 0;
     ((TeamStrength *)arg0)->unk10 = 0;
@@ -535,7 +538,7 @@ extern "C" int TeamStrength_GetScore(u8 *arg0, int arg1) {
 #pragma cplusplus reset
 
 typedef struct StrengthTable {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ void *unk4;
     /* 0008 */ s32 unk8;
     /* 000C */ s32 unkC;
@@ -550,7 +553,7 @@ typedef struct StrengthTable {
 /* Prepares an empty table with the strengths of all the teams. */
 void *StrengthTable_Create(void *arg0) {
     u8 *p;
-    *(void **)arg0 = ((u8 *)lbl_1_data_3990);
+    ((StrengthTable *)arg0)->vtable = ((u8 *)lbl_1_data_3990);
     ((StrengthTable *)arg0)->unk1C20 = ((u8 *)lbl_1_data_399C);
     ((StrengthTable *)arg0)->unk4 = ((u8 *)lbl_1_data_39B4);
     ((StrengthTable *)arg0)->unk8 = 0;
@@ -605,7 +608,7 @@ extern "C" void *StrengthTable_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         H3C7DC *h;
         O3C7DC *o;
-        *(void **)arg0 = ((u8 *)lbl_1_data_3990);
+        ((StrengthTable *)arg0)->vtable = ((u8 *)lbl_1_data_3990);
         (((L3C7DC *)((StrengthTable *)arg0)->unk1C))->next = 0;
         *(L3C7DC **)((u8 *)&((StrengthTable *)arg0)->unk1C) = 0;
         if (((VCls3D3DC *)((StrengthTable *)arg0)->unk18) != 0) {
@@ -842,7 +845,7 @@ extern "C" O3C7DC *StrengthTable_DestroyBase(O3C7DC *arg0, s32 arg1) {
 extern "C" void *StrengthTable_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VCls3D3DC *obj = ((VCls3D3DC *)((StrengthTable *)arg0)->unk4);
-        *(void **)arg0 = ((u8 *)lbl_1_data_39C0);
+        ((StrengthTable *)arg0)->vtable = ((u8 *)lbl_1_data_39C0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);

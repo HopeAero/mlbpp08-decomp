@@ -264,7 +264,7 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma cplusplus on
 
-static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
+static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = (u8 *)&((GlyphText *)self)->list.head; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -750,15 +750,16 @@ extern "C" void Pane_SetPos(void *, void *);
 extern void *lbl_1_data_144300[];
 
 typedef struct QuickPauseMenu {
-    /* 0000 */ u8 pad0[0x38];
+    /* 000 */ void *unk0;
+    u8 pad4[0x34];
     /* 0038 */ u8 obj38[0xC];
     /* 0044 */ s32 unk44;
-    /* 0048 */ u8 obj48[0x6C];
+    /* 0048 */ u8 listCursor[0x6C];
     /* 00B4 */ s32 unkB4;
     /* 00B8 */ s32 unkB8;
     /* 00BC */ s32 unkBC;
     /* 00C0 */ u8 padC0[0x8];
-    /* 00C8 */ s32 unkC8;
+    /* 00C8 */ s32 cursorFrame;
     /* 00CC */ u8 objCC[0x8];
     /* 00D4 */ u8 objD4[0x10];
     /* 00E4 */ u8 objE4[0x1C];
@@ -773,13 +774,13 @@ typedef struct QuickPauseMenu {
 } QuickPauseMenu;
 void *QuickPauseMenu_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_144300);
+    ((QuickPauseMenu *)arg0)->unk0 = ((u8 *)lbl_1_data_144300);
     ((QuickPauseMenu *)arg0)->unk44 = -1;
-    ListCursor_Create(((QuickPauseMenu *)arg0)->obj48);
+    ListCursor_Create(((QuickPauseMenu *)arg0)->listCursor);
     ((QuickPauseMenu *)arg0)->unkB4 = 0;
     ((QuickPauseMenu *)arg0)->unkB8 = 0;
     ((QuickPauseMenu *)arg0)->unkBC = 0;
-    ((QuickPauseMenu *)arg0)->unkC8 = 0;
+    ((QuickPauseMenu *)arg0)->cursorFrame = 0;
     ((QuickPauseMenu *)arg0)->unk240 = 0;
     ((QuickPauseMenu *)arg0)->unk244 = 0;
     ((QuickPauseMenu *)arg0)->unk248 = 0;
@@ -800,7 +801,7 @@ void *QuickPauseMenu_Create(void *arg0) {
 void *QuickPauseMenu_Destroy(void *arg0, s32 arg1) {
     extern void *ListCursor_Destroy(void *, s32);
     if (arg0 != 0) {
-        ListCursor_Destroy(((QuickPauseMenu *)arg0)->obj48, -1);
+        ListCursor_Destroy(((QuickPauseMenu *)arg0)->listCursor, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -926,14 +927,14 @@ extern void ListCursor_SetIndex(void *, s32);
 extern void QuickPauseMenu_RefreshCursor(void *);
 void QuickPauseMenu_UpdateInput(u8 *arg0) {
     s32 n;
-    if (CursorFrame_IsBlinking((u8 *)(((QuickPauseMenu *)arg0)->unkC8))) {
+    if (CursorFrame_IsBlinking((u8 *)(((QuickPauseMenu *)arg0)->cursorFrame))) {
         if (Input_IsUpPressed(0)) {
-            if (ListCursor_MoveUp(((QuickPauseMenu *)arg0)->obj48)) {
+            if (ListCursor_MoveUp(((QuickPauseMenu *)arg0)->listCursor)) {
                 QuickPauseMenu_RefreshCursor(arg0);
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         } else if (Input_IsDownPressed(0)) {
-            if (ListCursor_MoveDown(((QuickPauseMenu *)arg0)->obj48)) {
+            if (ListCursor_MoveDown(((QuickPauseMenu *)arg0)->listCursor)) {
                 n = ((QuickPauseMenu *)arg0)->unkB4;
                 if (n + 7 == ListCursor_GetIndex(arg0 + 0x48)) {
                     ListCursor_SetIndex(arg0 + 0x48, n);
@@ -942,17 +943,17 @@ void QuickPauseMenu_UpdateInput(u8 *arg0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         } else if (Input_IsLeftPressed(0)) {
-            if (ListCursor_MoveLeft(((QuickPauseMenu *)arg0)->obj48)) {
+            if (ListCursor_MoveLeft(((QuickPauseMenu *)arg0)->listCursor)) {
                 QuickPauseMenu_RefreshCursor(arg0);
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         } else if (Input_IsRightPressed(0)) {
-            if (ListCursor_MoveRight(((QuickPauseMenu *)arg0)->obj48)) {
+            if (ListCursor_MoveRight(((QuickPauseMenu *)arg0)->listCursor)) {
                 QuickPauseMenu_RefreshCursor(arg0);
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         } else if (Input_IsCancelPressed(0)) {
-            ListCursor_SetIndex(((QuickPauseMenu *)arg0)->obj48, ((QuickPauseMenu *)arg0)->unkB4);
+            ListCursor_SetIndex(((QuickPauseMenu *)arg0)->listCursor, ((QuickPauseMenu *)arg0)->unkB4);
             QuickPauseMenu_RefreshCursor(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         }
@@ -973,7 +974,7 @@ extern V4_5143 lbl_1_bss_1E750;
 typedef struct { u8 pad[0xE4]; void *e4[8]; } S5143;
 void QuickPauseMenu_RefreshCursor(void * o_) {
     u8 * o = (u8 *)o_;
-    s32 page = ListCursor_GetIndex(((QuickPauseMenu *)o)->obj48) / ((QuickPauseMenu *)o)->unkB4;
+    s32 page = ListCursor_GetIndex(((QuickPauseMenu *)o)->listCursor) / ((QuickPauseMenu *)o)->unkB4;
     s32 n = ListCursor_GetIndex(o + 0x48) % ((QuickPauseMenu *)o)->unkB4;
     if (!QuickPauseMenu_IsOnPlayer(o)) {
         if (n >= 7) {
@@ -982,27 +983,27 @@ void QuickPauseMenu_RefreshCursor(void * o_) {
         }
         {
             V4_5143 v = lbl_1_bss_1E750;
-            ((void (*)(void *, void *))CursorFrame_SetSizeVector)(P(0xC8), &v);
+            ((void (*)(void *, void *))CursorFrame_SetSizeVector)(((void *)((QuickPauseMenu *)o)->cursorFrame), &v);
         }
-        ((void (*)(void *, s32))CursorFrame_SetKind)(P(0xC8), 1);
-        Pane_SetPos(P(0xC8), Pane_GetPos(((S5143 *)o)->e4[n]));
-        C5143(P(0x248), 0);
-        InningBoard_Show(P(0x240), 1);
-        C5143(P(0x244), 1);
+        ((void (*)(void *, s32))CursorFrame_SetKind)(((void *)((QuickPauseMenu *)o)->cursorFrame), 1);
+        Pane_SetPos(((void *)((QuickPauseMenu *)o)->cursorFrame), Pane_GetPos(((S5143 *)o)->e4[n]));
+        C5143(((void *)((QuickPauseMenu *)o)->unk248), 0);
+        InningBoard_Show(((void *)((QuickPauseMenu *)o)->unk240), 1);
+        C5143(((void *)((QuickPauseMenu *)o)->unk244), 1);
     } else {
-        Pane_SetPos(P(0xC8), Pane_GetPos(((void *(*)[10])(((QuickPauseMenu *)o)->obj150))[page != 0][n]));
-        ((void (*)(void *, s32))CursorFrame_SetSizeKind)(P(0xC8), 1);
-        ((void (*)(void *, s32, s32))QuickPauseDetail_ShowPlayer)(P(0x248), page != 0, n);
-        C5143(P(0x248), 1);
-        InningBoard_Show(P(0x240), 0);
-        C5143(P(0x244), 0);
+        Pane_SetPos(((void *)((QuickPauseMenu *)o)->cursorFrame), Pane_GetPos(((void *(*)[10])(((QuickPauseMenu *)o)->obj150))[page != 0][n]));
+        ((void (*)(void *, s32))CursorFrame_SetSizeKind)(((void *)((QuickPauseMenu *)o)->cursorFrame), 1);
+        ((void (*)(void *, s32, s32))QuickPauseDetail_ShowPlayer)(((void *)((QuickPauseMenu *)o)->unk248), page != 0, n);
+        C5143(((void *)((QuickPauseMenu *)o)->unk248), 1);
+        InningBoard_Show(((void *)((QuickPauseMenu *)o)->unk240), 0);
+        C5143(((void *)((QuickPauseMenu *)o)->unk244), 0);
     }
 }
 #pragma dont_inline reset
 
 int QuickPauseMenu_IsOnPlayer(u8 *arg0) {
     extern s32 ListCursor_GetIndex(void *);
-    return ListCursor_GetIndex(((QuickPauseMenu *)arg0)->obj48) / ((QuickPauseMenu *)arg0)->unkB4 != 1;
+    return ListCursor_GetIndex(((QuickPauseMenu *)arg0)->listCursor) / ((QuickPauseMenu *)arg0)->unkB4 != 1;
 }
 
 extern u8 *Match_GetSide(s32);
@@ -1013,7 +1014,7 @@ s32 QuickPauseMenu_GetOption(u8 *arg0) {
     extern s32 ListCursor_GetIndex(void *);
     extern s32 Season_IsAllStarDay(void);
     s32 v;
-    ListCursor_GetIndex(((QuickPauseMenu *)arg0)->obj48);
+    ListCursor_GetIndex(((QuickPauseMenu *)arg0)->listCursor);
     v = ListCursor_GetIndex(arg0 + 0x48);
     v = v % ((QuickPauseMenu *)arg0)->unkB4;
     if (QuickPauseMenu_IsOnPlayer(arg0) == 0) {
@@ -1029,7 +1030,7 @@ s32 QuickPauseMenu_GetOption(u8 *arg0) {
 s32 QuickPauseMenu_GetPlayer(u8 *arg0) {
     extern s32 ListCursor_GetIndex(void *);
     if (QuickPauseMenu_IsOnPlayer(arg0) != 0) {
-        s32 q = ListCursor_GetIndex(((QuickPauseMenu *)arg0)->obj48) / ((QuickPauseMenu *)arg0)->unkB4;
+        s32 q = ListCursor_GetIndex(((QuickPauseMenu *)arg0)->listCursor) / ((QuickPauseMenu *)arg0)->unkB4;
         s32 r = ListCursor_GetIndex(arg0 + 0x48) % ((QuickPauseMenu *)arg0)->unkB4;
         return Match_GetRowPlayerRecord(Match_GetSide(q != 0), (u8)r);
     }
@@ -1044,7 +1045,7 @@ s32 QuickPauseMenu_GetPlayerId(u8 *arg0) {
     s32 q;
     s32 r;
     if (QuickPauseMenu_IsOnPlayer(arg0)) {
-        q = ListCursor_GetIndex(((QuickPauseMenu *)arg0)->obj48) / ((QuickPauseMenu *)arg0)->unkB4;
+        q = ListCursor_GetIndex(((QuickPauseMenu *)arg0)->listCursor) / ((QuickPauseMenu *)arg0)->unkB4;
         r = ListCursor_GetIndex(arg0 + 0x48) % ((QuickPauseMenu *)arg0)->unkB4;
         return MatchTeam_GetPlayerId(Match_GetSide(q != 0), r);
     }

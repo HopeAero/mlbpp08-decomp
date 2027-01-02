@@ -1,5 +1,9 @@
 /* PlayerRow, TeamSetupScene and StadiumPreview. Code from 0xFC9A8 to 0xFDFC8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/match/game_state.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -292,6 +296,20 @@ extern void *PlainScreen_Destroy(void *, s32);
 
 extern Unk1_bss_23118* gGameState;
 
+/* 0x200 bytes */
+typedef struct PlayerRow {
+    /* 000 */ Pane pane;
+    /* 0DC */ void *plate;
+    /* 0E0 */ void *formIcon;
+    /* 0E4 */ void *warmUpGauge;
+    /* 0E8 */ u8 padE8[0x8];
+    /* 0F0 */ Picture picture;
+    /* 1E4 */ u8 pad1E4[0xC];
+    /* 1F0 */ void *staminaBar;
+    /* 1F4 */ void *rotationBadge;
+    /* 1F8 */ u8 pad1F8[0x8];
+} PlayerRow;
+
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 /* Creates a player list row widget with a name plate, form icon, and optional pitcher gauges. */
@@ -300,34 +318,24 @@ extern "C" void *PlayerRow_New(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (p != 0) {
         Pane_Create(p);
         *(void **)p = ((u8 *)lbl_1_data_190C8);
-        Picture_Create((u8 *)p + 0xF0);
-        *(s32 *)((u8 *)p + 0xDC) = 0;
-        *(s32 *)((u8 *)p + 0xE0) = 0;
-        *(s32 *)((u8 *)p + 0xE4) = 0;
-        *(s32 *)((u8 *)p + 0x1F0) = 0;
-        *(s32 *)((u8 *)p + 0x1F4) = 0;
+        Picture_Create(&((PlayerRow *)p)->picture);
+        ((PlayerRow *)p)->plate = 0;
+        ((PlayerRow *)p)->formIcon = 0;
+        ((PlayerRow *)p)->warmUpGauge = 0;
+        ((PlayerRow *)p)->staminaBar = 0;
+        ((PlayerRow *)p)->rotationBadge = 0;
     }
     Screen_AttachNode(p, (void *)arg0);
     p->vf40(arg1, arg2, arg3);
     return p;
 }
-typedef struct PlayerRow {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ VObj10D868 *unkDC;
-    /* 00E0 */ void *unkE0;
-    /* 00E4 */ void *unkE4;
-    /* 00E8 */ u8 padE8[0x8];
-    /* 00F0 */ u8 objF0[0x100];
-    /* 01F0 */ void *unk1F0;
-    /* 01F4 */ void *unk1F4;
-} PlayerRow;
 #pragma use_lmw_stmw reset
 /* Destroys a player list row widget and its child indicators. */
 extern "C" void *PlayerRow_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_190C8);
         ((VObjFC9A8 *)arg0)->vf3C();
-        Picture_Destroy(((PlayerRow *)arg0)->objF0, -1);
+        Picture_Destroy(&((PlayerRow *)arg0)->picture, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -337,25 +345,25 @@ extern "C" void *PlayerRow_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Deletes the name plate, form icon, warm-up gauge, stamina bar, and rest badge of a player row. */
 extern "C" void PlayerRow_Release(void *arg0) {
-    if (((PlayerRow *)arg0)->unkDC != 0) {
-        delete ((PlayerRow *)arg0)->unkDC;
-        ((PlayerRow *)arg0)->unkDC = 0;
+    if (((PlayerRow *)arg0)->plate != 0) {
+        delete ((VObj10D868 *)((PlayerRow *)arg0)->plate);
+        ((PlayerRow *)arg0)->plate = 0;
     }
-    if (((VObj10D868 *)((PlayerRow *)arg0)->unkE0) != 0) {
-        delete ((VObj10D868 *)((PlayerRow *)arg0)->unkE0);
-        M2C_FIELD(arg0, VObj10D868 **, 0xE0) = 0;
+    if (((VObj10D868 *)((PlayerRow *)arg0)->formIcon) != 0) {
+        delete ((VObj10D868 *)((PlayerRow *)arg0)->formIcon);
+        ((PlayerRow *)arg0)->formIcon = 0;
     }
-    if (((VObj10D868 *)((PlayerRow *)arg0)->unkE4) != 0) {
-        delete ((VObj10D868 *)((PlayerRow *)arg0)->unkE4);
-        M2C_FIELD(arg0, VObj10D868 **, 0xE4) = 0;
+    if (((VObj10D868 *)((PlayerRow *)arg0)->warmUpGauge) != 0) {
+        delete ((VObj10D868 *)((PlayerRow *)arg0)->warmUpGauge);
+        ((PlayerRow *)arg0)->warmUpGauge = 0;
     }
-    if (((VObj10D868 *)((PlayerRow *)arg0)->unk1F0) != 0) {
-        delete ((VObj10D868 *)((PlayerRow *)arg0)->unk1F0);
-        M2C_FIELD(arg0, VObj10D868 **, 0x1F0) = 0;
+    if (((VObj10D868 *)((PlayerRow *)arg0)->staminaBar) != 0) {
+        delete ((VObj10D868 *)((PlayerRow *)arg0)->staminaBar);
+        ((PlayerRow *)arg0)->staminaBar = 0;
     }
-    if (((VObj10D868 *)((PlayerRow *)arg0)->unk1F4) != 0) {
-        delete ((VObj10D868 *)((PlayerRow *)arg0)->unk1F4);
-        M2C_FIELD(arg0, VObj10D868 **, 0x1F4) = 0;
+    if (((VObj10D868 *)((PlayerRow *)arg0)->rotationBadge) != 0) {
+        delete ((VObj10D868 *)((PlayerRow *)arg0)->rotationBadge);
+        ((PlayerRow *)arg0)->rotationBadge = 0;
     }
 }
 #pragma cplusplus reset
@@ -377,48 +385,48 @@ void WarmUpGauge_SetValue(void *, s32);
 /* Builds a player row's name plate, form icon, and layout-specific badges or gauges. */
 void PlayerRow_Build(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 x = (s16)PlayerPlate_GetWidth(arg0);
-    *(void **)((u8 *)&((PlayerRow *)arg0)->unkDC) = PlayerPlate_New(arg0, arg3 != 0);
-    ((void (*)(void *, s32))Pane_SetRoot)(((void *)((PlayerRow *)arg0)->unkDC), 0);
-    ((PlayerRow *)arg0)->unkE0 = FormIcon_New(arg0, arg1);
-    ((void (*)(void *, s32))Pane_SetRoot)(((PlayerRow *)arg0)->unkE0, 0);
-    Pane_SetX(((PlayerRow *)arg0)->unkE0, x);
-    Pane_SetY(((PlayerRow *)arg0)->unkE0, 0.0f);
+    *(void **)((u8 *)&((PlayerRow *)arg0)->plate) = PlayerPlate_New(arg0, arg3 != 0);
+    ((void (*)(void *, s32))Pane_SetRoot)(((void *)((PlayerRow *)arg0)->plate), 0);
+    ((PlayerRow *)arg0)->formIcon = FormIcon_New(arg0, arg1);
+    ((void (*)(void *, s32))Pane_SetRoot)(((PlayerRow *)arg0)->formIcon, 0);
+    Pane_SetX(((PlayerRow *)arg0)->formIcon, x);
+    Pane_SetY(((PlayerRow *)arg0)->formIcon, 0.0f);
     if (arg2 == 1) {
-        Screen_AttachNode(((PlayerRow *)arg0)->objF0, (void *)arg0);
-        ((void (*)(void *, s32))Pane_SetRoot)(arg0 + 0xf0, 0);
-        Pane_SetX(arg0 + 0xf0, -57.0f);
-        Pane_SetY(arg0 + 0xf0, 3.0f);
-        ((VFCBD8 *)(arg0 + 0xf0))->v10(1);
+        Screen_AttachNode(&((PlayerRow *)arg0)->picture, (void *)arg0);
+        ((void (*)(void *, s32))Pane_SetRoot)(arg0 + OFFSET_OF(PlayerRow, picture), 0);
+        Pane_SetX(arg0 + OFFSET_OF(PlayerRow, picture), -57.0f);
+        Pane_SetY(arg0 + OFFSET_OF(PlayerRow, picture), 3.0f);
+        ((VFCBD8 *)(arg0 + OFFSET_OF(PlayerRow, picture)))->v10(1);
     } else if (arg2 == 3) {
-        Screen_AttachNode(((PlayerRow *)arg0)->objF0, (void *)arg0);
-        ((void (*)(void *, s32))Pane_SetRoot)(arg0 + 0xf0, 0);
-        Pane_SetX(arg0 + 0xf0, 119.0f);
-        Pane_SetY(arg0 + 0xf0, 1.0f);
-        ((VFCBD8 *)(arg0 + 0xf0))->v10(1);
+        Screen_AttachNode(&((PlayerRow *)arg0)->picture, (void *)arg0);
+        ((void (*)(void *, s32))Pane_SetRoot)(arg0 + OFFSET_OF(PlayerRow, picture), 0);
+        Pane_SetX(arg0 + OFFSET_OF(PlayerRow, picture), 119.0f);
+        Pane_SetY(arg0 + OFFSET_OF(PlayerRow, picture), 1.0f);
+        ((VFCBD8 *)(arg0 + OFFSET_OF(PlayerRow, picture)))->v10(1);
     } else if (arg2 == 2) {
-        Pane_SetX(((void *)((PlayerRow *)arg0)->unkDC), -22.0f);
-        Pane_SetX(((PlayerRow *)arg0)->unkE0, 104.0f);
-        ((PlayerRow *)arg0)->unk1F0 = StaminaBar_New(arg0);
-        ((void (*)(void *, s32))Pane_SetRoot)(((PlayerRow *)arg0)->unk1F0, 0);
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((PlayerRow *)arg0)->unk1F0, 76.0f, -3.0f);
-        StaminaBar_SetPercent(((PlayerRow *)arg0)->unk1F0, 0);
-        ((PlayerRow *)arg0)->unk1F4 = RotationBadge_New(arg0);
-        ((void (*)(void *, s32))Pane_SetRoot)(((PlayerRow *)arg0)->unk1F4, 0);
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((PlayerRow *)arg0)->unk1F4, -53.0f, 1.0f);
-        RotationBadge_SetNumber(((PlayerRow *)arg0)->unk1F4, 0);
+        Pane_SetX(((void *)((PlayerRow *)arg0)->plate), -22.0f);
+        Pane_SetX(((PlayerRow *)arg0)->formIcon, 104.0f);
+        ((PlayerRow *)arg0)->staminaBar = StaminaBar_New(arg0);
+        ((void (*)(void *, s32))Pane_SetRoot)(((PlayerRow *)arg0)->staminaBar, 0);
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((PlayerRow *)arg0)->staminaBar, 76.0f, -3.0f);
+        StaminaBar_SetPercent(((PlayerRow *)arg0)->staminaBar, 0);
+        ((PlayerRow *)arg0)->rotationBadge = RotationBadge_New(arg0);
+        ((void (*)(void *, s32))Pane_SetRoot)(((PlayerRow *)arg0)->rotationBadge, 0);
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((PlayerRow *)arg0)->rotationBadge, -53.0f, 1.0f);
+        RotationBadge_SetNumber(((PlayerRow *)arg0)->rotationBadge, 0);
     } else if (arg2 == 4) {
-        Pane_SetX(((PlayerRow *)arg0)->unkE0, 123.0f);
-        ((PlayerRow *)arg0)->unk1F0 = StaminaBar_New(arg0);
-        ((void (*)(void *, s32))Pane_SetRoot)(((PlayerRow *)arg0)->unk1F0, 0);
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((PlayerRow *)arg0)->unk1F0, 98.0f, -3.0f);
-        StaminaBar_SetPercent(((PlayerRow *)arg0)->unk1F0, 0);
+        Pane_SetX(((PlayerRow *)arg0)->formIcon, 123.0f);
+        ((PlayerRow *)arg0)->staminaBar = StaminaBar_New(arg0);
+        ((void (*)(void *, s32))Pane_SetRoot)(((PlayerRow *)arg0)->staminaBar, 0);
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((PlayerRow *)arg0)->staminaBar, 98.0f, -3.0f);
+        StaminaBar_SetPercent(((PlayerRow *)arg0)->staminaBar, 0);
     } else if (arg2 == 5) {
-        ((PlayerRow *)arg0)->unkE4 = WarmUpGauge_New(arg0);
-        ((void (*)(void *, s32))Pane_SetRoot)(((PlayerRow *)arg0)->unkE4, 0);
-        Pane_SetX(((PlayerRow *)arg0)->unkE4, x);
-        Pane_SetY(((PlayerRow *)arg0)->unkE4, 1.0f);
-        WarmUpGauge_SetValue(((PlayerRow *)arg0)->unkE4, 0);
-        (((VFCBD8 *)((PlayerRow *)arg0)->unkE4))->v10(0);
+        ((PlayerRow *)arg0)->warmUpGauge = WarmUpGauge_New(arg0);
+        ((void (*)(void *, s32))Pane_SetRoot)(((PlayerRow *)arg0)->warmUpGauge, 0);
+        Pane_SetX(((PlayerRow *)arg0)->warmUpGauge, x);
+        Pane_SetY(((PlayerRow *)arg0)->warmUpGauge, 1.0f);
+        WarmUpGauge_SetValue(((PlayerRow *)arg0)->warmUpGauge, 0);
+        (((VFCBD8 *)((PlayerRow *)arg0)->warmUpGauge))->v10(0);
     }
 }
 }
@@ -426,33 +434,33 @@ void PlayerRow_Build(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 /* Gets the player name plate widget inside a player row. */
 s32 PlayerRow_GetPlate(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xDC);
+    return (s32)((PlayerRow *)arg0)->plate;
 }
 
 /* Gets the condition/form icon widget inside a player row. */
 void *PlayerRow_GetFormIcon(void *arg0) {
-    return ((PlayerRow *)arg0)->unkE0;
+    return ((PlayerRow *)arg0)->formIcon;
 }
 
 /* Gets the bullpen warm-up gauge widget inside a player row. */
 s32 PlayerRow_GetWarmUpGauge(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xE4);
+    return (s32)((PlayerRow *)arg0)->warmUpGauge;
 }
 
 u8 *PlayerRow_GetRoleIcon(u8 *arg0);
 /* Gets the extra role or side icon image node inside a player row. */
 u8 *PlayerRow_GetRoleIcon(u8 *arg0) {
-    return arg0 + 0xF0;
+    return (u8 *)&((PlayerRow *)arg0)->picture;
 }
 
 /* Gets the pitcher stamina bar widget inside a player row. */
 s32 PlayerRow_GetStaminaBar(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1F0);
+    return (s32)((PlayerRow *)arg0)->staminaBar;
 }
 
 /* Gets the pitcher rest-days indicator widget inside a player row. */
 s32 PlayerRow_GetRotationBadge(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1F4);
+    return (s32)((PlayerRow *)arg0)->rotationBadge;
 }
 
 /* Sets a player row's extra role icon from an archive and picture identifier. */
@@ -712,7 +720,7 @@ typedef struct { u8 a, b, c, d; u8 pad[4]; } InfoFD688z;
 void Match_BuildArrangeTeam(s32 arg0, s32 arg1, s32 arg2) {
     InfoFD688z info;
     u8 bufs[40][8];
-    s32 flag = (*(u32 *)((u8 *)gGameState + 0x14C) >> 5) & 1;
+    s32 flag = (((GameState *)gGameState)->rules >> 5) & 1;
     u8 *tbl;
     u8 *q;
     u8 *team = (u8 *)Arrange_GetTeam(arg1);
@@ -766,6 +774,18 @@ void Match_BuildArrangeTeam(s32 arg0, s32 arg1, s32 arg2) {
 }
 #pragma use_lmw_stmw reset
 
+/* 0x1F0 bytes */
+typedef struct StadiumPreview {
+    /* 000 */ Pane pane;
+    /* 0DC */ s32 unkDC;
+    /* 0E0 */ s32 unkE0;
+    /* 0E4 */ void *unkE4;
+    /* 0E8 */ void *unkE8;
+    /* 0EC */ void *surf;
+    /* 0F0 */ Picture picture;
+    /* 1E4 */ u8 pad1E4[0xC];
+} StadiumPreview;
+
 #pragma opt_loop_invariants reset
 #pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
@@ -777,55 +797,49 @@ void *StadiumPreview_New(void *arg0, s32 arg1, s32 arg2) {
     if (p != NULL) {
         Pane_Create(p);
         M2C_FIELD(p, void **, 0) = &((u8 *)lbl_1_data_19518)[0];
-        M2C_FIELD(p, s32 *, 0xDC) = arg1;
-        M2C_FIELD(p, s32 *, 0xE0) = arg2;
-        M2C_FIELD(p, s32 *, 0xE4) = 0;
-        M2C_FIELD(p, s32 *, 0xE8) = 0;
-        M2C_FIELD(p, s32 *, 0xEC) = 0;
-        Picture_Create(p + 0xF0);
+        ((StadiumPreview *)p)->unkDC = arg1;
+        ((StadiumPreview *)p)->unkE0 = arg2;
+        *(s32 *)&((StadiumPreview *)p)->unkE4 = 0;
+        *(s32 *)&((StadiumPreview *)p)->unkE8 = 0;
+        ((StadiumPreview *)p)->surf = 0;
+        Picture_Create(&((StadiumPreview *)p)->picture);
     }
     if (p == NULL) {
         return NULL;
     }
     Screen_AttachNode(p, (void *)arg0);
     tbl = (s32 *)lbl_1_data_191F8;
-    res = tbl[M2C_FIELD(p, s32 *, 0xDC) * 5];
-    if (M2C_FIELD(p, s32 *, 0xE0) == 0) {
-        M2C_FIELD(p, void **, 0xE4) = FileData_LoadTexture(res, tbl[M2C_FIELD(p, s32 *, 0xDC) * 5 + 1]);
-        M2C_FIELD(p, void **, 0xE8) = FileData_LoadPalette(res, tbl[M2C_FIELD(p, s32 *, 0xDC) * 5 + 2]);
+    res = tbl[((StadiumPreview *)p)->unkDC * 5];
+    if (((StadiumPreview *)p)->unkE0 == 0) {
+        M2C_FIELD(p, void **, OFFSET_OF(StadiumPreview, unkE4)) = FileData_LoadTexture(res, tbl[((StadiumPreview *)p)->unkDC * 5 + 1]);
+        M2C_FIELD(p, void **, OFFSET_OF(StadiumPreview, unkE8)) = FileData_LoadPalette(res, tbl[((StadiumPreview *)p)->unkDC * 5 + 2]);
     } else {
-        M2C_FIELD(p, void **, 0xE4) = FileData_LoadTexture(res, tbl[M2C_FIELD(p, s32 *, 0xDC) * 5 + 3]);
-        M2C_FIELD(p, void **, 0xE8) = FileData_LoadPalette(res, tbl[M2C_FIELD(p, s32 *, 0xDC) * 5 + 4]);
+        M2C_FIELD(p, void **, OFFSET_OF(StadiumPreview, unkE4)) = FileData_LoadTexture(res, tbl[((StadiumPreview *)p)->unkDC * 5 + 3]);
+        M2C_FIELD(p, void **, OFFSET_OF(StadiumPreview, unkE8)) = FileData_LoadPalette(res, tbl[((StadiumPreview *)p)->unkDC * 5 + 4]);
     }
-    M2C_FIELD(p, void **, 0xEC) = Surf_Create(1, p + 0xE4, 1, p + 0xE8, 1);
-    Surf_SetQuadArea(M2C_FIELD(p, void **, 0xEC), 0, 0, 0, 0, 0, 0x100, 0x100, 0);
-    Screen_AttachNode(p + 0xF0, (void *)p);
-    ((s32 (*)(void *, int))Pane_SetRoot)(p + 0xF0, 0);
-    Picture_SetData(p + 0xF0, (void *)(M2C_FIELD(p, s32 *, 0xEC) + 0x1C));
+    ((StadiumPreview *)p)->surf = Surf_Create(1, (u8 *)&((StadiumPreview *)p)->unkE4, 1, (u8 *)&((StadiumPreview *)p)->unkE8, 1);
+    Surf_SetQuadArea(((StadiumPreview *)p)->surf, 0, 0, 0, 0, 0, 0x100, 0x100, 0);
+    Screen_AttachNode(&((StadiumPreview *)p)->picture, (void *)p);
+    ((s32 (*)(void *, int))Pane_SetRoot)(p + OFFSET_OF(StadiumPreview, picture), 0);
+    Picture_SetData(p + OFFSET_OF(StadiumPreview, picture), (void *)((s32)((StadiumPreview *)p)->surf + 0x1C));
     return p;
 }
 
-typedef struct StadiumPreview {
-    /* 0000 */ void *unk0;
-    /* 0004 */ u8 pad4[0xE8];
-    /* 00EC */ void *unkEC;
-    /* 00F0 */ u8 objF0[0x4];
-} StadiumPreview;
 #pragma scheduling on
 #pragma cplusplus on
 /* Destroys a stadium preview picture widget and frees its composite image. */
 extern "C" void* StadiumPreview_Destroy(void* arg0, s32 arg1) {
     if (arg0 != NULL) {
         VObjFDA2C* obj;
-        ((StadiumPreview *)arg0)->unk0 = &((u8 *)lbl_1_data_19518)[0];
-        obj = ((VObjFDA2C*)((StadiumPreview *)arg0)->unkEC);
+        *(void * *)&((StadiumPreview *)arg0)->pane.node.vtbl = &((u8 *)lbl_1_data_19518)[0];
+        obj = ((VObjFDA2C*)((StadiumPreview *)arg0)->surf);
         if (obj != NULL) {
             if (obj != NULL) {
                 obj->vf08(1);
             }
-            ((StadiumPreview *)arg0)->unkEC = NULL;
+            ((StadiumPreview *)arg0)->surf = NULL;
         }
-        Picture_Destroy(((StadiumPreview *)arg0)->objF0, -1);
+        Picture_Destroy(&((StadiumPreview *)arg0)->picture, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

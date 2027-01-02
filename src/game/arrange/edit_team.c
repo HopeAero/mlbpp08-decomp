@@ -1,5 +1,8 @@
 /* EditTeam. Code from 0x362DC to 0x3A868 of ovl_main. */
 #include "common.h"
+#include "game/arrange/chunk_list_data.h"
+#include "game/roster/block_list.h"
+#include "game/roster/offset_of.h"
 #include "engine/memory.h"
 #include "game/roster/player_card.h"
 #include "game/roster/player_table.h"
@@ -56,27 +59,15 @@ extern s32 lbl_1_bss_6F68[4];
 static inline u8 *ChunkList_E4_Get(u8 *list, u32 i) {
     u32 chunk = i >> 6;
     u32 idx = i & 0x3F;
-    u8 *node = list + 0x14;
+    u8 *node = list + OFFSET_OF(ChunkList, obj14);
     u32 j;
     for (j = 0; j < chunk; j++) {
-        node = *(u8 **)(node + 4);
+        node = (u8 *)((ListBlock *)node)->next;
     }
     return node + idx * 0xE4;
 }
 
-typedef struct EditTeam {
-    /* 0000 */ void *unk0;
-    /* 0004 */ void *unk4;
-    /* 0008 */ s32 unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ s32 unk10;
-    /* 0014 */ u8 obj14[0x4];
-    /* 0018 */ void *unk18;
-    /* 001C */ u8 *unk1C;
-    /* 0020 */ u8 pad20[0x3900];
-    /* 3920 */ void *unk3920;
-    /* 3924 */ u8 obj3924[0x4];
-} EditTeam;
+#include "game/arrange/edit_team_data.h"
 #pragma cplusplus on
 /* Prepares the working copy of an Arrange team: players, two batting orders and rotation. */
 extern "C" void *EditTeam_Create(void *arg0) {
@@ -93,8 +84,8 @@ extern "C" void *EditTeam_Create(void *arg0) {
     Node362DC *old = ((List362DC *)arg0)->head;
     ((List362DC *)arg0)->tail = 0;
     if (old != 0) old->destroy(1);
-    *(void **)((u8 *)&((EditTeam *)p)->unk1C) = p + 0x14;
-    ((EditTeam *)p)->unk18 = p + 0x14;
+    *(void **)((u8 *)&((EditTeam *)p)->unk1C) = (u8 *)&((EditTeam *)p)->unk0 + OFFSET_OF(EditTeam, obj14);
+    ((EditTeam *)p)->unk18 = (u8 *)&((EditTeam *)p)->unk0 + OFFSET_OF(EditTeam, obj14);
     ((EditTeam *)p)->unk8 = 0;
     ((EditTeam *)p)->unkC = 1;
     ((EditTeam *)p)->unk10 = 0;
@@ -635,7 +626,7 @@ void EditTeam_ReadOrders(u8 *arg0, u8 *arg1) {
     memset(((EditTeam *)arg0)->obj3924, 0, 0x5F);
     for (i = 0; i < 3; i++) {
         s = arg1 + i * 9;
-        d = arg0 + i * 9;
+        d = (u8 *)&((EditTeam *)arg0)->unk0 + i * 9;
         d[0x3924] = s[3];
         d[0x3925] = s[4];
         d[0x3926] = s[5];
@@ -655,7 +646,7 @@ void EditTeam_ReadOrders(u8 *arg0, u8 *arg1) {
         d[0x3946] = s[0x25];
         d[0x3947] = s[0x26];
     }
-    arg0[0x3982] = arg1[0x2444];
+    ((EditTeam *)arg0)->unk3982 = arg1[0x2444];
     for (j = 0, off = 0; j < 5; j++, off += 8) {
         s = arg1 + off;
         d = arg0 + off;

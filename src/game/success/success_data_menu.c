@@ -1,5 +1,6 @@
 /* SuccessDataMenu and SuccessMain. Code from 0x1C0FEC to 0x1C1630 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/success/types.h"
@@ -354,8 +355,8 @@ extern "C" u32 SuccessDataMenu_Slide(void *arg0, int arg1) {
         }
     }
     r = ((VObj1C0FEC *)arg0)->vf34();
-    Pane_SetPosXY(((SuccessDataMenu *)arg0)->unk104, 0.0f, (f32)((SuccessDataMenu *)arg0)->unk40);
-    Pane_SetPosXY(((SuccessDataMenu *)arg0)->unk10C, (f32)((SuccessDataMenu *)arg0)->unk4C, 0.0f);
+    Pane_SetPosXY(((SuccessDataMenu *)arg0)->unk104, 0.0f, (f32)((SuccessDataMenu *)arg0)->window.slides[0].current);
+    Pane_SetPosXY(((SuccessDataMenu *)arg0)->unk10C, (f32)((SuccessDataMenu *)arg0)->window.slides[2].current, 0.0f);
     return r != 0;
 }
 
@@ -371,14 +372,14 @@ extern "C" void SuccessDataMenu_Build(u8 *arg0) {
     void CursorFrame_SetSize(void *, f32, f32);
     void *obj;
 
-    obj = Picture_AddEmpty(((SuccessDataMenu *)arg0)->unkEC);
+    obj = Picture_AddEmpty(*(void * *)((u8 *)((SuccessDataMenu *)arg0) + OFFSET_OF(SuccessDataMenu, window.unkEC)));
     ((SuccessDataMenu *)arg0)->unk104 = obj;
     Pane_SetRoot(obj, 1);
     SuccessDataMenu_DrawTitle(arg0);
     ((SuccessDataMenu *)arg0)->surfBuilder108 = SurfBuilder_Create(0x40);
     fn_1_1F044C(((SuccessDataMenu *)arg0)->surfBuilder108, FILE_ScsPmPlayer,
         lbl_1_data_46260 + (((SuccessDataMenu *)arg0)->unk120 != 0 ? 2 : ((SuccessDataMenu *)arg0)->unk11F) * 0x3C);
-    obj = Picture_AddFromImage(((SuccessDataMenu *)arg0)->unkEC, SurfBuilder_Build(((SuccessDataMenu *)arg0)->surfBuilder108, 1), 0);
+    obj = Picture_AddFromImage(*(void * *)((u8 *)((SuccessDataMenu *)arg0) + OFFSET_OF(SuccessDataMenu, window.unkEC)), SurfBuilder_Build(((SuccessDataMenu *)arg0)->surfBuilder108, 1), 0);
     ((SuccessDataMenu *)arg0)->unk10C = obj;
     Pane_SetRoot(obj, 1);
     if (((SuccessDataMenu *)arg0)->unk120 == 0) {
@@ -394,8 +395,8 @@ extern "C" void SuccessDataMenu_Build(u8 *arg0) {
     Pane_SetRoot(obj, 0);
     CursorFrame_SetSize(((SuccessDataMenu *)arg0)->cursorFrame, 69.0f, 45.0f);
     CursorFrame_SetKind(((SuccessDataMenu *)arg0)->cursorFrame, 0);
-    ((SuccessDataMenu *)arg0)->unk3C = 0;
-    ((SuccessDataMenu *)arg0)->unk3E = 0;
+    ((SuccessDataMenu *)arg0)->window.unk3C = 0;
+    ((SuccessDataMenu *)arg0)->window.unk3E = 0;
     ((fn_1_1B9E18_cls *)arg0)->vf24();
 }
 #pragma dont_inline reset
@@ -406,7 +407,7 @@ extern "C" void SuccessDataMenu_Build(u8 *arg0) {
 /* Draws the title of the open page. */
 extern "C" void SuccessDataMenu_DrawTitle(u8 *arg0) {
     SuccessDataMenu *self = (SuccessDataMenu *)arg0;
-    struct fn_1_1BE5A8_obj *obj = *(struct fn_1_1BE5A8_obj **)((u8 *)self + 0x100);
+    struct fn_1_1BE5A8_obj *obj = ((fn_1_1BE5A8_obj *)self->surfBuilder100);
     void *mgr;
     if (obj != NULL) {
         if (obj != NULL) {
@@ -427,14 +428,14 @@ extern "C" s32 SuccessDataMenu_GetNameSpacing(void *arg0);
 /* Puts the mark on the name of the open page. */
 extern "C" void SuccessDataMenu_PlaceMark(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
-    if (p[0x120] == 0) {
+    if (((SuccessDataMenu *)p)->unk120 == 0) {
         s16 *position = Layout_GetPlace(FILE_ScsPmPlayer, 0x400106C0);
         s32 spacing = SuccessDataMenu_GetNameSpacing(arg0);
         s32 offset;
         s32 i;
         for (i = 0, offset = 0; i < 4; i++, offset += spacing) {
             if (i == arg1) {
-                Pane_SetPosXY(*(void **)(p + 0x114), (f32)(position[0] + offset), (f32)(position[1] - 1));
+                Pane_SetPosXY(((SuccessDataMenu *)p)->unk114, (f32)(position[0] + offset), (f32)(position[1] - 1));
             }
         }
     }
@@ -453,10 +454,10 @@ s32 SuccessDataMenu_GetNameSpacing(void *arg0) {
 #pragma cplusplus on
 /* Draws the cursor again when it changes place. */
 extern "C" void SuccessDataMenu_RefreshCursor(u8 *arg0) {
-    if ((s8)((SuccessDataMenu *)arg0)->unk3E == (s8)((SuccessDataMenu *)arg0)->unk3C) {
+    if ((s8)((SuccessDataMenu *)arg0)->window.unk3E == (s8)((SuccessDataMenu *)arg0)->window.unk3C) {
         return;
     }
-    ((SuccessDataMenu *)arg0)->unk3E = ((SuccessDataMenu *)arg0)->unk3C;
+    ((SuccessDataMenu *)arg0)->window.unk3E = ((SuccessDataMenu *)arg0)->window.unk3C;
     ((fn_1_1B9E18_cls *)arg0)->vf24();
 }
 #pragma cplusplus reset
@@ -470,12 +471,12 @@ extern "C" void SuccessDataMenu_DrawCursor(SuccessDataMenu *self) {
     if (self->unk11E != 0) {
         a = SuccessDataMenu_GetNameSpacing((u8 *)self);
         v = Layout_GetPlace(FILE_ScsPmPlayer, 0x400106C0);
-        Pane_SetPosXY(self->cursorFrame, (f32)(v[0] + a * (s8)self->unk3C), (f32)v[1]);
+        Pane_SetPosXY(self->cursorFrame, (f32)(v[0] + a * (s8)self->window.unk3C), (f32)v[1]);
         show = 1;
     } else {
         show = 0;
     }
-    (*(V1B2C8C **)((u8 *)self + 0x118))->vf10(show);
+    (((V1B2C8C *)self->cursorFrame))->vf10(show);
 }
 #pragma cplusplus reset
 

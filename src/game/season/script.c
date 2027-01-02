@@ -153,7 +153,8 @@ extern void PlayerNameCard_ShowPlayer(void *, void *);
 #pragma use_lmw_stmw reset
 
 typedef struct FilledRosterPanel {
-    /* 0000 */ u8 pad0[0x19C];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x198];
     /* 019C */ u8 obj19C[0x3C];
     /* 01D8 */ u8 obj1D8[0x4];
 } FilledRosterPanel;
@@ -172,7 +173,7 @@ void FilledRosterPanel_New(void *arg0, int arg1, int arg2) {
 extern void *lbl_1_data_152898[];
 void *FilledRosterPanel_Create(void *arg0, int arg1, int arg2) {
     EventPanel_Create(arg0);
-    *(void **)arg0 = ((u32 *)lbl_1_data_152898);
+    ((FilledRosterPanel *)arg0)->vtable = ((u32 *)lbl_1_data_152898);
     __construct_array(((FilledRosterPanel *)arg0)->obj19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 0xF);
     __construct_array(((FilledRosterPanel *)arg0)->obj1D8, WindowHolder_InitNull, WindowHolder_Destroy, 4, 0xF);
     return arg0;
@@ -289,29 +290,13 @@ void Script_GetBankText(s32 *arg0, s32 arg1) {
     FileData_GetAddress(arg0[0], FileData_GetAddress(arg0[0], arg0[2])[arg1]);
 }
 
-typedef struct Script {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ s32 unk38;
-    /* 003C */ s32 unk3C;
-    /* 0040 */ s32 *unk40;
-    /* 0044 */ s32 unk44;
-    /* 0048 */ s32 unk48;
-    /* 004C */ s32 unk4C;
-    /* 0050 */ u8 pad50[0x4];
-    /* 0054 */ s32 unk54;
-    /* 0058 */ f32 unk58;
-    /* 005C */ f32 unk5C;
-    /* 0060 */ u8 unk60;
-    /* 0061 */ u8 unk61;
-    /* 0062 */ u8 unk62;
-    /* 0063 */ u8 unk63;
-} Script;
+#include "game/season/script_data.h"
 extern const s32 lbl_1_rodata_3D910[];
 extern void *lbl_1_data_152940[];
 extern void *lbl_1_data_152978[];
 void *Script_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u32 *)lbl_1_data_152940);
+    ((Script *)arg0)->vtable = ((u32 *)lbl_1_data_152940);
     ((Script *)arg0)->unk38 = 0;
     ((Script *)arg0)->unk3C = 0;
     ((Script *)arg0)->unk48 = 0;
@@ -500,24 +485,25 @@ s32 Script_GetCalledMessage(void *arg0) {
 }
 
 void Script_SetCalling(u8 *arg0, s32 arg1) {
-    arg0[0x62] = arg1;
+    ((Script *)arg0)->unk62 = arg1;
 }
 
 void Script_SetLeaving(u8 *arg0, s32 arg1) {
-    arg0[0x63] = arg1;
+    ((Script *)arg0)->unk63 = arg1;
 }
 
 typedef struct DayTasks {
-    /* 0000 */ u8 pad0[0x38];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x34];
     /* 0038 */ void *unk38;
     /* 003C */ void *unk3C;
     /* 0040 */ s32 unk40;
 } DayTasks;
 void *DayTasks_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u32 *)lbl_1_data_152978);
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    ((DayTasks *)arg0)->vtable = ((u32 *)lbl_1_data_152978);
+    *(s32 *)&((DayTasks *)arg0)->unk38 = 0;
+    *(s32 *)&((DayTasks *)arg0)->unk3C = 0;
     ((DayTasks *)arg0)->unk40 = 0;
     return arg0;
 }

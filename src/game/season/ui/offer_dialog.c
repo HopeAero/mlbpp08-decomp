@@ -1,5 +1,6 @@
 /* OfferDialog and SeasonTradeState. Code from 0x6C40B0 to 0x6C5694 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -110,23 +111,23 @@ extern void *lbl_1_data_162730[];
 void *OfferDialog_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     UpdateTask_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_162730);
-    *(s32 *)(p + 0x44) = 1;
-    ListCursor_Create(p + 0x48);
-    *(u8 *)(p + 0xB4) = 0;
-    *(u8 *)(p + 0xB5) = 0;
-    *(s32 *)(p + 0xB8) = -1;
-    *(s32 *)(p + 0xBC) = 0;
+    ((OfferDialog *)p)->vtable = ((u8 *)lbl_1_data_162730);
+    ((OfferDialog *)p)->unk44 = 1;
+    ListCursor_Create(((OfferDialog *)p)->obj48);
+    ((OfferDialog *)p)->obj48[108] = 0;
+    ((OfferDialog *)p)->unkB5 = 0;
+    ((OfferDialog *)p)->unkB8 = -1;
+    *(s32 *)((OfferDialog *)p)->objBC = 0;
     *(s32 *)(p + 0xF8) = 0;
     *(s32 *)(p + 0x12C) = 0;
-    *(s32 *)(p + 0x130) = 0;
+    *(s32 *)&((OfferDialog *)p)->unk130 = 0;
     *(s32 *)(p + 0x13C) = 0;
-    memset(p + 0x134, 0, 8);
-    memset(p + 0xC0, 0, 0x10);
-    memset(p + 0xFC, 0, 0x30);
-    memset(p + 0xD0, 0, 0x28);
-    memset(p + 0x140, 0, 8);
-    memset(p + 0x148, 0, 0x80);
+    memset(((OfferDialog *)p)->obj134, 0, 8);
+    memset(((OfferDialog *)p)->objC0, 0, 0x10);
+    memset(((OfferDialog *)p)->objFC, 0, 0x30);
+    memset(((OfferDialog *)p)->objD0, 0, 0x28);
+    memset((u8 *)&((OfferDialog *)p)->unk140, 0, 8);
+    memset(((OfferDialog *)p)->obj148, 0, 0x80);
     return arg0;
 }
 
@@ -139,33 +140,33 @@ extern "C" void *OfferDialog_Destroy(Obj6C4184 *self, s32 arg1) {
     if (self != 0) {
         self->vt = ((u8 *)lbl_1_data_162730);
         for (i = 0, off = 0; i < 32; i++, off += 4) {
-            if (*(VObjDel44E4D4 **)((u8 *)self + off + 0x148) != 0) {
-                delete *(VObjDel44E4D4 **)((u8 *)self + off + 0x148);
-                *(VObjDel44E4D4 **)((u8 *)self + off + 0x148) = 0;
+            if (*(VObjDel44E4D4 * *)(((OfferDialog *)self)->obj148 + off) != 0) {
+                delete *(VObjDel44E4D4 **)(((OfferDialog *)self)->obj148 + off);
+                *(VObjDel44E4D4 * *)(((OfferDialog *)self)->obj148 + off) = 0;
             }
         }
         for (s32 j = 0, joff = 0; j < 12; j++, joff += 4) {
-            if (*(VObjDel44E4D4 **)((u8 *)self + joff + 0xFC) != 0) {
-                delete *(VObjDel44E4D4 **)((u8 *)self + joff + 0xFC);
-                *(VObjDel44E4D4 **)((u8 *)self + joff + 0xFC) = 0;
+            if (*(VObjDel44E4D4 * *)(((OfferDialog *)self)->objFC + joff) != 0) {
+                delete *(VObjDel44E4D4 **)(((OfferDialog *)self)->objFC + joff);
+                *(VObjDel44E4D4 * *)(((OfferDialog *)self)->objFC + joff) = 0;
             }
         }
         for (s32 k = 0, koff = 0; k < 10; k++, koff += 4) {
-            if (*(VObjDel44E4D4 **)((u8 *)self + koff + 0xD0) != 0) {
-                delete *(VObjDel44E4D4 **)((u8 *)self + koff + 0xD0);
-                *(VObjDel44E4D4 **)((u8 *)self + koff + 0xD0) = 0;
+            if (*(VObjDel44E4D4 * *)(((OfferDialog *)self)->objD0 + koff) != 0) {
+                delete *(VObjDel44E4D4 **)(((OfferDialog *)self)->objD0 + koff);
+                *(VObjDel44E4D4 * *)(((OfferDialog *)self)->objD0 + koff) = 0;
             }
         }
         for (s32 m = 0, moff = 0; m < 4; m++, moff += 4) {
-            if (*(VObjDel44E4D4 **)((u8 *)self + moff + 0xC0) != 0) {
-                delete *(VObjDel44E4D4 **)((u8 *)self + moff + 0xC0);
-                *(VObjDel44E4D4 **)((u8 *)self + moff + 0xC0) = 0;
+            if (*(VObjDel44E4D4 * *)(((OfferDialog *)self)->objC0 + moff) != 0) {
+                delete *(VObjDel44E4D4 **)(((OfferDialog *)self)->objC0 + moff);
+                *(VObjDel44E4D4 * *)(((OfferDialog *)self)->objC0 + moff) = 0;
             }
         }
         for (s32 n = 0, noff = 0; n < 2; n++, noff += 4) {
-            if (*(VObjDel44E4D4 **)((u8 *)self + noff + 0x134) != 0) {
-                delete *(VObjDel44E4D4 **)((u8 *)self + noff + 0x134);
-                *(VObjDel44E4D4 **)((u8 *)self + noff + 0x134) = 0;
+            if (*(VObjDel44E4D4 * *)(((OfferDialog *)self)->obj134 + noff) != 0) {
+                delete *(VObjDel44E4D4 **)(((OfferDialog *)self)->obj134 + noff);
+                *(VObjDel44E4D4 * *)(((OfferDialog *)self)->obj134 + noff) = 0;
             }
         }
         if (self->cursor != 0) {
@@ -188,7 +189,7 @@ extern "C" void *OfferDialog_Destroy(Obj6C4184 *self, s32 arg1) {
             delete self->root;
             self->root = 0;
         }
-        ListCursor_Destroy((u8 *)self + 0x48, -1);
+        ListCursor_Destroy(((OfferDialog *)self)->obj48, -1);
         UpdateTask_Destroy(self, 0);
         if (arg1 > 0) {
             Memory_Delete(self);
@@ -217,7 +218,7 @@ void OfferDialog_SetStep(u8 *arg0, s32 arg1) {
 }
 
 void OfferDialog_InstallStepMethod(void *__restrict arg0, Tri32 arg1) {
-    Tri32 *__restrict dst = (Tri32 *)((u8 *)arg0 + 0x38);
+    Tri32 *__restrict dst = (Tri32 *)((OfferDialog *)arg0)->obj38;
     Tri32 *__restrict src = &arg1;
     dst->x = src->x;
     dst->y = src->y;
@@ -233,24 +234,24 @@ void OfferDialog_PlaceCursor(void *);
 void OfferDialog_StartField(u8 *, u8);
 void OfferDialog_HandleChoiceInput(u8 *arg0) {
     if (Input_IsUpPressed(0) != 0) {
-        if (ListCursor_MoveUp(arg0 + 0x48) != 0) {
+        if (ListCursor_MoveUp(((OfferDialog *)arg0)->obj48) != 0) {
             OfferDialog_PlaceCursor(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(0) != 0) {
-        if (ListCursor_MoveDown(arg0 + 0x48) != 0) {
+        if (ListCursor_MoveDown(((OfferDialog *)arg0)->obj48) != 0) {
             OfferDialog_PlaceCursor(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
-        if (ListCursor_GetIndex(arg0 + 0x48) == 0) {
+        if (ListCursor_GetIndex(((OfferDialog *)arg0)->obj48) == 0) {
             OfferDialog_StartField(arg0, 0);
-        } else if (ListCursor_GetIndex(arg0 + 0x48) == 1) {
+        } else if (ListCursor_GetIndex((u8 *)&((OfferDialog *)arg0)->vtable + OFFSET_OF(OfferDialog, obj48)) == 1) {
             OfferDialog_StartField(arg0, 1);
-        } else if (ListCursor_GetIndex(arg0 + 0x48) == 2) {
+        } else if (ListCursor_GetIndex(arg0 + OFFSET_OF(OfferDialog, obj48)) == 2) {
             OfferDialog_SetStep(arg0, 0);
             ((OfferDialog *)arg0)->unkB8 = 2;
-        } else if (ListCursor_GetIndex(arg0 + 0x48) == 3) {
+        } else if (ListCursor_GetIndex(arg0 + OFFSET_OF(OfferDialog, obj48)) == 3) {
             OfferDialog_SetStep(arg0, 0);
             ((OfferDialog *)arg0)->unkB8 = 3;
         }
@@ -267,17 +268,17 @@ void OfferDialog_StartField(u8 *arg0, u8 arg1) {
     OfferDialog *self = (OfferDialog *)arg0;
     self->unkB5 = arg1;
     if (arg1 != 0) {
-        SeasonNumberSpinner_SetValueRange(*(void **)((u8 *)self + arg1 * 4 + 0x140), 5, 1);
+        SeasonNumberSpinner_SetValueRange(*(void * *)((u8 *)&((OfferDialog *)self)->unk140 + arg1 * 4), 5, 1);
     } else {
-        SeasonNumberSpinner_SetValueRange(*(void **)((u8 *)self + arg1 * 4 + 0x140), 0x7530, 0x186);
+        SeasonNumberSpinner_SetValueRange(*(void * *)((u8 *)&((OfferDialog *)self)->unk140 + arg1 * 4), 0x7530, 0x186);
     }
-    SeasonNumberSpinner_RefreshDigitCursor(*(void **)((u8 *)self + self->unkB5 * 4 + 0x140));
+    SeasonNumberSpinner_RefreshDigitCursor(*(void * *)((u8 *)&((OfferDialog *)self)->vtable + self->unkB5 * 4 + OFFSET_OF(OfferDialog, unk140)));
     ((void (*)(void *, s32))CursorFrame_SetStill)(self->unk130, 1);
     OfferDialog_SetStep((u8 *)self, 2);
 }
 
 void OfferDialog_UpdateFieldEdit(OfferDialog *self) {
-    if (SeasonNumberSpinner_GetEditResult(*(void **)((u8 *)self + self->unkB5 * 4 + 0x140)) != 0) {
+    if (SeasonNumberSpinner_GetEditResult(*(void * *)((u8 *)&((OfferDialog *)self)->unk140 + self->unkB5 * 4)) != 0) {
         ((void (*)(void *, s32))CursorFrame_SetStill)(self->unk130, 0);
         OfferDialog_SetStep((u8 *)self, 1);
     }
@@ -286,10 +287,10 @@ void OfferDialog_UpdateFieldEdit(OfferDialog *self) {
 #pragma cplusplus on
 extern "C" void OfferDialog_PlaceCursor(void *self) {
     u8 *arg0 = (u8 *)self;
-    s32 idx = ListCursor_GetIndex(arg0 + 0x48);
-    u8 *p = arg0 + idx * 4;
-    CursorFrame_SetSize(*(void **)(arg0 + 0x130), Math_GetRectWidth((*(VObj6C479C **)(p + 0xC0))->vf38()), Math_GetRectHeight((*(VObj6C479C **)(p + 0xC0))->vf38()));
-    Pane_SetPos(*(void **)(arg0 + 0x130), ((void *(*)(void *))Pane_GetPos)(*(void **)(p + 0xC0)));
+    s32 idx = ListCursor_GetIndex(((OfferDialog *)arg0)->obj48);
+    u8 *p = (u8 *)&((OfferDialog *)arg0)->vtable + idx * 4;
+    CursorFrame_SetSize(((OfferDialog *)arg0)->unk130, Math_GetRectWidth((*(VObj6C479C * *)((OfferDialog *)p)->objC0)->vf38()), Math_GetRectHeight((*(VObj6C479C * *)((OfferDialog *)p)->objC0)->vf38()));
+    Pane_SetPos(((OfferDialog *)arg0)->unk130, ((void *(*)(void *))Pane_GetPos)(*(void * *)((OfferDialog *)p)->objC0));
 }
 #pragma cplusplus reset
 
@@ -299,11 +300,11 @@ void OfferDialog_StartInput(OfferDialog *self) {
 }
 
 void OfferDialog_GetSalary(u8 *arg0) {
-    NumberSpinner_GetValue(*(void **)(arg0 + 0x140));
+    NumberSpinner_GetValue(((OfferDialog *)arg0)->unk140);
 }
 
 void *OfferDialog_GetYears(u8 *arg0) {
-    return (void *)NumberSpinner_GetValue(*(void **)(arg0 + 0x144));
+    return (void *)NumberSpinner_GetValue(((OfferDialog *)arg0)->unk144);
 }
 
 #pragma inline_depth (0)
@@ -442,7 +443,7 @@ extern "C" void OfferDialog_FillPlayerInfo(void *self_, void *data_, void *src) 
     s32 b;
         a = (s32)data[3 + n];
         b = (s32)data[8 + n];
-        it = (U6C4890 *)((u8 *)self + n * 4);
+        it = (U6C4890 *)((u8 *)&((OfferDialog *)self)->vtable + n * 4);
         if (self->mode != 0 && n == 0) {
             NumberText_SetAverage(it->stats[0][0], (u16)a, 0);
             q = &it->stats[1][0];

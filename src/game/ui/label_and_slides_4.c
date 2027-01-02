@@ -1,5 +1,9 @@
 /* SlideList, Slide and ScrollBar. Code from 0x1B952C to 0x1BA0E0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/list_types.h"
+#include "game/ui/slide_data.h"
+#include "game/ui/slide_list_data.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "engine/system/task.h"
@@ -171,7 +175,7 @@ extern "C" void *Slide_Create(void *arg0);
 /* Starts the plain part of an entry of the list. */
 void **SlideList_CreateNodeBase(void **arg0) {
     extern s32 lbl_1_data_45530[];
-    *arg0 = ((unsigned char *)lbl_1_data_45530);
+    ((SlideList *)arg0)->vtbl = ((unsigned char *)lbl_1_data_45530);
     return arg0;
 }
 
@@ -204,11 +208,11 @@ void SlideList_FreeNode(void *arg0) {
 /* Destroys the list of drawings of a slide. */
 void *SlideList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_4550C);
+        ((SlideList *)arg0)->vtbl = ((u8 *)lbl_1_data_4550C);
         SlideList_Clear(arg0);
-        *(int *)((char *)arg0 + 0x14) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        SlideList_DestroyNode((char *)arg0 + 0x10, -1);
+        ((SlideList *)arg0)->unk14 = 0;
+        ((SlideList *)arg0)->unk18 = 0;
+        SlideList_DestroyNode(((SlideList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -246,7 +250,7 @@ extern "C" void SlideList_RemoveLast(void *arg0) {
 }
 
 /* Gives the place of the first drawing of the list. */
-void SlideList_GetFirst(void *arg0, void *arg1) { SlideList_SetPlace((int *)arg0, *(int *)((char *)arg1 + 0x18)); }
+void SlideList_GetFirst(void *arg0, void *arg1) { SlideList_SetPlace((int *)arg0, ((SlideList *)arg1)->unk18); }
 
 #pragma cplusplus reset
 #pragma dont_inline on
@@ -255,7 +259,7 @@ void SlideList_SetPlace(int* arg0, int arg1) { *arg0 = arg1; }
 #pragma dont_inline reset
 
 /* Gives the place after the last drawing of the list. */
-void SlideList_GetEnd(void *arg0, void *arg1) { SlideList_SetPlace((int *)arg0, (int)((char *)arg1 + 0x10)); }
+void SlideList_GetEnd(void *arg0, void *arg1) { SlideList_SetPlace((int *)arg0, (int)((SlideList *)arg1)->obj10); }
 #pragma dont_inline reset
 
 /* Tells whether two places of the list are different. */
@@ -267,9 +271,9 @@ extern "C" void *SlideList_Destroy(void *, int);
 /* Frees a slide. */
 extern "C" void *Slide_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = lbl_1_data_454D8;
+        ((Slide *)arg0)->vtbl = lbl_1_data_454D8;
         ((V1B975C *)arg0)->vf28();
-        SlideList_Destroy((char *)arg0 + 0x30, -1);
+        SlideList_Destroy(&((Slide *)arg0)->slides, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -304,7 +308,7 @@ extern "C" void Slide_Start(fn_1_1B9E18_cls *arg0, u32 arg1, f32 arg2, f32 arg3)
     f32 v[3] __attribute__((aligned(16)));
     if (arg0->vf2C() == 0) {
         arg0->f2E = 1;
-        Math_CopyVec4_F118((u8 *)arg0 + 0x10, Math_SetPoint(v, arg2, arg3));
+        Math_CopyVec4_F118(((Slide *)arg0)->obj10, Math_SetPoint(v, arg2, arg3));
         arg0->f20 = 0.0f;
         arg0->f24 = arg1 != 0 ? 1.0f / (f32)arg1 : 1.0f;
         arg0->f28 = arg1 + 1;
@@ -317,7 +321,7 @@ extern "C" void Slide_TakePlaces(u8 *arg0) {
     int it;
     int end;
     ((V1B9928 *)arg0)->vf10();
-    for (SlideList_GetFirst(&it, arg0 + 0x30); SlideList_GetEnd(&end, arg0 + 0x30), SlideList_IsOtherPlace(&it, &end); SlideList_MoveNext(&it)) {
+    for (SlideList_GetFirst(&it, &((Slide *)arg0)->slides); SlideList_GetEnd(&end, arg0 + OFFSET_OF(Slide, slides)), SlideList_IsOtherPlace(&it, &end); SlideList_MoveNext(&it)) {
         void *v = Pane_GetPos(*(void **)SlideList_GetEntry(&it));
         Math_CopyVec4_F118((u8 *)SlideList_GetEntry(&it) + 0x10, v);
     }
@@ -343,7 +347,7 @@ void Slide_AddDrawing(void *arg0, void *arg1) {
         SlideList_InitEntry(buf);
         *(void **)buf = arg1;
         Math_CopyVec4_F118(buf + 0x10, Pane_GetPos(arg1));
-        SlideList_Add((u8 *)arg0 + 0x30, buf);
+        SlideList_Add(&((Slide *)arg0)->slides, buf);
     }
 }
 
@@ -367,16 +371,16 @@ void SlideList_Add(void *arg0, const E1B9A98 *arg1) {
 /* Creates one entry of the list. */
 void *SlideList_CreateNode(void **arg0, E1B9A98 arg1) {
     SlideList_CreateNodeBase(arg0);
-    *arg0 = ((u8 *)lbl_1_data_45518);
-    SlideList_CopyEntry((char *)arg0 + 0x10, &arg1);
-    arg0[2] = arg0;
-    arg0[1] = arg0;
+    ((SlideList *)arg0)->vtbl = ((u8 *)lbl_1_data_45518);
+    SlideList_CopyEntry(((SlideList *)arg0)->obj10, &arg1);
+    ((SlideList *)arg0)->unk8 = arg0;
+    ((SlideList *)arg0)->unk4 = arg0;
     return arg0;
 }
 #pragma dont_inline reset
 /* Copies a drawing and its place into an entry. */
 void *SlideList_CopyEntry(void *arg0, void *arg1) {
-    *(s32 *)arg0 = *(s32 *)arg1;
+    *(s32 *)&((PointerLink *)arg0)->vtbl = *(s32 *)arg1;
     Math_CopyPoint((char *)arg0 + 0x10, (char *)arg1 + 0x10);
     return arg0;
 }
@@ -434,7 +438,7 @@ extern "C" s32 Slide_Update(P1B9BFC *p) {
 
 /* Tells whether the drawings go back to the start when the slide ends. */
 s32 Slide_ReturnsAtEnd(u8 *arg0) {
-    return arg0[0x2D];
+    return ((Slide *)arg0)->unk2D;
 }
 
 #pragma cplusplus on
@@ -462,7 +466,7 @@ extern "C" void Slide_Return(fn_1_1B9E18_cls *arg0) {
             }
         }
         arg0->f2E = 0;
-        if (*((u8 *)arg0 + 0x2C) != 0) {
+        if (((Slide *)arg0)->forgetsAtEnd != 0) {
             SlideList_Clear(arg0->f30);
         }
     }
@@ -473,8 +477,8 @@ extern "C" void Slide_Return(fn_1_1B9E18_cls *arg0) {
 #pragma dont_inline on
 /* Stops the slide and forgets its drawings. */
 void Slide_Clear(u8 *arg0) {
-    arg0[0x2E] = 0;
-    SlideList_Clear(arg0 + 0x30);
+    ((Slide *)arg0)->unk2E = 0;
+    SlideList_Clear(&((Slide *)arg0)->slides);
 }
 
 #pragma cplusplus on
@@ -489,11 +493,11 @@ extern "C" s32 Slide_HasArrived(fn_1_1B9E18_cls *arg0) {
 
 #pragma dont_inline reset
 /* Gives the entry before another. */
-int SlideList_GetPreviousNode(int* arg0) { return arg0[1]; }
+int SlideList_GetPreviousNode(int* arg0) { return (int)((PointerLink *)arg0)->prev; }
 
 /* Gives the entry after another. */
 s32 SlideList_GetNextNode(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return (s32)((PointerLink *)arg0)->next;
 }
 
 /* Gives what an entry of the list keeps. */

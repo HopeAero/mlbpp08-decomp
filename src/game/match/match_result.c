@@ -143,7 +143,7 @@ extern "C" void MatchResult_Update(void *arg0) {
 
 /* Hides the cursor of the final score screen. */
 extern "C" void MatchResult_HideCursor(u8 *arg0) {
-    (*(fn_1_1C50C8_child **)(arg0 + 0x2B44))->vf10(0);
+    ((fn_1_1C50C8_child *)((MatchResult *)arg0)->cursorFrame)->vf10(0);
 }
 
 #pragma cplusplus on
@@ -154,8 +154,8 @@ extern "C" void MatchResult_PlaceCursor(u8 *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     s32 i;
     Math_ClearVec4(a);
-    (*(fn_1_1C50C8_child **)(arg0 + 0x2B44))->vf10(1);
-    i = ListCursor_GetIndex(arg0 + 0x2B48);
+    ((fn_1_1C50C8_child *)((MatchResult *)arg0)->cursorFrame)->vf10(1);
+    i = ListCursor_GetIndex(((MatchResult *)arg0)->obj2B48);
     switch (i) {
     case 0:
     case 2:
@@ -173,7 +173,7 @@ extern "C" void MatchResult_PlaceCursor(u8 *arg0) {
 #pragma cplusplus on
 /* Goes to the players' numbers of the chosen team, or goes on. */
 extern "C" s32 MatchResult_Accept(void *arg0) {
-    switch (ListCursor_GetIndex((u8 *)arg0 + 0x2B48)) {
+    switch (ListCursor_GetIndex(((MatchResult *)arg0)->obj2B48)) {
     case 0:
         ResultScreen_GetTeamSide(arg0, 0);
         ((void (*)(void))Match_SetMenuSide)();
@@ -195,7 +195,7 @@ extern "C" s32 MatchResult_Accept(void *arg0) {
 #pragma cplusplus on
 /* Does what the back button asks: for a team opens its other screen, in the middle goes back. */
 extern "C" s32 MatchResult_Cancel(void *arg0) {
-    switch (ListCursor_GetIndex((u8 *)arg0 + 0x2B48)) {
+    switch (ListCursor_GetIndex(((MatchResult *)arg0)->obj2B48)) {
     case 0:
         ResultScreen_GetTeamSide(arg0, 0);
         ((void (*)(void))Match_SetMenuSide)();
@@ -238,7 +238,7 @@ extern "C" void MatchResult_BuildParts(u8 *arg0) {
     Layout_LoadPoint(v, FILE_env_result, 0x40063A3C);
     ((MatchResult *)arg0)->panel = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 1), 0);
     Pane_SetRoot(((MatchResult *)arg0)->panel, 0);
-    (*(V1B1344Obj **)(arg0 + 0x2B40))->vf3C(503.0f, 316.0f);
+    ((V1B1344Obj *)((MatchResult *)arg0)->panel)->vf3C(503.0f, 316.0f);
     Pane_SetPosXY(((MatchResult *)arg0)->panel, v[0], v[1]);
     Screen_AddPicture(arg0, FILE_env_result, d[1], 8);
     Screen_AddPicture(arg0, FILE_env_result, 0x400649D8, 8);
@@ -335,13 +335,13 @@ extern "C" void MatchResult_BuildCursor(u8 *arg0) {
 
     ((MatchResult *)arg0)->cursorFrame = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 6);
     Pane_SetRoot(((MatchResult *)arg0)->cursorFrame, 0);
-    (*(fn_1_1C50C8_child **)(arg0 + 0x2B44))->vf10(0);
+    ((fn_1_1C50C8_child *)((MatchResult *)arg0)->cursorFrame)->vf10(0);
     CursorFrame_SetSize(((MatchResult *)arg0)->cursorFrame, 151.0f, 48.0f);
     s32 ids[3] = { 0x40063A44, 0x40063A40, 0x40063A48 };
     for (i = 0; i < 3; i++) {
         Layout_LoadPoint(arg0 + 0x31A0 + i * 0x10, FILE_env_result, ids[i]);
     }
-    ListCursor_InitLine(arg0 + 0x2B48, 3, 1, 0);
+    ListCursor_InitLine(((MatchResult *)arg0)->obj2B48, 3, 1, 0);
     ListCursor_SetIndex(arg0 + 0x2B48, 1);
 }
 
@@ -353,8 +353,8 @@ extern "C" void MatchResult_DrawTeamScore(u8 *, s32, u8, s32);
 /* Shows the runs of both teams, with the winner and the loser in different colours. */
 extern "C" void MatchResult_ShowScore(u8 *arg0) {
     u32 a, b;
-    ((MatchResult *)arg0)->unk32D0 = (u32)FileData_LoadPalette(FILE_env_result, 0x400A62C0);
-    ((MatchResult *)arg0)->unk32D4 = (u32)FileData_LoadPalette(FILE_env_result, 0x40086060);
+    ((MatchResult *)arg0)->frames[0] = (u32)FileData_LoadPalette(FILE_env_result, 0x400A62C0);
+    ((MatchResult *)arg0)->frames[1] = (u32)FileData_LoadPalette(FILE_env_result, 0x40086060);
     a = Match_GetHomeTeam()[0x803];
     b = Match_GetAwayTeam()[0x803];
     if (a == b) {
@@ -440,9 +440,9 @@ extern "C" void MatchResult_DrawTeamScore(u8 *arg0, s32 side, u8 num, s32 result
             pos[1] -= 75.0f;
         }
         if (result == 2) {
-            Blink1B18F8 *blink = &self->blink[side][i];
+            Blink1B18F8 *blink = (Blink1B18F8 *)((MatchResult *)self)->blink[side][i];
             blink->active = 1;
-            blink->frame = &self->frames[digits - 1];
+            blink->frame = &((MatchResult *)self)->frames[digits - 1];
             Picture_SetPalettes(child, blink);
         }
         Pane_SetPosXY(child, pos[0], pos[1]);
@@ -475,10 +475,10 @@ extern "C" void MatchResult_DrawExtraNumber(u8 *arg0, u8 num) {
     } else {
         digits = 2;
     }
-    Screen_AttachNode(arg0 + 0x31E0, (void *)Screen_GetLayer(arg0, 8));
-    Pane_SetRoot(arg0 + 0x31E0, 0);
+    Screen_AttachNode(((MatchResult *)arg0)->obj31E0, (void *)Screen_GetLayer(arg0, 8));
+    Pane_SetRoot(((MatchResult *)arg0)->obj31E0, 0);
     s32 frames[2] = { lbl_1_data_40AD8, lbl_1_data_40ADC };
-    ((MatchResult *)arg0)->picture = Picture_AddFromFile(arg0 + 0x31E0, FILE_env_result, lbl_1_data_40AD4, frames[digits - 1]);
+    ((MatchResult *)arg0)->picture = Picture_AddFromFile(((MatchResult *)arg0)->obj31E0, FILE_env_result, lbl_1_data_40AD4, frames[digits - 1]);
     Rod40_14700 numbers = lbl_1_rodata_14700;
     s32 places[2] = { lbl_1_data_40AE0, lbl_1_data_40AE4 };
     for (i = 0; i < digits; i++) {
@@ -492,7 +492,7 @@ extern "C" void MatchResult_DrawExtraNumber(u8 *arg0, u8 num) {
         }
         pos[0] -= 30.0f;
         pos[1] -= 36.0f;
-        *(void **)(arg0 + 0x32C4 + i * 4) = Picture_AddFromFileAt(arg0 + 0x31E0, FILE_env_result, (void *)numbers.w[digit], pos[0], pos[1]);
+        ((MatchResult *)arg0)->unk32C4[i] = Picture_AddFromFileAt(((MatchResult *)arg0)->obj31E0, FILE_env_result, (void *)numbers.w[digit], pos[0], pos[1]);
         num /= 10;
     }
 }

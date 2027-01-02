@@ -1,5 +1,6 @@
 /* AbilitySearchMenu and PlayerSearch. Code from 0x553C64 to 0x555664 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
@@ -224,9 +225,9 @@ void AbilitySearchMenu_SetFilterStep(void *arg0, s32 arg1) {
 
 /* Installs the behavior for the active ability filter step. */
 void AbilitySearchMenu_InstallFilterStepMethod(void *__restrict arg0, void *__restrict arg1) {
-    ((s32 *)((u8 *)arg0 + 0x2B98))[0] = ((s32 *)arg1)[0];
-    ((s32 *)((u8 *)arg0 + 0x2B98))[1] = ((s32 *)arg1)[1];
-    ((s32 *)((u8 *)arg0 + 0x2B98))[2] = ((s32 *)arg1)[2];
+    ((AbilitySearchMenu *)arg0)->unk2B98[0] = ((s32 *)arg1)[0];
+    ((AbilitySearchMenu *)arg0)->unk2B98[1] = ((s32 *)arg1)[1];
+    ((AbilitySearchMenu *)arg0)->unk2B98[2] = ((s32 *)arg1)[2];
 }
 
 #pragma cplusplus on
@@ -236,33 +237,33 @@ extern "C" void AbilitySearchMenu_ResetAbilityFilters(u8 *);
 /* Lets the player switch tabs and choose a filter control. */
 extern "C" void AbilitySearchMenu_HandleFilterHeaderInput(u8 *self) {
     if (Input_IsNextTabPressed(0) != 0) {
-        (*(V555FC0 **)(self + 0x3270))->vf48();
+        (((V555FC0 *)((AbilitySearchMenu *)self)->unk3270))->vf48();
     } else if (Input_IsPreviousTabPressed(0) != 0) {
-        (*(V555FC0 **)(self + 0x3270))->vf44();
+        (((V555FC0 *)((AbilitySearchMenu *)self)->unk3270))->vf44();
     } else if (Input_IsUpPressed(0) != 0) {
-        ListCursor_SetIndex(self + 0x31F0, 0x18);
+        ListCursor_SetIndex(((AbilitySearchMenu *)self)->obj31F0, 0x18);
         AbilitySearchMenu_RefreshAbilityCursor(self, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0) != 0) {
-        ListCursor_SetIndex(self + 0x31F0, 0);
+        ListCursor_SetIndex(((AbilitySearchMenu *)self)->obj31F0, 0);
         AbilitySearchMenu_RefreshAbilityCursor(self, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (ListCursor_MoveLeft(self + 0x3184) != 0) {
+        if (ListCursor_MoveLeft(((AbilitySearchMenu *)self)->obj3184) != 0) {
             AbilitySearchMenu_RefreshAbilityCursor(self, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (ListCursor_MoveRight(self + 0x3184) != 0) {
+        if (ListCursor_MoveRight(((AbilitySearchMenu *)self)->obj3184) != 0) {
             AbilitySearchMenu_RefreshAbilityCursor(self, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
-        s32 sel = ListCursor_GetIndex(self + 0x3184);
+        s32 sel = ListCursor_GetIndex(((AbilitySearchMenu *)self)->obj3184);
         if (sel == 0) {
             s32 changed = Menu_IsButtonDisabled(((AbilitySearchMenu *)self)->unk326C) == 0;
             SearchSession_SetAbilityFilterOn(SearchSession_Get(), changed);
-            PlayerSearch_SetAbilityFilters(SearchSession_Get(), self + 0x2BA4);
+            PlayerSearch_SetAbilityFilters(SearchSession_Get(), ((AbilitySearchMenu *)self)->obj2BA4);
             SeasonScreen_FinishWithSound(self, 1, 1);
         } else if (sel == 1) {
             if (Menu_IsButtonDisabled(((AbilitySearchMenu *)self)->unk326C) != 0) {
@@ -273,11 +274,11 @@ extern "C" void AbilitySearchMenu_HandleFilterHeaderInput(u8 *self) {
             }
         }
     } else if (Input_IsCancelPressed(0) != 0) {
-        s32 sel = ListCursor_GetIndex(self + 0x3184);
+        s32 sel = ListCursor_GetIndex(((AbilitySearchMenu *)self)->obj3184);
         if (sel == 0) {
             SeasonScreen_FinishWithSound(self, 0, 1);
         } else if (sel == 1) {
-            ListCursor_SetIndex(self + 0x3184, 0);
+            ListCursor_SetIndex((u8 *)&((AbilitySearchMenu *)self)->vtable + OFFSET_OF(AbilitySearchMenu, obj3184), 0);
             AbilitySearchMenu_RefreshAbilityCursor(self, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         }
@@ -297,40 +298,40 @@ void PlayerSearch_SetAbilityFilters(void *arg0, void *arg1) {
 /* Lets the player browse abilities to use as search filters. */
 extern "C" void AbilitySearchMenu_HandleAbilityListInput(u8 *self) {
     if (Input_IsNextTabPressed(0) != 0) {
-        (*(V555FC0 **)(self + 0x3270))->vf48();
+        (((V555FC0 *)((AbilitySearchMenu *)self)->unk3270))->vf48();
         AbilitySearchMenu_KeepAbilityCursorInRange(self, 2);
         AbilitySearchMenu_RefreshAbilityCursor(self, 0);
     } else if (Input_IsPreviousTabPressed(0) != 0) {
-        (*(V555FC0 **)(self + 0x3270))->vf44();
+        (((V555FC0 *)((AbilitySearchMenu *)self)->unk3270))->vf44();
         AbilitySearchMenu_KeepAbilityCursorInRange(self, 2);
         AbilitySearchMenu_RefreshAbilityCursor(self, 0);
     }
     if (Input_IsUpPressed(0) != 0) {
-        if (ListCursor_MoveUp(self + 0x31F0) != 0) {
+        if (ListCursor_MoveUp(((AbilitySearchMenu *)self)->obj31F0) != 0) {
             AbilitySearchMenu_KeepAbilityCursorInRange(self, 0);
-            AbilitySearchMenu_RefreshAbilityCursor(self, ListCursor_DidWrap(self + 0x31F0));
+            AbilitySearchMenu_RefreshAbilityCursor(self, ListCursor_DidWrap((u8 *)&((AbilitySearchMenu *)self)->vtable + OFFSET_OF(AbilitySearchMenu, obj31F0)));
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(0) != 0) {
-        if (ListCursor_MoveDown(self + 0x31F0) != 0) {
+        if (ListCursor_MoveDown(((AbilitySearchMenu *)self)->obj31F0) != 0) {
             AbilitySearchMenu_KeepAbilityCursorInRange(self, 1);
-            AbilitySearchMenu_RefreshAbilityCursor(self, ListCursor_DidWrap(self + 0x31F0));
+            AbilitySearchMenu_RefreshAbilityCursor(self, ListCursor_DidWrap((u8 *)&((AbilitySearchMenu *)self)->vtable + OFFSET_OF(AbilitySearchMenu, obj31F0)));
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (ListCursor_MoveLeft(self + 0x31F0) != 0) {
+        if (ListCursor_MoveLeft(((AbilitySearchMenu *)self)->obj31F0) != 0) {
             AbilitySearchMenu_KeepAbilityCursorInRange(self, 2);
             AbilitySearchMenu_RefreshAbilityCursor(self, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (ListCursor_MoveRight(self + 0x31F0) != 0) {
+        if (ListCursor_MoveRight(((AbilitySearchMenu *)self)->obj31F0) != 0) {
             AbilitySearchMenu_KeepAbilityCursorInRange(self, 3);
             AbilitySearchMenu_RefreshAbilityCursor(self, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
-        if ((s32)PageArrows_GetIndex(((AbilitySearchMenu *)self)->unk3270) == 4 && ListCursor_GetIndex(self + 0x31F0) == 0) {
+        if ((s32)PageArrows_GetIndex(((AbilitySearchMenu *)self)->unk3270) == 4 && ListCursor_GetIndex(((AbilitySearchMenu *)self)->obj31F0) == 0) {
             ((AbilitySearchMenu *)self)->unk3260 = 0;
             AbilitySearchMenu_SetFilterStep(self, 2);
             CursorFrame_SetStill(((AbilitySearchMenu *)self)->unk3660, 1);
@@ -359,11 +360,11 @@ extern "C" void AbilitySearchMenu_StartAbilityListSlide(void *arg0) {
         mode = 2;
     }
     SlideGroup_Reset(Screen_GetTransitions(arg0));
-    SlideGroup_Add(Screen_GetTransitions(arg0), ScrollListBase_GetLayerNode(M2C_FIELD((u8 *)arg0 + ((AbilitySearchMenu *)arg0)->unk3260 * 4, void **, 0x3664), 0));
+    SlideGroup_Add(Screen_GetTransitions(arg0), ScrollListBase_GetLayerNode(*(void * *)((u8 *)((AbilitySearchMenu *)arg0)->unk3664 + ((AbilitySearchMenu *)arg0)->unk3260 * 4), 0));
     SlideGroup_StartAll(Screen_GetTransitions(arg0), mode, 1, 1, 5);
     AbilitySearchMenu_SetFilterStep(arg0, 3);
-    ((VObj55AE30 *)ScrollListBase_GetLayerNode(M2C_FIELD((u8 *)arg0 + ((AbilitySearchMenu *)arg0)->unk3260 * 4, void **, 0x3664), 0))->vf10(1);
-    ScrollList_SetCursorStill(M2C_FIELD((u8 *)arg0 + ((AbilitySearchMenu *)arg0)->unk3260 * 4, void **, 0x3664), 1);
+    ((VObj55AE30 *)ScrollListBase_GetLayerNode(*(void * *)((s8 *)((u8 *)&((AbilitySearchMenu *)arg0)->vtable + ((AbilitySearchMenu *)arg0)->unk3260 * 4) + OFFSET_OF(AbilitySearchMenu, unk3664)), 0))->vf10(1);
+    ScrollList_SetCursorStill(*(void * *)((s8 *)((u8 *)&((AbilitySearchMenu *)arg0)->vtable + ((AbilitySearchMenu *)arg0)->unk3260 * 4) + OFFSET_OF(AbilitySearchMenu, unk3664)), 1);
 }
 
 /* Finishes sliding the ability choices before restoring the cursor. */
@@ -371,14 +372,14 @@ extern "C" void AbilitySearchMenu_UpdateAbilityListSlide(void *arg0) {
     SlideGroup_Update(Screen_GetTransitions(arg0));
     if (SlideGroup_IsOver(Screen_GetTransitions(arg0))) {
         if (((AbilitySearchMenu *)arg0)->unk325C != 0) {
-            ((VObj55AE30 *)ScrollListBase_GetLayerNode(*(void **)((u8 *)arg0 + 0x3664 + ((AbilitySearchMenu *)arg0)->unk3260 * 4), 0))->vf10(0);
+            ((VObj55AE30 *)ScrollListBase_GetLayerNode(*(void * *)((u8 *)((AbilitySearchMenu *)arg0)->unk3664 + ((AbilitySearchMenu *)arg0)->unk3260 * 4), 0))->vf10(0);
             CursorFrame_SetStill(((AbilitySearchMenu *)arg0)->unk3660, 0);
             ((AbilitySearchMenu *)arg0)->unk325C = 0;
             AbilitySearchMenu_SetFilterStep(arg0, 1);
         } else {
             ((AbilitySearchMenu *)arg0)->unk325C = 1;
             AbilitySearchMenu_SetFilterStep(arg0, 4);
-            ScrollList_SetCursorStill(*(void **)((u8 *)arg0 + 0x3664 + ((AbilitySearchMenu *)arg0)->unk3260 * 4), 0);
+            ScrollList_SetCursorStill(*(void * *)((u8 *)((AbilitySearchMenu *)arg0)->unk3664 + ((AbilitySearchMenu *)arg0)->unk3260 * 4), 0);
         }
     }
 }
@@ -421,14 +422,14 @@ extern "C" void AbilitySearchMenu_HandleAvailableAbilities(u8 *self) {
         }
     } else if (Input_IsAcceptPressed(0)) {
         int a = (s32)PageArrows_GetIndex(((AbilitySearchMenu *)self)->unk3270);
-        s32 b = ListCursor_GetIndex(self + 0x31F0);
-        u8 *row = self + a * 0x12C;
+        s32 b = ListCursor_GetIndex(((AbilitySearchMenu *)self)->obj31F0);
+        u8 *row = (u8 *)&((AbilitySearchMenu *)self)->vtable + a * 0x12C;
         u8 *const &q = row + b * 0xC;
         s32 r = ((s32(*)(void *))AbilityChoiceList_GetAbility)(OBJ55452C);
         if (r == 0x84) {
             q[0x2BAC] = 1;
             *(s32 *)(q + 0x2BA8) = 0;
-            if ((s32)PageArrows_GetIndex(((AbilitySearchMenu *)self)->unk3270) == 4 && ListCursor_GetIndex(self + 0x31F0) == 0) {
+            if ((s32)PageArrows_GetIndex(((AbilitySearchMenu *)self)->unk3270) == 4 && ListCursor_GetIndex((u8 *)&((AbilitySearchMenu *)self)->vtable + OFFSET_OF(AbilitySearchMenu, obj31F0)) == 0) {
                 *(s32 *)(q + 0x2BA4) = 0x74;
             }
         } else {
@@ -467,8 +468,8 @@ extern "C" void AbilitySearchMenu_AddAbilityFilter(void *self_) {
     s32 row;
     u8 *self = (u8 *)self_;
     s8 flag;
-    side = (s32)PageArrows_GetIndex(*(void **)(self + 0x3270));
-    row = ListCursor_GetIndex(self + 0x31F0);
+    side = (s32)PageArrows_GetIndex(((AbilitySearchMenu *)self)->unk3270);
+    row = ListCursor_GetIndex(((AbilitySearchMenu *)self)->obj31F0);
     e = &((E55471C *)(self + side * 0x12C + 0x2BA4))[row];
     if (((E55471C *)(self + side * 0x12C + 0x2BA4))[row].type != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -499,10 +500,10 @@ extern "C" void AbilitySearchMenu_AddAbilityFilter(void *self_) {
         }
         AbilityPlate_Show(((s32 *)(self + side * 0x64 + 0x346C))[row], e->type, (u8)e->val, flag, e->flag);
         if (side == 1 && row == 2) {
-            memcpy(self + 0x2F40, e, 0xC);
+            memcpy(((AbilitySearchMenu *)self)->obj2F40, e, 0xC);
             AbilityPlate_Show(W55471C(0x35A0), e->type, (u8)e->val, flag, e->flag);
         } else if (side == 3 && row == 2) {
-            memcpy(self + 0x2CE8, e, 0xC);
+            memcpy(((AbilitySearchMenu *)self)->obj2CE8, e, 0xC);
             AbilityPlate_Show(W55471C(0x34D8), e->type, (u8)e->val, flag, e->flag);
         }
         AbilitySearchMenu_RefreshFilterButtons(self);
@@ -519,7 +520,7 @@ extern "C" void AbilitySearchMenu_RemoveAbilityFilter(u8 *arg0) {
     u8 *row; u8 *p;
     s32 c;
     s32 a = (s32)PageArrows_GetIndex(((AbilitySearchMenu *)arg0)->unk3270);
-    register unsigned b = ListCursor_GetIndex(arg0 + 0x31f0);
+    register unsigned b = ListCursor_GetIndex(((AbilitySearchMenu *)arg0)->obj31F0);
     s32 *tbl;
     c = AbilitySearchMenu_IsGradedAbility((s32)arg0, a, b);
     tbl = lbl_1_data_147224[a];
@@ -529,7 +530,7 @@ extern "C" void AbilitySearchMenu_RemoveAbilityFilter(u8 *arg0) {
         p[0x2bac] = 1;
         *(s32 *)(p + 0x2ba8) = 0;
         *(s32 *)(p + 0x2ba4) = tbl[b];
-        AbilityPlate_Show(*(s32 *)(arg0 + a * 0x64 + 0x346c + b * 4), *(s32 *)(p + 0x2ba4), (u8)*(s32 *)(p + 0x2ba8), c, p[0x2bac]);
+        AbilityPlate_Show(*(s32 *)(((AbilitySearchMenu *)arg0)->obj346C + a * 0x64 + b * 4), *(s32 *)(p + 0x2ba4), (u8)*(s32 *)(p + 0x2ba8), c, p[0x2bac]);
         AbilitySearchMenu_RefreshFilterButtons(arg0);
     }
 }
@@ -537,14 +538,14 @@ extern "C" void AbilitySearchMenu_RemoveAbilityFilter(u8 *arg0) {
 extern "C" s32 AbilitySearchMenu_IsGradedAbility(s32 arg0, s32 arg1, s32 arg2);
 /* Moves the cursor to a usable ability when the group changes. */
 extern "C" void AbilitySearchMenu_KeepAbilityCursorInRange(u8 *self, s32 arg1) {
-    s32 n = ListCursor_GetIndex(self + 0x31F0);
+    s32 n = ListCursor_GetIndex(((AbilitySearchMenu *)self)->obj31F0);
     void *p = (void *)PageArrows_GetIndex(((AbilitySearchMenu *)self)->unk3270);
-    if (AbilitySearchMenu_IsGradedAbility((s32)self, (s32)p, n) != 0 && ListCursor_GetIndex(self + 0x31F0) % 5 == 4) {
+    if (AbilitySearchMenu_IsGradedAbility((s32)self, (s32)p, n) != 0 && ListCursor_GetIndex((u8 *)&((AbilitySearchMenu *)self)->vtable + OFFSET_OF(AbilitySearchMenu, obj31F0)) % 5 == 4) {
         if ((u32)arg1 <= 2) {
-            ListCursor_SetIndex(self + 0x31F0, ListCursor_GetIndex(self + 0x31F0) - 1);
+            ListCursor_SetIndex(self + OFFSET_OF(AbilitySearchMenu, obj31F0), ListCursor_GetIndex(self + OFFSET_OF(AbilitySearchMenu, obj31F0)) - 1);
         }
         if (arg1 == 3) {
-            ListCursor_SetIndex(self + 0x31F0, ListCursor_GetIndex(self + 0x31F0) - 4);
+            ListCursor_SetIndex(self + OFFSET_OF(AbilitySearchMenu, obj31F0), ListCursor_GetIndex(self + OFFSET_OF(AbilitySearchMenu, obj31F0)) - 4);
         }
     }
 }
@@ -629,7 +630,7 @@ void AbilitySearchMenu_RefreshFilterButtons(void *self) {
             }
         }
     }
-    Menu_SetButtonDisabled((void *)(*(s32 *)((u8 *)self + 0x326C)), ok);
+    Menu_SetButtonDisabled((void *)(((s32)((AbilitySearchMenu *)self)->unk326C)), ok);
 }
 
 #pragma use_lmw_stmw on
@@ -640,8 +641,8 @@ void AbilitySearchMenu_ResetAbilityFilters(u8 *arg0) {
     u8 *a;
     u8 *b;
     s32 i, j;
-    PlayerSearch_ResetAbilityFilterTable(arg0 + 0x2BA4);
-    q = arg0 + 0x2BA4;
+    PlayerSearch_ResetAbilityFilterTable(((AbilitySearchMenu *)arg0)->obj2BA4);
+    q = (u8 *)&((AbilitySearchMenu *)arg0)->vtable + OFFSET_OF(AbilitySearchMenu, obj2BA4);
     r = arg0;
     for (i = 0; i < 5; i++) {
         a = q;
@@ -657,7 +658,7 @@ void AbilitySearchMenu_ResetAbilityFilters(u8 *arg0) {
         q += 0x12C;
         r += 0x64;
     }
-    Menu_SetButtonDisabled((void *)(*(s32 *)(arg0 + 0x326C)), 1);
+    Menu_SetButtonDisabled((void *)(((s32)((AbilitySearchMenu *)arg0)->unk326C)), 1);
 }
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes off
@@ -674,26 +675,26 @@ void AbilitySearchMenu_RefreshAbilityCursor(void * self_, s32 flag) {
     void *o;
     s32 n;
     if (flag) {
-        n = ListCursor_GetIndex(self + 0x3184);
-        ((void (*)(void *, s32))CursorFrame_SetSizeKind)(*(void **)(self + 0x3660), 6);
-        ((s32 (*)())Pane_SetPos)(*(void **)(self + 0x3660), ((s32 (*)())Pane_GetPos)(*(void **)(self + 0x3268 + n * 4)));
+        n = ListCursor_GetIndex(((AbilitySearchMenu *)self)->obj3184);
+        ((void (*)(void *, s32))CursorFrame_SetSizeKind)(((AbilitySearchMenu *)self)->unk3660, 6);
+        ((s32 (*)())Pane_SetPos)(((AbilitySearchMenu *)self)->unk3660, ((s32 (*)())Pane_GetPos)(((AbilitySearchMenu *)self)->unk3268[n]));
         AbilitySearchMenu_SetFilterStep(self, 0);
-        ((s32 (*)())HelpBox_SetText)(*(void **)(self + 0x3274), (s32)((s32 (*)())Text_GetSeasonText)(0x1E, n));
+        ((s32 (*)())HelpBox_SetText)(((AbilitySearchMenu *)self)->unk3274, (s32)((s32 (*)())Text_GetSeasonText)(0x1E, n));
     } else {
         V554EE8 v;
 
-        n = ListCursor_GetIndex(self + 0x31F0) * 0xC;
-        { u8 *q = self + (s32)PageArrows_GetIndex(*(void **)(self + 0x3270)) * 0x12C; v = *(V554EE8 *)(q + n + 0x2BA4); }
-        n = ListCursor_GetIndex(self + 0x31F0) * 4;
-        { u8 *q = self + (s32)PageArrows_GetIndex(*(void **)(self + 0x3270)) * 0x64; o = *(void **)(q + n + 0x346C); }
+        n = ListCursor_GetIndex(((AbilitySearchMenu *)self)->obj31F0) * 0xC;
+        { u8 *q = (u8 *)&((AbilitySearchMenu *)self)->vtable + (s32)PageArrows_GetIndex(((AbilitySearchMenu *)self)->unk3270) * 0x12C; v = *(V554EE8 *)(q + n + 0x2BA4); }
+        n = ListCursor_GetIndex((u8 *)&((AbilitySearchMenu *)self)->vtable + OFFSET_OF(AbilitySearchMenu, obj31F0)) * 4;
+        { u8 *q = (u8 *)&((AbilitySearchMenu *)self)->vtable + (s32)PageArrows_GetIndex(((AbilitySearchMenu *)self)->unk3270) * 0x64; o = *(void **)(q + n + 0x346C); }
         if (v.a) {
-            ((s32 (*)())HelpBox_SetText)(*(void **)(self + 0x3274), ((s32 (*)(s32, u8))Text_GetAbilityHelp)(v.a, (u8)v.b));
+            ((s32 (*)())HelpBox_SetText)(((AbilitySearchMenu *)self)->unk3274, ((s32 (*)(s32, u8))Text_GetAbilityHelp)(v.a, (u8)v.b));
         } else {
             C554EE8 c = none554EE8;
-            ((s32 (*)())HelpBox_SetText)(*(void **)(self + 0x3274), (s32)&c);
+            ((s32 (*)())HelpBox_SetText)(((AbilitySearchMenu *)self)->unk3274, (s32)&c);
         }
-        ((void (*)(void *, s32, s32))CursorFrame_FitPicture)(*(void **)(self + 0x3660), ((s32 (*)(void *))AbilityPlate_GetNamePicture)(o), 1);
-        ((s32 (*)())Pane_SetPos)(*(void **)(self + 0x3660), ((s32 (*)())Pane_GetPos)(o));
+        ((void (*)(void *, s32, s32))CursorFrame_FitPicture)(((AbilitySearchMenu *)self)->unk3660, ((s32 (*)(void *))AbilityPlate_GetNamePicture)(o), 1);
+        ((s32 (*)())Pane_SetPos)(((AbilitySearchMenu *)self)->unk3660, ((s32 (*)())Pane_GetPos)(o));
         AbilitySearchMenu_SetFilterStep(self, 1);
     }
 }

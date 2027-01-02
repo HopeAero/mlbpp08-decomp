@@ -1,5 +1,7 @@
 /* MonthlyAwardDisplay, SeasonAnimatedBanner and AwardEntry. Code from 0x579C54 to 0x57B474 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/match_display_counter_data.h"
+#include "game/league/award_entry_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
@@ -21,7 +23,10 @@
 
 /* Monthly Award Display: 0x100 bytes. */
 typedef struct MonthlyAwardDisplay {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x23];
+    /* 0027 */ u8 unk27;
+    /* 0028 */ u8 pad28[0xB4];
     /* 00DC */ void *unkDC;
     /* 00E0 */ void *unkE0;
     /* 0E4 */ void *unkE4;
@@ -410,11 +415,11 @@ extern "C" void *MonthlyAwardDisplay_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 off;
         s32 i;
-        *(void **)arg0 = (void *)((u8 *)lbl_1_data_14B348);
+        ((MonthlyAwardDisplay *)arg0)->vtable = (void *)((u8 *)lbl_1_data_14B348);
         for (i = 0, off = 0; i < 4; i++, off += 4) {
-            if (*(VObjDel44E4D4 **)(arg0 + off + 0xEC)) {
-                delete *(VObjDel44E4D4 **)(arg0 + off + 0xEC);
-                *(VObjDel44E4D4 **)(arg0 + off + 0xEC) = 0;
+            if (*(VObjDel44E4D4 * *)((u8 *)&((MonthlyAwardDisplay *)arg0)->unkEC + off)) {
+                delete *(VObjDel44E4D4 **)((u8 *)&((MonthlyAwardDisplay *)arg0)->unkEC + off);
+                *(VObjDel44E4D4 * *)((u8 *)&((MonthlyAwardDisplay *)arg0)->unkEC + off) = 0;
             }
         }
         if (((VObjDel44E4D4 *)((MonthlyAwardDisplay *)arg0)->unkE8)) {
@@ -528,16 +533,20 @@ extern "C" void MonthlyAwardDisplay_HideUnavailableMonth(u8 *arg0, s32 arg1) {
     }
 }
 
+typedef struct WeeklyAwardDisplay {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ V57A1A4 *unkE0;
+} WeeklyAwardDisplay;
 #pragma cplusplus on
 /* Shows a weekly award winner and the award's week. */
 extern "C" s32 WeeklyAwardDisplay_ShowWinner(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 r = MonthlyAwardDisplay_DrawWinnerByRole(arg0, WeeklyAward_Get(arg1, arg2, arg3));
     if (r == 0 && arg2 == 1) {
-        (*(V57A1A4 **)(arg0 + 0xE0))->vf10(0);
+        (((WeeklyAwardDisplay *)arg0)->unkE0)->vf10(0);
     }
     s32 n = WeeklyAward_GetWeekNumber();
     if (arg1 >= n || n == 0x19) {
-        (*(V57A1A4 **)(arg0 + 0xE0))->vf10(0);
+        (((WeeklyAwardDisplay *)arg0)->unkE0)->vf10(0);
     }
     return r;
 }
@@ -587,7 +596,7 @@ extern "C" s32 MonthlyAwardDisplay_DrawWinnerByRole(void *a0, s32 a1) {
 
 /* Checks whether the award uses pitching figures. */
 extern "C" u32 MonthlyAwardDisplay_IsPitchingAward(u8 *arg0) {
-    return (arg0[0x27] >> 7) & 1;
+    return (((MonthlyAwardDisplay *)arg0)->unk27 >> 7) & 1;
 }
 
 extern "C" void NumberText_SetEra(void *, u16, s32);
@@ -762,66 +771,77 @@ extern "C" void *SeasonPlayerRecord_InitBlank(void *arg0) {
     return arg0;
 }
 
+typedef struct SeasonPlayerRecord {
+    /* 0000 */ u8 pad0[0x14];
+    /* 0014 */ u8 unk14;
+    /* 0015 */ u8 unk15;
+    /* 0016 */ u8 pad16[0x8];
+    /* 001E */ u16 unk1E;
+} SeasonPlayerRecord;
 /* Copies identity and appearance fields from the player table. */
 void SeasonPlayerRecord_LoadIdentity(void *arg0, void *arg1) {
     void *a = PlayerTable_GetById(arg1);
     memcpy(arg0, PlayerTable_GetSavedName(arg1), 0x14);
-    *(u8 *)((char *)arg0 + 0x14) = PackedPlayer_GetPlateBack(a);
-    *(u8 *)((char *)arg0 + 0x15) = PackedPlayer_GetOriginIcon(a);
+    ((SeasonPlayerRecord *)arg0)->unk14 = PackedPlayer_GetPlateBack(a);
+    ((SeasonPlayerRecord *)arg0)->unk15 = PackedPlayer_GetOriginIcon(a);
 }
 
 #pragma cplusplus reset
 void SeasonPlayerRecord_MarkCleared(u8 *arg0) {
-    arg0[0x15] = 2;
+    ((SeasonPlayerRecord *)arg0)->unk15 = 2;
 }
 
 int SeasonPlayerRecord_IsMarkedCleared(u8 *arg0) {
-    return arg0[0x15] == 2;
+    return ((SeasonPlayerRecord *)arg0)->unk15 == 2;
 }
 
 #pragma dont_inline on
 /* Prepares an entry with no team assigned. */
 void *AwardEntry_InitTeamEntry(void *arg0) {
     SeasonPlayerRecord_InitBlank(arg0);
-    *(s32 *)((u8 *)arg0 + 0x18) = 0x2C;
+    *(s32 *)&((AwardEntry *)arg0)->unk18 = 0x2C;
     return arg0;
 }
 
 /* Loads a player’s display name and team for the entry. */
 void AwardEntry_LoadPlayerAndTeam(void *arg0, void *arg1) {
-    *(void **)((u8 *)arg0 + 0x18) = Season_GetMode()->vf24(arg1);
+    *(void * *)&((AwardEntry *)arg0)->unk18 = Season_GetMode()->vf24(arg1);
     SeasonPlayerRecord_LoadIdentity(arg0, arg1);
 }
 
 /* Checks whether the entry belongs to a team. */
 s32 AwardEntry_HasTeam(void *arg0) {
-    return *(s32 *)((char *)arg0 + 0x18) != 0x2c;
+    return *(s32 *)&((AwardEntry *)arg0)->unk18 != 0x2c;
 }
 
 #pragma dont_inline on
 /* Prepares an empty player award entry. */
 void *AwardEntry_InitPlayerEntry(void *arg0) {
     AwardEntry_InitTeamEntry(arg0);
-    *(u16 *)((u8 *)arg0 + 0x1C) = 0;
-    *(u16 *)((u8 *)arg0 + 0x1E) = 0;
+    ((AwardEntry *)arg0)->unk1C = 0;
+    ((AwardEntry *)arg0)->unk1E = 0;
     return arg0;
 }
 
 #pragma dont_inline on
 /* Stores the player ID and populates the associated record. */
 void SeasonPlayerRecord_SetPlayerId(void *arg0, void *arg1) {
-    *(u16 *)((u8 *)arg0 + 0x1E) = (u16)arg1;
+    ((SeasonPlayerRecord *)arg0)->unk1E = (u16)arg1;
     AwardEntry_LoadPlayerAndTeam(arg0, (void *)(u16)arg1);
 }
+typedef struct SeasonAwardEntry {
+    /* 0000 */ u8 pad0[0x1E];
+    /* 001E */ u8 obj1E[0x4];
+} SeasonAwardEntry;
 /* Checks whether this award entry belongs to a given player. */
 s32 SeasonAwardEntry_IsForPlayer(void *arg0, s32 arg1) {
-    return *(u16 *)((u8 *)arg0 + 0x1E) == arg1;
+    return *(u16 *)((SeasonAwardEntry *)arg0)->obj1E == arg1;
 }
 
 /* Clears the player from the entry. */
 void AwardEntry_ClearPlayer(void *arg0) {
     SeasonPlayerRecord_MarkCleared(arg0);
-    *(u16 *)((u8 *)arg0 + 0x1E) = 0;
+    ((AwardEntry *)arg0)->unk1E = 0;
 }
 
 /* Prepares an award entry with its extra club fields cleared. */
@@ -838,7 +858,7 @@ void *AwardEntry_InitExtendedEntry(void *arg0) {
 #pragma cplusplus on
 /* Loads the extra club details alongside the player’s identity. */
 extern "C" void AwardEntry_LoadPlayerClubDetails(void *arg0, void *arg1) {
-    Season_GetMode()->vf34((u8 *)arg0 + 0x20, (u8 *)arg0 + 0x21, (u8 *)arg0 + 0x22);
+    Season_GetMode()->vf34((u8 *)&((AwardEntry *)arg0)->unk20, (u8 *)arg0 + 0x21, (u8 *)&((AwardEntry *)arg0)->unk22);
     SeasonPlayerRecord_SetPlayerId(arg0, arg1);
 }
 #pragma cplusplus reset
@@ -887,11 +907,14 @@ void fn_1_57ADC0(void *arg0) {
         lbl_1_data_14B4E8[*(s32 *)((u8 *)arg0 + 0xF4)]);
 }
 
+typedef struct SeasonAnimatedBanner {
+    /* 0000 */ void *vtable;
+} SeasonAnimatedBanner;
 #pragma dont_inline on
 /* Initializes the animated banner with its default phase. */
 void *SeasonAnimatedBanner_Create(void *arg0) {
     SeasonAnimatedPicture_Init(arg0);
-    *(void **)arg0 = ((u32 *)lbl_1_data_14B5A8);
+    ((SeasonAnimatedBanner *)arg0)->vtable = ((u32 *)lbl_1_data_14B5A8);
     *(struct Rod12 *)((u8 *)arg0 + 0xFC) = *(struct Rod12 *)((u32 *)lbl_1_data_14B560);
     return arg0;
 }
@@ -1023,12 +1046,12 @@ void SeasonAnimatedBanner_PlaceSelectedArtwork(void *arg0) {
 /* Initializes the counter with a zero value and a step of one. */
 void *MatchDisplayCounter_Init(void *arg0) {
     TimedValue_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14B608);
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 1;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, u8 *, 0x28) = 0;
+    ((MatchDisplayCounter *)arg0)->vtable = ((u8 *)lbl_1_data_14B608);
+    ((MatchDisplayCounter *)arg0)->unk18 = 0;
+    ((MatchDisplayCounter *)arg0)->unk1C = 0;
+    ((MatchDisplayCounter *)arg0)->unk20 = 1;
+    ((MatchDisplayCounter *)arg0)->unk24 = 0;
+    ((MatchDisplayCounter *)arg0)->unk28 = 0;
     return arg0;
 }
 #pragma dont_inline reset
@@ -1065,13 +1088,13 @@ void fn_1_57B45C(void) {
 
 /* Stores the range and step used by the match display counter. */
 void MatchDisplayCounter_SetColors(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x20) = arg2;
+    ((MatchDisplayCounter *)arg0)->unk1C = arg1;
+    ((MatchDisplayCounter *)arg0)->unk20 = arg2;
 }
 
 void MatchDisplayCounter_SetNumberText(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+    ((MatchDisplayCounter *)arg0)->unk18 = arg1;
 }
 
 extern s32 PlayerPlate_ShowPackedPlayer(u8 *);

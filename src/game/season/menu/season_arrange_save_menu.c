@@ -1,5 +1,11 @@
 /* SeasonArrangeSaveMenu, SeasonAwardEntry and YesNoWindowHolder. Code from 0x63FD30 to 0x640C70 of ovl_main. */
 #include "common.h"
+#include "game/season/l62_ad5_c_data.h"
+#include "game/season/set_level_data.h"
+#include "game/season/find_slot_data.h"
+#include "game/roster/offset_of.h"
+#include "game/season/l612_a14_data.h"
+#include "game/roster/player_stats.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -156,9 +162,9 @@ extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
-    *(void **)p = lbl_1_data_155190;
-    *(s32 *)((u8 *)p + 0xDC) = 0;
-    *(s32 *)((u8 *)p + 0xE0) = 0;
+    ((L612A14 *)p)->vtable = lbl_1_data_155190;
+    ((L612A14 *)p)->unkDC = 0;
+    ((L612A14 *)p)->unkE0 = 0;
     return p;
 }
 extern void MenuButtonHolder_Init(s32 *, s32);
@@ -249,7 +255,7 @@ static inline u32 get60FB_rec2C(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x2C / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saveChances;
 }
 
 static inline u32 get60FB_rec28(s32 arg0) {
@@ -257,7 +263,7 @@ static inline u32 get60FB_rec28(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x28 / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saves;
 }
 
 #pragma dont_inline on
@@ -408,14 +414,14 @@ void BracketLine_SetLastStretch(void *, s32);
 static inline s32 FindSlot_612178(u8 *self, s32 chara) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (BracketLine_IsTeam(*(void **)(self + i * 4 + 0x38), chara) != 0) {
+        if (BracketLine_IsTeam(((FindSlot *)self)->unk38[i], chara) != 0) {
             return i;
         }
     }
     return 0;
 }
 static inline void SetLevel_612178(u8 *self, s32 chara, s32 level) {
-    BracketLine_SetLastStretch(*(void **)(self + FindSlot_612178(self, chara) * 4 + 0x38), level);
+    BracketLine_SetLastStretch(((SetLevel *)self)->unk38[FindSlot_612178(self, chara)], level);
 }
 #pragma cplusplus on
 static inline void CallVf20_612178(void *obj, s32 v) {
@@ -1387,7 +1393,7 @@ extern "C" void Window_AddPicture(void *, s32, s32, s32, s32);
 static inline L62AD5C_Rec *L62AD5C_GetRec(void *base, s32 row, s32 slot) {
     u8 *p = (u8 *)base + row * 0x100;
     p += slot * 0x10;
-    return (L62AD5C_Rec *)(p + 0x27D0);
+    return (L62AD5C_Rec *)((L62AD5C *)p)->obj27D0;
 }
 
 #pragma function_align 4
@@ -1698,7 +1704,8 @@ extern s32 Arrange_GetTeam(s32);
 const u32 resources63F[4] = { FILE_season_arrange_team_save, FILE_env_arrange_teamflag, 0, 0 };
 
 typedef struct SeasonArrangeSaveMenu {
-    /* 0000 */ u8 pad0[0x2BA4];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2BA0];
     /* 2BA4 */ void *unk2BA4;
     /* 2BA8 */ u8 obj2BA8[0x4];
     /* 2BAC */ u8 obj2BAC[0x4];
@@ -1712,7 +1719,7 @@ typedef struct SeasonArrangeSaveMenu {
 /* Prepares the screen for saving a team to Arrange. */
 void *SeasonArrangeSaveMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_156B40);
+    ((SeasonArrangeSaveMenu *)arg0)->vtable = ((u8 *)lbl_1_data_156B40);
     *(L63F_Trip *)((u8 *)arg0 + 0x2B98) = *(L63F_Trip *)((u8 *)lbl_1_data_156AF8);
     CursorFrameHolder_Init(((SeasonArrangeSaveMenu *)arg0)->obj2BA8, 0);
     MenuButtonHolder_Init((s32 *)(((SeasonArrangeSaveMenu *)arg0)->obj2BAC), 0);
@@ -1874,13 +1881,13 @@ extern "C" void SeasonArrangeSaveMenu_HandleSaveMenuInput(u8 *arg0) {
         } else {
             ((SeasonArrangeSaveMenu *)arg0)->unk2BC0 = 0xD4;
         }
-        SeasonScreen_GoToScene(arg0, *(s32 *)(arg0 + 0x2BC0), 1);
+        SeasonScreen_GoToScene(arg0, *(s32 *)((u8 *)&((SeasonArrangeSaveMenu *)arg0)->vtable + OFFSET_OF(SeasonArrangeSaveMenu, unk2BC0)), 1);
     } else if (Input_IsCancelPressed(0) != 0) {
         SeasonScreen_FinishWithSound(arg0, 0, 1);
     } else if (Input_IsDownPressed(0) != 0) {
         L640_Virt *o;
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        o = (L640_Virt *)CursorFrameHolder_Access(arg0 + 0x2BA8);
+        o = (L640_Virt *)CursorFrameHolder_Access(((SeasonArrangeSaveMenu *)arg0)->obj2BA8);
         o->v2(0);
         fn_1_244AE8(((SeasonArrangeSaveMenu *)arg0)->unk2BA4, 1);
         *(L640_Tri *)(arg0 + 0x2B98) = *(L640_Tri *)((u8 *)lbl_1_data_156B10);

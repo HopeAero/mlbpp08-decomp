@@ -1,5 +1,9 @@
 /* StadiumSelectMenu, MatchOptions and SaveScreen. Code from 0x75CF34 to 0x75E9FC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/match/game_state.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -408,8 +412,8 @@ static inline void Obj758954_ClearSide(Obj758954 *self, u32 i) {
 static inline void Obj758954_SetupSide(Obj758954 *self, u32 i) {
     self->f2A32[i] = 0;
     self->f2A30[i] = 0;
-    if (gGameState[i + 0x1A] < 4) {
-        self->f294C[i] = gGameState[i + 0x1A];
+    if (((GameState *)gGameState)->optionPresets[i] < 4) {
+        self->f294C[i] = ((GameState *)gGameState)->optionPresets[i];
     } else {
         self->f294C[i] = 1;
     }
@@ -563,41 +567,51 @@ extern void fn_1_14348(void);
 extern void fn_1_17308(void *);
 const s32 lbl_1_rodata_4D448[3] = { FILE_env_font2, FILE_env_stadium_menu, 0 };
 
+/* 0x3090 bytes */
 typedef struct StadiumSelectMenu {
-    /* 0000 */ u8 pad0[0x2938];
+    /* 0000 */ MenuScreen menu;
     /* 2938 */ s32 unk2938;
     /* 293C */ s32 unk293C;
-    /* 2940 */ u8 pad2940[0x2C];
-    /* 296C */ u8 obj296C[0xAC];
+    /* 2940 */ u8 unk2940;
+    /* 2941 */ u8 pad2941[0x1];
+    /* 2942 */ u8 unk2942[0xD6];
     /* 2A18 */ void *unk2A18;
     /* 2A1C */ void *unk2A1C;
     /* 2A20 */ void *unk2A20;
     /* 2A24 */ u8 pad2A24[0x8];
     /* 2A2C */ void *unk2A2C;
-    /* 2A30 */ u8 obj2A30[0x100];
+    /* 2A30 */ Picture picture2A30;
+    /* 2B24 */ u8 pad2B24[0xC];
     /* 2B30 */ void *unk2B30;
     /* 2B34 */ void *unk2B34;
     /* 2B38 */ u8 pad2B38[0x8];
-    /* 2B40 */ u8 obj2B40[0x100];
+    /* 2B40 */ Picture picture2B40;
+    /* 2C34 */ u8 pad2C34[0xC];
     /* 2C40 */ void *unk2C40;
     /* 2C44 */ u8 pad2C44[0xC];
-    /* 2C50 */ u8 obj2C50[0x100];
+    /* 2C50 */ Picture picture2C50;
+    /* 2D44 */ u8 pad2D44[0xC];
     /* 2D50 */ void *unk2D50;
     /* 2D54 */ void *unk2D54;
     /* 2D58 */ void *unk2D58;
     /* 2D5C */ void *unk2D5C;
     /* 2D60 */ void *unk2D60;
     /* 2D64 */ u8 pad2D64[0xC];
-    /* 2D70 */ u8 obj2D70[0x100];
-    /* 2E70 */ u8 obj2E70[0xE0];
+    /* 2D70 */ Picture picture2D70;
+    /* 2E64 */ u8 pad2E64[0xC];
+    /* 2E70 */ Pane pane;
+    /* 2F4C */ u8 pad2F4C[0x4];
     /* 2F50 */ void *unk2F50;
     /* 2F54 */ u8 pad2F54[0xC];
-    /* 2F60 */ u8 obj2F60[0x100];
+    /* 2F60 */ Picture picture2F60;
+    /* 3054 */ u8 pad3054[0xC];
     /* 3060 */ void *unk3060;
     /* 3064 */ void *unk3064;
-    /* 3068 */ u8 pad3068[0x4];
-    /* 306C */ u8 obj306C[0x4];
+    /* 3068 */ u8 unk3068;
+    /* 306C */ SlideGroup slides;
+    /* 3088 */ u8 pad3088[0x8];
 } StadiumSelectMenu;
+
 void *StadiumSelectMenu_Create(void *s_) {
     void StadiumSelectMenu_GetListedTeam(void);
     s32 Team_GetHomeStadium(s32);
@@ -620,15 +634,15 @@ void *StadiumSelectMenu_Create(void *s_) {
     o->x2a18 = 0;
     o->x2a1c = 0;
     o->x2a20 = 0;
-    ((void (*)(void *))Picture_Create)(((StadiumSelectMenu *)o)->obj2A30);
-    ((void (*)(void *))Picture_Create)(((StadiumSelectMenu *)o)->obj2B40);
+    ((void (*)(void *))Picture_Create)(&((StadiumSelectMenu *)o)->picture2A30);
+    ((void (*)(void *))Picture_Create)(&((StadiumSelectMenu *)o)->picture2B40);
     o->x2c40 = 0;
-    ((void (*)(void *))Picture_Create)(((StadiumSelectMenu *)o)->obj2C50);
-    ((void (*)(void *))Picture_Create)(((StadiumSelectMenu *)o)->obj2D70);
-    Pane_Create(((StadiumSelectMenu *)o)->obj2E70);
-    ((void (*)(void *))Picture_Create)(((StadiumSelectMenu *)o)->obj2F60);
+    ((void (*)(void *))Picture_Create)(&((StadiumSelectMenu *)o)->picture2C50);
+    ((void (*)(void *))Picture_Create)(&((StadiumSelectMenu *)o)->picture2D70);
+    Pane_Create(&((StadiumSelectMenu *)o)->pane);
+    ((void (*)(void *))Picture_Create)(&((StadiumSelectMenu *)o)->picture2F60);
     o->x3068 = 0;
-    SlideGroup_Create(((StadiumSelectMenu *)o)->obj306C);
+    SlideGroup_Create(&((StadiumSelectMenu *)o)->slides);
     for (i = 0; i < 38; i++) {
         o->flags[i] = 0;
         o->list[i] = 0;
@@ -638,7 +652,7 @@ void *StadiumSelectMenu_Create(void *s_) {
     }
     n = 0;
     for (i = 0; i < 0x1e; i++, n++) {
-        *(s32 *)((u32)o + n * 4 + 0x296C) = ((s32 (*)(s32))Team_GetHomeStadium)(((s32 (*)(void *, s32))StadiumSelectMenu_GetListedTeam)(o, i));
+        *(s32 *)((u32)o + n * 4 + OFFSET_OF(StadiumSelectMenu, unk2942[42])) = ((s32 (*)(s32))Team_GetHomeStadium)(((s32 (*)(void *, s32))StadiumSelectMenu_GetListedTeam)(o, i));
     }
     if (Save_IsUnlocked(0x2e) != 0 || (s32)gGameState[0x1f] == 0x1f) {
         o->list[n] = 0x1f;
@@ -671,7 +685,7 @@ void *StadiumSelectMenu_Create(void *s_) {
     o->count = n;
     o->x2938 = o->list[0];
     for (j = 0; j < o->count; j++) {
-        if (*(s32 *)((u32)o + j * 4 + 0x296C) == ((s32 (*)())Match_GetStadium)()) {
+        if (*(s32 *)((u32)o + j * 4 + OFFSET_OF(StadiumSelectMenu, unk2942[42])) == ((s32 (*)())Match_GetStadium)()) {
             o->x2938 = j;
         }
     }
@@ -728,10 +742,10 @@ extern "C" void *StadiumSelectMenu_Destroy(void *arg0, s32 arg1) {
             ((StadiumSelectMenu *)self)->unk2C40 = 0;
         }
         for (i = 0, off = 0; i < 5; i++, off += 4) {
-            obj = *(VDelObj75CB **)(self + off + 0x2D50);
+            obj = *(VDelObj75CB **)(self + off + OFFSET_OF(StadiumSelectMenu, unk2D50));
             if (obj != 0) {
                 if (obj != 0) obj->vf08(1);
-                *(VDelObj75CB **)(self + (s32)off + 0x2D50) = 0;
+                *(VDelObj75CB **)(self + (s32)off + OFFSET_OF(StadiumSelectMenu, unk2D50)) = 0;
             }
         }
         obj = ((VDelObj75CB *)((StadiumSelectMenu *)self)->unk2F50);
@@ -749,13 +763,13 @@ extern "C" void *StadiumSelectMenu_Destroy(void *arg0, s32 arg1) {
             if (obj != 0) obj->vf08(1);
             ((StadiumSelectMenu *)self)->unk3064 = 0;
         }
-        SlideGroup_Destroy(((StadiumSelectMenu *)self)->obj306C, -1);
-        Picture_Destroy(((StadiumSelectMenu *)self)->obj2F60, -1);
-        Pane_Destroy(((StadiumSelectMenu *)self)->obj2E70, -1);
-        Picture_Destroy(((StadiumSelectMenu *)self)->obj2D70, -1);
-        Picture_Destroy(((StadiumSelectMenu *)self)->obj2C50, -1);
-        Picture_Destroy(((StadiumSelectMenu *)self)->obj2B40, -1);
-        Picture_Destroy(((StadiumSelectMenu *)self)->obj2A30, -1);
+        SlideGroup_Destroy(&((StadiumSelectMenu *)self)->slides, -1);
+        Picture_Destroy(&((StadiumSelectMenu *)self)->picture2F60, -1);
+        Pane_Destroy(&((StadiumSelectMenu *)self)->pane, -1);
+        Picture_Destroy(&((StadiumSelectMenu *)self)->picture2D70, -1);
+        Picture_Destroy(&((StadiumSelectMenu *)self)->picture2C50, -1);
+        Picture_Destroy(&((StadiumSelectMenu *)self)->picture2B40, -1);
+        Picture_Destroy(&((StadiumSelectMenu *)self)->picture2A30, -1);
         MenuScreen_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
     }
@@ -767,7 +781,7 @@ extern "C" void *StadiumSelectMenu_Destroy(void *arg0, s32 arg1) {
 void StadiumSelectMenu_LoadFiles(u8 *arg0) {
     extern void StadiumSelectMenu_ShowStadium(void *, s32, s32);
     Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_4D448), 1);
-    StadiumSelectMenu_ShowStadium(arg0, ((s32 *)(((StadiumSelectMenu *)arg0)->obj296C))[((StadiumSelectMenu *)arg0)->unk2938], 1);
+    StadiumSelectMenu_ShowStadium(arg0, ((s32 *)(((StadiumSelectMenu *)arg0)->unk2942 + 42))[((StadiumSelectMenu *)arg0)->unk2938], 1);
     Screen_SetState(arg0, 2);
 }
 
@@ -829,9 +843,9 @@ extern "C" void StadiumSelectMenu_Update(void *arg0) {
     s32 changed;
     Screen_Update(self);
     changed = 0;
-    SlideGroup_Update(((StadiumSelectMenu *)self)->obj306C);
-    if (SlideGroup_IsOver(self + 0x306C) != 0 && self[0x3068] == 0) {
-        ((Pane75AEF4 *)(((StadiumSelectMenu *)self)->obj2E70))->vf10(0);
+    SlideGroup_Update(&((StadiumSelectMenu *)self)->slides);
+    if (SlideGroup_IsOver(self + OFFSET_OF(StadiumSelectMenu, slides)) != 0 && ((StadiumSelectMenu *)self)->unk3068 == 0) {
+        ((Pane75AEF4 *)(&((StadiumSelectMenu *)self)->pane))->vf10(0);
     }
     if (o->t2a08 != 0) {
         if (o->t2a0a == 0) {
@@ -855,7 +869,7 @@ extern "C" void StadiumSelectMenu_Update(void *arg0) {
         } else {
             o->t2a0a--;
         }
-    } else if (SlideGroup_IsOver(self + 0x306C) != 0) {
+    } else if (SlideGroup_IsOver(self + OFFSET_OF(StadiumSelectMenu, slides)) != 0) {
         if (Input_IsRightPressed(0) != 0 || Input_IsNextTabPressed(0) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x100C);
             changed = 1;
@@ -875,23 +889,23 @@ extern "C" void StadiumSelectMenu_Update(void *arg0) {
         } else if (Input_IsDeletePressed(0) != 0 && o->sel < 0x1E) {
             if (Input_GetControllerType(0) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1004);
-                *(bool *)(self + 0x3068) = self[0x3068] ^ 1;
-                ((Pane75AEF4 *)(((StadiumSelectMenu *)self)->obj2E70))->vf10(1);
-                if (self[0x3068] != 0) {
-                    SlideGroup_StartAll(self + 0x306C, 1, 3, 0, 5);
+                *(bool *)&((StadiumSelectMenu *)self)->unk3068 = ((StadiumSelectMenu *)self)->unk3068 ^ 1;
+                ((Pane75AEF4 *)(&((StadiumSelectMenu *)self)->pane))->vf10(1);
+                if (((StadiumSelectMenu *)self)->unk3068 != 0) {
+                    SlideGroup_StartAll(self + OFFSET_OF(StadiumSelectMenu, slides), 1, 3, 0, 5);
                 } else {
-                    SlideGroup_StartAll(self + 0x306C, 2, 3, 0, 5);
+                    SlideGroup_StartAll(self + OFFSET_OF(StadiumSelectMenu, slides), 2, 3, 0, 5);
                 }
             }
         } else if (fn_1_79E94(0) != 0 && o->sel < 0x1E) {
             if (Input_GetControllerType(0) == 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1004);
-                *(bool *)(self + 0x3068) = self[0x3068] ^ 1;
-                ((Pane75AEF4 *)(((StadiumSelectMenu *)self)->obj2E70))->vf10(1);
-                if (self[0x3068] != 0) {
-                    SlideGroup_StartAll(self + 0x306C, 1, 3, 0, 5);
+                *(bool *)&((StadiumSelectMenu *)self)->unk3068 = ((StadiumSelectMenu *)self)->unk3068 ^ 1;
+                ((Pane75AEF4 *)(&((StadiumSelectMenu *)self)->pane))->vf10(1);
+                if (((StadiumSelectMenu *)self)->unk3068 != 0) {
+                    SlideGroup_StartAll(self + OFFSET_OF(StadiumSelectMenu, slides), 1, 3, 0, 5);
                 } else {
-                    SlideGroup_StartAll(self + 0x306C, 2, 3, 0, 5);
+                    SlideGroup_StartAll(self + OFFSET_OF(StadiumSelectMenu, slides), 2, 3, 0, 5);
                 }
             }
         } else if (Input_IsMinusPressed(0) != 0) {
@@ -907,10 +921,10 @@ extern "C" void StadiumSelectMenu_Update(void *arg0) {
         o->p2a24 = FileData_LoadTexture(FILE_env_stadium_menu, lbl_1_data_169410[id]);
         o->p2a28 = FileData_LoadPalette(FILE_env_stadium_menu, s_sub75[o->tbl[o->sel]]);
         if (Stadium_GetDimensionKind(id) == 2) {
-            ((Pane75AEF4 *)(((StadiumSelectMenu *)self)->obj2D70))->vf10(0);
+            ((Pane75AEF4 *)(&((StadiumSelectMenu *)self)->picture2D70))->vf10(0);
         } else {
-            Picture_Load(((StadiumSelectMenu *)self)->obj2D70, FILE_env_stadium_menu, (s32)s_frm75[Stadium_GetDimensionKind(id)]);
-            ((Pane75AEF4 *)(self + 0x2D70))->vf10(1);
+            Picture_Load(&((StadiumSelectMenu *)self)->picture2D70, FILE_env_stadium_menu, (s32)s_frm75[Stadium_GetDimensionKind(id)]);
+            ((Pane75AEF4 *)(self + OFFSET_OF(StadiumSelectMenu, picture2D70)))->vf10(1);
         }
             NumberText_SetValue(((StadiumSelectMenu *)self)->unk2D50, (u16)Stadium_GetLeftFieldDistance(id, 1), 1, 0);
             NumberText_SetValue(((StadiumSelectMenu *)self)->unk2D54, (u16)Stadium_GetLeftCenterDistance(id, 1), 1, 0);
@@ -919,12 +933,12 @@ extern "C" void StadiumSelectMenu_Update(void *arg0) {
             NumberText_SetValue(((StadiumSelectMenu *)self)->unk2D60, (u16)Stadium_GetRightFieldDistance(id, 1), 1, 0);
         if (o->sel < 0x1E) {
             s32 k;
-            ((Pane75AEF4 *)(((StadiumSelectMenu *)self)->obj2E70))->vf10(1);
+            ((Pane75AEF4 *)(&((StadiumSelectMenu *)self)->pane))->vf10(1);
             k = id - 1;
             (((Pane75AEF4 *)((StadiumSelectMenu *)self)->unk3060))->vf40(Text_GetMatchSetupText(s_pair75[k][0]));
             (((Pane75AEF4 *)((StadiumSelectMenu *)self)->unk3064))->vf40(Text_GetMatchSetupText(s_pair75[k][1]));
         } else {
-            ((Pane75AEF4 *)(((StadiumSelectMenu *)self)->obj2E70))->vf10(0);
+            ((Pane75AEF4 *)(&((StadiumSelectMenu *)self)->pane))->vf10(0);
         }
     }
     if (o->n2a04 < 0x24) {
@@ -937,7 +951,7 @@ extern "C" void StadiumSelectMenu_Update(void *arg0) {
                     void *m = Scene_GetManager();
                     s32 k = o->n2a04 + 1;
                     Scene_AddFile(m, lbl_1_data_169358[k]);
-                    ((bool *)self)[o->n2a04 + 0x2942] = true;
+                    ((StadiumSelectMenu *)self)->unk2942[o->n2a04] = true;
                     break;
                 }
             }
@@ -954,17 +968,17 @@ extern "C" void StadiumSelectMenu_StoreStadium(u8 *arg0) {
     fn_1_14334(arg0);
     if (((VObjC4 *)arg0)->vfC4() != 0x1A1) {
         u8 id;
-        gGameState[0x1F] = ((s32 *)(((StadiumSelectMenu *)arg0)->obj296C))[((StadiumSelectMenu *)arg0)->unk2938];
-        ((MatchState *)gMatch)->unk4 = gGameState[0x1F];
-        id = *(u16 *)(gGameState + 4) == 0 ? gGameState[0x14] : gGameState[0x13];
+        ((GameState *)gGameState)->stadium = ((s32 *)(((StadiumSelectMenu *)arg0)->unk2942 + 42))[((StadiumSelectMenu *)arg0)->unk2938];
+        ((MatchState *)gMatch)->unk4 = ((GameState *)gGameState)->stadium;
+        id = ((GameState *)gGameState)->firstTeamHome == 0 ? ((GameState *)gGameState)->teams[1] : ((GameState *)gGameState)->teams[0];
         if (Team_GetMlbLeague(id) == 0) {
-            gGameState[0x10] = 1;
+            ((GameState *)gGameState)->hasDesignatedHitter = 1;
         } else if (Team_GetMlbLeague(id) == 1) {
-            gGameState[0x10] = 0;
+            ((GameState *)gGameState)->hasDesignatedHitter = 0;
         } else {
-            gGameState[0x10] = 1;
+            ((GameState *)gGameState)->hasDesignatedHitter = 1;
         }
-        gGameState[0x12] = 0;
+        ((GameState *)gGameState)->night = 0;
     }
     Scene_GetManager();
     fn_1_DA8C8();
@@ -1016,18 +1030,18 @@ extern "C" void StadiumSelectMenu_BuildParts(void *arg0) {
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(o->p2a1c, p[0], p[1]);
     o->p2a20 = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(o->p2a20, FILE_env_stadium_menu, 0x40001798);
-    Screen_AttachNode(((StadiumSelectMenu *)o)->obj2B40, (void *)Screen_GetLayer(o, 5));
-    Pane_SetRoot(((StadiumSelectMenu *)o)->obj2B40, 0);
-    Picture_SetData(((StadiumSelectMenu *)o)->obj2B40, SurfBuilder_Build(o->p2a20, 1));
+    Screen_AttachNode(&((StadiumSelectMenu *)o)->picture2B40, (void *)Screen_GetLayer(o, 5));
+    Pane_SetRoot(&((StadiumSelectMenu *)o)->picture2B40, 0);
+    Picture_SetData(&((StadiumSelectMenu *)o)->picture2B40, SurfBuilder_Build(o->p2a20, 1));
     o->p2a24 = FileData_LoadTexture(FILE_env_stadium_menu, lbl_1_data_169410[o->tbl[o->sel]]);
     o->p2a28 = FileData_LoadPalette(FILE_env_stadium_menu, s_sub75[o->tbl[o->sel]]);
     o->p2a2c = Surf_Create(1, &o->p2a24, 1, &o->p2a28, 1);
     Picture_SetPieceArea(o->p2a2c, 0, 0, 0, 0, 0x200, 0x40, 0);
-    Screen_AttachNode(((StadiumSelectMenu *)o)->obj2A30, (void *)Screen_GetLayer(o, 5));
-    Pane_SetRoot(((StadiumSelectMenu *)o)->obj2A30, 0);
-    Picture_SetData(((StadiumSelectMenu *)o)->obj2A30, fn_1_B9BC8(o->p2a2c));
+    Screen_AttachNode(&((StadiumSelectMenu *)o)->picture2A30, (void *)Screen_GetLayer(o, 5));
+    Pane_SetRoot(&((StadiumSelectMenu *)o)->picture2A30, 0);
+    Picture_SetData(&((StadiumSelectMenu *)o)->picture2A30, fn_1_B9BC8(o->p2a2c));
     p = Layout_GetPlace(FILE_env_stadium_menu, 0x400000F0);
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((StadiumSelectMenu *)o)->obj2A30, p[0], p[1]);
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(&((StadiumSelectMenu *)o)->picture2A30, p[0], p[1]);
     o->p2b30 = Screen_CreateButtonIcon((void *)Screen_GetLayer(o, 5), 2);
     Pane_SetRoot(o->p2b30, 0);
     p = Layout_GetPlace(FILE_env_stadium_menu, 0x400000F4);
@@ -1042,9 +1056,9 @@ extern "C" void StadiumSelectMenu_BuildParts(void *arg0) {
     SurfBuilder_AddGroup(o->p2c40, FILE_env_stadium_menu, 0x4000225C);
     SurfBuilder_AddGroup(o->p2c40, FILE_env_stadium_menu, 0x40002788);
     SurfBuilder_AddGroup(o->p2c40, FILE_env_stadium_menu, 0x40001544);
-    Screen_AttachNode(((StadiumSelectMenu *)o)->obj2C50, (void *)Screen_GetLayer(o, 4));
-    Pane_SetRoot(((StadiumSelectMenu *)o)->obj2C50, 0);
-    Picture_SetData(((StadiumSelectMenu *)o)->obj2C50, SurfBuilder_Build(o->p2c40, 1));
+    Screen_AttachNode(&((StadiumSelectMenu *)o)->picture2C50, (void *)Screen_GetLayer(o, 4));
+    Pane_SetRoot(&((StadiumSelectMenu *)o)->picture2C50, 0);
+    Picture_SetData(&((StadiumSelectMenu *)o)->picture2C50, SurfBuilder_Build(o->p2c40, 1));
     for (i = 0; i < 5; i++) {
         o->p2d50[i] = NumberText_Create((void *)Screen_GetLayer(o, 4), 2, 5);
         Pane_SetRoot(o->p2d50[i], 0);
@@ -1059,28 +1073,28 @@ extern "C" void StadiumSelectMenu_BuildParts(void *arg0) {
     NumberText_SetValue(o->p2d50[2], (u16)Stadium_GetCenterFieldDistance(i, 1), 1, 0);
     NumberText_SetValue(o->p2d50[3], (u16)Stadium_GetRightCenterDistance(i, 1), 1, 0);
     NumberText_SetValue(o->p2d50[4], (u16)Stadium_GetRightFieldDistance(i, 1), 1, 0);
-    Screen_AttachNode(((StadiumSelectMenu *)o)->obj2D70, (void *)Screen_GetLayer(o, 4));
-    Pane_SetRoot(((StadiumSelectMenu *)o)->obj2D70, 0);
-    Picture_SetAutoPos(((StadiumSelectMenu *)o)->obj2D70, 0);
+    Screen_AttachNode(&((StadiumSelectMenu *)o)->picture2D70, (void *)Screen_GetLayer(o, 4));
+    Pane_SetRoot(&((StadiumSelectMenu *)o)->picture2D70, 0);
+    Picture_SetAutoPos(&((StadiumSelectMenu *)o)->picture2D70, 0);
     p = Layout_GetPlace(FILE_env_stadium_menu, 0x400000E4);
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((StadiumSelectMenu *)o)->obj2D70, p[0], p[1]);
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(&((StadiumSelectMenu *)o)->picture2D70, p[0], p[1]);
     if (Stadium_GetDimensionKind(i) == 2) {
-        ((Pane75AEF4 *)(((StadiumSelectMenu *)o)->obj2D70))->vf10(0);
+        ((Pane75AEF4 *)(&((StadiumSelectMenu *)o)->picture2D70))->vf10(0);
     } else {
-        Picture_Load(((StadiumSelectMenu *)o)->obj2D70, FILE_env_stadium_menu, (s32)s_frm75[Stadium_GetDimensionKind(i)]);
-        ((Pane75AEF4 *)(((StadiumSelectMenu *)o)->obj2D70))->vf10(1);
+        Picture_Load(&((StadiumSelectMenu *)o)->picture2D70, FILE_env_stadium_menu, (s32)s_frm75[Stadium_GetDimensionKind(i)]);
+        ((Pane75AEF4 *)(&((StadiumSelectMenu *)o)->picture2D70))->vf10(1);
     }
-    Screen_AttachNode(((StadiumSelectMenu *)o)->obj2E70, (void *)Screen_GetLayer(o, 2));
-    Pane_SetRoot(((StadiumSelectMenu *)o)->obj2E70, 0);
-    ((Pane75AEF4 *)(((StadiumSelectMenu *)o)->obj2E70))->vf10(0);
+    Screen_AttachNode(&((StadiumSelectMenu *)o)->pane, (void *)Screen_GetLayer(o, 2));
+    Pane_SetRoot(&((StadiumSelectMenu *)o)->pane, 0);
+    ((Pane75AEF4 *)(&((StadiumSelectMenu *)o)->pane))->vf10(0);
     o->p2f50 = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(o->p2f50, FILE_env_stadium_menu, 0x40002D20);
-    Screen_AttachNode(((StadiumSelectMenu *)o)->obj2F60, ((StadiumSelectMenu *)o)->obj2E70);
-    Pane_SetRoot(((StadiumSelectMenu *)o)->obj2F60, 0);
-    Picture_SetData(((StadiumSelectMenu *)o)->obj2F60, SurfBuilder_Build(o->p2f50, 1));
+    Screen_AttachNode(&((StadiumSelectMenu *)o)->picture2F60, &((StadiumSelectMenu *)o)->pane);
+    Pane_SetRoot(&((StadiumSelectMenu *)o)->picture2F60, 0);
+    Picture_SetData(&((StadiumSelectMenu *)o)->picture2F60, SurfBuilder_Build(o->p2f50, 1));
     q = s_pair75[i - 1];
     for (i = 0; i < 2; i++) {
-        o->p3060[i] = (Pane75AEF4 *)Label_Add(((StadiumSelectMenu *)o)->obj2E70, 0xC8, 0xC8);
+        o->p3060[i] = (Pane75AEF4 *)Label_Add(&((StadiumSelectMenu *)o)->pane, 0xC8, 0xC8);
         Pane_SetRoot(o->p3060[i], 0);
         Text_SetLineSpacing(o->p3060[i], -5);
         p = Layout_GetPlace(FILE_env_stadium_menu, 0x40000110);
@@ -1090,9 +1104,9 @@ extern "C" void StadiumSelectMenu_BuildParts(void *arg0) {
         }
         o->p3060[i]->vf40(Text_GetMatchSetupText(q[i]));
     }
-    SlideGroup_AddFullScreen(((StadiumSelectMenu *)o)->obj306C, ((StadiumSelectMenu *)o)->obj2E70);
-    SlideGroup_StartAll(((StadiumSelectMenu *)o)->obj306C, 2, 3, 0, 5);
-    SlideGroup_Update(((StadiumSelectMenu *)o)->obj306C);
+    SlideGroup_AddFullScreen(&((StadiumSelectMenu *)o)->slides, &((StadiumSelectMenu *)o)->pane);
+    SlideGroup_StartAll(&((StadiumSelectMenu *)o)->slides, 2, 3, 0, 5);
+    SlideGroup_Update(&((StadiumSelectMenu *)o)->slides);
 }
 #pragma opt_common_subs reset
 #pragma opt_loop_invariants reset
@@ -1104,7 +1118,7 @@ extern "C" void StadiumSelectMenu_BuildParts(void *arg0) {
 #pragma pool_data off
 extern "C" void StadiumSelectMenu_ShowStadium(void *arg0, s32 arg1, s32 arg2) {
     u8 *self = (u8 *)arg0;
-    if ((*(bool *)(self + 0x2940) = (Scene_AreFilesLoaded(Scene_GetManager()) == 0)) && arg2 == 0) {
+    if ((*(bool *)&((StadiumSelectMenu *)self)->unk2940 = (Scene_AreFilesLoaded(Scene_GetManager()) == 0)) && arg2 == 0) {
         return;
     }
     if (self[0x2941 + arg1] == 0) {

@@ -1,5 +1,7 @@
 /* SeasonOptions, SeasonOptionsMenu and SeasonOptionsRowHolder. Code from 0x64F41C to 0x6528C4 of ovl_main. */
 #include "common.h"
+#include "game/season/option_row_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -270,7 +272,8 @@ extern void ScrollList_SetCount(void *, s32, s32);
 #pragma dont_inline on
 
 typedef struct SeasonOptionsMenu {
-    /* 0000 */ u8 pad0[0x2C70];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2C6C];
     /* 2C70 */ u8 obj2C70[0x4];
     /* 2C74 */ u8 obj2C74[0xC];
     /* 2C80 */ s32 unk2C80;
@@ -295,7 +298,7 @@ typedef struct SeasonOptionsMenu {
 /* Starts the Season options screen. */
 void *SeasonOptionsMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_15845C);
+    ((SeasonOptionsMenu *)arg0)->vtable = ((u8 *)lbl_1_data_15845C);
     YesNoWindowHolder_Init(((SeasonOptionsMenu *)arg0)->obj2C70, 0);
     ((SeasonOptionsMenu *)arg0)->unk2C80 = -1;
     ((SeasonOptionsMenu *)arg0)->unk2DEC = 0;
@@ -466,9 +469,9 @@ extern "C" void SeasonOptionsMenu_MoveCursor(u8 *self) {
                 }
             } else if (Input_IsDeletePressed(0) != 0) {
                 s32 i = ((u32 (*)(void *))ScrollListBase_GetIndex)(((SeasonOptionsMenu *)self)->unk2DF0);
-                if (((s32 (*)(void *))OptionsRow_PreviousValue)(SeasonOptionsRowHolder_Get(self + 0x2E08 + i * 4)) != 0) {
+                if (((s32 (*)(void *))OptionsRow_PreviousValue)(SeasonOptionsRowHolder_Get(((SeasonOptionsMenu *)self)->obj2E08 + i * 4)) != 0) {
                     s32 row = ((s32 (*)(void *))PageArrows_GetIndex)(SeasonOptionsTabHolder_Get(((SeasonOptionsMenu *)self)->obj2E04));
-                    s32 v = OptionRow_GetValue(SeasonOptionsRowHolder_Get(self + 0x2E08 + i * 4));
+                    s32 v = OptionRow_GetValue(SeasonOptionsRowHolder_Get(((SeasonOptionsMenu *)self)->obj2E08 + i * 4));
                     ((s32 *)(self + row * 0x48 + 0x2B98))[i] = v;
                     SeasonOptionsMenu_RefreshButtons(self);
                     SeasonOptionsMenu_ShowHelp(self, 0);
@@ -501,7 +504,7 @@ extern "C" void SeasonOptionsMenu_MoveCursor(u8 *self) {
 
 /* Reads the choice currently shown in an options row. */
 s32 OptionRow_GetValue(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xE8);
+    return ((OptionRow *)arg0)->value;
 }
 
 void Input_TestRumble(s32);
@@ -565,13 +568,13 @@ void SeasonOptionsMenu_ChangeValue(void *arg0) {
 
 /* Checks whether the options row is unavailable for editing. */
 s32 OptionRow_IsLocked(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0xF0);
+    return ((OptionRow *)arg0)->disabled;
 }
 
 /* Applies the edited options when the player confirms and returns to the options list. */
 void SeasonOptionsMenu_FinishApplyPrompt(u8 *arg0) {
     if (YesNoWindow_IsWaiting((void *)YesNoWindowHolder_Get(((SeasonOptionsMenu *)arg0)->obj2C70)) == 0) {
-        if (YesNoWindow_ReadAnswer((void *)YesNoWindowHolder_Get(arg0 + 0x2C70)) != 0) {
+        if (YesNoWindow_ReadAnswer((void *)YesNoWindowHolder_Get((u8 *)&((SeasonOptionsMenu *)arg0)->vtable + OFFSET_OF(SeasonOptionsMenu, obj2C70))) != 0) {
             ((struct VObj64F604 *)arg0)->vfF8();
             SeasonOptionsMenu_ApplySettings(arg0);
         } else {
@@ -636,7 +639,7 @@ extern "C" void SeasonOptionsMenu_FillTab(void *arg0) {
     o = (OptionsValues *)arg0_;
     self = (u8 *)arg0_;
     help = 0;
-    tab = PageArrows_GetIndex((void *)SeasonOptionsTabHolder_Get(self + 0x2E04));
+    tab = PageArrows_GetIndex((void *)SeasonOptionsTabHolder_Get(((SeasonOptionsMenu *)self)->obj2E04));
     s32 counts[3] = { 0x12, 0x11, 0xE };
     for (s32 i = 0; i < counts[tab]; i++) {
         OptionRow_SetOption(SeasonOptionsRowHolder_Get(&o->rows[i]), i, (void *)o->cur[tab][i], tab);

@@ -1,5 +1,13 @@
 /* SuccessTalk, SuccessEvent and SuccessScript. Code from 0x1D7BAC to 0x1E3B50 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
+#include "game/success/success_blink_window_data.h"
+#include "game/success/success_data.h"
+#include "game/success/success_state_data.h"
+#include "game/success/training_cards_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
@@ -38,6 +46,7 @@
 typedef void (*ScreenCallback)(void);
 
 #include "item_data.h"
+#define FAR 0x30000
 extern s32 SuccessMain_GetWeekPictureStep(void);
 extern void *PadManager_GetMergedPad(void *, s32);
 extern s32 SuccessParam_GetAbility(void *arg0, s32 arg1);
@@ -180,13 +189,13 @@ s32 SuccessEvent_PlayFixed(s32 arg0) {
     s32 idx, v;
     s32 id;
     s32 mgr;
-    idx = lbl_1_bss_BA58[0x2C48] - 1;
+    idx = ((SuccessState *)lbl_1_bss_BA58)->year - 1;
     if (idx < 0) {
         idx = 0;
     } else if (idx > 1) {
         idx = 1;
     }
-    v = lbl_1_bss_BA58[0x2C49] - 1;
+    v = ((SuccessState *)lbl_1_bss_BA58)->month - 1;
     idx *= 48;
     if (v < 0) {
         v = 0;
@@ -194,7 +203,7 @@ s32 SuccessEvent_PlayFixed(s32 arg0) {
         v = 11;
     }
     idx += v * 4;
-    v = lbl_1_bss_BA58[0x2C4A] - 1;
+    v = ((SuccessState *)lbl_1_bss_BA58)->week - 1;
     if (v < 0) {
         v = 0;
     } else if (v > 3) {
@@ -289,7 +298,7 @@ s32 SuccessEvent_IsInDates(u8 *arg0) {
     struct Date { u16 m : 4; u16 w : 8; u16 d : 4; };
     extern u8 lbl_1_bss_BA58[];
     s32 cur;
-    cur = lbl_1_bss_BA58[0x2C48] * 48 + lbl_1_bss_BA58[0x2C49] * 4 + lbl_1_bss_BA58[0x2C4A];
+    cur = ((SuccessState *)lbl_1_bss_BA58)->year * 48 + ((SuccessState *)lbl_1_bss_BA58)->month * 4 + ((SuccessState *)lbl_1_bss_BA58)->week;
     if (cur < ((struct Date *)(arg0 + 8))->m * 48 + ((struct Date *)(arg0 + 8))->w * 4 + ((struct Date *)(arg0 + 8))->d) {
         return 0;
     }
@@ -308,102 +317,102 @@ s32 SuccessScript_GetOverride(void) {
     return lbl_1_bss_93EA;
 }
 
+/* 0xB04 bytes */
 typedef struct SuccessTalk {
-    /* 0000 */ u8 pad0[0x35];
-    /* 0035 */ s8 unk35;
-    /* 0036 */ u8 pad36[0x2];
-    /* 0038 */ void *unk38;
-    /* 003C */ u8 pad3C[0xB0];
-    /* 00EC */ void *unkEC;
-    /* 00F0 */ void *unkF0;
-    /* 00F4 */ void *unkF4;
-    /* 00F8 */ void *unkF8;
-    /* 00FC */ void *unkFC;
-    /* 0100 */ s32 unk100;
-    /* 0104 */ s32 unk104;
-    /* 0108 */ s16 unk108;
-    /* 010A */ u8 pad10A[0x2];
-    /* 010C */ u8 obj10C[0x18];
-    /* 0124 */ void *unk124;
-    /* 0128 */ u8 pad128[0x20];
-    /* 0148 */ void *unk148;
-    /* 014C */ void *unk14C;
-    /* 0150 */ u8 pad150[0x1];
-    /* 0151 */ s8 unk151;
-    /* 0152 */ u16 unk152;
-    /* 0154 */ s16 unk154;
-    /* 0156 */ u8 pad156[0x2];
-    /* 0158 */ f32 unk158;
-    /* 015C */ u16 unk15C;
-    /* 015E */ u8 pad15E[0x2];
-    /* 0160 */ void *unk160;
-    /* 0164 */ u8 pad164[0xC];
-    /* 0170 */ u8 obj170[0x28];
-    /* 0198 */ u8 obj198[0x674];
-    /* 080C */ s16 unk80C;
-    /* 080E */ s16 unk80E;
-    /* 0810 */ s16 unk810;
-    /* 0812 */ u16 unk812;
-    /* 0814 */ u8 pad814[0x8];
-    /* 081C */ u8 obj81C[0x2];
-    /* 081E */ s16 unk81E;
-    /* 0820 */ s16 unk820;
-    /* 0822 */ s16 unk822;
-    /* 0824 */ s16 unk824;
-    /* 0826 */ u8 pad826[0x4];
-    /* 082A */ s16 unk82A;
-    /* 082C */ s16 unk82C;
-    /* 082E */ s16 unk82E;
-    /* 0830 */ u8 pad830[0x82];
-    /* 08B2 */ u16 unk8B2;
-    /* 08B4 */ s8 unk8B4;
-    /* 08B5 */ u8 pad8B5[0x3];
-    /* 08B8 */ u16 unk8B8;
-    /* 08BA */ s16 unk8BA;
-    /* 08BC */ u8 pad8BC[0x42];
-    /* 08FE */ u16 unk8FE;
-    /* 0900 */ s16 unk900;
+    /* 000 */ SuccessBlinkWindow window;
+    /* 0F0 */ void *successScript;
+    /* 0F4 */ void *unkF4;
+    /* 0F8 */ void *surfBuilderF8;
+    /* 0FC */ void *unkFC;
+    /* 100 */ s32 unk100;
+    /* 104 */ s32 unk104;
+    /* 108 */ s16 unk108;
+    /* 10C */ s32 unk10C[6];
+    /* 124 */ void *unk124[6];
+    /* 13C */ u8 pad13C[0xC];
+    /* 148 */ void *surfBuilder148;
+    /* 14C */ void *unk14C;
+    /* 150 */ u8 unk150;
+    /* 151 */ s8 unk151;
+    /* 152 */ u16 unk152;
+    /* 154 */ s16 unk154;
+    /* 158 */ f32 unk158;
+    /* 15C */ u16 unk15C;
+    /* 160 */ void *unk160;
+    /* 164 */ u8 pad164[0xC];
+    /* 170 */ s32 unk170[10];
+    /* 198 */ u8 obj198[0x674];
+    /* 80C */ s16 unk80C;
+    /* 80E */ s16 unk80E;
+    /* 810 */ s16 unk810;
+    /* 812 */ u16 unk812;
+    /* 814 */ u8 pad814[0x8];
+    /* 81C */ u8 unk81C;
+    /* 81E */ s16 unk81E;
+    /* 820 */ s16 unk820;
+    /* 822 */ s16 hold;
+    /* 824 */ s16 unk824;
+    /* 826 */ u8 unk826[4];
+    /* 82A */ s16 unk82A;
+    /* 82C */ s16 unk82C;
+    /* 82E */ s16 unk82E;
+    /* 830 */ u8 pad830[0x76];
+    /* 8A6 */ u8 unk8A6;
+    /* 8A7 */ u8 unk8A7;
+    /* 8A8 */ u8 unk8A8;
+    /* 8A9 */ u8 pad8A9[0x9];
+    /* 8B2 */ u16 unk8B2;
+    /* 8B4 */ s8 choiceCount;
+    /* 8B5 */ u8 pad8B5[0x1];
+    /* 8B6 */ u8 unk8B6;
+    /* 8B8 */ u16 unk8B8;
+    /* 8BA */ s16 unk8BA;
+    /* 8BC */ u8 unk8BC[66];
+    /* 8FE */ u16 unk8FE;
+    /* 900 */ s16 unk900;
+    /* 902 */ s16 unk902[0x101];
 } SuccessTalk;
+
 /* Clears the conversation window: texts, speakers and choices. */
 void SuccessTalk_Init(void *arg0) {
     typedef struct { u16 a : 3, b : 1, c : 1, d : 11; } B;
     typedef struct { u16 id; u8 r[0x74]; } R;
     u8 *p = (u8 *)arg0;
     s32 i;
-    *(s32 *)((u8 *)&((SuccessTalk *)p)->unkF8) = 0;
+    *(s32 *)((u8 *)&((SuccessTalk *)p)->surfBuilderF8) = 0;
     *(s32 *)((u8 *)&((SuccessTalk *)p)->unkFC) = 0;
     ((SuccessTalk *)p)->unk100 = 0;
     ((SuccessTalk *)p)->unk104 = 0;
     for (i = 0; i < 6; i++) {
-        ((s32 *)(((SuccessTalk *)p)->obj10C))[i] = 0;
+        ((s32 *)(((SuccessTalk *)p)->unk10C))[i] = 0;
     }
     for (i = 0; i < 6; i++) {
-        ((s32 *)((u8 *)&((SuccessTalk *)p)->unk124))[i] = 0;
+        ((s32 *)((u8 *)&((SuccessTalk *)p)->unk124[0]))[i] = 0;
     }
-    *(s32 *)((u8 *)&((SuccessTalk *)p)->unk148) = 0;
+    *(s32 *)((u8 *)&((SuccessTalk *)p)->surfBuilder148) = 0;
     *(s32 *)((u8 *)&((SuccessTalk *)p)->unk14C) = 0;
     for (i = 0; i < 4; i++) {
         ((s32 *)((u8 *)&((SuccessTalk *)p)->unk160))[i] = 0;
     }
     for (i = 0; i < 10; i++) {
-        ((s32 *)(((SuccessTalk *)p)->obj170))[i] = 0;
+        ((s32 *)(((SuccessTalk *)p)->unk170))[i] = 0;
     }
     for (i = 0; i < 14; i++) {
         ((R *)(((SuccessTalk *)p)->obj198))[i].id = *(u16 *)&lbl_1_rodata_14CF4;
     }
     *(s16 *)((u8 *)&((SuccessTalk *)p)->unk812) = 0;
-    p[0x81C] = 0;
+    ((SuccessTalk *)p)->unk81C = 0;
     ((SuccessTalk *)p)->unk820 = 0;
     ((SuccessTalk *)p)->unk81E = 0;
-    ((SuccessTalk *)p)->unk822 = 0;
+    ((SuccessTalk *)p)->hold = 0;
     ((SuccessTalk *)p)->unk82A = 0;
     ((SuccessTalk *)p)->unk82E = 0;
     ((SuccessTalk *)p)->unk82C = 0;
-    p[0x150] = 0;
+    ((SuccessTalk *)p)->unk150 = 0;
     ((B *)((u8 *)&((SuccessTalk *)p)->unk15C))->b = 0;
     ((B *)((u8 *)&((SuccessTalk *)p)->unk15C))->c = 0;
-    p[0x8A7] = 5;
-    p[0x8A6] = 5;
+    ((SuccessTalk *)p)->unk8A7 = 5;
+    ((SuccessTalk *)p)->unk8A6 = 5;
     for (i = 0; i < 7; i++) {
         p[0x8A8 + i] = 0;
     }
@@ -569,7 +578,7 @@ extern "C" void SuccessTalk_Build(void *arg0) {
 
 /* Starts a banner of the story and hides the conversation meanwhile. */
 void SuccessTalk_StartBanner(u8 *arg0, u8 arg1) {
-    SuccessWipe_Start(((u8 *)((SuccessTalk *)arg0)->unkEC), arg1);
+    SuccessWipe_Start(((u8 *)*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC))), arg1);
     SuccessTalk_ClearText(arg0);
     SuccessTalk_HideBox(arg0, 1);
     ((SuccessTalk *)arg0)->unk15C |= 0x1000;
@@ -579,7 +588,7 @@ void SuccessTalk_ClearStage(u8 *);
 /* Tells whether the banner is still on and clears the speakers when it ends. */
 s32 SuccessTalk_IsBannerRunning(u8 *arg0) {
     if (((Flags1D8574 *)arg0)->pending) {
-        if (SuccessWipe_GetStep(((s8 *)((SuccessTalk *)arg0)->unkEC)) >= 0) {
+        if (SuccessWipe_GetStep(((s8 *)*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC)))) >= 0) {
             return 1;
         }
         SuccessTalk_ClearStage(arg0);
@@ -595,8 +604,8 @@ extern void SuccessTalk_HideCursor(void *);
 extern "C" void SuccessTalk_HideCursor(void *arg0)
 {
     u8 *obj = (u8 *)arg0;
-    obj[0x150] = 0;
-    (((Obj1F0AD8 *)((SuccessTalk *)obj)->unk38))->vf10(0);
+    ((SuccessTalk *)obj)->unk150 = 0;
+    (((Obj1F0AD8 *)((SuccessTalk *)obj)->window.picture))->vf10(0);
     (((Obj1F0AD8 *)((SuccessTalk *)obj)->unk14C))->vf10(0);
 }
 
@@ -610,12 +619,12 @@ extern "C" void SuccessTalk_DrawBox(void *);
 extern "C" void SuccessTalk_ShowCursor(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *obj = (u8 *)arg0;
     f32 f = 1.0f;
-    obj[0x151] = arg1;
-    obj[0x150] = 1;
+    ((SuccessTalk *)obj)->unk151 = arg1;
+    ((SuccessTalk *)obj)->unk150 = 1;
     ((SuccessTalk *)obj)->unk152 = arg2;
     *(u16 *)((u8 *)&((SuccessTalk *)obj)->unk154) = arg3;
-    obj[0x3D] = 100;
-    obj[0x3E] = 0;
+    ((SuccessTalk *)obj)->window.unk3D = 100;
+    ((SuccessTalk *)obj)->window.unk3E = 0;
     ((SuccessTalk *)obj)->unk158 = f;
     (((Obj1F0AD8 *)((SuccessTalk *)obj)->unk14C))->vf10(0);
     ((Obj1EF804 *)obj)->vf24();
@@ -668,21 +677,21 @@ extern "C" void SuccessTalk_UpdateCursor(void *arg0) {
 /* Draws the waiting mark or the mark of the choice. */
 extern "C" void SuccessTalk_DrawCursor(u8 *arg0) {
     if (((SuccessTalk *)arg0)->unk151 == 0) {
-        Picture_Load(((SuccessTalk *)arg0)->unk38, FILE_ScsDispBase1, 0x4002CEC4);
+        Picture_Load(((SuccessTalk *)arg0)->window.picture, FILE_ScsDispBase1, 0x4002CEC4);
     } else {
-        Picture_Load(((SuccessTalk *)arg0)->unk38, FILE_ScsDispBase1, 0x4000C704);
-        Pane_SetPosXY(((SuccessTalk *)arg0)->unk38, 16.0f, (f32)(((SuccessTalk *)arg0)->unk108 + ((SuccessTalk *)arg0)->unk154 - 5));
+        Picture_Load(((SuccessTalk *)arg0)->window.picture, FILE_ScsDispBase1, 0x4000C704);
+        Pane_SetPosXY(((SuccessTalk *)arg0)->window.picture, 16.0f, (f32)(((SuccessTalk *)arg0)->unk108 + ((SuccessTalk *)arg0)->unk154 - 5));
     }
-    switch (arg0[0x151]) {
+    switch (((SuccessTalk *)arg0)->unk151) {
     case 1: {
-        Obj1F01B0 *obj = ((Obj1F01B0 *)((SuccessTalk *)arg0)->unk148);
+        Obj1F01B0 *obj = ((Obj1F01B0 *)((SuccessTalk *)arg0)->surfBuilder148);
         if (obj != 0) {
             delete obj;
-            ((SuccessTalk *)arg0)->unk148 = 0;
+            ((SuccessTalk *)arg0)->surfBuilder148 = 0;
         }
-        ((SuccessTalk *)arg0)->unk148 = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(((SuccessTalk *)arg0)->unk148, FILE_ScsDispBase1, 0x4000C6C8);
-        Picture_SetData(((SuccessTalk *)arg0)->unk14C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((SuccessTalk *)arg0)->unk148)), 1)));
+        ((SuccessTalk *)arg0)->surfBuilder148 = SurfBuilder_Create(0x40);
+        SurfBuilder_AddGroup(((SuccessTalk *)arg0)->surfBuilder148, FILE_ScsDispBase1, 0x4000C6C8);
+        Picture_SetData(((SuccessTalk *)arg0)->unk14C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((SuccessTalk *)arg0)->surfBuilder148)), 1)));
         Pane_SetPosXY(((SuccessTalk *)arg0)->unk14C, 5.0f, (f32)(((SuccessTalk *)arg0)->unk108 + ((SuccessTalk *)arg0)->unk154 - 0x1D));
         break;
     }
@@ -693,7 +702,7 @@ extern "C" void SuccessTalk_DrawCursor(u8 *arg0) {
 /* Changes the kind of box by the code of the script. */
 extern "C" void SuccessTalk_SetBoxByCode(u8 *arg0, s32 arg1) {
     SuccessTalk_SetBox(arg0, (arg1 - 0xF00F) % 6);
-    if (arg0[0x8A6] == 5) {
+    if (((SuccessTalk *)arg0)->unk8A6 == 5) {
         SuccessTalk_HideBox(arg0, 0);
     }
 }
@@ -704,26 +713,26 @@ extern "C" void SuccessTalk_SetBox(u8 *arg0, s32 arg1) {
     s32 i;
 
     if (arg1 == 2) {
-        if (arg0[0x8A6] != 2) {
+        if (arg0[OFFSET_OF(SuccessTalk, unk8A6)] != 2) {
             SuccessTalk_SetColor(arg0, 0xF00D);
         }
         SuccessTalk_SetColor(arg0, 0xF00B);
-    } else if (arg0[0x8A6] == 2) {
+    } else if (arg0[OFFSET_OF(SuccessTalk, unk8A6)] == 2) {
         SuccessTalk_SetColor(arg0, 0xF00E);
     }
 
-    prev = arg0[0x8A6];
-    arg0[0x8A6] = arg1;
+    prev = arg0[OFFSET_OF(SuccessTalk, unk8A6)];
+    arg0[OFFSET_OF(SuccessTalk, unk8A6)] = arg1;
     if (prev == 5) {
         return;
     }
 
-    if (arg0[0x8A6] >= 5) {
-        arg0[0x8A8] = 0;
-        arg0[0x8A7] = 5;
+    if (arg0[OFFSET_OF(SuccessTalk, unk8A6)] >= 5) {
+        ((SuccessTalk *)arg0)->unk8A8 = 0;
+        ((SuccessTalk *)arg0)->unk8A7 = 5;
         SuccessTalk_ResetTails(arg0);
-    } else if (arg0[0x8A6] >= 3) {
-        arg0[0x8A8] = 0;
+    } else if (arg0[OFFSET_OF(SuccessTalk, unk8A6)] >= 3) {
+        ((SuccessTalk *)arg0)->unk8A8 = 0;
         SuccessTalk_DrawBox(arg0);
     } else {
         for (i = 0; i < 6; i++) {
@@ -734,8 +743,8 @@ extern "C" void SuccessTalk_SetBox(u8 *arg0, s32 arg1) {
 
 /* Points the box also to the character at a place. */
 extern "C" void SuccessTalk_AddSpeaker(u8 *arg0, u32 arg1) {
-    if (arg1 <= 5 && SuccessFaces_GetAtPlace(((SuccessTalk *)arg0)->unkEC, arg1) >= 1) {
-        arg0[0x8A8] = arg0[0x8A8] | (1 << arg1);
+    if (arg1 <= 5 && SuccessFaces_GetAtPlace(*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC)), arg1) >= 1) {
+        ((SuccessTalk *)arg0)->unk8A8 = ((SuccessTalk *)arg0)->unk8A8 | (1 << arg1);
     }
 }
 
@@ -743,7 +752,7 @@ extern "C" void SuccessTalk_AddSpeaker(u8 *arg0, u32 arg1) {
 extern "C" void SuccessTalk_AddAllSpeakers(u8 *arg0) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        u32 value = SuccessFaces_GetPlaceOfEntry(((SuccessTalk *)arg0)->unkEC, i);
+        u32 value = SuccessFaces_GetPlaceOfEntry(*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC)), i);
         if (value - 1 <= 3) {
             SuccessTalk_AddSpeaker(arg0, value);
         }
@@ -764,40 +773,40 @@ extern "C" void SuccessTalk_DrawBox(void *arg0) {
     obj = (u8 *)arg0;
 
     ((TextWindow1D9270 *)obj)->unk15C_4 = 0;
-    if (obj[0x8A6] >= 5) {
+    if (((SuccessTalk *)obj)->unk8A6 >= 5) {
         SuccessTalk_HideBox(obj, 1);
         return;
     }
 
-    if (obj[0x8A7] != obj[0x8A6]) {
-        obj[0x8A7] = obj[0x8A6];
+    if (((SuccessTalk *)obj)->unk8A7 != ((SuccessTalk *)obj)->unk8A6) {
+        ((SuccessTalk *)obj)->unk8A7 = ((SuccessTalk *)obj)->unk8A6;
         SuccessTalk_ResetTails(obj);
-        if (((Obj1F01B0 *)((SuccessTalk *)obj)->unkF8) != 0) {
-            delete ((Obj1F01B0 *)((SuccessTalk *)obj)->unkF8);
-            *(Obj1F01B0 **)((u8 *)&((SuccessTalk *)obj)->unkF8) = 0;
+        if (((Obj1F01B0 *)((SuccessTalk *)obj)->surfBuilderF8) != 0) {
+            delete ((Obj1F01B0 *)((SuccessTalk *)obj)->surfBuilderF8);
+            *(Obj1F01B0 **)((u8 *)&((SuccessTalk *)obj)->surfBuilderF8) = 0;
         }
-        ((SuccessTalk *)obj)->unkF8 = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(((SuccessTalk *)obj)->unkF8, FILE_ScsDispBase1, lbl_1_data_495A8[obj[0x8A6] % 5]);
-        Picture_SetData(((SuccessTalk *)obj)->unkFC, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((SuccessTalk *)obj)->unkF8)), 1)));
+        ((SuccessTalk *)obj)->surfBuilderF8 = SurfBuilder_Create(0x40);
+        SurfBuilder_AddGroup(((SuccessTalk *)obj)->surfBuilderF8, FILE_ScsDispBase1, lbl_1_data_495A8[((SuccessTalk *)obj)->unk8A6 % 5]);
+        Picture_SetData(((SuccessTalk *)obj)->unkFC, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((SuccessTalk *)obj)->surfBuilderF8)), 1)));
         Node_SetAlpha(((SuccessTalk *)obj)->unkFC, 0.75f);
         Pane_SetY(((SuccessTalk *)obj)->unkFC, -5.0f);
     }
     (((Obj1F0AD8 *)((SuccessTalk *)obj)->unkFC))->vf10(1);
 
-    if (obj[0x8A6] < 3) {
-        if (SuccessFaces_AreMoving(((SuccessTalk *)obj)->unkEC) == 1) {
+    if (((SuccessTalk *)obj)->unk8A6 < 3) {
+        if (SuccessFaces_AreMoving(*(void * *)((u8 *)((SuccessTalk *)obj) + OFFSET_OF(SuccessTalk, window.unkEC))) == 1) {
             SuccessTalk_ResetTails(obj);
         } else {
             for (i = 0; i < 6; i++) {
                 
                 bit = 1 << i;
-                if (obj[0x8A6] == 2) {
-                    if (obj[0x8A8] & bit) {
+                if (((SuccessTalk *)obj)->unk8A6 == 2) {
+                    if (((SuccessTalk *)obj)->unk8A8 & bit) {
                         state = 1;
                     } else {
                         state = 0;
                     }
-                } else if (obj[0x8A8] & bit) {
+                } else if (((SuccessTalk *)obj)->unk8A8 & bit) {
                     state = 1;
                 } else {
                     state = (u32)(i - 1) <= 3 ? 2 : 0;
@@ -809,7 +818,7 @@ extern "C" void SuccessTalk_DrawBox(void *arg0) {
                     } else {
                         visible = 0;
                     }
-                    (*(Obj1F0AD8 **)(obj + i * 4 + 0x124))->vf10(visible);
+                    (((Obj1F0AD8 *)((SuccessTalk *)obj)->unk124[i]))->vf10(visible);
                     obj[0x8A9 + i] = state;
                 }
             }
@@ -829,10 +838,10 @@ extern "C" void SuccessTalk_ResetTails(void *arg0) {
     s32 i;
     s32 j;
     u8 *obj = (u8 *)arg0;
-    if (obj[0x8A7] > 1) {
+    if (((SuccessTalk *)obj)->unk8A7 > 1) {
         p = obj;
         for (i = 0; i < 6; i++, p += 4) {
-            (*(Obj1F0AD8 **)(p + 0x124))->vf10(0);
+            (((Obj1F0AD8 *)((SuccessTalk *)obj)->unk124[i]))->vf10(0);
             obj[0x8A9 + i] = 0;
         }
     } else {
@@ -849,7 +858,7 @@ extern "C" void SuccessTalk_ResetTails(void *arg0) {
                 obj[0x8A9 + j] = 0;
                 enabled = 0;
             }
-            (*(Obj1F0AD8 **)(p + 0x124))->vf10(enabled);
+            (((Obj1F0AD8 *)((SuccessTalk *)obj)->unk124[j]))->vf10(enabled);
         }
     }
 }
@@ -916,8 +925,8 @@ extern "C" void SuccessTalk_HideBox(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     if (arg1 != 0) {
         SuccessTalk_SetBox(p, 5);
-        p[0x8A7] = p[0x8A6];
-        p[0x8A8] = 0;
+        ((SuccessTalk *)p)->unk8A7 = ((SuccessTalk *)p)->unk8A6;
+        ((SuccessTalk *)p)->unk8A8 = 0;
     } else {
         SuccessTalk_ResetTails(p);
     }
@@ -943,7 +952,7 @@ extern "C" void SuccessTalk_ClearAfterScene(u8 *arg0, s32 arg1) {
         if (arg1 == 0) {
             p = arg0;
             for (i = 0; i < 6; i++, p += 4) {
-                (((Obj1F0AD8 *)((SuccessTalk *)p)->unk124))->vf10(0);
+                (((Obj1F0AD8 *)((SuccessTalk *)p)->unk124[0]))->vf10(0);
                 arg0[0x8A9 + i] = 0;
             }
             (((Obj1F0AD8 *)((SuccessTalk *)arg0)->unkFC))->vf10(0);
@@ -1227,7 +1236,7 @@ s32 lbl_1_data_495C0[5][6] = {
 /* Changes the colour of the text, or keeps and gives back the last one. */
 void SuccessTalk_SetColor(void *arg0, s32 arg1) {
     u8 *obj = (u8 *)arg0;
-    s8 *depth = (s8 *)(((SuccessTalk *)obj)->obj81C);
+    s8 *depth = (s8 *)(&((SuccessTalk *)obj)->unk81C);
 
     switch (arg1) {
     case 0xF005:
@@ -1304,28 +1313,28 @@ s32 SuccessTalk_IsWaiting(void *arg0) {
 
 /* Holds the script for some frames. */
 void SuccessTalk_SetHold(void *arg0, s16 arg1) {
-    ((SuccessTalk *)arg0)->unk822 = arg1;
+    ((SuccessTalk *)arg0)->hold = arg1;
 }
 
 /* Tells whether the script is held. */
 s32 SuccessTalk_IsHeld(void *arg0) {
-    return ((SuccessTalk *)arg0)->unk822 > 0;
+    return ((SuccessTalk *)arg0)->hold > 0;
 }
 
 #pragma dont_inline on
 /* Counts down the hold of the script. */
 void SuccessTalk_UpdateHold(void *arg0) {
     if (SuccessTalk_IsSkipping(arg0) != 0) {
-        ((SuccessTalk *)arg0)->unk822 = 0;
-    } else if (((SuccessTalk *)arg0)->unk822 > 0) {
-        ((SuccessTalk *)arg0)->unk822 = ((SuccessTalk *)arg0)->unk822 - 1;
+        ((SuccessTalk *)arg0)->hold = 0;
+    } else if (((SuccessTalk *)arg0)->hold > 0) {
+        ((SuccessTalk *)arg0)->hold = ((SuccessTalk *)arg0)->hold - 1;
     }
 }
 #pragma dont_inline reset
 
 /* Marks a line to be drawn again. */
 void SuccessTalk_TouchLine(u8 *arg0, s32 arg1, s32 arg2) {
-    *(u8 *)(arg0 + arg2 + 0x826) = 1;
+    *(u8 *)(arg0 + arg2 + OFFSET_OF(SuccessTalk, unk826)) = 1;
     ((SuccessTalk *)arg0)->unk824 = ((SuccessTalk *)arg0)->unk810;
     SuccessTalk_KeepInLog(arg0, 0);
 }
@@ -1345,10 +1354,10 @@ s32 SuccessTalk_GetLineRow(u8 *arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline on
 /* Forgets which lines had to be drawn. */
 void SuccessTalk_ClearTouched(u8 *arg0) {
-    arg0[0x826] = 0;
-    arg0[0x827] = 0;
-    arg0[0x828] = 0;
-    arg0[0x829] = 0;
+    ((SuccessTalk *)arg0)->unk826[0] = 0;
+    ((SuccessTalk *)arg0)->unk826[1] = 0;
+    ((SuccessTalk *)arg0)->unk826[2] = 0;
+    ((SuccessTalk *)arg0)->unk826[3] = 0;
 }
 
 #pragma cplusplus on
@@ -1361,7 +1370,7 @@ extern "C" void SuccessTalk_DrawLines(u8 *arg0) {
         row = ((SuccessTalk *)arg0)->obj198;
         p = arg0;
         for (i = 0; i < 4; i++, row += 0x76, p += 4) {
-            if (*(arg0 + i + 0x826) != 0) {
+            if (*(arg0 + i + OFFSET_OF(SuccessTalk, unk826)) != 0) {
                 (((Obj1F0AD8 *)((SuccessTalk *)p)->unk160))->vf40(row);
                 (((Obj1F0AD8 *)((SuccessTalk *)p)->unk160))->vf10(1);
             }
@@ -1389,7 +1398,7 @@ extern "C" void SuccessTalk_WritePlayerName(u8 *arg0) {
     u16 *p;
     s32 i;
     SuccessTalk_SetColor(arg0, 0xF008);
-    p = (u16 *)SuccessStage_GetPlayerName(((SuccessTalk *)arg0)->unkEC);
+    p = (u16 *)SuccessStage_GetPlayerName(*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC)));
     end = lbl_1_rodata_14CF4;
     for (i = 0; i < 20; i++) {
         u16 v = *p++;
@@ -1413,7 +1422,7 @@ extern "C" void SuccessTalk_WritePitchName(void *arg0) {
     SuccessTalk_SetColor(p, 0xF008);
     no = *(u16 *)&lbl_1_rodata_14CF4;
     for (i = 0; i < 9; i++) {
-        a[i] = ((u16 *)(lbl_1_bss_BA58 + 0x2A36))[i];
+        a[i] = ((SuccessState *)lbl_1_bss_BA58)->pitchName[i];
     }
     for (i = 8; i >= 0; i--) {
         if (a[i] != 0) {
@@ -1485,7 +1494,7 @@ void SuccessTalk_NewLine(u8 *arg0) {
         if (((SuccessTalk *)arg0)->unk80E >= 4) {
             ((SuccessTalk *)arg0)->unk810 = (s16)(((SuccessTalk *)arg0)->unk810 - 1) % 4;
         }
-        *(u16 *)(arg0 + (((SuccessTalk *)arg0)->unk80E % 4) * 0x76 + 0x198) = lbl_1_rodata_14CF4;
+        *(u16 *)(arg0 + (((SuccessTalk *)arg0)->unk80E % 4) * 0x76 + OFFSET_OF(SuccessTalk, obj198)) = lbl_1_rodata_14CF4;
     }
 }
 
@@ -1635,8 +1644,8 @@ s32 SuccessTalk_IsSkipping(void *arg0) {
 
 /* Forgets the choices. */
 void SuccessTalk_ClearChoices(u8 *arg0) {
-    arg0[0x8b4] = 0;
-    arg0[0x8b6] = 0;
+    ((SuccessTalk *)arg0)->choiceCount = 0;
+    ((SuccessTalk *)arg0)->unk8B6 = 0;
     ((SuccessTalk *)arg0)->unk8B2 = 0;
 }
 
@@ -1647,8 +1656,8 @@ u16 *SuccessTalk_AddChoice(u8 *p, u16 *s) {
     s32 c;
     s32 n;
     s32 i;
-    if (((SuccessTalk *)p)->unk8B4 > 10) {
-        p[0x8B4]--;
+    if (((SuccessTalk *)p)->choiceCount > 10) {
+        (*(u8 *)&((SuccessTalk *)p)->choiceCount)--;
     }
     n = 0;
     s++;
@@ -1669,11 +1678,11 @@ u16 *SuccessTalk_AddChoice(u8 *p, u16 *s) {
             c = 4;
         }
         if (i < 58) {
-            w->line[((SuccessTalk *)p)->unk8B4][n++] = c;
+            w->line[((SuccessTalk *)p)->choiceCount][n++] = c;
         }
     }
-    w->line[((SuccessTalk *)p)->unk8B4][n] = lbl_1_rodata_14CF4;
-    p[0x8B4]++;
+    w->line[((SuccessTalk *)p)->choiceCount][n] = lbl_1_rodata_14CF4;
+    (*(u8 *)&((SuccessTalk *)p)->choiceCount)++;
     return s;
 }
 
@@ -1764,7 +1773,7 @@ extern "C" s32 SuccessTalk_UpdateChoices(void *arg0, u16 btn, s32 cur) {
 
 /* Tells how many choices there are. */
 s32 SuccessTalk_GetChoiceCount(s8 *arg0) {
-    return arg0[0x8b4];
+    return ((SuccessTalk *)arg0)->choiceCount;
 }
 #pragma cplusplus on
 extern "C" void SuccessWindow_SetHelpBox(void *, void *, void *, s32, s32, s32);
@@ -1866,9 +1875,9 @@ void SuccessTalk_SetSpeaker(u8 *arg0, s32 arg1) {
         }
     }
     SuccessTalk_SetBox(arg0, 0);
-    index = SuccessFaces_GetPlaceOf(((SuccessTalk *)arg0)->unkEC, ((SuccessTalk *)arg0)->unk8B8);
+    index = SuccessFaces_GetPlaceOf(*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC)), ((SuccessTalk *)arg0)->unk8B8);
     if (index <= 5) {
-        arg0[0x8A8] = 1 << index;
+        ((SuccessTalk *)arg0)->unk8A8 = 1 << index;
     }
 }
 
@@ -1882,9 +1891,9 @@ void SuccessTalk_BringSpeaker(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     idx = ((SuccessTalk *)arg0)->unk8B8;
     p = arg0 + idx % 66;
-    SuccessFaces_Show(((SuccessTalk *)arg0)->unkEC, idx, p[0x8bc], arg2, arg3, flag);
+    SuccessFaces_Show(*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC)), idx, p[OFFSET_OF(SuccessTalk, unk8BC)], arg2, arg3, flag);
     if ((u32)arg3 <= 5) {
-        arg0[0x8a8] = 1 << arg3;
+        ((SuccessTalk *)arg0)->unk8A8 = 1 << arg3;
     }
 }
 
@@ -1892,28 +1901,28 @@ void SuccessTalk_BringSpeaker(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void SuccessTalk_SetStandIn(void *arg0, s32 arg1, s32 arg2) {
     u32 value = (arg1 - 0xF241) & 3;
     ((SuccessTalk *)arg0)->unk8FE = value;
-    SuccessFaces_SetStandIn(((SuccessTalk *)arg0)->unkEC, value, arg2 - 0xF1FF);
+    SuccessFaces_SetStandIn(*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC)), value, arg2 - 0xF1FF);
 }
 
 /* Chooses the look of the stand-in character. */
 void SuccessTalk_SetStandInLook(u8 *arg0, s32 arg1) {
-    fn_1_1CFD60(((u8 *)((SuccessTalk *)arg0)->unkEC), ((SuccessTalk *)arg0)->unk8FE, (arg1 - 0xF250) % 6);
+    fn_1_1CFD60(((u8 *)*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC))), ((SuccessTalk *)arg0)->unk8FE, (arg1 - 0xF250) % 6);
 }
 
 /* Changes the expression of the speaker. */
 void SuccessTalk_SetExpression(u8 *arg0, s32 arg1) {
     u8 *p = arg0 + ((SuccessTalk *)arg0)->unk8B8 % 66;
     p[0x8BC] = arg1 - 0xF120;
-    SuccessFaces_Show(((SuccessTalk *)arg0)->unkEC, ((SuccessTalk *)arg0)->unk8B8, arg1 - 0xF120, -1, -1, 1);
+    SuccessFaces_Show(*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC)), ((SuccessTalk *)arg0)->unk8B8, arg1 - 0xF120, -1, -1, 1);
 }
 
 /* Takes the speaker off the stage. */
 void SuccessTalk_RemoveSpeaker(u8 *arg0) {
-    u32 index = SuccessFaces_GetPlaceOf(((SuccessTalk *)arg0)->unkEC, ((SuccessTalk *)arg0)->unk8B8);
+    u32 index = SuccessFaces_GetPlaceOf(*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC)), ((SuccessTalk *)arg0)->unk8B8);
     if (index <= 5) {
-        arg0[0x8A8] = arg0[0x8A8] & ((1 << index) ^ 0xFF);
+        ((SuccessTalk *)arg0)->unk8A8 = ((SuccessTalk *)arg0)->unk8A8 & ((1 << index) ^ 0xFF);
     }
-    SuccessFaces_Remove(((SuccessTalk *)arg0)->unkEC, ((SuccessTalk *)arg0)->unk8B8);
+    SuccessFaces_Remove(*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC)), ((SuccessTalk *)arg0)->unk8B8);
 }
 
 /* Takes everybody off the stage. */
@@ -1922,34 +1931,34 @@ void SuccessTalk_ClearStage(u8 *arg0)
         typedef struct { u16 a : 4; u16 on : 1; u16 b : 11; } Flags;
     ((Flags *)((u8 *)&((SuccessTalk *)arg0)->unk15C))->on = 1;
     ((SuccessTalk *)arg0)->unk8BA = 0;
-    SuccessFaces_Clear(((SuccessTalk *)arg0)->unkEC, 0);
+    SuccessFaces_Clear(*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC)), 0);
 }
 
 /* Puts the speaker in front of the others. */
 void SuccessTalk_BringSpeakerToFront(u8 *arg0) {
     u16 v = ((SuccessTalk *)arg0)->unk8B8;
     *(u16 *)((u8 *)&((SuccessTalk *)arg0)->unk8BA) = v;
-    SuccessFaces_BringToFront(((SuccessTalk *)arg0)->unkEC, v);
+    SuccessFaces_BringToFront(*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC)), v);
 }
 
 /* Loads the pictures of a character before he comes in. */
 void SuccessTalk_LoadSpeaker(u8 *arg0) {
-    SuccessFaces_Load(((SuccessTalk *)arg0)->unkEC, 1, ((SuccessTalk *)arg0)->unk8B8);
+    SuccessFaces_Load(*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC)), 1, ((SuccessTalk *)arg0)->unk8B8);
 }
 
 /* Shows a mark of surprise or the like over the speaker. */
 void SuccessTalk_StartMark(u8 *arg0, s32 arg1) {
-    SuccessMark_Start(((SuccessTalk *)arg0)->unkEC, arg1, ((SuccessTalk *)arg0)->unk8B8);
+    SuccessMark_Start(*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC)), arg1, ((SuccessTalk *)arg0)->unk8B8);
 }
 
 /* Moves the speaker up or down. */
 void SuccessTalk_MoveSpeaker(u8 *arg0, s32 arg1) {
-    SuccessFaces_MoveVertically(((SuccessTalk *)arg0)->unkEC, ((SuccessTalk *)arg0)->unk8B8, arg1);
+    SuccessFaces_MoveVertically(*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC)), ((SuccessTalk *)arg0)->unk8B8, arg1);
 }
 
 /* Sets how fast the speaker moves. */
 void SuccessTalk_SetSpeakerSpeed(u8 *arg0, s32 arg1) {
-    SuccessFaces_SetSpeed(((SuccessTalk *)arg0)->unkEC, ((SuccessTalk *)arg0)->unk8B8, arg1);
+    SuccessFaces_SetSpeed(*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC)), ((SuccessTalk *)arg0)->unk8B8, arg1);
 }
 #pragma cplusplus on
 extern "C" u8 Player_GetRunSpeed(void *);
@@ -2225,61 +2234,61 @@ s32 SuccessParam_GetByNumber(void *arg0, s32 k) {
     r = 0;
     switch (k) {
     case 0:
-        r = *(s16 *)(lbl_1_bss_BA58 + 0xE8);
+        r = ((SuccessState *)lbl_1_bss_BA58)->player.vitality;
         break;
     case 1:
-        r = *(s16 *)(lbl_1_bss_BA58 + 0xEA);
+        r = ((SuccessState *)lbl_1_bss_BA58)->player.maxVitality;
         break;
     case 2:
-        r = *(s8 *)(lbl_1_bss_BA58 + 0x2A2C);
+        r = *(s8 *)&((SuccessState *)lbl_1_bss_BA58)->motivation;
         break;
     case 3:
-        r = *(s32 *)(lbl_1_bss_BA58 + 0x2C50);
+        r = ((SuccessState *)lbl_1_bss_BA58)->money;
         break;
     case 4:
-        r = *(s16 *)(lbl_1_bss_BA58 + 0x2A30);
+        r = ((SuccessState *)lbl_1_bss_BA58)->ratings[0];
         break;
     case 5:
-        r = *(s16 *)(lbl_1_bss_BA58 + 0x2A32);
+        r = ((SuccessState *)lbl_1_bss_BA58)->ratings[1];
         break;
     case 6:
-        r = *(s8 *)(lbl_1_bss_BA58 + 0x2C4B);
+        r = ((SuccessState *)lbl_1_bss_BA58)->unk2C4B;
         break;
     case 7:
-        r = *(s8 *)(lbl_1_bss_BA58 + 0x2C4C);
+        r = ((SuccessState *)lbl_1_bss_BA58)->unk2C4C;
         break;
     case 8:
-        r = *(s8 *)(lbl_1_bss_BA58 + 0x2D01);
+        r = ((SuccessState *)lbl_1_bss_BA58)->affections[0];
         break;
     case 9:
-        r = *(s8 *)(lbl_1_bss_BA58 + 0x2D02);
+        r = ((SuccessState *)lbl_1_bss_BA58)->affections[1];
         break;
     case 10:
-        r = *(s8 *)(lbl_1_bss_BA58 + 0x2D03);
+        r = ((SuccessState *)lbl_1_bss_BA58)->affections[2];
         break;
     case 11:
-        if (((B *)(lbl_1_bss_BA58 + 0x139))->d) {
+        if (((B *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags139)))->d) {
             r = 1;
-        } else if (((B *)(lbl_1_bss_BA58 + 0x139))->c) {
+        } else if (((B *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags139)))->c) {
             r = -1;
         } else {
             r = 0;
         }
         break;
     case 12:
-        r = *(s16 *)(lbl_1_bss_BA58 + 0x2A1E);
+        r = ((SuccessState *)lbl_1_bss_BA58)->experience[0];
         break;
     case 13:
-        r = *(s16 *)(lbl_1_bss_BA58 + 0x2A22);
+        r = ((SuccessState *)lbl_1_bss_BA58)->experience[2];
         break;
     case 14:
-        r = *(s16 *)(lbl_1_bss_BA58 + 0x2A20);
+        r = ((SuccessState *)lbl_1_bss_BA58)->experience[1];
         break;
     case 15:
-        r = *(s16 *)(lbl_1_bss_BA58 + 0x2A26);
+        r = ((SuccessState *)lbl_1_bss_BA58)->experience[4];
         break;
     case 16:
-        r = *(s16 *)(lbl_1_bss_BA58 + 0x2A24);
+        r = ((SuccessState *)lbl_1_bss_BA58)->experience[3];
         break;
     case 17:
         r = (u8)Player_GetTrajectory(lbl_1_bss_BA58);
@@ -2312,22 +2321,22 @@ s32 SuccessParam_GetByNumber(void *arg0, s32 k) {
         r = (u8)((s32 (*)())Player_GetStamina)(lbl_1_bss_BA58);
         break;
     case 27:
-        r = ((B *)(lbl_1_bss_BA58 + 0x13A))->a;
+        r = ((B *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->a;
         break;
     case 28:
-        r = ((B *)(lbl_1_bss_BA58 + 0x13A))->b;
+        r = ((B *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->b;
         break;
     case 29:
-        r = ((B *)(lbl_1_bss_BA58 + 0x13A))->c;
+        r = ((B *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->c;
         break;
     case 30:
-        r = ((B *)(lbl_1_bss_BA58 + 0x13A))->d;
+        r = ((B *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->d;
         break;
     case 31:
-        r = ((B *)(lbl_1_bss_BA58 + 0x13A))->e;
+        r = ((B *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->e;
         break;
     case 32:
-        r = ((B *)(lbl_1_bss_BA58 + 0x13A))->f;
+        r = ((B *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->f;
         break;
     }
     return r;
@@ -2758,7 +2767,7 @@ void Success_ChangeAbility(void *arg0, s32 id, s32 amount) {
         res = 1;
     }
     if ((u32)SuccessParam_SetAbility(lbl_1_bss_E854, kind, v) == 1) {
-        ((s16 *)((u8 *)arg0 + 0x902))[id] = res;
+        ((s16 *)((u8 *)arg0 + OFFSET_OF(Success, camera.camera[466])))[id] = res;
     }
 }
 
@@ -3108,7 +3117,7 @@ s32 SuccessTalk_TakeNextChange(void *arg0) {
     }
     while (((SuccessTalk *)p)->unk900 < 0x101) {
         s16 idx = (((SuccessTalk *)p)->unk900)++;
-        s16 val = *(s16 *)(p + 0x902 + idx * 2);
+        s16 val = ((SuccessTalk *)p)->unk902[idx];
         lbl_1_bss_94D6 = val;
         if (val != 0) {
             s32 mgr = (s32)SuccessStatusPanel_Get();
@@ -3176,10 +3185,22 @@ extern "C" Obj1DC224 *SuccessScript_Create(Obj1DC224 *obj, u8 arg1, s32 arg2) {
 }
 #pragma cplusplus reset
 
+/* 0x19C bytes */
+typedef struct SuccessScript {
+    /* 000 */ UpdateTask task;
+    /* 038 */ u8 pad38[0x4];
+    /* 03C */ void *unk3C;
+    /* 040 */ void *unk40;
+    /* 044 */ u8 unk44;
+    /* 045 */ u8 obj45[7];
+    /* 04C */ u16 *unk4C;
+    /* 050 */ u8 pad50[0x14C];
+} SuccessScript;
+
 /* Destroys a script. */
 void *SuccessScript_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        lbl_1_bss_9490[arg0[0x44]] = 0;
+        lbl_1_bss_9490[((SuccessScript *)arg0)->unk44] = 0;
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -3188,16 +3209,6 @@ void *SuccessScript_Destroy(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
-typedef struct SuccessScript {
-    /* 0000 */ u8 pad0[0x3C];
-    /* 003C */ void *unk3C;
-    /* 0040 */ void *unk40;
-    /* 0044 */ u8 pad44[0x1];
-    /* 0045 */ u8 obj45[0x7];
-    /* 004C */ u16 *unk4C;
-    /* 0050 */ u8 pad50[0x40];
-    /* 0090 */ u8 obj90[0x4];
-} SuccessScript;
 /* Notes that the script it had started has ended. */
 void SuccessScript_ForgetChild(u8 *arg0, void *arg1) {
     extern void Task_GetCaller(void);
@@ -3232,7 +3243,7 @@ void SuccessScript_Update(u8 *arg0) {
         do {
             r = Success_RunEventScript(arg0);
         } while (f->b7 && r == 0);
-        if (!f->b7 || !f->b5 || lbl_1_bss_BA58[0x107] != 0) {
+        if (!f->b7 || !f->b5 || ((SuccessState *)lbl_1_bss_BA58)->unk107 != 0) {
             break;
         }
     }
@@ -3249,7 +3260,7 @@ void SuccessScript_Update(u8 *arg0) {
 
 /* Frees the level of a script that ends. */
 void SuccessScript_Release(u8 *arg0) {
-    lbl_1_bss_9490[arg0[0x44]] = 0;
+    lbl_1_bss_9490[((SuccessScript *)arg0)->unk44] = 0;
 }
 #pragma dont_inline off
 #pragma cplusplus on
@@ -3288,7 +3299,7 @@ extern "C" s32 Success_RunEventScript(u8 *arg0) {
     if (s->b7 == 0) {
         return 1;
     }
-    if (((Bits *)&lbl_1_bss_BA58[0x139])->b2) {
+    if (((Bits *)&((SuccessState *)lbl_1_bss_BA58)->flags139)->b2) {
         s->b7 = 0;
         return 1;
     }
@@ -3372,7 +3383,7 @@ extern "C" s32 Success_RunEventScript(u8 *arg0) {
         break;
     case 0xF026:
         s->pc = pc + 1;
-        switch (gGameState[0x2B8]) {
+        switch (((GameState *)gGameState)->controllers[0]) {
         default:
             v = 1;
             break;
@@ -3407,7 +3418,7 @@ extern "C" s32 Success_RunEventScript(u8 *arg0) {
         break;
     case 0xF02A:
         s->pc = pc + 2;
-        ((Bits *)&lbl_1_bss_BA58[0x139])->b2 = 1;
+        ((Bits *)&((SuccessState *)lbl_1_bss_BA58)->flags139)->b2 = 1;
         SuccessScript_SetOverride(pc + 2);
         s->b7 = 0;
         return 1;
@@ -4110,12 +4121,12 @@ void SuccessScript_Calculate(u8 *arg0, s32 arg1) {
 
 /* Goes on with another script and comes back afterwards. */
 void SuccessScript_CallScript(u8 *arg0) {
-    u32 i = arg0[0x46];
+    u32 i = ((Success *)arg0)->unk46;
     if (i >= 0x10) {
         *(u8 **)((u8 *)&((SuccessScript *)arg0)->unk4C) += 4;
     } else {
-        *(u8 **)(arg0 + i * 4 + 0x50) = ((u8 *)((SuccessScript *)arg0)->unk4C) + 4;
-        arg0[0x46] = i + 1;
+        *(u8 **)(arg0 + i * 4 + OFFSET_OF(Success, picture)) = ((u8 *)((SuccessScript *)arg0)->unk4C) + 4;
+        ((Success *)arg0)->unk46 = i + 1;
         *(s32 *)((u8 *)&((SuccessScript *)arg0)->unk4C) = Success_GetEventScript(((SuccessScript *)arg0)->unk3C, *(u16 *)(((u8 *)((SuccessScript *)arg0)->unk4C) + 2));
     }
 }
@@ -4126,8 +4137,8 @@ s32 SuccessScript_RunChild(u8 *arg0) {
     struct Flags45 *f = (struct Flags45 *)(((SuccessScript *)arg0)->obj45);
     if (f->b == 0) {
         f->b = 1;
-        ((SuccessScript *)arg0)->unk40 = SuccessScript_Open(arg0, arg0[0x44] + 1, Success_GetEventScript(((SuccessScript *)arg0)->unk3C, *(u16 *)(((u8 *)((SuccessScript *)arg0)->unk4C) + 2)));
-    } else if (SuccessScript_Get(arg0[0x44] + 1) == 0) {
+        ((SuccessScript *)arg0)->unk40 = SuccessScript_Open(arg0, ((Success *)arg0)->unk44 + 1, Success_GetEventScript(((SuccessScript *)arg0)->unk3C, *(u16 *)(((u8 *)((SuccessScript *)arg0)->unk4C) + 2)));
+    } else if (SuccessScript_Get(((Success *)arg0)->unk44 + 1) == 0) {
         f->b = 0;
         *(u8 **)((u8 *)&((SuccessScript *)arg0)->unk4C) += 4;
         return 0;
@@ -4222,7 +4233,7 @@ void SuccessScript_RunElse(u8 *arg0) {
 /* Goes back to the start of a loop. */
 void SuccessScript_RunLoopEnd(u8 *arg0) {
     u16 *p = ((SuccessScript *)arg0)->unk4C;
-    ((SuccessScript *)arg0)->unk4C = ((u16 **)(((SuccessScript *)arg0)->obj90))[*p & 0x1F];
+    ((SuccessScript *)arg0)->unk4C = ((u16 **)(((u8 *)((SuccessScript *)arg0) + OFFSET_OF(Success, picture.pane.position))))[*p & 0x1F];
 }
 
 #pragma use_lmw_stmw on
@@ -4353,8 +4364,8 @@ s32 SuccessScript_TellChanges(u8 *arg0) {
                 id = 0x179;
             }
         }
-        ((SuccessScript *)arg0)->unk40 = SuccessScript_Open(arg0, arg0[0x44] + 1, Success_GetEventScript(((SuccessScript *)arg0)->unk3C, id));
-    } else if (SuccessScript_Get(arg0[0x44] + 1) == 0) {
+        ((SuccessScript *)arg0)->unk40 = SuccessScript_Open(arg0, ((Success *)arg0)->unk44 + 1, Success_GetEventScript(((SuccessScript *)arg0)->unk3C, id));
+    } else if (SuccessScript_Get(((Success *)arg0)->unk44 + 1) == 0) {
         flags->b = 0;
     }
     return 1;
@@ -4390,8 +4401,8 @@ extern "C" void *SuccessTalk_Create(Obj1EA *obj, void *arg1) {
     extern void SuccessStage_KeepPlayerName();
     SuccessBlinkWindow_Create(obj);
     *(void **)obj = ((u8 *)lbl_1_data_4AFF0);
-    *(s32 *)((u8 *)&((SuccessTalk *)obj)->unkEC) = (s32)SuccessStage_Get();
-    ((SuccessTalk *)obj)->unkF0 = 0;
+    *(s32 *)((u8 *)&*(void * *)((u8 *)((SuccessTalk *)obj) + OFFSET_OF(SuccessTalk, window.unkEC))) = (s32)SuccessStage_Get();
+    ((SuccessTalk *)obj)->successScript = 0;
     ((SuccessTalk *)obj)->unkF4 = arg1;
     SuccessStage_KeepPlayerName();
     SuccessTalk_Init(obj);
@@ -4415,8 +4426,8 @@ extern "C" void *SuccessTalk_Destroy(void *arg0, int arg1) {
 extern "C" void SuccessTalk_ForgetChild(void *arg0, void *arg1) {
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (((void *(*)(void))Task_GetCaller)() == ((SuccessTalk *)arg0)->unkF0) {
-            ((SuccessTalk *)arg0)->unkF0 = 0;
+        if (((void *(*)(void))Task_GetCaller)() == ((SuccessTalk *)arg0)->successScript) {
+            ((SuccessTalk *)arg0)->successScript = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -4438,7 +4449,7 @@ extern "C" void SuccessTalk_Update(void *arg0) {
     extern long SuccessTalk_UpdateUse(void *);
     extern long SuccessTalk_StartFinish(void);
     extern long SuccessTalk_Finish(void *);
-    switch (((SuccessTalk *)arg0)->unk35) {
+    switch (*(s8 *)((u8 *)((SuccessTalk *)arg0) + 0x35)) {
     case 1:
         if ((u32)SuccessTalk_StartEntry((unsigned char *)arg0) == 1) ((V1DF354 *)arg0)->vf1C(3);
         break;
@@ -4458,7 +4469,7 @@ extern "C" void SuccessTalk_Update(void *arg0) {
 extern "C" long SuccessTalk_StartEntry(unsigned char *arg0) {
     extern void SuccessTalk_Build(void *);
     extern long Success_StartEvent(unsigned char *);
-    if (SuccessStage_GetFade(((SuccessTalk *)arg0)->unkEC) != 0) {
+    if (SuccessStage_GetFade(*(void * *)((u8 *)((SuccessTalk *)arg0) + OFFSET_OF(SuccessTalk, window.unkEC))) != 0) {
         return 0;
     }
     SuccessTalk_Build(arg0);
@@ -4473,7 +4484,7 @@ extern "C" long SuccessTalk_UpdateUse(void *arg0) {
     if (SuccessScript_Get(0) == 0) {
         return 1;
     }
-    if (lbl_1_bss_BA58[0x107] == 0) {
+    if (((SuccessState *)lbl_1_bss_BA58)->unk107 == 0) {
         ((Flags15C *)((u8 *)&((SuccessTalk *)arg0)->unk15C))->b1 = 0;
         if (Input_IsHeld(0, 7) != 0 || Input_IsHeld(0, 0xE) != 0) {
             ((Flags15C *)((u8 *)&((SuccessTalk *)arg0)->unk15C))->b1 = 1;
@@ -4519,13 +4530,13 @@ void SuccessTalk_Release(void *arg0) {
 /* Starts the chosen event of Success mode. */
 s32 Success_StartEvent(u8 *arg0) {
     struct F { u16 hi : 3; u16 lo : 13; };
-    if ((u32)(*(s32 *)(arg0 + 0xF4) - 1) > 0x3CA) {
+    if ((u32)((s32)((SuccessTalk *)arg0)->unkF4 - 1) > 0x3CA) {
         return 0;
     }
-    ((struct F *)(arg0 + 0x15C))->hi = 0;
+    ((struct F *)(arg0 + OFFSET_OF(SuccessTalk, unk15C)))->hi = 0;
     SuccessTalk_ClearText();
     SuccessTalk_ClearChanges(arg0);
-    *(void **)(arg0 + 0xF0) = SuccessScript_Open(arg0, 0, Success_GetEventScript(arg0, *(s32 *)(arg0 + 0xF4)));
+    ((SuccessTalk *)arg0)->successScript = SuccessScript_Open(arg0, 0, Success_GetEventScript(arg0, (s32)((SuccessTalk *)arg0)->unkF4));
     return 1;
 }
 
@@ -4535,7 +4546,7 @@ s32 Success_GetEventScript(void *arg0, s32 arg1) {
     struct B { u8 a : 5; u8 b : 1; u8 c : 2; };
     extern u8 lbl_1_bss_BA58[];
     extern s32 gSuccessEventScripts[];
-    struct B *flags = (struct B *)(lbl_1_bss_BA58 + 0x139);
+    struct B *flags = (struct B *)&((SuccessState *)lbl_1_bss_BA58)->flags139;
     s32 n;
     if (flags->b) {
         flags->b = 0;
@@ -4584,12 +4595,12 @@ void SuccessEvent_OpenShop(void) {
     void *SuccessShop_Open(void*, void*, s32);
     if (lbl_1_bss_93E2 == 0) {
         u8* p;
-        ((struct Flags138*)(lbl_1_bss_BA58 + 0x138))->b6 = 1;
+        ((struct Flags138*)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags138)))->b6 = 1;
         p = *(u8**)(gMatch + 0x1A0AC);
         lbl_1_bss_9530 = SuccessShop_Open(p, p + 0x380, 0);
         lbl_1_bss_93E2++;
     } else if (SuccessShop_Get() == 0) {
-        ((struct Flags138*)(lbl_1_bss_BA58 + 0x138))->b6 = 0;
+        ((struct Flags138*)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags138)))->b6 = 0;
         SuccessEvent_EndScreen();
     }
 }
@@ -4597,7 +4608,7 @@ void SuccessEvent_OpenShop(void) {
 /* Notes that the discount coupon was used before going into the shop. */
 void SuccessEvent_UseCoupon(void) {
     extern u8 lbl_1_bss_BA58[];
-    if (*(s16 *)(lbl_1_bss_BA58 + 0x2D3C) == 0x3B) {
+    if (((SuccessState *)lbl_1_bss_BA58)->eventValues[4] == 0x3B) {
         lbl_1_bss_BA58[0x2C2D] |= 0x10;
     }
 }
@@ -4608,20 +4619,20 @@ s32 SuccessMate_IsUsed(u8 *arg0);
 void SuccessEvent_ListAilments(void)
 {
     struct Flags13A { u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 b4 : 1; u8 b3 : 1; u8 b2 : 1; u8 rest : 2; };
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = 0;
-    if (((struct Flags13A *)(lbl_1_bss_BA58 + 0x13A))->b7) {
+    ((SuccessState *)lbl_1_bss_BA58)->eventResult = 0;
+    if (((struct Flags13A *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->b7) {
         SuccessEvent_AddAilment(1);
     }
-    if (((struct Flags13A *)(lbl_1_bss_BA58 + 0x13A))->b6) {
+    if (((struct Flags13A *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->b6) {
         SuccessEvent_AddAilment(2);
     }
-    if (((struct Flags13A *)(lbl_1_bss_BA58 + 0x13A))->b5) {
+    if (((struct Flags13A *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->b5) {
         SuccessEvent_AddAilment(3);
     }
-    if (((struct Flags13A *)(lbl_1_bss_BA58 + 0x13A))->b3) {
+    if (((struct Flags13A *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->b3) {
         SuccessEvent_AddAilment(5);
     }
-    if (((struct Flags13A *)(lbl_1_bss_BA58 + 0x13A))->b2) {
+    if (((struct Flags13A *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->b2) {
         SuccessEvent_AddAilment(6);
     }
 }
@@ -4629,29 +4640,29 @@ void SuccessEvent_ListAilments(void)
 /* Adds an ailment to the doctor's list. */
 void SuccessEvent_AddAilment(s16 arg0)
 {
-    switch (*(s16 *)(lbl_1_bss_BA58 + 0x2D32)) {
+    switch (*(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, eventResult))) {
     default:
         return;
     case 0:
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D3C) = arg0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[4] = arg0;
         break;
     case 1:
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D3E) = arg0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[5] = arg0;
         break;
     case 2:
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D40) = arg0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[6] = arg0;
         break;
     case 3:
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D42) = arg0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[7] = arg0;
         break;
     case 4:
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D44) = arg0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[8] = arg0;
         break;
     case 5:
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D46) = arg0;
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[9] = arg0;
         break;
     }
-    (*(s16 *)(lbl_1_bss_BA58 + 0x2D32))++;
+    (*(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, eventResult)))++;
 }
 
 /* The doctor treats an ailment, which may not work. */
@@ -4660,34 +4671,34 @@ void SuccessEvent_TreatAilment(void) {
     typedef struct { u8 b80 : 1; u8 b40 : 1; u8 b20 : 1; u8 b10 : 1; u8 b08 : 1; u8 b04 : 1; u8 b02 : 1; u8 b01 : 1; } F;
     extern u8 lbl_1_bss_BA58[];
     s32 odds;
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = 0;
-    odds = ((u8 *)lbl_1_data_4B048)[(*(s16 *)(lbl_1_bss_BA58 + 0x2D3C) - 1) % 8] + (s8)lbl_1_bss_BA58[0x2C4D] * 5;
+    ((SuccessState *)lbl_1_bss_BA58)->eventResult = 0;
+    odds = ((u8 *)lbl_1_data_4B048)[(((SuccessState *)lbl_1_bss_BA58)->eventValues[4] - 1) % 8] + (s8)lbl_1_bss_BA58[0x2C4D] * 5;
     if (Rand_Range(99) < odds) {
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = -0x32;
-        switch (*(s16 *)(lbl_1_bss_BA58 + 0x2D3C)) {
+        ((SuccessState *)lbl_1_bss_BA58)->eventResult = -0x32;
+        switch (((SuccessState *)lbl_1_bss_BA58)->eventValues[4]) {
         case 1:
-            ((F *)(lbl_1_bss_BA58 + 0x13A))->b80 = 0;
+            ((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->b80 = 0;
             break;
         case 2:
-            ((F *)(lbl_1_bss_BA58 + 0x13A))->b40 = 0;
+            ((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->b40 = 0;
             break;
         case 3:
-            ((F *)(lbl_1_bss_BA58 + 0x13A))->b20 = 0;
+            ((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->b20 = 0;
             break;
         case 5:
-            ((F *)(lbl_1_bss_BA58 + 0x13A))->b08 = 0;
-            if (((F *)(lbl_1_bss_BA58 + 0x13A))->b02) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D3C) = 7;
-                ((F *)(lbl_1_bss_BA58 + 0x13A))->b02 = 0;
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = -0x50;
+            ((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->b08 = 0;
+            if (((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->b02) {
+                ((SuccessState *)lbl_1_bss_BA58)->eventValues[4] = 7;
+                ((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->b02 = 0;
+                ((SuccessState *)lbl_1_bss_BA58)->eventResult = -0x50;
             }
             break;
         case 6:
-            ((F *)(lbl_1_bss_BA58 + 0x13A))->b04 = 0;
-            if (((F *)(lbl_1_bss_BA58 + 0x13A))->b01) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D3C) = 8;
-                ((F *)(lbl_1_bss_BA58 + 0x13A))->b01 = 0;
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = -0x50;
+            ((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->b04 = 0;
+            if (((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->b01) {
+                ((SuccessState *)lbl_1_bss_BA58)->eventValues[4] = 8;
+                ((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->b01 = 0;
+                ((SuccessState *)lbl_1_bss_BA58)->eventResult = -0x50;
             }
             break;
         }
@@ -4702,13 +4713,13 @@ void SuccessEvent_ReadAccept(void) {
 /* Stops the main screen from answering during a game of buttons in an event. */
 void SuccessEvent_LockScreen(void) {
     extern u8 lbl_1_bss_BA58[];
-    lbl_1_bss_BA58[0x138] |= 0x40;
+    ((SuccessState *)lbl_1_bss_BA58)->flags138 |= 0x40;
 }
 
 /* Lets the main screen answer again. */
 void SuccessEvent_UnlockScreen(void) {
     extern u8 lbl_1_bss_BA58[];
-    ((struct Flags138 *)(lbl_1_bss_BA58 + 0x138))->b6 = 0;
+    ((struct Flags138 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags138)))->b6 = 0;
 }
 extern const f32 lbl_1_rodata_17E18[2];
 
@@ -4779,12 +4790,12 @@ void SuccessEvent_MakeRoomInBag(void) {
     extern u8* gMatch;
     if (lbl_1_bss_93E2 == 0) {
         u8* p;
-        ((struct Flags138*)(lbl_1_bss_BA58 + 0x138))->b6 = 1;
+        ((struct Flags138*)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags138)))->b6 = 1;
         p = *(u8**)(gMatch + 0x1A0AC);
         SuccessItemMenu_Open(p, p + 0x380, 2);
         lbl_1_bss_93E2++;
     } else if (SuccessItemMenu_Get() == 0) {
-        ((struct Flags138*)(lbl_1_bss_BA58 + 0x138))->b6 = 0;
+        ((struct Flags138*)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags138)))->b6 = 0;
         SuccessEvent_EndScreen();
     }
 }
@@ -4801,7 +4812,7 @@ s32 SuccessEvent_CanUseCoupon(void) {
 }
 
 void fn_1_1DFE2C(u8* arg0) {
-    arg0[0x27a] = 1;
+    ((TrainingCards *)arg0)->unk27A = 1;
 }
 
 #pragma dont_inline on
@@ -4834,14 +4845,14 @@ void SuccessEvent_ShowOrderBoard(void) {
     s32 SuccessOrderBoard_Get(void);
     if (lbl_1_bss_93E2 == 0) {
         u8* p;
-        ((struct Flags138*)(lbl_1_bss_BA58 + 0x138))->b6 = 1;
+        ((struct Flags138*)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags138)))->b6 = 1;
         SuccessMatch_SetupRules();
         SuccessMatch_SetupTeams();
         p = *(u8**)(gMatch + 0x1A0AC);
         SuccessOrderBoard_Open(p, p + 0x380);
         lbl_1_bss_93E2++;
     } else if (SuccessOrderBoard_Get() == 0) {
-        ((struct Flags138*)(lbl_1_bss_BA58 + 0x138))->b6 = 0;
+        ((struct Flags138*)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags138)))->b6 = 0;
         SuccessEvent_EndScreen();
     }
 }
@@ -4855,9 +4866,9 @@ s32 SuccessAutoBoost_Destroy(void *, s32);
 void SuccessEvent_ReviewMatch(void) {
     void* p;
     s32 flag;
-    *(s16*)(lbl_1_bss_BA58 + 0x2D34) = 0;
-    *(s16*)(lbl_1_bss_BA58 + 0x2D36) = 0;
-    flag = *(s16*)(lbl_1_bss_BA58 + 0x2D3C) != 0;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[0] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[1] = 0;
+    flag = ((SuccessState *)lbl_1_bss_BA58)->eventValues[4] != 0;
     p = Memory_New(1);
     if (p != 0) {
         p = SuccessMatchReview_Create(p, flag);
@@ -4871,7 +4882,7 @@ void SuccessEvent_ReviewMatch(void) {
 void SuccessEvent_AutoBoost(void) {
     void* p;
     lbl_1_bss_93F2 = 0;
-    if (*(u8*)(lbl_1_bss_BA58 + 0x2A1C) != 0) {
+    if (((SuccessState *)lbl_1_bss_BA58)->unk2A1C != 0) {
         p = Memory_New(0x44);
         if (p != 0) {
             p = SuccessAutoBoost_Create(p);
@@ -4887,11 +4898,11 @@ void SuccessEvent_AutoBoost(void) {
 void SuccessEvent_ChoosePlace(void) {
     struct Flags138 { u8 b7 : 1; u8 b6 : 1; u8 rest : 6; };
     if (lbl_1_bss_93E2 == 0) {
-        ((struct Flags138*)(lbl_1_bss_BA58 + 0x138))->b6 = 1;
+        ((struct Flags138*)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags138)))->b6 = 1;
         SuccessPlaceMenu_Open(*(u8**)(gMatch + 0x1A0AC));
         lbl_1_bss_93E2++;
     } else if (SuccessPlaceMenu_Get() == 0) {
-        ((struct Flags138*)(lbl_1_bss_BA58 + 0x138))->b6 = 0;
+        ((struct Flags138*)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags138)))->b6 = 0;
         SuccessEvent_EndScreen();
     }
 }
@@ -5028,16 +5039,16 @@ void OwnPitchShape_Copy(u8 *__restrict dst, const u8 *__restrict src) {
 /* Plays the music of the week: one for each team and another for the matches at the end of the year. */
 void Success_PlayMusic(void) {
     s32 bgm;
-    if (lbl_1_bss_BA58[0x13B] != 0) {
+    if (((SuccessState *)lbl_1_bss_BA58)->unk13B != 0) {
         return;
     }
     bgm = 0x3C39;
-    if (lbl_1_bss_BA58[0x2C48] <= 1) {
-        if (lbl_1_bss_BA58[0x2C49] <= 8 || (lbl_1_bss_BA58[0x2C49] == 9 && lbl_1_bss_BA58[0x2C4A] <= 2)) {
+    if (((SuccessState *)lbl_1_bss_BA58)->year <= 1) {
+        if (((SuccessState *)lbl_1_bss_BA58)->month <= 8 || (((SuccessState *)lbl_1_bss_BA58)->month == 9 && ((SuccessState *)lbl_1_bss_BA58)->week <= 2)) {
             bgm = 0x3C36;
         }
     } else {
-        if (lbl_1_bss_BA58[0x2C49] >= 4 || (lbl_1_bss_BA58[0x2C49] == 3 && lbl_1_bss_BA58[0x2C4A] == 4)) {
+        if (((SuccessState *)lbl_1_bss_BA58)->month >= 4 || (((SuccessState *)lbl_1_bss_BA58)->month == 3 && ((SuccessState *)lbl_1_bss_BA58)->week == 4)) {
             bgm = 0x3C37;
         }
     }
@@ -5075,23 +5086,23 @@ void SuccessEvent_TakeTestResult(void)
 {
     extern u8 lbl_1_bss_BA58[];
     extern u8 *gAtBat;
-    u8 *p = gAtBat + 0x30000;
+    u8 *p = (u8 *)gAtBat + FAR;   /* the fields of AtBatState from there on */
 
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = *(s16 *)(p + 0x79A6);
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D34) = p[0x7999];
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D36) = 1;
-    if (lbl_1_bss_BA58[0x2CF5] == 0x6D) {
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D36) = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->eventResult = *(s16 *)(p + (OFFSET_OF(AtBatState, practicePoints) - FAR));
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[0] = p[0x7999];
+    ((SuccessState *)lbl_1_bss_BA58)->eventValues[1] = 1;
+    if (((SuccessState *)lbl_1_bss_BA58)->practiceResults[0] == 0x6D) {
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[1] = 0;
     }
-    if (lbl_1_bss_BA58[0x2CF5] == 0x6E) {
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D36) = 0;
+    if (((SuccessState *)lbl_1_bss_BA58)->practiceResults[0] == 0x6E) {
+        ((SuccessState *)lbl_1_bss_BA58)->eventValues[1] = 0;
     }
 }
 #pragma pop
 /* Notes the week of the scout's test. */
 void SuccessEvent_NoteScoutWeek(void) {
     extern u8 lbl_1_bss_BA58[];
-    lbl_1_bss_BA58[0x2D25] = Success_CountWeeks(lbl_1_bss_BA58[0x2C48], lbl_1_bss_BA58[0x2C49], lbl_1_bss_BA58[0x2C4A]);
+    ((SuccessState *)lbl_1_bss_BA58)->unk2D25 = Success_CountWeeks(((SuccessState *)lbl_1_bss_BA58)->year, ((SuccessState *)lbl_1_bss_BA58)->month, ((SuccessState *)lbl_1_bss_BA58)->week);
 }
 #pragma dont_inline reset
 extern int Input_IsHeld(void *, int);
@@ -5108,12 +5119,12 @@ void SuccessEvent_ReadLeft(void) {
 /* From March to October lets the player see Emily in the park for the first time. */
 void SuccessEvent_CanMeetEmily(void) {
     extern u8 lbl_1_bss_BA58[];
-    if (lbl_1_bss_BA58[0x2C49] < 3 || lbl_1_bss_BA58[0x2C49] > 10) {
+    if (((SuccessState *)lbl_1_bss_BA58)->month < 3 || ((SuccessState *)lbl_1_bss_BA58)->month > 10) {
         lbl_1_bss_93EE = 0;
         return;
     }
-    *(s8 *)(lbl_1_bss_BA58 + 0x2D24) = -1;
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D12) = Success_CountWeeks(lbl_1_bss_BA58[0x2C48], lbl_1_bss_BA58[0x2C49], lbl_1_bss_BA58[0x2C4A]);
+    ((SuccessState *)lbl_1_bss_BA58)->unk2D24 = -1;
+    ((SuccessState *)lbl_1_bss_BA58)->unk2D12 = Success_CountWeeks(((SuccessState *)lbl_1_bss_BA58)->year, ((SuccessState *)lbl_1_bss_BA58)->month, ((SuccessState *)lbl_1_bss_BA58)->week);
     lbl_1_bss_93EE = 1;
 }
 
@@ -5121,28 +5132,28 @@ void SuccessEvent_CanMeetEmily(void) {
 void SuccessEvent_CanMeetEmilyMonthly(void) {
     extern u8 lbl_1_bss_BA58[];
     s16 cur;
-    if (lbl_1_bss_BA58[0x2C49] < 3 || lbl_1_bss_BA58[0x2C49] > 10) {
+    if (((SuccessState *)lbl_1_bss_BA58)->month < 3 || ((SuccessState *)lbl_1_bss_BA58)->month > 10) {
         lbl_1_bss_93EE = 0;
         return;
     }
-    cur = Success_CountWeeks(lbl_1_bss_BA58[0x2C48], lbl_1_bss_BA58[0x2C49], lbl_1_bss_BA58[0x2C4A]);
-    if (cur - *(s16 *)(lbl_1_bss_BA58 + 0x2D12) < 4) {
+    cur = Success_CountWeeks(((SuccessState *)lbl_1_bss_BA58)->year, ((SuccessState *)lbl_1_bss_BA58)->month, ((SuccessState *)lbl_1_bss_BA58)->week);
+    if (cur - ((SuccessState *)lbl_1_bss_BA58)->unk2D12 < 4) {
         lbl_1_bss_93EE = 0;
         return;
     }
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D12) = Success_CountWeeks(lbl_1_bss_BA58[0x2C48], lbl_1_bss_BA58[0x2C49], lbl_1_bss_BA58[0x2C4A]);
+    ((SuccessState *)lbl_1_bss_BA58)->unk2D12 = Success_CountWeeks(((SuccessState *)lbl_1_bss_BA58)->year, ((SuccessState *)lbl_1_bss_BA58)->month, ((SuccessState *)lbl_1_bss_BA58)->week);
     lbl_1_bss_93EE = 1;
 }
 
 /* Lets the player meet Emily in the park again two weeks after the last time. */
 void SuccessEvent_CanMeetEmilySoon(void) {
     extern u8 lbl_1_bss_BA58[];
-    s16 cur = Success_CountWeeks(lbl_1_bss_BA58[0x2C48], lbl_1_bss_BA58[0x2C49], lbl_1_bss_BA58[0x2C4A]);
-    if (cur - *(s16 *)(lbl_1_bss_BA58 + 0x2D12) < 2) {
+    s16 cur = Success_CountWeeks(((SuccessState *)lbl_1_bss_BA58)->year, ((SuccessState *)lbl_1_bss_BA58)->month, ((SuccessState *)lbl_1_bss_BA58)->week);
+    if (cur - ((SuccessState *)lbl_1_bss_BA58)->unk2D12 < 2) {
         lbl_1_bss_93EE = 0;
         return;
     }
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D12) = Success_CountWeeks(lbl_1_bss_BA58[0x2C48], lbl_1_bss_BA58[0x2C49], lbl_1_bss_BA58[0x2C4A]);
+    ((SuccessState *)lbl_1_bss_BA58)->unk2D12 = Success_CountWeeks(((SuccessState *)lbl_1_bss_BA58)->year, ((SuccessState *)lbl_1_bss_BA58)->month, ((SuccessState *)lbl_1_bss_BA58)->week);
     lbl_1_bss_93EE = 1;
 }
 
@@ -5175,14 +5186,14 @@ void SuccessMatch_ShuffleRivals(void) {
         v[a] = v[b];
         v[b] = t;
     }
-    lbl_1_bss_BA58[0x2D14] = v[0];
-    lbl_1_bss_BA58[0x2D15] = v[1];
-    lbl_1_bss_BA58[0x2D16] = v[2];
-    lbl_1_bss_BA58[0x2D17] = v[3];
-    lbl_1_bss_BA58[0x2D18] = v[4];
-    lbl_1_bss_BA58[0x2D19] = v[5];
-    lbl_1_bss_BA58[0x2D25] = Success_CountWeeks(lbl_1_bss_BA58[0x2C48], lbl_1_bss_BA58[0x2C49], lbl_1_bss_BA58[0x2C4A]);
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = *(s32 *)((u8 *)lbl_1_bss_E7B0 + 0xC);
+    ((SuccessState *)lbl_1_bss_BA58)->rivals[0] = v[0];
+    ((SuccessState *)lbl_1_bss_BA58)->rivals[1] = v[1];
+    ((SuccessState *)lbl_1_bss_BA58)->rivals[2] = v[2];
+    ((SuccessState *)lbl_1_bss_BA58)->rivals[3] = v[3];
+    ((SuccessState *)lbl_1_bss_BA58)->rivals[4] = v[4];
+    ((SuccessState *)lbl_1_bss_BA58)->rivals[5] = v[5];
+    ((SuccessState *)lbl_1_bss_BA58)->unk2D25 = Success_CountWeeks(((SuccessState *)lbl_1_bss_BA58)->year, ((SuccessState *)lbl_1_bss_BA58)->month, ((SuccessState *)lbl_1_bss_BA58)->week);
+    ((SuccessState *)lbl_1_bss_BA58)->eventResult = *(s32 *)((u8 *)lbl_1_bss_E7B0 + 0xC);
 }
 
 /* Picks a bat the player can still carry as a present. */
@@ -5193,46 +5204,46 @@ s32 SuccessGift_PickBat(void) {
         switch (Rand_Range(6)) {
         case 0:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 2) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 2;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 2;
                 ok = 1;
             }
             break;
         case 1:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 3) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 3;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 3;
                 ok = 1;
             }
             break;
         case 2:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 4) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 4;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 4;
                 ok = 1;
             }
             break;
         case 3:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 5) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 5;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 5;
                 ok = 1;
             }
             break;
         case 4:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 7) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 7;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 7;
                 ok = 1;
             }
             break;
         case 5:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 8) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 8;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 8;
                 ok = 1;
             } else if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 9) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 9;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 9;
                 ok = 1;
             }
             break;
         case 6:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 10) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 10;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 10;
                 ok = 1;
             }
             break;
@@ -5254,22 +5265,22 @@ s32 SuccessGift_PickFieldingSpikes(void) {
         switch (Rand_Range(3)) {
         case 0:
             if (SuccessItem_CanAdd(lbl_1_bss_E850, 0x1C)) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x1C;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 0x1C;
                 result = 1;
             } else if (SuccessItem_CanAdd(lbl_1_bss_E850, 0x1D)) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x1D;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 0x1D;
                 result = 1;
             }
             break;
         case 1:
             if (SuccessItem_CanAdd(lbl_1_bss_E850, 0x1E)) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x1E;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 0x1E;
                 result = 1;
             }
             break;
         case 2:
             if (SuccessItem_CanAdd(lbl_1_bss_E850, 0x1F)) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x1F;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 0x1F;
                 result = 1;
             }
             break;
@@ -5396,66 +5407,66 @@ s32 gSuccessEventScripts[972] = {
     0x4009ed6a, 0x4009f0f2, 0x4009f1e0, 0x4009f270, 0x4009f68a, 0x4009fcec, 0x4009fe5e, 0x400a00b6, 0
 };
 void *gSuccessScriptVariables[286] = {
-    (void *)(lbl_1_bss_BA58 + 0xe8), (void *)0x40000, (void *)(lbl_1_bss_BA58 + 0x2d50), (void *)0x40000, (void *)&lbl_1_bss_93EC,
-    (void *)0x20000, (void *)(lbl_1_bss_BA58 + 0x2d3c), (void *)0x40000, (void *)(lbl_1_bss_BA58 + 0x2d3e), (void *)0x40000,
-    (void *)(lbl_1_bss_BA58 + 0x13b), (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x2a32), (void *)0x40000,
-    (void *)(lbl_1_bss_BA58 + 0xfe), (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x2d00), (void *)0x10000,
-    (void *)(lbl_1_bss_BA58 + 0x2d03), (void *)0x20000, (void *)(lbl_1_bss_BA58 + 0x2c4a), (void *)0x10000,
+    (void *)&((SuccessState *)lbl_1_bss_BA58)->player.vitality, (void *)0x40000, (void *)&((SuccessState *)lbl_1_bss_BA58)->eventValues[14], (void *)0x40000, (void *)&lbl_1_bss_93EC,
+    (void *)0x20000, (void *)&((SuccessState *)lbl_1_bss_BA58)->eventValues[4], (void *)0x40000, (void *)&((SuccessState *)lbl_1_bss_BA58)->eventValues[5], (void *)0x40000,
+    (void *)&((SuccessState *)lbl_1_bss_BA58)->unk13B, (void *)0x10000, (void *)&((SuccessState *)lbl_1_bss_BA58)->ratings[1], (void *)0x40000,
+    (void *)&((SuccessState *)lbl_1_bss_BA58)->player.unkFE, (void *)0x10000, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D00, (void *)0x10000,
+    (void *)&((SuccessState *)lbl_1_bss_BA58)->affections[2], (void *)0x20000, (void *)&((SuccessState *)lbl_1_bss_BA58)->week, (void *)0x10000,
     (void *)SuccessEvent_CanFrankTellDream, 0, (void *)&lbl_1_bss_93EE, (void *)0x40000, (void *)&lbl_1_bss_93ED,
-    (void *)0x20000, (void *)(lbl_1_bss_BA58 + 0x2c50), (void *)0x60000, (void *)&lbl_1_bss_94D4, (void *)0x40000,
-    (void *)(lbl_1_bss_BA58 + 0x2d08), (void *)0x20000, (void *)(lbl_1_bss_BA58 + 0x2d09), (void *)0x20000, (void *)(lbl_1_bss_BA58 + 0x2d0a),
-    (void *)0x20000, (void *)Success_PlayMusic, 0, (void *)(lbl_1_bss_BA58 + 0x2c49), (void *)0x10000,
-    (void *)SuccessGift_PickForPitcher, 0, (void *)SuccessGift_PickForFielder, 0, (void *)(lbl_1_bss_BA58 + 0x2d1c),
-    (void *)0x40000, (void *)(lbl_1_bss_BA58 + 0x2a2c), (void *)0x20000, (void *)SuccessEvent_HideDate, 0,
-    (void *)SuccessEvent_ShowDate, 0, (void *)(lbl_1_bss_BA58 + 0x2d11), (void *)0x20000, (void *)(lbl_1_bss_BA58 + 0x134),
-    (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x2d10), (void *)0x20000, (void *)(lbl_1_bss_BA58 + 0x111),
+    (void *)0x20000, (void *)&((SuccessState *)lbl_1_bss_BA58)->money, (void *)0x60000, (void *)&lbl_1_bss_94D4, (void *)0x40000,
+    (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D08, (void *)0x20000, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D09, (void *)0x20000, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D0A,
+    (void *)0x20000, (void *)Success_PlayMusic, 0, (void *)&((SuccessState *)lbl_1_bss_BA58)->month, (void *)0x10000,
+    (void *)SuccessGift_PickForPitcher, 0, (void *)SuccessGift_PickForFielder, 0, (void *)&((SuccessState *)lbl_1_bss_BA58)->gift,
+    (void *)0x40000, (void *)&((SuccessState *)lbl_1_bss_BA58)->motivation, (void *)0x20000, (void *)SuccessEvent_HideDate, 0,
+    (void *)SuccessEvent_ShowDate, 0, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D11, (void *)0x20000, (void *)(((SuccessState *)lbl_1_bss_BA58)->unk125 + 15),
+    (void *)0x10000, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D10, (void *)0x20000, (void *)(((SuccessState *)lbl_1_bss_BA58)->outings + 8),
     (void *)0x20000, (void *)SuccessEvent_RollThiefThrow, 0, (void *)SuccessEvent_RollThiefChase, 0,
-    (void *)(lbl_1_bss_BA58 + 0x2c48), (void *)0x10000, (void *)&lbl_1_bss_93F6, (void *)0x40000, (void *)&lbl_1_bss_93F8,
+    (void *)&((SuccessState *)lbl_1_bss_BA58)->year, (void *)0x10000, (void *)&lbl_1_bss_93F6, (void *)0x40000, (void *)&lbl_1_bss_93F8,
     (void *)0x40000, (void *)&lbl_1_bss_93FA, (void *)0x40000, (void *)&lbl_1_bss_93FC, (void *)0x40000,
     (void *)&lbl_1_bss_93FE, (void *)0x40000, (void *)&lbl_1_bss_9400, (void *)0x40000, (void *)&lbl_1_bss_9402,
     (void *)0x40000, (void *)&lbl_1_bss_9404, (void *)0x40000, (void *)&lbl_1_bss_9406, (void *)0x40000,
-    (void *)SuccessEvent_ChoosePlace, 0, (void *)&lbl_1_bss_93F0, (void *)0x40000, (void *)(lbl_1_bss_BA58 + 0x2d04),
-    (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x2d02), (void *)0x20000, (void *)(lbl_1_bss_BA58 + 0x2d0c), (void *)0x20000,
-    (void *)(lbl_1_bss_BA58 + 0x2d0d), (void *)0x20000, (void *)&lbl_1_bss_93F2, (void *)0x40000,
-    (void *)(lbl_1_bss_BA58 + 0x106), (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x2d01), (void *)0x20000,
-    (void *)(lbl_1_bss_BA58 + 0x2d06), (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x2d32), (void *)0x40000,
-    (void *)(lbl_1_bss_BA58 + 0x2d05), (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x2d1e), (void *)0x40000, (void *)(lbl_1_bss_BA58 + 0x2d07),
+    (void *)SuccessEvent_ChoosePlace, 0, (void *)&lbl_1_bss_93F0, (void *)0x40000, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D04,
+    (void *)0x10000, (void *)&((SuccessState *)lbl_1_bss_BA58)->affections[1], (void *)0x20000, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D0C, (void *)0x20000,
+    (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D0D, (void *)0x20000, (void *)&lbl_1_bss_93F2, (void *)0x40000,
+    (void *)&((SuccessState *)lbl_1_bss_BA58)->unk106, (void *)0x10000, (void *)((SuccessState *)lbl_1_bss_BA58)->affections, (void *)0x20000,
+    (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D06, (void *)0x10000, (void *)&((SuccessState *)lbl_1_bss_BA58)->eventResult, (void *)0x40000,
+    (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D05, (void *)0x10000, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D1E, (void *)0x40000, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D07,
     (void *)0x10000, (void *)SuccessGift_PickSmall, 0, (void *)SuccessMatch_ShuffleRivals, 0,
-    (void *)(lbl_1_bss_BA58 + 0x2a1c), (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x13e), (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x2d1a),
-    (void *)0x20000, (void *)(lbl_1_bss_BA58 + 0x13d), (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x2d14), (void *)0x20000,
-    (void *)(lbl_1_bss_BA58 + 0x2d15), (void *)0x20000, (void *)(lbl_1_bss_BA58 + 0x2d16), (void *)0x20000,
-    (void *)SuccessEvent_ShowOrderBoard, 0, (void *)(lbl_1_bss_BA58 + 0x2d17), (void *)0x20000, (void *)(lbl_1_bss_BA58 + 0x2d18),
-    (void *)0x20000, (void *)(lbl_1_bss_BA58 + 0x2d19), (void *)0x20000, (void *)SuccessGift_PickLarge, 0,
-    (void *)SuccessMates_RemoveSittch, 0, (void *)SuccessEvent_DrawDate, 0, (void *)(lbl_1_bss_BA58 + 0x2a30),
+    (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2A1C, (void *)0x10000, (void *)&((SuccessState *)lbl_1_bss_BA58)->matchKind, (void *)0x10000, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D1A,
+    (void *)0x20000, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk13D, (void *)0x10000, (void *)((SuccessState *)lbl_1_bss_BA58)->rivals, (void *)0x20000,
+    (void *)&((SuccessState *)lbl_1_bss_BA58)->rivals[1], (void *)0x20000, (void *)&((SuccessState *)lbl_1_bss_BA58)->rivals[2], (void *)0x20000,
+    (void *)SuccessEvent_ShowOrderBoard, 0, (void *)&((SuccessState *)lbl_1_bss_BA58)->rivals[3], (void *)0x20000, (void *)&((SuccessState *)lbl_1_bss_BA58)->rivals[4],
+    (void *)0x20000, (void *)&((SuccessState *)lbl_1_bss_BA58)->rivals[5], (void *)0x20000, (void *)SuccessGift_PickLarge, 0,
+    (void *)SuccessMates_RemoveSittch, 0, (void *)SuccessEvent_DrawDate, 0, (void *)((SuccessState *)lbl_1_bss_BA58)->ratings,
     (void *)0x40000, (void *)SuccessMates_CreateSecondTeam, 0, (void *)&lbl_1_bss_94D6, (void *)0x40000,
-    (void *)SuccessEvent_ListAilments, 0, (void *)(lbl_1_bss_BA58 + 0x2d40), (void *)0x40000, (void *)(lbl_1_bss_BA58 + 0x2d42),
-    (void *)0x40000, (void *)(lbl_1_bss_BA58 + 0x2d44), (void *)0x40000, (void *)(lbl_1_bss_BA58 + 0x2d46), (void *)0x40000,
-    (void *)SuccessEvent_TreatAilment, 0, (void *)(lbl_1_bss_BA58 + 0x2d0e), (void *)0x40000,
-    (void *)(lbl_1_bss_BA58 + 0x126), (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x129), (void *)0x10000,
-    (void *)(lbl_1_bss_BA58 + 0x127), (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x12a), (void *)0x10000,
-    (void *)(lbl_1_bss_BA58 + 0x128), (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x12b), (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x12c),
+    (void *)SuccessEvent_ListAilments, 0, (void *)&((SuccessState *)lbl_1_bss_BA58)->eventValues[6], (void *)0x40000, (void *)&((SuccessState *)lbl_1_bss_BA58)->eventValues[7],
+    (void *)0x40000, (void *)&((SuccessState *)lbl_1_bss_BA58)->eventValues[8], (void *)0x40000, (void *)&((SuccessState *)lbl_1_bss_BA58)->eventValues[9], (void *)0x40000,
+    (void *)SuccessEvent_TreatAilment, 0, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D0E, (void *)0x40000,
+    (void *)(((SuccessState *)lbl_1_bss_BA58)->unk125 + 1), (void *)0x10000, (void *)(((SuccessState *)lbl_1_bss_BA58)->unk125 + 4), (void *)0x10000,
+    (void *)(((SuccessState *)lbl_1_bss_BA58)->unk125 + 2), (void *)0x10000, (void *)(((SuccessState *)lbl_1_bss_BA58)->unk125 + 5), (void *)0x10000,
+    (void *)(((SuccessState *)lbl_1_bss_BA58)->unk125 + 3), (void *)0x10000, (void *)(((SuccessState *)lbl_1_bss_BA58)->unk125 + 6), (void *)0x10000, (void *)(((SuccessState *)lbl_1_bss_BA58)->unk125 + 7),
     (void *)0x10000, (void *)SuccessEvent_CanUseCoupon, 0, (void *)SuccessEvent_UseCoupon, 0,
-    (void *)SuccessEvent_OpenShop, 0, (void *)(lbl_1_bss_BA58 + 0x12d), (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x12e),
-    (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x12f), (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x130), (void *)0x10000,
-    (void *)(lbl_1_bss_BA58 + 0x131), (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x132), (void *)0x10000,
+    (void *)SuccessEvent_OpenShop, 0, (void *)(((SuccessState *)lbl_1_bss_BA58)->unk125 + 8), (void *)0x10000, (void *)(((SuccessState *)lbl_1_bss_BA58)->unk125 + 9),
+    (void *)0x10000, (void *)(((SuccessState *)lbl_1_bss_BA58)->unk125 + 10), (void *)0x10000, (void *)(((SuccessState *)lbl_1_bss_BA58)->unk125 + 11), (void *)0x10000,
+    (void *)(((SuccessState *)lbl_1_bss_BA58)->unk125 + 12), (void *)0x10000, (void *)(((SuccessState *)lbl_1_bss_BA58)->unk125 + 13), (void *)0x10000,
     (void *)SuccessEvent_CanMeetEmily, 0, (void *)SuccessEvent_CanMeetEmilyMonthly, 0,
-    (void *)SuccessEvent_CanMeetEmilySoon, 0, (void *)SuccessEvent_CanDoctorNotice, 0, (void *)(lbl_1_bss_BA58 + 0x133),
-    (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x136), (void *)0x10000, (void *)SuccessEvent_CanBenSpy, 0,
-    (void *)SuccessEvent_CanFrankTreat, 0, (void *)(lbl_1_bss_BA58 + 0x137), (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x135),
-    (void *)0x10000, (void *)SuccessGift_PickForCatcher, 0, (void *)(lbl_1_bss_BA58 + 0x2d22), (void *)0x40000,
-    (void *)SuccessEvent_GetGiftPrice, 0, (void *)(lbl_1_bss_BA58 + 0x2d20), (void *)0x40000,
-    (void *)(lbl_1_bss_BA58 + 0x107), (void *)0x10000, (void *)SuccessEvent_LockScreen, 0,
+    (void *)SuccessEvent_CanMeetEmilySoon, 0, (void *)SuccessEvent_CanDoctorNotice, 0, (void *)(((SuccessState *)lbl_1_bss_BA58)->unk125 + 14),
+    (void *)0x10000, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk136, (void *)0x10000, (void *)SuccessEvent_CanBenSpy, 0,
+    (void *)SuccessEvent_CanFrankTreat, 0, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk137, (void *)0x10000, (void *)(((SuccessState *)lbl_1_bss_BA58)->unk125 + 16),
+    (void *)0x10000, (void *)SuccessGift_PickForCatcher, 0, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D22, (void *)0x40000,
+    (void *)SuccessEvent_GetGiftPrice, 0, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D20, (void *)0x40000,
+    (void *)&((SuccessState *)lbl_1_bss_BA58)->unk107, (void *)0x10000, (void *)SuccessEvent_LockScreen, 0,
     (void *)SuccessEvent_ReadRight, 0, (void *)SuccessEvent_ReadLeft, 0, (void *)SuccessEvent_UnlockScreen, 0,
-    (void *)SuccessGift_PickSpikes, 0, (void *)SuccessGift_PickMedium, 0, (void *)(lbl_1_bss_BA58 + 0x2d24), (void *)0x20000,
-    (void *)SuccessEvent_NoteScoutWeek, 0, (void *)(lbl_1_bss_BA58 + 0x144), (void *)0x40000,
-    (void *)SuccessEvent_TakeTestResult, 0, (void *)(lbl_1_bss_BA58 + 0x2d36), (void *)0x40000, (void *)(lbl_1_bss_BA58 + 0x2d34),
+    (void *)SuccessGift_PickSpikes, 0, (void *)SuccessGift_PickMedium, 0, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2D24, (void *)0x20000,
+    (void *)SuccessEvent_NoteScoutWeek, 0, (void *)&((SuccessState *)lbl_1_bss_BA58)->practiceCount, (void *)0x40000,
+    (void *)SuccessEvent_TakeTestResult, 0, (void *)&((SuccessState *)lbl_1_bss_BA58)->eventValues[1], (void *)0x40000, (void *)((SuccessState *)lbl_1_bss_BA58)->eventValues,
     (void *)0x40000, (void *)&lbl_1_bss_93F4, (void *)0x40000, (void *)SuccessEvent_ReadAccept, 0,
     (void *)SuccessEvent_NamePitch, 0, (void *)SuccessEvent_RefreshPanel, 0, (void *)SuccessEvent_MakeRoomInBag, 0,
-    (void *)fn_1_1DFE38, 0, (void *)(lbl_1_bss_BA58 + 0x2c4d), (void *)0x20000, (void *)(lbl_1_bss_BA58 + 0x156),
-    (void *)0x10000, (void *)(lbl_1_bss_BA58 + 0x164), (void *)0x20000, (void *)(lbl_1_bss_BA58 + 0x2a1d), (void *)0x10000,
-    (void *)(lbl_1_bss_BA58 + 0x163), (void *)0x20000, (void *)SuccessEvent_AutoBoost, 0,
-    (void *)SuccessEvent_ReviewMatch, 0, (void *)(lbl_1_bss_BA58 + 0x2d4c), (void *)0x40000, (void *)(lbl_1_bss_BA58 + 0x2d4e),
-    (void *)0x40000, (void *)(lbl_1_bss_BA58 + 0x2d48), (void *)0x40000, (void *)(lbl_1_bss_BA58 + 0x2d4a), (void *)0x40000
+    (void *)fn_1_1DFE38, 0, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2C4D, (void *)0x20000, (void *)(((SuccessState *)lbl_1_bss_BA58)->unk146 + 16),
+    (void *)0x10000, (void *)(((SuccessState *)lbl_1_bss_BA58)->unk157 + 13), (void *)0x20000, (void *)&((SuccessState *)lbl_1_bss_BA58)->unk2A1D, (void *)0x10000,
+    (void *)(((SuccessState *)lbl_1_bss_BA58)->unk157 + 12), (void *)0x20000, (void *)SuccessEvent_AutoBoost, 0,
+    (void *)SuccessEvent_ReviewMatch, 0, (void *)&((SuccessState *)lbl_1_bss_BA58)->eventValues[12], (void *)0x40000, (void *)&((SuccessState *)lbl_1_bss_BA58)->eventValues[13],
+    (void *)0x40000, (void *)&((SuccessState *)lbl_1_bss_BA58)->eventValues[10], (void *)0x40000, (void *)&((SuccessState *)lbl_1_bss_BA58)->eventValues[11], (void *)0x40000
 };
 ScreenCallback lbl_1_data_4AFF0[22] = {
     0, 0, (ScreenCallback)SuccessTalk_Destroy, (ScreenCallback)UpdateTask_TryCast,
@@ -5489,64 +5500,64 @@ void SuccessGift_PickForPitcher(void) {
         switch ((u32)Rand_Range(9)) {
         case 0:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 0xD) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0xD;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 0xD;
                 ok = 1;
             } else if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 0xE) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0xE;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 0xE;
                 ok = 1;
             }
             break;
         case 1:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 0x10) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x10;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 0x10;
                 ok = 1;
             }
             break;
         case 2:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 0x11) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x11;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 0x11;
                 ok = 1;
             }
             break;
         case 3:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 0x12) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x12;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 0x12;
                 ok = 1;
             }
             break;
         case 4:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 0x13) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x13;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 0x13;
                 ok = 1;
             }
             break;
         case 5:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 0x14) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x14;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 0x14;
                 ok = 1;
             }
             break;
         case 6:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 0x15) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x15;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 0x15;
                 ok = 1;
             }
             break;
         case 7:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 0x19) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x19;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 0x19;
                 ok = 1;
             }
             break;
         case 8:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 0x1A) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x1A;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 0x1A;
                 ok = 1;
             }
             break;
         case 9:
             if (((s32 (*)())SuccessItem_CanAdd)(lbl_1_bss_E850, 0x1B) != 0) {
-                *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x1B;
+                *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 0x1B;
                 ok = 1;
             }
             break;
@@ -5559,7 +5570,7 @@ void SuccessGift_PickForPitcher(void) {
         ok = SuccessGift_PickFieldingSpikes();
     }
     if (ok == 0) {
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x2B;
+        *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gift)) = 0x2B;
     }
 }
 
@@ -5573,7 +5584,7 @@ void SuccessGift_PickForFielder(void) {
         result = SuccessGift_PickFieldingSpikes();
     }
     if (result == 0) {
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x2B;
+        ((SuccessState *)lbl_1_bss_BA58)->gift = 0x2B;
     }
 }
 
@@ -5583,14 +5594,14 @@ void SuccessGift_PickForCatcher(void) {
     extern u8 lbl_1_bss_BA58[];
     s32 result = 0;
     if (SuccessItem_CanAdd(lbl_1_bss_E850, 0xF) != 0) {
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0xF;
+        ((SuccessState *)lbl_1_bss_BA58)->gift = 0xF;
         result = 1;
     }
     if (result == 0) {
         result = SuccessGift_PickFieldingSpikes();
     }
     if (result == 0) {
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x2B;
+        ((SuccessState *)lbl_1_bss_BA58)->gift = 0x2B;
     }
 }
 
@@ -5598,7 +5609,7 @@ void SuccessGift_PickForCatcher(void) {
 void SuccessGift_PickSpikes(void *arg0) {
     extern u8 lbl_1_bss_BA58[];
     if (SuccessGift_PickFieldingSpikes() == 0) {
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x2B;
+        ((SuccessState *)lbl_1_bss_BA58)->gift = 0x2B;
     }
 }
 
@@ -5608,33 +5619,33 @@ void SuccessGift_PickSmall(void) {
     extern u8 lbl_1_bss_E850[];
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 0x12) != 0) {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x12;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 0x12;
             return;
         }
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 0x10) != 0) {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x10;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 0x10;
             return;
         }
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 0xD) != 0) {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0xD;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 0xD;
             return;
         }
     } else if (Player_GetMainPosition(lbl_1_bss_BA58) == 2) {
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 0x1C) != 0) {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x1C;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 0x1C;
             return;
         }
     } else {
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 8) != 0) {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 8;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 8;
             return;
         }
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 2) != 0) {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 2;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 2;
             return;
         }
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 0xA) != 0) {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0xA;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 0xA;
             return;
         }
     }
@@ -5647,25 +5658,25 @@ void SuccessGift_PickMedium(void) {
     extern u8 lbl_1_bss_E850[];
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 0x11) != 0) {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x11;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 0x11;
             return;
         }
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 0x15) != 0) {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x15;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 0x15;
             return;
         }
     } else if (Player_GetMainPosition(lbl_1_bss_BA58) == 2) {
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 0x1F) != 0) {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x1F;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 0x1F;
             return;
         }
     } else {
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 3) != 0) {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 3;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 3;
             return;
         }
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 9) != 0) {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 9;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 9;
             return;
         }
     }
@@ -5677,22 +5688,22 @@ void SuccessGift_PickLarge(void) {
     extern u8 lbl_1_bss_E850[];
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 0xE) != 0) {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0xE;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 0xE;
         } else if (SuccessItem_CanAdd(lbl_1_bss_E850, 0x13) != 0) {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x13;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 0x13;
         } else {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x14;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 0x14;
         }
     } else if (Player_GetMainPosition(lbl_1_bss_BA58) == 2) {
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 0x1E) != 0) {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x1E;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 0x1E;
         } else {
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 0x1D;
+            ((SuccessState *)lbl_1_bss_BA58)->gift = 0x1D;
         }
     } else if (SuccessItem_CanAdd(lbl_1_bss_E850, 5) != 0) {
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 5;
+        ((SuccessState *)lbl_1_bss_BA58)->gift = 5;
     } else {
-        *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) = 4;
+        ((SuccessState *)lbl_1_bss_BA58)->gift = 4;
     }
 }
 
@@ -5700,8 +5711,8 @@ void SuccessGift_PickLarge(void) {
 void SuccessEvent_GetGiftPrice(void) {
     extern u8 lbl_1_bss_E850[];
     extern u8 lbl_1_bss_BA58[];
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D1C) =
-        SuccessItem_GetPrice(lbl_1_bss_E850, *(s16 *)(lbl_1_bss_BA58 + 0x2D22), 0);
+    ((SuccessState *)lbl_1_bss_BA58)->gift =
+        SuccessItem_GetPrice(lbl_1_bss_E850, ((SuccessState *)lbl_1_bss_BA58)->unk2D22, 0);
 }
 
 /* Takes Sittch out of the team when he leaves on his mission. */
@@ -5709,8 +5720,8 @@ void SuccessMates_RemoveSittch(void)
 {
     s32 i;
     for (i = 0; i < 40; i++) {
-        if (SuccessMate_IsUsed(lbl_1_bss_BA58 + 0x17C + i * 0x104) && *(u16 *)(lbl_1_bss_BA58 + i * 0x104 + 0x260) == 6) {
-            *(u16 *)(lbl_1_bss_BA58 + i * 0x104 + 0x260) = 0;
+        if (SuccessMate_IsUsed((u8 *)&((SuccessState *)lbl_1_bss_BA58)->mates[i]) && *(u16 *)(lbl_1_bss_BA58 + i * 0x104 + OFFSET_OF(SuccessState, mates[0].player.character)) == 6) {
+            ((SuccessState *)lbl_1_bss_BA58)->mates[i].player.character = 0;
             break;
         }
     }
@@ -5718,7 +5729,7 @@ void SuccessMates_RemoveSittch(void)
 
 /* Tells whether there is a player in a mate slot. */
 s32 SuccessMate_IsUsed(u8 *arg0) {
-    if (*(u16 *)(arg0 + 0xE4) == 0) {
+    if (((SuccessMate *)arg0)->player.character == 0) {
         return 0;
     }
     return Player_GetMainPosition(arg0) != 0;
@@ -5746,42 +5757,42 @@ void SuccessEvent_MarkPlaces(void) {
     if (((s32 (*)(void *))Success_GetTeamFaceSet)((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
         away = 1;
     }
-    if (lbl_1_bss_BA58[0x2C48] == 1 && lbl_1_bss_BA58[0x2C49] == 2 && lbl_1_bss_BA58[0x2C4A] < 3) {
+    if (lbl_1_bss_BA58[OFFSET_OF(SuccessState, year)] == 1 && ((SuccessState *)lbl_1_bss_BA58)->month == 2 && ((SuccessState *)lbl_1_bss_BA58)->week < 3) {
         ok = 0;
     } else {
         ok = 1;
     }
-    if (ok && lbl_1_bss_BA58[0x2C49] >= 2 && lbl_1_bss_BA58[0x2C49] <= 11) {
+    if (ok && ((SuccessState *)lbl_1_bss_BA58)->month >= 2 && ((SuccessState *)lbl_1_bss_BA58)->month <= 11) {
         base = 20;
-        if (((B1 *)(lbl_1_bss_BA58 + 0x2C2C))->b != 0) {
+        if (((B1 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->b != 0) {
             base = 30;
         }
         prob = base + (s8)lbl_1_bss_BA58[0x2C4D] * 5;
         if (away == 0) {
             if (Rand_Range(99) < prob) {
-                lbl_1_bss_BA58[0x113] = 0x35;
+                ((SuccessState *)lbl_1_bss_BA58)->placeEvents[1] = 0x35;
             }
             if (Rand_Range(99) < prob) {
-                lbl_1_bss_BA58[0x114] = 0x35;
+                ((SuccessState *)lbl_1_bss_BA58)->placeEvents[2] = 0x35;
             }
             if (Rand_Range(99) < prob) {
-                lbl_1_bss_BA58[0x115] = 0x35;
+                ((SuccessState *)lbl_1_bss_BA58)->placeEvents[3] = 0x35;
             }
         } else {
             if (Rand_Range(99) < prob) {
-                lbl_1_bss_BA58[0x116] = 0x35;
+                ((SuccessState *)lbl_1_bss_BA58)->placeEvents[4] = 0x35;
             }
             if (Rand_Range(99) < prob) {
-                lbl_1_bss_BA58[0x117] = 0x35;
+                ((SuccessState *)lbl_1_bss_BA58)->placeEvents[5] = 0x35;
             }
             if (Rand_Range(99) < prob) {
-                lbl_1_bss_BA58[0x118] = 0x35;
+                ((SuccessState *)lbl_1_bss_BA58)->placeEvents[6] = 0x35;
             }
         }
     }
-    lbl_1_bss_BA58[0x11A] = 0x1B;
-    if ((lbl_1_bss_BA58[0x2C48] == 1 && lbl_1_bss_BA58[0x2C49] >= 3) || (lbl_1_bss_BA58[0x2C48] == 2 && lbl_1_bss_BA58[0x2C49] <= 7)) {
-        if (lbl_1_bss_BA58[0x2C4A] == 2) {
+    ((SuccessState *)lbl_1_bss_BA58)->placeEvents[8] = 0x1B;
+    if ((lbl_1_bss_BA58[OFFSET_OF(SuccessState, year)] == 1 && ((SuccessState *)lbl_1_bss_BA58)->month >= 3) || (lbl_1_bss_BA58[OFFSET_OF(SuccessState, year)] == 2 && ((SuccessState *)lbl_1_bss_BA58)->month <= 7)) {
+        if (((SuccessState *)lbl_1_bss_BA58)->week == 2) {
             v = 0;
             if (!SuccessEvent_IsFlagSet(0x81)) {
                 if (away == 0) {
@@ -5791,11 +5802,11 @@ void SuccessEvent_MarkPlaces(void) {
                 v = 1;
             }
             if (v) {
-                lbl_1_bss_BA58[0x120] = 6;
+                ((SuccessState *)lbl_1_bss_BA58)->placeEvents[14] = 6;
             }
         }
     }
-    if (away == 0 && lbl_1_bss_BA58[0x2C4A] == 3) {
+    if (away == 0 && ((SuccessState *)lbl_1_bss_BA58)->week == 3) {
         v = 0;
         SuccessEvent_CanFrankTellDream();
         if (*(s16 *)&lbl_1_bss_93EE != 0) {
@@ -5808,7 +5819,7 @@ void SuccessEvent_MarkPlaces(void) {
             v = 1;
         }
         if (v) {
-            lbl_1_bss_BA58[0x122] = 7;
+            ((SuccessState *)lbl_1_bss_BA58)->placeEvents[16] = 7;
         }
     }
     v = 0;
@@ -5819,7 +5830,7 @@ void SuccessEvent_MarkPlaces(void) {
     } else if (SuccessEvent_IsFlagSet(0x9A)) {
         if ((s8)lbl_1_bss_BA58[0x2D0D] != 0) {
             if (SuccessEvent_IsFlagSet(0x9F)) {
-                if (lbl_1_bss_BA58[0x2D00] == 1 || lbl_1_bss_BA58[0x2D00] == 3) {
+                if (((SuccessState *)lbl_1_bss_BA58)->unk2D00 == 1 || ((SuccessState *)lbl_1_bss_BA58)->unk2D00 == 3) {
                     v = 0x11;
                 } else if (!SuccessEvent_IsFlagSet(0xA1)) {
                     if (!SuccessEvent_IsFlagSet(0x9E) || !SuccessEvent_IsFlagSet(0xA0)) {
@@ -5831,7 +5842,7 @@ void SuccessEvent_MarkPlaces(void) {
                     v = 0xC;
                 }
             } else if (SuccessEvent_IsFlagSet(0x9D)) {
-                if (lbl_1_bss_BA58[0x2D00] != 0) {
+                if (((SuccessState *)lbl_1_bss_BA58)->unk2D00 != 0) {
                     v = 0xC;
                 } else if (SuccessEvent_IsFlagSet(0x9E)) {
                     if ((s8)lbl_1_bss_BA58[0x2D02] < 0x50) {
@@ -5851,67 +5862,67 @@ void SuccessEvent_MarkPlaces(void) {
     } else {
         v = 0x11;
     }
-    lbl_1_bss_BA58[0x11C] = v;
+    ((SuccessState *)lbl_1_bss_BA58)->placeEvents[10] = v;
     if (!SuccessEvent_IsFlagSet(0x44)) {
         if (SuccessEvent_IsFlagSet(0x43)) {
-            cur = Success_CountWeeks(lbl_1_bss_BA58[0x2C48], lbl_1_bss_BA58[0x2C49], lbl_1_bss_BA58[0x2C4A]);
- if (cur - *(s16 *)(lbl_1_bss_BA58 + 0x2D12) >= 2) {
-                lbl_1_bss_BA58[0x11F] = 0xD;
+            cur = Success_CountWeeks(lbl_1_bss_BA58[OFFSET_OF(SuccessState, year)], ((SuccessState *)lbl_1_bss_BA58)->month, ((SuccessState *)lbl_1_bss_BA58)->week);
+ if (cur - ((SuccessState *)lbl_1_bss_BA58)->unk2D12 >= 2) {
+                ((SuccessState *)lbl_1_bss_BA58)->placeEvents[13] = 0xD;
             }
         } else if (!SuccessEvent_IsFlagSet(0x42) && SuccessEvent_IsFlagSet(0x3E)) {
             if (!SuccessEvent_IsFlagSet(0x3F)) {
-                if (lbl_1_bss_BA58[0x2C49] >= 3 && lbl_1_bss_BA58[0x2C49] <= 10) {
-                    cur = Success_CountWeeks(lbl_1_bss_BA58[0x2C48], lbl_1_bss_BA58[0x2C49], lbl_1_bss_BA58[0x2C4A]);
- if (cur - *(s16 *)(lbl_1_bss_BA58 + 0x2D12) >= 4) {
-                        lbl_1_bss_BA58[0x11F] = 0xD;
+                if (((SuccessState *)lbl_1_bss_BA58)->month >= 3 && ((SuccessState *)lbl_1_bss_BA58)->month <= 10) {
+                    cur = Success_CountWeeks(lbl_1_bss_BA58[OFFSET_OF(SuccessState, year)], ((SuccessState *)lbl_1_bss_BA58)->month, ((SuccessState *)lbl_1_bss_BA58)->week);
+ if (cur - ((SuccessState *)lbl_1_bss_BA58)->unk2D12 >= 4) {
+                        ((SuccessState *)lbl_1_bss_BA58)->placeEvents[13] = 0xD;
                     }
                 }
             } else if (SuccessEvent_IsFlagSet(0x5F)) {
-                if (SuccessEvent_IsFlagSet(0x41) || lbl_1_bss_BA58[0x2D00] == 0) {
-                    cur = Success_CountWeeks(lbl_1_bss_BA58[0x2C48], lbl_1_bss_BA58[0x2C49], lbl_1_bss_BA58[0x2C4A]);
- if (cur - *(s16 *)(lbl_1_bss_BA58 + 0x2D12) >= 2) {
-                        lbl_1_bss_BA58[0x11F] = 0xD;
+                if (SuccessEvent_IsFlagSet(0x41) || ((SuccessState *)lbl_1_bss_BA58)->unk2D00 == 0) {
+                    cur = Success_CountWeeks(lbl_1_bss_BA58[OFFSET_OF(SuccessState, year)], ((SuccessState *)lbl_1_bss_BA58)->month, ((SuccessState *)lbl_1_bss_BA58)->week);
+ if (cur - ((SuccessState *)lbl_1_bss_BA58)->unk2D12 >= 2) {
+                        ((SuccessState *)lbl_1_bss_BA58)->placeEvents[13] = 0xD;
                     }
                 }
             }
         }
     }
-    if (lbl_1_bss_BA58[0x11F] == 0) {
+    if (((SuccessState *)lbl_1_bss_BA58)->placeEvents[13] == 0) {
         SuccessEvent_CanDoctorNotice();
         if (*(s16 *)&lbl_1_bss_93EE != 0) {
-            lbl_1_bss_BA58[0x11F] = 0x1B;
+            ((SuccessState *)lbl_1_bss_BA58)->placeEvents[13] = 0x1B;
         }
     }
-    lbl_1_bss_BA58[0x11B] = 0x12;
+    ((SuccessState *)lbl_1_bss_BA58)->placeEvents[9] = 0x12;
     if (SuccessEvent_IsFlagSet(0xD6) && !SuccessEvent_IsFlagSet(0xD7)) {
-        lbl_1_bss_BA58[0x123] = 0x13;
+        lbl_1_bss_BA58[OFFSET_OF(SuccessState, unk123)] = 0x13;
     }
-    if (lbl_1_bss_BA58[0x123] == 0) {
+    if (lbl_1_bss_BA58[OFFSET_OF(SuccessState, unk123)] == 0) {
         SuccessEvent_CanBenSpy();
         if (*(s16 *)&lbl_1_bss_93EE != 0) {
-            lbl_1_bss_BA58[0x123] = 0x11;
+            lbl_1_bss_BA58[OFFSET_OF(SuccessState, unk123)] = 0x11;
         }
     }
-    if (lbl_1_bss_BA58[0x123] == 0 && lbl_1_bss_BA58[0x2C4A] != 3) {
+    if (lbl_1_bss_BA58[OFFSET_OF(SuccessState, unk123)] == 0 && ((SuccessState *)lbl_1_bss_BA58)->week != 3) {
         SuccessEvent_CanFrankTreat();
         if (*(s16 *)&lbl_1_bss_93EE != 0) {
-            lbl_1_bss_BA58[0x123] = 7;
+            lbl_1_bss_BA58[OFFSET_OF(SuccessState, unk123)] = 7;
         }
     }
-    if (lbl_1_bss_BA58[0x124] == 0 && !SuccessEvent_IsFlagSet(0xD8) && !SuccessEvent_IsFlagSet(0xE7) && lbl_1_bss_BA58[0x2D00] != 2 && lbl_1_bss_BA58[0x2D00] != 3) {
+    if (lbl_1_bss_BA58[OFFSET_OF(SuccessState, unk124)] == 0 && !SuccessEvent_IsFlagSet(0xD8) && !SuccessEvent_IsFlagSet(0xE7) && ((SuccessState *)lbl_1_bss_BA58)->unk2D00 != 2 && ((SuccessState *)lbl_1_bss_BA58)->unk2D00 != 3) {
         if (!SuccessEvent_IsFlagSet(0xE6)) {
-            if (lbl_1_bss_BA58[0x2C48] == 1) {
+            if (lbl_1_bss_BA58[OFFSET_OF(SuccessState, year)] == 1) {
                 ok = 1;
-                switch (lbl_1_bss_BA58[0x2C49]) {
+                switch (((SuccessState *)lbl_1_bss_BA58)->month) {
                 case 6:
-                    if (lbl_1_bss_BA58[0x2C4A] != 4) {
+                    if (((SuccessState *)lbl_1_bss_BA58)->week != 4) {
                         ok = 0;
                     }
                     break;
                 case 7:
                     break;
                 case 9:
-                    if (lbl_1_bss_BA58[0x2C4A] != 1) {
+                    if (((SuccessState *)lbl_1_bss_BA58)->week != 1) {
                         ok = 0;
                     }
                     break;
@@ -5920,11 +5931,11 @@ void SuccessEvent_MarkPlaces(void) {
                     break;
                 }
                 if (ok) {
-                    lbl_1_bss_BA58[0x124] = 0xB;
+                    lbl_1_bss_BA58[OFFSET_OF(SuccessState, unk124)] = 0xB;
                 }
             }
         } else {
-            lbl_1_bss_BA58[0x124] = 0xB;
+            lbl_1_bss_BA58[OFFSET_OF(SuccessState, unk124)] = 0xB;
         }
     }
 }
@@ -5934,12 +5945,12 @@ void SuccessEvent_MarkPlaces(void) {
 s32 SuccessEvent_CanPlayFixed(s32 arg0)
 {
     if (arg0 == 0xB3) {
-        if (lbl_1_bss_BA58[0x2D00] != 0 || *(s8 *)(lbl_1_bss_BA58 + 0x2D02) < 0x32) {
+        if (((SuccessState *)lbl_1_bss_BA58)->unk2D00 != 0 || ((SuccessState *)lbl_1_bss_BA58)->affections[1] < 0x32) {
             return 0;
         }
     }
     if (arg0 == 0x146) {
-        if (*(s16 *)(lbl_1_bss_BA58 + 0x2A30) < 0x3C || lbl_1_bss_BA58[0xFE] == 2) {
+        if (((SuccessState *)lbl_1_bss_BA58)->ratings[0] < 0x3C || ((SuccessState *)lbl_1_bss_BA58)->player.unkFE == 2) {
             return 0;
         }
     }
@@ -6084,21 +6095,21 @@ s32 SuccessEvent_CheckPeleneFound(s32 arg0)
 s32 SuccessEvent_CheckScoutTest(s32 arg0)
 {
     extern u8 lbl_1_bss_BA58[];
-    s16 cur = Success_CountWeeks(lbl_1_bss_BA58[0x2C48], lbl_1_bss_BA58[0x2C49], lbl_1_bss_BA58[0x2C4A]);
-    s8 prev = lbl_1_bss_BA58[0x2D25];
+    s16 cur = Success_CountWeeks(((SuccessState *)lbl_1_bss_BA58)->year, ((SuccessState *)lbl_1_bss_BA58)->month, ((SuccessState *)lbl_1_bss_BA58)->week);
+    s8 prev = ((SuccessState *)lbl_1_bss_BA58)->unk2D25;
     if (cur - prev < 4) {
         return 0;
     }
-    if ((lbl_1_bss_BA58[0x2C4A] & 1) == 0) {
+    if ((((SuccessState *)lbl_1_bss_BA58)->week & 1) == 0) {
         return 0;
     }
-    if (*(s16 *)(lbl_1_bss_BA58 + 0x2A32) > 0x50) {
+    if (((SuccessState *)lbl_1_bss_BA58)->ratings[1] > 0x50) {
         return 0;
     }
     if (arg0 == 0) {
         return 1;
     }
-    lbl_1_bss_BA58[0x2D25] = Success_CountWeeks(lbl_1_bss_BA58[0x2C48], lbl_1_bss_BA58[0x2C49], lbl_1_bss_BA58[0x2C4A]);
+    ((SuccessState *)lbl_1_bss_BA58)->unk2D25 = Success_CountWeeks(((SuccessState *)lbl_1_bss_BA58)->year, ((SuccessState *)lbl_1_bss_BA58)->month, ((SuccessState *)lbl_1_bss_BA58)->week);
     return 1;
 }
 
@@ -6255,14 +6266,14 @@ s32 SuccessEvent_CheckEmilyShopping(s32 arg0)
     if (SuccessEvent_IsFlagSet(0x3F) == 0) {
         return 0;
     }
-    cur = Success_CountWeeks(lbl_1_bss_BA58[0x2C48], lbl_1_bss_BA58[0x2C49], lbl_1_bss_BA58[0x2C4A]);
-    if (cur - *(s16 *)(lbl_1_bss_BA58 + 0x2D12) < 2) {
+    cur = Success_CountWeeks(((SuccessState *)lbl_1_bss_BA58)->year, ((SuccessState *)lbl_1_bss_BA58)->month, ((SuccessState *)lbl_1_bss_BA58)->week);
+    if (cur - ((SuccessState *)lbl_1_bss_BA58)->unk2D12 < 2) {
         return 0;
     }
     if (arg0 == 0) {
         return SuccessEvent_IsFlagSet(0x5F) == 0;
     }
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D12) = Success_CountWeeks(lbl_1_bss_BA58[0x2C48], lbl_1_bss_BA58[0x2C49], lbl_1_bss_BA58[0x2C4A]);
+    ((SuccessState *)lbl_1_bss_BA58)->unk2D12 = Success_CountWeeks(((SuccessState *)lbl_1_bss_BA58)->year, ((SuccessState *)lbl_1_bss_BA58)->month, ((SuccessState *)lbl_1_bss_BA58)->week);
     return SuccessEvent_SetFlag(0x5F);
 }
 
@@ -6274,10 +6285,10 @@ s32 SuccessEvent_CheckEmilyCheerUp(s32 arg0) {
     if (SuccessEvent_IsFlagSet(0x44) != 0) {
         return 0;
     }
-    if (lbl_1_bss_BA58[0x13D] != 0) {
+    if (((SuccessState *)lbl_1_bss_BA58)->unk13D != 0) {
         return 0;
     }
-    if (lbl_1_bss_BA58[0xFE] == 1) {
+    if (((SuccessState *)lbl_1_bss_BA58)->player.unkFE == 1) {
         return 0;
     }
     if (arg0 == 0) {
@@ -6296,7 +6307,7 @@ s32 SuccessEvent_CheckEmilyCall(s32 arg0)
     if (SuccessEvent_IsFlagSet(0x44) != 0) {
         return 0;
     }
-    if (*(s8 *)(lbl_1_bss_BA58 + 0x2D03) > 0xF) {
+    if (((SuccessState *)lbl_1_bss_BA58)->affections[2] > 0xF) {
         return 0;
     }
     if (arg0 == 0) {
@@ -6314,7 +6325,7 @@ s32 SuccessEvent_CheckEmilyBreakUp(s32 arg0)
     if (SuccessEvent_IsFlagSet(0x44) != 0) {
         return 0;
     }
-    if (*(s8 *)(lbl_1_bss_BA58 + 0x2D03) > 5) {
+    if (((SuccessState *)lbl_1_bss_BA58)->affections[2] > 5) {
         return 0;
     }
     if (arg0 == 0) {
@@ -6329,7 +6340,7 @@ s32 SuccessEvent_CheckBenSpying(s32 arg0) {
     if ((u32)arg0 == 1) {
         return SuccessEvent_SetFlag(0x6F);
     } else {
-        if (SuccessEvent_IsFlagSet(0x6F) != 0 || *(s8 *)(lbl_1_bss_BA58 + 0x2D0C) == 0) {
+        if (SuccessEvent_IsFlagSet(0x6F) != 0 || ((SuccessState *)lbl_1_bss_BA58)->unk2D0C == 0) {
             return 0;
         }
         return 1;
@@ -6340,7 +6351,7 @@ s32 SuccessEvent_CheckBenSpying(s32 arg0) {
 s32 SuccessEvent_CheckBenSpying(s32);
 /* Tells the script whether Ben can be found spying this week. */
 void SuccessEvent_CanBenSpy(void) {
-    if (lbl_1_bss_BA58[0x2C48] == 1 && lbl_1_bss_BA58[0x2C49] >= 9) {
+    if (((SuccessState *)lbl_1_bss_BA58)->year == 1 && ((SuccessState *)lbl_1_bss_BA58)->month >= 9) {
         lbl_1_bss_93EE = SuccessEvent_CheckBenSpying(0);
     } else {
         lbl_1_bss_93EE = 0;
@@ -6366,9 +6377,9 @@ s32 SuccessEvent_CheckBenGift(u32 arg0)
     if (arg0 == 1) {
         return SuccessEvent_SetFlag(0x73);
     }
-    if (*(s8 *)(lbl_1_bss_BA58 + 0x2D0C) < 3) {
+    if (((SuccessState *)lbl_1_bss_BA58)->unk2D0C < 3) {
         k = 0x3E;
-    } else if (*(s8 *)(lbl_1_bss_BA58 + 0x2D0C) < 5) {
+    } else if (((SuccessState *)lbl_1_bss_BA58)->unk2D0C < 5) {
         k = 0x3F;
     } else {
         k = 0x40;
@@ -6400,7 +6411,7 @@ s32 SuccessEvent_CheckFrankTreat(s32 arg0)
     if ((u32)arg0 == 1) {
         return SuccessEvent_SetFlag(0x7C);
     } else {
-        if (!SuccessEvent_IsFlagSet(0x74) || SuccessEvent_IsFlagSet(0x7C) || *(s16 *)(lbl_1_bss_BA58 + 0xE8) >= 0x46) {
+        if (!SuccessEvent_IsFlagSet(0x74) || SuccessEvent_IsFlagSet(0x7C) || ((SuccessState *)lbl_1_bss_BA58)->player.vitality >= 0x46) {
             return 0;
         }
         return 1;
@@ -6411,7 +6422,7 @@ s32 SuccessEvent_CheckFrankTreat(s32 arg0)
 s32 SuccessEvent_CheckFrankTreat(s32);
 /* Tells the script whether Frank can invite the player this week. */
 void SuccessEvent_CanFrankTreat(void) {
-    if (lbl_1_bss_BA58[0x2C48] == 1 && lbl_1_bss_BA58[0x2C49] < 12) {
+    if (((SuccessState *)lbl_1_bss_BA58)->year == 1 && ((SuccessState *)lbl_1_bss_BA58)->month < 12) {
         lbl_1_bss_93EE = SuccessEvent_CheckFrankTreat(0);
     } else {
         lbl_1_bss_93EE = 0;
@@ -6425,7 +6436,7 @@ s32 SuccessEvent_CheckFrankCooking(u32 arg0)
     if (arg0 == 1) {
         return SuccessEvent_SetFlag(0x7E);
     } else {
-        if (!SuccessEvent_IsFlagSet(0x79) || !SuccessEvent_IsFlagSet(0x7D) || SuccessEvent_IsFlagSet(0x7E) || *(s16 *)(lbl_1_bss_BA58 + 0xE8) >= 0x46) {
+        if (!SuccessEvent_IsFlagSet(0x79) || !SuccessEvent_IsFlagSet(0x7D) || SuccessEvent_IsFlagSet(0x7E) || ((SuccessState *)lbl_1_bss_BA58)->player.vitality >= 0x46) {
             return 0;
         }
         return 1;
@@ -6459,7 +6470,7 @@ s32 SuccessEvent_CheckFrankDream(u32 arg0) {
 #pragma dont_inline on
 /* Tells the script whether Frank can tell his dream this week. */
 void SuccessEvent_CanFrankTellDream(void) {
-    if (lbl_1_bss_BA58[0x2C48] >= 2 && (u8)(lbl_1_bss_BA58[0x2C49] + 0xFC) <= 3) {
+    if (((SuccessState *)lbl_1_bss_BA58)->year >= 2 && (u8)(((SuccessState *)lbl_1_bss_BA58)->month + 0xFC) <= 3) {
         lbl_1_bss_93EE = SuccessEvent_CheckFrankDream(0);
     } else {
         lbl_1_bss_93EE = 0;
@@ -6484,7 +6495,7 @@ extern s32 SuccessEvent_CheckDoctorUniform(u32);
 /* Tells the script whether the doctor can be met with the new uniform. */
 void SuccessEvent_CanDoctorNotice(void) {
     lbl_1_bss_93EE = 0;
-    if (lbl_1_bss_BA58[0x2C48] == 1 && lbl_1_bss_BA58[0x2C49] == 12) {
+    if (((SuccessState *)lbl_1_bss_BA58)->year == 1 && ((SuccessState *)lbl_1_bss_BA58)->month == 12) {
         lbl_1_bss_93EE = SuccessEvent_CheckDoctorUniform(0);
     }
 }
@@ -6496,7 +6507,7 @@ s32 SuccessEvent_CheckDoctorProphet(u32 arg0)
     if (arg0 == 1) {
         return SuccessEvent_SetFlag(0x92);
     } else {
-        if (!SuccessEvent_IsFlagSet(0x67) || lbl_1_bss_BA58[0x2C49] == 0xC || *(s8 *)(lbl_1_bss_BA58 + 0x2A2C) >= 8 || SuccessEvent_IsFlagSet(0x92)) {
+        if (!SuccessEvent_IsFlagSet(0x67) || ((SuccessState *)lbl_1_bss_BA58)->month == 0xC || (s8)((SuccessState *)lbl_1_bss_BA58)->motivation >= 8 || SuccessEvent_IsFlagSet(0x92)) {
             return 0;
         }
         return 1;
@@ -6508,7 +6519,7 @@ s32 SuccessEvent_CheckMealDream(u32 arg0) {
     if (arg0 == 1) {
         return SuccessEvent_SetFlag(0xBC);
     } else {
-        if (*(s32 *)(lbl_1_bss_BA58 + 0x2C50) < 5 || SuccessEvent_IsFlagSet(0xBC) != 0) {
+        if (((SuccessState *)lbl_1_bss_BA58)->money < 5 || SuccessEvent_IsFlagSet(0xBC) != 0) {
             return 0;
         }
         return 1;
@@ -6586,7 +6597,7 @@ s32 SuccessEvent_CheckDetectiveAd(s32 arg0) {
         if (SuccessEvent_IsFlagSet(0xD6) != 0) {
             return 0;
         }
-        return lbl_1_bss_BA58[0x2C4A] != 4;
+        return ((SuccessState *)lbl_1_bss_BA58)->week != 4;
     } else {
         return SuccessEvent_SetFlag(0xD6);
     }
@@ -6602,7 +6613,7 @@ s32 SuccessEvent_CheckDetectiveDeadline(s32 arg0)
         if (SuccessEvent_IsFlagSet(0xD7) != 0) {
             return 0;
         }
-        return *(s8 *)(lbl_1_bss_BA58 + 0x2D08) < 0;
+        return ((SuccessState *)lbl_1_bss_BA58)->unk2D08 < 0;
     }
     return 1;
 }
@@ -6871,7 +6882,7 @@ s32 SuccessEvent_CheckLucyMarvin(s32 arg0) {
         if (SuccessEvent_IsFlagSet(0xEB) != 0) {
             return 0;
         }
-        return *(s32 *)(lbl_1_bss_BA58 + 0x2C50) >= 0x50;
+        return ((SuccessState *)lbl_1_bss_BA58)->money >= 0x50;
     } else {
         return SuccessEvent_SetFlag(0xEB);
     }
@@ -6896,7 +6907,7 @@ s32 SuccessEvent_SetFlag(s32 arg0)
     if (word >= 16) {
         return 0;
     }
-    p = (u32 *)(lbl_1_bss_BA58 + word * 4 + 0x2CB0);
+    p = (u32 *)(lbl_1_bss_BA58 + word * 4 + OFFSET_OF(SuccessState, eventFlags));
     bit = 1 << (arg0 % 32);
     if (bit & *p) {
         return 0;
@@ -6912,7 +6923,7 @@ s32 SuccessEvent_IsFlagSet(s32 arg0)
     if (word >= 16) {
         return 0;
     }
-    return (*(u32 *)(lbl_1_bss_BA58 + word * 4 + 0x2CB0) & (1 << (arg0 % 32))) != 0;
+    return (((SuccessState *)lbl_1_bss_BA58)->eventFlags[word] & (1 << (arg0 % 32))) != 0;
 }
 
 /* Takes back the mark that something of the story happened. */

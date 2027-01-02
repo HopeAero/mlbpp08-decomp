@@ -1,5 +1,6 @@
 /* Anim and GEAR. Code from 0x170878 to 0x1756E0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "game/types.h"
 #include "engine/memory.h"
 #include "engine/file/file_data.h"
@@ -227,65 +228,36 @@ extern void __destroy_arr(void *, void *, int, int);
 const s32 s_boneParent[19] = { -1, 0, 1, 0, 3, 0, 5, 6, 7, 7, 9, 9, 6, 12, 12, 14, 14, 6, 0 };
 static const s32 s_legPairs[2][2] = { { 1, 3 }, { 2, 4 } };
 static const s32 s_armPairs[5][2] = { { 7, 12 }, { 8, 13 }, { 9, 14 }, { 10, 15 }, { 11, 16 } };
-typedef struct Anim {
-    /* 0000 */ u8 pad0[0x2C];
-    /* 002C */ u8 obj2C[0x4];
-    /* 0030 */ u8 obj30[0x10];
-    /* 0040 */ u8 obj40[0x10];
-    /* 0050 */ u8 obj50[0x4];
-    /* 0054 */ u8 obj54[0xC];
-    /* 0060 */ u8 obj60[0x10];
-    /* 0070 */ u8 obj70[0x10];
-    /* 0080 */ u8 obj80[0x10];
-    /* 0090 */ u8 obj90[0x10];
-    /* 00A0 */ f32 unkA0;
-    /* 00A4 */ void *unkA4;
-    /* 00A8 */ int unkA8;
-    /* 00AC */ f32 unkAC;
-    /* 00B0 */ f32 unkB0;
-    /* 00B4 */ f32 unkB4;
-    /* 00B8 */ f32 unkB8;
-    /* 00BC */ f32 unkBC;
-    /* 00C0 */ f32 unkC0;
-    /* 00C4 */ f32 unkC4;
-    /* 00C8 */ f32 unkC8;
-    /* 00CC */ f32 unkCC;
-    /* 00D0 */ f32 unkD0;
-    /* 00D4 */ f32 unkD4;
-    /* 00D8 */ f32 unkD8;
-    /* 00DC */ f32 unkDC;
-    /* 00E0 */ u8 padE0[0x4];
-    /* 00E4 */ s32 unkE4;
-} Anim;
+#include "game/anim/anim_data.h"
 /* An animation control with nothing playing. */
 void *Anim_CreateController(u8 *arg0) {
-    *(int *)arg0 = 0;
-    *(int *)((u8 *)&((Anim *)arg0)->unkA4) = 0;
-    ((Anim *)arg0)->unkA8 = 0;
-    ((Flags170878 *)((u8 *)&((Anim *)arg0)->unkAC))->lo = 0;
-    ((Anim *)arg0)->unkB0 = 0.0f;
-    ((Anim *)arg0)->unkB4 = 0.0f;
-    ((Anim *)arg0)->unkB8 = 0.0f;
-    ((Anim *)arg0)->unkBC = 0.0f;
-    ((Anim *)arg0)->unkC0 = 0.0f;
-    arg0[0xC4] = 0;
-    ((Anim *)arg0)->unkC8 = 0.0f;
-    ((Anim *)arg0)->unkD8 = 0.0f;
-    ((Anim *)arg0)->unkD4 = 0.0f;
-    ((Anim *)arg0)->unkD0 = 0.0f;
-    ((Anim *)arg0)->unkDC = 1.0f;
-    arg0[0xE0] = 1;
-    *(int *)((u8 *)&((Anim *)arg0)->unkE4) = 0;
-    ((SetVec172678)Vec4_Set)(arg0 + 0xD0, 0.0f, 0.0f, 0.0f, 1.0f);
+    *(int *)&((Anim *)arg0)->matrices = 0;
+    ((Anim *)arg0)->poses = 0;
+    ((Anim *)arg0)->poseCount = 0;
+    ((Flags170878 *)((u8 *)arg0 + 0xAC))->lo = 0;
+    ((Anim *)arg0)->share = 0.0f;
+    ((Anim *)arg0)->fadeFrames = 0.0f;
+    ((Anim *)arg0)->fadeAt = 0.0f;
+    ((Anim *)arg0)->fourWayShare = 0.0f;
+    ((Anim *)arg0)->fourWayCross = 0.0f;
+    ((Anim *)arg0)->headTiltOn = 0;
+    ((Anim *)arg0)->headTilt = 0.0f;
+    ((Anim *)arg0)->headTurn[2] = 0.0f;
+    ((Anim *)arg0)->headTurn[1] = 0.0f;
+    ((Anim *)arg0)->headTurn[0] = 0.0f;
+    ((Anim *)arg0)->headTurn[3] = 1.0f;
+    ((Anim *)arg0)->poseOn = 1;
+    ((Anim *)arg0)->poseChange = 0;
+    ((SetVec172678)Vec4_Set)(arg0 + OFFSET_OF(Anim, headTurn), 0.0f, 0.0f, 0.0f, 1.0f);
     return arg0;
 }
 /* Puts away the part of a character that plays its motions. */
 void *Anim_DestroyController(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        void *a = ((Anim *)arg0)->unkA4;
+        void *a = ((Anim *)arg0)->poses;
         if (a != 0) {
             __destroy_new_array(a, Anim_DestroyPose);
-            ((Anim *)arg0)->unkA4 = 0;
+            ((Anim *)arg0)->poses = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -295,7 +267,7 @@ void *Anim_DestroyController(void *arg0, s32 arg1) {
 /* Puts away one pose of a skeleton. */
 void *Anim_DestroyPose(u8 *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr(((Anim *)arg0)->obj30, Anim_DestroyBone, 0xe0, 0x13);
+        __destroy_arr(((AnimPose *)arg0)->bones, Anim_DestroyBone, 0xe0, 0x13);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -304,12 +276,12 @@ void *Anim_DestroyPose(u8 *arg0, int arg1) {
 /* Puts away one bone of a pose. */
 void *Anim_DestroyBone(u8 *arg0, int arg1) {
     if (arg0 != 0) {
-        Quat_Destroy(((Anim *)arg0)->obj90, -1);
-        Quat_Destroy(((Anim *)arg0)->obj80, -1);
-        Quat_Destroy(((Anim *)arg0)->obj70, -1);
-        Quat_Destroy(((Anim *)arg0)->obj60, -1);
-        Quat_Destroy(((Anim *)arg0)->obj50, -1);
-        Quat_Destroy(((Anim *)arg0)->obj40, -1);
+        Quat_Destroy(((AnimBone *)arg0)->quats[5], -1);
+        Quat_Destroy(((AnimBone *)arg0)->quats[4], -1);
+        Quat_Destroy(((AnimBone *)arg0)->quats[3], -1);
+        Quat_Destroy(((AnimBone *)arg0)->quats[2], -1);
+        Quat_Destroy(((AnimBone *)arg0)->quats[1], -1);
+        Quat_Destroy(((AnimBone *)arg0)->quats[0], -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -378,7 +350,7 @@ s32 Anim_InitController(Skeleton *sk, s32 owner, s32 count) {
         }
     }
     for (n = 0; n < sk->count; n++) {
-        Pose *pose = &sk->poses[n];
+        Pose *pose = (Pose *)&sk->poses[n];
         for (j = 0; j < 8; j++) {
             pose->unk0[j] = 0;
         }
@@ -411,34 +383,34 @@ s32 Anim_InitController(Skeleton *sk, s32 owner, s32 count) {
 
 /* Creates one pose: the 19 bones of a skeleton. */
 void *Anim_CreatePose(void *arg0) {
-    __construct_array(((Anim *)arg0)->obj30, Anim_CreateBone, Anim_DestroyBone, 0xe0, 0x13);
+    __construct_array(((AnimPose *)arg0)->bones, Anim_CreateBone, Anim_DestroyBone, 0xe0, 0x13);
     return arg0;
 }
 
 /* Creates one bone of a pose, unturned and in no place. */
 void *Anim_CreateBone(u8 *arg0) {
-    Quat_Create(((Anim *)arg0)->obj40);
-    Quat_Create(((Anim *)arg0)->obj50);
-    Quat_Create(((Anim *)arg0)->obj60);
-    Quat_Create(((Anim *)arg0)->obj70);
-    Quat_Create(((Anim *)arg0)->obj80);
-    Quat_Create(((Anim *)arg0)->obj90);
-    *(f32 *)((u8 *)&((Anim *)arg0)->unkA8) = 0.0f;
-    *(f32 *)((u8 *)&((Anim *)arg0)->unkA4) = 0.0f;
-    ((Anim *)arg0)->unkA0 = 0.0f;
-    ((Anim *)arg0)->unkAC = 1.0f;
-    ((Anim *)arg0)->unkB8 = 0.0f;
-    ((Anim *)arg0)->unkB4 = 0.0f;
-    ((Anim *)arg0)->unkB0 = 0.0f;
-    ((Anim *)arg0)->unkBC = 1.0f;
-    ((Anim *)arg0)->unkC8 = 0.0f;
-    ((Anim *)arg0)->unkC4 = 0.0f;
-    ((Anim *)arg0)->unkC0 = 0.0f;
-    ((Anim *)arg0)->unkCC = 1.0f;
-    ((Anim *)arg0)->unkD8 = 0.0f;
-    ((Anim *)arg0)->unkD4 = 0.0f;
-    ((Anim *)arg0)->unkD0 = 0.0f;
-    ((Anim *)arg0)->unkDC = 1.0f;
+    Quat_Create(((AnimBone *)arg0)->quats[0]);
+    Quat_Create(((AnimBone *)arg0)->quats[1]);
+    Quat_Create(((AnimBone *)arg0)->quats[2]);
+    Quat_Create(((AnimBone *)arg0)->quats[3]);
+    Quat_Create(((AnimBone *)arg0)->quats[4]);
+    Quat_Create(((AnimBone *)arg0)->quats[5]);
+    ((AnimBone *)arg0)->vecs[0][2] = 0.0f;
+    ((AnimBone *)arg0)->vecs[0][1] = 0.0f;
+    ((AnimBone *)arg0)->vecs[0][0] = 0.0f;
+    ((AnimBone *)arg0)->vecs[0][3] = 1.0f;
+    ((AnimBone *)arg0)->vecs[1][2] = 0.0f;
+    ((AnimBone *)arg0)->vecs[1][1] = 0.0f;
+    ((AnimBone *)arg0)->vecs[1][0] = 0.0f;
+    ((AnimBone *)arg0)->vecs[1][3] = 1.0f;
+    ((AnimBone *)arg0)->vecs[2][2] = 0.0f;
+    ((AnimBone *)arg0)->vecs[2][1] = 0.0f;
+    ((AnimBone *)arg0)->vecs[2][0] = 0.0f;
+    ((AnimBone *)arg0)->vecs[2][3] = 1.0f;
+    ((AnimBone *)arg0)->vecs[3][2] = 0.0f;
+    ((AnimBone *)arg0)->vecs[3][1] = 0.0f;
+    ((AnimBone *)arg0)->vecs[3][0] = 0.0f;
+    ((AnimBone *)arg0)->vecs[3][3] = 1.0f;
     return arg0;
 }
 /* An animation as it is in the file: its lists are offsets until it is used for the first time. */
@@ -497,7 +469,7 @@ void Anim_SetMotion(void *arg0, int file, int index, int n, int part) {
     if (part == 2 && (clip->flags & 0xF) == 1) {
         return;
     }
-    p = ((Mix171634 *)arg0)->playing[n];
+    p = (Playing171634 *)&((Anim *)arg0)->playing[n][0];
     switch (part) {
     case 2:
         p[1].pack = file;
@@ -505,15 +477,15 @@ void Anim_SetMotion(void *arg0, int file, int index, int n, int part) {
         p[1].clip = clip;
         p[1].at = 0.0f;
         p[1].on = 0;
-        p[0].pack = file;
-        p[0].clipId = index;
-        p[0].clip = clip;
-        p[0].at = 0.0f;
+        ((AnimPlaying *)p)->pack = file;
+        ((AnimPlaying *)p)->clipId = index;
+        *(Clip171634 **)&((AnimPlaying *)p)->clip = clip;
+        ((AnimPlaying *)p)->at = 0.0f;
         p[0].on = 0;
-        Anim_StartChannels(arg0, (void *)file, (State172678 *)&((Mix171634 *)arg0)->poses[n], (Track172678 *)((Mix171634 *)arg0)->playing[n][1].clip, (Track172678 *)p[0].clip);
+        Anim_StartChannels(arg0, (void *)file, (State172678 *)&((Pose171634 *)((Anim *)arg0)->poses)[n], (Track172678 *)(Clip171634 *)((Anim *)arg0)->playing[n][1].clip, (Track172678 *)p[0].clip);
         if (n == 0) {
-            ((Mix171634 *)arg0)->poses[n].legsDone = 0;
-            ((Mix171634 *)arg0)->poses[n].upperDone = 0;
+            ((Pose171634 *)((Anim *)arg0)->poses)[n].legsDone = 0;
+            ((Pose171634 *)((Anim *)arg0)->poses)[n].upperDone = 0;
         }
         break;
     case 1:
@@ -522,20 +494,20 @@ void Anim_SetMotion(void *arg0, int file, int index, int n, int part) {
         p[1].clip = clip;
         p[1].at = 0.0f;
         p[1].on = 0;
-        Anim_StartChannels(arg0, (void *)file, (State172678 *)&((Mix171634 *)arg0)->poses[n], (Track172678 *)p[1].clip, 0);
+        Anim_StartChannels(arg0, (void *)file, (State172678 *)&((Pose171634 *)((Anim *)arg0)->poses)[n], (Track172678 *)p[1].clip, 0);
         if (n == 0) {
-            ((Mix171634 *)arg0)->poses[n].legsDone = 0;
+            ((Pose171634 *)((Anim *)arg0)->poses)[n].legsDone = 0;
         }
         break;
     case 0:
-        p[0].pack = file;
-        p[0].clipId = index;
-        p[0].clip = clip;
-        p[0].at = 0.0f;
+        ((AnimPlaying *)p)->pack = file;
+        ((AnimPlaying *)p)->clipId = index;
+        *(Clip171634 **)&((AnimPlaying *)p)->clip = clip;
+        ((AnimPlaying *)p)->at = 0.0f;
         p[0].on = 0;
-        Anim_StartChannels(arg0, (void *)file, (State172678 *)&((Mix171634 *)arg0)->poses[n], 0, (Track172678 *)p[0].clip);
+        Anim_StartChannels(arg0, (void *)file, (State172678 *)&((Pose171634 *)((Anim *)arg0)->poses)[n], 0, (Track172678 *)p[0].clip);
         if (n == 0) {
-            ((Mix171634 *)arg0)->poses[n].upperDone = 0;
+            ((Pose171634 *)((Anim *)arg0)->poses)[n].upperDone = 0;
         }
         break;
     }
@@ -545,7 +517,7 @@ void Anim_SetMotion(void *arg0, int file, int index, int n, int part) {
 /* Starts a motion at once, without a soft change from the one before. */
 void Anim_StartMotion(u8 *arg0, int file, int offset, int arg3, int arg4) {
     struct E { int a; int b; int c; f32 d; u8 f0 : 1; u8 rest : 7; };
-    struct E *e = (struct E *)(((Anim *)arg0)->obj2C);
+    struct E *e = (struct E *)(((Anim *)arg0)->playing[1]);
     e[0].a = 0; e[0].b = 0; e[0].c = 0; e[0].d = 0.0f; e[0].f0 = 0;
     e[1].a = 0; e[1].b = 0; e[1].c = 0; e[1].d = 0.0f; e[1].f0 = 0;
     e[2].a = 0; e[2].b = 0; e[2].c = 0; e[2].d = 0.0f; e[2].f0 = 0;
@@ -558,7 +530,7 @@ void Anim_StartMotion(u8 *arg0, int file, int offset, int arg3, int arg4) {
 /* Starts two motions at once to show something in between, such as a swing at middle height and a low one. */
 void Anim_StartTwoMotions(u8 *arg0, int a1, int a2, int a3, int a4, int a5, int a6) {
     struct E { int a; int b; int c; f32 d; u8 f0 : 1; u8 rest : 7; };
-    struct E *e = (struct E *)(((Anim *)arg0)->obj54);
+    struct E *e = (struct E *)(((Anim *)arg0)->playing[2]);
     int z = 0;
     f32 zero = 0.0f;
     e[0].a = z; e[0].b = z; e[0].c = z; e[0].d = zero; e[0].f0 = z;
@@ -574,22 +546,22 @@ extern void Anim_KeepFadingMotion(void *, int);
 void Anim_FadeToMotion(u8 *arg0, int file, int offset, f32 arg3, int arg4) {
     struct E { int a; int b; int c; f32 d; u8 f0 : 1; u8 rest : 7; };
     struct Flags { u8 a : 1; u8 b : 1; u8 c : 1; u8 d : 5; };
-    struct E *e = (struct E *)(((Anim *)arg0)->obj2C);
+    struct E *e = (struct E *)(((Anim *)arg0)->playing[1]);
     e[2].a = 0; e[2].b = 0; e[2].c = 0; e[2].d = 0.0f; e[2].f0 = 0;
     e[3].a = 0; e[3].b = 0; e[3].c = 0; e[3].d = 0.0f; e[3].f0 = 0;
     e[4].a = 0; e[4].b = 0; e[4].c = 0; e[4].d = 0.0f; e[4].f0 = 0;
     e[5].a = 0; e[5].b = 0; e[5].c = 0; e[5].d = 0.0f; e[5].f0 = 0;
     Anim_KeepFadingMotion(arg0, arg4);
     Anim_SetMotion(arg0, file, offset, 0, arg4);
-    ((struct Flags *)((u8 *)&((Anim *)arg0)->unkAC))->c = 1;
-    ((Anim *)arg0)->unkB4 = arg3;
-    ((Anim *)arg0)->unkB8 = 0.0f;
+    ((Anim *)arg0)->fading = 1;
+    ((Anim *)arg0)->fadeFrames = arg3;
+    ((Anim *)arg0)->fadeAt = 0.0f;
 }
 /* Starts one animation on the legs and another on the upper body; the current one fades into them over the given frames. */
 void Anim_FadeToLegsAndTrunk(u8 *arg0, int arg1, int arg2, f32 arg3, int arg4, int arg5) {
     struct E { int a; int b; int c; f32 d; u8 f0 : 1; u8 rest : 7; };
     struct Flags { u8 a : 1; u8 b : 1; u8 c : 1; u8 d : 5; };
-    struct E *e = (struct E *)(((Anim *)arg0)->obj54);
+    struct E *e = (struct E *)(((Anim *)arg0)->playing[2]);
     e[0].a = 0; e[0].b = 0; e[0].c = 0; e[0].d = 0.0f; e[0].f0 = 0;
     e[1].a = 0; e[1].b = 0; e[1].c = 0; e[1].d = 0.0f; e[1].f0 = 0;
     e[2].a = 0; e[2].b = 0; e[2].c = 0; e[2].d = 0.0f; e[2].f0 = 0;
@@ -597,9 +569,9 @@ void Anim_FadeToLegsAndTrunk(u8 *arg0, int arg1, int arg2, f32 arg3, int arg4, i
     Anim_KeepFadingMotion(arg0, 2);
     Anim_SetMotion(arg0, arg1, arg2, 0, 1);
     Anim_SetMotion(arg0, arg4, arg5, 0, 0);
-    ((struct Flags *)((u8 *)&((Anim *)arg0)->unkAC))->c = 1;
-    ((Anim *)arg0)->unkB4 = arg3;
-    ((Anim *)arg0)->unkB8 = 0.0f;
+    ((Anim *)arg0)->fading = 1;
+    ((Anim *)arg0)->fadeFrames = arg3;
+    ((Anim *)arg0)->fadeAt = 0.0f;
 }
 #pragma use_lmw_stmw on
 /* Starts four motions at once, the corners of a reach, so that the glove can go to any point between them. */
@@ -614,9 +586,9 @@ typedef struct Slot171508 { s32 a, b; s32 c; f32 d; s32 e; } Slot171508;
 /* Gives the motion that one channel of a character is playing, or nothing. */
 int Anim_GetClip(char *arg0, int arg1, int arg2) {
     if (arg2 == 2) {
-        return ((Slot171508 (*)[2])(arg0 + 4))[arg1][0].c;
+        return (s32)((Anim *)arg0)->playing[arg1][0].clip;
     }
-    return ((Slot171508 (*)[2])(arg0 + 4))[arg1][arg2].c;
+    return *(s32 *)&((Anim *)arg0)->playing[arg1][arg2].clip;
 }
 typedef struct Slot171538 { s32 a, b, c; f32 d; u8 f0 : 1; u8 rest : 7; } Slot171538;
 typedef struct Ctl171538 { s32 owner; Slot171538 p[4][2]; Slot171538 *poses; s32 n; u8 a : 1; u8 b : 1; u8 c : 1; u8 d : 5; } Ctl171538;
@@ -627,11 +599,11 @@ void Anim_Clear(void *arg0) {
     s32 j;
     for (i = 0; i < 4; i++) {
     for (j = 0; j < 2; j++) {
- Slot171538 *s = &m->p[i][j];
-s->a = 0;
- s->b = 0;
- s->c = 0;
- s->d = 0.0f;
+ Slot171538 *s = (Slot171538 *)&((Anim *)m)->playing[i][j];
+((AnimPlaying *)s)->pack = 0;
+ ((AnimPlaying *)s)->clipId = 0;
+ *(s32 *)&((AnimPlaying *)s)->clip = 0;
+ ((AnimPlaying *)s)->at = 0.0f;
  s->f0 = 0;
     }
     }
@@ -644,13 +616,13 @@ void Anim_UpdateBlend(Mix171634 *m, s32 force) {
     Pose171634 *poses[4];
     s32 i;
     s32 j;
-    Pose171634 *pose = m->poses;
+    Pose171634 *pose = (Pose171634 *)((Anim *)m)->poses;
     for (i = 0; i < 4; i++) {
-        for (j = 1; j >= 0; j--) { slots[j][i] = &m->playing[i][j]; }
+        for (j = 1; j >= 0; j--) { slots[j][i] = (Playing171634 *)&((Anim *)m)->playing[i][j]; }
         poses[i] = pose++;
     }
     if (m->fading) {
-        if (m->fadeAt >= m->fadeFrames || m->fadeFrames < 1.0f) {
+        if (((Anim *)m)->fadeAt >= ((Anim *)m)->fadeFrames || ((Anim *)m)->fadeFrames < 1.0f) {
             slots[1][1]->clip = 0;
             slots[1][1]->at = 0.0f;
             slots[1][1]->on = 0;
@@ -659,11 +631,11 @@ void Anim_UpdateBlend(Mix171634 *m, s32 force) {
             slots[0][1]->on = 0;
             m->fading = 0;
         } else {
-            m->share = 1.0f - m->fadeAt / m->fadeFrames;
-            m->fadeAt += 1.0f;
+            ((Anim *)m)->share = 1.0f - ((Anim *)m)->fadeAt / ((Anim *)m)->fadeFrames;
+            ((Anim *)m)->fadeAt += 1.0f;
         }
     }
-    if (force || m->always) {
+    if (force || ((Anim *)m)->poseOn) {
         s32 on = m->on;
         for (i = 0; i < 4; i++) {
             slots[1][i]->on = on;
@@ -735,11 +707,11 @@ typedef struct Bone171AB8 { u32 words[13]; u32 pad34[3]; f32 q[6][4]; struct { u
     }
 /* Leaves the current animation as the one that fades out: finishes its pose and moves it to the second channel. */
 void Anim_KeepFadingMotion(void *arg0, int part) {
-    Pose171634 *pose = ((Mix171634 *)arg0)->poses;
-    Playing171634 *legs = &((Mix171634 *)arg0)->playing[0][1];
-    Playing171634 *upper = &((Mix171634 *)arg0)->playing[0][0];
-    Playing171634 *oldLegs = &((Mix171634 *)arg0)->playing[1][1];
-    Playing171634 *oldUpper = &((Mix171634 *)arg0)->playing[1][0];
+    Pose171634 *pose = (Pose171634 *)((Anim *)arg0)->poses;
+    Playing171634 *legs = (Playing171634 *)&((Anim *)arg0)->playing[0][1];
+    Playing171634 *upper = (Playing171634 *)((Anim *)arg0)->playing;
+    Playing171634 *oldLegs = (Playing171634 *)&((Anim *)arg0)->playing[1][1];
+    Playing171634 *oldUpper = (Playing171634 *)&((Anim *)arg0)->playing[1][0];
     Pose171634 *oldPose = pose + 1;
     switch (part) {
     case 2:
@@ -816,9 +788,9 @@ void Anim_SetFrame(Mix171634 *m, s32 n, s32 part, f32 at) {
         if (at < 0.0f) {
             at = 0.0f;
         }
-        m->playing[n][0].at = at;
+        ((Anim *)m)->playing[n][0].at = at;
         if (m->playing[n][1].clip == m->playing[n][0].clip) {
-            m->playing[n][1].at = at;
+            ((Anim *)m)->playing[n][1].at = at;
         }
     } else {
         Clip171634 *clip = m->playing[n][part].clip;
@@ -851,46 +823,46 @@ s32 Anim_Advance(Mix171634 *m, s32 loop, s32 n, s32 part, f32 step) {
     }
     ended = 0;
     if (part == 2) {
-        p = &m->playing[n][0];
+        p = (Playing171634 *)&((Anim *)m)->playing[n][0];
     } else {
-        p = &m->playing[n][part];
+        p = (Playing171634 *)&((Anim *)m)->playing[n][part];
     }
-    if (p->clip == 0) {
+    if (((AnimPlaying *)p)->clip == 0) {
         return 0;
     }
-    frames = p->clip->frames;
-    p->at += step;
+    frames = ((Clip171634 *)((AnimPlaying *)p)->clip)->frames;
+    ((AnimPlaying *)p)->at += step;
     if (loop == 1) {
         if (step > 0.0f) {
-            if (p->at >= (frames - 1.0f)) {
-                p->at -= (frames - 1.0f);
-                if (p->at < 0.0f || p->at >= (frames - 1.0f)) {
-                    p->at = 0.0f;
+            if (((AnimPlaying *)p)->at >= (frames - 1.0f)) {
+                ((AnimPlaying *)p)->at -= (frames - 1.0f);
+                if (((AnimPlaying *)p)->at < 0.0f || ((AnimPlaying *)p)->at >= (frames - 1.0f)) {
+                    ((AnimPlaying *)p)->at = 0.0f;
                 }
                 ended = 1;
             }
-        } else if (p->at < 0.0f) {
+        } else if (((AnimPlaying *)p)->at < 0.0f) {
             p->at += (frames - 1.0f);
-            if (p->at < 0.0f || p->at >= (frames - 1.0f)) {
-                p->at = 0.0f;
+            if (p->at < 0.0f || ((AnimPlaying *)p)->at >= (frames - 1.0f)) {
+                ((AnimPlaying *)p)->at = 0.0f;
             }
             ended = 1;
         }
     } else {
         if (step > 0.0f) {
-            if (p->at >= frames - 1.0f) {
-                p->at = frames - 1.0f;
+            if (((AnimPlaying *)p)->at >= frames - 1.0f) {
+                ((AnimPlaying *)p)->at = frames - 1.0f;
                 ended = 1;
             }
-        } else if (p->at < 0.0f) {
-            p->at = 0.0f;
+        } else if (((AnimPlaying *)p)->at < 0.0f) {
+            ((AnimPlaying *)p)->at = 0.0f;
             ended = 1;
         }
     }
     if (part == 2 && m->playing[n][1].clip == m->playing[n][0].clip) {
-        m->playing[n][1].at = p->at;
+        ((Anim *)m)->playing[n][1].at = ((AnimPlaying *)p)->at;
     }
-    pose = &m->poses[n];
+    pose = &((Pose171634 *)((Anim *)m)->poses)[n];
     switch (part) {
     case 2:
         {
@@ -964,47 +936,47 @@ void Anim_SetWaistUnmirrored(u8 *arg0, int arg1) {
 
 /* Sets how much of the second motion shows when two are mixed. */
 void Anim_SetShare(u8 *arg0, f32 arg1) {
-    ((Anim *)arg0)->unkB0 = arg1;
+    ((Anim *)arg0)->share = arg1;
 }
 
 /* Tells how much of the second motion shows when two are mixed. */
 f32 Anim_GetShare(u8 *arg0) {
-    return ((Anim *)arg0)->unkB0;
+    return ((Anim *)arg0)->share;
 }
 
 /* Gives the final place and turn of one bone of a character. */
 u8 *Anim_GetBoneMatrix(u8 **arg0, int arg1) {
-    return *arg0 + arg1 * 0x30;
+    return ((Anim *)arg0)->matrices + arg1 * 0x30;
 }
 
 /* With four motions at once, sets how far to go from the first to the second of each pair. */
 void Anim_SetFourWayShare(char *self, f32 v) {
-    *(float *)((u8 *)&((Anim *)self)->unkBC) = v;
+    ((Anim *)self)->fourWayShare = v;
 }
 
 /* With four motions at once, sets how far to go from the first pair to the second. */
 void Anim_SetFourWayCross(char *arg0, f32 arg1) {
-    *(float *)((u8 *)&((Anim *)arg0)->unkC0) = arg1;
+    ((Anim *)arg0)->fourWayCross = arg1;
 }
 
 /* With four motions at once, tells how far it is from the first to the second of each pair. */
 f32 Anim_GetFourWayShare(char *self) {
-    return *(float *)((u8 *)&((Anim *)self)->unkBC);
+    return ((Anim *)self)->fourWayShare;
 }
 
 /* With four motions at once, tells how far it is from the first pair to the second. */
 f32 Anim_GetFourWayCross(char *self) {
-    return *(float *)((u8 *)&((Anim *)self)->unkC0);
+    return ((Anim *)self)->fourWayCross;
 }
 
 /* Chooses whether the head is tilted on top of what the motion does. */
 void Anim_SetHeadTiltOn(char *self, char v) {
-    *(char *)(self + 0xC4) = v;
+    ((Anim *)self)->headTiltOn = v;
 }
 
 /* Sets how much the head is tilted on top of what the motion does. */
 void Anim_SetHeadTilt(u8* arg0, f32 arg1) {
-    ((Anim *)arg0)->unkC8 = arg1;
+    ((Anim *)arg0)->headTilt = arg1;
 }
 
 /* Turns the head on top of what the motion does, to look at something. */
@@ -1017,12 +989,12 @@ void Anim_SetHeadTurn(f32 *__restrict arg0, f32 *__restrict arg1) {
 
 /* Tells how much the head is turned on top of what the motion does. */
 f32* Anim_GetHeadTurn(u8* arg0) {
-    return (f32*)((u8 *)&((Anim *)arg0)->unkD0);
+    return ((Anim *)arg0)->headTurn;
 }
 
 /* Stops working out the pose of a character while he is hidden, to save time. */
 void Anim_SetPoseOn(u8* arg0, s32 arg1) {
-    arg0[0xE0] = arg1;
+    ((Anim *)arg0)->poseOn = arg1;
 }
 
 #pragma pop
@@ -1030,12 +1002,12 @@ void Anim_SetPoseOn(u8* arg0, s32 arg1) {
 /* Gives a character something that retouches its pose after the motion, such as the reach of a swing. */
 void Anim_SetPoseChange(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    ((Anim *)arg0)->unkE4 = arg1;
+    ((Anim *)arg0)->poseChange = arg1;
 }
 
 /* Gives what retouches a character's pose after the motion. */
 s32 Anim_GetPoseChange(void *arg0) {
-    return ((Anim *)arg0)->unkE4;
+    return ((Anim *)arg0)->poseChange;
 }
 
 extern f32 lbl_1_bss_8DC0[][4];
@@ -1278,7 +1250,7 @@ extern "C" void Anim_CalcMatrices(Mix171634 *m, Playing171634 **legs, Playing171
             Anim_ReadPose(m, legs[1], upper[1], poses[1]);
             Anim_MirrorPose(m, legs[1], upper[1], poses[1]);
         }
-        Anim_MixPoses(m, legs[0], upper[0], poses[0], legs[1], upper[1], poses[1], m->share);
+        Anim_MixPoses(m, legs[0], upper[0], poses[0], legs[1], upper[1], poses[1], ((Anim *)m)->share);
         Anim_JoinBones(m, poses[0]);
     } else {
         Anim_ReadPose(m, legs[0], upper[0], poses[0]);
@@ -1289,35 +1261,35 @@ extern "C" void Anim_CalcMatrices(Mix171634 *m, Playing171634 **legs, Playing171
         Anim_MirrorPose(m, legs[2], upper[2], poses[2]);
         Anim_ReadPose(m, legs[3], upper[3], poses[3]);
         Anim_MirrorPose(m, legs[3], upper[3], poses[3]);
-        Anim_MixPoses(m, legs[0], upper[0], poses[0], legs[1], upper[1], poses[1], m->upper);
-        Anim_MixPoses(m, legs[2], upper[2], poses[2], legs[3], upper[3], poses[3], m->upper);
-        Anim_MixPoses(m, legs[0], upper[0], poses[0], legs[2], upper[2], poses[2], m->across);
+        Anim_MixPoses(m, legs[0], upper[0], poses[0], legs[1], upper[1], poses[1], ((Anim *)m)->fourWayShare);
+        Anim_MixPoses(m, legs[2], upper[2], poses[2], legs[3], upper[3], poses[3], ((Anim *)m)->fourWayShare);
+        Anim_MixPoses(m, legs[0], upper[0], poses[0], legs[2], upper[2], poses[2], ((Anim *)m)->fourWayCross);
         Anim_JoinBones(m, poses[0]);
     }
     pose = (u8 *)poses[0];
-    if (m->tilt) {
+    if (((Anim *)m)->headTiltOn) {
         Vec174218 axis __attribute__((aligned(16)));
         Vec174218 q __attribute__((aligned(16)));
         Quat_Create(&q);
         { f32 *v = (f32 *)&axis; v[0] = 0.0f; v[1] = 0.0f; v[2] = 1.0f; v[3] = 1.0f; }
-        Quat_FromAxisAngle(&q, &axis, m->tiltAmount);
+        Quat_FromAxisAngle(&q, &axis, ((Anim *)m)->headTilt);
         Quat_MultiplyBy(pose + 0xFA0, &q);
         Quat_Destroy(&q, -1);
     }
     pose2 = (u8 *)poses[0];
-    if (0.0f != m->turn[0] || 0.0f != m->turn[1] || 0.0f != m->turn[2]) {
+    if (0.0f != ((Anim *)m)->headTurn[0] || 0.0f != ((Anim *)m)->headTurn[1] || 0.0f != ((Anim *)m)->headTurn[2]) {
         Vec174218 q __attribute__((aligned(16)));
         Quat_Create(&q);
         Quat_FromAngles(&q, m->turn);
         Quat_MultiplyBy(pose2 + 0xFA0, &q);
         Quat_Destroy(&q, -1);
     }
-    if (m->hook) {
-        ((Hook17310C *)m->hook)->turn((u8 *)poses[0] + 0x30);
+    if ((void *)((Anim *)m)->poseChange) {
+        ((Hook17310C *)(void *)((Anim *)m)->poseChange)->turn((u8 *)poses[0] + 0x30);
     }
     i = 0;
     bone = (u8 *)&((Bone17 *)((u8 *)poses[0] + 0x30))[i];
-    mtx = (u8 *)m->owner;
+    mtx = (u8 *)(s32)((Anim *)m)->matrices;
     for (; i < 19; i++, bone += 0xE0, mtx += 0x30) {
         Mtx_SetIdentity(mtx);
         Quat_ToMatrix(bone + 0x90, mtx);

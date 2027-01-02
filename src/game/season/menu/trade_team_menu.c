@@ -1,5 +1,7 @@
 /* TradeTeamMenu, DEL and SeasonFielderRoleMenu. Code from 0x6712CC to 0x67219C of ovl_main. */
 #include "common.h"
+#include "game/season/menu/office_menu_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -36,7 +38,8 @@
 
 /* Trade Team Menu: 0x2E20 bytes. */
 typedef struct TradeTeamMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ u8 obj2BA8[0x6C];
@@ -417,35 +420,35 @@ __declspec(weak) void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_SaveAdvanceChoices(void *);
     if (Input_IsMinusPressed(0) != 0) {
         OfficeMenu_ChangePanel(p);
-    } else if (Node_IsVisible(OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(*(u8 **)(p + 0x2BC8)) == 0) {
+    } else if (Node_IsVisible(OfficeActions_GetRootNode(((u8 *)((OfficeMenu *)p)->unk2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(((u8 *)((OfficeMenu *)p)->unk2BC8)) == 0) {
         if (Input_IsUpPressed(0) != 0) {
-            OfficeActions_MoveActionUp(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionUp(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDownPressed(0) != 0) {
-            OfficeActions_MoveActionDown(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionDown(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsRightPressed(0) != 0) {
-            OfficeActions_OpenActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_OpenActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsLeftPressed(0) != 0) {
-            OfficeActions_MoveActionLeft(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionLeft(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsCancelPressed(0) != 0) {
-            OfficeActions_CloseActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_CloseActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDeletePressed(0) != 0) {
-            if (OfficeActions_SaveAdvanceChoices(*(void **)(p + 0x2BC8)) != 0) {
+            if (OfficeActions_SaveAdvanceChoices(((OfficeMenu *)p)->unk2BC8) != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = 0xEF;
+                ((OfficeMenu *)p)->unk2BB0 = 0xEF;
                 Screen_SetState(p, 7);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
-            s32 r = OfficeActions_ChooseAction(*(void **)(p + 0x2BC8));
+            s32 r = OfficeActions_ChooseAction(((OfficeMenu *)p)->unk2BC8);
             if (r != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = r;
+                ((OfficeMenu *)p)->unk2BB0 = r;
                 if (r == 5) {
-                    YesNoWindow_SetText(*(void **)(p + 0x2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
-                    YesNoWindow_Open(*(void **)(p + 0x2BDC), 1, 1);
+                    YesNoWindow_SetText(((void *)((OfficeMenu *)p)->unk2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
+                    YesNoWindow_Open(((void *)((OfficeMenu *)p)->unk2BDC), 1, 1);
                     OfficeMenu_SetStep(p, 6);
                 } else {
                     Screen_SetState(p, 7);
@@ -1155,7 +1158,7 @@ void *SeasonTradeState_GetPartnerTeam(void);
 /* Prepares the trade partner list. */
 void *TradeTeamMenu_Create(u8 *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_15BFE8);
+    ((TradeTeamMenu *)arg0)->vtable = ((u8 *)lbl_1_data_15BFE8);
     ((TradeTeamMenu *)arg0)->unk2BA4 = -1;
     ListCursor_Create(((TradeTeamMenu *)arg0)->obj2BA8);
     *(s32 *)((u8 *)&((TradeTeamMenu *)arg0)->unk2C1C) = 0;
@@ -1189,23 +1192,23 @@ extern "C" void TradeTeamMenu_Release(u8 *arg0) {
     s32 i;
     fn_1_E4D1C(arg0);
     for (i = 0; i < 42; i++) {
-        if (*(Obj657618 **)(arg0 + i * 4 + 0x2CCC) != 0) {
-            delete *(Obj657618 **)(arg0 + i * 4 + 0x2CCC);
-            *(Obj657618 **)(arg0 + i * 4 + 0x2CCC) = 0;
+        if (*(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradeTeamMenu, obj2CCC)) != 0) {
+            delete *(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradeTeamMenu, obj2CCC));
+            *(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradeTeamMenu, obj2CCC)) = 0;
         }
-        if (*(Obj657618 **)(arg0 + i * 4 + 0x2D74) != 0) {
-            delete *(Obj657618 **)(arg0 + i * 4 + 0x2D74);
-            *(Obj657618 **)(arg0 + i * 4 + 0x2D74) = 0;
+        if (*(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradeTeamMenu, obj2D74)) != 0) {
+            delete *(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradeTeamMenu, obj2D74));
+            *(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradeTeamMenu, obj2D74)) = 0;
         }
-        if (*(Obj657618 **)(arg0 + i * 4 + 0x2C24) != 0) {
-            delete *(Obj657618 **)(arg0 + i * 4 + 0x2C24);
-            *(Obj657618 **)(arg0 + i * 4 + 0x2C24) = 0;
+        if (*(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradeTeamMenu, obj2C24)) != 0) {
+            delete *(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradeTeamMenu, obj2C24));
+            *(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradeTeamMenu, obj2C24)) = 0;
         }
     }
     for (i = 0; i < 2; i++) {
-        if (*(Obj657618 **)(arg0 + i * 4 + 0x2C14) != 0) {
-            delete *(Obj657618 **)(arg0 + i * 4 + 0x2C14);
-            *(Obj657618 **)(arg0 + i * 4 + 0x2C14) = 0;
+        if (*(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradeTeamMenu, obj2C14)) != 0) {
+            delete *(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradeTeamMenu, obj2C14));
+            *(Obj657618 **)(arg0 + i * 4 + OFFSET_OF(TradeTeamMenu, obj2C14)) = 0;
         }
     }
     if (((Obj657618 *)((TradeTeamMenu *)arg0)->unk2C20) != 0) {
@@ -1262,10 +1265,10 @@ void TradeTeamMenu_Build(u8 *arg0) {
     SeasonScreen_Build(arg0);
     Screen_AddTitle(arg0, FILE_season_trade, 0x40000B1C);
     ListCursor_SetOrientation(((TradeTeamMenu *)arg0)->obj2BA8, 1);
-    fn_1_8216C(arg0 + 0x2BA8, 1);
-    ListCursor_SetColumns(arg0 + 0x2BA8, 7);
-    ListCursor_SetCount(arg0 + 0x2BA8, 0x2A);
-    ListCursor_SetIndex(arg0 + 0x2BA8, 0);
+    fn_1_8216C(arg0 + OFFSET_OF(TradeTeamMenu, obj2BA8), 1);
+    ListCursor_SetColumns(arg0 + OFFSET_OF(TradeTeamMenu, obj2BA8), 7);
+    ListCursor_SetCount(arg0 + OFFSET_OF(TradeTeamMenu, obj2BA8), 0x2A);
+    ListCursor_SetIndex(arg0 + OFFSET_OF(TradeTeamMenu, obj2BA8), 0);
     TradeTeamMenu_FillDivisionTeams((struct S671AEC *)arg0);
     TradeTeamMenu_RefreshTeamCursor(arg0, 0);
     TradeTeamMenu_SetStep(arg0, 0);
@@ -1338,9 +1341,9 @@ void TradeTeamMenu_SelectTradePartner(u8 *arg0) {
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
         s32 idx = ListCursor_GetIndex(((TradeTeamMenu *)arg0)->obj2BA8);
-        q = arg0 + idx * 4;
-        t = TeamLogo_GetTeam(*(void **)(q + 0x2C24));
-        if ((*(struct VObj6717CC **)(q + 0x2C24))->vf54() != 0) {
+        q = (u8 *)&((TradeTeamMenu *)arg0)->vtable + idx * 4;
+        t = TeamLogo_GetTeam(*(void * *)((TradeTeamMenu *)q)->obj2C24);
+        if ((*(struct VObj6717CC * *)((TradeTeamMenu *)q)->obj2C24)->vf54() != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
         } else if (t != 0x2C) {
             SeasonTradeState_SetPartnerTeam(SeasonTradeState_Get(), t);
@@ -1377,7 +1380,7 @@ void TradeTeamMenu_RefreshTeamCursor(void *self, s32 unused) {
     u8 *arg0 = (u8 *)self;
     s32 idx = ListCursor_GetIndex(((TradeTeamMenu *)arg0)->obj2BA8);
     CursorFrame_SetSizeKind(((TradeTeamMenu *)arg0)->unk2C20, 8);
-    Pane_SetPos(((TradeTeamMenu *)arg0)->unk2C20, ((void *(*)(void *))Pane_GetPos)(*(void **)(arg0 + idx * 4 + 0x2C24)));
+    Pane_SetPos(((TradeTeamMenu *)arg0)->unk2C20, ((void *(*)(void *))Pane_GetPos)(*(void * *)(((TradeTeamMenu *)arg0)->obj2C24 + idx * 4)));
 }
 struct S671AEC { u8 pad0[0x2BA8]; u8 cursor[0x74]; void *m2C1C; void *m2C20; void *m2C24[42]; void *m2CCC[42]; void *m2D74[42]; };
 #pragma dont_inline on

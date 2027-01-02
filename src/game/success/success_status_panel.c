@@ -1,5 +1,9 @@
 /* SuccessStatusPanel. Code from 0x1FB230 to 0x1FCD38 of ovl_main. */
 #include "common.h"
+#include "game/success/success_data.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_state_data.h"
+#include "game/success/success_status_panel_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
@@ -149,7 +153,7 @@ extern "C" void SuccessStatusPanel_Build(void *arg0) {
     if (p->x38 != 0) {
         p->x5C = SuccessStage_GetScreenLayer(p->x38);
     } else {
-        p->x5C = ((MatchState *)gMatch)->unk1A0AC + 0x380;
+        p->x5C = ((MatchState *)gMatch)->unk1A0AC + OFFSET_OF(Success, layer);
     }
     for (i = 0; i < 9; i++) {
         p->x9C[i] = 0;
@@ -317,16 +321,16 @@ extern "C" void SuccessStatusPanel_DestroyParts(void *arg0) {
 
 /* Places the panel up or down. */
 void SuccessStatusPanel_SetHeight(u8 *arg0, s32 arg1) {
-    void *obj = *(void **)(arg0 + 0x5C);
+    void *obj = ((SuccessStatusPanel *)arg0)->unk5C;
     s32 v;
     if (obj != NULL) {
-        v = *(s16 *)(arg0 + 0x56) + arg1;
+        v = ((SuccessStatusPanel *)arg0)->unk56 + arg1;
         Pane_SetY(obj, (f32)v);
-        if (*(s8 *)(arg0 + 0x54) == 0 && v > 0x40) {
+        if ((s8)((SuccessStatusPanel *)arg0)->unk54 == 0 && v > 0x40) {
             v = 0x40;
         }
-        arg0[0x98] = v;
-        Pane_SetY(*(void **)(arg0 + 0x70), (f32)v);
+        ((SuccessStatusPanel *)arg0)->unk98 = v;
+        Pane_SetY(((SuccessStatusPanel *)arg0)->unk70, (f32)v);
     }
 }
 
@@ -334,13 +338,13 @@ void SuccessStatusPanel_SetHeight(u8 *arg0, s32 arg1) {
 extern "C" void SuccessStatusPanel_SnapValues(void *);
 /* Shows the panel with the values of the moment. */
 extern "C" void SuccessStatusPanel_Show(u8 *arg0) {
-    Unk1FEB54 *obj = *(Unk1FEB54 **)(arg0 + 0x5C);
+    Unk1FEB54 *obj = ((Unk1FEB54 *)((SuccessStatusPanel *)arg0)->unk5C);
     if (obj != NULL) {
         obj->vf10(1);
-        if (*(s16 *)(arg0 + 0x56) != 0 && ((lbl_1_bss_BA58[0x138] >> 7) & 1)) {
-            arg0[0x54] = 1;
+        if (((SuccessStatusPanel *)arg0)->unk56 != 0 && ((((SuccessState *)lbl_1_bss_BA58)->flags138 >> 7) & 1)) {
+            ((SuccessStatusPanel *)arg0)->unk54 = 1;
         } else {
-            arg0[0x54] = 0;
+            ((SuccessStatusPanel *)arg0)->unk54 = 0;
         }
         SuccessStatusPanel_Refresh(arg0);
         SuccessStatusPanel_SnapValues(arg0);
@@ -350,7 +354,7 @@ extern "C" void SuccessStatusPanel_Show(u8 *arg0) {
 
 /* Makes the panel go down and close. */
 void SuccessStatusPanel_Close(u8 *arg0) {
-    *(s8 *)(arg0 + 0x54) = -2;
+    *(s8 *)&((SuccessStatusPanel *)arg0)->unk54 = -2;
 }
 
 #pragma push
@@ -361,46 +365,46 @@ void SuccessStatusPanel_UpdateMove(void * p_) {
     if ((s8)p[0x54] == 0) {
         SuccessStatusPanel_UpdateAutoHide(p);
         if ((s8)p[0x99] != 0) {
-            p[0x99] -= 8;
+            ((SuccessStatusPanel *)p)->unk99 -= 8;
             if ((s8)p[0x99] < 8) {
-                p[0x99] = 0;
+                ((SuccessStatusPanel *)p)->unk99 = 0;
             }
-            Pane_SetY(*(void **)(p + 0x6C), (f32)(s8)p[0x99]);
+            Pane_SetY(((SuccessStatusPanel *)p)->unk6C, (f32)(s8)p[0x99]);
         }
         return;
     }
     if ((s8)p[0x54] == 1) {
-        *(s16 *)(p + 0x56) -= 14;
-        if (*(s16 *)(p + 0x56) <= 0) {
-            *(s16 *)(p + 0x56) = 0;
-            p[0x54] = 0;
-            *(s16 *)(p + 0x5A) = 0;
+        ((SuccessStatusPanel *)p)->unk56 -= 14;
+        if (((SuccessStatusPanel *)p)->unk56 <= 0) {
+            ((SuccessStatusPanel *)p)->unk56 = 0;
+            ((SuccessStatusPanel *)p)->unk54 = 0;
+            ((SuccessStatusPanel *)p)->unk5A = 0;
         }
         if ((s8)p[0x99] != 0) {
-            p[0x99] -= 8;
+            ((SuccessStatusPanel *)p)->unk99 -= 8;
             if ((s8)p[0x99] < 8) {
-                p[0x99] = 0;
+                ((SuccessStatusPanel *)p)->unk99 = 0;
             }
-            Pane_SetY(*(void **)(p + 0x6C), (f32)(s8)p[0x99]);
+            Pane_SetY(((SuccessStatusPanel *)p)->unk6C, (f32)(s8)p[0x99]);
         }
     } else {
         if ((s8)p[0x99] < 0x40) {
-            p[0x99] += 8;
+            ((SuccessStatusPanel *)p)->unk99 += 8;
             if ((s8)p[0x99] > 0x40) {
-                p[0x99] = 0x40;
+                ((SuccessStatusPanel *)p)->unk99 = 0x40;
             }
-            Pane_SetY(*(void **)(p + 0x6C), (f32)(s8)p[0x99]);
+            Pane_SetY(((SuccessStatusPanel *)p)->unk6C, (f32)(s8)p[0x99]);
         }
-        *(s16 *)(p + 0x56) += 14;
-        if (*(s16 *)(p + 0x56) >= 0x80) {
-            *(s16 *)(p + 0x56) = 0x80;
+        ((SuccessStatusPanel *)p)->unk56 += 14;
+        if (((SuccessStatusPanel *)p)->unk56 >= 0x80) {
+            ((SuccessStatusPanel *)p)->unk56 = 0x80;
             if ((s8)p[0x54] == -2) {
                 UpdateTask_SetFinished(p, 1);
             } else {
                 SuccessStatusPanel_Hide(p);
             }
-            p[0x54] = 0;
-            *(s16 *)(p + 0x5A) = 0;
+            ((SuccessStatusPanel *)p)->unk54 = 0;
+            ((SuccessStatusPanel *)p)->unk5A = 0;
             return;
         }
     }
@@ -446,7 +450,7 @@ extern "C" void SuccessStatusPanel_UpdateAutoHide(void *arg0) {
         p->x58 = 1;
     }
     if (on != 0) {
-        if (((B8 *)&lbl_1_bss_BA58[0x138])->a) {
+        if (((B8 *)&((SuccessState *)lbl_1_bss_BA58)->flags138)->a) {
             if (p->x5A >= 300) {
                 p->x58 = -1;
             } else {
@@ -483,17 +487,17 @@ extern "C" void SuccessStatusPanel_UpdateAutoHide(void *arg0) {
 
 /* Chooses the side of the abilities by the position of the player. */
 void SuccessStatusPanel_ResetSide(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    ((SuccessStatusPanel *)arg0)->unk40 = 0;
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
-        M2C_FIELD(arg0, s32 *, 0x48) = 0;
-        M2C_FIELD(arg0, s32 *, 0x50) = 0;
+        ((SuccessStatusPanel *)arg0)->unk48 = 0;
+        ((SuccessStatusPanel *)arg0)->unk50 = 0;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x48) = 1;
-        M2C_FIELD(arg0, s32 *, 0x50) = 1;
+        ((SuccessStatusPanel *)arg0)->unk48 = 1;
+        ((SuccessStatusPanel *)arg0)->unk50 = 1;
     }
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, u8 *, 0x4C) = 0;
-    M2C_FIELD(arg0, u8 *, 0x3D) = 7;
+    ((SuccessStatusPanel *)arg0)->unk44 = 0;
+    ((SuccessStatusPanel *)arg0)->unk4C = 0;
+    ((SuccessStatusPanel *)arg0)->unk3D = 7;
 }
 
 #pragma dont_inline on
@@ -525,12 +529,12 @@ extern "C" void SuccessStatusPanel_Hide(void *arg0) {
 #pragma cplusplus on
 /* Shows the panel in place at once. */
 extern "C" void SuccessStatusPanel_ShowAtOnce(u8 *arg0) {
-    Unk1FEB54 *obj = *(Unk1FEB54 **)(arg0 + 0x5C);
+    Unk1FEB54 *obj = ((Unk1FEB54 *)((SuccessStatusPanel *)arg0)->unk5C);
     if (obj != NULL) {
         obj->vf10(1);
-        arg0[0x54] = 0;
-        *(s16 *)(arg0 + 0x56) = 0;
-        arg0[0x99] = 0x40;
+        ((SuccessStatusPanel *)arg0)->unk54 = 0;
+        ((SuccessStatusPanel *)arg0)->unk56 = 0;
+        ((SuccessStatusPanel *)arg0)->unk99 = 0x40;
         SuccessStatusPanel_SetHeight(arg0, 0);
         SuccessStatusPanel_Refresh(arg0);
         SuccessStatusPanel_SnapValues(arg0);
@@ -561,12 +565,12 @@ void SuccessStatusPanel_Refresh(void *arg0) {
 void SuccessStatusPanel_SetView(void *arg0, s32 arg1) {
     SuccessStatusPanel_ResetSide(arg0);
     if (arg1 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x40) = arg1;
+        ((SuccessStatusPanel *)arg0)->unk40 = arg1;
         if (arg1 >= 3) {
             if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
-                M2C_FIELD(arg0, s32 *, 0x48) = 0;
+                ((SuccessStatusPanel *)arg0)->unk48 = 0;
             } else {
-                M2C_FIELD(arg0, s32 *, 0x48) = 1;
+                ((SuccessStatusPanel *)arg0)->unk48 = 1;
             }
         }
     }
@@ -578,20 +582,20 @@ void SuccessStatusPanel_SetView(void *arg0, s32 arg1) {
 /* Takes vitality and money of the player and draws name, face and frame. */
 extern "C" void SuccessStatusPanel_RefreshState(void *arg) {
     u8 *arg0 = (u8 *)arg;
-    arg0[0x3C] = 1;
-    arg0[0x94] = *(s16 *)(lbl_1_bss_BA58 + 0xE8);
-    *(s32 *)(arg0 + 0x8C) = *(s32 *)(lbl_1_bss_BA58 + 0x2C50);
+    ((SuccessStatusPanel *)arg0)->unk3C = 1;
+    ((SuccessStatusPanel *)arg0)->unk94 = ((SuccessState *)lbl_1_bss_BA58)->player.vitality;
+    ((SuccessStatusPanel *)arg0)->unk8C = ((SuccessState *)lbl_1_bss_BA58)->money;
     SuccessStatusPanel_DrawLabels(arg0);
 
-    S1FC120Obj *obj = *(S1FC120Obj **)(arg0 + 0x60);
+    S1FC120Obj *obj = ((S1FC120Obj *)((SuccessStatusPanel *)arg0)->surfBuilder60);
     if (obj != 0) {
         delete obj;
-        *(S1FC120Obj **)(arg0 + 0x60) = 0;
+        ((SuccessStatusPanel *)arg0)->surfBuilder60 = 0;
     }
-    *(s32 *)(arg0 + 0x60) = (s32)SurfBuilder_Create(0x40);
+    *(s32 *)&((SuccessStatusPanel *)arg0)->surfBuilder60 = (s32)SurfBuilder_Create(0x40);
     SuccessStatusPanel_DrawPicture(arg0, 0, 0x13, 0x112, 0x180);
-    Picture_SetData((void *)(*(s32 *)(arg0 + 0x6C)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x60)), 1)));
-    Pane_SetY(*(void **)(arg0 + 0x6C), (f32)(s8)arg0[0x99]);
+    Picture_SetData((void *)((s32)((SuccessStatusPanel *)arg0)->unk6C), (void *)((s32)SurfBuilder_Build((void *)((s32)((SuccessStatusPanel *)arg0)->surfBuilder60), 1)));
+    Pane_SetY(((SuccessStatusPanel *)arg0)->unk6C, (f32)(s8)arg0[0x99]);
     SuccessStatusPanel_DrawName(arg0);
     SuccessStatusPanel_DrawCondition(arg0);
 }
@@ -600,19 +604,19 @@ extern "C" void SuccessStatusPanel_RefreshState(void *arg) {
 #pragma cplusplus on
 /* Draws the fixed labels of the panel. */
 extern "C" void SuccessStatusPanel_DrawLabels(u8 *arg0) {
-    S1FC120Obj *obj = *(S1FC120Obj **)(arg0 + 0x64);
+    S1FC120Obj *obj = ((S1FC120Obj *)((SuccessStatusPanel *)arg0)->surfBuilder);
     s32 i;
 
     if (obj != 0) {
         delete obj;
-        *(S1FC120Obj **)(arg0 + 0x64) = 0;
+        ((SuccessStatusPanel *)arg0)->surfBuilder = 0;
     }
-    *(s32 *)(arg0 + 0x64) = (s32)SurfBuilder_Create(0x40);
+    ((SuccessStatusPanel *)arg0)->surfBuilder = (s32)SurfBuilder_Create(0x40);
     for (i = 0; i < 5; i++) {
         SuccessStatusPanel_DrawPicture(arg0, 1, i + 0xE, 8, 0x140);
     }
-    Picture_SetData((void *)(*(s32 *)(arg0 + 0x70)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x64)), 1)));
-    Pane_SetY(*(void **)(arg0 + 0x70), (f32)(s8)arg0[0x98]);
+    Picture_SetData((void *)((s32)((SuccessStatusPanel *)arg0)->unk70), (void *)((s32)SurfBuilder_Build((void *)(((SuccessStatusPanel *)arg0)->surfBuilder), 1)));
+    Pane_SetY(((SuccessStatusPanel *)arg0)->unk70, (f32)(s8)arg0[0x98]);
 }
 
 #pragma cplusplus on
@@ -628,7 +632,7 @@ void SuccessStatusPanel_DrawName(void * p_) {
         virtual void v30() = 0; virtual void v34() = 0; virtual void v38() = 0; virtual void v3C() = 0; virtual void v40() = 0;
         virtual void v44() = 0; virtual void v48() = 0; virtual void v4C(s32, s32, s32) = 0;
     };
-    if (*(V **)(p + 0x80) != 0) {
+    if (((SuccessStatusPanel *)p)->unk80 != 0) {
         s32 v1;
         s32 v2;
         s32 v3;
@@ -650,8 +654,8 @@ void SuccessStatusPanel_DrawName(void * p_) {
         v2 = ((s32 (*)(void *, s32))Player_GetAptitude)(lbl_1_bss_BA58, 2);
         v1 = ((s32 (*)(void *, s32))Player_GetAptitude)(lbl_1_bss_BA58, 1);
         sex = ((s32 (*)(void *))Player_GetMainPosition)(lbl_1_bss_BA58);
-        (*(V **)(p + 0x80))->v4C(name, ((s32 (*)(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8))PlayerPlate_ChooseBack)(sex, v1, v2, v3, v4, v5, v6, v7, v8, v9), 6);
-        Pane_SetPosXY(*(V **)(p + 0x80), 10.0f, 322.0f);
+        (((V *)((SuccessStatusPanel *)p)->unk80))->v4C(name, ((s32 (*)(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8))PlayerPlate_ChooseBack)(sex, v1, v2, v3, v4, v5, v6, v7, v8, v9), 6);
+        Pane_SetPosXY(((SuccessStatusPanel *)p)->unk80, 10.0f, 322.0f);
     }
 }
 #pragma cplusplus reset
@@ -663,9 +667,9 @@ void SuccessStatusPanel_DrawCondition(void *arg0) {
     s32 mode;
     void *first;
 
-    first = *(void **)((u8 *)arg0 + 0x84);
+    first = ((SuccessStatusPanel *)arg0)->unk84;
     if (first != 0) {
-        switch (lbl_1_bss_BA58[0xe6]) {
+        switch (((SuccessState *)lbl_1_bss_BA58)->player.condition) {
         case 0:
             mode = 0;
             break;
@@ -683,21 +687,21 @@ void SuccessStatusPanel_DrawCondition(void *arg0) {
             break;
         }
         FormIcon_SetPicture(first, mode);
-        Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x84), 20.0f, 400.0f);
-        FormIcon_SetPicture(*(void **)((u8 *)arg0 + 0x88), mode);
-        Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x88), 290.0f, 407.0f);
+        Pane_SetPosXY(((SuccessStatusPanel *)arg0)->unk84, 20.0f, 400.0f);
+        FormIcon_SetPicture(((SuccessStatusPanel *)arg0)->unk88, mode);
+        Pane_SetPosXY(((SuccessStatusPanel *)arg0)->unk88, 290.0f, 407.0f);
     }
 }
 
 /* Sets the bar and the money to their final values without counting. */
 void SuccessStatusPanel_SnapValues(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x97) = 0;
-    M2C_FIELD(arg0, u8 *, 0x96) = 0;
-    M2C_FIELD(arg0, u8 *, 0x94) = *(s16 *)(lbl_1_bss_BA58 + 0xE8);
-    M2C_FIELD(arg0, u8 *, 0x95) = *(s16 *)(lbl_1_bss_BA58 + 0xE8);
+    ((SuccessStatusPanel *)arg0)->unk97 = 0;
+    ((SuccessStatusPanel *)arg0)->unk96 = 0;
+    ((SuccessStatusPanel *)arg0)->unk94 = ((SuccessState *)lbl_1_bss_BA58)->player.vitality;
+    ((SuccessStatusPanel *)arg0)->unk95 = ((SuccessState *)lbl_1_bss_BA58)->player.vitality;
     SuccessStatusPanel_ShowVitalityWarning(arg0);
-    M2C_FIELD(arg0, s32 *, 0x8C) = *(s32 *)(lbl_1_bss_BA58 + 0x2C50);
-    M2C_FIELD(arg0, s32 *, 0x90) = *(s32 *)(lbl_1_bss_BA58 + 0x2C50);
+    ((SuccessStatusPanel *)arg0)->unk8C = ((SuccessState *)lbl_1_bss_BA58)->money;
+    ((SuccessStatusPanel *)arg0)->unk90 = ((SuccessState *)lbl_1_bss_BA58)->money;
     SuccessStatusPanel_DrawMoney(arg0);
 }
 #pragma use_lmw_stmw on
@@ -818,20 +822,20 @@ extern "C" void SuccessStatusPanel_ShowVitalityWarning(S1FC75C *arg0) {
 void SuccessStatusPanel_ShowVitalityWarning(S1FC75C *);
 /* Draws the vitality bar at its length. */
 extern "C" void SuccessStatusPanel_DrawVitality(void *arg0) {
-    s8 vol = *((s8 *)arg0 + 0x95);
+    s8 vol = ((SuccessStatusPanel *)arg0)->unk95;
     s32 on;
     if (vol != 0) {
-        Picture_SetClipSides(*(void **)((u8 *)arg0 + 0x7C), -1, -1, vol * 200 / 100 + 0x40, -1);
+        Picture_SetClipSides(((SuccessStatusPanel *)arg0)->unk7C, -1, -1, vol * 200 / 100 + 0x40, -1);
         on = 1;
     } else {
         on = 0;
     }
-    (*(V1FC75C **)((u8 *)arg0 + 0x7C))->vf10(on);
+    (((V1FC75C *)((SuccessStatusPanel *)arg0)->unk7C))->vf10(on);
 }
 
 /* Draws one small picture or digit on a layer of the panel. */
 extern "C" void SuccessStatusPanel_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x60)), FILE_ScsParamPlate, lbl_1_data_53AF0[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + OFFSET_OF(SuccessStatusPanel, surfBuilder60))), FILE_ScsParamPlate, lbl_1_data_53AF0[arg2], arg3, arg4);
 }
 
 extern "C" {
@@ -916,7 +920,7 @@ extern "C" void SuccessStatusPanel_DrawAbilities(void *arg0) {
                 k = (u8)p->x144[i];
             }
             if (k != -1) {
-                Picture_SetPalettes(p->xC0[i], (u8 *)p + k * 8 + 0x170);
+                Picture_SetPalettes(p->xC0[i], (u8 *)p + k * 8 + OFFSET_OF(SuccessStatusPanel, items170));
             }
             p->xC0[i]->v10(1);
         }
@@ -927,18 +931,18 @@ extern "C" u8 Player_GetAptitude(void *, s32);
 
 /* Draws the plate behind the abilities. */
 extern "C" void SuccessStatusPanel_DrawPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x9C)), FILE_ScsParamPlate, lbl_1_data_53B48[arg0[0x14D]][arg1], arg2, arg3);
-    *(u16 *)(arg0 + 0x14E) |= 1;
+    SurfBuilder_AddGroupAt((void *)(((SuccessStatusPanel *)arg0)->unk9C[0]), FILE_ScsParamPlate, lbl_1_data_53B48[((SuccessStatusPanel *)arg0)->unk14D][arg1], arg2, arg3);
+    ((SuccessStatusPanel *)arg0)->unk14E |= 1;
 }
 
 /* Draws a digit, letter or position on a layer, coloured by the bonus. */
 extern "C" void SuccessStatusPanel_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, s32 arg5) {
     u16 *flags;
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x9C)), FILE_ScsParamPlate, lbl_1_data_53B78[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(((SuccessStatusPanel *)arg0)->unk9C[arg1]), FILE_ScsParamPlate, lbl_1_data_53B78[arg2], arg3, arg4);
     if (arg1 > 1) {
         (arg0 + arg1)[0x144] = arg5 < 0 ? 3 : arg5 > 0;
     }
-    flags = (u16 *)(arg0 + 0x14E);
+    flags = (u16 *)&((SuccessStatusPanel *)arg0)->unk14E;
     *flags = *flags | (1 << arg1);
 }
 
@@ -947,13 +951,13 @@ extern "C" void SuccessStatusPanel_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 
 extern "C" void SuccessStatusPanel_LoadColors(u8 *arg0) {
     s32 *a = (s32 *)arg0;
     u8 *q = arg0;
-    s32 *b = (s32 *)(arg0 + 0x198);
+    s32 *b = (s32 *)((SuccessStatusPanel *)arg0)->obj198;
     s32 i;
     for (i = 0; i < 5; i++) {
         a[0x66] = (s32)FileData_LoadPalette(FILE_ScsParamPlate, lbl_1_data_5405C[i]);
         a++;
-        *(s32 *)(q + 0x170) = 1;
-        *(s32 **)(q + 0x174) = b;
+        *(s32 *)(q + OFFSET_OF(SuccessStatusPanel, items170)) = 1;
+        *(s32 **)(q + OFFSET_OF(SuccessStatusPanel, items170[0].unk4)) = b;
         q += 8;
         b++;
     }

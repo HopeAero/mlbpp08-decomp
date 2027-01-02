@@ -18,6 +18,8 @@
 #include "engine/memory.h"
 #include "engine/system/model_textures.h"
 #include "engine/system/task.h"
+#include "game/match/game_state.h"
+#include "engine/scene/types.h"
 
 #pragma cplusplus on
 struct V70F2A0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -34,10 +36,10 @@ extern void Node3D_SetChanged(void *, s32);
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 #pragma cplusplus on
 static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
+    step = ((Node3D *)part)->position.y + step;
+    ((Node3D *)part)->position.y = step;
     if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
+        ((Node3D *)part)->position.y = limit;
         Node3D_SetChanged(part, 1);
     }
 }
@@ -344,21 +346,20 @@ typedef struct Sky {
     /* 0000 */ u8 pad0[0x2C];
     /* 002C */ s32 unk2C;
     /* 0030 */ u8 pad30[0x4];
-    /* 0034 */ s32 unk34;
+    /* 34 */ void *parent;
     /* 0038 */ s32 unk38;
-    /* 003C */ void *unk3C;
-    /* 0040 */ u8 obj40[0x18];
-    /* 0058 */ void *unk58;
-    /* 005C */ void *unk5C;
-    /* 0060 */ u8 pad60[0x4];
-    /* 0064 */ s32 unk64;
-    /* 0068 */ u8 pad68[0x1];
-    /* 0069 */ u8 unk69;
+    /* 3C */ void *owner;
+    /* 40 */ u8 shape[0x18];
+    /* 58 */ void *pane;
+    /* 5C */ void *labels[2];
+    /* 64 */ s32 kind;
+    /* 68 */ u8 highView;
+    /* 69 */ u8 shown;
 } Sky;
 /* Removes the sky. */
 void *Sky_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        PieceMesh_Destroy(((Sky *)arg0)->obj40, -1);
+        PieceMesh_Destroy(((Sky *)arg0)->shape, -1);
         Task_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -553,7 +554,7 @@ extern "C" s32 Sky_LoadModels(V700D2C *arg0) {
         if (p == 0) {
             return 0;
         }
-        Screen_AttachNode(p, self->textParent);
+        Screen_AttachNode(p, ((void *)((Sky *)self)->unk38));
         Widget_70E574 *label = self->labels[i];
         ModelNode_SetModel(label, FileData_LoadModel(texts.group[self->group].file, texts.group[self->group].id[i]));
     }
@@ -564,7 +565,7 @@ extern "C" s32 Sky_LoadModels(V700D2C *arg0) {
     RenderState_SetBlend(b, 1);
     RenderState_SetBlendMode(b, 0);
     for (s32 i = 0; i < 2; i++) {
-        Widget_70E574 *label = self->labels[i];
+        Widget_70E574 *label = (Widget_70E574 *)((Sky *)self)->labels[i];
         Node3D_SetIgnoreParent(label, 1);
         Node3D_SetChanged(label, 1);
         ModelNode_SetRenderState(label, b);
@@ -582,7 +583,7 @@ extern void Sky_TiltGradient(void *, s32);
 /* Moves the background of the sky with the camera. */
 s32 Sky_Update(void *arg0) {
     u8 *p = (u8 *)arg0;
-    if (((Sky *)p)->unk34 != 0 && *(s32 *)((u8 *)&((Sky *)p)->unk58) != 0 && ((Sky *)p)->unk69 != 0) {
+    if (((Sky *)p)->parent != 0 && *(s32 *)((u8 *)&((Sky *)p)->pane) != 0 && ((Sky *)p)->shown != 0) {
         Sky_TiltGradient(arg0, ((Sky *)p)->unk38);
     }
     return 1;
@@ -592,16 +593,16 @@ s32 Sky_Update(void *arg0) {
 /* Frees the sky. */
 extern "C" void Sky_Release(u8 *arg0) {
     s32 i;
-    VDel70EA8C *p = ((VDel70EA8C *)((Sky *)arg0)->unk58);
+    VDel70EA8C *p = ((VDel70EA8C *)((Sky *)arg0)->pane);
     if (p != 0) {
         delete p;
-        ((Sky *)arg0)->unk58 = 0;
+        ((Sky *)arg0)->pane = 0;
     }
     for (i = 0; i < 2; i++) {
-        VDel70EA8C *q = ((VDel70EA8C *)((Sky *)arg0)->unk5C);
+        VDel70EA8C *q = ((VDel70EA8C *)((Sky *)arg0)->labels[0]);
         if (q != 0) {
             delete q;
-            ((Sky *)arg0)->unk5C = 0;
+            ((Sky *)arg0)->labels[0] = 0;
         }
         arg0 += 4;
     }
@@ -618,7 +619,7 @@ f32 Vec_Dot2(void *, void *);
 extern "C" u8 gSkyGradientColours[];
 static void setColours_70EB34(Band_70E574 *self, s32 kind) {
     s32 i;
-    self->kind = kind;
+    ((Sky *)self)->kind = kind;
     for (i = 0; i < 3; i++) {
         self->colours[i].r = ((u8 (*)[9])gSkyGradientColours)[kind][i * 3] / 255.0f;
         self->colours[i].g = ((u8 (*)[9])gSkyGradientColours)[kind][i * 3 + 1] / 255.0f;
@@ -635,7 +636,7 @@ extern "C" void Node_SetColor(void *, void *);
 typedef Colour_70E574 AColour_70EE2C __attribute__((aligned(16)));
 static inline s32 isMode8_70EE2C(void) {
     s32 yes = 0;
-    if (gGameState[0xD] == 8) {
+    if (((GameState *)gGameState)->mode == 8) {
         yes = 1;
     }
     return yes;
@@ -693,7 +694,7 @@ extern "C" void Sky_TiltGradient(void *arg0, s32 arg1) {
 /* Gives the sky one of its 34 sets of colours, changing its models if needed. */
 extern "C" void Sky_SetColours(void *arg0, s32 kind) {
     setColours_70EB34(((Band_70E574 *)arg0), kind);
-    if (((Band_70E574 *)arg0)->pane != 0) {
+    if (((Sky *)arg0)->pane != 0) {
         void *strip = (void *)PieceMesh_GetPiece(((Band_70E574 *)arg0)->shape, 0);
         MeshPiece_Reset(strip);
         Points_70E574 points = corners_70E574;
@@ -734,11 +735,11 @@ extern "C" void Sky_SetColours(void *arg0, s32 kind) {
         }
         if (group != ((Band_70E574 *)arg0)->group) {
             for (i = 0; i < 2; i++) {
-                VDel70EA8C *p = (VDel70EA8C *)((Band_70E574 *)arg0)->labels[i];
+                VDel70EA8C *p = (VDel70EA8C *)(Widget_70E574 *)((Sky *)arg0)->labels[i];
                 if (p != 0) {
                     if (p != 0) {
                         delete p;
-                        ((Band_70E574 *)arg0)->labels[i] = 0;
+                        *(Widget_70E574 **)&((Sky *)arg0)->labels[i] = 0;
                     }
                 }
             }
@@ -755,10 +756,10 @@ extern "C" void Sky_SetColours(void *arg0, s32 kind) {
         colour.a = 0.0f;
     }
     for (s32 i = 0; i < 2; i++) {
-        if (((Band_70E574 *)arg0)->labels[i] != 0) {
-            Node_SetColor(((Band_70E574 *)arg0)->labels[i], &colour);
+        if (((Sky *)arg0)->labels[i] != 0) {
+            Node_SetColor(((Widget_70E574 *)((Sky *)arg0)->labels[i]), &colour);
             if (i == 1) {
-                ((Band_70E574 *)arg0)->labels[i]->show(((Band_70E574 *)arg0)->labelShown);
+                ((Widget_70E574 *)((Sky *)arg0)->labels[i])->show(((Band_70E574 *)arg0)->labelShown);
             }
         }
     }
@@ -767,21 +768,21 @@ extern "C" void Sky_SetColours(void *arg0, s32 kind) {
 
 /* Shows or hides the whole sky. */
 extern "C" void Sky_Show(void *arg0, u32 arg1) {
-    if (((Sky *)arg0)->unk69 != arg1) {
+    if (((Sky *)arg0)->shown != arg1) {
         char *p = (char *)arg0;
         s32 i;
         for (i = 0; i < 2; i++) {
-            (((V70F2A0 *)((Sky *)p)->unk5C))->vf10(arg1);
+            (((V70F2A0 *)((Sky *)p)->labels[0]))->vf10(arg1);
             p += 4;
         }
         if (arg1 != 0) {
             Task_Resume(arg0);
-            Sky_SetColours(arg0, ((Sky *)arg0)->unk64);
+            Sky_SetColours(arg0, ((Sky *)arg0)->kind);
         } else if (((Sky *)arg0)->unk2C == 0) {
             Task_Pause(arg0);
         }
-        (((V70F2A0 *)((Sky *)arg0)->unk3C))->vf10(arg1);
-        ((Sky *)arg0)->unk69 = arg1;
+        (((V70F2A0 *)((Sky *)arg0)->owner))->vf10(arg1);
+        ((Sky *)arg0)->shown = arg1;
     }
 }
 
@@ -792,28 +793,28 @@ extern "C" void Sky_SetHighView(u8 *arg0, u32 arg1) {
     f32 off[4] __attribute__((aligned(16)));
     f32 on[4] __attribute__((aligned(16)));
     s32 i;
-    if (arg0[0x68] != arg1) {
-        if (arg1 != 0 && ((Sky *)arg0)->unk58 != 0) {
+    if (((Sky *)arg0)->highView != arg1) {
+        if (arg1 != 0 && ((Sky *)arg0)->pane != 0) {
             off[0] = 0.0f;
             off[1] = 0.0f;
             off[2] = 0.0f;
             off[3] = 1.0f;
-            Node_SetColor(((Sky *)arg0)->unk58, off);
+            Node_SetColor(((Sky *)arg0)->pane, off);
             for (i = 0; i < 2; i++) {
-                (*(V70F2A0 **)(arg0 + i * 4 + 0x5C))->vf10(0);
+                ((V70F2A0 *)((Sky *)arg0)->labels[i])->vf10(0);
             }
         } else {
             for (i = 0; i < 2; i++) {
-                (*(V70F2A0 **)(arg0 + i * 4 + 0x5C))->vf10(1);
+                ((V70F2A0 *)((Sky *)arg0)->labels[i])->vf10(1);
             }
             on[0] = 1.0f;
             on[1] = 1.0f;
             on[2] = 1.0f;
             on[3] = 1.0f;
-            Node_SetColor(((Sky *)arg0)->unk58, on);
-            Sky_SetColours(arg0, ((Sky *)arg0)->unk64);
+            Node_SetColor(((Sky *)arg0)->pane, on);
+            Sky_SetColours(arg0, ((Sky *)arg0)->kind);
         }
-        arg0[0x68] = arg1;
+        ((Sky *)arg0)->highView = arg1;
     }
 }
 #pragma cplusplus reset
@@ -856,9 +857,9 @@ extern "C" void Sky_SetTimeOfDay(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 a
 
 /* Gives the colour with which the sky tints the scenery outside the stadium. */
 void Sky_GetOutsideTint(u8 *arg0, f32 *arg1) {
-    arg1[0] = gSkyOutsideTints[((Sky *)arg0)->unk64 * 3] / 255.0f;
-    arg1[1] = gSkyOutsideTints[((Sky *)arg0)->unk64 * 3 + 1] / 255.0f;
-    arg1[2] = gSkyOutsideTints[((Sky *)arg0)->unk64 * 3 + 2] / 255.0f;
+    arg1[0] = gSkyOutsideTints[((Sky *)arg0)->kind * 3] / 255.0f;
+    arg1[1] = gSkyOutsideTints[((Sky *)arg0)->kind * 3 + 1] / 255.0f;
+    arg1[2] = gSkyOutsideTints[((Sky *)arg0)->kind * 3 + 2] / 255.0f;
     arg1[3] = 1.0f;
 }
 

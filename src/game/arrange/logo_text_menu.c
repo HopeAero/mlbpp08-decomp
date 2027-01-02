@@ -1,5 +1,6 @@
 /* LogoTextMenu, TextField and LogoColorMenu. Code from 0x42524 to 0x439E0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -176,12 +177,12 @@ void *LogoTextMenu_Create(LogoTextMenu *self) {
     __construct_array(((LogoTextMenu *)self)->obj2D10, Picture_Create, Picture_Destroy, 0x100, 2);
     Picture_Create(((LogoTextMenu *)self)->obj2F10);
     Picture_Create(((LogoTextMenu *)self)->obj3020);
-    M2C_FIELD(self, s32 *, 0x2BCC) = 0;
-    M2C_FIELD(self, s32 *, 0x2B50) = 0;
+    *(s32 *)&((LogoTextMenu *)self)->unk2BCC = 0;
+    *(s32 *)&((LogoTextMenu *)self)->unk2B50 = 0;
     self->unk2B54 = 0;
     self->unk2B58 = 0;
     self->unk2BC8 = 0;
-    M2C_FIELD(self, s32 *, 0x2D00) = 0;
+    *(s32 *)&((LogoTextMenu *)self)->unk2D00 = 0;
     src = Arrange_GetEditedSlot();
     text[0] = 0;
     text[1] = 0;
@@ -417,7 +418,7 @@ void LogoTextMenu_UpdateButtons(void * self_) {
         return;
     c2:
         if (KeyboardScreen_CompareText((u16 *)(((LogoTextMenu *)self)->obj2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(self)), 7)) {
-            fn_1_E4000(fn_1_CA6FC(self), self + 0x2CF0);
+            fn_1_E4000(fn_1_CA6FC(self), (u8 *)&((LogoTextMenu *)self)->vtable + OFFSET_OF(LogoTextMenu, obj2CF0));
             LogoLetters_SetText(((LogoTextMenu *)self)->unk2BCC, (u16 *)TextField_GetChars(fn_1_CA6FC(self)));
             ((V42AC4 *)(((LogoTextMenu *)self)->obj2BF0))->v10(1);
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
@@ -427,7 +428,7 @@ void LogoTextMenu_UpdateButtons(void * self_) {
         return;
     c3:
         if (((V42AC4 *)fn_1_CA6FC(self))->v3C()) {
-            if (((V42AC4 *)self)->vB8(ListCursor_GetIndex(self + 0x2B5C))) {
+            if (((V42AC4 *)self)->vB8(ListCursor_GetIndex((u8 *)&((LogoTextMenu *)self)->vtable + OFFSET_OF(LogoTextMenu, obj2B5C)))) {
                 ((V42AC4 *)self)->vF4();
                 Screen_SetState(self, 7);
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -438,7 +439,7 @@ void LogoTextMenu_UpdateButtons(void * self_) {
     } else if (Input_IsCancelPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
         if (ListCursor_GetIndex(((LogoTextMenu *)self)->obj2B5C) != 3) {
-            ListCursor_SetIndex(self + 0x2B5C, 3);
+            ListCursor_SetIndex((u8 *)&((LogoTextMenu *)self)->vtable + OFFSET_OF(LogoTextMenu, obj2B5C), 3);
             ((V42AC4 *)self)->vF0();
         } else if (((V42AC4 *)self)->vBC()) {
             Screen_SetState(self, 7);
@@ -662,13 +663,13 @@ extern "C" void LogoTextMenu_BuildButtons(u8 *arg0) {
     Screen_GetLayer(arg0, 0xC);
     tbl = tabTex42;
     for (i = 0; i < 4; i++) {
-        ((V41E48 *)(arg0 + 0x2BD0))->vf10(Picture_AddFromFile(Screen_GetLayer(arg0, 0xB), FILE_env_arrange_team_logo, tbl.a[i], 0));
+        ((V41E48 *)(arg0 + OFFSET_OF(LogoTextMenu, obj2BD0)))->vf10(Picture_AddFromFile(Screen_GetLayer(arg0, 0xB), FILE_env_arrange_team_logo, tbl.a[i], 0));
     }
     ListCursor_InitLine(((LogoTextMenu *)arg0)->obj2B5C, 4, 0, 0);
     Screen_AttachNode(((LogoTextMenu *)arg0)->obj2BF0, (void *)Screen_GetLayer(arg0, 0xB));
-    Pane_SetRoot(arg0 + 0x2BF0, 0);
-    Picture_Load(arg0 + 0x2BF0, FILE_env_arrange_team_logo, 0x40000C20);
-    ((V41E48 *)(arg0 + 0x2BF0))->vf10((void *)1);
+    Pane_SetRoot((u8 *)&((LogoTextMenu *)arg0)->vtable + OFFSET_OF(LogoTextMenu, obj2BF0), 0);
+    Picture_Load(arg0 + OFFSET_OF(LogoTextMenu, obj2BF0), FILE_env_arrange_team_logo, 0x40000C20);
+    ((V41E48 *)(arg0 + OFFSET_OF(LogoTextMenu, obj2BF0)))->vf10((void *)1);
 }
 #pragma cplusplus reset
 

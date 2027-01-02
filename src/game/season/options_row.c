@@ -1,5 +1,6 @@
 /* OptionsRow, OptionRow and OptionsMenu. Code from 0x69F64C to 0x69FDB8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/scene/node.h"
@@ -21,22 +22,7 @@ void Pane_SetPos(void *, void *);
 
 typedef struct { u32 x, y, z; } Vec69F8A8;
 /* An options screen row (OptionRow_New): its tab, value set and index in lbl_1_rodata_42240, and its name picture. */
-typedef struct OptionRow {
-    u8 pad0[0xDC];
-    s32 tab;   /* 0xDC */
-    s32 set;   /* 0xE0: value set (b) */
-    s32 index; /* 0xE4: row index (a) */
-    s32 value; /* 0xE8 */
-    s32 saved; /* 0xEC: value sets 0xD/0xE go back to it */
-    u8 disabled; /* 0xF0 */
-    u8 pad1[0xF8 - 0xF1];
-    void *name;      /* 0xF8: name picture */
-    void *valueNode; /* 0xFC: value picture */
-    void *box;       /* 0x100 */
-    s32 colorDesc;   /* 0x104: handed to Picture_LoadPalettes */
-    void *colorRef;  /* 0x108: points at color */
-    void *color;     /* 0x10C: FileData_LoadPalette */
-} OptionRow;
+#include "game/season/option_row_data.h"
 
 /* A value of a row's value set (lbl_1_data_15F990): its color (an index into the colors at +0x408) and picture. */
 typedef struct OptionValue {
@@ -198,7 +184,8 @@ void OptionsRow_Build(void *);
 
 struct V69FBB8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(u8); };
 typedef struct OptionsRow {
-    /* 0000 */ u8 pad0[0xE0];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xDC];
     /* 00E0 */ u32 unkE0;
     /* 00E4 */ s32 unkE4;
     /* 00E8 */ s32 unkE8;
@@ -223,7 +210,7 @@ extern "C" void OptionRow_SetValue(void *, void *);
 /* Initializes an options row and clears its display fields. */
 void *OptionsRow_Init(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_15FDB4);
+    ((OptionsRow *)arg0)->vtable = ((u8 *)lbl_1_data_15FDB4);
     ((OptionsRow *)arg0)->unkE4 = 0;
     ((OptionsRow *)arg0)->unkE8 = 0;
     ((OptionsRow *)arg0)->unkEC = 2;
@@ -241,7 +228,7 @@ extern "C" void *OptionsRow_Destroy(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     V69A464Obj *o;
     if (arg0 != NULL) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15FDB4);
+        ((OptionsRow *)arg0)->vtable = ((u8 *)lbl_1_data_15FDB4);
         o = *(V69A464Obj **)((u8 *)&((OptionsRow *)p)->unkF4);
         if (o != NULL) {
             if (o != NULL) {
@@ -284,7 +271,7 @@ extern "C" void OptionsRow_Build(void *p) {
     OptionValues *t = (OptionValues *)lbl_1_data_15F990;
     u8 *arg0 = (u8 *)p;
     *(void **)((u8 *)&((OptionsRow *)arg0)->unk10C) = FileData_LoadPalette(FILE_season_option, t->colors[0]);
-    ((OptionsRow *)arg0)->unk108 = arg0 + 0x10C;
+    ((OptionsRow *)arg0)->unk108 = arg0 + OFFSET_OF(OptionsRow, unk10C);
     ((OptionsRow *)arg0)->unk104 = 1;
     *(void **)((u8 *)&((OptionsRow *)arg0)->unkF4) = Picture_AddFromFile(arg0, FILE_season_option, ((s32 *)t)[0], 0);
     Pane_SetRoot(*(void **)((u8 *)&((OptionsRow *)arg0)->unkF4), 0);
@@ -372,7 +359,7 @@ extern "C" int OptionsRow_PreviousValue(void *arg0) {
 
 /* Changes the value shown in a row of OPTIONS. */
 void OptionRow_SetValue(void *arg0, void *arg1) {
-    *(void **)((u8 *)arg0 + 0xE8) = arg1;
+    *(void * *)&((OptionRow *)arg0)->value = arg1;
     OptionsRow_RefreshArtwork(arg0);
 }
 
@@ -382,9 +369,13 @@ extern "C" void OptionsRow_SetLockIndicator(void *arg0, s32 arg1) {
     (*(V69FBB8 **)((u8 *)&((OptionsRow *)arg0)->unk100))->vf10(arg1);
 }
 
+typedef struct OptionsMenu {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ s32 unkE0;
+} OptionsMenu;
 /* Tells how many choices a row of the season options has. */
 extern "C" void *OptionsMenu_CountChoices(void *arg0) {
-    return ((void **)lbl_1_data_15FD30)[*(s32 *)((u8 *)arg0 + 0xE0)];
+    return ((void **)lbl_1_data_15FD30)[((OptionsMenu *)arg0)->unkE0];
 }
 
 extern "C" void Picture_LoadPalettes(void *, s32, void *);

@@ -498,26 +498,27 @@ void *RecordMessage_New(void *arg0) {
 }
 
 typedef struct RecordMessage {
-    /* 0000 */ u8 pad0[0xE0];
+    /* 000 */ void *unk0;
+    u8 pad4[0xDC];
     /* 00E0 */ u8 objE0[0xE0];
-    /* 01C0 */ u8 obj1C0[0x200];
-    /* 03C0 */ u16 unk3C0;
+    /* 1C0 */ u16 text[256];
+    /* 3C0 */ u16 length;
     /* 03C2 */ u8 pad3C2[0x2];
     /* 03C4 */ void *unk3C4;
     /* 03C8 */ u8 pad3C8[0x8];
-    /* 03D0 */ u8 obj3D0[0x4];
+    /* 03D0 */ u8 picture[0x4];
 } RecordMessage;
 #pragma cplusplus on
 /* Frees the message of a record. */
 extern "C" void *RecordMessage_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VCallObj96324 *obj = ((VCallObj96324 *)((RecordMessage *)arg0)->unk3C4);
-        *(void **)arg0 = ((u8 *)lbl_1_data_EBE8);
+        ((RecordMessage *)arg0)->unk0 = ((u8 *)lbl_1_data_EBE8);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             ((RecordMessage *)arg0)->unk3C4 = 0;
         }
-        Picture_Destroy(((RecordMessage *)arg0)->obj3D0, -1);
+        Picture_Destroy(((RecordMessage *)arg0)->picture, -1);
         Pane_Destroy(((RecordMessage *)arg0)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -785,7 +786,7 @@ extern "C" void RecordMessage_Write(u8 *self)
     width = 0;
     last = 0;
     for (i = 0; i < 0x100; i++) {
-        buf[i] = ((OB3434 *)self)->t[i];
+        buf[i] = ((RecordMessage *)self)->text[i];
     }
     for (i = 0; i < 0x100; i++) {
         u16 c = buf[i];
@@ -809,9 +810,9 @@ extern "C" void RecordMessage_Write(u8 *self)
             if (n >= 0x100) {
                 break;
             }
-            ((OB3434 *)self)->t[n] = c;
+            ((RecordMessage *)self)->text[n] = c;
         }
-        ((OB3434 *)self)->t[n] = lbl_1_rodata_14CF2;
+        ((RecordMessage *)self)->text[n] = lbl_1_rodata_14CF2;
         n++;
         for (;;) {
             u16 c = buf[j];
@@ -821,12 +822,12 @@ extern "C" void RecordMessage_Write(u8 *self)
             if (n >= 0x100) {
                 break;
             }
-            ((OB3434 *)self)->t[n] = c;
+            ((RecordMessage *)self)->text[n] = c;
             j++;
             n++;
         }
     }
-    HelpBox_SetText(((RecordMessage *)self)->unk3C4, ((RecordMessage *)self)->obj1C0);
+    HelpBox_SetText(((RecordMessage *)self)->unk3C4, ((RecordMessage *)self)->text);
 }
 #pragma opt_lifetimes reset
 extern "C" const u16 lbl_1_rodata_14CEE;
@@ -834,9 +835,9 @@ typedef struct { u8 pad0[0x1C0]; u16 text[256]; u16 length; } MessageB31A0;
 static inline void addTextB3B98(MessageB31A0 *self, u16 *src)
 {
     while (*src != 0xFFFF) {
-        self->text[self->length] = *src;
+        ((RecordMessage *)self)->text[((RecordMessage *)self)->length] = *src;
         src++;
-        self->length++;
+        ((RecordMessage *)self)->length++;
     }
 }
 static inline void addNameB3B98(MessageB31A0 *self, u16 *name)
@@ -846,8 +847,8 @@ static inline void addNameB3B98(MessageB31A0 *self, u16 *name)
         if (name[i] == 0 || (lbl_1_rodata_14CF2 & name[i]) == lbl_1_rodata_14CF2) {
             break;
         }
-        self->text[self->length] = name[i];
-        self->length++;
+        ((RecordMessage *)self)->text[((RecordMessage *)self)->length] = name[i];
+        ((RecordMessage *)self)->length++;
     }
 }
 /* adds the name of the message: a full text, or up to ten characters */
@@ -862,7 +863,7 @@ extern "C" void RecordMessage_AddPlayerName(void *arg0)
 
     mask = lbl_1_rodata_14CEE;
     match = ((u8 *)gMatch);
-    name = *(u16 **)(match + 0x94);
+    name = (u16 *)((MatchState *)match)->unk94;
     if ((mask & name[0]) == lbl_1_rodata_14CEE) {
         addTextB3B98(self, (u16 *)Text_GetShortenedName((u16 *)name));
     } else {
@@ -874,9 +875,9 @@ extern "C" void RecordMessage_AddPlayerName(void *arg0)
 /* Adds a piece of text to the message of a record. */
 extern "C" void RecordMessage_AddText(u8 *arg0, u16 *arg1) {
     while (*arg1 != 0xFFFF) {
-        *(u16 *)(arg0 + ((RecordMessage *)arg0)->unk3C0 * 2 + 0x1C0) = *arg1;
+        ((RecordMessage *)arg0)->text[((RecordMessage *)arg0)->length] = *arg1;
         arg1++;
-        ((RecordMessage *)arg0)->unk3C0 = ((RecordMessage *)arg0)->unk3C0 + 1;
+        ((RecordMessage *)arg0)->length = ((RecordMessage *)arg0)->length + 1;
     }
 }
 extern "C" int sprintf(char *, const char *, ...);

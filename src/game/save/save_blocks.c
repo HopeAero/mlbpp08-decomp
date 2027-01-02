@@ -1,5 +1,6 @@
 /* MainSaveBlock, SlotSaveBlock and RemoteSaveBlock. Code from 0x63E38 to 0x6528C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/memory.h"
 #include "game/save/life_save_layout.h"
 #include "game/save/save_block.h"
@@ -8,7 +9,8 @@
 
 /* Main Save Layout: 0x208 bytes. */
 typedef struct MainSaveLayout {
-    u8 pad0[0x104];
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x100];
     /* 104 */ void *unk104;
     u8 pad108[0x100];
 } MainSaveLayout;
@@ -31,7 +33,8 @@ typedef struct MainSaveBlock {
     /* 000C */ u8 padC[0x4];
     /* 0010 */ u8 obj10[0x28];
     /* 0038 */ void *unk38;
-    /* 003C */ u8 pad3C[0xD4];
+    /* 003C */ u8 pad3C[0x8C];
+    /* 00C8 */ s32 unkC8[18];
     /* 0110 */ u8 obj110[0x208];
     /* 0318 */ s32 unk318;
     /* 031C */ s32 unk31C;
@@ -104,7 +107,7 @@ extern "C" s32 MainSaveBlock_AreChecksumsGood(Obj63F14 *arg0) {
             s32 *r = arg0->unk110.vf0C(i);
             s32 off = r[0];
             s32 len = r[1];
-            if (SaveBlock_IsChecksumGood(arg0, (u8 *)(arg0->unk8 + off), len, *(s32 *)((u8 *)arg0 + i * 4 + 0xC8)) == 0) {
+            if (SaveBlock_IsChecksumGood(arg0, (u8 *)(arg0->unk8 + off), len, ((MainSaveBlock *)arg0)->unkC8[i]) == 0) {
                 return 0;
             }
         }
@@ -223,11 +226,11 @@ void MainSaveBlock_PickKinds(char *arg0) {
 
 s32 MainSaveBlock_GetFile(void) { return 0; }
 
-char *MainSaveBlock_GetOwnLayout(char *arg0) { return arg0 + 0x110; }
+char *MainSaveBlock_GetOwnLayout(char *arg0) { return arg0 + OFFSET_OF(MainSaveBlock, obj110); }
 
 int MainSaveBlock_IsDirectWrite(char *arg0) { return ((MainSaveBlock *)arg0)->unk31C == 5; }
 
-int MainSaveBlock_HasData(char *arg0) { return *(s32 *)(arg0 + ((MainSaveBlock *)arg0)->unk318 * 4 + 0xC8) != 0; }
+int MainSaveBlock_HasData(char *arg0) { return *(s32 *)(arg0 + ((MainSaveBlock *)arg0)->unk318 * 4 + OFFSET_OF(MainSaveBlock, unkC8)) != 0; }
 
 s32 MainSaveBlock_GetSection(void *arg0) {
     return ((MainSaveBlock *)arg0)->unk318;
@@ -366,7 +369,7 @@ int SlotSaveBlock_SetRead(void *arg0, u32 arg1, s32 arg2) {
     }
     ((SlotSaveBlock *)arg0)->unk118 = 0;
     SaveBlock_BeginRequest(arg0);
-    M2C_FIELD(arg0, u32 *, 0x11C) = arg1;
+    *(u32 *)&((SlotSaveBlock *)arg0)->unk11C = arg1;
     ((SlotSaveBlock *)arg0)->unk114 = 1;
     ((s32 *)((u8 *)&((SlotSaveBlock *)arg0)->unk120))[arg1] = arg2;
     return 1;
@@ -378,7 +381,7 @@ int SlotSaveBlock_SetWrite(void *arg0, u32 arg1, s32 arg2) {
     }
     ((SlotSaveBlock *)arg0)->unk118 = 1;
     SaveBlock_BeginRequest(arg0);
-    M2C_FIELD(arg0, u32 *, 0x11C) = arg1;
+    *(u32 *)&((SlotSaveBlock *)arg0)->unk11C = arg1;
     ((SlotSaveBlock *)arg0)->unk114 = 1;
     ((s32 *)((u8 *)&((SlotSaveBlock *)arg0)->unk120))[arg1] = arg2;
     return 1;
@@ -471,23 +474,7 @@ s32 SlotSaveBlock_HasData(char *arg0) {
 
 s32 SlotSaveBlock_GetSection(char *arg0) { return ((SlotSaveBlock *)arg0)->unk114; }
 
-typedef struct RemoteSaveBlock {
-    /* 0000 */ u8 pad0[0x8];
-    /* 0008 */ s32 unk8;
-    /* 000C */ u8 padC[0x2C];
-    /* 0038 */ void *unk38;
-    /* 003C */ u8 obj3C[0x30];
-    /* 006C */ u8 obj6C[0x40];
-    /* 00AC */ void *unkAC;
-    /* 00B0 */ u32 unkB0;
-    /* 00B4 */ s32 unkB4;
-    /* 00B8 */ s32 unkB8;
-    /* 00BC */ u8 objBC[0x108];
-    /* 01C4 */ u8 obj1C4[0x10];
-    /* 01D4 */ s32 unk1D4;
-    /* 01D8 */ s32 unk1D8;
-    /* 01DC */ s32 unk1DC;
-} RemoteSaveBlock;
+#include "game/save/remote_save_block_data.h"
 void *RemoteSaveBlock_Create(char *arg0, void *arg1) {
     u8 *p;
     u32 i;
@@ -565,7 +552,7 @@ int RemoteSaveBlock_IsHeaderGood(char *arg0) {
     if (((RemoteSaveBlock *)arg0)->unkAC != RemoteSaveLayout_GetVersion(((RemoteSaveBlock *)arg0)->objBC, ((RemoteSaveBlock *)arg0)->unkB4)) {
         return 0;
     }
-    return ((RemoteSaveBlock *)arg0)->unkB0 == RemoteSaveLayout_CalcFileSize(arg0 + 0xBC, ((u32)((RemoteSaveBlock *)arg0)->unkB4));
+    return ((RemoteSaveBlock *)arg0)->unkB0 == RemoteSaveLayout_CalcFileSize(arg0 + OFFSET_OF(RemoteSaveBlock, objBC), ((u32)((RemoteSaveBlock *)arg0)->unkB4));
 }
 
 #pragma cplusplus on
@@ -579,7 +566,7 @@ extern "C" void RemoteSaveBlock_FillHeader(u8 *arg0) {
     memcpy(((RemoteSaveBlock *)arg0)->obj6C, str, strlen(str));
     ((RemoteSaveBlock *)arg0)->unkB4 = ((RemoteSaveBlock *)arg0)->unk1D4;
     ((RemoteSaveBlock *)arg0)->unkAC = RemoteSaveLayout_GetVersion(((RemoteSaveBlock *)arg0)->objBC, ((RemoteSaveBlock *)arg0)->unkB4);
-    *(s32 *)((u8 *)&((RemoteSaveBlock *)arg0)->unkB0) = ((Sub64C98 *)(arg0 + 0xBC))->vf20();
+    *(s32 *)((u8 *)&((RemoteSaveBlock *)arg0)->unkB0) = ((Sub64C98 *)(arg0 + OFFSET_OF(RemoteSaveBlock, objBC)))->vf20();
     ((RemoteSaveBlock *)arg0)->unkB8 = 0;
 }
 #pragma cplusplus reset
@@ -647,20 +634,25 @@ void RemoteSaveBlock_CalcChecksum(char *arg0) {
 
 int RemoteSaveBlock_HasSection(char *arg0) { return ((RemoteSaveBlock *)arg0)->unkB4 == ((RemoteSaveBlock *)arg0)->unk1D4; }
 
-char *RemoteSaveBlock_GetHeader(char *arg0) { return arg0 + 0x6C; }
+char *RemoteSaveBlock_GetHeader(char *arg0) { return arg0 + OFFSET_OF(RemoteSaveBlock, obj6C); }
 
 s32 RemoteSaveBlock_GetSection(char *arg0) { return ((RemoteSaveBlock *)arg0)->unk1D4; }
 
-char *RemoteSaveBlock_GetRemoteLayout(char *arg0) { return arg0 + 0xBC; }
+char *RemoteSaveBlock_GetRemoteLayout(char *arg0) { return arg0 + OFFSET_OF(RemoteSaveBlock, objBC); }
 
-char *RemoteSaveBlock_GetLayout(char *arg0) { return arg0 + 0xBC; }
+char *RemoteSaveBlock_GetLayout(char *arg0) { return arg0 + OFFSET_OF(RemoteSaveBlock, objBC); }
 
+typedef struct FileSaveLayout {
+    /* 0000 */ u8 pad0[0x104];
+    /* 0104 */ void *unk104;
+    /* 0108 */ u8 obj108[0x4];
+} FileSaveLayout;
 #pragma dont_inline on
 void *FileSaveLayout_Create(void *arg0) {
     char *p = arg0;
     SaveLayout_Create(p);
-    *(void **)(p + 0x104) = ((u8 *)lbl_1_data_6E50);
-    memset(p + 0x108, 0, 0x100);
+    ((FileSaveLayout *)p)->unk104 = ((u8 *)lbl_1_data_6E50);
+    memset(((FileSaveLayout *)p)->obj108, 0, 0x100);
     return p;
 }
 #pragma dont_inline reset
@@ -780,8 +772,8 @@ char *MainSaveLayout_BuildPath(char *arg0) {
     extern char lbl_1_data_6ED8[];
     u8 *p = Save_GetMainFileInfo();
     SaveLayout_ClearPath(arg0);
-    sprintf(arg0 + 4, lbl_1_data_6ED8, *(char **)(p + 0x1c), *(char **)(p + 0x20));
-    return arg0 + 4;
+    sprintf(arg0 + OFFSET_OF(MainSaveLayout, obj4), lbl_1_data_6ED8, *(char **)(p + 0x1c), *(char **)(p + 0x20));
+    return arg0 + OFFSET_OF(MainSaveLayout, obj4);
 }
 
 int MainSaveLayout_GetFileCount(void) { return 1; }

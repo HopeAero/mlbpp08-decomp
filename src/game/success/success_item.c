@@ -1,5 +1,11 @@
 /* SuccessEquipMenu, SuccessItem and ShortBag. Code from 0x1E6370 to 0x1EB024 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/short_bag_data.h"
+#include "game/success/success_match_data.h"
+#include "game/success/success_state_data.h"
+#include "game/success/success_window_data.h"
+#include "game/ui/list_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/success/types.h"
@@ -26,42 +32,23 @@
 #include "game/success/success_status_panel.h"
 #include "game/success/success_equip_list_data.h"
 
-/* Success Equip Menu: 0xB0 bytes. */
+/* 0xB0 bytes */
 typedef struct SuccessEquipMenu {
-    u8 pad0[0x35];
-    /* 35 */ s8 unk35;
-    u8 pad36[0x2];
-    /* 38 */ void *surfBuilder38;
-    /* 3C */ void *unk3C;
-    /* 40 */ s8 unk40;
-    u8 pad41[0x1];
-    /* 42 */ u8 unk42;
-    u8 pad43[0x1];
-    /* 44 */ s16 unk44;
-    u8 pad46[0x16];
+    /* 00 */ SuccessWindow window;
     /* 5C */ void *unk5C;
-    /* 60 */ void *unk60;
-    /* 0064 */ u8 obj64[0x1];
+    /* 60 */ void *successEquipList;
+    /* 64 */ u8 unk64;
     /* 65 */ u8 unk65;
-    /* 0066 */ u8 pad66[0x2];
-    /* 0068 */ s32 unk68;
-    /* 006C */ s32 unk6C;
+    /* 68 */ s32 unk68;
+    /* 6C */ s32 unk6C;
     /* 70 */ void *surfBuilder70;
-    /* 0074 */ s32 unk74;
-    /* 0078 */ s32 unk78;
-    /* 007C */ s32 unk7C;
-    /* 80 */ s32 unk80;
-    /* 84 */ void *unk84;
-    /* 0088 */ s32 unk88;
-    /* 008C */ s32 unk8C;
-    /* 0090 */ s32 unk90;
-    /* 0094 */ u8 obj94[0x4];
-    /* 0098 */ s32 unk98;
-    /* 009C */ s32 unk9C;
-    /* 00A0 */ s32 unkA0;
-    /* 00A4 */ s32 unkA4;
-    /* 00A8 */ s32 unkA8;
-    /* 00AC */ s32 unkAC;
+    /* 74 */ s32 unk74;
+    /* 78 */ s32 unk78;
+    /* 7C */ s32 unk7C;
+    /* 80 */ void *unk80[5];
+    /* 94 */ u8 obj94[4];
+    /* 98 */ void *unk98[3];
+    /* A4 */ void *unkA4[3];
 } SuccessEquipMenu;
 
 /* a picture and the place where it is drawn */
@@ -343,8 +330,8 @@ extern "C" void SuccessMates_CreateFirstTeam(void) {
     s32 i;
     u16 r;
     for (i = 0; i < 40; i++) {
-        *(u16 *)(lbl_1_bss_BA58 + i * 0x104 + 0x260) = 0;
-        *(u16 *)(lbl_1_bss_BA58 + i * 0x104 + 0x278) = 0xFFFF;
+        ((SuccessState *)lbl_1_bss_BA58)->mates[i].player.character = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->mates[i].player.unkEC[8] = 0xFFFF;
     }
     ShortBag_Create(&list);
     for (i = 0; i < 5; i++) {
@@ -376,8 +363,8 @@ extern "C" void SuccessMates_CreateFirstTeam(void) {
     SuccessMates_Add(7, 0);
     SuccessMates_Add(8, 0);
     for (i = 0; i < 40; i++) {
-        if (SuccessMate_IsUsed(lbl_1_bss_BA58 + 0x17C + i * 0x104)) {
-            SuccessMate_SetCondition(lbl_1_bss_BA58 + 0x17C + i * 0x104, 2);
+        if (SuccessMate_IsUsed((u8 *)&((SuccessState *)lbl_1_bss_BA58)->mates[i])) {
+            SuccessMate_SetCondition(&((SuccessState *)lbl_1_bss_BA58)->mates[i], 2);
         }
     }
     ((s32 (*)(void))SuccessMates_RollConditions)();
@@ -387,20 +374,12 @@ extern "C" void SuccessMates_CreateFirstTeam(void) {
 
 /* Sets the condition (mood face) of a team mate. */
 void SuccessMate_SetCondition(void *arg0, u8 arg1) {
-    *((u8 *)arg0 + 0xE6) = arg1;
+    ((SuccessMate *)arg0)->player.condition = arg1;
 }
 
-typedef struct ShortBag {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ void *unk4;
-    /* 0008 */ void *unk8;
-    /* 000C */ int unkC;
-    /* 0010 */ u8 pad10[0x4];
-    /* 0014 */ int unk14;
-} ShortBag;
 /* Creates an empty list of small numbers, used to draw things at random. */
 void *ShortBag_Create(void *arg0) {
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_50060);
+    ((SuccessMatch *)arg0)->vtbl = ((unsigned int *)lbl_1_data_50060);
     ShortBag_CreateEndNode((u8 *)&((ShortBag *)arg0)->unk4);
     ((ShortBag *)arg0)->unk14 = 0;
     return arg0;
@@ -412,16 +391,16 @@ void ShortBag_CreateNodeBase(void *);
 /* Creates the end mark of the list, linked to itself. */
 void *ShortBag_CreateEndNode(void *arg0) {
     ShortBag_CreateNodeBase(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_50070);
-    ((ShortBag *)arg0)->unk8 = arg0;
-    ((ShortBag *)arg0)->unk4 = arg0;
+    ((PointerLink *)arg0)->vtbl = ((unsigned char *)lbl_1_data_50070);
+    *(void * *)&((PointerLink *)arg0)->next = arg0;
+    *(void * *)&((PointerLink *)arg0)->prev = arg0;
     return arg0;
 }
 
 extern s32 lbl_1_data_50088[];
 /* Prepares the base of an entry of the list. */
 void ShortBag_CreateNodeBase(void *arg0) {
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_50088);
+    ((PointerLink *)arg0)->vtbl = ((unsigned char *)lbl_1_data_50088);
 }
 
 extern void *ShortBag_DestroyNodeBase(void*, int);
@@ -445,7 +424,7 @@ void ShortBag_Clear(void *);
 /* Destroys a list of numbers and everything in it. */
 void *ShortBag_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((unsigned int *)lbl_1_data_50060);
+        ((ShortBag *)arg0)->vtbl = ((unsigned int *)lbl_1_data_50060);
         ShortBag_Clear(arg0);
         *(int *)((u8 *)&((ShortBag *)arg0)->unk8) = 0;
         ((ShortBag *)arg0)->unkC = 0;
@@ -488,14 +467,14 @@ extern "C" void ShortBag_RemoveLast(void *arg0) {
 void ShortBag_InitPlace(int *, int);
 void *ShortBag_CreateNode(void *, int);
 /* Gives the place of the first number of the list. */
-void ShortBag_GetFirst(void *arg0, void *arg1) { ShortBag_InitPlace((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+void ShortBag_GetFirst(void *arg0, void *arg1) { ShortBag_InitPlace((int *)arg0, ((ShortBag *)arg1)->unkC); }
 
 #pragma dont_inline on
 /* Sets up a place of the list from an entry. */
-void ShortBag_InitPlace(int* arg0, int arg1) { *arg0 = arg1; }
+void ShortBag_InitPlace(int* arg0, int arg1) { *(int *)&((ShortBag *)arg0)->vtbl = arg1; }
 
 /* Gives the place after the last number of the list. */
-void ShortBag_GetEnd(void *arg0, void *arg1) { ShortBag_InitPlace((int *)arg0, (int)((char *)arg1 + 4)); }
+void ShortBag_GetEnd(void *arg0, void *arg1) { ShortBag_InitPlace((int *)arg0, (int)&((ShortBag *)arg1)->unk4); }
 /* Tells whether two places of the list are different. */
 int ShortBag_IsOtherPlace(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
@@ -505,8 +484,8 @@ void ShortBag_Add(void *arg0, void *arg1) {
     if (node != 0) {
         node = ShortBag_CreateNode(node, *(unsigned short *)arg1);
     }
-    *(void **)((char *)node + 4) = ((ShortBag *)arg0)->unk8;
-    *(void **)((char *)node + 8) = (u8 *)&((ShortBag *)arg0)->unk4;
+    ((ShortBag *)node)->unk4 = ((ShortBag *)arg0)->unk8;
+    ((ShortBag *)node)->unk8 = (u8 *)&((ShortBag *)arg0)->unk4;
     *(void **)((char *)((ShortBag *)arg0)->unk8 + 8) = node;
     ((ShortBag *)arg0)->unk8 = node;
     *(unsigned int *)((u8 *)&((ShortBag *)arg0)->unk14) += 1;
@@ -515,10 +494,10 @@ void ShortBag_Add(void *arg0, void *arg1) {
 /* Creates one entry of the list with its number. */
 void *ShortBag_CreateNode(void *arg0, int arg1) {
     ShortBag_CreateNodeBase(arg0);
-    *(short *)((u8 *)&((ShortBag *)arg0)->unkC) = arg1;
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_50070);
-    ((ShortBag *)arg0)->unk8 = arg0;
-    ((ShortBag *)arg0)->unk4 = arg0;
+    *(short *)((u8 *)&((PointerLink *)arg0)->value) = arg1;
+    ((ShortBag *)arg0)->vtbl = ((unsigned char *)lbl_1_data_50070);
+    *(void * *)&((PointerLink *)arg0)->next = arg0;
+    *(void * *)&((PointerLink *)arg0)->prev = arg0;
     return arg0;
 }
 
@@ -588,8 +567,8 @@ extern "C" void SuccessMates_CreateSecondTeam(void) {
     s32 i;
     u16 r;
     for (i = 0; i < 40; i++) {
-        *(u16 *)(lbl_1_bss_BA58 + i * 0x104 + 0x260) = 0;
-        *(u16 *)(lbl_1_bss_BA58 + i * 0x104 + 0x278) = 0xFFFF;
+        ((SuccessState *)lbl_1_bss_BA58)->mates[i].player.character = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->mates[i].player.unkEC[8] = 0xFFFF;
     }
     ShortBag_Create(&list);
     for (i = 0; i < 5; i++) {
@@ -621,8 +600,8 @@ extern "C" void SuccessMates_CreateSecondTeam(void) {
     SuccessMates_Add(9, 0);
     SuccessMates_Add(10, 0);
     for (i = 0; i < 40; i++) {
-        if (SuccessMate_IsUsed(lbl_1_bss_BA58 + 0x17C + i * 0x104)) {
-            SuccessMate_SetCondition(lbl_1_bss_BA58 + 0x17C + i * 0x104, 2);
+        if (SuccessMate_IsUsed((u8 *)&((SuccessState *)lbl_1_bss_BA58)->mates[i])) {
+            SuccessMate_SetCondition(&((SuccessState *)lbl_1_bss_BA58)->mates[i], 2);
         }
     }
     SuccessMates_RollConditions();
@@ -632,11 +611,11 @@ extern "C" void SuccessMates_CreateSecondTeam(void) {
 #pragma cplusplus reset
 
 /* Gives the entry before one of the list. */
-int ShortBag_GetPreviousNode(int* arg0) { return arg0[1]; }
+int ShortBag_GetPreviousNode(int* arg0) { return (int)((PointerLink *)arg0)->prev; }
 
 /* Gives the entry after one of the list. */
 s32 ShortBag_GetNextNode(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return (s32)((PointerLink *)arg0)->next;
 }
 
 /* Gives where the number of an entry is. */
@@ -668,19 +647,19 @@ void SuccessItem_InitInventory(void *arg0) {
     typedef struct { u8 id; u8 a[8]; } Card;
     s32 i;
     for (i = 0; i < 5; i++) {
-        ((Card *)(lbl_1_bss_BA58 + 0x2A5C))[i].id = 0;
+        ((Card *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, bats)))[i].id = 0;
     }
     for (i = 0; i < 5; i++) {
-        ((Card *)(lbl_1_bss_BA58 + 0x2A89))[i].id = 0;
+        ((Card *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, gloves)))[i].id = 0;
     }
     for (i = 0; i < 5; i++) {
-        ((Card *)(lbl_1_bss_BA58 + 0x2AB6))[i].id = 0;
+        ((Card *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, spikesList)))[i].id = 0;
     }
     for (i = 0; i < 12; i++) {
         lbl_1_bss_BA58[0x2AE3 + i] = 0;
     }
     for (i = 0; i < 4; i++) {
-        ((u32 *)(lbl_1_bss_BA58 + 0x2AF0))[i] = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->ownedItems[i] = 0;
     }
     SuccessItem_AddGear(arg0, 1, 1, 0, 0, 0, 0);
     SuccessItem_Equip(lbl_1_bss_E850, 1, 0);
@@ -688,24 +667,24 @@ void SuccessItem_InitInventory(void *arg0) {
     SuccessItem_Equip(lbl_1_bss_E850, 0xC, 0);
     SuccessItem_AddGear(arg0, 0x18, 0, 0, 0, 0, 0);
     SuccessItem_Equip(lbl_1_bss_E850, 0x18, 0);
-    lbl_1_bss_BA58[0x2A5B] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->unk2A5B = 0;
     SuccessItem_Add(lbl_1_bss_E850, 0x50);
-    ((Flags *)(lbl_1_bss_BA58 + 0x2C2C))->flag0 = 0;
-    ((Left *)(lbl_1_bss_BA58 + 0x2C2C))->f = 0;
-    ((Flags *)(lbl_1_bss_BA58 + 0x2C2C))->flag1 = 0;
-    ((Left *)(lbl_1_bss_BA58 + 0x2C2C))->g = 0;
-    ((Flags *)(lbl_1_bss_BA58 + 0x2C2C))->flag2 = 0;
-    ((Left *)(lbl_1_bss_BA58 + 0x2C2C))->h = 0;
-    ((Flags *)(lbl_1_bss_BA58 + 0x2C2C))->flag3 = 0;
-    ((Left *)(lbl_1_bss_BA58 + 0x2C2C))->i = 0;
-    ((Left *)(lbl_1_bss_BA58 + 0x2C2C))->j = 0;
-    ((Left *)(lbl_1_bss_BA58 + 0x2C2C))->a = 0;
-    ((Left *)(lbl_1_bss_BA58 + 0x2C2C))->b = 0;
-    ((Left *)(lbl_1_bss_BA58 + 0x2C2C))->c = 0;
-    ((Left *)(lbl_1_bss_BA58 + 0x2C2C))->d = 0;
-    ((Left *)(lbl_1_bss_BA58 + 0x2C2C))->e = 0;
+    ((Flags *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->flag0 = 0;
+    ((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->f = 0;
+    ((Flags *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->flag1 = 0;
+    ((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->g = 0;
+    ((Flags *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->flag2 = 0;
+    ((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->h = 0;
+    ((Flags *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->flag3 = 0;
+    ((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->i = 0;
+    ((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->j = 0;
+    ((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->a = 0;
+    ((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->b = 0;
+    ((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->c = 0;
+    ((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->d = 0;
+    ((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->e = 0;
     for (i = 0; i < 9; i++) {
-        ((Left *)(lbl_1_bss_BA58 + 0x2C2C))->used[i] = 0;
+        ((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->used[i] = 0;
     }
 }
 
@@ -721,14 +700,14 @@ s32 SuccessItem_SetOwned(void *arg0, s32 id, u32 set) {
     idx = id / 32;
     bit = id % 32;
     if (set == 1) {
-        w = (u32 *)(lbl_1_bss_BA58 + 0x2AF0) + idx;
+        w = &((SuccessState *)lbl_1_bss_BA58)->ownedItems[idx];
         mask = 1 << bit;
         if (mask & *w) {
             return 0;
         }
         *w |= mask;
     } else {
-        w = (u32 *)(lbl_1_bss_BA58 + 0x2AF0) + idx;
+        w = &((SuccessState *)lbl_1_bss_BA58)->ownedItems[idx];
         mask = 1 << bit;
         if (!(mask & *w)) {
             return 0;
@@ -743,7 +722,7 @@ s32 SuccessItem_IsOwned(void *arg0, s32 id) {
     if (id == 0 || id >= 0x80) {
         return 0;
     }
-    return (((u32 *)(lbl_1_bss_BA58 + 0x2AF0))[id / 32] & (1 << (id % 32))) != 0;
+    return (((SuccessState *)lbl_1_bss_BA58)->ownedItems[id / 32] & (1 << (id % 32))) != 0;
 }
 
 /* Finds a free place for a bat, a glove or a pair of spikes. */
@@ -838,13 +817,13 @@ s32 SuccessItem_AddGearToSlot(void * arg0, s32 id, s32 flag, s32 unused3, s32 un
         return -1;
     }
     if (id < 12) {
-        e = (Card *)(lbl_1_bss_BA58 + 0x2A5C) + i;
+        e = (Card *)((SuccessState *)lbl_1_bss_BA58)->bats + i;
     } else if (id < 24) {
         flag = 0;
-        e = (Card *)(lbl_1_bss_BA58 + 0x2A89) + i;
+        e = (Card *)((SuccessState *)lbl_1_bss_BA58)->gloves + i;
     } else {
         flag = 0;
-        e = (Card *)(lbl_1_bss_BA58 + 0x2AB6) + i;
+        e = (Card *)((SuccessState *)lbl_1_bss_BA58)->spikesList + i;
     }
     s = (u8 *)SuccessItem_GetBaseBonus(id);
     e->id = id;
@@ -872,16 +851,16 @@ s32 SuccessItem_RemoveGear(void *arg0, s32 id, s32 which) {
         if (which >= 5) return 0;
         if (which < 0) {
             for (which = 0; which < 5; which++) {
-                if (id == ((CardA *)(lbl_1_bss_BA58 + 0x2A5C))[which].id) break;
+                if (id == ((CardA *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, bats)))[which].id) break;
             }
             if (which >= 5) return 0;
         }
         lbl_1_bss_BA58[0x2A5C + which * 9] = 0;
-        if (id == lbl_1_bss_BA58[0x2A54] && which == (s8)lbl_1_bss_BA58[0x2A54 + 1]) {
-            lbl_1_bss_BA58[0x2A54] = 0;
+        if (id == ((SuccessState *)lbl_1_bss_BA58)->bat && which == (s8)lbl_1_bss_BA58[0x2A54 + 1]) {
+            ((SuccessState *)lbl_1_bss_BA58)->bat = 0;
         }
         for (i = 0; i < 5; i++) {
-            if (id == ((CardA *)(lbl_1_bss_BA58 + 0x2A5C))[i].id) {
+            if (id == ((CardA *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, bats)))[i].id) {
                 found = 1;
                 break;
             }
@@ -895,8 +874,8 @@ s32 SuccessItem_RemoveGear(void *arg0, s32 id, s32 which) {
             if (which >= 5) return 0;
         }
         lbl_1_bss_BA58[0x2A89 + which * 9] = 0;
-        if (id == lbl_1_bss_BA58[0x2A56] && which == (s8)lbl_1_bss_BA58[0x2A56 + 1]) {
-            lbl_1_bss_BA58[0x2A56] = 0;
+        if (id == ((SuccessState *)lbl_1_bss_BA58)->glove && which == (s8)lbl_1_bss_BA58[0x2A56 + 1]) {
+            ((SuccessState *)lbl_1_bss_BA58)->glove = 0;
         }
         for (i = 0; i < 5; i++) {
             if (id == lbl_1_bss_BA58[0x2A89 + i * 9]) {
@@ -913,8 +892,8 @@ s32 SuccessItem_RemoveGear(void *arg0, s32 id, s32 which) {
             if (which >= 5) return 0;
         }
         lbl_1_bss_BA58[0x2AB6 + which * 9] = 0;
-        if (id == lbl_1_bss_BA58[0x2A58] && which == (s8)lbl_1_bss_BA58[0x2A58 + 1]) {
-            lbl_1_bss_BA58[0x2A58] = 0;
+        if (id == ((SuccessState *)lbl_1_bss_BA58)->spikes && which == (s8)lbl_1_bss_BA58[0x2A58 + 1]) {
+            ((SuccessState *)lbl_1_bss_BA58)->spikes = 0;
         }
         for (i = 0; i < 5; i++) {
             if (id == lbl_1_bss_BA58[0x2AB6 + i * 9]) {
@@ -936,7 +915,7 @@ s32 SuccessItem_FindGearSlot(void *arg0, s32 id, s32 which) {
     s32 i;
     if (id < 12) {
         for (i = 0; i < 5; i++) {
-            if (id == ((Card *)(lbl_1_bss_BA58 + 0x2A5C))[i].id) {
+            if (id == ((Card *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, bats)))[i].id) {
                 if (n == which) {
                     return i;
                 }
@@ -972,7 +951,7 @@ s32 SuccessItem_CountGear(void *arg0, s32 id) {
     s32 i;
     if (id < 12) {
         for (i = 0; i < 5; i++) {
-            if (id == ((Card *)(lbl_1_bss_BA58 + 0x2A5C))[i].id) {
+            if (id == ((Card *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, bats)))[i].id) {
                 n++;
             }
         }
@@ -1018,8 +997,8 @@ s32 SuccessItem_Remove(void *arg0, s32 id, s32 which) {
         return SuccessItem_RemoveGear(arg0, id, which);
     }
     if (id < 0x29) {
-        if (id == lbl_1_bss_BA58[0x2A5A]) {
-            lbl_1_bss_BA58[0x2A5A] = 0;
+        if (id == ((SuccessState *)lbl_1_bss_BA58)->accessory) {
+            ((SuccessState *)lbl_1_bss_BA58)->accessory = 0;
         }
         return SuccessItem_SetOwned(arg0, id, 0);
     }
@@ -1054,7 +1033,7 @@ void SuccessItem_RemoveBagPlace(void *arg0, s32 n) {
     for (i = n; i < 11; i++) {
         lbl_1_bss_BA58[0x2AE3 + i] = lbl_1_bss_BA58[0x2AE4 + i];
     }
-    lbl_1_bss_BA58[0x2AEE] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->bag[11] = 0;
     for (i = 0; i < 12; i++) {
         if (id == lbl_1_bss_BA58[0x2AE3 + i]) {
             break;
@@ -1247,10 +1226,10 @@ extern s32 SuccessItem_GetGearBonus(void *, s32, s32, s32);
 s32 SuccessItem_GetEquippedBonus(void *arg0, s32 arg1) {
     s32 total;
 
-    total = SuccessItem_GetGearBonus(arg0, arg1, lbl_1_bss_BA58[0x2A54], ((s8 *)lbl_1_bss_BA58)[0x2A55]);
-    total += SuccessItem_GetGearBonus(arg0, arg1, lbl_1_bss_BA58[0x2A56], ((s8 *)lbl_1_bss_BA58)[0x2A57]);
-    total += SuccessItem_GetGearBonus(arg0, arg1, lbl_1_bss_BA58[0x2A58], ((s8 *)lbl_1_bss_BA58)[0x2A59]);
-    total += SuccessItem_GetGearBonus(arg0, arg1, lbl_1_bss_BA58[0x2A5A], 0);
+    total = SuccessItem_GetGearBonus(arg0, arg1, ((SuccessState *)lbl_1_bss_BA58)->bat, ((SuccessState *)lbl_1_bss_BA58)->batSlot);
+    total += SuccessItem_GetGearBonus(arg0, arg1, ((SuccessState *)lbl_1_bss_BA58)->glove, ((SuccessState *)lbl_1_bss_BA58)->gloveSlot);
+    total += SuccessItem_GetGearBonus(arg0, arg1, ((SuccessState *)lbl_1_bss_BA58)->spikes, ((SuccessState *)lbl_1_bss_BA58)->spikesSlot);
+    total += SuccessItem_GetGearBonus(arg0, arg1, ((SuccessState *)lbl_1_bss_BA58)->accessory, 0);
 
     if (total < -99) {
         total = -99;
@@ -1272,11 +1251,11 @@ s32 SuccessItem_GetGearBonus(void *arg0, s32 kind, s32 id, s32 idx) {
     if (id < 0x20) {
         Card *e;
         if (id < 12) {
-            e = (Card *)(lbl_1_bss_BA58 + 0x2A5C) + idx;
+            e = (Card *)((SuccessState *)lbl_1_bss_BA58)->bats + idx;
         } else if (id < 24) {
-            e = (Card *)(lbl_1_bss_BA58 + 0x2A89) + idx;
+            e = (Card *)((SuccessState *)lbl_1_bss_BA58)->gloves + idx;
         } else {
-            e = (Card *)(lbl_1_bss_BA58 + 0x2AB6) + idx;
+            e = (Card *)((SuccessState *)lbl_1_bss_BA58)->spikesList + idx;
         }
         for (k = 0; k < 4; k++) {
             if (kind == e->kind[k]) {
@@ -1302,19 +1281,19 @@ void SuccessItem_Equip(void *arg0, s32 id, s32 c) {
     s32 Player_SetBatType();
     typedef struct { u8 a : 1, b : 7; } B;
     if (id < 0xC) {
-        lbl_1_bss_BA58[0x2A54] = id;
-        lbl_1_bss_BA58[0x2A55] = c;
-        ((void (*)(u8 *, u8))Player_SetBatType)(lbl_1_bss_BA58, SuccessItem_GetLook(arg0, id, ((B *)(lbl_1_bss_BA58 + c * 9 + 0x2A5C))->a));
+        ((SuccessState *)lbl_1_bss_BA58)->bat = id;
+        ((SuccessState *)lbl_1_bss_BA58)->batSlot = c;
+        ((void (*)(u8 *, u8))Player_SetBatType)(lbl_1_bss_BA58, SuccessItem_GetLook(arg0, id, ((B *)(lbl_1_bss_BA58 + c * 9 + OFFSET_OF(SuccessState, bats)))->a));
     } else if (id < 0x18) {
-        lbl_1_bss_BA58[0x2A57] = c;
-        lbl_1_bss_BA58[0x2A56] = id;
+        ((SuccessState *)lbl_1_bss_BA58)->gloveSlot = c;
+        ((SuccessState *)lbl_1_bss_BA58)->glove = id;
         ((void (*)(u8 *, u8))Player_SetGloveColor)(lbl_1_bss_BA58, SuccessItem_GetLook(arg0, id, 0));
     } else if (id < 0x20) {
-        lbl_1_bss_BA58[0x2A58] = id;
-        lbl_1_bss_BA58[0x2A59] = c;
+        ((SuccessState *)lbl_1_bss_BA58)->spikes = id;
+        ((SuccessState *)lbl_1_bss_BA58)->spikesSlot = c;
     } else if (id < 0x29) {
         u8 r;
-        lbl_1_bss_BA58[0x2A5A] = id;
+        ((SuccessState *)lbl_1_bss_BA58)->accessory = id;
         r = SuccessItem_GetLook(arg0, id, 0);
         if (Player_GetThrowingHand(lbl_1_bss_BA58) & 1) {
             Player_SetAccessory1(lbl_1_bss_BA58, r);
@@ -1387,32 +1366,32 @@ void SuccessItem_CountDownEffects(void *arg0) {
     typedef struct { u32 z : 16; u32 a : 3; u32 b : 3; u32 c : 3; u32 d : 3; u32 e : 3; u32 y : 1; } Left;
     typedef struct { u32 f : 3; u32 g : 3; u32 h : 3; u32 i : 3; u32 j : 3; u32 x : 17; } Left2;
     void *m;
-    if (((Left *)(lbl_1_bss_BA58 + 0x2C2C))->a) {
-        ((Left *)(lbl_1_bss_BA58 + 0x2C2C))->a--;
+    if (((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->a) {
+        ((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->a--;
     }
-    if (((Left *)(lbl_1_bss_BA58 + 0x2C2C))->b) {
-        ((Left *)(lbl_1_bss_BA58 + 0x2C2C))->b--;
+    if (((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->b) {
+        ((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->b--;
     }
-    if (((Left *)(lbl_1_bss_BA58 + 0x2C2C))->c) {
-        ((Left *)(lbl_1_bss_BA58 + 0x2C2C))->c--;
+    if (((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->c) {
+        ((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->c--;
     }
-    if (((Left *)(lbl_1_bss_BA58 + 0x2C2C))->e) {
-        ((Left *)(lbl_1_bss_BA58 + 0x2C2C))->e--;
+    if (((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->e) {
+        ((Left *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->e--;
     }
-    if (((Left2 *)(lbl_1_bss_BA58 + 0x2C30))->f) {
-        ((Left2 *)(lbl_1_bss_BA58 + 0x2C30))->f--;
+    if (((Left2 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->f) {
+        ((Left2 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->f--;
     }
-    if (((Left2 *)(lbl_1_bss_BA58 + 0x2C30))->g) {
-        ((Left2 *)(lbl_1_bss_BA58 + 0x2C30))->g--;
+    if (((Left2 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->g) {
+        ((Left2 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->g--;
     }
-    if (((Left2 *)(lbl_1_bss_BA58 + 0x2C30))->h) {
-        ((Left2 *)(lbl_1_bss_BA58 + 0x2C30))->h--;
+    if (((Left2 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->h) {
+        ((Left2 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->h--;
     }
-    if (((Left2 *)(lbl_1_bss_BA58 + 0x2C30))->i) {
-        ((Left2 *)(lbl_1_bss_BA58 + 0x2C30))->i--;
+    if (((Left2 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->i) {
+        ((Left2 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->i--;
     }
-    if (((Left2 *)(lbl_1_bss_BA58 + 0x2C30))->j) {
-        ((Left2 *)(lbl_1_bss_BA58 + 0x2C30))->j--;
+    if (((Left2 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->j) {
+        ((Left2 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->j--;
     }
     if (SuccessItem_IsOwned(arg0, 0x62) != 0) {
         SuccessParam_AddVitality(&lbl_1_bss_E854, 2);
@@ -1458,7 +1437,7 @@ extern "C" void *SuccessEquipMenu_Create(Obj1EA *obj, void *arg1) {
     ((SuccessEquipMenu *)obj)->unk5C = arg1;
     SuccessEquipMenu_Init(obj);
     obj->vf1C(0);
-    *(((SuccessEquipMenu *)obj)->obj64) = 0;
+    *((&((SuccessEquipMenu *)obj)->unk64)) = 0;
     return obj;
 }
 #pragma cplusplus reset
@@ -1477,8 +1456,8 @@ void* SuccessEquipMenu_Destroy(void* arg0, int arg1) {
 void SuccessEquipMenu_ForgetChild(SuccessEquipMenu *self, void *arg1) {
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (((void *(*)(void))Task_GetCaller)() == self->unk60) {
-            self->unk60 = 0;
+        if (((void *(*)(void))Task_GetCaller)() == self->successEquipList) {
+            self->successEquipList = 0;
         }
     }
     UpdateTask_OnMessage(self, arg1);
@@ -1493,7 +1472,7 @@ extern "C" int SuccessEquipMenu_WaitExit(void *);
 extern "C" int SuccessEquipMenu_Finish(void *);
 /* Runs the equipment screen: build, slide in, use, slide out, close. */
 extern "C" void SuccessEquipMenu_Update(void *arg0) {
-    switch (((SuccessEquipMenu *)arg0)->unk35) {
+    switch (*(s8 *)((u8 *)((SuccessEquipMenu *)arg0) + 0x35)) {
     case 0:
         if ((u32)fn_1_1E8C90(arg0) == 1) ((V1DF354 *)arg0)->vf1C(1);
         break;
@@ -1543,15 +1522,15 @@ extern "C" s32 SuccessEquipMenu_UpdateUse(Obj1EA *obj) {
     if ((s8)arg0[0x64] == 0) {
         s32 r = SuccessEquipMenu_ReadButtons(arg0);
         if (r == 1) {
-            arg0[0x65] = 0;
-            arg0[0x64] += 1;
+            ((SuccessEquipMenu *)arg0)->unk65 = 0;
+            ((SuccessEquipMenu *)arg0)->unk64 += 1;
         } else if (r == -1) {
             SuccessEquipMenu_Slide(arg0, -1);
             return 1;
         }
     } else {
         if (SuccessEquipMenu_UpdateList() != 0) {
-            arg0[0x64] = 0;
+            ((SuccessEquipMenu *)arg0)->unk64 = 0;
         }
     }
     obj->vf28();
@@ -1615,20 +1594,20 @@ extern "C" void SuccessEquipMenu_DrawTab(u8 *);
 /* Moves the cursor between bat, glove and spikes. */
 extern "C" void SuccessEquipMenu_MoveCursor(void *p, int arg1) {
     s8 *arg0 = (s8 *)p;
-    s32 old = arg0[0x40];
+    s32 old = *(s8 *)&((SuccessEquipMenu *)arg0)->window.unk40;
     switch (arg1) {
     case 3:
-        arg0[0x40]--;
-        if (arg0[0x40] < 0) {
-            arg0[0x40] = 2;
+        (*(s8 *)&((SuccessEquipMenu *)arg0)->window.unk40)--;
+        if ((s8)((SuccessEquipMenu *)arg0)->window.unk40 < 0) {
+            ((SuccessEquipMenu *)arg0)->window.unk40 = 2;
         }
         break;
     case 4:
-        arg0[0x40]++;
-        arg0[0x40] %= 3;
+        (*(s8 *)&((SuccessEquipMenu *)arg0)->window.unk40)++;
+        *(s8 *)&((SuccessEquipMenu *)arg0)->window.unk40 %= 3;
         break;
     }
-    if (old != arg0[0x40]) {
+    if (old != (s8)((SuccessEquipMenu *)arg0)->window.unk40) {
         Sound_Post(0x1000);
         ((Obj1EA *)p)->vf24();
         SuccessEquipMenu_DrawTab((u8 *)arg0);
@@ -1638,12 +1617,12 @@ extern "C" void SuccessEquipMenu_MoveCursor(void *p, int arg1) {
 extern void *SuccessEquipMenu_Create(void *, void *);
 /* Chooses bat, glove or spikes if the player has any. */
 extern "C" int SuccessEquipMenu_SelectKind(void *arg0) {
-    s32 kind = *((u8 *)&((SuccessEquipMenu *)arg0)->unk40);
+    s32 kind = *((u8 *)&((SuccessEquipMenu *)arg0)->window.unk40);
     if (kind == 3 && SuccessEndMenu_Get() != 0) {
         Sound_Post(0x1003);
         return 0;
     }
-    if (SuccessItem_CountKind(lbl_1_bss_E850, ((SuccessEquipMenu *)arg0)->unk40) == 0) {
+    if (SuccessItem_CountKind(lbl_1_bss_E850, *(s8 *)&((SuccessEquipMenu *)arg0)->window.unk40) == 0) {
         Sound_Post(0x1003);
         return 0;
     }
@@ -1654,7 +1633,7 @@ extern "C" int SuccessEquipMenu_SelectKind(void *arg0) {
 /* Opens the list of the chosen kind of gear and waits until it closes. */
 extern "C" s32 SuccessEquipMenu_UpdateList(SuccessEquipMenu *self) {
     if ((s8)self->unk65 == 0) {
-        self->unk60 = SuccessEquipList_Open((u8 *)self, self->unk5C, 0, self->unk40);
+        self->successEquipList = SuccessEquipList_Open((u8 *)self, self->unk5C, 0, *(s8 *)&self->window.unk40);
         self->unk65 = self->unk65 + 1;
     } else if (SuccessEquipList_Get() == 0) {
         return 1;
@@ -1673,57 +1652,57 @@ void SuccessEquipMenu_Init(void *p) {
     ((SuccessEquipMenu *)arg0)->unk74 = 0;
     ((SuccessEquipMenu *)arg0)->unk78 = 0;
     ((SuccessEquipMenu *)arg0)->unk7C = 0;
-    ((SuccessEquipMenu *)arg0)->unk80 = 0;
-    *(s32 *)((u8 *)&((SuccessEquipMenu *)arg0)->unk84) = 0;
-    ((SuccessEquipMenu *)arg0)->unk88 = 0;
-    ((SuccessEquipMenu *)arg0)->unk8C = 0;
-    ((SuccessEquipMenu *)arg0)->unk90 = 0;
-    ((SuccessEquipMenu *)arg0)->unk98 = 0;
-    ((SuccessEquipMenu *)arg0)->unk9C = 0;
-    ((SuccessEquipMenu *)arg0)->unkA0 = 0;
-    ((SuccessEquipMenu *)arg0)->unkA4 = 0;
-    ((SuccessEquipMenu *)arg0)->unkA8 = 0;
-    ((SuccessEquipMenu *)arg0)->unkAC = 0;
+    ((SuccessEquipMenu *)arg0)->unk80[0] = 0;
+    *(s32 *)((u8 *)&((SuccessEquipMenu *)arg0)->unk80[1]) = 0;
+    ((SuccessEquipMenu *)arg0)->unk80[2] = 0;
+    ((SuccessEquipMenu *)arg0)->unk80[3] = 0;
+    ((SuccessEquipMenu *)arg0)->unk80[4] = 0;
+    ((SuccessEquipMenu *)arg0)->unk98[0] = 0;
+    ((SuccessEquipMenu *)arg0)->unk98[1] = 0;
+    ((SuccessEquipMenu *)arg0)->unk98[2] = 0;
+    ((SuccessEquipMenu *)arg0)->unkA4[0] = 0;
+    ((SuccessEquipMenu *)arg0)->unkA4[1] = 0;
+    ((SuccessEquipMenu *)arg0)->unkA4[2] = 0;
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
         ((SuccessEquipMenu *)arg0)->unk68 = 1;
     } else {
         ((SuccessEquipMenu *)arg0)->unk68 = 0;
     }
-    arg0[0x40] = 0;
+    ((SuccessEquipMenu *)arg0)->window.unk40 = 0;
 }
 
 #pragma cplusplus on
 /* Deletes the windows, icons and texts of the equipment screen. */
 extern "C" void SuccessEquipMenu_DestroyParts(u8 *arg0) {
     s32 i;
-    if (((SuccessEquipMenu *)arg0)->unk80 != 0) {
+    if (((SuccessEquipMenu *)arg0)->unk80[0] != 0) {
         s32 manager = (s32)SuccessStatusPanel_Get();
         if (manager != 0) {
             SuccessStatusPanel_Refresh((void *)manager);
         }
         ((L1EFCA8_Obj *)arg0)->vf2C();
         for (i = 0; i < 3; i++) {
-            if (*(Obj1F01B0 **)(arg0 + i * 4 + 0xA4) != 0) {
-                delete *(Obj1F01B0 **)(arg0 + i * 4 + 0xA4);
-                *(Obj1F01B0 **)(arg0 + i * 4 + 0xA4) = 0;
+            if (((SuccessEquipMenu *)arg0)->unkA4[i] != 0) {
+                delete ((Obj1F01B0 *)((SuccessEquipMenu *)arg0)->unkA4[i]);
+                ((SuccessEquipMenu *)arg0)->unkA4[i] = 0;
             }
         }
         for (i = 0; i < 3; i++) {
-            if (*(Obj1F01B0 **)(arg0 + i * 4 + 0x98) != 0) {
-                delete *(Obj1F01B0 **)(arg0 + i * 4 + 0x98);
-                *(Obj1F01B0 **)(arg0 + i * 4 + 0x98) = 0;
+            if (((SuccessEquipMenu *)arg0)->unk98[i] != 0) {
+                delete ((Obj1F01B0 *)((SuccessEquipMenu *)arg0)->unk98[i]);
+                ((SuccessEquipMenu *)arg0)->unk98[i] = 0;
             }
         }
         for (i = 0; i < 5; i++) {
-            if (*(Obj1F01B0 **)(arg0 + i * 4 + 0x80) != 0) {
-                delete *(Obj1F01B0 **)(arg0 + i * 4 + 0x80);
-                *(Obj1F01B0 **)(arg0 + i * 4 + 0x80) = 0;
+            if (((SuccessEquipMenu *)arg0)->unk80[i] != 0) {
+                delete ((Obj1F01B0 *)((SuccessEquipMenu *)arg0)->unk80[i]);
+                ((SuccessEquipMenu *)arg0)->unk80[i] = 0;
             }
         }
         for (i = 0; i < 5; i++) {
-            if (*(Obj1F01B0 **)(arg0 + i * 4 + 0x6C) != 0) {
-                delete *(Obj1F01B0 **)(arg0 + i * 4 + 0x6C);
-                *(Obj1F01B0 **)(arg0 + i * 4 + 0x6C) = 0;
+            if (*(Obj1F01B0 **)(arg0 + i * 4 + OFFSET_OF(SuccessEquipMenu, unk6C)) != 0) {
+                delete *(Obj1F01B0 **)(arg0 + i * 4 + OFFSET_OF(SuccessEquipMenu, unk6C));
+                *(Obj1F01B0 **)(arg0 + i * 4 + OFFSET_OF(SuccessEquipMenu, unk6C)) = 0;
             }
         }
     }
@@ -1780,23 +1759,23 @@ extern "C" u32 SuccessEquipMenu_Slide(void *arg0, int arg1) {
         }
     }
     r = ((VObj1E9440 *)arg0)->vf34();
-    Pane_SetPosXY(*(void **)((u8 *)&((SuccessEquipMenu *)arg0)->unk80), 0.0f, ((SuccessEquipMenu *)arg0)->unk44);
+    Pane_SetPosXY(*(void **)((u8 *)&((SuccessEquipMenu *)arg0)->unk80[0]), 0.0f, ((SuccessEquipMenu *)arg0)->window.slides[0].current);
     return r != 0;
 }
 
 /* Draws the mark under the kind of gear being pointed at. */
 extern "C" void SuccessEquipMenu_DrawTab(u8 *arg0) {
     SuccessEquipMenu *self = (SuccessEquipMenu *)arg0;
-    Obj1E951 *obj = ((Obj1E951 *)((SuccessEquipMenu *)self)->surfBuilder70);
+    Obj1E951 *obj = ((Obj1E951 *)self->surfBuilder70);
     if (obj != 0) {
         if (obj != 0) {
             obj->vf08(1);
         }
-        *(Obj1E951 **)((u8 *)&((SuccessEquipMenu *)self)->surfBuilder70) = 0;
+        *(Obj1E951 **)((u8 *)&self->surfBuilder70) = 0;
     }
     self->surfBuilder70 = SurfBuilder_Create(0x40);
-    ((void (*)(void *, s32, s32, s32, s32))SuccessEquipMenu_DrawPicture)((u8 *)self, 1, 2, ((s8)(u8)self->unk40) * 0x58 + 0x24, 0x117);
-    Picture_SetData(self->unk84, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((SuccessEquipMenu *)self)->surfBuilder70)), 1)));
+    ((void (*)(void *, s32, s32, s32, s32))SuccessEquipMenu_DrawPicture)((u8 *)self, 1, 2, ((s8)(u8)self->window.unk40) * 0x58 + 0x24, 0x117);
+    Picture_SetData(self->unk80[1], (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&self->surfBuilder70)), 1)));
 }
 
 extern "C" void SuccessEquipMenu_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
@@ -1876,9 +1855,9 @@ extern "C" void SuccessEquipMenu_Refresh(void *arg0) {
         }
         menu->text[i] = (Obj1E951 *)SurfBuilder_Create(0x40);
     }
-    SuccessEquipMenu_DrawRow(menu, 0, lbl_1_bss_BA58[0x2A54]);
-    SuccessEquipMenu_DrawRow(menu, 1, lbl_1_bss_BA58[0x2A56]);
-    SuccessEquipMenu_DrawRow(menu, 2, lbl_1_bss_BA58[0x2A58]);
+    SuccessEquipMenu_DrawRow(menu, 0, ((SuccessState *)lbl_1_bss_BA58)->bat);
+    SuccessEquipMenu_DrawRow(menu, 1, ((SuccessState *)lbl_1_bss_BA58)->glove);
+    SuccessEquipMenu_DrawRow(menu, 2, ((SuccessState *)lbl_1_bss_BA58)->spikes);
     for (i = 3; i < 5; i++) {
         if (menu->used & (1 << i)) {
             Picture_SetData(menu->window[i], (void *)((s32)SurfBuilder_Build((void *)menu->text[i], 1)));
@@ -1913,18 +1892,18 @@ extern "C" void SuccessEquipMenu_DrawRow(void *arg0, s32 row, s32 id) {
     ((s32 (*)(s32, s32, s32, s32, s32))SuccessEquipMenu_DrawFramePicture)((s32)(arg0), (s32)(3), (s32)(2), (s32)(0x50), (s32)(y));
     SuccessWindow_ShowText(q->xA4[row], *(void **)&gSuccessItemTable[id - 1], 0x5D, y + 8);
     if (id < 12) {
-        e = &((Rec *)&lbl_1_bss_BA58[0x2A5C])[(s8)lbl_1_bss_BA58[0x2A55]];
+        e = &((Rec *)&((SuccessState *)lbl_1_bss_BA58)->bats[0].id)[(s8)lbl_1_bss_BA58[0x2A55]];
     } else if (id < 24) {
-        e = &((Rec *)&lbl_1_bss_BA58[0x2A89])[(s8)lbl_1_bss_BA58[0x2A57]];
+        e = &((Rec *)&((SuccessState *)lbl_1_bss_BA58)->gloves[0].id)[(s8)lbl_1_bss_BA58[0x2A57]];
     } else {
-        e = &((Rec *)&lbl_1_bss_BA58[0x2AB6])[(s8)lbl_1_bss_BA58[0x2A59]];
+        e = &((Rec *)&((SuccessState *)lbl_1_bss_BA58)->spikesList[0].id)[(s8)lbl_1_bss_BA58[0x2A59]];
     }
     for (i = 0; i < 3; i++) {
         v = e->gain[i];
         if (v != 0 && e->kind[i] == 8) {
             t = (s32)SuccessParam_GetTopSpeed(lbl_1_bss_E854, lbl_1_bss_BA58);
             t = (s32)((f32)t + (f32)SuccessItem_GetEquippedBonus(lbl_1_bss_E850, 8));
-            if (id == lbl_1_bss_BA58[0x2A54] || id == lbl_1_bss_BA58[0x2A56] || id == lbl_1_bss_BA58[0x2A58]) {
+            if (id == lbl_1_bss_BA58[OFFSET_OF(SuccessState, bat)] || id == lbl_1_bss_BA58[OFFSET_OF(SuccessState, glove)] || id == lbl_1_bss_BA58[OFFSET_OF(SuccessState, spikes)]) {
                 t -= v;
             }
             n = t + v;
@@ -1946,14 +1925,14 @@ extern "C" void SuccessEquipMenu_DrawRow(void *arg0, s32 row, s32 id) {
 /* Draws one picture of the common set on a layer of the equipment screen. */
 void SuccessEquipMenu_DrawFramePicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     u16 *flags = (u16 *)(((SuccessEquipMenu *)arg0)->obj94);
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), FILE_ScsDispBase1, lbl_1_data_50190[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + OFFSET_OF(SuccessEquipMenu, unk6C) + arg1 * 4)), FILE_ScsDispBase1, lbl_1_data_50190[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
 /* Draws one picture of its own set on a layer of the equipment screen. */
 void SuccessEquipMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     u16 *flags = (u16 *)(((SuccessEquipMenu *)arg0)->obj94);
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), FILE_ScsItemEqp, lbl_1_data_50174[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + OFFSET_OF(SuccessEquipMenu, unk6C) + arg1 * 4)), FILE_ScsItemEqp, lbl_1_data_50174[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
@@ -1961,7 +1940,7 @@ void SuccessEquipMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 ar
 void SuccessEquipMenu_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     extern s32 lbl_1_data_501B4[];
     u16 *flags = (u16 *)(((SuccessEquipMenu *)arg0)->obj94);
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), FILE_ScsItemEqp, lbl_1_data_501B4[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + OFFSET_OF(SuccessEquipMenu, unk6C) + arg1 * 4)), FILE_ScsItemEqp, lbl_1_data_501B4[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 #pragma use_lmw_stmw on
@@ -2081,16 +2060,16 @@ void SuccessEquipMenu_DrawBonus(void *arg0, s32 side, u32 kind, s32 n, s32 x, s3
 #pragma cplusplus on
 /* Draws the cursor of the equipment screen. */
 extern "C" void SuccessEquipMenu_DrawCursor(SuccessEquipMenu *self) {
-    Obj1F01B0 *obj = ((Obj1F01B0 *)((SuccessEquipMenu *)self)->surfBuilder38);
+    Obj1F01B0 *obj = ((Obj1F01B0 *)self->window.unk38);
     if (obj != 0) {
         delete obj;
-        *(Obj1F01B0 **)((u8 *)&((SuccessEquipMenu *)self)->surfBuilder38) = 0;
+        *(Obj1F01B0 **)((u8 *)&self->window.unk38) = 0;
     }
-    self->surfBuilder38 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->surfBuilder38, FILE_ScsItemEqp, lbl_1_data_50174[(s8)self->unk42]);
-    Picture_SetData(self->unk3C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((SuccessEquipMenu *)self)->surfBuilder38)), 1)));
-    Pane_SetPosXY(self->unk3C, 28.0f, (f32)((s8)(u8)self->unk40 * 64 + 0x55));
-    (((Obj1EBD04 *)((SuccessEquipMenu *)self)->unk3C))->vf10(1);
+    self->window.unk38 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(self->window.unk38, FILE_ScsItemEqp, lbl_1_data_50174[(s8)self->window.unk42]);
+    Picture_SetData(self->window.picture, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&self->window.unk38)), 1)));
+    Pane_SetPosXY(self->window.picture, 28.0f, (f32)((s8)(u8)self->window.unk40 * 64 + 0x55));
+    (((Obj1EBD04 *)self->window.picture))->vf10(1);
 }
 #pragma cplusplus reset
 
@@ -2130,14 +2109,14 @@ extern "C" void *SuccessEquipList_Create(Obj1EA *obj, void *arg1, s32 arg2, s32 
     SuccessWindow_Create(arg0);
     zero = 0;
     *(void **)arg0 = ((u8 *)lbl_1_data_50278);
-    *(void **)(arg0 + 0x5C) = arg1;
-    *(s32 *)(arg0 + 0x64) = arg2;
-    arg0[0xE4] = zero;
-    arg0[0x6C] = arg3 % 3;
+    ((SuccessEquipList *)arg0)->unk5C = arg1;
+    ((SuccessEquipList *)arg0)->unk64 = arg2;
+    ((SuccessEquipList *)arg0)->unkE4 = zero;
+    ((SuccessEquipList *)arg0)->unk6C = arg3 % 3;
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
-        *(s32 *)(arg0 + 0x68) = 1;
+        ((SuccessEquipList *)arg0)->unk68 = 1;
     } else {
-        *(s32 *)(arg0 + 0x68) = zero;
+        ((SuccessEquipList *)arg0)->unk68 = zero;
     }
     SuccessEquipList_Init(arg0);
     obj->vf1C(0);
@@ -2272,7 +2251,7 @@ extern "C" s32 SuccessEquipList_ReadButtons(void *arg0) {
         return -1;
     }
     if (Input_IsDeletePressed(0)) {
-        if (*(s32 *)(menu + 0x64) == 0) {
+        if (((SuccessEquipList *)menu)->unk64 == 0) {
             s32 entry = (menu + (s8)menu[0x40] * 2)[0x9C];
             if ((s8)menu[0xA6] <= 1 || entry == 1 || entry == 12 || entry == 24) {
                 Sound_Post(0x1003);
@@ -2299,17 +2278,17 @@ extern "C" s32 SuccessEquipList_ReadButtons(void *arg0) {
 /* Moves the cursor along the pieces of gear. */
 extern "C" void SuccessEquipList_MoveCursor(Obj1EA *obj, s32 arg1) {
     u8 *arg0 = (u8 *)obj;
-    u8 raw = arg0[0x40];
+    u8 raw = ((SuccessEquipList *)arg0)->window.unk40;
     s8 old = raw;
     switch (arg1) {
     case 1:
-        arg0[0x40] = (s8)(u8)(raw + 1) % (s8)arg0[0xA6];
+        ((SuccessEquipList *)arg0)->window.unk40 = (s8)(u8)(raw + 1) % (s8)arg0[0xA6];
         break;
     case 2:
         if (old != 0) {
-            arg0[0x40] = raw - 1;
+            ((SuccessEquipList *)arg0)->window.unk40 = raw - 1;
         } else {
-            arg0[0x40] = arg0[0xA6] - 1;
+            ((SuccessEquipList *)arg0)->window.unk40 = ((SuccessEquipList *)arg0)->unkA6 - 1;
         }
         break;
     }
@@ -2333,14 +2312,14 @@ void SuccessEquipList_DrawEntries(void *);
 /* Puts on the piece of gear being pointed at. */
 s32 SuccessEquipList_EquipSelected(u8 *arg0) {
     extern u8 lbl_1_bss_E850[];
-    if ((s8)((SuccessEquipList *)arg0)->unkA6 == 0 || (((SuccessEquipList *)arg0)->unkA7 == (arg0 + ((s8)((SuccessEquipList *)arg0)->unk40 << 1))[0x9C] && (s8)((SuccessEquipList *)arg0)->unkA8 == (s8)(arg0 + ((s8)((SuccessEquipList *)arg0)->unk40 << 1))[0x9D])) {
+    if ((s8)((SuccessEquipList *)arg0)->unkA6 == 0 || (((SuccessEquipList *)arg0)->unkA7 == (arg0 + ((s8)((SuccessEquipList *)arg0)->window.unk40 << 1))[0x9C] && (s8)((SuccessEquipList *)arg0)->unkA8 == (s8)(arg0 + ((s8)((SuccessEquipList *)arg0)->window.unk40 << 1))[0x9D])) {
         Sound_Post(0x1003);
         return 0;
     }
     Sound_Post(0x1001);
-    ((SuccessEquipList *)arg0)->unkA7 = (arg0 + ((s8)((SuccessEquipList *)arg0)->unk40 << 1))[0x9C];
-    ((SuccessEquipList *)arg0)->unkA8 = (arg0 + ((s8)((SuccessEquipList *)arg0)->unk40 << 1))[0x9D];
-    SuccessItem_Equip(lbl_1_bss_E850, ((SuccessEquipList *)arg0)->unkA7, ((s8 *)arg0)[0xA8]);
+    ((SuccessEquipList *)arg0)->unkA7 = (arg0 + ((s8)((SuccessEquipList *)arg0)->window.unk40 << 1))[0x9C];
+    ((SuccessEquipList *)arg0)->unkA8 = (arg0 + ((s8)((SuccessEquipList *)arg0)->window.unk40 << 1))[0x9D];
+    SuccessItem_Equip(lbl_1_bss_E850, ((SuccessEquipList *)arg0)->unkA7, *(s8 *)&((SuccessEquipList *)arg0)->unkA8);
     SuccessEquipList_DrawEntries(arg0);
     ((void (*)(void *))SuccessEquipList_RefreshOthers)(arg0);
     return 0;
@@ -2367,30 +2346,30 @@ extern "C" void SuccessEquipList_Fill(u8 *);
 /* Clears the list of gear and fills it. */
 extern "C" void SuccessEquipList_Init(void *p) {
     u8 *arg0 = (u8 *)p;
-    *(s32 *)(arg0 + 0xC8) = 0;
-    arg0[0xCE] = 0;
-    *(s32 *)(arg0 + 0x70) = 0;
-    *(s32 *)(arg0 + 0x74) = 0;
-    *(s32 *)(arg0 + 0x78) = 0;
-    *(s32 *)(arg0 + 0x7C) = 0;
-    *(s32 *)(arg0 + 0x80) = 0;
-    *(s32 *)(arg0 + 0x84) = 0;
-    *(s32 *)(arg0 + 0x88) = 0;
-    *(s32 *)(arg0 + 0x8C) = 0;
-    *(s32 *)(arg0 + 0xAC) = 0;
-    *(s32 *)(arg0 + 0xB0) = 0;
-    *(s32 *)(arg0 + 0xB4) = 0;
-    *(s32 *)(arg0 + 0xB8) = 0;
-    *(s32 *)(arg0 + 0xBC) = 0;
-    *(s32 *)(arg0 + 0xC0) = 0;
-    *(s32 *)(arg0 + 0xC4) = 0;
-    *(s32 *)(arg0 + 0x94) = 0;
-    *(s32 *)(arg0 + 0x98) = 0;
-    *(s32 *)(arg0 + 0xD0) = 0;
-    *(s32 *)(arg0 + 0xD4) = 0;
-    *(s32 *)(arg0 + 0xE0) = 0;
-    *(s32 *)(arg0 + 0xD8) = 0;
-    *(s32 *)(arg0 + 0xDC) = 0;
+    ((SuccessEquipList *)arg0)->unkC8 = 0;
+    ((SuccessEquipList *)arg0)->unkCE = 0;
+    ((SuccessEquipList *)arg0)->unk70[0] = 0;
+    ((SuccessEquipList *)arg0)->unk70[1] = 0;
+    ((SuccessEquipList *)arg0)->unk70[2] = 0;
+    ((SuccessEquipList *)arg0)->unk70[3] = 0;
+    ((SuccessEquipList *)arg0)->unk70[4] = 0;
+    ((SuccessEquipList *)arg0)->unk70[5] = 0;
+    ((SuccessEquipList *)arg0)->unk70[6] = 0;
+    ((SuccessEquipList *)arg0)->unk70[7] = 0;
+    ((SuccessEquipList *)arg0)->unkAC = 0;
+    ((SuccessEquipList *)arg0)->unkB0 = 0;
+    ((SuccessEquipList *)arg0)->unkB4 = 0;
+    ((SuccessEquipList *)arg0)->unkB8 = 0;
+    ((SuccessEquipList *)arg0)->unkBC = 0;
+    ((SuccessEquipList *)arg0)->unkC0 = 0;
+    ((SuccessEquipList *)arg0)->unkC4 = 0;
+    ((SuccessEquipList *)arg0)->unk94 = 0;
+    ((SuccessEquipList *)arg0)->unk98 = 0;
+    ((SuccessEquipList *)arg0)->surfBuilderD0 = 0;
+    ((SuccessEquipList *)arg0)->emptyD4 = 0;
+    ((SuccessEquipList *)arg0)->text = 0;
+    ((SuccessEquipList *)arg0)->surfBuilderD8 = 0;
+    ((SuccessEquipList *)arg0)->emptyDC = 0;
     SuccessEquipList_Fill(arg0);
 }
 #pragma function_align 4
@@ -2405,16 +2384,16 @@ void SuccessEquipList_Fill(u8 * arg0_) {
     s32 v;
     switch (p->x6C) {
     default:
-        p->xA7 = lbl_1_bss_BA58[0x2A54];
-        p->xA8 = lbl_1_bss_BA58[0x2A55];
+        p->xA7 = ((SuccessState *)lbl_1_bss_BA58)->bat;
+        p->xA8 = ((SuccessState *)lbl_1_bss_BA58)->batSlot;
         break;
     case 1:
-        p->xA7 = lbl_1_bss_BA58[0x2A56];
-        p->xA8 = lbl_1_bss_BA58[0x2A57];
+        p->xA7 = ((SuccessState *)lbl_1_bss_BA58)->glove;
+        p->xA8 = ((SuccessState *)lbl_1_bss_BA58)->gloveSlot;
         break;
     case 2:
-        p->xA7 = lbl_1_bss_BA58[0x2A58];
-        p->xA8 = lbl_1_bss_BA58[0x2A59];
+        p->xA7 = ((SuccessState *)lbl_1_bss_BA58)->spikes;
+        p->xA8 = ((SuccessState *)lbl_1_bss_BA58)->spikesSlot;
         break;
     }
     for (i = 0; i < 5; i++) {
@@ -2425,13 +2404,13 @@ void SuccessEquipList_Fill(u8 * arg0_) {
     for (i = 0; i < 5; i++) {
         switch (p->x6C) {
         case 0:
-            v = ((R *)&lbl_1_bss_BA58[0x2A5C])[i].v;
+            v = ((R *)&((SuccessState *)lbl_1_bss_BA58)->bats[0].id)[i].v;
             break;
         case 1:
-            v = ((R *)&lbl_1_bss_BA58[0x2A89])[i].v;
+            v = ((R *)&((SuccessState *)lbl_1_bss_BA58)->gloves[0].id)[i].v;
             break;
         case 2:
-            v = ((R *)&lbl_1_bss_BA58[0x2AB6])[i].v;
+            v = ((R *)&((SuccessState *)lbl_1_bss_BA58)->spikesList[0].id)[i].v;
             break;
         }
         if (v != 0) {

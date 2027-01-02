@@ -1,5 +1,12 @@
 /* LifeSkinPanel, LifeDaySimulator and LifeDayGames. Code from 0x4CC544 to 0x4CE374 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/life/life_input_panel_data.h"
+#include "game/model/model_data.h"
+#include "game/season/day_simulator_data.h"
+#include "game/ui/screen_types.h"
+#include "game/ui/slide_data.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
@@ -359,40 +366,51 @@ extern "C" void *LifeSkinPanel_New(void *arg0, void *arg1) {
     return obj;
 }
 
+/* 0x11370 bytes */
 typedef struct LifeSkinPanel {
-    /* 0000 */ u8 pad0[0x134];
+    /* 0000 */ LifeInputPanel panel;
     /* 0134 */ s32 unk134;
     /* 0138 */ u8 pad138[0x8];
-    /* 0140 */ u8 obj140[0x100];
-    /* 0240 */ u8 obj240[0xE0];
-    /* 0320 */ u8 obj320[0x600];
-    /* 0920 */ u8 obj920[0xE0];
-    /* 0A00 */ u8 objA00[0x80];
-    /* 0A80 */ u8 objA80[0x4];
+    /* 0140 */ Picture picture;
+    /* 0234 */ u8 pad234[0xC];
+    /* 0240 */ Pane pane240;
+    /* 031C */ u8 pad31C[0x4];
+    /* 0320 */ u8 unk320[6][0x100];
+    /* 0920 */ Pane pane920;
+    /* 09FC */ u8 pad9FC[0x4];
+    /* 0A00 */ Slide slide;
+    /* 0A80 */ u8 unkA80;
     /* 0A84 */ s32 unkA84;
     /* 0A88 */ void *unkA88;
-    /* 0A8C */ u8 objA8C[0x74];
+    /* 0A8C */ ListCursor cursor;
+    /* 0AF8 */ u8 padAF8[0x8];
     /* 0B00 */ f32 unkB00;
     /* 0B04 */ f32 unkB04;
     /* 0B08 */ u8 padB08[0x8];
     /* 0B10 */ s32 unkB10;
     /* 0B14 */ s32 unkB14;
     /* 0B18 */ u8 padB18[0x8];
-    /* 0B20 */ u8 objB20[0x380];
+    /* 0B20 */ u8 unkB20[4][0xE0];
     /* 0EA0 */ u8 objEA0[0x400];
     /* 12A0 */ u8 obj12A0[0xB00];
     /* 1DA0 */ u8 obj1DA0[0x100];
     /* 1EA0 */ u8 obj1EA0[0x300];
     /* 21A0 */ u8 obj21A0[0x100];
     /* 22A0 */ u8 obj22A0[0x6640];
-    /* 88E0 */ u8 obj88E0[0x2290];
-    /* AB70 */ u8 objAB70[0x2290];
-    /* CE00 */ u8 objCE00[0x2290];
-    /* F090 */ u8 objF090[0xF70];
-    /* 10000 */ u8 obj10000[0x1320];
+    /* 88E0 */ Model model88E0;
+    /* A4F4 */ u8 padA4F4[0x67C];
+    /* AB70 */ Model modelAB70;
+    /* C784 */ u8 padC784[0x67C];
+    /* CE00 */ Model modelCE00;
+    /* EA14 */ u8 padEA14[0x67C];
+    /* F090 */ Model modelF090;
+    /* 10CA4 */ u8 pad10CA4[0x67C];
     /* 11320 */ u8 obj11320[0x40];
     /* 11360 */ s32 unk11360;
+    /* 11364 */ u8 unk11364;
+    /* 11365 */ u8 pad11365[0xB];
 } LifeSkinPanel;
+
 #pragma cplusplus reset
 /* Gives the panel that asks for the skin colour of the new player its starting values. */
 void *LifeSkinPanel_Create(void *arg0) {
@@ -408,31 +426,31 @@ void *LifeSkinPanel_Create(void *arg0) {
     LifeInputPanel_Create(self);
     *(void **)self = ((u8 *)lbl_1_data_13ED70);
     ((LifeSkinPanel *)self)->unk134 = 0;
-    Picture_Create(((LifeSkinPanel *)self)->obj140);
-    Pane_Create(((LifeSkinPanel *)self)->obj240);
-    __construct_array(((LifeSkinPanel *)self)->obj320, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 6);
-    Pane_Create(((LifeSkinPanel *)self)->obj920);
-    Slide_Create(((LifeSkinPanel *)self)->objA00);
-    self[0xA80] = 0;
+    Picture_Create(&((LifeSkinPanel *)self)->picture);
+    Pane_Create(&((LifeSkinPanel *)self)->pane240);
+    __construct_array(((LifeSkinPanel *)self)->unk320, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 6);
+    Pane_Create(&((LifeSkinPanel *)self)->pane920);
+    Slide_Create(&((LifeSkinPanel *)self)->slide);
+    ((LifeSkinPanel *)self)->unkA80 = 0;
     ((LifeSkinPanel *)self)->unkA84 = 0;
     *(s32 *)((u8 *)&((LifeSkinPanel *)self)->unkA88) = 0;
-    ListCursor_Create(((LifeSkinPanel *)self)->objA8C);
+    ListCursor_Create(&((LifeSkinPanel *)self)->cursor);
     Math_ClearVec4((u8 *)&((LifeSkinPanel *)self)->unkB00);
     ((LifeSkinPanel *)self)->unkB10 = 0;
     ((LifeSkinPanel *)self)->unkB14 = 0;
-    __construct_array(((LifeSkinPanel *)self)->objB20, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 4);
+    __construct_array(((LifeSkinPanel *)self)->unkB20, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 4);
     __construct_array(((LifeSkinPanel *)self)->objEA0, (void *)Scene_Init, (void *)Scene_Destroy, 0x100, 4);
     __construct_array(((LifeSkinPanel *)self)->obj12A0, (void *)Camera_Create, (void *)Camera_Destroy, 0x2C0, 4);
     __construct_array(((LifeSkinPanel *)self)->obj1DA0, (void *)AmbientLight_Init, (void *)AmbientLight_Destroy, 0x40, 4);
     __construct_array(((LifeSkinPanel *)self)->obj1EA0, (void *)DirectionalLight_Init, (void *)DirectionalLight_Destroy, 0x60, 8);
     __construct_array(((LifeSkinPanel *)self)->obj21A0, (void *)Node_Init, (void *)Node_Destroy, 0x40, 4);
     __construct_array(((LifeSkinPanel *)self)->obj22A0, (void *)ModelSet_Create, (void *)ModelSet_Destroy, 0x1990, 4);
-    __construct_array(((LifeSkinPanel *)self)->obj88E0, (void *)MenuBatterModel_Create, (void *)MenuBatterModel_Destroy, 0x2290, 4);
+    __construct_array(&((LifeSkinPanel *)self)->model88E0, (void *)MenuBatterModel_Create, (void *)MenuBatterModel_Destroy, 0x2290, 4);
     v = ((LifeSkinPanel *)self)->obj11320;
     do {
         Math_ClearVec4(v);
         v += 0x10;
-    } while (v < self + 0x11360);
+    } while (v < self + OFFSET_OF(LifeSkinPanel, unk11360));
     ((LifeSkinPanel *)self)->unk11360 = 4;
     return self;
 }
@@ -443,20 +461,20 @@ void *LifeSkinPanel_Destroy(void *arg0, s32 arg1) {
     void DirectionalLight_Destroy(void *, s32);
     void AmbientLight_Destroy(void *, s32);
     if (arg0 != 0) {
-        __destroy_arr(((LifeSkinPanel *)arg0)->obj88E0, MenuBatterModel_Destroy, 0x2290, 4);
+        __destroy_arr(&((LifeSkinPanel *)arg0)->model88E0, MenuBatterModel_Destroy, 0x2290, 4);
         __destroy_arr(((LifeSkinPanel *)arg0)->obj22A0, ModelSet_Destroy, 0x1990, 4);
         __destroy_arr(((LifeSkinPanel *)arg0)->obj21A0, Node_Destroy, 0x40, 4);
         __destroy_arr(((LifeSkinPanel *)arg0)->obj1EA0, DirectionalLight_Destroy, 0x60, 8);
         __destroy_arr(((LifeSkinPanel *)arg0)->obj1DA0, AmbientLight_Destroy, 0x40, 4);
         __destroy_arr(((LifeSkinPanel *)arg0)->obj12A0, Camera_Destroy, 0x2C0, 4);
         __destroy_arr(((LifeSkinPanel *)arg0)->objEA0, Scene_Destroy, 0x100, 4);
-        __destroy_arr(((LifeSkinPanel *)arg0)->objB20, Pane_Destroy, 0xE0, 4);
-        ListCursor_Destroy(((LifeSkinPanel *)arg0)->objA8C, -1);
-        Slide_Destroy(((LifeSkinPanel *)arg0)->objA00, -1);
-        Pane_Destroy(((LifeSkinPanel *)arg0)->obj920, -1);
-        __destroy_arr(((LifeSkinPanel *)arg0)->obj320, Picture_Destroy, 0x100, 6);
-        Pane_Destroy(((LifeSkinPanel *)arg0)->obj240, -1);
-        Picture_Destroy(((LifeSkinPanel *)arg0)->obj140, -1);
+        __destroy_arr(((LifeSkinPanel *)arg0)->unkB20, Pane_Destroy, 0xE0, 4);
+        ListCursor_Destroy(&((LifeSkinPanel *)arg0)->cursor, -1);
+        Slide_Destroy(&((LifeSkinPanel *)arg0)->slide, -1);
+        Pane_Destroy(&((LifeSkinPanel *)arg0)->pane920, -1);
+        __destroy_arr(((LifeSkinPanel *)arg0)->unk320, Picture_Destroy, 0x100, 6);
+        Pane_Destroy(&((LifeSkinPanel *)arg0)->pane240, -1);
+        Picture_Destroy(&((LifeSkinPanel *)arg0)->picture, -1);
         LifeInputPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -526,17 +544,17 @@ extern "C" void LifeSkinPanel_Build(u8 *self)
     SeasonLayout_GetPicturePosition(&d, FILE_mylife_myplayer_info_input, 0x400411FC);
     s->x134->v3C(d.x - c.x, d.y - c.y);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(s->x134, c.x, c.y);
-    Screen_AttachNode(((LifeSkinPanel *)self)->obj140, (void *)(((s32 (*)(void *))LifeInputPanel_GetGroup)(self)));
-    ((void (*)(void *, s32))Pane_SetRoot)(((LifeSkinPanel *)self)->obj140, 0);
-    Picture_Load(((LifeSkinPanel *)self)->obj140, FILE_mylife_myplayer_info_input, 0x40041320);
-    Screen_AttachNode(((LifeSkinPanel *)self)->obj240, (void *)(((s32 (*)(void *))LifeInputPanel_GetGroup)(self)));
-    ((void (*)(void *, s32))Pane_SetRoot)(((LifeSkinPanel *)self)->obj240, 0);
+    Screen_AttachNode(&((LifeSkinPanel *)self)->picture, (void *)(((s32 (*)(void *))LifeInputPanel_GetGroup)(self)));
+    ((void (*)(void *, s32))Pane_SetRoot)(&((LifeSkinPanel *)self)->picture, 0);
+    Picture_Load(&((LifeSkinPanel *)self)->picture, FILE_mylife_myplayer_info_input, 0x40041320);
+    Screen_AttachNode(&((LifeSkinPanel *)self)->pane240, (void *)(((s32 (*)(void *))LifeInputPanel_GetGroup)(self)));
+    ((void (*)(void *, s32))Pane_SetRoot)(&((LifeSkinPanel *)self)->pane240, 0);
     V4CCA9C e;
-    ((void (*)(void *, void *))Pane_SetRect)(((LifeSkinPanel *)self)->obj240, ((void *(*)(V4CCA9C *, f32, f32, f32, f32))Math_SetRect)(&e, c.x, c.y, d.x, d.y));
-    ((void (*)(void *, s32))Pane_SetClipping)(((LifeSkinPanel *)self)->obj240, 1);
-    ((void (*)(void *, s32))Pane_SetRectTransformed)(((LifeSkinPanel *)self)->obj240, 1);
-    Screen_AttachNode(((LifeSkinPanel *)self)->obj920, (void *)((((LifeSkinPanel *)self)->obj240)));
-    ((void (*)(void *, s32))Pane_SetRoot)(((LifeSkinPanel *)self)->obj920, 0);
+    ((void (*)(void *, void *))Pane_SetRect)(&((LifeSkinPanel *)self)->pane240, ((void *(*)(V4CCA9C *, f32, f32, f32, f32))Math_SetRect)(&e, c.x, c.y, d.x, d.y));
+    ((void (*)(void *, s32))Pane_SetClipping)(&((LifeSkinPanel *)self)->pane240, 1);
+    ((void (*)(void *, s32))Pane_SetRectTransformed)(&((LifeSkinPanel *)self)->pane240, 1);
+    Screen_AttachNode(&((LifeSkinPanel *)self)->pane920, (void *)((&((LifeSkinPanel *)self)->pane240)));
+    ((void (*)(void *, s32))Pane_SetRoot)(&((LifeSkinPanel *)self)->pane920, 0);
     V4CCA9C f;
     SeasonLayout_GetPicturePosition(&f, FILE_mylife_myplayer_info_input, 0x40041208);
     ((void (*)(void *, void *))Math_CopyVec4_F118)((u8 *)&((LifeSkinPanel *)self)->unkB00, &f);
@@ -547,13 +565,13 @@ extern "C" void LifeSkinPanel_Build(u8 *self)
     SeasonLayout_GetPicturePosition(&h, FILE_mylife_myplayer_info_input, 0x40041210);
     s->xb14 = ((s32 (*)(f32))__cvt_fp2unsigned)(h.y - s->xb04);
     for (i = 0; i < 6; i++) {
-        Screen_AttachNode(self + (u8)i * 0x100 + 0x320, (void *)((self + 0x920)));
-        ((void (*)(void *, s32))Pane_SetRoot)(self + (u8)i * 0x100 + 0x320, 0);
-        Picture_Load(self + (u8)i * 0x100 + 0x320, FILE_mylife_myplayer_info_input, 0x4004138C);
+        Screen_AttachNode(self + (u8)i * 0x100 + OFFSET_OF(LifeSkinPanel, unk320), (void *)((self + OFFSET_OF(LifeSkinPanel, pane920))));
+        ((void (*)(void *, s32))Pane_SetRoot)(self + (u8)i * 0x100 + OFFSET_OF(LifeSkinPanel, unk320), 0);
+        Picture_Load(self + (u8)i * 0x100 + OFFSET_OF(LifeSkinPanel, unk320), FILE_mylife_myplayer_info_input, 0x4004138C);
         s32 n = (u8)i;
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(&((E4CCA9C *)(self + 0x320))[(u8)i], s->xb00 + (f32)(s->xb10 * (u32)(n % 4)), s->xb04 + (f32)(s->xb14 * (u32)(n / 4)));
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(&((E4CCA9C *)(self + OFFSET_OF(LifeSkinPanel, unk320)))[(u8)i], s->xb00 + (f32)(s->xb10 * (u32)(n % 4)), s->xb04 + (f32)(s->xb14 * (u32)(n / 4)));
     }
-    ((void (*)(void *, s32, s32, s32, s32))ListCursor_InitGrid)(((LifeSkinPanel *)self)->objA8C, 6, 4, 1, 0);
+    ((void (*)(void *, s32, s32, s32, s32))ListCursor_InitGrid)(&((LifeSkinPanel *)self)->cursor, 6, 4, 1, 0);
     V4CCA9C i2;
     SeasonLayout_GetPicturePosition(&i2, FILE_mylife_myplayer_info_input, 0x40041200);
     ((void (*)(void *, void *))Math_CopyVec4_F118)(&a, &i2);
@@ -562,14 +580,14 @@ extern "C" void LifeSkinPanel_Build(u8 *self)
     ((void (*)(void *, void *))Math_CopyVec4_F118)(&b, &j2);
     for (i = 0; i < 4; i++) {
         V4CCA9C k;
-        Screen_AttachNode(self + (u8)i * 0xE0 + 0xB20, (void *)(((s32 (*)(void *))LifeInputPanel_GetGroup)(self)));
-        ((void (*)(void *, s32))Pane_SetRoot)(self + (u8)i * 0xE0 + 0xB20, 0);
-        ((void (*)(void *, void *))Pane_SetRect)(self + (u8)i * 0xE0 + 0xB20, ((void *(*)(V4CCA9C *, f32, f32, f32, f32))Math_SetRect)(&k, a.x, a.y, b.x, b.y));
-        ((void (*)(void *, s32))Pane_SetClipping)(self + (u8)i * 0xE0 + 0xB20, 1);
-        ((void (*)(void *, s32))Pane_SetRectTransformed)(self + (u8)i * 0xE0 + 0xB20, 1);
+        Screen_AttachNode(self + (u8)i * 0xE0 + OFFSET_OF(LifeSkinPanel, unkB20), (void *)(((s32 (*)(void *))LifeInputPanel_GetGroup)(self)));
+        ((void (*)(void *, s32))Pane_SetRoot)(self + (u8)i * 0xE0 + OFFSET_OF(LifeSkinPanel, unkB20), 0);
+        ((void (*)(void *, void *))Pane_SetRect)(self + (u8)i * 0xE0 + OFFSET_OF(LifeSkinPanel, unkB20), ((void *(*)(V4CCA9C *, f32, f32, f32, f32))Math_SetRect)(&k, a.x, a.y, b.x, b.y));
+        ((void (*)(void *, s32))Pane_SetClipping)(self + (u8)i * 0xE0 + OFFSET_OF(LifeSkinPanel, unkB20), 1);
+        ((void (*)(void *, s32))Pane_SetRectTransformed)(self + (u8)i * 0xE0 + OFFSET_OF(LifeSkinPanel, unkB20), 1);
         s32 n = (u8)i;
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + (u8)i * 0xE0 + 0xB20, s->xb00 + (f32)(s->xb10 * (u32)(n % 4)), s->xb04 + (f32)(s->xb14 * (u32)(n / 4)));
-        ((O4CCA9C *)(self + (u8)i * 0xE0 + 0xB20))->v10(0);
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + (u8)i * 0xE0 + OFFSET_OF(LifeSkinPanel, unkB20), s->xb00 + (f32)(s->xb10 * (u32)(n % 4)), s->xb04 + (f32)(s->xb14 * (u32)(n / 4)));
+        ((O4CCA9C *)(self + (u8)i * 0xE0 + OFFSET_OF(LifeSkinPanel, unkB20)))->v10(0);
     }
     s->xa88 = ((void *(*)(void *, s32))CursorFrame_New)(((void *(*)(void *))LifeInputPanel_GetGroup)(self), 0);
     ((void (*)(void *, s32))Pane_SetRoot)(s->xa88, 0);
@@ -618,12 +636,12 @@ extern "C" void LifeSkinPanel_Update(Obj4C0E90 *self) {
     if (!self->vf24()) {
         return;
     }
-    if (*(((LifeSkinPanel *)self)->objA80)) {
-        if (((Obj4CD028A00 *)(((LifeSkinPanel *)self)->objA00))->vf1C()) {
-            *(((LifeSkinPanel *)self)->objA80) = 0;
+    if (*((&((LifeSkinPanel *)self)->unkA80))) {
+        if (((Obj4CD028A00 *)(&((LifeSkinPanel *)self)->slide))->vf1C()) {
+            *((&((LifeSkinPanel *)self)->unkA80)) = 0;
             LifeSkinPanel_ShowModels(self);
         } else {
-            u8 *base = ((LifeSkinPanel *)self)->obj10000;
+            u8 *base = (u8 *)&((LifeSkinPanel *)self)->modelF090.pieceModelF50.model.node.node.child;
             for (u8 i = 0; i < 4; i++) {
                 ((Obj4CD330 *)(base - 0x7720 + i * 0x2290))->vf10(0);
             }
@@ -631,28 +649,28 @@ extern "C" void LifeSkinPanel_Update(Obj4C0E90 *self) {
         }
     }
     for (u8 i = 0; i < 4; i++) {
-        ((Obj4CD330 *)((u8 *)self + i * 0xE0 + 0xB20))->vf10(1);
+        ((Obj4CD330 *)((u8 *)self + i * 0xE0 + OFFSET_OF(LifeSkinPanel, unkB20)))->vf10(1);
     }
     if (Input_IsUpPressed(0)) {
-        if (ListCursor_MoveUp(((LifeSkinPanel *)self)->objA8C)) {
+        if (ListCursor_MoveUp(&((LifeSkinPanel *)self)->cursor)) {
             LifeSkinPanel_StartScroll((u8 *)self);
             LifeSkinPanel_KeepChoice((u8 *)self);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(0)) {
-        if (ListCursor_MoveDown(((LifeSkinPanel *)self)->objA8C)) {
+        if (ListCursor_MoveDown(&((LifeSkinPanel *)self)->cursor)) {
             LifeSkinPanel_StartScroll((u8 *)self);
             LifeSkinPanel_KeepChoice((u8 *)self);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft(((LifeSkinPanel *)self)->objA8C)) {
+        if (ListCursor_MoveLeft(&((LifeSkinPanel *)self)->cursor)) {
             LifeSkinPanel_StartScroll((u8 *)self);
             LifeSkinPanel_KeepChoice((u8 *)self);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight(((LifeSkinPanel *)self)->objA8C)) {
+        if (ListCursor_MoveRight(&((LifeSkinPanel *)self)->cursor)) {
             LifeSkinPanel_StartScroll((u8 *)self);
             LifeSkinPanel_KeepChoice((u8 *)self);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -661,7 +679,7 @@ extern "C" void LifeSkinPanel_Update(Obj4C0E90 *self) {
     if (Input_IsAcceptPressed(0)) {
         LifeSkinPanel_KeepChoice((u8 *)self);
         for (u8 i = 0; i < 4; i++) {
-            ((Obj4CD330 *)((u8 *)self + i * 0xE0 + 0xB20))->vf10(0);
+            ((Obj4CD330 *)((u8 *)self + i * 0xE0 + OFFSET_OF(LifeSkinPanel, unkB20)))->vf10(0);
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         self->vf44(1);
@@ -669,14 +687,14 @@ extern "C" void LifeSkinPanel_Update(Obj4C0E90 *self) {
     } else if (Input_IsCancelPressed(0)) {
         PackedPlayer_SetSkinColor(Life_GetNewPlayer(), 0);
         for (u8 i = 0; i < 4; i++) {
-            ((Obj4CD330 *)((u8 *)self + i * 0xE0 + 0xB20))->vf10(0);
+            ((Obj4CD330 *)((u8 *)self + i * 0xE0 + OFFSET_OF(LifeSkinPanel, unkB20)))->vf10(0);
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
         self->vf4C(1);
         LifeInputPanel_SetState((char *)self, 3);
     }
     LifeSkinPanel_PlaceCursor((u8 *)self);
-    ScrollBar_SetPosition(*(void **)((u8 *)&((LifeSkinPanel *)self)->unkA84), ListCursor_GetRow(((LifeSkinPanel *)self)->objA8C), 0);
+    ScrollBar_SetPosition(*(void **)((u8 *)&((LifeSkinPanel *)self)->unkA84), ListCursor_GetRow(&((LifeSkinPanel *)self)->cursor), 0);
 }
 #pragma dont_inline reset
 
@@ -685,13 +703,13 @@ extern "C" void LifeSkinPanel_Close(u8 *arg0) {
     u8 i;
     fn_1_4C05E8(arg0);
     for (i = 0; i < 4; i++) {
-        ((Obj4CD330 *)(arg0 + i * 0xE0 + 0xB20))->vf10(0);
+        ((Obj4CD330 *)(arg0 + i * 0xE0 + OFFSET_OF(LifeSkinPanel, unkB20)))->vf10(0);
     }
 }
 
 /* Puts the frame over the chosen skin colour. */
 extern "C" void LifeSkinPanel_PlaceCursor(u8 *arg0) {
-    f32 ofs = ((LifeSkinPanel *)arg0)->unkB00 + (f32)(((u32)((LifeSkinPanel *)arg0)->unkB10) * ListCursor_GetColumn(((LifeSkinPanel *)arg0)->objA8C));
+    f32 ofs = ((LifeSkinPanel *)arg0)->unkB00 + (f32)(((u32)((LifeSkinPanel *)arg0)->unkB10) * ListCursor_GetColumn(&((LifeSkinPanel *)arg0)->cursor));
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeSkinPanel *)arg0)->unkA88, ofs, ((LifeSkinPanel *)arg0)->unkB04);
 }
 
@@ -702,9 +720,9 @@ void LifeSkinPanel_StartAtChoice(u8 *arg0) {
     u8 v;
     Life_GetNewPlayer();
     v = PackedPlayer_GetSkinColor();
-    ListCursor_SetIndex(((LifeSkinPanel *)arg0)->objA8C, v);
-    n = -ListCursor_GetRow(arg0 + 0xA8C);
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeSkinPanel *)arg0)->obj920, 0.0f, (f32)(n * ((LifeSkinPanel *)arg0)->unkB14));
+    ListCursor_SetIndex(&((LifeSkinPanel *)arg0)->cursor, v);
+    n = -ListCursor_GetRow(arg0 + OFFSET_OF(LifeSkinPanel, cursor));
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(&((LifeSkinPanel *)arg0)->pane920, 0.0f, (f32)(n * ((LifeSkinPanel *)arg0)->unkB14));
 }
 
 #pragma cplusplus on
@@ -712,13 +730,13 @@ void LifeSkinPanel_StartAtChoice(u8 *arg0) {
 #pragma dont_inline off
 /* Starts moving the list of skin colours to another row. */
 extern "C" void LifeSkinPanel_StartScroll(u8 *arg0) {
-    s32 row = -ListCursor_GetRow(((LifeSkinPanel *)arg0)->objA8C);
-    s32 diff = row * ((LifeSkinPanel *)arg0)->unkB14 - (s32)((f32 (*)(void *))Pane_GetY)(((LifeSkinPanel *)arg0)->obj920);
+    s32 row = -ListCursor_GetRow(&((LifeSkinPanel *)arg0)->cursor);
+    s32 diff = row * ((LifeSkinPanel *)arg0)->unkB14 - (s32)((f32 (*)(void *))Pane_GetY)(&((LifeSkinPanel *)arg0)->pane920);
     if (diff != 0) {
-        ((ScrollMove *)(((LifeSkinPanel *)arg0)->objA00))->vf28();
-        ((ScrollMove *)(arg0 + 0xA00))->vf0C(newScrollPos(0.0f, (f32)diff), 8);
-        ((ScrollMove *)(arg0 + 0xA00))->vf18(arg0 + 0x920);
-        arg0[0xA80] = 1;
+        ((ScrollMove *)(&((LifeSkinPanel *)arg0)->slide))->vf28();
+        ((ScrollMove *)(arg0 + OFFSET_OF(LifeSkinPanel, slide)))->vf0C(newScrollPos(0.0f, (f32)diff), 8);
+        ((ScrollMove *)(arg0 + OFFSET_OF(LifeSkinPanel, slide)))->vf18(arg0 + OFFSET_OF(LifeSkinPanel, pane920));
+        ((LifeSkinPanel *)arg0)->unkA80 = 1;
     }
 }
 #pragma pop
@@ -727,7 +745,7 @@ extern "C" void LifeSkinPanel_StartScroll(u8 *arg0) {
 /* Gives the new player the skin colour under the cursor. */
 void LifeSkinPanel_KeepChoice(u8 *arg0) {
     void *p = Life_GetNewPlayer();
-    PackedPlayer_SetSkinColor(p, ListCursor_GetIndex(((LifeSkinPanel *)arg0)->objA8C));
+    PackedPlayer_SetSkinColor(p, ListCursor_GetIndex(&((LifeSkinPanel *)arg0)->cursor));
     LifeInputPanel_SetChanged(arg0, 1);
 }
 
@@ -743,7 +761,7 @@ void LifeSkinPanel_ShowModels(void *arg0) {
     for (i = 0; i < 4; i++) {
         self->slot[i].vf10(0);
     }
-    if ((u8)ListCursor_GetRow(((LifeSkinPanel *)arg0)->objA8C) == 0) {
+    if ((u8)ListCursor_GetRow(&((LifeSkinPanel *)arg0)->cursor) == 0) {
         start = 0;
         end = 4;
     } else {
@@ -906,15 +924,15 @@ void LifeSkinPanel_StepWaitModels(void *self) {
     u8 *arg0 = (u8 *)self;
     u8 *base;
     u8 i;
-    if (Model_IsFaceSet(((LifeSkinPanel *)arg0)->obj88E0) != 0 && Model_IsUniformSet(arg0 + 0x88E0) != 0
-        && Model_IsFaceSet(((LifeSkinPanel *)arg0)->objAB70) != 0 && Model_IsUniformSet(arg0 + 0xAB70) != 0
-        && Model_IsFaceSet(((LifeSkinPanel *)arg0)->objCE00) != 0 && Model_IsUniformSet(arg0 + 0xCE00) != 0
-        && Model_IsFaceSet(((LifeSkinPanel *)arg0)->objF090) != 0 && Model_IsUniformSet(arg0 + 0xF090) != 0) {
-        base = ((LifeSkinPanel *)arg0)->obj10000;
+    if (Model_IsFaceSet(&((LifeSkinPanel *)arg0)->model88E0) != 0 && Model_IsUniformSet(arg0 + OFFSET_OF(LifeSkinPanel, model88E0)) != 0
+        && Model_IsFaceSet(&((LifeSkinPanel *)arg0)->modelAB70) != 0 && Model_IsUniformSet(arg0 + OFFSET_OF(LifeSkinPanel, modelAB70)) != 0
+        && Model_IsFaceSet(&((LifeSkinPanel *)arg0)->modelCE00) != 0 && Model_IsUniformSet(arg0 + OFFSET_OF(LifeSkinPanel, modelCE00)) != 0
+        && Model_IsFaceSet(&((LifeSkinPanel *)arg0)->modelF090) != 0 && Model_IsUniformSet(arg0 + OFFSET_OF(LifeSkinPanel, modelF090)) != 0) {
+        base = (u8 *)&((LifeSkinPanel *)arg0)->modelF090.pieceModelF50.model.node.node.child;
         for (i = 0; i < 4; i++) {
             ((Obj4CD330 *)(base - 0x7720 + i * 0x2290))->vf10(1);
         }
-        arg0[0x11364] = 1;
+        ((LifeSkinPanel *)arg0)->unk11364 = 1;
         ((LifeSkinPanel *)arg0)->unk11360 = 6;
     }
 }
@@ -923,7 +941,7 @@ void LifeSkinPanel_StepWaitModels(void *self) {
 
 /* Keeps the four 3D players in their places. */
 void LifeSkinPanel_StepPlaceModels(void *arg0) {
-    u8 *base = ((LifeSkinPanel *)arg0)->obj10000;
+    u8 *base = (u8 *)&((LifeSkinPanel *)arg0)->modelF090.pieceModelF50.model.node.node.child;
     u8 i;
     for (i = 0; i < 4; i++) {
         Model_SetPosition(((u8 (*)[0x2290])(base - 0x7720))[i], ((u8 (*)[16])(base + 0x1320))[i]);
@@ -932,16 +950,18 @@ void LifeSkinPanel_StepPlaceModels(void *arg0) {
 
 extern "C" void fn_1_4CDF98(void *) {}
 
+/* 0x7C bytes */
 typedef struct LifeDaySimulator {
-    /* 0000 */ u8 pad0[0x74];
-    /* 0074 */ void *unk74;
-    /* 0078 */ s8 unk78;
+    /* 00 */ DaySimulator simulator;
+    /* 74 */ void *lifeMatch;
+    /* 78 */ s8 unk78;
 } LifeDaySimulator;
+
 /* Gives the task that plays the games of the day in MLB Life its starting values. */
 void *LifeDaySimulator_Create(void *arg0) {
     DaySimulator_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13EDE0);
-    *(s32 *)((u8 *)&((LifeDaySimulator *)arg0)->unk74) = 0;
+    *(s32 *)((u8 *)&((LifeDaySimulator *)arg0)->lifeMatch) = 0;
     *((u8 *)&((LifeDaySimulator *)arg0)->unk78) = 0;
     return arg0;
 }
@@ -978,12 +998,12 @@ extern "C" void *LifeDaySimulator_New(void *arg0) {
 
 /* Frees what the task that plays the games of the day made. */
 extern "C" void LifeDaySimulator_Release(void *arg0) {
-    Unk4C0ACC *p = ((Unk4C0ACC *)((LifeDaySimulator *)arg0)->unk74);
+    Unk4C0ACC *p = ((Unk4C0ACC *)((LifeDaySimulator *)arg0)->lifeMatch);
     if (p != 0) {
         if (p != 0) {
             p->vf08(1);
         }
-        ((LifeDaySimulator *)arg0)->unk74 = 0;
+        ((LifeDaySimulator *)arg0)->lifeMatch = 0;
     }
     fn_1_62EBE4(arg0);
 }
@@ -993,7 +1013,7 @@ extern "C" void fn_1_62EBE4(void *);
 /* Makes the helper that prepares the matches of MLB Life. */
 extern "C" void LifeDaySimulator_CreateParts(void *arg0) {
     fn_1_62EB1C(arg0);
-    ((LifeDaySimulator *)arg0)->unk74 = LifeMatch_New(arg0);
+    ((LifeDaySimulator *)arg0)->lifeMatch = LifeMatch_New(arg0);
 }
 
 extern "C" void DaySimulator_Start(void *);
@@ -1010,12 +1030,12 @@ extern "C" void LifeDaySimulator_Start(u8 *arg0) {
 
 /* Tells if the task that plays the games was started with a given mark. */
 extern "C" s32 DaySimulator_HasMark(u8 *arg0, u32 arg1) {
-    return (*(u32 *)(arg0 + 0x38) & arg1) != 0;
+    return ((u32)((DaySimulator *)arg0)->unk38 & arg1) != 0;
 }
 
 /* Waits for the maker of invented players before playing the first game. */
 extern "C" void LifeDaySimulator_WaitReady(u8 *arg0) {
-    if (LifeMatch_IsReady(((LifeDaySimulator *)arg0)->unk74) != 0) {
+    if (LifeMatch_IsReady(((LifeDaySimulator *)arg0)->lifeMatch) != 0) {
         DaySimulator_StepStart(arg0);
     }
 }
@@ -1072,11 +1092,11 @@ s32 fn_1_4CE2B0(void *arg0) {
 
 /* Tells how many games of the day were already played by the task. */
 void *DaySimulator_GetGameCount(void *arg0) {
-    return M2C_FIELD(arg0, void **, 0x60);
+    return ((void *)((DaySimulator *)arg0)->unk60);
 }
 
 s32 fn_1_4CE2FC(void *arg0) {
-    return *((u8 *)arg0 + 0x6E);
+    return ((LifeDaySimulator *)arg0)->simulator.unk6E;
 }
 
 void fn_1_4CE304(void) {
@@ -1088,7 +1108,7 @@ void LifeDaySimulator_SetupTeams(void *arg0, void *arg1, void *arg2) {
     if (*((u8 *)&((LifeDaySimulator *)arg0)->unk78) != 0) {
         DaySimulator_SetupTeams();
     } else {
-        LifeMatch_SetupGame(((LifeDaySimulator *)arg0)->unk74, arg1, arg2, DaySimulator_GetGameCount(arg0));
+        LifeMatch_SetupGame(((LifeDaySimulator *)arg0)->lifeMatch, arg1, arg2, DaySimulator_GetGameCount(arg0));
     }
 }
 

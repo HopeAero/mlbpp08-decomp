@@ -1,5 +1,6 @@
 /* CalendarMenu. Code from 0x5DE4B4 to 0x5DF5A0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -864,7 +865,8 @@ extern void *lbl_1_data_151A0C[];
 #pragma cplusplus reset
 
 typedef struct CalendarMenu {
-    /* 0000 */ u8 pad0[0x2BB0];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2BAC];
     /* 2BB0 */ void *unk2BB0;
     /* 2BB4 */ void *unk2BB4;
     /* 2BB8 */ s32 unk2BB8;
@@ -877,7 +879,7 @@ typedef struct CalendarMenu {
 void *CalendarMenu_Create(void *arg0) {
     u8 *p = arg0;
     CalendarBaseMenu_Create(p);
-    *(void **)p = ((u32 *)lbl_1_data_151A18);
+    ((CalendarMenu *)p)->vtable = ((u32 *)lbl_1_data_151A18);
     *(Unk5DD540_vec *)(p + 0x2BA4) = state151940;
     *(s32 *)((u8 *)&((CalendarMenu *)p)->unk2BB0) = 0;
     *(s32 *)((u8 *)&((CalendarMenu *)p)->unk2BB4) = 0;
@@ -1116,14 +1118,14 @@ void CalendarMenu_WaitDayAdvance(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void CalendarMenu_SlideToListView(u8 *arg0) {
     SlideGroup_Update(((CalendarMenu *)arg0)->obj2BC4);
-    if (SlideGroup_IsOver(arg0 + 0x2BC4)) {
+    if (SlideGroup_IsOver((u8 *)&((CalendarMenu *)arg0)->vtable + OFFSET_OF(CalendarMenu, obj2BC4))) {
         CalendarMenu_SetStep((Obj5DECAC *)arg0, *(Obj5DECAC_PMF *)&state151988);
     }
 }
 
 extern "C" void CalendarMenu_SlideToMonthView(u8 *arg0) {
     SlideGroup_Update(((CalendarMenu *)arg0)->obj2BC4);
-    if (SlideGroup_IsOver(arg0 + 0x2BC4)) {
+    if (SlideGroup_IsOver((u8 *)&((CalendarMenu *)arg0)->vtable + OFFSET_OF(CalendarMenu, obj2BC4))) {
         CalendarMenu_SetStep((Obj5DECAC *)arg0, *(Obj5DECAC_PMF *)&state151994);
         CalendarList_SetVisible(((CalendarMenu *)arg0)->unk2BB0, 0);
     }

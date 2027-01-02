@@ -1,5 +1,6 @@
 /* LeagueStartersPanel. Code from 0x3A736C to 0x3A7DAC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
@@ -30,11 +31,12 @@
 
 /* League Starters Panel: 0x1F0 bytes. */
 typedef struct LeagueStartersPanel {
-    u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 0DC */ s32 unkDC;
     /* 00E0 */ u8 padE0[0x4];
     /* 00E4 */ s32 unkE4;
-    /* 00E8 */ u8 padE8[0x8];
+    /* 00E8 */ void *unkE8[2];
     /* 00F0 */ void *unkF0;
     /* 00F4 */ void *unkF4;
     /* 00F8 */ u8 objF8[0x1C];
@@ -909,7 +911,7 @@ extern "C" void *LeagueStartersPanel_Destroy(void *arg0, s32 arg1) {
         s32 off;
         u32 n;
         s32 i;
-        *(void **)arg0 = ((u8 *)lbl_1_data_12C320);
+        ((LeagueStartersPanel *)arg0)->vtable = ((u8 *)lbl_1_data_12C320);
         if (((VObjDel44E4D4 *)((LeagueStartersPanel *)arg0)->unkF0) != 0) {
             delete ((VObjDel44E4D4 *)((LeagueStartersPanel *)arg0)->unkF0);
             *(VObjDel44E4D4 **)((u8 *)&((LeagueStartersPanel *)arg0)->unkF0) = 0;
@@ -919,36 +921,36 @@ extern "C" void *LeagueStartersPanel_Destroy(void *arg0, s32 arg1) {
             *(VObjDel44E4D4 **)((u8 *)&((LeagueStartersPanel *)arg0)->unkF4) = 0;
         }
         for (n = 0, off = 0; n < 2; n++, off += 4) {
-            VObjDel44E4D4 *obj = *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xE8);
+            VObjDel44E4D4 *obj = *(VObjDel44E4D4 * *)((u8 *)((LeagueStartersPanel *)arg0)->unkE8 + off);
             if (obj != 0) {
                 delete obj;
-                *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xE8) = 0;
+                *(VObjDel44E4D4 * *)((u8 *)((LeagueStartersPanel *)arg0)->unkE8 + off) = 0;
             }
         }
         for (i = 0, off = 0; i < 7; i++, off += 4) {
-            u8 *slot = (u8 *)arg0 + off;
-            VObjDel44E4D4 *obj = *(VObjDel44E4D4 **)(slot + 0xF8);
+            u8 *slot = (u8 *)&((LeagueStartersPanel *)arg0)->vtable + off;
+            VObjDel44E4D4 *obj = *(VObjDel44E4D4 * *)((LeagueStartersPanel *)slot)->objF8;
             if (obj != 0) {
                 delete obj;
-                slot = (u8 *)arg0 + off;
-                *(VObjDel44E4D4 **)(slot + 0xF8) = 0;
+                slot = (u8 *)&((LeagueStartersPanel *)arg0)->vtable + off;
+                *(VObjDel44E4D4 * *)((LeagueStartersPanel *)slot)->objF8 = 0;
             }
-            obj = *(VObjDel44E4D4 **)(slot + 0x114);
+            obj = *(VObjDel44E4D4 * *)((LeagueStartersPanel *)slot)->obj114;
             if (obj != 0) {
                 delete obj;
-                slot = (u8 *)arg0 + off;
-                *(VObjDel44E4D4 **)(slot + 0x114) = 0;
+                slot = (u8 *)&((LeagueStartersPanel *)arg0)->vtable + off;
+                *(VObjDel44E4D4 * *)((LeagueStartersPanel *)slot)->obj114 = 0;
             }
-            obj = *(VObjDel44E4D4 **)(slot + 0x130);
+            obj = *(VObjDel44E4D4 * *)((LeagueStartersPanel *)slot)->obj130;
             if (obj != 0) {
                 delete obj;
-                slot = (u8 *)arg0 + off;
-                *(VObjDel44E4D4 **)(slot + 0x130) = 0;
+                slot = (u8 *)&((LeagueStartersPanel *)arg0)->vtable + off;
+                *(VObjDel44E4D4 * *)((LeagueStartersPanel *)slot)->obj130 = 0;
             }
-            obj = *(VObjDel44E4D4 **)(slot + 0x14C);
+            obj = *(VObjDel44E4D4 * *)((LeagueStartersPanel *)slot)->obj14C;
             if (obj != 0) {
                 delete obj;
-                *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0x14C) = 0;
+                *(VObjDel44E4D4 * *)(((LeagueStartersPanel *)arg0)->obj14C + off) = 0;
             }
         }
         Pane_Destroy(arg0, 0);
@@ -1124,7 +1126,7 @@ extern "C" void LeagueStartersPanel_BuildRows(void *arg) {
             Vec_Add(&o1, &pt, &b1);
             Pane_SetPos(((void **)(((LeagueStartersPanel *)self)->objF8))[i], &o1);
             Pane_SetRoot(((void **)(((LeagueStartersPanel *)self)->obj130))[i] = StaminaBar_New(self), 0);
-            StaminaBar_SetPercent(((void **)(((LeagueStartersPanel *)self)->obj130))[i], (self + 0x1a0)[i]);
+            StaminaBar_SetPercent(((void **)(((LeagueStartersPanel *)self)->obj130))[i], (self + OFFSET_OF(LeagueStartersPanel, obj1A0))[i]);
             SeasonLayout_GetPicturePosition(&b2, FILE_league_direction, cellPos3A7[1]);
             Vec_Add(&o2, &pt, &b2);
             Pane_SetPos(((void **)(((LeagueStartersPanel *)self)->obj130))[i], &o2);

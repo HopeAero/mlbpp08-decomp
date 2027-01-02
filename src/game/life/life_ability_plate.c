@@ -1,5 +1,8 @@
 /* LifeAbilityPlate. Code from 0x4CE374 to 0x4CEDF8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/menu/ability_plate_data.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -298,21 +301,29 @@ extern "C" void *LifeAbilityPlate_New(void *arg0) {
     return p;
 }
 
+/* 0xCC0 bytes */
 typedef struct LifeAbilityPlate {
-    /* 0000 */ u8 pad0[0x6D2];
-    /* 06D2 */ u8 obj6D2[0x1];
-    /* 06D3 */ u8 obj6D3[0x2];
-    /* 06D5 */ u8 obj6D5[0x1];
-    /* 06D6 */ u8 obj6D6[0xA];
-    /* 06E0 */ u8 obj6E0[0x1C0];
-    /* 08A0 */ u8 obj8A0[0x100];
-    /* 09A0 */ u8 obj9A0[0x100];
-    /* 0AA0 */ u8 objAA0[0x100];
-    /* 0BA0 */ u8 objBA0[0x10C];
-    /* 0CAC */ void *unkCAC;
-    /* 0CB0 */ u8 padCB0[0x2];
-    /* 0CB2 */ u8 unkCB2;
+    /* 000 */ AbilityPlate plate;
+    /* 6D4 */ u8 unk6D4;
+    /* 6D5 */ u8 unk6D5;
+    /* 6D6 */ u8 unk6D6;
+    /* 6D7 */ u8 pad6D7[0x9];
+    /* 6E0 */ u8 obj6E0[0x1C0];
+    /* 8A0 */ Picture picture8A0;
+    /* 994 */ u8 pad994[0xC];
+    /* 9A0 */ Picture picture9A0;
+    /* A94 */ u8 padA94[0xC];
+    /* AA0 */ Picture pictureAA0;
+    /* B94 */ u8 padB94[0xC];
+    /* BA0 */ Picture pictureBA0;
+    /* C94 */ u8 padC94[0x18];
+    /* CAC */ void *unkCAC;
+    /* CB0 */ u8 unkCB0;
+    /* CB1 */ u8 unkCB1;
+    /* CB2 */ u8 unkCB2;
+    /* CB3 */ u8 padCB3[0xD];
 } LifeAbilityPlate;
+
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
 extern "C" void *lbl_1_data_13EFCC[];
 extern "C" void *LifeAbilityPlate_Create(void *arg0) {
@@ -323,18 +334,18 @@ extern "C" void *LifeAbilityPlate_Create(void *arg0) {
     AbilityPlate_Create(self);
     *(void **)self = ((u8 *)lbl_1_data_13EFCC);
     __construct_array(((LifeAbilityPlate *)self)->obj6E0, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 2);
-    Picture_Create(((LifeAbilityPlate *)self)->obj8A0);
-    Picture_Create(((LifeAbilityPlate *)self)->obj9A0);
-    Picture_Create(((LifeAbilityPlate *)self)->objAA0);
-    Picture_Create(((LifeAbilityPlate *)self)->objBA0);
+    Picture_Create(&((LifeAbilityPlate *)self)->picture8A0);
+    Picture_Create(&((LifeAbilityPlate *)self)->picture9A0);
+    Picture_Create(&((LifeAbilityPlate *)self)->pictureAA0);
+    Picture_Create(&((LifeAbilityPlate *)self)->pictureBA0);
     *(s32 *)((u8 *)&((LifeAbilityPlate *)self)->unkCAC) = 0;
-    self[0xCB0] = 0;
-    self[0xCB1] = 0;
-    self[0xCB2] = 0;
+    ((LifeAbilityPlate *)self)->unkCB0 = 0;
+    ((LifeAbilityPlate *)self)->unkCB1 = 0;
+    ((LifeAbilityPlate *)self)->unkCB2 = 0;
     i = 0;
     off = 0;
     for (; i < 2; i++) {
-        p = self + 0x6E0 + off;
+        p = self + OFFSET_OF(LifeAbilityPlate, obj6E0) + off;
         Screen_AttachNode(p, (void *)self);
         ((void (*)(void *, s32))Pane_SetRoot)(p, 0);
         off += 0xE0;
@@ -351,10 +362,10 @@ extern "C" void *LifeAbilityPlate_Destroy(void *arg0, s32 arg1) {
             if (obj != 0) obj->vf08(1);
             *(VObj4D7978 **)((u8 *)&((LifeAbilityPlate *)arg0)->unkCAC) = 0;
         }
-        Picture_Destroy(((LifeAbilityPlate *)arg0)->objBA0, -1);
-        Picture_Destroy(((LifeAbilityPlate *)arg0)->objAA0, -1);
-        Picture_Destroy(((LifeAbilityPlate *)arg0)->obj9A0, -1);
-        Picture_Destroy(((LifeAbilityPlate *)arg0)->obj8A0, -1);
+        Picture_Destroy(&((LifeAbilityPlate *)arg0)->pictureBA0, -1);
+        Picture_Destroy(&((LifeAbilityPlate *)arg0)->pictureAA0, -1);
+        Picture_Destroy(&((LifeAbilityPlate *)arg0)->picture9A0, -1);
+        Picture_Destroy(&((LifeAbilityPlate *)arg0)->picture8A0, -1);
         __destroy_arr(((LifeAbilityPlate *)arg0)->obj6E0, (void *)Pane_Destroy, 0xE0, 2);
         AbilityPlate_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -458,7 +469,7 @@ void LifeAbilityPlate_ShowSpecial(u8 *self, u32 kind, u32 team, u8 b, s32 c) {
         }
     }
     AbilityPlate_Show(self, type, team, b, 0);
-    if (c != 0 && self[0xcb2] == 0) {
+    if (c != 0 && ((LifeAbilityPlate *)self)->unkCB2 == 0) {
         ((LifeAbilityPlate *)self)->unkCAC = SeasonChangeGauge_New(self, 2);
         ((void (*)(void *, s32))Pane_SetRoot)(((LifeAbilityPlate *)self)->unkCAC, 0);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeAbilityPlate *)self)->unkCAC,
@@ -466,16 +477,16 @@ void LifeAbilityPlate_ShowSpecial(u8 *self, u32 kind, u32 team, u8 b, s32 c) {
                 (f32)SeasonLayout_GetMarkerHeightByPair(FILE_mylife_ability_ability, markPlace));
         SeasonGauge_SetWidthByPictures(((LifeAbilityPlate *)self)->unkCAC, FILE_mylife_ability_ability, markPicture);
         ((void (*)(void *, f32))SeasonGauge_SetValue)(((LifeAbilityPlate *)self)->unkCAC, 0.0f);
-        self[0xcb2] = 1;
+        ((LifeAbilityPlate *)self)->unkCB2 = 1;
     }
-    self[0x6d3] = kind;
-    self[0x6d4] = team;
-    self[0x6d5] = b;
-    self[0x6d6] = c;
+    ((LifeAbilityPlate *)self)->plate.unk6D3 = kind;
+    ((LifeAbilityPlate *)self)->unk6D4 = team;
+    ((LifeAbilityPlate *)self)->unk6D5 = b;
+    ((LifeAbilityPlate *)self)->unk6D6 = c;
 }
 
 void LifeAbilityPlate_SetSpecialLevel(void *arg0, s32 arg1) {
-    LifeAbilityPlate_ShowSpecial(arg0, *(((LifeAbilityPlate *)arg0)->obj6D3), arg1, *(((LifeAbilityPlate *)arg0)->obj6D5), *(((LifeAbilityPlate *)arg0)->obj6D6));
+    LifeAbilityPlate_ShowSpecial(arg0, *((&((LifeAbilityPlate *)arg0)->plate.unk6D3)), arg1, *((&((LifeAbilityPlate *)arg0)->unk6D5)), *((&((LifeAbilityPlate *)arg0)->unk6D6)));
 }
 #pragma cplusplus on
 extern "C" void Picture_SetPalettes(void *, void *);
@@ -557,7 +568,7 @@ extern "C" void LifeAbilityPlate_ShowPitch(Skill4CE938 *self, u8 kind, u8 a, s32
 #pragma cplusplus reset
 
 void LifeAbilityPlate_SetPitchLevel(void *arg0, s32 arg1) {
-    LifeAbilityPlate_ShowPitch(arg0, *(((LifeAbilityPlate *)arg0)->obj6D3), *(((LifeAbilityPlate *)arg0)->obj6D2), arg1, *(((LifeAbilityPlate *)arg0)->obj6D6));
+    LifeAbilityPlate_ShowPitch(arg0, *((&((LifeAbilityPlate *)arg0)->plate.unk6D3)), *((&((LifeAbilityPlate *)arg0)->plate.unk6D2)), arg1, *((&((LifeAbilityPlate *)arg0)->unk6D6)));
 }
 
 #pragma cplusplus on

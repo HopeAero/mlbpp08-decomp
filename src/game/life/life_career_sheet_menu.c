@@ -1,5 +1,7 @@
 /* LifeCareerSheetMenu and LifeRumorsMenu. Code from 0x436204 to 0x4367F8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/life/life_career_sheet_menu_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -22,12 +24,6 @@
 #include "game/edit/looks_editor.h"
 #include "game/ui/stretch_frame.h"
 
-/* Life Career Sheet Menu: 0x2BC0 bytes. */
-typedef struct LifeCareerSheetMenu {
-    u8 pad0[0x2B98];
-    /* 2B98 */ s32 unk2B98;
-    u8 pad2B9C[0x24];
-} LifeCareerSheetMenu;
 /* A screen position packed as x in the high half and y in the low half. */
 
 #pragma cplusplus on
@@ -190,7 +186,7 @@ void LifeCareerSheetMenu_Update(void *p) {
     u8 *self = (u8 *)p;
 
     Screen_Update(self);
-    if (self[0x2BB4] != 0) {
+    if (((LifeCareerSheetMenu *)self)->unk2BB4 != 0) {
         if (Input_IsCancelPressed(0) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
             ((Obj4362D8 *)self)->fC0(0x186, 0);
@@ -200,20 +196,20 @@ void LifeCareerSheetMenu_Update(void *p) {
     }
     if (Input_IsRightPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        if (++*(s32 *)(self + 0x2B98) == 4) {
-            *(s32 *)(self + 0x2B98) = 0;
+        if (++((LifeCareerSheetMenu *)self)->unk2B98 == 4) {
+            ((LifeCareerSheetMenu *)self)->unk2B98 = 0;
         }
-        Pane_SetPos(*(void **)(self + 0x2BB0), Pane_GetPos(((void **)(self + 0x2B9C))[*(s32 *)(self + 0x2B98)]));
+        Pane_SetPos(((LifeCareerSheetMenu *)self)->cursorFrame, Pane_GetPos(((void **)(self + OFFSET_OF(LifeCareerSheetMenu, unk2B9C)))[((LifeCareerSheetMenu *)self)->unk2B98]));
     } else if (Input_IsLeftPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        if (--*(s32 *)(self + 0x2B98) < 0) {
-            *(s32 *)(self + 0x2B98) = 3;
+        if (--((LifeCareerSheetMenu *)self)->unk2B98 < 0) {
+            ((LifeCareerSheetMenu *)self)->unk2B98 = 3;
         }
-        Pane_SetPos(*(void **)(self + 0x2BB0), Pane_GetPos(((void **)(self + 0x2B9C))[*(s32 *)(self + 0x2B98)]));
+        Pane_SetPos(((LifeCareerSheetMenu *)self)->cursorFrame, Pane_GetPos(((void **)(self + OFFSET_OF(LifeCareerSheetMenu, unk2B9C)))[((LifeCareerSheetMenu *)self)->unk2B98]));
     }
     if (Input_IsAcceptPressed(0) != 0) {
         {
-            s32 n = *(s32 *)(self + 0x2B98);
+            s32 n = ((LifeCareerSheetMenu *)self)->unk2B98;
             if (n == 0) goto k0;
             if (n == 1) goto k1;
             if (n == 2) goto k2;
@@ -268,28 +264,28 @@ extern "C" void LifeCareerSheetMenu_BuildButtons(void *self_) {
     s32 i;
     switch (Scene_GetCurrent(Scene_GetManager())) {
     case 0x187:
-        self[0x2bb4] = 1;
+        ((LifeCareerSheetMenu *)self)->unk2BB4 = 1;
     case 0x159:
     case 0x17e:
-        *(s32 *)(self + 0x2b98) = 0;
+        ((LifeCareerSheetMenu *)self)->unk2B98 = 0;
         break;
     case 0x188:
-        self[0x2bb4] = 1;
+        ((LifeCareerSheetMenu *)self)->unk2BB4 = 1;
     case 0x17b:
-        *(s32 *)(self + 0x2b98) = 1;
+        ((LifeCareerSheetMenu *)self)->unk2B98 = 1;
         break;
     case 0x18a:
-        self[0x2bb4] = 1;
+        ((LifeCareerSheetMenu *)self)->unk2BB4 = 1;
     case 0x17c:
-        *(s32 *)(self + 0x2b98) = 2;
+        ((LifeCareerSheetMenu *)self)->unk2B98 = 2;
         break;
     case 0x18b:
-        self[0x2bb4] = 1;
+        ((LifeCareerSheetMenu *)self)->unk2BB4 = 1;
     case 0x17d:
-        *(s32 *)(self + 0x2b98) = 3;
+        ((LifeCareerSheetMenu *)self)->unk2B98 = 3;
         break;
     }
-    if (self[0x2bb4] != 0) return;
+    if (((LifeCareerSheetMenu *)self)->unk2BB4 != 0) return;
     width = SeasonLayout_GetMarkerWidthByPair(FILE_mylife_mydata_menu, &lbl_1_data_135E28[0]);
     
     for (i = 0, ofs = 0; i < 4; i++, ofs += width) {
@@ -301,16 +297,16 @@ extern "C" void LifeCareerSheetMenu_BuildButtons(void *self_) {
         Pane_AddX(((Obj436504 *)self)->arr[i], (f32)ofs);
         ((Obj436504 *)self)->arr[i]->v10(1);
     }
-    *(V436504 **)(self + 0x2bac) = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xc), FILE_mylife_mydata_menu,
+    ((LifeCareerSheetMenu *)self)->picture = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xc), FILE_mylife_mydata_menu,
         lbl_1_data_135E20[0], 0);
-    Pane_SetRoot(*(void **)(self + 0x2bac), 0);
-    (*(V436504 **)(self + 0x2bac))->v10(1);
-    *(V436504 **)(self + 0x2bb0) = (V436504 *)CursorFrame_New((void *)Screen_GetLayer(self, 0xc), 0);
-    Pane_SetRoot(*(void **)(self + 0x2bb0), 0);
-    CursorFrame_FitPictureFromFile(*(void **)(self + 0x2bb0), FILE_mylife_mydata_menu, lbl_1_data_135E10[0], 1);
-    (*(V436504 **)(self + 0x2bb0))->v10(1);
-    Pane_SetPos(*(void **)(self + 0x2bac), Pane_GetPos(((V436504 **)(self + 0x2b9c))[*(s32 *)(self + 0x2b98)]));
-    Pane_SetPos(*(void **)(self + 0x2bb0), Pane_GetPos(*(void **)(self + 0x2bac)));
+    Pane_SetRoot(((LifeCareerSheetMenu *)self)->picture, 0);
+    (((V436504 *)((LifeCareerSheetMenu *)self)->picture))->v10(1);
+    ((LifeCareerSheetMenu *)self)->cursorFrame = (V436504 *)CursorFrame_New((void *)Screen_GetLayer(self, 0xc), 0);
+    Pane_SetRoot(((LifeCareerSheetMenu *)self)->cursorFrame, 0);
+    CursorFrame_FitPictureFromFile(((LifeCareerSheetMenu *)self)->cursorFrame, FILE_mylife_mydata_menu, lbl_1_data_135E10[0], 1);
+    (((V436504 *)((LifeCareerSheetMenu *)self)->cursorFrame))->v10(1);
+    Pane_SetPos(((LifeCareerSheetMenu *)self)->picture, Pane_GetPos(((V436504 **)(self + OFFSET_OF(LifeCareerSheetMenu, unk2B9C)))[((LifeCareerSheetMenu *)self)->unk2B98]));
+    Pane_SetPos(((LifeCareerSheetMenu *)self)->cursorFrame, Pane_GetPos(((LifeCareerSheetMenu *)self)->picture));
 }
 #pragma cplusplus reset
 

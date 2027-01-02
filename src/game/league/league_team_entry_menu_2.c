@@ -1205,7 +1205,7 @@ s32 LeagueTeamEntryMenu_AddTeam(void *arg0, s32 arg1) {
     if (Team_IsArrange((s32)arg1) != 0 && *Arrange_GetTeam(arg1) == 0) {
         return 0;
     }
-    *(s32 *)(p + LeagueTeamEntryMenu_GetTeamCount(arg0) * 4 + 0x2BA4) = arg1;
+    *(s32 *)((u8 *)&((LeagueTeamEntryMenu *)p)->unk2BA4 + LeagueTeamEntryMenu_GetTeamCount(arg0) * 4) = arg1;
     LeagueTeamCards_ShowTeam(((u8 *)((LeagueTeamEntryMenu *)p)->leagueTeamCards), LeagueTeamEntryMenu_GetTeamCount(arg0), arg1);
     LeagueTeamCards_SetShaded(((u8 *)((LeagueTeamEntryMenu *)p)->leagueTeamCards), LeagueTeamEntryMenu_GetTeamCount(arg0), 0);
     ((LeagueTeamEntryMenu *)p)->unk2BD0 = ((LeagueTeamEntryMenu *)p)->unk2BD0 + 1;
@@ -1222,7 +1222,7 @@ s32 LeagueTeamEntryMenu_RemoveLastTeam(u8 *arg0) {
     ((LeagueTeamEntryMenu *)arg0)->unk2BD0 = ((LeagueTeamEntryMenu *)arg0)->unk2BD0 - 1;
     LeagueTeamCards_SetShaded((u8 *)((LeagueTeamEntryMenu *)arg0)->leagueTeamCards, LeagueTeamEntryMenu_GetTeamCount(arg0), 1);
     LeagueTeamCards_ShowTeam((u8 *)((LeagueTeamEntryMenu *)arg0)->leagueTeamCards, LeagueTeamEntryMenu_GetTeamCount(arg0), 0x92);
-    *(s32 *)(arg0 + LeagueTeamEntryMenu_GetTeamCount(arg0) * 4 + 0x2BA4) = 0x92;
+    *(s32 *)((u8 *)&((LeagueTeamEntryMenu *)arg0)->unk2BA4 + LeagueTeamEntryMenu_GetTeamCount(arg0) * 4) = 0x92;
     LeagueTeamEntryMenu_RefreshCards(arg0);
     return 1;
 }

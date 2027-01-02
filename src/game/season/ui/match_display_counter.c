@@ -1,5 +1,6 @@
 /* MatchDisplayCounter and NumberSpinner. Code from 0x57B474 to 0x57B64C of ovl_main. */
 #include "common.h"
+#include "game/season/ui/match_display_counter_data.h"
 #include "game/season/ui/types.h"
 #include "engine/memory.h"
 #include "game/season/ui/season_number_spinner.h"
@@ -327,12 +328,12 @@ void MatchDisplayCounter_StartCount(void * self_, void * x_, void * y_, s32 i) {
     f32 a = x;
     f32 b = y;
     f32 c = lbl_1_rodata_3A8A0[i];
-    *(s32 *)(self + 0x24) = y;
+    ((MatchDisplayCounter *)self)->unk24 = y;
     TimedValue_Start(self, a, b, c);
 }
 
 void MatchDisplayCounter_SetUsesCommas(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x28) = arg1;
+    ((MatchDisplayCounter *)arg0)->unk28 = arg1;
 }
 
 s32 MatchDisplayCounter_Advance(S57B4F8 *arg0) {

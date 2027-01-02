@@ -1,5 +1,7 @@
 /* PostseasonResultBanner, OfferRowList and ContractRenewal. Code from 0x5D1604 to 0x5D3C20 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -963,7 +965,8 @@ int ContractRenewal_CanLosePlayer(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 }
 
 typedef struct ContractRenewal {
-    /* 0000 */ u8 pad0[0x9588];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x9584];
     /* 9588 */ u8 obj9588[0x4];
 } ContractRenewal;
 /* Team contract pass (CPU and user): each player with 0 years left gets his
@@ -1007,7 +1010,7 @@ extern "C" void ContractRenewal_PrepareTeam(void *arg0, s32 arg1) {
                 others--;
             }
             if (ContractRenewal_CanLosePlayer(arg0, (void *)id, pitchers, others) != 0) {
-                ShortBag_Add((u8 *)arg0 + 0x10000 - 0x6A78, &id);
+                ShortBag_Add(((ContractRenewal *)arg0)->obj9588, &id);
                 continue;
             }
         }
@@ -1641,8 +1644,8 @@ int OfferRowList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((OfferRowList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((OfferRowList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((OfferRowList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((OfferRowList *)arg0)->obj10;
     *(void **)((char *)((OfferRowList *)arg0)->unk18 + 4) = node;
     ((OfferRowList *)arg0)->unk18 = node;
     ((OfferRowList *)arg0)->unk8 += 1;
@@ -1650,16 +1653,23 @@ int OfferRowList_AddBlock(void *arg0) {
     return 1;
 }
 
+typedef struct OfferRowBlock {
+    /* 0000 */ void *vtable;
+    /* 0004 */ Cls5C9B70 *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ u8 objC[0x4C00];
+    /* 4C0C */ u8 obj4C0C[0x4];
+} OfferRowBlock;
 #pragma cplusplus reset
 void *OfferRowBlock_Create(void *arg0) {
-    char *p = (char *)arg0 + 0xc;
-    *(void **)arg0 = ((u8 *)lbl_1_data_1508C0);
+    char *p = (char *)arg0 + OFFSET_OF(OfferRowBlock, objC);
+    ((OfferRowBlock *)arg0)->vtable = ((u8 *)lbl_1_data_1508C0);
     do {
         RosterRow_Create(p);
         p += 0x4c;
-    } while (p < (char *)arg0 + 0x4c0c);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    } while (p < (char *)arg0 + OFFSET_OF(OfferRowBlock, obj4C0C));
+    ((OfferRowBlock *)arg0)->unk8 = arg0;
+    ((void *)((OfferRowBlock *)arg0)->unk4) = arg0;
     return arg0;
 }
 #pragma cplusplus on
@@ -1667,11 +1677,11 @@ void *OfferRowBlock_Create(void *arg0) {
 extern "C" void *OfferRowBlock_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Cls5C9B70 *p;
-        *(void **)arg0 = ((u8 *)lbl_1_data_1508C0);
-        p = *(Cls5C9B70 **)((char *)arg0 + 4);
+        ((OfferRowBlock *)arg0)->vtable = ((u8 *)lbl_1_data_1508C0);
+        p = ((OfferRowBlock *)arg0)->unk4;
         if (p != 0) {
             delete p;
-            *(Cls5C9B70 **)((char *)arg0 + 4) = 0;
+            ((OfferRowBlock *)arg0)->unk4 = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

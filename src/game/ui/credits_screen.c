@@ -1,5 +1,16 @@
 /* CreditsDaylight, CreditsScreen and CreditsShade. Code from 0x2BB170 to 0x2BF1E4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/quick_play/mini_match_state.h"
+#include "game/ui/credits_circle_move_data.h"
+#include "game/ui/credits_colored_sprite_data.h"
+#include "game/ui/credits_curve_move_data.h"
+#include "game/ui/credits_daylight_data.h"
+#include "game/ui/credits_item_data.h"
+#include "game/ui/credits_line_move_data.h"
+#include "game/ui/credits_model_data.h"
+#include "game/ui/credits_shade_data.h"
+#include "game/ui/credits_sprite_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -99,8 +110,8 @@ int CreditsDaylight_GetHour(void *);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].state != 0) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].step >= 2) return 1;
     return 0;
 }
 
@@ -465,81 +476,81 @@ extern "C" void *CreditsScreen_Create(void *self_) {
     s32 i;
     s32 j;
     Screen_Create(me);
-    *(s32 **)me = ((s32 *)lbl_1_data_72A60);
-    Scene_Init((u8 *)me + 0x2930);
-    Camera_Create((u8 *)me + 0x2a30);
-    Camera_Create((u8 *)me + 0x2cf0);
-    Scene_Init((u8 *)me + 0x2fb0);
-    Camera_Create((u8 *)me + 0x30b0);
-    Node3D_Init((u8 *)me + 0x3370);
-    Node3D_Init((u8 *)me + 0x3460);
-    __construct_array((u8 *)me + 0x3550, Node3D_Init, Node3D_Destroy, 0xf0, 2);
-    Node3D_Init((u8 *)me + 0x3730);
-    Node3D_Init((u8 *)me + 0x3820);
-    Pane_Create((u8 *)me + 0x3910);
-    AmbientLight_Init((u8 *)me + 0x39f0);
-    __construct_array((u8 *)me + 0x3a30, DirectionalLight_Init, DirectionalLight_Destroy, 0x60, 2);
-    Math_ClearVec4((u8 *)me + 0x3af0);
-    Quad_Create((u8 *)me + 0x3b00);
-    CreditsPicture_Create((s32)((u8 *)me + 0x3c00));
-    __construct_array((u8 *)me + 0x3d10, CreditsCuedPicture_Create, CreditsCuedPicture_Destroy, 0x130, 1);
-    __construct_array((u8 *)me + 0x3e40, CreditsItem_Create, CreditsItem_Destroy, 0xf70, 0x3c);
-    __construct_array((u8 *)me + 0x3dc80, Node3D_Init, Node3D_Destroy, 0xf0, 2);
-    __construct_array((u8 *)me + 0x3de70, Node3D_Init, Node3D_Destroy, 0xf0, 0xf);
-    *(s32 *)((u8 *)me + 0x3ecd0) = 0;
-    ((u8 *)me)[0x3ecd4] = 0;
-    ((u8 *)me)[0x3ecd5] = 0;
-    ((u8 *)me)[0x3ecd6] = 0;
-    ((u8 *)me)[0x3ecd7] = 0;
-    ((u8 *)me)[0x3ecd8] = 0;
-    ((u8 *)me)[0x3ecd9] = 0;
-    ((u8 *)me)[0x3ecda] = 0;
-    ((u8 *)me)[0x3ecdb] = 0;
-    *(s32 *)((u8 *)me + 0x3ecdc) = 0;
-    *(s32 *)((u8 *)me + 0x3ece0) = 0;
-    *(s32 *)((u8 *)me + 0x3ece4) = 0;
-    *(f32 *)((u8 *)me + 0x3ece8) = 0.0f;
-    *(f32 *)((u8 *)me + 0x3ecec) = 0.1f;
-    *(f32 *)((u8 *)me + 0x3ecf0) = 0.0f;
-    __construct_array((u8 *)me + 0x3ed00, CreditsColoredSprite_Create, CreditsColoredSprite_Destroy, 0x1d0, 0x96);
-    __construct_array((u8 *)me + 0x4fce0, CreditsColoredSprite_Create, CreditsColoredSprite_Destroy, 0x1d0, 0x10);
-    *(f32 *)((u8 *)me + 0x519e0) = 0.0f;
-    *(s32 *)((u8 *)me + 0x519e4) = 2;
-    *(s32 *)((u8 *)me + 0x519e8) = 0;
-    *(s32 *)((u8 *)me + 0x519ec) = 0;
-    CreditsDaylight_Create((u8 *)me + 0x51a04);
-    ModelSet_Create((u8 *)me + 0x51a20);
-    MenuBatterModel_Create((u8 *)me + 0x533b0);
-    Node_Init((u8 *)me + 0x55640);
-    ((u8 *)me)[0x55698] = 0;
-    *(s32 *)((u8 *)me + 0x5569c) = 0;
-    __construct_array((u8 *)me + 0x556a0, CreditsModel_Create, CreditsModel_Destroy, 0x190, 5);
-    *(s32 *)((u8 *)me + 0x55e70) = 0;
-    fn_1_2BBE70((u8 *)me + 0x55e80);
-    CreditsModel_Create((u8 *)me + 0x55f10);
-    *(s32 *)((u8 *)me + 0x560a0) = 0;
-    *(s32 *)((u8 *)me + 0x560a4) = 0;
-    *(s32 *)((u8 *)me + 0x560a8) = 0;
-    *(s32 *)((u8 *)me + 0x5624c) = 5;
-    *(s32 *)((u8 *)me + 0x56250) = 0;
-    *(f32 *)((u8 *)me + 0x56258) = 0.0f;
-    *(s32 *)((u8 *)me + 0x5625c) = 4;
-    Math_ClearVec4((u8 *)me + 0x56260);
-    *(s32 *)((u8 *)me + 0x56274) = 5;
-    *(s32 *)((u8 *)me + 0x56278) = 5;
-    UniformPainter_Create((u8 *)me + 0x5627c);
-    CreditsShade_Create((u8 *)me + 0x59c90);
-    __construct_array((u8 *)me + 0x59dd0, Quad_Create, Quad_Destroy, 0x100, 3);
-    *(s32 *)((u8 *)me + 0x5a0d0) = 0;
-    *(s32 *)((u8 *)me + 0x5a0d4) = 0;
-    *(s32 *)((u8 *)me + 0x5a0d8) = 0;
-    *(s32 *)((u8 *)me + 0x5a0dc) = 0;
-    *(s32 *)((u8 *)me + 0x5a0e0) = 0;
-    *(s32 *)((u8 *)me + 0x5a0e4) = 0;
-    ((u8 *)me)[0x5a0e8] = 0;
-    ((u8 *)me)[0x5a0e9] = 0;
-    ((u8 *)me)[0x5a0ea] = 0;
-    ((u8 *)me)[0x5a0eb] = 0;
+    *(s32 * *)&((CreditsScreen *)me)->screen.base.task.vtbl = ((s32 *)lbl_1_data_72A60);
+    Scene_Init(&((CreditsScreen *)me)->scene2930);
+    Camera_Create(&((CreditsScreen *)me)->camera2A30);
+    Camera_Create(&((CreditsScreen *)me)->camera2CF0);
+    Scene_Init(&((CreditsScreen *)me)->scene2FB0);
+    Camera_Create(&((CreditsScreen *)me)->camera30B0);
+    Node3D_Init(&((CreditsScreen *)me)->node3370);
+    Node3D_Init(&((CreditsScreen *)me)->node3460);
+    __construct_array(((CreditsScreen *)me)->node3550, Node3D_Init, Node3D_Destroy, 0xf0, 2);
+    Node3D_Init(&((CreditsScreen *)me)->node3730);
+    Node3D_Init(&((CreditsScreen *)me)->node3820);
+    Pane_Create(&((CreditsScreen *)me)->pane);
+    AmbientLight_Init(((CreditsScreen *)me)->ambientLight);
+    __construct_array(((CreditsScreen *)me)->directionalLights, DirectionalLight_Init, DirectionalLight_Destroy, 0x60, 2);
+    Math_ClearVec4(((CreditsScreen *)me)->obj3AF0);
+    Quad_Create(((CreditsScreen *)me)->quad);
+    CreditsPicture_Create((s32)(((CreditsScreen *)me)->quad + 256));
+    __construct_array(((CreditsScreen *)me)->creditsCuedPictures, CreditsCuedPicture_Create, CreditsCuedPicture_Destroy, 0x130, 1);
+    __construct_array(((CreditsScreen *)me)->creditsItems, CreditsItem_Create, CreditsItem_Destroy, 0xf70, 0x3c);
+    __construct_array(((CreditsScreen *)me)->node3DC80, Node3D_Init, Node3D_Destroy, 0xf0, 2);
+    __construct_array(((CreditsScreen *)me)->node3DE70, Node3D_Init, Node3D_Destroy, 0xf0, 0xf);
+    ((CreditsScreen *)me)->unk3ECD0 = 0;
+    ((CreditsScreen *)me)->unk3ECD4 = 0;
+    ((CreditsScreen *)me)->unk3ECD5 = 0;
+    ((CreditsScreen *)me)->unk3ECD6 = 0;
+    ((CreditsScreen *)me)->unk3ECD7 = 0;
+    ((CreditsScreen *)me)->unk3ECD8 = 0;
+    ((CreditsScreen *)me)->unk3ECD9 = 0;
+    ((CreditsScreen *)me)->unk3ECDA = 0;
+    ((CreditsScreen *)me)->unk3ECDB = 0;
+    ((CreditsScreen *)me)->unk3ECDC = 0;
+    ((CreditsScreen *)me)->unk3ECE0 = 0;
+    ((CreditsScreen *)me)->unk3ECE4 = 0;
+    ((CreditsScreen *)me)->unk3ECE8 = 0.0f;
+    ((CreditsScreen *)me)->unk3ECEC = 0.1f;
+    ((CreditsScreen *)me)->unk3ECF0 = 0.0f;
+    __construct_array(((CreditsScreen *)me)->creditsColoredSprites3ED00, CreditsColoredSprite_Create, CreditsColoredSprite_Destroy, 0x1d0, 0x96);
+    __construct_array(((CreditsScreen *)me)->creditsColoredSprites4FCE0, CreditsColoredSprite_Create, CreditsColoredSprite_Destroy, 0x1d0, 0x10);
+    ((CreditsScreen *)me)->unk519E0 = 0.0f;
+    ((CreditsScreen *)me)->unk519E4 = 2;
+    ((CreditsScreen *)me)->unk519E8 = 0;
+    ((CreditsScreen *)me)->unk519EC = 0;
+    CreditsDaylight_Create(&((CreditsScreen *)me)->creditsDaylight);
+    ModelSet_Create(&((CreditsScreen *)me)->modelSet);
+    MenuBatterModel_Create(&((CreditsScreen *)me)->menuBatterModel);
+    Node_Init(&((CreditsScreen *)me)->node55640);
+    ((CreditsScreen *)me)->unk55698 = 0;
+    ((CreditsScreen *)me)->unk5569C = 0;
+    __construct_array(((CreditsScreen *)me)->creditsModels, CreditsModel_Create, CreditsModel_Destroy, 0x190, 5);
+    ((CreditsScreen *)me)->unk55E70 = 0;
+    fn_1_2BBE70(((CreditsScreen *)me)->obj55E80);
+    CreditsModel_Create(&((CreditsScreen *)me)->creditsModel);
+    ((CreditsScreen *)me)->unk560A0 = 0;
+    ((CreditsScreen *)me)->unk560A4 = 0;
+    ((CreditsScreen *)me)->unk560A8 = 0;
+    ((CreditsScreen *)me)->unk5624C = 5;
+    ((CreditsScreen *)me)->unk56250 = 0;
+    ((CreditsScreen *)me)->unk56258 = 0.0f;
+    ((CreditsScreen *)me)->unk5625C = 4;
+    Math_ClearVec4(((CreditsScreen *)me)->obj56260);
+    ((CreditsScreen *)me)->unk56274 = 5;
+    ((CreditsScreen *)me)->unk56278 = 5;
+    UniformPainter_Create(&((CreditsScreen *)me)->uniformPainter);
+    CreditsShade_Create(&((CreditsScreen *)me)->creditsShade);
+    __construct_array(((CreditsScreen *)me)->quads, Quad_Create, Quad_Destroy, 0x100, 3);
+    ((CreditsScreen *)me)->unk5A0D0 = 0;
+    ((CreditsScreen *)me)->unk5A0D4 = 0;
+    ((CreditsScreen *)me)->unk5A0D8 = 0;
+    ((CreditsScreen *)me)->unk5A0DC = 0;
+    ((CreditsScreen *)me)->unk5A0E0 = 0;
+    ((CreditsScreen *)me)->unk5A0E4 = 0;
+    ((CreditsScreen *)me)->unk5A0E8 = 0;
+    ((CreditsScreen *)me)->unk5A0E9 = 0;
+    ((CreditsScreen *)me)->unk5A0EA = 0;
+    ((CreditsScreen *)me)->unk5A0EB = 0;
     for (i = 0; i < 60; i++) {
         me->it[i].xf0 = 0;
         me->it[i].xd70 = 0;
@@ -581,11 +592,11 @@ extern const f32 lbl_1_rodata_23EEC;
 
 extern "C" void CreditsDaylight_Create(void *arg0) {
     extern void *lbl_1_data_72B30[];
-    *(void **)arg0 = ((u8 *)lbl_1_data_72B30);
-    *(f32 *)((char *)arg0 + 0x4) = lbl_1_rodata_23EEC;
-    *(f32 *)((char *)arg0 + 0x8) = 0.0f;
-    *(f32 *)((char *)arg0 + 0xC) = 0.0f;
-    *((u8 *)arg0 + 0x10) = 0;
+    ((CreditsDaylight *)arg0)->vtbl = ((u8 *)lbl_1_data_72B30);
+    ((CreditsDaylight *)arg0)->speed = lbl_1_rodata_23EEC;
+    ((CreditsDaylight *)arg0)->time = 0.0f;
+    ((CreditsDaylight *)arg0)->unkC = 0.0f;
+    ((CreditsDaylight *)arg0)->unk10 = 0;
 }
 
 #pragma cplusplus reset
@@ -599,14 +610,6 @@ int CreditsDaylight_Destroy(int arg0, int arg1) {
 }
 
 s32 CreditsDaylight_GetPeriod(void *arg0, u32 arg1);
-typedef struct CreditsShade {
-    /* 0000 */ u8 pad0[0x100];
-    /* 0100 */ f32 unk100;
-    /* 0104 */ u8 pad104[0xC];
-    /* 0110 */ u8 obj110[0x10];
-    /* 0120 */ u8 obj120[0x10];
-    /* 0130 */ u8 obj130[0x4];
-} CreditsShade;
 void *CreditsShade_Create(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
@@ -615,9 +618,9 @@ void *CreditsShade_Create(void *arg0) {
     Quad_Create(arg0);
     zero = 0.0f;
     ((CreditsShade *)arg0)->unk100 = zero;
-    Color_CopyFloats(((CreditsShade *)arg0)->obj110, Math_SetFourFloats(a, zero, zero, zero, zero));
-    Color_CopyFloats(((CreditsShade *)arg0)->obj120, Math_SetFourFloats(b, 0.0f, 0.0f, 0.0f, 0.0f));
-    Color_CopyFloats(((CreditsShade *)arg0)->obj130, Math_SetFourFloats(c, 0.0f, 0.0f, 0.0f, 0.0f));
+    Color_CopyFloats(((CreditsShade *)arg0)->color110, Math_SetFourFloats(a, zero, zero, zero, zero));
+    Color_CopyFloats(((CreditsShade *)arg0)->color120, Math_SetFourFloats(b, 0.0f, 0.0f, 0.0f, 0.0f));
+    Color_CopyFloats(((CreditsShade *)arg0)->color130, Math_SetFourFloats(c, 0.0f, 0.0f, 0.0f, 0.0f));
     return arg0;
 }
 
@@ -663,47 +666,27 @@ void* CreditsCuedPicture_Destroy(register void* arg0, register int arg1) {
     return arg0;
 }
 
-typedef struct CreditsItem {
-    /* 0000 */ u8 pad0[0x140];
-    /* 0140 */ u8 obj140[0xF0];
-    /* 0230 */ u8 obj230[0xB80];
-    /* 0DB0 */ u8 objDB0[0x10];
-    /* 0DC0 */ u8 objDC0[0x10];
-    /* 0DD0 */ u8 objDD0[0x10];
-    /* 0DE0 */ u8 objDE0[0x10];
-    /* 0DF0 */ u8 objDF0[0x70];
-    /* 0E60 */ u8 objE60[0x60];
-    /* 0EC0 */ u8 objEC0[0x40];
-    /* 0F00 */ u8 objF00[0x4];
-} CreditsItem;
 void *CreditsItem_Create(void *arg0) {
     CreditsSprite_Create(arg0);
-    Node3D_Init(((CreditsItem *)arg0)->obj140);
-    __construct_array(((CreditsItem *)arg0)->obj230, Node3D_Init, Node3D_Destroy, 0xF0, 0xC);
-    Math_ClearVec4(((CreditsItem *)arg0)->objDB0);
-    Math_ClearVec4(((CreditsItem *)arg0)->objDC0);
+    Node3D_Init(&((CreditsItem *)arg0)->node140);
+    __construct_array(((CreditsItem *)arg0)->node230, Node3D_Init, Node3D_Destroy, 0xF0, 0xC);
+    Math_ClearVec4(&((CreditsItem *)arg0)->unkDB0);
+    Math_ClearVec4(&((CreditsItem *)arg0)->unkDC0);
     Math_ClearVec4(((CreditsItem *)arg0)->objDD0);
-    Math_ClearVec4(((CreditsItem *)arg0)->objDE0);
+    Math_ClearVec4(&((CreditsItem *)arg0)->unkDE0);
     Math_ClearVec4(((CreditsItem *)arg0)->objDF0);
-    CreditsCurveMove_Create_2BBBA0(((CreditsItem *)arg0)->objE60);
-    CreditsCircleMove_Create_2BBBEC(((CreditsItem *)arg0)->objEC0);
-    CreditsLineMove_Create_2BBC28(((CreditsItem *)arg0)->objF00);
+    CreditsCurveMove_Create_2BBBA0(&((CreditsItem *)arg0)->creditsCurveMove);
+    CreditsCircleMove_Create_2BBBEC(&((CreditsItem *)arg0)->creditsCircleMove);
+    CreditsLineMove_Create_2BBC28(&((CreditsItem *)arg0)->creditsLineMove);
     return arg0;
 }
 
-typedef struct CreditsSprite {
-    /* 0000 */ u8 pad0[0x100];
-    /* 0100 */ u8 obj100[0x10];
-    /* 0110 */ u8 obj110[0x10];
-    /* 0120 */ u8 obj120[0x10];
-    /* 0130 */ u8 obj130[0x4];
-} CreditsSprite;
 void *CreditsSprite_Create(void *arg0) {
     Node3D_Init(arg0);
-    Math_ClearVec4(((CreditsSprite *)arg0)->obj100);
-    Math_ClearVec4(((CreditsSprite *)arg0)->obj110);
-    Math_ClearVec4(((CreditsSprite *)arg0)->obj120);
-    Math_ClearVec4(((CreditsSprite *)arg0)->obj130);
+    Math_ClearVec4(&((CreditsSprite *)arg0)->unk100);
+    Math_ClearVec4(&((CreditsSprite *)arg0)->unk110);
+    Math_ClearVec4(&((CreditsSprite *)arg0)->unk120);
+    Math_ClearVec4(&((CreditsSprite *)arg0)->unk130);
     lbl_1_bss_EB10++;
     return arg0;
 }
@@ -721,30 +704,30 @@ void *CreditsSprite_Destroy(register void *arg0, register int arg1) {
 #pragma dont_inline reset
 
 void *CreditsCurveMove_Create_2BBBA0(void *arg0) {
-    Math_ClearVec4((char *)arg0 + 0x20);
-    Math_ClearVec4((char *)arg0 + 0x30);
-    Math_ClearVec4((char *)arg0 + 0x40);
-    Math_ClearVec4((char *)arg0 + 0x50);
+    Math_ClearVec4(((CreditsCurveMove *)arg0)->obj20);
+    Math_ClearVec4(((CreditsCurveMove *)arg0)->obj30);
+    Math_ClearVec4(((CreditsCurveMove *)arg0)->obj40);
+    Math_ClearVec4(((CreditsCurveMove *)arg0)->obj50);
     return arg0;
 }
 
 void *CreditsCircleMove_Create_2BBBEC(void *arg0) {
-    Math_ClearVec4((char *)arg0 + 0x20);
-    Math_ClearVec4((char *)arg0 + 0x30);
+    Math_ClearVec4(((CreditsCircleMove *)arg0)->obj20);
+    Math_ClearVec4(((CreditsCircleMove *)arg0)->obj30);
     return arg0;
 }
 
 void *CreditsLineMove_Create_2BBC28(void *arg0) {
-    Math_ClearVec4((char *)arg0 + 0x20);
-    Math_ClearVec4((char *)arg0 + 0x30);
-    Math_ClearVec4((char *)arg0 + 0x40);
+    Math_ClearVec4(((CreditsLineMove *)arg0)->obj20);
+    Math_ClearVec4(((CreditsLineMove *)arg0)->obj30);
+    Math_ClearVec4(((CreditsLineMove *)arg0)->obj40);
     return arg0;
 }
 
 void *CreditsItem_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        __destroy_arr(((CreditsItem *)arg0)->obj230, Node3D_Destroy, 0xF0, 0xC);
-        Node3D_Destroy(((CreditsItem *)arg0)->obj140, -1);
+        __destroy_arr(((CreditsItem *)arg0)->node230, Node3D_Destroy, 0xF0, 0xC);
+        Node3D_Destroy(&((CreditsItem *)arg0)->node140, -1);
         CreditsSprite_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -753,13 +736,6 @@ void *CreditsItem_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-typedef struct CreditsColoredSprite {
-    /* 0000 */ u8 pad0[0x140];
-    /* 0140 */ u8 obj140[0x10];
-    /* 0150 */ u8 obj150[0x10];
-    /* 0160 */ u8 obj160[0x40];
-    /* 01A0 */ u8 obj1A0[0x4];
-} CreditsColoredSprite;
 #pragma dont_inline on
 void *CreditsColoredSprite_Create(void *arg0) {
     char *end;
@@ -767,8 +743,8 @@ void *CreditsColoredSprite_Create(void *arg0) {
     CreditsSprite_Create(arg0);
     Math_ClearVec4(((CreditsColoredSprite *)arg0)->obj140);
     Math_ClearVec4(((CreditsColoredSprite *)arg0)->obj150);
-    p = (char *)arg0 + 0x160;
-    end = (char *)arg0 + 0x1A0;
+    p = (void *)((CreditsColoredSprite *)arg0)->obj160;
+    end = (void *)((CreditsColoredSprite *)arg0)->obj1A0;
     do {
         Math_SetFourOnes((f32 *)p);
         p += 0x10;
@@ -785,18 +761,10 @@ void* CreditsColoredSprite_Destroy(register void* arg0, register int arg1) {
     return arg0;
 }
 
-typedef struct CreditsModel {
-    /* 0000 */ u8 pad0[0x110];
-    /* 0110 */ u8 obj110[0x30];
-    /* 0140 */ u8 obj140[0x10];
-    /* 0150 */ u8 obj150[0x10];
-    /* 0160 */ u8 obj160[0x10];
-    /* 0170 */ u8 obj170[0x4];
-} CreditsModel;
 extern void *ModelNode_Init(void *);
 void *CreditsModel_Create(void *arg0) {
     ModelNode_Init(arg0);
-    TextureSwap_Create(((CreditsModel *)arg0)->obj110);
+    TextureSwap_Create(&((CreditsModel *)arg0)->textureSwap);
     Math_ClearVec4(((CreditsModel *)arg0)->obj140);
     Math_ClearVec4(((CreditsModel *)arg0)->obj150);
     Math_ClearVec4(((CreditsModel *)arg0)->obj160);
@@ -806,7 +774,7 @@ void *CreditsModel_Create(void *arg0) {
 
 void *CreditsModel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        TextureSwap_Destroy(((CreditsModel *)arg0)->obj110, -1);
+        TextureSwap_Destroy(&((CreditsModel *)arg0)->textureSwap, -1);
         ModelNode_Destroy(arg0, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -873,53 +841,53 @@ extern "C" void *CreditsScreen_Destroy(u8 *self, s32 flag) {
     s32 j;
     u8 *part;
     if (self != 0) {
-        *(s32 **)self = ((s32 *)lbl_1_data_72A60);
-        Screen_DetachNode(self + 0x2930);
-        Screen_DetachNode(self + 0x2fb0);
-        Screen_DetachNode(self + 0x39f0);
-        model = self + 0x3A30;
+        *(s32 * *)&((CreditsScreen *)self)->screen.base.task.vtbl = ((s32 *)lbl_1_data_72A60);
+        Screen_DetachNode(&((CreditsScreen *)self)->scene2930);
+        Screen_DetachNode(&((CreditsScreen *)self)->scene2FB0);
+        Screen_DetachNode(((CreditsScreen *)self)->ambientLight);
+        model = (u8 *)((CreditsScreen *)self)->directionalLights;
         for (i = 0; i < 2; i++, model += 0x60) {
             Screen_DetachNode(model);
         }
-        Screen_DetachNode(self + 0x2a30);
-        Screen_DetachNode(self + 0x2cf0);
-        Screen_DetachNode(self + 0x30b0);
-        Screen_DetachNode(self + 0x3370);
-        Screen_DetachNode(self + 0x3460);
-        Screen_DetachNode(self + 0x3820);
-        Screen_DetachNode(self + 0x3730);
-        Screen_DetachNode(self + 0x3910);
+        Screen_DetachNode(&((CreditsScreen *)self)->camera2A30);
+        Screen_DetachNode(&((CreditsScreen *)self)->camera2CF0);
+        Screen_DetachNode(&((CreditsScreen *)self)->camera30B0);
+        Screen_DetachNode(&((CreditsScreen *)self)->node3370);
+        Screen_DetachNode(&((CreditsScreen *)self)->node3460);
+        Screen_DetachNode(&((CreditsScreen *)self)->node3820);
+        Screen_DetachNode(&((CreditsScreen *)self)->node3730);
+        Screen_DetachNode(&((CreditsScreen *)self)->pane);
         for (j = 0, off = 0; j < 60; j++, off += 0xF70) {
             part = self + off;
-            if (part[0x4DA0] != 0) {
-                CreditsScreen_RemoveItem(self, part + 0x3E40);
+            if (part[OFFSET_OF(CreditsScreen, creditsItems[0].unkF60)] != 0) {
+                CreditsScreen_RemoveItem(self, part + OFFSET_OF(CreditsScreen, creditsItems));
             }
-            Screen_DetachNode(self + off + 0x3E40);
-            Screen_DetachNode(self + off + 0x3F80);
+            Screen_DetachNode(self + off + OFFSET_OF(CreditsScreen, creditsItems));
+            Screen_DetachNode(self + off + OFFSET_OF(CreditsScreen, creditsItems[0].node140));
         }
         for (i1 = 0, off1 = 0, none1 = 0; i1 < 60; i1++, off1 += 0xF70) {
             part = self + off1;
-            if (*(D2BBF20 **)(part + 0x3F30) != 0) {
-                delete *(D2BBF20 **)(part + 0x3F30);
+            if (*(D2BBF20 **)(part + OFFSET_OF(CreditsScreen, creditsItems[0].sprite.unkF0)) != 0) {
+                delete *(D2BBF20 **)(part + OFFSET_OF(CreditsScreen, creditsItems[0].sprite.unkF0));
                 part = self + off1;
-                *(D2BBF20 **)(part + 0x3F30) = none1;
+                *(D2BBF20 **)(part + OFFSET_OF(CreditsScreen, creditsItems[0].sprite.unkF0)) = none1;
             }
-            if (*(D2BBF20 **)(part + 0x4BB0) != 0) {
-                delete *(D2BBF20 **)(part + 0x4BB0);
+            if (*(D2BBF20 **)(part + OFFSET_OF(CreditsScreen, creditsItems[0].unkD70)) != 0) {
+                delete *(D2BBF20 **)(part + OFFSET_OF(CreditsScreen, creditsItems[0].unkD70));
                 part = self + off1;
-                *(D2BBF20 **)(part + 0x4BB0) = none1;
+                *(D2BBF20 **)(part + OFFSET_OF(CreditsScreen, creditsItems[0].unkD70)) = none1;
             }
         }
         for (i2 = 0, off2 = 0, none2 = 0; i2 < 150; i2++, off2 += 0x1D0) {
-            if (*(D2BBF20 **)(self + off2 + 0x3EDF0) != 0) {
-                delete *(D2BBF20 **)(self + off2 + 0x3EDF0);
-                *(D2BBF20 **)(self + off2 + 0x3EDF0) = none2;
+            if (*(D2BBF20 **)(self + off2 + OFFSET_OF(CreditsScreen, creditsColoredSprites3ED00[0].sprite.unkF0)) != 0) {
+                delete *(D2BBF20 **)(self + off2 + OFFSET_OF(CreditsScreen, creditsColoredSprites3ED00[0].sprite.unkF0));
+                *(D2BBF20 **)(self + off2 + OFFSET_OF(CreditsScreen, creditsColoredSprites3ED00[0].sprite.unkF0)) = none2;
             }
         }
         for (i3 = 0, off3 = 0, none3 = 0; i3 < 16; i3++, off3 += 0x1D0) {
-            if (*(D2BBF20 **)(self + off3 + 0x4FDD0) != 0) {
-                delete *(D2BBF20 **)(self + off3 + 0x4FDD0);
-                *(D2BBF20 **)(self + off3 + 0x4FDD0) = none3;
+            if (*(D2BBF20 **)(self + off3 + OFFSET_OF(CreditsScreen, creditsColoredSprites4FCE0[0].sprite.unkF0)) != 0) {
+                delete *(D2BBF20 **)(self + off3 + OFFSET_OF(CreditsScreen, creditsColoredSprites4FCE0[0].sprite.unkF0));
+                *(D2BBF20 **)(self + off3 + OFFSET_OF(CreditsScreen, creditsColoredSprites4FCE0[0].sprite.unkF0)) = none3;
             }
         }
         for (i4 = 0, off4 = 0, none4 = 0; i4 < 2; i4++, off4 += 4) {
@@ -941,17 +909,17 @@ extern "C" void *CreditsScreen_Destroy(u8 *self, s32 flag) {
             }
         }
         for (i = 0; i < 1; i++) {
-            if (*(D2BBF20 **)(self + i * 0x130 + 0x3e18) != 0) {
-                if (*(D2BBF20 **)(self + i * 0x130 + 0x3e18) != 0) {
-                    delete *(D2BBF20 **)(self + i * 0x130 + 0x3e18);
-                    *(D2BBF20 **)(self + i * 0x130 + 0x3e18) = 0;
+            if (*(D2BBF20 **)(self + i * 0x130 + OFFSET_OF(CreditsScreen, creditsCuedPictures[264])) != 0) {
+                if (*(D2BBF20 **)(self + i * 0x130 + OFFSET_OF(CreditsScreen, creditsCuedPictures[264])) != 0) {
+                    delete *(D2BBF20 **)(self + i * 0x130 + OFFSET_OF(CreditsScreen, creditsCuedPictures[264]));
+                    *(D2BBF20 **)(self + i * 0x130 + OFFSET_OF(CreditsScreen, creditsCuedPictures[264])) = 0;
                 }
             }
         }
-        if (*(D2BBF20 **)(self + 0x3d08) != 0) {
-            if (*(D2BBF20 **)(self + 0x3d08) != 0) {
-                delete *(D2BBF20 **)(self + 0x3d08);
-                *(D2BBF20 **)(self + 0x3d08) = 0;
+        if (((CreditsScreen *)self)->surf != 0) {
+            if (*(D2BBF20 * *)&((CreditsScreen *)self)->surf != 0) {
+                delete ((D2BBF20 *)((CreditsScreen *)self)->surf);
+                ((CreditsScreen *)self)->surf = 0;
             }
         }
         if (ModelFiles_HasMemory(ModelFiles_Get()) != 0) {
@@ -959,36 +927,36 @@ extern "C" void *CreditsScreen_Destroy(u8 *self, s32 flag) {
         }
         ModelFiles_ReleaseList(ModelFiles_Get(), 3);
         ModelFiles_ReleaseList(ModelFiles_Get(), 7);
-        __destroy_arr(self + 0x59dd0, (void *)Quad_Destroy, 0x100, 3);
-        CreditsShade_Destroy(self + 0x59c90, -1);
-        UniformPainter_Destroy(self + 0x5627c, -1);
-        CreditsModel_Destroy(self + 0x55f10, -1);
-        __destroy_arr(self + 0x556a0, (void *)CreditsModel_Destroy, 0x190, 5);
-        Node_Destroy(self + 0x55640, -1);
-        MenuBatterModel_Destroy(self + 0x533b0, -1);
-        ModelSet_Destroy(self + 0x51a20, -1);
-        CreditsDaylight_Destroy((int)(self + 0x51a04), -1);
-        __destroy_arr(self + 0x4fce0, (void *)CreditsColoredSprite_Destroy, 0x1d0, 0x10);
-        __destroy_arr(self + 0x3ed00, (void *)CreditsColoredSprite_Destroy, 0x1d0, 0x96);
-        __destroy_arr(self + 0x3de70, (void *)Node3D_Destroy, 0xf0, 0xf);
-        __destroy_arr(self + 0x3dc80, (void *)Node3D_Destroy, 0xf0, 2);
-        __destroy_arr(self + 0x3e40, (void *)CreditsItem_Destroy, 0xf70, 0x3c);
-        __destroy_arr(self + 0x3d10, (void *)CreditsCuedPicture_Destroy, 0x130, 1);
-        CreditsPicture_Destroy(self + 0x3c00, -1);
-        Quad_Destroy(self + 0x3b00, -1);
-        __destroy_arr(self + 0x3a30, (void *)DirectionalLight_Destroy, 0x60, 2);
-        AmbientLight_Destroy(self + 0x39f0, -1);
-        Pane_Destroy(self + 0x3910, -1);
-        Node3D_Destroy(self + 0x3820, -1);
-        Node3D_Destroy(self + 0x3730, -1);
-        __destroy_arr(self + 0x3550, (void *)Node3D_Destroy, 0xf0, 2);
-        Node3D_Destroy(self + 0x3460, -1);
-        Node3D_Destroy(self + 0x3370, -1);
-        Camera_Destroy(self + 0x30b0, -1);
-        Scene_Destroy(self + 0x2fb0, -1);
-        Camera_Destroy(self + 0x2cf0, -1);
-        Camera_Destroy(self + 0x2a30, -1);
-        Scene_Destroy(self + 0x2930, -1);
+        __destroy_arr(((CreditsScreen *)self)->quads, (void *)Quad_Destroy, 0x100, 3);
+        CreditsShade_Destroy(&((CreditsScreen *)self)->creditsShade, -1);
+        UniformPainter_Destroy(&((CreditsScreen *)self)->uniformPainter, -1);
+        CreditsModel_Destroy(&((CreditsScreen *)self)->creditsModel, -1);
+        __destroy_arr(((CreditsScreen *)self)->creditsModels, (void *)CreditsModel_Destroy, 0x190, 5);
+        Node_Destroy(&((CreditsScreen *)self)->node55640, -1);
+        MenuBatterModel_Destroy(&((CreditsScreen *)self)->menuBatterModel, -1);
+        ModelSet_Destroy(&((CreditsScreen *)self)->modelSet, -1);
+        CreditsDaylight_Destroy((int)&((CreditsScreen *)self)->creditsDaylight, -1);
+        __destroy_arr(((CreditsScreen *)self)->creditsColoredSprites4FCE0, (void *)CreditsColoredSprite_Destroy, 0x1d0, 0x10);
+        __destroy_arr(((CreditsScreen *)self)->creditsColoredSprites3ED00, (void *)CreditsColoredSprite_Destroy, 0x1d0, 0x96);
+        __destroy_arr(((CreditsScreen *)self)->node3DE70, (void *)Node3D_Destroy, 0xf0, 0xf);
+        __destroy_arr(((CreditsScreen *)self)->node3DC80, (void *)Node3D_Destroy, 0xf0, 2);
+        __destroy_arr(((CreditsScreen *)self)->creditsItems, (void *)CreditsItem_Destroy, 0xf70, 0x3c);
+        __destroy_arr(((CreditsScreen *)self)->creditsCuedPictures, (void *)CreditsCuedPicture_Destroy, 0x130, 1);
+        CreditsPicture_Destroy(((CreditsScreen *)self)->quad + 256, -1);
+        Quad_Destroy(((CreditsScreen *)self)->quad, -1);
+        __destroy_arr(((CreditsScreen *)self)->directionalLights, (void *)DirectionalLight_Destroy, 0x60, 2);
+        AmbientLight_Destroy(((CreditsScreen *)self)->ambientLight, -1);
+        Pane_Destroy(&((CreditsScreen *)self)->pane, -1);
+        Node3D_Destroy(&((CreditsScreen *)self)->node3820, -1);
+        Node3D_Destroy(&((CreditsScreen *)self)->node3730, -1);
+        __destroy_arr(((CreditsScreen *)self)->node3550, (void *)Node3D_Destroy, 0xf0, 2);
+        Node3D_Destroy(&((CreditsScreen *)self)->node3460, -1);
+        Node3D_Destroy(&((CreditsScreen *)self)->node3370, -1);
+        Camera_Destroy(&((CreditsScreen *)self)->camera30B0, -1);
+        Scene_Destroy(&((CreditsScreen *)self)->scene2FB0, -1);
+        Camera_Destroy(&((CreditsScreen *)self)->camera2CF0, -1);
+        Camera_Destroy(&((CreditsScreen *)self)->camera2A30, -1);
+        Scene_Destroy(&((CreditsScreen *)self)->scene2930, -1);
         Screen_Destroy(self, 0);
         if (flag > 0) {
             Memory_Delete(self);
@@ -1026,7 +994,7 @@ extern "C" void CreditsScreen_LoadFiles(CreditsScreen *self) {
     } else {
         self->unk56248 = Random_GetRange(0, 0x1D);
     }
-    if (*(s32 *)((u8 *)self + 0x56248) == 3 || *(s32 *)((u8 *)self + 0x56248) == 9) {
+    if (self->unk56248 == 3 || self->unk56248 == 9) {
         self->unk3ECD7 = 1;
     } else {
         self->unk3ECD7 = 0;
@@ -1035,7 +1003,7 @@ extern "C" void CreditsScreen_LoadFiles(CreditsScreen *self) {
     ModelFiles_CreateMemory(ModelFiles_Get(), 2, 4);
     Model_LoadFiles(ModelFiles_Get(), 3);
     self->unk5569C = CreditsScreen_GetBatterUniform((u8 *)self, Scene_GetPrevious(Scene_GetManager()));
-    ModelFiles_LoadMenuUniform(ModelFiles_Get(), (s32 *)(*(s32 *)((u8 *)self + 0x5569C)), 0);
+    ModelFiles_LoadMenuUniform(ModelFiles_Get(), (s32 *)(self->unk5569C), 0);
     self->unk3ECD8 = 1;
     self->unk3ECD6 = 1;
     self->unk3ECD9 = 1;
@@ -1130,7 +1098,7 @@ extern "C" void CreditsScreen_Update(C2BC744 *self) {
     }
     if (!self->b3ecdb) {
         if ((self->*self->pm2)()) {
-            (self->*self->pm1)((u8 *)self + 0x59c90);
+            (self->*self->pm1)(&((CreditsScreen *)self)->creditsShade);
             if (!self->b3ecd5) {
                 if (Input_IsFinishPressed(0) && self->b3ecd6) CreditsScreen_Skip((u8 *)self);
                 if (self->b3ecd4) CreditsScreen_RunCues((u8 *)self);
@@ -1142,10 +1110,10 @@ extern "C" void CreditsScreen_Update(C2BC744 *self) {
                 Math_SetFourOnes((f32 *)&b);
                 Math_CopyFourFloats(&a, &((Cam2BC744 *)&self->cam)->get(0, 0));
                 Math_CopyFourFloats(&b, &((Cam2BC744 *)&self->cam)->get(2, 0));
-                Quad_SetCornerColor((u8 *)self + 0x3b00, 0, &a);
-                Quad_SetCornerColor((u8 *)self + 0x3b00, 1, &b);
-                Quad_SetCornerColor((u8 *)self + 0x3b00, 2, &a);
-                Quad_SetCornerColor((u8 *)self + 0x3b00, 3, &b);
+                Quad_SetCornerColor(((CreditsScreen *)self)->quad, 0, &a);
+                Quad_SetCornerColor(((CreditsScreen *)self)->quad, 1, &b);
+                Quad_SetCornerColor(((CreditsScreen *)self)->quad, 2, &a);
+                Quad_SetCornerColor(((CreditsScreen *)self)->quad, 3, &b);
                 V2BC744 c, d, e, f, g, h;
                 Math_SetFourOnes((f32 *)&c);
                 Math_SetFourOnes((f32 *)&d);
@@ -1154,10 +1122,10 @@ extern "C" void CreditsScreen_Update(C2BC744 *self) {
                 Math_SetFourOnes((f32 *)&g);
                 Math_SetFourOnes((f32 *)&h);
                 Math_CopyFourFloats(&d, &((Cam2BC744 *)&self->cam)->get(5, 0));
-                ((void (*)(void *, void *))Node_SetColor)((u8 *)self + 0x39f0, &d);
+                ((void (*)(void *, void *))Node_SetColor)(((CreditsScreen *)self)->ambientLight, &d);
                 Math_CopyFourFloats(&e, &((Cam2BC744 *)&self->cam)->get(6, 0));
-                ((void (*)(void *, void *))Node_SetColor)((u8 *)self + 0x3a30, &e);
-                ((void (*)(void *, void *))Node_SetColor)((u8 *)self + 0x3a90, &e);
+                ((void (*)(void *, void *))Node_SetColor)(((CreditsScreen *)self)->directionalLights, &e);
+                ((void (*)(void *, void *))Node_SetColor)(&((CreditsScreen *)self)->directionalLights[1], &e);
                 Math_CopyFourFloats(&c, &((V2BC744 (*)(void *, void *))Math_AddVec4)(&d, &e));
                 CreditsScreen_ClampColor(self, (f32 *)&c);
                 V2BC744 v;
@@ -1195,7 +1163,7 @@ extern "C" void CreditsScreen_Update(C2BC744 *self) {
                     ((void (*)(void *))fn_1_2BED64)(self);
                     if (!self->b3ecd5) CreditsScreen_UpdateBatter((u8 *)self);
                 }
-                if (!self->b5a0eb) ((void (*)(void *, u8 *, u8 *))CreditsScreen_TurnGlobe)(self, (u8 *)self + 0x55f10, (u8 *)self + 0x3460);
+                if (!self->b5a0eb) ((void (*)(void *, u8 *, u8 *))CreditsScreen_TurnGlobe)(self, (u8 *)&((CreditsScreen *)self)->creditsModel, (u8 *)&((CreditsScreen *)self)->node3460);
             }
         }
     }
@@ -1340,20 +1308,20 @@ extern "C" void CreditsDaylight_CalcColor(void *out, C2BCC50 *obj, s32 mode, s32
 
 int CreditsDaylight_GetHour(void *arg0) {
     extern u32 __cvt_fp2unsigned(f32);
-    return __cvt_fp2unsigned(*(f32 *)((char *)arg0 + 0x8) / 3600.0f) % 24;
+    return __cvt_fp2unsigned(((CreditsDaylight *)arg0)->time / 3600.0f) % 24;
 }
 
 extern void *lbl_1_data_72B30[];
 u32 __cvt_fp2unsigned(f32);
 u32 CreditsDaylight_GetDay(void *arg0);
 f32 CreditsDaylight_GetHourOfDay(void *arg0) {
-    f32 t = *(f32 *)((char *)arg0 + 0x8) / 3600.0f;
+    f32 t = ((CreditsDaylight *)arg0)->time / 3600.0f;
     t -= (f32)(CreditsDaylight_GetDay(arg0) * 24);
     return t;
 }
 
 u32 CreditsDaylight_GetDay(void *arg0) {
-    return __cvt_fp2unsigned(*(f32 *)((char *)arg0 + 0x8) / 3600.0f) / 24;
+    return __cvt_fp2unsigned(((CreditsDaylight *)arg0)->time / 3600.0f) / 24;
 }
 void *lbl_1_data_72898[3] = { 0, (void *)0xffffffff, (void *)CreditsScreen_WaitBatter };
 void *lbl_1_data_728A4[3] = { 0, (void *)0xffffffff, (void *)CreditsScreen_KeepShade };
@@ -1731,14 +1699,14 @@ void CreditsDaylight_GetLightDirection(f32 *out, void *arg1, u32 arg2, u32 arg3)
 
 void Node_SetColor(s32);
 void CreditsScreen_SetItemColor(s32 arg0) {
-    Node_SetColor(arg0 + 0x160);
+    Node_SetColor(arg0 + OFFSET_OF(CreditsScreen, screen.camera.camera[16]));
 }
 
 s32 CreditsDaylight_Advance(f32 *p)
 {
     s32 r = 0;
-    p[2] = p[2] + p[1];
-    if (p[3] <= p[2] && ((u8 *)p)[0x10] != 0) {
+    ((CreditsDaylight *)p)->time = ((CreditsDaylight *)p)->time + ((CreditsDaylight *)p)->speed;
+    if (((CreditsDaylight *)p)->unkC <= ((CreditsDaylight *)p)->time && ((CreditsDaylight *)p)->unk10 != 0) {
         r = 1;
     }
     return r;
@@ -1746,7 +1714,7 @@ s32 CreditsDaylight_Advance(f32 *p)
 
 void CreditsDaylight_StopAtTarget(f32 *p)
 {
-    p[2] = p[3];
+    ((CreditsDaylight *)p)->time = ((CreditsDaylight *)p)->unkC;
 }
 
 void CreditsDaylight_BlendVectors(void *dst, void *b, f32 t, void *a)
@@ -1804,7 +1772,7 @@ void CreditsScreen_Skip(u8 *p)
     CreditsScreen *self = (CreditsScreen *)p;
     self->unk3ECD4 = 0;
     self->unk3ECD5 = 1;
-    *(Unk6F388 *)((u8 *)self + 0x5A104) = *(Unk6F388 *)((s32 *)lbl_1_data_729A0);
+    *(Unk6F388 *)&self->obj5A104[0] = *(Unk6F388 *)((s32 *)lbl_1_data_729A0);
     self->unk5625C = 2;
     if (self->unk5624C != 5) {
         self->unk5624C = 3;
@@ -1815,8 +1783,8 @@ void fn_1_2BDF98(void *arg0) {}
 
 int CreditsScreen_WaitBatter(u8 *p)
 {
-    if (Model_IsFaceSet(p + 0x533B0) != 0 && Model_IsUniformSet(p + 0x533B0) != 0) {
-        *(Unk6F388 *)(p + 0x5A104) = *(Unk6F388 *)((u8 *)lbl_1_data_729AC);
+    if (Model_IsFaceSet(&((CreditsScreen *)p)->menuBatterModel) != 0 && Model_IsUniformSet(p + OFFSET_OF(CreditsScreen, menuBatterModel)) != 0) {
+        *(Unk6F388 *)&((CreditsScreen *)p)->obj5A104[0] = *(Unk6F388 *)((u8 *)lbl_1_data_729AC);
     }
     return 0;
 }
@@ -1828,20 +1796,20 @@ extern "C" int CreditsScreen_StartShow(CreditsScreen *self)
     u32 i;
 
     LoadingSign_Show(0);
-    ((VObj2B485C *)((u8 *)self + 0x3C00))->vf10(1);
-    Node_SetAlpha((u8 *)self + 0x3C00, 0.0f);
+    ((VObj2B485C *)((u8 *)self + OFFSET_OF(CreditsScreen, quad[256])))->vf10(1);
+    Node_SetAlpha(self->quad + 256, 0.0f);
     for (i = 0; i < 4; i++) {
         f32 color[4] __attribute__((aligned(16)));
-        Quad_SetCornerColor((u8 *)self + 0x59C90, i, Math_SetFourFloats(color, 0.0f, 0.0f, 0.0f, 1.0f));
+        Quad_SetCornerColor(&self->creditsShade, i, Math_SetFourFloats(color, 0.0f, 0.0f, 0.0f, 1.0f));
     }
     if (self->unk3ECD8 != 0) {
-        ((VObj2B485C *)((u8 *)self + 0x533B0))->vf10(1);
+        ((VObj2B485C *)((u8 *)self + OFFSET_OF(CreditsScreen, menuBatterModel)))->vf10(1);
     }
-    ((VObj2B485C *)((u8 *)self + 0x59ED0))->vf10(1);
-    ((VObj2B485C *)((u8 *)self + 0x59FD0))->vf10(1);
-    ((VObj2B485C *)((u8 *)self + 0x55F10))->vf10(1);
+    ((VObj2B485C *)((u8 *)self + OFFSET_OF(CreditsScreen, quads[256])))->vf10(1);
+    ((VObj2B485C *)((u8 *)self + OFFSET_OF(CreditsScreen, quads[512])))->vf10(1);
+    ((VObj2B485C *)((u8 *)self + OFFSET_OF(CreditsScreen, creditsModel)))->vf10(1);
     self->unk3ECF0 = 0.0f;
-    *(Unk6F388 *)((u8 *)self + 0x5A104) = *(Unk6F388 *)((u8 *)lbl_1_data_729B8);
+    *(Unk6F388 *)&self->obj5A104[0] = *(Unk6F388 *)((u8 *)lbl_1_data_729B8);
     self->unk3ECD4 = 1;
     return 1;
 }
@@ -1851,24 +1819,24 @@ extern void Quad_SetCornerColor(void *, s32, void *);
 extern void *lbl_1_data_729E8[];
 int CreditsScreen_FadeInTitle(u8 *p)
 {
-    *(f32 *)(p + 0x3ECF0) += 0.025f;
-    if (*(f32 *)(p + 0x3ECF0) >= 1.0f) {
-        *(f32 *)(p + 0x3ECF0) = 0.0f;
-        Node_SetAlpha(p + 0x3C00, 1.0f);
-        *(Unk6F388 *)(p + 0x5A104) = *(Unk6F388 *)((u8 *)lbl_1_data_729C4);
+    *(f32 *)(p + OFFSET_OF(CreditsScreen, unk3ECF0)) += 0.025f;
+    if (*(f32 *)(p + OFFSET_OF(CreditsScreen, unk3ECF0)) >= 1.0f) {
+        *(f32 *)(p + OFFSET_OF(CreditsScreen, unk3ECF0)) = 0.0f;
+        Node_SetAlpha(((CreditsScreen *)p)->quad + 256, 1.0f);
+        *(Unk6F388 *)&((CreditsScreen *)p)->obj5A104[0] = *(Unk6F388 *)((u8 *)lbl_1_data_729C4);
     } else {
-        Node_SetAlpha(p + 0x3C00, *(f32 *)(p + 0x3ECF0));
+        Node_SetAlpha(((CreditsScreen *)p)->quad + 256, *(f32 *)(p + OFFSET_OF(CreditsScreen, unk3ECF0)));
     }
     return 1;
 }
 
 int CreditsScreen_HoldTitle(u8 *p)
 {
-    *(f32 *)(p + 0x3ECF0) += 1.0f;
-    Node_SetAlpha(p + 0x3C00, 1.0f);
-    if (*(f32 *)(p + 0x3ECF0) > 0.0f) {
-        *(f32 *)(p + 0x3ECF0) = 0.0f;
-        *(Unk6F388 *)(p + 0x5A104) = *(Unk6F388 *)((u8 *)lbl_1_data_729D0);
+    *(f32 *)(p + OFFSET_OF(CreditsScreen, unk3ECF0)) += 1.0f;
+    Node_SetAlpha(((CreditsScreen *)p)->quad + 256, 1.0f);
+    if (*(f32 *)(p + OFFSET_OF(CreditsScreen, unk3ECF0)) > 0.0f) {
+        *(f32 *)(p + OFFSET_OF(CreditsScreen, unk3ECF0)) = 0.0f;
+        *(Unk6F388 *)&((CreditsScreen *)p)->obj5A104[0] = *(Unk6F388 *)((u8 *)lbl_1_data_729D0);
     }
     return 1;
 }
@@ -1880,19 +1848,19 @@ int CreditsScreen_HoldBlack(u8 *p)
     f32 v[4] __attribute__((aligned(16)));
     f32 w[4] __attribute__((aligned(16)));
 
-    *(f32 *)(p + 0x3ECF0) += 0.05f;
-    if (*(f32 *)(p + 0x3ECF0) > 1.0f) {
-        *(f32 *)(p + 0x3ECF0) = 1.0f;
+    ((CreditsScreen *)p)->unk3ECF0 += 0.05f;
+    if (((CreditsScreen *)p)->unk3ECF0 > 1.0f) {
+        ((CreditsScreen *)p)->unk3ECF0 = 1.0f;
     }
     for (i = 0; i < 4; i++) {
-        Quad_SetCornerColor(p + 0x59C90, i, Math_SetFourFloats(v, 0.0f, 0.0f, 0.0f, 1.0f));
+        Quad_SetCornerColor(&((CreditsScreen *)p)->creditsShade, i, Math_SetFourFloats(v, 0.0f, 0.0f, 0.0f, 1.0f));
     }
-    if (*(f32 *)(p + 0x3ECF0) >= 1.0f) {
+    if (((CreditsScreen *)p)->unk3ECF0 >= 1.0f) {
         for (i = 0; i < 4; i++) {
-            Quad_SetCornerColor(p + 0x59C90, i, Math_SetFourFloats(w, 0.0f, 0.0f, 0.0f, 1.0f));
+            Quad_SetCornerColor(&((CreditsScreen *)p)->creditsShade, i, Math_SetFourFloats(w, 0.0f, 0.0f, 0.0f, 1.0f));
         }
-        *(f32 *)(p + 0x3ECF0) = 0.0f;
-        *(Unk6F388 *)(p + 0x5A104) = *(Unk6F388 *)((u8 *)lbl_1_data_729DC);
+        ((CreditsScreen *)p)->unk3ECF0 = 0.0f;
+        *(Unk6F388 *)&((CreditsScreen *)p)->obj5A104[0] = *(Unk6F388 *)((u8 *)lbl_1_data_729DC);
     }
     return 1;
 }
@@ -1902,13 +1870,13 @@ int CreditsScreen_HoldBlackAgain(u8 *p)
     u32 i;
     f32 v[4] __attribute__((aligned(16)));
 
-    *(f32 *)(p + 0x3ECF0) += 0.05f;
+    ((CreditsScreen *)p)->unk3ECF0 += 0.05f;
     for (i = 0; i < 4; i++) {
-        Quad_SetCornerColor(p + 0x59C90, i, Math_SetFourFloats(v, 0.0f, 0.0f, 0.0f, 1.0f));
+        Quad_SetCornerColor(&((CreditsScreen *)p)->creditsShade, i, Math_SetFourFloats(v, 0.0f, 0.0f, 0.0f, 1.0f));
     }
-    if (*(f32 *)(p + 0x3ECF0) >= 1.0f) {
-        *(f32 *)(p + 0x3ECF0) = 1.0f;
-        *(Unk6F388 *)(p + 0x5A104) = *(Unk6F388 *)((u8 *)lbl_1_data_729E8);
+    if (((CreditsScreen *)p)->unk3ECF0 >= 1.0f) {
+        ((CreditsScreen *)p)->unk3ECF0 = 1.0f;
+        *(Unk6F388 *)&((CreditsScreen *)p)->obj5A104[0] = *(Unk6F388 *)((u8 *)lbl_1_data_729E8);
     }
     return 1;
 }
@@ -1922,20 +1890,20 @@ extern "C" int CreditsScreen_FadeInScene(u8 *p)
     f32 v[4] __attribute__((aligned(16)));
     f32 w[4] __attribute__((aligned(16)));
 
-    *(f32 *)(p + 0x3ECF0) -= 0.02f;
-    if (*(f32 *)(p + 0x3ECF0) < 0.0f) {
-        *(f32 *)(p + 0x3ECF0) = 0.0f;
+    ((CreditsScreen *)p)->unk3ECF0 -= 0.02f;
+    if (((CreditsScreen *)p)->unk3ECF0 < 0.0f) {
+        ((CreditsScreen *)p)->unk3ECF0 = 0.0f;
     }
     for (i = 0; i < 4; i++) {
-        Quad_SetCornerColor(p + 0x59C90, i, Math_SetFourFloats(v, 0.0f, 0.0f, 0.0f, *(f32 *)(p + 0x3ECF0)));
+        Quad_SetCornerColor(&((CreditsScreen *)p)->creditsShade, i, Math_SetFourFloats(v, 0.0f, 0.0f, 0.0f, ((CreditsScreen *)p)->unk3ECF0));
     }
-    if (*(f32 *)(p + 0x3ECF0) <= 0.0f) {
+    if (((CreditsScreen *)p)->unk3ECF0 <= 0.0f) {
         for (j = 0; j < 4; j++) {
-            Quad_SetCornerColor(p + 0x59C90, j, Math_SetFourFloats(w, 1.0f, 1.0f, 1.0f, 0.0f));
+            Quad_SetCornerColor(&((CreditsScreen *)p)->creditsShade, j, Math_SetFourFloats(w, 1.0f, 1.0f, 1.0f, 0.0f));
         }
-        *(f32 *)(p + 0x3ECF0) = 0.0f;
-        ((VDelObj *)(p + 0x59C90))->vf10(0);
-        *(Unk6F388 *)(p + 0x5A104) = *(Unk6F388 *)((u8 *)lbl_1_data_729F4);
+        ((CreditsScreen *)p)->unk3ECF0 = 0.0f;
+        ((VDelObj *)(p + OFFSET_OF(CreditsScreen, creditsShade)))->vf10(0);
+        *(Unk6F388 *)&((CreditsScreen *)p)->obj5A104[0] = *(Unk6F388 *)((u8 *)lbl_1_data_729F4);
     }
     return 1;
 }
@@ -1944,10 +1912,10 @@ extern "C" int CreditsScreen_FadeInScene(u8 *p)
 extern void *lbl_1_data_72A00[];
 int CreditsScreen_HoldTitleOverScene(u8 *p)
 {
-    *(f32 *)(p + 0x3ECF0) += 1.0f;
-    if (*(f32 *)(p + 0x3ECF0) > 0.0f) {
-        *(f32 *)(p + 0x3ECF0) = 1.0f;
-        *(Unk6F388 *)(p + 0x5A104) = *(Unk6F388 *)((u8 *)lbl_1_data_72A00);
+    ((CreditsScreen *)p)->unk3ECF0 += 1.0f;
+    if (((CreditsScreen *)p)->unk3ECF0 > 0.0f) {
+        ((CreditsScreen *)p)->unk3ECF0 = 1.0f;
+        *(Unk6F388 *)&((CreditsScreen *)p)->obj5A104[0] = *(Unk6F388 *)((u8 *)lbl_1_data_72A00);
     }
     return 1;
 }
@@ -1955,12 +1923,12 @@ int CreditsScreen_HoldTitleOverScene(u8 *p)
 #pragma cplusplus on
 extern "C" int CreditsScreen_FadeOutTitle(u8 *p)
 {
-    *(f32 *)(p + 0x3ECF0) -= 0.01f;
-    Node_SetAlpha(p + 0x3C00, *(f32 *)(p + 0x3ECF0));
-    if (*(f32 *)(p + 0x3ECF0) <= 0.0f) {
-        ((VDelObj *)(p + 0x3C00))->vf10(0);
-        *(f32 *)(p + 0x3ECF0) = 0.0f;
-        *(Unk6F388 *)(p + 0x5A104) = *(Unk6F388 *)((u8 *)lbl_1_data_72A0C);
+    *(f32 *)(p + OFFSET_OF(CreditsScreen, unk3ECF0)) -= 0.01f;
+    Node_SetAlpha(((CreditsScreen *)p)->quad + 256, *(f32 *)(p + OFFSET_OF(CreditsScreen, unk3ECF0)));
+    if (*(f32 *)(p + OFFSET_OF(CreditsScreen, unk3ECF0)) <= 0.0f) {
+        ((VDelObj *)(p + OFFSET_OF(CreditsScreen, quad[256])))->vf10(0);
+        *(f32 *)(p + OFFSET_OF(CreditsScreen, unk3ECF0)) = 0.0f;
+        *(Unk6F388 *)&((CreditsScreen *)p)->obj5A104[0] = *(Unk6F388 *)((u8 *)lbl_1_data_72A0C);
     }
     return 1;
 }
@@ -1977,12 +1945,12 @@ extern "C" int CreditsScreen_StartFadeOut(u8 *p)
     s32 i;
     f32 v[4] __attribute__((aligned(16)));
 
-    *(f32 *)(p + 0x3ECF0) = 0.0f;
+    ((CreditsScreen *)p)->unk3ECF0 = 0.0f;
     for (i = 0; i < 4; i++) {
-        Quad_SetCornerColor(p + 0x59DD0, i, Math_SetFourFloats(v, 0.0f, 0.0f, 0.0f, 0.0f));
+        Quad_SetCornerColor(((CreditsScreen *)p)->quads, i, Math_SetFourFloats(v, 0.0f, 0.0f, 0.0f, 0.0f));
     }
-    *(Unk6F388 *)(p + 0x5A104) = *(Unk6F388 *)((u8 *)lbl_1_data_72A18);
-    ((VDelObj *)(p + 0x59DD0))->vf10(1);
+    *(Unk6F388 *)&((CreditsScreen *)p)->obj5A104[0] = *(Unk6F388 *)((u8 *)lbl_1_data_72A18);
+    ((VDelObj *)(p + OFFSET_OF(CreditsScreen, quads)))->vf10(1);
     return 1;
 }
 const f32 lbl_1_rodata_2407C[1] = { 0.005f };
@@ -1992,8 +1960,8 @@ extern "C" int CreditsScreen_FadeOut(u8 *p)
     s32 i;
     f32 v[4] __attribute__((aligned(16)));
 
-    *(f32 *)(p + 0x3ECF0) += lbl_1_rodata_24020[0];
-    Math_SetFourFloats(v, 0.0f, 0.0f, 0.0f, *(f32 *)(p + 0x3ECF0));
+    ((CreditsScreen *)p)->unk3ECF0 += lbl_1_rodata_24020[0];
+    Math_SetFourFloats(v, 0.0f, 0.0f, 0.0f, ((CreditsScreen *)p)->unk3ECF0);
     if (v[3] > 1.0f) {
         v[3] = 1.0f;
     }
@@ -2001,11 +1969,11 @@ extern "C" int CreditsScreen_FadeOut(u8 *p)
         v[3] = 0.0f;
     }
     for (i = 0; i < 4; i++) {
-        Quad_SetCornerColor(p + 0x59DD0, i, v);
+        Quad_SetCornerColor(((CreditsScreen *)p)->quads, i, v);
     }
-    if (*(f32 *)(p + 0x3ECF0) >= 1.6f) {
-        *(Unk6F388 *)(p + 0x5A104) = *(Unk6F388 *)((u8 *)lbl_1_data_72A24);
-    } else if (*(f32 *)(p + 0x3ECF0) >= 1.0f) {
+    if (((CreditsScreen *)p)->unk3ECF0 >= 1.6f) {
+        *(Unk6F388 *)&((CreditsScreen *)p)->obj5A104[0] = *(Unk6F388 *)((u8 *)lbl_1_data_72A24);
+    } else if (((CreditsScreen *)p)->unk3ECF0 >= 1.0f) {
         Sound_PlayEffect(Engine_GetSound(), 0x40f);
     }
     return 1;
@@ -2017,8 +1985,8 @@ int CreditsScreen_StartLeaving(u8 *p)
 {
     LoadingSign_Show(1);
     Sound_LoadGroup(Engine_GetSound(), 1);
-    *(f32 *)(p + 0x3ECF0) = 0.0f;
-    *(Unk6F388 *)(p + 0x5A104) = *(Unk6F388 *)((u8 *)lbl_1_data_72A30);
+    ((CreditsScreen *)p)->unk3ECF0 = 0.0f;
+    *(Unk6F388 *)&((CreditsScreen *)p)->obj5A104[0] = *(Unk6F388 *)((u8 *)lbl_1_data_72A30);
     LoadingSign_Show(1);
     VIEnableDimming(1);
     return 1;
@@ -2028,8 +1996,8 @@ extern void *lbl_1_data_72A3C[];
 #pragma cplusplus on
 extern "C" int CreditsScreen_WaitLeaving(ObjA8F60 *self)
 {
-    *(f32 *)((u8 *)self + 0x3ECF0) += 1.0f;
-    if (*(f32 *)((u8 *)self + 0x3ECF0) > 60.0f) {
+    ((CreditsScreen *)self)->unk3ECF0 += 1.0f;
+    if (((CreditsScreen *)self)->unk3ECF0 > 60.0f) {
         if (Sound_IsLoading(Engine_GetSound()) == 0) {
             switch (Scene_GetPrevious(Scene_GetManager())) {
             case 0x197:
@@ -2044,7 +2012,7 @@ extern "C" int CreditsScreen_WaitLeaving(ObjA8F60 *self)
                 Sound_PlayMusic(Engine_GetSound(), 0x3C01, 0);
                 break;
             }
-            *(Unk6F388 *)((u8 *)self + 0x5A104) = *(Unk6F388 *)((u8 *)lbl_1_data_72A3C);
+            *(Unk6F388 *)&((CreditsScreen *)self)->obj5A104[0] = *(Unk6F388 *)((u8 *)lbl_1_data_72A3C);
             Screen_SetState((u8 *)self, 7);
         }
     }
@@ -2063,8 +2031,8 @@ extern "C" void CreditsScreen_StartShadeFade(u8 *arg0, u8 *arg1)
 {
     *(f32 *)(arg1 + 0x100) = 0.0f;
     Math_CopyFourFloats(arg1 + 0x120, arg1 + 0x110);
-    ((VDelObj *)(arg0 + 0x59C90))->vf10(1);
-    *(Unk6F388 *)(arg0 + 0x5A0F8) = *(Unk6F388 *)((u8 *)lbl_1_data_72A48);
+    ((VDelObj *)(arg0 + OFFSET_OF(CreditsScreen, creditsShade)))->vf10(1);
+    *(Unk6F388 *)&((CreditsScreen *)arg0)->obj5A0F8[0] = *(Unk6F388 *)((u8 *)lbl_1_data_72A48);
 }
 
 extern "C" void CreditsScreen_ClampColor(void *, f32 *);
@@ -2090,11 +2058,11 @@ extern "C" void CreditsScreen_FadeShade(u8 *arg0, u8 *arg1)
     Math_CopyFourFloats(arg1 + 0x110, color);
     if (*(f32 *)(arg1 + 0x100) >= 1.0f) {
         if (Math_AreVec4Equal(arg1 + 0x130, Math_SetFourFloats(zero, 0.0f, 0.0f, 0.0f, 0.0f))) {
-            ((VDelObj *)(arg0 + 0x59C90))->vf10(0);
+            ((VDelObj *)(arg0 + OFFSET_OF(CreditsScreen, creditsShade)))->vf10(0);
             Math_CopyFourFloats(arg1 + 0x110, Math_SetFourFloats(clear, 0.0f, 0.0f, 0.0f, 0.0f));
         }
         *(f32 *)(arg1 + 0x100) = 1.0f;
-        *(Unk6F388 *)(arg0 + 0x5A0F8) = *(Unk6F388 *)((u8 *)lbl_1_data_72A54);
+        *(Unk6F388 *)&((CreditsScreen *)arg0)->obj5A0F8[0] = *(Unk6F388 *)((u8 *)lbl_1_data_72A54);
     }
 }
 #pragma cplusplus reset
@@ -2119,10 +2087,10 @@ void fn_1_2BED64(void) {}
 
 u8 *CreditsScreen_FindFreeModel(u8 *arg0)
 {
-    u8 *p = arg0 + 0x556A0;
+    u8 *p = (u8 *)((CreditsScreen *)arg0)->creditsModels;
     s32 i;
     for (i = 0; i < 5; i++) {
-        if (p[0x185] == 0) {
+        if (((CreditsModel *)p)->unk185 == 0) {
             return p;
         }
         p += 0x190;
@@ -2136,36 +2104,36 @@ void CreditsScreen_StartBatterMotion(u8 *arg0, int arg1, float arg2);
 void CreditsScreen_UpdateBatter(u8 *arg0) {
     CreditsScreen *self = (CreditsScreen *)arg0;
     if (Anim_Advance(self->unk55680, 1, 0, 2, self->unk55694) != 0) {
-        s32 *state = (s32 *)((u8 *)self + 0x56274);
+        s32 *state = (s32 *)&self->unk56274;
         if (state[1] != 5) {
             state[0] = state[1];
             state[1] = 5;
         }
         switch (self->unk56274) {
         case 0:
-            *(f32 *)((u8 *)self + 0x55694) = 0.0f;
+            self->unk55694 = 0.0f;
             break;
         case 1:
-            *(f32 *)((u8 *)self + 0x55694) = lbl_1_rodata_23FCC[0];
+            self->unk55694 = lbl_1_rodata_23FCC[0];
             CreditsScreen_StartBatterMotion((u8 *)self, 0, self->unk55694);
             break;
         case 2:
-            *(f32 *)((u8 *)self + 0x55694) = lbl_1_rodata_23FCC[0];
+            self->unk55694 = lbl_1_rodata_23FCC[0];
             CreditsScreen_StartBatterMotion((u8 *)self, 1, self->unk55694);
             self->unk56278 = 3;
             break;
         case 3:
-            *(f32 *)((u8 *)self + 0x55694) = lbl_1_rodata_23FCC[0];
+            self->unk55694 = lbl_1_rodata_23FCC[0];
             CreditsScreen_StartBatterMotion((u8 *)self, 2, self->unk55694);
             self->unk56278 = 4;
             break;
         case 4:
-            *(f32 *)((u8 *)self + 0x55694) = lbl_1_rodata_23FCC[0];
+            self->unk55694 = lbl_1_rodata_23FCC[0];
             CreditsScreen_StartBatterMotion((u8 *)self, 3, self->unk55694);
             break;
         }
     }
-    Anim_UpdateBlend(*(void **)((u8 *)self + 0x55680), 0);
+    Anim_UpdateBlend(self->unk55680, 0);
 }
 #pragma dont_inline reset
 #pragma cplusplus on

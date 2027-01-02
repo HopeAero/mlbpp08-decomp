@@ -3728,15 +3728,19 @@ void PlayerNumberList_RemoveAt(void *arg0, s32 arg1) {
 }
 
 void PlayerNumberListIter_Set(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    *(s32 *)&((PlayerNumberList *)arg0)->vtable = arg1;
+    ((PlayerNumberList *)arg0)->unk4 = arg2;
 }
+
+typedef struct PlayerNumberListIter {
+    /* 00 */ int index;
+} PlayerNumberListIter;
 
 #pragma scheduling off
 #pragma dont_inline on
 void *PlayerNumberListIter_Copy(void *arg0, void *arg1)
 {
-    *(D7CF0_Pair *)arg0 = *(D7CF0_Pair *)arg1;
+    *(D7CF0_Pair *)&((PlayerNumberList *)arg0)->vtable = *(D7CF0_Pair *)&((PlayerNumberListIter *)arg1)->index;
     return arg0;
 }
 #pragma dont_inline reset
@@ -3764,7 +3768,7 @@ void PlayerNumberList_Erase(void *arg0, void *arg1, void *arg2) {
 
 #pragma scheduling reset
 
-int PlayerNumberListIter_GetIndex(int* arg0) { return *arg0; }
+int PlayerNumberListIter_GetIndex(int* arg0) { return ((PlayerNumberListIter *)arg0)->index; }
 
 void *PlayerNumberList_GetSlot(void *arg0, s32 arg1) {
     return PlayerNumberList_FindByte(arg0, arg1);
@@ -4359,8 +4363,8 @@ s32 Life_IsImportantInTeam(u16 arg0) {
 int PlayerNumberList_DropLastBlock(void *);
 int PlayerNumberList_RemoveLast(void *arg0) {
     s32 *p = (s32 *)arg0;
-    p[1]--;
-    if (--p[3] < 0) {
+    ((PlayerNumberList *)p)->unk4--;
+    if (--((PlayerNumberList *)p)->unkC < 0) {
         PlayerNumberList_DropLastBlock(arg0);
     }
     return 1;
@@ -4373,8 +4377,8 @@ struct V4B9854 {
     V4B9854 *prev;
 };
 extern "C" int PlayerNumberList_DropLastBlock(void *arg0) {
-    V4B9854 *node = M2C_FIELD(arg0, V4B9854 **, 0x18);
-    if ((void *)node == (char *)arg0 + 0x10) {
+    V4B9854 *node = ((V4B9854 *)((PlayerNumberList *)arg0)->unk18);
+    if ((void *)node == ((PlayerNumberList *)arg0)->obj10) {
         return 0;
     }
     node->prev->next = node->next;

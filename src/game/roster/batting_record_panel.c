@@ -1,5 +1,6 @@
 /* BattingRecord, PitchingRecord and MatchStat. Code from 0xB0708 to 0xB1630 of ovl_main. */
 #include "common.h"
+#include "game/roster/batting_record_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"

@@ -21,6 +21,8 @@
 #include "game/roster/player_card.h"
 #include "game/season/player_generator.h"
 #include "game/stadium/particle_emitter.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
 
 extern u8 *gGameState;
 
@@ -56,7 +58,8 @@ void *MilestonePanel_New(void *arg0, void *arg1) {
 }
 
 typedef struct MilestonePanel {
-    /* 0000 */ u8 pad0[0x38];
+    /* 000 */ void *unk0;
+    u8 pad4[0x34];
     /* 0038 */ void *unk38;
     /* 003C */ u8 unk3C;
     /* 003D */ u8 unk3D;
@@ -75,18 +78,18 @@ typedef struct MilestonePanel {
     /* 005D */ u8 pad5D[0x3];
     /* 0060 */ u8 obj60[0xE0];
     /* 0140 */ u8 obj140[0xE0];
-    /* 0220 */ void *unk220;
+    /* 0220 */ void *images;
     /* 0224 */ u8 pad224[0xC];
-    /* 0230 */ u8 obj230[0x100];
-    /* 0330 */ void *unk330;
-    /* 0334 */ void *unk334;
-    /* 0338 */ void *unk338;
-    /* 033C */ u8 obj33C[0x4];
+    /* 0230 */ u8 picture[0x100];
+    /* 0330 */ void *pictureGroup;
+    /* 0334 */ void *numberText1;
+    /* 0338 */ void *numberText2;
+    /* 033C */ u8 slideGroup[0x4];
 } MilestonePanel;
 /* Prepares the empty panel of the milestones. */
 void *MilestonePanel_Create(void *arg0, void *arg1) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = lbl_1_data_DE30;
+    ((MilestonePanel *)arg0)->unk0 = lbl_1_data_DE30;
     ((MilestonePanel *)arg0)->unk38 = arg1;
     ((MilestonePanel *)arg0)->unk3C = 1;
     ((MilestonePanel *)arg0)->unk3D = 1;
@@ -101,12 +104,12 @@ void *MilestonePanel_Create(void *arg0, void *arg1) {
     ((MilestonePanel *)arg0)->unk5C = 0;
     Pane_Create(((MilestonePanel *)arg0)->obj60);
     Pane_Create(((MilestonePanel *)arg0)->obj140);
-    *(s32 *)((u8 *)&((MilestonePanel *)arg0)->unk220) = 0;
-    Picture_Create(((MilestonePanel *)arg0)->obj230);
-    *(s32 *)((u8 *)&((MilestonePanel *)arg0)->unk330) = 0;
-    *(s32 *)((u8 *)&((MilestonePanel *)arg0)->unk334) = 0;
-    *(s32 *)((u8 *)&((MilestonePanel *)arg0)->unk338) = 0;
-    SlideGroup_Create(((MilestonePanel *)arg0)->obj33C);
+    *(s32 *)&((MilestonePanel *)arg0)->images = 0;
+    Picture_Create(((MilestonePanel *)arg0)->picture);
+    *(s32 *)&((MilestonePanel *)arg0)->pictureGroup = 0;
+    *(s32 *)&((MilestonePanel *)arg0)->numberText1 = 0;
+    *(s32 *)&((MilestonePanel *)arg0)->numberText2 = 0;
+    SlideGroup_Create(((MilestonePanel *)arg0)->slideGroup);
     return arg0;
 }
 
@@ -115,24 +118,24 @@ void *MilestonePanel_Create(void *arg0, void *arg1) {
 extern "C" void *MilestonePanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         u8 *p = (u8 *)arg0;
-        VCallObj89274 *a = ((VCallObj89274 *)((MilestonePanel *)p)->unk220);
+        VCallObj89274 *a = ((VCallObj89274 *)((MilestonePanel *)p)->images);
         *(void **)arg0 = lbl_1_data_DE30;
         if (a != 0) {
             if (a != 0) a->vf08(1);
-            ((MilestonePanel *)p)->unk220 = 0;
+            ((MilestonePanel *)p)->images = 0;
         }
-        VCallObj89274 *b = ((VCallObj89274 *)((MilestonePanel *)p)->unk334);
+        VCallObj89274 *b = ((VCallObj89274 *)((MilestonePanel *)p)->numberText1);
         if (b != 0) {
             if (b != 0) b->vf08(1);
-            ((MilestonePanel *)p)->unk334 = 0;
+            ((MilestonePanel *)p)->numberText1 = 0;
         }
-        VCallObj89274 *c = ((VCallObj89274 *)((MilestonePanel *)p)->unk338);
+        VCallObj89274 *c = ((VCallObj89274 *)((MilestonePanel *)p)->numberText2);
         if (c != 0) {
             if (c != 0) c->vf08(1);
-            ((MilestonePanel *)p)->unk338 = 0;
+            ((MilestonePanel *)p)->numberText2 = 0;
         }
-        SlideGroup_Destroy(((MilestonePanel *)p)->obj33C, -1);
-        Picture_Destroy(((MilestonePanel *)p)->obj230, -1);
+        SlideGroup_Destroy(((MilestonePanel *)p)->slideGroup, -1);
+        Picture_Destroy(((MilestonePanel *)p)->picture, -1);
         Pane_Destroy(((MilestonePanel *)p)->obj140, -1);
         Pane_Destroy(((MilestonePanel *)p)->obj60, -1);
         UpdateTask_Destroy(arg0, 0);
@@ -206,7 +209,7 @@ static inline u8 Changed_B1994(u8 *self, u8 **px, u8 **py) {
     *py = 0;
     g = *(u8 *const *)&gMatch;
 
-    if (*(u16 *)(*(u8 **)(g + 0x20000 - 0x6054) + 4) == 0 || (g[0x1A] == 0 && g[0x1B] == 0)) {
+    if (((PitchingLine *)((MatchState *)g)->fielder[0].record)->pitches == 0 || (((MatchState *)g)->strikes == 0 && ((MatchState *)g)->balls == 0)) {
         u8 *p = gMatch + 0x20000;
         u8 *q = *(u8 **)(p - 0x6110);
         *px = *(u8 **)(p - 0x60F0);
@@ -216,7 +219,7 @@ static inline u8 Changed_B1994(u8 *self, u8 **px, u8 **py) {
                 changed = 1;
                 *py = 0;
             }
-        } else if ((*(u8 **)(g + 0x20000 - 0x610C))[4] == 0) {
+        } else if ((((MatchState *)g)->teams[1])[4] == 0) {
             if (lbl_1_bss_7900 != *px || lbl_1_bss_7904 != *py) {
                 if (*(s32 *)(self + 0x48) != *(s32 *)(self + 0x40) || *(u16 *)(self + 0x4C) != *(u16 *)(self + 0x46)) {
                     changed = 1;
@@ -242,7 +245,7 @@ extern "C" void MilestonePanel_UpdateHidden(void *self_) {
         MilestonePanel_UpdatePlace(self);
         ((s32 (*)(s32))MilestonePanel_RefreshPicture)((s32)(self));
         SlideGroup_Add(self + 0x33C, self + 0x60);
-        mode = gAtBat[0x375D8];
+        mode = ((AtBatState *)gAtBat)->view;
         if (mode == 2 || mode == 1 || self[0x54] == 0) {
             SlideGroup_StartAll(self + 0x33C, 1, 3, 0, 5);
         } else {
@@ -259,7 +262,7 @@ extern "C" void MilestonePanel_UpdateHidden(void *self_) {
     kind = *(s32 *)(self + 0x48) = *(s32 *)(self + 0x40);
     *(u16 *)(self + 0x4C) = *(u16 *)(self + 0x46);
     h = gMatch;
-    if (h[0x22] == 1 && gGameState[0xE] != 2 && h[0x4E] == 0 && kind != 0x17) {
+    if (((MatchState *)h)->menuTeam == 1 && ((GameState *)gGameState)->players != 2 && ((MatchState *)h)->cpuSubKind == 0 && kind != 0x17) {
         SlideGroup_Reset(self + 0x33C);
         MilestonePanel_UpdatePlace(self);
         *(s32 *)(self + 0x50) = 4;
@@ -273,12 +276,12 @@ extern "C" void MilestonePanel_UpdateHidden(void *self_) {
 #pragma dont_inline reset
 void MilestonePanel_UpdateSlideIn(void *p) {
     u8 *arg0 = (u8 *)p;
-    SlideGroup_Update(((MilestonePanel *)arg0)->obj33C);
+    SlideGroup_Update(((MilestonePanel *)arg0)->slideGroup);
     if (SlideGroup_IsOver(arg0 + 0x33C) != 0) {
-        arg0[0x3C] = 0;
+        ((MilestonePanel *)arg0)->unk3C = 0;
         ((MilestonePanel *)arg0)->unk50 = 2;
     }
-    if (((MatchState *)gMatch)->unk22 == 1 && gGameState[0xE] != 2 && ((MatchState *)gMatch)->cpuSubKind == 0 && ((MilestonePanel *)arg0)->unk40 != 0x17) {
+    if (((MatchState *)gMatch)->menuTeam == 1 && ((GameState *)gGameState)->players != 2 && ((MatchState *)gMatch)->cpuSubKind == 0 && ((MilestonePanel *)arg0)->unk40 != 0x17) {
         SlideGroup_Reset(arg0 + 0x33C);
         MilestonePanel_UpdatePlace(arg0);
         ((MilestonePanel *)arg0)->unk50 = 4;
@@ -288,20 +291,20 @@ void MilestonePanel_UpdateSlideIn(void *p) {
 /* Keeps the panel of the milestones in sight for two seconds. */
 void MilestonePanel_UpdateShown(void *p) {
     u8 *arg0 = (u8 *)p;
-    if (gAtBat[0x37568] > 6) {
+    if (((AtBatState *)gAtBat)->state > 6) {
         if (++((MilestonePanel *)arg0)->unk58 > 120) {
             ((MilestonePanel *)arg0)->unk58 = 0;
-            SlideGroup_Reset(((MilestonePanel *)arg0)->obj33C);
+            SlideGroup_Reset(((MilestonePanel *)arg0)->slideGroup);
             SlideGroup_Add(arg0 + 0x33C, ((MilestonePanel *)arg0)->obj60);
-            if (gAtBat[0x375D8] == 2 || gAtBat[0x375D8] == 1 || arg0[0x54] == 0) {
+            if (((AtBatState *)gAtBat)->view == 2 || ((AtBatState *)gAtBat)->view == 1 || ((MilestonePanel *)arg0)->unk54 == 0) {
                 SlideGroup_StartAll(arg0 + 0x33C, 2, 3, 0, 5);
             } else {
                 SlideGroup_StartAll(arg0 + 0x33C, 2, 2, 0, 5);
             }
             ((MilestonePanel *)arg0)->unk50 = 3;
         }
-        if (((MatchState *)gMatch)->unk22 == 1 && gGameState[0xE] != 2 && ((MatchState *)gMatch)->cpuSubKind == 0 && ((MilestonePanel *)arg0)->unk40 != 0x17) {
-            SlideGroup_Reset(((MilestonePanel *)arg0)->obj33C);
+        if (((MatchState *)gMatch)->menuTeam == 1 && ((GameState *)gGameState)->players != 2 && ((MatchState *)gMatch)->cpuSubKind == 0 && ((MilestonePanel *)arg0)->unk40 != 0x17) {
+            SlideGroup_Reset(((MilestonePanel *)arg0)->slideGroup);
             MilestonePanel_UpdatePlace(arg0);
             ((MilestonePanel *)arg0)->unk50 = 4;
         }
@@ -311,11 +314,11 @@ void MilestonePanel_UpdateShown(void *p) {
 /* Slides the panel of the milestones out. */
 void MilestonePanel_UpdateSlideOut(void *p) {
     u8 *arg0 = (u8 *)p;
-    SlideGroup_Update(((MilestonePanel *)arg0)->obj33C);
+    SlideGroup_Update(((MilestonePanel *)arg0)->slideGroup);
     if (SlideGroup_IsOver(arg0 + 0x33C) != 0) {
         ((MilestonePanel *)arg0)->unk50 = 0;
     }
-    if (((MatchState *)gMatch)->unk22 == 1 && gGameState[0xE] != 2 && ((MatchState *)gMatch)->cpuSubKind == 0 && ((MilestonePanel *)arg0)->unk40 != 0x17) {
+    if (((MatchState *)gMatch)->menuTeam == 1 && ((GameState *)gGameState)->players != 2 && ((MatchState *)gMatch)->cpuSubKind == 0 && ((MilestonePanel *)arg0)->unk40 != 0x17) {
         SlideGroup_Reset(arg0 + 0x33C);
         MilestonePanel_UpdatePlace(arg0);
         ((MilestonePanel *)arg0)->unk50 = 4;
@@ -327,15 +330,15 @@ void MilestonePanel_UpdateSlideOut(void *p) {
 extern "C" void MilestonePanel_UpdatePaused(void *p) {
     u8 *arg0 = (u8 *)p;
     ((VCallObjB05B8 *)(((MilestonePanel *)arg0)->obj140))->vf10(((MilestonePanel *)arg0)->unk40 != 0x17);
-    if (arg0[0x5C] == 0) {
+    if (((MilestonePanel *)arg0)->unk5C == 0) {
         MilestonePanel_RefreshPicture(arg0);
     }
-    if (((MatchState *)gMatch)->unk22 == 0 || ((MatchState *)gMatch)->unk22 == 2) {
+    if (((MatchState *)gMatch)->menuTeam == 0 || ((MatchState *)gMatch)->menuTeam == 2) {
         ((MilestonePanel *)arg0)->unk58 = 0;
-        SlideGroup_Reset(((MilestonePanel *)arg0)->obj33C);
+        SlideGroup_Reset(((MilestonePanel *)arg0)->slideGroup);
         MilestonePanel_UpdatePlace(arg0);
         SlideGroup_Add(arg0 + 0x33C, ((MilestonePanel *)arg0)->obj60);
-        if (gAtBat[0x375D8] == 2 || gAtBat[0x375D8] == 1 || arg0[0x54] == 0) {
+        if (((AtBatState *)gAtBat)->view == 2 || ((AtBatState *)gAtBat)->view == 1 || ((MilestonePanel *)arg0)->unk54 == 0) {
             SlideGroup_StartAll(arg0 + 0x33C, 2, 3, 0, 5);
         } else {
             SlideGroup_StartAll(arg0 + 0x33C, 2, 2, 0, 5);
@@ -356,28 +359,28 @@ extern "C" s32 PictureGroup_Show(void *, s32, void *);
 /* Creates the pictures and the two numbers of the panel of the milestones. */
 void * MilestonePanel_Build(void * self_) {
     u8 * self = (u8 *)self_;
-    Screen_AttachNode(((MilestonePanel *)self)->obj60, (void *)(*(s32 *)((u8 *)&((MilestonePanel *)self)->unk38)));
+    Screen_AttachNode(((MilestonePanel *)self)->obj60, (void *)((s32)((MilestonePanel *)self)->unk38));
     ((VB1F78 *)(self + 0x60))->v10(0);
     Screen_AttachNode(((MilestonePanel *)self)->obj140, (void *)((self + 0x60)));
     Pane_SetRoot(self + 0x140, 0);
     ((VB1F78 *)(self + 0x140))->v10(0);
-    ((MilestonePanel *)self)->unk220 = SurfBuilder_Create(0x40);
-    ((s32 (*)(s32, s32, s32))SurfBuilder_AddGroup)((s32)(((MilestonePanel *)self)->unk220), (s32)(FILE_env_record_count_down), (s32)(0x40002144));
-    Screen_AttachNode(((MilestonePanel *)self)->obj230, (void *)((self + 0x140)));
+    ((MilestonePanel *)self)->images = SurfBuilder_Create(0x40);
+    ((s32 (*)(s32, s32, s32))SurfBuilder_AddGroup)((s32)(((MilestonePanel *)self)->images), (s32)(FILE_env_record_count_down), (s32)(0x40002144));
+    Screen_AttachNode(((MilestonePanel *)self)->picture, (void *)((self + 0x140)));
     Pane_SetRoot(self + 0x230, 0);
-    Picture_SetData(self + 0x230, SurfBuilder_Build(((MilestonePanel *)self)->unk220, 1));
-    ((MilestonePanel *)self)->unk330 = PictureGroup_New(self);
-    PictureGroup_SetParent(((MilestonePanel *)self)->unk330, self + 0x140);
-    PictureGroup_SetRoot(((MilestonePanel *)self)->unk330, 0);
-    PictureGroup_Show(((MilestonePanel *)self)->unk330, 1, 0);
-    ((MilestonePanel *)self)->unk334 = NumberText_Create(self + 0x140, 0, 4);
-    Pane_SetRoot(((MilestonePanel *)self)->unk334, 0);
-    NumberText_SetAlign(((MilestonePanel *)self)->unk334, 1);
-    (((VB1F78 *)((MilestonePanel *)self)->unk334))->v10(0);
-    ((MilestonePanel *)self)->unk338 = NumberText_Create(self + 0x140, 0, 4);
-    Pane_SetRoot(((MilestonePanel *)self)->unk338, 0);
-    NumberText_SetAlign(((MilestonePanel *)self)->unk338, 1);
-    (((VB1F78 *)((MilestonePanel *)self)->unk338))->v10(0);
+    Picture_SetData(self + 0x230, SurfBuilder_Build(((MilestonePanel *)self)->images, 1));
+    ((MilestonePanel *)self)->pictureGroup = PictureGroup_New(self);
+    PictureGroup_SetParent(((MilestonePanel *)self)->pictureGroup, self + 0x140);
+    PictureGroup_SetRoot(((MilestonePanel *)self)->pictureGroup, 0);
+    PictureGroup_Show(((MilestonePanel *)self)->pictureGroup, 1, 0);
+    ((MilestonePanel *)self)->numberText1 = NumberText_Create(self + 0x140, 0, 4);
+    Pane_SetRoot(((MilestonePanel *)self)->numberText1, 0);
+    NumberText_SetAlign(((MilestonePanel *)self)->numberText1, 1);
+    (((VB1F78 *)((MilestonePanel *)self)->numberText1))->v10(0);
+    ((MilestonePanel *)self)->numberText2 = NumberText_Create(self + 0x140, 0, 4);
+    Pane_SetRoot(((MilestonePanel *)self)->numberText2, 0);
+    NumberText_SetAlign(((MilestonePanel *)self)->numberText2, 1);
+    (((VB1F78 *)((MilestonePanel *)self)->numberText2))->v10(0);
     MilestonePanel_Refresh(self);
     MilestonePanel_UpdatePlace(self);
     MilestonePanel_RefreshPicture(self);
@@ -394,11 +397,11 @@ void MilestonePanel_Refresh(void *p) {
     ((MilestonePanel *)arg0)->unk40 = 0x17;
     ((MilestonePanel *)arg0)->unk44 = 0;
     ((MilestonePanel *)arg0)->unk46 = 0;
-    t = gAtBat[0x37568];
+    t = ((AtBatState *)gAtBat)->state;
     if (t != 0 && t != 0x1A && (u8)(t + 0xE0) > 4 && RecordWatch_Get() != 0) {
         MilestonePanel_FindMilestone(arg0, arg0 + 0x40, arg0 + 0x44, arg0 + 0x46);
     }
-    MilestonePanel_SetVisible(arg0, arg0[0x3D]);
+    MilestonePanel_SetVisible(arg0, ((MilestonePanel *)arg0)->unk3D);
 }
 
 extern void* gRecordWatch[];
@@ -407,7 +410,7 @@ void* RecordWatch_Get(void) { return gRecordWatch[0]; }
 
 /* Puts the panel of the milestones on the side the batter leaves free. */
 void MilestonePanel_UpdatePlace(void *arg0) {
-    u8 t = gAtBat[0x37568 + 0x70];
+    u8 t = ((AtBatState *)gAtBat)->view;
     s16 *v;
     if (t == 2 || t == 1 || ((MatchState *)gMatch)->leftBatter == 0) {
         v = Layout_GetPlace(FILE_env_game, 0x40006678);
@@ -415,7 +418,7 @@ void MilestonePanel_UpdatePlace(void *arg0) {
         v = Layout_GetPlace(FILE_env_game, 0x4000667C);
     }
     Pane_SetPosXY(((MilestonePanel *)arg0)->obj60, v[0], v[1]);
-    ((u8 *)arg0)[0x54] = ((MatchState *)gMatch)->leftBatter;
+    ((MilestonePanel *)arg0)->unk54 = ((MatchState *)gMatch)->leftBatter;
 }
 
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -497,36 +500,36 @@ static BonusStepB25D8 bonusSteps[22] = {
 /* Puts the picture and the numbers of the milestone. */
 extern "C" void MilestonePanel_RefreshPicture(void *arg0) {
     OB2298 *self = (OB2298 *)arg0;
-    if (self->x40 != 0x17) {
-        PictureGroup_Load(self->p330, FILE_env_record_count_down, bonusPictures[self->x40]);
-        if (bonusPlaces[self->x40].a != 0) {
+    if (((MilestonePanel *)self)->unk40 != 0x17) {
+        PictureGroup_Load(((MilestonePanel *)self)->pictureGroup, FILE_env_record_count_down, bonusPictures[((MilestonePanel *)self)->unk40]);
+        if (bonusPlaces[((MilestonePanel *)self)->unk40].a != 0) {
             s16 *p;
-            NumberText_SetValue(self->p334, self->x44, 1, 0);
-            self->p334->v10(self->x44 != 0);
-            p = Layout_GetPlace(FILE_env_record_count_down, bonusPlaces[self->x40].a);
-            Pane_SetPosXY(self->p334, p[0], p[1]);
-            self->p334->v10(1);
+            NumberText_SetValue(((PaneB2298 *)((MilestonePanel *)self)->numberText1), ((MilestonePanel *)self)->unk44, 1, 0);
+            ((PaneB2298 *)((MilestonePanel *)self)->numberText1)->v10(((MilestonePanel *)self)->unk44 != 0);
+            p = Layout_GetPlace(FILE_env_record_count_down, bonusPlaces[((MilestonePanel *)self)->unk40].a);
+            Pane_SetPosXY(((PaneB2298 *)((MilestonePanel *)self)->numberText1), p[0], p[1]);
+            ((PaneB2298 *)((MilestonePanel *)self)->numberText1)->v10(1);
         } else {
-            self->p334->v10(0);
+            ((PaneB2298 *)((MilestonePanel *)self)->numberText1)->v10(0);
         }
-        if (bonusPlaces[self->x40].b != 0) {
+        if (bonusPlaces[((MilestonePanel *)self)->unk40].b != 0) {
             s16 *p;
-            NumberText_SetValue(self->p338, self->x46, 1, 0);
-            self->p338->v10(self->x46 != 0);
-            p = Layout_GetPlace(FILE_env_record_count_down, bonusPlaces[self->x40].b);
-            Pane_SetPosXY(self->p338, p[0], p[1]);
-            self->p338->v10(1);
+            NumberText_SetValue(((PaneB2298 *)((MilestonePanel *)self)->numberText2), ((MilestonePanel *)self)->unk46, 1, 0);
+            ((PaneB2298 *)((MilestonePanel *)self)->numberText2)->v10(((MilestonePanel *)self)->unk46 != 0);
+            p = Layout_GetPlace(FILE_env_record_count_down, bonusPlaces[((MilestonePanel *)self)->unk40].b);
+            Pane_SetPosXY(((PaneB2298 *)((MilestonePanel *)self)->numberText2), p[0], p[1]);
+            ((PaneB2298 *)((MilestonePanel *)self)->numberText2)->v10(1);
         } else {
-            self->p338->v10(0);
+            ((PaneB2298 *)((MilestonePanel *)self)->numberText2)->v10(0);
         }
-        self->x5c = 1;
+        ((MilestonePanel *)self)->unk5C = 1;
     }
 }
 
 /* Shows or hides the panel of the milestones. */
 extern "C" void MilestonePanel_SetVisible(void *p, u8 arg1) {
     u8 *arg0 = (u8 *)p;
-    arg0[0x3D] = arg1;
+    ((MilestonePanel *)arg0)->unk3D = arg1;
     ((VCallObj96324 *)(((MilestonePanel *)arg0)->obj60))->vf10();
 }
 #pragma cplusplus reset
@@ -552,9 +555,9 @@ void MilestonePanel_FindMilestone(void *a, void *out_, void *o2_, void *o3_) {
         *out = 0x17;
         return;
     }
-    if (F_B24C8(((GB24C8 *)gMatch)->a) == 0) {
+    if (F_B24C8(((TB24C8 *)((MatchState *)gMatch)->teams[0])) == 0) {
         side = 0;
-    } else if (F_B24C8(((GB24C8 *)gMatch)->b) == 0) {
+    } else if (F_B24C8(((TB24C8 *)((MatchState *)gMatch)->teams[1])) == 0) {
         side = 1;
     } else {
         *out = 0x17;
@@ -630,9 +633,9 @@ void MilestonePanel_CheckMilestone(void *arg0, s32 type, s32 kind, s32 *outId, u
     }
     playerId = 0;
     if (type == 0) {
-        playerId = Team_FindPlayerId(arg0, ((MatchState *)gMatch)->teams[0], *(u32 *)(gMatch + 0x19F10));
+        playerId = Team_FindPlayerId(arg0, ((MatchState *)gMatch)->teams[0], ((u32)((MatchState *)gMatch)->batter.who));
     } else if ((u32)type == 1) {
-        playerId = Team_FindPlayerId(arg0, ((MatchState *)gMatch)->teams[1], *(u32 *)(gMatch + 0x19FA0));
+        playerId = Team_FindPlayerId(arg0, ((MatchState *)gMatch)->teams[1], ((u32)((MatchState *)gMatch)->fielder[0].who));
     }
     recordIndex = 0;
     if (((s32 (*)(void))Match_IsLifeMode)() != 0) {
@@ -665,7 +668,7 @@ void MilestonePanel_CheckMilestone(void *arg0, s32 type, s32 kind, s32 *outId, u
             } else {
                 baseCount = ((u32 (*)(u16))Player_GetCareerHomeRuns)(playerId);
             }
-            added = QB->xa;
+            added = ((MatchState *)gMatch)->batter.batting->homeRuns;
             break;
         case 3:
             playerCount = ((u32 (*)(u16))Player_GetSeasonRunsBattedIn)(playerId);
@@ -674,7 +677,7 @@ void MilestonePanel_CheckMilestone(void *arg0, s32 type, s32 kind, s32 *outId, u
             } else {
                 baseCount = ((u32 (*)(u16))Player_GetCareerRunsBattedIn)(playerId);
             }
-            added = QB->xb;
+            added = ((MatchState *)gMatch)->batter.batting->runsBattedIn;
             break;
         case 5:
             playerCount = ((u32 (*)(u16))Player_GetSeasonHits)(playerId);
@@ -683,33 +686,33 @@ void MilestonePanel_CheckMilestone(void *arg0, s32 type, s32 kind, s32 *outId, u
             } else {
                 baseCount = ((u32 (*)(u16))Player_GetCareerHits)(playerId);
             }
-            added = QB->x7;
+            added = ((MatchState *)gMatch)->batter.batting->hits;
             break;
         case 7:
             playerCount = ((u32 (*)(u16))Player_GetSeasonDoubles)(playerId);
             if (Match_IsSeasonMode() != 0) {
                 baseCount = ((u32 (*)(u16))Player_GetCareerDoubles)(playerId);
             }
-            added = QB->x8;
+            added = ((MatchState *)gMatch)->batter.batting->doubles;
             break;
         case 8:
             playerCount = ((u32 (*)(u16))Player_GetSeasonTriples)(playerId);
             if (Match_IsSeasonMode() != 0) {
                 baseCount = ((u32 (*)(u16))Player_GetCareerTriples)(playerId);
             }
-            added = QB->x9;
+            added = ((MatchState *)gMatch)->batter.batting->triples;
             break;
         case 0xA:
             playerCount = ((u32 (*)(u16))Player_GetSeasonSacrificeBunts)(playerId);
             if (Match_IsSeasonMode() != 0) {
                 baseCount = ((u32 (*)(u16))Player_GetCareerSacrificeBunts)(playerId);
             }
-            added = QB->xd;
+            added = ((MatchState *)gMatch)->batter.batting->sacrificeBunts;
             break;
         }
         {
-            QB25D8 *q = QB;
-            singles = q->x7 - q->xa - q->x8 - q->x9;
+            QB25D8 *q = (QB25D8 *)((MatchState *)gMatch)->batter.batting;
+            singles = ((BattingLine *)q)->hits - ((BattingLine *)q)->homeRuns - ((BattingLine *)q)->doubles - ((BattingLine *)q)->triples;
         }
     } else if ((u32)type == 1) {
         if (bonusEvents[kind] == 0x24) {
@@ -719,7 +722,7 @@ void MilestonePanel_CheckMilestone(void *arg0, s32 type, s32 kind, s32 *outId, u
             } else {
                 baseCount = ((u32 (*)(u16))Player_GetCareerStrikeouts)(playerId);
             }
-            added = (((MatchState *)gMatch)->fielder[0].record)[0x10];
+            added = ((PitchingLine *)((MatchState *)gMatch)->fielder[0].record)->strikeouts;
         }
         if (((s32 (*)(void))Match_GetBattingDeficit)() > 0 && ((MatchState *)gMatch)->innings == 9 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->innings) {
             if (((s32 (*)(void))Match_IsPerfectGame)() != 0) {
@@ -764,16 +767,16 @@ void MilestonePanel_CheckMilestone(void *arg0, s32 type, s32 kind, s32 *outId, u
         break;
     }
     case 13:
-        if (QB->xa == 0 && QB->x8 != 0 && QB->x9 != 0 && singles != 0) id = kind;
+        if (((MatchState *)gMatch)->batter.batting->homeRuns == 0 && ((MatchState *)gMatch)->batter.batting->doubles != 0 && ((MatchState *)gMatch)->batter.batting->triples != 0 && singles != 0) id = kind;
         break;
     case 14:
-        if (QB->xa != 0 && QB->x8 != 0 && QB->x9 == 0 && singles != 0) id = kind;
+        if (((MatchState *)gMatch)->batter.batting->homeRuns != 0 && ((MatchState *)gMatch)->batter.batting->doubles != 0 && ((MatchState *)gMatch)->batter.batting->triples == 0 && singles != 0) id = kind;
         break;
     case 15:
-        if (QB->xa != 0 && QB->x8 == 0 && QB->x9 != 0 && singles != 0) id = kind;
+        if (((MatchState *)gMatch)->batter.batting->homeRuns != 0 && ((MatchState *)gMatch)->batter.batting->doubles == 0 && ((MatchState *)gMatch)->batter.batting->triples != 0 && singles != 0) id = kind;
         break;
     case 16:
-        if (QB->xa != 0 && QB->x8 != 0 && QB->x9 != 0 && singles == 0) id = kind;
+        if (((MatchState *)gMatch)->batter.batting->homeRuns != 0 && ((MatchState *)gMatch)->batter.batting->doubles != 0 && ((MatchState *)gMatch)->batter.batting->triples != 0 && singles == 0) id = kind;
         break;
     case 20:
         if (check20 != 0) {

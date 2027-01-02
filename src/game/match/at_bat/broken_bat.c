@@ -17,6 +17,8 @@
 #include "game/match/field/fielder_motion.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/match/field/play_scene.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/field/play_scene_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -776,8 +778,8 @@ inline u32 fn_1_3D5A34_GetSlotId(u8 slot) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[slot] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[slot], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[slot] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[slot]), 0, 2);
         }
     }
     return r;
@@ -790,8 +792,8 @@ inline u32 fn_1_3D5B74_GetSlotId(u8 slot) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[slot] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[slot], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[slot] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[slot]), 0, 2);
         }
     }
     return r;
@@ -819,8 +821,8 @@ inline u32 fn_1_3D652C_GetSlotId(u8 slot) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[slot] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[slot], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[slot] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[slot]), 0, 2);
         }
     }
     return r;
@@ -1034,54 +1036,54 @@ extern u8 *gMatch;
 /* After the hit, lets go of the bat, and of its broken piece if it broke. */
 void Bat_StartLoose(void) {
     f32 a;
-    F(0x303C) = 0.7181699f * (*(f32 *)(G + 0x7C1C) / 10.267390f);
-    F(0x3040) = 0.7181699f * (*(f32 *)(G + 0x7C34) / 10.267390f);
-    F(0x3044) = 0.7181699f * (*(f32 *)(G + 0x7C28) / 10.267390f);
-    F(0x3030) = 0.7181699f * (*(f32 *)(G + 0x7C20) / 10.267390f);
-    F(0x3034) = 0.7181699f * (*(f32 *)(G + 0x7C38) / 10.267390f);
-    F(0x3038) = 0.7181699f * (*(f32 *)(G + 0x7C2C) / 10.267390f);
-    *(s16 *)(C + 0x305A) = 0;
-    F(0x3048) = 0.0f;
-    F(0x304C) = 0.0f;
-    F(0x3050) = Math_GetDirTo(0.0f, 0.0f, F(0x303C), F(0x3040));
-    F(0x3054) = *(s16 *)(G + 0x7C3C);
-    if (*(u8 *)(G + 0x7C3E) == 1) {
-        *(u8 *)(C + 0x3058) = 0;
+    ((FieldPlay *)C)->unk303C = 0.7181699f * (((AtBatState *)gAtBat)->looseBatVx / 10.267390f);
+    ((FieldPlay *)C)->unk3040 = 0.7181699f * (((AtBatState *)gAtBat)->looseBatVz / 10.267390f);
+    ((FieldPlay *)C)->unk3044 = 0.7181699f * (((AtBatState *)gAtBat)->looseBatVy / 10.267390f);
+    ((FieldPlay *)C)->unk3030 = 0.7181699f * (((AtBatState *)gAtBat)->unk37C20 / 10.267390f);
+    ((FieldPlay *)C)->unk3034 = 0.7181699f * (((AtBatState *)gAtBat)->unk37C38 / 10.267390f);
+    ((FieldPlay *)C)->unk3038 = 0.7181699f * (((AtBatState *)gAtBat)->unk37C2C / 10.267390f);
+    ((FieldPlay *)C)->unk305A = 0;
+    ((FieldPlay *)C)->unk3048 = 0.0f;
+    ((FieldPlay *)C)->unk304C = 0.0f;
+    ((FieldPlay *)C)->unk3050 = Math_GetDirTo(0.0f, 0.0f, ((FieldPlay *)C)->unk303C, ((FieldPlay *)C)->unk3040);
+    ((FieldPlay *)C)->unk3054 = ((AtBatState *)gAtBat)->looseBatTurn;
+    if (((AtBatState *)gAtBat)->brokenBat == 1) {
+        ((FieldPlay *)C)->unk3058 = 0;
     } else {
-        *(u8 *)(C + 0x3058) = 1;
+        ((FieldPlay *)C)->unk3058 = 1;
     }
     if (((MatchState *)gMatch)->leftBatter) {
-        a = 180.0f - *(s16 *)(G + 0x7682);
+        a = 180.0f - ((AtBatState *)gAtBat)->batAngle;
         if (a > 180.0f) {
             a -= 360.0f;
         }
     } else {
-        a = *(s16 *)(G + 0x7682);
+        a = ((AtBatState *)gAtBat)->batAngle;
     }
-    F(0x304C) = a;
-    F(0x3014) = F(0x2234);
-    F(0x3018) = F(0x2238);
-    F(0x301C) = F(0x223C);
-    F(0x3020) = (f32)__fabs(F(0x321C));
-    F(0x3024) = (f32)__fabs(F(0x3220));
-    F(0x3028) = F(0x3224);
-    F(0x3020) *= 0.3f;
-    F(0x3024) *= 0.3f;
-    if (F(0x3020) > 0.2f) {
-        F(0x3020) = 0.2f;
+    ((FieldPlay *)C)->unk304C = a;
+    ((FieldPlay *)C)->unk3014 = ((FieldPlay *)C)->runner[0].x;
+    ((FieldPlay *)C)->unk3018 = ((FieldPlay *)C)->runner[0].z;
+    ((FieldPlay *)C)->unk301C = ((FieldPlay *)C)->runner[0].y;
+    ((FieldPlay *)C)->unk3020 = (f32)__fabs(((FieldPlay *)C)->ballVx);
+    ((FieldPlay *)C)->unk3024 = (f32)__fabs(((FieldPlay *)C)->ballVz);
+    ((FieldPlay *)C)->unk3028 = ((FieldPlay *)C)->ballVy;
+    ((FieldPlay *)C)->unk3020 *= 0.3f;
+    ((FieldPlay *)C)->unk3024 *= 0.3f;
+    if (((FieldPlay *)C)->unk3020 > 0.2f) {
+        ((FieldPlay *)C)->unk3020 = 0.2f;
     }
-    if (F(0x3024) > 0.2f) {
-        F(0x3024) = 0.2f;
+    if (((FieldPlay *)C)->unk3024 > 0.2f) {
+        ((FieldPlay *)C)->unk3024 = 0.2f;
     }
-    F(0x3024) *= 0.8f;
-    F(0x3020) += 0.1f;
+    ((FieldPlay *)C)->unk3024 *= 0.8f;
+    ((FieldPlay *)C)->unk3020 += 0.1f;
     if (!((MatchState *)gMatch)->leftBatter) {
-        F(0x3020) *= -1.0f;
+        ((FieldPlay *)C)->unk3020 *= -1.0f;
     }
-    if (((MatchState *)gMatch)->play == 4 && *(u8 *)(G + 0x7686) == 3) {
-        F(0x3020) *= -1.0f;
+    if (((MatchState *)gMatch)->play == 4 && ((AtBatState *)gAtBat)->buntKind == 3) {
+        ((FieldPlay *)C)->unk3020 *= -1.0f;
     }
-    F(0x302C) = Rand_Range(0x167);
+    ((FieldPlay *)C)->unk302C = Rand_Range(0x167);
 }
 #pragma fp_contract off
 #define C gField
@@ -1098,64 +1100,64 @@ void Bat_MoveBrokenPiece(void) {
     f32 t;
     f32 d;
     s32 i;
-    F(0x303C) *= 0.995f;
-    F(0x3040) *= 0.99f;
-    F(0x3030) += F(0x303C);
-    F(0x3034) += F(0x3040);
-    F(0x3038) += F(0x3044);
-    F(0x3044) -= 0.0046f;
-    if (F(0x3038) < 0.08f) {
-        F(0x3038) = 0.08f;
-        F(0x3054) *= 0.9f;
-        if (H < 5) {
-            Math_GetDirVector(F(0x3050), &a, &b);
-            spd = Math_GetDistance(F(0x303C), F(0x3040), 0.0f, 0.0f);
+    ((FieldPlay *)C)->unk303C *= 0.995f;
+    ((FieldPlay *)C)->unk3040 *= 0.99f;
+    ((FieldPlay *)C)->unk3030 += ((FieldPlay *)C)->unk303C;
+    ((FieldPlay *)C)->unk3034 += ((FieldPlay *)C)->unk3040;
+    ((FieldPlay *)C)->unk3038 += ((FieldPlay *)C)->unk3044;
+    ((FieldPlay *)C)->unk3044 -= 0.0046f;
+    if (((FieldPlay *)C)->unk3038 < 0.08f) {
+        ((FieldPlay *)C)->unk3038 = 0.08f;
+        ((FieldPlay *)C)->unk3054 *= 0.9f;
+        if (((FieldPlay *)C)->unk305A < 5) {
+            Math_GetDirVector(((FieldPlay *)C)->unk3050, &a, &b);
+            spd = Math_GetDistance(((FieldPlay *)C)->unk303C, ((FieldPlay *)C)->unk3040, 0.0f, 0.0f);
             a = a * spd;
             b = b * spd;
             if (b < 0.0f) {
                 b = -1.0f;
             }
-            if (H == 0) {
+            if (((FieldPlay *)C)->unk305A == 0) {
                 t = 0.1f;
-            } else if (H == 1) {
+            } else if (((FieldPlay *)C)->unk305A == 1) {
                 t = 0.05f;
             } else {
                 t = 0.03f;
             }
-            F(0x303C) = F(0x303C) * (1.0f - t) + a * t;
-            F(0x3040) = F(0x3040) * (1.0f - t) + b * t;
-            d = Math_GetDistance(F(0x303C), F(0x3040), 0.0f, 0.0f);
+            ((FieldPlay *)C)->unk303C = ((FieldPlay *)C)->unk303C * (1.0f - t) + a * t;
+            ((FieldPlay *)C)->unk3040 = ((FieldPlay *)C)->unk3040 * (1.0f - t) + b * t;
+            d = Math_GetDistance(((FieldPlay *)C)->unk303C, ((FieldPlay *)C)->unk3040, 0.0f, 0.0f);
             if (0.0f != d) {
-                F(0x303C) = spd * (F(0x303C) / d);
-                F(0x3040) = spd * (F(0x3040) / d);
+                ((FieldPlay *)C)->unk303C = spd * (((FieldPlay *)C)->unk303C / d);
+                ((FieldPlay *)C)->unk3040 = spd * (((FieldPlay *)C)->unk3040 / d);
             }
-            F(0x3044) = 0.0046f * (10 - H * 2);
-            F(0x3040) *= 0.9f;
+            ((FieldPlay *)C)->unk3044 = 0.0046f * (10 - ((FieldPlay *)C)->unk305A * 2);
+            ((FieldPlay *)C)->unk3040 *= 0.9f;
         } else {
-            F(0x3044) = 0.0f;
+            ((FieldPlay *)C)->unk3044 = 0.0f;
         }
-        H++;
+        ((FieldPlay *)C)->unk305A++;
     }
-    F(0x3050) += F(0x3054);
-    if (F(0x3050) > 360.0f) {
-        F(0x3050) -= 360.0f;
+    ((FieldPlay *)C)->unk3050 += ((FieldPlay *)C)->unk3054;
+    if (((FieldPlay *)C)->unk3050 > 360.0f) {
+        ((FieldPlay *)C)->unk3050 -= 360.0f;
     }
-    if (Math_GetDistance(F(0x303C), F(0x3040), 0.0f, 0.0f) < 0.25f) {
-        F(0x3054) = 1.0f;
-        F(0x3038) = 0.0f;
-        *(u8 *)(C + 0x3058) = 2;
+    if (Math_GetDistance(((FieldPlay *)C)->unk303C, ((FieldPlay *)C)->unk3040, 0.0f, 0.0f) < 0.25f) {
+        ((FieldPlay *)C)->unk3054 = 1.0f;
+        ((FieldPlay *)C)->unk3038 = 0.0f;
+        ((FieldPlay *)C)->unk3058 = 2;
     } else {
         for (i = 0; i < 9; i++) {
-            if (!C[0x3201] && !C[0x3202] && *(u16 *)(C + 2) > 5) {
-                if (Math_GetDistance(F(0x3030), F(0x3034), *(f32 *)(C + i * 0x150 + 0x2C8), *(f32 *)(C + i * 0x150 + 0x2CC)) < 0.5f) {
-                    if (((C + i * 0x150)[0x2BC] == 0 && (C + i * 0x150)[0x2BD] == 0) || ((C + i * 0x150)[0x2BC] == 0 && (C + i * 0x150)[0x2BD] == 5) || ((C + i * 0x150)[0x2BC] == 1 && (C + i * 0x150)[0x2BD] == 0)) {
-                        F(0x303C) *= 0.995f;
-                        F(0x3040) *= 0.99f;
-                        (C + (u8)i * 0x150)[0x2BC] = 0;
-                        (C + (u8)i * 0x150)[0x2BD] = 0x13;
-                        *(f32 *)(C + (u8)i * 0x150 + 0x2D4) = 0.0f;
-                        *(f32 *)(C + (u8)i * 0x150 + 0x2D8) = 0.0f;
-                        *(s16 *)(C + (u8)i * 0x150 + 0x2F8) = 100;
+            if (!((FieldPlay *)C)->held && !((FieldPlay *)C)->thrown && ((FieldPlay *)C)->time > 5) {
+                if (Math_GetDistance(((FieldPlay *)C)->unk3030, ((FieldPlay *)C)->unk3034, ((FieldPlay *)C)->fielder[i].x, ((FieldPlay *)C)->fielder[i].z) < 0.5f) {
+                    if ((((FieldPlay *)C)->fielder[i].state == 0 && ((FieldPlay *)C)->fielder[i].step == 0) || (((FieldPlay *)C)->fielder[i].state == 0 && ((FieldPlay *)C)->fielder[i].step == 5) || (((FieldPlay *)C)->fielder[i].state == 1 && ((FieldPlay *)C)->fielder[i].step == 0)) {
+                        ((FieldPlay *)C)->unk303C *= 0.995f;
+                        ((FieldPlay *)C)->unk3040 *= 0.99f;
+                        ((FieldPlay *)C)->fielder[(u8)i].state = 0;
+                        ((FieldPlay *)C)->fielder[(u8)i].step = 0x13;
+                        ((FieldPlay *)C)->fielder[(u8)i].vx = 0.0f;
+                        ((FieldPlay *)C)->fielder[(u8)i].vz = 0.0f;
+                        ((FieldPlay *)C)->fielder[(u8)i].timer = 100;
                         Fielder_ShowTroubleMark((u8)i);
                         Fielder_PlayHitByBatMotion(i);
                     }

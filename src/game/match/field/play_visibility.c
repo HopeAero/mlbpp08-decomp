@@ -50,13 +50,13 @@ u8 *gCurrentRunner;
 void Play_ClearMemory(void)
 {
     memset(gField, 0, 0x2B0);
-    memset(gField + 0x2230, 0, 0xD70);
-    memset(gField + 0x2B0, 0, 0x1F80);
-    memset(gField + 0x2FA0, 0, 0x44);
-    memset(gField + 0x2FE4, 0, 0x18);
-    memset(gField + 0x3014, 0, 0x1C);
-    memset(gField + 0x3030, 0, 0x2C);
-    memset(gField + 0x305C, 0, 0x1A0);
+    memset((u8 *)&((FieldPlay *)gField)->runner[0], 0, 0xD70);
+    memset((u8 *)&((FieldPlay *)gField)->fielder[0], 0, 0x1F80);
+    memset((u8 *)&((FieldPlay *)gField)->hitVx, 0, 0x44);
+    memset(&((FieldPlay *)gField)->unk2FE4, 0, 0x18);
+    memset((u8 *)&((FieldPlay *)gField)->unk3014, 0, 0x1C);
+    memset((u8 *)&((FieldPlay *)gField)->unk3030, 0, 0x2C);
+    memset((u8 *)((FieldPlay *)gField)->pathX, 0, 0x1A0);
 
     gCurrentFielder = 0;
     gCurrentRunner = 0;
@@ -68,9 +68,9 @@ void Play_ClearMemory(void)
     ((FieldPlay *)gField)->held = 0;
     ((FieldPlay *)gField)->thrown = 0;
     ((FieldPlay *)gField)->chosen = 0;
-    gField[0x3205] = 0;
+    ((FieldPlay *)gField)->throwTarget = 0;
     ((FieldPlay *)gField)->unk3206 = 0;
-    gField[0x3207] = 0;
+    ((FieldPlay *)gField)->throwTo = 0;
     ((FieldPlay *)gField)->holder = 0;
     ((FieldPlay *)gField)->lastHolder = 0;
     ((FieldPlay *)gField)->mode = 0;
@@ -93,7 +93,7 @@ void Play_ClearMemory(void)
     ((FieldPlay *)gField)->motion = 0;
     ((FieldPlay *)gField)->motionFrame = 0.0f;
     ((FieldPlay *)gField)->motionEnded = 0;
-    *(s32 *)(gField + 0x3254) = 0;
+    ((FieldPlay *)gField)->motionFielder = 0;
     ((FieldPlay *)gField)->unk3259 = 0;
 }
 #pragma cplusplus reset
@@ -124,7 +124,7 @@ void Defense_ShowCursor(void *arg0) {
             PlayScene_SetCursorTurn(Play_GetScene(), 0, 0);
         } else {
             if (((FieldPlay *)gField)->held != 0) {
-                if (((MatchState *)gMatch)->unk60 != 0) {
+                if (((MatchState *)gMatch)->pickoff != 0) {
                     id = 0x24;
                 } else {
                     id = 0x12;
@@ -245,14 +245,14 @@ void Ball_Show(void) {
 }
 
 void fn_1_3DCCA0(int arg0) {
-    (gField + arg0 * 0xAC)[0x228C] = 1;
+    ((FieldPlay *)gField)->runner[arg0].unk5C = 1;
 }
 
 extern void PlayScene_ShowRunner(void *, u8);
 extern void PlayScene_HideRunner(void *, u8);
 
 void fn_1_3DCCBC(void) {
-    gField[0x228C] = 1;
+    ((FieldPlay *)gField)->runner[0].unk5C = 1;
 }
 
 /* Shows or hides the four runners according to whether they are on the field. */
@@ -293,7 +293,7 @@ void Coach_UpdateVisibility(void) {
     u32 i;
     if (Play_GetScene() == 0) return;
     for (i = 5; i < 7; i++) {
-        if ((s8)gField[i * 0xac + 0x225e] != 0) {
+        if ((s8)((FieldPlay *)gField)->runner[i].from != 0) {
             PlayScene_ShowRunner(Play_GetScene(), i);
         } else {
             PlayScene_HideRunner(Play_GetScene(), i);
@@ -314,7 +314,7 @@ void Fielder_UpdateVisibility(void) {
     u32 i;
     if (Play_GetScene() == 0) return;
     for (i = 0; i < 9; i++) {
-        if (gField[i * 0x150 + 0x2be] != 0) {
+        if (((FieldPlay *)gField)->fielder[i].number != 0) {
             PlayScene_ShowFielder(Play_GetScene(), i);
         } else {
             PlayScene_HideFielder(Play_GetScene(), i);
@@ -327,7 +327,7 @@ void Umpire_UpdateVisibility(void) {
     u32 i;
     if (Play_GetScene() == 0) return;
     for (i = 9; i < 13; i++) {
-        if (gField[i * 0x150 + 0x2be] != 0) {
+        if (((FieldPlay *)gField)->fielder[i].number != 0) {
             PlayScene_ShowFielder(Play_GetScene(), i);
         } else {
             PlayScene_HideFielder(Play_GetScene(), i);

@@ -1,5 +1,8 @@
 /* LifeDayChangeScreen, LifeNightTalkScreen and LifeFadedTalkScreen. Code from 0x439CE4 to 0x43B2F4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/life/life_talk_screen_data.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -42,20 +45,20 @@
 #include "game/ui/panel.h"
 #include "game/life/life_goals_menu_data.h"
 
-/* Life Day Change Screen: 0x2BB0 bytes. */
+/* 0x2BB0 bytes */
 typedef struct LifeDayChangeScreen {
-    u8 pad0[0x2BA4];
+    /* 0000 */ SeasonScreen season;
+    /* 2B98 */ u8 obj2B98[12];
     /* 2BA4 */ void *lifeDayAdvance;
     /* 2BA8 */ void *lifeNightfall;
-    u8 pad2BAC[0x4];
+    /* 2BAC */ u8 pad2BAC[0x4];
 } LifeDayChangeScreen;
 
-/* Life Faded Talk Screen: 0x2E20 bytes. */
+/* 0x2E20 bytes */
 typedef struct LifeFadedTalkScreen {
-    u8 pad0[0x2B98];
-    /* 2B98 */ s32 unk2B98;
-    u8 pad2B9C[0x284];
+    /* 0000 */ LifeTalkScreen screen;
 } LifeFadedTalkScreen;
+
 extern void LifeTalkScreen_Update(void);
 extern u8 lbl_1_bss_1D580[8];
 extern s32 lbl_1_bss_1D550[12];
@@ -158,11 +161,11 @@ void LifeGoalsMenu_BuildStep(u8 *arg0) {
     extern void LifeGoalsMenu_Build(void *);
     LifeCareerSheetMenu_BuildStep(arg0);
     if (Scene_GetCurrent(Scene_GetManager()) == 0x18B) {
-        *(s32 *)(arg0 + 0x2F90) = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 1;
+        ((LifeGoalsMenu *)arg0)->unk2F90 = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 1;
     } else {
-        *(s32 *)(arg0 + 0x2F90) = Season_GetYearIndex() + 1;
+        ((LifeGoalsMenu *)arg0)->unk2F90 = Season_GetYearIndex() + 1;
     }
-    *(s16 *)(arg0 + 0x2FB0) = Life_GetGoalCount();
+    ((LifeGoalsMenu *)arg0)->unk2FB0 = Life_GetGoalCount();
     LifeGoalsMenu_Build(arg0);
     Screen_SetState(arg0, 5);
 }
@@ -176,30 +179,30 @@ extern "C" void LifeGoalsMenu_ShowText(void *, s32);
 #pragma pool_data off
 extern "C" void LifeGoalsMenu_Update(u8 *self) {
     if (((LifeGoalsMenu *)self)->unk334C != 0) {
-        s32 index = PageArrows_GetIndex((void *)(((LifeGoalsMenu *)self)->unk2BC4));
-        LifeGoalsMenu_SlideYear(self, PageArrows_GetPreviousIndex(((LifeGoalsMenu *)self)->unk2BC4), index);
+        s32 index = PageArrows_GetIndex((void *)((s32)((LifeGoalsMenu *)self)->unk2BC4));
+        LifeGoalsMenu_SlideYear(self, PageArrows_GetPreviousIndex((s32)((LifeGoalsMenu *)self)->unk2BC4), index);
     } else {
         LifeCareerSheetMenu_Update();
         if (Input_IsNextTabPressed(0) != 0) {
-            if ((*(Obj43B55C **)(self + 0x2BC4))->vf48() != 0) {
+            if ((((Obj43B55C *)((LifeGoalsMenu *)self)->unk2BC4))->vf48() != 0) {
                 Picture_Load(((LifeGoalsMenu *)self)->unk2BC0, FILE_mylife_mydata_target,
-                    (s32)((void * *)lbl_1_data_1364B0)[PageArrows_GetIndex((void *)(((LifeGoalsMenu *)self)->unk2BC4))]);
-                Pane_SetPos(((LifeGoalsMenu *)self)->unk2BC0, self + 0x2FA0);
+                    (s32)((void * *)lbl_1_data_1364B0)[PageArrows_GetIndex((void *)((s32)((LifeGoalsMenu *)self)->unk2BC4))]);
+                Pane_SetPos(((LifeGoalsMenu *)self)->unk2BC0, ((LifeGoalsMenu *)self)->obj2FA0);
                 ((LifeGoalsMenu *)self)->unk2BB8 = 0;
                 ((LifeGoalsMenu *)self)->unk334C = 1;
                 ((LifeGoalsMenu *)self)->unk3350 = 0;
             }
         } else if (Input_IsPreviousTabPressed(0) != 0) {
-            if ((*(Obj43B55C **)(self + 0x2BC4))->vf44() != 0) {
+            if ((((Obj43B55C *)((LifeGoalsMenu *)self)->unk2BC4))->vf44() != 0) {
                 Picture_Load(((LifeGoalsMenu *)self)->unk2BC0, FILE_mylife_mydata_target,
-                    (s32)((void * *)lbl_1_data_1364B0)[PageArrows_GetIndex((void *)(((LifeGoalsMenu *)self)->unk2BC4))]);
-                Pane_SetPos(((LifeGoalsMenu *)self)->unk2BC0, self + 0x2FA0);
+                    (s32)((void * *)lbl_1_data_1364B0)[PageArrows_GetIndex((void *)((s32)((LifeGoalsMenu *)self)->unk2BC4))]);
+                Pane_SetPos(((LifeGoalsMenu *)self)->unk2BC0, ((LifeGoalsMenu *)self)->obj2FA0);
                 ((LifeGoalsMenu *)self)->unk2BB8 = 1;
                 ((LifeGoalsMenu *)self)->unk334C = 1;
                 ((LifeGoalsMenu *)self)->unk3350 = 0;
             }
         }
-        LifeGoalsMenu_ShowText(self, PageArrows_GetIndex((void *)(((LifeGoalsMenu *)self)->unk2BC4)));
+        LifeGoalsMenu_ShowText(self, PageArrows_GetIndex((void *)((s32)((LifeGoalsMenu *)self)->unk2BC4)));
     }
 }
 #pragma pool_data reset
@@ -328,26 +331,26 @@ extern "C" void LifeGoalsMenu_Build(u8 *arg0) {
     Pane_SetPos(((LifeGoalsMenu *)arg0)->unk2BBC, base);
 
     sel = (V43F95C *)SeasonHelpArrows_New((void *)Screen_GetLayer(arg0, 0xC));
-    *(V43F95C **)(arg0 + 0x2BC4) = sel;
+    ((LifeGoalsMenu *)arg0)->unk2BC4 = sel;
     sel->vf3c(((LifeGoalsMenu *)arg0)->unk2F90);
-    PageArrows_MoveIconsToLayout(*(void **)(arg0 + 0x2BC4), FILE_mylife_mydata_target, &lbl_1_data_136508[0]);
-    SeasonHelpArrows_SetButtonPositions(*(void **)(arg0 + 0x2BC4), FILE_mylife_mydata_target, &lbl_1_data_136510[0]);
-    SeasonHelpArrows_SetButtonPair(*(void **)(arg0 + 0x2BC4), 0);
-    Pane_SetPos(*(void **)(arg0 + 0x2BC4), base);
+    PageArrows_MoveIconsToLayout(((LifeGoalsMenu *)arg0)->unk2BC4, FILE_mylife_mydata_target, &lbl_1_data_136508[0]);
+    SeasonHelpArrows_SetButtonPositions(((LifeGoalsMenu *)arg0)->unk2BC4, FILE_mylife_mydata_target, &lbl_1_data_136510[0]);
+    SeasonHelpArrows_SetButtonPair(((LifeGoalsMenu *)arg0)->unk2BC4, 0);
+    Pane_SetPos(((LifeGoalsMenu *)arg0)->unk2BC4, base);
 
     SeasonLayout_GetPicturePosition(v90, FILE_mylife_mydata_target, lbl_1_data_136500[0]);
     Vec_Add(a0, v90, base);
-    Math_CopyVec4_F118(arg0 + 0x2FA0, a0);
+    Math_CopyVec4_F118(((LifeGoalsMenu *)arg0)->obj2FA0, a0);
     p = Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xC), FILE_mylife_mydata_target, lbl_1_data_1364B0[0], 0);
     ((LifeGoalsMenu *)arg0)->unk2BC0 = p;
     Pane_SetRoot(p, 0);
-    Pane_SetPos(((LifeGoalsMenu *)arg0)->unk2BC0, arg0 + 0x2FA0);
+    Pane_SetPos(((LifeGoalsMenu *)arg0)->unk2BC0, ((LifeGoalsMenu *)arg0)->obj2FA0);
 
     SeasonLayout_GetIntegerBoundsByPair(size, FILE_mylife_mydata_target, &lbl_1_data_136518[0]);
     obj = (V43A200 *)Screen_CreatePanel((void *)Screen_GetLayer(arg0, 0xB), 0);
-    *(V43A200 **)(arg0 + 0x2BC8) = obj;
+    ((LifeGoalsMenu *)arg0)->unk2BC8 = obj;
     Pane_SetRoot(obj, 0);
-    (*(V43A200 **)(arg0 + 0x2BC8))->v3C(Rect_GetWidth(size), Rect_GetHeight(size));
+    (((V43A200 *)((LifeGoalsMenu *)arg0)->unk2BC8))->v3C(Rect_GetWidth(size), Rect_GetHeight(size));
     Pane_SetPosXY(((LifeGoalsMenu *)arg0)->unk2BC8, size[0], size[1]);
     Pane_AddPos(((LifeGoalsMenu *)arg0)->unk2BC8, base);
 
@@ -360,60 +363,60 @@ extern "C" void LifeGoalsMenu_Build(u8 *arg0) {
     Pane_AddPos(((LifeGoalsMenu *)arg0)->unk2BCC, base);
 
     for (i = 0; i < ((LifeGoalsMenu *)arg0)->unk2F90; i++) {
-        ((V43A200 **)(arg0 + 0x2BD0))[i] = ScrollList_New(arg0, (void *)Screen_GetLayer(arg0, 0xB), 0);
+        *(V43A200 * *)&((LifeGoalsMenu *)arg0)->scrollLists[i] = ScrollList_New(arg0, (void *)Screen_GetLayer(arg0, 0xB), 0);
         SeasonLayout_GetPicturePosition(v70, FILE_mylife_mydata_target, lbl_1_data_136520[0]);
-        Pane_SetPos(ScrollListBase_GetLayerNode(((V43A200 **)(arg0 + 0x2BD0))[i], 3), v70);
-        Pane_AddPos(ScrollListBase_GetLayerNode(((V43A200 **)(arg0 + 0x2BD0))[i], 3), base);
-        ((u16 *)(arg0 + 0x2FB2))[i] = 0;
-        ((s32 *)(arg0 + 0x2FDC))[i] = 0;
-        o = (VObj445428 *)CursorFrame_New(ScrollListBase_GetRootNode(((V43A200 **)(arg0 + 0x2BD0))[i]), 0);
-        ((VObj445428 **)(arg0 + 0x2F40))[i] = o;
+        Pane_SetPos(ScrollListBase_GetLayerNode(((V43A200 *)((LifeGoalsMenu *)arg0)->scrollLists[i]), 3), v70);
+        Pane_AddPos(ScrollListBase_GetLayerNode(((V43A200 *)((LifeGoalsMenu *)arg0)->scrollLists[i]), 3), base);
+        ((u16 *)(arg0 + OFFSET_OF(LifeGoalsMenu, unk2FB2)))[i] = 0;
+        ((LifeGoalsMenu *)arg0)->unk2FDC[i] = 0;
+        o = (VObj445428 *)CursorFrame_New(ScrollListBase_GetRootNode(((V43A200 *)((LifeGoalsMenu *)arg0)->scrollLists[i])), 0);
+        ((VObj445428 **)(arg0 + OFFSET_OF(LifeGoalsMenu, unk2F40)))[i] = o;
         Pane_SetRoot(o, 0);
-        ((VObj445428 **)(arg0 + 0x2F40))[i]->v10(0);
+        ((VObj445428 **)(arg0 + OFFSET_OF(LifeGoalsMenu, unk2F40)))[i]->v10(0);
         SeasonLayout_GetPictureSpanByPair(&pos, FILE_mylife_mydata_target, &lbl_1_data_136528[0]);
         tmp = pos;
-        CursorFrame_SetSizeVector(((VObj445428 **)(arg0 + 0x2F40))[i], &tmp);
+        CursorFrame_SetSizeVector(((VObj445428 **)(arg0 + OFFSET_OF(LifeGoalsMenu, unk2F40)))[i], &tmp);
     }
 
     add = SeasonLayout_GetMarkerHeightByPair(FILE_mylife_mydata_target, &lbl_1_data_136520[0]);
     for (i = 0; i < ((LifeGoalsMenu *)arg0)->unk2FB0; i++) {
         info = (u32 *)Life_GetGoalEntry(i);
-        ((u32 **)(arg0 + 0x302C))[i] = (u32 *)info;
+        ((u32 **)(arg0 + OFFSET_OF(LifeGoalsMenu, unk2FDC[20])))[i] = (u32 *)info;
         kind = ((const u16 *)info)[3];
         idx = (info[0] >> 24) - 0x6C;
-        p = Window_New(ScrollListBase_GetLayerNode(((V43A200 **)(arg0 + 0x2BD0))[idx], 3));
-        ((void **)(arg0 + 0x2C20))[i] = p;
+        p = Window_New(ScrollListBase_GetLayerNode(((V43A200 *)((LifeGoalsMenu *)arg0)->scrollLists[idx]), 3));
+        ((void **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists[20])))[i] = p;
         Pane_SetRoot(p, 0);
-        Window_SetImmediateDraw(((void **)(arg0 + 0x2C20))[i], 0);
-        Window_AddText(((void **)(arg0 + 0x2C20))[i], FILE_mylife_mydata_target, lbl_1_data_136538, 0, 0);
+        Window_SetImmediateDraw(((void **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists[20])))[i], 0);
+        Window_AddText(((void **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists[20])))[i], FILE_mylife_mydata_target, lbl_1_data_136538, 0, 0);
         switch (kind) {
         case 0:
             tex = 0;
             break;
         case 1:
             tex = lbl_1_data_136550[0];
-            Window_AddText(((void **)(arg0 + 0x2C20))[i], FILE_mylife_mydata_target, tex, 0, 0);
+            Window_AddText(((void **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists[20])))[i], FILE_mylife_mydata_target, tex, 0, 0);
             break;
         case 2:
             tex = lbl_1_data_136550[1];
-            Window_AddText(((void **)(arg0 + 0x2C20))[i], FILE_mylife_mydata_target, tex, 0, 0);
+            Window_AddText(((void **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists[20])))[i], FILE_mylife_mydata_target, tex, 0, 0);
             break;
         case 3:
             tex = lbl_1_data_136550[0];
-            Window_AddText(((void **)(arg0 + 0x2C20))[i], FILE_mylife_mydata_target, tex, 0, 0);
+            Window_AddText(((void **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists[20])))[i], FILE_mylife_mydata_target, tex, 0, 0);
             tex = lbl_1_data_13653C;
-            Window_AddText(((void **)(arg0 + 0x2C20))[i], FILE_mylife_mydata_target, tex, 0, 0);
+            Window_AddText(((void **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists[20])))[i], FILE_mylife_mydata_target, tex, 0, 0);
             break;
         }
-        Window_AddPicture(((void **)(arg0 + 0x2C20))[i], FILE_mylife_mydata_target, lbl_1_data_136540[kind - 1], 0, 0);
-        Window_FlushBatch(((void **)(arg0 + 0x2C20))[i]);
-        Pane_SetY(((void **)(arg0 + 0x2C20))[i], ((s32 *)(arg0 + 0x2FDC))[idx]);
-        ((void **)(arg0 + 0x3358))[i] = LifeGoalLine_Create(((void **)(arg0 + 0x2C20))[i], ((u32 **)(arg0 + 0x302C))[i]);
+        Window_AddPicture(((void **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists[20])))[i], FILE_mylife_mydata_target, lbl_1_data_136540[kind - 1], 0, 0);
+        Window_FlushBatch(((void **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists[20])))[i]);
+        Pane_SetY(((void **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists[20])))[i], ((LifeGoalsMenu *)arg0)->unk2FDC[idx]);
+        ((LifeGoalsMenu *)arg0)->unk3358[i] = LifeGoalLine_Create(((void **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists[20])))[i], ((u32 **)(arg0 + OFFSET_OF(LifeGoalsMenu, unk2FDC[20])))[i]);
         SeasonLayout_GetPicturePosition(v40, FILE_mylife_mydata_target, lbl_1_data_13655C);
-        LifeGoalLine_SetPos(((void **)(arg0 + 0x3358))[i], v40);
-        ((s32 *)(arg0 + 0x2FDC))[idx] += add;
-        ScrollListBase_AddRowNode(((V43A200 **)(arg0 + 0x2BD0))[idx], ((void **)(arg0 + 0x2C20))[i], 0);
-        ((u16 *)(arg0 + 0x2FB2))[idx]++;
+        LifeGoalLine_SetPos(((LifeGoalsMenu *)arg0)->unk3358[i], v40);
+        ((LifeGoalsMenu *)arg0)->unk2FDC[idx] += add;
+        ScrollListBase_AddRowNode(((V43A200 *)((LifeGoalsMenu *)arg0)->scrollLists[idx]), ((void **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists[20])))[i], 0);
+        ((u16 *)(arg0 + OFFSET_OF(LifeGoalsMenu, unk2FB2)))[idx]++;
     }
 
     Math_ClearRect(rect);
@@ -427,21 +430,21 @@ extern "C" void LifeGoalsMenu_Build(u8 *arg0) {
     rect[2] = b0[0];
     rect[3] = b0[1];
     for (i = 0; i < ((LifeGoalsMenu *)arg0)->unk2F90; i++) {
-        if (((u16 *)(arg0 + 0x2FB2))[i] != 0) {
+        if (((u16 *)(arg0 + OFFSET_OF(LifeGoalsMenu, unk2FB2)))[i] != 0) {
             SeasonLayout_GetPictureSpanByPair(&v10, FILE_mylife_mydata_target, &lbl_1_data_136520[0]);
-            ScrollList_Init(((V43A200 **)(arg0 + 0x2BD0))[i], ((VObj445428 **)(arg0 + 0x2F40))[i], &v10, c0, 6, ((u16 *)(arg0 + 0x2FB2))[i], -1);
-            ScrollListBase_AddScrollBarByIds(((V43A200 **)(arg0 + 0x2BD0))[i], FILE_mylife_mydata_target, &lbl_1_data_136530[0], 1);
-            Pane_AddPos(ScrollListBase_GetLayerNode(((V43A200 **)(arg0 + 0x2BD0))[i], 6), base);
-            ScrollListBase_SetClipRect(((V43A200 **)(arg0 + 0x2BD0))[i], rect, 1);
-            ((V43A200 **)(arg0 + 0x2BD0))[i]->v2C(0);
-            ((V43A200 **)(arg0 + 0x2BD0))[i]->v30(0);
+            ScrollList_Init(((V43A200 *)((LifeGoalsMenu *)arg0)->scrollLists[i]), ((VObj445428 **)(arg0 + OFFSET_OF(LifeGoalsMenu, unk2F40)))[i], &v10, c0, 6, ((u16 *)(arg0 + OFFSET_OF(LifeGoalsMenu, unk2FB2)))[i], -1);
+            ScrollListBase_AddScrollBarByIds(((V43A200 *)((LifeGoalsMenu *)arg0)->scrollLists[i]), FILE_mylife_mydata_target, &lbl_1_data_136530[0], 1);
+            Pane_AddPos(ScrollListBase_GetLayerNode(((V43A200 *)((LifeGoalsMenu *)arg0)->scrollLists[i]), 6), base);
+            ScrollListBase_SetClipRect(((V43A200 *)((LifeGoalsMenu *)arg0)->scrollLists[i]), rect, 1);
+            ((V43A200 **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists)))[i]->v2C(0);
+            ((V43A200 **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists)))[i]->v30(0);
         }
     }
-    if (((u16 *)(arg0 + 0x2FB2))[PageArrows_GetIndex((void *)(((LifeGoalsMenu *)arg0)->unk2BC4))] != 0) {
-        ((V43A200 **)(arg0 + 0x2BD0))[PageArrows_GetIndex((void *)(((LifeGoalsMenu *)arg0)->unk2BC4))]->v2C(1);
-        ((V43A200 **)(arg0 + 0x2BD0))[PageArrows_GetIndex((void *)(((LifeGoalsMenu *)arg0)->unk2BC4))]->v30(1);
+    if (((u16 *)(arg0 + OFFSET_OF(LifeGoalsMenu, unk2FB2)))[PageArrows_GetIndex((void *)((s32)((LifeGoalsMenu *)arg0)->unk2BC4))] != 0) {
+        ((V43A200 **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists)))[PageArrows_GetIndex((void *)((s32)((LifeGoalsMenu *)arg0)->unk2BC4))]->v2C(1);
+        ((V43A200 **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists)))[PageArrows_GetIndex((void *)((s32)((LifeGoalsMenu *)arg0)->unk2BC4))]->v30(1);
     }
-    ((LifeGoalsMenu *)arg0)->unk3354 = Pane_GetX(ScrollListBase_GetLayerNode(((V43A200 **)(arg0 + 0x2BD0))[PageArrows_GetIndex((void *)(((LifeGoalsMenu *)arg0)->unk2BC4))], 3));
+    ((LifeGoalsMenu *)arg0)->unk3354 = Pane_GetX(ScrollListBase_GetLayerNode(((V43A200 **)(arg0 + OFFSET_OF(LifeGoalsMenu, scrollLists)))[PageArrows_GetIndex((void *)((s32)((LifeGoalsMenu *)arg0)->unk2BC4))], 3));
 }
 
 /* Writes the text of the goal under the cursor. */
@@ -468,7 +471,7 @@ extern void *lbl_1_data_1366E0[];
 void *LifeDayChangeScreen_Create(u8 *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_136728);
-    *(Words3 *)(arg0 + 0x2B98) = (*(Words3 *)lbl_1_data_1366E0);
+    *(Words3 *)&((LifeDayChangeScreen *)arg0)->obj2B98[0] = (*(Words3 *)lbl_1_data_1366E0);
     *(s32 *)((u8 *)&((LifeDayChangeScreen *)arg0)->lifeDayAdvance) = 0;
     *(s32 *)((u8 *)&((LifeDayChangeScreen *)arg0)->lifeNightfall) = 0;
     return arg0;
@@ -524,10 +527,10 @@ void LifeDayChangeScreen_BuildStep(u8 *arg0) {
     Life_PlanToday(buf);
     if (LifeSeason_GetDayPart() == 0 && LifePlan_IsSplit(buf) != 0) {
         ((LifeDayChangeScreen *)arg0)->lifeNightfall = LifeNightfall_New(arg0);
-        *(Words3 *)(arg0 + 0x2B98) = (*(Words3 *)lbl_1_data_1366EC);
+        *(Words3 *)&((LifeDayChangeScreen *)arg0)->obj2B98[0] = (*(Words3 *)lbl_1_data_1366EC);
     } else {
         ((LifeDayChangeScreen *)arg0)->lifeDayAdvance = LifeDayAdvance_New(arg0);
-        *(Words3 *)(arg0 + 0x2B98) = (*(Words3 *)lbl_1_data_1366F8);
+        *(Words3 *)&((LifeDayChangeScreen *)arg0)->obj2B98[0] = (*(Words3 *)lbl_1_data_1366F8);
     }
 }
 
@@ -542,7 +545,7 @@ extern "C" void LifeDayChangeScreen_Update(Obj43AD20 *arg0) {
         } else {
             Scene_RequestChange(Scene_GetManager(), 0x14F);
         }
-        *(Words3 *)((u8 *)arg0 + 0x2B98) = (*(Words3 *)lbl_1_data_136704);
+        *(Words3 *)&((LifeDayChangeScreen *)arg0)->obj2B98[0] = (*(Words3 *)lbl_1_data_136704);
     }
 }
 #pragma cplusplus reset
@@ -560,7 +563,7 @@ s32 fn_1_43ADC0(void) { return 0; }
 /* Starts the change from day to night, when there is still something to do that day. */
 s32 LifeDayChangeScreen_StartNight(u8 *arg0) {
     LifeNightfall_Start(((LifeDayChangeScreen *)arg0)->lifeNightfall);
-    *(Words3 *)(arg0 + 0x2B98) = (*(Words3 *)lbl_1_data_136710);
+    *(Words3 *)&((LifeDayChangeScreen *)arg0)->obj2B98[0] = (*(Words3 *)lbl_1_data_136710);
     return 1;
 }
 
@@ -568,7 +571,7 @@ s32 LifeDayChangeScreen_StartNight(u8 *arg0) {
 /* Starts the step to the next day. */
 extern "C" s32 LifeDayChangeScreen_StartNextDay(u8 *arg0) {
     (((VObj43AE18 *)((LifeDayChangeScreen *)arg0)->lifeDayAdvance))->v1C(1, 0);
-    *(Words3 *)(arg0 + 0x2B98) = (*(Words3 *)lbl_1_data_13671C);
+    *(Words3 *)&((LifeDayChangeScreen *)arg0)->obj2B98[0] = (*(Words3 *)lbl_1_data_13671C);
     return 1;
 }
 #pragma cplusplus reset
@@ -628,12 +631,17 @@ void LifeNightTalkScreen_RequestFiles(void) {
     fn_1_DA864(Scene_GetManager(), ((u8 *)lbl_1_rodata_2A948));
 }
 
+/* 0x2E20 bytes */
+typedef struct LifeNightTalkScreen {
+    /* 0000 */ LifeTalkScreen screen;
+} LifeNightTalkScreen;
+
 /* Builds the talks that come after the day goes by when its files are in. */
 void LifeNightTalkScreen_BuildStep(void *arg0) {
     u8 buf[0x30];
     LifeTalkScreen_BuildStep(arg0);
     LifeStatus_GetKept(buf);
-    LifePlayerBox_SetValues(LifePlayerBoxHolder_Get((u8 *)arg0 + 0x2BC8), buf);
+    LifePlayerBox_SetValues(LifePlayerBoxHolder_Get(&((LifeNightTalkScreen *)arg0)->screen.lifePlayerBox), buf);
 }
 
 /* Gives the player's data kept before the day went by. */
@@ -760,7 +768,7 @@ void LifeFadedTalkScreen_BuildStep(void *arg0) {
     extern f32 lbl_1_rodata_2A958;
     f32 v[4] __attribute__((aligned(16)));
     LifeTalkScreen_BuildStep(arg0);
-    fn_1_85C1C(((LifeFadedTalkScreen *)arg0)->unk2B98);
+    fn_1_85C1C(((LifeFadedTalkScreen *)arg0)->screen.unk2B98);
     Fade_SetColorVector(Math_SetFourFloats(v, 0.0f, 0.0f, 0.0f, 1.0f));
 }
 

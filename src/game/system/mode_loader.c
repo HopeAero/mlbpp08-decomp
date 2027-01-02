@@ -1,5 +1,7 @@
 /* ModeLoader and StepStack. Code from 0xABF20 to 0xAE0CC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
 #include "game/types.h"
 #include "game/system/types.h"
 #include "engine/2d/update_task.h"
@@ -392,14 +394,25 @@ void *ModeLoader_New(void *arg0) {
     return p;
 }
 
+typedef struct StepStack {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4[5];
+    /* 18 */ s32 unk18;
+    /* 1C */ s32 unk1C[5];
+    /* 30 */ s32 unk30[5];
+    /* 44 */ s32 unk44[5];
+} StepStack;
+
+/* 0xF4 bytes */
 typedef struct ModeLoader {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ s32 unk38;
-    /* 003C */ s32 unk3C;
-    /* 0040 */ s32 unk40;
-    /* 0044 */ u8 obj44[0x58];
-    /* 009C */ u8 obj9C[0x4];
+    /* 00 */ UpdateTask task;
+    /* 38 */ s32 unk38;
+    /* 3C */ s32 unk3C;
+    /* 40 */ s32 unk40;
+    /* 44 */ StepStack stepStack44;
+    /* 9C */ StepStack stepStack9C;
 } ModeLoader;
+
 /* Tells whether what the present mode needs is in memory, asking for it if the mode has changed. */
 int ModeLoader_IsReady(u8 *arg0) {
     if ((u32)(((ModeLoader *)arg0)->unk40 - 1) <= 1) {
@@ -433,11 +446,11 @@ void *ModeLoader_Create(void *arg0) {
     ((ModeLoader *)p)->unk38 = 12;
     ((ModeLoader *)p)->unk3C = 0;
     ((ModeLoader *)p)->unk40 = 0;
-    StepStack_Create(((ModeLoader *)p)->obj44);
-    StepStack_Create(((ModeLoader *)p)->obj9C);
+    StepStack_Create(&((ModeLoader *)p)->stepStack44);
+    StepStack_Create(&((ModeLoader *)p)->stepStack9C);
     gModeLoader[0] = p;
-    fn_1_ADB60((int *)(p + 0x44), (s32)p);
-    fn_1_ADB60((int *)(p + 0x9C), (s32)p);
+    fn_1_ADB60((int *)(p + OFFSET_OF(ModeLoader, stepStack44)), (s32)p);
+    fn_1_ADB60((int *)(p + OFFSET_OF(ModeLoader, stepStack9C)), (s32)p);
     return p;
 }
 
@@ -451,8 +464,8 @@ void *ModeLoader_Destroy(void *arg0, s32 arg1) {
             Module_Unload(Engine_GetModules(), unk3c);
         }
         gModeLoader[0] = 0;
-        StepStack_Destroy((int)(((ModeLoader *)arg0)->obj9C), -1);
-        StepStack_Destroy((int)(((ModeLoader *)arg0)->obj44), -1);
+        StepStack_Destroy((int)(&((ModeLoader *)arg0)->stepStack9C), -1);
+        StepStack_Destroy((int)(&((ModeLoader *)arg0)->stepStack44), -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -519,13 +532,13 @@ void ModeLoader_RunSteps(void * arg0_) {
         lbl_1_data_C718[0].v = lbl_1_data_C750;
         lbl_1_bss_78EC = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj44, (AC738_Entry *)lbl_1_data_C718, 1);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack44, (AC738_Entry *)lbl_1_data_C718, 1);
     if (!lbl_1_bss_78ED) {
         lbl_1_data_C730[0].v = lbl_1_data_C75C;
         lbl_1_data_C730[1].v = lbl_1_data_C768;
         lbl_1_bss_78ED = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_C730, 2);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_C730, 2);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -569,7 +582,7 @@ void fn_1_AC3CC(void) {
 /* First step of the loader: notes that it is working. */
 void ModeLoader_Begin(void *arg0) {
     ((ModeLoader *)arg0)->unk40 = 1;
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 extern s8 lbl_1_bss_78F0;
@@ -639,7 +652,7 @@ void ModeLoader_RunMode(u8 *arg0) {
         lbl_1_data_C7F8[14].v = lbl_1_data_C990;
         lbl_1_bss_78EF = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_C7F8, 15);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_C7F8, 15);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -675,7 +688,7 @@ void ModeLoader_RunNone(void * arg0_) {
         lbl_1_data_C9A8[2].v = lbl_1_data_C9F0;
         lbl_1_bss_78F0 = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_C9A8, 3);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_C9A8, 3);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -685,7 +698,7 @@ void ModeLoader_RunNone(void * arg0_) {
 /* Loader of the parts of the program: notes that no mode can begin. */
 void ModeLoader_FinishNone(void *arg0) {
     ((ModeLoader *)arg0)->unk40 = 0;
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: with no mode, waits until another mode is asked for. */
@@ -693,12 +706,12 @@ void ModeLoader_WaitNone(void *arg0) {
     if (((ModeLoader *)arg0)->unk40 != 2) {
         return;
     }
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: goes from no mode back to the choice of mode. */
 void ModeLoader_LeaveNone(void *arg0) {
-    StepStack_SetOuterStep(((ModeLoader *)arg0)->obj9C, 0xe);
+    StepStack_SetOuterStep(&((ModeLoader *)arg0)->stepStack9C, 0xe);
 }
 
 #pragma schedule off
@@ -727,7 +740,7 @@ void ModeLoader_RunExhibition(void * arg0_) {
         lbl_1_data_CA08[2].v = lbl_1_data_CA50;
         lbl_1_bss_78F1 = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_CA08, 3);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_CA08, 3);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -736,19 +749,19 @@ void ModeLoader_RunExhibition(void * arg0_) {
 /* Loader of the parts of the program: notes that Exhibition can begin. */
 void ModeLoader_FinishExhibition(void *arg0) {
     ((ModeLoader *)arg0)->unk40 = 0;
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: with Exhibition, waits until another mode is asked for. */
 void ModeLoader_WaitExhibition(void *arg0) {
     if (((ModeLoader *)arg0)->unk40 == 2) {
-        StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+        StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
     }
 }
 
 /* Loader of the parts of the program: goes from Exhibition back to the choice of mode. */
 void ModeLoader_LeaveExhibition(void *arg0) {
-    StepStack_SetOuterStep(((ModeLoader *)arg0)->obj9C, 0xe);
+    StepStack_SetOuterStep(&((ModeLoader *)arg0)->stepStack9C, 0xe);
 }
 
 #pragma use_lmw_stmw on
@@ -793,7 +806,7 @@ void ModeLoader_RunSeason(void * arg0_) {
         lbl_1_data_CA78[5].v = lbl_1_data_CB14;
         lbl_1_bss_78F2 = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_CA78, 6);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_CA78, 6);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -803,29 +816,29 @@ void ModeLoader_RunSeason(void * arg0_) {
 
 /* Loader of the parts of the program: Season needs none, so the loading step is passed over. */
 void ModeLoader_SkipSeasonLoad(s32 arg0) {
-    StepStack_GoNext((void *)((s32)((ModeLoader *)arg0)->obj9C));
-    StepStack_GoNext((void *)(arg0 + 0x9c));
+    StepStack_GoNext((void *)((s32)(&((ModeLoader *)arg0)->stepStack9C)));
+    StepStack_GoNext((void *)(arg0 + OFFSET_OF(ModeLoader, stepStack9C)));
 }
 
 /* Loader of the parts of the program: notes that Season can begin. */
 void ModeLoader_FinishSeason(void *arg0) {
     ((ModeLoader *)arg0)->unk40 = 0;
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: with Season, waits until another mode is asked for. */
 void ModeLoader_WaitSeason(s32 arg0) {
     if (((ModeLoader *)arg0)->unk40 == 2) {
-        StepStack_GoNext((void *)((s32)((ModeLoader *)arg0)->obj9C));
+        StepStack_GoNext((void *)((s32)(&((ModeLoader *)arg0)->stepStack9C)));
         if (((ModeLoader *)arg0)->unk3C == 0) {
-            StepStack_GoNext((void *)(arg0 + 0x9c));
+            StepStack_GoNext((void *)(arg0 + OFFSET_OF(ModeLoader, stepStack9C)));
         }
     }
 }
 
 /* Loader of the parts of the program: goes from Season back to the choice of mode. */
 void ModeLoader_LeaveSeason(void *arg0) {
-    StepStack_SetOuterStep(((ModeLoader *)arg0)->obj9C, 0xe);
+    StepStack_SetOuterStep(&((ModeLoader *)arg0)->stepStack9C, 0xe);
 }
 
 #pragma use_lmw_stmw on
@@ -863,7 +876,7 @@ void ModeLoader_RunLeague(void * arg0_) {
         lbl_1_data_CB38[5].v = lbl_1_data_CBD4;
         lbl_1_bss_78F3 = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_CB38, 6);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_CB38, 6);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -872,29 +885,29 @@ void ModeLoader_RunLeague(void * arg0_) {
 
 /* Loader of the parts of the program: League needs none, so the loading step is passed over. */
 void ModeLoader_SkipLeagueLoad(s32 arg0) {
-    StepStack_GoNext((void *)((s32)((ModeLoader *)arg0)->obj9C));
-    StepStack_GoNext((void *)(arg0 + 0x9c));
+    StepStack_GoNext((void *)((s32)(&((ModeLoader *)arg0)->stepStack9C)));
+    StepStack_GoNext((void *)(arg0 + OFFSET_OF(ModeLoader, stepStack9C)));
 }
 
 /* Loader of the parts of the program: notes that League can begin. */
 void ModeLoader_FinishLeague(void *arg0) {
     ((ModeLoader *)arg0)->unk40 = 0;
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: with League, waits until another mode is asked for. */
 void ModeLoader_WaitLeague(s32 arg0) {
     if (((ModeLoader *)arg0)->unk40 == 2) {
-        StepStack_GoNext((void *)((s32)((ModeLoader *)arg0)->obj9C));
+        StepStack_GoNext((void *)((s32)(&((ModeLoader *)arg0)->stepStack9C)));
         if (((ModeLoader *)arg0)->unk3C == 0) {
-            StepStack_GoNext((void *)(arg0 + 0x9c));
+            StepStack_GoNext((void *)(arg0 + OFFSET_OF(ModeLoader, stepStack9C)));
         }
     }
 }
 
 /* Loader of the parts of the program: goes from League back to the choice of mode. */
 void ModeLoader_LeaveLeague(void *arg0) {
-    StepStack_SetOuterStep(((ModeLoader *)arg0)->obj9C, 0xe);
+    StepStack_SetOuterStep(&((ModeLoader *)arg0)->stepStack9C, 0xe);
 }
 
 extern s8 lbl_1_bss_78F4;
@@ -922,7 +935,7 @@ void ModeLoader_RunPractice(u8 *arg0) {
         lbl_1_data_CBF0[2].v = lbl_1_data_CC38;
         lbl_1_bss_78F4 = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_CBF0, 3);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_CBF0, 3);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -931,7 +944,7 @@ void ModeLoader_RunPractice(u8 *arg0) {
 /* Loader of the parts of the program: notes that practice can begin. */
 void ModeLoader_FinishPractice(void *arg0) {
     ((ModeLoader *)arg0)->unk40 = 0;
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: with practice, waits until another mode is asked for. */
@@ -939,12 +952,12 @@ void ModeLoader_WaitPractice(void *arg0) {
     if (((ModeLoader *)arg0)->unk40 != 2) {
         return;
     }
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: goes from practice back to the choice of mode. */
 void ModeLoader_LeavePractice(void *arg0) {
-    StepStack_SetOuterStep(((ModeLoader *)arg0)->obj9C, 0xe);
+    StepStack_SetOuterStep(&((ModeLoader *)arg0)->stepStack9C, 0xe);
 }
 
 #pragma cplusplus on
@@ -986,7 +999,7 @@ void ModeLoader_RunSuccess(void * arg0_) {
         lbl_1_data_CC60[5].v = lbl_1_data_CCFC;
         lbl_1_bss_78F5 = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_CC60, 6);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_CC60, 6);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -997,29 +1010,29 @@ void ModeLoader_RunSuccess(void * arg0_) {
 #pragma cplusplus reset
 /* Loader of the parts of the program: Success needs none, so the loading step is passed over. */
 void ModeLoader_SkipSuccessLoad(s32 arg0) {
-    StepStack_GoNext((void *)((s32)((ModeLoader *)arg0)->obj9C));
-    StepStack_GoNext((void *)(arg0 + 0x9c));
+    StepStack_GoNext((void *)((s32)(&((ModeLoader *)arg0)->stepStack9C)));
+    StepStack_GoNext((void *)(arg0 + OFFSET_OF(ModeLoader, stepStack9C)));
 }
 
 /* Loader of the parts of the program: notes that Success can begin. */
 void ModeLoader_FinishSuccess(void *arg0) {
     ((ModeLoader *)arg0)->unk40 = 0;
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: with Success, waits until another mode is asked for. */
 void ModeLoader_WaitSuccess(s32 arg0) {
     if (((ModeLoader *)arg0)->unk40 == 2) {
-        StepStack_GoNext((void *)((s32)((ModeLoader *)arg0)->obj9C));
+        StepStack_GoNext((void *)((s32)(&((ModeLoader *)arg0)->stepStack9C)));
         if (((ModeLoader *)arg0)->unk3C == 0) {
-            StepStack_GoNext((void *)(arg0 + 0x9c));
+            StepStack_GoNext((void *)(arg0 + OFFSET_OF(ModeLoader, stepStack9C)));
         }
     }
 }
 
 /* Loader of the parts of the program: goes from Success back to the choice of mode. */
 void ModeLoader_LeaveSuccess(void *arg0) {
-    StepStack_SetOuterStep(((ModeLoader *)arg0)->obj9C, 0xe);
+    StepStack_SetOuterStep(&((ModeLoader *)arg0)->stepStack9C, 0xe);
 }
 
 #pragma cplusplus on
@@ -1061,7 +1074,7 @@ void ModeLoader_RunArrange(void * arg0_) {
         lbl_1_data_CD20[5].v = lbl_1_data_CDBC;
         lbl_1_bss_78F6 = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_CD20, 6);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_CD20, 6);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -1073,29 +1086,29 @@ void ModeLoader_RunArrange(void * arg0_) {
 
 /* Loader of the parts of the program: Arrange needs none, so the loading step is passed over. */
 void ModeLoader_SkipArrangeLoad(s32 arg0) {
-    StepStack_GoNext((void *)((s32)((ModeLoader *)arg0)->obj9C));
-    StepStack_GoNext((void *)(arg0 + 0x9c));
+    StepStack_GoNext((void *)((s32)(&((ModeLoader *)arg0)->stepStack9C)));
+    StepStack_GoNext((void *)(arg0 + OFFSET_OF(ModeLoader, stepStack9C)));
 }
 
 /* Loader of the parts of the program: notes that Arrange can begin. */
 void ModeLoader_FinishArrange(void *arg0) {
     ((ModeLoader *)arg0)->unk40 = 0;
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: with Arrange, waits until another mode is asked for. */
 void ModeLoader_WaitArrange(s32 arg0) {
     if (((ModeLoader *)arg0)->unk40 == 2) {
-        StepStack_GoNext((void *)((s32)((ModeLoader *)arg0)->obj9C));
+        StepStack_GoNext((void *)((s32)(&((ModeLoader *)arg0)->stepStack9C)));
         if (((ModeLoader *)arg0)->unk3C == 0) {
-            StepStack_GoNext((void *)(arg0 + 0x9c));
+            StepStack_GoNext((void *)(arg0 + OFFSET_OF(ModeLoader, stepStack9C)));
         }
     }
 }
 
 /* Loader of the parts of the program: goes from Arrange back to the choice of mode. */
 void ModeLoader_LeaveArrange(void *arg0) {
-    StepStack_SetOuterStep(((ModeLoader *)arg0)->obj9C, 0xe);
+    StepStack_SetOuterStep(&((ModeLoader *)arg0)->stepStack9C, 0xe);
 }
 
 #pragma push
@@ -1126,7 +1139,7 @@ void ModeLoader_RunMyData(void * arg0_) {
         lbl_1_data_CDD8[2].v = lbl_1_data_CE20;
         lbl_1_bss_78F7 = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_CDD8, 3);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_CDD8, 3);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -1135,7 +1148,7 @@ void ModeLoader_RunMyData(void * arg0_) {
 /* Loader of the parts of the program: notes that My Data can begin. */
 void ModeLoader_FinishMyData(void *arg0) {
     ((ModeLoader *)arg0)->unk40 = 0;
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: with My Data, waits until another mode is asked for. */
@@ -1143,12 +1156,12 @@ void ModeLoader_WaitMyData(void *arg0) {
     if (((ModeLoader *)arg0)->unk40 != 2) {
         return;
     }
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: goes from My Data back to the choice of mode. */
 void ModeLoader_LeaveMyData(void *arg0) {
-    StepStack_SetOuterStep(((ModeLoader *)arg0)->obj9C, 0xe);
+    StepStack_SetOuterStep(&((ModeLoader *)arg0)->stepStack9C, 0xe);
 }
 
 #pragma push
@@ -1180,7 +1193,7 @@ void ModeLoader_RunRemovedMode(void * arg0_) {
         lbl_1_data_CE38[2].v = lbl_1_data_CE80;
         lbl_1_bss_78F8 = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_CE38, 3);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_CE38, 3);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -1188,18 +1201,18 @@ void ModeLoader_RunRemovedMode(void * arg0_) {
 #pragma pop
 void ModeLoader_FinishRemovedMode(void *arg0) {
     ((ModeLoader *)arg0)->unk40 = 0;
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 void ModeLoader_WaitRemovedMode(void *arg0) {
     if (((ModeLoader *)arg0)->unk40 != 2) {
         return;
     }
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 void ModeLoader_LeaveRemovedMode(void *arg0) {
-    StepStack_SetOuterStep(((ModeLoader *)arg0)->obj9C, 0xe);
+    StepStack_SetOuterStep(&((ModeLoader *)arg0)->stepStack9C, 0xe);
 }
 
 #pragma schedule reset
@@ -1228,7 +1241,7 @@ void ModeLoader_RunWiiRemote(void * arg0_) {
         lbl_1_data_CE98[2].v = lbl_1_data_CEE0;
         lbl_1_bss_78F9 = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_CE98, 3);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_CE98, 3);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -1236,7 +1249,7 @@ void ModeLoader_RunWiiRemote(void * arg0_) {
 /* Loader of the parts of the program: notes that the Wii Remote mode can begin. */
 void ModeLoader_FinishWiiRemote(void *arg0) {
     ((ModeLoader *)arg0)->unk40 = 0;
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: with the Wii Remote mode, waits until another mode is asked for. */
@@ -1244,12 +1257,12 @@ void ModeLoader_WaitWiiRemote(void *arg0) {
     if (((ModeLoader *)arg0)->unk40 != 2) {
         return;
     }
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: goes from the Wii Remote mode back to the choice of mode. */
 void ModeLoader_LeaveWiiRemote(void *arg0) {
-    StepStack_SetOuterStep(((ModeLoader *)arg0)->obj9C, 0xe);
+    StepStack_SetOuterStep(&((ModeLoader *)arg0)->stepStack9C, 0xe);
 }
 
 #pragma scheduling off
@@ -1278,7 +1291,7 @@ void ModeLoader_RunHomeRun(void * arg0_) {
         lbl_1_data_CEF8[2].v = lbl_1_data_CF40;
         lbl_1_bss_78FA = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_CEF8, 3);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_CEF8, 3);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -1287,7 +1300,7 @@ void ModeLoader_RunHomeRun(void * arg0_) {
 /* Loader of the parts of the program: notes that Home Run can begin. */
 void ModeLoader_FinishHomeRun(void *arg0) {
     ((ModeLoader *)arg0)->unk40 = 0;
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: with Home Run, waits until another mode is asked for. */
@@ -1295,12 +1308,12 @@ void ModeLoader_WaitHomeRun(void *arg0) {
     if (((ModeLoader *)arg0)->unk40 != 2) {
         return;
     }
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: goes from Home Run back to the choice of mode. */
 void ModeLoader_LeaveHomeRun(void *arg0) {
-    StepStack_SetOuterStep(((ModeLoader *)arg0)->obj9C, 0xe);
+    StepStack_SetOuterStep(&((ModeLoader *)arg0)->stepStack9C, 0xe);
 }
 
 #pragma schedule off
@@ -1329,7 +1342,7 @@ void ModeLoader_RunCards(void * arg0_) {
         lbl_1_data_CF58[2].v = lbl_1_data_CFA0;
         lbl_1_bss_78FB = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_CF58, 3);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_CF58, 3);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -1338,7 +1351,7 @@ void ModeLoader_RunCards(void * arg0_) {
 /* Loader of the parts of the program: notes that the cards can begin. */
 void ModeLoader_FinishCards(void *arg0) {
     ((ModeLoader *)arg0)->unk40 = 0;
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: with the cards, waits until another mode is asked for. */
@@ -1346,12 +1359,12 @@ void ModeLoader_WaitCards(void *arg0) {
     if (((ModeLoader *)arg0)->unk40 != 2) {
         return;
     }
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: goes from the cards back to the choice of mode. */
 void ModeLoader_LeaveCards(void *arg0) {
-    StepStack_SetOuterStep(((ModeLoader *)arg0)->obj9C, 0xe);
+    StepStack_SetOuterStep(&((ModeLoader *)arg0)->stepStack9C, 0xe);
 }
 
 #pragma cplusplus on
@@ -1393,7 +1406,7 @@ void ModeLoader_RunShop(void * arg0_) {
         lbl_1_data_CFC8[5].v = lbl_1_data_D064;
         lbl_1_bss_78FC = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_CFC8, 6);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_CFC8, 6);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -1405,29 +1418,29 @@ void ModeLoader_RunShop(void * arg0_) {
 
 /* Loader of the parts of the program: the shop needs none, so the loading step is passed over. */
 void ModeLoader_SkipShopLoad(s32 arg0) {
-    StepStack_GoNext((void *)((s32)((ModeLoader *)arg0)->obj9C));
-    StepStack_GoNext((void *)(arg0 + 0x9c));
+    StepStack_GoNext((void *)((s32)(&((ModeLoader *)arg0)->stepStack9C)));
+    StepStack_GoNext((void *)(arg0 + OFFSET_OF(ModeLoader, stepStack9C)));
 }
 
 /* Loader of the parts of the program: notes that the shop can begin. */
 void ModeLoader_FinishShop(void *arg0) {
     ((ModeLoader *)arg0)->unk40 = 0;
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: with the shop, waits until another mode is asked for. */
 void ModeLoader_WaitShop(s32 arg0) {
     if (((ModeLoader *)arg0)->unk40 == 2) {
-        StepStack_GoNext((void *)((s32)((ModeLoader *)arg0)->obj9C));
+        StepStack_GoNext((void *)((s32)(&((ModeLoader *)arg0)->stepStack9C)));
         if (((ModeLoader *)arg0)->unk3C == 0) {
-            StepStack_GoNext((void *)(arg0 + 0x9c));
+            StepStack_GoNext((void *)(arg0 + OFFSET_OF(ModeLoader, stepStack9C)));
         }
     }
 }
 
 /* Loader of the parts of the program: goes from the shop back to the choice of mode. */
 void ModeLoader_LeaveShop(void *arg0) {
-    StepStack_SetOuterStep(((ModeLoader *)arg0)->obj9C, 0xe);
+    StepStack_SetOuterStep(&((ModeLoader *)arg0)->stepStack9C, 0xe);
 }
 
 #pragma use_lmw_stmw on
@@ -1466,7 +1479,7 @@ void ModeLoader_RunLife(void * arg0_) {
         lbl_1_data_D088[5].v = lbl_1_data_D124;
         lbl_1_bss_78FD = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_D088, 6);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_D088, 6);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -1476,48 +1489,48 @@ void ModeLoader_RunLife(void * arg0_) {
 
 /* Loader of the parts of the program: MLB Life needs none, so the loading step is passed over. */
 void ModeLoader_SkipLifeLoad(s32 arg0) {
-    StepStack_GoNext((void *)((s32)((ModeLoader *)arg0)->obj9C));
-    StepStack_GoNext((void *)(arg0 + 0x9c));
+    StepStack_GoNext((void *)((s32)(&((ModeLoader *)arg0)->stepStack9C)));
+    StepStack_GoNext((void *)(arg0 + OFFSET_OF(ModeLoader, stepStack9C)));
 }
 
 /* Loader of the parts of the program: notes that MLB Life can begin. */
 void ModeLoader_FinishLife(void *arg0) {
     ((ModeLoader *)arg0)->unk40 = 0;
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 /* Loader of the parts of the program: with MLB Life, waits until another mode is asked for. */
 void ModeLoader_WaitLife(s32 arg0) {
     if (((ModeLoader *)arg0)->unk40 == 2) {
-        StepStack_GoNext((void *)((s32)((ModeLoader *)arg0)->obj9C));
+        StepStack_GoNext((void *)((s32)(&((ModeLoader *)arg0)->stepStack9C)));
         if (((ModeLoader *)arg0)->unk3C == 0) {
-            StepStack_GoNext((void *)(arg0 + 0x9c));
+            StepStack_GoNext((void *)(arg0 + OFFSET_OF(ModeLoader, stepStack9C)));
         }
     }
 }
 
 /* Loader of the parts of the program: goes from MLB Life back to the choice of mode. */
 void ModeLoader_LeaveLife(void *arg0) {
-    StepStack_SetOuterStep(((ModeLoader *)arg0)->obj9C, 0xe);
+    StepStack_SetOuterStep(&((ModeLoader *)arg0)->stepStack9C, 0xe);
 }
 
 void StepStack_SetStep(s32 *p, s32 val);
 /* Picks the group of steps of the mode that is asked for. */
 void ModeLoader_ChooseMode(u8 *arg0) {
     switch (((u32)((ModeLoader *)arg0)->unk38)) {
-    case 12: StepStack_SetStep((s32 *)(((ModeLoader *)arg0)->obj9C), 0); break;
-    case 0: StepStack_SetStep((s32 *)(((ModeLoader *)arg0)->obj9C), 1); break;
-    case 1: StepStack_SetStep((s32 *)(((ModeLoader *)arg0)->obj9C), 2); break;
-    case 2: StepStack_SetStep((s32 *)(((ModeLoader *)arg0)->obj9C), 3); break;
-    case 3: StepStack_SetStep((s32 *)(((ModeLoader *)arg0)->obj9C), 4); break;
-    case 4: StepStack_SetStep((s32 *)(((ModeLoader *)arg0)->obj9C), 5); break;
-    case 5: StepStack_SetStep((s32 *)(((ModeLoader *)arg0)->obj9C), 6); break;
-    case 6: StepStack_SetStep((s32 *)(((ModeLoader *)arg0)->obj9C), 7); break;
-    case 7: StepStack_SetStep((s32 *)(((ModeLoader *)arg0)->obj9C), 9); break;
-    case 8: StepStack_SetStep((s32 *)(((ModeLoader *)arg0)->obj9C), 10); break;
-    case 9: StepStack_SetStep((s32 *)(((ModeLoader *)arg0)->obj9C), 11); break;
-    case 10: StepStack_SetStep((s32 *)(((ModeLoader *)arg0)->obj9C), 12); break;
-    case 11: StepStack_SetStep((s32 *)(((ModeLoader *)arg0)->obj9C), 13); break;
+    case 12: StepStack_SetStep((s32 *)(&((ModeLoader *)arg0)->stepStack9C), 0); break;
+    case 0: StepStack_SetStep((s32 *)(&((ModeLoader *)arg0)->stepStack9C), 1); break;
+    case 1: StepStack_SetStep((s32 *)(&((ModeLoader *)arg0)->stepStack9C), 2); break;
+    case 2: StepStack_SetStep((s32 *)(&((ModeLoader *)arg0)->stepStack9C), 3); break;
+    case 3: StepStack_SetStep((s32 *)(&((ModeLoader *)arg0)->stepStack9C), 4); break;
+    case 4: StepStack_SetStep((s32 *)(&((ModeLoader *)arg0)->stepStack9C), 5); break;
+    case 5: StepStack_SetStep((s32 *)(&((ModeLoader *)arg0)->stepStack9C), 6); break;
+    case 6: StepStack_SetStep((s32 *)(&((ModeLoader *)arg0)->stepStack9C), 7); break;
+    case 7: StepStack_SetStep((s32 *)(&((ModeLoader *)arg0)->stepStack9C), 9); break;
+    case 8: StepStack_SetStep((s32 *)(&((ModeLoader *)arg0)->stepStack9C), 10); break;
+    case 9: StepStack_SetStep((s32 *)(&((ModeLoader *)arg0)->stepStack9C), 11); break;
+    case 10: StepStack_SetStep((s32 *)(&((ModeLoader *)arg0)->stepStack9C), 12); break;
+    case 11: StepStack_SetStep((s32 *)(&((ModeLoader *)arg0)->stepStack9C), 13); break;
     }
     ((ModeLoader *)arg0)->unk40 = 1;
 }
@@ -1552,7 +1565,7 @@ void ModeLoader_LoadModule(void * arg0_) {
         lbl_1_data_D170[2].v = lbl_1_data_D1B8;
         lbl_1_bss_78FE = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_D170, 3);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_D170, 3);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -1561,7 +1574,7 @@ void ModeLoader_LoadModule(void * arg0_) {
 /* Asks for the file of a part of the program. */
 void ModeLoader_StartLoad(u8 *arg0) {
     Module_Load((void *)Engine_GetModules(), ((ModeLoader *)arg0)->unk3C);
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 extern s8 lbl_1_bss_78FF;
@@ -1571,7 +1584,7 @@ void ModeLoader_WaitLoad(u8 *arg0)
 {
     s32 r = Engine_GetModules();
     if (Module_IsLoaded((void *)r, ((ModeLoader *)arg0)->unk3C) != 0) {
-        StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+        StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
     }
 }
 
@@ -1604,7 +1617,7 @@ void ModeLoader_UnloadModule(u8 *arg0) {
         lbl_1_data_D1D0[1].v = lbl_1_data_D1FC;
         lbl_1_bss_78FF = 1;
     }
-    StepStack_Run(((ModeLoader *)arg0)->obj9C, (AC738_Entry *)lbl_1_data_D1D0, 2);
+    StepStack_Run(&((ModeLoader *)arg0)->stepStack9C, (AC738_Entry *)lbl_1_data_D1D0, 2);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -1616,7 +1629,7 @@ void ModeLoader_FreeModule(u8 *arg0)
     s32 r = Engine_GetModules();
     Module_Unload(r, ((ModeLoader *)arg0)->unk3C);
     ((ModeLoader *)arg0)->unk3C = 0;
-    StepStack_GoNext(((ModeLoader *)arg0)->obj9C);
+    StepStack_GoNext(&((ModeLoader *)arg0)->stepStack9C);
 }
 
 void fn_1_ADAB4(u8 *arg0)
@@ -1628,13 +1641,13 @@ void fn_1_ADAB4(u8 *arg0)
 void StepStack_Create(void *p) {
     s32 *arg0 = (s32 *)p;
     int i;
-    arg0[0] = 0;
-    arg0[6] = -1;
+    ((StepStack *)arg0)->unk0 = 0;
+    ((StepStack *)arg0)->unk18 = -1;
     for (i = 0; i < 5; i++) {
-        arg0[i + 1] = 0;
-        arg0[i + 7] = -1;
-        arg0[i + 12] = 0;
-        arg0[i + 17] = -1;
+        ((StepStack *)arg0)->unk4[i] = 0;
+        ((StepStack *)arg0)->unk1C[i] = -1;
+        ((StepStack *)arg0)->unk30[i] = 0;
+        ((StepStack *)arg0)->unk44[i] = -1;
     }
 }
 
@@ -1648,16 +1661,16 @@ int StepStack_Destroy(int arg0, int arg1) {
     return arg0;
 }
 
-void fn_1_ADB60(int* arg0, int arg1) { *arg0 = arg1; }
+void fn_1_ADB60(int* arg0, int arg1) { ((StepStack *)arg0)->unk0 = arg1; }
 
 /* Goes to a step of the level that is running and starts the inner ones again. */
 void StepStack_SetStep(s32 *p, s32 val)
 {
     s32 i;
 
-    p[p[6] + 1] = val;
-    for (i = p[6] + 1; i < 5; i++) {
-        p[i + 1] = 0;
+    ((StepStack *)p)->unk4[p[6]] = val;
+    for (i = ((StepStack *)p)->unk18 + 1; i < 5; i++) {
+        ((StepStack *)p)->unk4[i] = 0;
     }
 }
 
@@ -1665,9 +1678,9 @@ void StepStack_SetStep(s32 *p, s32 val)
 void StepStack_GoNext(void *arg0) {
     s32 *p = arg0;
     s32 i;
-    p[p[6] + 1]++;
-    for (i = p[6] + 1; i < 5; i++) {
-        p[i + 1] = 0;
+    ((StepStack *)p)->unk4[p[6]]++;
+    for (i = ((StepStack *)p)->unk18 + 1; i < 5; i++) {
+        ((StepStack *)p)->unk4[i] = 0;
     }
 }
 
@@ -1698,9 +1711,9 @@ void StepStack_SetStepAt(void *arg0, int arg1, int arg2) {
     int *p = arg0;
     int *q = p + arg1;
     int i;
-    q[1] = arg2;
+    ((StepStack *)p)->unk4[arg1] = arg2;
     for (i = arg1 + 1; i < 5; i++) {
-        p[i + 1] = 0;
+        ((StepStack *)p)->unk4[i] = 0;
     }
 }
 

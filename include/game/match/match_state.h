@@ -14,27 +14,108 @@ typedef struct MatchPoint {
 
 /* Who occupies a place of the field. */
 typedef struct MatchSlot {
-    /* 00 */ u8 player;
-    u8 pad1[0x2];
-    /* 03 */ u8 unk3;
-    u8 pad4[0x4];
-    /* 08 */ u8 *who;
-    /* 0C */ void *unkC;
-    /* 10 */ u8 *unk10;
-    /* 14 */ u8 *record;
+    /* 00 */ u8 player; /* index in the team */
+    /* 01 */ u8 team;
+    /* 02 */ u8 recordTeam;
+    /* 03 */ union { u8 form; u8 unk3; };
+    /* 04 */ MatchPlayer *entry;
+    /* 08 */ u8 *who; /* Player */
+    /* 0C */ union { MatchCondition *condition; void *unkC; };
+    /* 10 */ union { BattingLine *batting; u8 *unk10; };
+    /* 14 */ union { PitchingLine *pitching; u8 *record; };
 } MatchSlot;
+
+/* The controller of a team, as the match sees it. */
+typedef struct MatchPad {
+    /* 000 */ u32 held;
+    /* 004 */ u32 pressed;
+    u8 pad8[0x4];
+    /* 00C */ s16 stickX;
+    /* 00E */ s16 stickY;
+    /* 010 */ s32 unk10;
+    /* 014 */ s32 unk14;
+    /* 018 */ s32 unk18;
+    /* 01C */ s32 unk1C;
+    /* 020 */ s32 unk20;
+    /* 024 */ s32 unk24;
+    /* 028 */ u8 unk28;
+    u8 pad29[0x1];
+    /* 02A */ u8 unk2A;
+    /* 02B */ u8 unk2B;
+    /* 02C */ u8 unk2C;
+    /* 02D */ u8 unk2D;
+    u8 pad2E[0x2];
+    /* 030 */ f32 motion[20][4]; /* of the remote */
+} MatchPad;
+
+/* The best player of the match and why. */
+typedef struct MatchHero {
+    /* 0 */ u8 *team; /* MatchTeam */
+    /* 4 */ u8 kind; /* 0xFF: none */
+    /* 5 */ u8 player;
+    /* 6 */ u8 inning;
+    /* 7 */ u8 bottom;
+    /* 8 */ u8 lead; /* 0: first run, 1: tie broken, 2: comeback, 3: walk-off */
+    /* 9 */ u8 hitKind;
+    /* A */ u8 total;
+    u8 padB[0x1];
+    /* C */ s16 result;
+    u8 padE[0x2];
+} MatchHero;
+
+/* The players of a team with the numbers of their season. */
+typedef struct SeasonRoster {
+    /* 0000 */ u8 seasonPlace[40]; /* of each player in the totals of the season */
+    /* 0028 */ Player players[40];
+} SeasonRoster;
+
+/* In Success, what the own player has done in the match. */
+typedef struct OwnPlayerRecord {
+    /* 00 */ u8 firstStrikeHits;
+    /* 01 */ u8 atBats;
+    /* 02 */ u8 hits;
+    /* 03 */ u8 hitsVersusLefty;
+    /* 04 */ u8 extraBaseHits;
+    /* 05 */ u8 homeRuns;
+    /* 06 */ u8 doublePlays;
+    /* 07 */ u8 sacrificeBunts;
+    /* 08 */ u8 walkRuns; /* by a walk with the bases loaded */
+    /* 09 */ u8 runs;
+    /* 0A */ u8 strikeouts;
+    /* 0B */ u8 walks;
+    /* 0C */ u8 brokenBat;
+    /* 0D */ u8 zoneHits[9]; /* by part of the zone */
+    /* 16 */ u8 zoneHomeRuns[9];
+    /* 1F */ u8 zoneStrikeouts[9];
+    /* 28 */ u8 zoneDoublePlays[9];
+    /* 31 */ u8 leftOutRun; /* outs in a row against left-handed batters */
+    /* 32 */ u8 bestLeftOutRun;
+    /* 33 */ u8 unk33;
+    /* 34 */ u8 straightStrikeouts;
+    /* 35 */ u8 breakingStrikeouts;
+    /* 36 */ u8 cornerStrikes;
+    /* 37 */ u8 outs;
+    /* 38 */ u8 hitsAllowed;
+    /* 39 */ u8 homeRunsAllowed;
+    /* 3A */ u8 walksAllowed;
+    /* 3B */ u8 earnedRunsAllowed;
+    /* 3C */ u8 runsAllowed;
+    /* 3D */ u8 ownEarnedRuns; /* of runners that the own player put on base */
+    /* 3E */ u8 outCount;
+    u8 pad3F[0x1];
+} OwnPlayerRecord;
 
 typedef struct MatchState {
     /* 00000 */ u8 inning;
     /* 00001 */ u8 innings;
     /* 00002 */ u8 bottom;
-    /* 00003 */ u8 unk3;
-    /* 00004 */ u8 unk4;
+    /* 00003 */ union { u8 firstTeamHome; u8 unk3; }; /* 1: teamData[0] plays at home */
+    /* 00004 */ union { u8 stadium; u8 unk4; };
     u8 pad5[0x3];
     /* 00008 */ s32 atBatView;
-    u8 padC[0x1];
-    /* 0000D */ u8 unkD;
-    /* 0000E */ u8 unkE;
+    /* 000C */ u8 unkC;
+    /* 0000D */ u8 homeTeam;
+    /* 0000E */ u8 awayTeam;
     /* 0000F */ u8 homePark; /* stadium of the home team, which may not be the one of this match */
     u8 pad10[0x1];
     /* 00011 */ u8 wind;
@@ -43,76 +124,77 @@ typedef struct MatchState {
     /* 00014 */ u8 windFrom;
     /* 00015 */ u8 unk15;
     /* 00016 */ u8 rain;
-    /* 00017 */ u8 unk17;
+    /* 00017 */ u8 lastRain;
     /* 00018 */ u8 leftBatter;
     /* 00019 */ u8 leftPitcher;
     /* 0001A */ u8 strikes;
     /* 0001B */ u8 balls;
     /* 0001C */ u8 outs;
-    /* 0001D */ u8 unk1D;
+    /* 0001D */ u8 inningHits;
     /* 0001E */ u8 unk1E;
     /* 0001F */ u8 unk1F;
-    /* 00020 */ u8 unk20;
-    /* 00021 */ u8 unk21;
-    /* 00022 */ u8 unk22;
+    /* 00020 */ u8 basesAtPitch; /* one bit for each base */
+    /* 00021 */ union { u8 pauseBlocked; u8 unk21; };
+    /* 00022 */ union { u8 menuTeam; u8 unk22; }; /* 1 or 2: whose menu is open */
     /* 00023 */ u8 unk23;
     /* 00024 */ u8 pauseChoice;
     /* 00025 */ u8 unk25;
-    /* 00026 */ u8 unk26;
-    /* 00027 */ u8 unk27;
-    /* 00028 */ u8 unk28;
+    /* 00026 */ u8 errors; /* the players make mistakes */
+    /* 00027 */ union { u8 mercyRuns; u8 unk27; }; /* difference that ends the match */
+    /* 00028 */ u8 lastInning;
     /* 00029 */ u8 hasDesignatedHitter;
     /* 0002A */ u8 slowPitches;
     /* 0002B */ u8 unk2B;
     /* 0002C */ u8 isStepDone;
     u8 pad2D[0x3];
     /* 00030 */ s32 unk30;
-    /* 00034 */ u16 unk34;
+    /* 00034 */ u16 phaseTimer;
     /* 00036 */ u16 unk36;
     u8 pad38[0x2];
-    /* 0003A */ u8 unk3A;
+    /* 0003A */ u8 atBatOver;
     /* 0003B */ u8 play;
     /* 0003C */ u8 unk3C;
-    /* 0003D */ u8 unk3D;
-    /* 0003E */ u8 unk3E;
-    u8 pad3F[0xE];
+    /* 0003D */ u8 pitchArrived;
+    /* 0003E */ union { u8 lastResults[5]; u8 unk3E; }; /* of the plate appearances, the last one first */
+    /* 00043 */ u8 lastRuns[5];
+    /* 00048 */ u8 lastPitchers[5];
     /* 0004D */ u8 unk4D;
     /* 0004E */ u8 cpuSubKind;
-    /* 0004F */ u8 unk4F;
-    /* 00050 */ u8 unk50;
-    /* 00051 */ u8 unk51;
-    /* 00052 */ u8 unk52;
-    /* 00053 */ u8 unk53;
-    /* 00054 */ u8 unk54;
+    /* 0004F */ union { u8 subPlace; u8 unk4F; };
+    /* 00050 */ union { u8 subPlayer; u8 unk50; };
+    /* 00051 */ u8 subOrdered;
+    /* 00052 */ union { u8 winningPitcher; u8 unk52; }; /* 0xFF: none */
+    /* 00053 */ union { u8 losingPitcher; u8 unk53; };
+    /* 00054 */ union { u8 savingPitcher; u8 unk54; };
     /* 00055 */ u8 infieldFormation;
     /* 00056 */ u8 outfieldFormation;
     u8 pad57[0x2];
-    /* 00059 */ u8 unk59;
-    /* 0005A */ u8 unk5A;
-    /* 0005B */ u8 unk5B;
+    /* 00059 */ union { u8 walkOff; u8 unk59; };
+    /* 0005A */ union { u8 runLimit; u8 unk5A; }; /* the limit of runs has been reached */
+    /* 0005B */ u8 inningReached; /* somebody has reached a base */
     /* 0005C */ u8 outsSoFar;
-    /* 0005D */ u8 unk5D;
-    /* 0005E */ u8 unk5E;
-    /* 0005F */ u8 unk5F;
-    /* 00060 */ u8 unk60;
+    /* 0005D */ u8 inningOver;
+    /* 0005E */ u8 endKind;
+    /* 0005F */ u8 matchOver;
+    /* 00060 */ u8 pickoff;
     /* 00061 */ u8 unk61;
     /* 00062 */ u16 unk62;
-    /* 00064 */ u8 unk64;
-    /* 00065 */ u8 unk65;
-    /* 00066 */ u8 unk66;
-    /* 00067 */ u8 unk67;
-    /* 00068 */ u8 unk68;
+    /* 00064 */ u8 decidingPlayer; /* who put the team ahead */
+    /* 00065 */ u8 decidingInning;
+    /* 00066 */ u8 decidingBottom;
+    /* 00067 */ u8 decidingLead; /* 0: first run, 1: tie broken, 2: comeback, 3: walk-off */
+    /* 00068 */ u8 decidingHitKind;
     u8 pad69[0x1];
-    /* 0006A */ s16 unk6A;
-    /* 0006C */ u16 unk6C;
-    /* 0006E */ u8 unk6E;
-    /* 0006F */ u8 unk6F;
-    /* 00070 */ u8 unk70;
+    /* 0006A */ s16 decidingResult;
+    /* 0006C */ u16 tyingResult;
+    /* 0006E */ u8 tyingPlayer;
+    /* 0006F */ u8 tyingRuns;
+    /* 00070 */ u8 tyingHit;
     u8 pad71[0x3];
-    /* 00074 */ s32 unk74;
+    /* 00074 */ s32 tyingTeam;
     /* 00078 */ void *winner;
     /* 0007C */ void *loser;
-    /* 00080 */ u8 *unk80;
+    /* 00080 */ Player *seasonPlayer; /* the player with the numbers of the season */
     /* 00084 */ u8 unk84;
     /* 00085 */ u8 unk85;
     /* 00086 */ u8 unk86;
@@ -127,7 +209,7 @@ typedef struct MatchState {
     /* 00090 */ u16 unk90;
     /* 00092 */ u16 unk92;
     /* 00094 */ s32 unk94;
-    u8 pad98[0x1];
+    /* 0098 */ u8 unk98;
     /* 00099 */ u8 unk99;
     /* 0009A */ u8 unk9A;
     /* 0009B */ u8 unk9B;
@@ -157,7 +239,8 @@ typedef struct MatchState {
     /* 00380 */ f32 below2mZ;
     /* 00384 */ f32 below3mX;
     /* 00388 */ f32 below3mZ;
-    u8 pad38C[0x8];
+    /* 038C */ f32 unk38C;
+    /* 0390 */ f32 unk390;
     /* 00394 */ f32 wallX;
     /* 00398 */ f32 wallZ;
     u8 pad39C[0x2];
@@ -175,14 +258,15 @@ typedef struct MatchState {
     /* 003B2 */ u8 unk3B2;
     /* 003B3 */ u8 unk3B3;
     /* 003B4 */ u8 unk3B4;
-    u8 pad3B5[0xC];
+    u8 pad3B5[0xB];
+    /* 03C0 */ u8 obj3C0[0x1];
     /* 003C1 */ u8 unk3C1;
     /* 003C2 */ s16 unk3C2;
     u8 pad3C4[0x4];
     /* 003C8 */ u8 phase;
-    /* 003C9 */ u8 unk3C9;
+    /* 003C9 */ u8 phaseResult;
     /* 003CA */ u8 step;
-    /* 003CB */ u8 unk3CB;
+    /* 003CB */ u8 stepDone;
     u8 pad3CC[0x4];
     /* 003D0 */ u16 unk3D0;
     /* 003D2 */ u8 isDemo;
@@ -196,69 +280,47 @@ typedef struct MatchState {
     /* 003DA */ u8 unk3DA;
     /* 003DB */ u8 unk3DB;
     u8 pad3DC[0x4];
-    /* 003E0 */ u32 unk3E0;
-    /* 003E4 */ u32 unk3E4;
-    u8 pad3E8[0x6];
-    /* 003EE */ s16 unk3EE;
-    u8 pad3F0[0x164];
-    /* 00554 */ u32 unk554;
-    u8 pad558[0x6];
-    /* 0055E */ s16 unk55E;
-    u8 pad560[0x160];
+    /* 003E0 */ MatchPad pads[2]; /* by team */
     /* 006C0 */ u8 unk6C0;
     /* 006C1 */ u8 unk6C1;
     /* 006C2 */ u8 unk6C2;
     /* 006C3 */ u8 unk6C3;
-    /* 006C4 */ u8 unk6C4;
-    /* 006C5 */ u8 unk6C5;
-    /* 006C6 */ u8 unk6C6;
+    /* 006C4 */ u8 cpuBatting; /* the machine has the side that bats */
+    /* 006C5 */ u8 cpuFielding;
+    /* 006C6 */ u8 landingMark;
     /* 006C7 */ u8 cpuBats;
-    /* 006C8 */ u8 unk6C8;
-    /* 006C9 */ u8 unk6C9;
-    /* 006CA */ u8 unk6CA;
+    /* 006C8 */ u8 cpuPitches;
+    /* 006C9 */ u8 cpuBattingSubs;
+    /* 006CA */ u8 cpuFieldingSubs;
     /* 006CB */ u8 swingHelp;
     /* 006CC */ u8 swingHelpLevel;
     /* 006CD */ u8 cpuRuns;
-    /* 006CE */ u8 unk6CE;
+    /* 006CE */ u8 cpuFields;
     /* 006CF */ u8 cpuPitchLevel;
-    /* 006D0 */ u8 unk6D0;
-    /* 006D1 */ u8 level;
+    /* 006D0 */ u8 batLevel;
+    /* 006D1 */ u8 fieldLevel;
     /* 006D2 */ u8 runLevel;
-    /* 006D3 */ u8 unk6D3;
-    /* 006D4 */ u8 unk6D4;
+    /* 006D3 */ u8 battingSubLevel;
+    /* 006D4 */ u8 fieldingSubLevel;
     u8 pad6D5[0x3];
     /* 006D8 */ MatchTeam teamData[2];
-    u8 pad1810[0xD4C0];
+    u8 pad1810[0x5F90];
+    /* 077A0 */ SeasonRoster rosters[2];
+    /* 0BF30 */ MatchCondition conditions[2][40];
+    /* 0C1B0 */ BattingLine battingLines[2][40];
+    /* 0DDD0 */ PitchingLine allPitchingLines[2][40];
     /* 0ECD0 */ Player loaded[200];
     /* 19EF0 */ u8 *teams[2]; /* who bats and who fields */
     /* 19EF8 */ u8 *away;
     /* 19EFC */ u8 *home;
-    /* 19F00 */ u8 *unk19F00;
-    /* 19F04 */ u8 *unk19F04;
+    /* 19F00 */ PitchingLine *pitchingLines[2]; /* of the two teams, as in teams */
     /* 19F08 */ MatchSlot batter;
-    u8 pad19F20[0x3];
-    /* 19F23 */ u8 unk19F23;
-    u8 pad19F24[0x4];
-    /* 19F28 */ void *unk19F28;
-    u8 pad19F2C[0xC];
+    /* 19F20 */ union { MatchSlot nextBatter; struct { u8 padNext[0x3]; u8 unk19F23; }; };
     /* 19F38 */ MatchSlot runner[4]; /* 1 to 3: on first, second and third */
     /* 19F98 */ MatchSlot fielder[9]; /* the first one is the pitcher */
-    /* 1A070 */ u8 *unk1A070;
-    /* 1A074 */ u8 unk1A074;
-    /* 1A075 */ u8 unk1A075;
-    u8 pad1A076[0x2];
-    /* 1A078 */ u8 unk1A078;
-    /* 1A079 */ u8 unk1A079;
-    /* 1A07A */ u8 unk1A07A;
-    u8 pad1A07B[0x5];
-    /* 1A080 */ u8 *unk1A080;
-    /* 1A084 */ u8 unk1A084;
-    /* 1A085 */ u8 unk1A085;
-    u8 pad1A086[0x2];
-    /* 1A088 */ u8 unk1A088;
-    u8 pad1A089[0x1];
-    /* 1A08A */ u8 unk1A08A;
-    u8 pad1A08B[0x1D];
+    /* 1A070 */ MatchHero pitchingHero;
+    /* 1A080 */ MatchHero battingHero;
+    /* 1A090 */ u8 obj1A090[0x18];
     /* 1A0A8 */ s32 unk1A0A8;
     /* 1A0AC */ u8 *unk1A0AC;
     /* 1A0B0 */ u8 unk1A0B0;
@@ -267,14 +329,10 @@ typedef struct MatchState {
     /* 1A0B3 */ u8 unk1A0B3;
     /* 1A0B4 */ u8 unk1A0B4;
     u8 pad1A0B5[0x13];
-    /* 1A0C8 */ u16 unk1A0C8;
-    u8 pad1A0CA[0x47];
-    /* 1A111 */ u8 unk1A111;
-    u8 pad1A112[0xC];
-    /* 1A11E */ u8 unk1A11E;
-    u8 pad1A11F[0x1];
-    /* 1A120 */ u8 unk1A120;
-    /* 1A121 */ u8 unk1A121;
+    /* 1A0C8 */ u16 ownPlayer;
+    u8 pad1A0CA[0x16];
+    /* 1A0E0 */ OwnPlayerRecord own;
+    /* 1A120 */ u8 starterInnings[2]; /* inning up to which each first pitcher lasted */
     /* 1A122 */ u8 unk1A122;
     /* 1A123 */ u8 unk1A123;
     /* 1A124 */ u8 unk1A124;

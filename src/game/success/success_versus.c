@@ -1,5 +1,7 @@
 /* SuccessShop and SuccessVersus. Code from 0x21C4F8 to 0x21FB4C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
@@ -500,17 +502,17 @@ extern "C" void SuccessVersus_Build(void *a0) {
         if (p != 0) {
             p = ((void *(*)(void *))Pane_Create)(p);
         }
-        *(void **)(arg0 + i * 4 + 0xF4) = p;
+        ((SuccessVersus *)arg0)->unkF4[i] = p;
         if (i >= 2) {
-            Screen_AttachNode(*(void **)(arg0 + i * 4 + 0xF4), (void *)(*(s32 *)(arg0 + 0xF0)));
+            Screen_AttachNode(((SuccessVersus *)arg0)->unkF4[i], (void *)(((SuccessVersus *)arg0)->unkF0));
         } else {
-            Screen_AttachNode(*(void **)(arg0 + i * 4 + 0xF4), (void *)(*(s32 *)(arg0 + 0xEC)));
+            Screen_AttachNode(((SuccessVersus *)arg0)->unkF4[i], (void *)(*(s32 *)(arg0 + OFFSET_OF(SuccessVersus, window.unkEC))));
         }
-        Pane_SetRoot(*(void **)(arg0 + i * 4 + 0xF4), 1);
+        Pane_SetRoot(((SuccessVersus *)arg0)->unkF4[i], 1);
     }
-    void *child = Picture_AddEmpty(*(void **)(arg0 + 0xF4));
-    *(void **)(arg0 + 0x168) = child;
-    Picture_Load(child, ((u32 *)lbl_1_data_5ACD0)[arg0[0x1C5]], lbl_1_data_5ACD8[arg0[0x1C5]]);
+    void *child = Picture_AddEmpty(((SuccessVersus *)arg0)->unkF4[0]);
+    ((SuccessVersus *)arg0)->unk168 = child;
+    Picture_Load(child, ((u32 *)lbl_1_data_5ACD0)[((SuccessVersus *)arg0)->unk1C5], lbl_1_data_5ACD8[((SuccessVersus *)arg0)->unk1C5]);
     SuccessVersus_BuildTitle(arg0);
     SuccessVersus_BuildLogos(arg0);
     SuccessVersus_BuildVsSign(arg0);
@@ -518,9 +520,9 @@ extern "C" void SuccessVersus_Build(void *a0) {
     SuccessVersus_BuildSituation(arg0);
     SuccessVersus_BuildScore(arg0);
     for (i = 0; i < 3; i++) {
-        (*(V21DA9C **)(arg0 + i * 4 + 0xF4))->vf10(1);
+        (((V21DA9C *)((SuccessVersus *)arg0)->unkF4[i]))->vf10(1);
     }
-    Pane_SetPosXY(*(void **)(arg0 + 0xFC), 0.0f, 48.0f);
+    Pane_SetPosXY(((SuccessVersus *)arg0)->unkF4[2], 0.0f, 48.0f);
 }
 #pragma pool_data reset
 
@@ -774,7 +776,7 @@ extern "C" void SuccessVersus_FadeSituation(void *arg0) {
 void fn_1_21D0B8(void *arg0, s32 arg1) {
     u8 *obj = (u8 *)arg0;
     s32 x;
-    SkillStrip_Refresh(*(void **)(obj + 0x15C), 0);
+    SkillStrip_Refresh(((SuccessVersus *)obj)->unk15C, 0);
     if (arg1 < 5) {
         x = 224;
     } else {
@@ -786,7 +788,7 @@ void fn_1_21D0B8(void *arg0, s32 arg1) {
     if (((MatchState *)gMatch)->leftBatter != 0) {
         x -= 176;
     }
-    Pane_SetPosXY((void *)fn_1_8D1DC(*(s32 *)(obj + 0x15C)), (f32)x, -112.0f);
+    Pane_SetPosXY((void *)fn_1_8D1DC((s32)((SuccessVersus *)obj)->unk15C), (f32)x, -112.0f);
 }
 
 #pragma dont_inline on
@@ -794,22 +796,22 @@ void fn_1_21D0B8(void *arg0, s32 arg1) {
 /* Makes the panel of the moment appear or vanish. */
 extern "C" void SuccessVersus_UpdateSituation(void *arg0) {
     u8 *obj = (u8 *)arg0;
-    if (*(s32 *)(obj + 0x1B8) == 2) {
-        (*(V21DA9C **)(obj + 0xF4))->vf10(0);
-        if (*(s16 *)(obj + 0x1A2) < 255) {
-            if (*(s16 *)(obj + 0x1A2) == 0) {
+    if (((SuccessVersus *)obj)->unk1B8 == 2) {
+        (((V21DA9C *)((SuccessVersus *)obj)->unkF4[0]))->vf10(0);
+        if (((SuccessVersus *)obj)->unk1A2 < 255) {
+            if (((SuccessVersus *)obj)->unk1A2 == 0) {
                 SuccessVersus_DrawSituation(arg0);
             }
-            *(s16 *)(obj + 0x1A2) += 24;
-            if (*(s16 *)(obj + 0x1A2) > 255) {
-                *(s16 *)(obj + 0x1A2) = 255;
+            ((SuccessVersus *)obj)->unk1A2 += 24;
+            if (((SuccessVersus *)obj)->unk1A2 > 255) {
+                ((SuccessVersus *)obj)->unk1A2 = 255;
             }
             SuccessVersus_FadeSituation(arg0);
         }
-    } else if (*(s16 *)(obj + 0x1A2) != 0) {
-        *(s16 *)(obj + 0x1A2) -= 24;
-        if (*(s16 *)(obj + 0x1A2) < 0) {
-            *(s16 *)(obj + 0x1A2) = 0;
+    } else if (((SuccessVersus *)obj)->unk1A2 != 0) {
+        ((SuccessVersus *)obj)->unk1A2 -= 24;
+        if (((SuccessVersus *)obj)->unk1A2 < 0) {
+            ((SuccessVersus *)obj)->unk1A2 = 0;
         }
         SuccessVersus_FadeSituation(arg0);
     }
@@ -959,7 +961,7 @@ void SuccessVersus_BuildTitle(void *arg0) {
         ((SuccessVersus *)arg0)->surfBuilder100 = (s32)SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup((void *)(((SuccessVersus *)arg0)->surfBuilder100), FILE_ScsVs,
             lbl_1_data_5ACE0[((SuccessVersus *)arg0)->unk1BC]);
-        ((SuccessVersus *)arg0)->picture104 = (s32)Picture_AddFromImage((void *)(((SuccessVersus *)arg0)->unkF8), (void *)((s32)SurfBuilder_Build((void *)(((SuccessVersus *)arg0)->surfBuilder100), 1)), 0);
+        ((SuccessVersus *)arg0)->picture104 = (s32)Picture_AddFromImage((void *)((s32)((SuccessVersus *)arg0)->unkF4[1]), (void *)((s32)SurfBuilder_Build((void *)(((SuccessVersus *)arg0)->surfBuilder100), 1)), 0);
     }
 }
 #pragma cplusplus on
@@ -984,7 +986,7 @@ extern "C" void SuccessVersus_BuildTeams(void *arg0) {
     }
     SurfBuilder_AddFromFileAtPlace((void *)p->x108, FILE_ScsVs, (u32)lbl_1_data_5AD80[p->x1C5 >= 2 ? 0 : p->x1C5],
         FILE_ScsVs, (u32)lbl_1_data_5AD88[0]);
-    SurfBuilder_AddFromFileAtPlace((void *)p->x108, FILE_ScsVs, (u32)(lbl_1_data_5ADC0[lbl_1_bss_BA58[0x2C48] != 1]),
+    SurfBuilder_AddFromFileAtPlace((void *)p->x108, FILE_ScsVs, (u32)(lbl_1_data_5ADC0[((SuccessState *)lbl_1_bss_BA58)->year != 1]),
         FILE_ScsVs, (u32)lbl_1_data_5ADC8[0]);
     p->x10C = (V *)((s32 (*)(s32, s32, s32))Picture_AddFromImage)((s32)p->xF4[0], (s32)SurfBuilder_Build((void *)p->x108, 1), 0);
     for (i = 0; i < 2; i++) {
@@ -1010,7 +1012,7 @@ extern "C" void SuccessVersus_BuildLogos(void *arg0) {
         p = (s32 *)arg0;
         for (i = 0; i < 2; i++) {
             V21DA9C *obj;
-            obj = (V21DA9C *)TeamLogo_CreateFor(*(void **)((u8 *)arg0 + 0xF4), (s32)(*(void **)((u8 *)p + 0x1D4)), 2);
+            obj = (V21DA9C *)TeamLogo_CreateFor(((SuccessVersus *)arg0)->unkF4[0], (s32)(*(void **)((u8 *)p + 0x1D4)), 2);
             *(void **)((u8 *)p + 0x18C) = obj;
             Pane_SetRoot(obj, 0);
             obj = *(V21DA9C **)((u8 *)p + 0x18C);
@@ -1113,7 +1115,7 @@ void SuccessVersus_MoveLogo(u8 *arg0, s32 arg1, s32 arg2) {
         *p -= 0x14;
         if (*p < arg2) *p = arg2;
     }
-    Pane_SetPosXY(((void **)(arg0 + 0x18C))[arg1], (f32)*p, 96.0f);
+    Pane_SetPosXY(((void **)(arg0 + OFFSET_OF(SuccessVersus, unk18C)))[arg1], (f32)*p, 96.0f);
 }
 
 
@@ -1127,7 +1129,7 @@ void SuccessVersus_BuildVsSign(u8 *arg0) {
     u32 *p2;
     s32 i;
     Math_ClearVec4(v);
-    ((SuccessVersus *)arg0)->picture110 = Picture_AddFromFile(((SuccessVersus *)arg0)->unkF4, FILE_ScsVs, d[0x3F], d[0x40]);
+    ((SuccessVersus *)arg0)->picture110 = Picture_AddFromFile((s32)((SuccessVersus *)arg0)->unkF4[0], FILE_ScsVs, d[0x3F], d[0x40]);
     ((SuccessVersus *)arg0)->surfBuilder114 = (s32)SurfBuilder_Create(0x40);
     p2 = d + 0x48;
     p1 = d + 0x46;
@@ -1136,7 +1138,7 @@ void SuccessVersus_BuildVsSign(u8 *arg0) {
         p2++;
         p1++;
     }
-    ((SuccessVersus *)arg0)->picture118 = (s32)Picture_AddFromImage((void *)(((SuccessVersus *)arg0)->unkF4), (void *)((s32)SurfBuilder_Build((void *)(((SuccessVersus *)arg0)->surfBuilder114), 1)), 0);
+    ((SuccessVersus *)arg0)->picture118 = (s32)Picture_AddFromImage((void *)((s32)((SuccessVersus *)arg0)->unkF4[0]), (void *)((s32)SurfBuilder_Build((void *)(((SuccessVersus *)arg0)->surfBuilder114), 1)), 0);
     ((SuccessVersus *)arg0)->unk19A = 0;
     ((SuccessVersus *)arg0)->unk1A0 = 0;
     ((SuccessVersus *)arg0)->unk1B2 = 0;
@@ -1189,7 +1191,7 @@ extern "C" void SuccessVersus_UpdateVsSign(void *arg0) {
 
 /* Flashes the screen white when the logos meet. */
 void SuccessVersus_UpdateFlash(void *arg0) {
-    s8 *state = (s8 *)arg0 + 0x1B0;
+    s8 *state = (void *)&((SuccessVersus *)arg0)->unk1B0;
 
     switch (*state) {
     case 1:
@@ -1260,7 +1262,7 @@ extern "C" void *SuccessShop_Create(void *arg0, void *arg1, void *arg2) {
     SuccessWindow_Create(arg0);
     ((SuccessShop *)arg0)->vtable = ((u8 *)lbl_1_data_5AE78);
     ((SuccessShop *)arg0)->unk5C = arg1;
-    M2C_FIELD(arg0, void **, 0x6C) = arg2;
+    M2C_FIELD(arg0, void **, OFFSET_OF(SuccessShop, unk6C)) = arg2;
     ((SuccessShop *)arg0)->unk68 = 0;
     SuccessShop_Prepare(arg0);
     SuccessShop_Init(arg0);
@@ -1357,29 +1359,29 @@ extern "C" int SuccessShop_UpdateUse(void *self) {
         if (SuccessShop_ReadButtons(arg0) != 0) {
             s32 pressed = 0;
             lbl_1_bss_BA58[0x2C2D] &= ~0x10;
-            if (arg0[0x104] & 0xE) {
+            if (arg0[OFFSET_OF(SuccessShop, unk104)] & 0xE) {
                 pressed = 1;
             }
-            if (arg0[0x105] & 0xE) {
+            if (arg0[OFFSET_OF(SuccessShop, unk105)] & 0xE) {
                 pressed = 1;
             }
             if (pressed != 0) {
-                arg0[0x68] = 2;
-                arg0[0x69] = 0;
+                arg0[OFFSET_OF(SuccessShop, unk68)] = 2;
+                arg0[OFFSET_OF(SuccessShop, unk69)] = 0;
             } else {
-                arg0[0x68] += 1;
+                arg0[OFFSET_OF(SuccessShop, unk68)] += 1;
             }
         }
         SuccessShop_BlinkArrows(arg0);
     } else if ((s8)arg0[0x68] == 1) {
         SuccessShop_Slide(arg0, -1);
-        if (*(s16 *)(arg0 + 0xE8) != 0) {
-            arg0[0xEA] = 2;
+        if (*(s16 *)(arg0 + OFFSET_OF(SuccessShop, unkE8)) != 0) {
+            arg0[OFFSET_OF(SuccessShop, unkEA)] = 2;
         }
         return 1;
     } else {
         if (SuccessShop_UpdateEquipOffer(arg0) == 0) {
-            arg0[0x68] = 1;
+            arg0[OFFSET_OF(SuccessShop, unk68)] = 1;
         }
     }
     SuccessShop_UpdateQuestion(arg0);
@@ -1418,7 +1420,7 @@ extern void SuccessShop_ChangePage(u8 *);
 extern void SuccessShop_MoveCursor(u8 *, s32);
 /* Reads the buttons of the shop. */
 s32 SuccessShop_ReadButtons(u8 *arg0) {
-    if (*(s8 *)(arg0 + 0x109) != 0) {
+    if (*(s8 *)(arg0 + OFFSET_OF(SuccessShop, unk109)) != 0) {
         return 0;
     }
     if (Input_IsAcceptPressed(0)) {
@@ -1428,15 +1430,15 @@ s32 SuccessShop_ReadButtons(u8 *arg0) {
         return SuccessShop_Cancel(arg0);
     }
     if (Input_IsNextTabPressed(0)) {
-        ++arg0[0x107];
+        ++arg0[OFFSET_OF(SuccessShop, unk107)];
         if ((s8)arg0[0x107] >= 6) {
-            arg0[0x107] = 0;
+            arg0[OFFSET_OF(SuccessShop, unk107)] = 0;
         }
         SuccessShop_ChangePage(arg0);
     } else if (Input_IsPreviousTabPressed(0)) {
-        --arg0[0x107];
+        --arg0[OFFSET_OF(SuccessShop, unk107)];
         if ((s8)arg0[0x107] < 0) {
-            arg0[0x107] = 5;
+            arg0[OFFSET_OF(SuccessShop, unk107)] = 5;
         }
         SuccessShop_ChangePage(arg0);
     } else if (Input_IsUpPressed(0)) {
@@ -1720,7 +1722,7 @@ extern "C" s32 SuccessShop_Select(u8 *self)
                 }
             }
         } else {
-            s32 kind = ((s32 (*)(void *, s32))SuccessShop_GetEntrySlot)(self, *(s8 *)(self + 0x40));
+            s32 kind = ((s32 (*)(void *, s32))SuccessShop_GetEntrySlot)(self, *(s8 *)(self + OFFSET_OF(SuccessShop, unk40)));
             r = SuccessShop_CheckSell(self, n, kind);
             if (r == 0) {
                 s32 d;
@@ -1802,7 +1804,7 @@ s32 SuccessShop_UpdateEquipOffer(u8 *arg0) {
             }
         }
     } else if (state == 2) {
-        *(s32 *)(arg0 + 0x60) = SuccessEquipList_Open(arg0, *(s32 *)(arg0 + 0x5C), 1, ((SuccessShop *)arg0)->unk106);
+        *(s32 *)(arg0 + OFFSET_OF(SuccessShop, unk60)) = SuccessEquipList_Open(arg0, *(s32 *)(arg0 + OFFSET_OF(SuccessShop, unk5C)), 1, ((SuccessShop *)arg0)->unk106);
         ((SuccessShop *)arg0)->unk69++;
     } else {
         if (SuccessEquipList_Get() == 0) {
@@ -1821,36 +1823,36 @@ s32 SuccessShop_FindGearToEquip(void * p_) {
     s32 r;
     for (i = 1; i < 4; i++) {
         bit = 1 << i;
-        if ((p[0x104] & bit) || (p[0x105] & bit)) {
+        if ((p[OFFSET_OF(SuccessShop, unk104)] & bit) || (p[OFFSET_OF(SuccessShop, unk105)] & bit)) {
             break;
         }
     }
     if (i >= 4) {
         return -1;
     }
-    p[0x106] = i - 1;
-    p[0x104] &= bit ^ 0xFF;
-    if (!(p[0x105] & bit)) {
+    p[OFFSET_OF(SuccessShop, unk106)] = i - 1;
+    p[OFFSET_OF(SuccessShop, unk104)] &= bit ^ 0xFF;
+    if (!(p[OFFSET_OF(SuccessShop, unk105)] & bit)) {
         return 1;
     }
-    p[0x105] &= bit ^ 0xFF;
+    p[OFFSET_OF(SuccessShop, unk105)] &= bit ^ 0xFF;
     id = 0;
     n = 0;
-    switch (p[0x106]) {
+    switch (p[OFFSET_OF(SuccessShop, unk106)]) {
     case 0:
-        if (lbl_1_bss_BA58[0x2A54] == 0) {
+        if (((SuccessState *)lbl_1_bss_BA58)->bat == 0) {
             id = 1;
             n = SuccessItem_FindGearSlot(lbl_1_bss_E850, 1, 0);
         }
         break;
     case 1:
-        if (lbl_1_bss_BA58[0x2A56] == 0) {
+        if (((SuccessState *)lbl_1_bss_BA58)->glove == 0) {
             id = 12;
             n = SuccessItem_FindGearSlot(lbl_1_bss_E850, 12, 0);
         }
         break;
     case 2:
-        if (lbl_1_bss_BA58[0x2A58] == 0) {
+        if (((SuccessState *)lbl_1_bss_BA58)->spikes == 0) {
             id = 24;
             n = SuccessItem_FindGearSlot(lbl_1_bss_E850, 24, 0);
         }
@@ -1859,7 +1861,7 @@ s32 SuccessShop_FindGearToEquip(void * p_) {
     if (id != 0 && SuccessItem_IsOwned(lbl_1_bss_E850, id) == 1u) {
         SuccessItem_Equip(lbl_1_bss_E850, id, n);
     }
-    r = SuccessItem_CountKind(lbl_1_bss_E850, p[0x106]);
+    r = SuccessItem_CountKind(lbl_1_bss_E850, p[OFFSET_OF(SuccessShop, unk106)]);
     if (r == 0) {
         return 0;
     }
@@ -1869,37 +1871,37 @@ s32 SuccessShop_FindGearToEquip(void * p_) {
 /* Clears the parts of the shop. */
 void SuccessShop_Init(void *arg0) {
     u8 *p = arg0;
-    *(s32 *)(p + 0xE4) = 0;
-    *(u8 *)(p + 0xEA) = 0;
-    *(s32 *)(p + 0x74) = 0;
-    *(s32 *)(p + 0x78) = 0;
-    *(s32 *)(p + 0x7C) = 0;
-    *(s32 *)(p + 0x80) = 0;
-    *(s32 *)(p + 0x84) = 0;
-    *(s32 *)(p + 0x88) = 0;
-    *(s32 *)(p + 0x8C) = 0;
-    *(s32 *)(p + 0x90) = 0;
-    *(s32 *)(p + 0x94) = 0;
-    *(s32 *)(p + 0x98) = 0;
-    *(s32 *)(p + 0x9C) = 0;
-    *(s32 *)(p + 0xA0) = 0;
-    *(s32 *)(p + 0xA4) = 0;
-    *(s32 *)(p + 0xA8) = 0;
-    *(s32 *)(p + 0xAC) = 0;
-    *(s32 *)(p + 0xB0) = 0;
-    *(s32 *)(p + 0xB8) = 0;
-    *(s32 *)(p + 0xBC) = 0;
-    *(s32 *)(p + 0xC0) = 0;
-    *(s32 *)(p + 0xC4) = 0;
-    *(s32 *)(p + 0xC8) = 0;
-    *(s32 *)(p + 0xCC) = 0;
-    *(s32 *)(p + 0xE0) = 0;
-    *(s32 *)(p + 0xD0) = 0;
-    *(s32 *)(p + 0xD4) = 0;
-    *(s32 *)(p + 0xD8) = 0;
-    *(s32 *)(p + 0xEC) = 0;
-    *(s32 *)(p + 0xF0) = 0;
-    *(s32 *)(p + 0xF4) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkE4)) = 0;
+    *(u8 *)(p + OFFSET_OF(SuccessShop, unkEA)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unk74)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unk78)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unk7C)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unk80)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unk84)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unk88)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, surfBuilder8C)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unk90)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unk94)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unk98)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unk9C)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkA0)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkA4)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkA8)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkAC)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkB0)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkB8)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkBC)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkC0)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkC4)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkC8)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkCC)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkE0)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkD0)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkD4)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkD8)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, unkEC)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, surfBuilderF0)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessShop, empty)) = 0;
 }
 
 #pragma cplusplus on

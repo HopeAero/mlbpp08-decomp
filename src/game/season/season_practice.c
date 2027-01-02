@@ -1,5 +1,6 @@
 /* SeasonPracticeArrow, SeasonPractice and GrowthIndexList. Code from 0x6BE1F0 to 0x6BE8C0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -308,7 +309,8 @@ int Friendship_GetLevel(u16, u16);
 #pragma cplusplus on
 
 typedef struct SeasonPracticeArrow {
-    /* 0000 */ u8 pad0[0xE8];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xE4];
     /* 00E8 */ void *unkE8;
     /* 00EC */ u8 padEC[0x4];
     /* 00F0 */ f32 unkF0;
@@ -320,7 +322,7 @@ typedef struct SeasonPracticeArrow {
 extern "C" void *SeasonPracticeArrow_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
         VObjB *o;
-        if ((VObjB **)(arg0 + 0xE8) != 0 && (o = ((VObjB *)((SeasonPracticeArrow *)arg0)->unkE8)) != 0 && o != 0) {
+        if ((VObjB **)((u8 *)&((SeasonPracticeArrow *)arg0)->vtable + OFFSET_OF(SeasonPracticeArrow, unkE8)) != 0 && (o = ((VObjB *)((SeasonPracticeArrow *)arg0)->unkE8)) != 0 && o != 0) {
             o->vf08(1);
         }
         Pane_Destroy(arg0, 0);
@@ -336,14 +338,14 @@ extern "C" void *SeasonPracticeArrow_New(void *arg0) {
     void *p = Memory_New(0x110);
     if (p != 0) {
         Pane_Create(p);
-        *(void **)p = ((u8 *)lbl_1_data_161DB8);
+        ((SeasonPracticeArrow *)p)->vtable = ((u8 *)lbl_1_data_161DB8);
         *(Pmf6BE45C *)((u8 *)p + 0xDC) = lbl_1_data_161D70;
-        *(s32 *)((u8 *)p + 0xE8) = 0;
-        *(f32 *)((u8 *)p + 0xF8) = 0.0f;
-        *(f32 *)((u8 *)p + 0xF4) = 0.0f;
-        *(f32 *)((u8 *)p + 0xF0) = 0.0f;
-        *(f32 *)((u8 *)p + 0xFC) = 1.0f;
-        *(s32 *)((u8 *)p + 0x100) = 0;
+        *(s32 *)&((SeasonPracticeArrow *)p)->unkE8 = 0;
+        ((SeasonPracticeArrow *)p)->unkF8 = 0.0f;
+        ((SeasonPracticeArrow *)p)->unkF4 = 0.0f;
+        ((SeasonPracticeArrow *)p)->unkF0 = 0.0f;
+        ((SeasonPracticeArrow *)p)->unkFC = 1.0f;
+        ((SeasonPracticeArrow *)p)->unk100 = 0;
     }
     if (p != 0) {
         Screen_AttachNode(p, arg0);

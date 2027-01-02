@@ -6,6 +6,7 @@
 #include "engine/gfx/camera.h"
 #include "engine/file/file_data.h"
 #include "engine/file/file_format.h"
+#include "engine/gfx/types.h"
 
 typedef struct { f32 x, y, z, w; } CameraVec __attribute__((aligned(16)));
 
@@ -90,14 +91,14 @@ void RecordedCamera_Load(RecordedCamera *self, s32 file, s32 place) {
 
 /* Gives the place, the target and the zoom to a camera of the engine. */
 void RecordedCamera_Apply(f32 *self, f32 *camera) {
-    camera[16] = self[4];
-    camera[17] = self[5];
-    camera[18] = self[6];
-    camera[19] = self[7];
-    camera[24] = self[8];
-    camera[25] = self[9];
-    camera[26] = self[10];
-    camera[27] = self[11];
+    ((Camera *)camera)->eye.x = self[4];
+    ((Camera *)camera)->eye.y = self[5];
+    ((Camera *)camera)->eye.z = self[6];
+    ((Camera *)camera)->eye.w = self[7];
+    ((Camera *)camera)->target.x = self[8];
+    ((Camera *)camera)->target.y = self[9];
+    ((Camera *)camera)->target.z = self[10];
+    ((Camera *)camera)->target.w = self[11];
     Camera_SetFov(camera, self[12]);
     Camera_SetChanged(camera, 1);
 }

@@ -20,6 +20,8 @@
 #include "game/save/save_block.h"
 #include "game/ui/number_text.h"
 #include "game/screen.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/hud/pitch_history_data.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -506,7 +508,7 @@ extern "C" void PitchHistory_Build(void *self_) {
     v = pos[0]; self->x72F4 = v;
     v = pos[1]; self->x72FC = v;
     Pane_SetPosXY(self->xB40, self->x72F0, self->x72F8);
-    if ((u8)(gAtBat[0x375D8] + 0xFF) <= 1) {
+    if ((u8)(((AtBatState *)gAtBat)->view + 0xFF) <= 1) {
         pos = Layout_GetPlace(FILE_env_game, 0x400066A0);
         self->xB44[0] = pos[0];
         self->xB4C[0] = pos[1];
@@ -563,7 +565,7 @@ extern "C" void PitchHistory_Build(void *self_) {
 #pragma ppc_iro_level reset
 
 #pragma cplusplus on
-static inline s32 sideOf() { return !(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom); }
+static inline s32 sideOf() { return !(((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom); }
 
 /* Gathers the last pitches thrown to this batter, 99 at most, one group for each turn at bat. */
 extern "C" void PitchHistory_Collect(u8 *self) {
@@ -576,9 +578,9 @@ extern "C" void PitchHistory_Collect(u8 *self) {
     s32 first;
     s32 i;
     u8 *g;
-    ((S9FC88 *)self)->total = 0;
+    ((PitchHistory *)self)->total = 0;
     for (i = 0; i < 99; i++) (((S9FC88 *)self)->list)[i] = 0;
-    ((S9FC88 *)self)->last = 0;
+    ((PitchHistory *)self)->last = 0;
     for (i = 0; i < 20; i++) {
         (((S9FC88 *)self)->r)[i].start = -1;
         (((S9FC88 *)self)->r)[i].num = 0;
@@ -587,10 +589,10 @@ extern "C" void PitchHistory_Collect(u8 *self) {
     first = 1;
     n = 0;
     more = g + 0x20000;
-    l = (L9FC88 *)(gAtBat + 0x34FE0) + sideOf();
-    for (i = l->count; i >= 1; i--) {
-        e = &l->e[i];
-        if (e->b1 == more[-0x60F8]) {
+    l = (L9FC88 *)&((AtBatState *)gAtBat)->log[sideOf()];
+    for (i = ((PitchLog *)l)->count; i >= 1; i--) {
+        e = (E9FC88 *)&((PitchLog *)l)->rec[i];
+        if (((PitchRecord *)e)->batter == more[-0x60F8]) {
             if (++n >= 99) {
                 first = i;
                 break;
@@ -599,24 +601,24 @@ extern "C" void PitchHistory_Collect(u8 *self) {
     }
     isnew = 1;
     flag = 0;
-    for (i = first; i <= l->count; i++) {
-        e = &l->e[i];
-        if (e->b1 == more[-0x60F8]) {
-            (((S9FC88 *)self)->list)[((S9FC88 *)self)->total] = e;
+    for (i = first; i <= ((PitchLog *)l)->count; i++) {
+        e = (E9FC88 *)&((PitchLog *)l)->rec[i];
+        if (((PitchRecord *)e)->batter == more[-0x60F8]) {
+            (((S9FC88 *)self)->list)[((PitchHistory *)self)->total] = e;
             if (!flag) {
                 flag = 1;
                 if (isnew) isnew = 0;
-                else ++((S9FC88 *)self)->last;
-                (((S9FC88 *)self)->r)[((S9FC88 *)self)->last].start = ((S9FC88 *)self)->total;
+                else ++((PitchHistory *)self)->last;
+                (((S9FC88 *)self)->r)[((PitchHistory *)self)->last].start = ((PitchHistory *)self)->total;
             }
-            (((S9FC88 *)self)->r)[((S9FC88 *)self)->last].num++;
-            ++((S9FC88 *)self)->total;
+            (((S9FC88 *)self)->r)[((PitchHistory *)self)->last].num++;
+            ++((PitchHistory *)self)->total;
         } else {
             flag = 0;
         }
     }
-    if (!isnew && !flag) ++((S9FC88 *)self)->last;
-    ((S9FC88 *)self)->cur = ((S9FC88 *)self)->last;
+    if (!isnew && !flag) ++((PitchHistory *)self)->last;
+    ((PitchHistory *)self)->cur = ((PitchHistory *)self)->last;
 }
 #pragma cplusplus reset
 #pragma pop
@@ -630,7 +632,7 @@ extern "C" void PitchHistory_ShowTurn(u8 *self, s32 idx) {
     s32 m;
     f32 x;
     f32 y;
-    obj = (V_9FF8C *)(self + 0xD60);
+    obj = (V_9FF8C *)(((PitchHistory *)self)->objD60);
     n = *(s16 *)(self + idx * 6 + 0xCE6);
     m = *(s16 *)(self + idx * 6 + 0xCE8);
 
@@ -639,8 +641,8 @@ extern "C" void PitchHistory_ShowTurn(u8 *self, s32 idx) {
     }
     if (n != -1) {
         for (k = 0; k < m; k++) {
-            u8 *p = *(u8 **)(self + n * 4 + k * 4 + 0xB54);
-            void *v = *(void **)(((MatchState *)gMatch)->teams[1] + p[0] * 0x2C + 0x104);
+            u8 *p = (u8 *)((PitchHistory *)self)->unkB54[n + k];
+            void *v = ((MatchTeam *)((MatchState *)gMatch)->teams[1])->players[p[0]].player;
             u8 f;
             if (v != 0) {
                 f = Player_GetThrowingHand(v);
@@ -648,17 +650,17 @@ extern "C" void PitchHistory_ShowTurn(u8 *self, s32 idx) {
                 f = 0;
             }
             obj[k].set(1);
-            Picture_Load(&obj[k], FILE_env_game, ballImages_A998[PitchHistory_GetBallPicture((s32)self, gAtBat[0x375D8], f, p[2])]);
+            Picture_Load(&obj[k], FILE_env_game, ballImages_A998[PitchHistory_GetBallPicture((s32)self, ((AtBatState *)gAtBat)->view, f, p[2])]);
             PitchHistory_CalcPlace(self, &x, &y, *(f32 *)(p + 8), *(f32 *)(p + 0xC));
             x -= (*(const f32 *)lbl_1_rodata_9740);
             y -= (*(const f32 *)lbl_1_rodata_9740);
             Pane_SetPosXY(&obj[k], x, y);
-            NumberText_SetValue(((S_9FF8C *)self)->e[k], k + 1, 1, 0);
-            Pane_SetPosXY(((S_9FF8C *)self)->e[k], *(f32 *)(self + ((k + 1) >= 10) * 4 + 0x72E0), *(f32 *)(self + ((k + 1) >= 10) * 4 + 0x72E8));
+            NumberText_SetValue(((PitchHistory *)self)->unk7060[k], k + 1, 1, 0);
+            Pane_SetPosXY(((PitchHistory *)self)->unk7060[k], ((PitchHistory *)self)->unk72E0[(k + 1) >= 10], ((PitchHistory *)self)->unk72E8[(k + 1) >= 10]);
         }
     }
-    NumberText_SetValue(*(void **)(self + 0xB40), idx + 1, 1, 0);
-    Pane_SetPosXY(*(void **)(self + 0xB40), *(f32 *)(self + ((idx + 1) >= 10) * 4 + 0x72F0), *(f32 *)(self + ((idx + 1) >= 10) * 4 + 0x72F8));
+    NumberText_SetValue(((PitchHistory *)self)->numberText, idx + 1, 1, 0);
+    Pane_SetPosXY(((PitchHistory *)self)->numberText, ((PitchHistory *)self)->unk72F0[(idx + 1) >= 10], ((PitchHistory *)self)->unk72F8[(idx + 1) >= 10]);
 }
 #pragma cplusplus reset
 
@@ -687,7 +689,7 @@ void PitchHistory_CalcPlace(void *arg0, f32 *outX, f32 *outY, f32 x, f32 y) {
     f32 sy;
     f32 px;
     f32 py;
-    if (gAtBat[0x375D8] != 0) {
+    if (((AtBatState *)gAtBat)->view != 0) {
         ox *= -1.0f;
     }
     oy *= -1.0f;
@@ -718,10 +720,10 @@ void PitchHistory_RefreshZones(u8 *arg0) {
     s32 i;
     void *obj = (void *)((MatchState *)gMatch)->batter.who;
     u8 flag = ((MatchState *)gMatch)->leftBatter;
-    if (gAtBat[0x375D8] != 0) {
+    if (((AtBatState *)gAtBat)->view != 0) {
         flag ^= 1;
     }
-    p = arg0 + 0x130;
+    p = ((PitchHistory *)arg0)->obj130;
     for (i = 0; i < 9; i++) {
         s32 r = Player_GetHotZone(obj, i % 3, i / 3, flag);
         if (r == 0) {

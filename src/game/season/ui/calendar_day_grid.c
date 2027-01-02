@@ -1,5 +1,9 @@
 /* CalendarDayGrid, Schedule and SeasonAwardEntry. Code from 0x62227C to 0x622850 of ovl_main. */
 #include "common.h"
+#include "game/season/set_level_data.h"
+#include "game/season/find_slot_data.h"
+#include "game/season/l612_a14_data.h"
+#include "game/roster/player_stats.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -124,9 +128,9 @@ extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
-    *(void **)p = lbl_1_data_155190;
-    *(s32 *)((u8 *)p + 0xDC) = 0;
-    *(s32 *)((u8 *)p + 0xE0) = 0;
+    ((L612A14 *)p)->vtable = lbl_1_data_155190;
+    ((L612A14 *)p)->unkDC = 0;
+    ((L612A14 *)p)->unkE0 = 0;
     return p;
 }
 extern s32 Season_CountDivisionTeams(void *, s32);
@@ -187,7 +191,7 @@ static inline u32 get60FB_rec2C(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x2C / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saveChances;
 }
 
 static inline u32 get60FB_rec28(s32 arg0) {
@@ -195,7 +199,7 @@ static inline u32 get60FB_rec28(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x28 / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saves;
 }
 
 #pragma dont_inline on
@@ -345,14 +349,14 @@ public:
 static inline s32 FindSlot_612178(u8 *self, s32 chara) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (BracketLine_IsTeam(*(void **)(self + i * 4 + 0x38), chara) != 0) {
+        if (BracketLine_IsTeam(((FindSlot *)self)->unk38[i], chara) != 0) {
             return i;
         }
     }
     return 0;
 }
 static inline void SetLevel_612178(u8 *self, s32 chara, s32 level) {
-    BracketLine_SetLastStretch(*(void **)(self + FindSlot_612178(self, chara) * 4 + 0x38), level);
+    BracketLine_SetLastStretch(((SetLevel *)self)->unk38[FindSlot_612178(self, chara)], level);
 }
 #pragma cplusplus on
 static inline void CallVf20_612178(void *obj, s32 v) {
@@ -1099,18 +1103,20 @@ extern void *lbl_1_data_1557B0[];
 #pragma opt_common_subs off
 
 typedef struct CalendarDayGrid {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ VObjDel44E4D4 *unkDC;
+    /* 00E0 */ VObjDel44E4D4 *unkE0[1];
 } CalendarDayGrid;
 extern "C" void *CalendarDayGrid_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 off;
         u32 i;
-        *(void **)arg0 = lbl_1_data_1557B0;
+        ((CalendarDayGrid *)arg0)->vtable = lbl_1_data_1557B0;
         for (i = 0, off = 0; i < 0x25; i++, off += 4) {
-            if (*(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xE0)) {
-                delete *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xE0);
-                *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xE0) = 0;
+            if (*(VObjDel44E4D4 * *)((u8 *)((CalendarDayGrid *)arg0)->unkE0 + off)) {
+                delete *(VObjDel44E4D4 **)((u8 *)((CalendarDayGrid *)arg0)->unkE0 + off);
+                *(VObjDel44E4D4 * *)((u8 *)((CalendarDayGrid *)arg0)->unkE0 + off) = 0;
             }
         }
         if (((CalendarDayGrid *)arg0)->unkDC) {

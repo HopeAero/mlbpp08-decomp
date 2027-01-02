@@ -1,5 +1,8 @@
 /* LifePitchChart. Code from 0x404C78 to 0x405DF8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/roster/pitch_chart_data.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -207,20 +210,23 @@ void *LifePitchChart_Create(void *arg0) {
     return self;
 }
 
+/* 0x3700 bytes */
 typedef struct LifePitchChart {
-    /* 0000 */ u8 pad0[0x1BC0];
-    /* 1BC0 */ u8 obj1BC0[0xE0];
-    /* 1CA0 */ u8 obj1CA0[0x100];
-    /* 1DA0 */ void *unk1DA0;
+    /* 0000 */ PitchChart chart;
+    /* 0F94 */ u8 padF94[0xC2C];
+    /* 1BC0 */ Pane pane;
+    /* 1C9C */ u8 pad1C9C[0x4];
+    /* 1CA0 */ Picture picture1CA0;
+    /* 1D94 */ u8 pad1D94[0xC];
+    /* 1DA0 */ void *surfBuilder;
     /* 1DA4 */ u8 pad1DA4[0xC];
-    /* 1DB0 */ u8 obj1DB0[0x130];
-    /* 1EE0 */ u8 obj1EE0[0xC00];
-    /* 2AE0 */ s32 unk2AE0;
-    /* 2AE4 */ void *unk2AE4;
-    /* 2AE8 */ s32 unk2AE8;
-    /* 2AEC */ u8 pad2AEC[0x4];
-    /* 2AF0 */ u8 obj2AF0[0x4];
+    /* 1DB0 */ Picture picture1DB0;
+    /* 1EA4 */ u8 pad1EA4[0xC];
+    /* 1EB0 */ void *surfBuilders[12];
+    /* 1EE0 */ struct { s32 unk0; void *unk4; s32 unk8; u8 padC[0xF4]; } items[24];
+    /* 36E0 */ u8 pad36E0[0x20];
 } LifePitchChart;
+
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void *LifePitchChart_Destroy(void *arg0, s32 arg1) {
@@ -229,27 +235,27 @@ extern "C" void *LifePitchChart_Destroy(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
         *(void **)self = ((u8 *)lbl_1_data_132EC8);
-        Obj404FB8 *p = ((Obj404FB8 *)((LifePitchChart *)self)->unk1DA0);
+        Obj404FB8 *p = ((Obj404FB8 *)((LifePitchChart *)self)->surfBuilder);
         if (p != 0) {
             if (p != 0) {
                 p->v08(1);
             }
-            *(Obj404FB8 **)((u8 *)&((LifePitchChart *)self)->unk1DA0) = 0;
+            *(Obj404FB8 **)((u8 *)&((LifePitchChart *)self)->surfBuilder) = 0;
         }
         for (i = 0, off = 0; i < 12; i++, off += 4) {
-            Obj404FB8 *q = *(Obj404FB8 **)(self + off + 0x1EB0);
+            Obj404FB8 *q = *(Obj404FB8 **)(self + off + OFFSET_OF(LifePitchChart, surfBuilders));
             if (q != 0) {
                 if (q != 0) {
                     q->v08(1);
                 }
-                *(Obj404FB8 **)(self + (u32)off + 0x1EB0) = 0;
+                *(Obj404FB8 **)(self + (u32)off + OFFSET_OF(LifePitchChart, surfBuilders)) = 0;
             }
         }
-        __destroy_arr(((LifePitchChart *)self)->obj2AF0, (void *)Picture_Destroy, 0x100, 0xC);
-        __destroy_arr(((LifePitchChart *)self)->obj1EE0, (void *)Picture_Destroy, 0x100, 0xC);
-        Picture_Destroy(((LifePitchChart *)self)->obj1DB0, -1);
-        Picture_Destroy(((LifePitchChart *)self)->obj1CA0, -1);
-        Pane_Destroy(((LifePitchChart *)self)->obj1BC0, -1);
+        __destroy_arr(((u8 *)((LifePitchChart *)self) + 0x2AF0), (void *)Picture_Destroy, 0x100, 0xC);
+        __destroy_arr(((LifePitchChart *)self)->items, (void *)Picture_Destroy, 0x100, 0xC);
+        Picture_Destroy(&((LifePitchChart *)self)->picture1DB0, -1);
+        Picture_Destroy(&((LifePitchChart *)self)->picture1CA0, -1);
+        Pane_Destroy(&((LifePitchChart *)self)->pane, -1);
         PitchChart_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -320,31 +326,31 @@ void LifePitchChart_Build(void *arg0, void *arg1) {
     u8 *self = (u8 *)arg0;
     s32 i;
 
-    Screen_AttachNode(((LifePitchChart *)self)->obj1BC0, arg1);
-    Pane_SetRoot(self + 0x1BC0, 0);
-    Screen_AttachNode(((LifePitchChart *)self)->obj1CA0, self + 0x1BC0);
-    Pane_SetRoot(self + 0x1CA0, 0);
-    Picture_Load(self + 0x1CA0, FILE_env_ability_plate, titleTex4055);
-    ((LifePitchChart *)self)->unk1DA0 = SurfBuilder_Create(0x40);
-    Screen_AttachNode(((LifePitchChart *)self)->obj1DB0, self + 0x1BC0);
-    Pane_SetRoot(self + 0x1DB0, 0);
-    Picture_SetAutoPos(self + 0x1DB0, 0);
+    Screen_AttachNode(&((LifePitchChart *)self)->pane, arg1);
+    Pane_SetRoot(self + OFFSET_OF(LifePitchChart, pane), 0);
+    Screen_AttachNode(&((LifePitchChart *)self)->picture1CA0, self + OFFSET_OF(LifePitchChart, pane));
+    Pane_SetRoot(self + OFFSET_OF(LifePitchChart, picture1CA0), 0);
+    Picture_Load(self + OFFSET_OF(LifePitchChart, picture1CA0), FILE_env_ability_plate, titleTex4055);
+    ((LifePitchChart *)self)->surfBuilder = SurfBuilder_Create(0x40);
+    Screen_AttachNode(&((LifePitchChart *)self)->picture1DB0, self + OFFSET_OF(LifePitchChart, pane));
+    Pane_SetRoot(self + OFFSET_OF(LifePitchChart, picture1DB0), 0);
+    Picture_SetAutoPos(self + OFFSET_OF(LifePitchChart, picture1DB0), 0);
     for (i = 0; i < 12; i++) {
         if (i != 0) {
-            *(void **)(self + i * 4 + 0x1EB0) = SurfBuilder_Create(0x40);
-            Screen_AttachNode(self + 0x1EE0 + i * 0x100, self + 0x1BC0);
-            Pane_SetRoot(self + 0x1EE0 + i * 0x100, 0);
-            Picture_SetAutoPos(self + 0x1EE0 + i * 0x100, 0);
+            ((LifePitchChart *)self)->surfBuilders[i] = SurfBuilder_Create(0x40);
+            Screen_AttachNode(&((LifePitchChart *)self)->items[i], self + OFFSET_OF(LifePitchChart, pane));
+            Pane_SetRoot(&((LifePitchChart *)self)->items[i], 0);
+            Picture_SetAutoPos(&((LifePitchChart *)self)->items[i], 0);
         }
     }
     for (i = 0; i < 12; i++) {
         if (i != 0) {
-            Screen_AttachNode(self + 0x2AF0 + i * 0x100, self + 0x1BC0);
+            Screen_AttachNode(self + 0x2AF0 + i * 0x100, self + OFFSET_OF(LifePitchChart, pane));
             Pane_SetRoot(self + 0x2AF0 + i * 0x100, 0);
             Picture_SetAutoPos(self + 0x2AF0 + i * 0x100, 0);
-            ((LifePitchChart *)self)->unk2AE8 = (s32)FileData_LoadPalette(FILE_env_ability_plate, 0x40096EC0);
-            ((LifePitchChart *)self)->unk2AE0 = 1;
-            ((LifePitchChart *)self)->unk2AE4 = self + 0x2AE8;
+            ((LifePitchChart *)self)->items[12].unk8 = (s32)FileData_LoadPalette(FILE_env_ability_plate, 0x40096EC0);
+            ((LifePitchChart *)self)->items[12].unk0 = 1;
+            ((LifePitchChart *)self)->items[12].unk4 = self + OFFSET_OF(LifePitchChart, items[12].unk8);
         }
     }
 }
@@ -549,7 +555,7 @@ extern "C" void LifePitchChart_SetPlayer(Panel4055 *self, Player4055 *player) {
 #pragma cplusplus reset
 
 void LifePitchChart_SetPos(void *arg0, void *arg1) {
-    Pane_SetPos(((LifePitchChart *)arg0)->obj1BC0);
+    Pane_SetPos(&((LifePitchChart *)arg0)->pane);
 }
 
 #pragma cplusplus on

@@ -36,6 +36,8 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/system/task.h"
 #include "game/match/hud/inning_board.h"
+#include "game/match/game_state.h"
+#include "game/match/match_state.h"
 extern const s32 gMatchLineupMenuFiles[13];
 /* Graphics archives of the in-match lineup screen, ended by 0. */
 const s32 gMatchLineupMenuFiles[13] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg,
@@ -186,7 +188,7 @@ extern s32 shortChoiceOfRow25BF84[5] ;
 /* Checks whether the player is allowed to jump from the lineup overview into substitution screens. */
 s32 MatchLineupMenu_CanEditSubs(void) {
     if (Match_IsExhibitionMode() != 0 || Match_IsLeagueMode() != 0) {
-        if (gGameState[0xE] == 2) {
+        if (((GameState *)gGameState)->players == 2) {
             return 0;
         }
     } else if (Match_IsSuccessMode() != 0) {
@@ -211,45 +213,46 @@ void *MatchLineupMenu_New(s32 arg0) {
 }
 
 typedef struct MatchLineupMenu {
-    /* 0000 */ u8 pad0[0x2B40];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x2B3C];
     /* 2B40 */ u8 obj2B40[0x500];
     /* 3040 */ u8 obj3040[0x100];
     /* 3140 */ u8 obj3140[0x100];
     /* 3240 */ u8 obj3240[0x200];
     /* 3440 */ u8 obj3440[0x100];
-    /* 3540 */ u8 obj3540[0x6C];
+    /* 3540 */ u8 listCursor[0x6C];
     /* 35AC */ s32 unk35AC;
     /* 35B0 */ s32 unk35B0;
     /* 35B4 */ s32 unk35B4;
-    /* 35B8 */ void *unk35B8;
+    /* 35B8 */ void *cursorFrame;
     /* 35BC */ void *unk35BC;
     /* 35C0 */ s32 unk35C0;
     /* 35C4 */ s32 unk35C4;
-    /* 35C8 */ void *unk35C8;
+    /* 35C8 */ void *batterStatsPanel;
     /* 35CC */ void *unk35CC;
     /* 35D0 */ void *unk35D0;
     /* 35D4 */ u8 pad35D4[0xC];
-    /* 35E0 */ u8 obj35E0[0x80];
+    /* 35E0 */ u8 slide[0x80];
     /* 3660 */ u8 obj3660[0x370];
     /* 39D0 */ u8 obj39D0[0x4];
 } MatchLineupMenu;
 /* Initializes the in-match lineup and box score overview screen object. */
 void *MatchLineupMenu_Create(void *arg0) {
     LineupMenu_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_65218);
+    ((MatchLineupMenu *)arg0)->unk0 = ((u8 *)lbl_1_data_65218);
     __construct_array(((MatchLineupMenu *)arg0)->obj2B40, Picture_Create, Picture_Destroy, 0x100, 5);
     __construct_array(((MatchLineupMenu *)arg0)->obj3040, Picture_Create, Picture_Destroy, 0x100, 5);
-    ListCursor_Create(((MatchLineupMenu *)arg0)->obj3540);
-    Slide_Create(((MatchLineupMenu *)arg0)->obj35E0);
+    ListCursor_Create(((MatchLineupMenu *)arg0)->listCursor);
+    Slide_Create(((MatchLineupMenu *)arg0)->slide);
     __construct_array(((MatchLineupMenu *)arg0)->obj3660, MatchLineupSide_Create, MatchLineupSide_Destroy, 0x370, 2);
     ((MatchLineupMenu *)arg0)->unk35AC = 0;
     ((MatchLineupMenu *)arg0)->unk35B4 = 0;
     ((MatchLineupMenu *)arg0)->unk35B0 = 0;
-    *(s32 *)((u8 *)&((MatchLineupMenu *)arg0)->unk35B8) = 0;
-    *(s32 *)((u8 *)&((MatchLineupMenu *)arg0)->unk35BC) = 0;
-    *(s32 *)((u8 *)&((MatchLineupMenu *)arg0)->unk35C8) = 0;
-    *(s32 *)((u8 *)&((MatchLineupMenu *)arg0)->unk35D0) = 0;
-    *(s32 *)((u8 *)&((MatchLineupMenu *)arg0)->unk35CC) = 0;
+    *(s32 *)&((MatchLineupMenu *)arg0)->cursorFrame = 0;
+    *(s32 *)&((MatchLineupMenu *)arg0)->unk35BC = 0;
+    *(s32 *)&((MatchLineupMenu *)arg0)->batterStatsPanel = 0;
+    *(s32 *)&((MatchLineupMenu *)arg0)->unk35D0 = 0;
+    *(s32 *)&((MatchLineupMenu *)arg0)->unk35CC = 0;
     ((MatchLineupMenu *)arg0)->unk35C0 = 0;
     ((MatchLineupMenu *)arg0)->unk35C4 = 0;
     return arg0;
@@ -266,7 +269,7 @@ typedef struct MatchLineupSide {
     /* 02A8 */ s32 unk2A8;
     /* 02AC */ s32 unk2AC;
     /* 02B0 */ s32 unk2B0;
-    /* 02B4 */ u8 obj2B4[0x1C];
+    /* 02B4 */ u8 rowNodeList[0x1C];
     /* 02D0 */ u8 obj2D0[0x50];
     /* 0320 */ u8 obj320[0x50];
     /* 0370 */ u8 obj370[0x4];
@@ -277,7 +280,7 @@ void *MatchLineupSide_Create(u8 *arg0) {
     Pane_Create(arg0);
     Pane_Create(((MatchLineupSide *)arg0)->objE0);
     Pane_Create(((MatchLineupSide *)arg0)->obj1C0);
-    RowNodeList_Create(((MatchLineupSide *)arg0)->obj2B4);
+    RowNodeList_Create(((MatchLineupSide *)arg0)->rowNodeList);
     p = ((MatchLineupSide *)arg0)->obj2D0;
     do {
         MatchLineupEntry_Init(p);
@@ -314,7 +317,7 @@ void *ListCursor_Destroy(void *, s32);
 /* Destroys one team's lineup column on the in-match lineup overview screen. */
 void *MatchLineupSide_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        RowNodeList_Destroy(((MatchLineupSide *)arg0)->obj2B4, -1);
+        RowNodeList_Destroy(((MatchLineupSide *)arg0)->rowNodeList, -1);
         Pane_Destroy(((MatchLineupSide *)arg0)->obj1C0, -1);
         Pane_Destroy(((MatchLineupSide *)arg0)->objE0, -1);
         Pane_Destroy(arg0, -1);
@@ -327,8 +330,8 @@ void *MatchLineupSide_Destroy(void *arg0, s32 arg1) {
 void *MatchLineupMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         __destroy_arr(((MatchLineupMenu *)arg0)->obj3660, MatchLineupSide_Destroy, 0x370, 2);
-        Slide_Destroy(((MatchLineupMenu *)arg0)->obj35E0, -1);
-        ListCursor_Destroy(((MatchLineupMenu *)arg0)->obj3540, -1);
+        Slide_Destroy(((MatchLineupMenu *)arg0)->slide, -1);
+        ListCursor_Destroy(((MatchLineupMenu *)arg0)->listCursor, -1);
         __destroy_arr(((MatchLineupMenu *)arg0)->obj3040, Picture_Destroy, 0x100, 5);
         __destroy_arr(((MatchLineupMenu *)arg0)->obj2B40, Picture_Destroy, 0x100, 5);
         LineupMenu_Destroy(arg0, 0);
@@ -847,17 +850,17 @@ extern "C" void MatchLineupMenu_DrawCursor(Self25C908 *self_) {
     Vec25C908 pos;
     s32 i;
     Math_ClearVec4(&pos);
-    (((V25C908 *)((MatchLineupMenu *)self)->unk35B8))->vf10(0);
-    (((V25C908 *)((MatchLineupMenu *)self)->unk35C8))->vf10(0);
+    (((V25C908 *)((MatchLineupMenu *)self)->cursorFrame))->vf10(0);
+    (((V25C908 *)((MatchLineupMenu *)self)->batterStatsPanel))->vf10(0);
     for (i = 0; i < 2; i++) ((Arr25C908 *)self)->arr[i]->vf10(0);
     InningBoard_Show(((MatchLineupMenu *)self)->unk35D0, 0);
     if (((MatchLineupMenu *)self)->unk35AC == 0) {
         Vec25C908 t;
-        Pane_GetWorldPos((f32 *)&t, self + 0x2B40 + ListCursor_GetIndex(((MatchLineupMenu *)self)->obj3540) * 0x100);
+        Pane_GetWorldPos((f32 *)&t, self + 0x2B40 + ListCursor_GetIndex(((MatchLineupMenu *)self)->listCursor) * 0x100);
         Math_CopyVec4_F118(&pos, &t);
-        (((V25C908 *)((MatchLineupMenu *)self)->unk35B8))->vf10(1);
-        CursorFrame_SetSize(((MatchLineupMenu *)self)->unk35B8, 75.0f, 39.0f);
-        Pane_SetPosXY(((MatchLineupMenu *)self)->unk35B8, pos.x, pos.y);
+        (((V25C908 *)((MatchLineupMenu *)self)->cursorFrame))->vf10(1);
+        CursorFrame_SetSize(((MatchLineupMenu *)self)->cursorFrame, 75.0f, 39.0f);
+        Pane_SetPosXY(((MatchLineupMenu *)self)->cursorFrame, pos.x, pos.y);
         for (i = 0; i < 2; i++) ((Arr25C908 *)self)->arr[i]->vf10(1);
         InningBoard_Show(((MatchLineupMenu *)self)->unk35D0, 1);
     } else if (((MatchLineupMenu *)self)->unk35AC == 1) {
@@ -870,12 +873,12 @@ extern "C" void MatchLineupMenu_DrawCursor(Self25C908 *self_) {
         Pane_GetWorldPos((f32 *)&t, ((void *(*)(void *))PlayerRow_GetPlate)(((Side25C908 *)side)->list.vf14(idx)));
         Math_CopyVec4_F118(&pos, &t);
         if (idx < *(s32 *)(side + 0x390C)) {
-            CursorFrame_SetSizeKind(((MatchLineupMenu *)self)->unk35B8, 5);
+            CursorFrame_SetSizeKind(((MatchLineupMenu *)self)->cursorFrame, 5);
         } else {
-            CursorFrame_SetSizeKind(((MatchLineupMenu *)self)->unk35B8, 4);
+            CursorFrame_SetSizeKind(((MatchLineupMenu *)self)->cursorFrame, 4);
         }
-        (((V25C908 *)((MatchLineupMenu *)self)->unk35B8))->vf10(1);
-        Pane_SetPosXY(((MatchLineupMenu *)self)->unk35B8, pos.x, pos.y);
+        (((V25C908 *)((MatchLineupMenu *)self)->cursorFrame))->vf10(1);
+        Pane_SetPosXY(((MatchLineupMenu *)self)->cursorFrame, pos.x, pos.y);
         self_->vfF4();
     }
 }
@@ -907,8 +910,8 @@ extern "C" void MatchLineupMenu_UpdateBatterStats(Unk25C8AC *arg0) {
     rec = (Unk25CB44Rec *)Match_GetRowPlayer(p, idx);
     b = Match_MakeRowDisplayPlayer(p, (void *)idx);
     c = Match_GetRowBattingRecord(p, idx);
-    ((Unk25CB44Sub *)((MatchLineupMenu *)arg0)->unk35C8)->vf10(1);
-    ((Unk25CB44Sub *)((MatchLineupMenu *)arg0)->unk35C8)->vf40(b, c, rec->unk6);
+    ((Unk25CB44Sub *)((MatchLineupMenu *)arg0)->batterStatsPanel)->vf10(1);
+    ((Unk25CB44Sub *)((MatchLineupMenu *)arg0)->batterStatsPanel)->vf40(b, c, rec->unk6);
     if (Match_GetGameMode() == 1) {
         t = Contract_GetYearsWithTeam((void *)rec->unk0);
         PlayerSheet_ShowPlayerWithYears(fn_1_E4E08(arg0), b, t);
@@ -922,13 +925,13 @@ extern "C" void MatchLineupMenu_UpdateBatterStats(Unk25C8AC *arg0) {
 /* Returns the team roster row index of the player currently highlighted on the lineup overview screen. */
 extern "C" u8 MatchLineupMenu_GetFocusedRow(Unk25C8AC *arg0) {
     Unk25CC3CEntry *entry = &arg0->unk3660[MatchLineupMenu_GetActiveSide(arg0)];
-    return entry->unk2D0[arg0->unk35B0 + entry->unk2A8][0];
+    return entry->unk2D0[((MatchLineupMenu *)arg0)->unk35B0 + entry->unk2A8][0];
 }
 
 #pragma dont_inline on
 /* Returns which team column (0 or 1) currently has cursor focus on the lineup overview screen. */
 extern "C" s32 MatchLineupMenu_GetActiveSide(Unk25C8AC *arg0) {
-    return arg0->unk35B4;
+    return ((MatchLineupMenu *)arg0)->unk35B4;
 }
 
 #pragma cplusplus on
@@ -1041,9 +1044,9 @@ extern "C" void MatchLineupMenu_BuildParts(Unk25C8AC *arg0) {
     s32 t;
     arg0->vfE8();
     ((void (*)(void *))MatchLineupMenu_BuildSideLists)(self);
-    ((MatchLineupMenu *)self)->unk35B8 = ((void *(*)(s32, s32))CursorFrame_New)(((s32 (*)(void *, s32))Screen_GetLayer)(self, 13), 6);
-    Pane_SetRoot(((MatchLineupMenu *)self)->unk35B8, 0);
-    (((V25CE88 *)((MatchLineupMenu *)self)->unk35B8))->vf10(0);
+    ((MatchLineupMenu *)self)->cursorFrame = ((void *(*)(s32, s32))CursorFrame_New)(((s32 (*)(void *, s32))Screen_GetLayer)(self, 13), 6);
+    Pane_SetRoot(((MatchLineupMenu *)self)->cursorFrame, 0);
+    (((V25CE88 *)((MatchLineupMenu *)self)->cursorFrame))->vf10(0);
     s32 kind[2] = { 2, 3 };
     u32 ids[2] = { firstMark25B6F4, secondMark25B6F4 };
     for (i = 0; i < 2; i++) {
@@ -1054,9 +1057,9 @@ extern "C" void MatchLineupMenu_BuildParts(Unk25C8AC *arg0) {
         Pane_SetRoot(*(void **)(self + 0x35C0 + i * 4), 0);
         Pane_SetPosXY(*(void **)(self + 0x35C0 + i * 4), p0.x, p0.y);
     }
-    ((MatchLineupMenu *)self)->unk35C8 = ((void *(*)(s32))BatterStatsPanel_New)(((s32 (*)(void *, s32))Screen_GetLayer)(self, 12));
-    Pane_SetRoot(((MatchLineupMenu *)self)->unk35C8, 0);
-    (((V25CE88 *)((MatchLineupMenu *)self)->unk35C8))->vf10(0);
+    ((MatchLineupMenu *)self)->batterStatsPanel = ((void *(*)(s32))BatterStatsPanel_New)(((s32 (*)(void *, s32))Screen_GetLayer)(self, 12));
+    Pane_SetRoot(((MatchLineupMenu *)self)->batterStatsPanel, 0);
+    (((V25CE88 *)((MatchLineupMenu *)self)->batterStatsPanel))->vf10(0);
     Vec25CE88 p1;
     Math_ClearVec4(&p1);
     if (((u8 (*)(void))Match_GetBattingSide)() == 0) {
@@ -1082,13 +1085,13 @@ extern "C" void MatchLineupMenu_BuildParts(Unk25C8AC *arg0) {
     ((MatchLineupMenu *)self)->unk35CC = ((void *(*)(s32, s32))CountPanel_Add)(((s32 (*)(void *, s32))Screen_GetLayer)(self, 12), 0);
     Pane_SetRoot(((MatchLineupMenu *)self)->unk35CC, 0);
     Pane_SetPosXY(((MatchLineupMenu *)self)->unk35CC, p4.x, p4.y);
-    ((void (*)(void *, u8))CountPanel_SetStrikes)(((MatchLineupMenu *)self)->unk35CC, (*(u8 **)gMatch)[0x1A]);
-    ((void (*)(void *, u8))CountPanel_SetBalls)(((MatchLineupMenu *)self)->unk35CC, (*(u8 **)gMatch)[0x1B]);
-    ((void (*)(void *, u8))CountPanel_SetOuts)(((MatchLineupMenu *)self)->unk35CC, (*(u8 **)gMatch)[0x1C]);
+    ((void (*)(void *, u8))CountPanel_SetStrikes)(((MatchLineupMenu *)self)->unk35CC, ((MatchState *)*(u8 **)gMatch)->strikes);
+    ((void (*)(void *, u8))CountPanel_SetBalls)(((MatchLineupMenu *)self)->unk35CC, ((MatchState *)*(u8 **)gMatch)->balls);
+    ((void (*)(void *, u8))CountPanel_SetOuts)(((MatchLineupMenu *)self)->unk35CC, ((MatchState *)*(u8 **)gMatch)->outs);
     if (((s32 (*)(void))Match_GetGameMode)() == 1) {
         t = ((s32 (*)(void))Match_EstimateLength)();
     } else {
-        t = *(u32 *)(*(u8 **)gMatch + 0x30) / 3600.0f;
+        t = (u32)((MatchState *)*(u8 **)gMatch)->unk30 / 3600.0f;
     }
     ((void (*)(void *, u16))CountPanel_SetTime)(((MatchLineupMenu *)self)->unk35CC, t);
 }
@@ -1169,15 +1172,15 @@ extern "C" void MatchLineupMenu_BuildCenterButtons(Unk25C8AC *arg0) {
         Pane_SetPosXY(&((Self25D1B8 *)self)->b[i], pos[i].x, pos[i].y);
         ((Self25D1B8 *)self)->b[i].vf10(0);
     }
-    ((void (*)(void *, s32, s32, s32))ListCursor_InitLine)(((MatchLineupMenu *)self)->obj3540, 5, 0, 0);
+    ((void (*)(void *, s32, s32, s32))ListCursor_InitLine)(((MatchLineupMenu *)self)->listCursor, 5, 0, 0);
     if (!(((Bits25BF84 *)((u32 *(*)(void))Match_GetRules)())->f)) {
-        ((void (*)(void *, s32))fn_1_82174)(((MatchLineupMenu *)self)->obj3540, 0);
-        ((void (*)(void *, s32))ListCursor_DisableEntry)(((MatchLineupMenu *)self)->obj3540, 4);
+        ((void (*)(void *, s32))fn_1_82174)(((MatchLineupMenu *)self)->listCursor, 0);
+        ((void (*)(void *, s32))ListCursor_DisableEntry)(((MatchLineupMenu *)self)->listCursor, 4);
     }
     if (((s32 (*)(void))MatchLineupMenu_CanEditSubs)() == 0) {
         ((V25D1B8 *)(((MatchLineupMenu *)self)->obj3140))->vf10(1);
         ((V25D1B8 *)(((MatchLineupMenu *)self)->obj3240))->vf10(1);
-        if (((Bits25BF84 *)(gGameState + 0x14C))->f) {
+        if (((Bits25BF84 *)((u8 *)&((GameState *)gGameState)->rules))->f) {
             ((V25D1B8 *)(((MatchLineupMenu *)self)->obj3440))->vf10(1);
         }
     }
@@ -1308,7 +1311,7 @@ extern "C" void MatchLineupMenu_FillLists(u8 *self) {
             pair->b->f10(1);
             PositionBadge_SetPosition(pair->b, (u8)x);
             pair->a->f10(1);
-            if (team[5] == j) {
+            if (((MatchTeam *)team)->current == j) {
                 NumberText_SetColor(pair->a, 1);
             } else {
                 NumberText_SetColor(pair->a, 0);

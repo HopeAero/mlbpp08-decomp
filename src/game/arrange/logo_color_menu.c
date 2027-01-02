@@ -174,11 +174,11 @@ void *LogoColorMenu_Create(void *arg0) {
     ListCursor_Create(((LogoColorMenu *)arg0)->obj293C);
     __construct_array(((LogoColorMenu *)arg0)->obj29D0, Picture_Create, Picture_Destroy, 0x100, 0xC);
     ((LogoColorMenu *)arg0)->unk2938 = 0;
-    M2C_FIELD(arg0, s32 *, 0x29BC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x29B4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x29A8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x29AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x29B0) = 0;
+    *(s32 *)&((LogoColorMenu *)arg0)->unk29BC = 0;
+    *(s32 *)&((LogoColorMenu *)arg0)->helpBox = 0;
+    *(s32 *)&((LogoColorMenu *)arg0)->panel29A8 = 0;
+    *(s32 *)&((LogoColorMenu *)arg0)->panel29AC = 0;
+    *(s32 *)&((LogoColorMenu *)arg0)->panel29B0 = 0;
     ((LogoColorMenu *)arg0)->unk29C0 = 0;
     ((LogoColorMenu *)arg0)->unk29B8 = 0;
     ((LogoColorMenu *)arg0)->unk3600 = 0;
@@ -514,9 +514,9 @@ extern "C" void LogoColorMenu_DrawPreview(void *);
 /* Puts the cursor on the chosen colour and tries it on the logo. */
 extern "C" void LogoColorMenu_DrawCursor(void *arg0) {
     f32 v[2] __attribute__((aligned(16)));
-    M2C_FIELD(arg0, VObj41298 **, 0x2938)->v10(1);
-    Pane_GetWorldPos(v, (u8 *)arg0 + (LogoColorMenu_GetColor(arg0) << 8) + 0x29D0);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x2938), 3.0f + v[0], 2.0f + v[1]);
+    ((VObj41298 *)((LogoColorMenu *)arg0)->unk2938)->v10(1);
+    Pane_GetWorldPos(v, ((LogoColorMenu *)arg0)->obj29D0 + (LogoColorMenu_GetColor(arg0) << 8));
+    Pane_SetPosXY(((void *)((LogoColorMenu *)arg0)->unk2938), 3.0f + v[0], 2.0f + v[1]);
     LogoColorMenu_DrawPreview(arg0);
 }
 #pragma cplusplus reset
@@ -527,7 +527,7 @@ void LogoColorMenu_DrawPreview(void *arg0) {
     LogoLetters_ShowRecord(((LogoColorMenu *)arg0)->unk29BC, (u8 *)Arrange_GetEditedSlot() + 0x42);
     LogoLetters_SetLetters(((LogoColorMenu *)arg0)->unk29BC, s + 0x72);
     LogoLetters_SetColor(((LogoColorMenu *)arg0)->unk29BC, idx);
-    ColorNumberLabel_SetNumber(M2C_FIELD(arg0, void **, 0x3600), idx + 1);
+    ColorNumberLabel_SetNumber(((void *)((LogoColorMenu *)arg0)->unk3600), idx + 1);
 }
 
 /* Tells which colour the cursor is on. */

@@ -18,6 +18,9 @@
 #include "game/match/at_bat/broken_bat.h"
 #include "game/roster/player_card.h"
 #include "game/roster/player_sheet.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
+#include "game/sound/commentary_data.h"
 extern s32 CommentaryFacts_WonPlayerOfMonth(void *, u16, u32, u32);
 f32 fn_1_18AC10(void);
 f32 Commentary_GetLandingX(void);
@@ -239,229 +242,229 @@ void fn_1_1871F0(void *arg0, s32 arg1) {
         if ((u32)e->id >= 0x2d7 && (u32)e->id < 0x327) {
             switch (e->id) {
         case 0x2d7:
-            *(u8 *)((u8 *)arg0 + 0x189) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk189 = e->val != originCoord[0];
             break;
         case 0x2d8:
-            *(u8 *)((u8 *)arg0 + 0x18a) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk18A = e->val != originCoord[0];
             break;
         case 0x2d9:
             Commentary_NoteTopic(arg0, (u16)(s32)e->val);
             break;
         case 0x2dc:
-            *(s32 *)((u8 *)arg0 + 0x3ac) = e->val;
+            ((Commentary *)arg0)->unk3AC = e->val;
             break;
         case 0x2dd:
-            *(u8 *)((u8 *)arg0 + 0x1d0) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1D0 = e->val != originCoord[0];
             break;
         case 0x2de:
-            *(u8 *)((u8 *)arg0 + 0x191) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk191 = e->val != originCoord[0];
             break;
         case 0x2df:
-            *(u8 *)((u8 *)arg0 + 0x190) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk190 = e->val != originCoord[0];
             break;
         case 0x2e2:
-            *(u8 *)((u8 *)arg0 + 0x198) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk198 = e->val != originCoord[0];
             break;
         case 0x2e3:
-            *(u8 *)((u8 *)arg0 + 0x1d1) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1D1 = e->val != originCoord[0];
             break;
         case 0x2e4:
-            *(u8 *)((u8 *)arg0 + 0x1ba) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1BA = e->val != originCoord[0];
             break;
         case 0x2e5:
-            *(u8 *)((u8 *)arg0 + 0x1bb) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1BB = e->val != originCoord[0];
             break;
         case 0x2e6:
-            *(u8 *)((u8 *)arg0 + 0x1d4) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1D4 = e->val != originCoord[0];
             break;
         case 0x2e7:
-            *(u8 *)((u8 *)arg0 + 0x1ea) = (s32)e->val;
+            ((Commentary *)arg0)->unk1EA = (s32)e->val;
             break;
         case 0x2e8:
-            *(u8 *)((u8 *)arg0 + 0x19c) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk19C = e->val != originCoord[0];
             break;
         case 0x2e9:
-            *(s32 *)((u8 *)arg0 + 0x1ac) = e->val;
+            ((Commentary *)arg0)->unk1AC = e->val;
             break;
         case 0x2ea:
-            *(s32 *)((u8 *)arg0 + 0x1a8) = e->val;
+            ((Commentary *)arg0)->unk1A8 = e->val;
             break;
         case 0x2eb:
-            *(s32 *)((u8 *)arg0 + 0x1a0) = ((s32 (*)())Rand_GetUpTo)(100) % (s32)e->val;
+            ((Commentary *)arg0)->unk1A0 = ((s32 (*)())Rand_GetUpTo)(100) % (s32)e->val;
             break;
         case 0x2ec:
-            *(s32 *)((u8 *)arg0 + 0x1a4) = ((s32 (*)())Rand_GetUpTo)(100) % (s32)e->val;
+            ((Commentary *)arg0)->unk1A4 = ((s32 (*)())Rand_GetUpTo)(100) % (s32)e->val;
             break;
         case 0x2ee:
-            *(u8 *)((u8 *)arg0 + 0x1b8) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1B8 = e->val != originCoord[0];
             break;
         case 0x2ef:
-            *(u8 *)((u8 *)arg0 + 0x1c5) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1C5 = e->val != originCoord[0];
             break;
         case 0x2f0:
-            *(u8 *)((u8 *)arg0 + 0x1c0) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1C0 = e->val != originCoord[0];
             break;
         case 0x2f1:
-            *(u8 *)((u8 *)arg0 + 0x1c7) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1C7 = e->val != originCoord[0];
             break;
         case 0x2f2:
-            *(u8 *)((u8 *)arg0 + 0x1d2) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1D2 = e->val != originCoord[0];
             break;
         case 0x2f3:
-            *(u8 *)((u8 *)arg0 + 0x1b9) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1B9 = e->val != originCoord[0];
             break;
         case 0x2f4:
-            *(u8 *)((u8 *)arg0 + 0x1b4) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1B4 = e->val != originCoord[0];
             break;
         case 0x2f5:
-            *(u8 *)((u8 *)arg0 + 0x1b5) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1B5 = e->val != originCoord[0];
             break;
         case 0x2f6:
-            *(u8 *)((u8 *)arg0 + 0x1b6) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1B6 = e->val != originCoord[0];
             break;
         case 0x2f7:
-            *(u8 *)((u8 *)arg0 + 0x1b7) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1B7 = e->val != originCoord[0];
             break;
         case 0x2f8:
-            *(u8 *)((u8 *)arg0 + 0x19d) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk19D = e->val != originCoord[0];
             break;
         case 0x2f9:
-            *(u8 *)((u8 *)arg0 + 0x37) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk37 = e->val != originCoord[0];
             break;
         case 0x2fa:
-            *(u8 *)((u8 *)arg0 + 0x1c1) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1C1 = e->val != originCoord[0];
             break;
         case 0x2fb:
-            *(u8 *)((u8 *)arg0 + 0x38) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk38 = e->val != originCoord[0];
             break;
         case 0x2fc:
-            *(u8 *)((u8 *)arg0 + 0x1c2) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1C2 = e->val != originCoord[0];
             break;
         case 0x2fd:
-            *(u8 *)((u8 *)arg0 + 0x39) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk39 = e->val != originCoord[0];
             break;
         case 0x2fe:
-            *(u8 *)((u8 *)arg0 + 0x1c4) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1C4 = e->val != originCoord[0];
             break;
         case 0x2ff:
-            *(u8 *)((u8 *)arg0 + 0x1d3) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1D3 = e->val != originCoord[0];
             break;
         case 0x300:
-            *(u8 *)((u8 *)arg0 + 0x1c6) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1C6 = e->val != originCoord[0];
             break;
         case 0x301:
-            *(u8 *)((u8 *)arg0 + 0x19a) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk19A = e->val != originCoord[0];
             break;
         case 0x302:
-            *(u8 *)((u8 *)arg0 + 0x19b) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk19B = e->val != originCoord[0];
             break;
         case 0x303:
-            *(s32 *)((u8 *)arg0 + 0x194) = __cvt_fp2unsigned(e->val);
+            ((Commentary *)arg0)->unk194 = __cvt_fp2unsigned(e->val);
             break;
         case 0x304:
-            *(u8 *)((u8 *)arg0 + 0x199) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk199 = e->val != originCoord[0];
             break;
         case 0x305:
-            *(u8 *)((u8 *)arg0 + 0x18b) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk18B = e->val != originCoord[0];
             break;
         case 0x306:
-            *(u8 *)((u8 *)arg0 + 0x1d2) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1D2 = e->val != originCoord[0];
             break;
         case 0x2e1:
-            *(u8 *)((u8 *)arg0 + 0x35) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk35 = e->val != originCoord[0];
             break;
         case 0x307:
-            *(u8 *)((u8 *)arg0 + 0x1e4) += 1;
+            ((Commentary *)arg0)->unk1E4 += 1;
             break;
         case 0x308:
-            *(u8 *)((u8 *)arg0 + 0x1ec) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1EC = e->val != originCoord[0];
             break;
         case 0x309:
-            *(u8 *)((u8 *)arg0 + 0x1f0) = (s32)e->val != 0;
+            ((Commentary *)arg0)->unk1F0 = (s32)e->val != 0;
             break;
         case 0x30a:
-            *(u8 *)((u8 *)arg0 + 0x1e7) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1E7 = e->val != originCoord[0];
             break;
         case 0x30b:
-            *(u8 *)((u8 *)arg0 + 0x1ed) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1ED = e->val != originCoord[0];
             break;
         case 0x30c:
-            *(u8 *)((u8 *)arg0 + 0x1e8) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1E8 = e->val != originCoord[0];
             break;
         case 0x30d:
-            *(u8 *)((u8 *)arg0 + 0x33c) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk33C = e->val != originCoord[0];
             break;
         case 0x30e:
-            *(u8 *)((u8 *)arg0 + 0x33c) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk33C = e->val != originCoord[0];
             break;
         case 0x30f:
-            *(u8 *)((u8 *)arg0 + 0x209) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk209 = e->val != originCoord[0];
             break;
         case 0x310:
-            *(u8 *)((u8 *)arg0 + 0x1fb) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1FB = e->val != originCoord[0];
             break;
         case 0x311:
-            *(u8 *)((u8 *)arg0 + 0x31c) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk31C = e->val != originCoord[0];
             break;
         case 0x312:
-            *(u8 *)((u8 *)arg0 + 0x31d) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk31D = e->val != originCoord[0];
             break;
         case 0x313:
-            *(u8 *)((u8 *)arg0 + 0x1bd) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1BD = e->val != originCoord[0];
             break;
         case 0x314:
-            *(u8 *)((u8 *)arg0 + 0x1bc) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1BC = e->val != originCoord[0];
             break;
         case 0x315:
-            *(u8 *)((u8 *)arg0 + 0x1bf) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1BF = e->val != originCoord[0];
             break;
         case 0x316:
-            *(u8 *)((u8 *)arg0 + 0x1be) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1BE = e->val != originCoord[0];
             break;
         case 0x317:
-            *(u8 *)((u8 *)arg0 + 0x1e6) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1E6 = e->val != originCoord[0];
             break;
         case 0x318:
-            *(u8 *)((u8 *)arg0 + 0x1e5) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1E5 = e->val != originCoord[0];
             break;
         case 0x319:
-            *(u8 *)((u8 *)arg0 + 0x1eb) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1EB = e->val != originCoord[0];
             break;
         case 0x31a:
-            *(u8 *)((u8 *)arg0 + 0x1f8) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1F8 = e->val != originCoord[0];
             break;
         case 0x31b:
-            *(u8 *)((u8 *)arg0 + 0x1f9) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1F9 = e->val != originCoord[0];
             break;
         case 0x31c:
-            *(u8 *)((u8 *)arg0 + 0x206) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk206 = e->val != originCoord[0];
             break;
         case 0x31d:
-            *(u8 *)((u8 *)arg0 + 0x207) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk207 = e->val != originCoord[0];
             break;
         case 0x31e:
-            *(u8 *)((u8 *)arg0 + 0x1fa) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1FA = e->val != originCoord[0];
             break;
         case 0x31f:
-            *(u8 *)((u8 *)arg0 + 0x20d) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk20D = e->val != originCoord[0];
             break;
         case 0x320:
-            *(u8 *)((u8 *)arg0 + 0x20a) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk20A = e->val != originCoord[0];
             break;
         case 0x321:
-            *(u8 *)((u8 *)arg0 + 0x36) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk36 = e->val != originCoord[0];
             break;
         case 0x322:
-            *(u8 *)((u8 *)arg0 + 0x20f) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk20F = e->val != originCoord[0];
             break;
         case 0x324:
-            *(u8 *)((u8 *)arg0 + 0x20e) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk20E = e->val != originCoord[0];
             break;
         case 0x325:
-            *(u8 *)((u8 *)arg0 + 0x210) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk210 = e->val != originCoord[0];
             break;
         case 0x326:
-            *(u8 *)((u8 *)arg0 + 0x1ef) = e->val != originCoord[0];
+            ((Commentary *)arg0)->unk1EF = e->val != originCoord[0];
             break;
             }
         }
@@ -547,10 +550,10 @@ void fn_1_187AC0(void *self, s32 id, s32 kind) {
         fn_1_18864C(self, id, fn_1_195460(self, 0x264));
         break;
     case 0x18:
-        fn_1_18864C(self, id, *(s32 *)((u8 *)self + 0x1A0));
+        fn_1_18864C(self, id, ((s32)((Commentary *)self)->unk1A0));
         break;
     case 0x19:
-        fn_1_18864C(self, id, *(s32 *)((u8 *)self + 0x1A4));
+        fn_1_18864C(self, id, ((s32)((Commentary *)self)->unk1A4));
         break;
     case 0x1A:
         fn_1_18864C(self, id, fn_1_195460(self, 0x265));
@@ -752,13 +755,13 @@ void fn_1_188648(s32 arg0) {
 }
 
 void fn_1_18864C(u8 *arg0, s32 arg1, s32 arg2) {
-    if (*(u32 *)(arg0 + 0x878) >= 0x10) {
-        *(u32 *)(arg0 + 0x878) = 0x10;
+    if (((Commentary *)arg0)->unk878 >= 0x10) {
+        ((Commentary *)arg0)->unk878 = 0x10;
         return;
     }
-    *(s32 *)(arg0 + *(u32 *)(arg0 + 0x878) * 4 + 0x7F8) = arg1;
-    *(s32 *)(arg0 + *(u32 *)(arg0 + 0x878) * 4 + 0x838) = arg2;
-    (*(u32 *)(arg0 + 0x878))++;
+    ((Commentary *)arg0)->unk3EC[((Commentary *)arg0)->unk878 + 259] = arg1;
+    ((Commentary *)arg0)->unk3EC[((Commentary *)arg0)->unk878 + 275] = arg2;
+    (((Commentary *)arg0)->unk878)++;
 }
 
 void fn_1_188690(u8 *arg0) {
@@ -766,7 +769,7 @@ void fn_1_188690(u8 *arg0) {
     u32 i;
     void *r;
     p = arg0;
-    for (i = 0; i < *(u32 *)(arg0 + 0x878); i++) {
+    for (i = 0; i < ((Commentary *)arg0)->unk878; i++) {
         if (*(s32 *)(p + 0x838) == -1) {
             r = Commentary_PickPhraseOfList(arg0, *(void **)(p + 0x7F8));
         } else {
@@ -775,7 +778,7 @@ void fn_1_188690(u8 *arg0) {
         Commentary_Say(arg0, r);
         p += 4;
     }
-    *(u32 *)(arg0 + 0x878) = 0;
+    ((Commentary *)arg0)->unk878 = 0;
 }
 
 extern s32 CommentaryFacts_GetChampionClincher(void *);
@@ -790,13 +793,13 @@ extern s32 CommentaryFacts_IsWinsLeader(void *, void *, void *);
 typedef struct S6_18872C { s32 w[6]; } S6_18872C;
 typedef struct T_18872C { s32 w[24]; s32 f60; s32 f64; S6_18872C sub; s32 f80; } T_18872C;
 u8 *fn_1_188724(u8 *arg0) {
-    return arg0 + 0x7F8;
+    return (u8 *)&((Commentary *)arg0)->unk3EC[259];
 }
 
 #pragma use_lmw_stmw on
 void fn_1_188734();
 void fn_1_18872C(T_18872C *arg0, T_18872C *arg1) {
-    fn_1_188734((u8 *)arg0 + 0x7F8, arg1);
+    fn_1_188734((u8 *)&((Commentary *)arg0)->unk3EC[259], arg1);
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
@@ -922,7 +925,7 @@ u32 fn_1_188C14(void) { return fn_1_188C18(); }
 u32 fn_1_188C18(void) {
     u32 r = 0;
     do {
-        r = ((MatchState *)gMatch)->unk59 == 1;
+        r = ((MatchState *)gMatch)->walkOff == 1;
         break;
     } while (1);
     return r;
@@ -938,7 +941,7 @@ u32 fn_1_188C78(void);
 u32 fn_1_188C74(void) { return fn_1_188C78(); }
 u32 fn_1_188C78(void) {
     for (;;) {
-        return ((MatchState *)gMatch)->unk5A != 0;
+        return ((MatchState *)gMatch)->runLimit != 0;
     }
 }
 
@@ -1044,7 +1047,7 @@ u32 fn_1_188FA8(u32 arg0, u32 arg1) {
 s32 fn_1_188FE8(u32 arg0, u32 arg1) {
     u8 *ret = 0;
     if (arg0 < 2 && arg1 < 100) {
-        ret = gAtBat + 0x30000 + arg0 * 0x2BC + arg1 * 7 + 0x7CEC;
+        ret = (u8 *)&((AtBatState *)gAtBat)->plateAppearances[arg0][arg1];
     }
     return (s32)ret;
 }
@@ -1233,7 +1236,7 @@ s32 fn_1_189668(void) {
 s32 fn_1_1896C8(void *arg0) {
     s32 ret = 0;
     if (fn_1_186570() != 0) {
-        ret = *((u8 *)gField + (s32)arg0 * 0x150 + 0x194);
+        ret = ((FieldPlay *)gField)->fielder[(s32)arg0 - 1].dir;
     }
     return ret;
 }
@@ -1248,7 +1251,7 @@ s32 fn_1_189720(s32 arg0) {
 
 int fn_1_189788(int arg0) {
     int ret = 0;
-    switch (*(u32 *)((u8 *)arg0 + 0x1CC)) {
+    switch (*(u32 *)&((Commentary *)arg0)->unk1CC) {
     case 2:
     case 3:
     case 4:
@@ -1287,7 +1290,7 @@ int fn_1_1897DC(int arg0) {
 int fn_1_18986C(void) {
     u8 ret = 0;
     if (Commentary_GetBattingTeam() != 0) {
-        ret = ((u8*)Commentary_GetBattingTeam())[0x803];
+        ret = ((MatchTeam *)Commentary_GetBattingTeam())->runs;
     }
     return ret;
 }
@@ -1295,7 +1298,7 @@ int fn_1_18986C(void) {
 int fn_1_1898AC(void) {
     u8 ret = 0;
     if (Commentary_GetFieldingTeam() != 0) {
-        ret = ((u8*)Commentary_GetFieldingTeam())[0x803];
+        ret = ((MatchTeam *)Commentary_GetFieldingTeam())->runs;
     }
     return ret;
 }
@@ -1415,7 +1418,7 @@ s32 fn_1_189D7C(u32 arg0) {
     extern void *gField;
     s32 ret = 0;
     if (Commentary_IsRunnerIndex(arg0) != 0) {
-        ret = *((s8 *)gField + arg0 * 0xAC + 0x2260) != 0;
+        ret = ((FieldPlay *)gField)->runner[arg0].forceDir != 0;
     }
     return ret;
 }
@@ -1424,7 +1427,7 @@ u32 fn_1_189DE4(s32);
 u32 fn_1_189DE4(s32 arg0) {
     u8 ret = 0;
     if (Commentary_IsRunnerIndex(arg0) != 0) {
-        ret = *((u8 *)gField + arg0 * 0xAC + 0x225D);
+        ret = ((FieldPlay *)gField)->runner[arg0].next;
     }
     return ret;
 }
@@ -1456,7 +1459,7 @@ s32 fn_1_189EFC(s32 arg0) {
     extern s32 fn_1_186570();
     s32 ret = 0;
     if (fn_1_186570() != 0) {
-        ret = *((s8 *)gField + arg0 * 0x150 + 0x1A3);
+        ret = ((FieldPlay *)gField)->fielder[arg0 - 1].base;
     }
     return ret;
 }
@@ -1538,7 +1541,7 @@ u32 fn_1_18A19C(int arg0) { return fn_1_18A1D0(Commentary_GetFieldingTeam(), arg
 u32 fn_1_18A1D0(void *arg0, int arg1) {
     u8 ret = 0;
     if ((u32)arg1 <= fn_1_1898EC() && arg0 != 0) {
-        ret = *(u8 *)((u8 *)arg0 + arg1 + 0x806);
+        ret = ((MatchTeam *)arg0)->inningRuns[arg1];
     }
     return ret;
 }
@@ -1679,7 +1682,7 @@ u32 arg0;
 
 extern f32 fn_1_18AC10(void);
 
-s32 fn_1_18A72C(void) { return (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1; }
+s32 fn_1_18A72C(void) { return (((MatchState *)gMatch)->firstTeamHome ^ ((MatchState *)gMatch)->bottom) ^ 1; }
 
 s32 fn_1_18A748(void *arg0) {
     s32 r = 0;
@@ -1747,7 +1750,7 @@ u8 fn_1_18A9D4(void) {
 
 u16 fn_1_18AA28(void) { return ((MatchState *)gMatch)->fallFrame; }
 
-u8 *fn_1_18AA38(u8 arg0) { return gMatch + arg0 * 16 + 0xBC; }
+u8 *fn_1_18AA38(u8 arg0) { return (u8 *)&((MatchState *)gMatch)->path[arg0].w; }
 
 f32 fn_1_18AA50(s32 arg0) {
     f32 ret = 360.0f;
@@ -1876,13 +1879,13 @@ s32 fn_1_18B084(u8 *arg0) {
 
 int fn_1_18B0E0(void) {
     if (fn_1_18B118() != 0) {
-        return *(u8 *)(fn_1_18B118() + 0xa);
+        return ((BattingLine *)fn_1_18B118())->homeRuns;
     }
     return 0;
 }
 
 s32 fn_1_18B118(void) {
-    return *(s32 *)(gMatch + 0x19F18);
+    return (s32)((MatchState *)gMatch)->batter.batting;
 }
 
 s32 fn_1_18B12C(u8 *arg0) {
@@ -1913,21 +1916,21 @@ int fn_1_18B22C(void) {
 
 int fn_1_18B2B4(void) {
     if (fn_1_18B118() != 0) {
-        return *(u8 *)(fn_1_18B118() + 0x7);
+        return ((BattingLine *)fn_1_18B118())->hits;
     }
     return 0;
 }
 
 int fn_1_18B2EC(void) {
     if (fn_1_18B118() != 0) {
-        return *(u8 *)(fn_1_18B118() + 0x8);
+        return ((BattingLine *)fn_1_18B118())->doubles;
     }
     return 0;
 }
 
 int fn_1_18B324(void) {
     if (fn_1_18B118() != 0) {
-        return *(u8 *)(fn_1_18B118() + 0x9);
+        return ((BattingLine *)fn_1_18B118())->triples;
     }
     return 0;
 }
@@ -1943,13 +1946,13 @@ s32 fn_1_18B35C(void) {
     return ret;
 }
 
-s32 fn_1_18B3A4(void) { return ((MatchState *)gMatch)->unk54 != 0xFF; }
+s32 fn_1_18B3A4(void) { return ((MatchState *)gMatch)->savingPitcher != 0xFF; }
 
 u16 fn_1_18B3C4(void) {
     u16 ret = 0;
     if (Commentary_GetWinningTeam() != 0) {
-        if (((MatchState *)gMatch)->unk54 != 0xFF) {
-            ret = *(u16 *)((u8 *)Commentary_GetWinningTeam() + ((MatchState *)gMatch)->unk54 * 0x2C + 0xF8);
+        if (((MatchState *)gMatch)->savingPitcher != 0xFF) {
+            ret = *(u16 *)((u8 *)Commentary_GetWinningTeam() + ((MatchState *)gMatch)->savingPitcher * 0x2C + 0xF8);
         }
     }
     return ret;
@@ -2012,7 +2015,7 @@ s32 fn_1_18B680(u8 *arg0) {
     f32 y1;
     f32 x2;
     f32 y2;
-    s32 ret = arg0[0x188];
+    s32 ret = ((Commentary *)arg0)->unk188;
 
     if (fn_1_1953DC(arg0, 0x9B) != 0) {
         ret = 0;
@@ -2042,7 +2045,7 @@ s32 fn_1_18B680(u8 *arg0) {
             }
         }
     }
-    arg0[0x188] = ret;
+    ((Commentary *)arg0)->unk188 = ret;
     return ret;
 }
 
@@ -2054,7 +2057,7 @@ s32 fn_1_18B9B8(void *arg0) {
     f32 y1;
     f32 x2;
     f32 y2;
-    s32 ret = *(s32 *)((u8 *)arg0 + 0x184);
+    s32 ret = ((Commentary *)arg0)->unk184;
 
     if (fn_1_1953DC(arg0, 0x9B) != 0) {
         ret = 0;
@@ -2138,7 +2141,7 @@ s32 fn_1_18B9B8(void *arg0) {
             ret = 0;
         }
     }
-    *(s32 *)((u8 *)arg0 + 0x184) = ret;
+    ((Commentary *)arg0)->unk184 = ret;
     return ret;
 }
 
@@ -2198,7 +2201,7 @@ int fn_1_18BF98(u8 *arg0) {
 
 int fn_1_18C05C(void) {
     if (fn_1_18B118() != 0) {
-        return *(u8 *)(fn_1_18B118() + 0xb);
+        return ((BattingLine *)fn_1_18B118())->runsBattedIn;
     }
     return 0;
 }
@@ -2263,7 +2266,7 @@ unsigned int fn_1_18C308(void* arg0) {
 
 int fn_1_18C314(void) {
     if (fn_1_18B118() != 0) {
-        return *(u8 *)(fn_1_18B118() + 0x11);
+        return ((BattingLine *)fn_1_18B118())->strikeouts;
     }
     return 0;
 }
@@ -2286,7 +2289,7 @@ int fn_1_18C34C(u8 *arg0) {
 
 int fn_1_18C410(void) {
     if (fn_1_18B118() != 0) {
-        return *(u8 *)(fn_1_18B118() + 0xd);
+        return ((BattingLine *)fn_1_18B118())->sacrificeBunts;
     }
     return 0;
 }
@@ -2502,8 +2505,8 @@ u16 fn_1_18CBB4(void) {
     extern u8 *gMatch;
     u16 ret = 0;
     if (Commentary_GetLosingTeam() != 0) {
-        if (((MatchState *)gMatch)->unk53 != 0xFF) {
-            ret = *(u16 *)((u8 *)Commentary_GetLosingTeam() + ((MatchState *)gMatch)->unk53 * 0x2C + 0xF8);
+        if (((MatchState *)gMatch)->losingPitcher != 0xFF) {
+            ret = *(u16 *)((u8 *)Commentary_GetLosingTeam() + ((MatchState *)gMatch)->losingPitcher * 0x2C + 0xF8);
         }
     }
     return ret;
@@ -2525,8 +2528,8 @@ u16 fn_1_18CC88(void) {
     extern u8 *gMatch;
     u16 ret = 0;
     if (Commentary_GetWinningTeam() != 0) {
-        if (((MatchState *)gMatch)->unk52 != 0xFF) {
-            ret = *(u16 *)((u8 *)Commentary_GetWinningTeam() + ((MatchState *)gMatch)->unk52 * 0x2C + 0xF8);
+        if (((MatchState *)gMatch)->winningPitcher != 0xFF) {
+            ret = *(u16 *)((u8 *)Commentary_GetWinningTeam() + ((MatchState *)gMatch)->winningPitcher * 0x2C + 0xF8);
         }
     }
     return ret;
@@ -2566,7 +2569,7 @@ s32 fn_1_18CE34(void);
 s32 fn_1_18CE50(void);
 s32 fn_1_18CE6C(void);
 s32 fn_1_18CDEC(void) {
-    return *(s32 *)(gMatch + 0x19FAC);
+    return (s32)((MatchState *)gMatch)->fielder[0].pitching;
 }
 
 s32 fn_1_18CE00(void) {
@@ -2582,12 +2585,12 @@ s32 fn_1_18CE34(void) {
 }
 
 s32 fn_1_18CE50(void) {
-    return *(s32 *)((u8 *)gField + 0x120) != 0;
+    return ((FieldPlay *)gField)->on[2] != 0;
 }
 
 s32 fn_1_18CE6C(void) {
     s32 ret = 0;
-    if (gAtBat[0x37770] != 0) {
+    if (((AtBatState *)gAtBat)->runner[0] != 0) {
         ret = 1;
     }
     return ret;
@@ -2604,12 +2607,12 @@ s32 fn_1_18CE90(void) {
 }
 
 s32 fn_1_18CEC4(void) {
-    return *(s32 *)((u8 *)gField + 0x128) != 0;
+    return ((FieldPlay *)gField)->on[4] != 0;
 }
 
 s32 fn_1_18CEE0(void) {
     s32 ret = 0;
-    if (gAtBat[0x37771] != 0) {
+    if (((AtBatState *)gAtBat)->runner[1] != 0) {
         ret = 1;
     }
     return ret;
@@ -2626,12 +2629,12 @@ s32 fn_1_18CF04(void *arg0) {
 }
 
 s32 fn_1_18CF38(void) {
-    return *(s32 *)((u8 *)gField + 0x130) != 0;
+    return ((FieldPlay *)gField)->on[6] != 0;
 }
 
 s32 fn_1_18CF54(void) {
     s32 ret = 0;
-    if (gAtBat[0x37772] != 0) {
+    if (((AtBatState *)gAtBat)->runner[2] != 0) {
         ret = 1;
     }
     return ret;
@@ -2646,7 +2649,7 @@ s32 fn_1_18CF78(void) {
 }
 
 s32 fn_1_18CFB8(void) {
-    return *(s32 *)((u8 *)gField + 0x118) != 0;
+    return ((FieldPlay *)gField)->on[0] != 0;
 }
 
 s32 fn_1_18CFD4(u8 *arg0) {
@@ -2861,7 +2864,7 @@ s32 fn_1_18D798(void) {
 
 s32 fn_1_18D7D4(void) {
     extern u8 *gMatch;
-    return ((MatchState *)gMatch)->unk1A088 == 1;
+    return ((MatchState *)gMatch)->battingHero.lead == 1;
 }
 
 s32 fn_1_18D7F4(u8 *arg0, u32 arg1) {
@@ -3014,11 +3017,11 @@ u16 fn_1_18DD34(void) {
 u8 *fn_1_18DDE8(void *, u32);
 u8 fn_1_18DEA8(u32 arg0);
 void *fn_1_18DD5C(void) {
-    return gAtBat + 0x30000 + (Commentary_GetBattingPlayer() ^ 1) * 0x12C4 + 0x4FE0;
+    return (u8 *)&((AtBatState *)gAtBat)->log[Commentary_GetBattingPlayer() ^ 1];
 }
 
 s32 fn_1_18DD98(void) {
-    return gAtBat[0x37597];
+    return ((AtBatState *)gAtBat)->pitchCount;
 }
 
 u16 fn_1_18DDAC(u32 arg0) {
@@ -3027,8 +3030,8 @@ u16 fn_1_18DDAC(u32 arg0) {
 
 u8 *fn_1_18DDE8(void *arg0, u32 arg1) {
     s32 idx = arg1;
-    if (idx >= 0 && idx <= *(s32 *)((u8 *)arg0 + 0x12C0)) {
-        return (u8 *)arg0 + (*(s32 *)((u8 *)arg0 + 0x12C0) - idx) * 16;
+    if (idx >= 0 && idx <= ((PitchLog *)arg0)->count) {
+        return (u8 *)&((PitchLog *)arg0)->rec[((PitchLog *)arg0)->count - idx];
     }
     return 0;
 }
@@ -4872,7 +4875,7 @@ s32 fn_1_19116C(void) {
 }
 
 s32 fn_1_191188(void) {
-    return gAtBat[0x37686] != 0;
+    return ((AtBatState *)gAtBat)->buntKind != 0;
 }
 
 s32 fn_1_1911A8(void) { return ((MatchState *)gMatch)->hitSide == 2; }
@@ -4881,39 +4884,39 @@ s32 fn_1_1911C4(void) { return ((MatchState *)gMatch)->hitSide == 1; }
 
 s32 fn_1_1911E0(void) { return ((FieldPlay *)gField)->chargedError == 2; }
 
-u8 fn_1_191200(void) { return gAtBat[0x376B0] & 1; }
+u8 fn_1_191200(void) { return ((AtBatState *)gAtBat)->contactBits & 1; }
 
 s32 fn_1_191218(void) { return (((MatchState *)gMatch)->firstHit & ~0x70) != 0; }
 
 s32 fn_1_191238(void) { return ((MatchState *)gMatch)->play == 2; }
 
-BOOL fn_1_191254(void) { return *(u32 *)((u8 *)gField + 0x11C) != 0; }
+BOOL fn_1_191254(void) { return ((FieldPlay *)gField)->on[1] != 0; }
 
-BOOL fn_1_191270(void) { return *(u32 *)((u8 *)gField + 0x124) != 0; }
+BOOL fn_1_191270(void) { return ((FieldPlay *)gField)->on[3] != 0; }
 
 s32 fn_1_19128C(void) {
-    return *(s32 *)((u8 *)gField + 0x12C) != 0;
+    return ((FieldPlay *)gField)->on[5] != 0;
 }
 
-BOOL fn_1_1912A8(void) { return *(u32 *)((u8 *)gField + 0x134) != 0; }
+BOOL fn_1_1912A8(void) { return ((FieldPlay *)gField)->on[7] != 0; }
 
 s32 fn_1_191314(void);
 s32 fn_1_1912C4(void) {
     s32 ret = 0;
-    if (fn_1_191314() == 0 && *((u8 *)gField + 0x26) != 0x22) {
+    if (fn_1_191314() == 0 && ((FieldPlay *)gField)->throwKind26 != 0x22) {
         ret = 1;
     }
     return ret;
 }
 
-s32 fn_1_191314(void) { return *((u8 *)gField + 0x26) == 0; }
+s32 fn_1_191314(void) { return ((FieldPlay *)gField)->throwKind26 == 0; }
 
 s32 fn_1_19132C(void) {
     s32 Commentary_GetRunnerPlace();
     return (u32)Commentary_GetRunnerPlace() >= 4;
 }
 
-s32 fn_1_191364(void) { return gAtBat[0x37779] == 2; }
+s32 fn_1_191364(void) { return ((AtBatState *)gAtBat)->stealCalled == 2; }
 
 s32 fn_1_191384(void) {
     s32 Commentary_GetRunnerPlace();
@@ -4921,11 +4924,11 @@ s32 fn_1_191384(void) {
 }
 
 s32 fn_1_1913BC(void) {
-    return *((u8 *)gField + 0x26) == 1;
+    return ((FieldPlay *)gField)->throwKind26 == 1;
 }
 
 u8 fn_1_1913D8(void) {
-    return *((u8 *)gField + 0x22);
+    return ((FieldPlay *)gField)->unk22;
 }
 
 s32 fn_1_1913E8(void) {
@@ -4947,9 +4950,9 @@ BOOL fn_1_191478(void) {
     BOOL ret = 0;
     u8 *q;
     u8 *p = (u8 *)gField;
-    q = *(u8 **)(p + 0x40);
-    if (q == p + 0x22DC) {
-        if (q[0x31] == 1) {
+    q = (u8 *)((FieldPlay *)p)->lead;
+    if (q == (u8 *)&((FieldPlay *)p)->runner[1]) {
+        if (((FieldRunner *)q)->startBase == 1) {
             ret = 1;
         }
     }
@@ -4960,9 +4963,9 @@ BOOL fn_1_1914A8(void) {
     BOOL ret = 0;
     u8 *q;
     u8 *p = (u8 *)gField;
-    q = *(u8 **)(p + 0x40);
-    if (q == p + 0x2388) {
-        if (q[0x31] == 2) {
+    q = (u8 *)((FieldPlay *)p)->lead;
+    if (q == (u8 *)&((FieldPlay *)p)->runner[2]) {
+        if (((FieldRunner *)q)->startBase == 2) {
             ret = 1;
         }
     }
@@ -4973,9 +4976,9 @@ BOOL fn_1_1914D8(void) {
     BOOL ret = 0;
     u8 *q;
     u8 *p = (u8 *)gField;
-    q = *(u8 **)(p + 0x40);
-    if (q == p + 0x2434) {
-        if (q[0x31] == 3) {
+    q = (u8 *)((FieldPlay *)p)->lead;
+    if (q == (u8 *)&((FieldPlay *)p)->runner[3]) {
+        if (((FieldRunner *)q)->startBase == 3) {
             ret = 1;
         }
     }
@@ -4985,7 +4988,7 @@ BOOL fn_1_1914D8(void) {
 s32 fn_1_191508(s32 arg0) {
     s32 var_r31 = 0;
     if (fn_1_186570() != 0) {
-        var_r31 = *(s16 *)((u8 *)gField + arg0 * 0x150 + 0x1A4) & 1;
+        var_r31 = ((FieldPlay *)gField)->fielder[arg0 - 1].flags & 1;
     }
     return var_r31;
 }
@@ -4993,7 +4996,7 @@ s32 fn_1_191508(s32 arg0) {
 s32 fn_1_191564(s32 arg0) {
     s32 var_r31 = 0;
     if (fn_1_186570() != 0) {
-        var_r31 = *((u8 *)gField + arg0 * 0x150 + 0x234) == 8;
+        var_r31 = ((FieldPlay *)gField)->fielder[arg0 - 1].catching == 8;
     }
     return var_r31;
 }
@@ -5017,7 +5020,7 @@ s32 fn_1_191674(s32 arg0) {
     extern void *gField;
     s32 var_r31 = 0;
     if (Commentary_IsRunnerIndex() != 0) {
-        var_r31 = *((u8 *)gField + arg0 * 0xAC + 0x2230) == 1;
+        var_r31 = ((FieldPlay *)gField)->runner[arg0].state == 1;
     }
     return var_r31;
 }
@@ -5042,18 +5045,18 @@ s32 fn_1_19175C(void) {
 }
 
 s32 fn_1_191778(void) {
-    return *((s8 *)gField + 0x56) != 0;
+    return (s8)((FieldPlay *)gField)->hitBases != 0;
 }
 
 extern s32 fn_1_186570();
 u8 fn_1_191798(void) {
-    return *((u8 *)gField + 0x19);
+    return ((FieldPlay *)gField)->runs;
 }
 
 s32 fn_1_1917A8(s32 arg0) {
     s32 var_r31 = 0;
     if (fn_1_186570() != 0) {
-        var_r31 = *((u8 *)gField + arg0 * 0x150 + 0x16C) == 3;
+        var_r31 = ((FieldPlay *)gField)->fielder[arg0 - 1].state == 3;
     }
     return var_r31;
 }
@@ -5061,7 +5064,7 @@ s32 fn_1_1917A8(s32 arg0) {
 s32 fn_1_19180C(void) {
     s32 ret = 0;
     if (Commentary_GetBattingTeam() != 0) {
-        ret = ((u8 *)Commentary_GetBattingTeam())[0x886] == 0;
+        ret = ((MatchTeam *)Commentary_GetBattingTeam())->reachedBase == 0;
     }
     return ret;
 }
@@ -5084,14 +5087,14 @@ s32 fn_1_1918A4(void) {
 
 s32 fn_1_1918C0(void) { return ((MatchState *)gMatch)->hitSide == 5; }
 
-s32 fn_1_1918DC(void) { return (gAtBat[0x375D3] & 3) != 0; }
+s32 fn_1_1918DC(void) { return (((AtBatState *)gAtBat)->hitFlags & 3) != 0; }
 
-s32 fn_1_191900(void) { return gAtBat[0x37686] == 3; }
+s32 fn_1_191900(void) { return ((AtBatState *)gAtBat)->buntKind == 3; }
 
 s32 fn_1_191920(s32 arg0) {
     s32 ret = 0;
     if (Commentary_IsRunnerIndex(arg0) != 0) {
-        ret = *((u8 *)gField + arg0 * 0xAC + 0x2281) > 12;
+        ret = ((FieldPlay *)gField)->runner[arg0].speed > 12;
     }
     return ret != 0;
 }
@@ -5100,9 +5103,9 @@ s32 fn_1_191988(void) { return ((MatchState *)gMatch)->unk3B2 != 0; }
 
 s32 fn_1_1919A4(void) { return ((FieldPlay *)gField)->unk272 != 0; }
 
-u32 fn_1_1919C0(void) { return (gAtBat[0x37715] >> 1) & 1; }
+u32 fn_1_1919C0(void) { return (((AtBatState *)gAtBat)->pitchFlags >> 1) & 1; }
 
-u32 fn_1_1919D8(void) { return (gAtBat[0x37715] >> 5) & 1; }
+u32 fn_1_1919D8(void) { return (((AtBatState *)gAtBat)->pitchFlags >> 5) & 1; }
 
 unsigned int fn_1_191A18(unsigned int* arg0);
 unsigned int fn_1_1919F0(void) { return fn_1_191A18((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
@@ -5114,7 +5117,7 @@ extern u8 Player_GetMainPosition(s32);
 u16 fn_1_191A24(void) {
     u16 var_r31 = 0;
     if (fn_1_191A7C() < 0x28 && Commentary_GetFieldingTeam() != NULL) {
-        var_r31 = *(u16 *)((u8 *)Commentary_GetFieldingTeam() + fn_1_191A7C() * 0x2C + 0xF8);
+        var_r31 = ((MatchTeam *)Commentary_GetFieldingTeam())->players[fn_1_191A7C()].id;
     }
     return var_r31;
 }
@@ -5144,57 +5147,57 @@ int fn_1_191AE0(void) {
 int fn_1_191B24(void) {
     u8 ret = 0;
     if (Commentary_GetBattingTeam() != 0) {
-        ret = ((u8 *)Commentary_GetBattingTeam())[5];
+        ret = ((MatchTeam *)Commentary_GetBattingTeam())->current;
     }
     return ret;
 }
 
-s32 fn_1_191B64(void) { return ((MatchState *)gMatch)->unk1A088 == 0; }
+s32 fn_1_191B64(void) { return ((MatchState *)gMatch)->battingHero.lead == 0; }
 
 s32 fn_1_191B80(void) { return ((FieldPlay *)gField)->groundRuleDouble == 1; }
 
-s32 fn_1_191B9C(void) { return gAtBat[0x37779] == 1; }
+s32 fn_1_191B9C(void) { return ((AtBatState *)gAtBat)->stealCalled == 1; }
 
-s32 fn_1_191BBC(void) { s32 ret = 0; if (gAtBat[0x37770] == 2) { ret = 1; } return ret; }
+s32 fn_1_191BBC(void) { s32 ret = 0; if (((AtBatState *)gAtBat)->runner[0] == 2) { ret = 1; } return ret; }
 
-s32 fn_1_191BE0(void) { s32 ret = 0; if (gAtBat[0x37770] == 3) { ret = 1; } return ret; }
+s32 fn_1_191BE0(void) { s32 ret = 0; if (((AtBatState *)gAtBat)->runner[0] == 3) { ret = 1; } return ret; }
 
-s32 fn_1_191C04(void) { s32 ret = 0; if (gAtBat[0x37771] == 2) { ret = 1; } return ret; }
+s32 fn_1_191C04(void) { s32 ret = 0; if (((AtBatState *)gAtBat)->runner[1] == 2) { ret = 1; } return ret; }
 
-s32 fn_1_191C28(void) { s32 ret = 0; if (gAtBat[0x37771] == 3) { ret = 1; } return ret; }
+s32 fn_1_191C28(void) { s32 ret = 0; if (((AtBatState *)gAtBat)->runner[1] == 3) { ret = 1; } return ret; }
 
-s32 fn_1_191C4C(void) { s32 ret = 0; if (gAtBat[0x37772] == 2) { ret = 1; } return ret; }
+s32 fn_1_191C4C(void) { s32 ret = 0; if (((AtBatState *)gAtBat)->runner[2] == 2) { ret = 1; } return ret; }
 
-s32 fn_1_191C70(void) { s32 ret = 0; if (gAtBat[0x37772] == 3) { ret = 1; } return ret; }
+s32 fn_1_191C70(void) { s32 ret = 0; if (((AtBatState *)gAtBat)->runner[2] == 3) { ret = 1; } return ret; }
 
-s32 fn_1_191C94(void) { return *(u16*)&gAtBat[0x375BA] <= 0x1D; }
+s32 fn_1_191C94(void) { return ((AtBatState *)gAtBat)->play <= 0x1D; }
 
-s32 fn_1_191CC0(void) { return gAtBat[0x37C3E] != 0; }
+s32 fn_1_191CC0(void) { return ((AtBatState *)gAtBat)->brokenBat != 0; }
 
-s32 fn_1_191CE0(void) { return gAtBat[0x37689] == 2; }
+s32 fn_1_191CE0(void) { return ((AtBatState *)gAtBat)->fakeBunt == 2; }
 
 s32 fn_1_191D00(void) { return ((MatchState *)gMatch)->leftBatter == 0; }
 
-u32 fn_1_191D18(void) { return (gAtBat[0x376B0] >> 2) & 1; }
+u32 fn_1_191D18(void) { return (((AtBatState *)gAtBat)->contactBits >> 2) & 1; }
 
-u32 fn_1_191D30(void) { return (gAtBat[0x376B0] >> 3) & 1; }
+u32 fn_1_191D30(void) { return (((AtBatState *)gAtBat)->contactBits >> 3) & 1; }
 
-u8 fn_1_191D48(void) { return gAtBat[0x375D3] & 1; }
+u8 fn_1_191D48(void) { return ((AtBatState *)gAtBat)->hitFlags & 1; }
 
-s32 fn_1_191D60(void) { return gAtBat[0x3767C] == 1; }
+s32 fn_1_191D60(void) { return ((AtBatState *)gAtBat)->powerSwing == 1; }
 
 f32 fn_1_191D80(void) {
-    return *(f32 *)(gAtBat + 0x37750);
+    return ((AtBatState *)gAtBat)->ballX;
 }
 
 f32 fn_1_191D94(void) {
-    return *(f32 *)(gAtBat + 0x37754);
+    return ((AtBatState *)gAtBat)->ballY;
 }
 
 extern s32 Traits_HasHitForAvg(void *);
 /* Tells whether the player gets many hits. */
 s8 Player_HasHitForAvgTrait(void *arg0) {
-    return Traits_HasHitForAvg((u8 *)arg0 + 0x7C);
+    return Traits_HasHitForAvg((u8 *)((Player *)arg0)->traits);
 }
 
 extern u8 *gAtBat;
@@ -5211,11 +5214,11 @@ s32 fn_1_191DE0(void) {
     return var_r31;
 }
 
-s32 fn_1_191E2C(void) { return gAtBat[0x37686] == 5; }
+s32 fn_1_191E2C(void) { return ((AtBatState *)gAtBat)->buntKind == 5; }
 
-s32 fn_1_191E4C(void) { return gAtBat[0x37686] == 4; }
+s32 fn_1_191E4C(void) { return ((AtBatState *)gAtBat)->buntKind == 4; }
 
-s32 fn_1_191E6C(void) { return (s32)*(f32 *)(gAtBat + 0x376F4); }
+s32 fn_1_191E6C(void) { return (s32)((AtBatState *)gAtBat)->speed; }
 
 s32 fn_1_191E94(void) {
     s32 var_r31 = 0;
@@ -5228,18 +5231,18 @@ s32 fn_1_191E94(void) {
 extern s32 Traits_HasPopularBatter(void *);
 /* Tells whether a player who does not pitch is a favourite of the fans. */
 s8 Player_HasPopularBatterTrait(void *arg0) {
-    return Traits_HasPopularBatter((u8 *)arg0 + 0x7C);
+    return Traits_HasPopularBatter((u8 *)((Player *)arg0)->traits);
 }
 
 /* Tells whether the player is used as a pinch hitter. */
 s8 Player_HasPinchHitterRole(void *arg0) {
-    return Traits_HasPinchHitterRole((u32 *)((u8 *)arg0 + 0x7C));
+    return Traits_HasPinchHitterRole((u32 *)((u8 *)((Player *)arg0)->traits));
 }
 
 extern s32 Traits_HasPinchHitter(void *);
 /* Tells whether the player is a good pinch hitter. */
 s8 Player_HasPinchHitterTrait(void *arg0) {
-    return Traits_HasPinchHitter((u8 *)arg0 + 0x7C);
+    return Traits_HasPinchHitter((u8 *)((Player *)arg0)->traits);
 }
 
 s8 Player_HasSprayHitterTrait(void *arg0);
@@ -5254,13 +5257,13 @@ s32 fn_1_191F5C(void) {
 extern s32 Traits_HasPowerHitter(void *);
 /* Tells whether the player gets many home runs. */
 s8 Player_HasPowerHitterTrait(void *arg0) {
-    return Traits_HasPowerHitter((u8 *)arg0 + 0x7C);
+    return Traits_HasPowerHitter((u8 *)((Player *)arg0)->traits);
 }
 
 extern s32 Traits_HasTwoStrikeWeakness(void *);
 /* Tells whether the player bats poorly with two strikes. */
 s8 Player_HasTwoStrikeWeaknessTrait(void *arg0) {
-    return Traits_HasTwoStrikeWeakness((u8 *)arg0 + 0x7C);
+    return Traits_HasTwoStrikeWeakness((u8 *)((Player *)arg0)->traits);
 }
 
 s32 fn_1_191FFC(void) {
@@ -5273,14 +5276,14 @@ s32 fn_1_191FFC(void) {
 
 s32 fn_1_19204C(void) {
     if (fn_1_18B118() != 0) {
-        return *(u8 *)(fn_1_18B118() + 0x36) == 0xC;
+        return ((BattingLine *)fn_1_18B118())->firstPosition == 0xC;
     }
     return 0;
 }
 
 s32 fn_1_192090(void) {
     s32 ret = 1;
-    if (((MatchState *)gMatch)->batter.unk3 > 1) {
+    if (((MatchState *)gMatch)->batter.form > 1) {
         ret = 0;
     }
     return ret;
@@ -5294,7 +5297,7 @@ s32 fn_1_1920B4(void) {
     return var_r31;
 }
 
-s32 fn_1_192104(void) { return gAtBat[0x37568] == 11; }
+s32 fn_1_192104(void) { return ((AtBatState *)gAtBat)->state == 11; }
 
 s32 fn_1_192124(void) { return ((MatchState *)gMatch)->infieldFormation == 1; }
 
@@ -5308,15 +5311,15 @@ s32 fn_1_192190(void) { return ((MatchState *)gMatch)->hitSide == 3; }
 
 s32 fn_1_1921AC(void) {
     extern u8 *gGameState;
-    return gGameState[0x12] == 1;
+    return ((GameState *)gGameState)->night == 1;
 }
 
-s32 fn_1_1921C8(void) { return ((MatchState *)gMatch)->unk5B == 0; }
+s32 fn_1_1921C8(void) { return ((MatchState *)gMatch)->inningReached == 0; }
 
 u8 fn_1_1921E0(u32 arg0) {
     u8 ret = 0;
     if (arg0 <= fn_1_1898EC() && Commentary_GetBattingTeam() != 0) {
-        ret = ((u8 *)Commentary_GetBattingTeam())[arg0 + 0x845];
+        ret = ((MatchTeam *)Commentary_GetBattingTeam())->cleanInnings[arg0];
     }
     return ret;
 }
@@ -5325,7 +5328,7 @@ s32 fn_1_19223C(void) { return ((FieldPlay *)gField)->unk18 != 0; }
 
 /* Tells whether the player shows no tiredness or feelings. */
 s8 Player_HasPokerFaceTrait(void *arg0) {
-    return Traits_HasPokerFace((u8 *)arg0 + 0x7C);
+    return Traits_HasPokerFace((u8 *)((Player *)arg0)->traits);
 }
 
 extern s16 *fn_1_1922D8(void);
@@ -5338,7 +5341,7 @@ s32 fn_1_192280(void) {
 }
 
 s16 *fn_1_1922D8(void) {
-    return *(s16 **)(gMatch + 0x19FA4);
+    return (s16 *)((MatchState *)gMatch)->fielder[0].condition;
 }
 
 s32 fn_1_1922EC(void) {
@@ -5350,7 +5353,7 @@ s32 fn_1_1922EC(void) {
 }
 
 s32 fn_1_192344(void) {
-    return gAtBat[0x37713] != 0;
+    return ((AtBatState *)gAtBat)->pressure != 0;
 }
 
 s32 fn_1_192364(void *arg0) {
@@ -5365,7 +5368,7 @@ void *fn_1_1923E8(void *arg0) {
     extern u8 *gMatch;
     void *ret = 0;
     if ((u32)arg0 < 4) {
-        ret = *(void **)(gMatch + 0x20000 - 0x60B8 + (u32)arg0 * 0x18);
+        ret = *(void **)&((MatchState *)gMatch)->runner[(u32)arg0].batting;
     }
     return ret;
 }
@@ -5391,30 +5394,30 @@ s32 fn_1_1924B8(void) { return ((MatchState *)gMatch)->play == 5; }
 
 s32 fn_1_1924D4(void) {
     extern u8 *gAtBat;
-    return (gAtBat[0x3767A] & 0x1B) != 0;
+    return (((AtBatState *)gAtBat)->swingMarks & 0x1B) != 0;
 }
 
 s32 fn_1_1924F8(void) {
     extern u8 *gAtBat;
-    return gAtBat[0x3767A] == 0;
+    return ((AtBatState *)gAtBat)->swingMarks == 0;
 }
 
-s32 fn_1_192514(void) { return gAtBat[0x3767A] == 1; }
+s32 fn_1_192514(void) { return ((AtBatState *)gAtBat)->swingMarks == 1; }
 
-s32 fn_1_192534(void) { return gAtBat[0x3767A] == 8; }
+s32 fn_1_192534(void) { return ((AtBatState *)gAtBat)->swingMarks == 8; }
 
-s32 fn_1_192554(void) { return gAtBat[0x3767A] == 0x10; }
+s32 fn_1_192554(void) { return ((AtBatState *)gAtBat)->swingMarks == 0x10; }
 
-u32 fn_1_192574(void) { return (gAtBat[0x3767A] >> 1) & 1; }
+u32 fn_1_192574(void) { return (((AtBatState *)gAtBat)->swingMarks >> 1) & 1; }
 
-s32 fn_1_19258C(void) { return gAtBat[0x3767A] == 4; }
+s32 fn_1_19258C(void) { return ((AtBatState *)gAtBat)->swingMarks == 4; }
 
-u32 fn_1_1925AC(void) { return (gAtBat[0x3767A] >> 2) & 1; }
+u32 fn_1_1925AC(void) { return (((AtBatState *)gAtBat)->swingMarks >> 2) & 1; }
 
-u32 fn_1_1925C4(void) { return gAtBat[0x3767A] & 1; }
+u32 fn_1_1925C4(void) { return ((AtBatState *)gAtBat)->swingMarks & 1; }
 
 s32 fn_1_1925DC(void) {
-    return *(f32 *)(gAtBat + 0x376A8) >= 0.15f;
+    return ((AtBatState *)gAtBat)->swingSeconds >= 0.15f;
 }
 
 s32 fn_1_192608(u32 arg0) {
@@ -5428,7 +5431,7 @@ s32 fn_1_192608(u32 arg0) {
 u32 fn_1_19263C(u32 arg0) {
     u8 ret = 0;
     if (arg0 < 40 && Commentary_GetBattingTeam() != 0) {
-        ret = *(u8 *)((u8 *)Commentary_GetBattingTeam() + arg0 * 6 + 9);
+        ret = ((MatchTeam *)Commentary_GetBattingTeam())->rows[arg0].position;
     }
     return ret;
 }
@@ -5436,11 +5439,11 @@ u32 fn_1_19263C(u32 arg0) {
 u8 fn_1_192698(s32 arg0) { return gMatch[arg0 + 0x43]; }
 
 s32 fn_1_1926AC(void) {
-    return ((MatchState *)gMatch)->unk22 != 0;
+    return ((MatchState *)gMatch)->menuTeam != 0;
 }
 
 u8 fn_1_1926C8(void *p) {
-    return *((u8 *)p + 0x36);
+    return ((Commentary *)p)->unk36;
 }
 
 extern s32 CommentaryFacts_GetWinStreak(void *, u8 *, s32);
@@ -6092,7 +6095,7 @@ f32 fn_1_1926D0(void *arg0, u32 selector) {
 #pragma fp_contract reset
 u8 *fn_1_194708(void) {
     extern u8 *gMatch;
-    return gMatch + 0xF74;
+    return (u8 *)&((MatchState *)gMatch)->teamData[1];
 }
 
 u16 fn_1_194718(void) {
@@ -6111,14 +6114,14 @@ u16 fn_1_194738(void) {
 }
 
 s16 fn_1_194748(void) {
-    return *(s16 *)(gAtBat + 0x37680);
+    return ((AtBatState *)gAtBat)->hitDirection;
 }
 
 u8 fn_1_19475C(void) {
-    u8 *p = *(u8 **)((u8 *)gField + 0x13C);
+    u8 *p = (u8 *)((FieldPlay *)gField)->cover[0];
     u8 ret = 0;
     if (p != 0) {
-        ret = p[0xE];
+        ret = ((FieldFielder *)p)->number;
     }
     return ret;
 }
@@ -6130,7 +6133,7 @@ u8 fn_1_19477C(void) {
 u16 fn_1_19478C(u32 arg0) {
     u16 var_r0 = 0;
     if (arg0 < 4) {
-        var_r0 = *(u16 *)((u8 *)gField + arg0 * 2 + 0x1E8);
+        var_r0 = ((FieldPlay *)gField)->unk1E8[arg0];
     }
     return var_r0;
 }
@@ -6144,7 +6147,7 @@ u8 fn_1_1947C4(s32 arg0) {
 }
 
 u8 fn_1_1947D8(void) {
-    return *((u8 *)gField + 0x10);
+    return ((FieldPlay *)gField)->unk10;
 }
 
 s32 fn_1_1947E8(void) {
@@ -6169,7 +6172,7 @@ s32 fn_1_194868() {
     if ((u32)fn_1_18A704() < 0x28 && Commentary_GetFieldingTeam() != NULL) {
         u8 **p;
         fn_1_18A72C();
-        p = (u8 **)((u8 *)Commentary_GetFieldingTeam() + fn_1_18A704() * 0x2C + 0x110);
+        p = (u8 **)((u8 *)&((MatchTeam *)Commentary_GetFieldingTeam())->players[fn_1_18A704()].pitching);
         if (*p != NULL) {
             var_r30 = (*p)[0xB];
         }
@@ -6183,7 +6186,7 @@ s32 fn_1_1948DC() {
     if ((u32)fn_1_18A704() < 0x28 && Commentary_GetFieldingTeam() != NULL) {
         u8 **p;
         fn_1_18A72C();
-        p = (u8 **)((u8 *)Commentary_GetFieldingTeam() + fn_1_18A704() * 0x2C + 0x110);
+        p = (u8 **)((u8 *)&((MatchTeam *)Commentary_GetFieldingTeam())->players[fn_1_18A704()].pitching);
         if (*p != NULL) {
             var_r30 = (*p)[0xC];
         }
@@ -6211,13 +6214,13 @@ u8 fn_1_194970(u32 arg0, u32 arg1) {
 int fn_1_1949B0(void) {
     u8 ret = 0;
     if (Commentary_GetBattingTeam() != 0) {
-        ret = ((u8*)Commentary_GetBattingTeam())[0x804];
+        ret = ((MatchTeam *)Commentary_GetBattingTeam())->hits;
     }
     return ret;
 }
 
 u8 fn_1_1949F0(void) {
-    return ((MatchState *)gMatch)->unk1D;
+    return ((MatchState *)gMatch)->inningHits;
 }
 
 u8 fn_1_194A00(void) {
@@ -6242,7 +6245,7 @@ u8 fn_1_194A80(void) {
 }
 
 u8 fn_1_194A90(void) {
-    return gAtBat[0x37711];
+    return ((AtBatState *)gAtBat)->pitchKind;
 }
 
 u8 fn_1_194AA4(void) {
@@ -6255,19 +6258,19 @@ u8 fn_1_194AA4(void) {
 
 u8 fn_1_194AE4(void) {
     extern u8 *gMatch;
-    return ((MatchState *)gMatch)->unk1A078;
+    return ((MatchState *)gMatch)->pitchingHero.lead;
 }
 
 u8 fn_1_194AF8(void) {
     extern u8 *gMatch;
-    return ((MatchState *)gMatch)->unk1A079;
+    return ((MatchState *)gMatch)->pitchingHero.hitKind;
 }
 
-u8 fn_1_194B0C(void) { return ((MatchState *)gMatch)->unk1A07A; }
+u8 fn_1_194B0C(void) { return ((MatchState *)gMatch)->pitchingHero.total; }
 
 extern u32 fn_1_192414(void *);
 u8 fn_1_194B20(void) {
-    return ((MatchState *)gMatch)->unk1A08A;
+    return ((MatchState *)gMatch)->battingHero.total;
 }
 
 int fn_1_194B34(void);
@@ -6289,9 +6292,9 @@ int fn_1_194B74(void) {
     return ret;
 }
 
-u8 fn_1_194BB4(void) { return gAtBat[0x37584]; }
+u8 fn_1_194BB4(void) { return ((AtBatState *)gAtBat)->mode; }
 
-u8 fn_1_194BC8(void) { return gAtBat[0x375CF]; }
+u8 fn_1_194BC8(void) { return ((AtBatState *)gAtBat)->pickoffCount; }
 
 int fn_1_194BDC(void) {
     s32 ret = 0;
@@ -6303,7 +6306,7 @@ int fn_1_194BDC(void) {
 
 int fn_1_194C20(void) {
     if (fn_1_18B118() != 0) {
-        return *(u8 *)(fn_1_18B118() + 0x12);
+        return ((BattingLine *)fn_1_18B118())->doublePlays;
     }
     return 0;
 }
@@ -6327,7 +6330,7 @@ u16 fn_1_194CE0(void) { return ((MatchState *)gMatch)->unk92; }
 
 u32 fn_1_194CF0(void) {
     if (fn_1_18B118() != 0) {
-        return *(u8 *)(fn_1_18B118() + 0x6);
+        return ((BattingLine *)fn_1_18B118())->plateAppearances;
     }
     return 0;
 }
@@ -6351,7 +6354,7 @@ u8 fn_1_194D68(void) {
 int fn_1_194DA8(u32 arg0) {
     int ret = 0;
     if (arg0 <= fn_1_1898EC() && Commentary_GetFieldingTeam() != 0) {
-        ret = ((u8 *)Commentary_GetFieldingTeam())[arg0 + 0x830] != 0;
+        ret = ((MatchTeam *)Commentary_GetFieldingTeam())->inningErrors[arg0] != 0;
     }
     return ret;
 }
@@ -6366,16 +6369,16 @@ u8 fn_1_194E10(void *arg0) {
 
 /* Tells how much life the pitcher's fastball has. */
 s8 Player_GetFastballLifeTrait(void *arg0) {
-    return Traits_GetFastballLife((u8 *)arg0 + 0x7C);
+    return Traits_GetFastballLife((u8 *)((Player *)arg0)->traits);
 }
 
 /* Tells how much spin the pitcher's breaking balls have. */
 s8 Player_GetBreakingSpinTrait(void *arg0) {
-    return Traits_GetBreakingSpin((u8 *)arg0 + 0x7C);
+    return Traits_GetBreakingSpin((u8 *)((Player *)arg0)->traits);
 }
 
 u8 fn_1_194ED0(void) {
-    return gAtBat[0x37710];
+    return ((AtBatState *)gAtBat)->pitchSlot;
 }
 #define R(a, b) fn_1_1952FC(self, a, b)
 #define S(a, b) fn_1_195368(self, a, b)
@@ -6386,7 +6389,7 @@ void fn_1_194EE4(void * self_) {
     void fn_1_1952FC(void *arg0, u32 arg1, u32 arg2);
     void fn_1_19540C(u8 *arg0, s32 arg1, s32 arg2);
     s32 fn_1_1953DC(u8 *arg0, s32 arg1);
-    if (self[0x87C] != 0) {
+    if (((Commentary *)self)->unk87C != 0) {
         if (!H(1)) {
             R(1, 0xC);
             S(0x1D4, 0x1D6);
@@ -6445,7 +6448,7 @@ void fn_1_194EE4(void * self_) {
             R(0xB2, 0x10F);
             S(0x264, 0x28E);
         }
-        *(s32 *)(self + 0x878) = 0;
+        ((Commentary *)self)->unk878 = 0;
     }
 }
 #undef R
@@ -6472,15 +6475,15 @@ void fn_1_195368(void *arg0, u32 arg1, u32 arg2) {
 
 s32 fn_1_1953DC(u8 *arg0, s32 arg1) {
     s32 bit = arg1 - 1;
-    return (*(u32 *)(arg0 + ((u32)bit >> 5) * 4 + 0x3B0) & (1 << (bit & 0x1F))) != 0;
+    return (((Commentary *)arg0)->unk3B0[(u32)bit >> 5] & (1 << (bit & 0x1F))) != 0;
 }
 
 void fn_1_19540C(u8 *arg0, s32 arg1, s32 arg2) {
     s32 bit = arg1 - 1;
     if (arg2 != 0) {
-        *(u32 *)(arg0 + ((u32)bit >> 5) * 4 + 0x3B0) |= 1 << (bit & 0x1F);
+        *(u32 *)&((Commentary *)arg0)->unk3B0[(u32)bit >> 5] |= 1 << (bit & 0x1F);
     } else {
-        *(u32 *)(arg0 + ((u32)bit >> 5) * 4 + 0x3B0) &= ~(1 << (bit & 0x1F));
+        *(u32 *)&((Commentary *)arg0)->unk3B0[(u32)bit >> 5] &= ~(1 << (bit & 0x1F));
     }
 }
 
@@ -6622,7 +6625,7 @@ u32 fn_1_1958EC(u32 arg0);
 u32 fn_1_195818(u32 arg0) {
     u8 ret = 0xFF;
     if (arg0 < 8 && fn_1_18B118() != 0) {
-        ret = *(u8 *)(arg0 + fn_1_18B118() + 0x42);
+        ret = ((BattingLine *)fn_1_18B118())->results[arg0];
     }
     return ret;
 }
@@ -6637,7 +6640,7 @@ s32 fn_1_195870(s32 arg0, u32 arg1) {
 s32 fn_1_195884(u32 arg0) {
     s32 ret = 0;
     if (fn_1_1958EC(arg0) < 40 && Commentary_GetBattingTeam() != 0) {
-        ret = *(s32 *)((u8 *)Commentary_GetBattingTeam() + fn_1_1958EC(arg0) * 0x2C + 0x10C);
+        ret = (s32)((MatchTeam *)Commentary_GetBattingTeam())->players[fn_1_1958EC(arg0)].batting;
     }
     return ret;
 }
@@ -6645,7 +6648,7 @@ s32 fn_1_195884(u32 arg0) {
 u32 fn_1_1958EC(u32 arg0) {
     u8 ret = 0xFF;
     if (arg0 < 40 && Commentary_GetBattingTeam() != 0) {
-        ret = *(u8 *)((u8 *)Commentary_GetBattingTeam() + arg0 * 6 + 8);
+        ret = ((MatchTeam *)Commentary_GetBattingTeam())->rows[arg0].player;
     }
     return ret;
 }
@@ -6659,21 +6662,21 @@ u16 fn_1_195948(void) {
 
 u32 fn_1_195998(void) {
     if (fn_1_18B118() != 0) {
-        return *(u8 *)(fn_1_18B118() + 0xE);
+        return ((BattingLine *)fn_1_18B118())->sacrificeFlies;
     }
     return 0;
 }
 
 u32 fn_1_1959D0(void) {
     if (fn_1_18B118() != 0) {
-        return *(u8 *)(fn_1_18B118() + 0xF);
+        return ((BattingLine *)fn_1_18B118())->walks;
     }
     return 0;
 }
 
 u32 fn_1_195A08(void) {
     if (fn_1_18B118() != 0) {
-        return *(u8 *)(fn_1_18B118() + 0x10);
+        return ((BattingLine *)fn_1_18B118())->hitByPitches;
     }
     return 0;
 }
@@ -6718,8 +6721,8 @@ u16 fn_1_195B6C(s32 arg0, u8 *arg1) {
     u8 *p;
     s32 i;
     for (i = 0; i < 40; i++) {
-        if (arg1 != 0 && arg1 + 0xF8 != 0 && (p = *(u8 **)(arg1 + i * 0x2C + 0x10C)) != 0) {
-            sum += p[8];
+        if (arg1 != 0 && arg1 + 0xF8 != 0 && (p = (u8 *)((MatchTeam *)arg1)->players[i].batting) != 0) {
+            sum += ((BattingLine *)p)->doubles;
         }
     }
     return sum;
@@ -6729,8 +6732,8 @@ u16 fn_1_195C5C(s32 arg0, u8 *arg1) {
     u16 sum = 0;
     u8 *e; s32 i;
     for (i = 0; i < 40; i++) {
-        if (arg1 != NULL && (arg1 + 0xF8) != NULL && (e = *(u8 **)(arg1 + i * 0x2C + 0x10C)) != NULL) {
-            sum += e[9];
+        if (arg1 != NULL && (arg1 + 0xF8) != NULL && (e = (u8 *)((MatchTeam *)arg1)->players[i].batting) != NULL) {
+            sum += ((BattingLine *)e)->triples;
         }
     }
     return sum;
@@ -6741,8 +6744,8 @@ u8 fn_1_195D4C(s32 arg0, u8 *arg1) {
     u16 sum = 0;
     s32 i;
     for (i = 0; i < 40; i++) {
-        if (arg1 != 0 && arg1 + 0xF8 != 0 && (p = *(u8 **)(arg1 + i * 0x2C + 0x10C)) != 0) {
-            sum = sum + p[0x12];
+        if (arg1 != 0 && arg1 + 0xF8 != 0 && (p = (u8 *)((MatchTeam *)arg1)->players[i].batting) != 0) {
+            sum = sum + ((BattingLine *)p)->doublePlays;
         }
     }
     return sum;
@@ -6824,7 +6827,7 @@ u8 fn_1_195F84(void *arg0) {
 u32 fn_1_196080(u32 arg0) {
     u32 ret = 0;
     if (arg0 < 40 && Commentary_GetBattingTeam() != 0) {
-        ret = *(u16 *)((u8 *)Commentary_GetBattingTeam() + arg0 * 0x2C + 0xF8);
+        ret = ((MatchTeam *)Commentary_GetBattingTeam())->players[arg0].id;
     }
     return ret;
 }

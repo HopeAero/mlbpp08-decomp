@@ -1,5 +1,6 @@
 /* LifeContactPlate and LifeStatsGrid. Code from 0x4BD37C to 0x4BD70C of ovl_main. */
 #include "common.h"
+#include "game/life/player_plate_data.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"

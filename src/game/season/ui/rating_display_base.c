@@ -1296,10 +1296,15 @@ void RatingDisplayBase_SetBackground(u8 *arg0, s32 arg1) {
 }
 __declspec(section ".rodata") struct Unk12 lbl_1_rodata_4119C = { 0x40042f18, 0x40042ed0, 0x40042f60 };
 
+typedef struct GrowthValues {
+    /* 0000 */ u8 pad0[0x6C];
+    /* 006C */ u8 obj6C[0x6C];
+    /* 00D8 */ u8 objD8[0x4];
+} GrowthValues;
 void *GrowthValues_Clear(void *arg0) {
     memset(arg0, 0, 0x6C);
-    memset((u8 *)arg0 + 0x6C, 0, 0x6C);
-    memset((u8 *)arg0 + 0xD8, 0, 0x6C);
+    memset(((GrowthValues *)arg0)->obj6C, 0, 0x6C);
+    memset(((GrowthValues *)arg0)->objD8, 0, 0x6C);
     return arg0;
 }
 
@@ -1690,7 +1695,7 @@ void GrowthValuesTree_Remove(void *arg0, int key) {
         if (node->unk150 == 0 && node->unk154 == 0) {
             parent = node->unk14C;
             if (parent == 0) {
-                *(Node_682 **)tree = 0;
+                *(Node_682 * *)&((GrowthValuesTree *)tree)->unk0 = 0;
             } else if (parent->unk150 == node) {
                 parent->unk150 = 0;
             } else {
@@ -1708,7 +1713,7 @@ void GrowthValuesTree_Remove(void *arg0, int key) {
                     }
                 } else {
                     child = node->unk150;
-                    *(Node_682 **)tree = child;
+                    *(Node_682 * *)&((GrowthValuesTree *)tree)->unk0 = child;
                     child->unk148 = 0;
                 }
             } else {
@@ -1722,7 +1727,7 @@ void GrowthValuesTree_Remove(void *arg0, int key) {
                     }
                 } else {
                     child = node->unk154;
-                    *(Node_682 **)tree = child;
+                    *(Node_682 * *)&((GrowthValuesTree *)tree)->unk0 = child;
                     child->unk148 = 0;
                 }
             }
@@ -1751,7 +1756,7 @@ void GrowthValuesTree_Remove(void *arg0, int key) {
                     parent->unk154 = succ;
                 }
             } else {
-                *(Node_682 **)tree = succ;
+                *(Node_682 * *)&((GrowthValuesTree *)tree)->unk0 = succ;
             }
             succ->unk148 = node->unk148;
         }

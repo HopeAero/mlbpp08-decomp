@@ -257,10 +257,15 @@ extern "C" void DraftPicksPanel_Build(S5E73AC *self) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
+typedef struct TalkCall {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x31];
+    /* 0035 */ u8 unk35;
+} TalkCall;
 void *TalkCall_Create(u8 *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_152A08);
-    arg0[0x35] = 0;
+    ((TalkCall *)arg0)->vtable = ((u8 *)lbl_1_data_152A08);
+    ((TalkCall *)arg0)->unk35 = 0;
     return arg0;
 }
 
@@ -279,19 +284,24 @@ void fn_1_5E7770(void) {
 }
 
 u8 TalkCall_IsDone(void *p) {
-    return *((u8 *)p + 0x35);
+    return *((u8 *)&((TalkCall *)p)->unk35);
 }
 
-void TalkCall_SetDone(void *arg0, u8 arg1) { *((u8 *)arg0 + 0x35) = arg1; }
+void TalkCall_SetDone(void *arg0, u8 arg1) { *((u8 *)&((TalkCall *)arg0)->unk35) = arg1; }
 
 void fn_1_5E7784(void *arg0) {
 }
 
+typedef struct TalkCalls {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x40];
+    /* 0044 */ s32 unk44;
+} TalkCalls;
 void *TalkCalls_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u32 *)lbl_1_data_152A40);
+    ((TalkCalls *)arg0)->vtable = ((u32 *)lbl_1_data_152A40);
     *(struct Rod12_5E77 *)((u8 *)arg0 + 0x38) = (*(struct Rod12_5E77 *)lbl_1_data_152A30);
-    *(s32 *)((u8 *)arg0 + 0x44) = 0;
+    ((TalkCalls *)arg0)->unk44 = 0;
     return arg0;
 }
 

@@ -1,5 +1,8 @@
 /* MessageQueue, SpeechFileList and SeasonMessageList. Code from 0x5E792C to 0x5E9564 of ovl_main. */
 #include "common.h"
+#include "game/season/season_message_data.h"
+#include "game/roster/offset_of.h"
+#include "game/season/season_message_extra_list_data.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -112,7 +115,8 @@ void SpeechFileList_Clear(void *);
 s32 SpeechFileListNode_Destroy(s32 arg0, int arg1);
 
 typedef struct FreeAgentSigningsPanel {
-    /* 0000 */ u8 pad0[0x19C];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x198];
     /* 019C */ u8 obj19C[0x18];
     /* 01B4 */ u8 obj1B4[0x18];
     /* 01CC */ u8 obj1CC[0x4];
@@ -213,7 +217,7 @@ void FreeAgentSigningsPanel_New(void *arg0, int arg1, int arg2) {
 
 void *FreeAgentSigningsPanel_Create(void *arg0, int arg1, int arg2) {
     EventPanel_Create(arg0);
-    *(void **)arg0 = ((u32 *)lbl_1_data_152A60);
+    ((FreeAgentSigningsPanel *)arg0)->vtable = ((u32 *)lbl_1_data_152A60);
     __construct_array(((FreeAgentSigningsPanel *)arg0)->obj19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 6);
     __construct_array(((FreeAgentSigningsPanel *)arg0)->obj1B4, WindowHolder_InitNull, WindowHolder_Destroy, 4, 6);
     __construct_array(((FreeAgentSigningsPanel *)arg0)->obj1CC, SeasonTeamCellHolder_InitNull, SeasonTeamCellHolder_Destroy, 4, 0xC);
@@ -353,20 +357,21 @@ extern "C" void FreeAgentSigningsPanel_ShowPage(Unk5E7DF8 *arg0) {
 #pragma cplusplus reset
 
 typedef struct SpeechFiles {
-    /* 0000 */ u8 pad0[0x38];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x34];
     /* 0038 */ u8 obj38[0x4];
 } SpeechFiles;
 #pragma dont_inline on
 void *SpeechFiles_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_152AC0);
+    ((SpeechFiles *)arg0)->vtable = ((u8 *)lbl_1_data_152AC0);
     SpeechFileList_Create(((SpeechFiles *)arg0)->obj38);
     return arg0;
 }
 #pragma dont_inline reset
 
 typedef struct SpeechFileList {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0x4];
     /* 0008 */ void *unk8;
     /* 000C */ int unkC;
@@ -374,7 +379,7 @@ typedef struct SpeechFileList {
     /* 0014 */ int unk14;
 } SpeechFileList;
 void *SpeechFileList_Create(void *arg0) {
-    *(void **)arg0 = ((u32 *)lbl_1_data_152ADC);
+    ((SpeechFileList *)arg0)->vtable = ((u32 *)lbl_1_data_152ADC);
     SpeechFileListNode_Create(((SpeechFileList *)arg0)->obj4);
     ((SpeechFileList *)arg0)->unk14 = 0;
     return arg0;
@@ -383,11 +388,17 @@ void *SpeechFileList_Create(void *arg0) {
 extern void *lbl_1_data_152AE8[];
 void *SpeechFileListNode_Create(void *);
 void SpeechFileListNodeBase_Init(void *);
+typedef struct SpeechFileListNode {
+    /* 0000 */ void *vtable;
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ void *unkC;
+} SpeechFileListNode;
 void *SpeechFileListNode_Create(void *arg0) {
     SpeechFileListNodeBase_Init(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_152AE8);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((SpeechFileListNode *)arg0)->vtable = ((unsigned char *)lbl_1_data_152AE8);
+    ((SpeechFileListNode *)arg0)->unk8 = arg0;
+    ((SpeechFileListNode *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -414,7 +425,7 @@ void SpeechFileListNode_Free(void *arg0) {
 #pragma dont_inline on
 void *SpeechFileList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u32 *)lbl_1_data_152ADC);
+        ((SpeechFileList *)arg0)->vtable = ((u32 *)lbl_1_data_152ADC);
         SpeechFileList_Clear(arg0);
         *(int *)((u8 *)&((SpeechFileList *)arg0)->unk8) = 0;
         ((SpeechFileList *)arg0)->unkC = 0;
@@ -510,11 +521,11 @@ void SpeechFiles_Request(void *arg0_, u32 *arg1) {
     s32 found;
     for (; (v = *arg1) != 0; arg1++) {
         if (Scene_IsFileLoaded(Scene_GetManager(), v) == 0) {
-            SpeechFileList_PushBack((void *)(arg0 + 0x38), arg1);
+            SpeechFileList_PushBack((void *)(arg0 + OFFSET_OF(SpeechFiles, obj38)), arg1);
         } else {
             found = 1;
-            SpeechFileList_Begin(&it, (void *)(arg0 + 0x38));
-            while (SpeechFileList_End(&end, (void *)(arg0 + 0x38)), SpeechFileListIter_NotEqual(&it, &end)) {
+            SpeechFileList_Begin(&it, (void *)(arg0 + OFFSET_OF(SpeechFiles, obj38)));
+            while (SpeechFileList_End(&end, (void *)(arg0 + OFFSET_OF(SpeechFiles, obj38))), SpeechFileListIter_NotEqual(&it, &end)) {
                 if (*arg1 == *(u32 *)SpeechFileListIter_Get(&it)) {
                     found = 0;
                     break;
@@ -522,7 +533,7 @@ void SpeechFiles_Request(void *arg0_, u32 *arg1) {
                 SpeechFileListIter_Next(&it);
             }
             if (found != 0) {
-                SpeechFileList_PushBack((void *)(arg0 + 0x38), arg1);
+                SpeechFileList_PushBack((void *)(arg0 + OFFSET_OF(SpeechFiles, obj38)), arg1);
             }
         }
         Scene_AddFile(Scene_GetManager(), *arg1);
@@ -545,10 +556,10 @@ void SpeechFileList_PushBack(void *arg0, void *arg1) {
 
 void *SpeechFileListNode_Init(void *arg0, void *arg1) {
     SpeechFileListNodeBase_Init(arg0);
-    *(void **)((char *)arg0 + 0xc) = arg1;
-    *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_152AE8);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((SpeechFileListNode *)arg0)->unkC = arg1;
+    ((SpeechFileListNode *)arg0)->vtable = (void *)((unsigned char *)lbl_1_data_152AE8);
+    ((SpeechFileListNode *)arg0)->unk8 = arg0;
+    ((SpeechFileListNode *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -566,9 +577,9 @@ extern "C" void *SpeechFileListIter_Next(void *arg0) {
 void SpeechFiles_FreeOldest(u8 *arg0) {
     s32 v;
     if ((u32)SpeechFileList_GetCount(((SpeechFiles *)arg0)->obj38) > 1) {
-        v = *SpeechFileList_GetFront(arg0 + 0x38);
+        v = *SpeechFileList_GetFront(arg0 + OFFSET_OF(SpeechFiles, obj38));
         fn_1_DA87C(Scene_GetManager(), v);
-        SpeechFileList_PopFront(arg0 + 0x38);
+        SpeechFileList_PopFront(arg0 + OFFSET_OF(SpeechFiles, obj38));
     }
 }
 
@@ -589,7 +600,7 @@ extern "C" s32 *SpeechFileList_GetFront(void *arg0) {
 #pragma cplusplus reset
 
 void *SpeechFileListNode_GetData(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (u8 *)&((SpeechFileListNode *)arg0)->unkC;
 }
 
 void SpeechFileList_PopFront(void *arg0) {
@@ -611,7 +622,7 @@ void SpeechFileList_PopFront(void *arg0) {
 int SpeechFileListNode_GetPrev(int* arg0) { return arg0[1]; }
 
 s32 SpeechFileListNode_GetNext(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((s32)((SpeechFileListNode *)arg0)->unk8);
 }
 
 void *SpeechFileListNodeBase_Destroy(void *arg0, int arg1) {
@@ -658,8 +669,8 @@ void *SeasonMessage_CreateDetails(void *arg0) {
     s32 i;
 //END
     __construct_array(Vt5E8744(arg0) + 0x168, fn_1_5E86C4, IdList_DestroyMember, 0xA8, 2);
-    fn_1_5E870C((u8 *)arg0 + 0x2B8);
-    SeasonMessageExtraList_Create((u8 *)arg0 + 0x2BC);
+    fn_1_5E870C(((SeasonMessage *)arg0)->obj2B8);
+    SeasonMessageExtraList_Create(((SeasonMessage *)arg0)->obj2BC);
     ((S5E8744 *)arg0)->h4 = gSeasonFirstPlayerId;
     ((S5E8744 *)arg0)->h6 = gSeasonFirstPlayerId;
     ((S5E8744 *)arg0)->h8 = gSeasonFirstPlayerId;
@@ -668,12 +679,12 @@ void *SeasonMessage_CreateDetails(void *arg0) {
     ((S5E8744 *)arg0)->hE = gSeasonFirstPlayerId;
     ((S5E8744 *)arg0)->a = 0;
     ((S5E8744 *)arg0)->b = 0;
-    for (i = 0, q = arg0, r = arg0, m = (u8 *)arg0 + 0x28; i < 4; i++, r += 4, m += 0x50, q += 0x50) {
+    for (i = 0, q = arg0, r = arg0, m = ((SeasonMessage *)arg0)->obj28; i < 4; i++, r += 4, m += 0x50, q += 0x50) {
         memset(m, 0, 0x50);
         *(u16 *)(q + 0x28) = 0xFFFF;
         *(s32 *)(r + 0x18) = 0;
     }
-    ((void (*)(void *))SeasonMessageExtraList_ClearAll)((u8 *)arg0 + 0x2BC);
+    ((void (*)(void *))SeasonMessageExtraList_ClearAll)(((SeasonMessage *)arg0)->obj2BC);
     return arg0;
 }
 #pragma opt_common_subs reset
@@ -692,7 +703,7 @@ void MessageQueue_Clear(void *);
 void *SeasonMessageExtraList_Init(void *);
 
 void *SeasonMessageExtraList_Create(void *arg0) {
-    *(void **)((char *)arg0 + 0x81C) = ((unsigned char *)lbl_1_data_152B9C);
+    ((SeasonMessageExtraList *)arg0)->unk81C = ((unsigned char *)lbl_1_data_152B9C);
     SeasonMessageExtraList_Init(arg0);
     return arg0;
 }
@@ -702,38 +713,51 @@ void SeasonMessageExtraList_ClearAll(void) {
 }
 
 typedef struct MessageQueue {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0x20];
     /* 0024 */ u8 obj24[0x20];
     /* 0044 */ u8 obj44[0x4];
 } MessageQueue;
 void *MessageQueue_Create(void *arg0) {
     s32 self = (s32)arg0;
-    *(void **)arg0 = ((char *)lbl_1_data_152B18);
+    ((MessageQueue *)arg0)->vtable = ((char *)lbl_1_data_152B18);
     SeasonMessageList_Create((void *)((s32)((MessageQueue *)self)->obj4));
     SeasonMessageList_Create((void *)((s32)((MessageQueue *)self)->obj24));
     SeasonMessage_CreateDetails((void *)((s32)((MessageQueue *)self)->obj44));
     MessageQueue_Clear(arg0);
-    SeasonMessageList_Clear((void *)(self + 4));
-    SeasonMessageList_Clear((void *)(self + 0x24));
+    SeasonMessageList_Clear((void *)(self + OFFSET_OF(MessageQueue, obj4)));
+    SeasonMessageList_Clear((void *)(self + OFFSET_OF(MessageQueue, obj24)));
     return arg0;
 }
 
+typedef struct SeasonMessageList {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 obj4[0x4];
+    /* 0008 */ s32 *unk8;
+    /* 000C */ void *unkC;
+    /* 0010 */ u8 pad10[0xC];
+    /* 001C */ int unk1C;
+} SeasonMessageList;
 void *SeasonMessageList_Create(void *arg0) {
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_152B50);
-    SeasonMessageListNode_Create((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x1c) = 0;
+    ((SeasonMessageList *)arg0)->vtable = ((unsigned int *)lbl_1_data_152B50);
+    SeasonMessageListNode_Create(((SeasonMessageList *)arg0)->obj4);
+    ((SeasonMessageList *)arg0)->unk1C = 0;
     return arg0;
 }
 
 extern void *lbl_1_data_152B60[];
 void *SeasonMessageListNode_Create(void *);
 void SeasonMessageListNodeBase_Init(void *);
+typedef struct SeasonMessageListNode {
+    /* 0000 */ void *vtable;
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+} SeasonMessageListNode;
 void *SeasonMessageListNode_Create(void *arg0) {
     SeasonMessageListNodeBase_Init(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_152B60);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((SeasonMessageListNode *)arg0)->vtable = ((unsigned char *)lbl_1_data_152B60);
+    ((SeasonMessageListNode *)arg0)->unk8 = arg0;
+    ((SeasonMessageListNode *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -760,11 +784,11 @@ void SeasonMessageListNode_Free(void *arg0) {
 
 void *SeasonMessageList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((unsigned int *)lbl_1_data_152B50);
+        ((SeasonMessageList *)arg0)->vtable = ((unsigned int *)lbl_1_data_152B50);
         SeasonMessageList_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        SeasonMessageListNode_Destroy((s32)((char *)arg0 + 4), -1);
+        *(int *)&((SeasonMessageList *)arg0)->unk8 = 0;
+        *(int *)&((SeasonMessageList *)arg0)->unkC = 0;
+        SeasonMessageListNode_Destroy((s32)(((SeasonMessageList *)arg0)->obj4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -789,7 +813,7 @@ void SeasonMessageList_Clear(void *arg0) {
 #pragma cplusplus on
 extern "C" void SeasonMessageList_PopBack(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = ((SeasonMessageList *)list)->obj4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -819,13 +843,13 @@ void MessageQueue_Clear(void *);
 void *MessageQueue_Destroy(void *arg0, int arg1) {
     s32 self = (s32)arg0;
     if (arg0 != 0) {
-        *(void **)arg0 = ((char *)lbl_1_data_152B18);
+        ((MessageQueue *)arg0)->vtable = ((char *)lbl_1_data_152B18);
         MessageQueue_Clear(arg0);
         SeasonMessageList_Clear((void *)((s32)((MessageQueue *)self)->obj4));
         SeasonMessageList_Clear((void *)((s32)((MessageQueue *)self)->obj24));
         SeasonMessage_DestroyDetails((void *)((s32)((MessageQueue *)self)->obj44), -1);
-        SeasonMessageList_Destroy((void *)(self + 0x24), -1);
-        SeasonMessageList_Destroy((void *)(self + 4), -1);
+        SeasonMessageList_Destroy((void *)(self + OFFSET_OF(MessageQueue, obj24)), -1);
+        SeasonMessageList_Destroy((void *)(self + OFFSET_OF(MessageQueue, obj4)), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -873,20 +897,20 @@ void SeasonMessageList_PushBack(void *arg0, const Unk5E8Entry *arg1) {
     if (p != 0) {
         p = SeasonMessageListNode_Init(p, *arg1);
     }
-    p[1] = *(s32 *)((u8 *)arg0 + 8);
-    p[2] = (s32)((u8 *)arg0 + 4);
-    *(s32 **)((u8 *)(*(s32 **)((u8 *)arg0 + 8)) + 8) = p;
-    *(s32 **)((u8 *)arg0 + 8) = p;
-    *(s32 *)((u8 *)arg0 + 0x1C) += 1;
+    p[1] = ((s32)((SeasonMessageList *)arg0)->unk8);
+    p[2] = (s32)(((SeasonMessageList *)arg0)->obj4);
+    *(s32 **)((u8 *)(((SeasonMessageList *)arg0)->unk8) + 8) = p;
+    ((SeasonMessageList *)arg0)->unk8 = p;
+    *(s32 *)&((SeasonMessageList *)arg0)->unk1C += 1;
 }
 
 #pragma dont_inline on
 void *SeasonMessageListNode_Init(void *arg0, const Unk5E8Entry arg1) {
     SeasonMessageListNodeBase_Init((void **)arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_152B60);
+    ((SeasonMessageListNode *)arg0)->vtable = ((unsigned char *)lbl_1_data_152B60);
     *(Unk5E8Entry *)((u8 *)arg0 + 0xC) = arg1;
-    *(void **)((u8 *)arg0 + 8) = arg0;
-    *(void **)((u8 *)arg0 + 4) = arg0;
+    ((SeasonMessageListNode *)arg0)->unk8 = arg0;
+    ((SeasonMessageListNode *)arg0)->unk4 = arg0;
     return arg0;
 }
 #pragma dont_inline reset
@@ -929,10 +953,10 @@ void MessageQueue_PutNextFirst(void *arg0) {
     int it;
     int end;
     if (SeasonMessageList_IsEmpty((void *)((s32)((MessageQueue *)self)->obj24)) == 0) {
-        for (SeasonMessageList_Begin(&it, (void *)(self + 0x24)); SeasonMessageList_End(&end, (void *)(self + 0x24)), SeasonMessageListIter_NotEqual(&it, &end); SeasonMessageListIter_Next(&it)) {
-            SeasonMessageList_PushFront((void *)(self + 4), SeasonMessageListIter_Get(&it));
+        for (SeasonMessageList_Begin(&it, (void *)(self + OFFSET_OF(MessageQueue, obj24))); SeasonMessageList_End(&end, (void *)(self + OFFSET_OF(MessageQueue, obj24))), SeasonMessageListIter_NotEqual(&it, &end); SeasonMessageListIter_Next(&it)) {
+            SeasonMessageList_PushFront((void *)(self + OFFSET_OF(MessageQueue, obj4)), SeasonMessageListIter_Get(&it));
         }
-        SeasonMessageList_Clear((void *)(self + 0x24));
+        SeasonMessageList_Clear((void *)(self + OFFSET_OF(MessageQueue, obj24)));
     }
 }
 
@@ -960,11 +984,11 @@ void SeasonMessageList_PushFront(void *arg0, const Unk5E8Entry *arg1) {
     if (node != 0) {
         node = SeasonMessageListNode_Init(node, *arg1);
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0xc);
-    *(void **)((char *)node + 4) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 0xc) + 4) = node;
-    *(void **)((char *)arg0 + 0xc) = node;
-    *(unsigned int *)((char *)arg0 + 0x1c) += 1;
+    *(void **)((char *)node + 8) = ((SeasonMessageList *)arg0)->unkC;
+    *(void **)((char *)node + 4) = ((SeasonMessageList *)arg0)->obj4;
+    *(void **)((char *)*(void **)&((SeasonMessageList *)arg0)->unkC + 4) = node;
+    ((SeasonMessageList *)arg0)->unkC = node;
+    *(unsigned int *)&((SeasonMessageList *)arg0)->unk1C += 1;
 }
 
 #pragma cplusplus on
@@ -979,7 +1003,7 @@ void MessageQueue_RemoveFirst(void *arg0) {
     s32 self = (s32)arg0;
     Tri tmp;
     if (SeasonMessageList_IsEmpty((void *)((s32)((MessageQueue *)self)->obj4)) == 0) {
-        tmp = *(Tri *)SeasonMessageList_GetFront((void *)(self + 4));
+        tmp = *(Tri *)SeasonMessageList_GetFront((void *)(self + OFFSET_OF(MessageQueue, obj4)));
         if (tmp.c != 0) {
             if (tmp.c != 0) {
                 tmp.c->vf08(1);
@@ -987,7 +1011,7 @@ void MessageQueue_RemoveFirst(void *arg0) {
         }
         ((struct Obj5E8Set *)arg0)->vf30(QueuedMessage_GetId((int *)&tmp));
         tmp.c = 0;
-        SeasonMessageList_PopFront((void *)(self + 4));
+        SeasonMessageList_PopFront((void *)(self + OFFSET_OF(MessageQueue, obj4)));
         MessageQueue_PutNextFirst(arg0);
     }
 }
@@ -999,7 +1023,7 @@ int QueuedMessage_GetId(int* arg0) { return *arg0; }
 
 void SeasonMessageList_PopFront(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = ((SeasonMessageList *)list)->obj4;
     u8 *node = (u8 *)list[3];
     *(u8 **)(*(u8 **)(node + 8) + 4) = sentinel;
     list[3] = *(s32 *)(list[3] + 8);
@@ -1019,11 +1043,11 @@ void *MessageQueue_GetDetails(u8 *arg0) {
     if (SeasonMessageList_IsEmpty(((MessageQueue *)arg0)->obj4) != 0) {
         return 0;
     }
-    r = *(void **)((u8 *)SeasonMessageList_GetFront(arg0 + 4) + 8);
+    r = *(void **)((u8 *)SeasonMessageList_GetFront(arg0 + OFFSET_OF(MessageQueue, obj4)) + 8);
     if (r == 0) {
         v = ((struct V5E90F8 *)arg0)->vf34();
-        *(void **)((u8 *)SeasonMessageList_GetFront(arg0 + 4) + 8) = v;
-        r = *(void **)((u8 *)SeasonMessageList_GetFront(arg0 + 4) + 8);
+        *(void **)((u8 *)SeasonMessageList_GetFront(arg0 + OFFSET_OF(MessageQueue, obj4)) + 8) = v;
+        r = *(void **)((u8 *)SeasonMessageList_GetFront(arg0 + OFFSET_OF(MessageQueue, obj4)) + 8);
     }
     return r;
 }
@@ -1044,20 +1068,20 @@ extern "C" void MessageQueue_SortById(void *arg0) {
     void *it;
     void *end;
     SortTable_Init(obj, n, 1);
-    SeasonMessageList_Begin(&it, (void *)(self + 4));
+    SeasonMessageList_Begin(&it, (void *)(self + OFFSET_OF(MessageQueue, obj4)));
     p = buf;
-    while (SeasonMessageList_End(&end, (void *)(self + 4)), SeasonMessageListIter_NotEqual(&it, &end)) {
+    while (SeasonMessageList_End(&end, (void *)(self + OFFSET_OF(MessageQueue, obj4))), SeasonMessageListIter_NotEqual(&it, &end)) {
         QueuedMessage_Copy((s32 *)p, (const s32 *)SeasonMessageListIter_Get(&it));
         p++;
         SeasonMessageListIter_Next(&it);
     }
-    SeasonMessageList_Clear((void *)(self + 4));
+    SeasonMessageList_Clear((void *)(self + OFFSET_OF(MessageQueue, obj4)));
     for (i = 0; i < n; i++) {
         SortTable_SetEntry(obj, i, QueuedMessage_GetId((int *)&buf[i]), &buf[i]);
     }
     SortTable_Sort(obj, 1);
     for (j = 0; j < n; j++) {
-        SeasonMessageList_PushBack((void *)(self + 4), (const Unk5E8Entry *)SortTable_GetEntryValue(obj, j));
+        SeasonMessageList_PushBack((void *)(self + OFFSET_OF(MessageQueue, obj4)), (const Unk5E8Entry *)SortTable_GetEntryValue(obj, j));
     }
     SortTable_Delete(obj);
     if (buf != 0) {
@@ -1115,14 +1139,14 @@ void *SeasonMessageExtraList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    SeasonMessageExtraList_InitBlock((char *)arg0 + 0x10);
+    SeasonMessageExtraList_InitBlock(((SeasonMessageExtraList *)arg0)->obj10);
     return arg0;
 }
 
 int SeasonMessageListNode_GetPrev(int* arg0) { return arg0[1]; }
 
 s32 SeasonMessageListNode_GetNext(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((s32)((SeasonMessageListNode *)arg0)->unk8);
 }
 
 void *SeasonMessageListNodeBase_Destroy(void *arg0, int arg1) {
@@ -1135,15 +1159,15 @@ void *SeasonMessageListNodeBase_Destroy(void *arg0, int arg1) {
 }
 
 void *SeasonMessageExtraList_InitBlock(void *arg0) {
-    char *end = (char *)arg0 + 0x80C;
-    char *p = (char *)arg0 + 0xC;
-    *(void **)arg0 = lbl_1_data_13A9F8;
+    char *end = (char *)arg0 + OFFSET_OF(SeasonMessageExtraList, obj80C);
+    char *p = (char *)arg0 + OFFSET_OF(SeasonMessageExtraList, objC);
+    ((SeasonMessageExtraList *)arg0)->vtable = lbl_1_data_13A9F8;
     do {
         AwardEntry_InitPlayerEntry(p);
         p += 0x20;
     } while (p < end);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((SeasonMessageExtraList *)arg0)->unk8 = arg0;
+    ((SeasonMessageExtraList *)arg0)->unk4 = arg0;
     return arg0;
 }
 

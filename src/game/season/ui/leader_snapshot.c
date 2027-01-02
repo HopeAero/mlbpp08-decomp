@@ -17,7 +17,10 @@
 
 /* Leader Snapshot: 0x4B8 bytes. */
 typedef struct LeaderSnapshot {
-    u8 pad0[0x4B0];
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x254];
+    /* 0258 */ u8 obj258[0x4];
+    /* 025C */ u8 obj25C[0x254];
     /* 4B0 */ void *unk4B0;
     /* 4B4 */ void *secondSeasonLeagueList;
 } LeaderSnapshot;
@@ -166,7 +169,7 @@ u16 LeaderSnapshot_GetRankedPlayer(u8 *self, s32 arg1, s32 arg2, s32 arg3) {
         if (arg3 == 0) {
             ret = *(u16 *)(self + idx * 0x3C + arg2 * 0xC);
         } else if (arg3 == 1) {
-            ret = *(u16 *)(self + 0x258 + idx * 0x3C + arg2 * 0xC);
+            ret = *(u16 *)(((LeaderSnapshot *)self)->obj258 + idx * 0x3C + arg2 * 0xC);
         }
     } else if (Match_IsLeagueMode() != 0) {
         ret = *(u16 *)(self + idx * 0x3C + arg2 * 0xC);
@@ -181,12 +184,12 @@ s32 LeaderSnapshot_GetRankedValue(u8 *self, s32 arg1, s32 arg2, s32 arg3) {
     s32 idx = LeaderSnapshot_FindCategoryIndex();
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
         if (arg3 == 0) {
-            ret = *(s32 *)(self + 4 + idx * 0x3C + arg2 * 0xC);
+            ret = *(s32 *)(((LeaderSnapshot *)self)->obj4 + idx * 0x3C + arg2 * 0xC);
         } else if (arg3 == 1) {
-            ret = *(s32 *)(self + 0x25C + idx * 0x3C + arg2 * 0xC);
+            ret = *(s32 *)(((LeaderSnapshot *)self)->obj25C + idx * 0x3C + arg2 * 0xC);
         }
     } else if (Match_IsLeagueMode() != 0) {
-        ret = *(s32 *)(self + 4 + idx * 0x3C + arg2 * 0xC);
+        ret = *(s32 *)(((LeaderSnapshot *)self)->obj4 + idx * 0x3C + arg2 * 0xC);
     }
     return ret;
 }
@@ -226,7 +229,7 @@ void LeaderSnapshot_SetRankedPlayer(u8 *self, s32 arg1, s32 arg2, s32 arg3, u16 
         if (arg3 == 0) {
             *(u16 *)(self + arg1 * 0x3C + arg2 * 0xC) = arg4;
         } else if (arg3 == 1) {
-            *(u16 *)(self + 0x258 + arg1 * 0x3C + arg2 * 0xC) = arg4;
+            *(u16 *)(((LeaderSnapshot *)self)->obj258 + arg1 * 0x3C + arg2 * 0xC) = arg4;
         }
     } else if (Match_IsLeagueMode() != 0) {
         *(u16 *)(self + arg1 * 0x3C + arg2 * 0xC) = arg4;
@@ -239,12 +242,12 @@ void LeaderSnapshot_SetRankedPlayer(u8 *self, s32 arg1, s32 arg2, s32 arg3, u16 
 void LeaderSnapshot_SetRankedValue(u8 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
         if (arg3 == 0) {
-            *(s32 *)(self + 4 + arg1 * 0x3C + arg2 * 0xC) = arg4;
+            *(s32 *)(((LeaderSnapshot *)self)->obj4 + arg1 * 0x3C + arg2 * 0xC) = arg4;
         } else if (arg3 == 1) {
-            *(s32 *)(self + 0x25C + arg1 * 0x3C + arg2 * 0xC) = arg4;
+            *(s32 *)(((LeaderSnapshot *)self)->obj25C + arg1 * 0x3C + arg2 * 0xC) = arg4;
         }
     } else if (Match_IsLeagueMode() != 0) {
-        *(s32 *)(self + 4 + arg1 * 0x3C + arg2 * 0xC) = arg4;
+        *(s32 *)(((LeaderSnapshot *)self)->obj4 + arg1 * 0x3C + arg2 * 0xC) = arg4;
     }
 }
 

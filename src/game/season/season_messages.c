@@ -1,5 +1,6 @@
 /* SeasonMessages, SeasonPreviousYearFinance and SeasonMessage. Code from 0x67F580 to 0x681000 of ovl_main. */
 #include "common.h"
+#include "game/season/season_message_data.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/sound/sound.h"
@@ -1753,13 +1754,19 @@ void SeasonMessages_QueueRosterCalendarNews(void) {
 #pragma cplusplus off
 #pragma cplusplus reset
 
+typedef struct SeasonPreviousYearFinance {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x198];
+    /* 019C */ u8 obj19C[0xC];
+    /* 01A8 */ u8 obj1A8[0x4];
+} SeasonPreviousYearFinance;
 #pragma cplusplus reset
 extern void *lbl_1_data_15DEB0[];
 /* Initializes the previous-year finance panel. */
 void* SeasonPreviousYearFinance_Init(void* arg0) {
     void* result = arg0;
     SeasonPreviousMonthFinance_Init(result);
-    M2C_FIELD(result, void**, 0) = ((u8 *)lbl_1_data_15DEB0);
+    ((SeasonPreviousYearFinance *)result)->vtable = ((u8 *)lbl_1_data_15DEB0);
     return result;
 }
 
@@ -1796,13 +1803,13 @@ void SeasonPreviousYearFinance_FillLedger(u8 *arg0) {
     if (idx < 0) {
         idx = 0;
     }
-    p = arg0 + 0x19C;
+    p = ((SeasonPreviousYearFinance *)arg0)->obj19C;
     for (i = 0; i < 2; i++) {
         FinanceDisplay_FillYearlyLedger(FinanceDisplayHolder_Access(p), (void *)idx);
         p += 4;
     }
     v = Finance_CalcYearProfit((void *)idx);
-    NumberText_SetValue(NumberTextHolder_Access(arg0 + 0x1A8), v, 1, 0);
+    NumberText_SetValue(NumberTextHolder_Access(((SeasonPreviousYearFinance *)arg0)->obj1A8), v, 1, 0);
     SeasonPreviousMonthFinance_SetProfitColor(arg0, v);
 }
 

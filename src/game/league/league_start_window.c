@@ -1,5 +1,10 @@
 /* LeagueSave, LeagueStartWindow and TeamRecord. Code from 0x3B4724 to 0x3B636C of ovl_main. */
 #include "common.h"
+#include "game/season/condition_data.h"
+#include "game/league/season_feats_data.h"
+#include "game/league/team_news_data.h"
+#include "game/league/feat_entry_data.h"
+#include "game/roster/offset_of.h"
 #include "game/types.h"
 #include "game/league/types.h"
 #include "game/screen.h"
@@ -33,7 +38,8 @@
 
 /* League Start Window: 0x180 bytes. */
 typedef struct LeagueStartWindow {
-    /* 0000 */ u8 pad0[0x44];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x40];
     /* 0044 */ u8 unk44;
     /* 0045 */ u8 pad45[0x3];
     /* 0048 */ s32 unk48;
@@ -773,7 +779,7 @@ struct Unk3B48F8 {
 void *LeagueStartWindow_Create(void *arg0) {
     Unk3B50Tbl tbl;
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_12D618);
+    ((LeagueStartWindow *)arg0)->vtable = ((u8 *)lbl_1_data_12D618);
     ((LeagueStartWindow *)arg0)->unk48 = 0;
     ((LeagueStartWindow *)arg0)->unk4C = 0;
     ((LeagueStartWindow *)arg0)->unk50 = 0;
@@ -800,7 +806,7 @@ extern "C" void *LeagueStartWindow_Destroy(void *arg0, s32 arg1) {
     s32 i;
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        *(void **)self = ((u8 *)lbl_1_data_12D618);
+        ((LeagueStartWindow *)self)->vtable = ((u8 *)lbl_1_data_12D618);
         Obj3979C4 *p = ((Obj3979C4 *)((LeagueStartWindow *)self)->child);
         if (p != 0) {
             if (p != 0) {
@@ -809,12 +815,12 @@ extern "C" void *LeagueStartWindow_Destroy(void *arg0, s32 arg1) {
             ((LeagueStartWindow *)self)->child = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
-            Obj3979C4 *q = *(Obj3979C4 **)(self + off + 0x170);
+            Obj3979C4 *q = *(Obj3979C4 **)(self + off + OFFSET_OF(LeagueStartWindow, unk170));
             if (q != 0) {
                 if (q != 0) {
                     q->v08(1);
                 }
-                *(Obj3979C4 **)(self + off + 0x170) = 0;
+                *(Obj3979C4 **)(self + off + OFFSET_OF(LeagueStartWindow, unk170)) = 0;
             }
         }
         Quad_Destroy(((LeagueStartWindow *)self)->obj70, -1);
@@ -939,7 +945,7 @@ extern "C" void LeagueStartWindow_StepChoose(void *arg0) {
     for (w = self, i = 0, off = 0; i < panel->count; w += 4, i++, off += 4) {
         if (Input_IsCancelPressed(i) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
-            if (*(s32 *)(self + off + 0x58) == 0) {
+            if (*(s32 *)((u8 *)&((LeagueStartWindow *)self)->unk58 + off) == 0) {
                 setState3B4A6C(self, 5);
             } else {
                 LeagueStartWindow_SetController(self, i, 0);
@@ -1003,7 +1009,7 @@ extern "C" void LeagueStartWindow_StepFadeOut(void *arg0) {
         (((Obj399564 *)((LeagueStartWindow *)self)->child))->v10(0);
         if (((LeagueStartWindow *)self)->unk44 != 0) {
             for (i = 0, off = 0; i < ((LeagueStartWindow *)self)->unk50; i++, off += 4) {
-                switch (*(s32 *)(self + off + 0x58)) {
+                switch (*(s32 *)(self + off + OFFSET_OF(LeagueStartWindow, unk58))) {
                 case 2: v = 1; break;
                 case 3: v = 2; break;
                 case 4: v = 3; break;
@@ -1120,9 +1126,9 @@ s32 TeamRecord_Init(s32 arg0);
 void *LeagueSave_Create(u8 *arg0) {
     u8 *q;
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_12D638);
-    *(s32 *)(arg0 + 0x38) = 0;
-    LeagueSaveData_Init(arg0 + 0x3C);
+    ((LeagueSave *)arg0)->vtable = ((u8 *)lbl_1_data_12D638);
+    ((LeagueSave *)arg0)->unk38 = 0;
+    LeagueSaveData_Init((u8 *)&((LeagueSave *)arg0)->data);
     q = arg0 + 0x20000;
     *(s32 *)(q + 0x1864) = 0;
     *(s32 *)(q + 0x1868) = 0;
@@ -1162,37 +1168,45 @@ void *LeagueSaveData_Init(u8 *arg0) {
 
 void *TeamNews_Init(u8 *arg0) {
     u8 *p = arg0;
-    u8 *a = arg0 + 0x4B0;
+    u8 *a = ((TeamNews *)arg0)->levelMoves[0];
     u8 *b;
     do {
         InjuryRecord_Init(p);
         p += 0x28;
     } while (p < a);
-    b = arg0 + 0x8E8;
+    b = ((TeamNews *)arg0)->trades[0];
     do {
         LevelMoveRecord_Init(a);
         a += 0x24;
     } while (a < b);
-    p = arg0 + 0xD98;
+    p = (u8 *)&((TeamNews *)arg0)->injuryCount;
     do {
         TradeRecord_Init(b);
         b += 0x28;
     } while (b < p);
-    *(s32 *)(arg0 + 0xD98) = 0;
-    *(s32 *)(arg0 + 0xD9C) = 0;
-    *(s32 *)(arg0 + 0xDA0) = 0;
+    *(s32 *)(arg0 + OFFSET_OF(TeamNews, injuryCount)) = 0;
+    ((TeamNews *)arg0)->levelMoveCount = 0;
+    ((TeamNews *)arg0)->tradeCount = 0;
     return arg0;
 }
 
+typedef struct LevelMoveRecord {
+    /* 0000 */ u8 pad0[0x23];
+    /* 0023 */ u8 obj23[0x4];
+} LevelMoveRecord;
 void *LevelMoveRecord_Init(void *arg0) {
     AwardEntry_InitExtendedEntry(arg0);
-    *((u8 *)arg0 + 0x23) = 0;
+    *(((LevelMoveRecord *)arg0)->obj23) = 0;
     return arg0;
 }
 
+typedef struct TradeRecord {
+    /* 0000 */ u8 pad0[0x24];
+    /* 0024 */ s32 unk24;
+} TradeRecord;
 void *TradeRecord_Init(void *arg0) {
     AwardEntry_InitExtendedEntry(arg0);
-    *(s32 *)((u8 *)arg0 + 0x24) = 0x2C;
+    ((TradeRecord *)arg0)->unk24 = 0x2C;
     return arg0;
 }
 
@@ -1201,34 +1215,32 @@ void *SavedTeam_Init(u8 *arg0);
 void *SavedCondition_Init(u8 *arg0);
 void *LeagueSeasonData_Init(u8 *arg0);
 
-typedef struct LeagueSaveData {
-    /* 0000 */ u8 pad0[0x2D4];
-    /* 02D4 */ u8 obj2D4[0x3FC];
-    /* 06D0 */ u8 obj6D0[0x3724];
-    /* 3DF4 */ u8 obj3DF4[0x12C0];
-    /* 50B4 */ u8 obj50B4[0x4];
-} LeagueSaveData;
 void *LeagueSaveData_InitSeason(u8 *arg0) {
-    u8 *p = ((LeagueSaveData *)arg0)->obj2D4;
-    u8 *end = ((LeagueSaveData *)arg0)->obj6D0;
+    u8 *p = ((LeagueSaveData *)arg0)->savedTeams[0];
+    u8 *end = (u8 *)&((LeagueSaveData *)arg0)->season;
     do {
         SavedTeam_Init(p);
         p += 0xAA;
     } while (p < end);
     LeagueSeasonData_Init(end);
-    p = ((LeagueSaveData *)arg0)->obj3DF4;
+    p = (u8 *)((LeagueSaveData *)arg0)->conditions;
     do {
         SavedCondition_Init(p);
         p += 0x14;
-    } while (p < ((LeagueSaveData *)arg0)->obj50B4);
+    } while (p < ((LeagueSaveData *)arg0)->pad50B4);
     return arg0;
 }
 
+typedef struct SavedTeam {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ u8 obj8[0x48];
+    /* 0050 */ u8 obj50[0x4];
+} SavedTeam;
 void *SavedTeam_Init(u8 *arg0)
 {
-    SavedRotation_Init(arg0 + 0x50);
+    SavedRotation_Init(((SavedTeam *)arg0)->obj50);
     memset(arg0, 0, 8);
-    memset(arg0 + 8, 0, 0x48);
+    memset(((SavedTeam *)arg0)->obj8, 0, 0x48);
     return arg0;
 }
 
@@ -1251,19 +1263,24 @@ void SavedRotation_Init(u8 *arg0)
 
 void *SavedCondition_Init(u8 *arg0)
 {
-    *(u16 *)arg0 = 0;
-    Condition_Init(arg0 + 4);
+    ((SavedCondition *)arg0)->playerId = 0;
+    Condition_Init((u8 *)&((SavedCondition *)arg0)->condition);
     arg0[0x10] = 0;
     *(u32 *)(arg0 + 0x10) &= ~0x800000;
     return arg0;
 }
 
+typedef struct LeagueSeasonData {
+    /* 0000 */ u8 pad0[0x1C];
+    /* 001C */ u8 obj1C[0x18];
+    /* 0034 */ u8 obj34[0x4];
+} LeagueSeasonData;
 void *LeagueSeasonData_Init(u8 *arg0)
 {
-    u8 *end = arg0 + 0x34;
-    u8 *p = arg0 + 0x1c;
+    u8 *end = ((LeagueSeasonData *)arg0)->obj34;
+    u8 *p = ((LeagueSeasonData *)arg0)->obj1C;
     do {
-        StandingsEntry_Init((F3A1550 *)p);
+        StandingsEntry_Init((StandingsEntry *)p);
         p += 4;
     } while (p < end);
     return arg0;
@@ -1290,7 +1307,7 @@ void TeamRecord_ClearFigures(s32 *arg0) {
 }
 
 void *SeasonFeats_Init(u8 *arg0) {
-    u8 *end = arg0 + 0x2B18;
+    u8 *end = ((SeasonFeats *)arg0)->obj2B18;
     u8 *p = arg0;
     do {
         SeasonFeats_InitLeague(p);
@@ -1302,26 +1319,26 @@ void *SeasonFeats_Init(u8 *arg0) {
 void *FeatLeaderRow_Init(u8 *arg0);
 void *FeatRow_Init(u8 *arg0);
 void *SeasonFeats_InitLeague(u8 *arg0) {
-    u8 *end = arg0 + 0x174;
+    u8 *end = ((SeasonFeats *)arg0)->obj174;
     u8 *p = arg0;
     do {
         FeatLeaderRow_Init(p);
         p += 0x7C;
     } while (p < end);
     p = end;
-    end = arg0 + 0x26C;
+    end = ((SeasonFeats *)arg0)->obj26C;
     do {
         FeatLeaderRow_Init(p);
         p += 0x7C;
     } while (p < end);
     p = end;
-    end = arg0 + 0xE1C;
+    end = ((SeasonFeats *)arg0)->objE1C;
     do {
         FeatRow_Init(p);
         p += 0x88;
     } while (p < end);
     p = end;
-    end = arg0 + 0x158C;
+    end = ((SeasonFeats *)arg0)->obj158C;
     do {
         FeatRow_Init(p);
         p += 0x88;
@@ -1330,20 +1347,29 @@ void *SeasonFeats_InitLeague(u8 *arg0) {
 }
 
 void *FeatLeader_Init(void *arg0);
+typedef struct FeatLeaderRow {
+    /* 0000 */ u8 pad0[0x78];
+    /* 0078 */ u8 unk78;
+} FeatLeaderRow;
 void *FeatLeaderRow_Init(u8 *arg0) {
     u8 *p = arg0;
     do {
         FeatLeader_Init(p);
         p += 0x28;
     } while (p < arg0 + 0x78);
-    arg0[0x78] = 0;
+    ((FeatLeaderRow *)arg0)->unk78 = 0;
     return arg0;
 }
 
+typedef struct FeatLeader {
+    /* 0000 */ u8 pad0[0x20];
+    /* 0020 */ s32 unk20;
+    /* 0024 */ s16 unk24;
+} FeatLeader;
 void *FeatLeader_Init(void *arg0) {
     AwardEntry_InitPlayerEntry(arg0);
-    *(s32 *)((u8 *)arg0 + 0x20) = 0;
-    *(s16 *)((u8 *)arg0 + 0x24) = 0;
+    ((FeatLeader *)arg0)->unk20 = 0;
+    ((FeatLeader *)arg0)->unk24 = 0;
     return arg0;
 }
 
@@ -1354,20 +1380,24 @@ void LeagueSave_StepWaitWrite(u8 *arg0);
 void LeagueSave_StepOpenToLoad(u8 *arg0);
 void LeagueSave_StepRead(u8 *arg0);
 void LeagueSave_StepWaitRead(u8 *arg0);
+typedef struct FeatRow {
+    /* 0000 */ u8 pad0[0x84];
+    /* 0084 */ u8 unk84;
+} FeatRow;
 void *FeatRow_Init(u8 *arg0) {
     u8 *p = arg0;
     do {
         FeatEntry_Init(p);
         p += 0x2C;
     } while (p < arg0 + 0x84);
-    arg0[0x84] = 0;
+    ((FeatRow *)arg0)->unk84 = 0;
     return arg0;
 }
 
 void *FeatEntry_Init(void *arg0) {
     AwardEntry_InitExtendedEntry(arg0);
-    *(s32 *)((u8 *)arg0 + 0x24) = 0x2C;
-    *(u8 *)((u8 *)arg0 + 0x28) = 0;
+    *(s32 *)&((FeatEntry *)arg0)->unk24 = 0x2C;
+    ((FeatEntry *)arg0)->unk28 = 0;
     return arg0;
 }
 
@@ -1430,7 +1460,7 @@ void LeagueSave_StepOpenToSave(u8 *arg0) {
 void LeagueSave_StepWrite(u8 *arg0) {
     LeagueSave *self = (LeagueSave *)arg0;
     if (SavePort_IsBusy(self->savePort) == 0) {
-        MainSavePort_StartWrite(*(void **)((u8 *)self + 0x21864), 0, (u8 *)self + 0x3C, 0x21828);
+        MainSavePort_StartWrite(((LeagueSave *)self)->savePort, 0, (u8 *)&((LeagueSave *)self)->data, 0x21828);
         self->unk38 = 3;
     }
 }
@@ -1464,7 +1494,7 @@ void LeagueSave_StepOpenToLoad(u8 *arg0) {
 void LeagueSave_StepRead(u8 *arg0) {
     LeagueSave *self = (LeagueSave *)arg0;
     if (SavePort_IsBusy(self->savePort) == 0) {
-        MainSavePort_StartQuietRead(*(void **)((u8 *)self + 0x21864), 0, (u8 *)self + 0x3C, 0x21828);
+        MainSavePort_StartQuietRead(((LeagueSave *)self)->savePort, 0, (u8 *)&((LeagueSave *)self)->data, 0x21828);
         self->unk38 = 6;
     }
 }
@@ -1491,7 +1521,7 @@ void LeagueSave_End(void *arg0) {
 }
 
 void LeagueSave_ClearData(u8 *arg0) {
-    memset(arg0 + 0x3C, 0, 0x21828);
+    memset((u8 *)&((LeagueSave *)arg0)->data, 0, 0x21828);
 }
 
 extern void PlayerTable_SetMainTable(void *, s32, s32);
@@ -1507,23 +1537,23 @@ void SeasonFeats_SetTable(u32);
 /* Prepares the tables of players and line-ups for League mode. */
 void League_InitPlayerTables(void *arg0) {
     u8 *p = (u8 *)arg0;
-    League_SetSaveData((u32)(p + 0x3C), 0x21828);
-    PlayerTable_SetMainTable(p + 0x50F4, 0xB0, 0);
-    fn_1_2ECB4C((u32)(p + 0x50F4));
+    League_SetSaveData((u32)((u8 *)&((LeagueSave *)p)->data), 0x21828);
+    PlayerTable_SetMainTable((u8 *)((LeagueSave *)p)->data.players, 0xB0, 0);
+    fn_1_2ECB4C((u32)(p + OFFSET_OF(LeagueSave, data.players)));
     PlayerTable_SetRecordsFrom4001(0);
     PlayerTable_SetRecordsFrom5001(0);
     PlayerTable_SetRecordsFrom5321(0);
     PlayerTable_SetRecordsFrom7001(0);
-    Roster_SetTeamTable((void *)((u32)(p + 0xF6A4)), 8, 0x28, 0);
-    LeagueTeamBests_SetTable(p + 0x19930, (void *)0x228);
-    SavedTeams_SetTable((u32)(p + 0x310), 0xAA);
-    SavedConditions_SetTable((u32)(p + 0x3E30), 0x14);
-    TeamNews_SetTable((u32)(p + 0x1C670), 0xDA4);
-    LeagueTeam_SetTable((u32)(p + 0x40), 0x78);
-    Player_SetSeasonStatsTable((u32)(p + 0x101E8), 0xA0, 0x1771);
-    TeamRecord_SetTable((u32)(p + 0x19888), 0x1C);
-    SeasonFeats_SetTable((u32)(p + 0x19B58));
-    ModeFormations_SetTable((u32)(p + 0x21848));
+    Roster_SetTeamTable((void *)((u32)((u8 *)((LeagueSave *)p)->data.slots)), 8, 0x28, 0);
+    LeagueTeamBests_SetTable(((LeagueSave *)p)->data.teamBests, (void *)0x228);
+    SavedTeams_SetTable((u32)(((LeagueSave *)p)->data.savedTeams), 0xAA);
+    SavedConditions_SetTable((u32)((u8 *)((LeagueSave *)p)->data.conditions), 0x14);
+    TeamNews_SetTable((u32)(((LeagueSave *)p)->data.news), 0xDA4);
+    LeagueTeam_SetTable((u32)((u8 *)((LeagueSave *)p)->data.teams), 0x78);
+    Player_SetSeasonStatsTable((u32)((u8 *)((LeagueSave *)p)->data.seasonStats), 0xA0, 0x1771);
+    TeamRecord_SetTable((u32)((u8 *)((LeagueSave *)p)->data.records), 0x1C);
+    SeasonFeats_SetTable((u32)(((LeagueSave *)p)->data.feats));
+    ModeFormations_SetTable((u32)(((LeagueSave *)p)->data.formations));
 }
 /* Fills the 40 player records of one of the six arg2s. */
 typedef struct { u16 id, a, b, c; } Entry3B5FB0;
@@ -1608,7 +1638,7 @@ extern s32 MainSavePort_New(void *, s32);
 
 s32 LeagueSave_OpenPort(u8 *arg0) {
     s32 r = MainSavePort_New(arg0, 0);
-    *(s32 *)(arg0 + 0x21864) = r;
+    *(s32 *)&((LeagueSave *)arg0)->savePort = r;
     return r != 0;
 }
 

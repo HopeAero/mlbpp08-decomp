@@ -1,5 +1,12 @@
 /* FileMap, FileList and FileSet. Code from 0xD6A00 to 0xD967C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/life/panel_picture_list_data.h"
+#include "game/life/scroll_step_list_data.h"
+#include "game/season/ui/save_job_data.h"
+#include "game/ui/list_types.h"
+#include "game/ui/scroll_range_chunk_data.h"
+#include "game/ui/scroll_range_list_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/system/engine.h"
@@ -10,12 +17,11 @@
 #include "game/season/season_scenes.h"
 #include "engine/gfx/file_loader.h"
 
-/* File Tree: 0x18 bytes. */
 typedef struct FileTree {
     /* 00 */ s32 unk0;
     /* 04 */ s32 unk4;
-    u8 pad8[0x10];
 } FileTree;
+
 typedef struct { void *a; void *b; } Unk5E30Entry;
 
 typedef struct {
@@ -164,7 +170,7 @@ typedef struct D3B24_Rect { f32 v[4]; } __attribute__((aligned(16))) D3B24_Rect;
 #pragma inline_depth(8)
 extern u8 lbl_1_bss_7328[];
 static inline int Busy5BC0(V5BC0 *p) {
-    int busy = 0; if ((*(X38D5BC0 **)((u8 *)p + 0x38))->x38 != 4 || lbl_1_bss_7328[0] != 0) busy = 1; return busy;
+    int busy = 0; if ((((X38D5BC0 *)((SaveJob *)p)->unk38))->x38 != 4 || lbl_1_bss_7328[0] != 0) busy = 1; return busy;
 }
 
 #pragma pop
@@ -224,12 +230,24 @@ void *FileSet_Create(D6A64_Obj *arg0) {
 }
 
 void *FileMap_Destroy(void *, s32);
+typedef struct FileMap {
+    /* 00 */ void *vtbl;
+    /* 04 */ FileTree fileTree;
+} FileMap;
+
+/* 0x14 bytes */
+typedef struct FileSet {
+    /* 00 */ void *vtbl;
+    /* 04 */ FileMap fileMap;
+    /* 10 */ u8 pad10[0x4];
+} FileSet;
+
 /* Frees all the files of a set and the set. */
 void *FileSet_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_14CC0);
+        ((FileSet *)arg0)->vtbl = ((u8 *)lbl_1_data_14CC0);
         FileSet_FreeAll(arg0);
-        FileMap_Destroy((char *)arg0 + 4, -1);
+        FileMap_Destroy(&((FileSet *)arg0)->fileMap, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -299,9 +317,9 @@ void Scene_UpdateFileSet(u8 *self, const s32 *ids, const s32 *mode) {
                 }
             }
         }
-        FileMap_GetFirst(&t24, self + 4);
+        FileMap_GetFirst(&t24, &((FileSet *)self)->fileMap);
         FileMap_SetPlace((s32 *)&b, (s32 *)&t24);
-        while (fn_1_D77CC(&t18, self + 4), FileMap_AreDifferent(&b, &t18)) {
+        while (fn_1_D77CC(&t18, self + OFFSET_OF(FileSet, fileMap)), FileMap_AreDifferent(&b, &t18)) {
             found = 1;
             FileMap_GetFirst(&t20, &list);
             FileMap_SetPlace((s32 *)&a, (s32 *)&t20);
@@ -322,9 +340,9 @@ void Scene_UpdateFileSet(u8 *self, const s32 *ids, const s32 *mode) {
         FileMap_SetPlace((s32 *)&a, (s32 *)&t14);
         while (fn_1_D77CC(&t8, &list), FileMap_AreDifferent(&a, &t8)) {
             found = 1;
-            FileMap_GetFirst(&t10, self + 4);
+            FileMap_GetFirst(&t10, self + OFFSET_OF(FileSet, fileMap));
             FileMap_SetPlace((s32 *)&b, (s32 *)&t10);
-            while (fn_1_D77CC(&tc, self + 4), FileMap_AreDifferent(&b, &tc) != 0) {
+            while (fn_1_D77CC(&tc, self + OFFSET_OF(FileSet, fileMap)), FileMap_AreDifferent(&b, &tc) != 0) {
                 u32 v = *(u32 *)fn_1_D6F28(&a);
                 u32 w = *(u32 *)fn_1_D6F28(&b);
                 if (w == v) {
@@ -340,8 +358,8 @@ void Scene_UpdateFileSet(u8 *self, const s32 *ids, const s32 *mode) {
             }
             FileMap_MoveNext(&a);
         }
-        fn_1_D7788(self + 4);
-        FileMap_Copy(self + 4, &list);
+        fn_1_D7788(self + OFFSET_OF(FileSet, fileMap));
+        FileMap_Copy(self + OFFSET_OF(FileSet, fileMap), &list);
         FileMap_Destroy(&list, -1);
     }
 }
@@ -355,13 +373,13 @@ int FileMap_AreDifferent(void *arg0, void *arg1) {
 
 /* Tells whether two places of a table of files are the same. */
 int FileMap_AreSame(void *arg0, void *arg1) {
-    return *(s32 *)arg0 == *(s32 *)arg1;
+    return (s32)((FileMap *)arg0)->vtbl == *(s32 *)arg1;
 }
 
-void fn_1_D6F14(int* arg0, int arg1) { *arg0 = arg1; }
+void fn_1_D6F14(int* arg0, int arg1) { *(int *)&((FileMap *)arg0)->vtbl = arg1; }
 
 /* Copies a place of a table of files. */
-void FileMap_SetPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
+void FileMap_SetPlace(s32 *arg0, s32 *arg1) { *(s32 *)&((FileMap *)arg0)->vtbl = *arg1; }
 
 int fn_1_D6F28(int* arg0) { return *arg0; }
 
@@ -376,8 +394,8 @@ void FileMap_GetFirst(int *arg0, void *arg1);
 #pragma dont_inline on
 /* Goes to the next file of a table. */
 int *FileMap_MoveNext(int *arg0) {
-    if (*arg0 != 0) {
-        *arg0 = FileTree_GetNext(*arg0);
+    if (((FileMap *)arg0)->vtbl != 0) {
+        *(int *)&((FileMap *)arg0)->vtbl = FileTree_GetNext((int)((FileMap *)arg0)->vtbl);
     }
     return arg0;
 }
@@ -429,9 +447,9 @@ void FileSet_FreeOthers(u8 *self, const s32 *ids, const s32 *mode) {
             }
         }
         FileMap_Create(&list2);
-        FileMap_GetFirst(&t24, self + 4);
+        FileMap_GetFirst(&t24, &((FileSet *)self)->fileMap);
         FileMap_SetPlace((s32 *)&b, (s32 *)&t24);
-        while (fn_1_D77CC(&t14, self + 4), FileMap_AreDifferent(&b, &t14)) {
+        while (fn_1_D77CC(&t14, self + OFFSET_OF(FileSet, fileMap)), FileMap_AreDifferent(&b, &t14)) {
             found = 1;
             FileMap_GetFirst(&t20, &list);
             FileMap_SetPlace((s32 *)&a, (s32 *)&t20);
@@ -449,8 +467,8 @@ void FileSet_FreeOthers(u8 *self, const s32 *ids, const s32 *mode) {
             }
             FileMap_MoveNext(&b);
         }
-        fn_1_D7788(self + 4);
-        FileMap_Copy(self + 4, &list2);
+        fn_1_D7788(self + OFFSET_OF(FileSet, fileMap));
+        FileMap_Copy(self + OFFSET_OF(FileSet, fileMap), &list2);
         FileMap_Destroy(&list2, -1);
         FileMap_Destroy(&list, -1);
     }
@@ -480,13 +498,13 @@ int FileSet_Add(s32 arg0, int file) {
     s32 it;
     int end;
     int tmp;
-    FileMap_Find(&it, (void *)(arg0 + 4), &file);
-    fn_1_D77CC(&end, (void *)(arg0 + 4));
+    FileMap_Find(&it, (void *)(arg0 + OFFSET_OF(FileSet, fileMap)), &file);
+    fn_1_D77CC(&end, (void *)(arg0 + OFFSET_OF(FileSet, fileMap)));
     if (FileMap_AreSame(&it, &end)) {
         if (!FileLoader_Request(Engine_GetFiles(), file)) {
             return 0;
         }
-        FileMap_Insert(&tmp, (void *)(arg0 + 4), &file, &file);
+        FileMap_Insert(&tmp, (void *)(arg0 + OFFSET_OF(FileSet, fileMap)), &file, &file);
         return 1;
     }
     return 0;
@@ -497,11 +515,11 @@ void FileSet_FreeAll(void *arg0) {
     s32 self = (s32)arg0;
     int it;
     int end;
-    for (FileMap_GetFirst(&it, (void *)(self + 4)); fn_1_D77CC(&end, (void *)(self + 4)), FileMap_AreDifferent(&it, &end); FileMap_MoveNext(&it)) {
+    for (FileMap_GetFirst(&it, (void *)(self + OFFSET_OF(FileSet, fileMap))); fn_1_D77CC(&end, (void *)(self + OFFSET_OF(FileSet, fileMap))), FileMap_AreDifferent(&it, &end); FileMap_MoveNext(&it)) {
         int *p = (int *)fn_1_D6F28(&it);
         FileLoader_Release(Engine_GetFiles(), *p);
     }
-    fn_1_D7788((void *)(self + 4));
+    fn_1_D7788((void *)(self + OFFSET_OF(FileSet, fileMap)));
 }
 
 /* Frees one file of the set. */
@@ -525,7 +543,7 @@ int FileSet_AreLoaded(void *arg0) {
     s32 self = (s32)arg0;
     int it;
     int end;
-    for (FileMap_GetFirst(&it, (void *)(self + 4)); fn_1_D77CC(&end, (void *)(self + 4)), FileMap_AreDifferent(&it, &end); FileMap_MoveNext(&it)) {
+    for (FileMap_GetFirst(&it, (void *)(self + OFFSET_OF(FileSet, fileMap))); fn_1_D77CC(&end, (void *)(self + OFFSET_OF(FileSet, fileMap))), FileMap_AreDifferent(&it, &end); FileMap_MoveNext(&it)) {
         int *p = (int *)fn_1_D6F28(&it);
         if (!FileLoader_IsLoaded(Engine_GetFiles(), p[1])) {
             return 0;
@@ -536,17 +554,17 @@ int FileSet_AreLoaded(void *arg0) {
 
 /* Prepares an empty table of files kept in order. */
 void *FileMap_Create(void *arg0) {
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_14D08);
-    FileTree_Init((char *)arg0 + 4);
+    ((FileMap *)arg0)->vtbl = ((unsigned int *)lbl_1_data_14D08);
+    FileTree_Init(&((FileMap *)arg0)->fileTree);
     return arg0;
 }
 
 /* Puts away a table of files. */
 void *FileMap_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((unsigned int *)lbl_1_data_14D08);
+        ((FileMap *)arg0)->vtbl = ((unsigned int *)lbl_1_data_14D08);
         fn_1_D7788(arg0);
-        FileTree_Destroy((s32)((char *)arg0 + 4), -1);
+        FileTree_Destroy((s32)&((FileMap *)arg0)->fileTree, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -578,7 +596,7 @@ void *FileMap_Copy(u8 *arg0, void *arg1) {
 /* Puts a file in a table, if it was not there. */
 void FileMap_Insert(int *arg0, void *arg1, int *arg2, int *arg3) {
     void *FileTree_Insert();
-    fn_1_D6F14(arg0, (int)FileTree_Insert((char *)arg1 + 4, arg2, arg3));
+    fn_1_D6F14(arg0, (int)FileTree_Insert(&((FileMap *)arg1)->fileTree, arg2, arg3));
 }
 #pragma dont_inline reset
 
@@ -608,12 +626,12 @@ void FileMap_Remove(void *arg0, void *arg1) {
 }
 
 void fn_1_D7788(void *arg0) {
-    FileTree_Clear((char *)arg0 + 4);
+    FileTree_Clear(&((FileMap *)arg0)->fileTree);
 }
 
 /* Gives the place of the first file of a table. */
 void FileMap_GetFirst(int *arg0, void *arg1) {
-    fn_1_D6F14(arg0, (int)FileTree_GetFirst((D8008_Tree *)((char *)arg1 + 4)));
+    fn_1_D6F14(arg0, (int)FileTree_GetFirst((D8008_Tree *)&((FileMap *)arg1)->fileTree));
 }
 
 void fn_1_D77CC(int *arg0, void *arg1) {
@@ -623,7 +641,7 @@ void fn_1_D77CC(int *arg0, void *arg1) {
 #pragma dont_inline on
 /* Looks for a file in a table. */
 void FileMap_Find(s32 *arg0, void *arg1, void *arg2) {
-    fn_1_D6F14((int *)arg0, (int)FileTree_Find((D8008_Tree *)((char *)arg1 + 4), arg2));
+    fn_1_D6F14((int *)arg0, (int)FileTree_Find((D8008_Tree *)&((FileMap *)arg1)->fileTree, arg2));
 }
 #pragma dont_inline reset
 
@@ -637,7 +655,7 @@ void FileMap_ListEntries(int *arg0, void *arg1) {
         p = FileList_Create(p);
     }
     fn_1_D7944(arg0, (int)p);
-    child = *(void **)((char *)arg1 + 4);
+    child = ((void *)((FileMap *)arg1)->fileTree.unk0);
     if (child != 0) {
         FileTree_AddToList(fn_1_D79C4(arg0), child);
     }
@@ -671,7 +689,7 @@ int FileTree_GetNext(int arg0) {
     return (int)next;
 }
 
-void fn_1_D7944(int* arg0, int arg1) { *arg0 = arg1; }
+void fn_1_D7944(int* arg0, int arg1) { *(int *)&((FileMap *)arg0)->vtbl = arg1; }
 
 #pragma cplusplus on
 extern "C" void *fn_1_D794C(void *arg0, int arg1) {
@@ -687,7 +705,7 @@ extern "C" void *fn_1_D794C(void *arg0, int arg1) {
 #pragma cplusplus reset
 int fn_1_D79C0(int *arg0) { return fn_1_D79C4(arg0); }
 
-int fn_1_D79C4(int* arg0) { return *arg0; }
+int fn_1_D79C4(int* arg0) { return (int)((FileMap *)arg0)->vtbl; }
 
 /* Tells whether two places of a list of files are not the same. */
 int FileList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
@@ -713,17 +731,19 @@ extern "C" void *FileList_GetEntry(void *arg0) {
 extern void *lbl_1_data_14CCC[];
 void *FileList_Create(void *);
 void *FileList_CreateEnd(void *);
+/* 0x1C bytes */
 typedef struct FileList {
-    /* 0000 */ s32 unk0;
-    /* 0004 */ void *unk4;
-    /* 0008 */ void *unk8;
-    /* 000C */ int unkC;
-    /* 0010 */ u8 pad10[0x8];
-    /* 0018 */ int unk18;
+    /* 00 */ void *vtbl;
+    /* 04 */ void *unk4;
+    /* 08 */ void *unk8;
+    /* 0C */ int unkC;
+    /* 10 */ u8 pad10[0x8];
+    /* 18 */ int unk18;
 } FileList;
+
 /* Prepares an empty list of file entries. */
 void *FileList_Create(void *arg0) {
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_14CCC);
+    ((FileList *)arg0)->vtbl = ((unsigned int *)lbl_1_data_14CCC);
     FileList_CreateEnd((u8 *)&((FileList *)arg0)->unk4);
     ((FileList *)arg0)->unk18 = 0;
     return arg0;
@@ -734,7 +754,7 @@ void *FileList_DestroyEnd(void *, int);
 /* Puts away a list of file entries. */
 void *FileList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((unsigned int *)lbl_1_data_14CCC);
+        ((FileList *)arg0)->vtbl = ((unsigned int *)lbl_1_data_14CCC);
         FileList_Clear(arg0);
         *(int *)((u8 *)&((FileList *)arg0)->unk8) = 0;
         ((FileList *)arg0)->unkC = 0;
@@ -774,9 +794,9 @@ void FileList_Clear(void *arg0) {
 
 void fn_1_D7BF8(int *, int);
 #pragma dont_inline on
-void fn_1_D7BE8(void *arg0, void *arg1) { fn_1_D7BF8((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+void fn_1_D7BE8(void *arg0, void *arg1) { fn_1_D7BF8((int *)arg0, ((FileList *)arg1)->unkC); }
 
-void fn_1_D7BF0(void *arg0, void *arg1) { fn_1_D7BF8((int *)arg0, (int)((char *)arg1 + 4)); }
+void fn_1_D7BF0(void *arg0, void *arg1) { fn_1_D7BF8((int *)arg0, (int)&((FileList *)arg1)->unk4); }
 #pragma dont_inline reset
 
 void fn_1_D7BF8(int* arg0, int arg1) { *arg0 = arg1; }
@@ -788,13 +808,13 @@ extern "C" void FileList_RemoveLast(void *arg0) {
     u8 *sentinel = (u8 *)&((FileList *)list)->unk4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
-    list[2] = *(s32 *)(list[2] + 4);
+    *(s32 *)&((FileList *)list)->unk8 = *(s32 *)((s32)((FileList *)list)->unk8 + 4);
     if (node != sentinel) {
         *(s32 *)(node + 8) = 0;
         *(s32 *)(node + 4) = 0;
         delete (D6A40_Del *)node;
     }
-    list[6]--;
+    ((FileList *)list)->unk18--;
 }
 #pragma cplusplus reset
 
@@ -803,33 +823,33 @@ void FileList_InitLink(void *);
 void *FileList_CreateLink(void *, void *);
 void FileList_CopyPair(void *, void *);
 /* Prepares a link of a list of files with its entry. */
-void *FileList_CreateLink(void *arg0, void *arg1) { FileList_InitLink(arg0); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_14CD8); FileList_CopyPair((u8 *)&((FileList *)arg0)->unkC, arg1); ((FileList *)arg0)->unk8 = arg0; ((FileList *)arg0)->unk4 = arg0; return arg0; }
+void *FileList_CreateLink(void *arg0, void *arg1) { FileList_InitLink(arg0); ((PointerLink *)arg0)->vtbl = (void *)((unsigned int *)lbl_1_data_14CD8); FileList_CopyPair((u8 *)&((PointerLink *)arg0)->value, arg1); *(void * *)&((PointerLink *)arg0)->next = arg0; *(void * *)&((PointerLink *)arg0)->prev = arg0; return arg0; }
 
 /* Base step of a link of a list of files. */
 void FileList_InitLink(void *arg0) {
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_14CF0);
+    ((PointerLink *)arg0)->vtbl = ((unsigned char *)lbl_1_data_14CF0);
 }
 
 #pragma scheduling off
 /* Copies an entry of a list of files. */
-void FileList_CopyPair(void *arg0, void *arg1) { *(D7CF0_Pair *)arg0 = *(D7CF0_Pair *)arg1; }
+void FileList_CopyPair(void *arg0, void *arg1) { *(D7CF0_Pair *)&((FileList *)arg0)->vtbl = *(D7CF0_Pair *)arg1; }
 #pragma scheduling reset
 
 /* Makes the end mark of a list of files point at itself. */
 void *FileList_CreateEnd(void *arg0) {
     void FileList_ClearPair(void *);
     FileList_InitLink(arg0);
-    *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_14CD8);
-    FileList_ClearPair((u8 *)&((FileList *)arg0)->unkC);
-    ((FileList *)arg0)->unk8 = arg0;
-    ((FileList *)arg0)->unk4 = arg0;
+    ((PointerLink *)arg0)->vtbl = (void *)((unsigned int *)lbl_1_data_14CD8);
+    FileList_ClearPair((u8 *)&((PointerLink *)arg0)->value);
+    *(void * *)&((PointerLink *)arg0)->next = arg0;
+    *(void * *)&((PointerLink *)arg0)->prev = arg0;
     return arg0;
 }
 
 /* Empties an entry of a list of files. */
 void FileList_ClearPair(void *arg0) {
-    ((FileList *)arg0)->unk0 = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((FileList *)arg0)->vtbl = 0;
+    ((FileList *)arg0)->unk4 = 0;
 }
 
 extern void *FileList_DestroyLink(void*, int);
@@ -851,7 +871,7 @@ void fn_1_D7DB8(void *arg0) { Memory_Delete(arg0); }
 #pragma scheduling reset
 
 /* Makes a new place of a table of files equal to another one. */
-s32 *FileMap_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; return arg0; }
+s32 *FileMap_CopyPlace(s32 *arg0, s32 *arg1) { *(s32 *)&((FileMap *)arg0)->vtbl = *arg1; return arg0; }
 
 /* Leaves a tree of files empty. */
 void FileTree_Init(void *arg0) {
@@ -1071,7 +1091,7 @@ D7CF0_Pair *FileTree_SetPair(D7CF0_Pair *arg0, s32 *arg1, s32 *arg2);
 /* Takes out of a table the file at a place. */
 void FileMap_RemoveAt(u8 *arg0, int *arg1)
 {
-    FileTree_Remove(arg0 + 4, fn_1_D6F28(arg1));
+    FileTree_Remove(&((FileMap *)arg0)->fileTree, fn_1_D6F28(arg1));
 }
 #pragma dont_inline reset
 
@@ -1454,11 +1474,11 @@ int fn_1_D8EAC(void *);
 void *fn_1_D9564(void *, s32);
 void *fn_1_D8E30(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = lbl_1_data_15A90;
+        ((PanelPictureList *)arg0)->vtbl = lbl_1_data_15A90;
         fn_1_D8EAC(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        fn_1_D9564((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((PanelPictureList *)arg0)->panelPictureChunk.prev) + 4) = 0;
+        ((PanelPictureList *)arg0)->panelPictureChunk.prev = 0;
+        fn_1_D9564(&((PanelPictureList *)arg0)->panelPictureChunk, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1467,17 +1487,17 @@ void *fn_1_D8E30(void *arg0, int arg1) {
 #pragma cplusplus on
 extern "C" int fn_1_D8EAC(void *arg0) {
     D6A40_Cls *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(D6A40_Cls **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((PanelPictureList *)arg0)->panelPictureChunk.prev) + 4) = 0;
+    ((PanelPictureList *)arg0)->panelPictureChunk.prev = 0;
+    p = ((D6A40_Cls *)((PanelPictureList *)arg0)->panelPictureChunk.next);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void * *)&((PanelPictureList *)arg0)->panelPictureChunk.prev = &((PanelPictureList *)arg0)->panelPictureChunk;
+    *(void * *)&((PanelPictureList *)arg0)->panelPictureChunk.next = &((PanelPictureList *)arg0)->panelPictureChunk;
+    ((PanelPictureList *)arg0)->count = 0;
+    *(s32 *)&((PanelPictureList *)arg0)->unk8 = 1;
+    ((PanelPictureList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1520,11 +1540,11 @@ int fn_1_D90A4(void *);
 void *fn_1_D944C(void *, s32);
 void *fn_1_D9028(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = lbl_1_data_15AC0;
+        ((ScrollRangeList *)arg0)->vtbl = lbl_1_data_15AC0;
         fn_1_D90A4(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        fn_1_D944C((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((ScrollRangeList *)arg0)->scrollRangeChunk.unk8) + 4) = 0;
+        ((ScrollRangeList *)arg0)->scrollRangeChunk.unk8 = 0;
+        fn_1_D944C(&((ScrollRangeList *)arg0)->scrollRangeChunk, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1533,17 +1553,17 @@ void *fn_1_D9028(void *arg0, int arg1) {
 #pragma cplusplus on
 extern "C" int fn_1_D90A4(void *arg0) {
     D6A40_Cls *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(D6A40_Cls **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((ScrollRangeList *)arg0)->scrollRangeChunk.unk8) + 4) = 0;
+    ((ScrollRangeList *)arg0)->scrollRangeChunk.unk8 = 0;
+    p = ((D6A40_Cls *)((ScrollRangeList *)arg0)->scrollRangeChunk.unk4);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void * *)&((ScrollRangeList *)arg0)->scrollRangeChunk.unk8 = &((ScrollRangeList *)arg0)->scrollRangeChunk;
+    ((ScrollRangeList *)arg0)->scrollRangeChunk.unk4 = &((ScrollRangeList *)arg0)->scrollRangeChunk;
+    ((ScrollRangeList *)arg0)->size = 0;
+    *(s32 *)&((ScrollRangeList *)arg0)->unk8 = 1;
+    ((ScrollRangeList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1553,11 +1573,11 @@ int fn_1_D91A0(void *);
 void *fn_1_D93C0(void *, s32);
 void *fn_1_D9124(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = lbl_1_data_15AD8;
+        ((ScrollStepList *)arg0)->vtbl = lbl_1_data_15AD8;
         fn_1_D91A0(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        fn_1_D93C0((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((ScrollStepList *)arg0)->unk18) + 4) = 0;
+        ((ScrollStepList *)arg0)->unk18 = 0;
+        fn_1_D93C0(((ScrollStepList *)arg0)->scrollStepList, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1566,17 +1586,17 @@ void *fn_1_D9124(void *arg0, int arg1) {
 #pragma cplusplus on
 extern "C" int fn_1_D91A0(void *arg0) {
     D6A40_Cls *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(D6A40_Cls **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((ScrollStepList *)arg0)->unk18) + 4) = 0;
+    ((ScrollStepList *)arg0)->unk18 = 0;
+    p = ((D6A40_Cls *)((ScrollStepList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((ScrollStepList *)arg0)->unk18 = ((ScrollStepList *)arg0)->scrollStepList;
+    ((ScrollStepList *)arg0)->unk14 = ((ScrollStepList *)arg0)->scrollStepList;
+    ((ScrollStepList *)arg0)->size = 0;
+    *(s32 *)&((ScrollStepList *)arg0)->unk8 = 1;
+    ((ScrollStepList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1633,13 +1653,13 @@ extern "C" void *fn_1_D931C(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void *fn_1_D93C0(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        D6A40_Cls *obj = *(D6A40_Cls **)((char *)arg0 + 4);
-        *(void **)arg0 = lbl_1_data_15AE4;
+        D6A40_Cls *obj = ((D6A40_Cls *)((ScrollStepList *)arg0)->size);
+        ((ScrollStepList *)arg0)->vtbl = lbl_1_data_15AE4;
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(D6A40_Cls **)((char *)arg0 + 4) = 0;
+            ((ScrollStepList *)arg0)->size = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1648,13 +1668,13 @@ extern "C" void *fn_1_D93C0(void *arg0, s32 arg1) {
 
 extern "C" void *fn_1_D944C(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        D6A40_Cls *obj = *(D6A40_Cls **)((char *)arg0 + 4);
-        *(void **)arg0 = lbl_1_data_15ACC;
+        D6A40_Cls *obj = ((D6A40_Cls *)((ScrollRangeChunk *)arg0)->unk4);
+        ((ScrollRangeChunk *)arg0)->vtbl = lbl_1_data_15ACC;
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(D6A40_Cls **)((char *)arg0 + 4) = 0;
+            ((ScrollRangeChunk *)arg0)->unk4 = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1678,13 +1698,13 @@ extern "C" void *fn_1_D94D8(void *arg0, s32 arg1) {
 
 extern "C" void *fn_1_D9564(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        D6A40_Cls *obj = *(D6A40_Cls **)((char *)arg0 + 4);
-        *(void **)arg0 = lbl_1_data_15A9C;
+        D6A40_Cls *obj = ((D6A40_Cls *)((PointerBlock *)arg0)->next);
+        ((PointerBlock *)arg0)->vtbl = lbl_1_data_15A9C;
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(D6A40_Cls **)((char *)arg0 + 4) = 0;
+            *(D6A40_Cls * *)&((PointerBlock *)arg0)->next = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

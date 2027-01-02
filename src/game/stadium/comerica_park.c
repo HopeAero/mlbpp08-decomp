@@ -83,7 +83,7 @@ s32 ComericaPark_Open(s32 arg0, s32 arg1, s32 arg2) {
 
 typedef struct ComericaPark {
     /* 0000 */ u8 pad0[0x40];
-    /* 0040 */ u8 obj40[0x284];
+    /* 0040 */ u8 playCamera[0x284];
     /* 02C4 */ s32 unk2C4;
     /* 02C8 */ u8 pad2C8[0x2FC];
     /* 05C4 */ s32 unk5C4;
@@ -96,7 +96,7 @@ typedef struct ComericaPark {
     /* 06B8 */ u8 *unk6B8;
     /* 06BC */ u8 pad6BC[0x17C];
     /* 0838 */ void * *unk838;
-    /* 083C */ void *unk83C;
+    /* 083C */ void *fountains;
     /* 0840 */ u8 unk840;
     /* 0841 */ u8 unk841;
 } ComericaPark;
@@ -104,8 +104,8 @@ typedef struct ComericaPark {
 /* Frees Comerica Park (Detroit) and its fountains. */
 void ComericaPark_Release(s32 arg0) {
     Stadium_Release((void *)arg0);
-    if (((ComericaPark *)arg0)->unk83C != 0) {
-        fn_1_6FBB60_release((s32 *)((s32)&((ComericaPark *)arg0)->unk83C));
+    if (((ComericaPark *)arg0)->fountains != 0) {
+        fn_1_6FBB60_release((s32 *)((s32)&((ComericaPark *)arg0)->fountains));
     }
 }
 
@@ -115,7 +115,7 @@ void ComericaPark_Build(void *arg0) {
     s32 i;
     Stadium_Build(arg0);
     if (((ComericaPark *)arg0)->unk5C4 != 7) {
-        ((ComericaPark *)arg0)->unk83C = Fountains_Open(*((ComericaPark *)arg0)->unk838, ((ComericaPark *)arg0)->unk6B4, ((ComericaPark *)arg0)->unk5F0, ((ComericaPark *)arg0)->unk604);
+        ((ComericaPark *)arg0)->fountains = Fountains_Open(*((ComericaPark *)arg0)->unk838, ((ComericaPark *)arg0)->unk6B4, ((ComericaPark *)arg0)->unk5F0, ((ComericaPark *)arg0)->unk604);
         for (i = 0; i < *((s32 *)((ComericaPark *)arg0)->unk838); i++) {
             if ((((E *)((ComericaPark *)arg0)->unk6B4))[i].kind == 0x18) {
                 (((ComericaPark *)arg0)->unk6B8)[i] = 0;
@@ -128,7 +128,7 @@ void ComericaPark_Build(void *arg0) {
 void ComericaPark_Update(void *arg0) {
     s32 p;
     Stadium_Update(arg0);
-    p = *(s32 *)((u8 *)&((ComericaPark *)arg0)->unk83C);
+    p = (s32)((ComericaPark *)arg0)->fountains;
     if (p != 0) {
         if (((ComericaPark *)arg0)->unk840 != 0) Fountains_UpdateRun(p);
         else Fountains_UpdateStop(p);
@@ -205,17 +205,17 @@ extern "C" void ComericaPark_StartHomeRunCamera(void *self_, s32 kind) {
     u8 *self = (u8 *)self_;
     f32 size;
     f32 far;
-    if (self[0x841] != 0) {
-        PlayCamera_UsePlace(((ComericaPark *)self)->obj40, 1);
+    if (((ComericaPark *)self)->unk841 != 0) {
+        PlayCamera_UsePlace(((ComericaPark *)self)->playCamera, 1);
         ((ComericaPark *)self)->unk2C4 = 0xfa;
         static V6FB730 v(-20.3818f, 214.4639f, -1429.2024f, 1.0f);
         aim6FB730(&v);
         size = 15.5f;
         far = PlayCamera_GetDistance(self + 0x40);
         ((FieldPlay *)gField)->unk6C = 165.811f * size / far;
-        *(P6FB730 *)(self + 0xfc) = *(P6FB730 *)((u8 *)lbl_1_data_165774);
+        *(P6FB730 *)(&((ComericaPark *)self)->playCamera[188]) = *(P6FB730 *)((u8 *)lbl_1_data_165774);
     } else {
-        PlayCamera_StartHomeRunTrot(((ComericaPark *)self)->obj40);
+        PlayCamera_StartHomeRunTrot(((ComericaPark *)self)->playCamera);
     }
 }
 #pragma cplusplus reset
@@ -227,11 +227,11 @@ void ComericaPark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
     f32 size;
     f32 far;
     if (((ComericaPark *)arg0)->unk841 == 0) {
-        PlayCamera_UpdateHomeRunTrot(((ComericaPark *)arg0)->obj40);
-    } else if (PlayCamera_TryCutGameEndingTrot(((ComericaPark *)arg0)->obj40) == 0) {
+        PlayCamera_UpdateHomeRunTrot(((ComericaPark *)arg0)->playCamera);
+    } else if (PlayCamera_TryCutGameEndingTrot(((ComericaPark *)arg0)->playCamera) == 0) {
         if (((ComericaPark *)arg0)->unk2C4 > 0) {
             ((ComericaPark *)arg0)->unk2C4 -= 1;
-            PlayCamera_Approach(((ComericaPark *)arg0)->obj40, 0.1f);
+            PlayCamera_Approach(((ComericaPark *)arg0)->playCamera, 0.1f);
             v[0] = -20.3818f;
             v[1] = 214.4639f;
             v[2] = -1429.2024f;
@@ -240,10 +240,10 @@ void ComericaPark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
             ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
             ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
             size = 15.5f;
-            far = PlayCamera_GetDistance(((ComericaPark *)arg0)->obj40);
+            far = PlayCamera_GetDistance(((ComericaPark *)arg0)->playCamera);
             ((FieldPlay *)gField)->unk6C = 165.811f * size / far;
         } else if (((ComericaPark *)arg0)->unk2C4 == 0) {
-            PlayCamera_StartHomeRunThirdBase(((ComericaPark *)arg0)->obj40);
+            PlayCamera_StartHomeRunThirdBase(((ComericaPark *)arg0)->playCamera);
         }
     }
 }

@@ -6,7 +6,9 @@
 
 /* Season Save Reader: 0x3C0 bytes. */
 typedef struct SeasonSaveReader {
-    u8 pad0[0x44];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x34];
+    /* 0038 */ u8 obj38[0xC];
     /* 044 */ s32 unk44;
     /* 048 */ s32 unk48;
     /* 04C */ s32 unk4C;
@@ -22,7 +24,12 @@ typedef struct SeasonSaveReader {
     /* 05C */ s32 unk5C;
     /* 060 */ void *unk60;
     /* 064 */ void *unk64;
-    u8 pad68[0x354];
+    /* 0068 */ u8 obj68[0x60];
+    /* 00C8 */ u8 objC8[0x60];
+    /* 0128 */ u8 obj128[0x60];
+    /* 0188 */ u8 obj188[0xBC];
+    /* 0244 */ u8 obj244[0xBC];
+    /* 0300 */ u8 obj300[0xBC];
     /* 3BC */ void *slotSavePort;
 } SeasonSaveReader;
 

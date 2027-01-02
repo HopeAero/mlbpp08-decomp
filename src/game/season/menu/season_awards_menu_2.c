@@ -1,5 +1,6 @@
 /* SeasonAwardsMenu, AwardEntry and SeasonPlayerRecord. Code from 0x55D210 to 0x55E5EC of ovl_main. */
 #include "common.h"
+#include "game/league/award_entry_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -27,7 +28,8 @@
 
 /* Season Awards Menu: 0x2C50 bytes. */
 typedef struct SeasonAwardsMenu {
-    /* 0000 */ u8 pad0[0x1C];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x18];
     /* 001C */ u16 unk1C;
     /* 001E */ u16 unk1E;
     /* 0020 */ u8 pad20[0x2B78];
@@ -187,7 +189,7 @@ void *SeasonAwardsMenu_Create(void *arg0);
 void *SeasonAwardsMenu_Create(void *arg0) {
     u8 *p = arg0;
     SeasonScreen_Create(p);
-    *(void **)p = ((u8 *)lbl_1_data_148100);
+    ((SeasonAwardsMenu *)p)->vtable = ((u8 *)lbl_1_data_148100);
     ((SeasonAwardsMenu *)p)->unk2BA4 = -1;
     ((SeasonAwardsMenu *)p)->unk2BA8 = -1;
     ((SeasonAwardsMenu *)p)->unk2BAC = -1;
@@ -232,7 +234,7 @@ extern "C" void SeasonAwardsMenu_Release(u8 *self) {
     s32 i;
     s32 j;
     fn_1_E4D1C(self);
-#define D(off) p = *(D55D3A4 **)(self + off); if (p != 0) { delete p; *(D55D3A4 **)(self + off) = 0; }
+#define D(off) p = *(D55D3A4 * *)((u8 *)&((SeasonAwardsMenu *)self)->vtable + off); if (p != 0) { delete p; *(D55D3A4 * *)((u8 *)&((SeasonAwardsMenu *)self)->vtable + off) = 0; }
     for (i = 0; i < 17; i++) { D(i * 4 + 0x2c00) }
     for (j = 0; j < 8; j++) { D(j * 4 + 0x2bd8) }
     D(0x2bb4) D(0x2bbc) D(0x2bb8) D(0x2bd4) D(0x2bd0) D(0x2bc0) D(0x2bc4) D(0x2bc8) D(0x2bcc) D(0x2bf8) D(0x2bfc) D(0x2c44)
@@ -540,7 +542,7 @@ void *AwardEntry_CopyTeamEntry(void *arg0, void *arg1) {
     u8 *src = arg1;
     u8 *dst = arg0;
     SeasonPlayerRecord_Copy(dst, src);
-    *(u32 *)(dst + 0x18) = *(u32 *)(src + 0x18);
+    ((AwardEntry *)dst)->unk18 = *(u32 *)(src + 0x18);
     return dst;
 }
 

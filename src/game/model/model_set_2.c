@@ -1,5 +1,7 @@
 /* ModelSet, SwingReach and PoseChange. Code from 0x176130 to 0x1795E8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/model/model_set_data.h"
 #include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -13,6 +15,16 @@
 #include "game/roster/pitch_chart.h"
 #include "game/system/quat.h"
 #include "engine/gfx/file_loader.h"
+
+/* A bone of a character as the animation leaves it, 0xE0 bytes. It begins 0x30 bytes before the AnimBone of AnimPose: this is the
+   address that the functions of this file give to each other. */
+typedef struct SkeletonJoint {
+    /* 00 */ u8 pad0[0x90];
+    /* 90 */ NodeVec rotation;      /* a quaternion */
+    /* A0 */ u8 padA0[0x30];
+    /* D0 */ NodeVec position;
+} SkeletonJoint;
+
 typedef struct Unk1326CC {
     void *vt; s32 pad4; s32 pad8; s32 unkC; s32 unk10; s32 unk14; f32 frontShare; f32 backShare;
     s32 unk20; s32 unk24; s32 unk28; u8 unk2C; u8 pad2D[3];
@@ -58,9 +70,9 @@ static inline void rotateJoint177C88(u8 *joint, f32 *pivot, f32 *position, f32 *
                                     f32 *rot, f32 *inv, f32 *dir) {
     Vec177C88 point, delta, result, tmp, relative, product;
 
-    copyVec177C88(position, (f32 *)(joint + 0xD0));
-    Quat_Multiply(product, rot, joint + 0x90);
-    copyVec177C88((f32 *)(joint + 0x90), product);
+    copyVec177C88(position, (f32 *)&((SkeletonJoint *)joint)->position);
+    Quat_Multiply(product, rot, &((SkeletonJoint *)joint)->rotation);
+    copyVec177C88((f32 *)&((SkeletonJoint *)joint)->rotation, product);
     Quat_Destroy(product, -1);
     Vec_Subtract(relative, position, pivot);
     copyVec177C88(shift, relative);
@@ -71,13 +83,13 @@ static inline void rotateJoint177C88(u8 *joint, f32 *pivot, f32 *position, f32 *
     Quat_Destroy(result, -1);
     Quat_Destroy(tmp, -1);
     Vec_Subtract(delta, point177C88(point, dir[0], dir[1], dir[2]), shift);
-    Vec_AddSelf(joint + 0xD0, delta);
+    Vec_AddSelf(&((SkeletonJoint *)joint)->position, delta);
 }
 
 static inline void rotateRoot177C88(u8 *joint, f32 *rot) {
     Vec177C88 product;
-    Quat_Multiply(product, rot, joint + 0x90);
-    copyVec177C88((f32 *)(joint + 0x90), product);
+    Quat_Multiply(product, rot, &((SkeletonJoint *)joint)->rotation);
+    copyVec177C88((f32 *)&((SkeletonJoint *)joint)->rotation, product);
     Quat_Destroy(product, -1);
 }
 
@@ -163,113 +175,6 @@ class Obj1761D0 {
 public:
     virtual ~Obj1761D0();
 };
-typedef struct ModelSet {
-    /* 0000 */ u8 pad0[0x40];
-    /* 0040 */ u8 obj40[0x40];
-    /* 0080 */ u8 obj80[0x40];
-    /* 00C0 */ u8 objC0[0x40];
-    /* 0100 */ u8 obj100[0x40];
-    /* 0140 */ u8 obj140[0x40];
-    /* 0180 */ u8 obj180[0x40];
-    /* 01C0 */ u8 obj1C0[0x40];
-    /* 0200 */ u8 obj200[0x40];
-    /* 0240 */ u8 obj240[0x40];
-    /* 0280 */ u8 obj280[0x4];
-    /* 0284 */ u8 obj284[0x14];
-    /* 0298 */ u8 obj298[0x14];
-    /* 02AC */ u8 obj2AC[0x14];
-    /* 02C0 */ u8 obj2C0[0x14];
-    /* 02D4 */ u8 obj2D4[0x14];
-    /* 02E8 */ u8 obj2E8[0x14];
-    /* 02FC */ u8 obj2FC[0x14];
-    /* 0310 */ u8 obj310[0x14];
-    /* 0324 */ u8 obj324[0x14];
-    /* 0338 */ u8 obj338[0x14];
-    /* 034C */ u8 obj34C[0x14];
-    /* 0360 */ u8 obj360[0x14];
-    /* 0374 */ u8 obj374[0x14];
-    /* 0388 */ u8 obj388[0x14];
-    /* 039C */ u8 obj39C[0x14];
-    /* 03B0 */ u8 obj3B0[0x14];
-    /* 03C4 */ u8 obj3C4[0x14];
-    /* 03D8 */ u8 obj3D8[0x14];
-    /* 03EC */ u8 obj3EC[0x14];
-    /* 0400 */ u8 obj400[0x14];
-    /* 0414 */ u8 obj414[0x14];
-    /* 0428 */ u8 obj428[0x14];
-    /* 043C */ u8 obj43C[0x14];
-    /* 0450 */ u8 obj450[0x14];
-    /* 0464 */ u8 obj464[0x14];
-    /* 0478 */ u8 obj478[0x14];
-    /* 048C */ u8 obj48C[0x14];
-    /* 04A0 */ u8 obj4A0[0x14];
-    /* 04B4 */ u8 obj4B4[0x14];
-    /* 04C8 */ u8 obj4C8[0x14];
-    /* 04DC */ u8 obj4DC[0x14];
-    /* 04F0 */ u8 obj4F0[0x154];
-    /* 0644 */ u8 obj644[0x14];
-    /* 0658 */ u8 obj658[0x14];
-    /* 066C */ u8 obj66C[0x14];
-    /* 0680 */ u8 obj680[0x14];
-    /* 0694 */ u8 obj694[0x14];
-    /* 06A8 */ u8 obj6A8[0x14];
-    /* 06BC */ u8 obj6BC[0x14];
-    /* 06D0 */ u8 obj6D0[0x14];
-    /* 06E4 */ u8 obj6E4[0x14];
-    /* 06F8 */ u8 obj6F8[0x14];
-    /* 070C */ u8 obj70C[0x14];
-    /* 0720 */ u8 obj720[0x14];
-    /* 0734 */ u8 obj734[0x14];
-    /* 0748 */ u8 obj748[0x14];
-    /* 075C */ u8 obj75C[0x14];
-    /* 0770 */ u8 obj770[0x14];
-    /* 0784 */ u8 obj784[0x14];
-    /* 0798 */ u8 obj798[0x14];
-    /* 07AC */ u8 obj7AC[0x14];
-    /* 07C0 */ u8 obj7C0[0x14];
-    /* 07D4 */ u8 obj7D4[0x14];
-    /* 07E8 */ u8 obj7E8[0x14];
-    /* 07FC */ u8 obj7FC[0x14];
-    /* 0810 */ u8 obj810[0x14];
-    /* 0824 */ u8 obj824[0x14];
-    /* 0838 */ u8 obj838[0x14];
-    /* 084C */ u8 obj84C[0x14];
-    /* 0860 */ u8 obj860[0x14];
-    /* 0874 */ u8 obj874[0x14];
-    /* 0888 */ u8 obj888[0x14];
-    /* 089C */ u8 obj89C[0x14];
-    /* 08B0 */ u8 obj8B0[0x14];
-    /* 08C4 */ u8 obj8C4[0x14];
-    /* 08D8 */ u8 obj8D8[0x14];
-    /* 08EC */ u8 obj8EC[0x14];
-    /* 0900 */ u8 obj900[0x14];
-    /* 0914 */ u8 obj914[0x14];
-    /* 0928 */ u8 obj928[0x14];
-    /* 093C */ u8 obj93C[0x14];
-    /* 0950 */ u8 obj950[0x14];
-    /* 0964 */ u8 obj964[0x14];
-    /* 0978 */ u8 obj978[0x14];
-    /* 098C */ u8 obj98C[0x8D4];
-    /* 1260 */ u8 obj1260[0x14];
-    /* 1274 */ u8 obj1274[0x14];
-    /* 1288 */ u8 obj1288[0x14];
-    /* 129C */ u8 obj129C[0x14];
-    /* 12B0 */ u8 obj12B0[0x14];
-    /* 12C4 */ u8 obj12C4[0x14];
-    /* 12D8 */ u8 obj12D8[0x14];
-    /* 12EC */ u8 obj12EC[0x14];
-    /* 1300 */ u8 obj1300[0x14];
-    /* 1314 */ u8 obj1314[0x14];
-    /* 1328 */ u8 obj1328[0x14];
-    /* 133C */ u8 obj133C[0x14];
-    /* 1350 */ u8 obj1350[0x14];
-    /* 1364 */ u8 obj1364[0x14];
-    /* 1378 */ u8 obj1378[0x14];
-    /* 138C */ u8 obj138C[0x5D8];
-    /* 1964 */ u8 obj1964[0x20];
-    /* 1984 */ void *unk1984;
-    /* 1988 */ u8 unk1988;
-} ModelSet;
 #pragma cplusplus reset
 /* Prepares what the characters of a scene share: the set of pieces, the ways of drawing and the painter of
    uniforms. */
@@ -277,17 +182,17 @@ void *ModelSet_Create(u8 *arg0)
 {
     Node_Init(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_26D38);
-    Node_Init(((ModelSet *)arg0)->obj40);
-    Node_Init(((ModelSet *)arg0)->obj80);
-    Node_Init(((ModelSet *)arg0)->objC0);
-    Node_Init(((ModelSet *)arg0)->obj100);
-    Node_Init(((ModelSet *)arg0)->obj140);
-    Node_Init(((ModelSet *)arg0)->obj180);
-    Node_Init(((ModelSet *)arg0)->obj1C0);
-    Node_Init(((ModelSet *)arg0)->obj200);
-    Node_Init(((ModelSet *)arg0)->obj240);
-    PieceSet_Create(((ModelSet *)arg0)->obj280);
-    ModelStates_Create(((ModelSet *)arg0)->obj1964);
+    Node_Init(&((ModelSet *)arg0)->node40);
+    Node_Init(&((ModelSet *)arg0)->node80);
+    Node_Init(&((ModelSet *)arg0)->nodeC0);
+    Node_Init(&((ModelSet *)arg0)->node100);
+    Node_Init(&((ModelSet *)arg0)->node140);
+    Node_Init(&((ModelSet *)arg0)->node180);
+    Node_Init(&((ModelSet *)arg0)->node1C0);
+    Node_Init(&((ModelSet *)arg0)->node200);
+    Node_Init(&((ModelSet *)arg0)->node240);
+    PieceSet_Create(&((ModelSet *)arg0)->pieceSet);
+    ModelStates_Create(&((ModelSet *)arg0)->modelStates);
     *(s32 *)((u8 *)&((ModelSet *)arg0)->unk1984) = 0;
     ((ModelSet *)arg0)->unk1988 = 0;
     return arg0;
@@ -306,17 +211,17 @@ extern "C" void *ModelSet_Destroy(u8 *arg0, s32 arg1)
                 *(s32 *)((u8 *)&((ModelSet *)arg0)->unk1984) = 0;
             }
         }
-        ModelStates_Destroy(((ModelSet *)arg0)->obj1964, -1);
-        PieceSet_Destroy(((ModelSet *)arg0)->obj280, -1);
-        Node_Destroy(((ModelSet *)arg0)->obj240, -1);
-        Node_Destroy(((ModelSet *)arg0)->obj200, -1);
-        Node_Destroy(((ModelSet *)arg0)->obj1C0, -1);
-        Node_Destroy(((ModelSet *)arg0)->obj180, -1);
-        Node_Destroy(((ModelSet *)arg0)->obj140, -1);
-        Node_Destroy(((ModelSet *)arg0)->obj100, -1);
-        Node_Destroy(((ModelSet *)arg0)->objC0, -1);
-        Node_Destroy(((ModelSet *)arg0)->obj80, -1);
-        Node_Destroy(((ModelSet *)arg0)->obj40, -1);
+        ModelStates_Destroy(&((ModelSet *)arg0)->modelStates, -1);
+        PieceSet_Destroy(&((ModelSet *)arg0)->pieceSet, -1);
+        Node_Destroy(&((ModelSet *)arg0)->node240, -1);
+        Node_Destroy(&((ModelSet *)arg0)->node200, -1);
+        Node_Destroy(&((ModelSet *)arg0)->node1C0, -1);
+        Node_Destroy(&((ModelSet *)arg0)->node180, -1);
+        Node_Destroy(&((ModelSet *)arg0)->node140, -1);
+        Node_Destroy(&((ModelSet *)arg0)->node100, -1);
+        Node_Destroy(&((ModelSet *)arg0)->nodeC0, -1);
+        Node_Destroy(&((ModelSet *)arg0)->node80, -1);
+        Node_Destroy(&((ModelSet *)arg0)->node40, -1);
         Node_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -348,19 +253,19 @@ extern "C" s32 ModelSet_Init(u8 *arg0, void *arg1, void *arg2) {
         }
     } else {
         ((ModelSet *)arg0)->unk1984 = arg2;
-        arg0[0x1988] = 1;
+        ((ModelSet *)arg0)->unk1988 = 1;
     }
     Screen_AttachNode(arg0, arg1);
-    Screen_AttachNode(((ModelSet *)arg0)->obj40, arg0);
-    Screen_AttachNode(((ModelSet *)arg0)->obj200, arg0);
-    Screen_AttachNode(((ModelSet *)arg0)->obj180, arg0);
-    Screen_AttachNode(((ModelSet *)arg0)->obj240, arg0);
-    Screen_AttachNode(((ModelSet *)arg0)->obj80, arg0);
-    Screen_AttachNode(((ModelSet *)arg0)->obj100, arg0);
-    Screen_AttachNode(((ModelSet *)arg0)->objC0, arg0);
-    Screen_AttachNode(((ModelSet *)arg0)->obj140, arg0);
-    Screen_AttachNode(((ModelSet *)arg0)->obj1C0, arg0);
-    ModelStates_Init(((ModelSet *)arg0)->obj1964);
+    Screen_AttachNode(&((ModelSet *)arg0)->node40, arg0);
+    Screen_AttachNode(&((ModelSet *)arg0)->node200, arg0);
+    Screen_AttachNode(&((ModelSet *)arg0)->node180, arg0);
+    Screen_AttachNode(&((ModelSet *)arg0)->node240, arg0);
+    Screen_AttachNode(&((ModelSet *)arg0)->node80, arg0);
+    Screen_AttachNode(&((ModelSet *)arg0)->node100, arg0);
+    Screen_AttachNode(&((ModelSet *)arg0)->nodeC0, arg0);
+    Screen_AttachNode(&((ModelSet *)arg0)->node140, arg0);
+    Screen_AttachNode(&((ModelSet *)arg0)->node1C0, arg0);
+    ModelStates_Init(&((ModelSet *)arg0)->modelStates);
     ModelSet_LoadPieces((struct ResourceSet176488 *)arg0);
     ModelSet_SetPieceVariants((u8 *)arg0);
     return 1;
@@ -369,7 +274,7 @@ extern "C" s32 ModelSet_Init(u8 *arg0, void *arg1, void *arg2) {
 #pragma cplusplus reset
 /* Gets the scene the characters hang from. */
 s32 ModelSet_GetScene(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return (s32)((ModelSet *)arg0)->node.parent;
 }
 
 /* Gets the layer of the scene where the characters hang, with the bats of the menus. */
@@ -379,32 +284,32 @@ s32 ModelSet_GetModelLayer(s32 arg0) {
 
 /* Gets the layer of the scene where bodies, heads and hands are drawn. */
 void *ModelSet_GetBodyLayer(void *arg0) {
-    return ((ModelSet *)arg0)->obj100;
+    return (&((ModelSet *)arg0)->node100);
 }
 
 /* Gets the layer of the scene where hair, beards and glasses are drawn. */
 void *ModelSet_GetHairLayer(void *arg0) {
-    return ((ModelSet *)arg0)->obj140;
+    return (&((ModelSet *)arg0)->node140);
 }
 
 /* Gets the layer of the scene where the bat of the appearance screen hangs. */
 void *ModelSet_GetPreviewBatLayer(void *arg0) {
-    return ((ModelSet *)arg0)->obj180;
+    return (&((ModelSet *)arg0)->node180);
 }
 
 /* Gets the layer of the scene where the bat of the at-bat is drawn. */
 void *ModelSet_GetBatLayer(void *arg0) {
-    return ((ModelSet *)arg0)->obj1C0;
+    return (&((ModelSet *)arg0)->node1C0);
 }
 
 /* Gets the layer of the scene where the shadows are drawn. */
 void *ModelSet_GetShadowLayer(void *arg0) {
-    return ((ModelSet *)arg0)->obj200;
+    return (&((ModelSet *)arg0)->node200);
 }
 
 /* Gets the layer of the scene where the faces of Miis are drawn. */
 void *ModelSet_GetMiiFaceLayer(void *arg0) {
-    return ((ModelSet *)arg0)->obj240;
+    return (&((ModelSet *)arg0)->node240);
 }
 
 #pragma use_lmw_stmw on
@@ -414,64 +319,64 @@ extern "C" void ModelSet_LoadPieces(ResourceSet176488 *set) {
     u8 *arg0 = (u8 *)set;
 
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj284, FILE_PWM_mdl_main_Up, 0x40059804, 0);
+        PieceSet_SetPiece(((ModelSet *)arg0)->pieceSet.body, FILE_PWM_mdl_main_Up, 0x40059804, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Middle)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj298, FILE_PWM_mdl_main_Middle, 0x40000064, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.body[1], FILE_PWM_mdl_main_Middle, 0x40000064, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Long)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj2AC, FILE_PWM_mdl_main_Long, 0x40000064, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj2C0, FILE_PWM_mdl_main_Long, 0x40008F24, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.body[2], FILE_PWM_mdl_main_Long, 0x40000064, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.body[3], FILE_PWM_mdl_main_Long, 0x40008F24, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mylife)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj2D4, FILE_PWM_mylife, 0x40000064, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.body[4], FILE_PWM_mylife, 0x40000064, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj2E8, FILE_PWM_mdl_main_Up, 0x4000005C, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.body[5], FILE_PWM_mdl_main_Up, 0x4000005C, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj2FC, FILE_PWM_mdl_main_Up, 0x400698DC, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj310, FILE_PWM_mdl_main_Up, 0x40072938, 0);
+        PieceSet_SetPiece(((ModelSet *)arg0)->pieceSet.head, FILE_PWM_mdl_main_Up, 0x400698DC, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[1], FILE_PWM_mdl_main_Up, 0x40072938, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Extra)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj324, FILE_PWM_mdl_main_Extra, 0x4001B7F4, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj338, FILE_PWM_mdl_main_Extra, 0x40000034, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj34C, FILE_PWM_mdl_main_Extra, 0x40011474, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[2], FILE_PWM_mdl_main_Extra, 0x4001B7F4, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[3], FILE_PWM_mdl_main_Extra, 0x40000034, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[4], FILE_PWM_mdl_main_Extra, 0x40011474, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Middle)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj360, FILE_PWM_mdl_main_Middle, 0x4000DBB4, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj374, FILE_PWM_mdl_main_Middle, 0x40013DD0, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj388, FILE_PWM_mdl_main_Middle, 0x40019594, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj39C, FILE_PWM_mdl_main_Middle, 0x4001D954, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj3B0, FILE_PWM_mdl_main_Middle, 0x40024914, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[5], FILE_PWM_mdl_main_Middle, 0x4000DBB4, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[6], FILE_PWM_mdl_main_Middle, 0x40013DD0, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[7], FILE_PWM_mdl_main_Middle, 0x40019594, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[8], FILE_PWM_mdl_main_Middle, 0x4001D954, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[9], FILE_PWM_mdl_main_Middle, 0x40024914, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Long)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj3C4, FILE_PWM_mdl_main_Long, 0x4000B23C, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj3D8, FILE_PWM_mdl_main_Long, 0x4000E878, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj3EC, FILE_PWM_mdl_main_Long, 0x40011454, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj400, FILE_PWM_mdl_main_Long, 0x40012F94, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj414, FILE_PWM_mdl_main_Long, 0x400175B4, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj428, FILE_PWM_mdl_main_Long, 0x4001B6F4, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[10], FILE_PWM_mdl_main_Long, 0x4000B23C, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[11], FILE_PWM_mdl_main_Long, 0x4000E878, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[12], FILE_PWM_mdl_main_Long, 0x40011454, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[13], FILE_PWM_mdl_main_Long, 0x40012F94, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[14], FILE_PWM_mdl_main_Long, 0x400175B4, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[15], FILE_PWM_mdl_main_Long, 0x4001B6F4, 0);
     }
     Resource176488 *item;
     s32 *value;
     Resource176488 *entry;
     s32 *offset;
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_success)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj43C, FILE_PWM_success, 0x40051778, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj450, FILE_PWM_success, 0x40059F14, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj464, FILE_PWM_success, 0x4005D5D8, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[16], FILE_PWM_success, 0x40051778, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[17], FILE_PWM_success, 0x40059F14, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[18], FILE_PWM_success, 0x4005D5D8, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mylife)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj478, FILE_PWM_mylife, 0x4000D518, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj48C, FILE_PWM_mylife, 0x40015538, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj4A0, FILE_PWM_mylife, 0x4001E298, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj4B4, FILE_PWM_mylife, 0x40027158, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj4C8, FILE_PWM_mylife, 0x40033C34, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj4DC, FILE_PWM_mylife, 0x4003BBB0, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[19], FILE_PWM_mylife, 0x4000D518, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[20], FILE_PWM_mylife, 0x40015538, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[21], FILE_PWM_mylife, 0x4001E298, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[22], FILE_PWM_mylife, 0x40027158, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[23], FILE_PWM_mylife, 0x40033C34, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[24], FILE_PWM_mylife, 0x4003BBB0, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj4F0, FILE_PWM_mdl_main_Up, 0x40016150, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.head[25], FILE_PWM_mdl_main_Up, 0x40016150, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_success)) {
         entry = set->entriesC19;
@@ -481,91 +386,91 @@ extern "C" void ModelSet_LoadPieces(ResourceSet176488 *set) {
         }
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_success)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj644, FILE_PWM_success, 0x4005F714, 0);
+        PieceSet_SetPiece(((ModelSet *)arg0)->pieceSet.specialMask, FILE_PWM_success, 0x4005F714, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj658, FILE_PWM_mdl_main_Up, 0x40079BCC, 0);
+        PieceSet_SetPiece(((ModelSet *)arg0)->pieceSet.rightHand, FILE_PWM_mdl_main_Up, 0x40079BCC, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj66C, FILE_PWM_mdl_main_Up, 0x40019B90, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj680, FILE_PWM_mdl_main_Up, 0x40028A14, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj694, FILE_PWM_mdl_main_Up, 0x400226F4, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj6A8, FILE_PWM_mdl_main_Up, 0x40041454, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj6BC, FILE_PWM_mdl_main_Up, 0x400491DC, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.rightHand[1], FILE_PWM_mdl_main_Up, 0x40019B90, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.rightHand[2], FILE_PWM_mdl_main_Up, 0x40028A14, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.rightHand[3], FILE_PWM_mdl_main_Up, 0x400226F4, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.rightHand[4], FILE_PWM_mdl_main_Up, 0x40041454, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.rightHand[5], FILE_PWM_mdl_main_Up, 0x400491DC, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Middle)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj6D0, FILE_PWM_mdl_main_Middle, 0x4002AA8C, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.rightHand[6], FILE_PWM_mdl_main_Middle, 0x4002AA8C, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Long)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj6E4, FILE_PWM_mdl_main_Long, 0x4001C94C, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj6F8, FILE_PWM_mdl_main_Long, 0x4001E470, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj70C, FILE_PWM_mdl_main_Long, 0x4001F9B4, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj720, FILE_PWM_mdl_main_Long, 0x4001EF94, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj734, FILE_PWM_mdl_main_Long, 0x4001DB30, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj748, FILE_PWM_mdl_main_Long, 0x40022130, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.rightHand[7], FILE_PWM_mdl_main_Long, 0x4001C94C, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.rightHand[8], FILE_PWM_mdl_main_Long, 0x4001E470, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.rightHand[9], FILE_PWM_mdl_main_Long, 0x4001F9B4, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.rightHand[10], FILE_PWM_mdl_main_Long, 0x4001EF94, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.rightHand[11], FILE_PWM_mdl_main_Long, 0x4001DB30, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.rightHand[12], FILE_PWM_mdl_main_Long, 0x40022130, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_success)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj75C, FILE_PWM_success, 0x40063394, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.rightHand[13], FILE_PWM_success, 0x40063394, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj770, FILE_PWM_mdl_main_Up, 0x4007D14C, 0);
+        PieceSet_SetPiece(((ModelSet *)arg0)->pieceSet.leftHand, FILE_PWM_mdl_main_Up, 0x4007D14C, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj784, FILE_PWM_mdl_main_Up, 0x4002EBD0, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj798, FILE_PWM_mdl_main_Up, 0x4003B114, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj7AC, FILE_PWM_mdl_main_Up, 0x40034C54, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj7C0, FILE_PWM_mdl_main_Up, 0x4004E754, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj7D4, FILE_PWM_mdl_main_Up, 0x4005427C, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.leftHand[1], FILE_PWM_mdl_main_Up, 0x4002EBD0, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.leftHand[2], FILE_PWM_mdl_main_Up, 0x4003B114, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.leftHand[3], FILE_PWM_mdl_main_Up, 0x40034C54, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.leftHand[4], FILE_PWM_mdl_main_Up, 0x4004E754, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.leftHand[5], FILE_PWM_mdl_main_Up, 0x4005427C, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Middle)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj7E8, FILE_PWM_mdl_main_Middle, 0x4002C28C, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.leftHand[6], FILE_PWM_mdl_main_Middle, 0x4002C28C, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Long)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj7FC, FILE_PWM_mdl_main_Long, 0x4001D24C, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj810, FILE_PWM_mdl_main_Long, 0x40020370, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj824, FILE_PWM_mdl_main_Long, 0x40021774, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj838, FILE_PWM_mdl_main_Long, 0x40020D34, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj84C, FILE_PWM_mdl_main_Long, 0x4001E010, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj860, FILE_PWM_mdl_main_Long, 0x40022690, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.leftHand[7], FILE_PWM_mdl_main_Long, 0x4001D24C, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.leftHand[8], FILE_PWM_mdl_main_Long, 0x40020370, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.leftHand[9], FILE_PWM_mdl_main_Long, 0x40021774, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.leftHand[10], FILE_PWM_mdl_main_Long, 0x40020D34, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.leftHand[11], FILE_PWM_mdl_main_Long, 0x4001E010, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.leftHand[12], FILE_PWM_mdl_main_Long, 0x40022690, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_success)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj874, FILE_PWM_success, 0x40067354, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.leftHand[13], FILE_PWM_success, 0x40067354, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj888, FILE_PWM_mdl_main_Up, 0x400806D0, 0);
+        PieceSet_SetPiece(((ModelSet *)arg0)->pieceSet.rightEarGuard, FILE_PWM_mdl_main_Up, 0x400806D0, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Middle)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj89C, FILE_PWM_mdl_main_Middle, 0x4002F010, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.rightEarGuard[1], FILE_PWM_mdl_main_Middle, 0x4002F010, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Long)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj8B0, FILE_PWM_mdl_main_Long, 0x40023850, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.rightEarGuard[2], FILE_PWM_mdl_main_Long, 0x40023850, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj8C4, FILE_PWM_mdl_main_Up, 0x40082150, 0);
+        PieceSet_SetPiece(((ModelSet *)arg0)->pieceSet.leftEarGuard, FILE_PWM_mdl_main_Up, 0x40082150, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Middle)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj8D8, FILE_PWM_mdl_main_Middle, 0x40030490, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.leftEarGuard[1], FILE_PWM_mdl_main_Middle, 0x40030490, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Long)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj8EC, FILE_PWM_mdl_main_Long, 0x40023E50, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.leftEarGuard[2], FILE_PWM_mdl_main_Long, 0x40023E50, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Extra)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj900, FILE_PWM_mdl_main_Extra, 0x40020ED0, 0);
+        PieceSet_SetPiece(((ModelSet *)arg0)->pieceSet.chest, FILE_PWM_mdl_main_Extra, 0x40020ED0, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Middle)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj914, FILE_PWM_mdl_main_Middle, 0x4002DB70, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.chest[1], FILE_PWM_mdl_main_Middle, 0x4002DB70, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Long)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj928, FILE_PWM_mdl_main_Long, 0x40022BD0, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.chest[2], FILE_PWM_mdl_main_Long, 0x40022BD0, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mylife)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj93C, FILE_PWM_mylife, 0x400405B8, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj950, FILE_PWM_mylife, 0x40042CF8, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj964, FILE_PWM_mylife, 0x400453B8, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj978, FILE_PWM_mylife, 0x400477F4, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.chest[3], FILE_PWM_mylife, 0x400405B8, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.chest[4], FILE_PWM_mylife, 0x40042CF8, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.chest[5], FILE_PWM_mylife, 0x400453B8, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.chest[6], FILE_PWM_mylife, 0x400477F4, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Parts)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj98C, FILE_PWM_mdl_main_Parts, 0x4004658C, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.chest[7], FILE_PWM_mdl_main_Parts, 0x4004658C, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Parts)) {
         entry = set->groups[0];
@@ -586,196 +491,196 @@ extern "C" void ModelSet_LoadPieces(ResourceSet176488 *set) {
         }
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Parts)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj1260, FILE_PWM_mdl_main_Parts, 0x40001270, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj1274, FILE_PWM_mdl_main_Parts, 0x400017D0, 0);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj1288, FILE_PWM_mdl_main_Parts, 0x40001CB0, 2);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj129C, FILE_PWM_mdl_main_Parts, 0x40002890, 2);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj12B0, FILE_PWM_mdl_main_Parts, 0x40003370, 2);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj12C4, FILE_PWM_mdl_main_Parts, 0x40003C10, 2);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj12D8, FILE_PWM_mdl_main_Parts, 0x40004610, 2);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj12EC, FILE_PWM_mdl_main_Parts, 0x400058B0, 2);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj1300, FILE_PWM_mdl_main_Parts, 0x40006B50, 2);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj1314, FILE_PWM_mdl_main_Parts, 0x400078F0, 2);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj1328, FILE_PWM_mdl_main_Parts, 0x40008510, 2);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj133C, FILE_PWM_mdl_main_Parts, 0x40009070, 2);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj1350, FILE_PWM_mdl_main_Parts, 0x40009990, 2);
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj1364, FILE_PWM_mdl_main_Parts, 0x4000A3D0, 2);
+        PieceSet_SetPiece(((ModelSet *)arg0)->pieceSet.glasses, FILE_PWM_mdl_main_Parts, 0x40001270, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.glasses[1], FILE_PWM_mdl_main_Parts, 0x400017D0, 0);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.glasses[2], FILE_PWM_mdl_main_Parts, 0x40001CB0, 2);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.glasses[3], FILE_PWM_mdl_main_Parts, 0x40002890, 2);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.glasses[4], FILE_PWM_mdl_main_Parts, 0x40003370, 2);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.glasses[5], FILE_PWM_mdl_main_Parts, 0x40003C10, 2);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.glasses[6], FILE_PWM_mdl_main_Parts, 0x40004610, 2);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.glasses[7], FILE_PWM_mdl_main_Parts, 0x400058B0, 2);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.glasses[8], FILE_PWM_mdl_main_Parts, 0x40006B50, 2);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.glasses[9], FILE_PWM_mdl_main_Parts, 0x400078F0, 2);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.glasses[10], FILE_PWM_mdl_main_Parts, 0x40008510, 2);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.glasses[11], FILE_PWM_mdl_main_Parts, 0x40009070, 2);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.glasses[12], FILE_PWM_mdl_main_Parts, 0x40009990, 2);
+        PieceSet_SetPiece(&((ModelSet *)arg0)->pieceSet.glasses[13], FILE_PWM_mdl_main_Parts, 0x4000A3D0, 2);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Parts)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj1378, FILE_PWM_mdl_main_Parts, 0x40000030, 0);
+        PieceSet_SetPiece(((ModelSet *)arg0)->pieceSet.rightEarring, FILE_PWM_mdl_main_Parts, 0x40000030, 0);
     }
     if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Parts)) {
-        PieceSet_SetPiece(((ModelSet *)arg0)->obj138C, FILE_PWM_mdl_main_Parts, 0x40000990, 0);
+        PieceSet_SetPiece(((ModelSet *)arg0)->pieceSet.leftEarring, FILE_PWM_mdl_main_Parts, 0x40000990, 0);
     }
 }
 
 /* Tells how each loaded piece of gear has to be drawn. */
 extern "C" void ModelSet_SetPieceVariants(u8 *arg0) {
-    PieceSet_SetBodyShirtPlace(((ModelSet *)arg0)->obj280, 0, 0);
-    PieceSet_SetBodyShirtPlace(arg0 + 0x280, 0, 1);
-    PieceSet_SetBodyShirtPlace(arg0 + 0x280, 0, 2);
-    PieceSet_SetBodyShirtPlace(arg0 + 0x280, 0, 3);
-    PieceSet_SetBodyShirtPlace(arg0 + 0x280, 3, 4);
-    PieceSet_SetBodyShirtPlace(arg0 + 0x280, 0, 5);
+    PieceSet_SetBodyShirtPlace(&((ModelSet *)arg0)->pieceSet, 0, 0);
+    PieceSet_SetBodyShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 1);
+    PieceSet_SetBodyShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 2);
+    PieceSet_SetBodyShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 3);
+    PieceSet_SetBodyShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 3, 4);
+    PieceSet_SetBodyShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 5);
 
-    PieceSet_SetBodyLifePlace(arg0 + 0x280, 0, 4);
+    PieceSet_SetBodyLifePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 4);
 
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 1, 0);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 1, 1);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 1, 2);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 1, 3);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 1, 4);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 0, 5);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 0, 6);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 0, 7);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 0, 8);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 0, 9);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 1, 10);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 1, 11);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 1, 12);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 1, 13);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 1, 14);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 1, 15);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 0, 16);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 0, 17);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 0, 18);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 0, 22);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 0, 23);
-    PieceSet_SetHeadShirtPlace(arg0 + 0x280, 1, 24);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 0);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 1);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 2);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 3);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 4);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 5);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 6);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 7);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 8);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 9);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 10);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 11);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 12);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 13);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 14);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 15);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 16);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 17);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 18);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 22);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 23);
+    PieceSet_SetHeadShirtPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 24);
 
-    PieceSet_SetCapFrontPlace(arg0 + 0x280, 2, 1);
-    PieceSet_SetCapFrontPlace(arg0 + 0x280, 3, 4);
-    PieceSet_SetCapFrontPlace(arg0 + 0x280, 1, 6);
-    PieceSet_SetCapFrontPlace(arg0 + 0x280, 3, 9);
-    PieceSet_SetCapFrontPlace(arg0 + 0x280, 2, 11);
-    PieceSet_SetCapFrontPlace(arg0 + 0x280, 3, 14);
-    PieceSet_SetCapFrontPlace(arg0 + 0x280, 2, 15);
-    PieceSet_SetCapFrontPlace(arg0 + 0x280, 1, 16);
-    PieceSet_SetCapFrontPlace(arg0 + 0x280, 1, 17);
-    PieceSet_SetCapFrontPlace(arg0 + 0x280, 1, 22);
-    PieceSet_SetCapFrontPlace(arg0 + 0x280, 1, 23);
-    PieceSet_SetCapFrontPlace(arg0 + 0x280, 2, 24);
+    PieceSet_SetCapFrontPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 1);
+    PieceSet_SetCapFrontPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 3, 4);
+    PieceSet_SetCapFrontPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 6);
+    PieceSet_SetCapFrontPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 3, 9);
+    PieceSet_SetCapFrontPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 11);
+    PieceSet_SetCapFrontPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 3, 14);
+    PieceSet_SetCapFrontPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 15);
+    PieceSet_SetCapFrontPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 16);
+    PieceSet_SetCapFrontPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 17);
+    PieceSet_SetCapFrontPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 22);
+    PieceSet_SetCapFrontPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 23);
+    PieceSet_SetCapFrontPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 24);
 
-    PieceSet_SetHelmetFrontPlace(arg0 + 0x280, 2, 0);
-    PieceSet_SetHelmetFrontPlace(arg0 + 0x280, 2, 5);
-    PieceSet_SetHelmetFrontPlace(arg0 + 0x280, 2, 10);
+    PieceSet_SetHelmetFrontPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 0);
+    PieceSet_SetHelmetFrontPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 5);
+    PieceSet_SetHelmetFrontPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 10);
 
-    PieceSet_SetWristband1Place(arg0 + 0x280, 1, 0);
-    PieceSet_SetWristband1Place(arg0 + 0x280, 1, 1);
-    PieceSet_SetWristband1Place(arg0 + 0x280, 2, 2);
-    PieceSet_SetWristband1Place(arg0 + 0x280, 2, 3);
-    PieceSet_SetWristband1Place(arg0 + 0x280, 1, 4);
-    PieceSet_SetWristband1Place(arg0 + 0x280, 2, 5);
+    PieceSet_SetWristband1Place(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 0);
+    PieceSet_SetWristband1Place(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 1);
+    PieceSet_SetWristband1Place(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 2);
+    PieceSet_SetWristband1Place(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 3);
+    PieceSet_SetWristband1Place(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 4);
+    PieceSet_SetWristband1Place(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 5);
 
-    PieceSet_SetWristband2Place(arg0 + 0x280, 2, 0);
-    PieceSet_SetWristband2Place(arg0 + 0x280, 2, 1);
-    PieceSet_SetWristband2Place(arg0 + 0x280, 1, 2);
-    PieceSet_SetWristband2Place(arg0 + 0x280, 1, 3);
-    PieceSet_SetWristband2Place(arg0 + 0x280, 2, 4);
-    PieceSet_SetWristband2Place(arg0 + 0x280, 1, 5);
+    PieceSet_SetWristband2Place(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 0);
+    PieceSet_SetWristband2Place(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 1);
+    PieceSet_SetWristband2Place(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 2);
+    PieceSet_SetWristband2Place(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 3);
+    PieceSet_SetWristband2Place(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 4);
+    PieceSet_SetWristband2Place(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 5);
 
-    PieceSet_SetRightGlovePlace(arg0 + 0x280, 0, 1);
-    PieceSet_SetRightGlovePlace(arg0 + 0x280, 0, 2);
-    PieceSet_SetRightGlovePlace(arg0 + 0x280, 0, 3);
-    PieceSet_SetRightGlovePlace(arg0 + 0x280, 0, 4);
-    PieceSet_SetRightGlovePlace(arg0 + 0x280, 0, 5);
-    PieceSet_SetRightGlovePlace(arg0 + 0x280, 0, 8);
-    PieceSet_SetRightGlovePlace(arg0 + 0x280, 0, 9);
-    PieceSet_SetRightGlovePlace(arg0 + 0x280, 0, 10);
+    PieceSet_SetRightGlovePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 1);
+    PieceSet_SetRightGlovePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 2);
+    PieceSet_SetRightGlovePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 3);
+    PieceSet_SetRightGlovePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 4);
+    PieceSet_SetRightGlovePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 5);
+    PieceSet_SetRightGlovePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 8);
+    PieceSet_SetRightGlovePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 9);
+    PieceSet_SetRightGlovePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 10);
 
-    PieceSet_SetLeftGlovePlace(arg0 + 0x280, 0, 1);
-    PieceSet_SetLeftGlovePlace(arg0 + 0x280, 0, 2);
-    PieceSet_SetLeftGlovePlace(arg0 + 0x280, 0, 3);
-    PieceSet_SetLeftGlovePlace(arg0 + 0x280, 0, 4);
-    PieceSet_SetLeftGlovePlace(arg0 + 0x280, 0, 5);
-    PieceSet_SetLeftGlovePlace(arg0 + 0x280, 0, 8);
-    PieceSet_SetLeftGlovePlace(arg0 + 0x280, 0, 9);
-    PieceSet_SetLeftGlovePlace(arg0 + 0x280, 0, 10);
+    PieceSet_SetLeftGlovePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 1);
+    PieceSet_SetLeftGlovePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 2);
+    PieceSet_SetLeftGlovePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 3);
+    PieceSet_SetLeftGlovePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 4);
+    PieceSet_SetLeftGlovePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 5);
+    PieceSet_SetLeftGlovePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 8);
+    PieceSet_SetLeftGlovePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 9);
+    PieceSet_SetLeftGlovePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 10);
 
-    PieceSet_SetHeadGearPlace(arg0 + 0x280, 2, 3);
-    PieceSet_SetHeadGearPlace(arg0 + 0x280, 2, 4);
-    PieceSet_SetHeadGearPlace(arg0 + 0x280, 2, 8);
-    PieceSet_SetHeadGearPlace(arg0 + 0x280, 2, 9);
-    PieceSet_SetHeadGearPlace(arg0 + 0x280, 2, 13);
-    PieceSet_SetHeadGearPlace(arg0 + 0x280, 2, 14);
-    PieceSet_SetHeadGearPlace(arg0 + 0x280, 0, 25);
+    PieceSet_SetHeadGearPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 3);
+    PieceSet_SetHeadGearPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 4);
+    PieceSet_SetHeadGearPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 8);
+    PieceSet_SetHeadGearPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 9);
+    PieceSet_SetHeadGearPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 13);
+    PieceSet_SetHeadGearPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 14);
+    PieceSet_SetHeadGearPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 25);
 
-    PieceSet_SetMaskGearPlace(arg0 + 0x280, 0, 0);
+    PieceSet_SetMaskGearPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 0);
 
-    PieceSet_SetChestGearPlace(arg0 + 0x280, 0, 0);
-    PieceSet_SetChestGearPlace(arg0 + 0x280, 0, 1);
-    PieceSet_SetChestGearPlace(arg0 + 0x280, 0, 2);
+    PieceSet_SetChestGearPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 0);
+    PieceSet_SetChestGearPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 1);
+    PieceSet_SetChestGearPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 2);
 
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 0, 0);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 0, 1);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 0, 2);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 0, 3);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 0, 4);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 1, 5);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 2, 6);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 1, 7);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 1, 8);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 1, 9);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 0, 10);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 0, 11);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 0, 12);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 0, 13);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 0, 14);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 0, 15);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 1, 19);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 0, 20);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 0, 21);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 2, 22);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 2, 23);
-    PieceSet_SetHeadFacePlace(arg0 + 0x280, 0, 24);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 0);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 1);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 2);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 3);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 4);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 5);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 6);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 7);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 8);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 9);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 10);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 11);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 12);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 13);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 14);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 15);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 19);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 20);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 21);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 22);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 2, 23);
+    PieceSet_SetHeadFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 24);
 
     for (s32 i = 0; i < 16; i++) {
-        PieceSet_SetSpecialFacePlace(arg0 + 0x280, 0, i);
+        PieceSet_SetSpecialFacePlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, i);
     }
 
-    PieceSet_SetRightSkinPlace(arg0 + 0x280, 0, 0);
-    PieceSet_SetRightSkinPlace(arg0 + 0x280, 1, 1);
-    PieceSet_SetRightSkinPlace(arg0 + 0x280, 1, 2);
-    PieceSet_SetRightSkinPlace(arg0 + 0x280, 1, 3);
-    PieceSet_SetRightSkinPlace(arg0 + 0x280, 0, 6);
-    PieceSet_SetRightSkinPlace(arg0 + 0x280, 0, 7);
-    PieceSet_SetRightSkinPlace(arg0 + 0x280, 0, 11);
-    PieceSet_SetRightSkinPlace(arg0 + 0x280, 0, 13);
+    PieceSet_SetRightSkinPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 0);
+    PieceSet_SetRightSkinPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 1);
+    PieceSet_SetRightSkinPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 2);
+    PieceSet_SetRightSkinPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 3);
+    PieceSet_SetRightSkinPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 6);
+    PieceSet_SetRightSkinPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 7);
+    PieceSet_SetRightSkinPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 11);
+    PieceSet_SetRightSkinPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 13);
 
-    PieceSet_SetLeftSkinPlace(arg0 + 0x280, 0, 0);
-    PieceSet_SetLeftSkinPlace(arg0 + 0x280, 1, 1);
-    PieceSet_SetLeftSkinPlace(arg0 + 0x280, 1, 2);
-    PieceSet_SetLeftSkinPlace(arg0 + 0x280, 1, 3);
-    PieceSet_SetLeftSkinPlace(arg0 + 0x280, 0, 6);
-    PieceSet_SetLeftSkinPlace(arg0 + 0x280, 0, 7);
-    PieceSet_SetLeftSkinPlace(arg0 + 0x280, 0, 11);
-    PieceSet_SetLeftSkinPlace(arg0 + 0x280, 0, 13);
+    PieceSet_SetLeftSkinPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 0);
+    PieceSet_SetLeftSkinPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 1);
+    PieceSet_SetLeftSkinPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 2);
+    PieceSet_SetLeftSkinPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 1, 3);
+    PieceSet_SetLeftSkinPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 6);
+    PieceSet_SetLeftSkinPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 7);
+    PieceSet_SetLeftSkinPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 11);
+    PieceSet_SetLeftSkinPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 13);
 
     for (s32 i = 0; i < 21; i++) {
         for (s32 j = 0; j < 4; j++) {
-            PieceSet_SetHairPlace(arg0 + 0x280, 0, i, j);
+            PieceSet_SetHairPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, i, j);
         }
     }
 
     for (s32 i = 0; i < 28; i++) {
-        PieceSet_SetBeardPlace(arg0 + 0x280, 0, i);
+        PieceSet_SetBeardPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, i);
     }
 
-    PieceSet_SetGlassesPlace(arg0 + 0x280, 0, 2);
-    PieceSet_SetGlassesPlace(arg0 + 0x280, 0, 3);
-    PieceSet_SetGlassesPlace(arg0 + 0x280, 0, 4);
-    PieceSet_SetGlassesPlace(arg0 + 0x280, 0, 5);
-    PieceSet_SetGlassesPlace(arg0 + 0x280, 0, 6);
-    PieceSet_SetGlassesPlace(arg0 + 0x280, 0, 7);
-    PieceSet_SetGlassesPlace(arg0 + 0x280, 0, 8);
-    PieceSet_SetGlassesPlace(arg0 + 0x280, 0, 9);
-    PieceSet_SetGlassesPlace(arg0 + 0x280, 0, 10);
-    PieceSet_SetGlassesPlace(arg0 + 0x280, 0, 11);
-    PieceSet_SetGlassesPlace(arg0 + 0x280, 0, 12);
-    PieceSet_SetGlassesPlace(arg0 + 0x280, 0, 13);
+    PieceSet_SetGlassesPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 2);
+    PieceSet_SetGlassesPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 3);
+    PieceSet_SetGlassesPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 4);
+    PieceSet_SetGlassesPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 5);
+    PieceSet_SetGlassesPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 6);
+    PieceSet_SetGlassesPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 7);
+    PieceSet_SetGlassesPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 8);
+    PieceSet_SetGlassesPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 9);
+    PieceSet_SetGlassesPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 10);
+    PieceSet_SetGlassesPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 11);
+    PieceSet_SetGlassesPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 12);
+    PieceSet_SetGlassesPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 13);
 
-    PieceSet_SetRightEarringPlace(arg0 + 0x280, 0, 0);
-    PieceSet_SetLeftEarringPlace(arg0 + 0x280, 0, 0);
+    PieceSet_SetRightEarringPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 0);
+    PieceSet_SetLeftEarringPlace(arg0 + OFFSET_OF(ModelSet, pieceSet), 0, 0);
 }
 
 #pragma cplusplus reset
@@ -822,6 +727,12 @@ void ModelSet_EndDraw(char *arg0) {
     }
 }
 
+typedef struct PoseChange {
+    /* 00 */ void *vtbl;
+    /* 04 */ u8 on;
+    /* 08 */ void *skeleton;
+} PoseChange;
+
 /* Prepares a change made to the pose of a character after its motion, turned off. */
 void PoseChange_Create(void *self) {
     void **arg0 = self;
@@ -844,36 +755,34 @@ void *PoseChange_Destroy(void *arg0, s32 arg1) {
 
 /* Tells a change of pose which skeleton it works on. */
 void PoseChange_SetSkeleton(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x8) = arg1;
+    *(s32 *)&((PoseChange *)arg0)->skeleton = arg1;
 }
 
 void PoseChange_SetOn(void *, s32);
 /* Turns a change of pose on or off. */
 void PoseChange_SetOn(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x4) = arg1;
+    ((PoseChange *)arg0)->on = arg1;
 }
 
+/* 0x20 bytes */
 typedef struct SwingReach {
-    /* 0000 */ void *unk0;
-    /* 0004 */ u8 unk4;
-    /* 0005 */ u8 pad5[0x3];
-    /* 0008 */ u8 *unk8;
-    /* 000C */ u8 unkC;
-    /* 000D */ u8 padD[0x3];
-    /* 0010 */ f32 unk10;
-    /* 0014 */ f32 unk14;
-    /* 0018 */ f32 unk18;
-    /* 001C */ f32 unk1C;
+    /* 00 */ PoseChange change;
+    /* 0C */ u8 unkC;
+    /* 10 */ f32 side;
+    /* 14 */ f32 height;
+    /* 18 */ f32 frontShare;
+    /* 1C */ f32 unk1C;
 } SwingReach;
+
 #pragma dont_inline on
 /* Prepares what moves the batter's body so that his swing reaches the pitch. */
 void *SwingReach_Create(void *arg0) {
     PoseChange_Create(arg0);
-    ((SwingReach *)arg0)->unk0 = ((u8 *)lbl_1_data_26D80);
+    ((SwingReach *)arg0)->change.vtbl = ((u8 *)lbl_1_data_26D80);
     ((SwingReach *)arg0)->unkC = 0;
-    ((SwingReach *)arg0)->unk10 = 0.0f;
-    ((SwingReach *)arg0)->unk14 = 0.0f;
-    ((SwingReach *)arg0)->unk18 = 0.0f;
+    ((SwingReach *)arg0)->side = 0.0f;
+    ((SwingReach *)arg0)->height = 0.0f;
+    ((SwingReach *)arg0)->frontShare = 0.0f;
     ((SwingReach *)arg0)->unk1C = 0.0f;
     return arg0;
 }
@@ -894,13 +803,13 @@ void SwingReach_Apply(void *arg0, s32 arg1) {
     f32 zero;
     f32 v[4] __attribute__((aligned(16)));
     PoseChange_SetSkeleton(arg0, arg1);
-    if (((SwingReach *)arg0)->unk4 != 0) {
+    if (((SwingReach *)arg0)->change.on != 0) {
         Model_TurnLimbs(arg0);
-        p = ((SwingReach *)arg0)->unk8 + 0x460;
+        p = (u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[5];
         zero = 0.0f;
         one = 1.0f;
         for (i = 5; i < 0x13; i++) {
-            v[0] = -((SwingReach *)arg0)->unk10;
+            v[0] = -((SwingReach *)arg0)->side;
             v[1] = zero;
             v[2] = zero;
             v[3] = one;
@@ -916,25 +825,25 @@ void SwingReach_Apply(void *arg0, s32 arg1) {
 void SwingReach_SetAim(void *arg0, void *arg1_, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     u8 arg1 = (u8)arg1_;
     ((SwingReach *)arg0)->unkC = arg1;
-    ((SwingReach *)arg0)->unk10 = farg0;
-    ((SwingReach *)arg0)->unk14 = farg1;
-    ((SwingReach *)arg0)->unk18 = farg2;
+    ((SwingReach *)arg0)->side = farg0;
+    ((SwingReach *)arg0)->height = farg1;
+    ((SwingReach *)arg0)->frontShare = farg2;
     ((SwingReach *)arg0)->unk1C = farg3;
 }
 
 /* Gets how far to one side the swing has to reach. */
 f32 SwingReach_GetSide(void *arg0) {
-    return ((SwingReach *)arg0)->unk10;
+    return ((SwingReach *)arg0)->side;
 }
 
 /* Gets how high or low the swing has to go. */
 f32 SwingReach_GetHeight(void *arg0) {
-    return ((SwingReach *)arg0)->unk14;
+    return ((SwingReach *)arg0)->height;
 }
 
 /* Gets how much the front leg goes along with the swing. */
 f32 SwingReach_GetFrontShare(void *arg0) {
-    return ((SwingReach *)arg0)->unk18;
+    return ((SwingReach *)arg0)->frontShare;
 }
 
 /* Gets how much the back leg goes along with the swing. */
@@ -965,9 +874,9 @@ void Model_TurnLimbs(void *arg0) {
     Quat_Create(oldDir);
     initVec177C88(direction);
     initVec177C88(origin);
-    base = M2C_FIELD(arg0, u8 **, 8);
+    base = ((SwingReach *)arg0)->change.skeleton;
     Quat_Set(dir, 1.0f, 0.0f, 0.0f, 1.0f);
-    copyVec177C88(inv, (f32 *)(base + 0x1050));
+    copyVec177C88(inv, (f32 *)&((SkeletonJoint *)base)[18].rotation);
     copyVec177C88(rot, inv);
     Quat_Invert(inv);
     Quat_Multiply(first, rot, dir);
@@ -977,11 +886,11 @@ void Model_TurnLimbs(void *arg0) {
     Quat_Destroy(first, -1);
     Vec4_Set(direction, oldDir[0], oldDir[1], oldDir[2], 1.0f);
     Vec_Cross(axis, direction, gColorGreen);
-    copyVec177C88(origin, (f32 *)(base + 0x1090));
-    if (M2C_FIELD(arg0, f32 *, 0x14) > 0.001f) {
-        Quat_FromAxisAngle(rot, axis, 0.40840703f * M2C_FIELD(arg0, f32 *, 0x14));
-        Quat_Multiply(product, rot, base + 0x1050);
-        copyVec177C88((f32 *)(base + 0x1050), product);
+    copyVec177C88(origin, (f32 *)&((SkeletonJoint *)base)[18].position);
+    if (((SwingReach *)arg0)->height > 0.001f) {
+        Quat_FromAxisAngle(rot, axis, 0.40840703f * ((SwingReach *)arg0)->height);
+        Quat_Multiply(product, rot, &((SkeletonJoint *)base)[18].rotation);
+        copyVec177C88((f32 *)&((SkeletonJoint *)base)[18].rotation, product);
         Quat_Destroy(product, -1);
         copyVec177C88(inv, rot);
         Quat_Invert(inv);
@@ -992,11 +901,11 @@ void Model_TurnLimbs(void *arg0) {
         Quat_Destroy(tmp, -1);
         Vec_Subtract(delta, point177C88(point, dir[0], dir[1], dir[2]), direction);
         Vec_Scale(offset, delta, 1.39f);
-        Vec_AddSelf(base + 0x1090, offset);
-    } else if (M2C_FIELD(arg0, f32 *, 0x14) < -0.001f) {
-        Quat_FromAxisAngle(rot, axis, 0.28274336f * M2C_FIELD(arg0, f32 *, 0x14));
-        Quat_Multiply(productB, rot, base + 0x1050);
-        copyVec177C88((f32 *)(base + 0x1050), productB);
+        Vec_AddSelf(&((SkeletonJoint *)base)[18].position, offset);
+    } else if (((SwingReach *)arg0)->height < -0.001f) {
+        Quat_FromAxisAngle(rot, axis, 0.28274336f * ((SwingReach *)arg0)->height);
+        Quat_Multiply(productB, rot, &((SkeletonJoint *)base)[18].rotation);
+        copyVec177C88((f32 *)&((SkeletonJoint *)base)[18].rotation, productB);
         Quat_Destroy(productB, -1);
         copyVec177C88(inv, rot);
         Quat_Invert(inv);
@@ -1007,7 +916,7 @@ void Model_TurnLimbs(void *arg0) {
         Quat_Destroy(tmpB, -1);
         Vec_Subtract(deltaB, point177C88(pointB, dir[0], dir[1], dir[2]), direction);
         Vec_Scale(offsetB, deltaB, 0.4f);
-        Vec_AddSelf(base + 0x1090, offsetB);
+        Vec_AddSelf(&((SkeletonJoint *)base)[18].position, offsetB);
     } else {
         Quat_Destroy(oldDir, -1);
         Quat_Destroy(dir, -1);
@@ -1021,7 +930,7 @@ void Model_TurnLimbs(void *arg0) {
     initVec177C88(newA);
     initVec177C88(newB);
     initVec177C88(shift);
-    if (M2C_FIELD(arg0, u8 *, 0xC)) {
+    if (((SwingReach *)arg0)->unkC) {
         Vec_Scale(scaled0, direction, 0.5f);
         Vec_Add(sum0, origin, scaled0);
         copyVec177C88(oldA, sum0);
@@ -1051,9 +960,9 @@ void Model_TurnLimbs(void *arg0) {
         copyVec177C88(newB, sum3B);
     }
 
-    joints = M2C_FIELD(arg0, u8 **, 8);
-    copyVec177C88(jointA, (f32 *)(joints + 0x6F0));
-    copyVec177C88(jointB, (f32 *)(joints + 0xB50));
+    joints = ((SwingReach *)arg0)->change.skeleton;
+    copyVec177C88(jointA, (f32 *)&((SkeletonJoint *)joints)[7].position);
+    copyVec177C88(jointB, (f32 *)&((SkeletonJoint *)joints)[12].position);
     Vec_Subtract(beforeA, oldA, jointA);
     Vec_NormalizeSelf(beforeA);
     Vec_Subtract(beforeB, oldB, jointB);
@@ -1070,11 +979,11 @@ void Model_TurnLimbs(void *arg0) {
         Quat_FromAxisAngle(rot, axis, angle);
         copyVec177C88(inv, rot);
         Quat_Invert(inv);
-        rotateRoot177C88(M2C_FIELD(arg0, u8 **, 8) + 0x620, rot);
-        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0x700, jointA, positionA, shift, rot, inv, dir);
-        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0x7E0, jointA, positionA, shift, rot, inv, dir);
-        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0x8C0, jointA, positionA, shift, rot, inv, dir);
-        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0x9A0, jointA, positionA, shift, rot, inv, dir);
+        rotateRoot177C88((u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[7], rot);
+        rotateJoint177C88((u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[8], jointA, positionA, shift, rot, inv, dir);
+        rotateJoint177C88((u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[9], jointA, positionA, shift, rot, inv, dir);
+        rotateJoint177C88((u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[10], jointA, positionA, shift, rot, inv, dir);
+        rotateJoint177C88((u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[11], jointA, positionA, shift, rot, inv, dir);
     }
 
     dot = Vec_Dot2(beforeB, afterB);
@@ -1084,11 +993,11 @@ void Model_TurnLimbs(void *arg0) {
         Quat_FromAxisAngle(rot, axis, angle);
         copyVec177C88(inv, rot);
         Quat_Invert(inv);
-        rotateRoot177C88(M2C_FIELD(arg0, u8 **, 8) + 0xA80, rot);
-        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0xB60, jointB, positionB, shift, rot, inv, dir);
-        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0xC40, jointB, positionB, shift, rot, inv, dir);
-        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0xD20, jointB, positionB, shift, rot, inv, dir);
-        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0xE00, jointB, positionB, shift, rot, inv, dir);
+        rotateRoot177C88((u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[12], rot);
+        rotateJoint177C88((u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[13], jointB, positionB, shift, rot, inv, dir);
+        rotateJoint177C88((u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[14], jointB, positionB, shift, rot, inv, dir);
+        rotateJoint177C88((u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[15], jointB, positionB, shift, rot, inv, dir);
+        rotateJoint177C88((u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[16], jointB, positionB, shift, rot, inv, dir);
     }
     Quat_Destroy(oldDir, -1);
     Quat_Destroy(dir, -1);
@@ -1105,47 +1014,47 @@ void SwingReach_BendLegs(void *arg0) {
     Vec177C88 axisC, shiftC, deltaC, axisD, shiftD, deltaD;
 
     Quat_Create(rot);
-    weightA = 1.0f - ((SwingReach *)arg0)->unk18;
+    weightA = 1.0f - ((SwingReach *)arg0)->frontShare;
     weightB = 1.0f - ((SwingReach *)arg0)->unk1C;
     if (((SwingReach *)arg0)->unkC) {
-        Quat_FromAxisAngle(rot, point177C88(axisA, 0.0f, 1.0f, 0.0f), 0.08f * ((SwingReach *)arg0)->unk10 * weightA);
-        parent = ((SwingReach *)arg0)->unk8 + 0xE0;
-        Vec_AddSelf(parent + 0xD0, point177C88(shiftA, -((SwingReach *)arg0)->unk10 * ((SwingReach *)arg0)->unk18, 0.0f, 0.0f));
-        Vec_AddSelf(parent + 0xD0, point177C88(deltaA, 1.2f * -((SwingReach *)arg0)->unk10 * weightA, 0.0f, 0.0f));
-        Quat_MultiplyBy(parent + 0x90, rot);
-        parent = ((SwingReach *)arg0)->unk8 + 0xE0;
-        child = ((SwingReach *)arg0)->unk8 + 0x1C0;
-        Quat_MultiplyBy(child + 0x90, rot);
+        Quat_FromAxisAngle(rot, point177C88(axisA, 0.0f, 1.0f, 0.0f), 0.08f * ((SwingReach *)arg0)->side * weightA);
+        parent = (u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[1];
+        Vec_AddSelf(&((SkeletonJoint *)parent)->position, point177C88(shiftA, -((SwingReach *)arg0)->side * ((SwingReach *)arg0)->frontShare, 0.0f, 0.0f));
+        Vec_AddSelf(&((SkeletonJoint *)parent)->position, point177C88(deltaA, 1.2f * -((SwingReach *)arg0)->side * weightA, 0.0f, 0.0f));
+        Quat_MultiplyBy(&((SkeletonJoint *)parent)->rotation, rot);
+        parent = (u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[1];
+        child = (u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[2];
+        Quat_MultiplyBy(&((SkeletonJoint *)child)->rotation, rot);
         SwingReach_PlaceNextBone(arg0, parent, child, lbl_1_bss_8F00[2].v);
 
-        Quat_FromAxisAngle(rot, point177C88(axisB, 0.0f, 1.0f, 0.0f), 0.03f * -((SwingReach *)arg0)->unk10 * weightB);
-        parent = ((SwingReach *)arg0)->unk8 + 0x2A0;
-        Vec_AddSelf(parent + 0xD0, point177C88(shiftB, -((SwingReach *)arg0)->unk10 * ((SwingReach *)arg0)->unk1C, 0.0f, 0.0f));
-        Vec_AddSelf(parent + 0xD0, point177C88(deltaB, 0.3f * -((SwingReach *)arg0)->unk10 * weightB, 0.0f, 0.0f));
-        Quat_MultiplyBy(parent + 0x90, rot);
-        parent = ((SwingReach *)arg0)->unk8 + 0x2A0;
-        child = ((SwingReach *)arg0)->unk8 + 0x380;
-        Quat_MultiplyBy(child + 0x90, rot);
+        Quat_FromAxisAngle(rot, point177C88(axisB, 0.0f, 1.0f, 0.0f), 0.03f * -((SwingReach *)arg0)->side * weightB);
+        parent = (u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[3];
+        Vec_AddSelf(&((SkeletonJoint *)parent)->position, point177C88(shiftB, -((SwingReach *)arg0)->side * ((SwingReach *)arg0)->unk1C, 0.0f, 0.0f));
+        Vec_AddSelf(&((SkeletonJoint *)parent)->position, point177C88(deltaB, 0.3f * -((SwingReach *)arg0)->side * weightB, 0.0f, 0.0f));
+        Quat_MultiplyBy(&((SkeletonJoint *)parent)->rotation, rot);
+        parent = (u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[3];
+        child = (u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[4];
+        Quat_MultiplyBy(&((SkeletonJoint *)child)->rotation, rot);
         SwingReach_PlaceNextBone(arg0, parent, child, lbl_1_bss_8F00[4].v);
     } else {
-        Quat_FromAxisAngle(rot, point177C88(axisC, 0.0f, 1.0f, 0.0f), 0.08f * ((SwingReach *)arg0)->unk10 * weightA);
-        parent = ((SwingReach *)arg0)->unk8 + 0x2A0;
-        Vec_AddSelf(parent + 0xD0, point177C88(shiftC, -((SwingReach *)arg0)->unk10 * ((SwingReach *)arg0)->unk18, 0.0f, 0.0f));
-        Vec_AddSelf(parent + 0xD0, point177C88(deltaC, 1.2f * -((SwingReach *)arg0)->unk10 * weightA, 0.0f, 0.0f));
-        Quat_MultiplyBy(parent + 0x90, rot);
-        parent = ((SwingReach *)arg0)->unk8 + 0x2A0;
-        child = ((SwingReach *)arg0)->unk8 + 0x380;
-        Quat_MultiplyBy(child + 0x90, rot);
+        Quat_FromAxisAngle(rot, point177C88(axisC, 0.0f, 1.0f, 0.0f), 0.08f * ((SwingReach *)arg0)->side * weightA);
+        parent = (u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[3];
+        Vec_AddSelf(&((SkeletonJoint *)parent)->position, point177C88(shiftC, -((SwingReach *)arg0)->side * ((SwingReach *)arg0)->frontShare, 0.0f, 0.0f));
+        Vec_AddSelf(&((SkeletonJoint *)parent)->position, point177C88(deltaC, 1.2f * -((SwingReach *)arg0)->side * weightA, 0.0f, 0.0f));
+        Quat_MultiplyBy(&((SkeletonJoint *)parent)->rotation, rot);
+        parent = (u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[3];
+        child = (u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[4];
+        Quat_MultiplyBy(&((SkeletonJoint *)child)->rotation, rot);
         SwingReach_PlaceNextBone(arg0, parent, child, lbl_1_bss_8F00[4].v);
 
-        Quat_FromAxisAngle(rot, point177C88(axisD, 0.0f, 1.0f, 0.0f), 0.03f * -((SwingReach *)arg0)->unk10 * weightB);
-        parent = ((SwingReach *)arg0)->unk8 + 0xE0;
-        Vec_AddSelf(parent + 0xD0, point177C88(shiftD, -((SwingReach *)arg0)->unk10 * ((SwingReach *)arg0)->unk1C, 0.0f, 0.0f));
-        Vec_AddSelf(parent + 0xD0, point177C88(deltaD, 0.3f * -((SwingReach *)arg0)->unk10 * weightB, 0.0f, 0.0f));
-        Quat_MultiplyBy(parent + 0x90, rot);
-        parent = ((SwingReach *)arg0)->unk8 + 0xE0;
-        child = ((SwingReach *)arg0)->unk8 + 0x1C0;
-        Quat_MultiplyBy(child + 0x90, rot);
+        Quat_FromAxisAngle(rot, point177C88(axisD, 0.0f, 1.0f, 0.0f), 0.03f * -((SwingReach *)arg0)->side * weightB);
+        parent = (u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[1];
+        Vec_AddSelf(&((SkeletonJoint *)parent)->position, point177C88(shiftD, -((SwingReach *)arg0)->side * ((SwingReach *)arg0)->unk1C, 0.0f, 0.0f));
+        Vec_AddSelf(&((SkeletonJoint *)parent)->position, point177C88(deltaD, 0.3f * -((SwingReach *)arg0)->side * weightB, 0.0f, 0.0f));
+        Quat_MultiplyBy(&((SkeletonJoint *)parent)->rotation, rot);
+        parent = (u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[1];
+        child = (u8 *)&((SkeletonJoint *)(((SwingReach *)arg0)->change.skeleton))[2];
+        Quat_MultiplyBy(&((SkeletonJoint *)child)->rotation, rot);
         SwingReach_PlaceNextBone(arg0, parent, child, lbl_1_bss_8F00[2].v);
     }
     Quat_Destroy(rot, -1);
@@ -1161,13 +1070,13 @@ void SwingReach_PlaceNextBone(void *arg0, void *arg1, void *arg2, void *arg3) {
     Quat_Create(b);
     Quat_Create(c);
     Quat_Set(c, pivot[0], pivot[1], pivot[2], 1.0f);
-    copyVec177C88(b, (f32 *)(joint + 0x90));
+    copyVec177C88(b, (f32 *)&((SkeletonJoint *)joint)->rotation);
     copyVec177C88(a, b);
     Quat_Invert(b);
     Quat_MultiplyBy(a, c);
     Quat_MultiplyBy(a, b);
     Vec4_Set(node + 0xD0, a[0], a[1], a[2], 1.0f);
-    Vec_AddSelf(node + 0xD0, joint + 0xD0);
+    Vec_AddSelf(node + 0xD0, &((SkeletonJoint *)joint)->position);
     Quat_Destroy(c, -1);
     Quat_Destroy(b, -1);
     Quat_Destroy(a, -1);

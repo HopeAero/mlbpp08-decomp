@@ -1,5 +1,6 @@
 /* RemoteSaveLayout, MainFileState and LifeFileStates. Code from 0x654D4 to 0x65FF0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "game/types.h"
 #include "game/save/types.h"
 #include "engine/memory.h"
@@ -75,6 +76,11 @@ typedef struct Unk65AD8 {
     void *unk20;
 } Unk65AD8;
 
+typedef struct RemoteSaveLayout {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x100];
+    /* 0104 */ void *unk104;
+} RemoteSaveLayout;
 extern void* lbl_1_bss_7350[];
 extern void * const lbl_1_rodata_3C08[];
 #pragma scheduling off
@@ -82,7 +88,7 @@ extern void *lbl_1_data_7074[];
 #pragma scheduling on
 void *RemoteSaveLayout_Create(void *arg0) {
     SaveLayout_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x104) = ((u8 *)lbl_1_data_7074);
+    ((RemoteSaveLayout *)arg0)->unk104 = ((u8 *)lbl_1_data_7074);
     return arg0;
 }
 void *RemoteSaveLayout_Destroy(void *arg0, int arg1) {
@@ -113,9 +119,9 @@ char lbl_1_data_7070[] = "%s";
 char *RemoteSaveLayout_BuildPath(s32 arg0) {
     extern int sprintf(char *, const char *, ...);
     SaveLayout_ClearPath((void *)arg0);
-    sprintf((char *)(arg0 + 4), lbl_1_data_706C, lbl_1_data_7068);
-    sprintf((char *)(arg0 + 4), lbl_1_data_7070, lbl_1_data_7068);
-    return (char *)(arg0 + 4);
+    sprintf((char *)((RemoteSaveLayout *)arg0)->obj4, lbl_1_data_706C, lbl_1_data_7068);
+    sprintf((char *)(arg0 + OFFSET_OF(RemoteSaveLayout, obj4)), lbl_1_data_7070, lbl_1_data_7068);
+    return (char *)(arg0 + OFFSET_OF(RemoteSaveLayout, obj4));
 }
 
 #pragma cplusplus on
@@ -170,11 +176,14 @@ u8 *RemoteSaveLayout_GetTitle(void) {
     return (u8 *)lbl_1_data_70A8;
 }
 
+typedef struct MainFileState {
+    /* 0000 */ void *vtable;
+} MainFileState;
 extern void *lbl_1_data_70B8[];
 Unk8003E330* MainFileState_Create(Unk8003E330* arg0) {
     Unk8003E330* result = arg0;
     FileStates_Create(result);
-    M2C_FIELD(result, void**, 0) = ((u8 *)lbl_1_data_70B8);
+    ((MainFileState *)result)->vtable = ((u8 *)lbl_1_data_70B8);
     return result;
 }
 

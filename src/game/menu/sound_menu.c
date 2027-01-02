@@ -1,5 +1,9 @@
 /* SoundMenu. Code from 0x6E2FF0 to 0x6E4ECC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/match/game_state.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -26,9 +30,9 @@
 #include "game/save/save_jobs.h"
 #include "game/ui/blinker.h"
 
-/* Sound Menu: 0x5A10 bytes. */
+/* 0x5A10 bytes */
 typedef struct SoundMenu {
-    u8 pad0[0x2938];
+    /* 0000 */ MenuScreen menu;
     /* 2938 */ s32 unk2938;
     /* 293C */ s32 unk293C;
     /* 2940 */ s32 unk2940;
@@ -50,22 +54,27 @@ typedef struct SoundMenu {
     /* 2980 */ u8 pad2980[0x14];
     /* 2994 */ s32 unk2994;
     /* 2998 */ u8 unk2998;
-    /* 2999 */ u8 pad2999[0x3];
     /* 299C */ s32 unk299C;
     /* 29A0 */ void *mainSavePort;
     /* 29A4 */ u8 pad29A4[0x4];
-    /* 29A8 */ u8 obj29A8[0x8];
-    /* 29B0 */ u8 obj29B0[0x100];
-    /* 2AB0 */ u8 obj2AB0[0x100];
+    /* 29A8 */ u8 obj29A8[8];
+    /* 29B0 */ Picture picture29B0;
+    /* 2AA4 */ u8 pad2AA4[0xC];
+    /* 2AB0 */ Picture picture2AB0;
+    /* 2BA4 */ u8 pad2BA4[0xC];
     /* 2BB0 */ void *unk2BB0;
     /* 2BB4 */ u8 pad2BB4[0xC];
-    /* 2BC0 */ u8 obj2BC0[0x100];
+    /* 2BC0 */ Picture picture2BC0;
+    /* 2CB4 */ u8 pad2CB4[0xC];
     /* 2CC0 */ void *unk2CC0;
     /* 2CC4 */ u8 pad2CC4[0xC];
-    /* 2CD0 */ u8 obj2CD0[0x100];
+    /* 2CD0 */ Picture picture2CD0;
+    /* 2DC4 */ u8 pad2DC4[0xC];
     /* 2DD0 */ u8 obj2DD0[0xF00];
-    /* 3CD0 */ u8 obj3CD0[0xE0];
-    /* 3DB0 */ u8 obj3DB0[0xE0];
+    /* 3CD0 */ Pane pane3CD0;
+    /* 3DAC */ u8 pad3DAC[0x4];
+    /* 3DB0 */ Pane pane3DB0;
+    /* 3E8C */ u8 pad3E8C[0x4];
     /* 3E90 */ u8 obj3E90[0x540];
     /* 43D0 */ u8 obj43D0[0x540];
     /* 4910 */ u8 obj4910[0x600];
@@ -77,9 +86,9 @@ typedef struct SoundMenu {
     /* 5948 */ f32 unk5948;
     /* 594C */ f32 unk594C;
     /* 5950 */ f32 unk5950;
-    /* 5954 */ u8 obj5954[0x4];
-    /* 5958 */ u8 pad5958[0xB8];
+    /* 5954 */ u8 obj5954[0xBC];
 } SoundMenu;
+
 /* Texts loaded before the page opens, 0 ends the list. */
 const u32 pageTexts_44EA0[2] = { FILE_env_soundsetting, 0 };
 /* Pictures of the two plates, 0 ends each list. */
@@ -255,13 +264,13 @@ void *SoundMenu_Create(void *self_, s32 flag_) {
     ((SoundMenu *)self)->unk2998 = flag;
     ((SoundMenu *)self)->unk299C = 0;
     *(s32 *)((u8 *)&((SoundMenu *)self)->mainSavePort) = 0;
-    Picture_Create(((SoundMenu *)self)->obj29B0);
-    Picture_Create(((SoundMenu *)self)->obj2AB0);
-    Picture_Create(((SoundMenu *)self)->obj2BC0);
-    Picture_Create(((SoundMenu *)self)->obj2CD0);
+    Picture_Create(&((SoundMenu *)self)->picture29B0);
+    Picture_Create(&((SoundMenu *)self)->picture2AB0);
+    Picture_Create(&((SoundMenu *)self)->picture2BC0);
+    Picture_Create(&((SoundMenu *)self)->picture2CD0);
     __construct_array(((SoundMenu *)self)->obj2DD0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 0xf);
-    Pane_Create(((SoundMenu *)self)->obj3CD0);
-    Pane_Create(((SoundMenu *)self)->obj3DB0);
+    Pane_Create(&((SoundMenu *)self)->pane3CD0);
+    Pane_Create(&((SoundMenu *)self)->pane3DB0);
     __construct_array(((SoundMenu *)self)->obj3E90, (void *)Pane_Create, (void *)Pane_Destroy, 0xe0, 6);
     __construct_array(((SoundMenu *)self)->obj43D0, (void *)Pane_Create, (void *)Pane_Destroy, 0xe0, 6);
     __construct_array(((SoundMenu *)self)->obj4910, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 6);
@@ -272,29 +281,29 @@ void *SoundMenu_Create(void *self_, s32 flag_) {
     ((SoundMenu *)self)->unk5950 = 0.0f;
     __construct_array(((SoundMenu *)self)->obj5954, (void *)Blinker_Create, (void *)Blinker_Destroy, 0x24, 5);
     if (flag_ != 0) {
-        ((SoundMenu *)self)->unk293C = *(s8 *)(gGameState + 0x15e);
-        ((SoundMenu *)self)->unk2940 = *(s8 *)(gGameState + 0x15f);
-        ((SoundMenu *)self)->unk2944 = *(s8 *)(gGameState + 0x160);
-        ((SoundMenu *)self)->unk2948 = *(s8 *)(gGameState + 0x161);
-        ((SoundMenu *)self)->unk294C = *(s8 *)(gGameState + 0x162);
-        ((SoundMenu *)self)->unk2950 = *(s8 *)(gGameState + 0x163);
-        ((SoundMenu *)self)->unk2954 = *(s8 *)(gGameState + 0x164);
-        ((SoundMenu *)self)->unk2958 = *(s8 *)(gGameState + 0x165);
-        ((SoundMenu *)self)->unk295C = *(s8 *)(gGameState + 0x166);
-        ((SoundMenu *)self)->unk2960 = *(s8 *)(gGameState + 0x167);
-        ((SoundMenu *)self)->unk2964 = *(s8 *)(gGameState + 0x168);
+        ((SoundMenu *)self)->unk293C = ((GameState *)gGameState)->sound.isDefault;
+        ((SoundMenu *)self)->unk2940 = ((GameState *)gGameState)->sound.levels[0];
+        ((SoundMenu *)self)->unk2944 = ((GameState *)gGameState)->sound.levels[1];
+        ((SoundMenu *)self)->unk2948 = ((GameState *)gGameState)->sound.levels[2];
+        ((SoundMenu *)self)->unk294C = ((GameState *)gGameState)->sound.levels[3];
+        ((SoundMenu *)self)->unk2950 = ((GameState *)gGameState)->sound.levels[4];
+        ((SoundMenu *)self)->unk2954 = ((GameState *)gGameState)->sound.customLevels[0];
+        ((SoundMenu *)self)->unk2958 = ((GameState *)gGameState)->sound.customLevels[1];
+        ((SoundMenu *)self)->unk295C = ((GameState *)gGameState)->sound.customLevels[2];
+        ((SoundMenu *)self)->unk2960 = ((GameState *)gGameState)->sound.customLevels[3];
+        ((SoundMenu *)self)->unk2964 = ((GameState *)gGameState)->sound.customLevels[4];
     } else {
-        ((SoundMenu *)self)->unk293C = *(s8 *)(gGameState + 0x16b);
-        ((SoundMenu *)self)->unk2940 = *(s8 *)(gGameState + 0x16c);
-        ((SoundMenu *)self)->unk2944 = *(s8 *)(gGameState + 0x16d);
-        ((SoundMenu *)self)->unk2948 = *(s8 *)(gGameState + 0x16e);
-        ((SoundMenu *)self)->unk294C = *(s8 *)(gGameState + 0x16f);
-        ((SoundMenu *)self)->unk2950 = *(s8 *)(gGameState + 0x170);
-        ((SoundMenu *)self)->unk2954 = *(s8 *)(gGameState + 0x171);
-        ((SoundMenu *)self)->unk2958 = *(s8 *)(gGameState + 0x172);
-        ((SoundMenu *)self)->unk295C = *(s8 *)(gGameState + 0x173);
-        ((SoundMenu *)self)->unk2960 = *(s8 *)(gGameState + 0x174);
-        ((SoundMenu *)self)->unk2964 = *(s8 *)(gGameState + 0x175);
+        ((SoundMenu *)self)->unk293C = ((GameState *)gGameState)->soundAtStart.isDefault;
+        ((SoundMenu *)self)->unk2940 = ((GameState *)gGameState)->soundAtStart.levels[0];
+        ((SoundMenu *)self)->unk2944 = ((GameState *)gGameState)->soundAtStart.levels[1];
+        ((SoundMenu *)self)->unk2948 = ((GameState *)gGameState)->soundAtStart.levels[2];
+        ((SoundMenu *)self)->unk294C = ((GameState *)gGameState)->soundAtStart.levels[3];
+        ((SoundMenu *)self)->unk2950 = ((GameState *)gGameState)->soundAtStart.levels[4];
+        ((SoundMenu *)self)->unk2954 = ((GameState *)gGameState)->soundAtStart.customLevels[0];
+        ((SoundMenu *)self)->unk2958 = ((GameState *)gGameState)->soundAtStart.customLevels[1];
+        ((SoundMenu *)self)->unk295C = ((GameState *)gGameState)->soundAtStart.customLevels[2];
+        ((SoundMenu *)self)->unk2960 = ((GameState *)gGameState)->soundAtStart.customLevels[3];
+        ((SoundMenu *)self)->unk2964 = ((GameState *)gGameState)->soundAtStart.customLevels[4];
     }
     *(A6E2FF0 *)((u8 *)&((SoundMenu *)self)->unk2968) = *(A6E2FF0 *)(self + 0x293c);
     if (((SoundMenu *)self)->unk2998 != 0) ((SoundMenu *)self)->unk5944 = 0;
@@ -340,13 +349,13 @@ extern "C" void *SoundMenu_Destroy(void *arg0, s32 arg1) {
         __destroy_arr(((SoundMenu *)self)->obj4910, (void *)Picture_Destroy, 0x100, 6);
         __destroy_arr(((SoundMenu *)self)->obj43D0, (void *)Pane_Destroy, 0xE0, 6);
         __destroy_arr(((SoundMenu *)self)->obj3E90, (void *)Pane_Destroy, 0xE0, 6);
-        Pane_Destroy(((SoundMenu *)self)->obj3DB0, -1);
-        Pane_Destroy(((SoundMenu *)self)->obj3CD0, -1);
+        Pane_Destroy(&((SoundMenu *)self)->pane3DB0, -1);
+        Pane_Destroy(&((SoundMenu *)self)->pane3CD0, -1);
         __destroy_arr(((SoundMenu *)self)->obj2DD0, (void *)Picture_Destroy, 0x100, 15);
-        Picture_Destroy(((SoundMenu *)self)->obj2CD0, -1);
-        Picture_Destroy(((SoundMenu *)self)->obj2BC0, -1);
-        Picture_Destroy(((SoundMenu *)self)->obj2AB0, -1);
-        Picture_Destroy(((SoundMenu *)self)->obj29B0, -1);
+        Picture_Destroy(&((SoundMenu *)self)->picture2CD0, -1);
+        Picture_Destroy(&((SoundMenu *)self)->picture2BC0, -1);
+        Picture_Destroy(&((SoundMenu *)self)->picture2AB0, -1);
+        Picture_Destroy(&((SoundMenu *)self)->picture29B0, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -463,7 +472,7 @@ extern "C" void SoundMenu_Update(Page6E3620 *self) {
     pad = 0;
     changed = 0;
     if (self->fromGame == 0) {
-        pad = gGameState[9];
+        pad = (u8)((GameState *)gGameState)->pausePad;
     }
     if (self->slide != 0) {
         switch (self->slide) {
@@ -627,41 +636,41 @@ void SoundMenu_UpdateSave(u8 *arg0) {
             && self->b[8] == self->a[8] && self->b[9] == self->a[9] && self->b[10] == self->a[10]) {
             ((void (*)(void *, s32))Screen_SetState)(self, 7);
         } else {
- gGameState[363] = self->a[0];
- gGameState[364] = self->a[1];
- gGameState[365] = self->a[2];
- gGameState[366] = self->a[3];
- gGameState[367] = self->a[4];
- gGameState[368] = self->a[5];
- gGameState[369] = self->a[6];
- gGameState[370] = self->a[7];
- gGameState[371] = self->a[8];
- gGameState[372] = self->a[9];
- gGameState[373] = self->a[10];
+ ((GameState *)gGameState)->soundAtStart.isDefault = self->a[0];
+ ((GameState *)gGameState)->soundAtStart.levels[0] = self->a[1];
+ ((GameState *)gGameState)->soundAtStart.levels[1] = self->a[2];
+ ((GameState *)gGameState)->soundAtStart.levels[2] = self->a[3];
+ ((GameState *)gGameState)->soundAtStart.levels[3] = self->a[4];
+ ((GameState *)gGameState)->soundAtStart.levels[4] = self->a[5];
+ ((GameState *)gGameState)->soundAtStart.customLevels[0] = self->a[6];
+ ((GameState *)gGameState)->soundAtStart.customLevels[1] = self->a[7];
+ ((GameState *)gGameState)->soundAtStart.customLevels[2] = self->a[8];
+ ((GameState *)gGameState)->soundAtStart.customLevels[3] = self->a[9];
+ ((GameState *)gGameState)->soundAtStart.customLevels[4] = self->a[10];
 
             if (self->flag) {
- gGameState[350] = self->a[0];
- gGameState[351] = self->a[1];
- gGameState[352] = self->a[2];
- gGameState[353] = self->a[3];
- gGameState[354] = self->a[4];
- gGameState[355] = self->a[5];
- gGameState[356] = self->a[6];
- gGameState[357] = self->a[7];
- gGameState[358] = self->a[8];
- gGameState[359] = self->a[9];
- gGameState[360] = self->a[10];
+ ((GameState *)gGameState)->sound.isDefault = self->a[0];
+ ((GameState *)gGameState)->sound.levels[0] = self->a[1];
+ ((GameState *)gGameState)->sound.levels[1] = self->a[2];
+ ((GameState *)gGameState)->sound.levels[2] = self->a[3];
+ ((GameState *)gGameState)->sound.levels[3] = self->a[4];
+ ((GameState *)gGameState)->sound.levels[4] = self->a[5];
+ ((GameState *)gGameState)->sound.customLevels[0] = self->a[6];
+ ((GameState *)gGameState)->sound.customLevels[1] = self->a[7];
+ ((GameState *)gGameState)->sound.customLevels[2] = self->a[8];
+ ((GameState *)gGameState)->sound.customLevels[3] = self->a[9];
+ ((GameState *)gGameState)->sound.customLevels[4] = self->a[10];
 
                 self->state = 1;
             } else {
                 self->state = 3;
             }
         }
-        if (self->flag) SoundOptions_ApplyFrom((s8 *)(gGameState + 0x15c));
-        else SoundOptions_ApplyFrom((s8 *)(gGameState + 0x169));
+        if (self->flag) SoundOptions_ApplyFrom((s8 *)&((GameState *)gGameState)->sound);
+        else SoundOptions_ApplyFrom((s8 *)&((GameState *)gGameState)->soundAtStart);
         break;
     case 1:
-        ((void (*)(void *, s32, void *, s32))MainSavePort_StartWrite)(self->obj, 5, gGameState + 0x15c, 0xd);
+        ((void (*)(void *, s32, void *, s32))MainSavePort_StartWrite)(self->obj, 5, &((GameState *)gGameState)->sound, 0xd);
         self->state = 2;
         break;
     case 2:
@@ -884,14 +893,14 @@ void SoundMenu_RefreshRows(void * self_, s32 arg1) {
         Picture_Load(&s->x4f10[i], FILE_env_soundsetting, noteTexts[i][v]);
     }
     if (((SoundMenu *)self)->unk293C == 1) {
-        Picture_SetPalettes(((SoundMenu *)self)->obj2CD0, ((SoundMenu *)self)->obj29A8);
+        Picture_SetPalettes(&((SoundMenu *)self)->picture2CD0, ((SoundMenu *)self)->obj29A8);
         for (i = 0; i < 5; i++) {
-            Picture_SetPalettes(&s->x4910[i + 1], self + 0x29a8);
-            Picture_SetPalettes(&s->x2dd0[i].a, self + 0x29a8);
-            Picture_SetPalettes(&s->x2dd0[i].b, self + 0x29a8);
-            Picture_SetPalettes(&s->x2dd0[i].c, self + 0x29a8);
-            Picture_SetPalettes(&s->x4f10[i], self + 0x29a8);
-            Picture_SetPalettes(&s->x5410[i], self + 0x29a8);
+            Picture_SetPalettes(&s->x4910[i + 1], self + OFFSET_OF(SoundMenu, obj29A8));
+            Picture_SetPalettes(&s->x2dd0[i].a, self + OFFSET_OF(SoundMenu, obj29A8));
+            Picture_SetPalettes(&s->x2dd0[i].b, self + OFFSET_OF(SoundMenu, obj29A8));
+            Picture_SetPalettes(&s->x2dd0[i].c, self + OFFSET_OF(SoundMenu, obj29A8));
+            Picture_SetPalettes(&s->x4f10[i], self + OFFSET_OF(SoundMenu, obj29A8));
+            Picture_SetPalettes(&s->x5410[i], self + OFFSET_OF(SoundMenu, obj29A8));
         }
     }
 }

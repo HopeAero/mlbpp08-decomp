@@ -9,6 +9,8 @@
 #include "game/profile/profile_match.h"
 #include "game/sound/commentary_queue.h"
 #include "game/model/model.h"
+#include "game/anim/pitcher_anim_data.h"
+#include "game/model/plate_pitcher_model_data.h"
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
     for (i = 0; i < 235; i++) {
@@ -794,28 +796,28 @@ s32 PitcherAnim_Start(struct Req139570 *arg0, s32 arg1) {
     switch (arg1) {
     case 0: arg0->step = 1; arg0->sub = 0; break;
     case 1: arg0->step = 1; arg0->sub = 0; break;
-    case 3: arg0->step = 1; arg0->sub = 5; if (arg0->skip) { arg0->step = 1; arg0->sub = 0; } break;
-    case 4: arg0->step = 2; arg0->sub = 0; if (arg0->skip) { arg0->step = 1; arg0->sub = 0; } break;
-    case 5: arg0->step = 3; arg0->sub = 0; if (arg0->skip) { arg0->step = 1; arg0->sub = 0; } break;
-    case 6: arg0->step = 4; arg0->sub = 0; if (arg0->skip) { arg0->step = 1; arg0->sub = 0; } break;
+    case 3: arg0->step = 1; arg0->sub = 5; if (((PitcherAnim *)arg0)->unk29) { arg0->step = 1; arg0->sub = 0; } break;
+    case 4: arg0->step = 2; arg0->sub = 0; if (((PitcherAnim *)arg0)->unk29) { arg0->step = 1; arg0->sub = 0; } break;
+    case 5: arg0->step = 3; arg0->sub = 0; if (((PitcherAnim *)arg0)->unk29) { arg0->step = 1; arg0->sub = 0; } break;
+    case 6: arg0->step = 4; arg0->sub = 0; if (((PitcherAnim *)arg0)->unk29) { arg0->step = 1; arg0->sub = 0; } break;
     case 7: arg0->step = 5; arg0->sub = 0; break;
     case 8: arg0->step = 6; arg0->sub = 0; break;
     case 9: arg0->step = 7; arg0->sub = 0; break;
     case 10: arg0->step = 8; arg0->sub = 0; break;
     case 11: arg0->step = 9; arg0->sub = 0; break;
     case 12: arg0->step = 10; arg0->sub = 0; break;
-    case 13: arg0->step = 11; arg0->sub = 0; if (arg0->skip) { arg0->step = 1; arg0->sub = 0; } break;
-    case 14: arg0->step = 11; arg0->sub = 0; if (arg0->skip) { arg0->step = 1; arg0->sub = 0; } break;
-    case 15: arg0->step = 11; arg0->sub = 0; if (arg0->skip) { arg0->step = 1; arg0->sub = 0; } break;
-    case 16: arg0->step = 11; arg0->sub = 0; if (arg0->skip) { arg0->step = 1; arg0->sub = 0; } break;
-    case 17: arg0->step = 11; arg0->sub = 0; if (arg0->skip) { arg0->step = 1; arg0->sub = 0; } break;
-    case 18: arg0->step = 11; arg0->sub = 0; if (arg0->skip) { arg0->step = 1; arg0->sub = 0; } break;
-    case 19: arg0->step = 11; arg0->sub = 0; if (arg0->skip) { arg0->step = 1; arg0->sub = 0; } break;
-    case 20: arg0->step = 11; arg0->sub = 0; if (arg0->skip) { arg0->step = 1; arg0->sub = 0; } break;
+    case 13: arg0->step = 11; arg0->sub = 0; if (((PitcherAnim *)arg0)->unk29) { arg0->step = 1; arg0->sub = 0; } break;
+    case 14: arg0->step = 11; arg0->sub = 0; if (((PitcherAnim *)arg0)->unk29) { arg0->step = 1; arg0->sub = 0; } break;
+    case 15: arg0->step = 11; arg0->sub = 0; if (((PitcherAnim *)arg0)->unk29) { arg0->step = 1; arg0->sub = 0; } break;
+    case 16: arg0->step = 11; arg0->sub = 0; if (((PitcherAnim *)arg0)->unk29) { arg0->step = 1; arg0->sub = 0; } break;
+    case 17: arg0->step = 11; arg0->sub = 0; if (((PitcherAnim *)arg0)->unk29) { arg0->step = 1; arg0->sub = 0; } break;
+    case 18: arg0->step = 11; arg0->sub = 0; if (((PitcherAnim *)arg0)->unk29) { arg0->step = 1; arg0->sub = 0; } break;
+    case 19: arg0->step = 11; arg0->sub = 0; if (((PitcherAnim *)arg0)->unk29) { arg0->step = 1; arg0->sub = 0; } break;
+    case 20: arg0->step = 11; arg0->sub = 0; if (((PitcherAnim *)arg0)->unk29) { arg0->step = 1; arg0->sub = 0; } break;
     case 21: arg0->step = 12; arg0->sub = 0; break;
     case 22: arg0->step = 12; arg0->sub = 0; break;
     case 23: arg0->step = 12; arg0->sub = 0; break;
-    case 24: if (arg0->skip) { arg0->step = 12; arg0->sub = 0; } break;
+    case 24: if (((PitcherAnim *)arg0)->unk29) { arg0->step = 12; arg0->sub = 0; } break;
     case 25: arg0->step = 5; arg0->sub = 0; break;
     case 26: arg0->step = 5; arg0->sub = 0; break;
     case 27: arg0->step = 13; arg0->sub = 0; break;
@@ -825,19 +827,19 @@ s32 PitcherAnim_Start(struct Req139570 *arg0, s32 arg1) {
     case 31: arg0->step = 14; arg0->sub = 0; break;
     case 32: arg0->step = 14; arg0->sub = 0; break;
     case 33: arg0->step = 15; arg0->sub = 0; break;
-    case 34: arg0->step = 16; arg0->sub = 0; if (arg0->skip) { arg0->step = 1; arg0->sub = 0; } break;
+    case 34: arg0->step = 16; arg0->sub = 0; if (((PitcherAnim *)arg0)->unk29) { arg0->step = 1; arg0->sub = 0; } break;
     case 35:
-        if (!PitchingForm_GetMotion(arg0->form, 0x3F) || !PitchingForm_GetMotion(arg0->form, 0x40)) return 0;
+        if (!PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x3F) || !PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x40)) return 0;
         arg0->step = 17; arg0->sub = 0;
         break;
     }
-    arg0->nextMotion = arg1;
+    ((PitcherAnim *)arg0)->unk18 = arg1;
     return 1;
 }
 
 /* Tells which motion the pitcher is doing. */
 s32 PitcherAnim_GetMotion(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((PitcherAnim *)arg0)->unk14;
 }
 
 #pragma cplusplus on
@@ -869,7 +871,7 @@ void PitcherAnim_Update(Unk139A00 *arg0) {
     fn = (SeqStep *)lbl_1_data_1C658 + v;
     arg0->ptr[arg0->index] = lbl_1_data_1C658;
     arg0->mode[arg0->index] = 2;
-    SeqStep_call((void *)arg0->owner, fn);
+    SeqStep_call((void *)(s32)((PitcherAnim *)arg0)->unk2C, fn);
     arg0->cnt[arg0->index] = -1;
     arg0->ptr[arg0->index] = 0;
     arg0->mode[arg0->index] = -1;
@@ -880,30 +882,30 @@ void PitcherAnim_Update(Unk139A00 *arg0) {
 #pragma dont_inline on
 /* Ties the pitcher's motions to his model and to one of the windups of his form. */
 void PitcherAnim_SetModel(void *arg0, void *arg1, void *arg2) {
-    M2C_FIELD(arg0, void **, 0xC) = arg1;
-    M2C_FIELD(arg0, void **, 0x10) = arg2;
-    Anim_SetMoverControl(arg0, (s32)((u8 *)arg1 + 0x250));
+    ((PitcherAnim *)arg0)->unkC = arg1;
+    ((PitcherAnim *)arg0)->unk10 = arg2;
+    Anim_SetMoverControl(arg0, (s32)((u8 *)&((PlatePitcherModel *)arg1)->model.model.model.anim));
 }
 #pragma dont_inline reset
 
 /* Tells the pitcher's motion to pitch from the stretch, without windup. */
 void PitcherAnim_SetFromStretch(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x28) = arg1;
+    ((PitcherAnim *)arg0)->unk28 = arg1;
 }
 
 /* Tells whether the pitcher throws from the set position. */
 u8 PitcherAnim_IsFromStretch(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x28);
+    return ((PitcherAnim *)arg0)->unk28;
 }
 
 /* Tells which pitching form the pitcher has. */
 void PitcherAnim_GetForm(void *arg0) {
-    PitchingForm_GetNumber(M2C_FIELD(arg0, void **, 0x10));
+    PitchingForm_GetNumber(((PitcherAnim *)arg0)->unk10);
 }
 
 /* Sets how fast the pitcher's delivery runs up to the release. */
 void PitcherAnim_SetDeliveryRate(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0x24) = arg1;
+    ((PitcherAnim *)arg0)->unk24 = arg1;
 }
 
 /* First step of the pitcher's motions: goes straight to the next one. */
@@ -1081,26 +1083,26 @@ static inline void Set13A1A0(S13A1A0 *self, s32 v) {
 }
 /* Puts the pitcher still in his waiting pose, or goes straight to the pitch if it has been asked for. */
 extern "C" void PitcherAnim_StartPitchWait(S13A1A0 *self) {
-    self->motion = 0;
-    if (self->nextMotion == 0) self->nextMotion = -1;
-    if (self->nextMotion == 1) {
-        if (self->fromStretch) {
+    ((PitcherAnim *)self)->unk14 = 0;
+    if (((PitcherAnim *)self)->unk18 == 0) ((PitcherAnim *)self)->unk18 = -1;
+    if (((PitcherAnim *)self)->unk18 == 1) {
+        if (((PitcherAnim *)self)->unk28) {
             Set13A1A0(self, 2);
-            (self->owner->*(self->tbl[self->idx]->b))();
+            ((T13A1A0 *)((PitcherAnim *)self)->unk2C->*(self->tbl[self->idx]->b))();
         } else {
             Set13A1A0(self, 1);
-            (self->owner->*(self->tbl[self->idx]->a))();
+            ((T13A1A0 *)((PitcherAnim *)self)->unk2C->*(self->tbl[self->idx]->a))();
         }
     } else {
-        if (self->fromStretch) {
-            s32 r = PitchingForm_GetMotion(self->form, 0x1b);
-            Anim_StartMotion(self->anim, PitchingForm_GetFile(self->form), r, 0, 2);
-            PlateModel_NoteMotion(self->model, 1, 0x1b, 0, 2);
+        if (((PitcherAnim *)self)->unk28) {
+            s32 r = PitchingForm_GetMotion(((PitcherAnim *)self)->unk10, 0x1b);
+            Anim_StartMotion(((PitcherAnim *)self)->unk4, PitchingForm_GetFile(((PitcherAnim *)self)->unk10), r, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)self)->unkC, 1, 0x1b, 0, 2);
             Set13A1A0(self, 2);
         } else {
-            s32 r = PitchingForm_GetMotion(self->form, 0);
-            Anim_StartMotion(self->anim, PitchingForm_GetFile(self->form), r, 0, 2);
-            PlateModel_NoteMotion(self->model, 1, 0, 0, 2);
+            s32 r = PitchingForm_GetMotion(((PitcherAnim *)self)->unk10, 0);
+            Anim_StartMotion(((PitcherAnim *)self)->unk4, PitchingForm_GetFile(((PitcherAnim *)self)->unk10), r, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)self)->unkC, 1, 0, 0, 2);
             Set13A1A0(self, 1);
         }
     }
@@ -1113,13 +1115,13 @@ extern "C" void PitcherAnim_StartPitchWait(S13A1A0 *self) {
 void PitcherAnim_HoldWindup(Seq14252C *arg0) {
     s32 i;
     s32 a;
-    switch (arg0->nextMotion) {
+    switch (((PitcherAnim *)arg0)->unk18) {
     case 1:
-        a = PitchingForm_GetMotion(arg0->form, 0);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 0, 0, 2);
-        arg0->motion = arg0->nextMotion;
-        arg0->nextMotion = -1;
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0, 0, 2);
+        ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+        ((PitcherAnim *)arg0)->unk18 = -1;
         arg0->count[arg0->index] = 3;
         for (i = arg0->index + 1; i < 3; i++) {
             arg0->count[i] = 0;
@@ -1128,8 +1130,8 @@ void PitcherAnim_HoldWindup(Seq14252C *arg0) {
     case 3: case 4: case 5: case 6:
     case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20:
     case 34:
-        if (*((u8 *)arg0 + 0x29) != 0) {
-            arg0->motion = 1;
+        if (((PitcherAnim *)arg0)->unk29 != 0) {
+            ((PitcherAnim *)arg0)->unk14 = 1;
             arg0->count[arg0->index] = 3;
             for (i = arg0->index + 1; i < 3; i++) {
                 arg0->count[i] = 0;
@@ -1143,13 +1145,13 @@ void PitcherAnim_HoldWindup(Seq14252C *arg0) {
 void PitcherAnim_HoldSet(Seq14252C *arg0) {
     s32 i;
     s32 a;
-    switch (arg0->nextMotion) {
+    switch (((PitcherAnim *)arg0)->unk18) {
     case 1:
-        a = PitchingForm_GetMotion(arg0->form, 0x1B);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 0x1B, 0, 2);
-        arg0->motion = arg0->nextMotion;
-        arg0->nextMotion = -1;
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x1B);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x1B, 0, 2);
+        ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+        ((PitcherAnim *)arg0)->unk18 = -1;
         arg0->count[arg0->index] = 3;
         for (i = arg0->index + 1; i < 3; i++) {
             arg0->count[i] = 0;
@@ -1168,8 +1170,8 @@ void PitcherAnim_HoldSet(Seq14252C *arg0) {
     case 0x13:
     case 0x14:
     case 0x22:
-        if (*((u8 *)arg0 + 0x29) != 0) {
-            arg0->motion = 1;
+        if (((PitcherAnim *)arg0)->unk29 != 0) {
+            ((PitcherAnim *)arg0)->unk14 = 1;
             arg0->count[arg0->index] = 3;
             for (i = arg0->index + 1; i < 3; i++) {
                 arg0->count[i] = 0;
@@ -1183,17 +1185,17 @@ void PitcherAnim_HoldSet(Seq14252C *arg0) {
 void PitcherAnim_UpdateWindup(Seq14252C *arg0) {
     s32 i;
     s32 a;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
-        if (*((u8 *)arg0 + 0x28) != 0) {
-            a = PitchingForm_GetMotion(arg0->form, 0x1C);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x1C, 0, 2);
+    if (Anim_Advance(((PitcherAnim *)arg0)->unk4, 0, 0, 2, kPitcherInitialScale)) {
+        if (((PitcherAnim *)arg0)->unk28 != 0) {
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x1C);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x1C, 0, 2);
         } else {
-            a = PitchingForm_GetMotion(arg0->form, 1);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 1, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 1);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 1, 0, 2);
         }
-        arg0->motion = 2;
+        ((PitcherAnim *)arg0)->unk14 = 2;
         arg0->count[arg0->index] = 4;
         for (i = arg0->index + 1; i < 3; i++) {
             arg0->count[i] = 0;
@@ -1205,7 +1207,7 @@ void PitcherAnim_UpdateWindup(Seq14252C *arg0) {
 /* Plays the pitcher's motion from the leg lift to the release. */
 extern "C" void PitcherAnim_UpdateDelivery(Counter13AFD8 *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, arg0->deliveryRate)) {
+    if (Anim_Advance(((PitcherAnim *)arg0)->unk4, 0, 0, 2, ((PitcherAnim *)arg0)->unk24)) {
         arg0->count[arg0->index] = 5;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -1218,51 +1220,51 @@ typedef struct S13B140 { u8 pad0[4]; void *anim; u8 pad1[4]; void *model; void *
 void PitcherAnim_HoldDeliveryEnd(void *arg) {
     S13B140 *o = (S13B140 *)arg;
     s32 i;
-    switch (o->nextMotion) {
+    switch (((PitcherAnim *)o)->unk18) {
     case 3:
-        if (o->fromStretch) {
-            Anim_StartMotion(o->anim, PitchingForm_GetFile(o->form), PitchingForm_GetMotion(o->form, 0x1d), 0, 2);
-            PlateModel_NoteMotion(o->model, 1, 0x1d, 0, 2);
+        if (((PitcherAnim *)o)->unk28) {
+            Anim_StartMotion(((PitcherAnim *)o)->unk4, PitchingForm_GetFile(((PitcherAnim *)o)->unk10), PitchingForm_GetMotion(((PitcherAnim *)o)->unk10, 0x1d), 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)o)->unkC, 1, 0x1d, 0, 2);
         } else {
-            Anim_StartMotion(o->anim, PitchingForm_GetFile(o->form), PitchingForm_GetMotion(o->form, 2), 0, 2);
-            PlateModel_NoteMotion(o->model, 1, 2, 0, 2);
+            Anim_StartMotion(((PitcherAnim *)o)->unk4, PitchingForm_GetFile(((PitcherAnim *)o)->unk10), PitchingForm_GetMotion(((PitcherAnim *)o)->unk10, 2), 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)o)->unkC, 1, 2, 0, 2);
         }
-        o->motion = o->nextMotion;
-        o->nextMotion = -1;
+        ((PitcherAnim *)o)->unk14 = ((PitcherAnim *)o)->unk18;
+        ((PitcherAnim *)o)->unk18 = -1;
         i = o->x3c;
         o->x30[i] = 6;
         for (i = o->x3c + 1; i < 3; i++) o->x30[i] = 0;
         break;
     case 4:
-        if (o->x29) {
+        if (((PitcherAnim *)o)->unk29) {
             i = o->x3c - 1;
             o->x30[i] = 2;
             for (i = o->x3c; i < 3; i++) o->x30[i] = 0;
         }
         break;
     case 5:
-        if (o->x29) {
+        if (((PitcherAnim *)o)->unk29) {
             i = o->x3c - 1;
             o->x30[i] = 3;
             for (i = o->x3c; i < 3; i++) o->x30[i] = 0;
         }
         break;
     case 6:
-        if (o->x29) {
+        if (((PitcherAnim *)o)->unk29) {
             i = o->x3c - 1;
             o->x30[i] = 4;
             for (i = o->x3c; i < 3; i++) o->x30[i] = 0;
         }
         break;
     case 0xd: case 0xe: case 0xf: case 0x10: case 0x11: case 0x12: case 0x13: case 0x14:
-        if (o->x29) {
+        if (((PitcherAnim *)o)->unk29) {
             i = o->x3c - 1;
             o->x30[i] = 0xb;
             for (i = o->x3c; i < 3; i++) o->x30[i] = 0;
         }
         break;
     case 0x22:
-        if (o->x29) {
+        if (((PitcherAnim *)o)->unk29) {
             i = o->x3c - 1;
             o->x30[i] = 0x10;
             for (i = o->x3c; i < 3; i++) o->x30[i] = 0;
@@ -1332,17 +1334,17 @@ extern "C" void PitcherAnim_RunCloseBall(StepRun *arg0) {
 void PitcherAnim_StartCloseBall(Seq14252C *arg0) {
     s32 i;
     s32 a;
-    if (*((u8 *)arg0 + 0x28) != 0) {
-        a = PitchingForm_GetMotion(arg0->form, 0x1E);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 0x1E, 0, 2);
+    if (((PitcherAnim *)arg0)->unk28 != 0) {
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x1E);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x1E, 0, 2);
     } else {
-        a = PitchingForm_GetMotion(arg0->form, 3);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 3, 0, 2);
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 3);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 3, 0, 2);
     }
-    arg0->motion = arg0->nextMotion;
-    arg0->nextMotion = -1;
+    ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+    ((PitcherAnim *)arg0)->unk18 = -1;
     arg0->count[arg0->index]++;
     for (i = arg0->index + 1; i < 3; i++) {
         arg0->count[i] = 0;
@@ -1410,17 +1412,17 @@ extern "C" void PitcherAnim_RunStrikeoutJoy(StepRun *arg0) {
 void PitcherAnim_StartStrikeoutJoy(Seq14252C *arg0) {
     s32 i;
     s32 a;
-    if (*((u8 *)arg0 + 0x28) != 0) {
-        a = PitchingForm_GetMotion(arg0->form, 0x1F);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 0x1F, 0, 2);
+    if (((PitcherAnim *)arg0)->unk28 != 0) {
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x1F);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x1F, 0, 2);
     } else {
-        a = PitchingForm_GetMotion(arg0->form, 4);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 4, 0, 2);
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 4);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 4, 0, 2);
     }
-    arg0->motion = arg0->nextMotion;
-    arg0->nextMotion = -1;
+    ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+    ((PitcherAnim *)arg0)->unk18 = -1;
     arg0->count[arg0->index]++;
     for (i = arg0->index + 1; i < 3; i++) {
         arg0->count[i] = 0;
@@ -1487,17 +1489,17 @@ extern "C" void PitcherAnim_RunBigStrikeoutJoy(StepRun *arg0) {
 void PitcherAnim_StartBigStrikeoutJoy(Seq14252C *arg0) {
     s32 i;
     s32 a;
-    if (*((u8 *)arg0 + 0x28) != 0) {
-        a = PitchingForm_GetMotion(arg0->form, 0x20);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 0x20, 0, 2);
+    if (((PitcherAnim *)arg0)->unk28 != 0) {
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x20);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x20, 0, 2);
     } else {
-        a = PitchingForm_GetMotion(arg0->form, 5);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 5, 0, 2);
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 5);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 5, 0, 2);
     }
-    arg0->motion = arg0->nextMotion;
-    arg0->nextMotion = -1;
+    ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+    ((PitcherAnim *)arg0)->unk18 = -1;
     arg0->count[arg0->index]++;
     for (i = arg0->index + 1; i < 3; i++) {
         arg0->count[i] = 0;
@@ -1580,21 +1582,21 @@ typedef struct S13CAF4 {
     u8 p3[0x30 - 0x29]; s32 x30[3]; s32 x3c;
 } S13CAF4;
 static inline void Play13CAF4(S13CAF4 *self, s32 id) {
-    s32 a = ((s32 (*)(void *, s32))PitchingForm_GetMotion)(self->form, id);
-    ((void (*)(void *, s32, s32, s32, s32))Anim_StartMotion)(self->anim, ((s32 (*)(void *))PitchingForm_GetFile)(self->form), a, 0, 2);
-    ((void (*)(void *, s32, s32, s32, s32))PlateModel_NoteMotion)(self->model, 1, id, 0, 2);
+    s32 a = ((s32 (*)(void *, s32))PitchingForm_GetMotion)(((PitcherAnim *)self)->unk10, id);
+    ((void (*)(void *, s32, s32, s32, s32))Anim_StartMotion)(((PitcherAnim *)self)->unk4, ((s32 (*)(void *))PitchingForm_GetFile)(((PitcherAnim *)self)->unk10), a, 0, 2);
+    ((void (*)(void *, s32, s32, s32, s32))PlateModel_NoteMotion)(((PitcherAnim *)self)->unkC, 1, id, 0, 2);
 }
 static inline void Set13CAF4(S13CAF4 *self, s32 state) {
     s32 i;
-    self->motion = self->nextMotion;
-    self->nextMotion = -1;
+    ((PitcherAnim *)self)->unk14 = ((PitcherAnim *)self)->unk18;
+    ((PitcherAnim *)self)->unk18 = -1;
     self->x30[self->x3c] = state;
     for (i = self->x3c + 1; i < 3; i++) self->x30[i] = 0;
 }
 /* Starts the shake of the head that suits the pitcher's state: calm, under pressure or exhausted. */
 void PitcherAnim_StartStepOff(S13CAF4 *self) {
-    if (self->fromStretch) {
-        switch (self->nextMotion) {
+    if (((PitcherAnim *)self)->unk28) {
+        switch (((PitcherAnim *)self)->unk18) {
         case 7:
             Play13CAF4(self, 0x21);
             Set13CAF4(self, 2);
@@ -1609,10 +1611,10 @@ void PitcherAnim_StartStepOff(S13CAF4 *self) {
             break;
         }
     } else {
-        if (self->nextMotion == 0x1a && !((s32 (*)(void *, s32))PitchingForm_GetMotion)(self->form, 0x19) && !(((s32 (*)(void *))fn_1_1824B8)(self->form) & 0xf)) {
-            self->nextMotion = 0x19;
+        if (((PitcherAnim *)self)->unk18 == 0x1a && !((s32 (*)(void *, s32))PitchingForm_GetMotion)(((PitcherAnim *)self)->unk10, 0x19) && !(((s32 (*)(void *))fn_1_1824B8)(((PitcherAnim *)self)->unk10) & 0xf)) {
+            ((PitcherAnim *)self)->unk18 = 0x19;
         }
-        switch (self->nextMotion) {
+        switch (((PitcherAnim *)self)->unk18) {
         case 7:
             Play13CAF4(self, 6);
             Set13CAF4(self, 1);
@@ -1622,7 +1624,7 @@ void PitcherAnim_StartStepOff(S13CAF4 *self) {
             Set13CAF4(self, 3);
             break;
         case 0x1a:
-            if (((s32 (*)(void *, s32))PitchingForm_GetMotion)(self->form, 0x19)) {
+            if (((s32 (*)(void *, s32))PitchingForm_GetMotion)(((PitcherAnim *)self)->unk10, 0x19)) {
                 Play13CAF4(self, 0x19);
             } else {
                 Play13CAF4(self, 0x3b);
@@ -1744,17 +1746,17 @@ extern "C" void PitcherAnim_RunRosinBag(StepRun *arg0) {
 void PitcherAnim_StartRosinBag(Seq14252C *arg0) {
     s32 i;
     s32 a;
-    if (*((u8 *)arg0 + 0x28) != 0) {
-        a = PitchingForm_GetMotion(arg0->form, 0x22);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 0x22, 0, 2);
+    if (((PitcherAnim *)arg0)->unk28 != 0) {
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x22);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x22, 0, 2);
     } else {
-        a = PitchingForm_GetMotion(arg0->form, 7);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 7, 0, 2);
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 7);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 7, 0, 2);
     }
-    arg0->motion = arg0->nextMotion;
-    arg0->nextMotion = -1;
+    ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+    ((PitcherAnim *)arg0)->unk18 = -1;
     arg0->count[arg0->index]++;
     for (i = arg0->index + 1; i < 3; i++) {
         arg0->count[i] = 0;
@@ -1828,17 +1830,17 @@ extern "C" void PitcherAnim_RunRegret(StepRun *arg0) {
 void PitcherAnim_StartRegret(Seq14252C *arg0) {
     s32 i;
     s32 a;
-    if (*((u8 *)arg0 + 0x28) != 0) {
-        a = PitchingForm_GetMotion(arg0->form, 0x23);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 0x23, 0, 2);
+    if (((PitcherAnim *)arg0)->unk28 != 0) {
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x23);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x23, 0, 2);
     } else {
-        a = PitchingForm_GetMotion(arg0->form, 8);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 8, 0, 2);
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 8);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 8, 0, 2);
     }
-    arg0->motion = arg0->nextMotion;
-    arg0->nextMotion = -1;
+    ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+    ((PitcherAnim *)arg0)->unk18 = -1;
     arg0->count[arg0->index]++;
     for (i = arg0->index + 1; i < 3; i++) {
         arg0->count[i] = 0;
@@ -1913,17 +1915,17 @@ extern "C" void PitcherAnim_RunFidget(StepRun *arg0) {
 void PitcherAnim_StartFidget(Seq14252C *arg0) {
     s32 i;
     s32 a;
-    if (*((u8 *)arg0 + 0x28) != 0) {
-        a = PitchingForm_GetMotion(arg0->form, 0x24);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 0x24, 0, 2);
+    if (((PitcherAnim *)arg0)->unk28 != 0) {
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x24);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x24, 0, 2);
     } else {
-        a = PitchingForm_GetMotion(arg0->form, 9);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 9, 0, 2);
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 9);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 9, 0, 2);
     }
-    arg0->motion = arg0->nextMotion;
-    arg0->nextMotion = -1;
+    ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+    ((PitcherAnim *)arg0)->unk18 = -1;
     arg0->count[arg0->index]++;
     for (i = arg0->index + 1; i < 3; i++) {
         arg0->count[i] = 0;
@@ -1991,17 +1993,17 @@ extern "C" void PitcherAnim_RunAnger(StepRun *arg0) {
 void PitcherAnim_StartAnger(Seq14252C *arg0) {
     s32 i;
     s32 a;
-    if (*((u8 *)arg0 + 0x28) != 0) {
-        a = PitchingForm_GetMotion(arg0->form, 0x25);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 0x25, 0, 2);
+    if (((PitcherAnim *)arg0)->unk28 != 0) {
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x25);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x25, 0, 2);
     } else {
-        a = PitchingForm_GetMotion(arg0->form, 0xA);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 0xA, 0, 2);
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0xA);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0xA, 0, 2);
     }
-    arg0->motion = arg0->nextMotion;
-    arg0->nextMotion = -1;
+    ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+    ((PitcherAnim *)arg0)->unk18 = -1;
     arg0->count[arg0->index]++;
     for (i = arg0->index + 1; i < 3; i++) {
         arg0->count[i] = 0;
@@ -2068,17 +2070,17 @@ extern "C" void PitcherAnim_RunTired(StepRun *arg0) {
 void PitcherAnim_StartTired(Seq14252C *arg0) {
     s32 i;
     s32 a;
-    if (*((u8 *)arg0 + 0x28) != 0) {
-        a = PitchingForm_GetMotion(arg0->form, 0x26);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 0x26, 0, 2);
+    if (((PitcherAnim *)arg0)->unk28 != 0) {
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x26);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x26, 0, 2);
     } else {
-        a = PitchingForm_GetMotion(arg0->form, 0xB);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 0xB, 0, 2);
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0xB);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0xB, 0, 2);
     }
-    arg0->motion = arg0->nextMotion;
-    arg0->nextMotion = -1;
+    ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+    ((PitcherAnim *)arg0)->unk18 = -1;
     arg0->count[arg0->index]++;
     for (i = arg0->index + 1; i < 3; i++) {
         arg0->count[i] = 0;
@@ -2087,7 +2089,7 @@ void PitcherAnim_StartTired(Seq14252C *arg0) {
 
 /* Keeps the waiting pose of an exhausted pitcher going round. */
 void PitcherAnim_LoopTired(void *arg0) {
-    Anim_Advance(((void **)arg0)[1], 1, 0, 2, kPitcherInitialScale);
+    Anim_Advance(((PitcherAnim *)arg0)->unk4, 1, 0, 2, kPitcherInitialScale);
 }
 
 /* Step after the last one of the tired steps: does nothing, the last clip stays as it ended. */
@@ -2140,94 +2142,94 @@ struct Play_13F450 { s32 vt; void *anim; s32 mirrored; void *model; void *form; 
 void PitcherAnim_StartWatchHit(struct Play_13F450 *arg0) {
     s32 i;
     s32 a;
-    if (arg0->fromStretch) {
-        switch (arg0->nextMotion) {
+    if (((PitcherAnim *)arg0)->unk28) {
+        switch (((PitcherAnim *)arg0)->unk18) {
         case 13:
-            a = PitchingForm_GetMotion(arg0->form, 0x27);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x27, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x27);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x27, 0, 2);
             break;
         case 14:
-            a = PitchingForm_GetMotion(arg0->form, 0x28);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x28, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x28);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x28, 0, 2);
             break;
         case 15:
-            a = PitchingForm_GetMotion(arg0->form, 0x29);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x29, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x29);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x29, 0, 2);
             break;
         case 16:
-            a = PitchingForm_GetMotion(arg0->form, 0x2A);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x2A, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x2A);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x2A, 0, 2);
             break;
         case 17:
-            a = PitchingForm_GetMotion(arg0->form, 0x2B);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x2B, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x2B);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x2B, 0, 2);
             break;
         case 18:
-            a = PitchingForm_GetMotion(arg0->form, 0x2C);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x2C, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x2C);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x2C, 0, 2);
             break;
         case 19:
-            a = PitchingForm_GetMotion(arg0->form, 0x2D);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x2D, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x2D);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x2D, 0, 2);
             break;
         case 20:
-            a = PitchingForm_GetMotion(arg0->form, 0x2E);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x2E, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x2E);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x2E, 0, 2);
             break;
         }
     } else {
-        switch (arg0->nextMotion) {
+        switch (((PitcherAnim *)arg0)->unk18) {
         case 13:
-            a = PitchingForm_GetMotion(arg0->form, 0xC);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0xC, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0xC);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0xC, 0, 2);
             break;
         case 14:
-            a = PitchingForm_GetMotion(arg0->form, 0xD);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0xD, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0xD);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0xD, 0, 2);
             break;
         case 15:
-            a = PitchingForm_GetMotion(arg0->form, 0xE);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0xE, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0xE);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0xE, 0, 2);
             break;
         case 16:
-            a = PitchingForm_GetMotion(arg0->form, 0xF);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0xF, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0xF);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0xF, 0, 2);
             break;
         case 17:
-            a = PitchingForm_GetMotion(arg0->form, 0x10);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x10, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x10);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x10, 0, 2);
             break;
         case 18:
-            a = PitchingForm_GetMotion(arg0->form, 0x11);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x11, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x11);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x11, 0, 2);
             break;
         case 19:
-            a = PitchingForm_GetMotion(arg0->form, 0x12);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x12, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x12);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x12, 0, 2);
             break;
         case 20:
-            a = PitchingForm_GetMotion(arg0->form, 0x13);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x13, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x13);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x13, 0, 2);
             break;
         }
     }
-    arg0->motion = arg0->nextMotion;
+    ((PitcherAnim *)arg0)->unk14 = arg0->nextMotion;
     arg0->nextMotion = -1;
     arg0->count[arg0->index]++;
     for (i = arg0->index + 1; i < 3; i++) {
@@ -2330,28 +2332,28 @@ extern "C" void PitcherAnim_RunPressure(StepRun *arg0) {
 void PitcherAnim_StartPressure(Seq1418F4 *arg0) {
     s32 i;
     s32 a;
-    if (arg0->pad1C[12]) {
-        if (arg0->nextMotion == 0x15 || arg0->nextMotion == 0x19) {
+    if (((PitcherAnim *)arg0)->unk28) {
+        if (((PitcherAnim *)arg0)->unk18 == 0x15 || ((PitcherAnim *)arg0)->unk18 == 0x19) {
             goto altStart;
         }
-        if (arg0->nextMotion == 0x16) {
+        if (((PitcherAnim *)arg0)->unk18 == 0x16) {
             goto altNext;
         }
-        if (arg0->nextMotion == 0x17) {
+        if (((PitcherAnim *)arg0)->unk18 == 0x17) {
             goto altFinish;
         }
-        if (arg0->nextMotion == 0x18 || arg0->nextMotion == 0x1A) {
+        if (((PitcherAnim *)arg0)->unk18 == 0x18 || ((PitcherAnim *)arg0)->unk18 == 0x1A) {
             goto altReverse;
         }
         return;
 altStart:
         {
-            a = PitchingForm_GetMotion(arg0->form, 0x36);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x36, 0, 2);
-            arg0->motion = 0x15;
-            if (arg0->nextMotion == 0x15) {
-                arg0->nextMotion = -1;
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x36);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x36, 0, 2);
+            ((PitcherAnim *)arg0)->unk14 = 0x15;
+            if (((PitcherAnim *)arg0)->unk18 == 0x15) {
+                ((PitcherAnim *)arg0)->unk18 = -1;
             }
             arg0->count[arg0->index] = 2;
             for (i = arg0->index + 1; i < 3; i++) {
@@ -2361,11 +2363,11 @@ altStart:
         }
 altNext:
         {
-            a = PitchingForm_GetMotion(arg0->form, 0x37);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x37, 0, 2);
-            arg0->motion = arg0->nextMotion;
-            arg0->nextMotion = -1;
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x37);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x37, 0, 2);
+            ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+            ((PitcherAnim *)arg0)->unk18 = -1;
             arg0->count[arg0->index] = 4;
             for (i = arg0->index + 1; i < 3; i++) {
                 arg0->count[i] = 0;
@@ -2374,58 +2376,58 @@ altNext:
         }
 altFinish:
         {
-            if (arg0->motion == 0x1A) {
-                a = PitchingForm_GetMotion(arg0->form, 0x38);
-                Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-                PlateModel_NoteMotion(arg0->model, 1, 0x38, 0, 2);
+            if (((PitcherAnim *)arg0)->unk14 == 0x1A) {
+                a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x38);
+                Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+                PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x38, 0, 2);
                 arg0->count[arg0->index] = 8;
                 for (i = arg0->index + 1; i < 3; i++) {
                     arg0->count[i] = 0;
                 }
-            } else if (PitchingForm_GetMotion(arg0->form, 0x39)) {
-                a = PitchingForm_GetMotion(arg0->form, 0x39);
-                Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-                PlateModel_NoteMotion(arg0->model, 1, 0x39, 0, 2);
-                Anim_SetFrame(arg0->anim, 0, 2, (f32)(u32)Anim_GetLength(arg0->anim, 0, 2) - kPitcherInitialScale);
+            } else if (PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x39)) {
+                a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x39);
+                Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+                PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x39, 0, 2);
+                Anim_SetFrame(((PitcherAnim *)arg0)->unk4, 0, 2, (f32)(u32)Anim_GetLength(((PitcherAnim *)arg0)->unk4, 0, 2) - kPitcherInitialScale);
                 arg0->count[arg0->index] = 7;
                 for (i = arg0->index + 1; i < 3; i++) {
                     arg0->count[i] = 0;
                 }
             } else {
-                a = PitchingForm_GetMotion(arg0->form, 0x38);
-                Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-                PlateModel_NoteMotion(arg0->model, 1, 0x38, 0, 2);
+                a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x38);
+                Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+                PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x38, 0, 2);
                 arg0->count[arg0->index] = 8;
                 for (i = arg0->index + 1; i < 3; i++) {
                     arg0->count[i] = 0;
                 }
             }
-            arg0->motion = arg0->nextMotion;
-            arg0->nextMotion = -1;
+            ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+            ((PitcherAnim *)arg0)->unk18 = -1;
             return;
         }
 altReverse:
         {
-            if (PitchingForm_GetMotion(arg0->form, 0x39)) {
-                a = PitchingForm_GetMotion(arg0->form, 0x39);
-                Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-                PlateModel_NoteMotion(arg0->model, 1, 0x39, 0, 2);
-                Anim_SetFrame(arg0->anim, 0, 2, (f32)(u32)Anim_GetLength(arg0->anim, 0, 2) - kPitcherInitialScale);
-                arg0->motion = 0x17;
-                if (arg0->nextMotion == 0x17) {
-                    arg0->nextMotion = -1;
+            if (PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x39)) {
+                a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x39);
+                Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+                PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x39, 0, 2);
+                Anim_SetFrame(((PitcherAnim *)arg0)->unk4, 0, 2, (f32)(u32)Anim_GetLength(((PitcherAnim *)arg0)->unk4, 0, 2) - kPitcherInitialScale);
+                ((PitcherAnim *)arg0)->unk14 = 0x17;
+                if (((PitcherAnim *)arg0)->unk18 == 0x17) {
+                    ((PitcherAnim *)arg0)->unk18 = -1;
                 }
                 arg0->count[arg0->index] = 7;
                 for (i = arg0->index + 1; i < 3; i++) {
                     arg0->count[i] = 0;
                 }
             } else {
-                a = PitchingForm_GetMotion(arg0->form, 0x38);
-                Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-                PlateModel_NoteMotion(arg0->model, 1, 0x38, 0, 2);
-                arg0->motion = 0x17;
-                if (arg0->nextMotion == 0x17) {
-                    arg0->nextMotion = -1;
+                a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x38);
+                Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+                PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x38, 0, 2);
+                ((PitcherAnim *)arg0)->unk14 = 0x17;
+                if (((PitcherAnim *)arg0)->unk18 == 0x17) {
+                    ((PitcherAnim *)arg0)->unk18 = -1;
                 }
                 arg0->count[arg0->index] = 8;
                 for (i = arg0->index + 1; i < 3; i++) {
@@ -2434,27 +2436,27 @@ altReverse:
             }
         }
     } else {
-        if (arg0->nextMotion == 0x15 || arg0->nextMotion == 0x19) {
+        if (((PitcherAnim *)arg0)->unk18 == 0x15 || ((PitcherAnim *)arg0)->unk18 == 0x19) {
             goto baseStart;
         }
-        if (arg0->nextMotion == 0x16) {
+        if (((PitcherAnim *)arg0)->unk18 == 0x16) {
             goto baseNext;
         }
-        if (arg0->nextMotion == 0x17) {
+        if (((PitcherAnim *)arg0)->unk18 == 0x17) {
             goto baseFinish;
         }
-        if (arg0->nextMotion == 0x18 || arg0->nextMotion == 0x1A) {
+        if (((PitcherAnim *)arg0)->unk18 == 0x18 || ((PitcherAnim *)arg0)->unk18 == 0x1A) {
             goto baseReverse;
         }
         return;
 baseStart:
         {
-            a = PitchingForm_GetMotion(arg0->form, 0x14);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x14, 0, 2);
-            arg0->motion = 0x15;
-            if (arg0->nextMotion == 0x15) {
-                arg0->nextMotion = -1;
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x14);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x14, 0, 2);
+            ((PitcherAnim *)arg0)->unk14 = 0x15;
+            if (((PitcherAnim *)arg0)->unk18 == 0x15) {
+                ((PitcherAnim *)arg0)->unk18 = -1;
             }
             arg0->count[arg0->index] = 1;
             for (i = arg0->index + 1; i < 3; i++) {
@@ -2464,11 +2466,11 @@ baseStart:
         }
 baseNext:
         {
-            a = PitchingForm_GetMotion(arg0->form, 0x15);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x15, 0, 2);
-            arg0->motion = arg0->nextMotion;
-            arg0->nextMotion = -1;
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x15);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x15, 0, 2);
+            ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+            ((PitcherAnim *)arg0)->unk18 = -1;
             arg0->count[arg0->index] = 3;
             for (i = arg0->index + 1; i < 3; i++) {
                 arg0->count[i] = 0;
@@ -2477,58 +2479,58 @@ baseNext:
         }
 baseFinish:
         {
-            if (arg0->motion == 0x1A) {
-                a = PitchingForm_GetMotion(arg0->form, 0x16);
-                Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-                PlateModel_NoteMotion(arg0->model, 1, 0x16, 0, 2);
+            if (((PitcherAnim *)arg0)->unk14 == 0x1A) {
+                a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x16);
+                Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+                PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x16, 0, 2);
                 arg0->count[arg0->index] = 6;
                 for (i = arg0->index + 1; i < 3; i++) {
                     arg0->count[i] = 0;
                 }
-            } else if (PitchingForm_GetMotion(arg0->form, 0x17)) {
-                a = PitchingForm_GetMotion(arg0->form, 0x17);
-                Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-                PlateModel_NoteMotion(arg0->model, 1, 0x17, 0, 2);
-                Anim_SetFrame(arg0->anim, 0, 2, (f32)(u32)Anim_GetLength(arg0->anim, 0, 2) - kPitcherInitialScale);
+            } else if (PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x17)) {
+                a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x17);
+                Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+                PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x17, 0, 2);
+                Anim_SetFrame(((PitcherAnim *)arg0)->unk4, 0, 2, (f32)(u32)Anim_GetLength(((PitcherAnim *)arg0)->unk4, 0, 2) - kPitcherInitialScale);
                 arg0->count[arg0->index] = 5;
                 for (i = arg0->index + 1; i < 3; i++) {
                     arg0->count[i] = 0;
                 }
             } else {
-                a = PitchingForm_GetMotion(arg0->form, 0x16);
-                Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-                PlateModel_NoteMotion(arg0->model, 1, 0x16, 0, 2);
+                a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x16);
+                Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+                PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x16, 0, 2);
                 arg0->count[arg0->index] = 6;
                 for (i = arg0->index + 1; i < 3; i++) {
                     arg0->count[i] = 0;
                 }
             }
-            arg0->motion = arg0->nextMotion;
-            arg0->nextMotion = -1;
+            ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+            ((PitcherAnim *)arg0)->unk18 = -1;
             return;
         }
 baseReverse:
         {
-            if (PitchingForm_GetMotion(arg0->form, 0x17)) {
-                a = PitchingForm_GetMotion(arg0->form, 0x17);
-                Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-                PlateModel_NoteMotion(arg0->model, 1, 0x17, 0, 2);
-                Anim_SetFrame(arg0->anim, 0, 2, (f32)(u32)Anim_GetLength(arg0->anim, 0, 2) - kPitcherInitialScale);
-                arg0->motion = 0x17;
-                if (arg0->nextMotion == 0x17) {
-                    arg0->nextMotion = -1;
+            if (PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x17)) {
+                a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x17);
+                Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+                PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x17, 0, 2);
+                Anim_SetFrame(((PitcherAnim *)arg0)->unk4, 0, 2, (f32)(u32)Anim_GetLength(((PitcherAnim *)arg0)->unk4, 0, 2) - kPitcherInitialScale);
+                ((PitcherAnim *)arg0)->unk14 = 0x17;
+                if (((PitcherAnim *)arg0)->unk18 == 0x17) {
+                    ((PitcherAnim *)arg0)->unk18 = -1;
                 }
                 arg0->count[arg0->index] = 5;
                 for (i = arg0->index + 1; i < 3; i++) {
                     arg0->count[i] = 0;
                 }
             } else {
-                a = PitchingForm_GetMotion(arg0->form, 0x16);
-                Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-                PlateModel_NoteMotion(arg0->model, 1, 0x16, 0, 2);
-                arg0->motion = 0x17;
-                if (arg0->nextMotion == 0x17) {
-                    arg0->nextMotion = -1;
+                a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x16);
+                Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+                PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x16, 0, 2);
+                ((PitcherAnim *)arg0)->unk14 = 0x17;
+                if (((PitcherAnim *)arg0)->unk18 == 0x17) {
+                    ((PitcherAnim *)arg0)->unk18 = -1;
                 }
                 arg0->count[arg0->index] = 6;
                 for (i = arg0->index + 1; i < 3; i++) {
@@ -2565,41 +2567,41 @@ void PitcherAnim_WaitNervesSet(Counter3 *arg0) {
 
 /* Keeps going the pose of a troubled pitcher who throws with a windup. */
 void PitcherAnim_LoopTroubledWindup(void *arg0) {
-    Anim_Advance(((void **)arg0)[1], 1, 0, 2, kPitcherInitialScale);
+    Anim_Advance(((PitcherAnim *)arg0)->unk4, 1, 0, 2, kPitcherInitialScale);
 }
 
 /* Keeps going the pose of a troubled pitcher in the set position. */
 void PitcherAnim_LoopTroubledSet(void *arg0) {
-    Anim_Advance(((void **)arg0)[1], 1, 0, 2, kPitcherInitialScale);
+    Anim_Advance(((PitcherAnim *)arg0)->unk4, 1, 0, 2, kPitcherInitialScale);
 }
 
 /* Bends the pitcher down into the worst of the three states. */
 void PitcherAnim_WaitCollapseWindup(Seq1418F4 *arg0) {
     s32 i;
     s32 a;
-    if (arg0->nextMotion == 0x18) {
-        if (arg0->unk29 != 0) {
-            if (Anim_Advance(arg0->anim, 0, 0, 2, (-0.5f))) {
-                a = PitchingForm_GetMotion(arg0->form, 0x16);
-                Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
+    if (((PitcherAnim *)arg0)->unk18 == 0x18) {
+        if (((PitcherAnim *)arg0)->unk29 != 0) {
+            if (Anim_Advance(((PitcherAnim *)arg0)->unk4, 0, 0, 2, (-0.5f))) {
+                a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x16);
+                Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
                 arg0->count[arg0->index] = 6;
                 for (i = arg0->index + 1; i < 3; i++) {
                     arg0->count[i] = 0;
                 }
             }
         } else {
-            arg0->motion = arg0->nextMotion;
-            arg0->nextMotion = -1;
+            ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+            ((PitcherAnim *)arg0)->unk18 = -1;
             arg0->count[arg0->index] = 9;
             for (i = arg0->index + 1; i < 3; i++) {
                 arg0->count[i] = 0;
             }
         }
     } else {
-        if (Anim_Advance(arg0->anim, 0, 0, 2, (-0.5f))) {
-            a = PitchingForm_GetMotion(arg0->form, 0x16);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x16, 0, 2);
+        if (Anim_Advance(((PitcherAnim *)arg0)->unk4, 0, 0, 2, (-0.5f))) {
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x16);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x16, 0, 2);
             arg0->count[arg0->index] = 6;
             for (i = arg0->index + 1; i < 3; i++) {
                 arg0->count[i] = 0;
@@ -2612,29 +2614,29 @@ void PitcherAnim_WaitCollapseWindup(Seq1418F4 *arg0) {
 void PitcherAnim_WaitCollapseSet(Unk141D70 *arg0) {
     s32 i;
     s32 a;
-    if (arg0->nextMotion == 0x18) {
-        if (arg0->unk29 != 0) {
-            if (Anim_Advance(arg0->anim, 0, 0, 2, (-0.5f))) {
-                a = PitchingForm_GetMotion(arg0->form, 0x38);
-                Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
+    if (((PitcherAnim *)arg0)->unk18 == 0x18) {
+        if (((PitcherAnim *)arg0)->unk29 != 0) {
+            if (Anim_Advance(((PitcherAnim *)arg0)->unk4, 0, 0, 2, (-0.5f))) {
+                a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x38);
+                Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
                 arg0->count[arg0->index] = 8;
                 for (i = arg0->index + 1; i < 3; i++) {
                     arg0->count[i] = 0;
                 }
             }
         } else {
-            arg0->motion = arg0->nextMotion;
-            arg0->nextMotion = -1;
+            ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+            ((PitcherAnim *)arg0)->unk18 = -1;
             arg0->count[arg0->index] = 10;
             for (i = arg0->index + 1; i < 3; i++) {
                 arg0->count[i] = 0;
             }
         }
     } else {
-        if (Anim_Advance(arg0->anim, 0, 0, 2, (-0.5f))) {
-            a = PitchingForm_GetMotion(arg0->form, 0x38);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x38, 0, 2);
+        if (Anim_Advance(((PitcherAnim *)arg0)->unk4, 0, 0, 2, (-0.5f))) {
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x38);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x38, 0, 2);
             arg0->count[arg0->index] = 8;
             for (i = arg0->index + 1; i < 3; i++) {
                 arg0->count[i] = 0;
@@ -2646,21 +2648,21 @@ void PitcherAnim_WaitCollapseSet(Unk141D70 *arg0) {
 /* Keeps the pitcher in the worst state until he has to throw. */
 void PitcherAnim_LoopCollapseWindup(Unk143A18 *arg0) {
     s32 i;
-    if (arg0->nextMotion == 0x18) {
-        if (Anim_Advance(arg0->anim, 0, 0, 2, 0.5f)) {
-            if (PitchingForm_GetMotion(arg0->form, 0x17)) {
-                s32 a = PitchingForm_GetMotion(arg0->form, 0x17);
-                Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-                PlateModel_NoteMotion(arg0->model, 1, 0x17, 0, 2);
-                arg0->motion = arg0->nextMotion;
-                arg0->nextMotion = -1;
+    if (((PitcherAnim *)arg0)->unk18 == 0x18) {
+        if (Anim_Advance(((PitcherAnim *)arg0)->unk4, 0, 0, 2, 0.5f)) {
+            if (PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x17)) {
+                s32 a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x17);
+                Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+                PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x17, 0, 2);
+                ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+                ((PitcherAnim *)arg0)->unk18 = -1;
                 arg0->count[arg0->index] = 9;
                 for (i = arg0->index + 1; i < 3; i++) {
                     arg0->count[i] = 0;
                 }
             } else {
-                arg0->motion = arg0->nextMotion;
-                arg0->nextMotion = -1;
+                ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+                ((PitcherAnim *)arg0)->unk18 = -1;
                 arg0->count[arg0->index] = 0xB;
                 for (i = arg0->index + 1; i < 3; i++) {
                     arg0->count[i] = 0;
@@ -2668,7 +2670,7 @@ void PitcherAnim_LoopCollapseWindup(Unk143A18 *arg0) {
             }
         }
     } else {
-        Anim_Advance(arg0->anim, 1, 0, 2, 0.5f);
+        Anim_Advance(((PitcherAnim *)arg0)->unk4, 1, 0, 2, 0.5f);
     }
 }
 
@@ -2676,21 +2678,21 @@ void PitcherAnim_LoopCollapseWindup(Unk143A18 *arg0) {
 void PitcherAnim_LoopCollapseSet(Seq14252C *arg0) {
     s32 i;
     s32 a;
-    if (arg0->nextMotion == 0x18) {
-        if (Anim_Advance(arg0->anim, 0, 0, 2, 0.5f)) {
-            if (PitchingForm_GetMotion(arg0->form, 0x39)) {
-                a = PitchingForm_GetMotion(arg0->form, 0x39);
-                Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-                PlateModel_NoteMotion(arg0->model, 1, 0x39, 0, 2);
-                arg0->motion = arg0->nextMotion;
-                arg0->nextMotion = -1;
+    if (((PitcherAnim *)arg0)->unk18 == 0x18) {
+        if (Anim_Advance(((PitcherAnim *)arg0)->unk4, 0, 0, 2, 0.5f)) {
+            if (PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x39)) {
+                a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x39);
+                Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+                PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x39, 0, 2);
+                ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+                ((PitcherAnim *)arg0)->unk18 = -1;
                 arg0->count[arg0->index] = 10;
                 for (i = arg0->index + 1; i < 3; i++) {
                     arg0->count[i] = 0;
                 }
             } else {
-                arg0->motion = arg0->nextMotion;
-                arg0->nextMotion = -1;
+                ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+                ((PitcherAnim *)arg0)->unk18 = -1;
                 arg0->count[arg0->index] = 11;
                 for (i = arg0->index + 1; i < 3; i++) {
                     arg0->count[i] = 0;
@@ -2698,7 +2700,7 @@ void PitcherAnim_LoopCollapseSet(Seq14252C *arg0) {
             }
         }
     } else {
-        Anim_Advance(arg0->anim, 1, 0, 2, 0.5f);
+        Anim_Advance(((PitcherAnim *)arg0)->unk4, 1, 0, 2, 0.5f);
     }
 }
 
@@ -2788,27 +2790,27 @@ extern "C" void PitcherAnim_RunRunnerLook(StepRun *arg0) {
 void PitcherAnim_StartRunnerLook(Unk142CC8 *arg0) {
     s32 i;
     s32 a;
-    if (arg0->fromStretch) {
-        switch (arg0->nextMotion) {
+    if (((PitcherAnim *)arg0)->unk28) {
+        switch (((PitcherAnim *)arg0)->unk18) {
         case 0x1b:
-            a = PitchingForm_GetMotion(arg0->form, 0x2f);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x2f, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x2f);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x2f, 0, 2);
             break;
         case 0x1c:
-            a = PitchingForm_GetMotion(arg0->form, 0x30);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x30, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x30);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x30, 0, 2);
             break;
         case 0x1d:
-            a = PitchingForm_GetMotion(arg0->form, 0x31);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x31, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x31);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x31, 0, 2);
             break;
         }
     }
-    arg0->motion = arg0->nextMotion;
-    arg0->nextMotion = -1;
+    ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+    ((PitcherAnim *)arg0)->unk18 = -1;
     arg0->count[arg0->index]++;
     for (i = arg0->index + 1; i < 3; i++) {
         arg0->count[i] = 0;
@@ -2831,13 +2833,13 @@ void PitcherAnim_WaitRunnerLook(Counter3F *arg0) {
 /* Keeps looking at the runner for half a second. */
 void PitcherAnim_HoldRunnerLook(Unk1430C0 *arg0) {
     s32 i;
-    if (arg0->timer <= 0) {
+    if (((PitcherAnim *)arg0)->unk1C <= 0) {
         arg0->count[arg0->index] += 1;
         for (i = arg0->index + 1; i < 3; i++) {
             arg0->count[i] = 0;
         }
     } else {
-        arg0->timer -= 1;
+        ((PitcherAnim *)arg0)->unk1C -= 1;
     }
 }
 
@@ -2908,27 +2910,27 @@ extern "C" void PitcherAnim_RunPickoff(StepRun *arg0) {
 void PitcherAnim_StartPickoff(Unk142CC8 *arg0) {
     s32 i;
     s32 a;
-    if (arg0->fromStretch != 0) {
-        switch (arg0->nextMotion) {
+    if (((PitcherAnim *)arg0)->unk28 != 0) {
+        switch (((PitcherAnim *)arg0)->unk18) {
         case 0x1E:
-            a = PitchingForm_GetMotion(arg0->form, 0x33);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x33, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x33);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x33, 0, 2);
             break;
         case 0x1F:
-            a = PitchingForm_GetMotion(arg0->form, 0x34);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x34, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x34);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x34, 0, 2);
             break;
         case 0x20:
-            a = PitchingForm_GetMotion(arg0->form, 0x35);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x35, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x35);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x35, 0, 2);
             break;
         }
     }
-    arg0->motion = arg0->nextMotion;
-    arg0->nextMotion = -1;
+    ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+    ((PitcherAnim *)arg0)->unk18 = -1;
     arg0->count[arg0->index]++;
     for (i = arg0->index + 1; i < 3; i++) {
         arg0->count[i] = 0;
@@ -3003,11 +3005,11 @@ typedef struct Unk1446F0 { void *vt; void *anim; void *mirrored; void *model; vo
 /* Starts the motion with which the pitcher regrets having given a walk. */
 void PitcherAnim_StartWalkDismay(Unk143A18 *arg0) {
     s32 i;
-    s32 a = PitchingForm_GetMotion(arg0->form, 0x32);
-    Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-    PlateModel_NoteMotion(arg0->model, 1, 0x32, 0, 2);
-    arg0->motion = arg0->nextMotion;
-    arg0->nextMotion = -1;
+    s32 a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x32);
+    Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+    PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x32, 0, 2);
+    ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+    ((PitcherAnim *)arg0)->unk18 = -1;
     arg0->count[arg0->index] += 1;
     for (i = arg0->index + 1; i < 3; i++) {
         arg0->count[i] = 0;
@@ -3074,17 +3076,17 @@ extern "C" void PitcherAnim_RunVictory(StepRun *arg0) {
 void PitcherAnim_StartVictory(Seq14252C *arg0) {
     s32 i;
     s32 a;
-    if (*((u8 *)arg0 + 0x28) != 0) {
-        a = PitchingForm_GetMotion(arg0->form, 0x3C);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 0x3C, 0, 2);
+    if (((PitcherAnim *)arg0)->unk28 != 0) {
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x3C);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x3C, 0, 2);
     } else {
-        a = PitchingForm_GetMotion(arg0->form, 0x1A);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 0x1A, 0, 2);
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x1A);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x1A, 0, 2);
     }
-    arg0->motion = arg0->nextMotion;
-    arg0->nextMotion = -1;
+    ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+    ((PitcherAnim *)arg0)->unk18 = -1;
     arg0->count[arg0->index]++;
     for (i = arg0->index + 1; i < 3; i++) {
         arg0->count[i] = 0;
@@ -3155,17 +3157,17 @@ extern "C" void PitcherAnim_RunWarmUp(StepRun *arg0) {
 void PitcherAnim_StartWarmUp(Seq14252C *arg0) {
     s32 i;
     s32 a;
-    if (*((u8 *)arg0 + 0x28) != 0) {
-        a = PitchingForm_GetMotion(arg0->form, 0x40);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 0x40, 0, 2);
+    if (((PitcherAnim *)arg0)->unk28 != 0) {
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x40);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x40, 0, 2);
     } else {
-        a = PitchingForm_GetMotion(arg0->form, 0x3F);
-        Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-        PlateModel_NoteMotion(arg0->model, 1, 0x3F, 0, 2);
+        a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x3F);
+        Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+        PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x3F, 0, 2);
     }
-    arg0->motion = arg0->nextMotion;
-    arg0->nextMotion = -1;
+    ((PitcherAnim *)arg0)->unk14 = ((PitcherAnim *)arg0)->unk18;
+    ((PitcherAnim *)arg0)->unk18 = -1;
     arg0->count[arg0->index]++;
     for (i = arg0->index + 1; i < 3; i++) {
         arg0->count[i] = 0;
@@ -3188,22 +3190,22 @@ void PitcherAnim_WaitWarmUp(Counter3F *arg0) {
 void PitcherAnim_RepeatWarmUp(Unk1446F0 *arg0) {
     s32 i;
     s32 a;
-    if (arg0->timer <= 0) {
-        if (arg0->fromStretch != 0) {
-            a = PitchingForm_GetMotion(arg0->form, 0x40);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x40, 0, 2);
+    if (((PitcherAnim *)arg0)->unk1C <= 0) {
+        if (((PitcherAnim *)arg0)->unk28 != 0) {
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x40);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x40, 0, 2);
         } else {
-            a = PitchingForm_GetMotion(arg0->form, 0x3F);
-            Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
-            PlateModel_NoteMotion(arg0->model, 1, 0x3F, 0, 2);
+            a = PitchingForm_GetMotion(((PitcherAnim *)arg0)->unk10, 0x3F);
+            Anim_StartMotion(((PitcherAnim *)arg0)->unk4, PitchingForm_GetFile(((PitcherAnim *)arg0)->unk10), a, 0, 2);
+            PlateModel_NoteMotion(((PitcherAnim *)arg0)->unkC, 1, 0x3F, 0, 2);
         }
         arg0->count[arg0->index] -= 1;
         for (i = arg0->index + 1; i < 3; i++) {
             arg0->count[i] = 0;
         }
     } else {
-        arg0->timer -= 1;
+        ((PitcherAnim *)arg0)->unk1C -= 1;
     }
 }
 

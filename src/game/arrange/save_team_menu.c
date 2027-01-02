@@ -1,5 +1,6 @@
 /* SaveTeamMenu and SaveTeamRow. Code from 0x34F04 to 0x362DC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -191,12 +192,12 @@ s32 SaveTeamRow_Destroy(s32 arg0, s32 arg1);
 /* Prepares the screen that saves an Arrange team. */
 SaveTeamMenu* SaveTeamMenu_Create(SaveTeamMenu* arg0) {
     MenuScreen_Create(arg0);
-    *(void **)arg0 = lbl_1_data_3890;
-    __construct_array((u8 *)arg0 + 0x2938, SaveTeamRow_Create, SaveTeamRow_Destroy, 0xC, 0xA);
-    Pane_Create((u8 *)arg0 + 0x29D0);
-    Pane_Create((u8 *)arg0 + 0x2AB0);
-    Slide_Create((u8 *)arg0 + 0x2BA0);
-    NodeGroup_Create((u8 *)arg0 + 0x2C20);
+    ((SaveTeamMenu *)arg0)->vtable = lbl_1_data_3890;
+    __construct_array(((SaveTeamMenu *)arg0)->obj2938, SaveTeamRow_Create, SaveTeamRow_Destroy, 0xC, 0xA);
+    Pane_Create(((SaveTeamMenu *)arg0)->obj29D0);
+    Pane_Create(((SaveTeamMenu *)arg0)->obj2AB0);
+    Slide_Create(((SaveTeamMenu *)arg0)->obj2BA0);
+    NodeGroup_Create(((SaveTeamMenu *)arg0)->obj2C20);
     arg0->unk29C8 = 0;
     arg0->unk29C4 = 0;
     arg0->unk29B0 = 0;
@@ -213,11 +214,16 @@ SaveTeamMenu* SaveTeamMenu_Create(SaveTeamMenu* arg0) {
     return arg0;
 }
 
+typedef struct SaveTeamRow {
+    /* 0000 */ void *vtable;
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+} SaveTeamRow;
 /* Prepares an empty row of that screen. */
 void SaveTeamRow_Create(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    *(s32 *)&((SaveTeamRow *)arg0)->vtable = 0;
+    *(s32 *)&((SaveTeamRow *)arg0)->unk4 = 0;
+    *(s32 *)&((SaveTeamRow *)arg0)->unk8 = 0;
 }
 
 /* Frees a row of that screen. */
@@ -232,11 +238,11 @@ s32 SaveTeamRow_Destroy(s32 arg0, s32 arg1) {
 /* Frees the screen that saves an Arrange team. */
 s32 SaveTeamMenu_Destroy(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
-        NodeGroup_Destroy((u8 *)arg0 + 0x2C20, -1);
-        Slide_Destroy((u8 *)arg0 + 0x2BA0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2AB0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x29D0, -1);
-        __destroy_arr((u8 *)arg0 + 0x2938, SaveTeamRow_Destroy, 0xC, 0xA);
+        NodeGroup_Destroy(((SaveTeamMenu *)arg0)->obj2C20, -1);
+        Slide_Destroy(((SaveTeamMenu *)arg0)->obj2BA0, -1);
+        Pane_Destroy(((SaveTeamMenu *)arg0)->obj2AB0, -1);
+        Pane_Destroy(((SaveTeamMenu *)arg0)->obj29D0, -1);
+        __destroy_arr(((SaveTeamMenu *)arg0)->obj2938, SaveTeamRow_Destroy, 0xC, 0xA);
         MenuScreen_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
@@ -251,33 +257,33 @@ void SaveTeamMenu_Init(void *arg0) {
 #pragma cplusplus on
 /* Frees the parts of that screen when it closes. */
 extern "C" void SaveTeamMenu_Release(void *arg0) {
-    if (*(VObj **)((char *)arg0 + 0x29C8) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x29C8);
-        *(VObj **)((char *)arg0 + 0x29C8) = 0;
+    if (((VObj *)((SaveTeamMenu *)arg0)->unk29C8) != 0) {
+        delete *(VObj **)&((SaveTeamMenu *)arg0)->unk29C8;
+        *(VObj * *)&((SaveTeamMenu *)arg0)->unk29C8 = 0;
     }
-    if (*(VObj **)((char *)arg0 + 0x29C4) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x29C4);
-        *(VObj **)((char *)arg0 + 0x29C4) = 0;
+    if (((VObj *)((SaveTeamMenu *)arg0)->unk29C4) != 0) {
+        delete *(VObj **)&((SaveTeamMenu *)arg0)->unk29C4;
+        *(VObj * *)&((SaveTeamMenu *)arg0)->unk29C4 = 0;
     }
-    if (*(VObj **)((char *)arg0 + 0x29B0) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x29B0);
-        *(VObj **)((char *)arg0 + 0x29B0) = 0;
+    if (((VObj *)((SaveTeamMenu *)arg0)->unk29B0) != 0) {
+        delete *(VObj **)&((SaveTeamMenu *)arg0)->unk29B0;
+        *(VObj * *)&((SaveTeamMenu *)arg0)->unk29B0 = 0;
     }
-    if (*(VObj **)((char *)arg0 + 0x29B4) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x29B4);
-        *(VObj **)((char *)arg0 + 0x29B4) = 0;
+    if (((VObj *)((SaveTeamMenu *)arg0)->unk29B4) != 0) {
+        delete *(VObj **)&((SaveTeamMenu *)arg0)->unk29B4;
+        *(VObj * *)&((SaveTeamMenu *)arg0)->unk29B4 = 0;
     }
-    if (*(VObj **)((char *)arg0 + 0x29B8) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x29B8);
-        *(VObj **)((char *)arg0 + 0x29B8) = 0;
+    if (((VObj *)((SaveTeamMenu *)arg0)->unk29B8) != 0) {
+        delete *(VObj **)&((SaveTeamMenu *)arg0)->unk29B8;
+        *(VObj * *)&((SaveTeamMenu *)arg0)->unk29B8 = 0;
     }
-    if (*(VObj **)((char *)arg0 + 0x29BC) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x29BC);
-        *(VObj **)((char *)arg0 + 0x29BC) = 0;
+    if (((VObj *)((SaveTeamMenu *)arg0)->unk29BC) != 0) {
+        delete *(VObj **)&((SaveTeamMenu *)arg0)->unk29BC;
+        *(VObj * *)&((SaveTeamMenu *)arg0)->unk29BC = 0;
     }
-    if (*(VObj **)((char *)arg0 + 0x29C0) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x29C0);
-        *(VObj **)((char *)arg0 + 0x29C0) = 0;
+    if (((VObj *)((SaveTeamMenu *)arg0)->unk29C0) != 0) {
+        delete *(VObj **)&((SaveTeamMenu *)arg0)->unk29C0;
+        *(VObj * *)&((SaveTeamMenu *)arg0)->unk29C0 = 0;
     }
     fn_1_E4D1C(arg0);
 }
@@ -460,10 +466,10 @@ extern "C" void SaveTeamMenu_BuildParts(void *self_) {
     V35614 a;
     Math_ClearVec4(&a);
     Layout_LoadPoint(&a, FILE_env_arrange_save, 0x40000070);
-    *(void **)(self + 0x29b0) = ((void *(*)(void *, s32))Screen_CreatePanel)((Screen_GetLayer)(self, 3), 0);
-    Pane_SetRoot(*(void **)(self + 0x29b0), 0);
-    (*(P35614 **)(self + 0x29b0))->vf3C(161.0f, 328.0f);
-    Pane_SetPosXY(*(void **)(self + 0x29b0), a.x, a.y);
+    *(void * *)&((SaveTeamMenu *)self)->unk29B0 = ((void *(*)(void *, s32))Screen_CreatePanel)((Screen_GetLayer)(self, 3), 0);
+    Pane_SetRoot(((void *)((SaveTeamMenu *)self)->unk29B0), 0);
+    (((P35614 *)((SaveTeamMenu *)self)->unk29B0))->vf3C(161.0f, 328.0f);
+    Pane_SetPosXY(((void *)((SaveTeamMenu *)self)->unk29B0), a.x, a.y);
     V35614 b, c, d;
     Math_ClearVec4(&b);
     Math_ClearVec4(&c);
@@ -471,18 +477,18 @@ extern "C" void SaveTeamMenu_BuildParts(void *self_) {
     Layout_LoadPoint(&b, FILE_env_arrange_save, 0x40000074);
     Layout_LoadPoint(&c, FILE_env_arrange_save, 0x40000078);
     Layout_LoadPoint(&d, FILE_env_arrange_save, 0x4000007c);
-    *(void **)(self + 0x29b4) = ((void *(*)(void *, s32))Screen_CreatePanel)((Screen_GetLayer)(self, 7), 0);
-    Pane_SetRoot(*(void **)(self + 0x29b4), 0);
-    (*(P35614 **)(self + 0x29b4))->vf3C(328.0f, 91.0f);
-    Pane_SetPosXY(*(void **)(self + 0x29b4), b.x, b.y);
-    *(void **)(self + 0x29bc) = ((void *(*)(void *, s32))Screen_CreatePanel)((Screen_GetLayer)(self, 7), 1);
-    Pane_SetRoot(*(void **)(self + 0x29bc), 0);
-    (*(P35614 **)(self + 0x29bc))->vf3C(314.0f, 77.0f);
-    Pane_SetPosXY(*(void **)(self + 0x29bc), d.x, d.y);
-    *(void **)(self + 0x29b8) = ((void *(*)(void *, s32))Screen_CreatePanel)((Screen_GetLayer)(self, 9), 0);
-    Pane_SetRoot(*(void **)(self + 0x29b8), 0);
-    (*(P35614 **)(self + 0x29b8))->vf3C(328.0f, 318.0f);
-    Pane_SetPosXY(*(void **)(self + 0x29b8), c.x, c.y);
+    *(void * *)&((SaveTeamMenu *)self)->unk29B4 = ((void *(*)(void *, s32))Screen_CreatePanel)((Screen_GetLayer)(self, 7), 0);
+    Pane_SetRoot(((void *)((SaveTeamMenu *)self)->unk29B4), 0);
+    (((P35614 *)((SaveTeamMenu *)self)->unk29B4))->vf3C(328.0f, 91.0f);
+    Pane_SetPosXY(((void *)((SaveTeamMenu *)self)->unk29B4), b.x, b.y);
+    *(void * *)&((SaveTeamMenu *)self)->unk29BC = ((void *(*)(void *, s32))Screen_CreatePanel)((Screen_GetLayer)(self, 7), 1);
+    Pane_SetRoot(((void *)((SaveTeamMenu *)self)->unk29BC), 0);
+    (((P35614 *)((SaveTeamMenu *)self)->unk29BC))->vf3C(314.0f, 77.0f);
+    Pane_SetPosXY(((void *)((SaveTeamMenu *)self)->unk29BC), d.x, d.y);
+    *(void * *)&((SaveTeamMenu *)self)->unk29B8 = ((void *(*)(void *, s32))Screen_CreatePanel)((Screen_GetLayer)(self, 9), 0);
+    Pane_SetRoot(((void *)((SaveTeamMenu *)self)->unk29B8), 0);
+    (((P35614 *)((SaveTeamMenu *)self)->unk29B8))->vf3C(328.0f, 318.0f);
+    Pane_SetPosXY(((void *)((SaveTeamMenu *)self)->unk29B8), c.x, c.y);
     (Screen_AddPictureGroup)(self, FILE_env_arrange_save, lbl_1_data_3888, 0xa);
     (Screen_AddPictureGroup)(self, FILE_env_arrange_save, lbl_1_data_388C, 0xc);
     V35614 e, f, g, h;
@@ -496,7 +502,7 @@ extern "C" void SaveTeamMenu_BuildParts(void *self_) {
     rowPos35614(&g, &h);
     for (s32 i = 0; i < 0xa; i++) {
         f32 y = f.y + (f32)(i * PlayerPlate_GetHeight());
-        R35614 *r = &((R35614 *)(self + 0x2938))[i];
+        R35614 *r = &((R35614 *)((SaveTeamMenu *)self)->obj2938)[i];
         r->a = ((void *(*)(void *, s32, s32))NumberText_Create)((Screen_GetLayer)(self, 0xa), 6, 0x10);
         Pane_SetRoot(r->a, 0);
         Pane_SetPosXY(r->a, e.x, y);
@@ -515,13 +521,13 @@ extern "C" void SaveTeamMenu_BuildParts(void *self_) {
         Pane_SetPosXY(r->c, g.x, y);
         ((P35614 *)r->c)->vf10(0);
     }
-    Screen_AttachNode(self + 0x29d0, (Screen_GetLayer)(self, 9));
-    Pane_SetRoot(self + 0x29d0, 0);
-    Pane_SetRect(self + 0x29d0, &lbl_1_bss_6F58);
-    Pane_SetRectTransformed(self + 0x29d0, 1);
-    Pane_SetClipping(self + 0x29d0, 1);
-    Screen_AttachNode(self + 0x2ab0, self + 0x29d0);
-    Pane_SetRoot(self + 0x2ab0, 0);
+    Screen_AttachNode(((SaveTeamMenu *)self)->obj29D0, (Screen_GetLayer)(self, 9));
+    Pane_SetRoot(((SaveTeamMenu *)self)->obj29D0, 0);
+    Pane_SetRect(((SaveTeamMenu *)self)->obj29D0, &lbl_1_bss_6F58);
+    Pane_SetRectTransformed(((SaveTeamMenu *)self)->obj29D0, 1);
+    Pane_SetClipping(((SaveTeamMenu *)self)->obj29D0, 1);
+    Screen_AttachNode(((SaveTeamMenu *)self)->obj2AB0, ((SaveTeamMenu *)self)->obj29D0);
+    Pane_SetRoot(((SaveTeamMenu *)self)->obj2AB0, 0);
     V35614 j, k, l;
     Math_ClearVec4(&j);
     Math_ClearVec4(&k);
@@ -534,33 +540,33 @@ extern "C" void SaveTeamMenu_BuildParts(void *self_) {
     for (s32 i = 0; i < 0x28; i++) {
         f32 x = j.x + dx * (f32)(i % 3);
         f32 y = j.y + dy * (f32)(i / 3);
-        void *p = (PlayerPlate_New)(self + 0x2ab0, 1);
+        void *p = (PlayerPlate_New)(((SaveTeamMenu *)self)->obj2AB0, 1);
         Pane_SetRoot(p, 0);
         Pane_SetPosXY(p, x, y);
         ((P35614 *)p)->vf10(0);
-        ((L35614 *)(self + 0x2c20))->vf10(p);
+        ((L35614 *)(self + OFFSET_OF(SaveTeamMenu, obj2C20)))->vf10(p);
     }
-    *(f32 *)(self + 0x2b98) = dy;
-    *(void **)(self + 0x29c4) = (Screen_CreateButtonIcon)((Screen_GetLayer)(self, 0xc), 1);
-    Pane_SetRoot(*(void **)(self + 0x29c4), 0);
+    ((SaveTeamMenu *)self)->unk2B98 = dy;
+    *(void * *)&((SaveTeamMenu *)self)->unk29C4 = (Screen_CreateButtonIcon)((Screen_GetLayer)(self, 0xc), 1);
+    Pane_SetRoot(((void *)((SaveTeamMenu *)self)->unk29C4), 0);
     V35614 m, n;
     Math_ClearVec4(&m);
     Math_ClearVec4(&n);
     Layout_LoadPoint(&m, FILE_env_arrange_save, 0x400000b0);
     Layout_LoadPoint(&n, FILE_env_arrange_save, 0x400000b4);
-    *(void **)(self + 0x29cc) = (ScrollBar_Add)(self, 0.125f, (Screen_GetLayer)(self, 9), 0xe, 0xa, 9, (s32)(n.y - m.y), 0, 0);
-    Pane_SetRoot((fn_1_10D1C)(*(void **)(self + 0x29cc)), 0);
-    ScrollBar_SetPos(*(void **)(self + 0x29cc), m.x, m.y);
+    *(void * *)&((SaveTeamMenu *)self)->unk29CC = (ScrollBar_Add)(self, 0.125f, (Screen_GetLayer)(self, 9), 0xe, 0xa, 9, (s32)(n.y - m.y), 0, 0);
+    Pane_SetRoot((fn_1_10D1C)(((void *)((SaveTeamMenu *)self)->unk29CC)), 0);
+    ScrollBar_SetPos(((void *)((SaveTeamMenu *)self)->unk29CC), m.x, m.y);
     V35614 o, q;
     Math_ClearVec4(&o);
     Math_ClearVec4(&q);
     Layout_LoadPoint(&o, FILE_env_arrange_save, 0x400000a4);
     Layout_LoadPoint(&q, FILE_env_common, 0x40091500);
-    *(void **)(self + 0x29c0) = ((void *(*)(void *, s32))Screen_CreatePanel)((Screen_GetLayer)(self, 7), 4);
-    Pane_SetRoot(*(void **)(self + 0x29c0), 0);
-    (*(P35614 **)(self + 0x29c0))->vf3C(78.0f, 65.0f);
-    Pane_SetPosXY(*(void **)(self + 0x29c0), o.x, o.y);
-    *(void **)(self + 0x29c8) = (TeamCell_CreateForMatch)((Screen_GetLayer)(self, 7), Arrange_GetEditedSlot()[1] + 0x21, 0, 2, o.x + q.x, o.y + q.y);
+    *(void * *)&((SaveTeamMenu *)self)->unk29C0 = ((void *(*)(void *, s32))Screen_CreatePanel)((Screen_GetLayer)(self, 7), 4);
+    Pane_SetRoot(((void *)((SaveTeamMenu *)self)->unk29C0), 0);
+    (((P35614 *)((SaveTeamMenu *)self)->unk29C0))->vf3C(78.0f, 65.0f);
+    Pane_SetPosXY(((void *)((SaveTeamMenu *)self)->unk29C0), o.x, o.y);
+    *(void * *)&((SaveTeamMenu *)self)->unk29C8 = (TeamCell_CreateForMatch)((Screen_GetLayer)(self, 7), Arrange_GetEditedSlot()[1] + 0x21, 0, 2, o.x + q.x, o.y + q.y);
 }
 #pragma fp_contract reset
 #pragma opt_strength_reduction reset
@@ -623,9 +629,9 @@ void SaveTeamMenu_FillTeam(void * self_) {
             ((W35D70 *)self->list.v14(i))->v10(1);
             ((W35D70 *)self->list.v14(i))->v44(e);
         }
-        *(s32 *)((u8 *)self + 0x2b94) = (n + 2) / 3;
-        ((void (*)(void *, s32))ScrollBar_SetCount)(*(void **)((u8 *)self + 0x29cc), *(s32 *)((u8 *)self + 0x2b94));
-        if (*(s32 *)((u8 *)self + 0x2b94) >= 10) ScrollBar_SetPosition(*(void **)((u8 *)self + 0x29cc), 9, 0);
+        ((SaveTeamMenu *)self)->unk2B94 = (n + 2) / 3;
+        ((void (*)(void *, s32))ScrollBar_SetCount)(((void *)((SaveTeamMenu *)self)->unk29CC), ((SaveTeamMenu *)self)->unk2B94);
+        if (((SaveTeamMenu *)self)->unk2B94 >= 10) ScrollBar_SetPosition(((void *)((SaveTeamMenu *)self)->unk29CC), 9, 0);
     }
 
 }
@@ -642,7 +648,7 @@ void SaveTeamMenu_DrawCursor(void *arg0) {
     } else {
         Layout_LoadPoint(a, FILE_env_arrange_save, 0x400000AC);
     }
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x29C4), a[0], a[1]);
+    Pane_SetPosXY(((void *)((SaveTeamMenu *)arg0)->unk29C4), a[0], a[1]);
 }
 
 #pragma cplusplus on
@@ -674,17 +680,17 @@ extern "C" void SaveTeamMenu_ScrollDown(Obj36170 *o) {
 }
 /* Frees the three parts of a row. */
 extern "C" void SaveTeamRow_Release(void *arg0) {
-    if (*(VObj **)((char *)arg0 + 0) != 0) {
+    if (((VObj *)((SaveTeamRow *)arg0)->vtable) != 0) {
         delete *(VObj **)((char *)arg0 + 0);
-        *(VObj **)((char *)arg0 + 0) = 0;
+        ((VObj *)((SaveTeamRow *)arg0)->vtable) = 0;
     }
-    if (*(VObj **)((char *)arg0 + 4) != 0) {
-        delete *(VObj **)((char *)arg0 + 4);
-        *(VObj **)((char *)arg0 + 4) = 0;
+    if (((VObj *)((SaveTeamRow *)arg0)->unk4) != 0) {
+        delete *(VObj **)&((SaveTeamRow *)arg0)->unk4;
+        ((VObj *)((SaveTeamRow *)arg0)->unk4) = 0;
     }
-    if (*(VObj **)((char *)arg0 + 8) != 0) {
-        delete *(VObj **)((char *)arg0 + 8);
-        *(VObj **)((char *)arg0 + 8) = 0;
+    if (((VObj *)((SaveTeamRow *)arg0)->unk8) != 0) {
+        delete *(VObj **)&((SaveTeamRow *)arg0)->unk8;
+        ((VObj *)((SaveTeamRow *)arg0)->unk8) = 0;
     }
 }
 

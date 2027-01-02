@@ -1,5 +1,7 @@
 /* SavePort. Code from 0x622AC to 0x63630 of ovl_main. */
 #include "common.h"
+#include "game/save/save_port_data.h"
+#include "game/arrange/set_frame_data.h"
 #include "game/types.h"
 #include "game/save/types.h"
 #include "engine/2d/update_task.h"
@@ -68,11 +70,11 @@ static inline u8 *Get_5A404(s32 i) {
 
 static inline void SetFrame_5A84C(u8 *arg0, s32 arg1) {
     u8 *p;
-    if (arg0[0x1E4] != (u32)arg1) {
-        p = (u8 *)ButtonIcon_GetKindData(*(u32 *)(arg0 + 0x1E0));
+    if (((SetFrame *)arg0)->unk1E4 != (u32)arg1) {
+        p = (u8 *)ButtonIcon_GetKindData(((SetFrame *)arg0)->unk1E0);
         if ((u32)arg1 < p[4]) {
-            arg0[0x1E4] = arg1;
-            *(s32 *)(arg0 + 0x1F8) = (s32)FileData_LoadPalette(*(s32 *)p, ((s32 *)(p + 0xC))[(u8)arg1]);
+            ((SetFrame *)arg0)->unk1E4 = arg1;
+            ((SetFrame *)arg0)->unk1F8 = (s32)FileData_LoadPalette(*(s32 *)p, ((s32 *)(p + 0xC))[(u8)arg1]);
         }
     }
 }
@@ -466,10 +468,10 @@ static inline void fn_1_60C3C_d3(void *arg0) {
 /* Prepares the only way in to the saved game: it does one job at a time. */
 extern "C" void *SavePort_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = lbl_1_data_6B78;
+    ((SavePort *)arg0)->vtable = lbl_1_data_6B78;
     ((L624E8_Obj *)arg0)->unk38 = 0;
     ((L624E8_Obj *)arg0)->unk3C = 0;
-    SaveWindow_Create((u8 *)arg0 + 0x40);
+    SaveWindow_Create(((SavePort *)arg0)->obj40);
     ((L624E8_Obj *)arg0)->unk80 = 0;
     ((L624E8_Obj *)arg0)->unk84 = 0;
     ((L624E8_Obj *)arg0)->unk90 = 0;
@@ -483,7 +485,7 @@ extern "C" void *SavePort_Create(void *arg0) {
 /* Puts away the way in to the saved game. */
 void *SavePort_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        SaveWindow_Destroy((u8 *)arg0 + 0x40, -1);
+        SaveWindow_Destroy(((SavePort *)arg0)->obj40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -639,7 +641,7 @@ s32 SavePort_StartDeleteJob(void) { return 0; }
 #pragma cplusplus on
 extern "C" void SavePort_UpdateHomeMenu(L627F8_Obj *arg0) {
     s32 r = 0;
-    if (SaveWindow_IsClosed((u8 *)arg0 + 0x40) == 0) {
+    if (SaveWindow_IsClosed(((SavePort *)arg0)->obj40) == 0) {
         r = 1;
     } else if (arg0->vf24()[0x34] == 0) {
         r = 1;
@@ -649,7 +651,7 @@ extern "C" void SavePort_UpdateHomeMenu(L627F8_Obj *arg0) {
 
 #pragma cplusplus on
 extern "C" void SavePort_BindWindow(L627F8_Obj *arg0) {
-    SaveWindow_SetDevice((u8 *)arg0 + 0x40, arg0->vf20());
+    SaveWindow_SetDevice(((SavePort *)arg0)->obj40, arg0->vf20());
 }
 #pragma cplusplus reset
 

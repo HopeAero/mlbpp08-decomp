@@ -1,5 +1,6 @@
 /* PassingPicture and TradeReportList. Code from 0x5BF7AC to 0x5BFF08 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/trade_report_list_data.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -265,7 +266,8 @@ void *memset(void *, int, unsigned long);
 
 __declspec(section ".rodata") static f32 lbl_1_rodata_3CAA0[4] = { -5.0f, -0.9f, -5.0f, 0.0f };
 typedef struct PassingPicture {
-    /* 0000 */ u8 pad0[0xE8];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xE4];
     /* 00E8 */ void *unkE8;
     /* 00EC */ s32 unkEC;
     /* 00F0 */ f32 unkF0;
@@ -276,7 +278,7 @@ typedef struct PassingPicture {
 } PassingPicture;
 void *PassingPicture_Create(u8 *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = lbl_1_data_14FAE8;
+    ((PassingPicture *)arg0)->vtable = lbl_1_data_14FAE8;
     *(Words3_5BF *)(arg0 + 0xDC) = *(Words3_5BF *)lbl_1_data_14FAB8;
     *(s32 *)((u8 *)&((PassingPicture *)arg0)->unkE8) = 0;
     ((PassingPicture *)arg0)->unkEC = 4;
@@ -301,15 +303,15 @@ extern "C" void *PassingPicture_New(void *arg0) {
     void *p = Memory_New(0x110);
     if (p != 0) {
         Pane_Create(p);
-        *(void **)p = lbl_1_data_14FAE8;
+        ((PassingPicture *)p)->vtable = lbl_1_data_14FAE8;
         *(Words3_5BF *)((u8 *)p + 0xDC) = *(Words3_5BF *)lbl_1_data_14FAC4;
-        *(s32 *)((u8 *)p + 0xE8) = 0;
-        *(s32 *)((u8 *)p + 0xEC) = 4;
-        *(f32 *)((u8 *)p + 0xF0) = 0.0f;
-        *(f32 *)((u8 *)p + 0xF4) = 0.0f;
-        *(f32 *)((u8 *)p + 0xF8) = 0.0f;
-        *(f32 *)((u8 *)p + 0xFC) = 0.0f;
-        *(f32 *)((u8 *)p + 0x100) = 0.0f;
+        *(s32 *)&((PassingPicture *)p)->unkE8 = 0;
+        ((PassingPicture *)p)->unkEC = 4;
+        ((PassingPicture *)p)->unkF0 = 0.0f;
+        ((PassingPicture *)p)->unkF4 = 0.0f;
+        ((PassingPicture *)p)->unkF8 = 0.0f;
+        ((PassingPicture *)p)->unkFC = 0.0f;
+        ((PassingPicture *)p)->unk100 = 0.0f;
     }
     if (p != 0) {
         Screen_AttachNode(p, arg0);
@@ -410,16 +412,16 @@ extern "C" void *TradeReportList_New(void *arg0, void *arg1) {
 void *TradeReportList_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     TabbedRowList_Create(arg0);
-    *(void **)p = lbl_1_data_14FB28;
-    *(s32 *)(p + 0xF04) = 0;
-    *(s32 *)(p + 0xF08) = 0;
-    memset(p + 0xF0C, 0, 0x2C);
-    memset(p + 0xF38, 0, 0x2C);
-    memset(p + 0xF90, 0, 0x58);
-    memset(p + 0xF64, 0, 0x2C);
-    memset(p + 0x1040, 0, 0x2C);
-    memset(p + 0xFE8, 0, 0x58);
-    memset(p + 0x106C, 0, 0x2C);
+    ((TradeReportList *)p)->vtable = lbl_1_data_14FB28;
+    ((TradeReportList *)p)->unkF04 = 0;
+    *(s32 *)&((TradeReportList *)p)->unkF08 = 0;
+    memset(((TradeReportList *)p)->objF0C, 0, 0x2C);
+    memset(((TradeReportList *)p)->objF38, 0, 0x2C);
+    memset(((TradeReportList *)p)->objF90, 0, 0x58);
+    memset(((TradeReportList *)p)->objF64, 0, 0x2C);
+    memset(((TradeReportList *)p)->obj1040, 0, 0x2C);
+    memset(((TradeReportList *)p)->objFE8, 0, 0x58);
+    memset(((TradeReportList *)p)->obj106C, 0, 0x2C);
     return arg0;
 }
 
@@ -443,51 +445,51 @@ extern "C" void *TradeReportList_Destroy(void *self, s32 flag) {
     s32 i2;
     u8 *part;
     if (self != 0) {
-        *(void **)self = lbl_1_data_14FB28;
+        ((TradeReportList *)self)->vtable = lbl_1_data_14FB28;
         for (i1 = 0, off1 = 0, none1 = 0; i1 < 0x16; i1++, off1 += 4) {
-            part = (u8 *)self + off1;
+            part = (u8 *)&((TradeReportList *)self)->vtable + off1;
             if (*(V57F3E4 **)(part + 0xF90) != 0) {
                 delete *(V57F3E4 **)(part + 0xF90);
-                part = (u8 *)self + off1;
+                part = (u8 *)&((TradeReportList *)self)->vtable + off1;
                 *(V57F3E4 **)(part + 0xF90) = none1;
             }
             if (*(V57F3E4 **)(part + 0xFE8) != 0) {
                 delete *(V57F3E4 **)(part + 0xFE8);
-                part = (u8 *)self + off1;
+                part = (u8 *)&((TradeReportList *)self)->vtable + off1;
                 *(V57F3E4 **)(part + 0xFE8) = none1;
             }
         }
         for (i2 = 0, off2 = 0, none2 = 0; i2 < 0xB; i2++, off2 += 4) {
-            part = (u8 *)self + off2;
+            part = (u8 *)&((TradeReportList *)self)->vtable + off2;
             if (*(V57F3E4 **)(part + 0xF0C) != 0) {
                 delete *(V57F3E4 **)(part + 0xF0C);
-                part = (u8 *)self + off2;
+                part = (u8 *)&((TradeReportList *)self)->vtable + off2;
                 *(V57F3E4 **)(part + 0xF0C) = none2;
             }
             if (*(V57F3E4 **)(part + 0xF38) != 0) {
                 delete *(V57F3E4 **)(part + 0xF38);
-                part = (u8 *)self + off2;
+                part = (u8 *)&((TradeReportList *)self)->vtable + off2;
                 *(V57F3E4 **)(part + 0xF38) = none2;
             }
             if (*(V57F3E4 **)(part + 0xF64) != 0) {
                 delete *(V57F3E4 **)(part + 0xF64);
-                part = (u8 *)self + off2;
+                part = (u8 *)&((TradeReportList *)self)->vtable + off2;
                 *(V57F3E4 **)(part + 0xF64) = none2;
             }
             if (*(V57F3E4 **)(part + 0x1040) != 0) {
                 delete *(V57F3E4 **)(part + 0x1040);
-                part = (u8 *)self + off2;
+                part = (u8 *)&((TradeReportList *)self)->vtable + off2;
                 *(V57F3E4 **)(part + 0x1040) = none2;
             }
             if (*(V57F3E4 **)(part + 0x106C) != 0) {
                 delete *(V57F3E4 **)(part + 0x106C);
-                part = (u8 *)self + off2;
+                part = (u8 *)&((TradeReportList *)self)->vtable + off2;
                 *(V57F3E4 **)(part + 0x106C) = none2;
             }
         }
-        if (*(V57F3E4 **)((u8 *)self + 0xF08) != 0) {
-            delete *(V57F3E4 **)((u8 *)self + 0xF08);
-            *(V57F3E4 **)((u8 *)self + 0xF08) = 0;
+        if (((V57F3E4 *)((TradeReportList *)self)->unkF08) != 0) {
+            delete *(V57F3E4 **)&((TradeReportList *)self)->unkF08;
+            ((V57F3E4 *)((TradeReportList *)self)->unkF08) = 0;
         }
         TabbedRowList_Destroy(self, 0);
         if (flag > 0) Memory_Delete(self);

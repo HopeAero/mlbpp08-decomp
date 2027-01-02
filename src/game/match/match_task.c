@@ -20,6 +20,9 @@
 #include "game/match/match_load.h"
 #include "game/menu/keyboard.h"
 #include "game/profile/profile_table.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
+#include "game/match/celebration_data.h"
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 #include "FCE6CWidget.h"
@@ -37,8 +40,8 @@ typedef struct SeqSm41D334 {
 } SeqSm41D334;
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     return a && b;
 }
 
@@ -104,7 +107,7 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 
 #pragma dont_inline reset
 
-static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
+static inline u8 Get3756D(void) { return ((AtBatState *)gAtBat[0])->timer; }
 
 #pragma dont_inline on
 
@@ -389,8 +392,8 @@ static inline void Obj758954_ClearSide(Obj758954 *self, u32 i) {
 static inline void Obj758954_SetupSide(Obj758954 *self, u32 i) {
     self->f2A32[i] = 0;
     self->f2A30[i] = 0;
-    if (gGameState[i + 0x1A] < 4) {
-        self->f294C[i] = gGameState[i + 0x1A];
+    if (((GameState *)gGameState)->optionPresets[i] < 4) {
+        self->f294C[i] = ((GameState *)gGameState)->optionPresets[i];
     } else {
         self->f294C[i] = 1;
     }
@@ -657,14 +660,14 @@ void *MatchTask_Create(s32 *arg0, s32 arg1) {
 
 void *MatchTask_DestroySteps(void *, s32);
 typedef struct MatchTask {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ s32 unk38;
+    /* 00 */ s32 unk0[14];
+    /* 0038 */ s32 matchLoad;
     /* 003C */ s32 unk3C;
-    /* 0040 */ u8 obj40[0x4];
+    /* 0040 */ u8 steps[0x4];
 } MatchTask;
 void *MatchTask_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        MatchTask_DestroySteps(((MatchTask *)arg0)->obj40, -1);
+        MatchTask_DestroySteps(((MatchTask *)arg0)->steps, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -709,7 +712,7 @@ void MatchTask_RunSteps(u8 *arg0) {
         lbl_1_data_16AD28[4].v = lbl_1_data_16ADA8;
         lbl_1_bss_25A48 = 1;
     }
-    MatchTask_RunLevel(((MatchTask *)arg0)->obj40, lbl_1_data_16AD28, 5);
+    MatchTask_RunLevel(((MatchTask *)arg0)->steps, lbl_1_data_16AD28, 5);
     if (MatchTask_IsInnerOver(arg0 + 0x40, 5)) {
         UpdateTask_SetFinished(arg0, 1);
     }
@@ -719,7 +722,7 @@ void MatchTask_RunSteps(u8 *arg0) {
 
 void MatchTask_NextStep(void *);
 void MatchTask_StepStart(u8 *arg0) {
-    MatchTask_NextStep(((MatchTask *)arg0)->obj40);
+    MatchTask_NextStep(((MatchTask *)arg0)->steps);
 }
 
 #pragma cplusplus on
@@ -740,30 +743,30 @@ extern "C" void MatchTask_StepMatch(u8 *arg0) {
         lbl_1_data_16ADC0[2].v = lbl_1_data_16AE08;
         lbl_1_bss_25A49 = 1;
     }
-    MatchTask_RunLevel(((MatchTask *)arg0)->obj40, lbl_1_data_16ADC0, 3);
+    MatchTask_RunLevel(((MatchTask *)arg0)->steps, lbl_1_data_16ADC0, 3);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 void MatchTask_OpenMatch(u8 *arg0) {
-    ((MatchTask *)arg0)->unk38 = (s32)MatchLoad_Open((void *)(((MatchTask *)arg0)->unk3C), arg0, -1);
-    MatchTask_NextStep(((MatchTask *)arg0)->obj40);
+    ((MatchTask *)arg0)->matchLoad = (s32)MatchLoad_Open((void *)(((MatchTask *)arg0)->unk3C), arg0, -1);
+    MatchTask_NextStep(((MatchTask *)arg0)->steps);
 }
 
 void MatchTask_WaitMatch(u8 *arg0) {
-    switch (MatchLoad_GetEnd((void *)(((MatchTask *)arg0)->unk38))) {
+    switch (MatchLoad_GetEnd((void *)(((MatchTask *)arg0)->matchLoad))) {
     case 1:
-        if (((MatchTask *)arg0)->unk38 != 0) {
-            Task_Kill((void *)(((MatchTask *)arg0)->unk38));
-            ((MatchTask *)arg0)->unk38 = 0;
+        if (((MatchTask *)arg0)->matchLoad != 0) {
+            Task_Kill((void *)(((MatchTask *)arg0)->matchLoad));
+            ((MatchTask *)arg0)->matchLoad = 0;
         }
-        MatchTask_SetLevelStep((s32 *)(((MatchTask *)arg0)->obj40), 0, 2);
+        MatchTask_SetLevelStep((s32 *)(((MatchTask *)arg0)->steps), 0, 2);
         break;
     case 2:
-        if (((MatchTask *)arg0)->unk38 != 0) {
-            Task_Kill((void *)(((MatchTask *)arg0)->unk38));
-            ((MatchTask *)arg0)->unk38 = 0;
+        if (((MatchTask *)arg0)->matchLoad != 0) {
+            Task_Kill((void *)(((MatchTask *)arg0)->matchLoad));
+            ((MatchTask *)arg0)->matchLoad = 0;
         }
-        MatchTask_SetLevelStep((s32 *)(((MatchTask *)arg0)->obj40), 0, 3);
+        MatchTask_SetLevelStep((s32 *)(((MatchTask *)arg0)->steps), 0, 3);
         break;
     }
 }
@@ -791,14 +794,14 @@ void MatchTask_StepStoreResult(u8 *self) {
     if (((MatchTask *)self)->unk3C == 3) goto s3;
     goto end;
 s0:
-    if (((MatchState *)gMatch)->inning >= 1 && gGameState[0xE] != 2) {
+    if (((MatchState *)gMatch)->inning >= 1 && ((GameState *)gGameState)->players != 2) {
         Scene_RequestChange(Scene_GetManager(), 0x1D);
     } else {
         Scene_RequestChange(Scene_GetManager(), 0x1E);
     }
     goto end;
 s1:
-    if (fn_1_775068() && ((MatchState *)gMatch)->inning >= 9 && gGameState[0xE] != 2) {
+    if (fn_1_775068() && ((MatchState *)gMatch)->inning >= 9 && ((GameState *)gGameState)->players != 2) {
         EarnedPoints_Add(0x7D0);
         ((W774E28 *)ModeMatch_Get())->v10();
     }
@@ -809,28 +812,28 @@ s2:
     {
         s32 flag = 0;
         u8 *g = gMatch;
-        u8 *p = *(u8 **)(g + 0x78);
-        if (p == 0 && *(u8 **)(g + 0x7C) == 0) {
+        u8 *p = (u8 *)((MatchState *)g)->winner;
+        if (p == 0 && ((MatchState *)g)->loser == 0) {
             flag = 1;
-        } else if (p[0x803] == (*(u8 **)(g + 0x7C))[0x803]) {
+        } else if (((MatchTeam *)p)->runs == ((MatchTeam *)(u8 *)((MatchState *)g)->loser)->runs) {
             flag = 1;
         }
-        if (fn_1_775068() && ((MatchState *)gMatch)->inning >= 9 && gGameState[0xE] != 2) {
+        if (fn_1_775068() && ((MatchState *)gMatch)->inning >= 9 && ((GameState *)gGameState)->players != 2) {
             EarnedPoints_Add(0x7D0);
         }
         if (flag) {
             u8 *h = gMatch;
-            ModeMatch_StoreResult(ModeMatch_Get(), h + 0x6D8, h + 0xF74, 2);
+            ModeMatch_StoreResult(ModeMatch_Get(), (u8 *)&((MatchState *)h)->teamData[0], (u8 *)&((MatchState *)h)->teamData[1], 2);
         } else {
             s32 a;
             s32 b;
             u8 *h;
             League_GetNextMatch((s32)&a, (s32)&b);
             h = gMatch;
-            if ((*(u8 **)(h + 0x78))[3] == a) {
-                ModeMatch_StoreResult(ModeMatch_Get(), *(void **)(h + 0x78), *(void **)(h + 0x7C), 0);
+            if (((MatchTeam *)(u8 *)((MatchState *)h)->winner)->seasonTeam == a) {
+                ModeMatch_StoreResult(ModeMatch_Get(), ((MatchState *)h)->winner, ((MatchState *)h)->loser, 0);
             } else {
-                ModeMatch_StoreResult(ModeMatch_Get(), *(void **)(h + 0x78), *(void **)(h + 0x7C), 1);
+                ModeMatch_StoreResult(ModeMatch_Get(), ((MatchState *)h)->winner, ((MatchState *)h)->loser, 1);
             }
         }
         Scene_RequestChange(Scene_GetManager(), 0x8B);
@@ -841,7 +844,7 @@ s3:
     Scene_RequestChange(Scene_GetManager(), 0x192);
 end:
     Fade_SetOpacity(0.0f);
-    MatchTask_SetStep((s32 *)(((MatchTask *)self)->obj40), 4);
+    MatchTask_SetStep((s32 *)(((MatchTask *)self)->steps), 4);
 }
 #pragma opt_optimizecontrolflow reset
 #pragma dont_inline reset
@@ -859,7 +862,7 @@ void MatchTask_StepQuit(u8 *arg0) {
         Scene_RequestChange(Scene_GetManager(), 5);
     }
     Fade_SetOpacity(0.0f);
-    MatchTask_SetStep((s32 *)(((MatchTask *)arg0)->obj40), 4);
+    MatchTask_SetStep((s32 *)(((MatchTask *)arg0)->steps), 4);
 }
 
 void fn_1_7750CC(void) {

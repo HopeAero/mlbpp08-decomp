@@ -1,5 +1,7 @@
 /* SeasonPostseasonCheck, GrowthPanel and PlayerRatingDisplayHolder. Code from 0x6A0CD8 to 0x6A2024 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -41,9 +43,9 @@ static inline void *chunk6A28F4_get(Chunk6A28F4 *list, u32 idx) {
     u8 *node = (u8 *)list + 0x10;
     u32 k;
     for (k = 0; k < n; k++) {
-        node = *(u8 **)(node + 4);
+        node = (u8 *)((ListBlock *)node)->next;
     }
-    return *(void **)(node + off * 8 + 0xC);
+    return *(void **)(node + off * 8 + OFFSET_OF(ListBlock, items));
 }
 static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib) {
     if (a == b && ia == ib) {
@@ -174,7 +176,8 @@ extern "C" inline void Math_ClearVec4(void *place) {
 #pragma cplusplus reset
 
 typedef struct GrowthPanel {
-    /* 0000 */ u8 pad0[0x154];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x150];
     /* 0154 */ u8 obj154[0x4];
     /* 0158 */ u8 obj158[0x4];
     /* 015C */ u8 obj15C[0x4];
@@ -190,7 +193,7 @@ typedef struct GrowthPanel {
 } GrowthPanel;
 void *GrowthPanel_Create(void *arg0) {
     PageArrows_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_15FFD8);
+    ((GrowthPanel *)arg0)->vtable = ((u8 *)lbl_1_data_15FFD8);
     fn_1_D8974((s32 *)(((GrowthPanel *)arg0)->obj154), 0);
     NodeHolder_Init(((GrowthPanel *)arg0)->obj158, 0);
     NodeHolder_Init(((GrowthPanel *)arg0)->obj15C, 0);
@@ -376,20 +379,20 @@ extern "C" void GrowthPanel_StartSlide(void *self) {
     u8 *arg0 = (u8 *)self;
     fn_1_D8A78(((GrowthPanel *)arg0)->obj154)->v8();
     void *v = NodeHolder_Get(((GrowthPanel *)arg0)->obj158);
-    fn_1_D8A78(arg0 + 0x154)->v4(v);
+    fn_1_D8A78(arg0 + OFFSET_OF(GrowthPanel, obj154))->v4(v);
     if (PageArrows_GetPreviousIndex(arg0) != PageArrows_GetIndex(arg0)) {
         if (PageArrows_GetPreviousIndex(arg0) < PageArrows_GetIndex(arg0)) {
             Rect6A13D8 r;
             Rect6A13D8 t;
             Vec_Scale(&t, (u8 *)&((GrowthPanel *)arg0)->unk1E0, -1.0f);
             r = t;
-            fn_1_D8A78(arg0 + 0x154)->v1(&r, 8);
+            fn_1_D8A78(arg0 + OFFSET_OF(GrowthPanel, obj154))->v1(&r, 8);
         } else {
             Rect6A13D8 r;
             Rect6A13D8 t;
             Vec_Scale(&t, (u8 *)&((GrowthPanel *)arg0)->unk1E0, 1.0f);
             r = t;
-            fn_1_D8A78(arg0 + 0x154)->v1(&r, 8);
+            fn_1_D8A78(arg0 + OFFSET_OF(GrowthPanel, obj154))->v1(&r, 8);
         }
         ((GrowthPanel *)arg0)->unk200 = 1;
     }

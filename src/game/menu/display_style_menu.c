@@ -1,5 +1,9 @@
 /* DisplayStyleMenu, PlayerTable and Roster. Code from 0x2EB5EC to 0x2ED2C4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/match/game_state.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -28,18 +32,20 @@
 #include "game/save/save_jobs.h"
 #include "game/edit/looks_editor.h"
 
-/* Display Style Menu: 0x3680 bytes. */
+/* 0x3680 bytes */
 typedef struct DisplayStyleMenu {
-    u8 pad0[0x2938];
+    /* 0000 */ MenuScreen menu;
     /* 2938 */ void *mainSavePort;
     /* 293C */ u8 pad293C[0x4];
-    /* 2940 */ u8 obj2940[0x100];
+    /* 2940 */ Picture picture2940;
+    /* 2A34 */ u8 pad2A34[0xC];
     /* 2A40 */ void *unk2A40;
     /* 2A44 */ u8 pad2A44[0xC];
-    /* 2A50 */ u8 obj2A50[0x100];
-    /* 2B50 */ u8 obj2B50[0x2A0];
-    /* 2DF0 */ u8 obj2DF0[0x2A0];
-    /* 3090 */ u8 obj3090[0x300];
+    /* 2A50 */ Picture picture2A50;
+    /* 2B44 */ u8 pad2B44[0xC];
+    /* 2B50 */ u8 unk2B50[3][0xE0];
+    /* 2DF0 */ u8 unk2DF0[3][0xE0];
+    /* 3090 */ u8 unk3090[3][0x100];
     /* 3390 */ void *unk3390;
     /* 3394 */ s32 unk3394;
     /* 3398 */ s32 unk3398;
@@ -50,12 +56,13 @@ typedef struct DisplayStyleMenu {
     /* 33AC */ void *unk33AC;
     /* 33B0 */ void *unk33B0;
     /* 33B4 */ u8 pad33B4[0xC];
-    /* 33C0 */ u8 obj33C0[0x100];
+    /* 33C0 */ Picture picture33C0;
+    /* 34B4 */ u8 pad34B4[0xC];
     /* 34C0 */ void *unk34C0;
     /* 34C4 */ u8 pad34C4[0xC];
-    /* 34D0 */ u8 obj34D0[0x100];
+    /* 34D0 */ Picture picture34D0;
+    /* 35C4 */ u8 pad35C4[0xC];
     /* 35D0 */ u8 unk35D0;
-    /* 35D1 */ u8 pad35D1[0x3];
     /* 35D4 */ f32 unk35D4;
     /* 35D8 */ f32 unk35D8;
     /* 35DC */ f32 unk35DC;
@@ -63,8 +70,7 @@ typedef struct DisplayStyleMenu {
     /* 35E4 */ f32 unk35E4;
     /* 35E8 */ f32 unk35E8;
     /* 35EC */ u8 unk35EC;
-    /* 35ED */ u8 pad35ED[0x3];
-    /* 35F0 */ u8 obj35F0[0x6C];
+    /* 35F0 */ ListCursor cursor;
     /* 365C */ s32 unk365C;
     /* 3660 */ s32 unk3660;
     /* 3664 */ s32 unk3664;
@@ -73,7 +79,7 @@ typedef struct DisplayStyleMenu {
     /* 3670 */ s32 unk3670;
     /* 3674 */ s32 unk3674;
     /* 3678 */ s32 unk3678;
-    u8 pad367C[0x4];
+    /* 367C */ u8 pad367C[0x4];
 } DisplayStyleMenu;
 
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -467,29 +473,29 @@ int DisplayStyleMenu_Create(void *arg0, u8 arg1) {
     u8 *self = arg0;
 
     MenuScreen_Create(self);
-    *(u8 **)self = ((u8 *)lbl_1_data_7413C);
+    *(u8 * *)&((DisplayStyleMenu *)self)->menu.screen.base.task.vtbl = ((u8 *)lbl_1_data_7413C);
     *(s32 *)((u8 *)&((DisplayStyleMenu *)self)->mainSavePort) = 0;
-    Picture_Create(((DisplayStyleMenu *)self)->obj2940);
+    Picture_Create(&((DisplayStyleMenu *)self)->picture2940);
     *(s32 *)((u8 *)&((DisplayStyleMenu *)self)->unk2A40) = 0;
-    Picture_Create(((DisplayStyleMenu *)self)->obj2A50);
-    __construct_array(((DisplayStyleMenu *)self)->obj2B50, Pane_Create, Pane_Destroy, 0xE0, 3);
-    __construct_array(((DisplayStyleMenu *)self)->obj2DF0, Pane_Create, Pane_Destroy, 0xE0, 3);
-    __construct_array(((DisplayStyleMenu *)self)->obj3090, Picture_Create, Picture_Destroy, 0x100, 3);
+    Picture_Create(&((DisplayStyleMenu *)self)->picture2A50);
+    __construct_array(((DisplayStyleMenu *)self)->unk2B50, Pane_Create, Pane_Destroy, 0xE0, 3);
+    __construct_array(((DisplayStyleMenu *)self)->unk2DF0, Pane_Create, Pane_Destroy, 0xE0, 3);
+    __construct_array(((DisplayStyleMenu *)self)->unk3090, Picture_Create, Picture_Destroy, 0x100, 3);
     *(s32 *)((u8 *)&((DisplayStyleMenu *)self)->unk3390) = 0;
     *(s32 *)((u8 *)&((DisplayStyleMenu *)self)->unk33AC) = 0;
     *(s32 *)((u8 *)&((DisplayStyleMenu *)self)->unk33B0) = 0;
-    Picture_Create(((DisplayStyleMenu *)self)->obj33C0);
+    Picture_Create(&((DisplayStyleMenu *)self)->picture33C0);
     *(s32 *)((u8 *)&((DisplayStyleMenu *)self)->unk34C0) = 0;
-    Picture_Create(((DisplayStyleMenu *)self)->obj34D0);
-    self[0x35D0] = arg1;
+    Picture_Create(&((DisplayStyleMenu *)self)->picture34D0);
+    ((DisplayStyleMenu *)self)->unk35D0 = arg1;
     ((DisplayStyleMenu *)self)->unk35D4 = 0.0f;
     ((DisplayStyleMenu *)self)->unk35D8 = 0.0f;
     ((DisplayStyleMenu *)self)->unk35DC = 0.0f;
     ((DisplayStyleMenu *)self)->unk35E0 = 0.0f;
     ((DisplayStyleMenu *)self)->unk35E4 = 0.0f;
     ((DisplayStyleMenu *)self)->unk35E8 = 0.0f;
-    self[0x35EC] = 1;
-    ListCursor_Create(((DisplayStyleMenu *)self)->obj35F0);
+    ((DisplayStyleMenu *)self)->unk35EC = 1;
+    ListCursor_Create(&((DisplayStyleMenu *)self)->cursor);
     ((DisplayStyleMenu *)self)->unk365C = 0;
     ((DisplayStyleMenu *)self)->unk3678 = 0;
     ((DisplayStyleMenu *)self)->unk3394 = 0;
@@ -498,17 +504,17 @@ int DisplayStyleMenu_Create(void *arg0, u8 arg1) {
     ((DisplayStyleMenu *)self)->unk33A0 = 0;
     ((DisplayStyleMenu *)self)->unk33A4 = 0;
     ((DisplayStyleMenu *)self)->unk33A8 = 0;
-    if (self[0x35D0]) {
-        ((DisplayStyleMenu *)self)->unk3660 = gGameState[0x159];
-        ((DisplayStyleMenu *)self)->unk3664 = gGameState[0x15A];
-        ((DisplayStyleMenu *)self)->unk3668 = gGameState[0x15B];
+    if (((DisplayStyleMenu *)self)->unk35D0) {
+        ((DisplayStyleMenu *)self)->unk3660 = ((GameState *)gGameState)->savedDisplayStyle.batterView;
+        ((DisplayStyleMenu *)self)->unk3664 = ((GameState *)gGameState)->savedDisplayStyle.unk2;
+        ((DisplayStyleMenu *)self)->unk3668 = ((GameState *)gGameState)->savedDisplayStyle.unk3;
     } else {
-        ((DisplayStyleMenu *)self)->unk3660 = gGameState[0x155];
-        ((DisplayStyleMenu *)self)->unk3664 = gGameState[0x156];
-        ((DisplayStyleMenu *)self)->unk3668 = gGameState[0x157];
+        ((DisplayStyleMenu *)self)->unk3660 = ((GameState *)gGameState)->displayStyle.batterView;
+        ((DisplayStyleMenu *)self)->unk3664 = ((GameState *)gGameState)->displayStyle.unk2;
+        ((DisplayStyleMenu *)self)->unk3668 = ((GameState *)gGameState)->displayStyle.unk3;
     }
     *(T_2EB5EC *)((u8 *)&((DisplayStyleMenu *)self)->unk366C) = *(T_2EB5EC *)(self + 0x3660);
-    ListCursor_InitLine(self + 0x35F0, 3, 0, 0);
+    ListCursor_InitLine(self + OFFSET_OF(DisplayStyleMenu, cursor), 3, 0, 0);
     return (int)self;
 }
 
@@ -536,12 +542,12 @@ extern "C" void *DisplayStyleMenu_Destroy(u8 *self, s32 arg1) {
             *(ObjVt31F114 **)((u8 *)&((DisplayStyleMenu *)self)->unk3390) = 0;
         }
         for (i = 0, off = 0; i < 6; i++, off += 4) {
-            q = *(ObjVt31F114 **)(self + off + 0x3394);
+            q = *(ObjVt31F114 **)(self + off + OFFSET_OF(DisplayStyleMenu, unk3394));
             if (q != 0) {
                 if (q != 0) {
                     q->vf08(1);
                 }
-                *(ObjVt31F114 **)(self + off + 0x3394) = 0;
+                *(ObjVt31F114 **)(self + off + OFFSET_OF(DisplayStyleMenu, unk3394)) = 0;
             }
         }
         q = ((ObjVt31F114 *)((DisplayStyleMenu *)self)->unk33AC);
@@ -565,14 +571,14 @@ extern "C" void *DisplayStyleMenu_Destroy(u8 *self, s32 arg1) {
             }
             *(ObjVt31F114 **)((u8 *)&((DisplayStyleMenu *)self)->unk34C0) = 0;
         }
-        ListCursor_Destroy(((DisplayStyleMenu *)self)->obj35F0, -1);
-        Picture_Destroy(((DisplayStyleMenu *)self)->obj34D0, -1);
-        Picture_Destroy(((DisplayStyleMenu *)self)->obj33C0, -1);
-        __destroy_arr(((DisplayStyleMenu *)self)->obj3090, (void *)Picture_Destroy, 0x100, 3);
-        __destroy_arr(((DisplayStyleMenu *)self)->obj2DF0, (void *)Pane_Destroy, 0xE0, 3);
-        __destroy_arr(((DisplayStyleMenu *)self)->obj2B50, (void *)Pane_Destroy, 0xE0, 3);
-        Picture_Destroy(((DisplayStyleMenu *)self)->obj2A50, -1);
-        Picture_Destroy(((DisplayStyleMenu *)self)->obj2940, -1);
+        ListCursor_Destroy(&((DisplayStyleMenu *)self)->cursor, -1);
+        Picture_Destroy(&((DisplayStyleMenu *)self)->picture34D0, -1);
+        Picture_Destroy(&((DisplayStyleMenu *)self)->picture33C0, -1);
+        __destroy_arr(((DisplayStyleMenu *)self)->unk3090, (void *)Picture_Destroy, 0x100, 3);
+        __destroy_arr(((DisplayStyleMenu *)self)->unk2DF0, (void *)Pane_Destroy, 0xE0, 3);
+        __destroy_arr(((DisplayStyleMenu *)self)->unk2B50, (void *)Pane_Destroy, 0xE0, 3);
+        Picture_Destroy(&((DisplayStyleMenu *)self)->picture2A50, -1);
+        Picture_Destroy(&((DisplayStyleMenu *)self)->picture2940, -1);
         MenuScreen_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
     }
@@ -622,9 +628,9 @@ extern "C" void DisplayStyleMenu_Update(u8 *self) {
     pad = 0;
     changed = 0;
     if (((DisplayStyleMenu *)self)->unk35D0 == 0) {
-        pad = ((u8 *)gGameState)[9];
+        pad = ((GameState *)gGameState)->pausePad;
     }
-    cur = ListCursor_GetRow(((DisplayStyleMenu *)self)->obj35F0);
+    cur = ListCursor_GetRow(&((DisplayStyleMenu *)self)->cursor);
     if (((DisplayStyleMenu *)self)->unk3678 != 0) {
     switch (((DisplayStyleMenu *)self)->unk3678) {
     case 1: {
@@ -669,7 +675,7 @@ extern "C" void DisplayStyleMenu_Update(u8 *self) {
     } else {
         if (Input_IsRightPressed(pad)) {
             if (((DisplayStyleMenu *)self)->unk35EC == 0) {
-                if (cur == 0 || (cur == 1 && !Node_IsVisible(((DisplayStyleMenu *)self)->obj33C0)) || (cur == 2 && !Node_IsVisible(((DisplayStyleMenu *)self)->obj34D0))) {
+                if (cur == 0 || (cur == 1 && !Node_IsVisible(&((DisplayStyleMenu *)self)->picture33C0)) || (cur == 2 && !Node_IsVisible(&((DisplayStyleMenu *)self)->picture34D0))) {
                     Sound_PlayEffect(Engine_GetSound(), 0x1000);
                     if (++((S2EBA70 *)self)->choice[cur] >= choiceCount_2EB5EC[cur]) {
                         ((S2EBA70 *)self)->choice[cur] = 0;
@@ -680,7 +686,7 @@ extern "C" void DisplayStyleMenu_Update(u8 *self) {
             changed = 1;
         } else if (Input_IsLeftPressed(pad)) {
             if (((DisplayStyleMenu *)self)->unk35EC == 0) {
-                if (cur == 0 || (cur == 1 && !Node_IsVisible(((DisplayStyleMenu *)self)->obj33C0)) || (cur == 2 && !Node_IsVisible(((DisplayStyleMenu *)self)->obj34D0))) {
+                if (cur == 0 || (cur == 1 && !Node_IsVisible(&((DisplayStyleMenu *)self)->picture33C0)) || (cur == 2 && !Node_IsVisible(&((DisplayStyleMenu *)self)->picture34D0))) {
                     Sound_PlayEffect(Engine_GetSound(), 0x1000);
                     if (--((S2EBA70 *)self)->choice[cur] < 0) {
                         ((S2EBA70 *)self)->choice[cur] = choiceCount_2EB5EC[cur] - 1;
@@ -693,8 +699,8 @@ extern "C" void DisplayStyleMenu_Update(u8 *self) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             if (((DisplayStyleMenu *)self)->unk35EC == 1) {
                 ((DisplayStyleMenu *)self)->unk35EC = 0;
-                ListCursor_SetIndex(self + 0x35F0, 2);
-            } else if (ListCursor_MoveUp(self + 0x35F0) && ListCursor_DidWrap(self + 0x35F0)) {
+                ListCursor_SetIndex(self + OFFSET_OF(DisplayStyleMenu, cursor), 2);
+            } else if (ListCursor_MoveUp(self + OFFSET_OF(DisplayStyleMenu, cursor)) && ListCursor_DidWrap(self + OFFSET_OF(DisplayStyleMenu, cursor))) {
                 ((DisplayStyleMenu *)self)->unk35EC = 1;
             }
             changed = 1;
@@ -702,8 +708,8 @@ extern "C" void DisplayStyleMenu_Update(u8 *self) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             if (((DisplayStyleMenu *)self)->unk35EC == 1) {
                 ((DisplayStyleMenu *)self)->unk35EC = 0;
-                ListCursor_SetIndex(self + 0x35F0, 0);
-            } else if (ListCursor_MoveDown(self + 0x35F0) && ListCursor_DidWrap(self + 0x35F0)) {
+                ListCursor_SetIndex(self + OFFSET_OF(DisplayStyleMenu, cursor), 0);
+            } else if (ListCursor_MoveDown(self + OFFSET_OF(DisplayStyleMenu, cursor)) && ListCursor_DidWrap(self + OFFSET_OF(DisplayStyleMenu, cursor))) {
                 ((DisplayStyleMenu *)self)->unk35EC = 1;
             }
             changed = 1;
@@ -732,8 +738,8 @@ extern "C" void DisplayStyleMenu_Update(u8 *self) {
         } else {
             CursorFrame_SetSize(((DisplayStyleMenu *)self)->unk3390, 226.0f, 33.0f);
             Pane_SetX(((DisplayStyleMenu *)self)->unk3390, ((DisplayStyleMenu *)self)->unk35DC);
-            Pane_SetY(((DisplayStyleMenu *)self)->unk3390, ((DisplayStyleMenu *)self)->unk35E0 + ((DisplayStyleMenu *)self)->unk35E8 * (f32)ListCursor_GetRow(self + 0x35F0));
-            HelpBox_SetText(((DisplayStyleMenu *)self)->unk33AC, DisplayStyleMenu_GetHelpText(help_2EB5EC[ListCursor_GetIndex(self + 0x35F0)][((S2EBA70 *)self)->choice[ListCursor_GetRow(self + 0x35F0)]]));
+            Pane_SetY(((DisplayStyleMenu *)self)->unk3390, ((DisplayStyleMenu *)self)->unk35E0 + ((DisplayStyleMenu *)self)->unk35E8 * (f32)ListCursor_GetRow(self + OFFSET_OF(DisplayStyleMenu, cursor)));
+            HelpBox_SetText(((DisplayStyleMenu *)self)->unk33AC, DisplayStyleMenu_GetHelpText(help_2EB5EC[ListCursor_GetIndex(self + OFFSET_OF(DisplayStyleMenu, cursor))][((S2EBA70 *)self)->choice[ListCursor_GetRow(self + OFFSET_OF(DisplayStyleMenu, cursor))]]));
         }
     }
 }
@@ -747,15 +753,15 @@ void DisplayStyleMenu_UpdateSaving(u8 *self) {
         if (((DisplayStyleMenu *)self)->unk366C == ((DisplayStyleMenu *)self)->unk3660 && ((DisplayStyleMenu *)self)->unk3670 == ((DisplayStyleMenu *)self)->unk3664 && ((DisplayStyleMenu *)self)->unk3674 == ((DisplayStyleMenu *)self)->unk3668) {
             ((void (*)(void *, s32))Screen_SetState)(self, 7);
         } else {
-            gGameState[0x154] = 1;
-            gGameState[0x155] = ((DisplayStyleMenu *)self)->unk3660;
-            gGameState[0x156] = ((DisplayStyleMenu *)self)->unk3664;
-            gGameState[0x157] = ((DisplayStyleMenu *)self)->unk3668;
+            ((GameState *)gGameState)->displayStyle.language = 1;
+            ((GameState *)gGameState)->displayStyle.batterView = ((DisplayStyleMenu *)self)->unk3660;
+            ((GameState *)gGameState)->displayStyle.unk2 = ((DisplayStyleMenu *)self)->unk3664;
+            ((GameState *)gGameState)->displayStyle.unk3 = ((DisplayStyleMenu *)self)->unk3668;
             if (((DisplayStyleMenu *)self)->unk35D0) {
-                gGameState[0x158] = 1;
-                gGameState[0x159] = ((DisplayStyleMenu *)self)->unk3660;
-                gGameState[0x15a] = ((DisplayStyleMenu *)self)->unk3664;
-                gGameState[0x15b] = ((DisplayStyleMenu *)self)->unk3668;
+                ((GameState *)gGameState)->savedDisplayStyle.language = 1;
+                ((GameState *)gGameState)->savedDisplayStyle.batterView = ((DisplayStyleMenu *)self)->unk3660;
+                ((GameState *)gGameState)->savedDisplayStyle.unk2 = ((DisplayStyleMenu *)self)->unk3664;
+                ((GameState *)gGameState)->savedDisplayStyle.unk3 = ((DisplayStyleMenu *)self)->unk3668;
                 ((DisplayStyleMenu *)self)->unk365C = 1;
             } else {
                 ((void (*)(void *, s32))Screen_SetState)(self, 7);
@@ -763,7 +769,7 @@ void DisplayStyleMenu_UpdateSaving(u8 *self) {
         }
         break;
     case 1:
-        ((void (*)(void *, s32, void *, s32))MainSavePort_StartWrite)(((DisplayStyleMenu *)self)->mainSavePort, 6, gGameState + 0x158, 4);
+        ((void (*)(void *, s32, void *, s32))MainSavePort_StartWrite)(((DisplayStyleMenu *)self)->mainSavePort, 6, &((GameState *)gGameState)->savedDisplayStyle, 4);
         ((DisplayStyleMenu *)self)->unk365C = 2;
         break;
     case 2:
@@ -815,18 +821,18 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
-    Screen_AttachNode(((DisplayStyleMenu *)self)->obj2940, (void *)Screen_GetLayer(self, 7));
-    Pane_SetRoot(((DisplayStyleMenu *)self)->obj2940, 0);
-    Picture_Load(((DisplayStyleMenu *)self)->obj2940, FILE_env_dispstyle, panelTex_2EB5EC);
+    Screen_AttachNode(&((DisplayStyleMenu *)self)->picture2940, (void *)Screen_GetLayer(self, 7));
+    Pane_SetRoot(&((DisplayStyleMenu *)self)->picture2940, 0);
+    Picture_Load(&((DisplayStyleMenu *)self)->picture2940, FILE_env_dispstyle, panelTex_2EB5EC);
     P(0x2A40) = SurfBuilder_Create(0x40);
     {
         for (i = 0; anims_2EB5EC[i] != 0; i++) {
             SurfBuilder_AddFromFile(P(0x2A40), FILE_env_dispstyle, anims_2EB5EC[i]);
         }
     }
-    Screen_AttachNode(((DisplayStyleMenu *)self)->obj2A50, (void *)Screen_GetLayer(self, 0xA));
-    Pane_SetRoot(((DisplayStyleMenu *)self)->obj2A50, 0);
-    Picture_SetData(((DisplayStyleMenu *)self)->obj2A50, SurfBuilder_Build(P(0x2A40), 1));
+    Screen_AttachNode(&((DisplayStyleMenu *)self)->picture2A50, (void *)Screen_GetLayer(self, 0xA));
+    Pane_SetRoot(&((DisplayStyleMenu *)self)->picture2A50, 0);
+    Picture_SetData(&((DisplayStyleMenu *)self)->picture2A50, SurfBuilder_Build(P(0x2A40), 1));
     {
         s16 *q = Layout_GetPlace(FILE_env_dispstyle, clipPos_2EB5EC[0]);
         x0 = (f32)q[0];
@@ -837,9 +843,9 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
     }
     for (i = 0; i < 3; i++) {
         F2EC1D4 v;
-        u8 *a = self + 0x2B50 + i * 0xE0;
-        u8 *b = self + 0x2DF0 + i * 0xE0;
-        u8 *c = self + 0x3090 + i * 0x100;
+        u8 *a = self + OFFSET_OF(DisplayStyleMenu, unk2B50) + i * 0xE0;
+        u8 *b = self + OFFSET_OF(DisplayStyleMenu, unk2DF0) + i * 0xE0;
+        u8 *c = self + OFFSET_OF(DisplayStyleMenu, unk3090) + i * 0x100;
         s16 *q;
         Screen_AttachNode(a, (void *)Screen_GetLayer(self, 0xA));
         Pane_SetRoot(a, 0);
@@ -855,21 +861,21 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
         Pane_SetPosXY(c, (f32)q[0], (f32)q[1]);
         Picture_SetAutoPos(c, 0);
     }
-    ((V2EC1D4 *)(((DisplayStyleMenu *)self)->obj33C0))->v2(0);
-    if (self[0x35D0] == 0 && ((u8 *)gGameState)[0xE] != 0) {
+    ((V2EC1D4 *)(&((DisplayStyleMenu *)self)->picture33C0))->v2(0);
+    if (((DisplayStyleMenu *)self)->unk35D0 == 0 && ((GameState *)gGameState)->players != 0) {
         P(0x33B0) = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(P(0x33B0), FILE_env_dispstyle, 0x40000CDC);
-        Screen_AttachNode(((DisplayStyleMenu *)self)->obj33C0, (void *)Screen_GetLayer(self, 0xA));
-        Pane_SetRoot(((DisplayStyleMenu *)self)->obj33C0, 0);
-        Picture_SetData(((DisplayStyleMenu *)self)->obj33C0, SurfBuilder_Build(P(0x33B0), 1));
-        ((V2EC1D4 *)(((DisplayStyleMenu *)self)->obj33C0))->v2(1);
+        Screen_AttachNode(&((DisplayStyleMenu *)self)->picture33C0, (void *)Screen_GetLayer(self, 0xA));
+        Pane_SetRoot(&((DisplayStyleMenu *)self)->picture33C0, 0);
+        Picture_SetData(&((DisplayStyleMenu *)self)->picture33C0, SurfBuilder_Build(P(0x33B0), 1));
+        ((V2EC1D4 *)(&((DisplayStyleMenu *)self)->picture33C0))->v2(1);
     }
     {
         s32 n = 0;
         s32 t = Match_GetGameMode();
         u16 h = *(u16 *)(Match_GetPracticeSettings() + 6);
-        ((V2EC1D4 *)(((DisplayStyleMenu *)self)->obj34D0))->v2(0);
-        if (self[0x35D0] != 0) {
+        ((V2EC1D4 *)(&((DisplayStyleMenu *)self)->picture34D0))->v2(0);
+        if (((DisplayStyleMenu *)self)->unk35D0 != 0) {
             n = 0;
         } else if (t == 0) {
             n = 0;
@@ -890,11 +896,11 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
         if (n != 0) {
             P(0x34C0) = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(P(0x34C0), FILE_env_dispstyle, 0x40000CDC);
-            Screen_AttachNode(((DisplayStyleMenu *)self)->obj34D0, (void *)Screen_GetLayer(self, 0xA));
-            Pane_SetRoot(((DisplayStyleMenu *)self)->obj34D0, 0);
-            Picture_SetData(((DisplayStyleMenu *)self)->obj34D0, SurfBuilder_Build(P(0x34C0), 1));
-            Pane_SetY(((DisplayStyleMenu *)self)->obj34D0, 43.0f);
-            ((V2EC1D4 *)(((DisplayStyleMenu *)self)->obj34D0))->v2(1);
+            Screen_AttachNode(&((DisplayStyleMenu *)self)->picture34D0, (void *)Screen_GetLayer(self, 0xA));
+            Pane_SetRoot(&((DisplayStyleMenu *)self)->picture34D0, 0);
+            Picture_SetData(&((DisplayStyleMenu *)self)->picture34D0, SurfBuilder_Build(P(0x34C0), 1));
+            Pane_SetY(&((DisplayStyleMenu *)self)->picture34D0, 43.0f);
+            ((V2EC1D4 *)(&((DisplayStyleMenu *)self)->picture34D0))->v2(1);
         }
     }
     {
@@ -909,15 +915,15 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
         ((DisplayStyleMenu *)self)->unk35E8 = (f32)q[1] - ((DisplayStyleMenu *)self)->unk35E0;
     }
     P(0x3390) = CursorFrame_New((void *)Screen_GetLayer(self, 0xA), 6);
-    if (self[0x35EC] != 0) {
+    if (((DisplayStyleMenu *)self)->unk35EC != 0) {
         CursorFrame_SetSizeKind(P(0x3390), 6);
         Pane_SetX(P(0x3390), ((DisplayStyleMenu *)self)->unk35D4);
         Pane_SetY(P(0x3390), ((DisplayStyleMenu *)self)->unk35D8);
     } else {
         CursorFrame_AddWidth(P(0x3390), 226.0f);
         CursorFrame_AddHeight(P(0x3390), 33.0f);
-        Pane_SetX(P(0x3390), ((DisplayStyleMenu *)self)->unk35DC + ((DisplayStyleMenu *)self)->unk35E4 * (f32)fn_1_83598(((DisplayStyleMenu *)self)->obj35F0));
-        Pane_SetY(P(0x3390), ((DisplayStyleMenu *)self)->unk35E0 + ((DisplayStyleMenu *)self)->unk35E8 * (f32)fn_1_83590(((DisplayStyleMenu *)self)->obj35F0));
+        Pane_SetX(P(0x3390), ((DisplayStyleMenu *)self)->unk35DC + ((DisplayStyleMenu *)self)->unk35E4 * (f32)fn_1_83598(&((DisplayStyleMenu *)self)->cursor));
+        Pane_SetY(P(0x3390), ((DisplayStyleMenu *)self)->unk35E0 + ((DisplayStyleMenu *)self)->unk35E8 * (f32)fn_1_83590(&((DisplayStyleMenu *)self)->cursor));
     }
     CursorFrame_FitPictureFromFile(P(0x3390), FILE_env_dispstyle, panelTex_2EB5EC, 1);
     (((V2EC1D4 *)((DisplayStyleMenu *)self)->unk3390))->v2(0);
@@ -932,11 +938,11 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
             Pane_SetPosXY(((S2EC1D4 *)self)->arrow[i], (f32)q[0], (f32)q[1]);
         }
     }
-    if (Node_IsVisible(((DisplayStyleMenu *)self)->obj33C0)) {
+    if (Node_IsVisible(&((DisplayStyleMenu *)self)->picture33C0)) {
         ButtonIcon_SetDisabled(P(0x339C), 1);
         ButtonIcon_SetDisabled(P(0x33A0), 1);
     }
-    if (Node_IsVisible(((DisplayStyleMenu *)self)->obj34D0)) {
+    if (Node_IsVisible(&((DisplayStyleMenu *)self)->picture34D0)) {
         ButtonIcon_SetDisabled(P(0x33A4), 1);
         ButtonIcon_SetDisabled(P(0x33A8), 1);
     }
@@ -968,26 +974,26 @@ void ButtonIcon_SetDisabled(void *arg0, s32 arg1)
 
 void DisplayStyle_ResetSaved(void) {
     extern s8 *gGameState;
-    gGameState[0x158] = 1;
-    gGameState[0x159] = 1;
-    gGameState[0x15A] = 0;
-    gGameState[0x15B] = 1;
+    ((GameState *)gGameState)->savedDisplayStyle.language = 1;
+    ((GameState *)gGameState)->savedDisplayStyle.batterView = 1;
+    ((GameState *)gGameState)->savedDisplayStyle.unk2 = 0;
+    ((GameState *)gGameState)->savedDisplayStyle.unk3 = 1;
     DisplayStyle_Reset();
 }
 
 void DisplayStyle_Reset(void) {
     extern s8 *gGameState;
-    gGameState[0x154] = 1;
-    gGameState[0x155] = 1;
-    gGameState[0x156] = 0;
-    gGameState[0x157] = 1;
+    ((GameState *)gGameState)->displayStyle.language = 1;
+    ((GameState *)gGameState)->displayStyle.batterView = 1;
+    ((GameState *)gGameState)->displayStyle.unk2 = 0;
+    ((GameState *)gGameState)->displayStyle.unk3 = 1;
 }
 
 void DisplayStyle_Restore(void *arg0) {
     extern s8 *gGameState;
     extern void *memcpy(void *, const void *, u32);
-    memcpy(gGameState + 0x154, arg0, 4);
-    memcpy(gGameState + 0x158, arg0, 4);
+    memcpy(&((GameState *)gGameState)->displayStyle, arg0, 4);
+    memcpy(&((GameState *)gGameState)->savedDisplayStyle, arg0, 4);
 }
 
 void PlayerTable_SetMainTable(void *arg0_, s32 arg1, s32 arg2) {

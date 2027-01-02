@@ -27,7 +27,8 @@
 
 /* Strategy Menu: 0x36B0 bytes. */
 typedef struct StrategyMenu {
-    /* 0000 */ u8 pad0[0x2938];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2934];
     /* 2938 */ void *unk2938;
     /* 293C */ void *helpBox;
     /* 2940 */ void *unk2940;
@@ -184,7 +185,7 @@ s32 StrategyMenu_New(s32 arg0) {
 /* Prepares the strategy screen: eight settings and two buttons. */
 s32 StrategyMenu_Create(s32 arg0) {
     MenuScreen_Create((void *)arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_2A78);
+    ((StrategyMenu *)arg0)->vtable = ((u8 *)lbl_1_data_2A78);
     ListCursor_Create(((StrategyMenu *)arg0)->obj2944);
     ListCursor_Create(((StrategyMenu *)arg0)->obj29B0);
     __construct_array(((StrategyMenu *)arg0)->obj2A20, Picture_Create, Picture_Destroy, 0x100, 2);
@@ -482,7 +483,7 @@ extern "C" void StrategyMenu_LoadSettings(void *arg0) {
 
 /* Gives one of the eight settings of the strategy screen. */
 u8 *StrategyMenu_GetOption(u8 *arg0, s32 arg1) {
-    return arg0 + arg1 * 0x30 + 0x3520;
+    return ((StrategyMenu *)arg0)->obj3520 + arg1 * 0x30;
 }
 
 #pragma cplusplus on
@@ -532,11 +533,11 @@ extern "C" void StrategyMenu_DrawCursor(void *a0) {
     Math_ClearVec4(pos);
     if (((StrategyMenu *)arg0)->unk36A0 == 0) {
         CursorFrame_SetSize(((StrategyMenu *)arg0)->unk2938, 65.0f, 45.0f);
-        Pane_GetWorldPos(v1, arg0 + (s32)ListCursor_GetIndex(((StrategyMenu *)arg0)->obj2944) * 256 + 0x2A20);
+        Pane_GetWorldPos(v1, ((StrategyMenu *)arg0)->obj2A20 + (s32)ListCursor_GetIndex(((StrategyMenu *)arg0)->obj2944) * 256);
         Math_CopyVec4_F118(pos, v1);
     } else if (((StrategyMenu *)arg0)->unk36A0 == 1) {
         CursorFrame_SetSize(((StrategyMenu *)arg0)->unk2938, 119.0f, 28.0f);
-        Math_CopyVec4_F118(pos, StrategyOption_GetCursorPlace(arg0 + (s32)ListCursor_GetIndex(((StrategyMenu *)arg0)->obj29B0) * 0x30 + 0x3520));
+        Math_CopyVec4_F118(pos, StrategyOption_GetCursorPlace(((StrategyMenu *)arg0)->obj3520 + (s32)ListCursor_GetIndex(((StrategyMenu *)arg0)->obj29B0) * 0x30));
     }
     Pane_SetPosXY(((StrategyMenu *)arg0)->unk2938, pos[0], pos[1]);
     StrategyMenu_DrawHelp(arg0);

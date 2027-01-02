@@ -27,6 +27,8 @@
 #include "engine/2d/picture.h"
 #include "game/edit/looks_editor.h"
 #include "game/roster/player_code.h"
+#include "game/match/game_state.h"
+#include "game/quick_play/mini_match_state.h"
 extern MSortState lbl_1_bss_EAE0;
 #define MS_I (lbl_1_bss_EAE0.i)
 #define MS_J (lbl_1_bss_EAE0.j)
@@ -66,15 +68,15 @@ static inline void AllocWork_29509C(void) {
 }
 static inline void ClearWork_29509C(void) {
     memset(gMiniMatch, 0, 0x1C4);
-    memset(gMiniMatch + 0x1C4, 0, 4);
-    memset(gMiniMatch + 0x1C8, 0, 0x16);
-    memset(gMiniMatch + 0x1DE, 0, 1);
-    memset(gMiniMatch + 0x1DF, 0, 0x1A);
-    memset(gMiniMatch + 0x1FC, 0, 0x2C4);
-    memset(gMiniMatch + 0x4C0, 0, 0x3F0);
-    memset(gMiniMatch + 0x8B0, 0, 0x1C0);
-    memset(gMiniMatch + 0xA70, 0, 0x230);
-    memset(gMiniMatch + 0xCA0, 0, 2);
+    memset(&((MiniMatchState *)gMiniMatch)->unk1C4, 0, 4);
+    memset(((MiniMatchState *)gMiniMatch)->obj1C8, 0, 0x16);
+    memset(&((MiniMatchState *)gMiniMatch)->unk1DE, 0, 1);
+    memset(((MiniMatchState *)gMiniMatch)->obj1DF, 0, 0x1A);
+    memset(&((MiniMatchState *)gMiniMatch)->ballState, 0, 0x2C4);
+    memset((u8 *)&((MiniMatchState *)gMiniMatch)->man[0], 0, 0x3F0);
+    memset((u8 *)&((MiniMatchState *)gMiniMatch)->run[0], 0, 0x1C0);
+    memset((u8 *)&((MiniMatchState *)gMiniMatch)->marks[0], 0, 0x230);
+    memset(&((MiniMatchState *)gMiniMatch)->unkCA0, 0, 2);
 }
 #pragma pop
 extern u8 *gGameState;
@@ -101,8 +103,8 @@ extern void Screen_AddHelpButton(void *, s32, s32);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].state != 0) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].step >= 2) return 1;
     return 0;
 }
 
@@ -342,14 +344,14 @@ static inline void Move_292000(V3_292000 *pos, const V3_292000 *vel, f32 div)
 #pragma dont_inline off
 static inline s32 Is2960E4(u32 n) {
     s32 r = 0;
-    if (((G2960E4 *)gGameState)->mode == 3 && ((G2960E4 *)gGameState)->sub == n) {
+    if (((GameState *)gGameState)->mode == 3 && ((GameState *)gGameState)->practiceKind == n) {
         r = 1;
     }
     return r;
 }
 static inline s32 Not2960E4(void) {
     s32 r = 0;
-    if (((G2960E4 *)gGameState)->mode == 3 && !Is2960E4(4)) {
+    if (((GameState *)gGameState)->mode == 3 && !Is2960E4(4)) {
         r = 1;
     }
     return r;
@@ -361,8 +363,8 @@ static inline s32 Not2960E4(void) {
 #pragma dont_inline off
 static inline s32 Is296158(void) {
     s32 r = 0;
-    if ((((G296158 *)gGameState)->mode == 3 && ((G296158 *)gGameState)->sub == 0) ||
-        (((G296158 *)gGameState)->mode == 3 && ((G296158 *)gGameState)->sub == 1)) {
+    if ((((GameState *)gGameState)->mode == 3 && ((GameState *)gGameState)->practiceKind == 0) ||
+        (((GameState *)gGameState)->mode == 3 && ((GameState *)gGameState)->practiceKind == 1)) {
         r = 1;
     }
     return r;
@@ -374,14 +376,14 @@ static inline s32 Is296158(void) {
 #pragma dont_inline off
 static inline s32 Is296390(u32 n) {
     s32 r = 0;
-    if (((G296390 *)gGameState)->mode == 3 && ((G296390 *)gGameState)->sub == n) {
+    if (((GameState *)gGameState)->mode == 3 && ((GameState *)gGameState)->practiceKind == n) {
         r = 1;
     }
     return r;
 }
 static inline s32 IsB296390(void) {
     s32 r = 0;
-    if (((G296390 *)gGameState)->mode == 4 && SuccessMatch_IsSpecialKind() != 0) {
+    if (((GameState *)gGameState)->mode == 4 && SuccessMatch_IsSpecialKind() != 0) {
         r = 1;
     }
     return r;
@@ -394,14 +396,14 @@ static inline s32 IsB296390(void) {
 #pragma dont_inline off
 static inline s32 IsB296448(void) {
     s32 r = 0;
-    if (((G296448 *)gGameState)->mode == 4 && SuccessMatch_IsSpecialKind() != 0) {
+    if (((GameState *)gGameState)->mode == 4 && SuccessMatch_IsSpecialKind() != 0) {
         r = 1;
     }
     return r;
 }
 static inline s32 IsA296448(u8 *g) {
     s32 r = 1;
-    if (g[0x88] != 1 && g[0x88] != 2) {
+    if (((MatchState *)g)->unk88 != 1 && ((MatchState *)g)->unk88 != 2) {
         r = 0;
     }
     return r;
@@ -433,8 +435,9 @@ static u8 *B296;
 #pragma use_lmw_stmw reset
 
 typedef struct PracticeRulesMenu {
-    /* 0000 */ u8 pad0[0x2938];
-    /* 2938 */ u8 obj2938[0x6C];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x2934];
+    /* 2938 */ u8 listCursor[0x6C];
     /* 29A4 */ s32 unk29A4;
     /* 29A8 */ s32 unk29A8;
     /* 29AC */ s32 unk29AC;
@@ -448,7 +451,7 @@ typedef struct PracticeRulesMenu {
     /* 2FC8 */ u8 pad2FC8[0x8];
     /* 2FD0 */ u8 obj2FD0[0xE0];
     /* 30B0 */ u8 obj30B0[0x500];
-    /* 35B0 */ u8 obj35B0[0x80];
+    /* 35B0 */ u8 slide[0x80];
     /* 3630 */ s32 unk3630;
     /* 3634 */ u8 pad3634[0x4];
     /* 3638 */ s32 unk3638;
@@ -470,15 +473,15 @@ void *PracticeRulesMenu_Create(void *arg0) {
     u8 *p;
 
     MenuScreen_Create(self);
-    *(void **)self = ((u8 *)lbl_1_data_6E610);
-    ListCursor_Create(((PracticeRulesMenu *)self)->obj2938);
+    ((PracticeRulesMenu *)self)->unk0 = ((u8 *)lbl_1_data_6E610);
+    ListCursor_Create(((PracticeRulesMenu *)self)->listCursor);
     ((PracticeRulesMenu *)self)->unk29A4 = 0;
     ((PracticeRulesMenu *)self)->unk29A8 = 0;
     ((PracticeRulesMenu *)self)->unk29AC = 0;
     __construct_array(((PracticeRulesMenu *)self)->obj29B0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 6);
     Pane_Create(((PracticeRulesMenu *)self)->obj2FD0);
     __construct_array(((PracticeRulesMenu *)self)->obj30B0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 5);
-    Slide_Create(((PracticeRulesMenu *)self)->obj35B0);
+    Slide_Create(((PracticeRulesMenu *)self)->slide);
     ((PracticeRulesMenu *)self)->unk3630 = 0;
     ((PracticeRulesMenu *)self)->unk3688 = 0;
     ((PracticeRulesMenu *)self)->unk2FB0 = 0;
@@ -543,11 +546,11 @@ extern "C" void *PracticeRulesMenu_Destroy(void *arg0, s32 arg1) {
             if (obj != 0) obj->vf08(1);
             *(void **)((u8 *)&((PracticeRulesMenu *)self)->unk3688) = 0;
         }
-        Slide_Destroy(((PracticeRulesMenu *)self)->obj35B0, -1);
+        Slide_Destroy(((PracticeRulesMenu *)self)->slide, -1);
         __destroy_arr(((PracticeRulesMenu *)self)->obj30B0, (void *)Picture_Destroy, 0x100, 5);
         Pane_Destroy(((PracticeRulesMenu *)self)->obj2FD0, -1);
         __destroy_arr(((PracticeRulesMenu *)self)->obj29B0, (void *)Picture_Destroy, 0x100, 6);
-        ListCursor_Destroy(((PracticeRulesMenu *)self)->obj2938, -1);
+        ListCursor_Destroy(((PracticeRulesMenu *)self)->listCursor, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

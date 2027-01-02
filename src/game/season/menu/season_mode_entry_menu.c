@@ -1,5 +1,6 @@
 /* SeasonModeEntryMenu and SeasonSetup. Code from 0x658474 to 0x6587C8 of ovl_main. */
 #include "common.h"
+#include "game/season/season_setup_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -128,11 +129,17 @@ void *SeasonModeEntryMenu_New(void *arg0) {
 
 extern MenuCallback lbl_1_data_158CC0[];
 
+typedef struct SeasonModeEntryMenu {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
+    /* 2B98 */ u8 obj2B98[0xC];
+    /* 2BA4 */ s32 unk2BA4;
+} SeasonModeEntryMenu;
 /* Prepares the Season start screen. */
 void *SeasonModeEntryMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_158CC0);
-    *(s32 *)((u8 *)arg0 + 0x2ba4) = -1;
+    ((SeasonModeEntryMenu *)arg0)->vtable = ((u8 *)lbl_1_data_158CC0);
+    ((SeasonModeEntryMenu *)arg0)->unk2BA4 = -1;
     return arg0;
 }
 
@@ -194,7 +201,7 @@ void SeasonModeEntryMenu_InstallStepMethod(void *, Unk55CDA8);
 /* Selects the season entry action from its current step. */
 void SeasonModeEntryMenu_SetStep(void *arg0, s32 arg1) {
     Unk55CDA8 tbl[1];
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((SeasonModeEntryMenu *)arg0)->unk2BA4 = arg1;
     tbl[0] = ((Unk55CDA8 *)lbl_1_rodata_40118)[0];
     SeasonModeEntryMenu_InstallStepMethod(arg0, tbl[arg1]);
 }
@@ -202,7 +209,7 @@ void SeasonModeEntryMenu_SetStep(void *arg0, s32 arg1) {
 /* Stores the action for the current step of season mode entry. */
 void SeasonModeEntryMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 arg1) {
     Unk55CDA8 *__restrict src = &arg1;
-    Unk55CDA8 *__restrict dst = (Unk55CDA8 *)((u8 *)arg0 + 0x2B98);
+    Unk55CDA8 *__restrict dst = (Unk55CDA8 *)((SeasonModeEntryMenu *)arg0)->obj2B98;
     dst->unk0 = src->unk0;
     dst->unk4 = src->unk4;
     dst->unk8 = src->unk8;
@@ -221,11 +228,11 @@ extern "C" void SeasonModeEntryMenu_OpenSeasonSetup(VObj652B *arg0) {
 #pragma cplusplus reset
 
 void SeasonSetup_SetStartChoice(void *arg0, int arg1) {
-    *(int *)((u8 *)arg0 + 0x118) = arg1;
+    ((SeasonSetup *)arg0)->unk118 = arg1;
 }
 
 void SeasonSetup_SetHasSaveData(void *arg0, int arg1) {
-    *(u8 *)((u8 *)arg0 + 0x111) = arg1;
+    ((SeasonSetup *)arg0)->unk111 = arg1;
 }
 
 #pragma cplusplus on

@@ -1,5 +1,7 @@
 /* Life, LifeShop and LifeStats. Code from 0x4A0E54 to 0x4A5508 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/life/life_player_data_data.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "pair.h"
@@ -508,12 +510,12 @@ void Life_ResetCondition(void) {
 #pragma dont_inline on
 /* Stores which player is the user's in MLB Life. */
 void Life_SetPlayerId(u16 arg0) {
-    *(s16 *)gLifePlayer = arg0;
+    ((LifePlayerData *)gLifePlayer)->playerId = arg0;
 }
 #pragma dont_inline reset
 /* Tells which player is the user's in MLB Life. */
 u16 Life_GetPlayerId(void) {
-    return *(u16 *)gLifePlayer;
+    return ((LifePlayerData *)gLifePlayer)->playerId;
 }
 #pragma dont_inline reset
 
@@ -577,12 +579,12 @@ int Life_GetFatigue(void) {
 }
 
 void Life_SetNickname(s32 arg0) {
-    gLifePlayer[0x93] = arg0;
+    ((LifePlayerData *)gLifePlayer)->nickname = arg0;
 }
 
 /* Tells what kind of player the MLB Life player is. */
 int Life_GetNickname(void) {
-    return ((u8 *)gLifePlayer)[0x93];
+    return ((LifePlayerData *)gLifePlayer)->nickname;
 }
 
 void Life_AddSecondMood(s8 arg0) {
@@ -663,21 +665,21 @@ s32 Life_CalcRankAfter(s8 arg0) {
 #pragma dont_inline on
 /* Notes rank points the MLB Life player will get at the end of the day. */
 void Life_AddDayRankPoints(s8 arg0) {
-    s32 v = arg0 + gLifePlayer[0x1D];
+    s32 v = arg0 + ((LifePlayerData *)gLifePlayer)->dayRankPoints;
     s32 hi = (v > 0x7F) ? 0x7F : v;
     s32 lo = (hi > -0x80) ? hi : -0x80;
-    gLifePlayer[0x1D] = lo;
+    ((LifePlayerData *)gLifePlayer)->dayRankPoints = lo;
 }
 #pragma dont_inline reset
 
 /* Sets the rank points waiting for the end of the day. */
 void Life_SetDayRankPoints(s8 arg0) {
-    gLifePlayer[0x1D] = arg0;
+    ((LifePlayerData *)gLifePlayer)->dayRankPoints = arg0;
 }
 
 /* Tells the rank points waiting for the end of the day. */
 u8 Life_GetDayRankPoints(void) {
-    return gLifePlayer[0x1D];
+    return ((LifePlayerData *)gLifePlayer)->dayRankPoints;
 }
 
 /* Sets the form of the MLB Life player the screens show. */
@@ -825,11 +827,11 @@ void Life_AddPracticeBonusDays(s32 arg0, s8 arg1) {
     if (v > 0) {
         r = v;
     }
-    gLifePlayer[arg0 + 0x94] = r;
+    gLifePlayer[arg0 + OFFSET_OF(LifePlayerData, unk94)] = r;
 }
 
 /* Tells the days left of one of the three practice bonuses. */
-u8 Life_GetPracticeBonusDays(s32 arg0) { return gLifePlayer[arg0 + 0x94]; }
+u8 Life_GetPracticeBonusDays(s32 arg0) { return gLifePlayer[arg0 + OFFSET_OF(LifePlayerData, unk94)]; }
 
 /* Adds days in which the MLB Life player gets hurt less, for one of three strengths. */
 void Life_AddInjuryGuardDays(s32 arg0, s8 arg1) {
@@ -842,11 +844,11 @@ void Life_AddInjuryGuardDays(s32 arg0, s8 arg1) {
     if (v > 0) {
         r = v;
     }
-    gLifePlayer[arg0 + 0x97] = r;
+    gLifePlayer[arg0 + OFFSET_OF(LifePlayerData, unk97)] = r;
 }
 
 /* Tells the days left of one of the three protections against injuries. */
-u8 Life_GetInjuryGuardDays(s32 arg0) { return gLifePlayer[arg0 + 0x97]; }
+u8 Life_GetInjuryGuardDays(s32 arg0) { return gLifePlayer[arg0 + OFFSET_OF(LifePlayerData, unk97)]; }
 
 void fn_1_4A1EE4(s8 arg0) {
     s16 v = arg0 + (u8)gLifePlayer[0x12];
@@ -879,13 +881,13 @@ u8 Life_GetMedicineCount(void) {
 }
 
 void Life_AddMinorsMatches(s32 arg0) {
-    ((u8 *)gLifePlayer)[0x1E] += arg0;
+    ((LifePlayerData *)gLifePlayer)->minorsMatches += arg0;
 }
 
-void Life_SetMinorsMatches(s32 arg0) { ((u8 *)gLifePlayer)[0x1E] = arg0; }
+void Life_SetMinorsMatches(s32 arg0) { ((LifePlayerData *)gLifePlayer)->minorsMatches = arg0; }
 
 u8 Life_GetMinorsMatches(void) {
-    return gLifePlayer[0x1E];
+    return ((LifePlayerData *)gLifePlayer)->minorsMatches;
 }
 
 void Life_AddSponsorGearCount(s32 arg0) { ((u8 *)gLifePlayer)[0x16] += arg0; }
@@ -898,52 +900,52 @@ void Life_AddRoutineDays1(s8 arg0) {
     s16 v = arg0 + (u8)gLifePlayer[0x18];
     s32 hi = (v > 0x7F) ? 0x7F : v;
     s32 lo = (hi > -0x7F) ? hi : -0x7F;
-    gLifePlayer[0x18] = lo;
+    ((LifePlayerData *)gLifePlayer)->routineDays1 = lo;
 }
 
 u8 Life_GetRoutineDays1(void) {
-    return gLifePlayer[0x18];
+    return ((LifePlayerData *)gLifePlayer)->routineDays1;
 }
 
 void Life_AddRoutineDays2(s8 arg0) {
     s16 v = arg0 + (u8)gLifePlayer[0x19];
     s32 hi = (v > 0x7F) ? 0x7F : v;
     s32 lo = (hi > -0x7F) ? hi : -0x7F;
-    gLifePlayer[0x19] = lo;
+    ((LifePlayerData *)gLifePlayer)->routineDays2 = lo;
 }
 
 u8 Life_GetRoutineDays2(void) {
-    return *((u8 *)gLifePlayer + 0x19);
+    return ((LifePlayerData *)gLifePlayer)->routineDays2;
 }
 
 void Life_AddRoutineDays3(s8 arg0) {
     s16 v = arg0 + (u8)gLifePlayer[0x1A];
     s32 hi = (v > 0x7F) ? 0x7F : v;
     s32 lo = (hi > -0x7F) ? hi : -0x7F;
-    gLifePlayer[0x1A] = lo;
+    ((LifePlayerData *)gLifePlayer)->routineDays3 = lo;
 }
 
 u8 Life_GetRoutineDays3(void) {
-    return gLifePlayer[0x1A];
+    return ((LifePlayerData *)gLifePlayer)->routineDays3;
 }
 
 void Life_AddRoutineDays4(s8 arg0) {
     s16 v = arg0 + (u8)gLifePlayer[0x1B];
     s32 hi = (v > 0x7F) ? 0x7F : v;
     s32 lo = (hi > -0x7F) ? hi : -0x7F;
-    gLifePlayer[0x1B] = lo;
+    ((LifePlayerData *)gLifePlayer)->routineDays4 = lo;
 }
 
 u8 Life_GetRoutineDays4(void) {
-    return gLifePlayer[0x1B];
+    return ((LifePlayerData *)gLifePlayer)->routineDays4;
 }
 
-void fn_1_4A212C(u8 arg0) { ((u8 *)gLifePlayer)[0x1C] = arg0; }
+void fn_1_4A212C(u8 arg0) { ((LifePlayerData *)gLifePlayer)->unk1C = arg0; }
 
 void fn_1_4A213C(s32 arg0) {
     u32 v = 9999999;
     if (arg0 < v) v = arg0;
-    *(u32 *)((u8 *)gLifePlayer + 0x70) = v;
+    ((LifePlayerData *)gLifePlayer)->unk70 = v;
 }
 
 void Life_AddRenewalOffers(u8 arg0) { ((u8 *)gLifePlayer)[0x14] += arg0; }
@@ -954,73 +956,73 @@ u8 Life_GetRenewalOffers(void) { return ((u8 *)gLifePlayer)[0x14]; }
 
 /* Adds or takes money from the MLB Life player and keeps the total earned and spent this month. */
 void Life_AddMoney(s32 arg0) {
-    s32 v = arg0 + *(s32 *)(gLifePlayer + 0x50);
-    *(s32 *)(gLifePlayer + 0x50) = (v < 9999999) ? v : 9999999;
+    s32 v = arg0 + ((LifePlayerData *)gLifePlayer)->money;
+    ((LifePlayerData *)gLifePlayer)->money = (v < 9999999) ? v : 9999999;
     if (arg0 > 0) {
-        u32 w = arg0 + *(u32 *)(gLifePlayer + 0x74);
-        *(u32 *)(gLifePlayer + 0x74) = (w < 9999999) ? w : 9999999;
+        u32 w = arg0 + (u32)((LifePlayerData *)gLifePlayer)->monthIncome;
+        ((LifePlayerData *)gLifePlayer)->monthIncome = (w < 9999999) ? w : 9999999;
     } else if (arg0 < 0) {
-        u32 w = -arg0 + *(u32 *)(gLifePlayer + 0x78);
-        *(u32 *)(gLifePlayer + 0x78) = (w < 9999999) ? w : 9999999;
+        u32 w = -arg0 + (u32)((LifePlayerData *)gLifePlayer)->monthExpenses;
+        *(u32 *)&((LifePlayerData *)gLifePlayer)->monthExpenses = (w < 9999999) ? w : 9999999;
     }
 }
 
 /* Sets the money of the MLB Life player. */
 void Life_SetMoney(s32 arg0) {
-    *(s32 *)(gLifePlayer + 0x50) = (arg0 < 9999999) ? arg0 : 9999999;
+    ((LifePlayerData *)gLifePlayer)->money = (arg0 < 9999999) ? arg0 : 9999999;
 }
 
 /* Tells the money of the MLB Life player, in hundreds of dollars. */
-s32 Life_GetMoney(void) { return *(s32 *)(gLifePlayer + 0x50); }
+s32 Life_GetMoney(void) { return ((LifePlayerData *)gLifePlayer)->money; }
 
 /* Sets the yearly salary of the MLB Life player. */
 void Life_SetSalary(u32 arg0) {
     u32 v = 9999999;
     if (arg0 < v) v = arg0;
-    *(u32 *)((u8 *)gLifePlayer + 0x44) = v;
+    ((LifePlayerData *)gLifePlayer)->salary = v;
 }
 
 /* Tells what the player earns in MLB Life. */
-u32 Life_GetSalary(void) { return *(u32 *)((u8 *)gLifePlayer + 0x44); }
+u32 Life_GetSalary(void) { return (u32)((LifePlayerData *)gLifePlayer)->salary; }
 
 /* Sets the salary the MLB Life player will have next year. */
 void Life_SetNextSalary(u32 arg0) {
     u32 v = 9999999;
     if (arg0 < v) v = arg0;
-    *(u32 *)((u8 *)gLifePlayer + 0x48) = v;
+    ((LifePlayerData *)gLifePlayer)->nextSalary = v;
 }
 
 /* Tells the salary the MLB Life player will have next year. */
-u32 Life_GetNextSalary(void) { return *(u32 *)((u8 *)gLifePlayer + 0x48); }
+u32 Life_GetNextSalary(void) { return (u32)((LifePlayerData *)gLifePlayer)->nextSalary; }
 
 /* Adds a month's pay to what the MLB Life player was paid this year. */
 void Life_AddYearEarnings(u32 arg0) {
-    u32 sum = arg0 + *(u32 *)((u8 *)gLifePlayer + 0x54);
-    *(u32 *)((u8 *)gLifePlayer + 0x54) = (sum < 9999999) ? sum : 9999999;
+    u32 sum = arg0 + (u32)((LifePlayerData *)gLifePlayer)->yearEarnings;
+    ((LifePlayerData *)gLifePlayer)->yearEarnings = (sum < 9999999) ? sum : 9999999;
 }
 
 /* Sets what the MLB Life player was paid this year. */
 void Life_SetYearEarnings(u32 arg0) {
     u32 v = 9999999;
     if (arg0 < v) v = arg0;
-    *(u32 *)((u8 *)gLifePlayer + 0x54) = v;
+    ((LifePlayerData *)gLifePlayer)->yearEarnings = v;
 }
 
 /* Tells what the MLB Life player was paid this year. */
-u32 Life_GetYearEarnings(void) { return *(u32 *)((u8 *)gLifePlayer + 0x54); }
+u32 Life_GetYearEarnings(void) { return (u32)((LifePlayerData *)gLifePlayer)->yearEarnings; }
 
 /* Adds a year's salary to what the MLB Life player has earned in his career. */
 void Life_AddCareerEarnings(u32 arg0) {
-    u32 *p = (u32 *)((u8 *)gLifePlayer + 0x58);
+    u32 *p = (u32 *)&((LifePlayerData *)gLifePlayer)->unk58;
     u32 sum = arg0 + *p;
     *p = sum < 9999999 ? sum : 9999999;
 }
 
 /* Sets the tax the MLB Life player pays over the year. */
-void Life_SetYearTax(s32 arg0) { *(s32 *)((u8 *)gLifePlayer + 0x4C) = arg0; }
+void Life_SetYearTax(s32 arg0) { ((LifePlayerData *)gLifePlayer)->yearTax = arg0; }
 
 void Life_AddShopSpending(s32 arg0) {
-    u32 *p = (u32 *)((u8 *)gLifePlayer + 0x64);
+    u32 *p = (u32 *)&((LifePlayerData *)gLifePlayer)->unk64;
     u32 sum = arg0 + *p;
     *p = sum < 9999999 ? sum : 9999999;
 }
@@ -1029,21 +1031,21 @@ u32 Life_GetShopSpending(void) { return ((u32 *)gLifePlayer)[0x64 / 4]; }
 
 /* Adds a donation to the totals of the year and of the career. */
 void Life_AddDonation(s32 arg0) {
-    u32 sum = arg0 + *(u32 *)((u8 *)gLifePlayer + 0x5C);
-    *(u32 *)((u8 *)gLifePlayer + 0x5C) = (sum < 9999999) ? sum : 9999999;
-    sum = arg0 + *(u32 *)((u8 *)gLifePlayer + 0x60);
-    *(u32 *)((u8 *)gLifePlayer + 0x60) = (sum < 9999999) ? sum : 9999999;
+    u32 sum = arg0 + (u32)((LifePlayerData *)gLifePlayer)->yearDonations;
+    ((LifePlayerData *)gLifePlayer)->yearDonations = (sum < 9999999) ? sum : 9999999;
+    sum = arg0 + (u32)((LifePlayerData *)gLifePlayer)->unk60;
+    ((LifePlayerData *)gLifePlayer)->unk60 = (sum < 9999999) ? sum : 9999999;
 }
 
 /* Sets what the MLB Life player donated this year. */
 void Life_SetYearDonations(u32 arg0) {
     u32 v = 9999999;
     if (arg0 < v) v = arg0;
-    *(u32 *)((u8 *)gLifePlayer + 0x5C) = v;
+    ((LifePlayerData *)gLifePlayer)->yearDonations = v;
 }
 
 /* Tells what the MLB Life player donated this year. */
-u32 Life_GetYearDonations(void) { return *(u32 *)((u8 *)gLifePlayer + 0x5C); }
+u32 Life_GetYearDonations(void) { return (u32)((LifePlayerData *)gLifePlayer)->yearDonations; }
 
 /* Tells what the MLB Life player donated in his career. */
 s32 Life_GetCareerDonations(void) { return ((s32 *)gLifePlayer)[0x60 / 4]; }
@@ -1055,65 +1057,65 @@ void Life_SetPledgeKind(s32 arg0) { ((u8 *)gLifePlayer)[0x15] = arg0; }
 u8 Life_GetPledgeKind(void) { return ((u8 *)gLifePlayer)[0x15]; }
 
 /* Sets how much the MLB Life player promised to donate each time. */
-void Life_SetPledgeAmount(u16 arg0) { *(s16 *)((u8 *)gLifePlayer + 0x32) = arg0; }
+void Life_SetPledgeAmount(u16 arg0) { ((LifePlayerData *)gLifePlayer)->pledgeAmount = arg0; }
 
 /* Tells how much the MLB Life player promised to donate each time. */
-u16 Life_GetPledgeAmount(void) { return *(u16 *)((u8 *)gLifePlayer + 0x32); }
+u16 Life_GetPledgeAmount(void) { return ((LifePlayerData *)gLifePlayer)->pledgeAmount; }
 
 /* Sets what the MLB Life player pays each month for his house. */
-void Life_SetHousePayment(s32 arg0) { *(s16 *)((u8 *)gLifePlayer + 0x28) = arg0; }
+void Life_SetHousePayment(s32 arg0) { ((LifePlayerData *)gLifePlayer)->housePayment = arg0; }
 
 /* Tells what the MLB Life player pays each month for his house. */
-u16 Life_GetHousePayment(void) { return *(u16 *)((u8 *)gLifePlayer + 0x28); }
+u16 Life_GetHousePayment(void) { return ((LifePlayerData *)gLifePlayer)->housePayment; }
 
 /* Sets how many payments of the house are left. */
 void Life_SetHouseMonthsLeft(u16 arg0) {
-    *(u16 *)((u8 *)gLifePlayer + 0x2A) = arg0;
+    ((LifePlayerData *)gLifePlayer)->houseMonthsLeft = arg0;
 }
 
 /* Tells how many payments of the house are left. */
-u16 Life_GetHouseMonthsLeft(void) { return *(u16 *)((u8 *)gLifePlayer + 0x2A); }
+u16 Life_GetHouseMonthsLeft(void) { return ((LifePlayerData *)gLifePlayer)->houseMonthsLeft; }
 
 /* Works out what the MLB Life player is paid each month. */
 u32 Life_CalcMonthPay(void) {
     u8 *p = (u8 *)gLifePlayer;
-    return (*(u32 *)(p + 0x44) - *(u32 *)(p + 0x4C)) / 12;
+    return (*(u32 *)(p + OFFSET_OF(LifePlayerData, salary)) - *(u32 *)(p + OFFSET_OF(LifePlayerData, yearTax))) / 12;
 }
 
 /* Works out the pay of January, which also carries what is left of the division by twelve. */
 u32 Life_CalcJanuaryPay(void) {
     u8 *p = (u8 *)gLifePlayer;
-    u32 q = (*(u32 *)(p + 0x44) - *(u32 *)(p + 0x4C)) / 12;
-    return q + *(u32 *)(p + 0x44) % 12;
+    u32 q = (*(u32 *)(p + OFFSET_OF(LifePlayerData, salary)) - *(u32 *)(p + OFFSET_OF(LifePlayerData, yearTax))) / 12;
+    return q + *(u32 *)(p + OFFSET_OF(LifePlayerData, salary)) % 12;
 }
 
 /* Sets what the MLB Life player earned this month. */
 void Life_SetMonthIncome(u32 arg0) {
     u32 v = 9999999;
     if (arg0 < v) v = arg0;
-    *(u32 *)((u8 *)gLifePlayer + 0x74) = v;
+    ((LifePlayerData *)gLifePlayer)->monthIncome = v;
 }
 
 /* Tells what the MLB Life player earned this month. */
 u32 Life_GetMonthIncome(void) {
-    return *(u32 *)((u8 *)gLifePlayer + 0x74);
+    return (u32)((LifePlayerData *)gLifePlayer)->monthIncome;
 }
 
 /* Sets what the MLB Life player spent this month. */
 void Life_SetMonthExpenses(u32 arg0) {
     u32 v = 9999999;
     if (arg0 < v) v = arg0;
-    *(u32 *)((u8 *)gLifePlayer + 0x78) = v;
+    *(u32 *)&((LifePlayerData *)gLifePlayer)->monthExpenses = v;
 }
 
 /* Tells what the MLB Life player spent this month. */
 void *Life_GetMonthExpenses(void) {
-    return *(void **)(gLifePlayer + 0x78);
+    return ((LifePlayerData *)gLifePlayer)->monthExpenses;
 }
 
 /* Adds or takes fans from the MLB Life player. */
 void Life_AddFans(s32 arg0) {
-    s32 *p = (s32 *)((u8 *)gLifePlayer + 0x68);
+    s32 *p = (s32 *)&((LifePlayerData *)gLifePlayer)->fanCount;
     s32 v = arg0 + *p;
     s32 r;
     if ((u32)v > 9999999) v = 9999999;
@@ -1126,95 +1128,95 @@ void Life_AddFans(s32 arg0) {
 void Life_SetFanCount(u32 arg0) {
     u32 v = 9999999;
     if (arg0 < v) v = arg0;
-    *(u32 *)((u8 *)gLifePlayer + 0x68) = v;
+    ((LifePlayerData *)gLifePlayer)->fanCount = v;
 }
 
 /* Tells how many fans the MLB Life player has. */
-u32 Life_GetFanCount(void) { return *(u32 *)((u8 *)gLifePlayer + 0x68); }
+u32 Life_GetFanCount(void) { return (u32)((LifePlayerData *)gLifePlayer)->fanCount; }
 
-void Life_SetBabyDueDay(u32 arg0) { *(u32 *)(gLifePlayer + 0x6C) = arg0; }
+void Life_SetBabyDueDay(u32 arg0) { ((LifePlayerData *)gLifePlayer)->babyDueDay = arg0; }
 
-s32 Life_GetBabyDueDay(void) { return *(s32 *)((u8 *)gLifePlayer + 0x6c); }
+s32 Life_GetBabyDueDay(void) { return ((LifePlayerData *)gLifePlayer)->babyDueDay; }
 
-void Life_SetLastPitchDay(s16 arg0) { *(s16 *)((u8 *)gLifePlayer + 0x3c) = arg0; }
+void Life_SetLastPitchDay(s16 arg0) { ((LifePlayerData *)gLifePlayer)->lastPitchDay = arg0; }
 
-u16 Life_GetLastPitchDay(void) { return *(u16 *)(gLifePlayer + 0x3C); }
+u16 Life_GetLastPitchDay(void) { return ((LifePlayerData *)gLifePlayer)->lastPitchDay; }
 
 /* Sets the day of the last match: the first one at home in September. */
-void Life_SetRetirementDay(u16 arg0) { *(u16 *)(gLifePlayer + 0x3A) = arg0; }
+void Life_SetRetirementDay(u16 arg0) { ((LifePlayerData *)gLifePlayer)->retirementDay = arg0; }
 
 /* Tells the day of the last match before retiring, 0 if there is none. */
-u16 Life_GetRetirementDay(void) { return *(u16 *)(gLifePlayer + 0x3A); }
+u16 Life_GetRetirementDay(void) { return ((LifePlayerData *)gLifePlayer)->retirementDay; }
 
 /* Counts one more day of marriage of the MLB Life player. */
-void Life_AddMarriedDays(u16 arg0) { *(u16 *)(gLifePlayer + 0x30) += arg0; }
+void Life_AddMarriedDays(u16 arg0) { ((LifePlayerData *)gLifePlayer)->unk30 += arg0; }
 
 /* Sets how the MLB Life player grows with age: early, normal or late. */
-void Life_SetGrowthType(u8 arg0) { ((u8 *)gLifePlayer)[0x8C] = arg0; }
+void Life_SetGrowthType(u8 arg0) { ((LifePlayerData *)gLifePlayer)->growthType = arg0; }
 
 /* Tells how the MLB Life player grows with age. */
-u8 Life_GetGrowthType(void) { return ((u8 *)gLifePlayer)[0x8C]; }
+u8 Life_GetGrowthType(void) { return ((LifePlayerData *)gLifePlayer)->growthType; }
 
-void Life_SetBatterType(u8 arg0) { ((u8 *)gLifePlayer)[0x8D] = arg0; }
+void Life_SetBatterType(u8 arg0) { ((LifePlayerData *)gLifePlayer)->batterType = arg0; }
 
 /* Sets the type chosen for the new player of MLB Life. */
-void Life_SetPitcherType(u8 arg0) { ((u8 *)gLifePlayer)[0x8E] = arg0; }
+void Life_SetPitcherType(u8 arg0) { ((LifePlayerData *)gLifePlayer)->pitcherType = arg0; }
 
-u8 Life_GetBatterType(void) { return ((u8 *)gLifePlayer)[0x8D]; }
+u8 Life_GetBatterType(void) { return ((LifePlayerData *)gLifePlayer)->batterType; }
 
 /* Tells the type chosen for the new player of MLB Life. */
-u8 Life_GetPitcherType(void) { return ((u8 *)gLifePlayer)[0x8E]; }
+u8 Life_GetPitcherType(void) { return ((LifePlayerData *)gLifePlayer)->pitcherType; }
 
 /* Sets the round in which the MLB Life player was drafted. */
-void Life_SetDraftRound(u8 arg0) { ((u8 *)gLifePlayer)[0x8F] = arg0; }
+void Life_SetDraftRound(u8 arg0) { ((LifePlayerData *)gLifePlayer)->draftRound = arg0; }
 
 /* Tells the round in which the MLB Life player was drafted, 0 is the first. */
-u8 Life_GetDraftRound(void) { return ((u8 *)gLifePlayer)[0x8F]; }
+u8 Life_GetDraftRound(void) { return ((LifePlayerData *)gLifePlayer)->draftRound; }
 
-void Life_SetSchool(u8 arg0) { ((u8 *)gLifePlayer)[0x90] = arg0; }
+void Life_SetSchool(u8 arg0) { ((LifePlayerData *)gLifePlayer)->school = arg0; }
 
-u8 Life_GetSchool(void) { return ((u8 *)gLifePlayer)[0x90]; }
+u8 Life_GetSchool(void) { return ((LifePlayerData *)gLifePlayer)->school; }
 
 /* Sets the hobby chosen for the new player of MLB Life. */
-void Life_SetHobby(s32 arg0) { ((u8 *)gLifePlayer)[0x91] = arg0; }
+void Life_SetHobby(s32 arg0) { ((LifePlayerData *)gLifePlayer)->hobby = arg0; }
 
 /* Tells the hobby chosen for the new player of MLB Life. */
-s32 Life_GetHobby(void) { return ((u8 *)gLifePlayer)[0x91]; }
+s32 Life_GetHobby(void) { return ((LifePlayerData *)gLifePlayer)->hobby; }
 
 /* Sets the house where the MLB Life player lives. */
-void Life_SetHouse(s32 arg0) { ((u8 *)gLifePlayer)[0x92] = arg0; }
+void Life_SetHouse(s32 arg0) { ((LifePlayerData *)gLifePlayer)->house = arg0; }
 
 /* Tells the house where the MLB Life player lives. */
-s32 Life_GetHouse(void) { return ((u8 *)gLifePlayer)[0x92]; }
+s32 Life_GetHouse(void) { return ((LifePlayerData *)gLifePlayer)->house; }
 
 /* Sets which agent works for the MLB Life player. */
-void Life_SetAgent(s16 arg0) { *(s16 *)((u8 *)gLifePlayer + 0x2C) = arg0; }
+void Life_SetAgent(s16 arg0) { ((LifePlayerData *)gLifePlayer)->agent = arg0; }
 
 /* Tells which agent works for the MLB Life player. */
-u16 Life_GetAgent(void) { return *(u16 *)((u8 *)gLifePlayer + 0x2C); }
+u16 Life_GetAgent(void) { return ((LifePlayerData *)gLifePlayer)->agent; }
 
 /* Sets who the wife of the MLB Life player is. */
-void Life_SetSpouse(s32 arg0) { *(s16 *)((u8 *)gLifePlayer + 0x2E) = arg0; }
+void Life_SetSpouse(s32 arg0) { ((LifePlayerData *)gLifePlayer)->spouse = arg0; }
 
 /* Tells who the wife of the MLB Life player is, 0 if he is single. */
-s32 Life_GetSpouse(void) { return *(u16 *)((u8 *)gLifePlayer + 0x2E); }
+s32 Life_GetSpouse(void) { return ((LifePlayerData *)gLifePlayer)->spouse; }
 
 /* Sets who the MLB Life player is going to marry. */
-void Life_SetFiancee(s32 arg0) { *(s16 *)((u8 *)gLifePlayer + 0x34) = arg0; }
+void Life_SetFiancee(s32 arg0) { ((LifePlayerData *)gLifePlayer)->fiancee = arg0; }
 
 /* Tells who the MLB Life player is going to marry, 0 if nobody. */
-s32 Life_GetFiancee(void) { return *(u16 *)((u8 *)gLifePlayer + 0x34); }
+s32 Life_GetFiancee(void) { return ((LifePlayerData *)gLifePlayer)->fiancee; }
 
 /* Sets which girl was invited to watch the match. */
-void Life_SetMatchGuest(s32 arg0) { *(u16 *)((u8 *)gLifePlayer + 0x36) = arg0; }
+void Life_SetMatchGuest(s32 arg0) { ((LifePlayerData *)gLifePlayer)->matchGuest = arg0; }
 
 /* Tells which girl was invited to watch the match. */
-u16 Life_GetMatchGuest(void) { return *(u16 *)((u8 *)gLifePlayer + 0x36); }
+u16 Life_GetMatchGuest(void) { return ((LifePlayerData *)gLifePlayer)->matchGuest; }
 
 /* Marks a girl as the girlfriend of the MLB Life player. */
 void Life_StartDating(s32 arg0) {
     u8 *p = (u8 *)gLifePlayer + ((arg0 - 6) << 2);
-    *(u32 *)(p + 0x6824) |= 0x20000;
+    *(u32 *)(p + OFFSET_OF(LifePlayerData, items6764[6])) |= 0x20000;
 }
 
 #pragma push
@@ -1224,7 +1226,7 @@ u32 Life_IsDating(s32 arg0) {
     if (arg0 < 6 || arg0 > 11) {
         return 0;
     }
-    return (*(u32 *)((u8 *)gLifePlayer + ((arg0 - 6) << 2) + 0x6824) >> 17) & 1;
+    return (*(u32 *)((u8 *)gLifePlayer + ((arg0 - 6) << 2) + OFFSET_OF(LifePlayerData, items6764[6])) >> 17) & 1;
 }
 #pragma pop
 void Life_StoreWantedOrder(void *arg0_) {
@@ -1233,40 +1235,40 @@ void Life_StoreWantedOrder(void *arg0_) {
 /* Tells where in the order the MLB Life player asked to bat. */
 u8 Life_GetWantedOrder(void) { return ((u8 *)gLifePlayer)[0x17]; }
 
-void Life_SetTrait(s32 arg0, u8 arg1) { gLifePlayer[arg0 + 0x9A] = arg1; }
+void Life_SetTrait(s32 arg0, u8 arg1) { gLifePlayer[arg0 + OFFSET_OF(LifePlayerData, unk9A)] = arg1; }
 
 /* Tells one of the two traits chosen for the new player of MLB Life. */
-u8 Life_GetTrait(s32 arg0) { return gLifePlayer[arg0 + 0x9A]; }
+u8 Life_GetTrait(s32 arg0) { return gLifePlayer[arg0 + OFFSET_OF(LifePlayerData, unk9A)]; }
 
 /* Stores the trait chosen in the third question about the new player. */
-void Life_SetLastTrait(s32 arg0, u8 arg1) { gLifePlayer[arg0 + 0x9C] = arg1; }
+void Life_SetLastTrait(s32 arg0, u8 arg1) { gLifePlayer[arg0 + OFFSET_OF(LifePlayerData, unk9C)] = arg1; }
 
 /* Tells the trait chosen in the third question about the new player. */
-u8 Life_GetLastTrait(s32 arg0) { return gLifePlayer[arg0 + 0x9C]; }
+u8 Life_GetLastTrait(s32 arg0) { return gLifePlayer[arg0 + OFFSET_OF(LifePlayerData, unk9C)]; }
 
 /* Sets how many of a medicine are left in the shop. */
-void LifeShop_SetMedicineStock(s32 arg0, s32 arg1) { u8 i = arg0 - 1; (gLifePlayer + 0x9D)[i] = arg1; }
+void LifeShop_SetMedicineStock(s32 arg0, s32 arg1) { u8 i = arg0 - 1; ((LifePlayerData *)gLifePlayer)->unk9D[i] = arg1; }
 
 /* Tells how many of a medicine are left in the shop. */
-u8 LifeShop_GetMedicineStock(u8 arg0) { u8 i = arg0 - 1; return (gLifePlayer + 0x9D)[i]; }
+u8 LifeShop_GetMedicineStock(u8 arg0) { u8 i = arg0 - 1; return ((LifePlayerData *)gLifePlayer)->unk9D[i]; }
 
 /* Sets the level of a hobby skill. */
-void Life_SetSkillLevel(s32 arg0, u8 arg1) { *(u8 *)((u8 *)gLifePlayer + arg0 * 4 + 0xB0) = arg1; }
+void Life_SetSkillLevel(s32 arg0, u8 arg1) { *(u8 *)((u8 *)gLifePlayer + arg0 * 4 + OFFSET_OF(LifePlayerData, objAE[2])) = arg1; }
 
 /* Tells the experience of a hobby skill towards the next level. */
-u16 Life_GetSkillExp(s32 arg0) { return *(u16 *)((u8 *)gLifePlayer + arg0 * 4 + 0xAE); }
+u16 Life_GetSkillExp(s32 arg0) { return *(u16 *)((u8 *)gLifePlayer + arg0 * 4 + OFFSET_OF(LifePlayerData, objAE)); }
 
 /* Tells the level of a hobby skill: golf, fishing, culture, video games, darts, chess, style or drinking. */
-u8 Life_GetSkillLevel(s32 arg0) { return *(u8 *)((u8 *)gLifePlayer + arg0 * 4 + 0xB0); }
+u8 Life_GetSkillLevel(s32 arg0) { return *(u8 *)((u8 *)gLifePlayer + arg0 * 4 + OFFSET_OF(LifePlayerData, objAE[2])); }
 
 #pragma function_align 4
 /* Adds experience to a hobby skill and raises or lowers its level; tells if it changed. */
 s32 Life_AddSkillExp(s32 arg0, s16 arg1)
 {
     u8 *p = (u8 *)gLifePlayer + arg0 * 4;
-    u8 level = p[0xB0];
+    u8 level = p[OFFSET_OF(LifePlayerData, objAE[2])];
     s32 carry = 0;
-    arg1 = (s16)(arg1 + *(u16 *)(p + 0xAE));
+    arg1 = (s16)(arg1 + *(u16 *)(p + OFFSET_OF(LifePlayerData, objAE)));
     if (arg1 > 0xFF) {
         while (arg1 >= 0xFF) {
             carry++;
@@ -1286,31 +1288,31 @@ s32 Life_AddSkillExp(s32 arg0, s16 arg1)
             arg1 = (s16)(arg1 + 0xFF);
         }
     }
-    *(s16 *)(p + 0xAE) = arg1;
-    p[0xB0] = p[0xB0] + carry;
-    if (p[0xB0] >= 6) {
-        p[0xB0] = 6;
+    *(s16 *)(p + OFFSET_OF(LifePlayerData, objAE)) = arg1;
+    p[OFFSET_OF(LifePlayerData, objAE[2])] = p[OFFSET_OF(LifePlayerData, objAE[2])] + carry;
+    if (p[OFFSET_OF(LifePlayerData, objAE[2])] >= 6) {
+        p[OFFSET_OF(LifePlayerData, objAE[2])] = 6;
     }
-    return p[0xB0] != level;
+    return p[OFFSET_OF(LifePlayerData, objAE[2])] != level;
 }
 #pragma function_align reset
 
 /* Gives the experience the MLB Life player has in each ability. */
-void *Life_GetAbilityExp(void) { return (char *)gLifePlayer + 0x1070; }
+void *Life_GetAbilityExp(void) { return (((LifePlayerData *)gLifePlayer)->lifePlayerData1070); }
 
 /* Gives the experience won today, before it is added to the abilities. */
-void *Life_GetDayExp(void) { return (char *)gLifePlayer + 0x1112; }
+void *Life_GetDayExp(void) { return (((LifePlayerData *)gLifePlayer)->lifePlayerData1112); }
 
 /* Gives how far each ability of the MLB Life player can grow or fall. */
-void *Life_GetGrowthLimits(void) { return (char *)gLifePlayer + 0x11B4; }
+void *Life_GetGrowthLimits(void) { return (((LifePlayerData *)gLifePlayer)->lifePlayerData11B4); }
 
-void *Life_GetPracticeRecord(s32 arg0) { return (char *)gLifePlayer + arg0 * 4 + 0x11CA; }
+void *Life_GetPracticeRecord(s32 arg0) { return (char *)gLifePlayer + arg0 * 4 + OFFSET_OF(LifePlayerData, lifePlayerData11B4[22]); }
 
 /* Gives the notes about one of the six girls of MLB Life. */
-void *Life_GetGirlRecord(s32 arg0) { return (char *)gLifePlayer + arg0 * 4 + 0x6824; }
+void *Life_GetGirlRecord(s32 arg0) { return (char *)gLifePlayer + arg0 * 4 + OFFSET_OF(LifePlayerData, items6764[6]); }
 
 /* Gives the marks of the feats that already gave rank points. */
-u32 *Life_GetFeatFlags(void) { return (u32 *)((char *)gLifePlayer + 0x683C); }
+u32 *Life_GetFeatFlags(void) { return (u32 *)&((LifePlayerData *)gLifePlayer)->items6764[6].unk18; }
 
 typedef union {
     Fn4A2A60Obj fields;
@@ -1347,21 +1349,21 @@ void Life_ClearNewPlayer(void) {
 }
 
 /* Gives the record of the wife or of a child. */
-s32 *Life_GetFamilyMember(s32 arg0) { return (s32 *)((char *)gLifePlayer + arg0 * 32 + 0x6764); }
+s32 *Life_GetFamilyMember(s32 arg0) { return (s32 *)&((LifePlayerData *)gLifePlayer)->items6764[arg0]; }
 
-u8 Life_GetCareerClubCount(void) { return ((u8 *)gLifePlayer)[0x125A]; }
+u8 Life_GetCareerClubCount(void) { return ((LifePlayerData *)gLifePlayer)->careerClubCount; }
 
 void Life_AddCareerClub(u32 arg0) {
     u8 *base = (u8 *)gLifePlayer;
-    if (base[0x125A] < 0xC) {
-        ((u32 *)(base + 0x125C))[base[0x125A]++] = arg0;
+    if (base[OFFSET_OF(LifePlayerData, careerClubCount)] < 0xC) {
+        ((u32 *)(base + 0x125C))[base[OFFSET_OF(LifePlayerData, careerClubCount)]++] = arg0;
     }
 }
 
-u32 Life_GetCareerClub(s32 arg0) { return *(u32 *)((u8 *)gLifePlayer + arg0 * 4 + 0x125C); }
+u32 Life_GetCareerClub(s32 arg0) { return ((LifePlayerData *)gLifePlayer)->unk125C[arg0]; }
 
 /* Tells how many entries the history of the career has. */
-u16 Life_GetHistoryCount(void) { return *(u16 *)((u8 *)gLifePlayer + 0x1290); }
+u16 Life_GetHistoryCount(void) { return ((LifePlayerData *)gLifePlayer)->historyCount; }
 
 /* Adds an entry to the history of the MLB Life career, up to 399. */
 void Life_AddHistoryEntry(Rec4A2BC4 *__restrict arg0) {
@@ -1377,10 +1379,10 @@ void Life_AddHistoryEntry(Rec4A2BC4 *__restrict arg0) {
 }
 
 /* Gives one entry of the history of the career in MLB Life. */
-void *Life_GetHistoryEntry(s32 arg0) { return gLifePlayer + arg0 * 12 + 0x1294; }
+void *Life_GetHistoryEntry(s32 arg0) { return gLifePlayer + arg0 * 12 + OFFSET_OF(LifePlayerData, obj1294); }
 
 /* Tells how many titles and awards the MLB Life player has won. */
-u16 Life_GetTitleCount(void) { return *(u16 *)(gLifePlayer + 0x2554); }
+u16 Life_GetTitleCount(void) { return ((LifePlayerData *)gLifePlayer)->titleCount; }
 
 /* Adds an entry to the list of titles and awards, up to 399. */
 void Life_AddTitleEntry(Rec4A2C3C *__restrict arg0) {
@@ -1396,10 +1398,10 @@ void Life_AddTitleEntry(Rec4A2C3C *__restrict arg0) {
 }
 
 /* Gives one entry of the list of titles and awards. */
-Unk4A2C8C *Life_GetTitleEntry(s32 arg0) { return (Unk4A2C8C *)(gLifePlayer + arg0 * 12 + 0x2558); }
+Unk4A2C8C *Life_GetTitleEntry(s32 arg0) { return (Unk4A2C8C *)(gLifePlayer + arg0 * 12 + OFFSET_OF(LifePlayerData, obj2558)); }
 
 /* Tells how many rumours have been heard in MLB Life. */
-u16 Life_GetRumorCount(void) { return *(u16 *)(gLifePlayer + 0x3818); }
+u16 Life_GetRumorCount(void) { return ((LifePlayerData *)gLifePlayer)->rumorCount; }
 
 /* Adds an entry to the list of rumours, up to 399. */
 void Life_AddRumorEntry(Rec4A2BC4 *__restrict arg0) {
@@ -1415,9 +1417,9 @@ void Life_AddRumorEntry(Rec4A2BC4 *__restrict arg0) {
 }
 
 /* Gives one entry of the list of rumours. */
-void *Life_GetRumorEntry(s32 arg0) { return (u8 *)gLifePlayer + arg0 * 0xC + 0x381C; }
+void *Life_GetRumorEntry(s32 arg0) { return (u8 *)gLifePlayer + arg0 * 0xC + OFFSET_OF(LifePlayerData, obj381C); }
 
-u16 Life_GetGoalCount(void) { return *(u16 *)(gLifePlayer + 0x4ADC); }
+u16 Life_GetGoalCount(void) { return ((LifePlayerData *)gLifePlayer)->goalCount; }
 
 void Life_AddGoalEntry(Rec4A2D2C *__restrict arg0) {
     RecLog4A2D2C *log = (RecLog4A2D2C *)gLifePlayer;
@@ -1432,31 +1434,31 @@ void Life_AddGoalEntry(Rec4A2D2C *__restrict arg0) {
     }
 }
 
-void *Life_GetGoalEntry(s32 arg0) { return (u8 *)gLifePlayer + arg0 * 0x10 + 0x4AE0; }
+void *Life_GetGoalEntry(s32 arg0) { return (&((LifePlayerData *)gLifePlayer)->unk4AE0[arg0]); }
 
 /* Puts an article in one of the nine places the MLB Life player wears. */
 void Life_SetEquippedItem(s32 arg0, U16Pair *__restrict arg1) {
-    u16 *__restrict d = (u16 *)((u8 *)gLifePlayer + arg0 * 4 + 0x5760);
+    u16 *__restrict d = (u16 *)((u8 *)gLifePlayer + arg0 * 4 + OFFSET_OF(LifePlayerData, obj5760));
     d[0] = arg1->a;
     d[1] = arg1->b;
 }
 
 /* Gives the article in one of the nine places the MLB Life player wears. */
-void *Life_GetEquippedItem(s32 arg0) { return (u8 *)gLifePlayer + arg0 * 4 + 0x5760; }
+void *Life_GetEquippedItem(s32 arg0) { return (u8 *)gLifePlayer + arg0 * 4 + OFFSET_OF(LifePlayerData, obj5760); }
 
 /* Empties one of the nine places the MLB Life player wears. */
 void Life_ClearEquippedItem(s32 arg0) {
     u8 *e = (u8 *)gLifePlayer + arg0 * 4;
-    *(u16 *)(e + 0x5760) = 0;
-    *(u16 *)(e + 0x5762) = 0;
+    *(u16 *)(e + OFFSET_OF(LifePlayerData, obj5760)) = 0;
+    *(u16 *)(e + OFFSET_OF(LifePlayerData, obj5760[2])) = 0;
 }
 
 /* Gives an article kept at home in MLB Life. */
-u16 *Life_GetHomeItem(s32 arg0) { return (u16 *)(gLifePlayer + arg0 * 4 + 0x5784); }
+u16 *Life_GetHomeItem(s32 arg0) { return (u16 *)(gLifePlayer + arg0 * 4 + OFFSET_OF(LifePlayerData, obj5784)); }
 
 /* Puts an article in one of the 80 places at home. */
 void Life_SetHomeItem(s32 arg0, U16Pair *__restrict arg1) {
-    u16 *__restrict d = (u16 *)((u8 *)gLifePlayer + arg0 * 4 + 0x5784);
+    u16 *__restrict d = (u16 *)((u8 *)gLifePlayer + arg0 * 4 + OFFSET_OF(LifePlayerData, obj5784));
     d[0] = arg1->a;
     d[1] = arg1->b;
 }
@@ -1510,7 +1512,7 @@ s32 Life_AddHomeItem(const Pair4A31 *__restrict pair) {
 }
 
 /* Gives one of the six cars of the MLB Life player. */
-u8 *Life_GetCar(s32 arg0) { return (u8 *)gLifePlayer + arg0 * 8 + 0x58C4; }
+u8 *Life_GetCar(s32 arg0) { return (u8 *)gLifePlayer + arg0 * 8 + OFFSET_OF(LifePlayerData, unk58C4); }
 
 /* Puts a car in the garage; tells if there was a place. */
 s32 Life_AddCar(u8 *__restrict arg0) {
@@ -1520,10 +1522,10 @@ s32 Life_AddCar(u8 *__restrict arg0) {
     for (i = 0; i < 6; i++) {
         if (p[0x58C4] == 0) {
             base += i * 8;
-            base[0x58C4] = arg0[0];
-            base[0x58C5] = arg0[1];
-            base[0x58C6] = arg0[2];
-            *(u32 *)(base + 0x58C8) = *(u32 *)(arg0 + 4);
+            base[OFFSET_OF(LifePlayerData, unk58C4)] = arg0[0];
+            base[OFFSET_OF(LifePlayerData, unk58C4[0][1])] = arg0[1];
+            base[OFFSET_OF(LifePlayerData, unk58C4[0][2])] = arg0[2];
+            *(u32 *)(base + OFFSET_OF(LifePlayerData, unk58C4[0][4])) = *(u32 *)(arg0 + 4);
             return 1;
         }
         p += 8;
@@ -1559,12 +1561,12 @@ void Life_RemoveCar(s32 place) {
 s32 Life_CountCars(void) {
     u8 *b = (u8 *)gLifePlayer;
     s32 n = 0;
-    if (b[0x58C4] != 0) n++;
-    if (b[0x58CC] != 0) n++;
-    if (b[0x58D4] != 0) n++;
-    if (b[0x58DC] != 0) n++;
-    if (b[0x58E4] != 0) n++;
-    if (b[0x58EC] != 0) n++;
+    if (b[OFFSET_OF(LifePlayerData, unk58C4)] != 0) n++;
+    if (b[OFFSET_OF(LifePlayerData, unk58C4[1])] != 0) n++;
+    if (b[OFFSET_OF(LifePlayerData, unk58C4[2])] != 0) n++;
+    if (b[OFFSET_OF(LifePlayerData, unk58C4[3])] != 0) n++;
+    if (b[OFFSET_OF(LifePlayerData, unk58C4[4])] != 0) n++;
+    if (b[OFFSET_OF(LifePlayerData, unk58C4[5])] != 0) n++;
     return n;
 }
 typedef struct Record4A35 {
@@ -1811,10 +1813,10 @@ inline Work4A3F::Work4A3F() {}
 #pragma cplusplus reset
 
 /* Gives the copy of the MLB Life player as he was one year. */
-void *Life_GetYearRecord(s32 arg0) { return (u8 *)gLifePlayer + arg0 * 0xB0 + 0x58F4; }
+void *Life_GetYearRecord(s32 arg0) { return (u8 *)gLifePlayer + arg0 * 0xB0 + OFFSET_OF(LifePlayerData, unk58F4); }
 
 /* Gives what was noted down when the MLB Life player retired: years, age and season. */
-u8 *Life_GetRetirementData(void) { return (u8 *)gLifePlayer + 0x6844; }
+u8 *Life_GetRetirementData(void) { return (u8 *)&((LifePlayerData *)gLifePlayer)->items6764[7]; }
 
 void Life_SetMovedThisMonth(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 f : 1; u32 rest : 31; } *)gLifePlayer)->f = arg0; }
 

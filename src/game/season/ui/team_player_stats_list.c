@@ -1,5 +1,7 @@
 /* StatsListAttachment, TeamPlayerStatsList and StatsListDisplay. Code from 0x572120 to 0x572DA8 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/team_player_stats_list_data.h"
+#include "game/season/ui/stats_list_display_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
@@ -620,22 +622,22 @@ extern "C" void TeamPlayerStatsList_BuildColumns(S572120 *self, void *arg1) {
 /* Prepares the statistics list and its position. */
 void *StatsListDisplay_CreatePositionedList(void *arg0) {
     StatsListDisplay_Create(arg0);
-    Math_ClearVec4((char *)arg0 + 0x280);
+    Math_ClearVec4(((StatsListDisplay *)arg0)->obj280);
     return arg0;
 }
 
 /* Initializes the display parts of a statistics list. */
 void *StatsListDisplay_Create(void *arg0) {
-    ColumnWidthList_Create((char *)arg0 + 0x10);
-    StatsListAttachment_Create((char *)arg0 + 0x130);
-    M2C_FIELD(arg0, s32 *, 0x25C) = 1;
-    Math_ClearVec4((char *)arg0 + 0x260);
+    ColumnWidthList_Create(((StatsListDisplay *)arg0)->obj10);
+    StatsListAttachment_Create(((StatsListDisplay *)arg0)->obj130);
+    ((StatsListDisplay *)arg0)->unk25C = 1;
+    Math_ClearVec4(((StatsListDisplay *)arg0)->obj260);
     return arg0;
 }
 
 /* Prepares the link used to attach a statistics list. */
 void *StatsListAttachment_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_14A720);
+    ((StatsListAttachment *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_14A720);
     StatsListAttachment_InitAttachment(arg0);
     return arg0;
 }
@@ -656,8 +658,8 @@ void *StatsListAttachment_Destroy(register void *arg0, register int arg1) {
 /* Releases the statistics list’s two display components. */
 void *StatsListDisplay_ReleaseParts(void *arg0, int arg1) {
     if (arg0 != 0) {
-        StatsListAttachment_Destroy((char *)arg0 + 0x130, -1);
-        ColumnWidthList_Destroy((char *)arg0 + 0x10, -1);
+        StatsListAttachment_Destroy(((StatsListDisplay *)arg0)->obj130, -1);
+        ColumnWidthList_Destroy(((StatsListDisplay *)arg0)->obj10, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -730,19 +732,19 @@ extern "C" void TeamPlayerStatsList_DrawVisibleRows(S5729AC *self) {
 
 /* Adds a player to the statistics list. */
 void TeamPlayerStatsList_AppendPlayerRow(u8 *arg0, void *arg1) {
-    ((void **)(arg0 + 0xF5C))[*(s32 *)(arg0 + 0xF58)] = arg1;
-    (*(s32 *)(arg0 + 0xF58))++;
+    ((TeamPlayerStatsList *)arg0)->unkF5C[((TeamPlayerStatsList *)arg0)->unkF58] = arg1;
+    (((TeamPlayerStatsList *)arg0)->unkF58)++;
 }
 
 /* Finds the player highlighted in the statistics list. */
 u16 TeamPlayerStatsList_GetSelectedPlayer(u8 *arg0) {
     s32 ScrollListBase_GetIndex(void);
-    return *(u16 *)(*(u8 **)(arg0 + ScrollListBase_GetIndex() * 4 + 0xF5C) + 2);
+    return *(u16 *)(*(u8 * *)&((TeamPlayerStatsList *)arg0)->unkF5C[ScrollListBase_GetIndex()] + 2);
 }
 
 /* Clears the list before loading a new group of players. */
 void TeamPlayerStatsList_ClearPlayerRows(u8 *arg0) {
-    *(s32 *)(arg0 + 0xF58) = 0;
+    ((TeamPlayerStatsList *)arg0)->unkF58 = 0;
 }
 
 extern void *lbl_1_data_14A780[];
@@ -755,7 +757,7 @@ void *StatsListAttachment_InitAttachment(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    StatsListAttachment_InitLinkHead((char *)arg0 + 0x10);
+    StatsListAttachment_InitLinkHead(((StatsListAttachment *)arg0)->obj10);
     return arg0;
 }
 
@@ -764,11 +766,11 @@ void *StatsListAttachment_DestroyLinkHead(void *, s32);
 /* Releases the list attachment and its owned display. */
 void *StatsListAttachment_DestroyAttachment(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_14A780);
+        ((StatsListAttachment *)arg0)->vtable = ((u8 *)lbl_1_data_14A780);
         StatsListAttachment_ClearAttachment(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        StatsListAttachment_DestroyLinkHead((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((StatsListAttachment *)arg0)->unk18) + 4) = 0;
+        *(int *)&((StatsListAttachment *)arg0)->unk18 = 0;
+        StatsListAttachment_DestroyLinkHead(((StatsListAttachment *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -778,14 +780,14 @@ void *StatsListAttachment_DestroyAttachment(void *arg0, int arg1) {
 /* Detaches and clears the attached display. */
 extern "C" int StatsListAttachment_ClearAttachment(StatsListAttachment *self) {
     Unk4071D8 *p;
-    *(s32 *)(*(char **)((char *)self + 0x18) + 4) = 0;
-    *(s32 *)((char *)self + 0x18) = 0;
-    p = *(Unk4071D8 **)((char *)self + 0x14);
+    *(s32 *)(((char *)((StatsListAttachment *)self)->unk18) + 4) = 0;
+    *(s32 *)&((StatsListAttachment *)self)->unk18 = 0;
+    p = ((Unk4071D8 *)((StatsListAttachment *)self)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    self->unk18 = (char *)self + 0x10;
-    self->unk14 = (char *)self + 0x10;
+    self->unk18 = ((StatsListAttachment *)self)->obj10;
+    self->unk14 = ((StatsListAttachment *)self)->obj10;
     self->unk4 = 0;
     self->unk8 = 1;
     self->unkC = 0;
@@ -807,11 +809,11 @@ void StatsListAttachment_InitLinkHead(void *arg0) {
 extern "C" void *StatsListAttachment_DestroyLinkHead(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Unk4072EC *p;
-        *(void **)arg0 = ((u32 *)lbl_1_data_14A78C);
-        p = *(Unk4072EC **)((char *)arg0 + 4);
+        ((StatsListAttachment *)arg0)->vtable = ((u32 *)lbl_1_data_14A78C);
+        p = ((Unk4072EC *)((StatsListAttachment *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(Unk4072EC **)((char *)arg0 + 4) = 0;
+            *(Unk4072EC * *)&((StatsListAttachment *)arg0)->unk4 = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

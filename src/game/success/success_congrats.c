@@ -1,5 +1,8 @@
 /* SuccessMatch, SuccessCongrats and SuccessControlMenu. Code from 0x1CB138 to 0x1CBD34 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_page_data.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -28,17 +31,17 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/screen.h"
 
-/* Success Congrats: 0x5C bytes. */
+/* 0x5C bytes */
 typedef struct SuccessCongrats {
-    u8 pad0[0x44];
+    /* 00 */ SuccessPage page;
     /* 44 */ void *unk44;
     /* 48 */ void *button48;
     /* 4C */ void *button4C;
     /* 50 */ void *picture;
     /* 54 */ s32 unk54;
     /* 58 */ u8 unk58;
-    u8 pad59[0x3];
 } SuccessCongrats;
+
 extern void *SuccessPage_CreateButton(void *, void *, void *, u32, s32);
 extern u8 lbl_1_bss_BA58[];
 #pragma cplusplus on
@@ -996,7 +999,7 @@ u8 SuccessMatch_GetTeamStadium(u8 arg0) {
 /* Tells what kind of match or practice is being played in Success. */
 u8 SuccessMatch_GetKind(void) {
     extern u8 lbl_1_bss_BA58[232];
-    return lbl_1_bss_BA58[0x13E];
+    return ((SuccessState *)lbl_1_bss_BA58)->matchKind;
 }
 
 /* Tells if the match is one of the September ones of the first or second year. */
@@ -1008,7 +1011,7 @@ u8 SuccessMatch_GetOccasion(void *arg0) {
 /* Gives the team the player faces. */
 u8 SuccessMatch_GetRival(void) {
     extern u8 lbl_1_bss_BA58[232];
-    return lbl_1_bss_BA58[0x13F];
+    return ((SuccessState *)lbl_1_bss_BA58)->rival;
 }
 
 /* Gives the team the player is in. */
@@ -1021,7 +1024,7 @@ u8 SuccessMatch_GetOwnTeam(void) {
 #pragma dont_inline on
 /* Tells whether the player's team is the home team. */
 s32 SuccessMatch_IsAtHome(void) {
-    return lbl_1_bss_BA58[0x140] == 0;
+    return ((SuccessState *)lbl_1_bss_BA58)->isVisitor == 0;
 }
 #pragma dont_inline reset
 
@@ -1031,7 +1034,7 @@ u8 fn_1_1CBA58(void) {
 
 extern u8 Player_GetMainPosition(void *);
 static inline s32 fn_1_1CBA84_isMode34(void) {
-    return lbl_1_bss_BA58[0x13E] == 3 || lbl_1_bss_BA58[0x13E] == 4;
+    return ((SuccessState *)lbl_1_bss_BA58)->matchKind == 3 || ((SuccessState *)lbl_1_bss_BA58)->matchKind == 4;
 }
 
 s32 fn_1_1CBA60(void) {
@@ -1060,14 +1063,14 @@ s32 SuccessMatch_IsPitchingPractice(void) {
 /* Tells whether a match or practice of any kind is set. */
 s32 SuccessMatch_IsAnyKind(void) {
     extern u8 lbl_1_bss_BA58[232];
-    return lbl_1_bss_BA58[0x13E] >= 1u;
+    return ((SuccessState *)lbl_1_bss_BA58)->matchKind >= 1u;
 }
 
 /* Tells whether it is one of the special matches or practices of Success. */
 s32 SuccessMatch_IsSpecialKind(void) {
     extern u8 lbl_1_bss_BA58[232];
     s32 r = 0;
-    if ((u8)(lbl_1_bss_BA58[0x13E] + 0xFE) <= 2) {
+    if ((u8)(((SuccessState *)lbl_1_bss_BA58)->matchKind + 0xFE) <= 2) {
         r = 1;
     }
     return r;
@@ -1100,7 +1103,7 @@ extern u8 lbl_1_bss_BA58[];
 s32 SuccessMatch_IsAtHome(void);
 /* Gives the number shown in the batting and pitching practices. */
 s16 SuccessMatch_GetPracticeCount(void) {
-    return *(s16 *)(lbl_1_bss_BA58 + 0x144);
+    return ((SuccessState *)lbl_1_bss_BA58)->practiceCount;
 }
 
 /* Finds a player of the team by his number: oneself or one of the forty mates. */
@@ -1111,10 +1114,10 @@ u8 *SuccessMates_FindPlayer(u16 arg0) {
     if (arg0 == 0xFA1) {
         result = lbl_1_bss_BA58;
     } else {
-        p = lbl_1_bss_BA58 + 0x17C;
+        p = (u8 *)((SuccessState *)lbl_1_bss_BA58)->mates;
         for (i = 0; i < 0x28; i++) {
-            if (arg0 == Player_GetId(p)) {
-                result = ((u8 (*)[0x104])(lbl_1_bss_BA58 + 0x17C))[i];
+            if (arg0 == Player_GetId(&((SuccessState *)lbl_1_bss_BA58)->mates[i])) {
+                result = ((u8 (*)[0x104])(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, mates)))[i];
                 break;
             }
             p += 0x104;

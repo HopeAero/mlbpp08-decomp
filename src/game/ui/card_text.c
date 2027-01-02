@@ -1,5 +1,7 @@
 /* CardText. Code from 0x4EE3F0 to 0x4EEAC8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/text_base_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -234,7 +236,7 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma cplusplus on
 
-static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
+static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = (u8 *)&((GlyphText *)self)->list.head; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -370,19 +372,30 @@ typedef struct NumberLayout4EA854 {
 
 #pragma cplusplus on
 
+typedef struct CardText {
+    /* 000 */ TextBase base;
+    /* 178 */ s16 unk178;
+    /* 17A */ s16 unk17A;
+    /* 17C */ s16 unk17C;
+    /* 17E */ s16 unk17E;
+    /* 180 */ s16 unk180;
+    /* 182 */ s16 unk182;
+    /* 184 */ u8 pad184[0x1C];
+} CardText;
+
 extern "C" void *CardText_New(void *arg0, s32 arg1) {
     u8 *p = (u8 *)Memory_NewInHeap(0x190, 1);
     if (p != 0) {
         TextBase_Create(p);
         *(void **)p = ((u8 *)lbl_1_data_141F80);
-        *(s16 *)(p + 0x178) = 0x10;
-        *(s16 *)(p + 0x17A) = 0x1C;
-        *(s16 *)(p + 0x17C) = 0x10;
-        *(s16 *)(p + 0x17E) = 0x1C;
-        *(s16 *)(p + 0x180) = 0;
-        *(s16 *)(p + 0x182) = 0;
+        *(s16 *)(p + OFFSET_OF(CardText, unk178)) = 0x10;
+        *(s16 *)(p + OFFSET_OF(CardText, unk17A)) = 0x1C;
+        *(s16 *)(p + OFFSET_OF(CardText, unk17C)) = 0x10;
+        *(s16 *)(p + OFFSET_OF(CardText, unk17E)) = 0x1C;
+        *(s16 *)(p + OFFSET_OF(CardText, unk180)) = 0;
+        *(s16 *)(p + OFFSET_OF(CardText, unk182)) = 0;
         Picture_SetLinearFilter(p, 0);
-        *(s32 *)(p + 0x150) = 2;
+        ((CardText *)p)->base.unk150 = 2;
     }
     if (p != 0) {
         if (((V4EE3F0 *)p)->vf44(arg1, arg1) == 0) {

@@ -212,7 +212,8 @@ extern MenuCallback lbl_1_data_158EB0[];
 extern void *lbl_1_data_158EA4[];
 
 typedef struct MonthlyResultsMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ s32 unk2B98;
     /* 2B9C */ s32 unk2B9C;
     /* 2BA0 */ void *unk2BA0;
@@ -240,7 +241,7 @@ typedef struct MonthlyResultsMenu {
 } MonthlyResultsMenu;
 void *MonthlyResultsMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_158EB0);
+    ((MonthlyResultsMenu *)arg0)->vtable = ((u8 *)lbl_1_data_158EB0);
     ((MonthlyResultsMenu *)arg0)->unk2BE0 = 0;
     ((MonthlyResultsMenu *)arg0)->unk2BE4 = 0;
     *(struct Rod12 *)((u8 *)arg0 + 0x2BE8) = (*(struct Rod12 *)lbl_1_data_158EA4);

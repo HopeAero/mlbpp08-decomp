@@ -10,10 +10,12 @@ typedef struct IdList {
     /* 04 */ s32 unk4;
     /* 08 */ s32 unk8;
     /* 0C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 0010 */ u8 obj10[0x4];
     /* 14 */ void *unk14;
     /* 18 */ void *unk18;
     u8 pad1C[0x70];
+    /* 008C */ u8 pad8C[0x10];
+    /* 009C */ u32 unk9C;
 } IdList;
 
 #endif

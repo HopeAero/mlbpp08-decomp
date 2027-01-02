@@ -414,7 +414,7 @@ extern "C" Obj4E3F3C *GlyphText_Destroy(Obj4E3F3C *arg0, s32 arg1) {
         if (arg0->unk1B4 != 0) {
             Memory_DeleteArray((void *)arg0->unk1B4);
         }
-        o = (Obj4E4030 *)((u8 *)arg0 + 4);
+        o = (Obj4E4030 *)&((GlyphText *)arg0)->list;
         arg0->unk1B4 = 0;
         if (o != 0) {
             if (o != 0) {
@@ -475,20 +475,20 @@ extern "C" void GlyphText_Copy(s32 *self, u8 *other) {
     VCls501FE8 *o;
     ((s32 *)self[7])[1] = 0;
     o = (VCls501FE8 *)self[6];
-    self[7] = 0;
+    ((GlyphText *)self)->list.head.prev = 0;
     if (o != 0) {
         o->vf08(1);
     }
-    self[7] = (s32)(self + 5);
-    self[6] = (s32)(self + 5);
-    self[2] = 0;
-    self[3] = 1;
-    self[4] = 0;
-    for (i = 0; i < *(u32 *)(other + 8); i++) {
-        ((u16 *)self[7])[self[4] + 6] = H4E47E4(other, i);
-        self[2] = self[2] + 1;
-        self[4] = self[4] + 1;
-        if (self[4] >= 200) {
+    *(s32 *)&((GlyphText *)self)->list.head.prev = (s32)(self + 5);
+    *(s32 *)&((GlyphText *)self)->list.head.next = (s32)(self + 5);
+    ((GlyphText *)self)->list.count = 0;
+    ((GlyphText *)self)->list.blocks = 1;
+    ((GlyphText *)self)->list.used = 0;
+    for (i = 0; i < ((GlyphText *)other)->list.count; i++) {
+        ((u16 *)self[7])[((GlyphText *)self)->list.used + 6] = H4E47E4(other, i);
+        ((GlyphText *)self)->list.count = (s32)((GlyphText *)self)->list.count + 1;
+        ((GlyphText *)self)->list.used = ((GlyphText *)self)->list.used + 1;
+        if (((GlyphText *)self)->list.used >= 200) {
             n = (s32 *)Memory_NewInHeap(0x19c, 1);
             if (n != 0) {
                 n[0] = (s32)((u32 *)lbl_1_data_1417CC);
@@ -496,12 +496,12 @@ extern "C" void GlyphText_Copy(s32 *self, u8 *other) {
                 n[1] = (s32)n;
             }
             if (n != 0) {
-                n[2] = self[7];
+                n[2] = (s32)((GlyphText *)self)->list.head.prev;
                 n[1] = (s32)(self + 5);
                 ((s32 *)self[7])[1] = (s32)n;
-                self[7] = (s32)n;
-                self[3] = self[3] + 1;
-                self[4] = 0;
+                *(s32 *)&((GlyphText *)self)->list.head.prev = (s32)n;
+                ((GlyphText *)self)->list.blocks = ((GlyphText *)self)->list.blocks + 1;
+                ((GlyphText *)self)->list.used = 0;
             }
         }
     }
@@ -513,20 +513,20 @@ extern "C" void GlyphText_SetString(s32 *arg0, u16 *arg1) {
     s32 *n;
     ((s32 *) arg0[7])[1] = 0;
     VCls501FE8 *o = (VCls501FE8 *) arg0[6];
-    arg0[7] = 0;
+    ((GlyphText *)arg0)->list.head.prev = 0;
     if (o != 0) {
         o->vf08(1);
     }
-    arg0[7] = (s32) (arg0 + 5);
-    arg0[6] = (s32) (arg0 + 5);
-    arg0[2] = 0;
-    arg0[3] = 1;
-    arg0[4] = 0;
+    *(s32 *)&((GlyphText *)arg0)->list.head.prev = (s32) (arg0 + 5);
+    *(s32 *)&((GlyphText *)arg0)->list.head.next = (s32) (arg0 + 5);
+    ((GlyphText *)arg0)->list.count = 0;
+    ((GlyphText *)arg0)->list.blocks = 1;
+    ((GlyphText *)arg0)->list.used = 0;
     while (*arg1 != 0xFFFF) {
-        ((u16 *) arg0[7])[arg0[4] + 6] = *(u16 *) (u8 *) arg1;
-        arg0[2] = arg0[2] + 1;
-        arg0[4] = arg0[4] + 1;
-        if (arg0[4] >= 200) {
+        ((u16 *) arg0[7])[((GlyphText *)arg0)->list.used + 6] = *(u16 *) (u8 *) arg1;
+        ((GlyphText *)arg0)->list.count = (s32)((GlyphText *)arg0)->list.count + 1;
+        ((GlyphText *)arg0)->list.used = ((GlyphText *)arg0)->list.used + 1;
+        if (((GlyphText *)arg0)->list.used >= 200) {
             n = (s32 *) Memory_NewInHeap(0x19c, 1);
             if (n != NULL) {
                 n[0] = (s32) ((u32 *)lbl_1_data_1417CC);
@@ -534,12 +534,12 @@ extern "C" void GlyphText_SetString(s32 *arg0, u16 *arg1) {
                 n[1] = (s32) n;
             }
             if (n != NULL) {
-                n[2] = arg0[7];
+                n[2] = (s32)((GlyphText *)arg0)->list.head.prev;
                 n[1] = (s32) (arg0 + 5);
                 ((s32 *) arg0[7])[1] = (s32) n;
-                arg0[7] = (s32) n;
-                arg0[3] = arg0[3] + 1;
-                arg0[4] = 0;
+                *(s32 *)&((GlyphText *)arg0)->list.head.prev = (s32) n;
+                ((GlyphText *)arg0)->list.blocks = ((GlyphText *)arg0)->list.blocks + 1;
+                ((GlyphText *)arg0)->list.used = 0;
             }
         }
         arg1++;
@@ -762,13 +762,13 @@ extern "C" Obj4E53E0 *GlyphList_Destroy(Obj4E53E0 *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void *GlyphList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VCls501FE8 *obj = *(VCls501FE8 **)((char *)arg0 + 4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_1417CC);
+        VCls501FE8 *obj = ((VCls501FE8 *)((GlyphList *)arg0)->count);
+        ((GlyphList *)arg0)->vt = ((u32 *)lbl_1_data_1417CC);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VCls501FE8 **)((char *)arg0 + 4) = 0;
+            ((GlyphList *)arg0)->count = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

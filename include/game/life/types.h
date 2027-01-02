@@ -596,7 +596,11 @@ class Result4A3F {
 
 #pragma cplusplus reset
 
-typedef struct S41C2 { s32 a, b; } S41C2;
+/* 0x8 bytes */
+typedef struct S41C2 {
+    /* 00 */ s32 a;
+    /* 04 */ s32 b;
+} S41C2;
 
 typedef struct { u8 v[10]; } Stats4ADD94;
 

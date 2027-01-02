@@ -1,5 +1,9 @@
 /* PlayerEditor, EditNameMenu and EditSession. Code from 0x4FC760 to 0x4FF6E8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
+#include "game/edit/q4_e5140_data.h"
+#include "game/edit/edit_session.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/edit/types.h"
@@ -43,7 +47,8 @@
 
 /* Player Editor: 0xC6A0 bytes. */
 typedef struct PlayerEditor {
-    /* 0000 */ u8 pad0[0x2940];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x293C];
     /* 2940 */ u8 obj2940[0x1C0];
     /* 2B00 */ u8 obj2B00[0xC00];
     /* 3700 */ u8 obj3700[0xA00];
@@ -107,16 +112,16 @@ static inline u16 *Q4E4CFC_At(const Q4E4CFC_It *it) {
     blk = it->idx / 200;
     off = it->idx % 200;
     node = it->cont + 0x10;
-    for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
-    return (u16 *)(node + 0xC) + off;
+    for (k = 0; k < blk; k++) node = (u8 *)((ListBlock *)node)->next;
+    return (u16 *)(node + OFFSET_OF(ListBlock, items)) + off;
 }
 static inline u16 Q4E5140_At(u8 *self, u32 i) {
     u32 blk = i / 200;
     u32 off = i % 200;
-    u8 *node = self + 0x14;
+    u8 *node = ((Q4E5140 *)self)->obj14;
     u32 k;
-    for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
-    return *(u16 *)(node + 0xC + off * 2);
+    for (k = 0; k < blk; k++) node = (u8 *)((ListBlock *)node)->next;
+    return *(u16 *)(node + OFFSET_OF(ListBlock, items) + off * 2);
 }
 extern void *memset(void *, int, u32);
 extern void *PlayerTable_GetById(u16);
@@ -324,7 +329,7 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma cplusplus on
 
-static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
+static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = (u8 *)((ListBlock *)node)->next; return *(u16 *)(node + OFFSET_OF(ListBlock, items) + off * 2); }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -570,7 +575,7 @@ void *PlayerEditor_Create(void *arg0) {
     u8 *self = arg0;
     u8 value;
     MenuScreen_Create(self);
-    *(void **)self = ((u8 *)lbl_1_data_142F8C);
+    ((PlayerEditor *)self)->vtable = ((u8 *)lbl_1_data_142F8C);
     __construct_array(((PlayerEditor *)self)->obj2940, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 2);
     __construct_array(((PlayerEditor *)self)->obj2B00, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 0xC);
     __construct_array(((PlayerEditor *)self)->obj3700, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 0xA);
@@ -608,7 +613,7 @@ void *PlayerEditor_Create(void *arg0) {
     ((PlayerEditor *)self)->unkC69C = 0;
     ((PlayerEditor *)self)->unkC69D = 0;
     value = EditSession_IsEdited(EditSession_Get());
-    fn_1_779F4((u8 *)EditSession_Get() + 0x24, value);
+    fn_1_779F4(&((EditSession *)EditSession_Get())->player, value);
     return self;
 }
 
@@ -640,7 +645,7 @@ extern "C" void *lbl_1_data_142F8C[];
 /* Destroys the player editor. */
 extern "C" u8 *PlayerEditor_Destroy(u8 *self, s32 flag) {
     if (self != 0) {
-        *(u8 **)self = ((u8 *)lbl_1_data_142F8C);
+        ((u8 *)((PlayerEditor *)self)->vtable) = ((u8 *)lbl_1_data_142F8C);
         SlideGroup_Reset(((PlayerEditor *)self)->obj5A24);
         if (((D4FC978 *)((PlayerEditor *)self)->cursorFrame) != 0) {
             delete ((D4FC978 *)((PlayerEditor *)self)->cursorFrame);
@@ -679,7 +684,7 @@ extern "C" u8 *PlayerEditor_Destroy(u8 *self, s32 flag) {
             *(D4FC978 **)((u8 *)&((PlayerEditor *)self)->unk5A00) = 0;
         }
         LookPreview_Destroy(((PlayerEditor *)self)->obj5A40, -1);
-        SlideGroup_Destroy(self + 0x5A24, -1);
+        SlideGroup_Destroy((u8 *)&((PlayerEditor *)self)->vtable + OFFSET_OF(PlayerEditor, obj5A24), -1);
         __destroy_arr(((PlayerEditor *)self)->obj5600, (void *)Picture_Destroy, 0x100, 4);
         __destroy_arr(((PlayerEditor *)self)->obj4900, (void *)Picture_Destroy, 0x100, 0xD);
         __destroy_arr(((PlayerEditor *)self)->obj4600, (void *)Picture_Destroy, 0x100, 3);
@@ -1046,20 +1051,20 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
     s32 iD;
     s32 i1;
     Screen_Update(arg0);
-    LookPreview_Update(arg0 + 0x5A40);
-    if ((u32)SlideGroup_IsOver(arg0 + 0x5A24) == 1) {
+    LookPreview_Update(((PlayerEditor *)arg0)->obj5A40);
+    if ((u32)SlideGroup_IsOver(((PlayerEditor *)arg0)->obj5A24) == 1) {
         if (((PlayerEditor *)arg0)->unkC68C < 100) {
             if (((PlayerEditor *)arg0)->unkC68C == 0) {
                 if (((PlayerEditor *)arg0)->unkC680 < 9) {
                     if (Input_IsUpPressed(0)) {
                         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-                        if (--*(s32 *)(arg0 + 0xC680) < 0) {
-                            *(s32 *)(arg0 + 0xC680) = 11;
+                        if (--*(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC680)) < 0) {
+                            *(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC680)) = 11;
                         }
                     } else if (Input_IsDownPressed(0)) {
                         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-                        if (++*(s32 *)(arg0 + 0xC680) >= 9) {
-                            *(s32 *)(arg0 + 0xC680) = 11;
+                        if (++*(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC680)) >= 9) {
+                            *(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC680)) = 11;
                         }
                     } else if (Input_IsHeld(0, 7)) {
                         ((PlayerEditor *)arg0)->unkC624 += 2.0f;
@@ -1075,19 +1080,19 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                 } else {
                     if (Input_IsUpPressed(0)) {
                         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-                        *(s32 *)(arg0 + 0xC680) = 8;
+                        *(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC680)) = 8;
                     } else if (Input_IsDownPressed(0)) {
                         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-                        *(s32 *)(arg0 + 0xC680) = 0;
+                        *(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC680)) = 0;
                     } else if (Input_IsLeftPressed(0)) {
                         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-                        if (--*(s32 *)(arg0 + 0xC680) < 9) {
-                            *(s32 *)(arg0 + 0xC680) = 11;
+                        if (--*(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC680)) < 9) {
+                            *(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC680)) = 11;
                         }
                     } else if (Input_IsRightPressed(0)) {
                         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-                        if (++*(s32 *)(arg0 + 0xC680) >= 12) {
-                            *(s32 *)(arg0 + 0xC680) = 9;
+                        if (++*(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC680)) >= 12) {
+                            *(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC680)) = 9;
                         }
                     }
                 }
@@ -1107,10 +1112,10 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
 
             if (Input_IsAcceptPressed(0)) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
-                switch (*(s32 *)(arg0 + 0xC68C)) {
+                switch (*(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC68C))) {
                 default:
-                    *(s32 *)((u8 *)EditSession_Get() + 4) = ((PlayerEditor *)arg0)->unkC680;
-                    switch (*(s32 *)(arg0 + 0xC680)) {
+                    ((EditSession *)EditSession_Get())->unk4 = ((PlayerEditor *)arg0)->unkC680;
+                    switch (*(s32 *)(arg0 + OFFSET_OF(PlayerEditor, unkC680))) {
                     case 0:
                         ((V4FBBE4 *)arg0)->vfC0(0x6D, 0);
                         Screen_SetState(arg0, 7);
@@ -1125,27 +1130,27 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                         
                         u16 selected;
                         u16 key;
-                        ((PlayerEditor *)arg0)->unkC684 = *(s32 *)(arg0 + 0xC680);
-                        key = Player_GetPitchingForm(((u8 *)EditSession_Get() + 0x24));
+                        ((PlayerEditor *)arg0)->unkC684 = *(s32 *)(arg0 + OFFSET_OF(PlayerEditor, unkC680));
+                        key = Player_GetPitchingForm((&((EditSession *)EditSession_Get())->player));
                         if (key == (s32)ShopItem_GetPitchingForm(0xA8) || key == (s32)ShopItem_GetPitchingForm(0xAB) ||
                             key == (s32)ShopItem_GetPitchingForm(0xA9) || key == (s32)ShopItem_GetPitchingForm(0xAA)) {
-                            *(s32 *)(arg0 + 0xC680) = 4;
+                            *(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC680)) = 4;
                         } else {
-                            *(s32 *)(arg0 + 0xC680) = PitchingForm_GetKind(key);
+                            *(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC680)) = PitchingForm_GetKind(key);
                         }
                         selected = 0;
                         x1 = 0;
                         for (i1 = 0; i1 < 5; i1++) {
                             if (PlayerEditor_FindPitchingGroup(arg0, i1, &selected)) {
                                 if (selected == 1) {
-                                    *(s32 *)(arg0 + 0xC680) = x1;
+                                    *(s32 *)(arg0 + OFFSET_OF(PlayerEditor, unkC680)) = x1;
                                     i1 = 5;
                                 }
                                 x1++;
                             }
                         }
-                        *(s32 *)(arg0 + 0xC68C) = 101;
-                        SlideGroup_StartAll(arg0 + 0x5A24, 2, 2, 0, 5);
+                        *(s32 *)(arg0 + OFFSET_OF(PlayerEditor, unkC68C)) = 101;
+                        SlideGroup_StartAll((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, obj5A24), 2, 2, 0, 5);
                         (((V4FDA24 *)((PlayerEditor *)arg0)->cursorFrame))->vf10(0);
                         return;
                     }
@@ -1153,12 +1158,12 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                         
                         u16 selected;
                         i1 = 0;
-                        ((PlayerEditor *)arg0)->unkC684 = *(s32 *)(arg0 + 0xC680);
-                        *(s32 *)(arg0 + 0xC680) = BattingForm_GetKind(Player_GetBattingForm(((u8 *)EditSession_Get() + 0x24)));
+                        ((PlayerEditor *)arg0)->unkC684 = *(s32 *)(arg0 + OFFSET_OF(PlayerEditor, unkC680));
+                        *(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC680)) = BattingForm_GetKind(Player_GetBattingForm((&((EditSession *)EditSession_Get())->player)));
                         for (i2 = 0; i2 < 5; i2++) {
                             if (PlayerEditor_HasBattingForms(arg0, i2)) {
-                                if (formNumbers_4FC760[i2] == *(s32 *)(arg0 + 0xC680)) {
-                                    *(s32 *)(arg0 + 0xC680) = i1;
+                                if (formNumbers_4FC760[i2] == *(s32 *)(arg0 + OFFSET_OF(PlayerEditor, unkC680))) {
+                                    *(s32 *)(arg0 + OFFSET_OF(PlayerEditor, unkC680)) = i1;
                                     break;
                                 }
                                 i1++;
@@ -1169,14 +1174,14 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                         for (i1 = 0; i1 < 5; i1++) {
                             if (PlayerEditor_FindBattingGroup(arg0, i1, &selected)) {
                                 if (selected == 1) {
-                                    *(s32 *)(arg0 + 0xC680) = x1;
+                                    *(s32 *)(arg0 + OFFSET_OF(PlayerEditor, unkC680)) = x1;
                                     i1 = 5;
                                 }
                                 x1++;
                             }
                         }
-                        *(s32 *)(arg0 + 0xC68C) = 102;
-                        SlideGroup_StartAll(arg0 + 0x5A24, 2, 2, 0, 5);
+                        *(s32 *)(arg0 + OFFSET_OF(PlayerEditor, unkC68C)) = 102;
+                        SlideGroup_StartAll((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, obj5A24), 2, 2, 0, 5);
                         (((V4FDA24 *)((PlayerEditor *)arg0)->cursorFrame))->vf10(0);
                         return;
                     }
@@ -1203,60 +1208,60 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                     case 8:
                         ((V4FBBE4 *)arg0)->vfC0(0x44, 0);
                         Screen_SetState(arg0, 7);
-                        *(void * *)MyDataSession_Get() = ((u8 *)EditSession_Get() + 0x24);
+                        *(void * *)MyDataSession_Get() = (&((EditSession *)EditSession_Get())->player);
                         (((V4FDA24 *)((PlayerEditor *)arg0)->cursorFrame))->vf10(0);
                         return;
                     case 9: {
                         u8 *player;
-                        Player_Copy(((u8 *)EditSession_Get() + 0x24), (u8 *)EditSession_Get() + 0x1EC);
-                        player = ((u8 *)EditSession_Get() + 0x24);
-                        *(u32 *)((u8 *)EditSession_Get() + 0x20) = Player_GetVoiceKey(((u8 *)EditSession_Get() + 0x24));
+                        Player_Copy((&((EditSession *)EditSession_Get())->player), &((EditSession *)EditSession_Get())->original);
+                        player = ((u8 *)&((EditSession *)EditSession_Get())->player);
+                        ((EditSession *)EditSession_Get())->voiceKey = Player_GetVoiceKey((&((EditSession *)EditSession_Get())->player));
                         if (Model_AreFacesOn()) {
-                            LookPreview_SetFace(arg0 + 0x5A40, (s32)Player_GetFace(player));
+                            LookPreview_SetFace((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, obj5A40), (s32)Player_GetFace(player));
                             Model_SetHairStyle(((PlayerEditor *)arg0)->unkC500, Player_GetHairStyle(player) - 1);
-                            Model_SetBeard(*(void **)(arg0 + 0xC500), Player_GetBeard(player) - 1);
-                            Model_SetGlasses(*(void **)(arg0 + 0xC500), Player_GetGlasses(player) - 1);
-                            Model_SetEarringSide(*(void **)(arg0 + 0xC500), Player_GetEarringSide(player));
+                            Model_SetBeard(*(void * *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC500)), Player_GetBeard(player) - 1);
+                            Model_SetGlasses(*(void **)(arg0 + OFFSET_OF(PlayerEditor, unkC500)), Player_GetGlasses(player) - 1);
+                            Model_SetEarringSide(*(void **)(arg0 + OFFSET_OF(PlayerEditor, unkC500)), Player_GetEarringSide(player));
                         } else {
-                            LookPreview_SetFace(arg0 + 0x5A40, 0xF6);
+                            LookPreview_SetFace((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, obj5A40), 0xF6);
                             Model_SetHairStyle(((PlayerEditor *)arg0)->unkC500, -1);
-                            Model_SetBeard(*(void **)(arg0 + 0xC500), -1);
-                            Model_SetGlasses(*(void **)(arg0 + 0xC500), -1);
-                            Model_SetEarringSide(*(void **)(arg0 + 0xC500), 0);
+                            Model_SetBeard(*(void * *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC500)), -1);
+                            Model_SetGlasses(*(void **)(arg0 + OFFSET_OF(PlayerEditor, unkC500)), -1);
+                            Model_SetEarringSide(*(void **)(arg0 + OFFSET_OF(PlayerEditor, unkC500)), 0);
                         }
-                        Model_SetGloveColor(*(void **)(arg0 + 0xC500), Player_GetGloveColor(player));
-                        Model_SetAccessory1(*(void **)(arg0 + 0xC500), Player_GetAccessory1(player));
-                        Model_SetAccessory2(*(void **)(arg0 + 0xC500), Player_GetAccessory2(player));
-                        Model_SetHairColor(*(void **)(arg0 + 0xC500), Player_GetHairColor(player));
-                        Model_SetBeardColor(*(void **)(arg0 + 0xC500), Player_GetBeardColor(player));
-                        Model_SetGlassesColor(*(void **)(arg0 + 0xC500), Player_GetGlassesColor(player));
-                        Model_SetEarringColor(*(void **)(arg0 + 0xC500), Player_GetEarringColor(player));
-                        LookPreview_SetNumber(arg0 + 0x5A40, Player_GetUniformNumber(player));
-                        LookPreview_SetHeldBat(arg0 + 0x5A40, Player_GetBatType(player));
-                        Model_SetSkinColor(*(void **)(arg0 + 0xC500), Player_GetSkinColor(player));
-                        (*(V4FDA4CPreview **)(arg0 + 0x5A14))->vf44(player);
+                        Model_SetGloveColor(*(void **)(arg0 + OFFSET_OF(PlayerEditor, unkC500)), Player_GetGloveColor(player));
+                        Model_SetAccessory1(*(void **)(arg0 + OFFSET_OF(PlayerEditor, unkC500)), Player_GetAccessory1(player));
+                        Model_SetAccessory2(*(void **)(arg0 + OFFSET_OF(PlayerEditor, unkC500)), Player_GetAccessory2(player));
+                        Model_SetHairColor(*(void **)(arg0 + OFFSET_OF(PlayerEditor, unkC500)), Player_GetHairColor(player));
+                        Model_SetBeardColor(*(void **)(arg0 + OFFSET_OF(PlayerEditor, unkC500)), Player_GetBeardColor(player));
+                        Model_SetGlassesColor(*(void **)(arg0 + OFFSET_OF(PlayerEditor, unkC500)), Player_GetGlassesColor(player));
+                        Model_SetEarringColor(*(void **)(arg0 + OFFSET_OF(PlayerEditor, unkC500)), Player_GetEarringColor(player));
+                        LookPreview_SetNumber(arg0 + OFFSET_OF(PlayerEditor, obj5A40), Player_GetUniformNumber(player));
+                        LookPreview_SetHeldBat(arg0 + OFFSET_OF(PlayerEditor, obj5A40), Player_GetBatType(player));
+                        Model_SetSkinColor(*(void **)(arg0 + OFFSET_OF(PlayerEditor, unkC500)), Player_GetSkinColor(player));
+                        (((V4FDA4CPreview *)((PlayerEditor *)arg0)->unk5A14))->vf44(player);
                         PositionBadge_SetPosition(((PlayerEditor *)arg0)->positionBadge, Player_GetMainPosition(player));
                         NumberText_SetUniformNumber(((PlayerEditor *)arg0)->numberText, Player_GetUniformNumber(player), 0);
                         ((PlayerEditor *)arg0)->unkC650 = (s32)FileData_LoadPalette(FILE_env_player_edit_main,
                             batIds_4FC760[Player_GetBatType(player)]);
-                        if (Player_GetMainPosition(((u8 *)EditSession_Get() + 0x24)) == 2) {
+                        if (Player_GetMainPosition((&((EditSession *)EditSession_Get())->player)) == 2) {
                             ((PlayerEditor *)arg0)->unkC654 = (s32)FileData_LoadPalette(FILE_env_player_edit_main,
                                 mittIds_4FC760[Player_GetGloveColor(player)]);
                         } else {
                             ((PlayerEditor *)arg0)->unkC654 = (s32)FileData_LoadPalette(FILE_env_player_edit_main,
                                 gloveIds_4FC760[Player_GetGloveColor(player)]);
                         }
-                        if (Player_GetAccessory1(((u8 *)EditSession_Get() + 0x24)) == 0) {
-                            ((V4FDA24 *)(arg0 + 0x4E00))->vf10(0);
+                        if (Player_GetAccessory1(((u8 *)&((EditSession *)EditSession_Get())->player)) == 0) {
+                            ((V4FDA24 *)(arg0 + OFFSET_OF(PlayerEditor, obj4E00)))->vf10(0);
                         } else {
-                            ((V4FDA24 *)(arg0 + 0x4E00))->vf10(1);
+                            ((V4FDA24 *)(arg0 + OFFSET_OF(PlayerEditor, obj4E00)))->vf10(1);
                             ((PlayerEditor *)arg0)->unkC658 = (s32)FileData_LoadPalette(FILE_env_player_edit_main,
                                 bandIds_4FC760[Player_GetAccessory1(player)]);
                         }
-                        if (Player_GetAccessory2(((u8 *)EditSession_Get() + 0x24)) == 0) {
-                            ((V4FDA24 *)(arg0 + 0x4F00))->vf10(0);
+                        if (Player_GetAccessory2((&((EditSession *)EditSession_Get())->player)) == 0) {
+                            ((V4FDA24 *)(arg0 + OFFSET_OF(PlayerEditor, obj4F00)))->vf10(0);
                         } else {
-                            ((V4FDA24 *)(arg0 + 0x4F00))->vf10(1);
+                            ((V4FDA24 *)(arg0 + OFFSET_OF(PlayerEditor, obj4F00)))->vf10(1);
                             ((PlayerEditor *)arg0)->unkC65C = (s32)FileData_LoadPalette(FILE_env_player_edit_main,
                                 bandIds_4FC760[Player_GetAccessory2(player)]);
                         }
@@ -1268,15 +1273,15 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                         break;
                     case 11: {
                         u8 value = EditSession_IsEdited(EditSession_Get());
-                        u16 id = Player_GetId(((u8 *)EditSession_Get() + 0x24));
+                        u16 id = Player_GetId((&((EditSession *)EditSession_Get())->player));
                         void *entry = PlayerTable_GetById(id);
-                        u8 *p = (u8 *)Roster_GetTeamSlot(Player_GetRecordTeam(((u8 *)EditSession_Get() + 0x24)), 0);
+                        u8 *p = (u8 *)Roster_GetTeamSlot(Player_GetRecordTeam((&((EditSession *)EditSession_Get())->player)), 0);
                         while (id != Roster_GetSlotPlayerId(p)) {
                             p += 8;
                         }
-                        fn_1_779F4(((u8 *)EditSession_Get() + 0x24), value);
-                        Player_Pack(entry, ((u8 *)EditSession_Get() + 0x24));
-                        Player_GetRoleSettings(p, ((u8 *)EditSession_Get() + 0x24));
+                        fn_1_779F4((&((EditSession *)EditSession_Get())->player), value);
+                        Player_Pack(entry, (&((EditSession *)EditSession_Get())->player));
+                        Player_GetRoleSettings(p, (&((EditSession *)EditSession_Get())->player));
                         if (*(u8 *)EditSession_Get() == 0) {
                             *(u8 *)EditSession_Get() = value;
                         }
@@ -1287,7 +1292,7 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                     }
                     break;
                 case 1:
-                    *(s32 *)((u8 *)EditSession_Get() + 8) = ((PlayerEditor *)arg0)->unkC680;
+                    ((EditSession *)EditSession_Get())->unk8 = ((PlayerEditor *)arg0)->unkC680;
                     ((V4FBBE4 *)arg0)->vfC0(0x6F, 0);
                     Screen_SetState(arg0, 7);
                     break;
@@ -1301,7 +1306,7 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                             x4++;
                         }
                     }
-                    *(s32 *)((u8 *)EditSession_Get() + 8) = i4;
+                    ((EditSession *)EditSession_Get())->unk8 = i4;
                     ((V4FBBE4 *)arg0)->vfC0(0x6F, 0);
                     Screen_SetState(arg0, 7);
                     break;
@@ -1309,7 +1314,7 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                 }
             } else if (Input_IsCancelPressed(0)) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1002);
-                if (*(s32 *)(arg0 + 0xC68C) == 0) {
+                if (*(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC68C)) == 0) {
                     if (((PlayerEditor *)arg0)->unkC680 >= 9) {
                         ((V4FBBE4 *)arg0)->vfC0(0x1A1, 0);
                         Screen_SetState(arg0, 7);
@@ -1317,15 +1322,15 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                         ((PlayerEditor *)arg0)->unkC680 = 10;
                     }
                 } else {
-                    *(s32 *)(arg0 + 0xC68C) = 100;
+                    *(s32 *)(arg0 + OFFSET_OF(PlayerEditor, unkC68C)) = 100;
                     ((PlayerEditor *)arg0)->unkC680 = ((PlayerEditor *)arg0)->unkC684;
-                    SlideGroup_StartAll(arg0 + 0x5A24, 2, 2, 0, 5);
+                    SlideGroup_StartAll((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, obj5A24), 2, 2, 0, 5);
                 }
             } else if (Input_IsDataPressed(0)) {
-                PlayerSheet_ShowPlayer(fn_1_E4E08(arg0), ((u8 *)EditSession_Get() + 0x24));
+                PlayerSheet_ShowPlayer(fn_1_E4E08(arg0), (&((EditSession *)EditSession_Get())->player));
                 ((V4FBBE4 *)arg0)->vf64();
             }
-            if (*(s32 *)(arg0 + 0xC68C) == 0 && ((PlayerEditor *)arg0)->unkC680 >= 9) {
+            if (*(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC68C)) == 0 && ((PlayerEditor *)arg0)->unkC680 >= 9) {
                 Screen_AttachNode(((PlayerEditor *)arg0)->cursorFrame, (void *)Screen_GetLayer(arg0, 7));
                 CursorFrame_SetSize(((PlayerEditor *)arg0)->cursorFrame, 65.0f, 45.0f);
             } else {
@@ -1333,74 +1338,74 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                 CursorFrame_SetSize(((PlayerEditor *)arg0)->cursorFrame, 132.0f, 31.0f);
             }
             s32 item = ((PlayerEditor *)arg0)->unkC680;
-            if (*(s32 *)(arg0 + 0xC68C) == 2) {
+            if (*(s32 *)(arg0 + OFFSET_OF(PlayerEditor, unkC68C)) == 2) {
                 s32 x5 = 0;
                 for (item = 0; item < 5; item++) {
                     if (PlayerEditor_HasBattingForms(arg0, item)) {
-                        if (x5 == *(s32 *)(arg0 + 0xC680)) {
+                        if (x5 == *(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC680))) {
                             break;
                         }
                         x5++;
                     }
                 }
             }
-            Pane_SetPosXY(*(void **)(arg0 + 0x5A20),
+            Pane_SetPosXY(*(void * *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, cursorFrame)),
                          Pane_GetX(((PlayerEditor *)arg0)->unkC690 + item * 0x100),
-                         Pane_GetY(*(u8 **)(arg0 + 0xC690) + item * 0x100));
-            (*(V4FDA24 **)(arg0 + 0x5A20))->vf10(1);
+                         Pane_GetY(*(u8 * *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC690)) + item * 0x100));
+            (*(V4FDA24 * *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, cursorFrame)))->vf10(1);
         } else {
             ((PlayerEditor *)arg0)->unkC68C -= 100;
             if (((PlayerEditor *)arg0)->unkC68C == 0) {
                 for (s32 iA = 0; iA < 9; iA++) {
-                    ((V4FDA24 *)(arg0 + 0x2B00 + iA * 0x100))->vf10(1);
+                    ((V4FDA24 *)(arg0 + OFFSET_OF(PlayerEditor, obj2B00) + iA * 0x100))->vf10(1);
                 }
                 ((PlayerEditor *)arg0)->unkC688 = 12;
-                ((PlayerEditor *)arg0)->unkC690 = arg0 + 0x2B00;
+                ((PlayerEditor *)arg0)->unkC690 = ((PlayerEditor *)arg0)->obj2B00;
             } else {
                 for (x1 = 0; x1 < 9; x1++) {
-                    ((V4FDA24 *)(arg0 + 0x2B00 + x1 * 0x100))->vf10(0);
+                    ((V4FDA24 *)(arg0 + OFFSET_OF(PlayerEditor, obj2B00) + x1 * 0x100))->vf10(0);
                 }
             }
-            if (*(s32 *)(arg0 + 0xC68C) == 1) {
+            if (*(s32 *)((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, unkC68C)) == 1) {
                 ((PlayerEditor *)arg0)->unkC688 = 0;
                 for (i2 = 0; i2 < 5; i2++) {
                     if (PlayerEditor_HasPitchingForms(arg0, i2)) {
-                        ((V4FDA24 *)(arg0 + 0x3700 + i2 * 0x100))->vf10(1);
+                        ((V4FDA24 *)(arg0 + OFFSET_OF(PlayerEditor, obj3700) + i2 * 0x100))->vf10(1);
                         if (positionIds_4FC760[1][i2]) {
                             ((V4FDA24 *)(arg0 + 0x3C00 + i2 * 0x100))->vf10(1);
                         }
-                        *(s32 *)(arg0 + 0xC688) += 1;
+                        *(s32 *)(arg0 + OFFSET_OF(PlayerEditor, unkC688)) += 1;
                     }
                 }
-                ((PlayerEditor *)arg0)->unkC690 = arg0 + 0x3700;
+                ((PlayerEditor *)arg0)->unkC690 = ((PlayerEditor *)arg0)->obj3700;
             } else {
                 for (iD = 0; iD < 5; iD++) {
-                    ((V4FDA24 *)(arg0 + 0x3700 + iD * 0x100))->vf10(0);
+                    ((V4FDA24 *)(arg0 + OFFSET_OF(PlayerEditor, obj3700) + iD * 0x100))->vf10(0);
                     if (positionIds_4FC760[1][iD]) {
                         ((V4FDA24 *)(arg0 + 0x3C00 + iD * 0x100))->vf10(0);
                     }
                 }
             }
-            if (*(s32 *)(arg0 + 0xC68C) == 2) {
+            if (*(s32 *)(arg0 + OFFSET_OF(PlayerEditor, unkC68C)) == 2) {
                 ((PlayerEditor *)arg0)->unkC688 = 0;
                 for (i1 = 0; i1 < 5; i1++) {
                     if (PlayerEditor_HasBattingForms(arg0, i1)) {
-                        ((V4FDA24 *)(arg0 + 0x4100 + i1 * 0x100))->vf10(1);
+                        ((V4FDA24 *)(arg0 + OFFSET_OF(PlayerEditor, obj4100) + i1 * 0x100))->vf10(1);
                         ((PlayerEditor *)arg0)->unkC688 += 1;
                     }
                 }
-                ((PlayerEditor *)arg0)->unkC690 = arg0 + 0x4100;
+                ((PlayerEditor *)arg0)->unkC690 = ((PlayerEditor *)arg0)->obj4100;
             } else {
                 for (x1 = 0; x1 < 5; x1++) {
-                    ((V4FDA24 *)(arg0 + 0x4100 + x1 * 0x100))->vf10(0);
+                    ((V4FDA24 *)(arg0 + OFFSET_OF(PlayerEditor, obj4100) + x1 * 0x100))->vf10(0);
                 }
             }
-            SlideGroup_StartAll(arg0 + 0x5A24, 1, 2, 0, 5);
-            (*(V4FDA24 **)(arg0 + 0x5A20))->vf10(0);
+            SlideGroup_StartAll((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, obj5A24), 1, 2, 0, 5);
+            (((V4FDA24 *)((PlayerEditor *)arg0)->cursorFrame))->vf10(0);
         }
     } else {
-        SlideGroup_Update(arg0 + 0x5A24);
-        (*(V4FDA24 **)(arg0 + 0x5A20))->vf10(0);
+        SlideGroup_Update((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, obj5A24));
+        (((V4FDA24 *)((PlayerEditor *)arg0)->cursorFrame))->vf10(0);
     }
 }
 #pragma cplusplus reset
@@ -1411,7 +1416,7 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
 /* Waits for the figure of the player to be loaded before the editor goes on. */
 void PlayerEditor_WaitPlayer(u8 *arg0) {
     LookPreview_Update(((PlayerEditor *)arg0)->obj5A40);
-    if (fn_1_1430C(arg0 + 0x5A40) != 0) {
+    if (fn_1_1430C((u8 *)&((PlayerEditor *)arg0)->vtable + OFFSET_OF(PlayerEditor, obj5A40)) != 0) {
         Screen_UpdateEnter(arg0);
     }
 }
@@ -1430,7 +1435,7 @@ s32 PlayerEditor_HasPitchingForms(void *arg0, s32 arg1) {
     s32 i = table[arg1][1];
     s32 start = table[arg1][0];
     s32 key;
-    key = ShopItem_FindByPitchingForm(Player_GetPitchingForm((u8 *)EditSession_Get() + 0x24));
+    key = ShopItem_FindByPitchingForm(Player_GetPitchingForm(&((EditSession *)EditSession_Get())->player));
     for (i--; i >= 0; start++, i--) {
         if (Save_IsUnlocked(start) != 0) {
             return 1;
@@ -1448,7 +1453,7 @@ s32 PlayerEditor_HasBattingForms(void *arg0, s32 arg1) {
     s32 i = table[arg1][1];
     s32 start = table[arg1][0];
     s32 key;
-    key = ShopItem_FindByBattingForm(Player_GetBattingForm((u8 *)EditSession_Get() + 0x24));
+    key = ShopItem_FindByBattingForm(Player_GetBattingForm(&((EditSession *)EditSession_Get())->player));
     for (i--; i >= 0; start++, i--) {
         if (Save_IsUnlocked(start) != 0) {
             return 1;
@@ -1467,7 +1472,7 @@ s32 PlayerEditor_FindPitchingGroup(void *arg0, s32 arg1, u16 *arg2) {
     s32 start = table[arg1][0];
     s32 key;
     *arg2 = 0;
-    key = ShopItem_FindByPitchingForm(Player_GetPitchingForm((u8 *)EditSession_Get() + 0x24));
+    key = ShopItem_FindByPitchingForm(Player_GetPitchingForm(&((EditSession *)EditSession_Get())->player));
     for (i--; i >= 0; start++, i--) {
         if (key == start) {
             *arg2 = 1;
@@ -1486,7 +1491,7 @@ s32 PlayerEditor_FindBattingGroup(void *arg0, s32 arg1, u16 *arg2) {
     s32 i = table[arg1][1];
     s32 start = table[arg1][0];
     s32 key;
-    key = ShopItem_FindByBattingForm(Player_GetBattingForm((u8 *)EditSession_Get() + 0x24));
+    key = ShopItem_FindByBattingForm(Player_GetBattingForm(&((EditSession *)EditSession_Get())->player));
     *arg2 = 0;
     for (i--; i >= 0; start++, i--) {
         if (key == start) {
@@ -1532,9 +1537,9 @@ s32 EditNameMenu_Destroy(s32 arg0, int arg1) {
 
 /* Puts the first name, last name and short name of the player in the text fields. */
 void *EditNameMenu_LoadTexts(void *arg0) {
-    NameKeyboard_SetText(arg0, 0, Player_GetFirstName((u8 *)EditSession_Get() + 0x24));
-    NameKeyboard_SetText(arg0, 1, Player_GetLastName((u8 *)EditSession_Get() + 0x24));
-    NameKeyboard_SetText(arg0, 2, Player_GetSavedName((u8 *)EditSession_Get() + 0x24));
+    NameKeyboard_SetText(arg0, 0, Player_GetFirstName(&((EditSession *)EditSession_Get())->player));
+    NameKeyboard_SetText(arg0, 1, Player_GetLastName(&((EditSession *)EditSession_Get())->player));
+    NameKeyboard_SetText(arg0, 2, Player_GetSavedName(&((EditSession *)EditSession_Get())->player));
 }
 
 /* Keeps the three names typed in the player being edited. */
@@ -1542,11 +1547,11 @@ void EditNameMenu_StoreTexts(void *arg0) {
     u8 buf[0x1c];
     EditNameMenu_FillMissing(arg0);
     NameKeyboard_GetText(arg0, 0, buf);
-    Player_SetFirstName((u8 *)EditSession_Get() + 0x24, buf);
+    Player_SetFirstName(&((EditSession *)EditSession_Get())->player, buf);
     NameKeyboard_GetText(arg0, 1, buf);
-    Player_SetLastName((u8 *)EditSession_Get() + 0x24, buf);
+    Player_SetLastName(&((EditSession *)EditSession_Get())->player, buf);
     NameKeyboard_GetText(arg0, 2, buf);
-    Player_SetSavedName((u8 *)EditSession_Get() + 0x24, buf);
+    Player_SetSavedName(&((EditSession *)EditSession_Get())->player, buf);
 }
 
 typedef struct EditNameMenu {

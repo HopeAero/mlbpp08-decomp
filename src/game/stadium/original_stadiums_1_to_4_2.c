@@ -16,27 +16,36 @@
 
 /* Org02Stadium: 0x8F0 bytes. */
 typedef struct Org02Stadium {
-    /* 0000 */ u8 pad0[0x40];
-    /* 0040 */ u8 obj40[0x1CF];
+    /* 000 */ s32 unk0;
+    u8 pad4[0x3C];
+    /* 0040 */ u8 playCamera[0x1CF];
     /* 020F */ u8 obj20F[0xC];
     /* 021B */ u8 obj21B[0xE];
     /* 0229 */ u8 obj229[0x9B];
     /* 2C4 */ s32 unk2C4;
     u8 pad2C8[0x328];
     /* 5F0 */ s32 unk5F0;
-    u8 pad5F4[0xC0];
+    u8 pad5F4[0xC];
+    /* 600 */ s32 unk600;
+    u8 pad604[0xAC];
+    /* 6B0 */ s32 unk6B0;
     /* 6B4 */ u8 *unk6B4;
-    /* 06B8 */ u8 pad6B8[0xA8];
+    /* 6B8 */ u8 *unk6B8;
+    u8 pad6BC[0xA4];
     /* 0760 */ f32 unk760;
     /* 0764 */ f32 unk764;
     /* 0768 */ f32 unk768;
     /* 076C */ f32 unk76C;
-    /* 0770 */ u8 pad770[0xCC];
-    /* 083C */ u8 obj83C[0x30];
-    /* 086C */ u8 obj86C[0x30];
+    u8 pad770[0x45];
+    /* 7B5 */ u8 unk7B5;
+    u8 pad7B6[0x2];
+    /* 7B8 */ s32 unk7B8;
+    u8 pad7BC[0x80];
+    /* 083C */ u8 textureReplace1[0x30];
+    /* 086C */ u8 textureReplace2[0x30];
     /* 89C */ s32 unk89C;
     /* 8A0 */ s32 unk8A0;
-    /* 08A4 */ u8 obj8A4[0x30];
+    /* 08A4 */ u8 textureReplace3[0x30];
     /* 8D4 */ s32 unk8D4;
     /* 8D8 */ u8 unk8D8;
     u8 pad8D9[0x3];
@@ -243,20 +252,20 @@ extern void *lbl_1_data_166568[];
 /* Sets up the invented stadium with the big neon signs (file org02) and its three animated signs. */
 s32 *Org02Stadium_Create(s32 *arg0, s32 arg1) {
     Stadium_Create(arg0, arg1);
-    arg0[0] = (s32)((u8 *)lbl_1_data_166568);
+    ((Org02Stadium *)arg0)->unk0 = (s32)((u8 *)lbl_1_data_166568);
     arg0[0x10] = (s32)((u8 *)lbl_1_data_166568) + 0x1C;
-    TextureReplace_Init(arg0 + 0x20F);
+    TextureReplace_Init((s32 *)((Org02Stadium *)arg0)->textureReplace1);
     arg0[0x219] = 0;
     arg0[0x21A] = 0;
-    TextureReplace_Init(arg0 + 0x21B);
+    TextureReplace_Init((s32 *)((Org02Stadium *)arg0)->textureReplace2);
     arg0[0x225] = 0;
     arg0[0x226] = 0;
-    arg0[0x227] = 0x18;
-    arg0[0x228] = -1;
-    TextureReplace_Init(arg0 + 0x229);
+    ((Org02Stadium *)arg0)->unk89C = 0x18;
+    ((Org02Stadium *)arg0)->unk8A0 = -1;
+    TextureReplace_Init((s32 *)((Org02Stadium *)arg0)->textureReplace3);
     arg0[0x233] = 0;
     arg0[0x234] = 0;
-    arg0[0x235] = -1;
+    ((Org02Stadium *)arg0)->unk8D4 = -1;
     ((Org02Stadium *)arg0)->unk8D8 = 0;
     return arg0;
 }
@@ -431,14 +440,14 @@ extern "C" void Org02Stadium_RunHomeRunShow(u8 *arg0, s32 arg1) {
             ((Org02Stadium *)arg0)->unk89C = 1;
             ((Org02Stadium *)arg0)->unk8DC = 6;
             if (idx != 0) {
-                (*(VObj ***)((u8 *)&((Org02Stadium *)arg0)->unk5F0))[idx]->vf10(1);
+                ((VObj **)((Org02Stadium *)arg0)->unk5F0)[idx]->vf10(1);
             }
-            *(W6F6068 *)(arg0 + 0xFC) = *(W6F6068 *)lbl_1_data_166550;
+            *(W6F6068 *)(&((Org02Stadium *)arg0)->playCamera[188]) = *(W6F6068 *)lbl_1_data_166550;
         }
     } else if (arg1 == 2) {
         idx = ((Org02Stadium *)arg0)->unk8D4;
         if (idx != 0) {
-            (*(VObj ***)((u8 *)&((Org02Stadium *)arg0)->unk5F0))[idx]->vf10(0);
+            ((VObj **)((Org02Stadium *)arg0)->unk5F0)[idx]->vf10(0);
         }
         ((Org02Stadium *)arg0)->unk89C = 0x18;
         ((Org02Stadium *)arg0)->unk8D8 = 0;
@@ -465,9 +474,9 @@ extern "C" void Org02Stadium_StartHomeRunCamera(u8 *arg0) {
             Stadium_SetHighView(arg0, 0);
             ((Org02Stadium *)arg0)->unk8E0 = 1;
         }
-        *(W6F6068 *)(arg0 + 0xFC) = *(W6F6068 *)lbl_1_data_16655C;
+        *(W6F6068 *)(&((Org02Stadium *)arg0)->playCamera[188]) = *(W6F6068 *)lbl_1_data_16655C;
     } else {
-        PlayCamera_StartHomeRunTrot(((Org02Stadium *)arg0)->obj40);
+        PlayCamera_StartHomeRunTrot(((Org02Stadium *)arg0)->playCamera);
     }
 }
 #pragma cplusplus on
@@ -479,7 +488,7 @@ extern void PlayCamera_Approach(void *, f32);
    then goes on to the batter. */
 extern "C" void Org02Stadium_UpdateHomeRunCamera(u8 *self) {
     if (((Org02Stadium *)self)->unk8D8 == 0) {
-        PlayCamera_UpdateHomeRunTrot(((Org02Stadium *)self)->obj40);
+        PlayCamera_UpdateHomeRunTrot(((Org02Stadium *)self)->playCamera);
         return;
     }
     s32 state = ((Org02Stadium *)self)->unk8E0;
@@ -487,24 +496,24 @@ extern "C" void Org02Stadium_UpdateHomeRunCamera(u8 *self) {
     if (state == 1) {
         if (t < 0) {
             ((Org02Stadium *)self)->unk8E0 = 2;
-            ((Cam704B04 *)gField)->eyeX = 18.999083f;
-            ((Cam704B04 *)gField)->eyeY = 0.19479147f;
-            ((Cam704B04 *)gField)->eyeZ = -72.54979f;
-            ((Cam704B04 *)gField)->targetX = -3.424658f;
-            ((Cam704B04 *)gField)->targetY = 1.7271185f;
-            ((Cam704B04 *)gField)->targetZ = -87.46185f;
-            ((Cam704B04 *)gField)->scale = 17.113653f;
+            ((FieldPlay *)gField)->aimX = 18.999083f;
+            ((FieldPlay *)gField)->unk7C = 0.19479147f;
+            ((FieldPlay *)gField)->aimZ = -72.54979f;
+            ((FieldPlay *)gField)->cameraX = -3.424658f;
+            ((FieldPlay *)gField)->cameraY = 1.7271185f;
+            ((FieldPlay *)gField)->cameraZ = -87.46185f;
+            ((FieldPlay *)gField)->unk6C = 17.113653f;
             ((Org02Stadium *)self)->unk2C4 = 0xFA;
             Stadium_SetCrowdLevel(self, 0);
         } else {
-            PlayCamera_Approach(((Org02Stadium *)self)->obj40, 0.01f);
-            ((Cam704B04 *)gField)->targetX += ((Cam704B04 *)gField)->stepX;
-            ((Cam704B04 *)gField)->targetZ += ((Cam704B04 *)gField)->stepZ;
-            ((Cam704B04 *)gField)->targetY += ((Cam704B04 *)gField)->stepY;
-            ((Cam704B04 *)gField)->scale += 0.02f;
+            PlayCamera_Approach(((Org02Stadium *)self)->playCamera, 0.01f);
+            ((FieldPlay *)gField)->cameraX += ((FieldPlay *)gField)->cameraVx;
+            ((FieldPlay *)gField)->cameraZ += ((FieldPlay *)gField)->cameraVz;
+            ((FieldPlay *)gField)->cameraY += ((FieldPlay *)gField)->cameraVy;
+            ((FieldPlay *)gField)->unk6C += 0.02f;
         }
     } else if (state == 2 && t < 0) {
-        if (PlayCamera_TryCutGameEndingTrot(((Org02Stadium *)self)->obj40) == 0) {
+        if (PlayCamera_TryCutGameEndingTrot(((Org02Stadium *)self)->playCamera) == 0) {
             PlayCamera_StartHomeRunThirdBase(self + 0x40);
             Stadium_SetCrowdLevel(self, 0);
         }
@@ -516,9 +525,9 @@ extern "C" void Org02Stadium_UpdateHomeRunCamera(u8 *self) {
 /* Removes the invented stadium with the big neon signs (file org02) from memory. */
 extern "C" void *Org02Stadium_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        TextureReplace_Destroy(((Org02Stadium *)arg0)->obj8A4, -1);
-        TextureReplace_Destroy(((Org02Stadium *)arg0)->obj86C, -1);
-        TextureReplace_Destroy(((Org02Stadium *)arg0)->obj83C, -1);
+        TextureReplace_Destroy(((Org02Stadium *)arg0)->textureReplace3, -1);
+        TextureReplace_Destroy(((Org02Stadium *)arg0)->textureReplace2, -1);
+        TextureReplace_Destroy(((Org02Stadium *)arg0)->textureReplace1, -1);
         Stadium_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

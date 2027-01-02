@@ -20,22 +20,30 @@
 
 /* Cut In: 0x174C4 bytes. */
 typedef struct CutIn {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ u8 obj38[0xC];
-    /* 00044 */ s32 unk44;
-    /* 00048 */ u8 unk48;
+    /* 0000 */ void *vt;
+    u8 pad4[0x34];
+    /* 0038 */ u8 state[12]; /* State */
+    /* 0044 */ s32 step;
+    /* 0048 */ u8 loaded;
     u8 pad49[0x3];
-    /* 0004C */ void *unk4C;
-    /* 00050 */ void *unk50;
-    /* 00054 */ void *unk54;
-    u8 pad58[0x80];
+    /* 004C */ void *scene;
+    /* 0050 */ void *camera;
+    /* 0054 */ void *light;
+    /* 0058 */ s32 unk58[16];
+    /* 0098 */ void *unk98[16];
     /* 000D8 */ s32 isAsked;
-    /* 000DC */ s32 unkDC;
-    u8 padE0[0x173C8];
+    /* 00DC */ s32 number;
+    /* 00E0 */ u32 frame;
+    /* 00E4 */ u32 wait;
+    /* 00E8 */ u32 unkE8[23776];
+    /* 17468 */ s32 *unk17468[16];
     /* 174A8 */ s32 unk174A8;
-    u8 pad174AC[0x8];
-    /* 174B4 */ s32 unk174B4;
-    u8 pad174B8[0xC];
+    /* 174AC */ s32 modelFile;
+    /* 174B0 */ s32 curveFile;
+    /* 174B4 */ s32 set;
+    /* 174B8 */ void *sources;
+    /* 174BC */ s32 *modelList;
+    /* 174C0 */ s32 *curveList;
 } CutIn;
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -423,7 +431,7 @@ extern void *gCutIn[2];
 /* Asks for one of the titles: home run, grand slam and so on. */
 void CutIn_SetKind(CutIn *self, s32 arg1) {
     self->isAsked = arg1;
-    self->unkDC = 0;
+    self->number = 0;
 }
 
 void CutIn_FreeScene(void *);
@@ -454,10 +462,10 @@ extern "C" void CutIn_Update(void *arg0) {
 void CutIn_Release(u8 *arg0) {
     CutIn *self = (CutIn *)arg0;
     CutIn_FreeScene((u8 *)self);
-    if (self->unk48 != 0) {
+    if (self->loaded != 0) {
         FileLoader_ReleaseList(Engine_GetFiles(), self->unk174A8);
-        self->unk48 = 0;
-        ((CutIn *)self)->unk174A8 = 0;
+        self->loaded = 0;
+        self->unk174A8 = 0;
     }
 }
 #pragma dont_inline off
@@ -545,172 +553,172 @@ extern "C" s32 CutIn_Build(CutIn_A1BA4 *self) {
     if (memory != 0) {
         memory = Scene_Init(memory);
     }
-    self->scene = memory;
-    if (self->scene == 0) {
+    ((CutIn *)self)->scene = memory;
+    if (((CutIn *)self)->scene == 0) {
         return 0;
     }
-    Screen_AttachNode(self->scene, (void *)GameRoot_GetWorldLayer());
+    Screen_AttachNode(((CutIn *)self)->scene, (void *)GameRoot_GetWorldLayer());
     memory = Memory_New(0x2C0);
     if (memory != 0) {
         memory = Camera_Create(memory);
     }
-    self->camera = (Node_A1BA4 *)memory;
-    if (self->camera == 0) {
+    *(Node_A1BA4 **)&((CutIn *)self)->camera = (Node_A1BA4 *)memory;
+    if (((CutIn *)self)->camera == 0) {
         return 0;
     }
-    Screen_AttachNode(self->camera, (void *)self->scene);
-    Camera_SetLookAt(self->camera, SetPoint_A1BA4(&eye, 0.0f, 0.0f, 0.0f), SetPoint_A1BA4(&target, 0.0f, 0.0f, 1.0f), SetPoint_A1BA4(&up, 0.0f, 1.0f, 0.0f));
-    Camera_SetClearsDepth(self->camera, 1);
+    Screen_AttachNode(((Node_A1BA4 *)((CutIn *)self)->camera), (void *)((CutIn *)self)->scene);
+    Camera_SetLookAt(((Node_A1BA4 *)((CutIn *)self)->camera), SetPoint_A1BA4(&eye, 0.0f, 0.0f, 0.0f), SetPoint_A1BA4(&target, 0.0f, 0.0f, 1.0f), SetPoint_A1BA4(&up, 0.0f, 1.0f, 0.0f));
+    Camera_SetClearsDepth(((Node_A1BA4 *)((CutIn *)self)->camera), 1);
     {
-        Node_A1BA4 *camera = self->camera;
+        Node_A1BA4 *camera = (Node_A1BA4 *)((CutIn *)self)->camera;
         camera->distance = 5.0f;
         Camera_SetChanged(camera, 1);
     }
-    self->camera->x = 0.0f;
-    self->camera->y = 3.0f;
-    self->camera->z = 25.0f;
+    ((Node_A1BA4 *)((CutIn *)self)->camera)->x = 0.0f;
+    ((Node_A1BA4 *)((CutIn *)self)->camera)->y = 3.0f;
+    ((Node_A1BA4 *)((CutIn *)self)->camera)->z = 25.0f;
     if (Practice_IsBatting() != 0) {
-        self->camera->z = 45.0f;
+        ((Node_A1BA4 *)((CutIn *)self)->camera)->z = 45.0f;
     }
-    self->camera->sizeX = 0.0f;
-    self->camera->sizeY = 0.0f;
-    self->camera->sizeZ = 0.0f;
-    Camera_SetFov(self->camera, 0.9621127f);
+    ((Node_A1BA4 *)((CutIn *)self)->camera)->sizeX = 0.0f;
+    ((Node_A1BA4 *)((CutIn *)self)->camera)->sizeY = 0.0f;
+    ((Node_A1BA4 *)((CutIn *)self)->camera)->sizeZ = 0.0f;
+    Camera_SetFov(((Node_A1BA4 *)((CutIn *)self)->camera), 0.9621127f);
     memory = Memory_New(0x40);
     if (memory != 0) {
         memory = Node_Init(memory);
     }
-    self->light = memory;
-    if (self->light == 0) {
+    ((CutIn *)self)->light = memory;
+    if (((CutIn *)self)->light == 0) {
         return 0;
     }
-    Screen_AttachNode(self->light, (void *)self->scene);
+    Screen_AttachNode(((CutIn *)self)->light, (void *)((CutIn *)self)->scene);
 
-    self->frame = 0;
-    self->wait = 0;
-    switch (self->kind) {
+    ((CutIn *)self)->frame = 0;
+    ((CutIn *)self)->wait = 0;
+    switch (((CutIn *)self)->isAsked) {
     case 0x1:
-        self->number = 1;
+        ((CutIn *)self)->number = 1;
         break;
     case 0x2:
-        self->number = 2;
+        ((CutIn *)self)->number = 2;
         break;
     case 0x4:
-        self->number = 3;
+        ((CutIn *)self)->number = 3;
         break;
     case 0x8:
-        self->number = 4;
+        ((CutIn *)self)->number = 4;
         break;
     case 0x81:
-        self->number = 5;
+        ((CutIn *)self)->number = 5;
         break;
     case 0x11:
-        self->number = 6;
+        ((CutIn *)self)->number = 6;
         break;
     case 0x12:
-        self->number = 7;
+        ((CutIn *)self)->number = 7;
         break;
     case 0x14:
-        self->number = 8;
+        ((CutIn *)self)->number = 8;
         break;
     case 0x18:
-        self->number = 9;
+        ((CutIn *)self)->number = 9;
         break;
     case 0x22:
-        self->number = 10;
+        ((CutIn *)self)->number = 10;
         break;
     case 0x24:
-        self->number = 11;
+        ((CutIn *)self)->number = 11;
         break;
     case 0x28:
-        self->number = 12;
+        ((CutIn *)self)->number = 12;
         break;
     case 0x41:
-        self->number = 13;
+        ((CutIn *)self)->number = 13;
         break;
     case 0x42:
-        self->number = 14;
+        ((CutIn *)self)->number = 14;
         break;
     case 0x44:
-        self->number = 15;
+        ((CutIn *)self)->number = 15;
         break;
     case 0x48:
-        self->number = 16;
+        ((CutIn *)self)->number = 16;
         break;
     case 0x32:
-        self->number = 17;
+        ((CutIn *)self)->number = 17;
         break;
     case 0x34:
-        self->number = 18;
+        ((CutIn *)self)->number = 18;
         break;
     case 0x38:
-        self->number = 19;
+        ((CutIn *)self)->number = 19;
         break;
     case 0x51:
-        self->number = 20;
+        ((CutIn *)self)->number = 20;
         break;
     case 0x52:
-        self->number = 21;
+        ((CutIn *)self)->number = 21;
         break;
     case 0x54:
-        self->number = 22;
+        ((CutIn *)self)->number = 22;
         break;
     case 0x58:
-        self->number = 23;
+        ((CutIn *)self)->number = 23;
         break;
     case 0x62:
-        self->number = 24;
+        ((CutIn *)self)->number = 24;
         break;
     case 0x64:
-        self->number = 25;
+        ((CutIn *)self)->number = 25;
         break;
     case 0x68:
-        self->number = 26;
+        ((CutIn *)self)->number = 26;
         break;
     case 0x72:
-        self->number = 27;
+        ((CutIn *)self)->number = 27;
         break;
     case 0x74:
-        self->number = 28;
+        ((CutIn *)self)->number = 28;
         break;
     case 0x78:
-        self->number = 29;
+        ((CutIn *)self)->number = 29;
         break;
     case 0x90:
-        self->number = 30;
+        ((CutIn *)self)->number = 30;
         break;
     default:
-        self->number = 1;
+        ((CutIn *)self)->number = 1;
         break;
     }
 
     models = 0;
     curves = 0;
-    if (self->set == 0) {
-        self->modelFile = FILE_homerun_effect_jp_mdl;
-        self->curveFile = FILE_homerun_effect_jp_mot;
+    if (((CutIn *)self)->set == 0) {
+        ((CutIn *)self)->modelFile = FILE_homerun_effect_jp_mdl;
+        ((CutIn *)self)->curveFile = FILE_homerun_effect_jp_mot;
         self->sources = (u8 (*)[2])(s32 *)FileData_GetAddress(FILE_homerun_effect_jp_mdl, 0x4001F8D0);
-        models = (s32 *)FileData_GetAddress(self->modelFile, 0x4001F850);
-        curves = (s32 *)FileData_GetAddress(self->curveFile, 0x40028780);
-    } else if (self->set == 1) {
-        self->modelFile = FILE_homerun_effect_us_mdl;
-        self->curveFile = FILE_homerun_effect_us_mot;
+        models = (s32 *)FileData_GetAddress(((CutIn *)self)->modelFile, 0x4001F850);
+        curves = (s32 *)FileData_GetAddress(((CutIn *)self)->curveFile, 0x40028780);
+    } else if (((CutIn *)self)->set == 1) {
+        ((CutIn *)self)->modelFile = FILE_homerun_effect_us_mdl;
+        ((CutIn *)self)->curveFile = FILE_homerun_effect_us_mot;
         self->sources = (u8 (*)[2])(s32 *)FileData_GetAddress(FILE_homerun_effect_us_mdl, 0x400185C0);
-        models = (s32 *)FileData_GetAddress(self->modelFile, 0x40018540);
-        curves = (s32 *)FileData_GetAddress(self->curveFile, 0x400125A0);
-        self->camera->y = 0.0f;
-        self->camera->z = 33.0f;
+        models = (s32 *)FileData_GetAddress(((CutIn *)self)->modelFile, 0x40018540);
+        curves = (s32 *)FileData_GetAddress(((CutIn *)self)->curveFile, 0x400125A0);
+        ((Node_A1BA4 *)((CutIn *)self)->camera)->y = 0.0f;
+        ((Node_A1BA4 *)((CutIn *)self)->camera)->z = 33.0f;
     }
-    self->modelList = (s32 *)FileData_GetAddress(self->modelFile, models[self->sources[self->number][0]]);
-    self->curveList = (s32 *)FileData_GetAddress(self->curveFile, curves[self->sources[self->number][1]]);
+    ((CutIn *)self)->modelList = (s32 *)FileData_GetAddress(((CutIn *)self)->modelFile, models[self->sources[((CutIn *)self)->number][0]]);
+    ((CutIn *)self)->curveList = (s32 *)FileData_GetAddress(((CutIn *)self)->curveFile, curves[self->sources[((CutIn *)self)->number][1]]);
     for (s32 i = 0; i < 16; i++) {
-        self->modelIds[i] = 0;
+        ((CutIn *)self)->unk58[i] = 0;
     }
     for (s32 i = 0; i < 16; i++) {
-        if (self->modelList[i] == 0) {
+        if (((CutIn *)self)->modelList[i] == 0) {
             break;
         }
-        self->modelIds[i] = self->modelList[i];
+        ((CutIn *)self)->unk58[i] = ((CutIn *)self)->modelList[i];
     }
 
     look = RenderState_Create();
@@ -721,19 +729,19 @@ extern "C" s32 CutIn_Build(CutIn_A1BA4 *self) {
     RenderState_SetBlend(look, 1);
     RenderState_SetBlendMode(look, 0);
     for (s32 i = 0; i < 16; i++) {
-        if (self->modelIds[i] == 0) {
+        if (((CutIn *)self)->unk58[i] == 0) {
             break;
         }
         memory = Memory_New(0x110);
         if (memory != 0) {
             memory = ModelNode_Init(memory);
         }
-        self->models[i] = (Node_A1BA4 *)memory;
-        if (self->models[i] != 0) {
-            Screen_AttachNode(self->models[i], (void *)self->light);
-            SetShape_A1BA4(self->models[i], self->modelFile, self->modelIds[i]);
-            ModelNode_SetRenderState(self->models[i], look);
-            ((Screen_A1BA4 *)self->models[i])->vf10(0);
+        *(Node_A1BA4 **)&((CutIn *)self)->unk98[i] = (Node_A1BA4 *)memory;
+        if (((CutIn *)self)->unk98[i] != 0) {
+            Screen_AttachNode(((Node_A1BA4 *)((CutIn *)self)->unk98[i]), (void *)((CutIn *)self)->light);
+            SetShape_A1BA4(((Node_A1BA4 *)((CutIn *)self)->unk98[i]), ((CutIn *)self)->modelFile, ((CutIn *)self)->unk58[i]);
+            ModelNode_SetRenderState(((Node_A1BA4 *)((CutIn *)self)->unk98[i]), look);
+            ((Screen_A1BA4 *)(Node_A1BA4 *)((CutIn *)self)->unk98[i])->vf10(0);
         }
     }
     if (look != 0) {
@@ -763,24 +771,24 @@ extern "C" void CutIn_FreeScene(void *arg0) {
         p++;
     }
     {
-        VCallObj96324 *o = ((VCallObj96324 *)((CutIn *)arg0)->unk54);
+        VCallObj96324 *o = ((VCallObj96324 *)((CutIn *)arg0)->light);
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            ((CutIn *)arg0)->unk54 = 0;
+            ((CutIn *)arg0)->light = 0;
         }
     }
     {
-        VCallObj96324 *o = ((VCallObj96324 *)((CutIn *)arg0)->unk50);
+        VCallObj96324 *o = ((VCallObj96324 *)((CutIn *)arg0)->camera);
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            ((CutIn *)arg0)->unk50 = 0;
+            ((CutIn *)arg0)->camera = 0;
         }
     }
     {
-        VCallObj96324 *o = ((VCallObj96324 *)((CutIn *)arg0)->unk4C);
+        VCallObj96324 *o = ((VCallObj96324 *)((CutIn *)arg0)->scene);
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            ((CutIn *)arg0)->unk4C = 0;
+            ((CutIn *)arg0)->scene = 0;
         }
     }
 }
@@ -800,7 +808,7 @@ void CutIn_UnpackCurves(CutIn_A1BA4 *self) {
     s32 frame;
     for (i = 0; i < 16; i++) {
         if (self->curveList[i] != 0) {
-            self->curves[i] = (s32 *)FileData_GetAddress(self->curveFile, self->curveList[i]);
+            ((CutIn *)self)->unk17468[i] = (s32 *)FileData_GetAddress(self->curveFile, self->curveList[i]);
         } else {
             self->curves[i] = 0;
             break;
@@ -851,40 +859,40 @@ Vec3i stateBuild_A1BA4 = { 0, -1, (s32)CutIn_WaitForKind };
 /* Loads the two files of the 3D title. */
 void CutIn_UpdateLoading(u8 *arg0) {
     s32 ok;
-    switch (((CutIn *)arg0)->unk44) {
+    switch (((CutIn *)arg0)->step) {
     case 0:
-        if (((CutIn *)arg0)->unk48 != 0) {
+        if (((CutIn *)arg0)->loaded != 0) {
             ok = 1;
         } else {
-            if (((CutIn *)arg0)->unk174B4 == 0) {
+            if (((CutIn *)arg0)->set == 0) {
                 *(const s32 **)((u8 *)&((CutIn *)arg0)->unk174A8) = filesA_A1BA4;
             } else {
                 *(const s32 **)((u8 *)&((CutIn *)arg0)->unk174A8) = filesB_A1BA4;
             }
             if (FileLoader_RequestList(Engine_GetFiles(), *(const s32 **)(arg0 + 0x174A8)) != 0) {
-                ((CutIn *)arg0)->unk48 = 1;
+                ((CutIn *)arg0)->loaded = 1;
                 ok = 1;
             } else {
                 ok = 0;
             }
         }
         if (ok != 0) {
-            ((CutIn *)arg0)->unk44 = 1;
+            ((CutIn *)arg0)->step = 1;
         }
         break;
     case 1:
-        if (((CutIn *)arg0)->unk48 != 0) {
-            ok = FileLoader_AreLoaded(Engine_GetFiles(), *(const s32 **)((u8 *)&((CutIn *)arg0)->unk174A8));
+        if (((CutIn *)arg0)->loaded != 0) {
+            ok = FileLoader_AreLoaded(Engine_GetFiles(), ((s32 *)((CutIn *)arg0)->unk174A8));
         } else {
             ok = 0;
         }
         if (ok != 0) {
-            ((CutIn *)arg0)->unk44 = 2;
+            ((CutIn *)arg0)->step = 2;
         }
         break;
     case 2:
-        *(Vec3i *)(((CutIn *)arg0)->obj38) = stateBuild_A1BA4;
-        ((CutIn *)arg0)->unk44 = 0;
+        *(Vec3i *)(((CutIn *)arg0)->state) = stateBuild_A1BA4;
+        ((CutIn *)arg0)->step = 0;
         break;
     }
 }
@@ -935,7 +943,7 @@ void* CutIn_Destroy(void* arg0, int arg1) {
 Vec3i stateIdle_A1BA4 = { 0, -1, (s32)CutIn_WaitForKind };
 /* Tells whether the 3D title has finished loading. */
 int CutIn_IsLoaded(u8 *arg0) {
-    return !__ptmf_cmpr(((CutIn *)arg0)->obj38, &stateIdle_A1BA4);
+    return !__ptmf_cmpr(((CutIn *)arg0)->state, &stateIdle_A1BA4);
 }
 
 Vec3i statePlay_A1BA4 = { 0, -1, (s32)CutIn_Play };
@@ -945,8 +953,8 @@ void CutIn_WaitForKind(CutIn *self) {
         if (CutIn_Build((struct CutIn_A1BA4 *)((u8 *)self)) == 0) {
             CutIn_FreeScene((u8 *)self);
         } else {
-            *(Vec3i *)(((CutIn *)self)->obj38) = statePlay_A1BA4;
-            self->unk44 = 0;
+            *(Vec3i *)(((CutIn *)self)->state) = statePlay_A1BA4;
+            self->step = 0;
         }
     }
 }

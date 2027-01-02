@@ -1,5 +1,6 @@
 /* TeamFigure, TeamFigureRow and TeamRecord. Code from 0x5BE358 to 0x5BE6D0 of ovl_main. */
 #include "common.h"
+#include "game/season/team_record.h"
 #include "game/season/types.h"
 #include "unk8003E330.h"
 #include "game/season/team_score_list.h"
@@ -176,14 +177,14 @@ typedef struct Unk5BD834 {
 extern s32 Stats_CalcRate(s32, s32);
 
 f32 TeamRecord_CalcGamesBehind(s32 arg0, s32 arg1) {
-    Unk5BD834 *q;
-    Unk5BD834 *p;
+    TeamRecord *q;
+    TeamRecord *p;
     if (arg0 == arg1) {
         return 0.0f;
     }
-    q = (Unk5BD834 *)(gTeamRecords + gTeamRecordSize[0] * arg1);
-    p = (Unk5BD834 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
-    return (f32)(s32)((p->a - q->a) + (q->b - p->b)) * 0.5f;
+    q = (TeamRecord *)(gTeamRecords + gTeamRecordSize[0] * arg1);
+    p = (TeamRecord *)(gTeamRecords + gTeamRecordSize[0] * arg0);
+    return (f32)(s32)((p->wins - q->wins) + (q->losses - p->losses)) * 0.5f;
 }
 
 extern s32 Roster_CountPlayers(void *);

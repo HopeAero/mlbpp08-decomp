@@ -1,5 +1,6 @@
 /* SeasonMatchBonus, SeasonTravelDayAdvance and SeasonMatchBonusMap. Code from 0x69B08C to 0x69D844 of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -159,7 +160,7 @@ extern "C" void PostMatchIncome_DestroyCalculationContext(void) {
 #pragma cplusplus reset
 
 typedef struct SeasonMatchBonus {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0x10];
     /* 0014 */ u32 unk14;
     /* 0018 */ u32 unk18;
@@ -167,7 +168,7 @@ typedef struct SeasonMatchBonus {
 } SeasonMatchBonus;
 /* Initializes the match bonus object and its value map. */
 void *SeasonMatchBonus_Init(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_15F8C8);
+    ((SeasonMatchBonus *)arg0)->vtable = ((u8 *)lbl_1_data_15F8C8);
     SeasonMatchBonusMap_Init(((SeasonMatchBonus *)arg0)->obj4);
     return arg0;
 }
@@ -686,9 +687,9 @@ void SeasonMatchBonus_CollectMatchEvents(void *self, const Team_69B1EC *ours, co
 
 /* Clears the three grouped masks of match bonus events. */
 void SeasonMatchBonus_ClearEventFlags(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    *(s32 *)&((SeasonMatchBonus *)arg0)->unk14 = 0;
+    *(s32 *)&((SeasonMatchBonus *)arg0)->unk18 = 0;
+    *(s32 *)&((SeasonMatchBonus *)arg0)->unk1C = 0;
 }
 
 /* Marks an eligible match bonus event. */

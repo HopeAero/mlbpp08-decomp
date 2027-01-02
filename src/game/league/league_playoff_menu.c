@@ -1,5 +1,7 @@
 /* LeaguePlayoffMenu and LeagueGame. Code from 0x39E82C to 0x3A05EC of ovl_main. */
 #include "common.h"
+#include "game/league/league_save_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
@@ -39,7 +41,8 @@
 
 /* League Playoff Menu: 0x2CB0 bytes. */
 typedef struct LeaguePlayoffMenu {
-    /* 0000 */ u8 pad0[0x2BA4];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2BA0];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ s32 unk2BA8;
     /* 2BAC */ s32 focus;
@@ -50,9 +53,14 @@ typedef struct LeaguePlayoffMenu {
     /* 2BC0 */ u8 obj2BC0[0x34];
     /* 2BF4 */ s32 unk2BF4;
     /* 2BF8 */ s32 unk2BF8;
-    /* 2BFC */ u8 pad2BFC[0x8];
+    /* 2BFC */ u8 unk2BFC;
+    /* 2BFD */ u8 unk2BFD;
+    /* 2BFE */ u8 unk2BFE;
+    /* 2BFF */ u8 unk2BFF;
+    /* 2C00 */ u8 unk2C00;
+    /* 2C01 */ u8 pad2C01[0x3];
     /* 2C04 */ s32 unk2C04;
-    /* 2C08 */ u8 pad2C08[0xC];
+    /* 2C08 */ u8 obj2C08[0xC];
     /* 2C14 */ void *unk2C14;
     /* 2C18 */ s32 unk2C18;
     /* 2C1C */ s32 unk2C1C;
@@ -62,7 +70,7 @@ typedef struct LeaguePlayoffMenu {
     /* 2C2C */ s32 unk2C2C;
     /* 2C30 */ s32 unk2C30;
     /* 2C34 */ s32 unk2C34;
-    /* 2C38 */ u8 pad2C38[0x34];
+    /* 2C38 */ s32 unk2C38[13];
     /* 2C6C */ void *unk2C6C;
     /* 2C70 */ void *unk2C70;
     /* 2C74 */ s32 unk2C74;
@@ -748,7 +756,7 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
     s32 j;
     for (j = 0; j < 2; j++) {
-        if (LeaguePlayoff_HasMatch(*(s32 *)((u8 *)League_GetSaveData() + 0x3d50), i, j) != 0) {
+        if (LeaguePlayoff_HasMatch(((LeagueSaveData *)League_GetSaveData())->season.playoffTeamCount, i, j) != 0) {
             s32 idx;
             s32 ok;
             if ((u32)i > 2) {
@@ -760,7 +768,7 @@ static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
             if (idx < 0) {
                 ok = 0;
             } else {
-                ok = ((1 << idx) & *(u8 *)((u8 *)League_GetSaveData() + 0x3d55)) != 0;
+                ok = ((1 << idx) & ((LeagueSaveData *)League_GetSaveData())->season.playoffPlayed) != 0;
             }
             if (!ok) return 0;
         }
@@ -783,7 +791,7 @@ void *LeaguePlayoffMenu_Create(void *arg0, int arg1) {
     u8 *p = (u8 *)arg0;
     s32 i;
     fn_1_CD830(arg0, 1);
-    *(void **)p = ((char *)lbl_1_data_12B228);
+    ((LeaguePlayoffMenu *)p)->vtable = ((char *)lbl_1_data_12B228);
     ((LeaguePlayoffMenu *)p)->unk2BA4 = 0;
     ((LeaguePlayoffMenu *)p)->unk2BA8 = arg1;
     *(s32 *)((u8 *)&((LeaguePlayoffMenu *)p)->unk2BB8) = 0;
@@ -791,10 +799,10 @@ void *LeaguePlayoffMenu_Create(void *arg0, int arg1) {
     ((LeaguePlayoffMenu *)p)->unk2C04 = 0;
     *(s32 *)((u8 *)&((LeaguePlayoffMenu *)p)->leagueStartWindow) = 0;
     for (i = 0; i < 13; i++) {
-        *(s32 *)(p + i * 4 + 0x2BC0) = 0x2C;
+        *(s32 *)((u8 *)&((LeaguePlayoffMenu *)p)->vtable + i * 4 + OFFSET_OF(LeaguePlayoffMenu, obj2BC0)) = 0x2C;
     }
-    for (i = 0; i < 5; i++) *(u8 *)(p + i + 0x2BFC) = 1;
-    for (i = 0; i < 3; i++) *(s32 *)(p + i * 4 + 0x2C08) = 0;
+    for (i = 0; i < 5; i++) *(u8 *)(p + i + OFFSET_OF(LeaguePlayoffMenu, unk2BFC)) = 1;
+    for (i = 0; i < 3; i++) *(s32 *)(((LeaguePlayoffMenu *)p)->obj2C08 + i * 4) = 0;
     ((LeaguePlayoffMenu *)p)->unk2C1C = 0;
     *(s32 *)((u8 *)&((LeaguePlayoffMenu *)p)->unk2C14) = 0;
     ((LeaguePlayoffMenu *)p)->unk2C18 = 0;
@@ -806,7 +814,7 @@ void *LeaguePlayoffMenu_Create(void *arg0, int arg1) {
     ((LeaguePlayoffMenu *)p)->unk2C30 = 0;
     ((LeaguePlayoffMenu *)p)->unk2C34 = 0;
     for (i = 0; i < 13; i++) {
-        *(s32 *)(p + i * 4 + 0x2C38) = 0;
+        ((LeaguePlayoffMenu *)p)->unk2C38[i] = 0;
     }
     *(s32 *)((u8 *)&((LeaguePlayoffMenu *)p)->unk2C6C) = 0;
     *(s32 *)((u8 *)&((LeaguePlayoffMenu *)p)->unk2C70) = 0;
@@ -881,19 +889,19 @@ void LeaguePlayoffMenu_InitBracket(void *arg0) {
     ((LeaguePlayoffMenu *)p)->unk2BBC = n - 1;
     *(u32 *)((u8 *)&((LeaguePlayoffMenu *)p)->unk2BF8) = n - 2;
     for (i = 0; i < ((LeaguePlayoffMenu *)p)->unk2BB8; i++) {
-        *(s32 *)(p + i * 4 + 0x2BC0) = LeaguePlayoff_GetTeam(i);
+        *(s32 *)((u8 *)&((LeaguePlayoffMenu *)p)->vtable + i * 4 + OFFSET_OF(LeaguePlayoffMenu, obj2BC0)) = LeaguePlayoff_GetTeam(i);
     }
     LeaguePlayoffMenu_FillWinners(p);
     ((LeaguePlayoffMenu *)p)->unk2BF4 = LeaguePlayoff_GetTeam(Random_GetBelow(((LeaguePlayoffMenu *)p)->unk2BB8));
     if (LeaguePlayoffMenu_GetMode(p) == 1) {
-        p[0x2BFC] = 0;
-        p[0x2BFD] = 0;
-        p[0x2BFE] = 0;
-        p[0x2BFF] = 0;
-        p[0x2C00] = 0;
+        ((LeaguePlayoffMenu *)p)->unk2BFC = 0;
+        ((LeaguePlayoffMenu *)p)->unk2BFD = 0;
+        ((LeaguePlayoffMenu *)p)->unk2BFE = 0;
+        ((LeaguePlayoffMenu *)p)->unk2BFF = 0;
+        ((LeaguePlayoffMenu *)p)->unk2C00 = 0;
     } else if (League_GetDay() == 0) {
-        p[0x2BFE] = 0;
-        p[0x2BFC] = 0;
+        ((LeaguePlayoffMenu *)p)->unk2BFE = 0;
+        ((LeaguePlayoffMenu *)p)->unk2BFC = 0;
         ((LeaguePlayoffMenu *)p)->unk2BB0 = 1;
     }
     ((LeaguePlayoffMenu *)p)->unk2BB0 = 0;
@@ -960,9 +968,9 @@ void LeaguePlayoffMenu_FillWinners(u8 *arg0) {
         Rec39EE3C o;
         ((void (*)(Rec39EE3C *, void *))LeagueGame_Copy)(&o, LeaguePlayoff_GetMatch(e[0], e[1]));
         if (o.a == 2) {
-            *(s32 *)((u8 *)self + e[4] * 4 + 0x2BC0) = o.f;
+            *(s32 *)((u8 *)&((LeaguePlayoffMenu *)self)->vtable + e[4] * 4 + OFFSET_OF(LeaguePlayoffMenu, obj2BC0)) = o.f;
             if (e[5] != -1) {
-                *(s32 *)((u8 *)self + e[6] * 4 + 0x2BC0) = *(s32 *)((u8 *)self + e[5] * 4 + 0x2BC0);
+                *(s32 *)((u8 *)&((LeaguePlayoffMenu *)self)->vtable + e[6] * 4 + OFFSET_OF(LeaguePlayoffMenu, obj2BC0)) = *(s32 *)((u8 *)&((LeaguePlayoffMenu *)self)->vtable + e[5] * 4 + OFFSET_OF(LeaguePlayoffMenu, obj2BC0));
             }
         }
     }
@@ -1204,9 +1212,9 @@ extern "C" void LeaguePlayoffMenu_PressAccept(void *arg0) {
         break;
     case 1: {
         p = (R39F424 *)matchTables39E[((LeaguePlayoffMenu *)self)->unk2BF8] + ((LeaguePlayoffMenu *)self)->unk2BB4;
-        Unk399118 s = { 1, 0, -1, 0, -1, 0x2c, 1 };
-        s.unk4 = ((s32 *)(((LeaguePlayoffMenu *)self)->obj2BC0))[p->c];
-        s.unkC = ((s32 *)(self + 0x2bc0))[p->d];
+        LeagueGame s = { 1, 0, -1, 0, -1, 0x2c, 1 };
+        s.team1 = ((s32 *)(((LeaguePlayoffMenu *)self)->obj2BC0))[p->c];
+        s.team2 = ((s32 *)(self + 0x2bc0))[p->d];
         LeaguePlayoff_SetMatch(p->a, p->b, &s);
         ((void (*)(s32, s32))LeaguePlayoff_SetCurrentMatch)(p->a, p->b);
         League_PrepareMatch();
@@ -1340,11 +1348,11 @@ extern "C" void LeaguePlayoffMenu_BuildCursors(void *arg0) {
     Math_SetPoint(pos[0], 65.0f, 45.0f);
     Math_SetPoint(pos[1], 100.0f, 100.0f);
     for (i = 0; i < 2; i++) {
-        *(void **)((u8 *)arg0 + i * 4 + 0x2C6C) = CursorFrame_New(h[i], 0);
-        Pane_SetRoot(*(void **)((u8 *)arg0 + i * 4 + 0x2C6C), 0);
-        CursorFrame_SetSize(*(void **)((u8 *)arg0 + i * 4 + 0x2C6C), pos[i][0], pos[i][1]);
-        CursorFrame_SetKind(*(void **)((u8 *)arg0 + i * 4 + 0x2C6C), ids.v[i]);
-        (*(Obj3A1048 **)((u8 *)arg0 + i * 4 + 0x2C6C))->vf10(0);
+        *(void * *)((u8 *)&((LeaguePlayoffMenu *)arg0)->unk2C6C + i * 4) = CursorFrame_New(h[i], 0);
+        Pane_SetRoot(*(void * *)((u8 *)&((LeaguePlayoffMenu *)arg0)->unk2C6C + i * 4), 0);
+        CursorFrame_SetSize(*(void * *)((u8 *)&((LeaguePlayoffMenu *)arg0)->unk2C6C + i * 4), pos[i][0], pos[i][1]);
+        CursorFrame_SetKind(*(void * *)((u8 *)&((LeaguePlayoffMenu *)arg0)->unk2C6C + i * 4), ids.v[i]);
+        (*(Obj3A1048 * *)((u8 *)&((LeaguePlayoffMenu *)arg0)->unk2C6C + i * 4))->vf10(0);
     }
     LeaguePlayoffMenu_SetFocus(arg0, 1);
     LeaguePlayoffMenu_PlaceCursor(arg0);
@@ -1370,20 +1378,20 @@ void LeaguePlayoffMenu_BuildScores(u8 *self) {
             v[1] = rec.e;
             for (j = 0; j < 2; j++) {
                 s32 idx = j + i * 2;
-                *(void **)(self + idx * 4 + 0x2C74) = NumberText_Create(o, 0, 0x10);
-                Pane_SetRoot(*(void **)(self + idx * 4 + 0x2C74), 0);
-                NumberText_SetSpacing(*(void **)(self + idx * 4 + 0x2C74), -2);
+                *(void * *)((u8 *)&((LeaguePlayoffMenu *)self)->vtable + idx * 4 + OFFSET_OF(LeaguePlayoffMenu, unk2C74)) = NumberText_Create(o, 0, 0x10);
+                Pane_SetRoot(*(void * *)((u8 *)&((LeaguePlayoffMenu *)self)->vtable + idx * 4 + OFFSET_OF(LeaguePlayoffMenu, unk2C74)), 0);
+                NumberText_SetSpacing(*(void * *)((u8 *)&((LeaguePlayoffMenu *)self)->vtable + idx * 4 + OFFSET_OF(LeaguePlayoffMenu, unk2C74)), -2);
                 SeasonLayout_GetPicturePosition(&buf, FILE_league_playoff, brackets39E[((LeaguePlayoffMenu *)self)->unk2BF8].scorePos[idx]);
-                ((void (*)(void *, void *))Pane_SetPos)(*(void **)(self + idx * 4 + 0x2C74), &buf);
-                NumberText_SetAlign(*(void **)(self + idx * 4 + 0x2C74), 2);
-                ((void (*)(void *, u32, s32, s32))NumberText_SetValue)(*(void **)(self + idx * 4 + 0x2C74), (u32)v[j] <= 0x63 ? v[j] : 0x63, 1, 0);
+                ((void (*)(void *, void *))Pane_SetPos)(*(void * *)((u8 *)&((LeaguePlayoffMenu *)self)->vtable + idx * 4 + OFFSET_OF(LeaguePlayoffMenu, unk2C74)), &buf);
+                NumberText_SetAlign(*(void * *)((u8 *)&((LeaguePlayoffMenu *)self)->vtable + idx * 4 + OFFSET_OF(LeaguePlayoffMenu, unk2C74)), 2);
+                ((void (*)(void *, u32, s32, s32))NumberText_SetValue)(*(void * *)((u8 *)&((LeaguePlayoffMenu *)self)->vtable + idx * 4 + OFFSET_OF(LeaguePlayoffMenu, unk2C74)), (u32)v[j] <= 0x63 ? v[j] : 0x63, 1, 0);
             }
             if (rec.c > rec.e) {
-                NumberText_SetColor(*(void **)(self + i * 8 + 0x2C74), 3);
-                NumberText_SetColor(*(void **)(self + i * 8 + 0x2C78), 1);
+                NumberText_SetColor(*(void * *)((u8 *)&((LeaguePlayoffMenu *)self)->vtable + i * 8 + OFFSET_OF(LeaguePlayoffMenu, unk2C74)), 3);
+                NumberText_SetColor(*(void * *)((u8 *)&((LeaguePlayoffMenu *)self)->vtable + i * 8 + OFFSET_OF(LeaguePlayoffMenu, unk2C78)), 1);
             } else {
-                NumberText_SetColor(*(void **)(self + i * 8 + 0x2C78), 3);
-                NumberText_SetColor(*(void **)(self + i * 8 + 0x2C74), 1);
+                NumberText_SetColor(*(void * *)((u8 *)&((LeaguePlayoffMenu *)self)->vtable + i * 8 + OFFSET_OF(LeaguePlayoffMenu, unk2C78)), 3);
+                NumberText_SetColor(*(void * *)((u8 *)&((LeaguePlayoffMenu *)self)->vtable + i * 8 + OFFSET_OF(LeaguePlayoffMenu, unk2C74)), 1);
             }
         }
     }
@@ -1436,7 +1444,7 @@ void LeaguePlayoffMenu_AddWinLines(u8 *arg0) {
         Rec39EE3C o;
         ((void (*)(Rec39EE3C *, void *))LeagueGame_Copy)(&o, LeaguePlayoff_GetMatch(e[0], e[1]));
         if (o.a == 2) {
-            if (o.f == *(s32 *)((u8 *)self + e[2] * 4 + 0x2BC0)) {
+            if (o.f == *(s32 *)((u8 *)&((LeaguePlayoffMenu *)self)->vtable + e[2] * 4 + OFFSET_OF(LeaguePlayoffMenu, obj2BC0))) {
                 SurfBuilder_AddGroup(self->unk2C14, FILE_league_playoff, brackets39E[self->unk2BF8].winLines[e[2]]);
             } else {
                 SurfBuilder_AddGroup(self->unk2C14, FILE_league_playoff, brackets39E[self->unk2BF8].winLines[e[3]]);

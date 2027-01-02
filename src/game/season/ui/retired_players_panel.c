@@ -1,5 +1,6 @@
 /* RetiredPlayersPanel. Code from 0x5EEDD8 to 0x5EF1D4 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/retired_players_panel_data.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -90,15 +91,15 @@ extern "C" void Window_AddText(void *, u32, s32, s32, s32);
 
 void *RetiredPlayersPanel_Create(void *arg0, int unused1, int unused2) {
     EventPanel_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1539C0);
-    __construct_array((u8 *)arg0 + 0x19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 15);
+    ((RetiredPlayersPanel *)arg0)->vtable = ((u8 *)lbl_1_data_1539C0);
+    __construct_array(((RetiredPlayersPanel *)arg0)->obj19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 15);
     return arg0;
 }
 #pragma dont_inline reset
 
 void *RetiredPlayersPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x19C, PlayerRowHolder_Destroy, 4, 15);
+        __destroy_arr(((RetiredPlayersPanel *)arg0)->obj19C, PlayerRowHolder_Destroy, 4, 15);
         EventPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

@@ -11,6 +11,9 @@
 #include "game/match/effect.h"
 #include "game/roster/player_card.h"
 #include "game/match/field/play_calls.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/field/play_scene_data.h"
+#include "game/match/game_state.h"
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma function_align 4
@@ -534,8 +537,8 @@ void Runner_WatchBallStopped(void) {
     u16 way = run->way;
     run->tiltTo = 0;
     if (field->nowRunner < 4) {
-        if ((u8 *)Play_GetScene() && *(void **)((u8 *)Play_GetScene() + field->nowRunner * 4 + 0xD0)) {
-            switch ((u32)FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + field->nowRunner * 4 + 0xD0), 0, 2)) {
+        if ((u8 *)Play_GetScene() && ((PlayScene *)Play_GetScene())->runners[field->nowRunner]) {
+            switch ((u32)FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[field->nowRunner]), 0, 2)) {
             case 670:
             case 677:
                 run->way = Math_WrapWholeDegrees(run->way + 90);
@@ -568,8 +571,8 @@ void Runner_LowerHead(void) { run->tiltTo = -45; }
 /* While he turns to go on or go back, the runner looks to the side he is turning to. */
 void Runner_LookAlongPath(void) {
     if (field->nowRunner < 4) {
-        if ((u8 *)Play_GetScene() && *(void **)((u8 *)Play_GetScene() + field->nowRunner * 4 + 0xD0)) {
-            switch ((u32)FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + field->nowRunner * 4 + 0xD0), 0, 2)) {
+        if ((u8 *)Play_GetScene() && ((PlayScene *)Play_GetScene())->runners[field->nowRunner]) {
+            switch ((u32)FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[field->nowRunner]), 0, 2)) {
             case 670:
             case 677:
                 run->tiltTo = 0;
@@ -717,7 +720,7 @@ void Fielder_WatchBall(void) {
         man->look = faceTo(degreesTo(x, z, toX, toZ), man->way, man->head);
     } else {
         m->tiltTo = Fielder_GetBallTilt(field->now);
-        if (STICK(0x3767E) > 25 && (man->x - field->ballX) * (man->x - field->ballX) + (man->z - field->ballZ) * (man->z - field->ballZ) < 1.0f) {
+        if (((AtBatState *)gAtBat)->hitLift > 25 && (man->x - field->ballX) * (man->x - field->ballX) + (man->z - field->ballZ) * (man->z - field->ballZ) < 1.0f) {
             man->look = 180;
         } else {
             lookFrom(field->ballX, field->ballZ);
@@ -932,9 +935,9 @@ void Defense_UpdateControlledFielder(void) {
         if (field->cameraKind == 8 || field->cameraKind == 14) {
             shown = 1;
         }
-        if (!shown || field->unk2FE4 == field->chosen || match->unk6C5) {
+        if (!shown || field->unk2FE4 == field->chosen || match->cpuFielding) {
             Defense_HideCursor();
-        } else if (!(gGameState + (match->bottom ^ match->unk3 ^ 1))[0x2B8]) {
+        } else if (!((GameState *)gGameState)->controllers[match->bottom ^ match->firstTeamHome ^ 1]) {
             Defense_HideCursor();
         } else {
             Defense_ShowCursor((void *)field->chosen);
@@ -950,7 +953,7 @@ u8 Defense_PickFielderByButton(void) {
     f->unk15C = -arctan(f->cameraX - f->aimX, -(f->cameraZ - f->aimZ));
     switch (field->command) {
     case 0x12:
-        lean = STICK(0x37680);
+        lean = ((AtBatState *)gAtBat)->hitDirection;
         if (lean < -10 && (buttons & 0x400)) {
             field->wait = 100;
             return 5;
@@ -965,7 +968,7 @@ u8 Defense_PickFielderByButton(void) {
         }
         return 0;
     case 0x21:
-        lean = STICK(0x37680);
+        lean = ((AtBatState *)gAtBat)->hitDirection;
         if (lean < -10 && (buttons & 0x400)) {
             field->wait = 100;
             return 5;
@@ -1043,7 +1046,7 @@ void Defense_PickControlledFielder(void) {
         Defense_SwitchToNearest();
         return;
     }
-    if (!match->unk6C5 && match->unk6CE != 1) {
+    if (!match->cpuFielding && match->cpuFields != 1) {
         f32 before;
         s32 late;
         s32 off;
@@ -1103,7 +1106,7 @@ void Defense_PickControlledFielder(void) {
             late = 1;
         }
         off = 0;
-        if (match->unk6C5 || match->unk6CE == 1 || (match->unk6CE == 2 && !field->thrown)) {
+        if (match->cpuFielding || match->cpuFields == 1 || (match->cpuFields == 2 && !field->thrown)) {
             off = 1;
         }
         if (!off && ((field->pushed && !field->thrown && gap > 3.0f &&
@@ -1284,7 +1287,7 @@ void Defense_PickControlledFielder(void) {
         if (!field->toOutfield && number >= 7) {
             s32 lean;
             field->toOutfield = 1;
-            lean = STICK(0x37680);
+            lean = ((AtBatState *)gAtBat)->hitDirection;
             if (lean < -18) {
                 number = 7;
             } else if (lean > 18) {
@@ -1349,7 +1352,7 @@ void Defense_UpdateHelperCursor(void) {
     }
     Defense_SwapRundownHelper();
     f = field;
-    if ((f->cameraKind == 8 || f->cameraKind == 14) && f->cover[0] && !match->unk6C5) {
+    if ((f->cameraKind == 8 || f->cameraKind == 14) && f->cover[0] && !match->cpuFielding) {
         u8 number = f->cover[0]->number;
         if (f->chosen != number && f->unk2FE4 != number) {
             f32 ball = span(0.0f, 0.0f, field->ballX, field->ballZ);
@@ -2838,7 +2841,7 @@ s32 Fielder_HasTagPlay(s32 i, s8 base) {
 /* Tells whether a play began less than a given time ago. */
 s32 Play_IsWithinFrames(s32 arg0) {
     u8 *p = ((u8 *)gField);
-    if (*(u16 *)(p + 2) - *(u16 *)(p + 4) < arg0 && !(p[0x278] & 1)) {
+    if (((FieldPlay *)p)->time - ((FieldPlay *)p)->unk4 < arg0 && !(((FieldPlay *)p)->unk278 & 1)) {
         return 1;
     }
     return 0;
@@ -2847,7 +2850,7 @@ s32 Play_IsWithinFrames(s32 arg0) {
 /* Tells which of the four runners a record is. */
 s32 Runner_GetIndex(void *arg0) {
     s32 i;
-    u8 *p = ((u8 *)gField) + 0x2230;
+    u8 *p = (u8 *)&gField->runner[0];
     for (i = 0; i < 4; i++) {
         if (p == arg0) {
             return i;

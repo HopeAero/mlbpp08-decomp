@@ -1,5 +1,8 @@
 /* TeamCell, LogoText and TeamLogo. Code from 0x23BFB4 to 0x23CFE4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/ui/logo_text_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -265,13 +268,14 @@ extern "C" void *TeamCell_Init(Fn23C1CCObj *obj, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 typedef struct TeamCell {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ VObjDel44E4D4 *unkDC;
-    /* 00E0 */ VObjDel44E4D4 *unkE0;
-    /* 00E4 */ void *unkE4;
-    /* 00E8 */ s32 unkE8;
-    /* 00EC */ s32 unkEC;
+    /* 000 */ Pane pane;
+    /* 0DC */ void *unkDC;
+    /* 0E0 */ void *unkE0;
+    /* 0E4 */ void *unkE4;
+    /* 0E8 */ s32 unkE8;
+    /* 0EC */ s32 unkEC;
 } TeamCell;
+
 #pragma cplusplus on
 /* Frees the cell of a team with its logo. */
 extern "C" void *TeamCell_Destroy(void *arg0, int arg1) {
@@ -283,11 +287,11 @@ extern "C" void *TeamCell_Destroy(void *arg0, int arg1) {
             ((TeamCell *)arg0)->unkE4 = 0;
         }
         if (((TeamCell *)arg0)->unkDC != 0) {
-            delete ((TeamCell *)arg0)->unkDC;
+            delete ((VObjDel44E4D4 *)((TeamCell *)arg0)->unkDC);
             *(void **)((u8 *)&((TeamCell *)arg0)->unkDC) = 0;
         }
         if (((TeamCell *)arg0)->unkE0 != 0) {
-            delete ((TeamCell *)arg0)->unkE0;
+            delete ((VObjDel44E4D4 *)((TeamCell *)arg0)->unkE0);
             *(void **)((u8 *)&((TeamCell *)arg0)->unkE0) = 0;
         }
         if (arg0 != 0) {
@@ -498,15 +502,15 @@ extern "C" void *LogoText_CreateIn(void *arg0, void *arg1, void *arg2) {
     if (p != 0) {
         TextBase_Create(p);
         M2C_FIELD(p, void **, 0) = ((u8 *)lbl_1_data_61848);
-        M2C_FIELD(p, s32 *, 0x178) = 0;
-        M2C_FIELD(p, s16 *, 0x17C) = 0x1A;
-        M2C_FIELD(p, s16 *, 0x17E) = 0x28;
-        M2C_FIELD(p, s16 *, 0x180) = 0x1A;
-        M2C_FIELD(p, s16 *, 0x182) = 0x28;
-        M2C_FIELD(p, s32 *, 0x184) = 0;
-        M2C_FIELD(p, s32 *, 0x188) = 0;
-        M2C_FIELD(p, s32 *, 0x18C) = 0;
-        M2C_FIELD(p, u8 *, 0x190) = 0;
+        ((LogoText *)p)->unk178 = 0;
+        M2C_FIELD(p, s16 *, OFFSET_OF(LogoText, unk17C)) = 0x1A;
+        M2C_FIELD(p, s16 *, OFFSET_OF(LogoText, unk17E)) = 0x28;
+        M2C_FIELD(p, s16 *, OFFSET_OF(LogoText, unk180)) = 0x1A;
+        M2C_FIELD(p, s16 *, OFFSET_OF(LogoText, unk182)) = 0x28;
+        ((LogoText *)p)->unk184 = 0;
+        ((LogoText *)p)->unk188 = 0;
+        ((LogoText *)p)->unk18C = 0;
+        M2C_FIELD(p, u8 *, OFFSET_OF(LogoText, unk190)) = 0;
     }
     if (p != 0) {
         if (p->v44(arg1, arg2) == 0) {
@@ -523,21 +527,12 @@ extern "C" void *LogoText_CreateIn(void *arg0, void *arg1, void *arg2) {
     }
     return p;
 }
-typedef struct LogoText {
-    /* 0000 */ void *unk0;
-    /* 0004 */ u8 pad4[0x12C];
-    /* 0130 */ u8 *unk130;
-    /* 0134 */ u8 pad134[0x44];
-    /* 0178 */ void *unk178;
-    /* 017C */ u8 pad17C[0x2];
-    /* 017E */ u16 unk17E;
-} LogoText;
 #pragma cplusplus reset
 /* Frees the letters of a written logo. */
 void *LogoText_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         void *p;
-        ((LogoText *)arg0)->unk0 = ((u8 *)lbl_1_data_61848);
+        *(void * *)&((LogoText *)arg0)->base.picture.pane.node.vtbl = ((u8 *)lbl_1_data_61848);
         p = ((LogoText *)arg0)->unk178;
         if (p != 0) {
             if (p != 0) {
@@ -781,9 +776,9 @@ struct Fn23CDBCObj {
 #pragma cplusplus reset
 /* Moves one letter of a written logo up or down. */
 void LogoText_SetLetterY(void *arg0, u8 arg1, s32 arg2) {
-    s16 *e = (s16 *)(((LogoText *)arg0)->unk130 + arg1 * 0x1C);
+    s16 *e = (s16 *)(((u8 *)((LogoText *)arg0)->base.unk130) + arg1 * 0x1C);
     e[3] = arg2;
-    e[5] = e[3] + ((LogoText *)arg0)->unk17E;
+    e[5] = e[3] + *(u16 *)((u8 *)((LogoText *)arg0) + OFFSET_OF(LogoText, unk17E));
 }
 
 #pragma cplusplus on

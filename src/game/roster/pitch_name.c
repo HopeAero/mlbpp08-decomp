@@ -1,5 +1,7 @@
 /* PitchCount and PitchName. Code from 0x89124 to 0x89F2C of ovl_main. */
 #include "common.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -19,7 +21,8 @@
 
 /* Pitch Count: 0x160 bytes. */
 typedef struct PitchCount {
-    /* 0000 */ u8 pad0[0x38];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x34];
     /* 0038 */ void *unk38;
     /* 003C */ u8 pad3C[0x4];
     /* 0040 */ u8 obj40[0x100];
@@ -125,7 +128,10 @@ extern "C" void *PitchName_New(s32 arg0, u8 arg1) {
 #pragma cplusplus reset
 
 typedef struct PitchName {
-    /* 0000 */ u8 pad0[0x10];
+    /* 0000 */ void *vtable;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
     /* 0010 */ void *unk10;
     /* 0014 */ u8 pad14[0xC];
     /* 0020 */ u8 obj20[0x40];
@@ -134,7 +140,11 @@ typedef struct PitchName {
     /* 0068 */ u8 pad68[0xB8];
     /* 0120 */ f32 unk120;
     /* 0124 */ f32 unk124;
-    /* 0128 */ u8 pad128[0xA];
+    /* 0128 */ s16 unk128;
+    /* 012A */ s16 unk12A;
+    /* 012C */ s32 unk12C;
+    /* 0130 */ u8 unk130;
+    /* 0131 */ u8 pad131[0x1];
     /* 0132 */ u16 unk132;
 } PitchName;
 #pragma cplusplus on
@@ -142,7 +152,7 @@ typedef struct PitchName {
 extern "C" void *PitchName_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         VCallObj89274 *obj = ((VCallObj89274 *)((PitchName *)arg0)->unk10);
-        *(void **)arg0 = ((u8 *)lbl_1_data_9420);
+        ((PitchName *)arg0)->vtable = ((u8 *)lbl_1_data_9420);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -190,7 +200,7 @@ void PitchName_Refresh(NameLabel_8930C *self) {
     u16 u;
     Surf_SetQuadCount(self->quads, 0);
     if (*(s8 *)(*(u8 **)(gMatch->teams[1] + 0x890) + 0xF) != 1 && gMatch->unk21 == 0) {
-        if (*(s32 *)(gAtBat + 0x377F8) & 0xF800) {
+        if (((s32)((AtBatState *)gAtBat)->pitcherHeld) & 0xF800) {
             return;
         }
     }
@@ -328,15 +338,15 @@ extern "C" void *PitchCount_Destroy(void *arg0, int arg1) {
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
         VCallObj89274 *obj;
-        *(void **)self = ((u8 *)lbl_1_data_9430);
+        ((PitchCount *)self)->vtable = ((u8 *)lbl_1_data_9430);
         for (i = 0, off = 0; i < 3; i++, off += 4) {
-            obj = *(VCallObj89274 **)(self + off + 0x140);
+            obj = *(VCallObj89274 **)(self + off + OFFSET_OF(PitchCount, unk140));
             if (obj != 0) {
                 if (obj != 0) {
                     if (obj != 0) {
                         obj->vf08(1);
                     }
-                    *(void **)(self + (u32)off + 0x140) = 0;
+                    *(void * *)((u8 *)&((PitchCount *)self)->vtable + (u32)off + OFFSET_OF(PitchCount, unk140)) = 0;
                 }
             }
         }
@@ -363,10 +373,10 @@ void PitchCount_UpdatePlace(u8 *arg0) {
     u8 mode = gAtBat[0x375D8];
     if ((u8)(mode + 0xFF) <= 1) {
         Pane_SetX(((PitchCount *)arg0)->obj40, ((PitchCount *)arg0)->unk14C);
-        Pane_SetY(arg0 + 0x40, ((PitchCount *)arg0)->unk154);
+        Pane_SetY((u8 *)&((PitchCount *)arg0)->vtable + OFFSET_OF(PitchCount, obj40), ((PitchCount *)arg0)->unk154);
     } else {
-        Pane_SetX(((PitchCount *)arg0)->obj40, *(f32 *)(arg0 + gMatch->leftBatter * 4 + 0x14C));
-        Pane_SetY(arg0 + 0x40, *(f32 *)(arg0 + gMatch->leftBatter * 4 + 0x154));
+        Pane_SetX(((PitchCount *)arg0)->obj40, *(f32 *)((u8 *)&((PitchCount *)arg0)->unk14C + gMatch->leftBatter * 4));
+        Pane_SetY((u8 *)&((PitchCount *)arg0)->vtable + OFFSET_OF(PitchCount, obj40), *(f32 *)((u8 *)&((PitchCount *)arg0)->unk154 + gMatch->leftBatter * 4));
     }
 }
 

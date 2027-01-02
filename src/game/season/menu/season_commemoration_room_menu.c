@@ -157,7 +157,8 @@ void SeasonCommemorationRoomMenu_New(void *arg0) {
 }
 
 typedef struct SeasonCommemorationRoomMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0x28];
     /* 2BC0 */ u8 obj2BC0[0x1C];
     /* 2BDC */ u8 obj2BDC[0x18];
@@ -175,7 +176,7 @@ typedef struct SeasonCommemorationRoomMenu {
 void *SeasonCommemorationRoomMenu_Create(void *arg0) {
     s32 *p = (s32 *)arg0;
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((char *)lbl_1_data_146F50);
+    ((SeasonCommemorationRoomMenu *)arg0)->vtable = ((char *)lbl_1_data_146F50);
     p[0x2BA4 / 4] = -1;
     p[0x2BA8 / 4] = 0;
     p[0x2BAC / 4] = 0;
@@ -214,7 +215,7 @@ extern "C" void SeasonCommemorationRoomMenu_Release(u8 *self) {
     s32 i;
     s32 j;
     fn_1_E4D1C(self);
-#define D(off) p = *(Del55AC9C **)(self + off); if (p != 0) { delete p; *(Del55AC9C **)(self + off) = 0; }
+#define D(off) p = *(Del55AC9C * *)((u8 *)&((SeasonCommemorationRoomMenu *)self)->vtable + off); if (p != 0) { delete p; *(Del55AC9C * *)((u8 *)&((SeasonCommemorationRoomMenu *)self)->vtable + off) = 0; }
     D(0x2C6C) D(0x2BD4) D(0x2BD8) D(0x2C0C) D(0x2C10) D(0x2C14) D(0x2C18)
     for (i = 0; i < 6; i++) {
         D(i * 4 + 0x2BDC)

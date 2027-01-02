@@ -1,5 +1,10 @@
 /* RosterScrollList, PlayerRowCellHolder and Window. Code from 0x540674 to 0x5421D4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/roster_scroll_list_data.h"
+#include "game/ui/window_data.h"
+#include "game/ui/window_draw_list_data.h"
+#include "game/ui/window_panel_list_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
@@ -21,19 +26,6 @@
 #include "game/season/injuries_and_player_worth.h"
 #include "game/ui/page_scroll_list.h"
 
-/* Roster Scroll List: 0xC30 bytes. */
-typedef struct RosterScrollList {
-    /* 0000 */ u8 pad0[0x8B0];
-    /* 08B0 */ u8 obj8B0[0xB0];
-    /* 960 */ s32 unk960;
-    /* 964 */ u32 unk964;
-    /* 0968 */ u8 obj968[0x4];
-    /* 096C */ u8 obj96C[0xB0];
-    /* 0A1C */ u8 objA1C[0xB0];
-    /* 0ACC */ u8 objACC[0xB0];
-    /* 0B7C */ u8 objB7C[0xB0];
-    /* 0C2C */ u8 objC2C[0x4];
-} RosterScrollList;
 extern void *PlayerTable_GetById(u16);
 
 #define HAVE_S549738
@@ -104,12 +96,12 @@ void *RosterScrollList_Create(void *arg0, int arg1) {
     *(void **)arg0 = ((char *)lbl_1_data_1462D0);
     ((RosterScrollList *)arg0)->unk960 = 0;
     *(s32 *)((u8 *)&((RosterScrollList *)arg0)->unk964) = arg1;
-    WindowHolder_Init(((RosterScrollList *)arg0)->obj968, 0);
-    __construct_array(((RosterScrollList *)arg0)->obj96C, NodeHolder_InitNull, Memory_DestroyHolder, 4, 0x2C);
-    __construct_array(((RosterScrollList *)arg0)->objA1C, PlayerRowCellHolder_InitNull, PlayerRowCellHolder_Destroy, 4, 0x2C);
-    __construct_array(((RosterScrollList *)arg0)->objACC, FormIconHolder_InitNull, FormIconHolder_Destroy, 4, 0x2C);
-    __construct_array(((RosterScrollList *)arg0)->objB7C, PictureHolder_InitNull, PictureHolder_Destroy, 4, 0x2C);
-    CursorFrameHolder_Init(((RosterScrollList *)arg0)->objC2C, 0);
+    WindowHolder_Init(&((RosterScrollList *)arg0)->window, 0);
+    __construct_array(((RosterScrollList *)arg0)->memorys, NodeHolder_InitNull, Memory_DestroyHolder, 4, 0x2C);
+    __construct_array(((RosterScrollList *)arg0)->playerRowCell, PlayerRowCellHolder_InitNull, PlayerRowCellHolder_Destroy, 4, 0x2C);
+    __construct_array(((RosterScrollList *)arg0)->formIcon, FormIconHolder_InitNull, FormIconHolder_Destroy, 4, 0x2C);
+    __construct_array(((RosterScrollList *)arg0)->picture, PictureHolder_InitNull, PictureHolder_Destroy, 4, 0x2C);
+    CursorFrameHolder_Init(&((RosterScrollList *)arg0)->cursorFrame, 0);
     return arg0;
 }
 
@@ -145,12 +137,12 @@ void NodeHolder_InitNull(void *arg0) {
 /* Cleans up a roster column and all of its row graphics. */
 void *RosterScrollList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        CursorFrameHolder_Destroy(((RosterScrollList *)arg0)->objC2C, -1);
-        __destroy_arr(((RosterScrollList *)arg0)->objB7C, PictureHolder_Destroy, 4, 0x2C);
-        __destroy_arr(((RosterScrollList *)arg0)->objACC, FormIconHolder_Destroy, 4, 0x2C);
-        __destroy_arr(((RosterScrollList *)arg0)->objA1C, PlayerRowCellHolder_Destroy, 4, 0x2C);
-        __destroy_arr(((RosterScrollList *)arg0)->obj96C, Memory_DestroyHolder, 4, 0x2C);
-        WindowHolder_Destroy(((RosterScrollList *)arg0)->obj968, -1);
+        CursorFrameHolder_Destroy(&((RosterScrollList *)arg0)->cursorFrame, -1);
+        __destroy_arr(((RosterScrollList *)arg0)->picture, PictureHolder_Destroy, 4, 0x2C);
+        __destroy_arr(((RosterScrollList *)arg0)->formIcon, FormIconHolder_Destroy, 4, 0x2C);
+        __destroy_arr(((RosterScrollList *)arg0)->playerRowCell, PlayerRowCellHolder_Destroy, 4, 0x2C);
+        __destroy_arr(((RosterScrollList *)arg0)->memorys, Memory_DestroyHolder, 4, 0x2C);
+        WindowHolder_Destroy(&((RosterScrollList *)arg0)->window, -1);
         ScrollList_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -232,25 +224,25 @@ extern "C" void RosterScrollList_Build(u8 *self) {
     s32 val;
 
     ScrollList_Build(self);
-    ((s32 (*)(s32, s32))WindowHolder_Set)((s32)(((RosterScrollList *)self)->obj968), (s32)(Window_New((void *)((s32 (*)(s32))ScrollListBase_GetBackNode)((s32)(self)))));
-    Pane_SetRoot((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)), 0);
-    Window_SetImmediateDraw((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)), 0);
+    ((s32 (*)(s32, s32))WindowHolder_Set)((s32)(&((RosterScrollList *)self)->window), (s32)(Window_New((void *)((s32 (*)(s32))ScrollListBase_GetBackNode)((s32)(self)))));
+    Pane_SetRoot((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + OFFSET_OF(RosterScrollList, window))), 0);
+    Window_SetImmediateDraw((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + OFFSET_OF(RosterScrollList, window))), 0);
     if ((s32)((RosterScrollList *)self)->unk964 == 0 || (s32)((RosterScrollList *)self)->unk964 == 2) {
         ((s32 (*)(s32, s32, s32, s32,
-            s32))Window_AddPanelByPair)((s32)((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968))),
+            s32))Window_AddPanelByPair)((s32)((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + OFFSET_OF(RosterScrollList, window)))),
             (s32)(FILE_season_mlbaaa), (s32)(lbl_1_data_146290), (s32)(0), (s32)(d3_5408DC[0]));
     } else {
         ((s32 (*)(s32, s32, s32, s32,
-            s32))Window_AddPanelByPair)((s32)((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968))),
+            s32))Window_AddPanelByPair)((s32)((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + OFFSET_OF(RosterScrollList, window)))),
             (s32)(FILE_season_mlbaaa), (s32)(lbl_1_data_146290), (s32)(0), (s32)(d3_5408DC[1]));
     }
-    Window_AddPicture((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)), (void *)FILE_season_mlbaaa,
+    Window_AddPicture((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + OFFSET_OF(RosterScrollList, window))), (void *)FILE_season_mlbaaa,
         lbl_1_rodata_36F20[(s32)((RosterScrollList *)self)->unk964], 0, 0);
-    Window_FlushBatch((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)));
+    Window_FlushBatch((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + OFFSET_OF(RosterScrollList, window))));
     step = ((s32 (*)(s32, s32, s32))SeasonLayout_GetMarkerHeight)((s32)(FILE_season_mlbaaa),
         (s32)(lbl_1_data_1462A0[0]), (s32)(lbl_1_data_1462A0[1]));
     val = SeasonLayout_GetMarkerWidth(FILE_season_mlbaaa, lbl_1_data_1462A0[0], lbl_1_data_1462A8[1]);
-    for (i = 0, ofs = 0, a = ((RosterScrollList *)self)->obj96C, b = ((RosterScrollList *)self)->objA1C, c = ((RosterScrollList *)self)->objACC, d = ((RosterScrollList *)self)->objB7C; i < 0x2C; i++, ofs += step, a += 4, b += 4, c += 4, d += 4) {
+    for (i = 0, ofs = 0, a = ((RosterScrollList *)self)->memorys, b = (u8 *)((RosterScrollList *)self)->playerRowCell, c = (u8 *)((RosterScrollList *)self)->formIcon, d = (u8 *)((RosterScrollList *)self)->picture; i < 0x2C; i++, ofs += step, a += 4, b += 4, c += 4, d += 4) {
         SeasonLayout_GetPicturePosition(&pos, (void *)FILE_season_mlbaaa, lbl_1_data_1462A0[0]);
         pos.y += (f32)ofs;
         ((s32 (*)(s32, s32))NodeHolder_Set)((s32)(a), (s32)(((s32 (*)(s32))Node_AddChild)((s32)(ScrollListBase_GetContentNode(self)))));
@@ -267,10 +259,10 @@ extern "C" void RosterScrollList_Build(u8 *self) {
         }
         ((s32 (*)(s32, s32, s32))ScrollListBase_AddRowNode)((s32)(self), (s32)(((s32 (*)(s32))NodeHolder_Get)((s32)(a))), (s32)(0));
     }
-    CursorFrameHolder_Set(((RosterScrollList *)self)->objC2C, CursorFrame_New((void *)((s32 (*)(s32))ScrollListBase_GetRootNode)((s32)(self)), 0));
-    Pane_SetRoot((void *)CursorFrameHolder_Access(self + 0xC2C), 0);
-    CursorFrame_SetSizeKind((void *)CursorFrameHolder_Access(self + 0xC2C), 1);
-    ScrollList_InitByIds(self, (s32)CursorFrameHolder_Get_38AA84(self + 0xC2C), (void *)FILE_season_mlbaaa,
+    CursorFrameHolder_Set(&((RosterScrollList *)self)->cursorFrame, CursorFrame_New((void *)((s32 (*)(s32))ScrollListBase_GetRootNode)((s32)(self)), 0));
+    Pane_SetRoot((void *)CursorFrameHolder_Access(self + OFFSET_OF(RosterScrollList, cursorFrame)), 0);
+    CursorFrame_SetSizeKind((void *)CursorFrameHolder_Access(self + OFFSET_OF(RosterScrollList, cursorFrame)), 1);
+    ScrollList_InitByIds(self, (s32)CursorFrameHolder_Get_38AA84(self + OFFSET_OF(RosterScrollList, cursorFrame)), (void *)FILE_season_mlbaaa,
         lbl_1_data_1462A0, 0xA, 0x19, 1);
     ScrollListBase_AddScrollBarByIds(self, FILE_season_mlbaaa, d4_5408DC, 1);
     if (((RosterScrollList *)self)->unk964 <= 1) {
@@ -307,7 +299,7 @@ int RosterScrollList_FitsOnPage(void *arg0) {
 
 /* Adds one player entry to the column's list of rows. */
 void RosterScrollList_AddEntry(u8 *arg0, void *arg1) {
-    ((void **)(((RosterScrollList *)arg0)->obj8B0))[((RosterScrollList *)arg0)->unk960] = arg1;
+    ((void **)(((RosterScrollList *)arg0)->unk8B0))[((RosterScrollList *)arg0)->unk960] = arg1;
     (((RosterScrollList *)arg0)->unk960)++;
 }
 
@@ -318,7 +310,7 @@ void RosterScrollList_ClearEntries(s32 *arg0) {
 
 /* Gets the player entry currently highlighted in the column. */
 s32 RosterScrollList_GetSelectedEntry(u8 *arg0) {
-    return *(s32 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 4 + 0x8B0);
+    return (s32)((RosterScrollList *)arg0)->unk8B0[(s32)ScrollListBase_GetIndex(arg0)];
 }
 
 extern const u32 lbl_1_rodata_36F38[2];
@@ -331,53 +323,57 @@ extern void PlayerPlate_SetMarkVisible(void *, s32);
 extern void *PlayerTable_GetById(u16);
 u32 Condition_IsMoveLocked(UnkBits_1_328 *);
 int PlayerRowCellHolder_Access(int *);
+typedef struct Memory {
+    /* 00 */ void *unk0[25];
+} Memory;
+
 #pragma cplusplus on
 extern "C" VCell540D94 *PictureHolder_Access(void *);
 /* Redraws every row in the column with player names, condition faces, lock dimming, and badges. */
 #pragma pool_data off
 #pragma pool_data off
 extern "C" void RosterScrollList_RefreshRows(u8 *arg0, s32 arg1, u8 arg2) {
-    void **cells = (void **)(((RosterScrollList *)arg0)->obj96C);
+    void **cells = (void **)(((RosterScrollList *)arg0)->memorys);
     for (int i = 0; i < 25; i++) {
         NodeHolder_Access(&cells[i])->vf10(0);
     }
     if (((RosterScrollList *)arg0)->unk960 != 0) {
         s32 scale = SeasonLayout_GetMarkerWidth(FILE_season_mlbaaa, lbl_1_data_1462A0[0], lbl_1_data_1462A8[1]);
         for (u32 i = 0; i < (u32)((RosterScrollList *)arg0)->unk960; i++) {
-            S549738 *row = *(S549738 **)(arg0 + i * 4 + 0x8B0);
+            S549738 *row = ((S549738 *)((RosterScrollList *)arg0)->unk8B0[i]);
             NodeHolder_Access(&cells[i])->vf10(1);
             if (row->a != 0) {
                 void *rec = PlayerTable_GetById(row->a);
-                ((VCell540D94 *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]))->vf48(rec);
-                PlayerPlate_SetNumberVisible((void *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]), false);
+                ((VCell540D94 *)PlayerRowCellHolder_Access(&*(int *)&((RosterScrollList *)arg0)->playerRowCell[i]))->vf48(rec);
+                PlayerPlate_SetNumberVisible((void *)PlayerRowCellHolder_Access(&*(int *)&((RosterScrollList *)arg0)->playerRowCell[i]), false);
                 if (((RosterScrollList *)arg0)->unk964 <= 1) {
                     u32 locked = Condition_IsMoveLocked((UnkBits_1_328 *)Player_GetConditionData((u16)row->a));
-                    PlayerPlate_SetMarkVisible((void *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]), locked != 0);
-                    FormIcon_SetForm(FormIconHolder_Access(&((void **)(arg0 + 0xACC))[i]), row->b);
-                    FormIconHolder_Access(&((void **)(arg0 + 0xACC))[i])->vf10(1);
-                    Picture_Load(PictureHolder_Access(&((void **)(arg0 + 0xB7C))[i]), FILE_season_mlbaaa, lbl_1_rodata_36F38[row->c]);
-                    Pane_AddX(PictureHolder_Access(&((void **)(arg0 + 0xB7C))[i]), scale);
-                    PictureHolder_Access(&((void **)(arg0 + 0xB7C))[i])->vf10(arg2);
+                    PlayerPlate_SetMarkVisible((void *)PlayerRowCellHolder_Access(&*(int *)&((RosterScrollList *)arg0)->playerRowCell[i]), locked != 0);
+                    FormIcon_SetForm(FormIconHolder_Access(&((RosterScrollList *)arg0)->formIcon[i]), row->b);
+                    FormIconHolder_Access(&((RosterScrollList *)arg0)->formIcon[i])->vf10(1);
+                    Picture_Load(PictureHolder_Access(&((RosterScrollList *)arg0)->picture[i]), FILE_season_mlbaaa, lbl_1_rodata_36F38[row->c]);
+                    Pane_AddX(PictureHolder_Access(&((RosterScrollList *)arg0)->picture[i]), scale);
+                    PictureHolder_Access(&((RosterScrollList *)arg0)->picture[i])->vf10(arg2);
                 } else {
-                    PlayerPlate_SetMarkVisible((void *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]), row->d);
-                    Picture_Load(PictureHolder_Access(&((void **)(arg0 + 0xB7C))[i]), FILE_season_mlbaaa, lbl_1_rodata_36F30[row->c]);
-                    Pane_AddX(PictureHolder_Access(&((void **)(arg0 + 0xB7C))[i]), scale);
-                    PictureHolder_Access(&((void **)(arg0 + 0xB7C))[i])->vf10(1);
+                    PlayerPlate_SetMarkVisible((void *)PlayerRowCellHolder_Access(&*(int *)&((RosterScrollList *)arg0)->playerRowCell[i]), row->d);
+                    Picture_Load(PictureHolder_Access(&((RosterScrollList *)arg0)->picture[i]), FILE_season_mlbaaa, lbl_1_rodata_36F30[row->c]);
+                    Pane_AddX(PictureHolder_Access(&((RosterScrollList *)arg0)->picture[i]), scale);
+                    PictureHolder_Access(&((RosterScrollList *)arg0)->picture[i])->vf10(1);
                 }
             } else {
-                SeasonRosterNameRow_ShowEmptyRow((void *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]));
-                PlayerPlate_SetNumberVisible((void *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]), arg1);
-                PlayerPlate_SetNumber((void *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]), arg1);
-                PlayerPlate_SetMarkVisible((void *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]), 0);
+                SeasonRosterNameRow_ShowEmptyRow((void *)PlayerRowCellHolder_Access(&*(int *)&((RosterScrollList *)arg0)->playerRowCell[i]));
+                PlayerPlate_SetNumberVisible((void *)PlayerRowCellHolder_Access(&*(int *)&((RosterScrollList *)arg0)->playerRowCell[i]), arg1);
+                PlayerPlate_SetNumber((void *)PlayerRowCellHolder_Access(&*(int *)&((RosterScrollList *)arg0)->playerRowCell[i]), arg1);
+                PlayerPlate_SetMarkVisible((void *)PlayerRowCellHolder_Access(&*(int *)&((RosterScrollList *)arg0)->playerRowCell[i]), 0);
                 if (((RosterScrollList *)arg0)->unk964 <= 1) {
-                    FormIconHolder_Access(&((void **)(arg0 + 0xACC))[i])->vf10(0);
+                    FormIconHolder_Access(&((RosterScrollList *)arg0)->formIcon[i])->vf10(0);
                 }
-                PictureHolder_Access(&((void **)(arg0 + 0xB7C))[i])->vf10(0);
+                PictureHolder_Access(&((RosterScrollList *)arg0)->picture[i])->vf10(0);
             }
         }
     } else {
-        NodeHolder_Access(arg0 + 0x96C)->vf10(0);
-        SeasonRosterNameRow_ShowEmptyRow((void *)PlayerRowCellHolder_Access((int *)(((RosterScrollList *)arg0)->objA1C)));
+        NodeHolder_Access(arg0 + OFFSET_OF(RosterScrollList, memorys))->vf10(0);
+        SeasonRosterNameRow_ShowEmptyRow((void *)PlayerRowCellHolder_Access((int *)(((RosterScrollList *)arg0)->playerRowCell)));
     }
 }
 #pragma pool_data reset
@@ -391,14 +387,19 @@ u32 Condition_IsMoveLocked(UnkBits_1_328 *arg0) {
     return arg0->unk0_16;
 }
 
+/* 0x4 bytes */
+typedef struct PlayerRowCellHolder {
+    /* 00 */ void *unk0;
+} PlayerRowCellHolder;
+
 /* Stores the starting pointer in a player row holder. */
-void PlayerRowCellHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
+void PlayerRowCellHolder_Init(int* arg0, int arg1) { *(int *)&((PlayerRowCellHolder *)arg0)->unk0 = arg1; }
 
 #pragma cplusplus on
 /* Deletes the player row graphic owned by a holder. */
 extern "C" void *PlayerRowCellHolder_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        VObjDel44E4D4 *p = *(VObjDel44E4D4 **)arg0;
+        VObjDel44E4D4 *p = ((VObjDel44E4D4 *)((PlayerRowCellHolder *)arg0)->unk0);
         if (p != 0) {
             delete p;
         }
@@ -422,16 +423,16 @@ int PlayerRowCellHolder_Access(int *arg0) {
 }
 
 /* Reads the player row pointer from its holder. */
-int PlayerRowCellHolder_Get(int* arg0) { return *arg0; }
+int PlayerRowCellHolder_Get(int* arg0) { return (int)((PlayerRowCellHolder *)arg0)->unk0; }
 
 #pragma cplusplus on
 /* Replaces the player row graphic stored in a holder. */
 extern "C" void PlayerRowCellHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1) {
-    VObjDel44E4D4 *p = *arg0;
+    VObjDel44E4D4 *p = ((VObjDel44E4D4 *)((PlayerRowCellHolder *)arg0)->unk0);
     if (p != 0 && p != arg1) {
         delete p;
     }
-    *arg0 = arg1;
+    ((PlayerRowCellHolder *)arg0)->unk0 = arg1;
 }
 #pragma cplusplus reset
 
@@ -439,7 +440,7 @@ extern "C" void PlayerRowCellHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg
 void *Window_Create(void *arg0) {
     s32 *p = (s32 *)arg0;
     Pane_Create(arg0);
-    p[0] = (s32)((s32 *)lbl_1_data_1463C8);
+    *(s32 *)&((Window *)p)->pane.node.vtbl = (s32)((s32 *)lbl_1_data_1463C8);
     p[0x1F8 / 4] = (s32)((s32 *)lbl_1_data_146408);
     p[0xDC / 4] = (s32)lbl_1_data_15A78;
     p[0xE0 / 4] = 0;
@@ -464,36 +465,36 @@ void *Window_Create(void *arg0) {
     p[0x32C / 4] = (s32)lbl_1_data_15AB4;
     p[0x334 / 4] = (s32)(p + 0x32C / 4);
     p[0x330 / 4] = (s32)(p + 0x32C / 4);
-    *((u8 *)arg0 + 0x43C) = 1;
-    *((u8 *)arg0 + 0x43D) = 0;
+    ((Window *)arg0)->immediateDraw = 1;
+    ((Window *)arg0)->unk43D = 0;
     return arg0;
 }
 
 /* Sets up an empty list of batched draw groups for a window. */
 #pragma force_active on
 void WindowDrawList_Init(s32 *arg0) {
-    arg0[0x11C / 4] = (s32) ((s32 *)lbl_1_data_146408);
-    arg0[0] = (s32) lbl_1_data_15A78;
-    arg0[1] = 0;
-    arg0[2] = 1;
-    arg0[3] = 0;
+    ((WindowDrawList *)arg0)->unk0[0x11C / 4] = (s32) ((s32 *)lbl_1_data_146408);
+    ((WindowDrawList *)arg0)->unk0[0] = (s32) lbl_1_data_15A78;
+    ((WindowDrawList *)arg0)->unk0[1] = 0;
+    ((WindowDrawList *)arg0)->unk0[2] = 1;
+    ((WindowDrawList *)arg0)->unk0[3] = 0;
     arg0[4] = (s32) lbl_1_data_15A84;
-    arg0[6] = (s32) (arg0 + 4);
-    arg0[5] = (s32) (arg0 + 4);
+    ((WindowDrawList *)arg0)->unk18 = (s32) (arg0 + 4);
+    ((WindowDrawList *)arg0)->unk14 = (s32) (arg0 + 4);
 }
 #pragma force_active reset
 
 /* Sets up an empty list of background panels for a window. */
 #pragma force_active on
 void WindowPanelList_Init(s32 *arg0) {
-    arg0[0x11C / 4] = (s32) ((s32 *)lbl_1_data_146414);
-    arg0[0] = (s32) lbl_1_data_15AA8;
-    arg0[1] = 0;
-    arg0[2] = 1;
-    arg0[3] = 0;
+    ((WindowPanelList *)arg0)->unk0[0x11C / 4] = (s32) ((s32 *)lbl_1_data_146414);
+    ((WindowPanelList *)arg0)->unk0[0] = (s32) lbl_1_data_15AA8;
+    ((WindowPanelList *)arg0)->unk0[1] = 0;
+    ((WindowPanelList *)arg0)->unk0[2] = 1;
+    ((WindowPanelList *)arg0)->unk0[3] = 0;
     arg0[4] = (s32) lbl_1_data_15AB4;
-    arg0[6] = (s32) (arg0 + 4);
-    arg0[5] = (s32) (arg0 + 4);
+    ((WindowPanelList *)arg0)->unk18 = (s32) (arg0 + 4);
+    ((WindowPanelList *)arg0)->unk14 = (s32) (arg0 + 4);
 }
 #pragma force_active reset
 #pragma cplusplus on
@@ -525,11 +526,11 @@ static inline void Dtor541364(List541364 *p, s32 *vt, s32 *headVt) {
 /* Cleans up a UI window and frees all of its panels and pictures. */
 extern "C" void *Window_Destroy(void *self, s32 flag) {
     if (self != 0) {
-        *(s32 **)self = ((s32 *)lbl_1_data_1463C8);
+        *(s32 * *)&((Window *)self)->pane.node.vtbl = ((s32 *)lbl_1_data_1463C8);
         Window_Clear(self);
-        Dtor541364((List541364 *)((u8 *)self + 0x31c), lbl_1_data_15AA8, lbl_1_data_15AB4);
-        Dtor541364((List541364 *)((u8 *)self + 0x1fc), lbl_1_data_15A90, lbl_1_data_15A9C);
-        Dtor541364((List541364 *)((u8 *)self + 0xdc), lbl_1_data_15A78, lbl_1_data_15A84);
+        Dtor541364((List541364 *)((Window *)self)->obj31C, lbl_1_data_15AA8, lbl_1_data_15AB4);
+        Dtor541364((List541364 *)((Window *)self)->obj1FC, lbl_1_data_15A90, lbl_1_data_15A9C);
+        Dtor541364((List541364 *)((Window *)self)->objDC, lbl_1_data_15A78, lbl_1_data_15A84);
         Pane_Destroy(self, 0);
         if (flag > 0) {
             Memory_Delete(self);
@@ -636,13 +637,13 @@ static inline void Clear541710(List541710 *l) {
 /* Deletes every panel, picture, and draw list inside a window. */
 void Window_Clear(void *self_) {
     u8 *self = (u8 *)self_;
-    DeleteAll541710((List541710 *)(self + 0x31C));
-    DeleteAll541710((List541710 *)(self + 0x1FC));
-    DeleteAll541710((List541710 *)(self + 0xDC));
-    Clear541710((List541710 *)(self + 0x31C));
-    Clear541710((List541710 *)(self + 0x1FC));
-    Clear541710((List541710 *)(self + 0xDC));
-    self[0x43D] = 0;
+    DeleteAll541710((List541710 *)(self + OFFSET_OF(Window, obj31C)));
+    DeleteAll541710((List541710 *)(self + OFFSET_OF(Window, obj1FC)));
+    DeleteAll541710((List541710 *)(self + OFFSET_OF(Window, objDC)));
+    Clear541710((List541710 *)(self + OFFSET_OF(Window, obj31C)));
+    Clear541710((List541710 *)(self + OFFSET_OF(Window, obj1FC)));
+    Clear541710((List541710 *)(self + OFFSET_OF(Window, objDC)));
+    ((Window *)self)->unk43D = 0;
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -665,7 +666,7 @@ void WindowDrawListIter_InitEnd(s32 *arg0, s32 *arg1) {
 
 /* Gets the number of draw lists stored in a window. */
 #pragma force_active on
-int WindowDrawList_GetCount(int* arg0) { return arg0[1]; }
+int WindowDrawList_GetCount(int* arg0) { return ((WindowDrawList *)arg0)->unk0[1]; }
 #pragma force_active reset
 
 /* Points a panel-list iterator to the start of the list. */
@@ -686,7 +687,7 @@ void WindowPanelListIter_InitEnd(s32 *arg0, s32 *arg1) {
 
 /* Gets the number of background panels stored in a window. */
 #pragma force_active on
-int WindowPanelList_GetCount(int* arg0) { return arg0[1]; }
+int WindowPanelList_GetCount(int* arg0) { return ((WindowPanelList *)arg0)->unk0[1]; }
 #pragma force_active reset
 
 #pragma cplusplus on
@@ -701,16 +702,16 @@ extern "C" void WindowDrawList_Clear(s32 *arg0) {
     Obj541B *o;
     ((s32 *) arg0[6])[1] = 0;
     o = (Obj541B *) arg0[5];
-    arg0[6] = 0;
+    ((WindowDrawList *)arg0)->unk18 = 0;
     if (o != NULL) {
         o->vf08(1);
     }
-    p = arg0 + 4;
-    arg0[6] = (s32) p;
-    arg0[5] = (s32) p;
-    arg0[1] = 0;
-    arg0[2] = 1;
-    arg0[3] = 0;
+    p = &((WindowDrawList *)arg0)->unk10;
+    ((WindowDrawList *)arg0)->unk18 = (s32) p;
+    ((WindowDrawList *)arg0)->unk14 = (s32) p;
+    ((WindowDrawList *)arg0)->unk0[1] = 0;
+    ((WindowDrawList *)arg0)->unk0[2] = 1;
+    ((WindowDrawList *)arg0)->unk0[3] = 0;
 }
 
 /* Frees all chunks in a window's picture-list container and resets it to empty. */
@@ -737,16 +738,16 @@ extern "C" void WindowPanelList_Clear(s32 *arg0) {
     Obj541B *o;
     ((s32 *) arg0[6])[1] = 0;
     o = (Obj541B *) arg0[5];
-    arg0[6] = 0;
+    ((WindowPanelList *)arg0)->unk18 = 0;
     if (o != NULL) {
         o->vf08(1);
     }
-    p = arg0 + 4;
-    arg0[6] = (s32) p;
-    arg0[5] = (s32) p;
-    arg0[1] = 0;
-    arg0[2] = 1;
-    arg0[3] = 0;
+    p = &((WindowPanelList *)arg0)->unk10;
+    ((WindowPanelList *)arg0)->unk18 = (s32) p;
+    ((WindowPanelList *)arg0)->unk14 = (s32) p;
+    ((WindowPanelList *)arg0)->unk0[1] = 0;
+    ((WindowPanelList *)arg0)->unk0[2] = 1;
+    ((WindowPanelList *)arg0)->unk0[3] = 0;
 }
 
 #pragma force_active reset
@@ -760,9 +761,9 @@ extern "C" void WindowPanelList_Clear(s32 *arg0) {
 /* Removes only the batched graphic draw lists from a window while keeping its panels. */
 extern "C" void Window_ClearDrawLists(void *self_) {
     u8 *self = (u8 *)self_;
-    DeleteAll541710((List541710 *)(self + 0xDC));
-    Clear541710((List541710 *)(self + 0xDC));
-    self[0x43D] = 0;
+    DeleteAll541710((List541710 *)(self + OFFSET_OF(Window, objDC)));
+    Clear541710((List541710 *)(self + OFFSET_OF(Window, objDC)));
+    ((Window *)self)->unk43D = 0;
 }
 #pragma inline_depth(smart)
 #pragma dont_inline reset

@@ -1,5 +1,6 @@
 /* LeagueTeamCards. Code from 0x3B2E20 to 0x3B31E8 of ovl_main. */
 #include "common.h"
+#include "game/league/league_team_cards_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/league/types.h"
@@ -669,10 +670,10 @@ extern "C" void *LeagueTeamCards_Destroy(Obj3B2E20 *self, s32 flags) {
     if (self != 0) {
         s32 off;
         s32 i;
-        *(void **)self = ((u8 *)lbl_1_data_12D218);
+        ((LeagueTeamCards *)self)->vtable = ((u8 *)lbl_1_data_12D218);
         for (i = 0, off = 0; i < 6; i++, off += 4) {
-            if (*(VObjDel44E4D4 **)((char *)self + off + 0xE4) != 0) {
-                delete *(VObjDel44E4D4 **)((char *)self + off + 0xE4);
+            if (*(VObjDel44E4D4 * *)((u8 *)((LeagueTeamCards *)self)->unkE4 + off) != 0) {
+                delete *(VObjDel44E4D4 **)((u8 *)((LeagueTeamCards *)self)->unkE4 + off);
                 *(VObjDel44E4D4 **)((char *)self->arr + off) = 0;
             }
         }
@@ -715,17 +716,17 @@ extern "C" void *LeagueTeamCards_New(void *arg0, s32 arg1) {
     Obj3B2F24 *obj = (Obj3B2F24 *)Memory_New(0x110);
     if (obj != 0) {
         Pane_Create(obj);
-        *(void **)obj = ((u8 *)lbl_1_data_12D218);
-        *(s32 *)((char *)obj + 0xDC) = arg1;
-        *(s32 *)((char *)obj + 0xE0) = 0;
-        *(s32 *)((char *)obj + 0xFC) = 0;
-        *(s32 *)((char *)obj + 0x100) = 0;
-        *(s32 *)((char *)obj + 0xE4) = 0;
-        *(s32 *)((char *)obj + 0xE8) = 0;
-        *(s32 *)((char *)obj + 0xEC) = 0;
-        *(s32 *)((char *)obj + 0xF0) = 0;
-        *(s32 *)((char *)obj + 0xF4) = 0;
-        *(s32 *)((char *)obj + 0xF8) = 0;
+        ((LeagueTeamCards *)obj)->vtable = ((u8 *)lbl_1_data_12D218);
+        ((LeagueTeamCards *)obj)->unkDC = arg1;
+        *(s32 *)&((LeagueTeamCards *)obj)->unkE0 = 0;
+        *(s32 *)&((LeagueTeamCards *)obj)->unkFC = 0;
+        ((LeagueTeamCards *)obj)->unk100 = 0;
+        *(s32 *)&((LeagueTeamCards *)obj)->unkE4[0] = 0;
+        *(s32 *)&((LeagueTeamCards *)obj)->unkE4[1] = 0;
+        *(s32 *)&((LeagueTeamCards *)obj)->unkE4[2] = 0;
+        *(s32 *)&((LeagueTeamCards *)obj)->unkE4[3] = 0;
+        *(s32 *)&((LeagueTeamCards *)obj)->unkE4[4] = 0;
+        *(s32 *)&((LeagueTeamCards *)obj)->unkE4[5] = 0;
     }
     if (obj != 0) {
         if (arg0 != 0) {
@@ -752,15 +753,15 @@ extern "C" void LeagueTeamCards_Build(u8 *arg0) {
     s32 i;
     u32 *tab;
     Obj3A09 *o = (Obj3A09 *)Screen_CreatePanel(arg0, 0);
-    *(Obj3A09 **)(arg0 + 0xE0) = o;
+    ((Obj3A09 *)((LeagueTeamCards *)arg0)->unkE0) = o;
     o->v3C(c[0], c[1]);
-    Pane_SetRoot(*(void **)(arg0 + 0xE0), 0);
+    Pane_SetRoot(((LeagueTeamCards *)arg0)->unkE0, 0);
     LeagueTeamCards_BuildCards(arg0);
-    *(void **)(arg0 + 0xFC) = CursorFrame_New(arg0, 0);
-    Pane_SetRoot(*(void **)(arg0 + 0xFC), 0);
-    CursorFrame_SetSize(*(void **)(arg0 + 0xFC), c[2], c[3]);
-    CursorFrame_SetKind(*(void **)(arg0 + 0xFC), 0);
-    *(s32 *)(arg0 + 0x100) = 0;
+    ((LeagueTeamCards *)arg0)->unkFC = CursorFrame_New(arg0, 0);
+    Pane_SetRoot(((LeagueTeamCards *)arg0)->unkFC, 0);
+    CursorFrame_SetSize(((LeagueTeamCards *)arg0)->unkFC, c[2], c[3]);
+    CursorFrame_SetKind(((LeagueTeamCards *)arg0)->unkFC, 0);
+    ((LeagueTeamCards *)arg0)->unk100 = 0;
     q[2] = c[4];
     q[1] = c[4];
     q[0] = c[4];
@@ -773,9 +774,9 @@ extern "C" void LeagueTeamCards_Build(u8 *arg0) {
     q[1] = r[1];
     q[2] = r[2];
     q[3] = r[3];
-    ((s32 (*)(void *, void *))Pane_SetPos)(*(void **)(arg0 + 0xFC), q);
+    ((s32 (*)(void *, void *))Pane_SetPos)(((LeagueTeamCards *)arg0)->unkFC, q);
     for (i = 0; i < 6; i++) {
-        LeagueTeamCard_SetShaded(((void **)(arg0 + 0xE4))[i], 1);
+        LeagueTeamCard_SetShaded(((LeagueTeamCards *)arg0)->unkE4[i], 1);
     }
 }
 #pragma cplusplus reset
@@ -783,32 +784,32 @@ extern "C" void LeagueTeamCards_Build(u8 *arg0) {
 #pragma cplusplus reset
 
 void LeagueTeamCards_ShowTeam(u8 *arg0, s32 arg1, s32 arg2) {
-    LeagueTeamCard_ShowTeam(((void **)(arg0 + 0xE4))[arg1], arg2);
+    LeagueTeamCard_ShowTeam(((LeagueTeamCards *)arg0)->unkE4[arg1], arg2);
 }
 
 void LeagueTeamCards_ShowLeagueTeam(u8 *arg0, s32 arg1, s32 arg2) {
-    LeagueTeamCard_ShowLeagueTeam(((void **)(arg0 + 0xE4))[arg1], arg2);
+    LeagueTeamCard_ShowLeagueTeam(((LeagueTeamCards *)arg0)->unkE4[arg1], arg2);
 }
 
 #pragma dont_inline on
 void LeagueTeamCards_SetName(void *arg0, s32 arg1, s32 arg2) {
-    if (M2C_FIELD(arg0, s32 *, 0xDC) != 0) {
+    if (((LeagueTeamCards *)arg0)->unkDC != 0) {
         return;
     }
-    LeagueTeamCard_SetName(M2C_FIELD((u8 *)arg0 + arg1 * 4, void **, 0xE4), arg2);
+    LeagueTeamCard_SetName(((LeagueTeamCards *)arg0)->unkE4[arg1], arg2);
 }
 #pragma dont_inline reset
 
 void LeagueTeamCards_SetShaded(u8 *arg0, s32 arg1, s32 arg2) {
-    LeagueTeamCard_SetShaded(((void **)(arg0 + 0xE4))[arg1], arg2);
+    LeagueTeamCard_SetShaded(((LeagueTeamCards *)arg0)->unkE4[arg1], arg2);
 }
 
 s32 LeagueTeamCards_IsChosenShaded(void *arg0) {
-    return LeagueTeamCard_IsShaded(M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x100) * 4, void **, 0xE4));
+    return LeagueTeamCard_IsShaded(((LeagueTeamCards *)arg0)->unkE4[((LeagueTeamCards *)arg0)->unk100]);
 }
 
 s32 LeagueTeamCards_GetIndex(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x100);
+    return ((LeagueTeamCards *)arg0)->unk100;
 }
 
 extern u32 lbl_1_data_12D210[2];

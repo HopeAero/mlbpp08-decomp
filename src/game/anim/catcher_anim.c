@@ -8,6 +8,8 @@
 #include "game/profile/profile_match.h"
 #include "game/sound/commentary_queue.h"
 #include "game/model/model.h"
+#include "game/anim/pitcher_anim_data.h"
+#include "game/model/model_data.h"
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
     for (i = 0; i < 235; i++) {
@@ -856,7 +858,7 @@ void CatcherAnim_Update(Unk11AA64 *arg0) {
 void CatcherAnim_SetModel(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg0, void **, 0xC) = arg1;
     M2C_FIELD(arg0, void **, 0x10) = arg2;
-    Anim_SetMoverControl(arg0, (s32)((u8 *)arg1 + 0x250));
+    Anim_SetMoverControl(arg0, (s32)((u8 *)&((Model *)arg1)->anim));
 }
 typedef struct CatcherAnim {
     /* 0000 */ u8 pad0[0x14];
@@ -2498,16 +2500,16 @@ void *PitcherAnim_Create(void *arg0) {
     f32 f;
     Anim_CreateMover(arg0);
     f = kPitcherInitialScale;
-    ((void **)arg0)[0] = lbl_1_data_1D220;
-    ((s32 *)arg0)[3] = zero;
-    ((s32 *)arg0)[4] = zero;
-    ((s32 *)arg0)[5] = neg;
-    ((s32 *)arg0)[6] = neg;
-    ((s32 *)arg0)[7] = zero;
-    ((s32 *)arg0)[8] = zero;
-    ((f32 *)arg0)[9] = f;
-    ((u8 *)arg0)[0x28] = zero;
-    ((u8 *)arg0)[0x29] = zero;
+    ((PitcherAnim *)arg0)->unk0 = lbl_1_data_1D220;
+    *(s32 *)&((PitcherAnim *)arg0)->unkC = zero;
+    *(s32 *)&((PitcherAnim *)arg0)->unk10 = zero;
+    ((PitcherAnim *)arg0)->unk14 = neg;
+    ((PitcherAnim *)arg0)->unk18 = neg;
+    ((PitcherAnim *)arg0)->unk1C = zero;
+    ((PitcherAnim *)arg0)->unk20 = zero;
+    ((PitcherAnim *)arg0)->unk24 = f;
+    ((PitcherAnim *)arg0)->unk28 = zero;
+    ((PitcherAnim *)arg0)->unk29 = zero;
     ((s32 *)arg0)[0xF] = neg;
     ((s32 *)arg0)[0x10] = neg;
     ((s32 *)arg0)[0x13] = zero;
@@ -2518,7 +2520,7 @@ void *PitcherAnim_Create(void *arg0) {
     ((s32 *)arg0)[0x12] = neg;
     ((s32 *)arg0)[0x15] = zero;
     ((s32 *)arg0)[0x18] = neg;
-    ((void **)arg0)[0xB] = arg0;
+    ((PitcherAnim *)arg0)->unk2C = arg0;
     ((s32 *)arg0)[0xC] = one;
     ((s32 *)arg0)[0xD] = zero;
     ((s32 *)arg0)[0xE] = zero;

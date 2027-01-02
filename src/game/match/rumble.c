@@ -3,6 +3,7 @@
 #include "game/match/match_state.h"
 #include "game/match/types.h"
 #include "engine/system/engine.h"
+#include "game/match/game_state.h"
 
 #pragma cplusplus on
 class Vt327B3C {
@@ -36,21 +37,21 @@ RumbleEntry lbl_1_data_125AA0[4] = {
 /* Makes the controller of a side shake, if the vibration is on. */
 extern "C" void Input_StartRumble(u8 arg0, s32 arg1, u8 arg2, u8 arg3) {
     if (arg3 == fn_1_17C268()) {
-        if (*(s8 *)(*(u8 **)(((MatchState *)gMatch)->teams[0] + 0x890) + 2) == 0) {
+        if (((MatchOptions *)((MatchTeam *)((MatchState *)gMatch)->teams[0])->options)->unk2 == 0) {
             return;
         }
         if ((((MatchState *)gMatch)->teams[0])[4] == 1) {
             return;
         }
     } else {
-        if (*(s8 *)(*(u8 **)(((MatchState *)gMatch)->teams[1] + 0x890) + 2) == 0) {
+        if (((MatchOptions *)((MatchTeam *)((MatchState *)gMatch)->teams[1])->options)->unk2 == 0) {
             return;
         }
         if ((((MatchState *)gMatch)->teams[1])[4] == 1) {
             return;
         }
     }
-    if (*(u8 *)(gGameState + 0xE) == 2) {
+    if (((GameState *)gGameState)->players == 2) {
         return;
     }
     if (((MatchState *)gMatch)->unk88 == 1) {
@@ -62,7 +63,7 @@ extern "C" void Input_StartRumble(u8 arg0, s32 arg1, u8 arg2, u8 arg3) {
     lbl_1_bss_12018[arg3].c = 0;
     lbl_1_bss_12018[arg3].d = 0.0f;
     Pad_SetRumblePaused(PadManager_GetMergedPad(Engine_GetPad(), arg3), 1);
-    switch (*(u8 *)(gGameState + arg3 + 0x2B8)) {
+    switch (((GameState *)gGameState)->controllers[arg3]) {
     case 3:
         PadManager_GetGcPad(Engine_GetPad(), arg3)->v60((u8 *)&lbl_1_data_125AA0[arg3]);
         break;
@@ -76,7 +77,7 @@ extern "C" void Input_StartRumble(u8 arg0, s32 arg1, u8 arg2, u8 arg3) {
 
 /* Makes the controller shake with the bat. */
 extern "C" void Input_StartSwingRumble(u8 arg0, f32 arg1, f32 arg2) {
-    if (*(u8 *)(gGameState + 0xE) == 0 && (((MatchState *)gMatch)->teams[0])[4] == 1) {
+    if (((GameState *)gGameState)->players == 0 && (((MatchState *)gMatch)->teams[0])[4] == 1) {
         return;
     }
     Input_StartRumble(255.0f * arg1, 0, arg2, arg0);

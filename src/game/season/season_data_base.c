@@ -1,5 +1,7 @@
 /* SeasonDataBase, ImportPlaceList and ImportRotationMap. Code from 0x63ABA8 to 0x63D7F4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -624,7 +626,8 @@ typedef struct { s32 a, b, c; } Words3_63AB;
 extern s32 lbl_1_data_156468[3];
 
 typedef struct SeasonDataBase {
-    /* 0000 */ u8 pad0[0x44];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x40];
     /* 0044 */ void *unk44;
     /* 0048 */ void *unk48;
     /* 004C */ s32 unk4C;
@@ -633,7 +636,7 @@ typedef struct SeasonDataBase {
 #pragma pool_data off
 void *SeasonDataBase_Create(u8 *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1565F8);
+    ((SeasonDataBase *)arg0)->vtable = ((u8 *)lbl_1_data_1565F8);
     *(Words3_63AB *)(arg0 + 0x38) = (*(Words3_63AB *)lbl_1_data_156468);
     *(s32 *)((u8 *)&((SeasonDataBase *)arg0)->unk44) = 0;
     *(s32 *)((u8 *)&((SeasonDataBase *)arg0)->unk48) = 0;
@@ -1055,11 +1058,14 @@ void fn_1_63B7B0(f32 *total, const char *name, f32 size) {
     }
 }
 
+typedef struct GrowthTraitCheck {
+    /* 0000 */ void *vtable;
+} GrowthTraitCheck;
 extern void *lbl_1_data_156670[];
 void* GrowthTraitCheck_Create(void* arg0) {
     void* result = arg0;
     DeclineTraitCheck_Create(result);
-    M2C_FIELD(result, void**, 0) = ((u8 *)lbl_1_data_156670);
+    ((GrowthTraitCheck *)result)->vtable = ((u8 *)lbl_1_data_156670);
     return result;
 }
 
@@ -1220,7 +1226,7 @@ void ArrangeImport_Init(s32 arg0) {
     ClubSet_Clear((void *)((s32)((ArrangeImport *)arg0)->obj4));
     for (i = 1; i <= 30; i++) {
         v = i;
-        ClubSet_InsertEntry(&out, (void *)(arg0 + 4), &v, &v);
+        ClubSet_InsertEntry(&out, (void *)(arg0 + OFFSET_OF(ArrangeImport, obj4)), &v, &v);
     }
 }
 
@@ -1346,9 +1352,13 @@ int ImportPlaceIter_NotEqual(void) {
     return !ImportPlaceIter_Equal();
 }
 
+typedef struct ImportPlaceIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+} ImportPlaceIter;
 extern int ImportPlaceIter_Equal();
 int ImportPlaceIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((ImportPlaceIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -1363,16 +1373,16 @@ void ImportPlaceList_Begin(void *arg0, s32 arg1) {
 }
 
 void ImportPlaceIter_Set(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((ImportPlaceIter *)arg0)->unk0 = arg1;
+    *(s32 *)&((ImportPlaceIter *)arg0)->unk4 = arg2;
 }
 
 extern void *ImportPlaceList_GetAt(void *, void *);
 void *ImportPlaceIter_Get();
 void *ImportPlaceIter_Get(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((void *)((ImportPlaceIter *)arg0)->unk4);
+    register void *value = ((void *)((ImportPlaceIter *)base)->unk0);
     return ImportPlaceList_GetAt(field, value);
 }
 
@@ -1395,13 +1405,7 @@ void ImportPlaceList_End(void *arg0, void *arg1) {
 }
 
 /* Season block (Season_GetData): the player records and the team rosters. */
-typedef struct RosterSlot { u16 id; u16 unk2; u32 unk4; } RosterSlot;
-typedef struct SeasonData {
-    u8 unk0[0x4B464];
-    SeasonPlayer players[1686];  /* +0x4B464: ids 7001.. */
-    u8 unk93B84[1686][0x18];     /* +0x93B84 */
-    RosterSlot rosters[32 * 44]; /* +0x9D994: 44 slots per team */
-} SeasonData;
+#include "game/season/season_data_data.h"
 /* One imported Arrange team (Arrange_GetTeam). */
 /* Built by ArrangeImport_Create (0x1F8 bytes). */
 /* Set of slot indices (ImportRotationMap_Create / ImportRotationMap_Destroy): vtable + tree. */
@@ -1437,14 +1441,14 @@ void ArrangeImport_CopyPlayers(ArrangeLoader *arg0, s32 arg1, s32 team) {
     int copy;
     u64 slot;
     IdSet set;
-    SeasonPlayer rec;
+    PackedPlayer rec;
     s32 order;
     void *src;
     RosterSlot *dst;
     u64 *def;
     u16 id;
     s32 idx;
-    SeasonPlayer *pl;
+    PackedPlayer *pl;
     void *obj;
     s32 n;
     s32 j;
@@ -1664,7 +1668,7 @@ int ImportPlaceList_Clear(void *);
 void *ImportPlaceList_DestroyBlock(void *, s32);
 void *ImportPlaceList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15693C);
+        ((ImportPlaceList *)arg0)->vtable = ((u8 *)lbl_1_data_15693C);
         ImportPlaceList_Clear(arg0);
         *(int *)(((char *)((ImportPlaceList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((ImportPlaceList *)arg0)->unk18) = 0;
@@ -1695,12 +1699,12 @@ void *ImportPlaceList_GetAt(void *arg0, void *arg1) {
     u32 idx = (u32)arg1;
     u32 n = idx >> 5;
     u32 off = idx & 0x1F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(ImportPlaceList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return node + off * 4 + 0xc;
+    return node + off * 4 + OFFSET_OF(ListBlock, items);
 }
 
 int ImportPlaceList_GetCount(int* arg0) {
@@ -1733,8 +1737,8 @@ int ImportPlaceList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((ImportPlaceList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((ImportPlaceList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((ImportPlaceList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((ImportPlaceList *)arg0)->obj10;
     *(void **)((char *)((ImportPlaceList *)arg0)->unk18 + 4) = node;
     ((ImportPlaceList *)arg0)->unk18 = node;
     ((ImportPlaceList *)arg0)->unk8 += 1;
@@ -1754,7 +1758,7 @@ void *ImportPlaceList_InitBlock(void *arg0) {
 extern "C" void *ImportPlaceList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj610A34 *obj = *(VObj610A34 **)((u8 *)&((ImportPlaceList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_156948);
+        ((ImportPlaceList *)arg0)->vtable = ((u32 *)lbl_1_data_156948);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);

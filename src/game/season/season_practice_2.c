@@ -1,5 +1,6 @@
 /* SeasonRegisterList, SeasonRegisterRoster and TeamHistoryEntry. Code from 0x6BE8C0 to 0x6C08EC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/memory.h"
@@ -760,21 +761,10 @@ int fn_1_6BF864(int arg0, int arg1) {
     return arg0;
 }
 
-typedef struct SeasonRegisterRoster {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ u8 obj4[0x104];
-    /* 0108 */ u8 obj108[0x104];
-    /* 020C */ u8 obj20C[0x104];
-    /* 0310 */ void *unk310;
-    /* 0314 */ s32 unk314;
-    /* 0318 */ void *unk318;
-    /* 031C */ s32 unk31C;
-    /* 0320 */ s32 unk320;
-    /* 0324 */ u8 obj324[0x4];
-} SeasonRegisterRoster;
+#include "game/season/season_register_roster_data.h"
 void *SeasonRegisterRoster_Create(u8 *arg0) {
     fn_1_6BF854((void **)arg0);
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_161E30);
+    ((SeasonRegisterRoster *)arg0)->vtable = ((unsigned int *)lbl_1_data_161E30);
     SeasonRegisterList_Create(((SeasonRegisterRoster *)arg0)->obj4);
     SeasonRegisterList_Create(((SeasonRegisterRoster *)arg0)->obj108);
     SeasonRegisterList_Create(((SeasonRegisterRoster *)arg0)->obj20C);
@@ -784,14 +774,14 @@ void *SeasonRegisterRoster_Create(u8 *arg0) {
     ((SeasonRegisterRoster *)arg0)->unk31C = 0;
     ((SeasonRegisterRoster *)arg0)->unk320 = 0;
     ListCursor_Create(((SeasonRegisterRoster *)arg0)->obj324);
-    SeasonRegisterList_Clear(arg0 + 4);
-    SeasonRegisterList_Clear(arg0 + 0x108);
-    SeasonRegisterList_Clear(arg0 + 0x20c);
+    SeasonRegisterList_Clear((u8 *)&((SeasonRegisterRoster *)arg0)->vtable + OFFSET_OF(SeasonRegisterRoster, obj4));
+    SeasonRegisterList_Clear((u8 *)&((SeasonRegisterRoster *)arg0)->vtable + OFFSET_OF(SeasonRegisterRoster, obj108));
+    SeasonRegisterList_Clear((u8 *)&((SeasonRegisterRoster *)arg0)->vtable + OFFSET_OF(SeasonRegisterRoster, obj20C));
     return arg0;
 }
 
 typedef struct SeasonRegisterList {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ void *unk4;
     /* 0008 */ void *unk8;
     /* 000C */ int unkC;
@@ -799,7 +789,7 @@ typedef struct SeasonRegisterList {
     /* 0100 */ s32 unk100;
 } SeasonRegisterList;
 void *SeasonRegisterList_Create(void *arg0) {
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_161E3C);
+    ((SeasonRegisterList *)arg0)->vtable = ((unsigned int *)lbl_1_data_161E3C);
     SeasonRegisterList_CreateEnd((u8 *)&((SeasonRegisterList *)arg0)->unk4);
     *(int *)((u8 *)&((SeasonRegisterList *)arg0)->unk100) = 0;
     return arg0;
@@ -807,7 +797,7 @@ void *SeasonRegisterList_Create(void *arg0) {
 
 void *SeasonRegisterList_CreateEnd(void *arg0) {
     SeasonRegisterList_CreateLinkBase(arg0);
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_161E48);
+    ((SeasonRegisterList *)arg0)->vtable = ((unsigned int *)lbl_1_data_161E48);
     SeasonRegisterEntry_Create((u8 *)&((SeasonRegisterList *)arg0)->unkC);
     ((SeasonRegisterList *)arg0)->unk8 = arg0;
     ((SeasonRegisterList *)arg0)->unk4 = arg0;
@@ -825,7 +815,7 @@ void *SeasonRegisterEntry_Create(void *arg0) {
 }
 
 void SeasonRegisterList_CreateLinkBase(void *arg0) {
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_161E60);
+    ((SeasonRegisterList *)arg0)->vtable = ((unsigned char *)lbl_1_data_161E60);
 }
 
 void *SeasonRegisterEntry_Destroy(register void *arg0, register int arg1) {
@@ -858,7 +848,7 @@ void SeasonRegisterList_Clear(void *);
 void *SeasonRegisterList_Destroy(void *, int);
 void *SeasonRegisterList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((unsigned int *)lbl_1_data_161E3C);
+        ((SeasonRegisterList *)arg0)->vtable = ((unsigned int *)lbl_1_data_161E3C);
         SeasonRegisterList_Clear(arg0);
         *(int *)((u8 *)&((SeasonRegisterList *)arg0)->unk8) = 0;
         ((SeasonRegisterList *)arg0)->unkC = 0;
@@ -909,10 +899,10 @@ extern void *lbl_1_data_161E30[];
 void *SeasonRegisterRoster_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         char tmp[4];
-        *(void **)arg0 = ((unsigned int *)lbl_1_data_161E30);
+        ((SeasonRegisterRoster *)arg0)->vtable = ((unsigned int *)lbl_1_data_161E30);
         SeasonRegisterList_Begin(tmp, ((SeasonRegisterRoster *)arg0)->obj20C);
         ListCursor_Destroy(((SeasonRegisterRoster *)arg0)->obj324, -1);
-        SeasonRegisterList_Destroy((void *)((int)arg0 + 0x20c), -1);
+        SeasonRegisterList_Destroy((void *)((u8 *)&((SeasonRegisterRoster *)arg0)->vtable + OFFSET_OF(SeasonRegisterRoster, obj20C)), -1);
         SeasonRegisterList_Destroy(((SeasonRegisterRoster *)arg0)->obj108, -1);
         SeasonRegisterList_Destroy(((SeasonRegisterRoster *)arg0)->obj4, -1);
         fn_1_6BF864((int)arg0, 0);
@@ -972,8 +962,8 @@ void *SeasonRegisterEntry_CreateFrom(u8 *arg0, void *arg1, u16 arg2, u8 arg3) {
 
 void SeasonRegisterEntry_SetMarked(u8 *arg0, u8 arg1) {
     extern void PlayerPlate_SetMarkVisible(void *);
-    if (*(void **)(arg0 + 0xE8) != 0) {
-        PlayerPlate_SetMarkVisible(*(void **)(arg0 + 0xE8));
+    if (((void *)((SeasonRegisterEntry *)arg0)->unkE8) != 0) {
+        PlayerPlate_SetMarkVisible(((void *)((SeasonRegisterEntry *)arg0)->unkE8));
     }
     ((SeasonRegisterEntry *)arg0)->isMarked = arg1;
 }
@@ -1003,17 +993,17 @@ void *SeasonRegisterEntry_CreateCopy(void *arg0, void *arg1) {
     u8 *src = arg1;
     u8 *dst = arg0;
     Player_CreateCopy(dst, src);
-    *(u16 *)(dst + 0xE4) = *(u16 *)(src + 0xE4);
-    *(s32 *)(dst + 0xE8) = *(s32 *)(src + 0xE8);
-    dst[0xEC] = src[0xEC];
-    dst[0xED] = src[0xED];
+    ((SeasonRegisterEntry *)dst)->isNew = *(u16 *)(src + 0xE4);
+    ((SeasonRegisterEntry *)dst)->unkE8 = *(s32 *)(src + 0xE8);
+    ((SeasonRegisterEntry *)dst)->isMarked = src[0xEC];
+    ((SeasonRegisterEntry *)dst)->unkED = src[0xED];
     return dst;
 }
 
 void SeasonRegisterList_CreateLinkBase(void *);
 void *SeasonRegisterList_CreateLink(void *, void *);
 void *SeasonRegisterEntry_CreateCopy(void *, void *);
-void *SeasonRegisterList_CreateLink(void *arg0, void *arg1) { SeasonRegisterList_CreateLinkBase(arg0); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_161E48); SeasonRegisterEntry_CreateCopy((u8 *)&((SeasonRegisterList *)arg0)->unkC, arg1); ((SeasonRegisterList *)arg0)->unk8 = arg0; ((SeasonRegisterList *)arg0)->unk4 = arg0; return arg0; }
+void *SeasonRegisterList_CreateLink(void *arg0, void *arg1) { SeasonRegisterList_CreateLinkBase(arg0); ((SeasonRegisterList *)arg0)->vtable = (void *)((unsigned int *)lbl_1_data_161E48); SeasonRegisterEntry_CreateCopy((u8 *)&((SeasonRegisterList *)arg0)->unkC, arg1); ((SeasonRegisterList *)arg0)->unk8 = arg0; ((SeasonRegisterList *)arg0)->unk4 = arg0; return arg0; }
 
 s32 SeasonRegisterRoster_RegisterPlayer(void *arg0, s32 arg1) {
     extern void SeasonRegisterList_RemoveAt(s32 *, void *, s32 *);
@@ -1044,7 +1034,7 @@ s32 SeasonRegisterRoster_RegisterPlayer(void *arg0, s32 arg1) {
         SeasonRegisterEntry_Copy(((SeasonRegisterRoster *)obj)->unk310, b);
         if (SeasonRegisterEntry_IsNew(((u8 *)((SeasonRegisterRoster *)obj)->unk318)) != 0) {
             n = ListCursor_GetIndex(((SeasonRegisterRoster *)obj)->obj324);
-            SeasonRegisterList_Begin(&it, obj + 4);
+            SeasonRegisterList_Begin(&it, (u8 *)&((SeasonRegisterRoster *)obj)->vtable + OFFSET_OF(SeasonRegisterRoster, obj4));
             SeasonRegisterList_Begin(&cur, ((SeasonRegisterRoster *)obj)->obj20C);
             for (i = 0; i != n; i++) {
                 if (((u8 *)SeasonRegisterListIter_Get(&cur))[0xED] == 0) {
@@ -1052,7 +1042,7 @@ s32 SeasonRegisterRoster_RegisterPlayer(void *arg0, s32 arg1) {
                 }
                 SeasonRegisterListIter_Next(&cur);
             }
-            SeasonRegisterList_RemoveAt(&out, obj + 4, ((s32 *(*)(s32 *, s32 *))SeasonRegisterListIter_Copy)(&tmp, &it));
+            SeasonRegisterList_RemoveAt(&out, obj + OFFSET_OF(SeasonRegisterRoster, obj4), ((s32 *(*)(s32 *, s32 *))SeasonRegisterListIter_Copy)(&tmp, &it));
         } else {
             SeasonRegisterList_Add(((SeasonRegisterRoster *)obj)->obj108, ((SeasonRegisterRoster *)obj)->unk318);
         }
@@ -1078,10 +1068,10 @@ void *SeasonRegisterEntry_Copy(void *arg0, void *arg1) {
     u8 *src = arg1;
     u8 *dst = arg0;
     Player_Copy(dst, src);
-    *(u16 *)(dst + 0xE4) = *(u16 *)(src + 0xE4);
-    *(s32 *)(dst + 0xE8) = *(s32 *)(src + 0xE8);
-    dst[0xEC] = src[0xEC];
-    dst[0xED] = src[0xED];
+    ((SeasonRegisterEntry *)dst)->isNew = *(u16 *)(src + 0xE4);
+    ((SeasonRegisterEntry *)dst)->unkE8 = *(s32 *)(src + 0xE8);
+    ((SeasonRegisterEntry *)dst)->isMarked = src[0xEC];
+    ((SeasonRegisterEntry *)dst)->unkED = src[0xED];
     return dst;
 }
 
@@ -1144,7 +1134,7 @@ void SeasonRegisterRoster_SetRoom(u8 *arg0, void *arg1_) {
     s32 end;
     ((SeasonRegisterRoster *)arg0)->unk31C = arg1;
     SeasonRegisterList_Begin(&it, ((SeasonRegisterRoster *)arg0)->obj20C);
-    while (SeasonRegisterList_End(&end, arg0 + 0x20c), SeasonRegisterListIter_NotEqual(&it, &end)) {
+    while (SeasonRegisterList_End(&end, arg0 + OFFSET_OF(SeasonRegisterRoster, obj20C)), SeasonRegisterListIter_NotEqual(&it, &end)) {
         if (SeasonRegisterEntry_IsNew((u8 *)SeasonRegisterListIter_Get(&it)) == 0) {
             ((SeasonRegisterRoster *)arg0)->unk31C = ((SeasonRegisterRoster *)arg0)->unk31C + 1;
         }
@@ -1187,7 +1177,7 @@ void SeasonRegisterRoster_SaveToFreeAgents(u8 *arg0) {
     u16 id;
 
     SeasonRegisterList_Begin(&it, ((SeasonRegisterRoster *)arg0)->obj4);
-    while (SeasonRegisterList_End(&end, arg0 + 4), SeasonRegisterListIter_NotEqual(&it, &end)) {
+    while (SeasonRegisterList_End(&end, arg0 + OFFSET_OF(SeasonRegisterRoster, obj4)), SeasonRegisterListIter_NotEqual(&it, &end)) {
         if (*((u8 *)SeasonRegisterListIter_Get(&it) + 0xED) == 0) {
             memset(&slot, 0, 8);
             memset(rec, 0, 0xB0);
@@ -1219,7 +1209,7 @@ extern "C" void SeasonRegisterRoster_SaveToTeam(u8 *arg0, s32 team) {
     u16 id;
 
     SeasonRegisterList_Begin(&it, ((SeasonRegisterRoster *)arg0)->obj4);
-    while (SeasonRegisterList_End(&end, arg0 + 4), SeasonRegisterListIter_NotEqual(&it, &end)) {
+    while (SeasonRegisterList_End(&end, arg0 + OFFSET_OF(SeasonRegisterRoster, obj4)), SeasonRegisterListIter_NotEqual(&it, &end)) {
         if (*((u8 *)SeasonRegisterListIter_Get(&it) + 0xED) == 0) {
             memset(&slot, 0, 8);
             memset(rec, 0, 0xB0);
@@ -1247,7 +1237,7 @@ void SeasonRegisterRoster_DeleteReplaced(u8 *arg0) {
     s32 it;
     s32 end;
     SeasonRegisterList_Begin(&it, ((SeasonRegisterRoster *)arg0)->obj108);
-    while (SeasonRegisterList_End(&end, arg0 + 0x108), SeasonRegisterListIter_NotEqual(&it, &end)) {
+    while (SeasonRegisterList_End(&end, arg0 + OFFSET_OF(SeasonRegisterRoster, obj108)), SeasonRegisterListIter_NotEqual(&it, &end)) {
         u8 *p = (u8 *)SeasonRegisterListIter_Get(&it);
         Roster_DeletePlayer(Roster_GetManager(), *(u16 *)(p + 0xe4));
         SeasonRegisterListIter_Next(&it);
@@ -1263,12 +1253,17 @@ s32 SeasonRegisterRoster_HasChanges(u8 *arg0) {
 
 int SeasonRegisterLink_GetPrevious(int* arg0) { return arg0[1]; }
 
+typedef struct SeasonRegisterLink {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ s32 unk8;
+    /* 000C */ u8 objC[0x4];
+} SeasonRegisterLink;
 s32 SeasonRegisterLink_GetNext(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((SeasonRegisterLink *)arg0)->unk8;
 }
 
 void *SeasonRegisterLink_GetEntry(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return ((SeasonRegisterLink *)arg0)->objC;
 }
 
 void PlayerPlate_SetMarkVisible();

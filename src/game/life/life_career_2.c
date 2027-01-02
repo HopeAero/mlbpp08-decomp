@@ -1,5 +1,9 @@
 /* Life, LifeDayFlags and LifeGrowth. Code from 0x4A5508 to 0x4A974C of ovl_main. */
 #include "common.h"
+#include "game/life/life_day_flags_data.h"
+#include "game/life/life_move_rules_data.h"
+#include "game/life/life_retirement_data.h"
+#include "game/life/life_stats_data.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "pair.h"
@@ -495,9 +499,9 @@ void LifeDayFlags_StartDay(void *arg0) {
 }
 
 void LifeDayFlags_Clear(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((LifeDayFlags *)arg0)->unk0 = 0;
+    ((LifeDayFlags *)arg0)->unk4 = 0;
+    ((LifeDayFlags *)arg0)->unk8 = 0;
 }
 
 /* Empties what the MLB Life player did in today's match. */
@@ -928,7 +932,7 @@ void Life_CheckAwards(void) {
 #pragma dont_inline reset
 
 void LifeStats_SetAwardBit(u32 *arg0, s32 arg1) {
-    *arg0 |= 1 << arg1;
+    ((LifeStats *)arg0)->unk0 |= 1 << arg1;
 }
 
 #pragma dont_inline on
@@ -1160,7 +1164,7 @@ void Life_ApplyTeamMove(void) {
 }
 
 u32 LifeMoveRules_IsOffered(void *p) {
-    return (*(u32 *)((u8 *)p + 4) >> 28) & 1;
+    return (((LifeMoveRules *)p)->unk4 >> 28) & 1;
 }
 
 void LifeDayFlags_SetTradeOffered(void *arg0, int arg1) {
@@ -1168,7 +1172,7 @@ void LifeDayFlags_SetTradeOffered(void *arg0, int arg1) {
     p->b11 = arg1;
 }
 
-u32 LifeMoveRules_IsTraded(u32 *p) { return (p[1] >> 27) & 1; }
+u32 LifeMoveRules_IsTraded(u32 *p) { return (((LifeMoveRules *)p)->unk4 >> 27) & 1; }
 
 void LifeDayFlags_SetTraded(void *arg0, int arg1) {
     struct { u32 b0 : 12; u32 b12 : 1; u32 rest : 19; } *p = arg0;
@@ -1543,13 +1547,13 @@ void Life_Retire(void) {
     }
 }
 
-void LifeRetirement_SetYearsWithTeam(u8 *arg0, u8 arg1) { *arg0 = arg1; }
+void LifeRetirement_SetYearsWithTeam(u8 *arg0, u8 arg1) { ((LifeRetirement *)arg0)->yearsWithTeam = arg1; }
 
 void LifeRetirement_SetAge(void *, s32);
-void LifeRetirement_SetAge(void *arg0, s32 arg1) { ((u8 *)arg0)[1] = arg1; }
+void LifeRetirement_SetAge(void *arg0, s32 arg1) { ((LifeRetirement *)arg0)->age = arg1; }
 
 void LifeRetirement_SetYearIndex(u8* arg0, u8 arg1) {
-    arg0[2] = arg1;
+    ((LifeRetirement *)arg0)->yearIndex = arg1;
 }
 #pragma cplusplus on
 extern "C" s32 LifeGrowth_AddPitchExp(u8, s16);

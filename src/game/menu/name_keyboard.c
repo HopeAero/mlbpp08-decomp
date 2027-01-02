@@ -1,5 +1,9 @@
 /* NameKeyboard, CallText and NameList. Code from 0x22CF0C to 0x22FF1C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/menu/call_text_data.h"
+#include "game/menu/name_keyboard_data.h"
+#include "game/menu/name_list_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
@@ -30,45 +34,6 @@
 #include "game/edit/looks_editor.h"
 #include "game/menu/keyboard.h"
 
-/* Name Keyboard: 0x2F00 bytes. */
-typedef struct NameKeyboard {
-    /* 0000 */ u8 pad0[0x2B50];
-    /* 2B50 */ void *unk2B50;
-    /* 2B54 */ void *unk2B54;
-    /* 2B58 */ void *unk2B58;
-    /* 2B5C */ u8 obj2B5C[0x6C];
-    /* 2BC8 */ u8 obj2BC8[0x6C];
-    /* 2C34 */ s32 unk2C34;
-    /* 2C38 */ s32 unk2C38;
-    /* 2C3C */ u8 obj2C3C[0x1C];
-    /* 2C58 */ u8 obj2C58[0x1C];
-    /* 2C74 */ u8 obj2C74[0x1C];
-    /* 2C90 */ void *unk2C90;
-    /* 2C94 */ s32 unk2C94;
-    /* 2C98 */ void *unk2C98;
-    /* 2C9C */ void *unk2C9C;
-    /* 2CA0 */ void *unk2CA0;
-    /* 2CA4 */ void *unk2CA4;
-    /* 2CA8 */ void *unk2CA8;
-    /* 2CAC */ u8 obj2CAC[0x14];
-    /* 2CC0 */ u16 unk2CC0;
-    /* 2CC2 */ u16 unk2CC2;
-    /* 2CC4 */ u8 pad2CC4[0x1C];
-    /* 2CE0 */ u8 obj2CE0[0xE0];
-    /* 2DC0 */ void *unk2DC0;
-    /* 2DC4 */ void *unk2DC4;
-    /* 2DC8 */ void *unk2DC8;
-    /* 2DCC */ u8 pad2DCC[0x4];
-    /* 2DD0 */ u8 obj2DD0[0x100];
-    /* 2ED0 */ s32 unk2ED0;
-    /* 2ED4 */ s32 unk2ED4;
-    /* 2ED8 */ s16 unk2ED8;
-    /* 2EDA */ s16 unk2EDA;
-    /* 2EDC */ s16 unk2EDC;
-    /* 2EDE */ u8 pad2EDE[0x2];
-    /* 2EE0 */ u8 obj2EE0[0x4];
-    /* 2EE4 */ u8 pad2EE4[0x1C];
-} NameKeyboard;
 extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);
 #pragma cplusplus on
@@ -275,24 +240,24 @@ void *NameList_Destroy(u8 *, int);
 void *NameKeyboard_Create(void *arg0) {
     KeyboardScreen_Create(arg0);
     *(void **)arg0 = lbl_1_data_60170;
-    ListCursor_Create(((NameKeyboard *)arg0)->obj2B5C);
-    ListCursor_Create(((NameKeyboard *)arg0)->obj2BC8);
-    PictureList_Create(((NameKeyboard *)arg0)->obj2C3C);
-    PictureList_Create(((NameKeyboard *)arg0)->obj2C58);
-    PictureList_Create(((NameKeyboard *)arg0)->obj2C74);
-    NameList_Create(((NameKeyboard *)arg0)->obj2CE0);
-    M2C_FIELD(arg0, s32 *, 0x2B54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B58) = 0;
+    ListCursor_Create(&((NameKeyboard *)arg0)->cursor2B5C);
+    ListCursor_Create(&((NameKeyboard *)arg0)->cursor2BC8);
+    PictureList_Create(((NameKeyboard *)arg0)->pictures2C3C);
+    PictureList_Create(((NameKeyboard *)arg0)->pictures2C58);
+    PictureList_Create(((NameKeyboard *)arg0)->pictures2C74);
+    NameList_Create((u8 *)&((NameKeyboard *)arg0)->names);
+    ((NameKeyboard *)arg0)->unk2B54 = 0;
+    ((NameKeyboard *)arg0)->unk2B50 = 0;
+    ((NameKeyboard *)arg0)->panel = 0;
     ((NameKeyboard *)arg0)->unk2C34 = 1;
     ((NameKeyboard *)arg0)->unk2C38 = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C9C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CA0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CA8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CA4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C90) = 0;
-    ((NameKeyboard *)arg0)->unk2C94 = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C98) = 0;
+    ((NameKeyboard *)arg0)->label2C9C = 0;
+    ((NameKeyboard *)arg0)->label2CA0 = 0;
+    ((NameKeyboard *)arg0)->playerPlate = 0;
+    ((NameKeyboard *)arg0)->surfBuilder = 0;
+    ((NameKeyboard *)arg0)->unk2C90[0] = 0;
+    ((NameKeyboard *)arg0)->unk2C90[1] = 0;
+    ((NameKeyboard *)arg0)->unk2C90[2] = 0;
     ((NameKeyboard *)arg0)->unk2CC2 = 0xFFFF;
     NameKeyboard_SetListName((u8 *)arg0, 0);
     return arg0;
@@ -301,12 +266,12 @@ void *NameKeyboard_Create(void *arg0) {
 /* Puts away the screen of a player's names. */
 void *NameKeyboard_Destroy(void *arg0, int arg1) {
     if (arg0 != NULL) {
-        NameList_Destroy(((NameKeyboard *)arg0)->obj2CE0, -1);
-        PictureList_Destroy(((NameKeyboard *)arg0)->obj2C74, -1);
-        PictureList_Destroy(((NameKeyboard *)arg0)->obj2C58, -1);
-        PictureList_Destroy(((NameKeyboard *)arg0)->obj2C3C, -1);
-        ListCursor_Destroy(((NameKeyboard *)arg0)->obj2BC8, -1);
-        ListCursor_Destroy(((NameKeyboard *)arg0)->obj2B5C, -1);
+        NameList_Destroy((u8 *)&((NameKeyboard *)arg0)->names, -1);
+        PictureList_Destroy(((NameKeyboard *)arg0)->pictures2C74, -1);
+        PictureList_Destroy(((NameKeyboard *)arg0)->pictures2C58, -1);
+        PictureList_Destroy(((NameKeyboard *)arg0)->pictures2C3C, -1);
+        ListCursor_Destroy(&((NameKeyboard *)arg0)->cursor2BC8, -1);
+        ListCursor_Destroy(&((NameKeyboard *)arg0)->cursor2B5C, -1);
         KeyboardScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -348,20 +313,20 @@ extern "C" void NameKeyboard_Release(u8 *arg0) {
     if (object) { delete object; *(VObj231348 **)((u8 *)&((NameKeyboard *)arg0)->unk2B54) = 0; }
     object = ((VObj231348 *)((NameKeyboard *)arg0)->unk2B50);
     if (object) { delete object; *(VObj231348 **)((u8 *)&((NameKeyboard *)arg0)->unk2B50) = 0; }
-    object = ((VObj231348 *)((NameKeyboard *)arg0)->unk2B58);
-    if (object) { delete object; *(VObj231348 **)((u8 *)&((NameKeyboard *)arg0)->unk2B58) = 0; }
-    object = ((VObj231348 *)((NameKeyboard *)arg0)->unk2C9C);
-    if (object) { delete object; *(VObj231348 **)((u8 *)&((NameKeyboard *)arg0)->unk2C9C) = 0; }
-    object = ((VObj231348 *)((NameKeyboard *)arg0)->unk2CA0);
-    if (object) { delete object; *(VObj231348 **)((u8 *)&((NameKeyboard *)arg0)->unk2CA0) = 0; }
-    object = ((VObj231348 *)((NameKeyboard *)arg0)->unk2CA8);
-    if (object) { delete object; *(VObj231348 **)((u8 *)&((NameKeyboard *)arg0)->unk2CA8) = 0; }
-    object = ((VObj231348 *)((NameKeyboard *)arg0)->unk2CA4);
-    if (object) { delete object; *(VObj231348 **)((u8 *)&((NameKeyboard *)arg0)->unk2CA4) = 0; }
+    object = ((VObj231348 *)((NameKeyboard *)arg0)->panel);
+    if (object) { delete object; *(VObj231348 **)((u8 *)&((NameKeyboard *)arg0)->panel) = 0; }
+    object = ((VObj231348 *)((NameKeyboard *)arg0)->label2C9C);
+    if (object) { delete object; *(VObj231348 **)((u8 *)&((NameKeyboard *)arg0)->label2C9C) = 0; }
+    object = ((VObj231348 *)((NameKeyboard *)arg0)->label2CA0);
+    if (object) { delete object; *(VObj231348 **)((u8 *)&((NameKeyboard *)arg0)->label2CA0) = 0; }
+    object = ((VObj231348 *)((NameKeyboard *)arg0)->playerPlate);
+    if (object) { delete object; *(VObj231348 **)((u8 *)&((NameKeyboard *)arg0)->playerPlate) = 0; }
+    object = ((VObj231348 *)((NameKeyboard *)arg0)->surfBuilder);
+    if (object) { delete object; *(VObj231348 **)((u8 *)&((NameKeyboard *)arg0)->surfBuilder) = 0; }
     cursor = arg0;
     for (index = 0; index < 3; index++, cursor += 4) {
-        object = ((VObj231348 *)((NameKeyboard *)cursor)->unk2C90);
-        if (object) { delete object; *(VObj231348 **)((u8 *)&((NameKeyboard *)cursor)->unk2C90) = 0; }
+        object = ((VObj231348 *)((NameKeyboard *)cursor)->unk2C90[0]);
+        if (object) { delete object; *(VObj231348 **)((u8 *)&((NameKeyboard *)cursor)->unk2C90[0]) = 0; }
     }
     KeyboardScreen_Release(arg0);
 }
@@ -475,7 +440,7 @@ extern "C" void NameKeyboard_Update(u8 *arg0) {
         break;
     case 3:
         if (NameKeyboard_UpdateNameList(arg0) != 0) {
-            NameList_HideCursor((fn_1_22FC58_Holder *)(((NameKeyboard *)arg0)->obj2CE0));
+            NameList_HideCursor((fn_1_22FC58_Holder *)(&((NameKeyboard *)arg0)->names));
             NameKeyboard_SetFocus(arg0, 1);
         }
         break;
@@ -504,20 +469,20 @@ extern "C" void NameKeyboard_Update(u8 *arg0) {
 /* Buttons while one of the three names or OK is being chosen. */
 extern "C" void NameKeyboard_UpdateTabs(void *arg0) {
     if (Input_IsAcceptPressed(0) != 0) {
-        switch (ListCursor_GetIndex(((NameKeyboard *)arg0)->obj2B5C)) {
+        switch (ListCursor_GetIndex(&((NameKeyboard *)arg0)->cursor2B5C)) {
         case 0:
         case 1:
         case 2: {
-            s32 sel = ListCursor_GetIndex(((NameKeyboard *)arg0)->obj2B5C);
+            s32 sel = ListCursor_GetIndex(&((NameKeyboard *)arg0)->cursor2B5C);
             NameKeyboard_SetFocus(arg0, 1);
             NameKeyboard_SelectText(arg0, sel);
             if (sel == 0 || sel == 1) {
                 NameKeyboard_EnableSideButton((u8 *)arg0, 0xFF, 0);
                 NameKeyboard_EnableSideButton((u8 *)arg0, 0x101, 0);
                 NameKeyboard_EnableSideButton((u8 *)arg0, 1, 0);
-                ListCursor_SetIndex(((NameKeyboard *)arg0)->obj2BC8, 0);
+                ListCursor_SetIndex(&((NameKeyboard *)arg0)->cursor2BC8, 0);
             } else {
-                ListCursor_SetIndex(((NameKeyboard *)arg0)->obj2BC8, 0);
+                ListCursor_SetIndex(&((NameKeyboard *)arg0)->cursor2BC8, 0);
             }
             NameKeyboard_DrawCursor(arg0);
             NameKeyboard_ShowSidePreview(arg0);
@@ -543,11 +508,11 @@ extern "C" void NameKeyboard_UpdateTabs(void *arg0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
         }
     } else if (Input_IsUpPressed(0) != 0) {
-        ListCursor_MoveUp(((NameKeyboard *)arg0)->obj2B5C);
+        ListCursor_MoveUp(&((NameKeyboard *)arg0)->cursor2B5C);
         NameKeyboard_DrawCursor(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0) != 0) {
-        ListCursor_MoveDown(((NameKeyboard *)arg0)->obj2B5C);
+        ListCursor_MoveDown(&((NameKeyboard *)arg0)->cursor2B5C);
         NameKeyboard_DrawCursor(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
@@ -569,7 +534,7 @@ extern "C" void NameKeyboard_UpdateSideButtons(void *arg0) {
     void TextField_MarkCells(u8 *, s32, s32);
     void TextField_UnmarkCells(u8 *);
     void TextField_SetLimit(void *, s32);
-    s32 sel = ListCursor_GetIndex(((NameKeyboard *)arg0)->obj2BC8);
+    s32 sel = ListCursor_GetIndex(&((NameKeyboard *)arg0)->cursor2BC8);
 
     if (Input_IsAcceptPressed(0) != 0) {
         switch (sel) {
@@ -588,7 +553,7 @@ extern "C" void NameKeyboard_UpdateSideButtons(void *arg0) {
         case 1:
             if (NameKeyboard_IsSideButtonEnabled((u8 *)arg0, 1) != 0) {
                 NameKeyboard_SetFocus(arg0, 3);
-                NameList_GoToStart(((NameKeyboard *)arg0)->obj2CE0);
+                NameList_GoToStart(&((NameKeyboard *)arg0)->names);
                 NameKeyboard_DrawCursor(arg0);
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
             } else {
@@ -616,7 +581,7 @@ extern "C" void NameKeyboard_UpdateSideButtons(void *arg0) {
                 NameKeyboard_SetListName((u8 *)arg0, (u8 *)&((NameKeyboard *)arg0)->unk2CC2);
             } else {
                 if (((NameKeyboard *)arg0)->unk2C38 == 2) {
-                    void *input = ((NameKeyboard *)arg0)->unk2C98;
+                    void *input = ((NameKeyboard *)arg0)->unk2C90[2];
                     if (Text_HasSmallSymbols((u16 *)((u8 *)&((NameKeyboard *)arg0)->unk2CC2)) != 0 || Text_HasSpecialLetters((u16 *)((u8 *)&((NameKeyboard *)arg0)->unk2CC2)) != 0) {
                         TextField_SetLimit(input, 6);
                         TextField_MarkCells((u8 *)input, 6, 4);
@@ -628,15 +593,15 @@ extern "C" void NameKeyboard_UpdateSideButtons(void *arg0) {
                 fn_1_E4000((void *)NameKeyboard_GetTextField(arg0), (u8 *)&((NameKeyboard *)arg0)->unk2CC2);
             }
             if (((NameKeyboard *)arg0)->unk2C38 == 0) {
-                ((VObj22F034 *)((NameKeyboard *)arg0)->unk2C9C)->vf40((u8 *)&((NameKeyboard *)arg0)->unk2CC2);
+                ((VObj22F034 *)((NameKeyboard *)arg0)->label2C9C)->vf40((u8 *)&((NameKeyboard *)arg0)->unk2CC2);
             } else if (((NameKeyboard *)arg0)->unk2C38 == 1) {
-                ((VObj22F034 *)((NameKeyboard *)arg0)->unk2CA0)->vf40((u8 *)&((NameKeyboard *)arg0)->unk2CC2);
+                ((VObj22F034 *)((NameKeyboard *)arg0)->label2CA0)->vf40((u8 *)&((NameKeyboard *)arg0)->unk2CC2);
             } else if (((NameKeyboard *)arg0)->unk2C38 == 2) {
-                ((VObj22F034 *)((NameKeyboard *)arg0)->unk2CA8)->vf4C((u8 *)&((NameKeyboard *)arg0)->unk2CC2, 0, 6);
+                ((VObj22F034 *)((NameKeyboard *)arg0)->playerPlate)->vf4C((u8 *)&((NameKeyboard *)arg0)->unk2CC2, 0, 6);
             }
             NameKeyboard_SetFocus(arg0, 0);
         } else {
-            ListCursor_SetIndex(((NameKeyboard *)arg0)->obj2BC8, 3);
+            ListCursor_SetIndex(&((NameKeyboard *)arg0)->cursor2BC8, 3);
             NameKeyboard_DrawCursor(arg0);
             NameKeyboard_ShowSidePreview(arg0);
         }
@@ -657,7 +622,7 @@ extern "C" void NameKeyboard_UpdateSideButtons(void *arg0) {
             if (NameKeyboard_IsSideButtonEnabled((u8 *)arg0, 1) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 NameKeyboard_SetFocus(arg0, 3);
-                NameList_GoToRight(((NameKeyboard *)arg0)->obj2CE0);
+                NameList_GoToRight(&((NameKeyboard *)arg0)->names);
                 NameKeyboard_DrawCursor(arg0);
             }
             break;
@@ -678,18 +643,18 @@ extern "C" void NameKeyboard_UpdateSideButtons(void *arg0) {
             if (NameKeyboard_IsSideButtonEnabled((u8 *)arg0, 1) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 NameKeyboard_SetFocus(arg0, 3);
-                NameList_GoToStart(((NameKeyboard *)arg0)->obj2CE0);
+                NameList_GoToStart(&((NameKeyboard *)arg0)->names);
                 NameKeyboard_DrawCursor(arg0);
             }
             break;
         }
     } else if (Input_IsUpPressed(0) != 0) {
-        ListCursor_MoveUp(((NameKeyboard *)arg0)->obj2BC8);
+        ListCursor_MoveUp(&((NameKeyboard *)arg0)->cursor2BC8);
         NameKeyboard_DrawCursor(arg0);
         NameKeyboard_ShowSidePreview(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
     } else if (Input_IsDownPressed(0) != 0) {
-        ListCursor_MoveDown(((NameKeyboard *)arg0)->obj2BC8);
+        ListCursor_MoveDown(&((NameKeyboard *)arg0)->cursor2BC8);
         NameKeyboard_DrawCursor(arg0);
         NameKeyboard_ShowSidePreview(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
@@ -737,47 +702,47 @@ extern "C" s32 NameKeyboard_UpdateNameList(void *arg0) {
     s32 done = 0;
 
     if (Input_IsUpPressed(0) != 0) {
-        if (--((NameKeyboard *)arg0)->unk2ED4 < 0) {
-            ((NameKeyboard *)arg0)->unk2ED4 = 4;
-            if (--((NameKeyboard *)arg0)->unk2EDA < 0) {
-                ((NameKeyboard *)arg0)->unk2EDA = ((NameKeyboard *)arg0)->unk2EDC - 1;
+        if (--((NameKeyboard *)arg0)->names.unk1F4 < 0) {
+            ((NameKeyboard *)arg0)->names.unk1F4 = 4;
+            if (--((NameKeyboard *)arg0)->names.unk1FA < 0) {
+                ((NameKeyboard *)arg0)->names.unk1FA = ((NameKeyboard *)arg0)->names.unk1FC - 1;
             }
             NameKeyboard_FillNameList(arg0);
         }
         NameKeyboard_DrawCursor(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0) != 0) {
-        if (++((NameKeyboard *)arg0)->unk2ED4 > 4) {
-            ((NameKeyboard *)arg0)->unk2ED4 = 0;
-            if (++((NameKeyboard *)arg0)->unk2EDA > ((NameKeyboard *)arg0)->unk2EDC - 1) {
-                ((NameKeyboard *)arg0)->unk2EDA = 0;
+        if (++((NameKeyboard *)arg0)->names.unk1F4 > 4) {
+            ((NameKeyboard *)arg0)->names.unk1F4 = 0;
+            if (++((NameKeyboard *)arg0)->names.unk1FA > ((NameKeyboard *)arg0)->names.unk1FC - 1) {
+                ((NameKeyboard *)arg0)->names.unk1FA = 0;
             }
             NameKeyboard_FillNameList(arg0);
         }
         NameKeyboard_DrawCursor(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (--((NameKeyboard *)arg0)->unk2ED0 < 0) {
-            ((NameKeyboard *)arg0)->unk2ED0 = 2;
+        if (--((NameKeyboard *)arg0)->names.unk1F0 < 0) {
+            ((NameKeyboard *)arg0)->names.unk1F0 = 2;
             done = 1;
         }
         NameKeyboard_DrawCursor(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsRightPressed(0) != 0) {
-        if (++((NameKeyboard *)arg0)->unk2ED0 > 2) {
-            ((NameKeyboard *)arg0)->unk2ED0 = 0;
+        if (++((NameKeyboard *)arg0)->names.unk1F0 > 2) {
+            ((NameKeyboard *)arg0)->names.unk1F0 = 0;
             done = 1;
         }
         NameKeyboard_DrawCursor(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsAcceptPressed(0) != 0) {
-        s32 index = ((NameKeyboard *)arg0)->unk2ED0 + ((NameKeyboard *)arg0)->unk2ED4 * 3 + ((NameKeyboard *)arg0)->unk2EDA * 15;
-        if (index < ((NameKeyboard *)arg0)->unk2ED8) {
+        s32 index = ((NameKeyboard *)arg0)->names.unk1F0 + ((NameKeyboard *)arg0)->names.unk1F4 * 3 + ((NameKeyboard *)arg0)->names.unk1FA * 15;
+        if (index < ((NameKeyboard *)arg0)->names.unk1F8) {
             void *text = (void *)lbl_1_data_600D0[index];
-            ((VObj22F034 *)((NameKeyboard *)arg0)->unk2CA8)->vf4C(text, 0, 6);
+            ((VObj22F034 *)((NameKeyboard *)arg0)->playerPlate)->vf4C(text, 0, 6);
             NameKeyboard_SetListName((u8 *)arg0, text);
             TextField_Clear((void *)NameKeyboard_GetTextField(arg0));
-            ListCursor_SetIndex(((NameKeyboard *)arg0)->obj2BC8, 3);
+            ListCursor_SetIndex(&((NameKeyboard *)arg0)->cursor2BC8, 3);
             NameKeyboard_DrawCursor(arg0);
             NameKeyboard_ShowSidePreview(arg0);
             NameKeyboard_SetFocus(arg0, 1);
@@ -812,7 +777,7 @@ void NameKeyboard_TypeLetter(void *arg0, s32 arg1) {
     fn_1_22FB2C(arg0);
     b = TextField_GetCursor((void *)NameKeyboard_GetTextField(arg0));
     if (b == fn_1_E44F8(NameKeyboard_GetTextField(arg0)) - 1 && b == a) {
-        ListCursor_SetIndex(((NameKeyboard *)arg0)->obj2BC8, 3);
+        ListCursor_SetIndex(&((NameKeyboard *)arg0)->cursor2BC8, 3);
         NameKeyboard_DrawCursor(arg0);
         NameKeyboard_ShowSidePreview(arg0);
         NameKeyboard_SetFocus(arg0, 1);
@@ -926,28 +891,28 @@ extern "C" void NameKeyboard_BuildPanel(void *self) {
 
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, FILE_env_nameentry, 0x400000B0);
-    ((NameKeyboard *)arg0)->unk2B58 = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
-    Pane_SetRoot(((NameKeyboard *)arg0)->unk2B58, 0);
-    (((VObj22E37C *)((NameKeyboard *)arg0)->unk2B58))->vf3C(446.0f, 120.0f);
-    Pane_SetPosXY(((NameKeyboard *)arg0)->unk2B58, pos[0], pos[1]);
-    Panel_SetPalette(((NameKeyboard *)arg0)->unk2B58, 3);
+    ((NameKeyboard *)arg0)->panel = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
+    Pane_SetRoot(((NameKeyboard *)arg0)->panel, 0);
+    (((VObj22E37C *)((NameKeyboard *)arg0)->panel))->vf3C(446.0f, 120.0f);
+    Pane_SetPosXY(((NameKeyboard *)arg0)->panel, pos[0], pos[1]);
+    Panel_SetPalette(((NameKeyboard *)arg0)->panel, 3);
     Screen_AddPictureGroup(arg0, FILE_env_nameentry, 0x40000DCC, 0xC);
     Screen_AddPicture(arg0, FILE_env_nameentry, 0x40000BB4, 0xC);
 
     Layout_LoadPoint(pos, FILE_env_nameentry, 0x400000BC);
-    ((NameKeyboard *)arg0)->unk2C9C = Label_Add((void *)Screen_GetLayer(arg0, 0xC), 0xF, lbl_1_rodata_14CE8);
-    Pane_SetRoot(((NameKeyboard *)arg0)->unk2C9C, 0);
-    Pane_SetPosXY(((NameKeyboard *)arg0)->unk2C9C, pos[0], (-5.0f) + pos[1]);
+    ((NameKeyboard *)arg0)->label2C9C = Label_Add((void *)Screen_GetLayer(arg0, 0xC), 0xF, lbl_1_rodata_14CE8);
+    Pane_SetRoot(((NameKeyboard *)arg0)->label2C9C, 0);
+    Pane_SetPosXY(((NameKeyboard *)arg0)->label2C9C, pos[0], (-5.0f) + pos[1]);
 
     Layout_LoadPoint(pos, FILE_env_nameentry, 0x400000C4);
-    ((NameKeyboard *)arg0)->unk2CA0 = Label_Add((void *)Screen_GetLayer(arg0, 0xC), 0xF, lbl_1_rodata_14CE8);
-    Pane_SetRoot(((NameKeyboard *)arg0)->unk2CA0, 0);
-    Pane_SetPosXY(((NameKeyboard *)arg0)->unk2CA0, pos[0], (-5.0f) + pos[1]);
+    ((NameKeyboard *)arg0)->label2CA0 = Label_Add((void *)Screen_GetLayer(arg0, 0xC), 0xF, lbl_1_rodata_14CE8);
+    Pane_SetRoot(((NameKeyboard *)arg0)->label2CA0, 0);
+    Pane_SetPosXY(((NameKeyboard *)arg0)->label2CA0, pos[0], (-5.0f) + pos[1]);
 
-    ((NameKeyboard *)arg0)->unk2CA8 = PlayerPlate_New((void *)Screen_GetLayer(arg0, 0xC), 1);
-    Pane_SetRoot(((NameKeyboard *)arg0)->unk2CA8, 0);
-    Pane_SetPosXY(((NameKeyboard *)arg0)->unk2CA8, 199.0f, 125.0f);
-    PlayerPlate_SetBackVisible(((NameKeyboard *)arg0)->unk2CA8, 0);
+    ((NameKeyboard *)arg0)->playerPlate = PlayerPlate_New((void *)Screen_GetLayer(arg0, 0xC), 1);
+    Pane_SetRoot(((NameKeyboard *)arg0)->playerPlate, 0);
+    Pane_SetPosXY(((NameKeyboard *)arg0)->playerPlate, 199.0f, 125.0f);
+    PlayerPlate_SetBackVisible(((NameKeyboard *)arg0)->playerPlate, 0);
 }
 #pragma pool_data on
 #pragma cplusplus reset
@@ -959,9 +924,9 @@ extern "C" void NameKeyboard_BuildTabs(u8 *arg0) {
     s32 tbl[4] = { 0x4002BA68, 0x4002BAB0, 0x4002BAF8, 0x4002BB40 };
     s32 i;
     for (i = 0; i < 4; i++) {
-        ((VObj22FCAC *)(arg0 + 0x2C74))->vf10((s32)Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xC), FILE_env_nameentry, tbl[i], 0));
+        ((VObj22FCAC *)(arg0 + OFFSET_OF(NameKeyboard, pictures2C74)))->vf10((s32)Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xC), FILE_env_nameentry, tbl[i], 0));
     }
-    ListCursor_InitLine(((NameKeyboard *)arg0)->obj2B5C, 4, 0, 0);
+    ListCursor_InitLine(&((NameKeyboard *)arg0)->cursor2B5C, 4, 0, 0);
 }
 
 #pragma use_lmw_stmw on
@@ -975,19 +940,19 @@ extern "C" void NameKeyboard_BuildSideButtons(void *self) {
     u8 *arg0 = (u8 *)self;
     f32 w;
     f32 h;
-    ((NameKeyboard *)arg0)->unk2CA4 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(((NameKeyboard *)arg0)->unk2CA4, FILE_env_nameentry, 0x40000ED0);
-    tex = SurfBuilder_Build(((NameKeyboard *)arg0)->unk2CA4, 1);
+    ((NameKeyboard *)arg0)->surfBuilder = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((NameKeyboard *)arg0)->surfBuilder, FILE_env_nameentry, 0x40000ED0);
+    tex = SurfBuilder_Build(((NameKeyboard *)arg0)->surfBuilder, 1);
     for (i = 0; i < 4; i++) {
         icon = (VObj22FCAC *)Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xB), FILE_env_nameentry, tbl[i], 0);
-        ((VObj22FCAC *)(arg0 + 0x2C3C))->vf10((s32)icon);
+        ((VObj22FCAC *)(arg0 + OFFSET_OF(NameKeyboard, pictures2C3C)))->vf10((s32)icon);
         h = Pane_GetY(icon);
         w = Pane_GetX(icon);
         label = (VObj22FCAC *)Picture_AddFromImageAt((void *)Screen_GetLayer(arg0, 0xB), tex, w, h);
         label->vf10(0);
-        ((VObj22FCAC *)(arg0 + 0x2C58))->vf10((s32)label);
+        ((VObj22FCAC *)(arg0 + OFFSET_OF(NameKeyboard, pictures2C58)))->vf10((s32)label);
     }
-    ListCursor_InitLine(((NameKeyboard *)arg0)->obj2BC8, 4, 0, 0);
+    ListCursor_InitLine(&((NameKeyboard *)arg0)->cursor2BC8, 4, 0, 0);
 }
 #pragma use_lmw_stmw reset
 
@@ -1012,7 +977,7 @@ extern "C" void NameKeyboard_BuildTexts(void *arg0) {
     p0 = (u8 *)arg0;
     for (i = 0; i < 3; i++, p2++, p1++, p0 += 4) {
         VObj22FCAC *obj = (VObj22FCAC *)KeyboardScreen_CreateTextField(arg0, p, *p1, *p2);
-        *(VObj22FCAC **)((u8 *)&((NameKeyboard *)p0)->unk2C90) = obj;
+        *(VObj22FCAC **)((u8 *)&((NameKeyboard *)p0)->unk2C90[0]) = obj;
         obj->vf10(0);
     }
 }
@@ -1041,19 +1006,19 @@ extern "C" void NameKeyboard_BuildNameList(void *self) {
     dx = right[0] - origin[0];
     dy = below[1] - origin[1];
 
-    Screen_AttachNode(((NameKeyboard *)arg0)->obj2CE0, (void *)Screen_GetLayer(arg0, 4));
-    Pane_SetRoot(((NameKeyboard *)arg0)->obj2CE0, 0);
-    ((VObj22FCAC *)(((NameKeyboard *)arg0)->obj2CE0))->vf10(0);
-    list = ((NameKeyboard *)arg0)->obj2CE0;
+    Screen_AttachNode(&((NameKeyboard *)arg0)->names, (void *)Screen_GetLayer(arg0, 4));
+    Pane_SetRoot(&((NameKeyboard *)arg0)->names, 0);
+    ((VObj22FCAC *)(&((NameKeyboard *)arg0)->names))->vf10(0);
+    list = (u8 *)&((NameKeyboard *)arg0)->names;
 
-    ((NameKeyboard *)arg0)->unk2DC4 = SurfBuilder_Create(0x40);
+    ((NameKeyboard *)arg0)->names.unkE4 = SurfBuilder_Create(0x40);
     for (s32 i = 0; i < 15; i++) {
-        SurfBuilder_AddGroupAt(((NameKeyboard *)arg0)->unk2DC4, FILE_env_nameentry, 0x4000108C, (s16)(origin[0] + dx * (f32)(i % 3)),
+        SurfBuilder_AddGroupAt(((NameKeyboard *)arg0)->names.unkE4, FILE_env_nameentry, 0x4000108C, (s16)(origin[0] + dx * (f32)(i % 3)),
                     (s16)(origin[1] + dy * (f32)(i / 3)));
     }
-    Screen_AttachNode(((NameKeyboard *)arg0)->obj2DD0, list);
-    Pane_SetRoot(((NameKeyboard *)arg0)->obj2DD0, 0);
-    Picture_SetData(((NameKeyboard *)arg0)->obj2DD0, SurfBuilder_Build(((NameKeyboard *)arg0)->unk2DC4, 1));
+    Screen_AttachNode(&((NameKeyboard *)arg0)->names.picture, list);
+    Pane_SetRoot(&((NameKeyboard *)arg0)->names.picture, 0);
+    Picture_SetData(&((NameKeyboard *)arg0)->names.picture, SurfBuilder_Build(((NameKeyboard *)arg0)->names.unkE4, 1));
 
     for (s32 i = 0; i < 15; i++) {
         VObj22FCAC *item = (VObj22FCAC *)PlayerPlate_New(list, 1);
@@ -1061,35 +1026,35 @@ extern "C" void NameKeyboard_BuildNameList(void *self) {
         PlayerPlate_SetBackVisible(item, 0);
         Pane_SetPosXY(item, origin[0] + dx * (f32)(i % 3), 2.0f + (origin[1] + dy * (f32)(i / 3)));
         item->vf10(0);
-        ((VObj22FCAC *)(((NameKeyboard *)arg0)->obj2EE0))->vf10((s32)item);
+        ((VObj22FCAC *)(((NameKeyboard *)arg0)->names.nodeGroup))->vf10((s32)item);
     }
 
     void *cursor = CursorFrame_New(list, 1);
-    ((NameKeyboard *)arg0)->unk2DC0 = cursor;
+    ((NameKeyboard *)arg0)->names.unkE0 = cursor;
     CursorFrame_SetKind(cursor, 2);
-    Pane_SetRoot(((NameKeyboard *)arg0)->unk2DC0, 0);
-    (((VObj22FCAC *)((NameKeyboard *)arg0)->unk2DC0))->vf10(0);
+    Pane_SetRoot(((NameKeyboard *)arg0)->names.unkE0, 0);
+    (((VObj22FCAC *)((NameKeyboard *)arg0)->names.unkE0))->vf10(0);
 
-    ((NameKeyboard *)arg0)->unk2ED8 = 37;
-    s32 count = ((NameKeyboard *)arg0)->unk2ED8;
+    ((NameKeyboard *)arg0)->names.unk1F8 = 37;
+    s32 count = ((NameKeyboard *)arg0)->names.unk1F8;
     if (count > 15) {
         count = 15;
     }
     for (s32 i = 0; i < count; i++) {
-        VObj22ECD0Item *item = ((VObj22ECD0List *)(((NameKeyboard *)arg0)->obj2EE0))->vf14(i);
+        VObj22ECD0Item *item = ((VObj22ECD0List *)(((NameKeyboard *)arg0)->names.nodeGroup))->vf14(i);
         item->vf10(1);
         item->vf4C((void *)lbl_1_data_600D0[i], 0, 6);
     }
-    ((NameKeyboard *)arg0)->unk2EDC = (((NameKeyboard *)arg0)->unk2ED8 + 14) / 15;
+    ((NameKeyboard *)arg0)->names.unk1FC = (((NameKeyboard *)arg0)->names.unk1F8 + 14) / 15;
 
     Math_ClearVec4(barTop);
     Math_ClearVec4(barEnd);
     Layout_LoadPoint(barTop, FILE_env_keyboard, 0x400001B8);
     Layout_LoadPoint(barEnd, FILE_env_keyboard, 0x400001BC);
-    void *bar = ScrollBar_Add(arg0, list, ((NameKeyboard *)arg0)->unk2EDC * 5, 5, 4, (s32)(barEnd[1] - barTop[1]), 0, 0, 0.125f);
+    void *bar = ScrollBar_Add(arg0, list, ((NameKeyboard *)arg0)->names.unk1FC * 5, 5, 4, (s32)(barEnd[1] - barTop[1]), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(bar), 0);
     ScrollBar_SetPos(bar, barTop[0], barTop[1]);
-    ((NameKeyboard *)arg0)->unk2DC8 = bar;
+    *(void * *)((u8 *)((NameKeyboard *)arg0) + OFFSET_OF(NameKeyboard, names.unkE8)) = bar;
 }
 #pragma fp_contract reset
 
@@ -1099,20 +1064,20 @@ extern "C" void NameKeyboard_BuildNameList(void *self) {
 extern "C" void NameKeyboard_FillNameList(void *arg0) {
     s32 base, i, idx;
     u8 *p = (u8 *)arg0;
-    ((VObj22ECD0List *)(((NameKeyboard *)p)->obj2EE0))->vf1C(0);
-    base = ((NameKeyboard *)p)->unk2EDA * 15;
+    ((VObj22ECD0List *)(((NameKeyboard *)p)->names.nodeGroup))->vf1C(0);
+    base = ((NameKeyboard *)p)->names.unk1FA * 15;
     for (i = 0; ; ) {
         VObj22ECD0Item *item;
         idx = base + i;
-        if (idx > ((NameKeyboard *)p)->unk2ED8 - 1) break;
-        item = ((VObj22ECD0List *)(p + 0x2EE0))->vf14(i);
+        if (idx > ((NameKeyboard *)p)->names.unk1F8 - 1) break;
+        item = ((VObj22ECD0List *)(p + OFFSET_OF(NameKeyboard, names.nodeGroup)))->vf14(i);
         item->vf10(1);
         item->vf4C((void *)lbl_1_data_600D0[idx], 0, 6);
         i++;
         if (i >= 15) break;
     }
-    if (((NameKeyboard *)p)->unk2EDC > 1) {
-        ScrollBar_SetPosition(((NameKeyboard *)p)->unk2DC8, ((NameKeyboard *)p)->unk2EDA * 5 + 4, 1);
+    if (((NameKeyboard *)p)->names.unk1FC > 1) {
+        ScrollBar_SetPosition(*(void * *)((u8 *)((NameKeyboard *)p) + OFFSET_OF(NameKeyboard, names.unkE8)), ((NameKeyboard *)p)->names.unk1FA * 5 + 4, 1);
     }
 }
 
@@ -1129,7 +1094,7 @@ extern "C" void NameKeyboard_DrawCursor(void *self) {
         f32 cursor[4] __attribute__((aligned(16)));
         (((VObj22FCAC *)((NameKeyboard *)arg0)->unk2B50))->vf10(1);
         CursorFrame_SetStill(((NameKeyboard *)arg0)->unk2B50, 0);
-        Pane_GetWorldPos(cursor, ((VObj22ECD0List *)(((NameKeyboard *)arg0)->obj2C74))->vf14(ListCursor_GetIndex(((NameKeyboard *)arg0)->obj2B5C)));
+        Pane_GetWorldPos(cursor, ((VObj22ECD0List *)(((NameKeyboard *)arg0)->pictures2C74))->vf14(ListCursor_GetIndex(&((NameKeyboard *)arg0)->cursor2B5C)));
         Math_CopyVec4_F118(pos, cursor);
         Pane_SetPosXY(((NameKeyboard *)arg0)->unk2B50, pos[0], pos[1]);
     } else if (((NameKeyboard *)arg0)->unk2C34 == 1) {
@@ -1138,7 +1103,7 @@ extern "C" void NameKeyboard_DrawCursor(void *self) {
         CursorFrame_SetStill(((NameKeyboard *)arg0)->unk2B50, 1);
         (((VObj22FCAC *)((NameKeyboard *)arg0)->unk2B54))->vf10(1);
         CursorFrame_SetStill(((NameKeyboard *)arg0)->unk2B54, 0);
-        Pane_GetWorldPos(cursor, ((VObj22ECD0List *)(((NameKeyboard *)arg0)->obj2C3C))->vf14(ListCursor_GetIndex(((NameKeyboard *)arg0)->obj2BC8)));
+        Pane_GetWorldPos(cursor, ((VObj22ECD0List *)(((NameKeyboard *)arg0)->pictures2C3C))->vf14(ListCursor_GetIndex(&((NameKeyboard *)arg0)->cursor2BC8)));
         Math_CopyVec4_F118(pos, cursor);
         Pane_SetPosXY(((NameKeyboard *)arg0)->unk2B54, pos[0], pos[1]);
     } else if (((NameKeyboard *)arg0)->unk2C34 == 2) {
@@ -1150,10 +1115,10 @@ extern "C" void NameKeyboard_DrawCursor(void *self) {
         f32 cursor[4] __attribute__((aligned(16)));
         (((VObj22FCAC *)((NameKeyboard *)arg0)->unk2B50))->vf10(1);
         CursorFrame_SetStill(((NameKeyboard *)arg0)->unk2B50, 1);
-        (((VObj22FCAC *)((NameKeyboard *)arg0)->unk2DC0))->vf10(1);
-        Pane_GetWorldPos(cursor, ((VObj22ECD0List *)(((NameKeyboard *)arg0)->obj2EE0))->vf14(((NameKeyboard *)arg0)->unk2ED0 + ((NameKeyboard *)arg0)->unk2ED4 * 3));
+        (((VObj22FCAC *)((NameKeyboard *)arg0)->names.unkE0))->vf10(1);
+        Pane_GetWorldPos(cursor, ((VObj22ECD0List *)(((NameKeyboard *)arg0)->names.nodeGroup))->vf14(((NameKeyboard *)arg0)->names.unk1F0 + ((NameKeyboard *)arg0)->names.unk1F4 * 3));
         Math_CopyVec4_F118(pos, cursor);
-        Pane_SetPosXY(((NameKeyboard *)arg0)->unk2DC0, pos[0], pos[1]);
+        Pane_SetPosXY(((NameKeyboard *)arg0)->names.unkE0, pos[0], pos[1]);
     }
 }
 
@@ -1173,11 +1138,11 @@ extern "C" void NameKeyboard_ShowText(NameKeyboard *self) {
 
     mode = self->unk2C38;
     if (mode == 0) {
-        ((VObj22F034 *)((NameKeyboard *)self)->unk2C9C)->vf40(data);
+        ((VObj22F034 *)self->label2C9C)->vf40(data);
     } else if (mode == 1) {
-        ((VObj22F034 *)((NameKeyboard *)self)->unk2CA0)->vf40(data);
+        ((VObj22F034 *)self->label2CA0)->vf40(data);
     } else if (mode == 2) {
-        ((VObj22F034 *)((NameKeyboard *)self)->unk2CA8)->vf4C(data, 0, 6);
+        ((VObj22F034 *)self->playerPlate)->vf4C(data, 0, 6);
     }
 }
 
@@ -1218,7 +1183,7 @@ extern "C" void NameKeyboard_SetFocus(void *p, s32 arg1) {
         (((VObj22FCAC *)((NameKeyboard *)arg0)->unk2B54))->vf10(1);
         CursorFrame_SetStill(((NameKeyboard *)arg0)->unk2B54, 1);
         TextField_ShowCursor((void *)NameKeyboard_GetTextField(arg0), 0);
-        NameList_ShowCursor((fn_1_22FC58_Holder *)(((NameKeyboard *)arg0)->obj2CE0));
+        NameList_ShowCursor((fn_1_22FC58_Holder *)(&((NameKeyboard *)arg0)->names));
     }
     NameKeyboard_DrawCursor(arg0);
 }
@@ -1232,9 +1197,9 @@ extern "C" void NameKeyboard_SelectText(void *arg0, s32 arg1) {
     s32 i;
     s32 v;
     for (i = 0; i < 3; i++) {
-        (*(VObj22FCAC **)((u8 *)arg0 + i * 4 + 0x2C90))->vf10(0);
+        (((VObj22FCAC *)((NameKeyboard *)arg0)->unk2C90[i]))->vf10(0);
     }
-    (*(VObj22FCAC **)((u8 *)arg0 + arg1 * 4 + 0x2C90))->vf10(1);
+    (((VObj22FCAC *)((NameKeyboard *)arg0)->unk2C90[arg1]))->vf10(1);
     v = lbl_1_rodata_1AD5C[arg1];
     KeyboardScreen_PlaceCursorIcons(arg0, v);
     KeyboardScreen_PlaceButtonPictures(arg0, v);
@@ -1245,14 +1210,14 @@ extern "C" void NameKeyboard_SelectText(void *arg0, s32 arg1) {
 #pragma dont_inline on
 /* Gives the text box of the name being written. */
 s32 NameKeyboard_GetTextField(void *arg0) {
-    return ((s32 *)((u8 *)&((NameKeyboard *)arg0)->unk2C90))[((NameKeyboard *)arg0)->unk2C38];
+    return ((s32 *)((u8 *)&((NameKeyboard *)arg0)->unk2C90[0]))[((NameKeyboard *)arg0)->unk2C38];
 }
 
 #pragma cplusplus on
 /* Lights or greys one of the side buttons. */
 extern "C" void NameKeyboard_EnableSideButton(u8 *arg0, s32 arg1, s32 arg2) {
     if (arg1 <= 4) {
-        ((VObj22F370 *)(((NameKeyboard *)arg0)->obj2C58))->vf14()->vf10(arg2 == 0);
+        ((VObj22F370 *)(((NameKeyboard *)arg0)->pictures2C58))->vf14()->vf10(arg2 == 0);
     }
 }
 
@@ -1262,7 +1227,7 @@ extern "C" s32 NameKeyboard_IsSideButtonEnabled(u8 *arg0, s32 arg1) {
     if (arg1 > 4) {
         return 0;
     }
-    return Node_IsVisible(((VObj22F370 *)(((NameKeyboard *)arg0)->obj2C58))->vf14()) == 0;
+    return Node_IsVisible(((VObj22F370 *)(((NameKeyboard *)arg0)->pictures2C58))->vf14()) == 0;
 }
 
 #pragma optimize_for_size on
@@ -1280,8 +1245,8 @@ extern "C" void NameKeyboard_ShowSidePreview(void *self) {
     Keyboard_ShowLetters(fn_1_CA6F4(arg0), 1);
     ((VObj22FCAC *)NameKeyboard_GetTextField(arg0))->vf10(1);
     KeyboardScreen_ShowIcons(arg0, 1);
-    ((VObj22FCAC *)(((NameKeyboard *)arg0)->obj2CE0))->vf10(0);
-    switch (ListCursor_GetIndex(((NameKeyboard *)arg0)->obj2BC8)) {
+    ((VObj22FCAC *)(&((NameKeyboard *)arg0)->names))->vf10(0);
+    switch (ListCursor_GetIndex(&((NameKeyboard *)arg0)->cursor2BC8)) {
     case 0xFF:
         if (NameKeyboard_IsSideButtonEnabled(arg0, 0xFF) != 0) {
             Keyboard_SetLetterSet(fn_1_CA6F4(arg0), 0);
@@ -1319,7 +1284,7 @@ extern "C" void NameKeyboard_ShowSidePreview(void *self) {
             Keyboard_SetLetterSet(fn_1_CA6F4(arg0), 4);
             ((VObj22FCAC *)NameKeyboard_GetTextField(arg0))->vf10(0);
             KeyboardScreen_ShowIcons(arg0, 0);
-            ((VObj22FCAC *)(arg0 + 0x2CE0))->vf10(1);
+            ((VObj22FCAC *)(arg0 + OFFSET_OF(NameKeyboard, names)))->vf10(1);
         }
         break;
     }
@@ -1333,7 +1298,7 @@ extern "C" s32 Text_IsAllIcons(u16 *);
 #pragma cplusplus on
 /* Puts a name in one of the three texts. */
 extern "C" void NameKeyboard_SetText(u8 *arg0, s32 arg1, void *arg2) {
-    void *obj = ((void **)((u8 *)&((NameKeyboard *)arg0)->unk2C90))[arg1];
+    void *obj = ((void **)((u8 *)&((NameKeyboard *)arg0)->unk2C90[0]))[arg1];
     u16 buf[15] = { 0 };
     s32 found;
     s32 i;
@@ -1343,13 +1308,13 @@ extern "C" void NameKeyboard_SetText(u8 *arg0, s32 arg1, void *arg2) {
         memcpy(buf, arg2, 0x1C);
         buf[14] = 0xFFFF;
         fn_1_E4000(obj, buf);
-        (((VObj22F034 *)((NameKeyboard *)arg0)->unk2C9C))->vf40(buf);
+        (((VObj22F034 *)((NameKeyboard *)arg0)->label2C9C))->vf40(buf);
         break;
     case 1:
         memcpy(buf, arg2, 0x1C);
         buf[14] = 0xFFFF;
         fn_1_E4000(obj, buf);
-        (((VObj22F034 *)((NameKeyboard *)arg0)->unk2CA0))->vf40(buf);
+        (((VObj22F034 *)((NameKeyboard *)arg0)->label2CA0))->vf40(buf);
         break;
     case 2:
         NameKeyboard_SetListName(arg0, 0);
@@ -1371,7 +1336,7 @@ extern "C" void NameKeyboard_SetText(u8 *arg0, s32 arg1, void *arg2) {
         } else {
             NameKeyboard_SetListName(arg0, buf);
         }
-        (((VObj22F034 *)((NameKeyboard *)arg0)->unk2CA8))->vf4C(buf, 0, 6);
+        (((VObj22F034 *)((NameKeyboard *)arg0)->playerPlate))->vf4C(buf, 0, 6);
         break;
     }
 }
@@ -1382,7 +1347,7 @@ extern "C" void *memcpy(void *, const void *, u32);
 #pragma use_lmw_stmw on
 /* Gives one of the three names as written. */
 extern "C" void NameKeyboard_GetText(u8 *arg0, s32 arg1, u16 *arg2) {
-    u16 *src = (u16 *)TextField_GetChars(((s32 *)((u8 *)&((NameKeyboard *)arg0)->unk2C90))[arg1]);
+    u16 *src = (u16 *)TextField_GetChars(((s32 *)((u8 *)&((NameKeyboard *)arg0)->unk2C90[0]))[arg1]);
     s32 len = Text_GetEndLength(src);
 
     switch (arg1) {
@@ -1425,15 +1390,15 @@ extern "C" s32 NameKeyboard_HasText(u8 *arg0, s32 arg1) {
         if (fn_1_22FA40(arg0)) {
             return 1;
         }
-        return (((VObj22F968 *)((NameKeyboard *)arg0)->unk2C98))->vf3C();
+        return (((VObj22F968 *)((NameKeyboard *)arg0)->unk2C90[2]))->vf3C();
     }
-    return ((VObj22F968 **)((u8 *)&((NameKeyboard *)arg0)->unk2C90))[arg1]->vf3C();
+    return ((VObj22F968 **)((u8 *)&((NameKeyboard *)arg0)->unk2C90[0]))[arg1]->vf3C();
 }
 #pragma cplusplus reset
 
 /* Tells whether one of the names has only normal letters. */
 s32 NameKeyboard_IsPlainText(u8 *arg0, s32 arg1) {
-    s32 p = ((s32 *)((u8 *)&((NameKeyboard *)arg0)->unk2C90))[arg1];
+    s32 p = ((s32 *)((u8 *)&((NameKeyboard *)arg0)->unk2C90[0]))[arg1];
     if (Text_HasSpecialLetters(TextField_GetChars(p))) {
         return 0;
     }
@@ -1441,7 +1406,7 @@ s32 NameKeyboard_IsPlainText(u8 *arg0, s32 arg1) {
 }
 
 s32 fn_1_22FA40(void *arg0) {
-    return Text_IsAllIcons((u16 *)((u8 *)arg0 + 0x2CAC));
+    return Text_IsAllIcons((u16 *)((NameKeyboard *)arg0)->obj2CAC);
 }
 
 /* Keeps the short name taken from the list, or forgets it. */
@@ -1456,7 +1421,7 @@ void NameKeyboard_SetListName(u8 *arg0, void *arg1) {
 
 /* Keeps the name as it was before writing, to give it back. */
 void NameKeyboard_KeepText(u8 *arg0) {
-    if (ListCursor_GetIndex(((NameKeyboard *)arg0)->obj2B5C) == 2) {
+    if (ListCursor_GetIndex(&((NameKeyboard *)arg0)->cursor2B5C) == 2) {
         if (fn_1_22FA40(arg0)) {
             Text_Copy((u8 *)&((NameKeyboard *)arg0)->unk2CC2, ((NameKeyboard *)arg0)->obj2CAC);
         } else {
@@ -1473,25 +1438,11 @@ class V22FB8C { public: virtual void vf08(int); };
 #pragma cplusplus reset
 void fn_1_22FB2C(void *arg0) {
 }
-typedef struct NameList {
-    /* 0000 */ u8 pad0[0xE0];
-    /* 00E0 */ void *unkE0;
-    /* 00E4 */ void *unkE4;
-    /* 00E8 */ u8 padE8[0x8];
-    /* 00F0 */ u8 objF0[0x100];
-    /* 01F0 */ s32 unk1F0;
-    /* 01F4 */ s32 unk1F4;
-    /* 01F8 */ s16 unk1F8;
-    /* 01FA */ s16 unk1FA;
-    /* 01FC */ s16 unk1FC;
-    /* 01FE */ u8 pad1FE[0x2];
-    /* 0200 */ u8 obj200[0x4];
-} NameList;
 /* Prepares the list of ready made short names. */
 u8 *NameList_Create(u8 *arg0) {
     Pane_Create(arg0);
-    Picture_Create(((NameList *)arg0)->objF0);
-    NodeGroup_Create(((NameList *)arg0)->obj200);
+    Picture_Create(&((NameList *)arg0)->picture);
+    NodeGroup_Create(((NameList *)arg0)->nodeGroup);
     *(s32 *)((u8 *)&((NameList *)arg0)->unkE0) = 0;
     ((NameList *)arg0)->unk1F0 = 0;
     ((NameList *)arg0)->unk1F4 = 0;
@@ -1519,8 +1470,8 @@ extern "C" void *NameList_Destroy(u8 *arg0, int arg1) {
             }
             *(V22FB8C **)((u8 *)&((NameList *)arg0)->unkE4) = 0;
         }
-        NodeGroup_Destroy(((NameList *)arg0)->obj200, -1);
-        Picture_Destroy(((NameList *)arg0)->objF0, -1);
+        NodeGroup_Destroy(((NameList *)arg0)->nodeGroup, -1);
+        Picture_Destroy(&((NameList *)arg0)->picture, -1);
         Pane_Destroy(arg0, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1572,10 +1523,10 @@ extern void *lbl_1_data_60368[];
 extern "C" void *CallText_Create(void *arg0, s32 arg1) {
     s32 *p = (s32 *)Memory_NewInHeap(0x10, 1);
     if (p != 0) {
-        p[0] = (s32)lbl_1_data_60368;
-        p[1] = arg1;
-        p[2] = 0x20;
-        p[3] = (s32)Button_Create(arg0, arg1);
+        *(s32 *)&((CallText *)p)->vtbl = (s32)lbl_1_data_60368;
+        ((CallText *)p)->unk4 = arg1;
+        ((CallText *)p)->unk8 = 0x20;
+        *(s32 *)&((CallText *)p)->button = (s32)Button_Create(arg0, arg1);
         PictureGroup_SetRoot(Button_GetPictures(), 0);
         ((VObj22FCAC *)p[3])->vf10(0);
     }
@@ -1586,13 +1537,13 @@ extern "C" void *CallText_Create(void *arg0, s32 arg1) {
 /* Puts away the word of the umpire's call. */
 extern "C" void *CallText_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        V22FB8C *obj = *(V22FB8C **)((char *)arg0 + 0xC);
-        *(void **)arg0 = lbl_1_data_60368;
+        V22FB8C *obj = ((V22FB8C *)((CallText *)arg0)->button);
+        ((CallText *)arg0)->vtbl = lbl_1_data_60368;
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(V22FB8C **)((char *)arg0 + 0xC) = 0;
+            ((CallText *)arg0)->button = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1605,25 +1556,25 @@ extern "C" void *CallText_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Shows or hides the word of the umpire's call. */
 extern "C" void CallText_Show(void *arg0, s32 arg1) {
-    (*(VObj22FCAC **)((u8 *)arg0 + 0xC))->vf10(arg1);
+    (((VObj22FCAC *)((CallText *)arg0)->button))->vf10(arg1);
 }
 #pragma cplusplus reset
 
 /* Changes the call written on the screen: strike, ball, out and others. */
 void CallText_SetCall(void *arg0, s32 arg1) {
-    Button_SetPicture(*(void **)((u8 *)arg0 + 0xC), FILE_env_game_mlb, *(s32 *)(((u8 *)lbl_1_data_60268) + arg1 * 4 + 0x80));
+    Button_SetPicture(((CallText *)arg0)->button, FILE_env_game_mlb, *(s32 *)(((u8 *)lbl_1_data_60268) + arg1 * 4 + 0x80));
 }
 
 /* Puts the word of the umpire's call at a place. */
 void CallText_SetPos(void *arg0, f32 arg1, f32 arg2) {
-    *(f32 *)(*(u8 **)((u8 *)arg0 + 0xC) + 0x40) = arg1;
-    *(f32 *)(*(u8 **)((u8 *)arg0 + 0xC) + 0x44) = arg2;
+    *(f32 *)(((u8 *)((CallText *)arg0)->button) + 0x40) = arg1;
+    *(f32 *)(((u8 *)((CallText *)arg0)->button) + 0x44) = arg2;
 }
 
 /* Moves the word of the umpire's call a little. */
 void CallText_Move(void *arg0, f32 arg1, f32 arg2) {
-    *(f32 *)(*(u8 **)((u8 *)arg0 + 0xC) + 0x40) += arg1;
-    *(f32 *)(*(u8 **)((u8 *)arg0 + 0xC) + 0x44) += arg2;
+    *(f32 *)(((u8 *)((CallText *)arg0)->button) + 0x40) += arg1;
+    *(f32 *)(((u8 *)((CallText *)arg0)->button) + 0x44) += arg2;
 }
 
 /* Sets how see-through the word of the umpire's call is. */
@@ -1634,19 +1585,19 @@ void CallText_SetOpacity(void *arg0, f32 arg1) {
     if (arg1 > 1.0f) {
         arg1 = 1.0f;
     }
-    Node_SetAlphaTree(*(void **)((u8 *)arg0 + 0xC), arg1);
+    Node_SetAlphaTree(((CallText *)arg0)->button, arg1);
 }
 
 /* Makes the word of the umpire's call a little more or less see-through. */
 void CallText_AddOpacity(void *arg0, f32 arg1) {
-    f32 v = arg1 + Node_GetAlpha(*(void **)((u8 *)arg0 + 0xC));
+    f32 v = arg1 + Node_GetAlpha(((CallText *)arg0)->button);
     if (v < 0.0f) {
         v = 0.0f;
     }
     if (v > 1.0f) {
         v = 1.0f;
     }
-    Node_SetAlphaTree(*(void **)((u8 *)arg0 + 0xC), v);
+    Node_SetAlphaTree(((CallText *)arg0)->button, v);
 }
 
 void fn_1_22FF00(void *arg0) {

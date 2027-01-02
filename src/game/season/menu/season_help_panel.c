@@ -1,5 +1,7 @@
 /* SeasonHelpTopicList, SeasonHelpRowList and SeasonHelpPanel. Code from 0x68E9E8 to 0x690194 of ovl_main. */
 #include "common.h"
+#include "game/roster/block_list.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -206,8 +208,8 @@ void *SeasonHelpPanel_Create(void *arg0) {
     Math_ClearVec4(((SeasonHelpPanel *)arg0)->obj40);
     __construct_array(((SeasonHelpPanel *)arg0)->obj54, SeasonHelpTopicList_Create, SeasonHelpTopicList_Destroy, 0x320, 0xC);
     SeasonHelpRowList_Create(((SeasonHelpPanel *)arg0)->obj25D4);
-    M2C_FIELD(arg0, u32 *, 0x26F8) = 0;
-    M2C_FIELD(arg0, u32 *, 0x26FC) = 0;
+    *(u32 *)&((SeasonHelpPanel *)arg0)->unk26F8 = 0;
+    *(u32 *)&((SeasonHelpPanel *)arg0)->unk26FC = 0;
     ((SeasonHelpPanel *)arg0)->unk2700 = 0;
     return arg0;
 }
@@ -372,7 +374,7 @@ void SeasonHelpPanel_AddTopic(u8 *arg0, int arg1, s32 arg2, s32 arg3, int arg4) 
             if (SeasonHelpTopicList_IsEmpty(q) != 0) {
                 CursorFrame_FitPicture(((SeasonHelpPanel *)arg0)->unk26F8, (void *)SeasonHelpRow_GetPicture(obj), 0);
             }
-            SeasonHelpRowList_Append(arg0 + 0x25D4, &obj);
+            SeasonHelpRowList_Append((u8 *)&((SeasonHelpPanel *)arg0)->unk0 + OFFSET_OF(SeasonHelpPanel, obj25D4), &obj);
         }
         s.a = arg2;
         s.b = arg3;
@@ -454,11 +456,11 @@ extern "C" void SeasonHelpPanel_ShowTab(void *arg0, s32 arg1) {
         c2C_68F20C(((SeasonHelpPanel *)self)->unk26F4, 1);
         c50_68F20C(((SeasonHelpPanel *)self)->unk26F4, 1, 1);
         ScrollList_SetCount(((SeasonHelpPanel *)self)->unk26F4, SeasonHelpTopicList_GetSize((int *)q), -1);
-        for (SeasonHelpRowList_Begin(&it, (s32)(((SeasonHelpPanel *)self)->obj25D4)); SeasonHelpRowList_End(&end, self + 0x25D4), ((int (*)(void *, void *))SeasonHelpRowIter_NotEqual)(&it, &end); SeasonHelpRowIter_Next((s32 *)&it)) {
+        for (SeasonHelpRowList_Begin(&it, (s32)(((SeasonHelpPanel *)self)->obj25D4)); SeasonHelpRowList_End(&end, self + OFFSET_OF(SeasonHelpPanel, obj25D4)), ((int (*)(void *, void *))SeasonHelpRowIter_NotEqual)(&it, &end); SeasonHelpRowIter_Next((s32 *)&it)) {
             c10_68F20C(*(void **)SeasonHelpRowIter_Get(&it), 0);
             SeasonHelpRow_ShowMark(*(u8 **)SeasonHelpRowIter_Get(&it), 0);
         }
-        SeasonHelpRowList_Begin(&tmp, (s32)(self + 0x25D4));
+        SeasonHelpRowList_Begin(&tmp, (s32)((u8 *)&((SeasonHelpPanel *)self)->unk0 + OFFSET_OF(SeasonHelpPanel, obj25D4)));
         SeasonHelpRowIter_Copy(&it, &tmp);
         for (i = 0; i < SeasonHelpTopicList_GetSize((int *)q); i++, SeasonHelpRowIter_Next((s32 *)&it)) {
             e = (R68F20C *)SeasonHelpTopicList_At(q, (void *)i);
@@ -480,8 +482,12 @@ int SeasonHelpRowIter_NotEqual(void) {
     return !SeasonHelpRowIter_Equal();
 }
 
+typedef struct SeasonHelpRowIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+} SeasonHelpRowIter;
 int SeasonHelpRowIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((SeasonHelpRowIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -498,16 +504,16 @@ void SeasonHelpRowList_Begin(void *arg0, s32 arg1) {
 }
 
 void SeasonHelpRowIter_Set(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((SeasonHelpRowIter *)arg0)->unk0 = arg1;
+    *(s32 *)&((SeasonHelpRowIter *)arg0)->unk4 = arg2;
 }
 
 extern void *SeasonHelpRowList_GetAt(void *, void *);
 void *SeasonHelpRowIter_Get();
 void *SeasonHelpRowIter_Get(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((void *)((SeasonHelpRowIter *)arg0)->unk4);
+    register void *value = ((void *)((SeasonHelpRowIter *)base)->unk0);
     return SeasonHelpRowList_GetAt(field, value);
 }
 
@@ -558,7 +564,7 @@ extern "C" void SeasonHelpPanel_Update(u8 *arg0) {
         (((VObj68F5A8 *)((SeasonHelpPanel *)arg0)->unk26F4))->vf3C() == 0) {
         s32 idx = PageArrows_GetIndex(((SeasonHelpPanel *)arg0)->unk50);
         SeasonHelpRowList_Begin(it, (s32)(((SeasonHelpPanel *)arg0)->obj25D4));
-        q = (u8 *)(arg0 + 0x54 + idx * 0x320);
+        q = (u8 *)(((SeasonHelpPanel *)arg0)->obj54 + idx * 0x320);
         for (i = 0; i < SeasonHelpTopicList_GetSize((int *)q); i++, SeasonHelpRowIter_Next(it)) {
             SeasonHelpRow_AnimateMark(*(u8 **)SeasonHelpRowIter_Get(it));
         }
@@ -586,7 +592,7 @@ extern "C" void SeasonHelpPanel_Release(u8 *arg0) {
         *(void **)((u8 *)&((SeasonHelpPanel *)arg0)->unk2700) = 0;
     }
     for (SeasonHelpRowList_Begin(it, (s32)(((SeasonHelpPanel *)arg0)->obj25D4));
-         SeasonHelpRowList_End(end, arg0 + 0x25d4), ((int (*)(void *, void *))SeasonHelpRowIter_NotEqual)(it, end);
+         SeasonHelpRowList_End(end, arg0 + OFFSET_OF(SeasonHelpPanel, obj25D4)), ((int (*)(void *, void *))SeasonHelpRowIter_NotEqual)(it, end);
          SeasonHelpRowIter_Next(it)) {
         if (*(void **)SeasonHelpRowIter_Get(it) != 0) {
             p = *(VObj08 **)SeasonHelpRowIter_Get(it);
@@ -629,7 +635,7 @@ extern "C" void SeasonHelpPanel_Clear(u8 *arg0) {
     u8 *q;
     s32 i;
     for (SeasonHelpRowList_Begin(it, (s32)(((SeasonHelpPanel *)arg0)->obj25D4));
-         SeasonHelpRowList_End(end, arg0 + 0x25d4), ((int (*)(void *, void *))SeasonHelpRowIter_NotEqual)(it, end);
+         SeasonHelpRowList_End(end, arg0 + OFFSET_OF(SeasonHelpPanel, obj25D4)), ((int (*)(void *, void *))SeasonHelpRowIter_NotEqual)(it, end);
          SeasonHelpRowIter_Next(it)) {
         if (*(void **)SeasonHelpRowIter_Get(it) != 0) {
             VObj08 *p = *(VObj08 **)SeasonHelpRowIter_Get(it);
@@ -639,7 +645,7 @@ extern "C" void SeasonHelpPanel_Clear(u8 *arg0) {
             *(void **)SeasonHelpRowIter_Get(it) = 0;
         }
     }
-    SeasonHelpRowList_Reset(arg0 + 0x25d4);
+    SeasonHelpRowList_Reset((u8 *)&((SeasonHelpPanel *)arg0)->unk0 + OFFSET_OF(SeasonHelpPanel, obj25D4));
     q = ((SeasonHelpPanel *)arg0)->obj54;
     for (i = 0; i < 3; i++) {
         SeasonHelpTopicList_Reset(q);
@@ -663,7 +669,7 @@ int SeasonHelpPanel_GetSelectedMessage(void *arg0) {
     s32 idx;
     idx = PageArrows_GetIndex(((SeasonHelpPanel *)arg0)->unk50);
     b = (void *)ScrollListBase_GetIndex(((SeasonHelpPanel *)arg0)->unk26F4);
-    slot = (u8 *)((u8 *)arg0 + 0x54 + idx * 0x320);
+    slot = (u8 *)(((SeasonHelpPanel *)arg0)->obj54 + idx * 0x320);
     if (SeasonHelpTopicList_IsEmpty((int *)slot) != 0) {
         return 0xFFFF;
     }
@@ -709,7 +715,7 @@ int SeasonHelpRowList_Clear(void *);
 void *SeasonHelpRowList_DestroyBlock(void *, s32);
 void *SeasonHelpRowList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15EEDC);
+        ((SeasonHelpRowList *)arg0)->unk0 = ((u8 *)lbl_1_data_15EEDC);
         SeasonHelpRowList_Clear(arg0);
         *(int *)(((char *)((SeasonHelpRowList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((SeasonHelpRowList *)arg0)->unk18) = 0;
@@ -736,12 +742,12 @@ int SeasonHelpRowList_Push(s32 *__restrict arg0, s32 *__restrict arg1) {
 void *SeasonHelpRowList_GetAt(void *arg0, void *arg1) {
     u32 n = (u32)arg1 >> 6;
     u32 off = (u32)arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(SeasonHelpRowList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return node + off * 4 + 0xc;
+    return node + off * 4 + OFFSET_OF(ListBlock, items);
 }
 
 int SeasonHelpRowList_GetCount(int* arg0) { return arg0[1]; }
@@ -772,8 +778,8 @@ int SeasonHelpRowList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((SeasonHelpRowList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((SeasonHelpRowList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((SeasonHelpRowList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((SeasonHelpRowList *)arg0)->obj10;
     *(void **)((char *)((SeasonHelpRowList *)arg0)->unk18 + 4) = node;
     ((SeasonHelpRowList *)arg0)->unk18 = node;
     ((SeasonHelpRowList *)arg0)->unk8 += 1;
@@ -847,8 +853,8 @@ int SeasonHelpTopicList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((SeasonHelpTopicList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((SeasonHelpTopicList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((SeasonHelpTopicList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((SeasonHelpTopicList *)arg0)->obj10;
     *(void **)((char *)((SeasonHelpTopicList *)arg0)->unk18 + 4) = node;
     ((SeasonHelpTopicList *)arg0)->unk18 = node;
     ((SeasonHelpTopicList *)arg0)->unk8 += 1;
@@ -898,7 +904,7 @@ void *SeasonHelpRowList_InitBlock(void *arg0) {
 extern "C" void *SeasonHelpRowList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj08 *obj = *(VObj08 **)((u8 *)&((SeasonHelpRowList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_15EEE8);
+        ((SeasonHelpRowList *)arg0)->unk0 = ((u32 *)lbl_1_data_15EEE8);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);

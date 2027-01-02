@@ -1,5 +1,6 @@
 /* SeasonPictureBand and DRAW. Code from 0x5EBED8 to 0x5EC5C8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -195,6 +196,8 @@ typedef struct SeasonPictureBand {
     /* 00F4 */ f32 unkF4;
     /* 00F8 */ u8 padF8[0x8];
     /* 0100 */ f32 unk100;
+    /* 0104 */ u8 pad104[0xC];
+    /* 0110 */ u8 unk110;
 } SeasonPictureBand;
 #pragma cplusplus on
 extern "C" void SeasonPictureBand_Build(u8 *arg0) {
@@ -255,38 +258,38 @@ extern "C" void SeasonPictureBand_SetPlace(void *p, s32 arg1) {
 extern f32 lbl_1_data_152DF8[];
 extern "C" void SeasonPictureBand_SetLeaving(u8 *self, u8 flag) {
     f32 y;
-    self[0x110] = flag;
+    ((SeasonPictureBand *)self)->unk110 = flag;
     y = (*(f32 *)lbl_1_data_152DF8) + Layout_GetWidth();
     switch (((SeasonPictureBand *)self)->unkDC) {
     case 0:
-        if (self[0x110] != 0) {
+        if (((SeasonPictureBand *)self)->unk110 != 0) {
             Vec4_Set((u8 *)&((SeasonPictureBand *)self)->unkF0, 0.0f, y, 0.0f, 1.0f);
         } else {
-            Vec4_Set(self + 0xF0, -y, 0.0f, 0.0f, 1.0f);
+            Vec4_Set(self + OFFSET_OF(SeasonPictureBand, unkF0), -y, 0.0f, 0.0f, 1.0f);
         }
         Pane_SetX(((SeasonPictureBand *)self)->unkE0, ((SeasonPictureBand *)self)->unkF0);
         break;
     case 1:
-        if (self[0x110] != 0) {
+        if (((SeasonPictureBand *)self)->unk110 != 0) {
             Vec4_Set((u8 *)&((SeasonPictureBand *)self)->unkF0, 0.0f, -y, 0.0f, 1.0f);
         } else {
-            Vec4_Set(self + 0xF0, y, 0.0f, 0.0f, 1.0f);
+            Vec4_Set(self + OFFSET_OF(SeasonPictureBand, unkF0), y, 0.0f, 0.0f, 1.0f);
         }
         Pane_SetX(((SeasonPictureBand *)self)->unkE0, ((SeasonPictureBand *)self)->unkF0);
         break;
     case 2:
-        if (self[0x110] != 0) {
+        if (((SeasonPictureBand *)self)->unk110 != 0) {
             Vec4_Set((u8 *)&((SeasonPictureBand *)self)->unkF0, 1.0f, 0.0f, 0.0f, 1.0f);
         } else {
-            Vec4_Set(self + 0xF0, 0.0f, 1.0f, 0.0f, 1.0f);
+            Vec4_Set(self + OFFSET_OF(SeasonPictureBand, unkF0), 0.0f, 1.0f, 0.0f, 1.0f);
         }
         Pane_SetScaleY(((SeasonPictureBand *)self)->unkE8, ((SeasonPictureBand *)self)->unkF0);
         break;
     }
-    if (self[0x110] != 0) {
+    if (((SeasonPictureBand *)self)->unk110 != 0) {
         Vec4_Set((u8 *)&((SeasonPictureBand *)self)->unk100, 1.0f, 0.0f, 0.0f, 1.0f);
     } else {
-        Vec4_Set(self + 0x100, 0.0f, 1.0f, 0.0f, 1.0f);
+        Vec4_Set(self + OFFSET_OF(SeasonPictureBand, unk100), 0.0f, 1.0f, 0.0f, 1.0f);
     }
     Node_SetAlphaTree(((SeasonPictureBand *)self)->unkE0, ((SeasonPictureBand *)self)->unk100);
 }
@@ -312,7 +315,7 @@ extern "C" s32 SeasonPictureBand_UpdateMove(s32 a0) {
     ((Obj5EB660 *)((SeasonPictureBand *)arg0)->unkEC)->vf10();
     st = ((SeasonPictureBand *)arg0)->unkDC;
     if ((u32)st <= 1) {
-        if (arg0[0x110] == 0) {
+        if (((SeasonPictureBand *)arg0)->unk110 == 0) {
             p = ((SeasonPictureBand *)arg0)->unkE0;
             ((void (*)(void *, f32))Pane_SetX)(p, ((f32 (*)(void *))TimedValue_GetCurrentValue)(((SeasonPictureBand *)arg0)->unkEC));
         }
@@ -320,7 +323,7 @@ extern "C" s32 SeasonPictureBand_UpdateMove(s32 a0) {
         p = ((SeasonPictureBand *)arg0)->unkE8;
         ((void (*)(void *, f32))Pane_SetScaleY)(p, ((f32 (*)(void *))TimedValue_GetCurrentValue)(((SeasonPictureBand *)arg0)->unkEC));
     }
-    if (arg0[0x110] != 0) {
+    if (((SeasonPictureBand *)arg0)->unk110 != 0) {
         p = ((SeasonPictureBand *)arg0)->unkE0;
         Node_SetAlphaTree(p, 1.0f - ((f32 (*)(void *))TimedValue_GetProgress)(((SeasonPictureBand *)arg0)->unkEC));
     } else {

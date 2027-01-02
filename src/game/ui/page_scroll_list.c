@@ -1,5 +1,8 @@
 /* PageScrollList and Slide. Code from 0x598A90 to 0x59A280 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/scroll_list_base_data.h"
+#include "game/ui/slide_data.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "engine/sound/sound.h"
@@ -16,22 +19,15 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/scroll_window.h"
 
-/* Page Scroll List: 0x670 bytes. */
+/* 0x670 bytes */
 typedef struct PageScrollList {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ u8 obj38[0x6C];
-    /* 0A4 */ s32 unkA4;
-    /* 0A8 */ void *scrollBar;
-    /* 00AC */ u8 objAC[0x124];
-    /* 01D0 */ u8 obj1D0[0x10];
-    /* 1E0 */ s32 count;
-    u8 pad1E4[0x4];
-    /* 1E8 */ s32 unk1E8;
-    u8 pad1EC[0x478];
+    /* 000 */ ScrollListBase base;
     /* 664 */ s32 unk664;
     /* 668 */ u8 unk668;
-    u8 pad669[0x7];
+    /* 669 */ u8 unk669;
+    /* 66A */ u8 pad66A[0x6];
 } PageScrollList;
+
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 
@@ -294,16 +290,16 @@ extern "C" void *PageScrollList_New(void *arg0, void *arg1, void *arg2) {
 void PageScrollList_Build(u8 *arg0, void *arg1) {
     ScrollListBase_Build(arg0, arg1);
     Slide_SetForgetsAtEnd((void *)ScrollListBase_GetSlide(arg0), 1);
-    if (((PageScrollList *)arg0)->unkA4 == 0) {
-        ListCursor_SetOrientation(((PageScrollList *)arg0)->obj38, 0);
+    if (((PageScrollList *)arg0)->base.unkA4 == 0) {
+        ListCursor_SetOrientation(&((PageScrollList *)arg0)->base.cursor, 0);
     } else {
-        ListCursor_SetOrientation(((PageScrollList *)arg0)->obj38, 1);
+        ListCursor_SetOrientation(&((PageScrollList *)arg0)->base.cursor, 1);
     }
-    ListCursor_SetColumns(arg0 + 0x38, 1);
-    ListCursor_SetCount(arg0 + 0x38, 1);
-    ListCursor_SetIndex(arg0 + 0x38, 0);
-    ListCursor_SetHorizontalMode(arg0 + 0x38, 1);
-    ListCursor_SetVerticalMode(arg0 + 0x38, 1);
+    ListCursor_SetColumns(arg0 + OFFSET_OF(PageScrollList, base.cursor), 1);
+    ListCursor_SetCount(arg0 + OFFSET_OF(PageScrollList, base.cursor), 1);
+    ListCursor_SetIndex(arg0 + OFFSET_OF(PageScrollList, base.cursor), 0);
+    ListCursor_SetHorizontalMode(arg0 + OFFSET_OF(PageScrollList, base.cursor), 1);
+    ListCursor_SetVerticalMode(arg0 + OFFSET_OF(PageScrollList, base.cursor), 1);
     ScrollListBase_SetExtraRows((char *)arg0, 2);
 }
 
@@ -318,7 +314,7 @@ void PageScrollList_InitClip(PageScrollList *self) {
         Math_CopyRect(v20, v30);
         Math_ClearVec4(v10);
         ScrollListBase_GetStepAt((u8 *)self, 0, v10);
-        if (self->unkA4 == 1) {
+        if (self->base.unkA4 == 1) {
             v20[2] += v10[0];
         } else {
             v20[3] += v10[1];
@@ -369,17 +365,17 @@ extern "C" void PageScrollList_ResetToTop(Unk599498 *, s32);
 /* Updates the total number of rows in a smooth-scrolling list and syncs its scroll bar. */
 extern "C" void PageScrollList_SetCount(u8 *arg0, s32 arg1) {
     if (arg1 != 0) {
-        if ((s32)ListCursor_GetIndex(((PageScrollList *)arg0)->obj38) >= arg1) {
+        if ((s32)ListCursor_GetIndex(&((PageScrollList *)arg0)->base.cursor) >= arg1) {
             PageScrollList_SetTopIndex(arg0, arg1 - 1);
         }
-        ListCursor_SetColumns(arg0 + 0x38, 1);
-        ListCursor_SetCount(arg0 + 0x38, arg1);
+        ListCursor_SetColumns(arg0 + OFFSET_OF(PageScrollList, base.cursor), 1);
+        ListCursor_SetCount(arg0 + OFFSET_OF(PageScrollList, base.cursor), arg1);
         if (arg1 <= ScrollListBase_GetVisibleItems(arg0)) {
-            ScrollBar_SetCount(((PageScrollList *)arg0)->scrollBar, ScrollListBase_GetVisibleItems(arg0));
+            ScrollBar_SetCount(((PageScrollList *)arg0)->base.scrollBar, ScrollListBase_GetVisibleItems(arg0));
             PageScrollList_ResetToTop((Unk599498 *)arg0, 0);
         } else {
-            ScrollBar_SetCount(((PageScrollList *)arg0)->scrollBar, arg1);
-            PageScrollList_SetTopIndex(arg0, (s32)ListCursor_GetIndex(arg0 + 0x38));
+            ScrollBar_SetCount(((PageScrollList *)arg0)->base.scrollBar, arg1);
+            PageScrollList_SetTopIndex(arg0, (s32)ListCursor_GetIndex(arg0 + OFFSET_OF(PageScrollList, base.cursor)));
         }
         PageScrollList_UpdateScrollBar(arg0);
     }
@@ -414,7 +410,7 @@ s32 PageScrollList_ScrollBackward(u8 *self) {
     if (vc598F98((void *)ScrollListBase_GetSlide(self))) {
         return 0;
     }
-    n = (s32)ListCursor_GetIndex(((PageScrollList *)self)->obj38);
+    n = (s32)ListCursor_GetIndex(&((PageScrollList *)self)->base.cursor);
     if (Input_IsHeld(0, ScrollListBase_MapDirection(self, 0)) && n == 0 && (((PageScrollList *)self)->unk668 & 1)) {
         return 0;
     }
@@ -423,12 +419,12 @@ s32 PageScrollList_ScrollBackward(u8 *self) {
         return 0;
     }
     ((ListState598F98 *)self)->backHeld = 1;
-    if (((PageScrollList *)self)->unkA4 == 0) {
-        ((s32 (*)(s32))ListCursor_MoveUp)((s32)(((PageScrollList *)self)->obj38));
+    if (((PageScrollList *)self)->base.unkA4 == 0) {
+        ((s32 (*)(s32))ListCursor_MoveUp)((s32)(&((PageScrollList *)self)->base.cursor));
     } else {
-        ((s32 (*)(s32))ListCursor_MoveLeft)((s32)(((PageScrollList *)self)->obj38));
+        ((s32 (*)(s32))ListCursor_MoveLeft)((s32)(&((PageScrollList *)self)->base.cursor));
     }
-    t = (s32)ListCursor_GetIndex(((PageScrollList *)self)->obj38);
+    t = (s32)ListCursor_GetIndex(&((PageScrollList *)self)->base.cursor);
     if (PageScrollList_IsIndexUnchanged(self, (void *)n)) {
         return 0;
     }
@@ -437,19 +433,19 @@ s32 PageScrollList_ScrollBackward(u8 *self) {
     if (n == 0) {
         ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x100E));
         PageScrollList_StartSlide(self, -PageScrollList_CalcScrollDistance(self, -1));
-        ((PageScrollList *)self)->count = ScrollListBase_GetCount(self) - ScrollListBase_GetVisibleItems(self);
+        *(s32 *)&((PageScrollList *)self)->base.unk1E0 = ScrollListBase_GetCount(self) - ScrollListBase_GetVisibleItems(self);
         if ((((PageScrollList *)self)->unk668 >> 5) & 1) {
             ((s32 (*)(s32))PageScrollList_CullRowsByClip)((s32)(self));
         }
-        ListCursor_SetIndex(((PageScrollList *)self)->obj38, ScrollListBase_GetCount(self) - ScrollListBase_GetVisibleItems(self));
+        ListCursor_SetIndex(&((PageScrollList *)self)->base.cursor, ScrollListBase_GetCount(self) - ScrollListBase_GetVisibleItems(self));
         r = 1;
         ((PageScrollList *)self)->unk668 |= 0x40;
     } else {
         ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
-        ((PageScrollList *)self)->count -= 1;
+        *(s32 *)&((PageScrollList *)self)->base.unk1E0 -= 1;
         Math_ClearVec4(&v);
         ScrollListBase_GetStepAt(self, (void *)t, &v);
-        f = ((PageScrollList *)self)->unkA4 == 0 ? v.y : v.x;
+        f = ((PageScrollList *)self)->base.unkA4 == 0 ? v.y : v.x;
         PageScrollList_StartSlide(self, (s32)f);
         if ((((PageScrollList *)self)->unk668 >> 5) & 1) {
             PageScrollList_UpdateVisibleRows(self, 1.0f);
@@ -462,7 +458,7 @@ s32 PageScrollList_ScrollBackward(u8 *self) {
 
 /* Checks whether the list's scroll index stayed the same as before. */
 int PageScrollList_IsIndexUnchanged(void *arg0, void *arg1) {
-    return arg1 == (void *)ListCursor_GetIndex(((PageScrollList *)arg0)->obj38);
+    return arg1 == (void *)ListCursor_GetIndex(&((PageScrollList *)arg0)->base.cursor);
 }
 #pragma cplusplus on
 typedef struct { f32 x; f32 y; } V599224 __attribute__((aligned(16)));
@@ -486,43 +482,43 @@ extern "C" s32 PageScrollList_ScrollForward(void *self_, s32 force) {
     if (ScrollListBase_GetCount(self) <= ScrollListBase_GetVisibleItems(self)) {
         return 0;
     }
-    if (Input_IsHeld(0, ScrollListBase_MapDirection(self, 1)) && ((self[0x669] >> 7) & 1)) {
+    if (Input_IsHeld(0, ScrollListBase_MapDirection(self, 1)) && ((((PageScrollList *)self)->unk669 >> 7) & 1)) {
         if (n >= ScrollListBase_GetCount(self) - ScrollListBase_GetVisibleItems(self) || force) {
             return 0;
         }
     }
     ((ListState598F98 *)self)->nextHeld = 1;
-    if (((PageScrollList *)self)->unkA4 == 0) {
-        ListCursor_MoveDown(((PageScrollList *)self)->obj38);
+    if (((PageScrollList *)self)->base.unkA4 == 0) {
+        ListCursor_MoveDown(&((PageScrollList *)self)->base.cursor);
     } else {
-        ListCursor_MoveRight(((PageScrollList *)self)->obj38);
+        ListCursor_MoveRight(&((PageScrollList *)self)->base.cursor);
     }
     if (force) {
-        ListCursor_SetIndex(((PageScrollList *)self)->obj38, 0);
+        ListCursor_SetIndex(&((PageScrollList *)self)->base.cursor, 0);
     }
     if (PageScrollList_IsIndexUnchanged(self, (void *)n)) {
         return 0;
     }
-    self[0x668] |= 4;
+    ((PageScrollList *)self)->unk668 |= 4;
     r = 0;
     if (n >= ScrollListBase_GetCount(self) - ScrollListBase_GetVisibleItems(self) || force) {
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
-        ((PageScrollList *)self)->count = 0;
+        ((PageScrollList *)self)->base.unk1E0 = 0;
         PageScrollList_StartSlide(self, PageScrollList_CalcScrollDistance(self, n));
-        ListCursor_SetIndex(((PageScrollList *)self)->obj38, 0);
-        if ((self[0x668] >> 5) & 1) {
+        ListCursor_SetIndex(&((PageScrollList *)self)->base.cursor, 0);
+        if ((((PageScrollList *)self)->unk668 >> 5) & 1) {
             PageScrollList_CullRowsByClip(self);
         }
         r = 1;
-        self[0x668] |= 0x40;
+        ((PageScrollList *)self)->unk668 |= 0x40;
     } else {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        ((PageScrollList *)self)->count += 1;
+        *(s32 *)&((PageScrollList *)self)->base.unk1E0 += 1;
         Math_ClearVec4(&v);
         ScrollListBase_GetStepAt(self, (void *)n, &v);
-        f = ((PageScrollList *)self)->unkA4 == 0 ? -v.y : -v.x;
+        f = ((PageScrollList *)self)->base.unkA4 == 0 ? -v.y : -v.x;
         PageScrollList_StartSlide(self, (s32)f);
-        if ((self[0x668] >> 5) & 1) {
+        if ((((PageScrollList *)self)->unk668 >> 5) & 1) {
             PageScrollList_UpdateVisibleRows(self, 1.0f);
         }
     }
@@ -557,16 +553,16 @@ extern "C" void PageScrollList_StartSlide(u8 *arg0, s32 arg1) {
     Unk5994ECObj *obj;
     f32 x;
     f32 y;
-    if (((PageScrollList *)arg0)->unkA4 == 0) {
+    if (((PageScrollList *)arg0)->base.unkA4 == 0) {
         obj = (Unk5994ECObj *)ScrollListBase_GetSlide(arg0);
         x = 0.0f;
         y = arg1;
-        obj->vf10(((PageScrollList *)arg0)->unk1E8, x, y);
+        obj->vf10(((PageScrollList *)arg0)->base.unk1E8, x, y);
     } else {
         obj = (Unk5994ECObj *)ScrollListBase_GetSlide(arg0);
         x = arg1;
         y = 0.0f;
-        obj->vf10(((PageScrollList *)arg0)->unk1E8, x, y);
+        obj->vf10(((PageScrollList *)arg0)->base.unk1E8, x, y);
     }
     ((Unk5994ECObj *)ScrollListBase_GetSlide(arg0))->vf18(ScrollListBase_GetContentNode(arg0));
     ((Unk5994ECObj *)ScrollListBase_GetSlide(arg0))->vf1C();
@@ -585,15 +581,15 @@ extern "C" void PageScrollList_UpdateVisibleRows(u8 *arg0, f32 arg1) {
     s32 it[2];
     s32 end[2];
     s32 n = (s32)ScrollListBase_GetExtraRows(arg0);
-    s32 first = ((PageScrollList *)arg0)->count > n ? ((PageScrollList *)arg0)->count - n : 0;
-    s32 visibleEnd = ((PageScrollList *)arg0)->count + ScrollListBase_GetVisibleItems(arg0);
+    s32 first = *(s32 *)&((PageScrollList *)arg0)->base.unk1E0 > n ? *(s32 *)&((PageScrollList *)arg0)->base.unk1E0 - n : 0;
+    s32 visibleEnd = *(s32 *)&((PageScrollList *)arg0)->base.unk1E0 + ScrollListBase_GetVisibleItems(arg0);
     s32 last;
     s32 i;
     n = (u32)visibleEnd + n;
     last = n - 1;
     n = ScrollListBase_GetCount(arg0);
-    ScrollNodeList_Begin(it, ((PageScrollList *)arg0)->objAC);
-    for (i = 0; ScrollNodeList_End(end, arg0 + 0xAC), ScrollNodeListIter_NotEqual(it, end); ScrollNodeListIter_Next(it), i++) {
+    ScrollNodeList_Begin(it, &((PageScrollList *)arg0)->base.scrollNodes);
+    for (i = 0; ScrollNodeList_End(end, arg0 + OFFSET_OF(PageScrollList, base.scrollNodes)), ScrollNodeListIter_NotEqual(it, end); ScrollNodeListIter_Next(it), i++) {
         if (i >= first && i <= last && i < n) {
             (*(VObj59A548 **)ScrollNodeListIter_Deref(it))->vf10(1);
             PageScrollList_SetRowAlpha(arg0, *(void * *)ScrollNodeListIter_Deref(it), 1, arg1);
@@ -625,10 +621,10 @@ extern "C" void PageScrollList_CullRowsByClip(u8 *self) {
     V599780 pos;
     R599780 rect;
 
-    ScrollNodeList_Begin(it, ((PageScrollList *)self)->objAC);
+    ScrollNodeList_Begin(it, &((PageScrollList *)self)->base.scrollNodes);
     n = PageScrollList_CalcScrollDistance(self, 1);
     margin = 50.0f > (f32)n ? 50.0f : (f32)n;
-    n = ListCursor_GetCount(((PageScrollList *)self)->obj38);
+    n = ListCursor_GetCount(&((PageScrollList *)self)->base.cursor);
     Pane_GetWorldPos((f32 *)&pos, ScrollListBase_GetClipNode(self));
     Math_CopyRect(&rect, Pane_GetRect(ScrollListBase_GetClipNode(self)));
     if (Pane_IsRectTransformed(ScrollListBase_GetClipNode(self))) {
@@ -642,7 +638,7 @@ extern "C" void PageScrollList_CullRowsByClip(u8 *self) {
     rect.t -= margin;
     rect.b += margin;
     scale = ((((PageScrollList *)self)->unk668 >> 1) & 1) ? 0.5f : 1.0f;
-    for (i = 0; (ScrollNodeList_End(end, self + 0xac), ScrollNodeListIter_NotEqual(it, end)) && i < n; ScrollNodeListIter_Next(it), i++) {
+    for (i = 0; (ScrollNodeList_End(end, self + OFFSET_OF(PageScrollList, base.scrollNodes)), ScrollNodeListIter_NotEqual(it, end)) && i < n; ScrollNodeListIter_Next(it), i++) {
         x = (s32)Pane_GetWorldX(*(void * *)ScrollNodeListIter_Deref(it));
         y = (s32)Pane_GetWorldY(*(void * *)ScrollNodeListIter_Deref(it));
         s32 visible = 1;
@@ -683,7 +679,7 @@ extern "C" void PageScrollList_SetTopIndex(void *, s32);
 /* Snaps or slides the smooth-scrolling list back to the top row. */
 extern "C" void PageScrollList_ResetToTop(Unk599498 *self, s32 arg1) {
     if (arg1 == 0) {
-        Pane_SetPos(ScrollListBase_GetContentNode(self), ((PageScrollList *)self)->obj1D0);
+        Pane_SetPos(ScrollListBase_GetContentNode(self), &((PageScrollList *)self)->base.unk1D0);
         PageScrollList_SetTopIndex(self, 0);
     } else {
         self->vf58(1);
@@ -725,11 +721,11 @@ void PageScrollList_SetTopIndex(void * arg0_, s32 num) {
 extern "C" void PageScrollList_UpdateScrollBar(u8 *arg0) {
     PageScrollList *self = (PageScrollList *)arg0;
     s32 n = ScrollListBase_GetVisibleItems((u8 *)self);
-    if (ListCursor_GetCount(((PageScrollList *)self)->obj38) <= n) {
-        ScrollBar_SetPosition(self->scrollBar, 0, 1);
+    if (ListCursor_GetCount(&self->base.cursor) <= n) {
+        ScrollBar_SetPosition(self->base.scrollBar, 0, 1);
     } else {
         n = ScrollListBase_GetVisibleItems((u8 *)self);
-        ScrollBar_SetPosition(self->scrollBar, (s32)((u8 *)ScrollListBase_GetIndex((u8 *)self) + n) - 1, 0);
+        ScrollBar_SetPosition(self->base.scrollBar, (s32)((u8 *)ScrollListBase_GetIndex((u8 *)self) + n) - 1, 0);
     }
 }
 
@@ -737,14 +733,14 @@ extern "C" void PageScrollList_UpdateScrollBar(u8 *arg0) {
 extern "C" s32 PageScrollList_CalcScrollDistance(u8 *arg0, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
     if (arg1 == -1) {
-        arg1 = ListCursor_GetCount(((PageScrollList *)arg0)->obj38) - ScrollListBase_GetVisibleItems(arg0);
+        arg1 = ListCursor_GetCount(&((PageScrollList *)arg0)->base.cursor) - ScrollListBase_GetVisibleItems(arg0);
     }
     Math_ClearVec4(v);
     if (arg1 == 0) {
         return 0;
     }
     ScrollListBase_CalcOffset(arg0, arg1, v);
-    if (((PageScrollList *)arg0)->unkA4 == 0) {
+    if (((PageScrollList *)arg0)->base.unkA4 == 0) {
         return (s32)v[1];
     }
     return (s32)v[0];
@@ -771,7 +767,7 @@ extern "C" s32 PageScrollList_UpdateSlide(u8 *arg0) {
         PageScrollList_UpdateVisibleRows((u8 *)self, 1.0f);
         return 1;
     }
-    if (self->scrollBar != 0 && ScrollBar_IsAnimating(self->scrollBar) != 0) {
+    if (self->base.scrollBar != 0 && ScrollBar_IsAnimating(self->base.scrollBar) != 0) {
         return 1;
     }
     return 0;
@@ -790,13 +786,13 @@ extern "C" void PageScrollList_UpdateEdgeFade(u8 *self) {
     u32 n;
 
     if ((((PageScrollList *)self)->unk668 >> 4) & 1) {
-        if (ScrollNodeList_IsEmpty(((PageScrollList *)self)->objAC) != 0 || ((((PageScrollList *)self)->unk668 >> 6) & 1)) return;
+        if (ScrollNodeList_IsEmpty(&((PageScrollList *)self)->base.scrollNodes) != 0 || ((((PageScrollList *)self)->unk668 >> 6) & 1)) return;
     a = 0.5f + 0.5f * Slide_GetProgress((u8 *)ScrollListBase_GetSlide(self));
     b = 0.5f * Slide_GetProgress((u8 *)ScrollListBase_GetSlide(self));
     if (((PageScrollList *)self)->unk664 == 0) {
-        i = ((PageScrollList *)self)->count + ScrollListBase_GetVisibleItems(self) - 1;
+        i = (s32)((PageScrollList *)self)->base.unk1E0 + ScrollListBase_GetVisibleItems(self) - 1;
     } else if (((PageScrollList *)self)->unk664 == 1) {
-        i = ((PageScrollList *)self)->count + ScrollListBase_GetVisibleItems(self);
+        i = (s32)((PageScrollList *)self)->base.unk1E0 + ScrollListBase_GetVisibleItems(self);
         b = 0.5f - b;
         a = 1.0f - (a - 0.5f);
     } else {
@@ -805,14 +801,14 @@ extern "C" void PageScrollList_UpdateEdgeFade(u8 *self) {
         b = 0.0f;
     }
     next = i + 1;
-    n = ListCursor_GetCount(((PageScrollList *)self)->obj38);
+    n = ListCursor_GetCount(&((PageScrollList *)self)->base.cursor);
     if ((u32)i < n) {
-        (*(VObj59A548 **)ScrollNodeList_GetAt(self + 0xac, (void *)i))->vf10(1);
-        ((void (*)(void *, f32))Node_SetAlphaTree)(*(void **)ScrollNodeList_GetAt(self + 0xac, (void *)i), a);
+        (*(VObj59A548 **)ScrollNodeList_GetAt(self + OFFSET_OF(PageScrollList, base.scrollNodes), (void *)i))->vf10(1);
+        ((void (*)(void *, f32))Node_SetAlphaTree)(*(void **)ScrollNodeList_GetAt(self + OFFSET_OF(PageScrollList, base.scrollNodes), (void *)i), a);
     }
     if ((u32)next < n) {
-        (*(VObj59A548 **)ScrollNodeList_GetAt(self + 0xac, (void *)next))->vf10(1);
-        ((void (*)(void *, f32))Node_SetAlphaTree)(*(void **)ScrollNodeList_GetAt(self + 0xac, (void *)next), b);
+        (*(VObj59A548 **)ScrollNodeList_GetAt(self + OFFSET_OF(PageScrollList, base.scrollNodes), (void *)next))->vf10(1);
+        ((void (*)(void *, f32))Node_SetAlphaTree)(*(void **)ScrollNodeList_GetAt(self + OFFSET_OF(PageScrollList, base.scrollNodes), (void *)next), b);
     }
     }
 }
@@ -821,7 +817,7 @@ extern "C" void PageScrollList_UpdateEdgeFade(u8 *self) {
 
 /* Gets the current completion progress of a slide animation from zero to one. */
 extern "C" f32 Slide_GetProgress(u8 *arg0) {
-    return *(f32 *)(arg0 + 0x20);
+    return ((Slide *)arg0)->progress;
 }
 
 /* Turns smooth fading of the bottom edge rows on or off. */

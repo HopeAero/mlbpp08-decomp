@@ -1,5 +1,6 @@
 /* SeasonStandingsMenu. Code from 0x568384 to 0x56A988 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -31,7 +32,8 @@
 
 /* Season Standings Menu: 0x7860 bytes. */
 typedef struct SeasonStandingsMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0x14];
     /* 2BAC */ void *userTeam;
     /* 2BB0 */ s32 unk2BB0;
@@ -39,7 +41,8 @@ typedef struct SeasonStandingsMenu {
     /* 2BB8 */ s32 unk2BB8;
     /* 2BBC */ s32 unk2BBC;
     /* 2BC0 */ s32 unk2BC0;
-    /* 2BC4 */ u8 pad2BC4[0x30];
+    /* 2BC4 */ u8 pad2BC4[0x18];
+    /* 2BDC */ u8 obj2BDC[0x18];
     /* 2BF4 */ u8 obj2BF4[0x48C0];
     /* 74B4 */ void *unk74B4;
     /* 74B8 */ u8 obj74B8[0x1C];
@@ -241,7 +244,7 @@ void SeasonStandingsMenu_New(void *arg0) {
 void *SeasonStandingsMenu_Create(void *arg0) {
     s32 *p = (s32 *)arg0;
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1494E8);
+    ((SeasonStandingsMenu *)arg0)->vtable = ((u8 *)lbl_1_data_1494E8);
     p[0x2BA4 / 4] = 0;
     p[0x2BAC / 4] = 0;
     p[0x2BB0 / 4] = 0;
@@ -409,7 +412,7 @@ extern "C" void SeasonStandingsMenu_StartEnter(SeasonStandingsMenu *self) {
     s32 i;
     fn_1_14348((u8 *)self);
     (((Unk56093C *)((SeasonStandingsMenu *)self)->unk74B4))->vf10(0);
-    v = *(s32 *)((u8 *)self + self->unk2BB4 * 0xC + 0x2BDC + self->unk2BB8 * 4);
+    v = *(s32 *)(((SeasonStandingsMenu *)self)->obj2BDC + self->unk2BB4 * 0xC + self->unk2BB8 * 4);
     p = ((u8 *)self);
     for (i = 0; i < 7; i++) {
         (*(Unk56093C **)(p + 0x76BC))->vf10(v > i);
@@ -475,7 +478,7 @@ void SeasonStandingsMenu_Build(u8 *self) {
     SeasonScreen_Build(self);
     Screen_AddTitle(self, FILE_season_player_stats_team, title568384);
     ((SeasonStandingsMenu *)self)->userTeam = Season_GetUserTeam();
-    ((void (*)(void *, void *, void *))Team_GetLeagueAndDivision)(((SeasonStandingsMenu *)self)->userTeam, self + 0x2bb4, self + 0x2bb8);
+    ((void (*)(void *, void *, void *))Team_GetLeagueAndDivision)(((SeasonStandingsMenu *)self)->userTeam, (u8 *)&((SeasonStandingsMenu *)self)->vtable + OFFSET_OF(SeasonStandingsMenu, unk2BB4), (u8 *)&((SeasonStandingsMenu *)self)->vtable + OFFSET_OF(SeasonStandingsMenu, unk2BB8));
     if (((SeasonStandingsMenu *)self)->unk2BB4 == 0) {
         switch (((SeasonStandingsMenu *)self)->unk2BB8) {
         case 0:
@@ -541,9 +544,9 @@ extern "C" void SeasonStandingsMenu_ShowHiddenStandingsTab(s32 arg0) {
     SeasonStandingsMenu_ShowSelectedStandingsView((void *)arg0, ((SeasonStandingsMenu *)arg0)->unk2BC0);
     for (i = 0; i < 2; i++) {
         if (i == ((SeasonStandingsMenu *)arg0)->unk2BC0) {
-            (*(Obj5712E4 **)(arg0 + i * 4 + 0x767C))->vf10(1);
+            (*(Obj5712E4 * *)((u8 *)&((SeasonStandingsMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonStandingsMenu, unk767C)))->vf10(1);
         } else {
-            (*(Obj5712E4 **)(arg0 + i * 4 + 0x767C))->vf10(0);
+            (*(Obj5712E4 * *)((u8 *)&((SeasonStandingsMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonStandingsMenu, unk767C)))->vf10(0);
         }
     }
 }

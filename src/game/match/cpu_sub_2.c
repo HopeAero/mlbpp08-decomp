@@ -8,6 +8,7 @@
 #include "game/match/cpu_sub_team.h"
 #include "game/roster/player_card.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/at_bat/at_bat_state.h"
 
 extern const u8 lbl_1_rodata_1EF90[];
 extern MatchState *gMatch;
@@ -200,7 +201,7 @@ extern const u8 lbl_1_rodata_1FE88[];
 /* The runner on a base (slots 1-3; 0xFF when it is empty). */
 static inline u8 runnerIn(s32 base) {
     s32 slot = base + 1;
-    return ((u8 *)gMatch)[0x19F38 + slot * 0x18];
+    return gMatch->runner[slot].player;
 }
 
 /* CpuSub_IsRunnerSubstitute, for the functions that have it inlined. */
@@ -359,10 +360,10 @@ s32 CpuSub_PickPinchRunner(u32 arg0, u32 arg1, s32 arg2) {
     end = i + CpuSub_GetBenchCount();
     for (; i < end; i++) {
         u8 *entry = CpuSub_GetEntry(i);
-        if (!(*entry & 1)) {
+        if (!(((LineupRow *)entry)->flags & 1)) {
             info = CpuSub_GetEntryPlayer((Unk236EEntry *)entry);
-            p = *(u8 **)(info + 0xC);
-            if (p[0x62] != 1) {
+            p = (u8 *)((MatchPlayer *)info)->player;
+            if (((Player *)p)->mainPosition != 1) {
                 s32 value = CpuSub_RatePinchRunner(info, arg1, 0);
                 if (bestRating < value) {
                     best = i;
@@ -444,7 +445,7 @@ int fn_1_23AC68(void) { return 1; }
 /* Tells whether the bench has somebody who plays the position of a runner very well. */
 s32 CpuSub_HasGoodReplacement(s32 arg0) {
     Unk236EEntry *entry = CpuSub_GetRunnerEntry(arg0);
-    if ((*(u8 **)((u8 *)CpuSub_GetEntryPlayer(entry) + 0x14))[0x36] == 0xC) {
+    if (((BattingLine *)(u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer(entry))->batting)->firstPosition == 0xC) {
         return 0;
     }
     return CpuSub_HasBackupForPosition(entry->unk2, 6);
@@ -454,7 +455,7 @@ s32 CpuSub_HasGoodReplacement(s32 arg0) {
 /* Tells whether the bench has somebody who plays the position of a runner well. */
 s32 CpuSub_HasFairReplacement(s32 arg0) {
     Unk236EEntry *entry = CpuSub_GetRunnerEntry(arg0);
-    if ((*(u8 **)((u8 *)CpuSub_GetEntryPlayer(entry) + 0x14))[0x36] == 0xC) {
+    if (((BattingLine *)(u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer(entry))->batting)->firstPosition == 0xC) {
         return 0;
     }
     return CpuSub_HasBackupForPosition(entry->unk2, 5);
@@ -464,7 +465,7 @@ s32 CpuSub_HasFairReplacement(s32 arg0) {
 /* Tells whether the bench has somebody who can play the position of a runner. */
 s32 CpuSub_HasPoorReplacement(s32 arg0) {
     Unk236EEntry *entry = CpuSub_GetRunnerEntry(arg0);
-    if ((*(u8 **)((u8 *)CpuSub_GetEntryPlayer(entry) + 0x14))[0x36] == 0xC) {
+    if (((BattingLine *)(u8 *)((MatchPlayer *)CpuSub_GetEntryPlayer(entry))->batting)->firstPosition == 0xC) {
         return 0;
     }
     return CpuSub_HasBackupForPosition(entry->unk2, 4);
@@ -484,7 +485,7 @@ s32 CpuSub_CanRunForPitcher(s32 arg0) {
     {
         u8 *g = (u8 *)CpuSub_GetTeam();
         u8 *q = *(u8 **)(p + 0x18);
-        if (g[0x887] == 0 && q[0xB] < 1) {
+        if (((MatchTeam *)g)->unk887 == 0 && q[0xB] < 1) {
             return 0;
         }
     }
@@ -544,70 +545,70 @@ u32 CpuSub_IsRunnerSubstitute(s32 arg0) {
 
 /* Notes which kind of change the machine is looking at, or none. */
 void CpuSub_SetStep(s32 arg0) {
-    gAtBat->unk3864C = arg0;
+    ((AtBatState *)gAtBat)->sub.step = arg0;
 }
 
 /* Makes the machine decide on a pinch hitter and orders the changes one by one. */
 void CpuSub_UpdatePinchHitter(void) {
     s32 ret = 0;
-    if (gAtBat->unk3864C == 0) {
-        gAtBat->unk3864C = 1;
+    if (((AtBatState *)gAtBat)->sub.step == 0) {
+        ((AtBatState *)gAtBat)->sub.step = 1;
         CpuSub_SetUpTeam(0);
         CpuSub_ConsiderPinchHitter();
     }
-    if (gAtBat->unk3864C == 1) {
+    if (((AtBatState *)gAtBat)->sub.step == 1) {
         ret = CpuSub_OrderPinchHitter();
     }
     if (ret == 0) {
-        gAtBat->unk3864C = 0;
+        ((AtBatState *)gAtBat)->sub.step = 0;
     }
 }
 
 /* Makes the machine decide on pinch runners and orders the changes one by one. */
 void CpuSub_UpdatePinchRunner(void) {
     s32 ret = 0;
-    if (gAtBat->unk3864C == 0) {
-        gAtBat->unk3864C = 2;
+    if (((AtBatState *)gAtBat)->sub.step == 0) {
+        ((AtBatState *)gAtBat)->sub.step = 2;
         CpuSub_SetUpTeam(0);
         CpuSub_PickPinchRunners();
     }
-    if (gAtBat->unk3864C == 2) {
+    if (((AtBatState *)gAtBat)->sub.step == 2) {
         ret = CpuSub_OrderPinchRunner();
     }
     if (ret == 0) {
-        gAtBat->unk3864C = 0;
+        ((AtBatState *)gAtBat)->sub.step = 0;
     }
 }
 
 /* Makes the machine decide on a change of pitcher and orders the changes one by one. */
 void CpuSub_UpdatePitcher(void) {
     s32 ret = 0;
-    if (gAtBat->unk3864C == 0) {
-        gAtBat->unk3864C = 3;
+    if (((AtBatState *)gAtBat)->sub.step == 0) {
+        ((AtBatState *)gAtBat)->sub.step = 3;
         CpuSub_SetUpTeam(1);
         CpuSub_PickPitcher();
     }
-    if (gAtBat->unk3864C == 3) {
+    if (((AtBatState *)gAtBat)->sub.step == 3) {
         ret = CpuSub_OrderPitcher();
     }
     if (ret == 0) {
-        gAtBat->unk3864C = 0;
+        ((AtBatState *)gAtBat)->sub.step = 0;
     }
 }
 
 /* Makes the machine decide on changes of fielders and orders them one by one. */
 void CpuSub_UpdateFielders(void) {
     s32 ret = 0;
-    if (gAtBat->unk3864C == 0) {
-        gAtBat->unk3864C = 4;
+    if (((AtBatState *)gAtBat)->sub.step == 0) {
+        ((AtBatState *)gAtBat)->sub.step = 4;
         CpuSub_SetUpTeam(1);
         CpuSub_PickFielders();
     }
-    if (gAtBat->unk3864C == 4) {
+    if (((AtBatState *)gAtBat)->sub.step == 4) {
         ret = CpuSub_OrderFielders();
     }
     if (ret == 0) {
-        gAtBat->unk3864C = 0;
+        ((AtBatState *)gAtBat)->sub.step = 0;
     }
 }
 
@@ -617,8 +618,8 @@ void CpuSub_UpdateWarmUps(s32 arg0) {
     u8 *outer;
     u8 *p;
     u8 *game;
-    if (gAtBat->unk3864C == 0) {
-        gAtBat->unk3864C = 5;
+    if (((AtBatState *)gAtBat)->sub.step == 0) {
+        ((AtBatState *)gAtBat)->sub.step = 5;
         CpuSub_SetUpTeam(arg0);
         CpuSub_PickWarmUps();
     }
@@ -626,20 +627,20 @@ void CpuSub_UpdateWarmUps(s32 arg0) {
     if ((u32)*(outer - 0x79B4) == 5) {
         if (*(outer - 0x79B3) == 0) {
             game = ((u8 *)gMatch);
-            p = *(u8 **)(game + 0x19EF0);
+            p = ((MatchState *)game)->teams[0];
         } else {
             game = ((u8 *)gMatch);
-            p = *(u8 **)(game + 0x19EF4);
+            p = ((MatchState *)game)->teams[1];
         }
-        while (game[0x4E] == 0) {
-            p[0x801] = *(outer - 0x79B1);
-            p[0x802] = *(outer - 0x79B0);
+        while (((MatchState *)game)->cpuSubKind == 0) {
+            ((MatchTeam *)p)->warmUps[0] = *(outer - 0x79B1);
+            ((MatchTeam *)p)->warmUps[1] = *(outer - 0x79B0);
             break;
         }
         ret = gMatch->cpuSubKind != 0;
     }
     if (ret == 0) {
-        gAtBat->unk3864C = 0;
+        ((AtBatState *)gAtBat)->sub.step = 0;
     }
 }
 
@@ -655,33 +656,33 @@ s32 CpuSub_OrderPinchHitter(void) {
     u32 index;
     u32 target;
     u32 swap;
-    theirs = ((Unk23B248Side *)outer->unk38750)->entries;
+    theirs = ((Unk23B248Side *)((AtBatState *)outer)->sub.team)->entries;
     own = outer->unk38651;
 
     while ((game = ((u8 *)gMatch))[0x4E] == 0) {
-        target = game[0x19F08];
+        target = ((MatchState *)game)->batter.player;
         p = theirs;
         swap = 0x28;
         index = 0x28;
         for (i = 0; i < 40; p++, i++) {
-            if (target == p->unk1) {
+            if (target == ((LineupRow *)p)->player) {
                 index = i;
             }
         }
-        wanted = own[index].unk1;
+        wanted = ((LineupRow *)own)[index].player;
         if (target == wanted) {
             break;
         }
         for (i = 0; i < 40; theirs++, i++) {
-            if (wanted == theirs->unk1) {
+            if (wanted == ((LineupRow *)theirs)->player) {
                 swap = i;
                 break;
             }
         }
-        game[0x4F] = swap;
-        gMatch->unk50 = index;
+        ((MatchState *)game)->subPlace = swap;
+        gMatch->subPlayer = index;
         gMatch->cpuSubKind = 2;
-        gMatch->unk51 = 1;
+        gMatch->subOrdered = 1;
         break;
     }
     return gMatch->cpuSubKind != 0;
@@ -704,7 +705,7 @@ s32 CpuSub_OrderPinchRunner(void) {
     u32 i;
     u32 at;
     u32 n;
-    theirs = ((Unk23B248Side *)outer->unk38750)->entries;
+    theirs = ((Unk23B248Side *)((AtBatState *)outer)->sub.team)->entries;
     own = outer->unk38651;
 
     for (n = 1, offset = 0x18; n <= 3; n++, offset += 0x18) {
@@ -718,25 +719,25 @@ s32 CpuSub_OrderPinchRunner(void) {
             }
             p = theirs;
             for (i = 0; i < 40; i++, p++) {
-                if (target == p->unk1) {
+                if (target == ((LineupRow *)p)->player) {
                     index = i;
                 }
             }
-            wanted = own[index].unk1;
+            wanted = ((LineupRow *)own)[index].player;
             if (target == wanted) {
                 break;
             }
             p = theirs;
             for (j = 0; j < 40; j++, p++) {
-                if (wanted == p->unk1) {
+                if (wanted == ((LineupRow *)p)->player) {
                     swap = j;
                     break;
                 }
             }
-            game[0x4F] = swap;
-            gMatch->unk50 = n;
+            ((MatchState *)game)->subPlace = swap;
+            gMatch->subPlayer = n;
             gMatch->cpuSubKind = 3;
-            gMatch->unk51 = 1;
+            gMatch->subOrdered = 1;
             break;
         }
     }
@@ -754,9 +755,9 @@ s32 CpuSub_OrderPitcher(void) {
     u32 n;
     u32 i;
     Unk2375Outer *outer = gAtBat;
-    Unk23B248Side *side = (Unk23B248Side *)&outer->pad0[0x3864A];
+    Unk23B248Side *side = (Unk23B248Side *)((AtBatState *)outer)->batterUp;
     Unk236EEntry *theirs;
-    theirs = ((Unk23B248Side *)outer->unk38750)->entries;
+    theirs = ((Unk23B248Side *)((AtBatState *)outer)->sub.team)->entries;
     own = side->entries;
 
     for (n = 1; n <= 9; n++) {
@@ -766,7 +767,7 @@ s32 CpuSub_OrderPitcher(void) {
             swap = 0x28;
             index = 0x28;
             for (i = 0; i < 40; q++, i++, p++) {
-                if (n == p->unk2) {
+                if (n == ((LineupRow *)p)->position) {
                     index = i;
                 }
                 if (n == q->unk2) {
@@ -776,10 +777,10 @@ s32 CpuSub_OrderPitcher(void) {
             if (index == swap) {
                 break;
             }
-            game[0x4F] = swap;
-            gMatch->unk50 = index;
+            ((MatchState *)game)->subPlace = swap;
+            gMatch->subPlayer = index;
             gMatch->cpuSubKind = 5;
-            gMatch->unk51 = 1;
+            gMatch->subOrdered = 1;
             break;
         }
     }
@@ -803,21 +804,21 @@ s32 CpuSub_OrderPitcher(void) {
                 }
             }
             wanted = own[from].unk1;
-            current = theirs[from].unk1;
+            current = ((LineupRow *)theirs)[from].player;
             if (current == wanted) {
                 break;
             }
             for (k = 0; k < 40; k++, theirs++) {
-                if (wanted == theirs->unk1) {
+                if (wanted == ((LineupRow *)theirs)->player) {
                     to = k;
                     break;
                 }
             }
-            (*(u8 **)(match + 0x19EF4))[0x887] = side->unk4;
-            gMatch->unk4F = to;
-            gMatch->unk50 = from;
+            ((MatchTeam *)((MatchState *)match)->teams[1])->unk887 = side->unk4;
+            gMatch->subPlace = to;
+            gMatch->subPlayer = from;
             gMatch->cpuSubKind = 1;
-            gMatch->unk51 = 1;
+            gMatch->subOrdered = 1;
             break;
         }
     }
@@ -842,10 +843,10 @@ s32 CpuSub_OrderFielders(void) {
     u32 swap;
     u32 i;
     Unk2375Outer *outer = gAtBat;
-    Unk23B248Side *side = (Unk23B248Side *)&outer->pad0[0x3864A];
+    Unk23B248Side *side = (Unk23B248Side *)((AtBatState *)outer)->batterUp;
     Unk236EEntry *theirs;
     Unk236EEntry *own;
-    theirs = ((Unk23B248Side *)outer->unk38750)->entries;
+    theirs = ((Unk23B248Side *)((AtBatState *)outer)->sub.team)->entries;
     own = side->entries;
 
     for (n = 2; n <= 9; n++) {
@@ -855,7 +856,7 @@ s32 CpuSub_OrderFielders(void) {
             swap = 0x28;
             index = 0x28;
             for (i = 0; i < 40; q++, i++, p++) {
-                if (n == p->unk2) {
+                if (n == ((LineupRow *)p)->position) {
                     index = i;
                 }
                 if (n == q->unk2) {
@@ -865,10 +866,10 @@ s32 CpuSub_OrderFielders(void) {
             if (index == swap) {
                 break;
             }
-            game[0x4F] = swap;
-            gMatch->unk50 = index;
+            ((MatchState *)game)->subPlace = swap;
+            gMatch->subPlayer = index;
             gMatch->cpuSubKind = 5;
-            gMatch->unk51 = 1;
+            gMatch->subOrdered = 1;
             break;
         }
     }
@@ -883,7 +884,7 @@ s32 CpuSub_OrderFielders(void) {
                 }
             }
             wanted = own[from].unk1;
-            current = theirs[from].unk1;
+            current = ((LineupRow *)theirs)[from].player;
             if (current == wanted) {
                 break;
             }
@@ -893,10 +894,10 @@ s32 CpuSub_OrderFielders(void) {
                     to = j;
                 }
             }
-            match[0x4F] = to;
-            gMatch->unk50 = from;
+            ((MatchState *)match)->subPlace = to;
+            gMatch->subPlayer = from;
             gMatch->cpuSubKind = 4;
-            gMatch->unk51 = 1;
+            gMatch->subOrdered = 1;
             break;
         }
     }

@@ -1,5 +1,7 @@
 /* SuccessBoostMenu and SuccessBoost. Code from 0x20F2C4 to 0x211CCC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/picture.h"
 #include "game/arrange/pitcher_role_menu.h"
@@ -252,8 +254,8 @@ u32 SuccessBoostMenu_IsOffered(u8 * p, s32 id) {
     }
     a = ((s32 (*)(s32))SuccessBoost_GetPitchSlot)(id);
     b = ((s32 (*)(s32))SuccessBoost_GetPitchType)(id);
-    c = (u8)Player_GetPitchType(p + 0x83C, (u8)(a + 1));
-    d = (u8)Player_GetPitchType(p + 0x83C, (u8)(a + 7));
+    c = (u8)Player_GetPitchType(&((SuccessBoostMenu *)p)->successState, (u8)(a + 1));
+    d = (u8)Player_GetPitchType(p + OFFSET_OF(SuccessBoostMenu, successState), (u8)(a + 7));
     if (id < 0x35) {
         if (id <= 0x32 && c <= 1) {
             return 0;
@@ -319,11 +321,11 @@ void SuccessBoostMenu_SortPages(u8 *p) {
 
     for (i = 0; i < 6; i++) {
         u8 *side = p + i;
-        side[0x1B8] = 0;
-        side[0x1BE] = 0;
+        side[OFFSET_OF(SuccessBoostMenu, unk1B8)] = 0;
+        side[OFFSET_OF(SuccessBoostMenu, unk1BE)] = 0;
         SuccessBoostMenu_SortPage(p, i);
     }
-    p[0x74] = saved;
+    ((SuccessBoostMenu *)p)->unk74 = saved;
 }
 
 /* Sorts a page putting first what can be bought now. */
@@ -338,11 +340,11 @@ void SuccessBoostMenu_SortPage(u8 *p, s32 side) {
     countBase = p + side;
     entry = block;
 
-    p[0x74] = side;
+    ((SuccessBoostMenu *)p)->unk74 = side;
     ((SuccessBoostMenu *)p)->unk81C = 0;
     ((SuccessBoostMenu *)p)->unk820 = 0;
     ((SuccessBoostMenu *)p)->unk824 = 0;
-    for (i = 0; i < *(s8 *)(countBase + 0x816); i++, entry++) {
+    for (i = 0; i < *(s8 *)(countBase + OFFSET_OF(SuccessBoostMenu, unk816)); i++, entry++) {
         s32 slot = SuccessBoostMenu_TakeNextSorted(p, side, index);
         if (slot < 0) {
             index++;
@@ -366,10 +368,10 @@ s32 SuccessBoostMenu_TakeNextSorted(u8 *arg0, s32 side, s32 mode) {
     countBase = p + side;
     entry = p + side * 0x58;
     for (selectionMode = mode, i = 0, bit = 1; i < (s8)countBase[0x816]; entry++, i++) {
-        u8 id = entry[0x1E6];
+        u8 id = entry[OFFSET_OF(SuccessBoostMenu, unk1E6)];
         u32 *word;
         u32 mask = bit << (i % 32);
-        word = (u32 *)(p + 0x81C) + i / 32;
+        word = (u32 *)(p + OFFSET_OF(SuccessBoostMenu, unk81C)) + i / 32;
 
         if ((mask & *word) == 0) {
             s32 eligible = selectionMode;
@@ -524,9 +526,9 @@ extern "C" s32 SuccessBoost_CalcMissing(void *arg0) {
     s32 i;
     s32 r;
     f32 k = 1.0f;
-    if (((B8 *)&lbl_1_bss_BA58[0x139])->d) {
+    if (((B8 *)&((SuccessState *)lbl_1_bss_BA58)->flags139)->d) {
         k -= 0.1f;
-    } else if (((B8 *)&lbl_1_bss_BA58[0x139])->c) {
+    } else if (((B8 *)&((SuccessState *)lbl_1_bss_BA58)->flags139)->c) {
         k += 0.1f;
     }
     for (i = 0; i < 5; i++) {
@@ -1474,92 +1476,92 @@ void SuccessBoostMenu_ApplyAbility(void *arg0) {
     u8 *e;
     s32 s;
     s32 v;
-    s = ((s32 (*)(void *, s32))SuccessBoostMenu_GetAbility)(p, *(s8 *)(p + 0x1C4));
+    s = ((s32 (*)(void *, s32))SuccessBoostMenu_GetAbility)(p, ((SuccessBoostMenu *)p)->unk1C4);
     switch (s) {
     case 0:
         break;
     case 1:
         {
-            u8 c = ((s32 (*)(void *))Player_GetTrajectory)(p + 0x83C);
-            Player_SetTrajectory(p + 0x83C, c + 1);
+            u8 c = ((s32 (*)(void *))Player_GetTrajectory)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetTrajectory(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 2:
         {
-            u8 c = ((s32 (*)(void *))Player_GetContact)(p + 0x83C);
-            Player_SetContact(p + 0x83C, c + 1);
+            u8 c = ((s32 (*)(void *))Player_GetContact)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetContact(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 3:
         {
-            u8 c = ((s32 (*)(void *))Player_GetPower)(p + 0x83C);
-            Player_SetPower(p + 0x83C, c + 1);
+            u8 c = ((s32 (*)(void *))Player_GetPower)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetPower(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 4:
         {
-            u8 c = ((s32 (*)(void *))Player_GetRunSpeed)(p + 0x83C);
-            Player_SetRunSpeed(p + 0x83C, c + 1);
+            u8 c = ((s32 (*)(void *))Player_GetRunSpeed)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetRunSpeed(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 5:
         {
-            u8 c = ((s32 (*)(void *))Player_GetArmStrength)(p + 0x83C);
-            Player_SetArmStrength(p + 0x83C, c + 1);
+            u8 c = ((s32 (*)(void *))Player_GetArmStrength)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetArmStrength(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 6:
         {
-            u8 c = ((s32 (*)(void *))Player_GetFielding)(p + 0x83C);
-            Player_SetFielding(p + 0x83C, c + 1);
+            u8 c = ((s32 (*)(void *))Player_GetFielding)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetFielding(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 7:
         {
-            u8 c = ((s32 (*)(void *))Player_GetErrorResistance)(p + 0x83C);
-            Player_SetErrorResistance(p + 0x83C, c + 1);
+            u8 c = ((s32 (*)(void *))Player_GetErrorResistance)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetErrorResistance(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 8:
         {
-            s8 c = ((s32 (*)(void *))Player_GetClutchTrait)(p + 0x83C);
-            Player_SetClutchTrait(p + 0x83C, c + 1);
+            s8 c = ((s32 (*)(void *))Player_GetClutchTrait)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetClutchTrait(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 9:
-        v = (s8)Player_GetVersusLeftyTrait(p + 0x83C);
+        v = (s8)Player_GetVersusLeftyTrait(&((SuccessBoostMenu *)p)->successState);
         if (v < 2) {
-            Player_SetVersusLeftyTrait(p + 0x83C, v + 1);
+            Player_SetVersusLeftyTrait(p + OFFSET_OF(SuccessBoostMenu, successState), v + 1);
         }
         break;
     case 10:
         {
-            s8 c = ((s32 (*)(void *))Player_GetStealingTrait)(p + 0x83C);
-            Player_SetStealingTrait(p + 0x83C, c + 1);
+            s8 c = ((s32 (*)(void *))Player_GetStealingTrait)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetStealingTrait(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 11:
         {
-            s8 c = ((s32 (*)(void *))Player_GetBaseRunningTrait)(p + 0x83C);
-            Player_SetBaseRunningTrait(p + 0x83C, c + 1);
+            s8 c = ((s32 (*)(void *))Player_GetBaseRunningTrait)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetBaseRunningTrait(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 12:
         {
-            s8 c = ((s32 (*)(void *))Player_GetThrowingTrait)(p + 0x83C);
-            Player_SetThrowingTrait(p + 0x83C, c + 1);
+            s8 c = ((s32 (*)(void *))Player_GetThrowingTrait)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetThrowingTrait(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 13:
         {
-            s8 c = ((s32 (*)(void *))Player_GetConsistencyTrait)(p + 0x83C);
-            Player_SetConsistencyTrait(p + 0x83C, c + 1);
+            s8 c = ((s32 (*)(void *))Player_GetConsistencyTrait)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetConsistencyTrait(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 14:
         {
-            s8 c = ((s32 (*)(void *))Player_GetInjuryTrait)(p + 0x83C);
-            Player_SetInjuryTrait(p + 0x83C, c + 1);
+            s8 c = ((s32 (*)(void *))Player_GetInjuryTrait)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetInjuryTrait(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 15:
@@ -1585,12 +1587,12 @@ void SuccessBoostMenu_ApplyAbility(void *arg0) {
     case 37:
     case 38:
         e = gSuccessBoostTable + (s - 1) * 0x1C;
-        SuccessParam_SetAbilityOf((s32)lbl_1_bss_E854, (s32)(p + 0x83C), *(u16 *)(e + 0xC), *(s8 *)(e + 0xE));
+        SuccessParam_SetAbilityOf((s32)lbl_1_bss_E854, (s32)&((SuccessBoostMenu *)p)->successState, *(u16 *)(e + 0xC), *(s8 *)(e + 0xE));
         break;
     case 29:
     case 36:
         e = gSuccessBoostTable + (s - 1) * 0x1C;
-        SuccessParam_SetAbilityOf((s32)lbl_1_bss_E854, (s32)(p + 0x83C), *(u16 *)(e + 0xC), 0);
+        SuccessParam_SetAbilityOf((s32)lbl_1_bss_E854, (s32)&((SuccessBoostMenu *)p)->successState, *(u16 *)(e + 0xC), 0);
         break;
     case 39:
         SuccessBoostMenu_LearnPosition(p, 2);
@@ -1617,18 +1619,18 @@ void SuccessBoostMenu_ApplyAbility(void *arg0) {
         SuccessBoostMenu_LearnPosition(p, 9);
         break;
     case 47:
-        SuccessParam_AddTopSpeedMph(lbl_1_bss_E854, p + 0x83C, 1);
+        SuccessParam_AddTopSpeedMph(lbl_1_bss_E854, &((SuccessBoostMenu *)p)->successState, 1);
         break;
     case 48:
         {
-            u8 c = ((s32 (*)(void *))Player_GetControl)(p + 0x83C);
-            Player_SetControl(p + 0x83C, c + 1);
+            u8 c = ((s32 (*)(void *))Player_GetControl)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetControl(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 49:
         {
-            u8 c = ((s32 (*)(void *))Player_GetStamina)(p + 0x83C);
-            Player_SetStamina(p + 0x83C, c + 1);
+            u8 c = ((s32 (*)(void *))Player_GetStamina)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetStamina(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 50:
@@ -1731,50 +1733,50 @@ void SuccessBoostMenu_ApplyAbility(void *arg0) {
         break;
     case 124:
         {
-            s8 c = ((s32 (*)(void *))Player_GetAfterHitTrait)(p + 0x83C);
-            Player_SetAfterHitTrait(p + 0x83C, c + 1);
+            s8 c = ((s32 (*)(void *))Player_GetAfterHitTrait)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetAfterHitTrait(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 125:
         {
-            s8 c = ((s32 (*)(void *))Player_GetPinchPitchingTrait)(p + 0x83C);
-            Player_SetPinchPitchingTrait(p + 0x83C, c + 1);
+            s8 c = ((s32 (*)(void *))Player_GetPinchPitchingTrait)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetPinchPitchingTrait(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 126:
         {
-            s8 c = ((s32 (*)(void *))Player_GetVersusLeftyBatterTrait)(p + 0x83C);
-            Player_SetVersusLeftyBatterTrait(p + 0x83C, c + 1);
+            s8 c = ((s32 (*)(void *))Player_GetVersusLeftyBatterTrait)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetVersusLeftyBatterTrait(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 127:
         {
-            s8 c = ((s32 (*)(void *))Player_GetFastballLifeTrait)(p + 0x83C);
-            Player_SetFastballLifeTrait(p + 0x83C, c + 1);
+            s8 c = ((s32 (*)(void *))Player_GetFastballLifeTrait)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetFastballLifeTrait(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 128:
         {
-            s8 c = ((s32 (*)(void *))Player_GetBreakingSpinTrait)(p + 0x83C);
-            Player_SetBreakingSpinTrait(p + 0x83C, c + 1);
+            s8 c = ((s32 (*)(void *))Player_GetBreakingSpinTrait)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetBreakingSpinTrait(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 129:
         {
-            s8 c = ((s32 (*)(void *))Player_GetQuickReleaseTrait)(p + 0x83C);
-            Player_SetQuickReleaseTrait(p + 0x83C, c + 1);
+            s8 c = ((s32 (*)(void *))Player_GetQuickReleaseTrait)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetQuickReleaseTrait(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 130:
         {
-            s8 c = ((s32 (*)(void *))Player_GetPitcherConsistencyTrait)(p + 0x83C);
-            Player_SetPitcherConsistencyTrait(p + 0x83C, c + 1);
+            s8 c = ((s32 (*)(void *))Player_GetPitcherConsistencyTrait)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetPitcherConsistencyTrait(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 131:
         {
-            s8 c = ((s32 (*)(void *))Player_GetRecoveryTrait)(p + 0x83C);
-            Player_SetRecoveryTrait(p + 0x83C, c + 1);
+            s8 c = ((s32 (*)(void *))Player_GetRecoveryTrait)(&((SuccessBoostMenu *)p)->successState);
+            Player_SetRecoveryTrait(p + OFFSET_OF(SuccessBoostMenu, successState), c + 1);
         }
         break;
     case 132:
@@ -1785,7 +1787,7 @@ void SuccessBoostMenu_ApplyAbility(void *arg0) {
     case 137:
     case 138:
         e = gSuccessBoostTable + (s - 1) * 0x1C;
-        SuccessParam_SetAbilityOf((s32)lbl_1_bss_E854, (s32)(p + 0x83C), *(u16 *)(e + 0xC), *(s8 *)(e + 0xE));
+        SuccessParam_SetAbilityOf((s32)lbl_1_bss_E854, (s32)&((SuccessBoostMenu *)p)->successState, *(u16 *)(e + 0xC), *(s8 *)(e + 0xE));
         break;
     case 139:
     case 140:
@@ -1793,7 +1795,7 @@ void SuccessBoostMenu_ApplyAbility(void *arg0) {
     case 142:
     case 143:
         e = gSuccessBoostTable + (s - 1) * 0x1C;
-        SuccessParam_SetAbilityOf((s32)lbl_1_bss_E854, (s32)(p + 0x83C), *(u16 *)(e + 0xC), 0);
+        SuccessParam_SetAbilityOf((s32)lbl_1_bss_E854, (s32)&((SuccessBoostMenu *)p)->successState, *(u16 *)(e + 0xC), 0);
         break;
     case 144:
     case 145:
@@ -1817,7 +1819,7 @@ void SuccessBoostMenu_ApplyAbility(void *arg0) {
     case 171:
     case 172:
         e = gSuccessBoostTable + (s - 1) * 0x1C;
-        SuccessParam_SetAbilityOf((s32)lbl_1_bss_E854, (s32)(p + 0x83C), *(u16 *)(e + 0xC), *(s8 *)(e + 0xE));
+        SuccessParam_SetAbilityOf((s32)lbl_1_bss_E854, (s32)&((SuccessBoostMenu *)p)->successState, *(u16 *)(e + 0xC), *(s8 *)(e + 0xE));
         break;
     case 161:
     case 162:
@@ -1827,14 +1829,14 @@ void SuccessBoostMenu_ApplyAbility(void *arg0) {
     case 166:
     case 167:
     case 168:
-        Player_SetPitcherRole(p + 0x83C, (void *)(u8)(s - 0x2D));
+        Player_SetPitcherRole(&((SuccessBoostMenu *)p)->successState, (void *)(u8)(s - 0x2D));
         break;
     }
 }
 
 /* Teaches the trial player another position a little. */
 void SuccessBoostMenu_LearnPosition(u8 *arg0, s32 arg1) {
-    Player_SetAptitude(arg0 + 0x83C, (u8)arg1, 5);
+    Player_SetAptitude(&((SuccessBoostMenu *)arg0)->successState, (u8)arg1, 5);
 }
 
 extern s8 lbl_1_bss_B983;
@@ -1843,8 +1845,8 @@ void SuccessBoostMenu_RaisePitch(u8 *arg0, s32 slot, s32 id) {
     s32 limit;
     s32 count;
     u8 value = SuccessBoost_GetPitchType(id);
-    Player_SetPitchType(arg0 + 0x83C, (u8)slot, value);
-    count = Player_GetPitchLevel(arg0 + 0x83C, (u8)slot);
+    Player_SetPitchType(&((SuccessBoostMenu *)arg0)->successState, (u8)slot, value);
+    count = Player_GetPitchLevel(arg0 + OFFSET_OF(SuccessBoostMenu, successState), (u8)slot);
     if (slot == 7 && count > 3) {
         count = 3;
     }
@@ -1854,7 +1856,7 @@ void SuccessBoostMenu_RaisePitch(u8 *arg0, s32 slot, s32 id) {
             limit = 3;
         }
         if (count < limit) {
-            Player_SetPitchLevel(arg0 + 0x83C, (u8)slot, (u8)(count + 1));
+            Player_SetPitchLevel(arg0 + OFFSET_OF(SuccessBoostMenu, successState), (u8)slot, (u8)(count + 1));
         }
     }
     SuccessBoostMenu_FillPages(arg0);

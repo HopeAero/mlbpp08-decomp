@@ -1,5 +1,6 @@
 /* GrowthRowGroup, GrowthRowList and GrowthRow. Code from 0x68D55C to 0x68E9E8 of ovl_main. */
 #include "common.h"
+#include "game/season/growth_row_group_data.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -286,32 +287,32 @@ void *GrowthRowGroup_New(void *arg0) {
     u8 *obj = Memory_New(0x230);
     if (obj != 0) {
         Pane_Create(obj);
-        *(void **)obj = ((u8 *)lbl_1_data_15E960);
-        *(s32 *)(obj + 0xDC) = 0;
-        *(void **)(obj + 0x1FC) = ((u8 *)lbl_1_data_15E99C);
-        *(void **)(obj + 0xE0) = ((u8 *)lbl_1_data_15E9B4);
-        *(s32 *)(obj + 0xE4) = 0;
-        *(s32 *)(obj + 0xE8) = 1;
-        *(s32 *)(obj + 0xEC) = 0;
-        *(void **)(obj + 0xF0) = ((u8 *)lbl_1_data_15E9C0);
-        *(void **)(obj + 0xF8) = obj + 0xF0;
-        *(void **)(obj + 0xF4) = obj + 0xF0;
-        ((f32 *)(obj + 0x200))[0] = ((f32 *)(obj + 0x200))[1] = ((f32 *)(obj + 0x200))[2] = 0.0f;
-        ((f32 *)(obj + 0x200))[3] = 1.0f;
-        ((f32 *)(obj + 0x210))[0] = ((f32 *)(obj + 0x210))[1] = ((f32 *)(obj + 0x210))[2] = 0.0f;
-        ((f32 *)(obj + 0x210))[3] = 1.0f;
-        *(s32 *)(obj + 0x220) = 0;
+        ((GrowthRowGroup *)obj)->vtable = ((u8 *)lbl_1_data_15E960);
+        ((GrowthRowGroup *)obj)->unkDC = 0;
+        ((GrowthRowGroup *)obj)->unk1FC = ((u8 *)lbl_1_data_15E99C);
+        *(void * *)((GrowthRowGroup *)obj)->objE0 = ((u8 *)lbl_1_data_15E9B4);
+        ((GrowthRowGroup *)obj)->unkE4 = 0;
+        ((GrowthRowGroup *)obj)->unkE8 = 1;
+        ((GrowthRowGroup *)obj)->unkEC = 0;
+        ((GrowthRowGroup *)obj)->unkF0 = ((u8 *)lbl_1_data_15E9C0);
+        ((GrowthRowGroup *)obj)->unkF8 = (u8 *)&((GrowthRowGroup *)obj)->unkF0;
+        ((GrowthRowGroup *)obj)->unkF4 = (u8 *)&((GrowthRowGroup *)obj)->unkF0;
+        ((GrowthRowGroup *)obj)->unk200[0] = ((GrowthRowGroup *)obj)->unk200[1] = ((GrowthRowGroup *)obj)->unk200[2] = 0.0f;
+        ((GrowthRowGroup *)obj)->unk200[3] = 1.0f;
+        ((GrowthRowGroup *)obj)->unk210[0] = ((GrowthRowGroup *)obj)->unk210[1] = ((GrowthRowGroup *)obj)->unk210[2] = 0.0f;
+        ((GrowthRowGroup *)obj)->unk210[3] = 1.0f;
+        ((GrowthRowGroup *)obj)->unk220 = 0;
     }
     if (obj != 0) {
         Screen_AttachNode(obj, arg0);
         origin[0] = origin[1] = origin[2] = 0.0f;
         origin[3] = 1.0f;
-        Layout_LoadPoint(obj + 0x210, FILE_season_grow, corners_68D748[0]);
+        Layout_LoadPoint((u8 *)((GrowthRowGroup *)obj)->unk210, FILE_season_grow, corners_68D748[0]);
         SeasonLayout_GetPictureSpanByPair(pos, FILE_season_grow, corners_68D748);
-        ((f32 *)(obj + 0x200))[0] = pos[0];
-        ((f32 *)(obj + 0x200))[1] = pos[1];
-        ((f32 *)(obj + 0x200))[2] = pos[2];
-        ((f32 *)(obj + 0x200))[3] = pos[3];
+        ((GrowthRowGroup *)obj)->unk200[0] = pos[0];
+        ((GrowthRowGroup *)obj)->unk200[1] = pos[1];
+        ((GrowthRowGroup *)obj)->unk200[2] = pos[2];
+        ((GrowthRowGroup *)obj)->unk200[3] = pos[3];
     }
     return obj;
 }
@@ -708,7 +709,7 @@ extern "C" void GrowthRowGroup_AddGradeRow(void *arg0, s32 kind, s32 first, s32 
 #pragma cplusplus reset
 
 s32 GrowthRowGroup_GetRowCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xE4);
+    return ((GrowthRowGroup *)arg0)->unkE4;
 }
 
 #pragma cplusplus on

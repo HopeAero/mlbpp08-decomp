@@ -1,5 +1,8 @@
 /* SkipDaysMenu, Draft and SeasonCelebrationScreen. Code from 0x5DF5A0 to 0x5E10F4 of ovl_main. */
 #include "common.h"
+#include "game/roster/block_list.h"
+#include "game/roster/offset_of.h"
+#include "game/season/draft_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -43,7 +46,8 @@
 
 /* Season Celebration Screen: 0x2BA0 bytes. */
 typedef struct SeasonCelebrationScreen {
-    u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ s32 seasonCelebration;
     u8 pad2B9C[0x4];
 } SeasonCelebrationScreen;
@@ -969,7 +973,8 @@ Unk5DD540_vec state151BEC = { 0, -1, (s32)SkipDaysMenu_StepWaitWindowClosed };
 Unk5DD540_vec state151BF8 = { 0, -1, (s32)SkipDaysMenu_StepNextMessage };
 Unk5DD540_vec state151C04 = { 0, -1, (s32)SkipDaysMenu_StepCheckStop };
 typedef struct SkipDaysMenu {
-    /* 0000 */ u8 pad0[0x2BA4];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2BA0];
     /* 2BA4 */ void *unk2BA4;
     /* 2BA8 */ s32 unk2BA8;
     /* 2BAC */ void *unk2BAC;
@@ -989,7 +994,7 @@ void *SkipDaysMenu_Create(void *arg0) {
     u8 *p = arg0;
     extern void *lbl_1_data_151C68[];
     SeasonScreen_Create(p);
-    *(void **)p = ((u32 *)lbl_1_data_151C68);
+    ((SkipDaysMenu *)p)->vtable = ((u32 *)lbl_1_data_151C68);
     *(Unk5DD540_vec *)(p + 0x2B98) = state151B80;
     *(s32 *)((u8 *)&((SkipDaysMenu *)p)->unk2BA4) = 0;
     ((SkipDaysMenu *)p)->unk2BA8 = 0;
@@ -1292,10 +1297,10 @@ void SkipDaysMenu_StepNextMessage(u8 *arg0) {
     if (IntList_IsEmpty(((SkipDaysMenu *)arg0)->obj2BBC)) {
         *(Unk5DD540_vec *)(arg0 + 0x2B98) = state151BC8;
     } else {
-        IntList_Last(it, arg0 + 0x2BBC);
+        IntList_Last(it, (u8 *)&((SkipDaysMenu *)arg0)->vtable + OFFSET_OF(SkipDaysMenu, obj2BBC));
         SkipMessageWindow_SetText((u8 *)(*(s32 *)((u8 *)&((SkipDaysMenu *)arg0)->unk2BB8)), *IntListIter_Get(it));
         Window_StartOpening((void *)(*(s32 *)((u8 *)&((SkipDaysMenu *)arg0)->unk2BB8)));
-        IntList_PopBack(arg0 + 0x2BBC);
+        IntList_PopBack(arg0 + OFFSET_OF(SkipDaysMenu, obj2BBC));
         *(Unk5DD540_vec *)(arg0 + 0x2B98) = state151BD4;
     }
 }
@@ -1354,16 +1359,16 @@ Unk5DD540_vec lbl_1_data_151C40 = { 0, -1, (s32)SkipDaysMenu_StepFinish };
 Unk5DD540_vec lbl_1_data_151C4C = { 0, -1, (s32)SkipDaysMenu_StepFinish };
 Unk5DD540_vec lbl_1_data_151C58 = { 0, -1, (s32)SkipDaysMenu_StepBegin };
 extern "C" void SkipDaysMenu_StepCheckStop(u8 *self) {
-    self[0x2CE5] = 0;
+    ((SkipDaysMenu *)self)->unk2CE5 = 0;
     if (((s32 (*)(s32, s32, u32))Season_IsInPeriod)((s32)Season_GetCalendar(), 1, Season_GetToday()) != 0) {
         SkipDaysMenu_FillStandings(self);
     }
     if (fn_1_62DA9C(Season_GetSkipTarget()) != 0) {
         *(Unk5DD540_vec *)(self + 0x2B98) = lbl_1_data_151C10;
-    } else if (SkipTarget_IsPassed(Season_GetSkipTarget()) != 0 || self[0x2CE6] != 0) {
+    } else if (SkipTarget_IsPassed(Season_GetSkipTarget()) != 0 || ((SkipDaysMenu *)self)->unk2CE6 != 0) {
         *(Unk5DD540_vec *)(self + 0x2B98) = lbl_1_data_151C1C;
     } else if (((s32 (*)(s32, s32, u32))Season_IsInPeriod)((s32)Season_GetCalendar(), 0xE, Season_GetToday()) != 0) {
-        self[0x2CE7] = 1;
+        ((SkipDaysMenu *)self)->unk2CE7 = 1;
         *(Unk5DD540_vec *)(self + 0x2B98) = lbl_1_data_151C28;
     } else if (((Cls5E00F0 *)self)->q104() != 0) {
         *(Unk5DD540_vec *)(self + 0x2B98) = lbl_1_data_151C34;
@@ -1427,8 +1432,8 @@ int IntList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = self->unk18;
-    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    (*(void **)&((ListBlock *)node)->prev) = self->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((IntList *)self)->obj10;
     *(void **)((char *)self->unk18 + 4) = node;
     self->unk18 = node;
     self->unk8 += 1;
@@ -1440,8 +1445,8 @@ int IntList_AddBlock(void *arg0) {
 #pragma dont_inline on
 void *SeasonCelebrationScreen_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_151DA0);
-    *(s32 *)((u8 *)arg0 + 0x2B98) = 0;
+    ((SeasonCelebrationScreen *)arg0)->vtable = ((u8 *)lbl_1_data_151DA0);
+    ((SeasonCelebrationScreen *)arg0)->seasonCelebration = 0;
     return arg0;
 }
 
@@ -1478,7 +1483,7 @@ extern "C" void SeasonCelebrationScreen_Build(Obj5E0628 *arg0) {
     fn_1_16070(arg0->vfD0(), 0);
     fn_1_CC7C8(arg0->vfD0(), 0);
     SeasonScreen_Build(arg0);
-    *(void **)((u8 *)arg0 + 0x2B98) = SeasonCelebration_New(arg0);
+    *(void * *)&((SeasonCelebrationScreen *)arg0)->seasonCelebration = SeasonCelebration_New(arg0);
     SeasonCelebration_StepLoadPark();
 }
 
@@ -1500,22 +1505,22 @@ extern "C" void SeasonCelebrationScreen_Update(SeasonCelebrationScreen *self) {
 
 void *Draft_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_151ECC);
+    ((Draft *)arg0)->vtable = ((u8 *)lbl_1_data_151ECC);
     *(Unk5DD540_vec *)((u8 *)arg0 + 0x38) = (*(Unk5DD540_vec *)lbl_1_data_151E90);
-    PlayerRanking_Create((s32)((u8 *)arg0 + 0x44));
-    PlayerRanking_Create((s32)((u8 *)arg0 + 0x1B20));
-    *(s32 *)((u8 *)arg0 + 0x35FC) = 0;
-    *((u8 *)arg0 + 0x3600) = 0;
-    *((u8 *)arg0 + 0x3601) = 0;
-    *((u8 *)arg0 + 0x3602) = 0;
+    PlayerRanking_Create((s32)(((Draft *)arg0)->obj44));
+    PlayerRanking_Create((s32)(((Draft *)arg0)->obj1B20));
+    *(s32 *)&((Draft *)arg0)->unk35FC = 0;
+    *(((Draft *)arg0)->obj3600) = 0;
+    *(((Draft *)arg0)->obj3601) = 0;
+    *(((Draft *)arg0)->obj3602) = 0;
     return arg0;
 }
 
 void *Draft_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         gDraft[0] = 0;
-        PlayerRanking_Destroy((u8 *)arg0 + 0x1B20, -1);
-        PlayerRanking_Destroy((u8 *)arg0 + 0x44, -1);
+        PlayerRanking_Destroy(((Draft *)arg0)->obj1B20, -1);
+        PlayerRanking_Destroy(((Draft *)arg0)->obj44, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1546,9 +1551,9 @@ void* Draft_Get(void) { return gDraft[0]; }
 extern "C" void Draft_Release(u8 *arg0) {
     PlayerGenerator_Free(arg0);
     RosterPlan_DestroyShared();
-    if (*(Obj5E0898 **)(arg0 + 0x35FC) != 0) {
-        delete *(Obj5E0898 **)(arg0 + 0x35FC);
-        *(Obj5E0898 **)(arg0 + 0x35FC) = 0;
+    if (((Obj5E0898 *)((Draft *)arg0)->unk35FC) != 0) {
+        delete *(Obj5E0898 **)&((Draft *)arg0)->unk35FC;
+        ((Obj5E0898 *)((Draft *)arg0)->unk35FC) = 0;
     }
 }
 #pragma cplusplus reset
@@ -1561,7 +1566,7 @@ void Draft_Kill(void) {
 }
 
 void Draft_Prepare(void *arg0) {
-    *(void **)((u8 *)arg0 + 0x35FC) = Draft_CreateBoard(arg0);
+    ((void *)((Draft *)arg0)->unk35FC) = Draft_CreateBoard(arg0);
     PlayerGenerator_New(arg0, 1);
     RosterPlan_CreateShared();
 }
@@ -1572,7 +1577,7 @@ extern s32 PlayerGenerator_IsReady(void *);
 extern void *lbl_1_data_151E9C[];
 extern void *lbl_1_data_151EA8[];
 s32 Draft_GetBoard(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x35FC);
+    return *(s32 *)&((Draft *)arg0)->unk35FC;
 }
 
 #pragma cplusplus on
@@ -1580,16 +1585,16 @@ extern "C" void Draft_Update(Obj6928D8 *self) { (self->*self->m38)(); }
 #pragma cplusplus reset
 
 void Draft_StepIdle(void *arg0) {
-    *((u8 *)arg0 + 0x3602) = 0;
+    *(((Draft *)arg0)->obj3602) = 0;
 }
 
 /* Makes this year's prospects when the draft begins, if the option is on. */
 void Draft_Start(void *arg0) {
     if (PlayerGenerator_IsReady(PlayerGenerator_Get()) != 0) {
-        *((u8 *)arg0 + 0x3600) = 1;
-        Draft_CreateProspects(*(void **)((u8 *)arg0 + 0x35FC), Season_GetYearIndex());
+        *(((Draft *)arg0)->obj3600) = 1;
+        Draft_CreateProspects(((void *)((Draft *)arg0)->unk35FC), Season_GetYearIndex());
         Draft_SplitProspects(arg0);
-        if (*((u8 *)arg0 + 0x3601) != 0) {
+        if (*(((Draft *)arg0)->obj3601) != 0) {
             *(Unk5DD540_vec *)((u8 *)arg0 + 0x38) = (*(Unk5DD540_vec *)lbl_1_data_151E9C);
         } else {
             *(Unk5DD540_vec *)((u8 *)arg0 + 0x38) = (*(Unk5DD540_vec *)lbl_1_data_151EA8);
@@ -1602,30 +1607,30 @@ extern void *lbl_1_data_151EB4[];
 /* Runs the whole draft without showing it: every team picks in turn until it is over. */
 void Draft_RunAutomatic(u8 *arg0) {
     s32 n = Season_CountTeams();
-    while (Draft_IsOver(*(u8 **)(arg0 + 0x35fc)) == 0) {
+    while (Draft_IsOver(((Draft *)arg0)->unk35FC) == 0) {
         s32 *p;
         s32 i;
-        Draft_ResetPickInRound(*(u8 **)(arg0 + 0x35fc));
+        Draft_ResetPickInRound(((Draft *)arg0)->unk35FC);
         p = Draft_GetOrder();
         for (i = 0; i < n; p++, i++) {
             s32 v = *p;
             RosterPlan_LoadTeam(RosterPlan_GetShared(), (void *)v, 0);
-            { s32 r = Draft_PickForTeam(arg0, v); Draft_CommitPick(*(u8 **)(arg0 + 0x35fc), r, v); }
+            { s32 r = Draft_PickForTeam(arg0, v); Draft_CommitPick(((Draft *)arg0)->unk35FC, r, v); }
         }
-        Draft_NextRound(*(u8 **)(arg0 + 0x35fc));
+        Draft_NextRound(((Draft *)arg0)->unk35FC);
     }
     *(fn_1_1B812C_vec *)(arg0 + 0x38) = (*(fn_1_1B812C_vec *)lbl_1_data_151EB4);
 }
 void Draft_Begin(u8 *arg0, s32 arg1) {
-    arg0[0x3601] = arg1;
-    arg0[0x3600] = 0;
-    arg0[0x3602] = 1;
+    ((Draft *)arg0)->obj3601[0] = arg1;
+    ((Draft *)arg0)->obj3600[0] = 0;
+    ((Draft *)arg0)->obj3602[0] = 1;
     *(Vec12_5E0B14 *)(arg0 + 0x38) = *(Vec12_5E0B14 *)((u8 *)lbl_1_data_151EC0);
 }
 
-s32 Draft_AreProspectsReady(u8 *arg0) { return arg0[0x3600]; }
+s32 Draft_AreProspectsReady(u8 *arg0) { return ((Draft *)arg0)->obj3600[0]; }
 
-s32 Draft_IsBusy(u8 *arg0) { return arg0[0x3602]; }
+s32 Draft_IsBusy(u8 *arg0) { return ((Draft *)arg0)->obj3602[0]; }
 
 /* Splits the prospects into pitchers and the rest, for the machine to choose from. */
 void Draft_SplitProspects(void *arg0) {
@@ -1639,7 +1644,7 @@ void Draft_SplitProspects(void *arg0) {
     NumberMap_Create(b);
     i = 0;
     do {
-        v = *(u16 *)Draft_GetProspect(*(u8 **)((u8 *)arg0 + 0x35FC), i);
+        v = *(u16 *)Draft_GetProspect(((Draft *)arg0)->unk35FC, i);
         if (PlayerTable_IsFielder((void *)(u32)v) != 0) {
             NumberMap_Insert(outA, a, &v, &v);
         } else {
@@ -1647,8 +1652,8 @@ void Draft_SplitProspects(void *arg0) {
         }
         i++;
     } while (i < 0x46);
-    PlayerSearch_SetCandidates((u8 *)arg0 + 0x44, a, 0, 1);
-    PlayerSearch_SetCandidates((u8 *)arg0 + 0x1B20, b, 0, 1);
+    PlayerSearch_SetCandidates(((Draft *)arg0)->obj44, a, 0, 1);
+    PlayerSearch_SetCandidates(((Draft *)arg0)->obj1B20, b, 0, 1);
     NumberMap_Destroy(b, -1);
     NumberMap_Destroy(a, -1);
 }
@@ -1674,32 +1679,32 @@ extern "C" s32 Draft_PickForTeam(u8 *self, s32 unused) {
     }
     if (mode == 1) {
         flag = 1;
-        id = RosterPlan_FilterNeededFielders(team, self + 0x44);
+        id = RosterPlan_FilterNeededFielders(team, ((Draft *)self)->obj44);
     } else {
-        id = RosterPlan_FilterNeededPitchers(team, self + 0x1B20);
+        id = RosterPlan_FilterNeededPitchers(team, ((Draft *)self)->obj1B20);
     }
     if (fn_1_5E0F18(self, flag)) id = 0x21;
-    id = Draft_PickTopByKey(self, mode == 1 ? (VObj5E0E98 *)(self + 0x44) : (VObj5E0E98 *)(self + 0x1B20), id);
+    id = Draft_PickTopByKey(self, mode == 1 ? (VObj5E0E98 *)((Draft *)self)->obj44 : (VObj5E0E98 *)((Draft *)self)->obj1B20, id);
     if ((u16)id == 0) {
         if (mode == 1) {
-            ((V5E0C34 *)(self + 0x44))->vf0C();
-            PlayerSearch_SetPositionFilter(self + 0x44, 0xB);
+            ((V5E0C34 *)(self + OFFSET_OF(Draft, obj44)))->vf0C();
+            PlayerSearch_SetPositionFilter(((Draft *)self)->obj44, 0xB);
             id = 0x19;
             if (fn_1_5E0F18(self, 1)) id = 0x21;
-            id = Draft_PickTopByKey(self, (VObj5E0E98 *)(self + 0x44), id);
+            id = Draft_PickTopByKey(self, (VObj5E0E98 *)((u8 *)&((Draft *)self)->vtable + OFFSET_OF(Draft, obj44)), id);
         }
         if ((u16)id == 0 && (s32)RosterPlan_GetFielderCount(team) < 0x1E) {
-                ((V5E0C34 *)(self + 0x1B20))->vf0C();
+                ((V5E0C34 *)(self + OFFSET_OF(Draft, obj1B20)))->vf0C();
                 id = 0x19;
                 if (fn_1_5E0F18(self, 0)) id = 0x21;
-                id = Draft_PickTopByKey(self, (VObj5E0E98 *)(self + 0x1B20), id);
+                id = Draft_PickTopByKey(self, (VObj5E0E98 *)((Draft *)self)->obj1B20, id);
         }
         if ((u16)id == 0 && mode == 2 && RosterPlan_GetPitcherCount(team) < 0x26) {
-            ((V5E0C34 *)(self + 0x44))->vf0C();
-            PlayerSearch_SetPositionFilter(self + 0x44, 0xB);
+            ((V5E0C34 *)(self + OFFSET_OF(Draft, obj44)))->vf0C();
+            PlayerSearch_SetPositionFilter(((Draft *)self)->obj44, 0xB);
             mode = 0x19;
             if (fn_1_5E0F18(self, 0)) mode = 0x21;
-            id = Draft_PickTopByKey(self, (VObj5E0E98 *)(self + 0x44), mode);
+            id = Draft_PickTopByKey(self, (VObj5E0E98 *)((u8 *)&((Draft *)self)->vtable + OFFSET_OF(Draft, obj44)), mode);
         }
     }
     if ((u16)id != 0) ((void (*)(u8 *, u16))Draft_RemoveProspect)(self, id);
@@ -1711,7 +1716,7 @@ extern "C" s32 Draft_PickForTeam(u8 *self, s32 unused) {
 
 extern void *lbl_1_data_151EE8[];
 void *RosterPlan_GetFielderCount(void *arg0) {
-    return *(void **)((u8 *)arg0 + 0x8C);
+    return *(void **)&((RosterPlan *)arg0)->unk8C;
 }
 
 s32 RosterPlan_GetPitcherCount(void *arg0) {
@@ -1721,9 +1726,9 @@ s32 RosterPlan_GetPitcherCount(void *arg0) {
 /* Takes a chosen prospect off the machine's lists. */
 void Draft_RemoveProspect(u8 *arg0, s16 arg1) {
     if (PlayerTable_IsFielder((void *)arg1)) {
-        PlayerSearch_RemoveCandidate(arg0 + 0x44, arg1);
+        PlayerSearch_RemoveCandidate(((Draft *)arg0)->obj44, arg1);
     } else {
-        PlayerSearch_RemoveCandidate(arg0 + 0x1B20, arg1);
+        PlayerSearch_RemoveCandidate(((Draft *)arg0)->obj1B20, arg1);
     }
 }
 
@@ -1770,13 +1775,13 @@ extern "C" s32 fn_1_5E0F18(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 /* Prepares an empty draft: no prospects, no picks, first round. */
 void *Draft_InitBoard(u8 *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_151EE8);
-    *(s32 *)(arg0 + 0x2BC) = 0;
-    *(s32 *)(arg0 + 0x2C0) = 0;
-    *(s32 *)(arg0 + 0x2C8) = 0;
-    memset(arg0 + 0xC, 0, 0x230);
-    memset(arg0 + 0x23C, 0, 0x80);
-    memset(arg0 + 0x2C4, 0, 4);
+    ((Draft *)arg0)->vtable = ((u8 *)lbl_1_data_151EE8);
+    ((Draft *)arg0)->unk2BC = 0;
+    ((Draft *)arg0)->unk2C0 = 0;
+    ((Draft *)arg0)->unk2C8 = 0;
+    memset(((Draft *)arg0)->objC, 0, 0x230);
+    memset((u8 *)((Draft *)arg0)->unk23C, 0, 0x80);
+    memset((u8 *)((Draft *)arg0)->unk2C4, 0, 4);
     Draft_ClearBoard(arg0);
     return arg0;
 }

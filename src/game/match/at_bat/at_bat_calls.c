@@ -35,9 +35,12 @@
 #include "game/stadium/ballpark.h"
 #include "game/match/announcer.h"
 #include "game/sound/commentary_task.h"
-typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
-typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
-typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
+#include "game/match/game_state.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/celebration_data.h"
+typedef struct PitchRecord0 { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord0;
+typedef struct PitchLog0 { PitchRecord0 rec[300]; s32 count; } PitchLog0;
+typedef struct PitchView { u8 pad[0x4FE0]; PitchLog0 log[2]; } PitchView;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
 extern u8 Player_GetOwnPitchType(void *);
@@ -48,8 +51,8 @@ extern u8 Player_GetPitchType(void *, u8);
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     return a && b;
 }
 
@@ -84,7 +87,7 @@ struct BatVec { f32 x, y, z, w; } __attribute__((aligned(16)));
 typedef struct BatVec BatVec;
 typedef struct { f32 x, y, z, w; } Vec16 __attribute__((aligned(16)));
 typedef struct { u8 pad0[0x30]; BatVec stick[5]; u8 pad80[0xF0]; } TeamInput;
-typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 swungInZone, takenInZone, swungOutside, takenOutside, firstPitchSwings; } SwingStats;
+typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 swungInZone, takenInZone, swungOutside, takenOutside, firstPitchSwings; } SwingStats0;
 typedef struct { u8 player; u8 pad1[0x17]; } BaseRunner;
 typedef struct {
     u8 pad0[0x37568];
@@ -221,7 +224,7 @@ typedef struct {
     u8 lastPitcherPlayer;
     u8 x37CD1;
     u8 pad37CD2[0x7F2];
-    SwingStats swingStats[2];
+    SwingStats0 swingStats[2];
 } PlayState;
 typedef struct {
     u8 x0;
@@ -273,11 +276,11 @@ typedef struct {
     u8* pitcher;
     u8 pad19FA4[0x8];
     s32 pitcherRecord;
-} GameState;
+} MatchView0;
 #define playState (*(PlayState **)gAtBat)
 /* The part of the play state the pitch aim uses: cursor, frames left and spread. */
 #define pitchAim (*(PitchAim **)gAtBat)
-#define gameState (*(GameState **)&((u8 *)gMatch))
+#define gameState (*(MatchView0 **)&((u8 *)gMatch))
 
 /* Cursor steps for the eight directions of the stick: normal swing and full swing. */
 
@@ -296,11 +299,11 @@ static inline s32 bat_input(void) {
     s32 r;
     if (gameState->cpuBats != 0) {
         r = 1;
-    } else if (playState->cursorMode == 1) {
+    } else if (((AtBatState *)playState)->batterInput == 1) {
         r = 2;
     } else {
         r = 1;
-        if (playState->cursorMode == 2) {
+        if (((AtBatState *)playState)->batterInput == 2) {
             r = 3;
         }
     }
@@ -333,9 +336,9 @@ static inline s32 bat_input(void) {
 /* Ready stance while the pitch is on its way: swing, show bunt or keep moving the cursor. */
 
 static inline s32 count_foul(void) {
-    playState->swingMarks = 2;
-    playState->zone = 0;
-    playState->cursorColor = 0;
+    ((AtBatState *)playState)->swingMarks = 2;
+    ((AtBatState *)playState)->zone = 0;
+    ((AtBatState *)playState)->cursorColor = 0;
     Sound_PlayForBatter(0x2002);
     gameState->strikes++;
     return 1;
@@ -422,7 +425,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (gMatch->teams[1])[0x885] = 1;
+        ((MatchTeam *)gMatch->teams[1])->newPitcher = 1;
     }
 }
 
@@ -497,7 +500,7 @@ static inline BOOL throwsStrike(s32 speed) {
 
 #pragma dont_inline reset
 
-static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
+static inline u8 Get3756D(void) { return ((AtBatState *)gAtBat[0])->timer; }
 
 #pragma optimize_for_size on
 
@@ -562,14 +565,14 @@ extern u8 Player_GetPitchType(void *, u8);
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
     if (gMatch->strikes == 2 && gMatch->balls == 3 && gMatch->outs == 2) {
-        if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
-            *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
+        if (((AtBatState *)((s32 *)gAtBat)[0])->runner[0] == 1) {
+            ((AtBatState *)((s32 *)gAtBat)[0])->runner[0] = 2;
             Runner_OrderSteal(1);
-            if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37771) == 1) {
-                *(u8 *)(((s32 *)gAtBat)[0] + 0x37771) = 2;
+            if (((AtBatState *)((s32 *)gAtBat)[0])->runner[1] == 1) {
+                ((AtBatState *)((s32 *)gAtBat)[0])->runner[1] = 2;
                 Runner_OrderSteal(2);
-                if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37772) == 1) {
-                    *(u8 *)(((s32 *)gAtBat)[0] + 0x37772) = 2;
+                if (((AtBatState *)((s32 *)gAtBat)[0])->runner[2] == 1) {
+                    ((AtBatState *)((s32 *)gAtBat)[0])->runner[2] = 2;
                     Runner_OrderSteal(3);
                 }
             }
@@ -671,7 +674,7 @@ extern "C" s8 Pitch_IsTakenStrike(void) {
     f32 minX = Pitch_GetZoneLeft();
     f32 maxX = Pitch_GetZoneRight();
     AtBat733D90 *atBat = AT_BAT;
-    bool out = (atBat->pitchFlags & 1) || (bool)(atBat->ballX < minX) || (bool)(maxX < atBat->ballX) || (bool)(atBat->ballY < 4.3173904f) || (bool)(16.21739f < atBat->ballY);
+    bool out = (((AtBatState *)atBat)->pitchFlags & 1) || (bool)(((AtBatState *)atBat)->ballX < minX) || (bool)(maxX < ((AtBatState *)atBat)->ballX) || (bool)(((AtBatState *)atBat)->ballY < 4.3173904f) || (bool)(16.21739f < ((AtBatState *)atBat)->ballY);
     return !out;
 }
 #pragma ppc_iro_level reset
@@ -698,7 +701,7 @@ void AtBat_AddBall(void)
   extern void CommentaryTask_CallBall(s32);
   unsigned short new_var;
   gMatch->balls++;
-  (*((u16 *) ((*((u8 **) (((u8 *)gMatch) + 0x19FAC))) + 6)))++;
+  (((PitchingLine *)gMatch->fielder[0].record)->balls)++;
   if (SuccessMatch_IsChallenge() == 0)
   {
     u8 n = gMatch->balls;
@@ -762,27 +765,27 @@ u8 Catcher_RollMissedPitch(void) {
     f32 centerDist;
     f32 aimDist;
 
-    if (GAME->tricky == 0) {
+    if (((MatchState *)GAME)->errors == 0) {
         return 0;
     }
     if (Match_IsFullMatch() == 0) {
         return 0;
     }
-    if (AT_BAT->intentionalBall != 0) {
+    if (((AtBatState *)AT_BAT)->intentionalBall != 0) {
         return 0;
     }
-    if (Bases_CountOccupied() == 0 || (GAME->strikes >= 2 && AT_BAT->swingMarks != 0)) {
+    if (Bases_CountOccupied() == 0 || (((MatchState *)GAME)->strikes >= 2 && ((AtBatState *)AT_BAT)->swingMarks != 0)) {
         return 0;
     }
     chance = 0;
-    if (AT_BAT->pitchFlags & 2) {
+    if (((AtBatState *)AT_BAT)->pitchFlags & 2) {
         chance = 50;
     }
-    if (AT_BAT->pitchFlags & 0x11) {
+    if (((AtBatState *)AT_BAT)->pitchFlags & 0x11) {
         chance += 30;
     }
-    skill = 15 - Player_GetFielding(GAME->catcher);
-    kind = Player_GetPositionFit(GAME->catcher, 2);
+    skill = 15 - Player_GetFielding(((void *)((MatchState *)GAME)->fielder[1].who));
+    kind = Player_GetPositionFit(((void *)((MatchState *)GAME)->fielder[1].who), 2);
     if (kind == 0) {
         chance += skill * 3;
         chance -= 10;
@@ -793,22 +796,22 @@ u8 Catcher_RollMissedPitch(void) {
         chance += skill;
         chance += 50;
     }
-    if (GAME->flags & 0x4000) {
+    if (((MatchState *)GAME)->flags & 0x4000) {
         chance += skill * 3;
     }
-    swingDist = Math_GetPointDistance(AT_BAT->aimX, AT_BAT->aimY, AT_BAT->catchX, AT_BAT->catchY);
+    swingDist = Math_GetPointDistance(((AtBatState *)AT_BAT)->aimX, ((AtBatState *)AT_BAT)->aimY, ((AtBatState *)AT_BAT)->catchX, ((AtBatState *)AT_BAT)->catchY);
     chance += Math_ClampFloat(0.0f, 5.0f * swingDist, 100.0f);
-    centerDist = Math_GetPointDistance(0.0f, 10.26739f, AT_BAT->ballX, AT_BAT->ballY);
+    centerDist = Math_GetPointDistance(0.0f, 10.26739f, ((AtBatState *)AT_BAT)->ballX, ((AtBatState *)AT_BAT)->ballY);
     chance += Math_ClampFloat(0.0f, 2.0f * centerDist, 30.0f);
-    aimDist = Math_GetPointDistance(AT_BAT->aimX, AT_BAT->aimY, AT_BAT->ballX, AT_BAT->ballY);
+    aimDist = Math_GetPointDistance(((AtBatState *)AT_BAT)->aimX, ((AtBatState *)AT_BAT)->aimY, ((AtBatState *)AT_BAT)->ballX, ((AtBatState *)AT_BAT)->ballY);
     chance += Math_ClampFloat(0.0f, 2.0f * aimDist, 30.0f);
     if (Rand_Range(1000) < chance) {
         if (centerDist < 5.5f) {
-            GAME->outcome = 6;
+            ((MatchState *)GAME)->play = 6;
         } else if (swingDist < 4.0f) {
-            GAME->outcome = 6;
+            ((MatchState *)GAME)->play = 6;
         } else {
-            GAME->outcome = 3;
+            ((MatchState *)GAME)->play = 3;
         }
         Input_StartRumble(50, 3, 5, Defense_GetPadPort());
         return 1;
@@ -822,26 +825,26 @@ u8 Catcher_RollMissedPitch(void) {
 void AtBat_CallPitch(void) {
     f32 minX = Pitch_GetZoneLeft();
     f32 maxX = Pitch_GetZoneRight();
-    f32 x = AT_BAT->ballX;
-    f32 y = AT_BAT->ballY;
+    f32 x = ((AtBatState *)AT_BAT)->ballX;
+    f32 y = ((AtBatState *)AT_BAT)->ballY;
 
     Bat_MarkOffer();
     if (x > maxX || x < minX || y > 16.21739f || y < 4.3173904f) {
-        if (AT_BAT->swingMarks != 0) {
-            if (Catcher_RollMissedPitch() != 0 && GAME->strikes == 2 && (AT_BAT->swingMarks & 1) && (GAME->outs == 2 || AT_BAT->firstBase == 0)) {
-                if (GAME->outcome == 3) {
-                    GAME->outcome = 5;
+        if (((AtBatState *)AT_BAT)->swingMarks != 0) {
+            if (Catcher_RollMissedPitch() != 0 && ((MatchState *)GAME)->strikes == 2 && (((AtBatState *)AT_BAT)->swingMarks & 1) && (((MatchState *)GAME)->outs == 2 || ((AtBatState *)AT_BAT)->runner[0] == 0)) {
+                if (((MatchState *)GAME)->play == 3) {
+                    ((MatchState *)GAME)->play = 5;
                 } else {
-                    GAME->outcome = 7;
+                    ((MatchState *)GAME)->play = 7;
                 }
                 Ball_KeepStart();
                 return;
             }
             if (Bases_CountOccupied() == 0) {
-                GAME->outcome = 0;
-            } else if (GAME->outcome != 0) {
-                if (GAME->strikes == 2 && GAME->outs == 2) {
-                    GAME->outcome = 0;
+                ((MatchState *)GAME)->play = 0;
+            } else if (((MatchState *)GAME)->play != 0) {
+                if (((MatchState *)GAME)->strikes == 2 && ((MatchState *)GAME)->outs == 2) {
+                    ((MatchState *)GAME)->play = 0;
                 } else {
                     Ball_KeepStart();
                 }
@@ -850,44 +853,44 @@ void AtBat_CallPitch(void) {
             return;
         }
         if (x > 1.5f + maxX || x < minX - 1.5f || y > 17.71739f || y < 2.8173904f) {
-            AT_BAT->zone = 2;
+            ((AtBatState *)AT_BAT)->zone = 2;
         } else if (x > 0.5f + maxX || x < minX - 0.5f || y > 16.71739f || y < 3.8173904f) {
-            AT_BAT->zone = 0;
+            ((AtBatState *)AT_BAT)->zone = 0;
         } else {
-            AT_BAT->zone = 3;
+            ((AtBatState *)AT_BAT)->zone = 3;
         }
         if (Catcher_RollMissedPitch() != 0 && Bases_CountOccupied() > 0) {
             AtBat_AddBall();
             Ball_KeepStart();
             return;
         }
-        GAME->outcome = 0;
+        ((MatchState *)GAME)->play = 0;
         AtBat_AddBall();
         return;
     }
-    if (Player_GetPositionFit(GAME->catcher, 2) == 2 && Bases_CountOccupied() != 0) {
-        s32 odds = (s8)Player_GetFielding(GAME->catcher);
+    if (Player_GetPositionFit(((void *)((MatchState *)GAME)->fielder[1].who), 2) == 2 && Bases_CountOccupied() != 0) {
+        s32 odds = (s8)Player_GetFielding(((void *)((MatchState *)GAME)->fielder[1].who));
         if (odds < 3) {
             odds = 3;
         }
         if (Rand_Range(odds) == 0) {
-            if (GAME->strikes == 2 && (GAME->outs == 2 || AT_BAT->firstBase == 0)) {
-                if (GAME->outcome == 3) {
-                    GAME->outcome = 5;
+            if (((MatchState *)GAME)->strikes == 2 && (((MatchState *)GAME)->outs == 2 || ((AtBatState *)AT_BAT)->runner[0] == 0)) {
+                if (((MatchState *)GAME)->play == 3) {
+                    ((MatchState *)GAME)->play = 5;
                 } else {
-                    GAME->outcome = 7;
+                    ((MatchState *)GAME)->play = 7;
                 }
             } else {
-                GAME->outcome = 6;
+                ((MatchState *)GAME)->play = 6;
             }
             Ball_KeepStart();
         }
     }
     if (x > maxX - 0.6f || x < 0.6f + minX || y > 15.61739f || y < 4.9173903f) {
-        AT_BAT->zone = 1;
+        ((AtBatState *)AT_BAT)->zone = 1;
         SuccessMatch_CountCornerStrike();
     } else {
-        AT_BAT->zone = 0;
+        ((AtBatState *)AT_BAT)->zone = 0;
     }
     AtBat_AddStrike();
 }
@@ -897,29 +900,29 @@ extern u8 Bases_HasScoringRunner(void);
 /* whether the pitch hits the batter: feet, body or head */
 s32 AtBat_CheckHitByPitch(void) {
     s32 hit = 0;
-    if (AT_BAT->swingMarks == 0) {
-        if (AT_BAT->batterState == 8) {
-            AT_BAT->swingMarks = 4;
+    if (((AtBatState *)AT_BAT)->swingMarks == 0) {
+        if (((AtBatState *)AT_BAT)->batterState == 8) {
+            ((AtBatState *)AT_BAT)->swingMarks = 4;
         } else {
-            f32 dx = AT_BAT->ballX - AT_BAT->batterX;
-            f32 y = AT_BAT->ballY;
+            f32 dx = ((AtBatState *)AT_BAT)->ballX - ((AtBatState *)AT_BAT)->batterX;
+            f32 y = ((AtBatState *)AT_BAT)->ballY;
             if (dx > -6.0f && dx < 6.0f && y < 10.4f && y >= 6.2f) {
-                AT_BAT->swingMarks = 0x40;
+                ((AtBatState *)AT_BAT)->swingMarks = 0x40;
                 hit = 1;
             } else if (dx > -10.0f && dx < 10.0f && y < 6.2f && y >= 0.0f) {
-                AT_BAT->swingMarks = 0x80;
+                ((AtBatState *)AT_BAT)->swingMarks = 0x80;
                 hit = 1;
             } else if (dx > -8.5f && dx < 8.5f && y < 20.0f && y >= 10.4f) {
-                AT_BAT->swingMarks = 0x20;
+                ((AtBatState *)AT_BAT)->swingMarks = 0x20;
                 hit = 1;
             }
             if (hit != 0) {
-                AT_BAT->lastPitcherPlayer = AT_BAT->pitcherPlayer;
-                SuccessMatch_MarkOwnCharge((u8 *)&AT_BAT->lastPitcherRecord, 1);
-                AT_BAT->lastPitcherRecord = AT_BAT->pitcherRecord;
+                ((AtBatState *)AT_BAT)->charge[0].pitcher = ((AtBatState *)AT_BAT)->pitcherPlayer;
+                SuccessMatch_MarkOwnCharge((u8 *)&((AtBatState *)AT_BAT)->charge[0], 1);
+                *(s32 *)&((AtBatState *)AT_BAT)->charge[0].pitching = (s32)((AtBatState *)AT_BAT)->pitcherRecord;
                 Sound_PlayEffect(Engine_GetSound(), 0x2017);
-                GAME->strikes = 0;
-                GAME->balls = 0;
+                ((MatchState *)GAME)->strikes = 0;
+                ((MatchState *)GAME)->balls = 0;
                 if (AtBatScene_Get() != 0) {
                     AtBatScene_HideBall(AtBatScene_Get());
                     Bat_HideCursor(AtBatScene_Get());
@@ -930,7 +933,7 @@ s32 AtBat_CheckHitByPitch(void) {
                 AtBat_NotifyBatter((void *)0x15);
                 AtBat_NotifyUmpire((void *)3);
                 if (Match_CountsForStats() != 0) {
-                    if (GAME->bottom == 0) {
+                    if (((MatchState *)GAME)->bottom == 0) {
                         if (Bases_HasScoringRunner() == 0) {
                             Sound_PlayEffect(Engine_GetSound(), 0x20BA);
                         } else {
@@ -971,39 +974,39 @@ static const s8 s_calmBonus[8] = { 3, 1, -1, -2, -3, 0, 0, 0 };
 void Pitcher_CalcPressure(void *arg0) {
     s32 trouble;
     if (Match_IsPracticeMode() != 0) {
-        AT_BAT->pressure = 0;
+        ((AtBatState *)AT_BAT)->pressure = 0;
         return;
     }
     if (Match_GetBattingDeficit() > 6) {
-        AT_BAT->pressure = 0;
+        ((AtBatState *)AT_BAT)->pressure = 0;
     } else {
-        trouble = GAME->pitcherState->trouble;
-        trouble += s_calmBonus[Player_GetCatcherTrait(GAME->catcher)];
-        if (GAME->onSecond != 0xFF) {
+        trouble = ((MatchState *)GAME)->fielder[0].condition->pressure;
+        trouble += s_calmBonus[Player_GetCatcherTrait(((void *)((MatchState *)GAME)->fielder[1].who))];
+        if (((MatchState *)GAME)->runner[2].player != 0xFF) {
             trouble++;
         }
-        if (GAME->onThird != 0xFF) {
+        if (((MatchState *)GAME)->runner[3].player != 0xFF) {
             trouble++;
         }
-        if (GAME->outs < 2) {
-            trouble += 3 - GAME->outs;
+        if (((MatchState *)GAME)->outs < 2) {
+            trouble += 3 - ((MatchState *)GAME)->outs;
         }
-        if (fn_1_762E0(GAME->batter) == 6) {
+        if (fn_1_762E0(((void *)((MatchState *)GAME)->batter.who)) == 6) {
             trouble++;
         }
-        if (trouble >= 32 || GAME->pitcherState->warned != 0) {
-            GAME->pitcherState->warned = 1;
-            AT_BAT->pressure = 3;
+        if (trouble >= 32 || ((MatchState *)GAME)->fielder[0].condition->unk5 != 0) {
+            ((MatchState *)GAME)->fielder[0].condition->unk5 = 1;
+            ((AtBatState *)AT_BAT)->pressure = 3;
         } else if (trouble >= 24) {
-            AT_BAT->pressure = 2;
+            ((AtBatState *)AT_BAT)->pressure = 2;
         } else if (trouble >= 16) {
-            AT_BAT->pressure = 1;
+            ((AtBatState *)AT_BAT)->pressure = 1;
         } else {
-            AT_BAT->pressure = 0;
+            ((AtBatState *)AT_BAT)->pressure = 0;
         }
     }
-    if (fn_1_762E0(GAME->pitcher) == 5) {
-        AT_BAT->pressure = 0;
+    if (fn_1_762E0(((void *)((MatchState *)GAME)->fielder[0].who)) == 5) {
+        ((AtBatState *)AT_BAT)->pressure = 0;
     }
 }
 #pragma fp_contract off
@@ -1020,22 +1023,22 @@ void Pitcher_SpendStamina(void) {
         return;
     }
     cost = 2;
-    kind = AT_BAT->pitchKind;
+    kind = ((AtBatState *)AT_BAT)->pitchKind;
     if (kind == 1) {
-        cost += 0.5f + 3.0f * (1.0f - AT_BAT->timing);
+        cost += 0.5f + 3.0f * (1.0f - ((AtBatState *)AT_BAT)->timing);
     } else {
-        cost += 0.5f + 2.0f * (1.0f - AT_BAT->timing);
+        cost += 0.5f + 2.0f * (1.0f - ((AtBatState *)AT_BAT)->timing);
     }
-    cost += Pitch_GetStaminaCost(kind, Player_GetPitchLevel(GAME->pitcher, AT_BAT->pitchSlot));
+    cost += Pitch_GetStaminaCost(kind, Player_GetPitchLevel(((void *)((MatchState *)GAME)->fielder[0].who), ((AtBatState *)AT_BAT)->pitchSlot));
     if (kind != 1) {
-        cost += s_throwCost[Player_GetCatcherTrait(GAME->catcher)];
+        cost += s_throwCost[Player_GetCatcherTrait(((void *)((MatchState *)GAME)->fielder[1].who))];
     }
-    if (GAME->onSecond != 0xFF || GAME->onThird != 0xFF) {
+    if (((MatchState *)GAME)->runner[2].player != 0xFF || ((MatchState *)GAME)->runner[3].player != 0xFF) {
         cost++;
     }
-    if (AT_BAT->pressure == 2) {
+    if (((AtBatState *)AT_BAT)->pressure == 2) {
         cost = cost * 15 / 10;
-    } else if (AT_BAT->pressure == 3) {
+    } else if (((AtBatState *)AT_BAT)->pressure == 3) {
         cost = cost * 20 / 10;
     }
     if (Trait_IsPoorCloserActive() != 0) {
@@ -1044,7 +1047,7 @@ void Pitcher_SpendStamina(void) {
     if (Trait_IsPoorSetPositionActive() != 0) {
         cost++;
     }
-    if (Player_HasIntimidatingHitterTrait(GAME->batter) != 0) {
+    if (Player_HasIntimidatingHitterTrait(((void *)((MatchState *)GAME)->batter.who)) != 0) {
         cost++;
     }
     if (Trait_GetVersusLefty() > 0) {
@@ -1056,14 +1059,14 @@ void Pitcher_SpendStamina(void) {
     if (Trait_IsCarelessActive() == -1) {
         cost -= 2;
     }
-    if (fn_1_762E0(GAME->pitcher) == 3) {
+    if (fn_1_762E0(((void *)((MatchState *)GAME)->fielder[0].who)) == 3) {
         cost /= 2;
     }
-    if (fn_1_762E0(GAME->batter) == 7) {
+    if (fn_1_762E0(((void *)((MatchState *)GAME)->batter.who)) == 7) {
         cost *= 2;
     }
-    if (Player_GetOrigin(GAME->pitcher) != 8) {
-        GAME->pitcherState->stamina = GAME->pitcherState->stamina - cost;
+    if (Player_GetOrigin(((void *)((MatchState *)GAME)->fielder[0].who)) != 8) {
+        ((MatchState *)GAME)->fielder[0].condition->stamina = ((MatchState *)GAME)->fielder[0].condition->stamina - cost;
     }
 }
 #pragma fp_contract reset
@@ -1075,24 +1078,24 @@ extern s8 Trait_IsPoorPinchPitchingActive(void);
 /* strength of one of the pitcher's pitches, 0 to 8 */
 s32 Pitch_GetStrength(s32 slot) {
     s32 power;
-    switch (Player_GetPitchType(GAME->pitcher, slot)) {
+    switch (Player_GetPitchType(((void *)((MatchState *)GAME)->fielder[0].who), slot)) {
     case 0:
         power = 0;
         break;
     case 1:
-        if (AT_BAT->speed >= 134.0f) {
-            power = 1.0f + (AT_BAT->speed - 134.0f) / 4.0f;
+        if (((AtBatState *)AT_BAT)->topSpeed >= 134.0f) {
+            power = 1.0f + (((AtBatState *)AT_BAT)->topSpeed - 134.0f) / 4.0f;
         } else {
             power = 1;
         }
-        power += Player_GetPitchMixTrait(GAME->pitcher);
+        power += Player_GetPitchMixTrait(((void *)((MatchState *)GAME)->fielder[0].who));
         break;
     default:
         power = AT_BAT->power[slot];
         break;
     }
     if (power > 0) {
-        if (fn_1_762E0(GAME->batter) == 10) {
+        if (fn_1_762E0(((void *)((MatchState *)GAME)->batter.who)) == 10) {
             power--;
         }
         power += Trait_CalcStrongFinish();
@@ -1115,18 +1118,18 @@ void AtBat_LogPitch(u8 arg0) {
     if (gMatch->isReplay != 0) {
         return;
     }
-    (*(Hist735098 **)gAtBat)->last = arg0;
-    if ((*(Hist735098 **)gAtBat)->count > 0xE) {
-        (*(Hist735098 **)gAtBat)->log[14] = arg0;
+    ((AtBatState *)*(Hist735098 **)gAtBat)->lastCall = arg0;
+    if (((AtBatState *)*(Hist735098 **)gAtBat)->pitchCount > 0xE) {
+        ((AtBatState *)*(Hist735098 **)gAtBat)->calls[14] = arg0;
     } else {
-        (*(Hist735098 **)gAtBat)->log[(*(Hist735098 **)gAtBat)->count] = arg0;
+        (*(Hist735098 **)gAtBat)->log[((AtBatState *)*(Hist735098 **)gAtBat)->pitchCount] = arg0;
     }
 }
 
 /* Tells whether the pitch is the player's own one made from a straight ball. */
 u8 Pitch_IsCreatedFastball(void) {
     u8 result = 0;
-    if (((u8 *)gAtBat[0])[0x37711] == 0x1C && Player_GetOwnPitchType((void *)gMatch->fielder[0].who) == 1) {
+    if (((AtBatState *)gAtBat[0])->pitchKind == 0x1C && Player_GetOwnPitchType((void *)gMatch->fielder[0].who) == 1) {
         result = 1;
     }
     return result;
@@ -1172,9 +1175,9 @@ s32 Pitch_FindBestBreakingSlot(void) {
 /* Puts the batter to the right or left of the plate by the side he bats from. */
 void Batter_SetStandingSide(void) {
     if (gMatch->leftBatter == 0) {
-        *(f32 *)((u8 *)gAtBat[0] + 0x37674) = -22.742752f;
+        ((AtBatState *)gAtBat[0])->batterX = -22.742752f;
     } else {
-        *(f32 *)((u8 *)gAtBat[0] + 0x37674) = 22.742752f;
+        ((AtBatState *)gAtBat[0])->batterX = 22.742752f;
     }
 }
 
@@ -1185,61 +1188,61 @@ void Batter_PlaceInBox(void) {
     if (AtBatScene_Get() != 0) {
         AtBatScene_ShowBatter(AtBatScene_Get());
     }
-    *(f32 *)(((s32 *)gAtBat)[0] + 0x37694) = *(f32 *)(((s32 *)gAtBat)[0] + 0x37674);
-    *(f32 *)(((s32 *)gAtBat)[0] + 0x37698) = *(f32 *)(((s32 *)gAtBat)[0] + 0x37674);
-    *(u8 *)(((s32 *)gAtBat)[0] + 0x3768F) = 0;
-    *(u8 *)(((s32 *)gAtBat)[0] + 0x37690) = 0;
+    ((AtBatState *)((s32 *)gAtBat)[0])->restX = ((AtBatState *)((s32 *)gAtBat)[0])->batterX;
+    ((AtBatState *)((s32 *)gAtBat)[0])->lastX = ((AtBatState *)((s32 *)gAtBat)[0])->batterX;
+    ((AtBatState *)((s32 *)gAtBat)[0])->moveSide = 0;
+    ((AtBatState *)((s32 *)gAtBat)[0])->moveCount = 0;
 }
 /* small steps of the batter in the box */
 void Batter_UpdateSmallSteps(void) {
-    s32 moved = (AT_BAT->batterX - AT_BAT->lastX) / 0.1f;
-    if (GAME->leftHanded != 0) {
+    s32 moved = (((AtBatState *)AT_BAT)->batterX - ((AtBatState *)AT_BAT)->lastX) / 0.1f;
+    if (((MatchState *)GAME)->leftBatter != 0) {
         moved = -moved;
     }
-    switch (AT_BAT->moveSide) {
+    switch (((AtBatState *)AT_BAT)->moveSide) {
     case 0:
         if (moved > 2) {
             AtBat_NotifyBatter((void *)6);
-            AT_BAT->moveSide = 1;
+            ((AtBatState *)AT_BAT)->moveSide = 1;
         } else if (moved < -2) {
             AtBat_NotifyBatter((void *)6);
-            AT_BAT->moveSide = 2;
+            ((AtBatState *)AT_BAT)->moveSide = 2;
         } else {
-            AT_BAT->moveCount = 0;
+            ((AtBatState *)AT_BAT)->moveCount = 0;
         }
         break;
     case 1:
         if (moved < -2 || moved > 2) {
             AtBat_NotifyBatter((void *)6);
-            AT_BAT->moveCount = 0;
-        } else if (AT_BAT->moveCount > 6) {
-            AT_BAT->moveSide = 0;
-            AT_BAT->restX = AT_BAT->batterX;
+            ((AtBatState *)AT_BAT)->moveCount = 0;
+        } else if (((AtBatState *)AT_BAT)->moveCount > 6) {
+            ((AtBatState *)AT_BAT)->moveSide = 0;
+            ((AtBatState *)AT_BAT)->restX = ((AtBatState *)AT_BAT)->batterX;
             if (fn_1_735A4C() == 0) {
                 AtBat_NotifyBatter((void *)1);
             }
-            AT_BAT->moveCount = 0;
+            ((AtBatState *)AT_BAT)->moveCount = 0;
         } else {
-            AT_BAT->moveCount++;
+            ((AtBatState *)AT_BAT)->moveCount++;
         }
         break;
     default:
         if (moved < -2 || moved > 2) {
             AtBat_NotifyBatter((void *)6);
-            AT_BAT->moveCount = 0;
-        } else if (AT_BAT->moveCount > 6) {
-            AT_BAT->moveSide = 0;
-            AT_BAT->restX = AT_BAT->batterX;
+            ((AtBatState *)AT_BAT)->moveCount = 0;
+        } else if (((AtBatState *)AT_BAT)->moveCount > 6) {
+            ((AtBatState *)AT_BAT)->moveSide = 0;
+            ((AtBatState *)AT_BAT)->restX = ((AtBatState *)AT_BAT)->batterX;
             if (fn_1_735A4C() == 0) {
                 AtBat_NotifyBatter((void *)1);
             }
-            AT_BAT->moveCount = 0;
+            ((AtBatState *)AT_BAT)->moveCount = 0;
         } else {
-            AT_BAT->moveCount++;
+            ((AtBatState *)AT_BAT)->moveCount++;
         }
         break;
     }
-    AT_BAT->lastX = AT_BAT->batterX;
+    ((AtBatState *)AT_BAT)->lastX = ((AtBatState *)AT_BAT)->batterX;
 }
 
 /* Takes the batter and his cursor off the screen and turns the power swing off. */
@@ -1247,7 +1250,7 @@ void Batter_HideAtPlate(void) {
     if (AtBatScene_Get() != 0) {
         AtBatScene_HideBatter(AtBatScene_Get());
     }
-    *((u8 *)gAtBat[0] + 0x3767C) = 0;
+    ((AtBatState *)gAtBat[0])->powerSwing = 0;
 }
 
 /* Batting practice: puts batter, pitcher and fielders in their places. */
@@ -1258,7 +1261,7 @@ void BattingPractice_PlacePlayers(void) {
     if (AtBatScene_Get() != 0) {
         AtBatScene_RefreshBatterPanel(AtBatScene_Get());
     }
-    if ((s8)gGameState[0x13A] == 1 && Match_IsPracticeMode() != 0 && AtBatScene_Get() != 0) {
+    if ((s8)((GameState *)gGameState)->battingPracticeKind == 1 && Match_IsPracticeMode() != 0 && AtBatScene_Get() != 0) {
         AtBatScene_RefreshPitcherPanel(AtBatScene_Get());
     }
 }
@@ -1290,14 +1293,14 @@ u8 Batter_IsDodging(void) {
 /* Starts the movement of a swing at the pitch in the air. */
 void Batter_StartGameSwing(void) {
     M2C_UNK PlateGroup_NotifyBatter();
-    *((u8 *)gAtBat[0] + 0x375D4) = 9;
+    ((AtBatState *)gAtBat[0])->swingStep = 9;
     PlateGroup_NotifyBatter(AtBatScene_GetPlateGroup(AtBatScene_Get()), 2);
 }
 
 /* Starts the movement of a practice swing, before the pitch. */
 void Batter_StartPracticeSwing(void) {
     M2C_UNK PlateGroup_NotifyBatter();
-    *((u8 *)gAtBat[0] + 0x375D4) = 8;
+    ((AtBatState *)gAtBat[0])->swingStep = 8;
     PlateGroup_NotifyBatter(AtBatScene_GetPlateGroup(AtBatScene_Get()), 2);
 }
 
@@ -1338,11 +1341,11 @@ u8 Batter_IsBuntPullBackDone(void) {
     M2C_UNK Anim_IsMoverMotionOver();
     s32 v = BatterAnim_GetMotion(PlateGroup_GetBatterAnim(AtBatScene_GetPlateGroup(AtBatScene_Get())));
     u8 *p = (u8 *)gAtBat[0];
-    if (p[0x37686] == 6) {
+    if (((AtBatState *)p)->buntKind == 6) {
         if (v != 0x2B) {
             return 0;
         }
-    } else if (p[0x37689] == 1) {
+    } else if (((AtBatState *)p)->fakeBunt == 1) {
         if (v != 0x34) {
             return 0;
         }

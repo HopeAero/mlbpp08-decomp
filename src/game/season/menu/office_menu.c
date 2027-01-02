@@ -1,5 +1,8 @@
 /* OfficeMenu, OfficeActions and OfficeDivisionStandings. Code from 0x6561BC to 0x658024 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/office_calendar_action_icons_data.h"
+#include "game/season/ui/office_actions_data.h"
+#include "game/season/ui/office_division_standings_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -242,56 +245,23 @@ void *OfficeMenu_New(void *arg0) {
 extern MenuCallback lbl_1_data_158AE0[];
 extern s32 lbl_1_data_158AD8[];
 
-typedef struct OfficeMenu {
-    /* 0000 */ void *unk0;
-    /* 0004 */ u8 pad4[0x2B94];
-    /* 2B98 */ s32 unk2B98;
-    /* 2B9C */ u8 obj2B9C[0xC];
-    /* 2BA8 */ u32 unk2BA8;
-    /* 2BAC */ u32 unk2BAC;
-    /* 2BB0 */ s32 unk2BB0;
-    /* 2BB4 */ void *unk2BB4;
-    /* 2BB8 */ void *unk2BB8;
-    /* 2BBC */ void *unk2BBC;
-    /* 2BC0 */ void *unk2BC0;
-    /* 2BC4 */ void *unk2BC4;
-    /* 2BC8 */ void *unk2BC8;
-    /* 2BCC */ void *unk2BCC;
-    /* 2BD0 */ void *unk2BD0;
-    /* 2BD4 */ void *unk2BD4;
-    /* 2BD8 */ void *unk2BD8;
-    /* 2BDC */ s32 unk2BDC;
-    /* 2BE0 */ s32 unk2BE0;
-    /* 2BE4 */ s32 unk2BE4;
-    /* 2BE8 */ s32 unk2BE8;
-    /* 2BEC */ s32 unk2BEC;
-    /* 2BF0 */ u8 unk2BF0;
-    /* 2BF1 */ u8 pad2BF1[0x3];
-    /* 2BF4 */ s32 unk2BF4;
-    /* 2BF8 */ s32 unk2BF8;
-    /* 2BFC */ s32 unk2BFC;
-    /* 2C00 */ s32 unk2C00;
-    /* 2C04 */ s32 unk2C04;
-    /* 2C08 */ s32 unk2C08;
-    /* 2C0C */ s32 unk2C0C;
-    /* 2C10 */ s32 unk2C10;
-} OfficeMenu;
+#include "game/season/menu/office_menu_data.h"
 /* Prepares the Season office. */
 void *OfficeMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     ((OfficeMenu *)arg0)->unk0 = ((u8 *)lbl_1_data_158AE0);
-    M2C_FIELD(arg0, s32 *, 0x2BA8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BAC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BB4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BB8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BBC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BCC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD8) = 0;
+    *(s32 *)&((OfficeMenu *)arg0)->unk2BA8 = 0;
+    *(s32 *)&((OfficeMenu *)arg0)->unk2BAC = 0;
+    *(s32 *)&((OfficeMenu *)arg0)->unk2BB4 = 0;
+    *(s32 *)&((OfficeMenu *)arg0)->unk2BB8 = 0;
+    *(s32 *)&((OfficeMenu *)arg0)->unk2BBC = 0;
+    *(s32 *)&((OfficeMenu *)arg0)->unk2BC0 = 0;
+    *(s32 *)&((OfficeMenu *)arg0)->unk2BC4 = 0;
+    *(s32 *)&((OfficeMenu *)arg0)->unk2BC8 = 0;
+    *(s32 *)&((OfficeMenu *)arg0)->unk2BCC = 0;
+    *(s32 *)&((OfficeMenu *)arg0)->unk2BD0 = 0;
+    *(s32 *)&((OfficeMenu *)arg0)->unk2BD4 = 0;
+    *(s32 *)&((OfficeMenu *)arg0)->unk2BD8 = 0;
     ((OfficeMenu *)arg0)->unk2BDC = 0;
     ((OfficeMenu *)arg0)->unk2BE0 = 2;
     ((OfficeMenu *)arg0)->unk2BE4 = 3;
@@ -320,8 +290,8 @@ extern void SeasonSceneQueue_QueuePointsThenTarget(void *, void *);
 #pragma cplusplus on
 /* Leaves the office for the selected destination. */
 extern "C" void OfficeMenu_OpenQueuedOfficeDestination(VObj652B *arg0) {
-    void *r = OfficeMenu_ResolveOfficeDestination(arg0, M2C_FIELD(arg0, void **, 0x2BB0));
-    M2C_FIELD(arg0, void **, 0x2BB0) = r;
+    void *r = OfficeMenu_ResolveOfficeDestination(arg0, ((void *)((OfficeMenu *)arg0)->unk2BB0));
+    *(void * *)&((OfficeMenu *)arg0)->unk2BB0 = r;
     arg0->vfC0((int)r, 0);
     Screen_GoToNextScene(arg0);
 }
@@ -567,7 +537,7 @@ extern s32 Scene_AreFilesLoaded(void *);
 extern void fn_1_DA87C(void *, s32);
 extern void *OfficeStadiumPicture_GetTierFile(s32);
 
-void *OfficeActions_GetRootNode(u8 *arg0) { return NodeHolder_Get(arg0 + 0x368); }
+void *OfficeActions_GetRootNode(u8 *arg0) { return NodeHolder_Get(((OfficeActions *)arg0)->obj368); }
 
 u8 OfficeActions_IsSubmenuMoving(u8 *arg0) { return arg0[0x360]; }
 
@@ -652,11 +622,11 @@ void OfficeMenu_ShowSelectedPanel(void *self) {
 }
 
 s32 OfficeDivisionStandings_GetPanel(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xDC);
+    return ((s32)((OfficeDivisionStandings *)arg0)->unkDC);
 }
 
 s32 OfficeCalendarActionIcons_GetPanel(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xDC);
+    return ((s32)((OfficeCalendarActionIcons *)arg0)->unkDC);
 }
 
 /* Handles the first office confirmation and opens the follow-up prompt if needed. */
@@ -713,7 +683,7 @@ void *OfficeMenu_ResolveOfficeDestination(void *arg0, void *arg1) {
 void OfficeMenu_StartOfficePanelSlide(u8 *p) {
     void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
     s32 n = 1;
-    if (p[0x2BF0] != 0) n = 2;
+    if (((OfficeMenu *)p)->unk2BF0 != 0) n = 2;
     Screen_GetTransitions(p);
     SlideGroup_Reset();
     if (((OfficeMenu *)p)->unk2BC8 != 0) {
@@ -732,8 +702,8 @@ void OfficeMenu_StartOfficePanelSlide(u8 *p) {
         SlideGroup_Add(Screen_GetTransitions(p), ((OfficeMenu *)p)->unk2BD8);
         ((s32 (*)())SlideGroup_Start)(Screen_GetTransitions(p), ((OfficeMenu *)p)->unk2BD8, n, 3, 1, 5);
     }
-    OfficeBalloon_SetPictureSet(((OfficeMenu *)p)->unk2BBC, p[0x2BF0] != 0 ? 3 : 1);
-    TextWindow_SetVisible(((OfficeMenu *)p)->unk2BC0, p[0x2BF0] == 0);
+    OfficeBalloon_SetPictureSet(((OfficeMenu *)p)->unk2BBC, ((OfficeMenu *)p)->unk2BF0 != 0 ? 3 : 1);
+    TextWindow_SetVisible(((OfficeMenu *)p)->unk2BC0, ((OfficeMenu *)p)->unk2BF0 == 0);
     OfficeMenu_SetStep(p, 3);
 }
 
@@ -742,12 +712,12 @@ void OfficeMenu_StartOfficePanelSlide(u8 *p) {
 void OfficeMenu_FinishOfficePanelSlide(u8 *arg0) {
     SlideGroup_Update(Screen_GetTransitions(arg0));
     if (SlideGroup_IsOver(Screen_GetTransitions(arg0)) != 0) {
-        if (arg0[0x2BF0] != 0) {
+        if (((OfficeMenu *)arg0)->unk2BF0 != 0) {
             OfficeMenu_SetStep(arg0, 4);
-            arg0[0x2BF0] = 0;
+            ((OfficeMenu *)arg0)->unk2BF0 = 0;
         } else {
             OfficeMenu_SetStep(arg0, 1);
-            arg0[0x2BF0] = 1;
+            ((OfficeMenu *)arg0)->unk2BF0 = 1;
             *(u32 *)((u8 *)&((OfficeMenu *)arg0)->unk2BF4) = 0;
         }
     }

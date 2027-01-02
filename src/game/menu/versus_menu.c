@@ -1,5 +1,10 @@
 /* VersusMenu, Label and SaveScreen. Code from 0x758954 to 0x75CF34 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/label_data.h"
+#include "engine/2d/types.h"
+#include "game/match/game_state.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -31,12 +36,11 @@
 #include "engine/system/engine.h"
 #include "game/profile/profile_table.h"
 
-/* Versus Menu: 0x6970 bytes. */
 typedef struct VersusMenu {
-    u8 pad0[0x2938];
+    /* 0000 */ MenuScreen menu;
     /* 2938 */ u8 unk2938;
     /* 2939 */ u8 pad2939[0x3];
-    /* 293C */ u8 obj293C[0xC];
+    /* 293C */ u8 stepState[12];
     /* 2948 */ s32 unk2948;
     /* 294C */ s32 unk294C;
     /* 2950 */ u8 pad2950[0x4];
@@ -44,8 +48,10 @@ typedef struct VersusMenu {
     /* 2A2C */ s32 unk2A2C;
     /* 2A30 */ u8 pad2A30[0x40];
     /* 2A70 */ u8 obj2A70[0x2A0];
-    /* 2D10 */ u8 obj2D10[0x100];
-    /* 2E10 */ u8 obj2E10[0x100];
+    /* 2D10 */ Picture picture2D10;
+    /* 2E04 */ u8 pad2E04[0xC];
+    /* 2E10 */ Picture picture2E10;
+    /* 2F04 */ u8 pad2F04[0xC];
     /* 2F10 */ u8 obj2F10[0x100];
     /* 3010 */ u8 obj3010[0x100];
     /* 3110 */ u8 obj3110[0x100];
@@ -90,7 +96,7 @@ typedef struct VersusMenu {
     /* 66E0 */ s32 unk66E0;
     /* 66E4 */ s16 unk66E4;
     /* 66E6 */ s16 unk66E6;
-    u8 pad66E8[0xC];
+    /* 66E8 */ u8 pad66E8[0xC];
     /* 66F4 */ s32 unk66F4;
     /* 66F8 */ s32 unk66F8;
     /* 66FC */ s32 unk66FC;
@@ -106,11 +112,14 @@ typedef struct VersusMenu {
     /* 6724 */ s16 unk6724;
     /* 6726 */ s16 unk6726;
     /* 6728 */ u8 pad6728[0x20];
-    /* 6748 */ u8 obj6748[0x38];
-    /* 6780 */ u8 obj6780[0xE0];
-    /* 6860 */ u8 obj6860[0x4];
-    /* 6864 */ u8 pad6864[0x10C];
+    /* 6748 */ SlideGroup slides;
+    /* 6764 */ u8 pad6764[0x1C];
+    /* 6780 */ Pane pane;
+    /* 685C */ u8 pad685C[0x4];
+    /* 6860 */ u8 quad[0x100];
+    /* 6960 */ u8 pad6960[0x40];
 } VersusMenu;
+
 extern s8 *Match_GetCustomOptions(s32);
 extern s8 *Match_GetCpuCustomOptions(void);
 extern s32 Match_GetControlMode(void);
@@ -592,7 +601,7 @@ extern "C" Obj758954 *VersusMenu_Create(Obj758954 *self) {
     for (side = 0, off = 0, slotOff = 0; side < 2; side++, off += 4, slotOff += 0x6C) {
         at = OBJ758954_AT(self, side);
         at->f2A30[0] = at->f2A32[0] = 0;
-        t0 = gGameState[side + 0x1A];
+        t0 = gGameState[side + OFFSET_OF(GameState, optionPresets)];
         if (t0 < 4) {
             OBJ758954_AT(self, off)->f294C[0] = t0;
         } else {
@@ -645,7 +654,7 @@ extern "C" void *VersusMenu_Destroy(S758EAC *self, s32 arg1) {
     s32 j;
     if (self != 0) {
         self->vt = ((u8 *)lbl_1_data_169270);
-        Screen_DetachNode(((VersusMenu *)self)->obj6780);
+        Screen_DetachNode(&((VersusMenu *)self)->pane);
         if (self->p66b0 != 0) {
             delete self->p66b0;
             self->p66b0 = 0;
@@ -730,9 +739,9 @@ extern "C" void *VersusMenu_Destroy(S758EAC *self, s32 arg1) {
                 ((S758EAC *)part)->a6960[0] = none;
             }
         }
-        Quad_Destroy(((VersusMenu *)self)->obj6860, -1);
-        ((void (*)(void *, s32))Pane_Destroy)(((VersusMenu *)self)->obj6780, -1);
-        SlideGroup_Destroy(((VersusMenu *)self)->obj6748, -1);
+        Quad_Destroy(((VersusMenu *)self)->quad, -1);
+        ((void (*)(void *, s32))Pane_Destroy)(&((VersusMenu *)self)->pane, -1);
+        SlideGroup_Destroy(&((VersusMenu *)self)->slides, -1);
         __destroy_arr(((VersusMenu *)self)->obj64B0, (void *)Picture_Destroy, 0x100, 2);
         __destroy_arr(((VersusMenu *)self)->obj5AA0, (void *)Picture_Destroy, 0x100, 10);
         __destroy_arr(((VersusMenu *)self)->obj5070, (void *)Picture_Destroy, 0x100, 10);
@@ -750,11 +759,11 @@ extern "C" void *VersusMenu_Destroy(S758EAC *self, s32 arg1) {
         __destroy_arr(((VersusMenu *)self)->obj33D0, (void *)Picture_Destroy, 0x100, 8);
         __destroy_arr(((VersusMenu *)self)->obj3210, (void *)Pane_Destroy, 0xE0, 2);
         __destroy_arr(((VersusMenu *)self)->obj2F10, (void *)Picture_Destroy, 0x100, 3);
-        ((void (*)(void *, s32))Picture_Destroy)(((VersusMenu *)self)->obj2E10, -1);
-        ((void (*)(void *, s32))Picture_Destroy)(((VersusMenu *)self)->obj2D10, -1);
+        ((void (*)(void *, s32))Picture_Destroy)(&((VersusMenu *)self)->picture2E10, -1);
+        ((void (*)(void *, s32))Picture_Destroy)(&((VersusMenu *)self)->picture2D10, -1);
         __destroy_arr(((VersusMenu *)self)->obj2A70, (void *)Pane_Destroy, 0xE0, 3);
         __destroy_arr(((VersusMenu *)self)->obj2954, (void *)ListCursor_Destroy, 0x6C, 2);
-        StepState_Destroy(((VersusMenu *)self)->obj293C, -1);
+        StepState_Destroy(((VersusMenu *)self)->stepState, -1);
         MenuScreen_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
     }
@@ -794,7 +803,7 @@ void VersusMenu_UpdateSideChoice(void *);
 void VersusMenu_StartModeSlide(void *);
 void VersusMenu_Update(u8 *arg0) {
     Screen_Update(arg0);
-    switch (fn_1_8B374(((VersusMenu *)arg0)->obj293C)) {
+    switch (fn_1_8B374(((VersusMenu *)arg0)->stepState)) {
     case 0:
         VersusMenu_WaitModeSlide(arg0);
         break;
@@ -994,13 +1003,13 @@ void VersusMenu_StartSlideOut(Obj758954 *self) {
 
 void VersusMenu_WaitModeSlide(void *self) {
     char *arg0 = (char *)self;
-    SlideGroup_Update(((VersusMenu *)arg0)->obj6748);
-    if (SlideGroup_IsOver(arg0 + 0x6748) != 0) {
+    SlideGroup_Update(&((VersusMenu *)arg0)->slides);
+    if (SlideGroup_IsOver(arg0 + OFFSET_OF(VersusMenu, slides)) != 0) {
         VersusMenu_ResetSlides(arg0, 1);
         VersusMenu_PlaceCursor(arg0, 0, 1, 0);
         VersusMenu_PlaceCursor(arg0, 1, 1, 0);
         HelpBox_SetText(((VersusMenu *)arg0)->unk66B0, Text_GetMatchSetupText((u32)lbl_1_data_169110[((VersusMenu *)arg0)->unk2948]));
-        StepState_Set(((VersusMenu *)arg0)->obj293C, 1);
+        StepState_Set(((VersusMenu *)arg0)->stepState, 1);
     }
 }
 
@@ -1062,9 +1071,9 @@ extern "C" void VersusMenu_UpdateModeChoice(void *arg0) {
             ((Obj757964 *)&self->f4D10[1])->vf10(8, 0.0f, -(56.0f * ListCursor_GetFirstRow(&self->slot[1])) - Pane_GetY(&self->f4E20[1]));
             ((Obj757964 *)&self->f4D10[1])->vf24();
         }
-        gGameState[0x13] = 2;
-        gGameState[0x14] = 0x1B;
-        *(s16 *)(gGameState + 4) = 1;
+        ((GameState *)gGameState)->teams[0] = 2;
+        ((GameState *)gGameState)->teams[1] = 0x1B;
+        ((GameState *)gGameState)->firstTeamHome = 1;
         changed = 1;
     } else if (Input_IsCancelPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
@@ -1097,8 +1106,8 @@ extern "C" void VersusMenu_UpdateModeChoice(void *arg0) {
 void VersusMenu_StartSideSlide(void *self) {
     char *arg0 = self;
 
-    SlideGroup_Update(((VersusMenu *)arg0)->obj6748);
-    if (SlideGroup_IsOver(arg0 + 0x6748) != 0) {
+    SlideGroup_Update(&((VersusMenu *)arg0)->slides);
+    if (SlideGroup_IsOver(arg0 + OFFSET_OF(VersusMenu, slides)) != 0) {
         VersusMenu_ResetSlides(arg0, 0);
         VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj33D0));
         VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj34D0));
@@ -1116,14 +1125,14 @@ void VersusMenu_StartSideSlide(void *self) {
             VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj3EF0));
             VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj42E0));
         }
-        StepState_Set(((VersusMenu *)arg0)->obj293C, 3);
+        StepState_Set(((VersusMenu *)arg0)->stepState, 3);
     }
 }
 
 void VersusMenu_WaitSideSlide(void *self) {
     char *arg0 = (char *)self;
-    SlideGroup_Update(((VersusMenu *)arg0)->obj6748);
-    if (SlideGroup_IsOver(arg0 + 0x6748) != 0) {
+    SlideGroup_Update(&((VersusMenu *)arg0)->slides);
+    if (SlideGroup_IsOver(arg0 + OFFSET_OF(VersusMenu, slides)) != 0) {
         VersusMenu_PlaceCursor(arg0, 0, 1, 1);
         VersusMenu_PlaceCursor(arg0, 1, 1, 1);
         if (((VersusMenu *)arg0)->unk2A2C == 0) {
@@ -1131,7 +1140,7 @@ void VersusMenu_WaitSideSlide(void *self) {
         } else {
             HelpBox_SetText(((VersusMenu *)arg0)->unk66B0, Text_GetMatchSetupText((u32)lbl_1_data_169120[4]));
         }
-        StepState_Set(((VersusMenu *)arg0)->obj293C, 4);
+        StepState_Set(((VersusMenu *)arg0)->stepState, 4);
     }
 }
 
@@ -1286,21 +1295,21 @@ extern "C" void VersusMenu_UpdateSideChoice(void *arg0) {
 #pragma cplusplus reset
 
 u16 Label_GetHeight(u8 *arg0) {
-    return *(u16 *)(arg0 + 0x18A);
+    return *(u16 *)(arg0 + OFFSET_OF(Label, unk18A));
 }
 
 void VersusMenu_StartModeSlide(void *self) {
     char *arg0 = (char *)self;
-    SlideGroup_Update(((VersusMenu *)arg0)->obj6748);
-    if (SlideGroup_IsOver(arg0 + 0x6748) != 0) {
+    SlideGroup_Update(&((VersusMenu *)arg0)->slides);
+    if (SlideGroup_IsOver(arg0 + OFFSET_OF(VersusMenu, slides)) != 0) {
         VersusMenu_ResetSlides(arg0, 0);
         VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj2F10));
         VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj3010));
         VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj3110));
         if (((VersusMenu *)arg0)->unk2948 == 1) {
-            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj2E10));
+            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(&((VersusMenu *)arg0)->picture2E10));
         }
-        StepState_Set(((VersusMenu *)arg0)->obj293C, 0);
+        StepState_Set(((VersusMenu *)arg0)->stepState, 0);
     }
 }
 
@@ -1613,9 +1622,9 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
         VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj3010));
         VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj3110));
         if (self->f2948 == 1) {
-            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj2E10));
+            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)(&((VersusMenu *)self)->picture2E10));
         } else {
-            ((Pane75AEF4 *)(((VersusMenu *)self)->obj2E10))->vf10(s_75AEF4_overlay[self->f2948] != 0);
+            ((Pane75AEF4 *)(&((VersusMenu *)self)->picture2E10))->vf10(s_75AEF4_overlay[self->f2948] != 0);
         }
     } else {
         VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj33D0));
@@ -1702,60 +1711,60 @@ extern "C" void VersusMenu_PlaceCursor(void *arg0, s32 side, s32 show, u8 active
 #pragma cplusplus on
 extern "C" void VersusMenu_SlideAtLeftEdge(char *arg0, s32 arg1, VDelObj75CB *arg2) {
     arg2->vf10(1);
-    SlideGroup_AddFullScreen(((VersusMenu *)arg0)->obj6748, arg2);
-    SlideGroup_Start(arg0 + 0x6748, arg2, arg1, 2, 0, 5);
+    SlideGroup_AddFullScreen(&((VersusMenu *)arg0)->slides, arg2);
+    SlideGroup_Start(arg0 + OFFSET_OF(VersusMenu, slides), arg2, arg1, 2, 0, 5);
 }
 
 #pragma cplusplus on
 extern "C" void VersusMenu_SlideAtRightEdge(char *arg0, s32 arg1, VDelObj75CB *arg2) {
     arg2->vf10(1);
-    SlideGroup_AddFullScreen(((VersusMenu *)arg0)->obj6748, arg2);
-    SlideGroup_Start(arg0 + 0x6748, arg2, arg1, 3, 0, 5);
+    SlideGroup_AddFullScreen(&((VersusMenu *)arg0)->slides, arg2);
+    SlideGroup_Start(arg0 + OFFSET_OF(VersusMenu, slides), arg2, arg1, 3, 0, 5);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 void VersusMenu_ResetSlides(char *arg0, s32 arg1) {
-    SlideGroup_ShowAll(((VersusMenu *)arg0)->obj6748);
-    SlideGroup_Reset(arg0 + 0x6748);
+    SlideGroup_ShowAll(&((VersusMenu *)arg0)->slides);
+    SlideGroup_Reset(arg0 + OFFSET_OF(VersusMenu, slides));
 }
 
 void VersusMenu_StoreChoices(Obj758954 *self) {
-    gGameState[0xE] = self->f2948;
+    ((GameState *)gGameState)->players = self->f2948;
     ((MatchState *)gMatch)->teamData[0].team = 8;
     ((MatchState *)gMatch)->teamData[1].team = 0x19;
-    if (gGameState[0xE] == 2) {
-        gGameState[0x1A] = 3;
-        gGameState[0x1B] = 3;
+    if (((GameState *)gGameState)->players == 2) {
+        ((GameState *)gGameState)->optionPresets[0] = 3;
+        ((GameState *)gGameState)->optionPresets[1] = 3;
         return;
     }
     if (self->f294C[0] < 4) {
-        gGameState[0x1A] = self->f294C[0];
+        ((GameState *)gGameState)->optionPresets[0] = self->f294C[0];
     } else {
-        gGameState[0x1A] = 3;
+        ((GameState *)gGameState)->optionPresets[0] = 3;
     }
     if (self->f294C[1] < 4) {
-        gGameState[0x1B] = self->f294C[1];
+        ((GameState *)gGameState)->optionPresets[1] = self->f294C[1];
     } else {
-        gGameState[0x1B] = 3;
+        ((GameState *)gGameState)->optionPresets[1] = 3;
     }
-    if (gGameState[0x1A] == 2) {
-        gGameState[0x25] = 8;
-        gGameState[0x27] = 8;
-        gGameState[0x2E] = 2;
+    if (((GameState *)gGameState)->optionPresets[0] == 2) {
+        ((GameState *)gGameState)->options[0].cpuRuns = 8;
+        ((GameState *)gGameState)->options[0].cpuFields = 8;
+        ((GameState *)gGameState)->options[0].swingHelp = 2;
     }
-    if (gGameState[0x1B] == 2) {
-        gGameState[0x3E] = 8;
-        gGameState[0x40] = 8;
-        gGameState[0x47] = 2;
+    if (((GameState *)gGameState)->optionPresets[1] == 2) {
+        ((GameState *)gGameState)->options[1].cpuRuns = 8;
+        ((GameState *)gGameState)->options[1].cpuFields = 8;
+        ((GameState *)gGameState)->options[1].swingHelp = 2;
     }
 }
 
 void VersusMenu_ClearMode(void) {
     Scene_GetManager();
     fn_1_DA8C8();
-    gGameState[0xE] = 0;
+    ((GameState *)gGameState)->players = 0;
 }
 
 void SaveScreen_UnpackMatchOptions(void *arg0) {

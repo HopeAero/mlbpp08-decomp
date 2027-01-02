@@ -1,5 +1,6 @@
 /* ProfileMemorialMenu and ProfilePitchingMenu. Code from 0x518964 to 0x519A30 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/profile/types.h"
 #include "game/screen.h"
@@ -45,13 +46,15 @@ void *ProfileMemorialMenu_New(void *arg0) {
 }
 
 typedef struct ProfileMemorialMenu {
-    /* 0000 */ u8 pad0[0x2938];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2934];
     /* 2938 */ void *unk2938;
     /* 293C */ u8 pad293C[0x64];
     /* 29A0 */ u8 obj29A0[0x1800];
     /* 41A0 */ u8 obj41A0[0x104];
     /* 42A4 */ void *unk42A4;
-    /* 42A8 */ u8 pad42A8[0xC0];
+    /* 42A8 */ u8 pad42A8[0x60];
+    /* 4308 */ u8 obj4308[0x60];
     /* 4368 */ s32 unk4368;
     /* 436C */ s32 unk436C;
     /* 4370 */ s32 unk4370;
@@ -62,7 +65,7 @@ void *ProfileMemorialMenu_Create(void *arg0) {
     s32 *q;
     s32 i, j;
     MenuScreen_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_1445B0);
+    ((ProfileMemorialMenu *)p)->vtable = ((u8 *)lbl_1_data_1445B0);
     *(s32 *)((u8 *)&((ProfileMemorialMenu *)p)->unk2938) = 0;
     __construct_array(((ProfileMemorialMenu *)p)->obj29A0, Picture_Create, Picture_Destroy, 0x100, 0x18);
     Picture_Create(((ProfileMemorialMenu *)p)->obj41A0);
@@ -90,7 +93,7 @@ extern "C" void *ProfileMemorialMenu_Destroy(void *arg0, s32 arg1) {
 
     if (arg0 != 0) {
         V52373C *obj = ((V52373C *)((ProfileMemorialMenu *)self)->unk2938);
-        *(void **)self = ((u8 *)lbl_1_data_1445B0);
+        ((ProfileMemorialMenu *)self)->vtable = ((u8 *)lbl_1_data_1445B0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -104,7 +107,7 @@ extern "C" void *ProfileMemorialMenu_Destroy(void *arg0, s32 arg1) {
                 if (a != 0) {
                     a->vf08(1);
                 }
-                p = self + (s32)off;
+                p = (u8 *)&((ProfileMemorialMenu *)self)->vtable + (s32)off;
                 *(V52373C **)(p + 0x293C) = 0;
             }
             V52373C *b = *(V52373C **)(p + 0x42A8);
@@ -112,7 +115,7 @@ extern "C" void *ProfileMemorialMenu_Destroy(void *arg0, s32 arg1) {
                 if (b != 0) {
                     b->vf08(1);
                 }
-                p = self + (s32)off;
+                p = (u8 *)&((ProfileMemorialMenu *)self)->vtable + (s32)off;
                 *(V52373C **)(p + 0x42A8) = 0;
             }
             V52373C *c = *(V52373C **)(p + 0x4308);
@@ -120,7 +123,7 @@ extern "C" void *ProfileMemorialMenu_Destroy(void *arg0, s32 arg1) {
                 if (c != 0) {
                     c->vf08(1);
                 }
-                *(V52373C **)(self + (s32)off + 0x4308) = 0;
+                *(V52373C * *)((u8 *)&((ProfileMemorialMenu *)self)->vtable + (s32)off + OFFSET_OF(ProfileMemorialMenu, obj4308)) = 0;
             }
         }
         Picture_Destroy(((ProfileMemorialMenu *)self)->obj41A0, -1);

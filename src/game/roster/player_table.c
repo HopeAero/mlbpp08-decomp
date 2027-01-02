@@ -1,5 +1,6 @@
 /* PlayerTable, IntroModels and MyDataSession. Code from 0x2E8C38 to 0x2EB5EC of ovl_main. */
 #include "common.h"
+#include "game/roster/roster_slot.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -11,6 +12,7 @@
 #include "engine/gfx/render_state.h"
 #include "game/menu/display_style_menu.h"
 #include "game/save/team_move_menu.h"
+#include "game/roster/packed_player_data.h"
 
 /* Intro Models: 0x8 bytes. */
 typedef struct IntroModels {
@@ -31,8 +33,6 @@ static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
 typedef void (Base302304::*BaseFn302304)();
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-typedef struct { u8 pad[0x70]; u32 p : 9; u32 a : 1; u32 b : 2; u32 c : 1; u32 d : 19; } S2E9;
-typedef struct { u8 pad[0x70]; u32 p : 16; u32 f : 1; u32 d : 15; } S2E9F;
 #pragma cplusplus on
 inline u8 *VObj2F4F00_call20(VObj2F4F00 *self) { return self->v20(); }
 #pragma cplusplus reset
@@ -375,7 +375,7 @@ void *IntroModels_Destroy(void *arg0, s32 arg1) {
     s32 i;
     if (arg0 != 0) {
         if (*(void ***)arg0 != 0) {
-            for (i = 0; i < *(s32 *)((u8 *)arg0 + 4); i++) {
+            for (i = 0; i < ((IntroModels *)arg0)->unk4; i++) {
                 if ((*(void ***)arg0)[i] != 0) {
                     RecordedModel_Destroy((*(void ***)arg0)[i], 1);
                     (*(void ***)arg0)[i] = 0;
@@ -492,48 +492,48 @@ extern void* gLifeRetirementScene[];
 void* LifeRetirementScene_Get(void) { return gLifeRetirementScene[0]; }
 
 extern void *PlayerTable_GetById();
-s32 PlayerTable_GetId(u16 arg0) { return *(u16 *)PlayerTable_GetById(); }
+s32 PlayerTable_GetId(u16 arg0) { return ((PackedPlayer *)PlayerTable_GetById())->id; }
 
-void *PlayerTable_GetSavedName(void *arg0) { return (char *)(PlayerTable_GetById()) + 2; }
+void *PlayerTable_GetSavedName(void *arg0) { return ((PackedPlayer *)PlayerTable_GetById())->savedName; }
 
-void *PlayerTable_GetFirstName(void *arg0) { return (char *)(PlayerTable_GetById()) + 0x32; }
+void *PlayerTable_GetFirstName(void *arg0) { return ((PackedPlayer *)PlayerTable_GetById())->firstName; }
 
-void *PlayerTable_GetLastName(void *arg0) { return (char *)(PlayerTable_GetById()) + 0x16; }
+void *PlayerTable_GetLastName(void *arg0) { return ((PackedPlayer *)PlayerTable_GetById())->lastName; }
 
 int PlayerTable_GetRecordTeam(void *arg0) {
-    return (*(u32 *)((u8 *)PlayerTable_GetById() + 0x50) >> 19) & 0xFF;
+    return ((PackedPlayer *)PlayerTable_GetById())->recordTeam;
 }
 
 u16 PlayerTable_GetUniformNumber(u16 arg0) {
-    return (*(u32 *)((u8 *)PlayerTable_GetById() + 0x50) >> 7) & 0xFFF;
+    return ((PackedPlayer *)PlayerTable_GetById())->uniformNumber;
 }
 
 void PlayerTable_SetUniformNumber(void *arg0, u16 arg1) {
-    ((struct { u8 pad[0x50]; u32 a : 13; u32 b : 12; u32 c : 7; } *)PlayerTable_GetById())->b = arg1;
+    ((PackedPlayer *)PlayerTable_GetById())->uniformNumber = arg1;
 }
 
 s32 PlayerTable_GetBattingForm(u16 arg0) {
-    return (*(u32 *)((u8 *)PlayerTable_GetById() + 0x5C) >> 19) & 0x1FF;
+    return ((PackedPlayer *)PlayerTable_GetById())->battingForm;
 }
 
 s32 PlayerTable_GetPitchingForm(u16 arg0) {
-    return (*(u32 *)((u8 *)PlayerTable_GetById() + 0x5C) >> 10) & 0x1FF;
+    return ((PackedPlayer *)PlayerTable_GetById())->pitchingForm;
 }
 
 /* Tells the main position of a player by his number. */
 u32 PlayerTable_GetMainPosition(u16 arg0) {
-    return (*(u32 *)((u8 *)PlayerTable_GetById() + 0x5C) >> 6) & 0xF;
+    return ((PackedPlayer *)PlayerTable_GetById())->mainPosition;
 }
 
 void PlayerTable_SetMainPosition(void *arg0, u32 arg1) {
-    struct { u8 pad[0x5C]; u32 a : 22; u32 b : 4; u32 c : 6; } *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 < 1) {
         arg1 = 1;
     }
     if ((u8)arg1 > 10) {
         arg1 = 10;
     }
-    p->b = arg1;
+    p->mainPosition = arg1;
 }
 
 extern void PackedPlayer_GetAptitude(void*, s32);
@@ -547,241 +547,241 @@ void PlayerTable_GetRoleAptitude(s32 arg0, s32 arg1) {
 }
 
 u32 PlayerTable_GetBattingSide(u16 arg0) {
-    return (*(u32 *)((u8 *)PlayerTable_GetById() + 0x68) >> 16) & 3;
+    return ((PackedPlayer *)PlayerTable_GetById())->battingSide;
 }
 
 void PlayerTable_SetBattingSide(void *arg0, u32 arg1) {
-    struct { u8 pad[0x68]; u32 a : 14; u32 b : 2; u32 c : 2; s32 d : 2; } *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 > 2) arg1 = 2;
-    p->b = arg1;
+    p->battingSide = arg1;
 }
 
 u32 PlayerTable_GetThrowingHand(u16 arg0) {
-    return ((struct { u8 pad[0x68]; u32 a : 14; u32 b : 2; u32 c : 2; s32 d : 3; } *)PlayerTable_GetById())->c;
+    return ((PackedPlayer *)PlayerTable_GetById())->throwingHand;
 }
 
 void PlayerTable_SetThrowingHand(void *arg0, u32 arg1) {
-    struct { u8 pad[0x68]; u32 a : 14; u32 b : 2; u32 c : 2; s32 d : 2; } *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 > 2) arg1 = 2;
-    p->c = arg1;
+    p->throwingHand = arg1;
 }
 
 /* Gives how easily the player gets hurt, given his number. */
 s8 PlayerTable_GetInjuryTrait(void *arg0) {
-    return ((struct { u8 pad[0x68]; u32 a : 14; u32 b : 2; u32 c : 2; s32 d : 2; } *)PlayerTable_GetById())->d;
+    return ((PackedPlayer *)PlayerTable_GetById())->injury;
 }
 
 u8 PlayerTable_GetTrajectory(void *arg0) {
-    struct { u8 pad[0x68]; u32 a : 20; u32 b : 3; u32 c : 4; u32 d : 5; } *p = PlayerTable_GetById();
-    return p->b;
+    PackedPlayer *p = PlayerTable_GetById();
+    return p->trajectory;
 }
 
 void PlayerTable_SetTrajectory(void *arg0, u32 arg1) {
-    struct { u8 pad[0x68]; u32 a : 20; u32 b : 3; u32 c : 4; u32 d : 5; } *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 > 3) {
         arg1 = 3;
     }
-    p->b = arg1;
+    p->trajectory = arg1;
 }
 
 u8 PlayerTable_GetContact(void *arg0) {
-    struct { u8 pad[0x68]; u32 a : 20; u32 b : 3; u32 c : 4; u32 d : 5; } *p = PlayerTable_GetById();
-    return p->c;
+    PackedPlayer *p = PlayerTable_GetById();
+    return p->contact;
 }
 
 void PlayerTable_SetContact(void *arg0, u32 arg1) {
-    struct { u8 pad[0x68]; u32 a : 20; u32 b : 3; u32 c : 4; u32 d : 5; } *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 < 1) {
         arg1 = 1;
     }
     if ((u8)arg1 > 15) {
         arg1 = 15;
     }
-    p->c = arg1;
+    p->contact = arg1;
 }
 
 u8 PlayerTable_GetPower(void *arg0) {
-    struct { u8 pad[0x6C]; u32 a : 8; u32 b : 4; u32 c : 20; } *p = PlayerTable_GetById();
-    return p->a;
+    PackedPlayer *p = PlayerTable_GetById();
+    return p->power;
 }
 
 void PlayerTable_SetPower(void *arg0, u32 arg1) {
-    struct { u8 pad[0x6C]; u32 a : 8; u32 b : 4; u32 c : 20; } *p = PlayerTable_GetById();
-    p->a = arg1;
+    PackedPlayer *p = PlayerTable_GetById();
+    p->power = arg1;
 }
 
 u8 PlayerTable_GetRunSpeed(void *arg0) {
-    struct { u8 pad[0x6C]; u32 a : 8; u32 b : 4; u32 c : 20; } *p = PlayerTable_GetById();
-    return p->b;
+    PackedPlayer *p = PlayerTable_GetById();
+    return p->runSpeed;
 }
 
 void PlayerTable_SetRunSpeed(void *arg0, u32 arg1) {
-    struct { u8 pad[0x6C]; u32 a : 8; u32 b : 4; u32 c : 20; } *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 < 1) {
         arg1 = 1;
     }
     if ((u8)arg1 > 15) {
         arg1 = 15;
     }
-    p->b = arg1;
+    p->runSpeed = arg1;
 }
 
 u8 PlayerTable_GetArmStrength(void *arg0) {
-    struct { u8 pad[0x6C]; u32 a : 12; u32 b : 4; u32 c : 16; } *p = PlayerTable_GetById();
-    return p->b;
+    PackedPlayer *p = PlayerTable_GetById();
+    return p->armStrength;
 }
 
 void PlayerTable_SetArmStrength(void *arg0, u32 arg1) {
-    struct { u8 pad[0x6C]; u32 a : 12; u32 b : 4; u32 c : 16; } *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 < 1) {
         arg1 = 1;
     }
     if ((u8)arg1 > 15) {
         arg1 = 15;
     }
-    p->b = arg1;
+    p->armStrength = arg1;
 }
 
 u8 PlayerTable_GetFielding(void *arg0) {
-    struct { u8 pad[0x6C]; u32 a : 16; u32 b : 4; u32 c : 12; } *p = PlayerTable_GetById();
-    return p->b;
+    PackedPlayer *p = PlayerTable_GetById();
+    return p->fielding;
 }
 
 void PlayerTable_SetFielding(void *arg0, u32 arg1) {
-    struct { u8 pad[0x6C]; u32 a : 16; u32 b : 4; u32 c : 12; } *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 < 1) {
         arg1 = 1;
     }
     if ((u8)arg1 > 15) {
         arg1 = 15;
     }
-    p->b = arg1;
+    p->fielding = arg1;
 }
 
 u8 PlayerTable_GetErrorResistance(void *arg0) {
-    struct { u8 pad[0x6C]; u32 a : 20; u32 b : 4; s32 c : 2; s32 d : 3; u32 e : 3; } *p = PlayerTable_GetById();
-    return p->b;
+    PackedPlayer *p = PlayerTable_GetById();
+    return p->errorResistance;
 }
 
 void PlayerTable_SetErrorResistance(void *arg0, u32 arg1) {
-    struct { u8 pad[0x6C]; u32 a : 20; u32 b : 4; s32 c : 2; s32 d : 3; u32 e : 3; } *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 < 1) {
         arg1 = 1;
     }
     if ((u8)arg1 > 15) {
         arg1 = 15;
     }
-    p->b = arg1;
+    p->errorResistance = arg1;
 }
 
 /* Tells how much the condition changes what the player does, given his number. */
 s8 PlayerTable_GetConsistencyTrait(void *arg0) {
-    struct { u8 pad[0x6C]; u32 a : 20; u32 b : 4; s32 c : 2; s32 d : 3; u32 e : 3; } *p = PlayerTable_GetById();
-    return p->c;
+    PackedPlayer *p = PlayerTable_GetById();
+    return p->consistency;
 }
 
 /* Tells how the player does against left-handers, given his number. */
 s8 PlayerTable_GetVersusLeftyTrait(void *arg0) {
-    struct { u8 pad[0x6C]; u32 a : 20; u32 b : 4; s32 c : 2; s32 d : 3; u32 e : 3; } *p = PlayerTable_GetById();
-    return p->d;
+    PackedPlayer *p = PlayerTable_GetById();
+    return p->versusLefty;
 }
 
 /* Tells how the player does in the clutch, given his number. */
 s8 PlayerTable_GetClutchTrait(void *arg0) {
-    return ((struct { u8 pad[0x6C]; u32 a : 29; s32 b : 3; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->clutch;
 }
 
 /* Tells whether the player is good at getting on base, given his number. */
 s32 PlayerTable_HasTableSetterTrait(void) {
-    return (s8)((struct { u8 pad[0x70]; u32 a : 1; u32 b : 31; } *)PlayerTable_GetById())->a != 0;
+    return (s8)((PackedPlayer *)PlayerTable_GetById())->tableSetter != 0;
 }
 
 /* Gives or takes the Table Setter ability of a player by his number. */
 void PlayerTable_SetTableSetterTrait(s32 unused, s8 v) {
-    struct { u8 pad[0x70]; u32 a : 1; u32 b : 31; } *p;
+    PackedPlayer *p;
     s32 x = v;
     p = PlayerTable_GetById();
     if (x < 0) x = 0;
     if (x > 1) x = 1;
-    p->a = x;
+    p->tableSetter = x;
 }
 
 /* Tells whether the player lifts or lowers the morale of the team, given his number. */
 s8 PlayerTable_GetTeamMoraleTrait(void *arg0) {
-    return ((struct { u8 pad[0x70]; u32 a : 1; s32 b : 2; u32 c : 29; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->teamMorale;
 }
 
 /* Tells whether the player's batting changes the mood of the team, given his number. */
 s32 PlayerTable_HasMoodMakerTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x70) >> 28) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->moodMaker) != 0;
 }
 
 /* Tells whether the player hits well when his team is losing, given his number. */
 s32 PlayerTable_HasRallyHitterTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x70) >> 27) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->rallyHitter) != 0;
 }
 
 void PlayerTable_SetRallyHitterTrait(void *unused, s8 arg1) {
-    struct { u32 a : 4; u32 f : 1; u32 b : 27; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
-    p = (void *)((u8 *)PlayerTable_GetById() + 0x70);
+    p = PlayerTable_GetById();
     if (v < 0) {
         v = 0;
     }
     if (v > 1) {
         v = 1;
     }
-    p->f = v;
+    p->rallyHitter = v;
 }
 
 /* Tells whether the player heats up with each hit, given his number. */
 s32 PlayerTable_HasHotHitterTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x70) >> 26) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->hotHitter) != 0;
 }
 
 void PlayerTable_SetHotHitterTrait(void *unused, s8 arg1) {
-    struct { u32 a : 5; u32 f : 1; u32 b : 26; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
-    p = (void *)((u8 *)PlayerTable_GetById() + 0x70);
+    p = PlayerTable_GetById();
     if (v < 0) {
         v = 0;
     }
     if (v > 1) {
         v = 1;
     }
-    p->f = v;
+    p->hotHitter = v;
 }
 
 /* Tells whether the player hits well after the previous batter got a hit, given his number. */
 s32 PlayerTable_HasBackToBackTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x70) >> 25) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->backToBack) != 0;
 }
 
 /* Tells whether the player has excellent bat control, given his number. */
 s32 PlayerTable_HasToughOutTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x70) >> 24) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->toughOut) != 0;
 }
 
 void PlayerTable_SetToughOutTrait(void *unused, s8 arg1) {
-    struct { u32 a : 7; u32 f : 1; u32 b : 24; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
-    p = (void *)((u8 *)PlayerTable_GetById() + 0x70);
+    p = PlayerTable_GetById();
     if (v < 0) {
         v = 0;
     }
     if (v > 1) {
         v = 1;
     }
-    p->f = v;
+    p->toughOut = v;
 }
 
 /* Tells whether the player is good at hitting to the opposite field, given his number. */
 s32 PlayerTable_HasOppositeFieldTrait(void) {
-    return (s8)((struct { u8 pad[0x70]; u32 a : 8; u32 b : 1; u32 c : 23; } *)PlayerTable_GetById())->b != 0;
+    return (s8)((PackedPlayer *)PlayerTable_GetById())->oppositeField != 0;
 }
 
 void PlayerTable_SetOppositeFieldTrait(void *unused, s8 arg1) {
-    struct { u8 pad[0x70]; u32 a : 8; u32 f : 1; u32 b : 23; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
     p = PlayerTable_GetById();
     if (v < 0) {
@@ -790,16 +790,16 @@ void PlayerTable_SetOppositeFieldTrait(void *unused, s8 arg1) {
     if (v > 1) {
         v = 1;
     }
-    p->f = v;
+    p->oppositeField = v;
 }
 
 /* Tells whether the player hits well to all fields, given his number. */
 s32 PlayerTable_HasSprayHitterTrait(void) {
-    return (s8)((struct { u8 pad[0x70]; u32 a : 9; u32 b : 1; u32 c : 22; } *)PlayerTable_GetById())->b != 0;
+    return (s8)((PackedPlayer *)PlayerTable_GetById())->sprayHitter != 0;
 }
 
 void PlayerTable_SetSprayHitterTrait(void *arg0, s8 arg1) {
-    S2E9 *p;
+    PackedPlayer *p;
     s32 v = arg1;
     p = PlayerTable_GetById();
     if (v < 0) {
@@ -808,34 +808,34 @@ void PlayerTable_SetSprayHitterTrait(void *arg0, s8 arg1) {
     if (v > 1) {
         v = 1;
     }
-    p->a = v;
+    p->sprayHitter = v;
 }
 
 /* Tells how fast the player leaves home plate: normal, fast or very fast, given his number. */
 s8 PlayerTable_GetInfieldHitTrait(void *arg0) {
-    S2E9 *p = PlayerTable_GetById();
-    return p->b;
+    PackedPlayer *p = PlayerTable_GetById();
+    return p->infieldHit;
 }
 
 void PlayerTable_SetInfieldHitTrait(void *arg0, s8 arg1) {
-    S2E9 *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 < 0) {
         arg1 = 0;
     }
     if (arg1 > 2) {
         arg1 = 2;
     }
-    p->b = arg1;
+    p->infieldHit = arg1;
 }
 
 /* Tells whether the player gets many hits, given his number. */
 s32 PlayerTable_HasHitForAvgTrait(void) {
-    S2E9 *p = PlayerTable_GetById();
-    return (s8)p->c != 0;
+    PackedPlayer *p = PlayerTable_GetById();
+    return (s8)p->hitForAvg != 0;
 }
 
 void PlayerTable_SetHitForAvgTrait(void *unused, s8 arg1) {
-    struct { u8 pad[0x70]; u32 a : 12; u32 f : 1; u32 b : 19; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
     p = PlayerTable_GetById();
     if (v < 0) {
@@ -844,429 +844,429 @@ void PlayerTable_SetHitForAvgTrait(void *unused, s8 arg1) {
     if (v > 1) {
         v = 1;
     }
-    p->f = v;
+    p->hitForAvg = v;
 }
 
 /* Tells whether the player gets many home runs, given his number. */
 s32 PlayerTable_HasPowerHitterTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x70) >> 18) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->powerHitter) != 0;
 }
 
 void PlayerTable_SetPowerHitterTrait(void *unused, s8 arg1) {
-    struct { u32 a : 13; u32 f : 1; u32 b : 18; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
-    p = (void *)((u8 *)PlayerTable_GetById() + 0x70);
+    p = PlayerTable_GetById();
     if (v < 0) {
         v = 0;
     }
     if (v > 1) {
         v = 1;
     }
-    p->f = v;
+    p->powerHitter = v;
 }
 
 /* Tells whether the player is a good pinch hitter, given his number. */
 s32 PlayerTable_HasPinchHitterTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x70) >> 17) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->pinchHitter) != 0;
 }
 
 void PlayerTable_SetPinchHitterTrait(void *unused, s8 arg1) {
-    struct { u32 a : 14; u32 f : 1; u32 b : 17; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
-    p = (void *)((u8 *)PlayerTable_GetById() + 0x70);
+    p = PlayerTable_GetById();
     if (v < 0) {
         v = 0;
     }
     if (v > 1) {
         v = 1;
     }
-    p->f = v;
+    p->pinchHitter = v;
 }
 
 /* Tells whether the player bats poorly with two strikes, given his number. */
 s32 PlayerTable_HasTwoStrikeWeaknessTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x70) >> 16) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->twoStrikeWeakness) != 0;
 }
 
 /* Tells whether the player is good against the first pitch, given his number. */
 s32 PlayerTable_HasFirstPitchTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x70) >> 15) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->firstPitch) != 0;
 }
 
 void PlayerTable_SetFirstPitchTrait(void *arg0, s8 arg1) {
     s32 v = arg1;
-    S2E9F *p = (S2E9F *)PlayerTable_GetById();
+    PackedPlayer *p = (PackedPlayer *)PlayerTable_GetById();
     if (v < 0) {
         v = 0;
     }
     if (v > 1) {
         v = 1;
     }
-    p->f = v;
+    p->firstPitch = v;
 }
 
 /* Tells how well the player bunts: normal, good or great, given his number. */
 s8 PlayerTable_GetBuntTrait(void *arg0) {
-    return (*(u32 *)((u8 *)PlayerTable_GetById() + 0x70) >> 13) & 3;
+    return ((PackedPlayer *)PlayerTable_GetById())->bunt;
 }
 
 void PlayerTable_SetBuntTrait(void *arg0, s8 arg1) {
-    struct { u8 pad[0x70]; u32 a : 17; u32 b : 2; u32 c : 13; } *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 < 0) {
         arg1 = 0;
     }
     if (arg1 > 2) {
         arg1 = 2;
     }
-    p->b = arg1;
+    p->bunt = arg1;
 }
 
 /* Tells how the player hits when he can end the game, given his number. */
 s32 PlayerTable_GetWalkOffTrait(void *arg0) {
-    return ((struct { u8 pad[0x70]; u32 a : 19; u32 b : 2; u32 c : 11; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->walkOff;
 }
 
 /* Tells how the player hits with the bases loaded, given his number. */
 s32 PlayerTable_GetBasesLoadedTrait(void *arg0) {
-    return ((struct { u8 pad[0x70]; u32 a : 21; u32 b : 2; u32 c : 9; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->basesLoaded;
 }
 
 /* Tells whether the player is a smart hitter with a great swing, given his number. */
 u32 PlayerTable_HasRefinedTrait(void) {
-    return (s8)((struct { u8 pad[0x70]; u32 a : 23; u32 b : 1; u32 c : 8; } *)PlayerTable_GetById())->b != 0;
+    return (s8)((PackedPlayer *)PlayerTable_GetById())->refined != 0;
 }
 
 /* Tells whether the player makes pitchers nervous, given his number. */
 s32 PlayerTable_HasIntimidatingHitterTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x70) >> 7) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->intimidatingHitter) != 0;
 }
 
 void PlayerTable_SetIntimidatingHitterTrait(s32 a, s8 v) {
-    struct { u32 pad : 24; u32 f : 1; u32 rest : 7; } *p;
+    PackedPlayer *p;
     s32 x = v;
-    p = (void *)((u8 *)PlayerTable_GetById() + 0x70);
+    p = PlayerTable_GetById();
     if (x < 0) x = 0;
     if (x > 1) x = 1;
-    p->f = x;
+    p->intimidatingHitter = x;
 }
 
 /* Tells how good the player is at stealing bases, given his number. */
 s8 PlayerTable_GetStealingTrait(void *arg0) {
-    struct { u8 pad[0x70]; u32 a : 25; s32 b : 2; s32 c : 2; u32 d : 2; u32 e : 1; } *p = PlayerTable_GetById();
-    return p->b;
+    PackedPlayer *p = PlayerTable_GetById();
+    return p->stealing;
 }
 
 /* Tells how good the player is at running the bases, given his number. */
 s8 PlayerTable_GetBaseRunningTrait(void *arg0) {
-    struct { u8 pad[0x70]; u32 a : 25; s32 b : 2; s32 c : 2; u32 d : 2; u32 e : 1; } *p = PlayerTable_GetById();
-    return p->c;
+    PackedPlayer *p = PlayerTable_GetById();
+    return p->baseRunning;
 }
 
 /* Tells whether the player slides headfirst to beat a close play, given his number. */
 u32 PlayerTable_HasHeadfirstSlideTrait(void *arg0) {
-    struct { u8 pad[0x70]; u32 a : 25; s32 b : 2; s32 c : 2; u32 d : 2; u32 e : 1; } *p = PlayerTable_GetById();
-    return p->d;
+    PackedPlayer *p = PlayerTable_GetById();
+    return p->headfirstSlide;
 }
 
 void PlayerTable_SetHeadfirstSlideTrait(void *arg0, u32 arg1) {
-    struct { u8 pad[0x70]; u32 a : 25; s32 b : 2; s32 c : 2; u32 d : 2; u32 e : 1; } *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 > 3) {
         arg1 = 3;
     }
-    p->d = arg1;
+    p->headfirstSlide = arg1;
 }
 
 /* Tells whether the player runs into the catcher to score, given his number. */
 s32 PlayerTable_HasTackleTrait(void) {
-    return (s8)(*(u32 *)((u8 *)PlayerTable_GetById() + 0x70) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->tackle) != 0;
 }
 
 /* Tells whether the player breaks up double plays, given his number. */
 s32 PlayerTable_HasBreakupTrait(void) {
-    return (s8)((struct { u8 pad[0x74]; u32 a : 1; u32 b : 31; } *)PlayerTable_GetById())->a != 0;
+    return (s8)((PackedPlayer *)PlayerTable_GetById())->breakup != 0;
 }
 
 /* Tells how accurate the player's throws are, given his number. */
 s8 PlayerTable_GetThrowingTrait(void *arg0) {
-    return ((struct { u8 pad[0x74]; u32 a : 1; s32 b : 2; u32 c : 29; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->throwing;
 }
 
 /* Tells whether the player is a top class fielder, given his number. */
 s32 PlayerTable_HasGoldGloverTrait(void) {
-    return (s8)((struct { u8 pad[0x74]; u32 a : 3; u32 b : 1; u32 c : 28; } *)PlayerTable_GetById())->b != 0;
+    return (s8)((PackedPlayer *)PlayerTable_GetById())->goldGlover != 0;
 }
 
 void PlayerTable_SetGoldGloverTrait(s32 unused, s32 a) {
-    struct { u8 pad[0x74]; u32 a : 3; u32 b : 1; u32 c : 28; } *p;
+    PackedPlayer *p;
     s32 v = (s8)a;
     p = PlayerTable_GetById();
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->b = v;
+    p->goldGlover = v;
 }
 
 /* Tells whether the player throws low and fast from the outfield, given his number. */
 s32 PlayerTable_HasLaserBeamTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x74) >> 27) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->laserBeam) != 0;
 }
 
 void PlayerTable_SetLaserBeamTrait(void *unused, s8 arg1) {
-    struct { u8 pad[0x74]; u32 a : 4; u32 b : 1; u32 c : 27; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
     p = PlayerTable_GetById();
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->b = v;
+    p->laserBeam = v;
 }
 
 /* Tells whether the player can climb the outfield wall, given his number. */
 s32 PlayerTable_HasSpiderCatchTrait(void) {
-    return (s8)((struct { u8 pad[0x74]; u32 a : 5; u32 b : 1; u32 c : 26; } *)PlayerTable_GetById())->b != 0;
+    return (s8)((PackedPlayer *)PlayerTable_GetById())->spiderCatch != 0;
 }
 
 void PlayerTable_SetSpiderCatchTrait(void *unused, s8 arg1) {
-    struct { u8 pad[0x74]; u32 a : 5; u32 b : 1; u32 c : 26; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
     p = PlayerTable_GetById();
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->b = v;
+    p->spiderCatch = v;
 }
 
 /* Tells whether the player makes errors under pressure, given his number. */
 s32 PlayerTable_HasErrorProneTrait(void) {
-    struct { u8 pad[0x74]; u32 a : 6; u32 b : 1; u32 c : 3; u32 d : 1; u32 e : 21; } *p = PlayerTable_GetById();
-    return (s8)p->b != 0;
+    PackedPlayer *p = PlayerTable_GetById();
+    return (s8)p->errorProne != 0;
 }
 
 /* Tells how good a catcher is at helping his pitcher, given his number. */
 s8 PlayerTable_GetCatcherTrait(void) {
-    struct { u8 pad[0x74]; u32 a : 6; u32 b : 1; u32 c : 3; u32 d : 1; u32 e : 21; } *p = PlayerTable_GetById();
-    return p->c;
+    PackedPlayer *p = PlayerTable_GetById();
+    return p->catcher;
 }
 
 void PlayerTable_SetCatcherTrait(void *arg0, s8 arg1) {
-    struct { u8 pad[0x74]; u32 a : 6; u32 b : 1; u32 c : 3; u32 d : 1; u32 e : 21; } *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 < 0) {
         arg1 = 0;
     }
     if (arg1 > 4) {
         arg1 = 4;
     }
-    p->c = arg1;
+    p->catcher = arg1;
 }
 
 /* Tells whether the catcher protects the plate well, given his number. */
 s32 PlayerTable_HasBlockerTrait(void) {
-    struct { u8 pad[0x74]; u32 a : 6; u32 b : 1; u32 c : 3; u32 d : 1; u32 e : 21; } *p = PlayerTable_GetById();
-    return (s8)p->d != 0;
+    PackedPlayer *p = PlayerTable_GetById();
+    return (s8)p->blocker != 0;
 }
 
 void PlayerTable_SetBlockerTrait(void *unused, s32 v) {
-    struct { u8 pad[0x74]; u32 a : 10; u32 b : 1; u32 c : 21; } *p;
+    PackedPlayer *p;
     s8 x = v;
     p = PlayerTable_GetById();
     if (x < 0) x = 0;
     if (x > 1) x = 1;
-    p->b = x;
+    p->blocker = x;
 }
 
 /* Tells whether the catcher unsettles hitters with his comments, given his number. */
 u32 PlayerTable_HasTrashTalkTrait(void) {
-    return (s8)((struct { u8 pad[0x74]; u32 a : 11; u32 b : 1; u32 c : 20; } *)PlayerTable_GetById())->b != 0;
+    return (s8)((PackedPlayer *)PlayerTable_GetById())->trashTalk != 0;
 }
 
 /* Tells whether the player tells balls from strikes well, given his number. */
 u32 PlayerTable_HasGoodEyeTrait(void) {
-    return ((struct { u8 pad[0x74]; u32 a : 28; u32 b : 1; u32 c : 3; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->goodEye;
 }
 
 /* Tells whether the player bunts to advance runners or never does, given his number. */
 s8 PlayerTable_GetBuntTacticTrait(void *arg0) {
-    return ((struct { u8 pad[0x74]; s32 a : 16; s32 b : 2; s32 c : 14; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->buntTactic;
 }
 
 /* Tells whether the player often swings for power or for contact, given his number. */
 s8 PlayerTable_GetSwingTrait(void *arg0) {
-    return ((struct { u8 pad[0x74]; s32 a : 18; s32 b : 2; s32 c : 12; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->swing;
 }
 
 /* Tells whether the player swings from the first pitch or waits for his pitch, given his number. */
 s8 PlayerTable_GetPatienceTrait(void *arg0) {
-    return ((struct { u8 pad[0x74]; u32 a : 20; s32 b : 2; u32 c : 10; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->patience;
 }
 
 /* Tells whether the player steals often or seldom, given his number. */
 s8 PlayerTable_GetStealTacticTrait(void *arg0) {
-    return ((struct { u8 pad[0x74]; u32 a : 22; s32 b : 2; u32 c : 8; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->stealTactic;
 }
 
 /* Tells whether the player runs the bases aggressively, given his number. */
 s8 PlayerTable_HasAggressiveRunningTrait(void *arg0) {
-    return ((struct { u8 pad[0x74]; u32 a : 24; s32 b : 2; u32 c : 6; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->aggressiveRunning;
 }
 
 /* Tells whether the player fields aggressively, given his number. */
 s8 PlayerTable_HasAggressiveFieldingTrait(void *arg0) {
-    return ((struct { u8 pad[0x74]; u32 a : 26; s32 b : 2; u32 c : 4; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->aggressiveFielding;
 }
 
 /* Tells whether a player who does not pitch is a favourite of the fans, given his number. */
 s32 PlayerTable_HasPopularBatterTrait(void *arg0) {
-    return (s8)((struct { u8 pad[0x74]; u32 a : 15; u32 b : 1; u32 c : 16; } *)PlayerTable_GetById())->b != 0;
+    return (s8)((PackedPlayer *)PlayerTable_GetById())->popularBatter != 0;
 }
 
 s32 PlayerTable_GetPitchSpeed(void *arg0) {
-    return ((struct { u8 pad[0x78]; u32 a : 6; u32 b : 8; u32 c : 18; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->pitchSpeed;
 }
 
 /* Sets how fast a pitcher throws, by his number. */
 void PlayerTable_SetPitchSpeed(void *arg0, u32 arg1) {
-    struct { u8 pad[0x78]; u32 a : 6; u32 b : 8; u32 c : 18; } *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 < 0x50) {
         arg1 = 0x50;
     }
     if ((u8)arg1 > 0xAA) {
         arg1 = 0xAA;
     }
-    p->b = arg1;
+    p->pitchSpeed = arg1;
 }
 
 u8 PlayerTable_GetControl(void *arg0) {
-    return ((struct { u8 pad[0x78]; u32 a : 14; u32 b : 8; u32 c : 8; s32 d : 2; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->control;
 }
 
 void PlayerTable_SetControl(u32 arg0, u32 arg1) {
-    ((struct { u8 pad[0x78]; u32 a : 14; u32 b : 8; u32 c : 8; s32 d : 2; } *)PlayerTable_GetById())->b = arg1;
+    ((PackedPlayer *)PlayerTable_GetById())->control = arg1;
 }
 
 u8 PlayerTable_GetStamina(void *arg0) {
-    return ((struct { u8 pad[0x78]; u32 a : 22; u32 b : 8; u32 c : 2; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->stamina;
 }
 
 void PlayerTable_SetStamina(u32 arg0, u32 arg1) {
-    ((struct { u8 pad[0x78]; u32 a : 14; u32 b : 8; u32 c : 8; s32 d : 2; } *)PlayerTable_GetById())->c = arg1;
+    ((PackedPlayer *)PlayerTable_GetById())->stamina = arg1;
 }
 
 /* Tells how fast the pitcher recovers from being tired, given his number. */
 s8 PlayerTable_GetRecoveryTrait(void *arg0) {
-    return ((struct { u8 pad[0x78]; u32 a : 14; u32 b : 8; u32 c : 8; s32 d : 2; } *)PlayerTable_GetById())->d;
+    return ((PackedPlayer *)PlayerTable_GetById())->recovery;
 }
 
 /* Tells how much the condition changes what the pitcher does, given his number. */
 s8 PlayerTable_GetPitcherConsistencyTrait(void *arg0) {
-    return ((struct { u8 pad[0x7C]; s32 a : 2; s32 b : 2; u32 c : 28; } *)PlayerTable_GetById())->a;
+    return ((PackedPlayer *)PlayerTable_GetById())->pitcherConsistency;
 }
 
 /* Tells whether a pitcher throws a heavy ball, hard to hit far, or a light one, given his number. */
 s8 PlayerTable_GetHeavyBallTrait(void *arg0) {
-    return ((struct { u8 pad[0x7C]; s32 a : 2; s32 b : 2; u32 c : 28; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->heavyBall;
 }
 
 void PlayerTable_SetHeavyBallTrait(void *arg0, s8 arg1) {
-    struct { u8 pad[0x7C]; s32 a : 2; s32 b : 2; u32 c : 28; } *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 < -1) {
         arg1 = -1;
     }
     if (arg1 > 1) {
         arg1 = 1;
     }
-    p->b = arg1;
+    p->heavyBall = arg1;
 }
 
 /* Tells whether a badly thrown pitch tends to miss the middle or go right there, given his number. */
 s8 PlayerTable_GetSafePitchTrait(void *arg0) {
-    return ((struct { u8 pad[0x7C]; u32 a : 4; s32 b : 2; u32 c : 26; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->safePitch;
 }
 
 void PlayerTable_SetSafePitchTrait(void *arg0, s8 arg1) {
-    struct { u8 pad[0x7C]; u32 a : 4; s32 b : 2; u32 c : 26; } *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 < -1) {
         arg1 = -1;
     }
     if (arg1 > 1) {
         arg1 = 1;
     }
-    p->b = arg1;
+    p->safePitch = arg1;
 }
 
 /* Tells how much spin the pitcher's breaking balls have, given his number. */
 s8 PlayerTable_GetBreakingSpinTrait(void *arg0) {
-    return ((struct { u8 pad[0x7C]; u32 a : 6; s32 b : 2; u32 c : 24; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->breakingSpin;
 }
 
 /* Tells how much life the pitcher's fastball has, given his number. */
 s8 PlayerTable_GetFastballLifeTrait(void *arg0) {
-    return ((struct { u8 pad[0x7C]; u32 a : 8; s32 b : 2; u32 c : 22; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->fastballLife;
 }
 
 /* Tells whether the pitcher's ball spins like a gyroscope, given his number. */
 s32 PlayerTable_HasGyroballTrait(void) {
-    return (s8)((struct { u8 pad[0x7C]; u32 a : 10; u32 b : 1; u32 c : 21; } *)PlayerTable_GetById())->b != 0;
+    return (s8)((PackedPlayer *)PlayerTable_GetById())->gyroball != 0;
 }
 
 void PlayerTable_SetGyroballTrait(void *unused, s8 arg1) {
-    struct { u8 pad[0x7C]; u32 a : 10; u32 b : 1; u32 c : 21; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
     p = PlayerTable_GetById();
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->b = v;
+    p->gyroball = v;
 }
 
 /* Tells whether the pitcher's fastball sometimes turns inside or outside, given his number. */
 s32 PlayerTable_HasNaturalCutTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x7C) >> 20) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->naturalCut) != 0;
 }
 
 /* Tells how the pitcher does with runners in scoring position, given his number. */
 s8 PlayerTable_GetPinchPitchingTrait(void *arg0) {
-    return ((struct { u8 pad[0x7C]; u32 a : 12; s32 b : 2; u32 c : 18; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->pinchPitching;
 }
 
 /* Tells how the player pitches after giving up a hit, given his number. */
 s8 PlayerTable_GetAfterHitTrait(void *arg0) {
-    return ((struct { u8 pad[0x7C]; u32 a : 14; s32 b : 2; u32 c : 16; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->afterHit;
 }
 
 /* Tells whether the pitcher tends to win or to lose games by luck, given his number. */
 s8 PlayerTable_GetLuckTrait(void *arg0) {
-    return ((struct { u8 pad[0x7C]; u32 a : 16; s32 b : 2; u32 c : 14; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->luck;
 }
 
 /* Tells how quick the pitcher delivers with runners on, given his number. */
 s8 PlayerTable_GetQuickReleaseTrait(void *arg0) {
-    return ((struct { u8 pad[0x7C]; u32 a : 18; s32 b : 2; u32 c : 12; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->quickRelease;
 }
 
 void PlayerTable_SetQuickReleaseTrait(void *arg0, s8 arg1) {
-    struct { u8 pad[0x7C]; u32 a : 18; s32 b : 2; u32 c : 12; } *p = PlayerTable_GetById();
+    PackedPlayer *p = PlayerTable_GetById();
     if (arg1 < -1) {
         arg1 = -1;
     }
     if (arg1 > 1) {
         arg1 = 1;
     }
-    p->b = arg1;
+    p->quickRelease = arg1;
 }
 
 /* Tells how the pitcher does against left-handed batters, given his number. */
 s8 PlayerTable_GetVersusLeftyBatterTrait(void *arg0) {
-    return ((struct { u8 pad[0x7C]; u32 a : 20; s32 b : 2; u32 c : 10; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->versusLeftyBatter;
 }
 
 /* Tells whether the pitcher does badly with runners on base, given his number. */
 u32 PlayerTable_HasPoorSetPositionTrait(void *arg0) {
-    return (s8)((struct { u8 pad[0x7C]; u32 a : 22; u32 b : 1; u32 c : 9; } *)PlayerTable_GetById())->b != 0;
+    return (s8)((PackedPlayer *)PlayerTable_GetById())->poorSetPosition != 0;
 }
 
 /* Tells whether a pitcher is good at throwing to the bases, given his number. */
 s32 PlayerTable_HasPickoffTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x7C) >> 8) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->pickoff) != 0;
 }
 
 void PlayerTable_SetPickoffTrait(void *unused, s8 arg1) {
-    struct { u8 pad[0x7C]; u32 a : 23; u32 b : 1; u32 c : 8; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
     p = PlayerTable_GetById();
     if (v < 0) {
@@ -1275,16 +1275,16 @@ void PlayerTable_SetPickoffTrait(void *unused, s8 arg1) {
     if (v > 1) {
         v = 1;
     }
-    p->b = v;
+    p->pickoff = v;
 }
 
 /* Tells whether the pitcher's motion hides what he throws, given his number. */
 s32 PlayerTable_HasSameDeliveryTrait(void) {
-    return (s8)((struct { u8 pad[0x7C]; u32 a : 24; u32 b : 1; u32 c : 7; } *)PlayerTable_GetById())->b != 0;
+    return (s8)((PackedPlayer *)PlayerTable_GetById())->sameDelivery != 0;
 }
 
 void PlayerTable_SetSameDeliveryTrait(void *unused, s8 arg1) {
-    struct { u8 pad[0x7C]; u32 a : 24; u32 b : 1; u32 c : 7; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
     p = PlayerTable_GetById();
     if (v < 0) {
@@ -1293,183 +1293,183 @@ void PlayerTable_SetSameDeliveryTrait(void *unused, s8 arg1) {
     if (v > 1) {
         v = 1;
     }
-    p->b = v;
+    p->sameDelivery = v;
 }
 
 /* Tells whether the pitcher controls low pitches well, given his number. */
 s32 PlayerTable_HasLowPitchTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x7C) >> 6) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->lowPitch) != 0;
 }
 
 /* Tells whether the pitcher does well with two strikes, given his number. */
 s32 PlayerTable_HasDrKTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x7C) >> 5) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->drK) != 0;
 }
 
 void PlayerTable_SetDrKTrait(void *unused, s8 arg1) {
-    struct { u32 a : 26; u32 f : 1; u32 b : 5; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
-    p = (void *)((u8 *)PlayerTable_GetById() + 0x7C);
+    p = PlayerTable_GetById();
     if (v < 0) {
         v = 0;
     }
     if (v > 1) {
         v = 1;
     }
-    p->f = v;
+    p->drK = v;
 }
 
 /* Tells whether the pitcher walks many batters, given his number. */
 s32 PlayerTable_HasWildTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x7C) >> 4) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->wild) != 0;
 }
 
 /* Tells whether the pitcher relaxes too much against weak batters, given his number. */
 s32 PlayerTable_HasCarelessTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x7C) >> 3) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->careless) != 0;
 }
 
 /* Tells whether the player shows no tiredness or feelings, given his number. */
 s32 PlayerTable_HasPokerFaceTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x7C) >> 2) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->pokerFace) != 0;
 }
 
 /* Tells whether the pitcher makes batters nervous, given his number. */
 s32 PlayerTable_HasIntimidatingPitcherTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x7C) >> 1) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->intimidatingPitcher) != 0;
 }
 
 void PlayerTable_SetIntimidatingPitcherTrait(void *unused, s8 arg1) {
-    struct { u32 a : 30; u32 f : 1; u32 b : 1; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
-    p = (void *)((u8 *)PlayerTable_GetById() + 0x7C);
+    p = PlayerTable_GetById();
     if (v < 0) {
         v = 0;
     }
     if (v > 1) {
         v = 1;
     }
-    p->f = v;
+    p->intimidatingPitcher = v;
 }
 
 /* Tells whether the player pitches full of fighting spirit, given his number. */
 s32 PlayerTable_HasBattlerTrait(void) {
-    return (s8)(*(u32 *)((u8 *)PlayerTable_GetById() + 0x7C) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->battler) != 0;
 }
 
 void PlayerTable_SetBattlerTrait(void *unused, s8 arg1) {
-    struct { u32 a : 31; u32 f : 1; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
-    p = (void *)((u8 *)PlayerTable_GetById() + 0x7C);
+    p = PlayerTable_GetById();
     if (v < 0) {
         v = 0;
     }
     if (v > 1) {
         v = 1;
     }
-    p->f = v;
+    p->battler = v;
 }
 
 /* Tells whether the player loses his cool when he is hit, given his number. */
 s32 PlayerTable_HasShortTemperTrait(void) {
-    return (s8)((struct { u8 pad[0x80]; u32 a : 1; u32 b : 31; } *)PlayerTable_GetById())->a != 0;
+    return (s8)((PackedPlayer *)PlayerTable_GetById())->shortTemper != 0;
 }
 
 /* Tells whether the pitcher is slow at getting going, given his number. */
 s32 PlayerTable_HasSlowStarterTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x80) >> 30) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->slowStarter) != 0;
 }
 
 /* Tells whether the pitcher does well in the late innings, given his number. */
 s32 PlayerTable_HasStrongFinisherTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x80) >> 29) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->strongFinisher) != 0;
 }
 
 void PlayerTable_SetStrongFinisherTrait(void *unused, s8 arg1) {
-    struct { u32 a : 2; u32 f : 1; u32 b : 29; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
-    p = (void *)((u8 *)PlayerTable_GetById() + 0x80);
+    p = PlayerTable_GetById();
     if (v < 0) {
         v = 0;
     }
     if (v > 1) {
         v = 1;
     }
-    p->f = v;
+    p->strongFinisher = v;
 }
 
 /* Tells whether the pitcher does badly when closing out a game, given his number. */
 s32 PlayerTable_HasPoorCloserTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x80) >> 28) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->poorCloser) != 0;
 }
 
 /* Tells whether the pitcher fields well the balls hit back to him, given his number. */
 s32 PlayerTable_HasReflexesTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x80) >> 27) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->reflexes) != 0;
 }
 
 void PlayerTable_SetReflexesTrait(void *unused, s8 arg1) {
-    struct { u32 a : 4; u32 f : 1; u32 b : 27; } *p;
+    PackedPlayer *p;
     s32 v = arg1;
-    p = (void *)((u8 *)PlayerTable_GetById() + 0x80);
+    p = PlayerTable_GetById();
     if (v < 0) {
         v = 0;
     }
     if (v > 1) {
         v = 1;
     }
-    p->f = v;
+    p->reflexes = v;
 }
 
 /* Tells whether the pitcher throws mostly fastballs or mostly breaking balls, given his number. */
 s8 PlayerTable_GetPitchMixTrait(void *arg0) {
-    return ((struct { u8 pad[0x80]; u32 a : 7; s32 b : 2; u32 c : 23; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->pitchMix;
 }
 
 /* Tells whether the pitcher works at a quick tempo, given his number. */
 s32 PlayerTable_HasQuickTempoTrait(void) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x80) >> 25) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->quickTempo) != 0;
 }
 
 /* Tells whether the pitcher is a favourite of the fans, given his number. */
 s32 PlayerTable_HasPopularPitcherTrait(void *arg0) {
-    return (s8)((*(u32 *)((u8 *)PlayerTable_GetById() + 0x80) >> 26) & 1) != 0;
+    return (s8)(((PackedPlayer *)PlayerTable_GetById())->popularPitcher) != 0;
 }
 
 /* Tells whether the player often pulls the ball, given his number. */
 u32 PlayerTable_HasPullHitterTrait(void) {
-    return *(u32 *)((u8 *)PlayerTable_GetById() + 0x74) & 1;
+    return ((PackedPlayer *)PlayerTable_GetById())->pullHitter;
 }
 
 /* Tells whether the player is good at catching barehanded, given his number. */
 u32 PlayerTable_HasBarehandTrait(void) {
-    return ((struct { u8 pad[0x74]; u32 a : 29; u32 b : 1; u32 c : 2; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->barehand;
 }
 
 /* Tells whether the player turns double plays easily, given his number. */
 u32 PlayerTable_HasPivotManTrait(void) {
-    return (*(u32 *)((u8 *)PlayerTable_GetById() + 0x74) >> 1) & 1;
+    return ((PackedPlayer *)PlayerTable_GetById())->pivotMan;
 }
 
 /* Tells whether the player is better or worse in day games, given his number. */
 s32 PlayerTable_GetDayGameTrait(void) {
-    return ((struct { u8 pad[0x78]; s32 a : 2; u32 b : 30; } *)PlayerTable_GetById())->a;
+    return ((PackedPlayer *)PlayerTable_GetById())->dayGame;
 }
 
 /* Tells whether the player is better or worse in night games, given his number. */
 s32 PlayerTable_GetNightGameTrait(void) {
-    return ((struct { u8 pad[0x78]; u32 a : 4; s32 b : 2; u32 c : 26; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->nightGame;
 }
 
 /* Tells whether the player is better or worse in the rain, given his number. */
 s32 PlayerTable_GetRainTrait(void) {
-    return ((struct { u8 pad[0x78]; u32 a : 2; s32 b : 2; u32 c : 28; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->rain;
 }
 
 void *Roster_GetTeamSlot(u32 arg0, u32 arg1);
 s32 Roster_GetTeamPlayerIdAt(u8 arg0, s16 arg1);
 u32 PlayerTable_GetProYears(void) {
-    return ((struct { u8 pad[0x84]; u32 a : 9; u32 b : 6; u32 c : 17; } *)PlayerTable_GetById())->b;
+    return ((PackedPlayer *)PlayerTable_GetById())->proYears;
 }
 
 s32 Roster_CountTeamPlayers(u8 arg0) {
@@ -1489,7 +1489,7 @@ s32 Roster_CountTeamPlayers(u8 arg0) {
 }
 
 s32 Roster_GetTeamPlayerIdAt(u8 arg0, s16 arg1) {
-    return *(u16 *)Roster_GetTeamSlot(arg0, arg1);
+    return ((RosterSlot *)Roster_GetTeamSlot(arg0, arg1))->playerId;
 }
 
 /* Looks for a player's number among the slots of a team or of the free agents. */
@@ -1497,13 +1497,13 @@ s16 Roster_FindSlotById(u8 arg0, u16 arg1) {
     s16 i;
     if (arg0 != 0) {
         for (i = 0; i < lbl_1_bss_11F00; i++) {
-            if (arg1 == *(u16 *)Roster_GetTeamSlot(arg0, i)) {
+            if (arg1 == ((RosterSlot *)Roster_GetTeamSlot(arg0, i))->playerId) {
                 return i;
             }
         }
     } else {
         for (i = 0; i < (s32)lbl_1_bss_11F04[0]; i++) {
-            if (arg1 == *(u16 *)Roster_GetTeamSlot(arg0, i)) {
+            if (arg1 == ((RosterSlot *)Roster_GetTeamSlot(arg0, i))->playerId) {
                 return i;
             }
         }

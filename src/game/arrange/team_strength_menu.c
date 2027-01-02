@@ -1,5 +1,9 @@
 /* TeamStrengthMenu, CityMenu and TeamGrid. Code from 0x3E650 to 0x3F000 of ovl_main. */
 #include "common.h"
+#include "game/arrange/chunk_list_data.h"
+#include "game/roster/block_list.h"
+#include "game/roster/offset_of.h"
+#include "game/arrange/city_list_data.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "engine/sound/sound.h"
@@ -24,27 +28,23 @@
 #include "game/arrange/city_menu_data.h"
 
 /* Team Strength Menu: 0x45C0 bytes. */
-typedef struct TeamStrengthMenu {
-    u8 pad0[0x45B0];
-    /* 45B0 */ void *teamGrid;
-    u8 pad45B4[0xC];
-} TeamStrengthMenu;
+#include "game/arrange/team_strength_menu_data.h"
 
 #pragma cplusplus on
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
     u32 chunk = i >> 6;
     u32 idx = i & 0x3F;
-    u8 *node = list + 0x14;
+    u8 *node = ((ChunkList *)list)->obj14;
     u32 j;
     for (j = 0; j < chunk; j++) {
-        node = *(u8 **)(node + 4);
+        node = (u8 *)((ListBlock *)node)->next;
     }
     return node + idx * 0x70;
 }
 static inline Rank3D0B0 *ChunkList_70_At(u8 *list, u32 i) {
     u32 chunk = i >> 6;
     u32 idx = i & 0x3F;
-    RankNode3D0B0 *node = (RankNode3D0B0 *)(list + 0x14);
+    RankNode3D0B0 *node = (RankNode3D0B0 *)((ChunkList *)list)->obj14;
     u32 j;
     for (j = 0; j < chunk; j++) {
         node = node->next;
@@ -53,7 +53,7 @@ static inline Rank3D0B0 *ChunkList_70_At(u8 *list, u32 i) {
 }
 static inline Rank3D0B0 *ChunkList_70_Find(u8 *list, s32 id) {
     s32 i;
-    for (i = 0; i < *(s32 *)(list + 8); i++) {
+    for (i = 0; i < ((ChunkList *)list)->unk8; i++) {
         Rank3D0B0 *elem;
         if (id == ChunkList_70_At(list, i)->id) {
             elem = ChunkList_70_At(list, i);
@@ -365,22 +365,22 @@ extern "C" void StrengthTable_Fill(void *);
 extern "C" void TeamStrengthMenu_BuildParts(void *self) {
     u8 *p = (u8 *)self;
     s16 *q;
-    *(void **)(p + 0x45B4) = Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 0);
-    ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(p + 0x45B4), 0);
-    (*(V1_3E8E4 **)(p + 0x45B4))->set(504.0f, 105.0f);
+    ((TeamStrengthMenu *)p)->unk45B4 = Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 0);
+    ((void (*)(void *, s32))Pane_SetRoot)(((TeamStrengthMenu *)p)->unk45B4, 0);
+    (((V1_3E8E4 *)((TeamStrengthMenu *)p)->unk45B4))->set(504.0f, 105.0f);
     q = Layout_GetPlace(FILE_env_arrange_team_data_ranking, 0x40026A90);
-    Pane_SetPosXY(*(void **)(p + 0x45B4), q[0], q[1]);
-    *(void **)(p + 0x45B0) = TeamGrid_New(self, (void *)Screen_GetLayer(self, 5), 2, 0xA, 2, 0x92, 0, 1, 0.0f);
-    ((void (*)(void *, s32))fn_1_3EAEC)(*(void **)(p + 0x45B0), 0);
+    Pane_SetPosXY(((TeamStrengthMenu *)p)->unk45B4, q[0], q[1]);
+    ((TeamStrengthMenu *)p)->teamGrid = TeamGrid_New(self, (void *)Screen_GetLayer(self, 5), 2, 0xA, 2, 0x92, 0, 1, 0.0f);
+    ((void (*)(void *, s32))fn_1_3EAEC)(((TeamStrengthMenu *)p)->teamGrid, 0);
     q = Layout_GetPlace(FILE_env_arrange_team_data_ranking, 0x40026A98);
-    TeamGrid_SetPos(*(void **)(p + 0x45B0), q[0], q[1]);
-    if (Scene_HasCursor(Scene_GetManager(), 0x4E)) TeamGrid_SetTeam(*(void **)(p + 0x45B0), (void *)Scene_LoadCursor(Scene_GetManager(), 0x4E, 0), 0);
-    *(void **)(p + 0x2938) = StrengthChart_CreateIn((void *)Screen_GetLayer(self, 4));
-    ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(p + 0x2938), 0);
+    TeamGrid_SetPos(((TeamStrengthMenu *)p)->teamGrid, q[0], q[1]);
+    if (Scene_HasCursor(Scene_GetManager(), 0x4E)) TeamGrid_SetTeam(((TeamStrengthMenu *)p)->teamGrid, (void *)Scene_LoadCursor(Scene_GetManager(), 0x4E, 0), 0);
+    ((TeamStrengthMenu *)p)->unk2938 = StrengthChart_CreateIn((void *)Screen_GetLayer(self, 4));
+    ((void (*)(void *, s32))Pane_SetRoot)(((TeamStrengthMenu *)p)->unk2938, 0);
     q = Layout_GetPlace(FILE_env_arrange_team_data_ranking, 0x40026A94);
-    Pane_SetPosXY(*(void **)(p + 0x2938), q[0], q[1]);
-    ((void (*)(void *))StrengthTable_Fill)(p + 0x293C);
-    ((V2_3E8E4 *)self)->sel(TeamGrid_GetTeam(*(void **)(p + 0x45B0), 0));
+    Pane_SetPosXY(((TeamStrengthMenu *)p)->unk2938, q[0], q[1]);
+    ((void (*)(void *))StrengthTable_Fill)(((TeamStrengthMenu *)p)->obj293C);
+    ((V2_3E8E4 *)self)->sel(TeamGrid_GetTeam(((TeamStrengthMenu *)p)->teamGrid, 0));
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -410,20 +410,20 @@ void TeamStrengthMenu_ShowTeam(u8 *arg0, s32 arg1) {
     u8 *data;
     s32 j;
 
-    StrengthChart_ShowData(*(u8 **)(arg0 + 0x2938), 0);
-    data = StrengthTable_FindTeam(arg0 + 0x293C, arg1);
+    StrengthChart_ShowData(((u8 *)((TeamStrengthMenu *)arg0)->unk2938), 0);
+    data = StrengthTable_FindTeam(((TeamStrengthMenu *)arg0)->obj293C, arg1);
     if (data != 0) {
-        StrengthChart_ShowData(*(u8 **)(arg0 + 0x2938), 1);
-        StrengthChart_SetCount(*(void **)(arg0 + 0x2938), StrengthTable_GetTeamCount((int *)(arg0 + 0x293C)), 0);
+        StrengthChart_ShowData(((u8 *)((TeamStrengthMenu *)arg0)->unk2938), 1);
+        StrengthChart_SetCount(((TeamStrengthMenu *)arg0)->unk2938, StrengthTable_GetTeamCount((int *)(arg0 + OFFSET_OF(TeamStrengthMenu, obj293C))), 0);
         for (i = 1; i < 5; i++) {
-            StrengthChart_SetCount(*(void **)(arg0 + 0x2938), TeamStrength_GetPlayerCount((s32 *)data, i), i);
+            StrengthChart_SetCount(((TeamStrengthMenu *)arg0)->unk2938, TeamStrength_GetPlayerCount((s32 *)data, i), i);
         }
         for (j = 0; j < 20; j++) {
             s32 rate;
-            StrengthChart_SetValue(*(void **)(arg0 + 0x2938), j, TeamStrength_GetValue((f32 *)data, j));
+            StrengthChart_SetValue(((TeamStrengthMenu *)arg0)->unk2938, j, TeamStrength_GetValue((f32 *)data, j));
             rate = TeamStrength_GetScore(data, j);
-            StrengthChart_SetBar(*(u8 **)(arg0 + 0x2938), j, rate);
-            StrengthChart_SetRank(*(void **)(arg0 + 0x2938), StrengthTable_GetRank(arg0 + 0x293C, arg1, j), j);
+            StrengthChart_SetBar(((u8 *)((TeamStrengthMenu *)arg0)->unk2938), j, rate);
+            StrengthChart_SetRank(((TeamStrengthMenu *)arg0)->unk2938, StrengthTable_GetRank(arg0 + OFFSET_OF(TeamStrengthMenu, obj293C), arg1, j), j);
         }
     }
 }
@@ -442,31 +442,31 @@ void *CityMenu_New(s32 arg0) {
 /* Prepares the city screen, with three lists of cities. */
 void *CityMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_3B18);
-    ListCursor_Create((u8 *)arg0 + 0x2954);
-    Slide_Create((u8 *)arg0 + 0x29C0);
-    __construct_array((u8 *)arg0 + 0x2A50, CityList_Create, CityList_Destroy, 0x520, 3);
-    *(int *)((u8 *)arg0 + 0x2938) = 0;
-    *(int *)((u8 *)arg0 + 0x293C) = 0;
-    *(int *)((u8 *)arg0 + 0x2940) = 0;
-    *(int *)((u8 *)arg0 + 0x2944) = 0;
-    *(int *)((u8 *)arg0 + 0x2948) = 0;
-    *(int *)((u8 *)arg0 + 0x2A40) = 0;
-    *(int *)((u8 *)arg0 + 0x2A44) = 0;
-    *(int *)((u8 *)arg0 + 0x294C) = 0;
-    *(int *)((u8 *)arg0 + 0x2950) = 0;
+    ((CityMenu *)arg0)->vtable = ((u8 *)lbl_1_data_3B18);
+    ListCursor_Create(((CityMenu *)arg0)->obj2954);
+    Slide_Create(((CityMenu *)arg0)->obj29C0);
+    __construct_array((u8 *)((CityMenu *)arg0)->lists, CityList_Create, CityList_Destroy, 0x520, 3);
+    *(int *)&((CityMenu *)arg0)->unk2938 = 0;
+    *(int *)&((CityMenu *)arg0)->unk293C = 0;
+    *(int *)&((CityMenu *)arg0)->unk2940 = 0;
+    *(int *)&((CityMenu *)arg0)->unk2944 = 0;
+    *(int *)&((CityMenu *)arg0)->scrollBar = 0;
+    *(int *)&((CityMenu *)arg0)->unk2A40 = 0;
+    *(int *)&((CityMenu *)arg0)->unk2A44 = 0;
+    ((CityMenu *)arg0)->unk294C = 0;
+    ((CityMenu *)arg0)->unk2950 = 0;
     return arg0;
 }
 
 /* Frees one of the three lists of cities. */
 int CityList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        PictureList_Destroy((u8 *)arg0 + 0x500, -1);
-        PictureList_Destroy((u8 *)arg0 + 0x4E4, -1);
-        Picture_Destroy((u8 *)arg0 + 0x3C0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2C0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x1C0, -1);
-        Pane_Destroy((u8 *)arg0 + 0xE0, -1);
+        PictureList_Destroy(((CityList *)arg0)->obj500, -1);
+        PictureList_Destroy(((CityList *)arg0)->obj4E4, -1);
+        Picture_Destroy(((CityList *)arg0)->obj3C0, -1);
+        Picture_Destroy(((CityList *)arg0)->obj2C0, -1);
+        Picture_Destroy(((CityList *)arg0)->obj1C0, -1);
+        Pane_Destroy(((CityList *)arg0)->objE0, -1);
         Pane_Destroy(arg0, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -478,9 +478,9 @@ int CityList_Destroy(void *arg0, s32 arg1) {
 /* Frees the city screen. */
 int CityMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        __destroy_arr((u8 *)arg0 + 0x2A50, CityList_Destroy, 0x520, 3);
-        Slide_Destroy((u8 *)arg0 + 0x29C0, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2954, -1);
+        __destroy_arr((u8 *)((CityMenu *)arg0)->lists, CityList_Destroy, 0x520, 3);
+        Slide_Destroy(((CityMenu *)arg0)->obj29C0, -1);
+        ListCursor_Destroy(((CityMenu *)arg0)->obj2954, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -502,34 +502,34 @@ extern "C" void CityMenu_Release(CityMenu *self) {
     VCls3D3DC *p;
     s32 i;
     s32 j;
-    p = *(VCls3D3DC **)((u8 *)self + 0x2938);
+    p = ((VCls3D3DC *)((CityMenu *)self)->unk2938);
     if (p != 0) {
         if (p != 0) p->vf08(1);
         self->unk2938 = 0;
     }
-    p = *(VCls3D3DC **)((u8 *)self + 0x293C);
+    p = ((VCls3D3DC *)((CityMenu *)self)->unk293C);
     if (p != 0) {
         if (p != 0) p->vf08(1);
         self->unk293C = 0;
     }
-    p = *(VCls3D3DC **)((u8 *)self + 0x2940);
+    p = ((VCls3D3DC *)((CityMenu *)self)->unk2940);
     if (p != 0) {
         if (p != 0) p->vf08(1);
         self->unk2940 = 0;
     }
-    p = *(VCls3D3DC **)((u8 *)self + 0x2944);
+    p = ((VCls3D3DC *)((CityMenu *)self)->unk2944);
     if (p != 0) {
         if (p != 0) p->vf08(1);
         self->unk2944 = 0;
     }
     for (i = 0; i < 3; i++) {
-        CityList_Release((u8 *)self + 0x2A50 + i * 0x520);
+        CityList_Release((u8 *)((CityMenu *)self)->lists + i * 0x520);
     }
     for (j = 0; j < 2; j++) {
-        p = *(VCls3D3DC **)((u8 *)self + j * 4 + 0x294C);
+        p = *(VCls3D3DC **)((u8 *)self + j * 4 + OFFSET_OF(CityMenu, unk294C));
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)((u8 *)self + j * 4 + 0x294C) = 0;
+            *(void **)((u8 *)self + j * 4 + OFFSET_OF(CityMenu, unk294C)) = 0;
         }
     }
     fn_1_E4D1C((u8 *)self);

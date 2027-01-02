@@ -1,5 +1,7 @@
 /* FormIcon and ZoneGrid. Code from 0x70AA4 to 0x713B4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -835,40 +837,53 @@ static inline s32 IsC6FE7C(u8 *p)
 extern void *lbl_1_data_88B0[];
 #pragma cplusplus on
 
+/* 0x310 bytes */
+typedef struct FormIcon {
+    /* 000 */ Pane pane_;
+    /* 0DC */ u8 padDC[0x4];
+    /* 0E0 */ Pane pane;
+    /* 1BC */ u8 pad1BC[0x4];
+    /* 1C0 */ void *unk1C0;
+    /* 1C4 */ void *unk1C4;
+    /* 1C8 */ void *unk1C8;
+    /* 1CC */ u8 pad1CC[0x4];
+    /* 1D0 */ s32 unk1D0;
+    /* 1D4 */ u8 pad1D4[0xC];
+    /* 1E0 */ Picture picture1E0;
+    /* 2D4 */ u8 pad2D4[0x10];
+    /* 2E4 */ s32 unk2E4;
+    /* 2E8 */ u8 unk2E8;
+    /* 2EC */ s32 unk2EC;
+    /* 2F0 */ s32 unk2F0;
+    /* 2F4 */ u8 pad2F4[0xC];
+    /* 300 */ s32 picture300;
+    /* 304 */ u8 pad304[0xC];
+} FormIcon;
+
 extern "C" void *FormIcon_New(void *arg0, s32 arg1) {
     V70AA4 *p = (V70AA4 *)Memory_NewInHeap(0x310, 1);
     if (p != 0) {
         s32 z;
         Pane_Create(p);
         *(void **)p = ((u8 *)lbl_1_data_88B0);
-        Pane_Create((u8 *)p + 0xE0);
+        Pane_Create(&((FormIcon *)p)->pane);
         z = 0;
-        *(s32 *)((u8 *)p + 0x1C0) = z;
-        *(s32 *)((u8 *)p + 0x1C4) = z;
-        *(s32 *)((u8 *)p + 0x1C8) = z;
-        *(s32 *)((u8 *)p + 0x1D0) = z;
-        Picture_Create((u8 *)p + 0x1E0);
-        *(s32 *)((u8 *)p + 0x2E4) = z;
-        *(u8 *)((u8 *)p + 0x2E8) = z;
-        *(s32 *)((u8 *)p + 0x2EC) = z;
-        *(s32 *)((u8 *)p + 0x2F0) = z;
-        *(s32 *)((u8 *)p + 0x300) = 0xFF;
+        *(s32 *)&((FormIcon *)p)->unk1C0 = z;
+        *(s32 *)&((FormIcon *)p)->unk1C4 = z;
+        *(s32 *)&((FormIcon *)p)->unk1C8 = z;
+        ((FormIcon *)p)->unk1D0 = z;
+        Picture_Create(&((FormIcon *)p)->picture1E0);
+        ((FormIcon *)p)->unk2E4 = z;
+        ((FormIcon *)p)->unk2E8 = z;
+        ((FormIcon *)p)->unk2EC = z;
+        ((FormIcon *)p)->unk2F0 = z;
+        ((FormIcon *)p)->picture300 = 0xFF;
     }
     Screen_AttachNode(p, arg0);
     p->v3C(arg1);
     return p;
 }
 
-typedef struct FormIcon {
-    /* 0000 */ u8 pad0[0xE0];
-    /* 00E0 */ u8 objE0[0xE0];
-    /* 01C0 */ void *unk1C0;
-    /* 01C4 */ void *unk1C4;
-    /* 01C8 */ void *unk1C8;
-    /* 01CC */ u8 pad1CC[0x4];
-    /* 01D0 */ u8 obj1D0[0x130];
-    /* 0300 */ s32 unk300;
-} FormIcon;
 extern "C" void *FormIcon_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_88B0[];
     if (arg0 != 0) {
@@ -882,7 +897,7 @@ extern "C" void *FormIcon_Destroy(void *arg0, s32 arg1) {
             delete ((V6E0F0 *)((FormIcon *)p)->unk1C0);
             *(V6E0F0 **)((u8 *)&((FormIcon *)p)->unk1C0) = 0;
         }
-        u8 *q = ((FormIcon *)p)->obj1D0;
+        u8 *q = (u8 *)&((FormIcon *)p)->unk1D0;
         if (q != 0) {
             if (*(V6E0F0 **)q != 0) {
                 delete *(V6E0F0 **)q;
@@ -890,7 +905,7 @@ extern "C" void *FormIcon_Destroy(void *arg0, s32 arg1) {
             }
             Picture_Destroy(q + 0x10, -1);
         }
-        Pane_Destroy(((FormIcon *)p)->objE0, -1);
+        Pane_Destroy(&((FormIcon *)p)->pane, -1);
         Pane_Destroy(p, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -901,7 +916,7 @@ extern "C" void *FormIcon_Destroy(void *arg0, s32 arg1) {
 extern void FormIcon_UpdateChange(void *);
 extern void Pane_Draw(void *);
 void FormIcon_Draw(u8 *arg0) {
-    if (arg0[0x2E8] != 0) {
+    if (((FormIcon *)arg0)->unk2E8 != 0) {
         FormIcon_UpdateChange(arg0);
     }
     Pane_Draw(arg0);
@@ -917,16 +932,16 @@ s32 lbl_1_data_88A0[2] = { 0x40083780, 0x4008381C };
 f32 depth70CCC = 0.85f;
 extern "C" void FormIcon_Build(u8 *arg0, void *arg1) {
     ((FormIcon *)arg0)->unk1C8 = arg1;
-    Screen_AttachNode(((FormIcon *)arg0)->objE0, arg0);
-    Pane_SetRoot(arg0 + 0xE0, 0);
-    Pane_SetScaleY(arg0 + 0xE0, depth70CCC);
-    ((FormIcon *)arg0)->unk1C0 = AnimPicture_CreateIn(((FormIcon *)arg0)->unk1C8, arg0 + 0xE0);
+    Screen_AttachNode(&((FormIcon *)arg0)->pane, arg0);
+    Pane_SetRoot(arg0 + OFFSET_OF(FormIcon, pane), 0);
+    Pane_SetScaleY(arg0 + OFFSET_OF(FormIcon, pane), depth70CCC);
+    ((FormIcon *)arg0)->unk1C0 = AnimPicture_CreateIn(((FormIcon *)arg0)->unk1C8, arg0 + OFFSET_OF(FormIcon, pane));
     fn_1_159B8(((FormIcon *)arg0)->unk1C0, FILE_env_common, faces70CCC[0]);
     PictureAnim_SetLoop((void *)fn_1_159C0(((FormIcon *)arg0)->unk1C0), 1);
     PictureAnim_SetPlaying((void *)fn_1_159C0(((FormIcon *)arg0)->unk1C0), 1);
     Picture_SetLinearFilter(fn_1_159C8(((FormIcon *)arg0)->unk1C0), 1);
     Pane_SetRoot(((FormIcon *)arg0)->unk1C0, 0);
-    ((FormIcon *)arg0)->unk1C4 = AnimPicture_CreateIn(((FormIcon *)arg0)->unk1C8, arg0 + 0xE0);
+    ((FormIcon *)arg0)->unk1C4 = AnimPicture_CreateIn(((FormIcon *)arg0)->unk1C8, arg0 + OFFSET_OF(FormIcon, pane));
     fn_1_159B8(((FormIcon *)arg0)->unk1C4, FILE_env_common, overlays70CCC[0]);
     PictureAnim_SetLoop((void *)fn_1_159C0(((FormIcon *)arg0)->unk1C4), 1);
     PictureAnim_SetSpeed((void *)fn_1_159C0(((FormIcon *)arg0)->unk1C4), 0.2f);
@@ -953,7 +968,7 @@ extern "C" void FormIcon_SetPicture(void *arg0, s32 arg1) {
     if (Match_IsSuccessMode() ? 0 : (*(u32 *)Match_GetRules() >> 18) & 1) {
         arg1 = 7;
     }
-    if (((FormIcon *)self)->unk300 != arg1) {
+    if (((FormIcon *)self)->picture300 != arg1) {
         src = (f32 *)Pane_GetPos(((FormIcon *)self)->unk1C0);
         v[0] = src[0];
         v[1] = src[1];
@@ -973,14 +988,14 @@ extern "C" void FormIcon_SetPicture(void *arg0, s32 arg1) {
                 ((VObj70CCC *)((FormIcon *)self)->unk1C4)->vf10(1);
             }
         }
-        ((FormIcon *)self)->unk300 = arg1;
+        ((FormIcon *)self)->picture300 = arg1;
     }
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
 
 s32 FormIcon_GetPicture(void *arg0) {
-    return ((FormIcon *)arg0)->unk300;
+    return ((FormIcon *)arg0)->picture300;
 }
 
 void FormIcon_SetPlaying(u8 *arg0, s32 arg1) {

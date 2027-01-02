@@ -1,5 +1,6 @@
 /* LifeCareerStart, LifeDayEnd and LifeDayStart. Code from 0x47F3C8 to 0x47F914 of ovl_main. */
 #include "common.h"
+#include "game/ui/screen_types.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "engine/2d/update_task.h"
@@ -23,13 +24,14 @@
 #include "game/life/life_start_days.h"
 #include "game/season/day_simulator.h"
 
-/* Life Career Start: 0x2940 bytes. */
+/* 0x2940 bytes */
 typedef struct LifeCareerStart {
-    u8 pad0[0x292C];
+    /* 0000 */ Screen screen;
     /* 292C */ s32 rosterCheck;
     /* 2930 */ s32 lifeRivalMaker;
-    u8 pad2934[0xC];
+    /* 2934 */ u8 pad2934[0xC];
 } LifeCareerStart;
+
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -92,7 +94,7 @@ void *LifeCareerStart_New(void *arg0) {
 void *LifeCareerStart_Create(void *arg0) {
     PlainScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13B330);
-    *(s32 *)((u8 *)arg0 + 0x292C) = 0;
+    ((LifeCareerStart *)arg0)->rosterCheck = 0;
     return arg0;
 }
 

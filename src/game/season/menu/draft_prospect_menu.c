@@ -1,5 +1,7 @@
 /* DraftProspectMenu, DraftMenu and SeasonAwardEntry. Code from 0x64433C to 0x646588 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/season/menu/draft_menu_data.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -1460,7 +1462,8 @@ extern "C" inline void Math_ClearVec4(void *arg) {
 #pragma cplusplus reset
 
 typedef struct DraftProspectMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ u8 obj2BA8[0x6C];
@@ -1490,7 +1493,7 @@ typedef struct DraftProspectMenu {
 void *DraftProspectMenu_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     SeasonScreen_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_156EB8);
+    ((DraftProspectMenu *)p)->vtable = ((u8 *)lbl_1_data_156EB8);
     ((DraftProspectMenu *)p)->unk2BA4 = -1;
     ListCursor_Create(((DraftProspectMenu *)p)->obj2BA8);
     ((DraftProspectMenu *)p)->unk2C14 = 0;
@@ -1782,11 +1785,11 @@ void DraftProspectMenu_FinishProspectPrompt(u8 *arg0) {
 #pragma cplusplus on
 /* Takes the prospect the user chose, or passes, after the question. */
 extern "C" void DraftMenu_ConfirmPick(u8 *arg0) {
-    if (YesNoWindow_IsWaiting(*(void **)(arg0 + 0x37F8)) == 0) {
-        if (YesNoWindow_ReadAnswer(*(void **)(arg0 + 0x37F8)) != 0) {
+    if (YesNoWindow_IsWaiting(((DraftMenu *)arg0)->unk37F8) == 0) {
+        if (YesNoWindow_ReadAnswer(((DraftMenu *)arg0)->unk37F8) != 0) {
             void *team = Season_GetUserTeam();
-            if (arg0[0x2C18] != 0) {
-                s32 idx = CandidateList_GetSelectedIndex(*(void **)(arg0 + 0x2C2C));
+            if (((DraftMenu *)arg0)->unk2C18 != 0) {
+                s32 idx = CandidateList_GetSelectedIndex(((DraftMenu *)arg0)->unk2C2C);
                 u16 *entry;
                 Draft_Get();
                 entry = (u16 *)Draft_GetProspect((u8 *)Draft_GetBoard(), idx);
@@ -1806,8 +1809,8 @@ extern "C" void DraftMenu_ConfirmPick(u8 *arg0) {
             ((VObj64160C *)arg0)->vfC0(0x1A1, 0);
             Screen_SetState(arg0, 7);
         } else {
-            CursorFrame_SetStill(*(void **)(arg0 + 0x37F0), 0);
-            CandidateList_SetCursorStill(*(void **)(arg0 + 0x2C2C), 0);
+            CursorFrame_SetStill(((DraftMenu *)arg0)->unk37F0, 0);
+            CandidateList_SetCursorStill(((DraftMenu *)arg0)->unk2C2C, 0);
             DraftProspectMenu_SetStep(arg0, 0);
         }
     }
@@ -1856,11 +1859,11 @@ extern "C" void DraftMenu_DrawProspect(u8 *arg0, s32 arg1) {
     u32 pic;
     DraftScreen644 *self = (DraftScreen644 *)arg0;
     if (arg1 != 0) {
-        idx = CandidateList_GetSelectedIndex(*(void **)(arg0 + 0x2C2C));
+        idx = CandidateList_GetSelectedIndex(((DraftMenu *)arg0)->unk2C2C);
         Draft_Get();
         entry = (u16 *)Draft_GetProspect((u8 *)Draft_GetBoard(), idx);
         rec = PlayerTable_GetById((void *)entry[0]);
-        NumberText_SetValue(*(void **)(arg0 + 0x37EC), ((RetirePlayerDb *)Season_GetMode())->vf10(rec), 1, 0);
+        NumberText_SetValue(((DraftMenu *)arg0)->unk37EC, ((RetirePlayerDb *)Season_GetMode())->vf10(rec), 1, 0);
         if (PackedPlayer_GetThrowingHand(rec) == 0 && PackedPlayer_GetBattingSide(rec) == 0) {
             pic = handsTex644[0];
         } else if (PackedPlayer_GetThrowingHand(rec) == 0 && PackedPlayer_GetBattingSide(rec) == 1) {
@@ -1874,9 +1877,9 @@ extern "C" void DraftMenu_DrawProspect(u8 *arg0, s32 arg1) {
         } else if (PackedPlayer_GetThrowingHand(rec) == 1 && PackedPlayer_GetBattingSide(rec) == 2) {
             pic = handsTex644[5];
         }
-        Picture_Load(*(void **)(arg0 + 0x37D0), FILE_season_draft, pic);
+        Picture_Load(((DraftMenu *)arg0)->unk37D0, FILE_season_draft, pic);
         SeasonLayout_GetPicturePosition(&buf1, FILE_season_draft, handsPos644);
-        Pane_SetPos(*(void **)(arg0 + 0x37D0), &buf1);
+        Pane_SetPos(((DraftMenu *)arg0)->unk37D0, &buf1);
         p = arg0;
         for (s32 i = 0; i < 5; i++) {
             s32 on;
@@ -1892,13 +1895,13 @@ extern "C" void DraftMenu_DrawProspect(u8 *arg0, s32 arg1) {
             s32 a = DraftProspectMenu_CalcAbilityChartRadius(arg0, rec, i % 5);
             DraftProspectMenu_DrawAbilityChartSegment(arg0, i, a, DraftProspectMenu_CalcAbilityChartRadius(arg0, rec, (i + 1) % 5));
         }
-        Picture_Load(*(void **)(arg0 + 0x37E8), FILE_season_draft, skinTex644[PackedPlayer_GetSkinColor(rec) % 6]);
+        Picture_Load(((DraftMenu *)arg0)->unk37E8, FILE_season_draft, skinTex644[PackedPlayer_GetSkinColor(rec) % 6]);
         SeasonLayout_GetPicturePosition(&buf2, FILE_season_draft, skinPos644);
-        Pane_SetPos(*(void **)(arg0 + 0x37E8), &buf2);
-        Picture_Load(*(void **)(arg0 + 0x2C20), FILE_season_draft, positionTex644[PackedPlayer_GetMainPosition(rec) == 1]);
+        Pane_SetPos(((DraftMenu *)arg0)->unk37E8, &buf2);
+        Picture_Load(((DraftMenu *)arg0)->unk2C20, FILE_season_draft, positionTex644[PackedPlayer_GetMainPosition(rec) == 1]);
         SeasonLayout_GetPicturePosition(&buf3, FILE_season_draft, positionPos644);
-        Pane_SetPos(*(void **)(arg0 + 0x2C20), &buf3);
-        HelpBox_SetText(*(void **)(arg0 + 0x2C30), ((u8 (*)[0x70])lbl_1_bss_209F0)[idx]);
+        Pane_SetPos(((DraftMenu *)arg0)->unk2C20, &buf3);
+        HelpBox_SetText(((DraftMenu *)arg0)->unk2C30, ((u8 (*)[0x70])lbl_1_bss_209F0)[idx]);
     } else {
         q = arg0;
         for (s32 k = 0; k < 5; k++) {
@@ -1906,10 +1909,10 @@ extern "C" void DraftMenu_DrawProspect(u8 *arg0, s32 arg1) {
             q += 4;
         }
     }
-    (*(VObj625740 **)(arg0 + 0x37EC))->vf10(arg1);
-    (*(VObj625740 **)(arg0 + 0x37D0))->vf10(arg1);
-    (*(VObj625740 **)(arg0 + 0x37E8))->vf10(arg1);
-    DraftHelpBox_SetHelpTextVisible(*(void **)(arg0 + 0x2C30), arg1);
+    (((VObj625740 *)((DraftMenu *)arg0)->unk37EC))->vf10(arg1);
+    (((VObj625740 *)((DraftMenu *)arg0)->unk37D0))->vf10(arg1);
+    (((VObj625740 *)((DraftMenu *)arg0)->unk37E8))->vf10(arg1);
+    DraftHelpBox_SetHelpTextVisible(((DraftMenu *)arg0)->unk2C30, arg1);
     for (s32 k = 0; k < 5; k++) {
         self->shape(k, 0)->show(arg1);
         self->shape(k, 1)->show(arg1);
@@ -2003,8 +2006,8 @@ void DraftProspectMenu_DrawAbilityChartSegment(void *self, s32 side, s32 from, s
     Math_ClearVec4(&outerB);
     Math_ClearVec4(&innerA);
     Math_ClearVec4(&innerB);
-    wedge = (void *)PieceMesh_GetPiece((u8 *)self + side * 0x18 + 0x2C3C, 0);
-    border = (void *)PieceMesh_GetPiece((u8 *)self + (side + 5) * 0x18 + 0x2C3C, 0);
+    wedge = (void *)PieceMesh_GetPiece(((DraftProspectMenu *)self)->obj2C3C + side * 0x18, 0);
+    border = (void *)PieceMesh_GetPiece((u8 *)self + (side + 5) * 0x18 + OFFSET_OF(DraftProspectMenu, obj2C3C), 0);
     angleA = 3.1415927f * (corners[side % 5] + 180) / 180.0f;
     angleB = 3.1415927f * (corners[(side + 1) % 5] + 180) / 180.0f;
     {

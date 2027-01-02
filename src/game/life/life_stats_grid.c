@@ -1,5 +1,13 @@
 /* LifeStatsGrid, LifeStatLine and LifeStatsIconList. Code from 0x4CFD88 to 0x4D4AAC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/life/column_width_list_data.h"
+#include "game/life/life_stat_line_data.h"
+#include "game/life/life_stats_club_list_data.h"
+#include "game/life/life_stats_grid_data.h"
+#include "game/life/life_stats_icon_list_data.h"
+#include "game/life/number_text_list_data.h"
+#include "game/life/scroll_step_list_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -397,7 +405,7 @@ extern "C" void Math_CopyVec4(void *, void *);
 
 extern "C" inline void *LifeStatsGrid_InitSetup(void *arg0) {
     Unk4D1F98 *p = (Unk4D1F98 *)arg0;
-    u8 *rects = (u8 *)arg0 + 0x10;
+    u8 *rects = (u8 *)arg0 + OFFSET_OF(LifeStatsGrid, task.unk4[12]);
     f32 screen[4], first[4], second[4];
 
     p->a = 0;
@@ -408,11 +416,11 @@ extern "C" inline void *LifeStatsGrid_InitSetup(void *arg0) {
     p->c3 = 0;
     p->c4 = 0;
     Math_ClearRect(rects);
-    Math_ClearRect(rects + 0x10);
-    Math_ClearRect(rects + 0x20);
+    Math_ClearRect(rects + OFFSET_OF(LifeStatsGrid, task.unk4[12]));
+    Math_ClearRect(rects + OFFSET_OF(LifeStatsGrid, task.unk4[28]));
     Math_CopyVec4(rects, Math_SetRect(screen, 0.0f, 0.0f, Layout_GetWidth(), Layout_GetHeight()));
-    Math_CopyVec4(rects + 0x10, Math_SetRect(first, 0.0f, 0.0f, 0.0f, 0.0f));
-    Math_CopyVec4(rects + 0x20, Math_SetRect(second, 0.0f, 0.0f, 0.0f, 0.0f));
+    Math_CopyVec4(rects + OFFSET_OF(LifeStatsGrid, task.unk4[12]), Math_SetRect(first, 0.0f, 0.0f, 0.0f, 0.0f));
+    Math_CopyVec4(rects + OFFSET_OF(LifeStatsGrid, task.unk4[28]), Math_SetRect(second, 0.0f, 0.0f, 0.0f, 0.0f));
     return arg0;
 }
 
@@ -433,50 +441,39 @@ extern "C" void *lbl_1_data_13F178[];
 extern "C" void *LifeStatsGrid_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     UpdateTask_Create(arg0);
-    *(u32 *)p = (u32)((u8 *)lbl_1_data_13F178);
-    Pane_Create(p + 0x40);
-    NumberTextList_Create(p + 0x128);
-    *(s32 *)(p + 0x248) = 0;
-    PanelPictureList_Create(p + 0x24C);
-    PanelPictureList_Create(p + 0x36C);
-    PanelPictureList_Create(p + 0x48C);
-    PanelPictureList_Create(p + 0x5AC);
-    LifeStatsIconList_Create(p + 0x6CC);
-    LifeStatsClubList_Create(p + 0x7EC);
-    PlayerNumberList_Create(p + 0x90C);
-    *(s32 *)(p + 0x96C) = 0;
-    *(s32 *)(p + 0x970) = 0;
-    *(s32 *)(p + 0x974) = 0;
-    *(s32 *)(p + 0x978) = 0;
-    *(u8 *)(p + 0x980) = 0;
-    *(s32 *)(p + 0x984) = 0;
-    *(s32 *)(p + 0x988) = 0;
-    *(s32 *)(p + 0x98C) = 0;
-    *(s32 *)(p + 0x990) = 0;
-    *(u8 *)(p + 0x994) = 0;
-    LifeStatsGrid_InitSetup(p + 0x998);
-    *(s32 *)(p + 0x120) = 0;
-    *(s32 *)(p + 0x124) = 0;
-    *(u8 *)(p + 0x97C) = 0;
-    *(u8 *)(p + 0x97E) = 0;
-    *(u8 *)(p + 0x97D) = 0;
-    *(u8 *)(p + 0x97F) = 0;
+    *(u32 *)&((LifeStatsGrid *)p)->task.vtbl = (u32)((u8 *)lbl_1_data_13F178);
+    Pane_Create(&((LifeStatsGrid *)p)->pane);
+    NumberTextList_Create(&((LifeStatsGrid *)p)->numberTexts);
+    ((LifeStatsGrid *)p)->unk248 = 0;
+    PanelPictureList_Create(&((LifeStatsGrid *)p)->panelPictures24C);
+    PanelPictureList_Create(&((LifeStatsGrid *)p)->panelPictures36C);
+    PanelPictureList_Create(&((LifeStatsGrid *)p)->panelPictures48C);
+    PanelPictureList_Create(&((LifeStatsGrid *)p)->panelPictures5AC);
+    LifeStatsIconList_Create(&((LifeStatsGrid *)p)->lifeStatsIcons);
+    LifeStatsClubList_Create(&((LifeStatsGrid *)p)->lifeStatsClubs);
+    PlayerNumberList_Create(&((LifeStatsGrid *)p)->playerNumbers);
+    ((LifeStatsGrid *)p)->unk96C = 0;
+    ((LifeStatsGrid *)p)->unk970 = 0;
+    ((LifeStatsGrid *)p)->unk974 = 0;
+    ((LifeStatsGrid *)p)->unk978 = 0;
+    ((LifeStatsGrid *)p)->unk980 = 0;
+    ((LifeStatsGrid *)p)->unk984 = 0;
+    ((LifeStatsGrid *)p)->unk988 = 0;
+    ((LifeStatsGrid *)p)->unk98C = 0;
+    ((LifeStatsGrid *)p)->unk990 = 0;
+    ((LifeStatsGrid *)p)->still = 0;
+    LifeStatsGrid_InitSetup(&((LifeStatsGrid *)p)->unk998);
+    ((LifeStatsGrid *)p)->unk120 = 0;
+    ((LifeStatsGrid *)p)->unk124 = 0;
+    ((LifeStatsGrid *)p)->unk97C = 0;
+    ((LifeStatsGrid *)p)->unk97E = 0;
+    ((LifeStatsGrid *)p)->unk97D = 0;
+    ((LifeStatsGrid *)p)->unk97F = 0;
     return arg0;
 }
 
 #pragma cplusplus reset
 
-typedef struct LifeStatsIconList {
-    /* 0000 */ void *unk0;
-    /* 0004 */ s32 unk4;
-    /* 0008 */ s32 unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
-    /* 0014 */ void *unk14;
-    /* 0018 */ void *unk18;
-    /* 001C */ u8 pad1C[0x100];
-    /* 011C */ u32 unk11C;
-} LifeStatsIconList;
 /* Prepares the list of pictures of the rivals, still empty. */
 void *LifeStatsIconList_Create(void *arg0) {
     ((LifeStatsIconList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_13F1C4);
@@ -496,17 +493,6 @@ void *LifeStatsIconList_Destroy(register void *arg0, register int arg1) {
     return arg0;
 }
 
-typedef struct LifeStatsClubList {
-    /* 0000 */ void *unk0;
-    /* 0004 */ s32 unk4;
-    /* 0008 */ s32 unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
-    /* 0014 */ void *unk14;
-    /* 0018 */ void *unk18;
-    /* 001C */ u8 pad1C[0x100];
-    /* 011C */ u32 unk11C;
-} LifeStatsClubList;
 /* Prepares the list of clubs of a table, still empty. */
 void *LifeStatsClubList_Create(void *arg0) {
     ((LifeStatsClubList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_13F1B8);
@@ -531,15 +517,15 @@ extern void *NumberTextList_Destroy(void *, s32);
 /* Deletes the grid with the numbers of a table of statistics and what it holds. */
 void *LifeStatsGrid_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        PlayerNumberList_Destroy((char *)arg0 + 0x90C, -1);
-        LifeStatsClubList_Destroy((char *)arg0 + 0x7EC, -1);
-        LifeStatsIconList_Destroy((char *)arg0 + 0x6CC, -1);
-        fn_1_D8B7C((char *)arg0 + 0x5AC, -1);
-        fn_1_D8B7C((char *)arg0 + 0x48C, -1);
-        fn_1_D8B7C((char *)arg0 + 0x36C, -1);
-        fn_1_D8B7C((char *)arg0 + 0x24C, -1);
-        NumberTextList_Destroy((char *)arg0 + 0x128, -1);
-        Pane_Destroy((char *)arg0 + 0x40, -1);
+        PlayerNumberList_Destroy(&((LifeStatsGrid *)arg0)->playerNumbers, -1);
+        LifeStatsClubList_Destroy(&((LifeStatsGrid *)arg0)->lifeStatsClubs, -1);
+        LifeStatsIconList_Destroy(&((LifeStatsGrid *)arg0)->lifeStatsIcons, -1);
+        fn_1_D8B7C(&((LifeStatsGrid *)arg0)->panelPictures5AC, -1);
+        fn_1_D8B7C(&((LifeStatsGrid *)arg0)->panelPictures48C, -1);
+        fn_1_D8B7C(&((LifeStatsGrid *)arg0)->panelPictures36C, -1);
+        fn_1_D8B7C(&((LifeStatsGrid *)arg0)->panelPictures24C, -1);
+        NumberTextList_Destroy(&((LifeStatsGrid *)arg0)->numberTexts, -1);
+        Pane_Destroy(&((LifeStatsGrid *)arg0)->pane, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -570,9 +556,9 @@ extern "C" void LifeStatsGrid_Release(u8 *self) {
     u32 i;
 
     ((s32 (*)(s32))NumberTextIter_Clear)((s32)(&it0));
-    ((s32 (*)(s32, s32))NumberTextList_Begin)((s32)(&t0), (s32)(self + 0x128));
+    ((s32 (*)(s32, s32))NumberTextList_Begin)((s32)(&t0), (s32)(self + OFFSET_OF(LifeStatsGrid, numberTexts)));
     ((s32 (*)(s32, s32))NumberTextIter_Copy)((s32)(&it0), (s32)(&t0));
-    for (; ((s32 (*)(s32, s32))NumberTextList_End)((s32)(&t1), (s32)(self + 0x128)), ((s32 (*)(s32, s32))NumberTextIter_NotEqual)((s32)(&it0), (s32)(&t1)); ((s32 (*)(s32))NumberTextIter_Next)((s32)(&it0))) {
+    for (; ((s32 (*)(s32, s32))NumberTextList_End)((s32)(&t1), (s32)(self + OFFSET_OF(LifeStatsGrid, numberTexts))), ((s32 (*)(s32, s32))NumberTextIter_NotEqual)((s32)(&it0), (s32)(&t1)); ((s32 (*)(s32))NumberTextIter_Next)((s32)(&it0))) {
         if (*(s32 *)((s32 (*)(s32))NumberTextIter_Get)((s32)(&it0)) != 0) {
             delete D4D00F4(((s32 (*)(s32))NumberTextIter_Get)((s32)(&it0)));
             D4D00F4(((s32 (*)(s32))NumberTextIter_Get)((s32)(&it0))) = 0;
@@ -581,60 +567,60 @@ extern "C" void LifeStatsGrid_Release(u8 *self) {
     for (i = 0; i < 2; i++) {
         slot = self + (u8)i * 4;
 
-        if (D4D00F4(slot + 0x120)) {
-            delete D4D00F4(slot + 0x120);
-            D4D00F4(slot + 0x120) = 0;
+        if (D4D00F4(slot + OFFSET_OF(LifeStatsGrid, unk120))) {
+            delete D4D00F4(slot + OFFSET_OF(LifeStatsGrid, unk120));
+            D4D00F4(slot + OFFSET_OF(LifeStatsGrid, unk120)) = 0;
         }
     }
     ((s32 (*)(s32))PanelPictureIter_Clear)((s32)(&it1));
-    ((s32 (*)(s32, s32))PanelPictureList_Begin)((s32)(&t2), (s32)(self + 0x36c));
+    ((s32 (*)(s32, s32))PanelPictureList_Begin)((s32)(&t2), (s32)(self + OFFSET_OF(LifeStatsGrid, panelPictures36C)));
     ((s32 (*)(s32, s32))PanelPictureIter_Copy)((s32)(&it1), (s32)(&t2));
-    for (; ((s32 (*)(s32, s32))PanelPictureList_End)((s32)(&t3), (s32)(self + 0x36c)), ((s32 (*)(s32, s32))PanelPictureIter_NotEqual)((s32)(&it1), (s32)(&t3)); ((s32 (*)(s32))PanelPictureIter_Next)((s32)(&it1))) {
+    for (; ((s32 (*)(s32, s32))PanelPictureList_End)((s32)(&t3), (s32)(self + OFFSET_OF(LifeStatsGrid, panelPictures36C))), ((s32 (*)(s32, s32))PanelPictureIter_NotEqual)((s32)(&it1), (s32)(&t3)); ((s32 (*)(s32))PanelPictureIter_Next)((s32)(&it1))) {
         if (*(s32 *)((s32 (*)(s32))PanelPictureIter_Get)((s32)(&it1)) != 0) {
             delete D4D00F4(((s32 (*)(s32))PanelPictureIter_Get)((s32)(&it1)));
             D4D00F4(((s32 (*)(s32))PanelPictureIter_Get)((s32)(&it1))) = 0;
         }
     }
-    ((s32 (*)(s32, s32))PanelPictureList_Begin)((s32)(&t4), (s32)(self + 0x48c));
+    ((s32 (*)(s32, s32))PanelPictureList_Begin)((s32)(&t4), (s32)(self + OFFSET_OF(LifeStatsGrid, panelPictures48C)));
     ((s32 (*)(s32, s32))PanelPictureIter_Copy)((s32)(&it1), (s32)(&t4));
-    for (; ((s32 (*)(s32, s32))PanelPictureList_End)((s32)(&t5), (s32)(self + 0x48c)), ((s32 (*)(s32, s32))PanelPictureIter_NotEqual)((s32)(&it1), (s32)(&t5)); ((s32 (*)(s32))PanelPictureIter_Next)((s32)(&it1))) {
+    for (; ((s32 (*)(s32, s32))PanelPictureList_End)((s32)(&t5), (s32)(self + OFFSET_OF(LifeStatsGrid, panelPictures48C))), ((s32 (*)(s32, s32))PanelPictureIter_NotEqual)((s32)(&it1), (s32)(&t5)); ((s32 (*)(s32))PanelPictureIter_Next)((s32)(&it1))) {
         if (*(s32 *)((s32 (*)(s32))PanelPictureIter_Get)((s32)(&it1)) != 0) {
             delete D4D00F4(((s32 (*)(s32))PanelPictureIter_Get)((s32)(&it1)));
             D4D00F4(((s32 (*)(s32))PanelPictureIter_Get)((s32)(&it1))) = 0;
         }
     }
-    ((s32 (*)(s32, s32))PanelPictureList_Begin)((s32)(&t6), (s32)(self + 0x24c));
+    ((s32 (*)(s32, s32))PanelPictureList_Begin)((s32)(&t6), (s32)(self + OFFSET_OF(LifeStatsGrid, panelPictures24C)));
     ((s32 (*)(s32, s32))PanelPictureIter_Copy)((s32)(&it1), (s32)(&t6));
-    for (; ((s32 (*)(s32, s32))PanelPictureList_End)((s32)(&t7), (s32)(self + 0x24c)), ((s32 (*)(s32, s32))PanelPictureIter_NotEqual)((s32)(&it1), (s32)(&t7)); ((s32 (*)(s32))PanelPictureIter_Next)((s32)(&it1))) {
+    for (; ((s32 (*)(s32, s32))PanelPictureList_End)((s32)(&t7), (s32)(self + OFFSET_OF(LifeStatsGrid, panelPictures24C))), ((s32 (*)(s32, s32))PanelPictureIter_NotEqual)((s32)(&it1), (s32)(&t7)); ((s32 (*)(s32))PanelPictureIter_Next)((s32)(&it1))) {
         if (*(s32 *)((s32 (*)(s32))PanelPictureIter_Get)((s32)(&it1)) != 0) {
             delete D4D00F4(((s32 (*)(s32))PanelPictureIter_Get)((s32)(&it1)));
             D4D00F4(((s32 (*)(s32))PanelPictureIter_Get)((s32)(&it1))) = 0;
         }
     }
-    ((s32 (*)(s32, s32))PanelPictureList_Begin)((s32)(&t8), (s32)(self + 0x5ac));
+    ((s32 (*)(s32, s32))PanelPictureList_Begin)((s32)(&t8), (s32)(self + OFFSET_OF(LifeStatsGrid, panelPictures5AC)));
     ((s32 (*)(s32, s32))PanelPictureIter_Copy)((s32)(&it1), (s32)(&t8));
-    for (; ((s32 (*)(s32, s32))PanelPictureList_End)((s32)(&t9), (s32)(self + 0x5ac)), ((s32 (*)(s32, s32))PanelPictureIter_NotEqual)((s32)(&it1), (s32)(&t9)); ((s32 (*)(s32))PanelPictureIter_Next)((s32)(&it1))) {
+    for (; ((s32 (*)(s32, s32))PanelPictureList_End)((s32)(&t9), (s32)(self + OFFSET_OF(LifeStatsGrid, panelPictures5AC))), ((s32 (*)(s32, s32))PanelPictureIter_NotEqual)((s32)(&it1), (s32)(&t9)); ((s32 (*)(s32))PanelPictureIter_Next)((s32)(&it1))) {
         if (*(s32 *)((s32 (*)(s32))PanelPictureIter_Get)((s32)(&it1)) != 0) {
             delete D4D00F4(((s32 (*)(s32))PanelPictureIter_Get)((s32)(&it1)));
             D4D00F4(((s32 (*)(s32))PanelPictureIter_Get)((s32)(&it1))) = 0;
         }
     }
     LifeStatsIconListIter_InitNull(&it2);
-    ((void (*)(void *, void *))LifeStatsIconList_GetBegin)(&ta, self + 0x6cc);
+    ((void (*)(void *, void *))LifeStatsIconList_GetBegin)(&ta, &((LifeStatsGrid *)self)->lifeStatsIcons);
     ((void (*)(void *, void *))LifeStatsIconListIter_Copy)(&it2, &ta);
-    for (; ((void (*)(void *, void *))LifeStatsIconList_GetEnd)(&tb, self + 0x6cc), ((int (*)(void *, void *))LifeStatsIconListIter_NotEqual)(&it2, &tb); ((void (*)(void *))LifeStatsIconListIter_Next)(&it2)) {
+    for (; ((void (*)(void *, void *))LifeStatsIconList_GetEnd)(&tb, self + OFFSET_OF(LifeStatsGrid, lifeStatsIcons)), ((int (*)(void *, void *))LifeStatsIconListIter_NotEqual)(&it2, &tb); ((void (*)(void *))LifeStatsIconListIter_Next)(&it2)) {
         if (*(s32 *)LifeStatsIconListIter_GetValue(&it2) != 0) {
             delete D4D00F4(LifeStatsIconListIter_GetValue(&it2));
             D4D00F4(LifeStatsIconListIter_GetValue(&it2)) = 0;
         }
     }
-    if (D4D00F4(self + 0x248)) {
-        delete D4D00F4(self + 0x248);
-        D4D00F4(self + 0x248) = 0;
+    if (D4D00F4(&((LifeStatsGrid *)self)->unk248)) {
+        delete D4D00F4(&((LifeStatsGrid *)self)->unk248);
+        D4D00F4(&((LifeStatsGrid *)self)->unk248) = 0;
     }
-    if (D4D00F4(self + 0x96c)) {
-        delete D4D00F4(self + 0x96c);
-        D4D00F4(self + 0x96c) = 0;
+    if (D4D00F4(&((LifeStatsGrid *)self)->unk96C)) {
+        delete D4D00F4(&((LifeStatsGrid *)self)->unk96C);
+        D4D00F4(&((LifeStatsGrid *)self)->unk96C) = 0;
     }
     UpdateTask_End_4B1C(self);
 }
@@ -645,16 +631,18 @@ int LifeStatsIconListIter_NotEqual(void) {
     return !LifeStatsIconListIter_IsEqual();
 }
 
+/* 0x8 bytes */
 typedef struct LifeStatsIconListIter {
-    /* 0000 */ s32 unk0;
-    /* 0004 */ s32 unk4;
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
 } LifeStatsIconListIter;
+
 /* Tells if two places of the list of pictures are the same. */
 int LifeStatsIconListIter_IsEqual(void *arg0, void *arg1) {
     u32 first = ((u32)((LifeStatsIconListIter *)arg0)->unk4);
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
-        *(u32 *)arg0 == *(u32 *)arg1) {
+        (u32)((LifeStatsIconListIter *)arg0)->unk0 == *(u32 *)arg1) {
         result = 1;
     }
     return result;
@@ -680,18 +668,18 @@ void LifeStatsIconListIter_Set(void *arg0, s32 arg1, s32 arg2) {
 
 /* Copies one place of the list of pictures. */
 void LifeStatsIconListIter_Copy(s32 *arg0, const s32 *arg1) {
-    arg0[0] = arg1[0];
-    arg0[1] = arg1[1];
+    ((LifeStatsIconListIter *)arg0)->unk0 = ((LifeStatsIconListIter *)arg1)->unk0;
+    ((LifeStatsIconListIter *)arg0)->unk4 = ((LifeStatsIconListIter *)arg1)->unk4;
 }
 
 /* Gives the picture kept at one place of the list. */
 s32 *LifeStatsIconListIter_GetValue(void *arg0) {
-    return LifeStatsIconList_FindEntry(*(void **)((u8 *)&((LifeStatsIconListIter *)arg0)->unk4), *(u32 *)arg0);
+    return LifeStatsIconList_FindEntry(*(void **)((u8 *)&((LifeStatsIconListIter *)arg0)->unk4), (u32)((LifeStatsIconListIter *)arg0)->unk0);
 }
 
 /* Moves on to the next picture of the list. */
 void LifeStatsIconListIter_Next(s32 *arg0) {
-    *arg0 += 1;
+    ((LifeStatsIconListIter *)arg0)->unk0 += 1;
 }
 
 /* Gives the place after the last picture of the list. */
@@ -710,43 +698,43 @@ int LifeStatsIconList_GetCount(int *arg0) {
 #pragma cplusplus on
 /* Shows or hides a table of statistics. */
 extern "C" void LifeStatsGrid_SetVisible(void *arg0, s32 arg1) {
-    ((Obj4CD330 *)((u8 *)arg0 + 0x40))->vf10(arg1);
+    ((Obj4CD330 *)((u8 *)arg0 + OFFSET_OF(LifeStatsGrid, pane)))->vf10(arg1);
 }
 #pragma cplusplus reset
 
 /* Sets over or under what a table of statistics is drawn. */
 s32 LifeStatsGrid_SetLevel(void* arg0) {
-    return Pane_SetRoot((u8*)arg0 + 0x40);
+    return Pane_SetRoot(&((LifeStatsGrid *)arg0)->pane);
 }
 
 /* Moves a table of statistics to a place. */
 s32 LifeStatsGrid_SetPos(void* arg0) {
-    return Pane_SetPosXY((u8*)arg0 + 0x40);
+    return Pane_SetPosXY(&((LifeStatsGrid *)arg0)->pane);
 }
 
 /* Moves a table of statistics to a point already prepared. */
 s32 LifeStatsGrid_SetPoint(void* arg0) {
-    return Pane_SetPos((u8*)arg0 + 0x40);
+    return Pane_SetPos(&((LifeStatsGrid *)arg0)->pane);
 }
 
 /* Stops a table of statistics from reading the buttons. */
 void LifeStatsGrid_SetStill(void *arg0, u8 arg1) {
-    *(u8 *)((char *)arg0 + 0x994) = arg1;
+    ((LifeStatsGrid *)arg0)->still = arg1;
 }
 
 /* Tells how many lines a table takes, with its headings. */
 int LifeStatsGrid_GetLineCount(void *arg0) {
-    return *(int *)((char *)arg0 + 0x984) + 1;
+    return ((LifeStatsGrid *)arg0)->unk984 + 1;
 }
 
 /* Gives one line of the table to move it with the others: the headings or a row. */
 void *LifeStatsGrid_GetLine(void *arg0, int arg1, u32 arg2) {
     void *p;
     if (arg2 == 0) {
-        p = *(void **)((char *)arg0 + 0x120 + arg1 * 4);
+        p = *(void **)((char *)arg0 + OFFSET_OF(LifeStatsGrid, unk120) + arg1 * 4);
         return LifeStatsCells_GetHeader(p);
     }
-    p = *(void **)((char *)arg0 + 0x120 + arg1 * 4);
+    p = *(void **)((char *)arg0 + OFFSET_OF(LifeStatsGrid, unk120) + arg1 * 4);
     return LifeStatsCells_GetRow(p, arg2 - 1);
 }
 
@@ -754,15 +742,15 @@ void *LifeStatsGrid_GetLine(void *arg0, int arg1, u32 arg2) {
 /* Tells if any part of the table is still moving. */
 extern "C" int LifeStatsGrid_IsMoving(void *arg0) {
     Obj4D06C0 *p;
-    p = *(Obj4D06C0 **)((char *)arg0 + 0x970);
+    p = ((Obj4D06C0 *)((LifeStatsGrid *)arg0)->unk970);
     if (p != 0 && p->v3C() != 0) {
         return 1;
     }
-    p = *(Obj4D06C0 **)((char *)arg0 + 0x974);
+    p = ((Obj4D06C0 *)((LifeStatsGrid *)arg0)->unk974);
     if (p != 0 && p->v3C() != 0) {
         return 1;
     }
-    p = *(Obj4D06C0 **)((char *)arg0 + 0x978);
+    p = ((Obj4D06C0 *)((LifeStatsGrid *)arg0)->unk978);
     if (p != 0 && p->v3C() != 0) {
         return 1;
     }
@@ -1268,17 +1256,6 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
 
 #pragma cplusplus reset
 
-typedef struct ScrollStepList {
-    /* 0000 */ void *unk0;
-    /* 0004 */ s32 unk4;
-    /* 0008 */ s32 unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x8];
-    /* 0018 */ void *unk18;
-    /* 001C */ u8 pad1C[0x3F4];
-    /* 0410 */ u8 obj410[0x10];
-    /* 0420 */ u32 unk420;
-} ScrollStepList;
 /* Prepares a list of points, still empty. */
 void *ScrollStepList_Create(void *arg0) {
     ((ScrollStepList *)arg0)->unk420 = (u32)((u8 *)lbl_1_data_13F16C);
@@ -1286,38 +1263,45 @@ void *ScrollStepList_Create(void *arg0) {
     return arg0;
 }
 
+/* 0x120 bytes */
+typedef struct ColumnStyleList {
+    /* 000 */ void *vtbl;
+    /* 004 */ void *unk4;
+    /* 008 */ void *unk8;
+    /* 00C */ s32 unkC;
+    /* 010 */ u8 columnStyleList[4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    /* 01C */ u8 pad1C[0x100];
+    /* 11C */ u32 unk11C;
+} ColumnStyleList;
+
+/* 0x254 bytes */
 typedef struct TableLayout {
-    /* 0000 */ u8 pad0[0x8];
-    /* 0008 */ f32 unk8;
-    /* 000C */ u8 objC[0x120];
-    /* 012C */ u8 obj12C[0x124];
-    /* 0250 */ u8 obj250[0x4];
+    /* 000 */ u8 unk0;
+    /* 001 */ u8 unk1;
+    /* 002 */ u8 pad2[0x6];
+    /* 008 */ f32 unk8;
+    /* 00C */ ColumnWidthList columnWidths;
+    /* 12C */ ColumnStyleList columnStyles;
+    /* 24C */ u8 pad24C[0x4];
+    /* 250 */ u8 obj250[4];
 } TableLayout;
+
 /* Gives the description of a grid its starting values. */
 void *TableLayout_Create(u8 *arg0) {
-    arg0[0] = 0;
-    arg0[1] = 0;
+    ((TableLayout *)arg0)->unk0 = 0;
+    ((TableLayout *)arg0)->unk1 = 0;
     {
         f32 v = lbl_1_rodata_2F840[0];
         ((TableLayout *)arg0)->unk8 = v;
     }
-    ColumnWidthList_Create(((TableLayout *)arg0)->objC);
-    ColumnStyleList_Create(((TableLayout *)arg0)->obj12C);
+    ColumnWidthList_Create(&((TableLayout *)arg0)->columnWidths);
+    ColumnStyleList_Create(&((TableLayout *)arg0)->columnStyles);
     Math_ClearVec4(((TableLayout *)arg0)->obj250);
     return arg0;
 }
 
-typedef struct ColumnWidthList {
-    /* 0000 */ void *unk0;
-    /* 0004 */ s32 unk4;
-    /* 0008 */ s32 unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
-    /* 0014 */ void *unk14;
-    /* 0018 */ void *unk18;
-    /* 001C */ u8 pad1C[0x100];
-    /* 011C */ u32 unk11C;
-} ColumnWidthList;
 /* Prepares the list with the widths of the columns, still empty. */
 void *ColumnWidthList_Create(void *arg0) {
     ((ColumnWidthList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_13F1F4);
@@ -1337,17 +1321,6 @@ void *ColumnWidthList_Destroy(register void *arg0, s32 arg1) {
     return arg0;
 }
 
-typedef struct ColumnStyleList {
-    /* 0000 */ void *unk0;
-    /* 0004 */ s32 unk4;
-    /* 0008 */ s32 unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
-    /* 0014 */ void *unk14;
-    /* 0018 */ void *unk18;
-    /* 001C */ u8 pad1C[0x100];
-    /* 011C */ u32 unk11C;
-} ColumnStyleList;
 /* Prepares the list with the look of the columns, still empty. */
 void *ColumnStyleList_Create(void *arg0) {
     ((ColumnStyleList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_13F1E8);
@@ -1383,8 +1356,8 @@ void *ScrollStepList_GetPoint(void *arg0, void *arg1) {
 /* Deletes the description of a grid and what it holds. */
 void *TableLayout_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        ColumnStyleList_Destroy(((TableLayout *)arg0)->obj12C, -1);
-        ColumnWidthList_Destroy(((TableLayout *)arg0)->objC, -1);
+        ColumnStyleList_Destroy(&((TableLayout *)arg0)->columnStyles, -1);
+        ColumnWidthList_Destroy(&((TableLayout *)arg0)->columnWidths, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -1466,7 +1439,7 @@ extern "C" void LifeStatsGrid_Update(Self4D1E38 *self) {
 
 /* Tells a table what to show and how large it is. */
 void LifeStatsGrid_SetLayout(void *arg0, void *arg1) {
-    LifeStatsLayout_Copy((Unk4D1F98 *)((char *)arg0 + 0x998), (Unk4D1F98 *)arg1);
+    LifeStatsLayout_Copy((Unk4D1F98 *)&((LifeStatsGrid *)arg0)->unk998, (Unk4D1F98 *)arg1);
 }
 
 extern s32 fn_1_873A4(void *);
@@ -1501,34 +1474,34 @@ s32 LifeStatsGrid_CountRows(void *arg0) {
     u8 buf[0x9C];
     s32 n, a, b;
 
-    switch (*(s32 *)((char *)arg0 + 0x998)) {
+    switch ((s32)((LifeStatsGrid *)arg0)->unk998) {
     case 3: case 4: case 0xC: case 0xD:
-        return LifeStatsClubList_GetCount((int *)((char *)arg0 + 0x7EC));
+        return LifeStatsClubList_GetCount((int *)&((LifeStatsGrid *)arg0)->lifeStatsClubs);
     case 5: case 6: case 0xE: case 0xF:
-        LifeStats_CopyMatchupList(buf, *(u32 *)((char *)arg0 + 0x998));
+        LifeStats_CopyMatchupList(buf, *(u32 *)&((LifeStatsGrid *)arg0)->unk998);
         n = fn_1_873A4(buf);
         IdList_Destroy(buf, -1);
         return n;
     default:
         a = LifeStatsGrid_HasTotalRow(arg0);
-        b = PlayerNumberList_GetCount((int *)((char *)arg0 + 0x90C));
+        b = PlayerNumberList_GetCount((int *)&((LifeStatsGrid *)arg0)->playerNumbers);
         return LifeStatsGrid_HasCareerRow(arg0) + (b + a);
     }
 }
 
 /* Tells if a table ends with the total of these seasons. */
 s32 LifeStatsGrid_HasTotalRow(void *arg0) {
-    return *(u8 *)((char *)arg0 + 0x9A0);
+    return ((LifeStatsGrid *)arg0)->hasTotalRow;
 }
 
 /* Tells if a table ends with the total of the whole career. */
 s32 LifeStatsGrid_HasCareerRow(void *arg0) {
-    return *(u8 *)((char *)arg0 + 0x9A1);
+    return ((LifeStatsGrid *)arg0)->hasCareerRow;
 }
 
 /* Tells if a table moves with its own cursor. */
 s32 LifeStatsGrid_CanScroll(void *arg0) {
-    return *(u8 *)((char *)arg0 + 0x9A2);
+    return ((LifeStatsGrid *)arg0)->canScroll;
 }
 #pragma cplusplus on
 extern "C" void NumberTextList_GetAt(void *arg0);
@@ -1698,10 +1671,10 @@ extern "C" void LifeStatsGrid_FillClubs(void *self, s16 count) {
     u8 j;
 
     for (i = 0; i < 30; i++) {
-        if (*(s32 *)((u8 *)self + 0x998) == 3 || *(s32 *)((u8 *)self + 0x998) == 0xC) {
+        if ((s32)((LifeStatsGrid *)self)->unk998 == 3 || (s32)((LifeStatsGrid *)self)->unk998 == 0xC) {
             if (LifeStatLine_IsPlayed(LifeStats_GetVersusClub(last, (void *)Life_FindClubIndex(lbl_1_rodata_2F750[(u8)i].unk0))) != 0) {
                 const D7CF0_Pair *entry = &lbl_1_rodata_2F750[(u8)i];
-                ((void (*)(void *, const D7CF0_Pair **))LifeStatsClubList_Add)((u8 *)self + 0x7EC, &entry);
+                ((void (*)(void *, const D7CF0_Pair **))LifeStatsClubList_Add)(&((LifeStatsGrid *)self)->lifeStatsClubs, &entry);
             }
         } else {
             k = (u8)i * sizeof(D7CF0_Pair);
@@ -1712,7 +1685,7 @@ extern "C" void LifeStatsGrid_FillClubs(void *self, s16 count) {
             }
             if (found != 0) {
                 const D7CF0_Pair *entry = (const D7CF0_Pair *)((u8 *)lbl_1_rodata_2F750 + k);
-                ((void (*)(void *, const D7CF0_Pair **))LifeStatsClubList_Add)((u8 *)self + 0x7EC, &entry);
+                ((void (*)(void *, const D7CF0_Pair **))LifeStatsClubList_Add)(&((LifeStatsGrid *)self)->lifeStatsClubs, &entry);
             }
             found = 0;
         }
@@ -1734,7 +1707,7 @@ extern void *LifeStats_GetWorldSeries(s32);
 void LifeStatsGrid_FillYears(void * self_, s16 n_) {
     u8 * self = (u8 *)self_;
     s32 n = (s32)n_;
-    switch (*(s32 *)(self + 0x998)) {
+    switch ((s32)((LifeStatsGrid *)self)->unk998) {
     case (-2147483647 - 1) ... 0:
     case 1:
     case 2:
@@ -1743,7 +1716,7 @@ void LifeStatsGrid_FillYears(void * self_, s16 n_) {
     case 21: {
         u8 i;
         for (i = 0; i < n; i++) {
-            PlayerNumberList_Add(self + 0x90C, &i);
+            PlayerNumberList_Add(self + OFFSET_OF(LifeStatsGrid, playerNumbers), &i);
         }
         break;
     }
@@ -1752,7 +1725,7 @@ void LifeStatsGrid_FillYears(void * self_, s16 n_) {
         u8 j;
         for (j = 0; j < n; j++) {
             if (LifeStatLine_IsPlayed(LifeStats_GetAllStar(j)) != 0) {
-                PlayerNumberList_Add(self + 0x90C, &j);
+                PlayerNumberList_Add(self + OFFSET_OF(LifeStatsGrid, playerNumbers), &j);
             }
         }
         break;
@@ -1762,7 +1735,7 @@ void LifeStatsGrid_FillYears(void * self_, s16 n_) {
         u8 k;
         for (k = 0; k < n; k++) {
             if (LifeStatLine_IsPlayed(LifeStats_GetWorldSeries(k)) != 0) {
-                PlayerNumberList_Add(self + 0x90C, &k);
+                PlayerNumberList_Add(self + OFFSET_OF(LifeStatsGrid, playerNumbers), &k);
             }
         }
         break;
@@ -1772,14 +1745,14 @@ void LifeStatsGrid_FillYears(void * self_, s16 n_) {
         u8 m;
         for (m = 0; m < n; m++) {
             if (LifeStatLine_IsPlayed(LifeStats_GetPostseason(m)) != 0) {
-                PlayerNumberList_Add(self + 0x90C, &m);
+                PlayerNumberList_Add(self + OFFSET_OF(LifeStatsGrid, playerNumbers), &m);
             }
         }
         break;
     }
     default: {
         u8 x = n - 1;
-        PlayerNumberList_Add(self + 0x90C, &x);
+        PlayerNumberList_Add(&((LifeStatsGrid *)self)->playerNumbers, &x);
         break;
     }
     }
@@ -1788,10 +1761,10 @@ void LifeStatsGrid_FillYears(void * self_, s16 n_) {
 
 /* Writes what the chosen column means. */
 void LifeStatsGrid_ShowColumnHelp(void *arg0) {
-    void *r = ScrollListBase_GetIndex(*(void **)((char *)arg0 + 0x970));
-    r = LifeStatsGrid_GetColumn(*(void **)((char *)arg0 + 0x998), r);
+    void *r = ScrollListBase_GetIndex(((LifeStatsGrid *)arg0)->unk970);
+    r = LifeStatsGrid_GetColumn(((LifeStatsGrid *)arg0)->unk998, r);
     r = StatText_Get(1, *(void **)((char *)r + 4));
-    LifeTextFrame_SetLine(*(void **)((char *)arg0 + 0x96c), r, 0);
+    LifeTextFrame_SetLine(((LifeStatsGrid *)arg0)->unk96C, r, 0);
 }
 
 extern u8 lbl_1_data_15AD8[12];
@@ -1800,18 +1773,18 @@ void *ScrollStepList_InitBlock(void *);
 /* Prepares the first part of a list of points. */
 void *ScrollStepList_Init(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)lbl_1_data_15AD8;
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    ScrollStepList_InitBlock(((ScrollStepList *)arg0)->obj10);
+    *(u32 *)&((ScrollStepList *)fields)->vtbl = (u32)lbl_1_data_15AD8;
+    ((ScrollStepList *)fields)->size = 0;
+    *(u32 *)&((ScrollStepList *)fields)->unk8 = 1;
+    ((ScrollStepList *)fields)->unkC = 0;
+    ScrollStepList_InitBlock(((ScrollStepList *)arg0)->scrollStepList);
     return arg0;
 }
 
 /* Writes one entry at the end of a list of points. */
 void *ScrollStepList_Append(void *arg0, void *arg1) {
     Math_CopyVec4_F118(((char *)((ScrollStepList *)arg0)->unk18) + ((ScrollStepList *)arg0)->unkC * 16 + 0x10);
-    ((ScrollStepList *)arg0)->unk4 += 1;
+    *(s32 *)&((ScrollStepList *)arg0)->size += 1;
     if (++((ScrollStepList *)arg0)->unkC >= 0x40) {
         ScrollStepList_AddBlock(arg0);
     }
@@ -1822,7 +1795,7 @@ void *ScrollStepList_Append(void *arg0, void *arg1) {
 void *ScrollStepList_FindEntry(void *arg0, void *arg1) {
     u32 n = (u32)arg1 >> 6;
     u32 off = (u32)arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (void *)((ScrollStepList *)arg0)->scrollStepList;
     u32 i;
     for (i = 0; i < n; i++) {
         node = *(char **)(node + 4);
@@ -1839,11 +1812,11 @@ int ScrollStepList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((ScrollStepList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((ScrollStepList *)arg0)->obj10;
+    ((ScrollStepList *)node)->unk8 = ((ScrollStepList *)arg0)->unk18;
+    ((ScrollStepList *)node)->size = ((ScrollStepList *)arg0)->scrollStepList;
     *(void **)((char *)((ScrollStepList *)arg0)->unk18 + 4) = node;
     ((ScrollStepList *)arg0)->unk18 = node;
-    ((ScrollStepList *)arg0)->unk8 += 1;
+    *(s32 *)&((ScrollStepList *)arg0)->unk8 += 1;
     ((ScrollStepList *)arg0)->unkC = 0;
     return 1;
 }
@@ -1854,11 +1827,11 @@ void *LifeStatsClubList_InitBlock(void *);
 /* Prepares the first part of the list of clubs of a table. */
 void *LifeStatsClubList_Init(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_13F278);
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    LifeStatsClubList_InitBlock(((LifeStatsClubList *)arg0)->obj10);
+    *(u32 *)&((LifeStatsClubList *)fields)->vtbl = (u32)((u8 *)lbl_1_data_13F278);
+    ((LifeStatsClubList *)fields)->unk4 = 0;
+    *(u32 *)&((LifeStatsClubList *)fields)->unk8 = 1;
+    ((LifeStatsClubList *)fields)->unkC = 0;
+    LifeStatsClubList_InitBlock(((LifeStatsClubList *)arg0)->lifeStatsClubList);
     return arg0;
 }
 
@@ -1867,11 +1840,11 @@ void *LifeStatsClubList_DestroyBlock(void *, s32);
 /* Empties the list of clubs of a table and deletes it. */
 void *LifeStatsClubList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_13F278);
+        ((LifeStatsClubList *)arg0)->vtbl = ((u8 *)lbl_1_data_13F278);
         LifeStatsClubList_Clear(arg0);
         *(int *)(((char *)((LifeStatsClubList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((LifeStatsClubList *)arg0)->unk18) = 0;
-        LifeStatsClubList_DestroyBlock(((LifeStatsClubList *)arg0)->obj10, -1);
+        LifeStatsClubList_DestroyBlock(((LifeStatsClubList *)arg0)->lifeStatsClubList, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1897,7 +1870,7 @@ s32 *LifeStatsClubList_FindEntry(void *, u32);
 s32 *LifeStatsClubList_FindEntry(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (void *)((LifeStatsClubList *)arg0)->lifeStatsClubList;
     u32 i;
     for (i = 0; i < n; i++) {
         node = *(char **)(node + 4);
@@ -1907,7 +1880,7 @@ s32 *LifeStatsClubList_FindEntry(void *arg0, u32 arg1) {
 
 /* Reads how many entries the list of clubs of a table has. */
 int LifeStatsClubList_ReadCount(int* arg0) {
-    return arg0[1];
+    return (int)((LifeStatsClubList *)arg0)->unk4;
 }
 
 #pragma cplusplus on
@@ -1920,10 +1893,10 @@ extern "C" int LifeStatsClubList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    ((LifeStatsClubList *)arg0)->unk18 = ((LifeStatsClubList *)arg0)->obj10;
-    ((LifeStatsClubList *)arg0)->unk14 = ((LifeStatsClubList *)arg0)->obj10;
+    ((LifeStatsClubList *)arg0)->unk18 = ((LifeStatsClubList *)arg0)->lifeStatsClubList;
+    ((LifeStatsClubList *)arg0)->unk14 = ((LifeStatsClubList *)arg0)->lifeStatsClubList;
     ((LifeStatsClubList *)arg0)->unk4 = 0;
-    ((LifeStatsClubList *)arg0)->unk8 = 1;
+    *(s32 *)&((LifeStatsClubList *)arg0)->unk8 = 1;
     ((LifeStatsClubList *)arg0)->unkC = 0;
     return 1;
 }
@@ -1938,11 +1911,11 @@ int LifeStatsClubList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((LifeStatsClubList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((LifeStatsClubList *)arg0)->obj10;
+    ((LifeStatsClubList *)node)->unk8 = ((LifeStatsClubList *)arg0)->unk18;
+    ((LifeStatsClubList *)node)->unk4 = ((LifeStatsClubList *)arg0)->lifeStatsClubList;
     *(void **)((char *)((LifeStatsClubList *)arg0)->unk18 + 4) = node;
     ((LifeStatsClubList *)arg0)->unk18 = node;
-    ((LifeStatsClubList *)arg0)->unk8 += 1;
+    *(s32 *)&((LifeStatsClubList *)arg0)->unk8 += 1;
     ((LifeStatsClubList *)arg0)->unkC = 0;
     return 1;
 }
@@ -1953,11 +1926,11 @@ void *LifeStatsIconList_InitBlock(void *);
 /* Prepares the first part of the list of pictures of the rivals. */
 void *LifeStatsIconList_Init(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_13F290);
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    LifeStatsIconList_InitBlock(((LifeStatsIconList *)arg0)->obj10);
+    *(u32 *)&((LifeStatsIconList *)fields)->vtbl = (u32)((u8 *)lbl_1_data_13F290);
+    ((LifeStatsIconList *)fields)->unk4 = 0;
+    *(u32 *)&((LifeStatsIconList *)fields)->unk8 = 1;
+    ((LifeStatsIconList *)fields)->unkC = 0;
+    LifeStatsIconList_InitBlock(((LifeStatsIconList *)arg0)->lifeStatsIconList);
     return arg0;
 }
 
@@ -1966,11 +1939,11 @@ void *LifeStatsIconList_DestroyBlock(void *, s32);
 /* Empties the list of pictures of the rivals and deletes it. */
 void *LifeStatsIconList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_13F290);
+        ((LifeStatsIconList *)arg0)->vtbl = ((u8 *)lbl_1_data_13F290);
         LifeStatsIconList_Clear(arg0);
         *(int *)(((char *)((LifeStatsIconList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((LifeStatsIconList *)arg0)->unk18) = 0;
-        LifeStatsIconList_DestroyBlock(((LifeStatsIconList *)arg0)->obj10, -1);
+        LifeStatsIconList_DestroyBlock(((LifeStatsIconList *)arg0)->lifeStatsIconList, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1996,7 +1969,7 @@ s32 *LifeStatsIconList_FindEntry(void *, u32);
 s32 *LifeStatsIconList_FindEntry(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (void *)((LifeStatsIconList *)arg0)->lifeStatsIconList;
     u32 i;
     for (i = 0; i < n; i++) {
         node = *(char **)(node + 4);
@@ -2006,7 +1979,7 @@ s32 *LifeStatsIconList_FindEntry(void *arg0, u32 arg1) {
 
 /* Reads how many entries the list of pictures of the rivals has. */
 int LifeStatsIconList_ReadCount(int* arg0) {
-    return arg0[1];
+    return (int)((LifeStatsIconList *)arg0)->unk4;
 }
 
 #pragma cplusplus on
@@ -2019,10 +1992,10 @@ extern "C" int LifeStatsIconList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    ((LifeStatsIconList *)arg0)->unk18 = ((LifeStatsIconList *)arg0)->obj10;
-    ((LifeStatsIconList *)arg0)->unk14 = ((LifeStatsIconList *)arg0)->obj10;
+    ((LifeStatsIconList *)arg0)->unk18 = ((LifeStatsIconList *)arg0)->lifeStatsIconList;
+    ((LifeStatsIconList *)arg0)->unk14 = ((LifeStatsIconList *)arg0)->lifeStatsIconList;
     ((LifeStatsIconList *)arg0)->unk4 = 0;
-    ((LifeStatsIconList *)arg0)->unk8 = 1;
+    *(s32 *)&((LifeStatsIconList *)arg0)->unk8 = 1;
     ((LifeStatsIconList *)arg0)->unkC = 0;
     return 1;
 }
@@ -2037,11 +2010,11 @@ int LifeStatsIconList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((LifeStatsIconList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((LifeStatsIconList *)arg0)->obj10;
+    ((LifeStatsIconList *)node)->unk8 = ((LifeStatsIconList *)arg0)->unk18;
+    ((LifeStatsIconList *)node)->unk4 = ((LifeStatsIconList *)arg0)->lifeStatsIconList;
     *(void **)((char *)((LifeStatsIconList *)arg0)->unk18 + 4) = node;
     ((LifeStatsIconList *)arg0)->unk18 = node;
-    ((LifeStatsIconList *)arg0)->unk8 += 1;
+    *(s32 *)&((LifeStatsIconList *)arg0)->unk8 += 1;
     ((LifeStatsIconList *)arg0)->unkC = 0;
     return 1;
 }
@@ -2072,12 +2045,12 @@ int NumberTextList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((NumberTextList *)node)->unk8 = ((void *)((NumberTextList *)arg0)->numberTextChunk.prev);
+    ((NumberTextList *)node)->count = &((NumberTextList *)arg0)->numberTextChunk;
+    *(void **)((char *)*(void **)((char *)arg0 + OFFSET_OF(NumberTextList, numberTextChunk.prev)) + 4) = node;
+    *(void * *)&((NumberTextList *)arg0)->numberTextChunk.prev = node;
+    *(s32 *)&((NumberTextList *)arg0)->unk8 += 1;
+    ((NumberTextList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -2087,11 +2060,11 @@ void *ColumnStyleList_InitBlock(void *);
 /* Prepares the first part of the list with the look of the columns. */
 void *ColumnStyleList_Init(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_13F2D8);
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    ColumnStyleList_InitBlock(((ColumnStyleList *)arg0)->obj10);
+    *(u32 *)&((ColumnStyleList *)fields)->vtbl = (u32)((u8 *)lbl_1_data_13F2D8);
+    ((ColumnStyleList *)fields)->unk4 = 0;
+    *(u32 *)&((ColumnStyleList *)fields)->unk8 = 1;
+    ((ColumnStyleList *)fields)->unkC = 0;
+    ColumnStyleList_InitBlock(((ColumnStyleList *)arg0)->columnStyleList);
     return arg0;
 }
 
@@ -2100,11 +2073,11 @@ void *ColumnStyleList_DestroyBlock(void *, s32);
 /* Empties the list with the look of the columns and deletes it. */
 void *ColumnStyleList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_13F2D8);
+        ((ColumnStyleList *)arg0)->vtbl = ((u8 *)lbl_1_data_13F2D8);
         ColumnStyleList_Clear(arg0);
         *(int *)(((char *)((ColumnStyleList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((ColumnStyleList *)arg0)->unk18) = 0;
-        ColumnStyleList_DestroyBlock(((ColumnStyleList *)arg0)->obj10, -1);
+        ColumnStyleList_DestroyBlock(((ColumnStyleList *)arg0)->columnStyleList, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -2135,10 +2108,10 @@ extern "C" int ColumnStyleList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    ((ColumnStyleList *)arg0)->unk18 = ((ColumnStyleList *)arg0)->obj10;
-    ((ColumnStyleList *)arg0)->unk14 = ((ColumnStyleList *)arg0)->obj10;
+    ((ColumnStyleList *)arg0)->unk18 = ((ColumnStyleList *)arg0)->columnStyleList;
+    ((ColumnStyleList *)arg0)->unk14 = ((ColumnStyleList *)arg0)->columnStyleList;
     ((ColumnStyleList *)arg0)->unk4 = 0;
-    ((ColumnStyleList *)arg0)->unk8 = 1;
+    *(s32 *)&((ColumnStyleList *)arg0)->unk8 = 1;
     ((ColumnStyleList *)arg0)->unkC = 0;
     return 1;
 }
@@ -2153,11 +2126,11 @@ int ColumnStyleList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((ColumnStyleList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((ColumnStyleList *)arg0)->obj10;
+    ((ColumnStyleList *)node)->unk8 = ((ColumnStyleList *)arg0)->unk18;
+    ((ColumnStyleList *)node)->unk4 = ((ColumnStyleList *)arg0)->columnStyleList;
     *(void **)((char *)((ColumnStyleList *)arg0)->unk18 + 4) = node;
     ((ColumnStyleList *)arg0)->unk18 = node;
-    ((ColumnStyleList *)arg0)->unk8 += 1;
+    *(s32 *)&((ColumnStyleList *)arg0)->unk8 += 1;
     ((ColumnStyleList *)arg0)->unkC = 0;
     return 1;
 }
@@ -2168,11 +2141,11 @@ void *ColumnWidthList_InitBlock(void *);
 /* Prepares the first part of the list with the widths of the columns. */
 void *ColumnWidthList_Init(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_13F2F0);
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    ColumnWidthList_InitBlock(((ColumnWidthList *)arg0)->obj10);
+    *(u32 *)&((ColumnWidthList *)fields)->vtbl = (u32)((u8 *)lbl_1_data_13F2F0);
+    ((ColumnWidthList *)fields)->unk4 = 0;
+    *(u32 *)&((ColumnWidthList *)fields)->unk8 = 1;
+    ((ColumnWidthList *)fields)->unkC = 0;
+    ColumnWidthList_InitBlock(((ColumnWidthList *)arg0)->columnWidthList);
     return arg0;
 }
 
@@ -2181,11 +2154,11 @@ void *ColumnWidthList_DestroyBlock(void *, s32);
 /* Empties the list with the widths of the columns and deletes it. */
 void *ColumnWidthList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_13F2F0);
+        ((ColumnWidthList *)arg0)->vtbl = ((u8 *)lbl_1_data_13F2F0);
         ColumnWidthList_Clear(arg0);
         *(int *)(((char *)((ColumnWidthList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((ColumnWidthList *)arg0)->unk18) = 0;
-        ColumnWidthList_DestroyBlock(((ColumnWidthList *)arg0)->obj10, -1);
+        ColumnWidthList_DestroyBlock(((ColumnWidthList *)arg0)->columnWidthList, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -2199,11 +2172,11 @@ int ColumnWidthList_Append(void *__restrict a0, f32 *__restrict arg1) {
     s32 n;
     s32 t;
     ((f32 *)arg0[6])[arg0[3] + 3] = *arg1;
-    n = arg0[3];
-    t = arg0[1];
-    arg0[3] = n + 1;
-    arg0[1] = t + 1;
-    if (arg0[3] >= 0x40) {
+    n = ((ColumnWidthList *)arg0)->unkC;
+    t = (s32)((ColumnWidthList *)arg0)->unk4;
+    ((ColumnWidthList *)arg0)->unkC = n + 1;
+    *(s32 *)&((ColumnWidthList *)arg0)->unk4 = t + 1;
+    if (((ColumnWidthList *)arg0)->unkC >= 0x40) {
         ColumnWidthList_AddBlock(arg0);
     }
     return 1;
@@ -2214,7 +2187,7 @@ s32 *ColumnWidthList_FindEntry(void *, u32);
 s32 *ColumnWidthList_FindEntry(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (void *)((ColumnWidthList *)arg0)->columnWidthList;
     u32 i;
     for (i = 0; i < n; i++) {
         node = *(char **)(node + 4);
@@ -2232,10 +2205,10 @@ extern "C" int ColumnWidthList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    ((ColumnWidthList *)arg0)->unk18 = ((ColumnWidthList *)arg0)->obj10;
-    ((ColumnWidthList *)arg0)->unk14 = ((ColumnWidthList *)arg0)->obj10;
+    ((ColumnWidthList *)arg0)->unk18 = ((ColumnWidthList *)arg0)->columnWidthList;
+    ((ColumnWidthList *)arg0)->unk14 = ((ColumnWidthList *)arg0)->columnWidthList;
     ((ColumnWidthList *)arg0)->unk4 = 0;
-    ((ColumnWidthList *)arg0)->unk8 = 1;
+    *(s32 *)&((ColumnWidthList *)arg0)->unk8 = 1;
     ((ColumnWidthList *)arg0)->unkC = 0;
     return 1;
 }
@@ -2250,11 +2223,11 @@ int ColumnWidthList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((ColumnWidthList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((ColumnWidthList *)arg0)->obj10;
+    ((ColumnWidthList *)node)->unk8 = ((ColumnWidthList *)arg0)->unk18;
+    ((ColumnWidthList *)node)->unk4 = ((ColumnWidthList *)arg0)->columnWidthList;
     *(void **)((char *)((ColumnWidthList *)arg0)->unk18 + 4) = node;
     ((ColumnWidthList *)arg0)->unk18 = node;
-    ((ColumnWidthList *)arg0)->unk8 += 1;
+    *(s32 *)&((ColumnWidthList *)arg0)->unk8 += 1;
     ((ColumnWidthList *)arg0)->unkC = 0;
     return 1;
 }
@@ -2262,9 +2235,9 @@ int ColumnWidthList_AddBlock(void *arg0) {
 extern void *lbl_1_data_13F2FC[];
 /* Prepares a new part of the list with the widths of the columns. */
 void *ColumnWidthList_InitBlock(void *arg0) {
-    ((ColumnWidthList *)arg0)->unk0 = ((u32 *)lbl_1_data_13F2FC);
-    ((ColumnWidthList *)arg0)->unk8 = (s32)arg0;
-    ((ColumnWidthList *)arg0)->unk4 = (s32)arg0;
+    ((ColumnWidthList *)arg0)->vtbl = ((u32 *)lbl_1_data_13F2FC);
+    *(s32 *)&((ColumnWidthList *)arg0)->unk8 = (s32)arg0;
+    *(s32 *)&((ColumnWidthList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -2273,7 +2246,7 @@ void *ColumnWidthList_InitBlock(void *arg0) {
 extern "C" void *ColumnWidthList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Unk4C0398 *obj = *(Unk4C0398 **)((u8 *)&((ColumnWidthList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_13F2FC);
+        ((ColumnWidthList *)arg0)->vtbl = ((u32 *)lbl_1_data_13F2FC);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -2289,9 +2262,9 @@ extern "C" void *ColumnWidthList_DestroyBlock(void *arg0, s32 arg1) {
 extern void *lbl_1_data_13F2E4[];
 /* Prepares a new part of the list with the look of the columns. */
 void *ColumnStyleList_InitBlock(void *arg0) {
-    ((ColumnStyleList *)arg0)->unk0 = ((u32 *)lbl_1_data_13F2E4);
-    ((ColumnStyleList *)arg0)->unk8 = (s32)arg0;
-    ((ColumnStyleList *)arg0)->unk4 = (s32)arg0;
+    ((ColumnStyleList *)arg0)->vtbl = ((u32 *)lbl_1_data_13F2E4);
+    *(s32 *)&((ColumnStyleList *)arg0)->unk8 = (s32)arg0;
+    *(s32 *)&((ColumnStyleList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -2300,7 +2273,7 @@ void *ColumnStyleList_InitBlock(void *arg0) {
 extern "C" void *ColumnStyleList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Unk4C0398 *obj = *(Unk4C0398 **)((u8 *)&((ColumnStyleList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_13F2E4);
+        ((ColumnStyleList *)arg0)->vtbl = ((u32 *)lbl_1_data_13F2E4);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -2316,9 +2289,9 @@ extern "C" void *ColumnStyleList_DestroyBlock(void *arg0, s32 arg1) {
 extern void *lbl_1_data_13F29C[];
 /* Prepares a new part of the list of pictures of the rivals. */
 void *LifeStatsIconList_InitBlock(void *arg0) {
-    ((LifeStatsIconList *)arg0)->unk0 = ((u32 *)lbl_1_data_13F29C);
-    ((LifeStatsIconList *)arg0)->unk8 = (s32)arg0;
-    ((LifeStatsIconList *)arg0)->unk4 = (s32)arg0;
+    ((LifeStatsIconList *)arg0)->vtbl = ((u32 *)lbl_1_data_13F29C);
+    *(s32 *)&((LifeStatsIconList *)arg0)->unk8 = (s32)arg0;
+    *(s32 *)&((LifeStatsIconList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -2327,7 +2300,7 @@ void *LifeStatsIconList_InitBlock(void *arg0) {
 extern "C" void *LifeStatsIconList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Unk4C0398 *obj = *(Unk4C0398 **)((u8 *)&((LifeStatsIconList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_13F29C);
+        ((LifeStatsIconList *)arg0)->vtbl = ((u32 *)lbl_1_data_13F29C);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -2343,9 +2316,9 @@ extern "C" void *LifeStatsIconList_DestroyBlock(void *arg0, s32 arg1) {
 extern void *lbl_1_data_13F284[];
 /* Prepares a new part of the list of clubs of a table. */
 void *LifeStatsClubList_InitBlock(void *arg0) {
-    ((LifeStatsClubList *)arg0)->unk0 = ((u32 *)lbl_1_data_13F284);
-    ((LifeStatsClubList *)arg0)->unk8 = (s32)arg0;
-    ((LifeStatsClubList *)arg0)->unk4 = (s32)arg0;
+    ((LifeStatsClubList *)arg0)->vtbl = ((u32 *)lbl_1_data_13F284);
+    *(s32 *)&((LifeStatsClubList *)arg0)->unk8 = (s32)arg0;
+    *(s32 *)&((LifeStatsClubList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -2354,7 +2327,7 @@ void *LifeStatsClubList_InitBlock(void *arg0) {
 extern "C" void *LifeStatsClubList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Unk4C0398 *obj = *(Unk4C0398 **)((u8 *)&((LifeStatsClubList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_13F284);
+        ((LifeStatsClubList *)arg0)->vtbl = ((u32 *)lbl_1_data_13F284);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -2369,15 +2342,15 @@ extern "C" void *LifeStatsClubList_DestroyBlock(void *arg0, s32 arg1) {
 
 /* Prepares a new part of a list of points. */
 void *ScrollStepList_InitBlock(void *arg0) {
-    char *end = (char *)arg0 + 0x410;
-    char *p = (char *)arg0 + 0x10;
-    ((ScrollStepList *)arg0)->unk0 = lbl_1_data_15AE4;
+    char *end = (void *)((ScrollStepList *)arg0)->obj410;
+    char *p = (void *)((ScrollStepList *)arg0)->scrollStepList;
+    ((ScrollStepList *)arg0)->vtbl = lbl_1_data_15AE4;
     do {
         Math_ClearVec4(p);
         p += 0x10;
     } while (p < end);
-    ((ScrollStepList *)arg0)->unk8 = (s32)arg0;
-    ((ScrollStepList *)arg0)->unk4 = (s32)arg0;
+    *(s32 *)&((ScrollStepList *)arg0)->unk8 = (s32)arg0;
+    *(s32 *)&((ScrollStepList *)arg0)->size = (s32)arg0;
     return arg0;
 }
 
@@ -2492,7 +2465,7 @@ void LifeStatsKeeper_StoreAllStar(void *arg0, char *arg1) {
 /* Takes a short line of statistics to add to it. */
 void LifeStatLine_Load(void *arg0, void *arg1)
 {
-    *(D7CF0_Pair *)arg0 = *(D7CF0_Pair *)arg1;
+    *(D7CF0_Pair *)&((LifeStatLine *)arg0)->unk0 = *(D7CF0_Pair *)arg1;
 }
 
 extern void LifeStats_SetWorldSeries(s32, void *);
@@ -2707,7 +2680,7 @@ void LifeStatLine_AddHomersAllowed(void *arg0, int arg1) {
 
 /* Adds the batters he struck out. */
 void LifeStatLine_AddStrikeouts(void *arg0, int arg1) {
-    struct { unsigned int a:10; unsigned int b:22; } *p = (void *)((u32 *)arg0 + 1);
+    struct { unsigned int a:10; unsigned int b:22; } *p = (void *)&((LifeStatLine *)arg0)->unk4;
     p->a = Math_GetSmallerUnsigned(p->a + arg1, 999);
 }
 
@@ -2754,13 +2727,13 @@ void LifeStatLine_AddSaves(void *arg0, int arg1) {
 
 /* Adds the outs he got, which make his innings. */
 void LifeStatLine_AddOuts(void *arg0, int arg1) {
-    struct { unsigned int a:10; unsigned int b:22; } *p = (void *)((u32 *)arg0 + 1);
+    struct { unsigned int a:10; unsigned int b:22; } *p = (void *)&((LifeStatLine *)arg0)->unk4;
     p->a = Math_GetSmallerUnsigned(p->a + arg1, 999);
 }
 
 /* Adds the earned runs he allowed. */
 void LifeStatLine_AddEarnedRuns(void *arg0, int arg1) {
-    struct { unsigned int a:10; unsigned int b:10; unsigned int c:12; } *p = (void *)((u32 *)arg0 + 1);
+    struct { unsigned int a:10; unsigned int b:10; unsigned int c:12; } *p = (void *)&((LifeStatLine *)arg0)->unk4;
     p->b = Math_GetSmallerUnsigned(p->b + arg1, 999);
 }
 
@@ -2796,7 +2769,7 @@ void LifeStatLine_AddHits(void *arg0, int arg1) {
 void LifeStatLine_AddHomers(void *arg0, int arg1) { struct { unsigned int a:20; unsigned int b:10; unsigned int c:2; } *p = arg0; p->b = Math_GetSmallerUnsigned(p->b + arg1, 999); }
 
 /* Adds his runs batted in. */
-void LifeStatLine_AddRunsBattedIn(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:22; } *p = (void *)((unsigned int *)arg0 + 1); p->a = Math_GetSmallerUnsigned(p->a + arg1, 999); }
+void LifeStatLine_AddRunsBattedIn(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:22; } *p = (void *)&((LifeStatLine *)arg0)->unk4; p->a = Math_GetSmallerUnsigned(p->a + arg1, 999); }
 
 #pragma dont_inline on
 /* Adds one turn of a batter to what the pitcher has against him. */

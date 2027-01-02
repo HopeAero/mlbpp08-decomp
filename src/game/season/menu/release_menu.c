@@ -1,5 +1,6 @@
 /* ReleaseMenu and ReleaseList. Code from 0x65C344 to 0x65D2F4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -274,7 +275,8 @@ void ReleaseMenu_New(void *arg0) {
 }
 
 typedef struct ReleaseMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ int unk2BA4;
     /* 2BA8 */ u8 obj2BA8[0xDA];
@@ -296,7 +298,7 @@ typedef struct ReleaseMenu {
 /* Prepares the player release screen. */
 void *ReleaseMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_159A40);
+    ((ReleaseMenu *)arg0)->vtable = ((u8 *)lbl_1_data_159A40);
     ((ReleaseMenu *)arg0)->unk2BA4 = -1;
     __construct_array(((ReleaseMenu *)arg0)->obj2BA8, ListCursor_Create, ListCursor_Destroy, 0x6C, 2);
     *(int *)((u8 *)&((ReleaseMenu *)arg0)->unk30B4) = 0;
@@ -312,7 +314,7 @@ extern void Roster_RefreshCurrentTeam(s32);
 /* Cleans up the player release screen. */
 void *ReleaseMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_159A40);
+        ((ReleaseMenu *)arg0)->vtable = ((u8 *)lbl_1_data_159A40);
         Roster_RefreshCurrentTeam(3);
         __destroy_arr(((ReleaseMenu *)arg0)->obj2BA8, ListCursor_Destroy, 0x6C, 2);
         SeasonScreen_Destroy(arg0, 0);
@@ -329,9 +331,9 @@ extern "C" void ReleaseMenu_Release(u8 *arg0) {
     s32 i;
     fn_1_E4D1C(arg0);
     for (i = 0; i < 2; i++) {
-        if (*(Obj657618 **)(arg0 + i * 4 + 0x30AC) != 0) {
-            delete *(Obj657618 **)(arg0 + i * 4 + 0x30AC);
-            *(Obj657618 **)(arg0 + i * 4 + 0x30AC) = 0;
+        if (*(Obj657618 * *)((u8 *)&((ReleaseMenu *)arg0)->vtable + i * 4 + OFFSET_OF(ReleaseMenu, obj30AC)) != 0) {
+            delete *(Obj657618 **)((u8 *)&((ReleaseMenu *)arg0)->vtable + i * 4 + OFFSET_OF(ReleaseMenu, obj30AC));
+            *(Obj657618 * *)((u8 *)&((ReleaseMenu *)arg0)->vtable + i * 4 + OFFSET_OF(ReleaseMenu, obj30AC)) = 0;
         }
     }
     if (((Obj657618 *)((ReleaseMenu *)arg0)->unk30B8) != 0) {
@@ -415,7 +417,7 @@ __declspec(section ".rodata") void * lbl_1_rodata_402E0[6] = {
 
 void ReleaseMenu_SetStep(void *arg0, int arg1) {
     Unk435214Tbl tbl;
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    *(s32 *)&((ReleaseMenu *)arg0)->unk2BA4 = arg1;
     tbl = *(Unk435214Tbl *)((u8 *)lbl_1_rodata_402E0);
     ReleaseMenu_InstallStepMethod(arg0, tbl.e[arg1]);
 }

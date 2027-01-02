@@ -35,6 +35,9 @@
 #include "game/match/menu/fielding_sub_menu.h"
 #include "engine/gfx/camera.h"
 #include "game/match/menu/bullpen_stage_data.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
+#include "game/match/menu/bullpen_pitcher_model_data.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
@@ -200,13 +203,13 @@ extern void Pane_SetPos(void *, void *);
 /* CpuSub_GetEntryAtPosition, for the functions that have it inlined. */
 static inline Unk236EEntry *findEntry(s32 position) {
     Unk2375Outer *outer = gAtBat;
-    Unk2375Inner *inner = outer->unk38758;
+    Unk2375Inner *inner = (Unk2375Inner *)((AtBatState *)outer)->sub.groups;
     u32 i = inner->unk0;
     u32 end = i + inner->unkD;
     Unk236EEntry *found;
     for (; i < end; i++) {
-        found = &outer->unk38651[i];
-        if (found->unk2 == (u32)position) {
+        found = (Unk236EEntry *)&((AtBatState *)outer)->sub.rows[i];
+        if (((LineupRow *)found)->position == (u32)position) {
             break;
         }
     }
@@ -223,12 +226,12 @@ static inline Unk236EEntry *findEntry(s32 position) {
 /* CpuSub_GetEntryAtPosition for the other team. */
 static inline Unk236EEntry *findOtherTeamEntry(s32 position) {
     Unk2375Outer *outer = gAtBat;
-    Unk2375Inner *inner = outer->unk3875C;
+    Unk2375Inner *inner = (Unk2375Inner *)((AtBatState *)outer)->sub.otherGroups;
     u32 i = inner->unk0;
     u32 end = i + inner->unkD;
     Unk236EEntry *found;
     for (; i < end; i++) {
-        found = &outer->unk38748[i];
+        found = (Unk236EEntry *)&((LineupRow *)((AtBatState *)outer)->sub.otherRows)[i];
         if (found->unk2 == (u32)position) {
             break;
         }
@@ -247,13 +250,13 @@ static inline s32 fn_1_237088_find(void) {
     u32 target;
     s32 ret = -1;
     outer = gAtBat;
-    inner = outer->unk38758;
+    inner = (Unk2375Inner *)((AtBatState *)outer)->sub.groups;
     target = ((MatchState *)gMatch)->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
-    p = &outer->unk38651[i];
+    p = (Unk236EEntry *)&((AtBatState *)outer)->sub.rows[i];
     for (; i < end; p++, i++) {
-        if (target == p->unk1) {
+        if (target == ((LineupRow *)p)->player) {
             ret = i;
             break;
         }
@@ -271,11 +274,11 @@ static inline s32 findOtherTeamIndex(void) {
     u32 target;
     s32 ret = -1;
     outer = gAtBat;
-    inner = outer->unk3875C;
+    inner = (Unk2375Inner *)((AtBatState *)outer)->sub.otherGroups;
     target = ((MatchState *)gMatch)->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
-    p = &outer->unk38748[i];
+    p = (Unk236EEntry *)&((LineupRow *)((AtBatState *)outer)->sub.otherRows)[i];
     for (; i < end; p++, i++) {
         if (target == p->unk1) {
             ret = i;
@@ -322,18 +325,18 @@ static inline s32 findOtherTeamIndex(void) {
 static inline s32 pitcherRating(u8 *info, u32 job) {
     extern const f32 lbl_1_rodata_1F568;
     extern const f32 lbl_1_rodata_1F56C;
-    u8 *player = *(u8 **)(info + 0xC);
-    u32 type = (u8)Traits_GetPitcherRole(player + 0x7C);
-    s32 ability = (player[0x90] - 80) * 5 + lbl_1_rodata_1F568 * (s32)player[0x91];
+    u8 *player = (u8 *)((MatchPlayer *)info)->player;
+    u32 type = (u8)Traits_GetPitcherRole((u8 *)((Player *)player)->traits);
+    s32 ability = (((Player *)player)->pitchSpeed - 80) * 5 + lbl_1_rodata_1F568 * (s32)((Player *)player)->control;
     s32 rating;
 
-    ability = ability + lbl_1_rodata_1F56C * (s32)player[0x92];
+    ability = ability + lbl_1_rodata_1F56C * (s32)((Player *)player)->stamina;
     rating = lbl_1_rodata_1EFA0[type][job] * 40;
-    rating += lbl_1_rodata_1EF90[info[3]] * 20;
+    rating += lbl_1_rodata_1EF90[((MatchPlayer *)info)->form] * 20;
     rating += ability * 2000 / 1215;
     switch (job) {
     case 7:
-        if (player[0x6E] > 3) {
+        if (((Player *)player)->closerAptitude > 3) {
             rating += 100;
         }
         break;
@@ -342,7 +345,7 @@ static inline s32 pitcherRating(u8 *info, u32 job) {
     case 4:
     case 5:
     case 6:
-        if (player[0x6D] > 3) {
+        if (((Player *)player)->relieverAptitude > 3) {
             rating += 100;
         }
         break;
@@ -375,15 +378,15 @@ static inline s32 hasFieldersLeft(void) {
 
 /* Somebody who isn't a pitcher is on the mound, and the pitcher may be changed. */
 static inline s32 needsRealPitcher(void) {
-    if (((u8 *)CpuSub_GetTeam())[0x885] != 0) {
+    if (((MatchTeam *)CpuSub_GetTeam())->newPitcher != 0) {
         return 0;
     }
-    return (*(u8 **)((u8 *)CpuSub_GetPlayerAtPosition(1) + 0xC))[0x62] != 1;
+    return ((Player *)(u8 *)((MatchPlayer *)CpuSub_GetPlayerAtPosition(1))->player)->mainPosition != 1;
 }
 
 /* CpuSub_HasPitchersLeft. */
 static inline s32 hasPitchersLeft(void) {
-    if (((u8 *)CpuSub_GetTeam())[0x885] != 0) {
+    if (((MatchTeam *)CpuSub_GetTeam())->newPitcher != 0) {
         return 0;
     }
     return CpuSub_CountPitchersLeft() != 0;
@@ -867,7 +870,7 @@ typedef struct PinchRunRule {
 /* The runner on a base (slots 1-3; 0xFF when it is empty). */
 static inline u8 runnerIn(s32 base) {
     s32 slot = base + 1;
-    return gMatch[0x19F38 + slot * 0x18];
+    return ((MatchState *)gMatch)->runner[slot].player;
 }
 
 /* CpuSub_IsRunnerSubstitute, for the functions that have it inlined. */
@@ -1089,20 +1092,20 @@ extern "C" void *BullpenStage_New(void *arg0) {
 extern "C" void *BullpenStage_Create(void *a) {
     u8 *arg0 = (u8 *)a;
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_64468);
-    *(s32 *)(arg0 + 0x38) = 0;
-    *(s32 *)(arg0 + 0x3C) = 0;
-    ModelSet_Create(arg0 + 0x40);
-    Node_Init(arg0 + 0x19E0);
-    Node_Init(arg0 + 0x1A20);
-    AmbientLight_Init(arg0 + 0x1A60);
-    __construct_array(arg0 + 0x1AA0, DirectionalLight_Init, DirectionalLight_Destroy, 0x60, 2);
-    *(u8 *)(arg0 + 0x1B60) = 0;
-    *(u8 *)(arg0 + 0x1B61) = 0;
-    *(u8 *)(arg0 + 0x1B62) = 0;
-    *(s32 *)(arg0 + 0x1B6C) = 0;
-    *(s32 *)(arg0 + 0x1B64) = 0;
-    *(s32 *)(arg0 + 0x1B68) = 0;
+    ((BullpenStage *)arg0)->unk0 = ((u8 *)lbl_1_data_64468);
+    ((BullpenStage *)arg0)->unk38 = 0;
+    ((BullpenStage *)arg0)->unk3C = 0;
+    ModelSet_Create(((BullpenStage *)arg0)->modelSet);
+    Node_Init(((BullpenStage *)arg0)->obj19E0);
+    Node_Init(((BullpenStage *)arg0)->obj1A20);
+    AmbientLight_Init(((BullpenStage *)arg0)->ambientLight);
+    __construct_array(((BullpenStage *)arg0)->obj1AA0, DirectionalLight_Init, DirectionalLight_Destroy, 0x60, 2);
+    ((BullpenStage *)arg0)->unk1B60 = 0;
+    ((BullpenStage *)arg0)->unk1B61 = 0;
+    ((BullpenStage *)arg0)->unk1B62 = 0;
+    ((BullpenStage *)arg0)->unk1B6C = 0;
+    *(s32 *)&((BullpenStage *)arg0)->unk1B64 = 0;
+    *(s32 *)&((BullpenStage *)arg0)->unk1B68 = 0;
     return arg0;
 }
 
@@ -1140,8 +1143,8 @@ extern "C" void *MenuBatterModel_Destroy(void *, s32);
 /* Destroys a 3D animated bullpen pitcher model with its ball and pitch animation. */
 extern "C" void *BullpenPitcherModel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        MenuPitcherAnim_Destroy((u8 *)arg0 + 0x25A4, -1);
-        MenuBall_Destroy((u8 *)arg0 + 0x2290, -1);
+        MenuPitcherAnim_Destroy(((BullpenPitcherModel *)arg0)->menuPitcherAnim, -1);
+        MenuBall_Destroy(((BullpenPitcherModel *)arg0)->menuBall, -1);
         MenuBatterModel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1203,7 +1206,7 @@ static inline void SetFar24A824(Camera24A824 *camera, f32 v) {
     Camera_SetChanged(camera, 1);
 }
 static inline void SetWait24A824(u8 *fielder, s32 frames) {
-    *(s32 *)(fielder + 0x2614) = frames;
+    *(s32 *)(&((BullpenPitcherModel *)fielder)->menuPitcherAnim[112]) = frames;
 }
 /* Builds the 3D bullpen preview scene with camera, lights, and two warming-up pitcher models. */
 extern "C" void BullpenStage_Build(Stage24A824 *self, s32 parent, s32 view) {
@@ -1292,7 +1295,7 @@ void BullpenStage_Update(BullpenStage *self) {
 
 /* Assigns a pitcher (or clears the slot) on one of the two 3D bullpen models. */
 void BullpenStage_SetPitcher(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    fn_1_25B084(((void **)(arg0 + 0x1B64))[arg1], (void *)arg2, arg3);
+    fn_1_25B084(((void **)((u8 *)&((BullpenStage *)arg0)->unk1B64))[arg1], (void *)arg2, arg3);
 }
 
 extern void AmbientLight_Destroy(void *, s32);
@@ -1300,11 +1303,11 @@ extern void *ModelSet_Destroy(void *, s32);
 /* Destroys the 3D bullpen stage task and its embedded graphics resources. */
 void *BullpenStage_Destroy(void *arg0, s32 arg1) {
     if (arg0) {
-        __destroy_arr((u8 *)arg0 + 0x1AA0, DirectionalLight_Destroy, 0x60, 2);
-        AmbientLight_Destroy((u8 *)arg0 + 0x1A60, -1);
-        Node_Destroy((u8 *)arg0 + 0x1A20, -1);
-        Node_Destroy((u8 *)arg0 + 0x19E0, -1);
-        ModelSet_Destroy((u8 *)arg0 + 0x40, -1);
+        __destroy_arr(((BullpenStage *)arg0)->obj1AA0, DirectionalLight_Destroy, 0x60, 2);
+        AmbientLight_Destroy(((BullpenStage *)arg0)->ambientLight, -1);
+        Node_Destroy(((BullpenStage *)arg0)->obj1A20, -1);
+        Node_Destroy(((BullpenStage *)arg0)->obj19E0, -1);
+        ModelSet_Destroy(((BullpenStage *)arg0)->modelSet, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1322,10 +1325,10 @@ void MatchSub_SaveTeamEntries(const Src_24AC88 *arg0) {
     u8 i;
     u8 j;
 
-    ((Dst_24AC88 *)gGameState)->flag = arg0->flag;
-    Match_GetChangeState()[0xC0] = Match_GetTeamGroups((u8 *)arg0)[2];
+    ((GameState *)gGameState)->unk2A9 = arg0->flag;
+    Match_GetChangeState()[0xC0] = ((LineupGroups *)Match_GetTeamGroups((u8 *)arg0))->benchStart;
     for (i = 0; i < 40; i++) {
-        Rec_24AC88 *d = &((Dst_24AC88 *)gGameState)->rec[i];
+        Rec_24AC88 *d = (Rec_24AC88 *)&((GameState *)gGameState)->savedRows[i];
         const Src_24AC88 *s = (const Src_24AC88 *)((const u8 *)arg0 + i * 6);
         for (j = 0; j < 6; j++) {
             d->b[j] = s->rec[0].b[j];
@@ -1337,8 +1340,8 @@ extern void *Match_GetBattingTeam(void);
 /* Marks the current batter's stats record as a pinch hitter if the batter was replaced. */
 void MatchSub_MarkPinchHitter(void) {
     u8 *p = Match_GetBattingTeam();
-    u8 idx = (p + p[5] * 6)[8];
-    if (idx != gGameState[0x2A2]) {
+    u8 idx = ((MatchTeam *)p)->rows[((MatchTeam *)p)->current].player;
+    if (idx != ((GameState *)gGameState)->savedBatter) {
         u8 *q = p + idx * 0x2C;
         (*(u8 **)(q + 0x10C))[0x36] = 0xB;
         (*(u8 **)(q + 0x10C))[0x37] = 0xB;
@@ -1347,7 +1350,7 @@ void MatchSub_MarkPinchHitter(void) {
 #pragma inline_depth(8)
 #pragma dont_inline off
 static inline void set24ADE0(u8 *o, s32 idx, s32 k) {
-    u8 cur = gGameState[0x2a3 + k];
+    u8 cur = ((GameState *)gGameState)->savedRunners[k];
     u32 n = idx;
     if (cur != n) {
         u8 *e = o + idx * 0x2c;
@@ -1360,9 +1363,9 @@ static inline void set24ADE0(u8 *o, s32 idx, s32 k) {
 /* Marks any replaced base runners' stats records as pinch runners. */
 void MatchSub_MarkPinchRunners(void) {
     u8 *o = Match_GetBattingTeam();
-    set24ADE0(o, gMatch[0x20000 - 0x60b0], 0);
-    set24ADE0(o, gMatch[0x20000 - 0x6098], 1);
-    set24ADE0(o, gMatch[0x20000 - 0x6080], 2);
+    set24ADE0(o, ((MatchState *)gMatch)->runner[1].player, 0);
+    set24ADE0(o, ((MatchState *)gMatch)->runner[2].player, 1);
+    set24ADE0(o, ((MatchState *)gMatch)->runner[3].player, 2);
 }
 #pragma dont_inline reset
 typedef struct { u8 f; u8 a; u8 b; u8 pad[3]; } E24AF08;
@@ -1370,7 +1373,7 @@ typedef struct { u8 pad0[0x28D]; u8 flag; u8 pad28E[0x2BC - 0x28E]; E24AF08 e[40
 /* Clears the defense-changed flag if the fielding lineup matches its initial backup. */
 void MatchSub_ClearUnchangedDefenseFlag(void) {
     u8 id = Match_GetBattingSide();
-    if (id != (u8)((u16 *)gGameState)[3] && gGameState[0x28D] != 0) {
+    if (id != (u8)((GameState *)gGameState)->menuSide && ((GameState *)gGameState)->defenseChanged != 0) {
         E24AF08 *s;
         G24AF08 *g;
         s32 found;
@@ -1382,14 +1385,14 @@ void MatchSub_ClearUnchangedDefenseFlag(void) {
         s = g->e;
         found = 0;
         for (i = 0; i < 40; i++) {
-            q = &s[i];
-            if (q->b != (p + i * 6)[9] || q->a != (p + i * 6)[8]) {
+            q = (E24AF08 *)&((LineupRow *)s)[i];
+            if (q->b != ((MatchTeam *)p)->rows[i].position || q->a != ((MatchTeam *)p)->rows[i].player) {
                 found = 1;
                 break;
             }
         }
         if (!found) {
-            g->flag = 0;
+            ((GameState *)g)->defenseChanged = 0;
         }
     }
 }
@@ -1397,7 +1400,7 @@ void MatchSub_ClearUnchangedDefenseFlag(void) {
 /* Checks that no injured or disallowed runner remains on base when leaving batting substitutions. */
 s32 MatchSub_ValidateRunners(void) {
     u8 id = Match_GetBattingSide();
-    if (id == (u8)((u16 *)gGameState)[3]) {
+    if (id == (u8)((GameState *)gGameState)->menuSide) {
         return MatchSub_CheckRunnersEligible();
     }
     return 1;
@@ -1406,7 +1409,7 @@ s32 MatchSub_ValidateRunners(void) {
 /* Checks that the current batter is eligible when leaving batting substitutions. */
 s32 MatchSub_ValidateBatter(void) {
     u8 id = Match_GetBattingSide();
-    if (id == (u8)((u16 *)gGameState)[3]) {
+    if (id == (u8)((GameState *)gGameState)->menuSide) {
         void *p = Match_GetBattingTeam();
         u8 *q = Match_GetChangeState();
         int r = Match_GetRowMark(p, q[0xB2]);
@@ -1427,7 +1430,7 @@ s32 MatchSub_ValidateBatter(void) {
 /* Checks that the fielding team's pitcher is eligible when leaving defense substitutions. */
 s32 MatchSub_ValidatePitcher(void) {
     u8 id = Match_GetBattingSide();
-    if (id != (u8)((u16 *)gGameState)[3]) {
+    if (id != (u8)((GameState *)gGameState)->menuSide) {
         void *p = Match_GetFieldingTeam();
         u8 *q = Match_GetChangeState();
         int r = Match_GetRowMark(p, q[0xA3]);
@@ -1438,7 +1441,7 @@ s32 MatchSub_ValidatePitcher(void) {
             ok = 1;
         }
         if (ok) {
-            gGameState[0x2AE] = 0;
+            ((GameState *)gGameState)->unk2AE = 0;
             return 1;
         }
         return 0;
@@ -1449,7 +1452,7 @@ s32 MatchSub_ValidatePitcher(void) {
 /* Checks that all starting fielders are eligible when leaving defense substitutions. */
 s32 MatchSub_ValidateFielders(void) {
     u8 id = Match_GetBattingSide();
-    if (id != (u8)((u16 *)gGameState)[3]) {
+    if (id != (u8)((GameState *)gGameState)->menuSide) {
         u16 i;
         u8 n;
         void *p;
@@ -1466,7 +1469,7 @@ s32 MatchSub_ValidateFielders(void) {
         ok = 1;
 done:
         if (ok) {
-            gGameState[0x2AE] = 0;
+            ((GameState *)gGameState)->unk2AE = 0;
             return 1;
         }
         return 0;
@@ -1480,7 +1483,7 @@ int MatchSub_CheckExtraValid(void) { return 1; }
 /* Checks whether the team currently open in the pause substitution menus is the fielding team. */
 s32 MatchSub_IsFielding(void) {
     u8 a = Match_GetBattingSide();
-    u8 b = M2C_FIELD(gGameState, u16 *, 6);
+    u8 b = ((GameState *)gGameState)->menuSide;
     return a != b;
 }
 
@@ -1565,7 +1568,7 @@ void MatchSub_BuildBenchList(void *a, s32 flag) {
             list[list[0xB0]++] = r[2];
         }
     }
-    if (flag != 0 && gGameState[0x10] == 0) {
+    if (flag != 0 && ((GameState *)gGameState)->hasDesignatedHitter == 0) {
         u8 j = r[4];
         if (j != r[5]) {
             for (; j <= r[5]; j++) {
@@ -1717,7 +1720,7 @@ static inline u8 findSavedPitcher(void *team) {
 
 /* Checks whether a pitching change has already been made in the current pause session. */
 s32 MatchSub_HasPitchingChange(void) {
-    return M2C_FIELD(gGameState, u32 *, 0x290) != 0;
+    return ((GameState *)gGameState)->pitchingChanged != 0;
 }
 
 #pragma dont_inline off
@@ -1734,13 +1737,13 @@ void MatchSub_ApplyFieldingPitcher(void) {
         if (Match_GetRowPosition(team, i) == 1) {
             u8 *stats;
             if (Match_GetRowPlayerIndex(team, i) != findSavedPitcher(team)) {
-                team[0x885] = 1;
+                ((MatchTeam *)team)->newPitcher = 1;
             }
             stats = Match_GetRowPitchingRecord(team, i);
             if (*(u16 *)(stats + 4) == 0 && stats[8] == 0) {
-                team[0x885] = 1;
+                ((MatchTeam *)team)->newPitcher = 1;
             }
-            gGameState[0x28B] = i;
+            ((GameState *)gGameState)->pitcherRow = i;
             break;
         }
     }
@@ -1766,11 +1769,11 @@ void MatchSub_ApplyBattingPitcher(void) {
             if (value == 1) {
                 u8 *stats;
                 if (Match_GetRowPlayerIndex(team, i) != (value = findSavedPitcher(team))) {
-                    team[0x885] = 1;
+                    ((MatchTeam *)team)->newPitcher = 1;
                 }
                 stats = Match_GetRowPitchingRecord(team, i);
                 if (*(u16 *)(stats + 4) == 0 && stats[8] == 0) {
-                    team[0x885] = 1;
+                    ((MatchTeam *)team)->newPitcher = 1;
                 }
                 break;
             }
@@ -1782,21 +1785,21 @@ typedef struct { u8 f; u8 v; u8 r[4]; } E24BDCC;
 typedef struct { u8 pad0[7]; E24BDCC e[(0x801 - 7) / 6]; u8 pad7FB[0x801 - 7 - (0x801 - 7) / 6 * 6]; u8 a801; u8 a802; } O24BDCC;
 /* Substitutes a bench player as pinch hitter for the current batter. */
 void MatchSub_ApplyPinchHitter(u8 arg0) {
-    O24BDCC *o = *(O24BDCC **)(gMatch + 0x19EF0);
+    O24BDCC *o = (O24BDCC *)((MatchState *)gMatch)->teams[0];
     u8 *q = Match_GetChangeState();
     u8 idx = fn_1_7DAA8(o);
     u8 t;
     u8 t2;
     { s32 k;
-    u8 *p = &o->a801;
-    for (k = 0; k < 2; k++) if (p[k] == o->e[arg0].v) p[k] = 0xFF; }
+    u8 *p = ((MatchTeam *)o)->warmUps;
+    for (k = 0; k < 2; k++) if (p[k] == ((MatchTeam *)o)->rows[arg0].player) p[k] = 0xFF; }
     q[0xB2] = idx;
     q[0xB3] = arg0;
-    t = o->e[idx].v;
-    o->e[idx].v = o->e[arg0].v;
+    t = ((MatchTeam *)o)->rows[idx].player;
+    ((MatchTeam *)o)->rows[idx].player = ((MatchTeam *)o)->rows[arg0].player;
     o->e[arg0].v = t;
-    t2 = o->e[idx].f;
-    o->e[idx].f = o->e[arg0].f;
+    t2 = ((MatchTeam *)o)->rows[idx].flags;
+    ((MatchTeam *)o)->rows[idx].flags = o->e[arg0].f;
     o->e[arg0].f = t2;
     Match_RefreshFielders();
     o->e[arg0].f |= 1;
@@ -1809,18 +1812,18 @@ typedef struct { u8 pad0[7]; E24BEC0 e[(0x801 - 7) / 6]; u8 pad7FB[0x801 - 7 - (
 void MatchSub_UndoPinchHitter(void *arg0) {
     u8 *p = Match_GetChangeState();
     if (p[0xB1] & 1) {
-        O24BEC0 *o = *(O24BEC0 **)(gMatch + 0x19EF0);
+        O24BEC0 *o = (O24BEC0 *)((MatchState *)gMatch)->teams[0];
         u8 t;
-        t = o->e[p[0xB2]].v;
-        o->e[p[0xB2]].v = o->e[p[0xB3]].v;
-        o->e[p[0xB3]].v = t;
-        if (t == gGameState[0x2A6]) o->a801 = gGameState[0x2A6];
-        if (t == gGameState[0x2A7]) o->a802 = gGameState[0x2A7];
-        if (o->a801 == gGameState[0x2A6] && o->a802 == gGameState[0x2A7]) gGameState[0x28E] = 0;
-        o->e[p[0xB3]].f &= ~1;
-        t = o->e[p[0xB2]].f;
-        o->e[p[0xB2]].f = o->e[p[0xB3]].f;
-        o->e[p[0xB3]].f = t;
+        t = ((MatchTeam *)o)->rows[p[0xB2]].player;
+        ((MatchTeam *)o)->rows[p[0xB2]].player = ((MatchTeam *)o)->rows[p[0xB3]].player;
+        ((MatchTeam *)o)->rows[p[0xB3]].player = t;
+        if (t == ((GameState *)gGameState)->savedWarmUps[0]) ((MatchTeam *)o)->warmUps[0] = ((GameState *)gGameState)->savedWarmUps[0];
+        if (t == ((GameState *)gGameState)->savedWarmUps[1]) ((MatchTeam *)o)->warmUps[1] = ((GameState *)gGameState)->savedWarmUps[1];
+        if (((MatchTeam *)o)->warmUps[0] == ((GameState *)gGameState)->savedWarmUps[0] && ((MatchTeam *)o)->warmUps[1] == ((GameState *)gGameState)->savedWarmUps[1]) ((GameState *)gGameState)->pinchHitterChosen = 0;
+        ((MatchTeam *)o)->rows[p[0xB3]].flags &= ~1;
+        t = ((MatchTeam *)o)->rows[p[0xB2]].flags;
+        ((MatchTeam *)o)->rows[p[0xB2]].flags = ((MatchTeam *)o)->rows[p[0xB3]].flags;
+        ((MatchTeam *)o)->rows[p[0xB3]].flags = t;
         Match_RefreshFielders();
         MatchSub_BuildBenchList(o, 1);
         p[0xB1] &= ~1;
@@ -1834,7 +1837,7 @@ extern u8 Match_IsDhUsed(void);
 extern u8 Match_GetRowPlayerIndex(void *, u8);
 static inline s32 Flag24C00C(void) {
     u8 *g = gMatch;
-    if (g[0] == g[0x28] && g[2] == 1) return 0;
+    if (((MatchState *)g)->inning == ((MatchState *)g)->lastInning && ((MatchState *)g)->bottom == 1) return 0;
     return 1;
 }
 static inline s32 Ok24C00C(void) {
@@ -1884,16 +1887,16 @@ static inline s32 Main24C00C(void) {
     u8 idx = fn_1_7DAA8(Match_GetBattingTeam());
     u8 *t = Match_GetBattingTeam();
     u8 *e = t + idx * 6;
-    u8 *pl = *(u8 **)(t + e[8] * 0x2C + 0x104);
+    u8 *pl = (u8 *)((MatchTeam *)t)->players[e[8]].player;
     u8 side = e[9];
-    if (pl[0x62] != 1) return 1;
+    if (((Player *)pl)->mainPosition != 1) return 1;
     if (side != 1) return Outer24C00Ca(t);
-    if (t[0x885] != 0) return 0;
+    if (((MatchTeam *)t)->newPitcher != 0) return 0;
     return Outer24C00Cb(t);
 }
 /* Checks whether the current batter is allowed to be replaced by a pinch hitter. */
 s32 MatchSub_CanPinchHit(void *arg0) {
-    if (!(gGameState[0x299] & 1)) {
+    if (!(((GameState *)gGameState)->unk299 & 1)) {
         if (Main24C00C()) return 1;
     }
     return 0;
@@ -1904,7 +1907,7 @@ s32 MatchSub_CanPinchHit(void *arg0) {
 
 /* Checks whether a pinch hitter has already been applied in the current at-bat. */
 u8 MatchSub_HasPinchHitter(void) {
-    return gGameState[0x299] & 1;
+    return ((GameState *)gGameState)->unk299 & 1;
 }
 extern s8 *Match_GetOptions(s32);
 extern u8 *lbl_1_bss_12060;
@@ -1922,10 +1925,10 @@ s32 MatchSub_CanBenchPlayerEnter(u8 arg0) {
     team = Match_GetBattingTeam();
     q = Match_GetTeamGroups(team);
     away = (s32)team != (s32)lbl_1_bss_12060;
-    if (!away && (s8)Match_GetOptions(0)[0xB] > 0) {
+    if (!away && (s8)((MatchOptions *)Match_GetOptions(0))->cpuSubs > 0) {
         return 1;
     }
-    if (away && (s8)Match_GetOptions(1)[0xB] > 0) {
+    if (away && (s8)((MatchOptions *)Match_GetOptions(1))->cpuSubs > 0) {
         return 1;
     }
     if (Match_GetPlayerRecord(team, arg0)[0x62] != 1) {
@@ -1942,15 +1945,15 @@ s32 MatchSub_CanBenchPlayerEnter(u8 arg0) {
             }
         }
     }
-    if (q[0xE] != 0) {
-        for (j = q[2]; j <= q[3]; j++) {
+    if (((LineupGroups *)q)->benchCount != 0) {
+        for (j = ((LineupGroups *)q)->benchStart; j <= ((LineupGroups *)q)->unk3; j++) {
             if (!(u8)Match_GetRowMark(team, j) && Match_GetRowPlayerRecord(team, j)[0x62] == 1) {
                 count++;
             }
         }
     }
-    if (q[0x10] != 0) {
-        for (k = q[4]; k <= q[5]; k++) {
+    if (((LineupGroups *)q)->relieverCount != 0) {
+        for (k = ((LineupGroups *)q)->relieverStart; k <= ((LineupGroups *)q)->unk5; k++) {
             if (!(u8)Match_GetRowMark(team, k) && Match_GetRowPlayerRecord(team, k)[0x62] == 1) {
                 count++;
             }
@@ -1998,14 +2001,14 @@ typedef struct { u8 f; u8 p[0x17]; } G24C590;
 #define SW24C590(a, b) { u8 tmp = (a); (a) = (b); (b) = tmp; }
 /* Substitutes a bench player as pinch runner for the runner on a given base. */
 void MatchSub_ApplyPinchRunner(s32 a, u8 i) {
-    T24C590 *t = *(T24C590 **)(gMatch + 0x20000 - 0x6110);
+    T24C590 *t = (T24C590 *)((MatchState *)gMatch)->teams[0];
     u8 *h = Match_GetChangeState();
     u8 v = MatchSub_GetRunnerRow(a);
     u8 flag;
     s32 k;
     E24C590 *p;
     for (k = 0; k < 2; k++) {
-        if (((u8 *)t)[0x801 + k] == t->e[i].f8) ((u8 *)t)[0x801 + k] = 0xff;
+        if (((MatchTeam *)t)->warmUps[k] == ((MatchTeam *)t)->rows[i].player) ((MatchTeam *)t)->warmUps[k] = 0xff;
     }
     switch (a) {
     case 0: return;
@@ -2014,17 +2017,17 @@ void MatchSub_ApplyPinchRunner(s32 a, u8 i) {
     case 3: h[0xb8] = v; flag = 8; h[0xb9] = i; break;
     default: return;
     }
-    p = &t->e[i];
-    SW24C590(t->e[v].f7, p->f7);
+    p = (E24C590 *)&((MatchTeam *)t)->rows[i];
+    SW24C590(((MatchTeam *)t)->rows[v].flags, ((LineupRow *)p)->flags);
     {
         u8 tmp = ((G24C590 *)(gMatch + 0x20000 - 0x60c8))[a].f;
-        ((G24C590 *)(gMatch + 0x20000 - 0x60c8))[a].f = p->f8;
-        t->e[v].f8 = p->f8;
-        p->f8 = tmp;
+        ((G24C590 *)(gMatch + 0x20000 - 0x60c8))[a].f = ((LineupRow *)p)->player;
+        ((MatchTeam *)t)->rows[v].player = ((LineupRow *)p)->player;
+        ((LineupRow *)p)->player = tmp;
     }
     ((void (*)(void))Bases_RefreshRunners)();
     Match_RefreshFielders();
-    p->f7 |= 1;
+    ((LineupRow *)p)->flags |= 1;
     MatchSub_BuildBenchList(t, 1);
     h[0xb1] |= flag;
 }
@@ -2040,7 +2043,7 @@ extern u8 fn_1_7DAA8(void *);
 extern u8 MatchSub_GetRunnerRow(u32);
 static inline s32 Flag24C86C(void) {
     u8 *g = gMatch;
-    if (g[0] == g[0x28] && g[2] == 1) return 0;
+    if (((MatchState *)g)->inning == ((MatchState *)g)->lastInning && ((MatchState *)g)->bottom == 1) return 0;
     return 1;
 }
 static inline s32 Ok24C86C(void) {
@@ -2099,11 +2102,11 @@ static inline s32 Main24C86C(s32 n) {
     u8 idx = MatchSub_GetRunnerRow(n);
     u8 *t = Match_GetBattingTeam();
     u8 *e = t + idx * 6;
-    u8 *pl = *(u8 **)(t + e[8] * 0x2C + 0x104);
+    u8 *pl = (u8 *)((MatchTeam *)t)->players[e[8]].player;
     u8 side = e[9];
-    if (pl[0x62] != 1) return 1;
+    if (((Player *)pl)->mainPosition != 1) return 1;
     if (side != 1) return Outer24C86Ca(t);
-    if (t[0x885] != 0) return 0;
+    if (((MatchTeam *)t)->newPitcher != 0) return 0;
     return Outer24C86Cb(t);
 }
 typedef struct { u8 hi : 4; u8 mid : 3; u8 lo : 1; } B24C6E4;
@@ -2111,7 +2114,7 @@ typedef struct { u8 f; u8 v; u8 r[4]; } E24C6E4;
 typedef struct { u8 pad0[7]; E24C6E4 e[(0x801 - 7) / 6]; u8 pad7FB[0x801 - 7 - (0x801 - 7) / 6 * 6]; u8 a801; u8 a802; } O24C6E4;
 #pragma dont_inline off
 static inline u8 *Rec24C6E4(void) { return Match_GetChangeState(); }
-static inline O24C6E4 *Obj24C6E4(void) { return *(O24C6E4 **)(gMatch + 0x19EF0); }
+static inline O24C6E4 *Obj24C6E4(void) { return (O24C6E4 *)((MatchState *)gMatch)->teams[0]; }
 /* Reverts all pending pinch-runner substitutions made during the current pause session. */
 void MatchSub_UndoPinchRunners(void *arg0) {
     O24C6E4 *o = Obj24C6E4();
@@ -2127,13 +2130,13 @@ void MatchSub_UndoPinchRunners(void *arg0) {
         default: return;
         }
         if (p[0xB1] & mask) {
-            t = gMatch[0x19F38 + i * 0x18];
-            gMatch[0x19F38 + i * 0x18] = o->e[b].v;
+            t = ((MatchState *)gMatch)->runner[i].player;
+            ((MatchState *)gMatch)->runner[i].player = o->e[b].v;
             o->e[a].v = o->e[b].v;
             o->e[b].v = t;
-            if (t == gGameState[0x2A6]) o->a801 = gGameState[0x2A6];
-            if (t == gGameState[0x2A7]) o->a802 = gGameState[0x2A7];
-            if (o->a801 == gGameState[0x2A6] && o->a802 == gGameState[0x2A7]) gGameState[0x28E] = 0;
+            if (t == ((GameState *)gGameState)->savedWarmUps[0]) o->a801 = ((GameState *)gGameState)->savedWarmUps[0];
+            if (t == ((GameState *)gGameState)->savedWarmUps[1]) o->a802 = ((GameState *)gGameState)->savedWarmUps[1];
+            if (o->a801 == ((GameState *)gGameState)->savedWarmUps[0] && o->a802 == ((GameState *)gGameState)->savedWarmUps[1]) ((GameState *)gGameState)->pinchHitterChosen = 0;
             o->e[b].f &= ~1;
             t = o->e[a].f;
             o->e[a].f = o->e[b].f;
@@ -2175,21 +2178,21 @@ typedef struct { u8 pad[7]; E24CBE8 e[1]; } T24CBE8;
 #define SW24CBE8(a, b) { u8 tmp = (a); (a) = (b); (b) = tmp; }
 /* Substitutes a reliever onto the fielding team and moves the pitcher role if double-switching. */
 void MatchSub_ApplyPitchingChange(u8 a, u8 i) {
-    T24CBE8 *t = *(T24CBE8 **)(gMatch + 0x20000 - 0x610c);
+    T24CBE8 *t = (T24CBE8 *)((MatchState *)gMatch)->teams[1];
     s32 k;
     for (k = 0; k < 2; k++) {
-        if (((u8 *)t)[0x801 + k] == t->e[i].f8) ((u8 *)t)[0x801 + k] = 0xff;
+        if (((MatchTeam *)t)->warmUps[k] == ((MatchTeam *)t)->rows[i].player) ((MatchTeam *)t)->warmUps[k] = 0xff;
     }
-    SW24CBE8(t->e[a].f8, t->e[i].f8);
-    if (gGameState[0x28b] == a) {
-        SW24CBE8(t->e[gGameState[0x28b]].f7, t->e[i].f7);
+    SW24CBE8(((MatchTeam *)t)->rows[a].player, ((MatchTeam *)t)->rows[i].player);
+    if (((GameState *)gGameState)->pitcherRow == a) {
+        SW24CBE8(((MatchTeam *)t)->rows[((GameState *)gGameState)->pitcherRow].flags, t->e[i].f7);
     } else {
-        SW24CBE8(t->e[a].f9, t->e[gGameState[0x28b]].f9);
+        SW24CBE8(((MatchTeam *)t)->rows[a].position, ((MatchTeam *)t)->rows[((GameState *)gGameState)->pitcherRow].position);
         SW24CBE8(t->e[a].f7, t->e[i].f7);
-        gGameState[0x28b] = a;
+        ((GameState *)gGameState)->pitcherRow = a;
     }
-    gGameState[0x28d] = 1;
-    *(s32 *)(gGameState + 0x290) = 1;
+    ((GameState *)gGameState)->defenseChanged = 1;
+    ((GameState *)gGameState)->pitchingChanged = 1;
     t->e[i].f7 |= 1;
     Match_RefreshFielders();
     MatchSub_BuildRelieverLists(t);
@@ -2204,13 +2207,13 @@ void MatchSub_UndoPitchingChange(void *arg0) {
     u8 j;
 
     p = ((MatchState *)gMatch)->teams[1];
-    p[0x885] = gGameState[0x2AA];
-    gGameState[0x28B] = gGameState[0x28C];
-    gGameState[0x28D] = 0;
-    M2C_FIELD(gGameState, u32 *, 0x290) = 0;
-    p[6] = gGameState[0x2A9];
+    ((MatchTeam *)p)->newPitcher = ((GameState *)gGameState)->savedNewPitcher;
+    ((GameState *)gGameState)->pitcherRow = ((GameState *)gGameState)->savedPitcherRow;
+    ((GameState *)gGameState)->defenseChanged = 0;
+    ((GameState *)gGameState)->pitchingChanged = 0;
+    ((MatchTeam *)p)->unk6 = ((GameState *)gGameState)->unk2A9;
     q = Match_GetTeamGroups(p);
-    q[2] = Match_GetChangeState()[0xC0];
+    ((LineupGroups *)q)->benchStart = Match_GetChangeState()[0xC0];
     for (i = 0; i < 40; i++) {
         s32 off = i * 6;
         u8 *d = p + off;
@@ -2240,11 +2243,11 @@ void MatchSub_ApplyFieldingSub(int a, int b)
 {
     typedef struct { u8 x; u8 y; u8 pad[4]; } Entry;
     typedef struct { u8 pad[7]; Entry e[1]; } Team;
-    Team *team = *(Team **)(gMatch + 0x19EF4);
+    Team *team = (Team *)((MatchState *)gMatch)->teams[1];
     swap24CE54((E24CE54 *)&team->e[a], (E24CE54 *)&team->e[b]);
     Match_RefreshFielders();
     MatchSub_BuildBenchList(team, 0);
-    gGameState[0x28d] = 1;
+    ((GameState *)gGameState)->defenseChanged = 1;
 }
 #pragma auto_inline reset
 #pragma dont_inline reset
@@ -2255,17 +2258,17 @@ void MatchSub_ApplyFieldingSub(int a, int b)
 void MatchSub_SwapFieldingPositions(int a, int b)
 {
     u8 *base = ((MatchState *)gMatch)->teams[1];
-    u8 t = (base + a * 6)[9];
-    (base + a * 6)[9] = (base + b * 6)[9];
+    u8 t = ((MatchTeam *)base)->rows[a].position;
+    ((MatchTeam *)base)->rows[a].position = ((MatchTeam *)base)->rows[b].position;
     (base + b * 6)[9] = t;
     if ((base + b * 6)[9] == 1) {
-        gGameState[0x28b] = b;
-    } else if ((base + a * 6)[9] == 1) {
-        gGameState[0x28b] = a;
+        ((GameState *)gGameState)->pitcherRow = b;
+    } else if (((MatchTeam *)base)->rows[a].position == 1) {
+        ((GameState *)gGameState)->pitcherRow = a;
     }
     Match_RefreshFielders();
     MatchSub_BuildBenchList(base, 0);
-    gGameState[0x28d] = 1;
+    ((GameState *)gGameState)->defenseChanged = 1;
 }
 
 /* Restores the fielding team lineup and flags from backup when undoing fielding substitutions. */
@@ -2276,13 +2279,13 @@ void MatchSub_UndoFieldingChanges(void *arg0) {
     u8 j;
 
     p = ((MatchState *)gMatch)->teams[1];
-    p[0x885] = gGameState[0x2AA];
-    gGameState[0x28B] = gGameState[0x28C];
-    gGameState[0x28D] = 0;
-    M2C_FIELD(gGameState, u32 *, 0x290) = 0;
-    p[6] = gGameState[0x2A9];
+    ((MatchTeam *)p)->newPitcher = ((GameState *)gGameState)->savedNewPitcher;
+    ((GameState *)gGameState)->pitcherRow = ((GameState *)gGameState)->savedPitcherRow;
+    ((GameState *)gGameState)->defenseChanged = 0;
+    ((GameState *)gGameState)->pitchingChanged = 0;
+    ((MatchTeam *)p)->unk6 = ((GameState *)gGameState)->unk2A9;
     q = Match_GetTeamGroups(p);
-    q[2] = Match_GetChangeState()[0xC0];
+    ((LineupGroups *)q)->benchStart = Match_GetChangeState()[0xC0];
     for (i = 0; i < 40; i++) {
         s32 off = i * 6;
         u8 *d = p + off;
@@ -2310,8 +2313,8 @@ extern void Match_AddResultsToPlayers(void);
 static inline void Save24D440(u8 *p) {
     u8 i;
     u8 j;
-    gGameState[0x2A9] = p[6];
-    Match_GetChangeState()[0xC0] = Match_GetTeamGroups(p)[2];
+    ((GameState *)gGameState)->unk2A9 = ((MatchTeam *)p)->unk6;
+    Match_GetChangeState()[0xC0] = ((LineupGroups *)Match_GetTeamGroups(p))->benchStart;
     for (i = 0; i < 40; i++) {
         G24D440 *g = (G24D440 *)gGameState;
         for (j = 0; j < 6; j++) {
@@ -2325,19 +2328,19 @@ void MatchSub_BuildBenchList(void *a, s32 flag);
 static inline void load_24D0BC(u8 *p) {
     u8 i;
     u8 *q;
-    p[0x885] = gGameState[0x2AA];
-    gGameState[0x28B] = gGameState[0x28C];
-    M2C_FIELD(gGameState, u32 *, 0x290) = gGameState[0x28D] = 0;
-    p[6] = gGameState[0x2A9];
+    ((MatchTeam *)p)->newPitcher = ((GameState *)gGameState)->savedNewPitcher;
+    ((GameState *)gGameState)->pitcherRow = ((GameState *)gGameState)->savedPitcherRow;
+    ((GameState *)gGameState)->pitchingChanged = ((GameState *)gGameState)->defenseChanged = 0;
+    ((MatchTeam *)p)->unk6 = ((GameState *)gGameState)->unk2A9;
     q = Match_GetTeamGroups(p);
-    q[2] = Match_GetChangeState()[0xC0];
+    ((LineupGroups *)q)->benchStart = Match_GetChangeState()[0xC0];
     for (i = 0; i < 40; i++) {
         u8 *from = gGameState + i * 6;
         (p + i * 6)[7] = from[0x2BC + 0];
-        (p + i * 6)[8] = from[0x2BC + 1];
-        (p + i * 6)[9] = from[0x2BC + 2];
-        (p + i * 6)[10] = from[0x2BC + 3];
-        (p + i * 6)[11] = from[0x2BC + 4];
+        ((MatchTeam *)p)->rows[i].player = from[0x2BC + 1];
+        ((MatchTeam *)p)->rows[i].position = from[0x2BC + 2];
+        ((MatchTeam *)p)->rows[i].unk3 = from[0x2BC + 3];
+        ((MatchTeam *)p)->rows[i].unk4 = from[0x2BC + 4];
         (p + i * 6)[12] = from[0x2BC + 5];
     }
     Match_RefreshFielders();
@@ -2347,7 +2350,7 @@ void MatchSub_UndoBullpenAndSubs(void) {
     s32 k;
     u8 *other;
     u8 *obj = Match_GetChangeState();
-    u8 *team = *(u16 *)(gGameState + 6) ? lbl_1_bss_12064 : lbl_1_bss_12060;
+    u8 *team = ((GameState *)gGameState)->menuSide ? lbl_1_bss_12064 : lbl_1_bss_12060;
     u8 j;
     u8 v_0;
     u8 i;
@@ -2355,7 +2358,7 @@ void MatchSub_UndoBullpenAndSubs(void) {
     if (team == ((MatchState *)gMatch)->teams[0]) {
         if (obj[0xB1] & 1) {
             i = (team + obj[0xB2] * 6)[8];
-            if (i == gGameState[0x2A6] || i == gGameState[0x2A7]) {
+            if (i == ((GameState *)gGameState)->savedWarmUps[0] || i == ((GameState *)gGameState)->savedWarmUps[1]) {
                 (team + obj[0xB2] * 6)[8] = (team + obj[0xB3] * 6)[8];
                 (team + obj[0xB3] * 6)[8] = i;
                 (team + obj[0xB3] * 6)[7] &= ~1;
@@ -2389,7 +2392,7 @@ void MatchSub_UndoBullpenAndSubs(void) {
             }
             if (obj[0xB1] & mask) {
                 v_0 = gMatch[k * 0x18 + 0x19F38];
-                if (v_0 == gGameState[0x2A6] || v_0 == gGameState[0x2A7]) {
+                if (v_0 == ((GameState *)gGameState)->savedWarmUps[0] || v_0 == ((GameState *)gGameState)->savedWarmUps[1]) {
                     u8 *q = team + j * 6;
                     s32 t0 = 0x19F38;
                     gMatch[t0 + k * 0x18] = q[8];
@@ -2412,9 +2415,9 @@ void MatchSub_UndoBullpenAndSubs(void) {
             load_24D0BC(other);
         }
     }
-    team[0x801] = gGameState[0x2A6];
-    team[0x802] = gGameState[0x2A7];
-    gGameState[0x28E] = 0;
+    team[0x801] = ((GameState *)gGameState)->savedWarmUps[0];
+    team[0x802] = ((GameState *)gGameState)->savedWarmUps[1];
+    ((GameState *)gGameState)->pinchHitterChosen = 0;
 }
 
 #pragma inline_depth(8)
@@ -2426,39 +2429,39 @@ void MatchSub_SaveBackup(void) {
     void *m;
     u8 i;
     u8 *p;
-    *(u8 **)gGameState = *(u16 *)(gGameState + 6) ? lbl_1_bss_12064 : lbl_1_bss_12060;
-    Save24D440(*(u8 **)gGameState);
+    ((GameState *)gGameState)->changingTeam = ((GameState *)gGameState)->menuSide ? lbl_1_bss_12064 : lbl_1_bss_12060;
+    Save24D440(((GameState *)gGameState)->changingTeam);
     Match_GetBattingTeam();
-    gGameState[0x2A3] = ((MatchState *)gMatch)->runner[1].player;
-    gGameState[0x2A4] = ((MatchState *)gMatch)->runner[2].player;
-    gGameState[0x2A5] = ((MatchState *)gMatch)->runner[3].player;
-    gGameState[0x29C] = MatchSub_GetRunnerRow(1);
-    gGameState[0x29E] = MatchSub_GetRunnerRow(2);
-    gGameState[0x2A0] = MatchSub_GetRunnerRow(3);
-    gGameState[0x29D] = none;
-    gGameState[0x29F] = none;
-    gGameState[0x2A1] = none;
+    ((GameState *)gGameState)->savedRunners[0] = ((MatchState *)gMatch)->runner[1].player;
+    ((GameState *)gGameState)->savedRunners[1] = ((MatchState *)gMatch)->runner[2].player;
+    ((GameState *)gGameState)->savedRunners[2] = ((MatchState *)gMatch)->runner[3].player;
+    ((GameState *)gGameState)->runnerRows[0] = MatchSub_GetRunnerRow(1);
+    ((GameState *)gGameState)->runnerRows[2] = MatchSub_GetRunnerRow(2);
+    ((GameState *)gGameState)->runnerRows[4] = MatchSub_GetRunnerRow(3);
+    ((GameState *)gGameState)->runnerRows[1] = none;
+    ((GameState *)gGameState)->runnerRows[3] = none;
+    ((GameState *)gGameState)->runnerRows[5] = none;
     t = Match_GetBattingTeam();
-    gGameState[0x2A2] = (t + t[5] * 6)[8];
-    gGameState[0x29A] = t[5];
-    gGameState[0x29B] = none;
+    ((GameState *)gGameState)->savedBatter = ((MatchTeam *)t)->rows[((MatchTeam *)t)->current].player;
+    ((GameState *)gGameState)->savedSpot = ((MatchTeam *)t)->current;
+    ((GameState *)gGameState)->unk29B = none;
     m = Match_GetFieldingTeam();
     n = (u8)Lineup_CountStarters();
-    gGameState[0x28B] = none;
+    ((GameState *)gGameState)->pitcherRow = none;
     for (i = 0; i < n; i++) {
-        if (Match_GetRowPosition(m, i) == 1) gGameState[0x28B] = i;
+        if (Match_GetRowPosition(m, i) == 1) ((GameState *)gGameState)->pitcherRow = i;
     }
-    gGameState[0x28C] = gGameState[0x28B];
-    gGameState[0x28D] = 0;
-    gGameState[0x294] = ((MatchState *)gMatch)->fielder[0].player;
-    Match_GetChangeState()[0xC2] = ((u8 *)Match_GetFieldingTeam())[0x885];
-    p = *(u8 **)gGameState;
-    gGameState[0x2A6] = p[0x801];
-    gGameState[0x2A7] = p[0x802];
-    gGameState[0x28E] = 0;
-    gGameState[0x28D] = 0;
-    *(s32 *)(gGameState + 0x290) = 0;
-    gGameState[0x299] = 0;
+    ((GameState *)gGameState)->savedPitcherRow = ((GameState *)gGameState)->pitcherRow;
+    ((GameState *)gGameState)->defenseChanged = 0;
+    ((GameState *)gGameState)->savedPitcher = ((MatchState *)gMatch)->fielder[0].player;
+    Match_GetChangeState()[0xC2] = ((MatchTeam *)Match_GetFieldingTeam())->newPitcher;
+    p = ((GameState *)gGameState)->changingTeam;
+    ((GameState *)gGameState)->savedWarmUps[0] = ((MatchTeam *)p)->warmUps[0];
+    ((GameState *)gGameState)->savedWarmUps[1] = ((MatchTeam *)p)->warmUps[1];
+    ((GameState *)gGameState)->pinchHitterChosen = 0;
+    ((GameState *)gGameState)->defenseChanged = 0;
+    ((GameState *)gGameState)->pitchingChanged = 0;
+    ((GameState *)gGameState)->unk299 = 0;
     if (((s32 (*)())Match_IsSeasonMode)() || Match_IsLeagueMode() || Match_IsSuccessMode() || Match_IsLifeMode()) Match_AddResultsToPlayers();
 }
 #pragma inline_depth reset
@@ -2482,25 +2485,26 @@ void MatchSub_PlayConfirmChime(void) {
 }
 
 typedef struct DefenseSubMenu {
-    /* 0000 */ u8 pad0[0x2E78];
-    /* 2E78 */ u8 obj2E78[0x3E8];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x2E74];
+    /* 2E78 */ u8 listCursor[0x3E8];
     /* 3260 */ u8 obj3260[0x600];
-    /* 3860 */ u8 obj3860[0x4];
+    /* 3860 */ u8 picture[0x4];
 } DefenseSubMenu;
 extern void __construct_array(void *, void *, void *, s32, s32);
 /* Initializes the base class shared by the in-match fielding and pitching substitution screens. */
 void *DefenseSubMenu_Create(void *arg0) {
     FielderMenu_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_64488);
+    ((DefenseSubMenu *)arg0)->unk0 = ((u8 *)lbl_1_data_64488);
     __construct_array(((DefenseSubMenu *)arg0)->obj3260, Picture_Create, Picture_Destroy, 0x100, 6);
-    Picture_Create(((DefenseSubMenu *)arg0)->obj3860);
+    Picture_Create(((DefenseSubMenu *)arg0)->picture);
     return arg0;
 }
 
 /* Destroys the base in-match defensive substitution menu. */
 void *DefenseSubMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy(((DefenseSubMenu *)arg0)->obj3860, -1);
+        Picture_Destroy(((DefenseSubMenu *)arg0)->picture, -1);
         __destroy_arr(((DefenseSubMenu *)arg0)->obj3260, Picture_Destroy, 0x100, 6);
         FielderMenu_Destroy(arg0, 0);
         if (arg1 > 0) {
@@ -2601,7 +2605,7 @@ extern "C" void DefenseSubMenu_UpdateTopButtons(C24DA14 *self) {
     s32 sel;
     self->vfDC();
     pad = ((void *(*)(void))Input_GetSidePort)();
-    sel = ListCursor_GetIndex(((DefenseSubMenu *)self)->obj2E78);
+    sel = ListCursor_GetIndex(((DefenseSubMenu *)self)->listCursor);
     if (((s32 (*)(void *))Input_IsAcceptPressed)(pad)) {
         if (sel == 5) {
             if (((s32 (*)(void *))DefenseSubMenu_HasChanges)(self)) {
@@ -2619,7 +2623,7 @@ extern "C" void DefenseSubMenu_UpdateTopButtons(C24DA14 *self) {
     } else if (((s32 (*)(void *))Input_IsCancelPressed)(pad)) {
         if (sel == 0) {
             if (((s32 (*)(void *))DefenseSubMenu_HasChanges)(self)) {
-                ListCursor_SetIndex(((DefenseSubMenu *)self)->obj2E78, 5);
+                ListCursor_SetIndex(((DefenseSubMenu *)self)->listCursor, 5);
             } else if (self->vfBC()) {
                 done = 1;
             }
@@ -2630,21 +2634,21 @@ extern "C" void DefenseSubMenu_UpdateTopButtons(C24DA14 *self) {
                 if (sel == 5) {
                     self->vf148();
                 } else {
-                    ListCursor_SetIndex(((DefenseSubMenu *)self)->obj2E78, 5);
+                    ListCursor_SetIndex(((DefenseSubMenu *)self)->listCursor, 5);
                 }
             } else {
-                ListCursor_SetIndex(((DefenseSubMenu *)self)->obj2E78, 0);
+                ListCursor_SetIndex(((DefenseSubMenu *)self)->listCursor, 0);
             }
             self->vfF0();
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         }
     } else if (((s32 (*)(void *))Input_IsLeftPressed)(pad)) {
-        if (((s32 (*)(void *))ListCursor_MoveLeft)(((DefenseSubMenu *)self)->obj2E78)) {
+        if (((s32 (*)(void *))ListCursor_MoveLeft)(((DefenseSubMenu *)self)->listCursor)) {
             self->vfF0();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (((s32 (*)(void *))Input_IsRightPressed)(pad)) {
-        if (((s32 (*)(void *))ListCursor_MoveRight)(((DefenseSubMenu *)self)->obj2E78)) {
+        if (((s32 (*)(void *))ListCursor_MoveRight)(((DefenseSubMenu *)self)->listCursor)) {
             self->vfF0();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }

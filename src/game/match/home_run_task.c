@@ -15,6 +15,9 @@
 #include "game/match/hud/edge_marks.h"
 #include "engine/system/task.h"
 #include "game/profile/profile_table.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
+#include "game/match/celebration_data.h"
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 #include "FCE6CWidget.h"
@@ -34,8 +37,8 @@ typedef struct SeqSm41D334 {
 #pragma cplusplus reset
 extern void HomeRunTask_RunLevel(void *, void *, s32);
 static inline int Ready7537B4(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     return a && b;
 }
 
@@ -95,7 +98,7 @@ void HomeRunTask_SetStepOwner(int *, int);
 
 #pragma dont_inline reset
 
-static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
+static inline u8 Get3756D(void) { return ((AtBatState *)gAtBat[0])->timer; }
 
 #pragma dont_inline on
 
@@ -379,8 +382,8 @@ static inline void Obj758954_ClearSide(Obj758954 *self, u32 i) {
 static inline void Obj758954_SetupSide(Obj758954 *self, u32 i) {
     self->f2A32[i] = 0;
     self->f2A30[i] = 0;
-    if (gGameState[i + 0x1A] < 4) {
-        self->f294C[i] = gGameState[i + 0x1A];
+    if (((GameState *)gGameState)->optionPresets[i] < 4) {
+        self->f294C[i] = ((GameState *)gGameState)->optionPresets[i];
     } else {
         self->f294C[i] = 1;
     }
@@ -568,22 +571,23 @@ extern "C" void *HomeRunTask_New(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 typedef struct HomeRunTask {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ s32 unk38;
-    /* 003C */ u8 obj3C[0x4];
+    /* 00 */ void *unk0;
+    u8 pad4[0x34];
+    /* 0038 */ s32 matchLoad;
+    /* 003C */ u8 steps[0x4];
 } HomeRunTask;
 char *HomeRunTask_Create(char *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u32 *)lbl_1_data_16AA80);
-    *(int *)((u8 *)&((HomeRunTask *)arg0)->unk38) = 0;
-    HomeRunTask_CreateSteps((s32 *)(((HomeRunTask *)arg0)->obj3C));
+    ((HomeRunTask *)arg0)->unk0 = ((u32 *)lbl_1_data_16AA80);
+    ((HomeRunTask *)arg0)->matchLoad = 0;
+    HomeRunTask_CreateSteps((s32 *)(((HomeRunTask *)arg0)->steps));
     HomeRunTask_SetStepOwner((int *)(arg0 + 0x3c), (int)arg0);
     return arg0;
 }
 
 void *HomeRunTask_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        HomeRunTask_DestroySteps((int)(((HomeRunTask *)arg0)->obj3C), -1);
+        HomeRunTask_DestroySteps((int)(((HomeRunTask *)arg0)->steps), -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -631,7 +635,7 @@ void HomeRunTask_RunSteps(u8 *arg0) {
         lbl_1_data_16A990[4].v = lbl_1_data_16AA10;
         lbl_1_bss_25A30 = 1;
     }
-    HomeRunTask_RunLevel(((HomeRunTask *)arg0)->obj3C, lbl_1_data_16A990, 5);
+    HomeRunTask_RunLevel(((HomeRunTask *)arg0)->steps, lbl_1_data_16A990, 5);
     if (HomeRunTask_IsInnerOver(arg0 + 0x3c, 5) != 0) {
         UpdateTask_SetFinished(arg0, 1);
     }
@@ -641,7 +645,7 @@ void HomeRunTask_RunSteps(u8 *arg0) {
 
 typedef struct { int pad; int v[3]; int idx; } S77375C;
 extern void HomeRunTask_NextStep(int *arg0);
-int HomeRunTask_StepStart(char *arg0) { HomeRunTask_NextStep((int *)(((HomeRunTask *)arg0)->obj3C)); }
+int HomeRunTask_StepStart(char *arg0) { HomeRunTask_NextStep((int *)(((HomeRunTask *)arg0)->steps)); }
 
 /* Steps of this scene; the first call fills in their member pointers. */
 void HomeRunTask_OpenMatch(u8 *arg0);
@@ -659,32 +663,32 @@ void HomeRunTask_StepMatch(u8 *arg0) {
         lbl_1_data_16AA28[2].v = lbl_1_data_16AA70;
         lbl_1_bss_25A31 = 1;
     }
-    HomeRunTask_RunLevel(((HomeRunTask *)arg0)->obj3C, lbl_1_data_16AA28, 3);
+    HomeRunTask_RunLevel(((HomeRunTask *)arg0)->steps, lbl_1_data_16AA28, 3);
 }
 #pragma use_lmw_stmw reset
 
 void HomeRunTask_OpenMatch(u8 *arg0) {
-    ((HomeRunTask *)arg0)->unk38 = MatchLoad_Open(6, arg0, -1);
-    HomeRunTask_NextStep((int *)(((HomeRunTask *)arg0)->obj3C));
+    ((HomeRunTask *)arg0)->matchLoad = MatchLoad_Open(6, arg0, -1);
+    HomeRunTask_NextStep((int *)(((HomeRunTask *)arg0)->steps));
 }
 
 void HomeRunTask_WaitMatch(u8 *arg0) {
     s32 MatchLoad_GetEnd(void *);
     void HomeRunTask_SetLevelStep(s32 *, s32, s32);
-    switch (MatchLoad_GetEnd((void *)(((HomeRunTask *)arg0)->unk38))) {
+    switch (MatchLoad_GetEnd((void *)(((HomeRunTask *)arg0)->matchLoad))) {
     case 1:
-        if (((HomeRunTask *)arg0)->unk38 != 0) {
-            Task_Kill((void *)(((HomeRunTask *)arg0)->unk38));
-            ((HomeRunTask *)arg0)->unk38 = 0;
+        if (((HomeRunTask *)arg0)->matchLoad != 0) {
+            Task_Kill((void *)(((HomeRunTask *)arg0)->matchLoad));
+            ((HomeRunTask *)arg0)->matchLoad = 0;
         }
-        HomeRunTask_SetLevelStep((s32 *)(((HomeRunTask *)arg0)->obj3C), 0, 2);
+        HomeRunTask_SetLevelStep((s32 *)(((HomeRunTask *)arg0)->steps), 0, 2);
         break;
     case 2:
-        if (((HomeRunTask *)arg0)->unk38 != 0) {
-            Task_Kill((void *)(((HomeRunTask *)arg0)->unk38));
-            ((HomeRunTask *)arg0)->unk38 = 0;
+        if (((HomeRunTask *)arg0)->matchLoad != 0) {
+            Task_Kill((void *)(((HomeRunTask *)arg0)->matchLoad));
+            ((HomeRunTask *)arg0)->matchLoad = 0;
         }
-        HomeRunTask_SetLevelStep((s32 *)(((HomeRunTask *)arg0)->obj3C), 0, 3);
+        HomeRunTask_SetLevelStep((s32 *)(((HomeRunTask *)arg0)->steps), 0, 3);
         break;
     }
 }
@@ -695,13 +699,13 @@ void fn_1_773518(void) {
 void HomeRunTask_StepShowPoints(u8 *arg0) {
     Scene_RequestChange(Scene_GetManager(), 0x3C);
     Fade_SetOpacity(0.0f);
-    HomeRunTask_SetStep((s32 *)(((HomeRunTask *)arg0)->obj3C), 4);
+    HomeRunTask_SetStep((s32 *)(((HomeRunTask *)arg0)->steps), 4);
 }
 
 void HomeRunTask_StepQuit(u8 *arg0) {
     Scene_RequestChange(Scene_GetManager(), 0x3C);
     Fade_SetOpacity(0.0f);
-    HomeRunTask_SetStep((s32 *)(((HomeRunTask *)arg0)->obj3C), 4);
+    HomeRunTask_SetStep((s32 *)(((HomeRunTask *)arg0)->steps), 4);
 }
 
 void fn_1_7735B4(void) {

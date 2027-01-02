@@ -1,5 +1,6 @@
 /* LifeClubIcons and LifeMatchExp. Code from 0x49EBE0 to 0x49EFB0 of ovl_main. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -240,17 +241,20 @@ void *LifeClubIcons_New(void *arg0) {
     return p;
 }
 
+/* 0x220 bytes */
 typedef struct LifeClubIcons {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ s32 unkDC;
-    /* 00E0 */ u8 objE0[0x100];
-    /* 01E0 */ u8 obj1E0[0x4];
+    /* 000 */ Pane pane;
+    /* 0DC */ s32 unkDC;
+    /* 0E0 */ Picture picture;
+    /* 1D4 */ u8 pad1D4[0xC];
+    /* 1E0 */ u8 obj1E0[0x40];
 } LifeClubIcons;
+
 void *LifeClubIcons_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13D388);
     ((LifeClubIcons *)arg0)->unkDC = 0;
-    Picture_Create(((LifeClubIcons *)arg0)->objE0);
+    Picture_Create(&((LifeClubIcons *)arg0)->picture);
     __construct_array(((LifeClubIcons *)arg0)->obj1E0, SeasonTeamCellHolder_InitNull, SeasonTeamCellHolder_Destroy, 4, 0xF);
     return arg0;
 }
@@ -264,8 +268,8 @@ extern "C" void *LifeClubIcons_Destroy(void *arg0, s32 arg1) {
             if (obj != 0) obj->vf08(1);
             *(void **)((u8 *)&((LifeClubIcons *)arg0)->unkDC) = 0;
         }
-        Screen_DetachNode((void *)((u32)arg0 + 0xE0));
-        __destroy_arr((void *)((u32)arg0 + 0x1E0), (void *)SeasonTeamCellHolder_Destroy, 4, 0xF);
+        Screen_DetachNode((void *)&((LifeClubIcons *)arg0)->picture);
+        __destroy_arr((void *)((LifeClubIcons *)arg0)->obj1E0, (void *)SeasonTeamCellHolder_Destroy, 4, 0xF);
         Picture_Destroy(&((s32 *)arg0)[0x38], -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);

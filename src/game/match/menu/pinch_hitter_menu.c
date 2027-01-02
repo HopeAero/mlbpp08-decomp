@@ -75,9 +75,9 @@ void *PinchHitterMenu_New(void *arg0) {
 
 typedef struct PinchHitterMenu {
     /* 0000 */ u8 pad0[0x3140];
-    /* 3140 */ u8 obj3140[0x100];
+    /* 3140 */ u8 picture[0x100];
     /* 3240 */ u8 obj3240[0x1C];
-    /* 325C */ u8 obj325C[0x6C];
+    /* 325C */ u8 listCursor[0x6C];
     /* 32C8 */ s32 unk32C8;
     /* 32CC */ u8 pad32CC[0x4];
     /* 32D0 */ s32 unk32D0;
@@ -85,11 +85,11 @@ typedef struct PinchHitterMenu {
     /* 32D8 */ u8 pad32D8[0x168];
     /* 3440 */ u8 obj3440[0xE0];
     /* 3520 */ void *unk3520;
-    /* 3524 */ u8 pad3524[0x4];
+    /* 3524 */ void *unk3524;
     /* 3528 */ s32 unk3528;
     /* 352C */ u8 obj352C[0x1C];
     /* 3548 */ void *unk3548;
-    /* 354C */ void *unk354C;
+    /* 354C */ void *offenseRow;
 } PinchHitterMenu;
 /* Initializes the in-match pinch hitter selection screen object. */
 void *PinchHitterMenu_Create(void *arg0) {
@@ -123,14 +123,14 @@ extern "C" void PinchHitterMenu_Release(void *arg0) {
         if (p != 0) {
             p->v08(1);
         }
-        M2C_FIELD(arg0, VObj251F60 **, 0x3548) = 0;
+        *(VObj251F60 **)&((PinchHitterMenu *)arg0)->unk3548 = 0;
     }
-    p = ((VObj251F60 *)((PinchHitterMenu *)arg0)->unk354C);
+    p = ((VObj251F60 *)((PinchHitterMenu *)arg0)->offenseRow);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        M2C_FIELD(arg0, VObj251F60 **, 0x354C) = 0;
+        *(VObj251F60 **)&((PinchHitterMenu *)arg0)->offenseRow = 0;
     }
     OffenseSubMenu_Release(arg0);
 }
@@ -197,9 +197,9 @@ extern "C" void PinchHitterMenu_BuildParts(void *arg0) {
     Pane_SetPosXY(((PinchHitterMenu *)self)->unk3548, a[0], a[1]);
     Math_ClearVec4(b);
     Layout_LoadPoint(b, FILE_env_time_offense, tbl[1]);
-    ((PinchHitterMenu *)self)->unk354C = OffenseRow_New((void *)Screen_GetLayer(arg0, 0xC), arg0);
-    Pane_SetRoot(((PinchHitterMenu *)self)->unk354C, 0);
-    Pane_SetPosXY(((PinchHitterMenu *)self)->unk354C, b[0], b[1]);
+    ((PinchHitterMenu *)self)->offenseRow = OffenseRow_New((void *)Screen_GetLayer(arg0, 0xC), arg0);
+    Pane_SetRoot(((PinchHitterMenu *)self)->offenseRow, 0);
+    Pane_SetPosXY(((PinchHitterMenu *)self)->offenseRow, b[0], b[1]);
     Screen_AddPicture(arg0, FILE_env_time_offense, tbl[2], 0xC);
     Screen_AddPicture(arg0, FILE_env_time_offense, tbl[3], 0xC);
 }
@@ -259,19 +259,19 @@ extern "C" void PinchHitterMenu_BuildTopButtons(void *arg0) {
             ((VObj2543C8 *)(self + 0x2B40 + i * 0x100))->v10(0);
         }
     }
-    Screen_AttachNode(((PinchHitterMenu *)self)->obj3140, (void *)Screen_GetLayer(arg0, 0xC));
-    Pane_SetRoot(((PinchHitterMenu *)self)->obj3140, 0);
-    Picture_SetData(((PinchHitterMenu *)self)->obj3140, (void *)PauseLineup_GetButtonPicture(0xA));
-    Pane_SetPosXY(((PinchHitterMenu *)self)->obj3140, pos[5][0], pos[5][1]);
+    Screen_AttachNode(((PinchHitterMenu *)self)->picture, (void *)Screen_GetLayer(arg0, 0xC));
+    Pane_SetRoot(((PinchHitterMenu *)self)->picture, 0);
+    Picture_SetData(((PinchHitterMenu *)self)->picture, (void *)PauseLineup_GetButtonPicture(0xA));
+    Pane_SetPosXY(((PinchHitterMenu *)self)->picture, pos[5][0], pos[5][1]);
     if (MatchSub_HasPinchHitter() != 0) {
         OffenseSubMenu_SetResetEnabled(arg0, 1);
     } else {
         OffenseSubMenu_SetResetEnabled(arg0, 0);
     }
-    ListCursor_InitLine(((PinchHitterMenu *)self)->obj325C, 6, 1, 0);
+    ListCursor_InitLine(((PinchHitterMenu *)self)->listCursor, 6, 1, 0);
     if (((*(u32 *)Match_GetRules() >> 6) & 1) == 0) {
-        fn_1_82174(((PinchHitterMenu *)self)->obj325C, 0);
-        ListCursor_DisableEntry(((PinchHitterMenu *)self)->obj325C, 4);
+        fn_1_82174(((PinchHitterMenu *)self)->listCursor, 0);
+        ListCursor_DisableEntry(((PinchHitterMenu *)self)->listCursor, 4);
     }
 }
 #pragma cplusplus reset
@@ -292,7 +292,7 @@ extern "C" void PinchHitterMenu_FillLists(void *arg0) {
     u8 *self = (u8 *)arg0;
     s32 i;
     void *p = Match_GetBattingTeam(arg0);
-    OffenseSubMenu_FillRow(arg0, *(s32 *)((u8 *)&((PinchHitterMenu *)self)->unk354C), fn_1_7DAA8(p));
+    OffenseSubMenu_FillRow(arg0, ((s32)((PinchHitterMenu *)self)->offenseRow), fn_1_7DAA8(p));
     ((VObj252698 *)(((PinchHitterMenu *)self)->obj352C))->v1C(0);
     ((PinchHitterMenu *)self)->unk32D4 = MatchSub_GetBenchCount();
     for (i = 0; !(i >= ((PinchHitterMenu *)self)->unk32D4); i++) {
@@ -340,7 +340,7 @@ extern "C" void PinchHitterMenu_DrawCursor(void *arg0) {
         VObj2543C8 *cursor = (VObj2543C8 *)((VObj252698 *)(((PinchHitterMenu *)self)->obj3240))->v14(0);
         cursor->v10(1);
         CursorFrame_SetSize(cursor, 62.0f, 45.0f);
-        Pane_GetWorldPos(a, self + 0x2B40 + ListCursor_GetIndex(((PinchHitterMenu *)self)->obj325C) * 0x100);
+        Pane_GetWorldPos(a, self + 0x2B40 + ListCursor_GetIndex(((PinchHitterMenu *)self)->listCursor) * 0x100);
         Math_CopyVec4_F118(pos, a);
         Pane_SetPosXY(cursor, pos[0], pos[1]);
     } else if (((PinchHitterMenu *)self)->unk32C8 == 1) {
@@ -371,7 +371,7 @@ extern "C" void PinchHitterMenu_MoveUp(VObj251F60 *arg0) {
         ((PinchHitterMenu *)arg0)->unk32D0 = ((PinchHitterMenu *)arg0)->unk32D0 - 1;
     } else {
         ((PinchHitterMenu *)arg0)->unk32C8 = 0;
-        ListCursor_SetIndex(((PinchHitterMenu *)arg0)->obj325C, 0);
+        ListCursor_SetIndex(((PinchHitterMenu *)arg0)->listCursor, 0);
     }
     if (old != ((PinchHitterMenu *)arg0)->unk32D0 || ((PinchHitterMenu *)arg0)->unk32C8 == 0) {
         arg0->vF0();
@@ -391,7 +391,7 @@ extern "C" void PinchHitterMenu_MoveDown(VObj251F60 *arg0) {
         ((PinchHitterMenu *)arg0)->unk32D0 = ((PinchHitterMenu *)arg0)->unk32D0 + 1;
     } else {
         ((PinchHitterMenu *)arg0)->unk32C8 = 0;
-        ListCursor_SetIndex(((PinchHitterMenu *)arg0)->obj325C, 0);
+        ListCursor_SetIndex(((PinchHitterMenu *)arg0)->listCursor, 0);
     }
     if (old != ((PinchHitterMenu *)arg0)->unk32D0 || ((PinchHitterMenu *)arg0)->unk32C8 == 0) {
         arg0->vF0();
@@ -410,7 +410,7 @@ extern "C" void PinchHitterMenu_PressAccept(VObj251F60 *arg0) {
         arg0->vEC();
         OffenseSubMenu_SetResetEnabled(arg0, 1);
         ((PinchHitterMenu *)arg0)->unk32C8 = 0;
-        ListCursor_SetIndex(((PinchHitterMenu *)arg0)->obj325C, 0);
+        ListCursor_SetIndex(((PinchHitterMenu *)arg0)->listCursor, 0);
     } else {
         Sound_PlayEffect(Engine_GetSound(), 0x1003);
         return;
@@ -424,7 +424,7 @@ extern "C" void PinchHitterMenu_PressAccept(VObj251F60 *arg0) {
 extern "C" void PinchHitterMenu_PressCancel(VObj251F60 *arg0) {
     Sound_PlayEffect(Engine_GetSound(), 0x1002);
     ((PinchHitterMenu *)arg0)->unk32C8 = 0;
-    ListCursor_SetIndex(((PinchHitterMenu *)arg0)->obj325C, 0);
+    ListCursor_SetIndex(((PinchHitterMenu *)arg0)->listCursor, 0);
     arg0->vF0();
 }
 

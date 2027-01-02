@@ -11,16 +11,17 @@
 #include "game/stadium/comerica_park.h"
 #include "engine/memory.h"
 #include "engine/system/task.h"
+#include "engine/scene/types.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 #pragma cplusplus on
 static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
+    step = ((Node3D *)part)->position.y + step;
+    ((Node3D *)part)->position.y = step;
     if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
+        ((Node3D *)part)->position.y = limit;
         Node3D_SetChanged(part, 1);
     }
 }
@@ -292,7 +293,7 @@ void KauffmanStadium_Update(void *arg0) {
     Stadium_Update(arg0);
     TextureScroll_Update(((KauffmanStadium *)arg0)->obj850);
     TextureScroll_Update(((KauffmanStadium *)arg0)->obj890);
-    p = *(s32 *)((u8 *)&((KauffmanStadium *)arg0)->unk83C);
+    p = (s32)((KauffmanStadium *)arg0)->unk83C;
     if (p != 0) {
         if (((KauffmanStadium *)arg0)->unk840 != 0) Fountains_UpdateRun(p);
         else Fountains_UpdateStop(p);

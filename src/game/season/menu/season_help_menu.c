@@ -1,5 +1,7 @@
 /* SeasonNoticeCodeList, SeasonHelpMenu and SeasonNoticeMenu. Code from 0x654EA8 to 0x65564C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -316,7 +318,7 @@ void *SeasonNoticeCodeList_CursorGet();
 void *SeasonNoticeCodeList_CursorGet(void *arg0) {
     register void *base = arg0;
     register void *field = *(void **)((u8 *)&((SeasonNoticeCodeList *)arg0)->unk4);
-    register void *value = *(void **)base;
+    register void *value = ((void *)((SeasonNoticeCodeList *)base)->unk0);
     return SeasonNoticeCodeList_GetAt(field, value);
 }
 
@@ -351,7 +353,7 @@ void *SeasonNoticeCodeList_DestroyBlockChain(void *, s32);
 /* Clears and destroys the notice list. */
 void *SeasonNoticeCodeList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_1589C8);
+        *(void * *)&((SeasonNoticeCodeList *)arg0)->unk0 = ((u8 *)lbl_1_data_1589C8);
         SeasonNoticeCodeList_Clear(arg0);
         *(int *)(((SeasonNoticeCodeList *)arg0)->unk18 + 4) = 0;
         *(int *)((u8 *)&((SeasonNoticeCodeList *)arg0)->unk18) = 0;
@@ -365,12 +367,12 @@ void *SeasonNoticeCodeList_Destroy(void *arg0, int arg1) {
 void *SeasonNoticeCodeList_GetAt(void *arg0, void *arg1) {
     u32 n = (u32)arg1 >> 6;
     u32 off = (u32)arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(SeasonNoticeCodeList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return node + off * 4 + 0xc;
+    return node + off * 4 + OFFSET_OF(ListBlock, items);
 }
 
 int SeasonNoticeCodeList_ReadCount(int* arg0) { return arg0[1]; }
@@ -401,7 +403,7 @@ extern "C" int SeasonNoticeCodeList_Clear(void *arg0) {
 
 /* Initializes the links of a notice code block. */
 void SeasonNoticeCodeList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_1589D4);
+    *(void * *)&((SeasonNoticeCodeList *)arg0)->unk0 = ((u32 *)lbl_1_data_1589D4);
     ((SeasonNoticeCodeList *)arg0)->unk8 = (s32)arg0;
     ((SeasonNoticeCodeList *)arg0)->unk4 = (s32)arg0;
 }
@@ -411,7 +413,7 @@ void SeasonNoticeCodeList_InitBlock(void *arg0) {
 extern "C" void *SeasonNoticeCodeList_DestroyBlockChain(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj6555C0 *p;
-        *(void **)arg0 = ((u32 *)lbl_1_data_1589D4);
+        *(void * *)&((SeasonNoticeCodeList *)arg0)->unk0 = ((u32 *)lbl_1_data_1589D4);
         p = *(VObj6555C0 **)((u8 *)&((SeasonNoticeCodeList *)arg0)->unk4);
         if (p != 0) {
             delete p;

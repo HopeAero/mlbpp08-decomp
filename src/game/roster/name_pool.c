@@ -226,17 +226,22 @@ s32 NamePool_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
+typedef struct NamePool {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x34];
+    /* 0038 */ s32 unk38;
+} NamePool;
 /* Loads the file with the lists of made-up names. */
 #pragma scheduling reset
 void NamePool_Update(void *arg0) {
-    switch (*(s32 *)((u8 *)arg0 + 0x38)) {
+    switch (((NamePool *)arg0)->unk38) {
     case 0:
         FileLoader_Request(Engine_GetFiles(), FILE_fiction_name);
-        *(s32 *)((u8 *)arg0 + 0x38) = 1;
+        ((NamePool *)arg0)->unk38 = 1;
         break;
     case 1:
         if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_fiction_name) != 0) {
-            *(s32 *)((u8 *)arg0 + 0x38) = 2;
+            ((NamePool *)arg0)->unk38 = 2;
         }
         break;
     }
@@ -255,7 +260,7 @@ void NamePool_Release(void) {
 #pragma use_lmw_stmw on
 s32 NamePool_GetName(void *arg0, s32 arg1, u32 arg2, void *arg3, void *arg4, s32 *arg5) {
     Rec860C4 *recs;
-    if (*(s32 *)((u8 *)arg0 + 0x38) != 2) {
+    if (((NamePool *)arg0)->unk38 != 2) {
         return -1;
     }
     if (arg1 == 4) {
@@ -304,7 +309,7 @@ s32 NamePool_CountNames(s32 arg0, s32 arg1) {
 s32 NamePool_PickPitchName(u8 *arg0, s32 arg1, void *arg2) {
     u8 *a;
     s32 n;
-    if (*(s32 *)(arg0 + 0x38) != 2) {
+    if (((NamePool *)arg0)->unk38 != 2) {
         return -1;
     }
     a = (u8 *)FileData_GetAddress(FILE_fiction_name, lbl_1_data_9000[arg1]);

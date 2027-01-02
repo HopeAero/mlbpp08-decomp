@@ -1,5 +1,6 @@
 /* SeasonTravelMap and TravelMap. Code from 0x659C98 to 0x65A128 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/travel_map_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -312,7 +313,7 @@ void SeasonTravelMap_WaitTrip(void *arg0) {
 }
 
 s32 TravelMap_IsMoving(void *arg0) {
-    return *(u8 *)((u8 *)arg0 + 0x11E0);
+    return *(u8 *)&((TravelMap *)arg0)->objF50[656];
 }
 
 void SeasonTravelMap_GoToPlannedScene(void *arg0) {

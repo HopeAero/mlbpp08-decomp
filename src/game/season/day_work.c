@@ -1,5 +1,6 @@
 /* DayWork, ModeData and Season. Code from 0x5D85B8 to 0x5D9DF4 of ovl_main. */
 #include "common.h"
+#include "game/season/day_advance_data.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -733,17 +734,21 @@ void DayWork_Create(void *self) {
     arg0->unk4 = 0;
 }
 
+typedef struct DayWork {
+    /* 0000 */ void *vtable;
+    /* 0004 */ void *unk4;
+} DayWork;
 #pragma cplusplus on
 /* Puts away the part that does each day's work. */
 extern "C" void *DayWork_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj_5D85D0 *obj = *(VObj_5D85D0 **)((char *)arg0 + 4);
-        *(void **)arg0 = ((u8 *)lbl_1_data_150AB0);
+        VObj_5D85D0 *obj = ((VObj_5D85D0 *)((DayWork *)arg0)->unk4);
+        ((DayWork *)arg0)->vtable = ((u8 *)lbl_1_data_150AB0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf28(1);
             }
-            *(VObj_5D85D0 **)((char *)arg0 + 4) = 0;
+            ((VObj_5D85D0 *)((DayWork *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -752,7 +757,7 @@ extern "C" void *DayWork_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void DayWork_SetPostseason(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    *(s32 *)&((DayWork *)arg0)->unk4 = arg1;
 }
 
 #pragma cplusplus on
@@ -824,7 +829,7 @@ extern "C" void DayWork_EndRegularDay(void *arg0) {
     } else {
         Standings_Update();
         Standings_UpdateMagicNumbers();
-        Postseason_CheckClinches(M2C_FIELD(arg0, s32 *, 4));
+        Postseason_CheckClinches(((s32)((DayWork *)arg0)->unk4));
     }
     Contract_AddDaysToAll(arg0, 1);
 }
@@ -1284,9 +1289,9 @@ void fn_1_5D91DC(void) {}
 /* Prepares the task that lets days go by, able to jump to a date. */
 void *DayAdvance_CreateLong(void *arg0) {
     DayAdvance_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_150AF8);
-    *(s32 *)((u8 *)arg0 + 0x70) = 0;
-    *((u8 *)arg0 + 0x74) = 0;
+    ((DayAdvance *)arg0)->vtable = ((u8 *)lbl_1_data_150AF8);
+    ((DayAdvance *)arg0)->unk70 = 0;
+    *((u8 *)&((DayAdvance *)arg0)->unk74) = 0;
     return arg0;
 }
 
@@ -1319,20 +1324,20 @@ void DayAdvanceLong_Release(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void DayAdvance_StartJumpTo(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x70) = arg1;
-    *(u8 *)(arg0 + 0x74) = 1;
+    ((DayAdvance *)arg0)->unk70 = arg1;
+    ((DayAdvance *)arg0)->unk74 = 1;
     ((Cls5D928C *)arg0)->vf1C(1, 1);
 }
 
 /* Changes the date: one day, or straight to the one asked for adding the days of service. */
 extern "C" void DayAdvance_MoveDate(u8 *arg0) {
     s32 k;
-    if (*(u8 *)(arg0 + 0x74) == 0) {
+    if (((DayAdvance *)arg0)->unk74 == 0) {
         fn_1_6046C4();
     } else {
-        k = *(s32 *)(arg0 + 0x70) - Season_GetToday();
+        k = ((DayAdvance *)arg0)->unk70 - Season_GetToday();
         Contract_AddDaysToAll(DayWork_GetManager(), k);
-        ((Cls5D92B0 *)Season_GetCalendar())->vf0C(*(s32 *)(arg0 + 0x70));
+        ((Cls5D92B0 *)Season_GetCalendar())->vf0C(((DayAdvance *)arg0)->unk70);
     }
 }
 #pragma cplusplus reset

@@ -36,9 +36,12 @@
 #include "game/ui/points_screen.h"
 #include "game/arrange/uniform_editor.h"
 #include "game/success/success_ability_learn.h"
-typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
-typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
-typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
+#include "game/match/celebration_data.h"
+typedef struct PitchRecord0 { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord0;
+typedef struct PitchLog0 { PitchRecord0 rec[300]; s32 count; } PitchLog0;
+typedef struct PitchView { u8 pad[0x4FE0]; PitchLog0 log[2]; } PitchView;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
 extern u8 Player_GetOwnPitchType(void *);
@@ -53,8 +56,8 @@ extern void (*gBatterStatesAfterCall[])(void);
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     return a && b;
 }
 
@@ -140,7 +143,7 @@ struct BatVec { f32 x, y, z, w; } __attribute__((aligned(16)));
 typedef struct BatVec BatVec;
 typedef struct { f32 x, y, z, w; } Vec16 __attribute__((aligned(16)));
 typedef struct { u8 pad0[0x30]; BatVec stick[5]; u8 pad80[0xF0]; } TeamInput;
-typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 swungInZone, takenInZone, swungOutside, takenOutside, firstPitchSwings; } SwingStats;
+typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 swungInZone, takenInZone, swungOutside, takenOutside, firstPitchSwings; } SwingStats0;
 typedef struct { u8 player; u8 pad1[0x17]; } BaseRunner;
 typedef struct {
     u8 pad0[0x37568];
@@ -277,7 +280,7 @@ typedef struct {
     u8 lastPitcherPlayer;
     u8 x37CD1;
     u8 pad37CD2[0x7F2];
-    SwingStats swingStats[2];
+    SwingStats0 swingStats[2];
 } PlayState;
 typedef struct {
     u8 x0;
@@ -329,11 +332,11 @@ typedef struct {
     u8* pitcher;
     u8 pad19FA4[0x8];
     s32 pitcherRecord;
-} GameState;
+} MatchView0;
 #define playState (*(PlayState **)gAtBat)
 /* The part of the play state the pitch aim uses: cursor, frames left and spread. */
 #define pitchAim (*(PitchAim **)gAtBat)
-#define gameState (*(GameState **)&gMatch)
+#define gameState (*(MatchView0 **)&gMatch)
 
 /* Cursor steps for the eight directions of the stick: normal swing and full swing. */
 const f32 cursorStep_46548[16][2] = {
@@ -351,16 +354,16 @@ const f32 fullCursorStep_465C8[16][2] = {
 
 /* The cursor of a normal swing grows or shrinks little by little to the size it should have. */
 void Bat_EaseCursorSize(void) {
-    if (playState->reachShown != playState->reachNormal && playState->powerSwing == 0) {
-        if (playState->reachNormal > playState->reachShown) {
-            playState->reachShown += 0.02f;
-            if (playState->reachShown > playState->reachNormal) {
-                playState->reachShown = playState->reachNormal;
+    if (((AtBatState *)playState)->reachShown != ((AtBatState *)playState)->reachNormal && ((AtBatState *)playState)->powerSwing == 0) {
+        if (((AtBatState *)playState)->reachNormal > ((AtBatState *)playState)->reachShown) {
+            ((AtBatState *)playState)->reachShown += 0.02f;
+            if (((AtBatState *)playState)->reachShown > ((AtBatState *)playState)->reachNormal) {
+                ((AtBatState *)playState)->reachShown = ((AtBatState *)playState)->reachNormal;
             }
-        } else if (playState->reachNormal < playState->reachShown) {
-            playState->reachShown -= 0.02f;
-            if (playState->reachShown < playState->reachNormal) {
-                playState->reachShown = playState->reachNormal;
+        } else if (((AtBatState *)playState)->reachNormal < ((AtBatState *)playState)->reachShown) {
+            ((AtBatState *)playState)->reachShown -= 0.02f;
+            if (((AtBatState *)playState)->reachShown < ((AtBatState *)playState)->reachNormal) {
+                ((AtBatState *)playState)->reachShown = ((AtBatState *)playState)->reachNormal;
             }
         }
         if (AtBatScene_Get()) {
@@ -371,12 +374,12 @@ void Bat_EaseCursorSize(void) {
 
 /* Height of the cursor as the frame of the swing pose. */
 void Bat_CalcCursorTilt(void) {
-    if (12.6483755f == playState->cursorY) {
-        playState->batAngle = 0;
-    } else if (playState->cursorY > 12.6483755f) {
-        playState->batAngle = Math_AtanDegrees((playState->cursorY - 12.6483755f) / 23.935495f);
+    if (12.6483755f == ((AtBatState *)playState)->cursorY) {
+        ((AtBatState *)playState)->batAngle = 0;
+    } else if (((AtBatState *)playState)->cursorY > 12.6483755f) {
+        ((AtBatState *)playState)->batAngle = Math_AtanDegrees((((AtBatState *)playState)->cursorY - 12.6483755f) / 23.935495f);
     } else {
-        playState->batAngle = Math_AtanDegrees((playState->cursorY - 12.6483755f) / 22.552464f);
+        ((AtBatState *)playState)->batAngle = Math_AtanDegrees((((AtBatState *)playState)->cursorY - 12.6483755f) / 22.552464f);
     }
 }
 #pragma dont_inline reset
@@ -396,9 +399,9 @@ void Bat_ScaleCursorStep(f32 *dx, f32 *dy) {
     static const f32 scale[5] = { 0.09f, 0.1f, 0.4f, 0.7f, 1.0f };
     s32 i = 0;
     f32 f;
-    if (playState->padHeld & 0xF) {
+    if (((AtBatState *)playState)->batterHeld & 0xF) {
         for (; i < 4; i++) {
-            if ((((PlayState *)gAtBat[0])->x377C0[i] & 0xF) == 0) {
+            if ((((AtBatState *)gAtBat[0])->batterHistory[i] & 0xF) == 0) {
                 break;
             }
         }
@@ -410,13 +413,13 @@ void Bat_ScaleCursorStep(f32 *dx, f32 *dy) {
 
 static inline s32 bat_input(void) {
     s32 r;
-    if (gameState->cpuBats != 0) {
+    if (((MatchState *)gameState)->cpuBats != 0) {
         r = 1;
-    } else if (playState->cursorMode == 1) {
+    } else if (((AtBatState *)playState)->batterInput == 1) {
         r = 2;
     } else {
         r = 1;
-        if (playState->cursorMode == 2) {
+        if (((AtBatState *)playState)->batterInput == 2) {
             r = 3;
         }
     }
@@ -431,21 +434,21 @@ void Bat_MoveCursor(void) {
     s32 follow = 0;
     s32 side;
     f32 dx, dy;
-    playState->lastCursorX = playState->cursorX;
-    playState->lastCursorY = playState->cursorY;
-    if (playState->batterState == 11 || playState->batterState == 13) {
+    ((AtBatState *)playState)->lastCursorX = ((AtBatState *)playState)->cursorX;
+    ((AtBatState *)playState)->lastCursorY = ((AtBatState *)playState)->cursorY;
+    if (((AtBatState *)playState)->batterState == 11 || ((AtBatState *)playState)->batterState == 13) {
         input = 0;
     } else {
         input = bat_input();
     }
-    if (input > 0 && gameState->swingHelp == 2 && playState->phase >= 2 && playState->frame < 10) {
+    if (input > 0 && ((MatchState *)gameState)->swingHelp == 2 && ((AtBatState *)playState)->phase >= 2 && ((AtBatState *)playState)->frame < 10) {
         input = 4;
     }
-    side = gameState->bottom ^ gameState->x3;
-    if (gameState->cpuBats == 0 && *(gGameState + side + 0x2B8) == 0) {
+    side = ((MatchState *)gameState)->bottom ^ ((MatchState *)gameState)->firstTeamHome;
+    if (((MatchState *)gameState)->cpuBats == 0 && *(gGameState + side + 0x2B8) == 0) {
         input = 4;
         follow = 1;
-        if (playState->powerSwing == 0) {
+        if (((AtBatState *)playState)->powerSwing == 0) {
             BatVec first, sum, next;
             s32 i;
             f32 length;
@@ -466,11 +469,11 @@ void Bat_MoveCursor(void) {
         input = bat_input();
     }
     if (input == 1) {
-        if ((playState->padHeld & 0xE00) == 0) {
+        if ((((AtBatState *)playState)->batterHeld & 0xE00) == 0) {
             PlayState *play;
-            s32 way = Input_GetCrossBits(playState->padHeld);
+            s32 way = Input_GetCrossBits(((AtBatState *)playState)->batterHeld);
             if (way) {
-                if (playState->powerSwing != 0) {
+                if (((AtBatState *)playState)->powerSwing != 0) {
                     dx = fullCursorStep_465C8[way][0];
                     dy = fullCursorStep_465C8[way][1];
                 } else {
@@ -479,19 +482,19 @@ void Bat_MoveCursor(void) {
                 }
                 Bat_ScaleCursorStep(&dx, &dy);
                 play = playState;
-                if (play->padHeld & 0x80) {
+                if (((AtBatState *)play)->batterHeld & 0x80) {
                     dx *= 0.25f;
                     dy *= 0.25f;
                 }
-                play->cursorX += dx;
-                playState->cursorY += dy;
+                ((AtBatState *)play)->cursorX += dx;
+                ((AtBatState *)playState)->cursorY += dy;
             }
         }
     } else if (input == 2) {
         s32 play = (s32)playState;
-        if ((((PlayState *)play)->padHeld & 0xE00) == 0) {
-            dx = ((PlayState *)play)->stickX;
-            dy = ((PlayState *)play)->stickY;
+        if ((((AtBatState *)play)->batterHeld & 0xE00) == 0) {
+            dx = ((AtBatState *)play)->stick[0][0];
+            dy = ((AtBatState *)play)->stick[0][1];
             if (dx > 16.0f) {
                 dx -= 16.0f;
             } else if (dx < -16.0f) {
@@ -508,18 +511,18 @@ void Bat_MoveCursor(void) {
             }
             dx *= 0.009375f;
             dy *= 0.009375f;
-            if (((PlayState *)play)->padHeld & 0x80) {
+            if (((AtBatState *)play)->batterHeld & 0x80) {
                 dx *= 0.25f;
                 dy *= 0.25f;
             }
-            ((PlayState *)play)->cursorX += dx;
-            playState->cursorY += dy;
+            ((AtBatState *)play)->cursorX += dx;
+            ((AtBatState *)playState)->cursorY += dy;
         }
     } else if (input == 3) {
         PlayState *play = playState;
-        if ((play->padHeld & 0xE00) == 0) {
-            dx = play->stickX;
-            dy = play->stickY;
+        if ((((AtBatState *)play)->batterHeld & 0xE00) == 0) {
+            dx = ((AtBatState *)play)->stick[0][0];
+            dy = ((AtBatState *)play)->stick[0][1];
             if (dx < 0.0f) {
                 dx *= -left / 80.0f;
             } else {
@@ -527,17 +530,17 @@ void Bat_MoveCursor(void) {
             }
             dy *= 0.08720924f;
             dy += 10.26739f;
-            play->cursorX = dx;
-            playState->cursorY = dy;
+            ((AtBatState *)play)->cursorX = dx;
+            ((AtBatState *)playState)->cursorY = dy;
         }
     }
-    playState->cursorX = Math_ClampFloat(left, playState->cursorX, right);
-    playState->cursorY = Math_ClampFloat(3.2906513f, playState->cursorY, 17.24413f);
-    if (playState->x376B2 != 0) {
-        dx = playState->lastCursorX - playState->cursorX;
-        dy = playState->lastCursorY - playState->cursorY;
-        playState->cursorMoveX += dx;
-        playState->cursorMoveY += dy;
+    ((AtBatState *)playState)->cursorX = Math_ClampFloat(left, ((AtBatState *)playState)->cursorX, right);
+    ((AtBatState *)playState)->cursorY = Math_ClampFloat(3.2906513f, ((AtBatState *)playState)->cursorY, 17.24413f);
+    if (((AtBatState *)playState)->cursorLocked != 0) {
+        dx = ((AtBatState *)playState)->lastCursorX - ((AtBatState *)playState)->cursorX;
+        dy = ((AtBatState *)playState)->lastCursorY - ((AtBatState *)playState)->cursorY;
+        ((AtBatState *)playState)->cursorMoveX += dx;
+        ((AtBatState *)playState)->cursorMoveY += dy;
     }
     Bat_UpdateCalm();
     if (AtBatScene_Get()) {
@@ -561,11 +564,11 @@ s32 Bat_AimAutomatically(s32 follow) {
     f32 dx, dy, distance;
     s32 play;
     if (follow == 0) {
-        if (gameState->swingHelpLevel == 4) {
+        if ((s8)((MatchState *)gameState)->swingHelpLevel == 4) {
             ready = 1;
-        } else if (playState->frame < 7) {
+        } else if (((AtBatState *)playState)->frame < 7) {
             ready = 1;
-        } else if (gameState->swingHelpLevel == 3 && playState->frame < 8) {
+        } else if ((s8)((MatchState *)gameState)->swingHelpLevel == 3 && ((AtBatState *)playState)->frame < 8) {
             ready = 1;
         }
         if (ready == 0) {
@@ -573,49 +576,49 @@ s32 Bat_AimAutomatically(s32 follow) {
         }
     }
     play = (s32)playState;
-    dx = ((PlayState *)play)->ballX - ((PlayState *)play)->cursorX;
-    dy = ((PlayState *)play)->ballY - ((PlayState *)play)->cursorY;
+    dx = ((AtBatState *)play)->ballX - ((AtBatState *)play)->cursorX;
+    dy = ((AtBatState *)play)->ballY - ((AtBatState *)play)->cursorY;
     distance = Math_Sqrt(dx * dx + dy * dy);
-    if ((follow != 0 && ((PlayState *)play)->frame < 15) || distance <= reach.v[gameState->swingHelpLevel]) {
+    if ((follow != 0 && ((AtBatState *)play)->frame < 15) || distance <= reach.v[((s8)((MatchState *)gameState)->swingHelpLevel)]) {
         s32 way;
-        CpuBat_SteerCursor(((PlayState *)play)->ballX, ((PlayState *)play)->ballY - 0.38933003f);
-        way = Input_GetCrossBits(playState->padHeld);
+        CpuBat_SteerCursor(((AtBatState *)play)->ballX, ((AtBatState *)play)->ballY - 0.38933003f);
+        way = Input_GetCrossBits(((AtBatState *)playState)->batterHeld);
         if (way) {
-            if (playState->powerSwing != 0) {
-                playState->cursorX += fullCursorStep_465C8[way][0];
-                playState->cursorY += fullCursorStep_465C8[way][1];
+            if (((AtBatState *)playState)->powerSwing != 0) {
+                ((AtBatState *)playState)->cursorX += fullCursorStep_465C8[way][0];
+                ((AtBatState *)playState)->cursorY += fullCursorStep_465C8[way][1];
             } else {
-                playState->cursorX += cursorStep_46548[way][0];
-                playState->cursorY += cursorStep_46548[way][1];
+                ((AtBatState *)playState)->cursorX += cursorStep_46548[way][0];
+                ((AtBatState *)playState)->cursorY += cursorStep_46548[way][1];
             }
         }
     } else {
         return 0;
     }
-    if (((s32)(u8)gameState->swingHelpLevel == 4 || (playState->phase != 0 && follow != 0)) && playState->batterState == 1) {
-        if (playState->x376C4 == 0) {
-            playState->x376C4 = 1;
+    if (((s32)(u8)((MatchState *)gameState)->swingHelpLevel == 4 || (((AtBatState *)playState)->phase != 0 && follow != 0)) && ((AtBatState *)playState)->batterState == 1) {
+        if (((AtBatState *)playState)->autoAim == 0) {
+            ((AtBatState *)playState)->autoAim = 1;
             if (distance < 0.8f) {
-                playState->x376C0 = -0.15f;
+                ((AtBatState *)playState)->autoAimY = -0.15f;
             } else if (dy > 0.0f) {
-                playState->x376C0 = -0.15f;
+                ((AtBatState *)playState)->autoAimY = -0.15f;
             } else {
-                playState->x376C0 = 0.15f;
+                ((AtBatState *)playState)->autoAimY = 0.15f;
             }
             if (distance < 0.5f) {
-                playState->x376BC = 0.0f;
+                ((AtBatState *)playState)->autoAimX = 0.0f;
             } else if (dx < 0.0f) {
-                playState->x376BC = -0.03f;
+                ((AtBatState *)playState)->autoAimX = -0.03f;
             } else {
-                playState->x376BC = 0.03f;
+                ((AtBatState *)playState)->autoAimX = 0.03f;
             }
         }
         if (distance > 20.0f) {
-            playState->cursorX += 0.4f * dx;
-            playState->cursorY += 0.4f * dy;
+            ((AtBatState *)playState)->cursorX += 0.4f * dx;
+            ((AtBatState *)playState)->cursorY += 0.4f * dy;
         } else {
-            playState->cursorX = playState->ballX + playState->x376BC;
-            playState->cursorY = playState->ballY + playState->x376C0;
+            ((AtBatState *)playState)->cursorX = ((AtBatState *)playState)->ballX + ((AtBatState *)playState)->autoAimX;
+            ((AtBatState *)playState)->cursorY = ((AtBatState *)playState)->ballY + ((AtBatState *)playState)->autoAimY;
         }
     }
     return 1;
@@ -632,23 +635,23 @@ void *Batter_Update(void) {
     if (AtBatScene_IsMatchupRecordShown(AtBatScene_Get())) {
         active = 0;
     }
-    if (*(gGameState + (gameState->bottom ^ gameState->x3) + 0x2B8) == 0) {
+    if (((GameState *)gGameState)->controllers[((MatchState *)gameState)->bottom ^ ((MatchState *)gameState)->firstTeamHome] == 0) {
         active = 0;
     }
     replay = LifeMatch_IsOwnRunnerOn();
-    if (gameState->cpuBats != 0 || replay) {
+    if (((MatchState *)gameState)->cpuBats != 0 || replay) {
         CpuBat_Update();
         if (replay) {
-            if (playState->x37994 == 0) {
-                playState->x37994++;
+            if (((AtBatState *)playState)->stealPlanned == 0) {
+                ((AtBatState *)playState)->stealPlanned++;
             }
         } else if (active) {
             CpuRun_UpdateStealPlan();
         }
-    } else if (gameState->cpuRuns != 0 && active) {
+    } else if (((MatchState *)gameState)->cpuRuns != 0 && active) {
         CpuRun_UpdateStealPlan();
     }
-    return gBatterStates[playState->batterState]();
+    return gBatterStates[((AtBatState *)playState)->batterState]();
 }
 
 /* Runs one frame of the batter when the pitch has passed the plate. */
@@ -659,7 +662,7 @@ void Batter_UpdatePastPlate(void) {
     } else if (((MatchState *)gMatch)->cpuRuns != 0) {
         CpuRun_UpdateStealPlan();
     }
-    gBatterStatesPastPlate[*(s32 *)((u8 *)gAtBat[0] + 0x37654)]();
+    gBatterStatesPastPlate[((AtBatState *)gAtBat[0])->batterState]();
 }
 
 /* Runs one frame of the batter after the pitch has been called. */
@@ -670,47 +673,47 @@ void Batter_UpdateAfterCall(void) {
     } else if (((MatchState *)gMatch)->cpuRuns != 0) {
         CpuRun_UpdateStealPlan();
     }
-    gBatterStatesAfterCall[*(s32 *)((u8 *)gAtBat[0] + 0x37654)]();
+    gBatterStatesAfterCall[((AtBatState *)gAtBat[0])->batterState]();
 }
 
 #pragma function_align 4
 /* The batter waits in his stance: moves the cursor, swings, squares to bunt, changes to a power swing or takes his
    place in the middle. */
 void Batter_UpdateReady(void) {
-    s32 side = gameState->bottom ^ gameState->x3;
+    s32 side = ((MatchState *)gameState)->bottom ^ ((MatchState *)gameState)->firstTeamHome;
     s32 i;
-    if (gameState->cpuBats == 0 && *(gGameState + side + 0x2B8) == 0) {
-        playState->powerSwing = 0;
+    if (((MatchState *)gameState)->cpuBats == 0 && *(gGameState + side + 0x2B8) == 0) {
+        ((AtBatState *)playState)->powerSwing = 0;
     }
-    if (playState->padPressed & 0x7000) {
+    if (((AtBatState *)playState)->batterPressed & 0x7000) {
         for (i = 0; i < 3; i++) {
             PlayState *play = playState;
             if (play->runner[i] == 2) {
-                if (play->phase == 0) {
+                if (((AtBatState *)play)->phase == 0) {
                     play->runner[i] = 1;
                     playState->x3777C[i] = 0;
-                } else if (playState->stage == 21) {
+                } else if (((AtBatState *)playState)->state == 21) {
                     play->runner[i] = 1;
                     playState->x3777C[i] = 0;
-                    playState->x37776[i] = playState->x375CC;
+                    playState->x37776[i] = ((AtBatState *)playState)->pickoffTimer;
                 }
             }
         }
     }
-    if (gameState->cpuBats == 0 && (playState->padPressed & 0x100)) {
-        if (playState->phase != 0) {
-            if (playState->cursorMode != 2) {
-                playState->cursorX = 0.0f;
-                playState->cursorY = 10.26739f;
-                playState->batterState = 13;
+    if (((MatchState *)gameState)->cpuBats == 0 && (((AtBatState *)playState)->batterPressed & 0x100)) {
+        if (((AtBatState *)playState)->phase != 0) {
+            if (((AtBatState *)playState)->batterInput != 2) {
+                ((AtBatState *)playState)->cursorX = 0.0f;
+                ((AtBatState *)playState)->cursorY = 10.26739f;
+                ((AtBatState *)playState)->batterState = 13;
             }
-        } else if (playState->cursorMode != 2) {
-            playState->batterState = 11;
+        } else if (((AtBatState *)playState)->batterInput != 2) {
+            ((AtBatState *)playState)->batterState = 11;
             AtBat_NotifyBatter((void *)0x18);
         }
         return;
     }
-    if (playState->padPressed & 0x40) {
+    if (((AtBatState *)playState)->batterPressed & 0x40) {
         Bat_TogglePowerSwing();
         if (AtBatScene_Get()) {
             Bat_RefreshCursor(AtBatScene_Get());
@@ -718,67 +721,67 @@ void Batter_UpdateReady(void) {
         Bat_RefreshAim();
     }
     Bat_MoveCursor();
-    if (playState->padPressed & 0x10) {
+    if (((AtBatState *)playState)->batterPressed & 0x10) {
         if (Batter_IsDodging() != 1) {
             Input_StartSwingRumble(fn_1_17C268(), 0.8f, 6.0f);
-            playState->batterState = 1;
-            if (playState->powerSwing != 0) {
+            ((AtBatState *)playState)->batterState = 1;
+            if (((AtBatState *)playState)->powerSwing != 0) {
                 Sound_PlayForBatter(0x200A);
-                if (playState->phase != 0) {
+                if (((AtBatState *)playState)->phase != 0) {
                     Batter_StartGameSwing();
-                    playState->contactFrames = 7;
+                    ((AtBatState *)playState)->contactFrames = 7;
                 } else {
                     Batter_StartPracticeSwing();
-                    playState->contactFrames = 14;
+                    ((AtBatState *)playState)->contactFrames = 14;
                 }
             } else {
                 Sound_PlayForBatter(0x2009);
-                if (playState->phase != 0) {
+                if (((AtBatState *)playState)->phase != 0) {
                     Batter_StartGameSwing();
-                    playState->contactFrames = 8;
+                    ((AtBatState *)playState)->contactFrames = 8;
                 } else {
                     Batter_StartPracticeSwing();
-                    playState->contactFrames = 22;
+                    ((AtBatState *)playState)->contactFrames = 22;
                 }
             }
         }
-    } else if (playState->padHeld & 0x20) {
+    } else if (((AtBatState *)playState)->batterHeld & 0x20) {
         if (Batter_IsDodging() != 1) {
             Bat_PickBuntKind();
-            playState->batterState = 7;
+            ((AtBatState *)playState)->batterState = 7;
             AtBat_NotifyBatter((void *)7);
-            playState->batAngle = 0;
-            playState->cursorX = 0.0f;
+            ((AtBatState *)playState)->batAngle = 0;
+            ((AtBatState *)playState)->cursorX = 0.0f;
             if (AtBatScene_Get()) {
                 Bat_HideCursor(AtBatScene_Get());
                 AtBatScene_HideBuntMark(AtBatScene_Get());
             }
         }
-    } else if (playState->phase <= 1) {
+    } else if (((AtBatState *)playState)->phase <= 1) {
         Batter_UpdateSmallSteps();
     }
 }
 
 /* Counts the frames from the button to the moment the bat meets the ball, still letting the cursor move. */
 void Batter_UpdateSwingToContact(void) {
-    (*(s16 *)(((s32 *)gAtBat)[0] + 0x37678))--;
-    if (*(s16 *)(((s32 *)gAtBat)[0] + 0x37678) != 0) {
+    (((AtBatState *)((s32 *)gAtBat)[0])->contactFrames)--;
+    if (((AtBatState *)((s32 *)gAtBat)[0])->contactFrames != 0) {
         Bat_MoveCursor();
     } else {
-        *(u8 *)(((s32 *)gAtBat)[0] + 0x37714) = 0;
-        *(s32 *)(((s32 *)gAtBat)[0] + 0x37654) = 2;
+        ((AtBatState *)((s32 *)gAtBat)[0])->zone = 0;
+        ((AtBatState *)((s32 *)gAtBat)[0])->batterState = 2;
     }
 }
 
 /* Waits for the swing to finish and picks how the batter ends it. */
 void Batter_UpdateSwingEnd(void) {
     u8 v;
-    *(s16 *)((u8 *)gAtBat[0] + 0x37678) -= 1;
+    ((AtBatState *)gAtBat[0])->contactFrames -= 1;
     if (Batter_IsSwingDone()) {
         Batter_PickSwingFinish();
-        v = ((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3;
-        if (*(gGameState + v + 0x2B8) == 0) {
-            if (*((u8 *)gAtBat[0] + 0x3767C) != 0) {
+        v = ((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->firstTeamHome;
+        if (((GameState *)gGameState)->controllers[v] == 0) {
+            if (((AtBatState *)gAtBat[0])->powerSwing != 0) {
                 RemoteShake_CountStrong(RemoteShake_Get(), v, 0);
             } else {
                 RemoteShake_CountWeak(RemoteShake_Get(), v, 0);
@@ -788,15 +791,15 @@ void Batter_UpdateSwingEnd(void) {
 }
 
 void fn_1_71892C(void) {
-    *(s32 *)((u8 *)gAtBat[0] + 0x37654) = 6;
+    ((AtBatState *)gAtBat[0])->batterState = 6;
 }
 
 /* Goes on counting a swing that was still under way when the pitch was called. */
 void Batter_CountSwingAfterCall(void) {
-    (*(s16 *)(((s32 *)gAtBat)[0] + 0x37678))--;
-    if (*(s16 *)(((s32 *)gAtBat)[0] + 0x37678) == 0) {
-        *(u8 *)(((s32 *)gAtBat)[0] + 0x37714) = 0;
-        *(s32 *)(((s32 *)gAtBat)[0] + 0x37654) = 2;
+    (((AtBatState *)((s32 *)gAtBat)[0])->contactFrames)--;
+    if (((AtBatState *)((s32 *)gAtBat)[0])->contactFrames == 0) {
+        ((AtBatState *)((s32 *)gAtBat)[0])->zone = 0;
+        ((AtBatState *)((s32 *)gAtBat)[0])->batterState = 2;
     }
 }
 
@@ -812,40 +815,40 @@ void Batter_EndSwingAfterCall(void) {
 #pragma opt_propagation off
 /* Chooses the end of a swing: back to the stance, a normal finish, off balance or a miss that ends on the ground. */
 void Batter_PickSwingFinish(void) {
-    if (playState->phase < 2) {
-        playState->batterState = 4;
-    } else if (playState->powerSwing != 0) {
-        playState->batterState = 12;
+    if (((AtBatState *)playState)->phase < 2) {
+        ((AtBatState *)playState)->batterState = 4;
+    } else if (((AtBatState *)playState)->powerSwing != 0) {
+        ((AtBatState *)playState)->batterState = 12;
         if (Rand_Range(3) == 0) {
-            playState->x375D4 = 18;
-        } else if (gameState->strikes == 3) {
-            playState->x375D4 = 19;
+            ((AtBatState *)playState)->swingStep = 18;
+        } else if (((MatchState *)gameState)->strikes == 3) {
+            ((AtBatState *)playState)->swingStep = 19;
         } else {
-            playState->x375D4 = 20;
+            ((AtBatState *)playState)->swingStep = 20;
         }
-    } else if (playState->phase >= 3 || (u32)playState->frame <= 19) {
-        playState->batterState = 12;
-        if (gameState->strikes == 3 || (gameState->strikes == 2 && playState->phase >= 3)) {
-            if (gameState->strikes == 3 && Rand_Range(3) < 2) {
-                playState->x375D4 = 19;
+    } else if (((AtBatState *)playState)->phase >= 3 || (u32)((AtBatState *)playState)->frame <= 19) {
+        ((AtBatState *)playState)->batterState = 12;
+        if (((MatchState *)gameState)->strikes == 3 || (((MatchState *)gameState)->strikes == 2 && ((AtBatState *)playState)->phase >= 3)) {
+            if (((MatchState *)gameState)->strikes == 3 && Rand_Range(3) < 2) {
+                ((AtBatState *)playState)->swingStep = 19;
             } else {
-                playState->x375D4 = 18;
+                ((AtBatState *)playState)->swingStep = 18;
             }
         } else {
-            playState->x375D4 = 20;
+            ((AtBatState *)playState)->swingStep = 20;
         }
     } else {
-        playState->batterState = 4;
-        playState->x375D4 = 11;
+        ((AtBatState *)playState)->batterState = 4;
+        ((AtBatState *)playState)->swingStep = 11;
     }
 }
 
 /* After a practice swing, waits for the button to be let go before going back to the stance. */
 void Batter_WaitButtonRelease(void) {
-    if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37650) < 2 || *(s32 *)(((s32 *)gAtBat)[0] + 0x37644) > 20) {
-        if (!(*(u32 *)(((s32 *)gAtBat)[0] + 0x377D8) & 0x10)) {
-            *(s32 *)(((s32 *)gAtBat)[0] + 0x37654) = 5;
-            *(u8 *)(((s32 *)gAtBat)[0] + 0x375D4) = 11;
+    if (((AtBatState *)((s32 *)gAtBat)[0])->phase < 2 || ((AtBatState *)((s32 *)gAtBat)[0])->frame > 20) {
+        if (!(((AtBatState *)((s32 *)gAtBat)[0])->batterHeld & 0x10)) {
+            ((AtBatState *)((s32 *)gAtBat)[0])->batterState = 5;
+            ((AtBatState *)((s32 *)gAtBat)[0])->swingStep = 11;
         }
     }
 }
@@ -853,15 +856,15 @@ void Batter_WaitButtonRelease(void) {
 /* Waits for the batter to finish going back to his stance. */
 void Batter_WaitReturnMotion(void) {
     if (Batter_IsReturnDone()) {
-        *(s32 *)((u8 *)gAtBat[0] + 0x37654) = 6;
+        ((AtBatState *)gAtBat[0])->batterState = 6;
     }
 }
 
 #pragma dont_inline on
 /* Puts the batter back in his stance, ready to bat. */
 void Batter_ReturnToReady(void) {
-    *(s32 *)(((s32 *)gAtBat)[0] + 0x37654) = 0;
-    if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37650) == 0) {
+    ((AtBatState *)((s32 *)gAtBat)[0])->batterState = 0;
+    if (((AtBatState *)((s32 *)gAtBat)[0])->phase == 0) {
         AtBat_NotifyBatter((void *)1);
     } else if (Pitcher_IsInDelivery()) {
         AtBat_NotifyBatter((void *)12);
@@ -877,8 +880,8 @@ void Batter_ReturnToReady(void) {
 s32 Bat_IsSqueeze(void) {
     s32 ret = 0;
     if ((((MatchState *)gMatch)->outs != 2 || Match_IsPracticeMode() != 0)
-        && *((u8 *)gAtBat[0] + 0x37772) >= 2
-        && *((u8 *)gAtBat[0] + 0x37650) >= 1) {
+        && ((AtBatState *)gAtBat[0])->runner[2] >= 2
+        && ((AtBatState *)gAtBat[0])->phase >= 1) {
         ret = 1;
     }
     return ret;
@@ -889,101 +892,101 @@ s32 Bat_IsSqueeze(void) {
 
 /* Decides which kind of bunt it is: normal, drag, push or squeeze. */
 void Bat_PickBuntKind(void) {
-    if (playState->powerSwing != 0) {
-        playState->buntKind = 4;
-    } else if (playState->phase >= 2 && !Match_IsBattingDrill() && playState->batterState != 7) {
+    if (((AtBatState *)playState)->powerSwing != 0) {
+        ((AtBatState *)playState)->buntKind = 4;
+    } else if (((AtBatState *)playState)->phase >= 2 && !Match_IsBattingDrill() && ((AtBatState *)playState)->batterState != 7) {
         if (Bat_IsSqueeze()) {
-            playState->buntKind = 5;
-        } else if (playState->fakeBunt == 1) {
-            playState->buntKind = 2;
+            ((AtBatState *)playState)->buntKind = 5;
+        } else if (((AtBatState *)playState)->fakeBunt == 1) {
+            ((AtBatState *)playState)->buntKind = 2;
         } else {
-            playState->buntKind = 3;
+            ((AtBatState *)playState)->buntKind = 3;
         }
-    } else if (playState->buntKind != 5) {
+    } else if (((AtBatState *)playState)->buntKind != 5) {
         if (Bat_IsSqueeze()) {
-            playState->buntKind = 5;
+            ((AtBatState *)playState)->buntKind = 5;
         } else {
-            playState->buntKind = 1;
+            ((AtBatState *)playState)->buntKind = 1;
         }
     }
 }
 
 /* The batter who bunted by surprise and missed starts to run. */
 void Bat_StartDragBuntRun(void) {
-    if (*((u8 *)gAtBat[0] + 0x37686) == 3 && *((u8 *)gAtBat[0] + 0x37688) != 0) {
-        if ((*((s8 *)gAtBat[0] + 0x37687))-- == 0) {
+    if (((AtBatState *)gAtBat[0])->buntKind == 3 && ((AtBatState *)gAtBat[0])->dragStarted != 0) {
+        if ((((AtBatState *)gAtBat[0])->runDelay)-- == 0) {
             AtBat_NotifyBatter((void *)0x10);
         }
-    } else if (*((u8 *)gAtBat[0] + 0x37686) == 3 && *((u8 *)gAtBat[0] + 0x37688) == 0) {
+    } else if (((AtBatState *)gAtBat[0])->buntKind == 3 && ((AtBatState *)gAtBat[0])->dragStarted == 0) {
         AtBat_NotifyBatter((void *)0x10);
-        *((u8 *)gAtBat[0] + 0x37688) = 1;
+        ((AtBatState *)gAtBat[0])->dragStarted = 1;
     }
 }
 
 extern void Bat_TogglePowerSwing(void);
 /* The batter squares round to bunt until the bat is in place. */
 void Batter_UpdateBuntRaise(void) {
-    if ((*(u32 *)((u8 *)gAtBat[0] + 0x377DC) & 0x40) && *((u8 *)gAtBat[0] + 0x37686) != 3) {
+    if ((((AtBatState *)gAtBat[0])->batterPressed & 0x40) && ((AtBatState *)gAtBat[0])->buntKind != 3) {
         Bat_TogglePowerSwing();
     }
-    if (*((u8 *)gAtBat[0] + 0x37686) != 3) {
+    if (((AtBatState *)gAtBat[0])->buntKind != 3) {
         Bat_PickBuntKind();
     }
     if (Batter_IsBuntRaised()) {
-        *(s32 *)((u8 *)gAtBat[0] + 0x37654) = 8;
+        ((AtBatState *)gAtBat[0])->batterState = 8;
     }
 }
 
 #pragma fp_contract off
 /* Aiming a bunt: the bat angle and height follow the stick; the button up ends the bunt. */
 void Batter_UpdateBunt(void) {
-    if (playState->padPressed & 0x40) {
-        if (playState->buntKind != 3) {
+    if (((AtBatState *)playState)->batterPressed & 0x40) {
+        if (((AtBatState *)playState)->buntKind != 3) {
             Bat_TogglePowerSwing();
-            if (playState->powerSwing != 0) {
-                playState->buntKind = 4;
+            if (((AtBatState *)playState)->powerSwing != 0) {
+                ((AtBatState *)playState)->buntKind = 4;
             } else if (Bat_IsSqueeze()) {
-                playState->buntKind = 5;
+                ((AtBatState *)playState)->buntKind = 5;
             } else {
-                playState->buntKind = 1;
+                ((AtBatState *)playState)->buntKind = 1;
             }
         }
     }
-    if (playState->padHeld & 0x20) {
+    if (((AtBatState *)playState)->batterHeld & 0x20) {
         s32 input;
         s32 side;
         f32 dx, dy;
-        if (gameState->cpuBats != 0) {
+        if (((MatchState *)gameState)->cpuBats != 0) {
             input = 1;
-        } else if (playState->cursorMode == 1) {
+        } else if (((AtBatState *)playState)->batterInput == 1) {
             input = 2;
-        } else if (playState->cursorMode == 2) {
+        } else if (((AtBatState *)playState)->batterInput == 2) {
             input = 3;
         } else {
             input = 1;
         }
-        side = gameState->bottom ^ gameState->x3;
-        if (gameState->cpuBats == 0 && *(gGameState + side + 0x2B8) == 0) {
+        side = ((MatchState *)gameState)->bottom ^ ((MatchState *)gameState)->firstTeamHome;
+        if (((MatchState *)gameState)->cpuBats == 0 && ((GameState *)gGameState)->controllers[side] == 0) {
             input = 4;
         }
         if (input == 1) {
-            if ((playState->padHeld & 0xE00) == 0) {
-                s32 way = Input_GetCrossBits(playState->padHeld);
+            if ((((AtBatState *)playState)->batterHeld & 0xE00) == 0) {
+                s32 way = Input_GetCrossBits(((AtBatState *)playState)->batterHeld);
                 if (way) {
                     dx = 6.8965516f * cursorStep_46548[way][0];
                     dy = cursorStep_46548[way][1];
-                    if (playState->padHeld & 0x80) {
+                    if (((AtBatState *)playState)->batterHeld & 0x80) {
                         dx *= 0.4f;
                         dy *= 0.4f;
                     }
-                    playState->buntAngle += dx;
-                    playState->cursorY += dy;
+                    ((AtBatState *)playState)->buntAngle += dx;
+                    ((AtBatState *)playState)->cursorY += dy;
                 }
             }
         } else if (input == 2) {
-            if ((playState->padHeld & 0xE00) == 0) {
-                dx = playState->stickX;
-                dy = playState->stickY;
+            if ((((AtBatState *)playState)->batterHeld & 0xE00) == 0) {
+                dx = ((AtBatState *)playState)->stick[0][0];
+                dy = ((AtBatState *)playState)->stick[0][1];
                 if (dx > 16.0f) {
                     dx -= 16.0f;
                 } else if (dx < -16.0f) {
@@ -1000,59 +1003,59 @@ void Batter_UpdateBunt(void) {
                 }
                 dx *= 0.0862069f;
                 dy *= 0.0125f;
-                if (playState->padHeld & 0x80) {
+                if (((AtBatState *)playState)->batterHeld & 0x80) {
                     dx *= 0.4f;
                     dy *= 0.4f;
                 }
-                playState->buntAngle += dx;
-                playState->cursorY += dy;
+                ((AtBatState *)playState)->buntAngle += dx;
+                ((AtBatState *)playState)->cursorY += dy;
             }
         } else if (input == 3) {
-            if ((playState->padHeld & 0xE00) == 0) {
-                dx = playState->stickX;
-                dy = playState->stickY;
+            if ((((AtBatState *)playState)->batterHeld & 0xE00) == 0) {
+                dx = ((AtBatState *)playState)->stick[0][0];
+                dy = ((AtBatState *)playState)->stick[0][1];
                 dx *= 0.5f;
                 dy *= 0.074374996f;
                 dy += 10.26739f;
-                playState->buntAngle = dx;
-                playState->cursorY = dy;
+                ((AtBatState *)playState)->buntAngle = dx;
+                ((AtBatState *)playState)->cursorY = dy;
             }
         } else if (input == 4) {
             Vec16 tilt;
-            if (playState->phase >= 2) {
-                playState->cursorY = playState->ballY;
+            if (((AtBatState *)playState)->phase >= 2) {
+                ((AtBatState *)playState)->cursorY = ((AtBatState *)playState)->ballY;
             }
             Pad_GetAcceleration(&tilt, PadManager_GetMergedPad(Engine_GetPad(), side), 0);
-            if (gameState->leftBatter == 0) {
+            if (((MatchState *)gameState)->leftBatter == 0) {
                 tilt.x *= -1.0f;
             }
-            playState->buntAngle = 2.0f * (41.0f * tilt.x);
+            ((AtBatState *)playState)->buntAngle = 2.0f * (41.0f * tilt.x);
         }
-        if (playState->padPressed & 0x100) {
-            playState->buntAngle = 0;
-            playState->cursorY = 10.26739f;
+        if (((AtBatState *)playState)->batterPressed & 0x100) {
+            ((AtBatState *)playState)->buntAngle = 0;
+            ((AtBatState *)playState)->cursorY = 10.26739f;
         }
-        playState->buntAngle = Math_ClampInteger(-40, playState->buntAngle, 40);
-        playState->cursorY = Math_ClampFloat(4.3173904f, playState->cursorY, 16.21739f);
+        ((AtBatState *)playState)->buntAngle = Math_ClampInteger(-40, ((AtBatState *)playState)->buntAngle, 40);
+        ((AtBatState *)playState)->cursorY = Math_ClampFloat(4.3173904f, ((AtBatState *)playState)->cursorY, 16.21739f);
         if (AtBatScene_Get()) {
             AtBatScene_ShowBuntMark(AtBatScene_Get());
             AtBatScene_TiltBuntMark(AtBatScene_Get());
         }
-        if (playState->buntKind != 3) {
+        if (((AtBatState *)playState)->buntKind != 3) {
             AtBat_NotifyBatter((void *)0xE);
         } else {
             AtBat_NotifyBatter((void *)0x11);
         }
     } else if ((u8)Batter_CanBluffBunt()) {
-        playState->batterState = 14;
-        playState->fakeBunt = 1;
-        playState->buntKind = 0;
+        ((AtBatState *)playState)->batterState = 14;
+        ((AtBatState *)playState)->fakeBunt = 1;
+        ((AtBatState *)playState)->buntKind = 0;
         AtBat_NotifyBatter((void *)0x1C);
     } else {
-        if (playState->pitchZ > -89.21079f && playState->phase == 2) {
-            playState->buntKind = 6;
+        if (((AtBatState *)playState)->pitchZ > -89.21079f && ((AtBatState *)playState)->phase == 2) {
+            ((AtBatState *)playState)->buntKind = 6;
         }
-        playState->batterState = 9;
+        ((AtBatState *)playState)->batterState = 9;
         AtBat_NotifyBatter((void *)0x1B);
         if (AtBatScene_Get()) {
             Bat_HideCursor(AtBatScene_Get());
@@ -1075,26 +1078,26 @@ s32 Math_ClampInteger(s32 arg0, s32 arg1, s32 arg2) {
 /* The batter takes the bat back from the bunt. */
 void Batter_UpdateBuntPullBack(void) {
     if (Batter_IsBuntPullBackDone() != 0) {
-        if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37686) == 6) {
-            *(s32 *)(((s32 *)gAtBat)[0] + 0x37654) = 0;
+        if (((AtBatState *)((s32 *)gAtBat)[0])->buntKind == 6) {
+            ((AtBatState *)((s32 *)gAtBat)[0])->batterState = 0;
         } else {
-            *(s32 *)(((s32 *)gAtBat)[0] + 0x37654) = 0xA;
+            ((AtBatState *)((s32 *)gAtBat)[0])->batterState = 0xA;
         }
-        *(u8 *)(((s32 *)gAtBat)[0] + 0x37686) = 0;
+        ((AtBatState *)((s32 *)gAtBat)[0])->buntKind = 0;
     }
 }
 
 /* A few frames after touching the ball with a bunt, sends the batter running to first. */
 void Bat_StartRunAfterBunt(void) {
-    if ((playState->buntKind != 4 && playState->runDelay-- == 0) || (playState->buntKind == 4 && playState->runDelay > 0)) {
+    if ((((AtBatState *)playState)->buntKind != 4 && ((AtBatState *)playState)->runDelay-- == 0) || (((AtBatState *)playState)->buntKind == 4 && ((AtBatState *)playState)->runDelay > 0)) {
         AtBat_NotifyBatter((void *)0xF);
     }
 }
 
 /* Once the bat is back from the bunt, the batter returns to his stance. */
 void Batter_EndBuntPullBack(void) {
-    *(s32 *)(((s32 *)gAtBat)[0] + 0x37654) = 0;
-    if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37650) == 0) {
+    ((AtBatState *)((s32 *)gAtBat)[0])->batterState = 0;
+    if (((AtBatState *)((s32 *)gAtBat)[0])->phase == 0) {
         AtBat_NotifyBatter((void *)1);
     } else if (Pitcher_IsInDelivery()) {
         AtBat_NotifyBatter((void *)12);
@@ -1105,20 +1108,20 @@ void Batter_EndBuntPullBack(void) {
 
 /* The batter walks back to the middle of the box and the cursor slides to the centre. */
 void Batter_UpdateRecenter(void) {
-    playState->cursorY = 10.26739f;
+    ((AtBatState *)playState)->cursorY = 10.26739f;
     if (!Batter_IsRecentering()) {
         Batter_ReturnToReady();
     } else {
-        f32 x = playState->cursorX;
+        f32 x = ((AtBatState *)playState)->cursorX;
         if (x > 0.0f) {
-            playState->cursorX -= 0.87f;
-            if (playState->cursorX < 0.0f) {
-                playState->cursorX = 0.0f;
+            ((AtBatState *)playState)->cursorX -= 0.87f;
+            if (((AtBatState *)playState)->cursorX < 0.0f) {
+                ((AtBatState *)playState)->cursorX = 0.0f;
             }
         } else {
-            playState->cursorX += 0.87f;
-            if (playState->cursorX > 0.0f) {
-                playState->cursorX = 0.0f;
+            ((AtBatState *)playState)->cursorX += 0.87f;
+            if (((AtBatState *)playState)->cursorX > 0.0f) {
+                ((AtBatState *)playState)->cursorX = 0.0f;
             }
         }
     }
@@ -1130,8 +1133,8 @@ void fn_1_719670(void) {
 
 /* Puts the batter's cursor in the centre at once. */
 void Batter_RecenterNow(void) {
-    playState->cursorX = 0.0f;
-    playState->cursorY = 10.26739f;
+    ((AtBatState *)playState)->cursorX = 0.0f;
+    ((AtBatState *)playState)->cursorY = 10.26739f;
     Batter_ReturnToReady();
     Bat_MoveCursor();
 }
@@ -1142,7 +1145,7 @@ s32 Batter_CanBluffBunt(void) {
     if (Pitcher_GetDeliveryStage() == 2) {
         s32 cond = 0;
         PlayState * play = playState;
-        if (play->pitchZ > -89.21079f && play->phase >= 2) {
+        if (((AtBatState *)play)->pitchZ > -89.21079f && ((AtBatState *)play)->phase >= 2) {
             cond = 1;
         }
         if (cond == 0) {
@@ -1155,19 +1158,19 @@ s32 Batter_CanBluffBunt(void) {
 /* Ready stance while the pitch is on its way: swing, show bunt or keep moving the cursor. */
 void Batter_UpdateBluffBunt(void) {
     if (Batter_IsBuntPullBackDone()) {
-        if (playState->padPressed & 0x10) {
-            playState->batterState = 15;
-            playState->fakeBunt = 2;
-            playState->contactFrames = 8;
+        if (((AtBatState *)playState)->batterPressed & 0x10) {
+            ((AtBatState *)playState)->batterState = 15;
+            ((AtBatState *)playState)->fakeBunt = 2;
+            ((AtBatState *)playState)->contactFrames = 8;
             AtBat_NotifyBatter((void *)0x1D);
             Input_StartSwingRumble(fn_1_17C268(), 0.8f, 6.0f);
             Sound_PlayForBatter(0x2009);
-        } else if (playState->padHeld & 0x20) {
+        } else if (((AtBatState *)playState)->batterHeld & 0x20) {
             Bat_PickBuntKind();
-            playState->batterState = 7;
+            ((AtBatState *)playState)->batterState = 7;
             AtBat_NotifyBatter((void *)7);
-            playState->batAngle = 0;
-            playState->cursorX = 0.0f;
+            ((AtBatState *)playState)->batAngle = 0;
+            ((AtBatState *)playState)->cursorX = 0.0f;
             if (AtBatScene_Get()) {
                 Bat_HideCursor(AtBatScene_Get());
                 AtBatScene_HideBuntMark(AtBatScene_Get());
@@ -1180,22 +1183,22 @@ void Batter_UpdateBluffBunt(void) {
 
 /* Counts the frames of the swing made after a false bunt until the bat meets the ball. */
 void Batter_UpdateBluffSwing(void) {
-    (*(s16 *)(((s32 *)gAtBat)[0] + 0x37678))--;
-    if (*(s16 *)(((s32 *)gAtBat)[0] + 0x37678) != 0) {
+    (((AtBatState *)((s32 *)gAtBat)[0])->contactFrames)--;
+    if (((AtBatState *)((s32 *)gAtBat)[0])->contactFrames != 0) {
         Bat_MoveCursor();
     } else {
-        *(u8 *)(((s32 *)gAtBat)[0] + 0x37714) = 0;
-        *(s32 *)(((s32 *)gAtBat)[0] + 0x37654) = 0x10;
+        ((AtBatState *)((s32 *)gAtBat)[0])->zone = 0;
+        ((AtBatState *)((s32 *)gAtBat)[0])->batterState = 0x10;
     }
 }
 
 /* Goes on counting the swing made after a false bunt, past the moment of contact. */
 void Batter_UpdateBluffSwingEnd(void) {
-    (*(s16 *)(((s32 *)gAtBat)[0] + 0x37678))--;
+    (((AtBatState *)((s32 *)gAtBat)[0])->contactFrames)--;
 }
 
 void fn_1_7198BC(void) {
-    ((u8 *)gAtBat[0])[0x37569] = 0;
+    ((AtBatState *)gAtBat[0])->stateStep = 0;
 }
 
 void fn_1_7198D4(void) {
@@ -1206,24 +1209,24 @@ void fn_1_7198D8(void) {
 
 /* Notes that the batter swung or held out the bunt when the pitch passed. */
 void Bat_MarkSwingOrBunt(void) {
-    s32 v = *(s32 *)((u8 *)gAtBat[0] + 0x37654);
+    s32 v = ((AtBatState *)gAtBat[0])->batterState;
     if (v == 2 || v == 0x10) {
-        *((u8 *)gAtBat[0] + 0x3767A) |= 1;
-        *(u8 *)(((s32 *)gAtBat)[0] + 0x37714) = 0;
+        ((AtBatState *)gAtBat[0])->swingMarks |= 1;
+        ((AtBatState *)((s32 *)gAtBat)[0])->zone = 0;
         ((MatchState *)gMatch)->unk4D = 0;
     } else if (v == 8) {
-        *((u8 *)gAtBat[0] + 0x3767A) = 4;
-        *(u8 *)(((s32 *)gAtBat)[0] + 0x37714) = 0;
+        ((AtBatState *)gAtBat[0])->swingMarks = 4;
+        ((AtBatState *)((s32 *)gAtBat)[0])->zone = 0;
         ((MatchState *)gMatch)->unk4D = 1;
     }
 }
 
 /* Notes that the batter has swung at the pitch in flight. */
 void Bat_MarkSwing(void) {
-    s32 v = *(s32 *)((u8 *)gAtBat[0] + 0x37654);
+    s32 v = ((AtBatState *)gAtBat[0])->batterState;
     if (v == 2 || v == 0x10) {
-        *((u8 *)gAtBat[0] + 0x3767A) |= 1;
-        *(u8 *)(((s32 *)gAtBat)[0] + 0x37714) = 0;
+        ((AtBatState *)gAtBat[0])->swingMarks |= 1;
+        ((AtBatState *)((s32 *)gAtBat)[0])->zone = 0;
         ((MatchState *)gMatch)->unk4D = 0;
     }
 }
@@ -1231,26 +1234,26 @@ void Bat_MarkSwing(void) {
 /* Notes, for the umpire's call, that the batter went for the pitch with a swing or a drag bunt. */
 void Bat_MarkOffer(void) {
     u8 *p = (u8 *)gAtBat[0];
-    if (*(s32 *)(p + 0x37654) == 1 || *(s32 *)(p + 0x37654) == 2 || *(s32 *)(p + 0x37654) == 0xF || *(s32 *)(p + 0x37654) == 0x10) {
-        p[0x3767A] |= 1;
-        *(u8 *)(((s32 *)gAtBat)[0] + 0x37714) = 0;
+    if (((AtBatState *)p)->batterState == 1 || ((AtBatState *)p)->batterState == 2 || ((AtBatState *)p)->batterState == 0xF || ((AtBatState *)p)->batterState == 0x10) {
+        ((AtBatState *)p)->swingMarks |= 1;
+        ((AtBatState *)((s32 *)gAtBat)[0])->zone = 0;
         ((MatchState *)gMatch)->unk4D = 0;
         return;
     }
-    if (p[0x37688] == 0) {
+    if (((AtBatState *)p)->dragStarted == 0) {
         return;
     }
-    p[0x3767A] = 4;
-    *(u8 *)(((s32 *)gAtBat)[0] + 0x37714) = 0;
+    ((AtBatState *)p)->swingMarks = 4;
+    ((AtBatState *)((s32 *)gAtBat)[0])->zone = 0;
     ((MatchState *)gMatch)->unk4D = 1;
 }
 
 static inline s32 count_foul(void) {
-    playState->swingMarks = 2;
-    playState->zone = 0;
-    playState->cursorColor = 0;
+    ((AtBatState *)playState)->swingMarks = 2;
+    ((AtBatState *)playState)->zone = 0;
+    ((AtBatState *)playState)->cursorColor = 0;
     Sound_PlayForBatter(0x2002);
-    gameState->strikes++;
+    ((MatchState *)gameState)->strikes++;
     return 1;
 }
 /* A ball only grazed that goes straight back into the mitt counts as a strike. */
@@ -1260,12 +1263,12 @@ s32 Bat_CheckFoulTip(void) {
         return 0;
     }
     play = playState;
-    if (play->x3768E == 0) {
-        if (play->hitLift >= -12 && play->hitLift <= 12 && play->foulTip != 3) {
-            if ((play->hitDirection < -167 || play->hitDirection > 167)) {
+    if (((AtBatState *)play)->unk3768E == 0) {
+        if (((AtBatState *)play)->hitLift >= -12 && ((AtBatState *)play)->hitLift <= 12 && ((AtBatState *)play)->foulTip != 3) {
+            if ((((AtBatState *)play)->hitDirection < -167 || ((AtBatState *)play)->hitDirection > 167)) {
                 return count_foul();
             }
-        } else if (play->foulTip == 3) {
+        } else if (((AtBatState *)play)->foulTip == 3) {
             return count_foul();
         }
     }
@@ -1274,11 +1277,11 @@ s32 Bat_CheckFoulTip(void) {
 
 /* Counts the swing in the batter's totals; the first counter is for full swings. */
 void Bat_CountSwing(void) {
-    if (gameState->x3D4 == 0) {
-        s32 state = playState->batterState;
+    if (((MatchState *)gameState)->isReplay == 0) {
+        s32 state = ((AtBatState *)playState)->batterState;
         if (state == 1 || state == 2 || state == 8 || state == 15 || state == 16) {
             playState->swingStats[Match_GetBattingPlayer()].swings++;
-            if (playState->powerSwing != 0) {
+            if (((AtBatState *)playState)->powerSwing != 0) {
                 playState->swingStats[Match_GetBattingPlayer()].fullSwings++;
             }
         }
@@ -1287,10 +1290,10 @@ void Bat_CountSwing(void) {
 
 /* Counts the pitch: swung at or taken, by zone, by the count and first pitches. */
 void Bat_CountPitchSeen(void) {
-    if (gameState->x3D4 == 0) {
-        SwingStats *stats = &playState->swingStats[Match_GetBattingPlayer()];
+    if (((MatchState *)gameState)->isReplay == 0) {
+        SwingStats0 *stats = (SwingStats0 *)&((AtBatState *)playState)->swingStats[Match_GetBattingPlayer()];
         if (Bat_HasSwung()) {
-            if (gameState->strikes == 0 && gameState->balls == 0) {
+            if (((MatchState *)gameState)->strikes == 0 && ((MatchState *)gameState)->balls == 0) {
                 stats->firstPitchSwings++;
             }
             if (Pitch_IsTakenStrike() == 1) {
@@ -1298,14 +1301,14 @@ void Bat_CountPitchSeen(void) {
             } else {
                 stats->swungOutside++;
             }
-            playState->countSwings[Match_GetBattingPlayer()][gameState->strikes][gameState->balls][0]++;
+            playState->countSwings[Match_GetBattingPlayer()][((MatchState *)gameState)->strikes][((MatchState *)gameState)->balls][0]++;
         } else {
             if (Pitch_IsTakenStrike() == 1) {
                 stats->takenInZone++;
             } else {
                 stats->takenOutside++;
             }
-            playState->countSwings[Match_GetBattingPlayer()][gameState->strikes][gameState->balls][1]++;
+            playState->countSwings[Match_GetBattingPlayer()][((MatchState *)gameState)->strikes][((MatchState *)gameState)->balls][1]++;
         }
     }
 }
@@ -1313,15 +1316,15 @@ void Bat_CountPitchSeen(void) {
 /* Keeps for the next pitch whether the batter swung at this one. */
 void Bat_KeepSwungMark(void) {
     if (Bat_HasSwung() != 0) {
-        *((u8 *)gAtBat[0] + 0x37586) = 1;
+        ((AtBatState *)gAtBat[0])->swungMark = 1;
     } else {
-        *((u8 *)gAtBat[0] + 0x37586) = 0;
+        ((AtBatState *)gAtBat[0])->swungMark = 0;
     }
 }
 
 /* Tells whether the batter went for this pitch, with a swing or a bunt. */
 u8 Bat_HasSwung(void) {
-    u8 f = *((u8 *)gAtBat[0] + 0x3767A);
+    u8 f = ((AtBatState *)gAtBat[0])->swingMarks;
     s32 v;
     if (f & 1) {
         return 1;
@@ -1329,7 +1332,7 @@ u8 Bat_HasSwung(void) {
     if (f & 4) {
         return 1;
     }
-    v = *(s32 *)((u8 *)gAtBat[0] + 0x37654);
+    v = ((AtBatState *)gAtBat[0])->batterState;
     if (v == 1 || v == 2 || v == 8 || v == 0xF || v == 0x10) {
         return 1;
     }
@@ -1339,14 +1342,14 @@ u8 Bat_HasSwung(void) {
 /* Angle for a ball hit right at contact range: picked at random by the batter's rating. */
 void Bat_RollPowerSwingAngle(f32 *angle, f32 *speed, f32 offset) {
     f32 value = *angle;
-    if (offset / Math_Sqrt(playState->reachPower * playState->reachPower / 0.7f) < 0.25f) {
+    if (offset / Math_Sqrt(((AtBatState *)playState)->reachPower * ((AtBatState *)playState)->reachPower / 0.7f) < 0.25f) {
         if (Trait_IsPowerHitterActive() || Trait_IsGrandSlamActive() || Trait_IsWalkOffHomeRunActive()) {
             value = Rand_GetUpTo(6) + 20;
             if (Match_IsHomeRunMode()) {
                 value += 3.0f;
             }
         } else {
-            u8 rank = Player_GetTrajectory(gameState->batter);
+            u8 rank = Player_GetTrajectory(((MatchState *)gameState)->batter.who);
             s32 roll = Match_IsHomeRunMode() ? 0 : Rand_GetUpTo(100);
             if (rank == 3) {
                 if (roll < 80) {
@@ -1400,11 +1403,11 @@ void Bat_RollPowerSwingAngle(f32 *angle, f32 *speed, f32 offset) {
 /* The same roll of the angle, wider, for the hits of the simulated at-bat. */
 f32 Bat_RollQuickSwingAngle(f32 angle, f32 offset) {
     f32 value = angle;
-    if (offset / Math_Sqrt(playState->reachPower * playState->reachPower / 0.7f) < 0.25f) {
+    if (offset / Math_Sqrt(((AtBatState *)playState)->reachPower * ((AtBatState *)playState)->reachPower / 0.7f) < 0.25f) {
         if (Trait_IsPowerHitterActive() || Trait_IsGrandSlamActive() || Trait_IsWalkOffHomeRunActive()) {
             value = Rand_GetUpTo(6) + 20;
         } else {
-            u32 rank = (u8)Player_GetTrajectory(gameState->batter);
+            u32 rank = (u8)Player_GetTrajectory(((MatchState *)gameState)->batter.who);
             u32 roll = Rand_GetUpTo(100);
             if (rank == 3) {
                 if (roll < 80) {
@@ -1457,13 +1460,13 @@ f32 Bat_RollQuickSwingAngle(f32 angle, f32 offset) {
 f32 Bat_RollQuickPlayAngle(f32 angle, f32 height, f32 gap, f32 reach) {
     f32 value = angle;
     if (value >= 0.0f) {
-        if (playState->powerSwing != 0) {
+        if (((AtBatState *)playState)->powerSwing != 0) {
             if (Trait_IsPowerHitterActive()) {
                 value = Rand_GetUpTo(21) + 27;
             } else if (Trait_IsGrandSlamActive() || Trait_IsWalkOffHomeRunActive()) {
                 value = Rand_GetUpTo(26) + 20;
             } else {
-                u8 rank = Player_GetTrajectory(gameState->batter);
+                u8 rank = Player_GetTrajectory(((MatchState *)gameState)->batter.who);
                 if (rank == 3) {
                     value = Rand_GetUpTo(41) + 15;
                 } else if (rank == 2) {
@@ -1490,15 +1493,15 @@ const f32 pitchPull_4673C[29] = {
 };
 /* Turns the direction of the hit a little by the type of pitch, more with a better pitch. */
 f32 Bat_AddPitchPull(f32 direction) {
-    u32 kind = playState->pitchKind;
-    u8 level = playState->pitchSlot;
+    u32 kind = ((AtBatState *)playState)->pitchKind;
+    u8 level = ((AtBatState *)playState)->pitchSlot;
     if (kind == 28) {
-        kind = (u8)Player_GetOwnPitchType(gameState->pitcher);
+        kind = (u8)Player_GetOwnPitchType(((MatchState *)gameState)->fielder[0].who);
     }
     if (kind != 1) {
         f32 pull = pitchPull_4673C[kind];
         pull *= Pitch_GetStrength(level);
-        pull *= gameState->leftPitcher ? -1 : 1;
+        pull *= ((MatchState *)gameState)->leftPitcher ? -1 : 1;
         direction += pull;
     }
     return direction;
@@ -1512,7 +1515,7 @@ void Bat_SteerToFielders(f32 *speed, f32 *angle, f32 *direction, f32 bend) {
     if (side > 44.0f) {
         return;
     }
-    if (playState->contactQuality == 0 && rise > 20.0f && *speed >= 14.0f) {
+    if (((AtBatState *)playState)->contactQuality == 0 && rise > 20.0f && *speed >= 14.0f) {
         *speed -= 1.3f;
     }
     if (rise < 7.0f || *speed <= 3.0f) {
@@ -1630,27 +1633,27 @@ void Bat_SteerToGaps(f32 *speed, f32 *angle, f32 *direction) {
 s32 Bat_RollCatchUpHelp(void) {
     s32 kind = 2;
     s32 chance = 0;
-    s32 lead = gameState->teams[0][0x803] - gameState->teams[1][0x803];
+    s32 lead = ((MatchTeam *)((MatchState *)gameState)->teams[0])->runs - ((MatchTeam *)((MatchState *)gameState)->teams[1])->runs;
     if (lead < 0) {
         kind = 3;
         lead = -lead;
     }
     if (lead >= 8) {
-        if (gameState->bases[0].player != 0xFF || gameState->bases[1].player != 0xFF || gameState->bases[2].player != 0xFF) {
+        if (((MatchState *)gameState)->runner[1].player != 0xFF || ((MatchState *)gameState)->runner[2].player != 0xFF || ((MatchState *)gameState)->runner[3].player != 0xFF) {
             chance = 50;
         } else {
             chance = 40;
         }
     } else if (lead >= 5) {
-        if (gameState->bases[0].player != 0xFF || gameState->bases[1].player != 0xFF || gameState->bases[2].player != 0xFF) {
+        if (((MatchState *)gameState)->runner[1].player != 0xFF || ((MatchState *)gameState)->runner[2].player != 0xFF || ((MatchState *)gameState)->runner[3].player != 0xFF) {
             chance = 40;
         } else {
             chance = 30;
         }
     } else if (lead >= 3) {
-        if (gameState->bases[1].player != 0xFF || gameState->bases[2].player != 0xFF) {
+        if (((MatchState *)gameState)->runner[2].player != 0xFF || ((MatchState *)gameState)->runner[3].player != 0xFF) {
             chance = 25;
-        } else if (gameState->bases[0].player != 0xFF) {
+        } else if (((MatchState *)gameState)->runner[1].player != 0xFF) {
             chance = 20;
         } else {
             chance = 15;
@@ -1673,21 +1676,21 @@ s32 Bat_RollCatchUpHelp(void) {
 void Bat_SetHitAngles(f32 turn, f32 lift) {
     if (lift > 90.0f) {
         if (turn > 0.0f) {
-            playState->hitDirection = halfTurn_46658[0] - turn;
+            ((AtBatState *)playState)->hitDirection = halfTurn_46658[0] - turn;
         } else {
-            playState->hitDirection = -180.0f - turn;
+            ((AtBatState *)playState)->hitDirection = -180.0f - turn;
         }
-        playState->hitLift = halfTurn_46658[0] - lift;
+        ((AtBatState *)playState)->hitLift = halfTurn_46658[0] - lift;
     } else if (lift < -90.0f) {
         if (turn > 0.0f) {
-            playState->hitDirection = halfTurn_46658[0] - turn;
+            ((AtBatState *)playState)->hitDirection = halfTurn_46658[0] - turn;
         } else {
-            playState->hitDirection = -180.0f - turn;
+            ((AtBatState *)playState)->hitDirection = -180.0f - turn;
         }
-        playState->hitLift = -180.0f - lift;
+        ((AtBatState *)playState)->hitLift = -180.0f - lift;
     } else {
-        playState->hitDirection = turn;
-        playState->hitLift = lift;
+        ((AtBatState *)playState)->hitDirection = turn;
+        ((AtBatState *)playState)->hitLift = lift;
     }
 }
 
@@ -1771,9 +1774,9 @@ s32 Pitch_GetZoneRow(f32 y) {
 s32 Pitch_GetArrivalStep(s32 arg0) {
     f32 f;
     if (arg0 != 0) {
-        return Pitch_GetZoneRow(*(f32 *)((u8 *)gAtBat[0] + 0x37754));
+        return Pitch_GetZoneRow(((AtBatState *)gAtBat[0])->ballY);
     }
-    f = *(f32 *)((u8 *)gAtBat[0] + 0x37750);
+    f = ((AtBatState *)gAtBat[0])->ballX;
     return Pitch_GetZoneColumn(((MatchState *)gMatch)->leftBatter, f);
 }
 
@@ -1783,8 +1786,8 @@ s32 Pitch_GetZonePart(void) {
     f32 right = Pitch_GetZoneRight();
     u8 column = 0xFF;
     u8 row = 0xFF;
-    f32 x = playState->ballX;
-    f32 y = playState->ballY;
+    f32 x = ((AtBatState *)playState)->ballX;
+    f32 y = ((AtBatState *)playState)->ballY;
     if (x < left) {
         column = 0xFF;
     } else if (x < -1.75f) {
@@ -1806,7 +1809,7 @@ s32 Pitch_GetZonePart(void) {
     if (column == 0xFF || row == 0xFF) {
         return 0xFF;
     }
-    if (gameState->leftBatter != 0) {
+    if (((MatchState *)gameState)->leftBatter != 0) {
         return (u8)(2 - column + row * 3);
     }
     return (u8)(column + row * 3);
@@ -1816,9 +1819,9 @@ s32 Pitch_GetZonePart(void) {
 s32 Pitch_GetFinalStep(s32 arg0) {
     f32 f;
     if (arg0 != 0) {
-        return Pitch_GetZoneRow(*(f32 *)((u8 *)gAtBat[0] + 0x37628));
+        return Pitch_GetZoneRow(((AtBatState *)gAtBat[0])->targetY);
     }
-    f = *(f32 *)((u8 *)gAtBat[0] + 0x37624);
+    f = ((AtBatState *)gAtBat[0])->targetX;
     return Pitch_GetZoneColumn(((MatchState *)gMatch)->leftBatter, f);
 }
 
@@ -1826,9 +1829,9 @@ s32 Pitch_GetFinalStep(s32 arg0) {
 s32 Catcher_GetPitchStep(s32 arg0) {
     f32 f;
     if (arg0 != 0) {
-        return Pitch_GetZoneRow(*(f32 *)((u8 *)gAtBat[0] + 0x37628));
+        return Pitch_GetZoneRow(((AtBatState *)gAtBat[0])->targetY);
     }
-    f = *(f32 *)((u8 *)gAtBat[0] + 0x37624);
+    f = ((AtBatState *)gAtBat[0])->targetX;
     return Pitch_GetZoneColumn(((MatchState *)gMatch)->leftBatter, f);
 }
 
@@ -1836,7 +1839,7 @@ s32 Catcher_GetPitchStep(s32 arg0) {
 s32 Bat_GetHitSector(void) {
     s16 v;
     s16 raw;
-    raw = *(s16 *)((u8 *)gAtBat[0] + 0x37680);
+    raw = ((AtBatState *)gAtBat[0])->hitDirection;
     if (((MatchState *)gMatch)->leftBatter != 0) {
         raw *= -1.0f;
     }
@@ -1849,7 +1852,7 @@ s32 Bat_GetHitSector(void) {
 
 /* Tells how inside or outside the pitch is, from -2 inside to 2 outside. */
 s32 Pitch_GetInsideOutside(void) {
-    f32 f = *(f32 *)((u8 *)gAtBat[0] + 0x37624);
+    f32 f = ((AtBatState *)gAtBat[0])->targetX;
     u8 v = Pitch_GetZoneColumn(((MatchState *)gMatch)->leftBatter, f);
     if (v <= 1) return -2;
     if (v <= 3) return -1;
@@ -1863,7 +1866,7 @@ s32 Bat_IsZoneMemoryKept(void) {
     s32 r = 0;
     if (Match_IsRealMatch() != 0) {
         u8 *p = gMatch;
-        if (p[0x6C8] != 0 && p[0x6C7] == 0 && p[0x6CF] >= 2) {
+        if (((MatchState *)p)->cpuPitches != 0 && ((MatchState *)p)->cpuBats == 0 && ((MatchState *)p)->cpuPitchLevel >= 2) {
             r = 1;
         }
     }
@@ -1913,7 +1916,7 @@ s32 Bat_ResolveSwing(void) {
     f32 y, x, s, halfWidth, height;
     u8 *p;
 
-    side = gameState->leftBatter != 0 ? -1 : 1;
+    side = ((MatchState *)gameState)->leftBatter != 0 ? -1 : 1;
     p = (u8 *)gAtBat[0];
     if (*(s16 *)(p + 0x37682) >= 0) width = 12.30045f;
     else width = 11.58971f;
@@ -1925,26 +1928,26 @@ s32 Bat_ResolveSwing(void) {
     row = Pitch_GetArrivalStep(1);
     col = Pitch_GetArrivalStep(0);
     zone = Pitch_GetZonePart();
-    if (Player_GetOrigin(gameState->batter) != 8) {
+    if (Player_GetOrigin(((MatchState *)gameState)->batter.who) != 8) {
         s32 cost = 3;
-        if (playState->powerSwing != 0) cost = 5;
-        *gameState->x19F14 -= cost;
+        if (((AtBatState *)playState)->powerSwing != 0) cost = 5;
+        ((MatchState *)gameState)->batter.condition->stamina -= cost;
     }
-    c = Math_CosDegrees(playState->batAngle);
-    s = Math_SinDegrees(playState->batAngle);
-    x = side * (playState->ballX - playState->cursorX) + width / 0.5139f * c;
-    y = playState->ballY - 12.6483755f;
+    c = Math_CosDegrees(((AtBatState *)playState)->batAngle);
+    s = Math_SinDegrees(((AtBatState *)playState)->batAngle);
+    x = side * (((AtBatState *)playState)->ballX - ((AtBatState *)playState)->cursorX) + width / 0.5139f * c;
+    y = ((AtBatState *)playState)->ballY - 12.6483755f;
     dx = x * c + y * s - width / 0.5139f;
     dy = y * c - x * s;
-    limit = 2.51 * (playState->reachNormal / 2.5) / 0.5138999819755554;
-    if (playState->powerSwing != 0) {
-        radius2 = playState->reachPower * playState->reachPower / 0.7f;
+    limit = 2.51 * (((AtBatState *)playState)->reachNormal / 2.5) / 0.5138999819755554;
+    if (((AtBatState *)playState)->powerSwing != 0) {
+        radius2 = ((AtBatState *)playState)->reachPower * ((AtBatState *)playState)->reachPower / 0.7f;
         rx = Math_Sqrt(radius2);
         ry = Math_Sqrt(radius2);
         distance = dx * dx + dy * dy;
         window = 5;
     } else {
-        radius2 = playState->reachNormal * playState->reachNormal / 1.6f;
+        radius2 = ((AtBatState *)playState)->reachNormal * ((AtBatState *)playState)->reachNormal / 1.6f;
         rx = Math_Sqrt(radius2 * width);
         ry = Math_Sqrt(radius2);
         if (dx >= 0.0f) {
@@ -1966,57 +1969,57 @@ s32 Bat_ResolveSwing(void) {
     late = window + offset;
     if (offset == -2) early += 2;
     else if (offset == -1) early++;
-    if (gameState->strikes == 2 && flag2) late += 2;
+    if (((MatchState *)gameState)->strikes == 2 && flag2) late += 2;
     else if (flag1) late--;
     extra = 0;
     if (!flag1) extra = 1;
-    if (playState->phase != 3) return 0;
-    if (playState->x37863 > 40) playState->x37863 = 0;
+    if (((AtBatState *)playState)->phase != 3) return 0;
+    if (((AtBatState *)playState)->unk37863 > 40) ((AtBatState *)playState)->unk37863 = 0;
     if (timing < early) {
-        playState->swingMarks |= 0x10;
-        if (record) Math_AddToCounter(history + playState->x37863, distance >= radius2 ? 4 : 2);
+        ((AtBatState *)playState)->swingMarks |= 0x10;
+        if (record) Math_AddToCounter(history + ((AtBatState *)playState)->unk37863, distance >= radius2 ? 4 : 2);
         return 0;
     }
     if (timing > late + extra) {
-        playState->swingMarks |= 8;
-        if (record) Math_AddToCounter(history + playState->x37863, distance >= radius2 ? 4 : 2);
+        ((AtBatState *)playState)->swingMarks |= 8;
+        if (record) Math_AddToCounter(history + ((AtBatState *)playState)->unk37863, distance >= radius2 ? 4 : 2);
         return 0;
     }
     if (distance >= radius2 || Math_GetAbsoluteFloat(dx) >= limit) {
-        if (record) Math_AddToCounter(history + playState->x37863, 2);
+        if (record) Math_AddToCounter(history + ((AtBatState *)playState)->unk37863, 2);
         if (dy < -1.5f || 1.5f < dy || dx < -width || 5.0f < dx) return 0;
         kind = 3;
     } else {
         kind = 2;
-        if (playState->powerSwing) kind = 1;
+        if (((AtBatState *)playState)->powerSwing) kind = 1;
     }
     if (kind == 3) {
         inner = -1.0f * limit;
-        halfWidth = 1.35f * playState->reachNormal;
+        halfWidth = 1.35f * ((AtBatState *)playState)->reachNormal;
         height = 1.4f;
     } else {
         inner = -1.0f * limit;
-        halfWidth = 1.35f * playState->reachNormal;
-        height = 0.54f * playState->reachNormal;
+        halfWidth = 1.35f * ((AtBatState *)playState)->reachNormal;
+        height = 0.54f * ((AtBatState *)playState)->reachNormal;
     }
-    if (dy > 0.75f * height) playState->contactBits |= 0x10;
-    else if (dy < -(0.75f * height)) playState->contactBits |= 0x20;
+    if (dy > 0.75f * height) ((AtBatState *)playState)->contactBits |= 0x10;
+    else if (dy < -(0.75f * height)) ((AtBatState *)playState)->contactBits |= 0x20;
     if (dx >= 0.0f) {
-        if (dx > 0.8f * halfWidth) playState->contactBits |= 1;
-        else if (dx > 0.6f * halfWidth) playState->contactBits |= 2;
+        if (dx > 0.8f * halfWidth) ((AtBatState *)playState)->contactBits |= 1;
+        else if (dx > 0.6f * halfWidth) ((AtBatState *)playState)->contactBits |= 2;
     } else {
-        if (dx < 0.8f * inner) playState->contactBits |= 4;
-        else if (dx < 0.6f * inner) playState->contactBits |= 8;
+        if (dx < 0.8f * inner) ((AtBatState *)playState)->contactBits |= 4;
+        else if (dx < 0.6f * inner) ((AtBatState *)playState)->contactBits |= 8;
     }
-    if (!playState->fakeBunt && !Match_IsBattingDrill()) {
+    if (!((AtBatState *)playState)->fakeBunt && !Match_IsBattingDrill()) {
         if (dx < inner && dy < 0.0f && !Match_IsSuccessMode()) {
-            playState->contactBits |= 0x40;
+            ((AtBatState *)playState)->contactBits |= 0x40;
         } else if (!extra || timing <= late) {
-            playState->brokenBat = Bat_RollBreak(dx);
+            ((AtBatState *)playState)->brokenBat = Bat_RollBreak(dx);
             if (Match_IsLifeMode()) OwnPlayer_NoteBrokenBat();
         }
     }
-    if (gameState->swingHelp == 1 && (u32)(kind - 1) <= 1) {
+    if (((MatchState *)gameState)->swingHelp == 1 && (u32)(kind - 1) <= 1) {
         f32 scale = 2.25f;
         scale = 5.0625f;
         if (kind == 1) scale = 7.5625f;
@@ -2026,19 +2029,19 @@ s32 Bat_ResolveSwing(void) {
     }
     nx = dx / width;
     ny = dy / 1.5f;
-    playState->cursorOnBall = 0;
-    playState->contactQuality = 0;
+    ((AtBatState *)playState)->cursorOnBall = 0;
+    ((AtBatState *)playState)->contactQuality = 0;
     impact = dx * dx + dy * dy;
     powerHit = 0;
     normalHit = 0;
     centered = 0;
     if (kind == 1) {
-        if (gameState->swingHelp == 1) {
+        if (((MatchState *)gameState)->swingHelp == 1) {
             powerHit = 2;
         } else if (impact < radius2 / 7.5625f) {
-            playState->cursorOnBall = 1;
+            ((AtBatState *)playState)->cursorOnBall = 1;
             powerHit = 1;
-            if (record) Math_CountDown(history + playState->x37863);
+            if (record) Math_CountDown(history + ((AtBatState *)playState)->unk37863);
             threshold = 0.04f;
             if (Trait_IsPowerHitterActive()) threshold += 0.01f;
             if (Trait_IsGrandSlamActive()) threshold += 0.01f;
@@ -2049,36 +2052,36 @@ s32 Bat_ResolveSwing(void) {
             else if (Trait_IsRainActive(0)) threshold -= 0.005f;
             if (Trait_IsHotZone((u8)zone, 1)) threshold += 0.01f;
             else if (Trait_IsHotZone((u8)zone, 0)) threshold -= 0.01f;
-            if (!gameState->swingHelp && impact < threshold) {
+            if (!((MatchState *)gameState)->swingHelp && impact < threshold) {
                 powerHit = 2;
-                if (record) Math_CountDown(history + playState->x37863);
+                if (record) Math_CountDown(history + ((AtBatState *)playState)->unk37863);
             }
         } else if (record) {
-            Stats_AddOne(history + playState->x37863);
+            Stats_AddOne(history + ((AtBatState *)playState)->unk37863);
         }
-        playState->contactQuality = powerHit;
+        ((AtBatState *)playState)->contactQuality = powerHit;
     } else if (kind == 2) {
-        if (gameState->swingHelp == 1) {
+        if (((MatchState *)gameState)->swingHelp == 1) {
             normalHit = 2;
         } else if (impact < radius2 / 5.0625f) {
-            playState->cursorOnBall = 1;
+            ((AtBatState *)playState)->cursorOnBall = 1;
             normalHit = 1;
-            if (record) Math_CountDown(history + playState->x37863);
-            if (!gameState->swingHelp && impact < 0.02f) {
+            if (record) Math_CountDown(history + ((AtBatState *)playState)->unk37863);
+            if (!((MatchState *)gameState)->swingHelp && impact < 0.02f) {
                 normalHit = 2;
-                if (record) Math_CountDown(history + playState->x37863);
+                if (record) Math_CountDown(history + ((AtBatState *)playState)->unk37863);
             }
         } else if (record) {
-            Stats_AddOne(history + playState->x37863);
+            Stats_AddOne(history + ((AtBatState *)playState)->unk37863);
         }
-        playState->contactQuality = normalHit;
+        ((AtBatState *)playState)->contactQuality = normalHit;
     }
     lift = dy / 1.5f;
-    if (!playState->powerSwing) {
+    if (!((AtBatState *)playState)->powerSwing) {
         f32 ratio = Math_GetAbsoluteFloat(dx / rx);
         lift *= 0.8f + ratio / 4.0f;
     }
-    lift += 0.1f * (-playState->velY / playState->velZ);
+    lift += 0.1f * (-((AtBatState *)playState)->velY / ((AtBatState *)playState)->velZ);
     if (kind != 3) {
         if (Trait_IsHotZone((u8)zone, 1)) tolerance = 0.095f;
         else if (Trait_IsHotZone((u8)zone, 0)) tolerance = 0.065f;
@@ -2092,7 +2095,7 @@ s32 Bat_ResolveSwing(void) {
         if (kind == 2 && Math_GetAbsoluteFloat(lift) <= tolerance) centered = 1;
         if (normalHit) {
             if (Math_GetAbsoluteFloat(lift) > 0.6f) {
-                playState->cursorOnBall = 0;
+                ((AtBatState *)playState)->cursorOnBall = 0;
                 normalHit = 0;
             } else if (centered) {
                 lift = 0.28f + Rand_AroundZero(4.0f) / 100.0f;
@@ -2108,12 +2111,12 @@ s32 Bat_ResolveSwing(void) {
         }
         if (!normalHit && !centered && lift > 0.0f) {
             if (Trait_IsContactHitterActive() || Trait_IsRefinedActive()) lift *= 0.85f;
-            else if (playState->fakeBunt) lift *= 0.85f;
+            else if (((AtBatState *)playState)->fakeBunt) lift *= 0.85f;
         }
         if (kind == 1) {
             if (lift < 0.0f) {
                 lift *= 0.8f;
-                lift += 0.02f * Player_GetTrajectory(gameState->batter);
+                lift += 0.02f * Player_GetTrajectory(((MatchState *)gameState)->batter.who);
             } else if (!powerHit) {
                 lift *= 1.05f;
             }
@@ -2130,7 +2133,7 @@ s32 Bat_ResolveSwing(void) {
     speed = 5.5f;
     if (Match_IsHomeRunMode()) speed += 1.5f;
     else {
-        p = (u8 *)gAtBat[0] + 0x30000;
+        p = &((AtBatState *)gAtBat[0])->pitches[1][33].tally[1].byPlace[4][3][1];
         speed += Pitch_GetHitSpeedBonus(p[0x7711], (p + p[0x7710])[0x76E0]) / 20.0f;
     }
     p = (u8 *)gAtBat[0];
@@ -2149,42 +2152,42 @@ s32 Bat_ResolveSwing(void) {
         power += 15.0f;
         power += 0.9f * *(u16 *)(p + 0x3768C);
     }
-    if (gameState->swingHelp == 1) power -= 2.0f;
-    else if (gameState->swingHelp == 2) power -= 1.0f + (s8)gameState->swingHelpLevel;
+    if (((MatchState *)gameState)->swingHelp == 1) power -= 2.0f;
+    else if (((MatchState *)gameState)->swingHelp == 2) power -= 1.0f + (s8)((MatchState *)gameState)->swingHelpLevel;
     power += Rand_Range(20);
-    if (Player_GetHeavyBallTrait((void *)gameState->pitcher) > 0) power -= 10.0f;
-    else if (Player_GetHeavyBallTrait((void *)gameState->pitcher) < 0 && !(playState->pitchFlags & 0x20)) power += 10.0f;
-    else if (Player_GetMainPosition(gameState->pitcher) != 1) power += 10.0f;
+    if (Player_GetHeavyBallTrait((void *)((MatchState *)gameState)->fielder[0].who) > 0) power -= 10.0f;
+    else if (Player_GetHeavyBallTrait((void *)((MatchState *)gameState)->fielder[0].who) < 0 && !(((AtBatState *)playState)->pitchFlags & 0x20)) power += 10.0f;
+    else if (Player_GetMainPosition(((MatchState *)gameState)->fielder[0].who) != 1) power += 10.0f;
     else if (Trait_IsBattlerActive()) power -= 3.0f;
-    if (Player_GetSafePitchTrait((void *)gameState->pitcher) < 0) power += 5.0f;
-    if (playState->x37731) power += 15.0f;
+    if (Player_GetSafePitchTrait((void *)((MatchState *)gameState)->fielder[0].who) < 0) power += 5.0f;
+    if (((AtBatState *)playState)->naturalCut) power += 15.0f;
     if (Trait_IsHotZone((u8)zone, 1)) power += 5.0f;
     else if (Trait_IsHotZone((u8)zone, 0)) power += -5.0f;
     if (Trait_IsTimeOfDayActive(1)) power += 4.0f;
     else if (Trait_IsTimeOfDayActive(0)) power += -4.0f;
     if (Trait_IsRainActive(1)) power += 4.0f;
     else if (Trait_IsRainActive(0)) power += -4.0f;
-    if (fn_1_762E0(gameState->batter) == 9) power += 30.0f;
-    if (fn_1_762E0(gameState->pitcher) == 2) power -= 10.0f;
-    if (!playState->fakeBunt && !Match_IsHomeRunMode() && !SuccessMatch_IsSpecialNow()) {
-        f32 d = Math_Sqrt(Math_Square(playState->cursorMoveX) + Math_Square(playState->cursorMoveY));
-        if (playState->cursorOnBall) {
-            s32 fast = playState->pitchKind == 1;
+    if (fn_1_762E0(((MatchState *)gameState)->batter.who) == 9) power += 30.0f;
+    if (fn_1_762E0(((MatchState *)gameState)->fielder[0].who) == 2) power -= 10.0f;
+    if (!((AtBatState *)playState)->fakeBunt && !Match_IsHomeRunMode() && !SuccessMatch_IsSpecialNow()) {
+        f32 d = Math_Sqrt(Math_Square(((AtBatState *)playState)->cursorMoveX) + Math_Square(((AtBatState *)playState)->cursorMoveY));
+        if (((AtBatState *)playState)->cursorOnBall) {
+            s32 fast = ((AtBatState *)playState)->pitchKind == 1;
             s32 bonus;
             if (d < 1.0f) {
-                playState->cursorColor = 1;
+                ((AtBatState *)playState)->cursorColor = 1;
                 if (AtBatScene_Get()) Bat_SetCursorColor(AtBatScene_Get(), 1);
                 bonus = 10;
                 if (fast) bonus = 6;
                 power += bonus;
             } else if (d < 2.0f) {
-                playState->cursorColor = 2;
+                ((AtBatState *)playState)->cursorColor = 2;
                 if (AtBatScene_Get()) Bat_SetCursorColor(AtBatScene_Get(), 2);
                 bonus = 7;
                 if (fast) bonus = 4;
                 power += bonus;
             } else if (d < 3.0f) {
-                playState->cursorColor = 3;
+                ((AtBatState *)playState)->cursorColor = 3;
                 if (AtBatScene_Get()) Bat_SetCursorColor(AtBatScene_Get(), 3);
                 bonus = 4;
                 if (fast) bonus = 2;
@@ -2192,7 +2195,7 @@ s32 Bat_ResolveSwing(void) {
             }
         }
     }
-    if ((u32)(playState->cursorColor - 1) > 2) Bat_NoteCursorColor(0);
+    if ((u32)(((AtBatState *)playState)->cursorColor - 1) > 2) Bat_NoteCursorColor(0);
     power *= 0.0185f;
     if (Trait_IsSprayHitterActive() && timing > 0) {
         timingScale = timingTable_46884[offset + 2][timing + 9];
@@ -2240,7 +2243,7 @@ s32 Bat_ResolveSwing(void) {
         else if (normalHit != 1 && !Trait_IsContactHitterActive() && !Trait_IsRefinedActive()) {
             factor -= 0.1f + 0.3f * Math_GetAbsoluteFloat(dx / rx);
         }
-        if (playState->fakeBunt) factor -= 0.1f * Math_GetAbsoluteFloat(dx / rx);
+        if (((AtBatState *)playState)->fakeBunt) factor -= 0.1f * Math_GetAbsoluteFloat(dx / rx);
         if (nx > 0.0f) factor *= 0.95f + 0.050000012f * (1.0f - nx);
         else factor *= 0.92f + 0.07999998f * (1.0f + nx);
         factor *= 0.95f + 0.050000012f * (1.0f - Math_GetAbsoluteFloat(ny));
@@ -2261,7 +2264,7 @@ s32 Bat_ResolveSwing(void) {
     else if (Trait_CalcRunSupport() < 0) speed *= 0.95f;
     if (Trait_IsLostWinActive()) speed *= 1.02f;
     if (!Pitch_IsTakenStrike()) {
-        if (playState->fakeBunt) speed *= 0.95f;
+        if (((AtBatState *)playState)->fakeBunt) speed *= 0.95f;
         else if (Trait_IsHotZone((u8)zone, 1)) speed *= 0.9f;
         else if (Trait_IsHotZone((u8)zone, 0)) speed *= 0.8f;
         else if (Trait_IsTimeOfDayActive(1)) speed *= 0.9f;
@@ -2318,37 +2321,37 @@ s32 Bat_ResolveSwing(void) {
         }
     }
     if (speed > 19.5f) speed = 19.5f;
-    playState->hitFlags = playState->powerSwing ? 8 : 0;
+    ((AtBatState *)playState)->hitFlags = ((AtBatState *)playState)->powerSwing ? 8 : 0;
     if (kind == 1) {
         if (powerHit == 2) {
-            playState->brokenBat = 0;
-            playState->hitFlags |= 1;
+            ((AtBatState *)playState)->brokenBat = 0;
+            ((AtBatState *)playState)->hitFlags |= 1;
             Input_StartSwingRumble(fn_1_17C268(), 1.0f, 6.0f);
         } else if (powerHit == 1) {
-            playState->hitFlags |= 2;
+            ((AtBatState *)playState)->hitFlags |= 2;
             Input_StartSwingRumble(fn_1_17C268(), 0.8f, 6.0f);
         } else {
-            playState->hitFlags |= 4;
+            ((AtBatState *)playState)->hitFlags |= 4;
         }
     } else if (kind == 2) {
         if (normalHit == 2) {
-            playState->brokenBat = 0;
-            playState->hitFlags |= 1;
+            ((AtBatState *)playState)->brokenBat = 0;
+            ((AtBatState *)playState)->hitFlags |= 1;
             Input_StartSwingRumble(fn_1_17C268(), 1.0f, 6.0f);
         } else if (normalHit == 1) {
-            playState->hitFlags |= 2;
+            ((AtBatState *)playState)->hitFlags |= 2;
             Input_StartSwingRumble(fn_1_17C268(), 0.8f, 6.0f);
         } else {
-            playState->hitFlags |= 4;
+            ((AtBatState *)playState)->hitFlags |= 4;
         }
     } else {
-        playState->hitFlags |= 4;
+        ((AtBatState *)playState)->hitFlags |= 4;
     }
-    if (playState->brokenBat) {
+    if (((AtBatState *)playState)->brokenBat) {
         Bat_ShowBreakMark();
         Input_StartSwingRumble(fn_1_17C268(), 1.0f, 10.0f);
         speed *= 0.8f;
-        if (playState->brokenBat == 2) Sound_PlayForBatter(0x204D);
+        if (((AtBatState *)playState)->brokenBat == 2) Sound_PlayForBatter(0x204D);
         else Sound_PlayForBatter(0x204E);
     } else if (angle >= 90.0f || angle <= -90.0f || (extra && timing > late)) {
         Sound_PlayBatHit(0);
@@ -2359,7 +2362,7 @@ s32 Bat_ResolveSwing(void) {
     } else {
         Sound_PlayBatHit(1);
     }
-    if (playState->powerSwing && kind != 1) {
+    if (((AtBatState *)playState)->powerSwing && kind != 1) {
         Bat_SteerToFielders(&speed, &angle, &direction, 0.2f);
     } else {
         s32 mode = Bat_RollCatchUpHelp();
@@ -2376,20 +2379,20 @@ s32 Bat_ResolveSwing(void) {
         if ((kind == 1 && powerHit != 2) || (kind != 1 && normalHit != 2 && !centered)) {
             p[0x37652] = 1;
             if (dx < 0.4f * radius && dx > 0.6f * radius && !Match_IsBattingDrill()) {
-                playState->foulTip = 3;
+                ((AtBatState *)playState)->foulTip = 3;
                 angle = Rand_Range(5);
             }
         } else {
             p[0x37652] = 2;
         }
-        playState->contactQuality = 0;
+        ((AtBatState *)playState)->contactQuality = 0;
         powerHit = 0;
         normalHit = 0;
-        playState->hitFlags &= ~1U;
-        playState->hitFlags = playState->hitFlags & ~(1 << 1);
-        playState->hitFlags |= 4;
-        playState->cursorOnBall = 0;
-        if (playState->foulTip == 2) {
+        ((AtBatState *)playState)->hitFlags &= ~1U;
+        ((AtBatState *)playState)->hitFlags = ((AtBatState *)playState)->hitFlags & ~(1 << 1);
+        ((AtBatState *)playState)->hitFlags |= 4;
+        ((AtBatState *)playState)->cursorOnBall = 0;
+        if (((AtBatState *)playState)->foulTip == 2) {
             direction = side * (Rand_Range(5) + 89);
         } else if (kind == 1) {
             direction = halfTurn_46658[0] - 30.0f * (dx / radius);
@@ -2397,29 +2400,29 @@ s32 Bat_ResolveSwing(void) {
             direction = dx > 0.0f ? halfTurn_46658[0] - 40.0f * (dx / (2.0f * radius))
                                   : halfTurn_46658[0] - 40.0f * (dx / (3.0f * radius));
         }
-        if (playState->foulTip == 3) direction = halfTurn_46658[0];
-        playState->velY = speed * Math_SinDegrees(angle);
+        if (((AtBatState *)playState)->foulTip == 3) direction = halfTurn_46658[0];
+        ((AtBatState *)playState)->velY = speed * Math_SinDegrees(angle);
         speed *= Math_CosDegrees(angle);
-        playState->velX = speed * Math_SinDegrees(direction);
-        playState->velZ = -1.0f * speed * Math_CosDegrees(direction);
+        ((AtBatState *)playState)->velX = speed * Math_SinDegrees(direction);
+        ((AtBatState *)playState)->velZ = -1.0f * speed * Math_CosDegrees(direction);
     } else if ((s8)Bat_CheckFoulOffBody()) {
-        f32 target = gameState->leftBatter == 0 ? -11.6875f : 11.6875f;
-        target = target / 0.5139f - playState->pitchX;
-        playState->velX = target / 4.0f;
-        playState->velY = -1.0f * (playState->pitchY / 4.0f);
-        playState->velZ = 0.0f;
+        f32 target = ((MatchState *)gameState)->leftBatter == 0 ? -11.6875f : 11.6875f;
+        target = target / 0.5139f - ((AtBatState *)playState)->pitchX;
+        ((AtBatState *)playState)->velX = target / 4.0f;
+        ((AtBatState *)playState)->velY = -1.0f * (((AtBatState *)playState)->pitchY / 4.0f);
+        ((AtBatState *)playState)->velZ = 0.0f;
     } else {
-        playState->velY = speed * Math_SinDegrees(angle);
+        ((AtBatState *)playState)->velY = speed * Math_SinDegrees(angle);
         speed *= Math_CosDegrees(angle);
-        playState->velX = speed * Math_SinDegrees(direction);
-        playState->velZ = -1.0f * speed * Math_CosDegrees(direction);
+        ((AtBatState *)playState)->velX = speed * Math_SinDegrees(direction);
+        ((AtBatState *)playState)->velZ = -1.0f * speed * Math_CosDegrees(direction);
     }
-    if (playState->brokenBat) {
-        f32 amount = 0.6f + 0.2f * Player_GetPower(gameState->batter) / 255.0f;
-        if (playState->brokenBat == 1) {
+    if (((AtBatState *)playState)->brokenBat) {
+        f32 amount = 0.6f + 0.2f * Player_GetPower(((MatchState *)gameState)->batter.who) / 255.0f;
+        if (((AtBatState *)playState)->brokenBat == 1) {
             f32 spin;
             s32 strength, sign;
-            if (!gameState->leftBatter) {
+            if (!((MatchState *)gameState)->leftBatter) {
                 if (direction > 35.0f) spin = -1.0f * (battedSpin_46A00[0] + Rand_AroundZero(5.0f));
                 else if (direction > 0.0f) spin = -1.0f * (battedSpin_46A00[1] + Rand_AroundZero(5.0f));
                 else if (direction < -35.0f) spin = -1.0f * (battedSpin_46A00[3] + Rand_AroundZero(5.0f));
@@ -2430,29 +2433,29 @@ s32 Bat_ResolveSwing(void) {
                 else if (direction > -35.0f) spin = battedSpin_46A00[3] + Rand_AroundZero(5.0f);
                 else spin = battedSpin_46A00[2] + Rand_AroundZero(5.0f);
             }
-            strength = 20 + 50 * Player_GetPower(gameState->batter) / 255;
-            if (gameState->leftBatter != 0) sign = -1;
+            strength = 20 + 50 * Player_GetPower(((MatchState *)gameState)->batter.who) / 255;
+            if (((MatchState *)gameState)->leftBatter != 0) sign = -1;
             else sign = 1;
-            playState->x37C3C = strength * sign;
+            ((AtBatState *)playState)->looseBatTurn = strength * sign;
             amount *= 10.26739f;
-            playState->x37C1C = amount * Math_SinDegrees(spin);
-            playState->x37C28 = 0.0f;
-            playState->x37C34 = -1.0f * amount;
-            playState->x37C20 = playState->x37C18 = playState->cursorX;
-            playState->x37C2C = playState->x37C24 = playState->cursorY;
-            playState->x37C38 = playState->x37C30 = playState->x37670;
+            ((AtBatState *)playState)->looseBatVx = amount * Math_SinDegrees(spin);
+            ((AtBatState *)playState)->looseBatVy = 0.0f;
+            ((AtBatState *)playState)->looseBatVz = -1.0f * amount;
+            ((AtBatState *)playState)->unk37C20 = ((AtBatState *)playState)->looseBatX = ((AtBatState *)playState)->cursorX;
+            ((AtBatState *)playState)->unk37C2C = ((AtBatState *)playState)->looseBatY = ((AtBatState *)playState)->cursorY;
+            ((AtBatState *)playState)->unk37C38 = ((AtBatState *)playState)->looseBatZ = ((AtBatState *)playState)->cursorZ;
         }
         Batter_ReleaseBat();
     }
-    playState->accX = 0.0f;
-    playState->accY = -0.047229998f;
-    playState->accZ = 0.0f;
+    ((AtBatState *)playState)->accX = 0.0f;
+    ((AtBatState *)playState)->accY = -0.047229998f;
+    ((AtBatState *)playState)->accZ = 0.0f;
     Bat_SetHitAngles(direction, angle);
     Ball_KeepStart();
-    playState->hitSpeed = speed;
+    ((AtBatState *)playState)->hitSpeed = speed;
     HitForecast_PredictLanding();
     HitForecast_Resolve();
-    if (playState->fakeBunt == 2) {
+    if (((AtBatState *)playState)->fakeBunt == 2) {
         AtBat_NotifyBatter((void *)30);
         return 1;
     }
@@ -2482,15 +2485,15 @@ s32 Bat_ResolveContact(void) {
     s32 hit = 0;
     s32 state;
     s32 side;
-    playState->x3768E = 0;
-    playState->contactQuality = 0;
-    state = playState->batterState;
+    ((AtBatState *)playState)->unk3768E = 0;
+    ((AtBatState *)playState)->contactQuality = 0;
+    state = ((AtBatState *)playState)->batterState;
     switch (state) {
     case 1:
     case 2:
     case 15:
     case 16:
-        gameState->play = 0;
+        ((MatchState *)gameState)->play = 0;
         hit = Bat_ResolveSwing();
         if (AtBatScene_Get()) {
             Bat_RefreshCursor(AtBatScene_Get());
@@ -2498,21 +2501,21 @@ s32 Bat_ResolveContact(void) {
         Bat_RefreshAim();
         break;
     case 8:
-        gameState->play = 4;
+        ((MatchState *)gameState)->play = 4;
         hit = Bat_ResolveBunt();
-        if ((u8)hit && playState->buntKind == 4) {
-            playState->runDelay = 1;
-        } else if ((u8)hit && playState->buntKind == 3) {
-            playState->runDelay = 3;
-        } else if (playState->buntKind == 3 && playState->dragStarted == 0) {
-            playState->runDelay = 5;
-            playState->dragStarted = 1;
+        if ((u8)hit && ((AtBatState *)playState)->buntKind == 4) {
+            ((AtBatState *)playState)->runDelay = 1;
+        } else if ((u8)hit && ((AtBatState *)playState)->buntKind == 3) {
+            ((AtBatState *)playState)->runDelay = 3;
+        } else if (((AtBatState *)playState)->buntKind == 3 && ((AtBatState *)playState)->dragStarted == 0) {
+            ((AtBatState *)playState)->runDelay = 5;
+            ((AtBatState *)playState)->dragStarted = 1;
         }
         break;
     }
-    side = gameState->bottom ^ gameState->x3;
+    side = ((MatchState *)gameState)->bottom ^ ((MatchState *)gameState)->firstTeamHome;
     if (*(gGameState + side + 0x2B8) == 0) {
-        if (playState->powerSwing != 0) {
+        if (((AtBatState *)playState)->powerSwing != 0) {
             RemoteShake_CountStrong(RemoteShake_Get(), side, 0);
         } else {
             RemoteShake_CountWeak(RemoteShake_Get(), side, 0);
@@ -2523,30 +2526,30 @@ s32 Bat_ResolveContact(void) {
 
 /* Contact of a bunt: where the ball meets the bat gives its angle, direction and speed. */
 s32 Bat_ResolveBunt(void) {
-    s8 skill = Player_GetBuntTrait(gameState->batter);
-    f32 dx = playState->ballX;
+    s8 skill = Player_GetBuntTrait(((MatchState *)gameState)->batter.who);
+    f32 dx = ((AtBatState *)playState)->ballX;
     f32 dy;
     f32 turn, speed, lift, halfWidth, height, spread;
-    if (playState->cursorY > 10.26739f && playState->buntKind != 3) {
-        dy = playState->ballY - (playState->cursorY + 0.16f * (playState->cursorY - 10.26739f));
+    if (((AtBatState *)playState)->cursorY > 10.26739f && ((AtBatState *)playState)->buntKind != 3) {
+        dy = ((AtBatState *)playState)->ballY - (((AtBatState *)playState)->cursorY + 0.16f * (((AtBatState *)playState)->cursorY - 10.26739f));
     } else {
-        dy = playState->ballY - playState->cursorY;
+        dy = ((AtBatState *)playState)->ballY - ((AtBatState *)playState)->cursorY;
     }
-    if (playState->buntKind == 3) {
-        if (gameState->leftBatter != 0) {
-            if (playState->buntAngle > 0) {
-                dx -= playState->buntAngle / 10.0f;
+    if (((AtBatState *)playState)->buntKind == 3) {
+        if (((MatchState *)gameState)->leftBatter != 0) {
+            if (((AtBatState *)playState)->buntAngle > 0) {
+                dx -= ((AtBatState *)playState)->buntAngle / 10.0f;
             }
-        } else if (playState->buntAngle < 0) {
-            dx -= playState->buntAngle / 10.0f;
+        } else if (((AtBatState *)playState)->buntAngle < 0) {
+            dx -= ((AtBatState *)playState)->buntAngle / 10.0f;
         }
     }
     halfWidth = 1.4f;
     height = 3.0f;
-    if (playState->buntKind == 3) {
+    if (((AtBatState *)playState)->buntKind == 3) {
         halfWidth *= 0.9f;
         height *= 0.9f;
-    } else if (playState->buntKind == 4 || playState->buntKind == 5) {
+    } else if (((AtBatState *)playState)->buntKind == 4 || ((AtBatState *)playState)->buntKind == 5) {
         halfWidth *= 0.95f;
         height *= 0.95f;
     }
@@ -2571,24 +2574,24 @@ s32 Bat_ResolveBunt(void) {
         } else {
             lift = 50.0f * dy / height - Rand_Range(10);
         }
-        if (playState->powerSwing != 0) {
-            playState->hitFlags = 8;
+        if (((AtBatState *)playState)->powerSwing != 0) {
+            ((AtBatState *)playState)->hitFlags = 8;
         } else {
-            playState->hitFlags = 0;
+            ((AtBatState *)playState)->hitFlags = 0;
         }
         if (dy > 0.0f) {
             if (dy > height / 8.0f) {
-                playState->hitFlags |= 4;
+                ((AtBatState *)playState)->hitFlags |= 4;
             } else {
-                playState->hitFlags |= 2;
+                ((AtBatState *)playState)->hitFlags |= 2;
             }
             if (skill == 0) {
                 lift += 15.0f;
             }
         } else if (dy < -1.0f * height / 4.0f) {
-            playState->hitFlags |= 4;
+            ((AtBatState *)playState)->hitFlags |= 4;
         } else {
-            playState->hitFlags |= 2;
+            ((AtBatState *)playState)->hitFlags |= 2;
         }
         if (skill == 2) {
             speed = 2.0f + 0.02f * playState->velZ;
@@ -2599,7 +2602,7 @@ s32 Bat_ResolveBunt(void) {
         }
         if (playState->buntKind == 1) {
             speed *= 0.8f;
-        } else if (playState->buntKind == 4) {
+        } else if (((AtBatState *)playState)->buntKind == 4) {
             f32 push;
             if (lift < 0.0f) {
                 push = 7.0f;
@@ -2616,14 +2619,14 @@ s32 Bat_ResolveBunt(void) {
         if (playState->buntKind == 3 && skill != 2 && dy > height / 8.0f) {
             speed *= 1.0f + (dy - height / 8.0f) / 10.0f;
         }
-        turn = Bat_AddPitchPull(playState->buntAngle);
-        spread = Rand_Range((s32)(30.0f - 1.5f * playState->reachNormal));
+        turn = Bat_AddPitchPull(((AtBatState *)playState)->buntAngle);
+        spread = Rand_Range((s32)(30.0f - 1.5f * ((AtBatState *)playState)->reachNormal));
         if (spread > 16.0f) {
             spread = 16.0f;
         }
-        if (playState->buntKind == 1) {
+        if (((AtBatState *)playState)->buntKind == 1) {
             spread /= 1.5f;
-        } else if (playState->buntKind == 5 || playState->buntKind == 2) {
+        } else if (((AtBatState *)playState)->buntKind == 5 || ((AtBatState *)playState)->buntKind == 2) {
             spread /= 1.2f;
         }
         if (skill == 2) {
@@ -2631,31 +2634,31 @@ s32 Bat_ResolveBunt(void) {
         } else if (skill == 1) {
             spread /= 1.5f;
         }
-        if (playState->buntAngle < 0.0f) {
+        if (((AtBatState *)playState)->buntAngle < 0.0f) {
             turn -= spread;
         } else {
             turn += spread;
         }
-        playState->velX = speed * Math_SinDegrees(turn);
+        ((AtBatState *)playState)->velX = speed * Math_SinDegrees(turn);
         speed *= Math_CosDegrees(turn);
         if (lift > 40.0f) {
             lift += Rand_Range(60);
         } else if (lift < -25.0f) {
             lift -= Rand_Range(60);
         }
-        playState->velZ = -1.0f * speed * Math_CosDegrees(lift);
-        playState->velY = speed * Math_SinDegrees(lift);
-        playState->accX = 0.0f;
-        playState->accY = -0.047229998f;
-        playState->accZ = 0.0f;
+        ((AtBatState *)playState)->velZ = -1.0f * speed * Math_CosDegrees(lift);
+        ((AtBatState *)playState)->velY = speed * Math_SinDegrees(lift);
+        ((AtBatState *)playState)->accX = 0.0f;
+        ((AtBatState *)playState)->accY = -0.047229998f;
+        ((AtBatState *)playState)->accZ = 0.0f;
         Bat_SetHitAngles(turn, lift);
-        if ((u8)Player_GetBatType(gameState->batter) <= 6 || (u8)Player_GetBatType(gameState->batter) >= 11) {
+        if ((u8)Player_GetBatType(((MatchState *)gameState)->batter.who) <= 6 || (u8)Player_GetBatType(((MatchState *)gameState)->batter.who) >= 11) {
             Sound_PlayForBatter(0x2012);
         } else {
             Sound_PlayForBatter(0x2013);
         }
         Ball_KeepStart();
-        playState->hitSpeed = speed;
+        ((AtBatState *)playState)->hitSpeed = speed;
         HitForecast_PredictLanding();
         HitForecast_Resolve();
         return 1;
@@ -2666,32 +2669,32 @@ s32 Bat_ResolveBunt(void) {
 /* Clears the marks of the plate appearance and copies who is pitching. */
 void AtBat_ClearPitchList(void) {
     s32 i, j;
-    playState->count = 0;
+    ((AtBatState *)playState)->pitchCount = 0;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 5; j++) {
             playState->history[i][j] = 0xFF;
         }
     }
-    playState->x37CD1 = 0;
-    playState->lastPitcherPlayer = gameState->pitcherPlayer;
+    ((AtBatState *)playState)->charge[0].unearned = 0;
+    ((AtBatState *)playState)->charge[0].pitcher = ((MatchState *)gameState)->fielder[0].player;
     SuccessMatch_MarkOwnCharge(playState->lastPitcherRecord, 1);
-    *(s32 *)playState->lastPitcherRecord = gameState->pitcherRecord;
+    *(s32 *)&((AtBatState *)playState)->charge[0].pitching = (s32)((MatchState *)gameState)->fielder[0].pitching;
 }
 
 /* Moving the cursor costs concentration, which recovers with the batter's rating. */
 void Bat_UpdateCalm(void) {
-    f32 moved = Math_GetDistance(playState->lastCursorX, playState->lastCursorY, playState->cursorX, playState->cursorY);
+    f32 moved = Math_GetDistance(((AtBatState *)playState)->lastCursorX, ((AtBatState *)playState)->lastCursorY, ((AtBatState *)playState)->cursorX, ((AtBatState *)playState)->cursorY);
     if (moved < 0.0f) {
         moved *= -1.0f;
     }
-    playState->calm -= 100.0f * (moved / 8.0f);
-    playState->calm += Player_GetContact(gameState->batter);
-    playState->calm = Math_ClampFloat(0.0f, playState->calm, 100.0f);
+    ((AtBatState *)playState)->calm -= 100.0f * (moved / 8.0f);
+    ((AtBatState *)playState)->calm += Player_GetContact(((MatchState *)gameState)->batter.who);
+    ((AtBatState *)playState)->calm = Math_ClampFloat(0.0f, ((AtBatState *)playState)->calm, 100.0f);
 }
 
 /* Changes between a normal and a power swing. */
 void Bat_TogglePowerSwing(void) {
-    ((u8 *)gAtBat[0])[0x3767C] ^= 1;
+    ((AtBatState *)gAtBat[0])->powerSwing ^= 1;
 }
 
 #pragma dont_inline on
@@ -2699,11 +2702,11 @@ void Bat_TogglePowerSwing(void) {
 const u8 batBreakRate_46B5C[13] = { 0, 105, 104, 103, 102, 101, 100 };
 /* Rolls whether the bat breaks or cracks. */
 s32 Bat_RollBreak(f32 where) {
-    u8 *batter = gameState->batter;
-    u8 *pitcher = gameState->pitcher;
+    u8 *batter = ((MatchState *)gameState)->batter.who;
+    u8 *pitcher = ((MatchState *)gameState)->fielder[0].who;
     u32 bat = (u8)Player_GetBatType(batter);
     f32 chance = 0.001f;
-    chance += 2e-6f * (playState->speed - 80.0f) * (playState->speed - 80.0f);
+    chance += 2e-6f * (((AtBatState *)playState)->speed - 80.0f) * (((AtBatState *)playState)->speed - 80.0f);
     chance += 0.005f * Player_GetHeavyBallTrait((void *)pitcher);
     chance += -0.0005f * Player_GetContact(batter);
     if (Match_GetFieldingLead() < -4) {

@@ -1,5 +1,6 @@
 /* SeasonShopRow and SeasonShopItem. Code from 0x6C5A78 to 0x6C5E1C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
@@ -108,7 +109,8 @@ extern "C" void Window_AddText(void *, s32, void *, s32, void *);
 #pragma cplusplus reset
 
 typedef struct SeasonShopRow {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ u8 objDC[0x4];
     /* 00E0 */ u8 objE0[0x4];
     /* 00E4 */ u8 objE4[0x4];
@@ -120,7 +122,7 @@ extern void NumberTextHolder_Init(void *, s32);
 #pragma dont_inline on
 u8 *SeasonShopRow_Create(u8 *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1627D0);
+    ((SeasonShopRow *)arg0)->vtable = ((u8 *)lbl_1_data_1627D0);
     NodeHolder_Init(((SeasonShopRow *)arg0)->objDC, 0);
     WindowHolder_Init(((SeasonShopRow *)arg0)->objE0, 0);
     NumberTextHolder_Init(((SeasonShopRow *)arg0)->objE4, 0);
@@ -185,19 +187,19 @@ extern "C" void Window_AddText(void *arg0, s32 arg1, void *arg2, s32 arg3, void 
 extern "C" void SeasonShopRow_ShowItem(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     NumberText_SetValue(NumberTextHolder_Access(((SeasonShopRow *)arg0)->objE4), arg2, 1, 0);
     Window_ClearDrawLists(WindowHolder_Access(((SeasonShopRow *)arg0)->objE0));
-    Window_AddPicture(WindowHolder_Access(arg0 + 0xE0), FILE_season_shop, (void *)gSeasonShopItemPictures[arg1].unk_0x0,
+    Window_AddPicture(WindowHolder_Access(arg0 + OFFSET_OF(SeasonShopRow, objE0)), FILE_season_shop, (void *)gSeasonShopItemPictures[arg1].unk_0x0,
         FILE_season_shop, lbl_1_data_1627BC);
-    Window_AddPicture(WindowHolder_Access(arg0 + 0xE0), FILE_season_shop, (void *)gSeasonShopItemPictures[arg1].unk_0x4,
+    Window_AddPicture(WindowHolder_Access(arg0 + OFFSET_OF(SeasonShopRow, objE0)), FILE_season_shop, (void *)gSeasonShopItemPictures[arg1].unk_0x4,
         FILE_season_shop, s_6C5CAC_pos1);
     if (arg3 < 2) {
-        Window_AddText(WindowHolder_Access(arg0 + 0xE0), FILE_season_shop, lbl_1_data_1627A8, FILE_season_shop, lbl_1_data_1627BC);
-        Window_AddPicture(WindowHolder_Access(arg0 + 0xE0), FILE_season_shop, s_6C5CAC_titles[arg3], FILE_season_shop, s_6C5CAC_titlePos);
-        ((VObj6C *)NumberTextHolder_Access(arg0 + 0xE4))->vf10(0);
+        Window_AddText(WindowHolder_Access(arg0 + OFFSET_OF(SeasonShopRow, objE0)), FILE_season_shop, lbl_1_data_1627A8, FILE_season_shop, lbl_1_data_1627BC);
+        Window_AddPicture(WindowHolder_Access(arg0 + OFFSET_OF(SeasonShopRow, objE0)), FILE_season_shop, s_6C5CAC_titles[arg3], FILE_season_shop, s_6C5CAC_titlePos);
+        ((VObj6C *)NumberTextHolder_Access(arg0 + OFFSET_OF(SeasonShopRow, objE4)))->vf10(0);
     } else {
-        Window_AddPicture(WindowHolder_Access(arg0 + 0xE0), FILE_season_shop, s_6C5CAC_message, FILE_season_shop, s_6C5CAC_messagePos);
-        ((VObj6C *)NumberTextHolder_Access(arg0 + 0xE4))->vf10(1);
+        Window_AddPicture(WindowHolder_Access(arg0 + OFFSET_OF(SeasonShopRow, objE0)), FILE_season_shop, s_6C5CAC_message, FILE_season_shop, s_6C5CAC_messagePos);
+        ((VObj6C *)NumberTextHolder_Access(arg0 + OFFSET_OF(SeasonShopRow, objE4)))->vf10(1);
     }
-    Window_FlushBatch(WindowHolder_Access(arg0 + 0xE0));
+    Window_FlushBatch(WindowHolder_Access(arg0 + OFFSET_OF(SeasonShopRow, objE0)));
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset

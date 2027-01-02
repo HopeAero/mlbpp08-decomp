@@ -1,5 +1,6 @@
 /* LeagueRankRow, LeagueRankBoard and LeagueRankRowStore. Code from 0x3A05EC to 0x3A139C of ovl_main. */
 #include "common.h"
+#include "game/roster/block_list.h"
 #include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
@@ -724,14 +725,18 @@ static u32 platePos3A0 = 0x40001160;
 void *LeagueRankBoard_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_12B3D0);
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
+    *(s32 *)&((LeagueRankBoard *)arg0)->panel = 0;
+    *(s32 *)&((LeagueRankBoard *)arg0)->unkE0 = 0;
     LeagueRankRowList_Create(((LeagueRankBoard *)arg0)->objE4);
     return arg0;
 }
 
+typedef struct LeagueRankRowList {
+    /* 0000 */ u8 pad0[0x11C];
+    /* 011C */ u32 unk11C;
+} LeagueRankRowList;
 void *LeagueRankRowList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_12B410);
+    ((LeagueRankRowList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_12B410);
     LeagueRankRowStore_Create(arg0);
     return arg0;
 }
@@ -1002,7 +1007,7 @@ extern "C" void LeagueRankRow_SetPlace(u8 *arg0, s32 arg1) {
     Picture_Load(((void *)((LeagueRankRow *)arg0)->unkE4), FILE_league_com, frameTex3A0[arg1 - 1]);
     SeasonLayout_GetPicturePosition(v, FILE_league_main, framePos3A0);
     Pane_SetPos(((void *)((LeagueRankRow *)arg0)->unkE4), v);
-    Picture_SetPalettes(((void *)((LeagueRankRow *)arg0)->unkE0), arg0 + (arg1 - 1) * 8 + 0xF8);
+    Picture_SetPalettes(((void *)((LeagueRankRow *)arg0)->unkE0), (u8 *)&((LeagueRankRow *)arg0)->unkF8 + (arg1 - 1) * 8);
     ((LeagueRankRow *)arg0)->unkDC = arg1;
 }
 
@@ -1110,8 +1115,8 @@ int LeagueRankRowStore_AddChunk(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((LeagueRankRowStore *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((LeagueRankRowStore *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((LeagueRankRowStore *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((LeagueRankRowStore *)arg0)->obj10;
     *(void **)((char *)((LeagueRankRowStore *)arg0)->unk18 + 4) = node;
     ((LeagueRankRowStore *)arg0)->unk18 = node;
     ((LeagueRankRowStore *)arg0)->unk8 += 1;
@@ -1119,23 +1124,28 @@ int LeagueRankRowStore_AddChunk(void *arg0) {
     return 1;
 }
 
+typedef struct LeagueRankRowChunk {
+    /* 0000 */ void *vtable;
+    /* 0004 */ void *unk4;
+    /* 0008 */ s32 unk8;
+} LeagueRankRowChunk;
 extern void *lbl_1_data_12B428[];
 void LeagueRankRowChunk_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_12B428);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((LeagueRankRowChunk *)arg0)->vtable = ((u32 *)lbl_1_data_12B428);
+    ((LeagueRankRowChunk *)arg0)->unk8 = (s32)arg0;
+    *(s32 *)&((LeagueRankRowChunk *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *LeagueRankRowChunk_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Obj3A11 *obj = *(Obj3A11 **)((char *)arg0 + 4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_12B428);
+        Obj3A11 *obj = ((Obj3A11 *)((LeagueRankRowChunk *)arg0)->unk4);
+        ((LeagueRankRowChunk *)arg0)->vtable = ((u32 *)lbl_1_data_12B428);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(Obj3A11 **)((char *)arg0 + 4) = 0;
+            ((Obj3A11 *)((LeagueRankRowChunk *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

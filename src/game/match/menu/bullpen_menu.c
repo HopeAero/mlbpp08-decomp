@@ -44,29 +44,37 @@
 typedef struct BullpenMenu {
     /* 0000 */ u8 pad0[0x2B40];
     /* 2B40 */ u8 obj2B40[0x600];
-    /* 3140 */ u8 obj3140[0x100];
-    /* 3240 */ u8 obj3240[0x6C];
-    /* 32AC */ u8 obj32AC[0x6C];
-    /* 3318 */ u8 obj3318[0x6C];
+    /* 3140 */ u8 picture1[0x100];
+    /* 3240 */ u8 listCursor1[0x6C];
+    /* 32AC */ u8 listCursor2[0x6C];
+    /* 3318 */ u8 listCursor3[0x6C];
     /* 3384 */ s32 unk3384;
     /* 3388 */ void *unk3388;
     /* 338C */ void *unk338C;
     /* 3390 */ u8 unk3390;
     /* 3391 */ u8 pad3391[0xF];
-    /* 33A0 */ u8 obj33A0[0xE0];
+    /* 33A0 */ u8 bullpenListPane[0xE0];
     /* 3480 */ void *unk3480;
     /* 3484 */ void *unk3484;
-    /* 3488 */ u8 pad3488[0xCA8];
-    /* 4130 */ void *unk4130;
-    /* 4134 */ u8 pad4134[0x9C];
-    /* 41D0 */ u8 obj41D0[0xE0];
+    u8 pad3488[0xAC8];
+    /* 3F50 */ void *unk3F50[40];
+    /* 3FF0 */ void *unk3FF0[40];
+    /* 4090 */ void *unk4090[40];
+    /* 4130 */ void *at4130;
+    u8 pad4134[0xC];
+    /* 4140 */ u8 at4140[4]; /* V */
+    u8 pad4144[0x7C];
+    /* 41C0 */ f32 unk41C0;
+    /* 41C4 */ f32 unk41C4;
+    u8 pad41C8[0x8];
+    /* 41D0 */ u8 bullpenWarmupPane[0xE0];
     /* 42B0 */ void *unk42B0;
     /* 42B4 */ void *unk42B4;
     /* 42B8 */ u8 pad42B8[0x108];
     /* 43C0 */ u8 obj43C0[0x1F0];
     /* 45B0 */ void *bullpenStage;
     /* 45B4 */ u8 pad45B4[0xC];
-    /* 45C0 */ u8 obj45C0[0xE0];
+    /* 45C0 */ u8 bullpenStatsPane[0xE0];
     /* 46A0 */ void *surfBuilder;
     /* 46A4 */ u8 pad46A4[0xC];
     /* 46B0 */ u8 obj46B0[0x100];
@@ -77,7 +85,7 @@ typedef struct BullpenMenu {
     /* 489C */ void *gradeIcon489C;
     /* 48A0 */ void *gradeIcon48A0;
     /* 48A4 */ u8 pad48A4[0xC];
-    /* 48B0 */ u8 obj48B0[0x100];
+    /* 48B0 */ u8 picture2[0x100];
     /* 49B0 */ void *pitchChart;
     u8 pad49B4[0xC];
     /* 49C0 */ u8 unk49C0;
@@ -488,17 +496,17 @@ void *BullpenMenu_Create(void *arg0) {
     LineupMenu_Create(self);
     *(void **)self = ((u8 *)((s32 *)lbl_1_data_64378));
     __construct_array(((BullpenMenu *)self)->obj2B40, Picture_Create, Picture_Destroy, 0x100, 6);
-    Picture_Create(((BullpenMenu *)self)->obj3140);
-    ListCursor_Create(((BullpenMenu *)self)->obj3240);
-    ListCursor_Create(((BullpenMenu *)self)->obj32AC);
-    ListCursor_Create(((BullpenMenu *)self)->obj3318);
+    Picture_Create(((BullpenMenu *)self)->picture1);
+    ListCursor_Create(((BullpenMenu *)self)->listCursor1);
+    ListCursor_Create(((BullpenMenu *)self)->listCursor2);
+    ListCursor_Create(((BullpenMenu *)self)->listCursor3);
     self->unk3384 = 0;
     self->unk3388 = 0;
     self->unk338C = 0;
     self->unk3390 = 0;
-    BullpenListPane_Create(((BullpenMenu *)self)->obj33A0);
-    BullpenWarmupPane_Create(((BullpenMenu *)self)->obj41D0);
-    BullpenStatsPane_Create(((BullpenMenu *)self)->obj45C0);
+    BullpenListPane_Create(((BullpenMenu *)self)->bullpenListPane);
+    BullpenWarmupPane_Create(((BullpenMenu *)self)->bullpenWarmupPane);
+    BullpenStatsPane_Create(((BullpenMenu *)self)->bullpenStatsPane);
     self->unk49C0 = 0;
     self->unk49C1 = 0;
     p = ((BullpenMenu *)self)->obj49C4;
@@ -521,13 +529,13 @@ typedef struct BullpenListPane {
     /* 00E0 */ s32 unkE0;
     /* 00E4 */ s32 unkE4;
     /* 00E8 */ u8 padE8[0x8];
-    /* 00F0 */ u8 objF0[0x100];
+    /* 00F0 */ u8 picture[0x100];
     /* 01F0 */ u8 obj1F0[0xE0];
     /* 02D0 */ u8 obj2D0[0xE0];
     /* 03B0 */ u8 obj3B0[0x9E0];
     /* 0D90 */ s32 unkD90;
     /* 0D94 */ u8 padD94[0xC];
-    /* 0DA0 */ u8 objDA0[0x80];
+    /* 0DA0 */ u8 slide[0x80];
     /* 0E20 */ f32 unkE20;
     /* 0E24 */ f32 unkE24;
 } BullpenListPane;
@@ -535,11 +543,11 @@ typedef struct BullpenListPane {
 void *BullpenListPane_Create(void *arg0) {
     s32 i;
     Pane_Create(arg0);
-    Picture_Create(((BullpenListPane *)arg0)->objF0);
+    Picture_Create(((BullpenListPane *)arg0)->picture);
     Pane_Create(((BullpenListPane *)arg0)->obj1F0);
     Pane_Create(((BullpenListPane *)arg0)->obj2D0);
     __construct_array(((BullpenListPane *)arg0)->obj3B0, Picture_Create, Picture_Destroy, 0x100, 8);
-    Slide_Create(((BullpenListPane *)arg0)->objDA0);
+    Slide_Create(((BullpenListPane *)arg0)->slide);
     ((BullpenListPane *)arg0)->unkE0 = 0;
     ((BullpenListPane *)arg0)->unkE4 = 0;
     for (i = 0; i < 40; i++) {
@@ -558,7 +566,7 @@ typedef struct BullpenWarmupPane {
     /* 00E0 */ s32 unkE0;
     /* 00E4 */ s32 unkE4;
     /* 00E8 */ u8 padE8[0x8];
-    /* 00F0 */ u8 objF0[0x100];
+    /* 00F0 */ u8 picture[0x100];
     /* 01F0 */ u8 obj1F0[0xE0];
     /* 02D0 */ s32 unk2D0;
     /* 02D4 */ s32 unk2D4;
@@ -571,7 +579,7 @@ typedef struct BullpenWarmupPane {
 /* Initializes the right-hand warm-up slots pane on the bullpen screen. */
 void *BullpenWarmupPane_Create(void *arg0) {
     Pane_Create(arg0);
-    Picture_Create(((BullpenWarmupPane *)arg0)->objF0);
+    Picture_Create(((BullpenWarmupPane *)arg0)->picture);
     Pane_Create(((BullpenWarmupPane *)arg0)->obj1F0);
     Node3D_Init(((BullpenWarmupPane *)arg0)->obj2F0);
     ((BullpenWarmupPane *)arg0)->unkE0 = 0;
@@ -588,7 +596,7 @@ typedef struct BullpenStatsPane {
     /* 0000 */ u8 pad0[0xE0];
     /* 00E0 */ s32 unkE0;
     /* 00E4 */ u8 padE4[0xC];
-    /* 00F0 */ u8 objF0[0x100];
+    /* 00F0 */ u8 picture1[0x100];
     /* 01F0 */ u8 obj1F0[0xE0];
     /* 02D0 */ s32 unk2D0;
     /* 02D4 */ s32 unk2D4;
@@ -596,15 +604,15 @@ typedef struct BullpenStatsPane {
     /* 02DC */ s32 unk2DC;
     /* 02E0 */ s32 unk2E0;
     /* 02E4 */ u8 pad2E4[0xC];
-    /* 02F0 */ u8 obj2F0[0x100];
+    /* 02F0 */ u8 picture2[0x100];
     /* 03F0 */ s32 unk3F0;
 } BullpenStatsPane;
 /* Initializes the selected pitcher statistics panel on the bullpen screen. */
 void *BullpenStatsPane_Create(void *arg0) {
     Pane_Create(arg0);
-    Picture_Create(((BullpenStatsPane *)arg0)->objF0);
+    Picture_Create(((BullpenStatsPane *)arg0)->picture1);
     Pane_Create(((BullpenStatsPane *)arg0)->obj1F0);
-    Picture_Create(((BullpenStatsPane *)arg0)->obj2F0);
+    Picture_Create(((BullpenStatsPane *)arg0)->picture2);
     ((BullpenStatsPane *)arg0)->unkE0 = 0;
     ((BullpenStatsPane *)arg0)->unk2D0 = 0;
     ((BullpenStatsPane *)arg0)->unk2D4 = 0;
@@ -624,11 +632,11 @@ void BullpenRowEntry_Init(void *arg0) {
 /* Destroys the scrollable reliever list pane of the bullpen screen. */
 void *BullpenListPane_Destroy(char *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Slide_Destroy(((BullpenListPane *)arg0)->objDA0, -1);
+        Slide_Destroy(((BullpenListPane *)arg0)->slide, -1);
         __destroy_arr(((BullpenListPane *)arg0)->obj3B0, Picture_Destroy, 0x100, 8);
         Pane_Destroy(((BullpenListPane *)arg0)->obj2D0, -1);
         Pane_Destroy(((BullpenListPane *)arg0)->obj1F0, -1);
-        Picture_Destroy(((BullpenListPane *)arg0)->objF0, -1);
+        Picture_Destroy(((BullpenListPane *)arg0)->picture, -1);
         Pane_Destroy(arg0, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -640,7 +648,7 @@ u8 *BullpenWarmupPane_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         Node3D_Destroy(((BullpenWarmupPane *)arg0)->obj2F0, -1);
         Pane_Destroy(((BullpenWarmupPane *)arg0)->obj1F0, -1);
-        Picture_Destroy(((BullpenWarmupPane *)arg0)->objF0, -1);
+        Picture_Destroy(((BullpenWarmupPane *)arg0)->picture, -1);
         Pane_Destroy(arg0, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -650,9 +658,9 @@ u8 *BullpenWarmupPane_Destroy(u8 *arg0, s32 arg1) {
 /* Destroys the selected pitcher statistics panel of the bullpen screen. */
 u8 *BullpenStatsPane_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy(((BullpenStatsPane *)arg0)->obj2F0, -1);
+        Picture_Destroy(((BullpenStatsPane *)arg0)->picture2, -1);
         Pane_Destroy(((BullpenStatsPane *)arg0)->obj1F0, -1);
-        Picture_Destroy(((BullpenStatsPane *)arg0)->objF0, -1);
+        Picture_Destroy(((BullpenStatsPane *)arg0)->picture1, -1);
         Pane_Destroy(arg0, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -663,13 +671,13 @@ extern void *ListCursor_Destroy(void *, s32);
 /* Destroys the in-match bullpen warm-up screen. */
 void *BullpenMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        BullpenStatsPane_Destroy(((BullpenMenu *)arg0)->obj45C0, -1);
-        BullpenWarmupPane_Destroy(((BullpenMenu *)arg0)->obj41D0, -1);
-        BullpenListPane_Destroy((char *)arg0 + 0x33A0, -1);
-        ListCursor_Destroy(((BullpenMenu *)arg0)->obj3318, -1);
-        ListCursor_Destroy(((BullpenMenu *)arg0)->obj32AC, -1);
-        ListCursor_Destroy(((BullpenMenu *)arg0)->obj3240, -1);
-        Picture_Destroy(((BullpenMenu *)arg0)->obj3140, -1);
+        BullpenStatsPane_Destroy(((BullpenMenu *)arg0)->bullpenStatsPane, -1);
+        BullpenWarmupPane_Destroy(((BullpenMenu *)arg0)->bullpenWarmupPane, -1);
+        BullpenListPane_Destroy((char *)((BullpenMenu *)arg0)->bullpenListPane, -1);
+        ListCursor_Destroy(((BullpenMenu *)arg0)->listCursor3, -1);
+        ListCursor_Destroy(((BullpenMenu *)arg0)->listCursor2, -1);
+        ListCursor_Destroy(((BullpenMenu *)arg0)->listCursor1, -1);
+        Picture_Destroy(((BullpenMenu *)arg0)->picture1, -1);
         __destroy_arr(((BullpenMenu *)arg0)->obj2B40, Picture_Destroy, 0x100, 6);
         LineupMenu_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -720,28 +728,28 @@ typedef struct {
 /* Frees the cursors, player rows, warm-up slots, and pitcher stat widgets of the bullpen screen. */
 extern "C" void BullpenMenu_Release(u8 *self) {
     s32 i;
-    if (((D246BB8 *)((BullpenMenu *)self)->unk3388) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->unk3388); *(D246BB8 **)((u8 *)&((BullpenMenu *)self)->unk3388) = 0; }
-    if (((D246BB8 *)((BullpenMenu *)self)->unk338C) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->unk338C); *(D246BB8 **)((u8 *)&((BullpenMenu *)self)->unk338C) = 0; }
-    if (((D246BB8 *)((BullpenMenu *)self)->unk3480) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->unk3480); *(D246BB8 **)((u8 *)&((BullpenMenu *)self)->unk3480) = 0; }
-    if (((D246BB8 *)((BullpenMenu *)self)->unk3484) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->unk3484); *(D246BB8 **)((u8 *)&((BullpenMenu *)self)->unk3484) = 0; }
+    if (((D246BB8 *)((BullpenMenu *)self)->unk3388) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->unk3388); *(D246BB8 **)&((BullpenMenu *)self)->unk3388 = 0; }
+    if (((D246BB8 *)((BullpenMenu *)self)->unk338C) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->unk338C); *(D246BB8 **)&((BullpenMenu *)self)->unk338C = 0; }
+    if (((D246BB8 *)((BullpenMenu *)self)->unk3480) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->unk3480); *(D246BB8 **)&((BullpenMenu *)self)->unk3480 = 0; }
+    if (((D246BB8 *)((BullpenMenu *)self)->unk3484) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->unk3484); *(D246BB8 **)&((BullpenMenu *)self)->unk3484 = 0; }
     for (i = 0; i < 0x28; i++) {
-        if (((S246BB8 *)self)->x[i] != 0) { delete ((S246BB8 *)self)->x[i]; ((S246BB8 *)self)->x[i] = 0; }
-        if (((S246BB8 *)self)->z[i] != 0) { delete ((S246BB8 *)self)->z[i]; ((S246BB8 *)self)->z[i] = 0; }
-        if (((S246BB8 *)self)->y[i] != 0) { delete ((S246BB8 *)self)->y[i]; ((S246BB8 *)self)->y[i] = 0; }
+        if (((BullpenMenu *)self)->unk3F50[i] != 0) { delete (D246BB8 *)((BullpenMenu *)self)->unk3F50[i]; ((S246BB8 *)self)->x[i] = 0; }
+        if (((BullpenMenu *)self)->unk4090[i] != 0) { delete (D246BB8 *)((BullpenMenu *)self)->unk4090[i]; ((S246BB8 *)self)->z[i] = 0; }
+        if (((BullpenMenu *)self)->unk3FF0[i] != 0) { delete (D246BB8 *)((BullpenMenu *)self)->unk3FF0[i]; ((S246BB8 *)self)->y[i] = 0; }
     }
-    if (((D246BB8 *)((BullpenMenu *)self)->unk42B0) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->unk42B0); *(D246BB8 **)((u8 *)&((BullpenMenu *)self)->unk42B0) = 0; }
-    if (((D246BB8 *)((BullpenMenu *)self)->unk42B4) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->unk42B4); *(D246BB8 **)((u8 *)&((BullpenMenu *)self)->unk42B4) = 0; }
+    if (((D246BB8 *)((BullpenMenu *)self)->unk42B0) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->unk42B0); *(D246BB8 **)&((BullpenMenu *)self)->unk42B0 = 0; }
+    if (((D246BB8 *)((BullpenMenu *)self)->unk42B4) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->unk42B4); *(D246BB8 **)&((BullpenMenu *)self)->unk42B4 = 0; }
     for (i = 0; i < 2; i++) {
         if (((S246BB8 *)self)->m[i] != 0) { delete ((S246BB8 *)self)->m[i]; ((S246BB8 *)self)->m[i] = 0; }
         if (((S246BB8 *)self)->n[i] != 0) { delete ((S246BB8 *)self)->n[i]; ((S246BB8 *)self)->n[i] = 0; }
         if (((S246BB8 *)self)->o[i] != 0) { delete ((S246BB8 *)self)->o[i]; ((S246BB8 *)self)->o[i] = 0; }
     }
-    if (((D246BB8 *)((BullpenMenu *)self)->surfBuilder) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->surfBuilder); *(D246BB8 **)((u8 *)&((BullpenMenu *)self)->surfBuilder) = 0; }
-    if (((D246BB8 *)((BullpenMenu *)self)->playerPlate) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->playerPlate); *(D246BB8 **)((u8 *)&((BullpenMenu *)self)->playerPlate) = 0; }
-    if (((D246BB8 *)((BullpenMenu *)self)->numberText4894) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->numberText4894); *(D246BB8 **)((u8 *)&((BullpenMenu *)self)->numberText4894) = 0; }
-    if (((D246BB8 *)((BullpenMenu *)self)->numberText4898) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->numberText4898); *(D246BB8 **)((u8 *)&((BullpenMenu *)self)->numberText4898) = 0; }
-    if (((D246BB8 *)((BullpenMenu *)self)->gradeIcon489C) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->gradeIcon489C); *(D246BB8 **)((u8 *)&((BullpenMenu *)self)->gradeIcon489C) = 0; }
-    if (((D246BB8 *)((BullpenMenu *)self)->gradeIcon48A0) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->gradeIcon48A0); *(D246BB8 **)((u8 *)&((BullpenMenu *)self)->gradeIcon48A0) = 0; }
+    if (((D246BB8 *)((BullpenMenu *)self)->surfBuilder) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->surfBuilder); *(D246BB8 **)&((BullpenMenu *)self)->surfBuilder = 0; }
+    if (((D246BB8 *)((BullpenMenu *)self)->playerPlate) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->playerPlate); *(D246BB8 **)&((BullpenMenu *)self)->playerPlate = 0; }
+    if (((D246BB8 *)((BullpenMenu *)self)->numberText4894) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->numberText4894); *(D246BB8 **)&((BullpenMenu *)self)->numberText4894 = 0; }
+    if (((D246BB8 *)((BullpenMenu *)self)->numberText4898) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->numberText4898); *(D246BB8 **)&((BullpenMenu *)self)->numberText4898 = 0; }
+    if (((D246BB8 *)((BullpenMenu *)self)->gradeIcon489C) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->gradeIcon489C); *(D246BB8 **)&((BullpenMenu *)self)->gradeIcon489C = 0; }
+    if (((D246BB8 *)((BullpenMenu *)self)->gradeIcon48A0) != 0) { delete ((D246BB8 *)((BullpenMenu *)self)->gradeIcon48A0); *(D246BB8 **)&((BullpenMenu *)self)->gradeIcon48A0 = 0; }
     LineupMenu_Release(self);
 }
 
@@ -896,7 +904,7 @@ void BullpenMenu_UpdateTopButtons(void * arg_) {
     if (BullpenMenu_IsScrolling(self)) return;
     t = ((s32 (*)(s32))Input_GetSidePort)(d247414(self));
     if (((s32 (*)(s32))Input_IsAcceptPressed)(t)) {
-        if (ListCursor_GetIndex(self + 0x3240) == 5) {
+        if (ListCursor_GetIndex(((BullpenMenu *)self)->listCursor1) == 5) {
             if (BullpenMenu_HasChanges(self)) {
                 BullpenMenu_ResetChanges(self);
                 BullpenMenu_UpdateDirtyFlag(self);
@@ -914,7 +922,7 @@ void BullpenMenu_UpdateTopButtons(void * arg_) {
         }
     } else if (((s32 (*)(s32))Input_IsCancelPressed)(t)) {
         if (BullpenMenu_HasChanges(self)) {
-            if (ListCursor_GetIndex(self + 0x3240) == 5) {
+            if (ListCursor_GetIndex(((BullpenMenu *)self)->listCursor1) == 5) {
                 BullpenMenu_ResetChanges(self);
                 BullpenMenu_UpdateDirtyFlag(self);
             } else {
@@ -922,7 +930,7 @@ void BullpenMenu_UpdateTopButtons(void * arg_) {
                 a247414(self);
             }
         } else {
-            if (ListCursor_GetIndex(self + 0x3240) == 0) {
+            if (ListCursor_GetIndex(((BullpenMenu *)self)->listCursor1) == 0) {
                 if (c247414(self)) Screen_SetState(self, 7);
             } else {
                 ListCursor_SetIndex(self + 0x3240, 0);
@@ -931,35 +939,35 @@ void BullpenMenu_UpdateTopButtons(void * arg_) {
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else if (((s32 (*)(s32))Input_IsLeftPressed)(t)) {
-        if (ListCursor_MoveLeft(self + 0x3240)) {
+        if (ListCursor_MoveLeft(((BullpenMenu *)self)->listCursor1)) {
             a247414(self);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (((s32 (*)(s32))Input_IsRightPressed)(t)) {
-        if (ListCursor_MoveRight(self + 0x3240)) {
+        if (ListCursor_MoveRight(((BullpenMenu *)self)->listCursor1)) {
             a247414(self);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (((s32 (*)(s32))Input_IsUpPressed)(t)) {
-        if ((ListCursor_GetIndex(self + 0x3240) == 0 || ListCursor_GetIndex(self + 0x3240) == 1) && self[0x49C0] != 0) {
-            ListCursor_SetIndex(self + 0x32AC, ((s32 (*)(void *))ListCursor_GetCurrentColumnBottom)(self + 0x32AC));
+        if ((ListCursor_GetIndex(((BullpenMenu *)self)->listCursor1) == 0 || ListCursor_GetIndex(self + 0x3240) == 1) && ((BullpenMenu *)self)->unk49C0 != 0) {
+            ListCursor_SetIndex(((BullpenMenu *)self)->listCursor2, ((s32 (*)(void *))ListCursor_GetCurrentColumnBottom)(self + 0x32AC));
             BullpenMenu_ScrollRelieverList(self, 0);
-            *(s32 *)(self + 0x3384) = 1;
+            ((BullpenMenu *)self)->unk3384 = 1;
         } else {
-            ListCursor_SetIndex(self + 0x3318, ((s32 (*)(void *))ListCursor_GetCurrentColumnBottom)(self + 0x3318));
-            *(s32 *)(self + 0x3384) = 2;
+            ListCursor_SetIndex(((BullpenMenu *)self)->listCursor3, ((s32 (*)(void *))ListCursor_GetCurrentColumnBottom)(self + 0x3318));
+            ((BullpenMenu *)self)->unk3384 = 2;
         }
         BullpenMenu_FillStatsPanel(self);
         a247414(self);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (((s32 (*)(s32))Input_IsDownPressed)(t)) {
-        if ((ListCursor_GetIndex(self + 0x3240) == 0 || ListCursor_GetIndex(self + 0x3240) == 1) && self[0x49C0] != 0) {
-            ListCursor_SetIndex(self + 0x32AC, 1);
+        if ((ListCursor_GetIndex(((BullpenMenu *)self)->listCursor1) == 0 || ListCursor_GetIndex(self + 0x3240) == 1) && ((BullpenMenu *)self)->unk49C0 != 0) {
+            ListCursor_SetIndex(((BullpenMenu *)self)->listCursor2, 1);
             BullpenMenu_ScrollRelieverList(self, 0);
-            *(s32 *)(self + 0x3384) = 1;
+            ((BullpenMenu *)self)->unk3384 = 1;
         } else {
-            ListCursor_SetIndex(self + 0x3318, 0);
-            *(s32 *)(self + 0x3384) = 2;
+            ListCursor_SetIndex(((BullpenMenu *)self)->listCursor3, 0);
+            ((BullpenMenu *)self)->unk3384 = 2;
         }
         BullpenMenu_FillStatsPanel(self);
         a247414(self);
@@ -993,30 +1001,30 @@ void BullpenMenu_UpdateRelieverList(void * self_) {
     if (closing_2477C4(self)) return;
     SELF->vDC();
     a = Input_GetSidePort();
-    sel = *(s32 *)(self + ListCursor_GetIndex(((BullpenMenu *)self)->obj32AC) * 8 + 0x49C4);
+    sel = *(s32 *)(self + ListCursor_GetIndex(((BullpenMenu *)self)->listCursor2) * 8 + 0x49C4);
     if (Input_IsAcceptPressed(a)) {
-        if (self[0x49C0]) {
+        if (((BullpenMenu *)self)->unk49C0) {
             m = W(0x4BCC);
             if (m == 0) {
-                u8 *p = PB;
+                u8 *p = ((BullpenMenu *)self)->unk4BD0;
                 u8 v = (self + sel)[0x4BA4];
                 u8 *q = p + 0x801;
                 if (p[0x801] != v && p[0x802] != v) {
-                    ListCursor_SetIndex(((BullpenMenu *)self)->obj3318, 0);
+                    ListCursor_SetIndex(((BullpenMenu *)self)->listCursor3, 0);
                     W(0x4BCC) = 1;
-                    W(0x3384) = 2;
-                    self[0x3390] = 1;
+                    ((BullpenMenu *)self)->unk3384 = 2;
+                    ((BullpenMenu *)self)->unk3390 = 1;
                     BullpenMenu_FillStatsPanel(self);
                     SELF->vEC();
                     Sound_PlayEffect(Engine_GetSound(), 0x1001);
                 }
             } else {
                 u8 *r;
-                t = PB; r = t + 0x801; w = (self + sel)[0x4BA4];
+                t = ((BullpenMenu *)self)->unk4BD0; r = t + 0x801; w = (self + sel)[0x4BA4];
                 if (!(t[0x801] == w || t[0x802] == w)) {
                     *(r + (m != 2)) = w;
                     W(0x4BCC) = 0;
-                    self[0x3390] = 0;
+                    ((BullpenMenu *)self)->unk3390 = 0;
                     BullpenMenu_FillRelieverList(self);
                     BullpenMenu_FillWarmupSlots(self);
                     BullpenMenu_FillStatsPanel(self);
@@ -1028,27 +1036,27 @@ void BullpenMenu_UpdateRelieverList(void * self_) {
         BullpenMenu_UpdateDirtyFlag(self);
     } else if (Input_IsCancelPressed(a)) {
         if (W(0x4BCC) == 0) {
-            ListCursor_SetIndex(((BullpenMenu *)self)->obj3240, 0);
-            W(0x3384) = 0;
+            ListCursor_SetIndex(((BullpenMenu *)self)->listCursor1, 0);
+            ((BullpenMenu *)self)->unk3384 = 0;
         } else {
             W(0x4BCC) = 0;
         }
-        self[0x3390] = 0;
+        ((BullpenMenu *)self)->unk3390 = 0;
         BullpenMenu_FillStatsPanel(self);
         SELF->vEC();
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else if (Input_IsLeftPressed(a) && W(0x4BCC) == 0) {
-        if (self[0x49C0]) {
-            ListCursor_SetIndex(((BullpenMenu *)self)->obj3318, ((s32 (*)(void *))ListCursor_GetCurrentColumnBottom)(self + 0x3318));
-            W(0x3384) = 2;
+        if (((BullpenMenu *)self)->unk49C0) {
+            ListCursor_SetIndex(((BullpenMenu *)self)->listCursor3, ((s32 (*)(void *))ListCursor_GetCurrentColumnBottom)(self + 0x3318));
+            ((BullpenMenu *)self)->unk3384 = 2;
             BullpenMenu_FillStatsPanel(self);
             SELF->vEC();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(a) && W(0x4BCC) == 0) {
-        if (self[0x49C0]) {
-            ListCursor_SetIndex(((BullpenMenu *)self)->obj3318, ((s32 (*)(void *))ListCursor_GetCurrentColumnBottom)(self + 0x3318));
-            W(0x3384) = 2;
+        if (((BullpenMenu *)self)->unk49C0) {
+            ListCursor_SetIndex(((BullpenMenu *)self)->listCursor3, ((s32 (*)(void *))ListCursor_GetCurrentColumnBottom)(self + 0x3318));
+            ((BullpenMenu *)self)->unk3384 = 2;
             BullpenMenu_FillStatsPanel(self);
             SELF->vEC();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -1056,8 +1064,8 @@ void BullpenMenu_UpdateRelieverList(void * self_) {
     } else if (Input_IsUpPressed(a)) {
         ListCursor_MoveUp(self + 0x32AC);
         if (ListCursor_DidWrap(self + 0x32AC) && W(0x4BCC) == 0) {
-            ListCursor_SetIndex(((BullpenMenu *)self)->obj3240, 0);
-            W(0x3384) = 0;
+            ListCursor_SetIndex(((BullpenMenu *)self)->listCursor1, 0);
+            ((BullpenMenu *)self)->unk3384 = 0;
         } else {
             leave_2477C4(self, 0);
         }
@@ -1067,8 +1075,8 @@ void BullpenMenu_UpdateRelieverList(void * self_) {
     } else if (Input_IsDownPressed(a)) {
         ListCursor_MoveDown(self + 0x32AC);
         if (ListCursor_DidWrap(self + 0x32AC) && W(0x4BCC) == 0) {
-            ListCursor_SetIndex(((BullpenMenu *)self)->obj3240, 0);
-            W(0x3384) = 0;
+            ListCursor_SetIndex(((BullpenMenu *)self)->listCursor1, 0);
+            ((BullpenMenu *)self)->unk3384 = 0;
         } else {
             leave_2477C4(self, 0);
         }
@@ -1078,7 +1086,7 @@ void BullpenMenu_UpdateRelieverList(void * self_) {
     } else if (Input_IsDataPressed((void *)a)) {
         if (BullpenMenu_GetSelectedPlayer(self)) SELF->v64();
     } else if (Input_IsDeletePressed(a)) {
-        u8 *p = PB;
+        u8 *p = ((BullpenMenu *)self)->unk4BD0;
         u8 v = (self + sel)[0x4BA4];
         u8 *q = p + 0x801;
         s32 k = -1;
@@ -1087,7 +1095,7 @@ void BullpenMenu_UpdateRelieverList(void * self_) {
         if (k != -1) {
             q[k] = 0xFF;
             W(0x4BCC) = 0;
-            self[0x3390] = 0;
+            ((BullpenMenu *)self)->unk3390 = 0;
             BullpenMenu_FillRelieverList(self);
             BullpenMenu_FillWarmupSlots(self);
             BullpenMenu_FillStatsPanel(self);
@@ -1121,15 +1129,15 @@ extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
     if (BullpenMenu_IsScrolling((Unk24A254 *)self)) return;
     SELF->vDC();
     a = Input_GetSidePort();
-    sel = *(s32 *)(self + ListCursor_GetIndex(((BullpenMenu *)self)->obj32AC) * 8 + 0x49C4);
+    sel = *(s32 *)(self + ListCursor_GetIndex(((BullpenMenu *)self)->listCursor2) * 8 + 0x49C4);
     if (Input_IsAcceptPressed(a)) {
         if (((BullpenMenu *)self)->unk49C0) {
             if (W(0x4BCC) == 0) {
                 ListCursor_SetVisiblePlace(self + 0x32AC, 0, 1);
-                if (ListCursor_GetIndex(((BullpenMenu *)self)->obj3318) == 0) W(0x4BCC) = 2;
+                if (ListCursor_GetIndex(((BullpenMenu *)self)->listCursor3) == 0) W(0x4BCC) = 2;
                 else W(0x4BCC) = 3;
                 if (*(s32 *)(self + ListCursor_GetIndex(self + 0x32AC) * 8 + 0x49C8) == 1) ListCursor_MoveDown(self + 0x32AC);
-                W(0x3384) = 1;
+                ((BullpenMenu *)self)->unk3384 = 1;
                 ((BullpenMenu *)self)->unk3390 = 1;
                 BullpenMenu_FillStatsPanel(self);
                 SELF->vEC();
@@ -1137,8 +1145,8 @@ extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
             } else {
                 a = (self + sel)[0x4BA4];
                 {
-                    s32 n = ListCursor_GetIndex(((BullpenMenu *)self)->obj3318);
-                    (PB + n)[0x801] = a;
+                    s32 n = ListCursor_GetIndex(((BullpenMenu *)self)->listCursor3);
+                    (((BullpenMenu *)self)->unk4BD0 + n)[0x801] = a;
                 }
                 W(0x4BCC) = 0;
                 ((BullpenMenu *)self)->unk3390 = 0;
@@ -1152,8 +1160,8 @@ extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
         BullpenMenu_UpdateDirtyFlag(self);
     } else if (Input_IsCancelPressed(a)) {
         if (W(0x4BCC) == 0) {
-            ListCursor_SetIndex(((BullpenMenu *)self)->obj3240, 0);
-            W(0x3384) = 0;
+            ListCursor_SetIndex(((BullpenMenu *)self)->listCursor1, 0);
+            ((BullpenMenu *)self)->unk3384 = 0;
         } else {
             W(0x4BCC) = 0;
         }
@@ -1165,7 +1173,7 @@ extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
         if (((BullpenMenu *)self)->unk49C0) {
             ListCursor_SetVisiblePlace(self + 0x32AC, 0, 1);
             if (*(s32 *)(self + ListCursor_GetIndex(self + 0x32AC) * 8 + 0x49C8) == 1) ListCursor_MoveDown(self + 0x32AC);
-            W(0x3384) = 1;
+            ((BullpenMenu *)self)->unk3384 = 1;
             BullpenMenu_ScrollRelieverList((S24A0B4 *)self, 0);
             BullpenMenu_FillStatsPanel(self);
             SELF->vEC();
@@ -1175,26 +1183,26 @@ extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
         if (((BullpenMenu *)self)->unk49C0) {
             ListCursor_SetVisiblePlace(self + 0x32AC, 0, 1);
             if (*(s32 *)(self + ListCursor_GetIndex(self + 0x32AC) * 8 + 0x49C8) == 1) ListCursor_MoveDown(self + 0x32AC);
-            W(0x3384) = 1;
+            ((BullpenMenu *)self)->unk3384 = 1;
             BullpenMenu_ScrollRelieverList((S24A0B4 *)self, 0);
             BullpenMenu_FillStatsPanel(self);
             SELF->vEC();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsUpPressed(a)) {
-        ListCursor_MoveUp(((BullpenMenu *)self)->obj3318);
+        ListCursor_MoveUp(((BullpenMenu *)self)->listCursor3);
         if (ListCursor_DidWrap(self + 0x3318) && W(0x4BCC) == 0) {
-            ListCursor_SetIndex(((BullpenMenu *)self)->obj3240, 2);
-            W(0x3384) = 0;
+            ListCursor_SetIndex(((BullpenMenu *)self)->listCursor1, 2);
+            ((BullpenMenu *)self)->unk3384 = 0;
         }
         BullpenMenu_FillStatsPanel(self);
         SELF->vEC();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(a)) {
-        ListCursor_MoveDown(((BullpenMenu *)self)->obj3318);
+        ListCursor_MoveDown(((BullpenMenu *)self)->listCursor3);
         if (ListCursor_DidWrap(self + 0x3318) && W(0x4BCC) == 0) {
-            ListCursor_SetIndex(((BullpenMenu *)self)->obj3240, 2);
-            W(0x3384) = 0;
+            ListCursor_SetIndex(((BullpenMenu *)self)->listCursor1, 2);
+            ((BullpenMenu *)self)->unk3384 = 0;
         }
         BullpenMenu_FillStatsPanel(self);
         SELF->vEC();
@@ -1202,12 +1210,12 @@ extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
     } else if (Input_IsDataPressed((void *)a)) {
         if (BullpenMenu_GetSelectedPlayer(self)) SELF->v64();
     } else if (Input_IsDeletePressed(a)) {
-        if ((PB + ListCursor_GetIndex(((BullpenMenu *)self)->obj3318))[0x801] != 0xFF) {
+        if ((((BullpenMenu *)self)->unk4BD0 + ListCursor_GetIndex(((BullpenMenu *)self)->listCursor3))[0x801] != 0xFF) {
             {
                 s32 n;
                 a = 0xFF;
                 n = ListCursor_GetIndex(self + 0x3318);
-                (PB + n)[0x801] = a;
+                (((BullpenMenu *)self)->unk4BD0 + n)[0x801] = a;
             }
             W(0x4BCC) = 0;
             ((BullpenMenu *)self)->unk3390 = 0;
@@ -1234,7 +1242,7 @@ void BullpenMenu_ResetChanges(u8 *arg0) {
     ((void (*)(void *))MatchSub_UndoBullpenAndSubs)(arg0);
     BullpenMenu_SetResetEnabled(arg0, 0);
     BullpenMenu_CollectRelievers(arg0);
-    ListCursor_InitLine(((BullpenMenu *)arg0)->obj32AC, ((BullpenMenu *)arg0)->unk49C1 != 0 ? ((BullpenMenu *)arg0)->unk49C1 : 1, 0, 1);
+    ListCursor_InitLine(((BullpenMenu *)arg0)->listCursor2, ((BullpenMenu *)arg0)->unk49C1 != 0 ? ((BullpenMenu *)arg0)->unk49C1 : 1, 0, 1);
     ListCursor_SetVisibleColumns(arg0 + 0x32AC, 1);
     if (((BullpenMenu *)arg0)->unk49C1 == 0 || ((BullpenMenu *)arg0)->unk49C1 >= 0xB) {
         ListCursor_SetVisibleRows(arg0 + 0x32AC, 0xB);
@@ -1244,7 +1252,7 @@ void BullpenMenu_ResetChanges(u8 *arg0) {
     ListCursor_SetVerticalMode(arg0 + 0x32AC, 0);
     ListCursor_SetHorizontalMode(arg0 + 0x32AC, 0);
     ListCursor_SetScrollByLine(arg0 + 0x32AC, 1);
-    ScrollBar_SetCount(((BullpenMenu *)arg0)->unk4130, ((BullpenMenu *)arg0)->unk49C0 == 0 ? 0xB : ((BullpenMenu *)arg0)->unk49C1);
+    ScrollBar_SetCount(((BullpenMenu *)arg0)->at4130, ((BullpenMenu *)arg0)->unk49C0 == 0 ? 0xB : ((BullpenMenu *)arg0)->unk49C1);
     BullpenMenu_ScrollRelieverList((struct S24A0B4 *)arg0, 1);
     BullpenMenu_FillRelieverList(arg0);
     BullpenMenu_FillWarmupSlots(arg0);
@@ -1469,32 +1477,32 @@ extern "C" void BullpenMenu_CollectRelievers(void * self_) {
     void *pl;
     s32 i;
 
-    u8 n = Match_CountTeamRelievers(self->p4bd0);
+    u8 n = Match_CountTeamRelievers(((BullpenMenu *)self)->unk4BD0);
     for (i = 0; i < n; i++) {
-        s32 h = Match_GetRelieverRow(self->p4bd0, i);
-        if (!(((s32 (*)(s32, s32))Match_GetRowMark)((s32)(self->p4bd0), (s32)((u8)h)) & 1) && !(((s32 (*)(s32, s32))Match_GetRowMark)((s32)(self->p4bd0), (s32)((u8)h)) & 2)) {
-            pl = Match_GetRowPlayer(self->p4bd0, (u8)h);
+        s32 h = Match_GetRelieverRow(((BullpenMenu *)self)->unk4BD0, i);
+        if (!(((s32 (*)(s32, s32))Match_GetRowMark)((s32)(((BullpenMenu *)self)->unk4BD0), (s32)((u8)h)) & 1) && !(((s32 (*)(s32, s32))Match_GetRowMark)((s32)(((BullpenMenu *)self)->unk4BD0), (s32)((u8)h)) & 2)) {
+            pl = Match_GetRowPlayer(((BullpenMenu *)self)->unk4BD0, (u8)h);
             u8 pos = Player_GetPitcherRole((void *)(*(s32 *)((u8 *)pl + 0xc)));
-            s32 k = count[pos]; list[pos][k] = pl; ids[pos][k] = self->p4bd0[(u8)h * 6 + 8]; count[pos]++;
+            s32 k = count[pos]; list[pos][k] = pl; ids[pos][k] = ((BullpenMenu *)self)->unk4BD0[(u8)h * 6 + 8]; count[pos]++;
         }
     }
-    self->n49c1 = 0;
-    self->n49c0 = 0;
+    ((BullpenMenu *)self)->unk49C1 = 0;
+    ((BullpenMenu *)self)->unk49C0 = 0;
     ListCursor_EnableAllEntries(self->x32ac);
     for (i = 0; i < 8; i++) {
         if (count[i] != 0) {
-            ((s32 (*)(s32, s32))ListCursor_DisableEntry)((s32)(self->x32ac), (s32)(self->n49c1));
-            self->rows[self->n49c1].a = i;
-            self->rows[self->n49c1].b = 1;
-            self->n49c1++;
+            ((s32 (*)(s32, s32))ListCursor_DisableEntry)((s32)(self->x32ac), (s32)(((BullpenMenu *)self)->unk49C1));
+            self->rows[((BullpenMenu *)self)->unk49C1].a = i;
+            self->rows[((BullpenMenu *)self)->unk49C1].b = 1;
+            ((BullpenMenu *)self)->unk49C1++;
             for (s32 j = 0; j < count[i]; j++) {
-                u8 m = self->n49c0;
+                u8 m = ((BullpenMenu *)self)->unk49C0;
                 self->ptr[m] = list[i][j];
                 self->idx[m] = ids[i][j];
-                self->rows[self->n49c1].a = self->n49c0;
-                self->rows[self->n49c1].b = 0;
-                self->n49c0++;
-                self->n49c1++;
+                self->rows[((BullpenMenu *)self)->unk49C1].a = ((BullpenMenu *)self)->unk49C0;
+                self->rows[((BullpenMenu *)self)->unk49C1].b = 0;
+                ((BullpenMenu *)self)->unk49C0++;
+                ((BullpenMenu *)self)->unk49C1++;
             }
         }
     }
@@ -1535,16 +1543,16 @@ extern "C" void BullpenMenu_BuildTopButtons(u8 *self) {
         }
         Pane_SetPosXY(self + 0x2B40 + i * 0x100, v[i][0], v[i][1]);
     }
-    Screen_AttachNode(((BullpenMenu *)self)->obj3140, ((void *(*)(void *, s32))Screen_GetLayer)(self, 7));
-    Pane_SetRoot(((BullpenMenu *)self)->obj3140, 0);
-    Picture_SetData(((BullpenMenu *)self)->obj3140, ((void *(*)(s32))PauseLineup_GetButtonPicture)(10));
-    Pane_SetPosXY(((BullpenMenu *)self)->obj3140, v[5][0], v[5][1]);
+    Screen_AttachNode(((BullpenMenu *)self)->picture1, ((void *(*)(void *, s32))Screen_GetLayer)(self, 7));
+    Pane_SetRoot(((BullpenMenu *)self)->picture1, 0);
+    Picture_SetData(((BullpenMenu *)self)->picture1, ((void *(*)(s32))PauseLineup_GetButtonPicture)(10));
+    Pane_SetPosXY(((BullpenMenu *)self)->picture1, v[5][0], v[5][1]);
     if (BullpenMenu_HasChanges(self)) {
         BullpenMenu_SetResetEnabled(self, 1);
     } else {
         BullpenMenu_SetResetEnabled(self, 0);
     }
-    ListCursor_InitLine(((BullpenMenu *)self)->obj3240, 6, 1, 0);
+    ListCursor_InitLine(((BullpenMenu *)self)->listCursor1, 6, 1, 0);
 }
 extern "C" {
 extern "C" void *PlayerPlate_New(void *, s32);
@@ -1703,7 +1711,7 @@ extern "C" void BullpenMenu_BuildWarmupPanel(void *arg0) {
 /* Builds the pitcher summary panel showing name, ERA, pitch speed, grades, throwing style, and pitch chart. */
 extern "C" void BullpenMenu_BuildStatsPanel(u8 *self, void *parent) {
     s16 *v;
-    Screen_AttachNode(((BullpenMenu *)self)->obj45C0, parent);
+    Screen_AttachNode(((BullpenMenu *)self)->bullpenStatsPane, parent);
     Pane_SetRoot(self + 0x45C0, 0);
     ((BullpenMenu *)self)->surfBuilder = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(((BullpenMenu *)self)->surfBuilder, FILE_env_time_bullpen, 0x40001860);
@@ -1741,7 +1749,7 @@ extern "C" void BullpenMenu_BuildStatsPanel(u8 *self, void *parent) {
     Pane_SetRoot(((BullpenMenu *)self)->gradeIcon48A0, 0);
     v = Layout_GetPlace(FILE_env_time_bullpen, 0x40000100);
     Pane_SetPosXY(((BullpenMenu *)self)->gradeIcon48A0, v[0], v[1]);
-    Screen_AttachNode(((BullpenMenu *)self)->obj48B0, self + 0x47B0);
+    Screen_AttachNode(((BullpenMenu *)self)->picture2, self + 0x47B0);
     Pane_SetRoot(self + 0x48B0, 0);
     Picture_SetAutoPos(self + 0x48B0, 0);
     v = Layout_GetPlace(FILE_env_time_bullpen, 0x40000104);
@@ -1778,17 +1786,17 @@ extern "C" void BullpenMenu_FillRelieverList(void * self_) {
     s32 i;
     s32 k;
     for (s32 j = 0; j < 8; j++) ((V249A90 *)&self->obj[j])->v10(0);
-    for (s32 j = 0; j < 0x28; j++) self->p[j]->v10(0);
-    for (i = 0, k = 0; i < self->n1; i++) {
+    for (s32 j = 0; j < 0x28; j++) ((V249A90 *)((BullpenMenu *)self)->unk3F50[j])->v10(0);
+    for (i = 0, k = 0; i < ((BullpenMenu *)self)->unk49C1; i++) {
         if (self->e[i].b == 1) {
             s32 a = self->e[i].a;
             ((V249A90 *)&self->obj[a])->v10(1);
-            Pane_SetPosXY(&self->obj[a], self->x, 4.0f + (self->y + i * PlayerPlate_GetHeight()));
+            Pane_SetPosXY(&self->obj[a], ((BullpenMenu *)self)->unk41C0, 4.0f + (((BullpenMenu *)self)->unk41C4 + i * PlayerPlate_GetHeight()));
         } else {
             self->p[k]->v10(1);
             {
                 s32 n = i * PlayerPlate_GetHeight();
-                Pane_SetPosXY(self->p[k], self->x, self->y + n);
+                Pane_SetPosXY(self->p[k], ((BullpenMenu *)self)->unk41C0, ((BullpenMenu *)self)->unk41C4 + n);
             }
             {
                 s16 *v = Layout_GetPlace(FILE_env_time_bullpen, 0x400000C4);
@@ -1796,19 +1804,19 @@ extern "C" void BullpenMenu_FillRelieverList(void * self_) {
                 v = Layout_GetPlace(FILE_env_time_bullpen, 0x400000C0);
                 Pane_SetPosXY(self->r[k], v[0], v[1]);
             }
-            if (i >= self->n0) self->p[k]->v10(0);
+            if (i >= ((BullpenMenu *)self)->unk49C0) self->p[k]->v10(0);
             k++;
         }
     }
-    for (i = 0; i < self->n0; i++) {
-        if (i < self->n0) {
+    for (i = 0; i < ((BullpenMenu *)self)->unk49C0; i++) {
+        if (i < ((BullpenMenu *)self)->unk49C0) {
             u8 c;
             self->p[i]->v10(1);
             self->p[i]->v44(self->it[i]->fC);
             ((s32 (*)(void *, u16))WarmUpGauge_SetValue)(self->q[i], *(u16 *)(self->it[i]->f10 + 2));
-            c = Match_GetPlayerForm(self->g, self->b[i]);
+            c = Match_GetPlayerForm(((BullpenMenu *)self)->unk4BD0, self->b[i]);
             ((s32 (*)(void *, u8))FormIcon_SetForm)(self->r[i], c);
-            if (self->g[0x801] == self->b[i] || self->g[0x802] == self->b[i]) {
+            if (((BullpenMenu *)self)->unk4BD0[0x801] == self->b[i] || ((BullpenMenu *)self)->unk4BD0[0x802] == self->b[i]) {
                 PlayerPlate_SetMarkVisible(self->p[i], 1);
             } else {
                 PlayerPlate_SetMarkVisible(self->p[i], 0);
@@ -1846,19 +1854,19 @@ void BullpenMenu_FillWarmupSlots(void * self_) {
         CI(WarmUpGauge_SetValue)(S->b[i], 0);
         ((A249DC4 *)S->c[i])->m(0);
         if ((((BullpenMenu *)self)->unk4BD0 + i)[0x801] == 0xff) {
-            ((void (*)(void *, s32, s32, void *))BullpenStage_SetPitcher)(P(0x45b0), i, 0, P(0x4bd0));
+            ((void (*)(void *, s32, s32, void *))BullpenStage_SetPitcher)(((BullpenMenu *)self)->bullpenStage, i, 0, ((void *)((BullpenMenu *)self)->unk4BD0));
         } else {
-            for (j = 0; j < self[0x49c0]; j++) {
+            for (j = 0; j < ((BullpenMenu *)self)->unk49C0; j++) {
                 u8 *e = S->e[j];
                 s32 p;
                 if (e && (p = *(s32 *)(e + 0xc)) != 0 && (((BullpenMenu *)self)->unk4BD0 + i)[0x801] == self[j + 0x4ba4]) {
                     ((B249DC4 *)S->a[i])->m((void *)p);
                     CI(WarmUpGauge_SetValue)(S->b[i], *(u16 *)(*(u8 **)(S->e[j] + 0x10) + 2));
-                    u8 v = ((s32 (*)(void *))FormIcon_GetPicture)(S->o90[j]);
+                    u8 v = ((s32 (*)(void *))FormIcon_GetPicture)(((BullpenMenu *)S)->unk4090[j]);
                     ((A249DC4 *)S->c[i])->m(1);
                     CI(FormIcon_SetForm)(S->c[i], v);
-                    CI(FormIcon_SetFrame)(S->c[i], ((s32 (*)(void *))FormIcon_GetFrame)(P(0x4090)));
-                    ((void (*)(void *, s32, s32, void *))BullpenStage_SetPitcher)(P(0x45b0), i, p, P(0x4bd0));
+                    CI(FormIcon_SetFrame)(S->c[i], ((s32 (*)(void *))FormIcon_GetFrame)(((BullpenMenu *)self)->unk4090[0]));
+                    ((void (*)(void *, s32, s32, void *))BullpenStage_SetPitcher)(((BullpenMenu *)self)->bullpenStage, i, p, ((void *)((BullpenMenu *)self)->unk4BD0));
                 }
             }
         }
@@ -1893,7 +1901,7 @@ extern "C" void BullpenMenu_FillStatsPanel(u8 *arg0) {
         if ((idx = idx + Player_GetThrowingHand((void *)p)) < 0 || idx > 11) {
             idx = 0;
         }
-        Picture_Load(((BullpenMenu *)arg0)->obj48B0, FILE_env_ability_block, handTexts_249F58[idx]);
+        Picture_Load(((BullpenMenu *)arg0)->picture2, FILE_env_ability_block, handTexts_249F58[idx]);
         PitchChart_SetPlayer(((BullpenMenu *)arg0)->pitchChart, (void *)p);
     } else {
         ((Unk2472D4Sub *)(((BullpenMenu *)arg0)->obj47B0))->unk10(0);
@@ -1915,7 +1923,7 @@ extern "C" void BullpenMenu_ScrollRelieverList(S24A0B4 *arg0, s32 arg1) {
     if (arg1 != 0) {
         arg0->at4140.vf24();
     }
-    ScrollBar_SetPosition(arg0->at4130, ListCursor_GetLastVisibleRow(arg0->at32AC), arg1);
+    ScrollBar_SetPosition(((BullpenMenu *)arg0)->at4130, ListCursor_GetLastVisibleRow(arg0->at32AC), arg1);
 }
 #pragma cplusplus reset
 
@@ -1981,10 +1989,10 @@ extern "C" void *BullpenMenu_GetSelectedRow(void *a) {
     s32 idx;
     s32 i;
     if (((BullpenMenu *)arg0)->unk3384 == 1) {
-        idx = ListCursor_GetIndex(((BullpenMenu *)arg0)->obj32AC);
+        idx = ListCursor_GetIndex(((BullpenMenu *)arg0)->listCursor2);
         return *(void **)(arg0 + *(s32 *)(arg0 + idx * 8 + 0x49C4) * 4 + 0x4B04);
     } else if (((BullpenMenu *)arg0)->unk3384 == 2) {
-        idx = ListCursor_GetIndex(((BullpenMenu *)arg0)->obj3318);
+        idx = ListCursor_GetIndex(((BullpenMenu *)arg0)->listCursor3);
         for (i = 0; i < ((BullpenMenu *)arg0)->unk49C0; i++) {
             if (*(u8 *)(((BullpenMenu *)arg0)->unk4BD0 + idx + 0x801) == *(u8 *)(arg0 + i + 0x4BA4)) {
                 return *(void **)(arg0 + i * 4 + 0x4B04);

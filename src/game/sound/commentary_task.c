@@ -12,6 +12,8 @@
 #include "game/sound/commentary_task.h"
 #include "game/success/success_ability_learn.h"
 #include "game/match/at_bat/broken_bat.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
 
 extern u8 *gAtBat;
 extern u8 *gGameState;
@@ -111,8 +113,8 @@ void Pitcher_CalcPitchAbilities(void) {
     f32 speed, control, loss;
     s32 today, i, j, k, m, n, p;
     player = (void *)gMatch->fielder[0].who;
-    entry = *(u8 **)(((u8 *)gMatch) + 0x19F9C);
-    condition = *(Condition266FA8 **)(((u8 *)gMatch) + 0x19FA4);
+    entry = (u8 *)gMatch->fielder[0].entry;
+    condition = (Condition266FA8 *)gMatch->fielder[0].condition;
     speed = (u8)Player_GetPitchSpeed(player);
     control = Player_GetControl(player);
 
@@ -124,7 +126,7 @@ void Pitcher_CalcPitchAbilities(void) {
         }
     }
 
-    loss = gMatch->fielder[0].unk3 < 5 ? gMatch->fielder[0].unk3 : 5;
+    loss = gMatch->fielder[0].form < 5 ? gMatch->fielder[0].form : 5;
     if (Player_GetPitcherConsistencyTrait(player) > 0) {
         loss *= 0.8f;
     } else if (Player_GetPitcherConsistencyTrait(player) < 0) {
@@ -137,8 +139,8 @@ void Pitcher_CalcPitchAbilities(void) {
         level[j] -= loss - 2.0f;
     }
 
-    if ((*(u32 *)(gGameState + 0x14C) >> 6) & 1) {
-        s32 warmUp = condition->warmUp;
+    if ((((GameState *)gGameState)->rules >> 6) & 1) {
+        s32 warmUp = (u16)((MatchCondition *)condition)->unk2;
         if (warmUp < 1000) {
             loss = (1000 - warmUp) / 1000.0f;
         } else if (warmUp < 1200) {
@@ -156,7 +158,7 @@ void Pitcher_CalcPitchAbilities(void) {
     if (Match_IsLifeMode() || Match_IsSeasonMode() || Match_IsLeagueMode()) {
         u8 flags;
         ModeMatch_Get();
-        flags = Injury_GetLoweredPitcherAbilities(entry[6]);
+        flags = Injury_GetLoweredPitcherAbilities(((MatchPlayer *)entry)->unk6);
         if (flags & 1) {
             speed -= 6.0f * (speed - 80.0f) / 80.0f;
         }
@@ -170,9 +172,9 @@ void Pitcher_CalcPitchAbilities(void) {
         }
     }
 
-    if (PITCHER_266FA8->pressure == 3 || condition->stamina <= 0) {
-        s32 stamina = condition->stamina;
-        if (PITCHER_266FA8->pressure == 3) {
+    if (((AtBatState *)PITCHER_266FA8)->pressure == 3 || ((MatchCondition *)condition)->stamina <= 0) {
+        s32 stamina = ((MatchCondition *)condition)->stamina;
+        if (((AtBatState *)PITCHER_266FA8)->pressure == 3) {
             loss = 1.0f;
         } else if (stamina <= -50) {
             loss = 1.0f;
@@ -186,8 +188,8 @@ void Pitcher_CalcPitchAbilities(void) {
         }
     }
 
-    PITCHER_266FA8->speed = Math_ClampFloat(80.0f, speed, (u8)Player_GetPitchSpeed(player));
-    PITCHER_266FA8->control = Math_ClampFloat(0.0f, control, Player_GetControl(player));
+    ((AtBatState *)PITCHER_266FA8)->topSpeed = Math_ClampFloat(80.0f, speed, (u8)Player_GetPitchSpeed(player));
+    ((AtBatState *)PITCHER_266FA8)->control = Math_ClampFloat(0.0f, control, Player_GetControl(player));
     for (p = 0; p < 13; p++) {
         today = 0;
         if ((u8)Player_GetPitchType(player, p)) {

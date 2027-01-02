@@ -1,5 +1,9 @@
 /* ByteMap, LastSeason and MatchRoster. Code from 0x5F5B9C to 0x5FC0EC of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
+#include "game/roster/player_stats.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -447,11 +451,12 @@ extern "C" void *ScoreLine_Create(void *arg0) {
 }
 
 typedef struct ScoreLine {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ VObjDel44E4D4 *unkDC;
     /* 00E0 */ VObjDel44E4D4 *unkE0;
     /* 00E4 */ VObjDel44E4D4 *unkE4;
-    /* 00E8 */ u8 padE8[0x8];
+    /* 00E8 */ VObjDel44E4D4 *unkE8[2];
     /* 00F0 */ void *unkF0;
     /* 00F4 */ u8 padF4[0x4];
     /* 00F8 */ void *unkF8;
@@ -469,23 +474,23 @@ extern "C" void *ScoreLine_Destroy(u8 *arg0, s32 arg1) {
         s32 joff;
         u32 k;
         s32 koff;
-        *(void **)arg0 = (void *)((u8 *)lbl_1_data_153FA8);
+        ((ScoreLine *)arg0)->vtable = (void *)((u8 *)lbl_1_data_153FA8);
         for (i = 0, off = 0; i < 3; i++, off += 4) {
-            if (*(VObjDel44E4D4 **)(arg0 + off + 0xF8)) {
-                delete *(VObjDel44E4D4 **)(arg0 + off + 0xF8);
-                *(VObjDel44E4D4 **)(arg0 + off + 0xF8) = 0;
+            if (*(VObjDel44E4D4 **)(arg0 + off + OFFSET_OF(ScoreLine, unkF8))) {
+                delete *(VObjDel44E4D4 **)(arg0 + off + OFFSET_OF(ScoreLine, unkF8));
+                *(VObjDel44E4D4 **)(arg0 + off + OFFSET_OF(ScoreLine, unkF8)) = 0;
             }
         }
         for (j = 0, joff = 0; j < 2; j++, joff += 4) {
-            if (*(VObjDel44E4D4 **)(arg0 + joff + 0xE8)) {
-                delete *(VObjDel44E4D4 **)(arg0 + joff + 0xE8);
-                *(VObjDel44E4D4 **)(arg0 + joff + 0xE8) = 0;
+            if (*(VObjDel44E4D4 **)(arg0 + joff + OFFSET_OF(ScoreLine, unkE8))) {
+                delete *(VObjDel44E4D4 **)(arg0 + joff + OFFSET_OF(ScoreLine, unkE8));
+                *(VObjDel44E4D4 **)(arg0 + joff + OFFSET_OF(ScoreLine, unkE8)) = 0;
             }
         }
         for (k = 0, koff = 0; k < 2; k++, koff += 4) {
-            if (*(VObjDel44E4D4 **)(arg0 + koff + 0xF0)) {
-                delete *(VObjDel44E4D4 **)(arg0 + koff + 0xF0);
-                *(VObjDel44E4D4 **)(arg0 + koff + 0xF0) = 0;
+            if (*(VObjDel44E4D4 **)(arg0 + koff + OFFSET_OF(ScoreLine, unkF0))) {
+                delete *(VObjDel44E4D4 **)(arg0 + koff + OFFSET_OF(ScoreLine, unkF0));
+                *(VObjDel44E4D4 **)(arg0 + koff + OFFSET_OF(ScoreLine, unkF0)) = 0;
             }
         }
         if (((ScoreLine *)arg0)->unkE0) {
@@ -623,8 +628,8 @@ extern "C" void fn_1_5F605C(void *arg0, s32 arg1) {
 
 /* Lights the mark of one side of the score panel and puts out the other. */
 extern "C" void ScoreLine_ShowSideMark(u8 *arg0, int arg1) {
-    (*(VObj606088 **)(arg0 + 0xE8 + arg1 * 4))->vf10(1);
-    (*(VObj606088 **)(arg0 + 0xE8 + (arg1 == 0) * 4))->vf10(0);
+    (*(VObj606088 * *)&((ScoreLine *)arg0)->unkE8[arg1])->vf10(1);
+    (*(VObj606088 **)(arg0 + OFFSET_OF(ScoreLine, unkE8) + (arg1 == 0) * 4))->vf10(0);
 }
 
 #pragma use_lmw_stmw on
@@ -977,7 +982,7 @@ void Season_RestoreLineups(void *arg0) {
 }
 
 typedef struct MatchRoster {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0x1B80];
     /* 1B84 */ u8 obj1B84[0x280];
     /* 1E04 */ u8 unk1E04;
@@ -985,7 +990,7 @@ typedef struct MatchRoster {
 /* Prepares the empty list of up to forty players that goes to a Season match. */
 void *MatchRoster_Create(void *arg0) {
     MatchRosterBase_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_154058);
+    ((MatchRoster *)arg0)->vtable = ((u8 *)lbl_1_data_154058);
     ((MatchRoster *)arg0)->unk1E04 = 1;
     Memory_Clear(((MatchRoster *)arg0)->obj4, 0x1B80);
     Memory_Clear(((MatchRoster *)arg0)->obj1B84, 0x280);
@@ -1016,8 +1021,8 @@ void MatchRoster_MeasureTeams(void *arg0_, s32 arg1) {
     s32 arg0 = (s32)arg0_;
     u8 buf[0x1E00];
     MatchRoster_Create(buf);
-    MatchRoster_FillTeam(buf, gMatch + 0x6D8, arg0, 0);
-    MatchRoster_FillTeam(buf, gMatch + 0xF74, arg1, 1);
+    MatchRoster_FillTeam(buf, (u8 *)((MatchState *)gMatch)->teamData, arg0, 0);
+    MatchRoster_FillTeam(buf, (u8 *)&((MatchState *)gMatch)->teamData[1].team, arg1, 1);
     Match_CopyTeamsToLineups();
     MatchRoster_Destroy(buf, -1);
 }
@@ -1071,7 +1076,7 @@ s32 Season_IsSpringTraining(void *);
    one. */
 extern "C" void MatchRoster_SetupTeam(u8 *self, u8 *a, s32 b, s32 c) {
     MatchRoster_ClearSettings(self, a, (void *)b);
-    if (self[0x1E04] == 0) {
+    if (((MatchRoster *)self)->unk1E04 == 0) {
         MatchRoster_SendToMatch(self, a, c, ((V_5F71AC *)self)->m8(c), 0);
     } else if (Season_IsAllStarDay(Season_GetCalendar()) != 0) {
         MatchRoster_SendToMatch(self, a, c, ((V_5F71AC *)self)->m3(a, b, c), 0);
@@ -1398,8 +1403,12 @@ int MatchEntryIter_NotEqual(void) {
     return !MatchEntryIter_Equal();
 }
 
+typedef struct MatchEntryIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+} MatchEntryIter;
 int MatchEntryIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((MatchEntryIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -1410,7 +1419,7 @@ int MatchEntryIter_Equal(void *arg0, void *arg1) {
 
 void *MatchEntryList_Init(void *);
 typedef struct MatchEntryList {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ s32 unk4;
     /* 0008 */ s32 unk8;
     /* 000C */ s32 unkC;
@@ -1451,16 +1460,16 @@ s32 MatchEntryList_GetSize(int *arg0);
 int ByteMap_ArePositionsEqual();
 
 void MatchEntryIter_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((MatchEntryIter *)arg0)->unk0 = arg1;
+    *(s32 *)&((MatchEntryIter *)arg0)->unk4 = arg2;
 }
 
 extern void *MatchEntryList_GetAt(void *, void *);
 void *MatchEntryIter_Get();
 void *MatchEntryIter_Get(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((void *)((MatchEntryIter *)arg0)->unk4);
+    register void *value = ((void *)((MatchEntryIter *)base)->unk0);
     return MatchEntryList_GetAt(field, value);
 }
 
@@ -1805,7 +1814,7 @@ int MatchEntryList_FreeAll(void *);
 void *MatchEntryChunk_Destroy(void *, s32);
 void *MatchEntryList_Release(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_154088);
+        ((MatchEntryList *)arg0)->vtable = ((u8 *)lbl_1_data_154088);
         MatchEntryList_FreeAll(arg0);
         *(int *)(((char *)((MatchEntryList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((MatchEntryList *)arg0)->unk18) = 0;
@@ -1832,12 +1841,12 @@ int MatchEntryList_Push(s32 *__restrict arg0, s32 *__restrict arg1) {
 void *MatchEntryList_GetAt(void *arg0, void *arg1) {
     u32 n = (u32)arg1 >> 6;
     u32 off = (u32)arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(MatchEntryList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 int MatchEntryList_GetCount(int* arg0) { return arg0[1]; }
@@ -1868,8 +1877,8 @@ int MatchEntryList_AddChunk(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((MatchEntryList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((MatchEntryList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((MatchEntryList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((MatchEntryList *)arg0)->obj10;
     *(void **)((char *)((MatchEntryList *)arg0)->unk18 + 4) = node;
     ((MatchEntryList *)arg0)->unk18 = node;
     ((MatchEntryList *)arg0)->unk8 += 1;
@@ -2523,8 +2532,8 @@ void Season_SetMatchRules(void *arg0, s32 teamA, s32 teamB, s32 home) {
         ((MatchSetup *)gGameState)->sideA = 1;
         ((MatchSetup *)gGameState)->sideB = 0;
     }
-    lbl_1_bss_12060 = gMatch + 0x6D8;
-    lbl_1_bss_12064 = gMatch + 0xF74;
+    lbl_1_bss_12060 = (u8 *)((MatchState *)gMatch)->teamData;
+    lbl_1_bss_12064 = (u8 *)&((MatchState *)gMatch)->teamData[1].team;
 }
 
 extern u32 SeasonOptionBits_IsWindOn(void*);
@@ -2739,11 +2748,11 @@ void LastSeason_StoreBatting(void *arg0, void *arg1, void *arg2) {
     LastSeason_SetPlateAppearances(arg2, SeasonStats_GetPlateAppearances(arg1));
 }
 
-void LastSeason_SetAtBats(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = arg0; p->a = Math_LimitTop(arg1, 999); }
+void LastSeason_SetAtBats(void *arg0, int arg1) { LastSeasonBatting *p = arg0; p->atBats = Math_LimitTop(arg1, 999); }
 
-void LastSeason_SetHits(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = arg0; p->b = Math_LimitTop(arg1, 999); }
+void LastSeason_SetHits(void *arg0, int arg1) { LastSeasonBatting *p = arg0; p->hits = Math_LimitTop(arg1, 999); }
 
-void LastSeason_SetHomeRuns(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = arg0; p->c = Math_LimitTop(arg1, 999); }
+void LastSeason_SetHomeRuns(void *arg0, int arg1) { LastSeasonBatting *p = arg0; p->homeRuns = Math_LimitTop(arg1, 999); }
 
 typedef struct LastSeason {
     /* 0000 */ u8 pad0[0x1];
@@ -2752,11 +2761,11 @@ typedef struct LastSeason {
     /* 0003 */ u8 obj3[0x1];
     /* 0004 */ u8 obj4[0x4];
 } LastSeason;
-void LastSeason_SetRunsBattedIn(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = (void *)(((LastSeason *)arg0)->obj4); p->a = Math_LimitTop(arg1, 999); }
+void LastSeason_SetRunsBattedIn(void *arg0, int arg1) { LastSeasonBatting *p = (void *)(((LastSeason *)arg0)->obj4); p->atBats = Math_LimitTop(arg1, 999); }
 
-void LastSeason_SetSteals(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = (void *)(((LastSeason *)arg0)->obj4); p->b = Math_LimitTop(arg1, 999); }
+void LastSeason_SetSteals(void *arg0, int arg1) { LastSeasonBatting *p = (void *)(((LastSeason *)arg0)->obj4); p->hits = Math_LimitTop(arg1, 999); }
 
-void LastSeason_SetPlateAppearances(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = (void *)(((LastSeason *)arg0)->obj4); p->c = Math_LimitTop(arg1, 999); }
+void LastSeason_SetPlateAppearances(void *arg0, int arg1) { LastSeasonBatting *p = (void *)(((LastSeason *)arg0)->obj4); p->homeRuns = Math_LimitTop(arg1, 999); }
 
 extern u32 SeasonPitching_GetGamesStarted(void *);
 extern u32 SeasonPitching_GetSaves(void *);
@@ -2788,32 +2797,32 @@ void LastSeason_StorePitching(void *arg0, void *arg1, void *arg2) {
     LastSeason_SetEra(arg2, SeasonPitching_CalcEra(arg1));
 }
 
-void LastSeason_SetWins(void *arg0, int arg1) { struct { unsigned int a:7; unsigned int b:25; } *p = arg0; p->a = Math_LimitTop(arg1, 99); }
+void LastSeason_SetWins(void *arg0, int arg1) { LastSeasonPitching *p = arg0; p->wins = Math_LimitTop(arg1, 99); }
 
-void LastSeason_SetLosses(unsigned int *arg0, int arg1) { struct { unsigned int pad:7; unsigned int a:7; unsigned int b:18; } *p = (void *)arg0; p->a = Math_LimitTop(arg1, 99); }
+void LastSeason_SetLosses(unsigned int *arg0, int arg1) { LastSeasonPitching *p = (void *)arg0; p->losses = Math_LimitTop(arg1, 99); }
 
-void fn_1_5FA5F4(unsigned int *arg0, int arg1) { struct { unsigned int pad:14; unsigned int a:7; unsigned int b:11; } *p = (void *)arg0; p->a = Math_LimitTop(arg1, 999); }
+void fn_1_5FA5F4(unsigned int *arg0, int arg1) { LastSeasonPitching *p = (void *)arg0; p->games = Math_LimitTop(arg1, 999); }
 
-void fn_1_5FA634(unsigned int *arg0, int arg1) { struct { unsigned int pad:21; unsigned int a:7; unsigned int b:4; } *p = (void *)arg0; p->a = Math_LimitTop(arg1, 99); }
+void fn_1_5FA634(unsigned int *arg0, int arg1) { LastSeasonPitching *p = (void *)arg0; p->starts = Math_LimitTop(arg1, 99); }
 
-void LastSeason_SetSaves(unsigned int *arg0, int arg1) { struct { unsigned int a:7; unsigned int b:25; } *p = (void *)(arg0 + 1); p->a = Math_LimitTop(arg1, 99); }
+void LastSeason_SetSaves(unsigned int *arg0, int arg1) { LastSeasonPitching *p = (LastSeasonPitching *)arg0; p->saves = Math_LimitTop(arg1, 99); }
 
-void fn_1_5FA6B4(unsigned int *arg0, int arg1) { struct { unsigned int a:7; unsigned int b:10; unsigned int c:15; } *p = (void *)(arg0 + 1); p->b = Math_LimitTop(arg1, 999); }
+void fn_1_5FA6B4(unsigned int *arg0, int arg1) { LastSeasonPitching *p = (LastSeasonPitching *)arg0; p->hits = Math_LimitTop(arg1, 999); }
 
-void fn_1_5FA6F4(unsigned int *arg0, int arg1) { struct { unsigned int a:17; unsigned int b:10; unsigned int c:5; } *p = (void *)(arg0 + 1); p->b = Math_LimitTop(arg1, 999); }
+void fn_1_5FA6F4(unsigned int *arg0, int arg1) { LastSeasonPitching *p = (LastSeasonPitching *)arg0; p->homeRuns = Math_LimitTop(arg1, 999); }
 
-void fn_1_5FA734(unsigned int *arg0, int arg1) { struct { unsigned int b:10; unsigned int c:22; } *p = (void *)(arg0 + 2); p->b = Math_LimitTop(arg1, 999); }
+void fn_1_5FA734(unsigned int *arg0, int arg1) { LastSeasonPitching *p = (LastSeasonPitching *)arg0; p->walks = Math_LimitTop(arg1, 999); }
 
-void LastSeason_SetStrikeouts(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:12; } *p = (void *)(arg0 + 2); p->b = Math_LimitTop(arg1, 999); }
+void LastSeason_SetStrikeouts(unsigned int *arg0, int arg1) { LastSeasonPitching *p = (LastSeasonPitching *)arg0; p->strikeouts = Math_LimitTop(arg1, 999); }
 
-void LastSeason_SetOuts(unsigned int *arg0, int arg1) { struct { unsigned int pad:20; unsigned int a:10; unsigned int b:2; } *p = (void *)(arg0 + 2); p->a = Math_LimitTop(arg1, 999); }
+void LastSeason_SetOuts(unsigned int *arg0, int arg1) { LastSeasonPitching *p = (LastSeasonPitching *)arg0; p->outs = Math_LimitTop(arg1, 999); }
 
 void fn_1_5FA8A4(void *arg0, int arg1);
 void fn_1_5FA8E4(void *arg0, int arg1);
 void fn_1_5FA924(void *arg0, int arg1);
 void LastSeason_SetEra(unsigned int *arg0, int arg1) {
-    struct { unsigned int a:10; unsigned int b:22; } *p = (void *)(arg0 + 3);
-    p->a = Math_LimitTop(arg1, 999);
+    LastSeasonPitching *p = (LastSeasonPitching *)arg0;
+    p->era = Math_LimitTop(arg1, 999);
 }
 
 /* Keeps three fielding numbers of last season of a player. */
@@ -2823,12 +2832,12 @@ void LastSeason_StoreFielding(void *self, void *a, void *b) {
     fn_1_5FA924(b, fn_1_5C8238(a));
 }
 
-void fn_1_5FA8A4(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = arg0; p->a = Math_LimitTop(arg1, 999); }
+void fn_1_5FA8A4(void *arg0, int arg1) { LastSeasonFielding *p = arg0; p->errors = Math_LimitTop(arg1, 999); }
 
-void fn_1_5FA8E4(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = arg0; p->b = Math_LimitTop(arg1, 999); }
+void fn_1_5FA8E4(void *arg0, int arg1) { LastSeasonFielding *p = arg0; p->putouts = Math_LimitTop(arg1, 999); }
 
 void fn_1_5FA924(void *arg0, int arg1);
-void fn_1_5FA924(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = arg0; p->c = Math_LimitTop(arg1, 999); }
+void fn_1_5FA924(void *arg0, int arg1) { LastSeasonFielding *p = arg0; p->assists = Math_LimitTop(arg1, 999); }
 
 extern void Season_CollectTeams(void *, int);
 #pragma cplusplus on

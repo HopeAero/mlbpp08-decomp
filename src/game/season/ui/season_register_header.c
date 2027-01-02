@@ -67,26 +67,26 @@ extern void *lbl_1_data_1620E8[];
 void *SeasonRegisterHeader_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     MenuScreen_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_1620E8);
-    *(s32 *)(p + 0x2938) = 0;
-    *(s32 *)(p + 0x293C) = 0;
-    *(s32 *)(p + 0x2940) = 0;
-    ListCursor_Create(p + 0x2944);
-    *(u8 *)(p + 0x29B0) = 1;
-    *(s32 *)(p + 0x29B4) = 0;
-    *(s32 *)(p + 0x2A30) = 0;
-    memset(p + 0x29C4, 0, 0xC);
-    memset(p + 0x29D0, 0, 0x10);
-    memset(p + 0x29E0, 0, 0x10);
-    memset(p + 0x29F0, 0, 0x10);
-    memset(p + 0x29B8, 0, 0xC);
-    memset(p + 0x2A00, 0, 0x30);
+    ((SeasonRegisterHeader *)p)->vtable = ((u8 *)lbl_1_data_1620E8);
+    ((SeasonRegisterHeader *)p)->unk2938 = 0;
+    ((SeasonRegisterHeader *)p)->unk293C = 0;
+    ((SeasonRegisterHeader *)p)->unk2940 = 0;
+    ListCursor_Create(((SeasonRegisterHeader *)p)->obj2944);
+    ((SeasonRegisterHeader *)p)->obj2944[108] = 1;
+    *(s32 *)&((SeasonRegisterHeader *)p)->unk29B4 = 0;
+    *(s32 *)&((SeasonRegisterHeader *)p)->unk2A00[12] = 0;
+    memset(((SeasonRegisterHeader *)p)->obj29C4, 0, 0xC);
+    memset(((SeasonRegisterHeader *)p)->obj29D0, 0, 0x10);
+    memset((u8 *)((SeasonRegisterHeader *)p)->unk29E0, 0, 0x10);
+    memset((u8 *)((SeasonRegisterHeader *)p)->unk29F0, 0, 0x10);
+    memset(((SeasonRegisterHeader *)p)->obj29B8, 0, 0xC);
+    memset((u8 *)((SeasonRegisterHeader *)p)->unk2A00, 0, 0x30);
     return arg0;
 }
 
 void *SeasonRegisterHeader_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x2944, -1);
+        ListCursor_Destroy(((SeasonRegisterHeader *)arg0)->obj2944, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -201,7 +201,7 @@ extern "C" void SeasonRegisterHeader_Build(void *self_, void *arg) {
 #pragma pool_data off
 void SeasonRegisterHeader_PlaceCursor(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
-    s32 i = ListCursor_GetIndex((u8 *)arg0 + 0x2944);
+    s32 i = ListCursor_GetIndex(((SeasonRegisterHeader *)arg0)->obj2944);
     CursorFrame_FitPictureFromFile(((SeasonRegisterHeader *)arg0)->unk29B4, FILE_season_register,
         (s32)((void * *)lbl_1_data_162078)[((SeasonRegisterHeader *)arg0)->unk2940], 1);
     SeasonLayout_GetPicturePosition(v, FILE_season_register, ((void * *)lbl_1_data_1620A8)[i]);
@@ -215,11 +215,11 @@ void SeasonRegisterHeader_PlaceCursor(void *arg0) {
 class VObj6C3218 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(void *); };
 extern "C" void SeasonRegisterHeader_SetButtonDisabled(u8 *arg0, s32 arg1, void *arg2) {
     if (arg1 < 4) {
-        void *p = *(void **)(arg0 + arg1 * 4 + 0x29e0);
+        void *p = ((SeasonRegisterHeader *)arg0)->unk29E0[arg1];
         if (p != 0) {
             Menu_SetButtonDisabled(p, (s32)arg2);
         } else {
-            VObj6C3218 *q = *(VObj6C3218 **)(arg0 + arg1 * 4 + 0x29f0);
+            VObj6C3218 *q = *(VObj6C3218 * *)&((SeasonRegisterHeader *)arg0)->unk29F0[arg1];
             q->vf10(arg2);
         }
     }
@@ -231,10 +231,10 @@ s32 SeasonRegisterHeader_IsButtonDisabled(u8 *arg0, s32 arg1) {
     if (arg1 >= 4) {
         return 0;
     } else {
-        if (*(void **)(arg0 + arg1 * 4 + 0x29e0) != 0) {
-            return Menu_IsButtonDisabled(*(void **)(arg0 + arg1 * 4 + 0x29e0));
+        if (((SeasonRegisterHeader *)arg0)->unk29E0[arg1] != 0) {
+            return Menu_IsButtonDisabled(((SeasonRegisterHeader *)arg0)->unk29E0[arg1]);
         } else {
-            return Node_IsVisible(*(void **)(arg0 + arg1 * 4 + 0x29f0));
+            return Node_IsVisible(((SeasonRegisterHeader *)arg0)->unk29F0[arg1]);
         }
     }
 }
@@ -242,9 +242,9 @@ s32 SeasonRegisterHeader_IsButtonDisabled(u8 *arg0, s32 arg1) {
 void SeasonRegisterHeader_SetNumber(u8 *arg0, s32 arg1, s32 arg2) {
     void NumberText_SetValue(void *, s32, s32, s32);
     if (arg1 == 4) {
-        NumberText_SetColor(*(void **)(arg0 + arg1 * 4 + 0x2a00), arg2 < 0 ? 1 : 4);
+        NumberText_SetColor(((SeasonRegisterHeader *)arg0)->unk2A00[arg1], arg2 < 0 ? 1 : 4);
     }
-    NumberText_SetValue(*(void **)(arg0 + arg1 * 4 + 0x2a00), arg2, 1, 0);
+    NumberText_SetValue(((SeasonRegisterHeader *)arg0)->unk2A00[arg1], arg2, 1, 0);
 }
 
 void *SeasonRegisterHeader_SetCursorStill(u8 *arg0, s32 arg1) {
@@ -262,27 +262,27 @@ extern void SeasonRegisterHeader_PlaceCursor(void *);
 void SeasonRegisterHeader_SelectButton(u8 *arg0, s32 arg1) {
     if (arg1 < 4) {
         ((SeasonRegisterHeader *)arg0)->unk293C = arg1;
-        ListCursor_SetIndex(arg0 + 0x2944, arg1);
+        ListCursor_SetIndex(((SeasonRegisterHeader *)arg0)->obj2944, arg1);
         SeasonRegisterHeader_PlaceCursor(arg0);
     }
 }
 void SeasonRegisterHeader_Update(u8 *arg0) {
     s32 hit;
     Screen_Update(arg0);
-    if (CursorFrame_IsBlinking((u8 *)(*(s32 *)(arg0 + 0x29B4))) != 0) {
+    if (CursorFrame_IsBlinking((u8 *)(((s32)((SeasonRegisterHeader *)arg0)->unk29B4))) != 0) {
         PadManager_GetMergedPad(Engine_GetPad(), 0);
         hit = 0;
         if (Input_IsUpPressed(0) != 0) {
             hit = 1;
-            ListCursor_MoveUp(arg0 + 0x2944);
+            ListCursor_MoveUp(((SeasonRegisterHeader *)arg0)->obj2944);
         }
         if (Input_IsDownPressed(0) != 0) {
             hit = 1;
-            ListCursor_MoveDown(arg0 + 0x2944);
+            ListCursor_MoveDown(((SeasonRegisterHeader *)arg0)->obj2944);
         }
         if (hit != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            ((SeasonRegisterHeader *)arg0)->unk293C = ListCursor_GetIndex(arg0 + 0x2944);
+            ((SeasonRegisterHeader *)arg0)->unk293C = ListCursor_GetIndex(((SeasonRegisterHeader *)arg0)->obj2944);
             SeasonRegisterHeader_PlaceCursor(arg0);
         }
     }
@@ -317,17 +317,17 @@ extern "C" void SeasonRegisterHeader_Init(Obj6C3410 *arg0) {
 #pragma cplusplus on
 extern "C" void SeasonRegisterHeader_StartEnter(u8 *arg0) {
     fn_1_14348(arg0);
-    (*(VObj6C **)(arg0 + 0x29B4))->vf10(0);
+    (((VObj6C *)((SeasonRegisterHeader *)arg0)->unk29B4))->vf10(0);
 }
 extern "C" void SeasonRegisterHeader_Refresh(u8 *arg0) {
     MenuScreen_Refresh(arg0);
-    (*(VObj6C **)(arg0 + 0x29B4))->vf10(1);
+    (((VObj6C *)((SeasonRegisterHeader *)arg0)->unk29B4))->vf10(1);
 }
 
 extern "C" void fn_1_17308(void *);
 extern "C" void SeasonRegisterHeader_OnClose(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(VObj6C **)(arg0 + 0x29B4))->vf10(0);
+    (((VObj6C *)((SeasonRegisterHeader *)arg0)->unk29B4))->vf10(0);
 }
 
 #pragma cplusplus on

@@ -12,6 +12,8 @@
 #include "game/match/at_bat/bat.h"
 #include "game/system/mode_loader.h"
 #include "engine/file/surf_builder.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -477,7 +479,8 @@ extern "C" void *RemotePanel_New(void *arg0, void *arg1) {
 }
 
 typedef struct RemotePanel {
-    /* 0000 */ u8 pad0[0x38];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x34];
     /* 0038 */ s32 unk38;
     /* 003C */ f32 unk3C;
     /* 0040 */ u8 unk40;
@@ -485,8 +488,8 @@ typedef struct RemotePanel {
     /* 0050 */ u8 obj50[0xE0];
     /* 0130 */ void *unk130;
     /* 0134 */ u8 pad134[0xC];
-    /* 0140 */ u8 obj140[0x100];
-    /* 0240 */ u8 obj240[0x11C];
+    /* 0140 */ u8 picture1[0x100];
+    /* 0240 */ u8 picture2[0x11C];
     /* 035C */ void *unk35C;
     /* 0360 */ void *unk360;
     /* 0364 */ s32 unk364;
@@ -513,22 +516,22 @@ typedef struct RemotePanel {
     /* 0F60 */ u8 objF60[0xE0];
     /* 1040 */ void *unk1040;
     /* 1044 */ u8 pad1044[0xC];
-    /* 1050 */ u8 obj1050[0x100];
-    /* 1150 */ u8 obj1150[0x4];
+    /* 1050 */ u8 picture3[0x100];
+    /* 1150 */ u8 picture4[0x4];
 } RemotePanel;
 extern void *lbl_1_data_ED90[];
 /* Prepares the empty help of the Remote. */
 void *RemotePanel_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_ED90);
+    ((RemotePanel *)arg0)->unk0 = ((u8 *)lbl_1_data_ED90);
     ((RemotePanel *)arg0)->unk38 = 0;
     ((RemotePanel *)arg0)->unk3C = 0.0f;
     ((RemotePanel *)arg0)->unk40 = 0;
     Pane_Create(((RemotePanel *)arg0)->obj50);
-    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk130) = 0;
-    Picture_Create(((RemotePanel *)arg0)->obj140);
-    Picture_Create(((RemotePanel *)arg0)->obj240);
-    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk35C) = 0;
+    *(s32 *)&((RemotePanel *)arg0)->unk130 = 0;
+    Picture_Create(((RemotePanel *)arg0)->picture1);
+    Picture_Create(((RemotePanel *)arg0)->picture2);
+    *(s32 *)&((RemotePanel *)arg0)->unk35C = 0;
     __construct_array(((RemotePanel *)arg0)->obj3A0, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 2);
     __construct_array(((RemotePanel *)arg0)->obj560, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
     __construct_array(((RemotePanel *)arg0)->obj760, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
@@ -536,21 +539,21 @@ void *RemotePanel_Create(void *arg0) {
     __construct_array(((RemotePanel *)arg0)->objB60, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
     __construct_array(((RemotePanel *)arg0)->objD60, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
     Pane_Create(((RemotePanel *)arg0)->objF60);
-    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk1040) = 0;
-    Picture_Create(((RemotePanel *)arg0)->obj1050);
-    Picture_Create(((RemotePanel *)arg0)->obj1150);
-    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk360) = 0;
-    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk36C) = 0;
-    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk388) = 0;
+    *(s32 *)&((RemotePanel *)arg0)->unk1040 = 0;
+    Picture_Create(((RemotePanel *)arg0)->picture3);
+    Picture_Create(((RemotePanel *)arg0)->picture4);
+    *(s32 *)&((RemotePanel *)arg0)->unk360 = 0;
+    *(s32 *)&((RemotePanel *)arg0)->unk36C = 0;
+    *(s32 *)&((RemotePanel *)arg0)->unk388 = 0;
     ((RemotePanel *)arg0)->unk364 = 0;
     ((RemotePanel *)arg0)->unk370 = 0;
     ((RemotePanel *)arg0)->unk38C = 0;
     ((RemotePanel *)arg0)->unk368 = 0;
     ((RemotePanel *)arg0)->unk374 = 0;
     ((RemotePanel *)arg0)->unk390 = 0;
-    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk378) = 0;
-    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk380) = 0;
-    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk394) = 0;
+    *(s32 *)&((RemotePanel *)arg0)->unk378 = 0;
+    *(s32 *)&((RemotePanel *)arg0)->unk380 = 0;
+    *(s32 *)&((RemotePanel *)arg0)->unk394 = 0;
     ((RemotePanel *)arg0)->unk37C = 0;
     ((RemotePanel *)arg0)->unk384 = 0;
     ((RemotePanel *)arg0)->unk398 = 0;
@@ -560,8 +563,8 @@ void *RemotePanel_Create(void *arg0) {
 /* Frees the help of the Remote. */
 extern "C" void *RemotePanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy(((RemotePanel *)arg0)->obj1150, -1);
-        Picture_Destroy(((RemotePanel *)arg0)->obj1050, -1);
+        Picture_Destroy(((RemotePanel *)arg0)->picture4, -1);
+        Picture_Destroy(((RemotePanel *)arg0)->picture3, -1);
         Pane_Destroy(((RemotePanel *)arg0)->objF60, -1);
         __destroy_arr(((RemotePanel *)arg0)->objD60, (void *)Picture_Destroy, 0x100, 2);
         __destroy_arr(((RemotePanel *)arg0)->objB60, (void *)Picture_Destroy, 0x100, 2);
@@ -569,8 +572,8 @@ extern "C" void *RemotePanel_Destroy(void *arg0, int arg1) {
         __destroy_arr(((RemotePanel *)arg0)->obj760, (void *)Picture_Destroy, 0x100, 2);
         __destroy_arr(((RemotePanel *)arg0)->obj560, (void *)Picture_Destroy, 0x100, 2);
         __destroy_arr(((RemotePanel *)arg0)->obj3A0, (void *)Pane_Destroy, 0xE0, 2);
-        Picture_Destroy(((RemotePanel *)arg0)->obj240, -1);
-        Picture_Destroy(((RemotePanel *)arg0)->obj140, -1);
+        Picture_Destroy(((RemotePanel *)arg0)->picture2, -1);
+        Picture_Destroy(((RemotePanel *)arg0)->picture1, -1);
         Pane_Destroy(((RemotePanel *)arg0)->obj50, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
@@ -638,7 +641,7 @@ static inline void place_B4A34(void *part, u32 id) {
 /* Shows the moving pictures of the gesture each player has to make, the warm-up throws left and the word about the
    swing. */
 extern "C" void RemotePanel_Update(TeamMarks_B4A34 *self) {
-    u8 other = gMatch->unk3 ^ gMatch->bottom;
+    u8 other = gMatch->firstTeamHome ^ gMatch->bottom;
     s32 i;
     s16 *at;
     s32 now;
@@ -650,7 +653,7 @@ extern "C" void RemotePanel_Update(TeamMarks_B4A34 *self) {
             continue;
         }
         /* scenes of the match in which the marks are not drawn */
-        if (gMatch->unk22 != 0 || (gAtBat[0x37568] >= 0x21 && gAtBat[0x37568] <= 0x24) || (gAtBat[0x37568] >= 0xB && gAtBat[0x37568] <= 0x11) || gAtBat[0x37568] == 0x1D || (gAtBat[0x37568] >= 0x2A && gAtBat[0x37568] <= 0x2B)) {
+        if (gMatch->menuTeam != 0 || (((AtBatState *)gAtBat)->state >= 0x21 && ((AtBatState *)gAtBat)->state <= 0x24) || (((AtBatState *)gAtBat)->state >= 0xB && ((AtBatState *)gAtBat)->state <= 0x11) || ((AtBatState *)gAtBat)->state == 0x1D || (((AtBatState *)gAtBat)->state >= 0x2A && ((AtBatState *)gAtBat)->state <= 0x2B)) {
             if (self->showCounter != 0) {
                 self->counter.show(1);
             }
@@ -662,13 +665,13 @@ extern "C" void RemotePanel_Update(TeamMarks_B4A34 *self) {
             self->frame = 0;
         }
         if (self->showCounter != 0) {
-            if (*(s32 *)(gAtBat + 0x37720) <= 1) {
+            if (((AtBatState *)gAtBat)->warmUpPitches <= 1) {
                 Picture_Load(&self->counterText, FILE_env_game_remopawa, 0x40001A6C);
             } else {
                 Picture_Load(&self->counterText, FILE_env_game_remopawa, 0x40001A00);
             }
             self->counter.show(1);
-            if (gAtBat[0x375D8] == 1) {
+            if (((AtBatState *)gAtBat)->view == 1) {
                 at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000E0);
             } else if (solo == 0) {
                 at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000C0);
@@ -676,7 +679,7 @@ extern "C" void RemotePanel_Update(TeamMarks_B4A34 *self) {
                 at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000B4);
             }
             Pane_SetPosXY(&self->counter, at[0], at[1]);
-            if (gAtBat[0x375D8] == 1) {
+            if (((AtBatState *)gAtBat)->view == 1) {
                 at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000F8);
             } else if (solo == 0) {
                 at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000F0);
@@ -684,8 +687,8 @@ extern "C" void RemotePanel_Update(TeamMarks_B4A34 *self) {
                 at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000E8);
             }
             Pane_SetPosXY(&self->counterText, at[0], at[1]);
-            NumberText_SetValue(self->number, *(s32 *)(gAtBat + 0x37720), 1, 0);
-            if (gAtBat[0x375D8] == 1) {
+            NumberText_SetValue(self->number, ((AtBatState *)gAtBat)->warmUpPitches, 1, 0);
+            if (((AtBatState *)gAtBat)->view == 1) {
                 at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000FC);
             } else if (solo == 0) {
                 at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000F4);
@@ -694,7 +697,7 @@ extern "C" void RemotePanel_Update(TeamMarks_B4A34 *self) {
             }
             Pane_SetPosXY(self->number, at[0], at[1]);
             self->team[i].show(i != other);
-            if (gAtBat[0x375D8] == 1) {
+            if (((AtBatState *)gAtBat)->view == 1) {
                 now = self->frame / 60 % 3;
                 Picture_SetData(&self->mark[i], SurfBuilder_Build(self->ball[0][now], 1));
                 Picture_SetData(&self->nameOf[i], SurfBuilder_Build(self->name[now], 1));
@@ -709,7 +712,7 @@ extern "C" void RemotePanel_Update(TeamMarks_B4A34 *self) {
             }
         } else {
             self->team[i].show(1);
-            if (gAtBat[0x375D8] == 1) {
+            if (((AtBatState *)gAtBat)->view == 1) {
                 now = self->frame / 60 % 3;
                 Picture_SetData(&self->mark[i], SurfBuilder_Build(self->ball[0][now], 1));
                 Picture_SetData(&self->nameOf[i], SurfBuilder_Build(self->name[now], 1));
@@ -725,7 +728,7 @@ extern "C" void RemotePanel_Update(TeamMarks_B4A34 *self) {
                     Picture_SetData(&self->mark[i], SurfBuilder_Build(self->ball[solo][now], 1));
                     Picture_SetData(&self->nameOf[i], SurfBuilder_Build(self->name[now], 1));
                 }
-                if (gGameState[0xE] == 1) {
+                if (((GameState *)gGameState)->players == 1) {
                     if (i == other) {
                         place_B4A34(&self->mark[i], sTurnMarkPlace_B4A34[solo]);
                         place_B4A34(&self->frameOf[i], sTurnFramePlace_B4A34[solo]);
@@ -763,11 +766,11 @@ struct D54DC { virtual ~D54DC(); };
 extern "C" void RemotePanel_FreeParts(u8 *self) {
     if (((D54DC *)((RemotePanel *)self)->unk130)) {
         delete ((D54DC *)((RemotePanel *)self)->unk130);
-        *(D54DC **)((u8 *)&((RemotePanel *)self)->unk130) = 0;
+        *(D54DC **)&((RemotePanel *)self)->unk130 = 0;
     }
     if (((D54DC *)((RemotePanel *)self)->unk35C)) {
         delete ((D54DC *)((RemotePanel *)self)->unk35C);
-        *(D54DC **)((u8 *)&((RemotePanel *)self)->unk35C) = 0;
+        *(D54DC **)&((RemotePanel *)self)->unk35C = 0;
     }
     D54DC *none;
     u8 *p;
@@ -809,7 +812,7 @@ extern "C" void RemotePanel_FreeParts(u8 *self) {
     }
     if (((D54DC *)((RemotePanel *)self)->unk1040)) {
         delete ((D54DC *)((RemotePanel *)self)->unk1040);
-        *(D54DC **)((u8 *)&((RemotePanel *)self)->unk1040) = 0;
+        *(D54DC **)&((RemotePanel *)self)->unk1040 = 0;
     }
 }
 #pragma opt_propagation reset
@@ -824,7 +827,7 @@ extern "C" void RemotePanel_Build(void *arg0, void *parent) {
     s32 i;
     s32 j;
     Screen_AttachNode(&self->root, (void *)parent);
-    u8 other = gMatch->unk3 ^ gMatch->bottom;
+    u8 other = gMatch->firstTeamHome ^ gMatch->bottom;
     self->counterTexture = SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(self->counterTexture, FILE_env_game_remopawa, 0x40001144);
     SurfBuilder_AddFromFile(self->counterTexture, FILE_env_game_remopawa, 0x4000133C);
@@ -923,36 +926,36 @@ extern "C" void RemotePanel_ShowSwingTiming(u8 *self) {
     s16 *p;
     s8 d;
     ((RemotePanel *)self)->unk3C = 60.0f;
-    d = (s8)((s8)gAtBat[0x376ae] - (s8)Pitch_GetInsideOutside());
+    d = (s8)((s8)((AtBatState *)gAtBat)->unk376AE - (s8)Pitch_GetInsideOutside());
     switch (d) {
-    default: Picture_Load(((RemotePanel *)self)->obj1150, FILE_env_game_remopawa, 0x40000f5c); break;
-    case 1: case 2: Picture_Load(((RemotePanel *)self)->obj1150, FILE_env_game_remopawa, 0x40000fec); break;
-    case 3: case 4: case 5: case 6: Picture_Load(((RemotePanel *)self)->obj1150, FILE_env_game_remopawa, 0x40000fa4); break;
-    case 7: case 8: case 9: case 10: Picture_Load(((RemotePanel *)self)->obj1150, FILE_env_game_remopawa, 0x40000ecc); break;
-    case 11: case 12: case 13: Picture_Load(((RemotePanel *)self)->obj1150, FILE_env_game_remopawa, 0x40000f14); break;
-    case 14 ... 0x7f: Picture_Load(((RemotePanel *)self)->obj1150, FILE_env_game_remopawa, 0x40000e84); break;
+    default: Picture_Load(((RemotePanel *)self)->picture4, FILE_env_game_remopawa, 0x40000f5c); break;
+    case 1: case 2: Picture_Load(((RemotePanel *)self)->picture4, FILE_env_game_remopawa, 0x40000fec); break;
+    case 3: case 4: case 5: case 6: Picture_Load(((RemotePanel *)self)->picture4, FILE_env_game_remopawa, 0x40000fa4); break;
+    case 7: case 8: case 9: case 10: Picture_Load(((RemotePanel *)self)->picture4, FILE_env_game_remopawa, 0x40000ecc); break;
+    case 11: case 12: case 13: Picture_Load(((RemotePanel *)self)->picture4, FILE_env_game_remopawa, 0x40000f14); break;
+    case 14 ... 0x7f: Picture_Load(((RemotePanel *)self)->picture4, FILE_env_game_remopawa, 0x40000e84); break;
     }
-    if (gGameState[0xe] == 1) {
+    if (((GameState *)gGameState)->players == 1) {
         if (gMatch->leftBatter == 0) {
             p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a0);
-            Pane_SetPosXY(((RemotePanel *)self)->obj1050, p[0], p[1]);
+            Pane_SetPosXY(((RemotePanel *)self)->picture3, p[0], p[1]);
             p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a4);
             Pane_SetPosXY(self + 0x1150, p[0], p[1]);
         } else {
             p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a8);
-            Pane_SetPosXY(((RemotePanel *)self)->obj1050, p[0], p[1]);
+            Pane_SetPosXY(((RemotePanel *)self)->picture3, p[0], p[1]);
             p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000ac);
             Pane_SetPosXY(self + 0x1150, p[0], p[1]);
         }
     } else {
         if (gMatch->leftBatter == 0) {
             p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a0);
-            Pane_SetPosXY(((RemotePanel *)self)->obj1050, p[0], p[1]);
+            Pane_SetPosXY(((RemotePanel *)self)->picture3, p[0], p[1]);
             p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a4);
             Pane_SetPosXY(self + 0x1150, p[0], p[1]);
         } else {
             p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a8);
-            Pane_SetPosXY(((RemotePanel *)self)->obj1050, p[0], p[1]);
+            Pane_SetPosXY(((RemotePanel *)self)->picture3, p[0], p[1]);
             p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000ac);
             Pane_SetPosXY(self + 0x1150, p[0], p[1]);
         }

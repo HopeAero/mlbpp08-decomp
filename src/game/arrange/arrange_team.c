@@ -1194,7 +1194,7 @@ extern "C" void Arrange_SortPlayers(Team *team) {
 #pragma cplusplus reset
 
 typedef struct RankedPlayerList {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ void *unk4;
     /* 0008 */ u8 pad8[0x4];
     /* 000C */ u8 objC[0x4];
@@ -1260,7 +1260,7 @@ void *RankedPlayer_Create(void *arg0) {
 /* Frees an entry of the list of players with their place. */
 void *RankedPlayer_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        u8 *p = (u8 *)arg0 + 4;
+        u8 *p = (u8 *)&((RankedPlayer *)arg0)->player;
         if (p != 0) Traits_Destroy(p + 0x7C, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1375,7 +1375,7 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void *RankedPlayerList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj08 *obj = ((VObj08 *)((RankedPlayerList *)arg0)->unk4);
-        *(void **)arg0 = ((u8 *)lbl_1_data_2E08);
+        ((RankedPlayerList *)arg0)->vtable = ((u8 *)lbl_1_data_2E08);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);

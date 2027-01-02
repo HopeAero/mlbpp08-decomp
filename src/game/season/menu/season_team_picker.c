@@ -1,5 +1,7 @@
 /* SeasonTeamPicker, TeamPlayerScrollList and RosterIdList. Code from 0x5B9CFC to 0x5BB9C8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -196,15 +198,22 @@ public:
     virtual void vf3C();
     virtual void vf40(void *);
 };
+typedef struct SeasonTeamWordmark {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x7D4];
+    /* 07D8 */ void *unk7D8;
+    /* 07DC */ u8 pad7DC[0x4];
+    /* 07E0 */ void *unk7E0;
+} SeasonTeamWordmark;
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma dont_inline on
 void *SeasonTeamWordmark_Create(void *arg0, void *arg1, void *arg2, void *arg3) {
     fn_1_23ED6C(arg0, arg2, arg3);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14F740);
-    *(void **)((u8 *)arg0 + 0x7D8) = arg1;
-    *(void **)((u8 *)arg0 + 0x7E0) = 0;
+    ((SeasonTeamWordmark *)arg0)->vtable = ((u8 *)lbl_1_data_14F740);
+    ((SeasonTeamWordmark *)arg0)->unk7D8 = arg1;
+    ((SeasonTeamWordmark *)arg0)->unk7E0 = 0;
     return arg0;
 }
 #pragma dont_inline reset
@@ -212,7 +221,7 @@ void *SeasonTeamWordmark_Create(void *arg0, void *arg1, void *arg2, void *arg3) 
 extern "C" void *SeasonTeamWordmark_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         VCls5B9 *obj = ((VObj5B9 *)arg0)->obj;
-        *(void **)arg0 = ((u8 *)lbl_1_data_14F740);
+        ((SeasonTeamWordmark *)arg0)->vtable = ((u8 *)lbl_1_data_14F740);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -318,7 +327,8 @@ void SeasonTeamWordmark_SetTeam(void *arg0, s32 arg1, s32 arg2) {
 }
 
 typedef struct TeamPlayerScrollList {
-    /* 0000 */ u8 pad0[0x8B0];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x8AC];
     /* 08B0 */ u8 obj8B0[0xB0];
     /* 0960 */ u8 obj960[0x4];
     /* 0964 */ u8 obj964[0x4];
@@ -326,7 +336,7 @@ typedef struct TeamPlayerScrollList {
 } TeamPlayerScrollList;
 void *TeamPlayerScrollList_Create(void *arg0) {
     ScrollList_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14F780);
+    ((TeamPlayerScrollList *)arg0)->vtable = ((u8 *)lbl_1_data_14F780);
     __construct_array(((TeamPlayerScrollList *)arg0)->obj8B0, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 0x2C);
     CursorFrameHolder_Init(((TeamPlayerScrollList *)arg0)->obj960, 0);
     WindowHolder_Init(((TeamPlayerScrollList *)arg0)->obj964, 0);
@@ -400,7 +410,7 @@ extern "C" void TeamPlayerScrollList_Build(u8 *arg0, void *arg1) {
         p++;
     }
     CursorFrameHolder_Set(((TeamPlayerScrollList *)arg0)->obj960, CursorFrame_New(arg1, 1));
-    Pane_SetRoot((void *)CursorFrameHolder_Access(arg0 + 0x960), 0);
+    Pane_SetRoot((void *)CursorFrameHolder_Access(arg0 + OFFSET_OF(TeamPlayerScrollList, obj960)), 0);
 }
 
 #pragma cplusplus on
@@ -426,8 +436,8 @@ extern "C" void TeamPlayerScrollList_Fill(u8 *arg0, s32 file, s32 arg2, s32 arg3
     }
     RosterSort_SortIdsByLevel(buf, n, team);
     for (s32 j = 0; j < n; j++) {
-        RosterIdList_Add(arg0 + 0x968, &buf[j]);
-        u16 *id = ((u16 *(*)(void *, s32))RosterIdList_GetAt)(arg0 + 0x968, j);
+        RosterIdList_Add(arg0 + OFFSET_OF(TeamPlayerScrollList, obj968), &buf[j]);
+        u16 *id = ((u16 *(*)(void *, s32))RosterIdList_GetAt)(arg0 + OFFSET_OF(TeamPlayerScrollList, obj968), j);
         PlayerNameCard_ShowPlayer((void *)(PlayerRowHolder_Get((int *)(((TeamPlayerScrollList *)arg0)->obj8B0) + j)), (void *)*id);
         ScrollListBase_AddRowNode(arg0, (void *)(PlayerRowHolder_Access((int *)(((TeamPlayerScrollList *)arg0)->obj8B0) + j)), 1);
     }
@@ -461,7 +471,7 @@ void TeamPlayerScrollList_LayoutRows(u8 *arg0, void *file, void *arg2) {
 
 void TeamPlayerScrollList_SetWindowPanel(u8 *arg0, void *file, void *arg2) {
     Window_Clear(WindowHolder_Access(((TeamPlayerScrollList *)arg0)->obj964));
-    Window_AddPanelByPair(WindowHolder_Access(arg0 + 0x964), file, arg2, 0, 0);
+    Window_AddPanelByPair(WindowHolder_Access(arg0 + OFFSET_OF(TeamPlayerScrollList, obj964)), file, arg2, 0, 0);
 }
 
 void TeamPlayerScrollList_SetCursorSize(void *arg0) {
@@ -510,7 +520,7 @@ int RosterIdList_Clear(RosterIdList *);
 void *RosterIdList_DestroyBlock(void *, s32);
 void *RosterIdList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_14F7F0);
+        ((RosterIdList *)arg0)->vtable = ((u8 *)lbl_1_data_14F7F0);
         RosterIdList_Clear(arg0);
         *(int *)(((char *)((RosterIdList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((RosterIdList *)arg0)->unk18) = 0;
@@ -566,8 +576,8 @@ int RosterIdList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = self->unk18;
-    *(void **)((char *)node + 4) = ((RosterIdList *)self)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = self->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((RosterIdList *)self)->obj10;
     *(void **)((char *)self->unk18 + 4) = node;
     self->unk18 = node;
     self->unk8 += 1;
@@ -623,7 +633,7 @@ void *RosterIdList_InitBlock(void *arg0) {
 extern "C" void *RosterIdList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         fn_1_4072EC_cls *p;
-        *(void **)arg0 = ((u32 *)lbl_1_data_14F7FC);
+        ((RosterIdList *)arg0)->vtable = ((u32 *)lbl_1_data_14F7FC);
         p = *(fn_1_4072EC_cls **)((u8 *)&((RosterIdList *)arg0)->unk4);
         if (p != 0) {
             delete p;
@@ -637,13 +647,13 @@ extern "C" void *RosterIdList_DestroyBlock(void *arg0, s32 arg1) {
 
 void *RosterIdList_Get(void *arg0, u32 idx) {
     u32 n = idx / 0x2C;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(RosterIdList, obj10);
     u32 i;
     idx -= n * 0x2C;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return node + idx * 2 + 0xc;
+    return node + idx * 2 + OFFSET_OF(ListBlock, items);
 }
 
 void **SeasonTeamPicker_Create(void **);
@@ -833,7 +843,7 @@ s32 SeasonTeamPicker_GetTeam(u8 *arg0) {
     if (TeamPicker_IsSamePlace(((SeasonTeamPicker *)arg0)->obj658, local8)) {
         return 0x2c;
     }
-    return *(s32 *)((u8 *)TeamPicker_GetEntry(arg0 + 0x658) + 0x14);
+    return *(s32 *)((u8 *)TeamPicker_GetEntry(arg0 + OFFSET_OF(SeasonTeamPicker, obj658)) + 0x14);
 }
 
 s32 SeasonTeamPicker_GetNextTeam(u8 *arg0) {
@@ -848,7 +858,7 @@ s32 SeasonTeamPicker_GetNextTeam(u8 *arg0) {
     TeamPicker_StepForward(local18, local20, 0);
     TeamPicker_GetEndPlace(local10, ((SeasonTeamPicker *)arg0)->obj38);
     if (TeamPicker_IsSamePlace(local20, local10)) {
-        TeamPicker_GetFirstPlace(local8, arg0 + 0x38);
+        TeamPicker_GetFirstPlace(local8, arg0 + OFFSET_OF(SeasonTeamPicker, obj38));
         TeamPicker_CopyPlace(local20, local8);
     }
     return *(s32 *)((u8 *)TeamPicker_GetEntry(local20) + 0x14);
@@ -885,9 +895,9 @@ s32 SeasonTeamPicker_GetNextGroupTeam(u8 *arg0) {
     }
     for (i = 0; i < TeamPicker_CountToNextGroup(arg0); i++) {
         TeamPicker_StepForward(local18, local20, 0);
-        TeamPicker_GetEndPlace(local10, arg0 + 0x38);
+        TeamPicker_GetEndPlace(local10, arg0 + OFFSET_OF(SeasonTeamPicker, obj38));
         if (TeamPicker_IsSamePlace(local20, local10) != 0) {
-            TeamPicker_GetFirstPlace(local8, arg0 + 0x38);
+            TeamPicker_GetFirstPlace(local8, arg0 + OFFSET_OF(SeasonTeamPicker, obj38));
             TeamPicker_CopyPlace(local20, local8);
         }
     }
@@ -906,9 +916,9 @@ s32 SeasonTeamPicker_GetPreviousGroupTeam(u8 *arg0) {
         return 0x2c;
     }
     for (i = 0; i < TeamPicker_CountToPreviousGroup(arg0); i++) {
-        TeamPicker_GetFirstPlace(local18, arg0 + 0x38);
+        TeamPicker_GetFirstPlace(local18, arg0 + OFFSET_OF(SeasonTeamPicker, obj38));
         if (TeamPicker_IsSamePlace(local20, local18) != 0) {
-            TeamPicker_GetEndPlace(local10, arg0 + 0x38);
+            TeamPicker_GetEndPlace(local10, arg0 + OFFSET_OF(SeasonTeamPicker, obj38));
             TeamPicker_CopyPlace(local20, local10);
         }
         TeamPicker_StepBack(local8, local20, 0);

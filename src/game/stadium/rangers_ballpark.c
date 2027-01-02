@@ -304,7 +304,7 @@ s32 RangersBallpark_Open(s32 arg0, s32 arg1, s32 arg2) {
 
 typedef struct RangersBallpark {
     /* 0000 */ u8 pad0[0x40];
-    /* 0040 */ u8 obj40[0x284];
+    /* 0040 */ u8 playCamera[0x284];
     /* 02C4 */ s32 unk2C4;
     /* 02C8 */ u8 pad2C8[0x14];
     /* 02DC */ void *unk2DC;
@@ -321,7 +321,7 @@ typedef struct RangersBallpark {
     /* 06FC */ u8 pad6FC[0x80];
     /* 077C */ u8 unk77C;
     /* 077D */ u8 pad77D[0xBF];
-    /* 083C */ void *unk83C;
+    /* 083C */ void *fireworks;
     /* 0840 */ u8 unk840;
 } RangersBallpark;
 /* Asks for the files of Rangers Ballpark (Texas), with the ones of the fireworks. */
@@ -372,8 +372,8 @@ extern "C" void RangersBallpark_RunHomeRunShow(VC702330 *self, s32 arg1) {
                 f32 a[4] __attribute__((aligned(16)));
                 f32 b[4] __attribute__((aligned(16)));
                 ((RangersBallpark *)self)->unk840 = 1;
-                *(Vec3u_6F61B0 *)((u8 *)self + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_167368;
-                M2C_FIELD(self, s32 *, 0x83C) = Fireworks_Open((s32)self, ((RangersBallpark *)self)->unk5DC, (s32)Scene_GetCamera(((RangersBallpark *)self)->unk2DC, 0));
+                *(Vec3u_6F61B0 *)(&((RangersBallpark *)self)->playCamera[188]) = *(Vec3u_6F61B0 *)lbl_1_data_167368;
+                *(s32 *)&((RangersBallpark *)self)->fireworks = Fireworks_Open((s32)self, ((RangersBallpark *)self)->unk5DC, (s32)Scene_GetCamera(((RangersBallpark *)self)->unk2DC, 0));
                 a[0] = 0.0f;
                 a[1] = 550.0f;
                 a[2] = -1900.0f;
@@ -382,18 +382,18 @@ extern "C" void RangersBallpark_RunHomeRunShow(VC702330 *self, s32 arg1) {
                 b[1] = 100.0f;
                 b[2] = 0.0f;
                 b[3] = 1.0f;
-                Fireworks_SetArea(((RangersBallpark *)self)->unk83C, a, b);
-                Fireworks_SetSize(((RangersBallpark *)self)->unk83C, 1.0f, 0.2f);
-                Fireworks_SetPace(((RangersBallpark *)self)->unk83C, 10, 30);
-                Fireworks_SetOn(((u8 *)((RangersBallpark *)self)->unk83C), 1);
+                Fireworks_SetArea(((RangersBallpark *)self)->fireworks, a, b);
+                Fireworks_SetSize(((RangersBallpark *)self)->fireworks, 1.0f, 0.2f);
+                Fireworks_SetPace(((RangersBallpark *)self)->fireworks, 10, 30);
+                Fireworks_SetOn(((u8 *)((RangersBallpark *)self)->fireworks), 1);
             }
         } else if (arg1 == 2) {
             if (((RangersBallpark *)self)->unk840 != 0) {
-                *(Vec3u_6F61B0 *)((u8 *)self + 0xFC) = *(Vec3u_6F61B0 *)__ptmf_null;
+                *(Vec3u_6F61B0 *)(&((RangersBallpark *)self)->playCamera[188]) = *(Vec3u_6F61B0 *)__ptmf_null;
                 ((RangersBallpark *)self)->unk840 = 0;
-                if (((RangersBallpark *)self)->unk83C != 0) {
-                    Task_Kill(((RangersBallpark *)self)->unk83C);
-                    ((RangersBallpark *)self)->unk83C = 0;
+                if (((RangersBallpark *)self)->fireworks != 0) {
+                    Task_Kill(((RangersBallpark *)self)->fireworks);
+                    ((RangersBallpark *)self)->fireworks = 0;
                 }
             }
             StadiumMesh_ClearSpecialHit(((RangersBallpark *)self)->obj6D0);
@@ -422,7 +422,7 @@ void RangersBallpark_StartHomeRunCamera(void *arg0, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
     if (((RangersBallpark *)arg0)->unk840 != 0) {
         f32 k;
-        PlayCamera_UsePlace(((RangersBallpark *)arg0)->obj40, 0xC);
+        PlayCamera_UsePlace(((RangersBallpark *)arg0)->playCamera, 0xC);
         v[0] = 0.0f;
         v[1] = 500.0f;
         v[2] = -1900.0f;
@@ -432,10 +432,10 @@ void RangersBallpark_StartHomeRunCamera(void *arg0, s32 arg1) {
         ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
         ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
         k = 15.5f;
-        ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((RangersBallpark *)arg0)->obj40);
-        *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_167374;
+        ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((RangersBallpark *)arg0)->playCamera);
+        *(Vec3u_6F61B0 *)(&((RangersBallpark *)arg0)->playCamera[188]) = *(Vec3u_6F61B0 *)lbl_1_data_167374;
     } else {
-        PlayCamera_StartHomeRunTrot(((RangersBallpark *)arg0)->obj40);
+        PlayCamera_StartHomeRunTrot(((RangersBallpark *)arg0)->playCamera);
     }
 }
 
@@ -443,12 +443,12 @@ void RangersBallpark_StartHomeRunCamera(void *arg0, s32 arg1) {
 void RangersBallpark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
     if (((RangersBallpark *)arg0)->unk840 == 0) {
-        PlayCamera_UpdateHomeRunTrot(((RangersBallpark *)arg0)->obj40);
-    } else if (PlayCamera_TryCutGameEndingTrot(((RangersBallpark *)arg0)->obj40) == 0) {
+        PlayCamera_UpdateHomeRunTrot(((RangersBallpark *)arg0)->playCamera);
+    } else if (PlayCamera_TryCutGameEndingTrot(((RangersBallpark *)arg0)->playCamera) == 0) {
         if (((RangersBallpark *)arg0)->unk2C4 > 0) {
             f32 k;
             ((RangersBallpark *)arg0)->unk2C4 -= 1;
-            PlayCamera_Approach(((RangersBallpark *)arg0)->obj40, 0.1f);
+            PlayCamera_Approach(((RangersBallpark *)arg0)->playCamera, 0.1f);
             v[0] = 0.0f;
             v[1] = 500.0f;
             v[2] = -1900.0f;
@@ -457,9 +457,9 @@ void RangersBallpark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
             ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
             ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
             k = 15.5f;
-            ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((RangersBallpark *)arg0)->obj40);
+            ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((RangersBallpark *)arg0)->playCamera);
         } else if (((RangersBallpark *)arg0)->unk2C4 == 0) {
-            PlayCamera_StartHomeRunThirdBase(((RangersBallpark *)arg0)->obj40);
+            PlayCamera_StartHomeRunThirdBase(((RangersBallpark *)arg0)->playCamera);
         }
     }
 }

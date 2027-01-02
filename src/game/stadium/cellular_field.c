@@ -15,16 +15,17 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "engine/memory.h"
 #include "engine/system/task.h"
+#include "engine/scene/types.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 #pragma cplusplus on
 static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
+    step = ((Node3D *)part)->position.y + step;
+    ((Node3D *)part)->position.y = step;
     if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
+        ((Node3D *)part)->position.y = limit;
         Node3D_SetChanged(part, 1);
     }
 }
@@ -97,7 +98,7 @@ s32 CellularField_Open(s32 arg0, s32 arg1, s32 arg2) {
 
 typedef struct CellularField {
     /* 0000 */ u8 pad0[0x40];
-    /* 0040 */ u8 obj40[0x284];
+    /* 0040 */ u8 playCamera[0x284];
     /* 02C4 */ s32 unk2C4;
     /* 02C8 */ u8 pad2C8[0x14];
     /* 02DC */ void *unk2DC;
@@ -108,7 +109,7 @@ typedef struct CellularField {
     /* 05E0 */ u8 pad5E0[0xCC];
     /* 06AC */ void *unk6AC;
     /* 06B0 */ u8 pad6B0[0x18C];
-    /* 083C */ void *unk83C;
+    /* 083C */ void *fireworks;
     /* 0840 */ u8 unk840;
 } CellularField;
 extern void Stadium_RequestFiles(void *);
@@ -179,8 +180,8 @@ extern "C" void CellularField_RunHomeRunShow(VC702330 *self, s32 arg1) {
                 f32 a[4] __attribute__((aligned(16)));
                 f32 b[4] __attribute__((aligned(16)));
                 ((CellularField *)self)->unk840 = 1;
-                *(Vec3u_6F61B0 *)((u8 *)self + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_165698;
-                M2C_FIELD(self, s32 *, 0x83C) = Fireworks_Open((s32)self, ((CellularField *)self)->unk5DC, (s32)Scene_GetCamera(((CellularField *)self)->unk2DC, 0));
+                *(Vec3u_6F61B0 *)(&((CellularField *)self)->playCamera[188]) = *(Vec3u_6F61B0 *)lbl_1_data_165698;
+                *(s32 *)&((CellularField *)self)->fireworks = Fireworks_Open((s32)self, ((CellularField *)self)->unk5DC, (s32)Scene_GetCamera(((CellularField *)self)->unk2DC, 0));
                 a[0] = 0.0f;
                 a[1] = 550.0f;
                 a[2] = -1700.0f;
@@ -189,18 +190,18 @@ extern "C" void CellularField_RunHomeRunShow(VC702330 *self, s32 arg1) {
                 b[1] = 100.0f;
                 b[2] = 0.0f;
                 b[3] = 1.0f;
-                Fireworks_SetArea(((CellularField *)self)->unk83C, a, b);
-                Fireworks_SetSize(((CellularField *)self)->unk83C, 1.0f, 0.2f);
-                Fireworks_SetPace(((CellularField *)self)->unk83C, 10, 30);
-                Fireworks_SetOn(((u8 *)((CellularField *)self)->unk83C), 1);
+                Fireworks_SetArea(((CellularField *)self)->fireworks, a, b);
+                Fireworks_SetSize(((CellularField *)self)->fireworks, 1.0f, 0.2f);
+                Fireworks_SetPace(((CellularField *)self)->fireworks, 10, 30);
+                Fireworks_SetOn(((u8 *)((CellularField *)self)->fireworks), 1);
             }
         } else if (arg1 == 2) {
             if (((CellularField *)self)->unk840 != 0) {
                 ((CellularField *)self)->unk840 = 0;
-                *(Vec3u_6F61B0 *)((u8 *)self + 0xFC) = *(Vec3u_6F61B0 *)__ptmf_null;
-                if (((CellularField *)self)->unk83C != 0) {
-                    Task_Kill(((CellularField *)self)->unk83C);
-                    ((CellularField *)self)->unk83C = 0;
+                *(Vec3u_6F61B0 *)(&((CellularField *)self)->playCamera[188]) = *(Vec3u_6F61B0 *)__ptmf_null;
+                if (((CellularField *)self)->fireworks != 0) {
+                    Task_Kill(((CellularField *)self)->fireworks);
+                    ((CellularField *)self)->fireworks = 0;
                 }
             }
         }
@@ -225,7 +226,7 @@ s32 CellularField_GetHomeRunShow(void *arg0) {
 void CellularField_StartHomeRunCamera(void *arg0, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
     if (((CellularField *)arg0)->unk840 != 0) {
-        PlayCamera_UsePlace(((CellularField *)arg0)->obj40, 0xC);
+        PlayCamera_UsePlace(((CellularField *)arg0)->playCamera, 0xC);
         v[0] = 0.0f;
         v[1] = 500.0f;
         v[2] = -1700.0f;
@@ -234,10 +235,10 @@ void CellularField_StartHomeRunCamera(void *arg0, s32 arg1) {
         ((FieldPlay *)gField)->cameraToX = v[0] / 10.26739f;
         ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
         ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
-        ((FieldPlay *)gField)->unk6C = 4228.1807f / PlayCamera_GetDistance(((CellularField *)arg0)->obj40);
-        *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_1656A4;
+        ((FieldPlay *)gField)->unk6C = 4228.1807f / PlayCamera_GetDistance(((CellularField *)arg0)->playCamera);
+        *(Vec3u_6F61B0 *)(&((CellularField *)arg0)->playCamera[188]) = *(Vec3u_6F61B0 *)lbl_1_data_1656A4;
     } else {
-        PlayCamera_StartHomeRunTrot(((CellularField *)arg0)->obj40);
+        PlayCamera_StartHomeRunTrot(((CellularField *)arg0)->playCamera);
     }
 }
 
@@ -245,11 +246,11 @@ void CellularField_StartHomeRunCamera(void *arg0, s32 arg1) {
 void CellularField_UpdateHomeRunCamera(void *arg0, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
     if (((CellularField *)arg0)->unk840 == 0) {
-        PlayCamera_UpdateHomeRunTrot(((CellularField *)arg0)->obj40);
-    } else if (PlayCamera_TryCutGameEndingTrot(((CellularField *)arg0)->obj40) == 0) {
+        PlayCamera_UpdateHomeRunTrot(((CellularField *)arg0)->playCamera);
+    } else if (PlayCamera_TryCutGameEndingTrot(((CellularField *)arg0)->playCamera) == 0) {
         if (((CellularField *)arg0)->unk2C4 > 0) {
             ((CellularField *)arg0)->unk2C4 -= 1;
-            PlayCamera_Approach(((CellularField *)arg0)->obj40, 0.1f);
+            PlayCamera_Approach(((CellularField *)arg0)->playCamera, 0.1f);
             v[0] = 0.0f;
             v[1] = 500.0f;
             v[2] = -1700.0f;
@@ -257,9 +258,9 @@ void CellularField_UpdateHomeRunCamera(void *arg0, s32 arg1) {
             ((FieldPlay *)gField)->cameraToX = v[0] / 10.26739f;
             ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
             ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
-            ((FieldPlay *)gField)->unk6C = 4974.33f / PlayCamera_GetDistance(((CellularField *)arg0)->obj40);
+            ((FieldPlay *)gField)->unk6C = 4974.33f / PlayCamera_GetDistance(((CellularField *)arg0)->playCamera);
         } else if (((CellularField *)arg0)->unk2C4 == 0) {
-            PlayCamera_StartHomeRunThirdBase(((CellularField *)arg0)->obj40);
+            PlayCamera_StartHomeRunThirdBase(((CellularField *)arg0)->playCamera);
         }
     }
 }

@@ -1,5 +1,11 @@
 /* GameList, CalendarTitle and TeamList. Code from 0x6279FC to 0x628934 of ovl_main. */
 #include "common.h"
+#include "game/league/team_list_data.h"
+#include "game/season/game_list_data.h"
+#include "game/season/set_level_data.h"
+#include "game/season/find_slot_data.h"
+#include "game/season/l612_a14_data.h"
+#include "game/roster/player_stats.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -145,9 +151,9 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 extern s32 Schedule_IsGameTeam(void *, s32, s32);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
-    *(void **)p = lbl_1_data_155190;
-    *(s32 *)((u8 *)p + 0xDC) = 0;
-    *(s32 *)((u8 *)p + 0xE0) = 0;
+    ((L612A14 *)p)->vtable = lbl_1_data_155190;
+    ((L612A14 *)p)->unkDC = 0;
+    ((L612A14 *)p)->unkE0 = 0;
     return p;
 }
 static inline u8 fn_1_slot14(void) { return 0x14; }
@@ -231,7 +237,7 @@ static inline u32 get60FB_rec2C(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x2C / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saveChances;
 }
 
 static inline u32 get60FB_rec28(s32 arg0) {
@@ -239,7 +245,7 @@ static inline u32 get60FB_rec28(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x28 / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saves;
 }
 
 #pragma dont_inline on
@@ -389,14 +395,14 @@ public:
 static inline s32 FindSlot_612178(u8 *self, s32 chara) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (BracketLine_IsTeam(*(void **)(self + i * 4 + 0x38), chara) != 0) {
+        if (BracketLine_IsTeam(((FindSlot *)self)->unk38[i], chara) != 0) {
             return i;
         }
     }
     return 0;
 }
 static inline void SetLevel_612178(u8 *self, s32 chara, s32 level) {
-    BracketLine_SetLastStretch(*(void **)(self + FindSlot_612178(self, chara) * 4 + 0x38), level);
+    BracketLine_SetLastStretch(((SetLevel *)self)->unk38[FindSlot_612178(self, chara)], level);
 }
 #pragma cplusplus on
 static inline void CallVf20_612178(void *obj, s32 v) {
@@ -1357,7 +1363,7 @@ extern "C" void *CalendarTitle_Destroy(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     VDel5557D4 *o;
     if (arg0 != NULL) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_155B90);
+        ((CalendarTitle *)arg0)->vtable = ((u8 *)lbl_1_data_155B90);
         o = *(VDel5557D4 **)((u8 *)&((CalendarTitle *)p)->unk170);
         if (o != NULL) {
             if (o != NULL) {
@@ -1481,8 +1487,8 @@ void CalendarTitle_SetMonthColor(void *, s32);
 /* Shows the year and the month over the calendar. */
 void CalendarTitle_SetMonth(void *arg0, s32 arg1, s32 arg2) {
     s32 v;
-    Picture_Load(M2C_FIELD(arg0, void **, 0x164), FILE_season_schedule, firstTex627BE0[arg1]);
-    Picture_Load(M2C_FIELD(arg0, void **, 0x168), FILE_season_schedule, secondTex627BE0[arg2 - 1]);
+    Picture_Load(((void *)((CalendarTitle *)arg0)->unk164), FILE_season_schedule, firstTex627BE0[arg1]);
+    Picture_Load(((void *)((CalendarTitle *)arg0)->unk168), FILE_season_schedule, secondTex627BE0[arg2 - 1]);
     v = arg2 - 1;
     if (v < 0 || v > 11) {
         v = 4;
@@ -1579,7 +1585,7 @@ int TeamList_ArePositionsEqual(void *arg0, void *arg1) {
 #pragma cplusplus on
 struct VObj628164 { virtual void vf08(); virtual void *vf0C(); };
 extern "C" void *TeamList_MovePrev(void *arg0) {
-    *(void **)arg0 = (*(VObj628164 **)arg0)->vf0C();
+    ((TeamList *)arg0)->vtable = (((VObj628164 *)((TeamList *)arg0)->vtable))->vf0C();
     return arg0;
 }
 #pragma cplusplus reset
@@ -1755,9 +1761,9 @@ void GameList_SwapSides(void *arg0) {
 void *CalendarEventRow_Create(void *arg0) {
     CalendarListRow_Create(arg0);
     ((CalendarEventRow *)arg0)->vtable = lbl_1_data_155C10;
-    WindowHolder_Init((u8 *)arg0 + 0xEC, 0);
-    __construct_array((u8 *)arg0 + 0xF0, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 3);
-    MonthIconHolder_Init((int *)((u8 *)arg0 + 0xFC), 0);
+    WindowHolder_Init(((CalendarEventRow *)arg0)->objEC, 0);
+    __construct_array(((CalendarEventRow *)arg0)->objF0, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 3);
+    MonthIconHolder_Init((int *)((CalendarEventRow *)arg0)->objFC, 0);
     ((CalendarEventRow *)arg0)->unk100 = -1;
     return arg0;
 }
@@ -1765,9 +1771,9 @@ void *CalendarEventRow_Create(void *arg0) {
 
 void *CalendarEventRow_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        MonthIconHolder_Destroy((int *)((u8 *)arg0 + 0xFC), -1);
-        __destroy_arr((u8 *)arg0 + 0xF0, NumberTextHolder_Destroy, 4, 3);
-        WindowHolder_Destroy((u8 *)arg0 + 0xEC, -1);
+        MonthIconHolder_Destroy((int *)((CalendarEventRow *)arg0)->objFC, -1);
+        __destroy_arr(((CalendarEventRow *)arg0)->objF0, NumberTextHolder_Destroy, 4, 3);
+        WindowHolder_Destroy(((CalendarEventRow *)arg0)->objEC, -1);
         CalendarListRow_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

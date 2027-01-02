@@ -1,5 +1,8 @@
 /* SuccessResume. Code from 0x1E3B50 to 0x1E51E8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_blink_window_data.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
@@ -78,34 +81,28 @@ extern void* gSuccessResume[];
 /* Gives the screen of the story in progress if it is open. */
 void* SuccessResume_Get(void) { return gSuccessResume[0]; }
 
+/* 0x134 bytes */
 typedef struct SuccessResume {
-    /* 0000 */ u8 pad0[0x35];
-    /* 0035 */ s8 unk35;
-    /* 0036 */ u8 pad36[0x2];
-    /* 0038 */ void *unk38;
-    /* 003C */ s8 unk3C;
-    /* 003D */ u8 pad3D[0x1];
-    /* 003E */ s8 unk3E;
-    /* 003F */ u8 pad3F[0xAD];
-    /* 00EC */ void *unkEC;
-    /* 00F0 */ s32 unkF0;
-    /* 00F4 */ s32 unkF4;
-    /* 00F8 */ void *unkF8;
-    /* 00FC */ void *unkFC;
-    /* 0100 */ void *unk100;
-    /* 0104 */ s32 unk104;
-    /* 0108 */ void *unk108;
-    /* 010C */ u8 pad10C[0x10];
-    /* 011C */ u8 obj11C[0x1];
-    /* 011D */ u8 obj11D[0x1];
-    /* 011E */ u8 obj11E[0x2];
-    /* 0120 */ s32 unk120;
-    /* 0124 */ s32 unk124;
-    /* 0128 */ void *unk128;
-    /* 012C */ u8 pad12C[0x2];
-    /* 012E */ s16 unk12E;
-    /* 0130 */ s16 unk130;
+    /* 000 */ SuccessBlinkWindow window;
+    /* 0F0 */ s32 unkF0;
+    /* 0F4 */ s32 unkF4;
+    /* 0F8 */ void *surfBuilder;
+    /* 0FC */ void *pictureFC;
+    /* 100 */ void *picture100;
+    /* 104 */ s32 unk104;
+    /* 108 */ void *picture108;
+    /* 10C */ u8 pad10C[0x10];
+    /* 11C */ u8 unk11C;
+    /* 11D */ u8 unk11D;
+    /* 11E */ u8 unk11E;
+    /* 120 */ s32 unk120;
+    /* 124 */ s32 unk124;
+    /* 128 */ void *picture128;
+    /* 12C */ u8 unk12C;
+    /* 12E */ s16 unk12E;
+    /* 130 */ s16 unk130;
 } SuccessResume;
+
 #pragma cplusplus on
 /* Prepares the screen of the story in progress. */
 extern "C" void *SuccessResume_Create(Obj1EA *arg0, void *arg1) {
@@ -116,13 +113,13 @@ extern "C" void *SuccessResume_Create(Obj1EA *arg0, void *arg1) {
     extern void SuccessResume_Init(void *);
     SuccessBlinkWindow_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_4B130);
-    ((SuccessResume *)arg0)->unkEC = arg1;
+    *(void * *)((u8 *)((SuccessResume *)arg0) + OFFSET_OF(SuccessResume, window.unkEC)) = arg1;
     ((SuccessResume *)arg0)->unkF0 = 0;
-    *(((SuccessResume *)arg0)->obj11D) = 0;
+    *((&((SuccessResume *)arg0)->unk11D)) = 0;
     ((SuccessResume *)arg0)->unk120 = 2;
     *(s32 *)lbl_1_bss_94DC = 3;
-    *(((SuccessResume *)arg0)->obj11E) = 0;
-    ((F138 *)(lbl_1_bss_BA58 + 0x138))->b6 = 0;
+    *((&((SuccessResume *)arg0)->unk11E)) = 0;
+    ((F138 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags138)))->b6 = 0;
     SuccessResume_Init(arg0);
     arg0->vf1C(0);
     return arg0;
@@ -160,7 +157,7 @@ extern "C" void SuccessResume_Update(void *arg0) {
     extern int SuccessResume_UpdateUse(Obj1EA *);
     extern int SuccessResume_WaitExit(void *);
     extern int SuccessResume_Finish(void *);
-    switch (((SuccessResume *)arg0)->unk35) {
+    switch (*(s8 *)((u8 *)((SuccessResume *)arg0) + 0x35)) {
     case 0:
         if ((u32)SuccessResume_LoadFiles(arg0) == 1) ((V1DF354 *)arg0)->vf1C(1);
         break;
@@ -214,7 +211,7 @@ extern s32 SuccessResume_ReadButtons(void *);
 #pragma cplusplus on
 /* One frame of the question. */
 extern "C" int SuccessResume_UpdateUse(Obj1EA *arg0) {
-    if ((*((s8 *)arg0 + 0x11D) != 0 ? 1 : SuccessResume_ReadButtons(arg0)) != 0) {
+    if (((s8)((SuccessResume *)arg0)->unk11D != 0 ? 1 : SuccessResume_ReadButtons(arg0)) != 0) {
         SuccessResume_Slide(arg0, -1);
         return 1;
     }
@@ -281,16 +278,16 @@ extern "C" s32 SuccessResume_ReadButtons(void *arg0) {
 /* Moves the cursor between yes and no. */
 extern "C" void SuccessResume_MoveCursor(Obj1EA *obj, s32 arg1) {
     u8 *arg0 = (u8 *)obj;
-    s8 old = arg0[0x3C];
+    s8 old = (u8)((SuccessResume *)arg0)->window.unk3C;
     switch (arg1) {
     case 1:
         if (old == 0) {
-            arg0[0x3C] ^= 1;
+            *(u8 *)&((SuccessResume *)arg0)->window.unk3C ^= 1;
         }
         break;
     case 2:
         if (old != 0) {
-            arg0[0x3C] ^= 1;
+            *(u8 *)&((SuccessResume *)arg0)->window.unk3C ^= 1;
         }
         break;
     }
@@ -308,7 +305,7 @@ s32 SuccessResume_Accept(u8 *arg0) {
     s32 next;
 
     Sound_Post(0x1001);
-    if (((SuccessResume *)arg0)->unk3C) {
+    if (((SuccessResume *)arg0)->window.unk3C) {
         if (((SuccessResume *)arg0)->unk120 == 2) {
             next = 3;
         } else if (((SuccessResume *)arg0)->unk120 == 3) {
@@ -520,26 +517,26 @@ extern "C" void SuccessResume_Build(void *arg0) {
     u8 *self = (u8 *)arg0;
     *(void **)((u8 *)&((SuccessResume *)self)->unkF4) = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroupAt((void *)(((SuccessResume *)self)->unkF4), FILE_ScsFLoad, 0x400006C8, 1, 1);
-    ((SuccessResume *)self)->unkFC = Picture_AddFromImage(((SuccessResume *)self)->unkEC, (void *)SurfBuilder_Build((void *)(((SuccessResume *)self)->unkF4), 1), 0);
-    Pane_SetRoot(((SuccessResume *)self)->unkFC, 1);
-    *(((SuccessResume *)self)->obj11C) = 0;
+    ((SuccessResume *)self)->pictureFC = Picture_AddFromImage(*(void * *)((u8 *)((SuccessResume *)self) + OFFSET_OF(SuccessResume, window.unkEC)), (void *)SurfBuilder_Build((void *)(((SuccessResume *)self)->unkF4), 1), 0);
+    Pane_SetRoot(((SuccessResume *)self)->pictureFC, 1);
+    *((&((SuccessResume *)self)->unk11C)) = 0;
     ((SuccessResume *)self)->unkF0 = (s32)SuccessStatusPanel_Get();
     if (((SuccessResume *)self)->unkF0 == 0) {
         ((SuccessResume *)self)->unkF0 = (s32)SuccessStatusPanel_Open(self);
-        *(((SuccessResume *)self)->obj11C) = 1;
+        *((&((SuccessResume *)self)->unk11C)) = 1;
     }
     if (((SuccessResume *)self)->unkF0 != 0) {
         SuccessStatusPanel_ShowAtOnce((u8 *)(((SuccessResume *)self)->unkF0));
         SuccessStatusPanel_SetHeight((u8 *)(((SuccessResume *)self)->unkF0), 0x100);
     }
     SuccessResume_BuildGauge(self);
-    ((SuccessResume *)self)->unk100 = Picture_AddEmpty(((SuccessResume *)self)->unkEC);
-    Pane_SetRoot(((SuccessResume *)self)->unk100, 1);
-    ((SuccessResume *)self)->unkF8 = SurfBuilder_Create(0x40);
-    SuccessWindow_DrawPictureList(((SuccessResume *)self)->unk100, *(s32 *)((u8 *)&((SuccessResume *)self)->unkF8), FILE_ScsFLoad, ((u8 *)lbl_1_data_4B188));
-    ((SuccessResume *)self)->unk108 = Picture_AddEmpty(((SuccessResume *)self)->unk100);
+    ((SuccessResume *)self)->picture100 = Picture_AddEmpty(*(void * *)((u8 *)((SuccessResume *)self) + OFFSET_OF(SuccessResume, window.unkEC)));
+    Pane_SetRoot(((SuccessResume *)self)->picture100, 1);
+    ((SuccessResume *)self)->surfBuilder = SurfBuilder_Create(0x40);
+    SuccessWindow_DrawPictureList(((SuccessResume *)self)->picture100, *(s32 *)((u8 *)&((SuccessResume *)self)->surfBuilder), FILE_ScsFLoad, ((u8 *)lbl_1_data_4B188));
+    ((SuccessResume *)self)->picture108 = Picture_AddEmpty(((SuccessResume *)self)->picture100);
     SuccessResume_DrawQuestion(self);
-    ((VObj1E4734 *)self)->vf20(((SuccessResume *)self)->unk100, 1);
+    ((VObj1E4734 *)self)->vf20(((SuccessResume *)self)->picture100, 1);
 }
 
 /* Draws the question and its two answers. */
@@ -547,7 +544,7 @@ extern "C" void SuccessResume_DrawQuestion(u8 *arg0) {
     extern s32 lbl_1_data_4B200[];
     s32 i;
     s32 idx;
-    if (*(s32 *)((u8 *)&((SuccessResume *)arg0)->unkFC) != 0) {
+    if (*(s32 *)((u8 *)&((SuccessResume *)arg0)->pictureFC) != 0) {
         Obj1F01B0 *obj = *(Obj1F01B0 **)((u8 *)&((SuccessResume *)arg0)->unk104);
         if (obj != 0) {
             delete obj;
@@ -569,7 +566,7 @@ extern "C" void SuccessResume_DrawQuestion(u8 *arg0) {
             s16 *p = Layout_GetPlace(FILE_ScsFLoad, i != 0 ? 0x40000098 : 0x40000090);
             SurfBuilder_AddFromFileAt((void *)(((SuccessResume *)arg0)->unk104), FILE_ScsFLoad, lbl_1_data_4B200[i + 5], p[0], p[1]);
         }
-        Picture_SetData(((SuccessResume *)arg0)->unk108, (void *)((s32)SurfBuilder_Build((void *)(((SuccessResume *)arg0)->unk104), 1)));
+        Picture_SetData(((SuccessResume *)arg0)->picture108, (void *)((s32)SurfBuilder_Build((void *)(((SuccessResume *)arg0)->unk104), 1)));
     }
 }
 extern u32 lbl_1_data_4B220[];
@@ -637,34 +634,34 @@ void SuccessResume_DrawCursor(u8 *arg0) {
     extern s32 lbl_1_data_4B200[];
     s16 *p;
     s32 x;
-    Picture_Load(((SuccessResume *)arg0)->unk38, FILE_ScsFLoad, lbl_1_data_4B200[((SuccessResume *)arg0)->unk3E + 3]);
-    p = Layout_GetPlace(FILE_ScsFLoad, ((SuccessResume *)arg0)->unk3C != 0 ? 0x40000094 : 0x4000008C);
+    Picture_Load(((SuccessResume *)arg0)->window.picture, FILE_ScsFLoad, lbl_1_data_4B200[(s8)((SuccessResume *)arg0)->window.unk3E + 3]);
+    p = Layout_GetPlace(FILE_ScsFLoad, ((SuccessResume *)arg0)->window.unk3C != 0 ? 0x40000094 : 0x4000008C);
     x = p[0];
     x += 0x10;
-    if (((SuccessResume *)arg0)->unk3C != 0) {
+    if (((SuccessResume *)arg0)->window.unk3C != 0) {
         x += 4;
     }
-    Pane_SetPosXY(((SuccessResume *)arg0)->unk38, (f32)x, (f32)p[1]);
+    Pane_SetPosXY(((SuccessResume *)arg0)->window.picture, (f32)x, (f32)p[1]);
 }
 
 /* Builds the date of the story in progress. */
 void SuccessResume_BuildDate(u8 *arg0) {
-    arg0[0x12C] = 1;
+    ((SuccessResume *)arg0)->unk12C = 1;
     ((SuccessResume *)arg0)->unk130 = 0x94;
     ((SuccessResume *)arg0)->unk12E = 0x94;
-    ((SuccessResume *)arg0)->unk128 = Picture_AddEmpty(((SuccessResume *)arg0)->unkEC);
-    Pane_SetRoot(((SuccessResume *)arg0)->unk128, 1);
+    ((SuccessResume *)arg0)->picture128 = Picture_AddEmpty(*(void * *)((u8 *)((SuccessResume *)arg0) + OFFSET_OF(SuccessResume, window.unkEC)));
+    Pane_SetRoot(((SuccessResume *)arg0)->picture128, 1);
     SuccessResume_DrawDate(arg0);
 }
 
 #pragma cplusplus on
 /* Starts taking the date away. */
 extern "C" void SuccessResume_StartDateExit(u8 *arg0) {
-    Obj1EBD04 *p = ((Obj1EBD04 *)((SuccessResume *)arg0)->unk128);
+    Obj1EBD04 *p = ((Obj1EBD04 *)((SuccessResume *)arg0)->picture128);
     if (p == 0) {
         return;
     }
-    arg0[0x12C] = 3;
+    ((SuccessResume *)arg0)->unk12C = 3;
     return p->vf10(1);
 }
 extern "C" void SuccessResume_DrawDatePicture(u8 *arg0, s32 arg1, s32 arg2);
@@ -690,12 +687,12 @@ extern "C" void SuccessResume_DrawDate(void *arg0) {
         ((s32 (*)(s32, s32, s32))SuccessResume_DrawDatePicture)((s32)(p), (s32)(0), (s32)(0));
         ((s32 (*)(s32, s32, s32))SuccessResume_DrawDatePicture)((s32)(p), (s32)(1), (s32)(0));
         ((s32 (*)(s32, s32, s32))SuccessResume_DrawDatePicture)((s32)(p), (s32)(2), (s32)(0));
-        k = ((lbl_1_bss_BA58[0x2C48] - 1) & 1) * 3 + 0x17;
+        k = ((((SuccessState *)lbl_1_bss_BA58)->year - 1) & 1) * 3 + 0x17;
         ((s32 (*)(s32, s32, s32))SuccessResume_DrawDatePicture)((s32)(p), (s32)(k++), (s32)(1));
         ((s32 (*)(s32, s32, s32))SuccessResume_DrawDatePicture)((s32)(p), (s32)(k++), (s32)(1));
         ((s32 (*)(s32, s32, s32))SuccessResume_DrawDatePicture)((s32)(p), (s32)(k), (s32)(1));
-        ((s32 (*)(s32, s32, s32))SuccessResume_DrawDatePicture)((s32)(p), (s32)((lbl_1_bss_BA58[0x2C49] - 1) % 12 + 3), (s32)(2));
-        k = ((lbl_1_bss_BA58[0x2C4A] - 1) & 3) * 2 + 0xF;
+        ((s32 (*)(s32, s32, s32))SuccessResume_DrawDatePicture)((s32)(p), (s32)((((SuccessState *)lbl_1_bss_BA58)->month - 1) % 12 + 3), (s32)(2));
+        k = ((((SuccessState *)lbl_1_bss_BA58)->week - 1) & 3) * 2 + 0xF;
         ((s32 (*)(s32, s32, s32))SuccessResume_DrawDatePicture)((s32)(p), (s32)(k++), (s32)(3));
         ((s32 (*)(s32, s32, s32))SuccessResume_DrawDatePicture)((s32)(p), (s32)(k), (s32)(3));
         Picture_SetData(p->win, (void *)(((s32 (*)(s32, s32))SurfBuilder_Build)((s32)(p->text), (s32)(1))));
@@ -757,7 +754,7 @@ extern "C" s32 SuccessResume_UpdateDate(u8 *p) {
 
 /* Sets where the date is or where it must go. */
 void SuccessResume_SetDateHeight(u8 *arg0, s32 arg1, s32 arg2) {
-    void *obj = ((SuccessResume *)arg0)->unk128;
+    void *obj = ((SuccessResume *)arg0)->picture128;
     s16 value;
 
     if (obj != 0) {
@@ -770,7 +767,7 @@ void SuccessResume_SetDateHeight(u8 *arg0, s32 arg1, s32 arg2) {
             value = arg2 + 148;
             ((SuccessResume *)arg0)->unk130 = value;
             ((SuccessResume *)arg0)->unk12E = value;
-            Pane_SetY(((SuccessResume *)arg0)->unk128, (f32)value);
+            Pane_SetY(((SuccessResume *)arg0)->picture128, (f32)value);
         } else if (arg1 == 1) {
             value = arg2 + 148;
             ((SuccessResume *)arg0)->unk12E = value;

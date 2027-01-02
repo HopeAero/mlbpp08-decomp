@@ -11,6 +11,7 @@
 #include "game/stadium/stadium_mesh.h"
 #include "engine/memory.h"
 #include "engine/system/task.h"
+#include "game/match/match_state.h"
 
 /* Wrigley Field: 0x930 bytes. */
 typedef struct WrigleyField {
@@ -145,24 +146,24 @@ void WrigleyField_Build(void *arg0) {
 #define G6F (*(G_6F5828 **)&gMatch)
 /* Changes the wind of Wrigley Field (Chicago): any direction, never calm and stronger than elsewhere. */
 void WrigleyField_ChangeWind(u8 *arg0, s32 arg1) {
-    if (G6F->x11 == 0 || arg0[0x794] != 0) {
-        G6F->x11 = 0;
-        G6F->x12 = 0;
-        G6F->x14 = 0;
-        G6F->x13 = 0;
+    if (((MatchState *)G6F)->wind == 0 || arg0[0x794] != 0) {
+        ((MatchState *)G6F)->wind = 0;
+        ((MatchState *)G6F)->windSpeed = 0;
+        ((MatchState *)G6F)->windFrom = 0;
+        ((MatchState *)G6F)->windStart = 0;
     } else {
         if (arg1 != 0) {
-            G6F->x12 = Random_GetBelow_8005F600(3) + 2;
-            G6F->x13 = G6F->x14 = Rand_Range(7);
+            ((MatchState *)G6F)->windSpeed = Random_GetBelow_8005F600(3) + 2;
+            ((MatchState *)G6F)->windStart = ((MatchState *)G6F)->windFrom = Rand_Range(7);
         }
         if (Rand_Range(3) == 0) {
             u8 old;
             G_6F5828 *p;
             u8 t; u8 mid; s8 lo; s8 hi;
             p = G6F;
-            old = p->x14;
+            old = ((MatchState *)p)->windFrom;
             t = (s8)old + (s8)Rand_Range(2) - 1;
-            mid = p->x13;
+            mid = ((MatchState *)p)->windStart;
             lo = (s8)mid - 2; hi = (s8)mid + 2;
             if (t > hi) {
                 t = hi;
@@ -172,21 +173,21 @@ void WrigleyField_ChangeWind(u8 *arg0, s32 arg1) {
             if (t > 7) {
                 t -= 8;
             }
-            G6F->x15 = old;
-            G6F->x14 = t;
+            ((MatchState *)G6F)->unk15 = old;
+            ((MatchState *)G6F)->windFrom = t;
         }
         if (Random_GetBelow_8005F600(4) == 0) {
-            G6F->x12++;
+            ((MatchState *)G6F)->windSpeed++;
         } else if (Random_GetBelow_8005F600(8) == 1) {
-            G6F->x12--;
+            ((MatchState *)G6F)->windSpeed--;
         }
-        if (G6F->x12 < 1) {
-            G6F->x12 = 1;
-        } else if (G6F->x12 > 4) {
-            G6F->x12 = 4;
+        if (((MatchState *)G6F)->windSpeed < 1) {
+            ((MatchState *)G6F)->windSpeed = 1;
+        } else if (((MatchState *)G6F)->windSpeed > 4) {
+            ((MatchState *)G6F)->windSpeed = 4;
         }
     }
-    Stadium_SetWind(arg0, G6F->x14, G6F->x12);
+    Stadium_SetWind(arg0, ((MatchState *)G6F)->windFrom, ((MatchState *)G6F)->windSpeed);
 }
 #pragma cplusplus on
 #pragma dont_inline off
@@ -270,7 +271,7 @@ void WrigleyField_SetAtBatView(void *arg0) {
         s32 idx = ((s32 *)arg0)[0x83C / 4 + i];
         if (idx != 0) {
             if (*(u8 *)(((WrigleyField *)arg0)->unk6B4 + idx * 0x54 + 0x52) == 8) {
-                (((WrigleyField *)arg0)->unk6B8)[idx] = *(((WrigleyField *)arg0)->obj7DB);
+                (((WrigleyField *)arg0)->unk6B8)[idx] = ((WrigleyField *)arg0)->obj7DB[0];
             } else {
                 (((WrigleyField *)arg0)->unk6B8)[idx] = 1;
             }
@@ -287,7 +288,7 @@ void WrigleyField_SetFieldView(void *arg0) {
         s32 idx = ((s32 *)arg0)[0x83C / 4 + i];
         if (idx != 0) {
             if (*(u8 *)(((WrigleyField *)arg0)->unk6B4 + idx * 0x54 + 0x52) == 8) {
-                (((WrigleyField *)arg0)->unk6B8)[idx] = *(((WrigleyField *)arg0)->obj7DB);
+                (((WrigleyField *)arg0)->unk6B8)[idx] = ((WrigleyField *)arg0)->obj7DB[0];
             } else {
                 (((WrigleyField *)arg0)->unk6B8)[idx] = 1;
             }

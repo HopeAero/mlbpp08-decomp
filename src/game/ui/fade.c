@@ -1,5 +1,6 @@
 /* Fade. Code from 0x85B84 to 0x85F58 of ovl_main. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "game/roster/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"

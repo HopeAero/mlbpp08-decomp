@@ -1,5 +1,6 @@
 /* NameText and TeamWordmark. Code from 0x23E380 to 0x23ED6C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
@@ -215,11 +216,11 @@ typedef struct TextSprite {
 /* Prepares a text with the big or the small letters of team names. */
 void *NameText_Create(NameText *self, s32 arg1) {
     TextBase_Create(self);
-    self->vtable = ((u8 *)lbl_1_data_63850);
-    self->unk178 = arg1;
+    *(void * *)&self->base.picture.pane.node.vtbl = ((u8 *)lbl_1_data_63850);
+    *(s32 *)&self->unk178 = arg1;
     self->unk17C = 1;
     self->unk180 = 3;
-    M2C_FIELD(self, s32 *, 0x184) = 0;
+    self->unk184 = 0;
     self->unk190 = 0;
     self->unk194 = 0;
     self->width = 0;
@@ -228,17 +229,17 @@ void *NameText_Create(NameText *self, s32 arg1) {
     if (arg1 == 0) {
         Text_SetLetterSpacing(self, 0);
         Text_SetLineSpacing(self, 0);
-        self->unk188 = 0x20;
-        self->unk18A = 0x22;
-        self->unk18C = 0x20;
-        self->unk18E = 0x22;
+        *(s16 *)((u8 *)self + 0x188) = 0x20;
+        *(s16 *)((u8 *)self + 0x18A) = 0x22;
+        *(s16 *)((u8 *)self + 0x18C) = 0x20;
+        *(s16 *)((u8 *)self + 0x18E) = 0x22;
     } else {
         Text_SetLetterSpacing(self, 0);
         Text_SetLineSpacing(self, 0);
-        self->unk188 = 0x20;
-        self->unk18A = 0x1C;
-        self->unk18C = 0x20;
-        self->unk18E = 0x1C;
+        *(s16 *)((u8 *)self + 0x188) = 0x20;
+        *(s16 *)((u8 *)self + 0x18A) = 0x1C;
+        *(s16 *)((u8 *)self + 0x18C) = 0x20;
+        *(s16 *)((u8 *)self + 0x18E) = 0x1C;
     }
     return self;
 }
@@ -247,7 +248,7 @@ void *NameText_Create(NameText *self, s32 arg1) {
 void *NameText_Destroy(NameText *self, s32 arg1) {
     if (self != 0) {
         void *p;
-        self->vtable = ((u8 *)lbl_1_data_63850);
+        *(void * *)&self->base.picture.pane.node.vtbl = ((u8 *)lbl_1_data_63850);
         p = self->unk184;
         if (p != 0) {
             if (p != 0) {
@@ -399,8 +400,8 @@ void NameText_SetColor(NameText *self, s32 arg1) {
     s32 i;
 
     self->unk194 = arg1;
-    for (i = 0; i < self->unk10A; i++) {
-        self->unk130[i * 0x1C + 0x19] = self->unk194;
+    for (i = 0; i < self->base.unk10A; i++) {
+        ((u8 *)self->base.unk130)[i * 0x1C + 0x19] = *(s32 *)((u8 *)self + OFFSET_OF(NameText, unk194));
     }
 }
 

@@ -30,10 +30,13 @@
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
 #include "game/edit/looks_editor.h"
+#include "game/quick_play/mini_match_state.h"
+#include "game/menu/match_options_menu_data.h"
 
 /* Practice Options Menu: 0x31D0 bytes. */
 typedef struct PracticeOptionsMenu {
-    /* 0000 */ u8 pad0[0x3190];
+    /* 0000 */ u8 *unk0;
+    u8 pad4[0x318C];
     /* 3190 */ int unk3190;
     /* 3194 */ s32 mainSavePort;
     /* 3198 */ u8 obj3198[0x19];
@@ -52,16 +55,16 @@ typedef struct PracticePitchingMenu {
     /* 2BE4 */ void *unk2BE4;
     /* 2BE8 */ u8 pad2BE8[0x14];
     /* 2BFC */ void *unk2BFC;
-    /* 2C00 */ u8 obj2C00[0x100];
+    /* 2C00 */ u8 picture[0x100];
     /* 2D00 */ void *unk2D00;
     /* 2D04 */ void *unk2D04;
     /* 2D08 */ void *playerCard;
-    /* 2D0C */ u8 obj2D0C[0xD8];
+    /* 2D0C */ u8 listCursor[0xD8];
     /* 2DE4 */ void *unk2DE4;
     /* 2DE8 */ u8 pad2DE8[0x4];
     /* 2DEC */ void *unk2DEC;
     /* 2DF0 */ u8 pad2DF0[0xA0];
-    /* 2E90 */ u8 obj2E90[0x98];
+    /* 2E90 */ u8 slideGroup[0x98];
     /* 2F28 */ f32 unk2F28;
     u8 pad2F2C[0x4];
     /* 2F30 */ u8 unk2F30;
@@ -131,15 +134,15 @@ static inline void AllocWork_29509C(void) {
 }
 static inline void ClearWork_29509C(void) {
     memset(gMiniMatch, 0, 0x1C4);
-    memset(gMiniMatch + 0x1C4, 0, 4);
-    memset(gMiniMatch + 0x1C8, 0, 0x16);
-    memset(gMiniMatch + 0x1DE, 0, 1);
-    memset(gMiniMatch + 0x1DF, 0, 0x1A);
-    memset(gMiniMatch + 0x1FC, 0, 0x2C4);
-    memset(gMiniMatch + 0x4C0, 0, 0x3F0);
-    memset(gMiniMatch + 0x8B0, 0, 0x1C0);
-    memset(gMiniMatch + 0xA70, 0, 0x230);
-    memset(gMiniMatch + 0xCA0, 0, 2);
+    memset(&((MiniMatchState *)gMiniMatch)->unk1C4, 0, 4);
+    memset(((MiniMatchState *)gMiniMatch)->obj1C8, 0, 0x16);
+    memset(&((MiniMatchState *)gMiniMatch)->unk1DE, 0, 1);
+    memset(((MiniMatchState *)gMiniMatch)->obj1DF, 0, 0x1A);
+    memset(&((MiniMatchState *)gMiniMatch)->ballState, 0, 0x2C4);
+    memset((u8 *)&((MiniMatchState *)gMiniMatch)->man[0], 0, 0x3F0);
+    memset((u8 *)&((MiniMatchState *)gMiniMatch)->run[0], 0, 0x1C0);
+    memset((u8 *)&((MiniMatchState *)gMiniMatch)->marks[0], 0, 0x230);
+    memset(&((MiniMatchState *)gMiniMatch)->unkCA0, 0, 2);
 }
 #pragma pop
 extern void PracticePitchingMenu_Build(void *);
@@ -165,8 +168,8 @@ extern void PlayerCard_SetPlayer(void *, void *);
 extern MatchState *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (((u8 *)gMatch)[i * 0x18 + 0x1DF38] == 0xFF) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].state != 0) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].step >= 2) return 1;
     return 0;
 }
 
@@ -937,9 +940,9 @@ extern "C" void *PracticePitchingMenu_Destroy(void *arg0, s32 arg1) {
                 *(VObj296FE0 **)(self + (s32)koff + 0x2BE8) = 0;
             }
         }
-        SlideGroup_Destroy(((PracticePitchingMenu *)self)->obj2E90, -1);
-        __destroy_arr(((PracticePitchingMenu *)self)->obj2D0C, (void *)ListCursor_Destroy, 0x6C, 2);
-        Picture_Destroy(((PracticePitchingMenu *)self)->obj2C00, -1);
+        SlideGroup_Destroy(((PracticePitchingMenu *)self)->slideGroup, -1);
+        __destroy_arr(((PracticePitchingMenu *)self)->listCursor, (void *)ListCursor_Destroy, 0x6C, 2);
+        Picture_Destroy(((PracticePitchingMenu *)self)->picture, -1);
         Pane_Destroy(((PracticePitchingMenu *)self)->obj2B00, -1);
         Pane_Destroy(((PracticePitchingMenu *)self)->obj2A20, -1);
         Pane_Destroy(((PracticePitchingMenu *)self)->obj2940, -1);
@@ -1334,7 +1337,7 @@ void PracticePitchingMenu_StartGridScroll(void *arg0, f32 arg1) {
     PracticePitchingMenu *self = (PracticePitchingMenu *)arg0;
     if (self->unk2F3C != 1) {
         f32 f = Pane_GetY(((PracticePitchingMenu *)self)->obj2A20);
-        s32 i = ListCursor_GetFirstRow(((PracticePitchingMenu *)self)->obj2D0C);
+        s32 i = ListCursor_GetFirstRow(((PracticePitchingMenu *)self)->listCursor);
         self->unk2F38 = -(self->unk2F28 * i);
         self->unk2F30 = 1;
         self->unk2F34 = arg1 * (self->unk2F38 - f);
@@ -1345,7 +1348,7 @@ void PracticePitchingMenu_StartGridScroll(void *arg0, f32 arg1) {
 void PracticePitchingMenu_UpdatePlayerCard(void *arg0) {
     u8 *self = arg0;
     if (((PracticePitchingMenu *)arg0)->unk2F3C != 1) {
-        u16 i = ListCursor_GetIndex(&self[0x2D0C]);
+        u16 i = ListCursor_GetIndex(((PracticePitchingMenu *)self)->listCursor);
         s32 r = PracticePitchingMenu_GetPlayerData(arg0, M2C_FIELD(self + i * 2, s16 *, 0x2EAC));
         PlayerCard_SetPlayer(((PracticePitchingMenu *)arg0)->playerCard, (void *)r);
     }
@@ -1355,7 +1358,7 @@ void PracticePitchingMenu_UpdatePlayerCard(void *arg0) {
 void PracticePitchingMenu_UpdateScrollBar(void *arg0) {
     u8 *self = arg0;
     if (((PracticePitchingMenu *)arg0)->unk2F3C != 1) {
-        if (ListCursor_GetCount(&self[0x2D0C]) > 0x21) {
+        if (ListCursor_GetCount(((PracticePitchingMenu *)self)->listCursor) > 0x21) {
             ScrollBar_SetPosition(((PracticePitchingMenu *)self)->unk2D04, ListCursor_GetFirstRow(&self[0x2D0C]) + ListCursor_GetVisibleRows(&self[0x2D0C]) - 1, 0);
         }
     }
@@ -1377,9 +1380,9 @@ void *PracticeOptionsMenu_Create(char *arg0) {
     char *p;
     int i;
     MatchOptionsMenu_Create(arg0);
-    *(u8 **)arg0 = ((u8 *)lbl_1_data_6EB50);
-    p = arg0 + 0x3198;
-    *(int *)((u8 *)&((PracticeOptionsMenu *)arg0)->mainSavePort) = 0;
+    ((PracticeOptionsMenu *)arg0)->unk0 = ((u8 *)lbl_1_data_6EB50);
+    p = (char *)((PracticeOptionsMenu *)arg0)->obj3198;
+    ((PracticeOptionsMenu *)arg0)->mainSavePort = 0;
     ((PracticeOptionsMenu *)arg0)->unk3190 = 0;
     ((PracticeOptionsMenu *)arg0)->unk31CA = 0;
     for (i = 0; i < 2; i++) {
@@ -1460,7 +1463,7 @@ extern "C" void PracticeOptionsMenu_OnConfirm(ObjVtFC *self) {
 
 /* Sets the post-confirm save state on a match options screen. */
 void MatchOptionsMenu_SetSaveMode(char* arg0, int arg1) {
-    *(int*)(arg0 + 0x3090) = arg1;
+    ((MatchOptionsMenu *)arg0)->saveMode = arg1;
 }
 
 /* Runs the save sequence that writes updated practice options to storage. */
@@ -1516,7 +1519,7 @@ void PracticeOptionsMenu_ApplySettings(char *arg0) {
 #pragma scheduling reset
 /* Checks whether the player changed any practice option or preset. */
 int PracticeOptionsMenu_HasChanges(char* arg0) {
-    if (*(unsigned char*)((u8 *)&((PracticeOptionsMenu *)arg0)->unk31CA) != 0) {
+    if (((PracticeOptionsMenu *)arg0)->unk31CA != 0) {
         return 1;
     }
     if (memcmp(((PracticeOptionsMenu *)arg0)->obj3198, Match_GetPracticeOptions(0), 0x19) != 0) {

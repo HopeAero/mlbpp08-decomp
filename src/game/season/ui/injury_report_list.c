@@ -53,14 +53,15 @@ public:
     virtual void vf40(void *);
 };
 typedef struct StandingsHelpPrompt {
-    /* 0000 */ u8 pad0[0x160];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x15C];
     /* 0160 */ void *unk160;
 } StandingsHelpPrompt;
 /* Prepares the navigation prompt for the standings heading. */
 extern "C" void *StandingsHelpPrompt_Create(void *arg0) {
     SeasonHelpArrows_Create(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_14A9C0);
-    M2C_FIELD(arg0, s32 *, 0x160) = 0;
+    ((StandingsHelpPrompt *)arg0)->vtable = ((unsigned char *)lbl_1_data_14A9C0);
+    *(s32 *)&((StandingsHelpPrompt *)arg0)->unk160 = 0;
     return arg0;
 }
 
@@ -68,7 +69,7 @@ extern "C" void *StandingsHelpPrompt_Create(void *arg0) {
 extern "C" void *StandingsHelpPrompt_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Obj573E14 *obj = ((Obj573E14 *)((StandingsHelpPrompt *)arg0)->unk160);
-        *(void **)arg0 = ((unsigned char *)lbl_1_data_14A9C0);
+        ((StandingsHelpPrompt *)arg0)->vtable = ((unsigned char *)lbl_1_data_14A9C0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);

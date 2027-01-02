@@ -9,6 +9,7 @@
 #include "engine/2d/update_task.h"
 #include "engine/math/buttons.h"
 #include "engine/system/task.h"
+#include "engine/scene/types.h"
 
 #pragma cplusplus on
 struct VObj08 {
@@ -21,10 +22,10 @@ extern void Node3D_SetChanged(void *, s32);
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 #pragma cplusplus on
 static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
+    step = ((Node3D *)part)->position.y + step;
+    ((Node3D *)part)->position.y = step;
     if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
+        ((Node3D *)part)->position.y = limit;
         Node3D_SetChanged(part, 1);
     }
 }
@@ -220,7 +221,9 @@ void Fireworks_SetSize(void *arg0, f32 arg1, f32 arg2) {
 }
 
 typedef struct Fireworks {
-    /* 0000 */ u8 pad0[0x40];
+    u8 pad0[0x38];
+    /* 38 */ s32 unk38;
+    u8 pad3C[0x4];
     /* 0040 */ u8 obj40[0x98];
     /* 00D8 */ s32 unkD8;
     /* 00DC */ s32 unkDC;

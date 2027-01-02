@@ -1,5 +1,9 @@
 /* TrainingCards, SuccessBackground and Screen. Code from 0x2273C0 to 0x22B3A8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_background_data.h"
+#include "game/success/success_state_data.h"
+#include "game/success/training_cards_data.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"
 #include "game/screen.h"
@@ -30,90 +34,6 @@
 #include "engine/file/file_data.h"
 #include "engine/file/surf_builder.h"
 
-/* Training Cards: 0x280 bytes. */
-typedef struct TrainingCards {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ void *unk38;
-    /* 003C */ u8 pad3C[0xC];
-    /* 048 */ void *unk48;
-    u8 pad4C[0x4];
-    /* 050 */ void *unk50;
-    /* 0054 */ void *unk54;
-    /* 0058 */ u8 pad58[0xC];
-    /* 0064 */ void *unk64;
-    /* 0068 */ u8 pad68[0x24];
-    /* 008C */ void *unk8C;
-    /* 0090 */ s8 unk90;
-    /* 0091 */ u8 pad91[0x2];
-    /* 0093 */ s8 unk93;
-    /* 0094 */ u8 pad94[0xAC];
-    /* 0140 */ void *unk140;
-    /* 144 */ s32 unk144;
-    /* 148 */ void *unk148;
-    u8 pad14C[0x24];
-    /* 170 */ s32 unk170;
-    /* 174 */ s32 unk174;
-    /* 178 */ s32 unk178;
-    /* 17C */ s32 unk17C;
-    /* 180 */ s32 unk180;
-    /* 184 */ s32 unk184;
-    /* 188 */ s32 unk188;
-    u8 pad18C[0x4];
-    /* 190 */ u8 unk190;
-    u8 pad191[0xB];
-    /* 19C */ s8 unk19C;
-    /* 19D */ u8 unk19D;
-    u8 pad19E[0x16];
-    /* 1B4 */ u8 unk1B4;
-    /* 1B5 */ u8 unk1B5;
-    /* 1B6 */ u8 unk1B6;
-    /* 1B7 */ u8 unk1B7;
-    /* 1B8 */ u8 unk1B8;
-    /* 1B9 */ u8 unk1B9;
-    u8 pad1BA[0x6];
-    /* 1C0 */ s32 unk1C0;
-    u8 pad1C4[0x8];
-    /* 1CC */ u8 unk1CC;
-    /* 1CD */ u8 unk1CD;
-    u8 pad1CE[0x2];
-    /* 1D0 */ f32 unk1D0;
-    u8 pad1D4[0x8];
-    /* 1DC */ f32 unk1DC;
-    /* 1E0 */ f32 unk1E0;
-    /* 1E4 */ f32 unk1E4;
-    /* 1E8 */ f32 unk1E8;
-    /* 1EC */ s32 unk1EC;
-    /* 1F0 */ s32 unk1F0;
-    /* 1F4 */ f32 unk1F4;
-    /* 1F8 */ s32 unk1F8;
-    /* 1FC */ f32 unk1FC;
-    /* 200 */ f32 unk200;
-    /* 204 */ f32 unk204;
-    /* 208 */ f32 unk208;
-    /* 20C */ u32 unk20C;
-    /* 210 */ u8 unk210;
-    /* 0211 */ u8 pad211[0xF];
-    /* 0220 */ u8 obj220[0x4];
-    /* 224 */ f32 unk224;
-    u8 pad228[0x8];
-    /* 230 */ f32 unk230;
-    /* 234 */ f32 unk234;
-    /* 0238 */ u8 pad238[0x8];
-    /* 0240 */ u8 obj240[0x10];
-    /* 0250 */ u8 obj250[0x14];
-    /* 264 */ f32 unk264;
-    /* 268 */ s32 unk268;
-    /* 26C */ f32 unk26C;
-    /* 270 */ u32 unk270;
-    /* 274 */ u32 unk274;
-    /* 278 */ u8 unk278;
-    u8 pad279[0x1];
-    /* 27A */ u8 unk27A;
-    /* 27B */ u8 unk27B;
-    /* 27C */ u8 unk27C;
-    /* 27D */ u8 unk27D;
-    u8 pad27E[0x2];
-} TrainingCards;
 #pragma merge_float_consts on
 
 const volatile s16 lbl_1_rodata_1ABF8 = 8;
@@ -410,21 +330,21 @@ void *TrainingCards_Create(void *self, void *parent, void *settings) {
 void *TrainingCards_Create(void *, void *, void *);
 #pragma dont_inline on
 void TrainingCards_SetFlipStep(u8 *arg0, s32 arg1) {
-    ((TrainingCards *)arg0)->unk178 = arg1;
+    ((TrainingCards *)arg0)->flipStep = arg1;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
 void TrainingCards_SetWaitStep(u8 *arg0, s32 arg1) {
-    ((TrainingCards *)arg0)->unk174 = arg1;
+    ((TrainingCards *)arg0)->waitStep = arg1;
 }
 #pragma dont_inline reset
 void TrainingCards_SetStep(u8 *arg0, s32 arg1) {
-    ((TrainingCards *)arg0)->unk170 = arg1;
+    ((TrainingCards *)arg0)->step = arg1;
 }
 
 void TrainingCards_SetLastCardStep(u8 *arg0, s32 arg1) {
-    ((TrainingCards *)arg0)->unk17C = arg1;
+    ((TrainingCards *)arg0)->lastCardStep = arg1;
 }
 
 void TrainingCards_CopyResult(u8 *arg0, u8 *__restrict arg1) {
@@ -432,14 +352,14 @@ void TrainingCards_CopyResult(u8 *arg0, u8 *__restrict arg1) {
     arg0[1] = arg1[1];
     arg0[2] = arg1[2];
     arg0[3] = arg1[3];
-    arg0[4] = arg1[4];
-    arg0[5] = arg1[5];
-    arg0[6] = arg1[6];
-    arg0[7] = arg1[7];
-    arg0[8] = arg1[8];
-    arg0[9] = arg1[9];
-    arg0[10] = arg1[10];
-    arg0[11] = arg1[11];
+    ((TrainingCards *)arg0)->task.unk4[0] = arg1[4];
+    ((TrainingCards *)arg0)->task.unk4[1] = arg1[5];
+    ((TrainingCards *)arg0)->task.unk4[2] = arg1[6];
+    ((TrainingCards *)arg0)->task.unk4[3] = arg1[7];
+    ((TrainingCards *)arg0)->task.unk4[4] = arg1[8];
+    ((TrainingCards *)arg0)->task.unk4[5] = arg1[9];
+    ((TrainingCards *)arg0)->task.unk4[6] = arg1[10];
+    ((TrainingCards *)arg0)->task.unk4[7] = arg1[11];
 }
 
 void* TrainingCards_Destroy(void* arg0, int arg1) {
@@ -490,7 +410,7 @@ s32 tbl22A_5FC90[10] = {
 
 void TrainingCards_Update(u8 *arg0) {
     TrainingCards *self = (TrainingCards *)arg0;
-    switch (self->unk170) {
+    switch (self->step) {
     case 0:
         if (TrainingCards_LoadFiles((u8 *)self)) {
             TrainingCards_SetStep((u8 *)self, 1);
@@ -590,7 +510,7 @@ s32 TrainingCards_WaitStart(u8 *arg0) {
     if (self->unk27A == 0) {
         return 0;
     }
-    switch (self->unk174) {
+    switch (self->waitStep) {
     case 0:
         TrainingCards_SetWaitStep((u8 *)self, 1);
         break;
@@ -604,7 +524,7 @@ extern s32 TrainingCards_NarrowCard(u8 *, s32, f32);
 extern s32 TrainingCards_WidenCard(u8 *, s32, f32);
 s32 TrainingCards_FlipCards(u8 *arg0) {
     TrainingCards *self = (TrainingCards *)arg0;
-    switch (self->unk178) {
+    switch (self->flipStep) {
     case 0:
         if (TrainingCards_NarrowCard((u8 *)self, self->unk1C0, 0.25f)) {
             TrainingCards_SetFlipStep((u8 *)self, 1);
@@ -641,7 +561,7 @@ s32 TrainingCards_PlayLastCard(u8 *self) {
         TrainingCards_FinishCards(self);
         return 1;
     }
-    switch ((u32)((TrainingCards *)self)->unk17C) {
+    switch ((u32)((TrainingCards *)self)->lastCardStep) {
     case 0:
         TrainingCards_CalcLastCardPath(self);
         TrainingCards_SetLastCardStep(self, 1);
@@ -855,7 +775,7 @@ extern "C" void TrainingCards_Build(u8 *self_) {
     y = Layout_GetHeight() / lbl_1_rodata_1ABFA;
     Pane_SetScaleXY(self->x54, Layout_GetWidth() / lbl_1_rodata_1ABF8, y);
     self->x58 = SurfBuilder_Create(0x40);
-    look = lbl_1_bss_BA58[0x156] % 5;
+    look = ((SuccessState *)lbl_1_bss_BA58)->unk146[16] % 5;
     away = (Player_GetMainPosition(lbl_1_bss_BA58) == 1 ? 0 : 1) != 0;
     kind = TrainingCards_HasBonus((u8 *)self);
     TrainingCards_AddPicture(self, (s32)self->x58, capJoints_227468[look][away][kind], 0);
@@ -984,14 +904,14 @@ void TrainingCards_PulseFailureSign(u8 *arg0) {
         self->unk200 = 0.05f;
     }
     self->unk1FC = self->unk1FC + self->unk200;
-    Pane_SetScaleXY(*(void **)((u8 *)&((TrainingCards *)self)->unk144), self->unk1FC, self->unk1FC);
+    Pane_SetScaleXY(*(void **)((u8 *)&self->unk144), self->unk1FC, self->unk1FC);
 }
 #pragma cplusplus on
 struct V228AF8 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" s32 TrainingCards_HasLosses(u8 *);
 extern "C" s32 TrainingCards_HasBonus(u8 *);
 extern "C" void TrainingCards_UpdateBonusSign(u8 *self) {
-    if ((u32)(((TrainingCards *)self)->unk170 - 3) <= 6 && ((TrainingCards *)self)->unk148 != 0 && TrainingCards_HasBonus(self) != 0) {
+    if ((u32)(((TrainingCards *)self)->step - 3) <= 6 && ((TrainingCards *)self)->unk148 != 0 && TrainingCards_HasBonus(self) != 0) {
         if (((TrainingCards *)self)->unk210 != 0) {
             if (++((TrainingCards *)self)->unk20C > 6) {
                 ((TrainingCards *)self)->unk20C = 0;
@@ -1006,7 +926,7 @@ extern "C" void TrainingCards_UpdateBonusSign(u8 *self) {
                 ((TrainingCards *)self)->unk210 = 1;
                 ((TrainingCards *)self)->unk208 = 0.03f;
             }
-            if (TrainingCards_HasLosses(self) != 0 && ((TrainingCards *)self)->unk170 >= 9) {
+            if (TrainingCards_HasLosses(self) != 0 && ((TrainingCards *)self)->step >= 9) {
                 (((V228AF8 *)((TrainingCards *)self)->unk148))->v10(0);
                 if (((V228AF8 *)((TrainingCards *)self)->unk64) != 0) {
                     (((V228AF8 *)((TrainingCards *)self)->unk64))->v10(1);
@@ -1088,24 +1008,24 @@ extern u8 lbl_1_bss_BA58[232];
 s32 TrainingCards_ListAilments(u8 *arg0) {
     TrainingCards *self = (TrainingCards *)arg0;
     s32 n = 0;
-    self->unk180 = 0;
-    self->unk184 = 0;
-    self->unk188 = 0;
-    if (((struct BA58Flags13A *)&lbl_1_bss_BA58[0x13A])->b1) {
-        *(s32 *)((u8 *)self + 0x180 + n * 4) = 1;
+    self->unk180[0] = 0;
+    self->unk180[1] = 0;
+    self->unk180[2] = 0;
+    if (((struct BA58Flags13A *)&lbl_1_bss_BA58[OFFSET_OF(SuccessState, ailments)])->b1) {
+        self->unk180[n] = 1;
         n++;
     }
-    if (((struct BA58Flags13A *)&lbl_1_bss_BA58[0x13A])->b2) {
-        *(s32 *)((u8 *)self + 0x180 + n * 4) = 2;
+    if (((struct BA58Flags13A *)&lbl_1_bss_BA58[OFFSET_OF(SuccessState, ailments)])->b2) {
+        self->unk180[n] = 2;
         n++;
     }
-    if (((struct BA58Flags13A *)&lbl_1_bss_BA58[0x13A])->b4) {
-        *(s32 *)((u8 *)self + 0x180 + n * 4) = 3;
+    if (((struct BA58Flags13A *)&lbl_1_bss_BA58[OFFSET_OF(SuccessState, ailments)])->b4) {
+        self->unk180[n] = 3;
         n++;
     }
-    if (((struct BA58Flags13A *)&lbl_1_bss_BA58[0x13A])->b5) {
+    if (((struct BA58Flags13A *)&lbl_1_bss_BA58[OFFSET_OF(SuccessState, ailments)])->b5) {
         if (n >= 3) return n;
-        *(s32 *)((u8 *)self + 0x180 + n * 4) = 4;
+        self->unk180[n] = 4;
         n++;
     }
     return n;
@@ -1116,8 +1036,8 @@ extern "C" void TrainingCards_SetRowsVisible(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     s32 i;
     for (i = 0; i < 3; i++) {
-        if ((s8)p[0x90] != 0 && *(V228A_B **)(p + 0x74) != 0) {
-            (*(V228A_B **)(p + 0x74))->vf10(arg1);
+        if ((s8)p[0x90] != 0 && *(V228A_B **)(p + OFFSET_OF(TrainingCards, items74)) != 0) {
+            (*(V228A_B **)(p + OFFSET_OF(TrainingCards, items74)))->vf10(arg1);
         }
         p += 0x44;
     }
@@ -1127,8 +1047,8 @@ extern "C" void TrainingCards_SetNumbersVisible(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     s32 i;
     for (i = 0; i < 3; i++) {
-        if (((V228A_B *)((TrainingCards *)p)->unk8C) != 0) {
-            (((V228A_B *)((TrainingCards *)p)->unk8C))->vf10(arg1);
+        if (((V228A_B *)((TrainingCards *)p)->items74[0].unk18) != 0) {
+            (((V228A_B *)((TrainingCards *)p)->items74[0].unk18))->vf10(arg1);
         }
         p += 0x44;
     }
@@ -1271,15 +1191,15 @@ extern "C" void TrainingCards_CreateCards(u8 *arg0) {
     other = Player_GetMainPosition(lbl_1_bss_BA58) != 1;
     self->unk1B5 = other != 0;
     self->unk1B6 = SuccessEvent_IsFlagSet(0);
-    self->unk1B8 = ((Flags190 *)((u8 *)&((TrainingCards *)self)->unk190))->b0 != 0;
-    self->unk1B9 = ((Flags190 *)((u8 *)&((TrainingCards *)self)->unk190))->b1 != 0;
+    self->unk1B8 = ((Flags190 *)((u8 *)&self->unk190))->b0 != 0;
+    self->unk1B9 = ((Flags190 *)((u8 *)&self->unk190))->b1 != 0;
     tbl = ballJoints_227468_5FC78;
     p = ((u8 *)self);
     for (i = 0; i < 5; i++, p += 4, tbl++) {
         self->unk1B4 = i;
         self->unk1B7 = *(s32 *)(p + 0x1A0) != 0;
         Layout_LoadPoint(v, (s32)(*(void **)sceneFiles_227468_5FB30), (s32)*tbl);
-        *(void **)(p + 0x38) = TrainingCard_New(self->unk50, (u8 *)&((TrainingCards *)self)->unk1B4);
+        *(void **)(p + 0x38) = TrainingCard_New(self->unk50, (u8 *)&self->unk1B4);
         Pane_SetPos(*(void **)(p + 0x38), v);
     }
 }
@@ -1297,14 +1217,14 @@ void TrainingCards_FinishCards(u8 *arg0) {
     tbl = ballJoints_227468_5FC78;
     p = arg0;
     for (i = 0; i < 5; i++, p += 4, tbl++) {
-        if (((TrainingCards *)p)->unk38 != 0) {
+        if (((TrainingCards *)p)->unk38[0] != 0) {
             Layout_LoadPoint(v, (s32)(*(void **)sceneFiles_227468_5FB30), (s32)*tbl);
-            Pane_SetPos(((TrainingCards *)p)->unk38, v);
-            Pane_SetScaleXY(((TrainingCards *)p)->unk38, 1.0f, 1.0f);
+            Pane_SetPos(((TrainingCards *)p)->unk38[0], v);
+            Pane_SetScaleXY(((TrainingCards *)p)->unk38[0], 1.0f, 1.0f);
             if (((TrainingCards *)arg0)->unk1CC != 0 && i == 4) {
-                Pane_SetRotZ(((TrainingCards *)p)->unk38, 0.0f);
-                if (TrainingCard_IsFaceDown(((u8 *)((TrainingCards *)p)->unk38)) != 0) {
-                    TrainingCard_ShowResult(((TrainingCards *)p)->unk38);
+                Pane_SetRotZ(((TrainingCards *)p)->unk38[0], 0.0f);
+                if (TrainingCard_IsFaceDown(((u8 *)((TrainingCards *)p)->unk38[0])) != 0) {
+                    TrainingCard_ShowResult(((TrainingCards *)p)->unk38[0]);
                 }
             }
         }
@@ -1349,7 +1269,7 @@ s32 TrainingCards_WidenCard(u8 *arg0, s32 arg1, f32 arg2) {
     }
     off = arg1 * 4;
     p = (u8 *)self + off;
-    if (*(void **)(p + 0x38) == 0) {
+    if (*(void **)(p + OFFSET_OF(TrainingCards, unk38)) == 0) {
         return 1;
     }
     Math_ClearVec4(v);
@@ -1357,21 +1277,21 @@ s32 TrainingCards_WidenCard(u8 *arg0, s32 arg1, f32 arg2) {
     self->unk1DC = t;
     if (t >= 1.0f) {
         self->unk1DC = 0.0f;
-        Pane_SetScaleX(*(void **)(p + 0x38), 1.0f);
+        Pane_SetScaleX(*(void **)(p + OFFSET_OF(TrainingCards, unk38)), 1.0f);
         Layout_LoadPoint(v, (s32)(*(void **)sceneFiles_227468_5FB30), (s32)(*(void **)((u8 *)ballJoints_227468_5FC78 + off)));
-        Pane_SetPos(*(void **)(p + 0x38), v);
-        if (TrainingCard_IsSuccessShown(*(s32 *)(p + 0x38)) != 0) {
+        Pane_SetPos(*(void **)(p + OFFSET_OF(TrainingCards, unk38)), v);
+        if (TrainingCard_IsSuccessShown(*(s32 *)(p + OFFSET_OF(TrainingCards, unk38))) != 0) {
             Sound_Post(0x23BA);
         } else {
             Sound_Post(0x23BC);
         }
         return 1;
     }
-    Pane_SetScaleX(*(void **)(p + 0x38), t);
+    Pane_SetScaleX(*(void **)(p + OFFSET_OF(TrainingCards, unk38)), t);
     rate = -self->unk1D0;
     rate *= arg2;
     rate *= 0.5f;
-    Pane_AddX(*(void **)(p + 0x38), rate);
+    Pane_AddX(*(void **)(p + OFFSET_OF(TrainingCards, unk38)), rate);
     return 0;
 }
 
@@ -1384,7 +1304,7 @@ s32 TrainingCards_NarrowCard(u8 *arg0, s32 arg1, f32 arg2) {
         return 1;
     }
     p = arg0 + arg1 * 4;
-    if (*(void **)(p + 0x38) == 0) {
+    if (((TrainingCards *)arg0)->unk38[arg1] == 0) {
         return 1;
     }
     if (((TrainingCards *)arg0)->unk27D != 0) {
@@ -1395,24 +1315,24 @@ s32 TrainingCards_NarrowCard(u8 *arg0, s32 arg1, f32 arg2) {
     ((TrainingCards *)arg0)->unk1E0 = t;
     if (t <= 0.0f) {
         ((TrainingCards *)arg0)->unk1E0 = 1.0f;
-        Pane_SetScaleX(*(void **)(p + 0x38), 0.0f);
+        Pane_SetScaleX(((TrainingCards *)arg0)->unk38[arg1], 0.0f);
         TrainingCards_TurnCardUp(arg0, arg1);
         ((TrainingCards *)arg0)->unk27D = 1;
         return 1;
     }
-    Pane_SetScaleX(*(void **)(p + 0x38), t);
+    Pane_SetScaleX(((TrainingCards *)arg0)->unk38[arg1], t);
     rate = ((TrainingCards *)arg0)->unk1D0;
     rate *= arg2;
     rate *= 0.5f;
-    Pane_AddX(*(void **)(p + 0x38), rate);
+    Pane_AddX(((TrainingCards *)arg0)->unk38[arg1], rate);
     return 0;
 }
 
 extern void TrainingCards_GetOffset(void *arg0, f32 *out, f32 *a, f32 *b);
 void TrainingCards_TurnCardUp(u8 *arg0, s32 arg1) {
-    if (arg1 < 5 && *(void **)(arg0 + arg1 * 4 + 0x38) != 0) {
-        TrainingCard_SetBackVisible(*(void **)(arg0 + arg1 * 4 + 0x38), 0);
-        TrainingCard_SetFaceVisible(*(void **)(arg0 + arg1 * 4 + 0x38), 1);
+    if (arg1 < 5 && ((TrainingCards *)arg0)->unk38[arg1] != 0) {
+        TrainingCard_SetBackVisible(((TrainingCards *)arg0)->unk38[arg1], 0);
+        TrainingCard_SetFaceVisible(((TrainingCards *)arg0)->unk38[arg1], 1);
     }
 }
 
@@ -1420,7 +1340,7 @@ extern void TrainingCards_CenterTurningCard(u8 *, s32, s32);
 s32 TrainingCards_NarrowLastCard(u8 *arg0, f32 step, f32 limit) {
     TrainingCards *self = (TrainingCards *)arg0;
     f32 remaining;
-    if (self->unk48 == 0) {
+    if (self->unk38[4] == 0) {
         return 1;
     }
     if (limit < 0.0f || limit > 2.0f) {
@@ -1431,11 +1351,11 @@ s32 TrainingCards_NarrowLastCard(u8 *arg0, f32 step, f32 limit) {
     if (remaining <= limit) {
         self->unk1E8 = limit;
         self->unk1E4 = self->unk1E8;
-        Pane_SetScaleX(self->unk48, self->unk1E4);
+        Pane_SetScaleX(self->unk38[4], self->unk1E4);
         TrainingCards_CenterTurningCard((u8 *)self, 0, 4);
         return 1;
     }
-    Pane_SetScaleX(self->unk48, remaining);
+    Pane_SetScaleX(self->unk38[4], remaining);
     TrainingCards_CenterTurningCard((u8 *)self, 0, 4);
     return 0;
 }
@@ -1461,19 +1381,19 @@ void TrainingCards_CenterTurningCard(u8 *arg0, s32 arg1, s32 arg2) {
     v *= 0.5f;
     v -= base;
     v += 256.0f;
-    Pane_SetX(*(void **)((u8 *)self + arg2 * 4 + 0x38), v);
+    Pane_SetX(self->unk38[arg2], v);
 }
 
 s32 TrainingCards_WidenLastCard(u8 *arg0, f32 step, f32 limit) {
     TrainingCards *self = (TrainingCards *)arg0;
     f32 cur;
-    if (self->unk48 == 0) {
+    if (self->unk38[4] == 0) {
         return 1;
     }
     if (limit < 0.0f || limit > 2.0f) {
         limit = 1.0f;
     }
-    if (self->unk48 == 0) {
+    if (self->unk38[4] == 0) {
         return 1;
     }
     cur = self->unk1E4 + step;
@@ -1481,11 +1401,11 @@ s32 TrainingCards_WidenLastCard(u8 *arg0, f32 step, f32 limit) {
     if (cur >= limit) {
         self->unk1E4 = limit;
         self->unk1E8 = self->unk1E4;
-        Pane_SetScaleX(self->unk48, limit);
+        Pane_SetScaleX(self->unk38[4], limit);
         TrainingCards_CenterTurningCard((u8 *)self, 1, 4);
         return 1;
     }
-    Pane_SetScaleX(self->unk48, cur);
+    Pane_SetScaleX(self->unk38[4], cur);
     TrainingCards_CenterTurningCard((u8 *)self, 1, 4);
     return 0;
 }
@@ -1497,7 +1417,7 @@ extern s32 TrainingCards_WidenLastCard(u8 *, f32, f32);
 extern void TrainingCards_CenterTurningCard(u8 *, s32, s32);
 s32 TrainingCards_SpinLastCard(u8 *self, f32 step) {
     u32 n;
-    if (((TrainingCards *)self)->unk48 == 0) {
+    if (((TrainingCards *)self)->unk38[4] == 0) {
         return 1;
     }
     n = Random_GetBelow(6) + 7;
@@ -1508,14 +1428,14 @@ s32 TrainingCards_SpinLastCard(u8 *self, f32 step) {
     case 0:
         if (TrainingCards_NarrowLastCard(self, step, 0.0f)) {
             ((TrainingCards *)self)->unk1EC = 1;
-            if (TrainingCard_IsFaceDown((u8 *)((TrainingCards *)self)->unk48)) {
+            if (TrainingCard_IsFaceDown((u8 *)((TrainingCards *)self)->unk38[4])) {
                 if (Random_GetBelow(100) & 1) {
-                    TrainingCard_ShowSuccess((u8 *)((TrainingCards *)self)->unk48);
+                    TrainingCard_ShowSuccess((u8 *)((TrainingCards *)self)->unk38[4]);
                 } else {
-                    TrainingCard_ShowFailure((u8 *)((TrainingCards *)self)->unk48);
+                    TrainingCard_ShowFailure((u8 *)((TrainingCards *)self)->unk38[4]);
                 }
             } else {
-                TrainingCard_TurnFaceDown(((TrainingCards *)self)->unk48);
+                TrainingCard_TurnFaceDown(((TrainingCards *)self)->unk38[4]);
             }
             TrainingCards_CenterTurningCard(self, 0, 4);
             Sound_Post(0x23BE);
@@ -1533,7 +1453,7 @@ s32 TrainingCards_SpinLastCard(u8 *self, f32 step) {
         }
         break;
     case 2:
-        Pane_SetScaleX(((TrainingCards *)self)->unk48, 2.0f);
+        Pane_SetScaleX(((TrainingCards *)self)->unk38[4], 2.0f);
         return 1;
     }
     return 0;
@@ -1542,18 +1462,18 @@ s32 TrainingCards_SpinLastCard(u8 *self, f32 step) {
 
 void TrainingCards_StartReveal(u8 *arg0) {
     TrainingCards *self = (TrainingCards *)arg0;
-    if ((u8 *)self->unk48 == 0) {
+    if ((u8 *)self->unk38[4] == 0) {
         self->unk1F8 = 3;
         return;
     }
-    if (TrainingCard_IsFaceDown((u8 *)self->unk48) != 0) {
+    if (TrainingCard_IsFaceDown((u8 *)self->unk38[4]) != 0) {
         self->unk1F8 = 0;
-    } else if (TrainingCard_IsShowingResult((u8 *)self->unk48) != 0) {
+    } else if (TrainingCard_IsShowingResult((u8 *)self->unk38[4]) != 0) {
         self->unk1F8 = 1;
         if ((Random_GetBelow(100) & 1) != 0) {
             self->unk1EC = 4;
             TrainingCards_CenterTurningCard((u8 *)self, 1, 4);
-            Pane_SetScaleX(self->unk48, 2.0f);
+            Pane_SetScaleX(self->unk38[4], 2.0f);
         }
     } else {
         self->unk1F8 = 2;
@@ -1564,7 +1484,7 @@ void TrainingCards_StartReveal(u8 *arg0) {
 #pragma opt_optimizecontrolflow off
 s32 TrainingCards_RevealLastCard(u8 *self) {
     s32 state;
-    if (*(s32 *)((u8 *)&((TrainingCards *)self)->unk48) == 0) {
+    if (*(s32 *)((u8 *)&((TrainingCards *)self)->unk38[4]) == 0) {
         return 1;
     }
     state = ((TrainingCards *)self)->unk1F8;
@@ -1577,7 +1497,7 @@ s32 TrainingCards_RevealLastCard(u8 *self) {
     a0:
         if (TrainingCards_NarrowLastCard(self, 0.4f, 0.0f) != 0) {
             ((TrainingCards *)self)->unk1EC = 1;
-            TrainingCard_ShowResult(((TrainingCards *)self)->unk48);
+            TrainingCard_ShowResult(((TrainingCards *)self)->unk38[4]);
             TrainingCards_CenterTurningCard(self, 0, 4);
         }
         goto done;
@@ -1600,7 +1520,7 @@ s32 TrainingCards_RevealLastCard(u8 *self) {
     b0:
         if (TrainingCards_NarrowLastCard(self, 0.4f, 0.0f) != 0) {
             ((TrainingCards *)self)->unk1EC = 1;
-            TrainingCard_TurnFaceDown(((TrainingCards *)self)->unk48);
+            TrainingCard_TurnFaceDown(((TrainingCards *)self)->unk38[4]);
             TrainingCards_CenterTurningCard(self, 0, 4);
         }
         goto done;
@@ -1612,7 +1532,7 @@ s32 TrainingCards_RevealLastCard(u8 *self) {
     b2:
         if (TrainingCards_NarrowLastCard(self, 0.4f, 0.0f) != 0) {
             ((TrainingCards *)self)->unk1EC = 3;
-            TrainingCard_ShowResult(((TrainingCards *)self)->unk48);
+            TrainingCard_ShowResult(((TrainingCards *)self)->unk38[4]);
             TrainingCards_CenterTurningCard(self, 0, 4);
         }
         goto done;
@@ -1634,7 +1554,7 @@ s32 TrainingCards_RevealLastCard(u8 *self) {
     c0:
         if (TrainingCards_NarrowLastCard(self, 0.4f, 0.0f) != 0) {
             ((TrainingCards *)self)->unk1EC = 1;
-            TrainingCard_TurnFaceDown(((TrainingCards *)self)->unk48);
+            TrainingCard_TurnFaceDown(((TrainingCards *)self)->unk38[4]);
             TrainingCards_CenterTurningCard(self, 0, 4);
         }
         goto done;
@@ -1646,7 +1566,7 @@ s32 TrainingCards_RevealLastCard(u8 *self) {
     c2:
         if (TrainingCards_NarrowLastCard(self, 0.4f, 0.0f) != 0) {
             ((TrainingCards *)self)->unk1EC = 3;
-            TrainingCard_ShowResult(((TrainingCards *)self)->unk48);
+            TrainingCard_ShowResult(((TrainingCards *)self)->unk38[4]);
             TrainingCards_CenterTurningCard(self, 0, 4);
         }
         goto done;
@@ -1670,7 +1590,7 @@ done:
 void TrainingCards_PlayResultSound(u8 *arg0) {
     s32 obj;
     s8 kind;
-    obj = *(s32 *)((u8 *)&((TrainingCards *)arg0)->unk48);
+    obj = *(s32 *)((u8 *)&((TrainingCards *)arg0)->unk38[4]);
     if (obj != 0) {
         if (TrainingCard_IsSuccessShown(obj) != 0) {
             Sound_Post(0x23BB);
@@ -1694,15 +1614,15 @@ void TrainingCards_CalcLastCardPath(u8 *arg0) {
     f32 v2[4] __attribute__((aligned(16)));
     f32 f;
 
-    Layout_LoadPoint((f32 *)(((TrainingCards *)self)->obj220), (s32)(*(void **)sceneFiles_227468_5FB30), (s32)ballJoints_227468_5FC78[4]);
+    Layout_LoadPoint((f32 *)(self->obj220), (s32)(*(void **)sceneFiles_227468_5FB30), (s32)ballJoints_227468_5FC78[4]);
     f = 2.0f * self->unk1D0;
     f *= 0.5f;
     self->unk230 = 10.0f + (256.0f - f);
     self->unk234 = self->unk224 - 20.0f;
-    Vec_Subtract(v1, (u8 *)&((TrainingCards *)self)->unk230, ((TrainingCards *)self)->obj220);
-    Math_CopyVec4_F118(((TrainingCards *)self)->obj240, v1);
-    Vec_Divide(v2, ((TrainingCards *)self)->obj240, 20.0f);
-    Math_CopyVec4_F118(((TrainingCards *)self)->obj250, v2);
+    Vec_Subtract(v1, (u8 *)&self->unk230, self->obj220);
+    Math_CopyVec4_F118(self->obj240, v1);
+    Vec_Divide(v2, self->obj240, 20.0f);
+    Math_CopyVec4_F118(self->obj250, v2);
     self->unk264 = 0.05f;
 }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V22A684;
@@ -1710,7 +1630,7 @@ extern void Vec_Scale2(void *, void *, f32);
 s32 TrainingCards_MoveLastCard(u8 *self, s32 dir) {
     V22A684 v;
     s32 sign;
-    if (((TrainingCards *)self)->unk48 == 0) {
+    if (((TrainingCards *)self)->unk38[4] == 0) {
         return 1;
     }
     sign = 1;
@@ -1719,14 +1639,14 @@ s32 TrainingCards_MoveLastCard(u8 *self, s32 dir) {
     }
     if (++((TrainingCards *)self)->unk268 >= 20) {
         ((TrainingCards *)self)->unk268 = 0;
-        Pane_SetRotZ(((TrainingCards *)self)->unk48, 0.0f);
-        Pane_SetScaleXY(((TrainingCards *)self)->unk48, 2.0f, 2.0f);
+        Pane_SetRotZ(((TrainingCards *)self)->unk38[4], 0.0f);
+        Pane_SetScaleXY(((TrainingCards *)self)->unk38[4], 2.0f, 2.0f);
         return 1;
     }
     Vec_Scale2(&v, ((TrainingCards *)self)->obj250, (f32)sign);
-    Pane_AddPos(((TrainingCards *)self)->unk48, &v);
-    Pane_AddScaleXY(((TrainingCards *)self)->unk48, (f32)sign * ((TrainingCards *)self)->unk264, (f32)sign * ((TrainingCards *)self)->unk264);
-    Pane_AddRotZ(((TrainingCards *)self)->unk48, Math_DegreesToRadians((f32)(-(sign * 19))));
+    Pane_AddPos(((TrainingCards *)self)->unk38[4], &v);
+    Pane_AddScaleXY(((TrainingCards *)self)->unk38[4], (f32)sign * ((TrainingCards *)self)->unk264, (f32)sign * ((TrainingCards *)self)->unk264);
+    Pane_AddRotZ(((TrainingCards *)self)->unk38[4], Math_DegreesToRadians((f32)(-(sign * 19))));
     return 0;
 }
 
@@ -1928,7 +1848,7 @@ s32 TrainingCards_HasLosses(u8 *arg0) {
     s32 ret = 0;
     s32 i;
     for (i = 0; i < 3; i++) {
-        if (((TrainingCards *)arg0)->unk90 != 0 && ((TrainingCards *)arg0)->unk93 != 0) {
+        if (((TrainingCards *)arg0)->items74[0].unk1C != 0 && ((TrainingCards *)arg0)->items74[0].unk1F != 0) {
             ret = 1;
             break;
         }
@@ -1955,10 +1875,10 @@ void TrainingCards_LoadPalette(void *arg0, s32 *arg1, s32 arg2) {
 void *SuccessBackground_Create(void *arg0) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_5FEE0);
-    *(s32 *)((u8 *)arg0 + 0x38) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x40) = 0;
-    *(u8 *)((u8 *)arg0 + 0x44) = 0;
+    ((SuccessBackground *)arg0)->unk38 = 0;
+    ((SuccessBackground *)arg0)->unk3C[0] = 0;
+    ((SuccessBackground *)arg0)->unk3C[1] = 0;
+    ((SuccessBackground *)arg0)->isLoading = 0;
     return arg0;
 }
 
@@ -1978,23 +1898,23 @@ s32 SuccessBackground_Request(void *arg0, s32 arg1, u8 arg2) {
         return 0;
     }
     if (arg1 != 0) {
-        slot = &((s32 *)((u8 *)arg0 + 0x3C))[arg2];
+        slot = &((SuccessBackground *)arg0)->unk3C[arg2];
         if (*slot != 0) {
             SuccessBackground_ReleaseSlot(arg0, arg2);
         }
         r = FileLoader_RequestInto(Engine_GetFiles(), lbl_1_data_5FD58[arg1 * 2], (void *)lbl_1_bss_BA38[arg2],
                         (void *)(FileLoader_GetFileSize(Engine_GetFiles(), lbl_1_data_5FD58[arg1 * 2])));
-        *(s32 *)((u8 *)arg0 + 0x38) = lbl_1_bss_BA38[arg2];
+        ((SuccessBackground *)arg0)->unk38 = lbl_1_bss_BA38[arg2];
         *slot = arg1;
-        *((u8 *)arg0 + 0x44) = 1;
+        ((SuccessBackground *)arg0)->isLoading = 1;
         return r;
     }
     return 0;
 }
 
 void SuccessBackground_CheckLoaded(u8 *arg0) {
-    if (arg0[0x44] != 0) {
-        s32 v0 = *(s32 *)(arg0 + 0x3C);
+    if (((SuccessBackground *)arg0)->isLoading != 0) {
+        s32 v0 = ((SuccessBackground *)arg0)->unk3C[0];
         s32 a;
         s32 v1;
         s32 b;
@@ -2003,14 +1923,14 @@ void SuccessBackground_CheckLoaded(u8 *arg0) {
         } else {
             a = FileLoader_IsLoaded(Engine_GetFiles(), lbl_1_data_5FD58[v0 * 2]) == 0;
         }
-        v1 = *(s32 *)(arg0 + 0x40);
+        v1 = ((SuccessBackground *)arg0)->unk3C[1];
         if (v1 != 0) {
             b = 1;
         } else {
             b = FileLoader_IsLoaded(Engine_GetFiles(), lbl_1_data_5FD58[v1 * 2]) == 0;
         }
         if (a != 0 && b != 0) {
-            arg0[0x44] = 0;
+            ((SuccessBackground *)arg0)->isLoading = 0;
         }
     }
 }
@@ -2020,12 +1940,12 @@ void SuccessBackground_CheckLoaded(u8 *arg0) {
 #pragma dont_inline on
 void SuccessBackground_ReleaseSlot(void *arg0, u8 arg1) {
     u8 *p = (u8 *)arg0 + arg1 * 4;
-    s32 v = *(s32 *)(p + 0x3C);
+    s32 v = ((SuccessBackground *)arg0)->unk3C[arg1];
     if (v != 0) {
         FileLoader_Release(Engine_GetFiles(), lbl_1_data_5FD58[v * 2]);
-        *(s32 *)((u8 *)arg0 + 0x38) = 0;
-        *(s32 *)(p + 0x3C) = 0;
-        *((u8 *)arg0 + 0x44) = 0;
+        ((SuccessBackground *)arg0)->unk38 = 0;
+        ((SuccessBackground *)arg0)->unk3C[arg1] = 0;
+        ((SuccessBackground *)arg0)->isLoading = 0;
     }
 }
 #pragma dont_inline reset
@@ -2034,7 +1954,7 @@ void SuccessBackground_Release(void *arg0) {
     u8 *p = arg0;
     s32 i;
     for (i = 0; i < 2; i++) {
-        if (*(s32 *)(p + 0x3C) != 0) {
+        if (((SuccessBackground *)arg0)->unk3C[i] != 0) {
             SuccessBackground_ReleaseSlot(arg0, i);
         }
         p += 4;

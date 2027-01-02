@@ -19,6 +19,7 @@
 #include "game/ui/team_logo.h"
 #include "engine/file/surf_builder.h"
 #include "game/season/ui/season_team_logo.h"
+#include "game/match/at_bat/at_bat_state.h"
 void fn_1_A433C(u8 *arg0, u16 arg1);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -449,7 +450,7 @@ extern "C" void *lbl_1_data_D930[];
 #pragma use_lmw_stmw on
 
 typedef struct Scoreboard {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *unk0;
     /* 0004 */ void *unk4;
     /* 0008 */ void *unk8;
     /* 000C */ u8 padC[0x4];
@@ -458,15 +459,15 @@ typedef struct Scoreboard {
     /* 01D0 */ void *unk1D0;
     /* 01D4 */ void *unk1D4;
     /* 01D8 */ u8 pad1D8[0x8];
-    /* 01E0 */ u8 obj1E0[0x100];
-    /* 02E0 */ u8 obj2E0[0x100];
+    /* 01E0 */ u8 picture1[0x100];
+    /* 02E0 */ u8 picture2[0x100];
     /* 03E0 */ void *unk3E0;
     /* 03E4 */ u8 pad3E4[0xC];
-    /* 03F0 */ u8 obj3F0[0x100];
+    /* 03F0 */ u8 picture3[0x100];
     /* 04F0 */ s32 unk4F0;
     /* 04F4 */ s32 unk4F4;
     /* 04F8 */ u8 pad4F8[0x8];
-    /* 0500 */ u8 obj500[0x100];
+    /* 0500 */ u8 picture4[0x100];
     /* 0600 */ s32 unk600;
     /* 0604 */ s32 unk604;
     /* 0608 */ u8 pad608[0x8];
@@ -475,7 +476,7 @@ typedef struct Scoreboard {
     /* 0B10 */ u8 objB10[0x200];
     /* 0D10 */ void *unkD10;
     /* 0D14 */ u8 padD14[0xC];
-    /* 0D20 */ u8 objD20[0x100];
+    /* 0D20 */ u8 picture5[0x100];
     /* 0E20 */ u8 objE20[0x100];
     /* 0F20 */ u8 objF20[0x100];
     /* 1020 */ u8 obj1020[0x100];
@@ -493,16 +494,16 @@ void *Scoreboard_Create(void *arg0, void *arg1, void *arg2, void *arg3) {
     Pane_Create(((Scoreboard *)p)->objF0);
     *(s32 *)((u8 *)&((Scoreboard *)p)->unk1D0) = 0;
     *(s32 *)((u8 *)&((Scoreboard *)p)->unk1D4) = 0;
-    Picture_Create(((Scoreboard *)p)->obj1E0);
-    Picture_Create(((Scoreboard *)p)->obj2E0);
+    Picture_Create(((Scoreboard *)p)->picture1);
+    Picture_Create(((Scoreboard *)p)->picture2);
     *(s32 *)((u8 *)&((Scoreboard *)p)->unk3E0) = 0;
-    Picture_Create(((Scoreboard *)p)->obj3F0);
-    Picture_Create(((Scoreboard *)p)->obj500);
+    Picture_Create(((Scoreboard *)p)->picture3);
+    Picture_Create(((Scoreboard *)p)->picture4);
     __construct_array(((Scoreboard *)p)->obj610, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
     __construct_array(((Scoreboard *)p)->obj810, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
     __construct_array(((Scoreboard *)p)->objB10, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
     *(s32 *)((u8 *)&((Scoreboard *)p)->unkD10) = 0;
-    Picture_Create(((Scoreboard *)p)->objD20);
+    Picture_Create(((Scoreboard *)p)->picture5);
     __construct_array(((Scoreboard *)p)->objE20, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
     *(s32 *)((u8 *)&((Scoreboard *)p)->unk1120) = 0;
     ((Scoreboard *)p)->unk1124 = 0;
@@ -539,18 +540,18 @@ extern "C" void *Scoreboard_Destroy(u8 *arg0, s32 arg1) {
     u32 off2;
 
     if (arg0 != 0) {
-        *(void ***)arg0 = lbl_1_data_D930;
+        *(void ***)&((Scoreboard *)arg0)->unk0 = lbl_1_data_D930;
         if (((VDelAE368 *)((Scoreboard *)arg0)->unk1D0) != 0) {
             delete ((VDelAE368 *)((Scoreboard *)arg0)->unk1D0);
-            *(VDelAE368 **)((u8 *)&((Scoreboard *)arg0)->unk1D0) = 0;
+            *(VDelAE368 **)&((Scoreboard *)arg0)->unk1D0 = 0;
         }
         if (((VDelAE368 *)((Scoreboard *)arg0)->unk1D4) != 0) {
             delete ((VDelAE368 *)((Scoreboard *)arg0)->unk1D4);
-            *(VDelAE368 **)((u8 *)&((Scoreboard *)arg0)->unk1D4) = 0;
+            *(VDelAE368 **)&((Scoreboard *)arg0)->unk1D4 = 0;
         }
         if (((VDelAE368 *)((Scoreboard *)arg0)->unk3E0) != 0) {
             delete ((VDelAE368 *)((Scoreboard *)arg0)->unk3E0);
-            *(VDelAE368 **)((u8 *)&((Scoreboard *)arg0)->unk3E0) = 0;
+            *(VDelAE368 **)&((Scoreboard *)arg0)->unk3E0 = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
             VDelAE368 *o = *(VDelAE368 **)(arg0 + off + 0x4F0);
@@ -568,18 +569,18 @@ extern "C" void *Scoreboard_Destroy(u8 *arg0, s32 arg1) {
         }
         if (((VDelAE368 *)((Scoreboard *)arg0)->unkD10) != 0) {
             delete ((VDelAE368 *)((Scoreboard *)arg0)->unkD10);
-            *(VDelAE368 **)((u8 *)&((Scoreboard *)arg0)->unkD10) = 0;
+            *(VDelAE368 **)&((Scoreboard *)arg0)->unkD10 = 0;
         }
         Scoreboard_FreeWindPanel(arg0);
         __destroy_arr(((Scoreboard *)arg0)->objE20, (void *)Picture_Destroy, 0x100, 3);
-        Picture_Destroy(((Scoreboard *)arg0)->objD20, -1);
+        Picture_Destroy(((Scoreboard *)arg0)->picture5, -1);
         __destroy_arr(((Scoreboard *)arg0)->objB10, (void *)Picture_Destroy, 0x100, 2);
         __destroy_arr(((Scoreboard *)arg0)->obj810, (void *)Picture_Destroy, 0x100, 3);
         __destroy_arr(((Scoreboard *)arg0)->obj610, (void *)Picture_Destroy, 0x100, 2);
-        Picture_Destroy(((Scoreboard *)arg0)->obj500, -1);
-        Picture_Destroy(((Scoreboard *)arg0)->obj3F0, -1);
-        Picture_Destroy(((Scoreboard *)arg0)->obj2E0, -1);
-        Picture_Destroy(((Scoreboard *)arg0)->obj1E0, -1);
+        Picture_Destroy(((Scoreboard *)arg0)->picture4, -1);
+        Picture_Destroy(((Scoreboard *)arg0)->picture3, -1);
+        Picture_Destroy(((Scoreboard *)arg0)->picture2, -1);
+        Picture_Destroy(((Scoreboard *)arg0)->picture1, -1);
         Pane_Destroy(((Scoreboard *)arg0)->objF0, -1);
         Pane_Destroy(((Scoreboard *)arg0)->obj10, -1);
         if (arg1 > 0) {
@@ -608,9 +609,9 @@ extern "C" void Scoreboard_FreeWindPanel(u8 *arg0) {
     if (p != 0) {
         if (p != 0) {
             delete p;
-            *(VDelAE5B8 **)((u8 *)&((Scoreboard *)arg0)->unk1120) = 0;
+            *(VDelAE5B8 **)&((Scoreboard *)arg0)->unk1120 = 0;
         }
-        *(VDelAE5B8 **)((u8 *)&((Scoreboard *)arg0)->unk1120) = 0;
+        *(VDelAE5B8 **)&((Scoreboard *)arg0)->unk1120 = 0;
     }
 }
 /* images of the scoreboard: an image and its place, or both with their own file; a list ends with 0 */
@@ -1208,7 +1209,7 @@ extern "C" void Scoreboard_Build(void *arg0) {
     PLACE_AE61C(&self->runner[1], FILE_env_game, 0x400489D0);
     PLACE_AE61C(&self->runner[2], FILE_env_game, 0x400489D4);
     self->windPanel = (Object_AE61C *)WindPanel_New(&self->board, self->owner);
-    if (gAtBat[0x375D8] == 1) {
+    if (((AtBatState *)gAtBat)->view == 1) {
         if (Input_GetControllerType(0) == 0) {
             at = Layout_GetPlace(FILE_env_game, 0x40049BDC);
         } else {
@@ -1298,7 +1299,7 @@ extern "C" void Scoreboard_SetLamp(void *arg0, s32 arg1, u8 *arg2, s16 *arg3, s3
 
 /* Shows the little diamond of the small scoreboard with the bases that are taken. */
 extern "C" void Scoreboard_SetBases(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    ((VCallObjB0660 *)(((Scoreboard *)arg0)->objD20))->vf10();
+    ((VCallObjB0660 *)(((Scoreboard *)arg0)->picture5))->vf10();
     ((VCallObjB05B8 *)(((Scoreboard *)arg0)->objE20))->vf10(arg2);
     ((VCallObjB05B8 *)(((Scoreboard *)arg0)->objF20))->vf10(arg3);
     ((VCallObjB05B8 *)(((Scoreboard *)arg0)->obj1020))->vf10(arg4);

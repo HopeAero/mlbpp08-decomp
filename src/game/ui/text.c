@@ -1,5 +1,8 @@
 /* Text, TextBase and Node. Code from 0x1B750C to 0x1B7898 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/name_text_data.h"
+#include "game/ui/text_base_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -127,29 +130,6 @@ const u16 lbl_1_rodata_14CF2 = 8190;
 const u16 lbl_1_rodata_14CF4 = 8191;
 const s32 lbl_1_rodata_14CF8 = 0;
 const s32 lbl_1_rodata_14CFC = 0;
-typedef struct TextBase {
-    /* 0000 */ u8 pad0[0x130];
-    /* 0130 */ void *unk130;
-    /* 0134 */ void *unk134;
-    /* 0138 */ void *unk138;
-    /* 013C */ s32 unk13C;
-    /* 0140 */ f32 unk140;
-    /* 0144 */ f32 unk144;
-    /* 0148 */ u16 unk148;
-    /* 014A */ u8 pad14A[0x2];
-    /* 014C */ s32 unk14C;
-    /* 0150 */ s32 unk150;
-    /* 0154 */ u8 unk154;
-    /* 0155 */ u8 pad155[0x3];
-    /* 0158 */ s32 unk158;
-    /* 015C */ s32 unk15C;
-    /* 0160 */ s32 unk160;
-    /* 0164 */ s32 unk164;
-    /* 0168 */ s32 unk168;
-    /* 016C */ s32 unk16C;
-    /* 0170 */ s32 unk170;
-    /* 0174 */ s32 unk174;
-} TextBase;
 /* Sets up what every kind of text has. */
 extern "C" void *TextBase_Create(u8 *arg0) {
     Picture_Create(arg0);
@@ -211,12 +191,12 @@ s32 fn_1_1B7690(void) { return -1; }
 
 /* Sets the space between letters. */
 void Text_SetLetterSpacing(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x14C) = arg1;
+    ((NameText *)arg0)->base.unk14C = arg1;
 }
 
 /* Sets the space between lines. */
 void Text_SetLineSpacing(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x150) = arg1;
+    ((NameText *)arg0)->base.unk150 = arg1;
 }
 
 #pragma auto_inline off
@@ -238,7 +218,7 @@ void Text_Draw(u8 *arg0) {
 #pragma optimize_for_size on
 /* Counts the letters of a text up to its end mark. */
 int Text_GetLength(u8 *arg0, u16 *arg1) {
-    int n = *(int *)(arg0 + 0x13C);
+    int n = ((TextBase *)arg0)->unk13C;
     int i = 0;
     int cnt;
     for (cnt = n; cnt > 0; cnt--) {
@@ -270,26 +250,26 @@ void Text_LoadCommonColors(u8 *arg0) {
 
 /* Forgets which colours the text was using. */
 void Text_ClearColors(u8 *arg0) {
-    memset(*(void **)(arg0 + 0x138), 0, 0x20);
-    *(u32 *)(arg0 + 0x128) = 0;
+    memset(((TextBase *)arg0)->unk138, 0, 0x20);
+    ((TextBase *)arg0)->unk128 = 0;
 }
 
 /* Notes a colour the text needs and gives its place in the list. */
 u32 Text_UseColor(u8 *arg0, s32 arg1) {
-    u32 n = *(u32 *)(arg0 + 0x128);
+    u32 n = ((TextBase *)arg0)->unk128;
     u8 *slot = arg0 + arg1 * 4;
     u32 i;
     for (i = 0; i < n; i++) {
-        u32 id = *(u32 *)(*(u8 **)(arg0 + 0x12C) + i * 4);
-        if (id == *(u32 *)(slot + 0x158)) {
+        u32 id = *(u32 *)(((u8 *)((TextBase *)arg0)->unk12C) + i * 4);
+        if (id == *(u32 *)(slot + OFFSET_OF(TextBase, unk158))) {
             return i;
         }
     }
     if (n >= 8) {
         return 0;
     }
-    *(u32 *)(*(u8 **)(arg0 + 0x12C) + n * 4) = *(u32 *)(slot + 0x158);
-    *(u32 *)(arg0 + 0x128) = *(u32 *)(arg0 + 0x128) + 1;
+    *(u32 *)(((u8 *)((TextBase *)arg0)->unk12C) + n * 4) = *(u32 *)(slot + OFFSET_OF(TextBase, unk158));
+    ((TextBase *)arg0)->unk128 = ((TextBase *)arg0)->unk128 + 1;
     return n;
 }
 

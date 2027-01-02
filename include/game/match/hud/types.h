@@ -18,7 +18,8 @@ struct EdgeSprite {
 };
 
 struct EdgeMarks {
-    u8 pad0[0x35];
+    /* 000 */ void *unk0;
+    u8 pad4[0x31];
     u8 offScreen;       /* 0x35 */
     u8 pad36[2];
     s32 side;           /* 0x38: which of the 8 edges and corners */
@@ -31,7 +32,12 @@ struct EdgeMarks {
     u8 pad98[8];
     EdgeSprite arrow[4]; /* 0xA0 */
     EdgeSprite name[3];  /* 0x4A0 */
-    u8 pad7A0[0x118];
+    /* 7A0 */ u32 unk7A0;
+    /* 7A4 */ void *unk7A4;
+    u8 pad7A8[0x8];
+    /* 7B0 */ u8 obj7B0[0x100];
+    /* 8B0 */ void *unk8B0;
+    /* 8B4 */ void *unk8B4;
     s8 set;             /* 0x8B8 */
 };
 

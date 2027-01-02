@@ -1,5 +1,6 @@
 /* UniformEditor, UniformRow and ColorWindow. Code from 0x53218 to 0x578B8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -39,7 +40,8 @@
 
 /* Color Window: 0xD80 bytes. */
 typedef struct ColorWindow {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void **vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void * *unkDC;
     /* 00E0 */ u8 padE0[0x110];
     /* 01F0 */ u8 obj1F0[0x6C];
@@ -55,7 +57,8 @@ typedef struct ColorWindow {
 
 /* Line Type Window: 0x480 bytes. */
 typedef struct LineTypeWindow {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void **vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void* *unkDC;
     /* 00E0 */ u8 padE0[0x110];
     /* 01F0 */ u8 obj1F0[0x6C];
@@ -339,7 +342,8 @@ void *ColorWindow_GetColorItem(s32 arg0) {
 #pragma dont_inline reset
 
 typedef struct UniformWindow {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void **vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void* *unkDC;
     /* 00E0 */ void *unkE0;
     /* 00E4 */ void *unkE4;
@@ -350,8 +354,8 @@ typedef struct UniformWindow {
 /* Starts the base of the small windows of the uniform editor: line type and colour. */
 s32 UniformWindow_Create(s32 arg0) {
     Pane_Create((void*)arg0);
-    WindowHandler_Create((void*)(arg0 + 0xDC));
-    *(void***)arg0 = lbl_1_data_50D8;
+    WindowHandler_Create((void*)(arg0 + OFFSET_OF(UniformWindow, unkDC)));
+    ((UniformWindow *)arg0)->vtable = lbl_1_data_50D8;
     ((UniformWindow *)arg0)->unkDC = &lbl_1_data_50D8[15];
     Picture_Create((void*)((s32)((UniformWindow *)arg0)->objF0));
     ListCursor_Create((void*)((s32)((UniformWindow *)arg0)->obj1F0));
@@ -371,7 +375,7 @@ void* WindowHandler_Create(void* arg0) {
 extern "C" void *UniformWindow_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj532A4 *p = ((VObj532A4 *)((UniformWindow *)arg0)->unkE4);
-        *(void ***)arg0 = lbl_1_data_50D8;
+        ((UniformWindow *)arg0)->vtable = lbl_1_data_50D8;
         ((UniformWindow *)arg0)->unkDC = &lbl_1_data_50D8[15];
 
         if (p != 0) {
@@ -439,7 +443,7 @@ extern "C" void* LineTypeWindow_Create(void* arg0) {
 /* Prepares the empty window of the line type. */
 void* LineTypeWindow_Init(void* arg0) {
     UniformWindow_Create((s32)arg0);
-    *(void***)arg0 = lbl_1_data_5060;
+    ((LineTypeWindow *)arg0)->vtable = lbl_1_data_5060;
     ((LineTypeWindow *)arg0)->unkDC = &lbl_1_data_5060[15];
     *(s32*)((u8 *)&((LineTypeWindow *)arg0)->surfBuilder) = 0;
     *(s32*)((u8 *)&((LineTypeWindow *)arg0)->cursorFrame) = 0;
@@ -461,15 +465,15 @@ extern "C" void *LineTypeWindow_Destroy(u8 *arg0, s32 arg1) {
         VObj532A4 *p;
         s32 off;
         s32 i;
-        *(void ***)arg0 = lbl_1_data_5060;
+        ((LineTypeWindow *)arg0)->vtable = lbl_1_data_5060;
         ((LineTypeWindow *)arg0)->unkDC = &lbl_1_data_5060[15];
         for (i = 0, off = 0; i < 3; i++, off += 4) {
-            p = *(VObj532A4 **)(arg0 + off + 0x470);
+            p = *(VObj532A4 * *)((u8 *)&((LineTypeWindow *)arg0)->unk470 + off);
             if (p != 0) {
                 if (p != 0) {
                     p->vf08(1);
                 }
-                *(VObj532A4 **)(arg0 + off + 0x470) = 0;
+                *(VObj532A4 * *)((u8 *)&((LineTypeWindow *)arg0)->unk470 + off) = 0;
             }
         }
         p = ((VObj532A4 *)((LineTypeWindow *)arg0)->surfBuilder);
@@ -518,10 +522,10 @@ extern "C" void LineTypeWindow_Build(u8 *arg0) {
     s32 ids[3] = { 0x40000154, 0x40000158, 0x4000015C };
     for (i = 0; i < 3; i++) {
         Layout_LoadPoint(pos, FILE_env_arrange_team_uniform, ids[i]);
-        *(void **)(arg0 + i * 4 + 0x470) = Screen_CreatePanel(arg0, 1);
-        Pane_SetRoot(*(void **)(arg0 + i * 4 + 0x470), 0);
-        ((VObj53388 *)*(void **)(arg0 + i * 4 + 0x470))->vf3C(91.0f, 90.0f);
-        Pane_SetPosXY(*(void **)(arg0 + i * 4 + 0x470), pos[0], pos[1]);
+        *(void * *)((u8 *)&((LineTypeWindow *)arg0)->unk470 + i * 4) = Screen_CreatePanel(arg0, 1);
+        Pane_SetRoot(*(void * *)((u8 *)&((LineTypeWindow *)arg0)->unk470 + i * 4), 0);
+        ((VObj53388 *)*(void **)((u8 *)&((LineTypeWindow *)arg0)->unk470 + i * 4))->vf3C(91.0f, 90.0f);
+        Pane_SetPosXY(*(void * *)((u8 *)&((LineTypeWindow *)arg0)->unk470 + i * 4), pos[0], pos[1]);
     }
     ((LineTypeWindow *)arg0)->surfBuilder = SurfBuilder_Create(0x40);
     f32 textPos[4] __attribute__((aligned(16)));
@@ -559,7 +563,7 @@ void LineTypeWindow_Refresh(u8* arg0) {
     tbl[2] = fn_1_26044(1);
     Picture_SetAutoPos(((LineTypeWindow *)arg0)->obj370, 0);
     Picture_Load(((LineTypeWindow *)arg0)->obj370, FILE_env_arrange_original_common, tbl[idx]);
-    Pane_GetWorldPos(buf, *(void**)(arg0 + 0x470 + idx * 4));
+    Pane_GetWorldPos(buf, *(void* *)((u8 *)&((LineTypeWindow *)arg0)->unk470 + idx * 4));
     Pane_SetPosXY(((LineTypeWindow *)arg0)->cursorFrame, buf[0], buf[1]);
 }
 
@@ -585,7 +589,7 @@ void *ColorWindow_Create(void *arg0) {
     u8 *end;
     u8 *p;
     UniformWindow_Create((s32)arg0);
-    *(void ***)arg0 = lbl_1_data_4FE8;
+    ((ColorWindow *)arg0)->vtable = lbl_1_data_4FE8;
     ((ColorWindow *)arg0)->unkDC = &lbl_1_data_4FE8[15];
     *(s32 *)((u8 *)&((ColorWindow *)arg0)->cursorFrame) = 0;
     *(s32 *)((u8 *)&((ColorWindow *)arg0)->surfBuilder) = 0;
@@ -599,11 +603,17 @@ void *ColorWindow_Create(void *arg0) {
     } while (p < end);
     return arg0;
 }
+typedef struct ColorCell {
+    /* 0000 */ u8 pad0[0x34];
+    /* 0034 */ s32 unk34;
+    /* 0038 */ u8 pad38[0x8];
+    /* 0040 */ u8 obj40[0x4];
+} ColorCell;
 #pragma dont_inline reset
 /* Prepares an empty place of the colour window. */
 void *ColorCell_Create(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x34) = 0;
-    Math_ClearVec4((u8 *)arg0 + 0x40);
+    ((ColorCell *)arg0)->unk34 = 0;
+    Math_ClearVec4(((ColorCell *)arg0)->obj40);
     return arg0;
 }
 
@@ -612,7 +622,7 @@ void *ColorCell_Create(void *arg0) {
 extern "C" void *ColorWindow_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj532A4 *p = ((VObj532A4 *)((ColorWindow *)arg0)->cursorFrame);
-        *(void ***)arg0 = lbl_1_data_4FE8;
+        ((ColorWindow *)arg0)->vtable = lbl_1_data_4FE8;
         ((ColorWindow *)arg0)->unkDC = &lbl_1_data_4FE8[15];
 
         if (p != 0) {
@@ -688,7 +698,7 @@ extern "C" void ColorWindow_Build(u8 *arg0) {
     for (i = 0; i < 32; i++) {
         f32 x = first[0] + (f32)(i / 4) * stepX;
         f32 y = first[1] + (f32)(i % 4) * stepY;
-        Mark53BCC *mark = (Mark53BCC *)(arg0 + 0x380 + i * 0x50);
+        Mark53BCC *mark = (Mark53BCC *)(((ColorWindow *)arg0)->obj380 + i * 0x50);
         SurfBuilder_AddFromFileAt(((ColorWindow *)arg0)->surfBuilder, FILE_env_arrange_team_uniform, 0x40001C00, (s16)x, (s16)y);
         mark->pos[0] = 3.0f + x;
         mark->pos[1] = 2.0f + y;
@@ -748,7 +758,7 @@ void ColorWindow_Refresh(u8* arg0) {
     f32 buf[2] __attribute__((aligned(16)));
     u8 idx = ListCursor_GetIndex(((ColorWindow *)arg0)->obj1F0);
     ColorNumberLabel_SetNumber(((ColorWindow *)arg0)->colorNumberLabel, idx + 1);
-    Math_CopyPoint(buf, (f32*)(arg0 + 0x3c0 + idx * 0x50));
+    Math_CopyPoint(buf, (f32*)(&((ColorWindow *)arg0)->obj380[64] + idx * 0x50));
     Pane_SetPosXY(((ColorWindow *)arg0)->cursorFrame, buf[0], buf[1]);
 }
 
@@ -1069,18 +1079,18 @@ extern "C" void UniformEditor_Release(u8 *arg0) {
         *(Obj549A8 **)((u8 *)&((UniformEditor *)arg0)->yesNoWindow) = 0;
     }
     for (i = 0; i < 2; i++) {
-        if (*(Obj549A8 **)(arg0 + i * 4 + 0x2938) != 0) {
-            delete *(Obj549A8 **)(arg0 + i * 4 + 0x2938);
-            *(Obj549A8 **)(arg0 + i * 4 + 0x2938) = 0;
+        if (*(Obj549A8 **)(arg0 + i * 4 + OFFSET_OF(UniformEditor, unk2938)) != 0) {
+            delete *(Obj549A8 **)(arg0 + i * 4 + OFFSET_OF(UniformEditor, unk2938));
+            *(Obj549A8 **)(arg0 + i * 4 + OFFSET_OF(UniformEditor, unk2938)) = 0;
         }
     }
     for (i = 0; i < 2; i++) {
-        UniformSidePanel_Release(arg0 + 0x4898 + i * 0x30);
+        UniformSidePanel_Release(((UniformEditor *)arg0)->obj4898 + i * 0x30);
     }
     for (i = 0; i < 2; i++) {
-        if (*(void **)(arg0 + i * 4 + 0x4900) != 0) {
-            Task_Kill(*(void **)(arg0 + i * 4 + 0x4900));
-            *(void **)(arg0 + i * 4 + 0x4900) = 0;
+        if (*(void **)(arg0 + i * 4 + OFFSET_OF(UniformEditor, unk4900)) != 0) {
+            Task_Kill(*(void **)(arg0 + i * 4 + OFFSET_OF(UniformEditor, unk4900)));
+            *(void **)(arg0 + i * 4 + OFFSET_OF(UniformEditor, unk4900)) = 0;
         }
     }
     if (ModelFiles_HasMemory(ModelFiles_Get()) != 0) {
@@ -1175,7 +1185,7 @@ void UniformEditor_HideFigures(u8 *arg0) {
 extern "C" void UniformEditor_SlideBackgroundIn(u8 *arg0) {
     fn_1_14340(arg0);
     SlideGroup_Add(Screen_GetTransitions(arg0), ((UniformEditor *)arg0)->obj4590);
-    SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x4590, 1, 3, 0, 5);
+    SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + OFFSET_OF(UniformEditor, obj4590), 1, 3, 0, 5);
     ((VObj52164 *)(((UniformEditor *)arg0)->obj4670))->vf10(1);
 }
 #pragma cplusplus reset
@@ -1184,7 +1194,7 @@ extern "C" void UniformEditor_SlideBackgroundIn(u8 *arg0) {
 void UniformEditor_SlideBackgroundOut(u8 *arg0) {
     fn_1_14330(arg0);
     SlideGroup_Add(Screen_GetTransitions(arg0), ((UniformEditor *)arg0)->obj4590);
-    SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x4590, 2, 3, 0, 5);
+    SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + OFFSET_OF(UniformEditor, obj4590), 2, 3, 0, 5);
 }
 
 /* One frame of the Uniform screen, according to what is open: the rows or a window. */
@@ -1444,8 +1454,8 @@ extern "C" void UniformEditor_OpenWindow(u8 *arg0) {
     CursorFrame_SetStill(((UniformEditor *)arg0)->unk2938, 1);
     CursorFrame_SetStill(((UniformEditor *)arg0)->unk293C, 1);
     Pane_SetPosXY(((UniformEditor *)arg0)->obj4780, 0.0f, 0.0f);
-    SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x4780);
-    SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x4780, 1, 3, 1, 5);
+    SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + OFFSET_OF(UniformEditor, obj4780));
+    SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + OFFSET_OF(UniformEditor, obj4780), 1, 3, 1, 5);
     value = 0;
     switch (UniformEditor_IsLineTypeRow(arg0)) {
     case 0:
@@ -1460,7 +1470,7 @@ extern "C" void UniformEditor_OpenWindow(u8 *arg0) {
     ListCursor_SetIndex((((Panel55674 *)((UniformEditor *)arg0)->unk4868))->vf1C(), value);
     (((Panel55674 *)((UniformEditor *)arg0)->unk4868))->vf18();
     (((Panel55674 *)((UniformEditor *)arg0)->unk4868))->vf08();
-    UniformEditor_ClearTrial(arg0 + 0x486C);
+    UniformEditor_ClearTrial(arg0 + OFFSET_OF(UniformEditor, unk486C));
     Uniform_CopyChoices(((UniformEditor *)arg0)->obj486D, (u8 *)UniformEditor_GetSideChoices(arg0, ((UniformEditor *)arg0)->unk487C));
     ((UniformEditor *)arg0)->unk486C = ((UniformEditor *)arg0)->unk4880;
     ((UniformEditor *)arg0)->unk41C0 = 1;
@@ -1490,7 +1500,7 @@ extern "C" void Uniform_CopyChoices(u8 *arg0, u8 *__restrict arg1) {
 extern "C" void UniformEditor_CloseWindow(u8 *arg0) {
     UniformEditor_DressFigures(arg0, (((UniformEditor *)arg0)->unk4880 >> 2) & 1);
     SlideGroup_Add(Screen_GetTransitions(arg0), ((UniformEditor *)arg0)->obj4780);
-    SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x4780, 2, 3, 1, 5);
+    SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + OFFSET_OF(UniformEditor, obj4780), 2, 3, 1, 5);
     ((UniformEditor *)arg0)->unk41C0 = 3;
     (((VObj5398C *)((UniformEditor *)arg0)->unk4868))->vf10();
 }
@@ -1550,7 +1560,7 @@ void Uniform_SetLineType(void *, u8 *, u8);
 void Uniform_SetPieceColor(void *, u8 *, s32, u8);
 /* Leaves the open window and puts the uniform back as it was. */
 void UniformEditor_CancelWindow(u8 *arg0) {
-    Uniform_CopyChoices(arg0 + ((UniformEditor *)arg0)->unk487C * 10 + 0x4881, ((UniformEditor *)arg0)->obj486D);
+    Uniform_CopyChoices(((UniformEditor *)arg0)->obj4881 + ((UniformEditor *)arg0)->unk487C * 10, ((UniformEditor *)arg0)->obj486D);
     ((UniformEditor *)arg0)->unk4880 = ((UniformEditor *)arg0)->unk486C;
     UniformEditor_DrawGreyRows(arg0);
     UniformEditor_CloseWindow(arg0);
@@ -1654,15 +1664,15 @@ extern "C" void UniformEditor_BuildParts(void *arg0) {
 /* Creates the picture that slides behind the figures. */
 extern "C" void UniformEditor_BuildBackground(u8 *arg0) {
     Screen_AttachNode(((UniformEditor *)arg0)->obj41D0, GameRoot_GetScreenLayer());
-    Screen_AttachNode(((UniformEditor *)arg0)->obj42D0, arg0 + 0x41D0);
-    Screen_AttachNode(((UniformEditor *)arg0)->obj4590, arg0 + 0x41D0);
+    Screen_AttachNode(((UniformEditor *)arg0)->obj42D0, arg0 + OFFSET_OF(UniformEditor, obj41D0));
+    Screen_AttachNode(((UniformEditor *)arg0)->obj4590, arg0 + OFFSET_OF(UniformEditor, obj41D0));
     ((UniformEditor *)arg0)->surfBuilder4770 = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(((UniformEditor *)arg0)->surfBuilder4770, FILE_env_arrange_team_uniform, 0x40002104);
     SurfBuilder_AddGroup(((UniformEditor *)arg0)->surfBuilder4770, FILE_env_arrange_team_uniform, 0x400024D4);
     Screen_AttachNode(((UniformEditor *)arg0)->obj4670, (void *)Screen_GetLayer(arg0, 9));
-    Pane_SetRoot(arg0 + 0x4670, 0);
-    ((VObj52164 *)(arg0 + 0x4670))->vf10(0);
-    Picture_SetData(arg0 + 0x4670, SurfBuilder_Build(((UniformEditor *)arg0)->surfBuilder4770, 1));
+    Pane_SetRoot(arg0 + OFFSET_OF(UniformEditor, obj4670), 0);
+    ((VObj52164 *)(arg0 + OFFSET_OF(UniformEditor, obj4670)))->vf10(0);
+    Picture_SetData(arg0 + OFFSET_OF(UniformEditor, obj4670), SurfBuilder_Build(((UniformEditor *)arg0)->surfBuilder4770, 1));
 }
 
 #pragma cplusplus on
@@ -1676,10 +1686,10 @@ extern "C" void UniformEditor_DrawCursors(void *arg0) {
     (((VObj52164 *)((UniformEditor *)p)->unk2938))->vf10(1);
     (((VObj52164 *)((UniformEditor *)p)->unk293C))->vf10(1);
     Math_ClearVec4(pos);
-    Pane_GetWorldPos(v1, p + (ListCursor_GetIndex(((UniformEditor *)p)->obj2940) << 8) + 0x29C0);
+    Pane_GetWorldPos(v1, ((UniformEditor *)p)->obj29C0 + (ListCursor_GetIndex(((UniformEditor *)p)->obj2940) << 8));
     Math_CopyVec4_F118(pos, v1);
     Pane_SetPosXY(((UniformEditor *)p)->unk2938, pos[0], pos[1]);
-    Pane_GetWorldPos(v2, *(void **)(p + ((UniformEditor *)p)->unk487C * 0x30 + 0x4898));
+    Pane_GetWorldPos(v2, *(void * *)(((UniformEditor *)p)->obj4898 + ((UniformEditor *)p)->unk487C * 0x30));
     Math_CopyVec4_F118(pos, v2);
     Pane_SetPosXY(((UniformEditor *)p)->unk293C, pos[0], pos[1]);
 }
@@ -1832,7 +1842,7 @@ extern "C" void UniformEditor_BuildSidePanels(u8 *arg0) {
 
     Input_IsWiiRemote(0);
     for (i = 0; i < 2; i++) {
-        Row56438 *row = (Row56438 *)(arg0 + 0x4898 + i * 0x30);
+        Row56438 *row = (Row56438 *)(((UniformEditor *)arg0)->obj4898 + i * 0x30);
         s32 *id = ids[i];
         f32 titlePos[4] __attribute__((aligned(16)));
         f32 iconPos[4] __attribute__((aligned(16)));
@@ -1895,19 +1905,19 @@ extern "C" void UniformEditor_BuildSidePanels(u8 *arg0) {
 /* Creates the two small windows of the Uniform screen, hidden: line type and colour. */
 extern "C" void UniformEditor_BuildWindows(u8 *arg0) {
     Screen_AttachNode(((UniformEditor *)arg0)->obj4780, (void *)Screen_GetLayer(arg0, 9));
-    Pane_SetRoot(arg0 + 0x4780, 0);
-    ((UniformEditor *)arg0)->lineTypeWindow = LineTypeWindow_Create(arg0 + 0x4780);
+    Pane_SetRoot(arg0 + OFFSET_OF(UniformEditor, obj4780), 0);
+    ((UniformEditor *)arg0)->lineTypeWindow = LineTypeWindow_Create(arg0 + OFFSET_OF(UniformEditor, obj4780));
     Pane_SetRoot(((UniformEditor *)arg0)->lineTypeWindow, 0);
     ((VObj52164 *)((UniformEditor *)arg0)->lineTypeWindow)->vf10(0);
-    ((UniformEditor *)arg0)->colorWindow = ColorWindow_CreateIn(arg0 + 0x4780);
+    ((UniformEditor *)arg0)->colorWindow = ColorWindow_CreateIn(arg0 + OFFSET_OF(UniformEditor, obj4780));
     Pane_SetRoot(((UniformEditor *)arg0)->colorWindow, 0);
     ((VObj52164 *)((UniformEditor *)arg0)->colorWindow)->vf10(0);
     SlideGroup_Clear(Screen_GetTransitions(arg0));
-    SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x4780);
-    SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x4780, 2, 3, 1, 1);
+    SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + OFFSET_OF(UniformEditor, obj4780));
+    SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + OFFSET_OF(UniformEditor, obj4780), 2, 3, 1, 1);
     SlideGroup_Update(Screen_GetTransitions(arg0));
     SlideGroup_Clear(Screen_GetTransitions(arg0));
-    SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x4780);
+    SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + OFFSET_OF(UniformEditor, obj4780));
 }
 #pragma cplusplus reset
 
@@ -1978,9 +1988,9 @@ void UniformEditor_LoadTeam(void *arg0) {
     u8 *dst;
     s32 i;
     u8 *p;
-    self[0x41C4] = 0;
+    ((UniformEditor *)self)->unk41C4 = 0;
     p = Arrange_GetEditedSlot();
-    self[0x4880] = p[0x5D];
+    ((UniformEditor *)self)->unk4880 = p[0x5D];
     src = p + 0x5E;
     dst = ((UniformEditor *)self)->obj4881;
     for (i = 0; i < 2; i++) {
@@ -2038,7 +2048,7 @@ s32 UniformEditor_GetRow(void *arg0)
 /* Gives the choices of the home or road uniform being edited. */
 void *UniformEditor_GetSideChoices(void *arg0, s32 arg1)
 {
-    return (u8 *)arg0 + arg1 * 10 + 0x4881;
+    return ((UniformEditor *)arg0)->obj4881 + arg1 * 10;
 }
 
 /* Tells which coloured piece of the uniform a row changes; OK, line type and reset have none. */
@@ -2064,10 +2074,10 @@ void UniformEditor_DrawSideColors(u8 *arg0, s32 arg1) {
     s32 i;
     if (!(((UniformEditor *)arg0)->unk4880 & 4)) {
         for (i = 0; i < 9; i++) {
-            UniformRow_SetNone((void *)UniformSidePanel_GetRow((s32 *)(arg0 + 0x4898 + arg1 * 0x30), i));
+            UniformRow_SetNone((void *)UniformSidePanel_GetRow((s32 *)(((UniformEditor *)arg0)->obj4898 + arg1 * 0x30), i));
         }
     } else {
-        UniformSidePanel_SetColors((void **)(arg0 + 0x4898 + arg1 * 0x30), UniformEditor_GetSideChoices(arg0, arg1));
+        UniformSidePanel_SetColors((void **)(((UniformEditor *)arg0)->obj4898 + arg1 * 0x30), UniformEditor_GetSideChoices(arg0, arg1));
     }
 }
 
@@ -2231,7 +2241,7 @@ void UniformEditor_DressFigures(void * arg0, int arg1_) {
     if (arg1 != 0) {
         buf = *(B570E8 *)(Arrange_GetEditedSlot() + 0x42);
         for (i = 0; i < 2; i++) {
-            Uniform_CopyChoices((u8 *)&buf + 0x1C + i * 10, self + 0x4881 + i * 10);
+            Uniform_CopyChoices((u8 *)&buf + 0x1C + i * 10, ((UniformEditor *)self)->obj4881 + i * 10);
         }
         Uniform_BuildEdited(&buf);
         Model_SetUniform(UniformView_GetModel(((UniformEditor *)self)->unk4900), (void *)((s32)UniformPainter_GetUniform(UniformPainter_Get(), 0)));
@@ -2345,7 +2355,7 @@ void UniformEditor_StartTurn(void *arg0)
 {
     s32 offset = UniformEditor_GetRow(arg0) * 16;
 
-    UniformEditor_SetTurnTarget((int *)((u8 *)arg0 + ((UniformEditor *)arg0)->unk487C * 4 + 0x48F8), (int)((u8 *)s_cameraTargets + offset));
+    UniformEditor_SetTurnTarget((int *)((u8 *)arg0 + ((UniformEditor *)arg0)->unk487C * 4 + OFFSET_OF(UniformEditor, obj48F8)), (int)((u8 *)s_cameraTargets + offset));
 }
 
 /* Notes to which view a figure has to turn. */
@@ -2480,7 +2490,7 @@ extern "C" void ColorWindow_Hide(VObj52164 *arg0) {
 /* Gives the list of a small window of the uniform editor. */
 u8 *UniformWindow_GetList(u8 *arg0)
 {
-    return arg0 + 0x1F0;
+    return ((UniformWindow *)arg0)->obj1F0;
 }
 
 s32 UniformEditor_GetRow(void *);

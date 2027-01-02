@@ -1,5 +1,13 @@
 /* LifePastFile, LifePlayerData and LifeMode. Code from 0x4966E8 to 0x498544 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/life/life_contact_data.h"
+#include "game/life/life_mode_tools_data.h"
+#include "game/life/life_past_file_data.h"
+#include "game/life/life_player_data_data.h"
+#include "game/life/life_stat_line_data.h"
+#include "game/life/life_stats_data.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "engine/2d/update_task.h"
@@ -654,18 +662,20 @@ static u32 tblC495238[1] = { 0x40001050 };
 
 #pragma dont_inline reset
 
+/* 0x48 bytes */
 typedef struct LifeMode {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ u8 obj38[0xC];
-    /* 0044 */ u8 unk44;
+    /* 00 */ UpdateTask task;
+    /* 38 */ u8 obj38[12];
+    /* 44 */ u8 isBusy;
 } LifeMode;
+
 /* Gives the MLB Life mode while it is open its starting values. */
 void *LifeMode_Create(void *arg0) {
     char *p = arg0;
     UpdateTask_Create(arg0);
     *(void **)p = ((char *)lbl_1_data_13C6A0);
     *(Unk13C688 *)(((LifeMode *)p)->obj38) = *(Unk13C688 *)((char *)lbl_1_data_13C688);
-    ((LifeMode *)p)->unk44 = 1;
+    ((LifeMode *)p)->isBusy = 1;
     return arg0;
 }
 
@@ -705,7 +715,7 @@ void LifeMode_WaitData(void *arg0) {
             Season_SetupClubs(0x2C);
             SeasonDataBase_RunSetup(Season_GetModeData(), 4);
         }
-        self[0x44] = 0;
+        ((LifeMode *)self)->isBusy = 0;
         *(struct Rod12 *)(((LifeMode *)self)->obj38) = *(struct Rod12 *)((u8 *)lbl_1_data_13C694);
     }
 }
@@ -716,7 +726,7 @@ void fn_1_4968AC(void) {
 
 /* Tells if MLB Life is still preparing its data. */
 s32 LifeMode_IsBusy(u8* arg0) {
-    return arg0[0x44];
+    return ((LifeMode *)arg0)->isBusy;
 }
 
 /* Puts everything of MLB Life away and goes back to the main menu. */
@@ -735,7 +745,7 @@ extern void **SeasonGameTime_Create(void *);
 void* LifeGameTime_Create(void* arg0) {
     void* result = arg0;
     SeasonGameTime_Create(result);
-    M2C_FIELD(result, void**, 0) = ((u8 *)lbl_1_data_13C6C0);
+    ((LifeModeTools *)result)->vtbl = ((u8 *)lbl_1_data_13C6C0);
     return result;
 }
 
@@ -796,40 +806,21 @@ int LifePastFile_IsOpen(void) {
     return lbl_1_bss_1DA20[0] != 0;
 }
 
-typedef struct LifePastFile {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ s32 unk38;
-    /* 003C */ u8 obj3C[0xC];
-    /* 0048 */ void *unk48;
-    /* 004C */ s32 unk4C;
-    /* 0050 */ u8 obj50[0x1DAAC];
-    /* 1DAFC */ s32 unk1DAFC;
-    /* 1DB00 */ s32 unk1DB00;
-    /* 1DB04 */ u8 unk1DB04;
-    /* 1DB05 */ u8 unk1DB05;
-    /* 1DB06 */ u8 unk1DB06;
-    /* 1DB07 */ u8 unk1DB07;
-    /* 1DB08 */ u8 unk1DB08;
-    /* 1DB09 */ u8 unk1DB09;
-    /* 1DB0A */ u8 unk1DB0A;
-    /* 1DB0B */ u8 unk1DB0B;
-    /* 1DB0C */ u8 unk1DB0C;
-} LifePastFile;
 /* Gives the file with the retired players of MLB Life its starting values. */
 void *LifePastFile_Create(void *arg0, s32 arg1) {
     char *p = arg0;
     UpdateTask_Create(arg0);
     *(void **)p = lbl_1_data_13C720;
     ((LifePastFile *)p)->unk38 = 0;
-    *(s32 *)((u8 *)&((LifePastFile *)p)->unk48) = 0;
+    *(s32 *)((u8 *)&((LifePastFile *)p)->pastSavePort) = 0;
     ((LifePastFile *)p)->unk4C = 0;
-    LifePastFile_CreateCareers(((LifePastFile *)p)->obj50);
+    LifePastFile_CreateCareers(((LifePastFile *)p)->unk50);
     ((LifePastFile *)p)->unk1DAFC = arg1;
     ((LifePastFile *)p)->unk1DB04 = 0;
     ((LifePastFile *)p)->unk1DB05 = 0;
-    ((LifePastFile *)p)->unk1DB06 = 0;
+    ((LifePastFile *)p)->hasSucceeded = 0;
     ((LifePastFile *)p)->unk1DB07 = 0;
-    ((LifePastFile *)p)->unk1DB08 = 0;
+    ((LifePastFile *)p)->hasCareers = 0;
     ((LifePastFile *)p)->unk1DB09 = 0;
     ((LifePastFile *)p)->unk1DB0A = 0;
     ((LifePastFile *)p)->unk1DB0B = 0;
@@ -845,7 +836,7 @@ struct Item496BA4 { u8 data[0x9E38]; Item496BA4() { LifeCareer_Create(this); } }
 struct Set496BA4 { Item496BA4 items[3]; Set496BA4() {} };
 /* Prepares the places for the three retired careers. */
 extern "C" void *LifePastFile_CreateCareers(void *arg0) {
-    Set496BA4 &set = *(Set496BA4 *)arg0;
+    Set496BA4 &set = *(Set496BA4 *)&((LifePastFile *)arg0)->task;
     set.__ct();
     return &set;
 }
@@ -864,7 +855,7 @@ void* LifePastFile_Destroy(void* arg0, int arg1) {
 
 /* Takes the job that reads and writes files and waits for orders. */
 void LifePastFile_Start(void *arg0) {
-    *(s32 *)((u8 *)&((LifePastFile *)arg0)->unk48) = PastSavePort_New(arg0, 0);
+    *(s32 *)((u8 *)&((LifePastFile *)arg0)->pastSavePort) = PastSavePort_New(arg0, 0);
     LifePastFile_SetStep(arg0, 9);
 }
 
@@ -896,7 +887,7 @@ void LifePastFile_StartLoad(char *arg0, s32 arg1) {
 
 /* Gives one of the three careers read from the file. */
 void *LifePastFile_GetCareer(char *arg0, s32 arg1) {
-    return arg0 + arg1 * 0x9E38 + 0x50;
+    return arg0 + arg1 * 0x9E38 + OFFSET_OF(LifePastFile, unk50);
 }
 
 #pragma cplusplus on
@@ -914,7 +905,7 @@ void LifePastFile_SetStep(void *arg0_, int arg1) {
     Unk496D30 sel;
     ((LifePastFile *)arg0)->unk1DB00 = arg1;
     tbl = (*(Tbl496D30 *)lbl_1_rodata_2D9E8);
-    sel = tbl.e[*(s32 *)(arg0 + 0x1DB00)];
+    sel = tbl.e[*(s32 *)(arg0 + OFFSET_OF(LifePastFile, unk1DB00))];
     LifePastFile_CopyStep(arg0, &sel);
 }
 #pragma function_align reset
@@ -922,9 +913,9 @@ void LifePastFile_SetStep(void *arg0_, int arg1) {
 
 /* Copies which work goes with a step of the file. */
 void LifePastFile_CopyStep(void *__restrict arg0, Unk496D30 *__restrict arg1) {
-    ((Unk496D30 *)(((LifePastFile *)arg0)->obj3C))->a = arg1->a;
-    ((Unk496D30 *)(((LifePastFile *)arg0)->obj3C))->b = arg1->b;
-    ((Unk496D30 *)(((LifePastFile *)arg0)->obj3C))->c = arg1->c;
+    ((Unk496D30 *)(((LifePastFile *)arg0)->pad3C))->a = arg1->a;
+    ((Unk496D30 *)(((LifePastFile *)arg0)->pad3C))->b = arg1->b;
+    ((Unk496D30 *)(((LifePastFile *)arg0)->pad3C))->c = arg1->c;
 }
 
 /* Starts the reading that only checks if there are retired players. */
@@ -935,28 +926,28 @@ extern "C" void LifePastFile_StepBeginCheck(u8 *arg0) {
 
 /* Reads the file to see if there are retired players. */
 extern "C" void LifePastFile_StepReadCheck(u8 *arg0) {
-    if (SavePort_IsBusy(((LifePastFile *)arg0)->unk48) == 0) {
-        PastSavePort_StartRead(((LifePastFile *)arg0)->unk48, ((LifePastFile *)arg0)->obj50, 0x1DAA8);
+    if (SavePort_IsBusy(((LifePastFile *)arg0)->pastSavePort) == 0) {
+        PastSavePort_StartRead(((LifePastFile *)arg0)->pastSavePort, ((LifePastFile *)arg0)->unk50, 0x1DAA8);
         LifePastFile_SetStep(arg0, 2);
     }
 }
 
 /* Keeps if there are retired players in the file. */
 extern "C" void LifePastFile_StepEndCheck(u8 *arg0) {
-    switch (SavePort_GetResult(((LifePastFile *)arg0)->unk48)) {
+    switch (SavePort_GetResult(((LifePastFile *)arg0)->pastSavePort)) {
     case 1:
         LifePastFile_NoteRead(arg0);
-        if (arg0[0x1DB08] != 0) {
-            arg0[0x1DB06] = 1;
+        if (((LifePastFile *)arg0)->hasCareers != 0) {
+            ((LifePastFile *)arg0)->hasSucceeded = 1;
         } else {
-            arg0[0x1DB06] = 0;
+            ((LifePastFile *)arg0)->hasSucceeded = 0;
         }
-        arg0[0x1DB0C] = 1;
+        ((LifePastFile *)arg0)->unk1DB0C = 1;
         break;
     case 2:
-        arg0[0x1DB06] = 0;
-        arg0[0x1DB0C] = 1;
-        arg0[0x1DB0A] = 1;
+        ((LifePastFile *)arg0)->hasSucceeded = 0;
+        ((LifePastFile *)arg0)->unk1DB0C = 1;
+        ((LifePastFile *)arg0)->unk1DB0A = 1;
         break;
     }
 }
@@ -969,9 +960,9 @@ extern "C" void LifePastFile_StepBeginLoad(u8 *arg0) {
 
 /* Reads the three retired careers. */
 extern "C" void LifePastFile_StepRead(u8 *arg0) {
-    if (SavePort_IsBusy(((LifePastFile *)arg0)->unk48) == 0) {
+    if (SavePort_IsBusy(((LifePastFile *)arg0)->pastSavePort) == 0) {
         LifePastFile_ClearRoom(arg0);
-        PastSavePort_StartRead(((LifePastFile *)arg0)->unk48, ((LifePastFile *)arg0)->obj50, 0x1DAA8);
+        PastSavePort_StartRead(((LifePastFile *)arg0)->pastSavePort, ((LifePastFile *)arg0)->unk50, 0x1DAA8);
         LifePastFile_SetStep(arg0, 5);
     }
 }
@@ -1090,17 +1081,91 @@ void LifePastCareer_CopyOld(void *arg0) {
 }
 
 typedef struct LifePastCareer {
-    /* 0000 */ u8 pad0[0x68D4];
-    /* 68D4 */ u8 obj68D4[0x355C];
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 unk4;
+    /* 0005 */ u8 unk5;
+    /* 0006 */ u8 unk6;
+    /* 0007 */ u8 unk7;
+    /* 0008 */ u8 unk8;
+    /* 0009 */ u8 unk9;
+    /* 000A */ u8 unkA;
+    /* 000B */ u8 unkB;
+    /* 000C */ u8 unkC;
+    /* 000D */ u8 unkD;
+    /* 000E */ u8 unkE;
+    /* 000F */ u8 unkF;
+    /* 0010 */ u8 unk10;
+    /* 0011 */ u8 unk11;
+    /* 0012 */ u8 unk12;
+    /* 0013 */ u8 unk13;
+    /* 0014 */ u8 unk14;
+    /* 0015 */ u8 unk15;
+    /* 0016 */ u8 unk16;
+    /* 0017 */ u8 unk17;
+    /* 0018 */ u8 unk18;
+    /* 0019 */ u8 unk19;
+    /* 001A */ u8 unk1A;
+    /* 001B */ u8 unk1B;
+    /* 001C */ u8 unk1C;
+    /* 001D */ u8 unk1D;
+    /* 001E */ u8 unk1E;
+    /* 001F */ u8 unk1F;
+    /* 0020 */ u8 unk20;
+    /* 0021 */ u8 unk21;
+    /* 0022 */ u8 unk22;
+    /* 0023 */ u8 unk23;
+    /* 0024 */ u8 unk24;
+    /* 0025 */ u8 unk25;
+    /* 0026 */ u8 unk26;
+    /* 0027 */ u8 unk27;
+    /* 0028 */ u8 pad28[0x64];
+    /* 008C */ u8 unk8C;
+    /* 008D */ u8 unk8D;
+    /* 008E */ u8 unk8E;
+    /* 008F */ u8 unk8F;
+    /* 0090 */ u8 unk90;
+    /* 0091 */ u8 unk91;
+    /* 0092 */ u8 unk92;
+    /* 0093 */ u8 unk93;
+    /* 0094 */ u8 unk94;
+    /* 0095 */ u8 unk95;
+    /* 0096 */ u8 unk96;
+    /* 0097 */ u8 unk97;
+    /* 0098 */ u8 unk98;
+    /* 0099 */ u8 unk99;
+    /* 009A */ u8 unk9A;
+    /* 009B */ u8 unk9B;
+    /* 009C */ u8 unk9C;
+    /* 009D */ u8 obj9D[0x31];
+    /* 00CE */ u8 objCE[0x118C];
+    /* 125A */ u8 unk125A;
+    /* 125B */ u8 pad125B[0x1];
+    /* 125C */ u8 obj125C[8];
+    /* 1264 */ u8 obj1264[8];
+    /* 126C */ u8 obj126C[8];
+    /* 1274 */ u8 obj1274[8];
+    /* 127C */ u8 obj127C[8];
+    /* 1284 */ u8 obj1284[0x12D0];
+    /* 2554 */ u8 obj2554[0x12C4];
+    /* 3818 */ u8 obj3818[0x12C4];
+    /* 4ADC */ u8 obj4ADC[0xE18];
+    /* 58F4 */ u8 obj58F4[0xF48];
+    /* 683C */ u8 obj683C[12];
+    /* 6848 */ u8 obj6848[0x8C];
+    /* 68D4 */ LifeStats lifeStats;
+    /* 9E20 */ u8 pad9E20[0x10];
     /* 9E30 */ u32 unk9E30;
+    /* 9E34 */ u8 unk9E34;
+    /* 9E35 */ u8 unk9E35;
 } LifePastCareer;
+
 /* Copies a whole retired career: the player's life and his statistics. */
 void *LifePastCareer_Copy(void *arg0, void *arg1) {
     LifePlayerData_Copy(arg0);
-    LifeStats_CopyAll(((LifePastCareer *)arg0)->obj68D4, (u8 *)arg1 + 0x68D4);
-    ((LifePastCareer *)arg0)->unk9E30 = *(u32 *)((u8 *)arg1 + 0x9E30);
-    ((u8 *)arg0)[0x9E34] = ((u8 *)arg1)[0x9E34];
-    ((u8 *)arg0)[0x9E35] = ((u8 *)arg1)[0x9E35];
+    LifeStats_CopyAll(&((LifePastCareer *)arg0)->lifeStats, &((LifePastCareer *)arg1)->lifeStats);
+    ((LifePastCareer *)arg0)->unk9E30 = ((LifePastCareer *)arg1)->unk9E30;
+    ((LifePastCareer *)arg0)->unk9E34 = ((LifePastCareer *)arg1)->unk9E34;
+    ((LifePastCareer *)arg0)->unk9E35 = ((LifePastCareer *)arg1)->unk9E35;
     return arg0;
 }
 #pragma legacy_struct_alignment on
@@ -1123,209 +1188,134 @@ typedef struct { u8 v[17]; } B17_497214;
 typedef struct { s32 a, b; } W2_497214;
 typedef struct { s32 w[924]; } Big497214;
 typedef struct { s32 w[29]; } Mid497214;
-typedef struct LifePlayerData {
-    /* 0000 */ u16 unk0;
-    /* 0002 */ u16 unk2;
-    /* 0004 */ u16 unk4;
-    /* 0006 */ u8 pad6[0x6];
-    /* 000C */ u8 objC[0x1C];
-    /* 0028 */ u16 unk28;
-    /* 002A */ u16 unk2A;
-    /* 002C */ u16 unk2C;
-    /* 002E */ u16 unk2E;
-    /* 0030 */ u16 unk30;
-    /* 0032 */ u16 unk32;
-    /* 0034 */ u16 unk34;
-    /* 0036 */ u16 unk36;
-    /* 0038 */ u16 unk38;
-    /* 003A */ u16 unk3A;
-    /* 003C */ u16 unk3C;
-    /* 003E */ u16 unk3E;
-    /* 0040 */ u16 unk40;
-    /* 0042 */ u16 unk42;
-    /* 0044 */ s32 unk44;
-    /* 0048 */ s32 unk48;
-    /* 004C */ s32 unk4C;
-    /* 0050 */ s32 unk50;
-    /* 0054 */ s32 unk54;
-    /* 0058 */ s32 unk58;
-    /* 005C */ s32 unk5C;
-    /* 0060 */ s32 unk60;
-    /* 0064 */ s32 unk64;
-    /* 0068 */ s32 unk68;
-    /* 006C */ s32 unk6C;
-    /* 0070 */ s32 unk70;
-    /* 0074 */ s32 unk74;
-    /* 0078 */ s32 unk78;
-    /* 007C */ s32 unk7C;
-    /* 0080 */ s32 unk80;
-    /* 0084 */ s32 unk84;
-    /* 0088 */ s32 unk88;
-    /* 008C */ u8 pad8C[0x22];
-    /* 00AE */ u8 objAE[0x20];
-    /* 00CE */ u16 unkCE;
-    /* 00D0 */ u8 objD0[0xFA0];
-    /* 1070 */ u8 obj1070[0xA2];
-    /* 1112 */ u8 obj1112[0xA2];
-    /* 11B4 */ u8 obj11B4[0x16];
-    /* 11CA */ u8 obj11CA[0x90];
-    /* 125A */ u8 obj125A[0x32];
-    /* 128C */ s32 unk128C;
-    /* 1290 */ u16 unk1290;
-    /* 1292 */ u8 pad1292[0x2];
-    /* 1294 */ u8 obj1294[0x12C0];
-    /* 2554 */ u16 unk2554;
-    /* 2556 */ u8 pad2556[0x2];
-    /* 2558 */ u8 obj2558[0x12C0];
-    /* 3818 */ u16 unk3818;
-    /* 381A */ u8 pad381A[0x2];
-    /* 381C */ u8 obj381C[0x12C0];
-    /* 4ADC */ u16 unk4ADC;
-    /* 4ADE */ u8 pad4ADE[0x2];
-    /* 4AE0 */ u8 obj4AE0[0xC80];
-    /* 5760 */ u8 obj5760[0x24];
-    /* 5784 */ u8 obj5784[0x140];
-    /* 58C4 */ u8 obj58C4[0x30];
-    /* 58F4 */ u8 obj58F4[0xE70];
-    /* 6764 */ u8 obj6764[0xC0];
-    /* 6824 */ u8 obj6824[0x18];
-    /* 683C */ u8 obj683C[0x8];
-    /* 6844 */ u8 obj6844[0x78];
-    /* 68BC */ s32 unk68BC;
-    /* 68C0 */ s32 unk68C0;
-    /* 68C4 */ s32 unk68C4;
-    /* 68C8 */ s32 unk68C8;
-    /* 68CC */ s32 unk68CC;
-    /* 68D0 */ s32 unk68D0;
-} LifePlayerData;
 /* Copies everything about the life of a player of MLB Life. */
 void *LifePlayerData_Copy(u8 *d, u8 *s) {
-    ((LifePlayerData *)d)->unk0 = *(u16 *)(s + 0x0);
-    ((LifePlayerData *)d)->unk2 = *(u16 *)(s + 0x2);
-    d[0x4] = s[0x4];
-    d[0x5] = s[0x5];
-    d[0x6] = s[0x6];
-    d[0x7] = s[0x7];
-    d[0x8] = s[0x8];
-    d[0x9] = s[0x9];
-    d[0xA] = s[0xA];
-    d[0xB] = s[0xB];
-    d[0xC] = s[0xC];
-    d[0xD] = s[0xD];
-    d[0xE] = s[0xE];
-    d[0xF] = s[0xF];
-    d[0x10] = s[0x10];
-    d[0x11] = s[0x11];
-    d[0x12] = s[0x12];
-    d[0x13] = s[0x13];
-    d[0x14] = s[0x14];
-    d[0x15] = s[0x15];
-    d[0x16] = s[0x16];
-    d[0x17] = s[0x17];
-    d[0x18] = s[0x18];
-    d[0x19] = s[0x19];
-    d[0x1A] = s[0x1A];
-    d[0x1B] = s[0x1B];
-    d[0x1C] = s[0x1C];
-    d[0x1D] = s[0x1D];
-    d[0x1E] = s[0x1E];
-    d[0x1F] = s[0x1F];
-    d[0x20] = s[0x20];
-    d[0x21] = s[0x21];
-    d[0x22] = s[0x22];
-    d[0x23] = s[0x23];
-    d[0x24] = s[0x24];
-    d[0x25] = s[0x25];
-    d[0x26] = s[0x26];
-    d[0x27] = s[0x27];
-    ((LifePlayerData *)d)->unk28 = *(u16 *)(s + 0x28);
-    ((LifePlayerData *)d)->unk2A = *(u16 *)(s + 0x2A);
-    ((LifePlayerData *)d)->unk2C = *(u16 *)(s + 0x2C);
-    ((LifePlayerData *)d)->unk2E = *(u16 *)(s + 0x2E);
-    ((LifePlayerData *)d)->unk30 = *(u16 *)(s + 0x30);
-    ((LifePlayerData *)d)->unk32 = *(u16 *)(s + 0x32);
-    ((LifePlayerData *)d)->unk34 = *(u16 *)(s + 0x34);
-    ((LifePlayerData *)d)->unk36 = *(u16 *)(s + 0x36);
-    ((LifePlayerData *)d)->unk38 = *(u16 *)(s + 0x38);
-    ((LifePlayerData *)d)->unk3A = *(u16 *)(s + 0x3A);
-    ((LifePlayerData *)d)->unk3C = *(u16 *)(s + 0x3C);
-    ((LifePlayerData *)d)->unk3E = *(u16 *)(s + 0x3E);
-    ((LifePlayerData *)d)->unk40 = *(u16 *)(s + 0x40);
-    ((LifePlayerData *)d)->unk42 = *(u16 *)(s + 0x42);
-    ((LifePlayerData *)d)->unk44 = *(s32 *)(s + 0x44);
-    ((LifePlayerData *)d)->unk48 = *(s32 *)(s + 0x48);
-    ((LifePlayerData *)d)->unk4C = *(s32 *)(s + 0x4C);
-    ((LifePlayerData *)d)->unk50 = *(s32 *)(s + 0x50);
-    ((LifePlayerData *)d)->unk54 = *(s32 *)(s + 0x54);
-    ((LifePlayerData *)d)->unk58 = *(s32 *)(s + 0x58);
-    ((LifePlayerData *)d)->unk5C = *(s32 *)(s + 0x5C);
-    ((LifePlayerData *)d)->unk60 = *(s32 *)(s + 0x60);
-    ((LifePlayerData *)d)->unk64 = *(s32 *)(s + 0x64);
-    ((LifePlayerData *)d)->unk68 = *(s32 *)(s + 0x68);
-    ((LifePlayerData *)d)->unk6C = *(s32 *)(s + 0x6C);
-    ((LifePlayerData *)d)->unk70 = *(s32 *)(s + 0x70);
-    ((LifePlayerData *)d)->unk74 = *(s32 *)(s + 0x74);
-    ((LifePlayerData *)d)->unk78 = *(s32 *)(s + 0x78);
-    ((LifePlayerData *)d)->unk7C = *(s32 *)(s + 0x7C);
-    ((LifePlayerData *)d)->unk80 = *(s32 *)(s + 0x80);
-    ((LifePlayerData *)d)->unk84 = *(s32 *)(s + 0x84);
-    ((LifePlayerData *)d)->unk88 = *(s32 *)(s + 0x88);
-    d[0x8C] = s[0x8C];
-    d[0x8D] = s[0x8D];
-    d[0x8E] = s[0x8E];
-    d[0x8F] = s[0x8F];
-    d[0x90] = s[0x90];
-    d[0x91] = s[0x91];
-    d[0x92] = s[0x92];
-    d[0x93] = s[0x93];
-    d[0x94] = s[0x94];
-    d[0x95] = s[0x95];
-    d[0x96] = s[0x96];
-    d[0x97] = s[0x97];
-    d[0x98] = s[0x98];
-    d[0x99] = s[0x99];
-    d[0x9A] = s[0x9A];
-    d[0x9B] = s[0x9B];
-    d[0x9C] = s[0x9C];
-    *(B17_497214 *)(d + 0x9D) = *(B17_497214 *)(s + 0x9D);
-    { u8 *d_ = ((LifePlayerData *)d)->objAE; u8 *s_ = s + 0xae; do { LifeSkill_Copy((void *)d_, (void *)s_); d_ += 0x4; s_ += 0x4; } while (d_ < d + 0xce); }
-    ((LifePlayerData *)d)->unkCE = *(u16 *)(s + 0xCE);
-    { u8 *d_ = ((LifePlayerData *)d)->objD0; u8 *s_ = s + 0xd0; do { LifeContact_Copy((void *)d_, (void *)s_); d_ += 0x14; s_ += 0x14; } while (d_ < ((LifePlayerData *)d)->obj1070); }
-    LifePlayerData_CopyAbilityExp((void *)(((LifePlayerData *)d)->obj1070), (void *)(s + 0x1070));
-    LifePlayerData_CopyDayExp((void *)(((LifePlayerData *)d)->obj1112), (void *)(s + 0x1112));
-    LifePlayerData_CopyGrowthLimits((void *)(((LifePlayerData *)d)->obj11B4), (void *)(s + 0x11B4));
-    { u8 *d_ = ((LifePlayerData *)d)->obj11CA; u8 *s_ = s + 0x11ca; do { LifePlayerData_CopyPracticeRecord((void *)d_, (void *)s_); d_ += 0x4; s_ += 0x4; } while (d_ < ((LifePlayerData *)d)->obj125A); }
-    d[0x125A] = s[0x125A];
-    *(W2_497214 *)(d + 0x125C) = *(W2_497214 *)(s + 0x125C);
-    *(W2_497214 *)(d + 0x1264) = *(W2_497214 *)(s + 0x1264);
-    *(W2_497214 *)(d + 0x126C) = *(W2_497214 *)(s + 0x126C);
-    *(W2_497214 *)(d + 0x1274) = *(W2_497214 *)(s + 0x1274);
-    *(W2_497214 *)(d + 0x127C) = *(W2_497214 *)(s + 0x127C);
-    *(W2_497214 *)(d + 0x1284) = *(W2_497214 *)(s + 0x1284);
-    ((LifePlayerData *)d)->unk128C = *(s32 *)(s + 0x128C);
-    ((LifePlayerData *)d)->unk1290 = *(u16 *)(s + 0x1290);
-    { u8 *d_ = ((LifePlayerData *)d)->obj1294; u8 *s_ = s + 0x1294; do { LifePlayerData_CopyHistoryEntry((void *)d_, (void *)s_); d_ += 0xc; s_ += 0xc; } while (d_ < d + 0x2554); }
-    ((LifePlayerData *)d)->unk2554 = *(u16 *)(s + 0x2554);
-    { u8 *d_ = ((LifePlayerData *)d)->obj2558; u8 *s_ = s + 0x2558; do { LifePlayerData_CopyTitle((void *)d_, (void *)s_); d_ += 0xc; s_ += 0xc; } while (d_ < d + 0x3818); }
-    ((LifePlayerData *)d)->unk3818 = *(u16 *)(s + 0x3818);
-    { u8 *d_ = ((LifePlayerData *)d)->obj381C; u8 *s_ = s + 0x381c; do { LifePlayerData_CopyRumor((void *)d_, (void *)s_); d_ += 0xc; s_ += 0xc; } while (d_ < d + 0x4adc); }
-    ((LifePlayerData *)d)->unk4ADC = *(u16 *)(s + 0x4ADC);
-    { u8 *d_ = ((LifePlayerData *)d)->obj4AE0; u8 *s_ = s + 0x4ae0; do { LifePlayerData_CopyGoal((void *)d_, (void *)s_); d_ += 0x10; s_ += 0x10; } while (d_ < ((LifePlayerData *)d)->obj5760); }
-    { u8 *d_ = ((LifePlayerData *)d)->obj5760; u8 *s_ = s + 0x5760; do { LifeItem_Copy((void *)d_, (void *)s_); d_ += 0x4; s_ += 0x4; } while (d_ < ((LifePlayerData *)d)->obj5784); }
-    { u8 *d_ = ((LifePlayerData *)d)->obj5784; u8 *s_ = s + 0x5784; do { LifeItem_Copy((void *)d_, (void *)s_); d_ += 0x4; s_ += 0x4; } while (d_ < ((LifePlayerData *)d)->obj58C4); }
-    { u8 *d_ = ((LifePlayerData *)d)->obj58C4; u8 *s_ = s + 0x58c4; do { LifePlayerData_CopyCar((void *)d_, (void *)s_); d_ += 0x8; s_ += 0x8; } while (d_ < d + 0x58f4); }
-    *(Big497214 *)(((LifePlayerData *)d)->obj58F4) = *(Big497214 *)(s + 0x58f4);
-    { u8 *d_ = ((LifePlayerData *)d)->obj6764; u8 *s_ = s + 0x6764; do { LifePlayerData_CopyRelative((void *)d_, (void *)s_); d_ += 0x20; s_ += 0x20; } while (d_ < ((LifePlayerData *)d)->obj6824); }
-    { u8 *d_ = ((LifePlayerData *)d)->obj6824; u8 *s_ = s + 0x6824; do { LifePlayerData_CopyGirl((void *)d_, (void *)s_); d_ += 0x4; s_ += 0x4; } while (d_ < d + 0x683c); }
-    LifePlayerData_CopyPaidFeats((void *)(((LifePlayerData *)d)->obj683C), (void *)(s + 0x683C));
-    LifePlayerData_CopyRetirementData((void *)(((LifePlayerData *)d)->obj6844), (void *)(s + 0x6844));
-    *(Mid497214 *)(d + 0x6848) = *(Mid497214 *)(s + 0x6848);
-    ((LifePlayerData *)d)->unk68BC = *(s32 *)(s + 0x68BC);
-    ((LifePlayerData *)d)->unk68C0 = *(s32 *)(s + 0x68C0);
-    ((LifePlayerData *)d)->unk68C4 = *(s32 *)(s + 0x68C4);
-    ((LifePlayerData *)d)->unk68C8 = *(s32 *)(s + 0x68C8);
-    ((LifePlayerData *)d)->unk68CC = *(s32 *)(s + 0x68CC);
-    ((LifePlayerData *)d)->unk68D0 = *(s32 *)(s + 0x68D0);
+    ((LifePlayerData *)d)->playerId = ((LifePlayerData *)s)->playerId;
+    ((LifePlayerData *)d)->unk2 = ((LifePlayerData *)s)->unk2;
+    ((LifePastCareer *)d)->unk4 = s[0x4];
+    ((LifePastCareer *)d)->unk5 = s[0x5];
+    ((LifePastCareer *)d)->unk6 = s[0x6];
+    ((LifePastCareer *)d)->unk7 = s[0x7];
+    ((LifePastCareer *)d)->unk8 = s[0x8];
+    ((LifePastCareer *)d)->unk9 = s[0x9];
+    ((LifePastCareer *)d)->unkA = s[0xA];
+    ((LifePastCareer *)d)->unkB = s[0xB];
+    ((LifePastCareer *)d)->unkC = s[0xC];
+    ((LifePastCareer *)d)->unkD = s[0xD];
+    ((LifePastCareer *)d)->unkE = s[0xE];
+    ((LifePastCareer *)d)->unkF = s[0xF];
+    ((LifePastCareer *)d)->unk10 = s[0x10];
+    ((LifePastCareer *)d)->unk11 = s[0x11];
+    ((LifePastCareer *)d)->unk12 = s[0x12];
+    ((LifePastCareer *)d)->unk13 = s[0x13];
+    ((LifePastCareer *)d)->unk14 = s[0x14];
+    ((LifePastCareer *)d)->unk15 = s[0x15];
+    ((LifePastCareer *)d)->unk16 = s[0x16];
+    ((LifePastCareer *)d)->unk17 = s[0x17];
+    ((LifePastCareer *)d)->unk18 = ((LifePlayerData *)s)->routineDays1;
+    ((LifePastCareer *)d)->unk19 = ((LifePlayerData *)s)->routineDays2;
+    ((LifePastCareer *)d)->unk1A = ((LifePlayerData *)s)->routineDays3;
+    ((LifePastCareer *)d)->unk1B = ((LifePlayerData *)s)->routineDays4;
+    ((LifePastCareer *)d)->unk1C = ((LifePlayerData *)s)->unk1C;
+    ((LifePastCareer *)d)->unk1D = ((LifePlayerData *)s)->dayRankPoints;
+    ((LifePastCareer *)d)->unk1E = ((LifePlayerData *)s)->minorsMatches;
+    ((LifePastCareer *)d)->unk1F = ((LifePlayerData *)s)->unk1F;
+    ((LifePastCareer *)d)->unk20 = ((LifePlayerData *)s)->unk20;
+    ((LifePastCareer *)d)->unk21 = ((LifePlayerData *)s)->unk21;
+    ((LifePastCareer *)d)->unk22 = ((LifePlayerData *)s)->unk22;
+    ((LifePastCareer *)d)->unk23 = ((LifePlayerData *)s)->unk23;
+    ((LifePastCareer *)d)->unk24 = ((LifePlayerData *)s)->unk24;
+    ((LifePastCareer *)d)->unk25 = ((LifePlayerData *)s)->unk25;
+    ((LifePastCareer *)d)->unk26 = ((LifePlayerData *)s)->unk26;
+    ((LifePastCareer *)d)->unk27 = ((LifePlayerData *)s)->unk27;
+    ((LifePlayerData *)d)->housePayment = ((LifePlayerData *)s)->housePayment;
+    ((LifePlayerData *)d)->houseMonthsLeft = ((LifePlayerData *)s)->houseMonthsLeft;
+    ((LifePlayerData *)d)->agent = ((LifePlayerData *)s)->agent;
+    ((LifePlayerData *)d)->spouse = ((LifePlayerData *)s)->spouse;
+    ((LifePlayerData *)d)->unk30 = ((LifePlayerData *)s)->unk30;
+    ((LifePlayerData *)d)->pledgeAmount = ((LifePlayerData *)s)->pledgeAmount;
+    ((LifePlayerData *)d)->fiancee = ((LifePlayerData *)s)->fiancee;
+    ((LifePlayerData *)d)->matchGuest = ((LifePlayerData *)s)->matchGuest;
+    ((LifePlayerData *)d)->unk38 = ((LifePlayerData *)s)->unk38;
+    ((LifePlayerData *)d)->retirementDay = ((LifePlayerData *)s)->retirementDay;
+    ((LifePlayerData *)d)->lastPitchDay = ((LifePlayerData *)s)->lastPitchDay;
+    ((LifePlayerData *)d)->unk3E = ((LifePlayerData *)s)->unk3E;
+    ((LifePlayerData *)d)->unk40 = ((LifePlayerData *)s)->unk40;
+    ((LifePlayerData *)d)->unk42 = ((LifePlayerData *)s)->unk42;
+    ((LifePlayerData *)d)->salary = ((LifePlayerData *)s)->salary;
+    ((LifePlayerData *)d)->nextSalary = ((LifePlayerData *)s)->nextSalary;
+    ((LifePlayerData *)d)->yearTax = ((LifePlayerData *)s)->yearTax;
+    ((LifePlayerData *)d)->money = ((LifePlayerData *)s)->money;
+    ((LifePlayerData *)d)->yearEarnings = ((LifePlayerData *)s)->yearEarnings;
+    ((LifePlayerData *)d)->unk58 = ((LifePlayerData *)s)->unk58;
+    ((LifePlayerData *)d)->yearDonations = ((LifePlayerData *)s)->yearDonations;
+    ((LifePlayerData *)d)->unk60 = ((LifePlayerData *)s)->unk60;
+    ((LifePlayerData *)d)->unk64 = ((LifePlayerData *)s)->unk64;
+    ((LifePlayerData *)d)->fanCount = ((LifePlayerData *)s)->fanCount;
+    ((LifePlayerData *)d)->babyDueDay = ((LifePlayerData *)s)->babyDueDay;
+    ((LifePlayerData *)d)->unk70 = ((LifePlayerData *)s)->unk70;
+    ((LifePlayerData *)d)->monthIncome = ((LifePlayerData *)s)->monthIncome;
+    *(s32 *)&((LifePlayerData *)d)->monthExpenses = (s32)((LifePlayerData *)s)->monthExpenses;
+    ((LifePlayerData *)d)->unk7C = ((LifePlayerData *)s)->unk7C;
+    ((LifePlayerData *)d)->unk80 = ((LifePlayerData *)s)->unk80;
+    ((LifePlayerData *)d)->unk84 = ((LifePlayerData *)s)->unk84;
+    ((LifePlayerData *)d)->unk88 = ((LifePlayerData *)s)->unk88;
+    ((LifePastCareer *)d)->unk8C = ((LifePlayerData *)s)->growthType;
+    ((LifePastCareer *)d)->unk8D = ((LifePlayerData *)s)->batterType;
+    ((LifePastCareer *)d)->unk8E = ((LifePlayerData *)s)->pitcherType;
+    ((LifePastCareer *)d)->unk8F = ((LifePlayerData *)s)->draftRound;
+    ((LifePastCareer *)d)->unk90 = ((LifePlayerData *)s)->school;
+    ((LifePastCareer *)d)->unk91 = ((LifePlayerData *)s)->hobby;
+    ((LifePastCareer *)d)->unk92 = ((LifePlayerData *)s)->house;
+    ((LifePastCareer *)d)->unk93 = ((LifePlayerData *)s)->nickname;
+    ((LifePastCareer *)d)->unk94 = ((LifePlayerData *)s)->unk94;
+    ((LifePastCareer *)d)->unk95 = ((LifePlayerData *)s)->unk95;
+    ((LifePastCareer *)d)->unk96 = ((LifePlayerData *)s)->unk96;
+    ((LifePastCareer *)d)->unk97 = ((LifePlayerData *)s)->unk97;
+    ((LifePastCareer *)d)->unk98 = ((LifePlayerData *)s)->unk98;
+    ((LifePastCareer *)d)->unk99 = ((LifePlayerData *)s)->unk99;
+    ((LifePastCareer *)d)->unk9A = ((LifePlayerData *)s)->unk9A;
+    ((LifePastCareer *)d)->unk9B = ((LifePlayerData *)s)->unk9B;
+    ((LifePastCareer *)d)->unk9C = ((LifePlayerData *)s)->unk9C;
+    *(B17_497214 *)&((LifePastCareer *)d)->obj9D[0] = *(B17_497214 *)&((LifePlayerData *)s)->unk9D[0];
+    { u8 *d_ = ((LifePlayerData *)d)->objAE; u8 *s_ = ((LifePlayerData *)s)->objAE; do { LifeSkill_Copy((void *)d_, (void *)s_); d_ += 0x4; s_ += 0x4; } while (d_ < d + OFFSET_OF(LifePastCareer, objCE)); }
+    ((LifePlayerData *)d)->unkCE = ((LifePlayerData *)s)->unkCE;
+    { u8 *d_ = ((LifePlayerData *)d)->objD0; u8 *s_ = ((LifePlayerData *)s)->objD0; do { LifeContact_Copy((void *)d_, (void *)s_); d_ += 0x14; s_ += 0x14; } while (d_ < ((LifePlayerData *)d)->lifePlayerData1070); }
+    LifePlayerData_CopyAbilityExp((void *)(((LifePlayerData *)d)->lifePlayerData1070), (void *)((LifePlayerData *)s)->lifePlayerData1070);
+    LifePlayerData_CopyDayExp((void *)(((LifePlayerData *)d)->lifePlayerData1112), (void *)((LifePlayerData *)s)->lifePlayerData1112);
+    LifePlayerData_CopyGrowthLimits((void *)(((LifePlayerData *)d)->lifePlayerData11B4), (void *)((LifePlayerData *)s)->lifePlayerData11B4);
+    { u8 *d_ = ((LifePlayerData *)d)->lifePlayerData11B4 + 22; u8 *s_ = ((LifePlayerData *)s)->lifePlayerData11B4 + 22; do { LifePlayerData_CopyPracticeRecord((void *)d_, (void *)s_); d_ += 0x4; s_ += 0x4; } while (d_ < (&((LifePlayerData *)d)->careerClubCount)); }
+    d[OFFSET_OF(LifePastCareer, unk125A)] = ((LifePlayerData *)s)->careerClubCount;
+    *(W2_497214 *)&((LifePastCareer *)d)->obj125C[0] = *(W2_497214 *)&((LifePlayerData *)s)->unk125C[0];
+    *(W2_497214 *)&((LifePastCareer *)d)->obj1264[0] = *(W2_497214 *)&((LifePlayerData *)s)->obj1264[0];
+    *(W2_497214 *)&((LifePastCareer *)d)->obj126C[0] = *(W2_497214 *)&((LifePlayerData *)s)->obj126C[0];
+    *(W2_497214 *)&((LifePastCareer *)d)->obj1274[0] = *(W2_497214 *)&((LifePlayerData *)s)->obj1274[0];
+    *(W2_497214 *)&((LifePastCareer *)d)->obj127C[0] = *(W2_497214 *)&((LifePlayerData *)s)->obj127C[0];
+    *(W2_497214 *)&((LifePastCareer *)d)->obj1284[0] = *(W2_497214 *)&((LifePlayerData *)s)->obj1284[0];
+    ((LifePlayerData *)d)->unk128C = ((LifePlayerData *)s)->unk128C;
+    ((LifePlayerData *)d)->historyCount = ((LifePlayerData *)s)->historyCount;
+    { u8 *d_ = ((LifePlayerData *)d)->obj1294; u8 *s_ = ((LifePlayerData *)s)->obj1294; do { LifePlayerData_CopyHistoryEntry((void *)d_, (void *)s_); d_ += 0xc; s_ += 0xc; } while (d_ < d + OFFSET_OF(LifePastCareer, obj2554)); }
+    ((LifePlayerData *)d)->titleCount = ((LifePlayerData *)s)->titleCount;
+    { u8 *d_ = ((LifePlayerData *)d)->obj2558; u8 *s_ = ((LifePlayerData *)s)->obj2558; do { LifePlayerData_CopyTitle((void *)d_, (void *)s_); d_ += 0xc; s_ += 0xc; } while (d_ < d + OFFSET_OF(LifePastCareer, obj3818)); }
+    ((LifePlayerData *)d)->rumorCount = ((LifePlayerData *)s)->rumorCount;
+    { u8 *d_ = ((LifePlayerData *)d)->obj381C; u8 *s_ = ((LifePlayerData *)s)->obj381C; do { LifePlayerData_CopyRumor((void *)d_, (void *)s_); d_ += 0xc; s_ += 0xc; } while (d_ < d + OFFSET_OF(LifePastCareer, obj4ADC)); }
+    ((LifePlayerData *)d)->goalCount = ((LifePlayerData *)s)->goalCount;
+    { u8 *d_ = (u8 *)((LifePlayerData *)d)->unk4AE0; u8 *s_ = (u8 *)((LifePlayerData *)s)->unk4AE0; do { LifePlayerData_CopyGoal((void *)d_, (void *)s_); d_ += 0x10; s_ += 0x10; } while (d_ < ((LifePlayerData *)d)->obj5760); }
+    { u8 *d_ = ((LifePlayerData *)d)->obj5760; u8 *s_ = ((LifePlayerData *)s)->obj5760; do { LifeItem_Copy((void *)d_, (void *)s_); d_ += 0x4; s_ += 0x4; } while (d_ < ((LifePlayerData *)d)->obj5784); }
+    { u8 *d_ = ((LifePlayerData *)d)->obj5784; u8 *s_ = (u8 *)((LifePlayerData *)s)->obj5784; do { LifeItem_Copy((void *)d_, (void *)s_); d_ += 0x4; s_ += 0x4; } while (d_ < (u8 *)((LifePlayerData *)d)->unk58C4); }
+    { u8 *d_ = (u8 *)((LifePlayerData *)d)->unk58C4; u8 *s_ = (u8 *)((LifePlayerData *)s)->unk58C4; do { LifePlayerData_CopyCar((void *)d_, (void *)s_); d_ += 0x8; s_ += 0x8; } while (d_ < d + OFFSET_OF(LifePastCareer, obj58F4)); }
+    *(Big497214 *)(((LifePlayerData *)d)->unk58F4) = *(Big497214 *)&((LifePlayerData *)s)->unk58F4[0][0];
+    { u8 *d_ = (u8 *)((LifePlayerData *)d)->items6764; u8 *s_ = (u8 *)((LifePlayerData *)s)->items6764; do { LifePlayerData_CopyRelative((void *)d_, (void *)s_); d_ += 0x20; s_ += 0x20; } while (d_ < ((LifePlayerData *)d)->items6764[6].pad0); }
+    { u8 *d_ = ((LifePlayerData *)d)->items6764[6].pad0; u8 *s_ = (u8 *)&((LifePlayerData *)s)->items6764[6]; do { LifePlayerData_CopyGirl((void *)d_, (void *)s_); d_ += 0x4; s_ += 0x4; } while (d_ < d + OFFSET_OF(LifePastCareer, obj683C)); }
+    LifePlayerData_CopyPaidFeats((void *)(&((LifePlayerData *)d)->items6764[6].unk18), (void *)&((LifePlayerData *)s)->items6764[6].unk18);
+    LifePlayerData_CopyRetirementData((void *)(&((LifePlayerData *)d)->items6764[7]), (void *)&((LifePlayerData *)s)->items6764[7]);
+    *(Mid497214 *)&((LifePastCareer *)d)->obj6848[0] = *(Mid497214 *)&((LifePlayerData *)s)->items6764[7].pad0[4];
+    ((LifePlayerData *)d)->items6764[10].unk18 = ((LifePlayerData *)s)->items6764[10].unk18;
+    ((LifePlayerData *)d)->items6764[10].unk1C = ((LifePlayerData *)s)->items6764[10].unk1C;
+    ((LifePlayerData *)d)->unk68C4 = ((LifePlayerData *)s)->unk68C4;
+    ((LifePlayerData *)d)->unk68C8 = ((LifePlayerData *)s)->unk68C8;
+    ((LifePlayerData *)d)->unk68CC = ((LifePlayerData *)s)->unk68CC;
+    ((LifePlayerData *)d)->unk68D0 = ((LifePlayerData *)s)->unk68D0;
     return d;
 }
 
@@ -1342,10 +1332,10 @@ void *LifeContact_Copy(u8 *dst, u8 *src) {
     ((S10 *)dst)->a = ((S10 *)src)->a;
     ((S10 *)dst)->b = ((S10 *)src)->b;
     ((S10 *)dst)->c = ((S10 *)src)->c;
-    PackedDate_CopyFrom(dst + 0xC, src + 0xC);
-    *(u16 *)(dst + 0x10) = *(u16 *)(src + 0x10);
-    dst[0x12] = src[0x12];
-    dst[0x13] = src[0x13];
+    PackedDate_CopyFrom(((LifeContact *)dst)->objC, ((LifeContact *)src)->objC);
+    ((LifeContact *)dst)->daysSinceTalk = ((LifeContact *)src)->daysSinceTalk;
+    ((LifeContact *)dst)->trust = ((LifeContact *)src)->trust;
+    ((LifeContact *)dst)->hasTaught = ((LifeContact *)src)->hasTaught;
     return dst;
 }
 
@@ -1425,17 +1415,17 @@ void LifePlayerData_CopyPracticeRecord(S4 *dst, const S4 *src) {
 /* Copies one entry of the history of the player. */
 void *LifePlayerData_CopyHistoryEntry(u16 *dst, u16 *src) {
     PackedDate_CopyFrom(dst, src);
-    dst[2] = src[2];
-    dst[3] = src[3];
-    dst[4] = src[4];
-    dst[5] = src[5];
+    ((LifePlayerData *)dst)->energy = src[2];
+    ((LifePlayerData *)dst)->secondMood = src[3];
+    ((LifePlayerData *)dst)->rankPoints = src[4];
+    ((LifePlayerData *)dst)->condition = src[5];
     return dst;
 }
 
 /* Copies one title of the player. */
 void *LifePlayerData_CopyTitle(u8 *dst, u8 *src) {
     PackedDate_CopyFrom(dst, src);
-    ((LifePlayerData *)dst)->unk4 = *(u16 *)(src + 4);
+    ((LifePlayerData *)dst)->energy = *(u16 *)(src + 4);
     dst[6] = src[6];
     dst[7] = src[7];
     dst[8] = src[8];
@@ -1445,10 +1435,10 @@ void *LifePlayerData_CopyTitle(u8 *dst, u8 *src) {
 /* Copies one rumour about the player. */
 void *LifePlayerData_CopyRumor(u16 *dst, u16 *src) {
     PackedDate_CopyFrom(dst, src);
-    dst[2] = src[2];
-    dst[3] = src[3];
-    dst[4] = src[4];
-    dst[5] = src[5];
+    ((LifePlayerData *)dst)->energy = src[2];
+    ((LifePlayerData *)dst)->secondMood = src[3];
+    ((LifePlayerData *)dst)->rankPoints = src[4];
+    ((LifePlayerData *)dst)->condition = src[5];
     return dst;
 }
 
@@ -1456,11 +1446,11 @@ extern int MainSavePort_GetFileState(void *);
 /* Copies one goal of the player. */
 void *LifePlayerData_CopyGoal(u16 *dst, u16 *src) {
     PackedDate_CopyFrom(dst, src);
-    dst[2] = src[2];
-    dst[3] = src[3];
-    dst[4] = src[4];
-    dst[5] = src[5];
-    dst[6] = src[6];
+    ((LifePlayerData *)dst)->energy = src[2];
+    ((LifePlayerData *)dst)->secondMood = src[3];
+    ((LifePlayerData *)dst)->rankPoints = src[4];
+    ((LifePlayerData *)dst)->condition = src[5];
+    ((LifePlayerData *)dst)->conditionSteps = src[6];
     return dst;
 }
 
@@ -1469,7 +1459,7 @@ void *LifePlayerData_CopyCar(u8 *dst, u8 *src) {
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
-    PackedDate_CopyFrom((u8 *)&((LifePlayerData *)dst)->unk4, src + 4);
+    PackedDate_CopyFrom((u8 *)&((LifePlayerData *)dst)->energy, src + 4);
     return dst;
 }
 
@@ -1478,17 +1468,17 @@ extern s32 MainSavePort_StartWrite(void *, s32, void *, s32);
 void *LifePlayerData_CopyRelative(u16 *dst, u16 *src) {
     u16 b, a, d, c;
     *(s32 *)dst = *(s32 *)src;
-    a = src[2]; b = src[3]; dst[3] = b; dst[2] = a;
-    c = src[4]; d = src[5]; dst[5] = d; dst[4] = c;
-    a = src[6]; b = src[7]; dst[7] = b; dst[6] = a;
-    c = src[8]; d = src[9]; dst[9] = d; dst[8] = c;
-    dst[10] = src[10];
-    dst[11] = src[11];
-    PackedDate_CopyFrom(dst + 12, src + 12);
-    ((u8 *)dst)[0x1C] = ((u8 *)src)[0x1C];
-    ((u8 *)dst)[0x1D] = ((u8 *)src)[0x1D];
-    ((u8 *)dst)[0x1E] = ((u8 *)src)[0x1E];
-    ((u8 *)dst)[0x1F] = ((u8 *)src)[0x1F];
+    a = src[2]; b = src[3]; ((LifePlayerData *)dst)->secondMood = b; ((LifePlayerData *)dst)->energy = a;
+    c = src[4]; d = src[5]; ((LifePlayerData *)dst)->condition = d; ((LifePlayerData *)dst)->rankPoints = c;
+    a = src[6]; b = src[7]; ((LifePlayerData *)dst)->conditionDays = b; ((LifePlayerData *)dst)->conditionSteps = a;
+    c = src[8]; d = src[9]; ((LifePlayerData *)dst)->unk12 = d; ((LifePlayerData *)dst)->recoveryDays = c;
+    ((LifePlayerData *)dst)->renewalOffers = src[10];
+    ((LifePlayerData *)dst)->sponsorGearCount = src[11];
+    PackedDate_CopyFrom(&((LifePlayerData *)dst)->routineDays1, src + 12);
+    ((LifePlayerData *)dst)->unk1C = ((u8 *)src)[0x1C];
+    ((LifePlayerData *)dst)->dayRankPoints = ((u8 *)src)[0x1D];
+    ((LifePlayerData *)dst)->minorsMatches = ((u8 *)src)[0x1E];
+    ((LifePlayerData *)dst)->unk1F = ((u8 *)src)[0x1F];
     return dst;
 }
 
@@ -1526,31 +1516,31 @@ void *LifeStats_CopyAll(void *arg0, void *arg1) {
         LifeStats_CopySeason(p1, q1);
         p1 += 0x1AC;
         q1 += 0x1AC;
-    } while (p1 < dst + 0x2170);
-    *(A0Blk *)(dst + 0x2170) = *(A0Blk *)(src + 0x2170);
-    p2 = dst + 0x2210;
-    q2 = src + 0x2210;
+    } while (p1 < dst + OFFSET_OF(LifeStats, lifeStats[8136]));
+    *(A0Blk *)&((LifeStats *)dst)->lifeStats[8136] = *(A0Blk *)&((LifeStats *)src)->lifeStats[8136];
+    p2 = ((LifeStats *)dst)->lifeStats + 8296;
+    q2 = ((LifeStats *)src)->lifeStats + 8296;
     do {
         LifeStats_CopyVersusPlayer(p2, q2);
         p2 += 0xC;
         q2 += 0xC;
-    } while (p2 < dst + 0x34D0);
-    p3 = dst + 0x34D0;
-    q3 = src + 0x34D0;
+    } while (p2 < (((LifeStats *)dst)->lifeStats + 13096));
+    p3 = ((LifeStats *)dst)->lifeStats + 13096;
+    q3 = ((LifeStats *)src)->lifeStats + 13096;
     do {
         LifeStatLine_Copy(p3, q3);
         p3 += 8;
         q3 += 8;
-    } while (p3 < dst + 0x34F8);
-    *(D7CF0_Pair *)(dst + 0x34F8) = *(D7CF0_Pair *)(src + 0x34F8);
-    *(D7CF0_Pair *)(dst + 0x3500) = *(D7CF0_Pair *)(src + 0x3500);
-    *(D7CF0_Pair *)(dst + 0x3508) = *(D7CF0_Pair *)(src + 0x3508);
-    *(D7CF0_Pair *)(dst + 0x3510) = *(D7CF0_Pair *)(src + 0x3510);
-    *(D7CF0_Pair *)(dst + 0x3518) = *(D7CF0_Pair *)(src + 0x3518);
-    *(D7CF0_Pair *)(dst + 0x3520) = *(D7CF0_Pair *)(src + 0x3520);
-    *(D7CF0_Pair *)(dst + 0x3528) = *(D7CF0_Pair *)(src + 0x3528);
-    *(D7CF0_Pair *)(dst + 0x3530) = *(D7CF0_Pair *)(src + 0x3530);
-    LifeStreaks_Copy_498194((s32 *)(dst + 0x3538), (s32 *)(src + 0x3538));
+    } while (p3 < dst + OFFSET_OF(LifeStats, lifeStats[13136]));
+    *(D7CF0_Pair *)&((LifeStats *)dst)->lifeStats[13136] = *(D7CF0_Pair *)&((LifeStats *)src)->lifeStats[13136];
+    *(D7CF0_Pair *)&((LifeStats *)dst)->lifeStats[13144] = *(D7CF0_Pair *)&((LifeStats *)src)->lifeStats[13144];
+    *(D7CF0_Pair *)&((LifeStats *)dst)->lifeStats[13152] = *(D7CF0_Pair *)&((LifeStats *)src)->lifeStats[13152];
+    *(D7CF0_Pair *)&((LifeStats *)dst)->lifeStats[13160] = *(D7CF0_Pair *)&((LifeStats *)src)->lifeStats[13160];
+    *(D7CF0_Pair *)&((LifeStats *)dst)->lifeStats[13168] = *(D7CF0_Pair *)&((LifeStats *)src)->lifeStats[13168];
+    *(D7CF0_Pair *)&((LifeStats *)dst)->lifeStats[13176] = *(D7CF0_Pair *)&((LifeStats *)src)->lifeStats[13176];
+    *(D7CF0_Pair *)&((LifeStats *)dst)->lifeStats[13184] = *(D7CF0_Pair *)&((LifeStats *)src)->lifeStats[13184];
+    *(D7CF0_Pair *)&((LifeStats *)dst)->lifeStats[13192] = *(D7CF0_Pair *)&((LifeStats *)src)->lifeStats[13192];
+    LifeStreaks_Copy_498194((s32 *)&((LifeStats *)dst)->lifeStreaks, (s32 *)&((LifeStats *)src)->lifeStreaks);
     return dst;
 }
 #pragma use_lmw_stmw reset
@@ -1561,34 +1551,34 @@ extern void LifeStats_CopyAwards(s32 *, s32 *);
 /* Copies the statistics of one season. */
 void *LifeStats_CopySeason(u8 *dst, u8 *src) {
     u8 *p, *q;
-    *(A0Blk *)dst = *(A0Blk *)src;
+    *(A0Blk *)&((LifeStats *)dst)->unk0 = *(A0Blk *)src;
     p = dst + 0xA0;
     q = src + 0xA0;
     do {
         LifeStatLine_Copy(p, q);
         p += 8;
         q += 8;
-    } while (p < dst + 0x190);
-    LifeStatLine_Copy(dst + 0x190, src + 0x190);
-    LifeStatLine_Copy(dst + 0x198, src + 0x198);
-    LifeStatLine_Copy(dst + 0x1A0, src + 0x1A0);
-    LifeStats_CopyAwards((s32 *)(dst + 0x1A8), (s32 *)(src + 0x1A8));
+    } while (p < (u8 *)&((LifeStats *)dst)->lifeStatLine190);
+    LifeStatLine_Copy(&((LifeStats *)dst)->lifeStatLine190, src + 0x190);
+    LifeStatLine_Copy(&((LifeStats *)dst)->lifeStatLine198, src + 0x198);
+    LifeStatLine_Copy(&((LifeStats *)dst)->lifeStatLine1A0, src + 0x1A0);
+    LifeStats_CopyAwards((s32 *)((LifeStats *)dst)->lifeStats, (s32 *)(src + 0x1A8));
     return dst;
 }
 
 #pragma scheduling off
 /* Copies one short line of statistics. */
-void LifeStatLine_Copy(void *arg0, void *arg1) { *(D7CF0_Pair *)arg0 = *(D7CF0_Pair *)arg1; }
+void LifeStatLine_Copy(void *arg0, void *arg1) { *(D7CF0_Pair *)&((LifeStats *)arg0)->unk0 = *(D7CF0_Pair *)&((LifeStatLine *)arg1)->unk0; }
 #pragma scheduling reset
 
 /* Copies the marks of the awards of one season. */
-void LifeStats_CopyAwards(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
+void LifeStats_CopyAwards(s32 *arg0, s32 *arg1) { ((LifeStats *)arg0)->unk0 = *arg1; }
 
 #pragma dont_inline on
 /* Copies the numbers against one player. */
 void *LifeStats_CopyVersusPlayer(u8 *arg0, u8 *arg1) {
     LifeStatLine_Copy(arg0, arg1);
-    *(u16 *)(arg0 + 8) = *(u16 *)(arg1 + 8);
+    ((LifeStats *)arg0)->unk8 = *(u16 *)(arg1 + 8);
     return arg0;
 }
 
@@ -1608,30 +1598,30 @@ void LifeStreaks_Copy_498194(s32 *__restrict arg0, s32 *__restrict arg1) {
 /* Reads or writes again if the file was changed or taken out meanwhile. */
 void LifePastFile_StepCheckAgain(u8 *arg0) {
     extern s32 MainSavePort_StartCheck(void *);
-    int side = SavePort_GetResult(((LifePastFile *)arg0)->unk48);
+    int side = SavePort_GetResult(((LifePastFile *)arg0)->pastSavePort);
     if ((side == 2 && ((LifePastFile *)arg0)->unk4C == 1) || (((LifePastFile *)arg0)->unk4C == 2 && side == 1)) {
         if (side == 2) {
-            arg0[0x1DB0C] = 0;
-            arg0[0x1DB05] = 1;
-            arg0[0x1DB0A] = 1;
+            ((LifePastFile *)arg0)->unk1DB0C = 0;
+            ((LifePastFile *)arg0)->unk1DB05 = 1;
+            ((LifePastFile *)arg0)->unk1DB0A = 1;
             LifePastFile_SetStep(arg0, 5);
         } else {
-            arg0[0x1DB05] = 0;
-            arg0[0x1DB0A] = 1;
-            arg0[0x1DB0C] = 0;
+            ((LifePastFile *)arg0)->unk1DB05 = 0;
+            ((LifePastFile *)arg0)->unk1DB0A = 1;
+            ((LifePastFile *)arg0)->unk1DB0C = 0;
             LifePastFile_SetStep(arg0, 3);
         }
-    } else if (((s32 (*)(void *))LifePastFile_HasOldVersion)(((LifePastFile *)arg0)->unk48) != 0) {
-        arg0[0x1DB0C] = 0;
-        arg0[0x1DB0A] = 1;
+    } else if (((s32 (*)(void *))LifePastFile_HasOldVersion)(((LifePastFile *)arg0)->pastSavePort) != 0) {
+        ((LifePastFile *)arg0)->unk1DB0C = 0;
+        ((LifePastFile *)arg0)->unk1DB0A = 1;
         LifePastFile_SetStep(arg0, 3);
-    } else if (((s32 (*)(void *))fn_1_49718C)(((LifePastFile *)arg0)->unk48) == 1 && arg0[0x1DB0B] == 0) {
-        arg0[0x1DB0C] = 0;
-        arg0[0x1DB0A] = 1;
+    } else if (((s32 (*)(void *))fn_1_49718C)(((LifePastFile *)arg0)->pastSavePort) == 1 && ((LifePastFile *)arg0)->unk1DB0B == 0) {
+        ((LifePastFile *)arg0)->unk1DB0C = 0;
+        ((LifePastFile *)arg0)->unk1DB0A = 1;
         LifePastFile_SetStep(arg0, 3);
     }
-    if (SavePort_IsBusy(((LifePastFile *)arg0)->unk48) == 0) {
-        MainSavePort_StartCheck(((LifePastFile *)arg0)->unk48);
+    if (SavePort_IsBusy(((LifePastFile *)arg0)->pastSavePort) == 0) {
+        MainSavePort_StartCheck(((LifePastFile *)arg0)->pastSavePort);
     }
 }
 #pragma dont_inline reset
@@ -1640,7 +1630,7 @@ void LifePastFile_StepCheckAgain(u8 *arg0) {
 void LifePastFile_StepPrepareSave(u8 *arg0) {
     extern void *LifeData_Get(void *);
     extern void LifeData_GivePastPlayers(void *, void *);
-    LifeData_GivePastPlayers(LifeData_Get(arg0), ((LifePastFile *)arg0)->obj50);
+    LifeData_GivePastPlayers(LifeData_Get(arg0), ((LifePastFile *)arg0)->unk50);
     arg0[0x20000 - 0x24F4] = 0;
     arg0[0x20000 - 0x24FC] = 1;
     LifePastFile_SetStep(arg0, 8);
@@ -1648,8 +1638,8 @@ void LifePastFile_StepPrepareSave(u8 *arg0) {
 
 /* Writes the retired careers in the file. */
 void LifePastFile_StepWrite(u8 *arg0) {
-    if (SavePort_IsBusy(((LifePastFile *)arg0)->unk48) == 0) {
-        MainSavePort_StartWrite(((LifePastFile *)arg0)->unk48, 0xE, ((LifePastFile *)arg0)->obj50, 0x20000 - 0x2558);
+    if (SavePort_IsBusy(((LifePastFile *)arg0)->pastSavePort) == 0) {
+        MainSavePort_StartWrite(((LifePastFile *)arg0)->pastSavePort, 0xE, ((LifePastFile *)arg0)->unk50, 0x20000 - 0x2558);
         LifePastFile_SetStep(arg0, 5);
     }
 }
@@ -1659,7 +1649,7 @@ void fn_1_4983C8(void) {
 
 /* Notes if the file exists but could not be read. */
 void LifePastFile_CheckMissing(u8 *arg0) {
-    if (MainSavePort_GetFileState(((LifePastFile *)arg0)->unk48) == 1) {
+    if (MainSavePort_GetFileState(((LifePastFile *)arg0)->pastSavePort) == 1) {
         arg0[0x20000 - 0x24F9] = 1;
         arg0[0x20000 - 0x24F8] = 0;
         arg0[0x20000 - 0x24F7] = 1;
@@ -1683,20 +1673,20 @@ void LifePastFile_EmptyCareers(void *arg0) {
     u8 buf[0x9E38];
     u16 i;
     for (i = 0; i < 3; i++) {
-        LifeCareer_Copy((u8 *)arg0 + i * 0x9E38 + 0x50, LifeCareer_Create(buf));
+        LifeCareer_Copy((u8 *)arg0 + i * 0x9E38 + OFFSET_OF(LifePastFile, unk50), LifeCareer_Create(buf));
     }
 }
 
 /* Wipes the room where the file is read. */
 void LifePastFile_ClearRoom(void *arg0) {
-    memset(((LifePastFile *)arg0)->obj50, 0, 0x1DAA8);
+    memset(((LifePastFile *)arg0)->unk50, 0, 0x1DAA8);
 }
 
 /* Notes if there is any retired player in what was read. */
 void LifePastFile_CheckEmpty(void *arg0) {
     u8 *p = arg0;
     s32 *r = (s32 *)Save_GetSection(0xE);
-    if (Memory_IsAllZero(((LifePastFile *)p)->obj50, r[1]) != 0) {
+    if (Memory_IsAllZero((u8 *)((LifePastFile *)p)->unk50, r[1]) != 0) {
         p[0x20000 - 0x24F8] = 0;
     } else {
         p[0x20000 - 0x24F8] = 1;

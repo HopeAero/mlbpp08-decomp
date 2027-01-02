@@ -1,5 +1,8 @@
 /* LeagueNumberInput, League and LeagueScheduleMatchCard. Code from 0x398330 to 0x39999C of ovl_main. */
 #include "common.h"
+#include "game/league/league_options_menu_data.h"
+#include "game/roster/offset_of.h"
+#include "game/league/league_save_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
@@ -30,22 +33,12 @@
 #include "game/league/league_number_input_data.h"
 
 /* League Main Match Card: 0x120 bytes. */
-typedef struct LeagueMainMatchCard {
-    u8 pad0[0xE0];
-    /* 0E0 */ void *unkE0;
-    /* 0E4 */ void *unkE4;
-    /* 0E8 */ void *unkE8;
-    /* 0EC */ void *stretchBar;
-    /* 0F0 */ void *window;
-    u8 padF4[0x18];
-    /* 10C */ void *picture10C;
-    /* 110 */ void *picture110;
-    u8 pad114[0xC];
-} LeagueMainMatchCard;
+#include "game/league/league_main_match_card_data.h"
 
 /* League Schedule Match Card: 0x110 bytes. */
 typedef struct LeagueScheduleMatchCard {
-    u8 pad0[0xE0];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xDC];
     /* 0E0 */ void *unkE0;
     u8 padE4[0x4];
     /* 0E8 */ void *unkE8;
@@ -235,7 +228,7 @@ static inline u32 read12BE48(u8 *table, s32 offset) {
     return *(u32 *)(table + offset);
 }
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern struct Unk399118 *LeaguePlayoff_GetMatch();
+extern struct LeagueGame *LeaguePlayoff_GetMatch();
 extern void *memset(void *, int, u32);
 extern Unk3ABC14 League_GetMatch(s32 arg0, s32 arg1);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
@@ -764,7 +757,7 @@ extern void *lbl_1_data_12A1E8[];
 void *LeagueScheduleMatchCard_Create(void *arg0) {
     s32 *p = (s32 *)arg0;
     LeagueMatchCard_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_12A1E8);
+    ((LeagueScheduleMatchCard *)arg0)->vtable = ((u8 *)lbl_1_data_12A1E8);
     p[0x10C / 4] = 0;
     p[0xEC / 4] = 0;
     p[0xF0 / 4] = 0;
@@ -787,7 +780,7 @@ extern "C" void *LeagueScheduleMatchCard_Destroy(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
         Obj3979C4 *p = ((Obj3979C4 *)((LeagueScheduleMatchCard *)self)->picture);
-        *(void **)self = ((u8 *)lbl_1_data_12A1E8);
+        ((LeagueScheduleMatchCard *)self)->vtable = ((u8 *)lbl_1_data_12A1E8);
         if (p != 0) {
             if (p != 0) {
                 p->v08(1);
@@ -809,30 +802,30 @@ extern "C" void *LeagueScheduleMatchCard_Destroy(void *arg0, s32 arg1) {
             ((LeagueScheduleMatchCard *)self)->window = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
-            Obj3979C4 *q = *(Obj3979C4 **)(self + off + 0xF4);
+            Obj3979C4 *q = *(Obj3979C4 **)(self + off + OFFSET_OF(LeagueScheduleMatchCard, unkF4));
             if (q != 0) {
                 if (q != 0) {
                     q->v08(1);
                 }
-                *(Obj3979C4 **)(self + off + 0xF4) = 0;
+                *(Obj3979C4 **)(self + off + OFFSET_OF(LeagueScheduleMatchCard, unkF4)) = 0;
             }
         }
         for (s32 i = 0, off = 0; i < 2; i++, off += 4) {
-            Obj3979C4 *q = *(Obj3979C4 **)(self + off + 0xFC);
+            Obj3979C4 *q = *(Obj3979C4 **)(self + off + OFFSET_OF(LeagueScheduleMatchCard, unkFC));
             if (q != 0) {
                 if (q != 0) {
                     q->v08(1);
                 }
-                *(Obj3979C4 **)(self + off + 0xFC) = 0;
+                *(Obj3979C4 **)(self + off + OFFSET_OF(LeagueScheduleMatchCard, unkFC)) = 0;
             }
         }
         for (s32 i = 0, off = 0; i < 2; i++, off += 4) {
-            Obj3979C4 *q = *(Obj3979C4 **)(self + off + 0x104);
+            Obj3979C4 *q = *(Obj3979C4 **)(self + off + OFFSET_OF(LeagueScheduleMatchCard, unk104));
             if (q != 0) {
                 if (q != 0) {
                     q->v08(1);
                 }
-                *(Obj3979C4 **)(self + off + 0x104) = 0;
+                *(Obj3979C4 **)(self + off + OFFSET_OF(LeagueScheduleMatchCard, unk104)) = 0;
             }
         }
         LeagueMatchCard_Destroy(arg0, 0);
@@ -959,22 +952,22 @@ void League_GetMatchTeams(s32 arg0, s32 arg1, s32* arg2, s32* arg3) {
 }
 
 void League_StoreMatchScore(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    extern void LeagueGame_SetScore(Unk399118 *, s32, s32);
+    extern void LeagueGame_SetScore(LeagueGame *, s32, s32);
     extern void League_MarkMatchPlayed(s32);
     extern void LeagueHeadToHead_AddResult(s32, s32);
-    Unk399118 sp;
+    LeagueGame sp;
     Unk3ABC14 tmp;
     tmp = League_GetMatch((s32)arg0, (s32)arg1);
-    sp = *(Unk399118 *)&tmp;
+    sp = *(LeagueGame *)&tmp;
     LeagueGame_SetScore(&sp, arg2, arg3);
     League_SetMatch((s32)arg0, (s32)arg1, &sp);
     if (arg2 != arg3) {
         League_MarkMatchPlayed((s32)arg1);
     }
-    if (sp.unk4 == sp.unk14) {
-        LeagueHeadToHead_AddResult(sp.unk4, sp.unkC);
-    } else if (sp.unkC == sp.unk14) {
-        LeagueHeadToHead_AddResult(sp.unkC, sp.unk4);
+    if (sp.team1 == sp.winner) {
+        LeagueHeadToHead_AddResult(sp.team1, sp.team2);
+    } else if (sp.team2 == sp.winner) {
+        LeagueHeadToHead_AddResult(sp.team2, sp.team1);
     }
 }
 
@@ -1042,10 +1035,10 @@ s32 League_GetSeriesGameNumber(s32 arg0, s32 arg1) {
 }
 
 void LeaguePlayoff_StoreMatchScore(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    extern Unk399118 *LeaguePlayoff_GetMatch();
+    extern LeagueGame *LeaguePlayoff_GetMatch();
     extern void LeaguePlayoff_SetMatch(s32, s32, void *);
-    extern void LeagueGame_SetScore(Unk399118 *, s32, s32);
-    Unk399118 sp8;
+    extern void LeagueGame_SetScore(LeagueGame *, s32, s32);
+    LeagueGame sp8;
 
     sp8 = *LeaguePlayoff_GetMatch();
     LeagueGame_SetScore(&sp8, arg2, arg3);
@@ -1055,16 +1048,16 @@ void LeaguePlayoff_StoreMatchScore(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void LeagueGame_SetScore(Unk399118 *arg0, s32 arg1, s32 arg2) {
-    arg0->unk0 = 2;
-    arg0->unk8 = arg1;
-    arg0->unk10 = arg2;
+void LeagueGame_SetScore(LeagueGame *arg0, s32 arg1, s32 arg2) {
+    arg0->state = 2;
+    arg0->score1 = arg1;
+    arg0->score2 = arg2;
     if (arg2 < arg1) {
-        arg0->unk14 = arg0->unk4;
+        arg0->winner = arg0->team1;
     } else if (arg1 < arg2) {
-        arg0->unk14 = arg0->unkC;
+        arg0->winner = arg0->team2;
     } else {
-        arg0->unk14 = 0x2C;
+        arg0->winner = 0x2C;
     }
 }
 
@@ -1093,16 +1086,16 @@ extern void* memset(void*, int, unsigned long);
 void* LeagueNumberInput_Create(void* arg0) {
     u8* p = arg0;
     UpdateTask_Create(p);
-    *(void**)p = ((u8 *)lbl_1_data_12A300);
-    *(s32*)(p + 0x44) = 1;
-    *(s32*)(p + 0x48) = 0;
-    *(s32*)(p + 0x4C) = 0;
-    *(s32*)(p + 0x50) = 0;
-    *(s32*)(p + 0x54) = 1;
-    *(s32*)(p + 0x58) = 0;
-    *(s32*)(p + 0x5C) = 0;
-    *(s32*)(p + 0x64) = 0;
-    memset(p + 0x68, 0, 8);
+    ((LeagueNumberInput *)p)->vtable = ((u8 *)lbl_1_data_12A300);
+    ((LeagueNumberInput *)p)->unk44 = 1;
+    ((LeagueNumberInput *)p)->answer = 0;
+    ((LeagueNumberInput *)p)->unk4C = 0;
+    ((LeagueNumberInput *)p)->unk50 = 0;
+    ((LeagueNumberInput *)p)->unk54 = 1;
+    ((LeagueNumberInput *)p)->unk58 = 0;
+    ((LeagueNumberInput *)p)->unk5C = 0;
+    *(s32 *)&((LeagueNumberInput *)p)->numberText = 0;
+    memset((u8 *)&((LeagueNumberInput *)p)->buttonIcon68, 0, 8);
     return p;
 }
 
@@ -1113,20 +1106,20 @@ extern "C" void *LeagueNumberInput_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 off;
         s32 i;
-        *(void **)arg0 = ((u8 *)lbl_1_data_12A300);
+        ((LeagueNumberInput *)arg0)->vtable = ((u8 *)lbl_1_data_12A300);
         for (i = 0, off = 0; i < 2; i++, off += 4) {
-            if (*(VObjDel44E4D4 **)((u8 *)arg0 + off + 0x68) != 0) {
-                delete *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0x68);
-                *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0x68) = 0;
+            if (*(VObjDel44E4D4 * *)((u8 *)&((LeagueNumberInput *)arg0)->buttonIcon68 + off) != 0) {
+                delete *(VObjDel44E4D4 **)((u8 *)&((LeagueNumberInput *)arg0)->buttonIcon68 + off);
+                *(VObjDel44E4D4 * *)((u8 *)&((LeagueNumberInput *)arg0)->buttonIcon68 + off) = 0;
             }
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0x64) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0x64);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x64) = 0;
+        if (((VObjDel44E4D4 *)((LeagueNumberInput *)arg0)->numberText) != 0) {
+            delete *(VObjDel44E4D4 **)&((LeagueNumberInput *)arg0)->numberText;
+            ((VObjDel44E4D4 *)((LeagueNumberInput *)arg0)->numberText) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0x60) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0x60);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x60) = 0;
+        if (((VObjDel44E4D4 *)((LeagueNumberInput *)arg0)->pane) != 0) {
+            delete *(VObjDel44E4D4 **)&((LeagueNumberInput *)arg0)->pane;
+            ((VObjDel44E4D4 *)((LeagueNumberInput *)arg0)->pane) = 0;
         }
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
@@ -1168,8 +1161,8 @@ void LeagueNumberInput_StepWait(s32* arg0) {
     }
 }
 #pragma dont_inline reset
-Unk399118 *LeaguePlayoff_GetMatch();
-void LeagueGame_SetScore(Unk399118 *arg0, s32 arg1, s32 arg2);
+LeagueGame *LeaguePlayoff_GetMatch();
+void LeagueGame_SetScore(LeagueGame *arg0, s32 arg1, s32 arg2);
 
 void LeagueNumberInput_StepChange(void* arg0) {
     extern s32 Input_IsUpPressed(s32);
@@ -1192,17 +1185,17 @@ void LeagueNumberInput_StepChange(void* arg0) {
 }
 
 void LeagueNumberInput_ChangeValue(void* arg0, s32 arg1) {
-    s32 v = *(s32*)((u8*)arg0 + 0x50);
+    s32 v = ((LeagueNumberInput *)arg0)->unk50;
     if (arg1 != 0) {
-        v += *(s32*)((u8*)arg0 + 0x54);
+        v += ((LeagueNumberInput *)arg0)->unk54;
     } else {
-        v -= *(s32*)((u8*)arg0 + 0x54);
+        v -= ((LeagueNumberInput *)arg0)->unk54;
     }
-    if (v < *(s32*)((u8*)arg0 + 0x5C)) {
-        v = *(s32*)((u8*)arg0 + 0x58);
+    if (v < ((LeagueNumberInput *)arg0)->unk5C) {
+        v = ((LeagueNumberInput *)arg0)->unk58;
     }
-    if (v > *(s32*)((u8*)arg0 + 0x58)) {
-        v = *(s32*)((u8*)arg0 + 0x5C);
+    if (v > ((LeagueNumberInput *)arg0)->unk58) {
+        v = ((LeagueNumberInput *)arg0)->unk5C;
     }
     LeagueNumberInput_SetValue(arg0, v);
     Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -1214,13 +1207,13 @@ extern "C" void LeagueNumberInput_Open(u8* arg0) {
     u8* p;
     s32 i;
     LeagueNumberInput_SetAnswer(arg0, 0);
-    *(s32*)(arg0 + 0x4C) = *(s32*)(arg0 + 0x50);
+    ((LeagueNumberInput *)arg0)->unk4C = ((LeagueNumberInput *)arg0)->unk50;
     p = arg0;
     for (i = 0; i < 2; i++) {
         (*(Obj399564**)(p + 0x68))->v10(1);
         p += 4;
     }
-    *(s32*)(arg0 + 0x44) = 1;
+    ((LeagueNumberInput *)arg0)->unk44 = 1;
 }
 #pragma cplusplus reset
 void LeagueNumberInput_SetAnswer(void *arg0, s32 arg1) {
@@ -1234,8 +1227,8 @@ extern "C" void LeagueNumberInput_Close(void* arg0, s32 arg1) {
     s32 i;
     LeagueNumberInput_SetAnswer(arg0, arg1);
     if (LeagueNumberInput_GetAnswer(arg0) == 2) {
-        LeagueNumberInput_SetValue(arg0, *(s32*)((u8*)arg0 + 0x4C));
-        *(s32*)((u8*)arg0 + 0x50) = *(s32*)((u8*)arg0 + 0x4C);
+        LeagueNumberInput_SetValue(arg0, ((LeagueNumberInput *)arg0)->unk4C);
+        ((LeagueNumberInput *)arg0)->unk50 = ((LeagueNumberInput *)arg0)->unk4C;
     }
     p = (u8*)arg0;
     for (i = 0; i < 2; i++) {
@@ -1251,14 +1244,14 @@ s32 LeagueNumberInput_GetAnswer(void *arg0) {
 
 void LeagueNumberInput_SetValue(void* arg0, s32 arg1) {
     u8* p = arg0;
-    if (arg1 < *(s32*)(p + 0x5C)) {
-        arg1 = *(s32*)(p + 0x5C);
+    if (arg1 < ((LeagueNumberInput *)p)->unk5C) {
+        arg1 = ((LeagueNumberInput *)p)->unk5C;
     }
-    if (arg1 > *(s32*)(p + 0x58)) {
-        arg1 = *(s32*)(p + 0x58);
+    if (arg1 > ((LeagueNumberInput *)p)->unk58) {
+        arg1 = ((LeagueNumberInput *)p)->unk58;
     }
-    *(s32*)(p + 0x50) = arg1;
-    NumberText_SetValue((void *)(*(s32*)(p + 0x64)), arg1, 1, 0);
+    ((LeagueNumberInput *)p)->unk50 = arg1;
+    NumberText_SetValue((void *)(((s32)((LeagueNumberInput *)p)->numberText)), arg1, 1, 0);
 }
 
 extern void* LeagueNumberInput_Create(void*);
@@ -1266,9 +1259,9 @@ extern void* LeagueNumberInput_Create(void*);
 #pragma dont_inline on
 void LeagueNumberInput_SetLimits(void* arg0, s32 arg1, s32 arg2) {
     u8* p = arg0;
-    s32 v = *(s32*)(p + 0x50);
-    *(s32*)(p + 0x5C) = arg2;
-    *(s32*)(p + 0x58) = arg1;
+    s32 v = ((LeagueNumberInput *)p)->unk50;
+    ((LeagueNumberInput *)p)->unk5C = arg2;
+    ((LeagueNumberInput *)p)->unk58 = arg1;
     if (v < arg2) {
         LeagueNumberInput_SetValue(p, arg2);
     } else if (v > arg1) {
@@ -1307,7 +1300,7 @@ void LeagueNumberInput_Build(LeagueNumberInput *self, void *arg1) {
     NumberText_SetAlign(self->numberText, 2);
     for (i = 0; i < 2; i++) {
         p = Screen_CreateButtonIcon(self->pane, lbl_1_rodata_28070[i]);
-        *(void **)((u8 *)self + i * 4 + 0x68) = p;
+        *(void * *)((u8 *)&((LeagueNumberInput *)self)->buttonIcon68 + i * 4) = p;
         Pane_SetRoot(p, 0);
     }
     Math_ClearVec4(size);
@@ -1332,7 +1325,7 @@ void *LeagueOptionsMenu_NewForSetup(void *arg0) {
     return p;
 }
 
-void LeagueOptionsMenu_SetMode(void *arg0, s32 arg1) { *(s32*)((u8*)arg0 + 0x2BA8) = arg1; }
+void LeagueOptionsMenu_SetMode(void *arg0, s32 arg1) { ((LeagueOptionsMenu *)arg0)->unk2BA8 = arg1; }
 
 void *LeagueOptionsMenu_New(void *arg0) {
     void *LeagueOptionsMenu_Create(void *);

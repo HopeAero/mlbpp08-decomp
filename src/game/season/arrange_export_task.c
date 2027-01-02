@@ -1,5 +1,6 @@
 /* ArrangeExportTask, ArrangeExportMap and SeasonTeamDetails. Code from 0x6CC6F8 to 0x6CF37C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -41,26 +42,12 @@
 #include "game/season/ui/trade_panel.h"
 
 /* Arrange Export: 0x2E30 bytes. */
-typedef struct ArrangeExport {
-    u8 pad0[0x3C];
-    /* 003C */ s32 unk3C;
-    /* 0040 */ u8 unk40;
-    /* 0041 */ u8 unk41;
-    /* 0042 */ u8 unk42;
-    u8 pad43[0x54];
-    /* 0097 */ u8 unk97;
-    /* 0098 */ u8 city;
-    u8 pad99[0x3];
-    /* 009C */ u8 unk9C;
-    u8 pad9D[0x23E7];
-    /* 2484 */ u8 unk2484;
-    /* 2485 */ u8 unk2485;
-    u8 pad2486[0x9AA];
-} ArrangeExport;
+#include "game/season/arrange_export_data.h"
 
 /* Arrange Export Task: 0x4ACC bytes. */
 typedef struct ArrangeExportTask {
-    u8 pad0[0x35];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x31];
     /* 0035 */ u8 unk35;
     u8 pad36[0x2];
     /* 0038 */ s32 unk38;
@@ -420,7 +407,8 @@ extern "C" void *SeasonTeamDetails_New(void *arg0) {
 #pragma cplusplus reset
 
 typedef struct SeasonTeamDetails {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ u8 objDC[0x4];
     /* 00E0 */ u8 objE0[0x10];
     /* 00F0 */ u8 objF0[0x4];
@@ -439,7 +427,7 @@ typedef struct SeasonTeamDetails {
 } SeasonTeamDetails;
 void *SeasonTeamDetails_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_162BF8);
+    ((SeasonTeamDetails *)arg0)->vtable = ((u8 *)lbl_1_data_162BF8);
     PictureHolder_Init(((SeasonTeamDetails *)arg0)->objDC, 0);
     __construct_array(((SeasonTeamDetails *)arg0)->objE0, PictureHolder_InitNull, PictureHolder_Destroy, 4, 5);
     PictureHolder_Init(((SeasonTeamDetails *)arg0)->objF4, 0);
@@ -484,23 +472,23 @@ void SeasonTeamDetails_Build(u8 *self) {
     V6CC8D8 v50;
     V6CC8D8 v40;
     PictureHolder_Set(((SeasonTeamDetails *)self)->objDC, Picture_AddFromFile(self, FILE_season_opening_teamselect, (void *)card6CC8D8[0], 0));
-    Pane_SetRoot(PictureHolder_Access(self + 0xDC), 0);
+    Pane_SetRoot(PictureHolder_Access((u8 *)&((SeasonTeamDetails *)self)->vtable + OFFSET_OF(SeasonTeamDetails, objDC)), 0);
     TeamNameHolder_Set(((SeasonTeamDetails *)self)->obj120, TeamName_Create(self, 1, 1));
-    Pane_SetRoot(TeamNameHolder_Access(self + 0x120), 0);
+    Pane_SetRoot(TeamNameHolder_Access((u8 *)&((SeasonTeamDetails *)self)->vtable + OFFSET_OF(SeasonTeamDetails, obj120)), 0);
     SeasonLayout_GetPicturePosition(&v50, FILE_season_opening_teamselect, (void *)partPos6CC8D8[0]);
-    Pane_SetPos(TeamNameHolder_Access(self + 0x120), &v50);
+    Pane_SetPos(TeamNameHolder_Access(self + OFFSET_OF(SeasonTeamDetails, obj120)), &v50);
     SeasonTeamCellHolder_Set(((SeasonTeamDetails *)self)->obj11C, SeasonTeamCell_New(self, 0, 0));
-    Pane_SetRoot(SeasonTeamCellHolder_Access(self + 0x11C), 0);
+    Pane_SetRoot(SeasonTeamCellHolder_Access((u8 *)&((SeasonTeamDetails *)self)->vtable + OFFSET_OF(SeasonTeamDetails, obj11C)), 0);
     SeasonLayout_GetPicturePosition(&v40, FILE_season_opening_teamselect, (void *)partPos6CC8D8[1]);
-    Pane_SetPos(SeasonTeamCellHolder_Access(self + 0x11C), &v40);
+    Pane_SetPos(SeasonTeamCellHolder_Access(self + OFFSET_OF(SeasonTeamDetails, obj11C)), &v40);
     PictureHolder_Set(((SeasonTeamDetails *)self)->objF4, Picture_AddEmpty(self));
-    Pane_SetRoot(PictureHolder_Access(self + 0xF4), 0);
+    Pane_SetRoot(PictureHolder_Access((u8 *)&((SeasonTeamDetails *)self)->vtable + OFFSET_OF(SeasonTeamDetails, objF4)), 0);
     for (j = 0; j < 5; j++) {
-        PictureHolder_Set(self + 0xE0 + j * 4, Picture_AddEmpty(self));
-        Pane_SetRoot(PictureHolder_Access(self + 0xE0 + j * 4), 0);
+        PictureHolder_Set(((SeasonTeamDetails *)self)->objE0 + j * 4, Picture_AddEmpty(self));
+        Pane_SetRoot(PictureHolder_Access(((SeasonTeamDetails *)self)->objE0 + j * 4), 0);
     }
     for (i = 0; i < 9; i++) {
-        void *slot = self + 0xF8 + i * 4;
+        void *slot = (u8 *)&((SeasonTeamDetails *)self)->vtable + OFFSET_OF(SeasonTeamDetails, objF8) + i * 4;
         NumberTextHolder_Set(slot, NumberText_Create(self, 0, 0x10));
         Pane_SetRoot(NumberTextHolder_Access(slot), 0);
         NumberText_SetAlign(NumberTextHolder_Access(slot), 1);
@@ -544,7 +532,7 @@ void SeasonTeamDetails_ShowTeam(u8 *self, s32 a, s32 id, s32 b, s32 c, s32 d) {
     TeamName_Show(TeamNameHolder_Access(((SeasonTeamDetails *)self)->obj120), (void *)a, b, d);
     Picture_Load(PictureHolder_Access(((SeasonTeamDetails *)self)->objF4), FILE_season_opening_teamselect, frames6CC8D8[b][c]);
     SeasonLayout_GetPicturePosition(&v40, FILE_season_opening_teamselect, (void *)framePos6CC8D8[0]);
-    Pane_SetPos(PictureHolder_Access(self + 0xF4), &v40);
+    Pane_SetPos(PictureHolder_Access((u8 *)&((SeasonTeamDetails *)self)->vtable + OFFSET_OF(SeasonTeamDetails, objF4)), &v40);
     if ((u32)(id - 1) <= 0x1D) {
         P6CCB80 *p;
         CardTeamMenu_ReadTeamData(id, &info);
@@ -576,18 +564,18 @@ void SeasonTeamDetails_ShowTeam(u8 *self, s32 a, s32 id, s32 b, s32 c, s32 d) {
         V6CCB80 v20;
         SeasonLayout_GetIntegerBounds(&v30, FILE_season_opening_teamselect, markPos6CC8D8[0], markPos6CC8D8[1]);
         w = Rect_GetHeight(&v30);
-        Picture_Load(PictureHolder_Access(self + 0xE0 + j * 4), FILE_season_opening_teamselect,
+        Picture_Load(PictureHolder_Access(((SeasonTeamDetails *)self)->objE0 + j * 4), FILE_season_opening_teamselect,
             marks6CC8D8[SeasonTeamDetails_GetRankMark(self, arr[j])]);
         SeasonLayout_GetPicturePosition(&v20, FILE_season_opening_teamselect, (void *)markPos6CC8D8[0]);
-        Pane_SetPos(PictureHolder_Access(self + 0xE0 + j * 4), &v20);
-        ((void (*)(void *, f32))Pane_AddY)(PictureHolder_Access(self + 0xE0 + j * 4), w * j);
+        Pane_SetPos(PictureHolder_Access(((SeasonTeamDetails *)self)->objE0 + j * 4), &v20);
+        ((void (*)(void *, f32))Pane_AddY)(PictureHolder_Access(((SeasonTeamDetails *)self)->objE0 + j * 4), w * j);
     }
     {
         V6CCB80 v10;
         Picture_Load(PictureHolder_Access(((SeasonTeamDetails *)self)->objF0), FILE_season_opening_teamselect,
             marks6CC8D8[SeasonTeamDetails_GetRankMark(self, i)]);
         SeasonLayout_GetPicturePosition(&v10, FILE_season_opening_teamselect, (void *)markPos6CC8D8[2]);
-        Pane_SetPos(PictureHolder_Access(self + 0xF0), &v10);
+        Pane_SetPos(PictureHolder_Access((u8 *)&((SeasonTeamDetails *)self)->vtable + OFFSET_OF(SeasonTeamDetails, objF0)), &v10);
     }
 }
 
@@ -622,26 +610,30 @@ void *ArrangeExportTask_New(void *arg0) {
 void *ArrangeExportTask_Create(void *arg0) {
     u8 *p = arg0;
     UpdateTask_Create(p);
-    *(void **)p = ((char *)lbl_1_data_162C38);
-    p[0x35] = 0;
+    ((ArrangeExportTask *)p)->vtable = ((char *)lbl_1_data_162C38);
+    ((ArrangeExportTask *)p)->unk35 = 0;
     ((ArrangeExportTask *)p)->unk38 = 0;
     ArrangeTeam_CreatePlayers(((ArrangeExportTask *)p)->obj40);
     ArrangeExportMap_Create(((ArrangeExportTask *)p)->obj2488);
     __construct_array(((ArrangeExportTask *)p)->obj2498, ArrangeExportEntry_Create, ArrangeExportEntry_Destroy, 0xF0, 0x28);
     __construct_array(((ArrangeExportTask *)p)->obj4A18, ArrangeExportMap_Create, ArrangeExportMap_Destroy, 0x10, 0xB);
-    p[0x4AC8] = 0;
-    ArrangeExportMap_Clear(p + 0x2488);
+    ((ArrangeExportTask *)p)->unk4AC8 = 0;
+    ArrangeExportMap_Clear((u8 *)&((ArrangeExportTask *)p)->vtable + OFFSET_OF(ArrangeExportTask, obj2488));
     return arg0;
 }
 
+typedef struct ArrangeExportEntry {
+    /* 0000 */ u8 pad0[0xC];
+    /* 000C */ u8 objC[0x4];
+} ArrangeExportEntry;
 void *ArrangeExportEntry_Create(void *arg0) {
-    Player_Create((u8 *)arg0 + 0xC);
+    Player_Create(((ArrangeExportEntry *)arg0)->objC);
     return arg0;
 }
 
 void *ArrangeExportEntry_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Player_Destroy((char *)arg0 + 0xC, -1);
+        Player_Destroy(((ArrangeExportEntry *)arg0)->objC, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -652,11 +644,11 @@ void *ArrangeExportEntry_Destroy(void *arg0, int arg1) {
 void *ArrangeExportTask_Destroy(void *arg0, int arg1) {
     u8 *p = arg0;
     if (arg0 != 0) {
-        *(void **)p = ((char *)lbl_1_data_162C38);
+        ((ArrangeExportTask *)p)->vtable = ((char *)lbl_1_data_162C38);
         ArrangeExportMap_Clear(((ArrangeExportTask *)p)->obj2488);
         __destroy_arr(((ArrangeExportTask *)p)->obj4A18, ArrangeExportMap_Destroy, 0x10, 0xB);
         __destroy_arr(((ArrangeExportTask *)p)->obj2498, ArrangeExportEntry_Destroy, 0xF0, 0x28);
-        ArrangeExportMap_Destroy(p + 0x2488, -1);
+        ArrangeExportMap_Destroy((u8 *)&((ArrangeExportTask *)p)->vtable + OFFSET_OF(ArrangeExportTask, obj2488), -1);
         fn_1_2CF18(((ArrangeExportTask *)p)->obj40, -1);
         UpdateTask_Destroy(p, 0);
         if (arg1 > 0) {
@@ -980,19 +972,19 @@ void ArrangeExportTask_CopyPlayers(u8 *arg0) {
     Pair16 tmp;
     int idx;
     for (ArrangeExportMap_Begin(&it, ((ArrangeExportTask *)arg0)->obj2488);
-         ArrangeExportMap_End(&end, arg0 + 0x2488), ArrangeExportMapIter_NotEqual(&it, &end);
+         ArrangeExportMap_End(&end, arg0 + OFFSET_OF(ArrangeExportTask, obj2488)), ArrangeExportMapIter_NotEqual(&it, &end);
          ArrangeExportMapIter_Next(&it)) {
         u8 *p = (u8 *)*(int *)(ArrangeExportMapIter_Get(&it) + 4) + 0xC;
         if ((Player_GetBirthYear(p) & 0xFFFF) > 0x7C6) {
             Player_SetBirthYear(p, 0x7C6);
         }
-        Player_Copy(arg0 + *(u8 *)(*(int *)(ArrangeExportMapIter_Get(&it) + 4) + 2) * 0xE4 + 0xBC,
+        Player_Copy((u8 *)&((ArrangeExportTask *)arg0)->vtable + *(u8 *)(*(int *)(ArrangeExportMapIter_Get(&it) + 4) + 2) * 0xE4 + OFFSET_OF(ArrangeExportTask, objBC),
                    (u8 *)*(int *)(ArrangeExportMapIter_Get(&it) + 4) + 0xC);
     }
-    idx = ArrangeExportMap_GetCount(arg0 + 0x2488);
+    idx = ArrangeExportMap_GetCount((u8 *)&((ArrangeExportTask *)arg0)->vtable + OFFSET_OF(ArrangeExportTask, obj2488));
     if (idx < 0x28) {
         tmp = *(Pair16 *)&(*(u16 *)lbl_1_rodata_44A78);
-        Player_SetSavedName(arg0 + idx * 0xE4 + 0xBC, &tmp);
+        Player_SetSavedName(((ArrangeExportTask *)arg0)->objBC + idx * 0xE4, &tmp);
     }
 }
 
@@ -1028,7 +1020,7 @@ void ArrangeExport_CopyLineups(u8 *arg0) {
     RosterSlot6CDC18 *p;
     u8 *dst;
     u32 i;
-    p = (RosterSlot6CDC18 *)Lineup_GetSavedWithoutDh(*(void **)(arg0 + 0x3C));
+    p = (RosterSlot6CDC18 *)Lineup_GetSavedWithoutDh(((void *)(((ArrangeExportTask *)arg0)->unk3C)));
     dst = arg0;
     for (i = 0; i < 9; i++, p++, dst += 3) {
         if (p->slot == 1) {
@@ -1037,8 +1029,8 @@ void ArrangeExport_CopyLineups(u8 *arg0) {
             dst[0x45] = p->flag;
             continue;
         }
-        ArrangeExportMap_Find(&it, arg0 + 0x2488, p);
-        ArrangeExportMap_End(&end, arg0 + 0x2488);
+        ArrangeExportMap_Find(&it, arg0 + OFFSET_OF(ArrangeExportTask, obj2488), p);
+        ArrangeExportMap_End(&end, arg0 + OFFSET_OF(ArrangeExportTask, obj2488));
         if (ArrangeExportMapIter_NotEqual(&it, &end)) {
             dst[0x43] = *(u8 *)(*(int *)(ArrangeExportMapIter_Get(&it) + 4) + 2);
             dst[0x44] = p->slot;
@@ -1048,11 +1040,11 @@ void ArrangeExport_CopyLineups(u8 *arg0) {
             }
         }
     }
-    p = (RosterSlot6CDC18 *)Lineup_GetSavedWithDh(*(void **)(arg0 + 0x3C));
+    p = (RosterSlot6CDC18 *)Lineup_GetSavedWithDh(((void *)(((ArrangeExportTask *)arg0)->unk3C)));
     dst = arg0;
     for (i = 0; i < 9; i++, p++, dst += 3) {
-        ArrangeExportMap_Find(&it2, arg0 + 0x2488, p);
-        ArrangeExportMap_End(&end2, arg0 + 0x2488);
+        ArrangeExportMap_Find(&it2, arg0 + OFFSET_OF(ArrangeExportTask, obj2488), p);
+        ArrangeExportMap_End(&end2, arg0 + OFFSET_OF(ArrangeExportTask, obj2488));
         if (ArrangeExportMapIter_NotEqual(&it2, &end2)) {
             dst[0x5E] = *(u8 *)(*(int *)(ArrangeExportMapIter_Get(&it2) + 4) + 2);
             dst[0x5F] = p->slot;
@@ -1072,15 +1064,15 @@ void ArrangeExport_CopyRotation(u8 *arg0) {
     int end;
     u32 n;
     u32 i;
-    ((ArrangeExport *)arg0)->unk2484 = 0;
-    n = Rotation_GetCount(*(void **)(arg0 + 0x3C));
+    (((ArrangeExportTask *)arg0)->objBC[9160]) = 0;
+    n = Rotation_GetCount(((void *)(((ArrangeExportTask *)arg0)->unk3C)));
     for (i = 0; i < n; i++) {
-        key = Rotation_GetPitcher(*(void **)(arg0 + 0x3C), i);
-        ArrangeExportMap_Find(&it, arg0 + 0x2488, &key);
-        ArrangeExportMap_End(&end, arg0 + 0x2488);
+        key = Rotation_GetPitcher(((void *)(((ArrangeExportTask *)arg0)->unk3C)), i);
+        ArrangeExportMap_Find(&it, arg0 + OFFSET_OF(ArrangeExportTask, obj2488), &key);
+        ArrangeExportMap_End(&end, arg0 + OFFSET_OF(ArrangeExportTask, obj2488));
         if (ArrangeExportMapIter_NotEqual(&it, &end)) {
-            arg0[((ArrangeExport *)arg0)->unk2484 + 0x245C] = *(u8 *)(*(int *)(ArrangeExportMapIter_Get(&it) + 4) + 2);
-            ((ArrangeExport *)arg0)->unk2484++;
+            arg0[(((ArrangeExportTask *)arg0)->objBC[9160]) + 0x245C] = *(u8 *)(*(int *)(ArrangeExportMapIter_Get(&it) + 4) + 2);
+            (((ArrangeExportTask *)arg0)->objBC[9160])++;
             if (Roster_GetSlotLevel(*(void **)(*(int *)(ArrangeExportMapIter_Get(&it) + 4) + 4)) != 1) {
                 Roster_SetSlotLevel(*(void **)(*(int *)(ArrangeExportMapIter_Get(&it) + 4) + 4), 1);
             }
@@ -1093,23 +1085,23 @@ void ArrangeExport_CopyIdentity(u8 *self, s32 x) {
     s32 Season_IsArrangePlace(s32);
     u8 v;
     s32 i;
-    ((ArrangeExport *)self)->unk40 = 1;
-    ((ArrangeExport *)self)->unk41 = x;
-    ((ArrangeExport *)self)->unk42 = ((s32 (*)())Season_GetClubId)(((ArrangeExport *)self)->unk3C);
-    Team_CopyTactics(self + 0x79, Team_GetTactics(((ArrangeExport *)self)->unk3C));
-    if (((s32 (*)())Season_IsArrangePlace)(((ArrangeExport *)self)->unk3C)) {
-        void *p = (void *)((s32 (*)())Season_GetArrangeRecord)(((ArrangeExport *)self)->unk3C);
-        if (p) memcpy(self + 0x82, p, 0x38);
-        else memset(self + 0x82, 0, 0x38);
+    (((ArrangeExportTask *)self)->obj40[0]) = 1;
+    (((ArrangeExportTask *)self)->obj40[1]) = x;
+    (((ArrangeExportTask *)self)->obj40[2]) = ((s32 (*)())Season_GetClubId)((((ArrangeExportTask *)self)->unk3C));
+    Team_CopyTactics((&((ArrangeExportTask *)self)->obj40[57]), Team_GetTactics((((ArrangeExportTask *)self)->unk3C)));
+    if (((s32 (*)())Season_IsArrangePlace)((((ArrangeExportTask *)self)->unk3C))) {
+        void *p = (void *)((s32 (*)())Season_GetArrangeRecord)((((ArrangeExportTask *)self)->unk3C));
+        if (p) memcpy((&((ArrangeExportTask *)self)->obj40[66]), p, 0x38);
+        else memset((&((ArrangeExportTask *)self)->obj40[66]), 0, 0x38);
     } else {
-        v = ((ArrangeExport *)self)->unk42;
-        ((ArrangeExport *)self)->city = Team_GetCity(v);
-        ((ArrangeExport *)self)->unk9C = v;
-        ((ArrangeExport *)self)->unk97 = 0;
-        for (i = 0; i < 2; i++) Uniform_CopyChoices((u8 *)(self + 0x9E + i * 10), (u8 *)((u32)Uniform_GetDefaultChoices()));
+        v = (((ArrangeExportTask *)self)->obj40[2]);
+        (((ArrangeExportTask *)self)->obj40[88]) = Team_GetCity(v);
+        (((ArrangeExportTask *)self)->obj40[92]) = v;
+        (((ArrangeExportTask *)self)->obj40[87]) = 0;
+        for (i = 0; i < 2; i++) Uniform_CopyChoices((u8 *)(&((ArrangeExportTask *)self)->obj40[94] + i * 10), (u8 *)((u32)Uniform_GetDefaultChoices()));
     }
-    if (((s32 (*)())Season_IsArrangePlace)(((ArrangeExport *)self)->unk3C) && (((ArrangeExport *)self)->unk42 < 0x41 || ((ArrangeExport *)self)->unk42 > 0x42)) ((ArrangeExport *)self)->unk2485 = 2;
-    else ((ArrangeExport *)self)->unk2485 = 1;
+    if (((s32 (*)())Season_IsArrangePlace)((((ArrangeExportTask *)self)->unk3C)) && ((((ArrangeExport *)self)->unk42) < 0x41 || (((ArrangeExport *)self)->unk42) > 0x42)) (((ArrangeExportTask *)self)->objBC[9161]) = 2;
+    else (((ArrangeExportTask *)self)->objBC[9161]) = 1;
 }
 
 void ArrangeExportTask_SaveTeam(u8 *arg0) { ArrangeExportTask_StartSave(arg0, ((ArrangeExportTask *)arg0)->obj40); }

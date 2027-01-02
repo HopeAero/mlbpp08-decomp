@@ -1,5 +1,7 @@
 /* AllStarPicker, AllStarPositionIter and AllStarPositionStore. Code from 0x5CC69C to 0x5CE86C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "game/season/types.h"
 #include "engine/memory.h"
 #include "engine/gfx/random.h"
@@ -647,8 +649,12 @@ Unk8003E330 *AllStarPicker_Init(Unk8003E330 *arg0) {
 }
 
 void *AllStarPositionList_Destroy(void *, int);
+typedef struct AllStarPositionList {
+    /* 0000 */ u8 pad0[0x11C];
+    /* 011C */ u32 unk11C;
+} AllStarPositionList;
 void *AllStarPositionList_Create(void *arg0) {
-    *(u32 *)((u8 *)arg0 + 0x11C) = (u32)((u8 *)lbl_1_data_1506F8);
+    ((AllStarPositionList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_1506F8);
     AllStarPositionStore_Create(arg0);
     return arg0;
 }
@@ -682,8 +688,8 @@ void AllStarPicker_CompleteTeams(u8 *arg0) {
     AllStarPicker_RemoveIneligible(arg0);
     i = 0;
     do {
-        LeagueBests_Clear(arg0 + 0x124);
-        LeagueBests_Fill(arg0 + 0x124, i);
+        LeagueBests_Clear(arg0 + OFFSET_OF(AllStarPicker, obj124));
+        LeagueBests_Fill(arg0 + OFFSET_OF(AllStarPicker, obj124), i);
         AllStarPicker_CompleteTeam(arg0, i);
         i++;
     } while (i < 2);
@@ -713,8 +719,8 @@ void AllStarPicker_AddElected(u8 *arg0, s32 arg1) {
     AllStarPicker_RemoveIneligible(arg0);
     i = 0;
     do {
-        LeagueBests_Clear(arg0 + 0x124);
-        LeagueBests_Fill(arg0 + 0x124, i);
+        LeagueBests_Clear(arg0 + OFFSET_OF(AllStarPicker, obj124));
+        LeagueBests_Fill(arg0 + OFFSET_OF(AllStarPicker, obj124), i);
         AllStarPicker_AddVoteWinners(arg0, i, arg1);
         i++;
     } while (i < 2);
@@ -737,12 +743,12 @@ void AllStarPicker_FillPool(void *p, s32 arg1, s32 arg2) {
     n = AllStar_CountLeaguePlayers(arg1);
     for (i = 0; i < n; i++) {
         s32 v = AllStar_GetPlayerId(arg1, i);
-        PlayerSearch_RemoveCandidate(arg0 + 0x634, (u16)v);
+        PlayerSearch_RemoveCandidate(arg0 + OFFSET_OF(AllStarPicker, obj634), (u16)v);
     }
     NumberMap_Begin(&it, arg0 + arg1 * 16 + 0x184);
     while ((NumberMap_End(&end, arg0 + arg1 * 16 + 0x184), NumberMap_AreDifferent(&it, &end))) {
         u16 *q = NumberMapIter_GetNode(&it);
-        PlayerSearch_RemoveCandidate(arg0 + 0x634, q[1]);
+        PlayerSearch_RemoveCandidate(arg0 + OFFSET_OF(AllStarPicker, obj634), q[1]);
         NumberMapIter_Next(&it);
     }
 }
@@ -783,17 +789,17 @@ void AllStarPicker_RemoveIneligible(void *arg0) {
             if (*(s32 *)(e + 0x28) == 3) {
                 ((s32 (*)())List_AddPlayerId)(&list, &id);
             } else if (AllStarPicker_IsEligible(self, (void *)id, side)) {
-                ((void (*)(void *, void *, void *, void *))NumberMap_Insert)(&tmp, self + side * 16 + 0x184, &id, &id);
+                ((void (*)(void *, void *, void *, void *))NumberMap_Insert)(&tmp, self + side * 16 + OFFSET_OF(AllStarPicker, obj184), &id, &id);
             } else if (id) {
                 ((s32 (*)())List_AddPlayerId)(&list, &id);
                 if (*(s32 *)(e + 0x28) == 2) {
                     u8 r = PlayerTable_GetMainPosition((u16)((void *)id));
                     if (r == 1) {
                         v1 = AllStar_GetPositionFilter(self, r);
-                        AllStarPositionList_Push(self + side * 0x120 + 0x3F4, &v1);
+                        AllStarPositionList_Push(self + side * 0x120 + OFFSET_OF(AllStarPicker, obj3F4), &v1);
                     } else {
                         v2 = AllStar_GetPositionFilter(self, r);
-                        AllStarPositionList_Push(self + side * 0x120 + 0x1B4, &v2);
+                        AllStarPositionList_Push(self + side * 0x120 + OFFSET_OF(AllStarPicker, obj1B4), &v2);
                     }
                 }
             }
@@ -910,7 +916,7 @@ void AllStarPicker_PickReserves(void *arg0, s32 arg1) {
         n = 0xb;
     }
     for (i = 0; i < n; i++) {
-        AllStarPositionList_Push((char *)arg0 + 0x1b4 + arg1 * 0x120, &lbl_1_rodata_3D1F0[i]);
+        AllStarPositionList_Push(((AllStarPicker *)arg0)->obj1B4 + arg1 * 0x120, &lbl_1_rodata_3D1F0[i]);
     }
     AllStarPicker_PickReserveFielders(arg0, arg1);
     AllStarPicker_PickPitchingStaff(arg0, arg1);
@@ -964,29 +970,29 @@ extern "C" void AllStarPicker_FillVacantStarters(u8 *self, s32 p, s32 *list, u8 
         
         PlayerScoreList_Empty(buf);
         n = AllStar_GetBallotSlotFilter(self, *list);
-        ((V5CD9D0 *)(self + 0x634))->v1();
-        PlayerSearch_RequirePlayedPosition(self + 0x634, n);
-        max = n25; max = ((V5CD9D0 *)(self + 0x634))->v0();
+        ((V5CD9D0 *)(self + OFFSET_OF(AllStarPicker, obj634)))->v1();
+        PlayerSearch_RequirePlayedPosition(self + OFFSET_OF(AllStarPicker, obj634), n);
+        max = n25; max = ((V5CD9D0 *)(self + OFFSET_OF(AllStarPicker, obj634)))->v0();
         if (*list == 5) {
             if (max > n4) max = n4;
         } else {
             if (max > n25) max = n25;
         }
-        if (n == 0xC) PlayerRanking_SortByStat(self + 0x634, 0x20, 0, 0);
-        else PlayerRanking_SortByStat(self + 0x634, 0x4D, 0, 0);
+        if (n == 0xC) PlayerRanking_SortByStat(self + OFFSET_OF(AllStarPicker, obj634), 0x20, 0, 0);
+        else PlayerRanking_SortByStat(self + OFFSET_OF(AllStarPicker, obj634), 0x4D, 0, 0);
         for (m1 = 0; m1 < max; m1++) {
-            v = PlayerRanking_GetPlayer(self + 0x634, m1);
+            v = PlayerRanking_GetPlayer(self + OFFSET_OF(AllStarPicker, obj634), m1);
             PlayerScoreList_Add(buf, PlayerScoreEntry_Init(tmp, v, 0));
         }
-        PlayerRanking_SetPlayers(self + 0x634, buf);
+        PlayerRanking_SetPlayers(self + OFFSET_OF(AllStarPicker, obj634), buf);
         for (m2 = 0; m2 < max; m2++) {
             u16 w = PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry(buf, m2));
-            ((int (*)(void *, s32, s32))PlayerRanking_SetScore)(self + 0x634, m2, (u16)((s32 (*)(void *, u16, s32))AllStarPicker_CalcBatterScore)(self, w, 5));
+            ((int (*)(void *, s32, s32))PlayerRanking_SetScore)(self + OFFSET_OF(AllStarPicker, obj634), m2, (u16)((s32 (*)(void *, u16, s32))AllStarPicker_CalcBatterScore)(self, w, 5));
         }
-        ((int (*)(void *, s32))PlayerRanking_SortByScore)(self + 0x634, 0);
+        ((int (*)(void *, s32))PlayerRanking_SortByScore)(self + OFFSET_OF(AllStarPicker, obj634), 0);
         j = 0;
         for (k = 0; k < max; k++) {
-            n = PlayerRanking_GetPlayer(self + 0x634, k);
+            n = PlayerRanking_GetPlayer(self + OFFSET_OF(AllStarPicker, obj634), k);
             if (!fn_1_591B18(n)) {
                 AllStarPicker_AddPlayer((char *)self, p, n, 3);
                 j = 1;
@@ -994,7 +1000,7 @@ extern "C" void AllStarPicker_FillVacantStarters(u8 *self, s32 p, s32 *list, u8 
             }
         }
         if (!j) {
-            AllStarPicker_AddPlayer((char *)self, p, ((u16 (*)(void *, s32))PlayerRanking_GetPlayer)(self + 0x634, 0), 3);
+            AllStarPicker_AddPlayer((char *)self, p, ((u16 (*)(void *, s32))PlayerRanking_GetPlayer)(self + OFFSET_OF(AllStarPicker, obj634), 0), 3);
         }
     }
     PlayerScoreList_Destroy(buf, -1);
@@ -1048,14 +1054,14 @@ u32 PerformanceScore_ScaleByAtBats(void *arg0, u32 arg1);
 s32 AllStarPicker_CalcBatterScore(void *self, void *player, s32 level) {
     s32 total;
     u16 part1, part2, part3, part4, part5;
-    part1 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)self + 0x124), 0), level * 10, Player_GetSeasonHits(player), 100);
+    part1 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)(s32)((AllStarPicker *)self)->obj124, 0), level * 10, Player_GetSeasonHits(player), 100);
     total = part1;
-    part2 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)self + 0x124), 1), 0, Player_GetSeasonHomeRuns(player), 100);
+    part2 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)(s32)((AllStarPicker *)self)->obj124, 1), 0, Player_GetSeasonHomeRuns(player), 100);
     total += part2;
-    part3 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)self + 0x124), 2), level * 5, Player_GetSeasonRunsBattedIn(player), 100);
+    part3 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)(s32)((AllStarPicker *)self)->obj124, 2), level * 5, Player_GetSeasonRunsBattedIn(player), 100);
     total += part3;
-    part4 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)self + 0x124), 4), 250, Player_GetSeasonAverage(player), 100);
-    part5 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)self + 0x124), 5), 500, Player_GetSeasonOps(player), 100);
+    part4 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)(s32)((AllStarPicker *)self)->obj124, 4), 250, Player_GetSeasonAverage(player), 100);
+    part5 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)(s32)((AllStarPicker *)self)->obj124, 5), 500, Player_GetSeasonOps(player), 100);
     return total + (u16)PerformanceScore_ScaleByAtBats(player, (u16)(part4 + part5));
 }
 #pragma opt_common_subs reset
@@ -1068,7 +1074,7 @@ s32 AllStarPicker_CalcBatterScore(void *self, void *player, s32 level) {
 void AllStarPicker_RefillReserves(u8 *arg0, s32 arg1) {
     AllStarPicker_PickReserveFielders((Scene_5CDE8C *)arg0, arg1);
     AllStarPicker_FillPool(arg0, arg1, 2);
-    AllStarPicker_PickPitchers(arg0, arg1, 5, (u8)AllStarPositionList_GetCount(arg0 + arg1 * 0x120 + 0x3F4));
+    AllStarPicker_PickPitchers(arg0, arg1, 5, (u8)AllStarPositionList_GetCount(((AllStarPicker *)arg0)->obj3F4 + arg1 * 0x120));
     AllStar_CountPlayers(arg1);
 }
 extern void AllStarPositionIter_Begin(void *arg0, u32 arg1);
@@ -1150,8 +1156,12 @@ int AllStarPositionIter_AreDifferent(void) {
     return !AllStarPositionIter_Equal();
 }
 
+typedef struct AllStarPositionIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+} AllStarPositionIter;
 int AllStarPositionIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((AllStarPositionIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -1166,13 +1176,13 @@ void AllStarPositionIter_Begin(void *arg0, u32 arg1) {
 
 #pragma dont_inline on
 void AllStarPositionIter_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((AllStarPositionIter *)arg0)->unk0 = arg1;
+    *(s32 *)&((AllStarPositionIter *)arg0)->unk4 = arg2;
 }
 
 s32 *AllStarPositionIter_Get(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
+    register void *field = ((void *)((AllStarPositionIter *)arg0)->unk4);
     register u32 value = *(u32 *)base;
     return AllStarPositionStore_GetAt(field, value);
 }
@@ -1218,19 +1228,19 @@ extern "C" u32 AllStarPicker_PickPitchers(void *arg0, s32 arg1, s32 arg2, u32 ar
     left = 0;
     ((List5CE224 *)(((AllStarPicker *)self)->obj634))->vf0C();
     if (arg2 == 5) {
-        PlayerSearch_SetPositionFilter(self + 0x634, 0);
+        PlayerSearch_SetPositionFilter(self + OFFSET_OF(AllStarPicker, obj634), 0);
     } else {
-        PlayerSearch_SetPitcherType(self + 0x634, arg2);
+        PlayerSearch_SetPitcherType(self + OFFSET_OF(AllStarPicker, obj634), arg2);
     }
-    n = ((List5CE224 *)(self + 0x634))->vf08();
+    n = ((List5CE224 *)(self + OFFSET_OF(AllStarPicker, obj634)))->vf08();
     for (i = 0; i < n; i++) {
-        s32 id = PlayerRanking_GetPlayer(self + 0x634, i);
-        PlayerRanking_SetScore(self + 0x634, i, ((s32 (*)(void *, u16, s32))LeagueBests_CalcPitcherScore)(self + 0x124, id, 0));
+        s32 id = PlayerRanking_GetPlayer(self + OFFSET_OF(AllStarPicker, obj634), i);
+        PlayerRanking_SetScore(self + OFFSET_OF(AllStarPicker, obj634), i, ((s32 (*)(void *, u16, s32))LeagueBests_CalcPitcherScore)(self + OFFSET_OF(AllStarPicker, obj124), id, 0));
     }
-    PlayerRanking_SortByScore(self + 0x634, 0);
+    PlayerRanking_SortByScore(self + OFFSET_OF(AllStarPicker, obj634), 0);
     count = 0;
     for (j = 0; j < n; j++) {
-        s32 id = PlayerRanking_GetPlayer(self + 0x634, j);
+        s32 id = PlayerRanking_GetPlayer(self + OFFSET_OF(AllStarPicker, obj634), j);
         if (fn_1_591B18((u16)id) == 0) {
             AllStarPicker_AddPlayer(self, arg1, id, 2);
             count++;
@@ -1265,7 +1275,7 @@ s32 AllStarPicker_PickStartingPitcher(u8 *arg0, s32 arg1) {
     s32 score;
     u8 kind;
     LeagueBests_Clear(((AllStarPicker *)arg0)->obj124);
-    LeagueBests_Fill(arg0 + 0x124, arg1);
+    LeagueBests_Fill(arg0 + OFFSET_OF(AllStarPicker, obj124), arg1);
     PlayerScoreList_Create(players);
     for (i = 0; i < 32; i++) {
         id = AllStar_GetPlayerId(arg1, i);
@@ -1276,7 +1286,7 @@ s32 AllStarPicker_PickStartingPitcher(u8 *arg0, s32 arg1) {
     PlayerRanking_SetPlayers(((AllStarPicker *)arg0)->obj634, players);
     n = PlayerScoreList_GetCount((s32 *)players);
     for (j = 0; j < n; j++) {
-        score = ((s32 (*)(void *, u16, s32))LeagueBests_CalcPitcherScore)(arg0 + 0x124, PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry(players, j)), 1);
+        score = ((s32 (*)(void *, u16, s32))LeagueBests_CalcPitcherScore)(arg0 + OFFSET_OF(AllStarPicker, obj124), PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry(players, j)), 1);
         kind = PlayerTable_GetPitcherRole(PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry(players, j)));
         if (kind == 0) {
             score += 300;
@@ -1285,10 +1295,10 @@ s32 AllStarPicker_PickStartingPitcher(u8 *arg0, s32 arg1) {
         } else if (kind == 2) {
             score += 50;
         }
-        PlayerRanking_SetScore(arg0 + 0x634, j, score);
+        PlayerRanking_SetScore(arg0 + OFFSET_OF(AllStarPicker, obj634), j, score);
     }
-    PlayerRanking_SortByScore(arg0 + 0x634, 0);
-    ret = PlayerRanking_GetPlayer(arg0 + 0x634, 0);
+    PlayerRanking_SortByScore(arg0 + OFFSET_OF(AllStarPicker, obj634), 0);
+    ret = PlayerRanking_GetPlayer(arg0 + OFFSET_OF(AllStarPicker, obj634), 0);
     PlayerScoreList_Destroy(players, -1);
     return ret;
 }
@@ -1297,7 +1307,7 @@ extern void *lbl_1_data_150704[];
 void *AllStarPositionStore_Create(void *);
 void *AllStarPositionChunk_Create(void *);
 typedef struct AllStarPositionStore {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ s32 unk4;
     /* 0008 */ s32 unk8;
     /* 000C */ s32 unkC;
@@ -1319,7 +1329,7 @@ int AllStarPositionStore_Clear(void *);
 void *AllStarPositionChunk_Destroy(void *, s32);
 void *AllStarPositionStore_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_150704);
+        ((AllStarPositionStore *)arg0)->vtable = ((u8 *)lbl_1_data_150704);
         AllStarPositionStore_Clear(arg0);
         *(int *)(((char *)((AllStarPositionStore *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((AllStarPositionStore *)arg0)->unk18) = 0;
@@ -1350,12 +1360,12 @@ s32 *AllStarPositionStore_GetAt(void *, u32);
 s32 *AllStarPositionStore_GetAt(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(AllStarPositionStore, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 int AllStarPositionStore_GetCount(int* arg0) { return arg0[1]; }
@@ -1387,8 +1397,8 @@ int AllStarPositionStore_AddChunk(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((AllStarPositionStore *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((AllStarPositionStore *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((AllStarPositionStore *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((AllStarPositionStore *)arg0)->obj10;
     *(void **)((char *)((AllStarPositionStore *)arg0)->unk18 + 4) = node;
     ((AllStarPositionStore *)arg0)->unk18 = node;
     ((AllStarPositionStore *)arg0)->unk8 += 1;

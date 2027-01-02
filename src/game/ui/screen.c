@@ -1,5 +1,11 @@
 /* Screen, SlidePieces and SlideGroup. Code from 0x22FF1C to 0x2316B8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/ui/list_types.h"
+#include "game/ui/scene_manager_data.h"
+#include "game/ui/screen_types.h"
+#include "game/ui/slide_pieces_data.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
@@ -247,35 +253,35 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 void *Screen_Create(void *arg0) {
     ScreenBase_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_60410);
-    Scene_Init((u8 *)arg0 + 0x50);
-    Camera_Create((u8 *)arg0 + 0x150);
-    __construct_array((u8 *)arg0 + 0x410, Scene_Init, Scene_Destroy, 0x100, 2);
-    __construct_array((u8 *)arg0 + 0x610, Camera_Create, Camera_Destroy, 0x2C0, 2);
-    Pane_Create((u8 *)arg0 + 0xB90);
-    __construct_array((u8 *)arg0 + 0xC70, Pane_Create, Pane_Destroy, 0xE0, 0xE);
-    Pane_Create((u8 *)arg0 + 0x18B0);
-    Pane_Create((u8 *)arg0 + 0x1990);
-    SlideGroup_Create((L5B898_Obj *)((u8 *)arg0 + 0x1A70));
-    Fader_Create((u8 *)arg0 + 0x1A8C);
-    *(s32 *)((u8 *)arg0 + 0x1AE4) = 5;
-    *(s32 *)((u8 *)arg0 + 0x1AE8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x1AEC) = 0;
-    __construct_array((u8 *)arg0 + 0x1AF0, Picture_Create, Picture_Destroy, 0x100, 0xE);
-    *(u8 *)((u8 *)arg0 + 0x2928) = 0;
-    *(s32 *)((u8 *)arg0 + 0x28F0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x28F4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x28F8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x28FC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2900) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2904) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2908) = 0;
-    *(s32 *)((u8 *)arg0 + 0x290C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2910) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2914) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2918) = 0;
-    *(s32 *)((u8 *)arg0 + 0x291C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2920) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2924) = 0;
+    Scene_Init(&((Screen *)arg0)->scene);
+    Camera_Create(&((Screen *)arg0)->camera);
+    __construct_array(((Screen *)arg0)->sideScenes, Scene_Init, Scene_Destroy, 0x100, 2);
+    __construct_array(((Screen *)arg0)->sideCameras, Camera_Create, Camera_Destroy, 0x2C0, 2);
+    Pane_Create(&((Screen *)arg0)->mainLayer);
+    __construct_array(((Screen *)arg0)->layers, Pane_Create, Pane_Destroy, 0xE0, 0xE);
+    Pane_Create(&((Screen *)arg0)->sheetLayer);
+    Pane_Create(&((Screen *)arg0)->overlayLayer);
+    SlideGroup_Create((L5B898_Obj *)&((Screen *)arg0)->slides);
+    Fader_Create(&((Screen *)arg0)->fader);
+    ((Screen *)arg0)->nextScene = 5;
+    ((Screen *)arg0)->nextSceneMode = 0;
+    ((Screen *)arg0)->moveStep = 0;
+    __construct_array(((Screen *)arg0)->layerPictures, Picture_Create, Picture_Destroy, 0x100, 0xE);
+    ((Screen *)arg0)->built = 0;
+    ((Screen *)arg0)->layerBuilders[0] = 0;
+    ((Screen *)arg0)->layerBuilders[1] = 0;
+    ((Screen *)arg0)->layerBuilders[2] = 0;
+    ((Screen *)arg0)->layerBuilders[3] = 0;
+    ((Screen *)arg0)->layerBuilders[4] = 0;
+    ((Screen *)arg0)->layerBuilders[5] = 0;
+    ((Screen *)arg0)->layerBuilders[6] = 0;
+    ((Screen *)arg0)->layerBuilders[7] = 0;
+    ((Screen *)arg0)->layerBuilders[8] = 0;
+    ((Screen *)arg0)->layerBuilders[9] = 0;
+    ((Screen *)arg0)->layerBuilders[10] = 0;
+    ((Screen *)arg0)->layerBuilders[11] = 0;
+    ((Screen *)arg0)->layerBuilders[12] = 0;
+    ((Screen *)arg0)->layerBuilders[13] = 0;
     return arg0;
 }
 
@@ -291,23 +297,23 @@ extern "C" void *Screen_Destroy(u8 *arg0, s32 arg1) {
     if (arg0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_60410);
         for (i = 0, off = 0; i < 14; i++, off += 4) {
-            register VObj231348 *obj = *(VObj231348 **)(arg0 + off + 0x28F0);
+            register VObj231348 *obj = *(VObj231348 **)(arg0 + off + OFFSET_OF(Screen, layerBuilders));
             if (obj != 0) {
                 delete obj;
-                *(s32 *)(arg0 + (u32)off + 0x28F0) = 0;
+                *(s32 *)(arg0 + (u32)off + OFFSET_OF(Screen, layerBuilders)) = 0;
             }
         }
-        __destroy_arr(arg0 + 0x1AF0, (void *)Picture_Destroy, 0x100, 0xE);
-        Fader_Destroy(arg0 + 0x1A8C, -1);
-        SlideGroup_Destroy(arg0 + 0x1A70, -1);
-        Pane_Destroy(arg0 + 0x1990, -1);
-        Pane_Destroy(arg0 + 0x18B0, -1);
-        __destroy_arr(arg0 + 0xC70, (void *)Pane_Destroy, 0xE0, 0xE);
-        Pane_Destroy(arg0 + 0xB90, -1);
-        __destroy_arr(arg0 + 0x610, (void *)Camera_Destroy, 0x2C0, 2);
-        __destroy_arr(arg0 + 0x410, (void *)Scene_Destroy, 0x100, 2);
-        Camera_Destroy(arg0 + 0x150, -1);
-        Scene_Destroy(arg0 + 0x50, -1);
+        __destroy_arr(((Screen *)arg0)->layerPictures, (void *)Picture_Destroy, 0x100, 0xE);
+        Fader_Destroy(&((Screen *)arg0)->fader, -1);
+        SlideGroup_Destroy(&((Screen *)arg0)->slides, -1);
+        Pane_Destroy(&((Screen *)arg0)->overlayLayer, -1);
+        Pane_Destroy(&((Screen *)arg0)->sheetLayer, -1);
+        __destroy_arr(((Screen *)arg0)->layers, (void *)Pane_Destroy, 0xE0, 0xE);
+        Pane_Destroy(&((Screen *)arg0)->mainLayer, -1);
+        __destroy_arr(((Screen *)arg0)->sideCameras, (void *)Camera_Destroy, 0x2C0, 2);
+        __destroy_arr(((Screen *)arg0)->sideScenes, (void *)Scene_Destroy, 0x100, 2);
+        Camera_Destroy(&((Screen *)arg0)->camera, -1);
+        Scene_Destroy(&((Screen *)arg0)->scene, -1);
         ScreenBase_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -324,7 +330,7 @@ void fn_1_2301C8(void) {
 
 /* Takes a screen out of the picture and frees its groups. */
 void Screen_Release(u8 *arg0) {
-    Screen_DetachNode(arg0 + 0x50);
+    Screen_DetachNode(&((Screen *)arg0)->scene);
     ScreenBase_Release(arg0);
 }
 
@@ -361,29 +367,29 @@ extern "C" void Screen_Build(u8 *arg0) {
     u8 *icon;
     s32 i;
 
-    Screen_AttachNode(arg0 + 0x410, GameRoot_GetScreenLayer());
-    Screen_AttachNode(arg0 + 0x610, arg0 + 0x410);
-    Screen_AttachNode(arg0 + 0x50, GameRoot_GetScreenLayer());
-    Screen_AttachNode(arg0 + 0x150, arg0 + 0x50);
-    Camera_SetLookAt(arg0 + 0x150, Math_SetVec4(pos, s_1B7B8[0], s_1B7B8[0], s_1B7BC[0]),
+    Screen_AttachNode(((Screen *)arg0)->sideScenes, GameRoot_GetScreenLayer());
+    Screen_AttachNode(((Screen *)arg0)->sideCameras, ((Screen *)arg0)->sideScenes);
+    Screen_AttachNode(&((Screen *)arg0)->scene, GameRoot_GetScreenLayer());
+    Screen_AttachNode(&((Screen *)arg0)->camera, &((Screen *)arg0)->scene);
+    Camera_SetLookAt(&((Screen *)arg0)->camera, Math_SetVec4(pos, s_1B7B8[0], s_1B7B8[0], s_1B7BC[0]),
                 Math_SetVec4(at, s_1B7B8[0], s_1B7B8[0], s_1B7C0[0]),
                 Math_SetVec4(up, s_1B7B8[0], s_1B7C4[0], s_1B7B8[0]));
-    Camera_SetFov(arg0 + 0x150, s_1B7C8[0]);
-    Screen_AttachNode(arg0 + 0x510, GameRoot_GetScreenLayer());
-    Screen_AttachNode(arg0 + 0x8D0, arg0 + 0x510);
-    Screen_AttachNode(arg0 + 0xB90, arg0 + 0x50);
-    ((VObj22FCAC *)(arg0 + 0xB90))->vf10(0);
-    icon = arg0 + 0xC70;
+    Camera_SetFov(&((Screen *)arg0)->camera, s_1B7C8[0]);
+    Screen_AttachNode(&((Screen *)arg0)->sideScenes[1], GameRoot_GetScreenLayer());
+    Screen_AttachNode(&((Screen *)arg0)->sideCameras[1], &((Screen *)arg0)->sideScenes[1]);
+    Screen_AttachNode(&((Screen *)arg0)->mainLayer, &((Screen *)arg0)->scene);
+    ((VObj22FCAC *)(arg0 + OFFSET_OF(Screen, mainLayer)))->vf10(0);
+    icon = (u8 *)((Screen *)arg0)->layers;
     item = icon;
     for (i = 0; i < 14; i++) {
-        Screen_AttachNode(item, arg0 + 0xB90);
+        Screen_AttachNode(item, &((Screen *)arg0)->mainLayer);
         item += 0xE0;
     }
-    Screen_AttachNode(arg0 + 0x18B0, arg0 + 0x50);
-    ((VObj22FCAC *)(arg0 + 0x18B0))->vf10(0);
-    Screen_AttachNode(arg0 + 0x1990, GameRoot_GetScreenLayer());
-    ((VObj22FCAC *)(arg0 + 0x1990))->vf10(0);
-    item = arg0 + 0x1AF0;
+    Screen_AttachNode(&((Screen *)arg0)->sheetLayer, &((Screen *)arg0)->scene);
+    ((VObj22FCAC *)(arg0 + OFFSET_OF(Screen, sheetLayer)))->vf10(0);
+    Screen_AttachNode(&((Screen *)arg0)->overlayLayer, GameRoot_GetScreenLayer());
+    ((VObj22FCAC *)(arg0 + OFFSET_OF(Screen, overlayLayer)))->vf10(0);
+    item = (u8 *)((Screen *)arg0)->layerPictures;
     for (i = 0; i < 14; i++) {
         Screen_AttachNode(item, icon);
         Pane_SetRoot(item, 0);
@@ -391,7 +397,7 @@ extern "C" void Screen_Build(u8 *arg0) {
         icon += 0xE0;
         item += 0x100;
     }
-    arg0[0x2928] = 1;
+    ((Screen *)arg0)->built = 1;
     Screen_SetState(arg0, 5);
 }
 #pragma cplusplus reset
@@ -443,23 +449,23 @@ extern "C" void Screen_StartSlideIn(u8 *arg0) {
     };
     s32 i;
 
-    SlideGroup_Clear(arg0 + 0x1A70);
-    ((Panel *)(arg0 + 0x1A8C))->vf24();
+    SlideGroup_Clear(&((Screen *)arg0)->slides);
+    ((Panel *)(arg0 + OFFSET_OF(Screen, fader)))->vf24();
     for (i = 0; i < 14; i++) {
-        u8 *item = arg0 + 0xC70 + i * 0xE0;
+        u8 *item = arg0 + OFFSET_OF(Screen, layers) + i * 0xE0;
         const PanelSlot1B748 *slot = &s_1B748[i];
         if (fn_1_230680((int *)slot) == 0) {
             if (fn_1_1310C(arg0) == 14) {
                 Pane_SetPosXY(item, s_1B7B8[0], s_1B7B8[0]);
             }
-            SlideGroup_Add(arg0 + 0x1A70, item);
-            SlideGroup_Start(arg0 + 0x1A70, item, 1, Screen_GetSlideEdge((s32 *)slot), 0, 5);
+            SlideGroup_Add(arg0 + OFFSET_OF(Screen, slides), item);
+            SlideGroup_Start(arg0 + OFFSET_OF(Screen, slides), item, 1, Screen_GetSlideEdge((s32 *)slot), 0, 5);
         } else if (fn_1_230680((int *)slot) == 1) {
-            ((Panel *)(arg0 + 0x1A8C))->vf18(item);
+            ((Panel *)(arg0 + OFFSET_OF(Screen, fader)))->vf18(item);
         }
     }
     ((Self *)arg0)->vf94();
-    ((Panel *)(arg0 + 0x1A8C))->vf10(5, s_1B7B8[0], s_1B7C4[0]);
+    ((Panel *)(arg0 + OFFSET_OF(Screen, fader)))->vf10(5, s_1B7B8[0], s_1B7C4[0]);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -494,20 +500,20 @@ extern "C" void Screen_StartSlideOut(void *self) {
     u8 *arg0 = (u8 *)self;
     s32 i;
 
-    SlideGroup_Clear(arg0 + 0x1A70);
-    ((Panel *)(arg0 + 0x1A8C))->vf24();
+    SlideGroup_Clear(&((Screen *)arg0)->slides);
+    ((Panel *)(arg0 + OFFSET_OF(Screen, fader)))->vf24();
     for (i = 0; i < 14; i++) {
-        u8 *item = arg0 + 0xC70 + i * 0xE0;
+        u8 *item = (u8 *)&((Screen *)arg0)->layers[i];
         const PanelSlot1B748 *slot = &s_1B748[i];
         if (fn_1_230680((int *)slot) == 0) {
-            SlideGroup_Add(arg0 + 0x1A70, item);
-            SlideGroup_Start(arg0 + 0x1A70, item, 2, Screen_GetSlideEdge((s32 *)slot), 0, 5);
+            SlideGroup_Add(arg0 + OFFSET_OF(Screen, slides), item);
+            SlideGroup_Start(arg0 + OFFSET_OF(Screen, slides), item, 2, Screen_GetSlideEdge((s32 *)slot), 0, 5);
         } else if (fn_1_230680((int *)slot) == 1) {
-            ((Panel *)(arg0 + 0x1A8C))->vf18(item);
+            ((Panel *)(arg0 + OFFSET_OF(Screen, fader)))->vf18(item);
         }
     }
     ((Self *)self)->vfB0();
-    ((Panel *)(arg0 + 0x1A8C))->vf10(5, s_1B7C4[0], s_1B7B8[0]);
+    ((Panel *)(arg0 + OFFSET_OF(Screen, fader)))->vf10(5, s_1B7C4[0], s_1B7B8[0]);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -534,30 +540,30 @@ extern "C" s32 Screen_RunEnter(void *self) {
     u8 *arg0 = (u8 *)self;
     Self *obj = (Self *)self;
 
-    switch (*(s32 *)(arg0 + 0x1AEC)) {
+    switch (((Screen *)arg0)->moveStep) {
     case 0:
         if (fn_1_1310C(arg0) == 5) {
             obj->vf84();
         }
         obj->vf90();
         if (fn_1_1310C(arg0) == 5) {
-            ((Panel *)(arg0 + 0xB90))->vf10(1);
+            ((Panel *)(arg0 + OFFSET_OF(Screen, mainLayer)))->vf10(1);
         }
-        *(s32 *)(arg0 + 0x1AEC) = 1;
+        ((Screen *)arg0)->moveStep = 1;
         break;
     case 1:
         obj->vf88();
-        SlideGroup_Update((s32)(arg0 + 0x1A70));
-        ((Panel *)(arg0 + 0x1A8C))->vf1C();
+        SlideGroup_Update((s32)&((Screen *)arg0)->slides);
+        ((Panel *)(arg0 + OFFSET_OF(Screen, fader)))->vf1C();
         if (obj->vf9C() != 0) {
-            *(s32 *)(arg0 + 0x1AEC) = 2;
+            ((Screen *)arg0)->moveStep = 2;
         }
         break;
     case 2:
-        SlideGroup_Clear(arg0 + 0x1A70);
-        ((Panel *)(arg0 + 0x1A8C))->vf24();
+        SlideGroup_Clear(&((Screen *)arg0)->slides);
+        ((Panel *)(arg0 + OFFSET_OF(Screen, fader)))->vf24();
         obj->vf8C();
-        *(s32 *)(arg0 + 0x1AEC) = 0;
+        ((Screen *)arg0)->moveStep = 0;
         return 1;
     }
     return 0;
@@ -571,7 +577,7 @@ void Scene_RequestNoHistory(void *, s32);
 #pragma cplusplus on
 /* Tells whether the layers of a screen have finished coming in. */
 extern "C" s32 Screen_IsEnterOver(u8 *arg0) {
-    if (SlideGroup_IsOver(arg0 + 0x1A70) && ((VObj2308E4 *)(arg0 + 0x1A8C))->vf28() == 0) {
+    if (SlideGroup_IsOver(&((Screen *)arg0)->slides) && ((VObj2308E4 *)(arg0 + OFFSET_OF(Screen, fader)))->vf28() == 0) {
         return 1;
     }
     return 0;
@@ -602,29 +608,29 @@ extern "C" s32 Screen_RunLeave(void *self) {
     u8 *arg0 = (u8 *)self;
     Self *obj = (Self *)self;
 
-    switch (*(s32 *)(arg0 + 0x1AEC)) {
+    switch (((Screen *)arg0)->moveStep) {
     case 0:
         if (fn_1_1310C(arg0) == 7) {
             obj->vfA0();
         }
         obj->vfAC();
-        *(s32 *)(arg0 + 0x1AEC) = 1;
+        ((Screen *)arg0)->moveStep = 1;
         break;
     case 1:
         obj->vfA4();
-        SlideGroup_Update((s32)(arg0 + 0x1A70));
-        ((Panel *)(arg0 + 0x1A8C))->vf1C();
+        SlideGroup_Update((s32)&((Screen *)arg0)->slides);
+        ((Panel *)(arg0 + OFFSET_OF(Screen, fader)))->vf1C();
         if (obj->vfB4() != 0) {
             if (fn_1_1310C(arg0) == 7) {
                 obj->vfA8();
             }
-            *(s32 *)(arg0 + 0x1AEC) = 2;
+            ((Screen *)arg0)->moveStep = 2;
         }
         break;
     case 2:
-        SlideGroup_Clear(arg0 + 0x1A70);
-        ((Panel *)(arg0 + 0x1A8C))->vf24();
-        *(s32 *)(arg0 + 0x1AEC) = 0;
+        SlideGroup_Clear(&((Screen *)arg0)->slides);
+        ((Panel *)(arg0 + OFFSET_OF(Screen, fader)))->vf24();
+        ((Screen *)arg0)->moveStep = 0;
         return 1;
     }
     return 0;
@@ -633,7 +639,7 @@ extern "C" s32 Screen_RunLeave(void *self) {
 
 /* Tells whether the layers of a screen have finished going out. */
 extern "C" s32 Screen_IsLeaveOver(u8 *arg0) {
-    if (SlideGroup_IsOver(arg0 + 0x1A70) && ((VObj2308E4 *)(arg0 + 0x1A8C))->vf28() == 0) {
+    if (SlideGroup_IsOver(&((Screen *)arg0)->slides) && ((VObj2308E4 *)(arg0 + OFFSET_OF(Screen, fader)))->vf28() == 0) {
         return 1;
     }
     return 0;
@@ -649,21 +655,21 @@ extern "C" int Screen_GoBack(void *arg0) {
 #pragma cplusplus reset
 /* Sets which scene opens when the present screen leaves. */
 void Screen_SetNextScene(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x1AE4) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x1AE8) = arg2;
+    ((Screen *)arg0)->nextScene = arg1;
+    ((Screen *)arg0)->nextSceneMode = arg2;
 }
 
 #pragma cplusplus on
 /* Asks for the scene chosen once the screen has finished leaving. */
 extern "C" void Screen_GoToNextScene(VObj230B18 *arg0) {
     s32 v;
-    if (M2C_FIELD(arg0, s32 *, 0x1AE8) == 0) {
+    if (((Screen *)arg0)->nextSceneMode == 0) {
         v = arg0->vfC4();
         Scene_RequestChange(Scene_GetManager(), v);
-    } else if (M2C_FIELD(arg0, s32 *, 0x1AE8) == 1) {
+    } else if (((Screen *)arg0)->nextSceneMode == 1) {
         v = arg0->vfC4();
         Scene_RequestReplace(Scene_GetManager(), v);
-    } else if (M2C_FIELD(arg0, s32 *, 0x1AE8) == 2) {
+    } else if (((Screen *)arg0)->nextSceneMode == 2) {
         v = arg0->vfC4();
         Scene_RequestNoHistory(Scene_GetManager(), v);
     }
@@ -671,16 +677,16 @@ extern "C" void Screen_GoToNextScene(VObj230B18 *arg0) {
 #pragma cplusplus reset
 /* Asks for another scene that takes the place of the present one in the history. */
 void Scene_RequestReplace(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x404) = arg1;
-    M2C_FIELD(arg0, u8 *, 0x410) = 1;
-    M2C_FIELD(arg0, u8 *, 0x412) = 1;
+    ((SceneManager *)arg0)->current = arg1;
+    ((SceneManager *)arg0)->changing = 1;
+    ((SceneManager *)arg0)->replacesHistory = 1;
 }
 
 /* Asks for another scene without writing it in the history. */
 void Scene_RequestNoHistory(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x404) = arg1;
-    M2C_FIELD(arg0, u8 *, 0x410) = 1;
-    M2C_FIELD(arg0, u8 *, 0x413) = 1;
+    ((SceneManager *)arg0)->current = arg1;
+    ((SceneManager *)arg0)->changing = 1;
+    ((SceneManager *)arg0)->skipsHistory = 1;
 }
 
 #pragma cplusplus on
@@ -699,20 +705,20 @@ extern "C" void Screen_UpdateSheet(VObj230B18 *arg0) {
 /* Puts the dark layer of the player's sheet over a screen. */
 extern "C" void Screen_ShowSheetLayer(u8 *arg0) {
     ScreenBase_ShowSheetLayer();
-    ((VObj231058 *)(arg0 + 0xB90))->vf10(0);
-    ((VObj231058 *)(arg0 + 0x18B0))->vf10(1);
+    ((VObj231058 *)(arg0 + OFFSET_OF(Screen, mainLayer)))->vf10(0);
+    ((VObj231058 *)(arg0 + OFFSET_OF(Screen, sheetLayer)))->vf10(1);
 }
 
 /* Takes the layer of the player's sheet off a screen. */
 extern "C" void Screen_HideSheetLayer(u8 *arg0) {
     ScreenBase_HideSheetLayer();
-    ((VObj231058 *)(arg0 + 0x18B0))->vf10(0);
+    ((VObj231058 *)(arg0 + OFFSET_OF(Screen, sheetLayer)))->vf10(0);
 }
 
 /* Shows again the layers of a screen that the player's sheet had covered. */
 extern "C" void Screen_ShowMainLayers(u8 *arg0) {
     ScreenBase_ShowMainLayers();
-    ((VObj231058 *)(arg0 + 0xB90))->vf10(1);
+    ((VObj231058 *)(arg0 + OFFSET_OF(Screen, mainLayer)))->vf10(1);
 }
 
 #pragma cplusplus reset
@@ -774,20 +780,20 @@ void Screen_AddPictureAt(void *arg0, s32 file, s32 offset, s32 arg3, f32 farg0, 
 
 /* Gives the list of fixed pictures of a layer, creating it if needed. */
 void *Screen_GetPictureList(void *arg0, s32 arg1) {
-    if (M2C_FIELD((u8 *)arg0 + arg1 * 4, void **, 0x28F0) == 0) {
-        M2C_FIELD((u8 *)arg0 + arg1 * 4, void **, 0x28F0) = SurfBuilder_Create(0x40);
+    if (((Screen *)arg0)->layerBuilders[arg1] == 0) {
+        ((Screen *)arg0)->layerBuilders[arg1] = SurfBuilder_Create(0x40);
     }
-    return M2C_FIELD((u8 *)arg0 + arg1 * 4, void **, 0x28F0);
+    return ((Screen *)arg0)->layerBuilders[arg1];
 }
 
 #pragma cplusplus on
 /* Joins the fixed pictures of each layer of a screen in one drawing. */
 extern "C" void Screen_CompilePictures(void *arg0) {
     u8 *base = (u8 *)arg0;
-    u8 *p = base + 0x1af0;
+    u8 *p = base + OFFSET_OF(Screen, layerPictures);
     s32 i;
     for (i = 0; i < 14; i++) {
-        void *q = *(void **)(base + 0x28f0);
+        void *q = *(void **)(base + OFFSET_OF(Screen, layerBuilders));
         if (q != 0) {
             Picture_SetData(p, SurfBuilder_Build(q, 1));
             Pane_SetRoot(p, 0);
@@ -827,16 +833,16 @@ void SlidePieces_InitLink(void *);
 /* Makes the end mark of that list point at itself. */
 void *SlidePieces_CreateEnd(void *arg0) {
     SlidePieces_InitLink(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_604F8);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((PointerLink *)arg0)->vtbl = ((unsigned char *)lbl_1_data_604F8);
+    *(void * *)&((PointerLink *)arg0)->next = arg0;
+    *(void * *)&((PointerLink *)arg0)->prev = arg0;
     return arg0;
 }
 
 #pragma dont_inline on
 /* Base step of a link of that list. */
 void SlidePieces_InitLink(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_60510);
+    ((PointerLink *)arg0)->vtbl = ((u8 *)lbl_1_data_60510);
 }
 #pragma dont_inline reset
 
@@ -858,11 +864,11 @@ void fn_1_23126C(void *arg0) {
 /* Puts away the list of a group of sliding pieces. */
 void *SlidePieces_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u32 *)lbl_1_data_604EC);
+        ((SlidePieces *)arg0)->vtbl = ((u32 *)lbl_1_data_604EC);
         SlidePieces_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        SlidePieces_DestroyEnd((char *)arg0 + 4, -1);
+        ((SlidePieces *)arg0)->unk8 = 0;
+        ((SlidePieces *)arg0)->unkC = 0;
+        SlidePieces_DestroyEnd(&((SlidePieces *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -900,12 +906,12 @@ extern "C" void SlidePieces_RemoveLast(void *arg0) {
 #pragma cplusplus reset
 
 void fn_1_2313D4(int *, int);
-void fn_1_2313CC(void *arg0, void *arg1) { fn_1_2313D4((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+void fn_1_2313CC(void *arg0, void *arg1) { fn_1_2313D4((int *)arg0, (int)((SlidePieces *)arg1)->unkC); }
 
 void fn_1_2313D4(int* arg0, int arg1) { *arg0 = arg1; }
 
 #pragma dont_inline on
-void fn_1_2313DC(void *arg0, void *arg1) { fn_1_2313D4((int *)arg0, (int)((char *)arg1 + 4)); }
+void fn_1_2313DC(void *arg0, void *arg1) { fn_1_2313D4((int *)arg0, (int)&((SlidePieces *)arg1)->unk4); }
 #pragma dont_inline reset
 /* Tells whether two places of that list are not the same. */
 int SlidePieces_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
@@ -915,9 +921,9 @@ void *SlidePieces_Destroy(void *, int);
 /* Puts away a group of sliding pieces. */
 void *SlideGroup_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_604E0);
+        ((SlideGroup *)arg0)->vtbl = ((u8 *)lbl_1_data_604E0);
         SlideGroup_Clear(arg0);
-        SlidePieces_Destroy((char *)arg0 + 4, -1);
+        SlidePieces_Destroy(&((SlideGroup *)arg0)->pieces, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -929,8 +935,8 @@ void SlideGroup_Update(s32 self) {
     s32 iterator, begin, previous, end;
     if (SlideGroup_IsOver((void *)self) == 0) {
         SlidePieces_ClearPlace(&iterator);
-        for (fn_1_2313CC(&begin, (void *)(self + 4)), SlidePieces_SetPlace(&iterator, &begin);
-             fn_1_2313DC(&end, (void *)(self + 4)), SlidePieces_AreDifferent(&iterator, &end);
+        for (fn_1_2313CC(&begin, (void *)(self + OFFSET_OF(SlideGroup, pieces))), SlidePieces_SetPlace(&iterator, &begin);
+             fn_1_2313DC(&end, (void *)(self + OFFSET_OF(SlideGroup, pieces))), SlidePieces_AreDifferent(&iterator, &end);
              SlidePieces_MoveNext(&previous, &iterator, 0)) {
             SlideGroup_MovePiece((void *)self, *SlidePieces_GetEntry(&iterator));
         }
@@ -997,11 +1003,11 @@ void SlideGroup_AddWithBox(void *arg0, void *arg1, void *arg2) {
         obj = tmp;
         SlideGroup_InitPiece(obj);
         *(void **)obj = arg1;
-        *(int *)(obj + 0x30) = 0;
-        Math_CopyVec4_F118(obj + 0x10, Pane_GetPos(arg1));
-        SlideGroup_CopyBox((struct Unk231790 *)(obj + 0x20), (struct Unk231790 *)arg2);
+        ((SlidePiece *)obj)->mode = 0;
+        Math_CopyVec4_F118(&((SlidePiece *)obj)->home, Pane_GetPos(arg1));
+        SlideGroup_CopyBox((struct Unk231790 *)&((SlidePiece *)obj)->box, (struct Unk231790 *)arg2);
         SlideGroup_FindClippedParts(obj);
-        SlidePieces_Add((u8 *)arg0 + 4, &obj);
+        SlidePieces_Add(&((SlideGroup *)arg0)->pieces, &obj);
     }
 }
 

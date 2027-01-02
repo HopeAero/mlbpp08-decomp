@@ -1,5 +1,6 @@
 /* SeasonIntroMovieMenu. Code from 0x65A5F8 to 0x65AAA4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -171,7 +172,8 @@ void SeasonIntroMovieMenu_New(void *arg0) {
 }
 
 typedef struct SeasonIntroMovieMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ u8 pad2BA8[0x8];
@@ -184,7 +186,7 @@ typedef struct SeasonIntroMovieMenu {
 #pragma dont_inline reset
 void *SeasonIntroMovieMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_159290);
+    ((SeasonIntroMovieMenu *)arg0)->vtable = ((u8 *)lbl_1_data_159290);
     ((SeasonIntroMovieMenu *)arg0)->unk2BA4 = -1;
     MovieView_Create(((SeasonIntroMovieMenu *)arg0)->obj2BB0);
     Scene_Init(((SeasonIntroMovieMenu *)arg0)->obj2C00);
@@ -237,10 +239,10 @@ void SeasonIntroMovieMenu_Build(u8 *arg0) {
     MenuScreen_Build(arg0);
     Movie_InitPlayer(((SeasonIntroMovieMenu *)arg0)->obj2FC0);
     Screen_AttachNode(((SeasonIntroMovieMenu *)arg0)->obj2C00, (void *)Screen_GetLayer(arg0, 0xD));
-    Screen_AttachNode(((SeasonIntroMovieMenu *)arg0)->obj2D00, arg0 + 0x2C00);
-    Camera_SetMode(arg0 + 0x2D00, 3);
-    Screen_AttachNode(((SeasonIntroMovieMenu *)arg0)->obj2BB0, arg0 + 0x2C00);
-    MovieView_SetMovie(arg0 + 0x2BB0, arg0 + 0x2FC0);
+    Screen_AttachNode(((SeasonIntroMovieMenu *)arg0)->obj2D00, arg0 + OFFSET_OF(SeasonIntroMovieMenu, obj2C00));
+    Camera_SetMode(arg0 + OFFSET_OF(SeasonIntroMovieMenu, obj2D00), 3);
+    Screen_AttachNode(((SeasonIntroMovieMenu *)arg0)->obj2BB0, arg0 + OFFSET_OF(SeasonIntroMovieMenu, obj2C00));
+    MovieView_SetMovie(arg0 + OFFSET_OF(SeasonIntroMovieMenu, obj2BB0), arg0 + OFFSET_OF(SeasonIntroMovieMenu, obj2FC0));
     SeasonIntroMovieMenu_SetStep(arg0, 0);
 }
 

@@ -16,6 +16,7 @@
 #include "game/mii/mii_teams.h"
 #include "game/stadium/stadium.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/match/game_state.h"
 
 /* Bench Players: 0x10 bytes. */
 typedef struct BenchPlayers {
@@ -163,13 +164,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
@@ -977,13 +978,13 @@ static inline s32 InBullpen314F98(void) {
     u8 player;
 
     plan = H314F98;
-    team = plan + *(u16 *)(plan + 6) * 0x17;
+    team = plan + ((GameState *)plan)->menuSide * 0x17;
     i = team[0x105];
     end = i + (team[0x111] + team[0x113]);
-    player = (&(((MatchState *)gMatch)->teams[1])[plan[0x28B] * 6])[8];
+    player = ((MatchTeam *)((MatchState *)gMatch)->teams[1])->rows[((GameState *)plan)->pitcherRow].player;
     found = 0;
     for (; i < end; i++) {
-        if (player == plan[i * 6 + 0x2BD]) {
+        if (player == ((GameState *)plan)->savedRows[i].player) {
             found = 1;
             break;
         }
@@ -1001,13 +1002,13 @@ static inline s32 ChangePitcher314F98(void) {
 
     q = ((MatchState *)gMatch)->teams[0];
     m = ((MatchTeam *)q)->current;
-    e = q + m * 6;
+    e = &((MatchTeam *)q)->rows[m - 2].unk5;
     v = e[8];
-    if (v != H314F98[0x2A2]) {
+    if (v != ((GameState *)H314F98)->savedBatter) {
         p = q + v * 0x2C;
         (*(u8 **)(p + 0x10C))[0x36] = 0xB;
         (*(u8 **)(p + 0x10C))[0x37] = 0xB;
-        Lineup_AddAppearance(*(u16 *)(H314F98 + 6), m, v);
+        Lineup_AddAppearance(((GameState *)H314F98)->menuSide, m, v);
         return 1;
     }
     return 0;
@@ -1043,7 +1044,7 @@ static inline u8 SlotOf3152F8(s32 off) {
     n = ((MatchState *)gMatch)->hasDesignatedHitter;
     n += 9;
     for (i = 0; i < n; i++) {
-        if (v == (((MatchState *)gMatch)->teams[0])[i * 6 + 8]) {
+        if (v == ((MatchTeam *)((MatchState *)gMatch)->teams[0])->rows[i].player) {
             found = i;
             break;
         }
@@ -1062,7 +1063,7 @@ static inline void MoveRunner3152F8(s32 off, s32 cur) {
         p[0xFD] = *(u8 *)(*(u8 **)(p + 0x104) + 0x70) == 1;
         (*(u8 **)(p + 0x10C))[0x36] = 0xC;
         (*(u8 **)(p + 0x10C))[0x37] = 0xC;
-        Lineup_AddAppearance(*(u16 *)(H3152F8 + 6), SlotOf3152F8(off), v);
+        Lineup_AddAppearance(((GameState *)H3152F8)->menuSide, SlotOf3152F8(off), v);
     }
 }
 /* the three runners: first, second and third base */
@@ -1083,7 +1084,7 @@ static inline s32 InBullpen315554(u8 player, u8 *plan, u16 id) {
     i = team[0x105];
     end = i + (team[0x111] + team[0x113]);
     for (; i < end; i++) {
-        if (player == plan[i * 6 + 0x2BD]) {
+        if (player == ((GameState *)plan)->savedRows[i].player) {
             found = 1;
             break;
         }
@@ -1222,24 +1223,24 @@ extern void __destroy_new_array(void *, void *);
 void *BenchPlayers_Destroy(void *arg0, s32 arg1) {
     s32 i;
     if (arg0 != 0) {
-        if (*(void ***)arg0 != 0) {
+        if ((void **)((BenchPlayers *)arg0)->unk0 != 0) {
             for (i = 0; i < ((BenchPlayers *)arg0)->unk4; i++) {
                 struct ObjVt31F114 *q = (*(struct ObjVt31F114 ***)arg0)[i];
                 if (q != 0) {
                     if (q != 0) {
                         q->vf08(1);
                     }
-                    (*(void ***)arg0)[i] = 0;
+                    ((void **)((BenchPlayers *)arg0)->unk0)[i] = 0;
                 }
             }
         }
-        if (*(void ***)arg0 != 0) {
-            Memory_DeleteArray(*(void ***)arg0);
-            *(void ***)arg0 = 0;
+        if ((void **)((BenchPlayers *)arg0)->unk0 != 0) {
+            Memory_DeleteArray(((void **)((BenchPlayers *)arg0)->unk0));
+            *(void ***)&((BenchPlayers *)arg0)->unk0 = 0;
         }
-        if (*(void **)((u8 *)&((BenchPlayers *)arg0)->unk8) != 0) {
-            __destroy_new_array(*(void **)((u8 *)&((BenchPlayers *)arg0)->unk8), (void *)Player_Destroy);
-            *(void **)((u8 *)&((BenchPlayers *)arg0)->unk8) = 0;
+        if ((void *)((BenchPlayers *)arg0)->unk8 != 0) {
+            __destroy_new_array(((void *)((BenchPlayers *)arg0)->unk8), (void *)Player_Destroy);
+            *(void **)&((BenchPlayers *)arg0)->unk8 = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1322,7 +1323,7 @@ extern "C" void BenchPlayers_Build(EntrantList *self, u32 id, void *b, s32 c, s3
         n = 7;
     }
     side = 0;
-    if (*(u32 *)(gMatch + 0x19EF8) == id) {
+    if ((u32)((MatchState *)gMatch)->away == id) {
         side = 1;
     }
     seeds = Stadium_GetBenchSeats(((void *(*)(void))(u32)Ballpark_GetStadium)(), side);
@@ -1336,7 +1337,7 @@ extern "C" void BenchPlayers_Build(EntrantList *self, u32 id, void *b, s32 c, s3
     }
     self->total = self->count;
     side2 = 0;
-    if (*(u32 *)(gMatch + 0x19EFC) == id) {
+    if ((u32)((MatchState *)gMatch)->home == id) {
         side2 = 1;
     }
     {
@@ -1374,9 +1375,9 @@ extern "C" void BenchPlayers_Build(EntrantList *self, u32 id, void *b, s32 c, s3
 void BenchPlayers_SetSide(void *arg0, s32 arg1) {
     Vec2f317408 v = *(Vec2f317408 *)Stadium_GetDugoutSpot(Ballpark_GetStadium(), 0);
     if ((arg1 != 0 && v.x > 0.0f) || (arg1 == 0 && v.x < 0.0f)) {
-        BenchPlayers_SeatTeam(arg0, *(s32 *)(gMatch + 0x19EFC));
+        BenchPlayers_SeatTeam(arg0, ((s32)((MatchState *)gMatch)->home));
     } else {
-        BenchPlayers_SeatTeam(arg0, *(s32 *)(gMatch + 0x19EF8));
+        BenchPlayers_SeatTeam(arg0, ((s32)((MatchState *)gMatch)->away));
     }
 }
 extern void *MatchCrew_GetSecondUmpire(void *);
@@ -1439,11 +1440,11 @@ extern "C" void BenchPlayers_SeatFromReplay(EntrantList *self, s32 flag, Entrant
 
     v = *(Vec2f317408 *)Stadium_GetDugoutSpot(((void *(*)(void))(u32)Ballpark_GetStadium)(), 0);
     if ((flag && v.x > 0.0f) || (!flag && v.x < 0.0f)) {
-        id = *(u32 *)(gMatch + 0x19EFC);
+        id = (u32)((MatchState *)gMatch)->home;
         seeds = Stadium_GetBenchSeats(((void *(*)(void))(u32)Ballpark_GetStadium)(), 0);
         n = Stadium_GetBenchSeatCount(((void *(*)(void))(u32)Ballpark_GetStadium)(), 0);
     } else {
-        id = *(u32 *)(gMatch + 0x19EF8);
+        id = (u32)((MatchState *)gMatch)->away;
         seeds = Stadium_GetBenchSeats(((void *(*)(void))(u32)Ballpark_GetStadium)(), 1);
         n = Stadium_GetBenchSeatCount(((void *(*)(void))(u32)Ballpark_GetStadium)(), 1);
     }
@@ -1480,11 +1481,11 @@ extern "C" void BenchPlayers_SeatTeam(EntrantList *self, u32 id) {
     s32 j;
 
     side = 0;
-    if (*(u32 *)(gMatch + 0x19EF8) == id) {
+    if ((u32)((MatchState *)gMatch)->away == id) {
         side = 1;
     }
     side2 = 0;
-    if (*(u32 *)(gMatch + 0x19EFC) == id) {
+    if ((u32)((MatchState *)gMatch)->home == id) {
         side2 = 1;
     }
     seeds = Stadium_GetBenchSeats(((void *(*)(void))(u32)Ballpark_GetStadium)(), side);
@@ -1549,7 +1550,7 @@ extern "C" void BenchPlayers_SetVisible(u8 *arg0, s32 arg1) {
     s32 i;
     if (((BenchPlayers *)arg0)->unk0 != 0) {
         for (i = 0; i < ((BenchPlayers *)arg0)->unkC; i++) {
-            (*(V3186A8 ***)arg0)[i]->vf10(arg1);
+            ((V3186A8 **)((BenchPlayers *)arg0)->unk0)[i]->vf10(arg1);
         }
     }
 }

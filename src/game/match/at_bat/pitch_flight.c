@@ -23,6 +23,9 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/model/model_node.h"
 #include "game/ui/blinker.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
+#include "game/match/at_bat/at_bat_scene_data.h"
 
 #pragma cplusplus on
 inline void operator delete(void *p) { Memory_Delete(p); }
@@ -90,7 +93,7 @@ typedef void (P25E::*P25EFn)(int);
 /* 0 or 1 from the byte at ((u8 *)gMatch)+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
     s32 variant = gMatch->leftPitcher != 0;
-    if (gAtBat[0x375D8] == 1) {
+    if (((AtBatState *)gAtBat)->view == 1) {
         variant ^= 1;
     }
     return variant;
@@ -252,7 +255,7 @@ extern "C" void Pitch_CreateModels(Ball_263084 *self) {
     RenderState_SetDepthWrite(look, 0);
     RenderState_SetLighting(look, 0);
     RenderState_SetBlend(look, 1);
-    if (GAME_263084->mode == 1) {
+    if (((AtBatState *)GAME_263084)->view == 1) {
         parent = self->node;
     } else {
         parent = Ballpark_GetNode(Stadium_Get());
@@ -261,47 +264,47 @@ extern "C" void Pitch_CreateModels(Ball_263084 *self) {
     if (trail) {
         trail = fn_1_2359B4(trail, parent, self->node, look);
     }
-    self->trail = trail;
+    ((AtBatScene *)self)->strikeZone = trail;
     fn_1_235D00(trail);
     fn_1_235AB0(self->trail, Vec_Scale(Math_SetVec4(Temp_263084().v, 0.0f, 10.26739f, -10.909102f), 0.5139f));
     Pitch_RedrawStrikeZoneFrame((u8 *)self);
-    self->shadow2 = newModel_263084();
-    Screen_AttachNode(self->shadow2, self->node);
-    SceneObject_SetShape(self->shadow2, FILE_model_game, 0x40012500);
-    AtBatScene_PlaceModel(self, self->shadow2, 0.0f, 10.26739f, -10.909102f);
-    ModelNode_SetRenderState(self->shadow2, look);
-    self->flash = newModel_263084();
-    Screen_AttachNode(self->flash, self->node);
-    SceneObject_SetShape(self->flash, FILE_model_game, 0x40008560);
-    AtBatScene_ScaleModel(self, self->flash, 0.5139f);
-    ModelNode_SetRenderState(self->flash, look);
-    self->flash->show(0);
-    self->ring = newModel_263084();
-    Screen_AttachNode(self->ring, self->node);
-    SceneObject_SetShape(self->ring, FILE_model_game, 0x40008840);
-    ModelNode_SetRenderState(self->ring, look);
-    self->ring->show(0);
-    self->ring2 = newModel_263084();
-    Screen_AttachNode(self->ring2, self->node);
-    SceneObject_SetShape(self->ring2, FILE_model_game, 0x40007DC8);
-    ModelNode_SetRenderState(self->ring2, look);
-    self->ring2->show(0);
-    self->shadow = newModel_263084();
-    Screen_AttachNode(self->shadow, self->node);
-    SceneObject_SetShape(self->shadow, FILE_model_game, 0x4000EAC0);
-    Node_SetColor(self->shadow, Math_SetFourFloats(Temp_263084().v, 1.0f, 1.0f, 1.0f, 1.0f));
-    AtBatScene_PlaceModel(self, self->shadow, 0.0f, 10.26739f, -10.909102f);
-    ModelNode_SetRenderState(self->shadow, look);
-    self->smoke = newModel_263084();
-    Screen_AttachNode(self->smoke, self->node);
-    SceneObject_SetShape(self->smoke, FILE_model_game, 0x4000B400);
-    ModelNode_SetRenderState(self->smoke, look);
-    self->smoke->show(0);
-    self->wave = newModel_263084();
-    Screen_AttachNode(self->wave, self->node);
-    SceneObject_SetShape(self->wave, FILE_model_game, 0x4000BA70);
-    ModelNode_SetRenderState(self->wave, look);
-    self->wave->show(0);
+    *(Model_263084 **)&((AtBatScene *)self)->props[3] = newModel_263084();
+    Screen_AttachNode(((Model_263084 *)((AtBatScene *)self)->props[3]), self->node);
+    SceneObject_SetShape(((Model_263084 *)((AtBatScene *)self)->props[3]), FILE_model_game, 0x40012500);
+    AtBatScene_PlaceModel(self, ((Model_263084 *)((AtBatScene *)self)->props[3]), 0.0f, 10.26739f, -10.909102f);
+    ModelNode_SetRenderState(((Model_263084 *)((AtBatScene *)self)->props[3]), look);
+    *(Model_263084 **)&((AtBatScene *)self)->props[5] = newModel_263084();
+    Screen_AttachNode(((Model_263084 *)((AtBatScene *)self)->props[5]), self->node);
+    SceneObject_SetShape(((Model_263084 *)((AtBatScene *)self)->props[5]), FILE_model_game, 0x40008560);
+    AtBatScene_ScaleModel(self, ((Model_263084 *)((AtBatScene *)self)->props[5]), 0.5139f);
+    ModelNode_SetRenderState(((Model_263084 *)((AtBatScene *)self)->props[5]), look);
+    ((Model_263084 *)((AtBatScene *)self)->props[5])->show(0);
+    *(Model_263084 **)&((AtBatScene *)self)->props[6] = newModel_263084();
+    Screen_AttachNode(((Model_263084 *)((AtBatScene *)self)->props[6]), self->node);
+    SceneObject_SetShape(((Model_263084 *)((AtBatScene *)self)->props[6]), FILE_model_game, 0x40008840);
+    ModelNode_SetRenderState(((Model_263084 *)((AtBatScene *)self)->props[6]), look);
+    ((Model_263084 *)((AtBatScene *)self)->props[6])->show(0);
+    *(Model_263084 **)&((AtBatScene *)self)->props[7] = newModel_263084();
+    Screen_AttachNode(((Model_263084 *)((AtBatScene *)self)->props[7]), self->node);
+    SceneObject_SetShape(((Model_263084 *)((AtBatScene *)self)->props[7]), FILE_model_game, 0x40007DC8);
+    ModelNode_SetRenderState(((Model_263084 *)((AtBatScene *)self)->props[7]), look);
+    ((Model_263084 *)((AtBatScene *)self)->props[7])->show(0);
+    *(Model_263084 **)&((AtBatScene *)self)->props[2] = newModel_263084();
+    Screen_AttachNode(((Model_263084 *)((AtBatScene *)self)->props[2]), self->node);
+    SceneObject_SetShape(((Model_263084 *)((AtBatScene *)self)->props[2]), FILE_model_game, 0x4000EAC0);
+    Node_SetColor(((Model_263084 *)((AtBatScene *)self)->props[2]), Math_SetFourFloats(Temp_263084().v, 1.0f, 1.0f, 1.0f, 1.0f));
+    AtBatScene_PlaceModel(self, ((Model_263084 *)((AtBatScene *)self)->props[2]), 0.0f, 10.26739f, -10.909102f);
+    ModelNode_SetRenderState(((Model_263084 *)((AtBatScene *)self)->props[2]), look);
+    *(Model_263084 **)&((AtBatScene *)self)->props[9] = newModel_263084();
+    Screen_AttachNode(((Model_263084 *)((AtBatScene *)self)->props[9]), self->node);
+    SceneObject_SetShape(((Model_263084 *)((AtBatScene *)self)->props[9]), FILE_model_game, 0x4000B400);
+    ModelNode_SetRenderState(((Model_263084 *)((AtBatScene *)self)->props[9]), look);
+    ((Model_263084 *)((AtBatScene *)self)->props[9])->show(0);
+    *(Model_263084 **)&((AtBatScene *)self)->props[8] = newModel_263084();
+    Screen_AttachNode(((Model_263084 *)((AtBatScene *)self)->props[8]), self->node);
+    SceneObject_SetShape(((Model_263084 *)((AtBatScene *)self)->props[8]), FILE_model_game, 0x4000BA70);
+    ModelNode_SetRenderState(((Model_263084 *)((AtBatScene *)self)->props[8]), look);
+    ((Model_263084 *)((AtBatScene *)self)->props[8])->show(0);
     if (look) {
         ((Release_263084 *)look)->release();
     }
@@ -309,16 +312,16 @@ extern "C" void Pitch_CreateModels(Ball_263084 *self) {
     RenderState_SetLighting(ballLook, 0);
     RenderState_SetCulling(ballLook, 1);
     RenderState_SetBlend(ballLook, 1);
-    self->ball = newModel_263084();
-    Screen_AttachNode(self->ball, self->node);
-    SceneObject_SetShape(self->ball, FILE_model_game, 0x400095C0);
-    AtBatScene_PlaceModel(self, self->ball, 0.0f, 10.26739f, -10.909102f);
-    ModelNode_SetRenderState(self->ball, ballLook);
-    self->ball->show(0);
+    *(Model_263084 **)&((AtBatScene *)self)->props[4] = newModel_263084();
+    Screen_AttachNode(((Model_263084 *)((AtBatScene *)self)->props[4]), self->node);
+    SceneObject_SetShape(((Model_263084 *)((AtBatScene *)self)->props[4]), FILE_model_game, 0x400095C0);
+    AtBatScene_PlaceModel(self, ((Model_263084 *)((AtBatScene *)self)->props[4]), 0.0f, 10.26739f, -10.909102f);
+    ModelNode_SetRenderState(((Model_263084 *)((AtBatScene *)self)->props[4]), ballLook);
+    ((Model_263084 *)((AtBatScene *)self)->props[4])->show(0);
     if (ballLook) {
         ((Release_263084 *)ballLook)->release();
     }
-    if (!(SuccessMatch_IsPractice() || Match_IsPracticeMode()) || *(u16 *)(gGameState + 0x138) != 1) {
+    if (!(SuccessMatch_IsPractice() || Match_IsPracticeMode()) || ((GameState *)gGameState)->practiceKind != 1) {
         fn_1_235AF8(self->trail, 1);
     } else {
         fn_1_235AF8(self->trail, 0);
@@ -331,9 +334,9 @@ extern "C" void Pitch_CreateModels(Ball_263084 *self) {
 
 /* Shows the cursor of the batter. */
 extern "C" void Bat_ShowCursor(void *arg0) {
-    if (gAtBat[0x375D8] != 2 && gGameState[0x2B8] != 0) {
-        (*(VObj27E198 **)((u8 *)arg0 + 0xC8))->vf10(1);
-        (*(VObj27E198 **)((u8 *)arg0 + 0xCC))->vf10(1);
+    if (((AtBatState *)gAtBat)->view != 2 && ((GameState *)gGameState)->controllers[0] != 0) {
+        ((VObj27E198 *)((AtBatScene *)arg0)->props[2])->vf10(1);
+        ((VObj27E198 *)((AtBatScene *)arg0)->props[3])->vf10(1);
     }
 }
 #pragma cplusplus reset
@@ -347,14 +350,14 @@ public:
 };
 /* Hides the cursor of the batter. */
 extern "C" void Bat_HideCursor(u8 *self) {
-    ((V263638 *)*(void **)(self + 0xC8))->vf10(0);
-    ((V263638 *)*(void **)(self + 0xCC))->vf10(0);
+    ((V263638 *)((AtBatScene *)self)->props[2])->vf10(0);
+    ((V263638 *)((AtBatScene *)self)->props[3])->vf10(0);
 }
 #pragma cplusplus reset
 
 /* Draws the cursor of the batter again for a normal or a power swing. */
 void Bat_RefreshCursor(void *arg0) {
-    if (gAtBat[0x3767C] != 0) {
+    if (((AtBatState *)gAtBat)->powerSwing != 0) {
         Bat_SetPowerCursor(arg0);
     } else {
         Bat_SetContactCursor(arg0);
@@ -365,21 +368,21 @@ void Bat_RefreshCursor(void *arg0) {
 
 /* Gives the batter the cursor of a normal swing. */
 void Bat_SetContactCursor(void *arg0) {
-    SceneObject_SetShape(*(void **)((u8 *)arg0 + 0xC8), FILE_model_game, 0x4000EAC0);
-    Bat_SetCursorSize((u8 *)arg0, *(f32 *)(gAtBat + 0x37660) / 2.5f);
+    SceneObject_SetShape(((AtBatScene *)arg0)->props[2], FILE_model_game, 0x4000EAC0);
+    Bat_SetCursorSize((u8 *)arg0, ((AtBatState *)gAtBat)->reachShown / 2.5f);
 }
 
 /* Gives the batter the cursor of a power swing. */
 void Bat_SetPowerCursor(void *arg0) {
-    SceneObject_SetShape(*(void **)((u8 *)arg0 + 0xC8), FILE_model_game, 0x40010A20);
-    Bat_SetCursorSize((u8 *)arg0, *(f32 *)(gAtBat + 0x37664) / 2.5f);
+    SceneObject_SetShape(((AtBatScene *)arg0)->props[2], FILE_model_game, 0x40010A20);
+    Bat_SetCursorSize((u8 *)arg0, ((AtBatState *)gAtBat)->reachPower / 2.5f);
 }
 
 /* Changes the size of the batter's cursor. */
 void Bat_SetCursorSize(u8 *arg0, f32 arg1) {
-    AtBatScene_ScaleModel(arg0, *(void **)(arg0 + 0xC8), arg1);
-    *(f32 *)(*(u8 **)(arg0 + 0xC8) + 0x68) = 0.5f;
-    Node3D_SetChanged(*(void **)(arg0 + 0xC8), 1);
+    AtBatScene_ScaleModel(arg0, ((AtBatScene *)arg0)->props[2], arg1);
+    *(f32 *)((u8 *)((AtBatScene *)arg0)->props[2] + 0x68) = 0.5f;
+    Node3D_SetChanged(((AtBatScene *)arg0)->props[2], 1);
 }
 typedef struct Model_2637F8 { u8 pad0[0x40]; f32 pos[3]; u8 pad4C[4]; f32 rot[3]; } Model_2637F8;
 typedef struct Ball_2637F8 { u8 pad0[0xC8]; Model_2637F8 *shadow; Model_2637F8 *shadow2; } Ball_2637F8;
@@ -387,22 +390,22 @@ typedef struct Ball_2637F8 { u8 pad0[0xC8]; Model_2637F8 *shadow; Model_2637F8 *
 void Bat_PlaceCursor(u8 *arg0) {
     Ball_2637F8 *self = (Ball_2637F8 *)arg0;
     f32 angle;
-    self->shadow->pos[0] = 0.5139f * *(f32 *)(gAtBat + 0x37668);
-    self->shadow->pos[1] = 0.5139f * *(f32 *)(gAtBat + 0x3766C);
+    ((Model_2637F8 *)((AtBatScene *)self)->props[2])->pos[0] = 0.5139f * ((AtBatState *)gAtBat)->cursorX;
+    ((Model_2637F8 *)((AtBatScene *)self)->props[2])->pos[1] = 0.5139f * ((AtBatState *)gAtBat)->cursorY;
     if (gMatch->leftBatter != 0) {
-        angle = 180.0f - *(s16 *)(gAtBat + 0x37682);
+        angle = 180.0f - ((AtBatState *)gAtBat)->batAngle;
         if (angle > 180.0f) {
             angle -= 360.0f;
         }
     } else {
-        angle = *(s16 *)(gAtBat + 0x37682);
+        angle = ((AtBatState *)gAtBat)->batAngle;
     }
-    self->shadow->rot[2] = 3.1415927f * angle / 180.0f;
-    self->shadow2->pos[0] = self->shadow->pos[0];
-    self->shadow2->pos[1] = self->shadow->pos[1];
-    self->shadow2->rot[2] = self->shadow->rot[2];
-    Node3D_SetChanged(self->shadow, 1);
-    Node3D_SetChanged(self->shadow2, 1);
+    ((Model_2637F8 *)((AtBatScene *)self)->props[2])->rot[2] = 3.1415927f * angle / 180.0f;
+    ((Model_2637F8 *)((AtBatScene *)self)->props[3])->pos[0] = ((Model_2637F8 *)((AtBatScene *)self)->props[2])->pos[0];
+    ((Model_2637F8 *)((AtBatScene *)self)->props[3])->pos[1] = ((Model_2637F8 *)((AtBatScene *)self)->props[2])->pos[1];
+    ((Model_2637F8 *)((AtBatScene *)self)->props[3])->rot[2] = ((Model_2637F8 *)((AtBatScene *)self)->props[2])->rot[2];
+    Node3D_SetChanged(((Model_2637F8 *)((AtBatScene *)self)->props[2]), 1);
+    Node3D_SetChanged(((Model_2637F8 *)((AtBatScene *)self)->props[3]), 1);
 }
 
 /* Colours the batter's cursor by how well the ball was hit. */
@@ -413,7 +416,7 @@ void Bat_SetCursorColor(u8 *arg0, u8 arg1) {
     f32 d[4] __attribute__((aligned(16)));
     void *p;
     arg0[0x3E] = arg1;
-    p = *(void **)(arg0 + 0xC8);
+    p = ((AtBatScene *)arg0)->props[2];
     if (arg1 == 1) goto one;
     if (arg1 == 2) goto two;
     if (arg1 == 3) goto three;
@@ -434,8 +437,8 @@ struct Ball_263084;
 extern "C" void Pitch_MoveArrivalMark(Ball_263084 *);
 /* Makes the mark of where the pitch will arrive appear a few frames after the release, and moves it. */
 extern "C" void Pitch_UpdateArrivalMark(u8 *self) {
-    V263638 *obj = *(V263638 **)(self + 0xD0);
-    s32 n = *(s32 *)(gAtBat + 0x37648) - *(s32 *)(gAtBat + 0x37644);
+    V263638 *obj = (V263638 *)((AtBatScene *)self)->props[4];
+    s32 n = ((AtBatState *)gAtBat)->frameTotal - ((AtBatState *)gAtBat)->frame;
     n -= 5;
     if (Player_HasSameDeliveryTrait((void *)gMatch->fielder[0].who) != 0) {
         n -= 5;
@@ -463,11 +466,11 @@ extern "C" {
 #pragma cplusplus on
 /* Hides the arrival mark and the aim rings of the pitch. */
 extern "C" void Pitch_HideMarks(u8 *self) {
-    ((V263B48 *)*(void **)(self + 0xD0))->vf10(0);
-    ((V263B48 *)*(void **)(self + 0xD4))->vf10(0);
-    ((V263B48 *)*(void **)(self + 0xD8))->vf10(0);
-    ((V263B48 *)*(void **)(self + 0xDC))->vf10(0);
-    ((V263B48 *)*(void **)(self + 0xE0))->vf10(0);
+    ((V263B48 *)((AtBatScene *)self)->props[4])->vf10(0);
+    ((V263B48 *)((AtBatScene *)self)->props[5])->vf10(0);
+    ((V263B48 *)((AtBatScene *)self)->props[6])->vf10(0);
+    ((V263B48 *)((AtBatScene *)self)->props[7])->vf10(0);
+    ((V263B48 *)((AtBatScene *)self)->props[8])->vf10(0);
 }
 #pragma cplusplus reset
 }
@@ -477,29 +480,29 @@ extern "C" void Math_CopyQuat(f32 *__restrict arg0, f32 *__restrict arg1);
 /* turns the ball the way this pitch starts and chooses its model */
 extern "C" void Pitch_InitArrivalMark(Ball_263084 *self) {
     f32 axis[4] __attribute__((aligned(16)));
-    Model_263084 *ball = self->ball;
-    u32 pitch = GAME_263084->pitch;
+    Model_263084 *ball = (Model_263084 *)((AtBatScene *)self)->props[4];
+    u32 pitch = ((AtBatState *)GAME_263084)->pitchKind;
     const Spin_263084 *start;
     f32 x;
     f32 y;
     f32 z;
     f32 angle;
     if (pitch == 0x1C) {
-        pitch = Player_GetOwnPitchType(MATCH_263084->pitcher);
+        pitch = Player_GetOwnPitchType(((void *)((MatchState *)MATCH_263084)->fielder[0].who));
     }
     start = &gPitchSpins[pitch];
     x = start->axis[0];
     y = start->axis[1];
     z = start->axis[2];
     angle = start->angle;
-    if (MATCH_263084->leftHanded) {
+    if (((MatchState *)MATCH_263084)->leftPitcher) {
         x *= -1.0f;
         angle *= -1.0f;
     }
-    QuatObj_SetAxisAngle(&self->turn, Math_SetVec4(axis, x, y, z), angle);
-    Math_CopyQuat((f32 *)&self->turnBefore, (f32 *)&self->turn);
-    if (MATCH_263084->options->option->bigBall) {
-        if ((u32)(GAME_263084->mode - 1) <= 1) {
+    QuatObj_SetAxisAngle((Quat_263084 *)((AtBatScene *)self)->quatObj, Math_SetVec4(axis, x, y, z), angle);
+    Math_CopyQuat((f32 *)((AtBatScene *)self)->objA0, (f32 *)((AtBatScene *)self)->quatObj);
+    if (((MatchOptions *)((MatchTeam *)((MatchState *)MATCH_263084)->teams[1])->options)->unk16) {
+        if ((u32)(((AtBatState *)GAME_263084)->view - 1) <= 1) {
             SceneObject_SetShape(ball, FILE_model_game, 0x40007320);
             RenderState_SetCulling((void *)ModelNode_GetRenderState(ball), 0);
             AtBatScene_ScaleModel(self, ball, 1.15f);
@@ -556,11 +559,11 @@ extern "C" Product_263E24 QuatObj_Multiply(const void *, const void *);
 #pragma opt_dead_assignments off
 /* Puts the arrival mark where the pitch will reach the plate and spins it like the ball. */
 extern "C" void Pitch_MoveArrivalMark(Ball_263084 *self) {
-    Model_263084 *ball = self->ball;
-    AtBatScene_PlaceModel(self, ball, GAME_263084->place[0], GAME_263084->place[1], -10.755092f);
-    Option_263084 *option = MATCH_263084->options->option;
-    if (option->bigBall) {
-        if ((u32)(GAME_263084->mode - 1) <= 1) {
+    Model_263084 *ball = (Model_263084 *)((AtBatScene *)self)->props[4];
+    AtBatScene_PlaceModel(self, ball, ((AtBatState *)GAME_263084)->ballX, ((AtBatState *)GAME_263084)->ballY, -10.755092f);
+    Option_263084 *option = (Option_263084 *)((MatchTeam *)((MatchState *)MATCH_263084)->teams[1])->options;
+    if (((MatchOptions *)option)->unk16) {
+        if ((u32)(((AtBatState *)GAME_263084)->view - 1) <= 1) {
             if ((u32)Engine_GetFrameCount() & 2) {
                 SceneObject_SetShape(ball, FILE_model_game, 0x40007320);
             } else {
@@ -574,28 +577,28 @@ extern "C" void Pitch_MoveArrivalMark(Ball_263084 *self) {
             }
         }
     } else {
-        u32 pitch = GAME_263084->pitch;
+        u32 pitch = ((AtBatState *)GAME_263084)->pitchKind;
         const Spin_263084 *start;
         f32 x;
         f32 y;
         f32 z;
         f32 angle;
         if (pitch == 0x1C) {
-            pitch = Player_GetOwnPitchType(MATCH_263084->pitcher);
+            pitch = Player_GetOwnPitchType(((void *)((MatchState *)MATCH_263084)->fielder[0].who));
         }
         start = &gPitchSpins[pitch];
         x = start->spinAxis[0];
         y = start->spinAxis[1];
         z = start->spinAxis[2];
         angle = start->spin;
-        if (MATCH_263084->leftHanded) {
+        if (((MatchState *)MATCH_263084)->leftPitcher) {
             x *= -1.0f;
             angle *= -1.0f;
         }
         Turn_263E24 turn;
         Matrix_263E24 matrix;
         QuatObj_SetAxisAngle(&turn, Math_SetVec4(Temp_263084().v, x, y, z), angle);
-        Math_CopyQuat((f32 *)&self->turn, (f32 *)&QuatObj_Multiply(&turn, &self->turn));
+        Math_CopyQuat((f32 *)((AtBatScene *)self)->quatObj, (f32 *)&QuatObj_Multiply(&turn, &self->turn));
         QuatObj_GetMatrix(&matrix, &self->turn);
         Mtx_Translate(&matrix, ball->pos);
         Mtx_ScaleColumns(&matrix, (f32 *)((u8 *)ball + 0x60));
@@ -626,11 +629,11 @@ extern "C" void Node3D_SetRotationZ(void *, f32);
 /* draws the marks of the pitch: flash and ring, second ring, wave and smoke, each with its size and transparency */
 extern "C" void Pitch_UpdateAimRings(Ball_263084 *self) {
     Temp_263084 place;
-    Model_263084 *flash = self->flash;
-    Model_263084 *ring = self->ring;
-    Model_263084 *ring2 = self->ring2;
-    Model_263084 *wave = self->wave;
-    Model_263084 *smoke = self->smoke;
+    Model_263084 *flash = (Model_263084 *)((AtBatScene *)self)->props[5];
+    Model_263084 *ring = (Model_263084 *)((AtBatScene *)self)->props[6];
+    Model_263084 *ring2 = (Model_263084 *)((AtBatScene *)self)->props[7];
+    Model_263084 *wave = (Model_263084 *)((AtBatScene *)self)->props[8];
+    Model_263084 *smoke = (Model_263084 *)((AtBatScene *)self)->props[9];
     s32 visible = 0;
     f32 alphaRing2;
     f32 alphaWave;
@@ -642,25 +645,25 @@ extern "C" void Pitch_UpdateAimRings(Ball_263084 *self) {
     f32 alpha;
     f32 scale;
     f32 turn;
-    if (GAME_263084->mode != 2 && MATCH_263084->options->option->marks != 2) {
+    if (((AtBatState *)GAME_263084)->view != 2 && ((MatchOptions *)((MatchTeam *)((MatchState *)MATCH_263084)->teams[1])->options)->unk15 != 2) {
         visible = 1;
     }
-    if (gGameState[0x2B8] == 0) {
+    if (((GameState *)gGameState)->controllers[0] == 0) {
         visible = 0;
     }
     Math_SetVec4(place.v, 0.0f, 10.26739f, -10.755092f);
-    if (MATCH_263084->options->option->marks != 1) {
+    if (((MatchOptions *)((MatchTeam *)((MatchState *)MATCH_263084)->teams[1])->options)->unk15 != 1) {
         Math_CopyVec4_F118(place.v, GAME_263084->mark);
     }
     growWave = 1.0f;
     growSmoke = 1.0f;
     alpha = 1.0f;
-    size = 0.875f - 0.25f * GAME_263084->timing;
-    size2 = (3.0f + GAME_263084->u376FC) * GAME_263084->u3770C;
+    size = 0.875f - 0.25f * ((AtBatState *)GAME_263084)->timing;
+    size2 = (3.0f + ((AtBatState *)GAME_263084)->unk376FC) * ((AtBatState *)GAME_263084)->unk3770C;
     size2 += size;
-    if (GAME_263084->fading) {
-        if (GAME_263084->frameOut < 6) {
-            alpha = (6 - GAME_263084->frameOut) / 6.0f;
+    if (((AtBatState *)GAME_263084)->fading) {
+        if (((AtBatState *)GAME_263084)->releaseFrameOut < 6) {
+            alpha = (6 - ((AtBatState *)GAME_263084)->releaseFrameOut) / 6.0f;
         } else {
             alpha = 0.0f;
         }
@@ -668,28 +671,28 @@ extern "C" void Pitch_UpdateAimRings(Ball_263084 *self) {
     alphaRing2 = alpha;
     alphaWave = alpha;
     alphaSmoke = alpha;
-    if (GAME_263084->waveOn) {
+    if (((AtBatState *)GAME_263084)->waveOn) {
         alphaRing2 = 1.0f;
-        alphaRing2 -= 0.25f * GAME_263084->frame;
+        alphaRing2 -= 0.25f * ((AtBatState *)GAME_263084)->releaseFrame;
         alphaRing2 = Math_ClampFloat(0.0f, alphaRing2, 1.0f);
         alphaWave = 1.8f;
-        alphaWave -= 0.2f * GAME_263084->frame;
+        alphaWave -= 0.2f * ((AtBatState *)GAME_263084)->releaseFrame;
         alphaWave = Math_ClampFloat(0.0f, alphaWave, 1.0f);
         alphaSmoke = 1.0f;
-        alphaSmoke -= 0.16666667f * GAME_263084->frame;
+        alphaSmoke -= 0.16666667f * ((AtBatState *)GAME_263084)->releaseFrame;
         alphaSmoke = Math_ClampFloat(0.0f, alphaSmoke, 1.0f);
         growWave = 1.0f;
         growSmoke = 1.0f;
-        growWave += 0.04 * GAME_263084->frame;
-        growSmoke += 0.3333333333333333 * GAME_263084->frame;
+        growWave += 0.04 * ((AtBatState *)GAME_263084)->releaseFrame;
+        growSmoke += 0.3333333333333333 * ((AtBatState *)GAME_263084)->releaseFrame;
     }
-    if ((u32)(GAME_263084->mode - 1) <= 1) {
+    if ((u32)(((AtBatState *)GAME_263084)->view - 1) <= 1) {
         scale = 1.15f;
     } else {
         scale = 0.85f;
     }
-    if (GAME_263084->ringOn) {
-        turn = 6.2831855f * GAME_263084->timing;
+    if (((AtBatState *)GAME_263084)->ringOn) {
+        turn = 6.2831855f * ((AtBatState *)GAME_263084)->timing;
         while (turn > 3.1415927f) {
             turn -= 6.2831855f;
         }
@@ -707,7 +710,7 @@ extern "C" void Pitch_UpdateAimRings(Ball_263084 *self) {
         Node_SetAlpha(ring, 1.0f);
         ring->show(0);
     }
-    if (GAME_263084->ring2On) {
+    if (((AtBatState *)GAME_263084)->ring2On) {
         AtBatScene_PlaceModelAt(self, ring2, place.v);
         Node3D_SetUniformScale(ring2, size2 * (0.5139f * scale));
         Node_SetAlpha(ring2, alphaRing2);
@@ -716,13 +719,13 @@ extern "C" void Pitch_UpdateAimRings(Ball_263084 *self) {
         Node_SetAlpha(ring2, 1.0f);
         ring2->show(0);
     }
-    if (GAME_263084->waveOn) {
+    if (((AtBatState *)GAME_263084)->waveOn) {
         AtBatScene_PlaceModelAt(self, wave, place.v);
         Node3D_SetUniformScale(wave, 0.5139f * scale * (growWave * size2));
         Node_SetAlpha(wave, alphaWave);
         wave->show(visible);
-        if (-4.0f < GAME_263084->u37704 && GAME_263084->u37704 <= -0.0f) {
-            if (GAME_263084->u37704 > -1.0f) {
+        if (-4.0f < ((AtBatState *)GAME_263084)->unk37704 && ((AtBatState *)GAME_263084)->unk37704 <= -0.0f) {
+            if (((AtBatState *)GAME_263084)->unk37704 > -1.0f) {
                 Node_SetColor(smoke, Math_SetFourFloats(Temp_263084().v, 1.0f, 1.0f, 0.0f, 0.85f * alphaSmoke));
                 Node3D_SetUniformScale(smoke, 0.5139f * scale * (size + growSmoke));
             } else {
@@ -760,65 +763,65 @@ static inline s32 V38_264764(W264764 *self) { return self->v38(); }
 /* Shows, hides and places the box of the strike zone, turned towards the camera. */
 void Pitch_UpdateStrikeZone(u8 *self) {
     void Math_CopyMatrix(Blk30_264C *arg0, const Blk30_264C *arg1);
-    void *obj = Pitch_GetStrikeZoneFrame(P);
-    if (S[0x375D8] == 2) {
+    void *obj = Pitch_GetStrikeZoneFrame(((AtBatScene *)self)->strikeZone);
+    if (((AtBatState *)S)->view == 2) {
         V10_264764(obj, 0);
         STOP(0);
-    } else if ((s8)(*(u8 **)(*(u8 **)(G + 0x19EF4) + 0x890))[0x10] != 0) {
+    } else if ((s8)((MatchOptions *)((MatchTeam *)((MatchState *)G)->teams[1])->options)->unk10 != 0) {
         V10_264764(obj, 0);
-        if (P != 0) {
+        if (((AtBatScene *)self)->strikeZone != 0) {
             STOP(0);
         }
     } else {
-        switch ((s32)S[0x37650]) {
+        switch ((s32)((AtBatState *)S)->phase) {
         case 0:
             V10_264764(obj, 1);
             break;
         case 1:
             V10_264764(obj, 0);
-            if (P != 0) {
+            if (((AtBatScene *)self)->strikeZone != 0) {
                 STOP(0);
             }
             break;
         case 4:
-            if (S[0x3767A] != 2) {
+            if (((AtBatState *)S)->swingMarks != 2) {
                 V10_264764(obj, 1);
             }
             break;
         }
-        if (S[0x37734] != 0) {
+        if (((AtBatState *)S)->warmUp != 0) {
             V10_264764(obj, 1);
         } else if (SuccessMatch_IsPractice() || Match_IsPracticeMode() != 0) {
-            if (*(u16 *)(gGameState + 0x138) == 1) {
+            if (((GameState *)gGameState)->practiceKind == 1) {
                 V10_264764(obj, 1);
             }
         }
-        if (*(s32 *)(self + 0x78) != 0) {
+        if (((AtBatScene *)self)->unk78 != 0) {
             V10_264764(obj, 0);
-            if (P != 0) {
+            if (((AtBatScene *)self)->strikeZone != 0) {
                 STOP(0);
             }
-        } else if (Match_IsPracticeMode() != 0 && *(u16 *)(gGameState + 0x138) == 0) {
-            if (P != 0) {
+        } else if (Match_IsPracticeMode() != 0 && ((GameState *)gGameState)->practiceKind == 0) {
+            if (((AtBatScene *)self)->strikeZone != 0) {
                 STOP(1);
             }
-        } else if (S[0x37568] >= 5 && S[0x37568] <= 7) {
-            if (P != 0) {
+        } else if (((AtBatState *)S)->state >= 5 && ((AtBatState *)S)->state <= 7) {
+            if (((AtBatScene *)self)->strikeZone != 0) {
                 STOP(1);
             }
         }
     }
-    if (S[0x37734] == 0 && !SuccessMatch_IsPractice() && Match_IsPracticeMode() == 0 && *(u16 *)(gGameState + 0x138) != 1 && V38_264764(((void *(*)(u8 *))PlateGroup_GetBatter)(self + 0x1B10)) == 0) {
+    if (((AtBatState *)S)->warmUp == 0 && !SuccessMatch_IsPractice() && Match_IsPracticeMode() == 0 && ((GameState *)gGameState)->practiceKind != 1 && V38_264764(((void *(*)(u8 *))PlateGroup_GetBatter)(((AtBatScene *)self)->plateGroup)) == 0) {
         V10_264764(obj, 0);
     }
     {
         Blk30_264C blk;
         Math_CopyMatrix(&blk, (const Blk30_264C *)((void *(*)(void *))Node3D_GetLocalMatrix)(obj));
-        if ((S[0x375D8] != 1 && G[0x18] == 0) || (S[0x375D8] == 1 && G[0x18] != 0)) {
-            f32 *v = *(f32 **)(self + 0x170);
+        if ((((AtBatState *)S)->view != 1 && ((MatchState *)G)->leftBatter == 0) || (((AtBatState *)S)->view == 1 && ((MatchState *)G)->leftBatter != 0)) {
+            f32 *v = (f32 *)((AtBatScene *)self)->camera;
             ((void (*)(void *, f32, f32, f32))Mtx_MakeFromDir)(&blk, -(v[0x60 / 4] - v[0x40 / 4]), -(v[0x64 / 4] - v[0x44 / 4]), -(v[0x68 / 4] - v[0x48 / 4]));
         } else {
-            f32 *v = *(f32 **)(self + 0x170);
+            f32 *v = (f32 *)((AtBatScene *)self)->camera;
             ((void (*)(void *, f32, f32, f32))Mtx_MakeFromDir)(&blk, v[0x60 / 4] - v[0x40 / 4], v[0x64 / 4] - v[0x44 / 4], v[0x68 / 4] - v[0x48 / 4]);
         }
         ((void (*)(void *, void *))Mtx_GetRotation)(&blk, (u8 *)obj + 0x50);
@@ -826,8 +829,8 @@ void Pitch_UpdateStrikeZone(u8 *self) {
         Mtx_ScaleColumns(&blk, (f32 *)((u8 *)obj + 0x60));
         Node3D_SetChanged(obj, 0);
         Node3D_SetLocalMatrix(obj, &blk);
-        if (P != 0) {
-            ((void (*)(void *, Blk30_264C))fn_1_235B18)(P, blk);
+        if (((AtBatScene *)self)->strikeZone != 0) {
+            ((void (*)(void *, Blk30_264C))fn_1_235B18)(((AtBatScene *)self)->strikeZone, blk);
         }
     }
 }
@@ -852,7 +855,7 @@ void Math_CopyMatrix(Blk30_264C *arg0, const Blk30_264C *arg1) {
 
 /* Draws the border of the strike zone again for the current camera. */
 void Pitch_RedrawStrikeZoneFrame(u8 *arg0) {
-    void *p = *(void **)(arg0 + 0x23EE8);
+    void *p = ((AtBatScene *)arg0)->strikeZone;
     if (p == NULL) {
         return;
     }

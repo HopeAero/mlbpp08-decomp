@@ -1,5 +1,9 @@
 /* TeamRoles, PageArrows and SeasonPulseEffect. Code from 0x53C9DC to 0x53FD44 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/timed_value_data.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
+#include "game/season/ui/season_animated_picture_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
@@ -381,7 +385,8 @@ public:
 #pragma cplusplus reset
 
 typedef struct SeasonPulseEffect {
-    /* 0000 */ u8 pad0[0x108];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x104];
     /* 0108 */ s32 unk108;
 } SeasonPulseEffect;
 extern void *lbl_1_data_145B64[23];
@@ -390,7 +395,7 @@ void *SeasonPulseEffect_Create(void *arg0) {
     void *SeasonAnimatedPicture_Init(void *);
     extern void *lbl_1_data_145B10[];
     SeasonAnimatedPicture_Init(arg0);
-    *(void **)arg0 = lbl_1_data_145B64;
+    ((SeasonPulseEffect *)arg0)->vtable = lbl_1_data_145B64;
     *(Words3 *)((u8 *)arg0 + 0xFC) = (*(Words3 *)lbl_1_data_145B10);
     ((SeasonPulseEffect *)arg0)->unk108 = 0;
     return arg0;
@@ -459,12 +464,12 @@ extern "C" void SeasonPulseEffect_StepGrow(void *arg0) {
 
 #pragma dont_inline on
 s32 SeasonAnimatedPicture_GetTimer(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xE8);
+    return ((SeasonAnimatedPicture *)arg0)->unkE8;
 }
 #pragma dont_inline reset
 
 u8 TimedValue_IsRunning(void *arg0) {
-    return *((u8 *)arg0 + 0x14);
+    return *(((TimedValue *)arg0)->obj14);
 }
 
 #pragma cplusplus on
@@ -500,7 +505,7 @@ extern "C" void SeasonPulseEffect_StepShrink(void *arg0) {
 
 #pragma dont_inline on
 s32 SeasonAnimatedPicture_GetFader(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xEC);
+    return ((SeasonAnimatedPicture *)arg0)->unkEC;
 }
 #pragma dont_inline reset
 
@@ -532,7 +537,7 @@ extern "C" void SeasonPulseEffect_StartAnimation(void *arg0) {
 
 #pragma dont_inline on
 void *SeasonAnimatedPicture_GetPicture(void *arg0) {
-    return M2C_FIELD(arg0, void **, 0xE0);
+    return ((SeasonAnimatedPicture *)arg0)->unkE0;
 }
 #pragma dont_inline reset
 
@@ -548,7 +553,7 @@ void SeasonPulseEffect_PlaceSelectedArtwork(void *arg0) {
 }
 
 s32 SeasonAnimatedPicture_GetPlaceIndex(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xF4);
+    return ((SeasonAnimatedPicture *)arg0)->unkF4;
 }
 
 #pragma dont_inline on
@@ -667,7 +672,7 @@ int RosterPlan_GetTeam(int* arg0) { return arg0[1]; }
 
 extern int RoleMap_GetCount(void*);
 int RosterPlan_CountPlayers(void* arg0) {
-    return RoleMap_GetCount((char*)arg0 + 8);
+    return RoleMap_GetCount(((RosterPlan *)arg0)->obj8);
 }
 
 void TeamRoles_CountStartersAndClosers(u8 *arg0) {
@@ -1379,20 +1384,21 @@ void *PlayerScoreList_GetAt(u8 *arg0, u32 arg1) {
     u8 *p = arg0 + 0x10;
     u32 i;
     for (i = 0; i < n; i++) {
-        p = *(u8 **)(p + 4);
+        p = (u8 *)((ListBlock *)p)->next;
     }
-    return p + idx * 0x14 + 0xC;
+    return p + idx * 0x14 + OFFSET_OF(ListBlock, items);
 }
 
 typedef struct PageArrows {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ u8 objDC[0x8];
     /* 00E4 */ u8 objE4[0x6C];
     /* 0150 */ u8 obj150[0x4];
 } PageArrows;
 void *PageArrows_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = lbl_1_data_145C08;
+    ((PageArrows *)arg0)->vtable = lbl_1_data_145C08;
     __construct_array(((PageArrows *)arg0)->objDC, ButtonIconHolder_Clear, ButtonIconHolder_Destroy, 4, 2);
     ListCursor_Create(((PageArrows *)arg0)->objE4);
     *(((PageArrows *)arg0)->obj150) = 1;
@@ -1433,7 +1439,7 @@ void PageArrows_Build(void *arg0) {
 }
 
 void PageArrows_SetIconX(void *arg0, s32 arg1, s32 arg2) {
-    Pane_SetX(ButtonIconHolder_Access((u8 *)arg0 + arg1 * 4 + 0xDC), (f32)arg2);
+    Pane_SetX(ButtonIconHolder_Access(((PageArrows *)arg0)->objDC + arg1 * 4), (f32)arg2);
 }
 
 void PageArrows_MoveIconsToLayout(void *arg0, s32 file, s32 *arg2) {
@@ -1548,7 +1554,7 @@ typedef struct Unk53EFE4 {
 void PageArrows_SetIconsPressed(void *arg0, s32 arg1) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        ButtonIcon_SetPressed(ButtonIconHolder_Access((u8 *)arg0 + 0xDC + i * 4), arg1);
+        ButtonIcon_SetPressed(ButtonIconHolder_Access(((PageArrows *)arg0)->objDC + i * 4), arg1);
     }
 }
 
@@ -1556,7 +1562,7 @@ void PageArrows_SetIconsPressed(void *arg0, s32 arg1) {
 extern "C" void PageArrows_SetIconsVisible(void *arg0, s32 arg1) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        ((V53EF60 *)ButtonIconHolder_Access((u8 *)arg0 + 0xDC + i * 4))->vf10(arg1);
+        ((V53EF60 *)ButtonIconHolder_Access(((PageArrows *)arg0)->objDC + i * 4))->vf10(arg1);
     }
 }
 #pragma cplusplus reset
@@ -1663,15 +1669,17 @@ extern "C" void *SeasonButton_New(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 typedef struct SeasonButton {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
     /* 00E0 */ void *unkE0;
+    /* 00E4 */ s32 unkE4;
 } SeasonButton;
 #pragma cplusplus on
 extern "C" void *SeasonButton_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Dtor53F298 *obj = ((Dtor53F298 *)((SeasonButton *)arg0)->unkDC);
-        *(void **)arg0 = ((u8 *)lbl_1_data_145C68);
+        ((SeasonButton *)arg0)->vtable = ((u8 *)lbl_1_data_145C68);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             ((SeasonButton *)arg0)->unkDC = 0;
@@ -1700,9 +1708,10 @@ extern "C" void Menu_SetButtonDisabled(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 typedef struct CharacterEffects {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
-    /* 00E0 */ u8 padE0[0x24];
+    /* 00E0 */ void *unkE0[9];
     /* 0104 */ s32 unk104;
     /* 0108 */ u8 unk108;
 } CharacterEffects;
@@ -1714,7 +1723,7 @@ extern "C" void *CharacterEffects_Destroy(void *arg0, s32 arg1) {
     register u8 *self = (u8 *)arg0;
     if (arg0) {
         Dtor53F298 *p = ((Dtor53F298 *)((CharacterEffects *)self)->unkDC);
-        *(void **)self = ((s32 *)lbl_1_data_145CF0);
+        ((CharacterEffects *)self)->vtable = ((s32 *)lbl_1_data_145CF0);
         if (p) {
             if (p) {
                 p->vf08(1);
@@ -1722,12 +1731,12 @@ extern "C" void *CharacterEffects_Destroy(void *arg0, s32 arg1) {
             ((CharacterEffects *)self)->unkDC = 0;
         }
         for (i = 0, off = 0; i < 9; i++, off += 4) {
-            Dtor53F298 *q = *(Dtor53F298 **)(self + off + 0xE0);
+            Dtor53F298 *q = *(Dtor53F298 **)(self + off + OFFSET_OF(CharacterEffects, unkE0));
             if (q) {
                 if (q) {
                     q->vf08(1);
                 }
-                *(Dtor53F298 **)(self + (u32)off + 0xE0) = 0;
+                *(Dtor53F298 **)(self + (u32)off + OFFSET_OF(CharacterEffects, unkE0)) = 0;
             }
         }
         Pane_Destroy(arg0, 0);
@@ -1746,7 +1755,7 @@ extern "C" void *CharacterEffects_New(void *arg0) {
         p[0] = (s32)((s32 *)lbl_1_data_145CF0);
         p[0xDC / 4] = 0;
         p[0x104 / 4] = 0;
-        *(u8 *)((u8 *)p + 0x108) = 0;
+        ((CharacterEffects *)p)->unk108 = 0;
         p[0xE0 / 4] = 0;
         p[0xE4 / 4] = 0;
         p[0xE8 / 4] = 0;
@@ -1784,26 +1793,26 @@ void CharacterEffects_Build(void *arg0) {
 #pragma cplusplus on
 extern "C" s32 CharacterEffects_Play(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
-    SeasonAnimatedPicture_Stop(*(void **)(p + ((CharacterEffects *)p)->unk104 * 4 + 0xE0));
-    (*(Cls53F5A0 **)(p + ((CharacterEffects *)p)->unk104 * 4 + 0xE0))->vf10(0);
+    SeasonAnimatedPicture_Stop(*(void * *)((u8 *)((CharacterEffects *)p)->unkE0 + ((CharacterEffects *)p)->unk104 * 4));
+    (*(Cls53F5A0 **)(p + ((CharacterEffects *)p)->unk104 * 4 + OFFSET_OF(CharacterEffects, unkE0)))->vf10(0);
     ((CharacterEffects *)p)->unk104 = arg1;
-    (*(Cls53F5A0 **)(p + arg1 * 4 + 0xE0))->vf10(1);
-    (*(Cls53F5A0 **)(p + ((CharacterEffects *)p)->unk104 * 4 + 0xE0))->vf44();
-    (*(Cls53F5A0 **)(p + ((CharacterEffects *)p)->unk104 * 4 + 0xE0))->unkF8 = ((CharacterEffects *)p)->unk108;
+    (*(Cls53F5A0 **)(p + arg1 * 4 + OFFSET_OF(CharacterEffects, unkE0)))->vf10(1);
+    (*(Cls53F5A0 **)(p + ((CharacterEffects *)p)->unk104 * 4 + OFFSET_OF(CharacterEffects, unkE0)))->vf44();
+    (*(Cls53F5A0 **)(p + ((CharacterEffects *)p)->unk104 * 4 + OFFSET_OF(CharacterEffects, unkE0)))->unkF8 = ((CharacterEffects *)p)->unk108;
     Sound_PlayEffect(Engine_GetSound(), *(u16 *)((u8 *)gCharacterEffects + arg1 * 8 + 4));
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 CharacterEffects_IsPlaying(void *arg0) {
-    Unk53EDObj *obj = *(Unk53EDObj **)((u8 *)arg0 + ((CharacterEffects *)arg0)->unk104 * 4 + 0xE0);
+    Unk53EDObj *obj = *(Unk53EDObj * *)((u8 *)((CharacterEffects *)arg0)->unkE0 + ((CharacterEffects *)arg0)->unk104 * 4);
     return obj->vf48();
 }
 
 #pragma dont_inline on
 extern "C" s32 CharacterEffects_Stop(void *arg0) {
     u8 *p = (u8 *)arg0;
-    SeasonAnimatedPicture_Finish(*(void **)(p + ((CharacterEffects *)p)->unk104 * 4 + 0xE0));
+    SeasonAnimatedPicture_Finish(*(void * *)((u8 *)((CharacterEffects *)p)->unkE0 + ((CharacterEffects *)p)->unk104 * 4));
 }
 #pragma dont_inline reset
 
@@ -1834,35 +1843,35 @@ extern "C" void *SeasonCharacter_Destroy(void *arg0, s32 arg1) {
     long off;
     int i;
     if (arg0) {
-        *(void **)arg0 = lbl_1_data_146254;
+        ((SeasonCharacter *)arg0)->vtable = lbl_1_data_146254;
         for (i = 0, off = 0; i < 4; i++, off += 4) {
-            Dtor53F298 *q = *(Dtor53F298 **)((u8 *)arg0 + off + 0xE0);
+            Dtor53F298 *q = *(Dtor53F298 * *)(((SeasonCharacter *)arg0)->objE0 + off);
             if (q) {
                 if (q) {
                     q->vf08(1);
                 }
-                *(Dtor53F298 **)((u8 *)arg0 + off + 0xE0) = 0;
+                *(Dtor53F298 * *)(((SeasonCharacter *)arg0)->objE0 + off) = 0;
             }
         }
         {
-            Dtor53F298 *p = *(Dtor53F298 **)((u8 *)arg0 + 0xF0);
+            Dtor53F298 *p = ((Dtor53F298 *)((SeasonCharacter *)arg0)->unkF0);
             if (p) {
                 if (p) p->vf08(1);
-                *(Dtor53F298 **)((u8 *)arg0 + 0xF0) = 0;
+                ((Dtor53F298 *)((SeasonCharacter *)arg0)->unkF0) = 0;
             }
         }
         {
-            Dtor53F298 *p = *(Dtor53F298 **)((u8 *)arg0 + 0xDC);
+            Dtor53F298 *p = ((Dtor53F298 *)((SeasonCharacter *)arg0)->unkDC);
             if (p) {
                 if (p) p->vf08(1);
-                *(Dtor53F298 **)((u8 *)arg0 + 0xDC) = 0;
+                ((Dtor53F298 *)((SeasonCharacter *)arg0)->unkDC) = 0;
             }
         }
         {
-            Dtor53F298 *p = *(Dtor53F298 **)((u8 *)arg0 + 0xF4);
+            Dtor53F298 *p = ((Dtor53F298 *)((SeasonCharacter *)arg0)->unkF4);
             if (p) {
                 if (p) p->vf08(1);
-                *(Dtor53F298 **)((u8 *)arg0 + 0xF4) = 0;
+                ((Dtor53F298 *)((SeasonCharacter *)arg0)->unkF4) = 0;
             }
         }
         Pane_Destroy(arg0, 0);
@@ -1940,7 +1949,7 @@ extern "C" void SeasonCharacter_Draw(void *arg0) {
 }
 #pragma cplusplus reset
 s32 SeasonCharacter_GetBody(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xDC);
+    return ((s32)((SeasonCharacter *)arg0)->unkDC);
 }
 
 void fn_1_53FACC(void) {
@@ -1949,8 +1958,8 @@ void fn_1_53FACC(void) {
 extern "C" void SeasonCharacter_WaitBlink(void *arg0) {
     s32 *p = (s32 *)arg0;
     if (--p[0x110 / 4] <= 0) {
-        (*(Cls53FAD0 **)((u8 *)arg0 + 0xE4))->vf10(0);
-        (*(Cls53FAD0 **)((u8 *)arg0 + 0xF0))->vf10(1);
+        (((Cls53FAD0 *)((SeasonCharacter *)arg0)->unkE4))->vf10(0);
+        (((Cls53FAD0 *)((SeasonCharacter *)arg0)->unkF0))->vf10(1);
         p[0x110 / 4] = Random_GetRange(0x118, 0x140);
         *(Tri53FAD0 *)&p[0x104 / 4] = *(Tri53FAD0 *)lbl_1_data_1461DC;
     }
@@ -1962,8 +1971,8 @@ extern void Pane_Draw(void *);
 extern "C" void SeasonCharacter_EndBlink(void *arg0) {
     s32 *p = (s32 *)arg0;
     if (--p[0x114 / 4] <= 0) {
-        (*(Cls53FAD0 **)((u8 *)arg0 + 0xE4))->vf10(1);
-        (*(Cls53FAD0 **)((u8 *)arg0 + 0xF0))->vf10(0);
+        (((Cls53FAD0 *)((SeasonCharacter *)arg0)->unkE4))->vf10(1);
+        (((Cls53FAD0 *)((SeasonCharacter *)arg0)->unkF0))->vf10(0);
         p[0x114 / 4] = 6;
         *(Tri53FAD0 *)&p[0x104 / 4] = *(Tri53FAD0 *)lbl_1_data_1461E8;
     }
@@ -1981,22 +1990,22 @@ void *SeasonCharacter_GetFile(s32 arg0) {
 }
 
 void SeasonCharacter_SetFace(void *arg0, s32 arg1) {
-    SeasonCharacter_SetKindAndFace(arg0, M2C_FIELD(arg0, void **, 0xF8), arg1);
+    SeasonCharacter_SetKindAndFace(arg0, ((SeasonCharacter *)arg0)->unkF8, arg1);
 }
 
 void SeasonCharacter_SetKindAndFace(void *arg0_, void *arg1_, s32 arg2) {
     u8 *arg0 = arg0_;
     s32 arg1 = (s32)arg1_;
     u8 *p;
-    *(s32 *)(arg0 + 0xF8) = arg1;
-    *(s32 *)(arg0 + 0xFC) = arg2;
+    *(s32 *)&((SeasonCharacter *)arg0)->unkF8 = arg1;
+    ((SeasonCharacter *)arg0)->unkFC = arg2;
     switch (arg1) {
     default:
         return;
     case 0:
     case 1:
     case 2:
-        p = *(u8 **)(arg0 + 0xF4);
+        p = ((u8 *)((SeasonCharacter *)arg0)->unkF4);
         *(s32 *)(*(u8 **)(p + 0xE0) + 0xF4) = 0;
         *(s32 *)(*(u8 **)(p + 0xE4) + 0xF4) = 0;
         *(s32 *)(*(u8 **)(p + 0xE8) + 0xF4) = 0;
@@ -2012,7 +2021,7 @@ void SeasonCharacter_SetKindAndFace(void *arg0_, void *arg1_, s32 arg2) {
     case 4:
     case 5:
     case 6:
-        p = *(u8 **)(arg0 + 0xF4);
+        p = ((u8 *)((SeasonCharacter *)arg0)->unkF4);
         *(s32 *)(*(u8 **)(p + 0xE0) + 0xF4) = 1;
         *(s32 *)(*(u8 **)(p + 0xE4) + 0xF4) = 1;
         *(s32 *)(*(u8 **)(p + 0xE8) + 0xF4) = 1;
@@ -2025,7 +2034,7 @@ void SeasonCharacter_SetKindAndFace(void *arg0_, void *arg1_, s32 arg2) {
         SeasonCharacter_ShowSecretary(arg0);
         break;
     case 7:
-        p = *(u8 **)(arg0 + 0xF4);
+        p = ((u8 *)((SeasonCharacter *)arg0)->unkF4);
         *(s32 *)(*(u8 **)(p + 0xE0) + 0xF4) = 1;
         *(s32 *)(*(u8 **)(p + 0xE4) + 0xF4) = 1;
         *(s32 *)(*(u8 **)(p + 0xE8) + 0xF4) = 1;

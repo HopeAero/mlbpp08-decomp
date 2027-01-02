@@ -1,5 +1,6 @@
 /* ShopWallet. Code from 0x6E0FF8 to 0x6E1450 of ovl_main. */
 #include "common.h"
+#include "game/menu/shop_wallet_data.h"
 #include "game/types.h"
 #include "engine/memory.h"
 #include "pair.h"
@@ -119,33 +120,27 @@ extern "C" void ShopWallet_Save(void *arg0) {
 }
 #pragma cplusplus reset
 
-typedef struct ShopWallet {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ s32 unk4;
-    /* 0008 */ s32 unk8;
-    /* 000C */ s32 unkC;
-} ShopWallet;
 #pragma push
 #pragma optimization_level 1
 void ShopWallet_AddCost(u8 *arg0, s32 arg1) {
-    if (((ShopWallet *)arg0)->unk4 < ((ShopWallet *)arg0)->unk8 + arg1) {
+    if (((ShopWallet *)arg0)->points < ((ShopWallet *)arg0)->cost + arg1) {
         return;
     }
-    ((ShopWallet *)arg0)->unk8 += arg1;
+    ((ShopWallet *)arg0)->cost += arg1;
 }
 #pragma pop
 s32 ShopWallet_CanAfford(u8 *arg0, s32 arg1) {
-    return ((ShopWallet *)arg0)->unk4 >= ((ShopWallet *)arg0)->unk8 + arg1;
+    return ((ShopWallet *)arg0)->points >= ((ShopWallet *)arg0)->cost + arg1;
 }
 
 void ShopWallet_Pay(u8 *arg0) {
-    s32 d = ((ShopWallet *)arg0)->unk4 - ((ShopWallet *)arg0)->unk8;
+    s32 d = ((ShopWallet *)arg0)->points - ((ShopWallet *)arg0)->cost;
     s32 v = 999900;
     if (d <= v) {
         v = d;
     }
-    ((ShopWallet *)arg0)->unk4 = v;
-    ((ShopWallet *)arg0)->unk8 = 0;
+    ((ShopWallet *)arg0)->points = v;
+    ((ShopWallet *)arg0)->cost = 0;
 }
 
 void ShopWallet_SetDoubles(u8 *arg0, s32 arg1) {

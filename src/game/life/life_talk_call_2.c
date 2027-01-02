@@ -1,5 +1,8 @@
 /* LifeItemList, LifeContact and LifeTalkGirlCall. Code from 0x45B7E0 to 0x45DF60 of ovl_main. */
 #include "common.h"
+#include "game/life/life_club_offers_panel_data.h"
+#include "game/life/life_contact_data.h"
+#include "game/life/life_talk_call_data.h"
 #include "game/life/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -89,12 +92,12 @@ extern void TalkCall_Destroy(void *, int);
 #pragma dont_inline reset
 
 /* Tells if a contact is a player or another person. */
-int LifeContact_GetKind(int* arg0) { return *arg0; }
+int LifeContact_GetKind(int* arg0) { return ((LifeContact *)arg0)->kind; }
 
 u16 LifeContact_GetId(void *p);
 /* Tells who a contact is. */
 u16 LifeContact_GetId(void *p) {
-    return *(u16 *)((u8 *)p + 8);
+    return ((LifeContact *)p)->unk8;
 }
 
 extern void *lbl_1_data_13A7C8[];
@@ -104,12 +107,12 @@ extern void *lbl_1_data_13A7C8[];
 
 /* Tells if a friend already taught him something. */
 BOOL LifeContact_HasTaught(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x13) != 0;
+    return ((LifeContact *)arg0)->hasTaught != 0;
 }
 
 /* Marks that a friend already taught something to the MLB Life player. */
 void LifeContact_SetTaught(void *arg0, u8 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x13) = arg1;
+    ((LifeContact *)arg0)->hasTaught = arg1;
 }
 
 #pragma dont_inline on
@@ -146,11 +149,17 @@ void* LifeTalkGirlCall_New(void *arg0, s32 *arg1) {
     return p;
 }
 
+/* 0x3C bytes */
+typedef struct LifeTalkGirlCall {
+    /* 00 */ u8 pad0[0x38];
+    /* 38 */ s32 number;
+} LifeTalkGirlCall;
+
 #pragma dont_inline on
 #pragma function_align 4
 /* Sets which action a talk with a girl will do. */
 void LifeTalkGirlCall_SetNumber(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    ((LifeTalkGirlCall *)arg0)->number = arg1;
 }
 
 const u16 lbl_1_rodata_2B298[0x18] = {
@@ -206,7 +215,7 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
     }
     if (sub > 5) sub = 6;
     cur = Season_GetToday();
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x36) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x36) {
         s32 flag;
         s32 res;
         flag = 0;
@@ -253,7 +262,7 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(t30[id - 6], 1);
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x37) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x37) {
         if ((s32)id == 9 && LifeGirl_WouldDate(9)) {
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
             LifeContact_AddTrust(p, 8);
@@ -344,10 +353,10 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
             }
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x38) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x38) {
         fn_1_4A3AD4(1);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x41) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x41) {
         s32 a0[7] = {0x1EF, 0x1F1, 0x1F3, 0x1F5, 0x1F7, 0x1F9, 0x1FB};
         s32 a1[7] = {0x1F0, 0x1F2, 0x1F4, 0x1F6, 0x1F8, 0x1FA, 0x1FC};
         s32 a2[7] = {0x1FD, 0x1FF, 0x201, 0x203, 0x205, 0x207, 0x209};
@@ -421,7 +430,7 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
             }
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x42) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x42) {
         s32 b0[7] = {0x1D3, 0x1D5, 0x1D7, 0x1D9, 0x1DB, 0x1DD, 0x1DF};
         s32 b1[7] = {0x1D4, 0x1D6, 0x1D8, 0x1DA, 0x1DC, 0x1DE, 0x1E0};
         s32 b2[7] = {0x1FD, 0x1FF, 0x201, 0x203, 0x205, 0x207, 0x209};
@@ -446,7 +455,7 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
             }
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x43) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x43) {
         s32 c0[7] = {0x1E2, 0x1E4, 0x1E6, 0x1E8, 0x1EA, 0x1EC, 0x1EE};
         s32 c1[7] = {0x1E1, 0x1E3, 0x1E5, 0x1E7, 0x1E9, 0x1EB, 0x1ED};
         u32 d1 = (u32)Life_GetMonthExpenses() - Life_CalcLivingCosts();
@@ -481,10 +490,10 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
             }
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x4F) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x4F) {
         LifeContact_AddPerson(7, 2, 5, 1);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0x50) {
+    if (((LifeTalkCall *)arg0)->unk38 == 0x50) {
         s32 flag;
         fn_1_4A39CC(1);
         Life_SetFiancee(11);
@@ -571,9 +580,16 @@ void* LifeTalkOtherCall_New(void *arg0, s32 *arg1) {
     return p;
 }
 
+/* 0x3C bytes */
+typedef struct LifeTalkOtherCall {
+    /* 00 */ void *vtbl;
+    /* 04 */ u8 pad4[0x34];
+    /* 38 */ s32 number;
+} LifeTalkOtherCall;
+
 /* Sets which action a talk about other matters will do. */
 void LifeTalkOtherCall_SetNumber(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    ((LifeTalkOtherCall *)arg0)->number = arg1;
 }
 
 void *LifeItemList_Create(void *);
@@ -734,11 +750,11 @@ void LifeItemList_InitBlock(void *);
 /* Prepares the first part of the list of articles that help to rest. */
 void *LifeItemList_Init(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_13A840);
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    LifeItemList_InitBlock((char *)arg0 + 0x10);
+    *(u32 *)&((LifeItemList *)fields)->vtable = (u32)((u8 *)lbl_1_data_13A840);
+    ((LifeItemList *)fields)->unk4 = 0;
+    *(u32 *)&((LifeItemList *)fields)->unk8 = 1;
+    ((LifeItemList *)fields)->unkC = 0;
+    LifeItemList_InitBlock(((LifeItemList *)arg0)->lifeItemList);
     return arg0;
 }
 
@@ -747,11 +763,11 @@ void *LifeItemList_DestroyBlock(void *, s32);
 /* Empties the list of articles that help to rest and deletes it. */
 void *LifeItemList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_13A840);
+        ((LifeItemList *)arg0)->vtable = ((u8 *)lbl_1_data_13A840);
         LifeItemList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        LifeItemList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((LifeItemList *)arg0)->unk18) + 4) = 0;
+        ((LifeItemList *)arg0)->unk18 = 0;
+        LifeItemList_DestroyBlock(((LifeItemList *)arg0)->lifeItemList, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -761,16 +777,16 @@ void *LifeItemList_DestroyBase(void *arg0, int arg1) {
 /* Empties the list of articles that help to rest. */
 extern "C" int LifeItemList_Clear(LifeItemList *self) {
     VObj45D900 *p;
-    *(s32 *)(*(char **)((char *)self + 0x18) + 4) = 0;
-    *(s32 *)((char *)self + 0x18) = 0;
-    p = *(VObj45D900 **)((char *)self + 0x14);
+    *(s32 *)(((char *)self->unk18) + 4) = 0;
+    self->unk18 = 0;
+    p = ((VObj45D900 *)self->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    self->unk18 = (char *)self + 0x10;
-    self->unk14 = (char *)self + 0x10;
+    self->unk18 = self->lifeItemList;
+    self->unk14 = self->lifeItemList;
     self->unk4 = 0;
-    self->unk8 = 1;
+    *(s32 *)&self->unk8 = 1;
     self->unkC = 0;
     return 1;
 }
@@ -781,12 +797,12 @@ int IdList_Append(void *__restrict p, u16 *__restrict arg1) {
     s32 *__restrict arg0 = (s32 *)p;
     s32 n;
     s32 t;
-    ((u16 *)arg0[6])[arg0[3] + 6] = *arg1;
-    n = arg0[3];
-    t = arg0[1];
-    arg0[3] = n + 1;
-    arg0[1] = t + 1;
-    if (arg0[3] >= 0x40) {
+    ((u16 *)arg0[6])[((IdList *)arg0)->unkC + 6] = *arg1;
+    n = ((IdList *)arg0)->unkC;
+    t = ((IdList *)arg0)->unk4;
+    ((IdList *)arg0)->unkC = n + 1;
+    ((IdList *)arg0)->unk4 = t + 1;
+    if (((IdList *)arg0)->unkC >= 0x40) {
         IdList_AddBlock(arg0);
     }
     return 1;
@@ -802,8 +818,8 @@ int IdList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = self->unk18;
-    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    *(void * *)&((IdList *)node)->unk8 = self->unk18;
+    *(void * *)&((IdList *)node)->unk4 = self->obj10;
     *(void **)((char *)self->unk18 + 4) = node;
     self->unk18 = node;
     self->unk8 += 1;
@@ -816,8 +832,8 @@ extern void *lbl_1_data_13A84C[];
 void LifeItemList_InitBlock(void *arg0) {
     LifeItemList *self = (LifeItemList *)arg0;
     self->vtable = ((u32 *)lbl_1_data_13A84C);
-    self->unk8 = (s32)self;
-    self->unk4 = (s32)self;
+    *(s32 *)&self->unk8 = (s32)self;
+    *(s32 *)&self->unk4 = (s32)self;
 }
 
 #pragma cplusplus on
@@ -825,11 +841,11 @@ void LifeItemList_InitBlock(void *arg0) {
 extern "C" void *LifeItemList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj45DA80 *p;
-        *(void **)arg0 = ((u32 *)lbl_1_data_13A84C);
-        p = *(VObj45DA80 **)((char *)arg0 + 4);
+        ((LifeItemList *)arg0)->vtable = ((u32 *)lbl_1_data_13A84C);
+        p = ((VObj45DA80 *)((LifeItemList *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(VObj45DA80 **)((char *)arg0 + 4) = 0;
+            ((LifeItemList *)arg0)->unk4 = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -892,40 +908,40 @@ void *LifeClubOffersPanel_Create(void *arg0, int arg1, int arg2) {
     u8 *p = (u8 *)arg0;
     TalkPanel_Create(arg0);
     *(void **)p = lbl_1_data_13A8B8;
-    *(s32 *)(p + 0x19C) = 0;
-    p[0x1A0] = 0;
-    Pane_Create(p + 0x1B0);
-    Picture_Create(p + 0x2A0);
-    *(s32 *)(p + 0x3A0) = 0;
-    *(s32 *)(p + 0x3A4) = 0;
-    Pane_Create(p + 0x3B0);
-    LifeClubOfferRowList_Create(p + 0x490);
-    Picture_Create(p + 0x5B0);
-    Slide_Create(p + 0x6B0);
-    p[0x730] = 0;
-    p[0x731] = 0;
-    ListCursor_Create(p + 0x734);
-    *(s32 *)(p + 0x7A0) = 0;
-    *(s32 *)(p + 0x7A4) = 0;
-    *(s32 *)(p + 0x7A8) = 0;
-    *(s32 *)(p + 0x7AC) = 0;
-    *(s32 *)(p + 0x7B0) = 0;
-    Math_ClearVec4(p + 0x7C0);
-    p[0x7D0] = 0;
-    p[0x7D1] = 0;
-    p[0x7D2] = 0;
-    Picture_Create(p + 0x7E0);
-    Math_ClearVec4(p + 0x8E0);
-    Pane_Create(p + 0x900);
-    *(s32 *)(p + 0x9E0) = 0;
-    *(s32 *)(p + 0x9E4) = 0;
-    *(s32 *)(p + 0x9E8) = 0;
-    Picture_Create(p + 0x9F0);
-    *(s32 *)(p + 0xAF0) = 0;
-    Math_ClearVec4(p + 0xB00);
-    *(s32 *)(p + 0xB10) = 0;
-    p[0xB14] = 0;
-    ListCursor_Create(p + 0xB18);
+    ((LifeClubOffersPanel *)p)->unk19C = 0;
+    ((LifeClubOffersPanel *)p)->unk1A0 = 0;
+    Pane_Create(&((LifeClubOffersPanel *)p)->pane1B0);
+    Picture_Create(&((LifeClubOffersPanel *)p)->picture2A0);
+    ((LifeClubOffersPanel *)p)->unk3A0 = 0;
+    ((LifeClubOffersPanel *)p)->unk3A4 = 0;
+    Pane_Create(&((LifeClubOffersPanel *)p)->pane3B0);
+    LifeClubOfferRowList_Create(&((LifeClubOffersPanel *)p)->lifeClubOfferRows);
+    Picture_Create(&((LifeClubOffersPanel *)p)->picture5B0);
+    Slide_Create(&((LifeClubOffersPanel *)p)->slide);
+    ((LifeClubOffersPanel *)p)->unk730 = 0;
+    ((LifeClubOffersPanel *)p)->unk731 = 0;
+    ListCursor_Create(&((LifeClubOffersPanel *)p)->cursor734);
+    ((LifeClubOffersPanel *)p)->unk7A0 = 0;
+    ((LifeClubOffersPanel *)p)->unk7A4 = 0;
+    ((LifeClubOffersPanel *)p)->unk7A8 = 0;
+    ((LifeClubOffersPanel *)p)->unk7AC = 0;
+    ((LifeClubOffersPanel *)p)->unk7B0 = 0;
+    Math_ClearVec4(&((LifeClubOffersPanel *)p)->unk7C0);
+    ((LifeClubOffersPanel *)p)->unk7D0 = 0;
+    ((LifeClubOffersPanel *)p)->unk7D1 = 0;
+    ((LifeClubOffersPanel *)p)->unk7D2 = 0;
+    Picture_Create(&((LifeClubOffersPanel *)p)->picture7E0);
+    Math_ClearVec4(&((LifeClubOffersPanel *)p)->unk8E0);
+    Pane_Create(&((LifeClubOffersPanel *)p)->pane900);
+    ((LifeClubOffersPanel *)p)->unk9E0 = 0;
+    ((LifeClubOffersPanel *)p)->unk9E4 = 0;
+    ((LifeClubOffersPanel *)p)->unk9E8 = 0;
+    Picture_Create(&((LifeClubOffersPanel *)p)->picture9F0);
+    ((LifeClubOffersPanel *)p)->unkAF0 = 0;
+    Math_ClearVec4(((LifeClubOffersPanel *)p)->objB00);
+    ((LifeClubOffersPanel *)p)->unkB10 = 0;
+    ((LifeClubOffersPanel *)p)->unkB14 = 0;
+    ListCursor_Create(&((LifeClubOffersPanel *)p)->cursorB18);
     return arg0;
 }
 
@@ -952,17 +968,17 @@ void *LifeClubOfferRowList_Destroy(register void *arg0, register int arg1) {
 /* Deletes the panel with the offers of all the clubs and what it holds. */
 void *LifeClubOffersPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0xB18, -1);
-        Picture_Destroy((u8 *)arg0 + 0x9F0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x900, -1);
-        Picture_Destroy((u8 *)arg0 + 0x7E0, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x734, -1);
-        Slide_Destroy((u8 *)arg0 + 0x6B0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x5B0, -1);
-        LifeClubOfferRowList_Destroy((u8 *)arg0 + 0x490, -1);
-        Pane_Destroy((u8 *)arg0 + 0x3B0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2A0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x1B0, -1);
+        ListCursor_Destroy(&((LifeClubOffersPanel *)arg0)->cursorB18, -1);
+        Picture_Destroy(&((LifeClubOffersPanel *)arg0)->picture9F0, -1);
+        Pane_Destroy(&((LifeClubOffersPanel *)arg0)->pane900, -1);
+        Picture_Destroy(&((LifeClubOffersPanel *)arg0)->picture7E0, -1);
+        ListCursor_Destroy(&((LifeClubOffersPanel *)arg0)->cursor734, -1);
+        Slide_Destroy(&((LifeClubOffersPanel *)arg0)->slide, -1);
+        Picture_Destroy(&((LifeClubOffersPanel *)arg0)->picture5B0, -1);
+        LifeClubOfferRowList_Destroy(&((LifeClubOffersPanel *)arg0)->lifeClubOfferRows, -1);
+        Pane_Destroy(&((LifeClubOffersPanel *)arg0)->pane3B0, -1);
+        Picture_Destroy(&((LifeClubOffersPanel *)arg0)->picture2A0, -1);
+        Pane_Destroy(&((LifeClubOffersPanel *)arg0)->pane1B0, -1);
         TalkPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

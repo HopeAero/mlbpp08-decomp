@@ -1,5 +1,8 @@
 /* BonusLevelFade. Code from 0x6A4250 to 0x6A4754 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/bonus_level_fade_data.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -30,9 +33,9 @@ static inline void *chunk6A28F4_get(Chunk6A28F4 *list, u32 idx) {
     u8 *node = (u8 *)list + 0x10;
     u32 k;
     for (k = 0; k < n; k++) {
-        node = *(u8 **)(node + 4);
+        node = (u8 *)((ListBlock *)node)->next;
     }
-    return *(void **)(node + off * 8 + 0xC);
+    return *(void **)(node + off * 8 + OFFSET_OF(ListBlock, items));
 }
 static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib) {
     if (a == b && ia == ib) {
@@ -176,7 +179,7 @@ extern "C" void BonusLevelFade_AddNumber(Slot6A4250 *arg0, Obj6A4250 *arg1, s32 
         if (n != NULL) {
             p = (s32 *) arg0 + arg2 * 0x48;
             n[2] = p[7];
-            n[1] = (s32) (p + 5);
+            n[1] = (s32) (p + OFFSET_OF(BonusLevelFade, obj5));
             ((s32 *) p[7])[1] = (s32) n;
             p[7] = (s32) n;
             p[3] = p[3] + 1;
@@ -186,13 +189,13 @@ extern "C" void BonusLevelFade_AddNumber(Slot6A4250 *arg0, Obj6A4250 *arg1, s32 
 }
 #pragma cplusplus reset
 extern "C" void BonusLevelFade_Start(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 8) != 0) {
-        *((u8 *)arg0 + 0x244) = 1;
+    if (((BonusLevelFade *)arg0)->unk8 != 0) {
+        *(((BonusLevelFade *)arg0)->obj244) = 1;
     }
 }
 
 extern "C" s32 BonusLevelFade_IsActive(void *arg0) {
-    return *((u8 *)arg0 + 0x244);
+    return *(((BonusLevelFade *)arg0)->obj244);
 }
 #pragma dont_inline off
 #pragma inline_depth(8)

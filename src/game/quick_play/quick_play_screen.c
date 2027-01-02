@@ -66,10 +66,16 @@
 #include "game/season/injuries_and_player_worth.h"
 #include "game/ui/blinker.h"
 #include "game/ui/number_text.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
+#include "game/quick_play/mini_match_state.h"
+#include "game/match/input_pad.h"
+#include "game/menu/call_text_data.h"
 
 /* Quick Play Screen: 0x2A4 bytes. */
 typedef struct QuickPlayScreen {
-    /* 0000 */ u8 pad0[0x4C];
+    u8 pad0[0x44];
+    /* 044 */ void *unk44[2];
     /* 004C */ void *unk4C;
     /* 0050 */ u8 pad50[0x4];
     /* 0054 */ void *unk54;
@@ -83,15 +89,19 @@ typedef struct QuickPlayScreen {
     /* 0074 */ void *unk74;
     /* 0078 */ void *unk78;
     /* 007C */ void *unk7C;
-    /* 0080 */ u8 pad80[0xC8];
-    /* 0148 */ void *unk148;
-    /* 014C */ void *unk14C;
-    /* 0150 */ void *unk150;
-    /* 0154 */ void *unk154;
+    u8 pad80[0x58];
+    /* 0D8 */ void *unkD8;
+    u8 padDC[0x30];
+    /* 10C */ void *unk10C;
+    u8 pad110[0x38];
+    /* 0148 */ void *pictureGroup1;
+    /* 014C */ void *pictureGroup2;
+    /* 0150 */ void *pictureGroup3;
+    /* 0154 */ void *pictureGroup4;
     /* 0158 */ u8 pad158[0x4];
-    /* 015C */ void *unk15C;
-    /* 0160 */ void *unk160;
-    /* 0164 */ void *unk164;
+    /* 015C */ void *pictureGroup5;
+    /* 0160 */ void *pictureGroup6;
+    /* 0164 */ void *pictureGroup7;
     /* 0168 */ void *unk168;
     /* 016C */ u8 pad16C[0x10];
     /* 017C */ void *unk17C;
@@ -112,7 +122,7 @@ typedef struct QuickPlayScreen {
     /* 0210 */ void *unk210;
     /* 0214 */ u8 pad214[0x8];
     /* 21C */ void *scoreboard;
-    /* 0220 */ void *unk220;
+    /* 0220 */ void *speedPanel;
     /* 224 */ void *noticeCard;
     /* 228 */ void *runsFlip;
     /* 22C */ void *playerSheet;
@@ -121,7 +131,7 @@ typedef struct QuickPlayScreen {
     /* 238 */ void *quickTurnMenu;
     /* 023C */ void *unk23C;
     /* 0240 */ u8 pad240[0x4];
-    /* 0244 */ u8 obj244[0x1C];
+    /* 0244 */ u8 slideGroup[0x1C];
     /* 0260 */ u8 obj260[0x10];
     /* 270 */ s32 unk270;
     /* 274 */ u8 unk274;
@@ -129,7 +139,8 @@ typedef struct QuickPlayScreen {
     /* 276 */ u16 unk276;
     u8 pad278[0x1];
     /* 279 */ u8 unk279;
-    u8 pad27A[0x3];
+    /* 27A */ u8 unk27A;
+    u8 pad27B[0x2];
     /* 27D */ u8 unk27D;
     u8 pad27E[0x6];
     /* 284 */ void *quickPlay;
@@ -400,7 +411,7 @@ extern s32 Match_IsSeasonMode(void);
 
 #pragma cplusplus on
 
-static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
+static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = (u8 *)&((GlyphText *)self)->list.head; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1426,13 +1437,13 @@ extern "C" void QuickPlayScreen_UpdatePlay(u8 *arg0) {
     QuickPlayScreen_RefreshOrders(self, 0);
     QuickPlayScreen_RefreshFormation((u8 *)self);
     if (QuickPlay_GetSpeed() == 1) {
-        if (PLAY_508254(u8, 0x51) != 0) {
-            PLAY_508254(u8, 3) = 1;
+        if (((MiniMatchState *)gMiniMatch)->unk51 != 0) {
+            ((MiniMatchState *)gMiniMatch)->unk3 = 1;
         } else {
-            PLAY_508254(u8, 3) = 0;
+            ((MiniMatchState *)gMiniMatch)->unk3 = 0;
         }
     }
-    if ((PLAY_508254(u8, 0x51) != 0 && QuickPlay_GetSpeed() != 1 && ((u8 (*)(void *))MiniMatch_IsBatterReady)(self) != 0) || (PLAY_508254(u8, 0x51) != 0 && QuickPlay_GetSpeed() == 1 && self->plateMode != 2)) {
+    if ((((MiniMatchState *)gMiniMatch)->unk51 != 0 && QuickPlay_GetSpeed() != 1 && ((u8 (*)(void *))MiniMatch_IsBatterReady)(self) != 0) || (((MiniMatchState *)gMiniMatch)->unk51 != 0 && QuickPlay_GetSpeed() == 1 && self->plateMode != 2)) {
         if (gQuickPlaySpeed == 1) {
             QuickPlayScreen_DrawAtBat((u8 *)self);
             QuickPlayScreen_RefreshResult(self);
@@ -1449,11 +1460,11 @@ extern "C" void QuickPlayScreen_UpdatePlay(u8 *arg0) {
         QuickPlayScreen_UpdateSpeed(self, 1);
         QuickPlayScreen_RefreshSpeed((u8 *)self);
         QuickPlayScreen_CheckPauseButton((u8 *)self);
-        if (self->paused != 0 && PLAY_508254(u8, 3) != 0 && PLAY_508254(u8, 0x29) == 0) {
+        if (self->paused != 0 && ((MiniMatchState *)gMiniMatch)->unk3 != 0 && ((MiniMatchState *)gMiniMatch)->unk29 == 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            PLAY_508254(s16, 0x44) = 0;
+            ((MiniMatchState *)gMiniMatch)->callTimer = 0;
             QuickPlayScreen_HideRunnerNames(self);
-            PLAY_508254(u8, 0x41) = 0;
+            ((MiniMatchState *)gMiniMatch)->unk41 = 0;
             QuickPlayScreen_HidePlayPanels((u8 *)self);
             NEXT_STEP(self, state1438F4);
         }
@@ -1465,18 +1476,18 @@ extern "C" void QuickPlayScreen_UpdatePlay(u8 *arg0) {
     if (QuickPlay_CanHandOver() != 0) {
         u8 end = ((u8 (*)(void *))Match_CheckHandOver)(self);
         if (end == 1) {
-            PLAY_508254(u8, 0x51) = 1;
+            ((MiniMatchState *)gMiniMatch)->unk51 = 1;
             return;
         }
         if (end == 2) {
-            gAtBat[0x375C5] = gMatch->batter.player;
-            PLAY_508254(u8, 0x42) = self->unk27D;
-            PLAY_508254(u8, 0x41) = 1;
-            PLAY_508254(u8, 0x1A1) = 1;
+            ((AtBatState *)gAtBat)->unk375C5 = gMatch->batter.player;
+            ((MiniMatchState *)gMiniMatch)->unk42 = self->unk27D;
+            ((MiniMatchState *)gMiniMatch)->unk41 = 1;
+            ((MiniMatchState *)gMiniMatch)->playsOwnPart = 1;
             ((void (*)(void *))fn_1_50BC38)(self);
             QuickPlay_FinishHalfInningStart();
-            if (*(u16 *)(gMatch->fielder[0].record + 4) == 0 && (gMatch->fielder[0].record)[8] == 0) {
-                gAtBat[0x37734] = 1;
+            if (((PitchingLine *)gMatch->fielder[0].record)->pitches == 0 && ((PitchingLine *)gMatch->fielder[0].record)->outs == 0) {
+                ((AtBatState *)gAtBat)->warmUp = 1;
             }
             if (Match_IsSuccessMode() || Match_IsLifeMode()) {
                 if (self->window != 0) {
@@ -1503,19 +1514,19 @@ extern "C" void QuickPlayScreen_UpdatePlay(u8 *arg0) {
             QuickPlay_CopyView();
         }
         fn_1_50E938();
-            if (gMatch->unk84 == 0xFF || gMatch->unk59 != 0) {
+            if (gMatch->unk84 == 0xFF || gMatch->walkOff != 0) {
                 gMatch->unk84 = 0xFF;
                 if (self->window != 0) {
-                    gMatch->unk5F = 1;
+                    gMatch->matchOver = 1;
                 }
                 self->timer = 10;
-                PLAY_508254(u8, 0x29) = 1;
-                PLAY_508254(s16, 0x44) = 1;
+                ((MiniMatchState *)gMiniMatch)->unk29 = 1;
+                ((MiniMatchState *)gMiniMatch)->callTimer = 1;
                 NEXT_STEP(self, state143918);
             } else if (gMatch->unk84 != 0) {
-                PLAY_508254(u8, 0x1A2) = 0;
-                PLAY_508254(u8, 0x29) = 1;
-                PLAY_508254(s16, 0x44) = 1;
+                ((MiniMatchState *)gMiniMatch)->unk1A2 = 0;
+                ((MiniMatchState *)gMiniMatch)->unk29 = 1;
+                ((MiniMatchState *)gMiniMatch)->callTimer = 1;
                 if (self->window != 0) {
                     InningBoard_Refresh(self->window);
                 }
@@ -1558,8 +1569,8 @@ extern "C" void QuickPlayScreen_UpdatePlay(u8 *arg0) {
     if (MiniMatch_GetNextNotice()) {
         MiniMatch_StopForNotice();
     }
-    if (PLAY_508254(u8, 0x54) != 0) {
-        PLAY_508254(s16, 0x56) = 100;
+    if (((MiniMatchState *)gMiniMatch)->stopAsked != 0) {
+        ((MiniMatchState *)gMiniMatch)->unk56 = 100;
         if (self->changeText != 0) {
             NoticeCard_ShowNext(self->changeText, 1);
         }
@@ -1567,13 +1578,13 @@ extern "C" void QuickPlayScreen_UpdatePlay(u8 *arg0) {
         return;
     }
     do {
-        PLAY_508254(u8, 0x2A) = 0;
+        ((MiniMatchState *)gMiniMatch)->unk2A = 0;
         MiniMatch_Update();
         QuickPlayScreen_CheckPauseButton((u8 *)self);
         self->frames--;
         ((void (*)(void *))QuickPlayScreen_CountCall)(self);
         ((void (*)(void *))fn_1_50B648)(self);
-        if (PLAY_508254(u8, 0x2A) != 0 || PLAY_508254(u8, 0x29) != 0) {
+        if (((MiniMatchState *)gMiniMatch)->unk2A != 0 || ((MiniMatchState *)gMiniMatch)->unk29 != 0) {
             self->frames = 0;
         }
         if (viewChanged == 0) {
@@ -1589,30 +1600,30 @@ extern "C" void QuickPlayScreen_UpdatePlay(u8 *arg0) {
     QuickPlayScreen_DrawMarks(self);
     QuickPlayScreen_UpdateRunsFlip((u8 *)self);
     QuickPlayScreen_SortDepth(self);
-    if (PLAY_508254(u8, 0x2A) != 0) {
-        if (PLAY_508254(u8, 0x2A) & 1) {
-            PLAY_508254(u8, 0x41) = 2;
+    if (((MiniMatchState *)gMiniMatch)->unk2A != 0) {
+        if (((MiniMatchState *)gMiniMatch)->unk2A & 1) {
+            ((MiniMatchState *)gMiniMatch)->unk41 = 2;
             if (Match_GetBattingSide()) {
                 self->result = 22;
             } else {
                 self->result = 25;
             }
-        } else if (PLAY_508254(u8, 0x2A) & 2) {
-            PLAY_508254(u8, 0x41) = 3;
+        } else if (((MiniMatchState *)gMiniMatch)->unk2A & 2) {
+            ((MiniMatchState *)gMiniMatch)->unk41 = 3;
             if (Match_GetBattingSide()) {
                 self->result = 21;
             } else {
                 self->result = 26;
             }
         }
-        if ((PLAY_508254(u8, 0x2A) & 4) == 0) {
-            PLAY_508254(u8, 0x42) = 0;
-            Injury_ClearPostponed(PLAY_508254(u8, 0x42));
+        if ((((MiniMatchState *)gMiniMatch)->unk2A & 4) == 0) {
+            ((MiniMatchState *)gMiniMatch)->unk42 = 0;
+            Injury_ClearPostponed(((MiniMatchState *)gMiniMatch)->unk42);
             NEXT_STEP(self, state14393C);
             return;
         }
     }
-    if (PLAY_508254(u8, 0x29) != 0) {
+    if (((MiniMatchState *)gMiniMatch)->unk29 != 0) {
         MiniMatch_Update();
         self->wait = viewSteps_5065C8[gQuickPlaySpeed];
         NEXT_STEP(self, state143948);
@@ -1626,15 +1637,15 @@ extern "C" void QuickPlayScreen_UpdatePlay(u8 *arg0) {
     QuickPlayScreen_UpdatePitch(self);
     QuickPlayScreen_UpdatePowerMark((u8 *)self);
     QuickPlayScreen_RefreshScoreboard((u8 *)self);
-    if (self->paused != 0 && PLAY_508254(u8, 3) != 0 && PLAY_508254(u8, 0x29) == 0) {
+    if (self->paused != 0 && ((MiniMatchState *)gMiniMatch)->unk3 != 0 && ((MiniMatchState *)gMiniMatch)->unk29 == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        PLAY_508254(s16, 0x44) = 0;
+        ((MiniMatchState *)gMiniMatch)->callTimer = 0;
         QuickPlayScreen_HideRunnerNames(self);
-        PLAY_508254(u8, 0x41) = 0;
+        ((MiniMatchState *)gMiniMatch)->unk41 = 0;
         QuickPlayScreen_HidePlayPanels((u8 *)self);
         NEXT_STEP(self, state143954);
     }
-    if (PLAY_508254(u8, 0x29) != 0) {
+    if (((MiniMatchState *)gMiniMatch)->unk29 != 0) {
         NEXT_STEP(self, state143960);
     }
 }
@@ -1649,8 +1660,8 @@ extern "C" void QuickPlayScreen_OpenPause(u8 *arg0) {
     extern void QuickPlayScreen_SetState(void *, void *);
     u32 i;
     s32 zero = 0;
-    *(u16 *)(gGameState + 6) = zero;
-    gGameState[9] = zero;
+    ((GameState *)gGameState)->menuSide = zero;
+    ((GameState *)gGameState)->pausePad = zero;
     MatchSub_SaveBackup();
     if (((QuickPlayScreen *)arg0)->inningBoard) {
         InningBoard_Show(((QuickPlayScreen *)arg0)->inningBoard, 0);
@@ -1661,7 +1672,7 @@ extern "C" void QuickPlayScreen_OpenPause(u8 *arg0) {
             ((Self *)arg0)->unk54[i]->vf10(1);
         }
     }
-    SlideGroup_Reset(((QuickPlayScreen *)arg0)->obj244);
+    SlideGroup_Reset(((QuickPlayScreen *)arg0)->slideGroup);
     for (i = 0; i < 4; i++) {
         if (((Self *)arg0)->unk54[i]) {
             SlideGroup_Add(arg0 + 0x244, ((Self *)arg0)->unk54[i]);
@@ -1690,7 +1701,7 @@ void QuickPlayScreen_WaitPauseIn(u8 *arg0) {
     extern void SlideGroup_Update(void *);
     void QuickPlayScreen_SetState();
     State_5065C8 s;
-    SlideGroup_Update(((QuickPlayScreen *)arg0)->obj244);
+    SlideGroup_Update(((QuickPlayScreen *)arg0)->slideGroup);
     if (SlideGroup_IsOver(arg0 + 0x244)) {
         s = state143978;
         QuickPlayScreen_SetState(arg0, &s);
@@ -1745,7 +1756,7 @@ extern "C" void QuickPlayScreen_UpdatePause(u8 *arg0) {
             close = 1;
         } else if (line == 1) {
             Match_ApplyPlaySettings();
-            ((u8 *)gMiniMatch)[0x1A1] = 0;
+            ((MiniMatchState *)gMiniMatch)->playsOwnPart = 0;
             QuickPlay_FinishHalfInningStart();
             NEXT_STEP(self, state143990);
             return;
@@ -1853,7 +1864,7 @@ State_5065C8 state1439F0 = { 0, -1, (s32)QuickPlayScreen_UpdatePlay };
 extern "C" void QuickPlayScreen_WaitPauseOut(u8 *arg0) {
     extern void QuickPlayScreen_SetState(void *, void *);
     VCls5097CC *o;
-    SlideGroup_Update(((QuickPlayScreen *)arg0)->obj244);
+    SlideGroup_Update(((QuickPlayScreen *)arg0)->slideGroup);
     if (SlideGroup_IsOver(arg0 + 0x244)) {
         ((QuickPlayScreen *)arg0)->unk288 = 0;
         o = ((VCls5097CC *)((QuickPlayScreen *)arg0)->unk54);
@@ -1893,7 +1904,7 @@ extern "C" void QuickPlayScreen_OpenTurnMenu(u8 *arg0) {
     if (o) {
         o->vf10(1);
     }
-    SlideGroup_Reset(((QuickPlayScreen *)arg0)->obj244);
+    SlideGroup_Reset(((QuickPlayScreen *)arg0)->slideGroup);
     if (((QuickPlayScreen *)arg0)->unk64) {
         SlideGroup_Add(arg0 + 0x244, ((QuickPlayScreen *)arg0)->unk64);
     }
@@ -1920,7 +1931,7 @@ void QuickPlayScreen_WaitTurnMenuIn(u8 *arg0) {
     extern void SlideGroup_Update(void *);
     void QuickPlayScreen_SetState();
     State_5065C8 s;
-    SlideGroup_Update(((QuickPlayScreen *)arg0)->obj244);
+    SlideGroup_Update(((QuickPlayScreen *)arg0)->slideGroup);
     if (SlideGroup_IsOver(arg0 + 0x244)) {
         s = state143A08;
         QuickPlayScreen_SetState(arg0, &s);
@@ -1936,7 +1947,7 @@ State_5065C8 state143A20 = { 0, -1, (s32)QuickPlayScreen_UpdatePlayerSheet };
 /* Quick play screen: runs the settings of the followed player and opens the sheet of the marked one. */
 extern "C" void QuickPlayScreen_UpdateTurnMenu(u8 *self) {
     if (((s32 (*)(void *))fn_1_5097C4)(((QuickPlayScreen *)self)->quickTurnMenu) != 0) {
-        SlideGroup_Reset(((QuickPlayScreen *)self)->obj244);
+        SlideGroup_Reset(((QuickPlayScreen *)self)->slideGroup);
         if (((QuickPlayScreen *)self)->unk64 != 0) {
             SlideGroup_Add(self + 0x244, ((QuickPlayScreen *)self)->unk64);
         }
@@ -1957,8 +1968,8 @@ extern "C" void QuickPlayScreen_UpdateTurnMenu(u8 *self) {
             u32 i;
 
             for (i = 0; i < 12; i++) {
-                if (((S50958C *)self)->a[i] != 0) {
-                    (((S50958C *)self)->a[i])->v2(0);
+                if (((QuickPlayScreen *)self)->unk44[i] != 0) {
+                    ((V50958C *)((QuickPlayScreen *)self)->unk44[i])->v2(0);
                 }
             }
             if (((V50958C *)((QuickPlayScreen *)self)->unk6C) != 0) {
@@ -1993,7 +2004,7 @@ State_5065C8 state143A2C = { 0, -1, (s32)QuickPlayScreen_UpdatePause };
 extern "C" void QuickPlayScreen_WaitTurnMenuOut(u8 *arg0) {
     extern void QuickPlayScreen_SetState(void *, void *);
     VCls5097CC *o;
-    SlideGroup_Update(((QuickPlayScreen *)arg0)->obj244);
+    SlideGroup_Update(((QuickPlayScreen *)arg0)->slideGroup);
     if (SlideGroup_IsOver(arg0 + 0x244)) {
         o = ((VCls5097CC *)((QuickPlayScreen *)arg0)->unk64);
         if (o) {
@@ -2030,7 +2041,7 @@ extern "C" void QuickPlayScreen_UpdatePlayerSheet(QuickPlayScreen *self) {
             }
             p += 4;
         }
-        o = ((VCls5097CC *)((QuickPlayScreen *)self)->unk6C);
+        o = ((VCls5097CC *)self->unk6C);
         if (o) {
             o->vf10(0);
         }
@@ -2050,8 +2061,8 @@ extern "C" void QuickPlayScreen_LeavePlayerSheet(QuickPlayScreen *self) {
     extern void QuickPlayScreen_SetState(void *, void *);
     if (self->unk28D != 0) {
         CursorFrame_SetStill((void *)fn_1_509314(self->unk234), 0);
-        (((VCls5097CC *)((QuickPlayScreen *)self)->unk64))->vf10(0);
-        (((VCls5097CC *)((QuickPlayScreen *)self)->unk68))->vf10(0);
+        (((VCls5097CC *)self->unk64))->vf10(0);
+        (((VCls5097CC *)self->unk68))->vf10(0);
         State_5065C8 s = state143A44;
         QuickPlayScreen_SetState((u8 *)self, &s);
     } else {
@@ -2084,14 +2095,14 @@ extern "C" void QuickPlayScreen_UpdateBreak(u8 *arg0) {
     QuickPlayScreen_RefreshOrders(self, 0);
     if (--self->wait < 0) {
         self->wait = viewSteps_5065C8[gQuickPlaySpeed];
-        if (gMatch->unk84 == 0xFF || gMatch->unk59 != 0) {
+        if (gMatch->unk84 == 0xFF || gMatch->walkOff != 0) {
             self->step = 4;
             if (self->callText != 0) {
                 CallText_Show(self->callText, 1);
                 CallText_SetPos(self->callText, 256.0f, 152.0f);
                 CallText_SetOpacity(self->callText, 1.0f);
             }
-            if (*(s32 *)(((u8 *)gMatch) + 0x78) != 0) {
+            if (gMatch->winner != 0) {
                 QuickPlayScreen_SetCall(self, 14);
             } else if (Match_IsSeasonMode() != 0 && ((s32 (*)(u8 *))Season_IsSpringTraining)(((u8 *(*)(void))Season_GetCalendar)()) != 0) {
                 QuickPlayScreen_SetCall(self, 14);
@@ -2100,7 +2111,7 @@ extern "C" void QuickPlayScreen_UpdateBreak(u8 *arg0) {
             }
             QuickPlayScreen_HideRunsFlip((u8 *)self);
             if (self->window != 0) {
-                gMatch->unk5F = 1;
+                gMatch->matchOver = 1;
                 InningBoard_Show(self->window, 1);
                 InningBoard_Refresh(self->window);
                 fn_1_A52D0((u8 *)self->window, 0);
@@ -2111,7 +2122,7 @@ extern "C" void QuickPlayScreen_UpdateBreak(u8 *arg0) {
             if (Match_IsSuccessMode() || Match_IsLifeMode()) {
                 self->timer = 1;
             } else {
-                if (gMatch->unk1A074 != 0xFF || gMatch->unk1A084 != 0xFF) {
+                if (gMatch->pitchingHero.kind != 0xFF || gMatch->battingHero.kind != 0xFF) {
                     self->timer = 180;
                     if (self->changeText != 0) {
                         fn_1_509E24(self->changeText, 1);
@@ -2125,13 +2136,13 @@ extern "C" void QuickPlayScreen_UpdateBreak(u8 *arg0) {
                 }
             }
             NEXT_STEP(self, state143A5C);
-        } else if (((u8 *)gMiniMatch)[0x29] != 0) {
+        } else if (((MiniMatchState *)gMiniMatch)->unk29 != 0) {
             self->step = 3;
             Times_509A50 times = timesOfView_509A50;
             self->timer = times.frames[gQuickPlaySpeed];
             QuickPlayScreen_SetCall(self, 17);
             if (gQuickPlaySpeed != 1) {
-                *(s16 *)((u8 *)gMiniMatch + 0x44) = 58;
+                ((MiniMatchState *)gMiniMatch)->callTimer = 58;
             }
             if (self->callText != 0) {
                 CallText_Show(self->callText, 1);
@@ -2177,7 +2188,7 @@ extern "C" void QuickPlayScreen_RefreshSpeed(u8 *);
 extern "C" void QuickPlayScreen_UpdateBreakLeaving(u8 *arg0) {
     Hud_5065C8 *self = (Hud_5065C8 *)arg0;
     ((void (*)(void *))QuickPlayScreen_CountCall)(self);
-    if (*(s16 *)((u8 *)gMiniMatch + 0x44) != 0) {
+    if (((MiniMatchState *)gMiniMatch)->callTimer != 0) {
         return;
     }
     if (self->callText != 0 && CallText_GetX(self->callText) > 256.0f) {
@@ -2197,7 +2208,7 @@ extern "C" void QuickPlayScreen_UpdateBreakLeaving(u8 *arg0) {
         if (self->unk200 != 0) {
             SkillStrip_SetVisible(self->unk200, 0);
         }
-        ((u8 *)gMiniMatch)[0x29] = 0;
+        ((MiniMatchState *)gMiniMatch)->unk29 = 0;
         if (gQuickPlaySpeed <= 3) {
             NEXT_STEP(self, state143A80);
         } else {
@@ -2216,7 +2227,7 @@ extern "C" void QuickPlayScreen_UpdateBreakLeaving(u8 *arg0) {
 
 /* Gets how far to the right the word of a call is. */
 f32 CallText_GetX(void *arg0) {
-    return *(f32 *)(*(u8 **)((u8 *)arg0 + 0xc) + 0x40);
+    return *(f32 *)((u8 *)((CallText *)arg0)->button + 0x40);
 }
 State_5065C8 state143A98 = { 0, -1, (s32)QuickPlayScreen_GoToScreen };
 State_5065C8 state143AA4 = { 0, -1, (s32)QuickPlayScreen_UpdatePlay };
@@ -2229,14 +2240,14 @@ extern "C" s32 QuickPlay_HasPitcherChanged(void);
 extern "C" void QuickPlayScreen_CheckPitcher(u8 *arg0) {
     Hud_5065C8 *self = (Hud_5065C8 *)arg0;
     if (Match_GetFieldingTeamNumber() == 0 && Match_IsSideAutomatic(Match_GetFieldingTeamNumber()) <= 0 && gQuickPlaySpeed != 1 && ((u8 (*)(void *))QuickPlay_NeedsRealPitcher)(self) != 0) {
-        ((u8 *)gMiniMatch)[0x42] = 0;
-        ((u8 *)gMiniMatch)[0x41] = 2;
+        ((MiniMatchState *)gMiniMatch)->unk42 = 0;
+        ((MiniMatchState *)gMiniMatch)->unk41 = 2;
         self->result = 22;
         NEXT_STEP(self, state143A98);
         return;
     }
     if (gMatch->hasDesignatedHitter == 0 && Match_GetFieldingTeamNumber() == 0 && gQuickPlaySpeed != 1 && ((u8 (*)(void *))QuickPlay_HasPitcherChanged)(self) != 0) {
-        if ((gMatch->fielder[0].record)[0x19] == 0) {
+        if (((PitchingLine *)gMatch->fielder[0].record)->battersFaced == 0) {
             fn_1_73BEB4();
         } else {
             fn_1_73BECC();
@@ -2261,9 +2272,9 @@ void QuickPlayScreen_UpdateNotice(QuickPlayScreen *self) {
         CallText_Show(self->unk1F4, 0);
     }
     p = (u8 *)gMiniMatch;
-    if ((*(u16 *)(p + 0x56))-- == 0) {
+    if ((*(u16 *)&((MiniMatchState *)p)->unk56)-- == 0) {
         if (MiniMatch_GetNextNotice() == 0) {
-            *((u8 *)gMiniMatch + 0x54) = 0;
+            ((MiniMatchState *)gMiniMatch)->stopAsked = 0;
             if (self->noticeCard != 0) {
                 NoticeCard_SetVisible(self->noticeCard, 0);
             }
@@ -2271,7 +2282,7 @@ void QuickPlayScreen_UpdateNotice(QuickPlayScreen *self) {
             s = (*(State_5065C8 *)lbl_1_data_143AB0);
             QuickPlayScreen_SetState((u8 *)self, &s);
         } else {
-            *(s16 *)((u8 *)gMiniMatch + 0x56) = 100;
+            ((MiniMatchState *)gMiniMatch)->unk56 = 100;
             if (self->noticeCard != 0) {
                 NoticeCard_ShowNext(self->noticeCard, 1);
             }
@@ -2333,9 +2344,9 @@ void QuickPlayScreen_GoToField(QuickPlayScreen *self) {
     void QuickPlayScreen_SetState();
     State_5065C8 s;
     Match_AssignPlayers();
-    gAtBat[0x3767C] = 0;
+    ((AtBatState *)gAtBat)->powerSwing = 0;
     AtBat_SetState(7);
-    if (Match_IsLifeMode() != 0 && (gMatch->batter.unk10)[0x36] != 0xB) {
+    if (Match_IsLifeMode() != 0 && ((BattingLine *)(u8 *)gMatch->batter.batting)->firstPosition != 0xB) {
         AtBat_SetState(2);
     }
     if (gMatch->outs > 2) {
@@ -2406,7 +2417,7 @@ void QuickPlayScreen_WaitLifeTurnIn(u8 *arg0) {
     extern void SlideGroup_Update(void *);
     void QuickPlayScreen_SetState();
     State_5065C8 s;
-    SlideGroup_Update(((QuickPlayScreen *)arg0)->obj244);
+    SlideGroup_Update(((QuickPlayScreen *)arg0)->slideGroup);
     if (SlideGroup_IsOver(arg0 + 0x244)) {
         s = (*(State_5065C8 *)lbl_1_data_143B04);
         QuickPlayScreen_SetState(arg0, &s);
@@ -2449,18 +2460,18 @@ void QuickPlayScreen_DrawBall(void *arg0) {
     if (Match_IsSuccessMode() || Match_IsLifeMode()) {
         return;
     }
-    if (G50->x1FE == 0) {
+    if (((MiniMatchState *)G50)->unk1FE == 0) {
         V50(o->a, 0);
         V50(o->b, 0);
         return;
     }
     V50(o->a, 1);
     V50(o->b, 1);
-    MiniMatch_FieldToScreen(&x, &y, &z, G50->x208, G50->x20C, 0.0f);
+    MiniMatch_FieldToScreen(&x, &y, &z, ((MiniMatchState *)G50)->ballX, ((MiniMatchState *)G50)->ballY, 0.0f);
     Pane_SetPosXY(o->a, x, y);
-    MiniMatch_FieldToScreen(&x, &y, &z, G50->x208, G50->x20C, G50->x210);
+    MiniMatch_FieldToScreen(&x, &y, &z, ((MiniMatchState *)G50)->ballX, ((MiniMatchState *)G50)->ballY, ((MiniMatchState *)G50)->ballZ);
     Pane_SetPosXY(o->b, x, y);
-    if (G50->x210 > 5.0f) {
+    if (((MiniMatchState *)G50)->ballZ > 5.0f) {
         Picture_Load(o->b, FILE_season_speed_game_common, 0x40104748);
     } else {
         Picture_Load(o->b, FILE_season_speed_game_common, 0x40104790);
@@ -2490,7 +2501,7 @@ extern "C" void QuickPlayScreen_DrawFielders(void *arg0) {
         return;
     }
     for (i = 0; i < 9; i++) {
-        if (EN[0x4C3] == 0) {
+        if (((MiniMatchState *)gMiniMatch)->man[i].shown == 0) {
             MiniMan_SetVisible((Obj510E48 *)((S50A8 *)arg0)->arr[i], 0);
         } else {
             MiniMan_SetVisible((Obj510E48 *)((S50A8 *)arg0)->arr[i], 1);
@@ -2514,15 +2525,15 @@ extern "C" void QuickPlayScreen_DrawFielders(void *arg0) {
             }
             {
                 s32 has = gMatch->bottom == 0;
-                s32 n = Player_GetRecordTeam(*(void **)(*(u8 **)(EN + 0x528) + 0xC));
-                if (((s32 (*)(void *, u8, s32, s32))MiniMan_HasPinstripes)(*(void **)(EN + 0x528), n, 0, has)) {
-                    ((s32 (*)(s32, s32, s32))MiniMan_SetPictures)((s32)(((S50A8 *)arg0)->arr[i]), (s32)(tex), (s32)(*(void **)(EN + 0x518)));
+                s32 n = Player_GetRecordTeam(*(void **)((u8 *)&((Player *)(u8 *)((MiniMatchState *)gMiniMatch)->man[i].player)->shortName[6]));
+                if (((s32 (*)(void *, u8, s32, s32))MiniMan_HasPinstripes)(((MiniMatchState *)gMiniMatch)->man[i].player, n, 0, has)) {
+                    ((s32 (*)(s32, s32, s32))MiniMan_SetPictures)((s32)(((S50A8 *)arg0)->arr[i]), (s32)(tex), (s32)(((MiniMatchState *)gMiniMatch)->man[i].picture58));
                 } else {
-                    ((s32 (*)(s32, s32, s32))MiniMan_SetPictures)((s32)(((S50A8 *)arg0)->arr[i]), (s32)(tex), (s32)(*(void **)(EN + 0x51C)));
+                    ((s32 (*)(s32, s32, s32))MiniMan_SetPictures)((s32)(((S50A8 *)arg0)->arr[i]), (s32)(tex), (s32)(((MiniMatchState *)gMiniMatch)->man[i].picture5C));
                 }
-                ((void (*)(void *, void *, s32, s32))Hud_ShowPlayerIcon)(((S50A8 *)arg0)->arr[i], *(void **)(EN + 0x528), 0, has);
+                ((void (*)(void *, void *, s32, s32))Hud_ShowPlayerIcon)(((S50A8 *)arg0)->arr[i], ((MiniMatchState *)gMiniMatch)->man[i].player, 0, has);
             }
-            if (EN[0x52F] != 0) {
+            if (((MiniMatchState *)gMiniMatch)->man[i].flipped != 0) {
                 MiniMan_Mirror((u8 *)((S50A8 *)arg0)->arr[i]);
             }
                 MiniMan_UpdateMark((Obj510E48 *)((S50A8 *)arg0)->arr[i]);
@@ -2545,7 +2556,7 @@ extern "C" void QuickPlayScreen_DrawRunners(void *arg0) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        if (PLAYER_50AA[0x8B3] == 0) {
+        if (((MiniMatchState *)gMiniMatch)->run[i].shown == 0) {
             MiniMan_SetVisible((Obj510E48 *)((S50AA *)arg0)->arr[i], 0);
         } else {
             MiniMan_SetVisible((Obj510E48 *)((S50AA *)arg0)->arr[i], 1);
@@ -2565,15 +2576,15 @@ extern "C" void QuickPlayScreen_DrawRunners(void *arg0) {
             }
             {
                 s32 has = gMatch->bottom != 0;
-                s32 n = Player_GetRecordTeam(*(void **)(*(u8 **)(PLAYER_50AA + 0x918) + 0xC));
-                if (((s32 (*)(void *, u8, s32, s32))MiniMan_HasPinstripes)(*(void **)(PLAYER_50AA + 0x918), n, 1, has)) {
-                    ((s32 (*)(s32, s32, s32))MiniMan_SetPictures)((s32)(((S50AA *)arg0)->arr[i]), (s32)(tex), (s32)(*(void **)(PLAYER_50AA + 0x908)));
+                s32 n = Player_GetRecordTeam(*(void **)((u8 *)&((Player *)(u8 *)((MiniMatchState *)gMiniMatch)->run[i].player)->shortName[6]));
+                if (((s32 (*)(void *, u8, s32, s32))MiniMan_HasPinstripes)(((MiniMatchState *)gMiniMatch)->run[i].player, n, 1, has)) {
+                    ((s32 (*)(s32, s32, s32))MiniMan_SetPictures)((s32)(((S50AA *)arg0)->arr[i]), (s32)(tex), (s32)(((MiniMatchState *)gMiniMatch)->run[i].picture58));
                 } else {
-                    ((s32 (*)(s32, s32, s32))MiniMan_SetPictures)((s32)(((S50AA *)arg0)->arr[i]), (s32)(tex), (s32)(*(void **)(PLAYER_50AA + 0x90C)));
+                    ((s32 (*)(s32, s32, s32))MiniMan_SetPictures)((s32)(((S50AA *)arg0)->arr[i]), (s32)(tex), (s32)(((MiniMatchState *)gMiniMatch)->run[i].picture5C));
                 }
-                ((void (*)(void *, void *, s32, s32))Hud_ShowPlayerIcon)(((S50AA *)arg0)->arr[i], *(void **)(PLAYER_50AA + 0x918), 1, has);
+                ((void (*)(void *, void *, s32, s32))Hud_ShowPlayerIcon)(((S50AA *)arg0)->arr[i], ((MiniMatchState *)gMiniMatch)->run[i].player, 1, has);
             }
-            if (PLAYER_50AA[0x91F] != 0) {
+            if (((MiniMatchState *)gMiniMatch)->run[i].flipped != 0) {
                 MiniMan_Mirror((u8 *)((S50AA *)arg0)->arr[i]);
             }
                 MiniMan_UpdateMark((Obj510E48 *)((S50AA *)arg0)->arr[i]);
@@ -2587,11 +2598,11 @@ extern "C" void QuickPlayScreen_DrawRunners(void *arg0) {
 void QuickPlayScreen_MarkFielders(u8 *arg0) {
     u8 *q;
     u32 i;
-    if (*((u8 *)gMiniMatch + 0x1D4) != 0) {
-        *((u8 *)gMiniMatch + 0x1D4) = 0;
+    if (((MiniMatchState *)gMiniMatch)->unk1D4 != 0) {
+        ((MiniMatchState *)gMiniMatch)->unk1D4 = 0;
         q = arg0;
         for (i = 0; i < 9; i++, q += 4) {
-            if (*((u8 *)gMiniMatch + i * 0x70 + 0x4C3) == 1) {
+            if (((MiniMatchState *)gMiniMatch)->man[i].shown == 1) {
                 MiniMan_ShowMark(((QuickPlayScreen *)q)->unk1D0, 1, 0x40);
             }
         }
@@ -2603,11 +2614,11 @@ void QuickPlayScreen_MarkRunners(u8 *arg0) {
     Bss_EAD8 *p = gMiniMatch;
     u8 *q;
     u32 i;
-    if (*((u8 *)p + 0x1CE) != 0) {
-        *((u8 *)p + 0x1CE) = 0;
+    if (((MiniMatchState *)p)->unk1CE != 0) {
+        ((MiniMatchState *)p)->unk1CE = 0;
         q = arg0;
         for (i = 0; i < 4; i++, q += 4) {
-            if (*((u8 *)gMiniMatch + i * 0x70 + 0x8B3) == 1) {
+            if (((MiniMatchState *)gMiniMatch)->run[i].shown == 1) {
                 MiniMan_ShowMark(((QuickPlayScreen *)q)->miniMan, 1, 0x40);
             }
         }
@@ -2637,12 +2648,12 @@ void QuickPlayScreen_DrawMarks(void *arg0) {
     }
     for (i = 0; i < 20; i++) {
         s32 off = (u8)i * 0x1C;
-        E50ADEC *e = (E50ADEC *)(GB + 0xA70 + off);
+        E50ADEC *e = (E50ADEC *)((u8 *)&((MiniMatchState *)GB)->marks[(u8)i]);
         if (e->f0 == 0) {
             C50A(o->obj[(u8)i], 0);
         } else {
             C50A(o->obj[(u8)i], 1);
-            Picture_SetData(o->obj[(u8)i], (void *)(((E50ADEC *)(GB + 0xA70 + off))->pic));
+            Picture_SetData(o->obj[(u8)i], (void *)(((MiniMatchState *)GB)->marks[(u8)i].picture));
             e = (E50ADEC *)(GB + 0xA70 + off);
             if ((s32)e->f1 != 1) {
                 MiniMatch_FieldToScreen(&x, &y, &z, e->x, e->y, e->z);
@@ -2655,16 +2666,16 @@ void QuickPlayScreen_DrawMarks(void *arg0) {
                     if (idx > 3) {
                         continue;
                     }
-                    px = g->q[idx].x;
-                    py = g->q[idx].y;
-                    pz = g->q[idx].z;
+                    px = ((MiniMatchState *)g)->run[idx].x;
+                    py = ((MiniMatchState *)g)->run[idx].y;
+                    pz = ((MiniMatchState *)g)->run[idx].z;
                 } else {
                     if (idx > 8) {
                         continue;
                     }
-                    px = g->p[idx].x;
-                    py = g->p[idx].y;
-                    pz = g->p[idx].z;
+                    px = ((MiniMatchState *)g)->man[idx].x;
+                    py = ((MiniMatchState *)g)->man[idx].y;
+                    pz = ((MiniMatchState *)g)->man[idx].z;
                 }
                 MiniMatch_FieldToScreen(&x, &y, &z, px, py, 3.0f + pz);
                 Pane_SetPosXY(o->obj[(u8)i], x, y);
@@ -2683,7 +2694,7 @@ extern u8 gQuickPlaySpeed;
 extern "C" void QuickPlayScreen_ClearMarks(void **arg0) {
     u32 i;
     for (i = 0; i < 20; i++) {
-        *((u8 *)gMiniMatch + i * 0x1C + 0xA70) = 0;
+        ((MiniMatchState *)gMiniMatch)->marks[i].on = 0;
         if (arg0[0x22 + i] != 0) {
             ((VObj50AF7C *)arg0[0x22 + i])->vf10(0);
         }
@@ -2709,7 +2720,7 @@ void QuickPlayScreen_RefreshPitcherPanel(void *arg0) {
     if (Match_IsSuccessMode() != 0 || Match_IsLifeMode() != 0) {
         return;
     }
-    if (*(s32 *)((u8 *)&((QuickPlayScreen *)self)->unk208) != 0) {
+    if (self->unk208 != 0) {
         if (MiniMatch_IsBallInPlay() == 0 || gQuickPlaySpeed == 1) {
             QuickPlayScreen_FillPitcherPanel(self->unk208, 1);
         } else {
@@ -2822,7 +2833,7 @@ extern "C" s32 QuickPlayScreen_DrawCall(void *arg0) {
     if (self->sprites[1] != 0) {
         SHOW_5065C8(self->sprites[1], 0);
     }
-    if (*(s16 *)((u8 *)gMiniMatch + 0x44) <= 0) {
+    if (((MiniMatchState *)gMiniMatch)->callTimer <= 0) {
         return 0;
     }
     if (self->callText != 0) {
@@ -2830,7 +2841,7 @@ extern "C" s32 QuickPlayScreen_DrawCall(void *arg0) {
         CallText_SetOpacity(self->callText, 1.0f);
         CallText_SetX((u8 *)self->callText, 256.0f);
     }
-    if (((u8 *)gMiniMatch)[0x46] == 3) {
+    if (((MiniMatchState *)gMiniMatch)->call == 3) {
         if (self->callText != 0) {
             CallText_SetHeight(self->callText, 112.0f);
         }
@@ -2839,8 +2850,8 @@ extern "C" s32 QuickPlayScreen_DrawCall(void *arg0) {
             CallText_SetHeight(self->callText, 273.0f);
         }
     }
-    QuickPlayScreen_SetCall(self, ((u8 *)gMiniMatch)[0x46]);
-    if (((u8 *)gMiniMatch)[0x46] == 3 && ((u8 *)gMiniMatch)[0x47] != 0 && Match_IsSeasonMode() != 0 && Season_IsAllStarDay(((u8 *(*)(void))Season_GetCalendar)()) == 0) {
+    QuickPlayScreen_SetCall(self, ((MiniMatchState *)gMiniMatch)->call);
+    if (((MiniMatchState *)gMiniMatch)->call == 3 && ((MiniMatchState *)gMiniMatch)->unk47 != 0 && Match_IsSeasonMode() != 0 && Season_IsAllStarDay(((u8 *(*)(void))Season_GetCalendar)()) == 0) {
         if (self->sprites[0] != 0) {
             SHOW_5065C8(self->sprites[0], 0);
         }
@@ -2851,7 +2862,7 @@ extern "C" s32 QuickPlayScreen_DrawCall(void *arg0) {
             SHOW_5065C8(self->sprites[1], 1);
         }
         u16 tens, ones;
-        Math_SplitTwoDigits(((u8 *)gMiniMatch)[0x47], &tens, &ones);
+        Math_SplitTwoDigits(((MiniMatchState *)gMiniMatch)->unk47, &tens, &ones);
         const u32 bigDigits[10] = { 0x400B74C4, 0x400B750C, 0x400B7554, 0x400B759C, 0x400B75E4, 0x400B762C, 0x400B7674, 0x400B76BC, 0x400B7704, 0x400B774C };
         const u32 smallDigits[10] = { 0x400B7190, 0x400B71D8, 0x400B7220, 0x400B7268, 0x400B72B0, 0x400B72F8, 0x400B7340, 0x400B73A4, 0x400B73EC, 0x400B7434 };
         if (tens != 0) {
@@ -2875,13 +2886,13 @@ extern void MiniMan_HideMark(void *);
 extern u8 *gAtBat;
 /* Sets how far to the right the word of a call is. */
 void CallText_SetX(u8 *arg0, f32 arg1) {
-    *(f32 *)(*(u8 **)(arg0 + 0xC) + 0x40) = arg1;
+    *(f32 *)((u8 *)((CallText *)arg0)->button + 0x40) = arg1;
 }
 
 void fn_1_50B648(void) {
     u8 *p = (u8 *)gMiniMatch;
-    if (p[0x58] != 0) {
-        p[0x58] = p[0x58] - 1;
+    if (((MiniMatchState *)p)->unk58 != 0) {
+        ((MiniMatchState *)p)->unk58 = ((MiniMatchState *)p)->unk58 - 1;
     }
 }
 extern void PitchName_Refresh(void *);
@@ -2897,7 +2908,7 @@ void QuickPlayScreen_UpdatePitch(void *arg0) {
             PitchSpeed_SetVisible(self->countB, 0);
         }
     }
-    if (((u8 *)gMiniMatch)[0x59] == 2) {
+    if (((MiniMatchState *)gMiniMatch)->unk59 == 2) {
         return;
     }
     if (self->countA != 0) {
@@ -2906,7 +2917,7 @@ void QuickPlayScreen_UpdatePitch(void *arg0) {
     if (self->countB != 0) {
         PitchSpeed_SetVisible(self->countB, 0);
     }
-    if (((u8 *)gMiniMatch)[0x59] == 0) {
+    if (((MiniMatchState *)gMiniMatch)->unk59 == 0) {
         return;
     }
     if (self->countA != 0) {
@@ -2919,14 +2930,14 @@ void QuickPlayScreen_UpdatePitch(void *arg0) {
         PitchSpeed_SetVisible(self->countB, 1);
         PitchSpeed_SetPos(self->countB, 256.0f, 373.0f);
     }
-    ((u8 *)gMiniMatch)[0x59] = 2;
+    ((MiniMatchState *)gMiniMatch)->unk59 = 2;
 }
 
 /* Shows the mark over the batter while he has the power swing on. */
 void QuickPlayScreen_UpdatePowerMark(u8 *arg0) {
     QuickPlayScreen *self = (QuickPlayScreen *)arg0;
     if (Match_IsLifeMode() == 0) {
-        if (MiniMatch_IsBatterUp() == 0 || gAtBat[0x3767C] == 0) {
+        if (MiniMatch_IsBatterUp() == 0 || ((AtBatState *)gAtBat)->powerSwing == 0) {
             MiniMan_HideMark(self->miniMan);
         } else {
             MiniMan_ShowMark(self->miniMan, 0, 0xFF);
@@ -2984,7 +2995,7 @@ extern "C" void QuickPlayScreen_SortDepth(void *arg0) {
     if (self->layers[1] != 0) {
         Node_SetDrawPassTree(self->layers[1], 8);
     }
-    if (*(f32 *)((u8 *)gMiniMatch + 0x210) > 2.0f) {
+    if (((MiniMatchState *)gMiniMatch)->ballZ > 2.0f) {
         Pane_SetZ(self->sprites[4], 1.0f);
     } else {
         f32 height = 448.0f - Pane_GetY(self->sprites[4]);
@@ -2992,8 +3003,8 @@ extern "C" void QuickPlayScreen_SortDepth(void *arg0) {
     }
     Pane_SetZ(self->sprites[3], 44.8f);
     for (i = 0; i < 20; i++) {
-        if (((u8 *)gMiniMatch)[i * 0x1C + 0xA70] != 0) {
-            if (((u8 *)gMiniMatch)[i * 0x1C + 0xA71] == 0) {
+        if (((MiniMatchState *)gMiniMatch)->marks[i].on != 0) {
+            if (((MiniMatchState *)gMiniMatch)->marks[i].kind == 0) {
                 Pane_SetZ(self->sprites[5 + i], 44.8f);
             } else {
                 Pane_SetZ(self->sprites[5 + i], 0.0f);
@@ -3007,15 +3018,15 @@ extern "C" void QuickPlayScreen_SortDepth(void *arg0) {
         Pane_SetZ(self->sprites[i], 0.0f);
     }
     for (i = 0; i < 4; i++) {
-        if (((u8 *)gMiniMatch)[i * 0x70 + 0x8B3] != 0) {
+        if (((MiniMatchState *)gMiniMatch)->run[i].shown != 0) {
             f32 height = 448.0f - fn_1_5108E0(self->runners[i]);
-            s32 order = fn_1_294DC0(*(u16 *)((u8 *)gMiniMatch + i * 0x70 + 0x8E6), *(u16 *)((u8 *)gMiniMatch + i * 0x70 + 0x8EC), ((u8 *)gMiniMatch)[i * 0x70 + 0x91F]);
+            s32 order = fn_1_294DC0(((MiniMatchState *)gMiniMatch)->run[i].look, ((MiniMatchState *)gMiniMatch)->run[i].tilt, ((MiniMatchState *)gMiniMatch)->run[i].flipped);
             MiniMan_SetDepth(self->runners[i], order, 0.1f * height);
         }
     }
     for (u32 j = 0; j < 9; j++) {
         f32 height = 448.0f - fn_1_5108E0(self->fielders[j]);
-        s32 order = fn_1_294DC0(*(u16 *)((u8 *)gMiniMatch + j * 0x70 + 0x4F6), *(u16 *)((u8 *)gMiniMatch + j * 0x70 + 0x4FC), ((u8 *)gMiniMatch)[j * 0x70 + 0x52F]);
+        s32 order = fn_1_294DC0(((MiniMatchState *)gMiniMatch)->man[j].look, ((MiniMatchState *)gMiniMatch)->man[j].tilt, ((MiniMatchState *)gMiniMatch)->man[j].flipped);
         MiniMan_SetDepth(self->fielders[j], order, 0.1f * height);
     }
 }
@@ -3042,7 +3053,7 @@ extern "C" void QuickPlayScreen_DrawAtBat(u8 *arg0) {
             o->vf10(0);
         }
     }
-    ((u8 *)gMiniMatch)[0x1FE] = 0;
+    ((MiniMatchState *)gMiniMatch)->unk1FE = 0;
     QuickPlayScreen_DrawBall(arg0);
     QuickPlayScreen_RefreshPitcherPanel(arg0);
     QuickPlayScreen_RefreshBatterPanel(arg0);
@@ -3052,18 +3063,18 @@ extern "C" void QuickPlayScreen_DrawAtBat(u8 *arg0) {
 extern "C" u8 *gGameState;
 extern "C" s32 Match_IsSeasonMode(void);
 extern "C" s32 fn_1_50BC38(void) {
-    if (*(u16 *)(gGameState + 4) != 0) {
-        ((u8 *)gMiniMatch)[0x188] = 1;
-        ((u8 *)gMiniMatch)[0x18A] = 2;
-        ((u8 *)gMiniMatch)[0x1C4] = 1;
-        ((u8 *)gMiniMatch)[0x189] = 0;
-        ((u8 *)gMiniMatch)[0x18B] = 1;
+    if (((GameState *)gGameState)->firstTeamHome != 0) {
+        ((MiniMatchState *)gMiniMatch)->unk188[0] = 1;
+        ((MiniMatchState *)gMiniMatch)->unk188[2] = 2;
+        ((MiniMatchState *)gMiniMatch)->unk1C4 = 1;
+        ((MiniMatchState *)gMiniMatch)->unk188[1] = 0;
+        ((MiniMatchState *)gMiniMatch)->unk188[3] = 1;
     } else {
-        ((u8 *)gMiniMatch)[0x189] = 1;
-        ((u8 *)gMiniMatch)[0x18B] = 2;
-        ((u8 *)gMiniMatch)[0x1C5] = 1;
-        ((u8 *)gMiniMatch)[0x188] = 0;
-        ((u8 *)gMiniMatch)[0x18A] = 1;
+        ((MiniMatchState *)gMiniMatch)->unk188[1] = 1;
+        ((MiniMatchState *)gMiniMatch)->unk188[3] = 2;
+        ((MiniMatchState *)gMiniMatch)->unk1C5 = 1;
+        ((MiniMatchState *)gMiniMatch)->unk188[0] = 0;
+        ((MiniMatchState *)gMiniMatch)->unk188[2] = 1;
     }
     return 1;
 }
@@ -3071,9 +3082,9 @@ extern "C" s32 fn_1_50BC38(void) {
 /* In Season, notes that the pause was asked for. */
 extern "C" void QuickPlayScreen_CheckPauseButton(u8 *arg0) {
     if (Match_IsSeasonMode() != 0) {
-        if ((*(u32 *)((u8 *)Input_GetPad(0) + 0x14) & 1) != 0) {
+        if ((((InputPad *)Input_GetPad(0))->pressed & 1) != 0) {
             ((QuickPlayScreen *)arg0)->unk288 = 1;
-            ((u8 *)gMiniMatch)[0x42] = 0;
+            ((MiniMatchState *)gMiniMatch)->unk42 = 0;
         }
     }
 }
@@ -3129,27 +3140,27 @@ extern "C" s32 Match_CheckHandOver(void *arg0) {
         Match_IsLifeMode();
     }
     kind = 0;
-    team = ((u8 *)gMatch) + 0x6D8;
-    order = ((u8 *)gMatch) + 0x77A0;
+    team = (u8 *)&gMatch->teamData[0];
+    order = (u8 *)&gMatch->rosters[0];
     self->unk27D = 0;
     if (Match_IsSeasonMode() != 0) {
         choice = (Choice_50BD28 *)SeasonOptions_GetOwnPart();
     } else if (Match_IsLifeMode()) {
         s32 player = Life_GetPlayerId();
         if (Life_IsPitcher() != 0) {
-            if (TEAM_50BD28(0x19EF4) == team) {
-                s32 current = PLAYER_50BD28(0x19F98);
+            if (gMatch->teams[1] == team) {
+                s32 current = ((MatchTeam *)team)->players[gMatch->fielder[0].player].id;
                 if (current == player) {
                     return 2;
                 }
             } else if (LifeSettings_GetAutoPitcherBatting(LifeSeason_GetSettings()) == 0) {
-                s32 current = PLAYER_50BD28(0x19F08);
+                s32 current = ((MatchTeam *)team)->players[gMatch->batter.player].id;
                 if (current == player) {
                     return 2;
                 }
             }
-        } else if (TEAM_50BD28(0x19EF0) == team) {
-            s32 current = PLAYER_50BD28(0x19F08);
+        } else if (gMatch->teams[0] == team) {
+            s32 current = ((MatchTeam *)team)->players[gMatch->batter.player].id;
             if (current == player) {
                 return 2;
             }
@@ -3158,31 +3169,31 @@ extern "C" s32 Match_CheckHandOver(void *arg0) {
     } else {
         choice = (Choice_50BD28 *)SuccessMatch_GetPlayChoices();
     }
-    if ((s32)choice->innings == 1 && PLAY_50BD28(0x1A2) == 0) {
-        if (choice->batting == 1 && TEAM_50BD28(0x19EF0) == team && Bases_HasScoringPosition()) {
+    if ((s32)choice->innings == 1 && ((MiniMatchState *)gMiniMatch)->unk1A2 == 0) {
+        if (choice->batting == 1 && gMatch->teams[0] == team && Bases_HasScoringPosition()) {
             self->unk27D = 0;
             kind = 3;
-            PLAY_50BD28(0x1A2) = 1;
+            ((MiniMatchState *)gMiniMatch)->unk1A2 = 1;
         }
-        if (choice->batting == 0 && TEAM_50BD28(0x19EF4) == team && Bases_HasScoringThreat()) {
+        if (choice->batting == 0 && gMatch->teams[1] == team && Bases_HasScoringThreat()) {
             self->unk27D = 0;
             kind = 3;
-            PLAY_50BD28(0x1A2) = 1;
+            ((MiniMatchState *)gMiniMatch)->unk1A2 = 1;
         }
     }
-    if (PLAY_50BD28(0x1A3) == 0) {
+    if (((MiniMatchState *)gMiniMatch)->unk1A3 == 0) {
         now = 0;
         if (choice->asBatter) {
             s32 wanted, current, same;
             if (Match_IsSeasonMode() != 0) {
-                current = PLAYER_50BD28(0x19F98);
+                current = ((MatchTeam *)team)->players[gMatch->fielder[0].player].id;
                 wanted = Season_GetFollowedPitcher();
             } else {
                 wanted = choice->batter;
-                current = order[gMatch->fielder[0].player];
+                current = ((SeasonRoster *)order)->seasonPlace[gMatch->fielder[0].player];
             }
             same = 0;
-            if (TEAM_50BD28(0x19EF4) == team && current == wanted) {
+            if (gMatch->teams[1] == team && current == wanted) {
                 same = 1;
             }
             if (choice->batterWhen == 0 && same) {
@@ -3201,14 +3212,14 @@ extern "C" s32 Match_CheckHandOver(void *arg0) {
         if (choice->asPitcher) {
             s32 wanted, current, same;
             if (Match_IsSeasonMode() != 0) {
-                current = PLAYER_50BD28(0x19F08);
+                current = ((MatchTeam *)team)->players[gMatch->batter.player].id;
                 wanted = Season_GetFollowedBatter();
             } else {
                 wanted = choice->pitcher;
-                current = order[gMatch->batter.player];
+                current = ((SeasonRoster *)order)->seasonPlace[gMatch->batter.player];
             }
             same = 0;
-            if (TEAM_50BD28(0x19EF0) == team && current == wanted) {
+            if (gMatch->teams[0] == team && current == wanted) {
                 same = 1;
             }
             if (choice->pitcherWhen == 0 && same) {
@@ -3222,7 +3233,7 @@ extern "C" s32 Match_CheckHandOver(void *arg0) {
         }
         if (now) {
             kind = 4;
-            PLAY_50BD28(0x1A3) = 1;
+            ((MiniMatchState *)gMiniMatch)->unk1A3 = 1;
         }
     }
     if (kind == 3) {
@@ -3254,43 +3265,43 @@ s32 QuickPlayScreen_UpdateSpeed(void *self, s32 f) {
     next = gQuickPlayAskedSpeed;
     if (cur != next && f == 0) {
         if (cur != 1 && next == 1) {
-            if (((u8 *)gMiniMatch)[0x2C] == 1 || ((u8 *)gMiniMatch)[0x2B] == 1) {
+            if (((MiniMatchState *)gMiniMatch)->unk2C == 1 || ((MiniMatchState *)gMiniMatch)->unk2B == 1) {
                 gQuickPlaySpeed = next;
-                gAtBat[0x3756A] = 0;
-                if (((u8 *)gMiniMatch)[0x2C] == 1) {
-                    gAtBat[0x37568] = 1;
-                    gAtBat[0x3756C] = 1;
+                ((AtBatState *)gAtBat)->step = 0;
+                if (((MiniMatchState *)gMiniMatch)->unk2C == 1) {
+                    ((AtBatState *)gAtBat)->state = 1;
+                    ((AtBatState *)gAtBat)->quickStep = 1;
                 } else {
-                    gAtBat[0x37568] = 2;
-                    gAtBat[0x3756C] = 2;
+                    ((AtBatState *)gAtBat)->state = 2;
+                    ((AtBatState *)gAtBat)->quickStep = 2;
                 }
             }
         } else if (cur == 1 && next != 1) {
-            if (gAtBat[0x3756C] == 1) {
-                ((u8 *)gMiniMatch)[1] = 1;
+            if (((AtBatState *)gAtBat)->quickStep == 1) {
+                ((MiniMatchState *)gMiniMatch)->step = 1;
                 gQuickPlaySpeed = gQuickPlayAskedSpeed;
             }
         } else {
             gQuickPlaySpeed = next;
         }
-    } else if (*(u16 *)(gGameState + 6) != 0) {
-        if ((*(s32 *)((u8 *)Input_GetPad(0) + 0x30) | *(s32 *)((u8 *)Input_GetPad(1) + 0x30)) & 4) {
+    } else if (((GameState *)gGameState)->menuSide != 0) {
+        if ((((InputPad *)Input_GetPad(0))->allRepeated | ((InputPad *)Input_GetPad(1))->allRepeated) & 4) {
             if (--gQuickPlayAskedSpeed < 1) {
                 gQuickPlayAskedSpeed = 1;
             }
         } else {
-            if ((*(s32 *)((u8 *)Input_GetPad(0) + 0x30) | *(s32 *)((u8 *)Input_GetPad(1) + 0x30)) & 8) {
+            if ((((InputPad *)Input_GetPad(0))->allRepeated | ((InputPad *)Input_GetPad(1))->allRepeated) & 8) {
                 if (++gQuickPlayAskedSpeed > 6) {
                     gQuickPlayAskedSpeed = 6;
                 }
             }
         }
     } else {
-        if (*(s32 *)((u8 *)Input_GetPad(0) + 0x30) & 4) {
+        if (((InputPad *)Input_GetPad(0))->allRepeated & 4) {
             if (--gQuickPlayAskedSpeed < 1) {
                 gQuickPlayAskedSpeed = 1;
             }
-        } else if (*(s32 *)((u8 *)Input_GetPad(0) + 0x30) & 8) {
+        } else if (((InputPad *)Input_GetPad(0))->allRepeated & 8) {
             if (++gQuickPlayAskedSpeed > 6) {
                 gQuickPlayAskedSpeed = 6;
             }
@@ -3329,9 +3340,9 @@ extern void QuickPlayScreen_RefreshResult(void *);
 
 /* Shows the sign of the speed up to date. */
 void QuickPlayScreen_RefreshSpeed(u8 *arg0) {
-    if (((QuickPlayScreen *)arg0)->unk220 != 0) {
-        SpeedPanel_SetVisible(((QuickPlayScreen *)arg0)->unk220, 1);
-        SpeedPanel_Refresh(((QuickPlayScreen *)arg0)->unk220);
+    if (((QuickPlayScreen *)arg0)->speedPanel != 0) {
+        SpeedPanel_SetVisible(((QuickPlayScreen *)arg0)->speedPanel, 1);
+        SpeedPanel_Refresh(((QuickPlayScreen *)arg0)->speedPanel);
     }
 }
 #pragma cplusplus on
@@ -3357,10 +3368,10 @@ void QuickPlayScreen_DrawRunnerNames(void * self_, s32 flag) {
     f32 x, y, z;
     for (i = 0; i < 3; i++) {
         if (flag) {
-            p = ((A50C548 *)gAtBat)->arr[i];
+            p = ((AtBatState *)gAtBat)->viewRunner[i + 1];
             if (self->obj[i]) self->obj[i]->vf10(0);
         } else {
-            p = ((B50C548 *)((u8 *)gMatch))->arr[i].p;
+            p = gMatch->runner[i + 1].who;
         }
         if (p) {
             if (self->obj[i]) self->obj[i]->vf10(1);
@@ -3372,7 +3383,7 @@ void QuickPlayScreen_DrawRunnerNames(void * self_, s32 flag) {
                 }
                 self->cache[i] = p;
             }
-            MiniMatch_FieldToScreen(&x, &y, &z, *(f32 *)((u8 *)gMiniMatch + i * 0x70 + 0x934), *(f32 *)((u8 *)gMiniMatch + i * 0x70 + 0x938), 0.0f);
+            MiniMatch_FieldToScreen(&x, &y, &z, ((MiniMatchState *)gMiniMatch)->run[i + 1].x, ((MiniMatchState *)gMiniMatch)->run[i + 1].y, 0.0f);
             if (self->obj[i]) {
                 Pane_SetPosXY(self->obj[i], x + pos[i].x, y + pos[i].y);
             }
@@ -3406,8 +3417,8 @@ extern "C" void QuickPlayScreen_RefreshResult(void *arg0) {
         o->vf10(0);
         return;
     }
-    v = gAtBat[0x37CC4];
-    if (v == 0xFF || *(s32 *)(gAtBat + 0x37C60) == 0) {
+    v = ((AtBatState *)gAtBat)->viewResult;
+    if (v == 0xFF || ((AtBatState *)gAtBat)->viewBatterEntry == 0) {
         o = ((VCls5097CC *)((QuickPlayScreen *)arg0)->quickPlayResult);
         if (o == NULL) return;
         o->vf10(0);
@@ -3425,17 +3436,17 @@ extern "C" void QuickPlayScreen_RefreshResult(void *arg0) {
 void QuickPlayScreen_RefreshScoreboard(u8 *arg0) {
     extern u8 *gAtBat;
     extern s32 Scoreboard_SetState(s32, u8 *, u8 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
-    if (*(s32 *)((u8 *)&((QuickPlayScreen *)arg0)->scoreboard) != 0) {
-        Scoreboard_SetState(*(s32 *)((u8 *)&((QuickPlayScreen *)arg0)->scoreboard),
+    if (((QuickPlayScreen *)arg0)->scoreboard != 0) {
+        Scoreboard_SetState(((s32)((QuickPlayScreen *)arg0)->scoreboard),
                    gMatch->away,
                    gMatch->home,
-                   gMatch->inning, gMatch->bottom, gMatch->unk4,
+                   gMatch->inning, gMatch->bottom, gMatch->stadium,
                    gMatch->windSpeed, gMatch->windFrom,
                    gMatch->strikes, gMatch->balls, gMatch->outs,
                    ((MatchTeam *)gMatch->away)->runs,
                    ((MatchTeam *)gMatch->home)->runs,
-                   gAtBat[0x37B90], gAtBat[0x37BB8],
-                   gAtBat[0x37BE0], gAtBat[0x375D8]);
+                   ((AtBatState *)gAtBat)->man[0].on, ((AtBatState *)gAtBat)->man[1].on,
+                   ((AtBatState *)gAtBat)->man[2].on, ((AtBatState *)gAtBat)->view);
     }
 }
 #pragma cplusplus on
@@ -3446,35 +3457,35 @@ extern "C" void QuickPlayScreen_UpdateRunsFlip(u8 *self) {
     if (((s32 (*)(void))Match_IsSuccessMode)() != 0 || ((s32 (*)(void))Match_IsLifeMode)() != 0) {
         return;
     }
-    if (((u8 *)gMiniMatch)[0x46] == 3 && ((u8 (*)(void))MiniMatch_IsBallInPlay)() != 0) {
+    if (((MiniMatchState *)gMiniMatch)->call == 3 && ((u8 (*)(void))MiniMatch_IsBallInPlay)() != 0) {
         if (((QuickPlayScreen *)self)->runsFlip != 0) {
             RunsFlip_SetVisible(((QuickPlayScreen *)self)->runsFlip, 0);
         }
-        ((u8 *)gMiniMatch)[0x1BB] = 0;
+        ((MiniMatchState *)gMiniMatch)->unk1BB = 0;
         return;
     }
-    if (((u8 *)gMiniMatch)[0x1BC] != (*(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6108))[0x803]) {
-        ((u8 *)gMiniMatch)[0x1BB] = 0x3C;
-        ((u8 *)gMiniMatch)[0x1BC] = (*(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6108))[0x803];
+    if (((MiniMatchState *)gMiniMatch)->keptRuns[0] != ((MatchTeam *)gMatch->away)->runs) {
+        ((MiniMatchState *)gMiniMatch)->unk1BB = 0x3C;
+        ((MiniMatchState *)gMiniMatch)->keptRuns[0] = ((MatchTeam *)gMatch->away)->runs;
         if (((QuickPlayScreen *)self)->runsFlip != 0) {
             RunsFlip_Start(((QuickPlayScreen *)self)->runsFlip, 0);
         }
     }
-    if (((u8 *)gMiniMatch)[0x1BD] != (*(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6104))[0x803]) {
-        ((u8 *)gMiniMatch)[0x1BB] = 0x3C;
-        ((u8 *)gMiniMatch)[0x1BD] = (*(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6104))[0x803];
+    if (((MiniMatchState *)gMiniMatch)->keptRuns[1] != ((MatchTeam *)gMatch->home)->runs) {
+        ((MiniMatchState *)gMiniMatch)->unk1BB = 0x3C;
+        ((MiniMatchState *)gMiniMatch)->keptRuns[1] = ((MatchTeam *)gMatch->home)->runs;
         if (((QuickPlayScreen *)self)->runsFlip != 0) {
             RunsFlip_Start(((QuickPlayScreen *)self)->runsFlip, 1);
         }
     }
-    if (((u8 *)gMiniMatch)[0x1BB] == 0x3C && ((QuickPlayScreen *)self)->runsFlip != 0) {
+    if (((MiniMatchState *)gMiniMatch)->unk1BB == 0x3C && ((QuickPlayScreen *)self)->runsFlip != 0) {
         RunsFlip_SetVisible(((QuickPlayScreen *)self)->runsFlip, 1);
     }
-    if (((u8 *)gMiniMatch)[0x1BB] == 0) {
+    if (((MiniMatchState *)gMiniMatch)->unk1BB == 0) {
         QuickPlayScreen_HideRunsFlip(self);
         return;
     }
-    ((u8 *)gMiniMatch)[0x1BB]--;
+    ((MiniMatchState *)gMiniMatch)->unk1BB--;
     if (gQuickPlaySpeed != 1) {
         if ((u8 *)((QuickPlayScreen *)self)->runsFlip != 0 && RunsFlip_IsVisible((u8 *)((QuickPlayScreen *)self)->runsFlip) != 0) {
             ((void (*)(void *))RunsFlip_Update)(((QuickPlayScreen *)self)->runsFlip);
@@ -3491,7 +3502,7 @@ extern "C" void QuickPlayScreen_UpdateRunsFlip(u8 *self) {
         if (((QuickPlayScreen *)self)->unk1F4 != 0) {
             CallText_Show(((QuickPlayScreen *)self)->unk1F4, 0);
         }
-        *(u16 *)((u8 *)gMiniMatch + 0x44) = 0;
+        ((MiniMatchState *)gMiniMatch)->callTimer = 0;
     }
 }
 #pragma cplusplus reset
@@ -3506,9 +3517,9 @@ void QuickPlayScreen_HideRunsFlip(u8 *arg0) {
 
 /* Notes the runs that have already been shown. */
 void QuickPlayScreen_NoteRuns(void) {
-    ((Bss_EAD8b *)gMiniMatch)->unk1BC = *(u8 *)(gMatch->away + 0x803);
-    ((Bss_EAD8b *)gMiniMatch)->unk1BD = *(u8 *)(gMatch->home + 0x803);
-    ((Bss_EAD8b *)gMiniMatch)->unk1BB = 0;
+    ((MiniMatchState *)gMiniMatch)->keptRuns[0] = ((MatchTeam *)gMatch->away)->runs;
+    ((MiniMatchState *)gMiniMatch)->keptRuns[1] = ((MatchTeam *)gMatch->home)->runs;
+    ((MiniMatchState *)gMiniMatch)->unk1BB = 0;
 }
 
 #pragma cplusplus on
@@ -3526,7 +3537,7 @@ extern "C" void QuickPlayScreen_RefreshLifePanel(u8 *arg0) {
 /* Tells which controller the user has, to draw its buttons. */
 u8 QuickPlayScreen_GetController(void) {
     extern u8 *gGameState;
-    return gGameState[0x2B8];
+    return ((GameState *)gGameState)->controllers[0];
 }
 #pragma cplusplus on
 extern "C" void *Picture_ResolveData(s32, uintptr_t);
@@ -3564,7 +3575,7 @@ extern "C" void QuickPlayScreen_RefreshOrders(Hud_5065C8 *self, s32 first) {
     if (self->plateMode != 0) {
         return;
     }
-    if (((u8 *)gMiniMatch)[0x51] != 0) {
+    if (((MiniMatchState *)gMiniMatch)->unk51 != 0) {
         if (self->sprites[41] != 0) {
             SHOW_5065C8(self->sprites[41], 0);
         }
@@ -3584,8 +3595,8 @@ extern "C" void QuickPlayScreen_RefreshOrders(Hud_5065C8 *self, s32 first) {
         QuickPlayScreen_SetStopButton((u8 *)self, 1);
     } else {
         Picture_SetData(self->sprites[38], (void *)BUTTON_5065C8(2));
-        if (((u8 *)gMiniMatch)[0x52] == 1) {
-            ((u8 *)gMiniMatch)[0x52] = 2;
+        if (((MiniMatchState *)gMiniMatch)->unk52 == 1) {
+            ((MiniMatchState *)gMiniMatch)->unk52 = 2;
             PictureAnim_SetData(self->touchList, PictureAnim_ResolveData(FILE_season_speed_game_wii, 0x4001F1D0));
             PictureAnim_SetPlaying(self->touchList, 1);
             PictureAnim_SetLoop(self->touchList, 1);
@@ -3636,7 +3647,7 @@ extern "C" void QuickPlayScreen_RefreshOrders(Hud_5065C8 *self, s32 first) {
         return;
     }
     near = 0;
-    if (*(u16 *)(gGameState + 4) != 0) {
+    if (((GameState *)gGameState)->firstTeamHome != 0) {
         if (gMatch->bottom != 0) {
             near = 1;
         }
@@ -3712,7 +3723,7 @@ extern "C" void QuickPlayScreen_RefreshOrders(Hud_5065C8 *self, s32 first) {
     PLATE_5065C8(19, 0);
     PLATE_5065C8(20, 0);
     if (near != 0) {
-        switch (*(u16 *)((u8 *)gMiniMatch + 0x1CA)) {
+        switch (((MiniMatchState *)gMiniMatch)->battingOrder) {
         case 0:
             MARK_50CC58(29, 24, 0x4002A464, 19, 0x4002A8EC);
             break;
@@ -3726,7 +3737,7 @@ extern "C" void QuickPlayScreen_RefreshOrders(Hud_5065C8 *self, s32 first) {
             MARK_50CC58(28, 24, 0x4002A41C, 19, 0x4002A8A4);
             break;
         }
-        switch (*(u16 *)((u8 *)gMiniMatch + 0x1CA)) {
+        switch (((MiniMatchState *)gMiniMatch)->battingOrder) {
         case 20:
             MARK_50CC58(32, 25, 0x4002A314, 20, 0x4002A79C);
             break;
@@ -3741,7 +3752,7 @@ extern "C" void QuickPlayScreen_RefreshOrders(Hud_5065C8 *self, s32 first) {
             break;
         }
     } else {
-        switch (*(u16 *)((u8 *)gMiniMatch + 0x1D0)) {
+        switch (((MiniMatchState *)gMiniMatch)->pitchingOrder) {
         case 0:
             MARK_50CC58(29, 24, 0x4002A464, 19, 0x4002A8EC);
             break;
@@ -3766,36 +3777,36 @@ extern void *Picture_ResolveData(s32, uintptr_t);
 extern u8 QuickPlayScreen_GetController(void);
 /* Lights or turns off the drawing of the button that stops the match. */
 void QuickPlayScreen_SetStopButton(u8 *arg0, s32 arg1) {
-    PictureGroup_Show(((QuickPlayScreen *)arg0)->unk15C, 0, 0);
-    PictureGroup_Show(((QuickPlayScreen *)arg0)->unk164, 0, 0);
-    PictureGroup_Show(((QuickPlayScreen *)arg0)->unk160, 0, 0);
+    PictureGroup_Show(((QuickPlayScreen *)arg0)->pictureGroup5, 0, 0);
+    PictureGroup_Show(((QuickPlayScreen *)arg0)->pictureGroup7, 0, 0);
+    PictureGroup_Show(((QuickPlayScreen *)arg0)->pictureGroup6, 0, 0);
     switch (((u8 (*)(void *))QuickPlayScreen_GetController)(arg0)) {
     case 3:
-        PictureGroup_Show(((QuickPlayScreen *)arg0)->unk15C, arg1, 0);
+        PictureGroup_Show(((QuickPlayScreen *)arg0)->pictureGroup5, arg1, 0);
         break;
     case 1:
-        PictureGroup_Show(((QuickPlayScreen *)arg0)->unk164, arg1, Picture_ResolveData(FILE_season_speed_game_common, 0x400385AC));
+        PictureGroup_Show(((QuickPlayScreen *)arg0)->pictureGroup7, arg1, Picture_ResolveData(FILE_season_speed_game_common, 0x400385AC));
         break;
     case 2:
-        PictureGroup_Show(((QuickPlayScreen *)arg0)->unk160, arg1, Picture_ResolveData(FILE_season_speed_game_common, 0x40038A28));
+        PictureGroup_Show(((QuickPlayScreen *)arg0)->pictureGroup6, arg1, Picture_ResolveData(FILE_season_speed_game_common, 0x40038A28));
         break;
     }
 }
 
 /* The same for the small button seen when the help is closed. */
 void QuickPlayScreen_SetSmallStopButton(u8 *arg0, s32 arg1) {
-    PictureGroup_Show(((QuickPlayScreen *)arg0)->unk14C, 0, Picture_ResolveData(FILE_season_speed_game_common, 0x40000D18));
-    PictureGroup_Show(((QuickPlayScreen *)arg0)->unk14C, 0, Picture_ResolveData(FILE_season_speed_game_common, 0x40000C88));
-    PictureGroup_Show(((QuickPlayScreen *)arg0)->unk14C, 0, Picture_ResolveData(FILE_season_speed_game_common, 0x40000CD0));
+    PictureGroup_Show(((QuickPlayScreen *)arg0)->pictureGroup2, 0, Picture_ResolveData(FILE_season_speed_game_common, 0x40000D18));
+    PictureGroup_Show(((QuickPlayScreen *)arg0)->pictureGroup2, 0, Picture_ResolveData(FILE_season_speed_game_common, 0x40000C88));
+    PictureGroup_Show(((QuickPlayScreen *)arg0)->pictureGroup2, 0, Picture_ResolveData(FILE_season_speed_game_common, 0x40000CD0));
     switch (((u8 (*)(void *))QuickPlayScreen_GetController)(arg0)) {
     case 3:
-        PictureGroup_Show(((QuickPlayScreen *)arg0)->unk14C, arg1, Picture_ResolveData(FILE_season_speed_game_common, 0x40000D18));
+        PictureGroup_Show(((QuickPlayScreen *)arg0)->pictureGroup2, arg1, Picture_ResolveData(FILE_season_speed_game_common, 0x40000D18));
         break;
     case 1:
-        PictureGroup_Show(((QuickPlayScreen *)arg0)->unk14C, arg1, Picture_ResolveData(FILE_season_speed_game_common, 0x40000C88));
+        PictureGroup_Show(((QuickPlayScreen *)arg0)->pictureGroup2, arg1, Picture_ResolveData(FILE_season_speed_game_common, 0x40000C88));
         break;
     case 2:
-        PictureGroup_Show(((QuickPlayScreen *)arg0)->unk14C, arg1, Picture_ResolveData(FILE_season_speed_game_common, 0x40000CD0));
+        PictureGroup_Show(((QuickPlayScreen *)arg0)->pictureGroup2, arg1, Picture_ResolveData(FILE_season_speed_game_common, 0x40000CD0));
         break;
     }
 }
@@ -3815,7 +3826,7 @@ extern "C" void QuickPlayScreen_ShowOrderHelp(u8 *o) {
     ((void (*)(void *, s32, void *))PictureGroup_Show)(((QuickPlayScreen *)o)->unk168, 0, 0);
     switch (((u8 (*)(void *))QuickPlayScreen_GetController)(o)) {
     case 3:
-        switch (o[0x27A]) {
+        switch (((QuickPlayScreen *)o)->unk27A) {
         case 0:
             for (j = 25; j < 39; j++) {
                 V(j)->vf10(1);
@@ -3829,10 +3840,10 @@ extern "C" void QuickPlayScreen_ShowOrderHelp(u8 *o) {
         }
         break;
     case 1:
-        switch (o[0x27A]) {
+        switch (((QuickPlayScreen *)o)->unk27A) {
         case 0:
-            V(25)->vf10(1);
-            V(38)->vf10(1);
+            ((V50DE *)((QuickPlayScreen *)o)->unkD8)->vf10(1);
+            ((V50DE *)((QuickPlayScreen *)o)->unk10C)->vf10(1);
             ((void (*)(void *, s32, void *))PictureGroup_Show)(((QuickPlayScreen *)o)->unk17C, 1, 0);
             break;
         case 2:
@@ -3841,10 +3852,10 @@ extern "C" void QuickPlayScreen_ShowOrderHelp(u8 *o) {
         }
         break;
     case 2:
-        switch (o[0x27A]) {
+        switch (((QuickPlayScreen *)o)->unk27A) {
         case 0:
-            V(25)->vf10(1);
-            V(38)->vf10(1);
+            ((V50DE *)((QuickPlayScreen *)o)->unkD8)->vf10(1);
+            ((V50DE *)((QuickPlayScreen *)o)->unk10C)->vf10(1);
             ((void (*)(void *, s32, void *))PictureGroup_Show)(((QuickPlayScreen *)o)->unk168, 1, 0);
             break;
         case 2:
@@ -3858,27 +3869,27 @@ extern "C" void QuickPlayScreen_ShowOrderHelp(u8 *o) {
 
 /* Puts back the pictures of the seven drawings of buttons. */
 void QuickPlayScreen_ResetButtons(u8 *self) {
-    PictureGroup_SetParent(((QuickPlayScreen *)self)->unk154, ((QuickPlayScreen *)self)->unk4C);
-    PictureGroup_Load(((QuickPlayScreen *)self)->unk154, FILE_season_speed_game_common, 0x40038408);
-    PictureGroup_SetRoot(((QuickPlayScreen *)self)->unk154, 0);
-    PictureGroup_SetParent(((QuickPlayScreen *)self)->unk148, ((QuickPlayScreen *)self)->unk4C);
-    PictureGroup_Load(((QuickPlayScreen *)self)->unk148, FILE_season_speed_game_common, 0x40000BE0);
-    PictureGroup_SetRoot(((QuickPlayScreen *)self)->unk148, 0);
-    PictureGroup_SetParent(((QuickPlayScreen *)self)->unk150, ((QuickPlayScreen *)self)->unk4C);
-    PictureGroup_Load(((QuickPlayScreen *)self)->unk150, FILE_season_speed_game_common, 0x400395F0);
-    PictureGroup_SetRoot(((QuickPlayScreen *)self)->unk150, 0);
-    PictureGroup_SetParent(((QuickPlayScreen *)self)->unk15C, ((QuickPlayScreen *)self)->unk4C);
-    PictureGroup_Load(((QuickPlayScreen *)self)->unk15C, FILE_season_speed_game_common, 0x400384E0);
-    PictureGroup_SetRoot(((QuickPlayScreen *)self)->unk15C, 0);
-    PictureGroup_SetParent(((QuickPlayScreen *)self)->unk160, ((QuickPlayScreen *)self)->unk4C);
-    PictureGroup_Load(((QuickPlayScreen *)self)->unk160, FILE_season_speed_game_common, 0x40038A6C);
-    PictureGroup_SetRoot(((QuickPlayScreen *)self)->unk160, 0);
-    PictureGroup_SetParent(((QuickPlayScreen *)self)->unk164, ((QuickPlayScreen *)self)->unk4C);
-    PictureGroup_Load(((QuickPlayScreen *)self)->unk164, FILE_season_speed_game_common, 0x400385E4);
-    PictureGroup_SetRoot(((QuickPlayScreen *)self)->unk164, 0);
-    PictureGroup_SetParent(((QuickPlayScreen *)self)->unk14C, ((QuickPlayScreen *)self)->unk4C);
-    PictureGroup_Load(((QuickPlayScreen *)self)->unk14C, FILE_season_speed_game_common, 0x40000D50);
-    PictureGroup_SetRoot(((QuickPlayScreen *)self)->unk14C, 0);
+    PictureGroup_SetParent(((QuickPlayScreen *)self)->pictureGroup4, ((QuickPlayScreen *)self)->unk4C);
+    PictureGroup_Load(((QuickPlayScreen *)self)->pictureGroup4, FILE_season_speed_game_common, 0x40038408);
+    PictureGroup_SetRoot(((QuickPlayScreen *)self)->pictureGroup4, 0);
+    PictureGroup_SetParent(((QuickPlayScreen *)self)->pictureGroup1, ((QuickPlayScreen *)self)->unk4C);
+    PictureGroup_Load(((QuickPlayScreen *)self)->pictureGroup1, FILE_season_speed_game_common, 0x40000BE0);
+    PictureGroup_SetRoot(((QuickPlayScreen *)self)->pictureGroup1, 0);
+    PictureGroup_SetParent(((QuickPlayScreen *)self)->pictureGroup3, ((QuickPlayScreen *)self)->unk4C);
+    PictureGroup_Load(((QuickPlayScreen *)self)->pictureGroup3, FILE_season_speed_game_common, 0x400395F0);
+    PictureGroup_SetRoot(((QuickPlayScreen *)self)->pictureGroup3, 0);
+    PictureGroup_SetParent(((QuickPlayScreen *)self)->pictureGroup5, ((QuickPlayScreen *)self)->unk4C);
+    PictureGroup_Load(((QuickPlayScreen *)self)->pictureGroup5, FILE_season_speed_game_common, 0x400384E0);
+    PictureGroup_SetRoot(((QuickPlayScreen *)self)->pictureGroup5, 0);
+    PictureGroup_SetParent(((QuickPlayScreen *)self)->pictureGroup6, ((QuickPlayScreen *)self)->unk4C);
+    PictureGroup_Load(((QuickPlayScreen *)self)->pictureGroup6, FILE_season_speed_game_common, 0x40038A6C);
+    PictureGroup_SetRoot(((QuickPlayScreen *)self)->pictureGroup6, 0);
+    PictureGroup_SetParent(((QuickPlayScreen *)self)->pictureGroup7, ((QuickPlayScreen *)self)->unk4C);
+    PictureGroup_Load(((QuickPlayScreen *)self)->pictureGroup7, FILE_season_speed_game_common, 0x400385E4);
+    PictureGroup_SetRoot(((QuickPlayScreen *)self)->pictureGroup7, 0);
+    PictureGroup_SetParent(((QuickPlayScreen *)self)->pictureGroup2, ((QuickPlayScreen *)self)->unk4C);
+    PictureGroup_Load(((QuickPlayScreen *)self)->pictureGroup2, FILE_season_speed_game_common, 0x40000D50);
+    PictureGroup_SetRoot(((QuickPlayScreen *)self)->pictureGroup2, 0);
 }
 #pragma cplusplus on
 extern "C" void QuickPlayScreen_NoteRuns(void);
@@ -3904,7 +3915,7 @@ extern "C" void QuickPlayScreen_RefreshButtons(void *arg0) {
             InningBoard_Show(self->window, 0);
         }
         shown = 1;
-        if (((u8 *)gMiniMatch)[0x51] != 0) {
+        if (((MiniMatchState *)gMiniMatch)->unk51 != 0) {
             s32 held;
             if ((s32)Engine_GetFrameCount() & 8) {
                 held = 1;
@@ -3996,10 +4007,10 @@ s32 QuickPlay_NeedsRealPitcher(void) {
     u32 j;
     if (gMatch->hasDesignatedHitter == 0) {
         for (i = 0; i < 9; i++) {
-            if (P50E6CC[(u8)i * 6 + 9] == 1 && (u8)Player_GetMainPosition(*(void **)(P50E6CC + P50E6CC[(u8)i * 6 + 8] * 0x2c + 0x104)) != 1) {
-                if (gGameState[((s32 (*)())fn_1_18A72C)() * 0x17 + 0x108] - gGameState[((s32 (*)())fn_1_18A72C)() * 0x17 + 0x105] > 0) {
-                    for (j = gGameState[((s32 (*)())fn_1_18A72C)() * 0x17 + 0x105]; (u8)j <= gGameState[((s32 (*)())fn_1_18A72C)() * 0x17 + 0x108]; j++) {
-                        if ((u8)Player_GetMainPosition(*(void **)(P50E6CC + P50E6CC[(u8)j * 6 + 8] * 0x2c + 0x104)) == 1 && P50E6CC[(u8)j * 6 + 7] == 0) {
+            if (((MatchTeam *)gMatch->teams[1])->rows[(u8)i].position == 1 && (u8)Player_GetMainPosition(((void *)((MatchTeam *)gMatch->teams[1])->players[((MatchTeam *)gMatch->teams[1])->rows[(u8)i].player].player)) != 1) {
+                if (((GameState *)gGameState)->lineupGroups[((s32 (*)())fn_1_18A72C)()].unk5 - ((GameState *)gGameState)->lineupGroups[((s32 (*)())fn_1_18A72C)()].benchStart > 0) {
+                    for (j = ((GameState *)gGameState)->lineupGroups[((s32 (*)())fn_1_18A72C)()].benchStart; (u8)j <= ((GameState *)gGameState)->lineupGroups[((s32 (*)())fn_1_18A72C)()].unk5; j++) {
+                        if ((u8)Player_GetMainPosition(((void *)((MatchTeam *)gMatch->teams[1])->players[((MatchTeam *)gMatch->teams[1])->rows[(u8)j].player].player)) == 1 && ((MatchTeam *)gMatch->teams[1])->rows[(u8)j].flags == 0) {
                             found = 1;
                             break;
                         }
@@ -4036,16 +4047,16 @@ s32 QuickPlay_HasPitcherChanged(void) {
 /* Tells whether the batter of the small field is at the plate, so that the match can stop. */
 s32 MiniMatch_IsBatterReady(void) {
     u8 *p = (u8 *)gMiniMatch;
-    if (p[0x8B0] < 3) {
+    if (((MiniMatchState *)p)->run[0].state < 3) {
         return 0;
     }
-    if (p[0x8B0] > 4) {
+    if (((MiniMatchState *)p)->run[0].state > 4) {
         return 0;
     }
-    if (0.0f != *(f32 *)(p + 0x8C8)) {
+    if (0.0f != ((MiniMatchState *)p)->run[0].y) {
         return 0;
     }
-    return p[0x8B3] != 0;
+    return ((MiniMatchState *)p)->run[0].shown != 0;
 }
 #define G50E ((u8 *)gMatch)
 #define H50E ((u8 *)gMiniMatch)
@@ -4071,19 +4082,19 @@ void fn_1_50E938(void) {
         return;
     }
     g = G50E;
-    if (*(u8 **)(g + 0x20000 - 0x6110) == g + 0x6D8) {
-        a = g + 0x77A0;
-        b = g + 0x10000 - 0x6498;
+    if (((MatchState *)g)->teams[0] == (u8 *)&((MatchState *)g)->teamData[0]) {
+        a = (u8 *)&((MatchState *)g)->rosters[0];
+        b = (u8 *)&((MatchState *)g)->rosters[1];
         ia = 0;
         ib = 1;
     } else {
-        a = g + 0x10000 - 0x6498;
-        b = g + 0x77A0;
+        a = (u8 *)&((MatchState *)g)->rosters[1];
+        b = (u8 *)&((MatchState *)g)->rosters[0];
         ib = 0;
         ia = 1;
     }
     flag = 0;
-    if (g[2] != 0 && g[3] != 0) {
+    if (((MatchState *)g)->bottom != 0 && ((MatchState *)g)->firstTeamHome != 0) {
         flag = 1;
     }
     if (Match_IsSeasonMode()) {
@@ -4094,22 +4105,22 @@ void fn_1_50E938(void) {
         q = ((u16 *(*)(void))SuccessMatch_GetPlayChoices)();
     }
     if (flag) {
-        if (((S50E *)(H50E + ia))->x1BE[0] != a[G50E[0x20000 - 0x60F8]]) {
+        if (((S50E *)(H50E + ia))->x1BE[0] != ((SeasonRoster *)a)->seasonPlace[((MatchState *)G50E)->batter.player]) {
             u32 v = *p;
             if (((v >> 11) & 1) && ((v >> 7) & 3) <= 1) {
-                H50E[0x1A3] = 0;
+                ((MiniMatchState *)H50E)->unk1A3 = 0;
             }
         }
     } else {
-        if (((S50E *)(H50E + ib))->x1C0[0] != b[G50E[0x20000 - 0x6068]]) {
+        if (((S50E *)(H50E + ib))->x1C0[0] != ((SeasonRoster *)b)->seasonPlace[((MatchState *)G50E)->fielder[0].player]) {
             u32 v = *q;
             if (((v >> 12) & 1) && ((v >> 9) & 3) <= 2) {
-                H50E[0x1A3] = 0;
+                ((MiniMatchState *)H50E)->unk1A3 = 0;
             }
         }
     }
-    ((S50E *)(H50E + ia))->x1BE[0] = a[G50E[0x20000 - 0x60F8]];
-    ((S50E *)(H50E + ib))->x1C0[0] = b[G50E[0x20000 - 0x6068]];
+    ((S50E *)(H50E + ia))->x1BE[0] = ((SeasonRoster *)a)->seasonPlace[((MatchState *)G50E)->batter.player];
+    ((S50E *)(H50E + ib))->x1C0[0] = ((SeasonRoster *)b)->seasonPlace[((MatchState *)G50E)->fielder[0].player];
 }
 #pragma use_lmw_stmw reset
 
@@ -4122,10 +4133,10 @@ s32 QuickPlayScreen_CheckSuccessHandOver(u8 *arg0) {
     State_5065C8 s;
     if (Match_IsSuccessMode() != 0) {
         if (fn_1_1CBA60() != 0 && gMatch->inning == 8) {
-            gAtBat[0x375C5] = gMatch->batter.player;
-            ((u8 *)gMiniMatch)[0x42] = ((QuickPlayScreen *)arg0)->unk27D;
-            ((u8 *)gMiniMatch)[0x41] = 1;
-            ((u8 *)gMiniMatch)[0x1A1] = 0;
+            ((AtBatState *)gAtBat)->unk375C5 = gMatch->batter.player;
+            ((MiniMatchState *)gMiniMatch)->unk42 = ((QuickPlayScreen *)arg0)->unk27D;
+            ((MiniMatchState *)gMiniMatch)->unk41 = 1;
+            ((MiniMatchState *)gMiniMatch)->playsOwnPart = 0;
             ((void (*)(u8 *))fn_1_50BC38)(arg0);
             QuickPlay_FinishHalfInningStart();
             Match_ApplyPlaySettings();
@@ -4143,15 +4154,15 @@ extern s32 QuickPlay_IsActive(void *);
 /* Notes the player whose name the play asks to show, for the panel of the pitcher. */
 void MiniMatch_NoteNamedPlayer(void *arg0) {
     if (QuickPlay_IsActive(arg0) != 0) {
-        ((u8 *)gMiniMatch)[0x50] = 1;
-        *(void **)((u8 *)gMiniMatch + 0x4C) = arg0;
+        ((MiniMatchState *)gMiniMatch)->unk50 = 1;
+        ((MiniMatchState *)gMiniMatch)->namedPlayer = arg0;
     }
 }
 
 /* Destroys the quick play screen. */
 void *QuickPlayScreen_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        SlideGroup_Destroy(((QuickPlayScreen *)arg0)->obj244, -1);
+        SlideGroup_Destroy(((QuickPlayScreen *)arg0)->slideGroup, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

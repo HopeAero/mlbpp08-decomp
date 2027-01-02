@@ -1,5 +1,7 @@
 /* ExpansionMenu, SeasonSetup and Uniform. Code from 0x64AF68 to 0x64C04C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/season/season_setup_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -239,7 +241,7 @@ void ExpansionMenu_New(void *arg0) {
 }
 
 typedef struct ExpansionMenu {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
@@ -260,7 +262,7 @@ typedef struct ExpansionMenu {
 void *ExpansionMenu_Create(void *arg0) {
     char *p = arg0;
     SeasonScreen_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_157BC0);
+    ((ExpansionMenu *)p)->vtable = ((u8 *)lbl_1_data_157BC0);
     ((ExpansionMenu *)p)->unk2BA4 = -1;
     ListCursor_Create(((ExpansionMenu *)p)->obj2BA8);
     *(s32 *)((u8 *)&((ExpansionMenu *)p)->unk2C14) = 0;
@@ -467,11 +469,11 @@ extern void SeasonSetup_SetExpansionChoice(void *self, void *value);
 void ExpansionMenu_UpdateTeams(u8 *arg0) {
     if (Input_IsUpPressed(0) != 0) {
         ListCursor_MoveUp(((ExpansionMenu *)arg0)->obj2BA8);
-        ExpansionMenu_DrawCursor(arg0, ListCursor_GetIndex(arg0 + 0x2BA8) == 0);
+        ExpansionMenu_DrawCursor(arg0, ListCursor_GetIndex((u8 *)&((ExpansionMenu *)arg0)->vtable + OFFSET_OF(ExpansionMenu, obj2BA8)) == 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0) != 0) {
         ListCursor_MoveDown(((ExpansionMenu *)arg0)->obj2BA8);
-        ExpansionMenu_DrawCursor(arg0, ListCursor_DidWrap(arg0 + 0x2BA8));
+        ExpansionMenu_DrawCursor(arg0, ListCursor_DidWrap((u8 *)&((ExpansionMenu *)arg0)->vtable + OFFSET_OF(ExpansionMenu, obj2BA8)));
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsAcceptPressed(0) != 0) {
         s32 index = ListCursor_GetIndex(((ExpansionMenu *)arg0)->obj2BA8);
@@ -492,7 +494,7 @@ void ExpansionMenu_UpdateTeams(u8 *arg0) {
 
 /* Stores the chosen expansion option for the new season. */
 void SeasonSetup_SetExpansionChoice(void *arg0, void *arg1) {
-    *(void **)((u8 *)arg0 + 0x10C) = arg1;
+    *(void * *)&((SeasonSetup *)arg0)->unk10C = arg1;
 }
 
 /* Shows the two figures again after the menu of the season closes over them. */
@@ -513,7 +515,7 @@ extern "C" void ExpansionMenu_DrawCursor(void *self, int arg1) {
         Pane_SetPos(((ExpansionMenu *)arg0)->unk2C14, ((void *(*)(void *))Pane_GetPos)(((ExpansionMenu *)arg0)->unk2C28));
         ((void (*)(void *, int))ExpansionMenu_SetStep)(arg0, 0);
     } else {
-        p = arg0 + (idx - 1) * 4;
+        p = (u8 *)&((ExpansionMenu *)arg0)->vtable + (idx - 1) * 4;
         CursorFrame_SetSize(((ExpansionMenu *)arg0)->unk2C14, Math_GetRectWidth(Pane_CalcTreeLocalRect(*(void **)(p + 0x2C18))), Math_GetRectHeight(Pane_CalcTreeLocalRect(*(void **)(p + 0x2C18))));
         Pane_SetPos(((ExpansionMenu *)arg0)->unk2C14, ((void *(*)(void *))Pane_GetPos)(*(void **)(p + 0x2C18)));
     }

@@ -1,5 +1,7 @@
 /* ConfettiPanel, PaperEffect and SeasonMessage. Code from 0x67EF94 to 0x67F580 of ovl_main. */
 #include "common.h"
+#include "game/season/menu/office_menu_data.h"
+#include "game/season/season_message_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -32,7 +34,8 @@
 
 /* Confetti Panel: 0x18C bytes. */
 typedef struct ConfettiPanel {
-    u8 pad0[0x17C];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x178];
     /* 17C */ void *unk17C;
     /* 180 */ void *camera;
     /* 184 */ void *paperEffect;
@@ -348,35 +351,35 @@ __declspec(weak) void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_SaveAdvanceChoices(void *);
     if (Input_IsMinusPressed(0) != 0) {
         OfficeMenu_ChangePanel(p);
-    } else if (Node_IsVisible(OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(*(u8 **)(p + 0x2BC8)) == 0) {
+    } else if (Node_IsVisible(OfficeActions_GetRootNode(((u8 *)((OfficeMenu *)p)->unk2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(((u8 *)((OfficeMenu *)p)->unk2BC8)) == 0) {
         if (Input_IsUpPressed(0) != 0) {
-            OfficeActions_MoveActionUp(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionUp(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDownPressed(0) != 0) {
-            OfficeActions_MoveActionDown(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionDown(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsRightPressed(0) != 0) {
-            OfficeActions_OpenActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_OpenActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsLeftPressed(0) != 0) {
-            OfficeActions_MoveActionLeft(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionLeft(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsCancelPressed(0) != 0) {
-            OfficeActions_CloseActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_CloseActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDeletePressed(0) != 0) {
-            if (OfficeActions_SaveAdvanceChoices(*(void **)(p + 0x2BC8)) != 0) {
+            if (OfficeActions_SaveAdvanceChoices(((OfficeMenu *)p)->unk2BC8) != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = 0xEF;
+                ((OfficeMenu *)p)->unk2BB0 = 0xEF;
                 Screen_SetState(p, 7);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
-            s32 r = OfficeActions_ChooseAction(*(void **)(p + 0x2BC8));
+            s32 r = OfficeActions_ChooseAction(((OfficeMenu *)p)->unk2BC8);
             if (r != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = r;
+                ((OfficeMenu *)p)->unk2BB0 = r;
                 if (r == 5) {
-                    YesNoWindow_SetText(*(void **)(p + 0x2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
-                    YesNoWindow_Open(*(void **)(p + 0x2BDC), 1, 1);
+                    YesNoWindow_SetText(((void *)((OfficeMenu *)p)->unk2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
+                    YesNoWindow_Open(((void *)((OfficeMenu *)p)->unk2BDC), 1, 1);
                     OfficeMenu_SetStep(p, 6);
                 } else {
                     Screen_SetState(p, 7);
@@ -1181,7 +1184,7 @@ extern void* SeasonMessage_PayReward(void*);
 void *ConfettiPanel_Create(void *arg0, int arg1, int arg2) {
     u8 *p = arg0;
     InsertPanel_Create(p);
-    *(void **)p = ((u8 *)lbl_1_data_15DE50);
+    ((ConfettiPanel *)p)->vtable = ((u8 *)lbl_1_data_15DE50);
     *(Words3_15DE38 *)(p + 0x170) = (*(Words3_15DE38 *)lbl_1_data_15DE38);
     *(s32 *)((u8 *)&((ConfettiPanel *)p)->unk17C) = 0;
     *(s32 *)((u8 *)&((ConfettiPanel *)p)->camera) = 0;
@@ -1232,8 +1235,14 @@ void ConfettiPanel_Build(ConfettiPanel *self) {
     PaperEffect_SetSettles(q, 0);
 }
 
+typedef struct PaperEffect {
+    /* 0000 */ u8 pad0[0x5B8];
+    /* 05B8 */ u8 unk5B8;
+    /* 05B9 */ u8 obj5B9[0x1];
+    /* 05BA */ u8 obj5BA[0x4];
+} PaperEffect;
 void PaperEffect_SetSettles(u8 *arg0, u8 arg1) {
-    arg0[0x5B8] = arg1;
+    ((PaperEffect *)arg0)->unk5B8 = arg1;
 }
 
 #pragma cplusplus on
@@ -1274,7 +1283,7 @@ void ConfettiPanel_StartEnter(ConfettiPanel *self) {
 }
 
 void PaperEffect_ClearOnce(void *arg0) {
-    *((u8 *)arg0 + 0x5B9) = 0;
+    *(((PaperEffect *)arg0)->obj5B9) = 0;
 }
 
 void ConfettiPanel_StartLeave(ConfettiPanel *self) {
@@ -1283,7 +1292,7 @@ void ConfettiPanel_StartLeave(ConfettiPanel *self) {
 }
 
 void PaperEffect_Stop(void *arg0) {
-    *((u8 *)arg0 + 0x5BA) = 1;
+    *(((PaperEffect *)arg0)->obj5BA) = 1;
 }
 
 s32 LeaderBoard_CountTeamPlaces(void *, s32);

@@ -1,5 +1,7 @@
 /* LifeAbilityHistoryMenu and LifeRetirement. Code from 0x410E10 to 0x412324 of ovl_main. */
 #include "common.h"
+#include "game/life/life_retirement_data.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -30,11 +32,11 @@
 #include "game/edit/looks_editor.h"
 #include "game/life/life_career.h"
 
-/* Life Ability History Menu: 0x3720 bytes. */
+/* 0x3720 bytes */
 typedef struct LifeAbilityHistoryMenu {
-    u8 pad0[0x2B98];
+    /* 0000 */ SeasonScreen season;
     /* 2B98 */ s32 unk2B98;
-    /* 2B9C */ u8 obj2B9C[0x58];
+    /* 2B9C */ void *unk2B9C[22];
     /* 2BF4 */ u32 yearIndex;
     /* 2BF8 */ s32 unk2BF8;
     /* 2BFC */ s32 unk2BFC;
@@ -44,8 +46,9 @@ typedef struct LifeAbilityHistoryMenu {
     /* 2C0C */ s32 unk2C0C;
     /* 2C10 */ u8 pad2C10[0xB00];
     /* 3710 */ u8 unk3710;
-    u8 pad3711[0xF];
+    /* 3711 */ u8 pad3711[0xF];
 } LifeAbilityHistoryMenu;
+
 /* The background. */
 u32 titleText_133F90 = 0x400002AC;
 /* The three tabs. */
@@ -252,22 +255,22 @@ extern "C" void LifeAbilityHistoryMenu_BuildStep(LifeAbilityHistoryMenu *self) {
 
     SeasonScreen_Build((u8 *)self);
     Screen_AddTitle((u8 *)self, FILE_mylife_ability_menu, titleText_133F90);
-    if (*(bool *)((u8 *)&((LifeAbilityHistoryMenu *)self)->unk3710) = (Scene_GetCurrent(Scene_GetManager()) == 0x18C)) {
+    if (*(bool *)((u8 *)&self->unk3710) = (Scene_GetCurrent(Scene_GetManager()) == 0x18C)) {
         self->yearIndex = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 1;
     } else {
         self->yearIndex = Season_GetYearIndex() + 1;
     }
-    for (i = 0, p = ((u8 *)self); i < ((LifeAbilityHistoryMenu *)self)->yearIndex; p += 4, i++) {
+    for (i = 0, p = ((u8 *)self); i < self->yearIndex; p += 4, i++) {
         *(s32 *)(p + 0x2B9C) = (s32)Life_GetYearRecord((u32)i);
     }
-    ((void **)(((LifeAbilityHistoryMenu *)self)->obj2B9C))[((LifeAbilityHistoryMenu *)self)->yearIndex] = Life_GetPlayerRecord();
+    ((void **)(self->unk2B9C))[self->yearIndex] = Life_GetPlayerRecord();
     LifeAbilityHistoryMenu_Build((u8 *)self);
     Screen_SetState((u8 *)self, 5);
 }
 #pragma cplusplus reset
 
 u8 LifeRetirement_GetYearIndex(u8* arg0) {
-    return arg0[2];
+    return ((LifeRetirement *)arg0)->yearIndex;
 }
 #pragma cplusplus on
 class V41142C { public:

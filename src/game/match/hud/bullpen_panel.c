@@ -13,6 +13,8 @@
 #include "game/save/save_block.h"
 #include "game/life/life_trait_panel.h"
 #include "game/screen.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -180,8 +182,8 @@ typedef struct BullpenPanel {
     /* 0120 */ s32 unk120;
     /* 0124 */ void *unk124;
     /* 0128 */ u8 pad128[0x8];
-    /* 0130 */ u8 obj130[0x100];
-    /* 0230 */ void *unk230;
+    /* 0130 */ u8 picture[0x100];
+    /* 0230 */ void *playerPlate;
     /* 0234 */ u8 pad234[0x4];
     /* 0238 */ void *unk238;
 } BullpenPanel;
@@ -221,7 +223,7 @@ extern "C" void *BullpenPanel_Destroy(void *arg0, s32 arg1) {
                 *(VCallObj89274 **)(self + (u32)off + 0x238) = 0;
             }
         }
-        Picture_Destroy(((BullpenPanel *)self)->obj130, -1);
+        Picture_Destroy(((BullpenPanel *)self)->picture, -1);
         Pane_Destroy(((BullpenPanel *)self)->obj40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -238,8 +240,8 @@ extern "C" void BullpenPanel_Update(u8 *arg0) {
     switch (((BullpenPanel *)arg0)->unk120) {
     case 0:
         ((VCallObjA9020 *)(((BullpenPanel *)arg0)->obj40))->vf10(0);
-        side = gMatch->unk22;
-        if ((side == 1 && gGameState[0xE] != 2) || (side == 2 && gGameState[0xE] == 1)) {
+        side = gMatch->menuTeam;
+        if ((side == 1 && ((GameState *)gGameState)->players != 2) || (side == 2 && ((GameState *)gGameState)->players == 1)) {
             ((BullpenPanel *)arg0)->unk120 = 1;
         }
         break;
@@ -250,7 +252,7 @@ extern "C" void BullpenPanel_Update(u8 *arg0) {
         ((VCallObjA9020 *)(((BullpenPanel *)arg0)->obj40))->vf10(1);
         Pane_SetX(((BullpenPanel *)arg0)->obj40, *(f32 *)(arg0 + gMatch->leftBatter * 4 + 0x240));
         Pane_SetY(((BullpenPanel *)arg0)->obj40, *(f32 *)(arg0 + gMatch->leftBatter * 4 + 0x248));
-        if (gMatch->unk22 == 0) {
+        if (gMatch->menuTeam == 0) {
             ((BullpenPanel *)arg0)->unk120 = 0;
         }
         break;
@@ -303,9 +305,9 @@ void BullpenPanel_Build(void *self_) {
     for (p = lbl_1_data_95A0; *p != 0; p++) {
         SurfBuilder_AddGroup(self->snd, FILE_env_game, *p);
     }
-    Screen_AttachNode(((BullpenPanel *)self)->obj130, (void *)((((BullpenPanel *)self)->obj40)));
-    Pane_SetRoot(((BullpenPanel *)self)->obj130, 0);
-    Picture_SetData(((BullpenPanel *)self)->obj130, SurfBuilder_Build(self->snd, 1));
+    Screen_AttachNode(((BullpenPanel *)self)->picture, (void *)((((BullpenPanel *)self)->obj40)));
+    Pane_SetRoot(((BullpenPanel *)self)->picture, 0);
+    Picture_SetData(((BullpenPanel *)self)->picture, SurfBuilder_Build(self->snd, 1));
     col = lbl_1_rodata_14CF4;
     for (i = 0; i < 2; i++) {
         self->plates[i] = (void *)PlayerPlate_New(((BullpenPanel *)self)->obj40, 1);
@@ -320,7 +322,7 @@ void BullpenPanel_Build(void *self_) {
         pos = Layout_GetPlace(FILE_env_game, lbl_1_data_95B8[i]);
         Pane_SetPosXY(self->gauges[i], pos[0], pos[1]);
         WarmUpGauge_SetValue(self->gauges[i], 0);
-        if ((u8)(gAtBat[0x375D8] + 0xFF) <= 1) {
+        if ((u8)(((AtBatState *)gAtBat)->view + 0xFF) <= 1) {
             pos = Layout_GetPlace(FILE_env_game, lbl_1_data_95C0[0]);
             self->panelX[i] = pos[0];
             self->panelY[i] = pos[1];
@@ -362,21 +364,21 @@ extern "C" void BullpenPanel_Refresh(u8 *self) {
     E9183C *tbl;
     u8 idx;
     g = ((u8 *)gMatch);
-    t = &((G9183C *)g)->team[g[0x22] - 1];
+    t = (T9183C *)&((MatchState *)g)->teamData[((MatchState *)g)->menuTeam - 1];
     tbl = t->tbl;
     buf = lbl_1_rodata_14CF4;
     p = self;
     i = 0;
 
     for (; i < 2; i++, p += 4) {
-        PlayerPlate_SetName(((BullpenPanel *)p)->unk230, &buf);
-        PlayerPlate_SetBack(((BullpenPanel *)p)->unk230, 0xF);
-        PlayerPlate_SetForm(((BullpenPanel *)p)->unk230, 6);
+        PlayerPlate_SetName(((BullpenPanel *)p)->playerPlate, &buf);
+        PlayerPlate_SetBack(((BullpenPanel *)p)->playerPlate, 0xF);
+        PlayerPlate_SetForm(((BullpenPanel *)p)->playerPlate, 6);
         WarmUpGauge_SetValue(((BullpenPanel *)p)->unk238, 0);
         idx = t->idx[i];
         if (idx != 0xFF) {
-            e = &tbl[idx];
-            (((V9183C *)((BullpenPanel *)p)->unk230))->v44(e->player);
+            e = (E9183C *)&((MatchPlayer *)tbl)[idx];
+            (((V9183C *)((BullpenPanel *)p)->playerPlate))->v44(e->player);
             WarmUpGauge_SetValue(((BullpenPanel *)p)->unk238, e->condition[1]);
         }
     }

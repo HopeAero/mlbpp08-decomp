@@ -1,5 +1,7 @@
 /* PitchList and PitchSlot. Code from 0x8843C to 0x89124 of ovl_main. */
 #include "common.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -16,7 +18,13 @@
 
 /* Pitch List: 0x1080 bytes. */
 typedef struct PitchList {
-    u8 pad0[0x1030];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x3C];
+    /* 0040 */ u8 obj40[0xF0];
+    /* 0130 */ u8 obj130[0x100];
+    /* 0230 */ u8 obj230[0xC00];
+    /* 0E30 */ u8 objE30[0x100];
+    /* 0F30 */ u8 objF30[0x100];
     /* 1030 */ void *unk1030;
     u8 pad1034[0x40];
     /* 1074 */ f32 unk1074;
@@ -114,11 +122,11 @@ extern "C" void *PitchList_Create(Obj884D0 *arg0) {
     s32 i;
     UpdateTask_Create(arg0);
     arg0->vtable = ((u8 *)lbl_1_data_92A0);
-    Pane_Create((u8 *)arg0 + 0x40);
-    Picture_Create((u8 *)arg0 + 0x130);
-    __construct_array((u8 *)arg0 + 0x230, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 12);
-    Picture_Create((u8 *)arg0 + 0xE30);
-    Picture_Create((u8 *)arg0 + 0xF30);
+    Pane_Create(((PitchList *)arg0)->obj40);
+    Picture_Create(((PitchList *)arg0)->obj130);
+    __construct_array(((PitchList *)arg0)->obj230, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 12);
+    Picture_Create(((PitchList *)arg0)->objE30);
+    Picture_Create(((PitchList *)arg0)->objF30);
     arg0->level = 0;
     arg0->chosen = 0;
     arg0->angle = 0.0f;
@@ -135,19 +143,19 @@ extern "C" void *PitchList_Create(Obj884D0 *arg0) {
 /* Frees the board of pitches. */
 extern "C" void *PitchList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        VCallObj89274 *obj = *(VCallObj89274 **)((u8 *)arg0 + 0x1030);
-        *(void **)arg0 = ((u8 *)lbl_1_data_92A0);
+        VCallObj89274 *obj = ((VCallObj89274 *)((PitchList *)arg0)->unk1030);
+        ((PitchList *)arg0)->vtable = ((u8 *)lbl_1_data_92A0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0x1030) = 0;
+            ((PitchList *)arg0)->unk1030 = 0;
         }
-        Picture_Destroy((u8 *)arg0 + 0xF30, -1);
-        Picture_Destroy((u8 *)arg0 + 0xE30, -1);
-        __destroy_arr((u8 *)arg0 + 0x230, (void *)Picture_Destroy, 0x100, 0xC);
-        Picture_Destroy((u8 *)arg0 + 0x130, -1);
-        Pane_Destroy((u8 *)arg0 + 0x40, -1);
+        Picture_Destroy(((PitchList *)arg0)->objF30, -1);
+        Picture_Destroy(((PitchList *)arg0)->objE30, -1);
+        __destroy_arr(((PitchList *)arg0)->obj230, (void *)Picture_Destroy, 0x100, 0xC);
+        Picture_Destroy(((PitchList *)arg0)->obj130, -1);
+        Pane_Destroy(((PitchList *)arg0)->obj40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -160,16 +168,16 @@ extern "C" void PitchList_SetPitcher(void *, void *, bool);
 extern "C" void PitchList_Update(u8 *arg0) {
     u8 mode;
 
-    if (Node_IsVisible(arg0 + 0xF30) != 0) {
+    if (Node_IsVisible(((PitchList *)arg0)->objF30) != 0) {
         f32 angle = 3.1415927f;
         angle = ((PitchList *)arg0)->unk1074 - 0.1f;
         if (angle < 0.0f) {
             angle = 3.1415927f;
         }
         ((PitchList *)arg0)->unk1074 = angle;
-        Node_SetAlpha(arg0 + 0xF30, Math_SinFloat(((PitchList *)arg0)->unk1074));
+        Node_SetAlpha((u8 *)&((PitchList *)arg0)->vtable + OFFSET_OF(PitchList, objF30), Math_SinFloat(((PitchList *)arg0)->unk1074));
     } else {
-        Node_SetAlpha(arg0 + 0xF30, 0.0f);
+        Node_SetAlpha((u8 *)&((PitchList *)arg0)->vtable + OFFSET_OF(PitchList, objF30), 0.0f);
         ((PitchList *)arg0)->unk1074 = 0.0f;
     }
     Node_SetAlpha(((PitchList *)arg0)->unk1030, 1.0f);

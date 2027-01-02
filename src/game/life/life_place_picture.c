@@ -1,5 +1,7 @@
 /* LifePlacePicture. Code from 0x498FA8 to 0x4992B4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -41,14 +43,24 @@ extern void *lbl_1_data_13CA60[];
 
 #pragma cplusplus on
 
+/* 0x1F0 bytes */
+typedef struct LifePlacePicture {
+    /* 000 */ Pane pane;
+    /* 0DC */ s32 unkDC;
+    /* 0E0 */ void *unkE0;
+    /* 0E4 */ u8 padE4[0xC];
+    /* 0F0 */ Picture picture;
+    /* 1E4 */ u8 pad1E4[0xC];
+} LifePlacePicture;
+
 /* Creates the picture of the place of a talk. */
 extern "C" void *LifePlacePicture_New(void *arg0, void *arg1) {
     void *p = Memory_New(0x1F0);
     if (p != 0) {
         Pane_Create(p);
         *(void **)p = ((u8 *)lbl_1_data_13CA60);
-        *(int *)((u8 *)p + 0xE0) = 0;
-        Picture_Create((u8 *)p + 0xF0);
+        ((LifePlacePicture *)p)->unkE0 = 0;
+        Picture_Create(&((LifePlacePicture *)p)->picture);
     }
     if (p == 0) return 0;
     Screen_AttachNode(p, arg0);
@@ -56,18 +68,11 @@ extern "C" void *LifePlacePicture_New(void *arg0, void *arg1) {
     return p;
 }
 
-typedef struct LifePlacePicture {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ s32 unkDC;
-    /* 00E0 */ void *unkE0;
-    /* 00E4 */ u8 padE4[0xC];
-    /* 00F0 */ u8 objF0[0x4];
-} LifePlacePicture;
 /* Deletes the picture of the place of a talk and what it holds. */
 extern "C" void *LifePlacePicture_Destroy(S499050 *arg0, int arg1) {
     if (arg0 != 0) {
         V499050 *o;
-        Picture_Destroy(((LifePlacePicture *)arg0)->objF0, -1);
+        Picture_Destroy(&((LifePlacePicture *)arg0)->picture, -1);
         if (&arg0->obj != 0 && (o = arg0->obj) != 0 && o != 0) {
             o->vf08(1);
         }
@@ -113,8 +118,8 @@ extern "C" void LifePlacePicture_Build(u8 *self, s32 arg1) {
     Obj4990E4 *n;
     Obj4990E4 *old;
     ((void (*)(void *, s32))Pane_SetRoot)(self, 0);
-    Screen_AttachNode(((LifePlacePicture *)self)->objF0, self);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0xF0, 0);
+    Screen_AttachNode(&((LifePlacePicture *)self)->picture, self);
+    ((void (*)(void *, s32))Pane_SetRoot)(self + OFFSET_OF(LifePlacePicture, picture), 0);
     n = (Obj4990E4 *)SurfBuilder_Create(0x40);
     old = ((Obj4990E4 *)((LifePlacePicture *)self)->unkE0);
     if (old && old != n) {
@@ -163,7 +168,7 @@ extern "C" void LifePlacePicture_SetPlace(u8 *arg0, s32 arg1) {
     }
     SurfBuilder_Clear(((LifePlacePicture *)arg0)->unkE0);
     SurfBuilder_AddGroup(((LifePlacePicture *)arg0)->unkE0, lbl_1_data_13C8F8[((LifePlacePicture *)arg0)->unkDC], anim);
-    Picture_SetData(((LifePlacePicture *)arg0)->objF0, SurfBuilder_Build(((LifePlacePicture *)arg0)->unkE0, 1));
+    Picture_SetData(&((LifePlacePicture *)arg0)->picture, SurfBuilder_Build(((LifePlacePicture *)arg0)->unkE0, 1));
 }
 
 #pragma cplusplus reset

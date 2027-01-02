@@ -1,5 +1,10 @@
 /* ExtrasSave, ShopRowList and CardList. Code from 0x6E0458 to 0x6E0FD0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/menu/card_entry_data.h"
+#include "game/menu/shop_notice_value_base_data.h"
+#include "game/menu/shop_row_list_data.h"
+#include "game/season/ui/save_job_data.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "engine/system/task.h"
@@ -13,18 +18,6 @@
 #include "game/menu/shop_menu.h"
 #include "game/arrange/fielder_select_menu.h"
 #include "game/menu/card_list_data.h"
-
-/* Shop Row List: 0x10C bytes. */
-typedef struct ShopRowList {
-    /* 000 */ void *vtable;
-    /* 004 */ s32 unk4;
-    /* 008 */ s32 unk8;
-    /* 00C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
-    /* 014 */ void *unk14;
-    /* 018 */ void *unk18;
-    u8 pad1C[0xF0];
-} ShopRowList;
 
 void fn_1_6E0D08(void *, s32);
 extern void SaveJob_Write(void *);
@@ -250,11 +243,11 @@ void *ShopRowList_InitBlock(void *);
 
 void *ShopRowList_Init(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_164504);
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    ShopRowList_InitBlock(((ShopRowList *)arg0)->obj10);
+    *(u32 *)&((ShopRowList *)fields)->vtable = (u32)((u8 *)lbl_1_data_164504);
+    ((ShopRowList *)fields)->unk4 = 0;
+    *(u32 *)&((ShopRowList *)fields)->unk8 = 1;
+    ((ShopRowList *)fields)->unkC = 0;
+    ShopRowList_InitBlock(((ShopRowList *)arg0)->shopRowList);
     return arg0;
 }
 
@@ -262,11 +255,11 @@ int ShopRowList_FreeBlocks(void *);
 void *ShopRowList_DestroyBlock(void *, s32);
 void *ShopRowList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_164504);
+        ((ShopRowList *)arg0)->vtable = ((u8 *)lbl_1_data_164504);
         ShopRowList_FreeBlocks(arg0);
         *(int *)(((char *)((ShopRowList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((ShopRowList *)arg0)->unk18) = 0;
-        ShopRowList_DestroyBlock(((ShopRowList *)arg0)->obj10, -1);
+        ShopRowList_DestroyBlock(((ShopRowList *)arg0)->shopRowList, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -291,7 +284,7 @@ s32 *ShopRowList_FindEntry(void *, u32);
 s32 *ShopRowList_FindEntry(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (void *)((ShopRowList *)arg0)->shopRowList;
     u32 i;
     for (i = 0; i < n; i++) {
         node = *(char **)(node + 4);
@@ -299,7 +292,7 @@ s32 *ShopRowList_FindEntry(void *arg0, u32 arg1) {
     return (s32 *)(node + off * 4 + 0xc);
 }
 
-int ShopRowList_ReadCount(int* arg0) { return arg0[1]; }
+int ShopRowList_ReadCount(int* arg0) { return (int)((ShopRowList *)arg0)->unk4; }
 
 #pragma cplusplus on
 extern "C" int ShopRowList_FreeBlocks(void *arg0) {
@@ -310,10 +303,10 @@ extern "C" int ShopRowList_FreeBlocks(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    ((ShopRowList *)arg0)->unk18 = ((ShopRowList *)arg0)->obj10;
-    ((ShopRowList *)arg0)->unk14 = ((ShopRowList *)arg0)->obj10;
+    ((ShopRowList *)arg0)->unk18 = ((ShopRowList *)arg0)->shopRowList;
+    ((ShopRowList *)arg0)->unk14 = ((ShopRowList *)arg0)->shopRowList;
     ((ShopRowList *)arg0)->unk4 = 0;
-    ((ShopRowList *)arg0)->unk8 = 1;
+    *(s32 *)&((ShopRowList *)arg0)->unk8 = 1;
     ((ShopRowList *)arg0)->unkC = 0;
     return 1;
 }
@@ -327,11 +320,11 @@ int ShopRowList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((ShopRowList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((ShopRowList *)arg0)->obj10;
+    ((ShopRowList *)node)->unk8 = ((ShopRowList *)arg0)->unk18;
+    ((ShopRowList *)node)->unk4 = ((ShopRowList *)arg0)->shopRowList;
     *(void **)((char *)((ShopRowList *)arg0)->unk18 + 4) = node;
     ((ShopRowList *)arg0)->unk18 = node;
-    ((ShopRowList *)arg0)->unk8 += 1;
+    *(s32 *)&((ShopRowList *)arg0)->unk8 += 1;
     ((ShopRowList *)arg0)->unkC = 0;
     return 1;
 }
@@ -341,11 +334,11 @@ void *CardList_Init(void *);
 void *CardList_InitBlock(void *);
 void *CardList_Init(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_16451C);
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    CardList_InitBlock((char *)arg0 + 0x10);
+    *(u32 *)&((CardList *)fields)->vtbl = (u32)((u8 *)lbl_1_data_16451C);
+    ((CardList *)fields)->entrieCount = 0;
+    *(u32 *)&((CardList *)fields)->unk8 = 1;
+    ((CardList *)fields)->unkC = 0;
+    CardList_InitBlock(((CardList *)arg0)->cardList);
     return arg0;
 }
 
@@ -354,11 +347,11 @@ int CardList_FreeBlocks(void *);
 void *CardList_DestroyBlock(void *, s32);
 void *CardList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_16451C);
+        ((CardList *)arg0)->vtbl = ((u8 *)lbl_1_data_16451C);
         CardList_FreeBlocks(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        CardList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((CardList *)arg0)->unk18) + 4) = 0;
+        ((CardList *)arg0)->unk18 = 0;
+        CardList_DestroyBlock(((CardList *)arg0)->cardList, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -367,48 +360,48 @@ void *CardList_DestroyBase(void *arg0, int arg1) {
 #pragma cplusplus on
 extern "C" int CardList_FreeBlocks(void *arg0) {
     fn_1_4071D8_cls *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(fn_1_4071D8_cls **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((CardList *)arg0)->unk18) + 4) = 0;
+    ((CardList *)arg0)->unk18 = 0;
+    p = ((fn_1_4071D8_cls *)((CardList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((CardList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((CardList *)arg0)->unk14 = (char *)arg0 + 0x10;
-    ((CardList *)arg0)->unk4 = 0;
-    ((CardList *)arg0)->unk8 = 1;
+    ((CardList *)arg0)->unk18 = ((CardList *)arg0)->cardList;
+    ((CardList *)arg0)->unk14 = ((CardList *)arg0)->cardList;
+    ((CardList *)arg0)->entrieCount = 0;
+    *(s32 *)&((CardList *)arg0)->unk8 = 1;
     ((CardList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
 
 void *CardList_InitBlock(void *arg0) {
-    char *end = (char *)arg0 + 0x20c;
-    char *p = (char *)arg0 + 0xc;
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_164528);
+    char *end = (void *)((CardList *)arg0)->obj20C;
+    char *p = (void *)&((CardList *)arg0)->unkC;
+    ((CardList *)arg0)->vtbl = ((u8 *)lbl_1_data_164528);
     do {
         CardEntry_Init(p);
         p += 8;
     } while (p < end);
-    ((CardList *)arg0)->unk8 = (s32)arg0;
-    ((CardList *)arg0)->unk4 = (s32)arg0;
+    *(s32 *)&((CardList *)arg0)->unk8 = (s32)arg0;
+    *(s32 *)&((CardList *)arg0)->entrieCount = (s32)arg0;
     return arg0;
 }
 
 void CardEntry_Init(void *arg0) {
-    *(s32 *)((char *)arg0 + 0) = 0x92;
-    *(s32 *)((char *)arg0 + 4) = -1;
+    ((CardEntry *)arg0)->unk0 = 0x92;
+    ((CardEntry *)arg0)->unk4 = -1;
 }
 
 #pragma cplusplus on
 extern "C" void *CardList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         fn_1_4072EC_cls *p;
-        *(void **)arg0 = ((u8 *)lbl_1_data_164528);
-        p = *(fn_1_4072EC_cls **)((char *)arg0 + 4);
+        ((CardList *)arg0)->vtbl = ((u8 *)lbl_1_data_164528);
+        p = ((fn_1_4072EC_cls *)((CardList *)arg0)->entrieCount);
         if (p != 0) {
             delete p;
-            *(fn_1_4072EC_cls **)((char *)arg0 + 4) = 0;
+            ((CardList *)arg0)->entrieCount = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -428,8 +421,8 @@ public:
 #pragma cplusplus reset
 void *ShopRowList_InitBlock(void *arg0) {
     ((ShopRowList *)arg0)->vtable = ((u32 *)lbl_1_data_164510);
-    ((ShopRowList *)arg0)->unk8 = (s32)arg0;
-    ((ShopRowList *)arg0)->unk4 = (s32)arg0;
+    *(s32 *)&((ShopRowList *)arg0)->unk8 = (s32)arg0;
+    *(s32 *)&((ShopRowList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -437,7 +430,7 @@ void *ShopRowList_InitBlock(void *arg0) {
 extern "C" void *ShopRowList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj_6E0990 *obj = *(VObj_6E0990 **)((u8 *)&((ShopRowList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_164510);
+        ((ShopRowList *)arg0)->vtable = ((u32 *)lbl_1_data_164510);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -450,26 +443,33 @@ extern "C" void *ShopRowList_DestroyBlock(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
+/* 0x8 bytes */
+typedef struct ShopNoticeValue {
+    /* 00 */ ShopNoticeValueBase base;
+    /* 04 */ u32 unk4;
+} ShopNoticeValue;
+
 void *ShopNoticeValue_Copy(void *arg0, void *arg1) {
     fn_1_6E0A60(arg0, arg1);
-    *(u32 *)((char *)arg0 + 4) = *(u32 *)((char *)arg1 + 4);
+    ((ShopNoticeValue *)arg0)->unk4 = ((ShopNoticeValue *)arg1)->unk4;
     return arg0;
 }
 
 void fn_1_6E0A60(void *arg0, void *arg1) {
 }
 
+/* 0xA8 bytes */
 typedef struct ExtrasSave {
-    /* 0000 */ u8 pad0[0x68];
-    /* 0068 */ s32 unk68;
-    /* 006C */ u8 obj6C[0x34];
-    /* 00A0 */ void *unkA0;
-    /* 00A4 */ u8 unkA4;
+    /* 00 */ SaveJob job;
+    /* 6C */ u8 obj6C[0x34];
+    /* A0 */ void *unkA0;
+    /* A4 */ u8 unkA4;
 } ExtrasSave;
+
 void *ExtrasSave_Create(void *arg0) {
     SaveJob_Create(arg0);
     *(void **)arg0 = lbl_1_data_164588;
-    ((ExtrasSave *)arg0)->unk68 = -1;
+    *(s32 *)((u8 *)((ExtrasSave *)arg0) + 0x68) = -1;
     *(s32 *)((u8 *)&((ExtrasSave *)arg0)->unkA0) = 0;
     ((ExtrasSave *)arg0)->unkA4 = 0;
     return arg0;
@@ -603,7 +603,7 @@ void ExtrasSave_PackBuffer(u8 *arg0) {
     Save_PackUnlockedExtras(((ExtrasSave *)arg0)->obj6C);
     if (fn_1_6E0E80(arg0) == 0) {
         p = ((u8 *)((ExtrasSave *)arg0)->unkA0);
-        memcpy(p, arg0 + 0x6C, 0x34);
+        memcpy(p, arg0 + OFFSET_OF(ExtrasSave, obj6C), 0x34);
         CardCollection_Pack();
         memcpy(p + 0x34, SaveScreen_GetSystemBuffer(), 0x136);
     }
@@ -645,10 +645,10 @@ void ExtrasSave_QueueWrite(void *arg0) {
     extern void MainSavePort_StartDirectWrite(s32, s32, s32, s32);
     s32 b;
     s32 c;
-    if (((u8 *)arg0)[0xA4] != 0) {
+    if (((ExtrasSave *)arg0)->unkA4 != 0) {
         c = SaveJob_GetBufferSize(arg0);
         b = SaveJob_GetBuffer(arg0);
-        MainSavePort_StartDirectWrite(*(s32 *)((u8 *)arg0 + 0x38), SaveJob_GetSection(arg0), b, c);
+        MainSavePort_StartDirectWrite((s32)((ExtrasSave *)arg0)->job.unk38, SaveJob_GetSection(arg0), b, c);
     } else {
         fn_1_2E978(arg0);
     }

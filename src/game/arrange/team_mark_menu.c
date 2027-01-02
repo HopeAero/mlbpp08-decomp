@@ -1,5 +1,6 @@
 /* TeamMarkMenu. Code from 0x477AC to 0x48D90 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -310,7 +311,7 @@ void TeamMarkMenu_Update(u8 *self) {
     s32 old;
     Screen_Update(self);
     if (Input_IsAcceptPressed(0) != 0) {
-        if (FB8_47894(self, ListCursor_GetIndex(self + 0x293C)) != 0) {
+        if (FB8_47894(self, ListCursor_GetIndex(((TeamMarkMenu *)self)->obj293C)) != 0) {
             FDC_47894(self);
             Screen_SetState(self, 7);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -323,7 +324,7 @@ void TeamMarkMenu_Update(u8 *self) {
             M10_47894(((TeamMarkMenu *)self)->unk2938, 0);
         }
     } else if (Input_IsLeftPressed(0) != 0) {
-        ListCursor_MoveLeft(self + 0x293C);
+        ListCursor_MoveLeft(((TeamMarkMenu *)self)->obj293C);
         if (((TeamMarkMenu *)self)->unk2A18 == 1) {
             ((TeamMarkMenu *)self)->unk2A18 = 0;
             TeamMarkMenu_Refresh(self);
@@ -351,13 +352,13 @@ void TeamMarkMenu_Update(u8 *self) {
         }
     } else if (Input_IsPreviousTabPressed(0) != 0) {
         if (((s32 (*)(void *))TeamMarkMenu_GetMark)(self) < 0x18) {
-            ListCursor_MoveLeft(self + 0x29A8);
+            ListCursor_MoveLeft(((TeamMarkMenu *)self)->obj29A8);
             TeamMarkMenu_Refresh(self);
             Sound_PlayEffect(Engine_GetSound(), 0x1004);
         }
     } else if (Input_IsNextTabPressed(0) != 0) {
         if (((s32 (*)(void *))TeamMarkMenu_GetMark)(self) < 0x18) {
-            ListCursor_MoveRight(self + 0x29A8);
+            ListCursor_MoveRight(((TeamMarkMenu *)self)->obj29A8);
             TeamMarkMenu_Refresh(self);
             Sound_PlayEffect(Engine_GetSound(), 0x1004);
         }
@@ -469,7 +470,7 @@ extern "C" void TeamMarkMenu_Build(void *self) {
     for (i = 0; i < n; i++) {
         TeamMarkMenu_MoveDown(self);
     }
-    ListCursor_SetIndex((u8 *)self + 0x29A8, info->x18);
+    ListCursor_SetIndex(((TeamMarkMenu *)self)->obj29A8, info->x18);
     TeamMarkMenu_BuildPanels((u8 *)self);
     Screen_AddPictureGroup(self, FILE_env_arrange_original_team, lbl_1_data_4420, 0xC);
     Screen_AddPictureGroup(self, FILE_env_arrange_original_team, 0x40073FE4, 0xC);
@@ -479,10 +480,10 @@ extern "C" void TeamMarkMenu_Build(void *self) {
     Math_ClearVec4(v1);
     r = fn_1_26080(0);
     Layout_LoadPoint(v1, FILE_env_arrange_original_team, lbl_1_data_4428);
-    Screen_AttachNode((u8 *)self + 0x2F50, (void *)Screen_GetLayer(self, 0xC));
-    Pane_SetRoot((u8 *)self + 0x2F50, 0);
-    Picture_Load((u8 *)self + 0x2F50, FILE_env_arrange_original_common, r);
-    Pane_SetPosXY((u8 *)self + 0x2F50, v1[0], v1[1]);
+    Screen_AttachNode(((TeamMarkMenu *)self)->obj2F50, (void *)Screen_GetLayer(self, 0xC));
+    Pane_SetRoot(((TeamMarkMenu *)self)->obj2F50, 0);
+    Picture_Load(((TeamMarkMenu *)self)->obj2F50, FILE_env_arrange_original_common, r);
+    Pane_SetPosXY(((TeamMarkMenu *)self)->obj2F50, v1[0], v1[1]);
     f32 v2[2] __attribute__((aligned(16)));
     Math_ClearVec4(v2);
     f32 v3[2] __attribute__((aligned(16)));
@@ -494,14 +495,14 @@ extern "C" void TeamMarkMenu_Build(void *self) {
         Layout_LoadPoint(v2, FILE_env_arrange_original_team, 0x40073694);
         Layout_LoadPoint(v3, FILE_env_arrange_original_team, 0x40073698);
     }
-    Screen_AttachNode((u8 *)self + 0x2B50, (void *)Screen_GetLayer(self, 0xC));
-    Picture_Load((u8 *)self + 0x2B50, FILE_env_common, (s32)Input_GetButtonPicture(4, 0));
-    Pane_SetRoot((u8 *)self + 0x2B50, 0);
-    Pane_SetPosXY((u8 *)self + 0x2B50, v2[0], v2[1]);
-    Screen_AttachNode((u8 *)self + 0x2A50, (void *)Screen_GetLayer(self, 0xC));
-    Picture_Load((u8 *)self + 0x2A50, FILE_env_common, (s32)Input_GetButtonPicture(5, 0));
-    Pane_SetRoot((u8 *)self + 0x2A50, 0);
-    Pane_SetPosXY((u8 *)self + 0x2A50, v3[0], v3[1]);
+    Screen_AttachNode(((TeamMarkMenu *)self)->obj2B50, (void *)Screen_GetLayer(self, 0xC));
+    Picture_Load(((TeamMarkMenu *)self)->obj2B50, FILE_env_common, (s32)Input_GetButtonPicture(4, 0));
+    Pane_SetRoot(((TeamMarkMenu *)self)->obj2B50, 0);
+    Pane_SetPosXY(((TeamMarkMenu *)self)->obj2B50, v2[0], v2[1]);
+    Screen_AttachNode(((TeamMarkMenu *)self)->obj2A50, (void *)Screen_GetLayer(self, 0xC));
+    Picture_Load(((TeamMarkMenu *)self)->obj2A50, FILE_env_common, (s32)Input_GetButtonPicture(5, 0));
+    Pane_SetRoot(((TeamMarkMenu *)self)->obj2A50, 0);
+    Pane_SetPosXY(((TeamMarkMenu *)self)->obj2A50, v3[0], v3[1]);
     f32 v4[2] __attribute__((aligned(16)));
     Math_ClearVec4(v4);
     f32 v5[2] __attribute__((aligned(16)));
@@ -526,17 +527,17 @@ extern "C" void TeamMarkMenu_Build(void *self) {
     Pane_SetRoot(s->o2A30, 0);
     Pane_SetPosXY(s->o2A30, v6[0], v6[1]);
     Pane_AddX(s->o2A30, -1.0f);
-    Screen_AttachNode((u8 *)self + 0x2D50, (void *)Screen_GetLayer(self, 0xC));
-    Pane_SetRoot((u8 *)self + 0x2D50, 0);
-    Pane_SetPosXY((u8 *)self + 0x2D50, 0.0f, 0.0f);
-    Screen_AttachNode((u8 *)self + 0x2E50, (u8 *)self + 0x2D50);
-    Pane_SetRoot((u8 *)self + 0x2E50, 0);
+    Screen_AttachNode(((TeamMarkMenu *)self)->obj2D50, (void *)Screen_GetLayer(self, 0xC));
+    Pane_SetRoot(((TeamMarkMenu *)self)->obj2D50, 0);
+    Pane_SetPosXY(((TeamMarkMenu *)self)->obj2D50, 0.0f, 0.0f);
+    Screen_AttachNode(((TeamMarkMenu *)self)->obj2E50, ((TeamMarkMenu *)self)->obj2D50);
+    Pane_SetRoot(((TeamMarkMenu *)self)->obj2E50, 0);
     f32 v7[2] __attribute__((aligned(16)));
     Math_ClearVec4(v7);
     Layout_LoadPoint(v7, FILE_env_arrange_original_team, 0x40073680);
     v6[0] = 0.0f;
     v6[1] = 0.0f;
-    Pane_SetPosXY((u8 *)self + 0x2E50, v6[0], v6[1]);
+    Pane_SetPosXY(((TeamMarkMenu *)self)->obj2E50, v6[0], v6[1]);
     f32 v8[2] __attribute__((aligned(16)));
     Math_ClearVec4(v8);
     f32 v9[2] __attribute__((aligned(16)));
@@ -555,7 +556,7 @@ extern "C" void TeamMarkMenu_Build(void *self) {
     for (s32 i = 0; i < 0x26; i++) {
         f32 x = v8[0] + (f32)(i % 2) * dx;
         f32 y = v8[1] + (f32)(i / 2) * dy;
-        Screen_AttachNode(&s->e[i], (u8 *)self + 0x2E50);
+        Screen_AttachNode(&s->e[i], ((TeamMarkMenu *)self)->obj2E50);
         Pane_SetRoot(&s->e[i], 0);
         Picture_Load(&s->e[i], FILE_env_arrange_original_team, 0x40073EB0);
         Pane_SetPosXY(&s->e[i], x, y);
@@ -564,7 +565,7 @@ extern "C" void TeamMarkMenu_Build(void *self) {
         }
         x += v11[0];
         y += v11[1];
-        s->o[i] = (O47CAC *)MarkNameLabel_Create((u8 *)self + 0x2E50, lbl_1_rodata_2F74[i]);
+        s->o[i] = (O47CAC *)MarkNameLabel_Create(((TeamMarkMenu *)self)->obj2E50, lbl_1_rodata_2F74[i]);
         Pane_SetRoot(s->o[i], 0);
         Pane_SetPosXY(s->o[i], x, y);
         if (i >= 0x18) {
@@ -574,10 +575,10 @@ extern "C" void TeamMarkMenu_Build(void *self) {
     f32 v12[2] __attribute__((aligned(16)));
     Math_ClearVec4(v12);
     Layout_LoadPoint(v12, FILE_env_arrange_original_team, lbl_1_data_442C);
-    Screen_AttachNode((u8 *)self + 0x2C50, (void *)Screen_GetLayer(self, 0xC));
-    Pane_SetRoot((u8 *)self + 0x2C50, 0);
-    Picture_Load((u8 *)self + 0x2C50, FILE_env_arrange_original_common, fn_1_26040(0));
-    Pane_SetPosXY((u8 *)self + 0x2C50, v12[0], v12[1]);
+    Screen_AttachNode(((TeamMarkMenu *)self)->obj2C50, (void *)Screen_GetLayer(self, 0xC));
+    Pane_SetRoot(((TeamMarkMenu *)self)->obj2C50, 0);
+    Picture_Load(((TeamMarkMenu *)self)->obj2C50, FILE_env_arrange_original_common, fn_1_26040(0));
+    Pane_SetPosXY(((TeamMarkMenu *)self)->obj2C50, v12[0], v12[1]);
     f32 v13[2] __attribute__((aligned(16)));
     Math_ClearVec4(v13);
     Layout_LoadPoint(v13, FILE_env_arrange_original_team, 0x400736AC);
@@ -616,16 +617,16 @@ extern "C" void TeamMarkMenu_Build(void *self) {
     Pane_SetRoot(s->o2938, 0);
     s->o2938->Show(0);
     CursorFrame_SetSize(s->o2938, 107.0f, 20.0f);
-    ListCursor_SetOrientation((u8 *)self + 0x293C, 0);
-    ListCursor_SetCount((u8 *)self + 0x293C, 0x26);
-    ListCursor_SetColumns((u8 *)self + 0x293C, 0xC);
-    ListCursor_InitLine((u8 *)self + 0x29A8, 4, 1, 0);
+    ListCursor_SetOrientation(((TeamMarkMenu *)self)->obj293C, 0);
+    ListCursor_SetCount(((TeamMarkMenu *)self)->obj293C, 0x26);
+    ListCursor_SetColumns(((TeamMarkMenu *)self)->obj293C, 0xC);
+    ListCursor_InitLine(((TeamMarkMenu *)self)->obj29A8, 4, 1, 0);
     if (!(info->x1B & 2)) {
-        ListCursor_SetIndex((u8 *)self + 0x293C, 0);
-        ListCursor_SetIndex((u8 *)self + 0x29A8, 0);
+        ListCursor_SetIndex(((TeamMarkMenu *)self)->obj293C, 0);
+        ListCursor_SetIndex(((TeamMarkMenu *)self)->obj29A8, 0);
     } else {
-        ListCursor_SetIndex((u8 *)self + 0x293C, info->x17);
-        ListCursor_SetIndex((u8 *)self + 0x29A8, info->x18);
+        ListCursor_SetIndex(((TeamMarkMenu *)self)->obj293C, info->x17);
+        ListCursor_SetIndex(((TeamMarkMenu *)self)->obj29A8, info->x18);
     }
 }
 #pragma fp_contract reset
@@ -664,7 +665,7 @@ extern "C" void TeamMarkMenu_Refresh(void *self) {
     }
     ScrollBar_SetCount(s->o2A44, 0x13);
     ScrollBar_SetPosition(s->o2A44, s->x2A1C + 0xB, 1);
-    Pane_SetPosXY((u8 *)self + 0x2E50, 0.0f, (f32)(-(s->x2A1C * s->x2A20)));
+    Pane_SetPosXY(((TeamMarkMenu *)self)->obj2E50, 0.0f, (f32)(-(s->x2A1C * s->x2A20)));
     TeamMarkMenu_DrawPreview(self);
 }
 #pragma cplusplus reset
@@ -676,29 +677,29 @@ extern "C" void TeamMarkMenu_DrawPreview(void *self) {
     u8 *s = (u8 *)self;
     s32 v = ((s32 (*)(void *))TeamMarkMenu_GetMark)(self);
     s32 w = ((s32 (*)(void *))TeamMarkMenu_GetColor)(self);
-    TeamMarkPicture_SetMark(*(void **)(s + 0x2A30), v);
-    TeamMarkPicture_SetColor(*(void **)(s + 0x2A30), w);
-    TeamMark_SetMark(*(void **)(s + 0x2A40), v);
-    TeamMark_SetColor(*(void **)(s + 0x2A40), w);
-    Picture_SetAutoPos(s + 0x2C50, 0);
+    TeamMarkPicture_SetMark(((void *)((TeamMarkMenu *)s)->unk2A30), v);
+    TeamMarkPicture_SetColor(((void *)((TeamMarkMenu *)s)->unk2A30), w);
+    TeamMark_SetMark(((void *)((TeamMarkMenu *)s)->unk2A40), v);
+    TeamMark_SetColor(((void *)((TeamMarkMenu *)s)->unk2A40), w);
+    Picture_SetAutoPos(((TeamMarkMenu *)s)->obj2C50, 0);
     if (v <= 0x17) {
-        ((O488F0 *)(s + 0x2C50))->Show(1);
-        Picture_Load(s + 0x2C50, FILE_env_arrange_original_common, fn_1_26040(w));
-        ((O488F0 *)(s + 0x2F50))->Show(1);
-        ((O488F0 *)(s + 0x2B50))->Show(1);
-        ((O488F0 *)(s + 0x2A50))->Show(1);
-        (*(O488F0 **)(s + 0x2A38))->Show(1);
-        (*(O488F0 **)(s + 0x2A3C))->Show(1);
-        ((O488F0 *)(s + 0x56F0))->Show(0);
+        ((O488F0 *)(s + OFFSET_OF(TeamMarkMenu, obj2C50)))->Show(1);
+        Picture_Load((u8 *)&((TeamMarkMenu *)s)->vtable + OFFSET_OF(TeamMarkMenu, obj2C50), FILE_env_arrange_original_common, fn_1_26040(w));
+        ((O488F0 *)(s + OFFSET_OF(TeamMarkMenu, obj2F50)))->Show(1);
+        ((O488F0 *)(s + OFFSET_OF(TeamMarkMenu, obj2B50)))->Show(1);
+        ((O488F0 *)(s + OFFSET_OF(TeamMarkMenu, obj2A50)))->Show(1);
+        (((O488F0 *)((TeamMarkMenu *)s)->unk2A38))->Show(1);
+        (((O488F0 *)((TeamMarkMenu *)s)->unk2A3C))->Show(1);
+        ((O488F0 *)(s + OFFSET_OF(TeamMarkMenu, obj56F0)))->Show(0);
     } else {
-        ((O488F0 *)(s + 0x2C50))->Show(0);
-        Picture_Load(s + 0x2C50, FILE_env_arrange_original_common, fn_1_26040(w));
-        ((O488F0 *)(s + 0x2F50))->Show(0);
-        ((O488F0 *)(s + 0x2B50))->Show(1);
-        ((O488F0 *)(s + 0x2A50))->Show(1);
-        (*(O488F0 **)(s + 0x2A38))->Show(0);
-        (*(O488F0 **)(s + 0x2A3C))->Show(0);
-        ((O488F0 *)(s + 0x56F0))->Show(1);
+        ((O488F0 *)(s + OFFSET_OF(TeamMarkMenu, obj2C50)))->Show(0);
+        Picture_Load((u8 *)&((TeamMarkMenu *)s)->vtable + OFFSET_OF(TeamMarkMenu, obj2C50), FILE_env_arrange_original_common, fn_1_26040(w));
+        ((O488F0 *)(s + OFFSET_OF(TeamMarkMenu, obj2F50)))->Show(0);
+        ((O488F0 *)(s + OFFSET_OF(TeamMarkMenu, obj2B50)))->Show(1);
+        ((O488F0 *)(s + OFFSET_OF(TeamMarkMenu, obj2A50)))->Show(1);
+        (((O488F0 *)((TeamMarkMenu *)s)->unk2A38))->Show(0);
+        (((O488F0 *)((TeamMarkMenu *)s)->unk2A3C))->Show(0);
+        ((O488F0 *)(s + OFFSET_OF(TeamMarkMenu, obj56F0)))->Show(1);
     }
 }
 #pragma cplusplus reset
@@ -713,7 +714,7 @@ u8 TeamMarkMenu_GetMark(void *arg0) {
 #pragma pool_data off
 u8 TeamMarkMenu_GetColor(void *arg0) {
     TeamMarkMenu_GetMarkAtCursor(arg0);
-    return lbl_1_rodata_2F74[ListCursor_GetIndex((u8 *)arg0 + 0x29A8)];
+    return lbl_1_rodata_2F74[ListCursor_GetIndex(((TeamMarkMenu *)arg0)->obj29A8)];
 }
 #pragma pool_data reset
 
@@ -734,17 +735,17 @@ extern "C" void TeamMarkMenu_BuildPanels(u8 *arg0) {
     Layout_LoadPoint(v, FILE_env_arrange_original_team, 0x40073680);
     ((TeamMarkMenu *)arg0)->panel2A24 = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     Pane_SetRoot(((TeamMarkMenu *)arg0)->panel2A24, 0);
-    (*(V46924 **)(arg0 + 0x2A24))->v3C(*(f32 *)(c + 0x110), *(f32 *)(c + 0x114));
+    (((V46924 *)((TeamMarkMenu *)arg0)->panel2A24))->v3C(*(f32 *)(c + 0x110), *(f32 *)(c + 0x114));
     Pane_SetPosXY(((TeamMarkMenu *)arg0)->panel2A24, v[0], v[1]);
     Layout_LoadPoint(v, FILE_env_arrange_original_team, 0x40073684);
     ((TeamMarkMenu *)arg0)->panel2A28 = Screen_CreatePanel((void *)base, 0);
     Pane_SetRoot(((TeamMarkMenu *)arg0)->panel2A28, 0);
-    (*(V46924 **)(arg0 + 0x2A28))->v3C(*(f32 *)(c + 0x118), *(f32 *)(c + 0x11C));
+    (((V46924 *)((TeamMarkMenu *)arg0)->panel2A28))->v3C(*(f32 *)(c + 0x118), *(f32 *)(c + 0x11C));
     Pane_SetPosXY(((TeamMarkMenu *)arg0)->panel2A28, v[0], v[1]);
     Layout_LoadPoint(v, FILE_env_arrange_original_team, 0x40073688);
     ((TeamMarkMenu *)arg0)->panel2A2C = Screen_CreatePanel((void *)base, 1);
     Pane_SetRoot(((TeamMarkMenu *)arg0)->panel2A2C, 0);
-    (*(V46924 **)(arg0 + 0x2A2C))->v3C(*(f32 *)(c + 0x120), *(f32 *)(c + 0x124));
+    (((V46924 *)((TeamMarkMenu *)arg0)->panel2A2C))->v3C(*(f32 *)(c + 0x120), *(f32 *)(c + 0x124));
     Pane_SetPosXY(((TeamMarkMenu *)arg0)->panel2A2C, v[0], v[1]);
 }
 #pragma cplusplus reset

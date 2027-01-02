@@ -3,39 +3,41 @@
 #define GAME_SUCCESS_SUCCESS_EQUIP_LIST_DATA_H
 
 #include "common.h"
+#include "game/success/success_window_data.h"
 
 /* Success Equip List: 0xEC bytes. */
+/* 0xEC bytes */
 typedef struct SuccessEquipList {
-    u8 pad0[0x38];
-    /* 38 */ void *surfBuilder38;
-    /* 3C */ void *unk3C;
-    /* 40 */ u8 unk40;
-    u8 pad41[0x1];
-    /* 42 */ u8 unk42;
-    u8 pad43[0x1];
-    /* 44 */ s16 unk44;
-    u8 pad46[0x10];
-    /* 56 */ s16 unk56;
-    u8 pad58[0xC];
+    /* 00 */ SuccessWindow window;
+    /* 5C */ void *unk5C;
+    /* 60 */ u8 pad60[0x4];
     /* 64 */ s32 unk64;
-    u8 pad68[0x18];
-    /* 80 */ void *unk80;
-    u8 pad84[0xC];
+    /* 68 */ s32 unk68;
+    /* 6C */ u8 unk6C;
+    /* 70 */ s32 unk70[8];
     /* 90 */ u16 unk90;
-    u8 pad92[0x14];
+    /* 94 */ s32 unk94;
+    /* 98 */ s32 unk98;
+    /* 9C */ u8 pad9C[0xA];
     /* A6 */ u8 unkA6;
     /* A7 */ u8 unkA7;
     /* A8 */ u8 unkA8;
-    u8 padA9[0x25];
+    /* AC */ s32 unkAC;
+    /* B0 */ s32 unkB0;
+    /* B4 */ s32 unkB4;
+    /* B8 */ s32 unkB8;
+    /* BC */ s32 unkBC;
+    /* C0 */ s32 unkC0;
+    /* C4 */ s32 unkC4;
+    /* C8 */ void *unkC8;
+    /* CC */ s16 unkCC;
     /* CE */ u8 unkCE;
-    u8 padCF[0x1];
     /* D0 */ void *surfBuilderD0;
     /* D4 */ void *emptyD4;
     /* D8 */ void *surfBuilderD8;
     /* DC */ void *emptyDC;
     /* E0 */ void *text;
     /* E4 */ u8 unkE4;
-    u8 padE5[0x1];
     /* E6 */ s16 unkE6;
     /* E8 */ u8 unkE8;
     /* E9 */ u8 unkE9;

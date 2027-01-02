@@ -30,7 +30,8 @@
 
 /* League Head To Head Menu: 0x2C50 bytes. */
 typedef struct LeagueHeadToHeadMenu {
-    u8 pad0[0x2BA4];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2BA0];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ s32 unk2BA8;
     /* 2BAC */ s32 unk2BAC;
@@ -710,7 +711,7 @@ void* LeagueHeadToHeadMenu_Create(void* arg0) {
     register void* table;
     LeagueTableMenu_Create(arg0);
     table = ((u8 *)lbl_1_data_12BB70);
-    *(void**)arg0 = table;
+    ((LeagueHeadToHeadMenu *)arg0)->vtable = table;
     return arg0;
 }
 

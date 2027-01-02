@@ -301,10 +301,10 @@ void fn_1_715550(u8 *arg0) {
     f32 c[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
-    Screen_AttachNode(arg0 + 0x50, Engine_GetRootNode());
-    Screen_AttachNode(arg0 + 0x150, arg0 + 0x50);
-    Camera_SetLookAt(arg0 + 0x150, Math_SetVec4(c, 0.0f, 0.0f, 640.0f), Math_SetVec4(b, 0.0f, 0.0f, -1.0f), Math_SetVec4(a, 0.0f, 1.0f, 0.0f));
-    Camera_SetFov(arg0 + 0x150, 0.6733497f);
+    Screen_AttachNode(((struct Title_7150A0 *)arg0)->scene, Engine_GetRootNode());
+    Screen_AttachNode(((struct Title_7150A0 *)arg0)->camera, ((struct Title_7150A0 *)arg0)->scene);
+    Camera_SetLookAt(((struct Title_7150A0 *)arg0)->camera, Math_SetVec4(c, 0.0f, 0.0f, 640.0f), Math_SetVec4(b, 0.0f, 0.0f, -1.0f), Math_SetVec4(a, 0.0f, 1.0f, 0.0f));
+    Camera_SetFov(((struct Title_7150A0 *)arg0)->camera, 0.6733497f);
     TitleScreen_BuildParts(arg0);
     fn_1_717030(arg0);
     Fade_UncoverFrom(0x1E, 0, 0, 0);
@@ -503,7 +503,7 @@ void fn_1_715D44(u8 *arg0) {
     extern MatchState *gMatch;
     extern void DemoMatch_Setup(void *);
     if (Fade_IsRunning() == 0) {
-        if (*(s32 *)(arg0 + 0x724) == 1) {
+        if (((struct Title_7150A0 *)arg0)->demo == 1) {
             gMatch->isDemo = 1;
             *(s16 *)(((u8 *)gMatch) + 0x3d0) = 0x2328;
             DemoMatch_Setup(arg0);
@@ -865,7 +865,7 @@ s32 fn_1_716E84(void *arg0, f32 *out, f32 a, f32 b) {
     if (range < 0.0f) {
         range = 0.0f;
     }
-    pos = *(f32 *)((u8 *)arg0 + 0x72C) - a;
+    pos = ((struct Title_7150A0 *)arg0)->time - a;
     if (pos < 0.0f) {
         pos = 0.0f;
         ok = 0;
@@ -927,26 +927,26 @@ extern "C" void *PadManager_GetRemote(void *, s32);
 extern "C" void fn_1_717030(void *arg0) {
     u8 *a = (u8 *)arg0;
     if (Remote_GetDeviceKind(PadManager_GetRemote(Engine_GetPad(), 0)) == 1) {
-        ((VDelObj75CB *)(a + 0xD30))->vf10(1);
-        ((VDelObj75CB *)(a + 0xE30))->vf10(0);
-        ((VDelObj75CB *)(a + 0xF30))->vf10(0);
+        ((VDelObj75CB *)(&((struct Title_7150A0 *)a)->pads[0]))->vf10(1);
+        ((VDelObj75CB *)(&((struct Title_7150A0 *)a)->pads[1]))->vf10(0);
+        ((VDelObj75CB *)(&((struct Title_7150A0 *)a)->pads[2]))->vf10(0);
     } else if (Remote_GetDeviceKind(PadManager_GetRemote(Engine_GetPad(), 0)) == 2) {
-        ((VDelObj75CB *)(a + 0xD30))->vf10(0);
-        ((VDelObj75CB *)(a + 0xE30))->vf10(1);
-        ((VDelObj75CB *)(a + 0xF30))->vf10(0);
+        ((VDelObj75CB *)(&((struct Title_7150A0 *)a)->pads[0]))->vf10(0);
+        ((VDelObj75CB *)(&((struct Title_7150A0 *)a)->pads[1]))->vf10(1);
+        ((VDelObj75CB *)(&((struct Title_7150A0 *)a)->pads[2]))->vf10(0);
     } else if (Remote_GetDeviceKind(PadManager_GetRemote(Engine_GetPad(), 0)) == 3) {
-        ((VDelObj75CB *)(a + 0xD30))->vf10(0);
-        ((VDelObj75CB *)(a + 0xE30))->vf10(0);
-        ((VDelObj75CB *)(a + 0xF30))->vf10(1);
+        ((VDelObj75CB *)(&((struct Title_7150A0 *)a)->pads[0]))->vf10(0);
+        ((VDelObj75CB *)(&((struct Title_7150A0 *)a)->pads[1]))->vf10(0);
+        ((VDelObj75CB *)(&((struct Title_7150A0 *)a)->pads[2]))->vf10(1);
     } else {
-        ((VDelObj75CB *)(a + 0xD30))->vf10(0);
-        ((VDelObj75CB *)(a + 0xE30))->vf10(0);
-        ((VDelObj75CB *)(a + 0xF30))->vf10(0);
+        ((VDelObj75CB *)(&((struct Title_7150A0 *)a)->pads[0]))->vf10(0);
+        ((VDelObj75CB *)(&((struct Title_7150A0 *)a)->pads[1]))->vf10(0);
+        ((VDelObj75CB *)(&((struct Title_7150A0 *)a)->pads[2]))->vf10(0);
     }
     if (MergedPad_IsGcPadConnected(PadManager_GetMergedPad(Engine_GetPad(), 0)) != 0) {
-        ((VDelObj75CB *)(a + 0x1030))->vf10(1);
+        ((VDelObj75CB *)(&((struct Title_7150A0 *)a)->pads[3]))->vf10(1);
     } else {
-        ((VDelObj75CB *)(a + 0x1030))->vf10(0);
+        ((VDelObj75CB *)(&((struct Title_7150A0 *)a)->pads[3]))->vf10(0);
     }
 }
 #pragma cplusplus reset

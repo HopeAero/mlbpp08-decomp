@@ -24,10 +24,12 @@
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/match/at_bat/at_bat.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/celebration_data.h"
 void AtBat_NotifyPitcher(void *arg0);
-typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
-typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
-typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
+typedef struct PitchRecord0 { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord0;
+typedef struct PitchLog0 { PitchRecord0 rec[300]; s32 count; } PitchLog0;
+typedef struct PitchView { u8 pad[0x4FE0]; PitchLog0 log[2]; } PitchView;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
 extern void FieldingPractice_InitHit(void);
@@ -38,8 +40,8 @@ extern void (*gFieldingPracticeStates[])(void);
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     return a && b;
 }
 
@@ -73,7 +75,7 @@ struct BatVec { f32 x, y, z, w; } __attribute__((aligned(16)));
 typedef struct BatVec BatVec;
 typedef struct { f32 x, y, z, w; } Vec16 __attribute__((aligned(16)));
 typedef struct { u8 pad0[0x30]; BatVec stick[5]; u8 pad80[0xF0]; } TeamInput;
-typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 x4C, x4E, x50, x52, x54; } SwingStats;
+typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 x4C, x4E, x50, x52, x54; } SwingStats0;
 typedef struct { u8 x0; u8 pad1[0x17]; } BaseRunner;
 typedef struct {
     u8 pad0[0x37568];
@@ -210,7 +212,7 @@ typedef struct {
     u8 x37CD0;
     u8 x37CD1;
     u8 pad37CD2[0x7F2];
-    SwingStats x384C4[2];
+    SwingStats0 x384C4[2];
 } PlayState;
 typedef struct {
     u8 x0;
@@ -285,11 +287,11 @@ static inline s32 bat_input(void) {
     s32 r;
     if (gameState->x6C7 != 0) {
         r = 1;
-    } else if (playState->x377AC == 1) {
+    } else if (((AtBatState *)playState)->batterInput == 1) {
         r = 2;
     } else {
         r = 1;
-        if (playState->x377AC == 2) {
+        if (((AtBatState *)playState)->batterInput == 2) {
             r = 3;
         }
     }
@@ -322,9 +324,9 @@ static inline s32 bat_input(void) {
 /* Ready stance while the pitch is on its way: swing, show bunt or keep moving the cursor. */
 
 static inline s32 count_foul(void) {
-    playState->x3767A = 2;
-    playState->x37714 = 0;
-    playState->x376B3 = 0;
+    ((AtBatState *)playState)->swingMarks = 2;
+    ((AtBatState *)playState)->zone = 0;
+    ((AtBatState *)playState)->cursorColor = 0;
     Sound_PlayForBatter(0x2002);
     gameState->x1A++;
     return 1;
@@ -410,7 +412,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (gMatch->teams[1])[0x885] = 1;
+        ((MatchTeam *)gMatch->teams[1])->newPitcher = 1;
     }
 }
 
@@ -495,7 +497,7 @@ static inline BOOL throwsStrike(s32 speed) {
 
 #pragma dont_inline reset
 
-static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
+static inline u8 Get3756D(void) { return ((AtBatState *)gAtBat[0])->timer; }
 
 #pragma optimize_for_size on
 
@@ -510,11 +512,11 @@ extern MatchState *gMatch;
 
 /* Runs one frame of fielding practice. */
 void FieldingPractice_Update(void) {
-    *(u8 *)((u8 *)gAtBat[0] + 0x37569) = 1;
+    ((AtBatState *)gAtBat[0])->stateStep = 1;
     Input_ReadAtBat();
     Bases_UpdateBeforePitch();
     Defense_UpdateBeforePitch();
-    gFieldingPracticeStates[*(u8 *)((u8 *)gAtBat[0] + 0x37568)]();
+    gFieldingPracticeStates[((AtBatState *)gAtBat[0])->state]();
 }
 
 /* Gets fielding practice ready. */
@@ -543,21 +545,21 @@ void FieldingPractice_PrepareHit(void) {
     Pitcher_ResetOnMound();
     Defense_PlaceFielders();
     Bases_RefreshRunnerMarks();
-    *((u8 *)((s32 *)gAtBat)[0] + 0x37779) = 0;
+    ((AtBatState *)((s32 *)gAtBat)[0])->stealCalled = 0;
     AtBat_NotifyPitcher(1);
     AtBat_NotifyBatter((void *)0x23);
-    *((u8 *)((s32 *)gAtBat)[0] + 0x375D4) = 0x23;
+    ((AtBatState *)((s32 *)gAtBat)[0])->swingStep = 0x23;
     if (AtBatScene_Get()) {
         AtBatScene_RefreshPitcherPanel(AtBatScene_Get());
         AtBatScene_RefreshFormation(AtBatScene_Get());
     }
-    *((u8 *)((s32 *)gAtBat)[0] + 0x37650) = 0;
-    *((u8 *)((s32 *)gAtBat)[0] + 0x37597) = 0;
+    ((AtBatState *)((s32 *)gAtBat)[0])->phase = 0;
+    ((AtBatState *)((s32 *)gAtBat)[0])->pitchCount = 0;
     gMatch->strikes = 0;
     gMatch->balls = 0;
     gMatch->outs = 0;
-    gMatch->unk9E = Player_GetPitchingForm(*(s32 *)(((u8 *)gMatch) + 0x19FA0));
-    *((u8 *)((s32 *)gAtBat)[0] + 0x379B9) = 0;
+    gMatch->unk9E = Player_GetPitchingForm(((s32)gMatch->fielder[0].who));
+    ((AtBatState *)((s32 *)gAtBat)[0])->unk379B9 = 0;
     AtBat_NextState();
 }
 #define P726F84 (*(u8 **)gAtBat + 0x30000)
@@ -573,15 +575,15 @@ void FieldingPractice_UpdateReady(void) {
     u32 g;
     s32 i;
 
-    if (Screen_IsFadeOver() && gMatch->unk22 == 0) {
+    if (Screen_IsFadeOver() && gMatch->menuTeam == 0) {
     if (1.0f == Fade_GetOpacity()) {
         Screen_StartFadeIn(5);
         return;
     }
-    if (P726F84[0x79B9] < 0x20) {
-        P726F84[0x79B9]++;
+    if (((AtBatState *)*(u8 **)gAtBat)->unk379B9 < 0x20) {
+        ((AtBatState *)*(u8 **)gAtBat)->unk379B9++;
     }
-    gMatch->unk21 = 0;
+    gMatch->pauseBlocked = 0;
     FieldingPractice_AdjustHit();
     mode = gGameState[0x2B8];
     mask = 0x20;
@@ -598,51 +600,51 @@ m1:
 m2:
     mask = 0x20;
 done:
-    f = gMatch->unk3E0;
+    f = gMatch->pads[0].held;
     if (f & mask) {
-        g = gMatch->unk3E4;
+        g = gMatch->pads[0].pressed;
         if (g & 0x100) {
-            if (P726F84[0x7770] == 0) {
+            if (((AtBatState *)*(u8 **)gAtBat)->runner[0] == 0) {
                 Bases_MoveRunner(0, 1);
                 AtBat_SetState(5);
             } else {
                 Bases_RemoveRunner(1);
             }
         } else if (g & 0x40) {
-            if (P726F84[0x7771] == 0) {
+            if (((AtBatState *)*(u8 **)gAtBat)->runner[1] == 0) {
                 Bases_MoveRunner(0, 2);
                 AtBat_SetState(5);
             } else {
                 Bases_RemoveRunner(2);
             }
         } else if (g & 0x200) {
-            if (P726F84[0x7772] == 0) {
+            if (((AtBatState *)*(u8 **)gAtBat)->runner[2] == 0) {
                 Bases_MoveRunner(0, 3);
                 AtBat_SetState(5);
             } else {
                 Bases_RemoveRunner(3);
             }
         }
-    } else if ((f & 0x3C) == 0 && ((*(u32 *)(P726F84 + 0x77DC) & 0x30) != 0 || (gMatch->cpuBats != 0 && P726F84[0x79B9] >= 0x20))) {
-        gMatch->unk21 = 1;
-        if (*(u32 *)(P726F84 + 0x77DC) & 0x20) {
+    } else if ((f & 0x3C) == 0 && ((((AtBatState *)*(u8 **)gAtBat)->batterPressed & 0x30) != 0 || (gMatch->cpuBats != 0 && ((AtBatState *)*(u8 **)gAtBat)->unk379B9 >= 0x20))) {
+        gMatch->pauseBlocked = 1;
+        if (((AtBatState *)*(u8 **)gAtBat)->batterPressed & 0x20) {
             gMatch->play = 4;
             Bat_PickBuntKind();
             AtBat_NotifyBatter((void *)7);
-            *(f32 *)(P726F84 + 0x75E8) = -14.0f;
-            *(f32 *)(P726F84 + 0x75EC) = 10.66739f;
-            *(f32 *)(P726F84 + 0x75F0) = -10.709103f;
+            ((AtBatState *)*(u8 **)gAtBat)->pitchX = -14.0f;
+            ((AtBatState *)*(u8 **)gAtBat)->pitchY = 10.66739f;
+            ((AtBatState *)*(u8 **)gAtBat)->pitchZ = -10.709103f;
         } else {
             gMatch->play = 0;
-            P726F84[0x75D4] = 9;
-            *(f32 *)(P726F84 + 0x75E8) = -14.0f;
-            *(f32 *)(P726F84 + 0x75EC) = 11.867391f;
-            *(f32 *)(P726F84 + 0x75F0) = -13.509102f;
+            ((AtBatState *)*(u8 **)gAtBat)->swingStep = 9;
+            ((AtBatState *)*(u8 **)gAtBat)->pitchX = -14.0f;
+            ((AtBatState *)*(u8 **)gAtBat)->pitchY = 11.867391f;
+            ((AtBatState *)*(u8 **)gAtBat)->pitchZ = -13.509102f;
         }
-        *(f32 *)(P726F84 + 0x75F4) = -1.0f * *(f32 *)(P726F84 + 0x75E8) / 18.0f;
-        *(f32 *)(P726F84 + 0x7604) = -0.08f;
-        { f32 v = 18.0f * (*(f32 *)(P726F84 + 0x7604) * -1.0f); *(f32 *)(P726F84 + 0x75F8) = v / 2.0f; }
-        P726F84[0x7650] = 2;
+        ((AtBatState *)*(u8 **)gAtBat)->velX = -1.0f * ((AtBatState *)*(u8 **)gAtBat)->pitchX / 18.0f;
+        ((AtBatState *)*(u8 **)gAtBat)->accY = -0.08f;
+        { f32 v = 18.0f * (((AtBatState *)*(u8 **)gAtBat)->accY * -1.0f); ((AtBatState *)*(u8 **)gAtBat)->velY = v / 2.0f; }
+        ((AtBatState *)*(u8 **)gAtBat)->phase = 2;
         for (i = 0; i < 3; i++) {
             if ((*(u8 **)gAtBat)[i + 0x37770] != 0) {
                 (*(u8 **)gAtBat)[i + 0x37770] = 1;
@@ -658,25 +660,25 @@ done:
 void FieldingPractice_UpdateToss(void) {
     f32 v;
 
-    if (P727310[0x756A] < 0xB) {
-        P727310[0x756A]++;
-    } else if (P727310[0x756A] < 0x20) {
-        *(f32 *)(P727310 + 0x75E8) += *(f32 *)(P727310 + 0x75F4);
-        *(f32 *)(P727310 + 0x75EC) += *(f32 *)(P727310 + 0x75F8);
-        *(f32 *)(P727310 + 0x75F8) += *(f32 *)(P727310 + 0x7604);
-        P727310[0x756A]++;
+    if (((AtBatState *)*(u8 **)gAtBat)->step < 0xB) {
+        ((AtBatState *)*(u8 **)gAtBat)->step++;
+    } else if (((AtBatState *)*(u8 **)gAtBat)->step < 0x20) {
+        ((AtBatState *)*(u8 **)gAtBat)->pitchX += ((AtBatState *)*(u8 **)gAtBat)->velX;
+        ((AtBatState *)*(u8 **)gAtBat)->pitchY += ((AtBatState *)*(u8 **)gAtBat)->velY;
+        ((AtBatState *)*(u8 **)gAtBat)->velY += ((AtBatState *)*(u8 **)gAtBat)->accY;
+        ((AtBatState *)*(u8 **)gAtBat)->step++;
     } else {
-        v = 12.0f * (3.0f + (3.0f + (s8)P727310[0x79AF])) / 13.0f;
+        v = 12.0f * (3.0f + (3.0f + (s8)((AtBatState *)*(u8 **)gAtBat)->unk379AF)) / 13.0f;
         if (gMatch->play == 4) {
             v *= 0.25f;
         }
-        *(f32 *)(P727310 + 0x75F8) = v * Math_SinDegrees(*(s16 *)(P727310 + 0x767E));
-        v *= Math_CosDegrees(*(s16 *)(P727310 + 0x767E));
-        *(f32 *)(P727310 + 0x75F4) = v * Math_SinDegrees(*(s16 *)(P727310 + 0x7680));
-        *(f32 *)(P727310 + 0x75FC) = -1.0f * v * Math_CosDegrees(*(s16 *)(P727310 + 0x7680));
-        *(f32 *)(P727310 + 0x7600) = 0.0f;
-        *(f32 *)(P727310 + 0x7604) = -0.047229998f;
-        *(f32 *)(P727310 + 0x7608) = 0.0f;
+        ((AtBatState *)*(u8 **)gAtBat)->velY = v * Math_SinDegrees(((AtBatState *)*(u8 **)gAtBat)->hitLift);
+        v *= Math_CosDegrees(((AtBatState *)*(u8 **)gAtBat)->hitLift);
+        ((AtBatState *)*(u8 **)gAtBat)->velX = v * Math_SinDegrees(((AtBatState *)*(u8 **)gAtBat)->hitDirection);
+        ((AtBatState *)*(u8 **)gAtBat)->velZ = -1.0f * v * Math_CosDegrees(((AtBatState *)*(u8 **)gAtBat)->hitDirection);
+        ((AtBatState *)*(u8 **)gAtBat)->accX = 0.0f;
+        ((AtBatState *)*(u8 **)gAtBat)->accY = -0.047229998f;
+        ((AtBatState *)*(u8 **)gAtBat)->accZ = 0.0f;
         Ball_KeepStart();
         if (gMatch->play == 4) {
             Sound_PlayBatHit(0);
@@ -700,30 +702,30 @@ const f32 lbl_1_rodata_471A8[2] = { 3.1415927f, 180.0f };
 void FieldingPractice_UpdateHit(void) {
     extern void AtBatScene_FollowHit(void *);
     Pitch_UpdateAfterPlate();
-    if (playState->x375F0 < -0.97395736f) {
-        *(u8 *)(((s32 *)gAtBat)[0] + 0x375DA) = 1;
+    if (((AtBatState *)playState)->pitchZ < -0.97395736f) {
+        ((AtBatState *)((s32 *)gAtBat)[0])->ballInField = 1;
         if (AtBatScene_Get() != 0) {
             AtBatScene_FollowHit(AtBatScene_Get());
         }
     }
-    if ((*(u8 *)(((s32 *)gAtBat)[0] + 0x3756A))++ > 0x18 || playState->x375F0 > 40.0f) {
+    if ((((AtBatState *)((s32 *)gAtBat)[0])->step)++ > 0x18 || ((AtBatState *)playState)->pitchZ > 40.0f) {
         gMatch->isStepDone = 1;
-        *(u8 *)(((s32 *)gAtBat)[0] + 0x375DA) = 0;
+        ((AtBatState *)((s32 *)gAtBat)[0])->ballInField = 0;
         AtBat_SetState(1);
     }
 }
 
 /* Fielding practice: after a runner is put on base, goes back to getting the ball ready. */
 void FieldingPractice_FinishRunner(void) {
-    *((u8 *)gAtBat[0] + 0x3777A) = 0;
+    ((AtBatState *)gAtBat[0])->unk3777A = 0;
     AtBat_SetState(1);
 }
 
 /* Sets the hit of fielding practice to its first values. */
 void FieldingPractice_InitHit(void) {
-    *(s16 *)(((s32 *)gAtBat)[0] + 0x37680) = 0;
-    *(s16 *)(((s32 *)gAtBat)[0] + 0x3767E) = 0;
-    *(u8 *)(((s32 *)gAtBat)[0] + 0x379AF) = 6;
+    ((AtBatState *)((s32 *)gAtBat)[0])->hitDirection = 0;
+    ((AtBatState *)((s32 *)gAtBat)[0])->hitLift = 0;
+    ((AtBatState *)((s32 *)gAtBat)[0])->unk379AF = 6;
     gMatch->cpuBats = 0;
     gMatch->infieldFormation = 0;
     gMatch->outfieldFormation = 0;
@@ -781,102 +783,102 @@ void FieldingPractice_AdjustHit(void) {
                 t = W(0x3f4) | W(0x3e4) & 0x3c0;
             }
         }
-        if (t & 0x400 && P[0x6c7] == 1) {
+        if (t & 0x400 && ((MatchState *)P)->cpuBats == 1) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            P[0x6c7] = 0;
-        } else if (t & 0x800 && !P[0x6c7]) {
+            ((MatchState *)P)->cpuBats = 0;
+        } else if (t & 0x800 && !((MatchState *)P)->cpuBats) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            P[0x6c7] = 1;
+            ((MatchState *)P)->cpuBats = 1;
         }
     } else {
-        Defense_ReadFormationButtons(*(u32 *)(G + 0x77fc), *(u32 *)(G + 0x77f8));
+        Defense_ReadFormationButtons(((AtBatState *)*(u8 **)gAtBat)->pitcherPressed, ((AtBatState *)*(u8 **)gAtBat)->pitcherHeld);
     }
     if (!(W(0x3e0) & (mask | 0x28))) {
         if (trig & 0x400) {
-            S16(0x767e)++;
-            U8(0x79ac) = 0;
+            ((AtBatState *)*(u8 **)gAtBat)->hitLift++;
+            ((AtBatState *)*(u8 **)gAtBat)->unk379AC = 0;
         } else if (held & 0x400) {
-            if (U8(0x79ac) < 8) {
-                U8(0x79ac)++;
+            if (((AtBatState *)*(u8 **)gAtBat)->unk379AC < 8) {
+                ((AtBatState *)*(u8 **)gAtBat)->unk379AC++;
             } else {
-                S16(0x767e)++;
+                ((AtBatState *)*(u8 **)gAtBat)->hitLift++;
             }
         }
-        if (S16(0x767e) > 0xb4) {
-            S16(0x767e) = 0xb4;
+        if (((AtBatState *)*(u8 **)gAtBat)->hitLift > 0xb4) {
+            ((AtBatState *)*(u8 **)gAtBat)->hitLift = 0xb4;
         }
         if (trig & 0x800) {
-            S16(0x767e)--;
-            U8(0x79ac) = 0;
+            ((AtBatState *)*(u8 **)gAtBat)->hitLift--;
+            ((AtBatState *)*(u8 **)gAtBat)->unk379AC = 0;
         } else if (held & 0x800) {
-            if (U8(0x79ac) < 8) {
-                U8(0x79ac)++;
+            if (((AtBatState *)*(u8 **)gAtBat)->unk379AC < 8) {
+                ((AtBatState *)*(u8 **)gAtBat)->unk379AC++;
             } else {
-                S16(0x767e)--;
+                ((AtBatState *)*(u8 **)gAtBat)->hitLift--;
             }
         }
-        if (S16(0x767e) < -0xb4) {
-            S16(0x767e) = -0xb4;
+        if (((AtBatState *)*(u8 **)gAtBat)->hitLift < -0xb4) {
+            ((AtBatState *)*(u8 **)gAtBat)->hitLift = -0xb4;
         }
         if (trig & 0x1000) {
-            S16(0x7680) += 2;
-            U8(0x79ad) = 0;
+            ((AtBatState *)*(u8 **)gAtBat)->hitDirection += 2;
+            ((AtBatState *)*(u8 **)gAtBat)->unk379AD = 0;
         } else if (held & 0x1000) {
-            if (U8(0x79ad) < 8) {
-                U8(0x79ad)++;
+            if (((AtBatState *)*(u8 **)gAtBat)->unk379AD < 8) {
+                ((AtBatState *)*(u8 **)gAtBat)->unk379AD++;
             } else {
-                S16(0x7680) += 2;
+                ((AtBatState *)*(u8 **)gAtBat)->hitDirection += 2;
             }
         }
         if (trig & 0x2000) {
-            S16(0x7680) -= 2;
-            U8(0x79ad) = 0;
+            ((AtBatState *)*(u8 **)gAtBat)->hitDirection -= 2;
+            ((AtBatState *)*(u8 **)gAtBat)->unk379AD = 0;
         } else if (held & 0x2000) {
-            if (U8(0x79ad) < 8) {
-                U8(0x79ad)++;
+            if (((AtBatState *)*(u8 **)gAtBat)->unk379AD < 8) {
+                ((AtBatState *)*(u8 **)gAtBat)->unk379AD++;
             } else {
-                S16(0x7680) -= 2;
+                ((AtBatState *)*(u8 **)gAtBat)->hitDirection -= 2;
             }
         }
         if (trig & 0x40) {
-            U8(0x79af)++;
-            U8(0x79ae) = 0;
+            ((AtBatState *)*(u8 **)gAtBat)->unk379AF++;
+            ((AtBatState *)*(u8 **)gAtBat)->unk379AE = 0;
         } else if (held & 0x40) {
-            if (U8(0x79ae) < 8) {
-                U8(0x79ae)++;
+            if (((AtBatState *)*(u8 **)gAtBat)->unk379AE < 8) {
+                ((AtBatState *)*(u8 **)gAtBat)->unk379AE++;
             } else {
-                U8(0x79af)++;
+                ((AtBatState *)*(u8 **)gAtBat)->unk379AF++;
             }
         }
         if (trig & 0x200) {
-            U8(0x79af)--;
-            U8(0x79ae) = 0;
+            ((AtBatState *)*(u8 **)gAtBat)->unk379AF--;
+            ((AtBatState *)*(u8 **)gAtBat)->unk379AE = 0;
         } else if (held & 0x200) {
-            if (U8(0x79ae) < 8) {
-                U8(0x79ae)++;
+            if (((AtBatState *)*(u8 **)gAtBat)->unk379AE < 8) {
+                ((AtBatState *)*(u8 **)gAtBat)->unk379AE++;
             } else {
-                U8(0x79af)--;
+                ((AtBatState *)*(u8 **)gAtBat)->unk379AF--;
             }
         }
-        if (P[0x6c7] && U8(0x79b9) == 0x1b) {
-            S16(0x767e) = (s16)Rand_Range(0x6c) - 0x28;
-            S16(0x7680) = (s16)Rand_Range(0x54) - 0x2a;
-            U8(0x79af) = Rand_Range(0xd);
+        if (((MatchState *)P)->cpuBats && ((AtBatState *)*(u8 **)gAtBat)->unk379B9 == 0x1b) {
+            ((AtBatState *)*(u8 **)gAtBat)->hitLift = (s16)Rand_Range(0x6c) - 0x28;
+            ((AtBatState *)*(u8 **)gAtBat)->hitDirection = (s16)Rand_Range(0x54) - 0x2a;
+            ((AtBatState *)*(u8 **)gAtBat)->unk379AF = Rand_Range(0xd);
         }
-        if (S16(0x767e) > 0x46) {
-            S16(0x767e) = 0x46;
-        } else if (S16(0x767e) < -0x28) {
-            S16(0x767e) = -0x28;
+        if (((AtBatState *)*(u8 **)gAtBat)->hitLift > 0x46) {
+            ((AtBatState *)*(u8 **)gAtBat)->hitLift = 0x46;
+        } else if (((AtBatState *)*(u8 **)gAtBat)->hitLift < -0x28) {
+            ((AtBatState *)*(u8 **)gAtBat)->hitLift = -0x28;
         }
-        if (S16(0x7680) > 0x2c) {
-            S16(0x7680) = 0x2c;
-        } else if (S16(0x7680) < -0x2c) {
-            S16(0x7680) = -0x2c;
+        if (((AtBatState *)*(u8 **)gAtBat)->hitDirection > 0x2c) {
+            ((AtBatState *)*(u8 **)gAtBat)->hitDirection = 0x2c;
+        } else if (((AtBatState *)*(u8 **)gAtBat)->hitDirection < -0x2c) {
+            ((AtBatState *)*(u8 **)gAtBat)->hitDirection = -0x2c;
         }
-        if (*(s8 *)(G + 0x79af) > 0xd) {
-            U8(0x79af) = 0xd;
-        } else if (*(s8 *)(G + 0x79af) < 0) {
-            U8(0x79af) = 0;
+        if ((s8)((AtBatState *)*(u8 **)gAtBat)->unk379AF > 0xd) {
+            ((AtBatState *)*(u8 **)gAtBat)->unk379AF = 0xd;
+        } else if ((s8)((AtBatState *)*(u8 **)gAtBat)->unk379AF < 0) {
+            ((AtBatState *)*(u8 **)gAtBat)->unk379AF = 0;
         }
     }
 }

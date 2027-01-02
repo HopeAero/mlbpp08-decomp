@@ -1,5 +1,7 @@
 /* SuccessPlaceMenu and NameScreen. Code from 0x216144 to 0x2181C0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/name_screen_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
@@ -376,7 +378,7 @@ extern "C" void SuccessPlaceMenu_UpdateBackground(u8 *arg0) {
         }
         show = 1;
     }
-    (*(V1FC75C **)((u8 *)self + 0xD0))->vf10(show);
+    (((V1FC75C *)self->unkD0))->vf10(show);
 }
 
 extern u8 lbl_1_data_5A7FC[];
@@ -408,7 +410,7 @@ extern "C" void SuccessPlaceMenu_UpdatePlayer(void *arg0) {
         p->xD8->v10(1);
     }
     if (p->out == 1u) {
-        ((u8 *)p)[0x1D0] &= ~0x20;
+        ((SuccessPlaceMenu *)p)->unk1D0 &= ~0x20;
         p->tm = 0;
         p->st = -1;
         p->al = 0xFF;
@@ -474,7 +476,7 @@ extern "C" u32 lbl_1_data_5A600[];
 extern "C" void Picture_SetAlpha(void *, s32);
 /* Draws the picture of the player with his uniform and skin colour. */
 extern "C" void SuccessPlaceMenu_DrawPlayer(SuccessPlaceMenu *self, s32 arg1, s32 arg2, s32 arg3) {
-    void *p = *(void **)((u8 *)self + arg2 * 4 + 0xDC);
+    void *p = self->unkDC[arg2];
     u8 v;
     Picture_Load(p, FILE_ScsDispBase2, arg1 != 0 ? lbl_1_data_5A6D0[arg3] : lbl_1_data_5A600[arg3]);
     switch (Player_GetSkinColor(lbl_1_bss_BA58)) {
@@ -512,9 +514,9 @@ extern "C" void SuccessPlaceMenu_DrawPlayer(SuccessPlaceMenu *self, s32 arg1, s3
 extern "C" void SuccessPlaceMenu_HidePlayer(u8 *arg0) {
     int i;
     u8 *p = arg0;
-    (*(V1FC75C **)(arg0 + 0xD8))->vf10(0);
+    (((V1FC75C *)((SuccessPlaceMenu *)arg0)->unkD8))->vf10(0);
     for (i = 0; i < 2; i++) {
-        (*(V1FC75C **)(p + 0xDC))->vf10(0);
+        (((V1FC75C *)((SuccessPlaceMenu *)arg0)->unkDC[i]))->vf10(0);
         p += 4;
     }
 }
@@ -526,7 +528,7 @@ extern "C" void SuccessPlaceMenu_HidePlayer(u8 *arg0) {
 extern "C" void SuccessPlaceMenu_DrawDescription(SuccessPlaceMenu *self) {
     s32 idx = SuccessPlaceMenu_GetSelected((Obj215A88 *)((u8 *)self)) - 7;
     SuccessWindow_ShowText(self->successWindow, (void *)lbl_1_data_5A510[idx].unkC, 0x2E, 0x5C);
-    (*(V1FC75C **)((u8 *)self + 0xEC))->vf10(1);
+    (((V1FC75C *)self->successWindow))->vf10(1);
 }
 /* Opens and closes the box of the description. */
 extern "C" void SuccessPlaceMenu_UpdateDescription(void *arg0) {
@@ -582,17 +584,17 @@ extern "C" void SuccessPlaceMenu_BlinkCursor(u8 *arg0) {
     u8 *p = arg0;
 
     if (((SuccessPlaceMenu *)arg0)->unk1BE != 0) {
-        ((SuccessPlaceMenu *)arg0)->unk41 = 9;
-        (*(V1FC75C **)(arg0 + 0x3C))->vf10(0);
+        ((SuccessPlaceMenu *)arg0)->window.unk41 = 9;
+        (((V1FC75C *)((SuccessPlaceMenu *)arg0)->window.picture))->vf10(0);
         for (i = 0; i < 8; i++) {
-            (*(V1FC75C **)(p + 0xA4))->vf10(0);
+            (((V1FC75C *)((SuccessPlaceMenu *)arg0)->unkA4[i]))->vf10(0);
             p += 4;
         }
     } else {
-        ((SuccessPlaceMenu *)arg0)->unk41 = ((SuccessPlaceMenu *)arg0)->unk41 + 1;
-        if ((s8)((SuccessPlaceMenu *)arg0)->unk41 >= 9) {
-            ((SuccessPlaceMenu *)arg0)->unk41 = 0;
-            ((SuccessPlaceMenu *)arg0)->unk42 ^= 1;
+        ((SuccessPlaceMenu *)arg0)->window.unk41 = ((SuccessPlaceMenu *)arg0)->window.unk41 + 1;
+        if ((s8)((SuccessPlaceMenu *)arg0)->window.unk41 >= 9) {
+            ((SuccessPlaceMenu *)arg0)->window.unk41 = 0;
+            ((SuccessPlaceMenu *)arg0)->window.unk42 ^= 1;
             ((VObj_1FE2B0 *)arg0)->vf24();
         }
     }
@@ -601,30 +603,30 @@ extern "C" void SuccessPlaceMenu_BlinkCursor(u8 *arg0) {
 #pragma cplusplus on
 /* Draws the cursor and lights the icon pointed at. */
 extern "C" void SuccessPlaceMenu_DrawCursor(u8 *arg0) {
-    S1FC120Obj *obj = *(S1FC120Obj **)(arg0 + 0x38);
+    S1FC120Obj *obj = ((S1FC120Obj *)((SuccessPlaceMenu *)arg0)->window.unk38);
     s32 idx;
     s32 i;
     if (obj != 0) {
         delete obj;
-        *(S1FC120Obj **)(arg0 + 0x38) = 0;
+        ((SuccessPlaceMenu *)arg0)->window.unk38 = 0;
     }
-    ((SuccessPlaceMenu *)arg0)->surfBuilder38 = (s32)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup((void *)(((SuccessPlaceMenu *)arg0)->surfBuilder38), FILE_ScsComMain,
-        lbl_1_data_5A508[(s8)((SuccessPlaceMenu *)arg0)->unk42]);
-    Picture_SetData((void *)(((SuccessPlaceMenu *)arg0)->unk3C), (void *)((s32)SurfBuilder_Build((void *)(((SuccessPlaceMenu *)arg0)->surfBuilder38), 1)));
-    Pane_SetPosXY(*(void **)(arg0 + 0x3C), (f32)((s8)((SuccessPlaceMenu *)arg0)->unk40 * 0x3C + 0x12), 21.0f);
-    (*(V1FC75C **)(arg0 + 0x3C))->vf10(1);
-    if (((SuccessPlaceMenu *)arg0)->unkA4 != 0) {
+    *(s32 *)&((SuccessPlaceMenu *)arg0)->window.unk38 = (s32)SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup((void *)((s32)((SuccessPlaceMenu *)arg0)->window.unk38), FILE_ScsComMain,
+        lbl_1_data_5A508[(s8)((SuccessPlaceMenu *)arg0)->window.unk42]);
+    Picture_SetData((void *)((s32)((SuccessPlaceMenu *)arg0)->window.picture), (void *)((s32)SurfBuilder_Build((void *)((s32)((SuccessPlaceMenu *)arg0)->window.unk38), 1)));
+    Pane_SetPosXY(((SuccessPlaceMenu *)arg0)->window.picture, (f32)((s8)((SuccessPlaceMenu *)arg0)->window.unk40 * 0x3C + 0x12), 21.0f);
+    (((V1FC75C *)((SuccessPlaceMenu *)arg0)->window.picture))->vf10(1);
+    if (((SuccessPlaceMenu *)arg0)->unkA4[0] != 0) {
         idx = SuccessPlaceMenu_GetSelected((Obj215A88 *)arg0);
         for (i = 0; i < 8; i++) {
-            (*(V1FC75C **)(arg0 + i * 4 + 0xA4))->vf10(arg0[i + 0xC4] == idx);
+            (((V1FC75C *)((SuccessPlaceMenu *)arg0)->unkA4[i]))->vf10(arg0[i + OFFSET_OF(SuccessPlaceMenu, unkC4)] == idx);
         }
     }
 }
 
 /* Hides the cursor of the menu of places. */
 extern "C" void SuccessPlaceMenu_HideCursor(u8 *arg0) {
-    V1FC75C *c = *(V1FC75C **)(arg0 + 0x3C);
+    V1FC75C *c = ((V1FC75C *)((SuccessPlaceMenu *)arg0)->window.picture);
     if (c != 0) {
         c->vf10(0);
     }
@@ -672,21 +674,21 @@ extern "C" s32 SuccessPlaceMenu_UpdateIcons(void *arg0) {
     s32 i;
     s32 idx = 7;
     u8 *self = (u8 *)arg0;
-    *(s8 *)(self + 0x1BF) = 0;
-    *(u16 *)(self + 0x1C0) = 0;
-    for (i = 0; i < *(s8 *)(self + 0x1BD); i++) {
-        SuccessPlaceMenu_DrawIcon(self, idx--, SuccessPlaceMenu_TakeNextIcon(self, *(s8 *)(self + 0x1BD), *(s8 *)(self + 0x1BC)));
+    ((SuccessPlaceMenu *)self)->unk1BF = 0;
+    ((SuccessPlaceMenu *)self)->unk1C0 = 0;
+    for (i = 0; i < ((SuccessPlaceMenu *)self)->unk1BD; i++) {
+        SuccessPlaceMenu_DrawIcon(self, idx--, SuccessPlaceMenu_TakeNextIcon(self, ((SuccessPlaceMenu *)self)->unk1BD, *(s8 *)&((SuccessPlaceMenu *)self)->unk1BC));
     }
     for (; idx >= 0; idx--) {
-        (*(VObj213ECCa **)(self + idx * 4 + 0x84))->v10(0);
+        (*(VObj213ECCa **)(self + idx * 4 + OFFSET_OF(SuccessPlaceMenu, unk84)))->v10(0);
     }
-    if (*(s8 *)(self + 0x1BF) != 0) {
+    if (((SuccessPlaceMenu *)self)->unk1BF != 0) {
         return 1;
     }
-    if (*(u8 *)(self + 0x1BE) == 3) {
-        *(s8 *)(self + 0x1BD) = 0;
+    if (((SuccessPlaceMenu *)self)->unk1BE == 3) {
+        ((SuccessPlaceMenu *)self)->unk1BD = 0;
     } else {
-        *(u8 *)(self + 0x1BE) = 0;
+        ((SuccessPlaceMenu *)self)->unk1BE = 0;
     }
     return 0;
 }
@@ -697,14 +699,14 @@ extern "C" s32 SuccessPlaceMenu_UpdateIcons(void *arg0) {
 s32 SuccessPlaceMenu_TakeNextIcon(void *arg0, s32 arg1, s32 arg2) {
     s32 i;
     for (i = 0; i < arg1; i++) {
-        if (!(*(u16 *)((u8 *)arg0 + 0x1C0) & (1 << i)) && i == arg2) {
-            *(u16 *)((u8 *)arg0 + 0x1C0) |= 1 << i;
+        if (!(((SuccessPlaceMenu *)arg0)->unk1C0 & (1 << i)) && i == arg2) {
+            ((SuccessPlaceMenu *)arg0)->unk1C0 |= 1 << i;
             return i;
         }
     }
     for (i = 0; i < arg1; i++) {
-        if (!(*(u16 *)((u8 *)arg0 + 0x1C0) & (1 << i))) {
-            *(u16 *)((u8 *)arg0 + 0x1C0) |= 1 << i;
+        if (!(((SuccessPlaceMenu *)arg0)->unk1C0 & (1 << i))) {
+            ((SuccessPlaceMenu *)arg0)->unk1C0 |= 1 << i;
             return i;
         }
     }
@@ -769,7 +771,7 @@ void SuccessPlaceMenu_SetIconGoal(void *arg0, s32 arg1);
 /* Starts moving all the icons in or out. */
 void SuccessPlaceMenu_StartIcons(SuccessPlaceMenu *self, s8 arg1) {
     s32 i;
-    *(s8 *)((u8 *)self + 0x1BE) = arg1;
+    self->unk1BE = arg1;
     for (i = 0; i < self->unk1BD; i++) {
         SuccessPlaceMenu_SetIconGoal(self, i);
     }
@@ -865,13 +867,13 @@ extern "C" s32 Success_GetTeamFaceSet(void *);
 extern "C" void SuccessPlaceMenu_AddMapMark(u8 *arg0, s32 arg1, s16 *arg2);
 /* Draws the map with a mark on each place; the last one changes with the second team. */
 extern "C" void SuccessPlaceMenu_DrawMap(u8 *arg0) {
-    S1FC120Obj *obj = *(S1FC120Obj **)(arg0 + 0xF0);
+    S1FC120Obj *obj = ((S1FC120Obj *)((SuccessPlaceMenu *)arg0)->surfBuilderF0);
     s16 pos[2];
     s32 idx;
     s32 i;
     if (obj != 0) {
         delete obj;
-        *(S1FC120Obj **)(arg0 + 0xF0) = 0;
+        ((SuccessPlaceMenu *)arg0)->surfBuilderF0 = 0;
     }
     ((SuccessPlaceMenu *)arg0)->surfBuilderF0 = (s32)SurfBuilder_Create(0x40);
     pos[0] = 0;
@@ -886,15 +888,15 @@ extern "C" void SuccessPlaceMenu_DrawMap(u8 *arg0) {
         kind = idx != 0 ? 1 : 4;
         SuccessPlaceMenu_AddMapMark(arg0, kind, Layout_GetPlace(FILE_ScsComMain, lbl_1_data_5A7CC[idx]));
     }
-    Picture_SetData((void *)(((SuccessPlaceMenu *)arg0)->unkF4), (void *)((s32)SurfBuilder_Build((void *)(((SuccessPlaceMenu *)arg0)->surfBuilderF0), 1)));
-    Pane_SetPosXY(*(void **)(arg0 + 0xF4), 0.0f, -54.0f);
+    Picture_SetData((void *)((s32)((SuccessPlaceMenu *)arg0)->unkF4), (void *)((s32)SurfBuilder_Build((void *)(((SuccessPlaceMenu *)arg0)->surfBuilderF0), 1)));
+    Pane_SetPosXY(((SuccessPlaceMenu *)arg0)->unkF4, 0.0f, -54.0f);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 /* Changes one of the two pictures of the map. */
 void SuccessPlaceMenu_SetMapPicture(void *arg0, s32 arg1, s32 arg2) {
-    Picture_Load(*(void **)((u8 *)arg0 + arg1 * 4 + 0xF4), FILE_ScsComMain, lbl_1_data_5A7A0[arg2]);
+    Picture_Load(*(void **)((u8 *)arg0 + arg1 * 4 + OFFSET_OF(SuccessPlaceMenu, unkF4)), FILE_ScsComMain, lbl_1_data_5A7A0[arg2]);
 }
 
 /* Adds a mark to the map. */
@@ -1069,18 +1071,18 @@ void SuccessPlaceMenu_PickMapPoint(void *arg0) {
         val = 5;
         break;
     }
-    *((u8 *)arg0 + 0x1E0) = val;
-    *((u8 *)arg0 + 0x1DB) = 0x64;
+    ((SuccessPlaceMenu *)arg0)->unk1E0 = val;
+    ((SuccessPlaceMenu *)arg0)->unk1DB = 0x64;
 }
 #pragma dont_inline reset
 /* Prepares the screen to type the player's names. */
 Unk8003E330 *NameScreen_Create(Unk8003E330 *arg0) {
     NameKeyboard_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_5A858);
-    *(s32 *)((u8 *)arg0 + 0x2F00) = 0;
-    *((u8 *)arg0 + 0x2F04) = 0;
-    *((u8 *)arg0 + 0x2F05) = 0;
-    *(s16 *)((u8 *)arg0 + 0x2F06) = 0;
+    ((NameScreen *)arg0)->answer = 0;
+    ((NameScreen *)arg0)->isDone = 0;
+    ((NameScreen *)arg0)->unk2F05 = 0;
+    ((NameScreen *)arg0)->voiceId = 0;
     memset(lbl_1_bss_B9C8, 0, 0x1C);
     memset(lbl_1_bss_B9E4, 0, 0x1C);
     memset(lbl_1_bss_BA00, 0, 0x14);
@@ -1109,13 +1111,13 @@ void NameScreen_Release(void *arg0) {
 
 /* Notes that the names were accepted. */
 s32 NameScreen_Accept(u8 *arg0) {
-    *(s32 *)(arg0 + 0x2F00) = 1;
+    *(s32 *)&((NameScreen *)arg0)->answer = 1;
     return 1;
 }
 
 /* Notes that the names were cancelled. */
 s32 NameScreen_Cancel(u8 *arg0) {
-    *(s32 *)(arg0 + 0x2F00) = 2;
+    *(s32 *)&((NameScreen *)arg0)->answer = 2;
     return 1;
 }
 
@@ -1148,7 +1150,7 @@ void NameScreen_AreFilesLoaded(void) {
 
 /* Tells whether the name screen has finished. */
 u8 NameScreen_IsDone(void *arg0) {
-    return *((u8 *)arg0 + 0x2F04);
+    return ((NameScreen *)arg0)->isDone;
 }
 
 /* Copies the first name typed to a player. */
@@ -1200,8 +1202,8 @@ void NameScreen_FillMissing(void *arg0) {
         NameKeyboard_SetText(arg0, 0, Player_GetFirstName(obj));
         NameKeyboard_SetText(arg0, 1, Player_GetLastName(obj));
         NameKeyboard_SetText(arg0, 2, Player_GetSavedName(obj));
-        *(s16 *)((u8 *)arg0 + 0x2f06) = Player_GetVoiceKey(obj);
-        *((u8 *)arg0 + 0x2f05) = 1;
+        ((NameScreen *)arg0)->voiceId = Player_GetVoiceKey(obj);
+        ((NameScreen *)arg0)->unk2F05 = 1;
         Player_Destroy(obj, -1);
     } else if (!NameKeyboard_HasText(arg0, 2) && NameKeyboard_HasText(arg0, 0) && NameKeyboard_HasText(arg0, 1)) {
         NameKeyboard_GetText(arg0, 1, &s8);

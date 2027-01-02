@@ -1,5 +1,6 @@
 /* LeagueTeamNameMenu, LeagueTeamNamePlate and LeagueTeamPicker. Code from 0x3B1054 to 0x3B2E20 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/league/types.h"
@@ -33,7 +34,8 @@
 
 /* League Team Name Menu: 0x2C20 bytes. */
 typedef struct LeagueTeamNameMenu {
-    /* 0000 */ u8 pad0[0x2B50];
+    /* 0000 */ u8 *vtable;
+    /* 0004 */ u8 pad4[0x2B4C];
     /* 2B50 */ u8 obj2B50[0x6C];
     /* 2BBC */ u8 obj2BBC[0x3C];
     /* 2BF8 */ s32 focus;
@@ -846,10 +848,10 @@ void *LeagueTeamNameMenu_Create(void *a) {
     int i;
     char *arg0 = a;
     KeyboardScreen_Create(arg0);
-    *(u8 **)arg0 = ((u8 *)lbl_1_data_12D040);
+    ((LeagueTeamNameMenu *)arg0)->vtable = ((u8 *)lbl_1_data_12D040);
     ListCursor_Create(((LeagueTeamNameMenu *)arg0)->obj2B50);
     *(int *)((u8 *)&((LeagueTeamNameMenu *)arg0)->focus) = 0;
-    p = arg0 + 0x2BBC;
+    p = arg0 + OFFSET_OF(LeagueTeamNameMenu, obj2BBC);
     *(int *)((u8 *)&((LeagueTeamNameMenu *)arg0)->cursorFrame) = 0;
     *(int *)((u8 *)&((LeagueTeamNameMenu *)arg0)->button) = 0;
     *(int *)((u8 *)&((LeagueTeamNameMenu *)arg0)->picture) = 0;
@@ -1407,12 +1409,12 @@ void LeagueTeamNameMenu_SetName(void *arg0, s32 arg1, s32 arg2) {
         u8 *p = ((S3B2160 *)self)->name[arg1];
         memset(p, 0, 10);
         Text_Copy(p, (void *)arg2);
-        LeagueTeamCards_SetName(((LeagueTeamNameMenu *)self)->leagueTeamCards, arg1, (s32)(self + 0x2BBC + arg1 * 10));
+        LeagueTeamCards_SetName(((LeagueTeamNameMenu *)self)->leagueTeamCards, arg1, (s32)((u8 *)&((LeagueTeamNameMenu *)self)->vtable + OFFSET_OF(LeagueTeamNameMenu, obj2BBC) + arg1 * 10));
     }
 }
 u8 *LeagueTeamNameMenu_GetName(u8 *arg0, u32 arg1) {
     if (arg1 <= 5) {
-        return arg0 + arg1 * 10 + 0x2BBC;
+        return ((LeagueTeamNameMenu *)arg0)->obj2BBC + arg1 * 10;
     }
     return 0;
 }
@@ -1426,7 +1428,7 @@ void LeagueTeamNameMenu_BuildButtons(void *arg0) {
     KeyboardScreen_BuildParts((s32)arg0, r, 4, 1, 0);
     for (i = 0; i < 3; i++) {
         void *w = Picture_AddFromFile(r, FILE_league_teamnameentry, lbl_1_data_12D030[i], 0);
-        *(void **)(self + i * 4 + 0x2C0C) = w;
+        *(void * *)((u8 *)&((LeagueTeamNameMenu *)self)->vtable + i * 4 + OFFSET_OF(LeagueTeamNameMenu, unk2C0C)) = w;
         Pane_SetRoot(w, 0);
     }
     ListCursor_InitLine(((LeagueTeamNameMenu *)self)->obj2B50, 3, 0, 0);
@@ -1508,7 +1510,7 @@ void LeagueTeamNameMenu_EndEditing(void *arg0) {
 void LeagueTeamNameMenu_GetButtonPosition(void *arg0, u32 arg1, void *arg2) {
     u8 buf[0x10] __attribute__((aligned(16)));
     if (arg1 <= 2) {
-        Pane_GetWorldPos((f32 *)buf, *(void **)((u8 *)arg0 + arg1 * 4 + 0x2C0C));
+        Pane_GetWorldPos((f32 *)buf, *(void * *)((u8 *)&((LeagueTeamNameMenu *)arg0)->unk2C0C + arg1 * 4));
         Math_CopyVec4_F118(arg2, buf);
     }
 }
@@ -1693,15 +1695,15 @@ void LeagueTeamPicker_DrawLogos(u8 *self) {
     A3B2B94 b;
     u32 i;
     TeamPicker_InitPlace(&a, ((LeagueTeamPicker *)self)->obj658);
-    TeamPicker_InitPlace(&b, self + 0x658);
+    TeamPicker_InitPlace(&b, self + OFFSET_OF(LeagueTeamPicker, obj658));
     if (((LeagueTeamPicker *)self)->unk69C != 0) {
         Picture_Load(((LeagueTeamPicker *)self)->unk69C, FILE_env_team_logo_bg,
-            (s32)lbl_1_data_12D170[((s32 *(*)(void *))TeamPicker_GetEntry)(self + 0x658)[2]]);
+            (s32)lbl_1_data_12D170[((s32 *(*)(void *))TeamPicker_GetEntry)(self + OFFSET_OF(LeagueTeamPicker, obj658))[2]]);
     }
-    if (*(u8 *)((u8 *)((s32 *(*)(void *))TeamPicker_GetEntry)(self + 0x658) + 0x11) != 0) {
-        TeamLogo_ShowLeagueTeam(((LeagueTeamPicker *)self)->teamLogo, (void *)((s32 *(*)(void *))TeamPicker_GetEntry)(self + 0x658)[5]);
+    if (*(u8 *)((u8 *)((s32 *(*)(void *))TeamPicker_GetEntry)(self + OFFSET_OF(LeagueTeamPicker, obj658)) + 0x11) != 0) {
+        TeamLogo_ShowLeagueTeam(((LeagueTeamPicker *)self)->teamLogo, (void *)((s32 *(*)(void *))TeamPicker_GetEntry)(self + OFFSET_OF(LeagueTeamPicker, obj658))[5]);
     } else if (((LeagueTeamPicker *)self)->teamLogo != 0) {
-        TeamLogo_SetTeam(((LeagueTeamPicker *)self)->teamLogo, (s32)((void *)((s32 *(*)(void *))TeamPicker_GetEntry)(self + 0x658)[0]));
+        TeamLogo_SetTeam(((LeagueTeamPicker *)self)->teamLogo, (s32)((void *)((s32 *(*)(void *))TeamPicker_GetEntry)(self + OFFSET_OF(LeagueTeamPicker, obj658))[0]));
     }
     for (i = 1; i <= 3; i++) {
         u8 *p;
@@ -1719,14 +1721,14 @@ void LeagueTeamPicker_DrawLogos(u8 *self) {
         }
         TeamPicker_MovePlace(self, &b, 1);
         q = self + i * 4;
-        if (*(void **)(q + 0x69C) != 0) {
-            Picture_Load(*(void **)(q + 0x69C), FILE_env_team_logo_bg,
+        if (((LeagueTeamPicker *)q)->unk69C != 0) {
+            Picture_Load(((LeagueTeamPicker *)q)->unk69C, FILE_env_team_logo_bg,
                 (s32)lbl_1_data_12D170[((s32 *(*)(void *))TeamPicker_GetEntry)(&b)[2]]);
         }
         if (*(u8 *)((u8 *)((s32 *(*)(void *))TeamPicker_GetEntry)(&b) + 0x11) != 0) {
-            TeamLogo_ShowLeagueTeam(*(void **)(q + 0x66C), (void *)((s32 *(*)(void *))TeamPicker_GetEntry)(&b)[5]);
-        } else if (*(void **)(q + 0x66C) != 0) {
-            TeamLogo_SetTeam(*(void **)(q + 0x66C), (s32)((void *)((s32 *(*)(void *))TeamPicker_GetEntry)(&b)[0]));
+            TeamLogo_ShowLeagueTeam(((LeagueTeamPicker *)q)->teamLogo, (void *)((s32 *(*)(void *))TeamPicker_GetEntry)(&b)[5]);
+        } else if (((LeagueTeamPicker *)q)->teamLogo != 0) {
+            TeamLogo_SetTeam(((LeagueTeamPicker *)q)->teamLogo, (s32)((void *)((s32 *(*)(void *))TeamPicker_GetEntry)(&b)[0]));
         }
     }
 }
@@ -1740,10 +1742,10 @@ s32 LeagueTeamPicker_GetTeam(u8 *arg0) {
     if (TeamPicker_IsSamePlace(((LeagueTeamPicker *)arg0)->obj658, sp8) != 0) {
         return 0x2C;
     }
-    if (*TeamPicker_GetEntry(arg0 + 0x658) == 0x9B) {
+    if (*TeamPicker_GetEntry(arg0 + OFFSET_OF(LeagueTeamPicker, obj658)) == 0x9B) {
         return 0x2A;
     }
-    return TeamPicker_GetEntry(arg0 + 0x658)[5];
+    return TeamPicker_GetEntry(arg0 + OFFSET_OF(LeagueTeamPicker, obj658))[5];
 }
 
 #pragma cplusplus on

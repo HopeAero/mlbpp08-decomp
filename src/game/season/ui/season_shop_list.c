@@ -1,5 +1,9 @@
 /* Player, FieldViews and SeasonShopList. Code from 0x6C5E1C to 0x6CB59C of ovl_main. */
 #include "common.h"
+#include "game/season/season_stats_keeper_data.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
+#include "game/roster/player_stats.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
@@ -58,7 +62,7 @@ typedef struct FieldViewTree {
 
 /* Field Views: 0x158 bytes. */
 typedef struct FieldViews {
-    u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 004 */ void *unk4;
     /* 0008 */ u8 obj8[0x10];
     /* 0018 */ u8 obj18[0x10];
@@ -69,7 +73,8 @@ typedef struct FieldViews {
 
 /* Season Shop List: 0xBC0 bytes. */
 typedef struct SeasonShopList {
-    /* 0000 */ u8 pad0[0x954];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x950];
     /* 0954 */ u8 obj954[0x4];
     /* 0958 */ u8 obj958[0x4];
     /* 095C */ u8 obj95C[0x4];
@@ -349,7 +354,7 @@ void *SeasonShopList_Create(void *arg0) {
     u8 *self = (u8 *)arg0;
     s32 i;
     TabbedScrollList_Create(self);
-    *(void **)self = ((u8 *)lbl_1_data_1628B8);
+    ((SeasonShopList *)self)->vtable = ((u8 *)lbl_1_data_1628B8);
     CursorFrameHolder_Init(((SeasonShopList *)self)->obj954, 0);
     CursorFrameHolder_Init(((SeasonShopList *)self)->obj958, 0);
     WindowHolder_Init(((SeasonShopList *)self)->obj95C, 0);
@@ -359,7 +364,7 @@ void *SeasonShopList_Create(void *arg0) {
     WindowHolder_Init(((SeasonShopList *)self)->objA30, 0);
     SeasonShopCart_Create(((SeasonShopList *)self)->objA34);
     ((SeasonShopList *)self)->unkB54 = 0;
-    self[0xBB2] = 0;
+    ((SeasonShopList *)self)->unkBB2 = 0;
     for (i = 0; i < 0x2D; i++) {
         self[0xB58 + i] = 0;
         self[0xB85 + i] = 0;
@@ -584,13 +589,13 @@ extern "C" void SeasonShopList_DrawVisibleRows(u8 *arg0) {
     PageArrows_GetIndex(SeasonOptionsTabHolder_Get(((SeasonShopList *)arg0)->objA2C));
     u8 &list = *(u8 *)ScrollList_BuildVisibleRange(arg0);
     for (s32 i = 0; i < 6; i++) {
-        Screen_DetachNode((void *)(SeasonShopRowHolder_Access((int *)(arg0 + 0xA14) + i)));
-        ((VObj6C *)SeasonShopRowHolder_Access((int *)(arg0 + 0xA14) + i))->vf10(0);
+        Screen_DetachNode((void *)(SeasonShopRowHolder_Access((int *)((SeasonShopList *)arg0)->objA14 + i)));
+        ((VObj6C *)SeasonShopRowHolder_Access((int *)((SeasonShopList *)arg0)->objA14 + i))->vf10(0);
     }
     for (ScrollRangeList_Begin(it, &list); (ScrollRangeList_End(end, &list), ScrollRangeListIter_NotEqual(it, end)); ScrollRangeListIter_Next(it)) {
         s32 row;
         s32 mode;
-        ScrollList_AttachRowWidget(arg0, (void *)SeasonShopRowHolder_Get((int *)(arg0 + 0xA14) + ScrollRangeListIter_Deref(it)[1]), ScrollRangeListIter_Copy(tmp, it));
+        ScrollList_AttachRowWidget(arg0, (void *)SeasonShopRowHolder_Get((int *)(arg0 + OFFSET_OF(SeasonShopList, objA14)) + ScrollRangeListIter_Deref(it)[1]), ScrollRangeListIter_Copy(tmp, it));
         row = SeasonShopList_GetItemAt(arg0, ScrollRangeListIter_Deref(it)[0]);
         mode = 2;
         if (arg0[0xB58 + row] != 0) {
@@ -602,7 +607,7 @@ extern "C" void SeasonShopList_DrawVisibleRows(u8 *arg0) {
         if (SeasonShopItem_IsOwned(0x27) == 0 && mode == 1) {
             row = 0x2D;
         }
-        SeasonShopRow_ShowItem((u8 *)SeasonShopRowHolder_Access((int *)(arg0 + 0xA14) + ScrollRangeListIter_Deref(it)[1]), row,
+        SeasonShopRow_ShowItem((u8 *)SeasonShopRowHolder_Access((int *)(arg0 + OFFSET_OF(SeasonShopList, objA14)) + ScrollRangeListIter_Deref(it)[1]), row,
                     SeasonTuning_GetTable(5)[SeasonShopList_GetItemAt(arg0, ScrollRangeListIter_Deref(it)[0])], mode);
     }
 }
@@ -702,8 +707,12 @@ int SeasonShopCartIter_NotEqual(void) {
     return !SeasonShopCartIter_Equal();
 }
 
+typedef struct SeasonShopCartIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+} SeasonShopCartIter;
 int SeasonShopCartIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((SeasonShopCartIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -717,16 +726,16 @@ void SeasonShopCart_Begin(void *arg0, u32 arg1) {
 }
 
 void SeasonShopCartIter_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((SeasonShopCartIter *)arg0)->unk0 = arg1;
+    *(s32 *)&((SeasonShopCartIter *)arg0)->unk4 = arg2;
 }
 
 extern void *SeasonShopCart_GetAt(void *, void *);
 void *SeasonShopCartIter_Get();
 void *SeasonShopCartIter_Get(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((void *)((SeasonShopCartIter *)arg0)->unk4);
+    register void *value = ((void *)((SeasonShopCartIter *)base)->unk0);
     return SeasonShopCart_GetAt(field, value);
 }
 
@@ -764,7 +773,7 @@ int SeasonShopCart_FreeBlocks(void *);
 void *SeasonShopCart_DestroyBlock(void *, s32);
 void *SeasonShopCart_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_16297C);
+        ((SeasonShopCart *)arg0)->unk0 = ((u8 *)lbl_1_data_16297C);
         SeasonShopCart_FreeBlocks(arg0);
         *(int *)(((char *)((SeasonShopCart *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((SeasonShopCart *)arg0)->unk18) = 0;
@@ -791,12 +800,12 @@ int SeasonShopCart_Append(s32 *__restrict arg0, s32 *__restrict arg1) {
 void *SeasonShopCart_GetAt(void *arg0, void *arg1) {
     u32 n = (u32)arg1 >> 6;
     u32 off = (u32)arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(SeasonShopCart, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (void *)(node + off * 4 + 0xc);
+    return (void *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 int SeasonShopCart_ReadCount(int* arg0) { return arg0[1]; }
@@ -826,8 +835,8 @@ int SeasonShopCart_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((SeasonShopCart *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((SeasonShopCart *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((SeasonShopCart *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((SeasonShopCart *)arg0)->obj10;
     *(void **)((char *)((SeasonShopCart *)arg0)->unk18 + 4) = node;
     ((SeasonShopCart *)arg0)->unk18 = node;
     ((SeasonShopCart *)arg0)->unk8 += 1;
@@ -877,7 +886,7 @@ void SeasonShopCart_InitBlock(void *arg0) {
 extern "C" void *SeasonShopCart_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VDel08D *p;
-        *(void **)arg0 = ((u32 *)lbl_1_data_162988);
+        ((SeasonShopCart *)arg0)->unk0 = ((u32 *)lbl_1_data_162988);
         p = *(VDel08D **)((u8 *)&((SeasonShopCart *)arg0)->unk4);
         if (p != 0) {
             delete p;
@@ -1108,87 +1117,87 @@ typedef struct {
 void CareerStats_AddGames(unsigned int *, int);
 void Player_AddCareerGames(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddGames((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_AddGames(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:18; } *p = (void *)arg0; p->a = Math_LimitTop(p->a + arg1, 9999); }
+void CareerStats_AddGames(unsigned int *arg0, int arg1) { CareerBatting *p = (void *)arg0; p->games = Math_LimitTop(p->games + arg1, 9999); }
 
 void CareerStats_AddGameStreak(unsigned int *, int);
 void Player_AddCareerGameStreak(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddGameStreak((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_AddGameStreak(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:18; } *p = (void *)(arg0 + 7); p->a = Math_LimitTop(p->a + arg1, 9999); }
+void CareerStats_AddGameStreak(unsigned int *arg0, int arg1) { CareerBatting *p = (CareerBatting *)arg0; p->gameStreak = Math_LimitTop(p->gameStreak + arg1, 9999); }
 
 void CareerStats_SetGameStreak(unsigned int *, int);
 void Player_SetCareerGameStreak(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_SetGameStreak((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_SetGameStreak(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:18; } *p = (void *)(arg0 + 7); p->a = Math_LimitTop(arg1, 9999); }
+void CareerStats_SetGameStreak(unsigned int *arg0, int arg1) { CareerBatting *p = (CareerBatting *)arg0; p->gameStreak = Math_LimitTop(arg1, 9999); }
 
 void CareerStats_AddRuns(unsigned int *, int);
 void Player_AddCareerRuns(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddRuns((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_AddRuns(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:14; unsigned int c:4; } *p = (void *)arg0; p->b = Math_LimitTop(p->b + arg1, 9999); }
+void CareerStats_AddRuns(unsigned int *arg0, int arg1) { CareerBatting *p = (void *)arg0; p->runs = Math_LimitTop(p->runs + arg1, 9999); }
 
 void CareerStats_AddTriples(unsigned int *, int);
 void Player_AddCareerTriples(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddTriples((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_AddTriples(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:18; } *p = (void *)(arg0 + 2); p->a = Math_LimitTop(p->a + arg1, 9999); }
+void CareerStats_AddTriples(unsigned int *arg0, int arg1) { CareerBatting *p = (CareerBatting *)arg0; p->triples = Math_LimitTop(p->triples + arg1, 9999); }
 
 void CareerStats_AddRunsBattedIn(unsigned int *, int);
 void Player_AddCareerRunsBattedIn(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddRunsBattedIn((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_AddRunsBattedIn(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:18; } *p = (void *)(arg0 + 3); p->a = Math_LimitTop(p->a + arg1, 9999); }
+void CareerStats_AddRunsBattedIn(unsigned int *arg0, int arg1) { CareerBatting *p = (CareerBatting *)arg0; p->runsBattedIn = Math_LimitTop(p->runsBattedIn + arg1, 9999); }
 
 void CareerStats_AddWalks(unsigned int *, int);
 void Player_AddCareerWalks(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddWalks((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_AddWalks(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:14; unsigned int c:4; } *p = (void *)(arg0 + 5); p->b = Math_LimitTop(p->b + arg1, 9999); }
+void CareerStats_AddWalks(unsigned int *arg0, int arg1) { CareerBatting *p = (CareerBatting *)arg0; p->walks = Math_LimitTop(p->walks + arg1, 9999); }
 
 void CareerStats_AddStrikeouts(unsigned int *, int);
 void Player_AddCareerBatterStrikeouts(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddStrikeouts((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_AddStrikeouts(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:18; } *p = (void *)(arg0 + 4); p->a = Math_LimitTop(p->a + arg1, 9999); }
+void CareerStats_AddStrikeouts(unsigned int *arg0, int arg1) { CareerBatting *p = (CareerBatting *)arg0; p->strikeouts = Math_LimitTop(p->strikeouts + arg1, 9999); }
 
 void CareerStats_AddSteals(unsigned int *, int);
 void Player_AddCareerSteals(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddSteals((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_AddSteals(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:14; unsigned int c:4; } *p = (void *)(arg0 + 3); p->b = Math_LimitTop(p->b + arg1, 9999); }
+void CareerStats_AddSteals(unsigned int *arg0, int arg1) { CareerBatting *p = (CareerBatting *)arg0; p->steals = Math_LimitTop(p->steals + arg1, 9999); }
 
 void CareerStats_AddSacrificeFlies(unsigned int *, int);
 void Player_AddCareerSacrificeFlies(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddSacrificeFlies((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_AddSacrificeFlies(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:14; unsigned int c:4; } *p = (void *)(arg0 + 4); p->b = Math_LimitTop(p->b + arg1, 9999); }
+void CareerStats_AddSacrificeFlies(unsigned int *arg0, int arg1) { CareerBatting *p = (CareerBatting *)arg0; p->sacrificeFlies = Math_LimitTop(p->sacrificeFlies + arg1, 9999); }
 
 void CareerStats_AddSacrificeBunts(unsigned int *, int);
 void Player_AddCareerSacrificeBunts(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddSacrificeBunts((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_AddSacrificeBunts(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:18; } *p = (void *)(arg0 + 5); p->a = Math_LimitTop(p->a + arg1, 9999); }
+void CareerStats_AddSacrificeBunts(unsigned int *arg0, int arg1) { CareerBatting *p = (CareerBatting *)arg0; p->sacrificeBunts = Math_LimitTop(p->sacrificeBunts + arg1, 9999); }
 
 void CareerStats_AddHitByPitch(unsigned int *, int);
 void Player_AddCareerHitByPitch(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddHitByPitch((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_AddHitByPitch(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:18; } *p = (void *)(arg0 + 6); p->a = Math_LimitTop(p->a + arg1, 9999); }
+void CareerStats_AddHitByPitch(unsigned int *arg0, int arg1) { CareerBatting *p = (CareerBatting *)arg0; p->hitByPitch = Math_LimitTop(p->hitByPitch + arg1, 9999); }
 
 void CareerStats_AddWinningHomeRuns(unsigned int *, int);
 void Player_AddCareerWinningHomeRuns(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddWinningHomeRuns((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_AddWinningHomeRuns(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:7; unsigned int c:11; } *p = (void *)(arg0 + 7); p->b = Math_LimitTop(p->b + arg1, 99); }
+void CareerStats_AddWinningHomeRuns(unsigned int *arg0, int arg1) { CareerBatting *p = (CareerBatting *)arg0; p->winningHomeRuns = Math_LimitTop(p->winningHomeRuns + arg1, 99); }
 
 void CareerStats_AddGrandSlams(unsigned int *, int);
 void Player_AddCareerGrandSlams(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddGrandSlams((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_AddGrandSlams(unsigned int *arg0, int arg1) { struct { unsigned int a:21; unsigned int b:7; unsigned int c:4; } *p = (void *)(arg0 + 7); p->b = Math_LimitTop(p->b + arg1, 99); }
+void CareerStats_AddGrandSlams(unsigned int *arg0, int arg1) { CareerBatting *p = (CareerBatting *)arg0; p->grandSlams = Math_LimitTop(p->grandSlams + arg1, 99); }
 
 void CareerStats_AddPinchHomeRuns(unsigned int *, int);
 void Player_AddCareerPinchHomeRuns(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddPinchHomeRuns((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_AddPinchHomeRuns(unsigned int *arg0, int arg1) { struct { unsigned int a:7; unsigned int b:25; } *p = (void *)(arg0 + 8); p->a = Math_LimitTop(p->a + arg1, 99); }
+void CareerStats_AddPinchHomeRuns(unsigned int *arg0, int arg1) { CareerBatting *p = (CareerBatting *)arg0; p->pinchHomeRuns = Math_LimitTop(p->pinchHomeRuns + arg1, 99); }
 
 void CareerStats_AddLeadOffHomeRuns(unsigned int *, int);
 void Player_AddCareerLeadOffHomeRuns(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddLeadOffHomeRuns((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_AddLeadOffHomeRuns(unsigned int *arg0, int arg1) { struct { unsigned int a:7; unsigned int b:7; unsigned int c:18; } *p = (void *)(arg0 + 8); p->b = Math_LimitTop(p->b + arg1, 99); }
+void CareerStats_AddLeadOffHomeRuns(unsigned int *arg0, int arg1) { CareerBatting *p = (CareerBatting *)arg0; p->leadOffHomeRuns = Math_LimitTop(p->leadOffHomeRuns + arg1, 99); }
 
 void CareerStats_AddAtBats(unsigned int *, int);
 void Player_AddCareerAtBats(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddAtBats((unsigned int *)(p+0x1c),arg1); }
 
-void CareerStats_AddAtBats(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:17; unsigned int c:1; } *p = (void *)(arg0 + 6); p->b = Math_LimitTop(p->b + arg1, 99999); }
+void CareerStats_AddAtBats(unsigned int *arg0, int arg1) { CareerBatting *p = (CareerBatting *)arg0; p->atBats = Math_LimitTop(p->atBats + arg1, 99999); }
 
 #pragma opt_lifetimes off
 void SeasonStatsKeeper_AddCareerPitching(s32 unused, void *self, void *f_, s32 k) {
@@ -1233,20 +1242,20 @@ extern void CareerPitching_AddLosses(void*, int);
 
 void Player_AddCareerWins(void *arg0, int arg1) { CareerPitching_AddWins((void*)Player_GetCareerStats(arg0), arg1); }
 
-void CareerPitching_AddWins(void *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:18; } *p = arg0; p->a = Math_LimitTop(p->a + arg1, 9999); }
+void CareerPitching_AddWins(void *arg0, int arg1) { CareerPitching *p = arg0; p->wins = Math_LimitTop(p->wins + arg1, 9999); }
 
 void Player_AddCareerLosses(void *arg0, int arg1) { CareerPitching_AddLosses((void*)Player_GetCareerStats(arg0), arg1); }
 
-void CareerPitching_AddLosses(void *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:14; unsigned int c:4; } *p = arg0; p->b = Math_LimitTop(p->b + arg1, 9999); }
+void CareerPitching_AddLosses(void *arg0, int arg1) { CareerPitching *p = arg0; p->losses = Math_LimitTop(p->losses + arg1, 9999); }
 
 void Player_AddCareerPitchingGames(void *arg0, int arg1) { CareerPitching_AddGames((unsigned int *)Player_GetCareerStats(arg0), arg1); }
 
-void CareerPitching_AddGames(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:18; } *p = (void *)(arg0 + 1); p->a = Math_LimitTop(p->a + arg1, 9999); }
+void CareerPitching_AddGames(unsigned int *arg0, int arg1) { CareerPitching *p = (CareerPitching *)arg0; p->games = Math_LimitTop(p->games + arg1, 9999); }
 
 void CareerPitching_AddCompleteGames(unsigned int *, int);
 void Player_AddCareerCompleteGames(void *arg0, int arg1) { CareerPitching_AddCompleteGames((unsigned int *)Player_GetCareerStats(arg0), arg1); }
 
-void CareerPitching_AddCompleteGames(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:14; unsigned int c:4; } *p = (void *)(arg0 + 1); p->b = Math_LimitTop(p->b + arg1, 9999); }
+void CareerPitching_AddCompleteGames(unsigned int *arg0, int arg1) { CareerPitching *p = (CareerPitching *)arg0; p->completeGames = Math_LimitTop(p->completeGames + arg1, 9999); }
 
 extern void CareerPitching_AddShutouts(void*, int);
 extern void CareerPitching_AddHits(void*, int);
@@ -1254,17 +1263,17 @@ void CareerPitching_AddSaves(unsigned int *, int);
 extern void CareerPitching_AddOuts(void*, s32);
 void Player_AddCareerShutouts(void *arg0, int arg1) { CareerPitching_AddShutouts((void*)Player_GetCareerStats(arg0), arg1); }
 
-void CareerPitching_AddShutouts(void *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:18; } *p = (void *)((unsigned int *)arg0 + 2); p->a = Math_LimitTop(p->a + arg1, 9999); }
+void CareerPitching_AddShutouts(void *arg0, int arg1) { CareerPitching *p = (CareerPitching *)arg0; p->shutouts = Math_LimitTop(p->shutouts + arg1, 9999); }
 
 void Player_AddCareerSaves(void *arg0, int arg1) { CareerPitching_AddSaves((unsigned int*)Player_GetCareerStats(arg0), arg1); }
 
 void CareerPitching_AddSaves(unsigned int *, int);
-void CareerPitching_AddSaves(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:14; unsigned int c:4; } *p = (void *)(arg0 + 2); p->b = Math_LimitTop(p->b + arg1, 9999); }
+void CareerPitching_AddSaves(unsigned int *arg0, int arg1) { CareerPitching *p = (CareerPitching *)arg0; p->saves = Math_LimitTop(p->saves + arg1, 9999); }
 
 void Player_AddCareerOuts(void *arg0, int arg1) { CareerPitching_AddOuts((void*)Player_GetCareerStats(arg0), arg1); }
 
 extern void CareerPitching_AddOuts(void*, s32);
-void CareerPitching_AddOuts(void *arg0, s32 arg1) { struct { unsigned int a:17; unsigned int b:15; } *p = (void *)((u32 *)arg0 + 3); p->a = Math_LimitTop(p->a + arg1, 29997); }
+void CareerPitching_AddOuts(void *arg0, s32 arg1) { CareerPitching *p = (CareerPitching *)arg0; p->outs = Math_LimitTop(p->outs + arg1, 29997); }
 
 void Player_AddCareerHitsAllowed(void *arg0, int arg1) { CareerPitching_AddHits((void*)Player_GetCareerStats(arg0), arg1); }
 
@@ -1273,19 +1282,19 @@ void CareerPitching_AddEarnedRuns();
 void CareerPitching_AddHomeRuns();
 void CareerPitching_AddWalks();
 void CareerPitching_AddStrikeouts();
-void CareerPitching_AddHits(void *arg0, int arg1) { struct { unsigned int a:17; unsigned int b:14; unsigned int c:1; } *p = (void *)((u32 *)arg0 + 3); p->b = Math_LimitTop(p->b + arg1, 9999); }
+void CareerPitching_AddHits(void *arg0, int arg1) { CareerPitching *p = (CareerPitching *)arg0; p->hits = Math_LimitTop(p->hits + arg1, 9999); }
 
 void Player_AddCareerRunsAllowed(void *arg0, int arg1) { CareerPitching_AddRuns((unsigned int *)Player_GetCareerStats(arg0), arg1); }
 
-void CareerPitching_AddRuns(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:18; } *p = (void *)(arg0 + 6); p->a = Math_LimitTop(p->a + arg1, 9999); }
+void CareerPitching_AddRuns(unsigned int *arg0, int arg1) { CareerPitching *p = (CareerPitching *)arg0; p->runs = Math_LimitTop(p->runs + arg1, 9999); }
 
 void Player_AddCareerEarnedRuns(void *arg0, int arg1) { CareerPitching_AddEarnedRuns((void *)Player_GetCareerStats(arg0), arg1); }
 
-void CareerPitching_AddEarnedRuns(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:18; } *p = (void *)(arg0 + 4); p->a = Math_LimitTop(p->a + arg1, 9999); }
+void CareerPitching_AddEarnedRuns(unsigned int *arg0, int arg1) { CareerPitching *p = (CareerPitching *)arg0; p->earnedRuns = Math_LimitTop(p->earnedRuns + arg1, 9999); }
 
 void Player_AddCareerHomeRunsAllowed(void *arg0, int arg1) { CareerPitching_AddHomeRuns((void *)Player_GetCareerStats(arg0), arg1); }
 
-void CareerPitching_AddHomeRuns(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:14; unsigned int c:4; } *p = (void *)(arg0 + 5); p->b = Math_LimitTop(p->b + arg1, 9999); }
+void CareerPitching_AddHomeRuns(unsigned int *arg0, int arg1) { CareerPitching *p = (CareerPitching *)arg0; p->homeRuns = Math_LimitTop(p->homeRuns + arg1, 9999); }
 
 void CareerPitching_AddHitBatters(unsigned int *arg0, int arg1);
 
@@ -1293,19 +1302,19 @@ void Player_AddCareerHitBatters(s32 arg0, s32 arg1) {
     CareerPitching_AddHitBatters((void *)Player_GetCareerStats(), arg1);
 }
 
-void CareerPitching_AddHitBatters(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:14; unsigned int c:4; } *p = (void *)(arg0 + 6); p->b = Math_LimitTop(p->b + arg1, 9999); }
+void CareerPitching_AddHitBatters(unsigned int *arg0, int arg1) { CareerPitching *p = (CareerPitching *)arg0; p->hitBatters = Math_LimitTop(p->hitBatters + arg1, 9999); }
 
 void Player_AddCareerWalksAllowed(s32 arg0, s32 arg1) {
     CareerPitching_AddWalks(Player_GetCareerStats(), arg1);
 }
 
-void CareerPitching_AddWalks(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:14; unsigned int c:4; } *p = (void *)(arg0 + 4); p->b = Math_LimitTop(p->b + arg1, 9999); }
+void CareerPitching_AddWalks(unsigned int *arg0, int arg1) { CareerPitching *p = (CareerPitching *)arg0; p->walks = Math_LimitTop(p->walks + arg1, 9999); }
 
 void Player_AddCareerStrikeouts(s32 arg0, s32 arg1) {
     CareerPitching_AddStrikeouts(Player_GetCareerStats(), arg1);
 }
 
-void CareerPitching_AddStrikeouts(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:18; } *p = (void *)(arg0 + 5); p->a = Math_LimitTop(p->a + arg1, 9999); }
+void CareerPitching_AddStrikeouts(unsigned int *arg0, int arg1) { CareerPitching *p = (CareerPitching *)arg0; p->strikeouts = Math_LimitTop(p->strikeouts + arg1, 9999); }
 
 extern u32 lbl_1_bss_23068;
 extern void *lbl_1_data_162A70[];
@@ -1349,13 +1358,13 @@ extern "C" void FieldViews_Close(void *arg0) {
 
 void *FieldViews_Create(void *arg0) {
     s32 self = (s32)arg0;
-    *(void **)arg0 = ((u8 *)lbl_1_data_162A70);
+    ((FieldViews *)arg0)->vtable = ((u8 *)lbl_1_data_162A70);
     *(s32 *)((s32)&((FieldViews *)self)->unk4) = 0;
     FieldViewMap_Create((void *)((s32)((FieldViews *)self)->obj8));
     AmbientLightMap_Create((void *)((s32)((FieldViews *)self)->obj18));
     DirectionalLightMap_Create((void *)((s32)((FieldViews *)self)->obj28));
     FieldCameraList_Create((void *)((s32)((FieldViews *)self)->obj38));
-    FieldViewMap_Clear((void *)(self + 8));
+    FieldViewMap_Clear((void *)((u8 *)&((FieldViews *)self)->vtable + OFFSET_OF(FieldViews, obj8)));
     return arg0;
 }
 
@@ -1426,40 +1435,40 @@ extern "C" void *FieldViews_Destroy(u8 *arg0, int arg1) {
     int end4;
 
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_162A70);
-        for (FieldCameraList_Begin(it1, (u32)(((FieldViews *)arg0)->obj38)); FieldCameraList_End(end1, arg0 + 0x38), FieldCameraListIter_NotEqual(it1, end1); FieldCameraListIter_Next(it1)) {
+        ((FieldViews *)arg0)->vtable = ((u8 *)lbl_1_data_162A70);
+        for (FieldCameraList_Begin(it1, (u32)(((FieldViews *)arg0)->obj38)); FieldCameraList_End(end1, arg0 + OFFSET_OF(FieldViews, obj38)), FieldCameraListIter_NotEqual(it1, end1); FieldCameraListIter_Next(it1)) {
             if (*(VDel08D **)FieldCameraListIter_Get(it1) != 0) {
                 delete *(VDel08D **)FieldCameraListIter_Get(it1);
                 *(VDel08D **)FieldCameraListIter_Get(it1) = 0;
             }
         }
-        for (FieldViewMap_Begin(&it2, ((FieldViews *)arg0)->obj8); FieldViewMap_End(&end2, arg0 + 0x8), FieldViewMapIter_NotEqual(&it2, &end2); FieldViewMapIter_Next(&it2)) {
+        for (FieldViewMap_Begin(&it2, ((FieldViews *)arg0)->obj8); FieldViewMap_End(&end2, arg0 + OFFSET_OF(FieldViews, obj8)), FieldViewMapIter_NotEqual(&it2, &end2); FieldViewMapIter_Next(&it2)) {
             if (((VDel08D **)FieldViewMapIter_Get(&it2))[1] != 0) {
                 delete ((VDel08D **)FieldViewMapIter_Get(&it2))[1];
                 ((VDel08D **)FieldViewMapIter_Get(&it2))[1] = 0;
             }
         }
-        for (AmbientLightMap_Begin(&it3, ((FieldViews *)arg0)->obj18); AmbientLightMap_End(&end3, arg0 + 0x18), AmbientLightMapIter_NotEqual(&it3, &end3); AmbientLightMapIter_Next(&it3)) {
+        for (AmbientLightMap_Begin(&it3, ((FieldViews *)arg0)->obj18); AmbientLightMap_End(&end3, arg0 + OFFSET_OF(FieldViews, obj18)), AmbientLightMapIter_NotEqual(&it3, &end3); AmbientLightMapIter_Next(&it3)) {
             if (((VDel08D **)AmbientLightMapIter_Get(&it3))[1] != 0) {
                 delete ((VDel08D **)AmbientLightMapIter_Get(&it3))[1];
                 ((VDel08D **)AmbientLightMapIter_Get(&it3))[1] = 0;
             }
         }
-        for (DirectionalLightMap_Begin(&it4, ((FieldViews *)arg0)->obj28); DirectionalLightMap_End(&end4, arg0 + 0x28), DirectionalLightMapIter_NotEqual(&it4, &end4); DirectionalLightMapIter_Next(&it4)) {
+        for (DirectionalLightMap_Begin(&it4, ((FieldViews *)arg0)->obj28); DirectionalLightMap_End(&end4, arg0 + OFFSET_OF(FieldViews, obj28)), DirectionalLightMapIter_NotEqual(&it4, &end4); DirectionalLightMapIter_Next(&it4)) {
             if (((VDel08D **)DirectionalLightMapIter_Get(&it4))[1] != 0) {
                 delete ((VDel08D **)DirectionalLightMapIter_Get(&it4))[1];
                 ((VDel08D **)DirectionalLightMapIter_Get(&it4))[1] = 0;
             }
         }
-        FieldViewMap_Clear(arg0 + 0x8);
-        AmbientLightMap_Clear(arg0 + 0x18);
-        DirectionalLightMap_Clear(arg0 + 0x28);
-        FieldCameraList_Clear(arg0 + 0x38);
+        FieldViewMap_Clear((u8 *)&((FieldViews *)arg0)->vtable + OFFSET_OF(FieldViews, obj8));
+        AmbientLightMap_Clear((u8 *)&((FieldViews *)arg0)->vtable + OFFSET_OF(FieldViews, obj18));
+        DirectionalLightMap_Clear((u8 *)&((FieldViews *)arg0)->vtable + OFFSET_OF(FieldViews, obj28));
+        FieldCameraList_Clear((u8 *)&((FieldViews *)arg0)->vtable + OFFSET_OF(FieldViews, obj38));
         FieldViews_DestroyRoot(arg0);
-        FieldCameraList_Destroy(arg0 + 0x38, -1);
-        DirectionalLightMap_Destroy(arg0 + 0x28, -1);
-        AmbientLightMap_Destroy(arg0 + 0x18, -1);
-        FieldViewMap_Destroy(arg0 + 0x8, -1);
+        FieldCameraList_Destroy(arg0 + OFFSET_OF(FieldViews, obj38), -1);
+        DirectionalLightMap_Destroy(arg0 + OFFSET_OF(FieldViews, obj28), -1);
+        AmbientLightMap_Destroy(arg0 + OFFSET_OF(FieldViews, obj18), -1);
+        FieldViewMap_Destroy(arg0 + OFFSET_OF(FieldViews, obj8), -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -1498,8 +1507,12 @@ int FieldCameraListIter_NotEqual(void *arg0, void *arg1) {
     return !FieldCameraListIter_Equal(arg0, arg1);
 }
 
+typedef struct FieldCameraListIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+} FieldCameraListIter;
 int FieldCameraListIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((FieldCameraListIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -1514,8 +1527,8 @@ void FieldCameraList_Begin(void *arg0, u32 arg1) {
 
 #pragma dont_inline on
 void FieldCameraListIter_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((FieldCameraListIter *)arg0)->unk0 = arg1;
+    *(s32 *)&((FieldCameraListIter *)arg0)->unk4 = arg2;
 }
 #pragma dont_inline reset
 
@@ -1523,8 +1536,8 @@ extern void *FieldCameraList_GetAt(void *, void *);
 void *FieldCameraListIter_Get();
 void *FieldCameraListIter_Get(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((void *)((FieldCameraListIter *)arg0)->unk4);
+    register void *value = ((void *)((FieldCameraListIter *)base)->unk0);
     return FieldCameraList_GetAt(field, value);
 }
 
@@ -1633,7 +1646,7 @@ u8 *FieldViews_GetView(u32 arg0, s32 arg1) {
     s32 key;
     key = arg1;
     FieldViewMap_Find(&it, (void *)((s32)((FieldViews *)arg0)->obj8), &key);
-    FieldViewMap_End(&end, (void *)(arg0 + 8));
+    FieldViewMap_End(&end, (void *)((u8 *)&((FieldViews *)arg0)->vtable + OFFSET_OF(FieldViews, obj8)));
     if (FieldViewMapIter_Equal(&it, &end)) {
         return 0;
     }
@@ -1649,7 +1662,7 @@ void FieldViews_CopyCamera(u32 arg0, s32 arg1, s32 arg2) {
     dst = Scene_GetCamera(FieldViews_GetView(arg0, arg1), 0);
     i = 0;
     for (FieldViewMap_Begin(&it, (void *)((s32)((FieldViews *)arg0)->obj8));
-         FieldViewMap_End(&end, (void *)(arg0 + 8)), FieldViewMapIter_NotEqual(&it, &end);
+         FieldViewMap_End(&end, (void *)(arg0 + OFFSET_OF(FieldViews, obj8))), FieldViewMapIter_NotEqual(&it, &end);
          FieldViewMapIter_Next(&it), i++) {
         if ((1 << i) & arg2) {
             Camera_Copy(Scene_GetCamera((void *)((int *)FieldViewMapIter_Get(&it))[1], 0), dst);
@@ -1684,7 +1697,7 @@ void *FieldViews_GetAmbientLight(void *arg0, u8 arg1) {
     u8 key;
     key = arg1;
     AmbientLightMap_Find(&it, ((FieldViews *)arg0)->obj18, &key);
-    AmbientLightMap_End(&end, (void *)((u32)arg0 + 0x18));
+    AmbientLightMap_End(&end, (void *)((u8 *)&((FieldViews *)arg0)->vtable + OFFSET_OF(FieldViews, obj18)));
     if (!AmbientLightMapIter_Equal(&it, &end)) {
         return (void *)((int *)AmbientLightMapIter_Get(&it))[1];
     }
@@ -1869,7 +1882,7 @@ int FieldViews_StoreView(s32 arg0, s32 arg1, s32 arg2) {
     a = arg1;
     b = arg2;
     FieldViewMap_Insert(&found, (void *)((s32)((FieldViews *)arg0)->obj8), &a, &b);
-    FieldViewMap_End(&end, (void *)(arg0 + 8));
+    FieldViewMap_End(&end, (void *)((u8 *)&((FieldViews *)arg0)->vtable + OFFSET_OF(FieldViews, obj8)));
     return !FieldViewMapIter_Equal(&found, &end);
 }
 #pragma dont_inline reset
@@ -2077,7 +2090,7 @@ int FieldCameraList_FreeBlocks(void *);
 void *FieldCameraList_DestroyBlock(void *, s32);
 void *FieldCameraList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_162A88);
+        ((FieldCameraList *)arg0)->unk0 = ((u8 *)lbl_1_data_162A88);
         FieldCameraList_FreeBlocks(arg0);
         *(int *)(((char *)((FieldCameraList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((FieldCameraList *)arg0)->unk18) = 0;
@@ -2100,12 +2113,12 @@ int FieldCameraList_Append(void *arg0, u32 *__restrict arg1) {
 void *FieldCameraList_GetAt(void *arg0, void *arg1) {
     u32 n = (u32)arg1 >> 6;
     u32 off = (u32)arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(FieldCameraList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return node + off * 4 + 0xc;
+    return node + off * 4 + OFFSET_OF(ListBlock, items);
 }
 
 int FieldCameraList_ReadCount(int* arg0) { return arg0[1]; }
@@ -2140,8 +2153,8 @@ int FieldCameraList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((FieldCameraList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((FieldCameraList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((FieldCameraList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((FieldCameraList *)arg0)->obj10;
     *(void **)((char *)((FieldCameraList *)arg0)->unk18 + 4) = node;
     ((FieldCameraList *)arg0)->unk18 = node;
     ((FieldCameraList *)arg0)->unk8 += 1;
@@ -2160,7 +2173,7 @@ void FieldCameraList_InitBlock(void *arg0) {
 extern "C" void *FieldCameraList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObjE84 *obj = *(VObjE84 **)((u8 *)&((FieldCameraList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_162A94);
+        ((FieldCameraList *)arg0)->unk0 = ((u32 *)lbl_1_data_162A94);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);

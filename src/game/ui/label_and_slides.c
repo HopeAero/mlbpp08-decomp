@@ -1,5 +1,6 @@
 /* Label. Code from 0x1B6D20 to 0x1B750C of ovl_main. */
 #include "common.h"
+#include "game/ui/label_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/2d/picture.h"
@@ -298,7 +299,7 @@ void * Label_SetFont(void * arg0_, s32 k) {
 /* Tells which picture has a letter. */
 extern "C" s32 Label_GetLetterPage(u8 *arg0, s32 arg1) {
     s32 ret = 0;
-    switch (*(s32 *)(arg0 + 0x180)) {
+    switch (((Label *)arg0)->unk180) {
     case 0:
         if (lbl_1_rodata_14CEE == (lbl_1_rodata_14CEE & arg1)) { ret = 2; } else if ((u32)arg1 <= 0x284) { ret = 0; } else { ret = 1; }
         break;
@@ -311,7 +312,7 @@ extern "C" s32 Label_GetLetterPage(u8 *arg0, s32 arg1) {
 
 /* Tells the place of a letter inside its picture. */
 extern "C" u16 Label_GetLetterPlace(u8 *arg0, u16 arg1) {
-    if (*(s32 *)(arg0 + 0x180) == 2) {
+    if (((Label *)arg0)->unk180 == 2) {
         if (arg1 > 0x20D) {
             if (arg1 <= 0x284) {
                 arg1 = arg1 - 0x230;

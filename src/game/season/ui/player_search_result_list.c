@@ -1,5 +1,7 @@
 /* PlayerSearchResultList, StatsListAttachment and Roster. Code from 0x597F40 to 0x598A90 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -157,9 +159,11 @@ extern "C" { }
 #pragma use_lmw_stmw reset
 
 typedef struct PlayerSearchResultList {
-    /* 0000 */ u8 pad0[0xF58];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xF54];
     /* 0F58 */ s32 unkF58;
-    /* 0F5C */ u8 padF5C[0x12C];
+    /* 0F5C */ u16 unkF5C[99];
+    /* 1022 */ u8 unk1022[0x66];
     /* 1088 */ void *unk1088;
     /* 108C */ void *unk108C;
     /* 1090 */ u8 obj1090[0x30];
@@ -167,7 +171,7 @@ typedef struct PlayerSearchResultList {
 } PlayerSearchResultList;
 void *PlayerSearchResultList_Create(u8 *arg0) {
     StatsRowList_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14D0B0);
+    ((PlayerSearchResultList *)arg0)->vtable = ((u8 *)lbl_1_data_14D0B0);
     ((PlayerSearchResultList *)arg0)->unkF58 = 0;
     *(s32 *)((u8 *)&((PlayerSearchResultList *)arg0)->unk1088) = 0;
     *(s32 *)((u8 *)&((PlayerSearchResultList *)arg0)->unk108C) = 0;
@@ -185,21 +189,21 @@ extern "C" void *PlayerSearchResultList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 off, i;
         u8 *self = (u8 *)arg0;
-        *(void **)self = ((u8 *)lbl_1_data_14D0B0);
+        ((PlayerSearchResultList *)self)->vtable = ((u8 *)lbl_1_data_14D0B0);
         for (i = 0, off = 0; i < 12; i++, off += 4) {
-            u8 *q = self + off;
-            if (*(Unk59D594Obj **)(q + 0x1090) != 0) {
-                if (*(Unk59D594Obj **)(q + 0x1090) != 0) {
-                    (*(Unk59D594Obj **)(q + 0x1090))->vf08(1);
+            u8 *q = (u8 *)&((PlayerSearchResultList *)self)->vtable + off;
+            if (*(Unk59D594Obj * *)((PlayerSearchResultList *)q)->obj1090 != 0) {
+                if (*(Unk59D594Obj * *)((PlayerSearchResultList *)q)->obj1090 != 0) {
+                    (*(Unk59D594Obj * *)((PlayerSearchResultList *)q)->obj1090)->vf08(1);
                 }
-                q = self + off;
-                *(Unk59D594Obj **)(q + 0x1090) = 0;
+                q = (u8 *)&((PlayerSearchResultList *)self)->vtable + off;
+                *(Unk59D594Obj * *)((PlayerSearchResultList *)q)->obj1090 = 0;
             }
-            if (*(Unk59D594Obj **)(q + 0x10C0) != 0) {
-                if (*(Unk59D594Obj **)(q + 0x10C0) != 0) {
-                    (*(Unk59D594Obj **)(q + 0x10C0))->vf08(1);
+            if (*(Unk59D594Obj * *)((PlayerSearchResultList *)q)->obj10C0 != 0) {
+                if (*(Unk59D594Obj * *)((PlayerSearchResultList *)q)->obj10C0 != 0) {
+                    (*(Unk59D594Obj * *)((PlayerSearchResultList *)q)->obj10C0)->vf08(1);
                 }
-                *(Unk59D594Obj **)(self + off + 0x10C0) = 0;
+                *(Unk59D594Obj * *)(((PlayerSearchResultList *)self)->obj10C0 + off) = 0;
             }
         }
         if (((Unk59D594Obj *)((PlayerSearchResultList *)self)->unk108C) != 0) {
@@ -358,7 +362,7 @@ void PlayerSearchResultList_Update(u8 *arg0) {
     for (ScrollRangeList_Begin(it, list1); (ScrollRangeList_End(end, list1), ScrollRangeListIter_NotEqual(it, end) != 0); ScrollRangeListIter_Next(it)) {
         u32 *pb = ScrollRangeListIter_Deref(b);
         u32 *pa = ScrollRangeListIter_Deref(a);
-        SearchResultRow_ShowColumns(*(void **)(arg0 + ScrollRangeListIter_Deref(it)[1] * 4 + 0x10C0), *pa, *pb);
+        SearchResultRow_ShowColumns(*(void **)(arg0 + ScrollRangeListIter_Deref(it)[1] * 4 + OFFSET_OF(PlayerSearchResultList, obj10C0)), *pa, *pb);
     }
 }
 
@@ -383,25 +387,25 @@ void PlayerSearchResultList_DrawVisibleRows(u8 *arg0) {
     for (ScrollRangeList_Begin(it, list); (ScrollRangeList_End(end, list), ScrollRangeListIter_NotEqual(it, end) != 0); ScrollRangeListIter_Next(it)) {
         s32 a = ScrollRangeListIter_Deref(it)[1];
         s32 b = ScrollRangeListIter_Deref(it)[0];
-        u16 v = *(u16 *)(arg0 + b * 2 + 0xF5C);
-        PlayerNameCard_ShowPlayer(*(void **)(arg0 + a * 4 + 0x1090), (void *)v);
-        PlayerNameCard_SetMarkVisible(*(void **)(arg0 + a * 4 + 0x1090), *(u8 *)(arg0 + ScrollRangeListIter_Deref(it)[0] + 0x1022));
-        SearchResultRow_ShowPlayer(*(void **)(arg0 + a * 4 + 0x10C0), v);
+        u16 v = ((PlayerSearchResultList *)arg0)->unkF5C[b];
+        PlayerNameCard_ShowPlayer(*(void **)(arg0 + a * 4 + OFFSET_OF(PlayerSearchResultList, obj1090)), (void *)v);
+        PlayerNameCard_SetMarkVisible(*(void **)(arg0 + a * 4 + OFFSET_OF(PlayerSearchResultList, obj1090)), ((PlayerSearchResultList *)arg0)->unk1022[ScrollRangeListIter_Deref(it)[0]]);
+        SearchResultRow_ShowPlayer(*(void **)(arg0 + a * 4 + OFFSET_OF(PlayerSearchResultList, obj10C0)), v);
     }
 }
 
 void PlayerSearchResultList_AppendPlayerRow(u8 *arg0, s32 arg1, s32 arg2) {
-    *(u16 *)(arg0 + ((PlayerSearchResultList *)arg0)->unkF58 * 2 + 0xF5C) = arg1;
-    *(u8 *)(arg0 + ((PlayerSearchResultList *)arg0)->unkF58 + 0x1022) = arg2;
+    *(u16 *)((u8 *)((PlayerSearchResultList *)arg0)->unkF5C + ((PlayerSearchResultList *)arg0)->unkF58 * 2) = arg1;
+    *(u8 *)(((PlayerSearchResultList *)arg0)->unk1022 + ((PlayerSearchResultList *)arg0)->unkF58) = arg2;
     ((PlayerSearchResultList *)arg0)->unkF58 += 1;
 }
 
 s32 PlayerSearchResultList_GetSelectedPlayer(u8 *arg0) {
-    return *(u16 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 2 + 0xF5C);
+    return *(u16 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 2 + OFFSET_OF(PlayerSearchResultList, unkF5C));
 }
 
 s32 PlayerSearchResultList_IsSelectedBlocked(u8 *arg0) {
-    return *(arg0 + (s32)ScrollListBase_GetIndex(arg0) + 0x1022);
+    return *(((PlayerSearchResultList *)arg0)->unk1022 + (s32)ScrollListBase_GetIndex(arg0));
 }
 
 void PlayerSearchResultList_ClearPlayerRows(u8 *arg0) {
@@ -432,8 +436,8 @@ int StatsListAttachment_AddBlock(StatsListAttachment *self) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = self->unk18;
-    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    (*(void **)&((ListBlock *)node)->prev) = self->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((StatsListAttachment *)self)->obj10;
     *(void **)((char *)self->unk18 + 4) = node;
     self->unk18 = node;
     self->unk8 += 1;

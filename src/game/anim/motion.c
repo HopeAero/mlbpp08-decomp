@@ -14,6 +14,8 @@
 #include "game/match/field/fielder_catch.h"
 #include "game/stadium/collision_geometry.h"
 #include "game/match/field/play_scene.h"
+#include "game/match/field/play_scene_data.h"
+#include "game/model/field_model_data.h"
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
@@ -104,11 +106,11 @@ extern MatchState *gMatch;
 #pragma dont_inline off
 static inline s32 FindSpentRecord_3EB9E4(void) {
     s32 i;
-    if (*(s32 *)(gField + 0x11C) != 0) {
+    if (((FieldPlay *)gField)->on[1] != 0) {
         return -1;
     }
     for (i = 0; i < 3; i++) {
-        if (*(s8 *)(gField + 0x225E + i * 0xAC) <= 0) {
+        if (((FieldPlay *)gField)->runner[i].from <= 0) {
             return i;
         }
     }
@@ -959,13 +961,13 @@ extern const f32 lbl_1_rodata_28834;
 extern f32 umpireGoalB[4][2];
 extern f32 umpireGoalA[4][2];
 static inline void SetPos3B76D0(u8 i) {
-    gField[i * 0x150 + 0xEC1] = 2;
+    ((FieldPlay *)gField)->fielder[i + 9].going = 2;
     if (gMatch->leftBatter != 0) {
-        *(f32 *)(gField + i * 0x150 + 0xECC) = umpireGoalA[i][0];
-        *(f32 *)(gField + i * 0x150 + 0xED0) = umpireGoalA[i][1];
+        ((FieldPlay *)gField)->fielder[i + 9].baseX = umpireGoalA[i][0];
+        ((FieldPlay *)gField)->fielder[i + 9].baseZ = umpireGoalA[i][1];
     } else {
-        *(f32 *)(gField + i * 0x150 + 0xECC) = umpireGoalB[i][0];
-        *(f32 *)(gField + i * 0x150 + 0xED0) = umpireGoalB[i][1];
+        ((FieldPlay *)gField)->fielder[i + 9].baseX = umpireGoalB[i][0];
+        ((FieldPlay *)gField)->fielder[i + 9].baseZ = umpireGoalB[i][1];
     }
 }
 #pragma dont_inline off
@@ -983,7 +985,7 @@ static inline u8 Near3B8F40(f32 x, f32 y) {
     f32 d;
     ((FieldPlay *)gField)->nearGap = 99999.0f;
     for (j = 0; j < 9; j++) {
-        d = Math_GetDistance(*(f32 *)(gField + (u8)j * 0x150 + 0x2C8), *(f32 *)(gField + (u8)j * 0x150 + 0x2CC), x, y);
+        d = Math_GetDistance(((FieldPlay *)gField)->fielder[(u8)j].x, ((FieldPlay *)gField)->fielder[(u8)j].z, x, y);
         if (d < ((FieldPlay *)gField)->nearGap) {
             ((FieldPlay *)gField)->nearGap = d;
             best = j + 1;
@@ -1022,37 +1024,37 @@ void Motion_AdvanceThrow(f32 dt)
     f32 c;
 
     if (((FieldPlay *)gField)->motionEnded == 0) {
-        a = Anim_GetThrowReleaseFrame(*(void **)(gField + 0x324C));
-        b = Anim_GetThrowSecondPhaseEnd(*(void **)(gField + 0x324C));
-        c = Anim_GetThrowFirstPhaseEnd(*(void **)(gField + 0x324C));
-        if ((gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150)[0x3E5] == 0) {
+        a = Anim_GetThrowReleaseFrame(((void *)((FieldPlay *)gField)->motion));
+        b = Anim_GetThrowSecondPhaseEnd(((void *)((FieldPlay *)gField)->motion));
+        c = Anim_GetThrowFirstPhaseEnd(((void *)((FieldPlay *)gField)->motion));
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].unk135 == 0) {
             if (((FieldPlay *)gField)->motionFrame + dt >= c) {
                 dt = c - ((FieldPlay *)gField)->motionFrame;
-                (gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150)[0x3E5]++;
+                ((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].unk135++;
             }
-        } else if ((gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150)[0x3E5] == 1) {
+        } else if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].unk135 == 1) {
             if (((FieldPlay *)gField)->motionFrame + dt >= b) {
                 dt = b - ((FieldPlay *)gField)->motionFrame;
-                (gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150)[0x3E5]++;
+                ((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].unk135++;
             }
-        } else if ((gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150)[0x3E5] == 2) {
+        } else if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].unk135 == 2) {
             if (((FieldPlay *)gField)->motionFrame + dt >= a - 1.0f) {
                 dt = a - 1.0f - ((FieldPlay *)gField)->motionFrame;
-                (gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150)[0x3E5]++;
+                ((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].unk135++;
             }
-        } else if ((gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150)[0x3E5] == 3) {
+        } else if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].unk135 == 3) {
             dt = 1.0f;
-            (gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150)[0x3E5]++;
-        } else if ((gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150)[0x3E5] == 4) {
+            ((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].unk135++;
+        } else if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].unk135 == 4) {
             dt = 1.0f;
-            (gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150)[0x3E5]++;
+            ((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].unk135++;
         }
         if (dt <= 0.0f) {
             dt = 1.0f;
         }
         if (Play_GetScene() != 0) {
-            if (*(void **)((u8 *)Play_GetScene() + (s32)((FieldPlay *)gField)->motionFielder * 4 + 0xF0) != 0) {
-                Anim_Advance((u8 *)*(void **)((u8 *)Play_GetScene() + (s32)((FieldPlay *)gField)->motionFielder * 4 + 0xF0) + 0x250, 0, 0, 2, dt);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] != 0) {
+                Anim_Advance((u8 *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, dt);
             }
         }
     }
@@ -1063,37 +1065,37 @@ void Motion_UpdateWallJumpLand(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     s32 Fielder_GetFramesToLand(s32);
     if (((FieldPlay *)gField)->motionEnded == 0) {
-        if (*(float *)(gField + 0x3250) < 0.9f) {
+        if (((FieldPlay *)gField)->motionFrame < 0.9f) {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 0.2f);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 0.2f);
         } else {
-            if (*(float *)(gField + 0x3250) > 10.0f) {
-                if (*(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) < 0.0f) {
+            if (((FieldPlay *)gField)->motionFrame > 10.0f) {
+                if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy < 0.0f) {
                     if (Fielder_GetFramesToLand((unsigned char)(s32)((FieldPlay *)gField)->motionFielder) > 12) return;
                 }
             }
-            if (*(float *)(gField + 0x3250) >= 21.0f) {
-                if (*(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x2d0) > 0.0f) return;
+            if (((FieldPlay *)gField)->motionFrame >= 21.0f) {
+                if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].y > 0.0f) return;
             }
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
         }
     } else {
-        if (*(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x2d0) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].y > 0.0f) return;
         if (Bases_HasRunnerInPlay() == 0) {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x24a, 0, 2);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x24a, 0, 2);
         } else if ((s32)((FieldPlay *)gField)->motionFielder + 1 == ((FieldPlay *)gField)->holder) {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x248, 0, 2);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x248, 0, 2);
         } else {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x249, 0, 2);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x249, 0, 2);
         }
     }
 }
@@ -1120,45 +1122,45 @@ typedef struct Field3BBF78 {
 /* Moves on a throwing motion with one speed for each part: wind-up, arm, release and follow-through. */
 void Motion_AdvanceThrowPhases(float rate0, float rate1, float rate2, float rate3) {
     float Anim_GetThrowReleaseFrame(void *);
-    if (((Field3BBF78 *)gField)->started == 0) {
-        Fielder3BBF78 *fielder = &((Field3BBF78 *)gField)->fielders[((Field3BBF78 *)gField)->current];
-        float a = Anim_GetThrowReleaseFrame(((Field3BBF78 *)gField)->motion);
-        float b = Anim_GetThrowSecondPhaseEnd(((Field3BBF78 *)gField)->motion);
-        float c = Anim_GetThrowFirstPhaseEnd(((Field3BBF78 *)gField)->motion);
+    if (((FieldPlay *)gField)->motionEnded == 0) {
+        Fielder3BBF78 *fielder = (Fielder3BBF78 *)&((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder];
+        float a = Anim_GetThrowReleaseFrame(((void *)((FieldPlay *)gField)->motion));
+        float b = Anim_GetThrowSecondPhaseEnd(((void *)((FieldPlay *)gField)->motion));
+        float c = Anim_GetThrowFirstPhaseEnd(((void *)((FieldPlay *)gField)->motion));
         float step;
-        if (fielder->throwPhase == 0) {
-            step = ((Field3BBF78 *)gField)->delta * rate0;
-            if (((Field3BBF78 *)gField)->frame + step >= c) {
-                step = c - ((Field3BBF78 *)gField)->frame;
+        if (((FieldFielder *)fielder)->unk135 == 0) {
+            step = ((FieldPlay *)gField)->throwMotionSpeed * rate0;
+            if (((FieldPlay *)gField)->motionFrame + step >= c) {
+                step = c - ((FieldPlay *)gField)->motionFrame;
                 fielder->throwPhase++;
             }
-        } else if (fielder->throwPhase == 1) {
-            step = ((Field3BBF78 *)gField)->delta * rate1;
-            if (((Field3BBF78 *)gField)->frame + step >= b) {
-                step = b - ((Field3BBF78 *)gField)->frame;
+        } else if (((FieldFielder *)fielder)->unk135 == 1) {
+            step = ((FieldPlay *)gField)->throwMotionSpeed * rate1;
+            if (((FieldPlay *)gField)->motionFrame + step >= b) {
+                step = b - ((FieldPlay *)gField)->motionFrame;
                 fielder->throwPhase++;
             }
-        } else if (fielder->throwPhase == 2) {
-            step = ((Field3BBF78 *)gField)->delta * rate2;
-            if (((Field3BBF78 *)gField)->frame + step >= a - 1.0f) {
-                step = a - 1.0f - ((Field3BBF78 *)gField)->frame;
+        } else if (((FieldFielder *)fielder)->unk135 == 2) {
+            step = ((FieldPlay *)gField)->throwMotionSpeed * rate2;
+            if (((FieldPlay *)gField)->motionFrame + step >= a - 1.0f) {
+                step = a - 1.0f - ((FieldPlay *)gField)->motionFrame;
                 fielder->throwPhase++;
             }
-        } else if (fielder->throwPhase == 3) {
+        } else if (((FieldFielder *)fielder)->unk135 == 3) {
             fielder->throwPhase++;
             step = 1.0f;
-        } else if (fielder->throwPhase == 4) {
+        } else if (((FieldFielder *)fielder)->unk135 == 4) {
             fielder->throwPhase++;
             step = 1.0f;
         } else {
-            step = ((Field3BBF78 *)gField)->delta * rate3;
+            step = ((FieldPlay *)gField)->throwMotionSpeed * rate3;
         }
         if (step <= 0.0f) {
             step = 1.0f;
         }
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, step);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, step);
     }
 }
 #pragma dont_inline reset
@@ -1171,24 +1173,24 @@ void Motion_AdvanceThrowPhases(float rate0, float rate1, float rate2, float rate
 static void playPitch_3C83A0(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
-        if (*(float *)(gField + 0x3250) >= 13.0f) {
-            if (*(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x2d0) > 0.0f) return;
+        if (((FieldPlay *)gField)->motionFrame >= 13.0f) {
+            if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].y > 0.0f) return;
         }
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else if (Bases_HasRunnerInPlay() == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1db, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1db, 0, 2);
     } else if ((s32)((FieldPlay *)gField)->motionFielder + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1d9, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1d9, 0, 2);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1da, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1da, 0, 2);
     }
 }
 #pragma pop
@@ -1206,8 +1208,8 @@ void Motion_AdvanceThrow(float);
 void Motion_UpdateDiveRoll(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The second baseman throws to first on the run, with the base at the side of his glove. */
@@ -1227,8 +1229,8 @@ void Motion_UpdateSideThrowArmSide(float a,float b,float c,float d) { Motion_Adv
 
 static inline void playAtLevel_3BC2EC(float rate) {
     unsigned char *p = gField;
-    unsigned int index = *(unsigned int *)(p + 0x3254);
-    unsigned int level = (p + index * 0x150)[0x309];
+    unsigned int index = ((FieldPlay *)p)->motionFielder;
+    unsigned int level = ((FieldPlay *)p)->fielder[index].arm;
     if (level > 15) {
         level = 15;
     }
@@ -1253,8 +1255,8 @@ void Motion_UpdateRunningThrowGloveSide(void) {
 void Motion_UpdateSlideToBaseWithBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder tosses the ball straight ahead in the middle of his run. */
@@ -1286,32 +1288,32 @@ void Motion_UpdateShortRunningThrow(void) {
 void Motion_UpdateHoldBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder without the ball stands alert while the play goes on. */
 void Motion_UpdateStandAlert(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder stands relaxed, with nothing to do. */
 void Motion_UpdateStandRelaxed(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder waits crouched for the hit. */
 void Motion_UpdateReadyCrouch(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder reaches out to tag without moving his feet (PlayScene_SetStillTagMotion). */
@@ -1322,12 +1324,12 @@ void Motion_UpdateHoldBallToAlert(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 2.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 2.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x12, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x12, 0, 2);
     }
 }
 
@@ -1336,12 +1338,12 @@ void Motion_UpdateHoldBallToRelaxed(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 2.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 2.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x13, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x13, 0, 2);
     }
 }
 
@@ -1350,12 +1352,12 @@ void Motion_UpdateHoldBallToReady(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 2.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 2.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x14, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x14, 0, 2);
     }
 }
 
@@ -1364,12 +1366,12 @@ void Motion_UpdateAlertToReady(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 2.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 2.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x14, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x14, 0, 2);
     }
 }
 
@@ -1378,12 +1380,12 @@ void Motion_UpdateReadyToAlert(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 2.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 2.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x12, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x12, 0, 2);
     }
 }
 
@@ -1393,13 +1395,13 @@ void Motion_UpdateSideShuffle(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -1409,13 +1411,13 @@ void Motion_UpdateSideShuffleEnd(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -1426,13 +1428,13 @@ void Motion_UpdateLowCatchArmSide(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -1443,16 +1445,16 @@ void Motion_UpdateLowCatchArmSideReady(void) {}
 void Motion_UpdateLowCatchArmSideEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a low catch on the side of his throwing hand the fielder gets the ball ready to throw. */
 void Motion_UpdateLowCatchArmSideToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder catches a low ball in front of him. */
@@ -1462,13 +1464,13 @@ void Motion_UpdateLowCatch(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -1479,24 +1481,24 @@ void Motion_UpdateLowCatchReady(void) {}
 void Motion_UpdateLowCatchEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a low catch in front the fielder gets the ball ready to throw. */
 void Motion_UpdateLowCatchToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder at his base takes the ball down low to the runner and then lifts it. */
 void Motion_UpdateTagAfterCatch(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder catches a low ball on the side of his glove. */
@@ -1506,13 +1508,13 @@ void Motion_UpdateLowCatchGloveSide(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -1523,16 +1525,16 @@ void Motion_UpdateLowCatchGloveSideReady(void) {}
 void Motion_UpdateLowCatchGloveSideEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a low catch on the side of his glove the fielder gets the ball ready to throw. */
 void Motion_UpdateLowCatchGloveSideToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder stops at full stretch to catch a low ball on the side of his throwing hand. */
@@ -1540,12 +1542,12 @@ void Motion_UpdateLowLungeArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x2c, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x2c, 0, 2);
     }
 }
 
@@ -1557,16 +1559,16 @@ void Motion_UpdateLowLungeArmSideReady(void) {
 void Motion_UpdateLowLungeArmSideEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a low lunge on the side of his throwing hand the fielder gets the ball ready to throw. */
 void Motion_UpdateLowLungeArmSideToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder stops at full stretch to catch a low ball on the side of his glove. */
@@ -1574,12 +1576,12 @@ void Motion_UpdateLowLungeGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x30, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x30, 0, 2);
     }
 }
 
@@ -1591,16 +1593,16 @@ void Motion_UpdateLowLungeGloveSideReady(void) {
 void Motion_UpdateLowLungeGloveSideEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a low lunge on the side of his glove the fielder gets the ball ready to throw. */
 void Motion_UpdateLowLungeGloveSideToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3BDA50(void) {
@@ -1622,13 +1624,13 @@ void Motion_UpdateHighCatchArmSide(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -1643,16 +1645,16 @@ void Motion_UpdateHighCatchArmSideReady(void) {
 void Motion_UpdateHighCatchArmSideEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a high catch on the side of his throwing hand the fielder gets the ball ready to throw. */
 void Motion_UpdateHighCatchArmSideToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder catches a high ball in front of him. */
@@ -1662,13 +1664,13 @@ void Motion_UpdateHighCatch(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -1683,16 +1685,16 @@ void Motion_UpdateHighCatchReady(void) {
 void Motion_UpdateHighCatchEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a high catch in front the fielder gets the ball ready to throw. */
 void Motion_UpdateHighCatchToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder catches a high ball on the side of his glove. */
@@ -1702,13 +1704,13 @@ void Motion_UpdateHighCatchGloveSide(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -1723,16 +1725,16 @@ void Motion_UpdateHighCatchGloveSideReady(void) {
 void Motion_UpdateHighCatchGloveSideEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a high catch on the side of his glove the fielder gets the ball ready to throw. */
 void Motion_UpdateHighCatchGloveSideToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder catches a ball at chest height on the side of his throwing hand. */
@@ -1742,13 +1744,13 @@ void Motion_UpdateChestCatchArmSide(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -1763,16 +1765,16 @@ void Motion_UpdateChestCatchArmSideReady(void) {
 void Motion_UpdateChestCatchArmSideEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a chest-high catch on the side of his throwing hand the fielder gets the ball ready to throw. */
 void Motion_UpdateChestCatchArmSideToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder catches a ball at chest height in front of him. */
@@ -1782,13 +1784,13 @@ void Motion_UpdateChestCatch(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -1803,16 +1805,16 @@ void Motion_UpdateChestCatchReady(void) {
 void Motion_UpdateChestCatchEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a chest-high catch in front the fielder gets the ball ready to throw. */
 void Motion_UpdateChestCatchToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder catches a ball at chest height on the side of his glove. */
@@ -1822,13 +1824,13 @@ void Motion_UpdateChestCatchGloveSide(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -1843,16 +1845,16 @@ void Motion_UpdateChestCatchGloveSideReady(void) {
 void Motion_UpdateChestCatchGloveSideEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a chest-high catch on the side of his glove the fielder gets the ball ready to throw. */
 void Motion_UpdateChestCatchGloveSideToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder stops at full stretch to catch a chest-high ball on the side of his throwing hand. */
@@ -1860,12 +1862,12 @@ void Motion_UpdateChestLungeArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x58, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x58, 0, 2);
     }
 }
 
@@ -1880,16 +1882,16 @@ void fn_1_3BE8F0(void) {
 void Motion_UpdateChestLungeArmSideEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a chest-high lunge on the side of his throwing hand the fielder gets the ball ready to throw. */
 void Motion_UpdateChestLungeArmSideToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder stops at full stretch to catch a chest-high ball on the side of his glove. */
@@ -1897,12 +1899,12 @@ void Motion_UpdateChestLungeGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x53, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x53, 0, 2);
     }
 }
 
@@ -1916,16 +1918,16 @@ void fn_1_3BEB18(void) {}
 void Motion_UpdateChestLungeGloveSideEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a chest-high lunge on the side of his glove the fielder gets the ball ready to throw. */
 void Motion_UpdateChestLungeGloveSideToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder puts his glove at chest height (PlayScene_SetChestGloveMotion). */
@@ -1957,13 +1959,13 @@ void Motion_UpdateFlyCatchArmSide(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -1975,16 +1977,16 @@ void Motion_UpdateFlyCatchArmSideReady(void) {
 void Motion_UpdateFlyCatchArmSideEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After catching a fly on the side of his throwing hand the fielder gets the ball ready to throw. */
 void Motion_UpdateFlyCatchArmSideToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder catches a ball in the air in front of him with his glove hand only. */
@@ -1994,13 +1996,13 @@ void Motion_UpdateFlyCatch(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -2011,16 +2013,16 @@ void Motion_UpdateFlyCatchReady(void) {}
 void Motion_UpdateFlyCatchEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After catching a fly in front of him the fielder gets the ball ready to throw. */
 void Motion_UpdateFlyCatchToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder catches a ball in the air on the side of his glove. */
@@ -2030,13 +2032,13 @@ void Motion_UpdateFlyCatchGloveSide(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -2048,24 +2050,24 @@ void Motion_UpdateFlyCatchGloveSideReady(void) {
 void Motion_UpdateFlyCatchGloveSideEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder raises his glove to one side for a rising ball. */
 void Motion_UpdateGloveUpToSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder raises his glove over his head for a high ball. */
 void Motion_UpdateGloveUp(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The man at first stretches upwards to catch a throw over his head. */
@@ -2075,13 +2077,13 @@ void Motion_UpdateStretchOverheadCatch(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -2093,24 +2095,24 @@ void Motion_UpdateStretchOverheadCatchReady(void) {
 void Motion_UpdateStretchOverheadCatchEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After an overhead stretch the man at first gets the ball ready to throw. */
 void Motion_UpdateStretchOverheadCatchToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After an overhead stretch the man at first comes down at ease, with no play left. */
 void Motion_UpdateStretchOverheadCatchRelax(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The man at first stretches to catch a high throw. */
@@ -2120,13 +2122,13 @@ void Motion_UpdateStretchHighCatch(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -2138,24 +2140,24 @@ void Motion_UpdateStretchHighCatchReady(void) {
 void Motion_UpdateStretchHighCatchEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a high stretch the man at first gets the ball ready to throw. */
 void Motion_UpdateStretchHighCatchToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a high stretch the man at first comes back at ease, with no play left. */
 void Motion_UpdateStretchHighCatchRelax(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The man at first stretches to catch a throw at chest height. */
@@ -2165,13 +2167,13 @@ void Motion_UpdateStretchChestCatch(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -2182,16 +2184,16 @@ void Motion_UpdateStretchChestCatchReady(void) {}
 void Motion_UpdateStretchChestCatchEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a chest-high stretch the man at first comes back at ease, with no play left. */
 void Motion_UpdateStretchChestCatchRelax(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After the stretch the man at the base swings his glove round to tag the runner. */
@@ -2199,12 +2201,12 @@ void Motion_UpdateStretchCatchAndTag(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x83, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x83, 0, 2);
     }
 }
 
@@ -2212,8 +2214,8 @@ void Motion_UpdateStretchCatchAndTag(void) {
 void Motion_UpdateStretchTagEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The man at first stretches to catch a low throw. */
@@ -2223,13 +2225,13 @@ void Motion_UpdateStretchLowCatch(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -2241,16 +2243,16 @@ void Motion_UpdateStretchLowCatchReady(void) {
 void Motion_UpdateStretchLowCatchEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After a low stretch the man at first comes back at ease, with no play left. */
 void Motion_UpdateStretchLowCatchRelax(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The man at first bends far to one side to scoop a throw that bounces. */
@@ -2260,13 +2262,13 @@ void Motion_UpdateStretchBounceCatch(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -2278,16 +2280,16 @@ void Motion_UpdateStretchBounceCatchReady(void) {
 void Motion_UpdateStretchBounceCatchEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After scooping a bouncing throw the man at first rises at ease, with no play left. */
 void Motion_UpdateStretchBounceCatchRelax(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The man at first scoops a very low throw that bounces in front of him. */
@@ -2297,13 +2299,13 @@ void Motion_UpdateStretchLowBounceCatch(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = Fielder_GetMotionAfterCatch(((FieldPlay *)gField)->motionFielder, ((FieldPlay *)gField)->motion);
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -2315,16 +2317,16 @@ void Motion_UpdateStretchLowBounceCatchReady(void) {
 void Motion_UpdateStretchLowBounceCatchEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After scooping a very low throw the man at first rises at ease, with no play left. */
 void Motion_UpdateStretchLowBounceCatchRelax(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C03FC(void) {
@@ -2347,12 +2349,12 @@ void Motion_UpdateStretchStart(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x98, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x98, 0, 2);
     }
 }
 
@@ -2365,8 +2367,8 @@ void fn_1_3C0504(void) {
 void Motion_UpdateStretchWait(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C05A0(void) {}
@@ -2376,16 +2378,16 @@ void Motion_UpdateJumpArmSide(void) {
     s32 Anim_Advance(void *, s32, s32, s32, f32);
     void FieldModel_StartMotion(void *, int, int, int);
     s32 Fielder_GetFramesToLand(s32);
-    if (*(f32 *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2DC) < 0.0f
+    if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy < 0.0f
         && Fielder_GetFramesToLand((u8)((FieldPlay *)gField)->motionFielder) <= 3) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x9c, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x9c, 0, 2);
     } else {
         if (((FieldPlay *)gField)->motionEnded != 0) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     }
 }
 
@@ -2394,12 +2396,12 @@ void Motion_UpdateJumpCatchArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x9a, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x9a, 0, 2);
     }
 }
 
@@ -2407,16 +2409,16 @@ void Motion_UpdateJumpCatchArmSide(void) {
 void Motion_UpdateJumpLandArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder lands from that jump getting the ball ready to throw. */
 void Motion_UpdateJumpLandArmSideToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C08EC(void) {}
@@ -2425,15 +2427,15 @@ void fn_1_3C08EC(void) {}
 void Motion_UpdateJump(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     s32 Fielder_GetFramesToLand(s32);
-    if (*(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) < 0.0f &&
+    if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy < 0.0f &&
         Fielder_GetFramesToLand((unsigned char)(s32)((FieldPlay *)gField)->motionFielder) <= 3) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xa1, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xa1, 0, 2);
     } else if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     }
 }
 
@@ -2442,12 +2444,12 @@ void Motion_UpdateJumpCatch(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x9f, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x9f, 0, 2);
     }
 }
 
@@ -2455,31 +2457,31 @@ void Motion_UpdateJumpCatch(void) {
 void Motion_UpdateJumpLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder lands from a jump straight up getting the ball ready to throw. */
 void Motion_UpdateJumpLandToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder is in the air, reaching for a ball on the side of his glove. */
 void Motion_UpdateJumpGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     s32 Fielder_GetFramesToLand(s32);
-    if (*(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) < 0.0f &&
+    if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy < 0.0f &&
         Fielder_GetFramesToLand((unsigned char)(s32)((FieldPlay *)gField)->motionFielder) <= 3) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xa5, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xa5, 0, 2);
     } else if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     }
 }
 
@@ -2488,12 +2490,12 @@ void Motion_UpdateJumpCatchGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xa3, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xa3, 0, 2);
     }
 }
 
@@ -2501,16 +2503,16 @@ void Motion_UpdateJumpCatchGloveSide(void) {
 void Motion_UpdateJumpLandGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder lands from that jump getting the ball ready to throw. */
 void Motion_UpdateJumpLandGloveSideToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C0F80(void) {
@@ -2521,12 +2523,12 @@ void Motion_UpdateSideDiveArmSideStart(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xa9, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xa9, 0, 2);
     }
 }
 
@@ -2535,12 +2537,12 @@ void Motion_UpdateSideDiveArmSideRise(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xaa, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xaa, 0, 2);
     }
 }
 
@@ -2549,13 +2551,13 @@ void Motion_UpdateSideDiveArmSideAir(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xac, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xac, 0, 2);
     }
 }
 
@@ -2564,13 +2566,13 @@ void Motion_UpdateSideDiveArmSideCatch(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xac, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xac, 0, 2);
     }
 }
 
@@ -2579,13 +2581,13 @@ void Motion_UpdateSideDiveArmSideFall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2d0) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].y > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xad, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xad, 0, 2);
     }
 }
 
@@ -2593,8 +2595,8 @@ void Motion_UpdateSideDiveArmSideFall(void) {
 void Motion_UpdateSideDiveArmSideLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder pushes off for a sideways dive towards his glove. */
@@ -2602,12 +2604,12 @@ void Motion_UpdateSideDiveGloveSideStart(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xaf, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xaf, 0, 2);
     }
 }
 
@@ -2616,12 +2618,12 @@ void Motion_UpdateSideDiveGloveSideRise(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xb0, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xb0, 0, 2);
     }
 }
 
@@ -2630,13 +2632,13 @@ void Motion_UpdateSideDiveGloveSideAir(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xb2, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xb2, 0, 2);
     }
 }
 
@@ -2645,13 +2647,13 @@ void Motion_UpdateSideDiveGloveSideCatch(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xb2, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xb2, 0, 2);
     }
 }
 
@@ -2660,13 +2662,13 @@ void Motion_UpdateSideDiveGloveSideFall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2D0) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].y > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xB3, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xB3, 0, 2);
     }
 }
 
@@ -2674,8 +2676,8 @@ void Motion_UpdateSideDiveGloveSideFall(void) {
 void Motion_UpdateSideDiveGloveSideLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder gets up fast from a sideways dive with the ball, because runners are moving. */
@@ -2683,12 +2685,12 @@ void Motion_UpdateQuickRiseWithBall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x11, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x11, 0, 2);
     }
 }
 
@@ -2697,12 +2699,12 @@ void Motion_UpdateQuickRiseWithoutBall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x13, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x13, 0, 2);
     }
 }
 
@@ -2711,12 +2713,12 @@ void Motion_UpdateSlowRiseWithBall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x11, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x11, 0, 2);
     }
 }
 
@@ -2725,12 +2727,12 @@ void Motion_UpdateSlowRiseWithoutBall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x13, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x13, 0, 2);
     }
 }
 
@@ -2741,8 +2743,8 @@ void Motion_UpdateRunFlyCatchReady(void) {}
 void Motion_UpdateRunFlyCatchArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 0, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 0, 1.0f);
 }
 
 void fn_1_3C1F30(void) {}
@@ -2751,8 +2753,8 @@ void fn_1_3C1F30(void) {}
 void Motion_UpdateRunFlyCatch(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 0, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 0, 1.0f);
 }
 
 void fn_1_3C1FCC(void) {}
@@ -2761,15 +2763,15 @@ void fn_1_3C1FCC(void) {}
 void Motion_UpdateRunFlyCatchGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 0, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 0, 1.0f);
 }
 
 void fn_1_3C2068(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 0, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 0, 1.0f);
 }
 
 void fn_1_3C2100(void) {
@@ -2779,8 +2781,8 @@ void fn_1_3C2100(void) {
 void Motion_UpdateChaseCatchArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Motion C1: the fielder gets ready for the catch ChaseCatchArmSide. */
@@ -2794,8 +2796,8 @@ void fn_1_3C21A0(void) {
 void Motion_UpdateChaseCatchOverhead(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Motion C4: the fielder gets ready for the catch ChaseCatchOverhead. */
@@ -2805,8 +2807,8 @@ void Motion_UpdateChaseCatchOverheadReady(void) {}
 void Motion_UpdateChaseCatchGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Motion C6: the fielder gets ready for the catch ChaseCatchGloveSide. */
@@ -2817,16 +2819,16 @@ void Motion_UpdateChaseCatchGloveSideReady(void) {
 void Motion_UpdateLowChaseCatchGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Running after a ball that goes away from him, the fielder catches it low on the side of his throwing hand. */
 void Motion_UpdateLowChaseCatchArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C240C(void) {}
@@ -2840,12 +2842,12 @@ void Motion_UpdateStopRunWithBall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x11, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x11, 0, 2);
     }
 }
 
@@ -2898,8 +2900,8 @@ void fn_1_3C2540(void) {
 void Motion_UpdateHighRunLungeArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Motion DD: the fielder gets ready for the catch HighRunLungeArmSide. */
@@ -2910,8 +2912,8 @@ void Motion_UpdateHighRunLungeArmSideReady(void) {
 void Motion_UpdateChestRunLungeArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Motion DF: the fielder gets ready for the catch ChestRunLungeArmSide. */
@@ -2922,8 +2924,8 @@ void Motion_UpdateChestRunLungeArmSideReady(void) {
 void Motion_UpdateLowRunLungeArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Motion E1: the fielder gets ready for the catch LowRunLungeArmSide. */
@@ -2938,13 +2940,13 @@ void Motion_UpdateLeapArmSideAir(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(f32 *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2d0) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].y > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xe5, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xe5, 0, 2);
     }
 }
 
@@ -2953,12 +2955,12 @@ void Motion_UpdateHighLeapArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xe3, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xe3, 0, 2);
     }
 }
 
@@ -2966,8 +2968,8 @@ void Motion_UpdateHighLeapArmSide(void) {
 void Motion_UpdateLeapArmSideLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder is in the air in a flat leap on the run towards his throwing hand. */
@@ -2975,13 +2977,13 @@ void Motion_UpdateLowLeapArmSideAir(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2d0) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].y > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xe8, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xe8, 0, 2);
     }
 }
 
@@ -2990,12 +2992,12 @@ void Motion_UpdateLowLeapArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xe3, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xe3, 0, 2);
     }
 }
 
@@ -3003,8 +3005,8 @@ void Motion_UpdateLowLeapArmSide(void) {
 void Motion_UpdateLowLeapArmSideLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder is in the air in a leap on the run towards his glove. */
@@ -3012,13 +3014,13 @@ void Motion_UpdateLeapGloveSideAir(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2d0) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].y > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xeb, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xeb, 0, 2);
     }
 }
 
@@ -3027,12 +3029,12 @@ void Motion_UpdateHighLeapGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xe9, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xe9, 0, 2);
     }
 }
 
@@ -3040,8 +3042,8 @@ void Motion_UpdateHighLeapGloveSide(void) {
 void Motion_UpdateLeapGloveSideLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The running fielder leaps forward for a ball under his head on the side of his glove. */
@@ -3049,13 +3051,13 @@ void Motion_UpdateLowLeapGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2d0) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].y > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xee, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xee, 0, 2);
     }
 }
 
@@ -3064,12 +3066,12 @@ void Motion_UpdateLowLeapGloveSideAir(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0xed, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0xed, 0, 2);
     }
 }
 
@@ -3077,16 +3079,16 @@ void Motion_UpdateLowLeapGloveSideAir(void) {
 void Motion_UpdateLowLeapGloveSideLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder reaches out on the run for a high ball on the side of his glove. */
 void Motion_UpdateHighRunLungeGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Motion F0: the fielder gets ready for the catch HighRunLungeGloveSide. */
@@ -3097,8 +3099,8 @@ void Motion_UpdateHighRunLungeGloveSideReady(void) {
 void Motion_UpdateChestRunLungeGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Motion F2: the fielder gets ready for the catch ChestRunLungeGloveSide. */
@@ -3109,8 +3111,8 @@ void Motion_UpdateChestRunLungeGloveSideReady(void) {
 void Motion_UpdateLowRunLungeGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Motion F4: the fielder gets ready for the catch LowRunLungeGloveSide. */
@@ -3124,8 +3126,8 @@ void fn_1_3C3350(void) {
 void Motion_UpdateLowRunCatchArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C33EC(void) {
@@ -3139,8 +3141,8 @@ void Motion_UpdateLowRunCatchArmSideReady(void) {
 void Motion_UpdateLowRunCatch(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C348C(void) {
@@ -3154,8 +3156,8 @@ void Motion_UpdateLowRunCatchReady(void) {
 void Motion_UpdateLowRunCatchGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C352C(void) {
@@ -3185,13 +3187,13 @@ void Motion_UpdateCampUnderFly(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -3200,12 +3202,12 @@ void Motion_UpdateCampFromGloveUp(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x105, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x105, 0, 2);
     }
 }
 
@@ -3214,12 +3216,12 @@ void Motion_UpdateCampFromStand(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x105, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x105, 0, 2);
     }
 }
 
@@ -3227,8 +3229,8 @@ void Motion_UpdateCampFromStand(void) {
 void Motion_UpdateFlyWait(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The man at the base gets ready to catch the throw and tag the runner. */
@@ -3236,12 +3238,12 @@ void Motion_UpdateTagReadyStart(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x10a, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x10a, 0, 2);
     }
 }
 
@@ -3249,8 +3251,8 @@ void Motion_UpdateTagReadyStart(void) {
 void Motion_UpdateTagReady(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The man at the base catches the throw and takes the glove straight down to tag. */
@@ -3258,12 +3260,12 @@ void Motion_UpdateTagCatch(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x10c, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x10c, 0, 2);
     }
 }
 
@@ -3271,8 +3273,8 @@ void Motion_UpdateTagCatch(void) {
 void Motion_UpdateTagPose(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After the tag the fielder lifts his glove to show the ball and then relaxes. */
@@ -3280,12 +3282,12 @@ void Motion_UpdateTagShowBall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x13, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x13, 0, 2);
     }
 }
 
@@ -3294,12 +3296,12 @@ void Motion_UpdateTagShowBallHold(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x11, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x11, 0, 2);
     }
 }
 
@@ -3307,28 +3309,28 @@ void Motion_UpdateTagShowBallHold(void) {
 void Motion_UpdateTagShowBallToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C3E48(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x111, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x111, 0, 2);
     }
 }
 
 void fn_1_3C3F38(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The left-handed man at the base catches the throw and takes the glove down to tag. */
@@ -3336,12 +3338,12 @@ void Motion_UpdateTagCatchLeftHanded(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x113, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x113, 0, 2);
     }
 }
 
@@ -3349,20 +3351,20 @@ void Motion_UpdateTagCatchLeftHanded(void) {
 void Motion_UpdateTagPoseAfterCatchLeftHanded(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C4158(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x13, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x13, 0, 2);
     }
 }
 
@@ -3370,12 +3372,12 @@ void fn_1_3C4248(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x11, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x11, 0, 2);
     }
 }
 
@@ -3384,12 +3386,12 @@ void Motion_UpdateTagReadyStartLeftHanded(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x117, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x117, 0, 2);
     }
 }
 
@@ -3397,20 +3399,20 @@ void Motion_UpdateTagReadyStartLeftHanded(void) {
 void Motion_UpdateTagReadyLeftHanded(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C44C0(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x119, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x119, 0, 2);
     }
 }
 
@@ -3418,8 +3420,8 @@ void fn_1_3C44C0(void) {
 void Motion_UpdateTagPoseLeftHanded(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After the tag the left-handed fielder lifts his glove to show the ball. */
@@ -3427,12 +3429,12 @@ void Motion_UpdateTagShowBallLeftHanded(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x13, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x13, 0, 2);
     }
 }
 
@@ -3440,12 +3442,12 @@ void fn_1_3C4738(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x11, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x11, 0, 2);
     }
 }
 
@@ -3453,8 +3455,8 @@ void fn_1_3C4738(void) {
 void Motion_UpdateRunToFirstWithBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The catcher catches a ball in the air at chest height with both hands. */
@@ -3462,12 +3464,12 @@ void Motion_UpdateCatcherChestCatch(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x120, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x120, 0, 2);
     }
 }
 
@@ -3478,8 +3480,8 @@ void Motion_UpdateCatcherChestCatchReadyMoving(void) {
 void fn_1_3C49B4(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The catcher lowers his arms after a chest-high catch. */
@@ -3487,12 +3489,12 @@ void Motion_UpdateCatcherChestCatchEnd(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x13, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x13, 0, 2);
     }
 }
 
@@ -3505,12 +3507,12 @@ void Motion_UpdateCatcherHighCatch(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x125, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x125, 0, 2);
     }
 }
 
@@ -3521,8 +3523,8 @@ void Motion_UpdateCatcherHighCatchReadyMoving(void) {
 void fn_1_3C4C34(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The catcher lowers his arms after a catch over his head. */
@@ -3530,12 +3532,12 @@ void Motion_UpdateCatcherHighCatchEnd(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x13, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x13, 0, 2);
     }
 }
 
@@ -3551,8 +3553,8 @@ void Motion_UpdateFirstHopCatchReady(void) {
 void Motion_UpdateFirstHopCatch(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder makes a short throw. */
@@ -3574,12 +3576,12 @@ void Motion_UpdateQuickThrowStep(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x12b, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x12b, 0, 2);
     }
 }
 
@@ -3597,21 +3599,21 @@ float Anim_GetThrowReleaseFrame(void *);
 static inline void playWhole_3C4FD8(float rate) {
     float f31;
     if (((FieldPlay *)gField)->motionEnded != 0) return;
-    f31 = Anim_GetThrowReleaseFrame(*(void **)(gField + 0x324c));
-    if (*(float *)(gField + 0x3250) < Anim_GetThrowFirstPhaseEnd(*(void **)(gField + 0x324c))) {
-        f31 = *(float *)(gField + 0x28) * rate;
+    f31 = Anim_GetThrowReleaseFrame(((void *)((FieldPlay *)gField)->motion));
+    if (((FieldPlay *)gField)->motionFrame < Anim_GetThrowFirstPhaseEnd(((void *)((FieldPlay *)gField)->motion))) {
+        f31 = ((FieldPlay *)gField)->throwMotionSpeed * rate;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, f31);
-    } else if (*(float *)(gField + 0x3250) < f31) {
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, f31);
+    } else if (((FieldPlay *)gField)->motionFrame < f31) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        f31 = *(float *)(gField + 0x28) * rate;
+        f31 = ((FieldPlay *)gField)->throwMotionSpeed * rate;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, f31);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, f31);
     }
 }
 /* The man at second jumps as he throws, over a runner who slides hard at him. */
@@ -3629,55 +3631,55 @@ void Motion_UpdateDoublePlayThrow(void) {
     float rate2 = 2.0f;
     float rate3 = 0.9f;
     if (((FieldPlay *)gField)->motionEnded == 0) {
-        float a = Anim_GetThrowReleaseFrame(*(void **)(gField + 0x324c));
-        float b = Anim_GetThrowSecondPhaseEnd(*(void **)(gField + 0x324c));
-        float c = Anim_GetThrowFirstPhaseEnd(*(void **)(gField + 0x324c));
+        float a = Anim_GetThrowReleaseFrame(((void *)((FieldPlay *)gField)->motion));
+        float b = Anim_GetThrowSecondPhaseEnd(((void *)((FieldPlay *)gField)->motion));
+        float c = Anim_GetThrowFirstPhaseEnd(((void *)((FieldPlay *)gField)->motion));
         float d = 60.0f;
         unsigned char phase;
         unsigned char *p = gField;
-        phase = (p + *(int *)(p + 0x3254) * 0x150)[0x3e5];
+        phase = ((FieldPlay *)p)->fielder[((FieldPlay *)p)->motionFielder].unk135;
         if (phase == 0) {
-            step = *(float *)(p + 0x28) * step;
-            if (*(float *)(p + 0x3250) + step >= c) {
-                step = c - *(float *)(p + 0x3250);
-                (p + *(int *)(p + 0x3254) * 0x150)[0x3e5] = phase + 1;
+            step = ((FieldPlay *)p)->throwMotionSpeed * step;
+            if (((FieldPlay *)p)->motionFrame + step >= c) {
+                step = c - ((FieldPlay *)p)->motionFrame;
+                ((FieldPlay *)p)->fielder[((FieldPlay *)p)->motionFielder].unk135 = phase + 1;
             }
         } else if (phase == 1) {
-            step = *(float *)(p + 0x28) * rate1;
-            if (*(float *)(p + 0x3250) + step >= b) {
-                step = b - *(float *)(p + 0x3250);
-                (p + *(int *)(p + 0x3254) * 0x150)[0x3e5] = phase + 1;
+            step = ((FieldPlay *)p)->throwMotionSpeed * rate1;
+            if (((FieldPlay *)p)->motionFrame + step >= b) {
+                step = b - ((FieldPlay *)p)->motionFrame;
+                ((FieldPlay *)p)->fielder[((FieldPlay *)p)->motionFielder].unk135 = phase + 1;
             }
         } else if (phase == 2) {
-            step = *(float *)(p + 0x28) * rate2;
-            if (*(float *)(p + 0x3250) + step >= a) {
-                step = a - *(float *)(p + 0x3250);
-                (p + *(int *)(p + 0x3254) * 0x150)[0x3e5] = phase + 1;
+            step = ((FieldPlay *)p)->throwMotionSpeed * rate2;
+            if (((FieldPlay *)p)->motionFrame + step >= a) {
+                step = a - ((FieldPlay *)p)->motionFrame;
+                ((FieldPlay *)p)->fielder[((FieldPlay *)p)->motionFielder].unk135 = phase + 1;
             }
         } else if (phase == 3) {
-            step = *(float *)(p + 0x28) * rate3;
-            if (*(float *)(p + 0x3250) + step >= d) {
-                step = a - *(float *)(p + 0x3250);
-                (p + *(int *)(p + 0x3254) * 0x150)[0x3e5] = phase + 1;
+            step = ((FieldPlay *)p)->throwMotionSpeed * rate3;
+            if (((FieldPlay *)p)->motionFrame + step >= d) {
+                step = a - ((FieldPlay *)p)->motionFrame;
+                ((FieldPlay *)p)->fielder[((FieldPlay *)p)->motionFielder].unk135 = phase + 1;
             }
         } else {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x317, 0, 2);
-            Anim_SetFrame((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 2, 0.0f);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x317, 0, 2);
+            Anim_SetFrame((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 2, 0.0f);
             return;
         }
         if (step <= 0.0f) {
             step = 1.0f;
         }
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, step);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, step);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x317, 0, 2);
-        Anim_SetFrame((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 2, 0.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x317, 0, 2);
+        Anim_SetFrame((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 2, 0.0f);
     }
 }
 
@@ -3777,12 +3779,12 @@ void fn_1_3C5764(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x145, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x145, 0, 2);
     }
 }
 
@@ -3802,24 +3804,24 @@ void fn_1_3C5888(void) {
 void Motion_UpdateHoldBallToThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The pitcher ducks away from a ball hit back at him in the air. */
 void Motion_UpdatePitcherDuckLiner(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The pitcher hops over a low ball hit back at him. */
 void Motion_UpdatePitcherHopGrounder(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C5A54(void) {
@@ -3827,13 +3829,13 @@ void fn_1_3C5A54(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -3842,21 +3844,21 @@ void fn_1_3C5B50(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
 void fn_1_3C5C4C(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C5CE4(void) {
@@ -3864,13 +3866,13 @@ void fn_1_3C5CE4(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 0.8333333f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 0.8333333f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -3879,13 +3881,13 @@ void fn_1_3C5DE0(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 0.8333333f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 0.8333333f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -3894,13 +3896,13 @@ void fn_1_3C5EDC(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 0.8333333f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 0.8333333f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -3909,13 +3911,13 @@ void fn_1_3C5FD8(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 0.8333333f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 0.8333333f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -3924,13 +3926,13 @@ void fn_1_3C60D4(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 0.8333333f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 0.8333333f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -3939,13 +3941,13 @@ void fn_1_3C61D0(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 0.8333333f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 0.8333333f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -3954,13 +3956,13 @@ void fn_1_3C62CC(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 0.8333333f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 0.8333333f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -3969,13 +3971,13 @@ void fn_1_3C63C8(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 0.8333333f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 0.8333333f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -3984,13 +3986,13 @@ void fn_1_3C64C4(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 0.8333333f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 0.8333333f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -3999,13 +4001,13 @@ void fn_1_3C65C0(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 0.8333333f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 0.8333333f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -4014,13 +4016,13 @@ void fn_1_3C66BC(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 0.8333333f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 0.8333333f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -4029,13 +4031,13 @@ void fn_1_3C67B8(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 0.8333333f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 0.8333333f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -4044,12 +4046,12 @@ void Motion_UpdateFallHitByBat(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x15e, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x15e, 0, 2);
     }
 }
 
@@ -4057,8 +4059,8 @@ void Motion_UpdateFallHitByBat(void) {
 void Motion_UpdateRiseAfterBat(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* A fielder facing the outfield is knocked down by a piece of the broken bat. */
@@ -4066,104 +4068,104 @@ void Motion_UpdateFallHitByBatFromBehind(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x15e, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x15e, 0, 2);
     }
 }
 
 void fn_1_3C6B2C(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C6BC4(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C6C5C(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C6CF4(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C6D8C(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C6E24(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C6EBC(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C6F54(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C6FEC(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C7084(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C711C(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C71B4(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C724C(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The runner walks (SceneMan_WalkTo; the runner set of motions). */
@@ -4193,7 +4195,7 @@ void Motion_UpdateWalk(void) {
     unsigned char *p;
     if (Play_GetScene() != 0) {
         p = gField;
-        PlayScene_AdvanceFielderRun(Play_GetScene(), *(u32 *)(p + 0x3254), *(s32 *)(p + 0x324C));
+        PlayScene_AdvanceFielderRun(Play_GetScene(), ((FieldPlay *)p)->motionFielder, ((FieldPlay *)p)->motion);
     }
 }
 
@@ -4204,7 +4206,7 @@ void Motion_UpdateFastWalk(void) {
     unsigned char *p;
     if (Play_GetScene() != 0) {
         p = gField;
-        PlayScene_AdvanceFielderRun(Play_GetScene(), *(u32 *)(p + 0x3254), *(s32 *)(p + 0x324C));
+        PlayScene_AdvanceFielderRun(Play_GetScene(), ((FieldPlay *)p)->motionFielder, ((FieldPlay *)p)->motion);
     }
 }
 
@@ -4215,7 +4217,7 @@ void Motion_UpdateJog(void) {
     unsigned char *p;
     if (Play_GetScene() != 0) {
         p = gField;
-        PlayScene_AdvanceFielderRun(Play_GetScene(), *(u32 *)(p + 0x3254), *(s32 *)(p + 0x324C));
+        PlayScene_AdvanceFielderRun(Play_GetScene(), ((FieldPlay *)p)->motionFielder, ((FieldPlay *)p)->motion);
     }
 }
 
@@ -4226,7 +4228,7 @@ void Motion_UpdateRun(void) {
     unsigned char *p;
     if (Play_GetScene() != 0) {
         p = gField;
-        PlayScene_AdvanceFielderRun(Play_GetScene(), *(u32 *)(p + 0x3254), *(s32 *)(p + 0x324C));
+        PlayScene_AdvanceFielderRun(Play_GetScene(), ((FieldPlay *)p)->motionFielder, ((FieldPlay *)p)->motion);
     }
 }
 
@@ -4237,7 +4239,7 @@ void Motion_UpdateFastRun(void) {
     unsigned char *p;
     if (Play_GetScene() != 0) {
         p = gField;
-        PlayScene_AdvanceFielderRun(Play_GetScene(), *(u32 *)(p + 0x3254), *(s32 *)(p + 0x324C));
+        PlayScene_AdvanceFielderRun(Play_GetScene(), ((FieldPlay *)p)->motionFielder, ((FieldPlay *)p)->motion);
     }
 }
 
@@ -4248,7 +4250,7 @@ void Motion_UpdateSprint(void) {
     unsigned char *p;
     if (Play_GetScene() != 0) {
         p = gField;
-        PlayScene_AdvanceFielderRun(Play_GetScene(), *(u32 *)(p + 0x3254), *(s32 *)(p + 0x324C));
+        PlayScene_AdvanceFielderRun(Play_GetScene(), ((FieldPlay *)p)->motionFielder, ((FieldPlay *)p)->motion);
     }
 }
 
@@ -4333,7 +4335,7 @@ void Motion_UpdateTrackFlyForward(void) {
     case 0:
     case 1:
     case 2:
-        switch ((gField + ((FieldPlay *)gField)->motionFielder * 0x150)[0x2e4]) {
+        switch (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].dir) {
         case 3:
         case 4:
         case 5:
@@ -4351,7 +4353,7 @@ void Motion_UpdateTrackFlyForward(void) {
         }
         break;
     default:
-        switch ((gField + ((FieldPlay *)gField)->motionFielder * 0x150)[0x2e4]) {
+        switch (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].dir) {
         case 3:
         case 4:
         case 5:
@@ -4371,12 +4373,12 @@ void Motion_UpdateTrackFlyForward(void) {
     }
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -4410,29 +4412,29 @@ void Motion_UpdateTrackFlyRightFast(void) { Motion_UpdateTrackFlyForward(); }
 void fn_1_3C770C(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C77A4(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C783C(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C78D4(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder crashes into the wall on the run and falls. */
@@ -4441,22 +4443,22 @@ void Motion_UpdateRunIntoWall(void) {
     if (((FieldPlay *)gField)->time != 0) {
         if (((FieldPlay *)gField)->motionEnded == 0) {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
         } else {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1a2, 0, 2);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1a2, 0, 2);
         }
     } else {
         if (((FieldPlay *)gField)->motionEnded == 0) {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
         } else {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1a3, 0, 2);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1a3, 0, 2);
         }
     }
 }
@@ -4466,12 +4468,12 @@ void Motion_UpdateSitByWall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1a3, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1a3, 0, 2);
     }
 }
 
@@ -4479,15 +4481,15 @@ void Motion_UpdateSitByWall(void) {
 void Motion_UpdateRiseByWall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C7CB8(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder walks with the ball in his raised hand, ready to tag. */
@@ -4497,7 +4499,7 @@ void Motion_UpdateWalkReadyToTag(void) {
     unsigned char *p;
     if (Play_GetScene() != 0) {
         p = gField;
-        PlayScene_AdvanceFielderRun(Play_GetScene(), *(u32 *)(p + 0x3254), *(s32 *)(p + 0x324C));
+        PlayScene_AdvanceFielderRun(Play_GetScene(), ((FieldPlay *)p)->motionFielder, ((FieldPlay *)p)->motion);
     }
 }
 
@@ -4508,7 +4510,7 @@ void Motion_UpdateFastWalkReadyToTag(void) {
     unsigned char *p;
     if (Play_GetScene() != 0) {
         p = gField;
-        PlayScene_AdvanceFielderRun(Play_GetScene(), *(u32 *)(p + 0x3254), *(s32 *)(p + 0x324C));
+        PlayScene_AdvanceFielderRun(Play_GetScene(), ((FieldPlay *)p)->motionFielder, ((FieldPlay *)p)->motion);
     }
 }
 
@@ -4519,7 +4521,7 @@ void Motion_UpdateJogReadyToTag(void) {
     unsigned char *p;
     if (Play_GetScene() != 0) {
         p = gField;
-        PlayScene_AdvanceFielderRun(Play_GetScene(), *(u32 *)(p + 0x3254), *(s32 *)(p + 0x324C));
+        PlayScene_AdvanceFielderRun(Play_GetScene(), ((FieldPlay *)p)->motionFielder, ((FieldPlay *)p)->motion);
     }
 }
 
@@ -4530,7 +4532,7 @@ void Motion_UpdateRunReadyToTag(void) {
     unsigned char *p;
     if (Play_GetScene() != 0) {
         p = gField;
-        PlayScene_AdvanceFielderRun(Play_GetScene(), *(u32 *)(p + 0x3254), *(s32 *)(p + 0x324C));
+        PlayScene_AdvanceFielderRun(Play_GetScene(), ((FieldPlay *)p)->motionFielder, ((FieldPlay *)p)->motion);
     }
 }
 
@@ -4541,7 +4543,7 @@ void Motion_UpdateFastRunReadyToTag(void) {
     unsigned char *p;
     if (Play_GetScene() != 0) {
         p = gField;
-        PlayScene_AdvanceFielderRun(Play_GetScene(), *(u32 *)(p + 0x3254), *(s32 *)(p + 0x324C));
+        PlayScene_AdvanceFielderRun(Play_GetScene(), ((FieldPlay *)p)->motionFielder, ((FieldPlay *)p)->motion);
     }
 }
 
@@ -4552,7 +4554,7 @@ void Motion_UpdateSprintReadyToTag(void) {
     unsigned char *p;
     if (Play_GetScene() != 0) {
         p = gField;
-        PlayScene_AdvanceFielderRun(Play_GetScene(), *(u32 *)(p + 0x3254), *(s32 *)(p + 0x324C));
+        PlayScene_AdvanceFielderRun(Play_GetScene(), ((FieldPlay *)p)->motionFielder, ((FieldPlay *)p)->motion);
     }
 }
 
@@ -4596,12 +4598,12 @@ void Motion_UpdateRunCatchFromArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1b9, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1b9, 0, 2);
     }
 }
 
@@ -4609,8 +4611,8 @@ void Motion_UpdateRunCatchFromArmSide(void) {
 void Motion_UpdateRunCatchFromArmSideEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C80D4(void) {
@@ -4621,12 +4623,12 @@ void Motion_UpdateRunCatchFromGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1bc, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1bc, 0, 2);
     }
 }
 
@@ -4634,8 +4636,8 @@ void Motion_UpdateRunCatchFromGloveSide(void) {
 void Motion_UpdateRunCatchFromGloveSideEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3C8260(void) {
@@ -4669,13 +4671,13 @@ void Motion_UpdateChargingJump(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1ca, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1ca, 0, 2);
     }
 }
 
@@ -4689,13 +4691,13 @@ void Motion_UpdateChargingJumpArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1cc, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1cc, 0, 2);
     }
 }
 
@@ -4709,13 +4711,13 @@ void Motion_UpdateCrossingJumpGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1ce, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1ce, 0, 2);
     }
 }
 
@@ -4729,13 +4731,13 @@ void Motion_UpdateChasingJumpArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1d0, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1d0, 0, 2);
     }
 }
 
@@ -4749,13 +4751,13 @@ void Motion_UpdateChasingJump(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1d2, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1d2, 0, 2);
     }
 }
 
@@ -4769,13 +4771,13 @@ void Motion_UpdateChasingJumpGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1d4, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1d4, 0, 2);
     }
 }
 
@@ -4789,13 +4791,13 @@ void Motion_UpdateCrossingJumpArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1d6, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1d6, 0, 2);
     }
 }
 
@@ -4809,13 +4811,13 @@ void Motion_UpdateChargingJumpGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1d8, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1d8, 0, 2);
     }
 }
 
@@ -4828,24 +4830,24 @@ void Motion_UpdateChargingJumpGloveSideLand(void) {
 void Motion_UpdateJumpRecoverWithBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder straightens up without the ball after a running jump, with runners still moving. */
 void Motion_UpdateJumpRecoverWithoutBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder straightens up at ease after a running jump, with no play left. */
 void Motion_UpdateJumpRecoverRelaxed(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The running fielder throws himself flat through the air for the ball. */
@@ -4853,13 +4855,13 @@ void Motion_UpdateBigLeap(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1dd, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1dd, 0, 2);
     }
 }
 
@@ -4868,13 +4870,13 @@ void Motion_UpdateBigLeapRoll(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2d0) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].y > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1de, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1de, 0, 2);
     }
 }
 
@@ -4882,8 +4884,8 @@ void Motion_UpdateBigLeapRoll(void) {
 void Motion_UpdateBigLeapRise(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder drops forward to the ground for the ball. */
@@ -4891,13 +4893,13 @@ void Motion_UpdateLowDiveAhead(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1e0, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1e0, 0, 2);
     }
 }
 
@@ -4905,8 +4907,8 @@ void Motion_UpdateLowDiveAhead(void) {
 void Motion_UpdateLowDiveAheadLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder drops to the ground for a ball on the side of his glove. */
@@ -4914,13 +4916,13 @@ void Motion_UpdateLowDiveGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1e2, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1e2, 0, 2);
     }
 }
 
@@ -4928,8 +4930,8 @@ void Motion_UpdateLowDiveGloveSide(void) {
 void Motion_UpdateLowDiveGloveSideLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder drops to the ground for a ball on the side of his throwing hand. */
@@ -4937,13 +4939,13 @@ void Motion_UpdateLowDiveArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1e4, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1e4, 0, 2);
     }
 }
 
@@ -4951,8 +4953,8 @@ void Motion_UpdateLowDiveArmSide(void) {
 void Motion_UpdateLowDiveArmSideLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder running towards the outfield drops forward to the ground for the ball. */
@@ -4960,13 +4962,13 @@ void Motion_UpdateLowDiveTowardCentre(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1e6, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1e6, 0, 2);
     }
 }
 
@@ -4974,8 +4976,8 @@ void Motion_UpdateLowDiveTowardCentre(void) {
 void Motion_UpdateLowDiveTowardCentreLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder drops to the ground for a ball that is passing him towards his glove. */
@@ -4983,13 +4985,13 @@ void Motion_UpdateLowDiveAwayGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1e8, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1e8, 0, 2);
     }
 }
 
@@ -4997,8 +4999,8 @@ void Motion_UpdateLowDiveAwayGloveSide(void) {
 void Motion_UpdateLowDiveAwayGloveSideLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder drops to the ground for a ball that is passing him towards his throwing hand. */
@@ -5006,13 +5008,13 @@ void Motion_UpdateLowDiveAwayArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1ea, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1ea, 0, 2);
     }
 }
 
@@ -5020,48 +5022,48 @@ void Motion_UpdateLowDiveAwayArmSide(void) {
 void Motion_UpdateLowDiveAwayArmSideLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder gets up slowly with the ball after dropping to the ground. */
 void Motion_UpdateLowDiveSlowRiseWithBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder gets up slowly without the ball after dropping to the ground. */
 void Motion_UpdateLowDiveSlowRiseWithoutBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder gets up slowly after dropping to the ground, with no play left. */
 void Motion_UpdateLowDiveRiseRelaxed(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder gets up fast with the ball after dropping to the ground. */
 void Motion_UpdateLowDiveQuickRiseWithBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder gets up fast without the ball after dropping to the ground. */
 void Motion_UpdateLowDiveQuickRiseWithoutBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder dives forward through the air for the ball. */
@@ -5069,18 +5071,18 @@ void Motion_UpdateDiveAhead(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
-        if (*(unsigned short *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x3bc) > 0x96 && ((FieldPlay *)gField)->unk22 != 0 && ((FieldPlay *)gField)->holder == (s32)((FieldPlay *)gField)->motionFielder + 1) {
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].totalRunTime > 0x96 && ((FieldPlay *)gField)->unk22 != 0 && ((FieldPlay *)gField)->holder == (s32)((FieldPlay *)gField)->motionFielder + 1) {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 2, 0, 2);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 2, 0, 2);
         } else {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1f1, 0, 2);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1f1, 0, 2);
         }
     }
 }
@@ -5089,8 +5091,8 @@ void Motion_UpdateDiveAhead(void) {
 void Motion_UpdateDiveAheadLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder dives for a ball on the side of his glove. */
@@ -5098,13 +5100,13 @@ void Motion_UpdateDiveGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1f3, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1f3, 0, 2);
     }
 }
 
@@ -5112,8 +5114,8 @@ void Motion_UpdateDiveGloveSide(void) {
 void Motion_UpdateDiveGloveSideLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder dives for a ball on the side of his throwing hand. */
@@ -5121,13 +5123,13 @@ void Motion_UpdateDiveArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1f5, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1f5, 0, 2);
     }
 }
 
@@ -5135,8 +5137,8 @@ void Motion_UpdateDiveArmSide(void) {
 void Motion_UpdateDiveArmSideLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder running towards the outfield dives forward for the ball. */
@@ -5144,13 +5146,13 @@ void Motion_UpdateDiveTowardCentre(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1f7, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1f7, 0, 2);
     }
 }
 
@@ -5158,8 +5160,8 @@ void Motion_UpdateDiveTowardCentre(void) {
 void Motion_UpdateDiveTowardCentreLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder dives for a ball that is passing him towards his glove. */
@@ -5167,13 +5169,13 @@ void Motion_UpdateDiveAwayGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1f9, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1f9, 0, 2);
     }
 }
 
@@ -5181,8 +5183,8 @@ void Motion_UpdateDiveAwayGloveSide(void) {
 void Motion_UpdateDiveAwayGloveSideLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder dives for a ball that is passing him towards his throwing hand. */
@@ -5190,13 +5192,13 @@ void Motion_UpdateDiveAwayArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x1fb, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x1fb, 0, 2);
     }
 }
 
@@ -5204,40 +5206,40 @@ void Motion_UpdateDiveAwayArmSide(void) {
 void Motion_UpdateDiveAwayArmSideLand(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder gets up slowly with the ball after a dive. */
 void Motion_UpdateDiveSlowRiseWithBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder gets up slowly without the ball after a dive. */
 void Motion_UpdateDiveSlowRiseWithoutBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder gets up fast with the ball after a dive. */
 void Motion_UpdateDiveQuickRiseWithBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder gets up fast without the ball after a dive. */
 void Motion_UpdateDiveQuickRiseWithoutBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder at full speed slides feet first for a ball in front of him. */
@@ -5245,12 +5247,12 @@ void Motion_UpdateSlidingCatchAhead(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x201, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x201, 0, 2);
     }
 }
 
@@ -5258,8 +5260,8 @@ void Motion_UpdateSlidingCatchAhead(void) {
 void Motion_UpdateSlidingCatchAheadEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder at full speed slides feet first for a ball on the side of his glove. */
@@ -5267,12 +5269,12 @@ void Motion_UpdateSlidingCatchGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x203, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x203, 0, 2);
     }
 }
 
@@ -5280,8 +5282,8 @@ void Motion_UpdateSlidingCatchGloveSide(void) {
 void Motion_UpdateSlidingCatchGloveSideEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder at full speed slides feet first for a ball on the side of his throwing hand. */
@@ -5289,12 +5291,12 @@ void Motion_UpdateSlidingCatchArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x205, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x205, 0, 2);
     }
 }
 
@@ -5302,40 +5304,40 @@ void Motion_UpdateSlidingCatchArmSide(void) {
 void Motion_UpdateSlidingCatchArmSideEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder gets up with the ball after a sliding catch, with no play left. */
 void Motion_UpdateSlidingCatchRiseWithBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder gets up without the ball after a sliding try, with no play left. */
 void Motion_UpdateSlidingCatchRiseWithoutBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder jumps up from the slide with the ball, because runners are moving. */
 void Motion_UpdateSlidingCatchQuickRiseWithBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder jumps up from the slide without the ball, because runners are moving. */
 void Motion_UpdateSlidingCatchQuickRiseWithoutBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* At the wall, the outfielder turns round to look at the fly with his bare hand on the wall. */
@@ -5343,12 +5345,12 @@ void Motion_UpdateTurnBackAtWall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x20b, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x20b, 0, 2);
     }
 }
 
@@ -5356,249 +5358,249 @@ void Motion_UpdateTurnBackAtWall(void) {
 void Motion_UpdateWaitBackTurned(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3CC1EC(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3CC284(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3CC31C(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3CC3B4(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3CC44C(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3CC4E4(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3CC57C(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder lowers his glove for a low ball. */
 void Motion_UpdateBackTurnedReachLow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder catches a low ball. */
 void Motion_UpdateBackTurnedCatchLow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder lowers his glove to its side. */
 void Motion_UpdateBackTurnedReachLowGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder catches a low ball on the side of his glove. */
 void Motion_UpdateBackTurnedCatchLowGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder puts his glove out to its side. */
 void Motion_UpdateBackTurnedReachChestGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder catches a chest-high ball on the side of his glove. */
 void Motion_UpdateBackTurnedCatchChestGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder raises his glove to its side. */
 void Motion_UpdateBackTurnedReachHighGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder catches a high ball on the side of his glove. */
 void Motion_UpdateBackTurnedCatchHighGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder raises his glove over his head. */
 void Motion_UpdateBackTurnedReachHigh(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder catches a high ball in front of him. */
 void Motion_UpdateBackTurnedCatchHigh(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder raises his glove across to the other side. */
 void Motion_UpdateBackTurnedReachHighArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder catches a high ball on the side of his throwing hand. */
 void Motion_UpdateBackTurnedCatchHighArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder takes his glove across his chest. */
 void Motion_UpdateBackTurnedReachChestArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder catches a chest-high ball on the side of his throwing hand. */
 void Motion_UpdateBackTurnedCatchChestArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder lowers his glove across his body. */
 void Motion_UpdateBackTurnedReachLowArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder catches a low ball on the side of his throwing hand. */
 void Motion_UpdateBackTurnedCatchLowArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder puts his glove out in front of him. */
 void Motion_UpdateBackTurnedReachChest(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder catches a chest-high ball in front of him. */
 void Motion_UpdateBackTurnedCatchChest(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder hops with his glove over his head. */
 void Motion_UpdateBackTurnedHopReach(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder hops and catches a ball over his head. */
 void Motion_UpdateBackTurnedHopCatch(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder hops with his glove up on its side. */
 void Motion_UpdateBackTurnedHopReachGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder hops and catches a very high ball on the side of his glove. */
 void Motion_UpdateBackTurnedHopCatchGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder hops with his glove across to the other side. */
 void Motion_UpdateBackTurnedHopReachArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder hops and catches a very high ball on the side of his throwing hand. */
 void Motion_UpdateBackTurnedHopCatchArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Turned round at the wall, the outfielder jumps with his glove over his head. */
@@ -5606,13 +5608,13 @@ void Motion_UpdateBackTurnedJump(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x22c, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x22c, 0, 2);
     }
 }
 
@@ -5621,21 +5623,21 @@ void Motion_UpdateBackTurnedJumpLand(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
-    } else if (*(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x2d0) == 0.0f) {
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
+    } else if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].y == 0.0f) {
         if (Bases_HasRunnerInPlay() == 0) {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x233, 0, 2);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x233, 0, 2);
         } else if ((s32)((FieldPlay *)gField)->motionFielder + 1 == ((FieldPlay *)gField)->holder) {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x231, 0, 2);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x231, 0, 2);
         } else {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x232, 0, 2);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x232, 0, 2);
         }
     }
 }
@@ -5645,13 +5647,13 @@ void Motion_UpdateBackTurnedJumpGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x22e, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x22e, 0, 2);
     }
 }
 
@@ -5665,13 +5667,13 @@ void Motion_UpdateBackTurnedJumpArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x230, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x230, 0, 2);
     }
 }
 
@@ -5680,21 +5682,21 @@ void Motion_UpdateBackTurnedJumpArmSideLand(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
-    } else if (*(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x2d0) == 0.0f) {
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
+    } else if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].y == 0.0f) {
         if (Bases_HasRunnerInPlay() == 0) {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x233, 0, 2);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x233, 0, 2);
         } else if ((s32)((FieldPlay *)gField)->motionFielder + 1 == ((FieldPlay *)gField)->holder) {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x231, 0, 2);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x231, 0, 2);
         } else {
             if (Play_GetScene() == 0) return;
-            if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-            FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x232, 0, 2);
+            if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+            FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x232, 0, 2);
         }
     }
 }
@@ -5703,56 +5705,56 @@ void Motion_UpdateBackTurnedJumpArmSideLand(void) {
 void Motion_UpdateBackTurnedRiseWithBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After that jump the outfielder rises without the ball, with runners still moving. */
 void Motion_UpdateBackTurnedRiseWithoutBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After that jump the outfielder rises at ease, with no play left. */
 void Motion_UpdateBackTurnedRiseRelaxed(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder climbs a high wall and stays on it. */
 void Motion_UpdateClimbHighWall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder climbs a lower wall and ends crouched on it. */
 void Motion_UpdateClimbLowWall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder waits crouched on the lower wall. */
 void Motion_UpdateOnLowWall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder waits held on the high wall. */
 void Motion_UpdateOnHighWall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder jumps down from the lower wall to the ground. */
@@ -5760,12 +5762,12 @@ void Motion_UpdateJumpDownLowWall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x12, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x12, 0, 2);
     }
 }
 
@@ -5774,12 +5776,12 @@ void Motion_UpdateJumpDownHighWall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x12, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x12, 0, 2);
     }
 }
 
@@ -5787,48 +5789,48 @@ void Motion_UpdateJumpDownHighWall(void) {
 void Motion_UpdateLowWallReach(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* On the lower wall, the outfielder catches the ball over his head. */
 void Motion_UpdateLowWallCatch(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* On the lower wall, the outfielder reaches to the side of his glove. */
 void Motion_UpdateLowWallReachGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* On the lower wall, the outfielder catches the ball on the side of his glove. */
 void Motion_UpdateLowWallCatchGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* On the lower wall, the outfielder reaches across to the side of his throwing hand. */
 void Motion_UpdateLowWallReachArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* On the lower wall, the outfielder catches the ball on the side of his throwing hand. */
 void Motion_UpdateLowWallCatchArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder jumps up from the lower wall for the ball. */
@@ -5836,13 +5838,13 @@ void Motion_UpdateLowWallJump(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x241, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x241, 0, 2);
     }
 }
 
@@ -5854,13 +5856,13 @@ void Motion_UpdateLowWallJumpGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x243, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x243, 0, 2);
     }
 }
 
@@ -5872,13 +5874,13 @@ void Motion_UpdateLowWallJumpArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x245, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x245, 0, 2);
     }
 }
 
@@ -5890,12 +5892,12 @@ void Motion_UpdateJumpDownLowWallWithBall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x11, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x11, 0, 2);
     }
 }
 
@@ -5904,12 +5906,12 @@ void Motion_UpdateJumpDownHighWallWithBall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x11, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x11, 0, 2);
     }
 }
 
@@ -5917,32 +5919,32 @@ void Motion_UpdateJumpDownHighWallWithBall(void) {
 void Motion_UpdateWallLandingRiseWithBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After falling from the wall the outfielder rises without the ball, with runners still moving. */
 void Motion_UpdateWallLandingRiseWithoutBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After falling from the wall the outfielder rises at ease, with no play left. */
 void Motion_UpdateWallLandingRiseRelaxed(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* A great athlete runs up the wall, turns and leaps very high for the ball. */
 void Motion_UpdateGreatWallLeap(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The great athlete falls to the ground after his leap at the wall. */
@@ -5950,16 +5952,16 @@ void Motion_UpdateGreatWallLeapFall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else if ((s32)((FieldPlay *)gField)->motionFielder + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x251, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x251, 0, 2);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x252, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x252, 0, 2);
     }
 }
 
@@ -5967,8 +5969,8 @@ void Motion_UpdateGreatWallLeapFall(void) {
 void Motion_UpdateGreatWallLeapGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The great athlete falls to the ground after leaping towards his glove. */
@@ -5976,16 +5978,16 @@ void Motion_UpdateGreatWallLeapGloveSideFall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else if ((s32)((FieldPlay *)gField)->motionFielder + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x251, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x251, 0, 2);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x252, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x252, 0, 2);
     }
 }
 
@@ -5993,8 +5995,8 @@ void Motion_UpdateGreatWallLeapGloveSideFall(void) {
 void Motion_UpdateGreatWallLeapArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The great athlete falls to the ground after leaping towards his throwing hand. */
@@ -6002,16 +6004,16 @@ void Motion_UpdateGreatWallLeapArmSideFall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else if ((s32)((FieldPlay *)gField)->motionFielder + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x251, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x251, 0, 2);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x252, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x252, 0, 2);
     }
 }
 
@@ -6019,24 +6021,24 @@ void Motion_UpdateGreatWallLeapArmSideFall(void) {
 void Motion_UpdateWallLeapRiseWithBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After the leap at the wall the outfielder rises without the ball. */
 void Motion_UpdateWallLeapRiseWithoutBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder pushes off the wall, turns and leaps for the ball. */
 void Motion_UpdateWallLeap(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder falls to the ground after leaping at the wall. */
@@ -6044,16 +6046,16 @@ void Motion_UpdateWallLeapFall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else if ((s32)((FieldPlay *)gField)->motionFielder + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x251, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x251, 0, 2);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x252, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x252, 0, 2);
     }
 }
 
@@ -6061,8 +6063,8 @@ void Motion_UpdateWallLeapFall(void) {
 void Motion_UpdateWallLeapGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder falls to the ground after leaping towards his glove. */
@@ -6070,16 +6072,16 @@ void Motion_UpdateWallLeapGloveSideFall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else if ((s32)((FieldPlay *)gField)->motionFielder + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x251, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x251, 0, 2);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x252, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x252, 0, 2);
     }
 }
 
@@ -6087,8 +6089,8 @@ void Motion_UpdateWallLeapGloveSideFall(void) {
 void Motion_UpdateWallLeapArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder falls to the ground after leaping towards his throwing hand. */
@@ -6096,16 +6098,16 @@ void Motion_UpdateWallLeapArmSideFall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else if ((s32)((FieldPlay *)gField)->motionFielder + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x251, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x251, 0, 2);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x252, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x252, 0, 2);
     }
 }
 
@@ -6113,48 +6115,48 @@ void Motion_UpdateWallLeapArmSideFall(void) {
 void Motion_UpdateHighWallReach(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* On the high wall, the outfielder catches the ball in front of him. */
 void Motion_UpdateHighWallCatch(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* On the high wall, the outfielder reaches to the side of his glove. */
 void Motion_UpdateHighWallReachGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* On the high wall, the outfielder catches the ball on the side of his glove. */
 void Motion_UpdateHighWallCatchGloveSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* On the high wall, the outfielder reaches across to the side of his throwing hand. */
 void Motion_UpdateHighWallReachArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* On the high wall, the outfielder catches the ball on the side of his throwing hand. */
 void Motion_UpdateHighWallCatchArmSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder jumps up from the high wall for the ball. */
@@ -6162,13 +6164,13 @@ void Motion_UpdateHighWallJump(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x260, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x260, 0, 2);
     }
 }
 
@@ -6180,13 +6182,13 @@ void Motion_UpdateHighWallJumpGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x262, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x262, 0, 2);
     }
 }
 
@@ -6199,13 +6201,13 @@ void Motion_UpdateHighWallJumpArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
-        if (*(float *)(gField + ((FieldPlay *)gField)->motionFielder * 0x150 + 0x2dc) > 0.0f) return;
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->motionFielder].vy > 0.0f) return;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x264, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x264, 0, 2);
     }
 }
 
@@ -6216,72 +6218,72 @@ void Motion_UpdateHighWallJumpArmSideLand(void) { Motion_UpdateWallJumpLand(); }
 void Motion_UpdateWallCrash(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder crashes sideways into the wall in a jump and falls without the ball. */
 void Motion_UpdateWallCrashSide(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder crashes into the wall in a jump, falls and gets up with the ball. */
 void Motion_UpdateWallCrashWithBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder crashes sideways into the wall in a jump and gets up with the ball. */
 void Motion_UpdateWallCrashSideWithBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder crashes into the wall and, still on the ground, lifts his glove to show the ball. */
 void Motion_UpdateWallCrashShowBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder crashes sideways into the wall and lifts his glove to show the ball. */
 void Motion_UpdateWallCrashSideShowBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder throws in the air while he comes down from a jump. */
 void Motion_UpdateMidairThrowFalling(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder throws in the air while he still goes up. */
 void Motion_UpdateMidairThrowRising(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder lobs the ball back when the inning is over. */
 void Motion_UpdateCasualThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The outfielder throws with all his strength to third or home and falls forward. */
@@ -6368,13 +6370,13 @@ void Motion_UpdateKneelToThrowAhead(void) {
     void Anim_SetFrame(void *, s32, s32, f32);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x275, 0, 2);
-        Anim_SetFrame((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 2, 11.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x275, 0, 2);
+        Anim_SetFrame((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 2, 11.0f);
     }
 }
 
@@ -6384,13 +6386,13 @@ void Motion_UpdateKneelToThrowGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x276, 0, 2);
-        Anim_SetFrame((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 2, 11.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x276, 0, 2);
+        Anim_SetFrame((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 2, 11.0f);
     }
 }
 
@@ -6400,13 +6402,13 @@ void Motion_UpdateKneelToThrowArmSide(void) {
     void Anim_SetFrame(void *, s32, s32, f32);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x277, 0, 2);
-        Anim_SetFrame((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 2, 11.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x277, 0, 2);
+        Anim_SetFrame((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 2, 11.0f);
     }
 }
 
@@ -6415,12 +6417,12 @@ void Motion_UpdateFakeThrowRaise(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x27c, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x27c, 0, 2);
     }
 }
 
@@ -6428,8 +6430,8 @@ void Motion_UpdateFakeThrowRaise(void) {
 void Motion_UpdateFakeThrowHold(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder moves his arm forward faking a throw and raises it again. */
@@ -6437,20 +6439,20 @@ void Motion_UpdateFakeThrow(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x27c, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x27c, 0, 2);
     }
 }
 
 void fn_1_3D0EFC(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder really throws after having faked it. */
@@ -6462,13 +6464,13 @@ void Motion_UpdateWalkFakingThrow(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_AddMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 0);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_AddMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 0);
     }
 }
 
@@ -6478,8 +6480,8 @@ void Motion_UpdateRunFakeThrowRaise(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 0, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 0, 1.0f);
     } else {
         switch ((u8)Fielder_GetRunPace((u8)((FieldPlay *)gField)->motionFielder)) {
         case 0: v = 0x285; break;
@@ -6489,8 +6491,8 @@ void Motion_UpdateRunFakeThrowRaise(void) {
         default: v = 0x280; break;
         }
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_AddMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 0);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_AddMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 0);
     }
 }
 
@@ -6500,13 +6502,13 @@ void Motion_UpdateJogFakingThrow(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_AddMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 0);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_AddMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 0);
     }
 }
 
@@ -6516,13 +6518,13 @@ void Motion_UpdateRunFakingThrow(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_AddMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 0);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_AddMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 0);
     }
 }
 
@@ -6532,13 +6534,13 @@ void Motion_UpdateFastRunFakingThrow(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_AddMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 0);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_AddMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 0);
     }
 }
 
@@ -6548,13 +6550,13 @@ void Motion_UpdateSprintFakingThrow(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_AddMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 0);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_AddMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 0);
     }
 }
 
@@ -6563,13 +6565,13 @@ void fn_1_3D15E8(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_AddMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 0);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_AddMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 0);
     }
 }
 
@@ -6579,8 +6581,8 @@ void Motion_UpdateRunFakeThrow(void) { Motion_UpdateRunFakeThrowRaise(); }
 void fn_1_3D16E8(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The running fielder really throws after having faked it. */
@@ -6752,99 +6754,99 @@ void Motion_UpdateRunnerWalkOff(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x2c0, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x2c0, 0, 2);
     }
 }
 
 void fn_1_3D195C(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3D19F4(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x171, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x171, 0, 2);
     }
 }
 
 void fn_1_3D1AE4(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3D1B7C(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3D1C14(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3D1CAC(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3D1D44(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3D1DDC(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder run over by a runner falls on his back and ends sitting bent over. */
 void Motion_UpdateKnockedDown(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder stays on the ground, bent over, after being run over. */
 void Motion_UpdateStayDownAfterCrash(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder gets up after being run over by a runner. */
 void Motion_UpdateRiseAfterCrash(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 #pragma opt_common_subs off
@@ -6937,13 +6939,13 @@ void fn_1_3D225C(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -6954,20 +6956,20 @@ void Motion_UpdateOnDeckWait(void) {}
 void Motion_UpdatePitchFinish(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The pitcher ends his delivery facing home, ready for the ball. */
 void Motion_UpdatePitchFinishReady(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 static inline void *fn_1_3D248C_Player(int i) {
-    return ((void **)((unsigned char *)Play_GetScene() + 0xf0))[i];
+    return ((PlayScene *)Play_GetScene())->fielders[i];
 }
 
 static inline void fn_1_3D248C_Seek(unsigned char *w, int i) {
@@ -6985,16 +6987,16 @@ void Motion_UpdateWatchHitToRight(void) {
     if (((FieldPlay *)gField)->motionEnded == 0) {
         *(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x3d0) = 0.0f;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
         p = world_3D248C();
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(p + 0x3254)] == 0) return;
-        FieldModel_AddMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], *(int *)(p + 0x324c), 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[*(unsigned int *)(p + 0x3254)] == 0) return;
+        FieldModel_AddMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), *(int *)(p + 0x324c), 0, 2);
         p = world_3D248C();
-        Anim_SetFrame((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(p + 0x3254)] + 0x250, 0, 2, *(float *)(p + 0x3250));
-        FieldModel_AddMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x2e9, 1, 2);
+        Anim_SetFrame((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[*(unsigned int *)(p + 0x3254)]->model.model.anim, 0, 2, *(float *)(p + 0x3250));
+        FieldModel_AddMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x2e9, 1, 2);
         fn_1_3D248C_Seek(gField, (s32)((FieldPlay *)gField)->motionFielder);
         *(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x3d0) += 0.1f;
         if (*(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x3d0) >= 1.0f) {
@@ -7041,12 +7043,12 @@ void Motion_UpdatePitcherLowCatchBehind(void) {
     }
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -7054,24 +7056,24 @@ void Motion_UpdatePitcherLowCatchBehind(void) {
 void Motion_UpdatePitcherLowCatchEndWithBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After missing that low ball the pitcher turns back, with runners still moving. */
 void Motion_UpdatePitcherLowCatchEndWithoutBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After that low catch the pitcher turns back at ease, with no play left. */
 void Motion_UpdatePitcherLowCatchEndRelaxed(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Motion 2F7: the fielder gets ready for the catch PitcherFallingCatch. */
@@ -7088,12 +7090,12 @@ void Motion_UpdatePitcherFallingCatch(void) {
     }
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -7101,49 +7103,49 @@ void Motion_UpdatePitcherFallingCatch(void) {
 void Motion_UpdatePitcherFallRiseWithBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After falling for that ball the pitcher gets up without it, with runners still moving. */
 void Motion_UpdatePitcherFallRiseWithoutBall(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* After falling with that catch the pitcher gets up slowly, with no play left. */
 void Motion_UpdatePitcherFallRiseSlowly(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The pitcher falls to his knees after a home run that wins the game or turns the score round. */
 void Motion_UpdateHomeRunCollapse(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The pitcher bends over with his hands on his knees after a home run. */
 void Motion_UpdateHomeRunSlump(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The pitcher ducks so that the catcher's throw to second passes over him, and stays down. */
 void Motion_UpdatePitcherDuckThrow(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
-    if (!(*(float *)(gField + 0x3250) <= 16.0f)) return;
+    if (!(((FieldPlay *)gField)->motionFrame <= 16.0f)) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 void fn_1_3D2E70(void) {
@@ -7151,13 +7153,13 @@ void fn_1_3D2E70(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -7166,13 +7168,13 @@ void fn_1_3D2F6C(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -7181,13 +7183,13 @@ void fn_1_3D3068(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -7196,13 +7198,13 @@ void fn_1_3D3164(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -7211,13 +7213,13 @@ void fn_1_3D3260(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -7226,13 +7228,13 @@ void fn_1_3D335C(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -7241,13 +7243,13 @@ void fn_1_3D3458(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -7256,13 +7258,13 @@ void fn_1_3D3554(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -7271,13 +7273,13 @@ void fn_1_3D3650(void) {
     int v;
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         v = ((FieldPlay *)gField)->motion;
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], v, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), v, 0, 2);
     }
 }
 
@@ -7286,12 +7288,12 @@ void Motion_UpdateRelayCall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x309, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x309, 0, 2);
     }
 }
 
@@ -7299,8 +7301,8 @@ void Motion_UpdateRelayCall(void) {
 void Motion_UpdateRelayWait(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* Motion 30A: the fielder gets ready for the catch chest. */
@@ -7311,20 +7313,20 @@ void Motion_UpdateRelayCatch(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else if (Bases_HasRunnerInPlay() == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x316, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x316, 0, 2);
     } else if ((s32)((FieldPlay *)gField)->motionFielder + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x314, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x314, 0, 2);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x315, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x315, 0, 2);
     }
 }
 
@@ -7336,20 +7338,20 @@ void Motion_UpdateRelayHighCatch(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else if (Bases_HasRunnerInPlay() == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x316, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x316, 0, 2);
     } else if ((s32)((FieldPlay *)gField)->motionFielder + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x314, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x314, 0, 2);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x315, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x315, 0, 2);
     }
 }
 
@@ -7362,20 +7364,20 @@ void Motion_UpdateRelayLowCatch(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else if (Bases_HasRunnerInPlay() == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x316, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x316, 0, 2);
     } else if ((s32)((FieldPlay *)gField)->motionFielder + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x314, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x314, 0, 2);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x315, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x315, 0, 2);
     }
 }
 
@@ -7396,12 +7398,12 @@ void Motion_UpdateRelayTurnWithBall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x11, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x11, 0, 2);
     }
 }
 
@@ -7410,12 +7412,12 @@ void Motion_UpdateRelayTurnWithoutBall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x12, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x12, 0, 2);
     }
 }
 
@@ -7424,12 +7426,12 @@ void Motion_UpdateRelayTurnRelaxed(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     if (((FieldPlay *)gField)->motionEnded == 0) {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
     } else {
         if (Play_GetScene() == 0) return;
-        if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-        FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder], 0x13, 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+        FieldModel_StartMotion(((void *)((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]), 0x13, 0, 2);
     }
 }
 
@@ -7437,8 +7439,8 @@ void Motion_UpdateRelayTurnRelaxed(void) {
 void Motion_UpdateDoublePlayThrowEnd(void) {
     if (((FieldPlay *)gField)->motionEnded != 0) return;
     if (Play_GetScene() == 0) return;
-    if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] == 0) return;
-    Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[((FieldPlay *)gField)->motionFielder] + 0x250, 0, 0, 2, 1.0f);
+    if (((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder] == 0) return;
+    Anim_Advance((unsigned char *)&((PlayScene *)Play_GetScene())->fielders[((FieldPlay *)gField)->motionFielder]->model.model.anim, 0, 0, 2, 1.0f);
 }
 
 /* The fielder throws after having caught the ball at full stretch. */
@@ -7668,8 +7670,8 @@ s32 Fielder_IsJumpingDownWall(u32 arg0) {
         if (*(void **)((u8 *)Play_GetScene() + (arg0 - 9) * 4 + 0xE0) == 0) return 0;
         r = FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + (arg0 - 9) * 4 + 0xE0), 0, 2);
     } else {
-        if (*(void **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0) == 0) return 0;
-        r = FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0), 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[(u8)arg0] == 0) return 0;
+        r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)arg0]), 0, 2);
     }
     if (r - 0x238 <= 1 || r - 0x246 <= 1) return 1;
     return 0;
@@ -7977,8 +7979,8 @@ s32 Fielder_IsInDiveMotion(u8 n) {
         if (((S3D5338 *)Play_GetScene())->a[n - 9] == 0) return 0;
         v = ((s32 (*)())FieldModel_GetMotion)(((S3D5338 *)Play_GetScene())->a[n - 9], 0, 2);
     } else {
-        if (((S3D5338 *)Play_GetScene())->b[n] == 0) return 0;
-        v = ((s32 (*)())FieldModel_GetMotion)(((S3D5338 *)Play_GetScene())->b[n], 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[n] == 0) return 0;
+        v = ((s32 (*)())FieldModel_GetMotion)(((void *)((PlayScene *)Play_GetScene())->fielders[n]), 0, 2);
     }
     switch (v) {
     case 2:
@@ -8001,11 +8003,11 @@ s32 Runner_IsInFallMotion(u8 arg0) {
     if (arg0 >= 4) {
         return 0;
     }
-    if (((void **)((u8 *)Play_GetScene() + 0xd0))[arg0] == 0) {
+    if (((PlayScene *)Play_GetScene())->runners[arg0] == 0) {
         return 0;
     }
     {
-        u32 r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xd0))[arg0], 0, 2);
+        u32 r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[arg0]), 0, 2);
         if ((r >= 0x2b1 && r <= 0x2b3) || r == 0x2b5) {
             return 1;
         }
@@ -8021,10 +8023,10 @@ s32 Runner_IsFalling(u8 arg0) {
     if (arg0 >= 4) {
         return 0;
     }
-    if (((void **)((u8 *)Play_GetScene() + 0xd0))[arg0] == 0) {
+    if (((PlayScene *)Play_GetScene())->runners[arg0] == 0) {
         return 0;
     }
-    return FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xd0))[arg0], 0, 2) == 0x2b1;
+    return FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[arg0]), 0, 2) == 0x2b1;
 }
 
 /* Tells whether the runner is sliding home, lying after the slide or falling. */
@@ -8035,10 +8037,10 @@ s32 Runner_GetHomeSlideStage(u8 arg0) {
     if (Play_GetScene() == 0) {
         return 0;
     }
-    if (((void **)((u8 *)Play_GetScene() + 0xd0))[arg0] == 0) {
+    if (((PlayScene *)Play_GetScene())->runners[arg0] == 0) {
         return 0;
     }
-    switch (FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xd0))[arg0], 0, 2)) {
+    switch (FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[arg0]), 0, 2)) {
     case 0x2ad:
     case 0x2b6:
         return 1;
@@ -8059,8 +8061,8 @@ static inline u32 Id3D567C(u32 i) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[(u8)i] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)i]), 0, 2);
         }
     }
     return r;
@@ -8077,8 +8079,8 @@ static inline u32 Id3D5718(u32 i) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[(u8)i] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)i]), 0, 2);
         }
     }
     return r;
@@ -8096,10 +8098,10 @@ s32 Runner_IsFallingAfterTackle(u8 arg0) {
     if (Play_GetScene() == 0) {
         return 0;
     }
-    if (((void **)((u8 *)Play_GetScene() + 0xd0))[arg0] == 0) {
+    if (((PlayScene *)Play_GetScene())->runners[arg0] == 0) {
         return 0;
     }
-    return FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xd0))[arg0], 0, 2) == 0x2bd;
+    return FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[arg0]), 0, 2) == 0x2bd;
 }
 
 /* Tells whether the runner is getting up after charging the catcher. */
@@ -8110,10 +8112,10 @@ s32 Runner_IsRisingAfterTackle(u8 arg0) {
     if (Play_GetScene() == 0) {
         return 0;
     }
-    if (((void **)((u8 *)Play_GetScene() + 0xd0))[arg0] == 0) {
+    if (((PlayScene *)Play_GetScene())->runners[arg0] == 0) {
         return 0;
     }
-    return FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xd0))[arg0], 0, 2) == 0x2be;
+    return FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[arg0]), 0, 2) == 0x2be;
 }
 
 /* Tells whether the runner is sliding, falling or getting up from it. */
@@ -8124,11 +8126,11 @@ s32 Runner_IsInSlideMotion(u8 arg0) {
     if (Play_GetScene() == 0) {
         return 0;
     }
-    if (((void **)((u8 *)Play_GetScene() + 0xd0))[arg0] == 0) {
+    if (((PlayScene *)Play_GetScene())->runners[arg0] == 0) {
         return 0;
     }
     {
-        s32 r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xd0))[arg0], 0, 2);
+        s32 r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[arg0]), 0, 2);
         return (u32)(r - 0x2a7) <= 0x10;
     }
 }
@@ -8141,11 +8143,11 @@ s32 Runner_IsGoingDown(u8 arg0) {
     if (Play_GetScene() == 0) {
         return 0;
     }
-    if (((void **)((u8 *)Play_GetScene() + 0xd0))[arg0] == 0) {
+    if (((PlayScene *)Play_GetScene())->runners[arg0] == 0) {
         return 0;
     }
     {
-        u32 r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xd0))[arg0], 0, 2);
+        u32 r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[arg0]), 0, 2);
         if (r == 0x2b1 || r == 0x2ab || r == 0x2a7 || r == 0x2af || r == 0x2ad || r == 0x2b6) {
             return 1;
         }
@@ -8160,8 +8162,8 @@ inline u32 fn_1_3D5A34_GetSlotId(u8 slot) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[slot] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[slot], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[slot] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[slot]), 0, 2);
         }
     }
     return r;
@@ -8184,11 +8186,11 @@ s32 Runner_IsDustingOff(u8 arg0) {
     if (Play_GetScene() == 0) {
         return 0;
     }
-    if (((void **)((u8 *)Play_GetScene() + 0xD0))[arg0] == 0) {
+    if (((PlayScene *)Play_GetScene())->runners[arg0] == 0) {
         return 0;
     }
     {
-        u32 r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xD0))[arg0], 0, 2);
+        u32 r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[arg0]), 0, 2);
         if (r == 0x2B8 || r == 0x2B9) {
             return 1;
         }
@@ -8203,8 +8205,8 @@ inline u32 fn_1_3D5B74_GetSlotId(u8 slot) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[slot] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[slot], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[slot] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[slot]), 0, 2);
         }
     }
     return r;
@@ -8229,8 +8231,8 @@ u32 Fielder_GetMotion(u8 arg0) {
     }
     r = 0;
     if (Play_GetScene() != 0) {
-        if (((void **)((u8 *)Play_GetScene() + 0xF0))[arg0] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[arg0], 0, 2);
+        if (((PlayScene *)Play_GetScene())->fielders[arg0] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[arg0]), 0, 2);
         }
     }
     return r;
@@ -8240,8 +8242,8 @@ u32 Fielder_GetMotion(u8 arg0) {
 u32 Fielder_GetLegsMotion(u8 arg0) {
     u32 r = 0;
     if (Play_GetScene() != 0) {
-        if (((void **)((u8 *)Play_GetScene() + 0xF0))[arg0] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[arg0], 0, 1);
+        if (((PlayScene *)Play_GetScene())->fielders[arg0] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[arg0]), 0, 1);
         }
     }
     return r;
@@ -8252,17 +8254,17 @@ u32 Runner_GetMotion(u32 arg0) {
     u32 r = 0;
     if (Play_GetScene() != 0) {
         if (arg0 < 4) {
-            if (((void **)((u8 *)Play_GetScene() + 0xD0))[(u8)arg0] != 0) {
-                r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xD0))[(u8)arg0], 0, 2);
+            if (((PlayScene *)Play_GetScene())->runners[(u8)arg0] != 0) {
+                r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[(u8)arg0]), 0, 2);
             }
         } else if (arg0 == 4) {
-            if (*(void **)((u8 *)Play_GetScene() + 0xCC) != 0) {
-                r = FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + 0xCC), 0, 2);
+            if (((PlayScene *)Play_GetScene())->onDeck != 0) {
+                r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->onDeck), 0, 2);
             }
         } else if (arg0 < 7) {
             s32 i = arg0 - 5;
-            if (((void **)((u8 *)Play_GetScene() + 0xC4))[i] != 0) {
-                r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xC4))[i], 0, 2);
+            if (((PlayScene *)Play_GetScene())->coaches[i] != 0) {
+                r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->coaches[i]), 0, 2);
             }
         }
     }
@@ -8277,10 +8279,10 @@ s32 Runner_IsRisingAfterSlide(u8 arg0) {
     if (Play_GetScene() == 0) {
         return 0;
     }
-    if (((void **)((u8 *)Play_GetScene() + 0xd0))[arg0] == 0) {
+    if (((PlayScene *)Play_GetScene())->runners[arg0] == 0) {
         return 0;
     }
-    return FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xd0))[arg0], 0, 2) == 0x2aa;
+    return FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[arg0]), 0, 2) == 0x2aa;
 }
 
 /* Tells whether the runner who fell at home or was out is getting up slowly. */
@@ -8291,10 +8293,10 @@ s32 Runner_IsRisingAfterFall(u8 arg0) {
     if (Play_GetScene() == 0) {
         return 0;
     }
-    if (((void **)((u8 *)Play_GetScene() + 0xd0))[arg0] == 0) {
+    if (((PlayScene *)Play_GetScene())->runners[arg0] == 0) {
         return 0;
     }
-    return FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xd0))[arg0], 0, 2) == 0x2b4;
+    return FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[arg0]), 0, 2) == 0x2b4;
 }
 
 /* Tells whether an umpire is just standing. */
@@ -8306,10 +8308,10 @@ s32 Umpire_IsStanding(u8 arg0) {
     if (arg0 >= 4) {
         return 0;
     }
-    if (((void **)((u8 *)Play_GetScene() + 0xe0))[arg0] == 0) {
+    if (((PlayScene *)Play_GetScene())->umpires[arg0] == 0) {
         return 0;
     }
-    return FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xe0))[arg0], 0, 2) == 0x13;
+    return FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->umpires[arg0]), 0, 2) == 0x13;
 }
 
 /* Tells whether the runner is in one of the ordinary slides. */
@@ -8320,11 +8322,11 @@ s32 Runner_IsInPlainSlide(u8 arg0) {
     if (Play_GetScene() == 0) {
         return 0;
     }
-    if (((void **)((u8 *)Play_GetScene() + 0xD0))[arg0] == 0) {
+    if (((PlayScene *)Play_GetScene())->runners[arg0] == 0) {
         return 0;
     }
     {
-        u32 r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xD0))[arg0], 0, 2);
+        u32 r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->runners[arg0]), 0, 2);
         if (r == 0x2AB || r == 0x2A7) {
             return 1;
         }
@@ -8368,8 +8370,8 @@ static inline void *Get3D6198(u8 i) {
     r = 0;
     {
         if (Play_GetScene() != 0) {
-            if (((void **)((u8 *)Play_GetScene() + 0xF0))[i] != 0) {
-                r = (void *)FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[i], 0, 2);
+            if (((PlayScene *)Play_GetScene())->fielders[i] != 0) {
+                r = (void *)FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[i]), 0, 2);
             }
         }
     }
@@ -8390,8 +8392,8 @@ static inline u32 Id3D6228(u32 i) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[(u8)i] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)i]), 0, 2);
         }
     }
     return r;
@@ -8408,8 +8410,8 @@ static inline u32 Id3D62C0(u32 i) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[(u8)i] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)i]), 0, 2);
         }
     }
     return r;
@@ -8428,8 +8430,8 @@ static inline u32 Id3D635C(u32 i) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[(u8)i] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)i]), 0, 2);
         }
     }
     return r;
@@ -8445,8 +8447,8 @@ static inline u32 Id3D63F4(u32 i) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[(u8)i] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)i]), 0, 2);
         }
     }
     return r;
@@ -8464,8 +8466,8 @@ static inline u32 Id3D6490(u32 i) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[(u8)i] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[(u8)i]), 0, 2);
         }
     }
     return r;
@@ -8483,8 +8485,8 @@ inline u32 fn_1_3D652C_GetSlotId(u8 slot) {
         r = 0;
     } else {
         r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[slot] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[slot], 0, 2);
+        if (Play_GetScene() != 0 && ((PlayScene *)Play_GetScene())->fielders[slot] != 0) {
+            r = FieldModel_GetMotion(((void *)((PlayScene *)Play_GetScene())->fielders[slot]), 0, 2);
         }
     }
     return r;

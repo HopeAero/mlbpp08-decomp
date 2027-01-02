@@ -36,6 +36,8 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "game/stadium/chase_field.h"
+#include "game/match/game_state.h"
+#include "engine/scene/types.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -83,10 +85,10 @@ extern void Node3D_SetChanged(void *, s32);
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 #pragma cplusplus on
 static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
+    step = ((Node3D *)part)->position.y + step;
+    ((Node3D *)part)->position.y = step;
     if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
+        ((Node3D *)part)->position.y = limit;
         Node3D_SetChanged(part, 1);
     }
 }
@@ -412,17 +414,7 @@ extern "C" void Stadium_UpdateLoader(void *arg0) {
 }
 #pragma cplusplus reset
 
-typedef struct Ballpark {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ s32 unk38;
-    /* 003C */ void *unk3C;
-    /* 0040 */ s32 unk40;
-    /* 0044 */ s32 unk44;
-    /* 0048 */ u8 pad48[0x8];
-    /* 0050 */ u8 unk50;
-    /* 0051 */ u8 pad51[0x3];
-    /* 0054 */ s32 unk54;
-} Ballpark;
+#include "game/stadium/ballpark_data.h"
 /* Asks for a stadium by the number of its files, taking away the one before. */
 void Ballpark_RequestFile(void *arg0, s32 arg1, s32 arg2) {
     void *p;
@@ -477,7 +469,7 @@ extern "C" void Ballpark_Request(S701FB4 *p, s32 n, s32 arg2) {
     p->x40 = 1;
     p->x50 = 0;
 done:
-    if ((*(u8 **)&gGameState)[0x12] == 0) {
+    if (((GameState *)*(u8 **)&gGameState)->night == 0) {
         Ball_SetGravityScale(gStadiumGravity[p->x48][0]);
     } else {
         Ball_SetGravityScale(gStadiumGravity[p->x48][1]);
@@ -606,7 +598,7 @@ s32 Ballpark_GetHomeRunShow(void *arg0) {
 
 /* Gives the place where the next batter of a side waits. */
 void Ballpark_GetOnDeckSpot(void *arg0) {
-    Stadium_GetOnDeckSpot(*(s32 *)((u8 *)&((Ballpark *)arg0)->unk3C));
+    Stadium_GetOnDeckSpot(((s32)((Ballpark *)arg0)->unk3C));
 }
 
 /* Gives the place where the next batter of the team at bat waits. */

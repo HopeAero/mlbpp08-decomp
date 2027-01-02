@@ -1,5 +1,7 @@
 /* AcceptPrompt. Code from 0x10C97C to 0x10CC28 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -557,6 +559,17 @@ extern void *lbl_1_data_1A078[];
 extern void PitchChart_AttachTo(void *, void *);
 #pragma cplusplus on
 
+/* 0x220 bytes */
+typedef struct AcceptPrompt {
+    /* 000 */ UpdateTask task;
+    /* 038 */ f32 unk38;
+    /* 03C */ u8 pad3C[0x4];
+    /* 040 */ Pane pane;
+    /* 11C */ u8 pad11C[0x4];
+    /* 120 */ Picture picture;
+    /* 214 */ u8 pad214[0xC];
+} AcceptPrompt;
+
 #pragma cplusplus on
 /* Makes the marker that grows and shrinks over a player. */
 extern "C" void *AcceptPrompt_New(void *arg0, void *arg1) {
@@ -564,36 +577,29 @@ extern "C" void *AcceptPrompt_New(void *arg0, void *arg1) {
     f32 zero;
     if (p != 0) {
         UpdateTask_Create(p);
-        *(u8 **)p = &((u8 *)lbl_1_data_1A078)[0];
+        *(u8 * *)&((AcceptPrompt *)p)->task.vtbl = &((u8 *)lbl_1_data_1A078)[0];
         zero = 0.0f;
-        *(f32 *)(p + 0x38) = zero;
-        Pane_Create((u8 *)p + 0x40);
-        Picture_Create(p + 0x120);
+        ((AcceptPrompt *)p)->unk38 = zero;
+        Pane_Create(&((AcceptPrompt *)p)->pane);
+        Picture_Create(&((AcceptPrompt *)p)->picture);
     }
     if (p != 0) {
         PitchChart_AttachTo(p, arg1);
-        Screen_AttachNode(p + 0x40, (void *)arg0);
-        ((s32 (*)(void *, int))Pane_SetRoot)(p + 0x40, 0);
-        Screen_AttachNode(p + 0x120, (void *)(p + 0x40));
-        ((s32 (*)(void *, int))Pane_SetRoot)(p + 0x120, 0);
-        Picture_SetLinearFilter(p + 0x120, 1);
-        Picture_Load(p + 0x120, FILE_env_menu_common, 0x40076D44);
+        Screen_AttachNode(&((AcceptPrompt *)p)->pane, (void *)arg0);
+        ((s32 (*)(void *, int))Pane_SetRoot)(p + OFFSET_OF(AcceptPrompt, pane), 0);
+        Screen_AttachNode(&((AcceptPrompt *)p)->picture, (void *)(p + OFFSET_OF(AcceptPrompt, pane)));
+        ((s32 (*)(void *, int))Pane_SetRoot)(p + OFFSET_OF(AcceptPrompt, picture), 0);
+        Picture_SetLinearFilter(p + OFFSET_OF(AcceptPrompt, picture), 1);
+        Picture_Load(p + OFFSET_OF(AcceptPrompt, picture), FILE_env_menu_common, 0x40076D44);
     }
     return p;
 }
-typedef struct AcceptPrompt {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ f32 unk38;
-    /* 003C */ u8 pad3C[0x4];
-    /* 0040 */ u8 obj40[0xE0];
-    /* 0120 */ u8 obj120[0x4];
-} AcceptPrompt;
 #pragma cplusplus reset
 #pragma cplusplus reset
 void *AcceptPrompt_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy(((AcceptPrompt *)arg0)->obj120, -1);
-        Pane_Destroy(((AcceptPrompt *)arg0)->obj40, -1);
+        Picture_Destroy(&((AcceptPrompt *)arg0)->picture, -1);
+        Pane_Destroy(&((AcceptPrompt *)arg0)->pane, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -609,21 +615,21 @@ void AcceptPrompt_Update(s32 arg0) {
     if (t > (f64)3.1415927f) {
         t = 0.0;
     }
-    M2C_FIELD(arg0, f32*, 0x38) = t;
+    ((AcceptPrompt *)arg0)->unk38 = t;
     scale = 0.7f;
-    scale = 0.3f * (f32)sin(M2C_FIELD(arg0, f32*, 0x38));
+    scale = 0.3f * (f32)sin(((AcceptPrompt *)arg0)->unk38);
     scale = 0.7f + scale;
-    Pane_SetScaleX((void*)((s32)((AcceptPrompt *)arg0)->obj40), scale);
-    Pane_SetScaleY((void*)(arg0 + 0x40), scale);
+    Pane_SetScaleX((void*)((s32)(&((AcceptPrompt *)arg0)->pane)), scale);
+    Pane_SetScaleY((void*)(arg0 + OFFSET_OF(AcceptPrompt, pane)), scale);
 }
 
 s32 AcceptPrompt_SetRoot(void* arg0, s32 arg1) {
-    return Pane_SetRoot(((AcceptPrompt *)arg0)->obj40);
+    return Pane_SetRoot(&((AcceptPrompt *)arg0)->pane);
 }
 
 #pragma cplusplus on
 extern "C" void AcceptPrompt_SetVisible(void *arg0, s32 arg1) {
-    ((VObj108C00 *)(((AcceptPrompt *)arg0)->obj40))->vf10(arg1);
+    ((VObj108C00 *)(&((AcceptPrompt *)arg0)->pane))->vf10(arg1);
 }
 #pragma cplusplus reset
 
@@ -633,20 +639,20 @@ s32 AcceptPrompt_IsVisible(void* arg0) {
 
 void AcceptPrompt_SetPosXY(void *arg0_, f32 arg1, f32 arg2) {
     s32 arg0 = (s32)arg0_;
-    Pane_SetPosXY((void*)((s32)((AcceptPrompt *)arg0)->obj40));
-    Pane_AddPosXY((void*)(arg0 + 0x40), 15.0f, 15.0f);
+    Pane_SetPosXY((void*)((s32)(&((AcceptPrompt *)arg0)->pane)));
+    Pane_AddPosXY((void*)(arg0 + OFFSET_OF(AcceptPrompt, pane)), 15.0f, 15.0f);
 }
 
 extern void Pane_SetPos(void*);
 void AcceptPrompt_SetPos(void *arg0_, void *arg1) {
     s32 arg0 = (s32)arg0_;
-    Pane_SetPos((void*)((s32)((AcceptPrompt *)arg0)->obj40));
-    Pane_AddPosXY((void*)(arg0 + 0x40), 15.0f, 15.0f);
+    Pane_SetPos((void*)((s32)(&((AcceptPrompt *)arg0)->pane)));
+    Pane_AddPosXY((void*)(arg0 + OFFSET_OF(AcceptPrompt, pane)), 15.0f, 15.0f);
 }
 
 extern s32 Node_SetDrawPassTree(void*);
 s32 AcceptPrompt_SetDrawPass(void* arg0, s32 arg1) {
-    return Node_SetDrawPassTree(((AcceptPrompt *)arg0)->obj40);
+    return Node_SetDrawPassTree(&((AcceptPrompt *)arg0)->pane);
 }
 
 void *lbl_1_data_1A078[8] = {

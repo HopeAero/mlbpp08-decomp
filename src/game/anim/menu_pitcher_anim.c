@@ -6,6 +6,7 @@
 #include "game/profile/profile_match.h"
 #include "game/ui/window_box.h"
 #include "game/anim/anim.h"
+#include "game/model/model_data.h"
 #pragma dont_reuse_strings on   /* every empty name of the step tables is its own object */
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -13,7 +14,11 @@ static inline void S104C88_clear(S104C88 *q) {
         q->arr[i] = 0;
     }
 }
-typedef struct { char pad[0x38]; int arr[3]; int idx; } Fn11E7FCS;
+typedef struct { u8 pad0[0x4];
+    /* 04 */ void *unk4;
+    u8 pad8[0x14];
+    /* 1C */ void *pitchingForm;
+    u8 pad20[0x18]; int arr[3]; int idx; } Fn11E7FCS;
 typedef struct S115034 {
     u8 pad0[4];
     void *anim;
@@ -881,7 +886,7 @@ void MenuPitcherAnim_Update(StepRun11E548 *arg0) {
 /* Tells which character of the menu shows the pitching form. */
 void MenuPitcherAnim_SetModel(void *arg0, void *arg1) {
     M2C_FIELD(arg0, void **, 0xC) = arg1;
-    Anim_SetMoverControl(arg0, (s32)((u8 *)arg1 + 0x250));
+    Anim_SetMoverControl(arg0, (s32)((u8 *)&((Model *)arg1)->anim));
 }
 
 typedef struct MenuPitcherAnim {
@@ -891,7 +896,9 @@ typedef struct MenuPitcherAnim {
     /* 0018 */ u8 unk18;
     /* 0019 */ u8 pad19[0xF];
     /* 0028 */ s32 unk28;
-    /* 002C */ u8 pad2C[0xC];
+    u8 pad2C[0x4];
+    /* 30 */ u8 unk30;
+    u8 pad31[0x7];
     /* 0038 */ s32 unk38;
     /* 003C */ s32 unk3C;
     /* 0040 */ s32 unk40;
@@ -931,7 +938,7 @@ s32 MenuPitcherAnim_IsThrowingOver(u8 *arg0) {
 /* Tells whether the character of a menu is letting go of the ball at this moment. */
 s32 MenuPitcherAnim_IsReleaseFrame(u8 *arg0) {
     if (((MenuPitcherAnim *)arg0)->unk38 == 1 && ((MenuPitcherAnim *)arg0)->unk3C == 2 && ((MenuPitcherAnim *)arg0)->unk40 == 5) {
-        PitchingForm_GetNumber(*(void **)((u8 *)&((MenuPitcherAnim *)arg0)->unk10));
+        PitchingForm_GetNumber(((void *)((MenuPitcherAnim *)arg0)->unk10));
         PitchingForm_GetReleaseFrame();
         if (((s32 (*)(void *))Anim_IsOnFrame)(arg0) != 0) {
             return 1;
@@ -951,7 +958,7 @@ u8 MenuPitcherAnim_IsLoaded(u8* arg0) {
 #pragma scheduling on
 /* Tells whether the pitching form asked for now is loaded. */
 s32 MenuPitcherAnim_IsFormReady(u8 *__restrict arg0) {
-    if (arg0[0x30] != 0 && MotionFiles_IsPitchingFormReady(MotionFiles_Get(), ((MenuPitcherAnim *)arg0)->unk14) != 0) {
+    if (((MenuPitcherAnim *)arg0)->unk30 != 0 && MotionFiles_IsPitchingFormReady(MotionFiles_Get(), ((MenuPitcherAnim *)arg0)->unk14) != 0) {
         return 1;
     }
     return 0;
@@ -1372,9 +1379,9 @@ void MenuPitcherAnim_PauseSet(Unk11F47C *arg0) {
 /* Waits for the first part of the set position and starts the throw. */
 void MenuPitcherAnim_WaitSet(Fn11E7FCS *arg0) {
     s32 i;
-    if (Anim_Advance(((void **)arg0)[1], 0, 0, 2, 1.0f)) {
-        s32 a = PitchingForm_GetMotion(((void **)arg0)[7], 0x1C);
-        Anim_StartMotion(((void **)arg0)[1], PitchingForm_GetFile(((void **)arg0)[7]), a, 0, 2);
+    if (Anim_Advance(arg0->unk4, 0, 0, 2, 1.0f)) {
+        s32 a = PitchingForm_GetMotion(arg0->pitchingForm, 0x1C);
+        Anim_StartMotion(arg0->unk4, PitchingForm_GetFile(arg0->pitchingForm), a, 0, 2);
         arg0->arr[arg0->idx] += 1;
         for (i = arg0->idx + 1; i < 3; i += 1) {
             arg0->arr[i] = 0;

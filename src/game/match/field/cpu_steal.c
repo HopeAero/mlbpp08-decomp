@@ -13,9 +13,11 @@
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/roster/player_card.h"
-typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
-typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
-typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/celebration_data.h"
+typedef struct PitchRecord0 { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord0;
+typedef struct PitchLog0 { PitchRecord0 rec[300]; s32 count; } PitchLog0;
+typedef struct PitchView { u8 pad[0x4FE0]; PitchLog0 log[2]; } PitchView;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
 
@@ -23,8 +25,8 @@ typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     return a && b;
 }
 
@@ -57,7 +59,7 @@ struct BatVec { f32 x, y, z, w; } __attribute__((aligned(16)));
 typedef struct BatVec BatVec;
 typedef struct { f32 x, y, z, w; } Vec16 __attribute__((aligned(16)));
 typedef struct { u8 pad0[0x30]; BatVec stick[5]; u8 pad80[0xF0]; } TeamInput;
-typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 x4C, x4E, x50, x52, x54; } SwingStats;
+typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 x4C, x4E, x50, x52, x54; } SwingStats0;
 typedef struct { u8 x0; u8 pad1[0x17]; } BaseRunner;
 typedef struct {
     u8 pad0[0x37568];
@@ -194,7 +196,7 @@ typedef struct {
     u8 x37CD0;
     u8 x37CD1;
     u8 pad37CD2[0x7F2];
-    SwingStats x384C4[2];
+    SwingStats0 x384C4[2];
 } PlayState;
 typedef struct {
     u8 x0;
@@ -246,11 +248,11 @@ typedef struct {
     u8* x19FA0;
     u8 pad19FA4[0x8];
     s32 x19FAC;
-} GameState;
+} MatchView0;
 #define playState (*(PlayState **)gAtBat)
 /* The part of the play state the pitch aim uses: cursor, frames left and spread. */
 #define pitchAim (*(PitchAim **)gAtBat)
-#define gameState (*(GameState **)&((u8 *)gMatch))
+#define gameState (*(MatchView0 **)&((u8 *)gMatch))
 
 /* Cursor steps for the eight directions of the stick: normal swing and full swing. */
 
@@ -269,11 +271,11 @@ static inline s32 bat_input(void) {
     s32 r;
     if (gameState->x6C7 != 0) {
         r = 1;
-    } else if (playState->x377AC == 1) {
+    } else if (((AtBatState *)playState)->batterInput == 1) {
         r = 2;
     } else {
         r = 1;
-        if (playState->x377AC == 2) {
+        if (((AtBatState *)playState)->batterInput == 2) {
             r = 3;
         }
     }
@@ -306,9 +308,9 @@ static inline s32 bat_input(void) {
 /* Ready stance while the pitch is on its way: swing, show bunt or keep moving the cursor. */
 
 static inline s32 count_foul(void) {
-    playState->x3767A = 2;
-    playState->x37714 = 0;
-    playState->x376B3 = 0;
+    ((AtBatState *)playState)->swingMarks = 2;
+    ((AtBatState *)playState)->zone = 0;
+    ((AtBatState *)playState)->cursorColor = 0;
     Sound_PlayForBatter(0x2002);
     gameState->x1A++;
     return 1;
@@ -394,7 +396,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (gMatch->teams[1])[0x885] = 1;
+        ((MatchTeam *)gMatch->teams[1])->newPitcher = 1;
     }
 }
 
@@ -469,7 +471,7 @@ static inline BOOL throwsStrike(s32 speed) {
 
 #pragma dont_inline reset
 
-static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
+static inline u8 Get3756D(void) { return ((AtBatState *)gAtBat[0])->timer; }
 
 #pragma optimize_for_size on
 
@@ -531,14 +533,14 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
     if (gMatch->strikes == 2 && gMatch->balls == 3 && gMatch->outs == 2) {
-        if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
-            *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
+        if (((AtBatState *)((s32 *)gAtBat)[0])->runner[0] == 1) {
+            ((AtBatState *)((s32 *)gAtBat)[0])->runner[0] = 2;
             Runner_OrderSteal(1);
-            if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37771) == 1) {
-                *(u8 *)(((s32 *)gAtBat)[0] + 0x37771) = 2;
+            if (((AtBatState *)((s32 *)gAtBat)[0])->runner[1] == 1) {
+                ((AtBatState *)((s32 *)gAtBat)[0])->runner[1] = 2;
                 Runner_OrderSteal(2);
-                if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37772) == 1) {
-                    *(u8 *)(((s32 *)gAtBat)[0] + 0x37772) = 2;
+                if (((AtBatState *)((s32 *)gAtBat)[0])->runner[2] == 1) {
+                    ((AtBatState *)((s32 *)gAtBat)[0])->runner[2] = 2;
                     Runner_OrderSteal(3);
                 }
             }
@@ -575,110 +577,110 @@ u8 CpuRun_DecideSteal(void) {
     s32 b;
     f32 f;
 
-    if (G[0x6C7]) {
-        P[0x37996] = G[0x6D0];
-    } else if (G[0x6CD]) {
-        P[0x37996] = G[0x6D2];
+    if (((MatchState *)G)->cpuBats) {
+        ((AtBatState *)P)->stealLevel = ((MatchState *)G)->batLevel;
+    } else if (((MatchState *)G)->cpuRuns) {
+        ((AtBatState *)P)->stealLevel = ((MatchState *)G)->runLevel;
     } else {
-        P[0x37996] = 1;
+        ((AtBatState *)P)->stealLevel = 1;
     }
     n = Match_GetBattingDeficit();
-    if (G[0x1A] == 2 && G[0x1B] == 3 && G[0x1C] == 2) {
+    if (((MatchState *)G)->strikes == 2 && ((MatchState *)G)->balls == 3 && ((MatchState *)G)->outs == 2) {
         return 0;
     }
-    if (P[0x37771]) {
-        s = *(u8 **)(G + 0x19F70);
-        if (P[0x375D7] || P[0x37857]) {
+    if (((AtBatState *)P)->runner[1]) {
+        s = ((MatchState *)G)->runner[2].who;
+        if (((AtBatState *)P)->intentionalWalk || ((AtBatState *)P)->pitchOut) {
             return 0;
         }
-        if (s[0x74] < 0xB) {
+        if (((Player *)s)->runSpeed < 0xB) {
             return 0;
         }
-        if (s[0x74] < 0xC && s[0x62] == 1) {
+        if (((Player *)s)->runSpeed < 0xC && ((Player *)s)->mainPosition == 1) {
             return 0;
         }
-        if (P[0x3795F] && G[0x6C7]) {
+        if (((AtBatState *)P)->batPlan.buntSign && ((MatchState *)G)->cpuBats) {
             return 0;
         }
-        if (G[0x1A] == 0 && G[0x1B] == 3 && Rand_Range(2)) {
+        if (((MatchState *)G)->strikes == 0 && ((MatchState *)G)->balls == 3 && Rand_Range(2)) {
             return 0;
         }
         if (n < -3) {
             return 0;
         }
-        if (P[0x37771] == 1 && !P[0x37772] && G[0] < 6) {
-            if (n == -2 || (n < -2 && G[0x1C] != 2)) {
-                if (G[0x6CD] == 2) {
+        if (((AtBatState *)P)->runner[1] == 1 && !((AtBatState *)P)->runner[2] && ((MatchState *)G)->inning < 6) {
+            if (n == -2 || (n < -2 && ((MatchState *)G)->outs != 2)) {
+                if (((MatchState *)G)->cpuRuns == 2) {
                     return 0;
                 }
-                if (s[0x74] > 0xD && !Rand_Range(0x1C2)) {
-                    P[0x37771] = 2;
+                if (((Player *)s)->runSpeed > 0xD && !Rand_Range(0x1C2)) {
+                    ((AtBatState *)P)->runner[1] = 2;
                     Runner_OrderSteal(2);
-                    if (P[0x37770] == 1) {
-                        P[0x37770] = 2;
+                    if (((AtBatState *)P)->runner[0] == 1) {
+                        ((AtBatState *)P)->runner[0] = 2;
                         Runner_OrderSteal(1);
                     }
                     return 1;
                 }
-                if (s[0x74] > 7 && !Rand_Range(0x258) && P[0x37996] >= 2) {
-                    P[0x37771] = 2;
+                if (((Player *)s)->runSpeed > 7 && !Rand_Range(0x258) && ((AtBatState *)P)->stealLevel >= 2) {
+                    ((AtBatState *)P)->runner[1] = 2;
                     Runner_OrderSteal(2);
-                    P[0x3777D] = 1;
-                    if (P[0x37770] == 1) {
-                        P[0x37770] = 2;
+                    ((AtBatState *)P)->bigLead[1] = 1;
+                    if (((AtBatState *)P)->runner[0] == 1) {
+                        ((AtBatState *)P)->runner[0] = 2;
                         Runner_OrderSteal(1);
                     }
                     return 2;
                 }
             }
         }
-    } else if (P[0x37770]) {
-        s29 = *(u8 **)(G + 0x19F58);
-        s28 = *(u8 **)(G + 0x19FA0);
-        s27 = *(u8 **)(G + 0x19FB8);
-        if (P[0x375D7] || P[0x37857]) {
+    } else if (((AtBatState *)P)->runner[0]) {
+        s29 = ((MatchState *)G)->runner[1].who;
+        s28 = ((MatchState *)G)->fielder[0].who;
+        s27 = ((MatchState *)G)->fielder[1].who;
+        if (((AtBatState *)P)->intentionalWalk || ((AtBatState *)P)->pitchOut) {
             return 0;
         }
-        if (s29[0x74] < 5) {
+        if (((Player *)s29)->runSpeed < 5) {
             return 0;
         }
-        if (s29[0x62] == 1 && s29[0x74] < 0xA) {
+        if (((Player *)s29)->mainPosition == 1 && ((Player *)s29)->runSpeed < 0xA) {
             return 0;
         }
-        if (P[0x3795F] && G[0x6C7]) {
+        if (((AtBatState *)P)->batPlan.buntSign && ((MatchState *)G)->cpuBats) {
             return 0;
         }
-        if (G[0x1A] == 0 && G[0x1B] == 3 && Rand_Range(2)) {
+        if (((MatchState *)G)->strikes == 0 && ((MatchState *)G)->balls == 3 && Rand_Range(2)) {
             return 0;
         }
-        if (n < -4 && G[0] >= 7) {
+        if (n < -4 && ((MatchState *)G)->inning >= 7) {
             return 0;
         }
-        if (G[0x6CD] == 2 && !P[0x37772]) {
+        if (((MatchState *)G)->cpuRuns == 2 && !((AtBatState *)P)->runner[2]) {
             return 0;
         }
         {
         s32 half;
-        v = s29[0x74];
+        v = ((Player *)s29)->runSpeed;
         half = v * 4 / 2;
         a = half + Rand_Range(half);
         half = (0xF - v) * 4 / 2;
         b = half + Rand_Range(half);
         }
-        a += gStealBySpeed[s29[0x74]];
-        a += (s8)Traits_GetStealing(s29 + 0x7C) * 6;
+        a += gStealBySpeed[((Player *)s29)->runSpeed];
+        a += (s8)Traits_GetStealing((u8 *)((Player *)s29)->traits) * 6;
         a += -((s8)Traits_GetBuntTactic(s29 + 0x7C) * 2);
         a += (s8)Traits_GetStealTactic(s29 + 0x7C) * 8;
         a += (s8)Traits_HasAggressiveRunning(s29 + 0x7C);
-        a += -((s8)Traits_GetQuickRelease(s28 + 0x7C) * 2);
-        f = *(f32 *)(P + 0x376F0);
+        a += -((s8)Traits_GetQuickRelease((u8 *)((Player *)s28)->traits) * 2);
+        f = ((AtBatState *)P)->topSpeed;
         if (f < 144.0f) {
             a++;
         } else if (f > 150.0f) {
             a--;
         }
-        a += gStealByCatcherArm[s27[0x75]];
-        a += gStealByCatcherFielding[s27[0x76]];
+        a += gStealByCatcherArm[((Player *)s27)->armStrength];
+        a += gStealByCatcherFielding[((Player *)s27)->fielding];
         if ((*(u8 **)(G + 0x19EF0))[0x88C] == 1) {
             a += 3;
         } else if ((*(u8 **)(G + 0x19EF0))[0x88C] == 2) {
@@ -689,27 +691,27 @@ u8 CpuRun_DecideSteal(void) {
         b += (s8)Traits_GetStealTactic(s29 + 0x7C) * 8;
         b += (s8)Traits_HasAggressiveRunning(s29 + 0x7C) * 4;
         b += -((s8)Traits_GetQuickRelease(s28 + 0x7C) * 2);
-        f = *(f32 *)(P + 0x376F0);
+        f = ((AtBatState *)P)->topSpeed;
         if (f < 144.0f) {
             b++;
         } else if (f > 150.0f) {
             b--;
         }
-        b += lbl_1_rodata_47930[s27[0x75]];
-        b += lbl_1_rodata_47940[s27[0x76]];
-        if (P[0x37772] == 1 && n == 0 && G[0] > 5 && a < 0x32) {
+        b += lbl_1_rodata_47930[((Player *)s27)->armStrength];
+        b += lbl_1_rodata_47940[((Player *)s27)->fielding];
+        if (((AtBatState *)P)->runner[2] == 1 && n == 0 && ((MatchState *)G)->inning > 5 && a < 0x32) {
             return 0;
         }
-        if (P[0x37770] == 1 && !P[0x37771] && n < 5) {
+        if (((AtBatState *)P)->runner[0] == 1 && !((AtBatState *)P)->runner[1] && n < 5) {
             if (Rand_Range(0x226) < a) {
-                P[0x37770] = 2;
+                ((AtBatState *)P)->runner[0] = 2;
                 Runner_OrderSteal(1);
                 return 1;
             }
-            if ((s8)Traits_GetStealTactic(*(u8 **)(G + 0x19F58) + 0x7C) >= 0 && P[0x37996] >= 2 && Rand_Range(0x384) < b) {
-                P[0x37770] = 2;
+            if ((s8)Traits_GetStealTactic((u8 *)((Player *)((MatchState *)G)->runner[1].who)->traits) >= 0 && ((AtBatState *)P)->stealLevel >= 2 && Rand_Range(0x384) < b) {
+                ((AtBatState *)P)->runner[0] = 2;
                 Runner_OrderSteal(1);
-                P[0x3777C] = 1;
+                ((AtBatState *)P)->bigLead[0] = 1;
                 return 2;
             }
         }
@@ -725,47 +727,47 @@ void CpuRun_AbandonSteal(void) {
     u8 kind;
     u8 *q;
 
-    if (*(s16 *)(P + 0x375CC) < 6 || (u8)Pitcher_GetPickoffFrames() < *(s16 *)(P + 0x375CC)) {
+    if (((AtBatState *)P)->pickoffTimer < 6 || (u8)Pitcher_GetPickoffFrames() < ((AtBatState *)P)->pickoffTimer) {
         return;
     }
-    kind = P[0x37584];
+    kind = ((AtBatState *)P)->mode;
     flag = 0;
     n = 0;
     if (kind == 1) {
         q = gMatch->runner[1].who;
-        n = lbl_1_rodata_47958[q[0x74]];
-        n -= (s8)Traits_HasAggressiveRunning(q + 0x7C) * 4;
-        flag = P[0x37BB6] > 4;
+        n = lbl_1_rodata_47958[((Player *)q)->runSpeed];
+        n -= (s8)Traits_HasAggressiveRunning((u8 *)((Player *)q)->traits) * 4;
+        flag = ((AtBatState *)P)->man[0].unk26 > 4;
     } else if (kind == 2) {
         q = gMatch->runner[2].who;
-        n = lbl_1_rodata_47958[q[0x74]];
-        n -= (s8)Traits_HasAggressiveRunning(q + 0x7C) * 4;
-        flag = P[0x37BDE] > 4;
+        n = lbl_1_rodata_47958[((Player *)q)->runSpeed];
+        n -= (s8)Traits_HasAggressiveRunning((u8 *)((Player *)q)->traits) * 4;
+        flag = ((AtBatState *)P)->man[1].unk26 > 4;
     } else if (kind == 3) {
         q = gMatch->runner[3].who;
-        n = lbl_1_rodata_47958[q[0x74]];
-        n -= (s8)Traits_HasAggressiveRunning(q + 0x7C) * 4;
-        flag = P[0x37C06] > 4;
+        n = lbl_1_rodata_47958[((Player *)q)->runSpeed];
+        n -= (s8)Traits_HasAggressiveRunning((u8 *)((Player *)q)->traits) * 4;
+        flag = ((AtBatState *)P)->man[2].unk26 > 4;
     }
-    if (P[0x37996] > 1) {
-        n += n * (P[0x37996] - 1) / 2;
+    if (((AtBatState *)P)->stealLevel > 1) {
+        n += n * (((AtBatState *)P)->stealLevel - 1) / 2;
     }
     if (!flag) {
         flag = Rand_Range(100) < n;
     }
     if (flag) {
-        if (P[0x37770]) {
-            P[0x37770] = 1;
+        if (((AtBatState *)P)->runner[0]) {
+            ((AtBatState *)P)->runner[0] = 1;
         }
-        if (P[0x37771]) {
-            P[0x37771] = 1;
+        if (((AtBatState *)P)->runner[1]) {
+            ((AtBatState *)P)->runner[1] = 1;
         }
-        if (P[0x37772]) {
-            P[0x37772] = 1;
+        if (((AtBatState *)P)->runner[2]) {
+            ((AtBatState *)P)->runner[2] = 1;
         }
-        P[0x3777C] = 0;
-        P[0x3777D] = 0;
-        P[0x3777E] = 0;
+        ((AtBatState *)P)->bigLead[0] = 0;
+        ((AtBatState *)P)->bigLead[1] = 0;
+        ((AtBatState *)P)->bigLead[2] = 0;
     }
 }
 #undef P
@@ -775,16 +777,16 @@ void CpuRun_AbandonSteal(void) {
 
 /* Sends every runner on base with the pitch, for the hit and run. */
 void Bases_SendAllRunners(void) {
-    if (((u8 *)gAtBat[0])[0x37770] != 0) {
-        ((u8 *)gAtBat[0])[0x37770] = 2;
+    if (((AtBatState *)gAtBat[0])->runner[0] != 0) {
+        ((AtBatState *)gAtBat[0])->runner[0] = 2;
         Runner_OrderSteal(1);
     }
-    if (((u8 *)gAtBat[0])[0x37771] != 0) {
-        ((u8 *)gAtBat[0])[0x37771] = 2;
+    if (((AtBatState *)gAtBat[0])->runner[1] != 0) {
+        ((AtBatState *)gAtBat[0])->runner[1] = 2;
         Runner_OrderSteal(2);
     }
-    if (((u8 *)gAtBat[0])[0x37772] != 0) {
-        ((u8 *)gAtBat[0])[0x37772] = 2;
+    if (((AtBatState *)gAtBat[0])->runner[2] != 0) {
+        ((AtBatState *)gAtBat[0])->runner[2] = 2;
         Runner_OrderSteal(3);
     }
 }

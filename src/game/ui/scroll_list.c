@@ -1,5 +1,9 @@
 /* TabbedScrollList, ScrollList and ScrollNodeListIter. Code from 0x54501C to 0x545BF4 of ovl_main. */
 #include "common.h"
+#include "game/ui/scroll_list_data.h"
+#include "game/ui/scroll_node_list_data.h"
+#include "game/ui/scroll_range_list_data.h"
+#include "game/ui/scroll_range_list_iter_data.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "game/screen.h"
@@ -180,9 +184,9 @@ extern "C" s32 TabbedScrollList_IsHeaderActive(TabbedScrollList *);
 void TabbedScrollList_UpdateHeaderPos(TabbedScrollList *self) {
     u8 b[0x10] __attribute__((aligned(16)));
     u8 a[0x10] __attribute__((aligned(16)));
-    Vec_Scale2(a, (u8 *)self + 0x8C0, (f32)TabbedScrollList_GetHeaderIndex(self));
-    Vec_Add(b, (u8 *)self + 0x8D0, a);
-    Pane_SetPos(self->unk94C, b);
+    Vec_Scale2(a, self->obj8C0, (f32)TabbedScrollList_GetHeaderIndex(self));
+    Vec_Add(b, self->obj8D0, a);
+    Pane_SetPos(self->hasHeader, b);
 }
 #pragma dont_inline reset
 
@@ -190,27 +194,27 @@ void TabbedScrollList_UpdateHeaderPos(TabbedScrollList *self) {
 
 /* Selects a specific tab and moves the tab bar cursor to it. */
 void TabbedScrollList_SetHeaderIndex(void *arg0, s32 arg1) {
-    ((void (*)(void *))ListCursor_SetIndex)((u8 *)arg0 + 0x8E0);
+    ((void (*)(void *))ListCursor_SetIndex)(&((TabbedScrollList *)arg0)->cursor);
     TabbedScrollList_UpdateHeaderPos(arg0);
 }
 
 /* Gets the index of the currently selected tab. */
 int TabbedScrollList_GetHeaderIndex(void *arg0) {
-    return ListCursor_GetIndex((u8 *)arg0 + 0x8E0);
+    return ListCursor_GetIndex(&((TabbedScrollList *)arg0)->cursor);
 }
 
 #pragma cplusplus on
 /* Shows or hides the tab bar cursor and toggles its blinking. */
 extern "C" void TabbedScrollList_SetHeaderActive(TabbedScrollList *self, s32 arg1) {
-    (*(Unk546C10 **)((u8 *)self + 0x94C))->vf10();
-    ((void (*)(void *, s32))CursorFrame_SetStill)(self->unk94C, arg1 == 0);
+    (((Unk546C10 *)self->hasHeader))->vf10();
+    ((void (*)(void *, s32))CursorFrame_SetStill)(self->hasHeader, arg1 == 0);
 }
 #pragma cplusplus reset
 
 #pragma dont_inline on
 /* Enables or disables input for both the tab bar and its scrolling list. */
 void TabbedScrollList_SetEnabled(void *arg0, s32 arg1) {
-    *((u8 *)arg0 + 0x953) = arg1;
+    ((TabbedScrollList *)arg0)->unk953 = arg1;
     ScrollListBase_SetActive(arg0);
     TabbedScrollList_SetHeaderActive(arg0, arg1);
 }
@@ -220,7 +224,7 @@ s32 TabbedScrollList_IsHeaderActive(TabbedScrollList *self) {
     if (TabbedScrollList_HasHeader(self) == 0) {
         return 0;
     }
-    if (Node_IsVisible(self->unk94C) == 0 || CursorFrame_IsBlinking(self->unk94C) == 0) {
+    if (Node_IsVisible(self->hasHeader) == 0 || CursorFrame_IsBlinking(self->hasHeader) == 0) {
         return 0;
     }
     return 1;
@@ -238,7 +242,7 @@ void fn_1_5451E8(void *arg0) {
 
 /* Checks whether this scrolling list has a tab bar attached. */
 s32 TabbedScrollList_HasHeader(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x94C) != 0;
+    return ((TabbedScrollList *)arg0)->hasHeader != 0;
 }
 
 /* Reports what just happened in the tabbed list, such as moving tabs or changing focus. */
@@ -308,7 +312,7 @@ extern "C" void *ScrollList_New(void *arg0, int arg1, void *arg2) {
 /* Cleans up a scrolling list and its visible-row index buffer. */
 void *ScrollList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        fn_1_D8C2C((u8 *)arg0 + 0x664, -1);
+        fn_1_D8C2C(&((ScrollList *)arg0)->scrollRanges, -1);
         ScrollListBase_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -327,12 +331,12 @@ void *ScrollList_Create(void *arg0) {
     Bits_1_8AC *bits;
     ScrollListBase_Create(arg0);
     M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_146548);
-    ScrollRangeList_Init((u8 *)arg0 + 0x664);
-    M2C_FIELD(arg0, s32 *, 0x884) = 0;
-    Math_ClearVec4((u8 *)arg0 + 0x890);
-    M2C_FIELD(arg0, s32 *, 0x8A4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x8A8) = 0;
-    bits = (Bits_1_8AC *)((u8 *)arg0 + 0x8AC);
+    ScrollRangeList_Init(&((ScrollList *)arg0)->scrollRanges);
+    ((ScrollList *)arg0)->unk884 = 0;
+    Math_ClearVec4(&((ScrollList *)arg0)->unk890);
+    ((ScrollList *)arg0)->visibleSlot = 0;
+    ((ScrollList *)arg0)->unk8A8 = 0;
+    bits = (Bits_1_8AC *)&((ScrollList *)arg0)->unk8AC;
     bits->a80 = 1;
     bits->a40 = 0;
     bits->a20 = 0;
@@ -394,11 +398,11 @@ extern "C" s32 ScrollListBase_GetVisibleLines(void *);
 /* Prepares a list that scrolls: its rows, columns and place on the screen. */
 extern "C" void ScrollList_Init(void *arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 arg6) {
     ScrollListBase_Init((u8 *)arg0, arg2, arg4);
-    M2C_FIELD(arg0, s32 *, 0x884) = arg1;
-    Math_CopyVec4_F118((u8 *)arg0 + 0x890, arg3);
+    *(s32 *)&((ScrollList *)arg0)->unk884 = arg1;
+    Math_CopyVec4_F118(&((ScrollList *)arg0)->unk890, arg3);
     ScrollListBase_SetPerLine(arg0, arg6);
-    ScrollList_SetCount((u8 *)arg0, arg5, ListCursor_GetPerLine((u8 *)arg0 + 0x38));
-    M2C_FIELD(arg0, s32 *, 0x8A0) = ScrollListBase_GetVisibleLines(arg0) - 2;
+    ScrollList_SetCount((u8 *)arg0, arg5, ListCursor_GetPerLine(&((ScrollList *)arg0)->base.cursor));
+    ((ScrollList *)arg0)->unk8A0 = ScrollListBase_GetVisibleLines(arg0) - 2;
     ((VtObj_1_5455C0 *)arg0)->vf24(0);
     ScrollList_ResetToTop(arg0, 0);
 }
@@ -410,15 +414,15 @@ extern "C" void fn_1_54566C(void *arg0) {
 
 /* Clamps the top row of a scrolling list and syncs its scroll bar thumb. */
 extern "C" void ScrollList_UpdateScrollBar(void *arg0) {
-    if (*(void **)((u8 *)arg0 + 0xA8) != 0) {
+    if (((ScrollList *)arg0)->base.scrollBar != 0) {
         if (ScrollList_NeedsScroll(arg0) == 0) {
-            ScrollBar_SetPosition(*(void **)((u8 *)arg0 + 0xA8), 0, 1);
+            ScrollBar_SetPosition(((ScrollList *)arg0)->base.scrollBar, 0, 1);
         } else {
             s32 n = ScrollListBase_GetMaxTopLine(arg0);
-            if (*(s32 *)((u8 *)arg0 + 0x1E0) > n) {
-                *(s32 *)((u8 *)arg0 + 0x1E0) = n;
+            if ((s32)((ScrollList *)arg0)->base.unk1E0 > n) {
+                *(s32 *)&((ScrollList *)arg0)->base.unk1E0 = n;
             }
-            ScrollBar_SetPosition(*(void **)((u8 *)arg0 + 0xA8), *(s32 *)((u8 *)arg0 + 0x1E0) + ScrollListBase_GetVisibleLines(arg0) - 1, 0);
+            ScrollBar_SetPosition(((ScrollList *)arg0)->base.scrollBar, (s32)((ScrollList *)arg0)->base.unk1E0 + ScrollListBase_GetVisibleLines(arg0) - 1, 0);
         }
     }
 }
@@ -433,13 +437,13 @@ extern "C" void ScrollList_UpdateVisibleNodes(void *arg0, s32 arg1) {
     s32 end2[2];
     s32 a = ScrollListBase_GetVisibleItems((u8 *)arg0);
     s32 b = (s32)ScrollListBase_GetPerLine(arg0);
-    s32 start = *(s32 *)((u8 *)arg0 + 0x1E0);
+    s32 start = (s32)((ScrollList *)arg0)->base.unk1E0;
     if (start > 0) {
-        start = b * (*(s32 *)((u8 *)arg0 + 0x1E0) - (s32)ScrollListBase_GetExtraRows(arg0));
+        start = b * ((s32)((ScrollList *)arg0)->base.unk1E0 - (s32)ScrollListBase_GetExtraRows(arg0));
     }
     s32 n = ScrollListBase_GetCount(arg0);
     s32 c = (s32)ScrollListBase_GetExtraRows(arg0);
-    s32 m = b * (*(s32 *)((u8 *)arg0 + 0x1E0) + (c + a));
+    s32 m = b * ((s32)((ScrollList *)arg0)->base.unk1E0 + (c + a));
     if (m < n) {
         n = m;
     }
@@ -467,12 +471,17 @@ int ScrollNodeListIter_NotEqual(void *arg0, void *arg1) {
     return !ScrollNodeListIter_Equal(arg0, arg1);
 }
 
+typedef struct ScrollNodeListIter {
+    /* 00 */ void *unk0;
+    /* 04 */ void *unk4;
+} ScrollNodeListIter;
+
 /* Checks whether two row-node iterators point to the same position. */
 int ScrollNodeListIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = (u32)((ScrollNodeListIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
-        *(u32 *)arg0 == *(u32 *)arg1) {
+        (u32)((ScrollNodeListIter *)arg0)->unk0 == *(u32 *)arg1) {
         result = 1;
     }
     return result;
@@ -486,8 +495,8 @@ void ScrollNodeList_Begin(void *arg0, s32 arg1) {
 
 /* Initializes a row-node iterator with an index and list pointer. */
 void ScrollNodeListIter_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((ScrollNodeList *)arg0)->vtbl = arg1;
+    *(s32 *)&((ScrollNodeList *)arg0)->size = arg2;
 }
 
 extern void *ScrollNodeList_GetSlot(void *, void *);
@@ -495,14 +504,14 @@ void *ScrollNodeListIter_Deref();
 /* Gets the row node at a row-node iterator's current position. */
 void *ScrollNodeListIter_Deref(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((ScrollNodeListIter *)arg0)->unk4;
+    register void *value = ((ScrollNodeListIter *)base)->unk0;
     return ScrollNodeList_GetSlot(field, value);
 }
 
 /* Advances a row-node iterator to the next row node. */
 void ScrollNodeListIter_Next(s32 *arg0) {
-    *arg0 += 1;
+    *(s32 *)&((ScrollNodeListIter *)arg0)->unk0 += 1;
 }
 
 /* Creates an iterator pointing past the last row node of a scrolling list. */
@@ -556,8 +565,8 @@ void ScrollRangeList_Begin(void *arg0, s32 arg1) {
 
 /* Initializes a visible-row range iterator with an index and list pointer. */
 void ScrollRangeListIter_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    *(s32 *)&((ScrollRangeList *)arg0)->vtbl = arg1;
+    *(s32 *)&((ScrollRangeList *)arg0)->size = arg2;
 }
 
 #pragma dont_inline on
@@ -579,10 +588,10 @@ int ScrollRangeListIter_NotEqual(void *arg0, void *arg1) {
 
 /* Checks whether two visible-row range iterators are at the same position. */
 int ScrollRangeListIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = (u32)((ScrollRangeListIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
-        *(u32 *)arg0 == *(u32 *)arg1) {
+        (u32)((ScrollRangeListIter *)arg0)->unk0 == *(u32 *)arg1) {
         result = 1;
     }
     return result;
@@ -593,8 +602,8 @@ void *ScrollRangeListIter_Deref();
 /* Gets the item-and-slot index pair at a range iterator's position. */
 void *ScrollRangeListIter_Deref(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((ScrollRangeListIter *)arg0)->unk4;
+    register void *value = ((ScrollRangeListIter *)base)->unk0;
     return ScrollRangeList_GetAt(field, value);
 }
 
@@ -612,7 +621,7 @@ void *ScrollNodeList_GetAt(void *arg0, void *arg1) {
 
 /* Advances a visible-row range iterator to the next entry. */
 void ScrollRangeListIter_Next(s32 *arg0) {
-    *arg0 += 1;
+    *(s32 *)&((ScrollRangeListIter *)arg0)->unk0 += 1;
 }
 
 #pragma dont_inline on

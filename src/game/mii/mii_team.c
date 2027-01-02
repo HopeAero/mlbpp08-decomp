@@ -1,5 +1,7 @@
 /* MiiTeam. Code from 0xDD218 to 0xE0D88 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/mii/mii_team_data.h"
 #include "game/types.h"
 #include "game/mii/types.h"
 #include "engine/system/task.h"
@@ -454,54 +456,59 @@ static inline u32 DD6A8_Pick(const u8 *data, s32 length, u32 first, u32 stride, 
     return total % n;
 }
 
+typedef struct DD6A8 {
+    /* 0000 */ u16 unk0[24];
+    /* 0030 */ u16 unk30[38];
+    /* 007C */ u8 obj7C[0x4];
+} DD6A8;
 static inline void DD6A8_ApplyAbilities(u8 *out, const u8 *data, u32 length, u32 *iteration)
 {
     u32 stepB, firstB, stepA, firstA;
     for (*iteration = 0, firstA = 0, stepA = 8, firstB = 1, stepB = 9; *iteration < 6; ++*iteration) {
         switch (DD6A8_Pick(data, length, firstA, stepA, 39)) {
-        case 0: Traits_SetPitcherConsistency(out + 0x7C, 1); break;
-        case 1: Traits_SetPitcherConsistency(out + 0x7C, -1); break;
-        case 2: Traits_SetVersusLeftyBatter(out + 0x7C, 1); break;
-        case 3: Traits_SetVersusLeftyBatter(out + 0x7C, -1); break;
-        case 4: Traits_SetPoorSetPosition(out + 0x7C, 1); break;
-        case 5: Traits_SetBreakingSpin(out + 0x7C, 1); break;
-        case 6: Traits_SetBreakingSpin(out + 0x7C, -1); break;
-        case 7: Traits_SetFastballLife(out + 0x7C, 1); break;
-        case 8: Traits_SetFastballLife(out + 0x7C, -1); break;
-        case 9: Traits_SetPinchPitching(out + 0x7C, 1); break;
-        case 10: Traits_SetPinchPitching(out + 0x7C, -1); break;
-        case 11: Traits_SetAfterHit(out + 0x7C, 1); break;
-        case 12: Traits_SetAfterHit(out + 0x7C, -1); break;
-        case 13: Traits_SetRecovery(out + 0x7C, 1); break;
-        case 14: Traits_SetRecovery(out + 0x7C, -1); break;
-        case 15: Traits_SetHeavyBall(out + 0x7C, 1); break;
-        case 16: Traits_SetHeavyBall(out + 0x7C, -1); break;
-        case 17: Traits_SetSafePitch(out + 0x7C, 1); break;
-        case 18: Traits_SetSafePitch(out + 0x7C, -1); break;
-        case 19: Traits_SetLuck(out + 0x7C, 1); break;
-        case 20: Traits_SetLuck(out + 0x7C, -1); break;
-        case 21: Traits_SetQuickRelease(out + 0x7C, 1); break;
-        case 22: Traits_SetQuickRelease(out + 0x7C, -1); break;
-        case 23: Traits_SetGyroball(out + 0x7C, 1); break;
-        case 24: Traits_SetNaturalCut(out + 0x7C, 1); break;
-        case 25: Traits_SetPickoff(out + 0x7C, 1); break;
-        case 26: Traits_SetSameDelivery(out + 0x7C, 1); break;
-        case 27: Traits_SetLowPitch(out + 0x7C, 1); break;
-        case 28: Traits_SetDrK(out + 0x7C, 1); break;
-        case 29: Traits_SetWild(out + 0x7C, 1); break;
-        case 30: Traits_SetCareless(out + 0x7C, 1); break;
-        case 31: Traits_SetPokerFace(out + 0x7C, 1); break;
-        case 32: Traits_SetIntimidatingPitcher(out + 0x7C, 1); break;
-        case 33: Traits_SetBattler(out + 0x7C, 1); break;
-        case 34: Traits_SetShortTemper(out + 0x7C, 1); break;
-        case 35: Traits_SetSlowStarter(out + 0x7C, 1); break;
-        case 36: Traits_SetStrongFinisher(out + 0x7C, 1); break;
-        case 37: Traits_SetPoorCloser(out + 0x7C, 1); break;
-        case 38: Traits_SetReflexes(out + 0x7C, 1); break;
+        case 0: Traits_SetPitcherConsistency(((DD6A8 *)out)->obj7C, 1); break;
+        case 1: Traits_SetPitcherConsistency(((DD6A8 *)out)->obj7C, -1); break;
+        case 2: Traits_SetVersusLeftyBatter(((DD6A8 *)out)->obj7C, 1); break;
+        case 3: Traits_SetVersusLeftyBatter(((DD6A8 *)out)->obj7C, -1); break;
+        case 4: Traits_SetPoorSetPosition(((DD6A8 *)out)->obj7C, 1); break;
+        case 5: Traits_SetBreakingSpin(((DD6A8 *)out)->obj7C, 1); break;
+        case 6: Traits_SetBreakingSpin(((DD6A8 *)out)->obj7C, -1); break;
+        case 7: Traits_SetFastballLife(((DD6A8 *)out)->obj7C, 1); break;
+        case 8: Traits_SetFastballLife(((DD6A8 *)out)->obj7C, -1); break;
+        case 9: Traits_SetPinchPitching(((DD6A8 *)out)->obj7C, 1); break;
+        case 10: Traits_SetPinchPitching(((DD6A8 *)out)->obj7C, -1); break;
+        case 11: Traits_SetAfterHit(((DD6A8 *)out)->obj7C, 1); break;
+        case 12: Traits_SetAfterHit(((DD6A8 *)out)->obj7C, -1); break;
+        case 13: Traits_SetRecovery(((DD6A8 *)out)->obj7C, 1); break;
+        case 14: Traits_SetRecovery(((DD6A8 *)out)->obj7C, -1); break;
+        case 15: Traits_SetHeavyBall(((DD6A8 *)out)->obj7C, 1); break;
+        case 16: Traits_SetHeavyBall(((DD6A8 *)out)->obj7C, -1); break;
+        case 17: Traits_SetSafePitch(((DD6A8 *)out)->obj7C, 1); break;
+        case 18: Traits_SetSafePitch(((DD6A8 *)out)->obj7C, -1); break;
+        case 19: Traits_SetLuck(((DD6A8 *)out)->obj7C, 1); break;
+        case 20: Traits_SetLuck(((DD6A8 *)out)->obj7C, -1); break;
+        case 21: Traits_SetQuickRelease(((DD6A8 *)out)->obj7C, 1); break;
+        case 22: Traits_SetQuickRelease(((DD6A8 *)out)->obj7C, -1); break;
+        case 23: Traits_SetGyroball(((DD6A8 *)out)->obj7C, 1); break;
+        case 24: Traits_SetNaturalCut(((DD6A8 *)out)->obj7C, 1); break;
+        case 25: Traits_SetPickoff(((DD6A8 *)out)->obj7C, 1); break;
+        case 26: Traits_SetSameDelivery(((DD6A8 *)out)->obj7C, 1); break;
+        case 27: Traits_SetLowPitch(((DD6A8 *)out)->obj7C, 1); break;
+        case 28: Traits_SetDrK(((DD6A8 *)out)->obj7C, 1); break;
+        case 29: Traits_SetWild(((DD6A8 *)out)->obj7C, 1); break;
+        case 30: Traits_SetCareless(((DD6A8 *)out)->obj7C, 1); break;
+        case 31: Traits_SetPokerFace(((DD6A8 *)out)->obj7C, 1); break;
+        case 32: Traits_SetIntimidatingPitcher(((DD6A8 *)out)->obj7C, 1); break;
+        case 33: Traits_SetBattler(((DD6A8 *)out)->obj7C, 1); break;
+        case 34: Traits_SetShortTemper(((DD6A8 *)out)->obj7C, 1); break;
+        case 35: Traits_SetSlowStarter(((DD6A8 *)out)->obj7C, 1); break;
+        case 36: Traits_SetStrongFinisher(((DD6A8 *)out)->obj7C, 1); break;
+        case 37: Traits_SetPoorCloser(((DD6A8 *)out)->obj7C, 1); break;
+        case 38: Traits_SetReflexes(((DD6A8 *)out)->obj7C, 1); break;
         }
         switch (DD6A8_Pick(data, length, firstB, stepB, 52)) {
-        case 0: Traits_SetConsistency(out + 0x7C, 1); break;
-        case 1: Traits_SetConsistency(out + 0x7C, -1); break;
+        case 0: Traits_SetConsistency(((DD6A8 *)out)->obj7C, 1); break;
+        case 1: Traits_SetConsistency(((DD6A8 *)out)->obj7C, -1); break;
         case 2: out[0x78] = 4; break;
         case 3: out[0x78] = 3; break;
         case 4: out[0x78] = 1; break;
@@ -510,48 +517,48 @@ static inline void DD6A8_ApplyAbilities(u8 *out, const u8 *data, u32 length, u32
         case 7: out[0x79] = 3; break;
         case 8: out[0x79] = 1; break;
         case 9: out[0x79] = 0; break;
-        case 10: Traits_SetStealing(out + 0x7C, 1); break;
-        case 11: Traits_SetStealing(out + 0x7C, -1); break;
-        case 12: Traits_SetBaseRunning(out + 0x7C, 1); break;
-        case 13: Traits_SetBaseRunning(out + 0x7C, -1); break;
-        case 14: Traits_SetThrowing(out + 0x7C, 1); break;
-        case 15: Traits_SetThrowing(out + 0x7C, -1); break;
-        case 16: Traits_SetHotHitter(out + 0x7C, 1); break;
-        case 17: Traits_SetBackToBack(out + 0x7C, 1); break;
-        case 18: Traits_SetToughOut(out + 0x7C, 1); break;
-        case 19: Traits_SetGoldGlover(out + 0x7C, 1); break;
-        case 20: Traits_SetRallyHitter(out + 0x7C, 1); break;
-        case 21: Traits_SetOppositeField(out + 0x7C, 1); break;
-        case 22: Traits_SetSprayHitter(out + 0x7C, 1); break;
-        case 23: Traits_SetWalkOff(out + 0x7C, 1); break;
-        case 24: Traits_SetWalkOff(out + 0x7C, 2); break;
-        case 25: Traits_SetHitForAvg(out + 0x7C, 1); break;
-        case 26: Traits_SetPowerHitter(out + 0x7C, 1); break;
-        case 27: Traits_SetBunt(out + 0x7C, 1); break;
-        case 28: Traits_SetBunt(out + 0x7C, 2); break;
-        case 29: Traits_SetBasesLoaded(out + 0x7C, 1); break;
-        case 30: Traits_SetBasesLoaded(out + 0x7C, 2); break;
-        case 31: Traits_SetPinchHitterRole(out + 0x7C, 1); break;
-        case 32: Traits_SetTwoStrikeWeakness(out + 0x7C, 1); break;
-        case 33: Traits_SetFirstPitch(out + 0x7C, 1); break;
-        case 34: Traits_SetBarehand(out + 0x7C, 1); break;
-        case 35: Traits_SetPullHitter(out + 0x7C, 1); break;
-        case 36: Traits_SetTackle(out + 0x7C, 1); break;
-        case 37: Traits_SetHeadfirstSlide(out + 0x7C, 2); break;
-        case 38: Traits_SetOwnManner(out + 0x7C, 1); break;
-        case 39: Traits_SetBlocker(out + 0x7C, 1); break;
-        case 40: Traits_SetIntimidatingHitter(out + 0x7C, 1); break;
-        case 41: Traits_SetTeamMorale(out + 0x7C, 1); break;
-        case 42: Traits_SetTeamMorale(out + 0x7C, -1); break;
-        case 43: Traits_SetMoodMaker(out + 0x7C, 1); break;
-        case 44: Traits_SetErrorProne(out + 0x7C, 1); break;
-        case 45: Traits_SetBuntTactic(out + 0x7C, 1); break;
-        case 46: Traits_SetBuntTactic(out + 0x7C, -1); break;
-        case 47: Traits_SetTableSetter(out + 0x7C, 1); break;
-        case 48: Traits_SetBreakup(out + 0x7C, 1); break;
-        case 49: Traits_SetLaserBeam(out + 0x7C, 1); break;
-        case 50: Traits_SetSpiderCatch(out + 0x7C, 1); break;
-        case 51: Traits_SetPivotMan(out + 0x7C, 1); break;
+        case 10: Traits_SetStealing(((DD6A8 *)out)->obj7C, 1); break;
+        case 11: Traits_SetStealing(((DD6A8 *)out)->obj7C, -1); break;
+        case 12: Traits_SetBaseRunning(((DD6A8 *)out)->obj7C, 1); break;
+        case 13: Traits_SetBaseRunning(((DD6A8 *)out)->obj7C, -1); break;
+        case 14: Traits_SetThrowing(((DD6A8 *)out)->obj7C, 1); break;
+        case 15: Traits_SetThrowing(((DD6A8 *)out)->obj7C, -1); break;
+        case 16: Traits_SetHotHitter(((DD6A8 *)out)->obj7C, 1); break;
+        case 17: Traits_SetBackToBack(((DD6A8 *)out)->obj7C, 1); break;
+        case 18: Traits_SetToughOut(((DD6A8 *)out)->obj7C, 1); break;
+        case 19: Traits_SetGoldGlover(((DD6A8 *)out)->obj7C, 1); break;
+        case 20: Traits_SetRallyHitter(((DD6A8 *)out)->obj7C, 1); break;
+        case 21: Traits_SetOppositeField(((DD6A8 *)out)->obj7C, 1); break;
+        case 22: Traits_SetSprayHitter(((DD6A8 *)out)->obj7C, 1); break;
+        case 23: Traits_SetWalkOff(((DD6A8 *)out)->obj7C, 1); break;
+        case 24: Traits_SetWalkOff(((DD6A8 *)out)->obj7C, 2); break;
+        case 25: Traits_SetHitForAvg(((DD6A8 *)out)->obj7C, 1); break;
+        case 26: Traits_SetPowerHitter(((DD6A8 *)out)->obj7C, 1); break;
+        case 27: Traits_SetBunt(((DD6A8 *)out)->obj7C, 1); break;
+        case 28: Traits_SetBunt(((DD6A8 *)out)->obj7C, 2); break;
+        case 29: Traits_SetBasesLoaded(((DD6A8 *)out)->obj7C, 1); break;
+        case 30: Traits_SetBasesLoaded(((DD6A8 *)out)->obj7C, 2); break;
+        case 31: Traits_SetPinchHitterRole(((DD6A8 *)out)->obj7C, 1); break;
+        case 32: Traits_SetTwoStrikeWeakness(((DD6A8 *)out)->obj7C, 1); break;
+        case 33: Traits_SetFirstPitch(((DD6A8 *)out)->obj7C, 1); break;
+        case 34: Traits_SetBarehand(((DD6A8 *)out)->obj7C, 1); break;
+        case 35: Traits_SetPullHitter(((DD6A8 *)out)->obj7C, 1); break;
+        case 36: Traits_SetTackle(((DD6A8 *)out)->obj7C, 1); break;
+        case 37: Traits_SetHeadfirstSlide(((DD6A8 *)out)->obj7C, 2); break;
+        case 38: Traits_SetOwnManner(((DD6A8 *)out)->obj7C, 1); break;
+        case 39: Traits_SetBlocker(((DD6A8 *)out)->obj7C, 1); break;
+        case 40: Traits_SetIntimidatingHitter(((DD6A8 *)out)->obj7C, 1); break;
+        case 41: Traits_SetTeamMorale(((DD6A8 *)out)->obj7C, 1); break;
+        case 42: Traits_SetTeamMorale(((DD6A8 *)out)->obj7C, -1); break;
+        case 43: Traits_SetMoodMaker(((DD6A8 *)out)->obj7C, 1); break;
+        case 44: Traits_SetErrorProne(((DD6A8 *)out)->obj7C, 1); break;
+        case 45: Traits_SetBuntTactic(((DD6A8 *)out)->obj7C, 1); break;
+        case 46: Traits_SetBuntTactic(((DD6A8 *)out)->obj7C, -1); break;
+        case 47: Traits_SetTableSetter(((DD6A8 *)out)->obj7C, 1); break;
+        case 48: Traits_SetBreakup(((DD6A8 *)out)->obj7C, 1); break;
+        case 49: Traits_SetLaserBeam(((DD6A8 *)out)->obj7C, 1); break;
+        case 50: Traits_SetSpiderCatch(((DD6A8 *)out)->obj7C, 1); break;
+        case 51: Traits_SetPivotMan(((DD6A8 *)out)->obj7C, 1); break;
         }
         firstA += 2;
         stepA += 7;
@@ -575,13 +582,13 @@ static inline void DD6A8_SetName(u8 *out, s32 index, u16 c)
 {
     if (index < 0) index = 0;
     if (index > 9) index = 9;
-    ((u16 *)out)[index] = c;
+    ((DD6A8 *)out)->unk0[index] = c;
 }
 static inline void DD6A8_SetVoice(u8 *out, s32 index, u16 c)
 {
     if (index < 0) index = 0;
     if (index > 13) index = 13;
-    ((u16 *)(out + 0x30))[index] = c;
+    ((DD6A8 *)out)->unk30[index] = c;
 }
 /* Turns a Mii into a player: name, voice, position, abilities and pitches. */
 void MiiTeam_CreatePlayer(u8 *out, int * argrecord, s32 argkind, s32 argmode)
@@ -653,7 +660,7 @@ void MiiTeam_CreatePlayer(u8 *out, int * argrecord, s32 argkind, s32 argmode)
         }
     }
     if (fn_1_DB800(record)) {
-        Traits_SetPopularBatter(out + 0x7C, 1);
+        Traits_SetPopularBatter(((MiiTeam *)out)->obj7C, 1);
     }
     out[0x95] = 0x57;
     if (fn_1_DB7DC(record) >= 1 && fn_1_DB7DC(record) <= 12) {
@@ -672,13 +679,13 @@ void MiiTeam_CreatePlayer(u8 *out, int * argrecord, s32 argkind, s32 argmode)
     } else {
         out[0x97] = 1;
     }
-    *(u16 *)(out + 0xA0) = 0x3FFF;
-    *(u16 *)(out + 0x9A) = 0x3FF;
-    *(u16 *)(out + 0x9C) = 0x3FF;
-    *(u16 *)(out + 0x9E) = 0x3FF;
+    ((MiiTeam *)out)->unkA0 = 0x3FFF;
+    ((MiiTeam *)out)->unk9A = 0x3FF;
+    ((MiiTeam *)out)->unk9C = 0x3FF;
+    ((MiiTeam *)out)->unk9E = 0x3FF;
     {
         s32 value = DD6A8_Pick(data, length, 1, 3, 110);
-        *(u16 *)(out + 0x52) = value < 10 ? (value % 100) | 0x400 : (value % 100) | 0x800;
+        ((MiiTeam *)out)->unk52 = value < 10 ? (value % 100) | 0x400 : (value % 100) | 0x800;
     }
     out[0x58] = DD6A8_LimitByte(DD6A8_Pick(data, length, 10, 14, 7), 6);
     out[0x57] = DD6A8_LimitByte(DD6A8_Pick(data, length, 11, 13, 7), 12);
@@ -714,12 +721,12 @@ void MiiTeam_CreatePlayer(u8 *out, int * argrecord, s32 argkind, s32 argmode)
     {
         u16 value = DD6A8_Pick(data, length, 11, 3, 127);
         if (value > 126) value = 126;
-        *(u16 *)(out + 0x5E) = value;
+        ((MiiTeam *)out)->unk5E = value;
     }
     {
         u16 value = DD6A8_Pick(data, length, 13, 15, 117);
         if (value > 116) value = 116;
-        *(u16 *)(out + 0x5C) = value;
+        ((MiiTeam *)out)->unk5C = value;
     }
     out[0x63] = 1;
     out[0x64] = DD6A8_LimitByte(DD6A8_Pick(data, length, 19, 12, 5), 7);
@@ -810,7 +817,7 @@ void MiiTeam_CreatePlayer(u8 *out, int * argrecord, s32 argkind, s32 argmode)
             }
         }
     }
-    Traits_SetInjury(out + 0x7C, 0);
+    Traits_SetInjury(out + OFFSET_OF(MiiTeam, obj7C), 0);
     {
         s32 value = DD6A8_Pick(data, length, 0, 13, 100);
         if (value < 1) out[0x7A] = 4;
@@ -832,8 +839,8 @@ void MiiTeam_BuildPlayer(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sub = arg3;
     void *a = MiiTeams_GetMiiSource(MiiTeams_GetBuilder(), id, sub);
     void *b = MiiTeams_GetMii(MiiTeams_GetBuilder(), id, sub);
-    *(u16 *)((u8 *)arg0 + 0x28) = MiiTeams_GetMiiIndex(MiiTeams_GetBuilder(), id, sub);
-    MiiTeam_CreatePlayer(*(u8 **)((u8 *)arg0 + 0xc), (int *)b, arg2, (s32)a);
+    ((MiiTeam *)arg0)->unk28 = MiiTeams_GetMiiIndex(MiiTeams_GetBuilder(), id, sub);
+    MiiTeam_CreatePlayer(((MiiTeam *)arg0)->unkC, (int *)b, arg2, (s32)a);
 }
 #pragma opt_propagation reset
 void *fn_1_E0D18(void *arg0) {

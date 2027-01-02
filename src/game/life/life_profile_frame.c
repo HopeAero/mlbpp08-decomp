@@ -1,5 +1,8 @@
 /* LifeProfileFrame. Code from 0x49D3B8 to 0x49E20C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -21,26 +24,31 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/save/unlocked_extras.h"
 
-/* Life Profile Frame: 0x710 bytes. */
+/* 0x710 bytes */
 typedef struct LifeProfileFrame {
-    u8 pad0[0xDC];
+    /* 000 */ Pane pane;
     /* 0DC */ void *unkDC;
-    /* 00E0 */ u8 objE0[0x100];
-    /* 01E0 */ u8 obj1E0[0x100];
-    /* 02E0 */ u8 obj2E0[0x100];
-    /* 03E0 */ u8 obj3E0[0x100];
-    /* 04E0 */ u8 obj4E0[0x200];
-    /* 06E0 */ s32 unk6E0;
-    /* 06E4 */ s32 unk6E4;
-    /* 06E8 */ s32 unk6E8;
-    /* 06EC */ s32 unk6EC;
-    /* 06F0 */ s32 unk6F0;
-    /* 06F4 */ s32 unk6F4;
-    /* 06F8 */ s32 unk6F8;
-    /* 06FC */ s32 unk6FC;
-    /* 0700 */ s32 unk700;
-    /* 0704 */ u8 pad704[0xC];
+    /* 0E0 */ Picture pictureE0;
+    /* 1D4 */ u8 pad1D4[0xC];
+    /* 1E0 */ Picture picture1E0;
+    /* 2D4 */ u8 pad2D4[0xC];
+    /* 2E0 */ Picture picture2E0;
+    /* 3D4 */ u8 pad3D4[0xC];
+    /* 3E0 */ Picture picture3E0;
+    /* 4D4 */ u8 pad4D4[0xC];
+    /* 4E0 */ PictureCell pictures[2];
+    /* 6E0 */ s32 unk6E0;
+    /* 6E4 */ s32 unk6E4;
+    /* 6E8 */ s32 unk6E8;
+    /* 6EC */ s32 unk6EC;
+    /* 6F0 */ s32 unk6F0;
+    /* 6F4 */ s32 unk6F4;
+    /* 6F8 */ s32 unk6F8;
+    /* 6FC */ s32 unk6FC;
+    /* 700 */ s32 unk700;
+    /* 704 */ u8 pad704[0xC];
 } LifeProfileFrame;
+
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
 static inline u32 GetFlag70_19(Fn4A2A60Obj *p) { return PlayerFlags(p)->a70_19; }
@@ -279,11 +287,11 @@ void *LifeProfileFrame_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13D018);
     *(s32 *)((u8 *)&((LifeProfileFrame *)arg0)->unkDC) = 0;
-    Picture_Create(((LifeProfileFrame *)arg0)->objE0);
-    Picture_Create(((LifeProfileFrame *)arg0)->obj1E0);
-    Picture_Create(((LifeProfileFrame *)arg0)->obj2E0);
-    Picture_Create(((LifeProfileFrame *)arg0)->obj3E0);
-    __construct_array(((LifeProfileFrame *)arg0)->obj4E0, Picture_Create, Picture_Destroy, 0x100, 2);
+    Picture_Create(&((LifeProfileFrame *)arg0)->pictureE0);
+    Picture_Create(&((LifeProfileFrame *)arg0)->picture1E0);
+    Picture_Create(&((LifeProfileFrame *)arg0)->picture2E0);
+    Picture_Create(&((LifeProfileFrame *)arg0)->picture3E0);
+    __construct_array(((LifeProfileFrame *)arg0)->pictures, Picture_Create, Picture_Destroy, 0x100, 2);
     ((LifeProfileFrame *)arg0)->unk6E0 = 0;
     ((LifeProfileFrame *)arg0)->unk6E4 = 0;
     ((LifeProfileFrame *)arg0)->unk6E8 = 0;
@@ -321,18 +329,18 @@ extern "C" void *LifeProfileFrame_Destroy(void *arg0, s32 arg1) {
         Del49D4FC((fn_1_49E8A0_child **)((u8 *)&((LifeProfileFrame *)arg0)->unk6F8));
         Del49D4FC((fn_1_49E8A0_child **)((u8 *)&((LifeProfileFrame *)arg0)->unk6FC));
         Del49D4FC((fn_1_49E8A0_child **)((u8 *)&((LifeProfileFrame *)arg0)->unk700));
-        Screen_DetachNode((void *)((u32)arg0 + 0xE0));
-        Screen_DetachNode((void *)((u32)arg0 + 0x1E0));
-        Screen_DetachNode((void *)((u32)arg0 + 0x2E0));
-        Screen_DetachNode((void *)((u32)arg0 + 0x3E0));
+        Screen_DetachNode((void *)&((LifeProfileFrame *)arg0)->pictureE0);
+        Screen_DetachNode((void *)&((LifeProfileFrame *)arg0)->picture1E0);
+        Screen_DetachNode((void *)&((LifeProfileFrame *)arg0)->picture2E0);
+        Screen_DetachNode((void *)&((LifeProfileFrame *)arg0)->picture3E0);
         for (i = 0; i < 2; i++) {
-            Screen_DetachNode((void *)((u8 *)arg0 + (i << 8) + 0x4E0));
+            Screen_DetachNode((void *)((u8 *)arg0 + (i << 8) + OFFSET_OF(LifeProfileFrame, pictures)));
         }
-        __destroy_arr((void *)((u32)arg0 + 0x4E0), (void *)Picture_Destroy, 0x100, 2);
-        Picture_Destroy((void *)((u32)arg0 + 0x3E0), -1);
-        Picture_Destroy((void *)((u32)arg0 + 0x2E0), -1);
-        Picture_Destroy((void *)((u32)arg0 + 0x1E0), -1);
-        Picture_Destroy((void *)((u32)arg0 + 0xE0), -1);
+        __destroy_arr((void *)((u32)arg0 + OFFSET_OF(LifeProfileFrame, pictures)), (void *)Picture_Destroy, 0x100, 2);
+        Picture_Destroy((void *)&((LifeProfileFrame *)arg0)->picture3E0, -1);
+        Picture_Destroy((void *)&((LifeProfileFrame *)arg0)->picture2E0, -1);
+        Picture_Destroy((void *)&((LifeProfileFrame *)arg0)->picture1E0, -1);
+        Picture_Destroy((void *)&((LifeProfileFrame *)arg0)->pictureE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -354,9 +362,9 @@ extern "C" void LifeProfileFrame_BuildPanel(LifeProfileFrame *self) {
     obj = Screen_CreatePanel(self, 0);
     self->unkDC = obj;
     Pane_SetRoot(obj, 0);
-    ((VObj49D7B0 *)((LifeProfileFrame *)self)->unkDC)->vf3C(b[0] - a[0], b[1] - a[1]);
+    ((VObj49D7B0 *)self->unkDC)->vf3C(b[0] - a[0], b[1] - a[1]);
     Pane_SetPos(self->unkDC, a);
-    ((VObj49D7B0 *)((LifeProfileFrame *)self)->unkDC)->vf10(1);
+    ((VObj49D7B0 *)self->unkDC)->vf10(1);
 }
 
 #pragma cplusplus on

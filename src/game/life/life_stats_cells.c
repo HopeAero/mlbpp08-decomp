@@ -1,5 +1,8 @@
 /* LifeStatsCells, LifeStatsGrid and LifeStatsPanel. Code from 0x4D6674 to 0x4D7CF8 of ovl_main. */
 #include "common.h"
+#include "game/life/life_stats_grid_data.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -251,7 +254,7 @@ extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 
 extern "C" inline void *LifeStatsGrid_InitSetup(void *arg0) {
     Unk4D1F98 *p = (Unk4D1F98 *)arg0;
-    u8 *rects = (u8 *)arg0 + 0x10;
+    u8 *rects = (u8 *)arg0 + OFFSET_OF(LifeStatsGrid, task.unk4[12]);
     f32 screen[4], first[4], second[4];
 
     p->a = 0;
@@ -262,11 +265,11 @@ extern "C" inline void *LifeStatsGrid_InitSetup(void *arg0) {
     p->c3 = 0;
     p->c4 = 0;
     Math_ClearRect(rects);
-    Math_ClearRect(rects + 0x10);
-    Math_ClearRect(rects + 0x20);
+    Math_ClearRect(rects + OFFSET_OF(LifeStatsGrid, task.unk4[12]));
+    Math_ClearRect(rects + OFFSET_OF(LifeStatsGrid, task.unk4[28]));
     Math_CopyVec4(rects, Math_SetRect(screen, 0.0f, 0.0f, Layout_GetWidth(), Layout_GetHeight()));
-    Math_CopyVec4(rects + 0x10, Math_SetRect(first, 0.0f, 0.0f, 0.0f, 0.0f));
-    Math_CopyVec4(rects + 0x20, Math_SetRect(second, 0.0f, 0.0f, 0.0f, 0.0f));
+    Math_CopyVec4(rects + OFFSET_OF(LifeStatsGrid, task.unk4[12]), Math_SetRect(first, 0.0f, 0.0f, 0.0f, 0.0f));
+    Math_CopyVec4(rects + OFFSET_OF(LifeStatsGrid, task.unk4[28]), Math_SetRect(second, 0.0f, 0.0f, 0.0f, 0.0f));
     return arg0;
 }
 

@@ -12,16 +12,17 @@
 #include "game/stadium/stadium_view.h"
 #include "engine/memory.h"
 #include "engine/system/task.h"
+#include "engine/scene/types.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 #pragma cplusplus on
 static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
+    step = ((Node3D *)part)->position.y + step;
+    ((Node3D *)part)->position.y = step;
     if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
+        ((Node3D *)part)->position.y = limit;
         Node3D_SetChanged(part, 1);
     }
 }
@@ -412,12 +413,12 @@ typedef struct TropicanaField {
 } TropicanaField;
 /* Gives Tropicana Field (Tampa Bay) its fixed indoor light, whatever the weather or the hour. */
 void TropicanaField_SetTimeOfDay(void *arg0) {
-    if (*(((TropicanaField *)arg0)->obj5D0) == 0) {
+    if (((TropicanaField *)arg0)->obj5D0[0] == 0) {
         StadiumView_SetLight(((TropicanaField *)arg0)->obj40, 0xD);
-        *((u8 *)&((TropicanaField *)arg0)->unk7DA) = 1;
-        *((u8 *)&((TropicanaField *)arg0)->unk7DB) = 1;
-        *((u8 *)&((TropicanaField *)arg0)->unk7D8) = 1;
-        *((u8 *)&((TropicanaField *)arg0)->unk7D9) = 1;
+        ((TropicanaField *)arg0)->unk7DA = 1;
+        ((TropicanaField *)arg0)->unk7DB = 1;
+        ((TropicanaField *)arg0)->unk7D8 = 1;
+        ((TropicanaField *)arg0)->unk7D9 = 1;
         if (((TropicanaField *)arg0)->unk69C != 0) {
             LampGlare_Show(((TropicanaField *)arg0)->unk69C, 1);
         }

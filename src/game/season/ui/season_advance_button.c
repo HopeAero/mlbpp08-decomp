@@ -1,5 +1,7 @@
 /* SeasonAdvanceButton, N and DEL. Code from 0x67D6B8 to 0x67E884 of ovl_main. */
 #include "common.h"
+#include "game/season/menu/office_menu_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -34,14 +36,15 @@
 
 /* Season Advance Button: 0x1CC bytes. */
 typedef struct SeasonAdvanceButton {
-    /* 0000 */ u8 pad0[0x170];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x16C];
     /* 0170 */ void *unk170;
     /* 0174 */ void *unk174;
     /* 178 */ void *unk178;
     /* 17C */ void *unk17C;
     /* 180 */ void *unk180;
     /* 184 */ s32 unk184;
-    /* 0188 */ u8 pad188[0x8];
+    /* 0188 */ void *unk188[2];
     /* 0190 */ u8 obj190[0x20];
     /* 1B0 */ s32 unk1B0;
     /* 1B4 */ f32 unk1B4;
@@ -363,35 +366,35 @@ __declspec(weak) void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_SaveAdvanceChoices(void *);
     if (Input_IsMinusPressed(0) != 0) {
         OfficeMenu_ChangePanel(p);
-    } else if (Node_IsVisible(OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(*(u8 **)(p + 0x2BC8)) == 0) {
+    } else if (Node_IsVisible(OfficeActions_GetRootNode(((u8 *)((OfficeMenu *)p)->unk2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(((u8 *)((OfficeMenu *)p)->unk2BC8)) == 0) {
         if (Input_IsUpPressed(0) != 0) {
-            OfficeActions_MoveActionUp(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionUp(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDownPressed(0) != 0) {
-            OfficeActions_MoveActionDown(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionDown(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsRightPressed(0) != 0) {
-            OfficeActions_OpenActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_OpenActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsLeftPressed(0) != 0) {
-            OfficeActions_MoveActionLeft(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionLeft(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsCancelPressed(0) != 0) {
-            OfficeActions_CloseActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_CloseActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDeletePressed(0) != 0) {
-            if (OfficeActions_SaveAdvanceChoices(*(void **)(p + 0x2BC8)) != 0) {
+            if (OfficeActions_SaveAdvanceChoices(((OfficeMenu *)p)->unk2BC8) != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = 0xEF;
+                ((OfficeMenu *)p)->unk2BB0 = 0xEF;
                 Screen_SetState(p, 7);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
-            s32 r = OfficeActions_ChooseAction(*(void **)(p + 0x2BC8));
+            s32 r = OfficeActions_ChooseAction(((OfficeMenu *)p)->unk2BC8);
             if (r != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = r;
+                ((OfficeMenu *)p)->unk2BB0 = r;
                 if (r == 5) {
-                    YesNoWindow_SetText(*(void **)(p + 0x2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
-                    YesNoWindow_Open(*(void **)(p + 0x2BDC), 1, 1);
+                    YesNoWindow_SetText(((void *)((OfficeMenu *)p)->unk2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
+                    YesNoWindow_Open(((void *)((OfficeMenu *)p)->unk2BDC), 1, 1);
                     OfficeMenu_SetStep(p, 6);
                 } else {
                     Screen_SetState(p, 7);
@@ -1218,12 +1221,12 @@ const f32 half_67D6B8[1] = { 4.0f };
 void *SeasonAdvanceButton_Create(void *arg0, int arg1, int arg2) {
     char *p;
     InsertPanel_Create(arg0);
-    *(void **)arg0 = ((u32 *)lbl_1_data_15DD68);
-    p = (char *)arg0 + 0x190;
+    ((SeasonAdvanceButton *)arg0)->vtable = ((u32 *)lbl_1_data_15DD68);
+    p = (char *)arg0 + OFFSET_OF(SeasonAdvanceButton, obj190);
     do {
         Math_ClearRect(p);
         p += 0x10;
-    } while ((u32)p < (u32)arg0 + 0x1B0);
+    } while ((u32)p < (u32)arg0 + OFFSET_OF(SeasonAdvanceButton, unk1B0));
     ((SeasonAdvanceButton *)arg0)->unk1B0 = 0;
     ((SeasonAdvanceButton *)arg0)->unk1B4 = 0.0f;
     ((SeasonAdvanceButton *)arg0)->unk1BC = arg2;
@@ -1241,7 +1244,7 @@ extern "C" void *SeasonAdvanceButton_Destroy(void *arg0, s32 arg1) {
     s32 i;
     if (arg0 != 0) {
         VObjDel44E4D4 *obj = ((VObjDel44E4D4 *)((SeasonAdvanceButton *)self)->unk174);
-        *(void **)self = ((u32 *)lbl_1_data_15DD68);
+        ((SeasonAdvanceButton *)self)->vtable = ((u32 *)lbl_1_data_15DD68);
         if (obj != 0) {
             delete obj;
             *(VObjDel44E4D4 **)((u8 *)&((SeasonAdvanceButton *)self)->unk174) = 0;
@@ -1252,17 +1255,17 @@ extern "C" void *SeasonAdvanceButton_Destroy(void *arg0, s32 arg1) {
             *(VObjDel44E4D4 **)((u8 *)&((SeasonAdvanceButton *)self)->unk178) = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
-            obj = *(VObjDel44E4D4 **)(self + off + 0x17C);
+            obj = *(VObjDel44E4D4 **)(self + off + OFFSET_OF(SeasonAdvanceButton, unk17C));
             if (obj != 0) {
                 delete obj;
-                *(VObjDel44E4D4 **)(self + (u32)off + 0x17C) = 0;
+                *(VObjDel44E4D4 **)(self + (u32)off + OFFSET_OF(SeasonAdvanceButton, unk17C)) = 0;
             }
         }
         for (s32 i = 0, off = 0; i < 2; i++, off += 4) {
-            obj = *(VObjDel44E4D4 **)(self + off + 0x188);
+            obj = *(VObjDel44E4D4 **)(self + off + OFFSET_OF(SeasonAdvanceButton, unk188));
             if (obj != 0) {
                 delete obj;
-                *(VObjDel44E4D4 **)(self + (u32)off + 0x188) = 0;
+                *(VObjDel44E4D4 **)(self + (u32)off + OFFSET_OF(SeasonAdvanceButton, unk188)) = 0;
             }
         }
         obj = ((VObjDel44E4D4 *)((SeasonAdvanceButton *)self)->unk170);
@@ -1418,7 +1421,7 @@ void SeasonAdvanceButton_RequestFiles(u8 *arg0) {
     Unk2B200 s;
     s.a = 0;
     s.b = 0;
-    s.a = buttons_67D6B8[arg0[0x1BC]].text;
+    s.a = buttons_67D6B8[((SeasonAdvanceButton *)arg0)->unk1BC].text;
     InsertPanel_LoadFiles(arg0, &s);
 }
 

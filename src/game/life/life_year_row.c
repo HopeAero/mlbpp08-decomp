@@ -1,5 +1,7 @@
 /* LifeYearRow and LifePortrait. Code from 0x49AAC0 to 0x49B120 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -18,18 +20,20 @@
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
 
-/* Life Year Row: 0x380 bytes. */
+/* 0x380 bytes */
 typedef struct LifeYearRow {
-    /* 0000 */ u8 pad0[0xE0];
-    /* 00E0 */ u8 objE0[0xA0];
-    /* 0180 */ u8 obj180[0xA0];
+    /* 000 */ Pane pane;
+    /* 0DC */ u8 padDC[0x4];
+    /* 0E0 */ PaneVec unkE0[10];
+    /* 180 */ PaneVec unk180[10];
     /* 220 */ void *surfBuilder;
-    /* 0224 */ u8 pad224[0xC];
-    /* 0230 */ u8 obj230[0x100];
-    /* 0330 */ u8 obj330[0x28];
-    /* 0358 */ u8 obj358[0x4];
-    /* 035C */ u8 pad35C[0x24];
+    /* 224 */ u8 pad224[0xC];
+    /* 230 */ Picture picture;
+    /* 324 */ u8 pad324[0xC];
+    /* 330 */ void *numberTexts330[10];
+    /* 358 */ void *numberTexts358[10];
 } LifeYearRow;
+
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
 static inline u32 GetFlag70_19(Fn4A2A60Obj *p) { return PlayerFlags(p)->a70_19; }
@@ -149,8 +153,8 @@ void *LifeYearRow_Create(void *arg0) {
     s32 *b;
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13CD60);
-    p = ((LifeYearRow *)arg0)->objE0;
-    mid = ((LifeYearRow *)arg0)->obj180;
+    p = (u8 *)((LifeYearRow *)arg0)->unkE0;
+    mid = (u8 *)((LifeYearRow *)arg0)->unk180;
     do {
         Math_ClearVec4(p);
         p += 0x10;
@@ -162,9 +166,9 @@ void *LifeYearRow_Create(void *arg0) {
     } while (mid < end);
     zero = 0;
     ((Obj49AB64 *)arg0)->unk220 = zero;
-    Picture_Create(((LifeYearRow *)arg0)->obj230);
-    a = (s32 *)(((LifeYearRow *)arg0)->obj330);
-    b = (s32 *)(((LifeYearRow *)arg0)->obj358);
+    Picture_Create(&((LifeYearRow *)arg0)->picture);
+    a = (s32 *)(((LifeYearRow *)arg0)->numberTexts330);
+    b = (s32 *)(((LifeYearRow *)arg0)->numberTexts358);
     for (i = 0; i < 10; i++) {
         a[i] = zero;
         b[i] = zero;
@@ -188,16 +192,16 @@ extern "C" void *LifeYearRow_Destroy(Obj49AB64 *arg0, s32 arg1) {
             u8 *p;
             off = i * 4;
             p = self + off;
-            V499050 *a = *(V499050 **)(p + 0x330);
+            V499050 *a = *(V499050 **)(p + OFFSET_OF(LifeYearRow, numberTexts330));
             if (a != 0) {
                 if (a != 0) a->vf08(1);
                 p = self + (u32)off;
-                *(s32 *)(p + 0x330) = 0;
+                *(s32 *)(p + OFFSET_OF(LifeYearRow, numberTexts330)) = 0;
             }
-            V499050 *b = *(V499050 **)(p + 0x358);
+            V499050 *b = *(V499050 **)(p + OFFSET_OF(LifeYearRow, numberTexts358));
             if (b != 0) {
                 if (b != 0) b->vf08(1);
-                *(s32 *)(self + (u32)off + 0x358) = 0;
+                *(s32 *)(self + (u32)off + OFFSET_OF(LifeYearRow, numberTexts358)) = 0;
             }
         }
         Screen_DetachNode(arg0->unk230);
@@ -237,10 +241,10 @@ extern "C" void LifeYearRow_Build(u8 *self, u32 n, u32 *values)
     Math_ClearVec4(&g);
     ((LifeYearRow *)self)->surfBuilder = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(((LifeYearRow *)self)->surfBuilder, lbl_1_data_13CD48[0], frame49AD5C[0]);
-    Pane_SetRoot(((LifeYearRow *)self)->obj230, 0);
-    Screen_AttachNode(((LifeYearRow *)self)->obj230, self);
-    Picture_SetData(((LifeYearRow *)self)->obj230, SurfBuilder_Build(((LifeYearRow *)self)->surfBuilder, 1));
-    ((O49AD5C *)(((LifeYearRow *)self)->obj230))->v10(1);
+    Pane_SetRoot(&((LifeYearRow *)self)->picture, 0);
+    Screen_AttachNode(&((LifeYearRow *)self)->picture, self);
+    Picture_SetData(&((LifeYearRow *)self)->picture, SurfBuilder_Build(((LifeYearRow *)self)->surfBuilder, 1));
+    ((O49AD5C *)(&((LifeYearRow *)self)->picture))->v10(1);
     SurfBuilder_Clear(((LifeYearRow *)self)->surfBuilder);
     Layout_LoadPoint(&e.x, lbl_1_data_13CD48[0], lbl_1_data_13CD54[0]);
     Layout_LoadPoint(&f.x, lbl_1_data_13CD48[0], lbl_1_data_13CD54[1]);
@@ -250,26 +254,26 @@ extern "C" void LifeYearRow_Build(u8 *self, u32 n, u32 *values)
     Math_CopyVec4_F118(&c, &e);
     Math_CopyVec4_F118(&d, &g);
     for (i = 0; (u8)i < n; i++) {
-        Math_CopyVec4_F118(self + (u8)i * 0x10 + 0x180, &c);
-        Math_CopyVec4_F118(self + (u8)i * 0x10 + 0xE0, &d);
+        Math_CopyVec4_F118(self + (u8)i * 0x10 + OFFSET_OF(LifeYearRow, unk180), &c);
+        Math_CopyVec4_F118(self + (u8)i * 0x10 + OFFSET_OF(LifeYearRow, unkE0), &d);
         c.x -= b.x;
         d.x -= a.x;
     }
     for (i = 0; (u8)i < n; i++) {
-        *(void **)(self + (u8)i * 4 + 0x358) = NumberText_Create(self, 0xC, 0x10);
-        Pane_SetRoot(*(void **)(self + (u8)i * 4 + 0x358), 0);
-        NumberText_SetAlign(*(void **)(self + (u8)i * 4 + 0x358), 1);
-        ((void (*)(void *, s32))NumberText_SetPlaces)(*(void **)(self + (u8)i * 4 + 0x358), 1);
-        ((void (*)(void *, s32))NumberText_SetSymbol)(*(void **)(self + (u8)i * 4 + 0x358), 0xA);
-        Pane_SetPos(*(void **)(self + (u8)i * 4 + 0x358), self + (u8)i * 0x10 + 0xE0);
-        (*(O49AD5C **)(self + (u8)i * 4 + 0x358))->v10(1);
-        *(void **)(self + (u8)i * 4 + 0x330) = NumberText_Create(self, 0xC, 0x10);
-        Pane_SetRoot(*(void **)(self + (u8)i * 4 + 0x330), 0);
-        NumberText_SetAlign(*(void **)(self + (u8)i * 4 + 0x330), 1);
-        ((void (*)(void *, s32))NumberText_SetPlaces)(*(void **)(self + (u8)i * 4 + 0x330), 2);
-        ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(*(void **)(self + (u8)i * 4 + 0x330), values[(u8)i] % 100, 2, 0);
-        Pane_SetPos(*(void **)(self + (u8)i * 4 + 0x330), self + (u8)i * 0x10 + 0x180);
-        (*(O49AD5C **)(self + (u8)i * 4 + 0x330))->v10(1);
+        ((LifeYearRow *)self)->numberTexts358[(u8)i] = NumberText_Create(self, 0xC, 0x10);
+        Pane_SetRoot(((LifeYearRow *)self)->numberTexts358[(u8)i], 0);
+        NumberText_SetAlign(((LifeYearRow *)self)->numberTexts358[(u8)i], 1);
+        ((void (*)(void *, s32))NumberText_SetPlaces)(((LifeYearRow *)self)->numberTexts358[(u8)i], 1);
+        ((void (*)(void *, s32))NumberText_SetSymbol)(((LifeYearRow *)self)->numberTexts358[(u8)i], 0xA);
+        Pane_SetPos(((LifeYearRow *)self)->numberTexts358[(u8)i], self + (u8)i * 0x10 + OFFSET_OF(LifeYearRow, unkE0));
+        (((O49AD5C *)((LifeYearRow *)self)->numberTexts358[(u8)i]))->v10(1);
+        ((LifeYearRow *)self)->numberTexts330[(u8)i] = NumberText_Create(self, 0xC, 0x10);
+        Pane_SetRoot(((LifeYearRow *)self)->numberTexts330[(u8)i], 0);
+        NumberText_SetAlign(((LifeYearRow *)self)->numberTexts330[(u8)i], 1);
+        ((void (*)(void *, s32))NumberText_SetPlaces)(((LifeYearRow *)self)->numberTexts330[(u8)i], 2);
+        ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(((LifeYearRow *)self)->numberTexts330[(u8)i], values[(u8)i] % 100, 2, 0);
+        Pane_SetPos(((LifeYearRow *)self)->numberTexts330[(u8)i], self + (u8)i * 0x10 + OFFSET_OF(LifeYearRow, unk180));
+        (((O49AD5C *)((LifeYearRow *)self)->numberTexts330[(u8)i]))->v10(1);
     }
 }
 #pragma opt_common_subs reset

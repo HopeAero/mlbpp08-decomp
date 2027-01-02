@@ -1,5 +1,9 @@
 /* Life, LifeStats and LifeGrowth. Code from 0x4B98FC to 0x4BC808 of ovl_main. */
 #include "common.h"
+#include "game/life/life_retirement_data.h"
+#include "game/life/life_staff_look_data.h"
+#include "game/life/life_stat_line_data.h"
+#include "game/life/life_team_state_data.h"
 #include "game/arrange/pitcher_select_menu.h"
 #include "game/life/life_growth_extra.h"
 #include "game/life/life_people.h"
@@ -126,7 +130,7 @@ typedef struct Blk4B9C50B { s32 w[17]; } Blk4B9C50B;
 typedef struct Blk4B9C50C { s32 w[7]; } Blk4B9C50C;
 typedef struct Blk4B9C50 { Blk4B9C50A a; Blk4B9C50B b; Blk4B9C50C c; } Blk4B9C50;
 void *LifeTeamState_Create(void *arg0) {
-    u8 *end = (u8 *)arg0 + 0x10;
+    u8 *end = (u8 *)&((LifeTeamState *)arg0)->unk10;
     u8 *p = arg0;
     do {
         LifeStaffLook_Create((s32)p);
@@ -142,15 +146,15 @@ s32 LifeStaffLook_Create(s32 arg0) {
 }
 
 void LifeStaffLook_Clear(u8 *arg0) {
-    *arg0 = 0;
+    ((LifeStaffLook *)arg0)->unk0 = 0;
 }
 
 #pragma dont_inline on
 void LifeTeamState_Clear(u8 *arg0) {
     u8 *p = arg0;
     s32 i;
-    arg0[0x14] = 0;
-    *(s32 *)(arg0 + 0x10) = 4;
+    ((LifeTeamState *)arg0)->unk14 = 0;
+    ((LifeTeamState *)arg0)->unk10 = 4;
     for (i = 0; i < 4; i++) {
         LifeStaffLook_Clear(p);
         p += 4;
@@ -410,7 +414,7 @@ s32 Life_GetPlayerAge(void) {
 #pragma dont_inline reset
 
 u8 LifeRetirement_GetAge(u8 *arg0) {
-    return arg0[1];
+    return ((LifeRetirement *)arg0)->age;
 }
 
 #pragma dont_inline on
@@ -486,7 +490,7 @@ u16 Life_GetRetirementDay(void);
 s32 Season_GetTeamStadium(s32);
 s32 Travel_GetPlace(void);
 u8 LifeRetirement_GetYearsWithTeam(u8 *arg0) {
-    return *arg0;
+    return ((LifeRetirement *)arg0)->yearsWithTeam;
 }
 
 /* Tells if the MLB Life player has an article, at home or on him. */
@@ -869,11 +873,11 @@ s32 Life_ChooseNickname(void) {
 #pragma dont_inline reset
 
 extern u32 LifeStatLine_GetAtBatsOrWins(void*);
-u32 LifeStatLine_GetAtBatsOrWins(void *arg0) { return *(u32 *)arg0 >> 22; }
+u32 LifeStatLine_GetAtBatsOrWins(void *arg0) { return ((LifeStatLine *)arg0)->unk0 >> 22; }
 
 unsigned int LifeStatLine_GetHomersOrSaves(unsigned int* arg0);
 unsigned int LifeStatLine_GetHomersOrSaves(unsigned int* arg0) {
-    return (arg0[0] >> 2) & 0x3FF;
+    return ((unsigned int)((LifeStatLine *)arg0)->unk0 >> 2) & 0x3FF;
 }
 
 /* Changes the kind of player after a great match unless he has one of the two special ones. */
@@ -1166,6 +1170,11 @@ s32 Life_IsAbilityAtLimit(s32 arg0) {
     return 0;
 }
 
+typedef struct LifeGrowthLimits {
+    /* 00 */ u8 pad0[0x14];
+    /* 14 */ u8 pitchTotal;
+} LifeGrowthLimits;
+
 u8 LifeGrowthLimits_GetHighest(u8 *arg0, s32 arg1) {
     return arg0[arg1];
 }
@@ -1179,7 +1188,7 @@ s32 Life_ArePitchesAtLimit(void) {
 }
 #pragma dont_inline reset
 u8 LifeGrowthLimits_GetPitchTotal(void *arg0) {
-    return *((u8 *)arg0 + 0x14);
+    return ((LifeGrowthLimits *)arg0)->pitchTotal;
 }
 #pragma opt_optimizecontrolflow off
 #pragma use_lmw_stmw on
@@ -1321,7 +1330,7 @@ void Contract_SetNextSalary(u16, u16);
 void Contract_ApplyNextSalary(u16);
 void Contract_SetYears(u16, s32);
 void LifeGrowthLimits_SetPitchTotal(u8 *arg0, s32 arg1) {
-    arg0[0x14] = arg1;
+    ((LifeGrowthLimits *)arg0)->pitchTotal = arg1;
 }
 
 /* Gives an article to the MLB Life player, with its uses. */

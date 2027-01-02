@@ -1,5 +1,6 @@
 /* PlayerSheet, Player and ListCursor. Code from 0x6B0C to 0xED90 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/roster/player.h"
 #include "game/roster/types.h"
@@ -30,52 +31,7 @@
 #include "game/menu/ability_plate.h"
 
 /* Player Sheet: 0x4F20 bytes. */
-typedef struct PlayerSheet {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ void *unk38;
-    /* 003C */ u8 unk3C;
-    u8 pad3D[0x1];
-    /* 003E */ u8 unk3E;
-    u8 pad3F[0x1];
-    /* 0040 */ u8 unk40;
-    u8 pad41[0x3];
-    /* 0044 */ u32 unk44;
-    /* 0048 */ u8 pad48[0x4];
-    /* 004C */ void *unk4C;
-    /* 0050 */ s32 unk50;
-    /* 0054 */ u8 obj54[0xE4];
-    /* 0138 */ u32 unk138;
-    /* 013C */ u32 unk13C;
-    /* 0140 */ u8 pad140[0x1];
-    /* 0141 */ u8 unk141;
-    /* 0142 */ u8 unk142;
-    /* 0143 */ u8 pad143[0xD];
-    /* 0150 */ u8 obj150[0x6C];
-    /* 01BC */ u8 obj1BC[0x6C];
-    /* 0228 */ s32 unk228;
-    /* 022C */ u8 pad22C[0x24];
-    /* 0250 */ u8 obj250[0x110];
-    /* 0360 */ void *unk360;
-    /* 0364 */ u8 pad364[0x1C];
-    /* 0380 */ void *unk380;
-    /* 0384 */ u8 pad384[0x32A0];
-    /* 3624 */ void *unk3624;
-    /* 3628 */ u8 pad3628[0x8];
-    /* 3630 */ u8 obj3630[0x100];
-    /* 3730 */ void *unk3730;
-    /* 3734 */ u8 pad3734[0xC];
-    /* 3740 */ u8 obj3740[0x100];
-    /* 3840 */ void *unk3840;
-    /* 3844 */ u8 pad3844[0xC];
-    /* 3850 */ u8 obj3850[0x100];
-    /* 3950 */ void *unk3950;
-    /* 3954 */ u8 pad3954[0xC];
-    /* 3960 */ u8 obj3960[0x15B0];
-    /* 4F10 */ void *unk4F10;
-    /* 4F14 */ void *unk4F14;
-    /* 4F18 */ void *unk4F18;
-    u8 pad4F1C[0x4];
-} PlayerSheet;
+#include "game/roster/player_sheet_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -1011,10 +967,10 @@ extern "C" void *PlayerSheet_Destroy(Screen_6B98 *self, s32 mode) {
         self->vtable = ((u8 *)lbl_1_data_16A0);
         for (i0 = 0, offset0 = 0; i0 < 6; i0++, offset0 += 4) {
             slot = (u8 *)self + offset0;
-            object = *(Deleted_7770 **)(slot + 0x22C); /* pageImages */
+            object = *(Deleted_7770 * *)&((PlayerSheet *)slot)->unk22C[0]; /* pageImages */
             if (object) {
                 delete object;
-                *(Deleted_7770 **)((u8 *)self + offset0 + 0x22C) = 0;
+                *(Deleted_7770 * *)((u8 *)((PlayerSheet *)self)->unk22C + offset0) = 0;
             }
         }
         for (i1 = 0, offset1 = 0; i1 < 2; i1++, offset1 += 4) {
@@ -1033,18 +989,18 @@ extern "C" void *PlayerSheet_Destroy(Screen_6B98 *self, s32 mode) {
         }
         for (i2 = 0, offset2 = 0; i2 < 8; i2++, offset2 += 4) {
             slot = (u8 *)self + offset2;
-            object = *(Deleted_7770 **)(slot + 0x360); /* mainAbilities */
+            object = ((Deleted_7770 *)((PlayerSheet *)slot)->unk360); /* mainAbilities */
             if (object) {
                 delete object;
-                *(Deleted_7770 **)((u8 *)self + offset2 + 0x360) = 0;
+                *(Deleted_7770 * *)((u8 *)&((PlayerSheet *)self)->unk360 + offset2) = 0;
             }
         }
         for (i3 = 0, offset3 = 0; i3 < 21; i3++, offset3 += 4) {
             slot = (u8 *)self + offset3;
-            object = *(Deleted_7770 **)(slot + 0x380); /* gridAbilities */
+            object = ((Deleted_7770 *)((PlayerSheet *)slot)->unk380); /* gridAbilities */
             if (object) {
                 delete object;
-                *(Deleted_7770 **)((u8 *)self + offset3 + 0x380) = 0;
+                *(Deleted_7770 * *)((u8 *)&((PlayerSheet *)self)->unk380 + offset3) = 0;
             }
         }
         if (self->panelAImage) {
@@ -1057,18 +1013,18 @@ extern "C" void *PlayerSheet_Destroy(Screen_6B98 *self, s32 mode) {
         }
         for (i4 = 0, offset4 = 0; i4 < 5; i4++, offset4 += 4) {
             slot = (u8 *)self + offset4;
-            object = *(Deleted_7770 **)(slot + 0x5F0); /* numbersA */
+            object = *(Deleted_7770 * *)((PlayerSheet *)slot)->obj5F0; /* numbersA */
             if (object) {
                 delete object;
-                *(Deleted_7770 **)((u8 *)self + offset4 + 0x5F0) = 0;
+                *(Deleted_7770 * *)(((PlayerSheet *)self)->obj5F0 + offset4) = 0;
             }
         }
         for (i5 = 0, offset5 = 0; i5 < 2; i5++, offset5 += 4) {
             slot = (u8 *)self + offset5;
-            object = *(Deleted_7770 **)(slot + 0x604); /* lettersA */
+            object = *(Deleted_7770 * *)((PlayerSheet *)slot)->obj604; /* lettersA */
             if (object) {
                 delete object;
-                *(Deleted_7770 **)((u8 *)self + offset5 + 0x604) = 0;
+                *(Deleted_7770 * *)(((PlayerSheet *)self)->obj604 + offset5) = 0;
             }
         }
         if (self->pitchLetter) {
@@ -1081,10 +1037,10 @@ extern "C" void *PlayerSheet_Destroy(Screen_6B98 *self, s32 mode) {
         }
         for (i6 = 0, offset6 = 0; i6 < 12; i6++, offset6 += 4) {
             slot = (u8 *)self + offset6;
-            object = *(Deleted_7770 **)(slot + 0xC20); /* barImages */
+            object = *(Deleted_7770 * *)((PlayerSheet *)slot)->objC20; /* barImages */
             if (object) {
                 delete object;
-                *(Deleted_7770 **)((u8 *)self + offset6 + 0xC20) = 0;
+                *(Deleted_7770 * *)(((PlayerSheet *)self)->objC20 + offset6) = 0;
             }
         }
         if (self->panelBImage) {
@@ -1097,18 +1053,18 @@ extern "C" void *PlayerSheet_Destroy(Screen_6B98 *self, s32 mode) {
         }
         for (i7 = 0, offset7 = 0; i7 < 11; i7++, offset7 += 4) {
             slot = (u8 *)self + offset7;
-            object = *(Deleted_7770 **)(slot + 0x2690); /* numbersB */
+            object = *(Deleted_7770 * *)((PlayerSheet *)slot)->obj2690; /* numbersB */
             if (object) {
                 delete object;
-                *(Deleted_7770 **)((u8 *)self + offset7 + 0x2690) = 0;
+                *(Deleted_7770 * *)(((PlayerSheet *)self)->obj2690 + offset7) = 0;
             }
         }
         for (i8 = 0, offset8 = 0; i8 < 10; i8++, offset8 += 4) {
             slot = (u8 *)self + offset8;
-            object = *(Deleted_7770 **)(slot + 0x26BC); /* lettersB */
+            object = *(Deleted_7770 * *)((PlayerSheet *)slot)->obj26BC; /* lettersB */
             if (object) {
                 delete object;
-                *(Deleted_7770 **)((u8 *)self + offset8 + 0x26BC) = 0;
+                *(Deleted_7770 * *)(((PlayerSheet *)self)->obj26BC + offset8) = 0;
             }
         }
         if (self->image3624) {
@@ -1508,7 +1464,7 @@ s32 Player_GetHotZone(u8 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     if (arg3 == 1) {
         arg1 = 2 - arg1;
     }
-    return ((s8 *)(arg0 + 0xCD))[arg2 * 3 + arg1];
+    return ((s8 *)((Player *)arg0)->hotZones)[arg2 * 3 + arg1];
 }
 
 extern void PlayerSheet_BuildPitchingFrames(void *, void *);
@@ -1733,8 +1689,8 @@ void PlayerSheet_BuildPitchingFrames(void *arg0, void *arg1) {
         SurfBuilder_AddGroupAt(((PlayerSheet *)self)->unk3624, FILE_env_ability_plate, 0x40007B30, x + dx * (i % 5), y + dy * (i / 5));
     }
     ((void (*)(void *, s32))Screen_AttachNode)(((PlayerSheet *)self)->obj3630, (s32)arg1);
-    Pane_SetRoot(self + 0x3630, 0);
-    Picture_SetData(self + 0x3630, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((PlayerSheet *)self)->unk3624)), 1)));
+    Pane_SetRoot(self + OFFSET_OF(PlayerSheet, obj3630), 0);
+    Picture_SetData(self + OFFSET_OF(PlayerSheet, obj3630), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((PlayerSheet *)self)->unk3624)), 1)));
 }
 
 #pragma use_lmw_stmw on
@@ -1760,8 +1716,8 @@ void PlayerSheet_BuildPitchingFrames2(void *arg0, void *arg1) {
     }
 
     Screen_AttachNode(((PlayerSheet *)self)->obj3740, (void *)arg1);
-    Pane_SetRoot(self + 0x3740, 0);
-    Picture_SetData(self + 0x3740, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((PlayerSheet *)self)->unk3730)), 1)));
+    Pane_SetRoot(self + OFFSET_OF(PlayerSheet, obj3740), 0);
+    Picture_SetData(self + OFFSET_OF(PlayerSheet, obj3740), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((PlayerSheet *)self)->unk3730)), 1)));
 }
 
 #pragma use_lmw_stmw on
@@ -1785,8 +1741,8 @@ void PlayerSheet_BuildBattingFrames(void *arg0, void *arg1) {
         SurfBuilder_AddGroupAt(((PlayerSheet *)self)->unk3840, FILE_env_ability_plate, 0x40007B30, x + dx * (i % 5), y + dy * (i / 5));
     }
     ((void (*)(void *, s32))Screen_AttachNode)(((PlayerSheet *)self)->obj3850, (s32)arg1);
-    Pane_SetRoot(self + 0x3850, 0);
-    Picture_SetData(self + 0x3850, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((PlayerSheet *)self)->unk3840)), 1)));
+    Pane_SetRoot(self + OFFSET_OF(PlayerSheet, obj3850), 0);
+    Picture_SetData(self + OFFSET_OF(PlayerSheet, obj3850), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((PlayerSheet *)self)->unk3840)), 1)));
 }
 
 #pragma use_lmw_stmw on
@@ -1810,8 +1766,8 @@ void PlayerSheet_BuildFieldingFrames(void *arg0, void *arg1) {
         SurfBuilder_AddGroupAt(((PlayerSheet *)self)->unk3950, FILE_env_ability_plate, 0x40007B30, x + dx * (i % 5), y + dy * (i / 5));
     }
     ((void (*)(void *, s32))Screen_AttachNode)(((PlayerSheet *)self)->obj3960, (s32)arg1);
-    Pane_SetRoot(self + 0x3960, 0);
-    Picture_SetData(self + 0x3960, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((PlayerSheet *)self)->unk3950)), 1)));
+    Pane_SetRoot(self + OFFSET_OF(PlayerSheet, obj3960), 0);
+    Picture_SetData(self + OFFSET_OF(PlayerSheet, obj3960), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((PlayerSheet *)self)->unk3950)), 1)));
 }
 #pragma use_lmw_stmw reset
 
@@ -2022,7 +1978,7 @@ extern "C" s32 PlayerSheet_ShowPage(Screen_6B98 *self, u32 page) {
 /* Puts the title of the page, the name and the position badge. */
 extern "C" void PlayerSheet_DrawHeader(u8 *arg0) {
     PlayerSheet *self = (PlayerSheet *)arg0;
-    Picture_SetData(((PlayerSheet *)self)->obj250, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + (s32)self->unk44 * 4 + 0x22C)), 1)));
+    Picture_SetData(((PlayerSheet *)self)->obj250, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)((PlayerSheet *)self)->unk22C + (s32)self->unk44 * 4)), 1)));
     (((VObjA664b *)((PlayerSheet *)self)->unk4F10))->vf44(self->unk50);
     (((VObjA664b *)((PlayerSheet *)self)->unk4F10))->vf10(self->unk40);
     PositionBadge_SetPosition(self->unk4F14, Player_GetMainPosition(self->unk50));
@@ -2130,17 +2086,17 @@ extern "C" void PlayerSheet_DrawPitching(Screen_6B98 *self) {
 
 /* Tells a pitcher's control, 0 to 255. */
 u8 Player_GetControl(void* arg0) {
-    return *(u8*)((u8*)arg0 + 0x91);
+    return *(u8*)&((Player *)arg0)->control;
 }
 
 /* Tells a pitcher's stamina, 0 to 255. */
 u8 Player_GetStamina(void* arg0) {
-    return *(u8*)((u8*)arg0 + 0x92);
+    return *(u8*)&((Player *)arg0)->stamina;
 }
 
 /* Tells which team a player belongs to. */
 u8 Player_GetRecordTeam(void* arg0) {
-    return *(u8*)((u8*)arg0 + 0x54);
+    return *(u8*)&((Player *)arg0)->recordTeam;
 }
 #pragma cplusplus on
 extern "C" {
@@ -2785,22 +2741,22 @@ u16 Player_GetBirthDay(u8 *arg0) {
 
 /* Tells which recorded name the commentator uses for a player. */
 u32 Player_GetVoiceKey(void *arg0) {
-    return *(u32*)((u8*)arg0 + 0xA4);
+    return *(u32*)&((Player *)arg0)->voiceKey;
 }
 
 /* Tells which bat a player uses. */
 u8 Player_GetBatType(void *arg0) {
-    return *(u8*)((u8*)arg0 + 0x57);
+    return *(u8*)&((Player *)arg0)->batType;
 }
 
 /* Tells which glove a player uses. */
 u8 Player_GetGloveColor(void *arg0) {
-    return *(u8*)((u8*)arg0 + 0x58);
+    return *(u8*)&((Player *)arg0)->gloveColor;
 }
 
 /* Tells the second wristband or accessory of a player. */
 u8 Player_GetAccessory2(void *arg0) {
-    return *(u8*)((u8*)arg0 + 0x5A);
+    return *(u8*)&((Player *)arg0)->accessory2;
 }
 
 /* Tells the first wristband or accessory of a player. */
@@ -2837,7 +2793,7 @@ s32 Player_IsUsed(u8 *arg0) {
 void PlayerSheet_ShowPlayerWithYears(u8 *arg0, void *arg1, u8 arg2) {
     ((PlayerSheet *)arg0)->unk138 = (u8)Player_GetProYears(arg1);
     ((PlayerSheet *)arg0)->unk13C = arg2;
-    arg0[0x140] = Player_IsRookie(arg1);
+    ((PlayerSheet *)arg0)->unk140 = Player_IsRookie(arg1);
     PlayerSheet_ShowPlayer(arg0, arg1);
 }
 
@@ -2845,9 +2801,9 @@ void PlayerSheet_ShowPlayerWithYears(u8 *arg0, void *arg1, u8 arg2) {
 /* Unpacks a stored player with his roles and shows him on the sheet. */
 void PlayerSheet_ShowPackedPlayer(u8 *arg0, void *arg1, void *arg2) {
     memset(((PlayerSheet *)arg0)->obj54, 0, 0xE4);
-    Player_Unpack(arg0 + 0x54, arg1);
-    Player_ReadRosterEntry(arg0 + 0x54, arg2);
-    PlayerSheet_ShowPlayer(arg0, arg0 + 0x54);
+    Player_Unpack(arg0 + OFFSET_OF(PlayerSheet, obj54), arg1);
+    Player_ReadRosterEntry(arg0 + OFFSET_OF(PlayerSheet, obj54), arg2);
+    PlayerSheet_ShowPlayer(arg0, arg0 + OFFSET_OF(PlayerSheet, obj54));
 }
 #pragma dont_inline reset
 
@@ -2856,7 +2812,7 @@ void PlayerSheet_ShowPackedPlayer(u8 *arg0, void *arg1, void *arg2) {
 void PlayerSheet_SetPlayer(u8 *arg0, void *arg1, void *arg2, u8 arg3) {
     ((PlayerSheet *)arg0)->unk138 = PackedPlayer_GetProYears(arg1);
     ((PlayerSheet *)arg0)->unk13C = arg3;
-    arg0[0x140] = PackedPlayer_IsRookie(arg1) != 0;
+    ((PlayerSheet *)arg0)->unk140 = PackedPlayer_IsRookie(arg1) != 0;
     PlayerSheet_ShowPackedPlayer(arg0, arg1, arg2);
 }
 
@@ -3064,7 +3020,7 @@ s32 Player_GetPitchSlot(u8* arg0, u32 arg1) {
     if (arg1 > 0xc) {
         arg1 = 0xc;
     }
-    return *(u8*)(arg1 + (s32)arg0 + 0xa8) << 24;
+    return *(u8*)(arg1 + (s32)arg0 + OFFSET_OF(Player, pitches)) << 24;
 }
 
 void fn_1_DB74(u8* arg0, u8 arg1) {

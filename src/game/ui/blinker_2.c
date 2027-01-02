@@ -1,5 +1,9 @@
 /* BlinkList and Blinker. Code from 0x5BD48 to 0x5BF40 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/blink_list_data.h"
+#include "game/ui/blinker_data.h"
+#include "game/ui/list_types.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "engine/scene/node.h"
@@ -205,8 +209,8 @@ int Blinker_HasPane(s32 arg0, u32 arg1) {
     s32 next;
     s32 end;
     BlinkList_ClearPlace(&it);
-    for (BlinkList_GetFirst(&begin, (void *)(arg0 + 4)), BlinkList_SetPlace(&it, &begin);
-         BlinkList_GetEnd(&end, (void *)(arg0 + 4)), BlinkList_AreDifferent(&it, &end);
+    for (BlinkList_GetFirst(&begin, (void *)(arg0 + OFFSET_OF(Blinker, obj4))), BlinkList_SetPlace(&it, &begin);
+         BlinkList_GetEnd(&end, (void *)(arg0 + OFFSET_OF(Blinker, obj4))), BlinkList_AreDifferent(&it, &end);
          BlinkList_MoveNext(&next, &it, 0))
     {
         u32 *p = BlinkList_GetEntry(&it);
@@ -216,14 +220,14 @@ int Blinker_HasPane(s32 arg0, u32 arg1) {
 }
 #pragma dont_inline reset
 
-int BlinkList_GetPrevLink(int* arg0) { return arg0[1]; }
+int BlinkList_GetPrevLink(int* arg0) { return (int)((PointerLink *)arg0)->prev; }
 
 s32 BlinkList_GetNextLink(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return (s32)((PointerLink *)arg0)->next;
 }
 
 void *BlinkList_GetLinkValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (&((BlinkList *)arg0)->unkC);
 }
 
 void *BlinkList_DestroyLink(void *arg0, int arg1) {

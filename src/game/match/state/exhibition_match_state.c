@@ -20,6 +20,8 @@
 #include "game/life/life_match_teams.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/roster/player_code.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
 
 #pragma cplusplus on
 typedef void (Base302304::*BaseFn302304)();
@@ -610,10 +612,13 @@ extern void Input_DecodeFielding(void *);
 #pragma optimize_for_size reset
 
 typedef struct ExhibitionMatchState {
-    /* 0000 */ u8 pad0[0x60];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x5C];
     /* 0060 */ s32 unk60;
-    /* 0064 */ u8 pad64[0x3A44];
-    /* 3AA8 */ u8 obj3AA8[0x4];
+    u8 pad64[0x1];
+    /* 0065 */ u8 unk65;
+    u8 pad66[0x3A42];
+    /* 3AA8 */ u8 steps[0x4];
 } ExhibitionMatchState;
 /* Prepares an exhibition match. */
 void *ExhibitionMatchState_Create(s32 arg0) {
@@ -622,8 +627,8 @@ void *ExhibitionMatchState_Create(s32 arg0) {
     void ExhibitionMatchState_CreateSteps(s32 *);
     void fn_1_30D4EC(int *, int);
     MatchState_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1252D0);
-    ExhibitionMatchState_CreateSteps((s32 *)((s32)((ExhibitionMatchState *)arg0)->obj3AA8));
+    ((ExhibitionMatchState *)arg0)->unk0 = ((u8 *)lbl_1_data_1252D0);
+    ExhibitionMatchState_CreateSteps((s32 *)((s32)((ExhibitionMatchState *)arg0)->steps));
     fn_1_30D4EC((int *)(arg0 + 0x3AA8), arg0);
     return (void *)arg0;
 }
@@ -632,7 +637,7 @@ void *ExhibitionMatchState_Create(s32 arg0) {
 void *ExhibitionMatchState_Destroy(u8 *arg0, s32 arg1) {
     extern int ExhibitionMatchState_DestroySteps(int, int);
     if (arg0 != 0) {
-        ExhibitionMatchState_DestroySteps((int)(((ExhibitionMatchState *)arg0)->obj3AA8), -1);
+        ExhibitionMatchState_DestroySteps((int)(((ExhibitionMatchState *)arg0)->steps), -1);
         MatchState_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
@@ -688,7 +693,7 @@ void ExhibitionMatchState_RunScreen(void *p) {
         lbl_1_bss_11FC8 = 1;
     }
     arg0[0x65] = 0;
-    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->obj3AA8, d30C108, 3);
+    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->steps, d30C108, 3);
 }
 #pragma pop
 #pragma cplusplus reset
@@ -699,7 +704,7 @@ void ExhibitionMatchState_Setup(u8 *arg0) {
     void ExhibitionMatchState_NextStep(void *);
     Match_CopyTeamsToLineups();
     MatchCrew_Generate(((ExhibitionMatchState *)arg0)->unk60);
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 extern s8 lbl_1_bss_11FC9;
@@ -742,8 +747,8 @@ extern "C" void ExhibitionMatchState_RunField(u8 *arg0) {
         d30C208[5].v = s5_30C208;
         lbl_1_bss_11FC9 = 1;
     }
-    arg0[0x65] = 1;
-    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->obj3AA8, d30C208, 6);
+    ((ExhibitionMatchState *)arg0)->unk65 = 1;
+    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->steps, d30C208, 6);
 }
 #pragma pop
 #pragma pop
@@ -754,7 +759,7 @@ void ExhibitionMatchState_CreateField(u8 *arg0) {
     MatchState_CreateCommentary(arg0);
     MatchState_ResetForStart(arg0);
     Defense_PrepareFormations();
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 #pragma cplusplus on
 extern "C" void ExhibitionMatchState_RequestBallpark(u8 *arg0);
@@ -802,7 +807,7 @@ extern "C" void ExhibitionMatchState_RunLoad(u8 *arg0) {
         d30C358[10].v = s10_30C358;
         lbl_1_bss_11FCA = 1;
     }
-    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->obj3AA8, d30C358, 11);
+    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->steps, d30C358, 11);
     if (ExhibitionMatchState_IsInnerOver(arg0 + 0x3AA8, 11) != 0) {
         ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
     }
@@ -815,14 +820,14 @@ void ExhibitionMatchState_NextStep(void *);
 void ExhibitionMatchState_RequestBallpark(u8 *arg0)
 {
     MatchState_RequestBallpark();
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 /* Waits until the ballpark is ready (exhibition). */
 void ExhibitionMatchState_WaitBallpark(u8 *arg0)
 {
     if (MatchState_IsBallparkLoaded() != 0) {
-        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
     }
 }
 
@@ -831,7 +836,7 @@ void ExhibitionMatchState_RequestMotionFiles(u8 *arg0)
 {
     MotionFiles_Get();
     MotionFiles_RequestShared();
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 /* Waits until the motions of the players are loaded (exhibition). */
@@ -839,7 +844,7 @@ void ExhibitionMatchState_WaitMotionFiles(u8 *arg0)
 {
     MotionFiles_Get();
     if (MotionFiles_WaitShared() != 0) {
-        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
     }
 }
 
@@ -848,7 +853,7 @@ void ExhibitionMatchState_NextStep(void *);
 void ExhibitionMatchState_RequestPanels(u8 *arg0)
 {
     Match_RequestHudFiles();
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 /* Waits until the files of the panels are loaded (exhibition). */
@@ -856,7 +861,7 @@ void ExhibitionMatchState_WaitPanels(u8 *arg0)
 {
     Scene_GetManager();
     if (Scene_AreFilesLoaded() != 0) {
-        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
     }
 }
 
@@ -869,7 +874,7 @@ void ExhibitionMatchState_CreateCutIns(u8 *arg0) {
     } else {
         CutIn_New(arg0, 1);
     }
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 /* Waits until the cut-in pictures are ready (exhibition). */
@@ -877,7 +882,7 @@ void ExhibitionMatchState_WaitCutIns(u8 *arg0) {
     extern s32 CutIn_IsLoaded(void *);
     extern void ExhibitionMatchState_NextStep(void *);
     if (MatchState_GetCutIns() != 0 && CutIn_IsLoaded(MatchState_GetCutIns()) != 0) {
-        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
     }
 }
 
@@ -888,14 +893,14 @@ void ExhibitionMatchState_RequestLastFiles(u8 *arg0)
 {
     MatchState_SetFileLists(arg0, ((const u8 *)lbl_1_rodata_25FB0), ((const u8 *)lbl_1_rodata_25FB8));
     MatchState_EnterLoad(arg0);
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 /* Waits until the last files of an exhibition match are loaded. */
 void ExhibitionMatchState_WaitLastFiles(u8 *arg0)
 {
     if (MatchState_IsLoadOver() != 0) {
-        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
     }
 }
 
@@ -936,7 +941,7 @@ extern "C" void ExhibitionMatchState_RunSpareLoad(u8 *arg0) {
         d30C7E8[6].v = s6_30C7E8;
         lbl_1_bss_11FCB = 1;
     }
-    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->obj3AA8, d30C7E8, 7);
+    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->steps, d30C7E8, 7);
     if (ExhibitionMatchState_IsInnerOver(arg0 + 0x3AA8, 7) != 0) {
         ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
     }
@@ -956,7 +961,7 @@ void ExhibitionMatchState_PrepareMatch(u8 *arg0) {
     MatchState_SetBallparkTime();
     MatchState_ResetView(arg0);
     Uniform_BuildForMatch();
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 #pragma pool_data on
@@ -981,7 +986,7 @@ void ExhibitionMatchState_RunFaces(u8 *arg0) {
         d30C964[2].v = s2_30C964;
         lbl_1_bss_11FCC = 1;
     }
-    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->obj3AA8, d30C964, 3);
+    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->steps, d30C964, 3);
     if (ExhibitionMatchState_IsInnerOver(arg0 + 0x3AA8, 3) != 0) {
         MatchState_SetPhase(arg0, 2);
         ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
@@ -995,7 +1000,7 @@ void ExhibitionMatchState_StartFaces(u8 *arg0)
 {
     MatchLooks_Get();
     MatchLooks_StartAll();
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 /* Waits until the heads are loaded (exhibition). */
@@ -1003,7 +1008,7 @@ void ExhibitionMatchState_WaitFaces(u8 *arg0)
 {
     MatchLooks_Get();
     if (MatchLooks_IsAllDone() != 0) {
-        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
     }
 }
 
@@ -1042,7 +1047,7 @@ extern "C" void ExhibitionMatchState_RunIntro(u8 *arg0) {
         s_30CAD0_dst[2].v = s_30CAD0_src2;
         lbl_1_bss_11FCD = 1;
     }
-    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->obj3AA8, s_30CAD0_dst, 3);
+    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->steps, s_30CAD0_dst, 3);
     if (ExhibitionMatchState_IsInnerOver(arg0 + 0x3AA8, 3) != 0) {
         ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
     }
@@ -1055,14 +1060,14 @@ extern "C" void ExhibitionMatchState_RunIntro(u8 *arg0) {
 void ExhibitionMatchState_StartIntro(u8 *arg0)
 {
     MatchState_EnterIntro();
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 /* Waits until the opening scene ends (exhibition). */
 void ExhibitionMatchState_WaitIntro(u8 *arg0)
 {
     if (MatchState_IsIntroOver() != 0) {
-        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
     }
 }
 
@@ -1157,7 +1162,7 @@ extern "C" void ExhibitionMatchState_RunPlay(u8 *arg0) {
         s_30CC28_dst[16].v = s_30CC28_src16;
         lbl_1_bss_11FCE = 1;
     }
-    ((void (*)(void *, void *, s32))ExhibitionMatchState_RunScreenLevel)(((ExhibitionMatchState *)arg0)->obj3AA8, s_30CC28_dst, 0x11);
+    ((void (*)(void *, void *, s32))ExhibitionMatchState_RunScreenLevel)(((ExhibitionMatchState *)arg0)->steps, s_30CC28_dst, 0x11);
 }
 #pragma pop
 #pragma cplusplus reset
@@ -1171,7 +1176,7 @@ void ExhibitionMatchState_StartNewFaces(u8 *arg0)
 {
     MatchLooks_Get();
     MatchLooks_StartAll();
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 /* Waits until those heads are loaded (exhibition). */
@@ -1179,7 +1184,7 @@ void ExhibitionMatchState_WaitNewFaces(u8 *arg0)
 {
     MatchLooks_Get();
     if (MatchLooks_IsAllDone() != 0) {
-        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
     }
 }
 
@@ -1187,7 +1192,7 @@ void ExhibitionMatchState_WaitNewFaces(u8 *arg0)
 void ExhibitionMatchState_StartPreparation(u8 *arg0)
 {
     MatchState_EnterPreparation();
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 /* With the at-bat ready starts the game, or goes where it is needed (exhibition). */
@@ -1195,10 +1200,10 @@ void ExhibitionMatchState_WaitPreparation(u8 *arg0) {
     if (MatchState_IsPreparationOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 2:
-            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 5);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 5);
             break;
         case 3:
-            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xB);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 0xB);
             break;
         }
     }
@@ -1208,7 +1213,7 @@ void ExhibitionMatchState_WaitPreparation(u8 *arg0) {
 void ExhibitionMatchState_StartPlay(u8 *arg0)
 {
     MatchState_EnterPlay();
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 /* When the game stops, goes to what made it stop: change of sides, end, injury, pause or replay (exhibition). */
@@ -1216,19 +1221,19 @@ void ExhibitionMatchState_WaitPlay(u8 *arg0) {
     if (MatchState_IsPlayOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 4:
-            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 7);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 7);
             break;
         case 5:
-            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 9);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 9);
             break;
         case 3:
-            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xB);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 0xB);
             break;
         case 6:
-            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xD);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 0xD);
             break;
         case 10:
-            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xF);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 0xF);
             break;
         }
     }
@@ -1238,7 +1243,7 @@ void ExhibitionMatchState_WaitPlay(u8 *arg0) {
 void ExhibitionMatchState_StartSideChange(u8 *arg0)
 {
     MatchState_EnterSideChange();
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 /* After the change of sides goes to the at-bat or to a substitution (exhibition). */
@@ -1246,13 +1251,13 @@ void ExhibitionMatchState_WaitSideChange(u8 *arg0) {
     if (MatchState_IsSideChangeOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 1:
-            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 0);
             break;
         case 7:
-            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xD);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 0xD);
             break;
         case 6:
-            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xD);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 0xD);
             break;
         }
     }
@@ -1262,13 +1267,13 @@ void ExhibitionMatchState_WaitSideChange(u8 *arg0) {
 void ExhibitionMatchState_StartMatchEnd(u8 *arg0)
 {
     MatchState_EnterMatchEnd();
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 /* Waits until the end of an exhibition match is over. */
 void ExhibitionMatchState_WaitMatchEnd(u8 *arg0) {
     if (MatchState_IsMatchEndOver(arg0) != 0) {
-        ExhibitionMatchState_SetLevelStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0, 2);
+        ExhibitionMatchState_SetLevelStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 0, 2);
     }
 }
 
@@ -1276,7 +1281,7 @@ void ExhibitionMatchState_WaitMatchEnd(u8 *arg0) {
 void ExhibitionMatchState_StartInjury(u8 *arg0)
 {
     MatchState_EnterInjury();
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 /* After the injury goes to the change of the player or to the at-bat (exhibition). */
@@ -1284,13 +1289,13 @@ void ExhibitionMatchState_WaitInjury(u8 *arg0) {
     if (MatchState_IsInjuryOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 1:
-            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 0);
             break;
         case 7:
-            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xD);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 0xD);
             break;
         case 6:
-            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xD);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 0xD);
             break;
         }
     }
@@ -1306,24 +1311,24 @@ void ExhibitionMatchState_StartPause(u8 *arg0) {
         MatchState_EnterPause(arg0, 1);
         break;
     }
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 /* After the pause goes on, shows a replay or leaves (exhibition). */
 void ExhibitionMatchState_WaitPause(u8 *arg0) {
     if (MatchState_IsPauseOver(arg0) != 0) {
         if (MatchState_GetPhase(arg0) == 4) {
-            ExhibitionMatchState_SetLevelStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0, 2);
+            ExhibitionMatchState_SetLevelStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 0, 2);
         } else {
             switch (MatchState_GetResult(arg0)) {
             case 1:
-                ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0);
+                ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 0);
                 break;
             case 2:
-                ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 5);
+                ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 5);
                 break;
             case 9:
-                ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xF);
+                ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 0xF);
                 break;
             }
         }
@@ -1334,7 +1339,7 @@ void ExhibitionMatchState_WaitPause(u8 *arg0) {
 void ExhibitionMatchState_StartReplay(u8 *arg0)
 {
     MatchState_EnterReplay();
-    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->steps);
 }
 
 /* After the replay goes to the change of sides or to the at-bat (exhibition). */
@@ -1342,10 +1347,10 @@ void ExhibitionMatchState_WaitReplay(u8 *arg0) {
     if (MatchState_IsReplayOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 4:
-            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 7);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 7);
             break;
         case 1:
-            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->steps), 0);
             break;
         }
     }
@@ -1483,8 +1488,8 @@ s32 Trait_CalcBattingMorale(void) {
         s32 end;
         u8 *e;
         s32 i;
-        i = Lineup_GetFirstStarter(gMatch->unk3 ^ gMatch->bottom);
-        end = i + Lineup_GetStarterCount(gMatch->unk3 ^ gMatch->bottom);
+        i = Lineup_GetFirstStarter(gMatch->firstTeamHome ^ gMatch->bottom);
+        end = i + Lineup_GetStarterCount(gMatch->firstTeamHome ^ gMatch->bottom);
         for (e = list + i * 6; i < end; e += 6, i++) {
             o = *(u8 **)(table + e[1] * 0x2C + 0xC);
             if (o != 0 && Traits_GetTeamMorale(o + 0x7C) > 0) return 1;
@@ -1494,8 +1499,8 @@ s32 Trait_CalcBattingMorale(void) {
         s32 i;
         u8 *e;
         s32 end;
-        i = Lineup_GetFirstBench(gMatch->unk3 ^ gMatch->bottom);
-        end = i + Lineup_GetBenchCount(gMatch->unk3 ^ gMatch->bottom);
+        i = Lineup_GetFirstBench(gMatch->firstTeamHome ^ gMatch->bottom);
+        end = i + Lineup_GetBenchCount(gMatch->firstTeamHome ^ gMatch->bottom);
         for (e = list + i * 6; i < end; e += 6, i++) {
             o = *(u8 **)(table + e[1] * 0x2C + 0xC);
             if (o != 0 && Traits_GetTeamMorale(o + 0x7C) < 0) count--;
@@ -1505,8 +1510,8 @@ s32 Trait_CalcBattingMorale(void) {
         s32 i;
         s32 end;
         u8 *e;
-        i = Lineup_GetFirstReliever(gMatch->unk3 ^ gMatch->bottom);
-        end = i + Lineup_GetRelieverCount(gMatch->unk3 ^ gMatch->bottom);
+        i = Lineup_GetFirstReliever(gMatch->firstTeamHome ^ gMatch->bottom);
+        end = i + Lineup_GetRelieverCount(gMatch->firstTeamHome ^ gMatch->bottom);
         for (e = list + i * 6; i < end; e += 6, i++) {
             o = *(u8 **)(table + e[1] * 0x2C + 0xC);
             if (o != 0 && Traits_GetTeamMorale(o + 0x7C) < 0 && (e[0] & 1)) count--;
@@ -1541,20 +1546,20 @@ s32 Trait_CalcFieldingMorale(void) {
     list = base + 7;
     table = base + 0xF8;
     count = 0;
-    i = Lineup_GetFirstStarter(gMatch->unk3 ^ gMatch->bottom ^ 1);
-    end = i + Lineup_GetStarterCount(gMatch->unk3 ^ gMatch->bottom ^ 1);
+    i = Lineup_GetFirstStarter(gMatch->firstTeamHome ^ gMatch->bottom ^ 1);
+    end = i + Lineup_GetStarterCount(gMatch->firstTeamHome ^ gMatch->bottom ^ 1);
     for (e = list + i * 6; i < end; e += 6, i++) {
         o = *(u8 **)(table + e[1] * 0x2C + 0xC);
         if (o != 0 && Traits_GetTeamMorale(o + 0x7C) > 0) return 1;
     }
-    i2 = Lineup_GetFirstBench(gMatch->unk3 ^ gMatch->bottom ^ 1);
-    end2 = i2 + Lineup_GetBenchCount(gMatch->unk3 ^ gMatch->bottom ^ 1);
+    i2 = Lineup_GetFirstBench(gMatch->firstTeamHome ^ gMatch->bottom ^ 1);
+    end2 = i2 + Lineup_GetBenchCount(gMatch->firstTeamHome ^ gMatch->bottom ^ 1);
     for (e2 = list + i2 * 6; i2 < end2; e2 += 6, i2++) {
         o = *(u8 **)(table + e2[1] * 0x2C + 0xC);
         if (o != 0 && Traits_GetTeamMorale(o + 0x7C) < 0) count--;
     }
-    i3 = Lineup_GetFirstReliever(gMatch->unk3 ^ gMatch->bottom ^ 1);
-    end3 = i3 + Lineup_GetRelieverCount(gMatch->unk3 ^ gMatch->bottom ^ 1);
+    i3 = Lineup_GetFirstReliever(gMatch->firstTeamHome ^ gMatch->bottom ^ 1);
+    end3 = i3 + Lineup_GetRelieverCount(gMatch->firstTeamHome ^ gMatch->bottom ^ 1);
     for (e3 = list + i3 * 6; i3 < end3; e3 += 6, i3++) {
         o = *(u8 **)(table + e3[1] * 0x2C + 0xC);
         if (o != 0 && Traits_GetTeamMorale(o + 0x7C) < 0 && (e3[0] & 1)) count--;
@@ -1565,16 +1570,16 @@ s32 Trait_CalcFieldingMorale(void) {
 
 /* The batter heats up: he already has two hits today. */
 s32 Trait_IsHotHitterActive(void) {
-    if (Traits_HasHotHitter(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
-        return (gMatch->batter.unk10)[7] == 2;
+    if (Traits_HasHotHitter((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->batter.form < 4) {
+        return ((BattingLine *)(u8 *)gMatch->batter.batting)->hits == 2;
     }
     return 0;
 }
 
 /* The batter hits better because the one before him got a hit. */
 s32 Trait_IsBackToBackActive(void) {
-    if (Traits_HasBackToBack(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
-        if (gMatch->unk1E != 0 && gMatch->unk3E <= 0x1E) {
+    if (Traits_HasBackToBack((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->batter.form < 4) {
+        if (gMatch->unk1E != 0 && gMatch->lastResults[0] <= 0x1E) {
             return 1;
         }
     }
@@ -1590,10 +1595,10 @@ int Trait_IsToughOutActive(void) {
     a = 0;
     b = 0;
     c = 0;
-    if (Traits_HasToughOut(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
+    if (Traits_HasToughOut((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->batter.form < 4) {
         a = 1;
     }
-    if (a != 0 && gAtBat[0x3767C] == 0) {
+    if (a != 0 && ((AtBatState *)gAtBat)->powerSwing == 0) {
         b = 1;
     }
     if (b != 0 && gMatch->strikes == 2) {
@@ -1609,10 +1614,10 @@ int Trait_IsSprayHitterActive(void) {
     int a;
     a = 0;
     b = 0;
-    if (Traits_HasSprayHitter(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->batter.form < 4) {
         a = 1;
     }
-    if (a != 0 && (gAtBat + 0x30000)[0x767C] != 0) {
+    if (a != 0 && ((AtBatState *)gAtBat)->powerSwing != 0) {
         b = 1;
     }
     return b;
@@ -1624,10 +1629,10 @@ int Trait_IsOppositeFieldActive(void) {
     int a;
     a = 0;
     b = 0;
-    if (Traits_HasOppositeField(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
+    if (Traits_HasOppositeField((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->batter.form < 4) {
         a = 1;
     }
-    if (a != 0 && (gAtBat + 0x30000)[0x767C] == 0) {
+    if (a != 0 && ((AtBatState *)gAtBat)->powerSwing == 0) {
         b = 1;
     }
     return b;
@@ -1641,10 +1646,10 @@ int Trait_IsPowerHitterActive(void) {
     int a;
     a = 0;
     b = 0;
-    if (Traits_HasPowerHitter(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
+    if (Traits_HasPowerHitter((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->batter.form < 4) {
         a = 1;
     }
-    if (a != 0 && (gAtBat + 0x30000)[0x767C] != 0) {
+    if (a != 0 && ((AtBatState *)gAtBat)->powerSwing != 0) {
         b = 1;
     }
     return b;
@@ -1659,10 +1664,10 @@ int Trait_IsContactHitterActive(void) {
     int a;
     a = 0;
     b = 0;
-    if (Traits_HasHitForAvg(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
+    if (Traits_HasHitForAvg((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->batter.form < 4) {
         a = 1;
     }
-    if (a != 0 && (gAtBat + 0x30000)[0x767C] == 0) {
+    if (a != 0 && ((AtBatState *)gAtBat)->powerSwing == 0) {
         b = 1;
     }
     return b;
@@ -1676,10 +1681,10 @@ int Trait_IsGrandSlamActive(void) {
     a = 0;
     b = 0;
     c = 0;
-    if ((Traits_GetBasesLoaded(gMatch->batter.who + 0x7C) & 2) && gMatch->batter.unk3 < 4) {
+    if ((Traits_GetBasesLoaded((u8 *)((Player *)gMatch->batter.who)->traits) & 2) && gMatch->batter.form < 4) {
         a = 1;
     }
-    if (a != 0 && (gAtBat + 0x30000)[0x767C] != 0) {
+    if (a != 0 && ((AtBatState *)gAtBat)->powerSwing != 0) {
         b = 1;
     }
     if (b != 0 && Bases_CountOccupied() == 3) {
@@ -1696,10 +1701,10 @@ int Trait_IsBasesLoadedActive(void) {
     a = 0;
     b = 0;
     c = 0;
-    if ((Traits_GetBasesLoaded(gMatch->batter.who + 0x7C) & 1) && gMatch->batter.unk3 < 4) {
+    if ((Traits_GetBasesLoaded((u8 *)((Player *)gMatch->batter.who)->traits) & 1) && gMatch->batter.form < 4) {
         a = 1;
     }
-    if (a != 0 && (gAtBat + 0x30000)[0x767C] != 0) {
+    if (a != 0 && ((AtBatState *)gAtBat)->powerSwing != 0) {
         b = 1;
     }
     if (b != 0 && Bases_CountOccupied() == 3) {
@@ -1719,7 +1724,7 @@ int Trait_IsWalkOffHomeRunActive(void) {
     c = 0;
     b = 0;
     a = 0;
-    if ((Traits_GetWalkOff(gMatch->batter.who + 0x7C) & 2) && gMatch->batter.unk3 < 4) {
+    if ((Traits_GetWalkOff((u8 *)((Player *)gMatch->batter.who)->traits) & 2) && gMatch->batter.form < 4) {
         a = 1;
     }
     if (a != 0 && gMatch->inning >= gMatch->innings) {
@@ -1737,7 +1742,7 @@ int Trait_IsWalkOffHomeRunActive(void) {
 
 /* A hit would end the match and the batter is good at that. */
 s32 Trait_IsWalkOffHitActive(void) {
-    if ((Traits_GetWalkOff(gMatch->batter.who + 0x7C) & 1) && gMatch->batter.unk3 < 4) {
+    if ((Traits_GetWalkOff((u8 *)((Player *)gMatch->batter.who)->traits) & 1) && gMatch->batter.form < 4) {
         if (gMatch->inning >= gMatch->innings && gMatch->bottom != 0) {
             switch (Bases_CountScoringAtPitch()) {
             case 1:
@@ -1760,7 +1765,7 @@ s32 Trait_IsWalkOffHitActive(void) {
 s32 Trait_CalcRunSupport(void) {
     extern u8 *gAtBat;
     extern u8 **lbl_1_bss_12068;
-    s32 idx = *(u8 *)(gAtBat + 0x30000 + (gMatch->unk3 ^ gMatch->bottom) + 0x759A);
+    s32 idx = *(u8 *)(gAtBat + 0x30000 + (gMatch->firstTeamHome ^ gMatch->bottom) + 0x759A);
     u8 *p;
     s32 r;
     if (idx != 0xFF) {
@@ -1785,12 +1790,12 @@ s32 Trait_IsLostWinActive(void) {
     if (Match_GetBattingDeficit() <= 0) {
         return 0;
     }
-    idx = Decision_GetWinner((gMatch->unk3 ^ gMatch->bottom) ^ 1);
+    idx = Decision_GetWinner((gMatch->firstTeamHome ^ gMatch->bottom) ^ 1);
     if (idx == 0xFF) {
         return 0;
     }
     if (Traits_GetLuck(*(u8 **)(lbl_1_bss_12068[1] + idx * 0x2C + 0x104) + 0x7C) < 0) {
-        if (idx != *(u8 *)(gAtBat + 0x30000 + ((gMatch->unk3 ^ gMatch->bottom) ^ 1) + 0x759A)) {
+        if (idx != *(u8 *)(gAtBat + 0x30000 + ((gMatch->firstTeamHome ^ gMatch->bottom) ^ 1) + 0x759A)) {
             return 1;
         }
     }
@@ -1802,7 +1807,7 @@ extern s8 Traits_GetPitchMix(void *);
 /* The pitcher's breaking balls are sharper. */
 s32 Trait_IsGoodBreakActive(void) {
     s32 r = 0;
-    if (Traits_GetBreakingSpin(gMatch->fielder[0].who + 0x7C) > 0 && gMatch->fielder[0].unk3 < 4) {
+    if (Traits_GetBreakingSpin((u8 *)((Player *)gMatch->fielder[0].who)->traits) > 0 && gMatch->fielder[0].form < 4) {
         r = 1;
     }
     return r;
@@ -1811,7 +1816,7 @@ s32 Trait_IsGoodBreakActive(void) {
 /* The pitcher's breaking balls are duller. */
 s32 Trait_IsPoorBreakActive(void) {
     s32 r = 0;
-    if (Traits_GetBreakingSpin(gMatch->fielder[0].who + 0x7C) < 0 && gMatch->fielder[0].unk3 != 0) {
+    if (Traits_GetBreakingSpin((u8 *)((Player *)gMatch->fielder[0].who)->traits) < 0 && gMatch->fielder[0].form != 0) {
         r = 1;
     }
     return r;
@@ -1819,12 +1824,12 @@ s32 Trait_IsPoorBreakActive(void) {
 
 /* The pitcher relies on fastballs. */
 s32 Trait_IsFastballPitcher(void) {
-    return Traits_GetPitchMix(gMatch->fielder[0].who + 0x7C) > 0;
+    return Traits_GetPitchMix((u8 *)((Player *)gMatch->fielder[0].who)->traits) > 0;
 }
 
 /* The pitcher relies on breaking balls. */
 s32 Trait_IsBreakingPitcher(void) {
-    return Traits_GetPitchMix(gMatch->fielder[0].who + 0x7C) < 0;
+    return Traits_GetPitchMix((u8 *)((Player *)gMatch->fielder[0].who)->traits) < 0;
 }
 
 #pragma dont_inline off
@@ -1833,19 +1838,19 @@ s32 Trait_IsBreakingPitcher(void) {
 static inline s32 closeLead30E790(void) {
     s32 late, small, lead, ok;
     late = small = lead = ok = 0;
-    if ((s8)Traits_HasRefined(gMatch->batter.who + 0x7C) != 0 && gMatch->inning >= 7) late = 1;
+    if ((s8)Traits_HasRefined((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->inning >= 7) late = 1;
     if (late && Match_GetBattingDeficit() <= 2) small = 1;
     if (small && Match_GetBattingDeficit() >= 0) lead = 1;
     if (lead) {
         late = 1;
-        if ((((u8 *)gAtBat)[0x37771] | ((u8 *)gAtBat)[0x37772]) == 0 && Bases_CountOccupied() != 0) late = 0;
+        if ((((AtBatState *)gAtBat)->runner[1] | ((AtBatState *)gAtBat)->runner[2]) == 0 && Bases_CountOccupied() != 0) late = 0;
         if (late) ok = 1;
     }
     return ok;
 }
 static inline s32 saveChance30E790(void) {
     s32 result = 0;
-    if (closeLead30E790() && ((u8 *)gAtBat)[0x3767C] == 0) result = 1;
+    if (closeLead30E790() && ((AtBatState *)gAtBat)->powerSwing == 0) result = 1;
     return result;
 }
 /* A smart batter at a tight moment: from the seventh inning, tied or up to two runs behind. */
@@ -1858,7 +1863,7 @@ extern s8 Traits_GetFastballLife(void *);
 /* The pitcher's fastball keeps its speed better. */
 s32 Trait_IsGoodFastballActive(void) {
     s32 r = 0;
-    if (Traits_GetFastballLife(gMatch->fielder[0].who + 0x7C) > 0 && gMatch->fielder[0].unk3 < 4) {
+    if (Traits_GetFastballLife((u8 *)((Player *)gMatch->fielder[0].who)->traits) > 0 && gMatch->fielder[0].form < 4) {
         r = 1;
     }
     return r;
@@ -1867,7 +1872,7 @@ s32 Trait_IsGoodFastballActive(void) {
 /* The pitcher's fastball loses more speed. */
 s32 Trait_IsPoorFastballActive(void) {
     s32 r = 0;
-    if (Traits_GetFastballLife(gMatch->fielder[0].who + 0x7C) < 0 && gMatch->fielder[0].unk3 != 0) {
+    if (Traits_GetFastballLife((u8 *)((Player *)gMatch->fielder[0].who)->traits) < 0 && gMatch->fielder[0].form != 0) {
         r = 1;
     }
     return r;
@@ -1883,15 +1888,15 @@ int Trait_IsGyroballActive(void) {
     a = 0;
     b = 0;
     c = 0;
-    if (Traits_HasGyroball(gMatch->fielder[0].who + 0x7C) != 0 && gMatch->fielder[0].unk3 < 4) {
+    if (Traits_HasGyroball((u8 *)((Player *)gMatch->fielder[0].who)->traits) != 0 && gMatch->fielder[0].form < 4) {
         a = 1;
     }
-    if (a != 0 && (gAtBat[0x37715] & 0x22) == 0) {
+    if (a != 0 && (((AtBatState *)gAtBat)->pitchFlags & 0x22) == 0) {
         b = 1;
     }
     if (b != 0) {
         d = 0;
-        if (gAtBat[0x37711] == 1 || Pitch_IsCreatedFastball() != 0) {
+        if (((AtBatState *)gAtBat)->pitchKind == 1 || Pitch_IsCreatedFastball() != 0) {
             d = 1;
         }
         if (d != 0) {
@@ -1915,16 +1920,16 @@ s32 Trait_IsBattlerActive(void) {
     c = 0;
     b = 0;
     a = 0;
-    if (Traits_HasBattler(gMatch->fielder[0].who + (unsigned short)0x7C) != 0 && (gMatch->fielder[0].record)[0xA] < 3) {
+    if (Traits_HasBattler((u8 *)((Player *)gMatch->fielder[0].who)->traits) != 0 && ((PitchingLine *)gMatch->fielder[0].record)->earnedRuns < 3) {
         a = 1;
     }
     if (a != 0 && Match_GetBattingDeficit() >= 0) {
         b = 1;
     }
-    if (b != 0 && **(s16 **)(((u8 *)gMatch) + 0x19FA4) > 0) {
+    if (b != 0 && ((MatchCondition *)(s16 *)gMatch->fielder[0].condition)->stamina > 0) {
         c = 1;
     }
-    if (c != 0 && gAtBat[0x37713] <= 1) {
+    if (c != 0 && ((AtBatState *)gAtBat)->pressure <= 1) {
         d = 1;
     }
     return d;
@@ -1938,27 +1943,27 @@ static inline s32 cl30EB30(void) {
     s32 late, small, lead, ok;
     s8 sv;
     late = small = lead = ok = 0;
-    sv = Traits_HasRefined(gMatch->batter.who + 0x7C);
+    sv = Traits_HasRefined((u8 *)((Player *)gMatch->batter.who)->traits);
     if (sv != 0 && gMatch->inning >= 7) late = 1;
     if (late && Match_GetBattingDeficit() <= 2) small = 1;
     if (small && Match_GetBattingDeficit() >= 0) lead = 1;
     if (lead) {
         late = 1;
-        if ((((u8 *)gAtBat)[0x37771] | ((u8 *)gAtBat)[0x37772]) == 0 && Bases_CountOccupied() != 0) late = 0;
+        if ((((AtBatState *)gAtBat)->runner[1] | ((AtBatState *)gAtBat)->runner[2]) == 0 && Bases_CountOccupied() != 0) late = 0;
         if (late) ok = 1;
     }
     return ok;
 }
 static inline s32 sc30EB30(void) {
     s32 result = 0;
-    if (cl30EB30() && ((u8 *)gAtBat)[0x3767C] == 0) result = 1;
+    if (cl30EB30() && ((AtBatState *)gAtBat)->powerSwing == 0) result = 1;
     return result;
 }
 /* The other team's closer is free, the lead is two runs at most and there is no save chance. */
 static inline s32 held30EB30(void) {
     s32 free, small, ok;
     free = small = ok = 0;
-    if ((s8)Traits_HasIntimidatingPitcher(gMatch->fielder[0].who + 0x7C) != 0 && Match_IsStarterPitching() == 0) free = 1;
+    if ((s8)Traits_HasIntimidatingPitcher((u8 *)((Player *)gMatch->fielder[0].who)->traits) != 0 && Match_IsStarterPitching() == 0) free = 1;
     if (free && Match_GetBattingDeficit() < 3) small = 1;
     if (small && Match_GetBattingDeficit() >= 0) ok = 1;
     return ok;
@@ -1976,12 +1981,12 @@ s32 Trait_IsIntimidatingPitcherActive(void) {
 
 /* The batter often swings for power. */
 s32 Trait_IsSlugger(void) {
-    return Traits_GetSwing(gMatch->batter.who + 0x7C) > 0;
+    return Traits_GetSwing((u8 *)((Player *)gMatch->batter.who)->traits) > 0;
 }
 
 /* The batter often swings for contact. */
 s32 Trait_IsSlapHitter(void) {
-    return Traits_GetSwing(gMatch->batter.who + 0x7C) < 0;
+    return Traits_GetSwing((u8 *)((Player *)gMatch->batter.who)->traits) < 0;
 }
 
 extern s8 Traits_HasTwoStrikeWeakness(u8 *);
@@ -1993,13 +1998,13 @@ int Trait_IsFreeSwingerActive(void) {
     a = 0;
     b = 0;
     c = 0;
-    if (Traits_HasTwoStrikeWeakness(gMatch->batter.who + 0x7C) != 0 && gMatch->balls < 3) {
+    if (Traits_HasTwoStrikeWeakness((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->balls < 3) {
         a = 1;
     }
     if (a != 0 && gMatch->strikes == 2) {
         b = 1;
     }
-    if (b != 0 && gMatch->batter.unk3 != 0) {
+    if (b != 0 && gMatch->batter.form != 0) {
         c = 1;
     }
     return c;
@@ -2007,7 +2012,7 @@ int Trait_IsFreeSwingerActive(void) {
 
 /* The batter often pulls the ball. */
 s32 Trait_IsPullHitter(void) {
-    return Traits_HasPullHitter(gMatch->batter.who + 0x7C) == 1;
+    return Traits_HasPullHitter((u8 *)((Player *)gMatch->batter.who)->traits) == 1;
 }
 
 #pragma dont_inline off
@@ -2022,10 +2027,10 @@ s32 Trait_IsTimeOfDayActive(s32 arg0) {
     if (arg0 == 0) {
         dir = -1;
     }
-    if (((u8 *)gGameState)[0x12] == 0) {
-        return dir == Traits_GetDayGame(gMatch->batter.who + 0x7C) && gMatch->batter.unk3 < 4;
+    if (((GameState *)gGameState)->night == 0) {
+        return dir == Traits_GetDayGame((u8 *)((Player *)gMatch->batter.who)->traits) && gMatch->batter.form < 4;
     } else {
-        return dir == Traits_GetNightGame(gMatch->batter.who + 0x7C) && gMatch->batter.unk3 < 4;
+        return dir == Traits_GetNightGame((u8 *)((Player *)gMatch->batter.who)->traits) && gMatch->batter.form < 4;
     }
 }
 #pragma ppc_iro_level reset
@@ -2040,7 +2045,7 @@ s32 Trait_IsRainActive(s32 arg0) {
     }
     v = arg0 == 0 ? -1 : 1;
     r = 0;
-    if (v == Traits_GetRain(gMatch->batter.who + 0x7C) && gMatch->batter.unk3 < 4) {
+    if (v == Traits_GetRain((u8 *)((Player *)gMatch->batter.who)->traits) && gMatch->batter.form < 4) {
         r = 1;
     }
     return r;
@@ -2066,31 +2071,31 @@ s32 Trait_IsHotZone(u8 i, s32 on)
     }
     switch (i) {
     case 0:
-        r = v == (s8)(gMatch->batter.who)[0xCD];
+        r = v == (s8)((Player *)gMatch->batter.who)->hotZones[0];
         break;
     case 1:
-        r = v == (s8)(gMatch->batter.who)[0xCE];
+        r = v == (s8)((Player *)gMatch->batter.who)->hotZones[1];
         break;
     case 2:
-        r = v == (s8)(gMatch->batter.who)[0xCF];
+        r = v == (s8)((Player *)gMatch->batter.who)->hotZones[2];
         break;
     case 3:
-        r = v == (s8)(gMatch->batter.who)[0xD0];
+        r = v == (s8)((Player *)gMatch->batter.who)->hotZones[3];
         break;
     case 4:
-        r = v == (s8)(gMatch->batter.who)[0xD1];
+        r = v == (s8)((Player *)gMatch->batter.who)->hotZones[4];
         break;
     case 5:
-        r = v == (s8)(gMatch->batter.who)[0xD2];
+        r = v == (s8)((Player *)gMatch->batter.who)->hotZones[5];
         break;
     case 6:
-        r = v == (s8)(gMatch->batter.who)[0xD3];
+        r = v == (s8)((Player *)gMatch->batter.who)->hotZones[6];
         break;
     case 7:
-        r = v == (s8)(gMatch->batter.who)[0xD4];
+        r = v == (s8)((Player *)gMatch->batter.who)->hotZones[7];
         break;
     case 8:
-        r = v == (s8)(gMatch->batter.who)[0xD5];
+        r = v == (s8)((Player *)gMatch->batter.who)->hotZones[8];
         break;
     }
     return r;
@@ -2103,10 +2108,10 @@ int Trait_IsDrKActive(void) {
     int a;
     a = 0;
     b = 0;
-    if (Traits_HasDrK(gMatch->fielder[0].who + 0x7C) != 0 && gMatch->strikes == 2) {
+    if (Traits_HasDrK((u8 *)((Player *)gMatch->fielder[0].who)->traits) != 0 && gMatch->strikes == 2) {
         a = 1;
     }
-    if (a != 0 && gMatch->fielder[0].unk3 < 4) {
+    if (a != 0 && gMatch->fielder[0].form < 4) {
         b = 1;
     }
     return b;
@@ -2115,12 +2120,12 @@ int Trait_IsDrKActive(void) {
 /* The pitcher gets worse when a close match is about to end. */
 s32 Trait_IsPoorCloserActive(void) {
     extern s8 Traits_HasPoorCloser(void *);
-    if (Traits_HasPoorCloser(gMatch->fielder[0].who + 0x7C) != 0) {
+    if (Traits_HasPoorCloser((u8 *)((Player *)gMatch->fielder[0].who)->traits) != 0) {
         s32 v = Match_GetBattingDeficit();
         if (0 <= v && v <= 2) {
             u8 *p = ((u8 *)gMatch);
-            u8 b1 = p[1];
-            u8 b0 = p[0];
+            u8 b1 = ((MatchState *)p)->innings;
+            u8 b0 = ((MatchState *)p)->inning;
             if (b0 == b1 || (b0 == (b1 >> 1) + 1 && Match_IsStarterPitching() != 0)) {
                 return 1;
             }
@@ -2133,7 +2138,7 @@ s32 Trait_IsPoorCloserActive(void) {
 extern s8 Traits_HasPoorSetPosition(void *);
 /* The pitcher gets worse with runners on base. */
 s32 Trait_IsPoorSetPositionActive(void) {
-    if (Traits_HasPoorSetPosition(gMatch->fielder[0].who + 0x7C) != 0 && Bases_CountOccupied() != 0) {
+    if (Traits_HasPoorSetPosition((u8 *)((Player *)gMatch->fielder[0].who)->traits) != 0 && Bases_CountOccupied() != 0) {
         return 1;
     }
     return 0;
@@ -2151,7 +2156,7 @@ extern u8 *gAtBat;
 extern u8 **lbl_1_bss_12068;
 static inline s32 A_30F2E0(void) {
     s32 r = 0;
-    if (Traits_HasBattler(gMatch->fielder[0].who + 0x7C) != 0 && (gMatch->fielder[0].record)[0xA] < 3) r = 1;
+    if (Traits_HasBattler((u8 *)((Player *)gMatch->fielder[0].who)->traits) != 0 && ((PitchingLine *)gMatch->fielder[0].record)->earnedRuns < 3) r = 1;
     return r;
 }
 static inline s32 B_30F2E0(void) {
@@ -2161,12 +2166,12 @@ static inline s32 B_30F2E0(void) {
 }
 static inline s32 C_30F2E0(void) {
     s32 r = 0;
-    if (B_30F2E0() && *(s16 *)(u8 *)gMatch->fielder[0].unkC > 0) r = 1;
+    if (B_30F2E0() && ((MatchCondition *)gMatch->fielder[0].condition)->stamina > 0) r = 1;
     return r;
 }
 static inline s32 D_30F2E0(void) {
     s32 r = 0;
-    if (C_30F2E0() && gAtBat[0x37713] <= 1) r = 1;
+    if (C_30F2E0() && ((AtBatState *)gAtBat)->pressure <= 1) r = 1;
     return r;
 }
 static inline u8 *Get_30F2E0(s32 k) {
@@ -2178,10 +2183,10 @@ static inline u8 *Get_30F2E0(s32 k) {
 }
 /* An intimidating batter before or after this one makes the pitcher nervous. */
 s32 Trait_IsIntimidatingHitterNear(void) {
-    if ((s8)Traits_HasIntimidatingHitter(gMatch->batter.who + 0x7C)) return 0;
+    if ((s8)Traits_HasIntimidatingHitter((u8 *)((Player *)gMatch->batter.who)->traits)) return 0;
     if (D_30F2E0()) return 0;
     if ((s8)Traits_HasIntimidatingHitter(Get_30F2E0(1))) return 1;
-    if ((gMatch->fielder[0].record)[0x19] == 0) return 0;
+    if (((PitchingLine *)gMatch->fielder[0].record)->battersFaced == 0) return 0;
     if (Bases_CountOccupied() == 0 && gMatch->outs == 0) return 0;
     if ((s8)Traits_HasIntimidatingHitter(Get_30F2E0(8))) return 1;
     return 0;
@@ -2196,14 +2201,14 @@ extern s8 Traits_HasStrongFinisher(void *);
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline on
-static inline u8 *slot30F4FC(void) { return (u8 *)(gAtBat + 0x30000 + ((gMatch->unk3 ^ gMatch->bottom) ^ 1) + 0x75D1); }
+static inline u8 *slot30F4FC(void) { return (u8 *)(&((AtBatState *)gAtBat)->unk375D1[(gMatch->firstTeamHome ^ gMatch->bottom) ^ 1]); }
 static inline s32 f30F4FC(void) {
     s32 r = 0;
     s32 fatigue;
 
-    fatigue = Traits_HasStrongFinisher(gMatch->fielder[0].who + 0x7C);
+    fatigue = Traits_HasStrongFinisher((u8 *)((Player *)gMatch->fielder[0].who)->traits);
     if (fatigue != 0 && Match_IsStarterPitching() != 0) {
-        if (*slot30F4FC() != 0xFF && gMatch->fielder[0].unk3 < 4) {
+        if (*slot30F4FC() != 0xFF && gMatch->fielder[0].form < 4) {
             if (Match_GetBattingDeficit() >= -3) {
                 if (gMatch->inning > 8) {
                     r = 2;
@@ -2226,8 +2231,8 @@ s32 Trait_CalcStrongFinish(void) {
 /* Tells how much a slow starter loses at the beginning: 2, then 1. */
 s32 Trait_CalcSlowStart(void) {
     s32 r = 0;
-    if (Traits_HasSlowStarter(gMatch->fielder[0].who + 0x7C) != 0 && gMatch->fielder[0].unk3 != 0) {
-        u8 v = (gMatch->fielder[0].record)[8];
+    if (Traits_HasSlowStarter((u8 *)((Player *)gMatch->fielder[0].who)->traits) != 0 && gMatch->fielder[0].form != 0) {
+        u8 v = ((PitchingLine *)gMatch->fielder[0].record)->outs;
         if (v < 3) {
             r = -2;
         } else if (v < 6) {
@@ -2246,7 +2251,7 @@ extern s8 Traits_HasSlowStarter(void *);
 s32 Trait_GetVersusLefty(void) {
     s8 r = 0;
     if (gMatch->leftBatter != 0) {
-        r = Traits_GetVersusLeftyBatter(gMatch->fielder[0].who + 0x7C);
+        r = Traits_GetVersusLeftyBatter((u8 *)((Player *)gMatch->fielder[0].who)->traits);
     }
     return r;
 }
@@ -2254,8 +2259,8 @@ s32 Trait_GetVersusLefty(void) {
 /* The pitcher relaxes too much with a weak batter and nobody in scoring position. */
 s32 Trait_IsCarelessActive(void) {
     s32 r = 0;
-    if (Traits_HasCareless(gMatch->fielder[0].who + 0x7C) != 0) {
-        if (*(u16 *)(gAtBat + 0x3768C) < 0x5F) {
+    if (Traits_HasCareless((u8 *)((Player *)gMatch->fielder[0].who)->traits) != 0) {
+        if (((AtBatState *)gAtBat)->batPower < 0x5F) {
             if (gMatch->runner[2].player == 0xFF && gMatch->runner[3].player == 0xFF) {
                 r = -1;
             }
@@ -2267,7 +2272,7 @@ s32 Trait_IsCarelessActive(void) {
 /* The pitcher gets better with runners in scoring position. */
 s32 Trait_IsPinchPitchingActive(void) {
     s32 r = 0;
-    if (Traits_GetPinchPitching(gMatch->fielder[0].who + 0x7C) > 0) {
+    if (Traits_GetPinchPitching((u8 *)((Player *)gMatch->fielder[0].who)->traits) > 0) {
         if (gMatch->runner[2].player != 0xFF || gMatch->runner[3].player != 0xFF) {
             r = 1;
         }
@@ -2278,7 +2283,7 @@ s32 Trait_IsPinchPitchingActive(void) {
 /* The pitcher gets worse with runners in scoring position. */
 s32 Trait_IsPoorPinchPitchingActive(void) {
     s32 r = 0;
-    if (Traits_GetPinchPitching(gMatch->fielder[0].who + 0x7C) < 0) {
+    if (Traits_GetPinchPitching((u8 *)((Player *)gMatch->fielder[0].who)->traits) < 0) {
         if (gMatch->runner[2].player != 0xFF || gMatch->runner[3].player != 0xFF) {
             r = 0xFF;
         }
@@ -2289,13 +2294,13 @@ s32 Trait_IsPoorPinchPitchingActive(void) {
 extern s8 Traits_HasPokerFace(void *);
 /* The pitcher does not show what he feels. */
 s32 Trait_HasPokerFace(void) {
-    return Traits_HasPokerFace(gMatch->fielder[0].who + 0x7C) != 0;
+    return Traits_HasPokerFace((u8 *)((Player *)gMatch->fielder[0].who)->traits) != 0;
 }
 
 /* The pitcher's motion does not tell which pitch is coming. */
 s32 Trait_IsPitchHidden(void) {
     s32 r = 1;
-    if (Traits_HasSameDelivery(gMatch->fielder[0].who + 0x7C) == 0 && ((u8 *)gAtBat)[0x37711] != 1) {
+    if (Traits_HasSameDelivery((u8 *)((Player *)gMatch->fielder[0].who)->traits) == 0 && ((AtBatState *)gAtBat)->pitchKind != 1) {
         r = 0;
     }
     return r;
@@ -2310,8 +2315,8 @@ extern "C" void Input_DecodeRunners(void *);
 /* Reads the orders to the runners from the controller in use. */
 extern "C" void Input_ReadRunners(void *arg0) {
     if (Match_IsHomeRunMode() == 0) {
-        int side = gMatch->bottom ^ gMatch->unk3;
-        switch (((M30F904 *)gGameState)->mode[side]) {
+        int side = gMatch->bottom ^ gMatch->firstTeamHome;
+        switch (((GameState *)gGameState)->controllers[side]) {
         case 0:
             Input_DecodeRunnersRemote(arg0, side);
             break;
@@ -2330,7 +2335,7 @@ extern "C" void Input_ReadRunners(void *arg0) {
 /* Reads the orders to the fielders from the controller in use. */
 void Input_ReadFielding(u8 *arg0) {
     if (Match_IsHomeRunMode() == 0) {
-        switch (*(u8 *)(gGameState + ((gMatch->bottom ^ gMatch->unk3) ^ 1) + 0x2B8)) {
+        switch (((GameState *)gGameState)->controllers[(gMatch->bottom ^ gMatch->firstTeamHome) ^ 1]) {
         case 0:
             Input_DecodeFieldingRemote(arg0);
             break;
@@ -2407,7 +2412,7 @@ void Input_DecodeRunners(void *arg0)
     if (*(u32 *)((u8 *)arg0 + 4) & 0x3C1) {
         f |= 0x400;
     }
-    *(u32 *)(((u8 *)gField) + 0x288) = f;
+    gField->unk288 = f;
 }
 extern FieldPlay *gField;
 extern u8 *gRemoteShake[];
@@ -2487,7 +2492,7 @@ void Input_DecodeRunnersNunchuk(void *arg0)
     if (*(u32 *)((u8 *)arg0 + 4) & 0x3C1) {
         f |= 0x400;
     }
-    *(u32 *)(((u8 *)gField) + 0x288) = f;
+    gField->unk288 = f;
 }
 typedef struct P30FDB8 { u32 hold; u32 trig; u8 pad8[4]; s16 x; s16 y; u8 pad10[4]; u32 w14; } P30FDB8;
 #pragma dont_inline off
@@ -2506,10 +2511,10 @@ void Input_DecodeFielding(void *__restrict s_) {
     MatchState *g;
 
     g = (MatchState *)((u8 *)gMatch);
-    if (g->unk6C5 != 0) {
+    if (g->cpuFielding != 0) {
         return;
     }
-    if (g->unk6CE == 1 || (g->unk6CE == 2 && gField->thrown == 0)) return;
+    if (g->cpuFields == 1 || (g->cpuFields == 2 && gField->thrown == 0)) return;
     bits = 0;
     if (g->unk6C3 != 0) {
         bits |= 0x80000000;
@@ -2622,7 +2627,7 @@ extern "C" void Input_DecodeFieldingRemote(void *arg0) {
     f32 stick[4] __attribute__((aligned(16)));
     u32 buttons = 0;
     Vt327B3C *pad;
-    s32 side = (gMatch->bottom ^ gMatch->unk3) ^ 1;
+    s32 side = (gMatch->bottom ^ gMatch->firstTeamHome) ^ 1;
     pad = PadManager_GetRemote(Engine_GetPad(), side);
     s32 changed;
     u32 off;
@@ -2674,10 +2679,10 @@ void Input_DecodeFieldingNunchuk(void *__restrict arg0)
 {
     u32 f;
 
-    if (gMatch->unk6C5 != 0) {
+    if (gMatch->cpuFielding != 0) {
         return;
     }
-    if (gMatch->unk6CE == 1 || (gMatch->unk6CE == 2 && gField->thrown == 0)) {
+    if (gMatch->cpuFields == 1 || (gMatch->cpuFields == 2 && gField->thrown == 0)) {
         return;
     }
     f = 0;

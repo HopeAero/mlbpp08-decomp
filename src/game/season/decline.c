@@ -1,5 +1,6 @@
 /* AllStarGroupPlayers, AllStarGroupMap and Decline. Code from 0x5C2864 to 0x5C4610 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -715,7 +716,8 @@ void* DeclineTraitCheck_GetRules(s32 arg0) {
 }
 
 typedef struct AllStarTeamPanel {
-    /* 0000 */ u8 pad0[0xC70];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xC6C];
     /* 0C70 */ u8 objC70[0xA0];
     /* 0D10 */ u8 objD10[0x4];
 } AllStarTeamPanel;
@@ -726,7 +728,7 @@ extern void *AllStarGroupMap_Create(void *);
 extern void *lbl_1_data_14FFE0[];
 void *AllStarTeamPanel_Create(void *arg0) {
     AllStarPanel_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14FFE0);
+    ((AllStarTeamPanel *)arg0)->vtable = ((u8 *)lbl_1_data_14FFE0);
     __construct_array(((AllStarTeamPanel *)arg0)->objC70, AllStarGroupPlayers_Create, AllStarGroupPlayers_Destroy, 0x10, 10);
     AllStarGroupMap_Create(((AllStarTeamPanel *)arg0)->objD10);
     return arg0;
@@ -767,7 +769,7 @@ void AllStarTeamPanel_Build(u8 *arg0) {
     buf = *(Blob80 *)lbl_1_rodata_3CFF0;
     p = buf.b;
     for (i = 0; i < 10; i++) {
-        AllStarGroupMap_Insert(&tmp, arg0 + 0xD10, p, p + 4);
+        AllStarGroupMap_Insert(&tmp, arg0 + OFFSET_OF(AllStarTeamPanel, objD10), p, p + 4);
         p += 8;
     }
 }
@@ -784,7 +786,7 @@ void AllStarTeamPanel_ShowTeam(u8 *arg0, s32 arg1, s32 arg2) {
     s32 j;
 
     for (i = 0; i < 10; i++) {
-        AllStarGroupPlayers_Clear(arg0 + 0xC70 + i * 16);
+        AllStarGroupPlayers_Clear(((AllStarTeamPanel *)arg0)->objC70 + i * 16);
     }
     for (j = 0; j < 32; j++) {
         u8 *player = AllStar_GetPlayerEntry(&arg1, j);
@@ -796,10 +798,10 @@ void AllStarTeamPanel_ShowTeam(u8 *arg0, s32 arg1, s32 arg2) {
             int tmp;
             int end;
 
-            AllStarGroupMap_Find(&found, arg0 + 0xD10, &key);
-            ((void (*)(int *, void *))AllStarGroupMap_GetEnd)(&end, arg0 + 0xD10);
+            AllStarGroupMap_Find(&found, arg0 + OFFSET_OF(AllStarTeamPanel, objD10), &key);
+            ((void (*)(int *, void *))AllStarGroupMap_GetEnd)(&end, arg0 + OFFSET_OF(AllStarTeamPanel, objD10));
             if (!AllStarGroupMap_AreSame(&found, &end)) {
-                AllStarGroupPlayers_Insert(&tmp, arg0 + 0xC70 + *(s32 *)(AllStarGroupMap_GetEntry(&found) + 4) * 16, &player, &id);
+                AllStarGroupPlayers_Insert(&tmp, arg0 + OFFSET_OF(AllStarTeamPanel, objC70) + *(s32 *)(AllStarGroupMap_GetEntry(&found) + 4) * 16, &player, &id);
             }
         }
     }
@@ -825,7 +827,7 @@ int *AllStarGroupPlayers_AdvancePosition(int *arg0);
 void AllStarTeamPanel_AddGroupRows(void *arg0, s32 arg1) {
     int it;
     int end;
-    void *list = (char *)arg0 + 0xC70 + arg1 * 16;
+    void *list = ((AllStarTeamPanel *)arg0)->objC70 + arg1 * 16;
     if (!AllStarGroupPlayers_IsEmpty(list)) {
         AllStarPanel_AddHeading(arg0, arg1);
     }
@@ -863,16 +865,16 @@ void AllStarGroupMap_SetPosition(int *, int);
 void *AllStarGroupMap_InsertTreeEntry(D8008_Tree *, void *, void *);
 
 void *AllStarGroupMap_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_150028);
-    AllStarGroupMap_InitTree((char *)arg0 + 4);
+    *(void * *)&((AllStarGroupMap *)arg0)->unk0 = ((u8 *)lbl_1_data_150028);
+    AllStarGroupMap_InitTree((u8 *)&((AllStarGroupMap *)arg0)->unk4);
     return arg0;
 }
 
 void *AllStarGroupMap_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_150028);
+        *(void * *)&((AllStarGroupMap *)arg0)->unk0 = ((u8 *)lbl_1_data_150028);
         AllStarGroupMap_Clear(arg0);
-        AllStarGroupMap_DestroyTree((s32)arg0 + 4, -1);
+        AllStarGroupMap_DestroyTree((s32)&((AllStarGroupMap *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -888,7 +890,7 @@ D8008_Node *AllStarGroupMap_FindTreeEntry(D8008_Tree *, void *);
 void AllStarGroupPlayers_InitTree(void *);
 
 void AllStarGroupMap_Clear(void *arg0) {
-    AllStarGroupMap_ClearTree((char *)arg0 + 4);
+    AllStarGroupMap_ClearTree((u8 *)&((AllStarGroupMap *)arg0)->unk4);
 }
 
 void AllStarGroupMap_GetEnd(int *arg0) {
@@ -900,16 +902,16 @@ void AllStarGroupMap_Find(int *arg0, void *arg1, void *arg2) {
 }
 
 void *AllStarGroupPlayers_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_150034);
-    AllStarGroupPlayers_InitTree((char *)arg0 + 4);
+    *(void * *)&((AllStarGroupPlayers *)arg0)->unk0 = ((u8 *)lbl_1_data_150034);
+    AllStarGroupPlayers_InitTree((u8 *)&((AllStarGroupPlayers *)arg0)->unk4);
     return arg0;
 }
 
 void *AllStarGroupPlayers_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_150034);
+        *(void * *)&((AllStarGroupPlayers *)arg0)->unk0 = ((u8 *)lbl_1_data_150034);
         AllStarGroupPlayers_Clear(arg0);
-        AllStarGroupPlayers_DestroyTree((s32)arg0 + 4, -1);
+        AllStarGroupPlayers_DestroyTree((s32)&((AllStarGroupPlayers *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -929,7 +931,7 @@ void AllStarGroupPlayers_FreeNodes(D8008_Tree *tree, D8008_Node *node);
 void AllStarGroupPlayers_SetPosition(int* arg0, int arg1);
 
 s32 AllStarGroupPlayers_Clear(void *arg0) {
-    return AllStarGroupPlayers_ClearTree((char *)arg0 + 4);
+    return AllStarGroupPlayers_ClearTree((u8 *)&((AllStarGroupPlayers *)arg0)->unk4);
 }
 
 void AllStarGroupPlayers_GetFirst(int *arg0, void *arg1) {

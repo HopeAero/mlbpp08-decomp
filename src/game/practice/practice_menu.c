@@ -22,6 +22,8 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/edit/looks_editor.h"
 #include "game/roster/player_code.h"
+#include "game/match/game_state.h"
+#include "game/quick_play/mini_match_state.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 extern MSortState I296;
@@ -62,8 +64,8 @@ struct VDelObj {
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].state != 0) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].step >= 2) return 1;
     return 0;
 }
 
@@ -358,11 +360,11 @@ typedef struct PracticeMenu {
     /* 2938 */ void *unk2938;
     /* 293C */ u8 pad293C[0x24];
     /* 2960 */ void *unk2960;
-    /* 2964 */ u8 obj2964[0x4];
+    /* 2964 */ u8 listCursor[0x4];
 } PracticeMenu;
 void *PracticeMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy(((PracticeMenu *)arg0)->obj2964, -1);
+        ListCursor_Destroy(((PracticeMenu *)arg0)->listCursor, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -383,7 +385,7 @@ void PracticeMenu_Build(void *arg0) {
     }
     MenuScreen_Build(arg0);
     PracticeMenu_BuildParts(arg0);
-    *(u16 *)(gGameState + 0x13E) = 0;
+    ((GameState *)gGameState)->practiceZones = 0;
     Screen_SetState(arg0, 5);
 }
 #pragma cplusplus on
@@ -469,14 +471,14 @@ extern "C" void PracticeMenu_Release(void *arg0) {
         if (p != 0) {
             p->vf08(1);
         }
-        *(VDelObj **)((u8 *)&((PracticeMenu *)arg0)->unk2938) = 0;
+        *(VDelObj **)&((PracticeMenu *)arg0)->unk2938 = 0;
     }
     p = ((VDelObj *)((PracticeMenu *)arg0)->unk2960);
     if (p != 0) {
         if (p != 0) {
             p->vf08(1);
         }
-        *(VDelObj **)((u8 *)&((PracticeMenu *)arg0)->unk2960) = 0;
+        *(VDelObj **)&((PracticeMenu *)arg0)->unk2960 = 0;
     }
     fn_1_E4D1C(arg0);
 }

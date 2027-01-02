@@ -1,5 +1,7 @@
 /* LifeProfileSheet, LifeTraitRowHolder and LifeYearRowHolder. Code from 0x49BCB4 to 0x49D3B8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -134,33 +136,37 @@ extern "C" void *LifePrizeRowHolder_Destroy(void *, s32);
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 
+/* 0x350 bytes */
 typedef struct LifeProfileSheet {
-    /* 0000 */ u8 pad0[0xE0];
-    /* 00E0 */ u8 objE0[0x10];
-    /* 00F0 */ u8 objF0[0x4];
-    /* 00F4 */ f32 unkF4;
-    /* 00F8 */ u8 padF8[0x8];
-    /* 0100 */ u8 obj100[0x4];
-    /* 0104 */ f32 unk104;
-    /* 0108 */ u8 pad108[0x8];
-    /* 0110 */ u8 obj110[0x28];
-    /* 0138 */ u8 obj138[0x28];
-    /* 0160 */ void *unk160;
-    /* 0164 */ s32 unk164;
-    /* 0168 */ void *unk168;
-    /* 016C */ void *unk16C;
-    /* 0170 */ void *unk170;
-    /* 0174 */ s32 unk174;
-    /* 0178 */ void *unk178;
-    /* 017C */ void *unk17C;
-    /* 0180 */ u8 obj180[0x48];
-    /* 01C8 */ u8 obj1C8[0x90];
-    /* 0258 */ u8 obj258[0x48];
-    /* 02A0 */ u8 obj2A0[0x90];
-    /* 0330 */ u8 obj330[0x14];
-    /* 0344 */ u8 obj344[0x4];
-    /* 0348 */ u8 obj348[0x4];
+    /* 000 */ Pane pane;
+    /* 0DC */ u8 padDC[0x4];
+    /* 0E0 */ u8 objE0[16];
+    /* 0F0 */ u8 objF0[4];
+    /* 0F4 */ f32 unkF4;
+    /* 0F8 */ u8 padF8[0x8];
+    /* 100 */ u8 obj100[4];
+    /* 104 */ f32 unk104;
+    /* 108 */ u8 pad108[0x8];
+    /* 110 */ u8 obj110[0x28];
+    /* 138 */ u8 obj138[0x28];
+    /* 160 */ void *surfBuilder160;
+    /* 164 */ s32 unk164;
+    /* 168 */ void *surfBuilder168;
+    /* 16C */ void *surfBuilder16C;
+    /* 170 */ void *picture170;
+    /* 174 */ s32 unk174;
+    /* 178 */ void *picture178;
+    /* 17C */ void *picture17C;
+    /* 180 */ u8 obj180[0x48];
+    /* 1C8 */ u8 obj1C8[0x90];
+    /* 258 */ u8 obj258[0x48];
+    /* 2A0 */ u8 obj2A0[0x90];
+    /* 330 */ u8 obj330[20];
+    /* 344 */ void *lifeOriginBox;
+    /* 348 */ void *lifeClubIcons;
+    /* 34C */ u8 pad34C[0x4];
 } LifeProfileSheet;
+
 /* Gives the sheet with the profile and the prizes of the player its starting values. */
 void *LifeProfileSheet_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
@@ -169,21 +175,21 @@ void *LifeProfileSheet_Create(void *arg0) {
     Math_ClearVec4(((LifeProfileSheet *)p)->objE0);
     Math_ClearVec4(((LifeProfileSheet *)p)->objF0);
     Math_ClearVec4(((LifeProfileSheet *)p)->obj100);
-    *(s32 *)((u8 *)&((LifeProfileSheet *)p)->unk170) = 0;
+    *(s32 *)((u8 *)&((LifeProfileSheet *)p)->picture170) = 0;
     ((LifeProfileSheet *)p)->unk174 = 0;
-    *(s32 *)((u8 *)&((LifeProfileSheet *)p)->unk178) = 0;
-    *(s32 *)((u8 *)&((LifeProfileSheet *)p)->unk17C) = 0;
+    *(s32 *)((u8 *)&((LifeProfileSheet *)p)->picture178) = 0;
+    *(s32 *)((u8 *)&((LifeProfileSheet *)p)->picture17C) = 0;
     __construct_array(((LifeProfileSheet *)p)->obj180, LifePrizeRowHolder_InitNull, LifePrizeRowHolder_Destroy, 4, 0x12);
     __construct_array(((LifeProfileSheet *)p)->obj1C8, LifeYearRowHolder_InitNull, LifeYearRowHolder_Destroy, 4, 0x24);
     __construct_array(((LifeProfileSheet *)p)->obj258, LifePrizeRowHolder_InitNull, LifePrizeRowHolder_Destroy, 4, 0x12);
     __construct_array(((LifeProfileSheet *)p)->obj2A0, LifeYearRowHolder_InitNull, LifeYearRowHolder_Destroy, 4, 0x24);
     __construct_array(((LifeProfileSheet *)p)->obj330, LifeTraitRowHolder_InitNull, LifeTraitRowHolder_Destroy, 4, 5);
-    LifeOriginBoxHolder_Init((int *)(((LifeProfileSheet *)p)->obj344), 0);
-    LifeClubIconsHolder_Init((int *)(((LifeProfileSheet *)p)->obj348), 0);
-    *(s32 *)((u8 *)&((LifeProfileSheet *)p)->unk160) = 0;
+    LifeOriginBoxHolder_Init((int *)(&((LifeProfileSheet *)p)->lifeOriginBox), 0);
+    LifeClubIconsHolder_Init((int *)(&((LifeProfileSheet *)p)->lifeClubIcons), 0);
+    *(s32 *)((u8 *)&((LifeProfileSheet *)p)->surfBuilder160) = 0;
     ((LifeProfileSheet *)p)->unk164 = 0;
-    *(s32 *)((u8 *)&((LifeProfileSheet *)p)->unk168) = 0;
-    *(s32 *)((u8 *)&((LifeProfileSheet *)p)->unk16C) = 0;
+    *(s32 *)((u8 *)&((LifeProfileSheet *)p)->surfBuilder168) = 0;
+    *(s32 *)((u8 *)&((LifeProfileSheet *)p)->surfBuilder16C) = 0;
     return arg0;
 }
 #pragma use_lmw_stmw reset
@@ -219,33 +225,33 @@ extern "C" void *LifeProfileSheet_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         u32 off;
         u32 i;
-        *(void ***)p = lbl_1_data_13CEC8;
+        ((LifeProfileSheet *)p)->pane.node.vtbl = lbl_1_data_13CEC8;
         for (i = 0; i < 4; ++i) {
             off = (u8)i * 4;
-            VObjDel44E4D4 *o = *(VObjDel44E4D4 **)(p + off + 0x160);
+            VObjDel44E4D4 *o = *(VObjDel44E4D4 **)(p + off + OFFSET_OF(LifeProfileSheet, surfBuilder160));
             if (o != 0) {
                 delete o;
-                *(VObjDel44E4D4 **)(p + off + 0x160) = 0;
+                *(VObjDel44E4D4 **)(p + off + OFFSET_OF(LifeProfileSheet, surfBuilder160)) = 0;
             }
         }
-        if (((VObjDel44E4D4 *)((LifeProfileSheet *)p)->unk170) != 0) {
-            delete ((VObjDel44E4D4 *)((LifeProfileSheet *)p)->unk170);
-            *(s32 *)((u8 *)&((LifeProfileSheet *)p)->unk170) = 0;
+        if (((VObjDel44E4D4 *)((LifeProfileSheet *)p)->picture170) != 0) {
+            delete ((VObjDel44E4D4 *)((LifeProfileSheet *)p)->picture170);
+            *(s32 *)((u8 *)&((LifeProfileSheet *)p)->picture170) = 0;
         }
         if (*(VObjDel44E4D4 **)((u8 *)&((LifeProfileSheet *)p)->unk174) != 0) {
             delete *(VObjDel44E4D4 **)((u8 *)&((LifeProfileSheet *)p)->unk174);
             ((LifeProfileSheet *)p)->unk174 = 0;
         }
-        if (((VObjDel44E4D4 *)((LifeProfileSheet *)p)->unk178) != 0) {
-            delete ((VObjDel44E4D4 *)((LifeProfileSheet *)p)->unk178);
-            *(s32 *)((u8 *)&((LifeProfileSheet *)p)->unk178) = 0;
+        if (((VObjDel44E4D4 *)((LifeProfileSheet *)p)->picture178) != 0) {
+            delete ((VObjDel44E4D4 *)((LifeProfileSheet *)p)->picture178);
+            *(s32 *)((u8 *)&((LifeProfileSheet *)p)->picture178) = 0;
         }
-        if (((VObjDel44E4D4 *)((LifeProfileSheet *)p)->unk17C) != 0) {
-            delete ((VObjDel44E4D4 *)((LifeProfileSheet *)p)->unk17C);
-            *(s32 *)((u8 *)&((LifeProfileSheet *)p)->unk17C) = 0;
+        if (((VObjDel44E4D4 *)((LifeProfileSheet *)p)->picture17C) != 0) {
+            delete ((VObjDel44E4D4 *)((LifeProfileSheet *)p)->picture17C);
+            *(s32 *)((u8 *)&((LifeProfileSheet *)p)->picture17C) = 0;
         }
-        LifeClubIconsHolder_Destroy(((LifeProfileSheet *)p)->obj348, -1);
-        LifeOriginBoxHolder_Destroy(((LifeProfileSheet *)p)->obj344, -1);
+        LifeClubIconsHolder_Destroy(&((LifeProfileSheet *)p)->lifeClubIcons, -1);
+        LifeOriginBoxHolder_Destroy(&((LifeProfileSheet *)p)->lifeOriginBox, -1);
         __destroy_arr(((LifeProfileSheet *)p)->obj330, (void *)LifeTraitRowHolder_Destroy, 4, 5);
         __destroy_arr(((LifeProfileSheet *)p)->obj2A0, (void *)LifeYearRowHolder_Destroy, 4, 0x24);
         __destroy_arr(((LifeProfileSheet *)p)->obj258, (void *)LifePrizeRowHolder_Destroy, 4, 0x12);
@@ -333,46 +339,46 @@ extern "C" void LifeProfileSheet_BuildProfileTitle(void *p) {
     // The origin pair follows the lookup IDs in the pooled data.
     Layout_LoadPoint(buf, d[0], *(s32 *)((u32)d + 0x28));
     Math_CopyVec4_F118(((LifeProfileSheet *)arg0)->objE0, buf);
-    ((LifeProfileSheet *)arg0)->unk160 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(((LifeProfileSheet *)arg0)->unk160, d[0], pp[0]);
-    SurfBuilder_AddFromFile(((LifeProfileSheet *)arg0)->unk160, d[0], q[0]);
-    ((LifeProfileSheet *)arg0)->unk170 = Picture_AddEmpty(arg0);
-    Pane_SetRoot(((LifeProfileSheet *)arg0)->unk170, 0);
-    Picture_SetData(((LifeProfileSheet *)arg0)->unk170, SurfBuilder_Build(((LifeProfileSheet *)arg0)->unk160, 1));
-    Pane_SetPos(((LifeProfileSheet *)arg0)->unk170, buf);
-    ((VObj49D7B0 *)((LifeProfileSheet *)arg0)->unk170)->vf10(1);
-    SurfBuilder_Clear(((LifeProfileSheet *)arg0)->unk160);
+    ((LifeProfileSheet *)arg0)->surfBuilder160 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((LifeProfileSheet *)arg0)->surfBuilder160, d[0], pp[0]);
+    SurfBuilder_AddFromFile(((LifeProfileSheet *)arg0)->surfBuilder160, d[0], q[0]);
+    ((LifeProfileSheet *)arg0)->picture170 = Picture_AddEmpty(arg0);
+    Pane_SetRoot(((LifeProfileSheet *)arg0)->picture170, 0);
+    Picture_SetData(((LifeProfileSheet *)arg0)->picture170, SurfBuilder_Build(((LifeProfileSheet *)arg0)->surfBuilder160, 1));
+    Pane_SetPos(((LifeProfileSheet *)arg0)->picture170, buf);
+    ((VObj49D7B0 *)((LifeProfileSheet *)arg0)->picture170)->vf10(1);
+    SurfBuilder_Clear(((LifeProfileSheet *)arg0)->surfBuilder160);
 }
 #pragma cplusplus on
 /* Puts the heading of the prizes part. */
 extern "C" void LifeProfileSheet_BuildPrizeTitle(void *p) {
     u8 *arg0 = (u8 *)p;
-    ((LifeProfileSheet *)arg0)->unk168 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(((LifeProfileSheet *)arg0)->unk168, lbl_1_data_13CE90[0], sIds13CEA8[2]);
-    SurfBuilder_AddFromFile(((LifeProfileSheet *)arg0)->unk168, lbl_1_data_13CE90[0], sIds13CE98[2]);
-    ((LifeProfileSheet *)arg0)->unk178 = Picture_AddEmpty(arg0);
-    Pane_SetRoot(((LifeProfileSheet *)arg0)->unk178, 0);
-    Picture_SetData(((LifeProfileSheet *)arg0)->unk178, SurfBuilder_Build(((LifeProfileSheet *)arg0)->unk168, 1));
-    Pane_SetPos(((LifeProfileSheet *)arg0)->unk178, ((LifeProfileSheet *)arg0)->objE0);
-    ((VObj49D7B0 *)((LifeProfileSheet *)arg0)->unk178)->vf10(1);
-    SurfBuilder_Clear(((LifeProfileSheet *)arg0)->unk168);
-    Vec_AddSelf(arg0 + 0xE0, ((LifeProfileSheet *)arg0)->obj100);
+    ((LifeProfileSheet *)arg0)->surfBuilder168 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((LifeProfileSheet *)arg0)->surfBuilder168, lbl_1_data_13CE90[0], sIds13CEA8[2]);
+    SurfBuilder_AddFromFile(((LifeProfileSheet *)arg0)->surfBuilder168, lbl_1_data_13CE90[0], sIds13CE98[2]);
+    ((LifeProfileSheet *)arg0)->picture178 = Picture_AddEmpty(arg0);
+    Pane_SetRoot(((LifeProfileSheet *)arg0)->picture178, 0);
+    Picture_SetData(((LifeProfileSheet *)arg0)->picture178, SurfBuilder_Build(((LifeProfileSheet *)arg0)->surfBuilder168, 1));
+    Pane_SetPos(((LifeProfileSheet *)arg0)->picture178, ((LifeProfileSheet *)arg0)->objE0);
+    ((VObj49D7B0 *)((LifeProfileSheet *)arg0)->picture178)->vf10(1);
+    SurfBuilder_Clear(((LifeProfileSheet *)arg0)->surfBuilder168);
+    Vec_AddSelf(arg0 + OFFSET_OF(LifeProfileSheet, objE0), ((LifeProfileSheet *)arg0)->obj100);
 }
 
 #pragma cplusplus on
 /* Puts the heading of the clubs of his career. */
 extern "C" void LifeProfileSheet_BuildClubTitle(void *p) {
     u8 *arg0 = (u8 *)p;
-    ((LifeProfileSheet *)arg0)->unk16C = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(((LifeProfileSheet *)arg0)->unk16C, lbl_1_data_13CE90[0], sIds13CEA8[3]);
-    SurfBuilder_AddFromFile(((LifeProfileSheet *)arg0)->unk16C, lbl_1_data_13CE90[0], sIds13CE98[3]);
-    ((LifeProfileSheet *)arg0)->unk17C = Picture_AddEmpty(arg0);
-    Pane_SetRoot(((LifeProfileSheet *)arg0)->unk17C, 0);
-    Picture_SetData(((LifeProfileSheet *)arg0)->unk17C, SurfBuilder_Build(((LifeProfileSheet *)arg0)->unk16C, 1));
-    Pane_SetPos(((LifeProfileSheet *)arg0)->unk17C, ((LifeProfileSheet *)arg0)->objE0);
-    ((VObj49D7B0 *)((LifeProfileSheet *)arg0)->unk17C)->vf10(1);
-    SurfBuilder_Clear(((LifeProfileSheet *)arg0)->unk16C);
-    Vec_AddSelf(arg0 + 0xE0, ((LifeProfileSheet *)arg0)->obj100);
+    ((LifeProfileSheet *)arg0)->surfBuilder16C = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((LifeProfileSheet *)arg0)->surfBuilder16C, lbl_1_data_13CE90[0], sIds13CEA8[3]);
+    SurfBuilder_AddFromFile(((LifeProfileSheet *)arg0)->surfBuilder16C, lbl_1_data_13CE90[0], sIds13CE98[3]);
+    ((LifeProfileSheet *)arg0)->picture17C = Picture_AddEmpty(arg0);
+    Pane_SetRoot(((LifeProfileSheet *)arg0)->picture17C, 0);
+    Picture_SetData(((LifeProfileSheet *)arg0)->picture17C, SurfBuilder_Build(((LifeProfileSheet *)arg0)->surfBuilder16C, 1));
+    Pane_SetPos(((LifeProfileSheet *)arg0)->picture17C, ((LifeProfileSheet *)arg0)->objE0);
+    ((VObj49D7B0 *)((LifeProfileSheet *)arg0)->picture17C)->vf10(1);
+    SurfBuilder_Clear(((LifeProfileSheet *)arg0)->surfBuilder16C);
+    Vec_AddSelf(arg0 + OFFSET_OF(LifeProfileSheet, objE0), ((LifeProfileSheet *)arg0)->obj100);
 }
 #pragma cplusplus reset
 
@@ -387,7 +393,7 @@ extern "C" void LifeProfileSheet_AddPrizeRow(u8 *arg0, u32 arg1, void *arg2) {
     Pane_SetRoot(LifePrizeRowHolder_Access(p), 0);
     Pane_SetPos(LifePrizeRowHolder_Access(p), ((LifeProfileSheet *)arg0)->objE0);
     ((VObj49D7B0 *)LifePrizeRowHolder_Access(p))->vf10(1);
-    Vec_AddSelf(arg0 + 0xE0, ((LifeProfileSheet *)arg0)->objF0);
+    Vec_AddSelf(arg0 + OFFSET_OF(LifeProfileSheet, objE0), ((LifeProfileSheet *)arg0)->objF0);
 }
 
 extern void LifeYearRowHolder_Set(void *, void *);
@@ -398,11 +404,11 @@ extern "C" void LifeProfileSheet_AddYearRow(void *a0, s32 arg1, void *arg2) {
     u8 *arg0 = (u8 *)a0;
     if ((u32)lbl_1_bss_1DA3C < 0x24) {
         void *r = ((void *(*)(void *))LifeYearRow_New)(arg0);
-        LifeYearRowHolder_Set(arg0 + 0x2A0 + lbl_1_bss_1DA3C * 4, r);
-        Pane_SetRoot(LifeYearRowHolder_Access(arg0 + 0x2A0 + lbl_1_bss_1DA3C * 4), 0);
-        Pane_SetPos(LifeYearRowHolder_Access(arg0 + 0x2A0 + lbl_1_bss_1DA3C * 4), ((LifeProfileSheet *)arg0)->objE0);
-        ((VObj49D7B0 *)LifeYearRowHolder_Access(arg0 + 0x2A0 + lbl_1_bss_1DA3C * 4))->vf10(1);
-        Vec_AddSelf(arg0 + 0xE0, ((LifeProfileSheet *)arg0)->objF0);
+        LifeYearRowHolder_Set(arg0 + OFFSET_OF(LifeProfileSheet, obj2A0) + lbl_1_bss_1DA3C * 4, r);
+        Pane_SetRoot(LifeYearRowHolder_Access(arg0 + OFFSET_OF(LifeProfileSheet, obj2A0) + lbl_1_bss_1DA3C * 4), 0);
+        Pane_SetPos(LifeYearRowHolder_Access(arg0 + OFFSET_OF(LifeProfileSheet, obj2A0) + lbl_1_bss_1DA3C * 4), ((LifeProfileSheet *)arg0)->objE0);
+        ((VObj49D7B0 *)LifeYearRowHolder_Access(arg0 + OFFSET_OF(LifeProfileSheet, obj2A0) + lbl_1_bss_1DA3C * 4))->vf10(1);
+        Vec_AddSelf(arg0 + OFFSET_OF(LifeProfileSheet, objE0), ((LifeProfileSheet *)arg0)->objF0);
         lbl_1_bss_1DA3C++;
     }
 }
@@ -418,9 +424,9 @@ extern "C" void LifeProfileSheet_BuildTraitRows(u8 *arg0) {
     for (i = 0; i < 5; i++) {
         LifeTraitRowHolder_Set(p, LifeTraitRow_New(arg0, (void *)i));
         Pane_SetRoot(LifeTraitRowHolder_Access(p), 0);
-        Pane_SetPos(LifeTraitRowHolder_Access(p), arg0 + 0xE0);
+        Pane_SetPos(LifeTraitRowHolder_Access(p), arg0 + OFFSET_OF(LifeProfileSheet, objE0));
         ((VObj49D7B0 *)LifeTraitRowHolder_Access(p))->vf10(1);
-        Vec_AddSelf(arg0 + 0xE0, arg0 + 0xF0);
+        Vec_AddSelf(arg0 + OFFSET_OF(LifeProfileSheet, objE0), arg0 + OFFSET_OF(LifeProfileSheet, objF0));
         p += 4;
     }
 }
@@ -432,21 +438,21 @@ extern "C" void LifeProfileSheet_BuildTraitRows(u8 *arg0) {
 /* Adds the part that tells how the career started. */
 extern "C" void LifeProfileSheet_BuildOrigin(u8 *arg0) {
     Vec_AddSelf(((LifeProfileSheet *)arg0)->objE0, ((LifeProfileSheet *)arg0)->obj100);
-    LifeOriginBoxHolder_Set(((LifeProfileSheet *)arg0)->obj344, LifeOriginBox_New(arg0));
-    Pane_SetRoot(LifeOriginBoxHolder_Access(arg0 + 0x344), 0);
-    Pane_SetPos(LifeOriginBoxHolder_Access(arg0 + 0x344), arg0 + 0xE0);
-    ((VObj49D7B0 *)LifeOriginBoxHolder_Access(arg0 + 0x344))->vf10(1);
-    Vec_AddSelf(arg0 + 0xE0, ((LifeProfileSheet *)arg0)->objF0);
+    LifeOriginBoxHolder_Set(&((LifeProfileSheet *)arg0)->lifeOriginBox, LifeOriginBox_New(arg0));
+    Pane_SetRoot(LifeOriginBoxHolder_Access(arg0 + OFFSET_OF(LifeProfileSheet, lifeOriginBox)), 0);
+    Pane_SetPos(LifeOriginBoxHolder_Access(arg0 + OFFSET_OF(LifeProfileSheet, lifeOriginBox)), arg0 + OFFSET_OF(LifeProfileSheet, objE0));
+    ((VObj49D7B0 *)LifeOriginBoxHolder_Access(arg0 + OFFSET_OF(LifeProfileSheet, lifeOriginBox)))->vf10(1);
+    Vec_AddSelf(arg0 + OFFSET_OF(LifeProfileSheet, objE0), ((LifeProfileSheet *)arg0)->objF0);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 /* Adds the logos of the clubs of his career. */
 extern "C" void LifeProfileSheet_BuildClubs(u8 *arg0) {
-    LifeClubIconsHolder_Set(((LifeProfileSheet *)arg0)->obj348, LifeClubIcons_New(arg0));
-    Pane_SetRoot(LifeClubIconsHolder_Access(arg0 + 0x348), 0);
-    Pane_SetPos(LifeClubIconsHolder_Access(arg0 + 0x348), ((LifeProfileSheet *)arg0)->objE0);
-    ((VObj49D7B0 *)LifeClubIconsHolder_Access(arg0 + 0x348))->vf10(1);
+    LifeClubIconsHolder_Set(&((LifeProfileSheet *)arg0)->lifeClubIcons, LifeClubIcons_New(arg0));
+    Pane_SetRoot(LifeClubIconsHolder_Access(arg0 + OFFSET_OF(LifeProfileSheet, lifeClubIcons)), 0);
+    Pane_SetPos(LifeClubIconsHolder_Access(arg0 + OFFSET_OF(LifeProfileSheet, lifeClubIcons)), ((LifeProfileSheet *)arg0)->objE0);
+    ((VObj49D7B0 *)LifeClubIconsHolder_Access(arg0 + OFFSET_OF(LifeProfileSheet, lifeClubIcons)))->vf10(1);
 }
 
 #pragma cplusplus reset
@@ -611,14 +617,18 @@ extern "C" void LifeProfileSheet_MeasureRows(u8 *arg0) {
 
 #pragma cplusplus reset
 
+typedef struct LifeClubIconsHolder {
+    /* 00 */ void *unk0;
+} LifeClubIconsHolder;
+
 /* Sets what the holder of the icons of the hobbies keeps. */
-void LifeClubIconsHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
+void LifeClubIconsHolder_Init(int* arg0, int arg1) { *(int *)&((LifeClubIconsHolder *)arg0)->unk0 = arg1; }
 
 #pragma cplusplus on
 /* Deletes the icons of the hobbies that its holder keeps. */
 extern "C" void *LifeClubIconsHolder_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        VObjDel49CF90 *obj = *(VObjDel49CF90 **)arg0;
+        VObjDel49CF90 *obj = ((VObjDel49CF90 *)((LifeClubIconsHolder *)arg0)->unk0);
         if (obj != NULL) {
             delete obj;
         }
@@ -634,7 +644,7 @@ extern "C" void * LifeClubIconsHolder_Get(void *p);
 extern "C" void * LifeClubIconsHolder_Access(void *p) { return LifeClubIconsHolder_Get(p); }
 /* Gives the icons of the hobbies that its holder keeps. */
 extern "C" void *LifeClubIconsHolder_Get(void *p) {
-    return *(void **)p;
+    return ((LifeClubIconsHolder *)p)->unk0;
 }
 
 #pragma cplusplus reset
@@ -642,22 +652,26 @@ extern "C" void *LifeClubIconsHolder_Get(void *p) {
 #pragma cplusplus on
 /* Changes the icons of the hobbies that a holder keeps and deletes the one before. */
 extern "C" void LifeClubIconsHolder_Set(void *arg0, void *arg1) {
-    VObjDel49CF90 *obj = *(VObjDel49CF90 **)arg0;
+    VObjDel49CF90 *obj = ((VObjDel49CF90 *)((LifeClubIconsHolder *)arg0)->unk0);
     if (obj != NULL && obj != arg1) {
         delete obj;
     }
-    *(void **)arg0 = arg1;
+    ((LifeClubIconsHolder *)arg0)->unk0 = arg1;
 }
 #pragma cplusplus reset
 
+typedef struct LifeOriginBoxHolder {
+    /* 00 */ void *unk0;
+} LifeOriginBoxHolder;
+
 /* Sets what the holder of the part that tells how the career started keeps. */
-void LifeOriginBoxHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
+void LifeOriginBoxHolder_Init(int* arg0, int arg1) { *(int *)&((LifeOriginBoxHolder *)arg0)->unk0 = arg1; }
 
 #pragma cplusplus on
 /* Deletes the part that tells how the career started that its holder keeps. */
 extern "C" void *LifeOriginBoxHolder_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        VObjDel49CF90 *obj = *(VObjDel49CF90 **)arg0;
+        VObjDel49CF90 *obj = ((VObjDel49CF90 *)((LifeOriginBoxHolder *)arg0)->unk0);
         if (obj != NULL) {
             delete obj;
         }
@@ -673,7 +687,7 @@ extern "C" void * LifeOriginBoxHolder_Get(void *arg0);
 extern "C" void * LifeOriginBoxHolder_Access(void *arg0) { return LifeOriginBoxHolder_Get(arg0); }
 /* Gives the part that tells how the career started that its holder keeps. */
 extern "C" void *LifeOriginBoxHolder_Get(void *arg0) {
-    return *(void **)arg0;
+    return ((LifeOriginBoxHolder *)arg0)->unk0;
 }
 
 #pragma cplusplus reset
@@ -681,22 +695,26 @@ extern "C" void *LifeOriginBoxHolder_Get(void *arg0) {
 #pragma cplusplus on
 /* Changes the part that tells how the career started that a holder keeps and deletes the one before. */
 extern "C" void LifeOriginBoxHolder_Set(void *arg0, void *arg1) {
-    VObjDel49CF90 *obj = *(VObjDel49CF90 **)arg0;
+    VObjDel49CF90 *obj = ((VObjDel49CF90 *)((LifeOriginBoxHolder *)arg0)->unk0);
     if (obj != NULL && obj != arg1) {
         delete obj;
     }
-    *(void **)arg0 = arg1;
+    ((LifeOriginBoxHolder *)arg0)->unk0 = arg1;
 }
 #pragma cplusplus reset
 
+typedef struct LifeTraitRowHolder {
+    /* 00 */ void *unk0;
+} LifeTraitRowHolder;
+
 /* Sets what the holder of a row of the profile keeps. */
-void LifeTraitRowHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
+void LifeTraitRowHolder_Init(int* arg0, int arg1) { *(int *)&((LifeTraitRowHolder *)arg0)->unk0 = arg1; }
 
 #pragma cplusplus on
 /* Deletes a row of the profile that its holder keeps. */
 extern "C" void *LifeTraitRowHolder_Destroy(VObjDel44E4D4 **arg0, int arg1) {
     if (arg0 != 0) {
-        VObjDel44E4D4 *p = *arg0;
+        VObjDel44E4D4 *p = ((VObjDel44E4D4 *)((LifeTraitRowHolder *)arg0)->unk0);
         if (p != 0) {
             delete p;
         }
@@ -710,30 +728,34 @@ extern "C" void * LifeTraitRowHolder_Get(void *arg0);
 extern "C" void * LifeTraitRowHolder_Access(void *arg0) { return LifeTraitRowHolder_Get(arg0); }
 /* Gives a row of the profile that its holder keeps. */
 extern "C" void *LifeTraitRowHolder_Get(void *arg0) {
-    return *(void **)arg0;
+    return ((LifeTraitRowHolder *)arg0)->unk0;
 }
 
 #pragma cplusplus on
 /* Changes a row of the profile that a holder keeps and deletes the one before. */
 extern "C" void LifeTraitRowHolder_Set(void *arg0, void *arg1) {
-    VObjDel44E4D4 *p = *(VObjDel44E4D4 **)arg0;
+    VObjDel44E4D4 *p = ((VObjDel44E4D4 *)((LifeTraitRowHolder *)arg0)->unk0);
     if (p != 0 && p != arg1) {
         delete p;
     }
-    *(void **)arg0 = arg1;
+    ((LifeTraitRowHolder *)arg0)->unk0 = arg1;
 }
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
+typedef struct LifeYearRowHolder {
+    /* 00 */ void *unk0;
+} LifeYearRowHolder;
+
 /* Sets what the holder of a row of years keeps. */
-void LifeYearRowHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
+void LifeYearRowHolder_Init(int* arg0, int arg1) { *(int *)&((LifeYearRowHolder *)arg0)->unk0 = arg1; }
 
 #pragma cplusplus on
 /* Deletes a row of years that its holder keeps. */
 extern "C" void *LifeYearRowHolder_Destroy(VObjDel44E4D4 **arg0, int arg1) {
     if (arg0 != 0) {
-        VObjDel44E4D4 *p = *arg0;
+        VObjDel44E4D4 *p = ((VObjDel44E4D4 *)((LifeYearRowHolder *)arg0)->unk0);
         if (p != 0) {
             delete p;
         }
@@ -747,30 +769,34 @@ extern "C" void * LifeYearRowHolder_Get(void *arg0);
 extern "C" void * LifeYearRowHolder_Access(void *arg0) { return LifeYearRowHolder_Get(arg0); }
 /* Gives a row of years that its holder keeps. */
 extern "C" void *LifeYearRowHolder_Get(void *arg0) {
-    return *(void **)arg0;
+    return ((LifeYearRowHolder *)arg0)->unk0;
 }
 
 #pragma cplusplus on
 /* Changes a row of years that a holder keeps and deletes the one before. */
 extern "C" void LifeYearRowHolder_Set(void *arg0, void *arg1) {
-    VObjDel44E4D4 *p = *(VObjDel44E4D4 **)arg0;
+    VObjDel44E4D4 *p = ((VObjDel44E4D4 *)((LifeYearRowHolder *)arg0)->unk0);
     if (p != 0 && p != arg1) {
         delete p;
     }
-    *(void **)arg0 = arg1;
+    ((LifeYearRowHolder *)arg0)->unk0 = arg1;
 }
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
+typedef struct LifePrizeRowHolder {
+    /* 00 */ void *unk0;
+} LifePrizeRowHolder;
+
 /* Sets what the holder of a row with a prize keeps. */
-void LifePrizeRowHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
+void LifePrizeRowHolder_Init(int* arg0, int arg1) { *(int *)&((LifePrizeRowHolder *)arg0)->unk0 = arg1; }
 
 #pragma cplusplus on
 /* Deletes a row with a prize that its holder keeps. */
 extern "C" void *LifePrizeRowHolder_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObjDel49CF90 *p = *(VObjDel49CF90 **)arg0;
+        VObjDel49CF90 *p = ((VObjDel49CF90 *)((LifePrizeRowHolder *)arg0)->unk0);
         if (p != 0) {
             delete p;
         }
@@ -784,7 +810,7 @@ extern "C" void * LifePrizeRowHolder_Get(void *arg0);
 extern "C" void * LifePrizeRowHolder_Access(void *arg0) { return LifePrizeRowHolder_Get(arg0); }
 /* Gives a row with a prize that its holder keeps. */
 extern "C" void *LifePrizeRowHolder_Get(void *arg0) {
-    return *(void **)arg0;
+    return ((LifePrizeRowHolder *)arg0)->unk0;
 }
 
 #pragma cplusplus reset
@@ -792,11 +818,11 @@ extern "C" void *LifePrizeRowHolder_Get(void *arg0) {
 #pragma cplusplus on
 /* Changes a row with a prize that a holder keeps and deletes the one before. */
 extern "C" void LifePrizeRowHolder_Set(void *arg0, void *arg1) {
-    VObjDel49CF90 *p = *(VObjDel49CF90 **)arg0;
+    VObjDel49CF90 *p = ((VObjDel49CF90 *)((LifePrizeRowHolder *)arg0)->unk0);
     if (p != 0 && p != (VObjDel49CF90 *)arg1) {
         delete p;
     }
-    *(void **)arg0 = arg1;
+    ((LifePrizeRowHolder *)arg0)->unk0 = arg1;
 }
 #pragma cplusplus reset
 

@@ -1,5 +1,6 @@
 /* Popup. Code from 0x279014 to 0x279DBC of ovl_main. */
 #include "common.h"
+#include "game/match/at_bat/at_bat_state.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/system/popup.h"
@@ -56,7 +57,7 @@ typedef void (P25E::*P25EFn)(int);
 /* 0 or 1 from the byte at ((u8 *)gMatch)+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
     s32 variant = gMatch->leftPitcher != 0;
-    if (gAtBat[0x375D8] == 1) {
+    if (((AtBatState *)gAtBat)->view == 1) {
         variant ^= 1;
     }
     return variant;

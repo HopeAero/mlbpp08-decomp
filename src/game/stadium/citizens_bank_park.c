@@ -15,16 +15,17 @@
 #include "game/match/field/play_scene.h"
 #include "engine/memory.h"
 #include "engine/system/task.h"
+#include "engine/scene/types.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 #pragma cplusplus on
 static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
+    step = ((Node3D *)part)->position.y + step;
+    ((Node3D *)part)->position.y = step;
     if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
+        ((Node3D *)part)->position.y = limit;
         Node3D_SetChanged(part, 1);
     }
 }
@@ -367,7 +368,7 @@ s32 CitizensBankPark_Open(s32 arg0, s32 arg1, s32 arg2) {
 
 typedef struct CitizensBankPark {
     /* 0000 */ u8 pad0[0x40];
-    /* 0040 */ u8 obj40[0x284];
+    /* 0040 */ u8 playCamera[0x284];
     /* 02C4 */ s32 unk2C4;
     /* 02C8 */ u8 pad2C8[0x2FC];
     /* 05C4 */ s32 unk5C4;
@@ -379,9 +380,12 @@ typedef struct CitizensBankPark {
     /* 0838 */ s32 *unk838;
     /* 083C */ s32 unk83C;
     /* 0840 */ s32 unk840;
-    /* 0844 */ u8 pad844[0x24];
-    /* 0868 */ s32 unk868;
-    /* 086C */ u8 unk86C;
+    u8 pad844[0x18];
+    /* 85C */ f32 angle;
+    /* 860 */ f32 speed;
+    /* 864 */ f32 accel;
+    /* 868 */ s32 count;
+    /* 86C */ u8 active;
 } CitizensBankPark;
 #pragma optimize_for_size on
 /* Prepares Citizens Bank Park (Philadelphia) once its files are loaded and finds the parts of its big bell. */
@@ -450,15 +454,15 @@ extern "C" void CitizensBankPark_RunHomeRunShow(V6F6068 *self, s32 arg1) {
     u8 *p;
     s32 i;
     u8 *obj;
-    if (arg1 == 1 && ((u8 *)self)[0x86C] != 0) {
+    if (arg1 == 1 && ((CitizensBankPark *)self)->active != 0) {
         CitizensBankPark_SwingBell((u8 *)self);
     } else if (arg1 == 0) {
         if (self->vf6C() == 4) {
-            ((u8 *)self)[0x86C] = 1;
-            *(W6F6068 *)((u8 *)self + 0xFC) = *(W6F6068 *)lbl_1_data_166B40;
+            ((CitizensBankPark *)self)->active = 1;
+            *(W6F6068 *)(&((CitizensBankPark *)self)->playCamera[188]) = *(W6F6068 *)lbl_1_data_166B40;
         }
     } else if (arg1 == 2) {
-        if (((u8 *)self)[0x86C] != 0) {
+        if (((CitizensBankPark *)self)->active != 0) {
             p = ((u8 *)self);
             for (i = 0; i < 4; i++) {
                 obj = *(u8 **)(((CitizensBankPark *)self)->unk5F0 + *(s32 *)(p + 0x840) * 4);
@@ -466,9 +470,9 @@ extern "C" void CitizensBankPark_RunHomeRunShow(V6F6068 *self, s32 arg1) {
                 Node3D_SetChanged(obj, 1);
                 p += 8;
             }
-            ((CitizensBankPark *)self)->unk868 = 0;
-            ((u8 *)self)[0x86C] = 0;
-            *(W6F6068 *)((u8 *)self + 0xFC) = *(W6F6068 *)__ptmf_null;
+            ((CitizensBankPark *)self)->count = 0;
+            ((CitizensBankPark *)self)->active = 0;
+            *(W6F6068 *)(&((CitizensBankPark *)self)->playCamera[188]) = *(W6F6068 *)__ptmf_null;
         }
     }
 }
@@ -478,9 +482,9 @@ extern "C" void CitizensBankPark_RunHomeRunShow(V6F6068 *self, s32 arg1) {
    batter. */
 void CitizensBankPark_StartHomeRunCamera(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
-    if (((CitizensBankPark *)arg0)->unk86C != 0) {
+    if (((CitizensBankPark *)arg0)->active != 0) {
         f32 k;
-        PlayCamera_UsePlace(((CitizensBankPark *)arg0)->obj40, 2);
+        PlayCamera_UsePlace(((CitizensBankPark *)arg0)->playCamera, 2);
         v[0] = 388.26208f;
         v[1] = 260.76031f;
         v[2] = -1542.2089f;
@@ -490,10 +494,10 @@ void CitizensBankPark_StartHomeRunCamera(void *arg0) {
         ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
         ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
         k = 15.5f;
-        ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((CitizensBankPark *)arg0)->obj40);
-        *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_166B4C;
+        ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((CitizensBankPark *)arg0)->playCamera);
+        *(Vec3u_6F61B0 *)(&((CitizensBankPark *)arg0)->playCamera[188]) = *(Vec3u_6F61B0 *)lbl_1_data_166B4C;
     } else {
-        PlayCamera_StartHomeRunTrot(((CitizensBankPark *)arg0)->obj40);
+        PlayCamera_StartHomeRunTrot(((CitizensBankPark *)arg0)->playCamera);
     }
 }
 #pragma dont_inline off
@@ -512,19 +516,19 @@ static inline CamPos *cam() { return (CamPos *)gField; }
 /* Keeps the camera on the show of Citizens Bank Park (Philadelphia) for some seconds and then goes on to the
    batter. */
 extern "C" void CitizensBankPark_UpdateHomeRunCamera(void *arg0) {
-    if (((CitizensBankPark *)arg0)->unk86C == 0) {
-        PlayCamera_UpdateHomeRunTrot(((CitizensBankPark *)arg0)->obj40);
-    } else if (PlayCamera_TryCutGameEndingTrot(((CitizensBankPark *)arg0)->obj40) == 0) {
+    if (((CitizensBankPark *)arg0)->active == 0) {
+        PlayCamera_UpdateHomeRunTrot(((CitizensBankPark *)arg0)->playCamera);
+    } else if (PlayCamera_TryCutGameEndingTrot(((CitizensBankPark *)arg0)->playCamera) == 0) {
         if (((CitizensBankPark *)arg0)->unk2C4 > 0) {
             f32 k;
             ((CitizensBankPark *)arg0)->unk2C4 -= 1;
-            PlayCamera_Approach(((CitizensBankPark *)arg0)->obj40, 0.1f);
+            PlayCamera_Approach(((CitizensBankPark *)arg0)->playCamera, 0.1f);
             static const CamTarget target(388.26208f, 320.76031f, -1542.2089f, 1.0f);
             cam()->x = target.x / 10.26739f; cam()->z = target.z / 10.26739f; cam()->y = target.y / 10.26739f;
             k = 15.5f;
-            ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((CitizensBankPark *)arg0)->obj40);
+            ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((CitizensBankPark *)arg0)->playCamera);
         } else if (((CitizensBankPark *)arg0)->unk2C4 == 0) {
-            PlayCamera_StartHomeRunThirdBase(((CitizensBankPark *)arg0)->obj40);
+            PlayCamera_StartHomeRunThirdBase(((CitizensBankPark *)arg0)->playCamera);
         }
     }
 }
@@ -543,44 +547,44 @@ void CitizensBankPark_SwingBell(void *arg0) {
     s32 moving = 0;
     s32 i;
     u8 *obj;
-    ((Self705F50 *)arg0)->angle += ((Self705F50 *)arg0)->speed;
-    if (((Self705F50 *)arg0)->speed > 0.0f) {
-        if (((Self705F50 *)arg0)->angle > 0.08f) {
-            ((Self705F50 *)arg0)->accel = -0.00005f;
+    ((CitizensBankPark *)arg0)->angle += ((CitizensBankPark *)arg0)->speed;
+    if (((CitizensBankPark *)arg0)->speed > 0.0f) {
+        if (((CitizensBankPark *)arg0)->angle > 0.08f) {
+            ((CitizensBankPark *)arg0)->accel = -0.00005f;
             moving = 1;
-        } else if (((Self705F50 *)arg0)->angle < -0.08f) {
-            ((Self705F50 *)arg0)->accel = 0.00005f;
+        } else if (((CitizensBankPark *)arg0)->angle < -0.08f) {
+            ((CitizensBankPark *)arg0)->accel = 0.00005f;
             moving = 1;
         } else {
-            ((Self705F50 *)arg0)->speed = 0.002f;
-            ((Self705F50 *)arg0)->count = 0;
+            ((CitizensBankPark *)arg0)->speed = 0.002f;
+            ((CitizensBankPark *)arg0)->count = 0;
         }
     } else {
-        if (((Self705F50 *)arg0)->angle < -0.08f) {
-            ((Self705F50 *)arg0)->accel = 0.00005f;
+        if (((CitizensBankPark *)arg0)->angle < -0.08f) {
+            ((CitizensBankPark *)arg0)->accel = 0.00005f;
             moving = 1;
-        } else if (((Self705F50 *)arg0)->angle > 0.08f) {
-            ((Self705F50 *)arg0)->accel = -0.00005f;
+        } else if (((CitizensBankPark *)arg0)->angle > 0.08f) {
+            ((CitizensBankPark *)arg0)->accel = -0.00005f;
             moving = 1;
         } else {
-            ((Self705F50 *)arg0)->speed = -0.002f;
-            ((Self705F50 *)arg0)->count = 0;
+            ((CitizensBankPark *)arg0)->speed = -0.002f;
+            ((CitizensBankPark *)arg0)->count = 0;
         }
     }
     if (moving) {
-        ((Self705F50 *)arg0)->speed += ((Self705F50 *)arg0)->accel;
-        ((Self705F50 *)arg0)->count++;
+        ((CitizensBankPark *)arg0)->speed += ((CitizensBankPark *)arg0)->accel;
+        ((CitizensBankPark *)arg0)->count++;
     }
-    if (((Self705F50 *)arg0)->count > 40) {
-        ((Self705F50 *)arg0)->count = 0;
-        ((Self705F50 *)arg0)->speed = -((Self705F50 *)arg0)->speed;
-        if (((Self705F50 *)arg0)->angle > 0.08f) ((Self705F50 *)arg0)->speed = -0.00005f;
-        else ((Self705F50 *)arg0)->speed = 0.00005f;
+    if (((CitizensBankPark *)arg0)->count > 40) {
+        ((CitizensBankPark *)arg0)->count = 0;
+        ((CitizensBankPark *)arg0)->speed = -((CitizensBankPark *)arg0)->speed;
+        if (((CitizensBankPark *)arg0)->angle > 0.08f) ((CitizensBankPark *)arg0)->speed = -0.00005f;
+        else ((CitizensBankPark *)arg0)->speed = 0.00005f;
     }
     for (i = 0; i < 4; i++) {
-        obj = ((Self705F50 *)arg0)->list[((Self705F50 *)arg0)->wing[i].slot];
-        if (((Self705F50 *)arg0)->wing[i].side == 1) *(f32 *)(obj + 0x58) = ((Self705F50 *)arg0)->angle;
-        else *(f32 *)(obj + 0x58) = 0.5f * -((Self705F50 *)arg0)->angle;
+        obj = ((u8 **)((CitizensBankPark *)arg0)->unk5F0)[((Self705F50 *)arg0)->wing[i].slot];
+        if (((Self705F50 *)arg0)->wing[i].side == 1) *(f32 *)(obj + 0x58) = ((CitizensBankPark *)arg0)->angle;
+        else *(f32 *)(obj + 0x58) = 0.5f * -((CitizensBankPark *)arg0)->angle;
         Angle_WrapVec3(obj + 0x50);
         Node3D_SetChanged(obj, 1);
     }
@@ -649,7 +653,7 @@ void PncPark_ChangeWind(u8 *arg0, s32 arg1) {
 
 /* Hides the ball when a home run leaves PNC Park (Pittsburgh) and falls into the water of the river. */
 void PncPark_HideSplashedBall(void) {
-    if (gField->leftStadium == 1 && gField->outOfSight != 0 && Play_GetScene() != 0) {
+    if (((FieldPlay *)gField)->unk272 == 1 && ((FieldPlay *)gField)->outOfSight != 0 && Play_GetScene() != 0) {
         PlayScene_HideBall(Play_GetScene());
         PlayScene_HideBallShadow(Play_GetScene());
     }

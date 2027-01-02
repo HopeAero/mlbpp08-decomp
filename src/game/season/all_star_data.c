@@ -111,9 +111,13 @@ void AllStar_AddPlayerEntry(void *arg0, void *arg1, void *arg2) {
     }
 }
 
+typedef struct AllStarPlayer {
+    /* 0000 */ u8 pad0[0x28];
+    /* 0028 */ void *unk28;
+} AllStarPlayer;
 void *AllStarPlayer_InitWithVotes(void *arg0, void *arg1) {
     AwardEntry_Clear(arg0);
-    *(void **)((char *)arg0 + 0x28) = arg1;
+    ((AllStarPlayer *)arg0)->unk28 = arg1;
     return arg0;
 }
 

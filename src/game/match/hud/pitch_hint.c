@@ -14,6 +14,8 @@
 #include "game/success/success_congrats.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/match/at_bat/broken_bat.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/match_state.h"
 
 extern u8 *gMatch;
 
@@ -158,7 +160,8 @@ void *PitchHint_New(void *arg0, void *arg1) {
 }
 
 typedef struct PitchHint {
-    /* 0000 */ u8 pad0[0x38];
+    /* 000 */ void *unk0;
+    u8 pad4[0x34];
     /* 0038 */ s32 unk38;
     /* 003C */ s16 unk3C;
     /* 003E */ s16 unk3E;
@@ -175,20 +178,20 @@ typedef struct PitchHint {
     /* 0140 */ s32 unk140;
     /* 0144 */ void *unk144;
     /* 0148 */ u8 pad148[0x8];
-    /* 0150 */ u8 obj150[0x100];
+    /* 0150 */ u8 picture1[0x100];
     /* 0250 */ u8 obj250[0xE0];
-    /* 0330 */ u8 obj330[0x100];
+    /* 0330 */ u8 picture2[0x100];
     /* 0430 */ u8 obj430[0xE0];
-    /* 0510 */ u8 obj510[0x100];
+    /* 0510 */ u8 picture3[0x100];
     /* 0610 */ s32 unk610;
     /* 0614 */ u8 pad614[0xC];
-    /* 0620 */ u8 obj620[0x4];
+    /* 0620 */ u8 picture4[0x4];
 } PitchHint;
 /* Prepares the empty hint of the next pitch. */
 void *PitchHint_Create(u8 *arg0, void *arg1) {
     extern void *lbl_1_data_138F0[];
     UpdateTask_Create(arg0);
-    *(void ***)arg0 = lbl_1_data_138F0;
+    *(void ***)&((PitchHint *)arg0)->unk0 = lbl_1_data_138F0;
     ((PitchHint *)arg0)->unk38 = 0;
     ((PitchHint *)arg0)->unk3C = 0x15;
     ((PitchHint *)arg0)->unk3E = 0x17;
@@ -199,14 +202,14 @@ void *PitchHint_Create(u8 *arg0, void *arg1) {
     ((PitchHint *)arg0)->unk138 = 0;
     ((PitchHint *)arg0)->unk13C = 0;
     ((PitchHint *)arg0)->unk140 = 0;
-    *(s32 *)((u8 *)&((PitchHint *)arg0)->unk144) = 0;
-    Picture_Create(((PitchHint *)arg0)->obj150);
+    *(s32 *)&((PitchHint *)arg0)->unk144 = 0;
+    Picture_Create(((PitchHint *)arg0)->picture1);
     Pane_Create(((PitchHint *)arg0)->obj250);
-    Picture_Create(((PitchHint *)arg0)->obj330);
+    Picture_Create(((PitchHint *)arg0)->picture2);
     Pane_Create(((PitchHint *)arg0)->obj430);
-    Picture_Create(((PitchHint *)arg0)->obj510);
+    Picture_Create(((PitchHint *)arg0)->picture3);
     ((PitchHint *)arg0)->unk610 = 0;
-    Picture_Create(((PitchHint *)arg0)->obj620);
+    Picture_Create(((PitchHint *)arg0)->picture4);
     ((PitchHint *)arg0)->unk130 = 0;
     ((PitchHint *)arg0)->unk134 = 0;
     return arg0;
@@ -324,11 +327,11 @@ extern "C" void PitchHint_Update(Panel_C52F4 *self) {
     self->showParts(0);
     if (SuccessItem_HasPsychicGoggles() == 0) return;
     if (((self->all.flags24 >> 6) & 1) == 0) return;
-    if (match_C52F4->alwaysShown == 0 && (*(u32 *)(game_C52F4 + 0x377F8) & 0xF800)) return;
+    if (((MatchState *)match_C52F4)->pauseBlocked == 0 && (((AtBatState *)game_C52F4)->pitcherHeld & 0xF800)) return;
     if (Match_GetControlMode()) return;
     if (SuccessMatch_IsPitchingPractice()) return;
-    if ((u8)(game_C52F4[0x37568] + 0xE0) <= 4) return;
-    if (match_C52F4->hidden) return;
+    if ((u8)(((AtBatState *)game_C52F4)->state + 0xE0) <= 4) return;
+    if (((MatchState *)match_C52F4)->menuTeam) return;
     if (self->fading) {
         if (Node_GetAlpha(&self->all) < 1.0f) {
             f32 alpha = 0.1f + Node_GetAlpha(&self->all);
@@ -345,7 +348,7 @@ extern "C" void PitchHint_Update(Panel_C52F4 *self) {
         }
         return;
     }
-    if (match_C52F4->mode[4] == 1) {
+    if (((MatchState *)match_C52F4)->teams[0][4] == 1) {
         PitchHint_DrawKind(self);
     } else {
         PitchHint_DrawName(self);
@@ -414,12 +417,12 @@ extern "C" void PitchHint_DrawName(Panel_C52F4 *self) {
     s32 n;
     s32 known;
     s8 *to;
-    if (game_C52F4[0x378B7] == 0 && game_C52F4[0x37568] != 10) return;
-    if (match_C52F4->hidden == 0) self->showParts(1);
-    u8 slot = game_C52F4[0x37854];
+    if (((AtBatState *)game_C52F4)->unk378B7 == 0 && ((AtBatState *)game_C52F4)->state != 10) return;
+    if (((MatchState *)match_C52F4)->menuTeam == 0) self->showParts(1);
+    u8 slot = ((AtBatState *)game_C52F4)->cpuSlot;
     if (slot == 0) slot = 1;
-    type = Player_GetPitchType(match_C52F4->pitcher, slot);
-    s32 count = match_C52F4->counts[2] + (match_C52F4->counts[0] + match_C52F4->counts[1]);
+    type = Player_GetPitchType(((Pitcher_C52F4 *)((MatchState *)match_C52F4)->fielder[0].who), slot);
+    s32 count = ((MatchState *)match_C52F4)->outs + (((MatchState *)match_C52F4)->strikes + ((MatchState *)match_C52F4)->balls);
     if ((u8)type == 0) return;
     if ((u8)type != self->type || count != self->count) {
         self->type = type;
@@ -429,8 +432,8 @@ extern "C" void PitchHint_DrawName(Panel_C52F4 *self) {
         known = 0;
         next = types;
         for (n = 0; n < 12; n++) {
-            if (Player_GetPitchLevel(match_C52F4->pitcher, (u8)n) && (u8)Player_GetPitchType(match_C52F4->pitcher, (u8)n)) {
-                *next = Player_GetPitchType(match_C52F4->pitcher, (u8)n);
+            if (Player_GetPitchLevel(((Pitcher_C52F4 *)((MatchState *)match_C52F4)->fielder[0].who), (u8)n) && (u8)Player_GetPitchType(((Pitcher_C52F4 *)((MatchState *)match_C52F4)->fielder[0].who), (u8)n)) {
+                *next = Player_GetPitchType(((Pitcher_C52F4 *)((MatchState *)match_C52F4)->fielder[0].who), (u8)n);
                 next++;
                 known++;
             }
@@ -438,10 +441,10 @@ extern "C" void PitchHint_DrawName(Panel_C52F4 *self) {
         if ((u8)Random_GetBelow(10) >= 7) type = types[(u8)Random_GetBelow(known)];
         Surf_SetQuadCount(self->letters, 0);
         u8 *name;
-        if (game_C52F4[0x37732]) {
+        if (((AtBatState *)game_C52F4)->intentionalBall) {
             name = noName_C5578;
         } else if ((u8)type == 0x1C || (u8)type == 0x1A) {
-            name = match_C52F4->pitcher->ownPitch;
+            name = ((Pitcher_C52F4 *)((MatchState *)match_C52F4)->fielder[0].who)->ownPitch;
         } else if ((u8)type == 1 || (u8)type == 0x1B) {
             if (*(s8 *)Text_GetLanguage() == 0) {
                 name = fn_1_295A28(1);
@@ -476,7 +479,7 @@ extern "C" void PitchHint_DrawName(Panel_C52F4 *self) {
         Surf_SetQuadCount(self->letters, length);
         centre_C5578(self);
     }
-    if (match_C52F4->leftHanded == 0) {
+    if (((MatchState *)match_C52F4)->leftBatter == 0) {
         Pane_SetPosXY(&self->all, 272.0f, 100.0f);
         Pane_SetPosXY(&self->left, 0.0f, 42.0f);
         Pane_SetPosXY(&self->right, -8.0f, 54.0f);
@@ -497,11 +500,11 @@ extern "C" void PitchHint_DrawKind(Panel_C52F4 *self) {
     s32 length;
     s8 *name;
     s32 x;
-    if (game_C52F4[0x37960] == 0) return;
+    if (((AtBatState *)game_C52F4)->batPlan.done == 0) return;
     Surf_SetQuadCount(self->letters, 0);
-    u8 slot = game_C52F4[0x37950];
+    u8 slot = ((AtBatState *)game_C52F4)->batPlan.guess;
     if (slot == 0) slot = 1;
-    s32 type = Player_GetPitchType(match_C52F4->pitcher, slot);
+    s32 type = Player_GetPitchType(((Pitcher_C52F4 *)((MatchState *)match_C52F4)->fielder[0].who), slot);
     self->width = 0;
     switch ((u8)type) {
     case 1:
@@ -540,8 +543,8 @@ extern "C" void PitchHint_DrawKind(Panel_C52F4 *self) {
     Surf_SetQuadX(self->back, 2, (s16)x, x + 0x12);
     Surf_SetQuadY(self->back, 2, 0, 0x2C);
     centre_C5578(self);
-    if (game_C52F4[0x375D8] == 1) {
-        if (match_C52F4->leftHanded == 0) {
+    if (((AtBatState *)game_C52F4)->view == 1) {
+        if (((MatchState *)match_C52F4)->leftBatter == 0) {
             Pane_SetPosXY(&self->all, 350.0f, 106.0f);
             Pane_SetPosXY(&self->left, 0.0f, 42.0f);
             Pane_SetPosXY(&self->right, 8.0f, 54.0f);
@@ -551,7 +554,7 @@ extern "C" void PitchHint_DrawKind(Panel_C52F4 *self) {
             Pane_SetPosXY(&self->right, -8.0f, 54.0f);
         }
     } else {
-        if (match_C52F4->leftHanded == 0) {
+        if (((MatchState *)match_C52F4)->leftBatter == 0) {
             Pane_SetPosXY(&self->all, 110.0f, 170.0f);
             Pane_SetPosXY(&self->left, 0.0f, 42.0f);
             Pane_SetPosXY(&self->right, 8.0f, 54.0f);
@@ -574,8 +577,8 @@ extern "C" void PitchHint_Build(void *arg0, void *arg1) {
 
     Screen_AttachNode(((PitchHint *)self)->obj50, (void *)arg1);
     Pane_SetPosXY(self + 0x50, 230.0f, 100.0f);
-    *(void **)((u8 *)&((PitchHint *)self)->unk13C) = FileData_LoadTexture(FILE_env_thought_reading, 0x400045A0);
-    *(void **)((u8 *)&((PitchHint *)self)->unk140) = FileData_LoadPalette(FILE_env_thought_reading, 0x40004E00);
+    *(void **)&((PitchHint *)self)->unk13C = FileData_LoadTexture(FILE_env_thought_reading, 0x400045A0);
+    *(void **)&((PitchHint *)self)->unk140 = FileData_LoadPalette(FILE_env_thought_reading, 0x40004E00);
     ((PitchHint *)self)->unk144 = Surf_Create(1, (void **)(self + 0x13C), 1, (void **)(self + 0x140), 3);
     for (i = 0; i < 3; i++) {
         Surf_SetQuad(((PitchHint *)self)->unk144, i, 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -602,13 +605,13 @@ extern "C" void PitchHint_Build(void *arg0, void *arg1) {
     Picture_Load(self + 0x510, FILE_env_thought_reading, 0x400004D4);
     Pane_SetPosXY(self + 0x510, -12.0f, -12.0f);
     ((ObjC6084 *)self)->rightIcon.vf10(0);
-    *(void **)((u8 *)&((PitchHint *)self)->unk130) = FileData_LoadTexture(FILE_env_thought_reading, 0x40004E60);
-    *(void **)((u8 *)&((PitchHint *)self)->unk134) = FileData_LoadTexture(FILE_env_thought_reading, 0x40000540);
-    *(void **)((u8 *)&((PitchHint *)self)->unk138) = FileData_LoadPalette(FILE_env_thought_reading, 0x40004E40);
-    *(void **)((u8 *)&((PitchHint *)self)->unk610) = Surf_Create(2, (void **)(self + 0x130), 1, (void **)(self + 0x138), 0x20);
+    *(void **)&((PitchHint *)self)->unk130 = FileData_LoadTexture(FILE_env_thought_reading, 0x40004E60);
+    *(void **)&((PitchHint *)self)->unk134 = FileData_LoadTexture(FILE_env_thought_reading, 0x40000540);
+    *(void **)&((PitchHint *)self)->unk138 = FileData_LoadPalette(FILE_env_thought_reading, 0x40004E40);
+    *(void **)&((PitchHint *)self)->unk610 = Surf_Create(2, (void **)(self + 0x130), 1, (void **)(self + 0x138), 0x20);
     Screen_AttachNode(self + 0x620, (void *)(self + 0x50));
     Pane_SetRoot(self + 0x620, 0);
-    Picture_SetData(self + 0x620, *(u8 **)(self + 0x610) + 0x1C);
+    Picture_SetData(self + 0x620, (u8 *)((PitchHint *)self)->unk610 + 0x1C);
     Picture_SetLinearFilter(self + 0x620, 1);
     ((ObjC6084 *)self)->letterNode.vf10(0);
     Node_SetAlphaTree(self + 0x50, 0.0f);
@@ -626,23 +629,23 @@ extern "C" void PitchHint_SetVisible(VHolder *arg0, s32 arg1) {
 
 /* Lets the hint of the next pitch appear little by little. */
 void PitchHint_FadeIn(void *arg0) {
-    *((u8 *)&((PitchHint *)arg0)->unk40) = 1;
+    ((PitchHint *)arg0)->unk40 = 1;
 }
 
 /* Lets the hint of the next pitch go away little by little. */
 void PitchHint_FadeOut(void *arg0) {
-    *((u8 *)&((PitchHint *)arg0)->unk40) = 0;
+    ((PitchHint *)arg0)->unk40 = 0;
 }
 
 /* Frees the hint of the next pitch. */
 void *PitchHint_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy(((PitchHint *)arg0)->obj620, -1);
-        Picture_Destroy(((PitchHint *)arg0)->obj510, -1);
+        Picture_Destroy(((PitchHint *)arg0)->picture4, -1);
+        Picture_Destroy(((PitchHint *)arg0)->picture3, -1);
         Pane_Destroy(((PitchHint *)arg0)->obj430, -1);
-        Picture_Destroy(((PitchHint *)arg0)->obj330, -1);
+        Picture_Destroy(((PitchHint *)arg0)->picture2, -1);
         Pane_Destroy(((PitchHint *)arg0)->obj250, -1);
-        Picture_Destroy(((PitchHint *)arg0)->obj150, -1);
+        Picture_Destroy(((PitchHint *)arg0)->picture1, -1);
         Pane_Destroy(((PitchHint *)arg0)->obj50, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);

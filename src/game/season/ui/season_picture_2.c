@@ -1,5 +1,6 @@
 /* SeasonPicture, SeasonPictureFigure and PaletteWindowHolder. Code from 0x5ED614 to 0x5EE9B4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -158,6 +159,8 @@ typedef struct SeasonPicture {
     /* 0068 */ u8 obj68[0x18];
     /* 0080 */ s32 unk80;
     /* 0084 */ s32 unk84;
+    /* 0088 */ u8 unk88;
+    /* 0089 */ u8 unk89;
 } SeasonPicture;
 #pragma cplusplus on
 extern "C" void *SeasonPicture_Destroy(void *arg0, s32 arg1) {
@@ -292,7 +295,7 @@ void SeasonPicture_SetKind(u8 *arg0, void *arg1, void *arg2) {
 
 void SeasonPictureFrame_SetLeaving(void *arg0, s32 arg1);
 void SeasonPictureLogo_SetLeaving(u8 *arg0, s32 arg1);
-u8 SeasonPicture_IsMoving(u8 *arg0) { return arg0[0x88]; }
+u8 SeasonPicture_IsMoving(u8 *arg0) { return ((SeasonPicture *)arg0)->unk88; }
 
 void SeasonPicture_StepIdle(void) {
 }
@@ -304,7 +307,7 @@ extern "C" void SeasonPicture_StartEnter(u8 *arg0) {
     SeasonPictureLogo_SetLeaving(((SeasonPicture *)arg0)->unk64, 0);
     SeasonPictureFrame_SetLeaving(arg0, 0);
     fn_1_5EBB88(arg0);
-    arg0[0x88] = 1;
+    ((SeasonPicture *)arg0)->unk88 = 1;
     ((SeasonPicture *)arg0)->unk80 = 0;
     *(Vec5EDA8C *)(arg0 + 0x4C) = (*(Vec5EDA8C *)lbl_1_data_1538D4);
 }
@@ -382,8 +385,8 @@ s32 SeasonPicture_RunTimes(void *arg0, void *arg1) {
 
 void SeasonPicture_StepWaitShown(u8 *arg0) {
     if (++((SeasonPicture *)arg0)->unk84 >= 0x1E) {
-        arg0[0x88] = 0;
-        arg0[0x89] = 1;
+        ((SeasonPicture *)arg0)->unk88 = 0;
+        ((SeasonPicture *)arg0)->unk89 = 1;
         *(Vec5EDA8C *)(arg0 + 0x4C) = (*(Vec5EDA8C *)lbl_1_data_1538EC);
     }
 }
@@ -395,7 +398,7 @@ extern "C" void SeasonPicture_StartLeave(u8 *arg0) {
     SeasonPictureLogo_SetLeaving(((SeasonPicture *)arg0)->unk64, 1);
     SeasonPictureFrame_SetLeaving(arg0, 1);
     fn_1_5EBB88(arg0);
-    arg0[0x88] = 1;
+    ((SeasonPicture *)arg0)->unk88 = 1;
     ((SeasonPicture *)arg0)->unk80 = 0;
     *(Vec5EDA8C *)(arg0 + 0x4C) = (*(Vec5EDA8C *)lbl_1_data_1538F8);
 }
@@ -404,7 +407,7 @@ extern "C" void SeasonPicture_StepLeave(u8 *arg0) {
     Blk5EDDCC tmp = *(Blk5EDDCC *)SeasonPictureTimes_Get(0);
     SeasonPictureTimes_Reverse(&tmp);
     if (SeasonPicture_RunTimes(arg0, &tmp) != 0) {
-        arg0[0x88] = 0;
+        ((SeasonPicture *)arg0)->unk88 = 0;
         *(Vec12_5EDDCC *)(arg0 + 0x4c) = (*(Vec12_5EDDCC *)lbl_1_data_153904);
     }
 }
@@ -467,15 +470,15 @@ void SeasonPictureFigure_Build(s32 *arg0) {
     s32 *p;
     s32 i;
     SeasonPictureBack_Build(arg0);
-    NodeHolder_Set(arg0 + 0x41, Node_AddChild(arg0));
-    p = arg0 + 0x42;
+    NodeHolder_Set(arg0 + OFFSET_OF(SeasonPictureFigure, obj41), Node_AddChild(arg0));
+    p = arg0 + OFFSET_OF(SeasonPictureFigure, obj42);
     for (i = 0; i < 10; i++) {
-        NodeHolder_Get(arg0 + 0x41);
+        NodeHolder_Get(arg0 + OFFSET_OF(SeasonPictureFigure, obj41));
         PaletteWindowHolder_Set(p, PaletteWindow_New());
         Pane_SetRoot(PaletteWindowHolder_Access(p), 0);
         p++;
     }
-    TimedValueHolder_Set(arg0 + 0x4C, TimedValue_New());
+    TimedValueHolder_Set(arg0 + OFFSET_OF(SeasonPictureFigure, obj4C), TimedValue_New());
 }
 
 void SeasonPictureFigure_SetKind(u8 *arg0, void *arg1) {
@@ -485,7 +488,7 @@ void SeasonPictureFigure_SetKind(u8 *arg0, void *arg1) {
 
 #pragma cplusplus on
 extern "C" void SeasonPictureFigure_ShowPart(u8 *arg0, s32 arg1, s32 arg2) {
-    ((V5EE124 *)PaletteWindowHolder_Access(arg0 + arg1 * 4 + 0x108))->v10(arg2);
+    ((V5EE124 *)PaletteWindowHolder_Access(((SeasonPictureFigure *)arg0)->obj108 + arg1 * 4))->v10(arg2);
 }
 
 #pragma cplusplus on
@@ -611,7 +614,7 @@ extern "C" void SeasonPictureFigure_StartSlide(u8 *arg0, int arg1) {
         ((VObj5EECA8 *)TimedValueHolder_Access(((SeasonPictureFigure *)arg0)->obj130))->vf08(((SeasonPictureFigure *)arg0)->unk140, ((SeasonPictureFigure *)arg0)->unk144, (f32)arg1);
     } else {
         ((VObj5EECA8 *)TimedValueHolder_Access(((SeasonPictureFigure *)arg0)->obj130))->vf08(((SeasonPictureFigure *)arg0)->unk140, ((SeasonPictureFigure *)arg0)->unk144, (f32)arg1);
-        if (((SeasonPictureFigure *)arg0)->unk134 == 0x11 || *(s32 *)((unsigned)arg0 + 0x134) == 0x10) {
+        if (((SeasonPictureFigure *)arg0)->unk134 == 0x11 || *(s32 *)((unsigned)(u8 *)&((SeasonPictureFigure *)arg0)->unk134) == 0x10) {
             Sound_PlayEffect(Engine_GetSound(), 0x21B5);
         }
     }
@@ -625,12 +628,12 @@ extern "C" int SeasonPictureFigure_UpdateSlide(u8 *arg0) {
         return 0;
     }
     SeasonPictureBack_UpdateSlide(arg0);
-    ((V5EE6E4 *)TimedValueHolder_Access(arg0 + 0x130))->vf10();
-    TimedValueHolder_Access(arg0 + 0x130);
+    ((V5EE6E4 *)TimedValueHolder_Access((u8 *)&((SeasonPictureFigure *)arg0)->vtable + OFFSET_OF(SeasonPictureFigure, obj130)))->vf10();
+    TimedValueHolder_Access(arg0 + OFFSET_OF(SeasonPictureFigure, obj130));
     f = TimedValue_GetCurrentValue();
     NodeHolder_Access(((SeasonPictureFigure *)arg0)->obj104);
     Pane_SetX(f);
-    return ((V5EE6E4 *)TimedValueHolder_Access(arg0 + 0x130))->vf14();
+    return ((V5EE6E4 *)TimedValueHolder_Access(arg0 + OFFSET_OF(SeasonPictureFigure, obj130)))->vf14();
 }
 #pragma cplusplus reset
 

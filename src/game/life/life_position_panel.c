@@ -1,5 +1,6 @@
 /* LifeRivalMaker and Life. Code from 0x4BF7EC to 0x4BFC14 of ovl_main. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"

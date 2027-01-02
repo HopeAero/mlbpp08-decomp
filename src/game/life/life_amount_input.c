@@ -1,5 +1,7 @@
 /* LifeAmountInput. Code from 0x4BE6FC to 0x4BF7EC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/life/life_amount_input_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -83,33 +85,6 @@ extern void __construct_array(void *, void *, void *, int, int);
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_1_data_13DF30[];
 
-typedef struct LifeAmountInput {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ u8 obj38[0xC];
-    /* 0044 */ s32 unk44;
-    /* 0048 */ u8 unk48;
-    /* 0049 */ u8 pad49[0x6B];
-    /* 00B4 */ int unkB4;
-    /* 00B8 */ s32 unkB8;
-    /* 00BC */ s32 unkBC;
-    /* 00C0 */ s32 unkC0;
-    /* 00C4 */ int unkC4;
-    /* 00C8 */ int unkC8;
-    /* 00CC */ int unkCC;
-    /* 00D0 */ s32 unkD0;
-    /* 00D4 */ s32 unkD4;
-    /* 00D8 */ s32 unkD8;
-    /* 00DC */ s32 unkDC;
-    /* 00E0 */ int unkE0;
-    /* 00E4 */ int unkE4;
-    /* 00E8 */ void *unkE8;
-    /* 00EC */ void *unkEC;
-    /* 00F0 */ u8 objF0[0x2A0];
-    /* 0390 */ void *unk390;
-    /* 0394 */ u8 pad394[0x8];
-    /* 039C */ void *unk39C;
-    /* 03A0 */ void *unk3A0;
-} LifeAmountInput;
 /* Gives the number that is changed digit by digit its starting values. */
 void *LifeAmountInput_Create(void *arg0, void *arg1, void *arg2, void *arg3) {
     UpdateTask_Create(arg0);
@@ -117,7 +92,7 @@ void *LifeAmountInput_Create(void *arg0, void *arg1, void *arg2, void *arg3) {
     ((LifeAmountInput *)arg0)->unk44 = 1;
     ListCursor_Create((u8 *)&((LifeAmountInput *)arg0)->unk48);
     *(void **)((u8 *)&((LifeAmountInput *)arg0)->unkB4) = arg1;
-    ((LifeAmountInput *)arg0)->unkB8 = 0;
+    ((LifeAmountInput *)arg0)->value = 0;
     ((LifeAmountInput *)arg0)->unkBC = 0;
     ((LifeAmountInput *)arg0)->unkC0 = 0;
     *(s32 *)((u8 *)&((LifeAmountInput *)arg0)->unkC4) = 0;
@@ -125,13 +100,13 @@ void *LifeAmountInput_Create(void *arg0, void *arg1, void *arg2, void *arg3) {
     *(void **)((u8 *)&((LifeAmountInput *)arg0)->unkD8) = arg2;
     *(void **)((u8 *)&((LifeAmountInput *)arg0)->unkDC) = arg3;
     *(s32 *)((u8 *)&((LifeAmountInput *)arg0)->unkE0) = 0;
-    *(s32 *)((u8 *)&((LifeAmountInput *)arg0)->unkE8) = 0;
+    *(s32 *)((u8 *)&((LifeAmountInput *)arg0)->node) = 0;
     *(s32 *)((u8 *)&((LifeAmountInput *)arg0)->unkEC) = 0;
     __construct_array(((LifeAmountInput *)arg0)->objF0, Pane_Create, Pane_Destroy, 0xE0, 3);
     *(s32 *)((u8 *)&((LifeAmountInput *)arg0)->unk39C) = 0;
     memset((u8 *)&((LifeAmountInput *)arg0)->unkC8, 0, 8);
-    memset((u8 *)&((LifeAmountInput *)arg0)->unk3A0, 0, 8);
-    memset((u8 *)&((LifeAmountInput *)arg0)->unk390, 0, 0xC);
+    memset((u8 *)&((LifeAmountInput *)arg0)->unk3A0[0], 0, 8);
+    memset((u8 *)&((LifeAmountInput *)arg0)->unk390[0], 0, 0xC);
     return arg0;
 }
 
@@ -146,20 +121,20 @@ extern "C" void *LifeAmountInput_Destroy(u8 *arg0, s32 arg1) {
         s32 i;
         *(void **)arg0 = (void *)((u8 *)lbl_1_data_13DF30);
         for (i = 0, off = 0; i < 2; i++, off += 4) {
-            if (*(L4BDE78_Del **)(arg0 + off + 0x3A0)) {
-                delete *(L4BDE78_Del **)(arg0 + off + 0x3A0);
-                *(L4BDE78_Del **)(arg0 + off + 0x3A0) = 0;
+            if (*(L4BDE78_Del **)(arg0 + off + OFFSET_OF(LifeAmountInput, unk3A0))) {
+                delete *(L4BDE78_Del **)(arg0 + off + OFFSET_OF(LifeAmountInput, unk3A0));
+                *(L4BDE78_Del **)(arg0 + off + OFFSET_OF(LifeAmountInput, unk3A0)) = 0;
             }
         }
         for (s32 j = 0, joff = 0; j < 3; j++, joff += 4) {
-            if (*(L4BDE78_Del **)(arg0 + joff + 0x390)) {
-                delete *(L4BDE78_Del **)(arg0 + joff + 0x390);
-                *(L4BDE78_Del **)(arg0 + joff + 0x390) = 0;
+            if (*(L4BDE78_Del **)(arg0 + joff + OFFSET_OF(LifeAmountInput, unk390))) {
+                delete *(L4BDE78_Del **)(arg0 + joff + OFFSET_OF(LifeAmountInput, unk390));
+                *(L4BDE78_Del **)(arg0 + joff + OFFSET_OF(LifeAmountInput, unk390)) = 0;
             }
         }
-        if (((L4BDE78_Del *)((LifeAmountInput *)arg0)->unkE8)) {
-            delete ((L4BDE78_Del *)((LifeAmountInput *)arg0)->unkE8);
-            *(L4BDE78_Del **)((u8 *)&((LifeAmountInput *)arg0)->unkE8) = 0;
+        if (((L4BDE78_Del *)((LifeAmountInput *)arg0)->node)) {
+            delete ((L4BDE78_Del *)((LifeAmountInput *)arg0)->node);
+            *(L4BDE78_Del **)((u8 *)&((LifeAmountInput *)arg0)->node) = 0;
         }
         if (((L4BDE78_Del *)((LifeAmountInput *)arg0)->unkEC)) {
             delete ((L4BDE78_Del *)((LifeAmountInput *)arg0)->unkEC);
@@ -206,7 +181,7 @@ void LifeAmountInput_CopyStep(void *__restrict arg0, s32 *__restrict arg1) {
 
 /* Waits until the number is opened to change it. */
 void LifeAmountInput_StepWait(void *arg0) {
-    if (((int *)arg0)[0x11]) {
+    if (((LifeAmountInput *)arg0)->unk44) {
         LifeAmountInput_SetStep(arg0, 1);
     }
 }
@@ -249,9 +224,9 @@ void LifeAmountInput_StepChange(void *arg0) {
     Node_SetColor(((LifeAmountInput *)arg0)->unkEC, v);
     n = ((LifeAmountInput *)arg0)->unkB4 - 1 - ListCursor_GetIndex((u8 *)&((LifeAmountInput *)arg0)->unk48);
     if (Input_IsUpPressed(0)) {
-        LifeAmountInput_SetValue(arg0, LifeAmountInput_StepDigit(arg0, ((int)((LifeAmountInput *)arg0)->unkB8), n, 1));
+        LifeAmountInput_SetValue(arg0, LifeAmountInput_StepDigit(arg0, ((int)((LifeAmountInput *)arg0)->value), n, 1));
     } else if (Input_IsDownPressed(0)) {
-        LifeAmountInput_SetValue(arg0, LifeAmountInput_StepDigit(arg0, ((int)((LifeAmountInput *)arg0)->unkB8), n, 0));
+        LifeAmountInput_SetValue(arg0, LifeAmountInput_StepDigit(arg0, ((int)((LifeAmountInput *)arg0)->value), n, 0));
     } else if (Input_IsLeftPressed(0)) {
         if (ListCursor_MoveLeft((u8 *)&((LifeAmountInput *)arg0)->unk48)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -316,7 +291,7 @@ void LifeAmountInput_PlaceMark(void *self_) {
     }
     for (i = 0; i < 2; i++) {
         pos.y = i == 0 ? -v.y + lbl_1_bss_1DFB0.y : -v.y + lbl_1_bss_1DFC0.y;
-        ((void (*)(void *, void *))Pane_SetPos)(*(void **)(self + 0x3a0 + i * 4), &pos);
+        ((void (*)(void *, void *))Pane_SetPos)(((LifeAmountInput *)self)->unk3A0[i], &pos);
     }
 }
 #pragma ppc_iro_level reset
@@ -367,23 +342,23 @@ int LifeAmountInput_StepDigit(void *arg0, int arg1, int arg2, int arg3) {
 extern "C" void LifeAmountInput_Open(void *arg0) {
     int i;
     u8 *p;
-    ((LifeAmountInput *)arg0)->unkC4 = ((int)((LifeAmountInput *)arg0)->unkB8);
+    ((LifeAmountInput *)arg0)->unkC4 = ((int)((LifeAmountInput *)arg0)->value);
     ((LifeAmountInput *)arg0)->unkC8 = 0;
     ((LifeAmountInput *)arg0)->unkCC = 0;
     p = (u8 *)arg0;
     for (i = 0; i < 2; i++) {
-        (((L4BF0C8_VObj *)((LifeAmountInput *)p)->unk3A0))->vf10(1);
+        (((L4BF0C8_VObj *)((LifeAmountInput *)p)->unk3A0[0]))->vf10(1);
         p += 4;
     }
     p = (u8 *)arg0;
     for (i = 0; i < 3; i++) {
-        (((L4BF0C8_VObj *)((LifeAmountInput *)p)->unk390))->vf10(1);
+        (((L4BF0C8_VObj *)((LifeAmountInput *)p)->unk390[0]))->vf10(1);
         p += 4;
     }
     (((L4BF0C8_VObj *)((LifeAmountInput *)arg0)->unkEC))->vf10(1);
-    M2C_FIELD(arg0, int *, 0x44) = 1;
+    ((LifeAmountInput *)arg0)->unk44 = 1;
     LifeAmountInput_PlaceMark(arg0);
-    ((LifeAmountInput *)arg0)->unkE4 = 0;
+    ((LifeAmountInput *)arg0)->answer = 0;
     ListCursor_SetIndex(&((LifeAmountInput *)arg0)->unk48, ((LifeAmountInput *)arg0)->unkB4 - 3);
     LifeAmountInput_PlaceMark(arg0);
 }
@@ -395,16 +370,16 @@ extern "C" void LifeAmountInput_Close(void *arg0, int arg1) {
     int i;
     if (((LifeAmountInput *)arg0)->unkE0 != 1 && arg1 == 2) {
         LifeAmountInput_SetValue(arg0, ((LifeAmountInput *)arg0)->unkC4);
-        *(int *)((u8 *)&((LifeAmountInput *)arg0)->unkD0) = *(int *)((u8 *)&((LifeAmountInput *)arg0)->unkB8) = ((LifeAmountInput *)arg0)->unkC4;
+        *(int *)((u8 *)&((LifeAmountInput *)arg0)->unkD0) = *(int *)((u8 *)&((LifeAmountInput *)arg0)->value) = ((LifeAmountInput *)arg0)->unkC4;
     }
     ListCursor_SetIndex((u8 *)&((LifeAmountInput *)arg0)->unk48, ((LifeAmountInput *)arg0)->unkB4 - 1);
     LifeAmountInput_PlaceMark(arg0);
     p = (u8 *)arg0;
     for (i = 0; i < 2; i++, p += 4) {
-        (((L4BF0C8_VObj *)((LifeAmountInput *)p)->unk3A0))->vf10(0);
+        (((L4BF0C8_VObj *)((LifeAmountInput *)p)->unk3A0[0]))->vf10(0);
     }
     (((L4BF0C8_VObj *)((LifeAmountInput *)arg0)->unkEC))->vf10(0);
-    ((LifeAmountInput *)arg0)->unkE4 = arg1;
+    ((LifeAmountInput *)arg0)->answer = arg1;
     LifeAmountInput_SetStep(arg0, 0);
 }
 #pragma cplusplus reset
@@ -422,17 +397,17 @@ void LifeAmountInput_SetValue(void *arg0, int arg1) {
         arg1 = ((LifeAmountInput *)p)->unkBC;
     }
     mode = ((LifeAmountInput *)p)->unkD8;
-    ((LifeAmountInput *)p)->unkB8 = arg1;
+    ((LifeAmountInput *)p)->value = arg1;
     ((LifeAmountInput *)p)->unkD0 = arg1;
     if (mode == 0 || mode == 2) {
         for (i = 0; i < 3; i++) {
-            NumberText_SetValue(*(void **)(p + i * 4 + 0x390), ((LifeAmountInput *)p)->unkB8, 1, 0);
+            NumberText_SetValue(((LifeAmountInput *)p)->unk390[i], ((LifeAmountInput *)p)->value, 1, 0);
         }
     }
     if (((LifeAmountInput *)p)->unkD8 == 1) {
-        GradeIcon_SetPicture(((LifeAmountInput *)p)->unk39C, lbl_1_rodata_2EA48[((LifeAmountInput *)p)->unkB8]);
+        GradeIcon_SetPicture(((LifeAmountInput *)p)->unk39C, lbl_1_rodata_2EA48[((LifeAmountInput *)p)->value]);
     } else if (((LifeAmountInput *)p)->unkD8 == 2) {
-        GradeIcon_SetPicture(((LifeAmountInput *)p)->unk39C, lbl_1_rodata_2EA38[((LifeAmountInput *)p)->unkB8 - 1]);
+        GradeIcon_SetPicture(((LifeAmountInput *)p)->unk39C, lbl_1_rodata_2EA38[((LifeAmountInput *)p)->value - 1]);
     }
 }
 

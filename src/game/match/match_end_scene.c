@@ -31,13 +31,13 @@ typedef struct MatchEndScene {
     /* 003C */ u8 pad3C[0xC];
     /* 0048 */ s32 unk48;
     /* 004C */ u8 pad4C[0x24];
-    /* 0070 */ u8 obj70[0x1994];
+    /* 0070 */ u8 modelSet[0x1994];
     /* 1A04 */ void *fileList;
     u8 pad1A08[0x4];
     /* 1A0C */ s32 unk1A0C;
     /* 1A10 */ s32 unk1A10;
     /* 1A14 */ u8 pad1A14[0xC];
-    /* 1A20 */ u8 obj1A20[0xD0];
+    /* 1A20 */ u8 matchEndCamera[0xD0];
     /* 1AF0 */ void *sceneParty;
     /* 1AF4 */ u8 pad1AF4[0x6C];
     /* 1B60 */ s32 unk1B60;
@@ -183,13 +183,13 @@ extern MatchState *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->batter.form < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
+    if (Traits_HasOppositeField((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->batter.form < 4) {
         return 1;
     }
     return 0;
@@ -1048,8 +1048,8 @@ extern "C" void *MatchEndScene_Create(void *arg0, void *arg1) {
     self->speaker[4] = 0;
     if (((MatchTeam *)gMatch->home)->runs == ((MatchTeam *)gMatch->away)->runs) {
         self->kind = 5;
-    } else if (gMatch->unk59 != 0) {
-        u8 play = gMatch->unk3E;
+    } else if (gMatch->walkOff != 0) {
+        u8 play = gMatch->lastResults[0];
         if (play == 0x1b || play == 0x1c || play == 0x1d) {
             self->kind = 2;
         } else if (play == 0x1f || play == 0x20 || play == 0x23) {
@@ -1058,17 +1058,17 @@ extern "C" void *MatchEndScene_Create(void *arg0, void *arg1) {
             self->kind = 3;
             self->far = 1;
             if (gMatch->play == 0 || gMatch->play == 4) {
-                if (gMatch->unk3E <= 0x1a) {
+                if (gMatch->lastResults[0] <= 0x1a) {
                     self->far = 0;
-                } else if (gMatch->unk3E >= 0x2e && gMatch->unk3E <= 0x3f) {
+                } else if (gMatch->lastResults[0] >= 0x2e && gMatch->lastResults[0] <= 0x3f) {
                     self->far = 0;
-                } else if (gMatch->unk3E >= 0x79 && gMatch->unk3E <= 0x82) {
+                } else if (gMatch->lastResults[0] >= 0x79 && gMatch->lastResults[0] <= 0x82) {
                     self->far = 0;
                 }
             }
         }
     } else {
-        u8 play = gMatch->unk3E;
+        u8 play = gMatch->lastResults[0];
         if (play == 0x6d || play == 0x6e || play == 0x89 || play == 0x8a) {
             self->kind = 0;
         } else {
@@ -1137,12 +1137,12 @@ void MatchEndScene_WaitFiles(u8 *arg0) {
     u8 *s;
     ((void *(*)(void))MatchLooks_Get)();
     if (MatchLooks_IsAllDone() != 0 && MatchLooks_IsSceneDone(((void *(*)(void))MatchLooks_Get)()) != 0) {
-        if (arg0[0x1B74] == 0) {
-            s = *(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6110);
-            ((MatchEndScene *)arg0)->unk1B60 = *(s32 *)(s + s[0x44] * 0x2C + 0x104);
-            ((MatchEndScene *)arg0)->unk1B64 = *(s32 *)(s + s[0x4A] * 0x2C + 0x104);
+        if (((MatchEndScene *)arg0)->unk1B74 == 0) {
+            s = gMatch->teams[0];
+            ((MatchEndScene *)arg0)->unk1B60 = (s32)((MatchTeam *)s)->players[((MatchTeam *)s)->rows[10].player].player;
+            ((MatchEndScene *)arg0)->unk1B64 = (s32)((MatchTeam *)s)->players[((MatchTeam *)s)->rows[11].player].player;
             MatchLooks_StartForScene(((void *(*)(void))MatchLooks_Get)(), (s32)(arg0 + 0x1B60), (s32)s, 0, 0);
-            arg0[0x1B74] = 1;
+            ((MatchEndScene *)arg0)->unk1B74 = 1;
         } else if (FileList_IsLoading(((MatchEndScene *)arg0)->fileList) == 0) {
             ((MatchEndScene *)arg0)->unk38 = 3;
         }
@@ -1166,7 +1166,7 @@ void MatchEndScene_Build(u8 *p) {
     ((s32 (*)())Stadium_SetCrowdLevel)(Ballpark_GetStadium(), 0);
     Ballpark_SetFieldView(gStadium, 0);
     Stadium_ShowOutside(Ballpark_GetStadium());
-    ModelSet_Init(((MatchEndScene *)p)->obj70, (void *)(((MatchEndScene *)p)->unk48), 0);
+    ModelSet_Init(((MatchEndScene *)p)->modelSet, (void *)(((MatchEndScene *)p)->unk48), 0);
     Hud_StartRunsCard();
     if (Announcer_Get() != 0) Announcer_CallRunsCard(Announcer_Get());
     if (((MatchEndScene *)p)->unk1A0C == 5) {
@@ -1175,9 +1175,9 @@ void MatchEndScene_Build(u8 *p) {
         x = Memory_New(0x710);
         if (x != 0) x = (void *)SceneParty_Create(x);
         ((MatchEndScene *)p)->sceneParty = x;
-        SceneParty_Setup(x, p + 0x70, ((MatchEndScene *)p)->unk1A0C, *(s32 *)(((u8 *)gMatch) + 0x19EF0), *(s32 *)(((u8 *)gMatch) + 0x19EF4));
+        SceneParty_Setup(x, p + 0x70, ((MatchEndScene *)p)->unk1A0C, ((s32)gMatch->teams[0]), ((s32)gMatch->teams[1]));
     }
-    MatchEndCamera_Setup(((MatchEndScene *)p)->obj1A20, ((MatchEndScene *)p)->unk1A0C);
+    MatchEndCamera_Setup(((MatchEndScene *)p)->matchEndCamera, ((MatchEndScene *)p)->unk1A0C);
     if (((MatchEndScene *)p)->unk1A0C == 3) MatchEndScene_PlaceMeeting((struct Scene31D *)p);
     x = ((MatchEndScene *)p)->sceneParty;
     ((MatchEndScene *)p)->unk1A10 = 0;
@@ -1361,8 +1361,8 @@ extern "C" void MatchEndScene_PlaceMen(Scene31D *self) {
     void *team = MatchLoad_GetCrew((void *)MatchLoad_Get());
     if (gMatch->unk2B == 1) {
         for (i = 0; i < 9; i++) {
-            ((Field31D *)((void *)gField))->man[i].x = (*(Defense31D **)&gAtBat)->man[i].x;
-            ((Field31D *)((void *)gField))->man[i].y = (*(Defense31D **)&gAtBat)->man[i].y;
+            gField->fielder[i].x = (*(Defense31D **)&gAtBat)->man[i].x;
+            gField->fielder[i].z = (*(Defense31D **)&gAtBat)->man[i].y;
         }
         Bases_PlaceRunners();
     }
@@ -1393,9 +1393,9 @@ extern "C" void MatchEndScene_PlaceMen(Scene31D *self) {
 /* Destroys the scene of the end of the match. */
 void *MatchEndScene_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        MatchEndCamera_Destroy(((MatchEndScene *)arg0)->obj1A20, -1);
+        MatchEndCamera_Destroy(((MatchEndScene *)arg0)->matchEndCamera, -1);
         if (arg0 != 0) {
-            ModelSet_Destroy(((MatchEndScene *)arg0)->obj70, -1);
+            ModelSet_Destroy(((MatchEndScene *)arg0)->modelSet, -1);
             UpdateTask_Destroy(arg0, 0);
         }
         if (arg1 > 0) {

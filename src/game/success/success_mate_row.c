@@ -1,5 +1,8 @@
 /* SuccessMateRow, SuccessMate and SuccessPlayer. Code from 0x1F58C0 to 0x1F6D48 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"
 #include "engine/scene/node.h"
@@ -227,13 +230,21 @@ next:
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
+/* 0x240 bytes */
 typedef struct SuccessMateRow {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ void *unkDC;
-    /* 00E0 */ u8 padE0[0x24];
-    /* 0104 */ u8 obj104[0x104];
-    /* 0208 */ s32 unk208;
+    /* 000 */ Pane pane;
+    /* 0DC */ void *unkDC;
+    /* 0E0 */ u8 padE0[0x1C];
+    /* 0FC */ u8 unkFC;
+    /* 0FD */ u8 padFD[0x7];
+    /* 104 */ SuccessMate successMate;
+    /* 208 */ s32 unk208;
+    /* 20C */ u8 pad20C[0xC];
+    /* 218 */ void *unk218[6];
+    /* 230 */ u8 unk230;
+    /* 231 */ u8 pad231[0xF];
 } SuccessMateRow;
+
 #pragma opt_common_subs off
 #pragma cplusplus on
 /* Prepares one row of the list with a copy of the team mate. */
@@ -241,14 +252,14 @@ extern "C" void * SuccessMateRow_Create(void * arg0, s32 src_, s32 kind, s32 unu
     void * src = (void *)src_;
     void * mii = (void *)mii_;
     Pane_Create(arg0);
-    *(u8 **)arg0 = ((u8 *)lbl_1_data_53358);
-    SuccessMate_Create((s32)(((SuccessMateRow *)arg0)->obj104));
+    *(u8 * *)&((SuccessMateRow *)arg0)->pane.node.vtbl = ((u8 *)lbl_1_data_53358);
+    SuccessMate_Create((s32)(&((SuccessMateRow *)arg0)->successMate));
     ((SuccessMateRow *)arg0)->unkDC = mii;
     SuccessMateRow_Init(arg0);
     ((SuccessMateRow *)arg0)->unk208 = kind;
-    SuccessMate_Copy(((SuccessMateRow *)arg0)->obj104, (u8 *)src);
-    ((u8 *)arg0)[0x230] = 0;
-    ((u8 *)arg0)[0xFC] = *(u8 *)Text_GetLanguage();
+    SuccessMate_Copy((u8 *)&((SuccessMateRow *)arg0)->successMate, (u8 *)src);
+    ((SuccessMateRow *)arg0)->unk230 = 0;
+    ((SuccessMateRow *)arg0)->unkFC = *(u8 *)Text_GetLanguage();
     SuccessMateRow_Build(arg0);
     return arg0;
 }
@@ -295,8 +306,8 @@ void *SuccessPlayer_Copy(void *, void *);
 /* Copies the record of a team mate. */
 void *SuccessMate_Copy(u8 *arg0, u8 *arg1) {
     SuccessPlayer_Copy(arg0, arg1);
-    arg0[0xFF] = arg1[0xFF];
-    *(u16 *)(arg0 + 0x100) = *(u16 *)(arg1 + 0x100);
+    ((SuccessMate *)arg0)->player.unkFF = ((SuccessMate *)arg1)->player.unkFF;
+    ((SuccessMate *)arg0)->unk100 = ((SuccessMate *)arg1)->unk100;
     return arg0;
 }
 
@@ -368,12 +379,12 @@ extern "C" void *SuccessMateRow_Destroy(void *arg0, s32 arg1) {
             ((S *)arg0)->xF8 = 0;
         }
         for (i = 0, off = 0; i < 6; i++, off += 4) {
-            if (*(V **)((u8 *)arg0 + off + 0x218) != 0) {
-                V *o = *(V **)((u8 *)arg0 + off + 0x218);
+            if (*(V **)((u8 *)arg0 + off + OFFSET_OF(SuccessMateRow, unk218)) != 0) {
+                V *o = *(V **)((u8 *)arg0 + off + OFFSET_OF(SuccessMateRow, unk218));
                 if (o != 0) {
                     o->v08(1);
                 }
-                *(V **)((u8 *)arg0 + off + 0x218) = 0;
+                *(V **)((u8 *)arg0 + off + OFFSET_OF(SuccessMateRow, unk218)) = 0;
             }
         }
         if (((S *)arg0)->x214 != 0) {
@@ -526,7 +537,7 @@ extern void *SuccessMate_Destroy(void *, s32);
 extern void* SuccessPlayer_Destroy(void* arg0, int arg1);
 /* Gives the condition of a team mate or of the player. */
 u8 SuccessMate_GetCondition(u8 *arg0) {
-    return arg0[0xE6];
+    return ((SuccessMate *)arg0)->player.condition;
 }
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -573,7 +584,7 @@ extern "C" void SuccessMateRow_ShowPlayer(void *arg0, void *src, s32 kind) {
     FormIcon_SetPicture(p->x210, m);
     PositionBadge_SetPosition(p->x214, Player_GetMainPosition(p->x104));
     for (i = 0, off = 0; i < 6; i++, off += 4) {
-        (*(V **)((u8 *)p + off + 0x218))->v10(0);
+        (*(V **)((u8 *)p + off + OFFSET_OF(SuccessMateRow, unk218)))->v10(0);
     }
     if (p->xE0 != 0) {
         V *o = p->xE0;
@@ -640,7 +651,7 @@ extern "C" void SuccessMateRow_ShowPlayer(void *arg0, void *src, s32 kind) {
 
 /* Gives the number of the character a team mate is. */
 u16 SuccessMate_GetCharacter(u8 *arg0) {
-    return *(u16 *)(arg0 + 0xE4);
+    return ((SuccessMate *)arg0)->player.character;
 }
 #pragma cplusplus on
 #pragma dont_reuse_strings on
@@ -732,7 +743,7 @@ void SuccessMateRow_DrawBatting(void *arg0, s32 pic) {
     s32 n;
     s32 v = 0;
     SurfBuilder_AddFromFileAt((void *)pic, FILE_ScsMateParts, 0x4000E3A0, 0x1D, 0);
-    n = Player_GetTrajectory(((SuccessMateRow *)self)->obj104);
+    n = Player_GetTrajectory((u8 *)&((SuccessMateRow *)self)->successMate);
     sprintf((char *)buf, "%1d", n + 1);
     SurfBuilder_AddFromFileAt((void *)pic, FILE_ScsMateParts, lbl_1_data_53090[buf[0] - '0'], 0x9E, 0x20);
     if ((u32)n > 3) {
@@ -748,27 +759,27 @@ void SuccessMateRow_DrawBatting(void *arg0, s32 pic) {
         if (i == 5) goto c5;
         goto done;
     c0:
-        v = Ability_GetLetter(2, Player_GetContact(self + 0x104));
+        v = Ability_GetLetter(2, Player_GetContact(self + OFFSET_OF(SuccessMateRow, successMate)));
         n = 0xBE;
         goto done;
     c1:
-        v = Ability_GetLetter(0, Player_GetPower(self + 0x104));
+        v = Ability_GetLetter(0, Player_GetPower(self + OFFSET_OF(SuccessMateRow, successMate)));
         n = 0xE8;
         goto done;
     c2:
-        v = Ability_GetLetter(1, Player_GetRunSpeed(self + 0x104));
+        v = Ability_GetLetter(1, Player_GetRunSpeed(self + OFFSET_OF(SuccessMateRow, successMate)));
         n = 0x112;
         goto done;
     c3:
-        v = Ability_GetLetter(1, Player_GetArmStrength(self + 0x104));
+        v = Ability_GetLetter(1, Player_GetArmStrength(self + OFFSET_OF(SuccessMateRow, successMate)));
         n = 0x13C;
         goto done;
     c4:
-        v = Ability_GetLetter(1, Player_GetFielding(self + 0x104));
+        v = Ability_GetLetter(1, Player_GetFielding(self + OFFSET_OF(SuccessMateRow, successMate)));
         n = 0x166;
         goto done;
     c5:
-        v = Ability_GetLetter(1, Player_GetErrorResistance(self + 0x104));
+        v = Ability_GetLetter(1, Player_GetErrorResistance(self + OFFSET_OF(SuccessMateRow, successMate)));
         n = 0x190;
         goto done;
     done:
@@ -790,12 +801,12 @@ extern "C" void SuccessMateRow_DrawAbilities(u8 *arg0, s32 arg1) {
 
     SurfBuilder_AddFromFileAt((void *)arg1, FILE_ScsMateParts, 0x4000E734, 0x1D, 0);
     for (i = 0; i < 6; i++) {
-        (*(V1FC75C **)(arg0 + i * 4 + 0x218))->vf10(0);
+        (((V1FC75C *)((SuccessMateRow *)arg0)->unk218[i]))->vf10(0);
     }
-    count = SuccessMateRow_ListAbilities(arg0, ((SuccessMateRow *)arg0)->obj104, arr1, arr2, 6, 1);
+    count = SuccessMateRow_ListAbilities(arg0, &((SuccessMateRow *)arg0)->successMate, arr1, arr2, 6, 1);
     for (i = 0; i < count; i++) {
-        AbilityPlate_Show(*(s32 *)(arg0 + i * 4 + 0x218), arr1[i], (u8)arr2[i], 0, 0);
-        (*(V1FC75C **)(arg0 + i * 4 + 0x218))->vf10(1);
+        AbilityPlate_Show((s32)((SuccessMateRow *)arg0)->unk218[i], arr1[i], (u8)arr2[i], 0, 0);
+        (((V1FC75C *)((SuccessMateRow *)arg0)->unk218[i]))->vf10(1);
     }
 }
 #pragma use_lmw_stmw reset

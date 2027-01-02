@@ -18,6 +18,8 @@
 #include "game/profile/profile_match.h"
 #include "game/roster/pitch_chart.h"
 #include "engine/gfx/texture_scroll.h"
+#include "game/match/celebration_actor_data.h"
+#include "game/match/pennant_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -315,7 +317,7 @@ extern "C" void Pennant_SetTitle(void *self_, s32 n, s32 x, s32 num) {
     d[1] = num / 100 % 10;
     d[2] = num / 10 % 100;
     d[3] = num % 10;
-    u8 *s = ((u8 *)self_) + 0x60;
+    u8 *s = ((Pennant *)self_)->obj60;
     s32 i = 0;
     s32 k;
     for (k = 1; k <= 4; k++, s += 0x40) {
@@ -337,14 +339,14 @@ extern "C" void Pennant_SetTitle(void *self_, s32 n, s32 x, s32 num) {
     if (idx > 30) idx = 30;
     id = t.v[idx];
     cell = ((u8 *)self_);
-    layout = ((u8 *)self_) + 0x230;
-    picture = ((u8 *)self_) + 0x1A0;
+    layout = ((Pennant *)self_)->obj230;
+    picture = ((Pennant *)self_)->obj1A0;
     for (i = 0; i < 6; i++, cell += 0x10, layout += 0x10, picture += 0x18) {
         *(s32 *)(cell + 0x23C) = (s32)FileData_LoadPalette(FILE_victorydemo, id);
         TextureReplace_SetSource(picture, layout);
     }
-    ((void (*)(void *, f32, f32))TextureScroll_SetSpeed)(((u8 *)self_) + 0x160, 0.0f, (f32)(x << 4));
-    TextureScroll_Update(((u8 *)self_) + 0x160);
+    ((void (*)(void *, f32, f32))TextureScroll_SetSpeed)(((Pennant *)self_)->textureScroll, 0.0f, (f32)(x << 4));
+    TextureScroll_Update(((Pennant *)self_)->textureScroll);
 }
 #pragma function_align reset
 #pragma opt_propagation reset
@@ -371,11 +373,11 @@ void Pennant_Build(void * self_, void * arg1) {
     for (s32 i = 0; i < 6; i++) {
         void *p = Memory_New(0x110);
         if (p != 0) p = ModelNode_Init(p);
-        self->m[i] = p;
+        ((Pennant *)self)->unk0[i] = p;
         Screen_AttachNode(p, arg1);
-        void *q = self->m[i];
+        void *q = ((Pennant *)self)->unk0[i];
         ModelNode_SetModel(q, FileData_LoadModel(FILE_victorydemo, ids.a[i]));
-        ModelNode_SetRenderState(self->m[i], r);
+        ModelNode_SetRenderState(((Pennant *)self)->unk0[i], r);
     }
     if (r) r->v08();
     {
@@ -392,32 +394,34 @@ void Pennant_Build(void * self_, void * arg1) {
     {
         c = FileData_LoadTexture(FILE_victorydemo, 0x40007A80);
         set7541D4(&self->desc[5], c, FileData_LoadPalette(FILE_victorydemo, 0x40007AA4));
-        TextureReplace_SetTarget(&self->anm[5], c);
+        TextureReplace_SetTarget((A7541D4 *)((Pennant *)self)->obj218, c);
         TextureReplace_SetSource(&self->anm[5], &self->desc[5]);
-        TextureScroll_SetTexture(&self->obj[5], (s32)c);
+        TextureScroll_SetTexture((O7541D4 *)((Pennant *)self)->textureScroll, (s32)c);
     }
     {
         c = FileData_LoadTexture(FILE_victorydemo, 0x40010E00);
-        set7541D4(&self->desc[0], c, FileData_LoadPalette(FILE_victorydemo, 0x40010E24));
-        TextureReplace_SetTarget(&self->anm[0], c);
+        set7541D4((D7541D4 *)((Pennant *)self)->obj230, c, FileData_LoadPalette(FILE_victorydemo, 0x40010E24));
+        TextureReplace_SetTarget((A7541D4 *)((Pennant *)self)->obj1A0, c);
         TextureReplace_SetSource(&self->anm[0], &self->desc[0]);
     }
     for (s32 j = 0; j < 6; j++) {
         V7541D4 *t = (V7541D4 *)TextureSet_Create();
         TextureSet_AddHook(t, &self->anm[j]);
         if (j) TextureSet_AddHook(t, &self->obj[j]);
-        ModelNode_SetTextureSet(self->m[j], t);
+        ModelNode_SetTextureSet(((Pennant *)self)->unk0[j], t);
         if (t) t->v08();
     }
 }
 #pragma inline_depth(smart)
 
 typedef struct CelebrationCast {
-    /* 0000 */ u8 pad0[0xC];
+    /* 00 */ void *unk0[3];
     /* 000C */ void *unkC;
-    /* 0010 */ u8 pad10[0x2C];
+    u8 pad10[0x28];
+    /* 38 */ u8 flag38;
+    u8 pad39[0x3];
     /* 003C */ s32 unk3C;
-    /* 0040 */ s32 unk40;
+    /* 40 */ s32 pitcher;
     /* 0044 */ u8 unk44;
     /* 0045 */ u8 pad45[0x3];
     /* 0048 */ u8 *unk48;
@@ -427,12 +431,12 @@ typedef struct CelebrationCast {
 /* Empties the group of actors of the celebration. */
 extern "C" void CelebrationCast_Init(O75460C *arg0) {
     s32 i;
-    ((CelebrationCast *)arg0)->unk40 = -1;
-    arg0->flag38 = 0;
+    ((CelebrationCast *)arg0)->pitcher = -1;
+    ((CelebrationCast *)arg0)->flag38 = 0;
     ((CelebrationCast *)arg0)->unk3C = 0;
-    *(s32 *)((u8 *)&((CelebrationCast *)arg0)->unk48) = 0;
+    *(s32 *)&((CelebrationCast *)arg0)->unk48 = 0;
     for (i = 0; i < 14; i++) {
-        arg0->objs[i] = 0;
+        ((CelebrationCast *)arg0)->unk0[i] = 0;
     }
 }
 #pragma cplusplus reset
@@ -579,10 +583,10 @@ extern "C" s32 CelebrationCast_FindPlayer(void *arg0, s32 type, void *arg2) {
     u8 *used = (u8 *)arg2;
     s32 result = 0;
     if (type == 13) return 0;
-    Team7547B8 *team = self->team;
+    Team7547B8 *team = (Team7547B8 *)((CelebrationCast *)self)->unk3C;
     if (team == 0) return 0;
     if (type <= 9) {
-        if (self->mirrored) {
+        if (((CelebrationCast *)self)->flag38) {
             switch (type) {
             case 3: type = 5; break;
             case 5: type = 3; break;
@@ -618,7 +622,7 @@ extern "C" s32 CelebrationCast_FindPlayer(void *arg0, s32 type, void *arg2) {
             }
         }
     } else if (type == 10) {
-        s32 i = self->pitcher;
+        s32 i = ((CelebrationCast *)self)->pitcher;
         if (i != 0) {
             result = team->player[ team->entry[i].player].data;
             used[i] = 1;
@@ -667,23 +671,23 @@ extern "C" void CelebrationCast_AssignParts(void *arg0, void *arg1, s32 count, s
             kind = kindOf754B68(type);
             s32 active = CelebrationCast_FindPlayer(arg0, type, &used);
             if (active != 0 || kind == 2) {
-                ((Group754B68 *)arg0)->model[i]->alive = alive;
-                CelebrationActor_SetPart((Model755400 *)((Group754B68 *)arg0)->model[i], kind, ((Group754B68 *)arg0)->loop, active);
-                ((Group754B68 *)arg0)->model[i]->show(1);
-                DressedFieldModel_SetClip((u8 *)(((Group754B68 *)arg0)->model[i]), FILE_victorydemo, step[i].clip);
-                ((Group754B68 *)arg0)->model[i]->start(1);
+                ((Model754B68 *)((CelebrationCast *)arg0)->unk0[i])->alive = alive;
+                CelebrationActor_SetPart((Model755400 *)(Model754B68 *)((CelebrationCast *)arg0)->unk0[i], kind, ((CelebrationCast *)arg0)->unk3C, active);
+                ((Model754B68 *)((CelebrationCast *)arg0)->unk0[i])->show(1);
+                DressedFieldModel_SetClip((u8 *)((Model754B68 *)((CelebrationCast *)arg0)->unk0[i]), FILE_victorydemo, step[i].clip);
+                ((Model754B68 *)((CelebrationCast *)arg0)->unk0[i])->start(1);
             } else {
-                ((Group754B68 *)arg0)->model[i]->show(0);
+                ((Model754B68 *)((CelebrationCast *)arg0)->unk0[i])->show(0);
             }
         } else {
-            ((Group754B68 *)arg0)->model[i]->show(0);
+            ((Model754B68 *)((CelebrationCast *)arg0)->unk0[i])->show(0);
         }
-        if (((Group754B68 *)arg0)->faces != 0) {
-            s8 *row = ((s8 **)((Group754B68 *)arg0)->faces)[i];
+        if (((CelebrationCast *)arg0)->unk48 != 0) {
+            s8 *row = ((s8 **)(s8 **)((CelebrationCast *)arg0)->unk48)[i];
             if (row != 0) {
-                s32 face = row[ ((Group754B68 *)arg0)->face ];
+                s32 face = row[ ((CelebrationCast *)arg0)->unk4C ];
                 if (face >= 14) face = 0;
-                Model_SetExpression(((Group754B68 *)arg0)->model[i], face);
+                Model_SetExpression(((Model754B68 *)((CelebrationCast *)arg0)->unk0[i]), face);
             }
         }
     }
@@ -695,7 +699,7 @@ extern "C" void CelebrationCast_AssignParts(void *arg0, void *arg1, s32 count, s
 extern "C" void CelebrationCast_StartUnusedFirstShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)((u8 *)&((CelebrationCast *)arg0)->unk48) = FileData_GetAddress(FILE_victorydemo, 0x400E1B64);
+    *(void **)&((CelebrationCast *)arg0)->unk48 = FileData_GetAddress(FILE_victorydemo, 0x400E1B64);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
@@ -711,7 +715,7 @@ extern "C" void CelebrationCast_StartUnusedFirstShot(u8 *arg0) {
 extern "C" void CelebrationCast_StartUnusedSecondShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)((u8 *)&((CelebrationCast *)arg0)->unk48) = FileData_GetAddress(FILE_victorydemo, 0x400E1FB0);
+    *(void **)&((CelebrationCast *)arg0)->unk48 = FileData_GetAddress(FILE_victorydemo, 0x400E1FB0);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
@@ -727,7 +731,7 @@ extern "C" void CelebrationCast_StartUnusedSecondShot(u8 *arg0) {
 extern "C" void CelebrationCast_StartUnusedThirdShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)((u8 *)&((CelebrationCast *)arg0)->unk48) = FileData_GetAddress(FILE_victorydemo, 0x400E2150);
+    *(void **)&((CelebrationCast *)arg0)->unk48 = FileData_GetAddress(FILE_victorydemo, 0x400E2150);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
@@ -745,7 +749,7 @@ extern u8 lbl_1_data_168780[56];
 extern "C" void CelebrationCast_StartFirstShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)((u8 *)&((CelebrationCast *)arg0)->unk48) = FileData_GetAddress(FILE_victorydemo, 0x400E2478);
+    *(void **)&((CelebrationCast *)arg0)->unk48 = FileData_GetAddress(FILE_victorydemo, 0x400E2478);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
@@ -761,7 +765,7 @@ extern "C" void CelebrationCast_StartFirstShot(u8 *arg0) {
 extern "C" void CelebrationCast_StartSecondShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)((u8 *)&((CelebrationCast *)arg0)->unk48) = FileData_GetAddress(FILE_victorydemo, 0x400E28D0);
+    *(void **)&((CelebrationCast *)arg0)->unk48 = FileData_GetAddress(FILE_victorydemo, 0x400E28D0);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
@@ -777,7 +781,7 @@ extern "C" void CelebrationCast_StartSecondShot(u8 *arg0) {
 extern "C" void CelebrationCast_StartThirdShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)((u8 *)&((CelebrationCast *)arg0)->unk48) = FileData_GetAddress(FILE_victorydemo, 0x400E2AF4);
+    *(void **)&((CelebrationCast *)arg0)->unk48 = FileData_GetAddress(FILE_victorydemo, 0x400E2AF4);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
@@ -795,7 +799,7 @@ extern "C" void CelebrationCast_StartThirdShot(u8 *arg0) {
 void CelebrationCast_StartGroupShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)((u8 *)&((CelebrationCast *)arg0)->unk48) = FileData_GetAddress(FILE_victorydemo, 0x400E36B0);
+    *(void **)&((CelebrationCast *)arg0)->unk48 = FileData_GetAddress(FILE_victorydemo, 0x400E36B0);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
@@ -811,7 +815,7 @@ void CelebrationCast_StartGroupShot(u8 *arg0) {
 void CelebrationCast_StartPennantShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)((u8 *)&((CelebrationCast *)arg0)->unk48) = FileData_GetAddress(FILE_victorydemo, 0x400E3734);
+    *(void **)&((CelebrationCast *)arg0)->unk48 = FileData_GetAddress(FILE_victorydemo, 0x400E3734);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
@@ -852,12 +856,12 @@ void *CelebrationActor_Create(void *arg0) {
 void *CelebrationActor_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         struct V755274 *obj = *(struct V755274 **)((u8 *)arg0 + 0x1C24);
-        *(void **)arg0 = ((u8 *)lbl_1_data_168998);
+        *(void **)&((CelebrationActor *)arg0)->base.model.model.node.vtbl = ((u8 *)lbl_1_data_168998);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0x1C24) = 0;
+            ((CelebrationActor *)arg0)->shade = 0;
         }
         DressedFieldModel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);

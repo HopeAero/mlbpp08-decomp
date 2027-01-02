@@ -1,0 +1,107 @@
+/* What a Stadium has. */
+#ifndef GAME_STADIUM_STADIUM_DATA_H
+#define GAME_STADIUM_STADIUM_DATA_H
+
+#include "common.h"
+
+typedef struct Stadium {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ void * *unk40;
+    /* 0044 */ u8 pad44[0x23C];
+    /* 0280 */ f32 unk280;
+    /* 0284 */ f32 unk284;
+    /* 0288 */ f32 unk288;
+    /* 028C */ f32 unk28C;
+    u8 pad290[0x44];
+    /* 2D4 */ void *view;
+    u8 pad2D8[0x4];
+    /* 02DC */ void *unk2DC;
+    /* 02E0 */ u8 pad2E0[0x28];
+    /* 0308 */ s32 unk308;
+    /* 030C */ u8 pad30C[0xD4];
+    /* 03E0 */ u8 obj3E0[0x1E0];
+    /* 05C0 */ s32 unk5C0;
+    /* 05C4 */ int unk5C4;
+    /* 05C8 */ void *unk5C8;
+    /* 05CC */ void *unk5CC;
+    /* 05D0 */ u8 unk5D0;
+    /* 05D1 */ u8 pad5D1[0x3];
+    /* 5D4 */ void *layer;
+    /* 05D8 */ s32 unk5D8;
+    /* 05DC */ s32 unk5DC;
+    /* 05E0 */ s32 unk5E0;
+    /* 05E4 */ void *unk5E4;
+    /* 05E8 */ void *unk5E8;
+    /* 05EC */ s32 unk5EC;
+    /* 05F0 */ void * *unk5F0;
+    /* 05F4 */ void *unk5F4;
+    /* 05F8 */ s32 unk5F8;
+    /* 05FC */ s32 unk5FC;
+    /* 0600 */ s32 unk600;
+    /* 0604 */ u8 *unk604;
+    /* 608 */ u8 obj608[0x10];
+    /* 0618 */ s32 unk618;
+    /* 061C */ s32 unk61C;
+    /* 0620 */ s32 unk620;
+    /* 0624 */ s32 unk624;
+    /* 0628 */ s32 unk628;
+    /* 062C */ u8 obj62C[0x68];
+    /* 0694 */ s32 unk694;
+    /* 0698 */ void *unk698;
+    /* 069C */ void *unk69C;
+    /* 06A0 */ void *unk6A0;
+    /* 6A4 */ s32 unk6A4;
+    /* 6A8 */ s32 unk6A8;
+    /* 06AC */ void *unk6AC;
+    /* 06B0 */ s32 unk6B0;
+    /* 06B4 */ u8 *unk6B4;
+    /* 06B8 */ u8 *unk6B8;
+    /* 06BC */ s32 unk6BC;
+    /* 06C0 */ s32 unk6C0;
+    /* 06C4 */ u8 pad6C4[0xC];
+    /* 06D0 */ u8 obj6D0[0xB0];
+    /* 0780 */ u8 obj780[0x18];
+    /* 0798 */ u8 unk798;
+    /* 0799 */ u8 pad799[0x3];
+    /* 079C */ u8 *unk79C;
+    /* 07A0 */ f32 *unk7A0;
+    /* 07A4 */ f32 unk7A4;
+    /* 07A8 */ s32 unk7A8;
+    /* 07AC */ u8 pad7AC[0x4];
+    /* 07B0 */ s32 unk7B0;
+    /* 7B4 */ u8 unk7B4;
+    /* 7B5 */ u8 unk7B5;
+    u8 pad7B6[0x2];
+    /* 07B8 */ s32 unk7B8;
+    /* 07BC */ u8 obj7BC[0x1];
+    /* 07BD */ u8 unk7BD;
+    /* 7BE */ u8 unk7BE;
+    u8 pad7BF[0x1];
+    /* 07C0 */ s32 unk7C0;
+    /* 07C4 */ s32 unk7C4;
+    /* 07C8 */ s32 unk7C8;
+    /* 07CC */ f32 unk7CC;
+    /* 07D0 */ f32 unk7D0;
+    /* 07D4 */ f32 unk7D4;
+    /* 07D8 */ u8 unk7D8;
+    /* 07D9 */ u8 unk7D9;
+    /* 07DA */ u8 unk7DA;
+    /* 07DB */ u8 unk7DB;
+    /* 07DC */ u8 pad7DC[0x4];
+    /* 07E0 */ s32 unk7E0;
+    /* 07E4 */ s32 unk7E4;
+    /* 7E8 */ s32 unk7E8;
+    /* 07EC */ u8 obj7EC[0x10];
+    /* 07FC */ u8 obj7FC[0x10];
+    /* 080C */ s32 unk80C;
+    /* 0810 */ s32 unk810;
+    /* 0814 */ s32 unk814;
+    /* 0818 */ s32 unk818;
+    /* 081C */ u8 pad81C[0xC];
+    /* 0828 */ s32 unk828;
+    /* 082C */ s32 unk82C;
+    /* 0830 */ s32 unk830;
+    /* 0834 */ s32 unk834;
+} Stadium;
+
+#endif

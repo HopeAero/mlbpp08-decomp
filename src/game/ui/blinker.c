@@ -1,5 +1,10 @@
 /* BlinkList, MenuBackground and Blinker. Code from 0x5AF08 to 0x5BD48 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/ui/blink_list_data.h"
+#include "game/ui/blinker_data.h"
+#include "game/ui/list_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
@@ -121,17 +126,23 @@ extern void* gFrameCount[];
 #pragma scheduling on
 #pragma use_lmw_stmw on
 
+/* 0x64 bytes */
 typedef struct MenuBackground {
-    /* 0000 */ u8 pad0[0x3C];
-    /* 003C */ V5C620 *unk3C;
+    /* 00 */ UpdateTask task;
+    /* 38 */ void *unk38;
+    /* 3C */ void *unk3C;
+    /* 40 */ u8 pad40[0x1C];
+    /* 5C */ void *unk5C;
+    /* 60 */ u32 unk60;
 } MenuBackground;
+
 extern "C" void *MenuBackground_Destroy(void *arg0, s32 arg1) {
     long off;
     int i;
     register u8 *self = (u8 *)arg0;
 
     if (arg0) {
-        V5C620 *p = ((MenuBackground *)self)->unk3C;
+        V5C620 *p = ((V5C620 *)((MenuBackground *)self)->unk3C);
         *(void **)self = ((u8 *)lbl_1_data_6360);
         if (p) {
             delete p;
@@ -284,10 +295,10 @@ extern "C" void *MenuBackground_New(void *arg0, void *arg1) {
     u8 *p = (u8 *)Memory_NewInHeap(0x64, 1);
     if (p != 0) {
         UpdateTask_Create(p);
-        *(u8 **)p = ((u8 *)lbl_1_data_6360);
-        *(void **)(p + 0x38) = arg1;
-        *(u8 **)(p + 0x5C) = lbl_1_data_141648;
-        *(u32 *)(p + 0x60) = 0;
+        *(u8 * *)&((MenuBackground *)p)->task.vtbl = ((u8 *)lbl_1_data_6360);
+        ((MenuBackground *)p)->unk38 = arg1;
+        ((MenuBackground *)p)->unk5C = lbl_1_data_141648;
+        ((MenuBackground *)p)->unk60 = 0;
     }
     Task_Start(p, arg0, -1);
     ((V5E638 *)p)->vf1C();
@@ -372,16 +383,16 @@ void *BlinkList_Create(void *arg0) {
 
 void *BlinkList_CreateEnd(void *arg0) {
     BlinkList_InitLink(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_6398);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((PointerLink *)arg0)->vtbl = ((u8 *)lbl_1_data_6398);
+    *(void * *)&((PointerLink *)arg0)->next = arg0;
+    *(void * *)&((PointerLink *)arg0)->prev = arg0;
     return arg0;
 }
 #pragma dont_inline reset
 
 void **BlinkList_InitLink(void **arg0) {
     extern s32 lbl_1_data_63B0[];
-    *arg0 = ((unsigned char *)lbl_1_data_63B0);
+    ((PointerLink *)arg0)->vtbl = ((unsigned char *)lbl_1_data_63B0);
     return arg0;
 }
 
@@ -403,11 +414,11 @@ void BlinkList_FreeLink(void *arg0) { Memory_Delete(arg0); }
 void BlinkList_AddLink();
 void *BlinkList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_638C);
+        ((BlinkList *)arg0)->vtbl = ((u8 *)lbl_1_data_638C);
         BlinkList_ClearLinks(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        BlinkList_DestroyEnd((s32)((char *)arg0 + 4), -1);
+        ((BlinkList *)arg0)->unk8 = 0;
+        ((BlinkList *)arg0)->unkC = 0;
+        BlinkList_DestroyEnd((s32)&((BlinkList *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -427,10 +438,10 @@ void BlinkList_ClearLinks(void *arg0) {
 #pragma cplusplus on
 extern "C" void BlinkList_RemoveLast(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = (u8 *)&((PointerLink *)list)->prev;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
-    list[2] = *(s32 *)(list[2] + 4);
+    *(s32 *)&((PointerLink *)list)->next = *(s32 *)((s32)((PointerLink *)list)->next + 4);
     if (node != sentinel) {
         *(s32 *)(node + 8) = 0;
         *(s32 *)(node + 4) = 0;
@@ -442,12 +453,12 @@ extern "C" void BlinkList_RemoveLast(void *arg0) {
 
 #pragma scheduling reset
 void BlinkList_InitPlace(int *, int);
-void BlinkList_GetFirst(void *arg0, void *arg1) { BlinkList_InitPlace((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+void BlinkList_GetFirst(void *arg0, void *arg1) { BlinkList_InitPlace((int *)arg0, (int)((PointerLink *)arg1)->value); }
 
 void BlinkList_InitPlace(int* arg0, int arg1) { *arg0 = arg1; }
 
 #pragma dont_inline on
-void BlinkList_GetEnd(void *arg0, void *arg1) { BlinkList_InitPlace((int *)arg0, (int)((char *)arg1 + 4)); }
+void BlinkList_GetEnd(void *arg0, void *arg1) { BlinkList_InitPlace((int *)arg0, (int)&((PointerLink *)arg1)->prev); }
 #pragma dont_inline reset
 
 int BlinkList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
@@ -470,8 +481,8 @@ void Blinker_Update(s32 arg0) {
     s32 next;
     s32 end;
     BlinkList_ClearPlace(&it);
-    for (BlinkList_GetFirst(&begin, (void *)(arg0 + 4)), BlinkList_SetPlace(&it, &begin);
-         BlinkList_GetEnd(&end, (void *)(arg0 + 4)), BlinkList_AreDifferent(&it, &end);
+    for (BlinkList_GetFirst(&begin, (void *)(arg0 + OFFSET_OF(Blinker, obj4))), BlinkList_SetPlace(&it, &begin);
+         BlinkList_GetEnd(&end, (void *)(arg0 + OFFSET_OF(Blinker, obj4))), BlinkList_AreDifferent(&it, &end);
          BlinkList_MoveNext(&next, &it, 0))
     {
         Blinker_UpdateEntry((void *)arg0, (L5BCC0_Obj *)BlinkList_GetEntry(&it));
@@ -515,18 +526,28 @@ void Blinker_Add(void *arg0, u32 arg1, s16 arg2, u8 arg3) {
         buf.c = arg2;
         buf.d = arg3;
         buf.g = 1;
-        BlinkList_AddLink((char *)arg0 + 4, (L5BB54_Vec *)&buf);
+        BlinkList_AddLink(((Blinker *)arg0)->obj4, (L5BB54_Vec *)&buf);
     }
 }
 
+typedef struct BlinkEntry {
+    /* 00 */ u32 unk0;
+    /* 04 */ u16 unk4;
+    /* 06 */ u16 unk6;
+    /* 08 */ u8 unk8;
+    /* 09 */ u8 unk9;
+    /* 0A */ u8 unkA;
+    /* 0B */ u8 unkB;
+} BlinkEntry;
+
 void BlinkEntry_Init(void *arg0) {
-    *(u32 *)arg0 = 0;
-    *(u16 *)((u8 *)arg0 + 4) = 0;
-    *(u16 *)((u8 *)arg0 + 6) = 0;
-    *((u8 *)arg0 + 8) = 0;
-    *((u8 *)arg0 + 9) = 0;
-    *((u8 *)arg0 + 0xA) = 0;
-    *((u8 *)arg0 + 0xB) = 1;
+    ((BlinkEntry *)arg0)->unk0 = 0;
+    ((BlinkEntry *)arg0)->unk4 = 0;
+    ((BlinkEntry *)arg0)->unk6 = 0;
+    ((BlinkEntry *)arg0)->unk8 = 0;
+    ((BlinkEntry *)arg0)->unk9 = 0;
+    ((BlinkEntry *)arg0)->unkA = 0;
+    ((BlinkEntry *)arg0)->unkB = 1;
 }
 
 #pragma dont_inline on
@@ -535,8 +556,8 @@ void BlinkList_AddLink(void *arg0, const L5BB54_Vec *arg1) {
     if (p != 0) {
         p = BlinkList_CreateLink(p, *arg1);
     }
-    p[1] = *(s32 *)((u8 *)arg0 + 8);
-    p[2] = (s32)((u8 *)arg0 + 4);
+    *(s32 *)&((BlinkList *)p)->unk4 = *(s32 *)((u8 *)arg0 + 8);
+    *(s32 *)&((BlinkList *)p)->unk8 = (s32)((u8 *)arg0 + 4);
     *(s32 **)((u8 *)(*(s32 **)((u8 *)arg0 + 8)) + 8) = p;
     *(s32 **)((u8 *)arg0 + 8) = p;
     *(s32 *)((u8 *)arg0 + 0x1C) += 1;
@@ -548,10 +569,10 @@ void Blinker_SetEntryFade(void *, void *, void *);
 #pragma dont_inline on
 void *BlinkList_CreateLink(void *arg0, const L5BB54_Vec *arg1) {
     BlinkList_InitLink((void **)arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_6398);
-    *(L5BB54_Vec *)((u8 *)arg0 + 0xC) = *arg1;
-    *(void **)((u8 *)arg0 + 8) = arg0;
-    *(void **)((u8 *)arg0 + 4) = arg0;
+    ((BlinkList *)arg0)->vtbl = ((u8 *)lbl_1_data_6398);
+    *(L5BB54_Vec *)&((BlinkList *)arg0)->unkC = *arg1;
+    ((BlinkList *)arg0)->unk8 = arg0;
+    ((BlinkList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -561,8 +582,8 @@ void Blinker_SetFade(s32 arg0, void *arg1) {
     s32 next;
     s32 end;
     BlinkList_ClearPlace(&it);
-    for (BlinkList_GetFirst(&begin, (void *)(arg0 + 4)), BlinkList_SetPlace(&it, &begin);
-         BlinkList_GetEnd(&end, (void *)(arg0 + 4)), BlinkList_AreDifferent(&it, &end);
+    for (BlinkList_GetFirst(&begin, (void *)(arg0 + OFFSET_OF(Blinker, obj4))), BlinkList_SetPlace(&it, &begin);
+         BlinkList_GetEnd(&end, (void *)(arg0 + OFFSET_OF(Blinker, obj4))), BlinkList_AreDifferent(&it, &end);
          BlinkList_MoveNext(&next, &it, 0))
     {
         Blinker_SetEntryFade((void *)arg0, BlinkList_GetEntry(&it), arg1);

@@ -1,5 +1,6 @@
 /* SeasonHelpWindow, HelpTextWindow and LifeHelpTextWindow. Code from 0x5C0670 to 0x5C133C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -280,7 +281,8 @@ static u32 dotTex5C0[3] = { 0x40000080, 0x4000007C, 0x40000078 };
 static u32 effectPos5C0 = 0x4000006C;
 
 typedef struct SeasonHelpWindow {
-    /* 0000 */ u8 pad0[0x38];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x34];
     /* 0038 */ s32 unk38;
     /* 003C */ u8 obj3C[0x4];
     /* 0040 */ u8 obj40[0x4];
@@ -293,7 +295,7 @@ typedef struct SeasonHelpWindow {
 } SeasonHelpWindow;
 void *SeasonHelpWindow_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14FC38);
+    ((SeasonHelpWindow *)arg0)->vtable = ((u8 *)lbl_1_data_14FC38);
     ((SeasonHelpWindow *)arg0)->unk38 = 0;
     NodeHolder_Init(((SeasonHelpWindow *)arg0)->obj3C, 0);
     WindowHolder_Init(((SeasonHelpWindow *)arg0)->obj40, 0);
@@ -395,16 +397,16 @@ void SeasonHelpWindow_Update(u8 *arg0) {
     if (SeasonHelpWindow_IsVisible((char *)arg0) != 0) {
         if (Input_IsPreviousTabPressed(0) != 0) {
             ListCursor_MoveLeft((void *)ListCursorHolder_Access((int *)(((SeasonHelpWindow *)arg0)->obj44)));
-            n = ListCursor_GetIndex((void *)ListCursorHolder_Access((int *)(arg0 + 0x44)));
-            m = ListCursor_GetPreviousIndex((void *)ListCursorHolder_Access((int *)(arg0 + 0x44)));
+            n = ListCursor_GetIndex((void *)ListCursorHolder_Access((int *)(arg0 + OFFSET_OF(SeasonHelpWindow, obj44))));
+            m = ListCursor_GetPreviousIndex((void *)ListCursorHolder_Access((int *)(arg0 + OFFSET_OF(SeasonHelpWindow, obj44))));
             if (m != n) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1004);
                 SeasonHelpWindow_ShowPage(arg0, 0);
             }
         } else if (Input_IsNextTabPressed(0) != 0) {
             ListCursor_MoveRight((void *)ListCursorHolder_Access((int *)(((SeasonHelpWindow *)arg0)->obj44)));
-            n = ListCursor_GetIndex((void *)ListCursorHolder_Access((int *)(arg0 + 0x44)));
-            m = ListCursor_GetPreviousIndex((void *)ListCursorHolder_Access((int *)(arg0 + 0x44)));
+            n = ListCursor_GetIndex((void *)ListCursorHolder_Access((int *)(arg0 + OFFSET_OF(SeasonHelpWindow, obj44))));
+            m = ListCursor_GetPreviousIndex((void *)ListCursorHolder_Access((int *)(arg0 + OFFSET_OF(SeasonHelpWindow, obj44))));
             if (m != n) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1004);
                 SeasonHelpWindow_ShowPage(arg0, 0);
@@ -451,12 +453,12 @@ void fn_1_5C0B60(void) {
 #pragma cplusplus on
 extern "C" void SeasonHelpWindow_FillButtons(u8 *arg0) {
     ButtonBar_Clear(ButtonBarHolder_Access(((SeasonHelpWindow *)arg0)->obj50));
-    ButtonBar_AddItem(ButtonBarHolder_Access(arg0 + 0x50), 1);
+    ButtonBar_AddItem(ButtonBarHolder_Access(arg0 + OFFSET_OF(SeasonHelpWindow, obj50)), 1);
     if (((VCls5C0B *)arg0)->vf24() > 1) {
-        ButtonBar_AddPicture(ButtonBarHolder_Access(arg0 + 0x50), 4, 0);
-        ButtonBar_AddLabel(ButtonBarHolder_Access(arg0 + 0x50), 5, FILE_env_common, shadowTex5C0);
+        ButtonBar_AddPicture(ButtonBarHolder_Access(arg0 + OFFSET_OF(SeasonHelpWindow, obj50)), 4, 0);
+        ButtonBar_AddLabel(ButtonBarHolder_Access(arg0 + OFFSET_OF(SeasonHelpWindow, obj50)), 5, FILE_env_common, shadowTex5C0);
     }
-    ButtonBar_Finish(ButtonBarHolder_Access(arg0 + 0x50));
+    ButtonBar_Finish(ButtonBarHolder_Access(arg0 + OFFSET_OF(SeasonHelpWindow, obj50)));
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -502,7 +504,7 @@ extern "C" void SeasonHelpWindow_ShowTopic(u8 *arg0, int arg1) {
 extern "C" void SeasonHelpWindow_ShowPage(void *arg0, s32 arg1) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        TextWindow_SetSpeed(*(void **)((u8 *)arg0 + i * 4 + 0x54), 3);
+        TextWindow_SetSpeed(*(void **)((u8 *)arg0 + i * 4 + OFFSET_OF(SeasonHelpWindow, unk54)), 3);
     }
     if (arg1 != 0) {
         TextWindow_SetText(((SeasonHelpWindow *)arg0)->unk54, (u16 *)(((VCls5C0B *)arg0)->vf28()), 0x21, 1, 1);
@@ -544,17 +546,21 @@ void HelpTextWindow_ShowTopic(u8 *arg0, int arg1) {
     SeasonHelpWindow_ShowTopic(arg0, arg1);
 }
 
+typedef struct HelpTextWindow {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ void *unk38;
+} HelpTextWindow;
 void HelpTextWindow_CountPages(void *arg0) {
     void HelpText_CountPages(s32);
-    HelpText_CountPages(M2C_FIELD(arg0, s32 *, 0x38));
+    HelpText_CountPages(((s32)((HelpTextWindow *)arg0)->unk38));
 }
 
 void HelpTextWindow_GetTitle(char *arg0) {
-    HelpText_GetTitle(*(void **)(arg0 + 0x38), SeasonHelpWindow_GetPage(arg0));
+    HelpText_GetTitle(((HelpTextWindow *)arg0)->unk38, SeasonHelpWindow_GetPage(arg0));
 }
 
 void HelpTextWindow_GetBody(char *arg0) {
-    HelpText_GetBody(*(void **)(arg0 + 0x38), SeasonHelpWindow_GetPage(arg0));
+    HelpText_GetBody(((HelpTextWindow *)arg0)->unk38, SeasonHelpWindow_GetPage(arg0));
 }
 
 void *LifeHelpTextWindow_New(void *arg0, void *arg1) {
@@ -581,17 +587,21 @@ void LifeHelpTextWindow_ShowTopic(u8 *arg0, int arg1) {
 }
 #pragma dont_inline reset
 
+typedef struct LifeHelpTextWindow {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ void *unk38;
+} LifeHelpTextWindow;
 void LifeHelpTextWindow_CountPages(void *arg0) {
     void LifeHelpText_CountPages(s32);
-    LifeHelpText_CountPages(M2C_FIELD(arg0, s32 *, 0x38));
+    LifeHelpText_CountPages(((s32)((LifeHelpTextWindow *)arg0)->unk38));
 }
 
 void LifeHelpTextWindow_GetTitle(char *arg0) {
-    LifeHelpText_GetTitle(*(void **)(arg0 + 0x38), SeasonHelpWindow_GetPage(arg0));
+    LifeHelpText_GetTitle(((LifeHelpTextWindow *)arg0)->unk38, SeasonHelpWindow_GetPage(arg0));
 }
 
 void LifeHelpTextWindow_GetBody(char *arg0) {
-    LifeHelpText_GetBody(*(void **)(arg0 + 0x38), SeasonHelpWindow_GetPage(arg0));
+    LifeHelpText_GetBody(((LifeHelpTextWindow *)arg0)->unk38, SeasonHelpWindow_GetPage(arg0));
 }
 
 void ButtonBarHolder_Init(int* arg0, int arg1) {

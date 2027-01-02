@@ -1,5 +1,6 @@
 /* ProfileTeamCountMenu, ProfileTeamCountRow and ProfileWinLossMenu. Code from 0x524DA8 to 0x525980 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -23,7 +24,7 @@
 
 /* Profile Team Count Menu: 0x7150 bytes. */
 typedef struct ProfileTeamCountMenu {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ s32 unk4;
     /* 0008 */ u8 pad8[0x2938];
     /* 2940 */ u8 obj2940[0x100];
@@ -102,12 +103,12 @@ void *ProfileTeamCountMenu_Create(void *arg0) {
     s32 i;
     u8 *p = (u8 *)arg0;
     MenuScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_145168);
+    ((ProfileTeamCountMenu *)arg0)->vtable = ((u8 *)lbl_1_data_145168);
     Picture_Create(((ProfileTeamCountMenu *)p)->obj2940);
     __construct_array(((ProfileTeamCountMenu *)p)->obj2A40, ProfileTeamCountRow_Create, ProfileTeamCountRow_Destroy, 0x230, 0x20);
     *(s32 *)((u8 *)&((ProfileTeamCountMenu *)p)->panel) = 0;
     for (i = 0; i < 0x20; i++) {
-        s32 *a = (s32 *)(p + i * 0x230);
+        s32 *a = (s32 *)((u8 *)&((ProfileTeamCountMenu *)p)->vtable + i * 0x230);
         a[0x2A40 / 4] = 0;
         a[0x2A44 / 4] = 0;
         a[0x2A48 / 4] = 0;
@@ -146,7 +147,7 @@ void *ProfileTeamCountMenu_Destroy(void *arg0, s32 arg1) {
 
     if (arg0 != 0) {
         struct VDel53D0F4 *obj = ((struct VDel53D0F4 *)((ProfileTeamCountMenu *)self)->panel);
-        *(void **)self = ((u8 *)lbl_1_data_145168);
+        ((ProfileTeamCountMenu *)self)->vtable = ((u8 *)lbl_1_data_145168);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -162,7 +163,7 @@ void *ProfileTeamCountMenu_Destroy(void *arg0, s32 arg1) {
                 if (a != 0) {
                     a->vf08(1);
                 }
-                p = self + (s32)off;
+                p = (u8 *)&((ProfileTeamCountMenu *)self)->vtable + (s32)off;
                 *(struct VDel53D0F4 **)(p + 0x2A40) = 0;
             }
             b = *(struct VDel53D0F4 **)(p + 0x2A44);
@@ -170,7 +171,7 @@ void *ProfileTeamCountMenu_Destroy(void *arg0, s32 arg1) {
                 if (b != 0) {
                     b->vf08(1);
                 }
-                p = self + (s32)off;
+                p = (u8 *)&((ProfileTeamCountMenu *)self)->vtable + (s32)off;
                 *(struct VDel53D0F4 **)(p + 0x2A44) = 0;
             }
             c = *(struct VDel53D0F4 **)(p + 0x2A48);
@@ -185,7 +186,7 @@ void *ProfileTeamCountMenu_Destroy(void *arg0, s32 arg1) {
         }
         Screen_DetachNode(((ProfileTeamCountMenu *)self)->obj2940);
         __destroy_arr(((ProfileTeamCountMenu *)self)->obj2A40, (void *)ProfileTeamCountRow_Destroy, 0x230, 0x20);
-        Picture_Destroy(self + 0x2940, -1);
+        Picture_Destroy((u8 *)&((ProfileTeamCountMenu *)self)->vtable + OFFSET_OF(ProfileTeamCountMenu, obj2940), -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -229,10 +230,10 @@ extern "C" void ProfileTeamCountMenu_Build(u8 *self) {
     Screen_AddPictureGroup(self, FILE_env_profile_team_count, 0x40000388, 0xB);
     Screen_AddHelpItem(self, 1);
     Screen_AttachNode(((ProfileTeamCountMenu *)self)->obj2940, (void *)Screen_GetLayer(self, 0xB));
-    Pane_SetRoot(self + 0x2940, 0);
-    ((VObj5251C0 *)(self + 0x2940))->vf10(1);
+    Pane_SetRoot((u8 *)&((ProfileTeamCountMenu *)self)->vtable + OFFSET_OF(ProfileTeamCountMenu, obj2940), 0);
+    ((VObj5251C0 *)(self + OFFSET_OF(ProfileTeamCountMenu, obj2940)))->vf10(1);
     s16 *ofs = Layout_GetPlace(FILE_env_profile_team_count, 0x40000070);
-    ((ProfileTeamCountMenu *)self)->panel = Screen_CreatePanel((void *)((self + 0x2940)), 0);
+    ((ProfileTeamCountMenu *)self)->panel = Screen_CreatePanel((void *)((self + OFFSET_OF(ProfileTeamCountMenu, obj2940))), 0);
     Pane_SetRoot(((ProfileTeamCountMenu *)self)->panel, 0);
     (((VObj5251C0 *)((ProfileTeamCountMenu *)self)->panel))->vf3C(492.0f, 352.0f);
     Pane_SetPosXY(((ProfileTeamCountMenu *)self)->panel, ofs[0], ofs[1]);
@@ -254,7 +255,7 @@ extern "C" void ProfileTeamCountMenu_Build(u8 *self) {
         }
     }
     for (i = 0; i < 0x20; i++) {
-        ProfileTeamCountMenu_BuildRow(self, self + 0x2A40 + i * 0x230, i, &obj->list[i]);
+        ProfileTeamCountMenu_BuildRow(self, ((ProfileTeamCountMenu *)self)->obj2A40 + i * 0x230, i, &obj->list[i]);
     }
 }
 #pragma cplusplus reset
@@ -293,7 +294,7 @@ void ProfileTeamCountMenu_BuildRow(void * self_, void * w_, u8 idx_, void * data
     VC(w + 0x10);
     Pane_SetPosXY(w + 0x10, x, y);
     Picture_Load(w + 0x110, FILE_env_profile_team_count, 0x400002ec);
-    Screen_AttachNode(w + 0x110, self + 0x2940);
+    Screen_AttachNode(w + 0x110, (u8 *)&((ProfileTeamCountMenu *)self)->vtable + OFFSET_OF(ProfileTeamCountMenu, obj2940));
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(w + 0x110), (s32)(0));
     VC(w + 0x110);
     *(s32 *)(w + 0x210) = (s32)FileData_LoadPalette(FILE_env_profile_team_count, 0x400085e0);
@@ -318,7 +319,7 @@ void ProfileTeamCountMenu_BuildRow(void * self_, void * w_, u8 idx_, void * data
     if (idx == 0) prm.h = 0x40008880;
     else prm.h = 0x40008840;
     prm.i = 0;
-    *(void **)(w + 8) = (void *)NumberText_CreateWithStyle(self + 0x2940, &prm, 2);
+    *(void **)(w + 8) = (void *)NumberText_CreateWithStyle(self + OFFSET_OF(ProfileTeamCountMenu, obj2940), &prm, 2);
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(*(void **)(w + 8)), (s32)(0));
     NumberText_SetAlign(*(void **)(w + 8), 1);
     NumberText_SetSpacing(*(void **)(w + 8), -5);
@@ -327,7 +328,7 @@ void ProfileTeamCountMenu_BuildRow(void * self_, void * w_, u8 idx_, void * data
     if (n < 10) pos = Layout_GetPlace(FILE_env_profile_team_count, 0x40000088);
     else pos = Layout_GetPlace(FILE_env_profile_team_count, 0x4000008c);
     Pane_SetPosXY(*(void **)(w + 8), x + pos[0], y + pos[1]);
-    *(void **)(w + 4) = (void *)NumberText_Create(self + 0x2940, 2, 4);
+    *(void **)(w + 4) = (void *)NumberText_Create(self + OFFSET_OF(ProfileTeamCountMenu, obj2940), 2, 4);
     if (idx == 0) NumberText_SetColor(*(void **)(w + 4), 4);
     else NumberText_SetColor(*(void **)(w + 4), 3);
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(*(void **)(w + 4)), (s32)(0));
@@ -336,7 +337,7 @@ void ProfileTeamCountMenu_BuildRow(void * self_, void * w_, u8 idx_, void * data
     NumberText_SetValue(*(void **)(w + 4), *(s32 *)(data + 4), 1, 0);
     pos = Layout_GetPlace(FILE_env_profile_team_count, 0x40000084);
     Pane_SetPosXY(*(void **)(w + 4), x + pos[0], y + pos[1]);
-    *(void **)w = (void *)TeamCell_Create(self + 0x2940, data[0], 0);
+    *(void **)w = (void *)TeamCell_Create(self + OFFSET_OF(ProfileTeamCountMenu, obj2940), data[0], 0);
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(*(void **)w), (s32)(0));
     pos = Layout_GetPlace(FILE_env_profile_team_count, 0x40000090);
     Pane_SetPosXY(*(void **)w, x + pos[0], y + pos[1]);

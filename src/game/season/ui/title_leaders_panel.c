@@ -1,5 +1,7 @@
 /* TitleLeadersPanel, MonthlyAwardPanel and MonthlyAwardDisplayHolder. Code from 0x5E9A90 to 0x5EB2E4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/season/ui/season_picture_panel_data.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -148,7 +150,10 @@ extern void *PlayerRowHolder_Get(void *);
 #pragma cplusplus on
 
 typedef struct MonthlyAwardPanel {
-    /* 0000 */ u8 pad0[0x1A4];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x198];
+    /* 019C */ s32 unk19C;
+    /* 01A0 */ s32 unk1A0;
     /* 01A4 */ u8 obj1A4[0x4];
 } MonthlyAwardPanel;
 extern "C" void *MonthlyAwardPanel_Destroy(S5E9A90 *arg0, int arg1) {
@@ -172,10 +177,10 @@ void *MonthlyAwardPanel_New(void *arg0, int arg1, int arg2) {
     u8 *p = (u8 *)Memory_New(0x1B4);
     if (p != 0) {
         EventPanel_Create(p, arg1, arg2);
-        *(void **)p = ((u32 *)lbl_1_data_152C08);
-        *(s32 *)(p + 0x19C) = arg2;
-        *(s32 *)(p + 0x1A0) = 0;
-        __construct_array(p + 0x1A4, MonthlyAwardDisplayHolder_InitNull, MonthlyAwardDisplayHolder_Destroy, 4, 4);
+        ((MonthlyAwardPanel *)p)->vtable = ((u32 *)lbl_1_data_152C08);
+        ((MonthlyAwardPanel *)p)->unk19C = arg2;
+        ((MonthlyAwardPanel *)p)->unk1A0 = 0;
+        __construct_array(((MonthlyAwardPanel *)p)->obj1A4, MonthlyAwardDisplayHolder_InitNull, MonthlyAwardDisplayHolder_Destroy, 4, 4);
     }
     if (p != 0) {
         Task_Start(p, arg0, -1);
@@ -604,16 +609,16 @@ extern "C" void *SeasonPicturePanel_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         V5EC670Cls *o;
         VObjV08 *v;
-        if ((V5EC670Cls **)(arg0 + 0x160) != 0 && (o = *(V5EC670Cls **)(arg0 + 0x160)) != 0 && o != 0) {
+        if ((V5EC670Cls **)&((SeasonPicturePanel *)arg0)->unk160 != 0 && (o = *(V5EC670Cls **)(arg0 + OFFSET_OF(SeasonPicturePanel, unk160))) != 0 && o != 0) {
             o->vf18(1);
         }
-        if ((VObjV08 **)(arg0 + 0x15C) != 0 && (v = *(VObjV08 **)(arg0 + 0x15C)) != 0 && v != 0) {
+        if ((VObjV08 **)&((SeasonPicturePanel *)arg0)->unk15C != 0 && (v = *(VObjV08 **)(arg0 + OFFSET_OF(SeasonPicturePanel, unk15C))) != 0 && v != 0) {
             v->vf08(1);
         }
-        if ((VObjV08 **)(arg0 + 0x158) != 0 && (v = *(VObjV08 **)(arg0 + 0x158)) != 0 && v != 0) {
+        if ((VObjV08 **)&((SeasonPicturePanel *)arg0)->unk158 != 0 && (v = *(VObjV08 **)(arg0 + OFFSET_OF(SeasonPicturePanel, unk158))) != 0 && v != 0) {
             v->vf08(1);
         }
-        if ((VObjV08 **)(arg0 + 0x154) != 0 && (v = *(VObjV08 **)(arg0 + 0x154)) != 0 && v != 0) {
+        if ((VObjV08 **)&((SeasonPicturePanel *)arg0)->unk154 != 0 && (v = *(VObjV08 **)(arg0 + OFFSET_OF(SeasonPicturePanel, unk154))) != 0 && v != 0) {
             v->vf08(1);
         }
         SeasonPictureFigure_Destroy(arg0, 0);

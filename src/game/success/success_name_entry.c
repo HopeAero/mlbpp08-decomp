@@ -1,5 +1,9 @@
 /* SuccessPoints, SuccessNameEntry and NameScreen. Code from 0x1F6D48 to 0x1F7214 of ovl_main. */
 #include "common.h"
+#include "engine/2d/types.h"
+#include "game/success/name_screen_data.h"
+#include "game/success/success_state_data.h"
+#include "game/ui/points_screen_data.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -42,11 +46,16 @@ extern void *lbl_1_data_53398[];
 extern f32 lbl_1_rodata_18550[2];
 extern s32 Fade_StartUncover(void);
 
+/* 0x3C60 bytes */
+typedef struct SuccessPoints {
+    /* 0000 */ PointsScreen screen;
+} SuccessPoints;
+
 /* Prepares the points screen shown when a story ends. */
 #pragma dont_inline on
 void *SuccessPoints_Create(void *arg0) {
     PointsScreen_Create(arg0);
-    *(u8 **)arg0 = ((u8 *)lbl_1_data_53398);
+    *(u8 * *)&((SuccessPoints *)arg0)->screen.menu.screen.base.task.vtbl = ((u8 *)lbl_1_data_53398);
     if (Fade_GetOpacity() != lbl_1_rodata_18550[0]) {
         Fade_SetFrames(0x1E);
         Fade_StartTo(lbl_1_rodata_18550[0]);
@@ -85,7 +94,7 @@ extern void *lbl_1_data_534B8[];
 
 /* Gives the points won with the story. */
 u16 SuccessPoints_GetPoints(void) {
-    return *(u16 *)(lbl_1_bss_BA58 + 0x2CAE);
+    return ((SuccessState *)lbl_1_bss_BA58)->points;
 }
 
 #pragma cplusplus on
@@ -95,13 +104,15 @@ extern "C" void SuccessPoints_GoToMainMenu(Obj1F73C8 *arg0) {
 }
 #pragma cplusplus reset
 
+/* 0x48 bytes */
 typedef struct SuccessNameEntry {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ s32 unk38;
-    /* 003C */ s32 unk3C;
-    /* 0040 */ u8 pad40[0x4];
-    /* 0044 */ void *unk44;
+    /* 00 */ UpdateTask task;
+    /* 38 */ s32 unk38;
+    /* 3C */ s32 unk3C;
+    /* 40 */ u8 pad40[0x4];
+    /* 44 */ void *nameScreen;
 } SuccessNameEntry;
+
 /* Prepares the step where the new player is given his names. */
 #pragma dont_inline on
 void *SuccessNameEntry_Create(void *arg0, s32 arg1) {
@@ -109,8 +120,8 @@ void *SuccessNameEntry_Create(void *arg0, s32 arg1) {
     *(void **)arg0 = ((u8 *)lbl_1_data_534B8);
     ((SuccessNameEntry *)arg0)->unk3C = arg1;
     ((SuccessNameEntry *)arg0)->unk38 = 1;
-    *(s32 *)((u8 *)&((SuccessNameEntry *)arg0)->unk44) = 0;
-    lbl_1_bss_BA58[0x138] |= 0x40;
+    *(s32 *)((u8 *)&((SuccessNameEntry *)arg0)->nameScreen) = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->flags138 |= 0x40;
     return arg0;
 }
 
@@ -143,10 +154,10 @@ void SuccessNameEntry_New(void *arg0, void *arg1) {
 
 /* Opens the name screen with the names the player has now. */
 void SuccessNameEntry_OpenKeyboard(void *arg0) {
-    ((SuccessNameEntry *)arg0)->unk44 = NameScreen_New(arg0);
-    NameScreen_SetFirstName(((SuccessNameEntry *)arg0)->unk44, Player_GetFirstName(lbl_1_bss_BA58));
-    NameScreen_SetLastName(((SuccessNameEntry *)arg0)->unk44, Player_GetLastName(lbl_1_bss_BA58));
-    NameScreen_SetShownName(((SuccessNameEntry *)arg0)->unk44, Player_GetSavedName(lbl_1_bss_BA58));
+    ((SuccessNameEntry *)arg0)->nameScreen = NameScreen_New(arg0);
+    NameScreen_SetFirstName(((SuccessNameEntry *)arg0)->nameScreen, Player_GetFirstName(lbl_1_bss_BA58));
+    NameScreen_SetLastName(((SuccessNameEntry *)arg0)->nameScreen, Player_GetLastName(lbl_1_bss_BA58));
+    NameScreen_SetShownName(((SuccessNameEntry *)arg0)->nameScreen, Player_GetSavedName(lbl_1_bss_BA58));
 }
 extern void PointsScreen_Update(void *);
 extern void Screen_EndSheet(void *);
@@ -248,7 +259,7 @@ void SuccessNameEntry_Update(void *arg0) {
 /* Tells whether the names were accepted or cancelled. */
 #pragma dont_inline reset
 void *NameScreen_GetAnswer(void *arg0) {
-    return *(void **)((u8 *)arg0 + 0x2F00);
+    return ((NameScreen *)arg0)->answer;
 }
 
 void fn_1_1F71C8(void) {

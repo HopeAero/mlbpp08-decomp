@@ -1,5 +1,7 @@
 /* DreamDraftPool and PlayerMoveList. Code from 0x68546C to 0x6867B0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/save/player_move_list_data.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -373,20 +375,20 @@ extern "C" void PlayerMoveList_DrawVisibleRows(Obj685AD4 *arg0) {
 #pragma cplusplus reset
 
 u16 PlayerMoveList_GetSelectedPlayer(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0xE14) != 0) {
-        return *(u16 *)(arg0 + ScrollListBase_GetIndex() * 2 + 0xE18);
+    if (((PlayerMoveList *)arg0)->unkE14 != 0) {
+        return *(u16 *)&((PlayerMoveList *)arg0)->unkE18[ScrollListBase_GetIndex()];
     }
     return 0;
 }
 
 void PlayerMoveList_AppendMove(u8 *arg0, s32 arg1, s32 arg2) {
-    *(u16 *)(arg0 + *(s32 *)(arg0 + 0xE14) * 2 + 0xE18) = arg1;
-    *(s32 *)(arg0 + *(s32 *)(arg0 + 0xE14) * 4 + 0x1258) = arg2;
-    (*(s32 *)(arg0 + 0xE14))++;
+    ((PlayerMoveList *)arg0)->unkE18[((PlayerMoveList *)arg0)->unkE14] = arg1;
+    ((PlayerMoveList *)arg0)->unk1258[((PlayerMoveList *)arg0)->unkE14] = arg2;
+    (((PlayerMoveList *)arg0)->unkE14)++;
 }
 
 void PlayerMoveList_ClearMoves(u8 *arg0) {
-    *(s32 *)(arg0 + 0xE14) = 0;
+    ((PlayerMoveList *)arg0)->unkE14 = 0;
 }
 
 extern void *DreamDraftPool_Create(u8 *);
@@ -485,7 +487,7 @@ void DreamDraftPool_RemovePlayer(u32 arg0) {
     if (PlayerTable_IsFielder() != 0) {
         PlayerSearch_RemoveCandidate(gDreamDraftPool, arg0);
     } else {
-        PlayerSearch_RemoveCandidate(gDreamDraftPool + 0x1ac0, arg0);
+        PlayerSearch_RemoveCandidate(((DreamDraftPool *)gDreamDraftPool)->obj1AC0, arg0);
     }
 }
 #pragma opt_lifetimes off
@@ -523,8 +525,8 @@ u32 DreamDraftPool_PickBestNeeded(void) {
         msg = 0x19;
         first = 1;
     } else {
-        RosterPlan_FilterNeededPitchers((void *)p, gDreamDraftPool + 0x1ac0);
-        r = m0_686090(gDreamDraftPool + 0x1ac0);
+        RosterPlan_FilterNeededPitchers((void *)p, ((DreamDraftPool *)gDreamDraftPool)->obj1AC0);
+        r = m0_686090(((DreamDraftPool *)gDreamDraftPool)->obj1AC0);
         msg = 0x1a;
         first = 0;
     }
@@ -537,12 +539,12 @@ u32 DreamDraftPool_PickBestNeeded(void) {
             msg = 0x19;
             first = 1;
         } else {
-            m1_686090(gDreamDraftPool + 0x1ac0);
-            PlayerSearch_SetPositionFilter(gDreamDraftPool + 0x1ac0, 0);
+            m1_686090(((DreamDraftPool *)gDreamDraftPool)->obj1AC0);
+            PlayerSearch_SetPositionFilter(((DreamDraftPool *)gDreamDraftPool)->obj1AC0, 0);
             if (RosterPlan_CountStarterPitchers((void *)p) > 0xc) {
-                PlayerSearch_ExcludePitcherType(gDreamDraftPool + 0x1ac0, 0);
+                PlayerSearch_ExcludePitcherType(((DreamDraftPool *)gDreamDraftPool)->obj1AC0, 0);
             }
-            r = m0_686090(gDreamDraftPool + 0x1ac0);
+            r = m0_686090(((DreamDraftPool *)gDreamDraftPool)->obj1AC0);
             msg = 0x1a;
             first = 0;
         }
@@ -554,16 +556,16 @@ u32 DreamDraftPool_PickBestNeeded(void) {
                 msg = 0x19;
                 first = 1;
                 if (r == 0) {
-                    m1_686090(gDreamDraftPool + 0x1ac0);
-                    PlayerSearch_SetPositionFilter(gDreamDraftPool + 0x1ac0, 0);
-                    m0_686090(gDreamDraftPool + 0x1ac0);
+                    m1_686090(((DreamDraftPool *)gDreamDraftPool)->obj1AC0);
+                    PlayerSearch_SetPositionFilter(((DreamDraftPool *)gDreamDraftPool)->obj1AC0, 0);
+                    m0_686090(((DreamDraftPool *)gDreamDraftPool)->obj1AC0);
                     msg = 0x1a;
                     first = 0;
                 }
             } else {
-                m1_686090(gDreamDraftPool + 0x1ac0);
-                PlayerSearch_SetPositionFilter(gDreamDraftPool + 0x1ac0, 0);
-                r = m0_686090(gDreamDraftPool + 0x1ac0);
+                m1_686090(((DreamDraftPool *)gDreamDraftPool)->obj1AC0);
+                PlayerSearch_SetPositionFilter(((DreamDraftPool *)gDreamDraftPool)->obj1AC0, 0);
+                r = m0_686090(((DreamDraftPool *)gDreamDraftPool)->obj1AC0);
                 msg = 0x1a;
                 first = 0;
                 if (r == 0) {
@@ -580,7 +582,7 @@ u32 DreamDraftPool_PickBestNeeded(void) {
     if (first != 0) {
         PlayerRanking_CopyPlayers(buf, PlayerSearch_GetResultList(gDreamDraftPool));
     } else {
-        PlayerRanking_CopyPlayers(buf, PlayerSearch_GetResultList(gDreamDraftPool + 0x1ac0));
+        PlayerRanking_CopyPlayers(buf, PlayerSearch_GetResultList(((DreamDraftPool *)gDreamDraftPool)->obj1AC0));
     }
     PlayerList_SortByKey(buf, msg, 0);
     p = PlayerRanking_GetPlayer(buf, 0);
@@ -634,15 +636,15 @@ extern "C" u32 DreamDraftPool_PickPitcher(u32 arg0) {
     u32 r;
     s32 ready;
     PlayerRanking_Create(buf);
-    r = DreamDraftPool_FilterPitchers((Unk686654 *)(gDreamDraftPool + 0x1AC0), arg0);
-    ready = ((V6863C0 *)(gDreamDraftPool + 0x1AC0))->vf08();
+    r = DreamDraftPool_FilterPitchers((Unk686654 *)((DreamDraftPool *)gDreamDraftPool)->obj1AC0, arg0);
+    ready = ((V6863C0 *)(gDreamDraftPool + OFFSET_OF(DreamDraftPool, obj1AC0)))->vf08();
     if (ready == 0) {
-        ((V6863C0 *)(gDreamDraftPool + 0x1AC0))->vf0C();
-        PlayerSearch_SetPositionFilter(gDreamDraftPool + 0x1AC0, 0);
-        ready = ((V6863C0 *)(gDreamDraftPool + 0x1AC0))->vf08();
+        ((V6863C0 *)(gDreamDraftPool + OFFSET_OF(DreamDraftPool, obj1AC0)))->vf0C();
+        PlayerSearch_SetPositionFilter(((DreamDraftPool *)gDreamDraftPool)->obj1AC0, 0);
+        ready = ((V6863C0 *)(gDreamDraftPool + OFFSET_OF(DreamDraftPool, obj1AC0)))->vf08();
     }
     if (ready != 0) {
-        PlayerRanking_CopyPlayers(buf, PlayerSearch_GetResultList(gDreamDraftPool + 0x1AC0));
+        PlayerRanking_CopyPlayers(buf, PlayerSearch_GetResultList(((DreamDraftPool *)gDreamDraftPool)->obj1AC0));
         PlayerList_SortByKey(buf, r, 0);
         ret = PlayerRanking_GetPlayer(buf, 0);
     }

@@ -14,6 +14,8 @@
 #include "game/ui/points_screen.h"
 #include "game/match/injury_scene.h"
 #include "game/arrange/home_stadium_menu.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/match_state.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
@@ -43,7 +45,7 @@ static inline s32 fn_1_368894_chk(s32 i) {
 extern void *gMatch;
 static inline s32 fn_1_339F08_noFlags(void) {
     u8 *p = (u8 *)gMatch;
-    if (p[0x1E] == 0 && p[0x1A] == 0 && p[0x1B] == 0 && p[0x1C] == 0) {
+    if (((MatchState *)p)->unk1E == 0 && ((MatchState *)p)->strikes == 0 && ((MatchState *)p)->balls == 0 && ((MatchState *)p)->outs == 0) {
         return 1;
     }
     return 0;
@@ -52,7 +54,7 @@ static inline s32 fn_1_368984_check(void) {
     u8 *p = ((void *)gField);
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (*(s16 *)(p + i * 0xAC + 0x2262) < 0) {
+        if (((FieldPlay *)p)->runner[i].flags < 0) {
             return 0;
         }
     }
@@ -122,7 +124,7 @@ void *HomeRunPointsScreen_Create(void *arg0) {
 
 s32 HomeRunPointsScreen_GetPoints(void) {
     extern u8 *gAtBat;
-    return *(u16 *)(gAtBat + 0x37C0E) * 30 + *(u32 *)HomeRunMode_GetCurrentResult() / 20;
+    return ((AtBatState *)gAtBat)->homeRuns * 30 + *(u32 *)HomeRunMode_GetCurrentResult() / 20;
 }
 
 #pragma cplusplus on

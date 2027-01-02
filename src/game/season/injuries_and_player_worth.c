@@ -1,5 +1,7 @@
 /* PlayerWorth, Condition and Injury. Code from 0x583B5C to 0x585B30 of ovl_main. */
 #include "common.h"
+#include "game/season/q57_cc68_data.h"
+#include "game/season/condition_data.h"
 #include "game/season/types.h"
 #include "engine/memory.h"
 #include "pair.h"
@@ -43,7 +45,7 @@ void Condition_ClearInjury(u32 *arg0);
 extern u8 *gGameState;
 static inline int Q57CC68_IsSpecial(u8 *arg0, void *p) {
     int flag = 0;
-    if (p == 0 && ((*(u32 *)(gGameState + 0x14C) >> 13) & 7) && arg0[0x16] != 0) {
+    if (p == 0 && ((*(u32 *)(gGameState + 0x14C) >> 13) & 7) && ((Q57CC68 *)arg0)->unk16 != 0) {
         flag = 1;
     }
     return flag;
@@ -54,12 +56,6 @@ extern "C" void MatchPlayerRecordCache_ClearForMatch(void);
 /* list refreshed by TeamPlayerInfoList_DrawVisibleRows: eleven visible rows, picture ids in pack 0xC1E */
 extern u8 PlayerTable_GetStamina(void *);
 extern u8 lbl_1_data_14BB30[16];
-typedef struct Unk4D8540 {
-    u32 unk0_0 : 4;
-    u32 unk0_4 : 4;
-    u32 unk0_8 : 4;
-    u32 unk0_12 : 20;
-} Unk4D8540;
 
 extern Unk14BB40 gPlayerValueKeys[];
 static inline Unk14BB40 *Unk14BB40_at(s32 i) {
@@ -708,8 +704,9 @@ void MatchPlayerRecordCache_ClearForMatch(void) {
 
 extern int MatchPlayerRecordCache_ClearRecordList(void *);
 int MatchPlayerRecordCache_ClearList(u8 *arg0);
+#include "game/season/match_player_record_cache_data.h"
 int MatchPlayerRecordCache_Clear(u8 *self) {
-    return MatchPlayerRecordCache_ClearList(self + 4);
+    return MatchPlayerRecordCache_ClearList((u8 *)&((MatchPlayerRecordCache *)self)->unk4);
 }
 int MatchPlayerRecordCache_ClearList(u8 *arg0) {
     return MatchPlayerRecordCache_ClearRecordList(arg0);
@@ -1060,8 +1057,8 @@ s32 Injury_RollPlayed(Obj585154 *self, u32 id, u8 *arg2) {
 #pragma dont_inline reset
 
 u32 Condition_GetLayoffDays(void *arg0) {
-    struct { u32 a : 24; u32 b : 8; } *p = arg0;
-    return p->b;
+    Condition *p = arg0;
+    return p->layoffDays;
 }
 #pragma cplusplus on
 extern "C" int Injury_PutOnList(void *arg0, void *arg1, void *arg2, void *arg3);
@@ -1069,8 +1066,8 @@ extern "C" void Injury_AddNews(void *arg0, void *arg1);
 extern "C" void Condition_SetMoveLock(void *arg0, int arg1);
 extern "C" void fn_1_585648(void);
 extern "C" void Condition_SetInjuryDays(void *arg0, int arg1);
-extern "C" void Condition_SetInjuryType(Unk4D8540 *arg0, u32 arg1);
-extern "C" void Condition_SetInjury(Unk4D8540 *arg0, u32 arg1);
+extern "C" void Condition_SetInjuryType(Condition *arg0, u32 arg1);
+extern "C" void Condition_SetInjury(Condition *arg0, u32 arg1);
 /* The rules of the injuries: one class for each mode of the game. */
 class InjuryRules5853B0 {
 public:
@@ -1101,15 +1098,15 @@ extern "C" s32 Injury_Start(void *self_, u32 id, u32 part, u8 cause) {
         return 0;
     }
     injury = Player_GetConditionData(id);
-    Condition_SetInjury((Unk4D8540 *)injury, part);
-    Condition_SetInjuryType((Unk4D8540 *)injury, cause);
+    Condition_SetInjury((Condition *)injury, part);
+    Condition_SetInjuryType((Condition *)injury, cause);
     base = baseDays[cause];
     days = base + 1;
     days += Random_GetBelow(4);
     done = 0;
     if (((Roster5853B0 *)PlayerFilter_Get())->isKept(id) == 0 && days > 8) {
         if ((part & 0x18) == 0 && days >= 0xd) {
-            Condition_SetInjuryType((Unk4D8540 *)injury, 1);
+            Condition_SetInjuryType((Condition *)injury, 1);
         }
         done = 1;
         days = 8 - Random_GetBelow(2);
@@ -1132,7 +1129,7 @@ extern "C" s32 Injury_Start(void *self_, u32 id, u32 part, u8 cause) {
         if (self->shortOnly() != 0 && days - 1 >= 0xf) {
             days = 0x10;
             if ((part & 0x18) == 0) {
-                Condition_SetInjuryType((Unk4D8540 *)injury, 1);
+                Condition_SetInjuryType((Condition *)injury, 1);
                 days = Random_GetBelow(3) + 8;
             }
         }
@@ -1147,17 +1144,17 @@ extern "C" s32 Injury_Start(void *self_, u32 id, u32 part, u8 cause) {
 
 void fn_1_57DFAC(void *arg0, int arg1);
 
-void Condition_SetInjury(Unk4D8540 *arg0, u32 arg1) {
-    arg0->unk0_0 = arg1;
+void Condition_SetInjury(Condition *arg0, u32 arg1) {
+    arg0->injury = arg1;
 }
 
-void Condition_SetInjuryType(Unk4D8540 *arg0, u32 arg1) {
-    arg0->unk0_4 = arg1;
+void Condition_SetInjuryType(Condition *arg0, u32 arg1) {
+    arg0->injuryType = arg1;
 }
 
 void Condition_SetInjuryDays(void *arg0, int arg1) {
-    struct { u32 a : 8; u32 b : 8; u32 rest : 16; } *p = arg0;
-    p->b = Math_LimitRange(0, arg1, 255);
+    Condition *p = arg0;
+    p->injuryDays = Math_LimitRange(0, arg1, 255);
     fn_1_57DFAC(arg0, Math_LimitRange(0, arg1 - 1, 250));
 }
 
@@ -1165,8 +1162,8 @@ void fn_1_585648(void) {
 }
 
 void Condition_SetMoveLock(void *arg0, int arg1) {
-    struct { u32 a : 16; u32 b : 2; u32 rest : 14; } *p = arg0;
-    p->b = arg1;
+    Condition *p = arg0;
+    p->moveLock = arg1;
 }
 
 #pragma cplusplus on
@@ -1276,8 +1273,8 @@ extern "C" s32 Injury_RollUnused(void *self, u32 id, u8 *info) {
     }
     if (hurt != 0) {
         Injury585784 kind = injuries[(u8)((u32 (*)(s32))Random_GetBelowSafe)(21)];
-        Condition_SetInjury((Unk4D8540 *)injury, kind.part);
-        Condition_SetInjuryType((Unk4D8540 *)injury, kind.cause);
+        Condition_SetInjury((Condition *)injury, kind.part);
+        Condition_SetInjuryType((Condition *)injury, kind.cause);
         Condition_SetInjuryDays(injury, roll % 3 + 4);
         Condition_SetMoveLock(injury, 0);
         Condition_SetListDays(injury, 0);
@@ -1306,17 +1303,17 @@ extern "C" void Injury_AddNews(void *arg0, void *arg1) {
 #pragma cplusplus on
 extern "C" int MatchPlayerRecordCache_ClearRecordList(void *arg0) {
     fn_1_58119C_cls *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(fn_1_58119C_cls **)((char *)arg0 + 0x14);
+    *(s32 *)(((MatchPlayerRecordCache *)arg0)->unk18 + 4) = 0;
+    *(s32 *)&((MatchPlayerRecordCache *)arg0)->unk18 = 0;
+    p = ((fn_1_58119C_cls *)((MatchPlayerRecordCache *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((void *)((MatchPlayerRecordCache *)arg0)->unk18) = ((MatchPlayerRecordCache *)arg0)->obj10;
+    ((MatchPlayerRecordCache *)arg0)->unk14 = ((MatchPlayerRecordCache *)arg0)->obj10;
+    ((MatchPlayerRecordCache *)arg0)->unk4 = 0;
+    ((MatchPlayerRecordCache *)arg0)->unk8 = 1;
+    ((MatchPlayerRecordCache *)arg0)->unkC = 0;
     return 1;
 }
 

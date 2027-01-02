@@ -17,6 +17,8 @@
 #include "game/match/at_bat/pitch_flight.h"
 #include "game/match/field/fielder_speed_and_look.h"
 #include "game/roster/player_card.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/match_state.h"
 struct PlayState;
 extern struct PlayState *gAtBat;
 extern u8 *gMatch;
@@ -96,13 +98,13 @@ typedef struct {
     u8 x19F9B;
     u8 pad19F9C[0x4];
     u8* pitcher;
-} GameState;
+} MatchView0;
 #define playState gAtBat
-#define gameState (*(GameState **)&gMatch)
+#define gameState (*(MatchView0 **)&gMatch)
 
 static inline s32 getPitchSide(void) {
     s32 side = 1;
-    if (gameState->leftPitcher != 0) {
+    if (((MatchState *)gameState)->leftPitcher != 0) {
         side = -1;
     }
     return side;
@@ -114,7 +116,7 @@ static inline void calcBreakMotion(f32 distance, s32 frames, f32 *accel, f32 *sp
 }
 
 static inline f32 addSpinDrop(f32 extra) {
-    switch (PitchingForm_GetKind(Player_GetPitchingForm(gameState->pitcher))) {
+    switch (PitchingForm_GetKind(Player_GetPitchingForm(((MatchState *)gameState)->fielder[0].who))) {
     case 1:
         extra += -0.24516626f;
         break;
@@ -238,10 +240,10 @@ f32 Pitch_GetTypeBreakStepsY(s32 kind) { return Pitch_GetTypeBreakY(kind) / -0.0
 s32 Pitch_GetStaminaCost(u32 kind, u32 level) {
     s32 bonus = 0;
     if (kind == 28) {
-        kind = Player_GetOwnPitchType(gameState->pitcher);
-        bonus = abs(Player_GetOwnPitchDrop(gameState->pitcher));
+        kind = Player_GetOwnPitchType(((MatchState *)gameState)->fielder[0].who);
+        bonus = abs(Player_GetOwnPitchDrop(((MatchState *)gameState)->fielder[0].who));
         {
-            s32 sum = abs(Player_GetOwnPitchSideBreak(gameState->pitcher));
+            s32 sum = abs(Player_GetOwnPitchSideBreak(((MatchState *)gameState)->fielder[0].who));
             sum += bonus;
             bonus = sum / 20;
         }
@@ -271,7 +273,7 @@ f32 Pitch_GetHitSpeedBonus(u32 kind, s32 level) {
 /* How much slower the chosen pitch is, the created one included. */
 s32 Pitch_GetSpeedCut(u32 kind) {
     if (kind == 28) {
-        return Player_GetOwnPitchSpeedCut(gameState->pitcher);
+        return Player_GetOwnPitchSpeedCut(((MatchState *)gameState)->fielder[0].who);
     }
     return Pitch_GetTypeSpeedCut(kind);
 }
@@ -280,17 +282,17 @@ s32 Pitch_GetSpeedCut(u32 kind) {
 s32 Pitch_CalcSpeedKept(u32 kind) {
     s32 r;
     if (kind == 28) {
-        r = (s8)Player_GetOwnPitchSpeedKept(gameState->pitcher);
+        r = (s8)Player_GetOwnPitchSpeedKept(((MatchState *)gameState)->fielder[0].who);
     } else {
         r = Pitch_GetTypeSpeedKept(kind);
     }
     if (kind == 1) {
-        if (gameState->x19F9B != 0) {
-            if (Player_GetFastballLifeTrait(gameState->pitcher) < 0) {
+        if (((MatchState *)gameState)->fielder[0].form != 0) {
+            if (Player_GetFastballLifeTrait(((MatchState *)gameState)->fielder[0].who) < 0) {
                 r--;
             }
         } else {
-            if (Player_GetFastballLifeTrait(gameState->pitcher) > 0) {
+            if (Player_GetFastballLifeTrait(((MatchState *)gameState)->fielder[0].who) > 0) {
                 r++;
             }
             if (Trait_IsDrKActive() != 0) {
@@ -298,7 +300,7 @@ s32 Pitch_CalcSpeedKept(u32 kind) {
             }
         }
     } else if (kind == 28) {
-        if (Player_GetOwnPitchType(gameState->pitcher) == 1 && gameState->x19F9B < 4) {
+        if (Player_GetOwnPitchType(((MatchState *)gameState)->fielder[0].who) == 1 && ((MatchState *)gameState)->fielder[0].form < 4) {
             if (Trait_IsDrKActive() != 0) {
                 r++;
             }
@@ -311,17 +313,17 @@ s32 Pitch_CalcSpeedKept(u32 kind) {
 s32 Pitch_CalcBreakLateness(u32 kind) {
     s32 r;
     if (kind == 28) {
-        r = (s8)Player_GetOwnPitchLateness(gameState->pitcher);
+        r = (s8)Player_GetOwnPitchLateness(((MatchState *)gameState)->fielder[0].who);
     } else {
         r = Pitch_GetTypeBreakLateness(kind);
     }
-    if (playState->pitchSlot == Pitch_FindBestBreakingSlot()) {
-        if (gameState->x19F9B != 0) {
-            if (Player_GetBreakingSpinTrait(gameState->pitcher) < 0) {
+    if (((AtBatState *)playState)->pitchSlot == Pitch_FindBestBreakingSlot()) {
+        if (((MatchState *)gameState)->fielder[0].form != 0) {
+            if (Player_GetBreakingSpinTrait(((MatchState *)gameState)->fielder[0].who) < 0) {
                 r--;
             }
         } else {
-            if (Player_GetBreakingSpinTrait(gameState->pitcher) > 0) {
+            if (Player_GetBreakingSpinTrait(((MatchState *)gameState)->fielder[0].who) > 0) {
                 r++;
             }
             if (Trait_IsDrKActive() != 0) {
@@ -336,17 +338,17 @@ s32 Pitch_CalcBreakLateness(u32 kind) {
 f32 Pitch_CalcBreakX(s32 kind) {
     f32 amount;
     if ((u32)kind == 28) {
-        u32 base = Player_GetOwnPitchType(gameState->pitcher);
-        f32 scale = 1.0f + 0.02f * Player_GetOwnPitchSideBreak(gameState->pitcher);
+        u32 base = Player_GetOwnPitchType(((MatchState *)gameState)->fielder[0].who);
+        f32 scale = 1.0f + 0.02f * Player_GetOwnPitchSideBreak(((MatchState *)gameState)->fielder[0].who);
         amount = Pitch_GetTypeBreakX(base);
         amount *= scale;
     } else {
         amount = Pitch_GetTypeBreakX(kind);
     }
-    if ((u32)kind == 1 && playState->x37731 != 0) {
+    if ((u32)kind == 1 && ((AtBatState *)playState)->naturalCut != 0) {
         amount += -0.045f;
     }
-    if (gameState->leftPitcher != 0) {
+    if (((MatchState *)gameState)->leftPitcher != 0) {
         amount = -amount;
     }
     return amount;
@@ -355,8 +357,8 @@ f32 Pitch_CalcBreakX(s32 kind) {
 /* Drop of the pitch. */
 f32 Pitch_CalcBreakY(u32 kind) {
     if (kind == 28) {
-        u32 base = Player_GetOwnPitchType(gameState->pitcher);
-        f32 scale = 1.0f + 0.02f * Player_GetOwnPitchDrop(gameState->pitcher);
+        u32 base = Player_GetOwnPitchType(((MatchState *)gameState)->fielder[0].who);
+        f32 scale = 1.0f + 0.02f * Player_GetOwnPitchDrop(((MatchState *)gameState)->fielder[0].who);
         f32 amount = Pitch_GetTypeBreakY(base);
         amount *= scale;
         return amount;
@@ -381,7 +383,7 @@ u32 Pitch_GetBreakMultiplier(u32 level, u32 kind) {
 
 /* Makes the pitch take a little longer to arrive, by a setting of the match. */
 f32 Pitch_ScaleFlightTime(f32 time, f32 speed) {
-    f32 mean = speed - 3.0f * (s32)gameState->slowPitches * speed / 160.0f;
+    f32 mean = speed - 3.0f * (s32)((MatchState *)gameState)->slowPitches * speed / 160.0f;
     return time * speed / mean;
 }
 
@@ -401,34 +403,34 @@ extern "C" void Pitch_InitFlight(void *arg0) {
     f32 speed, plateSpeed;
     s32 delay;
     Pitch_SetStartAtHand();
-    kind = playState->pitchKind;
+    kind = ((AtBatState *)playState)->pitchKind;
     if (kind == 28) {
-        kind = Player_GetOwnPitchType(gameState->pitcher);
+        kind = Player_GetOwnPitchType(((MatchState *)gameState)->fielder[0].who);
     }
     info = &pitchTypes[kind];
     side = 1;
-    if (gameState->leftPitcher != 0) {
+    if (((MatchState *)gameState)->leftPitcher != 0) {
         side = -1;
     }
-    level = Pitch_GetBreakMultiplier(playState->pitchSlot, playState->pitchKind);
-    speed = playState->speed;
-    plateSpeed = ((f32 (*)(f32, u32))Pitch_CalcPlateSpeed)(speed, playState->pitchKind);
+    level = Pitch_GetBreakMultiplier(((AtBatState *)playState)->pitchSlot, ((AtBatState *)playState)->pitchKind);
+    speed = ((AtBatState *)playState)->speed;
+    plateSpeed = ((f32 (*)(f32, u32))Pitch_CalcPlateSpeed)(speed, ((AtBatState *)playState)->pitchKind);
     extra = -0.021792557f * (170.0f - speed);
     v1 = 0.2777778f * plateSpeed;
     v0 = 0.2777778f * speed;
-    z0 = 0.050051667f * playState->pitchZ;
+    z0 = 0.050051667f * ((AtBatState *)playState)->pitchZ;
     gap = -0.5460188f;
-    time = Pitch_ScaleFlightTime(2.0f * (gap - 0.050051667f * playState->pitchZ) / (v1 + v0), speed);
+    time = Pitch_ScaleFlightTime(2.0f * (gap - 0.050051667f * ((AtBatState *)playState)->pitchZ) / (v1 + v0), speed);
     frames = 0.5f + 60.0f * time;
     jerkY = info->jerkY;
     pushY = info->pushY;
-    playState->frameTotal = frames;
-    playState->frame = frames;
-    breakY = Pitch_CalcBreakY(playState->pitchKind);
+    ((AtBatState *)playState)->frameTotal = frames;
+    ((AtBatState *)playState)->frame = frames;
+    breakY = Pitch_CalcBreakY(((AtBatState *)playState)->pitchKind);
     jerkX = info->jerkX * side;
     pushX = info->pushX * side;
-    breakX = Pitch_CalcBreakX(playState->pitchKind);
-    switch (PitchingForm_GetKind(Player_GetPitchingForm(gameState->pitcher))) {
+    breakX = Pitch_CalcBreakX(((AtBatState *)playState)->pitchKind);
+    switch (PitchingForm_GetKind(Player_GetPitchingForm(((MatchState *)gameState)->fielder[0].who))) {
     case 1:
         extra += -0.24516626f;
         break;
@@ -478,7 +480,7 @@ extern "C" void Pitch_InitFlight(void *arg0) {
         break;
     }
     }
-    delay = Pitch_CalcBreakLateness(playState->pitchKind);
+    delay = Pitch_CalcBreakLateness(((AtBatState *)playState)->pitchKind);
     f32 late = 0.025f * delay;
     jz = 6.0f * (-0.5f - late) / ((frames - 2) * (frames * (frames - 1)));
     az = time * (v1 - v0) / (frames * (frames - 1)) - jz * (frames - 1) / 2.0f;
@@ -486,8 +488,8 @@ extern "C" void Pitch_InitFlight(void *arg0) {
     jerkY *= level;
     pushY *= level;
     breakY *= level;
-    y0 = 0.050051667f * playState->pitchY;
-    y1 = 0.050051667f * playState->ballY;
+    y0 = 0.050051667f * ((AtBatState *)playState)->pitchY;
+    y1 = 0.050051667f * ((AtBatState *)playState)->ballY;
     jy = 6.0f * jerkY / ((frames - 2) * (frames * (frames - 1)));
     ay = time * (time * (info->gravity + extra)) / (frames * (frames - 1));
     ay += (pushY * 2.0f + breakY) / (frames * (frames - 1)) - jy * (frames - 1) / 2.0f;
@@ -495,36 +497,36 @@ extern "C" void Pitch_InitFlight(void *arg0) {
     jerkX *= level;
     pushX *= level;
     breakX *= level;
-    x0 = 0.050051667f * playState->pitchX;
-    x1 = 0.050051667f * playState->ballX;
+    x0 = 0.050051667f * ((AtBatState *)playState)->pitchX;
+    x1 = 0.050051667f * ((AtBatState *)playState)->ballX;
     jx = 6.0f * jerkX / ((frames - 2) * (frames * (frames - 1)));
     ax = (pushX * 2.0f + breakX) / (frames * (frames - 1)) - jx * (frames - 1) / 2.0f;
     vx = (breakX + (x1 - x0)) / frames - ax * (frames - 1) / 2.0f - (frames - 2) * (jx * (frames - 1)) / 6.0f;
-    playState->jerkZ = 19.979355f * jz;
-    playState->accZ = 19.979355f * az;
-    playState->velZ = 19.979355f * vz;
-    playState->jerkY = 19.979355f * jy;
-    playState->accY = 19.979355f * ay;
-    playState->velY = 19.979355f * vy;
-    playState->jerkX = 19.979355f * jx;
-    playState->accX = 19.979355f * ax;
-    playState->velX = 19.979355f * vx;
-    playState->startX = playState->pitchX;
-    playState->startY = playState->pitchY;
-    playState->startZ = playState->pitchZ;
-    playState->targetX = 19.979355f * (x1 + breakX);
-    playState->targetY = 19.979355f * (y1 + breakY);
-    frames -= Pitch_CalcBreakLateness(playState->pitchKind);
-    frames -= (s32)((f32)(frames * breakDelay[playState->pitchKind]) / 100.0f);
-    playState->frameBreak = frames;
+    ((AtBatState *)playState)->jerkZ = 19.979355f * jz;
+    ((AtBatState *)playState)->accZ = 19.979355f * az;
+    ((AtBatState *)playState)->velZ = 19.979355f * vz;
+    ((AtBatState *)playState)->jerkY = 19.979355f * jy;
+    ((AtBatState *)playState)->accY = 19.979355f * ay;
+    ((AtBatState *)playState)->velY = 19.979355f * vy;
+    ((AtBatState *)playState)->jerkX = 19.979355f * jx;
+    ((AtBatState *)playState)->accX = 19.979355f * ax;
+    ((AtBatState *)playState)->velX = 19.979355f * vx;
+    ((AtBatState *)playState)->startX = ((AtBatState *)playState)->pitchX;
+    ((AtBatState *)playState)->startY = ((AtBatState *)playState)->pitchY;
+    ((AtBatState *)playState)->startZ = ((AtBatState *)playState)->pitchZ;
+    ((AtBatState *)playState)->targetX = 19.979355f * (x1 + breakX);
+    ((AtBatState *)playState)->targetY = 19.979355f * (y1 + breakY);
+    frames -= Pitch_CalcBreakLateness(((AtBatState *)playState)->pitchKind);
+    frames -= (s32)((f32)(frames * breakDelay[((AtBatState *)playState)->pitchKind]) / 100.0f);
+    ((AtBatState *)playState)->frameBreak = frames;
     ay = breakY / (frames * (frames - 1));
     vy = breakY / frames - ay * (frames - 1) / 2.0f;
     ax = breakX / (frames * (frames - 1));
     vx = breakX / frames - ax * (frames - 1) / 2.0f;
-    playState->ballAccY = 19.979355f * ay;
-    playState->ballVelY = 19.979355f * vy;
-    playState->ballAccX = 19.979355f * ax;
-    playState->ballVelX = 19.979355f * vx;
+    ((AtBatState *)playState)->ballAccY = 19.979355f * ay;
+    ((AtBatState *)playState)->ballVelY = 19.979355f * vy;
+    ((AtBatState *)playState)->ballAccX = 19.979355f * ax;
+    ((AtBatState *)playState)->ballVelX = 19.979355f * vx;
     Pitch_UpdateFlight();
 }
 #pragma cplusplus reset
@@ -539,33 +541,33 @@ s32 Rand_TestChance(f32 chance) {
 
 /* One frame of the pitch: position, speed and acceleration advance; at the plate it slows down. */
 void Pitch_UpdateFlight(void) {
-    playState->frame--;
-    playState->pitchX += playState->velX;
-    playState->velX += playState->accX;
-    playState->accX += playState->jerkX;
-    playState->pitchY += playState->velY;
-    playState->velY += playState->accY;
-    playState->accY += playState->jerkY;
-    playState->pitchZ += playState->velZ;
-    playState->velZ += playState->accZ;
-    playState->accZ += playState->jerkZ;
+    ((AtBatState *)playState)->frame--;
+    ((AtBatState *)playState)->pitchX += ((AtBatState *)playState)->velX;
+    ((AtBatState *)playState)->velX += ((AtBatState *)playState)->accX;
+    ((AtBatState *)playState)->accX += ((AtBatState *)playState)->jerkX;
+    ((AtBatState *)playState)->pitchY += ((AtBatState *)playState)->velY;
+    ((AtBatState *)playState)->velY += ((AtBatState *)playState)->accY;
+    ((AtBatState *)playState)->accY += ((AtBatState *)playState)->jerkY;
+    ((AtBatState *)playState)->pitchZ += ((AtBatState *)playState)->velZ;
+    ((AtBatState *)playState)->velZ += ((AtBatState *)playState)->accZ;
+    ((AtBatState *)playState)->accZ += ((AtBatState *)playState)->jerkZ;
     Pitch_BounceOnGround();
-    if (playState->frame < playState->frameBreak) {
-        playState->ballX += playState->ballVelX;
-        playState->ballVelX += playState->ballAccX;
-        playState->ballY += playState->ballVelY;
-        playState->ballVelY += playState->ballAccY;
+    if (((AtBatState *)playState)->frame < ((AtBatState *)playState)->frameBreak) {
+        ((AtBatState *)playState)->ballX += ((AtBatState *)playState)->ballVelX;
+        ((AtBatState *)playState)->ballVelX += ((AtBatState *)playState)->ballAccX;
+        ((AtBatState *)playState)->ballY += ((AtBatState *)playState)->ballVelY;
+        ((AtBatState *)playState)->ballVelY += ((AtBatState *)playState)->ballAccY;
     }
-    if (playState->frame == 0) {
-        playState->jerkY = 0.0f;
-        playState->jerkX = 0.0f;
-        playState->accX *= 0.8f;
-        playState->accY *= 0.8f;
-        playState->velX *= 0.8f;
-        playState->velY *= 0.8f;
-        playState->plateX = playState->pitchX;
-        playState->plateY = playState->pitchY;
-        playState->frame = -1;
+    if (((AtBatState *)playState)->frame == 0) {
+        ((AtBatState *)playState)->jerkY = 0.0f;
+        ((AtBatState *)playState)->jerkX = 0.0f;
+        ((AtBatState *)playState)->accX *= 0.8f;
+        ((AtBatState *)playState)->accY *= 0.8f;
+        ((AtBatState *)playState)->velX *= 0.8f;
+        ((AtBatState *)playState)->velY *= 0.8f;
+        ((AtBatState *)playState)->plateX = ((AtBatState *)playState)->pitchX;
+        ((AtBatState *)playState)->plateY = ((AtBatState *)playState)->pitchY;
+        ((AtBatState *)playState)->frame = -1;
     } else if (AtBatScene_Get()) {
         Pitch_UpdateArrivalMark(AtBatScene_Get());
     }
@@ -573,54 +575,54 @@ void Pitch_UpdateFlight(void) {
 
 /* One frame of the ball after the plate; it slows down while it still moves toward the catcher. */
 void Pitch_UpdateAfterPlate(void) {
-    if (playState->velZ < 0.0f) {
-        playState->pitchX += 0.8f * playState->velX;
-        playState->velX += playState->accX;
-        playState->pitchY += 0.8f * playState->velY;
-        playState->velY += -0.02f + playState->accY;
-        playState->pitchZ += 0.8f * playState->velZ;
+    if (((AtBatState *)playState)->velZ < 0.0f) {
+        ((AtBatState *)playState)->pitchX += 0.8f * ((AtBatState *)playState)->velX;
+        ((AtBatState *)playState)->velX += ((AtBatState *)playState)->accX;
+        ((AtBatState *)playState)->pitchY += 0.8f * ((AtBatState *)playState)->velY;
+        ((AtBatState *)playState)->velY += -0.02f + ((AtBatState *)playState)->accY;
+        ((AtBatState *)playState)->pitchZ += 0.8f * ((AtBatState *)playState)->velZ;
     } else {
-        playState->pitchX += playState->velX;
-        playState->velX += playState->accX;
-        playState->pitchY += playState->velY;
-        playState->pitchZ += playState->velZ;
+        ((AtBatState *)playState)->pitchX += ((AtBatState *)playState)->velX;
+        ((AtBatState *)playState)->velX += ((AtBatState *)playState)->accX;
+        ((AtBatState *)playState)->pitchY += ((AtBatState *)playState)->velY;
+        ((AtBatState *)playState)->pitchZ += ((AtBatState *)playState)->velZ;
     }
     Pitch_BounceOnGround();
 }
 
 /* Bounce of the ball on the ground. */
 void Pitch_BounceOnGround(void) {
-    f32 under = playState->pitchY - 0.73723817f;
+    f32 under = ((AtBatState *)playState)->pitchY - 0.73723817f;
     if (under <= 0.0f) {
-        if (playState->velZ < 0.0f) {
+        if (((AtBatState *)playState)->velZ < 0.0f) {
             f32 sine = 0.0f;
             f32 cosine = 0.0f;
-            if ((u16)(playState->hitLift + 90) <= 100 && (u16)(playState->hitDirection + 50) <= 100) {
-                f32 grip = (10.0f - playState->hitLift) / 1000.0f;
-                Math_GetDirVector(playState->hitDirection, &sine, &cosine);
+            if ((u16)(((AtBatState *)playState)->hitLift + 90) <= 100 && (u16)(((AtBatState *)playState)->hitDirection + 50) <= 100) {
+                f32 grip = (10.0f - ((AtBatState *)playState)->hitLift) / 1000.0f;
+                Math_GetDirVector(((AtBatState *)playState)->hitDirection, &sine, &cosine);
                 sine *= grip;
                 cosine *= -grip;
-                playState->velX += 10.26739f * sine;
-                playState->velZ += 10.26739f * cosine;
+                ((AtBatState *)playState)->velX += 10.26739f * sine;
+                ((AtBatState *)playState)->velZ += 10.26739f * cosine;
             }
         }
-        if (playState->pitchZ <= -10.909102f) {
-            playState->pitchFlags |= 1;
+        if (((AtBatState *)playState)->pitchZ <= -10.909102f) {
+            ((AtBatState *)playState)->pitchFlags |= 1;
         } else {
-            playState->pitchFlags |= 0x10;
+            ((AtBatState *)playState)->pitchFlags |= 0x10;
         }
-        playState->pitchY = 0.73723817f - under;
-        playState->velY *= -0.4f;
-        playState->velX *= 0.8f;
-        playState->velZ *= 0.8f;
-        if ((playState->x3767B & 1) == 0) {
+        ((AtBatState *)playState)->pitchY = 0.73723817f - under;
+        ((AtBatState *)playState)->velY *= -0.4f;
+        ((AtBatState *)playState)->velX *= 0.8f;
+        ((AtBatState *)playState)->velZ *= 0.8f;
+        if ((((AtBatState *)playState)->unk3767B & 1) == 0) {
             if (AtBatScene_Get()) {
                 AtBatScene_ShowBounceDust(AtBatScene_Get());
             }
             Sound_PlayEffect(Engine_GetSound(), 0x2018);
         } else {
-            playState->velY *= 0.2f;
-            playState->velX *= 0.4f;
+            ((AtBatState *)playState)->velY *= 0.2f;
+            ((AtBatState *)playState)->velX *= 0.4f;
         }
     }
 }
@@ -632,7 +634,7 @@ f32 Pitch_GetSlotBreakX(s32 level) {
     if (level == 0) {
         kind = 1;
     } else {
-        kind = (u8)Player_GetPitchType(gameState->pitcher, level);
+        kind = (u8)Player_GetPitchType(((MatchState *)gameState)->fielder[0].who, level);
     }
     amount = Pitch_CalcBreakX(kind);
     amount = amount * (f32)Pitch_GetBreakMultiplier(level, kind);
@@ -647,7 +649,7 @@ f32 Pitch_GetSlotBreakY(s32 level) {
     if (level == 0) {
         kind = 1;
     } else {
-        kind = (u8)Player_GetPitchType(gameState->pitcher, level);
+        kind = (u8)Player_GetPitchType(((MatchState *)gameState)->fielder[0].who, level);
     }
     amount = Pitch_CalcBreakY(kind);
     amount = amount * (f32)Pitch_GetBreakMultiplier(level, kind);
@@ -661,7 +663,7 @@ s32 Pitch_CalcFlightFrames(f32 speed, u8 arg1) {
     f32 v0 = 0.2777778f * speed;
     f32 v1 = 0.2777778f * plate;
     f32 gap = -0.5460188f;
-    f32 z0 = 0.050051667f * playState->startZ;
+    f32 z0 = 0.050051667f * ((AtBatState *)playState)->startZ;
     f32 time = Pitch_ScaleFlightTime(2.0f * (gap - z0) / (v1 + v0), speed);
     return 0.5f + 60.0f * time;
 }

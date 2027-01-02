@@ -1,5 +1,9 @@
 /* CellStripList, SeasonSlideEffect and StatsRowList. Code from 0x5B0018 to 0x5B1810 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/stats_list_display_data.h"
+#include "game/roster/block_list.h"
+#include "game/roster/offset_of.h"
+#include "game/season/ui/stats_row_list_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -189,8 +193,8 @@ extern "C" void StatsRowList_Update(VObj5B0018_Self *arg0) {
     }
 
     sum = 0.0f;
-    for (i = 0; i < *(s32 *)(self + 0xBBC); i++) {
-        sum += *ColumnWidthList_GetAt(self + 0x970, i);
+    for (i = 0; i < ((StatsRowList *)self)->unkBBC; i++) {
+        sum += *ColumnWidthList_GetAt(((StatsRowList *)self)->obj970, i);
     }
 
     list = ScrollList_BuildVisibleRange(arg0);
@@ -204,8 +208,8 @@ extern "C" void StatsRowList_Update(VObj5B0018_Self *arg0) {
 
     {
         s32 idx = (s32)ScrollListBase_GetIndex(GridScrollList_GetColumnList(arg0));
-        f32 *p = ColumnWidthList_GetAt(self + 0x970, *(s32 *)(self + 0xBBC) + idx);
-        CursorFrame_SetWidth(*(void **)(self + 0xF54), *p);
+        f32 *p = ColumnWidthList_GetAt(((StatsRowList *)self)->obj970, ((StatsRowList *)self)->unkBBC + idx);
+        CursorFrame_SetWidth(((StatsRowList *)self)->unkF54, *p);
     }
 }
 #pragma cplusplus reset
@@ -232,9 +236,9 @@ extern "C" void StatsRowList_DrawVisibleRows(u8 *self) {
         ScrollRangeList_Begin(&first, list);
         even = !(*(s32 *)ScrollRangeListIter_Deref(&first) % 2);
     }
-    n = ((int (*)(u8 *))RowWidgetList_GetCount)(self + 0xD10);
+    n = ((int (*)(u8 *))RowWidgetList_GetCount)(((StatsRowList *)self)->objD10);
     for (i = 0; i < n; i++) {
-        (*(V5B021C **)RowWidgetList_Get(self + 0xD10, i))->v10(0);
+        (*(V5B021C **)RowWidgetList_Get(self + OFFSET_OF(StatsRowList, objD10), i))->v10(0);
     }
     for (ScrollRangeList_Begin(&it, list); (ScrollRangeList_End(&end, list), ScrollRangeListIter_NotEqual(&it, &end)); ScrollRangeListIter_Next(&it)) {
         i = StatsRowList_GetRowWidget(self, 1, ScrollRangeListIter_Deref(&it)[1]);
@@ -257,12 +261,12 @@ s32 *RowWidgetList_Get(void *arg0, u32 arg1) {
 }
 
 s32 StatsRowList_GetRowWidget(void *arg0, u32 arg1, u32 arg2) {
-    s32 *p = RowWidgetList_GetAt((char *)arg0 + 0xd10, arg2 + *(u32 *)((char *)arg0 + 0x96c) * arg1);
+    s32 *p = RowWidgetList_GetAt(((StatsRowList *)arg0)->objD10, arg2 + ((StatsRowList *)arg0)->unk96C * arg1);
     return *p;
 }
 
 s32 StatsRowList_GetHeaderStrip(void *arg0) {
-    s32 *p = CellStripList_Get((char *)arg0 + 0xe30);
+    s32 *p = CellStripList_Get(((StatsRowList *)arg0)->objE30);
     return *p;
 }
 
@@ -271,14 +275,14 @@ s32 *CellStripList_Get(void *arg0) {
 }
 
 void *StatsRowList_SetDisplay(u8 *arg0, void *arg1) {
-    return StatsListDisplay_CopyPositioned(arg0 + 0x960, arg1);
+    return StatsListDisplay_CopyPositioned(((StatsRowList *)arg0)->obj960, arg1);
 }
 
 void *StatsListDisplay_CopyPositioned(void *arg0, void *arg1) {
     StatsListDisplay_Copy(arg0, arg1);
-    *(s32 *)((u8 *)arg0 + 0x270) = *(s32 *)((u8 *)arg1 + 0x270);
-    *(s32 *)((u8 *)arg0 + 0x274) = *(s32 *)((u8 *)arg1 + 0x274);
-    *(struct Pair8 *)((u8 *)arg0 + 0x280) = *(struct Pair8 *)((u8 *)arg1 + 0x280);
+    ((StatsListDisplay *)arg0)->unk270 = *(s32 *)((u8 *)arg1 + 0x270);
+    ((StatsListDisplay *)arg0)->unk274 = *(s32 *)((u8 *)arg1 + 0x274);
+    *(struct Pair8 *)((u8 *)arg0 + OFFSET_OF(StatsListDisplay, obj280)) = *(struct Pair8 *)((u8 *)arg1 + 0x280);
     *(struct Pair8 *)((u8 *)arg0 + 0x288) = *(struct Pair8 *)((u8 *)arg1 + 0x288);
     return arg0;
 }
@@ -461,15 +465,7 @@ extern void *lbl_1_data_14F348[];
 void *CellStripList_CreateBase(void *);
 extern void *lbl_1_data_14F354[];
 void *CellStripList_InitBlock(void *arg0);
-typedef struct CellStripList {
-    /* 0000 */ void *unk0;
-    /* 0004 */ s32 unk4;
-    /* 0008 */ s32 unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
-    /* 0014 */ void *unk14;
-    /* 0018 */ void *unk18;
-} CellStripList;
+#include "game/season/ui/cell_strip_list_data.h"
 void *CellStripList_CreateBase(void *arg0) {
     u32 *fields = (u32 *)arg0;
     fields[0] = (u32)((u8 *)lbl_1_data_14F348);
@@ -484,7 +480,7 @@ int CellStripList_Clear(void *);
 void *CellStripList_DestroyBlock(void *, s32);
 void *CellStripList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_14F348);
+        ((CellStripList *)arg0)->unk0 = ((u8 *)lbl_1_data_14F348);
         CellStripList_Clear(arg0);
         *(int *)(((char *)((CellStripList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((CellStripList *)arg0)->unk18) = 0;
@@ -512,24 +508,24 @@ s32 *CellStripList_FindEntry(void *, u32);
 s32 *CellStripList_FindEntry(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(CellStripList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 s32 *CellStripList_FindEntry_5B0F64(void *, u32);
 s32 *CellStripList_FindEntry_5B0F64(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(CellStripList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 int CellStripList_ReadCount(int* arg0) { return arg0[1]; }
@@ -562,8 +558,8 @@ int CellStripList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((CellStripList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((CellStripList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((CellStripList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((CellStripList *)arg0)->obj10;
     *(void **)((char *)((CellStripList *)arg0)->unk18 + 4) = node;
     ((CellStripList *)arg0)->unk18 = node;
     ((CellStripList *)arg0)->unk8 += 1;
@@ -582,7 +578,7 @@ void *CellStripList_InitBlock(void *arg0) {
 extern "C" void *CellStripList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         V5B0FF0 *p;
-        *(void **)arg0 = ((u32 *)lbl_1_data_14F354);
+        ((CellStripList *)arg0)->unk0 = ((u32 *)lbl_1_data_14F354);
         p = *(V5B0FF0 **)((u8 *)&((CellStripList *)arg0)->unk4);
         if (p != 0) {
             if (p != 0) p->vf0(1);
@@ -643,10 +639,15 @@ void SeasonOtherSpinEffect_Build(void *arg0) {
     SeasonSpinEffect_Build(arg0);
 }
 
+typedef struct SeasonOtherSpinEffect {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xF0];
+    /* 00F4 */ s32 unkF4;
+} SeasonOtherSpinEffect;
 void SeasonOtherSpinEffect_PlaceSelectedArtwork(void *arg0) {
     SeasonSpinEffect_PlaceSelectedArtwork(arg0);
     SeasonAnimatedPicture_PlacePicture(arg0, FILE_season_parts_character_effect, lbl_1_data_14F360[0],
-        lbl_1_data_14F368[*(s32 *)((char *)arg0 + 0xf4)]);
+        lbl_1_data_14F368[((SeasonOtherSpinEffect *)arg0)->unkF4]);
 }
 
 extern void *lbl_1_data_14F410[];
@@ -730,7 +731,8 @@ struct V5B1570A { virtual void vf08(); virtual void vf0C(); virtual void vf10();
 #pragma cplusplus reset
 
 typedef struct SeasonSlideEffect {
-    /* 0000 */ u8 pad0[0xE4];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xE0];
     /* 00E4 */ s32 unkE4;
 } SeasonSlideEffect;
 s32 SeasonSlideEffect_GetSlide(void *arg0) {

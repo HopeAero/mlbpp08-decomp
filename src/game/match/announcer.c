@@ -30,6 +30,8 @@
 #include "game/menu/boot_scene.h"
 #include "game/ui/batter_grade_row.h"
 #include "engine/sound/sound_director.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
 
 /* Lineup Column: 0x3C0 bytes. */
 typedef struct LineupColumn {
@@ -39,8 +41,8 @@ typedef struct LineupColumn {
     /* 0E0 */ s32 unkE0;
     /* 0E4 */ s32 unkE4;
     /* 00E8 */ u8 padE8[0x8];
-    /* 00F0 */ u8 objF0[0x100];
-    /* 01F0 */ u8 obj1F0[0x100];
+    /* 00F0 */ u8 picture1[0x100];
+    /* 01F0 */ u8 picture2[0x100];
     /* 02F0 */ u8 obj2F0[0x4];
     /* 02F4 */ u8 pad2F4[0xCC];
 } LineupColumn;
@@ -477,7 +479,7 @@ void Announcer_IntroduceTeams(s32 arg0, void *arg1, void *arg2) {
     }
     if (arg1 != 0 && arg2 != 0) {
         intro = ((s32 (*)(s32))Announcer_IsDayGame)(arg0) != 0 ? 0x15002 : 0x15003;
-        if (gGameState[0xD] == 1 && ((s32 (*)(s32))Announcer_IsAllStarGame)(arg0) != 0) {
+        if (((GameState *)gGameState)->mode == 1 && ((s32 (*)(s32))Announcer_IsAllStarGame)(arg0) != 0) {
             kind = 0x15005;
         } else {
             kind = 0x15004;
@@ -501,18 +503,18 @@ void Announcer_IntroduceTeams(s32 arg0, void *arg1, void *arg2) {
 
 void Announcer_IntroduceBatterBriefly(s32 *, void *);
 s32 Announcer_IsDayGame(void) {
-    return gGameState[0x12] == 0;
+    return ((GameState *)gGameState)->night == 0;
 }
 
 void Announcer_CallNewBatter(u32 *arg0) {
     Announcer_Play((s32)arg0, 0x802);
-    if (*arg0 == Player_GetId(gMatch->unk19F10)) {
+    if (*arg0 == Player_GetId(((void *)((MatchState *)gMatch)->batter.who))) {
         return;
     }
-    if (gMatch->unk19F18[6] != 0 || Match_IsPinchHitterAtBat() != 0) {
-        Announcer_IntroduceBatterBriefly((s32 *)arg0, gMatch->unk19F10);
+    if (((BattingLine *)(u8 *)((MatchState *)gMatch)->batter.batting)->plateAppearances != 0 || Match_IsPinchHitterAtBat() != 0) {
+        Announcer_IntroduceBatterBriefly((s32 *)arg0, ((void *)((MatchState *)gMatch)->batter.who));
     } else {
-        Announcer_IntroduceBatter(arg0, gMatch->unk19F10);
+        Announcer_IntroduceBatter(arg0, ((void *)((MatchState *)gMatch)->batter.who));
     }
 }
 
@@ -576,12 +578,12 @@ void Announcer_IntroducePitcher(s32 arg0, void *arg1, void *arg2) {
 
 void Announcer_CallHalfInning(void *arg0_) {
     s32 arg0 = (s32)arg0_;
-    if (gMatch->unk0 == 7 && gMatch->unk1 == 9 && gMatch->unk2 == 0) {
+    if (((MatchState *)gMatch)->inning == 7 && ((MatchState *)gMatch)->innings == 9 && ((MatchState *)gMatch)->bottom == 0) {
         Announcer_CallSeventhInningStretch(arg0);
-    } else if (gMatch->unk0 == 1 && gMatch->unk2 == 0) {
+    } else if (((MatchState *)gMatch)->inning == 1 && ((MatchState *)gMatch)->bottom == 0) {
         Announcer_Play(arg0, 0x1513F);
     }
-    Announcer_Play(arg0, (gMatch->unk2 + 0x850) + (gMatch->unk0 - 1) * 2);
+    Announcer_Play(arg0, (((MatchState *)gMatch)->bottom + 0x850) + (((MatchState *)gMatch)->inning - 1) * 2);
 }
 
 void Announcer_CallSeventhInningStretch(s32 arg0) {
@@ -616,42 +618,42 @@ void Announcer_UpdateSituation(s32 arg0) {
     u8 unk16;
     u8 scene;
 
-    state.unk0 = Player_GetVoiceKey(gMatch->unk19F10);
+    state.unk0 = Player_GetVoiceKey(((void *)((MatchState *)gMatch)->batter.who));
     unk4 = ((MatchTeam *)lbl_1_bss_12068[0])->current;
     unk5 = 0;
     unk6 = 0;
-    unk8 = gMatch->unk19F18[6];
-    unkC = gMatch->unk19F18[7];
+    unk8 = ((BattingLine *)(u8 *)((MatchState *)gMatch)->batter.batting)->plateAppearances;
+    unkC = ((BattingLine *)(u8 *)((MatchState *)gMatch)->batter.batting)->hits;
     unk14 = (gAtBat + 0x38648)[Match_GetBattingPlayer()];
     unk15 = 0;
     unk16 = 0;
-    if (Player_GetOrigin(gMatch->unk19F10) > 3) {
+    if (Player_GetOrigin(((void *)((MatchState *)gMatch)->batter.who)) > 3) {
         unk5 = 1;
     }
-    if (Player_HasPopularBatterTrait(gMatch->unk19F10) != 0) {
+    if (Player_HasPopularBatterTrait(((void *)((MatchState *)gMatch)->batter.who)) != 0) {
         unk6 = 1;
     }
-    if (Player_GetOrigin(gMatch->unk19FA0) > 3) {
+    if (Player_GetOrigin(((void *)((MatchState *)gMatch)->fielder[0].who)) > 3) {
         unk15 = 1;
     }
-    if (Player_HasPopularBatterTrait(gMatch->unk19FA0) != 0) {
+    if (Player_HasPopularBatterTrait(((void *)((MatchState *)gMatch)->fielder[0].who)) != 0) {
         unk16 = 1;
     }
-    state.unk24 = gMatch->unk19F58 != 0;
-    state.unk28 = gMatch->unk19F70 != 0;
-    state.unk2C = gMatch->unk19F88 != 0;
-    if (gMatch->unk2B == 1) {
-        if (gAtBat[0x375D8] == 2) {
+    state.unk24 = ((MatchState *)gMatch)->runner[1].who != 0;
+    state.unk28 = ((MatchState *)gMatch)->runner[2].who != 0;
+    state.unk2C = ((MatchState *)gMatch)->runner[3].who != 0;
+    if (((MatchState *)gMatch)->unk2B == 1) {
+        if (((AtBatState *)gAtBat)->view == 2) {
             scene = 5;
         } else {
             scene = 1;
         }
-    } else if (gMatch->unk3C8 == 0) {
+    } else if (((MatchState *)gMatch)->phase == 0) {
         scene = 0;
-    } else if (gMatch->unk2B == 2) {
+    } else if (((MatchState *)gMatch)->unk2B == 2) {
         scene = 2;
     } else {
-        scene = gMatch->unk3C8 == 5 ? 4 : 0;
+        scene = ((MatchState *)gMatch)->phase == 5 ? 4 : 0;
     }
     state.unk4 = unk4;
     state.unk5 = unk5;
@@ -661,13 +663,13 @@ void Announcer_UpdateSituation(s32 arg0) {
     state.unk14 = unk14;
     state.unk15 = unk15;
     state.unk16 = unk16;
-    state.unk17 = gMatch->unk1A;
-    state.unk18 = gMatch->unk1B;
-    state.unk19 = gMatch->unk1C;
+    state.unk17 = ((MatchState *)gMatch)->strikes;
+    state.unk18 = ((MatchState *)gMatch)->balls;
+    state.unk19 = ((MatchState *)gMatch)->outs;
     state.unk1A = ((MatchTeam *)lbl_1_bss_12068[3])->runs;
     state.unk1B = ((MatchTeam *)lbl_1_bss_12068[2])->runs;
-    state.unk1C = gMatch->unk0;
-    state.unk20 = gMatch->unk2;
+    state.unk1C = ((MatchState *)gMatch)->inning;
+    state.unk20 = ((MatchState *)gMatch)->bottom;
     state.unk30 = scene;
     SoundDirector_SetSituation(&state);
 }
@@ -681,7 +683,7 @@ void Announcer_UpdateMatchSetup(void *arg0) {
     u32 kind;
     u8 id;
 
-    state.unk0 = game->unk4;
+    state.unk0 = ((MatchState *)game)->stadium;
     id = teams[3][1];
     if (id <= 0x20) {
         state.unk4 = id;
@@ -698,12 +700,12 @@ void Announcer_UpdateMatchSetup(void *arg0) {
     } else {
         state.unk8 = 0;
     }
-    if (game->unk8 % 2 != 0) {
+    if (((MatchState *)game)->atBatView % 2 != 0) {
         state.unk14 = 1;
     } else {
         state.unk14 = 0;
     }
-    kind = (*(u32 *)(gGameState + 0x14C) >> 19) & 3;
+    kind = (((GameState *)gGameState)->rules >> 19) & 3;
     if (kind == 0) {
         state.unk18 = 0;
     } else if (kind == 2) {
@@ -796,10 +798,10 @@ void Announcer_ForgetBatter(s32 *arg0) {
 void fn_1_23483C(void) {
     Unk23483C *p = gMatch;
     f32 a;
-    if (p->unk3B != 0) return;
-    if (p->unk370 > 0.0f) return;
-    a = Math_GetAbsoluteFloat(p->unk36C);
-    if (a > Math_GetAbsoluteFloat(p->unk370)) return;
+    if (((MatchState *)p)->play != 0) return;
+    if (((MatchState *)p)->fallZ > 0.0f) return;
+    a = Math_GetAbsoluteFloat(((MatchState *)p)->fallX);
+    if (a > Math_GetAbsoluteFloat(((MatchState *)p)->fallZ)) return;
     Sound_PostOrder(0x411, 3, 0, 0);
 }
 
@@ -835,7 +837,7 @@ void Announcer_CallGreatCatch(void *arg0_) {
 
 void Announcer_CallSafe(void *arg0_) {
     s32 arg0 = (s32)arg0_;
-    if (gMatch->unk3B != 2) {
+    if (((MatchState *)gMatch)->play != 2) {
         return;
     }
     Announcer_Play(arg0, 0x823);
@@ -871,7 +873,7 @@ void Announcer_CallOuts(void *arg0_) {
 
 void Announcer_CallReachedBase(void *arg0_) {
     s32 arg0 = (s32)arg0_;
-    if (gMatch->unk3B != 1) {
+    if (((MatchState *)gMatch)->play != 1) {
         return;
     }
     Announcer_Play(arg0, 0x809);
@@ -902,7 +904,7 @@ void Announcer_Play(s32 arg0, s32 arg1) {
 
 s32 Announcer_IsAllStarGame(void) {
     s32 ret = 0;
-    if (gGameState[0xD] == 1 && Season_IsAllStarGame() != 0) {
+    if (((GameState *)gGameState)->mode == 1 && Season_IsAllStarGame() != 0) {
         ret = 1;
     }
     return ret;
@@ -924,8 +926,8 @@ void *LineupColumn_Create(void *arg0) {
     LineupColumn *self = (LineupColumn *)arg0;
     Pane_Create(self);
     self->vtable = ((u8 *)lbl_1_data_612E0);
-    Picture_Create(((LineupColumn *)self)->objF0);
-    Picture_Create(((LineupColumn *)self)->obj1F0);
+    Picture_Create(((LineupColumn *)self)->picture1);
+    Picture_Create(((LineupColumn *)self)->picture2);
     __construct_array(((LineupColumn *)self)->obj2F0, LineupColumnRow_Create, LineupColumnRow_Destroy, 0x14, 0xA);
     self->unkE0 = 0;
     self->unkE4 = 0;
@@ -965,23 +967,23 @@ typedef struct LineupColumnRow {
 extern "C" void LineupColumnRow_Clear(void *arg0) {
     if (((VObj231348 *)((LineupColumnRow *)arg0)->unk0) != 0) {
         delete ((VObj231348 *)((LineupColumnRow *)arg0)->unk0);
-        M2C_FIELD(arg0, VObj231348 **, 0) = 0;
+        *(VObj231348 **)&((LineupColumnRow *)arg0)->unk0 = 0;
     }
     if (((VObj231348 *)((LineupColumnRow *)arg0)->unk4) != 0) {
         delete ((VObj231348 *)((LineupColumnRow *)arg0)->unk4);
-        M2C_FIELD(arg0, VObj231348 **, 4) = 0;
+        *(VObj231348 **)&((LineupColumnRow *)arg0)->unk4 = 0;
     }
     if (((VObj231348 *)((LineupColumnRow *)arg0)->unk8) != 0) {
         delete ((VObj231348 *)((LineupColumnRow *)arg0)->unk8);
-        M2C_FIELD(arg0, VObj231348 **, 8) = 0;
+        *(VObj231348 **)&((LineupColumnRow *)arg0)->unk8 = 0;
     }
     if (((VObj231348 *)((LineupColumnRow *)arg0)->unkC) != 0) {
         delete ((VObj231348 *)((LineupColumnRow *)arg0)->unkC);
-        M2C_FIELD(arg0, VObj231348 **, 0xC) = 0;
+        *(VObj231348 **)&((LineupColumnRow *)arg0)->unkC = 0;
     }
     if (((VObj231348 *)((LineupColumnRow *)arg0)->unk10) != 0) {
         delete ((VObj231348 *)((LineupColumnRow *)arg0)->unk10);
-        M2C_FIELD(arg0, VObj231348 **, 0x10) = 0;
+        *(VObj231348 **)&((LineupColumnRow *)arg0)->unk10 = 0;
     }
 }
 
@@ -990,21 +992,21 @@ extern "C" void *LineupColumn_Destroy(u8 *arg0, s32 arg1) {
     s32 off;
     s32 i;
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_612E0);
-        if (*(VObj231348 **)((u8 *)&((LineupColumn *)arg0)->unkE0) != 0) {
-            delete *(VObj231348 **)((u8 *)&((LineupColumn *)arg0)->unkE0);
-            *(VObj231348 **)((u8 *)&((LineupColumn *)arg0)->unkE0) = 0;
+        ((LineupColumn *)arg0)->vtable = ((u8 *)lbl_1_data_612E0);
+        if ((VObj231348 *)((LineupColumn *)arg0)->unkE0 != 0) {
+            delete (VObj231348 *)((LineupColumn *)arg0)->unkE0;
+            *(VObj231348 **)&((LineupColumn *)arg0)->unkE0 = 0;
         }
-        if (*(VObj231348 **)((u8 *)&((LineupColumn *)arg0)->unkE4) != 0) {
-            delete *(VObj231348 **)((u8 *)&((LineupColumn *)arg0)->unkE4);
-            *(VObj231348 **)((u8 *)&((LineupColumn *)arg0)->unkE4) = 0;
+        if ((VObj231348 *)((LineupColumn *)arg0)->unkE4 != 0) {
+            delete (VObj231348 *)((LineupColumn *)arg0)->unkE4;
+            *(VObj231348 **)&((LineupColumn *)arg0)->unkE4 = 0;
         }
         for (i = 0, off = 0; i < 10; i++, off += 0x14) {
             LineupColumnRow_Clear(arg0 + off + 0x2F0);
         }
         __destroy_arr(((LineupColumn *)arg0)->obj2F0, (void *)LineupColumnRow_Destroy, 0x14, 0xA);
-        Picture_Destroy(((LineupColumn *)arg0)->obj1F0, -1);
-        Picture_Destroy(((LineupColumn *)arg0)->objF0, -1);
+        Picture_Destroy(((LineupColumn *)arg0)->picture2, -1);
+        Picture_Destroy(((LineupColumn *)arg0)->picture1, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1102,7 +1104,7 @@ s32 LineupColumn_GetWarmUpGauge(void) {
 
 u8 *LineupColumn_GetSecondPicture(u8 *arg0)
 {
-    return arg0 + 0x1F0;
+    return ((LineupColumn *)arg0)->picture2;
 }
 
 s32 *LineupColumn_GetRow(u8 *arg0, s32 arg1) {

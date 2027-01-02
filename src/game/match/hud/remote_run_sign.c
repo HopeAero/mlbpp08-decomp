@@ -12,6 +12,8 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/system/mode_loader.h"
 #include "game/screen.h"
+#include "game/match/field/field_play.h"
+#include "game/match/game_state.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -481,7 +483,8 @@ extern "C" void *RemoteRunSign_New(void *parent, s32 arg1) {
 }
 
 typedef struct RemoteRunSign {
-    /* 0000 */ u8 pad0[0x40];
+    u8 pad0[0x38];
+    /* 038 */ f32 unk38[2];
     /* 0040 */ u8 obj40[0x1C0];
     /* 0200 */ u8 obj200[0x1C0];
     /* 03C0 */ u8 obj3C0[0x200];
@@ -525,7 +528,7 @@ extern "C" void RemoteRunSign_Update(u8 *self)
         f32 x = 0.0f;
         f32 y = x;
         if (((u8 *)gMatch)[i * 0x89C + 0x6DC] == 0) {
-            if (*gField <= 1) {
+            if (((FieldPlay *)gField)->state <= 1) {
                 ((OB4204 *)(&((SB4204 *)self)->a[i]))->v10(1);
             } else {
                 ((OB4204 *)(&((SB4204 *)self)->a[i]))->v10(0);
@@ -533,15 +536,15 @@ extern "C" void RemoteRunSign_Update(u8 *self)
             if (*(s32 *)(gRemoteShake + (u8)i * 4 + 0x48) != 0) {
                 s32 r;
                 s32 q;
-                *(f32 *)(self + i * 4 + 0x38) = 5.0f;
+                ((RemoteRunSign *)self)->unk38[i] = 5.0f;
                 r = Rand_Range(6) - 3;
                 q = 0.33f * (f32)(Rand_Range(6) - 3);
                 x += r;
                 y += q;
                 Picture_SetPalettes(&((SB4204 *)self)->c[i], ((RemoteRunSign *)self)->objDC4);
-            } else if (*(f32 *)(self + i * 4 + 0x38) > 0.0f) {
-                if ((*(f32 *)(self + i * 4 + 0x38) -= 1.0f) < 0.0f) {
-                    *(f32 *)(self + i * 4 + 0x38) = 0.0f;
+            } else if (((RemoteRunSign *)self)->unk38[i] > 0.0f) {
+                if ((((RemoteRunSign *)self)->unk38[i] -= 1.0f) < 0.0f) {
+                    ((RemoteRunSign *)self)->unk38[i] = 0.0f;
                 }
             } else {
                 Picture_LoadPalettes(&((SB4204 *)self)->c[i], FILE_env_game_remopawa, 0x40000078);
@@ -567,7 +570,7 @@ extern "C" void RemoteRunSign_Build(void *arg0, s32 parent)
 {
     SB4458 *self = (SB4458 *)arg0;
     s32 i;
-    u8 first = gMatch->unk3 ^ gMatch->bottom;
+    u8 first = gMatch->firstTeamHome ^ gMatch->bottom;
     for (i = 0; i < 2; i++) {
         s16 *p;
         Screen_AttachNode(&self->a[i], (void *)parent);
@@ -588,7 +591,7 @@ extern "C" void RemoteRunSign_Build(void *arg0, s32 parent)
         Screen_AttachNode(&self->g[i], (void *)&self->a[i]);
         Pane_SetRoot(&self->g[i], 0);
         Picture_Load(&self->g[i], FILE_env_game_remopawa, lbl_1_data_EC38[i]);
-        if (gGameState[0xE] == 1) {
+        if (((GameState *)gGameState)->players == 1) {
             p = Layout_GetPlace(FILE_env_game_remopawa, lbl_1_data_EC40[i]);
         } else {
             p = Layout_GetPlace(FILE_env_game_remopawa, lbl_1_data_EC40[1]);

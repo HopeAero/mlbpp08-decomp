@@ -17,6 +17,8 @@
 #include "game/match/at_bat/broken_bat.h"
 #include "engine/2d/picture.h"
 #include "game/roster/player_code.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
     for (i = 0; i < 235; i++) {
@@ -611,47 +613,47 @@ s32 fn_1_10B768(void) {
 
 /* Runs the pitching machine logic for the active batting practice mode. */
 void BattingPractice_UpdatePitcher(void) {
-    if ((u8)gGameState->unk13A > 8) {
-        gGameState->unk13A = 0;
+    if ((u8)((GameState *)gGameState)->battingPracticeKind > 8) {
+        ((GameState *)gGameState)->battingPracticeKind = 0;
     }
     if (Match_IsSuccessMode()) {
-        gGameState->unk13A = 1;
-        gGameState->unk13B = 2;
+        ((GameState *)gGameState)->battingPracticeKind = 1;
+        ((GameState *)gGameState)->unk13B = 2;
     }
-    if (gGameState->unk13A == 9 ||
-        (gGameState->unk13A == 1 && (s32)(u8)gGameState->unk13B == 9)) {
+    if (((GameState *)gGameState)->battingPracticeKind == 9 ||
+        (((GameState *)gGameState)->battingPracticeKind == 1 && (s32)(u8)((GameState *)gGameState)->unk13B == 9)) {
         return;
     }
-    lbl_1_data_19F50[gGameState->unk13A]();
+    lbl_1_data_19F50[((GameState *)gGameState)->battingPracticeKind]();
 }
 
 /* Runs the current panel; an unused number goes back to the first. */
 void BattingPractice_UpdateBreakingMode(void) {
-    s8 panel = gGameState->unk13B;
+    s8 panel = ((GameState *)gGameState)->unk13B;
     if ((panel < 0 || panel == 1 || panel > 8) && panel < 10) {
-        gGameState->unk13B = 0;
+        ((GameState *)gGameState)->unk13B = 0;
     }
-    lbl_1_data_19F90[gGameState->unk13B]();
+    lbl_1_data_19F90[((GameState *)gGameState)->unk13B]();
 }
 
 /* Advances batting practice pitching when cycling through all preset pitches in order. */
 void BattingPractice_StepAllPitchesOrdered(void) {
-    lbl_1_data_19FD0[*(s32*)(gAtBat + 0x37800)]();
+    lbl_1_data_19FD0[((AtBatState *)gAtBat)->cpuPitchState]();
 }
 
 /* Advances batting practice pitching in fastball-only mode. */
 void BattingPractice_StepFastballOnly(void) {
-    lbl_1_data_19FE8[*(s32*)(gAtBat + 0x37800)]();
+    lbl_1_data_19FE8[((AtBatState *)gAtBat)->cpuPitchState]();
 }
 
 /* Advances batting practice pitching when throwing a single chosen pitch type. */
 void BattingPractice_StepFixedPitch(void) {
-    lbl_1_data_1A000[*(s32*)(gAtBat + 0x37800)]();
+    lbl_1_data_1A000[((AtBatState *)gAtBat)->cpuPitchState]();
 }
 
 /* Advances batting practice pitching when throwing preset pitches in random order. */
 void BattingPractice_StepAllPitchesRandom(void) {
-    lbl_1_data_1A018[*(s32*)(gAtBat + 0x37800)]();
+    lbl_1_data_1A018[((AtBatState *)gAtBat)->cpuPitchState]();
 }
 
 /* Advances batting practice pitching when the pitcher throws random pitches from their repertoire. */
@@ -660,17 +662,17 @@ void BattingPractice_StepPitcherRandom(void) {
         CpuPitch_Run();
         return;
     }
-    lbl_1_data_1A030[*(s32*)(gAtBat + 0x37800)]();
+    lbl_1_data_1A030[((AtBatState *)gAtBat)->cpuPitchState]();
 }
 
 /* Advances batting practice pitching when cycling through the pitcher's own repertoire in order. */
 void BattingPractice_StepPitcherOrdered(void) {
-    lbl_1_data_1A048[*(s32*)(gAtBat + 0x37800)]();
+    lbl_1_data_1A048[((AtBatState *)gAtBat)->cpuPitchState]();
 }
 
 /* Advances batting practice pitching when throwing a single chosen pitch from the submode menu. */
 void BattingPractice_StepSubmodeFixedPitch(void) {
-    lbl_1_data_1A060[*(s32*)(gAtBat + 0x37800)]();
+    lbl_1_data_1A060[((AtBatState *)gAtBat)->cpuPitchState]();
 }
 extern u8 Player_GetPitchType(void *, u8);
 /* pairs of course and speed the machine goes through */
@@ -684,41 +686,41 @@ const u8 kCourse10B9C4[24][2] = {
 /* Selects the next pitch type and break level from the 24-pitch practice sequence. */
 void BattingPractice_PickNextPresetPitch(void) {
     void *obj = (void *)((MatchState *)gMatch)->fielder[0].who;
-    s32 next = gAtBat[0x3799A];
+    s32 next = ((AtBatState *)gAtBat)->practicePreset;
     u8 a, b;
     next++;
     next %= 24u;
-    gAtBat[0x3799A] = next;
+    ((AtBatState *)gAtBat)->practicePreset = next;
     a = kCourse10B9C4[next][0];
     b = kCourse10B9C4[next][1];
     Player_SetPitchType(obj, a, b);
-    gAtBat[0x37854] = a;
-    gAtBat[0x37858] = Rand_Range(60) + 0x28;
-    if (gAtBat[0x37854] == 1) {
-        *(f32 *)(gAtBat + 0x37850) = 0.1f * Random_GetRange(0, 0xB);
+    ((AtBatState *)gAtBat)->cpuSlot = a;
+    ((AtBatState *)gAtBat)->cpuPitchWait = Rand_Range(60) + 0x28;
+    if (((AtBatState *)gAtBat)->cpuSlot == 1) {
+        ((AtBatState *)gAtBat)->cpuTiming = 0.1f * Random_GetRange(0, 0xB);
     } else {
-        *(f32 *)(gAtBat + 0x37850) = 0.0f;
+        ((AtBatState *)gAtBat)->cpuTiming = 0.0f;
     }
-    *(s32 *)(gAtBat + 0x37800) = 1;
+    ((AtBatState *)gAtBat)->cpuPitchState = 1;
 }
 #pragma pop
 
 /* Selects a fastball with random speed variation for batting practice. */
 void BattingPractice_PickFastball(void) {
-    gAtBat[0x37854] = 1;
-    gAtBat[0x37858] = Rand_Range(100) + 0x28;
-    *(f32 *)(gAtBat + 0x37850) = 0.1f * Random_GetRange(0, 6);
-    *(s32 *)(gAtBat + 0x37800) = 1;
+    ((AtBatState *)gAtBat)->cpuSlot = 1;
+    ((AtBatState *)gAtBat)->cpuPitchWait = Rand_Range(100) + 0x28;
+    ((AtBatState *)gAtBat)->cpuTiming = 0.1f * Random_GetRange(0, 6);
+    ((AtBatState *)gAtBat)->cpuPitchState = 1;
 }
 
 /* course for each number of the panel */
 const u8 kPanelCourse10BB98[16] = { 1, 1, 1, 1, 3, 2, 6, 4, 5, 1, 1, 3, 2, 6, 4, 5 };
 /* Selects the fixed pitch type mapped to the current batting practice mode. */
 void BattingPractice_PickModePitch(void) {
-    gAtBat[0x37854] = kPanelCourse10BB98[gGameState->unk13A];
-    gAtBat[0x37858] = Rand_Range(100) + 0x28;
-    *(f32 *)(gAtBat + 0x37850) = 0.0f;
-    *(s32 *)(gAtBat + 0x37800) = 1;
+    ((AtBatState *)gAtBat)->cpuSlot = kPanelCourse10BB98[((GameState *)gGameState)->battingPracticeKind];
+    ((AtBatState *)gAtBat)->cpuPitchWait = Rand_Range(100) + 0x28;
+    ((AtBatState *)gAtBat)->cpuTiming = 0.0f;
+    ((AtBatState *)gAtBat)->cpuPitchState = 1;
 }
 
 /* Picks a random pitch type and break level from the 24-pitch practice table. */
@@ -728,14 +730,14 @@ void BattingPractice_PickRandomPresetPitch(void) {
     u8 a = kCourse10B9C4[idx][0];
     u8 b = kCourse10B9C4[idx][1];
     Player_SetPitchType(obj, a, b);
-    gAtBat[0x37854] = a;
-    gAtBat[0x37858] = Rand_Range(0x78) + 0x14;
-    if (gAtBat[0x37854] == 1) {
-        *(f32 *)(gAtBat + 0x37850) = 0.1f * Random_GetRange(0, 0xB);
+    ((AtBatState *)gAtBat)->cpuSlot = a;
+    ((AtBatState *)gAtBat)->cpuPitchWait = Rand_Range(0x78) + 0x14;
+    if (((AtBatState *)gAtBat)->cpuSlot == 1) {
+        ((AtBatState *)gAtBat)->cpuTiming = 0.1f * Random_GetRange(0, 0xB);
     } else {
-        *(f32 *)(gAtBat + 0x37850) = 0.0f;
+        ((AtBatState *)gAtBat)->cpuTiming = 0.0f;
     }
-    *(s32 *)(gAtBat + 0x37800) = 1;
+    ((AtBatState *)gAtBat)->cpuPitchState = 1;
 }
 #pragma scheduling reset
 /* Picks a course at random among the ones the pitcher can throw. */
@@ -746,41 +748,41 @@ void BattingPractice_PickRandomKnownPitch(void) {
         course %= 12;
         course++;
     } while (Player_GetPitchType(obj, course) == 0);
-    gAtBat[0x37854] = course;
-    gAtBat[0x37858] = Rand_Range(100) + 0x28;
-    if (gAtBat[0x37854] == 1) {
-        *(f32 *)(gAtBat + 0x37850) = 0.1f * Random_GetRange(0, 0xB);
+    ((AtBatState *)gAtBat)->cpuSlot = course;
+    ((AtBatState *)gAtBat)->cpuPitchWait = Rand_Range(100) + 0x28;
+    if (((AtBatState *)gAtBat)->cpuSlot == 1) {
+        ((AtBatState *)gAtBat)->cpuTiming = 0.1f * Random_GetRange(0, 0xB);
     } else {
-        *(f32 *)(gAtBat + 0x37850) = 0.0f;
+        ((AtBatState *)gAtBat)->cpuTiming = 0.0f;
     }
-    *(s32 *)(gAtBat + 0x37800) = 1;
+    ((AtBatState *)gAtBat)->cpuPitchState = 1;
 }
 /* Goes to the next course the pitcher can throw. */
 void BattingPractice_PickNextKnownPitch(void) {
     void *obj = (void *)((MatchState *)gMatch)->fielder[0].who;
-    u32 course = gAtBat[0x3799A];
+    u32 course = ((AtBatState *)gAtBat)->practicePreset;
     do {
         course %= 12;
         course++;
     } while (Player_GetPitchType(obj, course) == 0);
-    gAtBat[0x3799A] = course;
-    gAtBat[0x37854] = course;
-    gAtBat[0x37858] = Rand_Range(100) + 0x28;
-    if (gAtBat[0x37854] == 1) {
-        *(f32 *)(gAtBat + 0x37850) = 0.1f * Random_GetRange(0, 0xB);
+    ((AtBatState *)gAtBat)->practicePreset = course;
+    ((AtBatState *)gAtBat)->cpuSlot = course;
+    ((AtBatState *)gAtBat)->cpuPitchWait = Rand_Range(100) + 0x28;
+    if (((AtBatState *)gAtBat)->cpuSlot == 1) {
+        ((AtBatState *)gAtBat)->cpuTiming = 0.1f * Random_GetRange(0, 0xB);
     } else {
-        *(f32 *)(gAtBat + 0x37850) = 0.0f;
+        ((AtBatState *)gAtBat)->cpuTiming = 0.0f;
     }
-    *(s32 *)(gAtBat + 0x37800) = 1;
+    ((AtBatState *)gAtBat)->cpuPitchState = 1;
 }
 
 const u8 kPanelCourse10BF98[16] = { 1, 1, 1, 1, 3, 2, 6, 4, 5, 1, 7, 9, 8, 12, 10, 11 };
 /* Selects the fixed pitch type mapped to the current batting practice submode. */
 void BattingPractice_PickSubmodePitch(void) {
-    gAtBat[0x37854] = kPanelCourse10BF98[gGameState->unk13B];
-    gAtBat[0x37858] = Rand_Range(100) + 0x28;
-    *(f32 *)(gAtBat + 0x37850) = 0.0f;
-    *(s32 *)(gAtBat + 0x37800) = 1;
+    ((AtBatState *)gAtBat)->cpuSlot = kPanelCourse10BF98[((GameState *)gGameState)->unk13B];
+    ((AtBatState *)gAtBat)->cpuPitchWait = Rand_Range(100) + 0x28;
+    ((AtBatState *)gAtBat)->cpuTiming = 0.0f;
+    ((AtBatState *)gAtBat)->cpuPitchState = 1;
 }
 
 extern u8 *gMatch;
@@ -788,37 +790,37 @@ extern u8 Player_GetPitchType(void *, u8);
 /* Counts down the pause before the batting practice pitcher begins throwing. */
 void BattingPractice_WaitBeforePitch(void) {
     void *obj = (void *)((MatchState *)gMatch)->fielder[0].who;
-    if (gAtBat[0x37858] == 0) {
-        gAtBat[0x37710] = gAtBat[0x37854];
-        gAtBat[0x37711] = Player_GetPitchType(obj, gAtBat[0x37710]);
-        if (*(s32 *)(gAtBat + 0x37654) == 11) {
-            gAtBat[0x37858] = 10;
+    if (((AtBatState *)gAtBat)->cpuPitchWait == 0) {
+        ((AtBatState *)gAtBat)->pitchSlot = ((AtBatState *)gAtBat)->cpuSlot;
+        ((AtBatState *)gAtBat)->pitchKind = Player_GetPitchType(obj, ((AtBatState *)gAtBat)->pitchSlot);
+        if (((AtBatState *)gAtBat)->batterState == 11) {
+            ((AtBatState *)gAtBat)->cpuPitchWait = 10;
         } else {
-            *(s32 *)(gAtBat + 0x37800) = 2;
+            ((AtBatState *)gAtBat)->cpuPitchState = 2;
         }
     } else {
-        gAtBat[0x37858]--;
+        ((AtBatState *)gAtBat)->cpuPitchWait--;
     }
 }
 #pragma push
 #pragma fp_contract off
 /* Picks a pitch target inside the selected strike-zone squares using the standard practice box. */
 void BattingPractice_PickWideTarget(void) {
-    u8 course = gAtBat[0x37854];
+    u8 course = ((AtBatState *)gAtBat)->cpuSlot;
     u8 speed = Player_GetPitchType((void *)((MatchState *)gMatch)->fielder[0].who, course);
     s32 zones;
     f32 y, width, height, x, left, right;
     s32 count, i;
-    gAtBat[0x37710] = course;
-    gAtBat[0x37711] = speed;
-    *(f32 *)(gAtBat + 0x37700) = *(f32 *)(gAtBat + 0x37850);
+    ((AtBatState *)gAtBat)->pitchSlot = course;
+    ((AtBatState *)gAtBat)->pitchKind = speed;
+    ((AtBatState *)gAtBat)->timing = ((AtBatState *)gAtBat)->cpuTiming;
     left = Pitch_GetZoneLeft();
     right = Pitch_GetZoneRight();
     x = 0.5f * (right + left);
     y = 10.26739f;
     width = 13.580217f;
     height = 13.953478f;
-    zones = *(u16 *)((u8 *)gGameState + 0x13E);
+    zones = ((GameState *)gGameState)->practiceZones;
     if (zones & 0x1FF) {
         count = 0;
         for (i = 0; i < 9; i++) {
@@ -847,30 +849,30 @@ void BattingPractice_PickWideTarget(void) {
     }
     x -= Pitch_GetSlotBreakX(course);
     y -= Pitch_GetSlotBreakY(course);
-    *(f32 *)(gAtBat + 0x378B8) = -10.25f < x ? (x < 10.25f ? x : 10.25f) : -10.25f;
-    *(f32 *)(gAtBat + 0x378BC) = 2.8173904f < y ? (y < 20.21739f ? y : 20.21739f) : 2.8173904f;
-    *(s32 *)(gAtBat + 0x37800) = 4;
+    ((AtBatState *)gAtBat)->cpuTargetX = -10.25f < x ? (x < 10.25f ? x : 10.25f) : -10.25f;
+    ((AtBatState *)gAtBat)->cpuTargetY = 2.8173904f < y ? (y < 20.21739f ? y : 20.21739f) : 2.8173904f;
+    ((AtBatState *)gAtBat)->cpuPitchState = 4;
 }
 #pragma pop
 #pragma push
 #pragma fp_contract off
 /* Picks a pitch target inside the selected strike-zone squares using a tighter fastball box. */
 void BattingPractice_PickTightTarget(void) {
-    u8 course = gAtBat[0x37854];
+    u8 course = ((AtBatState *)gAtBat)->cpuSlot;
     u8 speed = Player_GetPitchType((void *)((MatchState *)gMatch)->fielder[0].who, course);
     s32 zones;
     f32 y, width, height, x, left, right;
     s32 count, i;
-    gAtBat[0x37710] = course;
-    gAtBat[0x37711] = speed;
-    *(f32 *)(gAtBat + 0x37700) = *(f32 *)(gAtBat + 0x37850);
+    ((AtBatState *)gAtBat)->pitchSlot = course;
+    ((AtBatState *)gAtBat)->pitchKind = speed;
+    ((AtBatState *)gAtBat)->timing = ((AtBatState *)gAtBat)->cpuTiming;
     left = Pitch_GetZoneLeft();
     right = Pitch_GetZoneRight();
     x = 0.5f * (right + left);
     y = 10.26739f;
     width = 11.526739f;
     height = 11.9f;
-    zones = *(u16 *)((u8 *)gGameState + 0x13E);
+    zones = ((GameState *)gGameState)->practiceZones;
     if (zones & 0x1FF) {
         count = 0;
         for (i = 0; i < 9; i++) {
@@ -899,9 +901,9 @@ void BattingPractice_PickTightTarget(void) {
     }
     x -= Pitch_GetSlotBreakX(course);
     y -= Pitch_GetSlotBreakY(course);
-    *(f32 *)(gAtBat + 0x378B8) = -10.25f < x ? (x < 10.25f ? x : 10.25f) : -10.25f;
-    *(f32 *)(gAtBat + 0x378BC) = 2.8173904f < y ? (y < 20.21739f ? y : 20.21739f) : 2.8173904f;
-    *(s32 *)(gAtBat + 0x37800) = 4;
+    ((AtBatState *)gAtBat)->cpuTargetX = -10.25f < x ? (x < 10.25f ? x : 10.25f) : -10.25f;
+    ((AtBatState *)gAtBat)->cpuTargetY = 2.8173904f < y ? (y < 20.21739f ? y : 20.21739f) : 2.8173904f;
+    ((AtBatState *)gAtBat)->cpuPitchState = 4;
 }
 #pragma pop
 

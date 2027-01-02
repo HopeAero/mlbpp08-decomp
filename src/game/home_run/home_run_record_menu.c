@@ -26,24 +26,50 @@
 #include "game/life/life_trait_panel.h"
 #include "game/match/injury_scene.h"
 #include "game/edit/looks_editor.h"
+#include "game/match/match_state.h"
 
 /* Home Run Record Menu: 0x9B50 bytes. */
 typedef struct HomeRunRecordMenu {
     u8 pad0[0x2938];
-    /* 2938 */ s32 unk2938;
-    /* 293C */ s32 unk293C;
-    u8 pad2940[0x8];
-    /* 2948 */ s32 unk2948;
-    /* 294C */ s32 unk294C;
-    /* 2950 */ s32 unk2950;
-    /* 2954 */ s32 unk2954;
-    /* 2958 */ s32 unk2958;
-    u8 pad295C[0xC];
-    /* 2968 */ s32 unk2968;
-    /* 296C */ s32 unk296C;
-    u8 pad2970[0x1B4];
+    /* 2938 */ s32 batterCount;
+    /* 293C */ s32 playerCount;
+    /* 2940 */ u32 blink;
+    /* 2944 */ u8 titleMoving;
+    u8 pad2945[0x3];
+    /* 2948 */ s32 change;
+    /* 294C */ s32 order;
+    /* 2950 */ s32 nextOrder;
+    /* 2954 */ s32 cursorOrder;
+    /* 2958 */ s32 scrollFrames;
+    /* 295C */ s32 scrollPlace;
+    /* 2960 */ u8 scrollingDown;
+    u8 pad2961[0x3];
+    /* 2964 */ s32 scroll;
+    /* 2968 */ s32 scrollMax;
+    /* 296C */ s32 step;
+    /* 2970 */ s32 titleDelay;
+    /* 2974 */ s32 unk2974[39];
+    /* 2A10 */ s32 playerNumberX;
+    /* 2A14 */ s32 batterNumberX;
+    /* 2A18 */ u8 leaving;
+    u8 pad2A19[0x7];
+    /* 2A20 */ u8 obj2A20[0x104];
     /* 2B24 */ void *stretchFrame;
-    u8 pad2B28[0x7028];
+    /* 2B28 */ void *scrollBar;
+    /* 2B2C */ void *batterPaneImage;
+    /* 2B30 */ u8 obj2B30[0x1540];
+    /* 4070 */ u8 marks[2][0x100]; /* Widget */
+    /* 4270 */ void *batterNames[10];
+    /* 4298 */ void *batterIcons[10];
+    /* 42C0 */ void *batterRanks[10];
+    /* 42E8 */ void *batterNumbers[10];
+    /* 4310 */ void *batterRates[10];
+    /* 4338 */ void *unk4338[690];
+    /* 4E00 */ u8 obj4E00[0x4B00];
+    /* 9900 */ void *unk9900[37];
+    /* 9994 */ void *unk9994[37];
+    /* 9A28 */ void *unk9A28[37];
+    /* 9ABC */ void *unk9ABC[37];
 } HomeRunRecordMenu;
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
@@ -62,7 +88,7 @@ static inline s32 fn_1_368894_chk(s32 i) {
 extern void *gMatch;
 static inline s32 fn_1_339F08_noFlags(void) {
     u8 *p = (u8 *)gMatch;
-    if (p[0x1E] == 0 && p[0x1A] == 0 && p[0x1B] == 0 && p[0x1C] == 0) {
+    if (((MatchState *)p)->unk1E == 0 && ((MatchState *)p)->strikes == 0 && ((MatchState *)p)->balls == 0 && ((MatchState *)p)->outs == 0) {
         return 1;
     }
     return 0;
@@ -71,7 +97,7 @@ static inline s32 fn_1_368984_check(void) {
     u8 *p = ((void *)gField);
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (*(s16 *)(p + i * 0xAC + 0x2262) < 0) {
+        if (((FieldPlay *)p)->runner[i].flags < 0) {
             return 0;
         }
     }
@@ -640,46 +666,46 @@ extern "C" void HomeRunRecordMenu_Update(Scene_3335B4 *self) {
 
 /* Runs the change from one of the four lists of records to another. */
 void HomeRunRecordMenu_UpdateChange(HomeRunRecordMenu *self) {
-    switch (self->unk2948) {
+    switch (self->change) {
     case 5:
         goto done;
     case 0:
         if (HomeRunRecordMenu_ChangeRankingOrder((u8 *)self) != 0) {
-            self->unk2968 = self->unk2938 - 4;
-            if (self->unk2968 < 0) {
-                self->unk2968 = 0;
+            self->scrollMax = self->batterCount - 4;
+            if (self->scrollMax < 0) {
+                self->scrollMax = 0;
             }
-            self->unk2948 = 5;
+            self->change = 5;
             Screen_SetState((u8 *)self, 6);
         }
         break;
     case 1:
         if (HomeRunRecordMenu_ChangeClubOrder((u8 *)self) != 0) {
-            self->unk2968 = self->unk293C - 7;
-            if (self->unk2968 < 0) {
-                self->unk2968 = 0;
+            self->scrollMax = self->playerCount - 7;
+            if (self->scrollMax < 0) {
+                self->scrollMax = 0;
             }
-            self->unk2948 = 5;
+            self->change = 5;
             Screen_SetState((u8 *)self, 6);
         }
         break;
     case 2:
         if (HomeRunRecordMenu_ChangeToClubs((u8 *)self) != 0) {
-            self->unk2968 = self->unk293C - 7;
-            if (self->unk2968 < 0) {
-                self->unk2968 = 0;
+            self->scrollMax = self->playerCount - 7;
+            if (self->scrollMax < 0) {
+                self->scrollMax = 0;
             }
-            self->unk2948 = 5;
+            self->change = 5;
             Screen_SetState((u8 *)self, 6);
         }
         break;
     case 3:
         if (HomeRunRecordMenu_ChangeToRanking((u8 *)self) != 0) {
-            self->unk2968 = self->unk2938 - 4;
-            if (self->unk2968 < 0) {
-                self->unk2968 = 0;
+            self->scrollMax = self->batterCount - 4;
+            if (self->scrollMax < 0) {
+                self->scrollMax = 0;
             }
-            self->unk2948 = 5;
+            self->change = 5;
             Screen_SetState((u8 *)self, 6);
         }
         break;
@@ -697,24 +723,24 @@ s32 HomeRunRecordMenu_MoveCursor(u8 *arg0) {
     u8 moved = 0;
     s16 *pos;
 
-    if (self->unk2958 == 0) {
+    if (self->scrollFrames == 0) {
         if (Input_IsLeftPressed(0) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            self->unk2954 -= 1;
-            if (self->unk2954 < 0) {
-                self->unk2954 = 3;
+            self->cursorOrder -= 1;
+            if (self->cursorOrder < 0) {
+                self->cursorOrder = 3;
             }
             moved = 1;
         } else if (Input_IsRightPressed(0) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            self->unk2954 += 1;
-            if (self->unk2954 >= 4) {
-                self->unk2954 = 0;
+            self->cursorOrder += 1;
+            if (self->cursorOrder >= 4) {
+                self->cursorOrder = 0;
             }
             moved = 1;
         }
         if (moved == 1) {
-            pos = Layout_GetPlace(cursorPlaces_3335B4[self->unk2954].layout, cursorPlaces_3335B4[self->unk2954].item);
+            pos = Layout_GetPlace(cursorPlaces_3335B4[self->cursorOrder].layout, cursorPlaces_3335B4[self->cursorOrder].item);
             StretchFrame_SetPos(self->stretchFrame, pos[0], pos[1]);
             return 1;
         }
@@ -928,28 +954,28 @@ void fn_1_3349F4(void *arg0, f32 farg0) {
 /* Changes between the ranking by home runs and the ranking by points. */
 s32 HomeRunRecordMenu_ChangeRankingOrder(u8 *arg0) {
     HomeRunRecordMenu *self = (HomeRunRecordMenu *)arg0;
-    switch (self->unk296C) {
+    switch (self->step) {
     case 0:
         HomeRunRecordMenu_StartRowsOut((Scene_3335B4 *)((u8 *)self), 0);
-        self->unk296C = 1;
+        self->step = 1;
         break;
     case 1:
         if (HomeRunRecordMenu_SlideRowsOut((Scene_3335B4 *)((u8 *)self), 0) != 0) {
-            self->unk296C = 2;
+            self->step = 2;
         }
         break;
     case 2:
         HomeRunRecordMenu_FillRanking((Scene_3335B4 *)((u8 *)self));
-        self->unk296C = 3;
+        self->step = 3;
         break;
     case 3:
         HomeRunRecordMenu_PrepareRows((Scene_3335B4 *)((u8 *)self), 0);
-        self->unk296C = 4;
+        self->step = 4;
         break;
     case 4:
         if (HomeRunRecordMenu_SlideRowsIn((Scene_3335B4 *)((u8 *)self), 0) != 0) {
-            self->unk294C = self->unk2950;
-            self->unk296C = 0;
+            self->order = self->nextOrder;
+            self->step = 0;
             return 1;
         }
         break;
@@ -960,28 +986,28 @@ s32 HomeRunRecordMenu_ChangeRankingOrder(u8 *arg0) {
 /* Changes from the ranking to the best of each club. */
 s32 HomeRunRecordMenu_ChangeToClubs(u8 *arg0) {
     HomeRunRecordMenu *self = (HomeRunRecordMenu *)arg0;
-    switch (self->unk296C) {
+    switch (self->step) {
     case 0:
         HomeRunRecordMenu_StartRowsOut((Scene_3335B4 *)((u8 *)self), 0);
-        self->unk296C = 1;
+        self->step = 1;
         break;
     case 1:
         if (HomeRunRecordMenu_SlideRowsOut((Scene_3335B4 *)((u8 *)self), 0) != 0) {
-            self->unk296C = 2;
+            self->step = 2;
         }
         break;
     case 2:
         HomeRunRecordMenu_FillClubs((Scene_3335B4 *)((u8 *)self));
-        self->unk296C = 3;
+        self->step = 3;
         break;
     case 3:
         HomeRunRecordMenu_PrepareRows((Scene_3335B4 *)((u8 *)self), 1);
-        self->unk296C = 4;
+        self->step = 4;
         break;
     case 4:
         if (HomeRunRecordMenu_SlideRowsIn((Scene_3335B4 *)((u8 *)self), 1) != 0) {
-            self->unk294C = self->unk2950;
-            self->unk296C = 0;
+            self->order = self->nextOrder;
+            self->step = 0;
             return 1;
         }
         break;
@@ -992,28 +1018,28 @@ s32 HomeRunRecordMenu_ChangeToClubs(u8 *arg0) {
 /* Changes from the best of each club to the ranking. */
 void *HomeRunRecordMenu_ChangeToRanking(u8 *arg0) {
     HomeRunRecordMenu *self = (HomeRunRecordMenu *)arg0;
-    switch (self->unk296C) {
+    switch (self->step) {
     case 0:
         HomeRunRecordMenu_StartRowsOut((Scene_3335B4 *)((u8 *)self), 1);
-        self->unk296C = 1;
+        self->step = 1;
         break;
     case 1:
         if (HomeRunRecordMenu_SlideRowsOut((Scene_3335B4 *)((u8 *)self), 1) != 0) {
-            self->unk296C = 2;
+            self->step = 2;
         }
         break;
     case 2:
         HomeRunRecordMenu_FillRanking((Scene_3335B4 *)((u8 *)self));
-        self->unk296C = 3;
+        self->step = 3;
         break;
     case 3:
         HomeRunRecordMenu_PrepareRows((Scene_3335B4 *)((u8 *)self), 0);
-        self->unk296C = 4;
+        self->step = 4;
         break;
     case 4:
         if (HomeRunRecordMenu_SlideRowsIn((Scene_3335B4 *)((u8 *)self), 0) != 0) {
-            self->unk294C = self->unk2950;
-            self->unk296C = 0;
+            self->order = self->nextOrder;
+            self->step = 0;
             return (void *)1;
         }
         break;
@@ -1024,28 +1050,28 @@ void *HomeRunRecordMenu_ChangeToRanking(u8 *arg0) {
 /* Changes the best of each club between home runs and points. */
 s32 HomeRunRecordMenu_ChangeClubOrder(u8 *arg0) {
     HomeRunRecordMenu *self = (HomeRunRecordMenu *)arg0;
-    switch (self->unk296C) {
+    switch (self->step) {
     case 0:
         HomeRunRecordMenu_StartRowsOut((Scene_3335B4 *)((u8 *)self), 1);
-        self->unk296C = 1;
+        self->step = 1;
         break;
     case 1:
         if (HomeRunRecordMenu_SlideRowsOut((Scene_3335B4 *)((u8 *)self), 1) != 0) {
-            self->unk296C = 2;
+            self->step = 2;
         }
         break;
     case 2:
         HomeRunRecordMenu_FillClubs((Scene_3335B4 *)((u8 *)self));
-        self->unk296C = 3;
+        self->step = 3;
         break;
     case 3:
         HomeRunRecordMenu_PrepareRows((Scene_3335B4 *)((u8 *)self), 1);
-        self->unk296C = 4;
+        self->step = 4;
         break;
     case 4:
         if (HomeRunRecordMenu_SlideRowsIn((Scene_3335B4 *)((u8 *)self), 1) != 0) {
-            self->unk294C = self->unk2950;
-            self->unk296C = 0;
+            self->order = self->nextOrder;
+            self->step = 0;
             return 1;
         }
         break;
@@ -1059,20 +1085,20 @@ extern "C" void HomeRunRecordMenu_PrepareRows(Scene_3335B4 *self, s32 list) {
     s32 count;
     s32 shown;
 
-    self->scroll = 0;
-    if (self->titleMoving) {
-        self->titleDelay = 2;
+    ((HomeRunRecordMenu *)self)->scroll = 0;
+    if (((HomeRunRecordMenu *)self)->titleMoving) {
+        ((HomeRunRecordMenu *)self)->titleDelay = 2;
         s16 *place = Layout_GetPlace(titlePlace_3335B4.layout, titlePlace_3335B4.item);
-        Pane_SetX(&self->title, place[0] + Layout_GetWidth());
+        Pane_SetX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj2A20, place[0] + Layout_GetWidth());
     }
     if (list == BATTERS_3342C4) {
-        count = self->batterCount;
+        count = ((HomeRunRecordMenu *)self)->batterCount;
         shown = count > 4 ? 4 : count;
-        Pane_SetX(&self->batterPane, Layout_GetWidth());
-        for (s32 i = 0; i < self->playerCount; i++) {
+        Pane_SetX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj2B30, Layout_GetWidth());
+        for (s32 i = 0; i < ((HomeRunRecordMenu *)self)->playerCount; i++) {
             self->playerRows[i].SetVisible(0);
         }
-        for (s32 i = 0; i < self->batterCount; i++) {
+        for (s32 i = 0; i < ((HomeRunRecordMenu *)self)->batterCount; i++) {
             if (i < shown) {
                 self->batterRows[i].SetVisible(1);
             } else {
@@ -1080,13 +1106,13 @@ extern "C" void HomeRunRecordMenu_PrepareRows(Scene_3335B4 *self, s32 list) {
             }
         }
     } else {
-        count = self->playerCount;
+        count = ((HomeRunRecordMenu *)self)->playerCount;
         shown = count > 7 ? 7 : count;
-        Pane_SetX(&self->playerPane, Layout_GetWidth());
-        for (s32 i = 0; i < self->batterCount; i++) {
+        Pane_SetX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj4E00, Layout_GetWidth());
+        for (s32 i = 0; i < ((HomeRunRecordMenu *)self)->batterCount; i++) {
             self->batterRows[i].SetVisible(0);
         }
-        for (s32 i = 0; i < self->playerCount; i++) {
+        for (s32 i = 0; i < ((HomeRunRecordMenu *)self)->playerCount; i++) {
             if (i < shown) {
                 self->playerRows[i].SetVisible(1);
             } else {
@@ -1111,7 +1137,7 @@ extern "C" void HomeRunRecordMenu_PrepareRows(Scene_3335B4 *self, s32 list) {
             Layout_GetPlace(playerRowPlaces_3335B4[0].layout, playerRowPlaces_3335B4[0].item);
             Pane_AddX(&self->playerRows[i], Layout_GetWidth());
         }
-        self->delays[i] = (i + 1) * 2;
+        ((HomeRunRecordMenu *)self)->unk2974[i] = (i + 1) * 2;
     }
 }
 #pragma fp_contract reset
@@ -1126,52 +1152,52 @@ extern "C" s32 HomeRunRecordMenu_SlideRowsIn(Scene_3335B4 *self, s32 list) {
     f32 x;
     f32 step = -Layout_GetWidth() / 10;
 
-    if (self->titleMoving) {
-        if (step + Pane_GetX(&self->title) > 0.0f) {
+    if (((HomeRunRecordMenu *)self)->titleMoving) {
+        if (step + Pane_GetX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj2A20) > 0.0f) {
             Pane_AddX(&self->title, step);
         } else {
             s16 *place = Layout_GetPlace(titlePlace_3335B4.layout, titlePlace_3335B4.item);
             Pane_SetX(&self->title, place[0]);
-            self->titleMoving = 0;
+            ((HomeRunRecordMenu *)self)->titleMoving = 0;
         }
-        if (self->titleDelay != 0) {
-            self->titleDelay--;
+        if (((HomeRunRecordMenu *)self)->titleDelay != 0) {
+            ((HomeRunRecordMenu *)self)->titleDelay--;
             return 0;
         }
     }
     if (list == BATTERS_3342C4) {
-        left = self->batterCount < 4 ? self->batterCount : 4;
-        if (self->batterCount > 4) {
+        left = ((HomeRunRecordMenu *)self)->batterCount < 4 ? ((HomeRunRecordMenu *)self)->batterCount : 4;
+        if (((HomeRunRecordMenu *)self)->batterCount > 4) {
             count = 4;
         } else {
-            count = self->batterCount;
+            count = ((HomeRunRecordMenu *)self)->batterCount;
         }
     } else {
-        left = self->playerCount < 7 ? self->playerCount : 7;
-        count = self->playerCount > 7 ? 7 : self->playerCount;
+        left = ((HomeRunRecordMenu *)self)->playerCount < 7 ? ((HomeRunRecordMenu *)self)->playerCount : 7;
+        count = ((HomeRunRecordMenu *)self)->playerCount > 7 ? 7 : ((HomeRunRecordMenu *)self)->playerCount;
     }
     if (list == BATTERS_3342C4) {
-        x = step + Pane_GetX(&self->batterPane);
+        x = step + Pane_GetX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj2B30);
     } else {
-        x = step + Pane_GetX(&self->playerPane);
+        x = step + Pane_GetX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj4E00);
     }
     paneDone = 0;
     if (x > 0.0f) {
         if (list == BATTERS_3342C4) {
-            Pane_AddX(&self->batterPane, step);
+            Pane_AddX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj2B30, step);
         } else {
-            Pane_AddX(&self->playerPane, step);
+            Pane_AddX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj4E00, step);
         }
     } else {
         paneDone = 1;
         if (list == BATTERS_3342C4) {
-            Pane_SetX(&self->batterPane, 0.0f);
+            Pane_SetX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj2B30, 0.0f);
         } else {
-            Pane_SetX(&self->playerPane, 0.0f);
+            Pane_SetX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj4E00, 0.0f);
         }
     }
     for (s32 i = 0; i < count; i++) {
-        if (self->delays[i] == 0) {
+        if (((HomeRunRecordMenu *)self)->unk2974[i] == 0) {
             if (list == BATTERS_3342C4) {
                 place = Layout_GetPlace(batterRowPlaces_3335B4[0].layout, batterRowPlaces_3335B4[0].item);
                 x = step + Pane_GetX(&self->batterRows[i]);
@@ -1194,7 +1220,7 @@ extern "C" s32 HomeRunRecordMenu_SlideRowsIn(Scene_3335B4 *self, s32 list) {
                 left--;
             }
         } else {
-            self->delays[i]--;
+            ((HomeRunRecordMenu *)self)->unk2974[i]--;
         }
     }
     if (paneDone) {
@@ -1208,25 +1234,25 @@ extern "C" s32 HomeRunRecordMenu_SlideRowsIn(Scene_3335B4 *self, s32 list) {
 extern "C" void HomeRunRecordMenu_StartRowsOut(Scene_3335B4 *self, s32 list) {
     s32 count;
 
-    if (self->titleMoving) {
-        self->titleDelay = 2;
+    if (((HomeRunRecordMenu *)self)->titleMoving) {
+        ((HomeRunRecordMenu *)self)->titleDelay = 2;
     }
     if (list == BATTERS_3342C4) {
-        if (self->batterCount > 4) {
+        if (((HomeRunRecordMenu *)self)->batterCount > 4) {
             count = 4;
         } else {
-            count = self->batterCount;
+            count = ((HomeRunRecordMenu *)self)->batterCount;
         }
     } else {
-        count = self->playerCount > 7 ? 7 : self->playerCount;
+        count = ((HomeRunRecordMenu *)self)->playerCount > 7 ? 7 : ((HomeRunRecordMenu *)self)->playerCount;
     }
-    if (self->leaving) {
+    if (((HomeRunRecordMenu *)self)->leaving) {
         for (s32 i = 0; i < count; i++) {
-            self->delays[i + (u32)self->scroll] = 0;
+            self->delays[i + (u32)((HomeRunRecordMenu *)self)->scroll] = 0;
         }
     } else {
         for (s32 i = 0; i < count; i++) {
-            self->delays[i + (u32)self->scroll] = (i + 1) * 2;
+            self->delays[i + (u32)((HomeRunRecordMenu *)self)->scroll] = (i + 1) * 2;
         }
     }
 }
@@ -1241,76 +1267,76 @@ extern "C" s32 HomeRunRecordMenu_SlideRowsOut(Scene_3335B4 *self, s32 list) {
     f32 x;
     f32 step = -Layout_GetWidth() / 10;
 
-    if (self->titleMoving) {
-        x = step + Pane_GetX(&self->title);
+    if (((HomeRunRecordMenu *)self)->titleMoving) {
+        x = step + Pane_GetX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj2A20);
         if (x > -Layout_GetWidth()) {
             Pane_AddX(&self->title, step);
         } else {
             s16 *place = Layout_GetPlace(titlePlace_3335B4.layout, titlePlace_3335B4.item);
             Pane_SetX(&self->title, place[0] - Layout_GetWidth());
-            self->titleMoving = 0;
+            ((HomeRunRecordMenu *)self)->titleMoving = 0;
         }
-        if (self->titleDelay != 0) {
-            self->titleDelay--;
+        if (((HomeRunRecordMenu *)self)->titleDelay != 0) {
+            ((HomeRunRecordMenu *)self)->titleDelay--;
             return 0;
         }
     }
     if (list == BATTERS_3342C4) {
-        left = self->batterCount < 4 ? self->batterCount : 4;
-        if (self->batterCount > 4) {
+        left = ((HomeRunRecordMenu *)self)->batterCount < 4 ? ((HomeRunRecordMenu *)self)->batterCount : 4;
+        if (((HomeRunRecordMenu *)self)->batterCount > 4) {
             count = 4;
         } else {
-            count = self->batterCount;
+            count = ((HomeRunRecordMenu *)self)->batterCount;
         }
     } else {
-        left = self->playerCount < 7 ? self->playerCount : 7;
-        count = self->playerCount > 7 ? 7 : self->playerCount;
+        left = ((HomeRunRecordMenu *)self)->playerCount < 7 ? ((HomeRunRecordMenu *)self)->playerCount : 7;
+        count = ((HomeRunRecordMenu *)self)->playerCount > 7 ? 7 : ((HomeRunRecordMenu *)self)->playerCount;
     }
     if (list == BATTERS_3342C4) {
-        x = step + Pane_GetX(&self->batterPane);
+        x = step + Pane_GetX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj2B30);
     } else {
-        x = step + Pane_GetX(&self->playerPane);
+        x = step + Pane_GetX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj4E00);
     }
     paneDone = 0;
     if (x > -Layout_GetWidth()) {
         if (list == BATTERS_3342C4) {
-            Pane_AddX(&self->batterPane, step);
+            Pane_AddX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj2B30, step);
         } else {
-            Pane_AddX(&self->playerPane, step);
+            Pane_AddX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj4E00, step);
         }
     } else {
         paneDone = 1;
         if (list == BATTERS_3342C4) {
-            Pane_SetX(&self->batterPane, -Layout_GetWidth());
+            Pane_SetX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj2B30, -Layout_GetWidth());
         } else {
-            Pane_SetX(&self->playerPane, -Layout_GetWidth());
+            Pane_SetX((Widget_3335B4 *)((HomeRunRecordMenu *)self)->obj4E00, -Layout_GetWidth());
         }
     }
     for (s32 i = 0; i < count; i++) {
-        if (self->delays[i + self->scroll] == 0) {
+        if (((HomeRunRecordMenu *)self)->unk2974[i + ((HomeRunRecordMenu *)self)->scroll] == 0) {
             if (list == BATTERS_3342C4) {
                 place = Layout_GetPlace(batterRowPlaces_3335B4[0].layout, batterRowPlaces_3335B4[0].item);
-                x = step + Pane_GetX(&self->batterRows[i + self->scroll]);
+                x = step + Pane_GetX(&self->batterRows[i + ((HomeRunRecordMenu *)self)->scroll]);
             } else {
                 place = Layout_GetPlace(playerRowPlaces_3335B4[0].layout, playerRowPlaces_3335B4[0].item);
-                x = step + Pane_GetX(&self->playerRows[i + self->scroll]);
+                x = step + Pane_GetX(&self->playerRows[i + ((HomeRunRecordMenu *)self)->scroll]);
             }
             if (x > place[0] - Layout_GetWidth()) {
                 if (list == BATTERS_3342C4) {
-                    Pane_AddX(&self->batterRows[i + self->scroll], step);
+                    Pane_AddX(&self->batterRows[i + ((HomeRunRecordMenu *)self)->scroll], step);
                 } else {
-                    Pane_AddX(&self->playerRows[i + self->scroll], step);
+                    Pane_AddX(&self->playerRows[i + ((HomeRunRecordMenu *)self)->scroll], step);
                 }
             } else {
                 if (list == BATTERS_3342C4) {
-                    Pane_SetX(&self->batterRows[i + self->scroll], place[0] - Layout_GetWidth());
+                    Pane_SetX(&self->batterRows[i + ((HomeRunRecordMenu *)self)->scroll], place[0] - Layout_GetWidth());
                 } else {
-                    Pane_SetX(&self->playerRows[i + self->scroll], place[0] - Layout_GetWidth());
+                    Pane_SetX(&self->playerRows[i + ((HomeRunRecordMenu *)self)->scroll], place[0] - Layout_GetWidth());
                 }
                 left--;
             }
         } else {
-            self->delays[i + self->scroll]--;
+            ((HomeRunRecordMenu *)self)->unk2974[i + ((HomeRunRecordMenu *)self)->scroll]--;
         }
     }
     if (paneDone) {
@@ -1356,16 +1382,16 @@ extern "C" s32 HomeRunRecordMenu_CountRows(Scene_3335B4 *self) {
 extern "C" void HomeRunRecordMenu_FillRanking(Scene_3335B4 *self) {
     s32 visible;
     Layout_GetPlace(batterRowPlaces_3335B4[0].layout, batterRowPlaces_3335B4[0].item);
-    if (self->cursorOrder == 0) {
-        if (self->order == 0) {
+    if (((HomeRunRecordMenu *)self)->cursorOrder == 0) {
+        if (((HomeRunRecordMenu *)self)->order == 0) {
             return;
         }
-        for (s32 i = 0; i < self->batterCount; i++) {
+        for (s32 i = 0; i < ((HomeRunRecordMenu *)self)->batterCount; i++) {
             if (HomeRunMode_GetRankingEntry(i)->number < 100) {
-                Pane_SetX(self->batterNumbers[i], self->batterNumberX);
+                Pane_SetX(self->batterNumbers[i], ((HomeRunRecordMenu *)self)->batterNumberX);
                 NumberText_SetSpacing(self->batterNumbers[i], 0);
             } else {
-                Pane_SetX(self->batterNumbers[i], self->batterNumberX + 4);
+                Pane_SetX(self->batterNumbers[i], ((HomeRunRecordMenu *)self)->batterNumberX + 4);
                 NumberText_SetSpacing(self->batterNumbers[i], -2);
             }
             s32 j;
@@ -1394,15 +1420,15 @@ extern "C" void HomeRunRecordMenu_FillRanking(Scene_3335B4 *self) {
             Picture_SetAutoPos(&self->batterTeams[i], visible);
         }
     } else {
-        if (self->order == 1) {
+        if (((HomeRunRecordMenu *)self)->order == 1) {
             return;
         }
-        for (s32 i = 0; i < self->batterCount; i++) {
+        for (s32 i = 0; i < ((HomeRunRecordMenu *)self)->batterCount; i++) {
             if (HomeRunMode_GetPointsRow(0)[i].number < 100) {
-                Pane_SetX(self->batterNumbers[i], self->batterNumberX);
+                Pane_SetX(self->batterNumbers[i], ((HomeRunRecordMenu *)self)->batterNumberX);
                 NumberText_SetSpacing(self->batterNumbers[i], 0);
             } else {
-                Pane_SetX(self->batterNumbers[i], self->batterNumberX + 4);
+                Pane_SetX(self->batterNumbers[i], ((HomeRunRecordMenu *)self)->batterNumberX + 4);
                 NumberText_SetSpacing(self->batterNumbers[i], -2);
             }
             s32 j;
@@ -1462,7 +1488,7 @@ extern "C" void HomeRunRecordMenu_FillClubs(Scene_3335B4 *self) {
         highest = 0;
         for (j = 0; j < 37; j++) {
             if (HomeRunMode_GetClubRow(0)[j].used && !placed[j]) {
-                switch (self->cursorOrder) {
+                switch (((HomeRunRecordMenu *)self)->cursorOrder) {
                 case 2:
                     value = HomeRunMode_GetClubRow(0)[j].number;
                     break;
@@ -1476,7 +1502,7 @@ extern "C" void HomeRunRecordMenu_FillClubs(Scene_3335B4 *self) {
                 }
             }
         }
-        switch (self->cursorOrder) {
+        switch (((HomeRunRecordMenu *)self)->cursorOrder) {
         case 2:
             player = &HomeRunMode_GetClubRow(0)[best];
             break;
@@ -1484,19 +1510,19 @@ extern "C" void HomeRunRecordMenu_FillClubs(Scene_3335B4 *self) {
             player = &HomeRunMode_GetClubPointsRow(0)[best];
             break;
         }
-        NumberText_SetValue(self->playerNumbers[i], player->number, 1, 0);
+        NumberText_SetValue(((Widget_3335B4 *)((HomeRunRecordMenu *)self)->unk9A28[i]), player->number, 1, 0);
         if (player->number < 100) {
-            Pane_SetX(self->playerNumbers[i], self->playerNumberX);
-            NumberText_SetSpacing(self->playerNumbers[i], 0);
+            Pane_SetX(((Widget_3335B4 *)((HomeRunRecordMenu *)self)->unk9A28[i]), ((HomeRunRecordMenu *)self)->playerNumberX);
+            NumberText_SetSpacing(((Widget_3335B4 *)((HomeRunRecordMenu *)self)->unk9A28[i]), 0);
         } else {
-            Pane_SetX(self->playerNumbers[i], self->playerNumberX + 4);
-            NumberText_SetSpacing(self->playerNumbers[i], -2);
+            Pane_SetX(((Widget_3335B4 *)((HomeRunRecordMenu *)self)->unk9A28[i]), ((HomeRunRecordMenu *)self)->playerNumberX + 4);
+            NumberText_SetSpacing(((Widget_3335B4 *)((HomeRunRecordMenu *)self)->unk9A28[i]), -2);
         }
-        NumberText_SetValue(self->playerScores[i], player->score, 1, 0);
-        PlayerPlate_SetName(self->playerNames[i], player->name);
-        PlayerPlate_SetForm(self->playerNames[i], player->nameColor);
-        PlayerPlate_SetBack(self->playerNames[i], player->nameStyle);
-        ((Icon_3335B4 *)self->playerIcons[i])->SetPosition(player->position);
+        NumberText_SetValue(((Widget_3335B4 *)((HomeRunRecordMenu *)self)->unk9ABC[i]), player->score, 1, 0);
+        PlayerPlate_SetName(((Widget_3335B4 *)((HomeRunRecordMenu *)self)->unk9900[i]), player->name);
+        PlayerPlate_SetForm(((Widget_3335B4 *)((HomeRunRecordMenu *)self)->unk9900[i]), player->nameColor);
+        PlayerPlate_SetBack(((Widget_3335B4 *)((HomeRunRecordMenu *)self)->unk9900[i]), player->nameStyle);
+        ((Icon_3335B4 *)(Widget_3335B4 *)((HomeRunRecordMenu *)self)->unk9994[i])->SetPosition(player->position);
         /* the game asks and hides the icon of the other list here */
         visible = Picture_IsAutoPos(&self->batterTeams[i]);
         Picture_SetAutoPos(&self->batterTeams[i], 0);
@@ -1505,7 +1531,7 @@ extern "C" void HomeRunRecordMenu_FillClubs(Scene_3335B4 *self) {
         s16 *place = Layout_GetPlace(playerTeamPlace_3335B4.layout, playerTeamPlace_3335B4.item);
         Pane_SetPosXY(&self->playerTeams[i], place[0], place[1]);
         placed[best] = 1;
-        switch (self->nextOrder) {
+        switch (((HomeRunRecordMenu *)self)->nextOrder) {
         case 2:
             if (player->team == HomeRunMode_GetPlayerData()[4]) {
                 HomeRunRecordMenu_MarkOwnRow(self, i);
@@ -1783,31 +1809,31 @@ extern "C" void HomeRunRecordMenu_MarkOwnRow(Scene_3335B4 *self, u8 row) {
         Picture_SetAutoPos(&self->marks[i], 0);
         self->marks[i].SetVisible(0);
     }
-    switch (self->nextOrder) {
+    switch (((HomeRunRecordMenu *)self)->nextOrder) {
     case 0:
         if (HomeRunMode_GetPlayerData()[1] != 0xFF) {
-            Picture_SetAutoPos(&self->marks[0], 1);
+            Picture_SetAutoPos((Widget_3335B4 *)((HomeRunRecordMenu *)self)->marks[0], 1);
             Screen_MoveNode(&self->marks[0], &self->batterRows[HomeRunMode_GetPlayerData()[1]], 0);
             self->marks[0].SetVisible(1);
         }
         break;
     case 1:
         if (HomeRunMode_GetPlayerData()[2] != 0xFF) {
-            Picture_SetAutoPos(&self->marks[0], 1);
+            Picture_SetAutoPos((Widget_3335B4 *)((HomeRunRecordMenu *)self)->marks[0], 1);
             Screen_MoveNode(&self->marks[0], &self->batterRows[HomeRunMode_GetPlayerData()[2]], 0);
             self->marks[0].SetVisible(1);
         }
         break;
     case 2:
         if (HomeRunMode_GetPlayerData()[4] != 0xFF) {
-            Screen_MoveNode(&self->marks[1], &self->playerRows[row], 0);
+            Screen_MoveNode((Widget_3335B4 *)((HomeRunRecordMenu *)self)->marks[1], &self->playerRows[row], 0);
             Picture_SetAutoPos(&self->marks[1], 1);
             self->marks[1].SetVisible(1);
         }
         break;
     case 3:
         if (HomeRunMode_GetPlayerData()[5] != 0xFF) {
-            Screen_MoveNode(&self->marks[1], &self->playerRows[row], 0);
+            Screen_MoveNode((Widget_3335B4 *)((HomeRunRecordMenu *)self)->marks[1], &self->playerRows[row], 0);
             Picture_SetAutoPos(&self->marks[1], 1);
             self->marks[1].SetVisible(1);
         }

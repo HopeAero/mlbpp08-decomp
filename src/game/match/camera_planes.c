@@ -12,14 +12,17 @@
 #include "engine/math/math.h"
 #include "game/stadium/collision_geometry.h"
 #include "game/stadium/ballpark.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/celebration_data.h"
+#include "engine/gfx/types.h"
 typedef struct V4_7556B4 { f32 x, y, z, w; } V4_7556B4;
 
 #pragma cplusplus on
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     return a && b;
 }
 
@@ -70,7 +73,7 @@ static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 #pragma dont_inline reset
 
-static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
+static inline u8 Get3756D(void) { return ((AtBatState *)gAtBat[0])->timer; }
 
 #pragma dont_inline on
 
@@ -357,9 +360,9 @@ void Camera_CalcViewCorners(void *self_) {
     f32 e;
     f32 r;
     V7557E8 v[8];
-    t = tan(self->c->fov / 2.0f);
-    w = self->c->w;
-    h = self->c->h;
+    t = tan(((C7557E8 *)((Camera *)self)->vtable)->fov / 2.0f);
+    w = ((C7557E8 *)((Camera *)self)->vtable)->w;
+    h = ((C7557E8 *)((Camera *)self)->vtable)->h;
     d = 0.65f * (1.0f / t);
     s.x = 1.0f; s.y = 0.7f; s.z = 0.0f; s.w = 1.0f;
     a = w / d;
@@ -384,11 +387,11 @@ void Camera_CalcViewCorners(void *self_) {
         self->a[i].z = v[i].z;
         self->a[i].w = v[i].w;
         self->b[i].x = self->a[i].x;
-        self->b[i].y = self->a[i].y;
-        self->b[i].z = self->a[i].z;
-        self->b[i].w = self->a[i].w;
+        ((Camera *)self)->projection[i][0] = self->a[i].y;
+        ((Camera *)self)->projection[i][1] = self->a[i].z;
+        ((Camera *)self)->projection[i][2] = self->a[i].w;
     }
-    self->dist = d;
+    ((Camera *)self)->view[1][3] = d;
 }
 
 extern void Vec_Subtract(void *, void *, void *);
@@ -403,18 +406,18 @@ void fn_1_755A7C(void *arg0) {
     M755A7C m;
     s32 i;
 
-    Vec_Subtract(&d, self->cam + 0x60, self->cam + 0x40);
+    Vec_Subtract(&d, (u8 *)((Camera *)self)->vtable + 0x60, (u8 *)((Camera *)self)->vtable + 0x40);
     ((void (*)(void *))Camera_CalcViewCorners)(self);
     Mtx_MakeFromDir(&m, d.x, d.y, d.z);
-    Mtx_Translate(&m, self->cam + 0x40);
+    Mtx_Translate(&m, (u8 *)((Camera *)self)->vtable + 0x40);
     for (i = 0; i < 8; i++) {
         Mtx_MultVec(&self->pt[i], &m, &self->src[i]);
     }
-    if (self->flag5 != 0) {
-        self->plane[1].x = 0.0f;
-        self->plane[1].y = 1.0f;
-        self->plane[1].z = 0.0f;
-        self->plane[1].w = 0.0f;
+    if (((Camera *)self)->unk4[1] != 0) {
+        ((Camera *)self)->matrix114[0][3] = 0.0f;
+        ((Camera *)self)->matrix114[1][0] = 1.0f;
+        ((Camera *)self)->matrix114[1][1] = 0.0f;
+        ((Camera *)self)->matrix114[1][2] = 0.0f;
         a.x = 0.0f;
         a.y = 1.0f;
         a.z = 0.0f;
@@ -436,10 +439,10 @@ void fn_1_755A7C(void *arg0) {
     Plane_MakeFromPoints(&self->plane[2], &self->pt[3], &self->pt[2], &self->pt[7]);
     Plane_MakeFromPoints(&self->plane[4], &self->pt[0], &self->pt[3], &self->pt[4]);
     Plane_MakeFromPoints(&self->plane[5], &self->pt[1], &self->pt[5], &self->pt[2]);
-    Camera_GetProjection(self->cam, (u8 *)self + 0x1A4);
-    Camera_GetViewport(self->cam, (u8 *)self + 0x1C0);
-    self->flag4 = 0;
-    *(u8 **)((u8 *)self + 0x1D8) = self->cam + 0x154;
+    Camera_GetProjection(((u8 *)((Camera *)self)->vtable), (u8 *)((Camera *)self)->matrix184[2]);
+    Camera_GetViewport(((u8 *)((Camera *)self)->vtable), (u8 *)&((Camera *)self)->scissor.w);
+    ((Camera *)self)->unk4[0] = 0;
+    *(u8 **)&((Camera *)self)->fov = (u8 *)((Camera *)self)->vtable + 0x154;
 }
 #pragma ppc_iro_level reset
 

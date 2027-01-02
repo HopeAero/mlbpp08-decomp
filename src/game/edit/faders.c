@@ -1,5 +1,6 @@
 /* FaderNotes, Fader and FaderList. Code from 0x143C8 to 0x159D0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -859,9 +860,9 @@ void *AnimPicture_Destroy(void *arg0, s32 arg1) {
 void AnimPicture_Start(s32 arg0, void *arg1) {
     intptr_t PictureAnim_New(void *);
     Screen_AttachNode((void *)((s32)((AnimPicture *)arg0)->objE0), (void *)arg0);
-    Pane_SetRoot((void *)(arg0 + 0xE0), 0);
+    Pane_SetRoot((void *)(arg0 + OFFSET_OF(AnimPicture, objE0)), 0);
     ((AnimPicture *)arg0)->unk1E0 = PictureAnim_New(arg1);
-    PictureAnim_SetPicture((void *)(((AnimPicture *)arg0)->unk1E0), (void *)(arg0 + 0xE0));
+    PictureAnim_SetPicture((void *)(((AnimPicture *)arg0)->unk1E0), (void *)(arg0 + OFFSET_OF(AnimPicture, objE0)));
     PictureAnim_SetLoop((void *)(((AnimPicture *)arg0)->unk1E0), 1);
     PictureAnim_SetPlaying((void *)(((AnimPicture *)arg0)->unk1E0), 1);
 }

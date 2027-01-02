@@ -8,6 +8,8 @@
 #include "game/anim/anim.h"
 #include "game/model/model.h"
 #include "game/sound/commentary_queue.h"
+#include "game/anim/uniform_painter_data.h"
+#include "game/model/model_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -668,7 +670,7 @@ void UmpireAnim_Update(Unk144ABC *arg0) {
 void UmpireAnim_SetModel(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg0, void **, 0xC) = arg1;
     M2C_FIELD(arg0, void **, 0x10) = arg2;
-    Anim_SetMoverControl(arg0, (s32)((u8 *)arg1 + 0x250));
+    Anim_SetMoverControl(arg0, (s32)((u8 *)&((Model *)arg1)->anim));
 }
 /* First step of the umpire's gestures: goes straight to the next one. */
 void UmpireAnim_StepBegin(Fn144BE8S *p) {
@@ -1492,10 +1494,10 @@ void *UniformPainter_Create(void *arg0) {
     extern void *PaletteCopy_Destroy(void *, s32);
     s32 i;
     u8 *p = (u8 *)arg0;
-    *(s32 *)(p + 4) = 0;
-    __construct_array(p + 0xB08, PaletteCopy_Init, PaletteCopy_Destroy, 0x28, 0x40);
-    __construct_array(p + 0x1508, PaletteCopy_Init, PaletteCopy_Destroy, 0x28, 0x40);
-    __construct_array(p + 0x1F08, PaletteCopy_Init, PaletteCopy_Destroy, 0x28, 0x40);
+    *(s32 *)&((UniformPainter *)p)->unk4 = 0;
+    __construct_array(((UniformPainter *)p)->objB08, PaletteCopy_Init, PaletteCopy_Destroy, 0x28, 0x40);
+    __construct_array(((UniformPainter *)p)->obj1508, PaletteCopy_Init, PaletteCopy_Destroy, 0x28, 0x40);
+    __construct_array(((UniformPainter *)p)->obj1F08, PaletteCopy_Init, PaletteCopy_Destroy, 0x28, 0x40);
     gUniformPainter[0] = arg0;
     for (i = 0; i < 0x10; i++) {
         s32 *a = (s32 *)(p + i * 0x10);
@@ -1520,9 +1522,9 @@ void *UniformPainter_Destroy(void *arg0, s32 arg1) {
     extern void *PaletteCopy_Destroy(void *, s32);
     if (arg0 != 0) {
         gUniformPainter[0] = 0;
-        __destroy_arr((u8 *)arg0 + 0x1F08, PaletteCopy_Destroy, 0x28, 0x40);
-        __destroy_arr((u8 *)arg0 + 0x1508, PaletteCopy_Destroy, 0x28, 0x40);
-        __destroy_arr((u8 *)arg0 + 0xB08, PaletteCopy_Destroy, 0x28, 0x40);
+        __destroy_arr(((UniformPainter *)arg0)->obj1F08, PaletteCopy_Destroy, 0x28, 0x40);
+        __destroy_arr(((UniformPainter *)arg0)->obj1508, PaletteCopy_Destroy, 0x28, 0x40);
+        __destroy_arr(((UniformPainter *)arg0)->objB08, PaletteCopy_Destroy, 0x28, 0x40);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1531,9 +1533,9 @@ void *UniformPainter_Destroy(void *arg0, s32 arg1) {
 /* Prepares the painter of uniforms for 2, 32 or 64 uniforms. */
 s32 UniformPainter_Load(u8 *obj, s32 kind) {
     s32 i;
-    *(s32 *)obj = kind;
-    *(void **)(obj + 4) = ((void *(*)(s32, s32))FileData_GetAddress)(FILE_PWM_arrange_color, 0x40000020);
-    switch (*(s32 *)obj) {
+    ((UniformPainter *)obj)->unk0 = kind;
+    ((UniformPainter *)obj)->unk4 = ((void *(*)(s32, s32))FileData_GetAddress)(FILE_PWM_arrange_color, 0x40000020);
+    switch (((UniformPainter *)obj)->unk0) {
     case 1:
         for (i = 0; i < 2; i++) {
             PaletteCopy_Load(obj + 0xB08 + i * 0x28, FileData_LoadPalette(FILE_PWM_arrange_uniform, 0x40000220));
@@ -1563,7 +1565,7 @@ s32 UniformPainter_Load(u8 *obj, s32 kind) {
 void UniformPainter_PaintBody();
 /* Sets the letter of the cap of one uniform. */
 void UniformPainter_SetInitial(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + arg1 * 4 + 0x8) = arg2;
+    ((UniformPainter *)arg0)->unk8[arg1] = arg2;
 }
 
 /* Paints the colours of one uniform from its choices. */
@@ -1575,52 +1577,52 @@ void UniformPainter_Paint(void *arg0, s32 arg1) {
 
 /* Chooses the colour of the cap of a made-up uniform. */
 void UniformPainter_SetCap(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + arg1 * 4 + 0x108) = arg2;
+    ((UniformPainter *)arg0)->unk108[arg1] = arg2;
 }
 
 /* Chooses the colour of the brim of the cap of a made-up uniform. */
 void UniformPainter_SetBrim(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + arg1 * 4 + 0x208) = arg2;
+    ((UniformPainter *)arg0)->unk208[arg1] = arg2;
 }
 
 /* Chooses the colour of the letter on the cap and the chest of a made-up uniform. */
 void UniformPainter_SetLetterColor(void *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)((u8 *)arg0 + arg1 * 4 + 0x308) = arg2;
+    ((UniformPainter *)arg0)->unk308[arg1] = arg2;
 }
 
 /* Chooses the colour of the sleeves of a made-up uniform. */
 void UniformPainter_SetSleeves(void *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)((u8 *)arg0 + arg1 * 4 + 0x408) = arg2;
+    ((UniformPainter *)arg0)->unk408[arg1] = arg2;
 }
 
 /* Chooses the colour of the shirt of a made-up uniform. */
 void UniformPainter_SetUpper(void *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)((u8 *)arg0 + arg1 * 4 + 0x508) = arg2;
+    ((UniformPainter *)arg0)->unk508[arg1] = arg2;
 }
 
 /* Chooses the colour of the trousers of a made-up uniform. */
 void UniformPainter_SetLower(void *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)((u8 *)arg0 + arg1 * 4 + 0x608) = arg2;
+    ((UniformPainter *)arg0)->unk608[arg1] = arg2;
 }
 
 /* Chooses the colour of the number of a made-up uniform. */
 void UniformPainter_SetNumberColor(void *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)((u8 *)arg0 + arg1 * 4 + 0x708) = arg2;
+    ((UniformPainter *)arg0)->unk708[arg1] = arg2;
 }
 
 /* Chooses the colour of the outline of the number of a made-up uniform. */
 void UniformPainter_SetNumberOutline(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + arg1 * 4 + 0x808) = arg2;
+    ((UniformPainter *)arg0)->unk808[arg1] = arg2;
 }
 
 /* Chooses the colour of the lines of a made-up uniform. */
 void UniformPainter_SetLineColor(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + arg1 * 4 + 0x908) = arg2;
+    ((UniformPainter *)arg0)->unk908[arg1] = arg2;
 }
 
 /* Chooses the kind of lines of a made-up uniform: none, piping or stripes. */
 void UniformPainter_SetLineType(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + arg1 * 4 + 0xA08) = arg2;
+    ((UniformPainter *)arg0)->unkA08[arg1] = arg2;
 }
 #pragma use_lmw_stmw on
 typedef struct S1485E8 { s32 x0, x4; void *x8, *xC, *x10, *x14, *x18, *x1C, *x20; s32 x24; void *x28; s32 x2C; void *x30; s32 x34; void *x38; s32 x3C, x40; } S1485E8;
@@ -1666,7 +1668,16 @@ Rgba8 UniformPainter_GetDarkTone(UnkPal *p, s32 i);
 #define SET(i, c) ((void (*)(void *, s32, void *))PaletteCopy_SetColor)(obj, i, &(c))
 #define GRAD(s, e) for (k = (s) + 1; k < (e); k++) { Rgba8 t = ((Rgba8 (*)(void *, C4, s32, C4, s32, s32))Math_BlendColor)(self, hi.w, s, lo.w, e, k); SET(k, t); }
 #define ID(off) (((s32 *)(self + (off)))[idx])
-typedef struct { u8 pad[0xB08]; u8 o[4][0x28]; } Objs1487;
+typedef struct { u8 pad0[0x4];
+    /* 004 */ void *colors;
+    u8 pad8[0x100];
+    /* 108 */ s32 unk108[64];
+    /* 208 */ s32 unk208[128];
+    /* 408 */ s32 unk408[64];
+    /* 508 */ s32 unk508[64];
+    /* 608 */ s32 unk608[192];
+    /* 908 */ s32 unk908[64];
+    /* A08 */ s32 unkA08[64]; u8 o[4][0x28]; } Objs1487;
 static inline void get1487D0(void *obj, Rgba8 *out) {
     Rgba8 g = ((Rgba8 (*)(void *, s32))PaletteCopy_GetColor)(obj, 0x71);
     Math_CopyColor(out, &g);
@@ -1683,22 +1694,22 @@ void UniformPainter_PaintBody(u8 *self, s32 idx) {
     Rgba8 a5, c5, a9, a6, c6, a4, b4, c4, a1, b1, c1, a2, b2, c2;
     Rgba8 b5, b9, c9, b6;
     union { Rgba8 c; C4 w; } hi, lo;
-        a5 = UniformPainter_GetLightTone((UnkPal *)self, ID(0x508));
-    b5 = UniformPainter_GetMiddleTone((UnkPal *)self, ID(0x508));
-    c5 = UniformPainter_GetDarkTone((UnkPal *)self, ID(0x508));
-    a9 = UniformPainter_GetLightTone((UnkPal *)self, ID(0x908));
-    b9 = UniformPainter_GetMiddleTone((UnkPal *)self, ID(0x908));
-    c9 = UniformPainter_GetDarkTone((UnkPal *)self, ID(0x908));
-    a6 = UniformPainter_GetLightTone((UnkPal *)self, ID(0x608));
-    b6 = UniformPainter_GetMiddleTone((UnkPal *)self, ID(0x608));
-    c6 = UniformPainter_GetDarkTone((UnkPal *)self, ID(0x608));
-    a4 = UniformPainter_GetLightTone((UnkPal *)self, ID(0x408));
-    b4 = UniformPainter_GetMiddleTone((UnkPal *)self, ID(0x408));
-    c4 = UniformPainter_GetDarkTone((UnkPal *)self, ID(0x408));
-    a1 = UniformPainter_GetLightTone((UnkPal *)self, ID(0x108));
-    b1 = UniformPainter_GetMiddleTone((UnkPal *)self, ID(0x108));
-    c1 = UniformPainter_GetDarkTone((UnkPal *)self, ID(0x108));
-    a2 = UniformPainter_GetLightTone((UnkPal *)self, ID(0x208));
+        a5 = UniformPainter_GetLightTone((UnkPal *)self, ((UniformPainter *)self)->unk508[idx]);
+    b5 = UniformPainter_GetMiddleTone((UnkPal *)self, ((UniformPainter *)self)->unk508[idx]);
+    c5 = UniformPainter_GetDarkTone((UnkPal *)self, ((UniformPainter *)self)->unk508[idx]);
+    a9 = UniformPainter_GetLightTone((UnkPal *)self, ((UniformPainter *)self)->unk908[idx]);
+    b9 = UniformPainter_GetMiddleTone((UnkPal *)self, ((UniformPainter *)self)->unk908[idx]);
+    c9 = UniformPainter_GetDarkTone((UnkPal *)self, ((UniformPainter *)self)->unk908[idx]);
+    a6 = UniformPainter_GetLightTone((UnkPal *)self, ((UniformPainter *)self)->unk608[idx]);
+    b6 = UniformPainter_GetMiddleTone((UnkPal *)self, ((UniformPainter *)self)->unk608[idx]);
+    c6 = UniformPainter_GetDarkTone((UnkPal *)self, ((UniformPainter *)self)->unk608[idx]);
+    a4 = UniformPainter_GetLightTone((UnkPal *)self, ((UniformPainter *)self)->unk408[idx]);
+    b4 = UniformPainter_GetMiddleTone((UnkPal *)self, ((UniformPainter *)self)->unk408[idx]);
+    c4 = UniformPainter_GetDarkTone((UnkPal *)self, ((UniformPainter *)self)->unk408[idx]);
+    a1 = UniformPainter_GetLightTone((UnkPal *)self, ((UniformPainter *)self)->unk108[idx]);
+    b1 = UniformPainter_GetMiddleTone((UnkPal *)self, ((UniformPainter *)self)->unk108[idx]);
+    c1 = UniformPainter_GetDarkTone((UnkPal *)self, ((UniformPainter *)self)->unk108[idx]);
+    a2 = UniformPainter_GetLightTone((UnkPal *)self, ((UniformPainter *)self)->unk208[idx]);
     b2 = UniformPainter_GetMiddleTone((UnkPal *)self, ID(0x208));
     c2 = UniformPainter_GetDarkTone((UnkPal *)self, ID(0x208));
     switch (ID(0xA08)) {

@@ -33,7 +33,7 @@
 
 /* Season Leaders Menu: 0x4840 bytes. */
 typedef struct SeasonLeadersMenu {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0x60];
     /* 0064 */ u8 obj64[0x2B34];
     /* 2B98 */ u8 obj2B98[0x18];
@@ -236,7 +236,7 @@ void *SeasonLeadersMenu_Create(void *arg0) {
     extern void *lbl_1_data_148378[];
     s32 *p = (s32 *)arg0;
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_148378);
+    ((SeasonLeadersMenu *)arg0)->vtable = ((u8 *)lbl_1_data_148378);
     Math_ClearVec4(((SeasonLeadersMenu *)arg0)->obj2BB0);
     p[0x2BD0 / 4] = 0;
     p[0x2BD4 / 4] = -1;
@@ -286,7 +286,7 @@ extern "C" void SeasonLeadersMenu_Release(u8 *self) {
     D55E7F4 *p;
     s32 i;
     fn_1_E4D1C(self);
-#define D(off) p = *(D55E7F4 **)(self + off); if (p != 0) { delete p; *(D55E7F4 **)(self + off) = 0; }
+#define D(off) p = *(D55E7F4 * *)((u8 *)&((SeasonLeadersMenu *)self)->vtable + off); if (p != 0) { delete p; *(D55E7F4 * *)((u8 *)&((SeasonLeadersMenu *)self)->vtable + off) = 0; }
     for (i = 0; i < 8; i++) {
         D(i * 4 + 0x2be8)
         D(i * 8 + 0x2c08)

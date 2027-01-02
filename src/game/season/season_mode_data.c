@@ -1,5 +1,11 @@
 /* SeasonCalendar, DayWork and SeasonModeData. Code from 0x63E528 to 0x63FD30 of ovl_main. */
 #include "common.h"
+#include "game/season/l62_ad5_c_data.h"
+#include "game/season/set_level_data.h"
+#include "game/season/find_slot_data.h"
+#include "game/season/renewal_player_list_data.h"
+#include "game/season/l612_a14_data.h"
+#include "game/roster/player_stats.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -230,9 +236,9 @@ extern s32 Season_GetYearIndex(void);
 extern void TeamIdList_Add(void*, void*);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
-    *(void **)p = lbl_1_data_155190;
-    *(s32 *)((u8 *)p + 0xDC) = 0;
-    *(s32 *)((u8 *)p + 0xE0) = 0;
+    ((L612A14 *)p)->vtable = lbl_1_data_155190;
+    ((L612A14 *)p)->unkDC = 0;
+    ((L612A14 *)p)->unkE0 = 0;
     return p;
 }
 extern u8 *fn_1_5D98F4(void *);
@@ -321,7 +327,7 @@ static inline u32 get60FB_rec2C(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x2C / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saveChances;
 }
 
 static inline u32 get60FB_rec28(s32 arg0) {
@@ -329,7 +335,7 @@ static inline u32 get60FB_rec28(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x28 / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saves;
 }
 
 #pragma dont_inline on
@@ -467,14 +473,14 @@ void BracketLine_SetLastStretch(void *, s32);
 static inline s32 FindSlot_612178(u8 *self, s32 chara) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (BracketLine_IsTeam(*(void **)(self + i * 4 + 0x38), chara) != 0) {
+        if (BracketLine_IsTeam(((FindSlot *)self)->unk38[i], chara) != 0) {
             return i;
         }
     }
     return 0;
 }
 static inline void SetLevel_612178(u8 *self, s32 chara, s32 level) {
-    BracketLine_SetLastStretch(*(void **)(self + FindSlot_612178(self, chara) * 4 + 0x38), level);
+    BracketLine_SetLastStretch(((SetLevel *)self)->unk38[FindSlot_612178(self, chara)], level);
 }
 #pragma cplusplus on
 static inline void CallVf20_612178(void *obj, s32 v) {
@@ -1325,7 +1331,7 @@ void* PlayerTable_GetById();
 static inline L62AD5C_Rec *L62AD5C_GetRec(void *base, s32 row, s32 slot) {
     u8 *p = (u8 *)base + row * 0x100;
     p += slot * 0x10;
-    return (L62AD5C_Rec *)(p + 0x27D0);
+    return (L62AD5C_Rec *)((L62AD5C *)p)->obj27D0;
 }
 
 #pragma function_align 4
@@ -1930,19 +1936,19 @@ extern "C" void RenewalPlayerList_DrawVisibleRows(Obj63EA78 *arg0) {
 
 /* Adds a player’s contract row to the renewal list. */
 void RenewalPlayerList_AppendRow(u8 *arg0, void *arg1) {
-    ((void **)(arg0 + 0xE18))[*(s32 *)(arg0 + 0xE14)] = arg1;
-    (*(s32 *)(arg0 + 0xE14))++;
+    ((RenewalPlayerList *)arg0)->unkE18[((RenewalPlayerList *)arg0)->unkE14] = arg1;
+    (((RenewalPlayerList *)arg0)->unkE14)++;
 }
 
 /* Clears the contract rows before refreshing the renewal list. */
 void RenewalPlayerList_ClearRows(u8 *arg0) {
-    *(s32 *)(arg0 + 0xE14) = 0;
+    ((RenewalPlayerList *)arg0)->unkE14 = 0;
 }
 
 /* Finds the player highlighted in the renewal list. */
 u16 RenewalPlayerList_GetSelectedPlayer(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0xE14) != 0) {
-        return **(u16 **)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 4 + 0xE18);
+    if (((RenewalPlayerList *)arg0)->unkE14 != 0) {
+        return **(u16 * *)((u8 *)((RenewalPlayerList *)arg0)->unkE18 + (s32)ScrollListBase_GetIndex(arg0) * 4);
     }
     return 0;
 }
@@ -1950,7 +1956,7 @@ u16 RenewalPlayerList_GetSelectedPlayer(u8 *arg0) {
 #pragma cplusplus on
 /* Updates the renewal choice recorded for the player’s row. */
 extern "C" void RenewalPlayerList_SetRenewalChoice(VCls58 *arg0, int arg1, u8 arg2) {
-    void *obj = ((void **)((u8 *)arg0 + 0xE18))[arg1];
+    void *obj = ((RenewalPlayerList *)arg0)->unkE18[arg1];
     ((u8 *)obj)[0x14] = arg2;
     arg0->vf58(obj, arg2);
 }
@@ -1958,8 +1964,8 @@ extern "C" void RenewalPlayerList_SetRenewalChoice(VCls58 *arg0, int arg1, u8 ar
 #pragma cplusplus on
 /* Updates the contract figures associated with a player’s row. */
 extern "C" void RenewalPlayerList_SetSalaryFigures(VCls58 *arg0, int arg1, int arg2, int arg3) {
-    ((int *)((void **)((u8 *)arg0 + 0xE18))[arg1])[3] = arg2;
-    void *obj = ((void **)((u8 *)arg0 + 0xE18))[arg1];
+    ((int *)((RenewalPlayerList *)arg0)->unkE18[arg1])[3] = arg2;
+    void *obj = ((RenewalPlayerList *)arg0)->unkE18[arg1];
     ((int *)obj)[4] = arg3;
     arg0->vf58(obj, arg2);
 }
@@ -1990,13 +1996,16 @@ s32 SeasonTeamFilter_IsOpponent(void *unused, void *arg1) {
     return arg1 != a;
 }
 
+typedef struct SeasonRosterWork {
+    /* 0000 */ void *vtable;
+} SeasonRosterWork;
 extern void *lbl_1_data_156A20[];
 extern void *RosterWork_Create(void *);
 /* Initializes the specialized calendar used by the season travel day advance. */
 void* SeasonRosterWork_Create(register void* arg0) {
     register void* result = arg0;
     RosterWork_Create(result);
-    M2C_FIELD(result, void**, 0) = ((u8 *)lbl_1_data_156A20);
+    ((SeasonRosterWork *)result)->vtable = ((u8 *)lbl_1_data_156A20);
     return result;
 }
 

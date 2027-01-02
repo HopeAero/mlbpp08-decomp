@@ -64,6 +64,12 @@
 #include "game/replay/replay_camera.h"
 #include "game/match/field/play_scene_data.h"
 #include "game/replay/replay_data.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
+#include "game/match/input_pad.h"
+#include "game/match/at_bat/at_bat_scene_data.h"
+#include "game/stadium/stadium_data.h"
+#include "game/replay/replay_record.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -424,32 +430,32 @@ void *Replay_Create(u8 *self) {
     s32 i;
     UpdateTask_Create(self);
     *(void **)self = lbl_1_data_145860;
-    *(s32 *)(self + 0x48) = 0;
-    *(s32 *)(self + 0x50) = 0;
-    *(s32 *)(self + 0x54) = 0;
-    *(s32 *)(self + 0x58) = 0;
-    *(s32 *)(self + 0x64) = 0;
-    *(s32 *)(self + 0x68) = 0;
-    *(s32 *)(self + 0x7C) = 0;
-    *(s32 *)(self + 0x80) = 0;
-    *(s32 *)(self + 0x138) = 0;
-    *(s32 *)(self + 0x154) = 0;
-    *(s32 *)(self + 0x15C) = 0;
-    *(s32 *)(self + 0x160) = 0;
-    SwingReach_Create(self + 0x1A4);
-    *(s32 *)(self + 0x1C4) = 0;
-    ReplaySteps_Init((s32 *)(self + 0x1D0));
-    *(s32 *)(self + 0x38) = 0;
-    self[0x4C] = 0;
-    *(s32 *)(self + 0x3C) = 0;
-    self[0x4D] = 0;
-    *(s32 *)(self + 0x40) = 0;
-    self[0x4E] = 0;
-    *(s32 *)(self + 0x44) = 0;
-    self[0x4F] = 0;
-    *(s32 *)(self + 0x164) = 4;
+    *(s32 *)&((Replay *)self)->unk48 = 0;
+    *(s32 *)&((Replay *)self)->light[0] = 0;
+    *(s32 *)&((Replay *)self)->light[1] = 0;
+    *(s32 *)&((Replay *)self)->light[2] = 0;
+    *(s32 *)&((Replay *)self)->scene2d = 0;
+    *(s32 *)&((Replay *)self)->camera2d = 0;
+    *(s32 *)&((Replay *)self)->bars = 0;
+    *(s32 *)&((Replay *)self)->caption = 0;
+    ((Replay *)self)->state = 0;
+    *(s32 *)&((Replay *)self)->replayOverlay = 0;
+    *(s32 *)&((Replay *)self)->unk15C = 0;
+    *(s32 *)&((Replay *)self)->sound = 0;
+    SwingReach_Create(((Replay *)self)->resources);
+    *(s32 *)&((Replay *)self)->board = 0;
+    ReplaySteps_Init((s32 *)(((Replay *)self)->steps2));
+    ((Replay *)self)->unk38 = 0;
+    ((Replay *)self)->unk4C = 0;
+    ((Replay *)self)->unk3C = 0;
+    ((Replay *)self)->unk4D[0] = 0;
+    ((Replay *)self)->unk40 = 0;
+    ((Replay *)self)->unk4D[1] = 0;
+    ((Replay *)self)->unk44 = 0;
+    ((Replay *)self)->unk4F = 0;
+    ((Replay *)self)->unk164 = 4;
 
-    for (i = 0, off = 0; i < *(s32 *)(self + 0x164); off += 4, i++) {
+    for (i = 0, off = 0; i < ((Replay *)self)->unk164; off += 4, i++) {
         void *p = Memory_NewInHeap(0x36280, 1);
         if (p != 0) {
             p = (void *)((s32 (*)(void *))Replay_InitRecording)(p);
@@ -457,73 +463,73 @@ void *Replay_Create(u8 *self) {
         *(void **)(self + off + 0x38) = p;
         
     }
-    *(s32 *)(self + 0x110) = 0;
-    *(s32 *)(self + 0x114) = 0;
-    *(s32 *)(self + 0x118) = 0;
-    *(s32 *)(self + 0x11C) = 0;
-    *(s32 *)(self + 0x120) = 0;
-    *(s32 *)(self + 0x124) = 0;
-    *(s32 *)(self + 0x128) = 0;
-    *(s32 *)(self + 0x12C) = 0;
-    *(s32 *)(self + 0x5C) = 0;
-    *(s32 *)(self + 0x60) = 0;
-    *(s32 *)(self + 0x6C) = 0;
-    *(s32 *)(self + 0x70) = 0;
-    *(s32 *)(self + 0x74) = 0;
-    *(s32 *)(self + 0x78) = 0;
-    *(s32 *)(self + 0x84) = 0;
-    *(s32 *)(self + 0x88) = 0;
-    *(s32 *)(self + 0x8C) = 0;
-    *(s32 *)(self + 0x90) = 0;
-    *(s32 *)(self + 0x94) = 0;
-    *(s32 *)(self + 0x98) = 0;
-    *(s32 *)(self + 0x9C) = 0;
-    *(s32 *)(self + 0xA0) = 0;
-    *(s32 *)(self + 0xA4) = 0;
-    *(s32 *)(self + 0xA8) = 0;
-    *(s32 *)(self + 0xAC) = 0;
-    *(s32 *)(self + 0xB0) = 0;
-    *(s32 *)(self + 0xB4) = 0;
-    *(s32 *)(self + 0xB8) = 0;
-    *(s32 *)(self + 0xBC) = 0;
-    *(s32 *)(self + 0xC0) = 0;
-    *(s32 *)(self + 0xC4) = 0;
-    *(s32 *)(self + 0xC8) = 0;
-    *(s32 *)(self + 0xCC) = 0;
-    *(s32 *)(self + 0xD0) = 0;
-    *(s32 *)(self + 0xD4) = 0;
-    *(s32 *)(self + 0xD8) = 0;
-    *(s32 *)(self + 0xDC) = 0;
-    *(s32 *)(self + 0xE0) = 0;
-    *(s32 *)(self + 0xE4) = 0;
-    *(s32 *)(self + 0xE8) = 0;
-    *(s32 *)(self + 0xEC) = 0;
-    *(s32 *)(self + 0xF0) = 0;
-    *(s32 *)(self + 0xF4) = 0;
-    *(s32 *)(self + 0xF8) = 0;
-    *(s32 *)(self + 0xFC) = 0;
-    *(s32 *)(self + 0x100) = 0;
-    *(s32 *)(self + 0x104) = 0;
-    *(s32 *)(self + 0x108) = 0;
-    *(s32 *)(self + 0x10C) = 0;
-    *(s32 *)(self + 0x130) = 0;
-    *(s32 *)(self + 0x134) = 0;
-    self[0x188] = 0;
-    *(s32 *)(self + 0x18C) = 0;
-    *(s32 *)(self + 0x190) = 0;
-    *(s32 *)(self + 0x194) = 0;
-    *(s32 *)(self + 0x198) = 0;
-    *(s32 *)(self + 0x19C) = 0;
-    *(s32 *)(self + 0x1A0) = 0;
-    self[0x1C8] = 0;
-    *(s32 *)(self + 0x1CC) = 0;
+    *(s32 *)&((Replay *)self)->props[0] = 0;
+    *(s32 *)&((Replay *)self)->props[1] = 0;
+    *(s32 *)&((Replay *)self)->props[2] = 0;
+    *(s32 *)&((Replay *)self)->props[3] = 0;
+    *(s32 *)&((Replay *)self)->props[4] = 0;
+    *(s32 *)&((Replay *)self)->props[5] = 0;
+    *(s32 *)&((Replay *)self)->props[6] = 0;
+    *(s32 *)&((Replay *)self)->props[7] = 0;
+    *(s32 *)&((Replay *)self)->scene = 0;
+    *(s32 *)&((Replay *)self)->unk60 = 0;
+    *(s32 *)&((Replay *)self)->group6C = 0;
+    *(s32 *)&((Replay *)self)->group70 = 0;
+    *(s32 *)&((Replay *)self)->group74 = 0;
+    *(s32 *)&((Replay *)self)->players = 0;
+    *(s32 *)&((Replay *)self)->unk84 = 0;
+    *(s32 *)&((Replay *)self)->unk88 = 0;
+    *(s32 *)&((Replay *)self)->unk8C[0] = 0;
+    *(s32 *)&((Replay *)self)->unk8C[1] = 0;
+    *(s32 *)&((Replay *)self)->unk8C[2] = 0;
+    *(s32 *)&((Replay *)self)->unk8C[3] = 0;
+    *(s32 *)&((Replay *)self)->unk8C[4] = 0;
+    *(s32 *)&((Replay *)self)->unk8C[5] = 0;
+    *(s32 *)&((Replay *)self)->unk8C[6] = 0;
+    *(s32 *)&((Replay *)self)->unk8C[7] = 0;
+    *(s32 *)&((Replay *)self)->unkAC[0] = 0;
+    *(s32 *)&((Replay *)self)->unkAC[1] = 0;
+    *(s32 *)&((Replay *)self)->unkAC[2] = 0;
+    *(s32 *)&((Replay *)self)->unkB8 = 0;
+    *(s32 *)&((Replay *)self)->unkBC = 0;
+    *(s32 *)&((Replay *)self)->unkC0[0] = 0;
+    *(s32 *)&((Replay *)self)->unkC0[1] = 0;
+    *(s32 *)&((Replay *)self)->unkC0[2] = 0;
+    *(s32 *)&((Replay *)self)->unkC0[3] = 0;
+    *(s32 *)&((Replay *)self)->unkC0[4] = 0;
+    *(s32 *)&((Replay *)self)->unkC0[5] = 0;
+    *(s32 *)&((Replay *)self)->unkC0[6] = 0;
+    *(s32 *)&((Replay *)self)->unkC0[7] = 0;
+    *(s32 *)&((Replay *)self)->unkC0[8] = 0;
+    *(s32 *)&((Replay *)self)->unkE4[0] = 0;
+    *(s32 *)&((Replay *)self)->unkE4[1] = 0;
+    *(s32 *)&((Replay *)self)->unkE4[2] = 0;
+    *(s32 *)&((Replay *)self)->unkE4[3] = 0;
+    *(s32 *)&((Replay *)self)->steps1 = 0;
+    *(s32 *)&((Replay *)self)->unkF8[0] = 0;
+    *(s32 *)&((Replay *)self)->unkF8[1] = 0;
+    *(s32 *)&((Replay *)self)->unk100[0] = 0;
+    *(s32 *)&((Replay *)self)->unk100[1] = 0;
+    *(s32 *)&((Replay *)self)->unk100[2] = 0;
+    *(s32 *)&((Replay *)self)->unk100[3] = 0;
+    *(s32 *)&((Replay *)self)->ball[0] = 0;
+    *(s32 *)&((Replay *)self)->ball[1] = 0;
+    ((Replay *)self)->unk188 = 0;
+    ((Replay *)self)->unk18C = 0;
+    ((Replay *)self)->unk190 = 0;
+    ((Replay *)self)->unk194 = 0;
+    ((Replay *)self)->unk198 = 0;
+    ((Replay *)self)->unk19C = 0;
+    ((Replay *)self)->unk1A0 = 0;
+    ((Replay *)self)->held = 0;
+    ((Replay *)self)->unk1CC = 0;
     fn_1_532C90((int *)(self + 0x1D0), (int)self);
     return self;
 }
 
 /* Empties a new recording. */
 u8 *Replay_InitRecording(u8 *arg0) {
-    Math_ClearVec4(arg0 + 0x36080);
+    Math_ClearVec4((u8 *)((ReplayRecording *)arg0)->hitDir);
     Memory_Clear(arg0, 0x36280);
     return arg0;
 }
@@ -535,41 +541,41 @@ extern "C" u8 *Replay_Destroy(u8 *arg0, s32 arg1) {
         VObjDel526A1C *p;
         s32 i;
         *(void **)arg0 = lbl_1_data_145860;
-        p = *(VObjDel526A1C **)(arg0 + 0x80);
+        p = (VObjDel526A1C *)((Replay *)arg0)->caption;
         if (p != 0) {
             if (p != 0) {
                 p->v08(1);
             }
-            *(VObjDel526A1C **)(arg0 + 0x80) = 0;
+            *(VObjDel526A1C **)&((Replay *)arg0)->caption = 0;
         }
-        if (*(void **)(arg0 + 0x7C) != 0) {
-            __destroy_new_array(*(void **)(arg0 + 0x7C), (void *)Quad_Destroy);
-            *(void **)(arg0 + 0x7C) = 0;
+        if (((Replay *)arg0)->bars != 0) {
+            __destroy_new_array(((void *)((Replay *)arg0)->bars), (void *)Quad_Destroy);
+            *(void **)&((Replay *)arg0)->bars = 0;
         }
         Replay_DestroyScene(arg0);
-        p = *(VObjDel526A1C **)(arg0 + 0x68);
+        p = (VObjDel526A1C *)((Replay *)arg0)->camera2d;
         if (p != 0) {
             if (p != 0) {
                 p->v08(1);
             }
-            *(VObjDel526A1C **)(arg0 + 0x68) = 0;
+            *(VObjDel526A1C **)&((Replay *)arg0)->camera2d = 0;
         }
-        p = *(VObjDel526A1C **)(arg0 + 0x64);
+        p = (VObjDel526A1C *)((Replay *)arg0)->scene2d;
         if (p != 0) {
             if (p != 0) {
                 p->v08(1);
             }
-            *(VObjDel526A1C **)(arg0 + 0x64) = 0;
+            *(VObjDel526A1C **)&((Replay *)arg0)->scene2d = 0;
         }
-        for (i = 0; i < *(s32 *)(arg0 + 0x164); i++) {
+        for (i = 0; i < ((Replay *)arg0)->unk164; i++) {
             if (*(void **)(arg0 + i * 4 + 0x38) != 0) {
                 Memory_Delete(*(void **)(arg0 + i * 4 + 0x38));
                 *(void **)(arg0 + i * 4 + 0x38) = 0;
             }
         }
         gReplay = 0;
-        ReplaySteps_Destroy((s32)(arg0 + 0x1D0), -1);
-        SwingReach_Destroy(arg0 + 0x1A4, -1);
+        ReplaySteps_Destroy((s32)(((Replay *)arg0)->steps2), -1);
+        SwingReach_Destroy(((Replay *)arg0)->resources, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -583,9 +589,9 @@ extern "C" u8 *Replay_Destroy(u8 *arg0, s32 arg1) {
 void Replay_HandleMessage(u8 *arg0, void *arg1) {
     if (fn_1_B84E0(arg1) == 4) {
         u32 cur = (u32)Task_GetCaller();
-        u32 t = *(u32 *)(arg0 + 0x15C);
+        u32 t = (u32)((Replay *)arg0)->unk15C;
         if (t != 0 && cur == t) {
-            *(u32 *)(arg0 + 0x15C) = 0;
+            *(u32 *)&((Replay *)arg0)->unk15C = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -628,7 +634,7 @@ struct Global_52CE5C {
 extern "C" void Replay_StartRecording(Replay_52C8A4 *self) {
     s32 i;
     u16 serial;
-    *(u16 *)(gField + 6) = 0;
+    ((FieldPlay *)gField)->fairMark = 0;
     self->state = 1;
     self->kind = 0;
     self->phase = 0;
@@ -660,10 +666,10 @@ extern "C" void Replay_StartRecording(Replay_52C8A4 *self) {
             Replay_StoreBaseUmpireLook(self->data->umpires + i, AtBatScene_GetUmpire(AtBatScene_Get(), (u8)i));
         }
     }
-    self->data->u6058 = Player_GetPitchingForm(MATCH_52CE5C->u19FA0);
-    self->data->u6058 = MATCH_52CE5C->u9E;
-    self->data->u605A = Player_GetBattingForm(MATCH_52CE5C->u19F10);
-    self->data->u605C = GLOBAL_52CE5C->mode;
+    self->data->u6058 = Player_GetPitchingForm(((void *)((MatchState *)MATCH_52CE5C)->fielder[0].who));
+    self->data->u6058 = ((MatchState *)MATCH_52CE5C)->unk9E;
+    self->data->u605A = Player_GetBattingForm(((void *)((MatchState *)MATCH_52CE5C)->batter.who));
+    self->data->u605C = ((AtBatState *)GLOBAL_52CE5C)->view;
     self->data->mound = Field_GetMoundHeight(AtBatScene_Get());
     for (i = 0; i < 4; i++) {
         if (i == 0) {
@@ -673,22 +679,22 @@ extern "C" void Replay_StartRecording(Replay_52C8A4 *self) {
         }
     }
     self->data->u6074 = AtBatScene_GetLightSet(AtBatScene_Get());
-    self->data->u6078 = MATCH_52CE5C->inning;
-    self->data->u6090 = MATCH_52CE5C->batting[5];
+    self->data->u6078 = ((MatchState *)MATCH_52CE5C)->leftBatter;
+    self->data->u6090 = ((MatchTeam *)((MatchState *)MATCH_52CE5C)->teams[0])->current;
     self->data->u6094 = PlateGroup_GetWindupKind(AtBatScene_GetPlateGroup(AtBatScene_Get()));
     {
         void *plays = MatchLoad_GetCrew((void *)MatchLoad_Get());
         Team_52CE5C *team;
         void *info;
-        team = MATCH_52CE5C->teamA;
-        for (i = 0; i < MATCH_52CE5C->extra + 9; i++) {
-            info = team->players[team->order[i].player].info;
+        team = (Team_52CE5C *)((MatchState *)MATCH_52CE5C)->away;
+        for (i = 0; i < ((MatchState *)MATCH_52CE5C)->hasDesignatedHitter + 9; i++) {
+            info = ((MatchTeam *)team)->players[((MatchTeam *)team)->rows[i].player].player;
             self->data->nameA[i] = Look_GetFaceModel(info);
             self->data->numberA[i] = (s32)Look_GetTeamUniform((u32)info, (u8 *)team);
         }
-        team = MATCH_52CE5C->teamB;
-        for (i = 0; i < MATCH_52CE5C->extra + 9; i++) {
-            info = team->players[team->order[i].player].info;
+        team = (Team_52CE5C *)((MatchState *)MATCH_52CE5C)->home;
+        for (i = 0; i < ((MatchState *)MATCH_52CE5C)->hasDesignatedHitter + 9; i++) {
+            info = ((MatchTeam *)team)->players[((MatchTeam *)team)->rows[i].player].player;
             self->data->nameB[i] = Look_GetFaceModel(info);
             self->data->numberB[i] = (s32)Look_GetTeamUniform((u32)info, (u8 *)team);
         }
@@ -702,8 +708,8 @@ extern "C" void Replay_StartRecording(Replay_52C8A4 *self) {
         self->data->image[1] = (s32)Look_GetSpecialUniform(0, 0);
         self->data->image[2] = (s32)Look_GetSpecialUniform(0, 0);
         self->data->image[3] = (s32)Look_GetSpecialUniform(0, 0);
-        self->data->numberPlay[0] = (s32)Look_GetTeamUniform((u32)((void *)MatchCrew_GetTeamFirstCoach((u8 *)plays, self->data->text[5])), (u8 *)MATCH_52CE5C->batting);
-        self->data->numberPlay[1] = (s32)Look_GetTeamUniform((u32)((void *)MatchCrew_GetTeamThirdCoach((u8 *)plays, self->data->text[5])), (u8 *)MATCH_52CE5C->batting);
+        self->data->numberPlay[0] = (s32)Look_GetTeamUniform((u32)((void *)MatchCrew_GetTeamFirstCoach((u8 *)plays, self->data->text[5])), (u8 *)((MatchState *)MATCH_52CE5C)->teams[0]);
+        self->data->numberPlay[1] = (s32)Look_GetTeamUniform((u32)((void *)MatchCrew_GetTeamThirdCoach((u8 *)plays, self->data->text[5])), (u8 *)((MatchState *)MATCH_52CE5C)->teams[0]);
     }
     {
         f32 across = 1.0f; /* dead value: the original keeps this 1.0 among its constants */
@@ -726,17 +732,17 @@ extern "C" void Replay_StartRecording(Replay_52C8A4 *self) {
 
 /* Gives one of the eight fielders of the view of the at-bat. */
 void *AtBatScene_GetFielder(void *arg0, s32 arg1) {
-    return (char *)arg0 + 0x10000 + arg1 * 0x1C30 - 0x14A0;
+    return (char *)((AtBatScene *)arg0)->fielderModels[arg1];
 }
 
 /* Gives one of the four umpires of the view of the at-bat. */
 void *AtBatScene_GetUmpire(void *arg0, s32 arg1) {
-    return (char *)arg0 + 0x20000 + arg1 * 0x1C30 - 0x3320;
+    return (char *)((AtBatScene *)arg0)->umpireModels[arg1];
 }
 
 /* Tells which set of lights the view of the at-bat uses. */
 s32 AtBatScene_GetLightSet(void *arg0) {
-    return *(s32 *)((char *)arg0 + 0x20000 + 0x3EE0);
+    return ((AtBatScene *)arg0)->unk23EE0;
 }
 
 M2C_UNK fn_1_52D594(void *__restrict arg0, void *__restrict arg1) {
@@ -754,11 +760,11 @@ extern s32 Replay_KeepHighlight(u8 *);
 /* Stops recording, notes how long the play was and where the ball fell, and may keep it as a highlight. */
 void Replay_StopRecording(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
-    if (((Replay *)arg0)->unk138 == 1) {
-        ((Replay *)arg0)->unk138 = 0;
-        *(u16 *)(((Replay *)arg0)->unk48 + 0x36050) = ((Replay *)arg0)->unk148;
-        *(u8 *)(((Replay *)arg0)->unk48 + 0x36065) = ((MatchState *)gMatch)->hitSide;
-        Math_CopyVec4_F118(((Replay *)arg0)->unk48 + 0x36080,
+    if (((Replay *)arg0)->state == 1) {
+        ((Replay *)arg0)->state = 0;
+        ((ReplayRecording *)((Replay *)arg0)->unk48)->frames = ((Replay *)arg0)->frame;
+        ((ReplayRecording *)((Replay *)arg0)->unk48)->hitSide = ((MatchState *)gMatch)->hitSide;
+        Math_CopyVec4_F118((u8 *)((ReplayRecording *)((Replay *)arg0)->unk48)->hitDir,
                   Math_SetVec4(v, 10.26739f * ((MatchState *)gMatch)->fallX,
                              0.0f,
                              10.26739f * ((MatchState *)gMatch)->fallZ));
@@ -774,8 +780,8 @@ void Replay_StopRecording(u8 *arg0) {
 
 /* Notes why the play is worth a replay; a home run stopped at 1 is not replaced. */
 void Replay_SetReason(void *arg0, s32 arg1) {
-    if (((Replay *)arg0)->unk168 != 1) {
-        ((Replay *)arg0)->unk168 = arg1;
+    if (((Replay *)arg0)->reason != 1) {
+        ((Replay *)arg0)->reason = arg1;
     }
 }
 #pragma cplusplus on
@@ -805,72 +811,72 @@ void *GameRoot_GetFrontLayer(void *);
 f64 Math_GetAbsoluteDouble(s32);
 }
 static inline s32 level_52D6C0(void) {
-    return (*(u32 *)(gGameState + 0x14C) >> 8) & 3;
+    return (((GameState *)gGameState)->rules >> 8) & 3;
 }
 #define PLAY_52D6C0 (*(Play_52D6C0 **)&gField)
 #define MATCH_52D6C0 ((u8 *)gMatch)
 /* decides whether the play deserves a replay; `reason` says why */
 extern "C" s32 Replay_DecideToShow(Replay_52C8A4 *self) {
     s32 level;
-    MATCH_52D6C0[0x3B3] = 0;
+    ((MatchState *)MATCH_52D6C0)->unk3B3 = 0;
     if (Injury_FindInTeams() == 1 || Injury_FindOnField() == 1) {
         return 0;
     }
     level = level_52D6C0();
-    if (level == 0 || PLAY_52D6C0->u08 != 0 || self->reason == 0xF) {
+    if (level == 0 || ((FieldPlay *)PLAY_52D6C0)->foul != 0 || ((Replay *)self)->reason == 0xF) {
         return 0;
     }
     {
         u8 rate[4] = { 0, 30, 55, 100 };
         Match_52CE5C *match = MATCH_52CE5C;
         u8 percent = rate[level];
-        s32 batting = match->batting[0x803];
-        s32 pitching = match->pitching[0x803];
-        if (self->reason == 0) {
-            if (self->cut != 0) {
-                self->reason = 0xE;
-            } else if (self->data != 0 && self->data->u6064 != 0) {
-                self->reason = 0xD;
+        s32 batting = ((MatchTeam *)((MatchState *)match)->teams[0])->runs;
+        s32 pitching = ((MatchTeam *)((MatchState *)match)->teams[1])->runs;
+        if (((Replay *)self)->reason == 0) {
+            if (((Replay *)self)->cut != 0) {
+                ((Replay *)self)->reason = 0xE;
+            } else if (((Replay *)self)->unk48 != 0 && ((ReplayRecording *)((Replay *)self)->unk48)->homeRunKind != 0) {
+                ((Replay *)self)->reason = 0xD;
             } else {
-                switch (PLAY_52D6C0->result) {
+                switch ((s16)((FieldPlay *)PLAY_52D6C0)->resultCode) {
                 case 0x79 ... 0x82:
-                    self->reason = 2;
+                    ((Replay *)self)->reason = 2;
                     if (batting > pitching) {
                         percent *= 0.3f;
                     }
                     break;
                 case 0x12 ... 0x1A:
-                    self->reason = 9;
+                    ((Replay *)self)->reason = 9;
                     break;
                 case 9 ... 0x11:
-                    self->reason = 0xA;
+                    ((Replay *)self)->reason = 0xA;
                     break;
                 case 0x49 ... 0x51:
-                    self->reason = 0xB;
+                    ((Replay *)self)->reason = 0xB;
                     break;
                 default:
-                    if (self->lead != 0) {
-                        if (batting < pitching && batting + self->lead > pitching) {
-                            self->reason = 0xC;
-                        } else if (batting <= pitching && batting + self->lead >= pitching) {
-                            self->reason = 0xC;
+                    if (((Replay *)self)->lead != 0) {
+                        if (batting < pitching && batting + ((Replay *)self)->lead > pitching) {
+                            ((Replay *)self)->reason = 0xC;
+                        } else if (batting <= pitching && batting + ((Replay *)self)->lead >= pitching) {
+                            ((Replay *)self)->reason = 0xC;
                             percent *= 0.5f;
                         }
                     }
                     break;
                 }
             }
-        } else if (self->reason == 8) {
-            if (*(f32 *)(MATCH_52D6C0 + 0x358) - *(f32 *)(MATCH_52D6C0 + 0x360) > 0.0f) {
+        } else if (((Replay *)self)->reason == 8) {
+            if (((MatchState *)MATCH_52D6C0)->hitY - ((MatchState *)MATCH_52D6C0)->wall > 0.0f) {
                 percent = 100;
             }
-        } else if (self->reason == 1) {
+        } else if (((Replay *)self)->reason == 1) {
             u32 distance = Math_GetAbsoluteDouble(batting - pitching);
-            if (PLAY_52D6C0->u19 != 0) {
+            if (((FieldPlay *)PLAY_52D6C0)->runs != 0) {
                 if (distance > 4) {
                     percent *= 0.4f;
                 }
-            } else if (PLAY_52D6C0->u10 != 0) {
+            } else if (((FieldPlay *)PLAY_52D6C0)->unk10 != 0) {
                 if (distance > 2) {
                     percent *= 0.4f;
                 }
@@ -878,30 +884,30 @@ extern "C" s32 Replay_DecideToShow(Replay_52C8A4 *self) {
                 s32 found = 0;
                 s32 base;
                 for (base = 1; base < 4; base++) {
-                    if (PLAY_52D6C0->runners[base].out < 0 && (s8)PLAY_52D6C0->runners[base].base >> 1 != base) {
+                    if (((FieldPlay *)PLAY_52D6C0)->runner[base].flags < 0 && (s8)((FieldPlay *)PLAY_52D6C0)->runner[base].from >> 1 != base) {
                         found = 1;
                         break;
                     }
                 }
                 if (found == 0) {
-                    self->reason = 0;
+                    ((Replay *)self)->reason = 0;
                 }
             }
         }
-        if (self->reason != 0) {
+        if (((Replay *)self)->reason != 0) {
             if (Random_GetBelowSafe(100) < percent) {
-                MATCH_52D6C0[0x3B3] = 1;
-                if (self->sound == 0) {
-                    self->sound = ReplayWipe_New(self, GameRoot_GetFrontLayer(fn_1_2AB800()));
+                ((MatchState *)MATCH_52D6C0)->unk3B3 = 1;
+                if (((Replay *)self)->sound == 0) {
+                    ((Replay *)self)->sound = ReplayWipe_New(self, GameRoot_GetFrontLayer(fn_1_2AB800()));
                 }
-                ReplayWipe_Start(self->sound);
+                ReplayWipe_Start(((Replay *)self)->sound);
                 Sound_PlayEffect(Engine_GetSound(), 0x2050);
             } else {
-                self->reason = 0;
+                ((Replay *)self)->reason = 0;
             }
         }
     }
-    return MATCH_52D6C0[0x3B3] != 0;
+    return ((MatchState *)MATCH_52D6C0)->unk3B3 != 0;
 }
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
@@ -913,17 +919,17 @@ f64 Math_GetAbsoluteDouble(s32 arg0) {
 
 /* Notes the moment at which the ball splashes in the water. */
 void Replay_NoteSplash(u8 *arg0) {
-    if (((Replay *)arg0)->unk138 == 1) {
-        *(u16 *)(((Replay *)arg0)->unk48 + 0x36056) = ((Replay *)arg0)->unk148;
+    if (((Replay *)arg0)->state == 1) {
+        ((ReplayRecording *)((Replay *)arg0)->unk48)->unk36056 = ((Replay *)arg0)->frame;
     }
 }
 
 /* Tells whether the play being shown was in the bottom half of an inning. */
 s32 Replay_IsBottomHalf(u8 *arg0) {
-    if (((Replay *)arg0)->unk138 == 2) {
+    if (((Replay *)arg0)->state == 2) {
         u8 *p = ((Replay *)arg0)->unk48;
         if (p != 0) {
-            return p[0x35525] != 0;
+            return ((ReplayRecording *)p)->text[5] != 0;
         }
     }
     return 0;
@@ -947,8 +953,8 @@ void Replay_StartClosing(u8 *arg0, u8 arg1) {
         ((Replay *)arg0)->unk14F = arg1;
         CutIn_SetKind(MatchState_GetCutIns(), 0);
         Stadium_SetHomeRunShow(Ballpark_GetStadium(), 0);
-        if (((MatchState *)gMatch)->unk3B3 != 0 && ((Replay *)arg0)->unk160 != 0) {
-            ReplayWipe_Start(((Replay *)arg0)->unk160);
+        if (gMatch->unk3B3 != 0 && ((Replay *)arg0)->sound != 0) {
+            ReplayWipe_Start(((Replay *)arg0)->sound);
             Sound_PlayEffect(Engine_GetSound(), 0x2050);
         } else {
             Screen_StartFadeOut(0xC);
@@ -959,12 +965,12 @@ void Replay_StartClosing(u8 *arg0, u8 arg1) {
 
 /* Tells whether there is a recorded play to show. */
 s32 Replay_HasRecording(void *arg0) {
-    return *(u16 *)(M2C_FIELD(arg0, u8 **, 0x38) + 0x36050) != 0;
+    return *(u16 *)((u8 *)((Replay *)arg0)->unk38 + 0x36050) != 0;
 }
 
 /* One frame of the replays: records or shows. */
 void Replay_Update(void *arg0) {
-    switch (((Replay *)arg0)->unk138) {
+    switch (((Replay *)arg0)->state) {
     default:
         return;
     case 1:
@@ -985,10 +991,10 @@ void Replay_CountFrame(u8 *);
 /* Records one frame, up to 15 seconds, and passes from the at-bat to the play. */
 void Replay_Record(void *p) {
     u8 *arg0 = (u8 *)p;
-    if (*(u16 *)(arg0 + 0x148) >= 0x384) {
+    if (((Replay *)arg0)->frame >= 0x384) {
         return;
     }
-    if (*(s32 *)(arg0 + 0x140) == 0 && AtBatScene_Get() == 0) {
+    if (((Replay *)arg0)->phase == 0 && AtBatScene_Get() == 0) {
         if (Play_GetScene() != 0) {
             if (PlayScene_HasUpdated(Play_GetScene()) == 0) {
                 return;
@@ -998,17 +1004,17 @@ void Replay_Record(void *p) {
             return;
         }
     }
-    if (*(s32 *)(arg0 + 0x140) == 1 && Play_GetScene() == 0) {
+    if (((Replay *)arg0)->phase == 1 && Play_GetScene() == 0) {
         Replay_StopRecording(arg0);
         return;
     }
-    if (*(u16 *)(*(u8 **)(arg0 + 0x48) + 0x30000 + 0x6054) != 0) {
+    if (((ReplayRecording *)((Replay *)arg0)->unk48)->endFrame != 0) {
         if (CutIn_IsAsked(MatchState_GetCutIns()) == 0) {
             Replay_StopRecording(arg0);
             return;
         }
     }
-    switch (*(s32 *)(arg0 + 0x140)) {
+    switch (((Replay *)arg0)->phase) {
     case 0:
         Replay_RecordPitch(arg0);
         break;
@@ -1021,7 +1027,7 @@ void Replay_Record(void *p) {
 #pragma inline_depth(1000)
 /* Tells whether the scene of the play has already run a frame. */
 s32 PlayScene_HasUpdated(void *arg0) {
-    return ((PlayScene *)arg0)->unk44;
+    return ((PlayScene *)arg0)->playing;
 }
 #pragma c99 on
 typedef struct { u8 b[0x12]; } N52DDDC;
@@ -1034,8 +1040,8 @@ void Replay_RecordPitch(void *self_) {
     S52DDDC *self = (S52DDDC *)self_;
     u8 *q;
     s32 i;
-    if (self->n % 3 == 0) {
-        r = self->data + self->n / 3 * 0x188;
+    if (((Replay *)self)->frame % 3 == 0) {
+        r = (u8 *)((ReplayRecording *)((Replay *)self)->unk48)->keys[((Replay *)self)->frame / 3];
         Replay_StoreCamera(r, fn_1_786CC(AtBatScene_Get()));
         Replay_StorePitcherMotion(r + 0xe, PlateGroup_GetPitcher(AtBatScene_GetPlateGroup(AtBatScene_Get())));
         Replay_StoreBatterPlace(r + 0x14, PlateGroup_GetBatter(AtBatScene_GetPlateGroup(AtBatScene_Get())));
@@ -1048,31 +1054,31 @@ void Replay_RecordPitch(void *self_) {
         Replay_StoreShown(r + 0x148, AtBatScene_GetBallShadow(AtBatScene_Get()));
         Replay_StoreObject(r + 0x14a, AtBatScene_GetObject(AtBatScene_Get(), 0xc));
     }
-    q = self->data + 0x20000 + self->n * 0x70 - 0x34a0;
+    q = (u8 *)((ReplayRecording *)((Replay *)self)->unk48)->ticks[((Replay *)self)->frame];
     Replay_StoreBatterMotion(q, PlateGroup_GetBatter(AtBatScene_GetPlateGroup(AtBatScene_Get())));
     Replay_StoreCatcherMotion(q + 0x20, PlateGroup_GetCatcher(AtBatScene_GetPlateGroup(AtBatScene_Get())));
     Replay_StorePitchMark(q + 0x30, AtBatScene_GetObject(AtBatScene_Get(), 4));
-    if (self->data[0x3605d] == 0) {
-        u8 v = ((u8 *)gAtBat)[0x37c3e];
+    if (((ReplayRecording *)((Replay *)self)->unk48)->unk3605D == 0) {
+        u8 v = ((AtBatState *)gAtBat)->brokenBat;
         if (v != 0) {
             Replay_StoreBrokenBat(q + 0x6c, v);
-            self->data[0x3605d] = ((u8 *)gAtBat)[0x37c3e];
+            ((ReplayRecording *)((Replay *)self)->unk48)->unk3605D = ((AtBatState *)gAtBat)->brokenBat;
         }
     }
-    if (self->m == 0 && ((u8 *)gAtBat)[0x375d8] == 8) {
-        self->m = self->n + 2;
+    if (((Replay *)self)->cut == 0 && ((AtBatState *)gAtBat)->view == 8) {
+        ((Replay *)self)->cut = ((Replay *)self)->frame + 2;
     }
 }
 #pragma c99 reset
 
 /* Gives the ball of the view of the at-bat. */
 s32 AtBatScene_GetBallModel(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC0);
+    return (s32)((AtBatScene *)arg0)->props[0];
 }
 
 /* Gives the shadow of the ball of the view of the at-bat. */
 s32 AtBatScene_GetBallShadow(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC4);
+    return (s32)((AtBatScene *)arg0)->props[1];
 }
 #pragma use_lmw_stmw on
 typedef struct { u8 b[0x12]; } N52E07C;
@@ -1104,22 +1110,22 @@ void Replay_RecordHit(void * self__) {
     R52E07C *r;
     S52E07C *self = (S52E07C *)self_;
     Q52E07C *q;
-    if (self->n % 3 == 0) {
-        r = (R52E07C *)self->data + self->n / 3;
-        Replay_StoreCamera(r, *(s32 *)((u8 *)Play_GetScene() + 0x4c));
-        for (i = 0; i < 9; i++) Replay_StoreHitMan(&r->b[i], ((s32 *)((u8 *)Play_GetScene() + 0xf0))[i]);
-        for (i = 0; i < 4; i++) Replay_StoreHitMan(&r->c[i], ((s32 *)((u8 *)Play_GetScene() + 0xd0))[i]);
-        for (i = 0; i < 1; i++) Replay_StoreStandingMan(&((M52E07C *)r->d)[i], ((s32 *)((u8 *)Play_GetScene() + 0xcc))[i]);
-        for (i = 0; i < 2; i++) Replay_StoreStandingMan(&r->e[i], ((s32 *)((u8 *)Play_GetScene() + 0xc4))[i]);
-        for (i = 0; i < 4; i++) Replay_StoreHitMan(&r->f[i], ((s32 *)((u8 *)Play_GetScene() + 0xe0))[i]);
-        Replay_StoreObject(r->g, *(s32 *)((u8 *)Play_GetScene() + 0x9c));
-        Replay_StoreObject(r->h, *(s32 *)((u8 *)Play_GetScene() + 0xa8));
-        Replay_StoreObject(r->i, *(s32 *)((u8 *)Play_GetScene() + 0xb8));
+    if (((Replay *)self)->frame % 3 == 0) {
+        r = (R52E07C *)((ReplayRecording *)((Replay *)self)->unk48)->keys[((Replay *)self)->frame / 3];
+        Replay_StoreCamera(r, ((s32)((PlayScene *)Play_GetScene())->camera));
+        for (i = 0; i < 9; i++) Replay_StoreHitMan(&r->b[i], ((s32)((PlayScene *)Play_GetScene())->fielders[i]));
+        for (i = 0; i < 4; i++) Replay_StoreHitMan(&r->c[i], ((s32)((PlayScene *)Play_GetScene())->runners[i]));
+        for (i = 0; i < 1; i++) Replay_StoreStandingMan(&((M52E07C *)r->d)[i], ((s32)((PlayScene *)Play_GetScene())->runners[i - 1]));
+        for (i = 0; i < 2; i++) Replay_StoreStandingMan(&r->e[i], ((s32)((PlayScene *)Play_GetScene())->coaches[i]));
+        for (i = 0; i < 4; i++) Replay_StoreHitMan(&r->f[i], ((s32)((PlayScene *)Play_GetScene())->umpires[i]));
+        Replay_StoreObject(r->g, ((s32)((PlayScene *)Play_GetScene())->props[1]));
+        Replay_StoreObject(r->h, ((s32)((PlayScene *)Play_GetScene())->props[4]));
+        Replay_StoreObject(r->i, ((s32)((PlayScene *)Play_GetScene())->props[8]));
     }
-    q = &((B52E07C *)self->data)->q[self->n];
-    for (i = 0; i < 9; i++) Replay_StoreFielderMotion(q->a[i], ((s32 *)((u8 *)Play_GetScene() + 0xf0))[i]);
-    for (i = 0; i < 4; i++) Replay_StoreRunnerMotion(q->b[i], ((s32 *)((u8 *)Play_GetScene() + 0xd0))[i]);
-    for (i = 0; i < 4; i++) Replay_StoreUmpireMotion(q->c[i], ((s32 *)((u8 *)Play_GetScene() + 0xe0))[i]);
+    q = (Q52E07C *)((ReplayRecording *)((Replay *)self)->unk48)->ticks[((Replay *)self)->frame];
+    for (i = 0; i < 9; i++) Replay_StoreFielderMotion(q->a[i], ((s32)((PlayScene *)Play_GetScene())->fielders[i]));
+    for (i = 0; i < 4; i++) Replay_StoreRunnerMotion(q->b[i], ((s32)((PlayScene *)Play_GetScene())->runners[i]));
+    for (i = 0; i < 4; i++) Replay_StoreUmpireMotion(q->c[i], ((s32)((PlayScene *)Play_GetScene())->umpires[i]));
     q->d = ((FieldPlay *)gField)->holder;
     Replay_NoteHomeRun(self);
 }
@@ -1128,10 +1134,10 @@ void Replay_RecordHit(void * self__) {
 /* Notes the moment at which the play became a home run and of what kind. */
 void Replay_NoteHomeRun(void *arg0) {
     u8 *p = ((Replay *)arg0)->unk48;
-    if (*(u16 *)(p + 0x36054) == 0 && ((FieldPlay *)gField)->unk1BF != 0) {
-        *(u16 *)(p + 0x36054) = ((Replay *)arg0)->unk148;
-        *(u8 *)(((Replay *)arg0)->unk48 + 0x36064) = Play_GetHomeRunKind();
-        *(u8 *)(((Replay *)arg0)->unk48 + 0x36065) = ((MatchState *)gMatch)->hitSide;
+    if (((ReplayRecording *)p)->endFrame == 0 && ((FieldPlay *)gField)->unk1BF != 0) {
+        ((ReplayRecording *)p)->endFrame = ((Replay *)arg0)->frame;
+        ((ReplayRecording *)((Replay *)arg0)->unk48)->homeRunKind = Play_GetHomeRunKind();
+        ((ReplayRecording *)((Replay *)arg0)->unk48)->hitSide = ((MatchState *)gMatch)->hitSide;
     }
 }
 typedef struct { u8 pad0[0xC4]; s32 c4[2]; s32 cc; s32 d0[8]; s32 f0[9]; s32 x114; } C52E358;
@@ -1146,19 +1152,19 @@ void Replay_StartHitPart(void * self_) {
     extern void Replay_StoreCoachLook(void *, s32);
     extern void Replay_StoreLooseBat(void *, s32);
     s32 i;
-    *(s32 *)(self + 0x140) = 1;
-    *(u16 *)(*(u8 **)(self + 0x48) + 0x36052) = *(u16 *)(self + 0x148);
+    ((Replay *)self)->phase = 1;
+    ((ReplayRecording *)((Replay *)self)->unk48)->hitFrame = ((Replay *)self)->frame;
     for (i = 0; i < 9; i++) {
-        Replay_StoreFielderLook(((G52E358 *)*(u8 **)(self + 0x48))->a + i, (void *)(((C52E358 *)((s32 (*)())Play_GetScene)())->f0[i]));
+        Replay_StoreFielderLook((A52E358 *)((ReplayRecording *)((Replay *)self)->unk48)->hitFielders[i], (void *)(((C52E358 *)((s32 (*)())Play_GetScene)())->f0[i]));
     }
     for (i = 0; i < 4; i++) {
-        Replay_StoreHitRunnerLook(((G52E358 *)*(u8 **)(self + 0x48))->c + i, ((C52E358 *)((s32 (*)())Play_GetScene)())->d0[i]);
+        Replay_StoreHitRunnerLook((B52E358 *)((ReplayRecording *)((Replay *)self)->unk48)->hitRunners[i], ((C52E358 *)((s32 (*)())Play_GetScene)())->d0[i]);
     }
-    Replay_StoreOnDeckLook(*(u8 **)(self + 0x48) + 0x35DE4, *(s32 *)(((s32 (*)())Play_GetScene)() + 0xCC));
+    Replay_StoreOnDeckLook(((ReplayRecording *)((Replay *)self)->unk48)->onDeck, *(s32 *)(((s32 (*)())Play_GetScene)() + 0xCC));
     for (i = 0; i < 2; i++) {
-        Replay_StoreCoachLook(((G52E358 *)*(u8 **)(self + 0x48))->d + i, ((C52E358 *)((s32 (*)())Play_GetScene)())->c4[i]);
+        Replay_StoreCoachLook((A52E358 *)((ReplayRecording *)((Replay *)self)->unk48)->extras[i], ((C52E358 *)((s32 (*)())Play_GetScene)())->c4[i]);
     }
-    Replay_StoreLooseBat(*(u8 **)(self + 0x48) + 0x3603C, *(s32 *)(((s32 (*)())Play_GetScene)() + 0x114));
+    Replay_StoreLooseBat(((ReplayRecording *)((Replay *)self)->unk48)->ball, *(s32 *)(((s32 (*)())Play_GetScene)() + 0x114));
 }
 
 #pragma cplusplus on
@@ -1177,7 +1183,7 @@ extern "C" void Replay_WriteCaption(void *arg0) {
     Caption_52E4A0 caption;
     caption.text = emptyText_52E4A0;
     u16 length = 0;
-    Replay_WriteInningText(&caption, 200, self->data->text[4], self->data->text[5], &length);
+    Replay_WriteInningText(&caption, 200, ((ReplayRecording *)((Replay *)self)->unk48)->text[4], ((ReplayRecording *)((Replay *)self)->unk48)->text[5], &length);
     /* closes the text */
     {
         const u16 &end = 0xFFFF;
@@ -1186,7 +1192,7 @@ extern "C" void Replay_WriteCaption(void *arg0) {
         text[length] = end;
         length = next;
     }
-    self->caption->refresh();
+    ((Model_52C8A4 *)((Replay *)self)->caption)->refresh();
 }
 #pragma opt_dead_assignments reset
 #pragma legacy_struct_alignment reset
@@ -1199,36 +1205,36 @@ void Replay_StartPlayback(u8 *self, s32 a, u8 b) {
     void Replay_SelectRecording(u8 *arg0);
     extern void Replay_RestoreBallpark(void *);
     ((MatchState *)gMatch)->isReplay = 1;
-    ((Replay *)self)->unk138 = 2;
-    ((Replay *)self)->unk13C = a;
-    ((Replay *)self)->unk140 = 0;
-    ((Replay *)self)->unk144 = b;
-    ((Replay *)self)->unk148 = 0;
+    ((Replay *)self)->state = 2;
+    ((Replay *)self)->kind = a;
+    ((Replay *)self)->phase = 0;
+    ((Replay *)self)->shown = b;
+    ((Replay *)self)->frame = 0;
     ((Replay *)self)->unk14E = 0;
     if (Stadium_Get() != 0) {
         u8 v;
         Ballpark_SetAtBatView(Stadium_Get(), 8);
-        v = *(u8 *)(((Replay *)self)->unk48 + 0x36065);
+        v = ((ReplayRecording *)((Replay *)self)->unk48)->hitSide;
         if (v != 0 && v != 5) {
             Stadium_ShowOutside(((void *(*)(void *))Ballpark_GetStadium)(Stadium_Get()));
         }
     }
     Replay_SelectRecording(self);
-    Replay_RestoreBallpark(((Replay *)self)->unk48 + 0x35520);
-    if (((Replay *)self)->unk13C == 1) {
-        if (((Replay *)self)->unk168 < 8) {
-            ((Replay *)self)->unk148 = *(u16 *)(((Replay *)self)->unk48 + 0x36052);
+    Replay_RestoreBallpark(((ReplayRecording *)((Replay *)self)->unk48)->text);
+    if (((Replay *)self)->kind == 1) {
+        if (((Replay *)self)->reason < 8) {
+            ((Replay *)self)->frame = ((ReplayRecording *)((Replay *)self)->unk48)->hitFrame;
         }
-        ((Replay *)self)->unk170 = 0;
+        ((Replay *)self)->loops = 0;
         ((Replay *)self)->unk172 = -1;
         ((Replay *)self)->unk173 = -1;
         ((Replay *)self)->unk174 = -1;
         ((Replay *)self)->unk175 = -1;
     }
-    if (((Replay *)self)->unk13C == 2 && ((Replay *)self)->unk80 != 0) {
+    if (((Replay *)self)->kind == 2 && ((Replay *)self)->caption != 0) {
         Replay_WriteCaption(self);
     }
-    ReplaySteps_Set((s32 *)(self + 0x1D0), 0, 0);
+    ReplaySteps_Set((s32 *)(((Replay *)self)->steps2), 0, 0);
 }
 #pragma dont_inline reset
 typedef struct Replay_52C8A4 Replay_52C8A4;
@@ -1254,9 +1260,9 @@ void Replay_UpdatePlayback(void * self_) {
     u8 Replay_IsSignFading(void *arg0);
     u8 * self = (u8 *)self_;
     Replay_UpdateSteps(self);
-    if (self[0x188] != 0) return;
-    if (self[0x14E] != 0) {
-        if (((MatchState *)gMatch)->unk3B3 != 0) {
+    if (((Replay *)self)->unk188 != 0) return;
+    if (((Replay *)self)->unk14E != 0) {
+        if (gMatch->unk3B3 != 0) {
             if (!((s32 (*)(u8 *))Replay_IsSignFading)(self)) {
                 Replay_EndPlayback(self);
                 return;
@@ -1266,19 +1272,19 @@ void Replay_UpdatePlayback(void * self_) {
             return;
         }
     }
-    if (*(u16 *)(self + 0x148) >= *(u16 *)(*(u8 **)(self + 0x48) + 0x36050)) return;
-    if (*(u16 *)(self + 0x148) >= *(u16 *)(*(u8 **)(self + 0x48) + 0x36050) - 15) ((void (*)(u8 *, u8))(Replay_StartClosing))(self, 1);
-    if (*(s32 *)(self + 0x13C) == 1) {
-        if (!ReplayWipe_IsCovering(*(void **)(self + 0x160))) return;
+    if (((Replay *)self)->frame >= ((ReplayRecording *)((Replay *)self)->unk48)->frames) return;
+    if (((Replay *)self)->frame >= ((ReplayRecording *)((Replay *)self)->unk48)->frames - 15) ((void (*)(u8 *, u8))(Replay_StartClosing))(self, 1);
+    if (((Replay *)self)->kind == 1) {
+        if (!ReplayWipe_IsCovering(((Replay *)self)->sound)) return;
     }
     if ((u8)Screen_IsFadeOver() && ((s32 (*)(u8 *))Replay_IsSignGone)(self)) {
-        switch (*(s32 *)(self + 0x13C)) {
+        switch (((Replay *)self)->kind) {
         case 1:
         case 2: {
-            if ((*(u32 *)((u8 *)Input_GetPad(0) + 0x14) & 0x3C1) || (*(u32 *)((u8 *)Input_GetPad(1) + 0x14) & 0x3C1)) {
+            if ((((InputPad *)Input_GetPad(0))->pressed & 0x3C1) || (((InputPad *)Input_GetPad(1))->pressed & 0x3C1)) {
                 ((void (*)(u8 *, u8))(Replay_StartClosing))(self, 0);
             }
-            if (gGameState[0x2B8] == 0 || gGameState[0x2B9] == 0) {
+            if (((GameState *)gGameState)->controllers[0] == 0 || ((GameState *)gGameState)->controllers[1] == 0) {
                 void *a = PadManager_GetRemote(Engine_GetPad(), 0);
                 void *b = PadManager_GetRemote(Engine_GetPad(), 0);
                 if (Btn52E674(a, 8) || Btn52E674(b, 8) || Btn52E674(a, 6) || Btn52E674(b, 6)) {
@@ -1297,10 +1303,10 @@ void Replay_UpdatePlayback(void * self_) {
                 n = 1;
                 break;
             }
-            if (*(u32 *)((u8 *)Input_GetPad(n) + 0x14) & 0x3C1) {
+            if (((InputPad *)Input_GetPad(n))->pressed & 0x3C1) {
                 ((void (*)(u8 *, u8))(Replay_StartClosing))(self, 0);
             }
-            if (gGameState[0x2B8] == 0 || gGameState[0x2B9] == 0) {
+            if (((GameState *)gGameState)->controllers[0] == 0 || ((GameState *)gGameState)->controllers[1] == 0) {
                 void *a = PadManager_GetRemote(Engine_GetPad(), 0);
                 void *b = PadManager_GetRemote(Engine_GetPad(), 0);
                 if (Btn52E674(a, 8) || Btn52E674(b, 8) || Btn52E674(a, 6) || Btn52E674(b, 6)) {
@@ -1311,26 +1317,26 @@ void Replay_UpdatePlayback(void * self_) {
         }
         }
     }
-    if (*(s32 *)(self + 0x13C) == 1) {
-        if (*(void **)(self + 0x160) == 0 || ReplayWipe_IsCovering(*(void **)(self + 0x160))) {
-        (*(u16 *)(self + 0x170))++;
-        if (*(s32 *)(self + 0x168) < 8) {
-            if (*(u16 *)(self + 0x170) < lbl_1_data_145590) return;
-            *(u16 *)(self + 0x170) = 0;
+    if (((Replay *)self)->kind == 1) {
+        if (((Replay *)self)->sound == 0 || ReplayWipe_IsCovering(((Replay *)self)->sound)) {
+        (((Replay *)self)->loops)++;
+        if (((Replay *)self)->reason < 8) {
+            if ((u16)((Replay *)self)->loops < lbl_1_data_145590) return;
+            ((Replay *)self)->loops = 0;
         }
         } else {
             return;
         }
     }
-    if (*(s32 *)(self + 0x140) == 0) {
-        u16 end = *(u16 *)(*(u8 **)(self + 0x48) + 0x36052);
-        if (end != 0 && *(u16 *)(self + 0x148) >= end) {
+    if (((Replay *)self)->phase == 0) {
+        u16 end = ((ReplayRecording *)((Replay *)self)->unk48)->hitFrame;
+        if (end != 0 && ((Replay *)self)->frame >= end) {
             Replay_ChangeToHitPart((struct Replay_52C8A4 *)self);
         }
     }
-    Replay_ReadKey(*(u8 **)(self + 0x48), ((u8 *)lbl_1_bss_1E828), *(u16 *)(self + 0x148), *(s32 *)(self + 0x140));
-    lbl_1_bss_1E9B0 = *(u8 **)(self + 0x48) + 0x20000 + *(u16 *)(self + 0x148) * 0x70 - 0x34A0;
-    switch (*(s32 *)(self + 0x140)) {
+    Replay_ReadKey(((Replay *)self)->unk48, ((u8 *)lbl_1_bss_1E828), ((Replay *)self)->frame, ((Replay *)self)->phase);
+    lbl_1_bss_1E9B0 = (u8 *)((ReplayRecording *)((Replay *)self)->unk48)->ticks[((Replay *)self)->frame];
+    switch (((Replay *)self)->phase) {
     case 0:
         Replay_UpdatePitchModels(self);
         break;
@@ -1361,10 +1367,10 @@ void Replay_TurnMenBehindPlate(u8 *self) {
     V52EACC r2;
     V52EACC r3;
     void *obj;
-    ((void (*)(void *, void *))Math_CopyPoint)(&a, *(u8 **)(self + 0x110) + 0x40);
+    ((void (*)(void *, void *))Math_CopyPoint)(&a, (u8 *)((Replay *)self)->props[0] + 0x40);
     {
         f32 d;
-        obj = *(void **)(self + 0xB8);
+        obj = ((Replay *)self)->unkB8;
         ((void (*)(void *, void *))Math_CopyPoint)(&b, ((void *(*)(void *))Model_GetPosition)(obj));
         d = F4_52EACC(b.v[0], b.v[2], a.v[0], a.v[2]);
         Model_SetRotation(obj, Math_SetVec4(r0.v, 0.0f, AT_52EACC(a.v[0] - b.v[0], a.v[2] - b.v[2]), 0.0f));
@@ -1374,7 +1380,7 @@ void Replay_TurnMenBehindPlate(u8 *self) {
     }
     {
         f32 d;
-        obj = *(void **)(self + 0xBC);
+        obj = ((Replay *)self)->unkBC;
         ((void (*)(void *, void *))Math_CopyPoint)(&c, ((void *(*)(void *))Model_GetPosition)(obj));
         d = F4_52EACC(c.v[0], c.v[2], a.v[0], a.v[2]);
         Model_SetRotation(obj, Math_SetVec4(r2.v, 0.0f, AT_52EACC(a.v[0] - c.v[0], a.v[2] - c.v[2]), 0.0f));
@@ -1444,58 +1450,58 @@ void Replay_TurnMenBehindPlate(u8 *);
 extern "C" void Replay_UpdatePitchModels(void *arg0) {
     s32 i;
     Replay_52C8A4 *self = (Replay_52C8A4 *)arg0;
-    if ((self->kind == 0 || self->kind == 1) && self->cut != 0) {
-        if (self->cut == self->frame) {
-            self->models[13]->show(1);
-            self->models[14]->show(1);
-            Model_SetShadowMode(self->models[1], 2);
+    if ((((Replay *)self)->kind == 0 || ((Replay *)self)->kind == 1) && ((Replay *)self)->cut != 0) {
+        if (((Replay *)self)->cut == ((Replay *)self)->frame) {
+            ((Model_52C8A4 *)((Replay *)self)->unkB8)->show(1);
+            ((Model_52C8A4 *)((Replay *)self)->unkBC)->show(1);
+            Model_SetShadowMode(((Model_52C8A4 *)((Replay *)self)->unk88), 2);
             if (Stadium_Get() != 0 && SCENE_52EC84 != 0) {
                 fn_1_2AD784((u8 *)SCENE_52EC84, 0);
             }
             Replay_TurnMenBehindPlate((u8 *)self);
-        } else if (self->cut < self->frame) {
+        } else if (((Replay *)self)->cut < ((Replay *)self)->frame) {
             Replay_TurnMenBehindPlate((u8 *)self);
         }
     }
-    if (self->kind == 0 && GLOBAL_52CE5C->mode == 2) {
+    if (((Replay *)self)->kind == 0 && ((AtBatState *)GLOBAL_52CE5C)->view == 2) {
         fn_1_2AD784((u8 *)SCENE_52EC84, 0);
     }
-    if (self->kind == 1 || self->kind == 2) {
+    if (((Replay *)self)->kind == 1 || ((Replay *)self)->kind == 2) {
         Ballpark_EndHighView(Stadium_Get());
         Stadium_ShowOutside(SCENE_52EC84);
         fn_1_2AD784((u8 *)SCENE_52EC84, 0);
     }
-    Replay_RestorePitcherMotion(KEYA_52EC84->pitcher, self->models[0], (void *)self->u198);
-    Replay_RestoreBatterPlace(KEYA_52EC84->batter, self->models[1]);
-    Replay_RestoreBatterMotion(TICKA_52EC84, self->models[1], (void *)self->u18C, (void *)self->u190, (void *)self->u194);
-    fn_1_537B38(TICKA_52EC84->swing, self->models[1]);
+    Replay_RestorePitcherMotion(KEYA_52EC84->pitcher, ((Model_52C8A4 *)((Replay *)self)->unk84), (void *)((Replay *)self)->unk198);
+    Replay_RestoreBatterPlace(KEYA_52EC84->batter, ((Model_52C8A4 *)((Replay *)self)->unk88));
+    Replay_RestoreBatterMotion(TICKA_52EC84, ((Model_52C8A4 *)((Replay *)self)->unk88), (void *)((Replay *)self)->unk18C, (void *)((Replay *)self)->unk190, (void *)((Replay *)self)->unk194);
+    fn_1_537B38(TICKA_52EC84->swing, ((Model_52C8A4 *)((Replay *)self)->unk88));
     for (i = 0; i < 8; i++) {
         Replay_RestoreFielder(KEYA_52EC84->fielders + i, self->models[i + 2]);
     }
     for (i = 0; i < 3; i++) {
         Replay_RestoreRunner(KEYA_52EC84->runners + i, self->models[i + 10]);
     }
-    Replay_RestorePlateUmpireMotion(KEYA_52EC84->catcher, self->models[13], (void *)self->u1A0);
-    Replay_RestoreCatcherPlace(KEYA_52EC84->umpire, self->models[14]);
-    Replay_RestoreCatcherMotion(TICKA_52EC84->umpire, self->models[14], (void *)self->u19C);
+    Replay_RestorePlateUmpireMotion(KEYA_52EC84->catcher, ((Model_52C8A4 *)((Replay *)self)->unkB8), (void *)((Replay *)self)->unk1A0);
+    Replay_RestoreCatcherPlace(KEYA_52EC84->umpire, ((Model_52C8A4 *)((Replay *)self)->unkBC));
+    Replay_RestoreCatcherMotion(TICKA_52EC84->umpire, ((Model_52C8A4 *)((Replay *)self)->unkBC), (void *)((Replay *)self)->unk19C);
     for (i = 0; i < 4; i++) {
         Replay_RestoreBaseUmpire(KEYA_52EC84->umpires + i, self->models[i + 31]);
     }
     {
         f32 pos[4] __attribute__((aligned(16)));
-        Replay_RestoreObject(&KEYA_52EC84->ball, self->props[0]);
-        Replay_RestoreShown(KEYA_52EC84->shadow, self->props[1]);
-        Node3D_SetPosition(self->props[1], Math_SetVec4(pos, self->props[0]->pos[0], 0.05f, self->props[0]->pos[2]));
-        Replay_RestoreObject(&KEYA_52EC84->marks, self->props[3]);
-        Replay_RestoreObject(&KEYA_52EC84->marks, self->props[4]);
-        self->props[4]->pos[1] = 0.05f;
+        Replay_RestoreObject(&KEYA_52EC84->ball, ((Model_52C8A4 *)((Replay *)self)->props[0]));
+        Replay_RestoreShown(KEYA_52EC84->shadow, ((Model_52C8A4 *)((Replay *)self)->props[1]));
+        Node3D_SetPosition(((Model_52C8A4 *)((Replay *)self)->props[1]), Math_SetVec4(pos, ((Model_52C8A4 *)((Replay *)self)->props[0])->pos[0], 0.05f, ((Model_52C8A4 *)((Replay *)self)->props[0])->pos[2]));
+        Replay_RestoreObject(&KEYA_52EC84->marks, ((Model_52C8A4 *)((Replay *)self)->props[3]));
+        Replay_RestoreObject(&KEYA_52EC84->marks, ((Model_52C8A4 *)((Replay *)self)->props[4]));
+        ((Model_52C8A4 *)((Replay *)self)->props[4])->pos[1] = 0.05f;
     }
-    if (*(f32 *)(self->camera + 0x40) < *(f32 *)(self->camera + 0x60)) {
-        BenchPlayers_SeatFromReplay(self->board, 1, self->data->near);
+    if (*(f32 *)((u8 *)((Replay *)self)->unk60 + 0x40) < *(f32 *)((u8 *)((Replay *)self)->unk60 + 0x60)) {
+        BenchPlayers_SeatFromReplay(((Replay *)self)->board, 1, ((Data_52C8A4 *)((Replay *)self)->unk48)->near);
     } else {
-        BenchPlayers_SeatFromReplay(self->board, 0, self->data->far);
+        BenchPlayers_SeatFromReplay(((Replay *)self)->board, 0, ((Data_52C8A4 *)((Replay *)self)->unk48)->far);
     }
-    BenchPlayers_UpdateClipping(self->board);
+    BenchPlayers_UpdateClipping(((Replay *)self)->board);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -1510,47 +1516,47 @@ void FieldBat_SetVisible(void *, s32);
 extern "C" void Replay_UpdateHitModels(void *arg0) {
     Replay_52C8A4 *self = (Replay_52C8A4 *)arg0;
     s32 i;
-    s32 key = self->frame / 3;
+    s32 key = ((Replay *)self)->frame / 3;
     s32 next = key;
-    s32 before = self->frame - 1;
-    s32 after = self->frame + 2;
+    s32 before = ((Replay *)self)->frame - 1;
+    s32 after = ((Replay *)self)->frame + 2;
     if (key - 3 < 0) {
         key = 0;
     }
-    if (next + 3 < self->data->frames) {
+    if (next + 3 < ((ReplayRecording *)((Replay *)self)->unk48)->frames) {
         next++;
     }
     if (before < 0) {
         before = 0;
     }
-    if (after > self->data->frames) {
-        after = self->data->frames;
+    if (after > ((ReplayRecording *)((Replay *)self)->unk48)->frames) {
+        after = ((ReplayRecording *)((Replay *)self)->unk48)->frames;
     }
     for (i = 0; i < 9; i++) {
-        u16 last = fn_1_52F4D0((u16 *)(((TickB_52EC84 *)&self->data->ticks[before])->fielders + i));
+        u16 last = fn_1_52F4D0((u16 *)((Move8_52EC84 *)&((ReplayRecording *)((Replay *)self)->unk48)->ticks[before][i * 8]));
         u16 now;
         u16 then;
         Replay_RestoreHitFielder(KEYB_52EFFC->fielders + i, self->models[i + 15]);
         Replay_RestoreFielderMotion(TICKB_52EFFC->fielders + i, self->models[i + 15]);
         Anim_UpdateBlend(fn_1_B9BD0(self->models[i + 15]), 0);
         now = fn_1_52F4D0((u16 *)(TICKB_52EFFC->fielders + i));
-        then = fn_1_52F4D0((u16 *)(((TickB_52EC84 *)&self->data->ticks[after])->fielders + i));
+        then = fn_1_52F4D0((u16 *)((Move8_52EC84 *)&((ReplayRecording *)((Replay *)self)->unk48)->ticks[after][i * 8]));
         if (now == then) {
             if (now == 0x11 || now == 0x12 || now == 0x13) {
                 f32 pos[4] __attribute__((aligned(16)));
                 Math_ClearVec4(pos);
-                Replay_GetManPlace(((KeyB_52EC84 *)&self->data->keys[next])->fielders + i, pos);
+                Replay_GetManPlace((Pose_52EC84 *)&((ReplayRecording *)((Replay *)self)->unk48)->keys[next][i * 18 + 14], pos);
                 Model_SetPosition(self->models[i + 15], pos);
             }
         } else if (then == 0x11 || then == 0x12 || then == 0x13) {
             f32 pos[4] __attribute__((aligned(16)));
             Math_ClearVec4(pos);
-            Replay_GetManPlace(((KeyB_52EC84 *)&self->data->keys[key])->fielders + i, pos);
+            Replay_GetManPlace((Pose_52EC84 *)&((ReplayRecording *)((Replay *)self)->unk48)->keys[key][i * 18 + 14], pos);
             Model_SetPosition(self->models[i + 15], pos);
         } else if (last == 0x11 || last == 0x12 || last == 0x13) {
             f32 pos[4] __attribute__((aligned(16)));
             Math_ClearVec4(pos);
-            Replay_GetManPlace(((KeyB_52EC84 *)&self->data->keys[key])->fielders + i, pos);
+            Replay_GetManPlace((Pose_52EC84 *)&((ReplayRecording *)((Replay *)self)->unk48)->keys[key][i * 18 + 14], pos);
             Model_SetPosition(self->models[i + 15], pos);
         }
     }
@@ -1558,7 +1564,7 @@ extern "C" void Replay_UpdateHitModels(void *arg0) {
         Replay_RestoreHitRunner(KEYB_52EFFC->runners + i, self->models[i + 24]);
         Replay_RestoreRunnerMotion(TICKB_52EFFC->runners + i, self->models[i + 24]);
     }
-    Replay_RestoreOnDeckBatter(&KEYB_52EFFC->thrower, self->models[28], self->ball[1]);
+    Replay_RestoreOnDeckBatter(&KEYB_52EFFC->thrower, ((Model_52C8A4 *)((Replay *)self)->steps1), ((Replay *)self)->ball[1]);
     for (i = 0; i < 2; i++) {
         Replay_RestoreCoach(KEYB_52EFFC->extras + i, self->models[i + 29]);
     }
@@ -1566,27 +1572,27 @@ extern "C" void Replay_UpdateHitModels(void *arg0) {
         Replay_RestoreHitUmpire(KEYB_52EFFC->umpires + i, self->models[i + 31]);
         Replay_RestoreUmpireMotion(TICKB_52EFFC->umpires + i, self->models[i + 31]);
     }
-    Replay_RestoreObject(&KEYB_52EFFC->ball, self->props[5]);
-    Replay_RestoreObject(&KEYB_52EFFC->shadow, self->props[6]);
+    Replay_RestoreObject(&KEYB_52EFFC->ball, ((Model_52C8A4 *)((Replay *)self)->props[5]));
+    Replay_RestoreObject(&KEYB_52EFFC->shadow, ((Model_52C8A4 *)((Replay *)self)->props[6]));
     {
         f32 pos[4] __attribute__((aligned(16)));
-        Node3D_SetPosition(self->props[7], Math_SetVec4(pos, self->props[5]->pos[0], 1.026739f, self->props[5]->pos[2]));
+        Node3D_SetPosition(((Model_52C8A4 *)((Replay *)self)->props[7]), Math_SetVec4(pos, ((Model_52C8A4 *)((Replay *)self)->props[5])->pos[0], 1.026739f, ((Model_52C8A4 *)((Replay *)self)->props[5])->pos[2]));
     }
-    self->props[7]->show(Node_IsVisible(self->props[5]));
-    FieldBat_SetVisible(self->ball[1], 1);
-    FieldBat_SetVisible(self->ball[0], 1);
-    if (self->data->u6056 != 0 && self->frame == self->data->u6056) {
-        u8 weather = ((MatchState *)gMatch)->unk22;
-        ((MatchState *)gMatch)->unk22 = 0;
-        Effect_StartSplash(self->u15C, self->props[5]->pos[0], self->props[5]->pos[1], self->props[5]->pos[2]);
-        ((MatchState *)gMatch)->unk22 = weather;
+    ((Model_52C8A4 *)((Replay *)self)->props[7])->show(Node_IsVisible(((Model_52C8A4 *)((Replay *)self)->props[5])));
+    FieldBat_SetVisible(((Replay *)self)->ball[1], 1);
+    FieldBat_SetVisible(((Replay *)self)->ball[0], 1);
+    if (((ReplayRecording *)((Replay *)self)->unk48)->unk36056 != 0 && ((Replay *)self)->frame == ((ReplayRecording *)((Replay *)self)->unk48)->unk36056) {
+        u8 weather = ((MatchState *)gMatch)->menuTeam;
+        ((MatchState *)gMatch)->menuTeam = 0;
+        Effect_StartSplash(((Replay *)self)->unk15C, ((Model_52C8A4 *)((Replay *)self)->props[5])->pos[0], ((Model_52C8A4 *)((Replay *)self)->props[5])->pos[1], ((Model_52C8A4 *)((Replay *)self)->props[5])->pos[2]);
+        ((MatchState *)gMatch)->menuTeam = weather;
     }
-    if (*(f32 *)(self->camera + 0x40) < *(f32 *)(self->camera + 0x60)) {
-        BenchPlayers_SeatFromReplay(self->board, 1, self->data->near);
+    if (*(f32 *)((u8 *)((Replay *)self)->unk60 + 0x40) < *(f32 *)((u8 *)((Replay *)self)->unk60 + 0x60)) {
+        BenchPlayers_SeatFromReplay(((Replay *)self)->board, 1, ((Data_52C8A4 *)((Replay *)self)->unk48)->near);
     } else {
-        BenchPlayers_SeatFromReplay(self->board, 0, self->data->far);
+        BenchPlayers_SeatFromReplay(((Replay *)self)->board, 0, ((Data_52C8A4 *)((Replay *)self)->unk48)->far);
     }
-    BenchPlayers_UpdateClipping(self->board);
+    BenchPlayers_UpdateClipping(((Replay *)self)->board);
 }
 #pragma cplusplus reset
 
@@ -1618,11 +1624,11 @@ extern "C" void Replay_ChangeToHitPart(Replay_52C8A4 *self) {
     s32 kind;
     Replay_DestroyPitchModels((Dtor53F298 **)self);
     Replay_BuildHitModels(self);
-    kind = self->kind;
-    self->phase = 1;
+    kind = ((Replay *)self)->kind;
+    ((Replay *)self)->phase = 1;
     if (kind == 0) {
         u8 *match = (u8 *)gMatch;
-        if ((match[0x6C4] != 0 || match[0x6CD] == 1) && (match[0x6C5] != 0 || match[0x6CE] == 1)) {
+        if ((((MatchState *)match)->cpuBatting != 0 || ((MatchState *)match)->cpuRuns == 1) && (((MatchState *)match)->cpuFielding != 0 || ((MatchState *)match)->cpuFields == 1)) {
             PlayCamera_Start(VIEW_52F4DC + 0x40, 9);
         } else {
             Ballpark_EndHighView(Stadium_Get());
@@ -1653,7 +1659,7 @@ extern "C" void Replay_ChangeToHitPart(Replay_52C8A4 *self) {
     }
     {
         f32 scale[4] __attribute__((aligned(16)));
-        Model_SetScale(self->hit.throwers[0], Math_SetVec4(scale, 1.261753f, 1.261753f, 1.261753f));
+        Model_SetScale(((Model_52C8A4 *)((Replay *)self)->steps1), Math_SetVec4(scale, 1.261753f, 1.261753f, 1.261753f));
     }
     slot = (Model_52C8A4 **)self;
     for (s32 i = 0; i < 2; i++, slot++) {
@@ -1672,12 +1678,12 @@ extern "C" void Replay_ChangeToHitPart(Replay_52C8A4 *self) {
 /* Ends a replay and goes on to the next of the best plays, or closes. */
 void Replay_EndPlayback(u8 *arg0) {
     ((MatchState *)gMatch)->isReplay = 0;
-    ((Replay *)arg0)->unk138 = 0;
+    ((Replay *)arg0)->state = 0;
     Replay_DestroyScene(arg0);
-    if (((Replay *)arg0)->unk13C == 2 && ((Replay *)arg0)->unk14F != 0) {
-        if (((Replay *)arg0)->unk144 < 3) {
+    if (((Replay *)arg0)->kind == 2 && ((Replay *)arg0)->unk14F != 0) {
+        if (((Replay *)arg0)->shown < 3) {
             u8 r = Replay_GetNextHighlight(arg0);
-            Replay_StartPlayback(arg0, ((Replay *)arg0)->unk13C, r);
+            Replay_StartPlayback(arg0, ((Replay *)arg0)->kind, r);
         } else {
             Replay_DestroyOverlay(arg0);
         }
@@ -1704,48 +1710,48 @@ extern "C" void Replay_BuildOverlay(Replay_52C8A4 *self) {
     s32 corner;
     p = Memory_New(0x100);
     if (p != 0) p = Scene_Init(p);
-    self->scene2d = p;
-    Screen_AttachNode(self->scene2d, GameRoot_GetScreenLayer());
+    ((Replay *)self)->scene2d = p;
+    Screen_AttachNode(((Replay *)self)->scene2d, GameRoot_GetScreenLayer());
     p = Memory_New(0x2C0);
     if (p != 0) p = Camera_Create(p);
-    self->camera2d = p;
-    Screen_AttachNode(p, self->scene2d);
-    Camera_SetClearsDepth(self->camera2d, 0);
-    s32 kind = self->kind;
-    self->u154 = 0;
+    ((Replay *)self)->camera2d = p;
+    Screen_AttachNode(p, ((Replay *)self)->scene2d);
+    Camera_SetClearsDepth(((Replay *)self)->camera2d, 0);
+    s32 kind = ((Replay *)self)->kind;
+    ((Replay *)self)->replayOverlay = 0;
     if ((u32)kind <= 1) {
-        self->u154 = ReplayOverlay_New(self, self->scene2d, 2);
-    } else if (self->kind == 2) {
+        ((Replay *)self)->replayOverlay = ReplayOverlay_New(self, ((Replay *)self)->scene2d, 2);
+    } else if (((Replay *)self)->kind == 2) {
         s32 width = Layout_GetWidth();
         s32 height = Layout_GetHeight();
         u8 *bars = (u8 *)__construct_new_array(Memory_NewArray(0x210), (void *)Quad_Create, (void *)Quad_Destroy, 0x100, 2);
         f32 top = height - lbl_1_data_145594;
         f32 right = width;
         f32 bottom = height;
-        self->bars = bars;
+        ((Replay *)self)->bars = bars;
         Math_SetRect(area, 0.0f, top, right, bottom);
-        Screen_AttachNode(self->bars + 0x100, self->scene2d);
-        Quad_SetRect(self->bars + 0x100, area);
+        Screen_AttachNode((u8 *)((Replay *)self)->bars + 0x100, ((Replay *)self)->scene2d);
+        Quad_SetRect((u8 *)((Replay *)self)->bars + 0x100, area);
         area[1] = 0.0f;
         area[3] = lbl_1_data_145594;
-        Screen_AttachNode(self->bars, self->scene2d);
-        Quad_SetRect(self->bars, area);
+        Screen_AttachNode(((u8 *)((Replay *)self)->bars), ((Replay *)self)->scene2d);
+        Quad_SetRect(((u8 *)((Replay *)self)->bars), area);
         Math_SetFourFloats(colour, 0.0f, 0.0f, 0.0f, 1.0f);
         s32 offset;
         s32 i;
         for (i = 0, offset = 0; i < 2; i++, offset += 0x100) {
             for (s32 corner = 0; corner < 4; corner++) {
-                Quad_SetCornerColor(self->bars + offset, corner, colour);
+                Quad_SetCornerColor((u8 *)((Replay *)self)->bars + offset, corner, colour);
             }
         }
-        if (self->caption == 0) {
-            self->caption = (Model_52C8A4 *)((void *(*)(void *, s32, u16))Label_Add)(self->scene2d, 100, 60);
-            Text_SetLineSpacing(self->caption, -10);
-            Pane_SetPosXY(self->caption, 15.0f, lbl_1_data_145598 + ((f32)height - lbl_1_data_145594));
-            self->caption->show(1);
+        if ((Model_52C8A4 *)((Replay *)self)->caption == 0) {
+            *(Model_52C8A4 **)&((Replay *)self)->caption = (Model_52C8A4 *)((void *(*)(void *, s32, u16))Label_Add)(((Replay *)self)->scene2d, 100, 60);
+            Text_SetLineSpacing(((Model_52C8A4 *)((Replay *)self)->caption), -10);
+            Pane_SetPosXY(((Model_52C8A4 *)((Replay *)self)->caption), 15.0f, lbl_1_data_145598 + ((f32)height - lbl_1_data_145594));
+            ((Model_52C8A4 *)((Replay *)self)->caption)->show(1);
         }
         Replay_WriteCaption(self);
-        self->u154 = ReplayOverlay_New(self, self->scene2d, 0);
+        ((Replay *)self)->replayOverlay = ReplayOverlay_New(self, ((Replay *)self)->scene2d, 0);
     }
 }
 #pragma dont_inline reset
@@ -1756,34 +1762,34 @@ extern "C" void __destroy_new_array(void *, void *);
 /* Removes the bars, the text and the sign of a replay. */
 extern "C" void Replay_DestroyOverlay(u8 *arg0) {
     VObjDel526A1C *p;
-    if (((Replay *)arg0)->unk7C != 0) {
-        __destroy_new_array(((Replay *)arg0)->unk7C, (void *)Quad_Destroy);
-        ((Replay *)arg0)->unk7C = 0;
+    if (((Replay *)arg0)->bars != 0) {
+        __destroy_new_array(((Replay *)arg0)->bars, (void *)Quad_Destroy);
+        ((Replay *)arg0)->bars = 0;
     }
-    p = *(VObjDel526A1C **)(arg0 + 0x80);
+    p = (VObjDel526A1C *)((Replay *)arg0)->caption;
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel526A1C **)(arg0 + 0x80) = 0;
+        *(VObjDel526A1C **)&((Replay *)arg0)->caption = 0;
     }
-    if (((Replay *)arg0)->unk154 != 0) {
-        Task_Kill(((Replay *)arg0)->unk154);
-        ((Replay *)arg0)->unk154 = 0;
+    if (((Replay *)arg0)->replayOverlay != 0) {
+        Task_Kill(((Replay *)arg0)->replayOverlay);
+        ((Replay *)arg0)->replayOverlay = 0;
     }
-    p = *(VObjDel526A1C **)(arg0 + 0x68);
+    p = (VObjDel526A1C *)((Replay *)arg0)->camera2d;
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel526A1C **)(arg0 + 0x68) = 0;
+        *(VObjDel526A1C **)&((Replay *)arg0)->camera2d = 0;
     }
-    p = *(VObjDel526A1C **)(arg0 + 0x64);
+    p = (VObjDel526A1C *)((Replay *)arg0)->scene2d;
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel526A1C **)(arg0 + 0x64) = 0;
+        *(VObjDel526A1C **)&((Replay *)arg0)->scene2d = 0;
     }
 }
 
@@ -1804,16 +1810,16 @@ extern "C" void Replay_BuildScene(void *arg0) {
     if (p != 0) {
         p = Scene_Init(p);
     }
-    ((Replay *)arg0)->unk5C = p;
+    ((Replay *)arg0)->scene = p;
     p = MatchLoad_GetLayer((void *)MatchLoad_Get(), 2);
-    Screen_AttachNode(((Replay *)arg0)->unk5C, p);
+    Screen_AttachNode(((Replay *)arg0)->scene, p);
 
     p = Memory_New(0x2C0);
     if (p != 0) {
         p = Camera_Create(p);
     }
     ((Replay *)arg0)->unk60 = p;
-    Screen_AttachNode(p, ((Replay *)arg0)->unk5C);
+    Screen_AttachNode(p, ((Replay *)arg0)->scene);
     Camera_SetLookAt(((Replay *)arg0)->unk60,
                 Math_SetVec4(eye, 0.0f, 2210.0f, 1820.0f),
                 Math_SetVec4(target, 0.0f, -2210.0f, -2500.0f),
@@ -1825,37 +1831,37 @@ extern "C" void Replay_BuildScene(void *arg0) {
     if (p != 0) {
         p = Node_Init(p);
     }
-    ((Replay *)arg0)->unk6C = p;
-    Screen_AttachNode(p, ((Replay *)arg0)->unk5C);
+    ((Replay *)arg0)->group6C = p;
+    Screen_AttachNode(p, ((Replay *)arg0)->scene);
 
     p = Memory_New(0x40);
     if (p != 0) {
         p = Node_Init(p);
     }
-    ((Replay *)arg0)->unk74 = p;
-    Screen_AttachNode(p, ((Replay *)arg0)->unk5C);
+    ((Replay *)arg0)->group74 = p;
+    Screen_AttachNode(p, ((Replay *)arg0)->scene);
 
     p = Memory_New(0x40);
     if (p != 0) {
         p = Node_Init(p);
     }
-    ((Replay *)arg0)->unk70 = p;
-    Screen_AttachNode(p, ((Replay *)arg0)->unk5C);
+    ((Replay *)arg0)->group70 = p;
+    Screen_AttachNode(p, ((Replay *)arg0)->scene);
 
     p = Memory_New(0x1990);
     if (p != 0) {
         p = ModelSet_Create(p);
     }
-    ((Replay *)arg0)->unk78 = p;
-    ModelSet_Init(p, ((Replay *)arg0)->unk70, 0);
+    ((Replay *)arg0)->players = p;
+    ModelSet_Init(p, ((Replay *)arg0)->group70, 0);
 
     p = Memory_New(0x10);
     if (p != 0) {
         p = BenchPlayers_Create(p);
     }
-    ((Replay *)arg0)->unk1C4 = p;
-    BenchPlayers_Build(p, *(s32 *)((u8 *)gMatch + 0x19EF8), ((Replay *)arg0)->unk78, 3, 7);
-    BenchPlayers_SetVisible(((Replay *)arg0)->unk1C4, 0);
+    ((Replay *)arg0)->board = p;
+    BenchPlayers_Build(p, ((s32)gMatch->away), ((Replay *)arg0)->players, 3, 7);
+    BenchPlayers_SetVisible(((Replay *)arg0)->board, 0);
 }
 
 #pragma cplusplus reset
@@ -1918,25 +1924,25 @@ extern "C" void Replay_BuildPitchModels(void *arg0) {
     Model_52C8A4 *man;
     model = (Model_52C8A4 *)Memory_New(0x1C30);
     if (model != 0) model = (Model_52C8A4 *)PlatePitcherModel_Create(model);
-    self->models[0] = model;
-    PlatePitcherModel_Init(model, self->players);
+    *(Model_52C8A4 **)&((Replay *)self)->unk84 = model;
+    PlatePitcherModel_Init(model, ((Replay *)self)->players);
     model->show(1);
-    Replay_RestorePitcherLook(self->data->pitcher, model);
+    Replay_RestorePitcherLook(((Data_52C8A4 *)((Replay *)self)->unk48)->pitcher, model);
     Model_SetAccessory1(model, 0);
     Model_SetAccessory2(model, 0);
     model = (Model_52C8A4 *)Memory_New(0x22A0);
     if (model != 0) model = (Model_52C8A4 *)PlateBatterModel_Create(model);
-    self->models[1] = model;
-    model->attach(self->players, 1);
+    *(Model_52C8A4 **)&((Replay *)self)->unk88 = model;
+    model->attach(((Replay *)self)->players, 1);
     {
         f32 angle[4] __attribute__((aligned(16)));
         Model_SetRotation(model, Math_SetVec4(angle, 0.0f, 3.1415927f, 0.0f));
     }
     model->show(1);
-    Replay_RestoreBatterLook(self->data->batter, model);
+    Replay_RestoreBatterLook(((Data_52C8A4 *)((Replay *)self)->unk48)->batter, model);
     Anim_SetPoseChange(fn_1_B9BD0(model), self->resources);
-    if (self->kind == 2) {
-        Model_SetShadowMode(self->models[1], 2);
+    if (((Replay *)self)->kind == 2) {
+        Model_SetShadowMode(((Model_52C8A4 *)((Replay *)self)->unk88), 2);
     } else if (Stadium_Get() != 0 && SCENE_52EC84 != 0) {
         fn_1_2AD784((u8 *)SCENE_52EC84, 1);
     }
@@ -1944,50 +1950,50 @@ extern "C" void Replay_BuildPitchModels(void *arg0) {
         man = (Model_52C8A4 *)Memory_New(0x1C30);
         if (man != 0) man = (Model_52C8A4 *)FielderModel_Create(man);
         self->models[i + 2] = man;
-        FielderModel_Init(man, self->players);
+        FielderModel_Init(man, ((Replay *)self)->players);
         man->show(0);
-        Replay_RestoreFielderLook(self->data->fielders + i, man);
+        Replay_RestoreFielderLook((ActorA_52C8A4 *)((ReplayRecording *)((Replay *)self)->unk48)->fielders[i], man);
     }
     for (s32 i = 0; i < 3; i++) {
         Model_52C8A4 *runner = (Model_52C8A4 *)Memory_New(0x1C30);
         if (runner != 0) runner = (Model_52C8A4 *)RunnerModel_Create(runner);
         self->models[i + 10] = runner;
-        RunnerModel_Init(runner, self->players);
+        RunnerModel_Init(runner, ((Replay *)self)->players);
         runner->show(0);
-        Replay_RestoreRunnerLook(self->data->runners + i, runner);
+        Replay_RestoreRunnerLook((ActorB_52C8A4 *)((ReplayRecording *)((Replay *)self)->unk48)->runners[i], runner);
     }
     {
         f32 pos[4] __attribute__((aligned(16)));
         f32 angle[4] __attribute__((aligned(16)));
         man = (Model_52C8A4 *)Memory_New(0x1C30);
         if (man != 0) man = (Model_52C8A4 *)PlateUmpireModel_Create(man);
-        self->models[13] = man;
-        PlateUmpireModel_Init(man, self->players);
+        *(Model_52C8A4 **)&((Replay *)self)->unkB8 = man;
+        PlateUmpireModel_Init(man, ((Replay *)self)->players);
         Model_SetPosition(man, Math_SetVec4(pos, 0.0f, 0.0f, 30.534781f));
         Model_SetRotation(man, Math_SetVec4(angle, 0.0f, 3.1415927f, 0.0f));
         man->show(Replay_AreMenBehindPlateShown(self));
         MatchLoad_GetCrew((void *)MatchLoad_Get());
-        Replay_RestorePlateUmpireLook(self->data->umpires, man);
+        Replay_RestorePlateUmpireLook(((Data_52C8A4 *)((Replay *)self)->unk48)->umpires, man);
     }
     {
         f32 pos[4] __attribute__((aligned(16)));
         f32 angle[4] __attribute__((aligned(16)));
         man = (Model_52C8A4 *)Memory_New(0x1C30);
         if (man != 0) man = (Model_52C8A4 *)PlateCatcherModel_Create(man);
-        self->models[14] = man;
-        PlateCatcherModel_Init(man, self->players);
+        *(Model_52C8A4 **)&((Replay *)self)->unkBC = man;
+        PlateCatcherModel_Init(man, ((Replay *)self)->players);
         Model_SetPosition(man, Math_SetVec4(pos, 0.0f, 0.0f, 20.534781f));
         Model_SetRotation(man, Math_SetVec4(angle, 0.0f, 3.1415927f, 0.0f));
         man->show(Replay_AreMenBehindPlateShown(self));
-        Replay_RestoreCatcherLook(self->data->fielders, man);
+        Replay_RestoreCatcherLook(((Data_52C8A4 *)((Replay *)self)->unk48)->fielders, man);
     }
     for (s32 i = 0; i < 4; i++) {
         Model_52C8A4 *umpire = (Model_52C8A4 *)Memory_New(0x1C30);
         if (umpire != 0) umpire = (Model_52C8A4 *)FieldUmpireModel_Create(umpire);
         self->models[i + 31] = umpire;
-        FieldUmpireModel_Init(umpire, self->players);
+        FieldUmpireModel_Init(umpire, ((Replay *)self)->players);
         umpire->show(0);
-        Replay_RestoreBaseUmpireLook(self->data->umpires + i, umpire);
+        Replay_RestoreBaseUmpireLook((ActorA_52C8A4 *)((ReplayRecording *)((Replay *)self)->unk48)->umpires[i], umpire);
     }
     {
         f32 scale[4] __attribute__((aligned(16)));
@@ -1997,12 +2003,12 @@ extern "C" void Replay_BuildPitchModels(void *arg0) {
         RenderState_SetCulling(look, 1);
         p = Memory_New(0x110);
         if (p != 0) p = ModelNode_Init(p);
-        self->props[0] = (Model_52C8A4 *)p;
-        Screen_AttachNode(p, self->group70);
-        SceneObject_SetShape(self->props[0], FILE_model_game, 0x40000020);
-        Node3D_SetScale(self->props[0], Math_SetVec4(scale, 0.56529f, 0.56529f, 0.56529f));
-        ModelNode_SetRenderState(self->props[0], look);
-        self->props[0]->show(0);
+        *(Model_52C8A4 **)&((Replay *)self)->props[0] = (Model_52C8A4 *)p;
+        Screen_AttachNode(p, ((Replay *)self)->group70);
+        SceneObject_SetShape(((Model_52C8A4 *)((Replay *)self)->props[0]), FILE_model_game, 0x40000020);
+        Node3D_SetScale(((Model_52C8A4 *)((Replay *)self)->props[0]), Math_SetVec4(scale, 0.56529f, 0.56529f, 0.56529f));
+        ModelNode_SetRenderState(((Model_52C8A4 *)((Replay *)self)->props[0]), look);
+        ((Model_52C8A4 *)((Replay *)self)->props[0])->show(0);
         if (look != 0) look->release();
     }
     {
@@ -2011,12 +2017,12 @@ extern "C" void Replay_BuildPitchModels(void *arg0) {
         Model_52C8A4 *look = (Model_52C8A4 *)RenderState_GetUnlit();
         p = Memory_New(0x110);
         if (p != 0) p = ModelNode_Init(p);
-        self->props[1] = (Model_52C8A4 *)p;
-        Screen_AttachNode(p, self->group74);
-        SceneObject_SetShape(self->props[1], FILE_model_game, 0x40003400);
-        Node3D_SetScale(self->props[1], Math_SetVec4(scale, 0.56529f, 0.0f, 0.56529f));
-        ModelNode_SetRenderState(self->props[1], look);
-        self->props[1]->show(0);
+        *(Model_52C8A4 **)&((Replay *)self)->props[1] = (Model_52C8A4 *)p;
+        Screen_AttachNode(p, ((Replay *)self)->group74);
+        SceneObject_SetShape(((Model_52C8A4 *)((Replay *)self)->props[1]), FILE_model_game, 0x40003400);
+        Node3D_SetScale(((Model_52C8A4 *)((Replay *)self)->props[1]), Math_SetVec4(scale, 0.56529f, 0.0f, 0.56529f));
+        ModelNode_SetRenderState(((Model_52C8A4 *)((Replay *)self)->props[1]), look);
+        ((Model_52C8A4 *)((Replay *)self)->props[1])->show(0);
         if (look != 0) look->release();
     }
     {
@@ -2026,35 +2032,35 @@ extern "C" void Replay_BuildPitchModels(void *arg0) {
         Model_52C8A4 *look = (Model_52C8A4 *)RenderState_GetUnlit();
         p = Memory_New(0x110);
         if (p != 0) p = ModelNode_Init(p);
-        self->props[2] = (Model_52C8A4 *)p;
-        Screen_AttachNode(p, self->group70);
-        SceneObject_SetShape(self->props[2], FILE_model_game, 0x400128A0);
-        self->props[2]->pos[0] = fn_1_530598((int *)self->data->pitcher) != 0 ? 8.78f : -8.78f;
-        mound = GLOBAL_52CE5C->mode == 2 ? 0.25f - self->data->mound : 0.0f;
-        self->props[2]->pos[1] = 2.88f - mound;
-        self->props[2]->pos[2] = -187.17f;
-        Node3D_SetScale(self->props[2], Math_SetVec4(scale, 0.8f, 0.8f, 0.8f));
-        ModelNode_SetRenderState(self->props[2], look);
+        *(Model_52C8A4 **)&((Replay *)self)->props[2] = (Model_52C8A4 *)p;
+        Screen_AttachNode(p, ((Replay *)self)->group70);
+        SceneObject_SetShape(((Model_52C8A4 *)((Replay *)self)->props[2]), FILE_model_game, 0x400128A0);
+        ((Model_52C8A4 *)((Replay *)self)->props[2])->pos[0] = fn_1_530598((int *)((Data_52C8A4 *)((Replay *)self)->unk48)->pitcher) != 0 ? 8.78f : -8.78f;
+        mound = ((AtBatState *)GLOBAL_52CE5C)->view == 2 ? 0.25f - ((ReplayRecording *)((Replay *)self)->unk48)->mound : 0.0f;
+        ((Model_52C8A4 *)((Replay *)self)->props[2])->pos[1] = 2.88f - mound;
+        ((Model_52C8A4 *)((Replay *)self)->props[2])->pos[2] = -187.17f;
+        Node3D_SetScale(((Model_52C8A4 *)((Replay *)self)->props[2]), Math_SetVec4(scale, 0.8f, 0.8f, 0.8f));
+        ModelNode_SetRenderState(((Model_52C8A4 *)((Replay *)self)->props[2]), look);
         if (look != 0) look->release();
     }
     {
         void *p = Memory_New(0x110);
         if (p != 0) p = ModelNode_Init(p);
-        self->props[3] = (Model_52C8A4 *)p;
-        Screen_AttachNode(p, self->group70);
-        SceneObject_SetShape(self->props[3], FILE_PWM_mdl_main_Common, 0x400422D4);
-        self->props[3]->show(0);
+        *(Model_52C8A4 **)&((Replay *)self)->props[3] = (Model_52C8A4 *)p;
+        Screen_AttachNode(p, ((Replay *)self)->group70);
+        SceneObject_SetShape(((Model_52C8A4 *)((Replay *)self)->props[3]), FILE_PWM_mdl_main_Common, 0x400422D4);
+        ((Model_52C8A4 *)((Replay *)self)->props[3])->show(0);
     }
     {
         void *p = Memory_New(0x110);
         Model_52C8A4 *look;
         if (p != 0) p = ModelNode_Init(p);
-        self->props[4] = (Model_52C8A4 *)p;
-        Screen_AttachNode(p, self->group74);
-        SceneObject_SetShape(self->props[4], FILE_PWM_mdl_main_Common, 0x40053E3C);
-        self->props[4]->show(0);
+        *(Model_52C8A4 **)&((Replay *)self)->props[4] = (Model_52C8A4 *)p;
+        Screen_AttachNode(p, ((Replay *)self)->group74);
+        SceneObject_SetShape(((Model_52C8A4 *)((Replay *)self)->props[4]), FILE_PWM_mdl_main_Common, 0x40053E3C);
+        ((Model_52C8A4 *)((Replay *)self)->props[4])->show(0);
         look = (Model_52C8A4 *)RenderState_GetUnlit();
-        ModelNode_SetRenderState(self->props[4], look);
+        ModelNode_SetRenderState(((Model_52C8A4 *)((Replay *)self)->props[4]), look);
         if (look != 0) look->release();
     }
 }
@@ -2092,116 +2098,116 @@ extern "C" void Replay_BuildHitModels(void *arg0) {
     void *p;
     p = Memory_New(0x140);
     if (p != 0) p = FieldBat_Create(p);
-    self->ball[1] = p;
-    FieldBat_Init(p, (s32)self->group70);
-    FieldBat_SetVisible(self->ball[1], 0);
+    ((Replay *)self)->ball[1] = p;
+    FieldBat_Init(p, (s32)((Replay *)self)->group70);
+    FieldBat_SetVisible(((Replay *)self)->ball[1], 0);
     for (s32 i = 0; i < 9; i++) {
         p = Memory_New(0x1C30);
         if (p != 0) p = FielderModel_Create(p);
         self->hit.fielders[i] = (Model_52C8A4 *)p;
         Anim_SetWaistUnmirrored(fn_1_B9BD0(p), 1);
         Model_52C8A4 *man = self->hit.fielders[i];
-        if (self->data->hitFrame != 0) {
-            FielderModel_Init(man, self->players);
+        if (((ReplayRecording *)((Replay *)self)->unk48)->hitFrame != 0) {
+            FielderModel_Init(man, ((Replay *)self)->players);
             if (i == 1) {
                 Model_SetRoleAndGear(man, 3);
             }
             man->show(0);
-            Replay_RestoreFielderLook(self->data->fielders2 + i, man);
+            Replay_RestoreFielderLook((ActorA_52C8A4 *)((ReplayRecording *)((Replay *)self)->unk48)->hitFielders[i], man);
         }
     }
-    Model_SetAccessory1(self->hit.fielders[0], 0);
-    Model_SetAccessory2(self->hit.fielders[0], 0);
+    Model_SetAccessory1(((Model_52C8A4 *)((Replay *)self)->unkC0[0]), 0);
+    Model_SetAccessory2(((Model_52C8A4 *)((Replay *)self)->unkC0[0]), 0);
     for (s32 i = 0; i < 4; i++) {
         p = Memory_New(0x1C30);
         if (p != 0) p = RunnerModel_Create(p);
         self->hit.runners[i] = (Model_52C8A4 *)p;
         Anim_SetWaistUnmirrored(fn_1_B9BD0(p), 1);
         man = self->hit.runners[i];
-        if (self->data->hitFrame != 0) {
-            RunnerModel_Init(man, self->players);
+        if (((ReplayRecording *)((Replay *)self)->unk48)->hitFrame != 0) {
+            RunnerModel_Init(man, ((Replay *)self)->players);
             man->show(0);
-            Replay_RestoreRunnerLook(self->data->runners2 + i, man);
+            Replay_RestoreRunnerLook((ActorB_52C8A4 *)((ReplayRecording *)((Replay *)self)->unk48)->hitRunners[i], man);
         }
     }
     p = Memory_New(0x140);
     if (p != 0) p = FieldBat_Create(p);
-    self->ball[0] = p;
-    FieldBat_Init(p, (s32)self->group70);
-    FieldBat_SetVisible(self->ball[0], 0);
-    Replay_RestoreLooseBat(self->data->ball, self->ball[0]);
-    self->held = 0;
+    ((Replay *)self)->ball[0] = p;
+    FieldBat_Init(p, (s32)((Replay *)self)->group70);
+    FieldBat_SetVisible(((Replay *)self)->ball[0], 0);
+    Replay_RestoreLooseBat(((Data_52C8A4 *)((Replay *)self)->unk48)->ball, ((Replay *)self)->ball[0]);
+    ((Replay *)self)->held = 0;
     for (s32 i = 0; i < 1; i++) {
         man = newRunner_5305A0();
-        self->hit.throwers[i] = man;
-        if (self->data->hitFrame != 0) {
-            RunnerModel_Init(man, self->players);
+        *(Model_52C8A4 **)&((Replay *)self)->unkF8[i - 1] = man;
+        if (((ReplayRecording *)((Replay *)self)->unk48)->hitFrame != 0) {
+            RunnerModel_Init(man, ((Replay *)self)->players);
             man->show(0);
-            Replay_RestoreOnDeckLook(self->data->throwers + i, man, self->ball[1]);
+            Replay_RestoreOnDeckLook((ActorC_52C8A4 *)&((ReplayRecording *)((Replay *)self)->unk48)->onDeck[i * 96], man, ((Replay *)self)->ball[1]);
         }
     }
     for (s32 i = 0; i < 2; i++) {
         man = newExtra_5305A0();
         self->hit.extras[i] = man;
-        if (self->data->hitFrame != 0) {
-            FieldCoachModel_Init(man, self->players);
+        if (((ReplayRecording *)((Replay *)self)->unk48)->hitFrame != 0) {
+            FieldCoachModel_Init(man, ((Replay *)self)->players);
             man->show(0);
-            Replay_RestoreCoachLook(self->data->extras + i, man, i);
+            Replay_RestoreCoachLook((ActorA_52C8A4 *)((ReplayRecording *)((Replay *)self)->unk48)->extras[i], man, i);
         }
     }
     Model_52C8A4 *look;
     {
         p = Memory_New(0x110);
         if (p != 0) p = ModelNode_Init(p);
-        self->props[5] = (Model_52C8A4 *)p;
-        Screen_AttachNode(p, self->group70);
-        SceneObject_SetShape(self->props[5], FILE_model_game, 0x400045E0);
-        Vec4_Set(self->props[5]->colour, 1.0188066f, 1.0188066f, 1.0188066f, 1.0f);
-        Node_SetDrawPass(self->props[5], 5);
-        self->props[5]->show(0);
+        *(Model_52C8A4 **)&((Replay *)self)->props[5] = (Model_52C8A4 *)p;
+        Screen_AttachNode(p, ((Replay *)self)->group70);
+        SceneObject_SetShape(((Model_52C8A4 *)((Replay *)self)->props[5]), FILE_model_game, 0x400045E0);
+        Vec4_Set(((Model_52C8A4 *)((Replay *)self)->props[5])->colour, 1.0188066f, 1.0188066f, 1.0188066f, 1.0f);
+        Node_SetDrawPass(((Model_52C8A4 *)((Replay *)self)->props[5]), 5);
+        ((Model_52C8A4 *)((Replay *)self)->props[5])->show(0);
         p = Memory_New(0x110);
         if (p != 0) p = ModelNode_Init(p);
-        self->props[6] = (Model_52C8A4 *)p;
-        Screen_AttachNode(p, self->group70);
-        SceneObject_SetShape(self->props[6], FILE_model_game, 0x400045E0);
-        Vec4_Set(self->props[6]->colour, 1.0579915f, 1.0579915f, 1.0579915f, 1.0f);
-        Node_SetDrawPass(self->props[6], 5);
-        self->props[6]->show(0);
+        *(Model_52C8A4 **)&((Replay *)self)->props[6] = (Model_52C8A4 *)p;
+        Screen_AttachNode(p, ((Replay *)self)->group70);
+        SceneObject_SetShape(((Model_52C8A4 *)((Replay *)self)->props[6]), FILE_model_game, 0x400045E0);
+        Vec4_Set(((Model_52C8A4 *)((Replay *)self)->props[6])->colour, 1.0579915f, 1.0579915f, 1.0579915f, 1.0f);
+        Node_SetDrawPass(((Model_52C8A4 *)((Replay *)self)->props[6]), 5);
+        ((Model_52C8A4 *)((Replay *)self)->props[6])->show(0);
         look = (Model_52C8A4 *)RenderState_Create();
         RenderState_SetLighting(look, 0);
         RenderState_SetCulling(look, 1);
-        ModelNode_SetRenderState(self->props[5], look);
-        ModelNode_SetRenderState(self->props[6], look);
+        ModelNode_SetRenderState(((Model_52C8A4 *)((Replay *)self)->props[5]), look);
+        ModelNode_SetRenderState(((Model_52C8A4 *)((Replay *)self)->props[6]), look);
         if (look != 0) look->release();
     }
     {
         void *group = (void *)fn_1_530B00((u8 *)((void *(*)(void *))Ballpark_GetStadium)(Stadium_Get()), 1);
         p = Memory_New(0x110);
         if (p != 0) p = ModelNode_Init(p);
-        self->props[7] = (Model_52C8A4 *)p;
+        *(Model_52C8A4 **)&((Replay *)self)->props[7] = (Model_52C8A4 *)p;
         Screen_AttachNode(p, group);
-        SceneObject_SetShape(self->props[7], FILE_model_game, 0x40003400);
-        Vec4_Set(self->props[7]->colour, 1.7241344f, 0.0f, 1.7241344f, 1.0f);
-        Node_SetAlpha(self->props[7], Model_GetRoundShadowOpacity());
-        Node_SetDrawPass(self->props[7], 5);
-        self->props[7]->show(0);
+        SceneObject_SetShape(((Model_52C8A4 *)((Replay *)self)->props[7]), FILE_model_game, 0x40003400);
+        Vec4_Set(((Model_52C8A4 *)((Replay *)self)->props[7])->colour, 1.7241344f, 0.0f, 1.7241344f, 1.0f);
+        Node_SetAlpha(((Model_52C8A4 *)((Replay *)self)->props[7]), Model_GetRoundShadowOpacity());
+        Node_SetDrawPass(((Model_52C8A4 *)((Replay *)self)->props[7]), 5);
+        ((Model_52C8A4 *)((Replay *)self)->props[7])->show(0);
         look = (Model_52C8A4 *)RenderState_Create();
         RenderState_SetLighting(look, 0);
         RenderState_SetBlend(look, 1);
         RenderState_SetBlendMode(look, 0);
         RenderState_SetDepthCompare(look, 3);
-        ModelNode_SetRenderState(self->props[7], look);
+        ModelNode_SetRenderState(((Model_52C8A4 *)((Replay *)self)->props[7]), look);
         if (look != 0) look->release();
     }
-    self->u15C = Effect_NewSet(self);
+    ((Replay *)self)->unk15C = Effect_NewSet(self);
     if (Stadium_Get() != 0) {
-        Effect_SetParent(self->u15C, Ballpark_GetNode(Stadium_Get()));
+        Effect_SetParent(((Replay *)self)->unk15C, Ballpark_GetNode(Stadium_Get()));
     }
 }
 #pragma cplusplus reset
 
 s32 fn_1_530B00(u8 *arg0, s32 arg1) {
-    return ((s32 *)(arg0 + 0x2D4))[arg1];
+    return ((s32 *)((u8 *)&((Stadium *)arg0)->view))[arg1];
 }
 
 /* Moves the bodies of a replay one frame and puts the ball in the hand of who holds it. */
@@ -2288,32 +2294,32 @@ struct S530C60 {
 void Replay_DestroyScene(u8 * self_) {
     S530C60 * self = (S530C60 *)self_;
     s32 i;
-    if (self->board) { BenchPlayers_Destroy(self->board, 1); self->board = 0; }
-    if (self->u15C) { Task_Kill(self->u15C); self->u15C = 0; }
-    if (self->scene && Stadium_Get()) { Ballpark_SetVideoBoardParent(Stadium_Get(), 0); }
-    DEL(self->a84);
-    DEL(self->a88);
-    for (i = 0; i < 8; i++) { DEL(self->m8C[i]); }
-    for (i = 0; i < 3; i++) { DEL(self->mAC[i]); }
-    DEL(self->aB8);
-    DEL(self->aBC);
-    if (self->ball[0]) { FieldBat_Destroy(self->ball[0], 1); self->ball[0] = 0; }
-    if (self->ball[1]) { FieldBat_Destroy(self->ball[1], 1); self->ball[1] = 0; }
-    for (i = 0; i < 9; i++) { DEL(self->mC0[i]); }
-    for (i = 0; i < 4; i++) { DEL(self->mE4[i]); }
-    for (i = 0; i < 1; i++) { DEL(self->mF4[i]); }
-    for (i = 0; i < 2; i++) { DEL(self->mF8[i]); }
-    for (i = 0; i < 4; i++) { DEL(self->m100[i]); }
-    for (i = 0; i < 8; i++) { DEL(self->m110[i]); }
-    DEL(self->players);
-    DEL(self->light[0]);
-    DEL(self->light[1]);
-    DEL(self->light[2]);
-    DEL(self->group6C);
-    DEL(self->group70);
-    DEL(self->group74);
-    DEL(self->camera);
-    DEL(self->scene);
+    if (((Replay *)self)->board) { BenchPlayers_Destroy(((Replay *)self)->board, 1); ((Replay *)self)->board = 0; }
+    if (((Replay *)self)->unk15C) { Task_Kill(((Replay *)self)->unk15C); ((Replay *)self)->unk15C = 0; }
+    if ((D530C60 *)((Replay *)self)->scene && Stadium_Get()) { Ballpark_SetVideoBoardParent(Stadium_Get(), 0); }
+    DEL(((D530C60 *)((Replay *)self)->unk84));
+    DEL(((D530C60 *)((Replay *)self)->unk88));
+    for (i = 0; i < 8; i++) { DEL(((D530C60 *)((Replay *)self)->unk8C[i])); }
+    for (i = 0; i < 3; i++) { DEL(((D530C60 *)((Replay *)self)->unkAC[i])); }
+    DEL(((D530C60 *)((Replay *)self)->unkB8));
+    DEL(((D530C60 *)((Replay *)self)->unkBC));
+    if (((Replay *)self)->ball[0]) { FieldBat_Destroy(((Replay *)self)->ball[0], 1); ((Replay *)self)->ball[0] = 0; }
+    if (((Replay *)self)->ball[1]) { FieldBat_Destroy(((Replay *)self)->ball[1], 1); ((Replay *)self)->ball[1] = 0; }
+    for (i = 0; i < 9; i++) { DEL(((D530C60 *)((Replay *)self)->unkC0[i])); }
+    for (i = 0; i < 4; i++) { DEL(((D530C60 *)((Replay *)self)->unkE4[i])); }
+    for (i = 0; i < 1; i++) { DEL(((D530C60 *)((Replay *)self)->unkF8[i - 1])); }
+    for (i = 0; i < 2; i++) { DEL(((D530C60 *)((Replay *)self)->unkF8[i])); }
+    for (i = 0; i < 4; i++) { DEL(((D530C60 *)((Replay *)self)->unk100[i])); }
+    for (i = 0; i < 8; i++) { DEL(((D530C60 *)((Replay *)self)->props[i])); }
+    DEL(((D530C60 *)((Replay *)self)->players));
+    DEL(((D530C60 *)((Replay *)self)->light[0]));
+    DEL(((D530C60 *)((Replay *)self)->light[1]));
+    DEL(((D530C60 *)((Replay *)self)->light[2]));
+    DEL(((D530C60 *)((Replay *)self)->group6C));
+    DEL(((D530C60 *)((Replay *)self)->group70));
+    DEL(((D530C60 *)((Replay *)self)->group74));
+    DEL(((D530C60 *)((Replay *)self)->unk60));
+    DEL(((D530C60 *)((Replay *)self)->scene));
 }
 #pragma cplusplus reset
 typedef struct { u8 pad0[0x3606E]; u8 f[4]; } S531178;
@@ -2323,12 +2329,12 @@ class V531178 { public: virtual void v08(); virtual void v0C(); virtual void v10
 extern "C" void Replay_HideUnseenModels(u8 *self) {
     s32 flag = 1;
     s32 i;
-    if (((Replay *)self)->unk13C == 0) {
+    if (((Replay *)self)->kind == 0) {
         flag = 0;
     }
     if (((Replay *)self)->unk14A != 0) {
-        u16 n = *(u16 *)(((Replay *)self)->unk48 + 0x36054);
-        if (n != 0 && ((Replay *)self)->unk148 >= n) {
+        u16 n = ((ReplayRecording *)((Replay *)self)->unk48)->endFrame;
+        if (n != 0 && ((Replay *)self)->frame >= n) {
             flag = 1;
         }
     }
@@ -2336,41 +2342,41 @@ extern "C" void Replay_HideUnseenModels(u8 *self) {
         return;
     }
     Camera_SaveProjection(((Replay *)self)->unk60);
-    if (((Replay *)self)->unk140 == 0) {
+    if (((Replay *)self)->phase == 0) {
         for (i = 0; i < 8; i++) {
             if (i == 0) {
-                (*(V531178 **)(self + i * 4 + 0x8C))->v10(0);
+                ((V531178 *)((Replay *)self)->unk8C[i])->v10(0);
             } else {
-                Replay_ShowModelIfSeen(*(Model_52C8A4 **)(self + i * 4 + 0x8C));
+                Replay_ShowModelIfSeen(((Model_52C8A4 *)((Replay *)self)->unk8C[i]));
             }
         }
         for (i = 0; i < 3; i++) {
-            u8 *mark = &(*(S531178 **)(self + 0x48))->f[i];
+            u8 *mark = &((ReplayRecording *)((Replay *)self)->unk48)->occupied[i];
             if (mark[1] != 0) {
-                Replay_ShowModelIfSeen(*(Model_52C8A4 **)(self + i * 4 + 0xAC));
+                Replay_ShowModelIfSeen(((Model_52C8A4 *)((Replay *)self)->unkAC[i]));
             }
         }
-        Replay_ShowModelIfSeen(*(Model_52C8A4 **)(self + 0xB8));
-        Replay_ShowModelIfSeen(*(Model_52C8A4 **)(self + 0xBC));
+        Replay_ShowModelIfSeen(((Model_52C8A4 *)((Replay *)self)->unkB8));
+        Replay_ShowModelIfSeen(((Model_52C8A4 *)((Replay *)self)->unkBC));
         for (i = 0; i < 4; i++) {
             if (i == 0) {
-                (*(V531178 **)(self + i * 4 + 0x100))->v10(0);
+                ((V531178 *)((Replay *)self)->unk100[i])->v10(0);
             } else {
-                Replay_ShowModelIfSeen(*(Model_52C8A4 **)(self + i * 4 + 0x100));
+                Replay_ShowModelIfSeen(((Model_52C8A4 *)((Replay *)self)->unk100[i]));
             }
         }
     } else {
         for (i = 0; i < 9; i++) {
-            Replay_ShowModelIfSeen(*(Model_52C8A4 **)(self + i * 4 + 0xC0));
+            Replay_ShowModelIfSeen(((Model_52C8A4 *)((Replay *)self)->unkC0[i]));
         }
         for (i = 0; i < 4; i++) {
             if ((((Replay *)self)->unk48)[i + 0x3606E] != 0) {
-                Replay_ShowModelIfSeen(*(Model_52C8A4 **)(self + i * 4 + 0xE4));
+                Replay_ShowModelIfSeen(((Model_52C8A4 *)((Replay *)self)->unkE4[i]));
             }
         }
-        Replay_ShowModelIfSeen(*(Model_52C8A4 **)(self + 0xF4));
+        Replay_ShowModelIfSeen(((Model_52C8A4 *)((Replay *)self)->steps1));
         for (i = 0; i < 6; i++) {
-            Replay_ShowModelIfSeen(*(Model_52C8A4 **)(self + i * 4 + 0xF8));
+            Replay_ShowModelIfSeen(((Model_52C8A4 *)((Replay *)self)->unkF8[i]));
         }
     }
 }
@@ -2383,38 +2389,38 @@ void Replay_SetPitchLights(void *arg0) {
     f32 c[4] __attribute__((aligned(16)));
     f32 *e;
     void *p;
-    e = (f32 *)((u8 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020) + *(s32 *)(((Replay *)arg0)->unk48 + 0x36074) * 0x3c);
-    if (((Replay *)arg0)->unk50 == 0) {
+    e = (f32 *)((u8 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020) + ((ReplayRecording *)((Replay *)arg0)->unk48)->unk36074 * 0x3c);
+    if (((Replay *)arg0)->light[0] == 0) {
         p = Memory_New(0x40);
         if (p != 0) {
             p = AmbientLight_Init(p);
         }
-        ((Replay *)arg0)->unk50 = p;
-        Screen_AttachNode(p, ((Replay *)arg0)->unk5C);
+        ((Replay *)arg0)->light[0] = p;
+        Screen_AttachNode(p, ((Replay *)arg0)->scene);
     }
-    Node_SetColor(((Replay *)arg0)->unk50, Math_SetFourFloats(a, e[1], e[2], e[3], 1.0f));
-    if (((Replay *)arg0)->unk54 == 0) {
+    Node_SetColor(((Replay *)arg0)->light[0], Math_SetFourFloats(a, e[1], e[2], e[3], 1.0f));
+    if (((Replay *)arg0)->light[1] == 0) {
         p = Memory_New(0x60);
         if (p != 0) {
             p = DirectionalLight_Init(p);
         }
-        ((Replay *)arg0)->unk54 = p;
-        Screen_AttachNode(p, ((Replay *)arg0)->unk5C);
+        ((Replay *)arg0)->light[1] = p;
+        Screen_AttachNode(p, ((Replay *)arg0)->scene);
     }
-    Node_SetColor(((Replay *)arg0)->unk54, Math_SetFourFloats(b, e[4], e[5], e[6], 1.0f));
-    Vec4_Set((u8 *)((Replay *)arg0)->unk54 + 0x40, e[7], e[8], e[9], 1.0f);
-    Vec_NormalizeSelf((u8 *)((Replay *)arg0)->unk54 + 0x40);
-    if (((Replay *)arg0)->unk58 == 0) {
+    Node_SetColor(((Replay *)arg0)->light[1], Math_SetFourFloats(b, e[4], e[5], e[6], 1.0f));
+    Vec4_Set((u8 *)((Replay *)arg0)->light[1] + 0x40, e[7], e[8], e[9], 1.0f);
+    Vec_NormalizeSelf((u8 *)((Replay *)arg0)->light[1] + 0x40);
+    if (((Replay *)arg0)->light[2] == 0) {
         p = Memory_New(0x60);
         if (p != 0) {
             p = DirectionalLight_Init(p);
         }
-        ((Replay *)arg0)->unk58 = p;
-        Screen_AttachNode(p, ((Replay *)arg0)->unk5C);
+        ((Replay *)arg0)->light[2] = p;
+        Screen_AttachNode(p, ((Replay *)arg0)->scene);
     }
-    Node_SetColor(((Replay *)arg0)->unk58, Math_SetFourFloats(c, e[10], e[11], e[12], 1.0f));
-    Vec4_Set((u8 *)((Replay *)arg0)->unk58 + 0x40, e[13], e[14], e[15], 1.0f);
-    Vec_NormalizeSelf((u8 *)((Replay *)arg0)->unk58 + 0x40);
+    Node_SetColor(((Replay *)arg0)->light[2], Math_SetFourFloats(c, e[10], e[11], e[12], 1.0f));
+    Vec4_Set((u8 *)((Replay *)arg0)->light[2] + 0x40, e[13], e[14], e[15], 1.0f);
+    Vec_NormalizeSelf((u8 *)((Replay *)arg0)->light[2] + 0x40);
 }
 
 /* Lights the part of a replay after the hit. */
@@ -2424,38 +2430,38 @@ void Replay_SetHitLights(void *arg0) {
     f32 c[4] __attribute__((aligned(16)));
     f32 *e;
     void *p;
-    e = (f32 *)((u8 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020) + *(s32 *)(((Replay *)arg0)->unk48 + 0x36074) * 0x3c);
-    if (((Replay *)arg0)->unk50 == 0) {
+    e = (f32 *)((u8 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020) + ((ReplayRecording *)((Replay *)arg0)->unk48)->unk36074 * 0x3c);
+    if (((Replay *)arg0)->light[0] == 0) {
         p = Memory_New(0x40);
         if (p != 0) {
             p = AmbientLight_Init(p);
         }
-        ((Replay *)arg0)->unk50 = p;
-        Screen_AttachNode(p, ((Replay *)arg0)->unk5C);
+        ((Replay *)arg0)->light[0] = p;
+        Screen_AttachNode(p, ((Replay *)arg0)->scene);
     }
-    Node_SetColor(((Replay *)arg0)->unk50, Math_SetFourFloats(a, e[1], e[2], e[3], 1.0f));
-    if (((Replay *)arg0)->unk54 == 0) {
+    Node_SetColor(((Replay *)arg0)->light[0], Math_SetFourFloats(a, e[1], e[2], e[3], 1.0f));
+    if (((Replay *)arg0)->light[1] == 0) {
         p = Memory_New(0x60);
         if (p != 0) {
             p = DirectionalLight_Init(p);
         }
-        ((Replay *)arg0)->unk54 = p;
-        Screen_AttachNode(p, ((Replay *)arg0)->unk5C);
+        ((Replay *)arg0)->light[1] = p;
+        Screen_AttachNode(p, ((Replay *)arg0)->scene);
     }
-    Node_SetColor(((Replay *)arg0)->unk54, Math_SetFourFloats(b, e[4], e[5], e[6], 1.0f));
-    Vec4_Set((u8 *)((Replay *)arg0)->unk54 + 0x40, e[7], e[8], e[9], 1.0f);
-    Vec_NormalizeSelf((u8 *)((Replay *)arg0)->unk54 + 0x40);
-    if (((Replay *)arg0)->unk58 == 0) {
+    Node_SetColor(((Replay *)arg0)->light[1], Math_SetFourFloats(b, e[4], e[5], e[6], 1.0f));
+    Vec4_Set((u8 *)((Replay *)arg0)->light[1] + 0x40, e[7], e[8], e[9], 1.0f);
+    Vec_NormalizeSelf((u8 *)((Replay *)arg0)->light[1] + 0x40);
+    if (((Replay *)arg0)->light[2] == 0) {
         p = Memory_New(0x60);
         if (p != 0) {
             p = DirectionalLight_Init(p);
         }
-        ((Replay *)arg0)->unk58 = p;
-        Screen_AttachNode(p, ((Replay *)arg0)->unk5C);
+        ((Replay *)arg0)->light[2] = p;
+        Screen_AttachNode(p, ((Replay *)arg0)->scene);
     }
-    Node_SetColor(((Replay *)arg0)->unk58, Math_SetFourFloats(c, e[10], e[11], e[12], 1.0f));
-    Vec4_Set((u8 *)((Replay *)arg0)->unk58 + 0x40, e[13], e[14], e[15], 1.0f);
-    Vec_NormalizeSelf((u8 *)((Replay *)arg0)->unk58 + 0x40);
+    Node_SetColor(((Replay *)arg0)->light[2], Math_SetFourFloats(c, e[10], e[11], e[12], 1.0f));
+    Vec4_Set((u8 *)((Replay *)arg0)->light[2] + 0x40, e[13], e[14], e[15], 1.0f);
+    Vec_NormalizeSelf((u8 *)((Replay *)arg0)->light[2] + 0x40);
 }
 
 extern s32 Replay_GetHighlight(u8 *, s32);
@@ -2472,7 +2478,7 @@ void Replay_SortHighlights(u8 *arg0) {
     for (i = 0; i < 3; i++) {
         if (Replay_GetHighlight(arg0, (u8)i) != 0) {
             slots->order[i] = i;
-            values[i] = *(u16 *)(Replay_GetHighlight(arg0, (u8)i) + 0x3606C);
+            values[i] = ((ReplayRecording *)Replay_GetHighlight(arg0, (u8)i))->serial;
         }
     }
     for (i = 0; i < 3; i++) {
@@ -2489,7 +2495,7 @@ void Replay_SortHighlights(u8 *arg0) {
 /* Gives one of the three plays kept as the best of the match. */
 s32 Replay_GetHighlight(u8 *arg0, s32 arg1) {
     u32 i = arg1 + 1;
-    return ((s32 *)(arg0 + 0x38))[i];
+    return ((s32 *)((u8 *)&((Replay *)arg0)->unk38))[i];
 }
 
 /* Changes two small numbers with each other. */
@@ -2518,10 +2524,10 @@ s32 Replay_KeepHighlight(u8 *arg0) {
 
     ((Replay *)arg0)->unk4F = 1;
     p = ((Replay *)arg0)->unk48;
-    if (*(u16 *)(p + 0x36054) != 0) {
+    if (((ReplayRecording *)p)->endFrame != 0) {
         v = ((FieldPlay *)gField)->unk1BF;
     } else {
-        v = ((Replay *)arg0)->unk150;
+        v = ((Replay *)arg0)->lead;
     }
     Replay_RateHighlight(p, v);
     if (Match_IsOver()) {
@@ -2533,7 +2539,7 @@ s32 Replay_KeepHighlight(u8 *arg0) {
     }
     memcpy((void *)Replay_GetHighlight(arg0, (u8)idx), ((Replay *)arg0)->unk48, 0x36280);
     (arg0 + idx)[0x4C] = 1;
-    (*(u16 *)(((Replay *)arg0)->unk48 + 0x3606C))++;
+    (((ReplayRecording *)((Replay *)arg0)->unk48)->serial)++;
     return 1;
 }
 /* Finds an empty place, or the least important of the plays kept, for the new one; none if it is worth less. */
@@ -2544,8 +2550,8 @@ s8 Replay_FindHighlightPlace(u8 *self) {
     u16 w[3];
     for (i = 0; i < 3; i++) {
         if (Replay_GetHighlight(self, (u8)i) != 0) {
-            v[i] = *(s32 *)(Replay_GetHighlight(self, (u8)i) + 0x36068);
-            w[i] = *(u16 *)(Replay_GetHighlight(self, (u8)i) + 0x3606C);
+            v[i] = ((ReplayRecording *)Replay_GetHighlight(self, (u8)i))->rank;
+            w[i] = ((ReplayRecording *)Replay_GetHighlight(self, (u8)i))->serial;
             if (v[i] == 0) {
                 return i;
             }
@@ -2564,7 +2570,7 @@ s8 Replay_FindHighlightPlace(u8 *self) {
             }
         }
     }
-    if (*(s32 *)(((Replay *)self)->unk48 + 0x36068) > *(s32 *)(Replay_GetHighlight(self, (u8)best) + 0x36068)) {
+    if (((ReplayRecording *)((Replay *)self)->unk48)->rank > ((ReplayRecording *)Replay_GetHighlight(self, (u8)best))->rank) {
         return -1;
     }
     return best;
@@ -2572,7 +2578,7 @@ s8 Replay_FindHighlightPlace(u8 *self) {
 
 /* Tells which of the best plays comes next. */
 u8 Replay_GetNextHighlight(u8 *arg0) {
-    u8 cur = ((Replay *)arg0)->unk144;
+    u8 cur = ((Replay *)arg0)->shown;
     u8 n = cur;
     s32 i;
     for (i = 0; i < 4; i++) {
@@ -2585,28 +2591,28 @@ u8 Replay_GetNextHighlight(u8 *arg0) {
 /* Chooses the recording to work with: the present play or one of the best. */
 void Replay_SelectRecording(u8 *arg0) {
     s32 i;
-    if (((Replay *)arg0)->unk144 != 3 && arg0[((Replay *)arg0)->unk144 + 0x4D] == 0) {
+    if (((Replay *)arg0)->shown != 3 && arg0[((Replay *)arg0)->shown + 0x4D] == 0) {
         for (i = 0; i < 4; i++) {
-            ((Replay *)arg0)->unk144 = (((Replay *)arg0)->unk144 + 1) % 4;
-            if (arg0[((Replay *)arg0)->unk144 + 0x4C] != 0) break;
+            ((Replay *)arg0)->shown = (((Replay *)arg0)->shown + 1) % 4;
+            if (arg0[((Replay *)arg0)->shown + 0x4C] != 0) break;
         }
     }
-    if (((Replay *)arg0)->unk13C == 0 || ((Replay *)arg0)->unk13C == 1 || ((Replay *)arg0)->unk144 == 3) {
-        *(s32 *)(arg0 + 0x48) = ((Replay *)arg0)->unk38;
+    if (((Replay *)arg0)->kind == 0 || ((Replay *)arg0)->kind == 1 || ((Replay *)arg0)->shown == 3) {
+        *(s32 *)&((Replay *)arg0)->unk48 = ((Replay *)arg0)->unk38;
     } else {
-        *(s32 *)(arg0 + 0x48) = Replay_GetHighlight(arg0, (arg0 + ((Replay *)arg0)->unk144)[0x145]);
+        *(s32 *)&((Replay *)arg0)->unk48 = Replay_GetHighlight(arg0, ((Replay *)arg0)->order[((Replay *)arg0)->shown]);
     }
 }
 
 /* Counts one more frame of the recording or the replay. */
 void Replay_CountFrame(u8 *arg0) {
-    ((Replay *)arg0)->unk148 += 1;
+    ((Replay *)arg0)->frame += 1;
 }
 
 /* Tells whether the catcher and the plate umpire can be seen in the replay. */
 s32 Replay_AreMenBehindPlateShown(void *arg0) {
-    u8 temp_r4 = M2C_FIELD(((Replay *)arg0)->unk48, u8 *, 0x3605C);
-    if (temp_r4 == 2 || ((Replay *)arg0)->unk13C == 2 || temp_r4 == 1) {
+    u8 temp_r4 = ((ReplayRecording *)((Replay *)arg0)->unk48)->unk3605C;
+    if (temp_r4 == 2 || ((Replay *)arg0)->kind == 2 || temp_r4 == 1) {
         return 1;
     }
     return 0;
@@ -2620,45 +2626,45 @@ void Replay_EndLoading(u8 *p) { ((Replay *)p)->unk188 = 0; }
 
 /* Tells the batting form of the batter in the recording. */
 u8 Replay_GetBattingForm(u8 *arg0) {
-    return *(u16 *)(((Replay *)arg0)->unk48 + 0x3605A);
+    return ((ReplayRecording *)((Replay *)arg0)->unk48)->unk3605A;
 }
 
 #pragma dont_inline on
 /* Tells the pitching form of the pitcher in the recording. */
 u8 Replay_GetPitchingForm(u8 *arg0) {
-    return *(u16 *)(((Replay *)arg0)->unk48 + 0x36058);
+    return ((ReplayRecording *)((Replay *)arg0)->unk48)->unk36058;
 }
 #pragma dont_inline reset
 
 void fn_1_531CEC(u8 *arg0, u32 arg1) {
-    M2C_FIELD(arg0, u32 *, 0x18C) = arg1;
+    ((Replay *)arg0)->unk18C = arg1;
 }
 
 void fn_1_531CF4(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x190) = arg1;
+    ((Replay *)arg0)->unk190 = arg1;
 }
 
 void fn_1_531CFC(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x194) = arg1;
+    ((Replay *)arg0)->unk194 = arg1;
 }
 
-void fn_1_531D04(u8 *p, s32 v) { *(s32 *)(p + 0x198) = v; }
+void fn_1_531D04(u8 *p, s32 v) { ((Replay *)p)->unk198 = v; }
 
 void fn_1_531D0C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x19C) = arg1;
+    ((Replay *)arg0)->unk19C = arg1;
 }
 
 void fn_1_531D14(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1A0) = arg1;
+    ((Replay *)arg0)->unk1A0 = arg1;
 }
 
 void ReplaySign_Close(void *arg0);
 
 /* Takes away the sign that announces a replay. */
 void Replay_CloseSign(u8 *arg0) {
-    if (((MatchState *)gMatch)->unk3B3 != 0 && ((Replay *)arg0)->unk160 != 0) {
+    if (gMatch->unk3B3 != 0 && ((Replay *)arg0)->sound != 0) {
         Fade_UncoverFrom(0, 0, 0, 0);
-        ReplaySign_Close(((Replay *)arg0)->unk160);
+        ReplaySign_Close(((Replay *)arg0)->sound);
     }
 }
 
@@ -2672,7 +2678,7 @@ void ReplaySign_Close(void *arg0) {
 #pragma opt_optimizecontrolflow off
 /* Tells whether the sign that announces a replay has gone. */
 u8 Replay_IsSignGone(void *arg0) {
-    void *p = ((Replay *)arg0)->unk160;
+    void *p = ((Replay *)arg0)->sound;
     switch ((s32)p) {
     case 0:
         return 1;
@@ -2689,7 +2695,7 @@ u8 Replay_IsSignFading(void *arg0);
 #pragma opt_optimizecontrolflow off
 /* Tells whether the sign of the replay is still covering or uncovering the picture. */
 u8 Replay_IsSignFading(void *arg0) {
-    void *p = ((Replay *)arg0)->unk160;
+    void *p = ((Replay *)arg0)->sound;
     switch ((s32)p) {
     case 0:
         return 0;
@@ -2700,11 +2706,11 @@ u8 Replay_IsSignFading(void *arg0) {
 #pragma pop
 /* Removes the sign that announces a replay. */
 void Replay_DestroySign(u8 *arg0) {
-    void *p = ((Replay *)arg0)->unk160;
+    void *p = ((Replay *)arg0)->sound;
     if (p != 0) {
         if (p != 0) {
             Task_Kill(p);
-            ((Replay *)arg0)->unk160 = 0;
+            ((Replay *)arg0)->sound = 0;
         }
     }
 }
@@ -2837,22 +2843,22 @@ void Replay_UpdateSteps(u8 *arg0) {
         states531E1C[21].v = lbl_1_data_145854;
         lbl_1_bss_1E9B8 = 1;
     }
-    ReplaySteps_Run(arg0 + 0x1d0, states531E1C, 22);
+    ReplaySteps_Run(((Replay *)arg0)->steps2, states531E1C, 22);
 }
 
 #pragma dont_inline on
 /* First step of a replay: starts loading. */
 void Replay_BeginLoading(u8 *arg0) {
     Replay_StartLoading(arg0);
-    ReplaySteps_RunNext(arg0 + 0x1D0);
+    ReplaySteps_RunNext(((Replay *)arg0)->steps2);
 }
 
 /* Asks for the motions of the batter's form. */
 void Replay_RequestBattingForm(u8 *arg0) {
     extern void ReplaySteps_RunNext(void *);
     u8 var = Replay_GetBattingForm(arg0);
-    MotionFiles_LoadBattingForm(MotionFiles_Get(), var, *(s32 *)(((Replay *)arg0)->unk48 + 0x36090));
-    ReplaySteps_RunNext(arg0 + 0x1D0);
+    MotionFiles_LoadBattingForm(MotionFiles_Get(), var, ((ReplayRecording *)((Replay *)arg0)->unk48)->unk36090);
+    ReplaySteps_RunNext(((Replay *)arg0)->steps2);
 }
 
 #pragma dont_inline reset
@@ -2862,8 +2868,8 @@ void Replay_WaitBattingForm(u8 *arg0)
 {
     extern int MotionFiles_IsBattingFormReady();
     extern void ReplaySteps_RunNext(void *);
-    if (MotionFiles_IsBattingFormReady(MotionFiles_Get(), *(s32 *)(((Replay *)arg0)->unk48 + 0x36090)) != 0) {
-        ReplaySteps_RunNext(arg0 + 0x1D0);
+    if (MotionFiles_IsBattingFormReady(MotionFiles_Get(), ((ReplayRecording *)((Replay *)arg0)->unk48)->unk36090) != 0) {
+        ReplaySteps_RunNext(((Replay *)arg0)->steps2);
     }
 }
 
@@ -2874,7 +2880,7 @@ void Replay_RequestPitchingForm(u8 *arg0)
     extern void ReplaySteps_RunNext(void *);
     u8 r = Replay_GetPitchingForm(arg0);
     s32 var = -1;
-    switch (*(s32 *)(((Replay *)arg0)->unk48 + 0x36094)) {
+    switch (((ReplayRecording *)((Replay *)arg0)->unk48)->unk36094) {
     case 0:
         var = r;
         break;
@@ -2888,8 +2894,8 @@ void Replay_RequestPitchingForm(u8 *arg0)
         var = PitchingForm_GetFourthForm(r);
         break;
     }
-    MotionFiles_LoadPitchingForm(MotionFiles_Get(), var, *(s32 *)(((Replay *)arg0)->unk48 + 0x36094));
-    ReplaySteps_RunNext(arg0 + 0x1D0);
+    MotionFiles_LoadPitchingForm(MotionFiles_Get(), var, ((ReplayRecording *)((Replay *)arg0)->unk48)->unk36094);
+    ReplaySteps_RunNext(((Replay *)arg0)->steps2);
 }
 
 /* Waits for the motions of the pitcher's form. */
@@ -2897,8 +2903,8 @@ void Replay_WaitPitchingForm(u8 *arg0)
 {
     extern int MotionFiles_IsPitchingFormReady();
     extern void ReplaySteps_RunNext(void *);
-    if (MotionFiles_IsPitchingFormReady(MotionFiles_Get(), *(s32 *)(((Replay *)arg0)->unk48 + 0x36094)) != 0) {
-        ReplaySteps_RunNext(arg0 + 0x1D0);
+    if (MotionFiles_IsPitchingFormReady(MotionFiles_Get(), ((ReplayRecording *)((Replay *)arg0)->unk48)->unk36094) != 0) {
+        ReplaySteps_RunNext(((Replay *)arg0)->steps2);
     }
 }
 
@@ -3039,20 +3045,20 @@ void Replay_StartShowing(u8 *arg0) {
     ReplayCamera_Start(arg0);
     Replay_SetPitchLights(arg0);
     Replay_BuildPitchModels(arg0);
-    fn_1_531CEC(arg0, (s32)MotionFiles_GetBattingForm(MotionFiles_Get(), *(s32 *)(((Replay *)arg0)->unk48 + 0x36090)));
+    fn_1_531CEC(arg0, (s32)MotionFiles_GetBattingForm(MotionFiles_Get(), ((ReplayRecording *)((Replay *)arg0)->unk48)->unk36090));
     fn_1_531CF4(arg0, (s32)MotionFiles_GetBatterShared(MotionFiles_Get()));
     fn_1_531CFC(arg0, (s32)MotionFiles_GetBatterExtra(MotionFiles_Get()));
-    fn_1_531D04(arg0, (s32)MotionFiles_GetPitchingForm(MotionFiles_Get(), *(s32 *)(((Replay *)arg0)->unk48 + 0x36094)));
+    fn_1_531D04(arg0, (s32)MotionFiles_GetPitchingForm(MotionFiles_Get(), ((ReplayRecording *)((Replay *)arg0)->unk48)->unk36094));
     fn_1_531D0C(arg0, (s32)MotionFiles_GetCatcherMotions(MotionFiles_Get()));
     fn_1_531D14(arg0, (s32)MotionFiles_GetUmpireMotions(MotionFiles_Get()));
     Replay_EndLoading(arg0);
-    if (((MatchState *)gMatch)->unk3B3 != 0 && ((Replay *)arg0)->unk160 != 0) {
-        ReplaySign_Close(((Replay *)arg0)->unk160);
+    if (gMatch->unk3B3 != 0 && ((Replay *)arg0)->sound != 0) {
+        ReplaySign_Close(((Replay *)arg0)->sound);
     } else {
         Fade_UncoverFrom(0xC, 0, 0, 0);
     }
     lbl_1_bss_1E138[0] = 0;
-    ReplaySteps_Next(arg0 + 0x1D0);
+    ReplaySteps_Next(((Replay *)arg0)->steps2);
 }
 #pragma dont_inline reset
 

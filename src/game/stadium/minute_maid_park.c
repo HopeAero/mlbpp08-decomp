@@ -20,13 +20,15 @@
 #include "engine/system/task.h"
 #include "game/match/announcer.h"
 #include "game/stadium/particle_emitter.h"
+#include "engine/scene/types.h"
 
 /* Minute Maid Park: 0x8C0 bytes. */
 typedef struct MinuteMaidPark {
     /* 000 */ u8 *vtable;
     u8 pad4[0x3C];
     /* 040 */ u8 *unk40;
-    /* 0044 */ u8 pad44[0x280];
+    u8 pad44[0xB8];
+    /* 0FC */ u8 objFC[0x1C8];
     /* 02C4 */ s32 unk2C4;
     /* 02C8 */ u8 pad2C8[0x118];
     /* 03E0 */ u8 obj3E0[0x1E8];
@@ -43,7 +45,7 @@ typedef struct MinuteMaidPark {
     u8 pad83E[0x2];
     /* 840 */ s32 unk840;
     /* 844 */ s32 unk844;
-    /* 0848 */ u8 pad848[0x8];
+    /* 848 */ s32 unk848[2];
     /* 0850 */ u8 obj850[0x20];
     /* 0870 */ u8 obj870[0x30];
     /* 08A0 */ u8 obj8A0[0x10];
@@ -74,10 +76,10 @@ extern void Node3D_SetChanged(void *, s32);
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 #pragma cplusplus on
 static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
+    step = ((Node3D *)part)->position.y + step;
+    ((Node3D *)part)->position.y = step;
     if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
+        ((Node3D *)part)->position.y = limit;
         Node3D_SetChanged(part, 1);
     }
 }
@@ -476,7 +478,7 @@ extern "C" void MinuteMaidPark_HideUnseenParts(MinuteMaidPark *self) {
     if (self->unk83C != 0) {
         p = ((u8 *)self);
         for (i = 0; i < 2; i++) {
-            VObj10 *obj = (VObj10 *)(((MinuteMaidPark *)self)->unk5F0)[*(s32 *)(p + 0x848)];
+            VObj10 *obj = (VObj10 *)(self->unk5F0)[*(s32 *)(p + 0x848)];
             obj->vf10(1);
             p += 4;
         }
@@ -487,7 +489,7 @@ extern "C" void MinuteMaidPark_HideUnseenParts(MinuteMaidPark *self) {
     }
     p = ((u8 *)self);
     for (j = 0; j < 6; j++) {
-        VObj10 *obj = (VObj10 *)(((MinuteMaidPark *)self)->unk5F0)[*(s32 *)(p + 0x874)];
+        VObj10 *obj = (VObj10 *)(self->unk5F0)[*(s32 *)(p + 0x874)];
         obj->vf10(on);
         p += 8;
     }
@@ -608,11 +610,11 @@ Vec3u_6F61B0 cameraMethod_6FE008 = { 0, 44, 0 };
 /* After a home run in Minute Maid Park (Houston), points the camera at its show before following the batter. */
 extern "C" void MinuteMaidPark_StartHomeRunCamera(void *self, s32 arg1) {
     O6FDBDC *arg0 = (O6FDBDC *)self;
-    if (arg0->trainOn != 0) {
+    if (((MinuteMaidPark *)arg0)->unk83C != 0) {
         s32 i;
         PlayCamera_UsePlace((u8 *)&((MinuteMaidPark *)arg0)->unk40, 2);
         for (i = 0; i < 2; i++) {
-            u8 *obj = (u8 *)arg0->parts[arg0->trainParts[i]];
+            u8 *obj = (u8 *)((MinuteMaidPark *)arg0)->unk5F0[((MinuteMaidPark *)arg0)->unk848[i]];
             ((VObj10 *)obj)->vf10(1);
             ((FieldPlay *)gField)->cameraToX = *(f32 *)(obj + 0x40) / 10.26739f;
             ((FieldPlay *)gField)->cameraToZ = *(f32 *)(obj + 0x48) / 10.26739f;
@@ -620,7 +622,7 @@ extern "C" void MinuteMaidPark_StartHomeRunCamera(void *self, s32 arg1) {
         }
         ((MinuteMaidPark *)arg0)->unk2C4 = 0xC8;
         ((FieldPlay *)gField)->unk6C = 1492.2991f / PlayCamera_GetDistance((u8 *)&((MinuteMaidPark *)arg0)->unk40);
-        *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = cameraMethod_6FE008;
+        *(Vec3u_6F61B0 *)(((MinuteMaidPark *)arg0)->objFC) = cameraMethod_6FE008;
     } else {
         PlayCamera_StartHomeRunTrot((u8 *)&((MinuteMaidPark *)arg0)->unk40);
     }
@@ -650,15 +652,15 @@ extern "C" void MinuteMaidPark_UpdateHomeRunCamera(void *view, s32) {
             for (s32 i = 0; i < 2; i++) {
                 Part_6FD7D4 *car = self->parts[self->trainParts[i]];
                 car->show(1);
-                (*(Camera_6FE130 **)&gField)->x = car->x / 10.26739f;
-                (*(Camera_6FE130 **)&gField)->z = car->z / 10.26739f;
-                (*(Camera_6FE130 **)&gField)->y = car->y / 10.26739f;
+                ((FieldPlay *)*(Camera_6FE130 **)&gField)->cameraToX = car->x / 10.26739f;
+                ((FieldPlay *)*(Camera_6FE130 **)&gField)->cameraToZ = car->z / 10.26739f;
+                ((FieldPlay *)*(Camera_6FE130 **)&gField)->cameraToY = car->y / 10.26739f;
             }
             PlayCamera_Approach((u8 *)&((MinuteMaidPark *)self)->unk40, 0.1f);
-            (*(Camera_6FE130 **)&gField)->target[0] += (*(Camera_6FE130 **)&gField)->step[0];
-            (*(Camera_6FE130 **)&gField)->target[1] += (*(Camera_6FE130 **)&gField)->step[1];
-            (*(Camera_6FE130 **)&gField)->target[2] += (*(Camera_6FE130 **)&gField)->step[2];
-            (*(Camera_6FE130 **)&gField)->scale = 1492.2991f / PlayCamera_GetDistance((u8 *)&((MinuteMaidPark *)self)->unk40);
+            ((FieldPlay *)*(Camera_6FE130 **)&gField)->cameraX += ((FieldPlay *)*(Camera_6FE130 **)&gField)->cameraVx;
+            ((FieldPlay *)*(Camera_6FE130 **)&gField)->cameraZ += ((FieldPlay *)*(Camera_6FE130 **)&gField)->cameraVz;
+            ((FieldPlay *)*(Camera_6FE130 **)&gField)->cameraY += ((FieldPlay *)*(Camera_6FE130 **)&gField)->cameraVy;
+            ((FieldPlay *)*(Camera_6FE130 **)&gField)->unk6C = 1492.2991f / PlayCamera_GetDistance((u8 *)&((MinuteMaidPark *)self)->unk40);
         } else if (self->cameraFrames == 0) {
             PlayCamera_StartHomeRunThirdBase((u8 *)&((MinuteMaidPark *)self)->unk40);
             Announcer_PlayTrainEnd(Announcer_Get());

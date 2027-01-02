@@ -1,5 +1,6 @@
 /* PasswordInputMenu and NameScreen. Code from 0x2C9BAC to 0x2CD3C0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/save/types.h"
 #include "game/screen.h"
@@ -34,7 +35,8 @@
 
 /* Password Input Menu: 0x4C70 bytes. */
 typedef struct PasswordInputMenu {
-    u8 pad0[0x2938];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2934];
     /* 2938 */ s32 unk2938;
     /* 293C */ s32 unk293C;
     /* 2940 */ u8 obj2940[0x70];
@@ -257,12 +259,12 @@ void * PasswordInputMenu_Create(void * p_) {
     ((PasswordInputMenu *)p)->unk3740 = 0;
     ((PasswordInputMenu *)p)->unk3650 = 0;
     self->x3EBC = 0;
-    ListCursor_SetOrientation(p + 0x2940, 1);
-    ListCursor_SetVerticalMode(p + 0x2940, 0);
-    ListCursor_SetHorizontalMode(p + 0x2940, 0);
-    ListCursor_SetCount(p + 0x2940, 0x54);
-    ListCursor_SetColumns(p + 0x2940, 0xE);
-    ((s32 (*)())ListCursor_SetIndex)(p + 0x2940, 0);
+    ListCursor_SetOrientation((u8 *)&((PasswordInputMenu *)p)->vtable + OFFSET_OF(PasswordInputMenu, obj2940), 1);
+    ListCursor_SetVerticalMode(p + OFFSET_OF(PasswordInputMenu, obj2940), 0);
+    ListCursor_SetHorizontalMode(p + OFFSET_OF(PasswordInputMenu, obj2940), 0);
+    ListCursor_SetCount(p + OFFSET_OF(PasswordInputMenu, obj2940), 0x54);
+    ListCursor_SetColumns(p + OFFSET_OF(PasswordInputMenu, obj2940), 0xE);
+    ((s32 (*)())ListCursor_SetIndex)(p + OFFSET_OF(PasswordInputMenu, obj2940), 0);
     self->x4198 = 0;
     self->x418E = 0;
     self->x419C = 0;
@@ -287,7 +289,7 @@ extern "C" void *PasswordInputMenu_Destroy(u8 *self, s32 flag) {
     s32 j;
     s32 k;
     if (self != 0) {
-        *(void **)self = (void *)((u8 *)lbl_1_data_736BC);
+        ((PasswordInputMenu *)self)->vtable = (void *)((u8 *)lbl_1_data_736BC);
         if (P(0x3740)) { del2C9F0C(P(0x3740)); }
         if (P(0x39e0)) { del2C9F0C(P(0x39e0)); }
         if (P(0x3740)) { del2C9F0C(P(0x3740)); }
@@ -296,13 +298,13 @@ extern "C" void *PasswordInputMenu_Destroy(u8 *self, s32 flag) {
         if (P(0x3650)) { del2C9F0C(P(0x3650)); }
         if (P(0x3850)) { del2C9F0C(P(0x3850)); }
         for (i = 0, off = 0; i < 235; i++, off += 4) {
-            if ((*(D2C9F0C **)((u8 *)(self + off) + 0x3b10))) { del2C9F0C((*(D2C9F0C **)((u8 *)(self + off) + 0x3b10))); }
+            if ((*(D2C9F0C **)((u8 *)((u8 *)&((PasswordInputMenu *)self)->vtable + off) + 0x3b10))) { del2C9F0C((*(D2C9F0C **)((u8 *)((u8 *)&((PasswordInputMenu *)self)->vtable + off) + 0x3b10))); }
         }
         for (j = 0, off = 0; j < 84; j++, off += 4) {
-            if ((*(D2C9F0C **)((u8 *)(self + off) + 0x3854))) { del2C9F0C((*(D2C9F0C **)((u8 *)(self + off) + 0x3854))); }
+            if ((*(D2C9F0C **)((u8 *)((u8 *)&((PasswordInputMenu *)self)->vtable + off) + 0x3854))) { del2C9F0C((*(D2C9F0C **)((u8 *)((u8 *)&((PasswordInputMenu *)self)->vtable + off) + 0x3854))); }
         }
         for (k = 0, off = 0; k < 3; k++, off += 4) {
-            del2C9F0C((*(D2C9F0C **)((u8 *)(self + off) + 0x39fc)));
+            del2C9F0C((*(D2C9F0C **)((u8 *)((u8 *)&((PasswordInputMenu *)self)->vtable + off) + 0x39fc)));
         }
         del2C9F0C(P(0x3ec0));
         DT(Password_Destroy, 0x4460);
@@ -592,10 +594,10 @@ void PasswordInputMenu_WaitDecodeYesNo(void * self_) {
                 if (s->src[j] == 0xffff) s->dst[j] = 0xffff;
                 else s->dst[j] = (s->src[j] & 0x1fff) | 0x1000;
             }
-            ((void (*)(void *, void *))Password_SetText)(self + 0x4460, s->dst);
-            if (((s32 (*)(void *))Password_Decode)(self + 0x4460)) {
+            ((void (*)(void *, void *))Password_SetText)((u8 *)&((PasswordInputMenu *)self)->vtable + OFFSET_OF(PasswordInputMenu, obj4460), s->dst);
+            if (((s32 (*)(void *))Password_Decode)(self + OFFSET_OF(PasswordInputMenu, obj4460))) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
-                ((void (*)(void *, void *))Password_CopyPlayerOut)(buf, self + 0x4460);
+                ((void (*)(void *, void *))Password_CopyPlayerOut)(buf, self + OFFSET_OF(PasswordInputMenu, obj4460));
                 Player_Copy(((PasswordInputMenu *)self)->obj437C, buf);
                 ((void (*)(void *, s32))Player_Destroy)(buf, -1);
                 ((PasswordInputMenu *)self)->unk2938 = 2;
@@ -1053,17 +1055,17 @@ extern "C" void PasswordInputMenu_WaitQuitYesNo(u8 *arg0) {
 extern "C" void PasswordInputMenu_SlideCardIn(void *arg0) {
     u8 *self = (u8 *)arg0;
     Pane_SetPosXY(((PasswordInputMenu *)self)->obj3ED0, 0.0f, 0.0f);
-    SlideGroup_Add(Screen_GetTransitions(self), self + 0x3ED0);
+    SlideGroup_Add(Screen_GetTransitions(self), (u8 *)&((PasswordInputMenu *)self)->vtable + OFFSET_OF(PasswordInputMenu, obj3ED0));
     SlideGroup_Add(Screen_GetTransitions(self), ((PasswordInputMenu *)self)->obj2D50);
     SlideGroup_Add(Screen_GetTransitions(self), ((PasswordInputMenu *)self)->obj3660);
     SlideGroup_Add(Screen_GetTransitions(self), ((PasswordInputMenu *)self)->obj2B70);
     SlideGroup_Add(Screen_GetTransitions(self), ((PasswordInputMenu *)self)->obj2A90);
-    SlideGroup_Start(Screen_GetTransitions(self), self + 0x3ED0, 1, 0, 0, 5);
-    SlideGroup_Start(Screen_GetTransitions(self), self + 0x2D50, 2, 0, 0, 5);
-    SlideGroup_Start(Screen_GetTransitions(self), self + 0x3660, 2, 1, 0, 5);
-    SlideGroup_Start(Screen_GetTransitions(self), self + 0x2B70, 2, 0, 0, 5);
-    SlideGroup_Start(Screen_GetTransitions(self), self + 0x2A90, 2, 0, 0, 5);
-    ((VObj2D59C8 *)(self + 0x3ED0))->vf10(1);
+    SlideGroup_Start(Screen_GetTransitions(self), self + OFFSET_OF(PasswordInputMenu, obj3ED0), 1, 0, 0, 5);
+    SlideGroup_Start(Screen_GetTransitions(self), (u8 *)&((PasswordInputMenu *)self)->vtable + OFFSET_OF(PasswordInputMenu, obj2D50), 2, 0, 0, 5);
+    SlideGroup_Start(Screen_GetTransitions(self), (u8 *)&((PasswordInputMenu *)self)->vtable + OFFSET_OF(PasswordInputMenu, obj3660), 2, 1, 0, 5);
+    SlideGroup_Start(Screen_GetTransitions(self), (u8 *)&((PasswordInputMenu *)self)->vtable + OFFSET_OF(PasswordInputMenu, obj2B70), 2, 0, 0, 5);
+    SlideGroup_Start(Screen_GetTransitions(self), (u8 *)&((PasswordInputMenu *)self)->vtable + OFFSET_OF(PasswordInputMenu, obj2A90), 2, 0, 0, 5);
+    ((VObj2D59C8 *)(self + OFFSET_OF(PasswordInputMenu, obj3ED0)))->vf10(1);
     ((PasswordInputMenu *)self)->unk2938 = 6;
 }
 
@@ -1101,7 +1103,7 @@ extern "C" void PasswordInputMenu_SlideCardOut(u8 *arg0) {
     switch (((PasswordInputMenu *)arg0)->unk3FB0) {
     case 0:
         SlideGroup_Add(Screen_GetTransitions(arg0), ((PasswordInputMenu *)arg0)->obj3ED0);
-        SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x3ED0, 2, 0, 0, 5);
+        SlideGroup_Start(Screen_GetTransitions(arg0), (u8 *)&((PasswordInputMenu *)arg0)->vtable + OFFSET_OF(PasswordInputMenu, obj3ED0), 2, 0, 0, 5);
         (((PasswordInputMenu *)arg0)->unk3FB0)++;
     case 1:
         SlideGroup_Update(Screen_GetTransitions(arg0));
@@ -1384,7 +1386,7 @@ extern "C" void PasswordInputMenu_InsertChar(u8 *arg0, s32 arg1, u16 arg2) {
         self->values[i] = self->values[i - 1];
         self->slots[i]->vf3C(&self->values[i], 1);
     }
-    value = (u16 *)arg0 + arg1;
+    value = (u16 *)(u8 *)&((PasswordInputMenu *)arg0)->vtable + arg1;
     value[0x3FB8 / 2] = arg2;
     value += 0x3FB8 / 2;
     self->slots[arg1]->vf3C(value, 1);
@@ -1418,9 +1420,9 @@ void PasswordInputMenu_WaitNameScreen(u8 *arg0) {
     if (NameScreen_IsDone(((PasswordInputMenu *)arg0)->passwordNameScreen)) {
         NameScreen_GetFirstName(((PasswordInputMenu *)arg0)->passwordNameScreen, buf);
         NameScreen_GetLastName(((PasswordInputMenu *)arg0)->passwordNameScreen, Player_GetLastName(((PasswordInputMenu *)arg0)->obj437C));
-        NameScreen_GetShownName(((PasswordInputMenu *)arg0)->passwordNameScreen, Player_GetSavedName(arg0 + 0x437C));
-        Player_SetVoiceKey(arg0 + 0x437C, NameScreen_GetVoiceId(((PasswordInputMenu *)arg0)->passwordNameScreen));
-        Player_SetFirstName(arg0 + 0x437C, buf);
+        NameScreen_GetShownName(((PasswordInputMenu *)arg0)->passwordNameScreen, Player_GetSavedName((u8 *)&((PasswordInputMenu *)arg0)->vtable + OFFSET_OF(PasswordInputMenu, obj437C)));
+        Player_SetVoiceKey(arg0 + OFFSET_OF(PasswordInputMenu, obj437C), NameScreen_GetVoiceId(((PasswordInputMenu *)arg0)->passwordNameScreen));
+        Player_SetFirstName(arg0 + OFFSET_OF(PasswordInputMenu, obj437C), buf);
         ((PasswordInputMenu *)arg0)->unk2938 = 5;
         if (((PasswordInputMenu *)arg0)->passwordNameScreen != 0) {
             Task_Kill(((PasswordInputMenu *)arg0)->passwordNameScreen);
@@ -1429,9 +1431,13 @@ void PasswordInputMenu_WaitNameScreen(u8 *arg0) {
     }
 }
 
+typedef struct NameScreen {
+    /* 0000 */ u8 pad0[0x2F06];
+    /* 2F06 */ u8 obj2F06[0x4];
+} NameScreen;
 /* Returns the selected announcer voice or name-call ID from the player naming screen. */
 u16 NameScreen_GetVoiceId(u8 *arg0) {
-    return *(u16 *)(arg0 + 0x2F06);
+    return *(u16 *)((NameScreen *)arg0)->obj2F06;
 }
 
 void *lbl_1_data_736BC[55] = {

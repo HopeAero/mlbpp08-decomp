@@ -1,5 +1,10 @@
 /* SuccessSettings, SuccessTraining and SuccessCongrats. Code from 0x1C7328 to 0x1CB138 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/match/game_state.h"
+#include "game/roster/player.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/success/types.h"
@@ -36,57 +41,64 @@
 #include "game/screen.h"
 #include "game/edit/voice_menu_data.h"
 
-/* Success Settings: 0x1D0 bytes. */
+/* 0x1D0 bytes */
 typedef struct SuccessSettings {
-    u8 pad0[0x38];
+    /* 000 */ UpdateTask task;
     /* 038 */ s32 unk38;
     /* 03C */ void *unk3C;
     /* 040 */ s32 voiceMenu;
-    /* 044 */ void *unk44;
-    /* 048 */ void *unk48;
+    /* 044 */ void *successSettings44;
+    /* 048 */ void *successSettings48;
     /* 04C */ void *unk4C;
-    /* 0050 */ u8 pad50[0x8];
-    /* 0058 */ void *unk58;
-    /* 005C */ u8 pad5C[0x10];
-    /* 006C */ void *unk6C;
+    /* 050 */ u8 pad50[0x8];
+    /* 058 */ void *unk58;
+    /* 05C */ u8 pad5C[0x10];
+    /* 06C */ void *unk6C;
     /* 070 */ void *button;
-    /* 0074 */ u8 pad74[0x20];
-    /* 0094 */ void *unk94;
+    /* 074 */ u8 pad74[0x20];
+    /* 094 */ void *unk94;
     /* 098 */ void *successWindow;
-    /* 009C */ u8 pad9C[0x4];
-    /* 00A0 */ u8 objA0[0x100];
+    /* 09C */ u8 pad9C[0x4];
+    /* 0A0 */ u8 quad[0x100];
     /* 1A0 */ s32 step;
     /* 1A4 */ s32 unk1A4;
     /* 1A8 */ s32 unk1A8;
     /* 1AC */ u8 unk1AC;
     /* 1AD */ u8 unk1AD;
-    u8 pad1AE[0x2];
     /* 1B0 */ s32 unk1B0;
     /* 1B4 */ s32 unk1B4;
-    u8 pad1B8[0x4];
+    /* 1B8 */ u8 pad1B8[0x4];
     /* 1BC */ s16 unk1BC;
     /* 1BE */ s16 unk1BE;
     /* 1C0 */ s8 unk1C0;
-    u8 pad1C1[0x3];
     /* 1C4 */ s32 voice;
-    u8 pad1C8[0x8];
+    /* 1C8 */ u8 pad1C8[0x8];
 } SuccessSettings;
 
-/* Success Training: 0x64 bytes. */
+/* 0x64 bytes */
 typedef struct SuccessTraining {
-    /* 00 */ void *vtable;
-    /* 0004 */ u8 pad4[0x1];
-    /* 0005 */ u8 obj5[0x33];
-    /* 38 */ s32 unk38;
-    u8 pad3C[0x4];
+    /* 00 */ UpdateTask task;
+    /* 38 */ void *trainingCards;
+    /* 3C */ u8 pad3C[0x4];
     /* 40 */ u8 unk40;
     /* 41 */ u8 unk41;
-    u8 pad42[0x14];
+    /* 42 */ u8 pad42[0x14];
     /* 56 */ s8 unk56;
     /* 57 */ s8 unk57;
-    /* 0058 */ u8 obj58[0x4];
-    /* 005C */ u8 pad5C[0x8];
+    /* 58 */ u8 unk58;
+    /* 59 */ u8 unk59;
+    /* 5A */ u8 unk5A;
+    /* 5B */ u8 unk5B;
+    /* 5C */ u8 unk5C;
+    /* 5D */ u8 unk5D;
+    /* 5E */ u8 unk5E;
+    /* 5F */ u8 unk5F;
+    /* 60 */ u8 unk60;
+    /* 61 */ u8 unk61;
+    /* 62 */ u8 unk62;
+    /* 63 */ u8 unk63;
 } SuccessTraining;
+
 extern s16 lbl_1_bss_93F0;
 extern s16 lbl_1_bss_93EE;
 extern u8 gSuccessTrainingTable[];
@@ -692,21 +704,21 @@ void *SuccessSettings_Create(void *arg0, void *arg1) {
     UpdateTask_Create(p);
     p->vt = (void *)((u8 *)lbl_1_data_47190);
     Quad_Create(p->xA0);
-    lbl_1_bss_BA58[0x138] |= 0x40;
+    ((SuccessState *)lbl_1_bss_BA58)->flags138 |= 0x40;
     p->x38 = arg1;
     p->x1B0 = 0;
     p->x1B8 = 0;
     p->x1BC = -0x140;
     p->st = 0;
-    if (gGameState[0x2B8] >= 2 && gGameState[0x2B8] <= 3) {
-        lbl_1_bss_E7B0[5] = gGameState[0x23];
+    if (((GameState *)gGameState)->controllers[0] >= 2 && ((GameState *)gGameState)->controllers[0] <= 3) {
+        lbl_1_bss_E7B0[5] = ((GameState *)gGameState)->options[0].unk1;
     } else {
         lbl_1_bss_E7B0[5] = 1;
     }
-    if (gGameState[0x2B8] == 2) {
+    if (((GameState *)gGameState)->controllers[0] == 2) {
         lbl_1_bss_E7B0[6] = 0;
         lbl_1_bss_E7B0[7] = 0;
-    } else if (gGameState[0x2B8] != 3 && ((s32 (*)())PadManager_IsMotorEnabled)(((s32 (*)())Engine_GetPad)()) == 0) {
+    } else if (((GameState *)gGameState)->controllers[0] != 3 && ((s32 (*)())PadManager_IsMotorEnabled)(((s32 (*)())Engine_GetPad)()) == 0) {
         lbl_1_bss_E7B0[6] = 0;
         lbl_1_bss_E7B0[7] = 0;
     }
@@ -770,7 +782,7 @@ extern void SuccessSettings_WaitExit(void *);
 void *SuccessSettings_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         gSuccessSettings = 0;
-        Quad_Destroy(((SuccessSettings *)arg0)->objA0, -1);
+        Quad_Destroy(((SuccessSettings *)arg0)->quad, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -786,14 +798,14 @@ void SuccessSettings_ForgetChild(SuccessSettings *self, void *arg1) {
         if (p == self->unk3C) {
             self->unk3C = 0;
         }
-        if (p == *(void **)((u8 *)&((SuccessSettings *)self)->voiceMenu)) {
-            *(void **)((u8 *)&((SuccessSettings *)self)->voiceMenu) = 0;
+        if (p == *(void **)((u8 *)&self->voiceMenu)) {
+            *(void **)((u8 *)&self->voiceMenu) = 0;
         }
-        if (p == self->unk44) {
-            self->unk44 = 0;
+        if (p == self->successSettings44) {
+            self->successSettings44 = 0;
         }
-        if (p == self->unk48) {
-            self->unk48 = 0;
+        if (p == self->successSettings48) {
+            self->successSettings48 = 0;
         }
     }
     UpdateTask_OnMessage(self, arg1);
@@ -1239,7 +1251,7 @@ extern "C" void SuccessSettings_DestroyParts(void *arg0) {
 s32 SuccessSettings_Slide(u8 *arg0) {
     SuccessSettings *self = (SuccessSettings *)arg0;
     s32 done = 1;
-    s16 *p = (s16 *)((u8 *)&((SuccessSettings *)self)->unk1BC);
+    s16 *p = (s16 *)((u8 *)&self->unk1BC);
     if (self->step <= 2) {
         *p += 0x30;
         if (*p >= 0) {
@@ -1278,7 +1290,7 @@ void SuccessSettings_FadeShade(SuccessSettings *self) {
             }
         }
     }
-    Node_SetAlpha(((SuccessSettings *)self)->objA0, 0.6f * (((SuccessSettings *)self)->unk1BE / 256.0f));
+    Node_SetAlpha(self->quad, 0.6f * (self->unk1BE / 256.0f));
 }
 
 extern void Button_SetPicture(void *, s32, void *);
@@ -1333,7 +1345,7 @@ extern "C" void SuccessSettings_DrawValues(u8 *arg0) {
     Picture_Load(p->x74[3], FILE_ScsSystem, lbl_1_data_47120[on]);
     Layout_LoadPoint(v, FILE_ScsSystem, labelPos470CC[3]);
     Pane_SetPos(p->x74[3], v);
-    Picture_Load(p->x74[4], FILE_ScsSystem, lbl_1_data_47128[((Flags *)&lbl_1_bss_BA58[0x138])->b0]);
+    Picture_Load(p->x74[4], FILE_ScsSystem, lbl_1_data_47128[((Flags *)&((SuccessState *)lbl_1_bss_BA58)->flags138)->b0]);
     Layout_LoadPoint(v, FILE_ScsSystem, labelPos470CC[4]);
     Pane_SetPos(p->x74[4], v);
     Picture_Load(p->x74[5], FILE_ScsSystem, lbl_1_data_47130[lbl_1_bss_E7B0[7]]);
@@ -1346,7 +1358,7 @@ extern "C" void SuccessSettings_DrawValues(u8 *arg0) {
             p->x6C->v10(0);
         }
     }
-    Picture_Load(p->x74[6], FILE_ScsSystem, lbl_1_data_47138[lbl_1_bss_BA58[0x106]]);
+    Picture_Load(p->x74[6], FILE_ScsSystem, lbl_1_data_47138[((SuccessState *)lbl_1_bss_BA58)->unk106]);
     Layout_LoadPoint(v, FILE_ScsSystem, labelPos470CC[6]);
     Pane_SetPos(p->x74[6], v);
 }
@@ -1358,11 +1370,11 @@ s32 SuccessSettings_IsCursorOptionLocked(void *arg0) { return lbl_1_bss_E7B0[5] 
 
 /* Tells whether the vibration cannot be turned on with this controller. */
 s32 SuccessSettings_IsVibrationLocked(void *arg0) {
-    if (gGameState[0x2B8] == 3) {
+    if (((GameState *)gGameState)->controllers[0] == 3) {
         return 0;
     }
     Engine_GetPad();
-    if (PadManager_IsMotorEnabled() == 0 || gGameState[0x2B8] == 2) {
+    if (PadManager_IsMotorEnabled() == 0 || ((GameState *)gGameState)->controllers[0] == 2) {
         return 1;
     }
     return 0;
@@ -1498,7 +1510,7 @@ u32 SuccessSettings_ReadButtons(void *arg0_) {
         SuccessSettings_MoveCursor(arg0, 2);
     } else if ((((SuccessSettings *)arg0)->unk1B4 & 3) == 0) {
         Engine_GetPad();
-        if (PadManager_IsMotorEnabled() == 0 && gGameState[0x2B8] != 3
+        if (PadManager_IsMotorEnabled() == 0 && ((GameState *)gGameState)->controllers[0] != 3
             && lbl_1_bss_E7B0[6] + lbl_1_bss_E7B0[7] != 0) {
             lbl_1_bss_E7B0[6] = 0;
             lbl_1_bss_E7B0[7] = 0;
@@ -1559,8 +1571,8 @@ u32 SuccessSettings_Select(u8 * arg0_, s32 unused1) {
         }
         break;
     case 7:
-        if (gGameState[0x2B8] != 2) {
-            if (((s32 (*)(s32))PadManager_IsMotorEnabled)((s32)(((s32 (*)(void))Engine_GetPad)())) == 0 && gGameState[0x2B8] != 3) {
+        if (((GameState *)gGameState)->controllers[0] != 2) {
+            if (((s32 (*)(s32))PadManager_IsMotorEnabled)((s32)(((s32 (*)(void))Engine_GetPad)())) == 0 && ((GameState *)gGameState)->controllers[0] != 3) {
                 Sound_Post(0x1003);
                 lbl_1_bss_E7B0[6] = 0;
                 lbl_1_bss_E7B0[7] = 0;
@@ -1590,7 +1602,7 @@ u32 SuccessSettings_Select(u8 * arg0_, s32 unused1) {
     case 8:
         if (*(s32 *)(lbl_1_bss_E7B0 + 0xC) != 0) {
             Sound_Post(0x1004);
-            lbl_1_bss_BA58[0x106] = (lbl_1_bss_BA58[0x106] ^ 1) & 1;
+            ((SuccessState *)lbl_1_bss_BA58)->unk106 = (((SuccessState *)lbl_1_bss_BA58)->unk106 ^ 1) & 1;
             SuccessSettings_RefreshHelp(p);
             ((s32 (*)(s32))SuccessSettings_DrawValues)((s32)(p));
             p->dirty = 1;
@@ -1600,7 +1612,7 @@ u32 SuccessSettings_Select(u8 * arg0_, s32 unused1) {
         break;
     case 6:
         Sound_Post(0x1004);
-        ((B *)(lbl_1_bss_BA58 + 0x138))->a = ((B *)(lbl_1_bss_BA58 + 0x138))->a ^= 1;
+        ((B *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags138)))->a = ((B *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags138)))->a ^= 1;
         SuccessSettings_RefreshHelp(p);
         ((s32 (*)(s32))SuccessSettings_DrawValues)((s32)(p));
         break;
@@ -1614,7 +1626,7 @@ u32 SuccessSettings_Select(u8 * arg0_, s32 unused1) {
 /* Runs the question of saving and leaving. */
 s32 SuccessSettings_RunSave(SuccessSettings *self) {
     if (self->unk1A8 == 0) {
-        self->unk44 = SuccessSettings_OpenSaveQuestion((u8 *)self);
+        self->successSettings44 = SuccessSettings_OpenSaveQuestion((u8 *)self);
         self->unk1A8 += 1;
     } else if (SuccessSettings_GetSaveQuestion() == 0) {
         if ((u32)SuccessSettings_WasSaveCancelled() == 1) {
@@ -1657,7 +1669,7 @@ int SuccessSettings_WasSaveCancelled(void) {
 /* Runs the question of quitting Success. */
 s32 SuccessSettings_RunQuit(SuccessSettings *self) {
     if (self->unk1A8 == 0) {
-        self->unk48 = SuccessSettings_OpenQuitQuestion();
+        self->successSettings48 = SuccessSettings_OpenQuitQuestion();
         self->unk1A8 += 1;
     } else if (SuccessSettings_GetQuitQuestion() == 0) {
         if ((u32)SuccessSettings_WasQuitCancelled() == 1) {
@@ -1709,8 +1721,8 @@ s32 SuccessSettings_RunControls(u8 * arg0_) {
                 ((s32 (*)())Task_Kill)(p->x3C);
                 p->x3C = 0;
             }
-            if (gGameState[0x2B8] >= 2 && gGameState[0x2B8] <= 3) {
-                lbl_1_bss_E7B0[5] = gGameState[0x23];
+            if (((GameState *)gGameState)->controllers[0] >= 2 && ((GameState *)gGameState)->controllers[0] <= 3) {
+                lbl_1_bss_E7B0[5] = ((GameState *)gGameState)->options[0].unk1;
             } else {
                 lbl_1_bss_E7B0[5] = 1;
             }
@@ -1718,7 +1730,7 @@ s32 SuccessSettings_RunControls(u8 * arg0_) {
                 lbl_1_bss_E7B0[6] = 0;
                 lbl_1_bss_E7B0[7] = 0;
             }
-            if (gGameState[0x2B8] == 2) {
+            if (((GameState *)gGameState)->controllers[0] == 2) {
                 lbl_1_bss_E7B0[6] = 0;
                 lbl_1_bss_E7B0[7] = 0;
             }
@@ -1780,7 +1792,7 @@ u8 VoiceMenu_IsOpen(void *arg0) {
 /* Tells which controller picture to show. */
 u32 SuccessSettings_GetControllerPicture(void *arg0) {
     u32 r = 1;
-    u32 v = gGameState[0x2B8];
+    u32 v = ((GameState *)gGameState)->controllers[0];
     if (v > 1) {
         switch (v) {
         case 2:
@@ -1832,10 +1844,10 @@ void* SuccessTraining_Get(void) { return gSuccessTraining[0]; }
 /* Sets up a training session. */
 void *SuccessTraining_Create(SuccessTraining *self) {
     UpdateTask_Create(self);
-    self->vtable = lbl_1_data_471B0;
+    *(void * *)&self->task.vtbl = lbl_1_data_471B0;
     self->unk40 = 0;
     self->unk41 = 0;
-    self->unk38 = 0;
+    self->trainingCards = 0;
     return self;
 }
 
@@ -1853,8 +1865,8 @@ void* SuccessTraining_Destroy(void* arg0, int arg1) {
 void SuccessTraining_ForgetChild(void *arg0, void *arg1) {
     extern void *Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (Task_GetCaller() == M2C_FIELD(arg0, void **, 0x38)) {
-            M2C_FIELD(arg0, void **, 0x38) = 0;
+        if (Task_GetCaller() == ((SuccessTraining *)arg0)->trainingCards) {
+            ((SuccessTraining *)arg0)->trainingCards = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -1875,15 +1887,15 @@ u32 SuccessTraining_Play(void *arg0) {
     void *TrainingCards_Open(void *, void *, void *);
     u8 *p = (u8 *)arg0;
     if ((s8)p[0x40] == 0) {
-        lbl_1_bss_BA58[0x138] |= 0x40;
+        ((SuccessState *)lbl_1_bss_BA58)->flags138 |= 0x40;
         SuccessTraining_Start(p);
         SuccessTraining_StartScene(p);
-        if (((struct Flags138 *)&lbl_1_bss_BA58[0x138])->b2 == 0) {
-            *(void **)((u8 *)&((SuccessTraining *)p)->unk38) = TrainingCards_Open(p, SuccessStage_GetScreenLayer(SuccessStage_Get()), ((SuccessTraining *)p)->obj58);
+        if (((struct Flags138 *)&((SuccessState *)lbl_1_bss_BA58)->flags138)->b2 == 0) {
+            *(void **)((u8 *)&((SuccessTraining *)p)->trainingCards) = TrainingCards_Open(p, SuccessStage_GetScreenLayer(SuccessStage_Get()), &((SuccessTraining *)p)->unk58);
         }
-        p[0x40] = p[0x40] + 1;
+        ((SuccessTraining *)p)->unk40 = ((SuccessTraining *)p)->unk40 + 1;
     } else if (TrainingCards_Get() == 0) {
-        ((struct Flags1BC *)&lbl_1_bss_BA58[0x138])->b1 = 0;
+        ((struct Flags1BC *)&((SuccessState *)lbl_1_bss_BA58)->flags138)->b1 = 0;
         if (SuccessTalk_Get() == 0) {
             return 1;
         }
@@ -1893,9 +1905,9 @@ u32 SuccessTraining_Play(void *arg0) {
 
 /* Closes the window of the points. */
 void SuccessTraining_Release(SuccessTraining *self) {
-    if (self->unk38 != 0) {
-        Task_Kill((void *)self->unk38);
-        self->unk38 = 0;
+    if (self->trainingCards != 0) {
+        Task_Kill((void *)(s32)self->trainingCards);
+        self->trainingCards = 0;
     }
     gSuccessTraining[0] = 0;
 }
@@ -1992,22 +2004,22 @@ extern "C" void SuccessTraining_Run(S1C98EC *);
 #pragma cplusplus on
 /* Clears the results and works out the training, unless the player slacks off. */
 extern "C" void SuccessTraining_Start(u8 *arg0) {
-    arg0[0x59] = 0;
-    ((struct Flags58 *)&arg0[0x58])->a = 0;
-    arg0[0x5A] = 0;
-    arg0[0x5B] = 0;
-    arg0[0x5C] = 0;
-    arg0[0x5D] = 0;
-    arg0[0x5E] = 0;
-    arg0[0x5F] = 0;
-    arg0[0x60] = 0;
-    arg0[0x61] = 0;
-    arg0[0x62] = 0;
-    arg0[0x63] = 0;
+    ((SuccessTraining *)arg0)->unk59 = 0;
+    ((struct Flags58 *)&((SuccessTraining *)arg0)->unk58)->a = 0;
+    ((SuccessTraining *)arg0)->unk5A = 0;
+    ((SuccessTraining *)arg0)->unk5B = 0;
+    ((SuccessTraining *)arg0)->unk5C = 0;
+    ((SuccessTraining *)arg0)->unk5D = 0;
+    ((SuccessTraining *)arg0)->unk5E = 0;
+    ((SuccessTraining *)arg0)->unk5F = 0;
+    ((SuccessTraining *)arg0)->unk60 = 0;
+    ((SuccessTraining *)arg0)->unk61 = 0;
+    ((SuccessTraining *)arg0)->unk62 = 0;
+    ((SuccessTraining *)arg0)->unk63 = 0;
     q1C9824::lbl_1_bss_BA58.unk2A1D = 0;
     q1C9824::lbl_1_bss_BA58.unk138.b2 = 0;
-    arg0[0x57] = 0;
-    arg0[0x56] = 0;
+    ((SuccessTraining *)arg0)->unk57 = 0;
+    ((SuccessTraining *)arg0)->unk56 = 0;
     if ((u32)SuccessTraining_RollSlacking() == 1) {
         q1C9824::lbl_1_bss_BA58.unk157 = 0;
         q1C9824::lbl_1_bss_BA58.unk158 = 0;
@@ -2199,14 +2211,14 @@ s32 SuccessTraining_CalcVitalityLoss(void *arg0, s32 k, s32 v) {
     if ((u32)SuccessItem_IsOwned(lbl_1_bss_E850, 0x71) == 1) {
         v -= 4;
     }
-    if (((B *)(lbl_1_bss_BA58 + 0x2C2C))->b != 0) {
+    if (((B *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects)))->b != 0) {
         v += neg * 20 / 100;
     }
     if ((u32)SuccessItem_IsOwned(lbl_1_bss_E850, 0x6C) == 1) {
         v += neg * 10 / 100;
     }
-    if (*(s16 *)(lbl_1_bss_BA58 + 0xE8) + v < 0) {
-        v = -*(s16 *)(lbl_1_bss_BA58 + 0xE8);
+    if (((SuccessState *)lbl_1_bss_BA58)->player.vitality + v < 0) {
+        v = -((SuccessState *)lbl_1_bss_BA58)->player.vitality;
     } else if (v > 0) {
         v = 0;
     }
@@ -2335,18 +2347,18 @@ s32 SuccessTraining_CalcAilmentLoss(void *arg0, s32 a, s32 kind, s32 n) {
         return 0;
     }
     left = n;
-    if (((F *)(lbl_1_bss_BA58 + 0x13A))->a4 || ((F *)(lbl_1_bss_BA58 + 0x13A))->a8) {
-        if (((L *)(lbl_1_bss_BA58 + 0x2C30))->b == 0) {
+    if (((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->a4 || ((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->a8) {
+        if (((L *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, effects[1])))->b == 0) {
             s32 pct = 0;
             s32 d;
-            if (((F *)(lbl_1_bss_BA58 + 0x13A))->a2) {
+            if (((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->a2) {
                 pct = 50;
-            } else if (((F *)(lbl_1_bss_BA58 + 0x13A))->a8) {
+            } else if (((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->a8) {
                 pct = 20;
             }
-            if (((F *)(lbl_1_bss_BA58 + 0x13A))->a1) {
+            if (((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->a1) {
                 pct += 50;
-            } else if (((F *)(lbl_1_bss_BA58 + 0x13A))->a4) {
+            } else if (((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->a4) {
                 pct += 20;
             }
             if (pct > 90) {
@@ -2364,7 +2376,7 @@ s32 SuccessTraining_CalcAilmentLoss(void *arg0, s32 a, s32 kind, s32 n) {
     if (SuccessTraining_IsNailHurting(arg0, a) == 1u) {
         left /= 2;
     }
-    if (((F *)(lbl_1_bss_BA58 + 0x13A))->half && kind == 0) {
+    if (((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, ailments)))->half && kind == 0) {
         left /= 2;
     }
     if (n != 0 && left == 0) {
@@ -2375,7 +2387,7 @@ s32 SuccessTraining_CalcAilmentLoss(void *arg0, s32 a, s32 kind, s32 n) {
 
 /* Tells whether a broken nail hurts in a practice. */
 s32 SuccessTraining_IsNailHurting(void *arg0, s32 arg1) {
-    if (((lbl_1_bss_BA58[0x13A] >> 5) & 1) == 0) {
+    if (((((SuccessState *)lbl_1_bss_BA58)->ailments >> 5) & 1) == 0) {
         return 0;
     }
     switch (arg1) {
@@ -2392,32 +2404,32 @@ s32 SuccessTraining_IsNailHurting(void *arg0, s32 arg1) {
 void SuccessTraining_UpdateInjuryRate(s32 arg0) {
     s8 *p = (s8 *)(gSuccessTrainingTable + arg0 * 8);
     s16 v = SuccessTraining_CalcInjuryRate(p[7]);
-    *(s16 *)(lbl_1_bss_BA58 + 0x2CF2) = v;
+    ((SuccessState *)lbl_1_bss_BA58)->injuryRate = v;
     if (v >= 0x63 && SuccessTraining_CanGetHurt() == 0) {
-        *(s16 *)(lbl_1_bss_BA58 + 0x2CF2) = 0x45;
+        ((SuccessState *)lbl_1_bss_BA58)->injuryRate = 0x45;
     }
 }
 /* Works out the chance of an injury from how tired the player is. */
 s32 SuccessTraining_CalcInjuryRate(s32 n) {
     typedef struct { u8 a : 2, b : 1, c : 5; } B;
     s32 v;
-    if (*(s16 *)(lbl_1_bss_BA58 + 0xE8) >= 90 || ((B *)&lbl_1_bss_BA58[0x2C2D])->b != 0) {
+    if (*(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, player.vitality)) >= 90 || ((B *)&lbl_1_bss_BA58[0x2C2D])->b != 0) {
         return 0;
     }
     if (n >= 100) {
         return 99;
     }
-    if ((u32)((s32 (*)())SuccessTraining_CanGetHurt)(n) == 1 && *(s16 *)(lbl_1_bss_BA58 + 0xE8) == 0) {
+    if ((u32)((s32 (*)())SuccessTraining_CanGetHurt)(n) == 1 && *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, player.vitality)) == 0) {
         return 99;
     }
     v = -(s8)Player_GetInjuryTrait(lbl_1_bss_BA58);
-    v *= ((s32)((SuccessTraining *)n)->obj5) / 10;
+    v *= ((s32)(((SuccessTraining *)n)->task.unk4 + 1)) / 10;
     v += n;
     if (v < 0) {
         v = 0;
     } else {
-        v *= 90 - *(s16 *)(lbl_1_bss_BA58 + 0xE8);
-        v /= *(s16 *)(lbl_1_bss_BA58 + 0xE8) + 100;
+        v *= 90 - *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, player.vitality));
+        v /= *(s16 *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, player.vitality)) + 100;
         if ((u32)SuccessItem_IsOwned(lbl_1_bss_E850, 0x66) == 1) {
             v -= 3;
         }
@@ -2432,7 +2444,7 @@ s32 SuccessTraining_CalcInjuryRate(s32 n) {
 
 /* Gives how easily the player gets hurt. */
 s8 Player_GetInjuryTrait(void *arg0) {
-    return Traits_GetInjury((u8 *)arg0 + 0x7C);
+    return Traits_GetInjury(((Player *)arg0)->traits);
 }
 
 s32 SuccessTraining_PickInjury(void *);
@@ -2448,17 +2460,17 @@ s32 SuccessTraining_RollInjury(void *arg0) {
     mode = SuccessTraining_PickInjury(arg0);
     switch (mode) {
     case 1:
-        if ((lbl_1_bss_BA58[0x13a] >> 3) & 1) {
+        if ((((SuccessState *)lbl_1_bss_BA58)->ailments >> 3) & 1) {
             mode = 0;
         }
         break;
     case 2:
-        if ((lbl_1_bss_BA58[0x13a] >> 2) & 1) {
+        if ((((SuccessState *)lbl_1_bss_BA58)->ailments >> 2) & 1) {
             mode = 0;
         }
         break;
     case 3:
-        if ((lbl_1_bss_BA58[0x13a] >> 5) & 1) {
+        if ((((SuccessState *)lbl_1_bss_BA58)->ailments >> 5) & 1) {
             mode = 0;
         }
         break;
@@ -2467,15 +2479,15 @@ s32 SuccessTraining_RollInjury(void *arg0) {
         mode = 4;
     }
     state = lbl_1_bss_BA58;
-    count = state[0x163] + 1;
-    state[0x2a1d] = mode;
-    state[0x163] = count;
+    count = state[OFFSET_OF(SuccessState, unk157[12])] + 1;
+    state[OFFSET_OF(SuccessState, unk2A1D)] = mode;
+    state[OFFSET_OF(SuccessState, unk157[12])] = count;
     return 1;
 }
 
 /* Tells whether there can be injuries; not in the first month. */
 s32 SuccessTraining_CanGetHurt(void) {
-    if (lbl_1_bss_BA58[0x2C48] == 1 && lbl_1_bss_BA58[0x2C49] == 2) {
+    if (((SuccessState *)lbl_1_bss_BA58)->year == 1 && ((SuccessState *)lbl_1_bss_BA58)->month == 2) {
         return 0;
     }
     return 1;
@@ -2499,7 +2511,7 @@ u8 gSuccessTrainingTable[80] = {
 /* Chooses which injury a practice can cause. */
 s32 SuccessTraining_PickInjury(void *arg0) {
     s32 r = 0;
-    switch (*(u8 *)(lbl_1_bss_BA58 + 0x156)) {
+    switch (((SuccessState *)lbl_1_bss_BA58)->unk146[16]) {
     case 0:
         r = 2; break;
     case 3:
@@ -2508,7 +2520,7 @@ s32 SuccessTraining_PickInjury(void *arg0) {
     case 1:
     case 2:
     case 4:
-        if (!((*(u32 *)(lbl_1_bss_BA58 + 0x2C30) >> 26) & 7)) r = 3;
+        if (!((((SuccessState *)lbl_1_bss_BA58)->effects[1] >> 26) & 7)) r = 3;
         break;
     case 5:
     case 6:
@@ -2567,14 +2579,14 @@ extern "C" void SuccessTraining_RollRecovery(u8 *arg0) {
                 q1CAEFC::lbl_1_bss_BA58.unk2A1D = 0;
                 q1CAEFC::lbl_1_bss_BA58.unk13A.b8 = 0;
                 q1CAEFC::lbl_1_bss_BA58.unk13A.b2 = 0;
-                arg0[0x57] = 10;
+                ((SuccessTraining *)arg0)->unk57 = 10;
             } else {
                 q1CAEFC::lbl_1_bss_BA58.unk13A.b2 = 1;
-                arg0[0x57] = 12;
+                ((SuccessTraining *)arg0)->unk57 = 12;
             }
         } else if (Rand_Range(99) < chance) {
             q1CAEFC::lbl_1_bss_BA58.unk13A.b2 = 0;
-            arg0[0x57] = 11;
+            ((SuccessTraining *)arg0)->unk57 = 11;
         }
     } else if (q1CAEFC::lbl_1_bss_BA58.unk13A.b4) {
         if (!q1CAEFC::lbl_1_bss_BA58.unk13A.b1) {
@@ -2582,14 +2594,14 @@ extern "C" void SuccessTraining_RollRecovery(u8 *arg0) {
                 q1CAEFC::lbl_1_bss_BA58.unk2A1D = 0;
                 q1CAEFC::lbl_1_bss_BA58.unk13A.b4 = 0;
                 q1CAEFC::lbl_1_bss_BA58.unk13A.b1 = 0;
-                arg0[0x57] = 13;
+                ((SuccessTraining *)arg0)->unk57 = 13;
             } else {
                 q1CAEFC::lbl_1_bss_BA58.unk13A.b1 = 1;
-                arg0[0x57] = 15;
+                ((SuccessTraining *)arg0)->unk57 = 15;
             }
         } else if (Rand_Range(99) < chance) {
             q1CAEFC::lbl_1_bss_BA58.unk13A.b1 = 0;
-            arg0[0x57] = 14;
+            ((SuccessTraining *)arg0)->unk57 = 14;
         }
     }
 }

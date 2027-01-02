@@ -1,5 +1,6 @@
 /* ProfileNameMenu. Code from 0x5268D0 to 0x52798C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/profile/types.h"
@@ -28,7 +29,8 @@
 
 /* Profile Name Menu: 0x2DE0 bytes. */
 typedef struct ProfileNameMenu {
-    /* 0000 */ u8 pad0[0x2B50];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B4C];
     /* 2B50 */ u8 obj2B50[0x6C];
     /* 2BBC */ void *unk2BBC;
     /* 2BC0 */ void *unk2BC0;
@@ -129,7 +131,7 @@ extern "C" void *ProfileRecord_GetName(void *);
 
 void *ProfileNameMenu_Create(void *arg0) {
     KeyboardScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_145344);
+    ((ProfileNameMenu *)arg0)->vtable = ((u8 *)lbl_1_data_145344);
     ListCursor_Create(((ProfileNameMenu *)arg0)->obj2B50);
     Picture_Create(((ProfileNameMenu *)arg0)->obj2BD0);
     Pane_Create(((ProfileNameMenu *)arg0)->obj2CD0);
@@ -357,11 +359,11 @@ extern "C" void ProfileNameMenu_UpdateList(void *arg0) {
         }
     } else if (Input_IsCancelPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        if (ListCursor_GetIndex(self + 0x2B50) != 2) {
-            ListCursor_SetIndex(self + 0x2B50, 2);
+        if (ListCursor_GetIndex(self + OFFSET_OF(ProfileNameMenu, obj2B50)) != 2) {
+            ListCursor_SetIndex(self + OFFSET_OF(ProfileNameMenu, obj2B50), 2);
             ProfileNameMenu_DrawCursor(self);
         } else if (((ObjVtB8 *)self)->vfBC() != 0) {
-            if (self[0x2DD0] != 0) {
+            if (((ProfileNameMenu *)self)->obj2DD0[0] != 0) {
                 ProfileTable_ClearSlot(ProfileTable_GetSelectedSlot());
             }
             Screen_SetState(self, 7);
@@ -389,11 +391,11 @@ extern "C" void ProfileNameMenu_UpdateList(void *arg0) {
             break;
         }
     } else if (Input_IsUpPressed(0) != 0) {
-        ListCursor_MoveUp(self + 0x2B50);
+        ListCursor_MoveUp(self + OFFSET_OF(ProfileNameMenu, obj2B50));
         ProfileNameMenu_DrawCursor(self);
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
     } else if (Input_IsDownPressed(0) != 0) {
-        ListCursor_MoveDown(self + 0x2B50);
+        ListCursor_MoveDown(self + OFFSET_OF(ProfileNameMenu, obj2B50));
         ProfileNameMenu_DrawCursor(self);
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
     }
@@ -531,7 +533,7 @@ extern "C" void ProfileNameMenu_BuildButtons(u8 *arg0) {
     s32 tbl[3] = { 0x400001FC, 0x4000028C, 0x400002D4 };
     s32 i;
     for (i = 0; i < 3; i++) {
-        ((Obj527440C *)(arg0 + 0x2DB0))->vf10(Picture_AddFromFile(Screen_GetLayer(arg0, 0xB), FILE_env_profile_user_name, tbl[i], 0));
+        ((Obj527440C *)(arg0 + OFFSET_OF(ProfileNameMenu, obj2DB0)))->vf10(Picture_AddFromFile(Screen_GetLayer(arg0, 0xB), FILE_env_profile_user_name, tbl[i], 0));
     }
     ListCursor_InitLine(((ProfileNameMenu *)arg0)->obj2B50, 3, 0, 0);
 }

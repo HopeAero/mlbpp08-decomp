@@ -1,5 +1,7 @@
 /* SeasonPlayerSearchMenu, ArrangeSearchMenu and PlayerSearchRangeList. Code from 0x55AEFC to 0x55C88C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/season/menu/season_player_search_menu_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/menu/types.h"
@@ -331,13 +333,13 @@ extern "C" s32 SeasonPlayerSearchMenu_OpenSearchResults(void *arg0, s32 arg1) {
 extern "C" void SeasonPlayerSearchMenu_OpenNameFilter(void *arg0) {
     ((VObj55AF30 *)arg0)->vC0(0x12B, 0);
     Screen_SetState(arg0, 7);
-    SeasonPlayerSearchMenu_SaveFilterCriteria(SearchSession_Get(), (u8 *)arg0 + 0x2C80);
+    SeasonPlayerSearchMenu_SaveFilterCriteria(SearchSession_Get(), ((SeasonPlayerSearchMenu *)arg0)->obj2C80);
 }
 
 #pragma cplusplus reset
 /* Keeps the current filters while the player leaves the search screen. */
 void SeasonPlayerSearchMenu_SaveFilterCriteria(void *arg0, void *arg1) {
-    memcpy((u8 *)arg0 + 0x5E0, arg1, 0xD8);
+    memcpy(((SeasonPlayerSearchMenu *)arg0)->obj5E0, arg1, 0xD8);
 }
 #pragma cplusplus on
 
@@ -345,7 +347,7 @@ void SeasonPlayerSearchMenu_SaveFilterCriteria(void *arg0, void *arg1) {
 extern "C" void SeasonPlayerSearchMenu_OpenAbilityFilters(void *arg0) {
     ((VObj55AF30 *)arg0)->vC0(0x12A, 0);
     Screen_SetState(arg0, 7);
-    SeasonPlayerSearchMenu_SaveFilterCriteria(SearchSession_Get(), (u8 *)arg0 + 0x2C80);
+    SeasonPlayerSearchMenu_SaveFilterCriteria(SearchSession_Get(), ((SeasonPlayerSearchMenu *)arg0)->obj2C80);
 }
 
 /* Returns from the search and closes or preserves the search as needed. */
@@ -355,7 +357,7 @@ extern "C" s32 SeasonPlayerSearchMenu_GoBack(u8 *self) {
         SearchSession_Close();
     } else {
         SearchSession_SetChosenPlayer(SearchSession_Get(), 0);
-        SeasonPlayerSearchMenu_SaveFilterCriteria(SearchSession_Get(), self + 0x2C80);
+        SeasonPlayerSearchMenu_SaveFilterCriteria(SearchSession_Get(), ((SeasonPlayerSearchMenu *)self)->obj2C80);
     }
     return 1;
 }
@@ -385,16 +387,16 @@ void SeasonPlayerSearchMenu_InstallStepMethod(void *, void *);
 void SeasonPlayerSearchMenu_SetStep(void *arg0, s32 arg1) {
     Unk556F1C_Table tbl;
     Unk556F1C_Entry sel;
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((SeasonPlayerSearchMenu *)arg0)->unk2BA4 = arg1;
     tbl = (*(Unk556F1C_Table *)lbl_1_rodata_37A00);
-    sel = tbl.e[M2C_FIELD(arg0, s32 *, 0x2BA4)];
+    sel = tbl.e[((SeasonPlayerSearchMenu *)arg0)->unk2BA4];
     SeasonPlayerSearchMenu_InstallStepMethod(arg0, &sel);
 }
 #pragma pool_data reset
 
 /* Installs the behavior for the active step of the Season player search. */
 void SeasonPlayerSearchMenu_InstallStepMethod(void *__restrict arg0, void *__restrict arg1) {
-    s32 *dst = (s32 *)((u8 *)arg0 + 0x2B98);
+    s32 *dst = (s32 *)((SeasonPlayerSearchMenu *)arg0)->obj2B98;
     s32 *src = (s32 *)arg1;
     dst[0] = src[0];
     dst[1] = src[1];
@@ -409,43 +411,43 @@ extern "C" void SeasonPlayerSearchMenu_ResetFilterRows(struct Obj55BE7C *self);
 /* Lets the player choose a search action or move into a filter group. */
 extern "C" void SeasonPlayerSearchMenu_HandleSearchHeader(u8 *self) {
     if (Input_IsNextTabPressed(0) != 0) {
-        (*(V555FC0 **)(self + 0x2D60))->vf48();
+        (((V555FC0 *)((SeasonPlayerSearchMenu *)self)->unk2D60))->vf48();
         SeasonPlayerSearchMenu_RefreshFilterRows(self, 1);
     } else if (Input_IsPreviousTabPressed(0) != 0) {
-        (*(V555FC0 **)(self + 0x2D60))->vf44();
+        (((V555FC0 *)((SeasonPlayerSearchMenu *)self)->unk2D60))->vf44();
         SeasonPlayerSearchMenu_RefreshFilterRows(self, 1);
     } else if (Input_IsUpPressed(0) != 0) {
-        ListCursor_SetIndex(self + 0x2C14, *(s32 *)(self + 0x2D58) - 1);
+        ListCursor_SetIndex(((SeasonPlayerSearchMenu *)self)->obj2C14, ((SeasonPlayerSearchMenu *)self)->unk2D58 - 1);
         ArrangeSearchMenu_RefreshSearchCursor(self, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0) != 0) {
-        ListCursor_SetIndex(self + 0x2C14, 0);
+        ListCursor_SetIndex(((SeasonPlayerSearchMenu *)self)->obj2C14, 0);
         ArrangeSearchMenu_RefreshSearchCursor(self, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (ListCursor_MoveLeft(self + 0x2BA8) != 0) {
+        if (ListCursor_MoveLeft(((SeasonPlayerSearchMenu *)self)->obj2BA8) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             ArrangeSearchMenu_RefreshSearchCursor(self, 1);
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (ListCursor_MoveRight(self + 0x2BA8) != 0) {
+        if (ListCursor_MoveRight(((SeasonPlayerSearchMenu *)self)->obj2BA8) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             ArrangeSearchMenu_RefreshSearchCursor(self, 1);
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
-        s32 sel = ListCursor_GetIndex(self + 0x2BA8);
+        s32 sel = ListCursor_GetIndex(((SeasonPlayerSearchMenu *)self)->obj2BA8);
         if (sel == 0) {
             if (SeasonPlayerSearchMenu_CanShowResults(self) != 0) {
                 ((V551CCC *)self)->vfB8(0);
                 Screen_SetState(self, 7);
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
             } else {
-                CursorFrame_SetStill(*(void **)(self + 0x2E5C), 1);
-                MessageWindow_Open(*(void **)(self + 0x2E58), 1, 1);
+                CursorFrame_SetStill(((SeasonPlayerSearchMenu *)self)->unk2E5C, 1);
+                MessageWindow_Open(((SeasonPlayerSearchMenu *)self)->unk2E58, 1, 1);
                 SeasonPlayerSearchMenu_SetStep(self, 2);
             }
         } else if (sel == 1) {
-            if (Node_IsVisible(*(void **)(self + 0x2D7C)) != 0) {
+            if (Node_IsVisible(((SeasonPlayerSearchMenu *)self)->unk2D7C) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
                 SeasonPlayerSearchMenu_ResetFilterRows((struct Obj55BE7C *)self);
@@ -453,10 +455,10 @@ extern "C" void SeasonPlayerSearchMenu_HandleSearchHeader(u8 *self) {
             }
         }
     } else if (Input_IsCancelPressed(0) != 0) {
-        if (ListCursor_GetIndex(self + 0x2BA8) == 0) {
+        if (ListCursor_GetIndex(((SeasonPlayerSearchMenu *)self)->obj2BA8) == 0) {
             ((V551CCC *)self)->vfBC();
         } else {
-            ListCursor_SetIndex(self + 0x2BA8, 0);
+            ListCursor_SetIndex(self + OFFSET_OF(SeasonPlayerSearchMenu, obj2BA8), 0);
             ArrangeSearchMenu_RefreshSearchCursor(self, 1);
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
@@ -544,19 +546,19 @@ void SeasonPlayerSearchMenu_HandleFilterRows(struct Obj55BE7C *self) {
     s32 kind;
     kind = SeasonPlayerSearchMenu_GetSelectedFilterIndex((u8 *)self);
     if (Input_IsNextTabPressed(0)) {
-        A55B4A8(*(void **)((u8 *)self + 0x2d60));
+        A55B4A8(((SeasonPlayerSearchMenu *)self)->unk2D60);
         ((void (*)(void *, s32))SeasonPlayerSearchMenu_RefreshFilterRows)(self, 0);
     } else if (Input_IsPreviousTabPressed(0)) {
-        B55B4A8(*(void **)((u8 *)self + 0x2d60));
+        B55B4A8(((SeasonPlayerSearchMenu *)self)->unk2D60);
         ((void (*)(void *, s32))SeasonPlayerSearchMenu_RefreshFilterRows)(self, 0);
     } else if (Input_IsUpPressed(0)) {
-        if (ListCursor_MoveUp((u8 *)self + 0x2c14)) {
-            ((void (*)(void *, s32))ArrangeSearchMenu_RefreshSearchCursor)(self, ListCursor_DidWrap((u8 *)self + 0x2c14));
+        if (ListCursor_MoveUp(((SeasonPlayerSearchMenu *)self)->obj2C14)) {
+            ((void (*)(void *, s32))ArrangeSearchMenu_RefreshSearchCursor)(self, ListCursor_DidWrap(((SeasonPlayerSearchMenu *)self)->obj2C14));
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(0)) {
-        if (ListCursor_MoveDown((u8 *)self + 0x2c14)) {
-            ((void (*)(void *, s32))ArrangeSearchMenu_RefreshSearchCursor)(self, ListCursor_DidWrap((u8 *)self + 0x2c14));
+        if (ListCursor_MoveDown(((SeasonPlayerSearchMenu *)self)->obj2C14)) {
+            ((void (*)(void *, s32))ArrangeSearchMenu_RefreshSearchCursor)(self, ListCursor_DidWrap(((SeasonPlayerSearchMenu *)self)->obj2C14));
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDeletePressed(0)) {
@@ -586,7 +588,7 @@ void SeasonPlayerSearchMenu_HandleFilterRows(struct Obj55BE7C *self) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
                 ((void (*)(void *, s32))SeasonPlayerSearchMenu_SetStep)(self, 3);
-                CursorFrame_SetStill(*(void **)((u8 *)self + 0x2e5c), 1);
+                CursorFrame_SetStill(((SeasonPlayerSearchMenu *)self)->unk2E5C, 1);
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
             }
         }
@@ -603,8 +605,8 @@ void SeasonPlayerSearchMenu_HandleFilterRows(struct Obj55BE7C *self) {
 
 /* Restores the search cursor after the message panel stops moving. */
 void SeasonPlayerSearchMenu_FinishSearchMessage(u8 *self) {
-    if (Window_IsMoving(*(void **)(self + 0x2E58)) == 0) {
-        CursorFrame_SetStill(*(void **)(self + 0x2E5C), 0);
+    if (Window_IsMoving(((SeasonPlayerSearchMenu *)self)->unk2E58) == 0) {
+        CursorFrame_SetStill(((SeasonPlayerSearchMenu *)self)->unk2E5C, 0);
         SeasonPlayerSearchMenu_SetStep(self, 0);
     }
 }
@@ -614,14 +616,14 @@ extern "C" s32 SeasonPlayerSearchMenu_GetSelectedFilterIndex(u8 *);
 /* Starts showing the available values for a search filter. */
 extern "C" void SeasonPlayerSearchMenu_StartFilterChoiceSlide(void *arg0) {
     s32 mode = 1;
-    if (*(u8 *)((u8 *)arg0 + 0x2d5c) != 0) {
+    if (((SeasonPlayerSearchMenu *)arg0)->unk2D5C != 0) {
         mode = 2;
     }
     SlideGroup_Reset(Screen_GetTransitions(arg0));
-    SlideGroup_Add(Screen_GetTransitions(arg0), ScrollListBase_GetLayerNode(*(void **)((u8 *)arg0 + SeasonPlayerSearchMenu_GetSelectedFilterIndex((u8 *)arg0) * 4 + 0x2dec), 0));
+    SlideGroup_Add(Screen_GetTransitions(arg0), ScrollListBase_GetLayerNode(((SeasonPlayerSearchMenu *)arg0)->unk2DEC[SeasonPlayerSearchMenu_GetSelectedFilterIndex((u8 *)arg0)], 0));
     SlideGroup_StartAll(Screen_GetTransitions(arg0), mode, 1, 1, 5);
     SeasonPlayerSearchMenu_SetStep(arg0, 4);
-    ((VObj55AE30 *)ScrollListBase_GetLayerNode(*(void **)((u8 *)arg0 + SeasonPlayerSearchMenu_GetSelectedFilterIndex((u8 *)arg0) * 4 + 0x2dec), 0))->vf10(1);
+    ((VObj55AE30 *)ScrollListBase_GetLayerNode(((SeasonPlayerSearchMenu *)arg0)->unk2DEC[SeasonPlayerSearchMenu_GetSelectedFilterIndex((u8 *)arg0)], 0))->vf10(1);
 }
 
 extern "C" void ScrollListBase_SetSoundEnabled(u8 *, u8);
@@ -632,24 +634,24 @@ extern "C" void SeasonPlayerSearchMenu_FinishFilterChoiceSlide(u8 *arg0) {
     void **slot;
     SlideGroup_Update(Screen_GetTransitions(arg0));
     if (SlideGroup_IsOver(Screen_GetTransitions(arg0))) {
-        if (*(u8 *)(arg0 + 0x2d5c) != 0) {
-            slot = (void **)(arg0 + 0x2dec) + idx;
+        if (((SeasonPlayerSearchMenu *)arg0)->unk2D5C != 0) {
+            slot = (void **)((SeasonPlayerSearchMenu *)arg0)->unk2DEC + idx;
             ScrollListBase_SetSoundEnabled((u8 *)*slot, 0);
             ScrollList_ResetToTop(*slot, 1);
             ScrollListBase_SetSoundEnabled((u8 *)*slot, 1);
             ((VObj55AE30 *)ScrollListBase_GetLayerNode(*slot, 0))->vf10(0);
-            CursorFrame_SetStill(*(void **)(arg0 + 0x2e5c), 0);
-            *(u8 *)(arg0 + 0x2d5c) = 0;
+            CursorFrame_SetStill(((SeasonPlayerSearchMenu *)arg0)->unk2E5C, 0);
+            ((SeasonPlayerSearchMenu *)arg0)->unk2D5C = 0;
             SeasonPlayerSearchMenu_SetStep(arg0, 1);
         } else {
-            *(u8 *)(arg0 + 0x2d5c) = 1;
+            ((SeasonPlayerSearchMenu *)arg0)->unk2D5C = 1;
             SeasonPlayerSearchMenu_SetStep(arg0, 5);
-            slot = (void **)(arg0 + 0x2dec) + idx;
+            slot = (void **)((SeasonPlayerSearchMenu *)arg0)->unk2DEC + idx;
             ScrollList_SetCursorStill(*slot, 0);
             if (((s32 *)lbl_1_rodata_37990)[idx] == 1) {
                 void *o = *slot;
                 PlayerSearchRangeList_StartChoice(o);
-                PlayerSearchRangeList_SetValues(o, *(s32 *)(arg0 + idx * 8 + 0x2c84), *(s32 *)(arg0 + idx * 8 + 0x2c80));
+                PlayerSearchRangeList_SetValues(o, *(s32 *)(((SeasonPlayerSearchMenu *)arg0)->obj2C84 + idx * 8), *(s32 *)(((SeasonPlayerSearchMenu *)arg0)->obj2C80 + idx * 8));
             }
         }
     }
@@ -752,7 +754,7 @@ s32 PlayerSearchRangeList_GetResult(u8 *self) {
 
 /* Checks whether the selected search filter row has an available choice. */
 s32 SeasonPlayerSearchMenu_HasSelectedFilterChoice(u8 *self) {
-    return *CardEntryList_GetAt(self + 0x8B4, ScrollListBase_GetIndex()) != 0;
+    return *CardEntryList_GetAt(((SeasonPlayerSearchMenu *)self)->obj8B4, ScrollListBase_GetIndex()) != 0;
 }
 
 extern s32 SeasonTradeState_SearchPlayers(void);
@@ -765,7 +767,7 @@ extern void *GlyphText_Destroy(void *, s32);
 s32 SeasonPlayerSearchMenu_CanShowResults(u8 *self) {
     u8 buf[0x1B8];
     s32 n;
-    SeasonPlayerSearchMenu_SaveFilterCriteria(SearchSession_Get(), self + 0x2C80);
+    SeasonPlayerSearchMenu_SaveFilterCriteria(SearchSession_Get(), ((SeasonPlayerSearchMenu *)self)->obj2C80);
     if (Match_IsSeasonMode() != 0 && SeasonTradeState_Get() != 0) {
         SeasonTradeState_Get();
         n = SeasonTradeState_SearchPlayers();
@@ -774,14 +776,14 @@ s32 SeasonPlayerSearchMenu_CanShowResults(u8 *self) {
         n = SearchSession_Run();
     }
     if (n == 0) {
-        MessageWindow_SetText(*(void **)(self + 0x2E58), Text_GetSeasonText(0x1D, 0), 1);
+        MessageWindow_SetText(((SeasonPlayerSearchMenu *)self)->unk2E58, Text_GetSeasonText(0x1D, 0), 1);
         return 0;
     }
     if (n > 99) {
         GlyphText_Create(buf);
         GlyphText_AppendNumber(buf, n, 0);
         GlyphText_AppendString(buf, Text_GetSeasonText(0x1D, 1));
-        MessageWindow_SetText(*(void **)(self + 0x2E58), ((void *(*)(void *))fn_1_55BD60)(buf), 1);
+        MessageWindow_SetText(((SeasonPlayerSearchMenu *)self)->unk2E58, ((void *(*)(void *))fn_1_55BD60)(buf), 1);
         GlyphText_Destroy(buf, -1);
         return 0;
     }
@@ -796,9 +798,9 @@ void fn_1_55BD60(void *arg0) {
 /* Finds the filter highlighted in the active group. */
 s32 SeasonPlayerSearchMenu_GetSelectedFilterIndex(u8 *self) {
     s32 n;
-    void *p = (void *)PageArrows_GetIndex(*(void **)(self + 0x2D60));
+    void *p = (void *)PageArrows_GetIndex(((SeasonPlayerSearchMenu *)self)->unk2D60);
     s32 r;
-    n = ListCursor_GetIndex(self + 0x2C14);
+    n = ListCursor_GetIndex(((SeasonPlayerSearchMenu *)self)->obj2C14);
     r = PlayerSearch_GetGroupStart((s32)p);
     return r + n;
 }
@@ -834,26 +836,33 @@ extern "C" void SeasonPlayerSearchMenu_ResetFilterRows(struct Obj55BE7C *self) {
 
 /* Restores the saved search filters when the screen opens. */
 void SeasonPlayerSearchMenu_LoadFilterCriteria(void *arg0, void *arg1) {
-    memcpy(arg1, (u8 *)arg0 + 0x5E0, 0xD8);
+    memcpy(arg1, ((SeasonPlayerSearchMenu *)arg0)->obj5E0, 0xD8);
 }
 
 /* Updates the filter rows when the active group changes. */
 void SeasonPlayerSearchMenu_RefreshFilterRows(u8 *self, s32 arg1) {
     s32 last;
-    PageArrows_GetIndex(*(void **)(self + 0x2D60));
-    *(s32 *)(self + 0x2D58) = PlayerSearch_GetGroupSize();
-    last = *(s32 *)(self + 0x2D58) - 1;
-    if (last > ListCursor_GetIndex(self + 0x2C14)) {
-        last = ListCursor_GetIndex(self + 0x2C14);
+    PageArrows_GetIndex(((SeasonPlayerSearchMenu *)self)->unk2D60);
+    ((SeasonPlayerSearchMenu *)self)->unk2D58 = PlayerSearch_GetGroupSize();
+    last = ((SeasonPlayerSearchMenu *)self)->unk2D58 - 1;
+    if (last > ListCursor_GetIndex(((SeasonPlayerSearchMenu *)self)->obj2C14)) {
+        last = ListCursor_GetIndex(self + OFFSET_OF(SeasonPlayerSearchMenu, obj2C14));
     }
-    ListCursor_InitLine(self + 0x2C14, *(const s32 *)(self + 0x2D58), 0, 0);
-    ListCursor_SetIndex(self + 0x2C14, last);
+    ListCursor_InitLine(self + OFFSET_OF(SeasonPlayerSearchMenu, obj2C14), ((const s32)((SeasonPlayerSearchMenu *)self)->unk2D58), 0, 0);
+    ListCursor_SetIndex(self + OFFSET_OF(SeasonPlayerSearchMenu, obj2C14), last);
     ArrangeSearchMenu_RefreshSearchCursor(self, arg1);
 }
 
 extern s32 lbl_1_data_147CD8[2];
 extern s32 lbl_1_data_147CE0[4];
 f32 lbl_1_bss_1EA20[4];
+typedef struct ArrangeSearchMenu {
+    /* 0000 */ u8 pad0[0x2BA8];
+    /* 2BA8 */ u8 obj2BA8[0x6C];
+    /* 2C14 */ u8 obj2C14[0x160];
+    /* 2D74 */ void *unk2D74[58];
+    /* 2E5C */ void *unk2E5C;
+} ArrangeSearchMenu;
 extern void CursorFrame_SetKind(void *, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern void Pane_SetPos(void *, void *);
@@ -863,21 +872,21 @@ extern s32 Rect_GetHeight(void *);
 void ArrangeSearchMenu_RefreshSearchCursor(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     if (arg1 != 0) {
-        s32 sel = ListCursor_GetIndex(self + 0x2BA8);
-        CursorFrame_FitPictureFromFile(*(void **)(self + 0x2E5C), FILE_season_search_search, lbl_1_data_147CE0[0], 1);
-        CursorFrame_SetKind(*(void **)(self + 0x2E5C), 0);
-        Pane_SetPos(*(void **)(self + 0x2E5C), Pane_GetPos(*(void **)(self + sel * 4 + 0x2D74)));
+        s32 sel = ListCursor_GetIndex(((ArrangeSearchMenu *)self)->obj2BA8);
+        CursorFrame_FitPictureFromFile(((ArrangeSearchMenu *)self)->unk2E5C, FILE_season_search_search, lbl_1_data_147CE0[0], 1);
+        CursorFrame_SetKind(((ArrangeSearchMenu *)self)->unk2E5C, 0);
+        Pane_SetPos(((ArrangeSearchMenu *)self)->unk2E5C, Pane_GetPos(((ArrangeSearchMenu *)self)->unk2D74[sel]));
         SeasonPlayerSearchMenu_SetStep(self, 0);
     } else {
         f32 pos[4] __attribute__((aligned(16)));
         f32 size[4] __attribute__((aligned(16)));
-        s32 sel = ListCursor_GetIndex(self + 0x2C14);
+        s32 sel = ListCursor_GetIndex(((ArrangeSearchMenu *)self)->obj2C14);
         SeasonLayout_GetPicturePosition(pos, FILE_season_search_search, lbl_1_data_147CD8[0]);
         SeasonLayout_GetIntegerBounds(size, FILE_season_search_search, lbl_1_data_147CD8[0], lbl_1_data_147CD8[1]);
         pos[1] += (f32)(sel * Rect_GetHeight(size));
-        CursorFrame_SetSize(*(void **)(self + 0x2E5C), lbl_1_bss_1EA20[0], lbl_1_bss_1EA20[1]);
-        CursorFrame_SetKind(*(void **)(self + 0x2E5C), 1);
-        Pane_SetPos(*(void **)(self + 0x2E5C), pos);
+        CursorFrame_SetSize(((ArrangeSearchMenu *)self)->unk2E5C, lbl_1_bss_1EA20[0], lbl_1_bss_1EA20[1]);
+        CursorFrame_SetKind(((ArrangeSearchMenu *)self)->unk2E5C, 1);
+        Pane_SetPos(((ArrangeSearchMenu *)self)->unk2E5C, pos);
         SeasonPlayerSearchMenu_SetStep(self, 1);
     }
 }
@@ -994,16 +1003,16 @@ void ArrangeSearchMenu_BuildSearchControls(void *arg0) {
 #pragma cplusplus on
 extern "C" void SeasonPlayerSearchMenu_InitSearchCursor(void *arg0) {
     u8 *self = (u8 *)arg0;
-    ListCursor_InitLine(self + 0x2BA8, 2, 1, 0);
+    ListCursor_InitLine(((SeasonPlayerSearchMenu *)self)->obj2BA8, 2, 1, 0);
     if (Scene_GetPrevious(Scene_GetManager()) == 0x12A || Scene_GetPrevious(Scene_GetManager()) == 0x60) {
-        ((VObj55AF30 *)*(void **)(self + 0x2D60))->v40(3);
+        ((VObj55AF30 *)*(void **)&((SeasonPlayerSearchMenu *)self)->unk2D60)->v40(3);
         SeasonPlayerSearchMenu_RefreshFilterRows(self, 0);
-        ListCursor_SetIndex(self + 0x2C14, 0);
+        ListCursor_SetIndex(((SeasonPlayerSearchMenu *)self)->obj2C14, 0);
         ArrangeSearchMenu_RefreshSearchCursor(self, 0);
     } else if (Scene_GetPrevious(Scene_GetManager()) == 0x12B || Scene_GetPrevious(Scene_GetManager()) == 0x61) {
-        ((VObj55AF30 *)*(void **)(self + 0x2D60))->v40(3);
+        ((VObj55AF30 *)*(void **)&((SeasonPlayerSearchMenu *)self)->unk2D60)->v40(3);
         SeasonPlayerSearchMenu_RefreshFilterRows(self, 0);
-        ListCursor_SetIndex(self + 0x2C14, 1);
+        ListCursor_SetIndex(((SeasonPlayerSearchMenu *)self)->obj2C14, 1);
         ArrangeSearchMenu_RefreshSearchCursor(self, 0);
     } else {
         SeasonPlayerSearchMenu_RefreshFilterRows(self, 1);

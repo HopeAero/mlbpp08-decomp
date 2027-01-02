@@ -1,5 +1,10 @@
 /* SlideGroup, ClippedParts and SlidePieces. Code from 0x2316B8 to 0x232828 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/ui/list_types.h"
+#include "game/ui/screen_types.h"
+#include "game/ui/slide_pieces_data.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "engine/system/engine.h"
@@ -247,16 +252,16 @@ void SlideGroup_InitPiece(void *arg0) {
     s32 v2[4] __attribute__((aligned(16)));
     f32 v3[4] __attribute__((aligned(16)));
 
-    *(s32 *)(p + 0x0) = 0;
-    Math_CopyVec4_F118(p + 0x10, Math_SetVec4(v1, 0.0f, 0.0f, 0.0f));
-    SlideGroup_CopyBox((struct Unk231790 *)(p + 0x20), Math_SetIntRect(v2, 0, 0, 0, 0));
-    *(s32 *)(p + 0x30) = 0;
-    *(s32 *)(p + 0x54) = 0;
-    *(s32 *)(p + 0x50) = 0;
-    Math_CopyVec4_F118(p + 0x40, Math_SetVec4(v3, 0.0f, 0.0f, 0.0f));
+    ((SlidePiece *)p)->pane = 0;
+    Math_CopyVec4_F118(&((SlidePiece *)p)->home, Math_SetVec4(v1, 0.0f, 0.0f, 0.0f));
+    SlideGroup_CopyBox((struct Unk231790 *)&((SlidePiece *)p)->box, Math_SetIntRect(v2, 0, 0, 0, 0));
+    ((SlidePiece *)p)->mode = 0;
+    ((SlidePiece *)p)->stepY = 0;
+    ((SlidePiece *)p)->stepX = 0;
+    Math_CopyVec4_F118(&((SlidePiece *)p)->target, Math_SetVec4(v3, 0.0f, 0.0f, 0.0f));
     *(s16 *)(p + 0x58) = 0;
     *(s16 *)(p + 0x5A) = 0;
-    ClippedParts_Clear(p + 0x5C);
+    ClippedParts_Clear(&((SlidePiece *)p)->clippedParts);
     *(u8 *)(p + 0x74) = 0;
 }
 
@@ -280,14 +285,16 @@ void ClippedParts_Clear(void *arg0) {
         ClippedParts_RemoveLast(arg0);
 }
 
+/* 0x18 bytes */
 typedef struct ClippedParts {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ void *unk4;
-    /* 0008 */ void *unk8;
-    /* 000C */ int unkC;
-    /* 0010 */ u8 pad10[0x4];
-    /* 0014 */ int unk14;
+    /* 00 */ void *vtbl;
+    /* 04 */ void *unk4;
+    /* 08 */ void *unk8;
+    /* 0C */ int unkC;
+    /* 10 */ u8 pad10[0x4];
+    /* 14 */ int unk14;
 } ClippedParts;
+
 #pragma cplusplus on
 /* Takes the last link out of the list of clipped parts. */
 extern "C" void ClippedParts_RemoveLast(void *arg0) {
@@ -321,12 +328,12 @@ void fn_1_2318F0(void *arg0) { Memory_Delete(arg0); }
 int ClippedParts_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
 void fn_1_231918(int *, int);
-void fn_1_231910(void *arg0, void *arg1) { fn_1_231918((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+void fn_1_231910(void *arg0, void *arg1) { fn_1_231918((int *)arg0, ((ClippedParts *)arg1)->unkC); }
 
 void fn_1_231918(int* arg0, int arg1) { *arg0 = arg1; }
 
 #pragma dont_inline on
-void fn_1_231920(void *arg0, void *arg1) { fn_1_231918((int *)arg0, (int)((char *)arg1 + 4)); }
+void fn_1_231920(void *arg0, void *arg1) { fn_1_231918((int *)arg0, (int)&((ClippedParts *)arg1)->unk4); }
 
 /* Prepares the memory of an entry of the group. */
 void *SlideGroup_CreatePiece(void *arg0) {
@@ -353,22 +360,22 @@ void ClippedParts_InitLink(void *);
 /* Makes the end mark of the list of clipped parts point at itself. */
 void *ClippedParts_CreateEnd(void *arg0) {
     ClippedParts_InitLink(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_60538);
-    ((ClippedParts *)arg0)->unk8 = arg0;
-    ((ClippedParts *)arg0)->unk4 = arg0;
+    ((PointerLink *)arg0)->vtbl = ((unsigned char *)lbl_1_data_60538);
+    *(void * *)&((PointerLink *)arg0)->next = arg0;
+    *(void * *)&((PointerLink *)arg0)->prev = arg0;
     return arg0;
 }
 
 #pragma dont_inline on
 /* Base step of a link of the list of clipped parts. */
 void ClippedParts_InitLink(void *arg0) {
-    *(void **)arg0 = lbl_1_data_60550;
+    ((PointerLink *)arg0)->vtbl = lbl_1_data_60550;
 }
 
 /* Puts away the list of clipped parts of a sliding piece. */
 void *ClippedParts_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_60528);
+        ((ClippedParts *)arg0)->vtbl = ((u8 *)lbl_1_data_60528);
         ClippedParts_Clear(arg0);
         *(int *)((u8 *)&((ClippedParts *)arg0)->unk8) = 0;
         ((ClippedParts *)arg0)->unkC = 0;
@@ -385,8 +392,8 @@ void SlidePieces_Add(void *arg0, void *arg1) {
     if (node != 0) {
         node = SlidePieces_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
+    ((SlidePieces *)node)->unk4 = *(void **)((char *)arg0 + 8);
+    ((SlidePieces *)node)->unk8 = (char *)arg0 + 4;
     *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
     *(void **)((char *)arg0 + 8) = node;
     *(unsigned int *)((char *)arg0 + 0x14) += 1;
@@ -395,10 +402,10 @@ void SlidePieces_Add(void *arg0, void *arg1) {
 /* Prepares a link of that list with its piece. */
 void *SlidePieces_CreateLink(void *arg0, void *arg1) {
     SlidePieces_InitLink(arg0);
-    *(void **)((char *)arg0 + 0xc) = arg1;
-    *(void **)arg0 = (void *)lbl_1_data_604F8;
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((SlidePieces *)arg0)->unkC = arg1;
+    ((SlidePieces *)arg0)->vtbl = (void *)lbl_1_data_604F8;
+    ((SlidePieces *)arg0)->unk8 = arg0;
+    ((SlidePieces *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -428,8 +435,8 @@ void SlideGroup_Reset(void *arg0) {
     s32 end;
 
     SlidePieces_ClearPlace(&it);
-    for (fn_1_2313CC(&begin, (void *)(self + 4)), SlidePieces_SetPlace(&it, &begin);
-         fn_1_2313DC(&end, (void *)(self + 4)), SlidePieces_AreDifferent(&it, &end);
+    for (fn_1_2313CC(&begin, (void *)&((SlideGroup *)self)->pieces), SlidePieces_SetPlace(&it, &begin);
+         fn_1_2313DC(&end, (void *)&((SlideGroup *)self)->pieces), SlidePieces_AreDifferent(&it, &end);
          SlidePieces_MoveNext(&next, &it, 0)) {
         S2322EC *p = *(S2322EC **)SlidePieces_GetEntry(&it);
         if (p->unk0 != 0) {
@@ -443,7 +450,7 @@ void SlideGroup_Reset(void *arg0) {
             SlideGroup_DestroyPiece(p, 1);
         }
     }
-    SlidePieces_Clear((void *)(self + 4));
+    SlidePieces_Clear((void *)&((SlideGroup *)self)->pieces);
 }
 #pragma pop
 
@@ -469,8 +476,8 @@ void SlideGroup_Clear(void *arg0) {
     s32 next;
     s32 end;
     SlidePieces_ClearPlace(&it);
-    for (fn_1_2313CC(&begin, (void *)(self + 4)), SlidePieces_SetPlace(&it, &begin);
-         fn_1_2313DC(&end, (void *)(self + 4)), SlidePieces_AreDifferent(&it, &end);
+    for (fn_1_2313CC(&begin, (void *)(self + OFFSET_OF(SlideGroup, pieces))), SlidePieces_SetPlace(&it, &begin);
+         fn_1_2313DC(&end, (void *)(self + OFFSET_OF(SlideGroup, pieces))), SlidePieces_AreDifferent(&it, &end);
          SlidePieces_MoveNext(&next, &it, 0))
     {
         void *p = *(void **)SlidePieces_GetEntry(&it);
@@ -478,7 +485,7 @@ void SlideGroup_Clear(void *arg0) {
             SlideGroup_DestroyPiece(p, 1);
         }
     }
-    SlidePieces_Clear((void *)(self + 4));
+    SlidePieces_Clear((void *)(self + OFFSET_OF(SlideGroup, pieces)));
 }
 #pragma pop
 
@@ -492,8 +499,8 @@ void SlideGroup_StartAll(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 next;
     s32 end;
     SlidePieces_ClearPlace(&it);
-    for (fn_1_2313CC(&begin, (void *)(arg0 + 4)), SlidePieces_SetPlace(&it, &begin);
-         fn_1_2313DC(&end, (void *)(arg0 + 4)), SlidePieces_AreDifferent(&it, &end);
+    for (fn_1_2313CC(&begin, (void *)(arg0 + OFFSET_OF(SlideGroup, pieces))), SlidePieces_SetPlace(&it, &begin);
+         fn_1_2313DC(&end, (void *)(arg0 + OFFSET_OF(SlideGroup, pieces))), SlidePieces_AreDifferent(&it, &end);
          SlidePieces_MoveNext(&next, &it, 0))
     {
         SlideGroup_Start((void *)arg0, **(void ***)SlidePieces_GetEntry(&it), arg1, arg2, arg3, arg4);
@@ -599,7 +606,7 @@ s32 SlideGroup_IsOver(void *arg0) {
     s32 begin;
     s32 next;
     s32 end;
-    void *list = (u8 *)arg0 + 4;
+    void *list = &((SlideGroup *)arg0)->pieces;
 
     SlidePieces_ClearPlace(&it);
     for (fn_1_2313CC(&begin, list), SlidePieces_SetPlace(&it, &begin);
@@ -631,8 +638,8 @@ extern "C" void SlideGroup_ShowAll(s32 arg0, s32 arg1) {
     s32 end;
 
     SlidePieces_ClearPlace(&it);
-    for (fn_1_2313CC(&begin, (void *)(arg0 + 4)), SlidePieces_SetPlace(&it, &begin);
-         fn_1_2313DC(&end, (void *)(arg0 + 4)), SlidePieces_AreDifferent(&it, &end);
+    for (fn_1_2313CC(&begin, (void *)(arg0 + OFFSET_OF(SlideGroup, pieces))), SlidePieces_SetPlace(&it, &begin);
+         fn_1_2313DC(&end, (void *)(arg0 + OFFSET_OF(SlideGroup, pieces))), SlidePieces_AreDifferent(&it, &end);
          SlidePieces_MoveNext(&next, &it, 0)) {
         VObj231058 *p = **(VObj231058 ***)SlidePieces_GetEntry(&it);
         p->vf10(arg1);
@@ -690,8 +697,8 @@ u32 *SlideGroup_FindPiece(s32 arg0, u32 arg1) {
     s32 next;
     s32 end;
     SlidePieces_ClearPlace(&it);
-    for (fn_1_2313CC(&begin, (void *)(arg0 + 4)), SlidePieces_SetPlace(&it, &begin);
-         fn_1_2313DC(&end, (void *)(arg0 + 4)), SlidePieces_AreDifferent(&it, &end);
+    for (fn_1_2313CC(&begin, (void *)(arg0 + OFFSET_OF(SlideGroup, pieces))), SlidePieces_SetPlace(&it, &begin);
+         fn_1_2313DC(&end, (void *)(arg0 + OFFSET_OF(SlideGroup, pieces))), SlidePieces_AreDifferent(&it, &end);
          SlidePieces_MoveNext(&next, &it, 0))
     {
         u32 *p = *(u32 **)SlidePieces_GetEntry(&it);
@@ -707,8 +714,8 @@ s32 SlideGroup_HasPiece(s32 arg0, u32 arg1) {
     s32 next;
     s32 end;
     SlidePieces_ClearPlace(&it);
-    for (fn_1_2313CC(&begin, (void *)(arg0 + 4)), SlidePieces_SetPlace(&it, &begin);
-         fn_1_2313DC(&end, (void *)(arg0 + 4)), SlidePieces_AreDifferent(&it, &end);
+    for (fn_1_2313CC(&begin, (void *)(arg0 + OFFSET_OF(SlideGroup, pieces))), SlidePieces_SetPlace(&it, &begin);
+         fn_1_2313DC(&end, (void *)(arg0 + OFFSET_OF(SlideGroup, pieces))), SlidePieces_AreDifferent(&it, &end);
          SlidePieces_MoveNext(&next, &it, 0))
     {
         u32 *p = *(u32 **)SlidePieces_GetEntry(&it);
@@ -719,8 +726,8 @@ s32 SlideGroup_HasPiece(s32 arg0, u32 arg1) {
 
 /* Lists the parts of a piece that have their own frame, to move the frame with them. */
 void SlideGroup_FindClippedParts(void *arg0) {
-    ClippedParts_Clear((char *)arg0 + 0x5c);
-    SlideGroup_AddClippedParts(arg0, *(s32 *)arg0, 1);
+    ClippedParts_Clear(&((SlidePiece *)arg0)->clippedParts);
+    SlideGroup_AddClippedParts(arg0, (s32)((SlidePiece *)arg0)->pane, 1);
 }
 
 extern void *gPaneTypeId;
@@ -751,8 +758,8 @@ void ClippedParts_Add(void *arg0, void *arg1) {
     if (node != 0) {
         node = ClippedParts_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = ((ClippedParts *)arg0)->unk8;
-    *(void **)((char *)node + 8) = (u8 *)&((ClippedParts *)arg0)->unk4;
+    ((ClippedParts *)node)->unk4 = ((ClippedParts *)arg0)->unk8;
+    ((ClippedParts *)node)->unk8 = (u8 *)&((ClippedParts *)arg0)->unk4;
     *(void **)((char *)((ClippedParts *)arg0)->unk8 + 8) = node;
     ((ClippedParts *)arg0)->unk8 = node;
     *(unsigned int *)((u8 *)&((ClippedParts *)arg0)->unk14) += 1;
@@ -761,10 +768,10 @@ void ClippedParts_Add(void *arg0, void *arg1) {
 /* Prepares a link of the list of clipped parts with its part. */
 void *ClippedParts_CreateLink(void *arg0, void *arg1) {
     ClippedParts_InitLink(arg0);
-    *(void **)((u8 *)&((ClippedParts *)arg0)->unkC) = arg1;
-    *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_60538);
-    ((ClippedParts *)arg0)->unk8 = arg0;
-    ((ClippedParts *)arg0)->unk4 = arg0;
+    *(void **)((u8 *)&((PointerLink *)arg0)->value) = arg1;
+    ((ClippedParts *)arg0)->vtbl = (void *)((unsigned char *)lbl_1_data_60538);
+    *(void * *)&((PointerLink *)arg0)->next = arg0;
+    *(void * *)&((PointerLink *)arg0)->prev = arg0;
     return arg0;
 }
 

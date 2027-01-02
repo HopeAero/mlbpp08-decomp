@@ -1,5 +1,6 @@
 /* LifeOriginBox. Code from 0x49E7C0 to 0x49EBE0 of ovl_main. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -239,20 +240,25 @@ void *LifeOriginBox_New(void *arg0) {
     return p;
 }
 
+/* 0x3E0 bytes */
 typedef struct LifeOriginBox {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ s32 unkDC;
-    /* 00E0 */ u8 objE0[0x100];
-    /* 01E0 */ u8 obj1E0[0x100];
-    /* 02E0 */ u8 obj2E0[0x4];
+    /* 000 */ Pane pane;
+    /* 0DC */ s32 unkDC;
+    /* 0E0 */ Picture pictureE0;
+    /* 1D4 */ u8 pad1D4[0xC];
+    /* 1E0 */ Picture picture1E0;
+    /* 2D4 */ u8 pad2D4[0xC];
+    /* 2E0 */ Picture picture2E0;
+    /* 3D4 */ u8 pad3D4[0xC];
 } LifeOriginBox;
+
 void *LifeOriginBox_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13D330);
     ((LifeOriginBox *)arg0)->unkDC = 0;
-    Picture_Create(((LifeOriginBox *)arg0)->objE0);
-    Picture_Create(((LifeOriginBox *)arg0)->obj1E0);
-    Picture_Create(((LifeOriginBox *)arg0)->obj2E0);
+    Picture_Create(&((LifeOriginBox *)arg0)->pictureE0);
+    Picture_Create(&((LifeOriginBox *)arg0)->picture1E0);
+    Picture_Create(&((LifeOriginBox *)arg0)->picture2E0);
     return arg0;
 }
 
@@ -265,9 +271,9 @@ extern "C" void *LifeOriginBox_Destroy(void *arg0, s32 arg1) {
             if (obj != 0) obj->vf08(1);
             *(void **)((u8 *)&((LifeOriginBox *)arg0)->unkDC) = 0;
         }
-        Picture_Destroy(((LifeOriginBox *)arg0)->obj2E0, -1);
-        Picture_Destroy(((LifeOriginBox *)arg0)->obj1E0, -1);
-        Picture_Destroy(((LifeOriginBox *)arg0)->objE0, -1);
+        Picture_Destroy(&((LifeOriginBox *)arg0)->picture2E0, -1);
+        Picture_Destroy(&((LifeOriginBox *)arg0)->picture1E0, -1);
+        Picture_Destroy(&((LifeOriginBox *)arg0)->pictureE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

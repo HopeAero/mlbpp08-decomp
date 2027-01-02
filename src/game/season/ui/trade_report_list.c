@@ -1,5 +1,6 @@
 /* TradeReportList. Code from 0x5BFF08 to 0x5C0670 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/trade_report_list_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/season/types.h"
@@ -435,18 +436,18 @@ void TradeReportList_BuildRows(void *arg0, s32 arg1) {
 #pragma dont_inline reset
 
 void TradeReportList_AppendReportEntry(void *arg0, void *arg1, s32 arg2) {
-    *(void **)((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0xF04) * 8 + 0xE14) = arg1;
-    *(s32 *)((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0xF04) * 8 + 0xE18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xF04)++;
+    *(void * *)(((TradeReportList *)arg0)->objE14 + ((TradeReportList *)arg0)->unkF04 * 8) = arg1;
+    *(s32 *)(((TradeReportList *)arg0)->objE18 + ((TradeReportList *)arg0)->unkF04 * 8) = arg2;
+    ((TradeReportList *)arg0)->unkF04++;
 }
 
 void TradeReportList_ClearReportEntries(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xF04) = 0;
+    ((TradeReportList *)arg0)->unkF04 = 0;
 }
 
 u16 TradeReportList_GetSelectedPlayer(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0xF04) != 0) {
-        u8 *p = *(u8 **)((u8 *)arg0 + (s32)ScrollListBase_GetIndex((u8 *)arg0) * 8 + 0xE14);
+    if (((TradeReportList *)arg0)->unkF04 != 0) {
+        u8 *p = *(u8 * *)(((TradeReportList *)arg0)->objE14 + (s32)ScrollListBase_GetIndex((u8 *)arg0) * 8);
         if (p[0x15] == 2) {
             return 0;
         }

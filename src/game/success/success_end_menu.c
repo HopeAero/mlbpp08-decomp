@@ -1,5 +1,7 @@
 /* SuccessEndMenu and SuccessSaveMenu. Code from 0x1D5A64 to 0x1D6F5C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/success/types.h"
@@ -392,7 +394,7 @@ extern u8 lbl_1_bss_BA58[232];
 
 extern u8 Player_GetMainPosition(void *);
 static inline s32 fn_1_1CBA84_isMode34(void) {
-    return lbl_1_bss_BA58[0x13E] == 3 || lbl_1_bss_BA58[0x13E] == 4;
+    return ((SuccessState *)lbl_1_bss_BA58)->matchKind == 3 || ((SuccessState *)lbl_1_bss_BA58)->matchKind == 4;
 }
 
 extern u8 lbl_1_bss_BA58[];
@@ -750,12 +752,12 @@ struct fn_1_1D6078_cls {
 /* Empties one of the parts of the menu to draw it again. */
 extern "C" void SuccessEndMenu_ClearPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     s32 off = arg1 * 4;
-    fn_1_1D6078_cls *obj = *(fn_1_1D6078_cls **)(arg0 + off + 0x6C);
+    fn_1_1D6078_cls *obj = *(fn_1_1D6078_cls **)(arg0 + off + OFFSET_OF(SuccessEndMenu, surfBuilders));
     if (obj != 0) {
         delete obj;
-        *(void **)(arg0 + off + 0x6C) = 0;
+        *(void **)(arg0 + off + OFFSET_OF(SuccessEndMenu, surfBuilders)) = 0;
     }
-    *(void **)(arg0 + off + 0x6C) = SurfBuilder_Create(0x40);
+    *(void **)(arg0 + off + OFFSET_OF(SuccessEndMenu, surfBuilders)) = SurfBuilder_Create(0x40);
 }
 #pragma cplusplus reset
 
@@ -763,16 +765,16 @@ extern u32 lbl_1_data_48E60[];
 #pragma dont_inline on
 /* Adds a picture with its own place to one of the parts. */
 void SuccessEndMenu_AddPlacedPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    u16 *flags = (u16 *)(arg0 + 0xC4);
-    SurfBuilder_AddGroupAt(*(void **)(arg0 + arg1 * 4 + 0x6C), FILE_ScsEndMenu, *(s32 *)(((u8 *)lbl_1_data_48E60) + arg2 * 4), arg3, arg4);
+    u16 *flags = (u16 *)((SuccessEndMenu *)arg0)->objC4;
+    SurfBuilder_AddGroupAt(((SuccessEndMenu *)arg0)->surfBuilders[arg1], FILE_ScsEndMenu, *(s32 *)(((u8 *)lbl_1_data_48E60) + arg2 * 4), arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
 extern u32 lbl_1_data_48E94[];
 /* Adds a picture at a given place to one of the parts. */
 void SuccessEndMenu_AddPicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    u16 *flags = (u16 *)(arg0 + 0xC4);
-    SurfBuilder_AddFromFileAt(*(void **)(arg0 + arg1 * 4 + 0x6C), FILE_ScsEndMenu,
+    u16 *flags = (u16 *)((SuccessEndMenu *)arg0)->objC4;
+    SurfBuilder_AddFromFileAt(((SuccessEndMenu *)arg0)->surfBuilders[arg1], FILE_ScsEndMenu,
         *(s32 *)(((u8 *)lbl_1_data_48E94) + arg2 * 4), arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
@@ -784,7 +786,7 @@ void SuccessEndMenu_ReplacePicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 a
     ((void (*)(u8 *, s32, s32, s32, s32))SuccessEndMenu_ClearPicture)(arg0, arg1, arg2, arg3, arg4);
     ((void (*)(u8 *, s32, s32, s32, s32))SuccessEndMenu_AddPlacedPicture)(arg0, arg1, arg2, arg3, arg4);
     off = arg1 * 4;
-    Picture_SetData(*(void **)(arg0 + off + 0x98), SurfBuilder_Build(*(void **)(arg0 + off + 0x6C), 1));
+    Picture_SetData(*(void **)(arg0 + off + OFFSET_OF(SuccessEndMenu, surfBuilders[11])), SurfBuilder_Build(*(void **)(arg0 + off + OFFSET_OF(SuccessEndMenu, surfBuilders)), 1));
 }
 
 #pragma cplusplus on
@@ -822,8 +824,8 @@ extern "C" void SuccessEndMenu_ShowName(void *p_) {
     v2 = ((s32 (*)(void *, s32))Player_GetAptitude)(lbl_1_bss_BA58, 2);
     v1 = ((s32 (*)(void *, s32))Player_GetAptitude)(lbl_1_bss_BA58, 1);
     sex = Player_GetMainPosition(lbl_1_bss_BA58);
-    (*(V **)(p + 0xC8))->v4C(name, ((s32 (*)(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8))PlayerPlate_ChooseBack)(sex, v1, v2, v3, v4, v5, v6, v7, v8, v9), 6);
-    Pane_SetPosXY(*(V **)(p + 0xC8), 238.0f, 118.0f);
+    (((V *)((SuccessEndMenu *)p)->unkC8))->v4C(name, ((s32 (*)(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8))PlayerPlate_ChooseBack)(sex, v1, v2, v3, v4, v5, v6, v7, v8, v9), 6);
+    Pane_SetPosXY(((SuccessEndMenu *)p)->unkC8, 238.0f, 118.0f);
 }
 #pragma cplusplus reset
 
@@ -835,7 +837,7 @@ void fn_1_1D6388(void *arg0) {
 /* Draws the profile: uniform number, age, birthday and years in the Majors. */
 extern "C" void SuccessEndMenu_DrawProfile(void *arg) {
     u8 *arg0 = (u8 *)arg;
-    s8 n = *(s8 *)(arg0 + 0x14C);
+    s8 n = ((SuccessEndMenu *)arg0)->unk14C;
     s32 flag;
     if (n != 0) {
         SuccessEndMenu_ReplacePicture(arg0, 6, 0xB, 0xB2, n * 0x2C + 0x74);
@@ -843,20 +845,20 @@ extern "C" void SuccessEndMenu_DrawProfile(void *arg) {
     } else {
         flag = 0;
     }
-    (*(V1B2C8C **)(arg0 + 0xB0))->vf10(flag);
+    (((V1B2C8C *)((SuccessEndMenu *)arg0)->unkB0))->vf10(flag);
     ((void (*)(u8 *, s32))SuccessEndMenu_ClearPicture)(arg0, 9);
     SuccessEndMenu_DrawNumber(arg0);
     SuccessEndMenu_DrawAge(arg0);
     SuccessEndMenu_DrawBirthday(arg0);
     SuccessEndMenu_DrawMajorYears(arg0);
-    Picture_SetData(*(void **)(arg0 + 0xBC), SurfBuilder_Build(*(void **)(arg0 + 0x90), 1));
+    Picture_SetData(((SuccessEndMenu *)arg0)->unkBC, SurfBuilder_Build(((SuccessEndMenu *)arg0)->surfBuilders[9], 1));
 }
 #pragma cplusplus reset
 /* Draws the uniform number. */
 void SuccessEndMenu_DrawNumber(void *arg) {
     s32 digits, value, i, x, divisor;
     u8 *arg0 = (u8 *)arg;
-    s32 packed = *(u16 *)(arg0 + 0x144);
+    s32 packed = ((SuccessEndMenu *)arg0)->unk144;
 
     digits = (u32)packed >> 10;
     if (digits <= 0) {
@@ -894,14 +896,14 @@ void SuccessEndMenu_DrawAge(u8 *arg0) {
 /* Draws the month and the day of the birthday. */
 void SuccessEndMenu_DrawBirthday(void *arg) {
     u8 *arg0 = (u8 *)arg;
-    s32 value = *(s8 *)(arg0 + 0x147);
+    s32 value = *(s8 *)&((SuccessEndMenu *)arg0)->unk147;
     if (value < 1) {
         value = 1;
     } else if (value > 12) {
         value = 12;
     }
     SuccessEndMenu_DrawValue(arg0, value, 0xDB, 0xF8);
-    value = *(s8 *)(arg0 + 0x148);
+    value = *(s8 *)&((SuccessEndMenu *)arg0)->unk148;
     if (value < 1) {
         value = 1;
     } else if (value > 31) {
@@ -1034,7 +1036,7 @@ extern "C" void SuccessEndMenu_UpdateDigitCursor(void *arg0) {
 /* Writes the help of the marked option. */
 void SuccessEndMenu_ShowHelp(u8 *arg0) {
     SuccessEndMenu *self = (SuccessEndMenu *)arg0;
-    SuccessWindow_ShowText(self->unkD0, lbl_1_data_48F50[(s8)self->unk40], 0x2C, 0x179);
+    SuccessWindow_ShowText(self->unkD0, lbl_1_data_48F50[(s8)self->window.unk40], 0x2C, 0x179);
 }
 
 #pragma cplusplus on
@@ -1042,24 +1044,24 @@ extern "C" const f32 lbl_1_rodata_17D90[];
 /* Draws the cursor on the marked option. */
 extern "C" void SuccessEndMenu_DrawCursor(SuccessEndMenu *self) {
     s32 flag;
-    if (self->unk35 == 3) {
+    if (*(s8 *)((u8 *)self + 0x35) == 3) {
         if (self->unk14C != 0 || (s8)self->unk108 != 0) {
-            self->unk42 = 1;
+            self->window.unk42 = 1;
         }
-        fn_1_1D6078_cls *obj = *(fn_1_1D6078_cls **)((u8 *)self + 0x38);
+        fn_1_1D6078_cls *obj = ((fn_1_1D6078_cls *)self->window.unk38);
         if (obj != 0) {
             delete obj;
-            self->surfBuilder = 0;
+            self->window.unk38 = 0;
         }
-        self->surfBuilder = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(self->surfBuilder, FILE_ScsEndMenu, *(s32 *)(((u8 *)lbl_1_data_48E60) + (s8)self->unk42 * 4));
-        Picture_SetData(self->unk3C, SurfBuilder_Build(self->surfBuilder, 1));
-        Pane_SetPosXY(self->unk3C, (*(const f32 *)lbl_1_rodata_17D90), (f32)((s8)self->unk40 * 0x26 + 0x48));
+        self->window.unk38 = SurfBuilder_Create(0x40);
+        SurfBuilder_AddGroup(self->window.unk38, FILE_ScsEndMenu, *(s32 *)(((u8 *)lbl_1_data_48E60) + (s8)self->window.unk42 * 4));
+        Picture_SetData(self->window.picture, SurfBuilder_Build(self->window.unk38, 1));
+        Pane_SetPosXY(self->window.picture, (*(const f32 *)lbl_1_rodata_17D90), (f32)((s8)self->window.unk40 * 0x26 + 0x48));
         flag = 1;
     } else {
         flag = 0;
     }
-    (*(fn_1_1C50C8_child **)((u8 *)self + 0x3C))->vf10(flag);
+    (((fn_1_1C50C8_child *)self->window.picture))->vf10(flag);
 }
 
 #pragma cplusplus on

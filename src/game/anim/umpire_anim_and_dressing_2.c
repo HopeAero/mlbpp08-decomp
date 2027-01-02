@@ -13,6 +13,10 @@
 #include "game/model/model.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/edit/looks_editor.h"
+#include "game/match/game_state.h"
+#include "game/anim/character_view_data.h"
+#include "game/anim/uniform_painter_data.h"
+#include "game/model/model_data.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -759,7 +763,7 @@ void Math_CopyColor(Rgba8 *__restrict dst, const Rgba8 *__restrict src) {
 static inline Rgba8 firstColour149620(UnkPal *palette, s32 i) {
     Rgba8 c;
     u8 *entry;
-    entry = i * 12 + (u8 *)palette->colors;
+    entry = i * 12 + (u8 *)(Rgba8 *)((UniformPainter *)palette)->unk4;
     c.r = entry[4];
     c.g = entry[5];
     c.b = entry[6];
@@ -779,7 +783,7 @@ static inline Rgba8 blend149620(Rgba8 from, s32 start, Rgba8 to, s32 end, s32 no
 typedef struct { u8 pad0[0x1508]; u8 ramp[64][0x28]; } Ramps149620;
 /* writes a transparent to opaque ramp of one colour in places 1 to 9 of a palette */
 void UniformPainter_MakeLetterColors(u8 *self, s32 idx) {
-    Rgba8 colour = firstColour149620((UnkPal *)self, ((s32 *)(self + 0x308))[idx]);
+    Rgba8 colour = firstColour149620((UnkPal *)self, ((UniformPainter *)self)->unk308[idx]);
     Rgba8 clear;
     Rgba8 solid;
     u8 *obj = ((Ramps149620 *)self)->ramp[idx];
@@ -809,7 +813,7 @@ typedef struct { u8 pad0[0x1F08]; u8 ramp[64][0x28]; } Ramps1498A0;
 #pragma fp_contract off
 static inline Rgba8 firstColour1498A0(void *palette, s32 i) {
     Rgba8 c;
-    First1498A0 *entry = &((Table1498A0 *)((UnkPal *)palette)->colors)->colour[i];
+    First1498A0 *entry = &((Table1498A0 *)(Rgba8 *)((UniformPainter *)palette)->unk4)->colour[i];
     c.r = entry->r;
     c.g = entry->g;
     c.b = entry->b;
@@ -829,7 +833,7 @@ static inline Rgba8 blendCopies1498A0(const Rgba8 *from, s32 start, const Rgba8 
 /* writes two ramps in places 3 to 0x34 of a palette: from the first colour to the second, and the second from transparent to opaque */
 void UniformPainter_MakeNumberColors(u8 *self, s32 idx) {
     u8 *obj = ((Ramps1498A0 *)self)->ramp[idx];
-    Rgba8 first = firstColour1498A0(self, ((s32 *)(self + 0x708))[idx]);
+    Rgba8 first = firstColour1498A0(self, ((UniformPainter *)self)->unk708[idx]);
     Rgba8 second = firstColour1498A0(self, ((s32 *)(self + 0x808))[idx]);
     Rgba8 from;
     Rgba8 to;
@@ -882,7 +886,7 @@ void UniformPainter_MakeNumberColors(u8 *self, s32 idx) {
 /* Gets the light tone of one of the 32 colours of made-up uniforms. */
 Rgba8 UniformPainter_GetLightTone(UnkPal *p, s32 i) {
     Rgba8 c;
-    u8 *e = (u8 *)p->colors + i * 12;
+    u8 *e = (u8 *)(Rgba8 *)((UniformPainter *)p)->unk4 + i * 12;
     c.r = e[4];
     c.g = e[5];
     c.b = e[6];
@@ -893,7 +897,7 @@ Rgba8 UniformPainter_GetLightTone(UnkPal *p, s32 i) {
 /* Gets the middle tone of one of the 32 colours of made-up uniforms. */
 Rgba8 UniformPainter_GetMiddleTone(UnkPal *p, s32 i) {
     Rgba8 c;
-    u8 *e = (u8 *)p->colors + i * 12;
+    u8 *e = (u8 *)(Rgba8 *)((UniformPainter *)p)->unk4 + i * 12;
     c.r = e[8];
     c.g = e[9];
     c.b = e[10];
@@ -904,7 +908,7 @@ Rgba8 UniformPainter_GetMiddleTone(UnkPal *p, s32 i) {
 /* Gets the dark tone of one of the 32 colours of made-up uniforms. */
 Rgba8 UniformPainter_GetDarkTone(UnkPal *p, s32 i) {
     Rgba8 c;
-    u8 *e = (u8 *)p->colors + i * 12;
+    u8 *e = (u8 *)(Rgba8 *)((UniformPainter *)p)->unk4 + i * 12;
     c.r = e[12];
     c.g = e[13];
     c.b = e[14];
@@ -973,31 +977,31 @@ extern void *ModelFiles_IsMenuFaceReady(void *, s16 *);
 extern void *ModelFiles_IsMenuUniformReady(void *, s16 *);
 
 static inline void FinishLoad1C08(u8 *data) {
-    if (data[0x1C08] != 0) {
-        if (ModelFiles_IsMenuFaceReady(ModelFiles_Get(), *(s16 **)(data + 0x1C00) + *(s32 *)(data + 0x1BF8)) != 0) {
+    if (((Model *)data)->unk1C08 != 0) {
+        if (ModelFiles_IsMenuFaceReady(ModelFiles_Get(), (s16 *)((Model *)data)->unk1C00 + ((Model *)data)->unk1BF8) != 0) {
             Model_LoadFace(data);
-            if (*(s32 *)(data + 0x1C00) == 0) {
-                *(s32 *)(data + 0x1C00) = 1;
+            if (((Model *)data)->unk1C00 == 0) {
+                ((Model *)data)->unk1C00 = 1;
             } else {
-                *(s32 *)(data + 0x1C00) = 0;
+                ((Model *)data)->unk1C00 = 0;
             }
-            data[0x1C08] = 0;
-            data[0x1C0A] = 1;
+            ((Model *)data)->unk1C08 = 0;
+            ((Model *)data)->isFaceSet = 1;
         }
     }
 }
 
 static inline void FinishLoad1C09(u8 *data) {
-    if (data[0x1C09] != 0) {
-        if (ModelFiles_IsMenuUniformReady(ModelFiles_Get(), *(s16 **)(data + 0x1C04) + *(s32 *)(data + 0x1BFC)) != 0) {
+    if (((Model *)data)->unk1C09 != 0) {
+        if (ModelFiles_IsMenuUniformReady(ModelFiles_Get(), ((Model *)data)->unk1C04 + ((Model *)data)->unk1BFC) != 0) {
             Model_LoadUniform(data);
-            if (*(s32 *)(data + 0x1C04) == 0) {
-                *(s32 *)(data + 0x1C04) = 1;
+            if (((Model *)data)->unk1C04 == 0) {
+                *(s32 *)&((Model *)data)->unk1C04 = 1;
             } else {
-                *(s32 *)(data + 0x1C04) = 0;
+                *(s32 *)&((Model *)data)->unk1C04 = 0;
             }
-            data[0x1C09] = 0;
-            data[0x1C0B] = 1;
+            ((Model *)data)->unk1C09 = 0;
+            ((Model *)data)->isUniformSet = 1;
         }
     }
 }
@@ -1013,26 +1017,26 @@ void PieceLoader_AddFace(u8 *arg0, u8 *arg1) {
         next = *(u8 **)(node + 0xC);
         if (next == NULL) {
             if (node != NULL) {
-                *(u8 **)(arg1 + 0x1BE0) = node;
-                *(u8 **)(node + 0xC) = arg1 + 0x1BD8;
-                *(u8 **)(arg1 + 0x1BE4) = next;
+                *(u8 **)&((Model *)arg1)->unk1BE0 = node;
+                *(u8 **)(node + 0xC) = (u8 *)&((Model *)arg1)->unk1BD8;
+                *(u8 **)&((Model *)arg1)->unk1BE4 = next;
                 if (next != NULL) {
-                    *(u8 **)(next + 8) = arg1 + 0x1BD8;
+                    *(u8 **)(next + 8) = (u8 *)&((Model *)arg1)->unk1BD8;
                 }
             }
-            *(s32 *)(arg1 + 0x1BF8) = ModelFiles_FindFreeFacePair(ModelFiles_Get());
+            ((Model *)arg1)->unk1BF8 = ModelFiles_FindFreeFacePair(ModelFiles_Get());
             break;
         }
         node = next;
     }
-    if (*(s32 *)Look_GetFaceEntry(*(s32 *)(arg1 + 0x1BBC)) != 0) {
-        ModelFiles_LoadMenuFace(ModelFiles_Get(), (void *)(*(s32 *)(arg1 + 0x1BBC)),
-                    *(s16 **)(arg1 + 0x1C00) + *(s32 *)(arg1 + 0x1BF8));
-        arg1[0x1C08] = 1;
+    if (*(s32 *)Look_GetFaceEntry(((Model *)arg1)->unk1BBC) != 0) {
+        ModelFiles_LoadMenuFace(ModelFiles_Get(), (void *)(((Model *)arg1)->unk1BBC),
+                    (s16 *)((Model *)arg1)->unk1C00 + ((Model *)arg1)->unk1BF8);
+        ((Model *)arg1)->unk1C08 = 1;
     } else {
         Model_LoadFace(arg1);
-        arg1[0x1C08] = 0;
-        arg1[0x1C0A] = 1;
+        ((Model *)arg1)->unk1C08 = 0;
+        ((Model *)arg1)->isFaceSet = 1;
     }
 }
 #pragma optimize_for_size reset
@@ -1051,26 +1055,26 @@ void PieceLoader_AddUniform(u8 *arg0, u8 *arg1) {
         next = *(u8 **)(node + 0xC);
         if (next == NULL) {
             if (node != NULL) {
-                *(u8 **)(arg1 + 0x1BF0) = node;
-                *(u8 **)(node + 0xC) = arg1 + 0x1BE8;
-                *(u8 **)(arg1 + 0x1BF4) = next;
+                *(u8 **)&((Model *)arg1)->unk1BF0 = node;
+                *(u8 **)(node + 0xC) = (u8 *)&((Model *)arg1)->unk1BE8;
+                *(u8 **)&((Model *)arg1)->unk1BF4 = next;
                 if (next != NULL) {
-                    *(u8 **)(next + 8) = arg1 + 0x1BE8;
+                    *(u8 **)(next + 8) = (u8 *)&((Model *)arg1)->unk1BE8;
                 }
             }
-            *(s32 *)(arg1 + 0x1BFC) = ModelFiles_FindFreeUniformPair(ModelFiles_Get());
+            ((Model *)arg1)->unk1BFC = ModelFiles_FindFreeUniformPair(ModelFiles_Get());
             break;
         }
         node = next;
     }
-    p = *(s32 **)(arg1 + 0x1BC0);
+    p = ((Model *)arg1)->unk1BC0;
     if (*p != 0) {
-        ModelFiles_LoadMenuUniform(ModelFiles_Get(), p, (s32)(*(s16 **)(arg1 + 0x1C04) + *(s32 *)(arg1 + 0x1BFC)));
-        arg1[0x1C09] = 1;
+        ModelFiles_LoadMenuUniform(ModelFiles_Get(), p, (s32)(((Model *)arg1)->unk1C04 + ((Model *)arg1)->unk1BFC));
+        ((Model *)arg1)->unk1C09 = 1;
     } else {
         Model_LoadUniform(arg1);
-        arg1[0x1C09] = 0;
-        arg1[0x1C0B] = 1;
+        ((Model *)arg1)->unk1C09 = 0;
+        ((Model *)arg1)->isUniformSet = 1;
     }
 }
 #pragma optimize_for_size reset
@@ -1137,12 +1141,7 @@ void PieceLoader_Release(void) {
 void PieceLoader_StepNone(void) {
 }
 
-typedef struct PieceLoader {
-    /* 0000 */ u8 pad0[0x44];
-    /* 0044 */ u8 *unk44;
-    /* 0048 */ u8 pad48[0xC];
-    /* 0054 */ u8 *unk54;
-} PieceLoader;
+#include "game/anim/piece_loader_data.h"
 #pragma use_lmw_stmw on
 /* Finishes dressing the characters whose files have just arrived. */
 void PieceLoader_Update(u8 *arg0) {
@@ -1221,7 +1220,7 @@ void *Look_GetTeamUniform(u32 id, u8 *data) {
             return ((void *(*)(s32, s32))Uniform_GetClubUniform)(lbl_1_data_1D968[idx - 1], kind);
         }
     } else {
-        p = *(u8 **)(data + 0x894);
+        p = ((MatchTeam *)data)->arrangeTeam;
         if (p != 0 && (p[0x1B] & 4)) {
             return ((void *(*)(s32, s32))Look_GetSpecialUniform)(2, 0);
         } else if (idx - 0x4D <= 3) {
@@ -1303,13 +1302,13 @@ void Look_DressForMatch(void *self, u32 id, u8 *data) {
     if ((u8)Player_GetOrigin(id) == 8) {
         t = (void *)Mii_GetManager();
         for (i = 0; i < 40; i++) {
-            e = &((E14A928 *)(data + 0xf8))[i];
-            if (e->id == id) break;
+            e = (E14A928 *)&((MatchTeam *)data)->players[i];
+            if ((u32)((MatchPlayer *)e)->player == id) break;
             e = 0;
         }
         if (e == 0) {
             if (id == (u32)MatchCrew_GetFirstCoach(g)) {
-                if (*(u16 *)((u8 *)gGameState + 4) == 0) {
+                if (((GameState *)gGameState)->firstTeamHome == 0) {
                     if (gMatch->bottom == 0) {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 0, 10));
                     } else {
@@ -1323,7 +1322,7 @@ void Look_DressForMatch(void *self, u32 id, u8 *data) {
                     }
                 }
             } else if (id == (u32)MatchCrew_GetThirdCoach(g)) {
-                if (*(u16 *)((u8 *)gGameState + 4) == 0) {
+                if (((GameState *)gGameState)->firstTeamHome == 0) {
                     if (gMatch->bottom == 0) {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 0, 11));
                     } else {
@@ -1338,7 +1337,7 @@ void Look_DressForMatch(void *self, u32 id, u8 *data) {
                 }
             }
         } else {
-            Model_SetMii(self, Mii_GetSlot(t, e->x28));
+            Model_SetMii(self, Mii_GetSlot(t, ((MatchPlayer *)e)->unk28));
         }
     } else {
         Model_SetMii(self, 0);
@@ -1450,8 +1449,8 @@ void Uniform_BuildForMatch(void) {
     } else {
         u8 *o;
         u8 *p;
-        o = *(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6104);
-        p = *(u8 **)(o + 0x894);
+        o = gMatch->home;
+        p = ((MatchTeam *)o)->arrangeTeam;
         if (p && (p[0x1B] & 4)) {
             UniformPainter_SetPieces(0, p + 0x1C, p[0x15]);
             UniformPainter_Paint(UniformPainter_Get(), 0);
@@ -1459,12 +1458,12 @@ void Uniform_BuildForMatch(void) {
             UniformPainter_SetPieces(1, p + 0x26, p[0x15]);
             UniformPainter_Paint(UniformPainter_Get(), 1);
         }
-        o = *(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6108);
-        p = *(u8 **)(o + 0x894);
+        o = gMatch->away;
+        p = ((MatchTeam *)o)->arrangeTeam;
         if (p && (p[0x1B] & 4)) {
             UniformPainter_SetPieces(2, p + 0x1C, p[0x15]);
             UniformPainter_Paint(UniformPainter_Get(), 2);
-            p = *(u8 **)(o + 0x894);
+            p = ((MatchTeam *)o)->arrangeTeam;
             UniformPainter_SetPieces(3, p + 0x26, p[0x15]);
             UniformPainter_Paint(UniformPainter_Get(), 3);
         }
@@ -1693,7 +1692,7 @@ void Look_ApplyUniform(void *self, u32 id, u8 *data) {
             Model_SetUniform(self, ((void *(*)(u32, u8 *))Look_GetTeamUniform)(id, data));
         }
     } else {
-        p = *(u8 **)(data + 0x894);
+        p = ((MatchTeam *)data)->arrangeTeam;
         if (p != 0 && (p[0x1B] & 4)) {
             if (data == gMatch->home) {
                 if (flag == 0) {
@@ -1796,13 +1795,13 @@ u32 Player_GetSpecialIndex() {
 /* Whether the players may show the marks under their eyes in this match: not by night, nor in some stadiums. */
 s32 Look_IsEyeBlackAllowed(void) {
     u8* p = (u8*)gGameState;
-    if (p[0x12] == 1) {
+    if (((GameState *)p)->night == 1) {
         return 0;
     }
-    if (((*(u32*)(p + 0x14C) >> 19) & 3) != 0) {
+    if (((((GameState *)p)->rules >> 19) & 3) != 0) {
         return 0;
     }
-    switch (((s8*)p)[0x1F]) {
+    switch ((s8)((GameState *)p)->stadium) {
     case 10:
     case 4:
         return 0;
@@ -1819,11 +1818,11 @@ extern void *Player_GetTeam(void *);
 typedef struct { u16 id; u8 pad2[0xA]; u32 key; u8 pad10[0x1C]; } E14BD34;
 /* Gets the team a guest player really belongs to, to give him that uniform. */
 s32 Look_GetGuestTeam(u32 arg0, u8 *arg1) {
-    E14BD34 *p = (E14BD34 *)(arg1 + 0xF8);
+    E14BD34 *p = (E14BD34 *)((u8 *)&((MatchTeam *)arg1)->players[0]);
     E14BD34 *e;
     s32 i;
     for (i = 0; i < 40; i++) {
-        e = &p[i];
+        e = (E14BD34 *)&((MatchPlayer *)p)[i];
         if (e->key == arg0) break;
         e = 0;
     }
@@ -1851,20 +1850,20 @@ void* CharacterView_Create(void* arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline reset
 
 /* Shows or hides the character of the scene of a menu. */
-void CharacterView_SetVisible(void *arg0, u8 arg1) { *((u8 *)arg0 + 0x35) = arg1; }
+void CharacterView_SetVisible(void *arg0, u8 arg1) { ((CharacterView *)arg0)->unk35 = arg1; }
 
 /* Chooses how the character is framed in the menu, and how detailed its model is. */
 void CharacterView_SetFrameKind(u8* arg0, s32 arg1) {
-    *(s32*)(arg0 + 0x480C) = arg1;
+    ((CharacterView *)arg0)->unk480C = arg1;
     switch (arg1) {
     case 0:
-        Model_SetDetail(arg0 + 0x1F70, 1);
+        Model_SetDetail(((CharacterView *)arg0)->obj1F70, 1);
         break;
     case 1:
-        Model_SetDetail(arg0 + 0x1F70, 0);
+        Model_SetDetail(((CharacterView *)arg0)->obj1F70, 0);
         break;
     case 2:
-        Model_SetDetail(arg0 + 0x1F70, 1);
+        Model_SetDetail(((CharacterView *)arg0)->obj1F70, 1);
         break;
     }
     CharacterView_FitFrame(arg0);
@@ -1872,8 +1871,8 @@ void CharacterView_SetFrameKind(u8* arg0, s32 arg1) {
 
 /* Moves the frame of the character on the screen. */
 void CharacterView_SetPlace(u8* arg0, f32 arg1, f32 arg2) {
-    *(f32*)(arg0 + 0x4810) = arg1;
-    *(f32*)(arg0 + 0x4814) = arg2;
+    ((CharacterView *)arg0)->unk4810 = arg1;
+    ((CharacterView *)arg0)->unk4814 = arg2;
     CharacterView_FitFrame(arg0);
 }
 #pragma cplusplus on

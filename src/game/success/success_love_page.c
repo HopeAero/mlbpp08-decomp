@@ -1,5 +1,7 @@
 /* SuccessLovePage and SuccessAssessmentPage. Code from 0x214050 to 0x214C60 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"
 #include "game/screen.h"
@@ -236,7 +238,7 @@ extern "C" u32 SuccessAssessmentPage_Slide(void *arg0, int arg1) {
         }
     }
     r = ((VObj_214050 *)arg0)->vf34();
-    Pane_SetPosXY(((SuccessAssessmentPage *)arg0)->unkF0, ((SuccessAssessmentPage *)arg0)->unk52, 0.0f);
+    Pane_SetPosXY(((SuccessAssessmentPage *)arg0)->unkF0, *(s16 *)((u8 *)((SuccessAssessmentPage *)arg0) + OFFSET_OF(SuccessAssessmentPage, window.slides[3].current)), 0.0f);
     return r != 0;
 }
 #pragma cplusplus reset
@@ -309,7 +311,7 @@ extern "C" void SuccessAssessmentPage_Build(void *arg0) {
     Pane_SetPosXY(p->xF4, 88.0f, 320.0f);
     if (p->xF8[2] != 0) {
         f32 r[4];
-        Pane_SetRect(p->xF8[2], Math_SetRect(r, (f32)p->x11C[0], 0.0f, (f32)p->x11C[0] + (f32)(p->x120 * *(s16 *)(lbl_1_bss_BA58 + 0x2A30)) / 100.0f, 448.0f));
+        Pane_SetRect(p->xF8[2], Math_SetRect(r, (f32)p->x11C[0], 0.0f, (f32)p->x11C[0] + (f32)(p->x120 * ((SuccessState *)lbl_1_bss_BA58)->ratings[0]) / 100.0f, 448.0f));
         Pane_SetRectTransformed(p->xF8[2], 1);
         Pane_SetClipping(p->xF8[2], 1);
     }
@@ -319,7 +321,7 @@ extern "C" void SuccessAssessmentPage_Build(void *arg0) {
     if (p->xF8[4] != 0) {
         f32 r[4];
         Pane_AddY(p->xF8[4], c[1]);
-        Pane_SetRect(p->xF8[4], Math_SetRect(r, (f32)p->x11C[0], 0.0f, (f32)p->x11C[0] + (f32)(p->x120 * *(s16 *)(lbl_1_bss_BA58 + 0x2A32)) / 100.0f, 448.0f));
+        Pane_SetRect(p->xF8[4], Math_SetRect(r, (f32)p->x11C[0], 0.0f, (f32)p->x11C[0] + (f32)(p->x120 * ((SuccessState *)lbl_1_bss_BA58)->ratings[1]) / 100.0f, 448.0f));
         Pane_SetRectTransformed(p->xF8[4], 1);
         Pane_SetClipping(p->xF8[4], 1);
     }
@@ -366,11 +368,11 @@ extern s32 SuccessLovePage_IsFirstGirlKnown();
 /* Prepares the love page and notes which of the three girls the player has met. */
 extern "C" void *SuccessLovePage_Create(void *self, void *owner) {
     SuccessBlinkWindow_Create(self);
-    ((SuccessLovePage *)self)->vtable = ((u8 *)lbl_1_data_5A3C0);
+    *(void * *)&((SuccessLovePage *)self)->window.task.vtbl = ((u8 *)lbl_1_data_5A3C0);
     ((SuccessLovePage *)self)->unk121 = 0;
     ((SuccessLovePage *)self)->unk122 = 0;
     ((SuccessLovePage *)self)->unk123 = 0;
-    ((SuccessLovePage *)self)->unkEC = owner;
+    *(void * *)((u8 *)((SuccessLovePage *)self) + OFFSET_OF(SuccessLovePage, window.unkEC)) = owner;
     if (SuccessLovePage_IsFirstGirlKnown(self) != 0) {
         ((SuccessLovePage *)self)->unk121 = 1;
     }
@@ -385,13 +387,13 @@ extern "C" void *SuccessLovePage_Create(void *self, void *owner) {
 /* Tells whether the date is past the first week of April of the first year, when the first girl is known. */
 s32 SuccessLovePage_IsFirstGirlKnown(void) {
     extern u8 lbl_1_bss_BA58[];
-    if (lbl_1_bss_BA58[0x2C48] > 1) {
+    if (((SuccessState *)lbl_1_bss_BA58)->year > 1) {
         return 1;
     }
-    if (lbl_1_bss_BA58[0x2C49] > 4) {
+    if (((SuccessState *)lbl_1_bss_BA58)->month > 4) {
         return 1;
     }
-    if (lbl_1_bss_BA58[0x2C49] == 4 && lbl_1_bss_BA58[0x2C4A] > 1) {
+    if (((SuccessState *)lbl_1_bss_BA58)->month == 4 && ((SuccessState *)lbl_1_bss_BA58)->week > 1) {
         return 1;
     }
     return 0;
@@ -423,7 +425,7 @@ extern "C" void SuccessLovePage_Update(void *arg0) {
     extern s32 SuccessLovePage_UpdateUse(void *);
     extern int SuccessLovePage_WaitExit(void *);
     extern int SuccessLovePage_Finish(void *);
-    switch (((SuccessLovePage *)arg0)->unk35) {
+    switch (*(s8 *)((u8 *)((SuccessLovePage *)arg0) + 0x35)) {
     case 1:
         if ((u32)SuccessLovePage_StartEntry(arg0) == 1) ((V1FA7A0 *)arg0)->vf1C(2);
         break;
@@ -525,35 +527,35 @@ extern "C" void SuccessLovePage_DestroyParts(u8 *arg0) {
     u8 *q;
     s32 i;
     VObj214AF8a *p;
-    p = *(VObj214AF8a **)(arg0 + 0xF0);
+    p = ((VObj214AF8a *)((SuccessLovePage *)arg0)->unkF0);
     if (p != 0) {
         if (p != 0) p->v10(0);
         ((VObj214AF8s *)arg0)->v2C();
         q = arg0;
         for (i = 0; i < 3; i++) {
-            p = *(VObj214AF8a **)(q + 0x110);
+            p = ((VObj214AF8a *)((SuccessLovePage *)arg0)->unk110[i]);
             if (p != 0) {
                 if (p != 0) p->v08(1);
-                *(void **)(q + 0x110) = 0;
+                ((SuccessLovePage *)arg0)->unk110[i] = 0;
             }
-            p = *(VObj214AF8a **)(q + 0x104);
+            p = ((VObj214AF8a *)((SuccessLovePage *)arg0)->unk104[i]);
             if (p != 0) {
                 if (p != 0) p->v08(1);
-                *(void **)(q + 0x104) = 0;
+                ((SuccessLovePage *)arg0)->unk104[i] = 0;
             }
-            p = *(VObj214AF8a **)(q + 0xF8);
+            p = ((VObj214AF8a *)((SuccessLovePage *)arg0)->unkF8[i]);
             if (p != 0) {
                 if (p != 0) p->v08(1);
-                *(void **)(q + 0xF8) = 0;
+                ((SuccessLovePage *)arg0)->unkF8[i] = 0;
             }
             q += 4;
         }
-        p = *(VObj214AF8a **)(arg0 + 0xF4);
+        p = ((VObj214AF8a *)((SuccessLovePage *)arg0)->unkF4);
         if (p != 0) {
             if (p != 0) p->v08(1);
             ((SuccessLovePage *)arg0)->unkF4 = 0;
         }
-        p = *(VObj214AF8a **)(arg0 + 0xF0);
+        p = ((VObj214AF8a *)((SuccessLovePage *)arg0)->unkF0);
         if (p != 0) {
             if (p != 0) p->v08(1);
             ((SuccessLovePage *)arg0)->unkF0 = 0;

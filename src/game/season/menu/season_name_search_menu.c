@@ -44,9 +44,14 @@ void SeasonNameSearchMenu_New(void *arg0) {
     }
 }
 
+typedef struct SeasonNameSearchMenu {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2EFC];
+    /* 2F00 */ u8 unk2F00;
+} SeasonNameSearchMenu;
 void *SeasonNameSearchMenu_Create(void *arg0) {
     NameKeyboard_Create(arg0);
-    *(void **)arg0 = lbl_1_data_147DE8;
+    ((SeasonNameSearchMenu *)arg0)->vtable = lbl_1_data_147DE8;
     ((u8 *)arg0)[0x2F00] = 0;
     return arg0;
 }
@@ -73,7 +78,7 @@ void SeasonNameSearchMenu_StoreTexts(void *arg0) {
     f32 a[7];
     f32 b[7];
     f32 c[5];
-    if (*(u8 *)((u8 *)arg0 + 0x2F00) != 0) {
+    if (((SeasonNameSearchMenu *)arg0)->unk2F00 != 0) {
         NameKeyboard_GetText(arg0, 0, a);
         NameKeyboard_GetText(arg0, 1, b);
         NameKeyboard_GetText(arg0, 2, c);

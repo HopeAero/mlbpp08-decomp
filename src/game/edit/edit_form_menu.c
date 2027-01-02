@@ -1,5 +1,9 @@
 /* EditLooksEditor and EditFormMenu. Code from 0x4FBA20 to 0x4FC760 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
+#include "game/edit/q4_e5140_data.h"
+#include "game/edit/edit_session.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/edit/types.h"
@@ -61,16 +65,16 @@ static inline u16 *Q4E4CFC_At(const Q4E4CFC_It *it) {
     blk = it->idx / 200;
     off = it->idx % 200;
     node = it->cont + 0x10;
-    for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
-    return (u16 *)(node + 0xC) + off;
+    for (k = 0; k < blk; k++) node = (u8 *)((ListBlock *)node)->next;
+    return (u16 *)(node + OFFSET_OF(ListBlock, items)) + off;
 }
 static inline u16 Q4E5140_At(u8 *self, u32 i) {
     u32 blk = i / 200;
     u32 off = i % 200;
-    u8 *node = self + 0x14;
+    u8 *node = ((Q4E5140 *)self)->obj14;
     u32 k;
-    for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
-    return *(u16 *)(node + 0xC + off * 2);
+    for (k = 0; k < blk; k++) node = (u8 *)((ListBlock *)node)->next;
+    return *(u16 *)(node + OFFSET_OF(ListBlock, items) + off * 2);
 }
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
@@ -252,7 +256,7 @@ extern __declspec(section ".data") u32 gLifeStats;
 
 #pragma cplusplus on
 
-static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
+static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = (u8 *)((ListBlock *)node)->next; return *(u16 *)(node + OFFSET_OF(ListBlock, items) + off * 2); }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -519,7 +523,7 @@ extern void LooksEditor_Build(void *);
 extern void LooksEditor_Update(void *);
 /* Builds the appearance screen with the player being edited. */
 void EditLooksEditor_Build(void *arg0) {
-    Player_Copy(((EditLooksEditor *)arg0)->obj293C, (u8 *)EditSession_Get() + 0x24);
+    Player_Copy(((EditLooksEditor *)arg0)->obj293C, &((EditSession *)EditSession_Get())->player);
     LooksEditor_Build(arg0);
     Screen_SetState(arg0, 5);
 }
@@ -530,7 +534,7 @@ extern "C" void EditLooksEditor_Update(void *arg0) {
     LooksEditor_Update(arg0);
     if (fn_1_1310C(arg0) == 7) {
         if (((EditLooksEditor *)arg0)->unk2A20 != 0) {
-            Player_Copy((u8 *)EditSession_Get() + 0x24, ((EditLooksEditor *)arg0)->obj293C);
+            Player_Copy(&((EditSession *)EditSession_Get())->player, ((EditLooksEditor *)arg0)->obj293C);
         }
         ((V4FBBE4 *)arg0)->vfC0(0x1A1, 0);
     }
@@ -729,10 +733,10 @@ void EditFormMenu_Build(S4FBDD4 *self) {
             break;
         }
         self->m2ac4 = 2;
-        k1 = ShopItem_FindByPitchingForm(Player_GetPitchingForm((u8 *)EditSession_Get() + 0x24));
-        k2 = ShopItem_FindByPitchingForm(Player_GetPitchingForm((u8 *)EditSession_Get() + 0x24));
-        if (fn_1_ECBC((u8 *)EditSession_Get() + 0x2d0) && fn_1_762D8((u8 *)EditSession_Get() + 0x2d0) && Player_GetOrigin((u8 *)EditSession_Get() + 0x2d0)) {
-            k2 = ShopItem_FindByPitchingForm(Player_GetPitchingForm((u8 *)EditSession_Get() + 0x2d0));
+        k1 = ShopItem_FindByPitchingForm(Player_GetPitchingForm(&((EditSession *)EditSession_Get())->player));
+        k2 = ShopItem_FindByPitchingForm(Player_GetPitchingForm(&((EditSession *)EditSession_Get())->player));
+        if (fn_1_ECBC(&((EditSession *)EditSession_Get())->unk2D0) && fn_1_762D8((u8 *)&((EditSession *)EditSession_Get())->unk2D0) && Player_GetOrigin(&((EditSession *)EditSession_Get())->unk2D0)) {
+            k2 = ShopItem_FindByPitchingForm(Player_GetPitchingForm(&((EditSession *)EditSession_Get())->unk2D0));
         }
     } else {
         switch (((s32 *)EditSession_Get())[2]) {
@@ -828,11 +832,11 @@ void EditFormMenu_Build(S4FBDD4 *self) {
             break;
         }
         self->m2ac4 = 3;
-        k1 = ShopItem_FindByBattingForm(Player_GetBattingForm((u8 *)EditSession_Get() + 0x24));
-        k2 = ShopItem_FindByBattingForm(Player_GetBattingForm((u8 *)EditSession_Get() + 0x2d0));
-        if (fn_1_ECBC((u8 *)EditSession_Get() + 0x2d0) && fn_1_762D8((u8 *)EditSession_Get() + 0x2d0) && Player_GetOrigin((u8 *)EditSession_Get() + 0x2d0) && ((s32 *)EditSession_Get())[1] == 2) {
-            k1 = ShopItem_FindByPitchingForm(Player_GetPitchingForm((u8 *)EditSession_Get() + 0x24));
-            k2 = ShopItem_FindByPitchingForm(Player_GetPitchingForm((u8 *)EditSession_Get() + 0x2d0));
+        k1 = ShopItem_FindByBattingForm(Player_GetBattingForm(&((EditSession *)EditSession_Get())->player));
+        k2 = ShopItem_FindByBattingForm(Player_GetBattingForm(&((EditSession *)EditSession_Get())->unk2D0));
+        if (fn_1_ECBC(&((EditSession *)EditSession_Get())->unk2D0) && fn_1_762D8((u8 *)&((EditSession *)EditSession_Get())->unk2D0) && Player_GetOrigin(&((EditSession *)EditSession_Get())->unk2D0) && ((s32 *)EditSession_Get())[1] == 2) {
+            k1 = ShopItem_FindByPitchingForm(Player_GetPitchingForm(&((EditSession *)EditSession_Get())->player));
+            k2 = ShopItem_FindByPitchingForm(Player_GetPitchingForm(&((EditSession *)EditSession_Get())->unk2D0));
         }
     }
     fn_1_86644(self->m2a24);
@@ -847,7 +851,7 @@ void EditFormMenu_Build(S4FBDD4 *self) {
             List_AddPlayerId(self->m2a24, &v);
         }
     }
-    Player_Copy(self->m2938, (u8 *)EditSession_Get() + 0x24);
+    Player_Copy(self->m2938, &((EditSession *)EditSession_Get())->player);
     FormMenu_Build(self);
     Screen_SetState(self, 5);
 }
@@ -860,12 +864,12 @@ extern "C" void EditFormMenu_Update(void *arg0) {
     FormMenu_Update();
     if (fn_1_1310C(arg0) == 7) {
         if (((EditFormMenu *)arg0)->unk2AC8 != 0) {
-            if (*(s32 *)((u8 *)EditSession_Get() + 4) == 2) {
+            if (((EditSession *)EditSession_Get())->unk4 == 2) {
                 key = ShopItem_GetPitchingForm((s32)(((EditFormMenu *)arg0)->shopItem));
-                Player_SetPitchingForm((u8 *)EditSession_Get() + 0x24, key);
+                Player_SetPitchingForm(&((EditSession *)EditSession_Get())->player, key);
             } else {
                 key = ShopItem_GetBattingForm(((EditFormMenu *)arg0)->shopItem);
-                Player_SetBattingForm((u8 *)EditSession_Get() + 0x24, key);
+                Player_SetBattingForm(&((EditSession *)EditSession_Get())->player, key);
             }
         }
         ((V4FBBE4 *)arg0)->vfC0(0x1A1, 0);

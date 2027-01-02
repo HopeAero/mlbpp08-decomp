@@ -25,25 +25,29 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "engine/gfx/file_loader.h"
 #include "game/roster/player_code.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
 
 /* Home Run State: 0x3AE0 bytes. */
 typedef struct HomeRunState {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *unk0;
     /* 0004 */ u8 obj4[0xC];
     /* 0010 */ s32 unk10;
     /* 0014 */ u8 pad14[0x28];
     /* 003C */ s32 unk3C;
-    /* 0040 */ u8 pad40[0x4];
+    u8 pad40[0x1];
+    /* 0041 */ u8 unk41;
+    u8 pad42[0x2];
     /* 0044 */ s32 unk44;
     /* 0048 */ u8 pad48[0x4];
     /* 004C */ s32 unk4C;
     /* 0050 */ u8 pad50[0x4];
-    /* 0054 */ void *unk54;
+    /* 0054 */ void *pauseMenu;
     /* 0058 */ u8 pad58[0x4];
     /* 005C */ u8 obj5C[0x4];
     /* 0060 */ void *unk60;
     /* 0064 */ u8 pad64[0x3A44];
-    /* 3AA8 */ u8 obj3AA8[0x4];
+    /* 3AA8 */ u8 steps[0x4];
     /* 3AAC */ u8 pad3AAC[0x34];
 } HomeRunState;
 #pragma dont_reuse_strings on
@@ -201,13 +205,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField((u8 *)((Player *)((MatchState *)gMatch)->batter.who)->traits) != 0 && ((MatchState *)gMatch)->batter.form < 4) {
         return 1;
     }
     return 0;
@@ -523,8 +527,8 @@ void *HomeRunState_Create(s32 arg0) {
     void HomeRunState_CreateSteps(s32 *);
     void fn_1_2FF46C(int *, int);
     MatchState_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_122070);
-    HomeRunState_CreateSteps((s32 *)((s32)((HomeRunState *)arg0)->obj3AA8));
+    ((HomeRunState *)arg0)->unk0 = ((u8 *)lbl_1_data_122070);
+    HomeRunState_CreateSteps((s32 *)((s32)((HomeRunState *)arg0)->steps));
     fn_1_2FF46C((int *)(arg0 + 0x3AA8), arg0);
     return (void *)arg0;
 }
@@ -534,7 +538,7 @@ void *HomeRunState_Destroy(u8 *arg0, s32 arg1) {
     extern int HomeRunState_DestroySteps(int, int);
     extern void *MatchState_Destroy(void *, s32);
     if (arg0 != 0) {
-        HomeRunState_DestroySteps((int)(((HomeRunState *)arg0)->obj3AA8), -1);
+        HomeRunState_DestroySteps((int)(((HomeRunState *)arg0)->steps), -1);
         MatchState_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
@@ -589,22 +593,22 @@ void HomeRunState_SetupRules(void *arg0) {
     Bits2FC920 *p;
 
     p = (Bits2FC920 *)gGameState;
-    a = ((u8 *)p)[0x22]; tmp[1] = ((u8 *)p)[0x23]; tmp[0] = a;
-    a = ((u8 *)p)[0x24]; tmp[3] = ((u8 *)p)[0x25]; tmp[2] = a;
-    a = ((u8 *)p)[0x26]; tmp[5] = ((u8 *)p)[0x27]; tmp[4] = a;
-    a = ((u8 *)p)[0x28]; tmp[7] = ((u8 *)p)[0x29]; tmp[6] = a;
-    a = ((u8 *)p)[0x2A]; tmp[9] = ((u8 *)p)[0x2B]; tmp[8] = a;
-    a = ((u8 *)p)[0x2C]; tmp[11] = ((u8 *)p)[0x2D]; tmp[10] = a;
-    a = ((u8 *)p)[0x2E]; tmp[13] = ((u8 *)p)[0x2F]; tmp[12] = a;
-    a = ((u8 *)p)[0x30]; tmp[15] = ((u8 *)p)[0x31]; tmp[14] = a;
-    a = ((u8 *)p)[0x32]; tmp[17] = ((u8 *)p)[0x33]; tmp[16] = a;
-    a = ((u8 *)p)[0x34]; tmp[19] = ((u8 *)p)[0x35]; tmp[18] = a;
-    a = ((u8 *)p)[0x36]; tmp[21] = ((u8 *)p)[0x37]; tmp[20] = a;
-    a = ((u8 *)p)[0x38]; tmp[23] = ((u8 *)p)[0x39]; tmp[22] = a;
-    tmp[24] = ((u8 *)p)[0x3A];
-    ((MatchState *)gMatch)->unk21 = 1;
-    gGameState[0xE] = 0;
-    *(s16 *)(gGameState + 4) = 0;
+    a = ((GameState *)p)->options[0].unk0; tmp[1] = ((GameState *)p)->options[0].unk1; tmp[0] = a;
+    a = ((GameState *)p)->options[0].unk2; tmp[3] = ((GameState *)p)->options[0].cpuRuns; tmp[2] = a;
+    a = ((GameState *)p)->options[0].runLevel; tmp[5] = ((GameState *)p)->options[0].cpuFields; tmp[4] = a;
+    a = ((GameState *)p)->options[0].fieldLevel; tmp[7] = ((GameState *)p)->options[0].cpuBats; tmp[6] = a;
+    a = ((GameState *)p)->options[0].batLevel; tmp[9] = ((GameState *)p)->options[0].cpuPitches; tmp[8] = a;
+    a = ((GameState *)p)->options[0].pitchLevel; tmp[11] = ((GameState *)p)->options[0].cpuSubs; tmp[10] = a;
+    a = ((GameState *)p)->options[0].swingHelp; tmp[13] = ((GameState *)p)->options[0].hidesLandingMark; tmp[12] = a;
+    a = ((GameState *)p)->options[0].unkE; tmp[15] = ((GameState *)p)->options[0].unkF; tmp[14] = a;
+    a = ((GameState *)p)->options[0].unk10; tmp[17] = *(u8 *)&((GameState *)p)->options[0].unk11; tmp[16] = a;
+    a = *(u8 *)&((GameState *)p)->options[0].unk12; tmp[19] = *(u8 *)&((GameState *)p)->options[0].unk13; tmp[18] = a;
+    a = *(u8 *)&((GameState *)p)->options[0].unk14; tmp[21] = *(u8 *)&((GameState *)p)->options[0].unk15; tmp[20] = a;
+    a = *(u8 *)&((GameState *)p)->options[0].unk16; tmp[23] = *(u8 *)&((GameState *)p)->options[0].swingHelpLevel; tmp[22] = a;
+    tmp[24] = *(u8 *)&((GameState *)p)->options[0].unk18;
+    ((MatchState *)gMatch)->pauseBlocked = 1;
+    ((GameState *)gGameState)->players = 0;
+    ((GameState *)gGameState)->firstTeamHome = 0;
     tmp[3] = 2;
     tmp[4] = 1;
     tmp[5] = 2;
@@ -631,7 +635,7 @@ void HomeRunState_SetupRules(void *arg0) {
     ((MatchState *)gMatch)->inning = v0;
     ((MatchState *)gMatch)->bottom = v2;
     p = (Bits2FC920 *)gGameState;
-    Ballpark_SetTimeOfDay(Stadium_Get(), p->k, *(u8 *)((u8 *)p + 0x12), gMatch);
+    Ballpark_SetTimeOfDay(Stadium_Get(), p->k, ((GameState *)p)->night, gMatch);
     Player_SetPitchingForm((void *)((MatchState *)gMatch)->fielder[0].who, 0);
     Player_SetPitchSpeed((void *)((MatchState *)gMatch)->fielder[0].who, 0x78);
     Player_SetStamina((void *)((MatchState *)gMatch)->fielder[0].who, 0xFF);
@@ -641,10 +645,10 @@ void HomeRunState_SetupRules(void *arg0) {
     Player_SetSkinColor((void *)((MatchState *)gMatch)->fielder[1].who, 0);
     Player_SetGloveColor((void *)((MatchState *)gMatch)->fielder[1].who, 4);
     Player_SetCatcherTrait((void *)((MatchState *)gMatch)->fielder[1].who, 2);
-    ((MatchState *)gMatch)->teamData[0].unk1 = Player_GetRecordTeam((void *)((MatchState *)gMatch)->fielder[0].who);
-    ((MatchState *)gMatch)->teamData[1].unk1 = Player_GetRecordTeam((void *)((MatchState *)gMatch)->fielder[0].who);
-    **(s16 **)(gMatch + 0x19FA4) = 0x3E8;
-    *(f32 *)(gAtBat + 0x376F0) = 120.0f;
+    ((MatchState *)gMatch)->teamData[0].recordTeam = Player_GetRecordTeam((void *)((MatchState *)gMatch)->fielder[0].who);
+    ((MatchState *)gMatch)->teamData[1].recordTeam = Player_GetRecordTeam((void *)((MatchState *)gMatch)->fielder[0].who);
+    ((MatchCondition *)(s16 *)((MatchState *)gMatch)->fielder[0].condition)->stamina = 0x3E8;
+    ((AtBatState *)gAtBat)->topSpeed = 120.0f;
     ((MatchState *)gMatch)->unk9E = Player_GetPitchingForm((void *)((MatchState *)gMatch)->fielder[0].who);
     ((MatchState *)gMatch)->leftPitcher = Rand_Range(2);
     if (((MatchState *)gMatch)->leftPitcher > 1) {
@@ -656,7 +660,7 @@ void HomeRunState_SetupRules(void *arg0) {
     }
     ((MatchState *)gMatch)->wind = 0;
     ((MatchState *)gMatch)->windSpeed = 0;
-    ((MatchState *)gMatch)->unk26 = 0;
+    ((MatchState *)gMatch)->errors = 0;
     ((Bits2FC920 *)gGameState)->a = 1;
     ((Bits2FC920 *)gGameState)->b = 0;
     ((Bits2FC920 *)gGameState)->c = 0;
@@ -667,25 +671,25 @@ void HomeRunState_SetupRules(void *arg0) {
     ((Bits2FC920 *)gGameState)->h = 0;
     ((Bits2FC920 *)gGameState)->i = 0;
     ((Bits2FC920 *)gGameState)->j = 0;
-    gAtBat[0x375C7] = 0;
-    gAtBat[0x3756E] = 0;
-    gAtBat[0x375CE] = 0;
-    *(u16 *)(gAtBat + 0x37C0E) = 0;
-    gAtBat[0x37C10] = 0;
-    *(u16 *)(gAtBat + 0x37C12) = 0;
-    gAtBat[0x37C14] = 0;
+    ((AtBatState *)gAtBat)->quick = 0;
+    ((AtBatState *)gAtBat)->unk3756E = 0;
+    ((AtBatState *)gAtBat)->cameraReady = 0;
+    ((AtBatState *)gAtBat)->homeRuns = 0;
+    ((AtBatState *)gAtBat)->longestToday = 0;
+    ((AtBatState *)gAtBat)->markedHomeRuns = 0;
+    ((AtBatState *)gAtBat)->homeRunTens = 0;
     HomeRunState_ResetPitches(arg0);
 }
 
 /* Gives the batter ten pitches. */
 void HomeRunState_ResetPitches(void) {
-    *(s16 *)(gAtBat + 0x37C08) = 10;
+    ((AtBatState *)gAtBat)->homeRunPitches = 10;
 }
 
 /* Tells whether the last pitch has gone by without a hit. */
 s32 HomeRunState_IsRoundOver(void) {
     extern u8 *gAtBat;
-    u8 *p = gAtBat + 0x30000;
+    u8 *p = &((AtBatState *)gAtBat)->pitches[1][33].tally[1].byPlace[4][3][1];
     if (*(u16 *)(p + 0x7C08) < 1 && p[0x7568] == 0x11 && p[0x756A] >= 0x40) {
         return 1;
     }
@@ -710,14 +714,14 @@ void HomeRunMode_CalcPoints(void * unused0) {
 
     u8 *g = gAtBat;
     s32 x;
-    s32 n = *(u16 *)(g + 0x37C0E);
+    s32 n = ((AtBatState *)g)->homeRuns;
     s32 b;
     u8 y;
     s32 v;
-    if (n != 0 && *(u16 *)(((MatchState *)gMatch)->fielder[0].record + 4) >= n) {
-        b = g[0x37C10];
-        x = (u8)Player_GetPower(gMatch + 0x77C8);
-        y = Player_GetTrajectory(gMatch + 0x77C8);
+    if (n != 0 && ((PitchingLine *)((MatchState *)gMatch)->fielder[0].record)->pitches >= n) {
+        b = ((AtBatState *)g)->longestToday;
+        x = (u8)Player_GetPower((u8 *)&((MatchState *)gMatch)->rosters[0].players[0]);
+        y = Player_GetTrajectory((u8 *)&((MatchState *)gMatch)->rosters[0].players[0]);
         if (x < 30) {
             x = 30;
         }
@@ -725,7 +729,7 @@ void HomeRunMode_CalcPoints(void * unused0) {
             x = 200;
         }
         x = 0x100 - x;
-        if (Player_HasPowerHitterTrait(gMatch + 0x77C8)) {
+        if (Player_HasPowerHitterTrait((u8 *)&((MatchState *)gMatch)->rosters[0].players[0])) {
             x *= (x - 56) / 16 + 10;
         } else if (y == 0) {
             x *= (x - 56) / 7 + 10;
@@ -738,8 +742,8 @@ void HomeRunMode_CalcPoints(void * unused0) {
         v = b;
         b = x * n * 40 / 30;
         b += v * 12;
-        b += *(u16 *)(gAtBat + 0x37C12) * 40;
-        if (Player_HasPowerHitterTrait(gMatch + 0x77C8)) {
+        b += ((AtBatState *)gAtBat)->markedHomeRuns * 40;
+        if (Player_HasPowerHitterTrait((u8 *)&((MatchState *)gMatch)->rosters[0].players[0])) {
             v = b / 10 * 5;
         } else if (y == 0) {
             v = b / 10 * 11;
@@ -750,7 +754,7 @@ void HomeRunMode_CalcPoints(void * unused0) {
         } else {
             v = b / 10 * 7;
         }
-        if (Player_HasSprayHitterTrait(gMatch + 0x77C8)) {
+        if (Player_HasSprayHitterTrait((u8 *)&((MatchState *)gMatch)->rosters[0].players[0])) {
             v = v / 10 * 9;
         }
         v /= 10;
@@ -780,7 +784,7 @@ void HomeRunState_RunStates(void *self) {
         lbl_1_bss_11F74 = 1;
     }
     arg0[0x65] = 1;
-    HomeRunState_RunLevel(((HomeRunState *)arg0)->obj3AA8, lbl_1_data_1218B8, 4);
+    HomeRunState_RunLevel(((HomeRunState *)arg0)->steps, lbl_1_data_1218B8, 4);
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
@@ -816,7 +820,7 @@ void HomeRunState_Setup(u8 *self) {
     Match_CopyTeamsToLineups(self);
     MatchCrew_Generate(((HomeRunState *)self)->unk60);
     ((MatchState *)gMatch)->rain = 0;
-    if (lbl_1_data_1218A0 == ((MatchState *)gMatch)->unk4) {
+    if (lbl_1_data_1218A0 == ((MatchState *)gMatch)->stadium) {
         lbl_1_bss_11F70++;
         if (lbl_1_bss_11F70 > 0x1E) {
             lbl_1_bss_11F70 = 0x1E;
@@ -824,22 +828,22 @@ void HomeRunState_Setup(u8 *self) {
     } else {
         lbl_1_bss_11F70 = 0;
     }
-    lbl_1_data_1218A0 = ((MatchState *)gMatch)->unk4;
-    gGameState[0x12] = 0;
+    lbl_1_data_1218A0 = ((MatchState *)gMatch)->stadium;
+    ((GameState *)gGameState)->night = 0;
     ((MatchState *)gMatch)->bottom = 0;
     if (lbl_1_bss_11F70 < 1) {
         ((MatchState *)gMatch)->inning = 0;
     } else if (lbl_1_bss_11F70 < 0xC) {
         ((MatchState *)gMatch)->inning = lbl_1_bss_11F70 + 5;
     } else {
-        gGameState[0x12] = 1;
+        ((GameState *)gGameState)->night = 1;
         ((MatchState *)gMatch)->inning = (s32)(0.5f * (f32)(lbl_1_bss_11F70 - 0xA));
         ((MatchState *)gMatch)->bottom = (lbl_1_bss_11F70 - 0xC) & 1;
     }
     MatchState_CreateBallpark(self);
     MatchState_CreateModelMemory(self);
     MatchState_ResetForStart(self);
-    HomeRunState_NextStep(((HomeRunState *)self)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)self)->steps);
 }
 
 Pmf12 lbl_1_data_121A08 = { 0, -1, (void (*)())HomeRunState_RequestBallpark };
@@ -871,7 +875,7 @@ void HomeRunState_RunLoad(u8 *arg0) {
         lbl_1_data_121958[10].v = lbl_1_data_121A80;
         lbl_1_bss_11F75 = 1;
     }
-    HomeRunState_RunLevel(((HomeRunState *)arg0)->obj3AA8, lbl_1_data_121958, 11);
+    HomeRunState_RunLevel(((HomeRunState *)arg0)->steps, lbl_1_data_121958, 11);
     if (HomeRunState_IsInnerOver(arg0 + 0x3AA8, 11) != 0) {
         HomeRunState_NextStep(arg0 + 0x3AA8);
     }
@@ -883,13 +887,13 @@ void HomeRunState_RunLoad(u8 *arg0) {
 void HomeRunState_RequestBallpark(u8 *arg0)
 {
     MatchState_RequestBallpark();
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 /* Waits until the ballpark is ready (home runs). */
 void HomeRunState_WaitBallpark(u8 *arg0)
 {
     if (MatchState_IsBallparkLoaded() != 0) {
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     }
 }
 #pragma dont_inline reset
@@ -898,7 +902,7 @@ void HomeRunState_RequestMotionFiles(u8 *arg0)
 {
     MotionFiles_Get();
     MotionFiles_RequestShared();
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 
 /* Waits until the motions of the players are loaded (home runs). */
@@ -906,7 +910,7 @@ void HomeRunState_WaitMotionFiles(u8 *arg0)
 {
     MotionFiles_Get();
     if (MotionFiles_WaitShared() != 0) {
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     }
 }
 
@@ -915,7 +919,7 @@ void HomeRunState_NextStep(void *);
 void HomeRunState_RequestPanels(u8 *arg0)
 {
     Match_RequestHudFiles();
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 
 /* Waits until the files of the panels are loaded (home runs). */
@@ -923,7 +927,7 @@ void HomeRunState_WaitPanels(u8 *arg0)
 {
     Scene_GetManager();
     if (Scene_AreFilesLoaded() != 0) {
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     }
 }
 
@@ -936,7 +940,7 @@ void HomeRunState_CreateCutIns(u8 *arg0) {
     } else {
         CutIn_New(arg0, 1);
     }
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 
 #pragma dont_inline on
@@ -946,7 +950,7 @@ void HomeRunState_WaitCutIns(u8 *arg0) {
     extern s32 CutIn_IsLoaded(void *);
     extern void HomeRunState_NextStep(void *);
     if (MatchState_GetCutIns() != 0 && CutIn_IsLoaded(MatchState_GetCutIns()) != 0) {
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     }
 }
 
@@ -957,7 +961,7 @@ void HomeRunState_RequestLastFiles(u8 *arg0)
 {
     MatchState_SetFileLists(arg0, ((const u8 *)lbl_1_rodata_25F18), ((const u8 *)lbl_1_rodata_25F20));
     MatchState_EnterLoad(arg0);
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 
 #pragma dont_inline reset
@@ -968,7 +972,7 @@ void HomeRunState_RequestLastFiles(u8 *arg0)
 void HomeRunState_WaitLastFiles(u8 *arg0)
 {
     if (MatchState_IsLoadOver() != 0) {
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     }
 }
 
@@ -1004,7 +1008,7 @@ void HomeRunState_RunField(void *self) {
         lbl_1_data_121AA0[4].v = lbl_1_data_121B20;
         lbl_1_bss_11F76 = 1;
     }
-    HomeRunState_RunLevel(((HomeRunState *)arg0)->obj3AA8, lbl_1_data_121AA0, 5);
+    HomeRunState_RunLevel(((HomeRunState *)arg0)->steps, lbl_1_data_121AA0, 5);
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
@@ -1023,10 +1027,10 @@ void HomeRunState_PrepareMatch(void *arg0) {
     MatchState_SetBallparkTime(arg0);
     HomeRunState_SetupRules(arg0);
     Uniform_BuildForMatch();
-    if (*gMatch >= 8 && Ballpark_IsRoofClosed(Stadium_Get()) == 0) {
+    if (((MatchState *)gMatch)->inning >= 8 && Ballpark_IsRoofClosed(Stadium_Get()) == 0) {
         Stadium_CloseRoof(Ballpark_GetStadium(Stadium_Get()), 0);
     }
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 
 #pragma dont_inline reset
@@ -1055,7 +1059,7 @@ void HomeRunState_RunFaces(u8 *arg0) {
         lbl_1_data_121B38[2].v = lbl_1_data_121B80;
         lbl_1_bss_11F77 = 1;
     }
-    HomeRunState_RunLevel(((HomeRunState *)arg0)->obj3AA8, lbl_1_data_121B38, 3);
+    HomeRunState_RunLevel(((HomeRunState *)arg0)->steps, lbl_1_data_121B38, 3);
     if (HomeRunState_IsInnerOver(arg0 + 0x3AA8, 3) != 0) {
         MatchState_SetPhase(arg0, 2);
         HomeRunState_NextStep(arg0 + 0x3AA8);
@@ -1068,7 +1072,7 @@ void HomeRunState_StartFaces(u8 *arg0)
 {
     MatchLooks_Get();
     MatchLooks_StartAll();
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 
 /* Waits until the heads are loaded (home runs). */
@@ -1076,7 +1080,7 @@ void HomeRunState_WaitFaces(u8 *arg0)
 {
     MatchLooks_Get();
     if (MatchLooks_IsAllDone() != 0) {
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     }
 }
 
@@ -1143,7 +1147,7 @@ void HomeRunState_RunRound(u8 *arg0) {
         lbl_1_data_121BC8[14].v = lbl_1_data_121D60;
         lbl_1_bss_11F78 = 1;
     }
-    HomeRunState_RunLevel(((HomeRunState *)arg0)->obj3AA8, lbl_1_data_121BC8, 15);
+    HomeRunState_RunLevel(((HomeRunState *)arg0)->steps, lbl_1_data_121BC8, 15);
 }
 #pragma use_lmw_stmw reset
 
@@ -1156,7 +1160,7 @@ void HomeRunState_StartRound(u8 *arg0) {
     ((MatchState *)gMatch)->unk3C = 0;
     Sound_PlayEffect(Engine_GetSound(), 0x3C03);
     Sound_PlayEffect(Engine_GetSound(), 0x2084);
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 
 /* Prepares the first pitch of the round. */
@@ -1164,8 +1168,8 @@ void HomeRunState_PrepareAtBat(u8 *arg0) {
     extern u8 AtBat_RunPreparation(void);
     extern void HomeRunState_NextStep(void *);
     if (AtBat_RunPreparation() != 0) {
-        ((MatchState *)gMatch)->unk34 = 0;
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        ((MatchState *)gMatch)->phaseTimer = 0;
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     }
 }
 void Match_ReadPauseButton(void);
@@ -1176,7 +1180,7 @@ void HomeRunState_SetLevelStep(s32 *arg0, s32 arg1, s32 arg2);
 
 /* One frame of the at-bat of the round; count, outs and runners stay at zero. */
 void HomeRunState_UpdateAtBat(u8 *self) {
-    if (((MatchState *)gMatch)->unk22 == 0) {
+    if (((MatchState *)gMatch)->menuTeam == 0) {
         AtBat_Update();
         if (((MatchState *)gMatch)->isStepDone != 0) {
             ((MatchState *)gMatch)->isStepDone = 0;
@@ -1184,12 +1188,12 @@ void HomeRunState_UpdateAtBat(u8 *self) {
             Match_RefreshPlace();
             lbl_1_bss_1E138[0] = 2;
             Fade_CoverWith(1, 0, 0, 0);
-            HomeRunState_SetStep((s32 *)(((HomeRunState *)self)->obj3AA8), 4);
+            HomeRunState_SetStep((s32 *)(((HomeRunState *)self)->steps), 4);
             return;
         }
         if (((s32 (*)(u8 *))HomeRunState_IsRoundOver)(self) != 0) {
             Fade_CoverWith(0xC, 0, 0, 0);
-            HomeRunState_SetStep((s32 *)(((HomeRunState *)self)->obj3AA8), 0xA);
+            HomeRunState_SetStep((s32 *)(((HomeRunState *)self)->steps), 0xA);
             return;
         }
     }
@@ -1197,10 +1201,10 @@ void HomeRunState_UpdateAtBat(u8 *self) {
         lbl_1_bss_1E138[0] = 0;
         Match_ReadPauseButton();
     }
-    if (((MatchState *)gMatch)->unk22 != 0) {
-        ((MatchState *)gMatch)->unk21 = 0;
+    if (((MatchState *)gMatch)->menuTeam != 0) {
+        ((MatchState *)gMatch)->pauseBlocked = 0;
         ((HomeRunState *)self)->unk4C = 6;
-        HomeRunState_SetLevelStep((s32 *)(((HomeRunState *)self)->obj3AA8), 1, 4);
+        HomeRunState_SetLevelStep((s32 *)(((HomeRunState *)self)->steps), 1, 4);
         return;
     }
     ((MatchState *)gMatch)->balls = 0;
@@ -1210,10 +1214,10 @@ void HomeRunState_UpdateAtBat(u8 *self) {
     ((MatchState *)gMatch)->runner[3].player = 0xFF;
     ((MatchState *)gMatch)->runner[2].player = 0xFF;
     ((MatchState *)gMatch)->runner[1].player = 0xFF;
-    gAtBat[0x37772] = 0;
-    gAtBat[0x37771] = 0;
-    gAtBat[0x37770] = 0;
-    gAtBat[0x37713] = 0;
+    ((AtBatState *)gAtBat)->runner[2] = 0;
+    ((AtBatState *)gAtBat)->runner[1] = 0;
+    ((AtBatState *)gAtBat)->runner[0] = 0;
+    ((AtBatState *)gAtBat)->pressure = 0;
 }
 
 /* Without pitches left ends the round, or gives ten more to the next batter. */
@@ -1230,17 +1234,17 @@ void HomeRunState_EndTurn(u8 *arg0) {
         }
         ((MatchState *)gMatch)->pauseChoice = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x40F);
-        HomeRunState_SetLevelStep((s32 *)(((HomeRunState *)arg0)->obj3AA8), 1, 3);
+        HomeRunState_SetLevelStep((s32 *)(((HomeRunState *)arg0)->steps), 1, 3);
     } else {
         Match_NextBatter();
         ((MatchState *)gMatch)->wind = 0;
         ((MatchState *)gMatch)->windSpeed = 0;
-        ((MatchState *)gMatch)->unk3A = 0;
+        ((MatchState *)gMatch)->atBatOver = 0;
         ((MatchState *)gMatch)->hitDistance = 0.0f;
         ((FieldPlay *)gField)->foul = 0;
         AtBat_SetState(2);
         ((void (*)(u8 *))HomeRunState_ResetPitches)(arg0);
-        HomeRunState_SetStep((s32 *)(((HomeRunState *)arg0)->obj3AA8), 0xB);
+        HomeRunState_SetStep((s32 *)(((HomeRunState *)arg0)->steps), 0xB);
     }
 }
 
@@ -1250,7 +1254,7 @@ void HomeRunState_CloseAtBatView(u8 *arg0)
     void HomeRunState_NextStep(void *);
     AtBat_CloseScene();
     ((HomeRunState *)arg0)->unk44 = 0;
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 
 /* Waits a moment before the view of the field. */
@@ -1259,7 +1263,7 @@ void HomeRunState_WaitFieldView(u8 *arg0)
     void HomeRunState_NextStep(void *);
     s32 n = ((HomeRunState *)arg0)->unk44;
     if (n <= 0) {
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     } else {
         ((HomeRunState *)arg0)->unk44 = n - 1;
     }
@@ -1273,7 +1277,7 @@ void HomeRunState_StartFieldPlay(u8 *arg0)
     ((MatchState *)gMatch)->phase = 4;
     ((MatchState *)gMatch)->step = 0;
     PlayTask_LaunchPlay();
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 
 /* Uncovers the view of the field. */
@@ -1281,7 +1285,7 @@ void HomeRunState_FadeInFieldPlay(u8 *arg0)
 {
     void HomeRunState_RunNextStep(void *);
     Fade_UncoverFrom(1, 0, 0, 0);
-    HomeRunState_RunNextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_RunNextStep(((HomeRunState *)arg0)->steps);
 }
 extern u8 *gField;
 void HomeRunState_NextStep(void *arg0);
@@ -1296,14 +1300,14 @@ void HomeRunState_CountHomeRun(u8 *self) {
     if (((MatchState *)gMatch)->isStepDone != 0) {
         ((MatchState *)gMatch)->isStepDone = 0;
         if ((s8)(u8)((FieldPlay *)gField)->overFence != 0) {
-            if (++*(u16 *)(gAtBat + 0x37C0E) > *(u16 *)(gAtBat + 0x37C0A)) {
-                *(u16 *)(gAtBat + 0x37C0A) = *(u16 *)(gAtBat + 0x37C0E);
+            if (++((AtBatState *)gAtBat)->homeRuns > ((AtBatState *)gAtBat)->mostHomeRuns) {
+                ((AtBatState *)gAtBat)->mostHomeRuns = ((AtBatState *)gAtBat)->homeRuns;
             }
-            if (*(u16 *)(gAtBat + 0x37C0E) != 0 && *(u16 *)(gAtBat + 0x37C0E) % 10 == 0) {
-                gAtBat[0x37C14]++;
+            if (((AtBatState *)gAtBat)->homeRuns != 0 && ((AtBatState *)gAtBat)->homeRuns % 10 == 0) {
+                ((AtBatState *)gAtBat)->homeRunTens++;
             }
-            if (gAtBat[0x375D3] & 1) {
-                (*(u16 *)(gAtBat + 0x37C12))++;
+            if (((AtBatState *)gAtBat)->hitFlags & 1) {
+                (((AtBatState *)gAtBat)->markedHomeRuns)++;
             }
             HomeRunMode_GetSettings()->x8++;
             if (HomeRunMode_GetSettings()->x8 > 999999) {
@@ -1314,14 +1318,14 @@ void HomeRunState_CountHomeRun(u8 *self) {
             if (HomeRunMode_GetSettings()->x10 > 0x3DFD240) {
                 HomeRunMode_GetSettings()->x10 = 0x3DFD240;
             }
-            if ((u8)(s32)((MatchState *)gMatch)->hitDistance > gAtBat[0x37C10]) {
-                gAtBat[0x37C10] = (s32)((MatchState *)gMatch)->hitDistance;
+            if ((u8)(s32)((MatchState *)gMatch)->hitDistance > ((AtBatState *)gAtBat)->longestToday) {
+                ((AtBatState *)gAtBat)->longestToday = (s32)((MatchState *)gMatch)->hitDistance;
             }
-            if ((u8)(s32)((MatchState *)gMatch)->hitDistance > gAtBat[0x37C0C]) {
-                gAtBat[0x37C0C] = (s32)((MatchState *)gMatch)->hitDistance;
+            if ((u8)(s32)((MatchState *)gMatch)->hitDistance > ((AtBatState *)gAtBat)->longestHomeRun) {
+                ((AtBatState *)gAtBat)->longestHomeRun = (s32)((MatchState *)gMatch)->hitDistance;
             }
         }
-        HomeRunState_NextStep(((HomeRunState *)self)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)self)->steps);
     }
 }
 
@@ -1330,7 +1334,7 @@ void HomeRunState_FadeOutFieldPlay(u8 *arg0)
 {
     void HomeRunState_NextStep(void *);
     Fade_CoverWith(0xc, 0, 0, 0);
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 typedef struct { u32 pad:11, f:2, rest:19; } Bits2FE368;
 #pragma dont_inline off
@@ -1348,11 +1352,11 @@ void HomeRunState_EndFieldPlay(u8 *self) {
         lbl_1_bss_1E138[0] = 1;
         PlayTask_Close();
         ((MatchState *)gMatch)->unk3D7 = 1;
-        (*(u8 **)&gAtBat)[0x3756A] = 0;
+        ((AtBatState *)*(u8 **)&gAtBat)->step = 0;
         Match_RefreshPlace();
         p = Game2FE368();
         x = Room2FE368(p);
-        if ((u16)(x + 0xFFF6) <= 0x3DC && *(u16 *)(((MatchState *)gMatch)->fielder[0].record + 4) == x) {
+        if ((u16)(x + 0xFFF6) <= 0x3DC && ((PitchingLine *)((MatchState *)gMatch)->fielder[0].record)->pitches == x) {
             if ((s32)x % 2) {
                 lbl_1_bss_11F70++;
                 if (lbl_1_bss_11F70 > 0x1E) lbl_1_bss_11F70 = 0x1E;
@@ -1361,7 +1365,7 @@ void HomeRunState_EndFieldPlay(u8 *self) {
                 } else if (lbl_1_bss_11F70 < 0xC) {
                     ((MatchState *)gMatch)->inning = lbl_1_bss_11F70 + 5;
                 } else {
-                    gGameState[0x12] = 1;
+                    ((GameState *)gGameState)->night = 1;
                     ((MatchState *)gMatch)->inning = 0.5f * (lbl_1_bss_11F70 - 10);
                     ((MatchState *)gMatch)->bottom = (lbl_1_bss_11F70 - 0xC) & 1;
                     if (((MatchState *)gMatch)->inning == 8 && ((s32 (*)(void *))Ballpark_IsRoofClosed)(Stadium_Get()) == 0) {
@@ -1370,17 +1374,17 @@ void HomeRunState_EndFieldPlay(u8 *self) {
                 }
                 {
                     u8 *g = (u8 *)gGameState;
-                    Ballpark_SetTimeOfDay(Stadium_Get(), ((Bits2FE368 *)(g + 0x14C))->f, g[0x12], gMatch);
+                    Ballpark_SetTimeOfDay(Stadium_Get(), ((Bits2FE368 *)((u8 *)&((GameState *)g)->rules))->f, ((GameState *)g)->night, gMatch);
                 }
             }
-            (*(u16 *)((u8 *)gAtBat + 0x37C08))++;
+            (((AtBatState *)gAtBat)->homeRunPitches)++;
             AtBat_SetState(7);
-            HomeRunState_NextStep(((HomeRunState *)self)->obj3AA8);
+            HomeRunState_NextStep(((HomeRunState *)self)->steps);
         } else if (*(u16 *)(p + 0x37C08) < 1 || x > 0x3E6) {
-            HomeRunState_SetStep((s32 *)(((HomeRunState *)self)->obj3AA8), 3);
+            HomeRunState_SetStep((s32 *)(((HomeRunState *)self)->steps), 3);
         } else {
             AtBat_SetState(7);
-            HomeRunState_NextStep(((HomeRunState *)self)->obj3AA8);
+            HomeRunState_NextStep(((HomeRunState *)self)->steps);
         }
     }
 }
@@ -1392,7 +1396,7 @@ void HomeRunState_HoldView(u8 *arg0)
 {
     void HomeRunState_NextStep(void *);
     lbl_1_bss_1E138[0] = 1;
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 
 /* Prepares the next pitch of the round. */
@@ -1405,7 +1409,7 @@ void HomeRunState_PrepareNextAtBat(u8 *arg0) {
             ((MatchState *)gMatch)->unk61 = 2;
         }
         ((MatchState *)gMatch)->unk2B = 1;
-        HomeRunState_SetStep((s32 *)(((HomeRunState *)arg0)->obj3AA8), 2);
+        HomeRunState_SetStep((s32 *)(((HomeRunState *)arg0)->steps), 2);
     }
 }
 
@@ -1417,7 +1421,7 @@ void HomeRunState_CloseRound(u8 *arg0) {
         AtBat_CloseScene();
         PlayTask_Close();
         MatchState_SetPhase(arg0, 3);
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     } else {
         ((HomeRunState *)arg0)->unk44 = n - 1;
     }
@@ -1459,7 +1463,7 @@ void HomeRunState_RunEnd(void *self) {
         lbl_1_data_121D88[5].v = lbl_1_data_121E24;
         lbl_1_bss_11F79 = 1;
     }
-    HomeRunState_RunLevel(((HomeRunState *)arg0)->obj3AA8, lbl_1_data_121D88, 6);
+    HomeRunState_RunLevel(((HomeRunState *)arg0)->steps, lbl_1_data_121D88, 6);
 }
 #pragma use_lmw_stmw reset
 #pragma optimization_level reset
@@ -1472,7 +1476,7 @@ void HomeRunState_FadeOutEnd(u8 *arg0)
     if (lbl_1_bss_1E138[0] == 0) {
         Fade_CoverWith(0xc, 0, 0, 0);
     }
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 
 /* Waits until the picture is covered at the end of a round. */
@@ -1483,7 +1487,7 @@ void HomeRunState_WaitEndFade(u8 *arg0)
         ((MatchState *)gMatch)->step = 0;
         lbl_1_bss_1E138[0] = 1;
         ((HomeRunState *)arg0)->unk44 = 1;
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     }
 }
 
@@ -1493,7 +1497,7 @@ void HomeRunState_WaitEnd(u8 *arg0)
     void HomeRunState_NextStep(void *);
     s32 n = ((HomeRunState *)arg0)->unk44;
     if (n <= 0) {
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     } else {
         ((HomeRunState *)arg0)->unk44 = n - 1;
     }
@@ -1504,7 +1508,7 @@ void HomeRunState_CloseViews(u8 *arg0)
 {
     AtBat_CloseScene();
     PlayTask_Close();
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 
 /* Works out the points and marks the round as finished. */
@@ -1513,7 +1517,7 @@ void HomeRunState_Finish(u8 *arg0) {
     void HomeRunState_SetLevelStep(s32 *, s32, s32);
     HomeRunMode_CalcPoints(arg0);
     MatchState_SetPhase(arg0, 3);
-    HomeRunState_SetLevelStep((s32 *)(((HomeRunState *)arg0)->obj3AA8), 0, 3);
+    HomeRunState_SetLevelStep((s32 *)(((HomeRunState *)arg0)->steps), 0, 3);
 }
 
 void fn_1_2FE8D4(void) {
@@ -1589,7 +1593,7 @@ void HomeRunState_RunPause(u8 *arg0) {
         lbl_1_data_121E78[17].v = lbl_1_data_122064;
         lbl_1_bss_11F7A = 1;
     }
-    HomeRunState_RunLevel(((HomeRunState *)arg0)->obj3AA8, lbl_1_data_121E78, 18);
+    HomeRunState_RunLevel(((HomeRunState *)arg0)->steps, lbl_1_data_121E78, 18);
 }
 #pragma use_lmw_stmw reset
 
@@ -1597,24 +1601,24 @@ void HomeRunState_RunPause(u8 *arg0) {
 void HomeRunState_OpenPauseMenu(u8 *arg0) {
     void *PauseMenu_New(void *, void *);
     void HomeRunState_NextStep(void *);
-    ((HomeRunState *)arg0)->unk54 = PauseMenu_New(arg0, Engine_GetRootNode());
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    ((HomeRunState *)arg0)->pauseMenu = PauseMenu_New(arg0, Engine_GetRootNode());
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 #pragma cplusplus on
 struct V2FEBD8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14(s32); virtual s32 vf18(s32); };
 /* Pause of a round of home runs: waits for the choice and lets a switch hitter change sides. */
 extern "C" void HomeRunState_SwitchBatterSide(u8 *self) {
     V2FEBD8 *obj;
-    if (((MatchState *)gMatch)->unk21 != 0) return;
-    if (((MatchState *)gMatch)->unk22 == 0) {
+    if (((MatchState *)gMatch)->pauseBlocked != 0) return;
+    if (((MatchState *)gMatch)->menuTeam == 0) {
         Match_ResumeFromPause();
         ((HomeRunState *)self)->unk44 = 0xA;
-        HomeRunState_SetStep((s32 *)(((HomeRunState *)self)->obj3AA8), 2);
+        HomeRunState_SetStep((s32 *)(((HomeRunState *)self)->steps), 2);
     } else if (((MatchState *)gMatch)->pauseChoice != 0) {
-        HomeRunState_SetStep((s32 *)(((HomeRunState *)self)->obj3AA8), 3);
+        HomeRunState_SetStep((s32 *)(((HomeRunState *)self)->steps), 3);
     }
     if ((u8)Player_GetBattingSide((void *)((MatchState *)gMatch)->batter.who) != 2) return;
-    if (((u8 *)gGameState)[((s32 (*)(void))Match_GetBattingPlayer)() + 0x2B8] == 0) {
+    if (((GameState *)gGameState)->controllers[((s32 (*)(void))Match_GetBattingPlayer)()] == 0) {
         obj = (V2FEBD8 *)((void *(*)(void *, s32))PadManager_GetRemote)(Engine_GetPad(), ((s32 (*)(void))Match_GetBattingPlayer)());
         if (((MatchState *)gMatch)->cpuBats == 0 && ((MatchState *)gMatch)->leftBatter == 0 && obj->vf14(8)) {
             ((MatchState *)gMatch)->leftBatter = 1;
@@ -1623,7 +1627,7 @@ extern "C" void HomeRunState_SwitchBatterSide(u8 *self) {
             ((MatchState *)gMatch)->leftBatter = 0;
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
-    } else if (((u8 *)gGameState)[((s32 (*)(void))Match_GetBattingPlayer)() + 0x2B8] == 1) {
+    } else if (((GameState *)gGameState)->controllers[((s32 (*)(void))Match_GetBattingPlayer)()] == 1) {
         obj = (V2FEBD8 *)((void *(*)(void *, s32))PadManager_GetRemote)(Engine_GetPad(), ((s32 (*)(void))Match_GetBattingPlayer)());
         if (((MatchState *)gMatch)->cpuBats == 0 && obj->vf18(9)) {
             if (((MatchState *)gMatch)->leftBatter != 0) {
@@ -1652,7 +1656,7 @@ extern "C" void HomeRunState_SwitchBatterSide(u8 *self) {
 void HomeRunState_ClosePause(u8 *arg0) {
     s32 n = ((HomeRunState *)arg0)->unk44;
     if (n <= 0) {
-        HomeRunState_SetLevelStep((s32 *)(((HomeRunState *)arg0)->obj3AA8), 1, 2);
+        HomeRunState_SetLevelStep((s32 *)(((HomeRunState *)arg0)->steps), 1, 2);
         HomeRunState_SetLevelStep((s32 *)(arg0 + 0x3AA8), 2, 2);
     } else {
         ((HomeRunState *)arg0)->unk44 = n - 1;
@@ -1664,7 +1668,7 @@ void HomeRunState_FadeOutPause(u8 *arg0)
 {
     void HomeRunState_NextStep(void *);
     Fade_CoverWith(0xc, 0, 0, 0);
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 
 /* Waits until the picture is covered (home runs). */
@@ -1674,7 +1678,7 @@ void HomeRunState_WaitPauseFade(u8 *arg0) {
         ((MatchState *)gMatch)->step = 0;
         lbl_1_bss_1E138[0] = 1;
         ((HomeRunState *)arg0)->unk44 = 1;
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     }
 }
 
@@ -1686,7 +1690,7 @@ void HomeRunState_ClosePauseViews(u8 *arg0) {
         AtBat_CloseScene();
         PlayTask_Close();
         Ballpark_Show(Stadium_Get(), 0);
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     } else {
         ((HomeRunState *)arg0)->unk44 = v - 1;
     }
@@ -1696,20 +1700,20 @@ void HomeRunState_ClosePauseViews(u8 *arg0) {
 /* Leaves if the player quit; otherwise goes to the chosen screen (home runs). */
 void HomeRunState_ChoosePauseExit(u8 *arg0) {
     if (((MatchState *)gMatch)->pauseChoice == 2) {
-        PauseMenu_Close(((HomeRunState *)arg0)->unk54);
-        HomeRunState_SetStep((s32 *)(((HomeRunState *)arg0)->obj3AA8), 0x10);
+        PauseMenu_Close(((HomeRunState *)arg0)->pauseMenu);
+        HomeRunState_SetStep((s32 *)(((HomeRunState *)arg0)->steps), 0x10);
     } else {
         ((HomeRunState *)arg0)->unk44 = 0xF;
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     }
 }
 /* Lets go of files and pictures and opens the screen outside the field (home runs). */
 void HomeRunState_LeavePauseToScreen(u8 *arg0) {
     s32 v = ((HomeRunState *)arg0)->unk44;
     if (v >= 0) {
-        if (arg0[0x41] != 0) {
+        if (((HomeRunState *)arg0)->unk41 != 0) {
             FileLoader_ReleaseList(Engine_GetFiles(), ((HomeRunState *)arg0)->unk3C);
-            arg0[0x41] = 0;
+            ((HomeRunState *)arg0)->unk41 = 0;
         }
         if (MatchState_GetCutIns() != 0) {
             void *p = MatchState_GetCutIns();
@@ -1717,8 +1721,8 @@ void HomeRunState_LeavePauseToScreen(u8 *arg0) {
                 Task_Kill(p);
             }
         }
-        PauseMenu_Close(((HomeRunState *)arg0)->unk54);
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        PauseMenu_Close(((HomeRunState *)arg0)->pauseMenu);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     } else {
         ((HomeRunState *)arg0)->unk44 = v - 1;
     }
@@ -1733,7 +1737,7 @@ void HomeRunState_WaitPauseScreen(u8 *arg0) {
     Scene_GetManager();
     if (Scene_IsMatchBack() != 0) {
         Fade_SetOpacity(1.0f);
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     }
 }
 
@@ -1742,7 +1746,7 @@ void HomeRunState_NextStep(void *);
 void HomeRunState_RequestPausePanels(u8 *arg0)
 {
     Match_RequestHudFiles();
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 
 /* Waits until the files of the panels are back (home runs). */
@@ -1750,7 +1754,7 @@ void HomeRunState_WaitPausePanels(u8 *arg0)
 {
     Scene_GetManager();
     if (Scene_AreFilesLoaded() != 0) {
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     }
 }
 
@@ -1763,7 +1767,7 @@ void HomeRunState_CreatePauseCutIns(u8 *arg0) {
     } else {
         CutIn_New(arg0, 1);
     }
-    HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+    HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
 }
 
 #pragma dont_inline on
@@ -1772,19 +1776,19 @@ void HomeRunState_WaitPauseCutIns(u8 *arg0) {
     extern s32 CutIn_IsLoaded(void *);
     extern void HomeRunState_NextStep(void *);
     if (MatchState_GetCutIns() != 0 && CutIn_IsLoaded(MatchState_GetCutIns()) != 0) {
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     }
 }
 
 /* Asks again for the second list of files (home runs). */
 void HomeRunState_RequestPauseLastFiles(u8 *arg0)
 {
-    if (arg0[0x41] == 0) {
+    if (((HomeRunState *)arg0)->unk41 == 0) {
         FileLoader_RequestList(Engine_GetFiles(), ((HomeRunState *)arg0)->unk3C);
-        arg0[0x41] = 1;
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        ((HomeRunState *)arg0)->unk41 = 1;
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     } else {
-        HomeRunState_SetStep((s32 *)(((HomeRunState *)arg0)->obj3AA8), 0xF);
+        HomeRunState_SetStep((s32 *)(((HomeRunState *)arg0)->steps), 0xF);
     }
 }
 
@@ -1792,7 +1796,7 @@ void HomeRunState_RequestPauseLastFiles(u8 *arg0)
 void HomeRunState_WaitPauseLastFiles(u8 *arg0)
 {
     if (FileLoader_AreLoaded(Engine_GetFiles(), (void *)(((HomeRunState *)arg0)->unk3C)) != 0) {
-        HomeRunState_NextStep(((HomeRunState *)arg0)->obj3AA8);
+        HomeRunState_NextStep(((HomeRunState *)arg0)->steps);
     }
 }
 
@@ -1810,7 +1814,7 @@ void HomeRunState_ReturnFromPause(u8 *arg0) {
     LineupChange_Resolve(((HomeRunState *)arg0)->obj5C);
     MatchState_ResetForReturn(arg0);
     Ballpark_Show(Stadium_Get(), 1);
-    HomeRunState_SetLevelStep((s32 *)(((HomeRunState *)arg0)->obj3AA8), 1, 2);
+    HomeRunState_SetLevelStep((s32 *)(((HomeRunState *)arg0)->steps), 1, 2);
 }
 
 /* The player leaves the round from the pause menu; the points count all the same. */
@@ -1819,7 +1823,7 @@ void HomeRunState_Quit(u8 *arg0) {
     void HomeRunState_SetLevelStep(s32 *, s32, s32);
     HomeRunMode_CalcPoints(arg0);
     MatchState_SetPhase(arg0, 4);
-    HomeRunState_SetLevelStep((s32 *)(((HomeRunState *)arg0)->obj3AA8), 0, 3);
+    HomeRunState_SetLevelStep((s32 *)(((HomeRunState *)arg0)->steps), 0, 3);
 }
 
 void fn_1_2FF3E0(void) {

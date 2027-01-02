@@ -542,7 +542,7 @@ extern "C" void WeeklyAwardsMenu_Build(S570460 *self) {
     Vec570460 v2;
     Math_ClearVec4(&v2);
     for (i = 1; i < 25; i++) {
-        Vec_AddSelf(&v2, WeeklyAwardRow_GetSize(*(void **)((u8 *)self + (i - 1) * 4 + 0x2BA0)));
+        Vec_AddSelf(&v2, WeeklyAwardRow_GetSize(*(void * *)((u8 *)&((WeeklyAwardsMenu *)self)->unk2BA0 + (i - 1) * 4)));
         Pane_AddPos(self->ba0[i], &v2);
     }
     PageScrollList_Init(self->b9c, 1, 25, &v1);
@@ -573,7 +573,7 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 #pragma cplusplus on
 extern "C" void WeeklyAwardsMenu_Update(void *arg0) {
     Screen_Update(arg0);
-    if ((*(Obj57068C **)((u8 *)arg0 + 0x2B9C))->v3C() == 0) {
+    if ((((Obj57068C *)((WeeklyAwardsMenu *)arg0)->unk2B9C))->v3C() == 0) {
         if (Input_IsAcceptPressed(0) != 0) {
             SeasonScreen_FinishWithSound(arg0, 1, 1);
         } else if (Input_IsCancelPressed(0) != 0) {

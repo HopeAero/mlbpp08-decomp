@@ -124,15 +124,15 @@ typedef struct CoorsField {
     /* 06B8 */ u8 *unk6B8;
     /* 06BC */ u8 pad6BC[0x17C];
     /* 0838 */ s32 *unk838;
-    /* 083C */ void *unk83C;
+    /* 083C */ void *fountains;
     /* 0840 */ u8 unk840;
 } CoorsField;
 #pragma dont_inline off
 /* Frees Coors Field (Colorado) and its fountains. */
 void CoorsField_Release(s32 arg0) {
     Stadium_Release((void *)arg0);
-    if (((CoorsField *)arg0)->unk83C != 0) {
-        fn_1_6FBB60_release((s32 *)((s32)&((CoorsField *)arg0)->unk83C));
+    if (((CoorsField *)arg0)->fountains != 0) {
+        fn_1_6FBB60_release((s32 *)((s32)&((CoorsField *)arg0)->fountains));
     }
 }
 
@@ -143,14 +143,14 @@ void CoorsField_Build(void *arg0) {
     Stadium_Build(arg0);
     Ball_SetBounceScale(1.03f, 1.0f);
     if (((CoorsField *)arg0)->unk5C4 != 7) {
-        ((CoorsField *)arg0)->unk83C = Fountains_Open(*((void **)((CoorsField *)arg0)->unk838), ((void *)((CoorsField *)arg0)->unk6B4), ((CoorsField *)arg0)->unk5F0, ((CoorsField *)arg0)->unk604);
+        ((CoorsField *)arg0)->fountains = Fountains_Open(*((void **)((CoorsField *)arg0)->unk838), ((void *)((CoorsField *)arg0)->unk6B4), ((CoorsField *)arg0)->unk5F0, ((CoorsField *)arg0)->unk604);
         for (i = 0; i < *((CoorsField *)arg0)->unk838; i++) {
             if ((((E *)((CoorsField *)arg0)->unk6B4))[i].kind == 0x18) {
                 (((CoorsField *)arg0)->unk6B8)[i] = 0;
             }
         }
-        if (((CoorsField *)arg0)->unk83C != 0) {
-            Fountains_SetFlow(((CoorsField *)arg0)->unk83C, 0.0f, 4.0f);
+        if (((CoorsField *)arg0)->fountains != 0) {
+            Fountains_SetFlow(((CoorsField *)arg0)->fountains, 0.0f, 4.0f);
         }
     }
 }
@@ -160,7 +160,7 @@ void CoorsField_Build(void *arg0) {
 void CoorsField_Update(void *arg0) {
     s32 p;
     Stadium_Update(arg0);
-    p = *(s32 *)((u8 *)&((CoorsField *)arg0)->unk83C);
+    p = (s32)((CoorsField *)arg0)->fountains;
     if (p != 0) {
         if (((CoorsField *)arg0)->unk840 != 0) Fountains_UpdateRun(p);
         else Fountains_UpdateStop(p);

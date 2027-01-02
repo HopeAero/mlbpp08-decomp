@@ -1,5 +1,7 @@
 /* SeasonPracticeModel, SeasonPracticeUniform and SeasonMatch. Code from 0x69FE0C to 0x6A0CD8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/scene/node.h"
@@ -36,9 +38,9 @@ static inline void *chunk6A28F4_get(Chunk6A28F4 *list, u32 idx) {
     u8 *node = (u8 *)list + 0x10;
     u32 k;
     for (k = 0; k < n; k++) {
-        node = *(u8 **)(node + 4);
+        node = (u8 *)((ListBlock *)node)->next;
     }
-    return *(void **)(node + off * 8 + 0xC);
+    return *(void **)(node + off * 8 + OFFSET_OF(ListBlock, items));
 }
 static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib) {
     if (a == b && ia == ib) {
@@ -479,7 +481,8 @@ void PracticeBallHolder_SetBall(u32 *arg0, u32 arg1) {
 }
 
 typedef struct SeasonPracticeUniform {
-    /* 0000 */ u8 pad0[0x38];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x34];
     /* 0038 */ s32 unk38;
     /* 003C */ u8 obj3C[0x4];
 } SeasonPracticeUniform;
@@ -511,9 +514,9 @@ void *SeasonPracticeUniform_New(void *arg0) {
     void *p = Memory_New(0x3A44);
     if (p != 0) {
         UpdateTask_Create(p);
-        *(void **)p = ((u8 *)lbl_1_data_15FFA0);
-        *(s32 *)((u8 *)p + 0x38) = 0;
-        UniformPainter_Create((u8 *)p + 0x3C);
+        ((SeasonPracticeUniform *)p)->vtable = ((u8 *)lbl_1_data_15FFA0);
+        ((SeasonPracticeUniform *)p)->unk38 = 0;
+        UniformPainter_Create(((SeasonPracticeUniform *)p)->obj3C);
     }
     if (p != 0) {
         Task_Start(p, arg0, -1);

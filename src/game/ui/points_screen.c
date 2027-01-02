@@ -1,5 +1,11 @@
 /* PointsScreen, FilePool and File. Code from 0xE0D88 to 0xE3870 of ovl_main. */
 #include "common.h"
+#include "game/match/game_state.h"
+#include "game/roster/player.h"
+#include "game/ui/file_data.h"
+#include "game/ui/file_pool_data.h"
+#include "game/ui/points_screen_data.h"
+#include "game/ui/shop_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -254,99 +260,99 @@ static inline void DD6A8_ApplyAbilities(u8 *out, const u8 *data, u32 length)
     u32 iteration, stepB, firstB, stepA, firstA;
     for (iteration = 0, firstA = 0, stepA = 8, firstB = 1, stepB = 9; iteration < 6; ++iteration) {
         switch (DD6A8_Pick(data, length, firstA, stepA, 39)) {
-        case 0: Traits_SetPitcherConsistency(out + 0x7C, 1); break;
-        case 1: Traits_SetPitcherConsistency(out + 0x7C, -1); break;
-        case 2: Traits_SetVersusLeftyBatter(out + 0x7C, 1); break;
-        case 3: Traits_SetVersusLeftyBatter(out + 0x7C, -1); break;
-        case 4: Traits_SetPoorSetPosition(out + 0x7C, 1); break;
-        case 5: Traits_SetBreakingSpin(out + 0x7C, 1); break;
-        case 6: Traits_SetBreakingSpin(out + 0x7C, -1); break;
-        case 7: Traits_SetFastballLife(out + 0x7C, 1); break;
-        case 8: Traits_SetFastballLife(out + 0x7C, -1); break;
-        case 9: Traits_SetPinchPitching(out + 0x7C, 1); break;
-        case 10: Traits_SetPinchPitching(out + 0x7C, -1); break;
-        case 11: Traits_SetAfterHit(out + 0x7C, 1); break;
-        case 12: Traits_SetAfterHit(out + 0x7C, -1); break;
-        case 13: Traits_SetRecovery(out + 0x7C, 1); break;
-        case 14: Traits_SetRecovery(out + 0x7C, -1); break;
-        case 15: Traits_SetHeavyBall(out + 0x7C, 1); break;
-        case 16: Traits_SetHeavyBall(out + 0x7C, -1); break;
-        case 17: Traits_SetSafePitch(out + 0x7C, 1); break;
-        case 18: Traits_SetSafePitch(out + 0x7C, -1); break;
-        case 19: Traits_SetLuck(out + 0x7C, 1); break;
-        case 20: Traits_SetLuck(out + 0x7C, -1); break;
-        case 21: Traits_SetQuickRelease(out + 0x7C, 1); break;
-        case 22: Traits_SetQuickRelease(out + 0x7C, -1); break;
-        case 23: Traits_SetGyroball(out + 0x7C, 1); break;
-        case 24: Traits_SetNaturalCut(out + 0x7C, 1); break;
-        case 25: Traits_SetPickoff(out + 0x7C, 1); break;
-        case 26: Traits_SetSameDelivery(out + 0x7C, 1); break;
-        case 27: Traits_SetLowPitch(out + 0x7C, 1); break;
-        case 28: Traits_SetDrK(out + 0x7C, 1); break;
-        case 29: Traits_SetWild(out + 0x7C, 1); break;
-        case 30: Traits_SetCareless(out + 0x7C, 1); break;
-        case 31: Traits_SetPokerFace(out + 0x7C, 1); break;
-        case 32: Traits_SetIntimidatingPitcher(out + 0x7C, 1); break;
-        case 33: Traits_SetBattler(out + 0x7C, 1); break;
-        case 34: Traits_SetShortTemper(out + 0x7C, 1); break;
-        case 35: Traits_SetSlowStarter(out + 0x7C, 1); break;
-        case 36: Traits_SetStrongFinisher(out + 0x7C, 1); break;
-        case 37: Traits_SetPoorCloser(out + 0x7C, 1); break;
-        case 38: Traits_SetReflexes(out + 0x7C, 1); break;
+        case 0: Traits_SetPitcherConsistency(((Player *)out)->traits, 1); break;
+        case 1: Traits_SetPitcherConsistency(((Player *)out)->traits, -1); break;
+        case 2: Traits_SetVersusLeftyBatter(((Player *)out)->traits, 1); break;
+        case 3: Traits_SetVersusLeftyBatter(((Player *)out)->traits, -1); break;
+        case 4: Traits_SetPoorSetPosition(((Player *)out)->traits, 1); break;
+        case 5: Traits_SetBreakingSpin(((Player *)out)->traits, 1); break;
+        case 6: Traits_SetBreakingSpin(((Player *)out)->traits, -1); break;
+        case 7: Traits_SetFastballLife(((Player *)out)->traits, 1); break;
+        case 8: Traits_SetFastballLife(((Player *)out)->traits, -1); break;
+        case 9: Traits_SetPinchPitching(((Player *)out)->traits, 1); break;
+        case 10: Traits_SetPinchPitching(((Player *)out)->traits, -1); break;
+        case 11: Traits_SetAfterHit(((Player *)out)->traits, 1); break;
+        case 12: Traits_SetAfterHit(((Player *)out)->traits, -1); break;
+        case 13: Traits_SetRecovery(((Player *)out)->traits, 1); break;
+        case 14: Traits_SetRecovery(((Player *)out)->traits, -1); break;
+        case 15: Traits_SetHeavyBall(((Player *)out)->traits, 1); break;
+        case 16: Traits_SetHeavyBall(((Player *)out)->traits, -1); break;
+        case 17: Traits_SetSafePitch(((Player *)out)->traits, 1); break;
+        case 18: Traits_SetSafePitch(((Player *)out)->traits, -1); break;
+        case 19: Traits_SetLuck(((Player *)out)->traits, 1); break;
+        case 20: Traits_SetLuck(((Player *)out)->traits, -1); break;
+        case 21: Traits_SetQuickRelease(((Player *)out)->traits, 1); break;
+        case 22: Traits_SetQuickRelease(((Player *)out)->traits, -1); break;
+        case 23: Traits_SetGyroball(((Player *)out)->traits, 1); break;
+        case 24: Traits_SetNaturalCut(((Player *)out)->traits, 1); break;
+        case 25: Traits_SetPickoff(((Player *)out)->traits, 1); break;
+        case 26: Traits_SetSameDelivery(((Player *)out)->traits, 1); break;
+        case 27: Traits_SetLowPitch(((Player *)out)->traits, 1); break;
+        case 28: Traits_SetDrK(((Player *)out)->traits, 1); break;
+        case 29: Traits_SetWild(((Player *)out)->traits, 1); break;
+        case 30: Traits_SetCareless(((Player *)out)->traits, 1); break;
+        case 31: Traits_SetPokerFace(((Player *)out)->traits, 1); break;
+        case 32: Traits_SetIntimidatingPitcher(((Player *)out)->traits, 1); break;
+        case 33: Traits_SetBattler(((Player *)out)->traits, 1); break;
+        case 34: Traits_SetShortTemper(((Player *)out)->traits, 1); break;
+        case 35: Traits_SetSlowStarter(((Player *)out)->traits, 1); break;
+        case 36: Traits_SetStrongFinisher(((Player *)out)->traits, 1); break;
+        case 37: Traits_SetPoorCloser(((Player *)out)->traits, 1); break;
+        case 38: Traits_SetReflexes(((Player *)out)->traits, 1); break;
         }
         switch (DD6A8_Pick(data, length, firstB, stepB, 52)) {
-        case 0: Traits_SetConsistency(out + 0x7C, 1); break;
-        case 1: Traits_SetConsistency(out + 0x7C, -1); break;
-        case 2: out[0x78] = 4; break;
-        case 3: out[0x78] = 3; break;
-        case 4: out[0x78] = 1; break;
-        case 5: out[0x78] = 0; break;
-        case 6: out[0x79] = 4; break;
-        case 7: out[0x79] = 3; break;
-        case 8: out[0x79] = 1; break;
-        case 9: out[0x79] = 0; break;
-        case 10: Traits_SetStealing(out + 0x7C, 1); break;
-        case 11: Traits_SetStealing(out + 0x7C, -1); break;
-        case 12: Traits_SetBaseRunning(out + 0x7C, 1); break;
-        case 13: Traits_SetBaseRunning(out + 0x7C, -1); break;
-        case 14: Traits_SetThrowing(out + 0x7C, 1); break;
-        case 15: Traits_SetThrowing(out + 0x7C, -1); break;
-        case 16: Traits_SetHotHitter(out + 0x7C, 1); break;
-        case 17: Traits_SetBackToBack(out + 0x7C, 1); break;
-        case 18: Traits_SetToughOut(out + 0x7C, 1); break;
-        case 19: Traits_SetGoldGlover(out + 0x7C, 1); break;
-        case 20: Traits_SetRallyHitter(out + 0x7C, 1); break;
-        case 21: Traits_SetOppositeField(out + 0x7C, 1); break;
-        case 22: Traits_SetSprayHitter(out + 0x7C, 1); break;
-        case 23: Traits_SetWalkOff(out + 0x7C, 1); break;
-        case 24: Traits_SetWalkOff(out + 0x7C, 2); break;
-        case 25: Traits_SetHitForAvg(out + 0x7C, 1); break;
-        case 26: Traits_SetPowerHitter(out + 0x7C, 1); break;
-        case 27: Traits_SetBunt(out + 0x7C, 1); break;
-        case 28: Traits_SetBunt(out + 0x7C, 2); break;
-        case 29: Traits_SetBasesLoaded(out + 0x7C, 1); break;
-        case 30: Traits_SetBasesLoaded(out + 0x7C, 2); break;
-        case 31: Traits_SetPinchHitterRole(out + 0x7C, 1); break;
-        case 32: Traits_SetTwoStrikeWeakness(out + 0x7C, 1); break;
-        case 33: Traits_SetFirstPitch(out + 0x7C, 1); break;
-        case 34: Traits_SetBarehand(out + 0x7C, 1); break;
-        case 35: Traits_SetPullHitter(out + 0x7C, 1); break;
-        case 36: Traits_SetTackle(out + 0x7C, 1); break;
-        case 37: Traits_SetHeadfirstSlide(out + 0x7C, 2); break;
-        case 38: Traits_SetOwnManner(out + 0x7C, 1); break;
-        case 39: Traits_SetBlocker(out + 0x7C, 1); break;
-        case 40: Traits_SetIntimidatingHitter(out + 0x7C, 1); break;
-        case 41: Traits_SetTeamMorale(out + 0x7C, 1); break;
-        case 42: Traits_SetTeamMorale(out + 0x7C, -1); break;
-        case 43: Traits_SetMoodMaker(out + 0x7C, 1); break;
-        case 44: Traits_SetErrorProne(out + 0x7C, 1); break;
-        case 45: Traits_SetBuntTactic(out + 0x7C, 1); break;
-        case 46: Traits_SetBuntTactic(out + 0x7C, -1); break;
-        case 47: Traits_SetTableSetter(out + 0x7C, 1); break;
-        case 48: Traits_SetBreakup(out + 0x7C, 1); break;
-        case 49: Traits_SetLaserBeam(out + 0x7C, 1); break;
-        case 50: Traits_SetSpiderCatch(out + 0x7C, 1); break;
-        case 51: Traits_SetPivotMan(out + 0x7C, 1); break;
+        case 0: Traits_SetConsistency(((Player *)out)->traits, 1); break;
+        case 1: Traits_SetConsistency(((Player *)out)->traits, -1); break;
+        case 2: ((Player *)out)->versusLefty = 4; break;
+        case 3: ((Player *)out)->versusLefty = 3; break;
+        case 4: ((Player *)out)->versusLefty = 1; break;
+        case 5: ((Player *)out)->versusLefty = 0; break;
+        case 6: ((Player *)out)->clutch = 4; break;
+        case 7: ((Player *)out)->clutch = 3; break;
+        case 8: ((Player *)out)->clutch = 1; break;
+        case 9: ((Player *)out)->clutch = 0; break;
+        case 10: Traits_SetStealing(((Player *)out)->traits, 1); break;
+        case 11: Traits_SetStealing(((Player *)out)->traits, -1); break;
+        case 12: Traits_SetBaseRunning(((Player *)out)->traits, 1); break;
+        case 13: Traits_SetBaseRunning(((Player *)out)->traits, -1); break;
+        case 14: Traits_SetThrowing(((Player *)out)->traits, 1); break;
+        case 15: Traits_SetThrowing(((Player *)out)->traits, -1); break;
+        case 16: Traits_SetHotHitter(((Player *)out)->traits, 1); break;
+        case 17: Traits_SetBackToBack(((Player *)out)->traits, 1); break;
+        case 18: Traits_SetToughOut(((Player *)out)->traits, 1); break;
+        case 19: Traits_SetGoldGlover(((Player *)out)->traits, 1); break;
+        case 20: Traits_SetRallyHitter(((Player *)out)->traits, 1); break;
+        case 21: Traits_SetOppositeField(((Player *)out)->traits, 1); break;
+        case 22: Traits_SetSprayHitter(((Player *)out)->traits, 1); break;
+        case 23: Traits_SetWalkOff(((Player *)out)->traits, 1); break;
+        case 24: Traits_SetWalkOff(((Player *)out)->traits, 2); break;
+        case 25: Traits_SetHitForAvg(((Player *)out)->traits, 1); break;
+        case 26: Traits_SetPowerHitter(((Player *)out)->traits, 1); break;
+        case 27: Traits_SetBunt(((Player *)out)->traits, 1); break;
+        case 28: Traits_SetBunt(((Player *)out)->traits, 2); break;
+        case 29: Traits_SetBasesLoaded(((Player *)out)->traits, 1); break;
+        case 30: Traits_SetBasesLoaded(((Player *)out)->traits, 2); break;
+        case 31: Traits_SetPinchHitterRole(((Player *)out)->traits, 1); break;
+        case 32: Traits_SetTwoStrikeWeakness(((Player *)out)->traits, 1); break;
+        case 33: Traits_SetFirstPitch(((Player *)out)->traits, 1); break;
+        case 34: Traits_SetBarehand(((Player *)out)->traits, 1); break;
+        case 35: Traits_SetPullHitter(((Player *)out)->traits, 1); break;
+        case 36: Traits_SetTackle(((Player *)out)->traits, 1); break;
+        case 37: Traits_SetHeadfirstSlide(((Player *)out)->traits, 2); break;
+        case 38: Traits_SetOwnManner(((Player *)out)->traits, 1); break;
+        case 39: Traits_SetBlocker(((Player *)out)->traits, 1); break;
+        case 40: Traits_SetIntimidatingHitter(((Player *)out)->traits, 1); break;
+        case 41: Traits_SetTeamMorale(((Player *)out)->traits, 1); break;
+        case 42: Traits_SetTeamMorale(((Player *)out)->traits, -1); break;
+        case 43: Traits_SetMoodMaker(((Player *)out)->traits, 1); break;
+        case 44: Traits_SetErrorProne(((Player *)out)->traits, 1); break;
+        case 45: Traits_SetBuntTactic(((Player *)out)->traits, 1); break;
+        case 46: Traits_SetBuntTactic(((Player *)out)->traits, -1); break;
+        case 47: Traits_SetTableSetter(((Player *)out)->traits, 1); break;
+        case 48: Traits_SetBreakup(((Player *)out)->traits, 1); break;
+        case 49: Traits_SetLaserBeam(((Player *)out)->traits, 1); break;
+        case 50: Traits_SetSpiderCatch(((Player *)out)->traits, 1); break;
+        case 51: Traits_SetPivotMan(((Player *)out)->traits, 1); break;
         }
         firstA += 2;
         stepA += 7;
@@ -529,50 +535,6 @@ extern void *lbl_1_data_16080[];
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 
-typedef struct PointsScreen {
-    /* 0000 */ u8 pad0[0x1A0];
-    /* 01A0 */ f32 unk1A0;
-    /* 01A4 */ f32 unk1A4;
-    /* 01A8 */ u8 pad1A8[0x2790];
-    /* 2938 */ s32 unk2938;
-    /* 293C */ u8 pad293C[0x8];
-    /* 2944 */ s32 unk2944;
-    /* 2948 */ u8 pad2948[0x4];
-    /* 294C */ s16 unk294C;
-    /* 294E */ u8 pad294E[0xA];
-    /* 2958 */ s32 unk2958;
-    /* 295C */ u8 pad295C[0x4];
-    /* 2960 */ s16 unk2960;
-    /* 2962 */ u8 pad2962[0xA];
-    /* 296C */ s32 unk296C;
-    /* 2970 */ u8 pad2970[0x4];
-    /* 2974 */ s16 unk2974;
-    /* 2976 */ u8 pad2976[0xA];
-    /* 2980 */ s32 unk2980;
-    /* 2984 */ u8 pad2984[0x4];
-    /* 2988 */ s16 unk2988;
-    /* 298A */ u8 pad298A[0xA];
-    /* 2994 */ s32 unk2994;
-    /* 2998 */ u8 pad2998[0x4];
-    /* 299C */ s16 unk299C;
-    /* 299E */ u8 pad299E[0xA];
-    /* 29A8 */ s32 unk29A8;
-    /* 29AC */ u8 pad29AC[0x4];
-    /* 29B0 */ s16 unk29B0;
-    /* 29B2 */ u8 pad29B2[0x2];
-    /* 29B4 */ s32 unk29B4;
-    /* 29B8 */ s32 unk29B8;
-    /* 29BC */ u8 pad29BC[0x14];
-    /* 29D0 */ u8 obj29D0[0xF0];
-    /* 2AC0 */ u8 obj2AC0[0x108];
-    /* 2BC8 */ u8 obj2BC8[0xCA8];
-    /* 3870 */ s16 unk3870;
-    /* 3872 */ u8 pad3872[0xE];
-    /* 3880 */ u8 obj3880[0xF0];
-    /* 3970 */ u8 obj3970[0x100];
-    /* 3A70 */ u8 obj3A70[0x100];
-    /* 3B70 */ u8 obj3B70[0x4];
-} PointsScreen;
 /* Puts away the screen of the points. */
 extern "C" void *PointsScreen_Destroy(u8 *arg0, s32 arg1) {
     struct Obj {
@@ -629,13 +591,13 @@ extern "C" void *PointsScreen_Destroy(u8 *arg0, s32 arg1) {
             delete self->unk2BC4;
             self->unk2BC4 = 0;
         }
-        Pane_Destroy(((PointsScreen *)arg0)->obj3B70, -1);
-        Picture_Destroy(((PointsScreen *)arg0)->obj3A70, -1);
-        Picture_Destroy(((PointsScreen *)arg0)->obj3970, -1);
-        Pane_Destroy(((PointsScreen *)arg0)->obj3880, -1);
-        SlideGroup_Destroy(((PointsScreen *)arg0)->obj2BC8, -1);
-        Picture_Destroy(((PointsScreen *)arg0)->obj2AC0, -1);
-        Pane_Destroy(((PointsScreen *)arg0)->obj29D0, -1);
+        Pane_Destroy(&((PointsScreen *)arg0)->pane3B70, -1);
+        Picture_Destroy(&((PointsScreen *)arg0)->picture3A70, -1);
+        Picture_Destroy(&((PointsScreen *)arg0)->picture3970, -1);
+        Pane_Destroy(&((PointsScreen *)arg0)->pane3880, -1);
+        SlideGroup_Destroy(&((PointsScreen *)arg0)->slides, -1);
+        Picture_Destroy(&((PointsScreen *)arg0)->picture2AC0, -1);
+        Pane_Destroy(&((PointsScreen *)arg0)->pane29D0, -1);
         MenuScreen_Destroy(self, 0);
         if (arg1 > 0) {
             Memory_Delete(self);
@@ -885,7 +847,7 @@ void Shop_AddPoints(u8 *arg0, s32 arg1) {
 }
 
 s32 Shop_GetPoints(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x170);
+    return ((Shop *)arg0)->points;
 }
 
 /* Sets how many points there are, 999,900 at most. */
@@ -894,7 +856,7 @@ void Shop_SetPoints(u8 *arg0, s32 arg1) {
     if (arg1 <= v) {
         v = arg1;
     }
-    *(s32 *)(arg0 + 0x170) = v;
+    ((Shop *)arg0)->points = v;
 }
 
 /* When the screen of the points is in, starts the digits one after another. */
@@ -1156,12 +1118,12 @@ f32 fn_1_E2BF0(u8 *arg0) {
 
 /* Moves a piece of paper sideways. */
 void PointsScreen_MovePaperX(u8 *arg0, f32 arg1) {
-    Quad_SetX(arg0, ((PointsScreen *)arg0)->unk1A0 + arg1);
+    Quad_SetX(arg0, *(f32 *)((u8 *)((PointsScreen *)arg0) + 0x1A0) + arg1);
 }
 
 /* Moves a piece of paper up or down. */
 void PointsScreen_MovePaperY(u8 *arg0, f32 arg1) {
-    Quad_SetY(arg0, ((PointsScreen *)arg0)->unk1A4 + arg1);
+    Quad_SetY(arg0, *(f32 *)((u8 *)((PointsScreen *)arg0) + 0x1A4) + arg1);
 }
 
 void *PointsScreen_Create(void *);
@@ -1297,7 +1259,7 @@ s32 Math_IntPower(s32 arg0, s32 arg1) {
 /* Works out the points won in an Exhibition match: 200 for each inning, more if you win. */
 s32 PointsScreen_CalcMatchPoints(void) {
     if (Match_IsExhibitionMode() != 0) {
-        u8 mode = gGameState[0xE];
+        u8 mode = ((GameState *)gGameState)->players;
         if (mode == 0) {
             u8 *p = ((u8 *)gMatch);
             if (p[0xEDB] > p[0x1777]) {
@@ -1320,16 +1282,16 @@ s32 PointsScreen_CalcMatchPoints(void) {
 #pragma fp_contract reset
 /* Leaves a request of files empty. */
 void File_InitRequest(s32 *arg0) {
-    *arg0 = 0;
+    ((File *)arg0)->hasRequest = 0;
 }
 
 /* Frees the files of a request, if there are any. */
 s32 *File_DestroyRequest(s32 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        s32 v = *arg0;
+        s32 v = ((File *)arg0)->hasRequest;
         if (v != 0) {
             FileLoader_ReleaseList(Engine_GetFiles(), v);
-            *arg0 = 0;
+            ((File *)arg0)->hasRequest = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1340,24 +1302,24 @@ extern void FileLoader_RequestList(void *, intptr_t);
 /* Asks for a list of files to be loaded and remembers which list it was. */
 void File_RequestList(s32 *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    *arg0 = arg1;
-    FileLoader_RequestList(Engine_GetFiles(), *arg0);
+    ((File *)arg0)->hasRequest = arg1;
+    FileLoader_RequestList(Engine_GetFiles(), ((File *)arg0)->hasRequest);
 }
 
 /* Frees the files of a request. */
 void File_ReleaseRequest(s32 *arg0) {
-    FileLoader_ReleaseList(Engine_GetFiles(), *arg0);
-    *arg0 = 0;
+    FileLoader_ReleaseList(Engine_GetFiles(), ((File *)arg0)->hasRequest);
+    ((File *)arg0)->hasRequest = 0;
 }
 
 /* Tells whether a request of files has been made. */
 s32 File_HasRequest(s32 *arg0) {
-    return *arg0 != 0;
+    return ((File *)arg0)->hasRequest != 0;
 }
 
 /* Tells whether the files of a request are in memory. */
 void File_IsRequestReady(s32 *arg0) {
-    FileLoader_AreLoaded(Engine_GetFiles(), (void *)*arg0);
+    FileLoader_AreLoaded(Engine_GetFiles(), (void *)((File *)arg0)->hasRequest);
 }
 
 /* an empty pool of buffers */
@@ -1409,7 +1371,7 @@ s32 FilePool_CreateMemory(E3564_Pool *arg0, s32 arg1, s32 arg2) {
 #pragma optimize_for_size reset
 
 s32 fn_1_E35F8(u8 *arg0) {
-    return *arg0;
+    return ((FilePool *)arg0)->unk0;
 }
 
 /* Frees the files and the memory of a store. */

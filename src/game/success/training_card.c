@@ -1,5 +1,9 @@
 /* TrainingCard. Code from 0x226668 to 0x2273C0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/success/success_state_data.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"
 #include "game/screen.h"
@@ -61,6 +65,26 @@ namespace qBA58 { extern "C" StateBA58 lbl_1_bss_BA58; }
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
 extern "C" void TrainingCard_Build(void *);
 
+/* 0x500 bytes */
+typedef struct TrainingCard {
+    /* 000 */ Pane pane;
+    /* 0DC */ void *surfBuilderDC;
+    /* 0E0 */ Picture picture;
+    /* 1D4 */ u8 pad1D4[0xC];
+    /* 1E0 */ void *unk1E0;
+    /* 1E4 */ void *surfBuilder1E4;
+    /* 1E8 */ u8 pad1E8[0x8];
+    /* 1F0 */ PictureCell pictures[3];
+    /* 4F0 */ s32 unk4F0;
+    /* 4F4 */ s32 unk4F4;
+    /* 4F8 */ u8 unk4F8;
+    /* 4F9 */ u8 unk4F9;
+    /* 4FA */ u8 unk4FA;
+    /* 4FB */ u8 unk4FB;
+    /* 4FC */ u8 unk4FC;
+    /* 4FD */ u8 unk4FD;
+} TrainingCard;
+
 extern "C" void *TrainingCard_New(void *arg0, u8 *arg1) {
     u8 *p;
     if (arg0 == 0) {
@@ -70,17 +94,17 @@ extern "C" void *TrainingCard_New(void *arg0, u8 *arg1) {
     if (p != 0) {
         Pane_Create(p);
         *(void **)p = ((u8 *)lbl_1_data_5FAF0);
-        Picture_Create(p + 0xE0);
-        __construct_array(p + 0x1F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
-        p[0x4F8] = arg1[0];
-        p[0x4F9] = arg1[1];
-        p[0x4FA] = arg1[2];
-        p[0x4FB] = arg1[3];
-        p[0x4FC] = arg1[4];
-        p[0x4FD] = arg1[5];
-        *(void **)(p + 0xDC) = 0;
-        *(void **)(p + 0x1E0) = 0;
-        *(void **)(p + 0x1E4) = 0;
+        Picture_Create(&((TrainingCard *)p)->picture);
+        __construct_array(((TrainingCard *)p)->pictures, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
+        ((TrainingCard *)p)->unk4F8 = arg1[0];
+        ((TrainingCard *)p)->unk4F9 = arg1[1];
+        ((TrainingCard *)p)->unk4FA = arg1[2];
+        ((TrainingCard *)p)->unk4FB = arg1[3];
+        ((TrainingCard *)p)->unk4FC = arg1[4];
+        ((TrainingCard *)p)->unk4FD = arg1[5];
+        ((TrainingCard *)p)->surfBuilderDC = 0;
+        ((TrainingCard *)p)->unk1E0 = 0;
+        ((TrainingCard *)p)->surfBuilder1E4 = 0;
     }
     if (p == 0) {
         return 0;
@@ -91,25 +115,12 @@ extern "C" void *TrainingCard_New(void *arg0, u8 *arg1) {
 }
 #pragma cplusplus reset
 
-typedef struct TrainingCard {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ void *unkDC;
-    /* 00E0 */ u8 objE0[0x100];
-    /* 01E0 */ void *unk1E0;
-    /* 01E4 */ void *unk1E4;
-    /* 01E8 */ u8 pad1E8[0x8];
-    /* 01F0 */ u8 obj1F0[0x100];
-    /* 02F0 */ u8 obj2F0[0x100];
-    /* 03F0 */ u8 obj3F0[0x100];
-    /* 04F0 */ s32 unk4F0;
-    /* 04F4 */ s32 unk4F4;
-} TrainingCard;
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
 extern "C" void *TrainingCard_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         u8 *p = (u8 *)arg0;
-        u8 *q = ((TrainingCard *)p)->obj1F0;
+        u8 *q = ((TrainingCard *)p)->pictures[0].size;
         s32 i;
         V228A_D *a;
         V228A_D *b;
@@ -119,24 +130,24 @@ extern "C" void *TrainingCard_Destroy(void *arg0, s32 arg1) {
             Screen_DetachNode(q);
             q += 0x100;
         }
-        Screen_DetachNode(((TrainingCard *)p)->objE0);
-        a = ((V228A_D *)((TrainingCard *)p)->unkDC);
+        Screen_DetachNode(&((TrainingCard *)p)->picture);
+        a = ((V228A_D *)((TrainingCard *)p)->surfBuilderDC);
         if (a != 0) {
             if (a != 0) a->vf08(1);
-            ((TrainingCard *)p)->unkDC = 0;
+            ((TrainingCard *)p)->surfBuilderDC = 0;
         }
-        b = ((V228A_D *)((TrainingCard *)p)->unk1E4);
+        b = ((V228A_D *)((TrainingCard *)p)->surfBuilder1E4);
         if (b != 0) {
             if (b != 0) b->vf08(1);
-            ((TrainingCard *)p)->unk1E4 = 0;
+            ((TrainingCard *)p)->surfBuilder1E4 = 0;
         }
         c = ((V228A_D *)((TrainingCard *)p)->unk1E0);
         if (c != 0) {
             if (c != 0) c->vf08(1);
             ((TrainingCard *)p)->unk1E0 = 0;
         }
-        __destroy_arr(p + 0x1F0, (void *)Picture_Destroy, 0x100, 3);
-        Picture_Destroy(p + 0xE0, -1);
+        __destroy_arr(p + OFFSET_OF(TrainingCard, pictures), (void *)Picture_Destroy, 0x100, 3);
+        Picture_Destroy(p + OFFSET_OF(TrainingCard, picture), -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -181,22 +192,22 @@ extern "C" void TrainingCard_Build(void *arg0) {
     a[1] = 0.0f;
     a[0] = 0.0f;
     a[3] = 1.0f;
-    Screen_AttachNode(((TrainingCard *)self)->objE0, self);
-    Pane_SetRoot(((TrainingCard *)self)->objE0, 0);
-    ((TrainingCard *)self)->unkDC = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup((void *)(*(s32 *)((u8 *)&((TrainingCard *)self)->unkDC)), trophyArchives[0], 0x40043E80);
-    Picture_SetData(((TrainingCard *)self)->objE0, SurfBuilder_Build(((TrainingCard *)self)->unkDC, 1));
+    Screen_AttachNode(&((TrainingCard *)self)->picture, self);
+    Pane_SetRoot(&((TrainingCard *)self)->picture, 0);
+    ((TrainingCard *)self)->surfBuilderDC = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup((void *)(*(s32 *)((u8 *)&((TrainingCard *)self)->surfBuilderDC)), trophyArchives[0], 0x40043E80);
+    Picture_SetData(&((TrainingCard *)self)->picture, SurfBuilder_Build(((TrainingCard *)self)->surfBuilderDC, 1));
     for (s32 i = 0; i < 3; i++) {
-        Screen_AttachNode(self + 0x1f0 + i * 0x100, self);
-        Pane_SetRoot(self + 0x1f0 + i * 0x100, 0);
+        Screen_AttachNode(&((TrainingCard *)self)->pictures[i], self);
+        Pane_SetRoot(&((TrainingCard *)self)->pictures[i], 0);
     }
-    Picture_Load(((TrainingCard *)self)->obj1F0, trophyArchives[0], trophyModels[self[0x4fb]]);
-    s32 look = lbl_1_bss_BA58[0x156] % 5;
-    Picture_Load(((TrainingCard *)self)->obj2F0, trophyArchives[1], capModels[look][self[0x4f9]][self[0x4fa]]);
-    if (self[0x4fb] != 0) {
-        Picture_SetPaletteOffset(((TrainingCard *)self)->obj2F0, 0x60);
+    Picture_Load(((TrainingCard *)self)->pictures[0].size, trophyArchives[0], trophyModels[((TrainingCard *)self)->unk4FB]);
+    s32 look = ((SuccessState *)lbl_1_bss_BA58)->unk146[16] % 5;
+    Picture_Load(((TrainingCard *)self)->pictures[1].size, trophyArchives[1], capModels[look][((TrainingCard *)self)->unk4F9][((TrainingCard *)self)->unk4FA]);
+    if (((TrainingCard *)self)->unk4FB != 0) {
+        Picture_SetPaletteOffset(((TrainingCard *)self)->pictures[1].size, 0x60);
     } else {
-        Picture_SetPaletteOffset(((TrainingCard *)self)->obj2F0, lbl_1_bss_BA58[0x56] << 4);
+        Picture_SetPaletteOffset(((TrainingCard *)self)->pictures[1].size, ((SuccessState *)lbl_1_bss_BA58)->player.player.skinColor << 4);
     }
     Layout_LoadPoint(b, (s32)trophyArchives[0], 0x40043CA0);
     Layout_LoadPoint(a, (s32)trophyArchives[0], (s32)trophyJoints[0]);
@@ -205,20 +216,20 @@ extern "C" void TrainingCard_Build(void *arg0) {
     pos[1] = diff[1];
     pos[2] = diff[2];
     pos[3] = diff[3];
-    ((TrainingCard *)self)->unk1E4 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup((void *)(*(s32 *)((u8 *)&((TrainingCard *)self)->unk1E4)), trophyArchives[0], trophyMotions[self[0x4fb]]);
-    Picture_SetData(((TrainingCard *)self)->obj3F0, SurfBuilder_Build(((TrainingCard *)self)->unk1E4, 1));
-    Pane_SetPos(((TrainingCard *)self)->obj3F0, pos);
-    if (self[0x4fb] != 0) {
+    ((TrainingCard *)self)->surfBuilder1E4 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup((void *)(*(s32 *)((u8 *)&((TrainingCard *)self)->surfBuilder1E4)), trophyArchives[0], trophyMotions[((TrainingCard *)self)->unk4FB]);
+    Picture_SetData(((TrainingCard *)self)->pictures[2].size, SurfBuilder_Build(((TrainingCard *)self)->surfBuilder1E4, 1));
+    Pane_SetPos(((TrainingCard *)self)->pictures[2].size, pos);
+    if (((TrainingCard *)self)->unk4FB != 0) {
         ((TrainingCard *)self)->unk4F4 = 1;
     } else {
         ((TrainingCard *)self)->unk4F4 = 0;
     }
     for (j = 0; j < 3; j++) {
-        ((Trophy3D *)(self + 0x1f0 + j * 0x100))->v10(0);
+        ((Trophy3D *)(self + OFFSET_OF(TrainingCard, pictures) + j * 0x100))->v10(0);
     }
     ((TrainingCard *)self)->unk4F0 = 0;
-    ((Trophy3D *)(((TrainingCard *)self)->objE0))->v10(1);
+    ((Trophy3D *)(&((TrainingCard *)self)->picture))->v10(1);
     ((TrainingCard *)self)->unk4F0 = 1;
 }
 #pragma cplusplus reset
@@ -226,7 +237,7 @@ extern "C" void TrainingCard_Build(void *arg0) {
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" void TrainingCard_SetBackVisible(void *arg0, s32 arg1) {
-    ((V228A_A *)(((TrainingCard *)arg0)->objE0))->vf10();
+    ((V228A_A *)(&((TrainingCard *)arg0)->picture))->vf10();
     if (arg1 != 0) {
         ((TrainingCard *)arg0)->unk4F0 = 1;
     } else {
@@ -237,7 +248,7 @@ extern "C" void TrainingCard_SetBackVisible(void *arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" void TrainingCard_SetFaceVisible(void *arg0, s32 arg1) {
-    u8 *p = ((TrainingCard *)arg0)->obj1F0;
+    u8 *p = ((TrainingCard *)arg0)->pictures[0].size;
     s32 i;
     for (i = 0; i < 3; i++) {
         ((V228A_B *)p)->vf10(arg1);
@@ -252,13 +263,13 @@ extern "C" void TrainingCard_SetFaceVisible(void *arg0, s32 arg1) {
 
 extern "C" void TrainingCard_TurnFaceDown(void *arg0) {
     s32 i;
-    u8 *p = ((TrainingCard *)arg0)->obj1F0;
+    u8 *p = ((TrainingCard *)arg0)->pictures[0].size;
     for (i = 0; i < 3; i++) {
         ((V228A_B *)p)->vf10(0);
         p += 0x100;
     }
     ((TrainingCard *)arg0)->unk4F0 = 0;
-    ((V228A_B *)(((TrainingCard *)arg0)->objE0))->vf10(1);
+    ((V228A_B *)(&((TrainingCard *)arg0)->picture))->vf10(1);
     ((TrainingCard *)arg0)->unk4F0 = 1;
 }
 
@@ -271,7 +282,7 @@ extern "C" void TrainingCard_ShowSuccess(u8 *arg0) {
     f32 b[4] __attribute__((aligned(16)));
     f32 pos[4] __attribute__((aligned(16)));
     s32 i;
-    ((V228A_B *)(((TrainingCard *)arg0)->objE0))->vf10(0);
+    ((V228A_B *)(&((TrainingCard *)arg0)->picture))->vf10(0);
     ((TrainingCard *)arg0)->unk4F0 = 0;
     pos[2] = 0.0f;
     pos[1] = 0.0f;
@@ -292,14 +303,14 @@ extern "C" void TrainingCard_ShowSuccess(u8 *arg0) {
     pos[1] = diff[1];
     pos[2] = diff[2];
     pos[3] = diff[3];
-    Picture_Load(((TrainingCard *)arg0)->obj1F0, trophyArchives[0], trophyModels[0]);
-    Picture_SetPaletteOffset(((TrainingCard *)arg0)->obj2F0, lbl_1_bss_BA58[0x56] << 4);
-    SurfBuilder_Clear(((TrainingCard *)arg0)->unk1E4);
-    SurfBuilder_AddGroup((void *)(*(s32 *)((u8 *)&((TrainingCard *)arg0)->unk1E4)), trophyArchives[0], trophyMotions[0]);
-    Picture_SetData(((TrainingCard *)arg0)->obj3F0, SurfBuilder_Build(((TrainingCard *)arg0)->unk1E4, 1));
-    Pane_SetPos(((TrainingCard *)arg0)->obj3F0, pos);
+    Picture_Load(((TrainingCard *)arg0)->pictures[0].size, trophyArchives[0], trophyModels[0]);
+    Picture_SetPaletteOffset(((TrainingCard *)arg0)->pictures[1].size, ((SuccessState *)lbl_1_bss_BA58)->player.player.skinColor << 4);
+    SurfBuilder_Clear(((TrainingCard *)arg0)->surfBuilder1E4);
+    SurfBuilder_AddGroup((void *)(*(s32 *)((u8 *)&((TrainingCard *)arg0)->surfBuilder1E4)), trophyArchives[0], trophyMotions[0]);
+    Picture_SetData(((TrainingCard *)arg0)->pictures[2].size, SurfBuilder_Build(((TrainingCard *)arg0)->surfBuilder1E4, 1));
+    Pane_SetPos(((TrainingCard *)arg0)->pictures[2].size, pos);
     for (i = 0; i < 3; i++) {
-        ((V228A_B *)(arg0 + 0x1F0 + i * 0x100))->vf10(1);
+        ((V228A_B *)(arg0 + OFFSET_OF(TrainingCard, pictures) + i * 0x100))->vf10(1);
     }
     ((TrainingCard *)arg0)->unk4F0 = 2;
     ((TrainingCard *)arg0)->unk4F4 = 0;
@@ -313,7 +324,7 @@ extern "C" void TrainingCard_ShowFailure(u8 *self) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     f32 pos[4] __attribute__((aligned(16)));
-    ((Trophy3D *)(((TrainingCard *)self)->objE0))->v10(0);
+    ((Trophy3D *)(&((TrainingCard *)self)->picture))->v10(0);
     ((TrainingCard *)self)->unk4F0 = 0;
     pos[2] = 0.0f;
     pos[1] = 0.0f;
@@ -334,14 +345,14 @@ extern "C" void TrainingCard_ShowFailure(u8 *self) {
     pos[1] = diff[1];
     pos[2] = diff[2];
     pos[3] = diff[3];
-    Picture_Load(((TrainingCard *)self)->obj1F0, trophyArchives[0], trophyModels[1]);
-    Picture_SetPaletteOffset(((TrainingCard *)self)->obj2F0, 0x60);
-    SurfBuilder_Clear(((TrainingCard *)self)->unk1E4);
-    SurfBuilder_AddGroup((void *)(*(s32 *)((u8 *)&((TrainingCard *)self)->unk1E4)), trophyArchives[0], trophyMotions[1]);
-    Picture_SetData(((TrainingCard *)self)->obj3F0, SurfBuilder_Build(((TrainingCard *)self)->unk1E4, 1));
-    Pane_SetPos(((TrainingCard *)self)->obj3F0, pos);
+    Picture_Load(((TrainingCard *)self)->pictures[0].size, trophyArchives[0], trophyModels[1]);
+    Picture_SetPaletteOffset(((TrainingCard *)self)->pictures[1].size, 0x60);
+    SurfBuilder_Clear(((TrainingCard *)self)->surfBuilder1E4);
+    SurfBuilder_AddGroup((void *)(*(s32 *)((u8 *)&((TrainingCard *)self)->surfBuilder1E4)), trophyArchives[0], trophyMotions[1]);
+    Picture_SetData(((TrainingCard *)self)->pictures[2].size, SurfBuilder_Build(((TrainingCard *)self)->surfBuilder1E4, 1));
+    Pane_SetPos(((TrainingCard *)self)->pictures[2].size, pos);
     for (s32 i = 0; i < 3; i++) {
-        ((Trophy3D *)(self + 0x1f0 + i * 0x100))->v10(1);
+        ((Trophy3D *)(self + OFFSET_OF(TrainingCard, pictures) + i * 0x100))->v10(1);
     }
     ((TrainingCard *)self)->unk4F0 = 2;
     ((TrainingCard *)self)->unk4F4 = 1;
@@ -358,7 +369,7 @@ extern "C" void TrainingCard_ShowFailure(u8 *self) {
 #pragma cplusplus reset
 
 s32 TrainingCard_IsShowingResult(u8 *arg0) {
-    if ((arg0[0x4FB] != 0 && ((TrainingCard *)arg0)->unk4F4 == 1) || (arg0[0x4FB] == 0 && ((TrainingCard *)arg0)->unk4F4 == 0)) {
+    if ((((TrainingCard *)arg0)->unk4FB != 0 && ((TrainingCard *)arg0)->unk4F4 == 1) || (((TrainingCard *)arg0)->unk4FB == 0 && ((TrainingCard *)arg0)->unk4F4 == 0)) {
         return 1;
     }
     return 0;
@@ -366,13 +377,13 @@ s32 TrainingCard_IsShowingResult(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void TrainingCard_ShowResult(void *arg0) {
     u8 *self = (u8 *)arg0;
-    if (self[0x4fb] != 0) {
+    if (((TrainingCard *)self)->unk4FB != 0) {
     {
         f32 pos[4] __attribute__((aligned(16)));
         f32 b[4] __attribute__((aligned(16)));
         f32 a[4] __attribute__((aligned(16)));
         f32 diff[4] __attribute__((aligned(16)));
-        ((Trophy3D *)(((TrainingCard *)self)->objE0))->v10(0);
+        ((Trophy3D *)(&((TrainingCard *)self)->picture))->v10(0);
         ((TrainingCard *)self)->unk4F0 = 0;
         pos[2] = 0.0f;
         pos[1] = 0.0f;
@@ -393,14 +404,14 @@ extern "C" void TrainingCard_ShowResult(void *arg0) {
         pos[1] = diff[1];
         pos[2] = diff[2];
         pos[3] = diff[3];
-        Picture_Load(((TrainingCard *)self)->obj1F0, trophyArchives[0], trophyModels[1]);
-        Picture_SetPaletteOffset(((TrainingCard *)self)->obj2F0, 0x60);
-        SurfBuilder_Clear(((TrainingCard *)self)->unk1E4);
-        SurfBuilder_AddGroup((void *)(*(s32 *)((u8 *)&((TrainingCard *)self)->unk1E4)), trophyArchives[0], trophyMotions[1]);
-        Picture_SetData(((TrainingCard *)self)->obj3F0, SurfBuilder_Build(((TrainingCard *)self)->unk1E4, 1));
-        Pane_SetPos(((TrainingCard *)self)->obj3F0, pos);
+        Picture_Load(((TrainingCard *)self)->pictures[0].size, trophyArchives[0], trophyModels[1]);
+        Picture_SetPaletteOffset(((TrainingCard *)self)->pictures[1].size, 0x60);
+        SurfBuilder_Clear(((TrainingCard *)self)->surfBuilder1E4);
+        SurfBuilder_AddGroup((void *)(*(s32 *)((u8 *)&((TrainingCard *)self)->surfBuilder1E4)), trophyArchives[0], trophyMotions[1]);
+        Picture_SetData(((TrainingCard *)self)->pictures[2].size, SurfBuilder_Build(((TrainingCard *)self)->surfBuilder1E4, 1));
+        Pane_SetPos(((TrainingCard *)self)->pictures[2].size, pos);
         for (s32 i = 0; i < 3; i++) {
-            ((Trophy3D *)(self + 0x1f0 + i * 0x100))->v10(1);
+            ((Trophy3D *)(self + OFFSET_OF(TrainingCard, pictures) + i * 0x100))->v10(1);
         }
         ((TrainingCard *)self)->unk4F0 = 2;
         ((TrainingCard *)self)->unk4F4 = 1;
@@ -411,7 +422,7 @@ extern "C" void TrainingCard_ShowResult(void *arg0) {
         f32 b[4] __attribute__((aligned(16)));
         f32 a[4] __attribute__((aligned(16)));
         f32 diff[4] __attribute__((aligned(16)));
-        ((Trophy3D *)(((TrainingCard *)self)->objE0))->v10(0);
+        ((Trophy3D *)(&((TrainingCard *)self)->picture))->v10(0);
         ((TrainingCard *)self)->unk4F0 = 0;
         pos[2] = 0.0f;
         pos[1] = 0.0f;
@@ -432,14 +443,14 @@ extern "C" void TrainingCard_ShowResult(void *arg0) {
         pos[1] = diff[1];
         pos[2] = diff[2];
         pos[3] = diff[3];
-        Picture_Load(((TrainingCard *)self)->obj1F0, trophyArchives[0], trophyModels[0]);
-        Picture_SetPaletteOffset(((TrainingCard *)self)->obj2F0, lbl_1_bss_BA58[0x56] << 4);
-        SurfBuilder_Clear(((TrainingCard *)self)->unk1E4);
-        SurfBuilder_AddGroup((void *)(*(s32 *)((u8 *)&((TrainingCard *)self)->unk1E4)), trophyArchives[0], trophyMotions[0]);
-        Picture_SetData(((TrainingCard *)self)->obj3F0, SurfBuilder_Build(((TrainingCard *)self)->unk1E4, 1));
-        Pane_SetPos(((TrainingCard *)self)->obj3F0, pos);
+        Picture_Load(((TrainingCard *)self)->pictures[0].size, trophyArchives[0], trophyModels[0]);
+        Picture_SetPaletteOffset(((TrainingCard *)self)->pictures[1].size, ((SuccessState *)lbl_1_bss_BA58)->player.player.skinColor << 4);
+        SurfBuilder_Clear(((TrainingCard *)self)->surfBuilder1E4);
+        SurfBuilder_AddGroup((void *)(*(s32 *)((u8 *)&((TrainingCard *)self)->surfBuilder1E4)), trophyArchives[0], trophyMotions[0]);
+        Picture_SetData(((TrainingCard *)self)->pictures[2].size, SurfBuilder_Build(((TrainingCard *)self)->surfBuilder1E4, 1));
+        Pane_SetPos(((TrainingCard *)self)->pictures[2].size, pos);
         for (s32 i = 0; i < 3; i++) {
-            ((Trophy3D *)(self + 0x1f0 + i * 0x100))->v10(1);
+            ((Trophy3D *)(self + OFFSET_OF(TrainingCard, pictures) + i * 0x100))->v10(1);
         }
         ((TrainingCard *)self)->unk4F0 = 2;
         ((TrainingCard *)self)->unk4F4 = 0;

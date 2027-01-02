@@ -1,5 +1,6 @@
 /* SeasonCheer and RenewalPlayerList. Code from 0x63D7F4 to 0x63E528 of ovl_main. */
 #include "common.h"
+#include "game/season/renewal_player_list_data.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -97,7 +98,7 @@ extern void fn_1_63D8C0(void);
 extern void *lbl_1_data_156960[];
 
 typedef struct SeasonCheer {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ u8 *vtable;
     /* 0004 */ s32 unk4;
     /* 0008 */ s32 unk8;
     /* 000C */ s32 unkC;
@@ -107,12 +108,15 @@ typedef struct SeasonCheer {
     /* 003C */ u32 unk3C;
     /* 0040 */ u8 *unk40;
     /* 0044 */ u32 unk44;
+    /* 0048 */ u8 unk48;
+    /* 0049 */ u8 unk49;
+    /* 004A */ u8 unk4A;
 } SeasonCheer;
 #pragma inline_depth(8)
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 void *SeasonCheer_Create(u8 *p) {
-    *(u8 **)p = ((u8 *)lbl_1_data_156960);
+    ((SeasonCheer *)p)->vtable = ((u8 *)lbl_1_data_156960);
     ((SeasonCheer *)p)->unk4 = -1;
     ((SeasonCheer *)p)->unk8 = 0x8D;
     ((SeasonCheer *)p)->unkC = 0x8D;
@@ -120,9 +124,9 @@ void *SeasonCheer_Create(u8 *p) {
     ((SeasonCheer *)p)->unk3C = 0;
     *(u32 *)((u8 *)&((SeasonCheer *)p)->unk40) = 0;
     ((SeasonCheer *)p)->unk44 = 0;
-    p[0x48] = 0;
-    p[0x49] = 0;
-    p[0x4A] = 0;
+    ((SeasonCheer *)p)->unk48 = 0;
+    ((SeasonCheer *)p)->unk49 = 0;
+    ((SeasonCheer *)p)->unk4A = 0;
     memset(((SeasonCheer *)p)->obj28, 0, 0xD);
     memset(((SeasonCheer *)p)->obj10, 0, 0x18);
     return p;
@@ -172,21 +176,21 @@ extern "C" void SeasonCheer_Free(void) {
 #pragma cplusplus reset
 
 void SeasonCheer_SetUserBatting(u8 *p, u32 a, u32 b) {
-    p[0x49] = p[0x48];
-    *(u32 *)((u8 *)&((SeasonCheer *)p)->unk40) = *(u32 *)(gMatch + 0x19EF0);
-    ((SeasonCheer *)p)->unk44 = *(u32 *)(gMatch + 0x19EF4);
+    ((SeasonCheer *)p)->unk49 = ((SeasonCheer *)p)->unk48;
+    *(u32 *)((u8 *)&((SeasonCheer *)p)->unk40) = *(u32 *)&((MatchState *)gMatch)->teams[0];
+    ((SeasonCheer *)p)->unk44 = *(u32 *)&((MatchState *)gMatch)->teams[1];
     ((SeasonCheer *)p)->unk38 = a;
     ((SeasonCheer *)p)->unk3C = b;
-    p[0x48] = 1;
+    ((SeasonCheer *)p)->unk48 = 1;
 }
 
 void SeasonCheer_SetUserPitching(u8 *p, u32 a, u32 b) {
-    p[0x49] = p[0x48];
-    *(u32 *)((u8 *)&((SeasonCheer *)p)->unk40) = *(u32 *)(gMatch + 0x19EF4);
-    ((SeasonCheer *)p)->unk44 = *(u32 *)(gMatch + 0x19EF0);
+    ((SeasonCheer *)p)->unk49 = ((SeasonCheer *)p)->unk48;
+    *(u32 *)((u8 *)&((SeasonCheer *)p)->unk40) = *(u32 *)&((MatchState *)gMatch)->teams[1];
+    ((SeasonCheer *)p)->unk44 = *(u32 *)&((MatchState *)gMatch)->teams[0];
     ((SeasonCheer *)p)->unk38 = b;
     ((SeasonCheer *)p)->unk3C = a;
-    p[0x48] = 0;
+    ((SeasonCheer *)p)->unk48 = 0;
 }
 
 void SeasonCheer_CountPlateAppearance(u8 *arg0) {
@@ -251,7 +255,7 @@ s32 SeasonCheer_Pick(u8 *self, u32 a, u32 b) {
         return result;
     }
     ((SeasonCheer *)self)->unk4 = ((MatchState *)gMatch)->unk1E;
-    self[0x4A] = 0;
+    ((SeasonCheer *)self)->unk4A = 0;
     if (((MatchState *)gMatch)->unk3 == 0) {
         if (((MatchState *)gMatch)->bottom == 0) {
             SeasonCheer_SetUserBatting(self, a, b);
@@ -266,7 +270,7 @@ s32 SeasonCheer_Pick(u8 *self, u32 a, u32 b) {
         }
     }
     if (((MatchState *)gMatch)->bottom == 0 && ((MatchState *)gMatch)->inning == 1) {
-        n = self[0x48];
+        n = ((SeasonCheer *)self)->unk48;
         if ((n == 1 && *(u16 *)(*(u8 **)(*(u8 **)((u8 *)&((SeasonCheer *)self)->unk3C) + 0x14) + 4) == 0) ||
             (n == 0 && *(u16 *)(*(u8 **)(*(u8 **)((u8 *)&((SeasonCheer *)self)->unk38) + 0x14) + 4) == 0)) {
             r = Finance_GetBalanceTier();
@@ -279,7 +283,7 @@ s32 SeasonCheer_Pick(u8 *self, u32 a, u32 b) {
         }
     }
     if (((SeasonCheer *)self)->unk4 > 0) {
-        if (self[0x48] != 0) {
+        if (((SeasonCheer *)self)->unk48 != 0) {
             if (SeasonCheer_IsRunMultipleOf((s32 *)self, 1, 1)) {
                 SeasonCheer_Try(self, 9, &result);
             }
@@ -304,16 +308,16 @@ s32 SeasonCheer_Pick(u8 *self, u32 a, u32 b) {
             }
         }
     }
-    if (((MatchState *)gMatch)->inning == 6 && self[0x48] == 0 && *(u16 *)(*(u8 **)(*(u8 **)((u8 *)&((SeasonCheer *)self)->unk38) + 0x14) + 4) == 0 &&
+    if (((MatchState *)gMatch)->inning == 6 && ((SeasonCheer *)self)->unk48 == 0 && *(u16 *)(*(u8 **)(*(u8 **)((u8 *)&((SeasonCheer *)self)->unk38) + 0x14) + 4) == 0 &&
         (((SeasonCheer *)self)->unk40)[0x803] == 0) {
         SeasonCheer_Try(self, 0xA, &result);
     }
     if (((MatchState *)gMatch)->inning == 9) {
-        if (self[0x48] != 0 && (u32)(((SeasonCheer *)self)->unk40)[0x803] < (u32)(*(u8 **)((u8 *)&((SeasonCheer *)self)->unk44))[0x803]) {
+        if (((SeasonCheer *)self)->unk48 != 0 && (u32)(((SeasonCheer *)self)->unk40)[0x803] < (u32)(*(u8 **)((u8 *)&((SeasonCheer *)self)->unk44))[0x803]) {
             if ((*(u8 **)((u8 *)&((SeasonCheer *)self)->unk44))[0x803] - (((SeasonCheer *)self)->unk40)[0x803] <= 3) {
                 SeasonCheer_Try(self, 0xB, &result);
             }
-        } else if (self[0x48] == 0 && (u32)(((SeasonCheer *)self)->unk40)[0x803] > (u32)(*(u8 **)((u8 *)&((SeasonCheer *)self)->unk44))[0x803] && ((MatchState *)gMatch)->outs == 2) {
+        } else if (((SeasonCheer *)self)->unk48 == 0 && (u32)(((SeasonCheer *)self)->unk40)[0x803] > (u32)(*(u8 **)((u8 *)&((SeasonCheer *)self)->unk44))[0x803] && ((MatchState *)gMatch)->outs == 2) {
             SeasonCheer_Try(self, 0xC, &result);
         }
     }
@@ -455,17 +459,17 @@ extern "C" void *RenewalPlayerList_New(void *arg0, void *arg1) {
 void *RenewalPlayerList_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     TabbedRowList_Create(arg0);
-    *(void **)p = lbl_1_data_156980;
-    *(s32 *)(p + 0xE14) = 0;
-    *(s32 *)(p + 0xEC8) = 0;
-    *(s32 *)(p + 0x1034) = 0;
-    *(s32 *)(p + 0x1038) = 0;
-    memset(p + 0xF94, 0, 0x28);
-    memset(p + 0xECC, 0, 0x28);
-    memset(p + 0xEF4, 0, 0xA0);
-    memset(p + 0xFE4, 0, 0x28);
-    memset(p + 0xFBC, 0, 0x28);
-    memset(p + 0x100C, 0, 0x28);
+    ((RenewalPlayerList *)p)->vtable = lbl_1_data_156980;
+    ((RenewalPlayerList *)p)->unkE14 = 0;
+    *(s32 *)&((RenewalPlayerList *)p)->unkEC8 = 0;
+    *(s32 *)&((RenewalPlayerList *)p)->unk1034 = 0;
+    ((RenewalPlayerList *)p)->unk1038 = 0;
+    memset(((RenewalPlayerList *)p)->objF94, 0, 0x28);
+    memset(((RenewalPlayerList *)p)->objECC, 0, 0x28);
+    memset(((RenewalPlayerList *)p)->objEF4, 0, 0xA0);
+    memset(((RenewalPlayerList *)p)->objFE4, 0, 0x28);
+    memset(((RenewalPlayerList *)p)->objFBC, 0, 0x28);
+    memset(((RenewalPlayerList *)p)->obj100C, 0, 0x28);
     return arg0;
 }
 
@@ -487,50 +491,50 @@ extern "C" void *RenewalPlayerList_Destroy(void *self, s32 flag) {
     s32 i2;
     u8 *part;
     if (self != 0) {
-        *(void **)self = lbl_1_data_156980;
+        ((RenewalPlayerList *)self)->vtable = lbl_1_data_156980;
         for (i1 = 0, off1 = 0, none1 = 0; i1 < 40; i1++, off1 += 4) {
-            part = (u8 *)self + off1;
+            part = (u8 *)&((RenewalPlayerList *)self)->vtable + off1;
             if (*(V63E328 **)(part + 0xEF4) != 0) {
                 delete *(V63E328 **)(part + 0xEF4);
-                part = (u8 *)self + off1;
+                part = (u8 *)&((RenewalPlayerList *)self)->vtable + off1;
                 *(V63E328 **)(part + 0xEF4) = none1;
             }
         }
         for (i2 = 0, off2 = 0, none2 = 0; i2 < 10; i2++, off2 += 4) {
-            part = (u8 *)self + off2;
+            part = (u8 *)&((RenewalPlayerList *)self)->vtable + off2;
             if (*(V63E328 **)(part + 0xF94) != 0) {
                 delete *(V63E328 **)(part + 0xF94);
-                part = (u8 *)self + off2;
+                part = (u8 *)&((RenewalPlayerList *)self)->vtable + off2;
                 *(V63E328 **)(part + 0xF94) = none2;
             }
             if (*(V63E328 **)(part + 0x100C) != 0) {
                 delete *(V63E328 **)(part + 0x100C);
-                part = (u8 *)self + off2;
+                part = (u8 *)&((RenewalPlayerList *)self)->vtable + off2;
                 *(V63E328 **)(part + 0x100C) = none2;
             }
             if (*(V63E328 **)(part + 0xECC) != 0) {
                 delete *(V63E328 **)(part + 0xECC);
-                part = (u8 *)self + off2;
+                part = (u8 *)&((RenewalPlayerList *)self)->vtable + off2;
                 *(V63E328 **)(part + 0xECC) = none2;
             }
             if (*(V63E328 **)(part + 0xFBC) != 0) {
                 delete *(V63E328 **)(part + 0xFBC);
-                part = (u8 *)self + off2;
+                part = (u8 *)&((RenewalPlayerList *)self)->vtable + off2;
                 *(V63E328 **)(part + 0xFBC) = none2;
             }
             if (*(V63E328 **)(part + 0xFE4) != 0) {
                 delete *(V63E328 **)(part + 0xFE4);
-                part = (u8 *)self + off2;
+                part = (u8 *)&((RenewalPlayerList *)self)->vtable + off2;
                 *(V63E328 **)(part + 0xFE4) = none2;
             }
         }
-        if (*(V63E328 **)((u8 *)self + 0xEC8) != 0) {
-            delete *(V63E328 **)((u8 *)self + 0xEC8);
-            *(V63E328 **)((u8 *)self + 0xEC8) = 0;
+        if (((V63E328 *)((RenewalPlayerList *)self)->unkEC8) != 0) {
+            delete *(V63E328 **)&((RenewalPlayerList *)self)->unkEC8;
+            ((V63E328 *)((RenewalPlayerList *)self)->unkEC8) = 0;
         }
-        if (*(V63E328 **)((u8 *)self + 0x1034) != 0) {
-            delete *(V63E328 **)((u8 *)self + 0x1034);
-            *(V63E328 **)((u8 *)self + 0x1034) = 0;
+        if (((V63E328 *)((RenewalPlayerList *)self)->unk1034) != 0) {
+            delete *(V63E328 **)&((RenewalPlayerList *)self)->unk1034;
+            ((V63E328 *)((RenewalPlayerList *)self)->unk1034) = 0;
         }
         TabbedRowList_Destroy(self, 0);
         if (flag > 0) Memory_Delete(self);

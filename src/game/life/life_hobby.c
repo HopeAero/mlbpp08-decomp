@@ -1216,6 +1216,12 @@ s32 LifeHobby_PlayChess(s32 arg0) {
     return ret;
 }
 
+typedef struct LifeHobby {
+    /* 00 */ u8 unk0;
+    /* 01 */ u8 pad1[0x1];
+    /* 02 */ u8 unk2;
+} LifeHobby;
+
 #pragma use_lmw_stmw on
 /* Goes for a drive: the car changes the mood, costs money and may break down for good. */
 s32 LifeHobby_DriveCar(u8 *arg0, s32 arg1) {
@@ -1229,7 +1235,7 @@ s32 LifeHobby_DriveCar(u8 *arg0, s32 arg1) {
     extern void Life_RemoveCar(s32);
     extern void Life_AddEnergy(s32);
     s32 result = 0;
-    u8 id = arg0[0];
+    u8 id = ((LifeHobby *)arg0)->unk0;
     s8 first = LifeCar_GetMoodGain(id);
     s8 second = LifeCar_GetSecondMoodGain(id);
     u8 cost = LifeCar_GetTripCost(id);
@@ -1242,11 +1248,11 @@ s32 LifeHobby_DriveCar(u8 *arg0, s32 arg1) {
         Life_AddSecondMood(second);
     }
     Life_AddMoney(-cost);
-    if (++arg0[2] >= 0xFF) {
+    if (++((LifeHobby *)arg0)->unk2 >= 0xFF) {
         result = 1;
     } else {
         u32 rate = LifeCar_GetBreakRate(id);
-        u32 limit = arg0[2] * rate;
+        u32 limit = ((LifeHobby *)arg0)->unk2 * rate;
         if (Random_GetBelow(10000) < limit) {
             result = 1;
         }

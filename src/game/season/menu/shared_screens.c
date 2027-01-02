@@ -1,5 +1,7 @@
 /* PlayoffSkipMenu, TalkScreen and IntList. Code from 0x5D9DF4 to 0x5DE4B4 of ovl_main. */
 #include "common.h"
+#include "game/roster/block_list.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -60,7 +62,8 @@
 
 /* Day Event Screen: 0x2BC0 bytes. */
 typedef struct DayEventScreen {
-    u8 pad0[0x2BA4];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2BA0];
     /* 2BA4 */ void *unk2BA4;
     /* 2BA8 */ void *unk2BA8;
     /* 2BAC */ s32 unk2BAC;
@@ -917,7 +920,8 @@ s32 AllStarTeamMenu_HasExtraText(void) { return 0; }
 #pragma dont_inline on
 
 typedef struct AllStarVoteMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0x4];
     /* 2B9C */ u8 obj2B9C[0x4];
     /* 2BA0 */ u8 obj2BA0[0x4];
@@ -926,7 +930,7 @@ typedef struct AllStarVoteMenu {
 } AllStarVoteMenu;
 Unk8003E330* AllStarVoteMenu_Create(Unk8003E330* arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_150CD0);
+    ((AllStarVoteMenu *)arg0)->vtable = ((u8 *)lbl_1_data_150CD0);
     WindowHolder_Init(((AllStarVoteMenu *)arg0)->obj2B98, 0);
     AllStarHeaderHolder_Init((int *)(((AllStarVoteMenu *)arg0)->obj2B9C), 0);
     TeamPanelHolder_Init((int *)(((AllStarVoteMenu *)arg0)->obj2BA0), 0);
@@ -1210,7 +1214,7 @@ extern "C" void AllStarVoteMenu_ShowSelectedLeague(u8 *arg0) {
     AllStarHeader_ShowLeague(AllStarHeaderHolder_Get(((AllStarVoteMenu *)arg0)->obj2B9C), sel);
     p = (int *)(((AllStarVoteMenu *)arg0)->obj2BA4);
     for (i = 0; i < 2; i++) {
-        if (i == PageArrows_GetIndex(HelpArrowsHolder_Get(arg0 + 0x2BAC))) {
+        if (i == PageArrows_GetIndex(HelpArrowsHolder_Get(arg0 + OFFSET_OF(AllStarVoteMenu, obj2BAC)))) {
             ((CObj53EA30 *)AllStarPanelHolder_Get(&p[i]))->vf10(1);
         } else {
             ((CObj53EA30 *)AllStarPanelHolder_Get(&p[i]))->vf10(0);
@@ -1832,7 +1836,7 @@ void *DayEventScreen_Create(u8 *arg0) {
     extern ScreenCallback lbl_1_data_151050[];
     extern void *lbl_1_data_151028[];
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_151050);
+    ((DayEventScreen *)arg0)->vtable = ((u8 *)lbl_1_data_151050);
     *(Words3 *)(arg0 + 0x2B98) = (*(Words3 *)lbl_1_data_151028);
     *(s32 *)((u8 *)&((DayEventScreen *)arg0)->unk2BA4) = 0;
     *(s32 *)((u8 *)&((DayEventScreen *)arg0)->unk2BA8) = 0x12;
@@ -2203,14 +2207,15 @@ extern "C" void DayGamesMenu_ShowAcceptHelp(Obj5DBC58 *arg0, int arg1) {
 #pragma cplusplus reset
 
 typedef struct CalendarBaseMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ void *unk2B98;
     /* 2B9C */ void *unk2B9C;
     /* 2BA0 */ void *unk2BA0;
 } CalendarBaseMenu;
 void *CalendarBaseMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_151254);
+    ((CalendarBaseMenu *)arg0)->vtable = ((u8 *)lbl_1_data_151254);
     *(s32 *)((u8 *)&((CalendarBaseMenu *)arg0)->unk2B98) = 0;
     *(s32 *)((u8 *)&((CalendarBaseMenu *)arg0)->unk2B9C) = 0;
     return arg0;
@@ -2307,7 +2312,7 @@ void CalendarBaseMenu_FillDayGames(void *arg0) {
 
 #pragma cplusplus on
 extern "C" __declspec(noinline) void CalendarBaseMenu_ShowGamesPicture(void *arg0, s32 arg1) {
-    (*(VObj5DC190 **)((u8 *)arg0 + 0x2BA0))->vf10();
+    (((VObj5DC190 *)((CalendarBaseMenu *)arg0)->unk2BA0))->vf10();
 }
 #pragma cplusplus reset
 
@@ -2507,7 +2512,7 @@ void *BracketMenu_Create(void *arg0) {
 
 #pragma dont_inline on
 void *IntList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_151558);
+    ((IntList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_151558);
     IntList_Init(arg0);
     return arg0;
 }
@@ -2615,7 +2620,7 @@ void *IntList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    IntList_InitBlock((char *)arg0 + 0x10);
+    IntList_InitBlock(((IntList *)arg0)->obj10);
     return arg0;
 }
 
@@ -2623,11 +2628,11 @@ int IntList_Clear(void *);
 void *IntList_DestroyBlock(void *, s32);
 void *IntList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_151564);
+        ((IntList *)arg0)->vtable = ((u8 *)lbl_1_data_151564);
         IntList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        IntList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((IntList *)arg0)->unk18) + 4) = 0;
+        *(int *)&((IntList *)arg0)->unk18 = 0;
+        IntList_DestroyBlock(((IntList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -2637,14 +2642,14 @@ void *IntList_Free(void *arg0, int arg1) {
 #pragma dont_inline on
 extern "C" int IntList_Clear(void *arg0) {
     Cls5C9A74 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Cls5C9A74 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((IntList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)&((IntList *)arg0)->unk18 = 0;
+    p = ((Cls5C9A74 *)((IntList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((IntList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((IntList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((IntList *)arg0)->unk18 = ((IntList *)arg0)->obj10;
+    ((IntList *)arg0)->unk14 = ((IntList *)arg0)->obj10;
     ((IntList *)arg0)->unk4 = 0;
     ((IntList *)arg0)->unk8 = 1;
     ((IntList *)arg0)->unkC = 0;
@@ -2666,11 +2671,11 @@ void *IntList_InitBlock(void *arg0) {
 extern "C" void *IntList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Cls5C9B70 *p;
-        *(void **)arg0 = ((u32 *)lbl_1_data_151570);
-        p = *(Cls5C9B70 **)((char *)arg0 + 4);
+        ((IntList *)arg0)->vtable = ((u32 *)lbl_1_data_151570);
+        p = ((Cls5C9B70 *)((IntList *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(Cls5C9B70 **)((char *)arg0 + 4) = 0;
+            *(Cls5C9B70 * *)&((IntList *)arg0)->unk4 = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -2766,7 +2771,8 @@ extern "C" void *BracketMenu_GetBracket(void *arg0) {
 int fn_1_5DCFB4(void) { return 1; }
 
 typedef struct PlayoffSkipMenu {
-    /* 0000 */ u8 pad0[0x2CC4];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2CC0];
     /* 2CC4 */ void *unk2CC4;
     /* 2CC8 */ s32 unk2CC8;
     /* 2CCC */ u8 pad2CCC[0xC];
@@ -2788,7 +2794,7 @@ extern void *lbl_1_data_1516B4[];
 void *PlayoffSkipMenu_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     BracketMenu_Create(arg0);
-    *(void **)p = ((u32 *)lbl_1_data_15181C);
+    ((PlayoffSkipMenu *)p)->vtable = ((u32 *)lbl_1_data_15181C);
     *(s32 *)((u8 *)&((PlayoffSkipMenu *)p)->unk2CC4) = 0;
     ((PlayoffSkipMenu *)p)->unk2CC8 = 0;
     *(Unk5DD540_vec *)(p + 0x2CCC) = (*(Unk5DD540_vec *)lbl_1_data_1516B4);
@@ -3261,9 +3267,13 @@ void IntList_End(void *arg0, void *arg1) {
     IntListIter_Set(arg0, IntList_GetSize(arg1), (s32)arg1);
 }
 
+typedef struct IntListIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} IntListIter;
 void IntListIter_Set(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((IntListIter *)arg0)->unk0 = arg1;
+    ((IntListIter *)arg0)->unk4 = arg2;
 }
 
 s32 *IntListIter_Get(void **arg0) {
@@ -3379,20 +3389,20 @@ s32 *IntList_GetAt(void *, u32);
 s32 *IntList_GetAt(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(IntList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 int IntList_GetCount(int* arg0) { return arg0[1]; }
 
 #pragma cplusplus on
 extern "C" int IntList_DropLastBlock(void *arg0) {
-    DCF0Obj *node = M2C_FIELD(arg0, DCF0Obj **, 0x18);
-    if ((void *)node == (char *)arg0 + 0x10) {
+    DCF0Obj *node = ((DCF0Obj *)((IntList *)arg0)->unk18);
+    if ((void *)node == ((IntList *)arg0)->obj10) {
         return 0;
     }
     node->prev->next = node->next;

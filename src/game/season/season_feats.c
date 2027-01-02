@@ -1,5 +1,13 @@
 /* Player, SeasonStats and SeasonFeats. Code from 0x5A3FF4 to 0x5A6148 of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/season/player_pool_data.h"
+#include "game/league/season_feats_data.h"
+#include "game/league/feat_entry_data.h"
+#include "game/roster/block_list.h"
+#include "game/roster/offset_of.h"
+#include "game/edit/id_list_data.h"
+#include "game/roster/player_stats.h"
 #include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/types.h"
@@ -56,8 +64,8 @@ void EarnedPoints_Add(s32 arg0) {
 void SeasonFeats_StoreMatch(void) {
     if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) {
         SeasonFeats_UpdateLeaders();
-        SeasonFeats_StoreTeamMatch(gMatch + 0x6D8, gMatch + 0xF74);
-        SeasonFeats_StoreTeamMatch(gMatch + 0xF74, gMatch + 0x6D8);
+        SeasonFeats_StoreTeamMatch((u8 *)((MatchState *)gMatch)->teamData, (u8 *)&((MatchState *)gMatch)->teamData[1].team);
+        SeasonFeats_StoreTeamMatch((u8 *)&((MatchState *)gMatch)->teamData[1].team, (u8 *)((MatchState *)gMatch)->teamData);
     }
 }
 
@@ -250,29 +258,34 @@ unsigned int SeasonStats_GetOnBaseStreak(unsigned int* arg0);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-unsigned int Player_GetSeasonLongestHittingStreak(void) { return SeasonStats_GetLongestHittingStreak((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
+unsigned int Player_GetSeasonLongestHittingStreak(void) { return SeasonStats_GetLongestHittingStreak((unsigned int*)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->batting); }
 
-unsigned int SeasonStats_GetLongestHittingStreak(unsigned int* arg0) { return (arg0[13] >> 12) & 0x3FF; }
+unsigned int SeasonStats_GetLongestHittingStreak(unsigned int* arg0) { return ((SeasonBatting *)arg0)->longestHittingStreak; }
 
-unsigned int Player_GetSeasonOnBaseStreak(void) { return SeasonStats_GetOnBaseStreak((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
+unsigned int Player_GetSeasonOnBaseStreak(void) { return SeasonStats_GetOnBaseStreak((unsigned int*)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->batting); }
 
-unsigned int SeasonStats_GetOnBaseStreak(unsigned int* arg0) { return (arg0[13] >> 2) & 0x3FF; }
+unsigned int SeasonStats_GetOnBaseStreak(unsigned int* arg0) { return ((SeasonBatting *)arg0)->onBaseStreak; }
 
 unsigned int SeasonStats_GetLongestOnBaseStreak(unsigned int* arg0);
 unsigned int SeasonStats_GetLongestHitlessRun(unsigned int* arg0);
 
-unsigned int Player_GetSeasonLongestOnBaseStreak(void) { return SeasonStats_GetLongestOnBaseStreak((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
+unsigned int Player_GetSeasonLongestOnBaseStreak(void) { return SeasonStats_GetLongestOnBaseStreak((unsigned int*)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->batting); }
 
-unsigned int SeasonStats_GetLongestOnBaseStreak(unsigned int* arg0) { return arg0[14] >> 22; }
+unsigned int SeasonStats_GetLongestOnBaseStreak(unsigned int* arg0) { return ((SeasonBatting *)arg0)->longestOnBaseStreak; }
 
-unsigned int Player_GetSeasonLongestHitlessRun(void) { return SeasonStats_GetLongestHitlessRun((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
+unsigned int Player_GetSeasonLongestHitlessRun(void) { return SeasonStats_GetLongestHitlessRun((unsigned int*)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->batting); }
 
-unsigned int SeasonStats_GetLongestHitlessRun(unsigned int* arg0) { return (arg0[14] >> 2) & 0x3FF; }
+unsigned int SeasonStats_GetLongestHitlessRun(unsigned int* arg0) { return ((SeasonBatting *)arg0)->longestHitlessRun; }
 
+typedef struct StreakLeader {
+    /* 0000 */ u8 pad0[0x20];
+    /* 0020 */ u32 unk20;
+    /* 0024 */ u16 unk24;
+} StreakLeader;
 void *StreakLeader_Copy(u8 *arg0, u8 *arg1) {
     AwardEntry_CopyPlayerEntry(arg0, arg1);
-    *(u32 *)(arg0 + 0x20) = *(u32 *)(arg1 + 0x20);
-    *(u16 *)(arg0 + 0x24) = *(u16 *)(arg1 + 0x24);
+    ((StreakLeader *)arg0)->unk20 = *(u32 *)(arg1 + 0x20);
+    ((StreakLeader *)arg0)->unk24 = *(u16 *)(arg1 + 0x24);
     return arg0;
 }
 
@@ -365,18 +378,18 @@ unsigned int SeasonPitching_GetLongestOutRun(unsigned int* arg0);
 
 unsigned int Player_GetSeasonOutRun(void) { return SeasonPitching_GetOutRun(Player_GetSeasonStatsById()); }
 
-unsigned int SeasonPitching_GetOutRun(unsigned int* arg0) { return (arg0[11] >> 2) & 0x3FF; }
+unsigned int SeasonPitching_GetOutRun(unsigned int* arg0) { return ((SeasonPitching *)arg0)->outRun; }
 
 unsigned int Player_GetSeasonLongestOutRun(void) { return SeasonPitching_GetLongestOutRun(Player_GetSeasonStatsById()); }
 
-unsigned int SeasonPitching_GetLongestOutRun(unsigned int* arg0) { return arg0[12] >> 22; }
+unsigned int SeasonPitching_GetLongestOutRun(unsigned int* arg0) { return ((SeasonPitching *)arg0)->longestOutRun; }
 
 extern u32 SeasonPitching_GetSaveStreak(void*);
 
 void Player_GetSeasonSaveStreak(void) { SeasonPitching_GetSaveStreak(Player_GetSeasonStatsById()); }
 
 u32 SeasonPitching_GetSaveStreak(void *arg0) {
-    return *(u32 *)((u8 *)arg0 + 0x2C) >> 22;
+    return ((SeasonPitching *)arg0)->saveStreak;
 }
 
 extern u32 SeasonPitching_GetLongestSaveStreak(void*);
@@ -384,7 +397,7 @@ extern u32 SeasonPitching_GetLongestSaveStreak(void*);
 void Player_GetSeasonLongestSaveStreak(void) { SeasonPitching_GetLongestSaveStreak(Player_GetSeasonStatsById()); }
 
 u32 SeasonPitching_GetLongestSaveStreak(void *arg0) {
-    return (*(u32 *)((u8 *)arg0 + 0x2C) >> 12) & 0x3FF;
+    return ((SeasonPitching *)arg0)->longestSaveStreak;
 }
 
 extern u8 MatchTeam_GetSeasonTeam(u8 *);
@@ -411,7 +424,7 @@ void SeasonFeats_StoreTeamMatch(void *a0, void *a1) {
 
 void PlayerPool_Clear(u8 *arg0)
 {
-    fn_1_86644(arg0 + 0x18);
+    fn_1_86644(((PlayerPool *)arg0)->obj18);
 }
 
 extern int Player_IsUsed(void *);
@@ -671,63 +684,63 @@ void SeasonStats_AddHomeRunsInARow(unsigned int *arg0, int arg1);
 void SeasonStats_AddWinningHits(unsigned int *arg0, int arg1);
 #pragma use_lmw_stmw reset
 
-void Player_AddSeasonHomeRunsInARow(void *arg0, int arg1) { SeasonStats_AddHomeRunsInARow((unsigned int *)((char *)Player_GetSeasonStatsById() + 0x40), arg1); }
+void Player_AddSeasonHomeRunsInARow(void *arg0, int arg1) { SeasonStats_AddHomeRunsInARow((unsigned int *)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->batting, arg1); }
 
-void SeasonStats_AddHomeRunsInARow(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:7; unsigned int c:11; } *p = (void *)(arg0 + 10); p->b = Math_LimitTop(p->b + arg1, 99); }
+void SeasonStats_AddHomeRunsInARow(unsigned int *arg0, int arg1) { SeasonBatting *p = (SeasonBatting *)arg0; p->homeRunsInARow = Math_LimitTop(p->homeRunsInARow + arg1, 99); }
 
-void Player_AddSeasonWinningHits(void *arg0, int arg1) { SeasonStats_AddWinningHits((unsigned int *)((char *)Player_GetSeasonStatsById() + 0x40), arg1); }
+void Player_AddSeasonWinningHits(void *arg0, int arg1) { SeasonStats_AddWinningHits((unsigned int *)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->batting, arg1); }
 
-void SeasonStats_AddWinningHits(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:7; unsigned int c:15; } *p = (void *)(arg0 + 9); p->b = Math_LimitTop(p->b + arg1, 99); }
+void SeasonStats_AddWinningHits(unsigned int *arg0, int arg1) { SeasonBatting *p = (SeasonBatting *)arg0; p->winningHits = Math_LimitTop(p->winningHits + arg1, 99); }
 
 void SeasonStats_SetLastMatchHits(unsigned int *arg0, int arg1);
 void SeasonStats_SetLastMatchHomeRuns(unsigned int *arg0, int arg1);
 
-void Player_SetLastMatchHits(void *arg0, int arg1) { SeasonStats_SetLastMatchHits((unsigned int *)((char *)Player_GetSeasonStatsById() + 0x40), arg1); }
+void Player_SetLastMatchHits(void *arg0, int arg1) { SeasonStats_SetLastMatchHits((unsigned int *)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->batting, arg1); }
 
-void SeasonStats_SetLastMatchHits(unsigned int *arg0, int arg1) { struct { unsigned int a:21; unsigned int b:10; unsigned int c:1; } *p = (void *)(arg0 + 10); p->b = Math_LimitTop(arg1, 999); }
+void SeasonStats_SetLastMatchHits(unsigned int *arg0, int arg1) { SeasonBatting *p = (SeasonBatting *)arg0; p->lastMatchHits = Math_LimitTop(arg1, 999); }
 
-void Player_SetLastMatchHomeRuns(void *arg0, int arg1) { SeasonStats_SetLastMatchHomeRuns((unsigned int *)((char *)Player_GetSeasonStatsById() + 0x40), arg1); }
+void Player_SetLastMatchHomeRuns(void *arg0, int arg1) { SeasonStats_SetLastMatchHomeRuns((unsigned int *)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->batting, arg1); }
 
-void SeasonStats_SetLastMatchHomeRuns(unsigned int *arg0, int arg1) { struct { unsigned int b:10; unsigned int c:22; } *p = (void *)(arg0 + 11); p->b = Math_LimitTop(arg1, 999); }
+void SeasonStats_SetLastMatchHomeRuns(unsigned int *arg0, int arg1) { SeasonBatting *p = (SeasonBatting *)arg0; p->lastMatchHomeRuns = Math_LimitTop(arg1, 999); }
 
 void SeasonStats_SetLastMatchRunsBattedIn(unsigned int *arg0, int arg1);
 void SeasonStats_SetLastMatchTotalBases(unsigned int *arg0, int arg1);
 
-void Player_SetLastMatchRunsBattedIn(void *arg0, int arg1) { SeasonStats_SetLastMatchRunsBattedIn((unsigned int *)((char *)Player_GetSeasonStatsById() + 0x40), arg1); }
+void Player_SetLastMatchRunsBattedIn(void *arg0, int arg1) { SeasonStats_SetLastMatchRunsBattedIn((unsigned int *)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->batting, arg1); }
 
-void SeasonStats_SetLastMatchRunsBattedIn(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:12; } *p = (void *)(arg0 + 11); p->b = Math_LimitTop(arg1, 999); }
+void SeasonStats_SetLastMatchRunsBattedIn(unsigned int *arg0, int arg1) { SeasonBatting *p = (SeasonBatting *)arg0; p->lastMatchRunsBattedIn = Math_LimitTop(arg1, 999); }
 
-void Player_SetLastMatchTotalBases(void *arg0, int arg1) { SeasonStats_SetLastMatchTotalBases((unsigned int *)((char *)Player_GetSeasonStatsById() + 0x40), arg1); }
+void Player_SetLastMatchTotalBases(void *arg0, int arg1) { SeasonStats_SetLastMatchTotalBases((unsigned int *)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->batting, arg1); }
 
-void SeasonStats_SetLastMatchTotalBases(unsigned int *arg0, int arg1) { struct { unsigned int a:20; unsigned int b:10; unsigned int c:2; } *p = (void *)(arg0 + 11); p->b = Math_LimitTop(arg1, 999); }
+void SeasonStats_SetLastMatchTotalBases(unsigned int *arg0, int arg1) { SeasonBatting *p = (SeasonBatting *)arg0; p->lastMatchTotalBases = Math_LimitTop(arg1, 999); }
 
 void SeasonStats_SetLastMatchSteals(unsigned int *arg0, int arg1);
 void SeasonStats_SetLastMatchStrikeouts(unsigned int *arg0, int arg1);
 
-void Player_SetLastMatchSteals(void *arg0, int arg1) { SeasonStats_SetLastMatchSteals((unsigned int *)((char *)Player_GetSeasonStatsById() + 0x40), arg1); }
+void Player_SetLastMatchSteals(void *arg0, int arg1) { SeasonStats_SetLastMatchSteals((unsigned int *)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->batting, arg1); }
 
-void SeasonStats_SetLastMatchSteals(unsigned int *arg0, int arg1) { struct { unsigned int b:10; unsigned int c:22; } *p = (void *)(arg0 + 12); p->b = Math_LimitTop(arg1, 999); }
+void SeasonStats_SetLastMatchSteals(unsigned int *arg0, int arg1) { SeasonBatting *p = (SeasonBatting *)arg0; p->lastMatchSteals = Math_LimitTop(arg1, 999); }
 
-void Player_SetLastMatchStrikeouts(void *arg0, int arg1) { SeasonStats_SetLastMatchStrikeouts((unsigned int *)((char *)Player_GetSeasonStatsById() + 0x40), arg1); }
+void Player_SetLastMatchStrikeouts(void *arg0, int arg1) { SeasonStats_SetLastMatchStrikeouts((unsigned int *)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->batting, arg1); }
 
-void SeasonStats_SetLastMatchStrikeouts(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:12; } *p = (void *)(arg0 + 12); p->b = Math_LimitTop(arg1, 999); }
+void SeasonStats_SetLastMatchStrikeouts(unsigned int *arg0, int arg1) { SeasonBatting *p = (SeasonBatting *)arg0; p->lastMatchStrikeouts = Math_LimitTop(arg1, 999); }
 
 void SeasonStats_SetLastMatchDoublePlays(unsigned int *arg0, int arg1);
 
-void Player_SetLastMatchDoublePlays(void *arg0, int arg1) { SeasonStats_SetLastMatchDoublePlays((unsigned int *)((char *)Player_GetSeasonStatsById() + 0x40), arg1); }
+void Player_SetLastMatchDoublePlays(void *arg0, int arg1) { SeasonStats_SetLastMatchDoublePlays((unsigned int *)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->batting, arg1); }
 
-void SeasonStats_SetLastMatchDoublePlays(unsigned int *arg0, int arg1) { struct { unsigned int a:20; unsigned int b:10; unsigned int c:2; } *p = (void *)(arg0 + 12); p->b = Math_LimitTop(arg1, 999); }
+void SeasonStats_SetLastMatchDoublePlays(unsigned int *arg0, int arg1) { SeasonBatting *p = (SeasonBatting *)arg0; p->lastMatchDoublePlays = Math_LimitTop(arg1, 999); }
 
 unsigned int Player_SetLastMatchErrors(void *arg0, int arg1) {
     unsigned int SeasonFielding_SetLastMatchErrors(unsigned int* arg0, int arg1);
-    return SeasonFielding_SetLastMatchErrors((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x84), arg1);
+    return SeasonFielding_SetLastMatchErrors((unsigned int*)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->fielding, arg1);
 }
 
-unsigned int SeasonFielding_SetLastMatchErrors(unsigned int *arg0, int arg1) { struct { unsigned int a:17; unsigned int b:10; unsigned int c:5; } *p = (void *)(arg0 + 3); p->b = Math_LimitTop(arg1, 999); }
+unsigned int SeasonFielding_SetLastMatchErrors(unsigned int *arg0, int arg1) { SeasonFielding *p = (SeasonFielding *)arg0; p->lastMatchErrors = Math_LimitTop(arg1, 999); }
 
 int SeasonStats_HasBattingFeat(unsigned int *arg0, int arg1);
 
-void Player_HasBattingFeat(void *arg0, int arg1) { SeasonStats_HasBattingFeat((unsigned int *)((char *)Player_GetSeasonStatsById() + 0x40), arg1); }
+void Player_HasBattingFeat(void *arg0, int arg1) { SeasonStats_HasBattingFeat((unsigned int *)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->batting, arg1); }
 
 int SeasonStats_HasBattingFeat(unsigned int *arg0, int arg1) {
     return (*(u32 *)((u8 *)arg0 + 0x40) & (1 << arg1)) != 0;
@@ -736,7 +749,7 @@ int SeasonStats_HasBattingFeat(unsigned int *arg0, int arg1) {
 void SeasonStats_SetBattingFeat(void *arg0, s32 arg1, s32 arg2);
 
 void Player_SetBattingFeat(void *arg0, s32 arg1, s32 arg2) {
-    SeasonStats_SetBattingFeat((char *)Player_GetSeasonStatsById() + 0x40, arg1, arg2);
+    SeasonStats_SetBattingFeat((u8 *)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->batting, arg1, arg2);
 }
 
 void SeasonStats_SetBattingFeat(void *arg0, s32 arg1, s32 arg2) {
@@ -750,14 +763,14 @@ int fn_1_873A4(void *arg0);
 #pragma dont_inline on
 int PlayerPool_GetCount(u8 *arg0)
 {
-    return fn_1_873A4(arg0 + 0x18);
+    return fn_1_873A4(((PlayerPool *)arg0)->obj18);
 }
 
 u16 PlayerPool_GetPlayer(u8 *arg0, int arg1) {
     if (arg1 >= PlayerPool_GetCount(arg0)) {
         return 0;
     }
-    return *(u16 *)IdList_Get_5A56B0(arg0 + 0x18, arg1);
+    return *(u16 *)IdList_Get_5A56B0(((PlayerPool *)arg0)->obj18, arg1);
 }
 
 void *IdList_Get_5A60C0(void *arg0, int arg1);
@@ -768,8 +781,8 @@ void *IdList_Get_5A56B0(void *arg0, int arg1) {
 
 void *FeatEntry_Copy(u8 *arg0, u8 *arg1) {
     AwardEntry_CopyExtendedEntry_5A5700(arg0, arg1);
-    *(u32 *)(arg0 + 0x24) = *(u32 *)(arg1 + 0x24);
-    arg0[0x28] = arg1[0x28];
+    ((FeatEntry *)arg0)->unk24 = *(u32 *)(arg1 + 0x24);
+    ((FeatEntry *)arg0)->unk28 = arg1[0x28];
     return arg0;
 }
 
@@ -941,20 +954,20 @@ void FeatEntry_Set(u8 *arg0, u16 *arg1, u16 arg2, u32 arg3, u32 arg4) {
     memset(arg0, 0, 0x2C);
     id = *arg1;
     if (id != 0) {
-        arg0[0x28] = 1;
+        ((FeatEntry *)arg0)->unk28 = 1;
         SeasonPlayerRecord_LoadIdentity(arg0, id);
-        *(u16 *)(arg0 + 0x1C) = arg2;
+        ((FeatEntry *)arg0)->unk1C = arg2;
         if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-            *(u16 *)(arg0 + 0x1E) = id;
-            *(u32 *)(arg0 + 0x18) = arg3;
-            *(u32 *)(arg0 + 0x24) = arg4;
-            arg0[0x21] = Season_GetMonth(Season_GetCalendar());
-            arg0[0x22] = Season_GetDayOfMonth(Season_GetCalendar());
+            ((FeatEntry *)arg0)->unk1E = id;
+            ((FeatEntry *)arg0)->unk18 = arg3;
+            ((FeatEntry *)arg0)->unk24 = arg4;
+            ((FeatEntry *)arg0)->unk21 = Season_GetMonth(Season_GetCalendar());
+            ((FeatEntry *)arg0)->unk22 = Season_GetDayOfMonth(Season_GetCalendar());
         } else if (Match_IsLeagueMode() != 0) {
-            *(u16 *)(arg0 + 0x1E) = id;
-            *(u32 *)(arg0 + 0x18) = arg3;
-            *(u32 *)(arg0 + 0x24) = arg4;
-            arg0[0x22] = League_GetDay();
+            ((FeatEntry *)arg0)->unk1E = id;
+            ((FeatEntry *)arg0)->unk18 = arg3;
+            ((FeatEntry *)arg0)->unk24 = arg4;
+            ((FeatEntry *)arg0)->unk22 = League_GetDay();
         }
     }
 }
@@ -993,7 +1006,7 @@ int SeasonFeats_HitTwoHomersInInning(void *arg0, u32 arg1) {
     int count;
     int i;
     flag = (s32)Match_GetSide(0) != (s32)arg0;
-    info = *(u8 **)((u8 *)arg0 + arg1 * 0x2c + 0x10c);
+    info = *(u8 * *)(((SeasonFeats *)arg0)->obj10C + arg1 * 0x2c);
     prev = 0;
     count = 0;
     if (info[0xA] < 2) {
@@ -1030,12 +1043,12 @@ void *IdList_Get_5A60C0(void *arg0, int arg1) {
 void *IdList_Get_5A60C4(void *arg0, int arg1) {
     u32 n = (u32)arg1 >> 6;
     u32 off = (u32)arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(IdList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (void *)(node + off * 2 + 0xc);
+    return (void *)(node + off * 2 + OFFSET_OF(ListBlock, items));
 }
 
 u8 lbl_1_bss_1EC3C;

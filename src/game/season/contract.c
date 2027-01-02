@@ -1,5 +1,8 @@
 /* Contract, ContractRenewalTask and AskingSalary. Code from 0x5C6D04 to 0x5C94B0 of ovl_main. */
 #include "common.h"
+#include "game/season/asking_salary_data.h"
+#include "game/season/roster_check_data.h"
+#include "game/roster/player_stats.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -109,11 +112,16 @@ class Obj5C72F0 {
 public:
     virtual ~Obj5C72F0();
 };
+typedef struct ContractRenewalTask {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x168];
+    /* 016C */ u8 unk16C;
+} ContractRenewalTask;
 #pragma cplusplus reset
 #pragma dont_inline on
 void *ContractRenewalTask_Create(Obj5C7114 *arg0) {
     UpdateTask_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_150404);
+    ((ContractRenewalTask *)arg0)->vtable = ((u8 *)lbl_1_data_150404);
     arg0->vec38 = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_150398);
     TeamIdList_Create(arg0->list44);
     TeamIdListIter_Init(arg0->teamIter);
@@ -123,7 +131,7 @@ void *ContractRenewalTask_Create(Obj5C7114 *arg0) {
 
 void *RosterCheck_Destroy_5C6D74(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        TeamIdList_Destroy((u8 *)arg0 + 0x44, -1);
+        TeamIdList_Destroy(((RosterCheck *)arg0)->obj44, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -228,16 +236,16 @@ void ContractRenewalTask_Start(Obj5C7114 *arg0) {
 }
 
 u8 ContractRenewalTask_IsRunning(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x16C);
+    return ((ContractRenewalTask *)arg0)->unk16C;
 }
 
 void *AskingSalary_Create(void *arg0) {
     AskingSalaryBase_Init(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_1504B0);
-    M2C_FIELD(arg0, u16 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, u16 *, 0x10) = 0;
+    ((AskingSalary *)arg0)->vtable = ((u8 *)lbl_1_data_1504B0);
+    ((AskingSalary *)arg0)->unk4 = 0;
+    ((AskingSalary *)arg0)->unk8 = 0;
+    ((AskingSalary *)arg0)->unkC = 0;
+    ((AskingSalary *)arg0)->unk10 = 0;
     return arg0;
 }
 
@@ -720,14 +728,14 @@ s8 Contract_GradeFielding(void *arg0) {
 
 unsigned int fn_1_5C822C(unsigned int* arg0);
 unsigned int fn_1_5C822C(unsigned int* arg0) {
-    return (arg0[1] >> 12) & 0x3FF;
+    return ((SeasonFielding *)arg0)->putouts;
 }
 
 unsigned int fn_1_5C8238(unsigned int* arg0);
-unsigned int fn_1_5C8238(unsigned int* arg0) { return (arg0[1] >> 2) & 0x3FF; }
+unsigned int fn_1_5C8238(unsigned int* arg0) { return ((SeasonFielding *)arg0)->assists; }
 
 extern u32 fn_1_5C8244(void*);
-u32 fn_1_5C8244(void *arg0) { return (*(u32 *)arg0 >> 12) & 0x3FF; }
+u32 fn_1_5C8244(void *arg0) { return ((SeasonFielding *)arg0)->errors; }
 
 s8 fn_1_5C8250(void *arg0) {
     u32 Player_GetSeasonOps(void *);

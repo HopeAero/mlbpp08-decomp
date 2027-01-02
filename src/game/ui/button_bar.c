@@ -1,5 +1,6 @@
 /* ButtonBar. Code from 0x5EC88 to 0x5F5A0 of ovl_main. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -286,6 +287,33 @@ extern "C" void Pane_Draw(void *);
 #pragma scheduling on
 /* Gives the picture of one of the ready made helps, such as OK or BACK. */
 
+/* 0x510 bytes */
+typedef struct ButtonBar {
+    /* 000 */ Pane pane_;
+    /* 0DC */ u8 padDC[0x4];
+    /* 0E0 */ Pane pane;
+    /* 1BC */ u8 pad1BC[0x4];
+    /* 1C0 */ Picture picture1C0;
+    /* 2B4 */ u8 pad2B4[0xC];
+    /* 2C0 */ void *surfBuilder2C0;
+    /* 2C4 */ u8 pad2C4[0xC];
+    /* 2D0 */ Picture picture2D0;
+    /* 3C4 */ u8 pad3C4[0xC];
+    /* 3D0 */ void *surfBuilder3D0;
+    /* 3D4 */ u8 pad3D4[0xC];
+    /* 3E0 */ Picture picture3E0;
+    /* 4D4 */ u8 pad4D4[0xC];
+    /* 4E0 */ void *surfBuilder4E0;
+    /* 4E4 */ u8 unk4E4;
+    /* 4E5 */ u8 pad4E5[0xB];
+    /* 4F0 */ f32 unk4F0;
+    /* 4F4 */ f32 unk4F4;
+    /* 4F8 */ f32 unk4F8;
+    /* 4FC */ f32 unk4FC;
+    /* 500 */ f32 unk500;
+    /* 504 */ u8 pad504[0xC];
+} ButtonBar;
+
 extern void *lbl_1_data_658C[];
 extern "C" void ButtonBar_Build(void *, void *);
 /* Makes the help bar at the foot of a screen. */
@@ -294,66 +322,49 @@ extern "C" void *ButtonBar_New(void *arg0, void *arg1) {
     if (p != 0) {
         Pane_Create(p);
         *(void **)p = ((u8 *)lbl_1_data_658C);
-        Pane_Create((u8 *)p + 0xE0);
-        Picture_Create((u8 *)p + 0x1C0);
-        Picture_Create((u8 *)p + 0x2D0);
-        Picture_Create((u8 *)p + 0x3E0);
-        *(f32 *)((u8 *)p + 0x4F8) = 0.0f;
-        *(f32 *)((u8 *)p + 0x4F4) = 0.0f;
-        *(f32 *)((u8 *)p + 0x4F0) = 0.0f;
-        *(f32 *)((u8 *)p + 0x4FC) = 1.0f;
-        *(s32 *)((u8 *)p + 0x2C0) = 0;
-        *(s32 *)((u8 *)p + 0x3D0) = 0;
-        *(s32 *)((u8 *)p + 0x4E0) = 0;
-        *(f32 *)((u8 *)p + 0x500) = 0.0f;
-        *(u8 *)((u8 *)p + 0x4E4) = 0;
+        Pane_Create(&((ButtonBar *)p)->pane);
+        Picture_Create(&((ButtonBar *)p)->picture1C0);
+        Picture_Create(&((ButtonBar *)p)->picture2D0);
+        Picture_Create(&((ButtonBar *)p)->picture3E0);
+        ((ButtonBar *)p)->unk4F8 = 0.0f;
+        ((ButtonBar *)p)->unk4F4 = 0.0f;
+        ((ButtonBar *)p)->unk4F0 = 0.0f;
+        ((ButtonBar *)p)->unk4FC = 1.0f;
+        ((ButtonBar *)p)->surfBuilder2C0 = 0;
+        ((ButtonBar *)p)->surfBuilder3D0 = 0;
+        ((ButtonBar *)p)->surfBuilder4E0 = 0;
+        ((ButtonBar *)p)->unk500 = 0.0f;
+        ((ButtonBar *)p)->unk4E4 = 0;
     }
     Screen_AttachNode(p, arg0);
     ButtonBar_Build(p, arg1);
     return p;
 }
 
-typedef struct ButtonBar {
-    /* 0000 */ u8 pad0[0xE0];
-    /* 00E0 */ u8 objE0[0xE0];
-    /* 01C0 */ u8 obj1C0[0x100];
-    /* 02C0 */ void *unk2C0;
-    /* 02C4 */ u8 pad2C4[0xC];
-    /* 02D0 */ u8 obj2D0[0x100];
-    /* 03D0 */ void *unk3D0;
-    /* 03D4 */ u8 pad3D4[0xC];
-    /* 03E0 */ u8 obj3E0[0x100];
-    /* 04E0 */ void *unk4E0;
-    /* 04E4 */ u8 obj4E4[0xC];
-    /* 04F0 */ f32 unk4F0;
-    /* 04F4 */ f32 unk4F4;
-    /* 04F8 */ u8 pad4F8[0x8];
-    /* 0500 */ f32 unk500;
-} ButtonBar;
 /* Puts away the help bar. */
 extern "C" void *ButtonBar_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         u8 *p = (u8 *)arg0;
-        Obj59BB0 *a = ((Obj59BB0 *)((ButtonBar *)p)->unk2C0);
+        Obj59BB0 *a = ((Obj59BB0 *)((ButtonBar *)p)->surfBuilder2C0);
         *(void **)arg0 = ((u8 *)lbl_1_data_658C);
         if (a != 0) {
             delete a;
-            ((ButtonBar *)p)->unk2C0 = 0;
+            ((ButtonBar *)p)->surfBuilder2C0 = 0;
         }
-        Obj59BB0 *b = ((Obj59BB0 *)((ButtonBar *)p)->unk3D0);
+        Obj59BB0 *b = ((Obj59BB0 *)((ButtonBar *)p)->surfBuilder3D0);
         if (b != 0) {
             delete b;
-            ((ButtonBar *)p)->unk3D0 = 0;
+            ((ButtonBar *)p)->surfBuilder3D0 = 0;
         }
-        Obj59BB0 *c = ((Obj59BB0 *)((ButtonBar *)p)->unk4E0);
+        Obj59BB0 *c = ((Obj59BB0 *)((ButtonBar *)p)->surfBuilder4E0);
         if (c != 0) {
             delete c;
-            ((ButtonBar *)p)->unk4E0 = 0;
+            ((ButtonBar *)p)->surfBuilder4E0 = 0;
         }
-        Picture_Destroy(((ButtonBar *)p)->obj3E0, -1);
-        Picture_Destroy(((ButtonBar *)p)->obj2D0, -1);
-        Picture_Destroy(((ButtonBar *)p)->obj1C0, -1);
-        Pane_Destroy(((ButtonBar *)p)->objE0, -1);
+        Picture_Destroy(&((ButtonBar *)p)->picture3E0, -1);
+        Picture_Destroy(&((ButtonBar *)p)->picture2D0, -1);
+        Picture_Destroy(&((ButtonBar *)p)->picture1C0, -1);
+        Pane_Destroy(&((ButtonBar *)p)->pane, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -364,19 +375,19 @@ extern "C" void *ButtonBar_Destroy(void *arg0, s32 arg1) {
 extern "C" void ButtonBar_Build(void *arg0, void *arg1) {
     u8 *p = (u8 *)arg0;
     f32 a[4] __attribute__((aligned(16)));
-    Screen_AttachNode(((ButtonBar *)p)->objE0, p);
-    Pane_SetRoot(((ButtonBar *)p)->objE0, 0);
+    Screen_AttachNode(&((ButtonBar *)p)->pane, p);
+    Pane_SetRoot(&((ButtonBar *)p)->pane, 0);
     if (arg1 != 0) {
-        Screen_AttachNode(((ButtonBar *)p)->obj3E0, ((ButtonBar *)p)->objE0);
-        Pane_SetRoot(((ButtonBar *)p)->obj3E0, 0);
-        ((ButtonBar *)p)->unk4E0 = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(((ButtonBar *)p)->unk4E0, FILE_env_menu_common, 0x40079A38);
-        Picture_SetData(((ButtonBar *)p)->obj3E0, SurfBuilder_Build(((ButtonBar *)p)->unk4E0, 1));
+        Screen_AttachNode(&((ButtonBar *)p)->picture3E0, &((ButtonBar *)p)->pane);
+        Pane_SetRoot(&((ButtonBar *)p)->picture3E0, 0);
+        ((ButtonBar *)p)->surfBuilder4E0 = SurfBuilder_Create(0x40);
+        SurfBuilder_AddGroup(((ButtonBar *)p)->surfBuilder4E0, FILE_env_menu_common, 0x40079A38);
+        Picture_SetData(&((ButtonBar *)p)->picture3E0, SurfBuilder_Build(((ButtonBar *)p)->surfBuilder4E0, 1));
     }
-    Screen_AttachNode(((ButtonBar *)p)->obj1C0, ((ButtonBar *)p)->objE0);
-    Pane_SetRoot(((ButtonBar *)p)->obj1C0, 0);
-    Screen_AttachNode(((ButtonBar *)p)->obj2D0, ((ButtonBar *)p)->objE0);
-    Pane_SetRoot(((ButtonBar *)p)->obj2D0, 0);
+    Screen_AttachNode(&((ButtonBar *)p)->picture1C0, &((ButtonBar *)p)->pane);
+    Pane_SetRoot(&((ButtonBar *)p)->picture1C0, 0);
+    Screen_AttachNode(&((ButtonBar *)p)->picture2D0, &((ButtonBar *)p)->pane);
+    Pane_SetRoot(&((ButtonBar *)p)->picture2D0, 0);
     Layout_LoadPoint((u8 *)&((ButtonBar *)p)->unk4F0, FILE_env_menu_common, 0x40079884);
     a[2] = 0.0f;
     a[1] = 0.0f;
@@ -404,13 +415,13 @@ extern "C" void ButtonBar_AddImage(void *arg0, void *arg1) {
                 flag = 0;
             }
         }
-        if (flag && ((ButtonBar *)p)->unk3D0 == 0) {
-            ((ButtonBar *)p)->unk3D0 = SurfBuilder_Create(0x40);
+        if (flag && ((ButtonBar *)p)->surfBuilder3D0 == 0) {
+            ((ButtonBar *)p)->surfBuilder3D0 = SurfBuilder_Create(0x40);
         }
-        if (((ButtonBar *)p)->unk2C0 == 0) {
-            ((ButtonBar *)p)->unk2C0 = SurfBuilder_Create(0x40);
+        if (((ButtonBar *)p)->surfBuilder2C0 == 0) {
+            ((ButtonBar *)p)->surfBuilder2C0 = SurfBuilder_Create(0x40);
         }
-        SurfBuilder_AddSurfAt(((ButtonBar *)p)->unk2C0, arg1, (s16)((ButtonBar *)p)->unk4F0, (s16)((ButtonBar *)p)->unk4F4);
+        SurfBuilder_AddSurfAt(((ButtonBar *)p)->surfBuilder2C0, arg1, (s16)((ButtonBar *)p)->unk4F0, (s16)((ButtonBar *)p)->unk4F4);
         s16 *r = *(s16 **)((u8 *)arg1 + 0x18);
         ((ButtonBar *)p)->unk4F0 += r[4] - r[2];
     }
@@ -479,35 +490,35 @@ extern "C" void ButtonBar_AddItem(void *arg0, s32 arg1) {
 #pragma dont_inline reset
 /* Empties the help bar. */
 extern "C" void ButtonBar_Clear(u8 *arg0) {
-    if (((Obj59BB0 *)((ButtonBar *)arg0)->unk2C0) != 0) {
-        delete ((Obj59BB0 *)((ButtonBar *)arg0)->unk2C0);
-        *(Obj59BB0 **)((u8 *)&((ButtonBar *)arg0)->unk2C0) = 0;
+    if (((Obj59BB0 *)((ButtonBar *)arg0)->surfBuilder2C0) != 0) {
+        delete ((Obj59BB0 *)((ButtonBar *)arg0)->surfBuilder2C0);
+        *(Obj59BB0 **)((u8 *)&((ButtonBar *)arg0)->surfBuilder2C0) = 0;
     }
-    Picture_SetData(((ButtonBar *)arg0)->obj1C0, 0);
-    if (((Obj59BB0 *)((ButtonBar *)arg0)->unk3D0) != 0) {
-        delete ((Obj59BB0 *)((ButtonBar *)arg0)->unk3D0);
-        *(Obj59BB0 **)((u8 *)&((ButtonBar *)arg0)->unk3D0) = 0;
+    Picture_SetData(&((ButtonBar *)arg0)->picture1C0, 0);
+    if (((Obj59BB0 *)((ButtonBar *)arg0)->surfBuilder3D0) != 0) {
+        delete ((Obj59BB0 *)((ButtonBar *)arg0)->surfBuilder3D0);
+        *(Obj59BB0 **)((u8 *)&((ButtonBar *)arg0)->surfBuilder3D0) = 0;
     }
-    Picture_SetData(((ButtonBar *)arg0)->obj2D0, 0);
+    Picture_SetData(&((ButtonBar *)arg0)->picture2D0, 0);
     Layout_LoadPoint((u8 *)&((ButtonBar *)arg0)->unk4F0, FILE_env_menu_common, 0x40079884);
-    *(((ButtonBar *)arg0)->obj4E4) = 0;
+    *((&((ButtonBar *)arg0)->unk4E4)) = 0;
 }
 
 #pragma scheduling on
 /* Draws the help bar with the buttons added. */
 extern "C" void ButtonBar_Finish(u8 *arg0) {
-    if (*(((ButtonBar *)arg0)->obj4E4) == 0) {
-        if (((ButtonBar *)arg0)->unk2C0 != 0) {
-            Picture_SetData(((ButtonBar *)arg0)->obj1C0, SurfBuilder_Build(((ButtonBar *)arg0)->unk2C0, 1));
+    if (*((&((ButtonBar *)arg0)->unk4E4)) == 0) {
+        if (((ButtonBar *)arg0)->surfBuilder2C0 != 0) {
+            Picture_SetData(&((ButtonBar *)arg0)->picture1C0, SurfBuilder_Build(((ButtonBar *)arg0)->surfBuilder2C0, 1));
         } else {
-            ((L59A28_VObj *)(((ButtonBar *)arg0)->obj1C0))->vf10(0);
+            ((L59A28_VObj *)(&((ButtonBar *)arg0)->picture1C0))->vf10(0);
         }
-        if (((ButtonBar *)arg0)->unk3D0 != 0) {
-            Picture_SetData(((ButtonBar *)arg0)->obj2D0, SurfBuilder_Build(((ButtonBar *)arg0)->unk3D0, 1));
+        if (((ButtonBar *)arg0)->surfBuilder3D0 != 0) {
+            Picture_SetData(&((ButtonBar *)arg0)->picture2D0, SurfBuilder_Build(((ButtonBar *)arg0)->surfBuilder3D0, 1));
         } else {
-            ((L59A28_VObj *)(((ButtonBar *)arg0)->obj2D0))->vf10(0);
+            ((L59A28_VObj *)(&((ButtonBar *)arg0)->picture2D0))->vf10(0);
         }
-        *(((ButtonBar *)arg0)->obj4E4) = 1;
+        *((&((ButtonBar *)arg0)->unk4E4)) = 1;
     }
 }
 
@@ -519,7 +530,7 @@ extern "C" void ButtonBar_SetPos(u8 *arg0, f32 arg1, f32 arg2) {
     a[0] = 0.0f;
     a[3] = 1.0f;
     Layout_LoadPoint(a, FILE_env_menu_common, 0x40079884);
-    Pane_SetPosXY(((ButtonBar *)arg0)->objE0, arg1 - a[0], arg2 - a[1]);
+    Pane_SetPosXY(&((ButtonBar *)arg0)->pane, arg1 - a[0], arg2 - a[1]);
 }
 
 #pragma scheduling on

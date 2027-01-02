@@ -1,5 +1,8 @@
 /* Match, Practice and Rand. Code from 0x294F2C to 0x296E7C of ovl_main. */
 #include "common.h"
+#include "game/match/game_state.h"
+#include "game/quick_play/mini_match_state.h"
+#include "game/success/success_state_data.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -37,15 +40,15 @@ static inline void AllocWork_29509C(void) {
 }
 static inline void ClearWork_29509C(void) {
     memset(gMiniMatch, 0, 0x1C4);
-    memset(gMiniMatch + 0x1C4, 0, 4);
-    memset(gMiniMatch + 0x1C8, 0, 0x16);
-    memset(gMiniMatch + 0x1DE, 0, 1);
-    memset(gMiniMatch + 0x1DF, 0, 0x1A);
-    memset(gMiniMatch + 0x1FC, 0, 0x2C4);
-    memset(gMiniMatch + 0x4C0, 0, 0x3F0);
-    memset(gMiniMatch + 0x8B0, 0, 0x1C0);
-    memset(gMiniMatch + 0xA70, 0, 0x230);
-    memset(gMiniMatch + 0xCA0, 0, 2);
+    memset(&((MiniMatchState *)gMiniMatch)->unk1C4, 0, 4);
+    memset(((MiniMatchState *)gMiniMatch)->obj1C8, 0, 0x16);
+    memset(&((MiniMatchState *)gMiniMatch)->unk1DE, 0, 1);
+    memset(((MiniMatchState *)gMiniMatch)->obj1DF, 0, 0x1A);
+    memset(&((MiniMatchState *)gMiniMatch)->ballState, 0, 0x2C4);
+    memset(((MiniMatchState *)gMiniMatch)->man, 0, 0x3F0);
+    memset(((MiniMatchState *)gMiniMatch)->run, 0, 0x1C0);
+    memset(((MiniMatchState *)gMiniMatch)->marks, 0, 0x230);
+    memset(&((MiniMatchState *)gMiniMatch)->unkCA0, 0, 2);
 }
 #pragma pop
 extern void Vec_Add(void *, void *, void *);
@@ -684,7 +687,7 @@ u32 Bases_GetMask(void) {
 
 /* Tells whether it is an exhibition match or the demo. */
 s32 Match_IsExhibitionMode(void) {
-    u8 t = gGameState[0xD];
+    u8 t = ((GameState *)gGameState)->mode;
     s32 ret = 1;
     if (t != 0 && t != 0x80) {
         ret = 0;
@@ -694,46 +697,46 @@ s32 Match_IsExhibitionMode(void) {
 
 /* Tells whether the home run mode is being played. */
 s32 Match_IsHomeRunMode(void) {
-    return gGameState[0xD] == 8;
+    return ((GameState *)gGameState)->mode == 8;
 }
 
 /* Tells whether the game is in practice mode. */
 s32 Match_IsPracticeMode(void) {
-    return gGameState[0xD] == 3;
+    return ((GameState *)gGameState)->mode == 3;
 }
 
 /* Tells whether the game is in Season mode. */
 int Match_IsSeasonMode(void) {
-    return gGameState[0xD] == 1;
+    return ((GameState *)gGameState)->mode == 1;
 }
 
 /* Tells whether a League match is being played. */
 int Match_IsLeagueMode(void) {
-    return gGameState[0xD] == 2;
+    return ((GameState *)gGameState)->mode == 2;
 }
 
 /* Tells whether the game is in Arrange. */
 s32 Match_IsArrangeMode(void) {
-    return gGameState[0xD] == 5;
+    return ((GameState *)gGameState)->mode == 5;
 }
 
 extern u8 *gGameState;
 s32 Match_IsSuccessMode(void);
 /* Tells whether the game is in Success mode. */
 s32 Match_IsSuccessMode(void) {
-    return gGameState[0xD] == 4;
+    return ((GameState *)gGameState)->mode == 4;
 }
 
 s32 Match_IsLifeMode(void *);
 /* Tells whether the game is in MLB Life mode. */
 s32 Match_IsLifeMode(void *arg0) {
-    return gGameState[0xD] == 11;
+    return ((GameState *)gGameState)->mode == 11;
 }
 
 /* Tells whether it is fielding practice. */
 s32 Practice_IsFielding(void) {
     s32 ret = 0;
-    if (gGameState[0xD] == 3 && *(u16 *)(gGameState + 0x138) == 2) {
+    if (((GameState *)gGameState)->mode == 3 && ((GameState *)gGameState)->practiceKind == 2) {
         ret = 1;
     }
     return ret;
@@ -742,7 +745,7 @@ s32 Practice_IsFielding(void) {
 /* Tells whether it is baserunning practice. */
 s32 Practice_IsBaserunning(void) {
     s32 ret = 0;
-    if (gGameState[0xD] == 3 && *(u16 *)(gGameState + 0x138) == 3) {
+    if (((GameState *)gGameState)->mode == 3 && ((GameState *)gGameState)->practiceKind == 3) {
         ret = 1;
     }
     return ret;
@@ -751,7 +754,7 @@ s32 Practice_IsBaserunning(void) {
 /* Tells whether it is pitching practice. */
 s32 Practice_IsPitching(void) {
     s32 ret = 0;
-    if (gGameState[0xD] == 3 && *(u16 *)(gGameState + 0x138) == 1) {
+    if (((GameState *)gGameState)->mode == 3 && ((GameState *)gGameState)->practiceKind == 1) {
         ret = 1;
     }
     return ret;
@@ -760,7 +763,7 @@ s32 Practice_IsPitching(void) {
 /* Tells whether it is batting practice. */
 s32 Practice_IsBatting(void) {
     s32 ret = 0;
-    if (gGameState[0xD] == 3 && *(u16 *)(gGameState + 0x138) == 0) {
+    if (((GameState *)gGameState)->mode == 3 && ((GameState *)gGameState)->practiceKind == 0) {
         ret = 1;
     }
     return ret;
@@ -769,7 +772,7 @@ s32 Practice_IsBatting(void) {
 /* Tells whether it is the practice of whole at-bats in which you bat. */
 s32 Practice_IsFullBatting(void) {
     s32 ret = 0;
-    if (gGameState[0xD] == 3 && *(u16 *)(gGameState + 0x138) == 4) {
+    if (((GameState *)gGameState)->mode == 3 && ((GameState *)gGameState)->practiceKind == 4) {
         ret = 1;
     }
     return ret;
@@ -778,7 +781,7 @@ s32 Practice_IsFullBatting(void) {
 /* Tells whether it is the practice of whole at-bats in which you pitch. */
 s32 Practice_IsFullPitching(void) {
     s32 ret = 0;
-    if (gGameState[0xD] == 3 && *(u16 *)(gGameState + 0x138) == 5) {
+    if (((GameState *)gGameState)->mode == 3 && ((GameState *)gGameState)->practiceKind == 5) {
         ret = 1;
     }
     return ret;
@@ -788,7 +791,7 @@ s32 Practice_IsFullPitching(void) {
 /* Tells whether it is a normal match: not practice, Success or home runs. */
 s32 Match_IsRealMatch(void) {
     s32 ret = 0;
-    u8 v = gGameState[0xD];
+    u8 v = ((GameState *)gGameState)->mode;
     s32 ok = 0;
     if (v != 3 && v != 4) {
         ok = 1;
@@ -849,7 +852,7 @@ s32 Practice_IsBattingOrPitching(void) {
 /* Tells whether innings count: it is not practice or home runs. */
 s32 Match_HasInnings(void) {
     s32 ret = 0;
-    if (gGameState[0xD] != 3 && gGameState[0xD] != 8) {
+    if (((GameState *)gGameState)->mode != 3 && ((GameState *)gGameState)->mode != 8) {
         ret = 1;
     }
     return ret;
@@ -859,7 +862,7 @@ extern u8 lbl_1_bss_BA58[];
 /* Tells whether it is the special batting challenge of Success. */
 s32 SuccessMatch_IsChallenge(void) {
     s32 ret = 0;
-    if (gGameState[0xD] == 4 && lbl_1_bss_BA58[0x13E] == 2) {
+    if (((GameState *)gGameState)->mode == 4 && ((SuccessState *)lbl_1_bss_BA58)->matchKind == 2) {
         ret = 1;
     }
     return ret;
@@ -868,9 +871,9 @@ s32 SuccessMatch_IsChallenge(void) {
 /* Tells whether it is the batting or pitching practice of Success. */
 s32 SuccessMatch_IsTraining(void) {
     s32 ret = 0;
-    if (gGameState[0xD] == 4) {
+    if (((GameState *)gGameState)->mode == 4) {
         s32 ok = 1;
-        u8 v = lbl_1_bss_BA58[0x13E];
+        u8 v = ((SuccessState *)lbl_1_bss_BA58)->matchKind;
         if (v != 3 && v != 4) {
             ok = 0;
         }
@@ -884,7 +887,7 @@ s32 SuccessMatch_IsTraining(void) {
 /* Tells whether a practice or special match of Success is being played. */
 s32 SuccessMatch_IsSpecialNow(void) {
     s32 ret = 0;
-    if (gGameState[0xD] == 4 && SuccessMatch_IsSpecialKind() != 0) {
+    if (((GameState *)gGameState)->mode == 4 && SuccessMatch_IsSpecialKind() != 0) {
         ret = 1;
     }
     return ret;
@@ -893,7 +896,7 @@ s32 SuccessMatch_IsSpecialNow(void) {
 /* Tells whether a match or practice of Success is being played. */
 s32 SuccessMatch_IsAnyNow(void) {
     s32 ret = 0;
-    if (gGameState[0xD] == 4 && SuccessMatch_IsAnyKind() != 0) {
+    if (((GameState *)gGameState)->mode == 4 && SuccessMatch_IsAnyKind() != 0) {
         ret = 1;
     }
     return ret;
@@ -904,16 +907,16 @@ s32 Match_IsFullMatch(void) {
     s32 ret = 0;
     s32 a = 0;
     s32 b;
-    if (gGameState[0xD] != 3) {
+    if (((GameState *)gGameState)->mode != 3) {
         b = 0;
-        if (gGameState[0xD] == 4 && SuccessMatch_IsSpecialKind() != 0) {
+        if (((GameState *)gGameState)->mode == 4 && SuccessMatch_IsSpecialKind() != 0) {
             b = 1;
         }
         if (b == 0) {
             a = 1;
         }
     }
-    if (a != 0 && gGameState[0xD] != 8) {
+    if (a != 0 && ((GameState *)gGameState)->mode != 8) {
         ret = 1;
     }
     return ret;

@@ -1,5 +1,7 @@
 /* SeasonGrowthMenu and RosterEventReviewMenu. Code from 0x64C04C to 0x64C914 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/season/menu/roster_event_review_menu_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -390,26 +392,26 @@ void RosterEventReviewMenu_New(void *arg0) {
 
 void *RosterEventReviewMenu_Create(u8 *arg0) {
     SeasonScreen_Create(arg0);
-    *(u8 **)arg0 = ((u8 *)lbl_1_data_157DC0);
-    *(s32 *)(arg0 + 0x2BA4) = -1;
-    RosterRowList_Create(arg0 + 0x2BA8);
-    *(s32 *)(arg0 + 0xCD48) = 0;
-    *(s32 *)(arg0 + 0xCD4C) = 0;
-    *(s32 *)(arg0 + 0xCD50) = 0;
-    *(s32 *)(arg0 + 0xCD54) = 0;
-    fn_1_5CAC44(WinterFreeAgents_Get(), arg0 + 0x2BA8);
+    ((RosterEventReviewMenu *)arg0)->vtable = ((u8 *)lbl_1_data_157DC0);
+    ((RosterEventReviewMenu *)arg0)->unk2BA4 = -1;
+    RosterRowList_Create(((RosterEventReviewMenu *)arg0)->obj2BA8);
+    *(s32 *)&((RosterEventReviewMenu *)arg0)->unkCD48 = 0;
+    *(s32 *)&((RosterEventReviewMenu *)arg0)->unkCD4C = 0;
+    *(s32 *)&((RosterEventReviewMenu *)arg0)->unkCD50 = 0;
+    *(s32 *)&((RosterEventReviewMenu *)arg0)->unkCD54 = 0;
+    fn_1_5CAC44(WinterFreeAgents_Get(), arg0 + OFFSET_OF(RosterEventReviewMenu, obj2BA8));
     return arg0;
 }
 
 void *RosterEventReviewMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        *(u8 **)arg0 = ((u8 *)lbl_1_data_157DC0);
+        ((RosterEventReviewMenu *)arg0)->vtable = ((u8 *)lbl_1_data_157DC0);
         RosterPlan_GetShared();
         RosterPlan_DestroyShared();
         WinterFreeAgents_Get();
         WinterFreeAgents_EndDay();
         WinterFreeAgents_Free();
-        RosterRowList_Destroy((u8 *)arg0 + 0x2BA8, -1);
+        RosterRowList_Destroy(((RosterEventReviewMenu *)arg0)->obj2BA8, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -419,13 +421,13 @@ void *RosterEventReviewMenu_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void RosterEventReviewMenu_Release(u8 *arg0) {
     ((void *(*)(void *))fn_1_E4D1C)(arg0);
-    if (*(VObj64C **)(arg0 + 0xCD4C) != 0) {
-        delete *(VObj64C **)(arg0 + 0xCD4C);
-        *(VObj64C **)(arg0 + 0xCD4C) = 0;
+    if (((VObj64C *)((RosterEventReviewMenu *)arg0)->unkCD4C) != 0) {
+        delete *(VObj64C **)&((RosterEventReviewMenu *)arg0)->unkCD4C;
+        *(VObj64C **)(arg0 + OFFSET_OF(RosterEventReviewMenu, unkCD4C)) = 0;
     }
-    if (*(VObj64C **)(arg0 + 0xCD54) != 0) {
-        delete *(VObj64C **)(arg0 + 0xCD54);
-        *(VObj64C **)(arg0 + 0xCD54) = 0;
+    if (((VObj64C *)((RosterEventReviewMenu *)arg0)->unkCD54) != 0) {
+        delete *(VObj64C **)&((RosterEventReviewMenu *)arg0)->unkCD54;
+        *(VObj64C **)(arg0 + OFFSET_OF(RosterEventReviewMenu, unkCD54)) = 0;
     }
 }
 #pragma cplusplus reset
@@ -433,18 +435,18 @@ extern "C" void RosterEventReviewMenu_Release(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void RosterEventReviewMenu_StartEnter(u8 *arg0) {
     fn_1_14348(arg0);
-    (*(VObj64C **)(arg0 + 0xCD54))->vf10(0);
+    (((VObj64C *)((RosterEventReviewMenu *)arg0)->unkCD54))->vf10(0);
 }
 
 #pragma cplusplus on
 extern "C" void RosterEventReviewMenu_Refresh(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(VObj64C **)(arg0 + 0xCD54))->vf10(1);
+    (((VObj64C *)((RosterEventReviewMenu *)arg0)->unkCD54))->vf10(1);
 }
 
 extern "C" void RosterEventReviewMenu_StartLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(VObj64C **)(arg0 + 0xCD54))->vf10(0);
+    (((VObj64C *)((RosterEventReviewMenu *)arg0)->unkCD54))->vf10(0);
 }
 
 #pragma cplusplus reset

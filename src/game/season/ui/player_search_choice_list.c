@@ -1,5 +1,7 @@
 /* SearchChoiceNodeList, PlayerSearchChoiceList and SearchChoiceNodeListIter. Code from 0x59F97C to 0x5A06C4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "engine/file/files.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -166,9 +168,9 @@ extern "C" void *PlayerSearchChoiceList_Destroy(Obj59FB24 *arg0, s32 arg1) {
         {
             s32 off, i;
             for (i = 0, off = 0; i < 2; i++, off += 4) {
-                if (*(VObj59FB24 **)((u8 *)arg0 + off + 0xC14) != 0) {
-                    delete *(VObj59FB24 **)((u8 *)arg0 + off + 0xC14);
-                    *(VObj59FB24 **)((u8 *)arg0 + off + 0xC14) = 0;
+                if (*(VObj59FB24 * *)(((PlayerSearchChoiceList *)arg0)->objC14 + off) != 0) {
+                    delete *(VObj59FB24 **)(((PlayerSearchChoiceList *)arg0)->objC14 + off);
+                    *(VObj59FB24 * *)(((PlayerSearchChoiceList *)arg0)->objC14 + off) = 0;
                 }
             }
         }
@@ -199,8 +201,12 @@ int SearchChoiceNodeListIter_NotEqual(void *arg0, void *arg1) {
     return !SearchChoiceNodeListIter_Equal(arg0, arg1);
 }
 
+typedef struct SearchChoiceNodeListIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+} SearchChoiceNodeListIter;
 int SearchChoiceNodeListIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((SearchChoiceNodeListIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -215,14 +221,14 @@ void SearchChoiceNodeList_Begin(void *arg0, u32 arg1) {
 }
 
 void SearchChoiceNodeListIter_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((SearchChoiceNodeListIter *)arg0)->unk0 = arg1;
+    *(s32 *)&((SearchChoiceNodeListIter *)arg0)->unk4 = arg2;
 }
 
 s32 *SearchChoiceNodeList_GetAt(void *, u32);
 s32 *SearchChoiceNodeListIter_Get(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
+    register void *field = ((void *)((SearchChoiceNodeListIter *)arg0)->unk4);
     register u32 value = *(u32 *)base;
     return SearchChoiceNodeList_GetAt(field, value);
 }
@@ -507,7 +513,7 @@ int SearchChoiceNodeList_Clear(SearchChoiceNodeList *);
 void *SearchChoiceNodeList_DestroyBlock(void *, s32);
 void *SearchChoiceNodeList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_14DACC);
+        ((SearchChoiceNodeList *)arg0)->vtable = ((u8 *)lbl_1_data_14DACC);
         SearchChoiceNodeList_Clear(arg0);
         *(int *)(((char *)((SearchChoiceNodeList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((SearchChoiceNodeList *)arg0)->unk18) = 0;
@@ -535,12 +541,12 @@ int SearchChoiceNodeList_Append(s32 *__restrict arg0, s32 *__restrict arg1) {
 s32 *SearchChoiceNodeList_GetAt(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(SearchChoiceNodeList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 int SearchChoiceNodeList_GetCount(int* arg0) { return arg0[1]; }
@@ -576,8 +582,8 @@ int SearchChoiceNodeList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = self->unk18;
-    *(void **)((char *)node + 4) = ((SearchChoiceNodeList *)self)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = self->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((SearchChoiceNodeList *)self)->obj10;
     *(void **)((char *)self->unk18 + 4) = node;
     self->unk18 = node;
     self->unk8 += 1;
@@ -601,7 +607,7 @@ public:
 extern "C" void *SearchChoiceNodeList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj5A0638 *p;
-        *(void **)arg0 = ((u32 *)lbl_1_data_14DAD8);
+        ((SearchChoiceNodeList *)arg0)->vtable = ((u32 *)lbl_1_data_14DAD8);
         p = *(VObj5A0638 **)((u8 *)&((SearchChoiceNodeList *)arg0)->unk4);
         if (p != 0) {
             delete p;

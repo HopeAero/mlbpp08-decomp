@@ -15,6 +15,9 @@
 #include "game/match/hud/edge_marks.h"
 #include "engine/system/task.h"
 #include "game/profile/profile_table.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
+#include "game/match/celebration_data.h"
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 #include "FCE6CWidget.h"
@@ -34,8 +37,8 @@ typedef struct SeqSm41D334 {
 extern void DemoTask_RunLevel(void *, void *, s32);
 extern s8 lbl_1_bss_25A29;
 static inline int Ready7537B4(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     return a && b;
 }
 
@@ -95,7 +98,7 @@ extern void *lbl_1_data_16A958[];
 
 #pragma dont_inline reset
 
-static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
+static inline u8 Get3756D(void) { return ((AtBatState *)gAtBat[0])->timer; }
 
 #pragma dont_inline on
 
@@ -379,8 +382,8 @@ static inline void Obj758954_ClearSide(Obj758954 *self, u32 i) {
 static inline void Obj758954_SetupSide(Obj758954 *self, u32 i) {
     self->f2A32[i] = 0;
     self->f2A30[i] = 0;
-    if (gGameState[i + 0x1A] < 4) {
-        self->f294C[i] = gGameState[i + 0x1A];
+    if (((GameState *)gGameState)->optionPresets[i] < 4) {
+        self->f294C[i] = ((GameState *)gGameState)->optionPresets[i];
     } else {
         self->f294C[i] = 1;
     }
@@ -548,23 +551,24 @@ extern "C" void *DemoTask_New(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 typedef struct DemoTask {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ s32 unk38;
-    /* 003C */ u8 obj3C[0x4];
+    /* 00 */ void *unk0;
+    u8 pad4[0x34];
+    /* 0038 */ s32 matchLoad;
+    /* 003C */ u8 steps[0x4];
 } DemoTask;
 #pragma dont_inline on
 char *DemoTask_Create(char *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u32 *)lbl_1_data_16A958);
-    *(int *)((u8 *)&((DemoTask *)arg0)->unk38) = 0;
-    DemoTask_CreateSteps((s32 *)(((DemoTask *)arg0)->obj3C));
+    ((DemoTask *)arg0)->unk0 = ((u32 *)lbl_1_data_16A958);
+    ((DemoTask *)arg0)->matchLoad = 0;
+    DemoTask_CreateSteps((s32 *)(((DemoTask *)arg0)->steps));
     DemoTask_SetStepOwner((int *)(arg0 + 0x3c), (int)arg0);
     return arg0;
 }
 
 void *DemoTask_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        DemoTask_DestroySteps((int)(((DemoTask *)arg0)->obj3C), -1);
+        DemoTask_DestroySteps((int)(((DemoTask *)arg0)->steps), -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -610,7 +614,7 @@ void DemoTask_RunSteps(u8 *arg0) {
         lbl_1_data_16A880[3].v = lbl_1_data_16A8E4;
         lbl_1_bss_25A28 = 1;
     }
-    DemoTask_RunLevel(((DemoTask *)arg0)->obj3C, lbl_1_data_16A880, 4);
+    DemoTask_RunLevel(((DemoTask *)arg0)->steps, lbl_1_data_16A880, 4);
     if (DemoTask_IsInnerOver(arg0 + 0x3c, 4) != 0) {
         UpdateTask_SetFinished(arg0, 1);
     }
@@ -619,7 +623,7 @@ void DemoTask_RunSteps(u8 *arg0) {
 #pragma use_lmw_stmw reset
 
 extern void DemoTask_NextStep(int *arg0);
-int DemoTask_StepStart(char *arg0) { DemoTask_NextStep((int *)(((DemoTask *)arg0)->obj3C)); }
+int DemoTask_StepStart(char *arg0) { DemoTask_NextStep((int *)(((DemoTask *)arg0)->steps)); }
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -640,25 +644,25 @@ extern "C" void DemoTask_StepMatch(u8 *arg0) {
         lbl_1_data_16A900[2].v = lbl_1_data_16A948;
         lbl_1_bss_25A29 = 1;
     }
-    DemoTask_RunLevel(((DemoTask *)arg0)->obj3C, lbl_1_data_16A900, 3);
+    DemoTask_RunLevel(((DemoTask *)arg0)->steps, lbl_1_data_16A900, 3);
 }
 #pragma use_lmw_stmw reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
 void DemoTask_OpenMatch(u8 *arg0) {
-    ((DemoTask *)arg0)->unk38 = MatchLoad_Open(7, arg0, -1);
-    DemoTask_NextStep((int *)(((DemoTask *)arg0)->obj3C));
+    ((DemoTask *)arg0)->matchLoad = MatchLoad_Open(7, arg0, -1);
+    DemoTask_NextStep((int *)(((DemoTask *)arg0)->steps));
 }
 
 void DemoTask_WaitMatch(u8 *arg0) {
     s32 MatchLoad_GetEnd(void *);
-    if (MatchLoad_GetEnd((void *)(((DemoTask *)arg0)->unk38)) == 1) {
-        if (*(void **)((u8 *)&((DemoTask *)arg0)->unk38) != 0) {
-            Task_Kill((void *)(((DemoTask *)arg0)->unk38));
-            *(void **)((u8 *)&((DemoTask *)arg0)->unk38) = 0;
+    if (MatchLoad_GetEnd((void *)(((DemoTask *)arg0)->matchLoad)) == 1) {
+        if ((void *)((DemoTask *)arg0)->matchLoad != 0) {
+            Task_Kill((void *)(((DemoTask *)arg0)->matchLoad));
+            *(void **)&((DemoTask *)arg0)->matchLoad = 0;
         }
-        DemoTask_SetLevelStep((s32 *)(((DemoTask *)arg0)->obj3C), 0, 2);
+        DemoTask_SetLevelStep((s32 *)(((DemoTask *)arg0)->steps), 0, 2);
     }
 }
 
@@ -667,7 +671,7 @@ void fn_1_772B38(void) {}
 void DemoTask_StepReturn(u8 *arg0) {
     Scene_RequestChange(Scene_GetManager(), 4);
     Fade_SetOpacity(0.0f);
-    DemoTask_SetStep((s32 *)(((DemoTask *)arg0)->obj3C), 3);
+    DemoTask_SetStep((s32 *)(((DemoTask *)arg0)->steps), 3);
 }
 
 void fn_1_772B88(void) {}

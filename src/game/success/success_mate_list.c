@@ -1,5 +1,11 @@
 /* SuccessMateList. Code from 0x1F43D4 to 0x1F58C0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/match/game_state.h"
+#include "game/success/success_state_data.h"
+#include "game/ui/screen_types.h"
+#include "game/ui/slide_data.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"
 #include "game/screen.h"
@@ -19,16 +25,16 @@
 #include "engine/file/surf_builder.h"
 #include "game/success/success_window.h"
 
-/* Success Mate List: 0x160 bytes. */
+/* 0x160 bytes */
 typedef struct SuccessMateList {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ s32 unk38;
+    /* 000 */ UpdateTask task;
+    /* 038 */ s32 unk38;
     /* 03C */ void *unk3C;
-    /* 0040 */ u8 pad40[0x14];
-    /* 0054 */ void *unk54;
-    /* 0058 */ u8 pad58[0x3C];
-    /* 0094 */ u8 obj94[0x1C];
-    /* 00B0 */ u8 objB0[0x80];
+    /* 040 */ u8 pad40[0x14];
+    /* 054 */ void *unk54;
+    /* 058 */ u8 pad58[0x3C];
+    /* 094 */ SlideGroup slides;
+    /* 0B0 */ Slide slide;
     /* 130 */ void *unk130;
     /* 134 */ void *unk134;
     /* 138 */ void *unk138;
@@ -36,10 +42,10 @@ typedef struct SuccessMateList {
     /* 140 */ s32 unk140;
     /* 144 */ s32 unk144;
     /* 148 */ s32 unk148;
-    u8 pad14C[0x8];
+    /* 14C */ u8 pad14C[0x8];
     /* 154 */ s32 unk154;
-    /* 158 */ s32 unk158;
-    u8 pad15C[0x4];
+    /* 158 */ s32 state;
+    /* 15C */ u8 pad15C[0x4];
 } SuccessMateList;
 
 typedef void (*VF214AF8)(void *, int);
@@ -92,8 +98,8 @@ void* SuccessMateList_Get(void) { return gSuccessMateList[0]; }
 void *SuccessMateList_Create(void *arg0, s32 arg1) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_53010);
-    SlideGroup_Create(((SuccessMateList *)arg0)->obj94, ((u8 *)lbl_1_data_53010));
-    Slide_Create(((SuccessMateList *)arg0)->objB0);
+    SlideGroup_Create(&((SuccessMateList *)arg0)->slides, ((u8 *)lbl_1_data_53010));
+    Slide_Create(&((SuccessMateList *)arg0)->slide);
     ((SuccessMateList *)arg0)->unk38 = arg1;
     SuccessMateList_Init(arg0);
     SuccessMateList_SetState(arg0, 1);
@@ -102,7 +108,7 @@ void *SuccessMateList_Create(void *arg0, s32 arg1) {
 
 /* Sets the step the list of team mates is in. */
 void SuccessMateList_SetState(void *arg0, s32 arg1) {
-    ((SuccessMateList *)arg0)->unk158 = arg1;
+    ((SuccessMateList *)arg0)->state = arg1;
 }
 
 extern void SuccessMateList_Init(void *);
@@ -134,8 +140,8 @@ void SuccessMateList_Init(void *arg0) {
 void *SuccessMateList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         gSuccessMateList[0] = 0;
-        Slide_Destroy(((SuccessMateList *)arg0)->objB0, -1);
-        SlideGroup_Destroy(((SuccessMateList *)arg0)->obj94, -1);
+        Slide_Destroy(&((SuccessMateList *)arg0)->slide, -1);
+        SlideGroup_Destroy(&((SuccessMateList *)arg0)->slides, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -153,7 +159,7 @@ int SuccessMateList_IsScrollDone(void *arg0);
 #pragma dont_inline on
 /* Runs the list of team mates through its steps. */
 void SuccessMateList_Update(void *arg0) {
-    switch (((SuccessMateList *)arg0)->unk158) {
+    switch (((SuccessMateList *)arg0)->state) {
     case 1:
         if (fn_1_1F46B8()) {
             SuccessMateList_SetState(arg0, 2);
@@ -246,7 +252,7 @@ extern "C" int SuccessMateList_Build(void *arg0) {
     Picture_Load(p->unk50[1], FILE_ScsMateParts, 0x4000DD40);
     Pane_SetPosXY(p->unk50[1], 487.0f, 121.0f);
     p->unk48 = (s32)SurfBuilder_Create(0x40);
-    if (gGameState[0x2B8] <= 1) {
+    if (((GameState *)gGameState)->controllers[0] <= 1) {
         SuccessWindow_DrawButton(0, (s32)p->unk48, 0x12, 0x44);
         SuccessWindow_DrawButton(1, (s32)p->unk48, 0x1CF, 0x44);
     } else {
@@ -255,13 +261,13 @@ extern "C" int SuccessMateList_Build(void *arg0) {
     }
     p->unk4C = (void *)Picture_AddFromImage((void *)p->unk3C, (void *)((s32)SurfBuilder_Build((void *)p->unk48, 1)), 0);
     for (i = 0; i < 40; i++) {
-        if (SuccessMate_IsUsed(((Record *)(lbl_1_bss_BA58 + 0x17C))[i]) != 0) {
+        if (SuccessMate_IsUsed(((Record *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, mates)))[i]) != 0) {
             found = i;
             break;
         }
     }
     for (i = 0; i < 5; i++) {
-        p->unk58[i] = SuccessMateRow_New(((Record *)(lbl_1_bss_BA58 + 0x17C))[found], 0, p->unk3C, p);
+        p->unk58[i] = SuccessMateRow_New(((Record *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, mates)))[found], 0, p->unk3C, p);
         Pane_SetRoot(p->unk58[i], 0);
         Pane_SetPosXY(p->unk58[i], 44.0f, (f32)(0x68 + i * 0x4E));
         Pane_SetRect(p->unk58[i], Math_SetRect(buf, 0.0f, 100.0f, 511.0f, 411.0f));
@@ -308,7 +314,7 @@ s32 SuccessMateList_ShowArrows(u8 *arg0) {
 void SuccessMateList_Scroll(u8 *arg0, s32 arg1) {
     extern void SuccessMateList_StartScroll(void *, s32);
     extern void SuccessMateList_UpdateScrollBar(void *);
-    if (((SuccessMateList *)arg0)->unk158 == 5) {
+    if (((SuccessMateList *)arg0)->state == 5) {
         if (arg1 == -1 && ((SuccessMateList *)arg0)->unk148 > 0) {
             SuccessMateList_StartScroll(arg0, 0);
             Sound_Post(0x1000);
@@ -484,7 +490,7 @@ extern "C" void SuccessMateList_FillRow(void *p_, s32 i, s32 k) {
     if (k < p->count) {
         u8 id = p->id[k];
         if (id != 0xFF) {
-            u8 *rec = lbl_1_bss_BA58 + 0x17C + id * 0x104;
+            u8 *rec = lbl_1_bss_BA58 + OFFSET_OF(SuccessState, mates) + id * 0x104;
             p->row[i]->v10(1);
             switch (p->kind) {
             case 0:
@@ -552,14 +558,14 @@ extern "C" void SuccessMateList_StartScroll(void *arg0, s32 dir) {
             t->last = 0;
         }
     }
-    ((M *)(((SuccessMateList *)q)->objB0))->v28();
-    ((M *)(q + 0xB0))->v10(0.0f, y, 1);
+    ((M *)(&((SuccessMateList *)q)->slide))->v28();
+    ((M *)(q + OFFSET_OF(SuccessMateList, slide)))->v10(0.0f, y, 1);
     for (i = 0; i < 5; i++) {
-        ((M *)(q + 0xB0))->v18(p->row[i]);
+        ((M *)(q + OFFSET_OF(SuccessMateList, slide)))->v18(p->row[i]);
         p->row[i]->v10(1);
     }
     SuccessMateList_SetState(arg0, 6);
-    if (((M *)(q + 0xB0))->v1C() != 0) {
+    if (((M *)(q + OFFSET_OF(SuccessMateList, slide)))->v1C() != 0) {
         SuccessMateList_SetState(arg0, 5);
     }
 }
@@ -575,7 +581,7 @@ typedef struct {
 
 /* A player record of lbl_1_bss_BA58 (0x104 bytes each, from 0x17C). */
 static inline void *playerRecord1F53E0(s32 index) {
-    return lbl_1_bss_BA58 + index * 0x104 + 0x17C;
+    return lbl_1_bss_BA58 + index * 0x104 + OFFSET_OF(SuccessState, mates);
 }
 
 /* What Player_GetMainPosition says about the player at position i of the list. */
@@ -720,7 +726,7 @@ void SuccessMateList_ReadButtons(u8 *arg0) {
 #pragma cplusplus on
 /* Tells whether the rows have stopped sliding. */
 extern "C" int SuccessMateList_IsScrollDone(void *arg0) {
-    return ((V1FAE0C *)(((SuccessMateList *)arg0)->objB0))->vf1C();
+    return ((V1FAE0C *)(&((SuccessMateList *)arg0)->slide))->vf1C();
 }
 
 class V1F5838 {
@@ -729,13 +735,13 @@ public:
 };
 /* Places the whole list sideways, once it is ready. */
 extern "C" s32 SuccessMateList_SetX(u8 *arg0, s32 arg1) {
-    if (((SuccessMateList *)arg0)->unk158 != 5) {
+    if (((SuccessMateList *)arg0)->state != 5) {
         ((SuccessMateList *)arg0)->unk154 = arg1;
         return 0;
     }
     ((SuccessMateList *)arg0)->unk154 = arg1;
     Pane_SetX(((SuccessMateList *)arg0)->unk3C, (f32)arg1);
-    (*(V1F5838 **)(arg0 + 0x3C))->vf10(1);
+    (((V1F5838 *)((SuccessMateList *)arg0)->unk3C))->vf10(1);
     return 1;
 }
 

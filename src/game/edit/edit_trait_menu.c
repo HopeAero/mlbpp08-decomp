@@ -1,5 +1,10 @@
 /* EditVoiceMenu, EditTraitMenu and EditSession. Code from 0x50498C to 0x5065C8 of ovl_main. */
 #include "common.h"
+#include "game/edit/edit_trait_menu_data.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
+#include "game/edit/q4_e5140_data.h"
+#include "game/edit/edit_session.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/edit/types.h"
@@ -64,16 +69,16 @@ static inline u16 *Q4E4CFC_At(const Q4E4CFC_It *it) {
     blk = it->idx / 200;
     off = it->idx % 200;
     node = it->cont + 0x10;
-    for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
-    return (u16 *)(node + 0xC) + off;
+    for (k = 0; k < blk; k++) node = (u8 *)((ListBlock *)node)->next;
+    return (u16 *)(node + OFFSET_OF(ListBlock, items)) + off;
 }
 static inline u16 Q4E5140_At(u8 *self, u32 i) {
     u32 blk = i / 200;
     u32 off = i % 200;
-    u8 *node = self + 0x14;
+    u8 *node = ((Q4E5140 *)self)->obj14;
     u32 k;
-    for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
-    return *(u16 *)(node + 0xC + off * 2);
+    for (k = 0; k < blk; k++) node = (u8 *)((ListBlock *)node)->next;
+    return *(u16 *)(node + OFFSET_OF(ListBlock, items) + off * 2);
 }
 extern u8 fn_1_2B5940(void *);
 extern void *PlayerTable_GetById(u16);
@@ -292,7 +297,7 @@ extern void fn_1_17308(void *);
 
 #pragma cplusplus on
 
-static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
+static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = (u8 *)((ListBlock *)node)->next; return *(u16 *)(node + OFFSET_OF(ListBlock, items) + off * 2); }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1333,7 +1338,7 @@ extern "C" void EditTraitMenu_Update(D505804 *self) {
     } else if (Input_IsAcceptPressed(0)) {
         if (self->depth < 0) {
             SND(0x1001);
-            if (self->buttonAt) Player_Copy((u8 *)EditSession_Get() + 0x24, self->player);
+            if (self->buttonAt) Player_Copy(&((EditSession *)EditSession_Get())->player, self->player);
             ((S505804 *)self)->vfC0(0x1A1, 0);
             Screen_SetState(self, 7);
         } else if (self->depth == 0) {
@@ -1595,7 +1600,7 @@ extern "C" void EditVoiceMenu_Build(VCls506424 *arg0) {
     MenuScreen_Build(arg0);
     arg0->f2938 = VoiceMenu_New(arg0, 0);
     p = EditSession_Get();
-    VoiceMenu_OpenWithDefault(arg0->f2938, Player_GetVoiceKey((u8 *)EditSession_Get() + 0x24), *(s32 *)((u8 *)p + 0x20));
+    VoiceMenu_OpenWithDefault(arg0->f2938, Player_GetVoiceKey(&((EditSession *)EditSession_Get())->player), ((s32)((EditSession *)p)->voiceKey));
     Screen_SetState(arg0, 5);
 }
 
@@ -1605,7 +1610,7 @@ extern "C" void EditVoiceMenu_Update(VCls506424 *arg0) {
     s32 v;
     if (VoiceMenu_IsOpen(arg0->f2938) == 0) {
         v = VoiceMenu_GetVoice(arg0->f2938);
-        Player_SetVoiceKey((u8 *)EditSession_Get() + 0x24, v);
+        Player_SetVoiceKey(&((EditSession *)EditSession_Get())->player, v);
         arg0->vfC0(0x1a1, 0);
         Screen_SetState(arg0, 7);
     }

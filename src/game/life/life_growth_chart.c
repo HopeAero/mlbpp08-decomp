@@ -1,5 +1,6 @@
 /* LifeGrowthChart, LifeDayExp and ROW. Code from 0x48A084 to 0x48C878 of ovl_main. */
 #include "common.h"
+#include "game/life/life_growth_chart_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -27,61 +28,6 @@
 #include "game/ui/panel.h"
 #include "game/ui/scroll_window.h"
 
-/* Life Growth Chart: 0x6AC bytes. */
-typedef struct LifeGrowthChart {
-    u8 pad0[0x38];
-    /* 038 */ void *unk38;
-    /* 03C */ s32 unk3C;
-    u8 pad40[0xC];
-    /* 04C */ u8 unk4C;
-    u8 pad4D[0x3];
-    /* 050 */ s32 unk50;
-    /* 054 */ s32 unk54;
-    u8 pad58[0xC];
-    /* 064 */ void *unk64;
-    u8 pad68[0xC];
-    /* 074 */ s32 control;
-    /* 078 */ s32 unk78;
-    u8 pad7C[0x1C];
-    /* 098 */ s32 stamina;
-    /* 09C */ s32 unk9C;
-    u8 padA0[0x18];
-    /* 0B8 */ u8 unkB8;
-    u8 padB9[0x3];
-    /* 0BC */ s32 unkBC;
-    /* 0C0 */ s32 unkC0;
-    u8 padC4[0xC];
-    /* 0D0 */ void *unkD0;
-    u8 padD4[0xC];
-    /* 0E0 */ s32 unkE0;
-    /* 0E4 */ s32 unkE4;
-    u8 padE8[0x1C];
-    /* 104 */ s32 unk104;
-    /* 108 */ s32 unk108;
-    u8 pad10C[0x1C];
-    /* 128 */ s32 unk128;
-    /* 12C */ s32 unk12C;
-    u8 pad130[0x1C];
-    /* 14C */ s32 unk14C;
-    /* 150 */ s32 unk150;
-    u8 pad154[0x1C];
-    /* 170 */ s32 unk170;
-    /* 174 */ s32 unk174;
-    u8 pad178[0x1C];
-    /* 194 */ s32 unk194;
-    /* 198 */ s32 unk198;
-    /* 019C */ u8 pad19C[0x24];
-    /* 01C0 */ void *unk1C0;
-    /* 01C4 */ u8 pad1C4[0x8];
-    /* 01CC */ void *unk1CC;
-    /* 01D0 */ u8 pad1D0[0x4C4];
-    /* 694 */ s32 unk694;
-    /* 0698 */ s32 unk698;
-    /* 069C */ u8 pad69C[0x8];
-    /* 6A4 */ u8 unk6A4;
-    /* 6A5 */ u8 unk6A5;
-    u8 pad6A6[0x6];
-} LifeGrowthChart;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -585,7 +531,7 @@ void *LifeGrowthChart_Destroy(Panel48A0F4 *self, s32 release) {
 void LifeGrowthChart_SetPlayer(LifeGrowthChart *self, void *arg1_, void *arg2_) {
     s32 arg1 = (s32)arg1_;
     s32 arg2 = (s32)arg2_;
-    *(s32 *)((u8 *)&((LifeGrowthChart *)self)->unk38) = arg2;
+    *(s32 *)((u8 *)&self->unk38) = arg2;
     self->unk3C = arg1;
     LifeGrowthChart_Build((u8 *)self, (void *)arg1);
 }
@@ -731,12 +677,12 @@ extern "C" void LifeGrowthChart_StartBasics(LifeGrowthChart *self) {
         if (PackedPlayer_GetMainPosition(self->unk38) == 1) {
             if (self->unk4C != 0) {
                 SeasonChangeGauge_Resume((u8 *)(self->unk64));
-                (*(Obj48AEAC **)((u8 *)self + 0x58))->vf10(1);
+                (((Obj48AEAC *)self->unk58))->vf10(1);
             }
         } else {
             if (self->unkB8 != 0) {
                 SeasonChangeGauge_Resume((u8 *)(self->unkD0));
-                (*(Obj48AEAC **)((u8 *)self + 0xC4))->vf10(1);
+                (((Obj48AEAC *)self->unkC4))->vf10(1);
             }
         }
         self->unk694 = 0;
@@ -746,13 +692,13 @@ extern "C" void LifeGrowthChart_StartBasics(LifeGrowthChart *self) {
 
 /* Starts moving the list of breaking balls and special abilities. */
 extern "C" void LifeGrowthChart_StartList(u8 *arg0) {
-    if (arg0[0x6A7] == 0 && arg0[0x6A6] != 0) {
-        if (arg0[0x1C4] != 0) {
+    if (((LifeGrowthChart *)arg0)->unk6A7 == 0 && ((LifeGrowthChart *)arg0)->areBasicsDone != 0) {
+        if (((LifeGrowthChart *)arg0)->unk1C4 != 0) {
             LifeAbilityPlate_ResumeGauge(((LifeGrowthChart *)arg0)->unk1CC);
             (((Obj48AEAC *)((LifeGrowthChart *)arg0)->unk1CC))->vf10(1);
         }
         ((LifeGrowthChart *)arg0)->unk698 = 0;
-        arg0[0x6A7] = 1;
+        ((LifeGrowthChart *)arg0)->unk6A7 = 1;
         (((Obj48AEAC *)((LifeGrowthChart *)arg0)->unk1C0))->vf30(1);
     }
 }
@@ -1190,13 +1136,13 @@ extern "C" void LifeGrowthChart_FillPitcher(u8 *arg0) {
     self->unk50 = (u8)v;
     self->unk54 = 0x11;
     r |= LifeGrowthChart_FillBasic((u8 *)self, 7);
-    self->control = (u8)PackedPlayer_GetControl(((u8 *)((LifeGrowthChart *)self)->unk38));
+    self->control = (u8)PackedPlayer_GetControl(((u8 *)self->unk38));
     self->unk78 = 6;
     r |= LifeGrowthChart_FillBasic((u8 *)self, 8);
-    self->stamina = (u8)PackedPlayer_GetStamina(((u8 *)((LifeGrowthChart *)self)->unk38));
+    self->stamina = (u8)PackedPlayer_GetStamina(((u8 *)self->unk38));
     self->unk9C = 7;
     r |= LifeGrowthChart_FillBasic((u8 *)self, 9);
-    *(bool *)((u8 *)self + 0x6A6) = !r;
+    *(bool *)&self->areBasicsDone = !r;
 }
 extern "C" u8 PackedPlayer_GetErrorResistance(void *);
 extern "C" u8 PackedPlayer_GetFielding(void *);
@@ -1229,7 +1175,7 @@ extern "C" void LifeGrowthChart_FillFielder(u8 *self) {
     ((LifeGrowthChart *)self)->unk194 = (u8)((s32 (*)(void *))PackedPlayer_GetErrorResistance)(((LifeGrowthChart *)self)->unk38);
     ((LifeGrowthChart *)self)->unk198 = 5;
     any = any | LifeGrowthChart_FillBasic(self, 6);
-    *(bool *)(self + 0x6A6) = !any;
+    *(bool *)&((LifeGrowthChart *)self)->areBasicsDone = !any;
 }
 
 extern "C" s32 LifeDayExp_GetBasic(s16 *arg0, s32 arg1);

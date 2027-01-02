@@ -1,5 +1,6 @@
 /* MatchLooks. Code from 0x14DE9C to 0x156458 of ovl_main. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
@@ -933,6 +934,21 @@ extern void* gMatchLooks[];
 /* Gives the loader of the faces, uniforms and forms of everybody in a match. */
 void* MatchLooks_Get(void) { return gMatchLooks[0]; }
 
+/* 0x84 bytes */
+typedef struct MatchLooks {
+    /* 00 */ UpdateTask task;
+    /* 38 */ u8 pad38[0x4];
+    /* 3C */ s32 unk3C;
+    /* 40 */ s32 unk40;
+    /* 44 */ s32 unk44;
+    /* 48 */ s32 unk48;
+    /* 4C */ u8 pad4C[0x4];
+    /* 50 */ s32 unk50;
+    /* 54 */ s32 unk54;
+    /* 58 */ s32 unk58;
+    /* 5C */ u8 pad5C[0x28];
+} MatchLooks;
+
 extern void *lbl_1_data_24AD8[];
 /* Creates the loader of the faces, uniforms and forms of everybody in a match. */
 void *MatchLooks_Create(void *arg0) {
@@ -940,7 +956,7 @@ void *MatchLooks_Create(void *arg0) {
     if (p != 0) {
         s32 i;
         UpdateTask_Create(p);
-        p[0] = (s32)((u8 *)lbl_1_data_24AD8);
+        *(s32 *)&((MatchLooks *)p)->task.vtbl = (s32)((u8 *)lbl_1_data_24AD8);
         p[0x38 / 4] = 0;
         p[0x3C / 4] = 0;
         p[0x40 / 4] = 0;
@@ -963,17 +979,6 @@ void *MatchLooks_Create(void *arg0) {
     return p;
 }
 
-typedef struct MatchLooks {
-    /* 0000 */ u8 pad0[0x3C];
-    /* 003C */ s32 unk3C;
-    /* 0040 */ s32 unk40;
-    /* 0044 */ s32 unk44;
-    /* 0048 */ s32 unk48;
-    /* 004C */ u8 pad4C[0x4];
-    /* 0050 */ s32 unk50;
-    /* 0054 */ s32 unk54;
-    /* 0058 */ s32 unk58;
-} MatchLooks;
 /* Starts loading the look of everybody: batting forms, pitching forms, faces and uniforms of both teams, umpires
    and coaches. */
 void MatchLooks_StartAll(void *arg0) {

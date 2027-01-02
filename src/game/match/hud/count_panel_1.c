@@ -3,6 +3,7 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/count_panel_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -114,39 +115,39 @@ class VDel1B2154 { public: virtual void vf08(s32); };
 /* Sets up the panel with strikes, balls and outs. */
 extern "C" void *CountPanel_Create(void *arg0, s32 arg1) {
     Pane_Create(arg0);
-    *(void **)arg0 = lbl_1_data_40E88;
-    *(s32 *)((u8 *)arg0 + 0xDC) = arg1;
-    *(s32 *)((u8 *)arg0 + 0xE0) = 0;
-    Picture_Create((u8 *)arg0 + 0xF0);
-    __construct_array((u8 *)arg0 + 0x1F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
-    __construct_array((u8 *)arg0 + 0x3F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
-    __construct_array((u8 *)arg0 + 0x6F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
-    *(s32 *)((u8 *)arg0 + 0x8F0) = 0;
+    ((CountPanel *)arg0)->unk0 = lbl_1_data_40E88;
+    ((CountPanel *)arg0)->unkDC = arg1;
+    *(s32 *)&((CountPanel *)arg0)->images = 0;
+    Picture_Create(((CountPanel *)arg0)->picture);
+    __construct_array(((CountPanel *)arg0)->obj1F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
+    __construct_array(((CountPanel *)arg0)->obj3F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
+    __construct_array(((CountPanel *)arg0)->obj6F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
+    *(s32 *)&((CountPanel *)arg0)->numberText = 0;
     return arg0;
 }
 
 /* Frees the panel with strikes, balls and outs. */
 extern "C" void *CountPanel_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VDel1B2154 *p = *(VDel1B2154 **)(arg0 + 0xE0);
-        *(void **)arg0 = lbl_1_data_40E88;
+        VDel1B2154 *p = (VDel1B2154 *)((CountPanel *)arg0)->images;
+        ((CountPanel *)arg0)->unk0 = lbl_1_data_40E88;
         if (p != 0) {
             if (p != 0) {
                 p->vf08(1);
             }
-            *(VDel1B2154 **)(arg0 + 0xE0) = 0;
+            *(VDel1B2154 **)&((CountPanel *)arg0)->images = 0;
         }
-        p = *(VDel1B2154 **)(arg0 + 0x8F0);
+        p = (VDel1B2154 *)((CountPanel *)arg0)->numberText;
         if (p != 0) {
             if (p != 0) {
                 p->vf08(1);
             }
-            *(VDel1B2154 **)(arg0 + 0x8F0) = 0;
+            *(VDel1B2154 **)&((CountPanel *)arg0)->numberText = 0;
         }
-        __destroy_arr(arg0 + 0x6F0, Picture_Destroy, 0x100, 2);
-        __destroy_arr(arg0 + 0x3F0, Picture_Destroy, 0x100, 3);
-        __destroy_arr(arg0 + 0x1F0, Picture_Destroy, 0x100, 2);
-        Picture_Destroy(arg0 + 0xF0, -1);
+        __destroy_arr(((CountPanel *)arg0)->obj6F0, Picture_Destroy, 0x100, 2);
+        __destroy_arr(((CountPanel *)arg0)->obj3F0, Picture_Destroy, 0x100, 3);
+        __destroy_arr(((CountPanel *)arg0)->obj1F0, Picture_Destroy, 0x100, 2);
+        Picture_Destroy(((CountPanel *)arg0)->picture, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

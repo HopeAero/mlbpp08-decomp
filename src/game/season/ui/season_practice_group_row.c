@@ -1,5 +1,7 @@
 /* SeasonPracticeGroupRow and SeasonPracticingPanel. Code from 0x6AF024 to 0x6AF614 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -47,9 +49,9 @@ static inline void *chunk6A28F4_get(Chunk6A28F4 *list, u32 idx) {
     u8 *node = (u8 *)list + 0x10;
     u32 k;
     for (k = 0; k < n; k++) {
-        node = *(u8 **)(node + 4);
+        node = (u8 *)((ListBlock *)node)->next;
     }
-    return *(void **)(node + off * 8 + 0xC);
+    return *(void **)(node + off * 8 + OFFSET_OF(ListBlock, items));
 }
 static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib) {
     if (a == b && ia == ib) {
@@ -460,17 +462,23 @@ extern "C" void SeasonPracticeGroupRow_Build(S6AF180 *self) {
 }
 #pragma cplusplus reset
 
+typedef struct SeasonPracticeGroupRow {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ void *unkE8;
+} SeasonPracticeGroupRow;
 void SeasonPracticeGroupRow_ShowGroup(u8 *arg0, s32 arg1, s32 arg2) {
     f32 ofs;
-    StretchBar_SetPalette(*(void **)(arg0 + 0xE4), FILE_season_practice, labels_6AF180[arg2]);
+    StretchBar_SetPalette(((SeasonPracticeGroupRow *)arg0)->unkE4, FILE_season_practice, labels_6AF180[arg2]);
     ofs = lbl_1_bss_22B9C * (f32)(arg1 - 2);
-    StretchBar_SetHeight(*(void **)(arg0 + 0xE4), lbl_1_bss_22B98 + ofs);
-    SeasonFriendshipFace_SetLevel(*(void **)(arg0 + 0xE8), arg2);
+    StretchBar_SetHeight(((SeasonPracticeGroupRow *)arg0)->unkE4, lbl_1_bss_22B98 + ofs);
+    SeasonFriendshipFace_SetLevel(((SeasonPracticeGroupRow *)arg0)->unkE8, arg2);
 }
 
 #pragma cplusplus on
 extern "C" void SeasonPracticeGroupRow_SetGroupVisible(void *arg0, s32 arg1) {
-    (*(V6A6918 **)((u8 *)arg0 + 0xE0))->vf10(arg1);
+    (((V6A6918 *)((SeasonPracticeGroupRow *)arg0)->unkE0))->vf10(arg1);
 }
 
 #pragma cplusplus on

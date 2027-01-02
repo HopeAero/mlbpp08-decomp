@@ -1,5 +1,7 @@
 /* SuccessEquipList and SuccessItemMenu. Code from 0x1EB024 to 0x1EC2B8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"
 #include "engine/system/task.h"
@@ -339,9 +341,9 @@ extern "C" u32 SuccessEquipList_Slide(void *arg0, int arg1) {
     }
     r = ((VObj_1EB024 *)arg0)->vf34();
     if (((SuccessEquipList *)arg0)->unk64 == 0) {
-        Pane_SetPosXY(((SuccessEquipList *)arg0)->unk80, 0.0f, (f32)((SuccessEquipList *)arg0)->unk44);
+        Pane_SetPosXY(((void *)((SuccessEquipList *)arg0)->unk70[4]), 0.0f, (f32)((SuccessEquipList *)arg0)->window.slides[0].current);
     } else {
-        Pane_SetPosXY(((SuccessEquipList *)arg0)->unk80, (f32)((SuccessEquipList *)arg0)->unk56, 32.0f);
+        Pane_SetPosXY(((void *)((SuccessEquipList *)arg0)->unk70[4]), (f32)((SuccessEquipList *)arg0)->window.slides[3].current, 32.0f);
     }
     return r != 0;
 }
@@ -351,24 +353,24 @@ extern "C" u32 SuccessEquipList_Slide(void *arg0, int arg1) {
 extern "C" s32 SuccessEquipList_FadeBackground(void *p) {
     u8 *arg0 = (u8 *)p;
     s16 v;
-    switch (*(s8 *)(arg0 + 0xCE)) {
+    switch ((s8)((SuccessEquipList *)arg0)->unkCE) {
     case 0:
         return 0;
     case 1: {
         f32 f = 0.6f;
-        v = SuccessWindow_FadeShade(0, *(void **)(arg0 + 0xC8), 0x33, *(s16 *)(arg0 + 0xCC), f);
-        *(s16 *)(arg0 + 0xCC) = v;
+        v = SuccessWindow_FadeShade(0, ((SuccessEquipList *)arg0)->unkC8, 0x33, ((SuccessEquipList *)arg0)->unkCC, f);
+        ((SuccessEquipList *)arg0)->unkCC = v;
         if (v >= 0xFF) {
-            *(s8 *)(arg0 + 0xCE) = 0;
+            ((SuccessEquipList *)arg0)->unkCE = 0;
         }
         break;
     }
     case 2: {
         f32 f = 0.6f;
-        v = SuccessWindow_FadeShade(1, *(void **)(arg0 + 0xC8), 0x33, *(s16 *)(arg0 + 0xCC), f);
-        *(s16 *)(arg0 + 0xCC) = v;
+        v = SuccessWindow_FadeShade(1, ((SuccessEquipList *)arg0)->unkC8, 0x33, ((SuccessEquipList *)arg0)->unkCC, f);
+        ((SuccessEquipList *)arg0)->unkCC = v;
         if (v == 0) {
-            *(s8 *)(arg0 + 0xCE) = 0;
+            ((SuccessEquipList *)arg0)->unkCE = 0;
         }
         break;
     }
@@ -494,18 +496,18 @@ extern "C" void SuccessEquipList_DrawDetails(void *arg0, s32 page) {
     ((s32 (*)(s32, s32, s32, s32, s32))SuccessEquipList_DrawFramePicture)((s32)(p), (s32)(pic), (s32)(2), (s32)(0x50), (s32)(y));
     SuccessWindow_ShowText(p->x94[page], *(void **)&gSuccessItemTable[id - 1], 0x5D, y + 8);
     if (id < 12) {
-        e = &((Rec *)&lbl_1_bss_BA58[0x2A5C])[idx];
+        e = &((Rec *)&((SuccessState *)lbl_1_bss_BA58)->bats[0].id)[idx];
     } else if (id < 24) {
-        e = &((Rec *)&lbl_1_bss_BA58[0x2A89])[idx];
+        e = &((Rec *)&((SuccessState *)lbl_1_bss_BA58)->gloves[0].id)[idx];
     } else {
-        e = &((Rec *)&lbl_1_bss_BA58[0x2AB6])[idx];
+        e = &((Rec *)&((SuccessState *)lbl_1_bss_BA58)->spikesList[0].id)[idx];
     }
     for (i = 0; i < 3; i++) {
         v = e->gain[i];
         if (v != 0 && e->kind[i] == 8) {
             t = (s32)SuccessParam_GetTopSpeed(lbl_1_bss_E854, lbl_1_bss_BA58);
             t = (s32)((f32)t + (f32)SuccessItem_GetEquippedBonus(lbl_1_bss_E850, 8));
-            if (id == lbl_1_bss_BA58[0x2A54] || id == lbl_1_bss_BA58[0x2A56] || id == lbl_1_bss_BA58[0x2A58]) {
+            if (id == lbl_1_bss_BA58[OFFSET_OF(SuccessState, bat)] || id == lbl_1_bss_BA58[OFFSET_OF(SuccessState, glove)] || id == lbl_1_bss_BA58[OFFSET_OF(SuccessState, spikes)]) {
                 t -= v;
             }
             n = t + v;
@@ -526,20 +528,20 @@ extern "C" void SuccessEquipList_DrawDetails(void *arg0, s32 page) {
 
 /* Draws one picture of the common set on a layer of the list of gear. */
 void SuccessEquipList_DrawFramePicture(SuccessEquipList *self, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)((u8 *)self + 0x70 + arg1 * 4)), FILE_ScsDispBase1, lbl_1_data_50394[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(self->unk70[arg1]), FILE_ScsDispBase1, lbl_1_data_50394[arg2], arg3, arg4);
     self->unk90 = self->unk90 | (1 << arg1);
 }
 
 /* Draws one picture of its own set on a layer of the list of gear. */
 void SuccessEquipList_DrawPicture(SuccessEquipList *self, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)((u8 *)self + 0x70 + arg1 * 4)), FILE_ScsItemEqp, lbl_1_data_50370[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(self->unk70[arg1]), FILE_ScsItemEqp, lbl_1_data_50370[arg2], arg3, arg4);
     self->unk90 = self->unk90 | (1 << arg1);
 }
 
 /* Draws a number or a small sign on a layer of the list of gear. */
 void SuccessEquipList_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    u16 *flags = (u16 *)(arg0 + 0x90);
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x70 + arg1 * 4)), FILE_ScsItemEqp, lbl_1_data_503B8[arg2], arg3, arg4);
+    u16 *flags = (u16 *)&((SuccessEquipList *)arg0)->unk90;
+    SurfBuilder_AddFromFileAt((void *)(((SuccessEquipList *)arg0)->unk70[arg1]), FILE_ScsItemEqp, lbl_1_data_503B8[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 #pragma use_lmw_stmw on
@@ -639,38 +641,38 @@ void SuccessEquipList_DrawBonus(void *arg0, s32 page, s32 side, u32 kind, s32 n,
 #pragma cplusplus on
 /* Draws the cursor of the list of gear. */
 extern "C" void SuccessEquipList_DrawCursor(SuccessEquipList *self) {
-    Obj1F01B0 *obj = *(Obj1F01B0 **)((u8 *)self + 0x38);
+    Obj1F01B0 *obj = ((Obj1F01B0 *)self->window.unk38);
     if (obj != 0) {
         delete obj;
-        *(Obj1F01B0 **)((u8 *)self + 0x38) = 0;
+        self->window.unk38 = 0;
     }
-    self->surfBuilder38 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->surfBuilder38, FILE_ScsDispBase1, lbl_1_data_50394[(s8)self->unk42]);
-    Picture_SetData(self->unk3C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0x38)), 1)));
-    Pane_SetPosXY(self->unk3C, (f32)((s8)self->unk40 * 0x2C + 0x27), 168.0f);
-    (*(Obj1EBD04 **)((u8 *)self + 0x3C))->vf10(1);
+    self->window.unk38 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(self->window.unk38, FILE_ScsDispBase1, lbl_1_data_50394[(s8)self->window.unk42]);
+    Picture_SetData(self->window.picture, (void *)((s32)SurfBuilder_Build((void *)((s32)self->window.unk38), 1)));
+    Pane_SetPosXY(self->window.picture, (f32)((s8)self->window.unk40 * 0x2C + 0x27), 168.0f);
+    (((Obj1EBD04 *)self->window.picture))->vf10(1);
 }
 
 #pragma cplusplus on
 /* Builds the hidden window that asks whether to discard. */
 extern "C" void SuccessEquipList_BuildDiscardWindow(SuccessEquipList *self) {
     s32 mgr;
-    self->emptyD4 = Picture_AddEmpty(self->unk80);
+    self->emptyD4 = Picture_AddEmpty(((void *)self->unk70[4]));
     self->surfBuilderD0 = SurfBuilder_Create(0x40);
     mgr = (s32)SuccessStage_Get();
     if (mgr != 0) {
         SuccessWindow_SetHelpBox((void *)mgr, self->emptyD4, self->surfBuilderD0, 0, 0xE, 5);
     }
-    (*(Obj1EBD04 **)((u8 *)self + 0xD4))->vf10(0);
+    (((Obj1EBD04 *)self->emptyD4))->vf10(0);
     self->text = SuccessWindow_CreateText(self->emptyD4, 0x1A, 0x1A, 0);
     self->unkE8 = 0;
-    ((u8 *)self)[0xEB] = 0;
+    self->unkEB = 0;
     self->unkEA = 0;
     self->surfBuilderD8 = SurfBuilder_Create(0x40);
-    self->emptyDC = Picture_AddEmpty(self->unk80);
+    self->emptyDC = Picture_AddEmpty(((void *)self->unk70[4]));
     SurfBuilder_AddFromFile(self->surfBuilderD8, FILE_ScsDispBase1, 0x4000C704);
-    Picture_SetData(self->emptyDC, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0xD8)), 1)));
-    (*(Obj1EBD04 **)((u8 *)self + 0xDC))->vf10(0);
+    Picture_SetData(self->emptyDC, (void *)((s32)SurfBuilder_Build((void *)((s32)self->surfBuilderD8), 1)));
+    (((Obj1EBD04 *)self->emptyDC))->vf10(0);
     self->unkE4 = 0;
 }
 #pragma cplusplus reset
@@ -696,41 +698,41 @@ extern "C" s32 SuccessEquipList_AnswerDiscard(void *p);
 /* Moves the discard question in and out and waits for the answer. */
 extern "C" void SuccessEquipList_UpdateDiscard(void *p) {
     u8 *arg0 = (u8 *)p;
-    s8 state = arg0[0xE4];
+    s8 state = ((SuccessEquipList *)arg0)->unkE4;
     if (state != 0) {
         if (state == 1) {
-            *(s16 *)(arg0 + 0xE6) += 0x14;
-            if (*(s16 *)(arg0 + 0xE6) >= 0xF) {
-                *(s16 *)(arg0 + 0xE6) = 0xF;
-                arg0[0xE8] = 1;
-                arg0[0xEA] = 0xC;
-                arg0[0xEB] = 0;
-                arg0[0xE4]++;
+            ((SuccessEquipList *)arg0)->unkE6 += 0x14;
+            if (((SuccessEquipList *)arg0)->unkE6 >= 0xF) {
+                ((SuccessEquipList *)arg0)->unkE6 = 0xF;
+                ((SuccessEquipList *)arg0)->unkE8 = 1;
+                ((SuccessEquipList *)arg0)->unkEA = 0xC;
+                ((SuccessEquipList *)arg0)->unkEB = 0;
+                ((SuccessEquipList *)arg0)->unkE4++;
             }
             SuccessEquipList_PlaceDiscardWindow(arg0);
         } else if (state < 0x5A) {
             if (SuccessEquipList_AnswerDiscard(arg0) != 0) {
-                arg0[0xE8] = 0;
+                ((SuccessEquipList *)arg0)->unkE8 = 0;
                 SuccessEquipList_BlinkDiscardChoice(arg0);
-                arg0[0xE4] = 0x5A;
+                ((SuccessEquipList *)arg0)->unkE4 = 0x5A;
             }
         } else if (state == 0x5A) {
-            *(s16 *)(arg0 + 0xE6) -= 0x14;
+            ((SuccessEquipList *)arg0)->unkE6 -= 0x14;
             SuccessEquipList_PlaceDiscardWindow(arg0);
-            if (*(s16 *)(arg0 + 0xE6) <= -0x50) {
-                ((Obj1EBD04 *)*(void **)(arg0 + 0xD4))->vf10(0);
-                ((Obj1EBD04 *)*(void **)(arg0 + 0xE0))->vf10(0);
-                arg0[0xE4] = 0;
+            if (((SuccessEquipList *)arg0)->unkE6 <= -0x50) {
+                ((Obj1EBD04 *)((SuccessEquipList *)arg0)->emptyD4)->vf10(0);
+                ((Obj1EBD04 *)((SuccessEquipList *)arg0)->text)->vf10(0);
+                ((SuccessEquipList *)arg0)->unkE4 = 0;
             }
         } else {
-            arg0[0xE4]++;
+            ((SuccessEquipList *)arg0)->unkE4++;
         }
-        if (*(s8 *)(arg0 + 0xE8) != 0) {
-            u8 count = arg0[0xEA] + 1;
-            arg0[0xEA] = count;
+        if ((s8)((SuccessEquipList *)arg0)->unkE8 != 0) {
+            u8 count = ((SuccessEquipList *)arg0)->unkEA + 1;
+            ((SuccessEquipList *)arg0)->unkEA = count;
             if ((s8)count >= 0xC) {
-                arg0[0xEA] = 0;
-                arg0[0xEB] ^= 1;
+                ((SuccessEquipList *)arg0)->unkEA = 0;
+                *(u8 *)&((SuccessEquipList *)arg0)->unkEB ^= 1;
                 SuccessEquipList_BlinkDiscardChoice(arg0);
             }
         }
@@ -755,19 +757,19 @@ extern "C" s32 SuccessEquipList_AnswerDiscard(void *arg0) {
             v = 0;
             switch (p->page) {
             case 0:
-                if (lbl_1_bss_BA58[0x2A54] == 0) {
+                if (((SuccessState *)lbl_1_bss_BA58)->bat == 0) {
                     id = 1;
                     v = SuccessItem_FindGearSlot(lbl_1_bss_E850, 1, 0);
                 }
                 break;
             case 1:
-                if (lbl_1_bss_BA58[0x2A56] == 0) {
+                if (((SuccessState *)lbl_1_bss_BA58)->glove == 0) {
                     id = 12;
                     v = SuccessItem_FindGearSlot(lbl_1_bss_E850, 12, 0);
                 }
                 break;
             case 2:
-                if (lbl_1_bss_BA58[0x2A58] == 0) {
+                if (((SuccessState *)lbl_1_bss_BA58)->spikes == 0) {
                     id = 24;
                     v = SuccessItem_FindGearSlot(lbl_1_bss_E850, 24, 0);
                 }
@@ -813,7 +815,7 @@ extern "C" s32 SuccessEquipList_AnswerDiscard(void *arg0) {
 /* Places the discard window at its current height. */
 extern "C" void SuccessEquipList_PlaceDiscardWindow(void *p) {
     u8 *arg0 = (u8 *)p;
-    Pane_SetPosXY(*(void **)(arg0 + 0xD4), 0.0f, (f32)*(s16 *)(arg0 + 0xE6));
+    Pane_SetPosXY(((SuccessEquipList *)arg0)->emptyD4, 0.0f, (f32)*(s16 *)&((SuccessEquipList *)arg0)->unkE6);
 }
 
 extern void* gSuccessItemMenu[];

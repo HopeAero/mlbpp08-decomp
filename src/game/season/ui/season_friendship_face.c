@@ -1,5 +1,6 @@
 /* SeasonFriendshipFace. Code from 0x6B5340 to 0x6B54E4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -37,13 +38,14 @@ public:
     virtual void v3C();
 };
 typedef struct SeasonFriendshipFace {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ VObjB *unkDC;
 } SeasonFriendshipFace;
 extern "C" void *SeasonFriendshipFace_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
         VObjB *o;
-        if ((VObjB **)(arg0 + 0xDC) != 0 && (o = ((SeasonFriendshipFace *)arg0)->unkDC) != 0 && o != 0) {
+        if ((VObjB **)(arg0 + OFFSET_OF(SeasonFriendshipFace, unkDC)) != 0 && (o = ((SeasonFriendshipFace *)arg0)->unkDC) != 0 && o != 0) {
             o->vf08(1);
         }
         Pane_Destroy(arg0, 0);
@@ -58,8 +60,8 @@ extern "C" void *SeasonFriendshipFace_New(void *arg0) {
     void *p = Memory_New(0xE0);
     if (p != 0) {
         Pane_Create(p);
-        *(void **)p = lbl_1_data_161880;
-        *(s32 *)((u8 *)p + 0xDC) = 0;
+        ((SeasonFriendshipFace *)p)->vtable = lbl_1_data_161880;
+        *(s32 *)&((SeasonFriendshipFace *)p)->unkDC = 0;
     }
     if (p != 0) {
         Screen_AttachNode(p, arg0);

@@ -9,6 +9,9 @@
 #include "engine/gfx/camera.h"
 #include "engine/math/vec.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/quick_play/mini_match_state.h"
+#include "game/stadium/stadium_data.h"
+#include "engine/gfx/types.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 extern MSortState I296;
@@ -46,8 +49,8 @@ extern "C" {
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].state != 0) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].step >= 2) return 1;
     return 0;
 }
 
@@ -263,14 +266,14 @@ extern "C" void SideChangeCamera_Apply(void *arg0, void *arg1) {
         RecordedCamera_Apply(self->model, node);
         return;
     }
-    *(f32 *)(node + 0x40) = self->pos[0];
-    *(f32 *)(node + 0x44) = self->pos[1];
-    *(f32 *)(node + 0x48) = self->pos[2];
-    *(f32 *)(node + 0x4C) = self->pos[3];
-    *(f32 *)(node + 0x60) = self->rot[0];
-    *(f32 *)(node + 0x64) = self->rot[1];
-    *(f32 *)(node + 0x68) = self->rot[2];
-    *(f32 *)(node + 0x6C) = self->rot[3];
+    ((Camera *)node)->eye.x = self->pos[0];
+    ((Camera *)node)->eye.y = self->pos[1];
+    ((Camera *)node)->eye.z = self->pos[2];
+    ((Camera *)node)->eye.w = self->pos[3];
+    ((Camera *)node)->target.x = self->rot[0];
+    ((Camera *)node)->target.y = self->rot[1];
+    ((Camera *)node)->target.z = self->rot[2];
+    ((Camera *)node)->target.w = self->rot[3];
     angle = 0.42656f * self->time;
     if (angle < 0.0f) {
         angle = 0.042656f;
@@ -354,30 +357,30 @@ void SideChangeCamera_SetShot(void *arg0, void *arg1) {
     self->update = __ptmf_null;
     switch ((u32)arg1) {
         case 0: {
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 8);
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 13);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 8);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 13);
             self->time = 6.0f;
             self->update = s_update0;
             break;
         }
         case 1: {
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 7);
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 13);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 7);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 13);
             self->time = 6.0f;
             self->update = s_update1;
             break;
         }
         case 2: {
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 9);
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 13);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 9);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 13);
             self->time = 6.0f;
             self->update = s_update2;
             break;
         }
         case 3: {
             f32 offset[4] __attribute__((aligned(16)));
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 12);
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 7);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 12);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 7);
             self->time = 30.0f;
             self->spin = 0.0015f;
             VEC4_SET(offset, 0.0f, 0.0f, 0.5133695f);
@@ -387,8 +390,8 @@ void SideChangeCamera_SetShot(void *arg0, void *arg1) {
         }
         case 4: {
             f32 offset[4] __attribute__((aligned(16)));
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 2);
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 14);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 2);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 14);
             self->time = 16.0f;
             self->spin = 0.0f;
             VEC4_SET(offset, 0.5133695f, 0.0f, 0.4106956f);
@@ -398,8 +401,8 @@ void SideChangeCamera_SetShot(void *arg0, void *arg1) {
         }
         case 5: {
             f32 offset[4] __attribute__((aligned(16)));
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 1);
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 9);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 1);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 9);
             self->time = 25.0f;
             self->spin = 0.0009f;
             VEC4_SET(offset, 0.0f, 0.0f, -0.5133695f);
@@ -409,8 +412,8 @@ void SideChangeCamera_SetShot(void *arg0, void *arg1) {
         }
         case 6: {
             f32 offset[4] __attribute__((aligned(16)));
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 2);
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 17);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 2);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 17);
             self->spin = 0.0015f;
             VEC4_SET(offset, 0.0f, 0.0f, 1.026739f);
             VEC4_COPY(self->offset, offset);
@@ -420,12 +423,12 @@ void SideChangeCamera_SetShot(void *arg0, void *arg1) {
         }
         case 7: {
             f32 offset[4] __attribute__((aligned(16)));
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 9);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 9);
             if (*(f32 *)Ballpark_GetFieldingDugout(gStadium[0]) < 0.0f) {
-                PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 17);
+                PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 17);
                 self->spin = -0.001f;
             } else {
-                PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 16);
+                PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 16);
                 self->spin = 0.001f;
             }
             VEC4_SET(offset, 0.0f, 0.25668475f, 1.026739f);
@@ -436,10 +439,10 @@ void SideChangeCamera_SetShot(void *arg0, void *arg1) {
         }
         case 8: {
             f32 offset[4] __attribute__((aligned(16)));
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 2);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 2);
             self->pos[1] = 102.673904f;
             self->look[1] = 102.673904f;
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 17);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 17);
             self->spin = 0.001f;
             VEC4_SET(offset, 0.0f, 0.0f, 0.0f);
             VEC4_COPY(self->offset, offset);
@@ -449,8 +452,8 @@ void SideChangeCamera_SetShot(void *arg0, void *arg1) {
         }
         case 9: {
             f32 offset[4] __attribute__((aligned(16)));
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 12);
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 8);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 12);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 8);
             self->pos[2] -= 10.0f;
             self->time = 30.0f;
             self->spin = -0.0015f;
@@ -461,8 +464,8 @@ void SideChangeCamera_SetShot(void *arg0, void *arg1) {
         }
         case 10: {
             f32 offset[4] __attribute__((aligned(16)));
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 1);
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 14);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 1);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 14);
             self->time = 16.0f;
             self->spin = 0.0f;
             VEC4_SET(offset, -0.5133695f, 0.0f, 0.4106956f);
@@ -472,8 +475,8 @@ void SideChangeCamera_SetShot(void *arg0, void *arg1) {
         }
         case 11: {
             f32 offset[4] __attribute__((aligned(16)));
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 2);
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 9);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 2);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 9);
             self->time = 25.0f;
             self->spin = -0.0015f;
             VEC4_SET(offset, 0.0f, -0.5133695f, 0.0f);
@@ -483,8 +486,8 @@ void SideChangeCamera_SetShot(void *arg0, void *arg1) {
         }
         case 12: {
             f32 offset[4] __attribute__((aligned(16)));
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 1);
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 16);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 1);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 16);
             self->spin = 0.001f;
             VEC4_SET(offset, 0.0f, 0.0f, -1.026739f);
             VEC4_COPY(self->offset, offset);
@@ -494,10 +497,10 @@ void SideChangeCamera_SetShot(void *arg0, void *arg1) {
         }
         case 13: {
             f32 offset[4] __attribute__((aligned(16)));
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 1);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 1);
             self->pos[1] = 154.01085f;
             self->look[1] = 102.673904f;
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 16);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 16);
             self->spin = -0.001f;
             VEC4_SET(offset, 0.0f, 0.0f, 0.0f);
             VEC4_COPY(self->offset, offset);
@@ -507,12 +510,12 @@ void SideChangeCamera_SetShot(void *arg0, void *arg1) {
         }
         case 14: {
             f32 offset[4] __attribute__((aligned(16)));
-            PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 9);
+            PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 9);
             if (*(f32 *)Ballpark_GetFieldingDugout(gStadium[0]) < 0.0f) {
-                PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 17);
+                PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 17);
                 self->spin = -0.001f;
             } else {
-                PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->look, 16);
+                PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->look, 16);
                 self->spin = 0.001f;
             }
             VEC4_SET(offset, 0.0f, 0.25668475f, 1.026739f);
@@ -616,7 +619,7 @@ void SideChangeCamera_StartHomeStands(u8 *arg0) {
     ((f32 *)(((SideChangeCamera *)arg0)->obj10))[2] = a[2];
     ((f32 *)(((SideChangeCamera *)arg0)->obj10))[3] = a[3];
     ((SideChangeCamera *)arg0)->unk58 = 35.0f;
-    PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, ((SideChangeCamera *)arg0)->obj20, 0xB);
+    PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, ((SideChangeCamera *)arg0)->obj20, 0xB);
     b[0] = 0.0f;
     b[1] = 155.0f;
     b[2] = 165.0f;
@@ -823,9 +826,9 @@ s32 SideChangeCamera_StartFollow(u8 *arg0, s32 arg1, f32 *from, f32 arg3) {
         return 0;
     }
     if (self->look[0] < -100.0f) {
-        PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 1);
+        PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 1);
     } else {
-        PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, self->pos, 2);
+        PlayCamera_GetPlace((u8 *)&((Stadium *)Ballpark_GetStadium())->unk40, self->pos, 2);
     }
     self->player = arg1;
     self->update = (*(Unk6F388 *)lbl_1_data_6F3AC);

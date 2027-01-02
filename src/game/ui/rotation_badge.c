@@ -1,5 +1,8 @@
 /* RotationBadge, SkipMessageWindow and WindowBox. Code from 0x105600 to 0x105EE4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/ui/window_box_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
@@ -20,15 +23,16 @@
 #include "game/ui/blinker.h"
 #include "game/ui/window_box.h"
 
-/* Rotation Badge: 0x100 bytes. */
+/* 0x100 bytes */
 typedef struct RotationBadge {
-    u8 pad0[0xF4];
+    /* 000 */ Picture picture;
     /* 0F4 */ void *unkF4;
-    /* 00F8 */ u8 objF8[0x1];
-    /* 00F9 */ u8 objF9[0x1];
+    /* 0F8 */ u8 unkF8;
+    /* 0F9 */ u8 unkF9;
     /* 0FA */ u8 unkFA;
-    u8 padFB[0x5];
+    /* 0FB */ u8 padFB[0x5];
 } RotationBadge;
+
 extern void* lbl_1_data_19AB8[];
 
 #pragma cplusplus on
@@ -67,8 +71,8 @@ extern "C" void *RotationBadge_Create(void *arg0) {
     Picture_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_19A58);
     ((RotationBadge *)arg0)->unkF4 = 0;
-    *(((RotationBadge *)arg0)->objF8) = 0;
-    *(((RotationBadge *)arg0)->objF9) = 0;
+    *((&((RotationBadge *)arg0)->unkF8)) = 0;
+    *((&((RotationBadge *)arg0)->unkF9)) = 0;
     *((u8 *)&((RotationBadge *)arg0)->unkFA) = 0;
     return arg0;
 }
@@ -92,11 +96,11 @@ extern "C" void *RotationBadge_Destroy(void *arg0, s32 arg1) {
 
 extern "C" void RotationBadge_Draw(void *arg0) {
     if ((u32)Engine_GetFrameCount() % 5 == 0) {
-        (*(((RotationBadge *)arg0)->objF8))++;
-        if (*(((RotationBadge *)arg0)->objF8) > 9) {
-            *(((RotationBadge *)arg0)->objF8) = 0;
+        (*((&((RotationBadge *)arg0)->unkF8)))++;
+        if (*((&((RotationBadge *)arg0)->unkF8)) > 9) {
+            *((&((RotationBadge *)arg0)->unkF8)) = 0;
         }
-        Picture_SetPaletteOffset(arg0, *(((RotationBadge *)arg0)->objF9) + *(((RotationBadge *)arg0)->objF8));
+        Picture_SetPaletteOffset(arg0, *((&((RotationBadge *)arg0)->unkF9)) + *((&((RotationBadge *)arg0)->unkF8)));
     }
     Pane_Draw(arg0);
 }
@@ -121,18 +125,18 @@ extern "C" void RotationBadge_SetNumber(u8 *arg0, u32 arg1) {
     } else {
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(((RotationBadge *)arg0)->unkF4, 25.0f, 23.0f);
     }
-    NumberText_SetValue(*(void **)(arg0 + 0xF4), arg1, 1, 0);
+    NumberText_SetValue(*(void **)(arg0 + OFFSET_OF(RotationBadge, unkF4)), arg1, 1, 0);
     ((RotationBadge *)arg0)->unkFA = arg1;
 }
 
 extern "C" void RotationBadge_SetHighlighted(u8 *arg0, s32 arg1) {
-    arg0[0xF9] = 0;
+    ((RotationBadge *)arg0)->unkF9 = 0;
     switch (arg1) {
     case 0:
-        arg0[0xF9] = 0;
+        ((RotationBadge *)arg0)->unkF9 = 0;
         break;
     case 1:
-        arg0[0xF9] = 0x10;
+        ((RotationBadge *)arg0)->unkF9 = 0x10;
         break;
     }
 }
@@ -148,27 +152,33 @@ extern "C" void *RotationBadge_New(void *arg0) {
     return p;
 }
 
+/* 0x1B0 bytes */
 typedef struct SkipMessageWindow {
-    /* 0000 */ u8 pad0[0x158];
-    /* 0158 */ s32 unk158;
-    /* 015C */ u8 pad15C[0x34];
-    /* 0190 */ f32 unk190;
-    /* 0194 */ f32 unk194;
-    /* 0198 */ u8 pad198[0xC];
-    /* 01A4 */ VObj108114 *unk1A4;
-    /* 01A8 */ VObj108114 *unk1A8;
-    /* 01AC */ void *unk1AC;
+    /* 000 */ WindowBox box;
+    /* 180 */ f32 unk180;
+    /* 184 */ f32 unk184;
+    /* 188 */ f32 unk188;
+    /* 18C */ f32 unk18C;
+    /* 190 */ f32 unk190;
+    /* 194 */ f32 unk194;
+    /* 198 */ f32 unk198;
+    /* 19C */ f32 unk19C;
+    /* 1A0 */ s32 unk1A0;
+    /* 1A4 */ void *unk1A4;
+    /* 1A8 */ void *unk1A8;
+    /* 1AC */ void *unk1AC;
 } SkipMessageWindow;
+
 #pragma inline_depth(reset)
 extern "C" void *SkipMessageWindow_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj108114 *obj = ((SkipMessageWindow *)arg0)->unk1A4;
+        VObj108114 *obj = ((VObj108114 *)((SkipMessageWindow *)arg0)->unk1A4);
         *(void **)arg0 = lbl_1_data_19AB8;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             ((SkipMessageWindow *)arg0)->unk1A4 = 0;
         }
-        obj = ((SkipMessageWindow *)arg0)->unk1A8;
+        obj = ((VObj108114 *)((SkipMessageWindow *)arg0)->unk1A8);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             ((SkipMessageWindow *)arg0)->unk1A8 = 0;
@@ -198,18 +208,18 @@ extern "C" void *SkipMessageWindow_New(void *arg0, void *arg1, s32 arg2, void *a
     if (p != 0) {
         WindowBox_Create(p, arg3);
         *(void **)p = lbl_1_data_19AB8;
-        *(f32 *)(p + 0x188) = 0.0f;
-        *(f32 *)(p + 0x184) = 0.0f;
-        *(f32 *)(p + 0x180) = 0.0f;
-        *(f32 *)(p + 0x18C) = 1.0f;
-        *(f32 *)(p + 0x198) = 0.0f;
-        *(f32 *)(p + 0x194) = 0.0f;
-        *(f32 *)(p + 0x190) = 0.0f;
-        *(f32 *)(p + 0x19C) = 1.0f;
-        *(s32 *)(p + 0x1A0) = arg2;
-        *(s32 *)(p + 0x1A4) = 0;
-        *(s32 *)(p + 0x1A8) = 0;
-        *(s32 *)(p + 0x1AC) = 0;
+        ((SkipMessageWindow *)p)->unk188 = 0.0f;
+        ((SkipMessageWindow *)p)->unk184 = 0.0f;
+        ((SkipMessageWindow *)p)->unk180 = 0.0f;
+        ((SkipMessageWindow *)p)->unk18C = 1.0f;
+        ((SkipMessageWindow *)p)->unk198 = 0.0f;
+        ((SkipMessageWindow *)p)->unk194 = 0.0f;
+        ((SkipMessageWindow *)p)->unk190 = 0.0f;
+        ((SkipMessageWindow *)p)->unk19C = 1.0f;
+        ((SkipMessageWindow *)p)->unk1A0 = arg2;
+        ((SkipMessageWindow *)p)->unk1A4 = 0;
+        ((SkipMessageWindow *)p)->unk1A8 = 0;
+        ((SkipMessageWindow *)p)->unk1AC = 0;
     }
     if (p != 0) {
         if (SkipMessageWindow_Build((S105B10 *)p, arg0) == 0) {
@@ -759,7 +769,7 @@ extern "C" void SkipMessageWindow_SetText(u8 *arg0, s32 arg1) {
 
 extern "C" s32 SkipMessageWindow_ShowOpenedContents(u8 *arg0) {
     s32 r = 0;
-    if (((SkipMessageWindow *)arg0)->unk158 == 2 && arg0[0x17D] == 0) {
+    if ((s32)((SkipMessageWindow *)arg0)->box.unk158 == 2 && ((SkipMessageWindow *)arg0)->box.unk17D == 0) {
         r = 1;
     }
     if (r != 0) {
@@ -772,25 +782,25 @@ extern "C" s32 SkipMessageWindow_ShowOpenedContents(u8 *arg0) {
 
 extern "C" void SkipMessageWindow_StartClosing(u8 *arg0) {
     f32 v = 1.0f;
-    arg0[0x17D] = 1;
+    ((SkipMessageWindow *)arg0)->box.unk17D = 1;
     WindowBox_SetScale(arg0, v, v);
     (((VObj105DE4 *)((SkipMessageWindow *)arg0)->unk1A8))->vf08(0);
     AcceptPrompt_SetVisible(((SkipMessageWindow *)arg0)->unk1AC, 0);
 }
 
 extern "C" void WindowBox_SetInnerHeight(u8 *arg0, f32 arg1) {
-    *(f32 *)(arg0 + 0x178) = arg1;
+    ((WindowBox *)arg0)->unk178 = arg1;
     WindowBox_ApplySize(arg0);
 }
 
 extern "C" void WindowBox_SetInnerWidth(u8 *arg0, f32 arg1) {
-    *(f32 *)(arg0 + 0x174) = arg1;
+    ((WindowBox *)arg0)->unk174 = arg1;
     WindowBox_ApplySize(arg0);
 }
 
 extern "C" void WindowBox_SetInnerSize(u8 *arg0, f32 arg1, f32 arg2) {
-    *(f32 *)(arg0 + 0x174) = arg1;
-    *(f32 *)(arg0 + 0x178) = arg2;
+    ((WindowBox *)arg0)->unk174 = arg1;
+    ((WindowBox *)arg0)->unk178 = arg2;
     WindowBox_ApplySize(arg0);
 }
 

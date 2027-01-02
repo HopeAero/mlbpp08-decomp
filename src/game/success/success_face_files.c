@@ -1,5 +1,8 @@
 /* SuccessFaceFiles and Success. Code from 0x1E51E8 to 0x1E6370 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_face_files_data.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
@@ -140,14 +143,14 @@ s32 SuccessFaceFiles_Load(void *arg0, s32 arg1) {
 
 /* Empties the six places. */
 void SuccessFaceFiles_Init(s32 *arg0) {
-    arg0[15] = 0;
-    arg0[16] = 0;
-    arg0[17] = 0;
-    arg0[18] = 0;
-    arg0[19] = 0;
-    arg0[20] = 0;
-    arg0[14] = 0;
-    ((u8 *)arg0)[0x54] = 0;
+    ((SuccessFaceFiles *)arg0)->unk3C = 0;
+    ((SuccessFaceFiles *)arg0)->unk40 = 0;
+    ((SuccessFaceFiles *)arg0)->unk44 = 0;
+    ((SuccessFaceFiles *)arg0)->unk48 = 0;
+    ((SuccessFaceFiles *)arg0)->unk4C = 0;
+    ((SuccessFaceFiles *)arg0)->unk50 = 0;
+    ((SuccessFaceFiles *)arg0)->unk38 = 0;
+    ((SuccessFaceFiles *)arg0)->isLoading = 0;
 }
 
 /* Watches whether the pictures asked for have arrived. */
@@ -201,10 +204,10 @@ void Success_RollStartAilment(void) {
     switch (Rand_RollDice(3, 1)) {
     case 1:
     case 2:
-        lbl_1_bss_BA58[0x13A] |= 0x80;
+        ((SuccessState *)lbl_1_bss_BA58)->ailments |= 0x80;
         break;
     case 3:
-        lbl_1_bss_BA58[0x13A] |= 0x40;
+        ((SuccessState *)lbl_1_bss_BA58)->ailments |= 0x40;
         break;
     }
 }
@@ -237,7 +240,7 @@ void Success_RollNewPlayer(void) {
         tbl = (Row *)lbl_1_data_47EBC;
         fn_1_7750(lbl_1_bss_BA58, 2);
         special = 1;
-        ((Bits *)&lbl_1_bss_BA58[0x139])->b4 = 1;
+        ((Bits *)&((SuccessState *)lbl_1_bss_BA58)->flags139)->b4 = 1;
     } else {
         tbl = (Row *)lbl_1_data_47DC0;
     }
@@ -360,19 +363,19 @@ void Success_RollNewPlayer(void) {
         r = Rand_Range(99);
         switch (r) {
         case 5: case 6: case 7: case 8: case 9:
-            ((Bits *)&lbl_1_bss_BA58[0x139])->b4 = 1;
+            ((Bits *)&((SuccessState *)lbl_1_bss_BA58)->flags139)->b4 = 1;
             k = Rand_Range(9);
             if (k != 0) {
                 if (k == 1) {
                     ((void (*)(void))Success_RollStartAilment)();
                 } else {
                     ((void (*)(void))Success_RollStartAilment)();
-                    ((Bits *)&lbl_1_bss_BA58[0x13A])->b4 = 1;
+                    ((Bits *)&((SuccessState *)lbl_1_bss_BA58)->ailments)->b4 = 1;
                 }
             }
             break;
         case 10: case 11: case 12: case 13: case 14:
-            ((Bits *)&lbl_1_bss_BA58[0x139])->b5 = 1;
+            ((Bits *)&((SuccessState *)lbl_1_bss_BA58)->flags139)->b5 = 1;
             if ((u8)Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
                 Player_SetPitchSpeed(lbl_1_bss_BA58, (u8)(Player_GetPitchSpeed(lbl_1_bss_BA58) + 5));
                 Player_SetControl(lbl_1_bss_BA58, (u8)(Player_GetControl(lbl_1_bss_BA58) + 20));
@@ -387,13 +390,13 @@ void Success_RollNewPlayer(void) {
             }
             break;
         case 15: case 16: case 17:
-            ((Bits *)&lbl_1_bss_BA58[0x13A])->b4 = 1;
+            ((Bits *)&((SuccessState *)lbl_1_bss_BA58)->ailments)->b4 = 1;
             if (Rand_Range(1) == 1) {
-                ((Bits *)&lbl_1_bss_BA58[0x139])->b4 = 1;
+                ((Bits *)&((SuccessState *)lbl_1_bss_BA58)->flags139)->b4 = 1;
             }
             break;
         case 18: case 19: case 20:
-            ((Bits *)&lbl_1_bss_BA58[0x13A])->b7 = 1;
+            ((Bits *)&((SuccessState *)lbl_1_bss_BA58)->ailments)->b7 = 1;
             if (Rand_Range(1) == 1) {
                 if ((u8)Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
                     Player_SetStamina(lbl_1_bss_BA58, (u8)(Player_GetStamina(lbl_1_bss_BA58) + 3));
@@ -403,7 +406,7 @@ void Success_RollNewPlayer(void) {
             }
             break;
         case 21: case 22:
-            ((Bits *)&lbl_1_bss_BA58[0x13A])->b6 = 1;
+            ((Bits *)&((SuccessState *)lbl_1_bss_BA58)->ailments)->b6 = 1;
             if (Rand_Range(1) == 1) {
                 if ((u8)Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
                     Player_SetPitchSpeed(lbl_1_bss_BA58, (u8)(Player_GetPitchSpeed(lbl_1_bss_BA58) + 3));
@@ -414,54 +417,54 @@ void Success_RollNewPlayer(void) {
             break;
         }
     }
-    ((Bits *)&lbl_1_bss_BA58[0x138])->b2 = 0;
-    *(s16 *)(lbl_1_bss_BA58 + 0xE4) = 1;
-    lbl_1_bss_BA58[0x2A2C] = 9;
-    *(s16 *)(lbl_1_bss_BA58 + 0xE8) = 100;
-    *(s16 *)(lbl_1_bss_BA58 + 0xEA) = 100;
-    lbl_1_bss_BA58[0x2C48] = 1;
-    lbl_1_bss_BA58[0x2C49] = 2;
-    lbl_1_bss_BA58[0x2C4A] = 1;
-    lbl_1_bss_BA58[0x108] = 0;
-    lbl_1_bss_BA58[0x109] = 0;
-    lbl_1_bss_BA58[0x10A] = 0;
-    lbl_1_bss_BA58[0x10B] = 0;
-    lbl_1_bss_BA58[0x10C] = 0;
-    lbl_1_bss_BA58[0x10D] = 0;
-    lbl_1_bss_BA58[0x10E] = 0;
-    lbl_1_bss_BA58[0x10F] = 0;
-    lbl_1_bss_BA58[0x110] = 0;
+    ((Bits *)&lbl_1_bss_BA58[OFFSET_OF(SuccessState, flags138)])->b2 = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->player.character = 1;
+    ((SuccessState *)lbl_1_bss_BA58)->motivation = 9;
+    ((SuccessState *)lbl_1_bss_BA58)->player.vitality = 100;
+    ((SuccessState *)lbl_1_bss_BA58)->player.maxVitality = 100;
+    ((SuccessState *)lbl_1_bss_BA58)->year = 1;
+    ((SuccessState *)lbl_1_bss_BA58)->month = 2;
+    ((SuccessState *)lbl_1_bss_BA58)->week = 1;
+    ((SuccessState *)lbl_1_bss_BA58)->unk108 = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->outings[0] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->outings[1] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->outings[2] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->outings[3] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->outings[4] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->outings[5] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->outings[6] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->outings[7] = 0;
     for (k = 0; k < 19; k++) {
         lbl_1_bss_BA58[0x112 + k] = 0;
     }
     for (k = 0; k < 19; k++) {
         lbl_1_bss_BA58[0x125 + k] = 0;
     }
-    lbl_1_bss_BA58[0x2C4B] = 10;
-    lbl_1_bss_BA58[0x2C4C] = 0;
-    ((Bits *)&lbl_1_bss_BA58[0x139])->b2 = 0;
-    *(s32 *)(lbl_1_bss_BA58 + 0x2C50) = 200;
-    lbl_1_bss_BA58[0x2D01] = 0;
-    lbl_1_bss_BA58[0x2D02] = 0;
-    lbl_1_bss_BA58[0x2D03] = 0;
-    lbl_1_bss_BA58[0x2D04] = 0;
-    lbl_1_bss_BA58[0x2D11] = 0;
-    lbl_1_bss_BA58[0x2D0D] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->unk2C4B = 10;
+    ((SuccessState *)lbl_1_bss_BA58)->unk2C4C = 0;
+    ((Bits *)&((SuccessState *)lbl_1_bss_BA58)->flags139)->b2 = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->money = 200;
+    ((SuccessState *)lbl_1_bss_BA58)->affections[0] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->affections[1] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->affections[2] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->unk2D04 = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->unk2D11 = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->unk2D0D = 0;
     for (k = 0; k < 16; k++) {
         lbl_1_bss_BA58[0x146 + k] = 0;
     }
-    ((Bits *)&lbl_1_bss_BA58[0x139])->b7 = 0;
-    lbl_1_bss_BA58[0xFE] = 1;
+    ((Bits *)&((SuccessState *)lbl_1_bss_BA58)->flags139)->b7 = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->player.unkFE = 1;
     Player_SetRunsBattedIn(lbl_1_bss_BA58, 0x3FF);
     Player_SetHomeRuns(lbl_1_bss_BA58, 0x3FF);
     Player_SetBattingAverage(lbl_1_bss_BA58, 0x3FF);
     Player_SetEarnedRunAverage(lbl_1_bss_BA58, 0x3FFF);
-    ((Bits *)&lbl_1_bss_BA58[0x138])->b7 = 0;
+    ((Bits *)&lbl_1_bss_BA58[OFFSET_OF(SuccessState, flags138)])->b7 = 0;
     *(f32 *)lbl_1_bss_E7B0 = 0.0f;
-    *(s16 *)(lbl_1_bss_BA58 + 0x2A30) = 10;
-    *(s16 *)(lbl_1_bss_BA58 + 0x2A32) = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->ratings[0] = 10;
+    ((SuccessState *)lbl_1_bss_BA58)->ratings[1] = 0;
     Player_SetRecordTeam(lbl_1_bss_BA58, 0x48);
-    ((Bits *)&lbl_1_bss_BA58[0x139])->b3 = 1;
+    ((Bits *)&((SuccessState *)lbl_1_bss_BA58)->flags139)->b3 = 1;
 }
 
 void * lbl_1_data_4B2F8[62] = {

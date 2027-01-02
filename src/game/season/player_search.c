@@ -1,5 +1,10 @@
 /* PlayerSearch, SeasonFeats and SearchConditionList. Code from 0x58801C to 0x58A7FC of ovl_main. */
 #include "common.h"
+#include "game/roster/club_id_list_data.h"
+#include "game/league/season_feats_data.h"
+#include "game/roster/block_list.h"
+#include "game/roster/offset_of.h"
+#include "game/arrange/player_search_data.h"
 #include "game/types.h"
 #include "engine/memory.h"
 #include "pair.h"
@@ -323,9 +328,9 @@ void SeasonFeats_ClearPitchingFeatRow(void *arg0_, s32 arg1) {
 #pragma cplusplus on
 extern "C" void *PlayerSearch_CreateFiltered(void *arg0) {
     PlayerSearch_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14C818);
-    PlayerSearchFilters_Init((u8 *)arg0 + 0x1554);
-    memset((u8 *)arg0 + 0x1ABC, 0, 2);
+    ((PlayerSearch *)arg0)->vtable = ((u8 *)lbl_1_data_14C818);
+    PlayerSearchFilters_Init(((PlayerSearch *)arg0)->obj1554);
+    memset(((PlayerSearch *)arg0)->obj1ABC, 0, 2);
     ((VObj_588814 *)arg0)->vf1C();
     return arg0;
 }
@@ -445,46 +450,46 @@ void PlayerSearch_ClearFilters(u8 *self) {
     s32 l;
     s32 m;
     PlayerSearch_ResetFilters(self);
-    a[0] = self + 0x156C;
-    a[1] = self + 0x1578;
-    a[2] = self + 0x1584;
-    a[3] = self + 0x15F0;
-    a[4] = self + 0x1648;
-    a[5] = self + 0x1590;
-    b[0] = self + 0x15FC;
-    b[1] = self + 0x1608;
-    b[2] = self + 0x1614;
-    b[3] = self + 0x1620;
-    b[4] = self + 0x162C;
-    b[5] = self + 0x1638;
-    b[6] = self + 0x1654;
-    b[7] = self + 0x1660;
-    c[0] = self + 0x166C;
-    c[1] = self + 0x166E;
+    a[0] = ((PlayerSearch *)self)->obj156C;
+    a[1] = ((PlayerSearch *)self)->obj1578;
+    a[2] = ((PlayerSearch *)self)->obj1584;
+    a[3] = ((PlayerSearch *)self)->obj15F0;
+    a[4] = ((PlayerSearch *)self)->obj1648;
+    a[5] = ((PlayerSearch *)self)->obj1590;
+    b[0] = ((PlayerSearch *)self)->obj15FC;
+    b[1] = ((PlayerSearch *)self)->obj1608;
+    b[2] = ((PlayerSearch *)self)->obj1614;
+    b[3] = ((PlayerSearch *)self)->obj1620;
+    b[4] = ((PlayerSearch *)self)->obj162C;
+    b[5] = ((PlayerSearch *)self)->obj1638;
+    b[6] = ((PlayerSearch *)self)->obj1654;
+    b[7] = ((PlayerSearch *)self)->obj1660;
+    c[0] = ((PlayerSearch *)self)->obj166C;
+    c[1] = ((PlayerSearch *)self)->obj166E;
     for (i = 0; i < 6; i++) ((s32 (*)())RangeFilter_SetPair)(a[i], 0, 0, 0);
     for (j = 0; j < 8; j++) ((void (*)(void *, s32, s32, s32))GradeFilter_SetPair)(b[j], 6, 6, 0);
     for (k = 0; k < 2; k++) ((s32 (*)())fn_1_2E4B0)(c[k], 0, 0);
-    RookieFilter_SetValue(self + 0x1554, 2, 0);
-    fn_1_2E0D8(self + 0x155C, 0x18, 0);
-    ((s32 (*)())PositionFilter_SetValue)(self + 0x1564, 0xE, 0);
-    ((s32 (*)())fn_1_2E4B0)(self + 0x1644, 3, 0);
-    ((s32 (*)())fn_1_2E4B0)(self + 0x1670, 3, 0);
-    for (l = 0; l < 0x85; l++) ((s32 (*)())AbilityFilter_SetValue)(self + 0x1694 + l * 8, 0, 0);
-    memset(self + 0x1ABC, 0, 2);
-    for (m = 0; m < 4; m++) ((s32 (*)())fn_1_2E53C)(self + 0x1674 + m * 8, m, 0);
+    RookieFilter_SetValue(((PlayerSearch *)self)->obj1554, 2, 0);
+    fn_1_2E0D8(((PlayerSearch *)self)->obj155C, 0x18, 0);
+    ((s32 (*)())PositionFilter_SetValue)(((PlayerSearch *)self)->obj1564, 0xE, 0);
+    ((s32 (*)())fn_1_2E4B0)(((PlayerSearch *)self)->obj1644, 3, 0);
+    ((s32 (*)())fn_1_2E4B0)(((PlayerSearch *)self)->obj1670, 3, 0);
+    for (l = 0; l < 0x85; l++) ((s32 (*)())AbilityFilter_SetValue)(((PlayerSearch *)self)->obj1694 + l * 8, 0, 0);
+    memset(((PlayerSearch *)self)->obj1ABC, 0, 2);
+    for (m = 0; m < 4; m++) ((s32 (*)())fn_1_2E53C)(((PlayerSearch *)self)->obj1674 + m * 8, m, 0);
     memset(buf0, 0, 0x14);
-    ((s32 (*)())ShortNameFilter_SetFrom)(self + 0x159C, (s32)buf0, 0);
+    ((s32 (*)())ShortNameFilter_SetFrom)(((PlayerSearch *)self)->obj159C, (s32)buf0, 0);
     memset(buf1, 0, 0x1C);
-    ((s32 (*)())LongNameFilter_SetFrom)(self + 0x15B2, (s32)buf1, 0);
+    ((s32 (*)())LongNameFilter_SetFrom)(((PlayerSearch *)self)->obj15B2, (s32)buf1, 0);
     memset(buf2, 0, 0x1C);
-    ((s32 (*)())LongNameFilter_SetFrom)(self + 0x15D0, (s32)buf2, 0);
+    ((s32 (*)())LongNameFilter_SetFrom)(((PlayerSearch *)self)->obj15D0, (s32)buf2, 0);
 }
 #pragma use_lmw_stmw reset
 
 int Math_ClampIntInRange_588CC0(int lo, int hi, int v);
 void RangeFilter_SetPair(void *arg0, s32 arg1, s32 arg2, u8 arg3);
 
-void PlayerSearch_SetRookieFilter(u8 *arg0, s32 arg1) { RookieFilter_SetValue(arg0 + 0x1554, arg1, 1); }
+void PlayerSearch_SetRookieFilter(u8 *arg0, s32 arg1) { RookieFilter_SetValue(((PlayerSearch *)arg0)->obj1554, arg1, 1); }
 
 static inline s32 conv588C4C(s32 x) { return Math_ClampIntInRange_588CC0(x, 0, 0x3C); }
 /* Leaves on a list of players only those between two ages. */
@@ -512,64 +517,64 @@ void fn_1_588D0C(u8 *arg0, s32 arg1) {
 
 void PositionFilter_SetValue(void *arg0, s32 arg1, u8 arg2);
 void PlayerSearch_SetPositionFilter(u8 *arg0, s32 arg1) {
-    PositionFilter_SetValue(arg0 + 0x1564, arg1, 1);
+    PositionFilter_SetValue(((PlayerSearch *)arg0)->obj1564, arg1, 1);
 }
 
 void PlayerSearch_SetSalaryRange(u8 *arg0, s32 arg1, s32 arg2) {
     arg1 = Math_ClampIntInRange_588CC0(arg1, 0, 0xF423F);
     arg2 = Math_ClampIntInRange_588CC0(arg2, 0, 0xF423F);
-    RangeFilter_SetPair(arg0 + 0x156C, arg1, arg2, 1);
+    RangeFilter_SetPair(((PlayerSearch *)arg0)->obj156C, arg1, arg2, 1);
 }
 
 void PlayerSearch_SetContractYearsRange(u8 *arg0, s32 arg1, s32 arg2) {
     arg1 = Math_ClampIntInRange_588CC0(arg1, 0, 0xA);
     arg2 = Math_ClampIntInRange_588CC0(arg2, 0, 0xA);
-    RangeFilter_SetPair(arg0 + 0x1578, arg1, arg2, 1);
+    RangeFilter_SetPair(((PlayerSearch *)arg0)->obj1578, arg1, arg2, 1);
 }
 
 void PlayerSearch_SetYearsWithTeamRange(u8 *arg0, s32 arg1, s32 arg2) {
     arg1 = Math_ClampIntInRange_588CC0(arg1, 0, 0xA);
     arg2 = Math_ClampIntInRange_588CC0(arg2, 0, 0xA);
-    RangeFilter_SetPair(arg0 + 0x1584, arg1, arg2, 1);
+    RangeFilter_SetPair(((PlayerSearch *)arg0)->obj1584, arg1, arg2, 1);
 }
 
 extern void ShortNameFilter_SetFrom(void *, void *, u8);
 extern void LongNameFilter_SetFrom(void *, void *, u8);
 void PlayerSearch_SetSavedNameFilter(u8 *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    ShortNameFilter_SetFrom(arg0 + 0x159C, (void *)arg1, 1);
+    ShortNameFilter_SetFrom(((PlayerSearch *)arg0)->obj159C, (void *)arg1, 1);
 }
 
 void PlayerSearch_SetLastNameFilter(u8 *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    LongNameFilter_SetFrom(arg0 + 0x15B2, (void *)arg1, 1);
+    LongNameFilter_SetFrom(((PlayerSearch *)arg0)->obj15B2, (void *)arg1, 1);
 }
 
 void PlayerSearch_SetFirstNameFilter(u8 *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    LongNameFilter_SetFrom(arg0 + 0x15D0, (void *)arg1, 1);
+    LongNameFilter_SetFrom(((PlayerSearch *)arg0)->obj15D0, (void *)arg1, 1);
 }
 
 void PlayerSearch_SetTrajectoryRange(u8 *arg0, s32 arg1, s32 arg2) {
     arg1 = Math_ClampIntInRange_588CC0(arg1, 0, 3);
     arg2 = Math_ClampIntInRange_588CC0(arg2, 0, 3);
-    RangeFilter_SetPair(arg0 + 0x15F0, arg1, arg2, 1);
+    RangeFilter_SetPair(((PlayerSearch *)arg0)->obj15F0, arg1, arg2, 1);
 }
 
 void PlayerSearch_SetContactRange(u8 *arg0, s32 arg1, s32 arg2) {
-    GradeFilter_SetPair(arg0 + 0x15FC, arg1, arg2, 1);
+    GradeFilter_SetPair(((PlayerSearch *)arg0)->obj15FC, arg1, arg2, 1);
 }
 
 void PlayerSearch_SetPowerRange(u8 *arg0, s32 arg1, s32 arg2) {
-    GradeFilter_SetPair(arg0 + 0x1608, arg1, arg2, 1);
+    GradeFilter_SetPair(((PlayerSearch *)arg0)->obj1608, arg1, arg2, 1);
 }
 
 void PlayerSearch_SetRunSpeedRange(u8 *arg0, s32 arg1, s32 arg2) {
-    GradeFilter_SetPair(arg0 + 0x1614, arg1, arg2, 1);
+    GradeFilter_SetPair(((PlayerSearch *)arg0)->obj1614, arg1, arg2, 1);
 }
 
 void PlayerSearch_SetArmStrengthRange(u8 *arg0, s32 arg1, s32 arg2) {
-    GradeFilter_SetPair(arg0 + 0x1620, arg1, arg2, 1);
+    GradeFilter_SetPair(((PlayerSearch *)arg0)->obj1620, arg1, arg2, 1);
 }
 
 void fn_1_2E4B0(void *arg0, s32 arg1, u8 arg2);
@@ -578,15 +583,15 @@ u32 Math_GetSmallerUnsigned_589054(u32 a, u32 b);
 s32 Math_GetLargerU8(s32 a, s32 b);
 s32 Pitch_KmhToMph(s32);
 void PlayerSearch_SetFieldingRange(u8 *arg0, s32 arg1, s32 arg2) {
-    GradeFilter_SetPair(arg0 + 0x162C, arg1, arg2, 1);
+    GradeFilter_SetPair(((PlayerSearch *)arg0)->obj162C, arg1, arg2, 1);
 }
 
 void PlayerSearch_SetErrorResistanceRange(u8 *arg0, s32 arg1, s32 arg2) {
-    GradeFilter_SetPair(arg0 + 0x1638, arg1, arg2, 1);
+    GradeFilter_SetPair(((PlayerSearch *)arg0)->obj1638, arg1, arg2, 1);
 }
 
 void PlayerSearch_SetBattingSideFilter(u8 *arg0, s32 arg1) {
-    fn_1_2E4B0(arg0 + 0x1644, arg1, 1);
+    fn_1_2E4B0(((PlayerSearch *)arg0)->obj1644, arg1, 1);
 }
 
 #pragma use_lmw_stmw on
@@ -599,7 +604,7 @@ void PlayerSearch_SetPitchSpeedRange(u8 *arg0, s32 arg1, s32 arg2) {
     }
     arg1 = (u8)Math_ClampU8InRange(arg1, lo, hi);
     arg2 = (u8)Math_ClampU8InRange(arg2, lo, hi);
-    RangeFilter_SetPair(arg0 + 0x1648, arg1, arg2, 1);
+    RangeFilter_SetPair(((PlayerSearch *)arg0)->obj1648, arg1, arg2, 1);
 }
 
 s32 Math_ClampU8InRange(s32 arg0, u8 arg1, u8 arg2) {
@@ -624,33 +629,33 @@ s32 Math_GetLargerU8(s32 a, s32 b) {
 }
 
 void PlayerSearch_SetControlRange(u8 *arg0, s32 arg1, s32 arg2) {
-    GradeFilter_SetPair(arg0 + 0x1654, arg1, arg2, 1);
+    GradeFilter_SetPair(((PlayerSearch *)arg0)->obj1654, arg1, arg2, 1);
 }
 
 void PlayerSearch_SetStaminaRange(u8 *arg0, s32 arg1, s32 arg2) {
-    GradeFilter_SetPair(arg0 + 0x1660, arg1, arg2, 1);
+    GradeFilter_SetPair(((PlayerSearch *)arg0)->obj1660, arg1, arg2, 1);
 }
 
 void PlayerSearch_SetPitchFilter(u8 *arg0, s32 arg1) {
-    fn_1_2E4B0(arg0 + 0x166C, arg1, 1);
+    fn_1_2E4B0(((PlayerSearch *)arg0)->obj166C, arg1, 1);
 }
 
 void PlayerSearch_SetSecondPitchFilter(u8 *arg0, s32 arg1) {
-    fn_1_2E4B0(arg0 + 0x166E, arg1, 1);
+    fn_1_2E4B0(((PlayerSearch *)arg0)->obj166E, arg1, 1);
 }
 
 void PlayerSearch_SetThrowingHandFilter(u8 *arg0, s32 arg1) {
-    fn_1_2E4B0(arg0 + 0x1670, arg1, 1);
+    fn_1_2E4B0(((PlayerSearch *)arg0)->obj1670, arg1, 1);
 }
 
 void PlayerSearch_SetAbilityFilter(u8 *arg0, s32 arg1, s32 arg2) {
     extern void AbilityFilter_SetValue(void *, s32, u8);
-    AbilityFilter_SetValue(arg0 + arg1 * 8 + 0x1694, arg2, 1);
+    AbilityFilter_SetValue(((PlayerSearch *)arg0)->obj1694 + arg1 * 8, arg2, 1);
 }
 
 void PlayerSearch_AddPitcherTypeFilter(u8 *arg0, s32 arg1) {
     extern void fn_1_2E53C(void *, s32, u8);
-    fn_1_2E53C(arg0 + arg1 * 8 + 0x1674, arg1, 1);
+    fn_1_2E53C(((PlayerSearch *)arg0)->obj1674 + arg1 * 8, arg1, 1);
 }
 
 u32 Math_GetSmallerUnsigned_589054(u32 a, u32 b);
@@ -660,7 +665,7 @@ class Cls5890EC { public: virtual void v00(); virtual void v04(); virtual void v
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void PlayerSearch_Reset(Cls5890EC *arg0) {
-    NumberMap_Clear((u8 *)arg0 + 0x1244);
+    NumberMap_Clear(((PlayerSearch *)arg0)->obj1244);
     arg0->v04();
 }
 #pragma cplusplus reset
@@ -789,43 +794,43 @@ extern "C" void PlayerSearch_AddFilterConditions(void *self) {
     u8 *p = (u8 *)self;
     PlayerSearch_AddConditions(self);
     E589130x t1[6] = {
-        {{ 0, -1, fn_1_58D778 }, p + 0x156C}, {{ 0, -1, fn_1_58D7CC }, p + 0x1578}, {{ 0, -1, fn_1_58D820 }, p + 0x1584},
-        {{ 0, -1, SearchCondition_IsTrajectoryInRange }, p + 0x15F0}, {{ 0, -1, SearchCondition_IsPitchSpeedInRange }, p + 0x1648}, {{ 0, -1, fn_1_58D3E0 }, p + 0x1590} };
+        {{ 0, -1, fn_1_58D778 }, ((PlayerSearch *)p)->obj156C}, {{ 0, -1, fn_1_58D7CC }, ((PlayerSearch *)p)->obj1578}, {{ 0, -1, fn_1_58D820 }, ((PlayerSearch *)p)->obj1584},
+        {{ 0, -1, SearchCondition_IsTrajectoryInRange }, ((PlayerSearch *)p)->obj15F0}, {{ 0, -1, SearchCondition_IsPitchSpeedInRange }, ((PlayerSearch *)p)->obj1648}, {{ 0, -1, fn_1_58D3E0 }, ((PlayerSearch *)p)->obj1590} };
     E589130x t2[8] = {
-        {{ 0, -1, SearchCondition_IsContactInRange }, p + 0x15FC}, {{ 0, -1, SearchCondition_IsPowerInRange }, p + 0x1608}, {{ 0, -1, SearchCondition_IsRunSpeedInRange }, p + 0x1614},
-        {{ 0, -1, SearchCondition_IsArmStrengthInRange }, p + 0x1620}, {{ 0, -1, SearchCondition_IsFieldingInRange }, p + 0x162C}, {{ 0, -1, SearchCondition_IsErrorResistanceInRange }, p + 0x1638},
-        {{ 0, -1, SearchCondition_IsControlInRange }, p + 0x1654}, {{ 0, -1, SearchCondition_IsStaminaInRange }, p + 0x1660} };
-    E589130x t3[2] = { {{ 0, -1, SearchCondition_HasPitch }, p + 0x166C}, {{ 0, -1, SearchCondition_HasPitch_58DD84 }, p + 0x166E} };
-    if (ShortNameFilter_IsUsed(p + 0x159C)) {
-        B14589130x a; ShortNameFilter_CopyTo(p + 0x159C, &a);
+        {{ 0, -1, SearchCondition_IsContactInRange }, ((PlayerSearch *)p)->obj15FC}, {{ 0, -1, SearchCondition_IsPowerInRange }, ((PlayerSearch *)p)->obj1608}, {{ 0, -1, SearchCondition_IsRunSpeedInRange }, ((PlayerSearch *)p)->obj1614},
+        {{ 0, -1, SearchCondition_IsArmStrengthInRange }, ((PlayerSearch *)p)->obj1620}, {{ 0, -1, SearchCondition_IsFieldingInRange }, ((PlayerSearch *)p)->obj162C}, {{ 0, -1, SearchCondition_IsErrorResistanceInRange }, ((PlayerSearch *)p)->obj1638},
+        {{ 0, -1, SearchCondition_IsControlInRange }, ((PlayerSearch *)p)->obj1654}, {{ 0, -1, SearchCondition_IsStaminaInRange }, ((PlayerSearch *)p)->obj1660} };
+    E589130x t3[2] = { {{ 0, -1, SearchCondition_HasPitch }, ((PlayerSearch *)p)->obj166C}, {{ 0, -1, SearchCondition_HasPitch_58DD84 }, ((PlayerSearch *)p)->obj166E} };
+    if (ShortNameFilter_IsUsed(((PlayerSearch *)p)->obj159C)) {
+        B14589130x a; ShortNameFilter_CopyTo((u8 *)&((PlayerSearch *)p)->vtable + OFFSET_OF(PlayerSearch, obj159C), &a);
         B28589130x b; memset(&b, 0, 0x28); memcpy(&b, &a, 0x14);
         D0x589(self, step58D89C, &b);
     }
-    if (LongNameFilter_IsUsed(p + 0x15B2)) {
-        B1C589130x a; LongNameFilter_CopyTo(p + 0x15B2, &a);
+    if (LongNameFilter_IsUsed(((PlayerSearch *)p)->obj15B2)) {
+        B1C589130x a; LongNameFilter_CopyTo((u8 *)&((PlayerSearch *)p)->vtable + OFFSET_OF(PlayerSearch, obj15B2), &a);
         B28589130x b; memset(&b, 0, 0x28); memcpy(&b, &a, 0x1C);
         D0x589(self, step58D928, &b);
     }
-    if (LongNameFilter_IsUsed(p + 0x15D0)) {
-        B1C589130x a; LongNameFilter_CopyTo(p + 0x15D0, &a);
+    if (LongNameFilter_IsUsed(((PlayerSearch *)p)->obj15D0)) {
+        B1C589130x a; LongNameFilter_CopyTo((u8 *)&((PlayerSearch *)p)->vtable + OFFSET_OF(PlayerSearch, obj15D0), &a);
         B28589130x b; memset(&b, 0, 0x28); memcpy(&b, &a, 0x1C);
         D0x589(self, step58D9B4, &b);
     }
-    if (((int (*)(void *))RookieFilter_IsUsed)(p + 0x1554)) CAx589(self, step58D364, RookieFilter_GetValue((s32 *)(p + 0x1554), 0), 0);
-    if (fn_1_2E114(p + 0x155C)) CAx589(self, step58D458, fn_1_2E0F4(p + 0x155C, 0), 0);
-    if (PositionFilter_IsUsed(p + 0x1564)) CAx589(self, step58D57C, PositionFilter_GetValue(p + 0x1564, 0), 0);
+    if (((int (*)(void *))RookieFilter_IsUsed)(((PlayerSearch *)p)->obj1554)) CAx589(self, step58D364, RookieFilter_GetValue((s32 *)((u8 *)&((PlayerSearch *)p)->vtable + OFFSET_OF(PlayerSearch, obj1554)), 0), 0);
+    if (fn_1_2E114(((PlayerSearch *)p)->obj155C)) CAx589(self, step58D458, fn_1_2E0F4((u8 *)&((PlayerSearch *)p)->vtable + OFFSET_OF(PlayerSearch, obj155C), 0), 0);
+    if (PositionFilter_IsUsed(((PlayerSearch *)p)->obj1564)) CAx589(self, step58D57C, PositionFilter_GetValue((u8 *)&((PlayerSearch *)p)->vtable + OFFSET_OF(PlayerSearch, obj1564), 0), 0);
     for (u32 i = 0; i < 0x85; i++) {
-        void *q = p + 0x1694 + i * 8;
+        void *q = ((PlayerSearch *)p)->obj1694 + i * 8;
         if (AbilityFilter_IsUsed(q)) CAx589(self, step58D5C8, i, AbilityFilter_GetValue(q, 0));
     }
-    if (p[0x1ABC]) CAx589(self, step58D660, 0, 0);
-    if (p[0x1ABD]) CAx589(self, step58D6EC, 0, 0);
+    if (((PlayerSearch *)p)->obj1ABC[0]) CAx589(self, step58D660, 0, 0);
+    if (((PlayerSearch *)p)->obj1ABC[1]) CAx589(self, step58D6EC, 0, 0);
     for (s32 j = 0; j < 4; j++) {
-        void *q = p + 0x1674 + j * 8;
+        void *q = ((PlayerSearch *)p)->obj1674 + j * 8;
         if (fn_1_2E578(q)) CAx589(self, step58DE8C, fn_1_2E558(q, 0), 0);
     }
-    if (fn_1_2E4E4(p + 0x1644)) CAx589(self, step58DC2C, fn_1_2E4C8(p + 0x1644, 0), 0);
-    if (fn_1_2E4E4(p + 0x1670)) CAx589(self, step58DD98, fn_1_2E4C8(p + 0x1670, 0), 0);
+    if (fn_1_2E4E4(((PlayerSearch *)p)->obj1644)) CAx589(self, step58DC2C, fn_1_2E4C8((u8 *)&((PlayerSearch *)p)->vtable + OFFSET_OF(PlayerSearch, obj1644), 0), 0);
+    if (fn_1_2E4E4(((PlayerSearch *)p)->obj1670)) CAx589(self, step58DD98, fn_1_2E4C8((u8 *)&((PlayerSearch *)p)->vtable + OFFSET_OF(PlayerSearch, obj1670), 0), 0);
     for (s32 k = 0; k < 6; k++) {
         if (RangeFilter_IsUsed(t1[k].obj)) CAx589(self, t1[k].f, RangeFilter_GetValue(t1[k].obj, 0), RangeFilter_GetValue(t1[k].obj, 1));
     }
@@ -868,21 +873,21 @@ u8 RookieFilter_IsUsed(void *arg0) {
 }
 
 void *PlayerSearch_InitBase(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_14C838);
-    PlayerScoreList_Create((u8 *)arg0 + 4);
-    SearchConditionList_Create((u8 *)arg0 + 0x524);
-    NumberMap_Create((u8 *)arg0 + 0x1244);
+    ((PlayerSearch *)arg0)->vtable = ((u8 *)lbl_1_data_14C838);
+    PlayerScoreList_Create((u8 *)&((PlayerSearch *)arg0)->unk4);
+    SearchConditionList_Create(((PlayerSearch *)arg0)->obj524);
+    NumberMap_Create(((PlayerSearch *)arg0)->obj1244);
     return arg0;
 }
 
 typedef struct SearchConditionList {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ s32 unk4;
-    /* 0008 */ s32 unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
+    /* 0000 */ void *vtable;
+    /* 0004 */ s32 count;
+    /* 0008 */ s32 blockCount;
+    /* 000C */ s32 lastCount;
+    /* 0010 */ u8 firstBlock[0x4];
     /* 0014 */ void *unk14;
-    /* 0018 */ void *unk18;
+    /* 0018 */ void *lastBlock;
     /* 001C */ u8 pad1C[0xCF0];
     /* 0D0C */ u8 objD0C[0x10];
     /* 0D1C */ void *unkD1C;
@@ -906,9 +911,9 @@ void *SearchConditionList_Destroy(register void *arg0, register int arg1) {
 
 void *PlayerSearch_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        NumberMap_Destroy((u8 *)arg0 + 0x1244, -1);
-        SearchConditionList_Destroy((u8 *)arg0 + 0x524, -1);
-        PlayerScoreList_Destroy((u8 *)arg0 + 4, -1);
+        NumberMap_Destroy(((PlayerSearch *)arg0)->obj1244, -1);
+        SearchConditionList_Destroy(((PlayerSearch *)arg0)->obj524, -1);
+        PlayerScoreList_Destroy((u8 *)&((PlayerSearch *)arg0)->unk4, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -918,7 +923,7 @@ void *PlayerSearch_DestroyBase(void *arg0, int arg1) {
 
 void SearchConditionList_Empty(void *);
 void PlayerSearch_ClearConditions_58992C(void *arg0) {
-    SearchConditionList_Empty((u8 *)arg0 + 0x524);
+    SearchConditionList_Empty(((PlayerSearch *)arg0)->obj524);
 }
 
 void SearchConditionList_Empty(void *arg0) {
@@ -952,10 +957,10 @@ extern "C" void PlayerSearch_RunConditions(void *arg0) {
     u16 *e;
     int found;
     ((V589938 *)arg0)->vf14();
-    PlayerScoreList_Empty((u8 *)arg0 + 4);
-    for (NumberMap_Begin(&itA, (u8 *)arg0 + 0x1244); NumberMap_End(&endA, (u8 *)arg0 + 0x1244), NumberMap_AreDifferent((s32 *)&itA, &endA); NumberMapIter_Next(&itA)) {
+    PlayerScoreList_Empty((u8 *)&((PlayerSearch *)arg0)->unk4);
+    for (NumberMap_Begin(&itA, ((PlayerSearch *)arg0)->obj1244); NumberMap_End(&endA, ((PlayerSearch *)arg0)->obj1244), NumberMap_AreDifferent((s32 *)&itA, &endA); NumberMapIter_Next(&itA)) {
         found = 1;
-        for (SearchConditionList_Begin(itB, (u32)((u8 *)arg0 + 0x524)); SearchConditionList_End(endB, (u8 *)arg0 + 0x524), SearchConditionListIter_NotEqual(itB, endB); SearchConditionListIter_Next((s32 *)itB)) {
+        for (SearchConditionList_Begin(itB, (u32)(((PlayerSearch *)arg0)->obj524)); SearchConditionList_End(endB, ((PlayerSearch *)arg0)->obj524), SearchConditionListIter_NotEqual(itB, endB); SearchConditionListIter_Next((s32 *)itB)) {
             e = (u16 *)NumberMapIter_GetNode(&itA);
             if ((((S589938 *)SearchConditionListIter_Get(itB))->*(((S589938 *)SearchConditionListIter_Get(itB))->fn))(e[1]) == 0) {
                 found = 0;
@@ -963,10 +968,10 @@ extern "C" void PlayerSearch_RunConditions(void *arg0) {
             }
         }
         if (found) {
-            PlayerScoreList_Add((u8 *)arg0 + 4, PlayerScoreEntry_Init(info, ((u16 *)NumberMapIter_GetNode(&itA))[1], 0));
+            PlayerScoreList_Add((u8 *)&((PlayerSearch *)arg0)->unk4, PlayerScoreEntry_Init(info, ((u16 *)NumberMapIter_GetNode(&itA))[1], 0));
         }
     }
-    PlayerScoreList_GetCount((u8 *)arg0 + 4);
+    PlayerScoreList_GetCount((u8 *)&((PlayerSearch *)arg0)->unk4);
 }
 #pragma opt_common_subs reset
 #pragma cplusplus reset
@@ -977,8 +982,12 @@ int SearchConditionListIter_NotEqual(void) {
     return !SearchConditionListIter_Equal();
 }
 
+typedef struct SearchConditionListIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+} SearchConditionListIter;
 int SearchConditionListIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((SearchConditionListIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -999,8 +1008,8 @@ void SearchConditionList_Begin(void *arg0, u32 arg1) {
 
 #pragma dont_inline on
 void SearchConditionListIter_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((SearchConditionListIter *)arg0)->unk0 = arg1;
+    *(s32 *)&((SearchConditionListIter *)arg0)->unk4 = arg2;
 }
 #pragma dont_inline reset
 
@@ -1008,8 +1017,8 @@ extern void *SearchConditionList_GetAt(void *, void *);
 void *SearchConditionListIter_Get();
 void *SearchConditionListIter_Get(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((void *)((SearchConditionListIter *)arg0)->unk4);
+    register void *value = ((void *)((SearchConditionListIter *)base)->unk0);
     return SearchConditionList_GetAt(field, value);
 }
 
@@ -1034,17 +1043,17 @@ int *NumberMapIter_Next(int *arg0) {
 }
 
 s32 PlayerSearch_GetResultList(s32 arg0) {
-    return arg0 + 4;
+    return arg0 + OFFSET_OF(PlayerSearch, unk4);
 }
 
 extern int PlayerScoreList_IsEmpty();
 u16 PlayerSearch_GetResultId(u8 *arg0, u32 arg1) {
     u16 r = 0;
-    if (PlayerScoreList_IsEmpty(arg0 + 4)) {
+    if (PlayerScoreList_IsEmpty((u8 *)&((PlayerSearch *)arg0)->unk4)) {
         return 0;
     }
-    if (arg1 < PlayerScoreList_GetCount(arg0 + 4)) {
-        r = PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry(arg0 + 4, arg1));
+    if (arg1 < PlayerScoreList_GetCount((u8 *)&((PlayerSearch *)arg0)->vtable + OFFSET_OF(PlayerSearch, unk4))) {
+        r = PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry(arg0 + OFFSET_OF(PlayerSearch, unk4), arg1));
     }
     return r;
 }
@@ -1054,22 +1063,22 @@ int PlayerScoreList_IsEmpty(void) {
 }
 
 void PlayerSearch_ClearConditions(void *arg0) {
-    SearchConditionList_Empty((u8 *)arg0 + 0x524);
+    SearchConditionList_Empty(((PlayerSearch *)arg0)->obj524);
 }
 
 void PlayerSearch_RemoveCandidate(void *arg0, s16 arg1) {
     s16 v = arg1;
     if ((u16)arg1 != 0) {
-        NumberMap_Erase((char *)arg0 + 0x1244, &v);
+        NumberMap_Erase(((PlayerSearch *)arg0)->obj1244, &v);
     }
 }
 
 s32 PlayerSearch_CountCandidates(void *arg0) {
-    return NumberMap_GetCount((char *)arg0 + 0x1244);
+    return NumberMap_GetCount(((PlayerSearch *)arg0)->obj1244);
 }
 
 s32 PlayerSearch_CountResults(void *arg0) {
-    return PlayerScoreList_GetCount((char *)arg0 + 4);
+    return PlayerScoreList_GetCount((u8 *)&((PlayerSearch *)arg0)->unk4);
 }
 
 #pragma cplusplus on
@@ -1078,7 +1087,7 @@ extern "C" void PlayerSearch_AddCondition(void *self, Unk589D00 *__restrict v, s
     Unk589D00 tmp;
     tmp.a = v->a; tmp.b = v->b; tmp.c = v->c;
     ((void (*)(void *, void *, s32, s32))SearchCondition_InitWithValues)(&out, &tmp, x, y);
-    ((void (*)(void *, void *))SearchConditionList_Add)((char *)self + 0x524, &out);
+    ((void (*)(void *, void *))SearchConditionList_Add)(((PlayerSearch *)self)->obj524, &out);
 }
 #pragma cplusplus reset
 
@@ -1091,7 +1100,7 @@ extern "C" void PlayerSearch_AddDataCondition(u8 *self, Unk589D00 *__restrict v,
     Unk589D00 tmp;
     tmp.a = v->a; tmp.b = v->b; tmp.c = v->c;
     ((void (*)(void *, void *, void *))SearchCondition_InitWithData)(&out, &tmp, x);
-    ((void (*)(void *, void *))SearchConditionList_Add)(self + 0x524, &out);
+    ((void (*)(void *, void *))SearchConditionList_Add)(((PlayerSearch *)self)->obj524, &out);
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -1140,7 +1149,7 @@ void *SearchConditionList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    SearchConditionList_InitBlock(((SearchConditionList *)arg0)->obj10);
+    SearchConditionList_InitBlock(((SearchConditionList *)arg0)->firstBlock);
     return arg0;
 }
 
@@ -1148,21 +1157,21 @@ int SearchConditionList_Clear(void *);
 void *SearchConditionList_DestroyBlock(void *, s32);
 void *SearchConditionList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_14C85C);
+        ((SearchConditionList *)arg0)->vtable = ((u8 *)lbl_1_data_14C85C);
         SearchConditionList_Clear(arg0);
-        *(int *)(((char *)((SearchConditionList *)arg0)->unk18) + 4) = 0;
-        *(int *)((u8 *)&((SearchConditionList *)arg0)->unk18) = 0;
-        SearchConditionList_DestroyBlock(((SearchConditionList *)arg0)->obj10, -1);
+        *(int *)(((char *)((SearchConditionList *)arg0)->lastBlock) + 4) = 0;
+        *(int *)((u8 *)&((SearchConditionList *)arg0)->lastBlock) = 0;
+        SearchConditionList_DestroyBlock(((SearchConditionList *)arg0)->firstBlock, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
 }
 
 int SearchConditionList_Append(void *arg0, void *arg1) {
-    ((void (*)(void *, void *))SearchCondition_Copy)((char *)((SearchConditionList *)arg0)->unk18 + ((SearchConditionList *)arg0)->unkC * 0x34 + 12, arg1);
-    ((SearchConditionList *)arg0)->unk4 += 1;
-    ((SearchConditionList *)arg0)->unkC += 1;
-    if (((SearchConditionList *)arg0)->unkC >= 0x40) {
+    ((void (*)(void *, void *))SearchCondition_Copy)((char *)((SearchConditionList *)arg0)->lastBlock + ((SearchConditionList *)arg0)->lastCount * 0x34 + 12, arg1);
+    ((SearchConditionList *)arg0)->count += 1;
+    ((SearchConditionList *)arg0)->lastCount += 1;
+    if (((SearchConditionList *)arg0)->lastCount >= 0x40) {
         SearchConditionList_AddBlock(arg0);
     }
     return 1;
@@ -1171,7 +1180,7 @@ int SearchConditionList_Append(void *arg0, void *arg1) {
 void *SearchConditionList_GetAt(void *arg0, void *arg1) {
     u32 count = (u32)arg1 >> 6;
     u32 index = (u32)arg1 & 0x3F;
-    void *node = ((SearchConditionList *)arg0)->obj10;
+    void *node = ((SearchConditionList *)arg0)->firstBlock;
     u32 i;
     for (i = 0; i < count; i++) {
         node = *(void **)((char *)node + 4);
@@ -1184,17 +1193,17 @@ int SearchConditionList_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int SearchConditionList_Clear(void *arg0) {
     Vt593Dtor *p;
-    *(s32 *)(((char *)((SearchConditionList *)arg0)->unk18) + 4) = 0;
-    *(s32 *)((u8 *)&((SearchConditionList *)arg0)->unk18) = 0;
+    *(s32 *)(((char *)((SearchConditionList *)arg0)->lastBlock) + 4) = 0;
+    *(s32 *)((u8 *)&((SearchConditionList *)arg0)->lastBlock) = 0;
     p = ((Vt593Dtor *)((SearchConditionList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((SearchConditionList *)arg0)->unk18 = ((SearchConditionList *)arg0)->obj10;
-    ((SearchConditionList *)arg0)->unk14 = ((SearchConditionList *)arg0)->obj10;
-    ((SearchConditionList *)arg0)->unk4 = 0;
-    ((SearchConditionList *)arg0)->unk8 = 1;
-    ((SearchConditionList *)arg0)->unkC = 0;
+    ((SearchConditionList *)arg0)->lastBlock = ((SearchConditionList *)arg0)->firstBlock;
+    ((SearchConditionList *)arg0)->unk14 = ((SearchConditionList *)arg0)->firstBlock;
+    ((SearchConditionList *)arg0)->count = 0;
+    ((SearchConditionList *)arg0)->blockCount = 1;
+    ((SearchConditionList *)arg0)->lastCount = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1207,12 +1216,12 @@ int SearchConditionList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((SearchConditionList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((SearchConditionList *)arg0)->obj10;
-    *(void **)((char *)((SearchConditionList *)arg0)->unk18 + 4) = node;
-    ((SearchConditionList *)arg0)->unk18 = node;
-    ((SearchConditionList *)arg0)->unk8 += 1;
-    ((SearchConditionList *)arg0)->unkC = 0;
+    (*(void **)&((ListBlock *)node)->prev) = ((SearchConditionList *)arg0)->lastBlock;
+    (*(void **)&((ListBlock *)node)->next) = ((SearchConditionList *)arg0)->firstBlock;
+    *(void **)((char *)((SearchConditionList *)arg0)->lastBlock + 4) = node;
+    ((SearchConditionList *)arg0)->lastBlock = node;
+    ((SearchConditionList *)arg0)->blockCount += 1;
+    ((SearchConditionList *)arg0)->lastCount = 0;
     return 1;
 }
 
@@ -1221,14 +1230,14 @@ Unk58A12C SearchCondition_Copy(const Unk58A12C *s) {
 }
 
 void *SearchConditionList_InitBlock(void *arg0) {
-    u32 *p = (u32 *)((u8 *)&((SearchConditionList *)arg0)->unkC);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14C868);
+    u32 *p = (u32 *)((u8 *)&((SearchConditionList *)arg0)->lastCount);
+    ((SearchConditionList *)arg0)->vtable = ((u8 *)lbl_1_data_14C868);
     do {
         SearchCondition_Init(p);
         p = (u32 *)((char *)p + 0x34);
-    } while ((char *)p < (char *)arg0 + 0xd0c);
-    *(void **)((u8 *)&((SearchConditionList *)arg0)->unk8) = arg0;
-    *(void **)((u8 *)&((SearchConditionList *)arg0)->unk4) = arg0;
+    } while ((char *)p < (char *)arg0 + OFFSET_OF(SearchConditionList, objD0C));
+    *(void **)((u8 *)&((SearchConditionList *)arg0)->blockCount) = arg0;
+    *(void **)((u8 *)&((SearchConditionList *)arg0)->count) = arg0;
     return arg0;
 }
 
@@ -1236,11 +1245,11 @@ void *SearchConditionList_InitBlock(void *arg0) {
 extern "C" void *SearchConditionList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VDel_58C90C *p;
-        *(void **)arg0 = ((u8 *)lbl_1_data_14C868);
-        p = *(VDel_58C90C **)((u8 *)&((SearchConditionList *)arg0)->unk4);
+        ((SearchConditionList *)arg0)->vtable = ((u8 *)lbl_1_data_14C868);
+        p = *(VDel_58C90C **)((u8 *)&((SearchConditionList *)arg0)->count);
         if (p != 0) {
             delete p;
-            *(VDel_58C90C **)((u8 *)&((SearchConditionList *)arg0)->unk4) = 0;
+            *(VDel_58C90C **)((u8 *)&((SearchConditionList *)arg0)->count) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1368,31 +1377,31 @@ extern "C" void *PlayerSearch_Create(void *arg0) {
     s32 i;
     u8 *p = (u8 *)arg0;
     PlayerSearch_InitBase(p);
-    *(void **)p = lbl_1_data_14C958;
-    ClubIdList_Create(p + 0x1254);
-    TeamIdList_Create(p + 0x1374);
-    *(s32 *)(p + 0x14FC) = 5;
-    *(s32 *)(p + 0x1510) = 0x2C;
-    *(s32 *)(p + 0x1514) = 0x92;
-    *(s32 *)(p + 0x1518) = 3;
-    *(s32 *)(p + 0x151C) = 2;
-    *(s32 *)(p + 0x1520) = 0;
-    *(s32 *)(p + 0x1524) = 0;
-    *(s32 *)(p + 0x1528) = 0;
-    NumberMap_Create(p + 0x152C);
-    TeamMap_Create(p + 0x153C);
-    *(u8 *)(p + 0x154C) = 0;
-    *(u8 *)(p + 0x154D) = 0;
-    *(u8 *)(p + 0x154E) = 0;
-    *(u8 *)(p + 0x154F) = 0;
-    *(u8 *)(p + 0x1550) = 0;
-    *(u8 *)(p + 0x1551) = 1;
-    *(u8 *)(p + 0x1552) = 1;
+    ((PlayerSearch *)p)->vtable = lbl_1_data_14C958;
+    ClubIdList_Create(((PlayerSearch *)p)->obj1254);
+    TeamIdList_Create(((PlayerSearch *)p)->obj1374);
+    ((PlayerSearch *)p)->unk14FC = 5;
+    ((PlayerSearch *)p)->unk1510 = 0x2C;
+    ((PlayerSearch *)p)->unk1514 = 0x92;
+    ((PlayerSearch *)p)->unk1518 = 3;
+    ((PlayerSearch *)p)->unk151C = 2;
+    ((PlayerSearch *)p)->unk1520 = 0;
+    ((PlayerSearch *)p)->unk1524 = 0;
+    ((PlayerSearch *)p)->unk1528 = 0;
+    NumberMap_Create(((PlayerSearch *)p)->obj152C);
+    TeamMap_Create(((PlayerSearch *)p)->obj153C);
+    ((PlayerSearch *)p)->obj154C[0] = 0;
+    ((PlayerSearch *)p)->obj154D[0] = 0;
+    ((PlayerSearch *)p)->obj154E[0] = 0;
+    ((PlayerSearch *)p)->obj154F[0] = 0;
+    ((PlayerSearch *)p)->unk1550 = 0;
+    ((PlayerSearch *)p)->unk1551 = 1;
+    ((PlayerSearch *)p)->unk1552 = 1;
     for (i = 0; i < 26; i++) {
-        *(s32 *)(p + 0x1494 + i * 4) = 14;
+        ((PlayerSearch *)p)->unk1494[i] = 14;
     }
     for (i = 0; i < 4; i++) {
-        *(s32 *)(p + 0x1500 + i * 4) = 5;
+        *(s32 *)((u8 *)&((PlayerSearch *)p)->unk1500 + i * 4) = 5;
     }
     ((V58C344 *)p)->vf0C();
     return p;
@@ -1402,7 +1411,7 @@ extern "C" void *PlayerSearch_Create(void *arg0) {
 void *ClubIdList_Init(void *);
 extern u8 lbl_1_data_14C980[12];
 void *ClubIdList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)lbl_1_data_14C980;
+    ((ClubIdList *)arg0)->unk11C = (u32)lbl_1_data_14C980;
     ClubIdList_Init(arg0);
     return arg0;
 }
@@ -1421,10 +1430,10 @@ void *ClubIdList_DestroyOuter(register void *arg0, s32 arg1) {
 #pragma dont_inline on
 void *PlayerSearch_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        TeamMap_Destroy((u8 *)arg0 + 0x153C, -1);
-        NumberMap_Destroy((u8 *)arg0 + 0x152C, -1);
-        TeamIdList_Destroy((u8 *)arg0 + 0x1374, -1);
-        ClubIdList_DestroyOuter((u8 *)arg0 + 0x1254, -1);
+        TeamMap_Destroy(((PlayerSearch *)arg0)->obj153C, -1);
+        NumberMap_Destroy(((PlayerSearch *)arg0)->obj152C, -1);
+        TeamIdList_Destroy(((PlayerSearch *)arg0)->obj1374, -1);
+        ClubIdList_DestroyOuter(((PlayerSearch *)arg0)->obj1254, -1);
         PlayerSearch_DestroyBase(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

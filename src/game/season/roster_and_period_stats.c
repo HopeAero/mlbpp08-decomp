@@ -1,5 +1,14 @@
 /* Postseason, MonthStats and WeekStats. Code from 0x60CA80 to 0x613658 of ovl_main. */
 #include "common.h"
+#include "game/season/today_park_entry_data.h"
+#include "game/season/set_level_data.h"
+#include "game/season/find_slot_data.h"
+#include "game/season/record_data.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
+#include "game/season/today_park_store_data.h"
+#include "game/season/l612_a14_data.h"
+#include "game/roster/player_stats.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -255,9 +264,9 @@ extern s32 Season_IsInPeriod(void *, s32, s32);
 extern void *Schedule_GetSlot(void *, s32);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
-    *(void **)p = ((u8 *)lbl_1_data_155190);
-    *(s32 *)((u8 *)p + 0xDC) = 0;
-    *(s32 *)((u8 *)p + 0xE0) = 0;
+    ((L612A14 *)p)->vtable = ((u8 *)lbl_1_data_155190);
+    ((L612A14 *)p)->unkDC = 0;
+    ((L612A14 *)p)->unkE0 = 0;
     return p;
 }
 void *Postseason_GetMvp(void);
@@ -704,13 +713,13 @@ extern "C" s32 Roster_PickFreeNumber(s32 x) {
 }
 
 typedef struct FreeNumberList {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ s32 unk4;
-    /* 0008 */ s32 unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
+    /* 0000 */ void *vtable;
+    /* 0004 */ s32 count;
+    /* 0008 */ s32 blockCount;
+    /* 000C */ s32 lastCount;
+    /* 0010 */ u8 firstBlock[0x4];
     /* 0014 */ void *unk14;
-    /* 0018 */ void *unk18;
+    /* 0018 */ void *lastBlock;
     /* 001C */ u8 pad1C[0x7D0];
     /* 07EC */ void *unk7EC;
 } FreeNumberList;
@@ -945,7 +954,7 @@ void *FreeNumberList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    FreeNumberChunk_Create(((FreeNumberList *)arg0)->obj10);
+    FreeNumberChunk_Create(((FreeNumberList *)arg0)->firstBlock);
     return arg0;
 }
 
@@ -953,11 +962,11 @@ int FreeNumberList_FreeAll(void *);
 void *FreeNumberChunk_Destroy(void *, s32);
 void *FreeNumberList_Release(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_154EEC);
+        ((FreeNumberList *)arg0)->vtable = ((u8 *)lbl_1_data_154EEC);
         FreeNumberList_FreeAll(arg0);
-        *(int *)(((char *)((FreeNumberList *)arg0)->unk18) + 4) = 0;
-        *(int *)((u8 *)&((FreeNumberList *)arg0)->unk18) = 0;
-        FreeNumberChunk_Destroy(((FreeNumberList *)arg0)->obj10, -1);
+        *(int *)(((char *)((FreeNumberList *)arg0)->lastBlock) + 4) = 0;
+        *(int *)((u8 *)&((FreeNumberList *)arg0)->lastBlock) = 0;
+        FreeNumberChunk_Destroy(((FreeNumberList *)arg0)->firstBlock, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -994,17 +1003,17 @@ struct VObj08 {
 };
 extern "C" int FreeNumberList_FreeAll(void *arg0) {
     VObj08 *p;
-    *(s32 *)(((char *)((FreeNumberList *)arg0)->unk18) + 4) = 0;
-    *(s32 *)((u8 *)&((FreeNumberList *)arg0)->unk18) = 0;
+    *(s32 *)(((char *)((FreeNumberList *)arg0)->lastBlock) + 4) = 0;
+    *(s32 *)((u8 *)&((FreeNumberList *)arg0)->lastBlock) = 0;
     p = ((VObj08 *)((FreeNumberList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((FreeNumberList *)arg0)->unk18 = ((FreeNumberList *)arg0)->obj10;
-    ((FreeNumberList *)arg0)->unk14 = ((FreeNumberList *)arg0)->obj10;
-    ((FreeNumberList *)arg0)->unk4 = 0;
-    ((FreeNumberList *)arg0)->unk8 = 1;
-    ((FreeNumberList *)arg0)->unkC = 0;
+    ((FreeNumberList *)arg0)->lastBlock = ((FreeNumberList *)arg0)->firstBlock;
+    ((FreeNumberList *)arg0)->unk14 = ((FreeNumberList *)arg0)->firstBlock;
+    ((FreeNumberList *)arg0)->count = 0;
+    ((FreeNumberList *)arg0)->blockCount = 1;
+    ((FreeNumberList *)arg0)->lastCount = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1018,12 +1027,12 @@ int FreeNumberList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((FreeNumberList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((FreeNumberList *)arg0)->obj10;
-    *(void **)((char *)((FreeNumberList *)arg0)->unk18 + 4) = node;
-    ((FreeNumberList *)arg0)->unk18 = node;
-    ((FreeNumberList *)arg0)->unk8 += 1;
-    ((FreeNumberList *)arg0)->unkC = 0;
+    (*(void **)&((ListBlock *)node)->prev) = ((FreeNumberList *)arg0)->lastBlock;
+    (*(void **)&((ListBlock *)node)->next) = ((FreeNumberList *)arg0)->firstBlock;
+    *(void **)((char *)((FreeNumberList *)arg0)->lastBlock + 4) = node;
+    ((FreeNumberList *)arg0)->lastBlock = node;
+    ((FreeNumberList *)arg0)->blockCount += 1;
+    ((FreeNumberList *)arg0)->lastCount = 0;
     return 1;
 }
 
@@ -1055,13 +1064,13 @@ extern "C" void *FreeNumberChunk_Destroy(void *arg0, s32 arg1) {
 
 int FreeNumberList_GetSlot(int *arg0, u32 idx) {
     u32 n = idx / 1000;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(FreeNumberList, firstBlock);
     u32 i;
     idx -= n * 1000;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (int)(node + idx * 2 + 0xc);
+    return (int)(node + idx * 2 + OFFSET_OF(ListBlock, items));
 }
 
 u32 LastSeason_GetAtBats(s32 arg0) {
@@ -1069,7 +1078,7 @@ u32 LastSeason_GetAtBats(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0] >> 22;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.batting.atBats;
 }
 
 u32 LastSeason_GetHits(s32 arg0) {
@@ -1077,7 +1086,7 @@ u32 LastSeason_GetHits(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0] >> 12) & 0x3FF;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.batting.hits;
 }
 
 /* Gives the home runs of last season. */
@@ -1086,7 +1095,7 @@ u32 LastSeason_GetHomeRuns(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0] >> 2) & 0x3FF;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.batting.homeRuns;
 }
 
 /* Gives the runs batted in of last season. */
@@ -1095,7 +1104,7 @@ u32 LastSeason_GetRunsBattedIn(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[1] >> 22;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.batting.runsBattedIn;
 }
 
 /* Gives the stolen bases of last season. */
@@ -1104,7 +1113,7 @@ u32 LastSeason_GetSteals(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[1] >> 12) & 0x3FF;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.batting.steals;
 }
 
 /* Gives the batting average of last season. */
@@ -1123,7 +1132,7 @@ u32 fn_1_60E1E8(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[1] >> 2) & 0x3FF;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.batting.plateAppearances;
 }
 
 /* Gives the wins of a pitcher of last season. */
@@ -1132,7 +1141,7 @@ u32 LastSeason_GetWins(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[2] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.pitching.wins;
 }
 
 /* Gives the losses of a pitcher of last season. */
@@ -1141,7 +1150,7 @@ u32 LastSeason_GetLosses(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[2] >> 18) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.pitching.losses;
 }
 
 /* Gives the earned run average, 9.99 at most of last season. */
@@ -1150,7 +1159,7 @@ u32 LastSeason_GetEra(u32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x14 / 4] >> 22;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.pitching.era;
 }
 
 /* Gives the earned run average as a number with decimals of last season. */
@@ -1160,7 +1169,7 @@ f32 LastSeason_GetEraFloat(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (f32)(((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[5] >> 22) * lbl_1_rodata_3EE10[0];
+    return (f32)(((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.pitching.era) * lbl_1_rodata_3EE10[0];
 }
 
 u32 LastSeason_GetGamesPitched(s32 arg0) {
@@ -1168,7 +1177,7 @@ u32 LastSeason_GetGamesPitched(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x8 / 4] >> 11) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.pitching.games;
 }
 
 u32 LastSeason_GetStarts(s32 arg0) {
@@ -1176,7 +1185,7 @@ u32 LastSeason_GetStarts(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x8 / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.pitching.starts;
 }
 
 /* Gives the saves of a pitcher of last season. */
@@ -1185,7 +1194,7 @@ u32 LastSeason_GetSaves(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0xC / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.pitching.saves;
 }
 
 u32 fn_1_60E3D8(s32 arg0) {
@@ -1193,7 +1202,7 @@ u32 fn_1_60E3D8(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0xC / 4] >> 15) & 0x3FF;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.pitching.hits;
 }
 
 u32 fn_1_60E410(s32 arg0) {
@@ -1201,7 +1210,7 @@ u32 fn_1_60E410(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0xC / 4] >> 5) & 0x3FF;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.pitching.homeRuns;
 }
 
 u32 fn_1_60E448(u32 arg0) {
@@ -1220,7 +1229,7 @@ u32 LastSeason_GetStrikeouts(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[4] >> 12) & 0x3FF;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.pitching.strikeouts;
 }
 
 /* Gives the share of games won by a pitcher of last season. */
@@ -1259,7 +1268,7 @@ u32 LastSeason_GetOuts(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[4] >> 2) & 0x3FF;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.pitching.outs;
 }
 
 int fn_1_60E5B0(s32 arg0) {
@@ -1341,7 +1350,7 @@ u32 fn_1_60E830(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x18 / 4] >> 12) & 0x3FF;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.fielding.putouts;
 }
 
 u32 fn_1_60E868(u32 arg0) {
@@ -1349,7 +1358,7 @@ u32 fn_1_60E868(u32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x18 / 4] >> 2) & 0x3FF;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.fielding.assists;
 }
 
 u32 fn_1_60E8A0(s32 arg0) {
@@ -1357,7 +1366,7 @@ u32 fn_1_60E8A0(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x18 / 4] >> 22;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->lastSeason.fielding.errors;
 }
 
 int fn_1_60E8D8(s32 arg0) {
@@ -1378,7 +1387,7 @@ void MonthStats_Clear(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    memset((u8 *)gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x1C, 0, 0x14);
+    memset(&((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month, 0, 0x14);
 }
 
 /* Puts to zero a player's figures of the week. */
@@ -1387,29 +1396,29 @@ void WeekStats_Clear(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    memset((u8 *)gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x30, 0, 0x14);
+    memset(&((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week, 0, 0x14);
 }
 
 /* Adds the at-bats of a match to those of the month and of the week. */
 void PeriodStats_AddAtBats(s32 arg0, s32 arg1) {
     s32 idx;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
-    L60E_Top1C *p;
-    L60E_Top30 *q;
+    PlayerPastStats *p;
+    PlayerPastStats *q;
     s32 v;
     idx = diff;
     if (idx < 0) {
         idx = 0;
     }
-    p = (L60E_Top1C *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * idx);
-    v = arg1 + p->top;
-    p->top = (v < 0x3E7) ? v : 0x3E7;
+    p = (PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * idx);
+    v = arg1 + p->month.atBats;
+    p->month.atBats = (v < 0x3E7) ? v : 0x3E7;
     if (diff < 0) {
         diff = 0;
     }
-    q = (L60E_Top30 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff);
-    v = arg1 + q->top;
-    q->top = (v < 0x3E7) ? v : 0x3E7;
+    q = (PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff);
+    v = arg1 + q->week.atBats;
+    q->week.atBats = (v < 0x3E7) ? v : 0x3E7;
 }
 
 /* Gives the at-bats of this month. */
@@ -1418,7 +1427,7 @@ u32 MonthStats_GetAtBats(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x1C / 4] >> 22;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.atBats;
 }
 
 /* Gives the at-bats of this week. */
@@ -1427,29 +1436,29 @@ u32 WeekStats_GetAtBats(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x30 / 4] >> 22;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.atBats;
 }
 
 /* Adds the hits of a match to those of the month and of the week. */
 void PeriodStats_AddHits(s32 arg0, s32 arg1) {
     s32 idx;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
-    L632_Rec1C *p;
-    L60E_Rec30 *q;
+    PlayerPastStats *p;
+    PlayerPastStats *q;
     s32 v;
     idx = diff;
     if (idx < 0) {
         idx = 0;
     }
-    p = (L632_Rec1C *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * idx);
-    v = arg1 + p->c;
-    p->c = (v < 0x63) ? v : 0x63;
+    p = (PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * idx);
+    v = arg1 + p->month.hits;
+    p->month.hits = (v < 0x63) ? v : 0x63;
     if (diff < 0) {
         diff = 0;
     }
-    q = (L60E_Rec30 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff);
-    v = arg1 + q->c;
-    q->c = (v < 0x63) ? v : 0x63;
+    q = (PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff);
+    v = arg1 + q->week.hits;
+    q->week.hits = (v < 0x63) ? v : 0x63;
 }
 
 /* Gives the hits of this month. */
@@ -1458,7 +1467,7 @@ u32 MonthStats_GetHits(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x1C / 4] >> 15) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.hits;
 }
 
 /* Gives the hits of this week. */
@@ -1467,7 +1476,7 @@ u32 WeekStats_GetHits(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x30 / 4] >> 15) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.hits;
 }
 
 /* Adds the runs batted in of a match to those of the month and of the week. */
@@ -1475,18 +1484,18 @@ void PeriodStats_AddRunsBattedIn(s32 arg0, s32 arg1) {
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     s32 c1 = diff;
     s32 c2;
-    struct Bits60EB *p;
+    PeriodStats *p;
     if (c1 < 0) {
         c1 = 0;
     }
-    p = (struct Bits60EB *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * c1 + 0x1C);
-    p->lo = (arg1 + (s32)p->lo < 99) ? arg1 + (s32)p->lo : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * c1))->month;
+    p->runsBattedIn = (arg1 + (s32)p->runsBattedIn < 99) ? arg1 + (s32)p->runsBattedIn : 99;
     c2 = diff;
     if (c2 < 0) {
         c2 = 0;
     }
-    p = (struct Bits60EB *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * c2 + 0x30);
-    p->lo = (arg1 + (s32)p->lo < 99) ? arg1 + (s32)p->lo : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * c2))->week;
+    p->runsBattedIn = (arg1 + (s32)p->runsBattedIn < 99) ? arg1 + (s32)p->runsBattedIn : 99;
 }
 
 /* Gives the runs batted in of this month. */
@@ -1495,7 +1504,7 @@ u32 MonthStats_GetRunsBattedIn(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x1C / 4] >> 8) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.runsBattedIn;
 }
 
 /* Gives the runs batted in of this week. */
@@ -1504,29 +1513,29 @@ u32 WeekStats_GetRunsBattedIn(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x30 / 4] >> 8) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.runsBattedIn;
 }
 
 /* Adds the home runs of a match to those of the month and of the week. */
 void PeriodStats_AddHomeRuns(s32 arg0, s32 arg1) {
     s32 idx;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
-    L60E_Lo1C *p;
-    L60E_Lo30 *q;
+    PlayerPastStats *p;
+    PlayerPastStats *q;
     s32 v;
     idx = diff;
     if (idx < 0) {
         idx = 0;
     }
-    p = (L60E_Lo1C *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * idx);
-    v = arg1 + p->v;
-    p->v = (v < 0x63) ? v : 0x63;
+    p = (PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * idx);
+    v = arg1 + p->month.homeRuns;
+    p->month.homeRuns = (v < 0x63) ? v : 0x63;
     if (diff < 0) {
         diff = 0;
     }
-    q = (L60E_Lo30 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff);
-    v = arg1 + q->v;
-    q->v = (v < 0x63) ? v : 0x63;
+    q = (PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff);
+    v = arg1 + q->week.homeRuns;
+    q->week.homeRuns = (v < 0x63) ? v : 0x63;
 }
 
 /* Gives the home runs of this month. */
@@ -1535,7 +1544,7 @@ u32 MonthStats_GetHomeRuns(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x1C / 4] >> 1) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.homeRuns;
 }
 
 /* Gives the home runs of this week. */
@@ -1544,12 +1553,12 @@ u32 WeekStats_GetHomeRuns(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x30 / 4] >> 1) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.homeRuns;
 }
 
 /* Adds the stolen bases of a match to those of the month and of the week. */
 void PeriodStats_AddSteals(s32 arg0, s32 arg1) {
-    struct { u32 a : 7; u32 b : 7; u32 c : 18; } *p;
+    PeriodStats *p;
     s32 d;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     s32 v;
@@ -1557,15 +1566,15 @@ void PeriodStats_AddSteals(s32 arg0, s32 arg1) {
     if (d < 0) {
         d = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d + 0x20);
-    v = arg1 + p->a;
-    p->a = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d))->month;
+    v = arg1 + p->steals;
+    p->steals = v < 99 ? v : 99;
     if (diff < 0) {
         diff = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x34);
-    v = arg1 + p->a;
-    p->a = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week;
+    v = arg1 + p->steals;
+    p->steals = v < 99 ? v : 99;
 }
 
 /* Gives the stolen bases of this month. */
@@ -1574,7 +1583,7 @@ u32 MonthStats_GetSteals(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x20 / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.steals;
 }
 
 /* Gives the stolen bases of this week. */
@@ -1583,7 +1592,7 @@ u32 WeekStats_GetSteals(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x34 / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.steals;
 }
 
 void PeriodStats_AddOnBasePct(void) {
@@ -1622,7 +1631,7 @@ int WeekStats_GetAverage(s32 arg0) {
 }
 
 void fn_1_60EFA4(s32 arg0, s32 arg1) {
-    struct { u32 a : 7; u32 b : 7; u32 c : 18; } *p;
+    PeriodStats *p;
     s32 d;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     s32 v;
@@ -1630,15 +1639,15 @@ void fn_1_60EFA4(s32 arg0, s32 arg1) {
     if (d < 0) {
         d = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d + 0x20);
-    v = arg1 + p->b;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d))->month;
+    v = arg1 + p->runs;
+    p->runs = v < 99 ? v : 99;
     if (diff < 0) {
         diff = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x34);
-    v = arg1 + p->b;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week;
+    v = arg1 + p->runs;
+    p->runs = v < 99 ? v : 99;
 }
 
 u32 fn_1_60F04C(s32 arg0) {
@@ -1646,7 +1655,7 @@ u32 fn_1_60F04C(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x20 / 4] >> 18) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.runs;
 }
 
 u32 fn_1_60F084(s32 arg0) {
@@ -1654,25 +1663,25 @@ u32 fn_1_60F084(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x34 / 4] >> 18) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.runs;
 }
 
 /* Adds the walks of a match to those of the month and of the week. */
 void PeriodStats_AddWalks(s32 arg0, s32 arg1) {
     s32 idx;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
-    struct Bits60F0 *p;
+    PeriodStats *p;
     idx = diff;
     if (idx < 0) {
         idx = 0;
     }
-    p = (struct Bits60F0 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * idx + 0x20);
-    p->val = (arg1 + (s32)p->val < 99) ? arg1 + (s32)p->val : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * idx))->month;
+    p->walks = (arg1 + (s32)p->walks < 99) ? arg1 + (s32)p->walks : 99;
     if (diff < 0) {
         diff = 0;
     }
-    p = (struct Bits60F0 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x34);
-    p->val = (arg1 + (s32)p->val < 99) ? arg1 + (s32)p->val : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week;
+    p->walks = (arg1 + (s32)p->walks < 99) ? arg1 + (s32)p->walks : 99;
 }
 
 /* Gives the walks of this month. */
@@ -1681,7 +1690,7 @@ u32 MonthStats_GetWalks(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x20 / 4] >> 11) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.walks;
 }
 
 /* Gives the walks of this week. */
@@ -1690,11 +1699,11 @@ u32 WeekStats_GetWalks(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x34 / 4] >> 11) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.walks;
 }
 
 void PeriodStats_AddPlateAppearances(s32 arg0, s32 arg1) {
-    struct { u32 a : 21; u32 b : 10; u32 c : 1; } *p;
+    PeriodStats *p;
     s32 d;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     s32 v;
@@ -1702,15 +1711,15 @@ void PeriodStats_AddPlateAppearances(s32 arg0, s32 arg1) {
     if (d < 0) {
         d = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d + 0x20);
-    v = arg1 + p->b;
-    p->b = v < 999 ? v : 999;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d))->month;
+    v = arg1 + p->plateAppearances;
+    p->plateAppearances = v < 999 ? v : 999;
     if (diff < 0) {
         diff = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x34);
-    v = arg1 + p->b;
-    p->b = v < 999 ? v : 999;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week;
+    v = arg1 + p->plateAppearances;
+    p->plateAppearances = v < 999 ? v : 999;
 }
 
 u32 MonthStats_GetPlateAppearances(s32 arg0) {
@@ -1718,7 +1727,7 @@ u32 MonthStats_GetPlateAppearances(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x20 / 4] >> 1) & 0x3FF;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.plateAppearances;
 }
 
 u32 WeekStats_GetPlateAppearances(s32 arg0) {
@@ -1726,12 +1735,12 @@ u32 WeekStats_GetPlateAppearances(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x34 / 4] >> 1) & 0x3FF;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.plateAppearances;
 }
 
 /* Adds the outs of a pitcher of a match to those of the month and of the week. */
 void PeriodStats_AddOuts(s32 arg0, s32 arg1) {
-    struct { u32 a : 10; u32 b : 22; } *p;
+    PeriodStats *p;
     s32 d;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     s32 v;
@@ -1739,15 +1748,15 @@ void PeriodStats_AddOuts(s32 arg0, s32 arg1) {
     if (d < 0) {
         d = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d + 0x24);
-    v = arg1 + p->a;
-    p->a = v < 999 ? v : 999;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d))->month;
+    v = arg1 + p->outs;
+    p->outs = v < 999 ? v : 999;
     if (diff < 0) {
         diff = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x38);
-    v = arg1 + p->a;
-    p->a = v < 999 ? v : 999;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week;
+    v = arg1 + p->outs;
+    p->outs = v < 999 ? v : 999;
 }
 
 /* Gives the outs of a pitcher of this month. */
@@ -1757,7 +1766,7 @@ s32 MonthStats_GetOuts(void *arg0_) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x24 / 4] >> 22;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.outs;
 }
 
 /* Gives the outs of a pitcher of this week. */
@@ -1767,12 +1776,12 @@ s32 WeekStats_GetOuts(void *arg0_) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x38 / 4] >> 22;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.outs;
 }
 
 /* Adds the earned runs of a pitcher of a match to those of the month and of the week. */
 void PeriodStats_AddEarnedRuns(s32 arg0, s32 arg1) {
-    struct { u32 a : 10; u32 b : 7; u32 c : 15; } *p;
+    PeriodStats *p;
     s32 d;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     s32 v;
@@ -1780,15 +1789,15 @@ void PeriodStats_AddEarnedRuns(s32 arg0, s32 arg1) {
     if (d < 0) {
         d = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d + 0x24);
-    v = arg1 + p->b;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d))->month;
+    v = arg1 + p->earnedRuns;
+    p->earnedRuns = v < 99 ? v : 99;
     if (diff < 0) {
         diff = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x38);
-    v = arg1 + p->b;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week;
+    v = arg1 + p->earnedRuns;
+    p->earnedRuns = v < 99 ? v : 99;
 }
 
 /* Gives the earned runs of a pitcher of this month. */
@@ -1797,7 +1806,7 @@ u32 MonthStats_GetEarnedRuns(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x24 / 4] >> 15) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.earnedRuns;
 }
 
 /* Gives the earned runs of a pitcher of this week. */
@@ -1806,12 +1815,12 @@ u32 WeekStats_GetEarnedRuns(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x38 / 4] >> 15) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.earnedRuns;
 }
 
 /* Adds the wins of a pitcher of a match to those of the month and of the week. */
 void PeriodStats_AddWins(s32 arg0) {
-    struct { u32 a : 17; u32 b : 7; u32 c : 8; } *p;
+    PeriodStats *p;
     s32 d;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     s32 v;
@@ -1819,15 +1828,15 @@ void PeriodStats_AddWins(s32 arg0) {
     if (d < 0) {
         d = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d + 0x24);
-    v = p->b + 1;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d))->month;
+    v = p->wins + 1;
+    p->wins = v < 99 ? v : 99;
     if (diff < 0) {
         diff = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x38);
-    v = p->b + 1;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week;
+    v = p->wins + 1;
+    p->wins = v < 99 ? v : 99;
 }
 
 /* Gives the wins of a pitcher of this month. */
@@ -1836,7 +1845,7 @@ u32 MonthStats_GetWins(u16 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x24 / 4] >> 8) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.wins;
 }
 
 /* Gives the wins of a pitcher of this week. */
@@ -1845,12 +1854,12 @@ u32 WeekStats_GetWins(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x38 / 4] >> 8) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.wins;
 }
 
 /* Adds the losses of a pitcher of a match to those of the month and of the week. */
 void PeriodStats_AddLosses(s32 arg0) {
-    struct { u32 a : 24; u32 b : 7; u32 c : 1; } *p;
+    PeriodStats *p;
     s32 d;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     s32 v;
@@ -1858,15 +1867,15 @@ void PeriodStats_AddLosses(s32 arg0) {
     if (d < 0) {
         d = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d + 0x24);
-    v = p->b + 1;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d))->month;
+    v = p->losses + 1;
+    p->losses = v < 99 ? v : 99;
     if (diff < 0) {
         diff = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x38);
-    v = p->b + 1;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week;
+    v = p->losses + 1;
+    p->losses = v < 99 ? v : 99;
 }
 
 /* Gives the losses of a pitcher of this month. */
@@ -1875,7 +1884,7 @@ u32 MonthStats_GetLosses(u16 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x24 / 4] >> 1) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.losses;
 }
 
 /* Gives the losses of a pitcher of this week. */
@@ -1884,12 +1893,12 @@ u32 WeekStats_GetLosses(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x38 / 4] >> 1) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.losses;
 }
 
 /* Adds the saves of a pitcher of a match to those of the month and of the week. */
 void PeriodStats_AddSaves(s32 arg0) {
-    struct { u32 a : 7; u32 b : 25; } *p;
+    PlayerPastStats *p;
     s32 d;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     s32 v;
@@ -1897,15 +1906,15 @@ void PeriodStats_AddSaves(s32 arg0) {
     if (d < 0) {
         d = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d + 0x28);
-    v = p->a + 1;
-    p->a = v < 99 ? v : 99;
+    p = (PlayerPastStats *)(&((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d))->month);
+    v = p->lastSeason.pitching.saves + 1;
+    p->lastSeason.pitching.saves = v < 99 ? v : 99;
     if (diff < 0) {
         diff = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x3C);
-    v = p->a + 1;
-    p->a = v < 99 ? v : 99;
+    p = (PlayerPastStats *)(&((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week);
+    v = p->lastSeason.pitching.saves + 1;
+    p->lastSeason.pitching.saves = v < 99 ? v : 99;
 }
 
 /* Gives the saves of a pitcher of this month. */
@@ -1914,7 +1923,7 @@ u32 MonthStats_GetSaves(u16 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x28 / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saves;
 }
 
 /* Gives the saves of a pitcher of this week. */
@@ -1923,12 +1932,12 @@ u32 WeekStats_GetSaves(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x3C / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.saves;
 }
 
 /* Adds the games of a pitcher of a match to those of the month and of the week. */
 void PeriodStats_AddGames(s32 arg0) {
-    struct { u32 a : 7; u32 b : 7; u32 c : 18; } *p;
+    PeriodStats *p;
     s32 d;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     s32 v;
@@ -1936,15 +1945,15 @@ void PeriodStats_AddGames(s32 arg0) {
     if (d < 0) {
         d = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d + 0x28);
-    v = p->b + 1;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d))->month;
+    v = p->games + 1;
+    p->games = v < 99 ? v : 99;
     if (diff < 0) {
         diff = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x3C);
-    v = p->b + 1;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week;
+    v = p->games + 1;
+    p->games = v < 99 ? v : 99;
 }
 
 int Stats_CalcCappedRate(int, int);
@@ -1955,7 +1964,7 @@ u32 MonthStats_GetGames(void *arg0_) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x28 / 4] >> 18) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.games;
 }
 
 /* Gives the games of a pitcher of this week. */
@@ -1965,12 +1974,12 @@ u32 WeekStats_GetGames(void *arg0_) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x3C / 4] >> 18) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.games;
 }
 
 /* Adds the starts of a pitcher of a match to those of the month and of the week. */
 void PeriodStats_AddStarts(s32 arg0) {
-    struct { u32 a : 14; u32 b : 7; u32 c : 11; } *p;
+    PeriodStats *p;
     s32 d;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     s32 v;
@@ -1978,15 +1987,15 @@ void PeriodStats_AddStarts(s32 arg0) {
     if (d < 0) {
         d = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d + 0x28);
-    v = p->b + 1;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d))->month;
+    v = p->starts + 1;
+    p->starts = v < 99 ? v : 99;
     if (diff < 0) {
         diff = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x3C);
-    v = p->b + 1;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week;
+    v = p->starts + 1;
+    p->starts = v < 99 ? v : 99;
 }
 
 /* Gives the starts of a pitcher of this month. */
@@ -1995,7 +2004,7 @@ u32 MonthStats_GetStarts(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x28 / 4] >> 11) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.starts;
 }
 
 /* Gives the starts of a pitcher of this week. */
@@ -2004,7 +2013,7 @@ u32 WeekStats_GetStarts(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x3C / 4] >> 11) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.starts;
 }
 
 /* Gives the earned run average of this month. */
@@ -2057,7 +2066,7 @@ static inline u32 get60FB_rec2C(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x2C / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saveChances;
 }
 
 static inline u32 get60FB_rec28(s32 arg0) {
@@ -2065,7 +2074,7 @@ static inline u32 get60FB_rec28(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x28 / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saves;
 }
 
 /* Gives the save chances a pitcher has lost this month. */
@@ -2076,7 +2085,7 @@ s32 MonthStats_GetBlownSaves(void *arg0_) {
 
 /* Adds the strikeouts of a pitcher of a match to those of the month and of the week. */
 void PeriodStats_AddStrikeouts(s32 arg0, s32 arg1) {
-    struct { u32 a : 21; u32 b : 7; u32 c : 4; } *p;
+    PeriodStats *p;
     s32 d;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     s32 v;
@@ -2084,15 +2093,15 @@ void PeriodStats_AddStrikeouts(s32 arg0, s32 arg1) {
     if (d < 0) {
         d = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d + 0x28);
-    v = arg1 + p->b;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d))->month;
+    v = arg1 + p->strikeouts;
+    p->strikeouts = v < 99 ? v : 99;
     if (diff < 0) {
         diff = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x3C);
-    v = arg1 + p->b;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week;
+    v = arg1 + p->strikeouts;
+    p->strikeouts = v < 99 ? v : 99;
 }
 
 /* Gives the strikeouts of a pitcher of this month. */
@@ -2101,7 +2110,7 @@ u32 MonthStats_GetStrikeouts(u16 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x28 / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.strikeouts;
 }
 
 /* Gives the strikeouts of a pitcher of this week. */
@@ -2110,11 +2119,11 @@ u32 WeekStats_GetStrikeouts(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x3C / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.strikeouts;
 }
 
 void fn_1_60FD08(s32 arg0, s32 arg1) {
-    struct { u32 a : 7; u32 b : 25; } *p;
+    PeriodStats *p;
     s32 d;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     s32 v;
@@ -2122,15 +2131,15 @@ void fn_1_60FD08(s32 arg0, s32 arg1) {
     if (d < 0) {
         d = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d + 0x2C);
-    v = arg1 + p->a;
-    p->a = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d))->month;
+    v = arg1 + p->hitBatters;
+    p->hitBatters = v < 99 ? v : 99;
     if (diff < 0) {
         diff = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x40);
-    v = arg1 + p->a;
-    p->a = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week;
+    v = arg1 + p->hitBatters;
+    p->hitBatters = v < 99 ? v : 99;
 }
 
 u32 fn_1_60FDB0(s32 arg0) {
@@ -2138,7 +2147,7 @@ u32 fn_1_60FDB0(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x2C / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.hitBatters;
 }
 
 u32 fn_1_60FDE8(s32 arg0) {
@@ -2146,11 +2155,11 @@ u32 fn_1_60FDE8(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x40 / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.hitBatters;
 }
 
 void fn_1_60FE20(s32 arg0, s32 arg1) {
-    struct { u32 a : 7; u32 b : 7; u32 c : 18; } *p;
+    PeriodStats *p;
     s32 d;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     s32 v;
@@ -2158,15 +2167,15 @@ void fn_1_60FE20(s32 arg0, s32 arg1) {
     if (d < 0) {
         d = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d + 0x2C);
-    v = arg1 + p->b;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d))->month;
+    v = arg1 + p->walksAllowed;
+    p->walksAllowed = v < 99 ? v : 99;
     if (diff < 0) {
         diff = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x40);
-    v = arg1 + p->b;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week;
+    v = arg1 + p->walksAllowed;
+    p->walksAllowed = v < 99 ? v : 99;
 }
 
 u32 fn_1_60FEC8(s32 arg0) {
@@ -2174,7 +2183,7 @@ u32 fn_1_60FEC8(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x2C / 4] >> 18) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.walksAllowed;
 }
 
 u32 fn_1_60FF00(s32 arg0) {
@@ -2182,11 +2191,11 @@ u32 fn_1_60FF00(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x40 / 4] >> 18) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.walksAllowed;
 }
 
 void fn_1_60FF38(s32 arg0, s32 arg1) {
-    struct { u32 a : 14; u32 b : 7; u32 c : 11; } *p;
+    PeriodStats *p;
     s32 d;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     s32 v;
@@ -2194,15 +2203,15 @@ void fn_1_60FF38(s32 arg0, s32 arg1) {
     if (d < 0) {
         d = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d + 0x2C);
-    v = arg1 + p->b;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d))->month;
+    v = arg1 + p->hitsAllowed;
+    p->hitsAllowed = v < 99 ? v : 99;
     if (diff < 0) {
         diff = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x40);
-    v = arg1 + p->b;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week;
+    v = arg1 + p->hitsAllowed;
+    p->hitsAllowed = v < 99 ? v : 99;
 }
 
 u32 fn_1_60FFE0(s32 arg0) {
@@ -2210,7 +2219,7 @@ u32 fn_1_60FFE0(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x2C / 4] >> 11) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.hitsAllowed;
 }
 
 u32 fn_1_610018(s32 arg0) {
@@ -2218,12 +2227,12 @@ u32 fn_1_610018(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x40 / 4] >> 11) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.hitsAllowed;
 }
 
 /* Adds the save chances of a pitcher of a match to those of the month and of the week. */
 void PeriodStats_AddSaveChances(s32 arg0) {
-    struct { u32 a : 21; u32 b : 7; u32 c : 4; } *p;
+    PeriodStats *p;
     s32 d;
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     s32 v;
@@ -2231,15 +2240,15 @@ void PeriodStats_AddSaveChances(s32 arg0) {
     if (d < 0) {
         d = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d + 0x2C);
-    v = p->b + 1;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * d))->month;
+    v = p->saveChances + 1;
+    p->saveChances = v < 99 ? v : 99;
     if (diff < 0) {
         diff = 0;
     }
-    p = (void *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff + 0x40);
-    v = p->b + 1;
-    p->b = v < 99 ? v : 99;
+    p = &((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week;
+    v = p->saveChances + 1;
+    p->saveChances = v < 99 ? v : 99;
 }
 
 /* Gives the save chances of a pitcher of this month. */
@@ -2248,7 +2257,7 @@ u32 MonthStats_GetSaveChances(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x2C / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saveChances;
 }
 
 /* Gives the save chances of a pitcher of this week. */
@@ -2257,7 +2266,7 @@ u32 WeekStats_GetSaveChances(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x40 / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->week.saveChances;
 }
 
 #pragma dont_inline on
@@ -2455,9 +2464,13 @@ int TitleRankIter_NotEqual(void) {
     return !TitleRankIter_Equal();
 }
 
+typedef struct TitleRankIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+} TitleRankIter;
 extern int TitleRankIter_Equal();
 int TitleRankIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((TitleRankIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -2503,8 +2516,8 @@ void TitleRankList_Begin(void *arg0, u32 arg1) {
 
 #pragma dont_inline on
 void TitleRankIter_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((TitleRankIter *)arg0)->unk0 = arg1;
+    *(s32 *)&((TitleRankIter *)arg0)->unk4 = arg2;
 }
 #pragma dont_inline reset
 
@@ -2512,8 +2525,8 @@ extern void *TitleRankList_GetSlot(void *, void *);
 void *TitleRankIter_Get();
 void *TitleRankIter_Get(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((void *)((TitleRankIter *)arg0)->unk4);
+    register void *value = ((void *)((TitleRankIter *)base)->unk0);
     return TitleRankList_GetSlot(field, value);
 }
 
@@ -2609,8 +2622,8 @@ int TitleRankList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((TitleRankList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((TitleRankList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((TitleRankList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((TitleRankList *)arg0)->obj10;
     *(void **)((char *)((TitleRankList *)arg0)->unk18 + 4) = node;
     ((TitleRankList *)arg0)->unk18 = node;
     ((TitleRankList *)arg0)->unk8 += 1;
@@ -2619,11 +2632,18 @@ int TitleRankList_AddBlock(void *arg0) {
 }
 
 void RankEntry_Copy(void *arg0, const void *arg1) {
-    M2C_FIELD(arg0, u16 *, 0) = M2C_FIELD(arg1, u16 *, 0);
-    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 8) = M2C_FIELD(arg1, s32 *, 8);
+    ((RankEntry *)arg0)->id = M2C_FIELD(arg1, u16 *, 0);
+    ((RankEntry *)arg0)->rank = M2C_FIELD(arg1, s32 *, 4);
+    ((RankEntry *)arg0)->value = M2C_FIELD(arg1, s32 *, 8);
 }
 
+typedef struct TitleRankChunk {
+    /* 0000 */ void *vtable;
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ u8 objC[0x300];
+    /* 030C */ u8 obj30C[0x4];
+} TitleRankChunk;
 extern void *lbl_1_data_154F2C[];
 extern void *RankEntry_Clear(void *);
 extern s32 PackedPlayer_GetBirthDay(void *);
@@ -2631,27 +2651,27 @@ extern s32 PackedPlayer_GetBirthMonth(void *);
 extern s32 PackedPlayer_GetBirthYear(void *);
 extern void Player_CalcAge(u16, u8, u8, u16, u8, u8);
 void *TitleRankChunk_Create(void *arg0) {
-    char *p = (char *)arg0 + 0xC;
-    *(void **)arg0 = ((u8 *)lbl_1_data_154F2C);
+    char *p = (char *)arg0 + OFFSET_OF(TitleRankChunk, objC);
+    ((TitleRankChunk *)arg0)->vtable = ((u8 *)lbl_1_data_154F2C);
     do {
         RankEntry_Clear(p);
         p += 0xC;
-    } while (p < (char *)arg0 + 0x30C);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    } while (p < (char *)arg0 + OFFSET_OF(TitleRankChunk, obj30C));
+    ((TitleRankChunk *)arg0)->unk8 = arg0;
+    ((TitleRankChunk *)arg0)->unk4 = arg0;
     return arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *TitleRankChunk_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj610A34 *obj = *(VObj610A34 **)((char *)arg0 + 4);
-        *(void **)arg0 = ((u8 *)lbl_1_data_154F2C);
+        VObj610A34 *obj = ((VObj610A34 *)((TitleRankChunk *)arg0)->unk4);
+        ((TitleRankChunk *)arg0)->vtable = ((u8 *)lbl_1_data_154F2C);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VObj610A34 **)((char *)arg0 + 4) = 0;
+            ((VObj610A34 *)((TitleRankChunk *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -2846,7 +2866,7 @@ extern "C" void SeasonMode_GetRosterSlot(Unk610F98Cls *self, void *arg1) {
 #pragma cplusplus reset
 
 typedef struct PlayerTables {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 *unk4;
     /* 0008 */ u64 *unk8;
     /* 000C */ void *unkC;
@@ -2859,7 +2879,7 @@ typedef struct PlayerTables {
 } PlayerTables;
 /* Prepares the part that copies the players of the game into a new season. */
 void *PlayerTables_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_154F94);
+    ((PlayerTables *)arg0)->vtable = ((u8 *)lbl_1_data_154F94);
     NumberMap_Create(((PlayerTables *)arg0)->obj20);
     return arg0;
 }
@@ -3122,16 +3142,20 @@ void TodayParkList_Begin(void *arg0, u32 arg1) {
     TodayParkIter_Init(arg0, 0, arg1);
 }
 
+typedef struct TodayParkIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} TodayParkIter;
 void TodayParkIter_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((TodayParkIter *)arg0)->unk0 = arg1;
+    ((TodayParkIter *)arg0)->unk4 = arg2;
 }
 
 void *TodayParkIter_Get();
 void *TodayParkIter_Get(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((void *)((TodayParkIter *)arg0)->unk4);
+    register void *value = ((void *)((TodayParkIter *)base)->unk0);
     return (void *)TodayParkChunk_GetAt(field, (u32)value);
 }
 
@@ -3188,7 +3212,7 @@ int TodayParkIter_NotEqual(void) {
 
 extern int TodayParkIter_Equal();
 int TodayParkIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((u32)((TodayParkIter *)arg0)->unk4);
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -3286,8 +3310,8 @@ void TodayParkPicture_ListToday(void *o) {
 #pragma use_lmw_stmw reset
 
 void TodayParkEntry_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((TodayParkEntry *)arg0)->unk0 = arg1;
+    ((TodayParkEntry *)arg0)->unk4 = arg2;
 }
 
 int TodayParkList_Clear(void *arg0) {
@@ -3327,9 +3351,9 @@ void TodayParkEntry_Copy(void *arg0, void *arg1);
 int TodayParkStore_Append(void *arg0, void *arg1) {
     void TodayParkEntry_Copy(void *, void *);
     int TodayParkStore_AddBlock(void *);
-    TodayParkEntry_Copy(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 8 + 0xc, arg1);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    if (++*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    TodayParkEntry_Copy(((TodayParkStore *)arg0)->lastBlock + ((TodayParkStore *)arg0)->lastCount * 8 + 0xc, arg1);
+    ((TodayParkStore *)arg0)->count += 1;
+    if (++((TodayParkStore *)arg0)->lastCount >= 0x40) {
         TodayParkStore_AddBlock(arg0);
     }
     return 1;
@@ -3343,12 +3367,12 @@ int TodayParkStore_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    (*(void **)&((ListBlock *)node)->prev) = ((void *)((TodayParkStore *)arg0)->lastBlock);
+    (*(void **)&((ListBlock *)node)->next) = ((TodayParkStore *)arg0)->firstBlock;
+    *(void **)((char *)*(void **)&((TodayParkStore *)arg0)->lastBlock + 4) = node;
+    ((void *)((TodayParkStore *)arg0)->lastBlock) = node;
+    ((TodayParkStore *)arg0)->blockCount += 1;
+    ((TodayParkStore *)arg0)->lastCount = 0;
     return 1;
 }
 
@@ -3381,7 +3405,7 @@ typedef struct BracketLines {
 extern "C" void *BracketLines_Create(void *arg0) {
     UpdateTask_Create(arg0);
     ((BracketLines *)arg0)->unk0 = ((u8 *)lbl_1_data_155120);
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    *(s32 *)&((BracketLines *)arg0)->unk38 = 0;
     ((BracketLines *)arg0)->unk3C = 0;
     ((BracketLines *)arg0)->unk40 = 0;
     ((BracketLines *)arg0)->unk44 = 0;
@@ -3399,14 +3423,14 @@ extern "C" void *BracketLines_Destroy(void *arg0, s32 arg1) {
     u32 i;
     register u8 *self = (u8 *)arg0;
     if (arg0) {
-        *(void **)self = ((u8 *)lbl_1_data_155120);
+        ((BracketLines *)self)->unk0 = ((u8 *)lbl_1_data_155120);
         for (i = 0, off = 0; i < 8; i++, off += 4) {
-            VObj610A34 *q = *(VObj610A34 **)(self + off + 0x38);
+            VObj610A34 *q = *(VObj610A34 **)(self + off + OFFSET_OF(BracketLines, unk38));
             if (q) {
                 if (q) {
                     q->vf08(1);
                 }
-                *(VObj610A34 **)(self + (u32)off + 0x38) = 0;
+                *(VObj610A34 **)(self + (u32)off + OFFSET_OF(BracketLines, unk38)) = 0;
             }
         }
         UpdateTask_Destroy(arg0, 0);
@@ -3448,14 +3472,14 @@ extern const u32 gRoundSeriesCounts[4];
 static inline s32 FindSlot_612178(u8 *self, s32 chara) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (BracketLine_IsTeam(*(void **)(self + i * 4 + 0x38), chara) != 0) {
+        if (BracketLine_IsTeam(((FindSlot *)self)->unk38[i], chara) != 0) {
             return i;
         }
     }
     return 0;
 }
 static inline void SetLevel_612178(u8 *self, s32 chara, s32 level) {
-    BracketLine_SetLastStretch(*(void **)(self + FindSlot_612178(self, chara) * 4 + 0x38), level);
+    BracketLine_SetLastStretch(((SetLevel *)self)->unk38[FindSlot_612178(self, chara)], level);
 }
 #pragma cplusplus on
 static inline void CallVf20_612178(void *obj, s32 v) {
@@ -3474,12 +3498,12 @@ void BracketLines_SetPath(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 == 3 || arg3 == 3) {
         return;
     }
-    BracketLine_SetStretches(*(void **)(arg0 + arg1 * 4 + 0x38), arg2, arg3);
-    BracketLine_Start(*(void **)(arg0 + arg1 * 4 + 0x38), 0);
+    BracketLine_SetStretches(*(void * *)((u8 *)&((BracketLines *)arg0)->unk38 + arg1 * 4), arg2, arg3);
+    BracketLine_Start(*(void * *)((u8 *)&((BracketLines *)arg0)->unk38 + arg1 * 4), 0);
 }
 #pragma scheduling reset
 s32 BracketLines_UpdateLine(u8 *arg0, s32 arg1) {
-    return BracketLine_Update(*(u8 **)(arg0 + arg1 * 4 + 0x38));
+    return BracketLine_Update(*(u8 * *)((u8 *)&((BracketLines *)arg0)->unk38 + arg1 * 4));
 }
 
 #pragma scheduling on
@@ -3511,7 +3535,7 @@ void BracketLines_ShowWon(u8 *arg0) {
 
     if (Season_IsPostseason(Season_GetCalendar()) != 0 || Season_IsOffSeason(Season_GetCalendar()) != 0) {
         for (i = 0; i < 8; i++) {
-            BracketLine_SetLastStretch(*(void **)(arg0 + i * 4 + 0x38), 0);
+            BracketLine_SetLastStretch(*(void **)(arg0 + i * 4 + OFFSET_OF(BracketLines, unk38)), 0);
         }
     }
     k = 0;
@@ -3530,7 +3554,7 @@ void BracketLines_ShowWon(u8 *arg0) {
     {
         s32 m;
         for (m = 0; m < 8; m++) {
-            BracketLine_Start(*(void **)(arg0 + m * 4 + 0x38), 1);
+            BracketLine_Start(*(void **)(arg0 + m * 4 + OFFSET_OF(BracketLines, unk38)), 1);
         }
     }
 }
@@ -3546,7 +3570,7 @@ extern void BracketLine_SetLit(void *, s32);
 extern "C" void BracketLines_Hide(void *arg0) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        BracketLine_SetVisible(((void **)arg0)[0xE + i], 0);
+        BracketLine_SetVisible(((void * *)&((BracketLines *)arg0)->unk0)[0xE + i], 0);
     }
 }
 #pragma cplusplus reset
@@ -3567,7 +3591,7 @@ void BracketLines_BlinkTeam(void *arg0, s32 arg1) {
     } while (i < 8);
     idx = 0;
 done:
-    BracketLine_SetLit(((void **)arg0)[0xE + idx], 1);
+    BracketLine_SetLit(((void * *)&((BracketLines *)arg0)->unk0)[0xE + idx], 1);
 }
 
 /* Makes the path of the winner of a game stand out. */
@@ -3585,7 +3609,7 @@ void BracketLines_BlinkWinner(void *arg0, s32 arg1) {
     } while (i < 8);
     idx = 0;
 done:
-    BracketLine_SetLit(((void **)arg0)[0xE + idx], 1);
+    BracketLine_SetLit(((void * *)&((BracketLines *)arg0)->unk0)[0xE + idx], 1);
 }
 
 #pragma cplusplus on
@@ -3640,7 +3664,8 @@ extern "C" void *BracketLine_New(void *arg0) {
 #pragma scheduling on
 
 typedef struct BracketLine {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
     /* 00E0 */ void *unkE0;
     /* 00E4 */ void *unkE4;
@@ -3746,15 +3771,15 @@ void BracketLine_Start(void *arg0, s32 arg1) {
     ((BracketLine *)self)->unkE8 = i;
     if (arg1 != 0) {
         for (; i <= ((BracketLine *)self)->unkF0; i++) {
-            ((struct VObj625740 *)*(void **)(self + i * 4 + 0xDC))->vf10(1);
-            BracketSegment_StartDraw(*(void **)(self + i * 4 + 0xDC), 1);
+            ((struct VObj625740 *)*(void **)((u8 *)&((BracketLine *)self)->vtable + i * 4 + OFFSET_OF(BracketLine, unkDC)))->vf10(1);
+            BracketSegment_StartDraw(*(void * *)((u8 *)&((BracketLine *)self)->vtable + i * 4 + OFFSET_OF(BracketLine, unkDC)), 1);
         }
     } else {
         for (; i <= ((BracketLine *)self)->unkF0; i++) {
-            ((struct VObj625740 *)*(void **)(self + i * 4 + 0xDC))->vf10(0);
+            ((struct VObj625740 *)*(void **)((u8 *)&((BracketLine *)self)->vtable + i * 4 + OFFSET_OF(BracketLine, unkDC)))->vf10(0);
         }
-        BracketSegment_StartDraw(*(void **)(self + ((BracketLine *)self)->unkE8 * 4 + 0xDC), 0);
-        ((struct VObj625740 *)*(void **)(self + ((BracketLine *)self)->unkE8 * 4 + 0xDC))->vf10(1);
+        BracketSegment_StartDraw(*(void * *)((u8 *)&((BracketLine *)self)->unkDC + ((BracketLine *)self)->unkE8 * 4), 0);
+        ((struct VObj625740 *)*(void **)((u8 *)&((BracketLine *)self)->vtable + ((BracketLine *)self)->unkE8 * 4 + OFFSET_OF(BracketLine, unkDC)))->vf10(1);
     }
 }
 
@@ -3768,13 +3793,13 @@ extern "C" s32 BracketLine_Update(u8 *arg0) {
     if (((BracketLine *)arg0)->unkE8 >= ((BracketLine *)arg0)->unkF0 + 1) {
         return 0;
     }
-    if (BracketSegment_Update(*(void **)(arg0 + 0xDC + ((BracketLine *)arg0)->unkE8 * 4)) == 0) {
+    if (BracketSegment_Update(*(void * *)((u8 *)&((BracketLine *)arg0)->unkDC + ((BracketLine *)arg0)->unkE8 * 4)) == 0) {
         *idx = *idx + 1;
         if (((BracketLine *)arg0)->unkE8 >= ((BracketLine *)arg0)->unkF0 + 1) {
             return 0;
         }
-        BracketSegment_StartDraw(*(void **)(arg0 + 0xDC + ((BracketLine *)arg0)->unkE8 * 4), 0);
-        (*(VObj625740 **)(arg0 + 0xDC + ((BracketLine *)arg0)->unkE8 * 4))->vf10(1);
+        BracketSegment_StartDraw(*(void * *)((u8 *)&((BracketLine *)arg0)->vtable + OFFSET_OF(BracketLine, unkDC) + ((BracketLine *)arg0)->unkE8 * 4), 0);
+        (*(VObj625740 **)(arg0 + OFFSET_OF(BracketLine, unkDC) + ((BracketLine *)arg0)->unkE8 * 4))->vf10(1);
     }
     return 1;
 }
@@ -3782,6 +3807,12 @@ extern "C" s32 BracketLine_Update(u8 *arg0) {
 #pragma cplusplus reset
 #pragma scheduling reset
 
+typedef struct BracketPiece {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ void *unkE0;
+} BracketPiece;
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma scheduling on
@@ -3790,14 +3821,14 @@ extern "C" void *BracketPiece_Destroy(void *arg0, s32 arg1) {
     u32 i;
     register u8 *self = (u8 *)arg0;
     if (arg0) {
-        *(void **)self = ((u8 *)lbl_1_data_155190);
+        ((BracketPiece *)self)->vtable = ((u8 *)lbl_1_data_155190);
         for (i = 0, off = 0; i < 2; i++, off += 4) {
-            VObj610A34 *q = *(VObj610A34 **)(self + off + 0xDC);
+            VObj610A34 *q = *(VObj610A34 **)(self + off + OFFSET_OF(BracketPiece, unkDC));
             if (q) {
                 if (q) {
                     q->vf08(1);
                 }
-                *(VObj610A34 **)(self + (u32)off + 0xDC) = 0;
+                *(VObj610A34 **)(self + (u32)off + OFFSET_OF(BracketPiece, unkDC)) = 0;
             }
         }
         Pane_Destroy(arg0, 0);
@@ -3814,9 +3845,9 @@ extern "C" void *BracketPiece_New(void *arg0) {
     u8 *obj = (u8 *)Memory_New(0xF0);
     if (obj != 0) {
         Pane_Create(obj);
-        *(void **)obj = ((u8 *)lbl_1_data_155190);
-        *(s32 *)(obj + 0xDC) = 0;
-        *(s32 *)(obj + 0xE0) = 0;
+        ((BracketPiece *)obj)->vtable = ((u8 *)lbl_1_data_155190);
+        ((BracketPiece *)obj)->unkDC = 0;
+        *(s32 *)&((BracketPiece *)obj)->unkE0 = 0;
     }
     if (obj != 0) {
         Screen_AttachNode(obj, arg0);
@@ -3840,7 +3871,7 @@ void BracketPiece_Build(void *arg0) {
         tbl++;
         p++;
     }
-    L612AA0_Call(((void **)arg0)[0xe0 / 4]);
+    L612AA0_Call(((void * *)&((BracketPiece *)arg0)->vtable)[0xe0 / 4]);
 }
 
 #pragma scheduling reset
@@ -3870,13 +3901,13 @@ extern s32 Season_GetLastSeasonIndex(void *);
 extern s32 (*fn_1_613134(void))[8];
 extern void Picture_GetData(intptr_t);
 void BracketPiece_GetPictureData(u8 *arg0) {
-    Picture_GetData(*(s32 *)(arg0 + 0xdc));
+    Picture_GetData(((BracketPiece *)arg0)->unkDC);
 }
 
 #pragma cplusplus on
 extern "C" void BracketPiece_SetLit(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    (*(VObj625740 **)((u8 *)arg0 + 0xE0))->vf10(arg1);
+    (((VObj625740 *)((BracketPiece *)arg0)->unkE0))->vf10(arg1);
 }
 #pragma cplusplus reset
 

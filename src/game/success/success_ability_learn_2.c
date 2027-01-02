@@ -1,5 +1,6 @@
 /* Player and SuccessAbilityList. Code from 0x201500 to 0x201C1C of ovl_main. */
 #include "common.h"
+#include "game/roster/player.h"
 #include "engine/2d/pane.h"
 #include "game/success/success_ability_learn.h"
 #include "game/success/success_ability_list.h"
@@ -125,9 +126,9 @@ extern const s16 sPos18968_189F8[32][2];
 void SuccessAbilityList_PlacePitchingCursor(u8 *arg0) {
     SuccessAbilityList *self = (SuccessAbilityList *)arg0;
     s8 i;
-    CursorFrame_SetSize(self->unk1E0, (f32)((s8)self->unk3C < 12 ? 122 : 98), 28.0f);
-    i = self->unk3C;
-    Pane_SetPosXY(*(void **)((u8 *)self + 0x1E0), (f32)sPos18968_189F8[i][0], (f32)sPos18968_189F8[i][1]);
+    CursorFrame_SetSize(self->unk1E0, (f32)((s8)self->window.unk3C < 12 ? 122 : 98), 28.0f);
+    i = self->window.unk3C;
+    Pane_SetPosXY(self->unk1E0, (f32)sPos18968_189F8[i][0], (f32)sPos18968_189F8[i][1]);
     SuccessAbilityList_PickDescription((u8 *)self);
 }
 
@@ -180,89 +181,89 @@ void SuccessAbilityList_DrawFieldingPage(void *arg0) {
 extern s32 Traits_GetThrowing(void *);
 /* Tells how accurate the player's throws are. */
 s8 Player_GetThrowingTrait(void *arg0) {
-    return Traits_GetThrowing((u8 *)arg0 + 0x7C);
+    return Traits_GetThrowing(((Player *)arg0)->traits);
 }
 
 extern s32 Traits_GetConsistency(void *);
 /* Tells how much the condition changes what the player does. */
 s8 Player_GetConsistencyTrait(void *arg0) {
-    return Traits_GetConsistency((u8 *)arg0 + 0x7C);
+    return Traits_GetConsistency(((Player *)arg0)->traits);
 }
 
 extern s32 Traits_GetStealing(void *);
 /* Tells how good the player is at stealing bases. */
 s8 Player_GetStealingTrait(void *arg0) {
-    return Traits_GetStealing((u8 *)arg0 + 0x7C);
+    return Traits_GetStealing(((Player *)arg0)->traits);
 }
 
 extern s32 Traits_GetBaseRunning(void *);
 /* Tells how good the player is at running the bases. */
 s8 Player_GetBaseRunningTrait(void *arg0) {
-    return Traits_GetBaseRunning((u8 *)arg0 + 0x7C);
+    return Traits_GetBaseRunning(((Player *)arg0)->traits);
 }
 
 extern s32 Traits_HasGoldGlover(void *);
 /* Tells whether the player is a top class fielder. */
 s8 Player_HasGoldGloverTrait(void *arg0) {
-    return Traits_HasGoldGlover((u8 *)arg0 + 0x7C);
+    return Traits_HasGoldGlover(((Player *)arg0)->traits);
 }
 
 /* Tells whether the player is good at catching barehanded. */
 void Player_HasBarehandTrait(void *arg0, void *arg1) {
-    Traits_HasBarehand((s32)((char *)arg0 + 0x7C), arg1);
+    Traits_HasBarehand((s32)((Player *)arg0)->traits, arg1);
 }
 
 extern s32 Traits_HasSpiderCatch(void *);
 /* Tells whether the player can climb the outfield wall. */
 s8 Player_HasSpiderCatchTrait(void *arg0) {
-    return Traits_HasSpiderCatch((u8 *)arg0 + 0x7C);
+    return Traits_HasSpiderCatch(((Player *)arg0)->traits);
 }
 
 extern s32 Traits_HasErrorProne(void *);
 /* Tells whether the player makes errors under pressure. */
 s8 Player_HasErrorProneTrait(void *arg0) {
-    return Traits_HasErrorProne((u8 *)arg0 + 0x7C);
+    return Traits_HasErrorProne(((Player *)arg0)->traits);
 }
 
 extern s32 Traits_HasLaserBeam(void *);
 /* Tells whether the player throws low and fast from the outfield. */
 s8 Player_HasLaserBeamTrait(void *arg0) {
-    return Traits_HasLaserBeam((u8 *)arg0 + 0x7C);
+    return Traits_HasLaserBeam(((Player *)arg0)->traits);
 }
 
 /* Tells whether the player turns double plays easily. */
 void Player_HasPivotManTrait(void *arg0, void *arg1) {
-    Traits_HasPivotMan((s32)((char *)arg0 + 0x7C), arg1);
+    Traits_HasPivotMan((s32)((Player *)arg0)->traits, arg1);
 }
 
 int Traits_GetHeadfirstSlide(void *);
 /* Tells whether the player slides headfirst to beat a close play. */
 u8 Player_HasHeadfirstSlideTrait(void *arg0) {
-    return Traits_GetHeadfirstSlide((char *)arg0 + 0x7C);
+    return Traits_GetHeadfirstSlide(((Player *)arg0)->traits);
 }
 
 extern s32 Traits_HasTackle(void *);
 /* Tells whether the player runs into the catcher to score. */
 s8 Player_HasTackleTrait(void *arg0) {
-    return Traits_HasTackle((u8 *)arg0 + 0x7C);
+    return Traits_HasTackle(((Player *)arg0)->traits);
 }
 
 extern s32 Traits_HasBreakup(void *);
 /* Tells whether the player breaks up double plays. */
 s8 Player_HasBreakupTrait(void *arg0) {
-    return Traits_HasBreakup((u8 *)arg0 + 0x7C);
+    return Traits_HasBreakup(((Player *)arg0)->traits);
 }
 
 extern s32 Traits_HasTrashTalk(void *);
 /* Tells whether the catcher unsettles hitters with his comments. */
 s8 Player_HasTrashTalkTrait(void *arg0) {
-    return Traits_HasTrashTalk((u8 *)arg0 + 0x7C);
+    return Traits_HasTrashTalk(((Player *)arg0)->traits);
 }
 
 extern s32 Traits_HasBlocker(void *);
 /* Tells whether the catcher protects the plate well. */
 s8 Player_HasBlockerTrait(void *arg0) {
-    return Traits_HasBlocker((u8 *)arg0 + 0x7C);
+    return Traits_HasBlocker(((Player *)arg0)->traits);
 }
 
 /* Adds one ability, or an empty place, to the fielding page. */

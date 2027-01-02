@@ -33,47 +33,10 @@
 #include "game/success/success_congrats.h"
 #include "game/match/hud/practice_guide.h"
 #include "game/ui/window_box.h"
+#include "game/match/game_state.h"
 
-/* Pause Menu: 0x480 bytes. */
-typedef struct PauseMenu {
-    u8 pad0[0x38];
-    /* 038 */ void *layerGroup38;
-    /* 03C */ s32 unk3C;
-    /* 040 */ u8 unk40;
-    /* 0041 */ u8 pad41[0x3];
-    /* 0044 */ u8 obj44[0xC];
-    /* 0050 */ u16 unk50;
-    /* 0052 */ u16 unk52;
-    /* 0054 */ f32 unk54;
-    /* 0058 */ f32 unk58;
-    /* 005C */ f32 unk5C;
-    /* 0060 */ f32 unk60;
-    /* 0064 */ f32 unk64;
-    /* 0068 */ f32 unk68;
-    /* 006C */ f32 unk6C;
-    /* 0070 */ u8 obj70[0x6C];
-    /* 00DC */ u8 objDC[0x6C];
-    /* 148 */ void *layerGroup;
-    /* 014C */ s32 unk14C;
-    /* 0150 */ s32 unk150;
-    /* 0154 */ u8 pad154[0xC];
-    /* 0160 */ u8 obj160[0x100];
-    /* 260 */ void *unk260;
-    /* 0264 */ s32 unk264;
-    /* 0268 */ u8 pad268[0x8];
-    /* 0270 */ u8 obj270[0x100];
-    /* 370 */ void *unk370;
-    /* 0374 */ void *unk374;
-    /* 0378 */ u8 pad378[0x8];
-    /* 0380 */ u8 obj380[0xE0];
-    /* 0460 */ s32 unk460;
-    /* 0464 */ s32 unk464;
-    /* 0468 */ s32 unk468;
-    /* 46C */ void *cursorFrame;
-    /* 0470 */ void *unk470;
-    /* 474 */ s32 unk474;
-    u8 pad478[0x8];
-} PauseMenu;
+#include "game/match/hud/pause_menu_data.h"
+#include "game/ui/window_data.h"
 
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void* PauseMenu_Create(void*, int);
@@ -197,41 +160,41 @@ void* PauseMenu_Create(void* self_, int arg1_) {
     u8 * self = (u8 *)self_;
     s32 arg1 = (s32)arg1_;
     UpdateTask_Create(self);
-    *(void **)self = lbl_1_data_13EE0;
-    *(s32 *)((u8 *)&((PauseMenu *)self)->layerGroup38) = arg1;
-    ((PauseMenu *)self)->unk3C = 0xd;
+    ((PauseMenu *)self)->unk0 = lbl_1_data_13EE0;
+    *(s32 *)&((PauseMenu *)self)->layerGroup38 = arg1;
+    ((PauseMenu *)self)->kind = 0xd;
     ((PauseMenu *)self)->unk40 = 0;
-    StepState_Create(((PauseMenu *)self)->obj44);
-    *(s16 *)((u8 *)&((PauseMenu *)self)->unk50) = 0;
-    *(s16 *)((u8 *)&((PauseMenu *)self)->unk52) = 0;
-    ((PauseMenu *)self)->unk54 = 0.0f;
-    ((PauseMenu *)self)->unk58 = 0.0f;
-    ((PauseMenu *)self)->unk5C = 0.0f;
-    ((PauseMenu *)self)->unk60 = 0.0f;
-    ((PauseMenu *)self)->unk64 = 0.0f;
-    ((PauseMenu *)self)->unk68 = 0.0f;
-    ((PauseMenu *)self)->unk6C = 0.0f;
-    ListCursor_Create(((PauseMenu *)self)->obj70);
-    ListCursor_Create(((PauseMenu *)self)->objDC);
-    *(s32 *)((u8 *)&((PauseMenu *)self)->layerGroup) = 0;
-    ((PauseMenu *)self)->unk14C = 0;
-    ((PauseMenu *)self)->unk150 = 0;
-    Picture_Create(((PauseMenu *)self)->obj160);
-    *(s32 *)((u8 *)&((PauseMenu *)self)->unk260) = 0;
-    ((PauseMenu *)self)->unk264 = 0;
-    Picture_Create(((PauseMenu *)self)->obj270);
-    *(s32 *)((u8 *)&((PauseMenu *)self)->unk370) = 0;
-    *(s32 *)((u8 *)&((PauseMenu *)self)->unk374) = 0;
+    StepState_Create(((PauseMenu *)self)->stepState);
+    ((PauseMenu *)self)->unk50 = 0;
+    ((PauseMenu *)self)->unk52 = 0;
+    ((PauseMenu *)self)->choiceX = 0.0f;
+    ((PauseMenu *)self)->choiceY = 0.0f;
+    ((PauseMenu *)self)->choiceStepX = 0.0f;
+    ((PauseMenu *)self)->choiceStepY = 0.0f;
+    ((PauseMenu *)self)->answerX = 0.0f;
+    ((PauseMenu *)self)->answerY = 0.0f;
+    ((PauseMenu *)self)->answerStepX = 0.0f;
+    ListCursor_Create(((PauseMenu *)self)->choiceCursor);
+    ListCursor_Create(((PauseMenu *)self)->answerCursor);
+    *(s32 *)&((PauseMenu *)self)->layerGroup = 0;
+    ((PauseMenu *)self)->choiceWindow = 0;
+    ((PauseMenu *)self)->choiceSprites = 0;
+    Picture_Create(((PauseMenu *)self)->picture1);
+    *(s32 *)&((PauseMenu *)self)->questionWindow = 0;
+    ((PauseMenu *)self)->questionSprites = 0;
+    Picture_Create(((PauseMenu *)self)->picture2);
+    *(s32 *)&((PauseMenu *)self)->pageWindow = 0;
+    *(s32 *)&((PauseMenu *)self)->pageText = 0;
     Pane_Create(((PauseMenu *)self)->obj380);
-    *(s32 *)((u8 *)&((PauseMenu *)self)->cursorFrame) = 0;
-    *(s32 *)((u8 *)&((PauseMenu *)self)->unk470) = 0;
+    *(s32 *)&((PauseMenu *)self)->cursorFrame = 0;
+    *(s32 *)&((PauseMenu *)self)->answerMark = 0;
     ((PauseMenu *)self)->unk474 = 0x1a3;
     ((void (*)())fn_1_7B498)();
-    ((PauseMenu *)self)->unk460 = 0;
-    ((PauseMenu *)self)->unk464 = 0;
-    ((PauseMenu *)self)->unk468 = 0;
+    ((PauseMenu *)self)->pageNumbers[0] = 0;
+    ((PauseMenu *)self)->pageNumbers[1] = 0;
+    ((PauseMenu *)self)->pageNumbers[2] = 0;
     StepState_Set(self + 0x44, 1);
-    ((void (*)(s32))Match_SetMenuSide)(gMatch->unk22 - 1);
+    ((void (*)(s32))Match_SetMenuSide)(gMatch->menuTeam - 1);
     ((void (*)(u8))Match_SetPausePad)(Match_GetMenuSide());
     if (((s32 (*)())CommentaryTask_Get)() != 0) {
         ((void (*)())CommentaryTask_Get)();
@@ -240,52 +203,52 @@ void* PauseMenu_Create(void* self_, int arg1_) {
     switch (((s32 (*)())Match_GetGameMode)()) {
     case 0:
         if (Input_GetControllerType(0) == 0) {
-            ((PauseMenu *)self)->unk3C = 3;
+            ((PauseMenu *)self)->kind = 3;
             PauseMenu_BuildRemote(self);
-        } else if (gGameState[0xe] == 2) {
-            ((PauseMenu *)self)->unk3C = 2;
+        } else if (((GameState *)gGameState)->players == 2) {
+            ((PauseMenu *)self)->kind = 2;
             PauseMenu_BuildWatched(self);
-        } else if ((*(u32 *)(gGameState + 0x14c) >> 6) & 1) {
-            ((PauseMenu *)self)->unk3C = 1;
+        } else if ((((GameState *)gGameState)->rules >> 6) & 1) {
+            ((PauseMenu *)self)->kind = 1;
             PauseMenu_BuildStamina(self);
         } else {
-            ((PauseMenu *)self)->unk3C = 0;
+            ((PauseMenu *)self)->kind = 0;
             PauseMenu_BuildExhibition(self);
         }
         break;
     case 1:
-        ((PauseMenu *)self)->unk3C = 4;
+        ((PauseMenu *)self)->kind = 4;
         PauseMenu_BuildSeason(self);
         break;
     case 2:
-        if (gGameState[0xe] == 2) {
-            ((PauseMenu *)self)->unk3C = 6;
+        if (((GameState *)gGameState)->players == 2) {
+            ((PauseMenu *)self)->kind = 6;
             PauseMenu_BuildWatchedLeague(self);
         } else {
-            ((PauseMenu *)self)->unk3C = 5;
+            ((PauseMenu *)self)->kind = 5;
             PauseMenu_BuildLeague(self);
         }
         break;
     case 3:
-        ((PauseMenu *)self)->unk3C = 0xb;
+        ((PauseMenu *)self)->kind = 0xb;
         PauseMenu_BuildPractice(self);
         break;
     case 8:
-        ((PauseMenu *)self)->unk3C = 0xa;
+        ((PauseMenu *)self)->kind = 0xa;
         PauseMenu_BuildHomeRun(self);
         break;
     case 4:
         if (((s32 (*)())SuccessMatch_IsSpecialKind)() != 0) {
-            ((PauseMenu *)self)->unk3C = 9;
+            ((PauseMenu *)self)->kind = 9;
         } else if (((u32 (*)())fn_1_1CBA60)() == 1 || ((u32 (*)())fn_1_1CBA58)() == 1) {
-            ((PauseMenu *)self)->unk3C = 7;
+            ((PauseMenu *)self)->kind = 7;
         } else if (((s32 (*)())fn_1_1CBA60)() == 0 && ((s32 (*)())fn_1_1CBA58)() == 0) {
-            ((PauseMenu *)self)->unk3C = 8;
+            ((PauseMenu *)self)->kind = 8;
         }
         PauseMenu_BuildSuccess(self);
         break;
     case 0xb:
-        ((PauseMenu *)self)->unk3C = 0xc;
+        ((PauseMenu *)self)->kind = 0xc;
         PauseMenu_BuildLife(self);
         break;
     }
@@ -311,39 +274,39 @@ extern "C" void *PauseMenu_Destroy(void *arg0, s32 arg1) {
             if (obj != 0) obj->vf08(1);
             ((PauseMenu *)self)->layerGroup = 0;
         }
-        obj = *(DtorC9A9C **)((u8 *)&((PauseMenu *)self)->unk14C);
+        obj = *(DtorC9A9C **)((u8 *)&((PauseMenu *)self)->choiceWindow);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((u8 *)&((PauseMenu *)self)->unk14C) = 0;
+            *(void **)((u8 *)&((PauseMenu *)self)->choiceWindow) = 0;
         }
-        obj = *(DtorC9A9C **)((u8 *)&((PauseMenu *)self)->unk150);
+        obj = *(DtorC9A9C **)((u8 *)&((PauseMenu *)self)->choiceSprites);
         if (obj != 0) {
             if (obj != 0) {
                 if (obj != 0) obj->vf08(1);
-                *(void **)((u8 *)&((PauseMenu *)self)->unk150) = 0;
+                *(void **)((u8 *)&((PauseMenu *)self)->choiceSprites) = 0;
             }
         }
-        obj = ((DtorC9A9C *)((PauseMenu *)self)->unk260);
+        obj = ((DtorC9A9C *)((PauseMenu *)self)->questionWindow);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            ((PauseMenu *)self)->unk260 = 0;
+            ((PauseMenu *)self)->questionWindow = 0;
         }
-        obj = *(DtorC9A9C **)((u8 *)&((PauseMenu *)self)->unk264);
+        obj = *(DtorC9A9C **)((u8 *)&((PauseMenu *)self)->questionSprites);
         if (obj != 0) {
             if (obj != 0) {
                 if (obj != 0) obj->vf08(1);
-                *(void **)((u8 *)&((PauseMenu *)self)->unk264) = 0;
+                *(void **)((u8 *)&((PauseMenu *)self)->questionSprites) = 0;
             }
         }
-        obj = ((DtorC9A9C *)((PauseMenu *)self)->unk370);
+        obj = ((DtorC9A9C *)((PauseMenu *)self)->pageWindow);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            ((PauseMenu *)self)->unk370 = 0;
+            ((PauseMenu *)self)->pageWindow = 0;
         }
-        obj = ((DtorC9A9C *)((PauseMenu *)self)->unk374);
+        obj = ((DtorC9A9C *)((PauseMenu *)self)->pageText);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            ((PauseMenu *)self)->unk374 = 0;
+            ((PauseMenu *)self)->pageText = 0;
         }
         for (i = 0, off = 0; i < 3; i++, off += 4) {
             DtorC9A9C *q = *(DtorC9A9C **)(self + off + 0x460);
@@ -357,17 +320,17 @@ extern "C" void *PauseMenu_Destroy(void *arg0, s32 arg1) {
             if (obj != 0) obj->vf08(1);
             ((PauseMenu *)self)->cursorFrame = 0;
         }
-        obj = ((DtorC9A9C *)((PauseMenu *)self)->unk470);
+        obj = ((DtorC9A9C *)((PauseMenu *)self)->answerMark);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            ((PauseMenu *)self)->unk470 = 0;
+            ((PauseMenu *)self)->answerMark = 0;
         }
         Pane_Destroy(((PauseMenu *)self)->obj380, -1);
-        Picture_Destroy(((PauseMenu *)self)->obj270, -1);
-        Picture_Destroy(((PauseMenu *)self)->obj160, -1);
-        ListCursor_Destroy(((PauseMenu *)self)->objDC, -1);
-        ListCursor_Destroy(((PauseMenu *)self)->obj70, -1);
-        StepState_Destroy(((PauseMenu *)self)->obj44, -1);
+        Picture_Destroy(((PauseMenu *)self)->picture2, -1);
+        Picture_Destroy(((PauseMenu *)self)->picture1, -1);
+        ListCursor_Destroy(((PauseMenu *)self)->answerCursor, -1);
+        ListCursor_Destroy(((PauseMenu *)self)->choiceCursor, -1);
+        StepState_Destroy(((PauseMenu *)self)->stepState, -1);
         UpdateTask_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
     }
@@ -410,7 +373,7 @@ s32 gPauseMenuOptions[13][2][12] = {
 
 /* Runs the present step of the menu of the pause. */
 void PauseMenu_Update(u8 *arg0) {
-    switch (fn_1_8B374(((PauseMenu *)arg0)->obj44)) {
+    switch (fn_1_8B374(((PauseMenu *)arg0)->stepState)) {
     case 0: PauseMenu_WaitHidden(arg0); break;
     case 1: PauseMenu_UpdateChoice(arg0); break;
     case 2: PauseMenu_WaitQuestionOpen(arg0); break;
@@ -429,7 +392,7 @@ void PauseMenu_Update(u8 *arg0) {
 extern "C" void PauseMenu_WaitHidden(u8 *arg0) {
     if (gMatch->unk25 == 0) {
         (((VObjArg *)((PauseMenu *)arg0)->layerGroup))->vf10(1);
-        StepState_Set(((PauseMenu *)arg0)->obj44, 1);
+        StepState_Set(((PauseMenu *)arg0)->stepState, 1);
     }
 }
 #pragma cplusplus reset
@@ -456,105 +419,105 @@ void PauseMenu_UpdateChoice(void * self_) {
     u8 * self = (u8 *)self_;
     if (gMatch->unk25) {
         (((V1C6B40 *)((PauseMenu *)self)->layerGroup))->vf10(0);
-        StepState_Set(((PauseMenu *)self)->obj44, 0);
+        StepState_Set(((PauseMenu *)self)->stepState, 0);
         return;
     }
     s32 mode;
     s32 team;
     team = Match_GetPausePad();
     if (((s32 (*)(s32))Input_IsUpPressed)(team)) {
-        if (((s32 (*)(void *))ListCursor_MoveUp)(((PauseMenu *)self)->obj70)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
+        if (((s32 (*)(void *))ListCursor_MoveUp)(((PauseMenu *)self)->choiceCursor)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (((s32 (*)(s32))Input_IsDownPressed)(team)) {
-        if (((s32 (*)(void *))ListCursor_MoveDown)(((PauseMenu *)self)->obj70)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
+        if (((s32 (*)(void *))ListCursor_MoveDown)(((PauseMenu *)self)->choiceCursor)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (((s32 (*)(s32))Input_IsRightPressed)(team)) {
-        if (((s32 (*)(void *))ListCursor_MoveRight)(((PauseMenu *)self)->obj70)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
+        if (((s32 (*)(void *))ListCursor_MoveRight)(((PauseMenu *)self)->choiceCursor)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (((s32 (*)(s32))Input_IsLeftPressed)(team)) {
-        if (((s32 (*)(void *))ListCursor_MoveLeft)(((PauseMenu *)self)->obj70)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
+        if (((s32 (*)(void *))ListCursor_MoveLeft)(((PauseMenu *)self)->choiceCursor)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (((s32 (*)(s32))Input_IsCancelPressed)(team) || (!((s32 (*)(s32))Input_GetControllerType)(team) && ((V2C6B40 *(*)(void *, s32))PadManager_GetRemote)(((void *(*)(void))Engine_GetPad)(), team)->vf18(5)) || (((s32 (*)(s32))Input_GetControllerType)(team) && ((s32 (*)(s32))Input_IsFinishPressed)(team))) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
         gMatch->pauseChoice = 0;
-        StepState_Set(((PauseMenu *)self)->obj44, 9);
+        StepState_Set(((PauseMenu *)self)->stepState, 9);
     } else if (((s32 (*)(s32))Input_IsAcceptPressed)(team)) {
-        mode = ((PauseMenu *)self)->unk3C;
-        switch (gPauseMenuOptions[mode][PauseMenu_IsFieldingSide(self)][ListCursor_GetIndex(((PauseMenu *)self)->obj70)]) {
+        mode = ((PauseMenu *)self)->kind;
+        switch (gPauseMenuOptions[mode][PauseMenu_IsFieldingSide(self)][ListCursor_GetIndex(((PauseMenu *)self)->choiceCursor)]) {
         case 1:
         case 18:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 0;
             ((PauseMenu *)self)->unk474 = 0x1a3;
-            StepState_Set(((PauseMenu *)self)->obj44, 9);
+            StepState_Set(((PauseMenu *)self)->stepState, 9);
             break;
         case 20:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 2;
             ((PauseMenu *)self)->unk474 = 0x1a3;
-            StepState_Set(((PauseMenu *)self)->obj44, 9);
+            StepState_Set(((PauseMenu *)self)->stepState, 9);
             break;
         case 2:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 2;
             ((PauseMenu *)self)->unk474 = 0x1a3;
-            StepState_Set(((PauseMenu *)self)->obj44, 9);
+            StepState_Set(((PauseMenu *)self)->stepState, 9);
             break;
         case 21:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            Window_StartOpening(((PauseMenu *)self)->unk260);
+            Window_StartOpening(((PauseMenu *)self)->questionWindow);
             ((PauseMenu *)self)->unk474 = 0x1a3;
-            StepState_Set(((PauseMenu *)self)->obj44, 2);
+            StepState_Set(((PauseMenu *)self)->stepState, 2);
             break;
         case 15:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            Window_StartOpening(((PauseMenu *)self)->unk370);
+            Window_StartOpening(((PauseMenu *)self)->pageWindow);
             ((PauseMenu *)self)->unk474 = 0x1a3;
-            StepState_Set(((PauseMenu *)self)->obj44, 5);
+            StepState_Set(((PauseMenu *)self)->stepState, 5);
             break;
         case 3:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
             ((PauseMenu *)self)->unk474 = 0x18;
-            StepState_Set(((PauseMenu *)self)->obj44, 8);
+            StepState_Set(((PauseMenu *)self)->stepState, 8);
             break;
         case 4:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
             ((PauseMenu *)self)->unk474 = 0x1a3;
-            StepState_Set(((PauseMenu *)self)->obj44, 8);
+            StepState_Set(((PauseMenu *)self)->stepState, 8);
             break;
         case 5:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
             ((PauseMenu *)self)->unk474 = 0x19;
-            StepState_Set(((PauseMenu *)self)->obj44, 8);
+            StepState_Set(((PauseMenu *)self)->stepState, 8);
             break;
         case 6:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
             ((PauseMenu *)self)->unk474 = 0x1a;
-            StepState_Set(((PauseMenu *)self)->obj44, 8);
+            StepState_Set(((PauseMenu *)self)->stepState, 8);
             break;
         case 7:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
             ((PauseMenu *)self)->unk474 = 0x15;
-            StepState_Set(((PauseMenu *)self)->obj44, 8);
+            StepState_Set(((PauseMenu *)self)->stepState, 8);
             break;
         case 8:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
             ((PauseMenu *)self)->unk474 = 0x16;
-            StepState_Set(((PauseMenu *)self)->obj44, 8);
+            StepState_Set(((PauseMenu *)self)->stepState, 8);
             break;
         case 9:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
             ((PauseMenu *)self)->unk474 = 0x17;
-            StepState_Set(((PauseMenu *)self)->obj44, 8);
+            StepState_Set(((PauseMenu *)self)->stepState, 8);
             break;
         case 23:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
             ((PauseMenu *)self)->unk474 = 0x1b;
-            StepState_Set(((PauseMenu *)self)->obj44, 8);
+            StepState_Set(((PauseMenu *)self)->stepState, 8);
             break;
         case 10:
         case 11:
@@ -565,31 +528,31 @@ void PauseMenu_UpdateChoice(void * self_) {
             } else {
                 ((PauseMenu *)self)->unk474 = 0x27;
             }
-            StepState_Set(((PauseMenu *)self)->obj44, 8);
+            StepState_Set(((PauseMenu *)self)->stepState, 8);
             break;
         case 12:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
             ((PauseMenu *)self)->unk474 = 0x26;
-            StepState_Set(((PauseMenu *)self)->obj44, 8);
+            StepState_Set(((PauseMenu *)self)->stepState, 8);
             break;
         case 13:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
             ((PauseMenu *)self)->unk474 = 0x2c;
-            StepState_Set(((PauseMenu *)self)->obj44, 8);
+            StepState_Set(((PauseMenu *)self)->stepState, 8);
             break;
         case 14:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
             ((PauseMenu *)self)->unk474 = 0x4d;
-            StepState_Set(((PauseMenu *)self)->obj44, 8);
+            StepState_Set(((PauseMenu *)self)->stepState, 8);
             break;
         case 16:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
             ((PauseMenu *)self)->unk474 = 0x1a3;
-            StepState_Set(((PauseMenu *)self)->obj44, 8);
+            StepState_Set(((PauseMenu *)self)->stepState, 8);
             break;
         case 17:
             if (Replay_Get()) {
@@ -599,7 +562,7 @@ void PauseMenu_UpdateChoice(void * self_) {
                     if (team == 0) k = 3;
                     gMatch->pauseChoice = k;
                     ((PauseMenu *)self)->unk474 = 0x1a3;
-                    StepState_Set(((PauseMenu *)self)->obj44, 8);
+                    StepState_Set(((PauseMenu *)self)->stepState, 8);
                 } else {
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
                 }
@@ -612,19 +575,19 @@ void PauseMenu_UpdateChoice(void * self_) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
             ((PauseMenu *)self)->unk474 = 0x1a3;
-            StepState_Set(((PauseMenu *)self)->obj44, 8);
+            StepState_Set(((PauseMenu *)self)->stepState, 8);
             break;
         case 22:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
             ((PauseMenu *)self)->unk474 = 0x1a3;
-            StepState_Set(((PauseMenu *)self)->obj44, 8);
+            StepState_Set(((PauseMenu *)self)->stepState, 8);
             break;
         }
     }
-    s32 v = ListCursor_GetColumn(((PauseMenu *)self)->obj70);
-    Pane_SetX(((PauseMenu *)self)->cursorFrame, ((PauseMenu *)self)->unk54 + ((PauseMenu *)self)->unk5C * (f32)v);
-    Pane_SetY(((PauseMenu *)self)->cursorFrame, ((PauseMenu *)self)->unk58 + ((PauseMenu *)self)->unk60 * (f32)((s32 (*)(void *))ListCursor_GetRow)(self + 0x70));
+    s32 v = ListCursor_GetColumn(((PauseMenu *)self)->choiceCursor);
+    Pane_SetX(((PauseMenu *)self)->cursorFrame, ((PauseMenu *)self)->choiceX + ((PauseMenu *)self)->choiceStepX * (f32)v);
+    Pane_SetY(((PauseMenu *)self)->cursorFrame, ((PauseMenu *)self)->choiceY + ((PauseMenu *)self)->choiceStepY * (f32)((s32 (*)(void *))ListCursor_GetRow)(self + 0x70));
 }
 #pragma fp_contract reset
 #pragma cplusplus reset
@@ -643,16 +606,16 @@ void* Replay_Get(void) { return gReplay[0]; }
 extern "C" void PauseMenu_WaitQuestionOpen(void *self) {
     u8 *arg0 = (u8 *)self;
     CursorFrame_SetStill(((PauseMenu *)arg0)->cursorFrame, 1);
-    (((VObjArg *)((PauseMenu *)arg0)->unk260))->vf10(1);
-    if (Window_IsOpen(((PauseMenu *)arg0)->unk260) != 0) {
+    (((VObjArg *)((PauseMenu *)arg0)->questionWindow))->vf10(1);
+    if (Window_IsOpen(((PauseMenu *)arg0)->questionWindow) != 0) {
         f32 ofs;
-        (((VObjArg *)((PauseMenu *)arg0)->unk470))->vf10(1);
-        ((VObjArg *)(((PauseMenu *)arg0)->obj270))->vf10(1);
-        ListCursor_SetIndex(((PauseMenu *)arg0)->objDC, 1);
-        ofs = ((PauseMenu *)arg0)->unk6C * ListCursor_GetColumn(arg0 + 0xDC);
-        Pane_SetX(((PauseMenu *)arg0)->unk470, ((PauseMenu *)arg0)->unk64 + ofs);
-        Pane_SetY(((PauseMenu *)arg0)->unk470, ((PauseMenu *)arg0)->unk68);
-        StepState_Set(((PauseMenu *)arg0)->obj44, 3);
+        (((VObjArg *)((PauseMenu *)arg0)->answerMark))->vf10(1);
+        ((VObjArg *)(((PauseMenu *)arg0)->picture2))->vf10(1);
+        ListCursor_SetIndex(((PauseMenu *)arg0)->answerCursor, 1);
+        ofs = ((PauseMenu *)arg0)->answerStepX * ListCursor_GetColumn(arg0 + 0xDC);
+        Pane_SetX(((PauseMenu *)arg0)->answerMark, ((PauseMenu *)arg0)->answerX + ofs);
+        Pane_SetY(((PauseMenu *)arg0)->answerMark, ((PauseMenu *)arg0)->answerY);
+        StepState_Set(((PauseMenu *)arg0)->stepState, 3);
     }
 }
 #pragma cplusplus reset
@@ -674,30 +637,30 @@ extern "C" void PauseMenu_UpdateQuestion(void *self) {
     s32 pad = Match_GetPausePad();
     f32 ofs;
     if (Input_IsRightPressed(pad)) {
-        if (ListCursor_MoveRight(((PauseMenu *)arg0)->objDC) != 0) {
+        if (ListCursor_MoveRight(((PauseMenu *)arg0)->answerCursor) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsLeftPressed(pad)) {
-        if (ListCursor_MoveLeft(((PauseMenu *)arg0)->objDC) != 0) {
+        if (ListCursor_MoveLeft(((PauseMenu *)arg0)->answerCursor) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(pad)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        if (ListCursor_GetIndex(((PauseMenu *)arg0)->objDC) == 1) {
-            Window_StartClosing(((PauseMenu *)arg0)->unk260);
-            StepState_Set(((PauseMenu *)arg0)->obj44, 4);
+        if (ListCursor_GetIndex(((PauseMenu *)arg0)->answerCursor) == 1) {
+            Window_StartClosing(((PauseMenu *)arg0)->questionWindow);
+            StepState_Set(((PauseMenu *)arg0)->stepState, 4);
         } else {
             gMatch->pauseChoice = 2;
-            StepState_Set(((PauseMenu *)arg0)->obj44, 9);
+            StepState_Set(((PauseMenu *)arg0)->stepState, 9);
         }
     } else if (Input_IsCancelPressed(pad)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        Window_StartClosing(((PauseMenu *)arg0)->unk260);
-        StepState_Set(((PauseMenu *)arg0)->obj44, 4);
+        Window_StartClosing(((PauseMenu *)arg0)->questionWindow);
+        StepState_Set(((PauseMenu *)arg0)->stepState, 4);
     }
-    ofs = ((PauseMenu *)arg0)->unk6C * ListCursor_GetColumn(((PauseMenu *)arg0)->objDC);
-    Pane_SetX(((PauseMenu *)arg0)->unk470, ((PauseMenu *)arg0)->unk64 + ofs);
-    Pane_SetY(((PauseMenu *)arg0)->unk470, ((PauseMenu *)arg0)->unk68);
+    ofs = ((PauseMenu *)arg0)->answerStepX * ListCursor_GetColumn(((PauseMenu *)arg0)->answerCursor);
+    Pane_SetX(((PauseMenu *)arg0)->answerMark, ((PauseMenu *)arg0)->answerX + ofs);
+    Pane_SetY(((PauseMenu *)arg0)->answerMark, ((PauseMenu *)arg0)->answerY);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -712,12 +675,12 @@ void Window_StartClosing(void *arg0) {
 /* Waits until the window with the question has closed. */
 extern "C" void PauseMenu_WaitQuestionClose(u8 *arg0) {
     PauseMenu *self = (PauseMenu *)arg0;
-    (((VObjArg *)((PauseMenu *)self)->unk470))->vf10(0);
-    ((VObjArg *)(((PauseMenu *)self)->obj270))->vf10(0);
-    if (fn_1_20F14(self->unk260) != 0) {
+    (((VObjArg *)self->answerMark))->vf10(0);
+    ((VObjArg *)(((PauseMenu *)self)->picture2))->vf10(0);
+    if (fn_1_20F14(self->questionWindow) != 0) {
         CursorFrame_SetStill(self->cursorFrame, 0);
-        (((VObjArg *)((PauseMenu *)self)->unk260))->vf10(0);
-        StepState_Set(((PauseMenu *)self)->obj44, 1);
+        (((VObjArg *)self->questionWindow))->vf10(0);
+        StepState_Set(((PauseMenu *)self)->stepState, 1);
     }
 }
 
@@ -726,17 +689,17 @@ extern "C" void PauseMenu_WaitQuestionClose(u8 *arg0) {
 extern "C" void PauseMenu_WaitGuideOpen(void *self) {
     u8 *arg0 = (u8 *)self;
     CursorFrame_SetStill(((PauseMenu *)arg0)->cursorFrame, 1);
-    (((VObjArg *)((PauseMenu *)arg0)->unk370))->vf10(1);
-    if (Window_IsOpen(((PauseMenu *)arg0)->unk370) != 0) {
+    (((VObjArg *)((PauseMenu *)arg0)->pageWindow))->vf10(1);
+    if (Window_IsOpen(((PauseMenu *)arg0)->pageWindow) != 0) {
         u16 id = *(u16 *)(Match_GetPracticeSettings() + 6);
         ((PauseMenu *)arg0)->unk50 = 0;
         ((PauseMenu *)arg0)->unk52 = PracticeGuide_GetPageCount(id);
-        (((VCallObjC4DAC *)((PauseMenu *)arg0)->unk374))->vf40((s32)PracticeGuide_GetPicture(id, ((PauseMenu *)arg0)->unk50, fn_1_79B98(0)));
-        (((VObjArg *)((PauseMenu *)arg0)->unk374))->vf10(1);
-        NumberText_SetValue((void *)(((PauseMenu *)arg0)->unk460), ((PauseMenu *)arg0)->unk50 + 1, 1, 0);
-        NumberText_SetValue((void *)(((PauseMenu *)arg0)->unk468), ((PauseMenu *)arg0)->unk52, 1, 0);
+        (((VCallObjC4DAC *)((PauseMenu *)arg0)->pageText))->vf40((s32)PracticeGuide_GetPicture(id, ((PauseMenu *)arg0)->unk50, fn_1_79B98(0)));
+        (((VObjArg *)((PauseMenu *)arg0)->pageText))->vf10(1);
+        NumberText_SetValue((void *)(((PauseMenu *)arg0)->pageNumbers[0]), ((PauseMenu *)arg0)->unk50 + 1, 1, 0);
+        NumberText_SetValue((void *)(((PauseMenu *)arg0)->pageNumbers[2]), ((PauseMenu *)arg0)->unk52, 1, 0);
         ((VObjArg *)(((PauseMenu *)arg0)->obj380))->vf10(1);
-        StepState_Set(((PauseMenu *)arg0)->obj44, 6);
+        StepState_Set(((PauseMenu *)arg0)->stepState, 6);
     }
 }
 
@@ -750,16 +713,16 @@ extern "C" void PauseMenu_UpdateGuide(void *self) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         if (++((PauseMenu *)arg0)->unk50 < ((PauseMenu *)arg0)->unk52) {
             u16 id = *(u16 *)(Match_GetPracticeSettings() + 6);
-            (((VCallObjC4DAC *)((PauseMenu *)arg0)->unk374))->vf40((s32)PracticeGuide_GetPicture(id, ((PauseMenu *)arg0)->unk50, fn_1_79B98(0)));
-            NumberText_SetValue((void *)(((PauseMenu *)arg0)->unk460), ((PauseMenu *)arg0)->unk50 + 1, 1, 0);
+            (((VCallObjC4DAC *)((PauseMenu *)arg0)->pageText))->vf40((s32)PracticeGuide_GetPicture(id, ((PauseMenu *)arg0)->unk50, fn_1_79B98(0)));
+            NumberText_SetValue((void *)(((PauseMenu *)arg0)->pageNumbers[0]), ((PauseMenu *)arg0)->unk50 + 1, 1, 0);
         } else {
-            Window_StartClosing(((PauseMenu *)arg0)->unk370);
-            StepState_Set(((PauseMenu *)arg0)->obj44, 7);
+            Window_StartClosing(((PauseMenu *)arg0)->pageWindow);
+            StepState_Set(((PauseMenu *)arg0)->stepState, 7);
         }
     } else if (Input_IsCancelPressed(pad)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        Window_StartClosing(((PauseMenu *)arg0)->unk370);
-        StepState_Set(((PauseMenu *)arg0)->obj44, 7);
+        Window_StartClosing(((PauseMenu *)arg0)->pageWindow);
+        StepState_Set(((PauseMenu *)arg0)->stepState, 7);
     }
 }
 #pragma dont_inline reset
@@ -769,12 +732,12 @@ extern "C" void PauseMenu_UpdateGuide(void *self) {
 /* Waits until the window with the explanation has closed. */
 extern "C" void PauseMenu_WaitGuideClose(u8 *arg0) {
     PauseMenu *self = (PauseMenu *)arg0;
-    (((VObjArg *)((PauseMenu *)self)->unk374))->vf10(0);
+    (((VObjArg *)self->pageText))->vf10(0);
     ((VObjArg *)(((PauseMenu *)self)->obj380))->vf10(0);
-    if (fn_1_20F14(self->unk370) != 0) {
+    if (fn_1_20F14(self->pageWindow) != 0) {
         CursorFrame_SetStill(self->cursorFrame, 0);
-        (((VObjArg *)((PauseMenu *)self)->unk370))->vf10(0);
-        StepState_Set(((PauseMenu *)self)->obj44, 1);
+        (((VObjArg *)self->pageWindow))->vf10(0);
+        StepState_Set(((PauseMenu *)self)->stepState, 1);
     }
 }
 #pragma cplusplus reset
@@ -788,14 +751,14 @@ void PauseMenu_OpenScreen(u8 *arg0) {
     if (self->unk474 != 0x1A3) {
         Scene_RequestChange(Scene_GetManager(), ((u32)((PauseMenu *)self)->unk474));
     }
-    StepState_Set(((PauseMenu *)self)->obj44, 9);
+    StepState_Set(((PauseMenu *)self)->stepState, 9);
 }
 
 #pragma cplusplus on
 /* Closes the menu of the pause and lets the match go on. */
 extern "C" void PauseMenu_Finish(void *arg0) {
     if (((PauseMenu *)arg0)->unk474 == 0x1A3) {
-        gMatch->unk22 = 0;
+        gMatch->menuTeam = 0;
         gMatch->unk25 = 0;
     }
     UpdateTask_SetFinished(arg0, 1);
@@ -862,44 +825,44 @@ extern "C" void PauseMenu_BuildExhibition(void *arg0) {
     s16 *pos;
     f32 offset;
 
-    self->layout = LayerGroup_New(self->resource, 2);
-    PauseMenu_BuildTwoColumns(self, 0, LayerGroup_GetLayer(self->layout, 0));
-    self->title = CursorFrame_New(LayerGroup_GetLayer(self->layout, 0), 0);
-    Pane_SetRoot(self->title, 0);
-    CursorFrame_SetKind(self->title, 1);
-    CursorFrame_FitPictureFromFile(self->title, FILE_env_game, 0x4004ACDC, 0);
+    ((PauseMenu *)self)->layerGroup = LayerGroup_New(((PauseMenu *)self)->layerGroup38, 2);
+    PauseMenu_BuildTwoColumns(self, 0, LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 0));
+    ((PauseMenu *)self)->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 0), 0);
+    Pane_SetRoot(((PauseMenu *)self)->cursorFrame, 0);
+    CursorFrame_SetKind(((PauseMenu *)self)->cursorFrame, 1);
+    CursorFrame_FitPictureFromFile(((PauseMenu *)self)->cursorFrame, FILE_env_game, 0x4004ACDC, 0);
 
-    self->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
-    Pane_SetRoot(self->questionWindow, 0);
-    self->questionWindow->SetSize(232.0f, 136.0f);
-    Window_SetStyle(self->questionWindow, 1);
+    *(WidgetC7968 **)&((PauseMenu *)self)->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1), 3);
+    Pane_SetRoot(((WidgetC7968 *)((PauseMenu *)self)->questionWindow), 0);
+    ((WidgetC7968 *)((PauseMenu *)self)->questionWindow)->SetSize(232.0f, 136.0f);
+    Window_SetStyle(((WidgetC7968 *)((PauseMenu *)self)->questionWindow), 1);
     pos = Layout_GetPlace(FILE_env_game, 0x40049E30);
-    Pane_SetPosXY(self->questionWindow, pos[0], pos[1]);
-    self->questionWindow->SetVisible(0);
+    Pane_SetPosXY(((WidgetC7968 *)((PauseMenu *)self)->questionWindow), pos[0], pos[1]);
+    ((WidgetC7968 *)((PauseMenu *)self)->questionWindow)->SetVisible(0);
 
-    self->questionSprites = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADB4);
-    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADFC);
-    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004AE44);
-    Screen_AttachNode(&self->questionNode, (void *)LayerGroup_GetLayer(self->layout, 1));
+    ((PauseMenu *)self)->questionSprites = SurfBuilder_Create(0x40);
+    SurfBuilder_AddFromFile(((PauseMenu *)self)->questionSprites, FILE_env_game, 0x4004ADB4);
+    SurfBuilder_AddFromFile(((PauseMenu *)self)->questionSprites, FILE_env_game, 0x4004ADFC);
+    SurfBuilder_AddFromFile(((PauseMenu *)self)->questionSprites, FILE_env_game, 0x4004AE44);
+    Screen_AttachNode((WidgetC7968 *)((PauseMenu *)self)->picture2, (void *)LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1));
     Pane_SetRoot(&self->questionNode, 0);
-    Picture_SetData(&self->questionNode, SurfBuilder_Build(self->questionSprites, 1));
+    Picture_SetData(&self->questionNode, SurfBuilder_Build(((PauseMenu *)self)->questionSprites, 1));
     self->questionNode.SetVisible(0);
 
     pos = Layout_GetPlace(FILE_env_game, 0x40049E34);
-    self->answerX = pos[0];
-    self->answerY = pos[1];
+    ((PauseMenu *)self)->answerX = pos[0];
+    ((PauseMenu *)self)->answerY = pos[1];
     pos = Layout_GetPlace(FILE_env_game, 0x40049E38);
-    self->answerStepX = pos[0] - self->answerX;
+    ((PauseMenu *)self)->answerStepX = pos[0] - ((PauseMenu *)self)->answerX;
 
-    self->answerMark = (WidgetC7968 *)CursorFrame_New(LayerGroup_GetLayer(self->layout, 1), 0);
-    Pane_SetRoot(self->answerMark, 0);
-    CursorFrame_SetKind(self->answerMark, 1);
-    CursorFrame_SetSize(self->answerMark, 70.0f, 26.0f);
-    self->answerMark->SetVisible(0);
-    offset = self->answerStepX * ListCursor_GetColumn(self->answerCursor);
-    Pane_SetX(self->answerMark, self->answerX + offset);
-    Pane_SetY(self->answerMark, self->answerY);
+    *(WidgetC7968 **)&((PauseMenu *)self)->answerMark = (WidgetC7968 *)CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1), 0);
+    Pane_SetRoot(((WidgetC7968 *)((PauseMenu *)self)->answerMark), 0);
+    CursorFrame_SetKind(((WidgetC7968 *)((PauseMenu *)self)->answerMark), 1);
+    CursorFrame_SetSize(((WidgetC7968 *)((PauseMenu *)self)->answerMark), 70.0f, 26.0f);
+    ((WidgetC7968 *)((PauseMenu *)self)->answerMark)->SetVisible(0);
+    offset = ((PauseMenu *)self)->answerStepX * ListCursor_GetColumn(self->answerCursor);
+    Pane_SetX(((WidgetC7968 *)((PauseMenu *)self)->answerMark), ((PauseMenu *)self)->answerX + offset);
+    Pane_SetY(((WidgetC7968 *)((PauseMenu *)self)->answerMark), ((PauseMenu *)self)->answerY);
 
     ListCursor_SetOrientation(self->answerCursor, 1);
     fn_1_C7D24(self->answerCursor, 1);
@@ -924,7 +887,7 @@ extern "C" void Window_SetSize(void *arg0, f32 arg1, f32 arg2) {
 
 /* Changes the style in which a window is drawn. */
 void Window_SetStyle(void *arg0, s32 arg1) {
-    s32 *p = (s32 *)((u8 *)arg0 + 0x14C);
+    s32 *p = (s32 *)(((Window *)arg0)->obj14C);
     if (*p != arg1) {
         *p = arg1;
         Panel_PlacePieces(arg0);
@@ -954,44 +917,44 @@ extern "C" void PauseMenu_BuildStamina(void *arg0) {
     s16 *pos;
     f32 offset;
 
-    self->layout = LayerGroup_New(self->resource, 2);
-    PauseMenu_BuildTwoColumns(self, 1, LayerGroup_GetLayer(self->layout, 0));
-    self->title = CursorFrame_New(LayerGroup_GetLayer(self->layout, 0), 0);
-    Pane_SetRoot(self->title, 0);
-    CursorFrame_SetKind(self->title, 1);
-    CursorFrame_FitPictureFromFile(self->title, FILE_env_game, 0x4004ACDC, 0);
+    ((PauseMenu *)self)->layerGroup = LayerGroup_New(((PauseMenu *)self)->layerGroup38, 2);
+    PauseMenu_BuildTwoColumns(self, 1, LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 0));
+    ((PauseMenu *)self)->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 0), 0);
+    Pane_SetRoot(((PauseMenu *)self)->cursorFrame, 0);
+    CursorFrame_SetKind(((PauseMenu *)self)->cursorFrame, 1);
+    CursorFrame_FitPictureFromFile(((PauseMenu *)self)->cursorFrame, FILE_env_game, 0x4004ACDC, 0);
 
-    self->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
-    Pane_SetRoot(self->questionWindow, 0);
-    self->questionWindow->SetSize(232.0f, 136.0f);
-    Window_SetStyle(self->questionWindow, 1);
+    *(WidgetC7968 **)&((PauseMenu *)self)->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1), 3);
+    Pane_SetRoot(((WidgetC7968 *)((PauseMenu *)self)->questionWindow), 0);
+    ((WidgetC7968 *)((PauseMenu *)self)->questionWindow)->SetSize(232.0f, 136.0f);
+    Window_SetStyle(((WidgetC7968 *)((PauseMenu *)self)->questionWindow), 1);
     pos = Layout_GetPlace(FILE_env_game, 0x40049E30);
-    Pane_SetPosXY(self->questionWindow, pos[0], pos[1]);
-    self->questionWindow->SetVisible(0);
+    Pane_SetPosXY(((WidgetC7968 *)((PauseMenu *)self)->questionWindow), pos[0], pos[1]);
+    ((WidgetC7968 *)((PauseMenu *)self)->questionWindow)->SetVisible(0);
 
-    self->questionSprites = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADB4);
-    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADFC);
-    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004AE44);
-    Screen_AttachNode(&self->questionNode, (void *)LayerGroup_GetLayer(self->layout, 1));
+    ((PauseMenu *)self)->questionSprites = SurfBuilder_Create(0x40);
+    SurfBuilder_AddFromFile(((PauseMenu *)self)->questionSprites, FILE_env_game, 0x4004ADB4);
+    SurfBuilder_AddFromFile(((PauseMenu *)self)->questionSprites, FILE_env_game, 0x4004ADFC);
+    SurfBuilder_AddFromFile(((PauseMenu *)self)->questionSprites, FILE_env_game, 0x4004AE44);
+    Screen_AttachNode((WidgetC7968 *)((PauseMenu *)self)->picture2, (void *)LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1));
     Pane_SetRoot(&self->questionNode, 0);
-    Picture_SetData(&self->questionNode, SurfBuilder_Build(self->questionSprites, 1));
+    Picture_SetData(&self->questionNode, SurfBuilder_Build(((PauseMenu *)self)->questionSprites, 1));
     self->questionNode.SetVisible(0);
 
     pos = Layout_GetPlace(FILE_env_game, 0x40049E34);
-    self->answerX = pos[0];
-    self->answerY = pos[1];
+    ((PauseMenu *)self)->answerX = pos[0];
+    ((PauseMenu *)self)->answerY = pos[1];
     pos = Layout_GetPlace(FILE_env_game, 0x40049E38);
-    self->answerStepX = pos[0] - self->answerX;
+    ((PauseMenu *)self)->answerStepX = pos[0] - ((PauseMenu *)self)->answerX;
 
-    self->answerMark = (WidgetC7968 *)CursorFrame_New(LayerGroup_GetLayer(self->layout, 1), 0);
-    Pane_SetRoot(self->answerMark, 0);
-    CursorFrame_SetKind(self->answerMark, 1);
-    CursorFrame_SetSize(self->answerMark, 70.0f, 26.0f);
-    self->answerMark->SetVisible(0);
-    offset = self->answerStepX * ListCursor_GetColumn(self->answerCursor);
-    Pane_SetX(self->answerMark, self->answerX + offset);
-    Pane_SetY(self->answerMark, self->answerY);
+    *(WidgetC7968 **)&((PauseMenu *)self)->answerMark = (WidgetC7968 *)CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1), 0);
+    Pane_SetRoot(((WidgetC7968 *)((PauseMenu *)self)->answerMark), 0);
+    CursorFrame_SetKind(((WidgetC7968 *)((PauseMenu *)self)->answerMark), 1);
+    CursorFrame_SetSize(((WidgetC7968 *)((PauseMenu *)self)->answerMark), 70.0f, 26.0f);
+    ((WidgetC7968 *)((PauseMenu *)self)->answerMark)->SetVisible(0);
+    offset = ((PauseMenu *)self)->answerStepX * ListCursor_GetColumn(self->answerCursor);
+    Pane_SetX(((WidgetC7968 *)((PauseMenu *)self)->answerMark), ((PauseMenu *)self)->answerX + offset);
+    Pane_SetY(((WidgetC7968 *)((PauseMenu *)self)->answerMark), ((PauseMenu *)self)->answerY);
 
     ListCursor_SetOrientation(self->answerCursor, 1);
     fn_1_C7D24(self->answerCursor, 1);
@@ -1012,44 +975,44 @@ extern "C" void PauseMenu_BuildWatched(void *arg0) {
     s16 *pos;
     f32 offset;
 
-    self->layout = LayerGroup_New(self->resource, 2);
-    PauseMenu_BuildTwoColumns(self, 2, LayerGroup_GetLayer(self->layout, 0));
-    self->title = CursorFrame_New(LayerGroup_GetLayer(self->layout, 0), 0);
-    Pane_SetRoot(self->title, 0);
-    CursorFrame_SetKind(self->title, 1);
-    CursorFrame_FitPictureFromFile(self->title, FILE_env_game, 0x4004ACDC, 0);
+    ((PauseMenu *)self)->layerGroup = LayerGroup_New(((PauseMenu *)self)->layerGroup38, 2);
+    PauseMenu_BuildTwoColumns(self, 2, LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 0));
+    ((PauseMenu *)self)->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 0), 0);
+    Pane_SetRoot(((PauseMenu *)self)->cursorFrame, 0);
+    CursorFrame_SetKind(((PauseMenu *)self)->cursorFrame, 1);
+    CursorFrame_FitPictureFromFile(((PauseMenu *)self)->cursorFrame, FILE_env_game, 0x4004ACDC, 0);
 
-    self->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
-    Pane_SetRoot(self->questionWindow, 0);
-    self->questionWindow->SetSize(232.0f, 136.0f);
-    Window_SetStyle(self->questionWindow, 1);
+    *(WidgetC7968 **)&((PauseMenu *)self)->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1), 3);
+    Pane_SetRoot(((WidgetC7968 *)((PauseMenu *)self)->questionWindow), 0);
+    ((WidgetC7968 *)((PauseMenu *)self)->questionWindow)->SetSize(232.0f, 136.0f);
+    Window_SetStyle(((WidgetC7968 *)((PauseMenu *)self)->questionWindow), 1);
     pos = Layout_GetPlace(FILE_env_game, 0x40049E30);
-    Pane_SetPosXY(self->questionWindow, pos[0], pos[1]);
-    self->questionWindow->SetVisible(0);
+    Pane_SetPosXY(((WidgetC7968 *)((PauseMenu *)self)->questionWindow), pos[0], pos[1]);
+    ((WidgetC7968 *)((PauseMenu *)self)->questionWindow)->SetVisible(0);
 
-    self->questionSprites = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADB4);
-    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADFC);
-    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004AE44);
-    Screen_AttachNode(&self->questionNode, (void *)LayerGroup_GetLayer(self->layout, 1));
+    ((PauseMenu *)self)->questionSprites = SurfBuilder_Create(0x40);
+    SurfBuilder_AddFromFile(((PauseMenu *)self)->questionSprites, FILE_env_game, 0x4004ADB4);
+    SurfBuilder_AddFromFile(((PauseMenu *)self)->questionSprites, FILE_env_game, 0x4004ADFC);
+    SurfBuilder_AddFromFile(((PauseMenu *)self)->questionSprites, FILE_env_game, 0x4004AE44);
+    Screen_AttachNode((WidgetC7968 *)((PauseMenu *)self)->picture2, (void *)LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1));
     Pane_SetRoot(&self->questionNode, 0);
-    Picture_SetData(&self->questionNode, SurfBuilder_Build(self->questionSprites, 1));
+    Picture_SetData(&self->questionNode, SurfBuilder_Build(((PauseMenu *)self)->questionSprites, 1));
     self->questionNode.SetVisible(0);
 
     pos = Layout_GetPlace(FILE_env_game, 0x40049E34);
-    self->answerX = pos[0];
-    self->answerY = pos[1];
+    ((PauseMenu *)self)->answerX = pos[0];
+    ((PauseMenu *)self)->answerY = pos[1];
     pos = Layout_GetPlace(FILE_env_game, 0x40049E38);
-    self->answerStepX = pos[0] - self->answerX;
+    ((PauseMenu *)self)->answerStepX = pos[0] - ((PauseMenu *)self)->answerX;
 
-    self->answerMark = (WidgetC7968 *)CursorFrame_New(LayerGroup_GetLayer(self->layout, 1), 0);
-    Pane_SetRoot(self->answerMark, 0);
-    CursorFrame_SetKind(self->answerMark, 1);
-    CursorFrame_SetSize(self->answerMark, 70.0f, 26.0f);
-    self->answerMark->SetVisible(0);
-    offset = self->answerStepX * ListCursor_GetColumn(self->answerCursor);
-    Pane_SetX(self->answerMark, self->answerX + offset);
-    Pane_SetY(self->answerMark, self->answerY);
+    *(WidgetC7968 **)&((PauseMenu *)self)->answerMark = (WidgetC7968 *)CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1), 0);
+    Pane_SetRoot(((WidgetC7968 *)((PauseMenu *)self)->answerMark), 0);
+    CursorFrame_SetKind(((WidgetC7968 *)((PauseMenu *)self)->answerMark), 1);
+    CursorFrame_SetSize(((WidgetC7968 *)((PauseMenu *)self)->answerMark), 70.0f, 26.0f);
+    ((WidgetC7968 *)((PauseMenu *)self)->answerMark)->SetVisible(0);
+    offset = ((PauseMenu *)self)->answerStepX * ListCursor_GetColumn(self->answerCursor);
+    Pane_SetX(((WidgetC7968 *)((PauseMenu *)self)->answerMark), ((PauseMenu *)self)->answerX + offset);
+    Pane_SetY(((WidgetC7968 *)((PauseMenu *)self)->answerMark), ((PauseMenu *)self)->answerY);
 
     ListCursor_SetOrientation(self->answerCursor, 1);
     fn_1_C7D24(self->answerCursor, 1);
@@ -1070,44 +1033,44 @@ extern "C" void PauseMenu_BuildRemote(void *arg0) {
     s16 *pos;
     f32 offset;
 
-    self->layout = LayerGroup_New(self->resource, 2);
-    PauseMenu_BuildTwoColumns(self, 3, LayerGroup_GetLayer(self->layout, 0));
-    self->title = CursorFrame_New(LayerGroup_GetLayer(self->layout, 0), 0);
-    Pane_SetRoot(self->title, 0);
-    CursorFrame_SetKind(self->title, 1);
-    CursorFrame_FitPictureFromFile(self->title, FILE_env_game, 0x4004ACDC, 0);
+    ((PauseMenu *)self)->layerGroup = LayerGroup_New(((PauseMenu *)self)->layerGroup38, 2);
+    PauseMenu_BuildTwoColumns(self, 3, LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 0));
+    ((PauseMenu *)self)->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 0), 0);
+    Pane_SetRoot(((PauseMenu *)self)->cursorFrame, 0);
+    CursorFrame_SetKind(((PauseMenu *)self)->cursorFrame, 1);
+    CursorFrame_FitPictureFromFile(((PauseMenu *)self)->cursorFrame, FILE_env_game, 0x4004ACDC, 0);
 
-    self->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
-    Pane_SetRoot(self->questionWindow, 0);
-    self->questionWindow->SetSize(232.0f, 136.0f);
-    Window_SetStyle(self->questionWindow, 1);
+    *(WidgetC7968 **)&((PauseMenu *)self)->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1), 3);
+    Pane_SetRoot(((WidgetC7968 *)((PauseMenu *)self)->questionWindow), 0);
+    ((WidgetC7968 *)((PauseMenu *)self)->questionWindow)->SetSize(232.0f, 136.0f);
+    Window_SetStyle(((WidgetC7968 *)((PauseMenu *)self)->questionWindow), 1);
     pos = Layout_GetPlace(FILE_env_game, 0x40049E30);
-    Pane_SetPosXY(self->questionWindow, pos[0], pos[1]);
-    self->questionWindow->SetVisible(0);
+    Pane_SetPosXY(((WidgetC7968 *)((PauseMenu *)self)->questionWindow), pos[0], pos[1]);
+    ((WidgetC7968 *)((PauseMenu *)self)->questionWindow)->SetVisible(0);
 
-    self->questionSprites = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADB4);
-    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADFC);
-    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004AE44);
-    Screen_AttachNode(&self->questionNode, (void *)LayerGroup_GetLayer(self->layout, 1));
+    ((PauseMenu *)self)->questionSprites = SurfBuilder_Create(0x40);
+    SurfBuilder_AddFromFile(((PauseMenu *)self)->questionSprites, FILE_env_game, 0x4004ADB4);
+    SurfBuilder_AddFromFile(((PauseMenu *)self)->questionSprites, FILE_env_game, 0x4004ADFC);
+    SurfBuilder_AddFromFile(((PauseMenu *)self)->questionSprites, FILE_env_game, 0x4004AE44);
+    Screen_AttachNode((WidgetC7968 *)((PauseMenu *)self)->picture2, (void *)LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1));
     Pane_SetRoot(&self->questionNode, 0);
-    Picture_SetData(&self->questionNode, SurfBuilder_Build(self->questionSprites, 1));
+    Picture_SetData(&self->questionNode, SurfBuilder_Build(((PauseMenu *)self)->questionSprites, 1));
     self->questionNode.SetVisible(0);
 
     pos = Layout_GetPlace(FILE_env_game, 0x40049E34);
-    self->answerX = pos[0];
-    self->answerY = pos[1];
+    ((PauseMenu *)self)->answerX = pos[0];
+    ((PauseMenu *)self)->answerY = pos[1];
     pos = Layout_GetPlace(FILE_env_game, 0x40049E38);
-    self->answerStepX = pos[0] - self->answerX;
+    ((PauseMenu *)self)->answerStepX = pos[0] - ((PauseMenu *)self)->answerX;
 
-    self->answerMark = (WidgetC7968 *)CursorFrame_New(LayerGroup_GetLayer(self->layout, 1), 0);
-    Pane_SetRoot(self->answerMark, 0);
-    CursorFrame_SetKind(self->answerMark, 1);
-    CursorFrame_SetSize(self->answerMark, 70.0f, 26.0f);
-    self->answerMark->SetVisible(0);
-    offset = self->answerStepX * ListCursor_GetColumn(self->answerCursor);
-    Pane_SetX(self->answerMark, self->answerX + offset);
-    Pane_SetY(self->answerMark, self->answerY);
+    *(WidgetC7968 **)&((PauseMenu *)self)->answerMark = (WidgetC7968 *)CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1), 0);
+    Pane_SetRoot(((WidgetC7968 *)((PauseMenu *)self)->answerMark), 0);
+    CursorFrame_SetKind(((WidgetC7968 *)((PauseMenu *)self)->answerMark), 1);
+    CursorFrame_SetSize(((WidgetC7968 *)((PauseMenu *)self)->answerMark), 70.0f, 26.0f);
+    ((WidgetC7968 *)((PauseMenu *)self)->answerMark)->SetVisible(0);
+    offset = ((PauseMenu *)self)->answerStepX * ListCursor_GetColumn(self->answerCursor);
+    Pane_SetX(((WidgetC7968 *)((PauseMenu *)self)->answerMark), ((PauseMenu *)self)->answerX + offset);
+    Pane_SetY(((WidgetC7968 *)((PauseMenu *)self)->answerMark), ((PauseMenu *)self)->answerY);
 
     ListCursor_SetOrientation(self->answerCursor, 1);
     fn_1_C7D24(self->answerCursor, 1);
@@ -1161,44 +1124,44 @@ extern "C" void PauseMenu_BuildHomeRun(void *arg0) {
     s16 *pos;
     f32 offset;
 
-    self->layout = LayerGroup_New(self->resource, 2);
-    PauseMenu_BuildColumn(self, 0xA, LayerGroup_GetLayer(self->layout, 0));
-    self->title = CursorFrame_New(LayerGroup_GetLayer(self->layout, 0), 0);
-    Pane_SetRoot(self->title, 0);
-    CursorFrame_SetKind(self->title, 1);
-    CursorFrame_FitPictureFromFile(self->title, FILE_env_game, 0x4004AD48, 0);
+    ((PauseMenu *)self)->layerGroup = LayerGroup_New(((PauseMenu *)self)->layerGroup38, 2);
+    PauseMenu_BuildColumn(self, 0xA, LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 0));
+    ((PauseMenu *)self)->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 0), 0);
+    Pane_SetRoot(((PauseMenu *)self)->cursorFrame, 0);
+    CursorFrame_SetKind(((PauseMenu *)self)->cursorFrame, 1);
+    CursorFrame_FitPictureFromFile(((PauseMenu *)self)->cursorFrame, FILE_env_game, 0x4004AD48, 0);
 
-    self->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
-    Pane_SetRoot(self->questionWindow, 0);
-    self->questionWindow->SetSize(232.0f, 136.0f);
-    Window_SetStyle(self->questionWindow, 1);
+    *(WidgetC7968 **)&((PauseMenu *)self)->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1), 3);
+    Pane_SetRoot(((WidgetC7968 *)((PauseMenu *)self)->questionWindow), 0);
+    ((WidgetC7968 *)((PauseMenu *)self)->questionWindow)->SetSize(232.0f, 136.0f);
+    Window_SetStyle(((WidgetC7968 *)((PauseMenu *)self)->questionWindow), 1);
     pos = Layout_GetPlace(FILE_env_game, 0x40049E30);
-    Pane_SetPosXY(self->questionWindow, pos[0], pos[1]);
-    self->questionWindow->SetVisible(0);
+    Pane_SetPosXY(((WidgetC7968 *)((PauseMenu *)self)->questionWindow), pos[0], pos[1]);
+    ((WidgetC7968 *)((PauseMenu *)self)->questionWindow)->SetVisible(0);
 
-    self->questionSprites = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADB4);
-    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADFC);
-    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004AE44);
-    Screen_AttachNode(&self->questionNode, (void *)LayerGroup_GetLayer(self->layout, 1));
+    ((PauseMenu *)self)->questionSprites = SurfBuilder_Create(0x40);
+    SurfBuilder_AddFromFile(((PauseMenu *)self)->questionSprites, FILE_env_game, 0x4004ADB4);
+    SurfBuilder_AddFromFile(((PauseMenu *)self)->questionSprites, FILE_env_game, 0x4004ADFC);
+    SurfBuilder_AddFromFile(((PauseMenu *)self)->questionSprites, FILE_env_game, 0x4004AE44);
+    Screen_AttachNode((WidgetC7968 *)((PauseMenu *)self)->picture2, (void *)LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1));
     Pane_SetRoot(&self->questionNode, 0);
-    Picture_SetData(&self->questionNode, SurfBuilder_Build(self->questionSprites, 1));
+    Picture_SetData(&self->questionNode, SurfBuilder_Build(((PauseMenu *)self)->questionSprites, 1));
     self->questionNode.SetVisible(0);
 
     pos = Layout_GetPlace(FILE_env_game, 0x40049E34);
-    self->answerX = pos[0];
-    self->answerY = pos[1];
+    ((PauseMenu *)self)->answerX = pos[0];
+    ((PauseMenu *)self)->answerY = pos[1];
     pos = Layout_GetPlace(FILE_env_game, 0x40049E38);
-    self->answerStepX = pos[0] - self->answerX;
+    ((PauseMenu *)self)->answerStepX = pos[0] - ((PauseMenu *)self)->answerX;
 
-    self->answerMark = (WidgetC7968 *)CursorFrame_New(LayerGroup_GetLayer(self->layout, 1), 0);
-    Pane_SetRoot(self->answerMark, 0);
-    CursorFrame_SetKind(self->answerMark, 1);
-    CursorFrame_SetSize(self->answerMark, 70.0f, 26.0f);
-    self->answerMark->SetVisible(0);
-    offset = self->answerStepX * ListCursor_GetColumn(self->answerCursor);
-    Pane_SetX(self->answerMark, self->answerX + offset);
-    Pane_SetY(self->answerMark, self->answerY);
+    *(WidgetC7968 **)&((PauseMenu *)self)->answerMark = (WidgetC7968 *)CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1), 0);
+    Pane_SetRoot(((WidgetC7968 *)((PauseMenu *)self)->answerMark), 0);
+    CursorFrame_SetKind(((WidgetC7968 *)((PauseMenu *)self)->answerMark), 1);
+    CursorFrame_SetSize(((WidgetC7968 *)((PauseMenu *)self)->answerMark), 70.0f, 26.0f);
+    ((WidgetC7968 *)((PauseMenu *)self)->answerMark)->SetVisible(0);
+    offset = ((PauseMenu *)self)->answerStepX * ListCursor_GetColumn(self->answerCursor);
+    Pane_SetX(((WidgetC7968 *)((PauseMenu *)self)->answerMark), ((PauseMenu *)self)->answerX + offset);
+    Pane_SetY(((WidgetC7968 *)((PauseMenu *)self)->answerMark), ((PauseMenu *)self)->answerY);
 
     ListCursor_SetOrientation(self->answerCursor, 1);
     fn_1_C7D24(self->answerCursor, 1);
@@ -1221,28 +1184,28 @@ extern "C" void PauseMenu_BuildPractice(void *arg0) {
     s16 *pos;
     s32 i;
 
-    self->layout = LayerGroup_New(self->resource, 2);
-    PauseMenu_BuildColumn(self, 0xB, LayerGroup_GetLayer(self->layout, 0));
-    self->title = CursorFrame_New(LayerGroup_GetLayer(self->layout, 0), 0);
-    Pane_SetRoot(self->title, 0);
-    CursorFrame_SetKind(self->title, 1);
-    CursorFrame_FitPictureFromFile(self->title, FILE_env_game, 0x4004AD48, 0);
+    ((PauseMenu *)self)->layerGroup = LayerGroup_New(((PauseMenu *)self)->layerGroup38, 2);
+    PauseMenu_BuildColumn(self, 0xB, LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 0));
+    ((PauseMenu *)self)->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 0), 0);
+    Pane_SetRoot(((PauseMenu *)self)->cursorFrame, 0);
+    CursorFrame_SetKind(((PauseMenu *)self)->cursorFrame, 1);
+    CursorFrame_FitPictureFromFile(((PauseMenu *)self)->cursorFrame, FILE_env_game, 0x4004AD48, 0);
 
-    self->pageWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
-    Pane_SetRoot(self->pageWindow, 0);
-    self->pageWindow->SetSize(496.0f, 130.0f);
-    Window_SetStyle(self->pageWindow, 1);
+    *(WidgetC7968 **)&((PauseMenu *)self)->pageWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1), 3);
+    Pane_SetRoot(((WidgetC7968 *)((PauseMenu *)self)->pageWindow), 0);
+    ((WidgetC7968 *)((PauseMenu *)self)->pageWindow)->SetSize(496.0f, 130.0f);
+    Window_SetStyle(((WidgetC7968 *)((PauseMenu *)self)->pageWindow), 1);
     pos = Layout_GetPlace(FILE_env_game, 0x40049E44);
-    Pane_SetPosXY(self->pageWindow, pos[0], pos[1]);
-    self->pageWindow->SetVisible(0);
+    Pane_SetPosXY(((WidgetC7968 *)((PauseMenu *)self)->pageWindow), pos[0], pos[1]);
+    ((WidgetC7968 *)((PauseMenu *)self)->pageWindow)->SetVisible(0);
 
-    self->pageText = Label_Add(LayerGroup_GetLayer(self->layout, 1), 0x93, 0x39);
-    Pane_SetRoot(self->pageText, 0);
+    *(WidgetC7968 **)&((PauseMenu *)self)->pageText = Label_Add(LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1), 0x93, 0x39);
+    Pane_SetRoot(((WidgetC7968 *)((PauseMenu *)self)->pageText), 0);
     pos = Layout_GetPlace(FILE_env_game, 0x40049E48);
-    Pane_SetPosXY(self->pageText, pos[0], pos[1]);
-    self->pageText->SetVisible(0);
+    Pane_SetPosXY(((WidgetC7968 *)((PauseMenu *)self)->pageText), pos[0], pos[1]);
+    ((WidgetC7968 *)((PauseMenu *)self)->pageText)->SetVisible(0);
 
-    Screen_AttachNode(&self->pageNode, (void *)LayerGroup_GetLayer(self->layout, 1));
+    Screen_AttachNode((WidgetC7968 *)((PauseMenu *)self)->obj380, (void *)LayerGroup_GetLayer(((PauseMenu *)self)->layerGroup, 1));
     Pane_SetRoot(&self->pageNode, 0);
     self->pageNode.SetVisible(0);
     Pane_SetPosXY(&self->pageNode, 452.0f, 110.0f);
@@ -1252,7 +1215,7 @@ extern "C" void PauseMenu_BuildPractice(void *arg0) {
         Pane_SetX(self->pageNumbers[i], 10.0f * i);
         NumberText_SetValue((void *)self->pageNumbers[i], 0, 1, 0);
     }
-    NumberText_SetSymbol(self->pageNumbers[1], 0xD);
+    NumberText_SetSymbol(((PauseMenu *)self)->pageNumbers[1], 0xD);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -1261,19 +1224,19 @@ extern "C" void PauseMenu_BuildPractice(void *arg0) {
 void PauseMenu_BuildSuccess(u8 *arg0) {
     PauseMenu *self = (PauseMenu *)arg0;
     self->layerGroup = LayerGroup_New(self->layerGroup38, 2);
-    if (self->unk3C == 7) {
+    if (self->kind == 7) {
         PauseMenu_BuildTwoColumns((struct ChoiceScreenC7968 *)((u8 *)self), 7, LayerGroup_GetLayer(self->layerGroup, 0));
         self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
         Pane_SetRoot(self->cursorFrame, 0);
         CursorFrame_SetKind(self->cursorFrame, 1);
         CursorFrame_FitPictureFromFile(self->cursorFrame, FILE_env_game, 0x40050000 - 0x5324, 0);
-    } else if (self->unk3C == 8) {
+    } else if (self->kind == 8) {
         PauseMenu_BuildColumn((struct ChoiceScreenC7968 *)((u8 *)self), 8, LayerGroup_GetLayer(self->layerGroup, 0));
         self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
         Pane_SetRoot(self->cursorFrame, 0);
         CursorFrame_SetKind(self->cursorFrame, 1);
         CursorFrame_FitPictureFromFile(self->cursorFrame, FILE_env_game, 0x40050000 - 0x52B8, 0);
-    } else if (self->unk3C == 9) {
+    } else if (self->kind == 9) {
         PauseMenu_BuildColumn((struct ChoiceScreenC7968 *)((u8 *)self), 9, LayerGroup_GetLayer(self->layerGroup, 0));
         self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
         Pane_SetRoot(self->cursorFrame, 0);
@@ -1295,7 +1258,7 @@ void PauseMenu_BuildLife(u8 *arg0) {
 
 /* Tells whether the side that paused is in the field, which has other options. */
 u8 PauseMenu_IsFieldingSide(void *) {
-    u8 a = gMatch->unk3 ^ gMatch->bottom;
+    u8 a = gMatch->firstTeamHome ^ gMatch->bottom;
     return a ^ (u8)Match_GetMenuSide();
 }
 #pragma cplusplus on
@@ -1318,10 +1281,10 @@ extern "C" void PauseMenu_BuildColumn(ChoiceScreenC7968 *self, s32 list, void *p
     s32 selectable;
     s32 i;
 
-    self->choiceWindow = (WidgetC7968 *)Screen_CreatePanel(parent, 2);
-    Pane_SetRoot(self->choiceWindow, 0);
+    *(WidgetC7968 **)&((PauseMenu *)self)->choiceWindow = (WidgetC7968 *)Screen_CreatePanel(parent, 2);
+    Pane_SetRoot(((WidgetC7968 *)((PauseMenu *)self)->choiceWindow), 0);
     pos = Layout_GetPlace(FILE_env_game, 0x40049E1C);
-    Pane_SetPosXY(self->choiceWindow, pos[0], pos[1]);
+    Pane_SetPosXY(((WidgetC7968 *)((PauseMenu *)self)->choiceWindow), pos[0], pos[1]);
     pos = Layout_GetPlace(FILE_env_game, 0x40049E20);
     plateX = pos[0];
     plateY = pos[1];
@@ -1335,20 +1298,20 @@ extern "C" void PauseMenu_BuildColumn(ChoiceScreenC7968 *self, s32 list, void *p
 
     drawn = 0;
     selectable = 0;
-    self->choiceSprites = SurfBuilder_Create(0x40);
+    ((PauseMenu *)self)->choiceSprites = SurfBuilder_Create(0x40);
     for (i = 0; i < 12; i++) {
         s32 choice = gPauseMenuOptions[list][PauseMenu_IsFieldingSide(self)][i];
         if (choice == CHOICE_END_C9124) break;
-        SurfBuilder_AddFromFileAt(self->choiceSprites, FILE_env_game, 0x4004AD48, (s16)plateX, (s16)(plateY + i * plateStepY));
-        SurfBuilder_AddFromFileAt(self->choiceSprites, FILE_env_game, lbl_1_data_13910[choice], (s16)labelX,
+        SurfBuilder_AddFromFileAt(((void *)((PauseMenu *)self)->choiceSprites), FILE_env_game, 0x4004AD48, (s16)plateX, (s16)(plateY + i * plateStepY));
+        SurfBuilder_AddFromFileAt(((void *)((PauseMenu *)self)->choiceSprites), FILE_env_game, lbl_1_data_13910[choice], (s16)labelX,
             (s16)(labelY + i * labelStepY));
         drawn++;
         if (choice != CHOICE_NONE_C9124) selectable++;
     }
-    Screen_AttachNode(&self->choiceNode, (void *)self->choiceWindow);
+    Screen_AttachNode((WidgetC7968 *)((PauseMenu *)self)->picture1, (void *)(WidgetC7968 *)((PauseMenu *)self)->choiceWindow);
     Pane_SetRoot(&self->choiceNode, 0);
-    Picture_SetData(&self->choiceNode, SurfBuilder_Build(self->choiceSprites, 1));
-    self->choiceWindow->SetSize(127.0f, 33.0f + 28.0f * drawn);
+    Picture_SetData(&self->choiceNode, SurfBuilder_Build(((void *)((PauseMenu *)self)->choiceSprites), 1));
+    ((WidgetC7968 *)((PauseMenu *)self)->choiceWindow)->SetSize(127.0f, 33.0f + 28.0f * drawn);
 
     ListCursor_SetOrientation(self->choiceCursor, 1);
     fn_1_C7D24(self->choiceCursor, 1);
@@ -1358,10 +1321,10 @@ extern "C" void PauseMenu_BuildColumn(ChoiceScreenC7968 *self, s32 list, void *p
     ListCursor_SetCount(self->choiceCursor, selectable);
     ListCursor_SetColumns(self->choiceCursor, 1);
     ListCursor_SetIndex(self->choiceCursor, 0);
-    self->choiceX = plateX + Pane_GetX(self->choiceWindow);
-    self->choiceY = plateY + Pane_GetY(self->choiceWindow);
-    self->choiceStepY = plateStepY;
-    self->choiceStepX = 0.0f;
+    ((PauseMenu *)self)->choiceX = plateX + Pane_GetX(((WidgetC7968 *)((PauseMenu *)self)->choiceWindow));
+    ((PauseMenu *)self)->choiceY = plateY + Pane_GetY(((WidgetC7968 *)((PauseMenu *)self)->choiceWindow));
+    ((PauseMenu *)self)->choiceStepY = plateStepY;
+    ((PauseMenu *)self)->choiceStepX = 0.0f;
 }
 #pragma fp_contract reset
 #pragma dont_inline reset
@@ -1384,10 +1347,10 @@ extern "C" void PauseMenu_BuildTwoColumns(ChoiceScreenC7968 *self, s32 list, voi
     s32 selectable;
     s32 i;
 
-    self->choiceWindow = (WidgetC7968 *)Screen_CreatePanel(parent, 2);
-    Pane_SetRoot(self->choiceWindow, 0);
+    *(WidgetC7968 **)&((PauseMenu *)self)->choiceWindow = (WidgetC7968 *)Screen_CreatePanel(parent, 2);
+    Pane_SetRoot(((WidgetC7968 *)((PauseMenu *)self)->choiceWindow), 0);
     pos = Layout_GetPlace(FILE_env_game, 0x40049E00);
-    Pane_SetPosXY(self->choiceWindow, pos[0], pos[1]);
+    Pane_SetPosXY(((WidgetC7968 *)((PauseMenu *)self)->choiceWindow), pos[0], pos[1]);
     pos = Layout_GetPlace(FILE_env_game, 0x40049E04);
     plateX = pos[0];
     plateY = pos[1];
@@ -1405,7 +1368,7 @@ extern "C" void PauseMenu_BuildTwoColumns(ChoiceScreenC7968 *self, s32 list, voi
 
     drawn = 0;
     selectable = 0;
-    self->choiceSprites = SurfBuilder_Create(0x40);
+    ((PauseMenu *)self)->choiceSprites = SurfBuilder_Create(0x40);
     for (i = 0; i < 12; i++) {
         s32 choice = gPauseMenuOptions[list][PauseMenu_IsFieldingSide(self)][i];
         s32 row;
@@ -1413,17 +1376,17 @@ extern "C" void PauseMenu_BuildTwoColumns(ChoiceScreenC7968 *self, s32 list, voi
         if (choice == CHOICE_END_C9124) break;
         row = i / 2;
         column = i % 2;
-        SurfBuilder_AddFromFileAt(self->choiceSprites, FILE_env_game, 0x4004ACDC, (s16)(plateX + column * plateStepX),
+        SurfBuilder_AddFromFileAt(((void *)((PauseMenu *)self)->choiceSprites), FILE_env_game, 0x4004ACDC, (s16)(plateX + column * plateStepX),
             (s16)(plateY + row * plateStepY));
-        SurfBuilder_AddFromFileAt(self->choiceSprites, FILE_env_game, lbl_1_data_13910[choice],
+        SurfBuilder_AddFromFileAt(((void *)((PauseMenu *)self)->choiceSprites), FILE_env_game, lbl_1_data_13910[choice],
             (s16)(labelX + column * labelStepX), (s16)(labelY + row * labelStepY));
         drawn++;
         if (choice != CHOICE_NONE_C9124) selectable++;
     }
-    Screen_AttachNode(&self->choiceNode, (void *)self->choiceWindow);
+    Screen_AttachNode((WidgetC7968 *)((PauseMenu *)self)->picture1, (void *)(WidgetC7968 *)((PauseMenu *)self)->choiceWindow);
     Pane_SetRoot(&self->choiceNode, 0);
-    Picture_SetData(&self->choiceNode, SurfBuilder_Build(self->choiceSprites, 1));
-    self->choiceWindow->SetSize(184.0f, 25.0f + 28.0f * ((drawn % 2 != 0 ? drawn + 1 : drawn) / 2));
+    Picture_SetData(&self->choiceNode, SurfBuilder_Build(((void *)((PauseMenu *)self)->choiceSprites), 1));
+    ((WidgetC7968 *)((PauseMenu *)self)->choiceWindow)->SetSize(184.0f, 25.0f + 28.0f * ((drawn % 2 != 0 ? drawn + 1 : drawn) / 2));
 
     ListCursor_SetOrientation(self->choiceCursor, 1);
     fn_1_C7D24(self->choiceCursor, 1);
@@ -1433,10 +1396,10 @@ extern "C" void PauseMenu_BuildTwoColumns(ChoiceScreenC7968 *self, s32 list, voi
     ListCursor_SetCount(self->choiceCursor, selectable);
     ListCursor_SetColumns(self->choiceCursor, 2);
     ListCursor_SetIndex(self->choiceCursor, 0);
-    self->choiceX = plateX + Pane_GetX(self->choiceWindow);
-    self->choiceY = plateY + Pane_GetY(self->choiceWindow);
-    self->choiceStepY = plateStepY;
-    self->choiceStepX = plateStepX;
+    ((PauseMenu *)self)->choiceX = plateX + Pane_GetX(((WidgetC7968 *)((PauseMenu *)self)->choiceWindow));
+    ((PauseMenu *)self)->choiceY = plateY + Pane_GetY(((WidgetC7968 *)((PauseMenu *)self)->choiceWindow));
+    ((PauseMenu *)self)->choiceStepY = plateStepY;
+    ((PauseMenu *)self)->choiceStepX = plateStepX;
 }
 #pragma fp_contract reset
 #pragma dont_inline reset

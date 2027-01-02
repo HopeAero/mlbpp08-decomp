@@ -1,5 +1,6 @@
 /* LifeDayFlags, LifeTalk and LifeMatch. Code from 0x46E694 to 0x47271C of ovl_main. */
 #include "common.h"
+#include "game/life/life_day_flags_data.h"
 #include "game/life/types.h"
 #include "engine/gfx/random.h"
 #include "game/league/league_team_menus.h"
@@ -2106,15 +2107,15 @@ u32 LifeDayFlags_IsHouse4Sold(UnkBits_1_2634 *arg0) {
 }
 
 u32 LifeDayFlags_IsHouse5Sold(u32 *arg0) {
-    return (*arg0 >> 3) & 1;
+    return (((LifeDayFlags *)arg0)->unk0 >> 3) & 1;
 }
 
 u32 LifeDayFlags_IsCar9Bought(u32 *p) {
-    return (p[0] >> 14) & 1;
+    return (((LifeDayFlags *)p)->unk0 >> 14) & 1;
 }
 
 u32 LifeDayFlags_IsCar10Bought(u32 *p) {
-    return (p[0] >> 13) & 1;
+    return (((LifeDayFlags *)p)->unk0 >> 13) & 1;
 }
 
 u32 LifeDayFlags_IsCar5Bought(UnkBits_1_260 *p) {

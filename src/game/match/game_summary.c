@@ -34,29 +34,30 @@
 
 /* Game Summary: 0x2EA0 bytes. */
 typedef struct GameSummary {
-    u8 pad0[0x2B40];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x2B3C];
     /* 2B40 */ void *unk2B40;
     /* 2B44 */ int unk2B44;
     /* 2B48 */ int unk2B48;
     /* 2B4C */ void *unk2B4C;
     /* 2B50 */ void *unk2B50;
     /* 2B54 */ void *unk2B54;
-    /* 2B58 */ u8 obj2B58[0x10];
+    /* 2B58 */ u8 headToHeadNumbers[0x10];
     /* 2B68 */ s32 unk2B68;
     /* 2B6C */ s32 unk2B6C;
     /* 2B70 */ s32 unk2B70;
     /* 2B74 */ s32 unk2B74;
     /* 2B78 */ int unk2B78;
     /* 2B7C */ u8 pad2B7C[0x4];
-    /* 2B80 */ u8 obj2B80[0xE0];
+    /* 2B80 */ u8 summaryTable[0xE0];
     /* 2C60 */ u8 obj2C60[0xE0];
     /* 2D40 */ void *unk2D40;
     /* 2D44 */ void *unk2D44;
     /* 2D48 */ s32 unk2D48;
-    /* 2D4C */ u8 pad2D4C[0x4];
-    /* 2D50 */ u8 obj2D50[0x1C];
-    /* 2D6C */ u8 obj2D6C[0x24];
-    /* 2D90 */ u8 obj2D90[0x80];
+    /* 2D4C */ s32 unk2D4C;
+    /* 2D50 */ u8 pictureList[0x1C];
+    /* 2D6C */ u8 homeRunRowList[0x24];
+    /* 2D90 */ u8 slide[0x80];
     /* 2E10 */ u8 obj2E10[0x84];
     /* 2E94 */ u8 obj2E94[0x4];
     /* 2E98 */ u8 pad2E98[0x8];
@@ -64,7 +65,8 @@ typedef struct GameSummary {
 
 /* Home Run Row: 0xF0 bytes. */
 typedef struct HomeRunRow {
-    u8 pad0[0xDC];
+    /* 00 */ void *unk0;
+    u8 pad4[0xD8];
     /* DC */ void *unkDC;
     /* E0 */ void *unkE0;
     /* E4 */ void *unkE4;
@@ -163,12 +165,12 @@ extern "C" void *HomeRunRow_New(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
 
 void *HomeRunRow_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_407A0);
-    *(int *)((u8 *)&((HomeRunRow *)arg0)->unkDC) = 0;
-    *(int *)((u8 *)&((HomeRunRow *)arg0)->unkE0) = 0;
-    *(int *)((u8 *)&((HomeRunRow *)arg0)->unkE4) = 0;
-    *(int *)((u8 *)&((HomeRunRow *)arg0)->unkE8) = 0;
-    *(int *)((u8 *)&((HomeRunRow *)arg0)->unkEC) = 0;
+    ((HomeRunRow *)arg0)->unk0 = ((u8 *)lbl_1_data_407A0);
+    *(int *)&((HomeRunRow *)arg0)->unkDC = 0;
+    *(int *)&((HomeRunRow *)arg0)->unkE0 = 0;
+    *(int *)&((HomeRunRow *)arg0)->unkE4 = 0;
+    *(int *)&((HomeRunRow *)arg0)->unkE8 = 0;
+    *(int *)&((HomeRunRow *)arg0)->unkEC = 0;
     return arg0;
 }
 
@@ -222,21 +224,21 @@ void *GameSummary_Create(void *arg0) {
     u8 *end;
     u8 *p;
     ResultScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_407E0);
+    ((GameSummary *)arg0)->unk0 = ((u8 *)lbl_1_data_407E0);
     MatchLengthNumbers_Create((u8 *)&((GameSummary *)arg0)->unk2B50);
-    HeadToHeadNumbers_Create((s32 *)(((GameSummary *)arg0)->obj2B58));
-    SummaryTable_Create(((GameSummary *)arg0)->obj2B80);
-    PictureList_Create(((GameSummary *)arg0)->obj2D50);
-    HomeRunRowList_Create(((GameSummary *)arg0)->obj2D6C);
-    Slide_Create(((GameSummary *)arg0)->obj2D90);
+    HeadToHeadNumbers_Create((s32 *)(((GameSummary *)arg0)->headToHeadNumbers));
+    SummaryTable_Create(((GameSummary *)arg0)->summaryTable);
+    PictureList_Create(((GameSummary *)arg0)->pictureList);
+    HomeRunRowList_Create(((GameSummary *)arg0)->homeRunRowList);
+    Slide_Create(((GameSummary *)arg0)->slide);
     p = ((GameSummary *)arg0)->obj2E10;
     end = ((GameSummary *)arg0)->obj2E94;
     do {
         DecisionPitcherRow_Create((s32 *)p);
         p += 0x2C;
     } while (p < end);
-    *(int *)((u8 *)&((GameSummary *)arg0)->unk2B40) = 0;
-    *(int *)((u8 *)&((GameSummary *)arg0)->unk2B4C) = 0;
+    *(int *)&((GameSummary *)arg0)->unk2B40 = 0;
+    *(int *)&((GameSummary *)arg0)->unk2B4C = 0;
     ((GameSummary *)arg0)->unk2B44 = 0;
     ((GameSummary *)arg0)->unk2B48 = 0;
     ((GameSummary *)arg0)->unk2B78 = 0;
@@ -263,7 +265,7 @@ void *SummaryTable_Destroy(void *arg0, int arg1) {
 }
 
 typedef struct HomeRunRowList {
-    /* 0000 */ u8 pad0[0x4];
+    /* 00 */ void *unk0;
     /* 0004 */ void *unk4;
     /* 0008 */ void *unk8;
     /* 000C */ int unkC;
@@ -271,14 +273,14 @@ typedef struct HomeRunRowList {
     /* 0014 */ int unk14;
 } HomeRunRowList;
 void *HomeRunRowList_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_408D8);
+    ((HomeRunRowList *)arg0)->unk0 = ((u8 *)lbl_1_data_408D8);
     HomeRunRowList_CreateItems((u8 *)&((HomeRunRowList *)arg0)->unk4);
     return arg0;
 }
 
 extern void *lbl_1_data_408F8[];
 void *HomeRunRowList_CreateItems(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_408F8);
+    ((HomeRunRowList *)arg0)->unk0 = ((u8 *)lbl_1_data_408F8);
     HomeRunRowList_CreateEnd((u8 *)&((HomeRunRowList *)arg0)->unk4);
     ((HomeRunRowList *)arg0)->unk14 = 0;
     return arg0;
@@ -286,7 +288,7 @@ void *HomeRunRowList_CreateItems(void *arg0) {
 
 void *HomeRunRowList_CreateEnd(void *arg0) {
     HomeRunRowList_InitLink(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_40908);
+    ((HomeRunRowList *)arg0)->unk0 = ((unsigned char *)lbl_1_data_40908);
     ((HomeRunRowList *)arg0)->unk8 = arg0;
     ((HomeRunRowList *)arg0)->unk4 = arg0;
     return arg0;
@@ -294,7 +296,7 @@ void *HomeRunRowList_CreateEnd(void *arg0) {
 
 extern void *lbl_1_data_40920[];
 void HomeRunRowList_InitLink(void *arg0) {
-    *(void **)arg0 = lbl_1_data_40920;
+    ((HomeRunRowList *)arg0)->unk0 = lbl_1_data_40920;
 }
 
 void* HomeRunRowList_DestroyEnd(void* arg0, int arg1) {
@@ -306,9 +308,9 @@ void HomeRunRowList_FreeLink(void *arg0) { Memory_Delete(arg0); }
 #pragma dont_inline on
 void *HomeRunRowList_DestroyItems(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_408F8);
+        ((HomeRunRowList *)arg0)->unk0 = ((u8 *)lbl_1_data_408F8);
         HomeRunRowList_ClearLinks(arg0);
-        *(int *)((u8 *)&((HomeRunRowList *)arg0)->unk8) = 0;
+        *(int *)&((HomeRunRowList *)arg0)->unk8 = 0;
         ((HomeRunRowList *)arg0)->unkC = 0;
         HomeRunRowList_DestroyEnd((u8 *)&((HomeRunRowList *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -356,7 +358,7 @@ int HomeRunRowList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 !=
 #pragma dont_inline on
 extern "C" void *HomeRunRowList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_408D8);
+        ((HomeRunRowList *)arg0)->unk0 = ((u8 *)lbl_1_data_408D8);
         ((V1ADD54 *)arg0)->vf18();
         HomeRunRowList_DestroyItems((u8 *)&((HomeRunRowList *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -392,31 +394,31 @@ extern "C" void HomeRunRowList_Clear(s32 arg0) {
 extern "C" void *HomeRunRow_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Obj1AFACC *p;
-        *(void **)arg0 = ((u8 *)lbl_1_data_407A0);
+        ((HomeRunRow *)arg0)->unk0 = ((u8 *)lbl_1_data_407A0);
         p = ((Obj1AFACC *)((HomeRunRow *)arg0)->unkDC);
         if (p != 0) {
             delete p;
-            *(Obj1AFACC **)((u8 *)&((HomeRunRow *)arg0)->unkDC) = 0;
+            *(Obj1AFACC **)&((HomeRunRow *)arg0)->unkDC = 0;
         }
         p = ((Obj1AFACC *)((HomeRunRow *)arg0)->unkE0);
         if (p != 0) {
             delete p;
-            *(Obj1AFACC **)((u8 *)&((HomeRunRow *)arg0)->unkE0) = 0;
+            *(Obj1AFACC **)&((HomeRunRow *)arg0)->unkE0 = 0;
         }
         p = ((Obj1AFACC *)((HomeRunRow *)arg0)->unkE4);
         if (p != 0) {
             delete p;
-            *(Obj1AFACC **)((u8 *)&((HomeRunRow *)arg0)->unkE4) = 0;
+            *(Obj1AFACC **)&((HomeRunRow *)arg0)->unkE4 = 0;
         }
         p = ((Obj1AFACC *)((HomeRunRow *)arg0)->unkE8);
         if (p != 0) {
             delete p;
-            *(Obj1AFACC **)((u8 *)&((HomeRunRow *)arg0)->unkE8) = 0;
+            *(Obj1AFACC **)&((HomeRunRow *)arg0)->unkE8 = 0;
         }
         p = ((Obj1AFACC *)((HomeRunRow *)arg0)->unkEC);
         if (p != 0) {
             delete p;
-            *(Obj1AFACC **)((u8 *)&((HomeRunRow *)arg0)->unkEC) = 0;
+            *(Obj1AFACC **)&((HomeRunRow *)arg0)->unkEC = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -456,10 +458,10 @@ void HomeRunRowList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 void *HomeRunRowList_Destroy(void *, s32);
 void *GameSummary_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Slide_Destroy(((GameSummary *)arg0)->obj2D90, -1);
-        HomeRunRowList_Destroy(((GameSummary *)arg0)->obj2D6C, -1);
-        PictureList_Destroy(((GameSummary *)arg0)->obj2D50, -1);
-        SummaryTable_Destroy(((GameSummary *)arg0)->obj2B80, -1);
+        Slide_Destroy(((GameSummary *)arg0)->slide, -1);
+        HomeRunRowList_Destroy(((GameSummary *)arg0)->homeRunRowList, -1);
+        PictureList_Destroy(((GameSummary *)arg0)->pictureList, -1);
+        SummaryTable_Destroy(((GameSummary *)arg0)->summaryTable, -1);
         ResultScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -499,14 +501,14 @@ extern "C" void GameSummary_Release(char *arg0) {
         }
         q += 4;
     }
-    q = arg0 + 0x2E10;
+    q = (char *)((GameSummary *)arg0)->obj2E10;
     for (j = 0; j < 3; j++) {
         DecisionPitcherRow_Release(q);
         q += 0x2C;
     }
-    SummaryTable_Release(((GameSummary *)arg0)->obj2B80);
+    SummaryTable_Release(((GameSummary *)arg0)->summaryTable);
     MatchLengthNumbers_Release((Obj1AFACC **)((u8 *)&((GameSummary *)arg0)->unk2B50));
-    HeadToHeadNumbers_Release((Obj1AFACC **)(((GameSummary *)arg0)->obj2B58));
+    HeadToHeadNumbers_Release((Obj1AFACC **)(((GameSummary *)arg0)->headToHeadNumbers));
     ResultScreen_Release(arg0);
 }
 #pragma cplusplus reset
@@ -740,12 +742,12 @@ extern "C" void GameSummary_BuildParts(u8 *arg0) {
     Pane_SetRoot(p, 0);
     (((VPos *)((GameSummary *)arg0)->unk2D40))->vf3C(495.0f, 165.0f);
     Pane_SetPosXY(((GameSummary *)arg0)->unk2D40, a[0], a[1]);
-    Screen_AttachNode(((GameSummary *)arg0)->obj2B80, (void *)Screen_GetLayer(arg0, 0xB));
-    Pane_SetRoot(((GameSummary *)arg0)->obj2B80, 0);
-    Pane_SetRect(((GameSummary *)arg0)->obj2B80, &lbl_1_bss_9350);
-    Pane_SetRectTransformed(((GameSummary *)arg0)->obj2B80, 1);
-    Pane_SetClipping(((GameSummary *)arg0)->obj2B80, 1);
-    Screen_AttachNode(((GameSummary *)arg0)->obj2C60, (void *)((((GameSummary *)arg0)->obj2B80)));
+    Screen_AttachNode(((GameSummary *)arg0)->summaryTable, (void *)Screen_GetLayer(arg0, 0xB));
+    Pane_SetRoot(((GameSummary *)arg0)->summaryTable, 0);
+    Pane_SetRect(((GameSummary *)arg0)->summaryTable, &lbl_1_bss_9350);
+    Pane_SetRectTransformed(((GameSummary *)arg0)->summaryTable, 1);
+    Pane_SetClipping(((GameSummary *)arg0)->summaryTable, 1);
+    Screen_AttachNode(((GameSummary *)arg0)->obj2C60, (void *)((((GameSummary *)arg0)->summaryTable)));
     Pane_SetRoot(((GameSummary *)arg0)->obj2C60, 0);
     p = ScrollBar_Add(arg0, Screen_GetLayer(arg0, 0xB), 0x44, 4, 3, (s32)(d[1] - c[1]), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(p), 0);
@@ -927,7 +929,7 @@ extern "C" void GameSummary_BuildDecisionPitchers(void *self_) {
     self = (u8 *)self_;
     sub = ((GameSummary *)self)->obj2C60;
     for (i = 0; i < 3; i++) {
-        ((V1AED00 *)(((GameSummary *)self)->obj2D50))->v10(Picture_AddFromFile(sub, FILE_env_result, a[i], b[i]));
+        ((V1AED00 *)(((GameSummary *)self)->pictureList))->v10(Picture_AddFromFile(sub, FILE_env_result, a[i], b[i]));
     }
     if (((u8 *(*)(s32))Match_GetSide)(0)[0x803] != ((u8 *(*)(s32))Match_GetSide)(1)[0x803]) {
         V1AED v70;
@@ -1037,7 +1039,7 @@ void GameSummary_BuildHomeRuns(void *arg0) {
     s32 id;
     f32 step;
 
-    ((L1AF204 *)(((GameSummary *)self)->obj2D50))->add(Picture_AddFromFile(mgr, FILE_env_result, total_1AF204, 0x400000E0));
+    ((L1AF204 *)(((GameSummary *)self)->pictureList))->add(Picture_AddFromFile(mgr, FILE_env_result, total_1AF204, 0x400000E0));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, FILE_env_result, 0x400000E4);
     pos[1] += 111.0f;
@@ -1058,7 +1060,7 @@ void GameSummary_BuildHomeRuns(void *arg0) {
         p = HomeRunRow_New((s32)mgr, flag, e->b, *((u8 *(*)(s32))Match_GetSide)(id), id, e->c);
         Pane_SetRoot(p, 0);
         Pane_SetPosXY(p, pos[0], pos[1]);
-        ((L1AF204 *)(((GameSummary *)self)->obj2D6C))->add(p);
+        ((L1AF204 *)(((GameSummary *)self)->homeRunRowList))->add(p);
         pos[1] += step;
     }
     ((GameSummary *)self)->unk2D48 += n;
@@ -1068,11 +1070,11 @@ void GameSummary_BuildHomeRuns(void *arg0) {
 #pragma cplusplus reset
 
 typedef struct MatchHomeRunList {
-    /* 0000 */ u8 pad0[0x4];
+    /* 000 */ void *unk0;
     /* 0004 */ s32 unk4;
     /* 0008 */ s32 unk8;
     /* 000C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
+    /* 0010 */ u8 steps[0x4];
     /* 0014 */ void *unk14;
     /* 0018 */ void *unk18;
     /* 001C */ u8 pad1C[0x2F0];
@@ -1126,13 +1128,13 @@ void HomeRunRowList_AddLink(void *arg0, void *arg1) {
     *(void **)((char *)node + 8) = (u8 *)&((HomeRunRowList *)arg0)->unk4;
     *(void **)((char *)((HomeRunRowList *)arg0)->unk8 + 8) = node;
     ((HomeRunRowList *)arg0)->unk8 = node;
-    *(unsigned int *)((u8 *)&((HomeRunRowList *)arg0)->unk14) += 1;
+    *(unsigned int *)&((HomeRunRowList *)arg0)->unk14 += 1;
 }
 
 void *HomeRunRowList_CreateLink(void *arg0, void *arg1) {
     HomeRunRowList_InitLink(arg0);
-    *(void **)((u8 *)&((HomeRunRowList *)arg0)->unkC) = arg1;
-    *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_40908);
+    *(void **)&((HomeRunRowList *)arg0)->unkC = arg1;
+    ((HomeRunRowList *)arg0)->unk0 = (void *)((unsigned char *)lbl_1_data_40908);
     ((HomeRunRowList *)arg0)->unk8 = arg0;
     ((HomeRunRowList *)arg0)->unk4 = arg0;
     return arg0;
@@ -1219,21 +1221,21 @@ extern "C" s32 GameSummary_UpdateScroll(Obj1AF790 *arg0) {
 
 #pragma cplusplus on
 extern "C" void GameSummary_ScrollUp(Obj1AF8B0 *o) {
-    if (o->unk2D4C > 0) {
+    if (((GameSummary *)o)->unk2D4C > 0) {
         o->sub.vf28();
         o->sub.vf10(8, 0.0f, 37.0f);
         o->sub.vf18(o->buf);
-        o->unk2D4C--;
-        ScrollBar_SetPosition((void *)o->unk2D44, o->unk2D4C + 3, 0);
+        ((GameSummary *)o)->unk2D4C--;
+        ScrollBar_SetPosition((void *)(s32)((GameSummary *)o)->unk2D44, ((GameSummary *)o)->unk2D4C + 3, 0);
     }
 }
 extern "C" void GameSummary_ScrollDown(Obj1AF8B0 *o) {
-    if (o->unk2D48 >= o->unk2D4C + 5) {
+    if (((GameSummary *)o)->unk2D48 >= ((GameSummary *)o)->unk2D4C + 5) {
         o->sub.vf28();
         o->sub.vf10(8, 0.0f, -37.0f);
         o->sub.vf18(o->buf);
-        o->unk2D4C++;
-        ScrollBar_SetPosition((void *)o->unk2D44, o->unk2D4C + 3, 0);
+        ((GameSummary *)o)->unk2D4C++;
+        ScrollBar_SetPosition((void *)(s32)((GameSummary *)o)->unk2D44, ((GameSummary *)o)->unk2D4C + 3, 0);
     }
 }
 #pragma cplusplus reset
@@ -1308,7 +1310,7 @@ void *SummaryTable_Create(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void SummaryTable_Release(void *arg0) {
-    Obj1AFACC *p = *(Obj1AFACC **)((u8 *)&((SummaryTable *)arg0)->unk1C0);
+    Obj1AFACC *p = (Obj1AFACC *)((SummaryTable *)arg0)->unk1C0;
     if (p != 0) {
         delete p;
         ((SummaryTable *)arg0)->unk1C0 = 0;
@@ -1330,17 +1332,17 @@ void DecisionPitcherRow_Create(s32 *arg0) {
 }
 
 typedef struct DecisionPitcherRow {
-    /* 0000 */ u8 pad0[0x4];
+    /* 00 */ void *unk0;
     /* 0004 */ void *unk4;
 } DecisionPitcherRow;
 #pragma cplusplus on
 extern "C" void DecisionPitcherRow_Release(void *arg0) {
     fn_1_4071D8_cls *p;
     s32 i;
-    p = *(fn_1_4071D8_cls **)arg0;
+    p = (fn_1_4071D8_cls *)((DecisionPitcherRow *)arg0)->unk0;
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)arg0 = 0;
+        ((DecisionPitcherRow *)arg0)->unk0 = 0;
     }
     p = ((fn_1_4071D8_cls *)((DecisionPitcherRow *)arg0)->unk4);
     if (p != 0) {
@@ -1419,11 +1421,11 @@ void *MatchHomeRunList_Init(void *);
 void *MatchHomeRunList_InitBlock(void *);
 void *MatchHomeRunList_Init(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_40998);
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    MatchHomeRunList_InitBlock(((MatchHomeRunList *)arg0)->obj10);
+    *(u32 *)&((MatchHomeRunList *)fields)->unk0 = (u32)((u8 *)lbl_1_data_40998);
+    ((MatchHomeRunList *)fields)->unk4 = 0;
+    ((MatchHomeRunList *)fields)->unk8 = 1;
+    ((MatchHomeRunList *)fields)->unkC = 0;
+    MatchHomeRunList_InitBlock(((MatchHomeRunList *)arg0)->steps);
     return arg0;
 }
 
@@ -1431,11 +1433,11 @@ int MatchHomeRunList_Clear(void *);
 void *MatchHomeRunList_DestroyBlock(void *, s32);
 void *MatchHomeRunList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_40998);
+        ((MatchHomeRunList *)arg0)->unk0 = ((u8 *)lbl_1_data_40998);
         MatchHomeRunList_Clear(arg0);
         *(int *)(((char *)((MatchHomeRunList *)arg0)->unk18) + 4) = 0;
-        *(int *)((u8 *)&((MatchHomeRunList *)arg0)->unk18) = 0;
-        MatchHomeRunList_DestroyBlock(((MatchHomeRunList *)arg0)->obj10, -1);
+        *(int *)&((MatchHomeRunList *)arg0)->unk18 = 0;
+        MatchHomeRunList_DestroyBlock(((MatchHomeRunList *)arg0)->steps, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1456,7 +1458,7 @@ int MatchHomeRunList_Append(void *arg0, int arg1) {
 void *MatchHomeRunList_FindEntry(void *arg0, u32 arg1) {
     u32 count = arg1 >> 6;
     u32 index = arg1 & 0x3F;
-    void *node = ((MatchHomeRunList *)arg0)->obj10;
+    void *node = ((MatchHomeRunList *)arg0)->steps;
     u32 i;
     for (i = 0; i < count; i++) {
         node = *(void **)((char *)node + 4);
@@ -1470,13 +1472,13 @@ int MatchHomeRunList_ReadCount(int* arg0) { return arg0[1]; }
 extern "C" int MatchHomeRunList_Clear(void *arg0) {
     fn_1_4071D8_cls *p;
     *(s32 *)(((char *)((MatchHomeRunList *)arg0)->unk18) + 4) = 0;
-    *(s32 *)((u8 *)&((MatchHomeRunList *)arg0)->unk18) = 0;
+    *(s32 *)&((MatchHomeRunList *)arg0)->unk18 = 0;
     p = ((fn_1_4071D8_cls *)((MatchHomeRunList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((MatchHomeRunList *)arg0)->unk18 = ((MatchHomeRunList *)arg0)->obj10;
-    ((MatchHomeRunList *)arg0)->unk14 = ((MatchHomeRunList *)arg0)->obj10;
+    ((MatchHomeRunList *)arg0)->unk18 = ((MatchHomeRunList *)arg0)->steps;
+    ((MatchHomeRunList *)arg0)->unk14 = ((MatchHomeRunList *)arg0)->steps;
     ((MatchHomeRunList *)arg0)->unk4 = 0;
     ((MatchHomeRunList *)arg0)->unk8 = 1;
     ((MatchHomeRunList *)arg0)->unkC = 0;
@@ -1493,7 +1495,7 @@ int MatchHomeRunList_AddBlock(void *arg0) {
         return 0;
     }
     *(void **)((char *)node + 8) = ((MatchHomeRunList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((MatchHomeRunList *)arg0)->obj10;
+    *(void **)((char *)node + 4) = ((MatchHomeRunList *)arg0)->steps;
     *(void **)((char *)((MatchHomeRunList *)arg0)->unk18 + 4) = node;
     ((MatchHomeRunList *)arg0)->unk18 = node;
     ((MatchHomeRunList *)arg0)->unk8 += 1;
@@ -1533,14 +1535,14 @@ void MatchHomeRun_Copy(s32 *arg0, const s32 *arg1) {
 extern void *lbl_1_data_409A4[];
 void MatchHomeRun_Init(void *);
 void *MatchHomeRunList_InitBlock(void *arg0) {
-    char *p = (char *)arg0 + 0xC;
-    *(void **)arg0 = ((u8 *)lbl_1_data_409A4);
+    char *p = (char *)&((MatchHomeRunList *)arg0)->unkC;
+    ((MatchHomeRunList *)arg0)->unk0 = ((u8 *)lbl_1_data_409A4);
     do {
         MatchHomeRun_Init(p);
         p += 0xC;
-    } while (p < (char *)arg0 + 0x30C);
-    *(void **)((u8 *)&((MatchHomeRunList *)arg0)->unk8) = arg0;
-    *(void **)((u8 *)&((MatchHomeRunList *)arg0)->unk4) = arg0;
+    } while (p < (char *)((MatchHomeRunList *)arg0)->obj30C);
+    *(void **)&((MatchHomeRunList *)arg0)->unk8 = arg0;
+    *(void **)&((MatchHomeRunList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -1548,11 +1550,11 @@ void *MatchHomeRunList_InitBlock(void *arg0) {
 extern "C" void *MatchHomeRunList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         fn_1_4072EC_cls *p;
-        *(void **)arg0 = ((u8 *)lbl_1_data_409A4);
-        p = *(fn_1_4072EC_cls **)((u8 *)&((MatchHomeRunList *)arg0)->unk4);
+        ((MatchHomeRunList *)arg0)->unk0 = ((u8 *)lbl_1_data_409A4);
+        p = (fn_1_4072EC_cls *)((MatchHomeRunList *)arg0)->unk4;
         if (p != 0) {
             delete p;
-            *(fn_1_4072EC_cls **)((u8 *)&((MatchHomeRunList *)arg0)->unk4) = 0;
+            *(fn_1_4072EC_cls **)&((MatchHomeRunList *)arg0)->unk4 = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

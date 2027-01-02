@@ -1,5 +1,8 @@
 /* PlayerNameCard, PlayerPool and TeamPlayerInfoList. Code from 0x585B30 to 0x58707C of ovl_main. */
 #include "common.h"
+#include "game/season/q57_cc68_data.h"
+#include "game/season/player_pool_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -65,7 +68,7 @@ static inline int Q57C96C_EqVal(const Q57C96C_It *a, u8 *cont, u32 idx) {
 extern u8 *gGameState;
 static inline int Q57CC68_IsSpecial(u8 *arg0, void *p) {
     int flag = 0;
-    if (p == 0 && ((*(u32 *)(gGameState + 0x14C) >> 13) & 7) && arg0[0x16] != 0) {
+    if (p == 0 && ((*(u32 *)(gGameState + 0x14C) >> 13) & 7) && ((Q57CC68 *)arg0)->unk16 != 0) {
         flag = 1;
     }
     return flag;
@@ -419,7 +422,8 @@ extern "C" void *TeamPlayerInfoList_New(void *arg0, void *arg1) {
 #pragma cplusplus reset
 
 typedef struct TeamPlayerInfoList {
-    /* 0000 */ u8 pad0[0xF58];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xF54];
     /* 0F58 */ s32 unkF58;
     /* 0F5C */ u8 objF5C[0xB0];
     /* 100C */ u8 obj100C[0x8];
@@ -433,7 +437,7 @@ typedef struct TeamPlayerInfoList {
 void *TeamPlayerInfoList_Create(void *arg0) {
     char *p = (char *)arg0;
     StatsRowList_Create(arg0);
-    *(void **)p = ((u8 *)lbl_1_data_14C3B8);
+    ((TeamPlayerInfoList *)p)->vtable = ((u8 *)lbl_1_data_14C3B8);
     ((TeamPlayerInfoList *)p)->unkF58 = 0;
     memset(((TeamPlayerInfoList *)p)->obj1014, 0, 0x2C);
     memset(((TeamPlayerInfoList *)p)->obj1040, 0, 0x2C);
@@ -458,52 +462,52 @@ extern "C" void *TeamPlayerInfoList_Destroy(void *arg0, s32 arg1) {
     s32 i;
     if (arg0 != 0) {
         u8 *self = (u8 *)arg0;
-        *(void **)self = ((u8 *)lbl_1_data_14C3B8);
+        ((TeamPlayerInfoList *)self)->vtable = ((u8 *)lbl_1_data_14C3B8);
         for (i = 0, off = 0; i < 11; i++, off += 4) {
             u8 *slot = self + off;
-            Part585C70 *p = *(Part585C70 **)(slot + 0x1014);
+            Part585C70 *p = *(Part585C70 * *)((TeamPlayerInfoList *)slot)->obj1014;
             if (p != 0) {
                 delete p;
                 slot = self + off;
-                *(Part585C70 **)(slot + 0x1014) = 0;
+                *(Part585C70 * *)((TeamPlayerInfoList *)slot)->obj1014 = 0;
             }
-            p = *(Part585C70 **)(slot + 0x1040);
+            p = *(Part585C70 * *)((TeamPlayerInfoList *)slot)->obj1040;
             if (p != 0) {
                 delete p;
                 slot = self + off;
-                *(Part585C70 **)(slot + 0x1040) = 0;
+                *(Part585C70 * *)((TeamPlayerInfoList *)slot)->obj1040 = 0;
             }
-            p = *(Part585C70 **)(slot + 0x106C);
+            p = *(Part585C70 * *)((TeamPlayerInfoList *)slot)->obj106C;
             if (p != 0) {
                 delete p;
                 slot = self + off;
-                *(Part585C70 **)(slot + 0x106C) = 0;
+                *(Part585C70 * *)((TeamPlayerInfoList *)slot)->obj106C = 0;
             }
-            p = *(Part585C70 **)(slot + 0x11CC);
+            p = *(Part585C70 * *)((TeamPlayerInfoList *)slot)->obj11CC;
             if (p != 0) {
                 delete p;
-                *(Part585C70 **)(self + off + 0x11CC) = 0;
+                *(Part585C70 **)(self + off + OFFSET_OF(TeamPlayerInfoList, obj11CC)) = 0;
             }
         }
         for (s32 i = 0, off = 0; i < 22; i++, off += 4) {
-            Part585C70 *p = *(Part585C70 **)(self + off + 0x1174);
+            Part585C70 *p = *(Part585C70 **)(self + off + OFFSET_OF(TeamPlayerInfoList, obj1174));
             if (p != 0) {
                 delete p;
-                *(Part585C70 **)(self + off + 0x1174) = 0;
+                *(Part585C70 **)(self + off + OFFSET_OF(TeamPlayerInfoList, obj1174)) = 0;
             }
         }
         for (s32 i = 0, off = 0; i < 55; i++, off += 4) {
-            Part585C70 *p = *(Part585C70 **)(self + off + 0x1098);
+            Part585C70 *p = *(Part585C70 **)(self + off + OFFSET_OF(TeamPlayerInfoList, obj1098));
             if (p != 0) {
                 delete p;
-                *(Part585C70 **)(self + off + 0x1098) = 0;
+                *(Part585C70 **)(self + off + OFFSET_OF(TeamPlayerInfoList, obj1098)) = 0;
             }
         }
         for (s32 i = 0, off = 0; i < 2; i++, off += 4) {
-            Part585C70 *p = *(Part585C70 **)(self + off + 0x100C);
+            Part585C70 *p = *(Part585C70 **)(self + off + OFFSET_OF(TeamPlayerInfoList, obj100C));
             if (p != 0) {
                 delete p;
-                *(Part585C70 **)(self + off + 0x100C) = 0;
+                *(Part585C70 **)(self + off + OFFSET_OF(TeamPlayerInfoList, obj100C)) = 0;
             }
         }
         StatsRowList_Destroy(arg0, 0);
@@ -565,7 +569,8 @@ void NumberText_SetAlign(void *, s32);
 void ScrollListBase_ShowPageCounter(void *, s32, void *);
 }
 typedef struct PlayerNameCard {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ s32 unkDC;
     /* 00E0 */ void *unkE0;
     /* 00E4 */ void *unkE4;
@@ -747,7 +752,7 @@ void TeamPlayerInfoList_AppendPlayerRow(u8 *arg0, void *arg1) {
 
 s32 TeamPlayerInfoList_GetSelectedPlayer(u8 *arg0) {
     s32 ScrollListBase_GetIndex(void);
-    return *(u16 *)(*(u8 **)(arg0 + ScrollListBase_GetIndex() * 4 + 0xF5C) + 2);
+    return *(u16 *)(*(u8 * *)(((TeamPlayerInfoList *)arg0)->objF5C + ScrollListBase_GetIndex() * 4) + 2);
 }
 
 void TeamPlayerInfoList_ClearPlayerRows(u8 *arg0) {
@@ -761,13 +766,13 @@ void *PlayerPool_Create(u32 *arg0) {
     arg0[3] = 3;
     arg0[4] = 0x2c;
     *(u8 *)&arg0[5] = 0;
-    IdList_Create(arg0 + 6);
+    IdList_Create(arg0 + OFFSET_OF(PlayerPool, obj6));
     return arg0;
 }
 
 void *PlayerPool_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        IdList_Destroy((char *)arg0 + 0x18, -1);
+        IdList_Destroy(((PlayerPool *)arg0)->obj18, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -832,7 +837,7 @@ void PlayerPool_FillSeason(void *arg0) {
         PlayerPool_AddTeams(arg0, buf);
         break;
     case 3:
-        TeamIdList_Add(buf, (s32 *)arg0 + 4);
+        TeamIdList_Add(buf, (s32 *)arg0 + OFFSET_OF(PlayerPool, obj4));
         PlayerPool_AddTeams(arg0, buf);
         break;
     }
@@ -854,13 +859,13 @@ void PlayerPool_AddTeams(u8 *arg0, void *arg1) {
     void *obj;
     u32 n;
     u32 i;
-    fn_1_86644(arg0 + 0x18);
+    fn_1_86644(((PlayerPool *)arg0)->obj18);
     for (TeamIdList_Begin(it, arg1); TeamIdList_End(end, arg1), TeamIdListIter_AreDifferent(it, end); TeamIdListIter_Next(it)) {
         obj = *(void **)TeamIdListIter_GetItem(it);
         n = Roster_GetTeamSize(obj, 0x2c);
         for (i = 0; i < n; i++) {
             val = fn_1_107A00(obj, i, 0x2c);
-            List_AddPlayerId(arg0 + 0x18, (u16 *)&val);
+            List_AddPlayerId(arg0 + OFFSET_OF(PlayerPool, obj18), (u16 *)&val);
         }
     }
 }
@@ -872,13 +877,13 @@ void PlayerPool_AddLeagueModeTeams(s32 *a0, s32 a1) {
     u32 n;
     u32 i;
     u32 j;
-    fn_1_86644(arg0 + 0x18);
+    fn_1_86644(((PlayerPool *)arg0)->obj18);
     if (arg1 == 1) {
         s16 val;
-        n = Roster_CountPlayers(*(void **)(arg0 + 0x10));
+        n = Roster_CountPlayers(((PlayerPool *)arg0)->unk10);
         for (i = 0; i < n; i++) {
-            val = Roster_GetPlayerIdAt(*(void **)(arg0 + 0x10), i, 1);
-            List_AddPlayerId(arg0 + 0x18, (u16 *)&val);
+            val = Roster_GetPlayerIdAt(((PlayerPool *)arg0)->unk10, i, 1);
+            List_AddPlayerId(arg0 + OFFSET_OF(PlayerPool, obj18), (u16 *)&val);
         }
     } else {
         s16 val;
@@ -886,7 +891,7 @@ void PlayerPool_AddLeagueModeTeams(s32 *a0, s32 a1) {
             n = Roster_CountPlayers(i);
             for (j = 0; j < n; j++) {
                 val = Roster_GetPlayerIdAt(i, j, 1);
-                List_AddPlayerId(arg0 + 0x18, (u16 *)&val);
+                List_AddPlayerId(arg0 + OFFSET_OF(PlayerPool, obj18), (u16 *)&val);
             }
         }
     }
@@ -909,7 +914,7 @@ extern "C" void *PlayerNameCard_Destroy(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     VC586B94 *o;
     if (arg0 != 0) {
-        *(void **)arg0 = ((u32 *)lbl_1_data_14C520);
+        ((PlayerNameCard *)arg0)->vtable = ((u32 *)lbl_1_data_14C520);
         o = ((PlayerNameCard *)p)->unkE8;
         if (o != 0) {
             if (o != 0) {
@@ -990,7 +995,7 @@ extern "C" void PlayerNameCard_Build(void *arg0) {
 
 #pragma cplusplus reset
 s32 PlayerNameCard_GetWindow(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xE8);
+    return ((s32)((PlayerNameCard *)arg0)->unkE8);
 }
 
 #pragma cplusplus on

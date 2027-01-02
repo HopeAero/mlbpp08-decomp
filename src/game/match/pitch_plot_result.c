@@ -31,17 +31,21 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/2d/picture_group.h"
 #include "game/edit/looks_editor.h"
+#include "game/match/match_team.h"
+#include "game/match/button_icon_data.h"
+#include "game/match/pitch_path_data.h"
 
 /* Pitch Plot Result: 0x3A20 bytes. */
 typedef struct PitchPlotResult {
-    /* 0000 */ u8 pad0[0x2B3C];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x2B38];
     /* 2B3C */ u8 unk2B3C;
     /* 2B3D */ u8 pad2B3D[0x5E7];
     /* 3124 */ s32 unk3124;
     /* 3128 */ s32 unk3128;
     /* 312C */ u8 pad312C[0x114];
     /* 3240 */ u8 obj3240[0x200];
-    /* 3440 */ u8 obj3440[0x100];
+    /* 3440 */ u8 picture[0x100];
     /* 3540 */ void *unk3540;
     /* 3544 */ void *pitchReplayPanel;
     /* 3548 */ void *pitchTypeTable;
@@ -53,19 +57,20 @@ typedef struct PitchPlotResult {
     /* 3A08 */ f32 unk3A08;
     /* 3A0C */ u8 obj3A0C[0x1];
     /* 3A0D */ u8 obj3A0D[0x1];
-    /* 3A0E */ u8 unk3A0E;
+    /* 3A0E */ u8 count;
     u8 pad3A0F[0x1];
-    /* 3A10 */ u16 unk3A10;
+    /* 3A10 */ u16 key;
     u8 pad3A12[0x2];
-    /* 3A14 */ s32 unk3A14;
-    /* 3A18 */ u8 unk3A18;
-    /* 3A19 */ u8 unk3A19;
+    /* 3A14 */ s32 state;
+    /* 3A18 */ u8 cur;
+    /* 3A19 */ u8 wait;
     u8 pad3A1A[0x6];
 } PitchPlotResult;
 
 /* Pitch Replay Panel: 0x110 bytes. */
 typedef struct PitchReplayPanel {
-    u8 pad0[0xDC];
+    /* 000 */ void *unk0;
+    u8 pad4[0xD8];
     /* 0DC */ void *pictureDC;
     /* 0E0 */ void *pictureE0;
     /* 00E4 */ void *unkE4;
@@ -206,7 +211,8 @@ void PitchResult_ShowTeam(void *);
 #pragma dont_inline on
 
 typedef struct PitchMark {
-    /* 0000 */ u8 pad0[0xF4];
+    /* 000 */ void *unk0;
+    u8 pad4[0xF0];
     /* 00F4 */ s32 unkF4;
     /* 00F8 */ s32 unkF8;
     /* 00FC */ f32 unkFC;
@@ -214,7 +220,7 @@ typedef struct PitchMark {
 } PitchMark;
 void *PitchMark_Create(void *arg0, s32 arg1, s32 arg2) {
     Picture_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_400C8);
+    ((PitchMark *)arg0)->unk0 = ((u8 *)lbl_1_data_400C8);
     ((PitchMark *)arg0)->unkF4 = arg2;
     ((PitchMark *)arg0)->unkF8 = arg1;
     ((PitchMark *)arg0)->unkFC = 0.0f;
@@ -292,40 +298,41 @@ __declspec(section ".rodata") s32 gPitchMarkDirections[] = {
     1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0,
 };
 typedef struct PitchTypeRow {
-    /* 0000 */ u8 pad0[0xF4];
+    /* 000 */ void *unk0;
+    u8 pad4[0xF0];
     /* 00F4 */ void *unkF4;
-    /* 00F8 */ void *unkF8;
-    /* 00FC */ void *unkFC;
+    /* 00F8 */ void *pitchMark;
+    /* 00FC */ void *numberText;
 } PitchTypeRow;
 void *PitchTypeRow_Create(void *arg0) {
     Picture_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_4008C);
-    *(s32 *)((u8 *)&((PitchTypeRow *)arg0)->unkF4) = 0;
-    *(s32 *)((u8 *)&((PitchTypeRow *)arg0)->unkF8) = 0;
-    *(s32 *)((u8 *)&((PitchTypeRow *)arg0)->unkFC) = 0;
+    ((PitchTypeRow *)arg0)->unk0 = ((u8 *)lbl_1_data_4008C);
+    *(s32 *)&((PitchTypeRow *)arg0)->unkF4 = 0;
+    *(s32 *)&((PitchTypeRow *)arg0)->pitchMark = 0;
+    *(s32 *)&((PitchTypeRow *)arg0)->numberText = 0;
     return arg0;
 }
 
 void *PitchTypeRow_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_4008C);
+        ((PitchTypeRow *)arg0)->unk0 = ((u8 *)lbl_1_data_4008C);
         if (((PitchTypeRow *)arg0)->unkF4 != 0) {
             if (((PitchTypeRow *)arg0)->unkF4 != 0) {
                 (((struct ObjVt08 *)((PitchTypeRow *)arg0)->unkF4))->vf08(1);
             }
             ((PitchTypeRow *)arg0)->unkF4 = 0;
         }
-        if (((PitchTypeRow *)arg0)->unkF8 != 0) {
-            if (((PitchTypeRow *)arg0)->unkF8 != 0) {
-                (((struct ObjVt08 *)((PitchTypeRow *)arg0)->unkF8))->vf08(1);
+        if (((PitchTypeRow *)arg0)->pitchMark != 0) {
+            if (((PitchTypeRow *)arg0)->pitchMark != 0) {
+                (((struct ObjVt08 *)((PitchTypeRow *)arg0)->pitchMark))->vf08(1);
             }
-            ((PitchTypeRow *)arg0)->unkF8 = 0;
+            ((PitchTypeRow *)arg0)->pitchMark = 0;
         }
-        if (((PitchTypeRow *)arg0)->unkFC != 0) {
-            if (((PitchTypeRow *)arg0)->unkFC != 0) {
-                (((struct ObjVt08 *)((PitchTypeRow *)arg0)->unkFC))->vf08(1);
+        if (((PitchTypeRow *)arg0)->numberText != 0) {
+            if (((PitchTypeRow *)arg0)->numberText != 0) {
+                (((struct ObjVt08 *)((PitchTypeRow *)arg0)->numberText))->vf08(1);
             }
-            ((PitchTypeRow *)arg0)->unkFC = 0;
+            ((PitchTypeRow *)arg0)->numberText = 0;
         }
         Picture_Destroy(arg0, 0);
         if (arg1 > 0) {
@@ -358,17 +365,17 @@ void PitchTypeRow_Build(void *arg0) {
     Math_ClearVec4(pos);
     Picture_Load(arg0, FILE_env_result_haikyu, lbl_1_data_3FF84);
     ((PitchTypeRow *)p)->unkF4 = Picture_AddFromFile(arg0, FILE_env_result_haikyu, PitchResult_GetTypePicture(1), lbl_1_data_3FF88[0]);
-    ((PitchTypeRow *)p)->unkF8 = PitchMark_New(arg0, 0, 0);
+    ((PitchTypeRow *)p)->pitchMark = PitchMark_New(arg0, 0, 0);
     Layout_LoadPoint(pos, FILE_env_result_haikyu, 0x4006CB30);
-    Pane_SetPosXY(((PitchTypeRow *)p)->unkF8, pos[0], pos[1]);
-    Pane_SetRoot(((PitchTypeRow *)p)->unkF8, 0);
-    ((PitchTypeRow *)p)->unkFC = NumberText_Create(arg0, 1, 0x10);
-    NumberText_SetColor(((PitchTypeRow *)p)->unkFC, 0);
-    NumberText_SetAlign(((PitchTypeRow *)p)->unkFC, 1);
+    Pane_SetPosXY(((PitchTypeRow *)p)->pitchMark, pos[0], pos[1]);
+    Pane_SetRoot(((PitchTypeRow *)p)->pitchMark, 0);
+    ((PitchTypeRow *)p)->numberText = NumberText_Create(arg0, 1, 0x10);
+    NumberText_SetColor(((PitchTypeRow *)p)->numberText, 0);
+    NumberText_SetAlign(((PitchTypeRow *)p)->numberText, 1);
     Layout_LoadPoint(pos, FILE_env_result_haikyu, 0x4006CB34);
-    Pane_SetPosXY(((PitchTypeRow *)p)->unkFC, pos[0], pos[1]);
-    Pane_SetRoot(((PitchTypeRow *)p)->unkFC, 0);
-    NumberText_SetValue(((PitchTypeRow *)p)->unkFC, 0, 1, 0);
+    Pane_SetPosXY(((PitchTypeRow *)p)->numberText, pos[0], pos[1]);
+    Pane_SetRoot(((PitchTypeRow *)p)->numberText, 0);
+    NumberText_SetValue(((PitchTypeRow *)p)->numberText, 0, 1, 0);
 }
 
 void PitchTypeRow_SetType(void *arg0, s32 arg1) {
@@ -380,12 +387,13 @@ void PitchTypeRow_SetCount(void *arg0, s32 arg1) {
     if (arg1 > 999) {
         arg1 = 999;
     }
-    NumberText_SetValue(((PitchTypeRow *)arg0)->unkFC, arg1, 1, 0);
+    NumberText_SetValue(((PitchTypeRow *)arg0)->numberText, arg1, 1, 0);
 }
 
 typedef struct PitchTypeTable {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ void *unkDC;
+    /* 000 */ void *unk0;
+    u8 pad4[0xD8];
+    /* 00DC */ void *pitchTypeRow;
     /* 00E0 */ s32 unkE0;
     /* 00E4 */ s32 unkE4;
     /* 00E8 */ s32 unkE8;
@@ -400,8 +408,8 @@ typedef struct PitchTypeTable {
 } PitchTypeTable;
 void *PitchTypeTable_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_40050);
-    *(s32 *)((u8 *)&((PitchTypeTable *)arg0)->unkDC) = 0;
+    ((PitchTypeTable *)arg0)->unk0 = ((u8 *)lbl_1_data_40050);
+    *(s32 *)&((PitchTypeTable *)arg0)->pitchTypeRow = 0;
     ((PitchTypeTable *)arg0)->unkE0 = 0;
     ((PitchTypeTable *)arg0)->unkE4 = 0;
     ((PitchTypeTable *)arg0)->unkE8 = 0;
@@ -455,9 +463,9 @@ void PitchTypeTable_Build(void *arg0) {
     int i;
     p = arg0;
     for (i = 0, v = 0; i < 12; i++, p += 4, v += 21) {
-        ((PitchTypeTable *)p)->unkDC = PitchTypeRow_New(arg0);
-        Pane_SetRoot(((PitchTypeTable *)p)->unkDC, 0);
-        Pane_SetPosXY(((PitchTypeTable *)p)->unkDC, 0.0f, v);
+        ((PitchTypeTable *)p)->pitchTypeRow = PitchTypeRow_New(arg0);
+        Pane_SetRoot(((PitchTypeTable *)p)->pitchTypeRow, 0);
+        Pane_SetPosXY(((PitchTypeTable *)p)->pitchTypeRow, 0.0f, v);
     }
 }
 
@@ -465,20 +473,20 @@ void PitchTypeTable_Build(void *arg0) {
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 void *PitchTypeTable_GetRow(void *arg0, s32 arg1) {
-    return ((void **)((u8 *)&((PitchTypeTable *)arg0)->unkDC))[arg1];
+    return ((void **)((u8 *)&((PitchTypeTable *)arg0)->pitchTypeRow))[arg1];
 }
 
 void *PitchReplayPanel_Create(void *arg0, void *arg1) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_40014);
-    *(s32 *)((u8 *)&((PitchReplayPanel *)arg0)->pictureDC) = 0;
-    *(s32 *)((u8 *)&((PitchReplayPanel *)arg0)->label) = 0;
-    *(s32 *)((u8 *)&((PitchReplayPanel *)arg0)->playerPlateF4) = 0;
-    *(s32 *)((u8 *)&((PitchReplayPanel *)arg0)->playerPlateF8) = 0;
-    *(s32 *)((u8 *)&((PitchReplayPanel *)arg0)->pictureE0) = 0;
-    *(s32 *)((u8 *)&((PitchReplayPanel *)arg0)->unkE4) = 0;
-    *(s32 *)((u8 *)&((PitchReplayPanel *)arg0)->numberText) = 0;
-    *(s32 *)((u8 *)&((PitchReplayPanel *)arg0)->pitchMark) = 0;
+    ((PitchReplayPanel *)arg0)->unk0 = ((u8 *)lbl_1_data_40014);
+    *(s32 *)&((PitchReplayPanel *)arg0)->pictureDC = 0;
+    *(s32 *)&((PitchReplayPanel *)arg0)->label = 0;
+    *(s32 *)&((PitchReplayPanel *)arg0)->playerPlateF4 = 0;
+    *(s32 *)&((PitchReplayPanel *)arg0)->playerPlateF8 = 0;
+    *(s32 *)&((PitchReplayPanel *)arg0)->pictureE0 = 0;
+    *(s32 *)&((PitchReplayPanel *)arg0)->unkE4 = 0;
+    *(s32 *)&((PitchReplayPanel *)arg0)->numberText = 0;
+    *(s32 *)&((PitchReplayPanel *)arg0)->pitchMark = 0;
     ((PitchReplayPanel *)arg0)->unkFC = 0;
     ((PitchReplayPanel *)arg0)->unkE8 = 0;
     ((PitchReplayPanel *)arg0)->unk100 = 0;
@@ -499,38 +507,38 @@ extern "C" void *PitchReplayPanel_Destroy(void *self, s32 flag) {
     s32 i1;
     u8 *part;
     if (self != 0) {
-        *(void **)self = ((u8 *)lbl_1_data_40014);
+        ((PitchReplayPanel *)self)->unk0 = ((u8 *)lbl_1_data_40014);
         if (((Part1A8644 *)((PitchReplayPanel *)self)->pictureDC) != 0) {
             delete ((Part1A8644 *)((PitchReplayPanel *)self)->pictureDC);
-            *(Part1A8644 **)((u8 *)&((PitchReplayPanel *)self)->pictureDC) = 0;
+            *(Part1A8644 **)&((PitchReplayPanel *)self)->pictureDC = 0;
         }
         if (((Part1A8644 *)((PitchReplayPanel *)self)->label) != 0) {
             delete ((Part1A8644 *)((PitchReplayPanel *)self)->label);
-            *(Part1A8644 **)((u8 *)&((PitchReplayPanel *)self)->label) = 0;
+            *(Part1A8644 **)&((PitchReplayPanel *)self)->label = 0;
         }
         if (((Part1A8644 *)((PitchReplayPanel *)self)->playerPlateF4) != 0) {
             delete ((Part1A8644 *)((PitchReplayPanel *)self)->playerPlateF4);
-            *(Part1A8644 **)((u8 *)&((PitchReplayPanel *)self)->playerPlateF4) = 0;
+            *(Part1A8644 **)&((PitchReplayPanel *)self)->playerPlateF4 = 0;
         }
         if (((Part1A8644 *)((PitchReplayPanel *)self)->playerPlateF8) != 0) {
             delete ((Part1A8644 *)((PitchReplayPanel *)self)->playerPlateF8);
-            *(Part1A8644 **)((u8 *)&((PitchReplayPanel *)self)->playerPlateF8) = 0;
+            *(Part1A8644 **)&((PitchReplayPanel *)self)->playerPlateF8 = 0;
         }
         if (((Part1A8644 *)((PitchReplayPanel *)self)->pictureE0) != 0) {
             delete ((Part1A8644 *)((PitchReplayPanel *)self)->pictureE0);
-            *(Part1A8644 **)((u8 *)&((PitchReplayPanel *)self)->pictureE0) = 0;
+            *(Part1A8644 **)&((PitchReplayPanel *)self)->pictureE0 = 0;
         }
         if (((Part1A8644 *)((PitchReplayPanel *)self)->unkE4) != 0) {
             delete ((Part1A8644 *)((PitchReplayPanel *)self)->unkE4);
-            *(Part1A8644 **)((u8 *)&((PitchReplayPanel *)self)->unkE4) = 0;
+            *(Part1A8644 **)&((PitchReplayPanel *)self)->unkE4 = 0;
         }
         if (((Part1A8644 *)((PitchReplayPanel *)self)->numberText) != 0) {
             delete ((Part1A8644 *)((PitchReplayPanel *)self)->numberText);
-            *(Part1A8644 **)((u8 *)&((PitchReplayPanel *)self)->numberText) = 0;
+            *(Part1A8644 **)&((PitchReplayPanel *)self)->numberText = 0;
         }
         if (((Part1A8644 *)((PitchReplayPanel *)self)->pitchMark) != 0) {
             delete ((Part1A8644 *)((PitchReplayPanel *)self)->pitchMark);
-            *(Part1A8644 **)((u8 *)&((PitchReplayPanel *)self)->pitchMark) = 0;
+            *(Part1A8644 **)&((PitchReplayPanel *)self)->pitchMark = 0;
         }
         for (i1 = 0, off1 = 0, none1 = 0; i1 < 2; i1++, off1 += 4) {
             part = (u8 *)self + off1;
@@ -610,15 +618,15 @@ extern "C" void PitchReplayPanel_Build(void *self) {
     Math_ClearVec4(&pos);
     ((PitchReplayPanel *)self)->pictureDC = Picture_AddFromFile(self, FILE_env_result_haikyu, d[7], 0);
     Layout_LoadPoint(&pos, FILE_env_result_haikyu, 0x4006CB58);
-    ((S1A88E8 *)self)->mF4 = (O1A88E8 *)PlayerPlate_New(self, 1);
-    Pane_SetRoot(((S1A88E8 *)self)->mF4, 0);
-    Pane_SetPosXY(((S1A88E8 *)self)->mF4, pos.x, pos.y);
-    ((S1A88E8 *)self)->mF4->v4C(0, 3, 6);
+    *(O1A88E8 **)&((PitchReplayPanel *)self)->playerPlateF4 = (O1A88E8 *)PlayerPlate_New(self, 1);
+    Pane_SetRoot(((O1A88E8 *)((PitchReplayPanel *)self)->playerPlateF4), 0);
+    Pane_SetPosXY(((O1A88E8 *)((PitchReplayPanel *)self)->playerPlateF4), pos.x, pos.y);
+    ((O1A88E8 *)((PitchReplayPanel *)self)->playerPlateF4)->v4C(0, 3, 6);
     Layout_LoadPoint(&pos, FILE_env_result_haikyu, 0x4006CB68);
-    ((S1A88E8 *)self)->mF8 = (O1A88E8 *)PlayerPlate_New(self, 1);
-    Pane_SetRoot(((S1A88E8 *)self)->mF8, 0);
-    Pane_SetPosXY(((S1A88E8 *)self)->mF8, pos.x, pos.y);
-    ((S1A88E8 *)self)->mF8->v4C(0, 0, 6);
+    *(O1A88E8 **)&((PitchReplayPanel *)self)->playerPlateF8 = (O1A88E8 *)PlayerPlate_New(self, 1);
+    Pane_SetRoot(((O1A88E8 *)((PitchReplayPanel *)self)->playerPlateF8), 0);
+    Pane_SetPosXY(((O1A88E8 *)((PitchReplayPanel *)self)->playerPlateF8), pos.x, pos.y);
+    ((O1A88E8 *)((PitchReplayPanel *)self)->playerPlateF8)->v4C(0, 0, 6);
     Layout_LoadPoint(&pos, FILE_env_result_haikyu, (s32)d[5]);
     ((PitchReplayPanel *)self)->label = Label_Add(self, 0x80, lbl_1_rodata_14CE8);
     Pane_SetRoot(((PitchReplayPanel *)self)->label, 0);
@@ -656,7 +664,7 @@ extern "C" void PitchReplayPanel_Build(void *self) {
 extern s32 PitchResult_GetTypePicture(s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 void ButtonIcon_SetSynced(void *arg0, u8 arg1) {
-    *((u8 *)arg0 + 0x1ED) = arg1;
+    ((ButtonIcon *)arg0)->unk1ED = arg1;
 }
 
 void PitchReplayPanel_SetType(void *arg0, s32 arg1) {
@@ -694,21 +702,21 @@ s32 PitchPath_Create(s32);
 void *PitchPlotResult_Create(void *arg0) {
     s32 i;
     PitchResult_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_40108);
+    ((PitchPlotResult *)arg0)->unk0 = ((u8 *)lbl_1_data_40108);
     __construct_array(((PitchPlotResult *)arg0)->obj3240, Picture_Create, Picture_Destroy, 0x100, 2);
-    Picture_Create(((PitchPlotResult *)arg0)->obj3440);
+    Picture_Create(((PitchPlotResult *)arg0)->picture);
     PitchPath_Create((s32)((u8 *)&((PitchPlotResult *)arg0)->unk3A04));
-    *(s32 *)((u8 *)&((PitchPlotResult *)arg0)->unk3540) = 0;
-    *(s32 *)((u8 *)&((PitchPlotResult *)arg0)->pitchReplayPanel) = 0;
-    *(s32 *)((u8 *)&((PitchPlotResult *)arg0)->pitchTypeTable) = 0;
+    *(s32 *)&((PitchPlotResult *)arg0)->unk3540 = 0;
+    *(s32 *)&((PitchPlotResult *)arg0)->pitchReplayPanel = 0;
+    *(s32 *)&((PitchPlotResult *)arg0)->pitchTypeTable = 0;
     for (i = 0; i < 300; i++) {
         ((s32 *)arg0)[i + 0xD53] = 0;
     }
     ((PitchPlotResult *)arg0)->unk3A00 = 0;
     ((PitchPlotResult *)arg0)->unk39FC = 0;
-    ((PitchPlotResult *)arg0)->unk3A18 = 0;
-    ((PitchPlotResult *)arg0)->unk3A19 = 0;
-    ((PitchPlotResult *)arg0)->unk3A14 = 0;
+    ((PitchPlotResult *)arg0)->cur = 0;
+    ((PitchPlotResult *)arg0)->wait = 0;
+    ((PitchPlotResult *)arg0)->state = 0;
     Scene_GetManager();
     if (Scene_GetPrevious() == 0x23) {
         ((PitchPlotResult *)arg0)->unk2B3C = 1;
@@ -725,17 +733,17 @@ s32 PitchPath_Create(s32 arg0) {
 
 M2C_UNK PitchPath_Clear(float *arg0) {
     float v = 0.0f;
-    arg0[1] = v;
-    arg0[0] = v;
-    *(u16 *)((char *)arg0 + 0xC) = 0;
-    *((u8 *)arg0 + 0xA) = 0;
-    *((u8 *)arg0 + 9) = 0;
-    *((u8 *)arg0 + 8) = 0;
+    ((PitchPath *)arg0)->unk4 = v;
+    ((PitchPath *)arg0)->unk0 = v;
+    ((PitchPath *)arg0)->unkC = 0;
+    ((PitchPath *)arg0)->unkA = 0;
+    ((PitchPath *)arg0)->unk9 = 0;
+    ((PitchPath *)arg0)->unk8 = 0;
 }
 
 void *PitchPlotResult_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy(((PitchPlotResult *)arg0)->obj3440, -1);
+        Picture_Destroy(((PitchPlotResult *)arg0)->picture, -1);
         __destroy_arr(((PitchPlotResult *)arg0)->obj3240, Picture_Destroy, 0x100, 2);
         PitchResult_Destroy(arg0, 0);
         if (arg1 > 0) {
@@ -755,15 +763,15 @@ extern "C" void PitchPlotResult_Release(u8 *arg0) {
 
     if (((VObj1AAB3C *)((PitchPlotResult *)arg0)->unk3540) != 0) {
         delete ((VObj1AAB3C *)((PitchPlotResult *)arg0)->unk3540);
-        *(VObj1AAB3C **)((u8 *)&((PitchPlotResult *)arg0)->unk3540) = 0;
+        *(VObj1AAB3C **)&((PitchPlotResult *)arg0)->unk3540 = 0;
     }
     if (((VObj1AAB3C *)((PitchPlotResult *)arg0)->pitchTypeTable) != 0) {
         delete ((VObj1AAB3C *)((PitchPlotResult *)arg0)->pitchTypeTable);
-        *(VObj1AAB3C **)((u8 *)&((PitchPlotResult *)arg0)->pitchTypeTable) = 0;
+        *(VObj1AAB3C **)&((PitchPlotResult *)arg0)->pitchTypeTable = 0;
     }
     if (((VObj1AAB3C *)((PitchPlotResult *)arg0)->pitchReplayPanel) != 0) {
         delete ((VObj1AAB3C *)((PitchPlotResult *)arg0)->pitchReplayPanel);
-        *(VObj1AAB3C **)((u8 *)&((PitchPlotResult *)arg0)->pitchReplayPanel) = 0;
+        *(VObj1AAB3C **)&((PitchPlotResult *)arg0)->pitchReplayPanel = 0;
     }
     self = arg0;
     for (i = 0; i < 300; i++) {
@@ -795,10 +803,10 @@ void PitchPlotResult_UpdateReplay(void *arg0) {
     extern s32 Input_IsCancelPressed(s32);
     extern s32 Input_IsPreviousTabPressed(s32);
     extern s32 Input_IsNextTabPressed(s32);
-    if (((PitchPlotResult *)arg0)->unk3A14 != 0) {
+    if (((PitchPlotResult *)arg0)->state != 0) {
         PitchPlotResult_MovePitch(arg0);
-    } else if (((PitchPlotResult *)arg0)->unk3A18 != 0) {
-        PitchMark_Blink(*(void **)((u8 *)arg0 + ((PitchPlotResult *)arg0)->unk3A18 * 4 + 0x354C));
+    } else if (((PitchPlotResult *)arg0)->cur != 0) {
+        PitchMark_Blink(*(void **)((u8 *)arg0 + ((PitchPlotResult *)arg0)->cur * 4 + 0x354C));
     }
     if (Input_IsCancelPressed(0) != 0 || Input_IsCancelPressed(1) != 0) {
         PitchPlotResult_SetReplay(arg0, 0);
@@ -846,15 +854,15 @@ struct S1A9218 {
 };
 extern "C" void PitchPlotResult_MovePitch(S1A9218 *self) {
     f32 x, y;
-    if (self->wait != 0) {
-        self->wait--;
+    if (((PitchPlotResult *)self)->wait != 0) {
+        ((PitchPlotResult *)self)->wait--;
         return;
     }
-    if (self->count == 0 || self->state == 2) {
-        x = self->x;
-        y = self->y;
-        if (self->state == 1) {
-            u16 r = PitchPlotResult_ClassifyResult(self, self->key);
+    if (((PitchPlotResult *)self)->count == 0 || ((PitchPlotResult *)self)->state == 2) {
+        x = ((PitchPlotResult *)self)->unk3A04;
+        y = ((PitchPlotResult *)self)->unk3A08;
+        if (((PitchPlotResult *)self)->state == 1) {
+            u16 r = PitchPlotResult_ClassifyResult(self, ((PitchPlotResult *)self)->key);
             if ((r & 1) || (r & 2)) {
                 Sound_PlayEffect(Engine_GetSound(), 0x2002);
             } else if (r & 4) {
@@ -864,7 +872,7 @@ extern "C" void PitchPlotResult_MovePitch(S1A9218 *self) {
             } else if (r & 8) {
                 Sound_PlayEffect(Engine_GetSound(), 0x200D);
             } else {
-                s32 t = self->key & 0x7FFF;
+                s32 t = ((PitchPlotResult *)self)->key & 0x7FFF;
                 if ((u32)(t - 0x88) <= 1) {
                     Sound_PlayEffect(Engine_GetSound(), 0x2002);
                 } else if (t == 0x22 || t == 0x1F) {
@@ -876,17 +884,17 @@ extern "C" void PitchPlotResult_MovePitch(S1A9218 *self) {
                 }
             }
         }
-        self->state = 0;
+        ((PitchPlotResult *)self)->state = 0;
         PitchPlotResult_ShowPitchInfo(self);
     } else {
-        s32 n = self->count;
-        x = self->x + n * self->dx;
-        y = self->y - n * self->dy;
-        self->count = n - 1;
+        s32 n = ((PitchPlotResult *)self)->count;
+        x = ((PitchPlotResult *)self)->unk3A04 + n * (s8)((PitchPlotResult *)self)->obj3A0C[0];
+        y = ((PitchPlotResult *)self)->unk3A08 - n * (s8)((PitchPlotResult *)self)->obj3A0D[0];
+        ((PitchPlotResult *)self)->count = n - 1;
     }
-    Pane_SetPosXY(self->spr[self->cur], x, y);
-    self->spr[self->cur]->vf10(1);
-    Node_SetAlpha(self->spr[self->cur], 1.0f);
+    Pane_SetPosXY(self->spr[((PitchPlotResult *)self)->cur], x, y);
+    self->spr[((PitchPlotResult *)self)->cur]->vf10(1);
+    Node_SetAlpha(self->spr[((PitchPlotResult *)self)->cur], 1.0f);
 }
 #pragma cplusplus reset
 
@@ -895,8 +903,8 @@ struct V1A9454 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32
 extern "C" void PitchPlotResult_ShowPitchInfo(void *arg0) {
     ((V1A9454 *)PitchReplayPanel_GetNumber(((PitchPlotResult *)arg0)->pitchReplayPanel))->vf10(1);
     ((V1A9454 *)PitchReplayPanel_GetResultLabel(((PitchPlotResult *)arg0)->pitchReplayPanel))->vf10(1);
-    PitchReplayPanel_SetNumber(((PitchPlotResult *)arg0)->pitchReplayPanel, ((PitchPlotResult *)arg0)->unk3A18);
-    PitchReplayPanel_SetResult(((PitchPlotResult *)arg0)->pitchReplayPanel, (u8)((PitchPlotResult *)arg0)->unk3A10);
+    PitchReplayPanel_SetNumber(((PitchPlotResult *)arg0)->pitchReplayPanel, ((PitchPlotResult *)arg0)->cur);
+    PitchReplayPanel_SetResult(((PitchPlotResult *)arg0)->pitchReplayPanel, (u8)((PitchPlotResult *)arg0)->key);
 }
 #pragma cplusplus reset
 
@@ -934,8 +942,8 @@ extern "C" void PitchPlotResult_HideMarks(void *arg0) {
         (((Item1AC33C *)((PitchPlotResult *)p)->unk354C))->vf10(0);
         p += 4;
     }
-    ((PitchPlotResult *)arg0)->unk3A14 = 0;
-    ((PitchPlotResult *)arg0)->unk3A18 = 0;
+    ((PitchPlotResult *)arg0)->state = 0;
+    ((PitchPlotResult *)arg0)->cur = 0;
 }
 #pragma cplusplus reset
 #pragma opt_common_subs off
@@ -962,21 +970,21 @@ static inline void v44_65(void *p, void *a) { ((VM1A965C *)p)->v44(a); }
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 void PitchPlotResult_StartPitch(void *__restrict self, u8 *__restrict d, s32 idx, s32 flag) {
-    ((PitchPlotResult *)self)->unk3A18 = idx;
+    ((PitchPlotResult *)self)->cur = idx;
     if (flag) {
-        ((PitchPlotResult *)self)->unk3A14 = 1;
-        ((PitchPlotResult *)self)->unk3A19 = 20;
+        ((PitchPlotResult *)self)->state = 1;
+        ((PitchPlotResult *)self)->wait = 20;
     } else {
-        ((PitchPlotResult *)self)->unk3A14 = 2;
-        ((PitchPlotResult *)self)->unk3A19 = 0;
+        ((PitchPlotResult *)self)->state = 2;
+        ((PitchPlotResult *)self)->wait = 0;
     }
     void *a;
     void *b;
     s32 k;
     u8 *q;
-    a = *(void **)((u8 *)&((R65 *)Match_GetSide(dc65(self)))[d[0]] + 0x104);
+    a = ((MatchTeam *)Match_GetSide(dc65(self)))->players[d[0]].player;
     v44_65((void *)PitchReplayPanel_GetPitcherPlate(((PitchPlotResult *)self)->pitchReplayPanel), a);
-    b = *(void **)((u8 *)&((R65 *)Match_GetSide(!dc65(self)))[d[1]] + 0x104);
+    b = ((MatchTeam *)Match_GetSide(!dc65(self)))->players[d[1]].player;
     v44_65((void *)PitchReplayPanel_GetBatterPlate(((PitchPlotResult *)self)->pitchReplayPanel), b);
     k = Player_GetPitchType(a, d[2]);
     PitchReplayPanel_SetType(((PitchPlotResult *)self)->pitchReplayPanel, (u8)k);
@@ -987,9 +995,9 @@ void PitchPlotResult_StartPitch(void *__restrict self, u8 *__restrict d, s32 idx
     f32 y = Pane_GetY(*(void **)(q + 0x354C));
     u8 t = d[4];
     ((PitchPlotResult *)self)->unk3A08 = y;
-    ((PitchPlotResult *)self)->unk3A0E = t;
+    ((PitchPlotResult *)self)->count = t;
     callA8B8(self, k, Player_GetThrowingHand(a), ((PitchPlotResult *)self)->obj3A0C, ((PitchPlotResult *)self)->obj3A0D);
-    ((PitchPlotResult *)self)->unk3A10 = *(u16 *)(d + 6);
+    ((PitchPlotResult *)self)->key = *(u16 *)(d + 6);
     call803C_r1A965C(*(void **)(q + 0x354C), k, Player_GetThrowingHand(a));
 }
 #pragma use_lmw_stmw reset
@@ -1017,8 +1025,8 @@ extern "C" s32 PitchPlotResult_ShowNextPitch(void *arg0) {
     s32 found;
     u8 *entry;
 
-    if (((PitchPlotResult *)arg0)->unk3A18 != 0) {
-        item = *(Item1AC33C **)((u8 *)arg0 + ((PitchPlotResult *)arg0)->unk3A18 * 4 + 0x354C);
+    if (((PitchPlotResult *)arg0)->cur != 0) {
+        item = *(Item1AC33C **)((u8 *)arg0 + ((PitchPlotResult *)arg0)->cur * 4 + 0x354C);
         item->vf10(1);
         Node_SetAlpha(item, lbl_1_rodata_14368);
         PitchMark_ReturnToPlace(item);
@@ -1026,7 +1034,7 @@ extern "C" s32 PitchPlotResult_ShowNextPitch(void *arg0) {
     }
     found = 0;
     count = Match_CountPitchLog(((ObjVtE4 *)arg0)->vfDC());
-    for (i = ((PitchPlotResult *)arg0)->unk3A18 + 1; i <= count; i++) {
+    for (i = ((PitchPlotResult *)arg0)->cur + 1; i <= count; i++) {
         entry = (u8 *)Match_GetPitchLogEntry(((ObjVtE4 *)arg0)->vfDC(), i);
         if (PitchPlotResult_IsPitcherChosen(arg0, entry) != 0 && PitchPlotResult_IsResultChosen(arg0, entry) != 0) {
             found = 1;
@@ -1058,15 +1066,15 @@ extern "C" s32 PitchPlotResult_ShowPreviousPitch(void *arg0) {
     s32 found;
     u8 *entry;
 
-    if (((PitchPlotResult *)arg0)->unk3A18 != 0) {
-        (*(Item1AC33C **)((u8 *)arg0 + ((PitchPlotResult *)arg0)->unk3A18 * 4 + 0x354C))->vf10(0);
-        PitchMark_ReturnToPlace(*(void **)((u8 *)arg0 + ((PitchPlotResult *)arg0)->unk3A18 * 4 + 0x354C));
+    if (((PitchPlotResult *)arg0)->cur != 0) {
+        (*(Item1AC33C **)((u8 *)arg0 + ((PitchPlotResult *)arg0)->cur * 4 + 0x354C))->vf10(0);
+        PitchMark_ReturnToPlace(*(void **)((u8 *)arg0 + ((PitchPlotResult *)arg0)->cur * 4 + 0x354C));
         PitchPlotResult_ShowPitchInfo(arg0);
-        if (((PitchPlotResult *)arg0)->unk3A18 == 1) {
+        if (((PitchPlotResult *)arg0)->cur == 1) {
             PitchPlotResult_SetReplay(arg0, 0);
             return 1;
         }
-        i = ((PitchPlotResult *)arg0)->unk3A18 - 1;
+        i = ((PitchPlotResult *)arg0)->cur - 1;
     } else {
         i = ((PitchPlotResult *)arg0)->unk39FC;
     }
@@ -1269,7 +1277,7 @@ void PitchTypeRow_ShowType(void *arg0, int arg1) {
 
 void PitchTypeRow_SetDirection(void *arg0) {
     void PitchMark_SetDirection();
-    PitchMark_SetDirection(((PitchTypeRow *)arg0)->unkF8);
+    PitchMark_SetDirection(((PitchTypeRow *)arg0)->pitchMark);
 }
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -1303,7 +1311,7 @@ extern "C" void PitchPlotResult_FillPitcherTypes(u8 *arg0) {
     B1AA1C8 buf = { { 0 } };
     n = (u8)((u8 (*)(void *))PitchResult_GetPitcherRow)(self);
     p = Match_GetPitchTypeStats(((VS1AA1C8 *)self)->vDC(), n, PitchResult_GetChosenResult(self), 0, 0, 0);
-    a = ((E1AA1C8 *)Match_GetSide(((VS1AA1C8 *)self)->vDC()))->e[n].p;
+    a = ((MatchTeam *)Match_GetSide(((VS1AA1C8 *)self)->vDC()))->players[n].player;
     ((void (*)(u8 *, u8 *))PitchCounts_Copy)(buf.b, p);
     buf.b[1] = addB(addB(buf.b[1], buf.b[13]), buf.b[0]);
     if ((u8)Player_GetThrowingHand(a)) {
@@ -1330,7 +1338,7 @@ extern "C" void PitchPlotResult_FillPitcherTypes(u8 *arg0) {
 
 void PitchTypeRow_SetMark(void *arg0) {
     void PitchMark_SetType();
-    PitchMark_SetType(((PitchTypeRow *)arg0)->unkF8);
+    PitchMark_SetType(((PitchTypeRow *)arg0)->pitchMark);
 }
 
 #pragma use_lmw_stmw on
@@ -1389,7 +1397,7 @@ extern "C" void PitchPlotResult_BuildMarks(u8 *self) {
         Pane_SetPosXY(w, x, y);
         ((void (*)(void *, f32, f32))PitchMark_KeepPlace)(w, x, y);
         ((VW1AA4AC *)w)->v10(1);
-        void *a = *(void **)((u8 *)&((R1AA4AC *)Match_GetSide(((VS1AA4AC *)self)->vDC()))[e->b0] + 0x104);
+        void *a = ((MatchTeam *)Match_GetSide(((VS1AA4AC *)self)->vDC()))->players[e->b0].player;
         s32 k = Player_GetPitchType(a, e->b2);
         call803C(w, k, Player_GetThrowingHand(a));
     }

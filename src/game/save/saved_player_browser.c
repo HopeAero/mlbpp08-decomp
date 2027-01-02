@@ -1,5 +1,7 @@
 /* SavedPlayerBrowser, SaveLoadMenu and SaveScreen. Code from 0x2C2980 to 0x2C474C of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -46,7 +48,8 @@ typedef struct SaveLoadMenu {
 
 /* Saved Player Browser: 0xF70 bytes. */
 typedef struct SavedPlayerBrowser {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
     /* 00E0 */ u8 padE0[0x114];
     /* 1F4 */ void *unk1F4;
@@ -632,30 +635,30 @@ extern "C" void *SavedPlayerBrowser_Destroy(void *arg0, int arg1) {
     u8 *q;
     VDelObj *p;
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_72F38);
+        ((SavedPlayerBrowser *)arg0)->vtable = ((u8 *)lbl_1_data_72F38);
         for (i = 0, off = 0; i < 0x46; i++, off += 4) {
-            q = (u8 *)arg0 + off;
-            p = *(VDelObj **)(q + 0xDC);
+            q = (u8 *)&((SavedPlayerBrowser *)arg0)->vtable + off;
+            p = ((VDelObj *)((SavedPlayerBrowser *)q)->unkDC);
             if (p != 0) {
                 if (p != 0) {
                     if (p != 0) {
                         p->vf08(1);
                     }
-                    q = (u8 *)arg0 + off;
-                    *(VDelObj **)(q + 0xDC) = 0;
+                    q = (u8 *)&((SavedPlayerBrowser *)arg0)->vtable + off;
+                    ((VDelObj *)((SavedPlayerBrowser *)q)->unkDC) = 0;
                 }
             }
         }
         for (j = 0, off2 = 0; j < 4; j++, off2 += 4) {
-            q = (u8 *)arg0 + off2;
-            p = *(VDelObj **)(q + 0x2E0);
+            q = (u8 *)&((SavedPlayerBrowser *)arg0)->vtable + off2;
+            p = ((VDelObj *)((SavedPlayerBrowser *)q)->unk2E0);
             if (p != 0) {
                 if (p != 0) {
                     if (p != 0) {
                         p->vf08(1);
                     }
-                    q = (u8 *)arg0 + off2;
-                    *(VDelObj **)(q + 0x2E0) = 0;
+                    q = (u8 *)&((SavedPlayerBrowser *)arg0)->vtable + off2;
+                    ((VDelObj *)((SavedPlayerBrowser *)q)->unk2E0) = 0;
                 }
             }
         }
@@ -742,12 +745,12 @@ void SavedPlayerBrowser_UpdateInput(u8 *self) {
             y = y > t ? y : t;
         }
         if (y == t) {
-            Pane_SetY(self + 0x4C0, -F(0x2DC));
+            Pane_SetY((u8 *)&((SavedPlayerBrowser *)self)->vtable + OFFSET_OF(SavedPlayerBrowser, obj4C0), -F(0x2DC));
             SavedPlayerBrowser_RefreshPlates(self);
             SavedPlayerBrowser_ShowSelected(self, ListCursor_GetIndex(X));
             ((SavedPlayerBrowser *)self)->unk278 = 0;
         }
-        Pane_SetY(self + 0x4C0, y);
+        Pane_SetY((u8 *)&((SavedPlayerBrowser *)self)->vtable + OFFSET_OF(SavedPlayerBrowser, obj4C0), y);
         return;
     }
     if (Input_IsRightPressed(0)) {
@@ -1037,11 +1040,11 @@ void SavedPlayerBrowser_CollectUsed(void *a0, s32 arg1, s32 arg2) {
 void SavedPlayerBrowser_Reload(u8 *arg0, s32 arg1, s32 arg2) {
     ((SavedPlayerBrowser *)arg0)->unk27C = 0;
     ((SavedPlayerBrowser *)arg0)->unk208 = 0;
-    ListCursor_SetIndex(((SavedPlayerBrowser *)arg0)->obj20C, ((SavedPlayerBrowser *)arg0)->unk208 * 4 + ListCursor_GetColumn(arg0 + 0x20C));
+    ListCursor_SetIndex(((SavedPlayerBrowser *)arg0)->obj20C, ((SavedPlayerBrowser *)arg0)->unk208 * 4 + ListCursor_GetColumn((u8 *)&((SavedPlayerBrowser *)arg0)->vtable + OFFSET_OF(SavedPlayerBrowser, obj20C)));
     SavedPlayerBrowser_CollectUsed(arg0, arg1, arg2);
     SavedPlayerBrowser_SortPlayers(arg0);
     SavedPlayerBrowser_RefreshPlates(arg0);
-    SavedPlayerBrowser_ShowSelected(arg0, ListCursor_GetIndex(arg0 + 0x20C));
+    SavedPlayerBrowser_ShowSelected(arg0, ListCursor_GetIndex(arg0 + OFFSET_OF(SavedPlayerBrowser, obj20C)));
 }
 
 /* Displays the currently highlighted custom player on the embedded player detail sheet. */
@@ -1118,16 +1121,16 @@ extern "C" void SavedPlayerBrowser_RefreshPlates(void *arg0) {
     s32 i;
 
     for (i = 0; i < 70; i++) {
-        (*(VDelObj **)(base + i * 4 + 0xDC))->vf10(0);
+        (*(VDelObj * *)((u8 *)&((SavedPlayerBrowser *)base)->vtable + i * 4 + OFFSET_OF(SavedPlayerBrowser, unkDC)))->vf10(0);
     }
 
     for (i = 0; i < 70; i++) {
         s32 value = *(s32 *)(base + i * 8 + 0x920);
         if (value != 0) {
-            (*(V2A7E40 **)(base + i * 4 + 0xDC))->vf44(value);
-            (*(VDelObj **)(base + i * 4 + 0xDC))->vf10(1);
+            (*(V2A7E40 * *)((u8 *)&((SavedPlayerBrowser *)base)->vtable + i * 4 + OFFSET_OF(SavedPlayerBrowser, unkDC)))->vf44(value);
+            (*(VDelObj * *)((u8 *)&((SavedPlayerBrowser *)base)->vtable + i * 4 + OFFSET_OF(SavedPlayerBrowser, unkDC)))->vf10(1);
         } else {
-            (*(VDelObj **)(base + i * 4 + 0xDC))->vf10(0);
+            (*(VDelObj * *)((u8 *)&((SavedPlayerBrowser *)base)->vtable + i * 4 + OFFSET_OF(SavedPlayerBrowser, unkDC)))->vf10(0);
         }
     }
     SavedPlayerBrowser_ResetClip(base);
@@ -1142,7 +1145,7 @@ void SavedPlayerBrowser_ResetClip(u8 *arg0) {
     B2C402C a;
     B2C402C b;
     Pane_SetTreeRect(((SavedPlayerBrowser *)arg0)->obj3E0, Math_SetRect(&a, 0.0f, 320.0f, 512.0f, 440.0f));
-    Pane_SetTreeRect(arg0 + 0x3E0, Math_SetRect(&b, 0.0f, 320.0f, 512.0f, 410.0f));
+    Pane_SetTreeRect((u8 *)&((SavedPlayerBrowser *)arg0)->vtable + OFFSET_OF(SavedPlayerBrowser, obj3E0), Math_SetRect(&b, 0.0f, 320.0f, 512.0f, 410.0f));
 }
 #pragma scheduling reset
 
@@ -1168,11 +1171,15 @@ u8 *HomeRunSave_GetBuffer(void) {
     return lbl_1_bss_12084;
 }
 
+typedef struct SaveScreen {
+    /* 0000 */ u8 pad0[0x34];
+    /* 0034 */ u8 obj34[0x4];
+} SaveScreen;
 extern void *memcpy(void *, const void *, u32);
 /* Unpacks the general system settings section from loaded save data into memory. */
 void SaveScreen_UnpackSystemData(u8 *arg0) {
     SaveScreen_UnpackExtras(arg0);
-    memcpy(SaveScreen_GetSystemBuffer(), arg0 + 0x34, 0x136);
+    memcpy(SaveScreen_GetSystemBuffer(), ((SaveScreen *)arg0)->obj34, 0x136);
     CardCollection_Unpack();
 }
 

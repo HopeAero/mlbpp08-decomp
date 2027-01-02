@@ -1,5 +1,6 @@
 /* LifeCalendarMenu and LifePlayerNameMenu. Code from 0x4457B0 to 0x446370 of ovl_main. */
 #include "common.h"
+#include "game/menu/name_keyboard_data.h"
 #include "engine/file/files.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -63,9 +64,15 @@ void *LifeCalendarMenu_New(void *arg0) {
     return p;
 }
 
+/* 0x2BF0 bytes */
+typedef struct LifeCalendarMenu {
+    /* 0000 */ u32 vtbl;
+    /* 0004 */ u8 pad4[0x2BEC];
+} LifeCalendarMenu;
+
 u32* LifeCalendarMenu_Create(u32* arg0) {
     CalendarMenu_Create(arg0);
-    *arg0 = (u32)&((u8 *)lbl_1_data_138208)[0];
+    ((LifeCalendarMenu *)arg0)->vtbl = (u32)&((u8 *)lbl_1_data_138208)[0];
     return arg0;
 }
 
@@ -125,12 +132,14 @@ int LifeCalendarMenu_IsRetirementDay(void) {
     return ret;
 }
 
+/* 0x2F10 bytes */
 typedef struct LifePlayerNameMenu {
-    /* 0000 */ void *unk0;
-    /* 0004 */ u8 pad4[0x2EFC];
-    /* 2F00 */ u8 obj2F00[0x2];
+    /* 0000 */ NameKeyboard keyboard;
+    /* 2F00 */ u8 unk2F00;
     /* 2F02 */ s16 unk2F02;
+    /* 2F04 */ u8 pad2F04[0xC];
 } LifePlayerNameMenu;
+
 extern void *lbl_1_data_138318[];
 extern void *NameKeyboard_Create(void *);
 void* LifePlayerNameMenu_Create(void* arg0) {
@@ -138,7 +147,7 @@ void* LifePlayerNameMenu_Create(void* arg0) {
     register void* result = arg0;
     NameKeyboard_Create(result);
     table = ((u8 *)lbl_1_data_138318);
-    ((LifePlayerNameMenu *)result)->unk0 = table;
+    *(void * *)&((LifePlayerNameMenu *)result)->keyboard.screen.menu.screen.base.task.vtbl = table;
     return result;
 }
 
@@ -250,7 +259,7 @@ void LifePlayerNameMenu_FillMissing(void *arg0) {
         NameKeyboard_SetText(arg0, 1, (void *)Player_GetLastName(obj));
         NameKeyboard_SetText(arg0, 2, (void *)Player_GetSavedName(obj));
         ((LifePlayerNameMenu *)arg0)->unk2F02 = Player_GetVoiceKey(obj);
-        *(((LifePlayerNameMenu *)arg0)->obj2F00) = 1;
+        *((&((LifePlayerNameMenu *)arg0)->unk2F00)) = 1;
         Player_Destroy(obj, -1);
     } else if (!NameKeyboard_HasText(arg0, 2) && NameKeyboard_HasText(arg0, 0) && NameKeyboard_HasText(arg0, 1)) {
         NameKeyboard_GetText(arg0, 1, &s8);

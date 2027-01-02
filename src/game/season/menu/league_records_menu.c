@@ -1,5 +1,8 @@
 /* LeagueRecordsMenu, SeasonPlayerSearchMenu and PlayerSearch. Code from 0x5583C0 to 0x55AEFC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/season/menu/season_player_search_menu_data.h"
+#include "game/arrange/player_search_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/menu/types.h"
@@ -789,7 +792,7 @@ extern "C" void LeagueRecordsMenu_UpdateRecordPageSlide(u8 *self) {
             LeagueRecordsMenu_FillRecordPage((Screen558 *)self);
         }
     } else if (((LeagueRecordsMenu *)self)->unk2BD0 >= 0x500) {
-        ((C558FE8 *)ScrollListBase_GetLayerNode(*(void **)(self + ((LeagueRecordsMenu *)self)->unk2BC4 * 4 + 0x2BF0), 6))->v2(1);
+        ((C558FE8 *)ScrollListBase_GetLayerNode(*(void * *)((u8 *)&((LeagueRecordsMenu *)self)->scrollListBase2BF0 + ((LeagueRecordsMenu *)self)->unk2BC4 * 4), 6))->v2(1);
         LeagueRecordsMenu_SetPageStep(self, 0);
     }
     P558FE8(0x2BF0)->v8(&v);
@@ -1300,23 +1303,23 @@ void *SeasonPlayerSearchMenu_Create(void *arg0) {
     u8 *end;
     u8 *it;
     SeasonScreen_Create(arg0);
-    *(void **)p = lbl_1_data_147CF0;
-    *(s32 *)(p + 0x2BA4) = -1;
-    __construct_array(p + 0x2BA8, ListCursor_Create, ListCursor_Destroy, 0x6C, 2);
-    it = p + 0x2C80;
-    end = p + 0x2D58;
+    ((SeasonPlayerSearchMenu *)p)->vtable = lbl_1_data_147CF0;
+    ((SeasonPlayerSearchMenu *)p)->unk2BA4 = -1;
+    __construct_array(((SeasonPlayerSearchMenu *)p)->obj2BA8, ListCursor_Create, ListCursor_Destroy, 0x6C, 2);
+    it = ((SeasonPlayerSearchMenu *)p)->obj2C80;
+    end = (u8 *)&((SeasonPlayerSearchMenu *)p)->unk2D58;
     do {
         PlayerSearch_ClearCriterion(it);
         it += 8;
     } while (it < end);
-    *(s32 *)(p + 0x2D58) = 0;
-    *(u8 *)(p + 0x2D5C) = 0;
-    *(s32 *)(p + 0x2D60) = 0;
-    *(s32 *)(p + 0x2E58) = 0;
-    *(s32 *)(p + 0x2E5C) = 0;
-    memset(p + 0x2D74, 0, 0xC);
-    memset(p + 0x2D64, 0, 0x10);
-    memset(p + 0x2D80, 0, 0x6C);
+    *(s32 *)(p + OFFSET_OF(SeasonPlayerSearchMenu, unk2D58)) = 0;
+    ((SeasonPlayerSearchMenu *)p)->unk2D5C = 0;
+    *(s32 *)&((SeasonPlayerSearchMenu *)p)->unk2D60 = 0;
+    *(s32 *)&((SeasonPlayerSearchMenu *)p)->unk2E58 = 0;
+    *(s32 *)&((SeasonPlayerSearchMenu *)p)->unk2E5C = 0;
+    memset((u8 *)((SeasonPlayerSearchMenu *)p)->unk2D74, 0, 0xC);
+    memset((u8 *)((SeasonPlayerSearchMenu *)p)->unk2D64, 0, 0x10);
+    memset((u8 *)((SeasonPlayerSearchMenu *)p)->unk2D80, 0, 0x6C);
     if (SearchSession_Get() == 0) {
         SearchSession_Open();
         SearchSession_SetMode(SearchSession_Get(), 0);
@@ -1325,14 +1328,14 @@ void *SeasonPlayerSearchMenu_Create(void *arg0) {
 }
 
 void PlayerSearch_ClearCriterion(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = -1;
-    M2C_FIELD(arg0, s32 *, 4) = -1;
+    *(s32 *)&((PlayerSearch *)arg0)->vtable = -1;
+    ((PlayerSearch *)arg0)->unk4 = -1;
 }
 
 /* Cleans up the Season player search. */
 void *SeasonPlayerSearchMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x2BA8, ListCursor_Destroy, 0x6C, 2);
+        __destroy_arr(((SeasonPlayerSearchMenu *)arg0)->obj2BA8, ListCursor_Destroy, 0x6C, 2);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1346,23 +1349,23 @@ extern "C" void SeasonPlayerSearchMenu_Release(u8 *arg0) {
     s32 i;
     fn_1_E4D1C(arg0);
     for (i = 0; i < 27; i++) {
-        p = *(Del55AC9C **)(arg0 + i * 4 + 0x2D80);
-        if (p != 0) { delete p; *(Del55AC9C **)(arg0 + i * 4 + 0x2D80) = 0; }
+        p = *(Del55AC9C * *)((u8 *)&((SeasonPlayerSearchMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonPlayerSearchMenu, unk2D80));
+        if (p != 0) { delete p; *(Del55AC9C * *)((u8 *)&((SeasonPlayerSearchMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonPlayerSearchMenu, unk2D80)) = 0; }
     }
     for (i = 0; i < 3; i++) {
-        p = *(Del55AC9C **)(arg0 + i * 4 + 0x2D74);
-        if (p != 0) { delete p; *(Del55AC9C **)(arg0 + i * 4 + 0x2D74) = 0; }
+        p = *(Del55AC9C * *)((u8 *)&((SeasonPlayerSearchMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonPlayerSearchMenu, unk2D74));
+        if (p != 0) { delete p; *(Del55AC9C * *)((u8 *)&((SeasonPlayerSearchMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonPlayerSearchMenu, unk2D74)) = 0; }
     }
     for (i = 0; i < 4; i++) {
-        p = *(Del55AC9C **)(arg0 + i * 4 + 0x2D64);
-        if (p != 0) { delete p; *(Del55AC9C **)(arg0 + i * 4 + 0x2D64) = 0; }
+        p = *(Del55AC9C * *)((u8 *)&((SeasonPlayerSearchMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonPlayerSearchMenu, unk2D64));
+        if (p != 0) { delete p; *(Del55AC9C * *)((u8 *)&((SeasonPlayerSearchMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonPlayerSearchMenu, unk2D64)) = 0; }
     }
-    p = *(Del55AC9C **)(arg0 + 0x2D60);
-    if (p != 0) { delete p; *(Del55AC9C **)(arg0 + 0x2D60) = 0; }
-    p = *(Del55AC9C **)(arg0 + 0x2E58);
-    if (p != 0) { delete p; *(Del55AC9C **)(arg0 + 0x2E58) = 0; }
-    p = *(Del55AC9C **)(arg0 + 0x2E5C);
-    if (p != 0) { delete p; *(Del55AC9C **)(arg0 + 0x2E5C) = 0; }
+    p = ((Del55AC9C *)((SeasonPlayerSearchMenu *)arg0)->unk2D60);
+    if (p != 0) { delete p; ((Del55AC9C *)((SeasonPlayerSearchMenu *)arg0)->unk2D60) = 0; }
+    p = ((Del55AC9C *)((SeasonPlayerSearchMenu *)arg0)->unk2E58);
+    if (p != 0) { delete p; ((Del55AC9C *)((SeasonPlayerSearchMenu *)arg0)->unk2E58) = 0; }
+    p = ((Del55AC9C *)((SeasonPlayerSearchMenu *)arg0)->unk2E5C);
+    if (p != 0) { delete p; ((Del55AC9C *)((SeasonPlayerSearchMenu *)arg0)->unk2E5C) = 0; }
 }
 #pragma cplusplus reset
 
@@ -1370,19 +1373,19 @@ extern "C" void SeasonPlayerSearchMenu_Release(u8 *arg0) {
 /* Starts the entrance to the Season player search. */
 extern "C" void SeasonPlayerSearchMenu_StartEnter(void *arg0) {
     fn_1_14348(arg0);
-    M2C_FIELD(arg0, VObj55AE30 **, 0x2E5C)->vf10(0);
+    ((VObj55AE30 *)((SeasonPlayerSearchMenu *)arg0)->unk2E5C)->vf10(0);
 }
 
 /* Refreshes the Season player search. */
 extern "C" void SeasonPlayerSearchMenu_Refresh(void *arg0) {
     SeasonScreen_Refresh(arg0);
-    M2C_FIELD(arg0, VObj55AE30 **, 0x2E5C)->vf10(1);
+    ((VObj55AE30 *)((SeasonPlayerSearchMenu *)arg0)->unk2E5C)->vf10(1);
 }
 
 /* Starts leaving the Season player search. */
 extern "C" void SeasonPlayerSearchMenu_StartLeave(void *arg0) {
     fn_1_17308(arg0);
-    M2C_FIELD(arg0, VObj55AE30 **, 0x2E5C)->vf10(0);
+    ((VObj55AE30 *)((SeasonPlayerSearchMenu *)arg0)->unk2E5C)->vf10(0);
 }
 
 #pragma cplusplus reset

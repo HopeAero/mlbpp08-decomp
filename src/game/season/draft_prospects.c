@@ -1,5 +1,7 @@
 /* InsertPanel, Draft and InsertHost. Code from 0x5E10F4 to 0x5E3664 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/season/draft_data.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -1027,12 +1029,12 @@ s32 Draft_CalcGroupSize(void *arg0, s32 arg1, f32 arg2) {
 
 /* Gives one of the 70 prospects of the draft and who took him. */
 u8 *Draft_GetProspect(u8 *arg0, s32 arg1) {
-    return arg0 + arg1 * 8 + 0xC;
+    return ((Draft *)arg0)->objC + arg1 * 8;
 }
 
 /* Tells which player was taken in a given pick. */
 u16 Draft_GetPick(u8 *arg0, s32 arg1) {
-    return ((u16 *)(arg0 + 0x23c))[arg1];
+    return ((Draft *)arg0)->unk23C[arg1];
 }
 
 /* Season draft pick: the prospect leaves the free-agent pool (team 0x20)
@@ -1048,38 +1050,38 @@ s32 Draft_CommitPick(u8 *arg0, u16 id, s32 team) {
         Roster_SetSlotLevel(Roster_GetSlot((void *)0x20, poolSlot), 2);
         Trade_SwapPlayers((s32)Roster_GetManager(), team, count, 0x20, poolSlot, 1);
         for (i = 0; i < 70; i++) {
-            if (id == *(u16 *)(arg0 + i * 8 + 0xc)) {
-                *(s32 *)(arg0 + i * 8 + 0x10) = team;
+            if (id == *(u16 *)((u8 *)&((Draft *)arg0)->vtable + i * 8 + OFFSET_OF(Draft, objC))) {
+                *(s32 *)((u8 *)&((Draft *)arg0)->vtable + i * 8 + OFFSET_OF(Draft, obj10)) = team;
             }
         }
     }
     if (team == (s32)Season_GetUserTeam()) {
-        ((u16 *)(arg0 + 0x2c4))[*(s32 *)(arg0 + 0x2c8)] = id;
-        *(s32 *)(arg0 + 0x2c8) += 1;
+        ((Draft *)arg0)->unk2C4[((Draft *)arg0)->unk2C8] = id;
+        ((Draft *)arg0)->unk2C8 += 1;
     }
-    ((u16 *)(arg0 + 0x23c))[*(s32 *)(arg0 + 0x2bc) * 32 + *(s32 *)(arg0 + 0x2c0)] = id;
-    return *(s32 *)(arg0 + 0x2c0) += 1;
+    ((Draft *)arg0)->unk23C[((Draft *)arg0)->unk2BC * 32 + ((Draft *)arg0)->unk2C0] = id;
+    return *(s32 *)&((Draft *)arg0)->unk2C0 += 1;
 }
 
 s32 Draft_GetPickInRound(u8 *arg0) {
-    return *(s32 *)(arg0 + 0x2C0);
+    return *(s32 *)&((Draft *)arg0)->unk2C0;
 }
 
 void Draft_ResetPickInRound(u8 *arg0) {
-    *(s32 *)(arg0 + 0x2C0) = 0;
+    ((Draft *)arg0)->unk2C0 = 0;
 }
 
 s32 Draft_NextRound(u8 *arg0) {
-    return *(s32 *)(arg0 + 0x2BC) += 1;
+    return *(s32 *)&((Draft *)arg0)->unk2BC += 1;
 }
 
 /* Tells which round of the draft is being played. */
 s32 Draft_GetRound(u8 *arg0) {
-    return *(s32 *)(arg0 + 0x2BC);
+    return *(s32 *)&((Draft *)arg0)->unk2BC;
 }
 
 void Draft_ResetRound(void *arg0) {
-    *(s32 *)((char *)arg0 + 0x2bc) = 0;
+    ((Draft *)arg0)->unk2BC = 0;
 }
 
 /* Empties the draft before a new class. */
@@ -1100,7 +1102,7 @@ void Draft_ClearBoard(void *arg0) {
 
 s32 Draft_HasNotStarted(void *arg0) {
     s32 result = 0;
-    if (*(s32 *)((char *)arg0 + 0x2c0) == 0 && *(s32 *)((char *)arg0 + 0x2bc) == 0) {
+    if (((Draft *)arg0)->unk2C0 == 0 && ((Draft *)arg0)->unk2BC == 0) {
         result = 1;
     }
     return result;
@@ -1109,7 +1111,7 @@ s32 Draft_HasNotStarted(void *arg0) {
 /* Tells if all the picks of the draft have been made. */
 s32 Draft_IsOver(void *arg0) {
     s32 result = 0;
-    if (*(u32 *)((char *)arg0 + 0x2c0) >= (u32)Season_CountTeams() && *(s32 *)((char *)arg0 + 0x2bc) >= 2) {
+    if (((u32)((Draft *)arg0)->unk2C0) >= (u32)Season_CountTeams() && ((Draft *)arg0)->unk2BC >= 2) {
         result = 1;
     }
     return result;
@@ -1117,7 +1119,7 @@ s32 Draft_IsOver(void *arg0) {
 
 /* Tells which player the user took in a round. */
 u16 Draft_GetUserPick(u8 *arg0, s32 arg1) {
-    return ((u16 *)(arg0 + 0x2c4))[arg1];
+    return ((Draft *)arg0)->unk2C4[arg1];
 }
 
 #pragma function_align 4
@@ -1170,9 +1172,13 @@ void *LevelTask_Init(LevelTask *self) {
     return self;
 }
 
+typedef struct IdListIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} IdListIter;
 void IdListIter_InitNull(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((IdListIter *)arg0)->unk0 = 0;
+    ((IdListIter *)arg0)->unk4 = 0;
 }
 
 void *LevelTask_Destroy(void *arg0, s32 arg1) {
@@ -1277,16 +1283,16 @@ void LevelTask_StepSum(u8 *arg0) {
     s32 tmp[3];
     ((LevelTask *)arg0)->unkF0 = 0;
     for (; ((LevelTask *)arg0)->unkF0 < 0x2C; ((LevelTask *)arg0)->unkF0 += 1) {
-        IdList_End(tmp, arg0 + 0x44);
-        if (IdListIter_Equal(arg0 + 0xE4, tmp)) {
+        IdList_End(tmp, arg0 + OFFSET_OF(LevelTask, obj44));
+        if (IdListIter_Equal(arg0 + OFFSET_OF(LevelTask, objE4), tmp)) {
             ((LevelTask *)arg0)->isBusy = 0;
             *(fn_1_1B812C_vec *)(arg0 + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_151F14);
             LevelTask_CalcAverage(arg0);
             fn_1_5FF624();
             return;
         }
-        ((LevelTask *)arg0)->unkEC += PlayerWorth_Calc((void *)(*(u16 *)IdListIter_Get(arg0 + 0xE4)), 0, 1);
-        IdListIter_Next(arg0 + 0xE4);
+        ((LevelTask *)arg0)->unkEC += PlayerWorth_Calc((void *)(*(u16 *)IdListIter_Get(arg0 + OFFSET_OF(LevelTask, objE4))), 0, 1);
+        IdListIter_Next(arg0 + OFFSET_OF(LevelTask, objE4));
     }
 }
 #pragma scheduling off
@@ -1299,12 +1305,13 @@ u32 LevelTask_CalcAverage(u8 *arg0) {
     if (IdList_IsEmpty(((LevelTask *)arg0)->obj44)) {
         return 0;
     }
-    return (u32)((LevelTask *)arg0)->unkEC / fn_1_873A4(arg0 + 0x44);
+    return (u32)((LevelTask *)arg0)->unkEC / fn_1_873A4((u8 *)&((LevelTask *)arg0)->vtable + OFFSET_OF(LevelTask, obj44));
 }
 #pragma scheduling reset
 
 typedef struct InsertPanel {
-    /* 0000 */ u8 pad0[0x44];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x40];
     /* 0044 */ u8 obj44[0x120];
     /* 0164 */ s32 unk164;
     /* 0168 */ s32 unk168;
@@ -1314,7 +1321,7 @@ typedef struct InsertPanel {
 #pragma scheduling on
 void *InsertPanel_Create(void *arg0, s32 arg1) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_151F98);
+    ((InsertPanel *)arg0)->vtable = ((u8 *)lbl_1_data_151F98);
     *(fn_1_1B812C_vec *)((u8 *)arg0 + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_151F40);
     IntList_Create(((InsertPanel *)arg0)->obj44);
     ((InsertPanel *)arg0)->unk164 = arg1;
@@ -1390,7 +1397,7 @@ void InsertPanel_LoadFiles(u8 *arg0, void **arg1) {
     void *item;
     while ((item = *arg1) != 0) {
         if (Scene_IsFileLoaded(Scene_GetManager(), item) == 0) {
-            ((void (*)(void *, void *))IntList_Add)(arg0 + 0x44, arg1);
+            ((void (*)(void *, void *))IntList_Add)(arg0 + OFFSET_OF(InsertPanel, obj44), arg1);
         }
         Scene_AddFile(Scene_GetManager(), (s32)*arg1);
         arg1++;
@@ -1400,7 +1407,7 @@ void InsertPanel_LoadFiles(u8 *arg0, void **arg1) {
 void InsertPanel_FreeFiles(u8 *arg0) {
     void *it[2];
     void *end[2];
-    for (IntList_Begin(it, (u32)(((InsertPanel *)arg0)->obj44)); IntList_End(end, arg0 + 0x44), IntListIter_NotEqual(it, end); IntListIter_Next((s32 *)it)) {
+    for (IntList_Begin(it, (u32)(((InsertPanel *)arg0)->obj44)); IntList_End(end, arg0 + OFFSET_OF(InsertPanel, obj44)), IntListIter_NotEqual(it, end); IntListIter_Next((s32 *)it)) {
         s32 *p = IntListIter_Get(it);
         fn_1_DA87C(Scene_GetManager(), *p);
     }
@@ -1484,7 +1491,8 @@ void InsertEntry_Init(void *arg0) {
 }
 
 typedef struct InsertHost {
-    /* 0000 */ u8 pad0[0x38];
+    /* 0000 */ void **vtable;
+    /* 0004 */ u8 pad4[0x34];
     /* 0038 */ s32 unk38;
     /* 003C */ s32 unk3C;
     /* 0040 */ u8 obj40[0x1C];
@@ -1493,7 +1501,7 @@ typedef struct InsertHost {
 void *InsertHost_Create(u8 *arg0, s32 arg1, s32 arg2) {
     UpdateTask_Create(arg0);
     ((InsertHost *)arg0)->unk38 = arg2;
-    *(void ***)arg0 = lbl_1_data_152034;
+    ((InsertHost *)arg0)->vtable = lbl_1_data_152034;
     ((InsertHost *)arg0)->unk3C = arg1;
     InsertList_Create(((InsertHost *)arg0)->obj40);
     *(s32 *)((u8 *)&((InsertHost *)arg0)->unk5C) = 0;
@@ -1503,7 +1511,7 @@ void *InsertHost_Create(u8 *arg0, s32 arg1, s32 arg2) {
 void *InsertList_Create(void *);
 void *InsertListNode_Create(void *);
 typedef struct InsertList {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0x4];
     /* 0008 */ void *unk8;
     /* 000C */ int unkC;
@@ -1511,21 +1519,21 @@ typedef struct InsertList {
     /* 0018 */ int unk18;
 } InsertList;
 void *InsertList_Create(void *arg0) {
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_152058);
+    ((InsertList *)arg0)->vtable = ((unsigned int *)lbl_1_data_152058);
     InsertListNode_Create(((InsertList *)arg0)->obj4);
     ((InsertList *)arg0)->unk18 = 0;
     return arg0;
 }
 
 typedef struct InsertListNode {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ void *unk4;
     /* 0008 */ void *unk8;
     /* 000C */ u8 objC[0x4];
 } InsertListNode;
 void *InsertListNode_Create(void *arg0) {
     InsertListNodeBase_Init(arg0);
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_152068);
+    ((InsertListNode *)arg0)->vtable = ((unsigned int *)lbl_1_data_152068);
     InsertEntry_Init(((InsertListNode *)arg0)->objC);
     ((InsertListNode *)arg0)->unk8 = arg0;
     ((InsertListNode *)arg0)->unk4 = arg0;
@@ -1550,7 +1558,7 @@ void InsertListNode_Free(void *arg0) { Memory_Delete(arg0); }
 
 void *InsertList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((unsigned int *)lbl_1_data_152058);
+        ((InsertList *)arg0)->vtable = ((unsigned int *)lbl_1_data_152058);
         InsertList_Clear(arg0);
         *(int *)((u8 *)&((InsertList *)arg0)->unk8) = 0;
         ((InsertList *)arg0)->unkC = 0;
@@ -1812,7 +1820,7 @@ void InsertList_PushBack(void *__restrict arg0, void *__restrict arg1) {
 
 void *InsertListNode_Init(void *, Unk5E30Entry);
 void InsertEntry_Copy(void *, void *);
-void *InsertListNode_Init(void *arg0, Unk5E30Entry arg1) { InsertListNodeBase_Init(arg0); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_152068); InsertEntry_Copy(((InsertListNode *)arg0)->objC, &arg1); ((InsertListNode *)arg0)->unk8 = arg0; ((InsertListNode *)arg0)->unk4 = arg0; return arg0; }
+void *InsertListNode_Init(void *arg0, Unk5E30Entry arg1) { InsertListNodeBase_Init(arg0); ((InsertListNode *)arg0)->vtable = (void *)((unsigned int *)lbl_1_data_152068); InsertEntry_Copy(((InsertListNode *)arg0)->objC, &arg1); ((InsertListNode *)arg0)->unk8 = arg0; ((InsertListNode *)arg0)->unk4 = arg0; return arg0; }
 
 #pragma scheduling off
 void InsertEntry_Copy(void *arg0, void *arg1) {
@@ -1887,7 +1895,7 @@ int InsertList_IsEmpty(void *p);
 void *InsertListIter_Next(void *);
 int InsertHost_GetTopKey(void *arg0) {
     int it;
-    if (InsertList_IsEmpty((char *)arg0 + 0x40)) {
+    if (InsertList_IsEmpty((u8 *)&((InsertHost *)arg0)->vtable + OFFSET_OF(InsertHost, obj40))) {
         return 0x24;
     }
     InsertList_Last(&it, ((Unk5E2F60 *)arg0)->unk40);
@@ -1903,7 +1911,7 @@ int InsertList_IsEmpty(void *p) {
 
 void *InsertHost_GetTop(void *arg0) {
     int it;
-    if (InsertList_IsEmpty((char *)arg0 + 0x40)) {
+    if (InsertList_IsEmpty((u8 *)&((InsertHost *)arg0)->vtable + OFFSET_OF(InsertHost, obj40))) {
         return NULL;
     }
     InsertList_Last(&it, ((Unk5E2F60 *)arg0)->unk40);
@@ -1956,7 +1964,7 @@ extern "C" void *InsertListIter_Next(void *arg0) {
 int InsertListNode_GetPrev(int* arg0) { return arg0[1]; }
 
 s32 InsertListNode_GetNext(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((s32)((InsertListNode *)arg0)->unk8);
 }
 
 void *InsertListNode_GetData(void *arg0) {

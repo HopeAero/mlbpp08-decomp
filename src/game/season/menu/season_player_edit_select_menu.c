@@ -1,5 +1,11 @@
 /* SeasonPlayerEditSelectMenu, SeasonPlayerEdit and Menu. Code from 0x54B5C8 to 0x54C4FC of ovl_main. */
 #include "common.h"
+#include "game/season/menu/season_player_edit_data.h"
+#include "game/season/menu/q542_a8_c_data.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
+#include "game/season/menu/l543_c28_data.h"
+#include "game/season/menu/l542_ca4_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/menu/types.h"
@@ -26,7 +32,8 @@
 
 /* Season Player Edit Select Menu: 0x2CE0 bytes. */
 typedef struct SeasonPlayerEditSelectMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ u32 *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ u16 unk2BA4;
     /* 2BA6 */ u8 pad2BA6[0x2];
@@ -37,7 +44,8 @@ typedef struct SeasonPlayerEditSelectMenu {
     /* 2C0C */ void *tabbedScrollList;
     /* 2C10 */ void *tabPanel;
     /* 2C14 */ void *unk2C14;
-    /* 2C18 */ u8 pad2C18[0xB0];
+    /* 2C18 */ u8 pad2C18[0xAC];
+    /* 2CC4 */ void *unk2CC4[1];
     /* 2CC8 */ void *unk2CC8;
     /* 2CCC */ s32 unk2CCC;
     /* 2CD0 */ s32 unk2CD0;
@@ -71,36 +79,36 @@ static inline void *L542CA4_Deref(L542CA4_Iter *it) {
     u32 n = it->idx >> 6;
     char *node = (char *)it->list + 0x10;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return *(void **)(node + off * 4 + 0xc);
+    return *(void **)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 static inline void *L542CA4_Back(void *self) {
     L542CA4_Iter it;
     L542CA4_Iter *p;
-    u32 size = *(u32 *)((char *)self + 0xDC + 4);
+    u32 size = ((L542CA4 *)self)->unkE0;
     if (size == 0) {
         it.idx = size;
-        it.list = (char *)self + 0xDC;
+        it.list = ((L542CA4 *)self)->objDC;
         p = &it;
     } else {
         it.idx = size - 1;
-        it.list = (char *)self + 0xDC;
+        it.list = ((L542CA4 *)self)->objDC;
         p = &it;
     }
     return L542CA4_Deref(p);
 }
 static inline int L542CA4_Empty(void *self) {
-    return M2C_FIELD(self, s32 *, 0xE0) == 0;
+    return ((s32)((L542CA4 *)self)->unkE0) == 0;
 }
 static inline void *L542CA4_Get(void *self) {
     void *obj;
-    if (M2C_FIELD(self, u8 *, 0x43C) != 0) {
+    if (((L542CA4 *)self)->unk43C != 0) {
         return SurfBuilder_Create(0x40);
     }
     if (L542CA4_Empty(self)) {
         obj = SurfBuilder_Create(0x40);
-        M2C_FIELD(self, u8 *, 0x43D) = 1;
+        ((L542CA4 *)self)->unk43D = 1;
         return obj;
     }
     return L542CA4_Back(self);
@@ -111,21 +119,21 @@ static inline void *L543C28_Deref(L542CA4_Iter *it) {
     char *node = (char *)it->list + 0x10;
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return *(void **)(node + off * 4 + 0xc);
+    return *(void **)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 static inline void *L543C28_Back(void *self) {
     L542CA4_Iter *p;
     L542CA4_Iter it;
-    u32 size = *(u32 *)((char *)self + 0xDC + 4);
+    u32 size = ((L543C28 *)self)->unkE0;
     if (size == 0) {
         it.idx = size;
-        it.list = (char *)self + 0xDC;
+        it.list = ((L543C28 *)self)->objDC;
         p = &it;
     } else {
         it.idx = size - 1;
-        it.list = (char *)self + 0xDC;
+        it.list = ((L543C28 *)self)->objDC;
         p = &it;
     }
     return L543C28_Deref(p);
@@ -138,22 +146,22 @@ static inline void *L543C28_Get(void *self) {
     L542CA4_Iter it;
     L542CA4_Iter *p;
     u32 size;
-    if (M2C_FIELD(self, u8 *, 0x43C) != 0) {
+    if (((L543C28 *)self)->unk43C != 0) {
         return SurfBuilder_Create(0x40);
     }
     if (L542CA4_Empty(self)) {
         obj = SurfBuilder_Create(0x40);
-        M2C_FIELD(self, u8 *, 0x43D) = 1;
+        ((L543C28 *)self)->unk43D = 1;
         return obj;
     }
-    size = *(u32 *)((char *)self + 0xDC + 4);
+    size = ((L543C28 *)self)->unkE0;
     if (size == 0) {
         it.idx = size;
-        it.list = (char *)self + 0xDC;
+        it.list = ((L543C28 *)self)->objDC;
         p = &it;
     } else {
         it.idx = size - 1;
-        it.list = (char *)self + 0xDC;
+        it.list = ((L543C28 *)self)->objDC;
         p = &it;
     }
     return L543C28_Deref(p);
@@ -241,13 +249,13 @@ static inline int Q543E2C_EqVal(const Q542A8C_It *a, u8 *cont, u32 idx) {
     return a->cont == cont && a->idx == idx;
 }
 static inline Q542A8C_It *Q542A8C_Last(u8 *self, Q542A8C_It *tmp) {
-    u32 n = *(u32 *)(self + 0xe0);
+    u32 n = ((Q542A8C *)self)->unkE0;
     if (n == 0) {
         tmp->idx = n;
-        tmp->cont = self + 0xdc;
+        tmp->cont = ((Q542A8C *)self)->objDC;
     } else {
         tmp->idx = n - 1;
-        tmp->cont = self + 0xdc;
+        tmp->cont = ((Q542A8C *)self)->objDC;
     }
     return tmp;
 }
@@ -255,26 +263,26 @@ static inline Q542A8C_It *Q542A8C_Last(u8 *self, Q542A8C_It *tmp) {
 static inline void *L542CA4_Back_542A8C(void *self) {
     L542CA4_Iter it;
     L542CA4_Iter *p;
-    u32 size = *(u32 *)((char *)self + 0xDC + 4);
+    u32 size = ((L542CA4 *)self)->unkE0;
     if (size == 0) {
         it.idx = size;
-        it.list = (char *)self + 0xDC;
+        it.list = ((L542CA4 *)self)->objDC;
         p = &it;
     } else {
         it.idx = size - 1;
-        it.list = (char *)self + 0xDC;
+        it.list = ((L542CA4 *)self)->objDC;
         p = &it;
     }
     return L542CA4_Deref(p);
 }
 static inline void *L542CA4_Get_542A8C(void *self) {
     void *obj;
-    if (M2C_FIELD(self, u8 *, 0x43C) != 0) {
+    if (((L542CA4 *)self)->unk43C != 0) {
         return SurfBuilder_Create(0x40);
     }
     if (L542CA4_Empty(self)) {
         obj = SurfBuilder_Create(0x40);
-        M2C_FIELD(self, u8 *, 0x43D) = 1;
+        ((L542CA4 *)self)->unk43D = 1;
         return obj;
     }
     return L542CA4_Back_542A8C(self);
@@ -469,7 +477,7 @@ void *SeasonPlayerEditSelectMenu_New(void *arg0) {
 /* Prepares the roster and restores the last player picked for editing. */
 u8 *SeasonPlayerEditSelectMenu_Create(u8 *arg0) {
     SeasonScreen_Create(arg0);
-    *(u32 **)arg0 = ((u32 *)lbl_1_data_146720);
+    ((SeasonPlayerEditSelectMenu *)arg0)->vtable = ((u32 *)lbl_1_data_146720);
     ((SeasonPlayerEditSelectMenu *)arg0)->unk2BA8 = 0;
     *(u32 *)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->unk2C04) = 0;
     *(u32 *)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->unk2C08) = 0;
@@ -489,7 +497,7 @@ u8 *SeasonPlayerEditSelectMenu_Create(u8 *arg0) {
 
 /* Finds the player picked for editing. */
 u16 SeasonPlayerEdit_GetSelectedPlayer(u8 *arg0) {
-    return *(u16 *)(arg0 + 0x24);
+    return *(u16 *)&((SeasonPlayerEdit *)arg0)->unk24;
 }
 
 /* Cleans up the player selection screen when it closes. */
@@ -503,21 +511,21 @@ extern "C" void SeasonPlayerEditSelectMenu_Release(u8 *arg0) {
     s32 i;
     fn_1_E4D1C(arg0);
     for (i = 0; i < 44; i++) {
-        if (*(VObjDel44E4D4 **)(arg0 + i * 4 + 0x2C14) != 0) {
-            delete *(VObjDel44E4D4 **)(arg0 + i * 4 + 0x2C14);
-            *(VObjDel44E4D4 **)(arg0 + i * 4 + 0x2C14) = 0;
+        if (*(VObjDel44E4D4 * *)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonPlayerEditSelectMenu, unk2C14)) != 0) {
+            delete *(VObjDel44E4D4 **)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonPlayerEditSelectMenu, unk2C14));
+            *(VObjDel44E4D4 * *)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonPlayerEditSelectMenu, unk2C14)) = 0;
         }
     }
     for (i = 0; i < 2; i++) {
-        if (*(VObjDel44E4D4 **)(arg0 + i * 4 + 0x2CCC) != 0) {
-            delete *(VObjDel44E4D4 **)(arg0 + i * 4 + 0x2CCC);
-            *(VObjDel44E4D4 **)(arg0 + i * 4 + 0x2CCC) = 0;
+        if (*(VObjDel44E4D4 * *)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonPlayerEditSelectMenu, unk2CCC)) != 0) {
+            delete *(VObjDel44E4D4 **)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonPlayerEditSelectMenu, unk2CCC));
+            *(VObjDel44E4D4 * *)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonPlayerEditSelectMenu, unk2CCC)) = 0;
         }
     }
     for (i = 0; i < 2; i++) {
-        if (*(VObjDel44E4D4 **)(arg0 + i * 4 + 0x2CC4) != 0) {
-            delete *(VObjDel44E4D4 **)(arg0 + i * 4 + 0x2CC4);
-            *(VObjDel44E4D4 **)(arg0 + i * 4 + 0x2CC4) = 0;
+        if (*(VObjDel44E4D4 * *)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonPlayerEditSelectMenu, unk2CC4)) != 0) {
+            delete *(VObjDel44E4D4 **)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonPlayerEditSelectMenu, unk2CC4));
+            *(VObjDel44E4D4 * *)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->vtable + i * 4 + OFFSET_OF(SeasonPlayerEditSelectMenu, unk2CC4)) = 0;
         }
     }
     if (((VObjDel44E4D4 *)((SeasonPlayerEditSelectMenu *)arg0)->tabPanel) != 0) {
@@ -756,7 +764,7 @@ extern "C" void SeasonPlayerEditSelectMenu_HandleRosterInput(void *arg0) {
 
 /* Remembers which player was chosen for editing. */
 void SeasonPlayerEdit_SetSelectedPlayer(u8 *arg0, s16 arg1) {
-    *(s16 *)(arg0 + 0x24) = arg1;
+    ((SeasonPlayerEdit *)arg0)->unk24 = arg1;
 }
 
 /* Checks whether a menu button is unavailable. */
@@ -795,7 +803,7 @@ extern "C" void SeasonPlayerEditSelectMenu_RefreshRoster(void *self) {
         a = ((SeasonPlayerEditSelectMenu *)arg0)->unk2C08;
         b = ((SeasonPlayerEditSelectMenu *)arg0)->unk2C04;
     }
-    p = (u16 *)(arg0 + b * 2);
+    p = (u16 *)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->vtable + b * 2);
     q = (void **)arg0;
     for (i = 0; i < a; i++) {
         ((VObj54BD74A *)q[0x2c14 / 4])->vf48(PlayerTable_GetById(*(u16 *)((u8 *)p + 0x2bac)));
@@ -808,7 +816,7 @@ extern "C" void SeasonPlayerEditSelectMenu_RefreshRoster(void *self) {
     }
     ScrollList_SetCount(((u8 *)((SeasonPlayerEditSelectMenu *)arg0)->tabbedScrollList), a, 4);
     if (((VObj54BD74B *)((SeasonPlayerEditSelectMenu *)arg0)->tabbedScrollList)->vf38() != 0) {
-        ((SeasonPlayerEditSelectMenu *)arg0)->unk2BA4 = *(u16 *)(arg0 + (b + (s32)ScrollListBase_GetIndex(((SeasonPlayerEditSelectMenu *)arg0)->tabbedScrollList)) * 2 + 0x2bac);
+        ((SeasonPlayerEditSelectMenu *)arg0)->unk2BA4 = *(u16 *)(((SeasonPlayerEditSelectMenu *)arg0)->obj2BAC + (b + (s32)ScrollListBase_GetIndex(((SeasonPlayerEditSelectMenu *)arg0)->tabbedScrollList)) * 2);
     }
 }
 #pragma cplusplus reset

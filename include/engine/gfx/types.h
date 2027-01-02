@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "engine/types.h"
+#include "engine/math/vec4f.h"
 
 #pragma cplusplus on
 
@@ -110,8 +111,6 @@ typedef struct TextureScroll {
     /* 30 */ f32 speedU;         /* pixels per frame */
     /* 34 */ f32 speedV;
 } TextureScroll;
-
-typedef struct Vec4f { f32 x, y, z, w; } Vec4f;
 
 /* One polygon of a PolygonList. */
 typedef struct Polygon {

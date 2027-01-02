@@ -22,6 +22,7 @@
 #include "engine/system/engine.h"
 #include "engine/system/model_textures.h"
 #include "engine/system/task.h"
+#include "engine/scene/types.h"
 
 #pragma cplusplus on
 struct VObj08 {
@@ -34,10 +35,10 @@ extern void Node3D_SetChanged(void *, s32);
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 #pragma cplusplus on
 static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
+    step = ((Node3D *)part)->position.y + step;
+    ((Node3D *)part)->position.y = step;
     if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
+        ((Node3D *)part)->position.y = limit;
         Node3D_SetChanged(part, 1);
     }
 }
@@ -248,10 +249,10 @@ s32 fn_1_6FFD28(s32 arg0, s32 arg1) {
 typedef struct LensFlare {
     /* 0000 */ u8 pad0[0x8];
     /* 0008 */ void *unk8;
-    /* 000C */ u8 objC[0x24];
-    /* 0030 */ u8 obj30[0x110];
-    /* 0140 */ u8 obj140[0x20];
-    /* 0160 */ u8 obj160[0x4];
+    /* 000C */ u8 pieceMesh1[0x24];
+    /* 0030 */ u8 modelNode1[0x110];
+    /* 0140 */ u8 pieceMesh2[0x20];
+    /* 0160 */ u8 modelNode2[0x4];
 } LensFlare;
 #pragma cplusplus on
 /* Removes the rings of light the floodlights leave on the camera. */
@@ -264,10 +265,10 @@ extern "C" void *LensFlare_Destroy(void *arg0, s32 arg1) {
             }
             ((LensFlare *)arg0)->unk8 = 0;
         }
-        ModelNode_Destroy(((LensFlare *)arg0)->obj160, -1);
-        PieceMesh_Destroy(((LensFlare *)arg0)->obj140, -1);
-        ModelNode_Destroy(((LensFlare *)arg0)->obj30, -1);
-        PieceMesh_Destroy(((LensFlare *)arg0)->objC, -1);
+        ModelNode_Destroy(((LensFlare *)arg0)->modelNode2, -1);
+        PieceMesh_Destroy(((LensFlare *)arg0)->pieceMesh2, -1);
+        ModelNode_Destroy(((LensFlare *)arg0)->modelNode1, -1);
+        PieceMesh_Destroy(((LensFlare *)arg0)->pieceMesh1, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }

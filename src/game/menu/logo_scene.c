@@ -1,5 +1,7 @@
 /* LogoScene and BootScene. Code from 0x714A14 to 0x715030 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -21,13 +23,11 @@
 #include "engine/gfx/camera.h"
 #include "game/menu/name_keyboard.h"
 
-/* Logo Scene: 0x68 bytes. */
+/* 0x68 bytes */
 typedef struct LogoScene {
-    u8 pad0[0x48];
-    /* 48 */ void *unk48;
-    /* 4C */ void *camera;
+    /* 00 */ ScreenBase base;
     /* 50 */ void *unk50;
-    /* 0054 */ u8 obj54[0xC];
+    /* 54 */ u8 stepState[12];
     /* 60 */ s32 unk60;
     /* 64 */ s32 unk64;
 } LogoScene;
@@ -80,12 +80,12 @@ void *LogoScene_Create(void *arg0) {
     u8 *p = arg0;
     ScreenBase_Create(p);
     *(void **)p = ((u8 *)lbl_1_data_1679E0);
-    *(s32 *)((u8 *)&((LogoScene *)p)->unk48) = 0;
+    *(s32 *)((u8 *)&*(void * *)((u8 *)((LogoScene *)p) + OFFSET_OF(LogoScene, base.unk48))) = 0;
     *(s32 *)((u8 *)&((LogoScene *)p)->unk50) = 0;
-    StepState_Create(((LogoScene *)p)->obj54);
+    StepState_Create(((LogoScene *)p)->stepState);
     ((LogoScene *)p)->unk60 = 0;
     ((LogoScene *)p)->unk64 = 0;
-    StepState_Set(p + 0x54, 0);
+    StepState_Set(p + OFFSET_OF(LogoScene, stepState), 0);
     return p;
 }
 
@@ -101,21 +101,21 @@ extern "C" void *LogoScene_Destroy(void *arg0, s32 arg1) {
             }
             ((LogoScene *)arg0)->unk50 = 0;
         }
-        VDelObj75CB *b = ((VDelObj75CB *)((LogoScene *)arg0)->camera);
+        VDelObj75CB *b = ((VDelObj75CB *)*(void * *)((u8 *)((LogoScene *)arg0) + OFFSET_OF(LogoScene, base.unk4C)));
         if (b != 0) {
             if (b != 0) {
                 b->vf08(1);
             }
-            ((LogoScene *)arg0)->camera = 0;
+            *(void * *)((u8 *)((LogoScene *)arg0) + OFFSET_OF(LogoScene, base.unk4C)) = 0;
         }
-        VDelObj75CB *c = ((VDelObj75CB *)((LogoScene *)arg0)->unk48);
+        VDelObj75CB *c = ((VDelObj75CB *)*(void * *)((u8 *)((LogoScene *)arg0) + OFFSET_OF(LogoScene, base.unk48)));
         if (c != 0) {
             if (c != 0) {
                 c->vf08(1);
             }
-            ((LogoScene *)arg0)->unk48 = 0;
+            *(void * *)((u8 *)((LogoScene *)arg0) + OFFSET_OF(LogoScene, base.unk48)) = 0;
         }
-        StepState_Destroy(((LogoScene *)arg0)->obj54, -1);
+        StepState_Destroy(((LogoScene *)arg0)->stepState, -1);
         ScreenBase_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -154,18 +154,18 @@ void LogoScene_Build(u8 *arg0) {
     if (p != 0) {
         p = ((void *(*)(void *))Scene_Init)(p);
     }
-    self->unk48 = p;
-    Screen_AttachNode(self->unk48, Engine_GetRootNode());
+    *(void * *)((u8 *)self + OFFSET_OF(LogoScene, base.unk48)) = p;
+    Screen_AttachNode(*(void * *)((u8 *)self + OFFSET_OF(LogoScene, base.unk48)), Engine_GetRootNode());
     p = Memory_New(0x2C0);
     if (p != 0) {
         p = ((void *(*)(void *))Camera_Create)(p);
     }
-    self->camera = p;
-    Screen_AttachNode(self->camera, self->unk48);
-    Camera_SetClearsColor(self->camera, 1);
+    *(void * *)((u8 *)self + OFFSET_OF(LogoScene, base.unk4C)) = p;
+    Screen_AttachNode(*(void * *)((u8 *)self + OFFSET_OF(LogoScene, base.unk4C)), *(void * *)((u8 *)self + OFFSET_OF(LogoScene, base.unk48)));
+    Camera_SetClearsColor(*(void * *)((u8 *)self + OFFSET_OF(LogoScene, base.unk4C)), 1);
     Math_SetFourOnes(v);
     Color_SetFromInts(v, 0xF8, 0xF8, 0xF8, 0x80);
-    Camera_SetClearColor(self->camera, v);
+    Camera_SetClearColor(*(void * *)((u8 *)self + OFFSET_OF(LogoScene, base.unk4C)), v);
     LogoScene_BuildPicture((u8 *)self);
     Fade_SetColor(0, 0, 0);
     Fade_StartTo(1.0f);
@@ -182,20 +182,20 @@ int LogoScene_IsFadeInDone(u8 *arg0);
 s32 LogoScene_WaitLogo(u8 *arg0, u32 arg1);
 int LogoScene_IsFadeOutDone(u8 *arg0);
 void LogoScene_Update(u8 *arg0) {
-    switch (fn_1_8B374(((LogoScene *)arg0)->obj54)) {
+    switch (fn_1_8B374(((LogoScene *)arg0)->stepState)) {
     case 0:
         if (LogoScene_ShowLogo(arg0, ((LogoScene *)arg0)->unk60)) {
-            StepState_Set(arg0 + 0x54, 1);
+            StepState_Set(arg0 + OFFSET_OF(LogoScene, stepState), 1);
         }
         break;
     case 1:
         if (LogoScene_IsFadeInDone(arg0)) {
-            StepState_Set(arg0 + 0x54, 2);
+            StepState_Set(arg0 + OFFSET_OF(LogoScene, stepState), 2);
         }
         break;
     case 2:
         if (LogoScene_WaitLogo(arg0, ((const u8 *)lbl_1_rodata_46490)[((LogoScene *)arg0)->unk60])) {
-            StepState_Set(arg0 + 0x54, 3);
+            StepState_Set(arg0 + OFFSET_OF(LogoScene, stepState), 3);
         }
         break;
     case 3:
@@ -207,9 +207,9 @@ void LogoScene_Update(u8 *arg0) {
                 }
             }
             if (++((LogoScene *)arg0)->unk60 == 4) {
-                StepState_Set(arg0 + 0x54, 4);
+                StepState_Set(arg0 + OFFSET_OF(LogoScene, stepState), 4);
             } else {
-                StepState_Set(arg0 + 0x54, 0);
+                StepState_Set(arg0 + OFFSET_OF(LogoScene, stepState), 0);
             }
         }
         break;
@@ -235,7 +235,7 @@ void LogoScene_BuildPicture(u8 *arg0) {
         p = Picture_Create();
     }
     self->unk50 = p;
-    Screen_AttachNode(p, self->unk48);
+    Screen_AttachNode(p, *(void * *)((u8 *)self + OFFSET_OF(LogoScene, base.unk48)));
 }
 
 s32 LogoScene_ShowLogo(u8 *arg0, s32 arg1) {

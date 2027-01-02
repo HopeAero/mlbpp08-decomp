@@ -1,5 +1,6 @@
 /* SuccessAbilityList. Code from 0x201C1C to 0x201F30 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/2d/pane.h"
 #include "game/success/success_ability_learn.h"
 #include "game/success/success_ability_list.h"
@@ -138,8 +139,8 @@ const s16 sPos18968_18A88[23][2] = {
 void SuccessAbilityList_AddFieldingPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg3 != 0) {
         SuccessAbilityList_PlacePlate(arg0, arg1, arg2, arg3, sPos18968_18A88[arg4][0], sPos18968_18A88[arg4][1]);
-        arg0[arg4 * 2 + 0x1E8] = arg2;
-        arg0[arg4 * 2 + 0x1E9] = arg3;
+        arg0[arg4 * 2 + OFFSET_OF(SuccessAbilityList, obj1E8)] = arg2;
+        arg0[arg4 * 2 + OFFSET_OF(SuccessAbilityList, obj1E8[1])] = arg3;
     } else {
         SuccessAbilityList_DrawFramePicture(arg0, 1, 4, sPos18968_18A88[arg4][0], sPos18968_18A88[arg4][1]);
         ((SuccessAbilityList *)arg0)->unk239++;
@@ -152,19 +153,19 @@ s32 SuccessAbilityList_MoveOnFielding(u8 *p, s32 dir) {
     SuccessAbilityList *self = (SuccessAbilityList *)p;
     switch (dir) {
     case 1:
-        self->unk3C++;
-        if ((s8)self->unk3C >= 0x17) {
-            self->unk3C = 0;
+        (*(u8 *)&self->window.unk3C)++;
+        if ((s8)self->window.unk3C >= 0x17) {
+            self->window.unk3C = 0;
         }
         break;
     case 2:
-        self->unk3C--;
-        if ((s8)self->unk3C < 0) {
-            self->unk3C = 0x16;
+        (*(u8 *)&self->window.unk3C)--;
+        if ((s8)self->window.unk3C < 0) {
+            self->window.unk3C = 0x16;
         }
         break;
     case 3:
-        switch ((s8)self->unk3C) {
+        switch ((s8)self->window.unk3C) {
         case 0:
         case 1:
         case 2:
@@ -174,47 +175,47 @@ s32 SuccessAbilityList_MoveOnFielding(u8 *p, s32 dir) {
         case 5:
         case 6:
         case 7:
-            self->unk3C -= 4;
+            *(u8 *)&self->window.unk3C -= 4;
             break;
         case 8:
-            self->unk3C = 4;
+            self->window.unk3C = 4;
             break;
         case 9:
-            self->unk3C = 5;
+            self->window.unk3C = 5;
             break;
         case 10:
-            self->unk3C = 5;
+            self->window.unk3C = 5;
             break;
         case 11:
-            self->unk3C = 6;
+            self->window.unk3C = 6;
             break;
         case 12:
-            self->unk3C = 7;
+            self->window.unk3C = 7;
             break;
         default:
-            self->unk3C -= 5;
+            *(u8 *)&self->window.unk3C -= 5;
             break;
         }
         break;
     case 4:
-        switch ((s8)self->unk3C) {
+        switch ((s8)self->window.unk3C) {
         case 0:
         case 1:
         case 2:
         case 3:
-            self->unk3C += 4;
+            *(u8 *)&self->window.unk3C += 4;
             break;
         case 4:
-            self->unk3C = 8;
+            self->window.unk3C = 8;
             break;
         case 5:
-            self->unk3C = 9;
+            self->window.unk3C = 9;
             break;
         case 6:
-            self->unk3C = 0xB;
+            self->window.unk3C = 0xB;
             break;
         case 7:
-            self->unk3C = 0xC;
+            self->window.unk3C = 0xC;
             break;
         case 0x12:
         case 0x13:
@@ -223,7 +224,7 @@ s32 SuccessAbilityList_MoveOnFielding(u8 *p, s32 dir) {
         case 0x16:
             return 0;
         default:
-            self->unk3C += 5;
+            *(u8 *)&self->window.unk3C += 5;
             break;
         }
         break;
@@ -235,9 +236,9 @@ s32 SuccessAbilityList_MoveOnFielding(u8 *p, s32 dir) {
 void SuccessAbilityList_PlaceFieldingCursor(u8 *arg0) {
     SuccessAbilityList *self = (SuccessAbilityList *)arg0;
     s8 i;
-    CursorFrame_SetSize(self->unk1E0, (f32)((s8)self->unk3C < 8 ? 122 : 98), 28.0f);
-    i = self->unk3C;
-    Pane_SetPosXY(*(void **)((u8 *)self + 0x1E0), (f32)sPos18968_18A88[i][0], (f32)sPos18968_18A88[i][1]);
+    CursorFrame_SetSize(self->unk1E0, (f32)((s8)self->window.unk3C < 8 ? 122 : 98), 28.0f);
+    i = self->window.unk3C;
+    Pane_SetPosXY(self->unk1E0, (f32)sPos18968_18A88[i][0], (f32)sPos18968_18A88[i][1]);
     SuccessAbilityList_PickDescription((u8 *)self);
 }
 

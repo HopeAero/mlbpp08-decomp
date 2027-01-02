@@ -1,5 +1,9 @@
 /* SuccessShop, SuccessStart and SuccessItem. Code from 0x21FB4C to 0x223404 of ovl_main. */
 #include "common.h"
+#include "game/success/success_data.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_start_data.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
@@ -546,24 +550,24 @@ extern "C" u32 SuccessShop_Slide(void *arg0, int arg1) {
 s32 SuccessShop_FadeBackground(void *p) {
     u8 *arg0 = (u8 *)p;
     s16 v;
-    switch (*(s8 *)(arg0 + 0xEA)) {
+    switch (*(s8 *)(arg0 + OFFSET_OF(SuccessShop, unkEA))) {
     case 0:
         return 0;
     case 1: {
         f32 f = 0.6f;
-        v = SuccessWindow_FadeShade(0, *(void **)(arg0 + 0xE4), 0x33, *(s16 *)(arg0 + 0xE8), f);
-        *(s16 *)(arg0 + 0xE8) = v;
+        v = SuccessWindow_FadeShade(0, *(void **)(arg0 + OFFSET_OF(SuccessShop, unkE4)), 0x33, *(s16 *)(arg0 + OFFSET_OF(SuccessShop, unkE8)), f);
+        *(s16 *)(arg0 + OFFSET_OF(SuccessShop, unkE8)) = v;
         if (v >= 0xFF) {
-            *(s8 *)(arg0 + 0xEA) = 0;
+            *(s8 *)(arg0 + OFFSET_OF(SuccessShop, unkEA)) = 0;
         }
         break;
     }
     case 2: {
         f32 f = 0.6f;
-        v = SuccessWindow_FadeShade(1, *(void **)(arg0 + 0xE4), 0x33, *(s16 *)(arg0 + 0xE8), f);
-        *(s16 *)(arg0 + 0xE8) = v;
+        v = SuccessWindow_FadeShade(1, *(void **)(arg0 + OFFSET_OF(SuccessShop, unkE4)), 0x33, *(s16 *)(arg0 + OFFSET_OF(SuccessShop, unkE8)), f);
+        *(s16 *)(arg0 + OFFSET_OF(SuccessShop, unkE8)) = v;
         if (v == 0) {
-            *(s8 *)(arg0 + 0xEA) = 0;
+            *(s8 *)(arg0 + OFFSET_OF(SuccessShop, unkEA)) = 0;
         }
         break;
     }
@@ -666,22 +670,22 @@ extern u32 lbl_1_data_5B120[];
 extern u32 lbl_1_data_5B154[];
 /* Draws one picture of its own set on a layer of the shop. */
 void SuccessShop_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    u16 *flags = (u16 *)(arg0 + 0xB4);
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x74 + arg1 * 4)), FILE_ScsShop, lbl_1_data_5B120[arg2], arg3, arg4);
+    u16 *flags = (u16 *)(arg0 + OFFSET_OF(SuccessShop, unkB4));
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + OFFSET_OF(SuccessShop, unk74) + arg1 * 4)), FILE_ScsShop, lbl_1_data_5B120[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
 /* Draws a digit or small sign on a layer of the shop. */
 void SuccessShop_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    u16 *flags = (u16 *)(arg0 + 0xB4);
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x74 + arg1 * 4)), FILE_ScsShop, lbl_1_data_5B178[arg2], arg3, arg4);
+    u16 *flags = (u16 *)(arg0 + OFFSET_OF(SuccessShop, unkB4));
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + OFFSET_OF(SuccessShop, unk74) + arg1 * 4)), FILE_ScsShop, lbl_1_data_5B178[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
 /* Draws one picture of the common set on a layer of the shop. */
 void SuccessShop_DrawFramePicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    u16 *flags = (u16 *)(arg0 + 0xB4);
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x74 + arg1 * 4)), FILE_ScsDispBase1, lbl_1_data_5B154[arg2], arg3, arg4);
+    u16 *flags = (u16 *)(arg0 + OFFSET_OF(SuccessShop, unkB4));
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + OFFSET_OF(SuccessShop, unk74) + arg1 * 4)), FILE_ScsDispBase1, lbl_1_data_5B154[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
@@ -690,12 +694,12 @@ extern s16 lbl_1_data_5B268[][2];
 #pragma dont_inline on
 /* Draws the buttons buy, sell, undo and done. */
 extern "C" void SuccessShop_DrawButtons(u8 *arg0) {
-    S1FC120Obj *obj = *(S1FC120Obj **)(arg0 + 0x8C);
+    S1FC120Obj *obj = *(S1FC120Obj **)(arg0 + OFFSET_OF(SuccessShop, surfBuilder8C));
     s32 base;
     s16 x;
     if (obj != 0) {
         delete obj;
-        *(S1FC120Obj **)(arg0 + 0x8C) = 0;
+        *(S1FC120Obj **)(arg0 + OFFSET_OF(SuccessShop, surfBuilder8C)) = 0;
     }
     ((SuccessShop *)arg0)->surfBuilder8C = (s32)SurfBuilder_Create(0x40);
     if (((SuccessShop *)arg0)->unk6C == 0) {
@@ -714,7 +718,7 @@ extern "C" void SuccessShop_DrawButtons(u8 *arg0) {
     SuccessShop_DrawPicture(arg0, 6, 6, 0, 0);
     SuccessShop_DrawPicture(arg0, 6, 7, 0, 0);
     Picture_SetData((void *)(((SuccessShop *)arg0)->unkAC), (void *)((s32)SurfBuilder_Build((void *)(((SuccessShop *)arg0)->surfBuilder8C), 1)));
-    (*(V21DA9C **)(arg0 + 0xAC))->vf10(1);
+    (*(V21DA9C **)(arg0 + OFFSET_OF(SuccessShop, unkAC)))->vf10(1);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -795,7 +799,7 @@ extern "C" void SuccessShop_DrawDescription(void *arg0) {
             if (v != 0 && r->kind[i] == 8) {
                 k = SuccessParam_GetTopSpeed(lbl_1_bss_E854, lbl_1_bss_BA58);
                 k += (f32)SuccessItem_GetEquippedBonus(lbl_1_bss_E850, 8);
-                if (id == lbl_1_bss_BA58[0x2A54] || id == lbl_1_bss_BA58[0x2A56] || id == lbl_1_bss_BA58[0x2A58]) {
+                if (id == lbl_1_bss_BA58[OFFSET_OF(SuccessState, bat)] || id == lbl_1_bss_BA58[OFFSET_OF(SuccessState, glove)] || id == lbl_1_bss_BA58[OFFSET_OF(SuccessState, spikes)]) {
                     k -= v;
                 }
                 n = k + v;
@@ -821,7 +825,7 @@ extern "C" void SuccessShop_DrawDescription(void *arg0) {
 /* Writes a text in the box below. */
 extern "C" void SuccessShop_ShowHelp(u8 *arg0, s32 arg1) {
     SuccessWindow_ShowText(((SuccessShop *)arg0)->unkE0, (void *)arg1, 0x23, 0x167);
-    (*(V21DA9C **)(arg0 + 0xB0))->vf10(0);
+    (*(V21DA9C **)(arg0 + OFFSET_OF(SuccessShop, unkB0)))->vf10(0);
 }
 
 #pragma use_lmw_stmw on
@@ -1184,7 +1188,7 @@ extern "C" void SuccessShop_DrawMoney(SuccessShop *self, s32 slot, s32 v, s32 x,
 
 /* Draws one digit or sign of an amount of money. */
 extern "C" void SuccessShop_DrawMoneyDigit(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x74)), FILE_ScsParamPlate, lbl_1_data_5B860[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + OFFSET_OF(SuccessShop, unk74))), FILE_ScsParamPlate, lbl_1_data_5B860[arg2], arg3, arg4);
 }
 
 /* Builds the arrows and the scroll bar of the shop. */
@@ -1192,13 +1196,13 @@ extern "C" void SuccessShop_BuildScrollBar(void *arg0) {
     u8 *cursor;
     s32 i;
     u8 *self = (u8 *)arg0;
-    self[0xDD] = 0;
-    self[0xDC] = 0;
-    self[0xFC] = 0;
+    self[OFFSET_OF(SuccessShop, unkDD)] = 0;
+    self[OFFSET_OF(SuccessShop, unkDC)] = 0;
+    self[OFFSET_OF(SuccessShop, unkFC)] = 0;
     for (i = 0, cursor = self; i < 2; ++i, cursor += sizeof(void *)) {
-        *(void **)(cursor + 0xD0) = Picture_AddEmpty(*(void **)(self + 0x94));
+        *(void **)(cursor + OFFSET_OF(SuccessShop, unkD0)) = Picture_AddEmpty(*(void **)(self + OFFSET_OF(SuccessShop, unk94)));
     }
-    *(void **)(self + 0xD8) = Picture_AddEmpty(*(void **)(self + 0x94));
+    *(void **)(self + OFFSET_OF(SuccessShop, unkD8)) = Picture_AddEmpty(*(void **)(self + OFFSET_OF(SuccessShop, unk94)));
     SuccessShop_DrawArrows(self);
     SuccessShop_UpdateScrollBar(self);
 }
@@ -1206,11 +1210,11 @@ extern "C" void SuccessShop_BuildScrollBar(void *arg0) {
 /* Makes the arrows of the shop blink. */
 extern "C" void SuccessShop_BlinkArrows(void *arg0) {
     u8 *self = (u8 *)arg0;
-    u8 v = self[0xDC] + 1;
-    self[0xDC] = v;
+    u8 v = self[OFFSET_OF(SuccessShop, unkDC)] + 1;
+    self[OFFSET_OF(SuccessShop, unkDC)] = v;
     if ((s8)v >= 0xE) {
-        self[0xDC] = 0;
-        self[0xDD] ^= 1;
+        self[OFFSET_OF(SuccessShop, unkDC)] = 0;
+        self[OFFSET_OF(SuccessShop, unkDD)] ^= 1;
         SuccessShop_DrawArrows(self);
     }
 }
@@ -1223,12 +1227,12 @@ extern "C" void SuccessShop_DrawArrows(void *arg0) {
     u8 *self = (u8 *)arg0;
     for (i = 0, j = 3; i < 2; i++, j += 2, q += 4) {
         s32 idx;
-        if (*(s8 *)(self + 0xFC) <= 1) {
+        if (*(s8 *)(self + OFFSET_OF(SuccessShop, unkFC)) <= 1) {
             idx = i + 0x38;
         } else {
-            idx = *(s8 *)(self + 0xDD) + j;
+            idx = *(s8 *)(self + OFFSET_OF(SuccessShop, unkDD)) + j;
         }
-        Picture_Load(*(void **)(q + 0xD0), FILE_ScsShop, lbl_1_data_5B178[idx]);
+        Picture_Load(*(void **)(q + OFFSET_OF(SuccessShop, unkD0)), FILE_ScsShop, lbl_1_data_5B178[idx]);
     }
 }
 /* Sets the size and place of the scroll bar. */
@@ -1309,11 +1313,11 @@ extern "C" void SuccessShop_BuildAnswerMark(SuccessShop *self) {
     self->empty = Picture_AddEmpty(self->unk94);
     self->surfBuilderF0 = (s32)SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile((void *)(self->surfBuilderF0), FILE_ScsDispBase1, 0x4000C704);
-    Picture_SetData((void *)(*(s32 *)((u8 *)self + 0xF4)), (void *)((s32)SurfBuilder_Build((void *)(self->surfBuilderF0), 1)));
-    (*(V21DA9C **)((u8 *)self + 0xF4))->vf10(0);
+    Picture_SetData((void *)(*(s32 *)((u8 *)self + OFFSET_OF(SuccessShop, empty))), (void *)((s32)SurfBuilder_Build((void *)(self->surfBuilderF0), 1)));
+    (*(V21DA9C **)((u8 *)self + OFFSET_OF(SuccessShop, empty)))->vf10(0);
     self->unkF8 = 0;
     self->unkFB = 0;
-    ((u8 *)self)[0xFA] = 0;
+    ((u8 *)self)[OFFSET_OF(SuccessShop, unkFA)] = 0;
     self->unk109 = 0;
 }
 
@@ -1323,7 +1327,7 @@ extern "C" void SuccessShop_Ask(SuccessShop *self, s32 arg1) {
     self->unk109 = 1;
     SuccessShop_ShowHelp((u8 *)self, ((s32 *)lbl_1_data_5B808)[arg1]);
     self->unkF8 = 1;
-    ((u8 *)self)[0xF9] = 0;
+    ((u8 *)self)[OFFSET_OF(SuccessShop, unkF9)] = 0;
 }
 
 #pragma cplusplus on
@@ -1343,12 +1347,12 @@ extern "C" void SuccessShop_UpdateQuestion(SuccessShop *self) {
                 self->unk10A = 1;
             }
             self->unkF8 = 0;
-            ((u8 *)self)[0xFA] = 11;
-            *(s8 *)((u8 *)self + 0x109) += 1;
+            ((u8 *)self)[OFFSET_OF(SuccessShop, unkFA)] = 11;
+            *(s8 *)((u8 *)self + OFFSET_OF(SuccessShop, unk109)) += 1;
         }
     } else if (state == 2) {
-        (*(V1FC75C **)((u8 *)self + 0xE0))->vf10(0);
-        *(s8 *)((u8 *)self + 0x109) = 0;
+        (*(V1FC75C **)((u8 *)self + OFFSET_OF(SuccessShop, unkE0)))->vf10(0);
+        *(s8 *)((u8 *)self + OFFSET_OF(SuccessShop, unk109)) = 0;
     }
     self->unkFA = self->unkFA + 1;
     if (self->unkFA >= 11) {
@@ -1365,7 +1369,7 @@ extern "C" int Input_IsLeftPressed(int);
 /* Reads the yes or no of the shop's question. */
 extern "C" s8 SuccessShop_ReadAnswer(void *arg) {
     u8 *arg0 = (u8 *)arg;
-    if (arg0[0x108] < 2) {
+    if (arg0[OFFSET_OF(SuccessShop, unk108)] < 2) {
         if (Input_IsAcceptPressed(0) != 0) {
             Sound_Post(0x1001);
             return 1;
@@ -1377,7 +1381,7 @@ extern "C" s8 SuccessShop_ReadAnswer(void *arg) {
     } else {
         if (Input_IsAcceptPressed(0) != 0) {
             Sound_Post(0x1001);
-            if (((s8 *)arg0)[0xF9] != 0) {
+            if (((s8 *)arg0)[OFFSET_OF(SuccessShop, unkF9)] != 0) {
                 return -1;
             }
             return 1;
@@ -1387,21 +1391,21 @@ extern "C" s8 SuccessShop_ReadAnswer(void *arg) {
             return -1;
         }
         if (Input_IsRightPressed(0) != 0) {
-            if (((s8 *)arg0)[0xF9] == 0) {
+            if (((s8 *)arg0)[OFFSET_OF(SuccessShop, unkF9)] == 0) {
                 s8 cur;
                 Sound_Post(0x1000);
-                cur = *(s8 *)(arg0 + 0xF9);
-                *(s8 *)(arg0 + 0xFB) = 1;
-                *(s8 *)(arg0 + 0xF9) = cur ^ 1;
+                cur = *(s8 *)(arg0 + OFFSET_OF(SuccessShop, unkF9));
+                *(s8 *)(arg0 + OFFSET_OF(SuccessShop, unkFB)) = 1;
+                *(s8 *)(arg0 + OFFSET_OF(SuccessShop, unkF9)) = cur ^ 1;
                 SuccessShop_BlinkAnswerMark(arg0);
             }
         } else if (Input_IsLeftPressed(0) != 0) {
-            if (((s8 *)arg0)[0xF9] != 0) {
+            if (((s8 *)arg0)[OFFSET_OF(SuccessShop, unkF9)] != 0) {
                 s8 cur;
                 Sound_Post(0x1000);
-                cur = *(s8 *)(arg0 + 0xF9);
-                *(s8 *)(arg0 + 0xFB) = 1;
-                *(s8 *)(arg0 + 0xF9) = cur ^ 1;
+                cur = *(s8 *)(arg0 + OFFSET_OF(SuccessShop, unkF9));
+                *(s8 *)(arg0 + OFFSET_OF(SuccessShop, unkFB)) = 1;
+                *(s8 *)(arg0 + OFFSET_OF(SuccessShop, unkF9)) = cur ^ 1;
                 SuccessShop_BlinkAnswerMark(arg0);
             }
         }
@@ -1416,13 +1420,13 @@ extern "C" s8 SuccessShop_ReadAnswer(void *arg) {
 extern "C" void SuccessShop_BlinkAnswerMark(u8 *arg0) {
     SuccessShop *self = (SuccessShop *)arg0;
     s32 on;
-    if ((s8)self->unkF8 != 0 && *(s8 *)((u8 *)self + 0xFB) != 0) {
+    if ((s8)self->unkF8 != 0 && *(s8 *)((u8 *)self + OFFSET_OF(SuccessShop, unkFB)) != 0) {
         Pane_SetPosXY(self->empty, (f32)(self->unkF9 * 0x52 + 0x27), 368.0f);
         on = 1;
     } else {
         on = 0;
     }
-    (*(V1FC75C **)((u8 *)self + 0xF4))->vf10(on);
+    (*(V1FC75C **)((u8 *)self + OFFSET_OF(SuccessShop, empty)))->vf10(on);
 }
 
 #pragma cplusplus on
@@ -1454,12 +1458,12 @@ extern "C" void SuccessShop_Prepare(void *arg0) {
     }
     p->x64 = (s32)SuccessEndMenu_Get();
     for (s32 j = 0; j < 5; j++) {
-        ((s32 *)(lbl_1_bss_BA58 + 0x2B00))[j] = 0;
+        ((SuccessState *)lbl_1_bss_BA58)->stock[j] = 0;
     }
     SuccessShop_StockGear(p);
     SuccessShop_StockItems((Obj221F54 *)p);
     SuccessShop_Reset((Obj221F54 *)p, 0);
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->eventResult = 0;
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -1471,14 +1475,14 @@ extern "C" void SuccessShop_Prepare(void *arg0) {
 void SuccessShop_SetInStock(void *arg0, s32 arg1) {
     u32 bit = 1U << (arg1 % 32);
     s32 word = arg1 / 32;
-    u32 *words = (u32 *)(lbl_1_bss_BA58 + 0x2B00);
+    u32 *words = (u32 *)((SuccessState *)lbl_1_bss_BA58)->stock;
     words[word] = words[word] | bit;
 }
 
 /* Tells whether an item is for sale in this visit. */
 s32 SuccessShop_IsInStock(void *arg0, s32 arg1) {
     s32 word = arg1 / 32;
-    return (*(u32 *)(lbl_1_bss_BA58 + word * 4 + 0x2B00) & (1 << (arg1 % 32))) != 0;
+    return (((SuccessState *)lbl_1_bss_BA58)->stock[word] & (1 << (arg1 % 32))) != 0;
 }
 
 #pragma cplusplus on
@@ -1496,7 +1500,7 @@ extern "C" void SuccessShop_StockGear(void *arg0) {
         s32 id = lbl_1_rodata_1ABB4[i];
         e = &((E *)gSuccessItemTable)[id - 1];
         if (!(e->fl & 1)) {
-            if (*(s32 *)(p + 0x64) != 0) {
+            if (*(s32 *)(p + OFFSET_OF(SuccessShop, unk64)) != 0) {
                 SuccessShop_AddGearToStock(p, id);
             } else {
                 pct = e->pct;
@@ -1637,20 +1641,20 @@ extern void SuccessShop_ClearBought(void *);
 #pragma optimize_for_size on
 /* Keeps a copy of everything the player has, to be able to undo. */
 void SuccessShop_BackupItems(void *arg0) {
-    u8 *dst = (u8 *)arg0 + 0x1444;
-    u8 *src = lbl_1_bss_BA58 + 0x2A54;
+    u8 *dst = (u8 *)arg0 + OFFSET_OF(SuccessShop, obj1444);
+    u8 *src = &((SuccessState *)lbl_1_bss_BA58)->bat;
     s32 i;
     for (i = 0; i < 50; i++) {
         dst[0] = src[0];
         dst[1] = src[1];
         dst[2] = src[2];
         dst[3] = src[3];
-        dst[4] = src[4];
-        dst[5] = src[5];
-        dst[6] = src[6];
-        dst[7] = src[7];
-        dst[8] = src[8];
-        dst[9] = src[9];
+        dst[OFFSET_OF(SuccessShop, unk4)] = src[4];
+        dst[OFFSET_OF(SuccessShop, unk5)] = src[5];
+        dst[OFFSET_OF(SuccessShop, unk6)] = src[6];
+        dst[OFFSET_OF(SuccessShop, unk7)] = src[7];
+        dst[OFFSET_OF(SuccessShop, unk8)] = src[8];
+        dst[OFFSET_OF(SuccessShop, unk9)] = src[9];
         src += 10;
         dst += 10;
     }
@@ -1661,8 +1665,8 @@ void SuccessShop_BackupItems(void *arg0) {
 #pragma optimize_for_size on
 /* Gives back everything the player had before trading. */
 void SuccessShop_RestoreItems(void *arg0) {
-    u8 *src = (u8 *)arg0 + 0x1444;
-    u8 *dst = lbl_1_bss_BA58 + 0x2A54;
+    u8 *src = (u8 *)arg0 + OFFSET_OF(SuccessShop, obj1444);
+    u8 *dst = &((SuccessState *)lbl_1_bss_BA58)->bat;
     s32 i;
 
     for (i = 0; i < 50; i++) {
@@ -1670,12 +1674,12 @@ void SuccessShop_RestoreItems(void *arg0) {
         dst[1] = src[1];
         dst[2] = src[2];
         dst[3] = src[3];
-        dst[4] = src[4];
-        dst[5] = src[5];
-        dst[6] = src[6];
-        dst[7] = src[7];
-        dst[8] = src[8];
-        dst[9] = src[9];
+        dst[4] = src[OFFSET_OF(SuccessShop, unk4)];
+        dst[5] = src[OFFSET_OF(SuccessShop, unk5)];
+        dst[6] = src[OFFSET_OF(SuccessShop, unk6)];
+        dst[7] = src[OFFSET_OF(SuccessShop, unk7)];
+        dst[8] = src[OFFSET_OF(SuccessShop, unk8)];
+        dst[9] = src[OFFSET_OF(SuccessShop, unk9)];
         src += 10;
         dst += 10;
     }
@@ -1716,11 +1720,11 @@ void SuccessShop_Reset(Obj221F54 *arg0, s32 arg1) {
     if (arg1 != 2) {
         arg0->f104 = 0;
         arg0->f105 = 0;
-        arg0->f10C = *(s32 *)(lbl_1_bss_BA58 + 0x2C50);
+        arg0->f10C = ((SuccessState *)lbl_1_bss_BA58)->money;
         arg0->f110 = 0;
         arg0->f114 = 0;
         arg0->f118 = 0;
-        arg0->f11C = *(s32 *)(lbl_1_bss_BA58 + 0x2C50);
+        arg0->f11C = ((SuccessState *)lbl_1_bss_BA58)->money;
     }
     for (j = 0; j < 0x80; j++) {
         arg0->f120[j].a = 0;
@@ -2001,10 +2005,10 @@ s32 SuccessShop_AddSellEntries(void *arg0, s32 arg1, s32 arg2, s32 count) {
 void SuccessShop_Pay(void *arg0) {
     typedef struct { u8 a[0x2C50]; s32 x2C50; u8 b[0xDE]; s16 x2D32; } G;
     u8 *p = (u8 *)arg0;
-    if (((G *)lbl_1_bss_BA58)->x2C50 != *(s32 *)(p + 0x11C)) {
-        ((G *)lbl_1_bss_BA58)->x2C50 = *(s32 *)(p + 0x11C);
+    if (((G *)lbl_1_bss_BA58)->x2C50 != *(s32 *)(p + OFFSET_OF(SuccessShop, unk11C))) {
+        ((G *)lbl_1_bss_BA58)->x2C50 = *(s32 *)(p + OFFSET_OF(SuccessShop, unk11C));
     }
-    *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = *(s32 *)(p + 0x114);
+    ((SuccessState *)lbl_1_bss_BA58)->eventResult = *(s32 *)(p + OFFSET_OF(SuccessShop, unk114));
 }
 #pragma peephole reset
 #pragma peephole reset
@@ -2072,15 +2076,15 @@ s32 SuccessShop_GetBuyPrice(void *arg0, s32 arg1) {
 /* Tells whether an item cannot be sold because it is no longer there. */
 s32 SuccessShop_CheckSell(Obj221F54 *arg0, s32 arg1, s32 arg2) {
     if (arg1 < 0xC) {
-        if (lbl_1_bss_BA58[arg2 * 9 + 0x2A5C] == 0) {
+        if (lbl_1_bss_BA58[arg2 * 9 + OFFSET_OF(SuccessState, bats)] == 0) {
             return 1;
         }
     } else if (arg1 < 0x18) {
-        if (lbl_1_bss_BA58[arg2 * 9 + 0x2A89] == 0) {
+        if (lbl_1_bss_BA58[arg2 * 9 + OFFSET_OF(SuccessState, gloves)] == 0) {
             return 1;
         }
     } else if (arg1 < 0x29) {
-        if (lbl_1_bss_BA58[arg2 * 9 + 0x2AB6] == 0) {
+        if (lbl_1_bss_BA58[arg2 * 9 + OFFSET_OF(SuccessState, spikesList)] == 0) {
             return 1;
         }
     }
@@ -2103,14 +2107,14 @@ void SuccessStart_ForgetChild(void *arg0, void *arg1) {
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = ((void *(*)(void))Task_GetCaller)();
-        if (p == M2C_FIELD(arg0, void **, 0xCA0)) {
-            M2C_FIELD(arg0, void **, 0xCA0) = 0;
+        if (p == ((SuccessStart *)arg0)->unkCA0) {
+            ((SuccessStart *)arg0)->unkCA0 = 0;
         }
-        if (p == M2C_FIELD(arg0, void **, 0xCA4)) {
-            M2C_FIELD(arg0, void **, 0xCA4) = 0;
+        if (p == ((SuccessStart *)arg0)->unkCA4) {
+            ((SuccessStart *)arg0)->unkCA4 = 0;
         }
-        if (p == M2C_FIELD(arg0, void **, 0xEC4)) {
-            M2C_FIELD(arg0, void **, 0xEC4) = 0;
+        if (p == ((SuccessStart *)arg0)->unkEC4) {
+            ((SuccessStart *)arg0)->unkEC4 = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -2120,16 +2124,16 @@ void SuccessStart_ForgetChild(void *arg0, void *arg1) {
 void *SuccessStart_Create(void *arg0, s32 arg1) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = lbl_1_data_5F87C;
-    Picture_Create((u8 *)arg0 + 0x40);
-    Picture_Create((u8 *)arg0 + 0x150);
-    Picture_Create((u8 *)arg0 + 0x260);
-    Picture_Create((u8 *)arg0 + 0x370);
-    __construct_array((u8 *)arg0 + 0x480, (s32 (*)(s32))Picture_Create, (void *(*)(void *, int))Picture_Destroy, 0x100, 3);
-    Picture_Create((u8 *)arg0 + 0x790);
-    __construct_array((u8 *)arg0 + 0x8A0, (s32 (*)(s32))Picture_Create, (void *(*)(void *, int))Picture_Destroy, 0x100, 4);
-    Picture_Create((u8 *)arg0 + 0xCB0);
-    Picture_Create((u8 *)arg0 + 0xDB0);
-    *(s32 *)((u8 *)arg0 + 0xEB0) = arg1;
+    Picture_Create(&((SuccessStart *)arg0)->picture40);
+    Picture_Create(&((SuccessStart *)arg0)->picture150);
+    Picture_Create(&((SuccessStart *)arg0)->picture260);
+    Picture_Create(&((SuccessStart *)arg0)->picture370);
+    __construct_array(((SuccessStart *)arg0)->obj480, (s32 (*)(s32))Picture_Create, (void *(*)(void *, int))Picture_Destroy, 0x100, 3);
+    Picture_Create(&((SuccessStart *)arg0)->picture790);
+    __construct_array(((SuccessStart *)arg0)->obj8A0, (s32 (*)(s32))Picture_Create, (void *(*)(void *, int))Picture_Destroy, 0x100, 4);
+    Picture_Create(&((SuccessStart *)arg0)->pictureCB0);
+    Picture_Create(&((SuccessStart *)arg0)->pictureDB0);
+    ((SuccessStart *)arg0)->unkEB0 = arg1;
     *(struct Unk12 *)((u8 *)arg0 + 0xEC8) = (*(struct Unk12 *)lbl_1_data_5F788);
     return arg0;
 }
@@ -2138,15 +2142,15 @@ extern void Picture_Destroy(void *, int);
 /* Destroys the start screen of Success. */
 void *SuccessStart_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0xDB0, -1);
-        Picture_Destroy((u8 *)arg0 + 0xCB0, -1);
-        __destroy_arr((u8 *)arg0 + 0x8A0, Picture_Destroy, 0x100, 4);
-        Picture_Destroy((u8 *)arg0 + 0x790, -1);
-        __destroy_arr((u8 *)arg0 + 0x480, Picture_Destroy, 0x100, 3);
-        Picture_Destroy((u8 *)arg0 + 0x370, -1);
-        Picture_Destroy((u8 *)arg0 + 0x260, -1);
-        Picture_Destroy((u8 *)arg0 + 0x150, -1);
-        Picture_Destroy((u8 *)arg0 + 0x40, -1);
+        Picture_Destroy(&((SuccessStart *)arg0)->pictureDB0, -1);
+        Picture_Destroy(&((SuccessStart *)arg0)->pictureCB0, -1);
+        __destroy_arr(((SuccessStart *)arg0)->obj8A0, Picture_Destroy, 0x100, 4);
+        Picture_Destroy(&((SuccessStart *)arg0)->picture790, -1);
+        __destroy_arr(((SuccessStart *)arg0)->obj480, Picture_Destroy, 0x100, 3);
+        Picture_Destroy(&((SuccessStart *)arg0)->picture370, -1);
+        Picture_Destroy(&((SuccessStart *)arg0)->picture260, -1);
+        Picture_Destroy(&((SuccessStart *)arg0)->picture150, -1);
+        Picture_Destroy(&((SuccessStart *)arg0)->picture40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -2291,32 +2295,32 @@ void SuccessStart_CountFreePlaces(void *arg0) {
 void SuccessStart_LoadFiles(u8 *arg0) {
     struct Unk12 params;
     u8 *p;
-    *(s32 *)(arg0 + 0xCA0) = 0;
-    *(s32 *)(arg0 + 0xCA4) = 0;
-    *(s32 *)(arg0 + 0xEC4) = 0;
-    *(s32 *)(arg0 + 0xCA8) = 0;
-    *(s32 *)(arg0 + 0xCAC) = 0;
-    *(s32 *)(arg0 + 0xEBC) = 0;
-    *(s32 *)(arg0 + 0xEB8) = 0;
-    *(s32 *)(arg0 + 0xEC0) = 0;
-    *(s32 *)(arg0 + 0x38) = 0;
-    *(s32 *)(arg0 + 0x140) = 0;
-    *(s32 *)(arg0 + 0x250) = 0;
-    *(s32 *)(arg0 + 0x360) = 0;
-    *(s32 *)(arg0 + 0x780) = 0;
-    *(s32 *)(arg0 + 0x470) = 0;
-    *(s32 *)(arg0 + 0x474) = 0;
-    *(s32 *)(arg0 + 0x478) = 0;
-    *(s32 *)(arg0 + 0x890) = 0;
-    *(s32 *)(arg0 + 0x894) = 0;
-    *(s32 *)(arg0 + 0x898) = 0;
-    *(s32 *)(arg0 + 0x89C) = 0;
+    ((SuccessStart *)arg0)->unkCA0 = 0;
+    ((SuccessStart *)arg0)->unkCA4 = 0;
+    ((SuccessStart *)arg0)->unkEC4 = 0;
+    ((SuccessStart *)arg0)->unkCA8 = 0;
+    ((SuccessStart *)arg0)->unkCAC = 0;
+    ((SuccessStart *)arg0)->unkEBC = 0;
+    ((SuccessStart *)arg0)->unkEB8 = 0;
+    ((SuccessStart *)arg0)->unkEC0 = 0;
+    ((SuccessStart *)arg0)->unk38 = 0;
+    ((SuccessStart *)arg0)->unk140 = 0;
+    ((SuccessStart *)arg0)->unk250 = 0;
+    ((SuccessStart *)arg0)->unk360 = 0;
+    ((SuccessStart *)arg0)->unk780 = 0;
+    ((SuccessStart *)arg0)->unk470 = 0;
+    ((SuccessStart *)arg0)->unk474 = 0;
+    ((SuccessStart *)arg0)->unk478 = 0;
+    ((SuccessStart *)arg0)->unk890 = 0;
+    ((SuccessStart *)arg0)->unk894 = 0;
+    ((SuccessStart *)arg0)->unk898 = 0;
+    ((SuccessStart *)arg0)->unk89C = 0;
     if (FileLoader_RequestList(Engine_GetFiles(), lbl_1_data_5F730) == 0) {
         UpdateTask_SetFinished(arg0, 1);
     } else {
         p = *(u8 **)(gMatch + 0x20000 - 0x5F54);
         SuccessSavePort_StartQuietRead(*(void **)(p + 0x9F8), 9, *(void **)(p + 0x160), 0x10000 - 0x63C0);
-        *(s32 *)(arg0 + 0xEB4) = 0;
+        ((SuccessStart *)arg0)->unkEB4 = 0;
         params = (*(struct Unk12 *)lbl_1_data_5F794);
         SuccessStart_SetStep(arg0, &params);
     }

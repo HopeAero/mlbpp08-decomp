@@ -17,6 +17,9 @@
 #include "game/roster/player_card.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/screen.h"
+#include "game/match/field/field_play.h"
+#include "game/match/match_state.h"
+#include "game/match/match_team.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -173,23 +176,24 @@ extern "C" void *RunnerMarkers_New(void *arg0, void *arg1) {
 }
 
 typedef struct RunnerMarkers {
-    /* 0000 */ u8 pad0[0x38];
+    /* 000 */ void *unk0;
+    u8 pad4[0x34];
     /* 0038 */ VCallObj96324 *unk38;
     /* 003C */ u8 pad3C[0x4];
-    /* 0040 */ u8 obj40[0x1C0];
+    /* 0040 */ u8 picture[0x1C0];
     /* 0200 */ u8 obj200[0x4];
 } RunnerMarkers;
 /* Frees the diagram of the runners. */
 extern "C" void *RunnerMarkers_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VCallObj96324 *obj = ((RunnerMarkers *)arg0)->unk38;
-        *(void **)arg0 = ((u8 *)lbl_1_data_94F0);
+        ((RunnerMarkers *)arg0)->unk0 = ((u8 *)lbl_1_data_94F0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((u8 *)&((RunnerMarkers *)arg0)->unk38) = 0;
+            *(void **)&((RunnerMarkers *)arg0)->unk38 = 0;
         }
         __destroy_arr(((RunnerMarkers *)arg0)->obj200, (void *)Picture_Destroy, 0x100, 8);
-        Picture_Destroy(((RunnerMarkers *)arg0)->obj40, -1);
+        Picture_Destroy(((RunnerMarkers *)arg0)->picture, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -248,14 +252,14 @@ void RunnerMarkers_Build(void * p_, void * arg1_) {
         Pane_SetRoot(&p->x200[i].b, 0);
         ((void (*)(void *, void *))Picture_SetPalettes)(&p->x200[i].b, &p->x1c0[i].b);
         ((C8A494 *)&p->x200[i].b)->v2(0);
-        if (gField[i * 0xac + 0x2282] != 0) {
+        if (((FieldPlay *)gField)->runner[i].unk52 != 0) {
             Picture_Load(&p->x200[i].a, FILE_env_game, 0x40043a8c);
             Picture_Load(&p->x200[i].b, FILE_env_game, 0x40043b44);
         } else {
             Picture_Load(&p->x200[i].a, FILE_env_game, 0x40043a44);
             Picture_Load(&p->x200[i].b, FILE_env_game, 0x40043afc);
         }
-        p->xa00[i] = gField[i * 0xac + 0x2282];
+        p->xa00[i] = ((FieldPlay *)gField)->runner[i].unk52;
     }
 }
 
@@ -307,7 +311,7 @@ struct Field_8A728 {
 /* moves the markers with the runners and gives them the colours of their uniform */
 extern "C" void RunnerMarkers_Update(Markers_8A728 *self) {
     s32 i;
-    if (FIELD_8A728[0xD] != 0 || (s8)FIELD_8A728[9] != 0 || MATCH_8A728[0x59] != 0 || MATCH_8A728[0x5A] == 2) {
+    if (((FieldPlay *)FIELD_8A728)->inningOver != 0 || (s8)((FieldPlay *)FIELD_8A728)->overFence != 0 || ((MatchState *)MATCH_8A728)->walkOff != 0 || ((MatchState *)MATCH_8A728)->runLimit == 2) {
         self->all.show(0);
         for (i = 0; i < 4; i++) {
             self->markers[i].cap.show(0);
@@ -319,64 +323,64 @@ extern "C" void RunnerMarkers_Update(Markers_8A728 *self) {
     for (i = 0; i < 4; i++) {
         self->markers[i].cap.show(0);
         self->markers[i].body.show(0);
-        if (RUNNER_8A728.out < 0 && !(RUNNER_8A728.state == 4 && RUNNER_8A728.action == 0xE)
-            && PLAYER_8A728 != 0 && RUNNER_8A728.shown != 0) {
+        if (((FieldPlay *)FIELD_8A728)->runner[i].flags < 0 && !(((FieldPlay *)FIELD_8A728)->runner[i].state == 4 && ((FieldPlay *)FIELD_8A728)->runner[i].step == 0xE)
+            && ((FieldPlay *)FIELD_8A728)->runner[i].who != 0 && ((FieldPlay *)FIELD_8A728)->runner[i].matchSlot != 0) {
             s32 cap;
             s32 body;
             u8 *uniform;
-            s32 slot = PLAYER_8A728->slot;
+            s32 slot = ((FieldPlay *)FIELD_8A728)->runner[i].who->action[4];
             u8 number = slot;           /* number of the uniform, unless the season gives another */
-            u8 side = MATCH_8A728[2];
-            if (self->shape[i] != RUNNER_8A728.shape) {
-                if (RUNNER_8A728.shape != 0) {
+            u8 side = ((MatchState *)MATCH_8A728)->bottom;
+            if (self->shape[i] != ((FieldPlay *)FIELD_8A728)->runner[i].unk52) {
+                if (((FieldPlay *)FIELD_8A728)->runner[i].unk52 != 0) {
                     Picture_Load(&self->markers[i].cap, FILE_env_game, 0x40043A8C);
                     Picture_Load(&self->markers[i].body, FILE_env_game, 0x40043B44);
                 } else {
                     Picture_Load(&self->markers[i].cap, FILE_env_game, 0x40043A44);
                     Picture_Load(&self->markers[i].body, FILE_env_game, 0x40043AFC);
                 }
-                self->shape[i] = RUNNER_8A728.shape;
+                self->shape[i] = ((FieldPlay *)FIELD_8A728)->runner[i].unk52;
             }
-            uniform = *(u8 **)(TEAMS_8A728 + 0x894);
+            uniform = ((MatchTeam *)((MatchState *)MATCH_8A728)->teams[0])->arrangeTeam;
             if (uniform != 0) {
                 if (uniform[0x1B] & 4) {
                     cap = uniform[slot * 10 + 0x21];
                     body = uniform[slot * 10 + 0x22];
-                } else if (TEAMS_8A728[1] == 0x1F || TEAMS_8A728[1] == 0x20) {
-                    cap = Team_GetMarkerCapColor(TEAMS_8A728[1], 0);
-                    body = Team_GetMarkerShirtColor(TEAMS_8A728[1], 0);
+                } else if (((MatchTeam *)((MatchState *)MATCH_8A728)->teams[0])->recordTeam == 0x1F || ((MatchTeam *)((MatchState *)MATCH_8A728)->teams[0])->recordTeam == 0x20) {
+                    cap = Team_GetMarkerCapColor(((MatchTeam *)((MatchState *)MATCH_8A728)->teams[0])->recordTeam, 0);
+                    body = Team_GetMarkerShirtColor(((MatchTeam *)((MatchState *)MATCH_8A728)->teams[0])->recordTeam, 0);
                 } else {
                     if (Match_IsPracticeMode() != 0) {
-                        number = Uniform_FindHomeVariant(PLAYER_8A728->team - 1);
+                        number = Uniform_FindHomeVariant(((FieldPlay *)FIELD_8A728)->runner[i].who->unk54 - 1);
                     }
-                    cap = Team_GetMarkerCapColor(PLAYER_8A728->team, number);
-                    body = Team_GetMarkerShirtColor(PLAYER_8A728->team, number);
+                    cap = Team_GetMarkerCapColor(((FieldPlay *)FIELD_8A728)->runner[i].who->unk54, number);
+                    body = Team_GetMarkerShirtColor(((FieldPlay *)FIELD_8A728)->runner[i].who->unk54, number);
                 }
-            } else if (Team_IsMii(TEAMS_8A728[0]) != 0) {
-                if ((MATCH_8A728[3] ^ MATCH_8A728[2]) == 0) {
+            } else if (Team_IsMii(((MatchTeam *)((MatchState *)MATCH_8A728)->teams[0])->team) != 0) {
+                if ((((MatchState *)MATCH_8A728)->firstTeamHome ^ ((MatchState *)MATCH_8A728)->bottom) == 0) {
                     cap = 0;
                     body = 0x15;
                 } else {
                     cap = 0;
                     body = 6;
                 }
-            } else if (TEAMS_8A728[0] == 0x1F || TEAMS_8A728[0] == 0x20) {
-                cap = Team_GetMarkerCapColor(TEAMS_8A728[0], 0);
-                body = Team_GetMarkerShirtColor(TEAMS_8A728[0], 0);
+            } else if (((MatchTeam *)((MatchState *)MATCH_8A728)->teams[0])->team == 0x1F || ((MatchTeam *)((MatchState *)MATCH_8A728)->teams[0])->team == 0x20) {
+                cap = Team_GetMarkerCapColor(((MatchTeam *)((MatchState *)MATCH_8A728)->teams[0])->team, 0);
+                body = Team_GetMarkerShirtColor(((MatchTeam *)((MatchState *)MATCH_8A728)->teams[0])->team, 0);
             } else {
                 if (Match_IsPracticeMode() != 0) {
-                    number = Uniform_FindHomeVariant(PLAYER_8A728->team - 1);
+                    number = Uniform_FindHomeVariant(((FieldPlay *)FIELD_8A728)->runner[i].who->unk54 - 1);
                 }
-                cap = Team_GetMarkerCapColor(PLAYER_8A728->team, number);
-                body = Team_GetMarkerShirtColor(PLAYER_8A728->team, number);
+                cap = Team_GetMarkerCapColor(((FieldPlay *)FIELD_8A728)->runner[i].who->unk54, number);
+                body = Team_GetMarkerShirtColor(((FieldPlay *)FIELD_8A728)->runner[i].who->unk54, number);
             }
             self->palettes[i][0].colors = &self->colors[cap];
             Picture_SetPalettes(&self->markers[i].cap, &self->palettes[i][0]);
             self->palettes[i][1].colors = &self->colors[body];
             Picture_SetPalettes(&self->markers[i].body, &self->palettes[i][1]);
             {
-                f32 x = -12.0f + 2.4f * RUNNER_8A728.x;
-                f32 y = 37.0f + 2.4f * RUNNER_8A728.y;
+                f32 x = -12.0f + 2.4f * ((FieldPlay *)FIELD_8A728)->runner[i].x;
+                f32 y = 37.0f + 2.4f * ((FieldPlay *)FIELD_8A728)->runner[i].z;
                 Pane_SetPosXY(&self->markers[i].cap, x, y);
                 Pane_SetPosXY(&self->markers[i].body, x, y);
             }
@@ -385,7 +389,7 @@ extern "C" void RunnerMarkers_Update(Markers_8A728 *self) {
             if (Practice_IsFullBatting() != 0) side = 1;
             if ((u8)Practice_GetUniformClash() != 0) {
                 if ((u8)Practice_GetUniformClash() == 1) {
-                    side = Team_HasOwnUniform(TEAMS_8A728);
+                    side = Team_HasOwnUniform(((MatchState *)MATCH_8A728)->teams[0]);
                 } else if ((u8)Practice_GetUniformClash() == 2) {
                     side ^= 1;
                 }
@@ -409,7 +413,7 @@ extern "C" void RunnerMarkers_Update(Markers_8A728 *self) {
 #pragma cplusplus on
 /* Shows or hides the diagram of the runners. */
 extern "C" void RunnerMarkers_SetVisible(void *arg0) {
-    ((VCallObjB0660 *)(((RunnerMarkers *)arg0)->obj40))->vf10();
+    ((VCallObjB0660 *)(((RunnerMarkers *)arg0)->picture))->vf10();
 }
 #pragma cplusplus reset
 

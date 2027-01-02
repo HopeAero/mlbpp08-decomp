@@ -1,5 +1,6 @@
 /* TeamReportsMenu. Code from 0x661F38 to 0x6628F8 of ovl_main. */
 #include "common.h"
+#include "game/season/menu/office_menu_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -31,12 +32,7 @@
 #include "game/ui/page_scroll_list.h"
 
 /* Team Reports Menu: 0x2BF0 bytes. */
-typedef struct TeamReportsMenu {
-    u8 pad0[0x2BA4];
-    /* 2BA4 */ s32 unk2BA4;
-    /* 2BA8 */ void *unk2BA8;
-    u8 pad2BAC[0x44];
-} TeamReportsMenu;
+#include "game/season/menu/team_reports_menu_data.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -321,35 +317,35 @@ __declspec(weak) void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_SaveAdvanceChoices(void *);
     if (Input_IsMinusPressed(0) != 0) {
         OfficeMenu_ChangePanel(p);
-    } else if (Node_IsVisible(OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(*(u8 **)(p + 0x2BC8)) == 0) {
+    } else if (Node_IsVisible(OfficeActions_GetRootNode(((u8 *)((OfficeMenu *)p)->unk2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(((u8 *)((OfficeMenu *)p)->unk2BC8)) == 0) {
         if (Input_IsUpPressed(0) != 0) {
-            OfficeActions_MoveActionUp(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionUp(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDownPressed(0) != 0) {
-            OfficeActions_MoveActionDown(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionDown(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsRightPressed(0) != 0) {
-            OfficeActions_OpenActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_OpenActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsLeftPressed(0) != 0) {
-            OfficeActions_MoveActionLeft(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionLeft(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsCancelPressed(0) != 0) {
-            OfficeActions_CloseActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_CloseActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDeletePressed(0) != 0) {
-            if (OfficeActions_SaveAdvanceChoices(*(void **)(p + 0x2BC8)) != 0) {
+            if (OfficeActions_SaveAdvanceChoices(((OfficeMenu *)p)->unk2BC8) != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = 0xEF;
+                ((OfficeMenu *)p)->unk2BB0 = 0xEF;
                 Screen_SetState(p, 7);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
-            s32 r = OfficeActions_ChooseAction(*(void **)(p + 0x2BC8));
+            s32 r = OfficeActions_ChooseAction(((OfficeMenu *)p)->unk2BC8);
             if (r != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = r;
+                ((OfficeMenu *)p)->unk2BB0 = r;
                 if (r == 5) {
-                    YesNoWindow_SetText(*(void **)(p + 0x2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
-                    YesNoWindow_Open(*(void **)(p + 0x2BDC), 1, 1);
+                    YesNoWindow_SetText(((void *)((OfficeMenu *)p)->unk2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
+                    YesNoWindow_Open(((void *)((OfficeMenu *)p)->unk2BDC), 1, 1);
                     OfficeMenu_SetStep(p, 6);
                 } else {
                     Screen_SetState(p, 7);
@@ -625,7 +621,7 @@ void TeamReportsMenu_SetStep(TeamReportsMenu *self, s32 arg1) {
 
 /* Installs the active team reports directory behavior. */
 void TeamReportsMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 arg1) {
-    Unk55CDA8 *__restrict dst = (Unk55CDA8 *)((u8 *)arg0 + 0x2B98);
+    Unk55CDA8 *__restrict dst = (Unk55CDA8 *)((TeamReportsMenu *)arg0)->obj2B98;
     Unk55CDA8 *__restrict src = &arg1;
     dst->unk0 = src->unk0;
     dst->unk4 = src->unk4;
@@ -648,12 +644,12 @@ struct VObj66207C {
 /* Opens the report selected in the current tab. */
 extern "C" void TeamReportsMenu_OpenSelectedReport(u8 *arg0) {
     s32 row;
-    if ((*(VObj66207C **)(arg0 + 0x2BA8))->vf3C() == 0) {
+    if ((((VObj66207C *)((TeamReportsMenu *)arg0)->unk2BA8))->vf3C() == 0) {
         if (Input_IsNextTabPressed(0) != 0) {
-            ((VObj66207C *)SeasonOptionsTabHolder_Get(arg0 + 0x2BDC))->vf48();
+            ((VObj66207C *)SeasonOptionsTabHolder_Get(((TeamReportsMenu *)arg0)->obj2BDC))->vf48();
             TeamReportsMenu_FillDirectoryTab(arg0);
         } else if (Input_IsPreviousTabPressed(0) != 0) {
-            ((VObj66207C *)SeasonOptionsTabHolder_Get(arg0 + 0x2BDC))->vf44();
+            ((VObj66207C *)SeasonOptionsTabHolder_Get(((TeamReportsMenu *)arg0)->obj2BDC))->vf44();
             TeamReportsMenu_FillDirectoryTab(arg0);
         } else if (Input_IsAcceptPressed(0) != 0) {
             row = (s32)ScrollListBase_GetIndex(((TeamReportsMenu *)arg0)->unk2BA8);
@@ -694,26 +690,26 @@ void TeamReportsMenu_FillDirectoryTab(void * arg0_) {
     u8 * arg0 = (u8 *)arg0_;
     u8 *p;
     s32 i;
-    lbl_1_bss_228B0 = PageArrows_GetIndex((void *)SeasonOptionsTabHolder_Get(arg0 + 0x2BDC));
-    ScrollList_ResetDisabledEntries(*(void **)(arg0 + 0x2BA8));
-    p = arg0 + 0x2BAC;
+    lbl_1_bss_228B0 = PageArrows_GetIndex((void *)SeasonOptionsTabHolder_Get(((TeamReportsMenu *)arg0)->obj2BDC));
+    ScrollList_ResetDisabledEntries(((TeamReportsMenu *)arg0)->unk2BA8);
+    p = ((TeamReportsMenu *)arg0)->obj2BAC;
     for (i = 0; i < 12; i++) {
         u8 buf[16] __attribute__((aligned(16)));
         SeasonLayout_GetGridCellPosition(buf, FILE_season_record, lbl_1_data_15A914, i, 3);
         Picture_Load(PictureHolder_Access(p), FILE_season_record, lbl_1_data_15A920[i + lbl_1_bss_228B0 * 12]);
         Pane_SetPos(PictureHolder_Access(p), buf);
         if (lbl_1_data_15A920[i + lbl_1_bss_228B0 * 12] == 0) {
-            ScrollList_DisableEntry(*(void **)(arg0 + 0x2BA8), i);
+            ScrollList_DisableEntry(((TeamReportsMenu *)arg0)->unk2BA8, i);
         }
         p += 4;
     }
-    ScrollList_SetIndex(*(void **)(arg0 + 0x2BA8), 0, 0, 1);
+    ScrollList_SetIndex(((TeamReportsMenu *)arg0)->unk2BA8, 0, 0, 1);
     if (lbl_1_bss_228B0 == 0) {
-        ((VObj6621EC *)NumberTextHolder_Access(arg0 + 0x2BE0))->vf10(1);
-        ((VObj6621EC *)NumberTextHolder_Access(arg0 + 0x2BE4))->vf10(0);
+        ((VObj6621EC *)NumberTextHolder_Access(((TeamReportsMenu *)arg0)->obj2BE0))->vf10(1);
+        ((VObj6621EC *)NumberTextHolder_Access(((TeamReportsMenu *)arg0)->obj2BE4))->vf10(0);
     } else {
-        ((VObj6621EC *)NumberTextHolder_Access(arg0 + 0x2BE0))->vf10(0);
-        ((VObj6621EC *)NumberTextHolder_Access(arg0 + 0x2BE4))->vf10(1);
+        ((VObj6621EC *)NumberTextHolder_Access(((TeamReportsMenu *)arg0)->obj2BE0))->vf10(0);
+        ((VObj6621EC *)NumberTextHolder_Access(((TeamReportsMenu *)arg0)->obj2BE4))->vf10(1);
     }
 }
 #pragma cplusplus on
@@ -792,9 +788,9 @@ extern "C" void TeamReportsMenu_InitReportSelection(TeamReportsMenu *self) {
     s32 year;
     Season_GetCalendar();
     year = Season_GetLastSeasonYear();
-    NumberText_SetValue(NumberTextHolder_Access((u8 *)self + 0x2BE0), year, 1, 0);
-    NumberText_SetValue(NumberTextHolder_Access((u8 *)self + 0x2BE4), year, 1, 0);
-    ((VObj662840 *)SeasonOptionsTabHolder_Get((u8 *)self + 0x2BDC))->vf40(lbl_1_bss_228B0);
+    NumberText_SetValue(NumberTextHolder_Access(((TeamReportsMenu *)self)->obj2BE0), year, 1, 0);
+    NumberText_SetValue(NumberTextHolder_Access(((TeamReportsMenu *)self)->obj2BE4), year, 1, 0);
+    ((VObj662840 *)SeasonOptionsTabHolder_Get(((TeamReportsMenu *)self)->obj2BDC))->vf40(lbl_1_bss_228B0);
     TeamReportsMenu_FillDirectoryTab(self);
     ScrollList_SetIndex(self->unk2BA8, lbl_1_bss_228B4, 0, 1);
     TeamReportsMenu_SetStep(self, 0);

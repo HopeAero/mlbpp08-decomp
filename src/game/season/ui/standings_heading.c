@@ -17,7 +17,8 @@
 
 /* Standings Heading: 0x170 bytes. */
 typedef struct StandingsHeading {
-    u8 pad0[0x164];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x160];
     /* 164 */ void *unk164;
     /* 168 */ void *unk168;
     u8 pad16C[0x4];
@@ -398,9 +399,9 @@ struct V607268 {
 /* Prepares the heading of the standings: league and division. */
 void *StandingsHeading_Create(void *arg0) {
     StandingsHelpPrompt_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_154C98);
-    M2C_FIELD(arg0, s32 *, 0x164) = 0;
-    M2C_FIELD(arg0, s32 *, 0x168) = 0;
+    ((StandingsHeading *)arg0)->vtable = ((u8 *)lbl_1_data_154C98);
+    *(s32 *)&((StandingsHeading *)arg0)->unk164 = 0;
+    *(s32 *)&((StandingsHeading *)arg0)->unk168 = 0;
     return arg0;
 }
 
@@ -409,7 +410,7 @@ void *StandingsHeading_Create(void *arg0) {
 extern "C" void *StandingsHeading_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         V6071A4 *obj = ((V6071A4 *)((StandingsHeading *)arg0)->unk168);
-        *(void **)arg0 = ((u8 *)lbl_1_data_154C98);
+        ((StandingsHeading *)arg0)->vtable = ((u8 *)lbl_1_data_154C98);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             ((StandingsHeading *)arg0)->unk168 = 0;

@@ -1,5 +1,8 @@
 /* PackedPlayer, ControlPanel and Player. Code from 0x2B3758 to 0x2B917C of ovl_main. */
 #include "common.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/roster/roster_slot.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/roster/packed_player_data.h"
 #include "game/roster/player.h"
@@ -50,29 +53,11 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
     }
 }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
-typedef struct {
-    u32 pad0 : 16;
-    u32 mode : 2;
-    u32 pad1 : 14;
-    u32 pad2 : 12;
-    u32 flag12 : 1;
-    u32 flag13 : 1;
-    u32 flag14 : 1;
-    u32 flag15 : 1;
-    u32 val16 : 6;
-    u32 pad3 : 10;
-} Bits2B60C8;
 void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
-typedef struct Fn2B8574Dst { u32 pad0 : 16; u32 a : 2; u32 pad1 : 14; u32 pad2 : 12; u32 b : 1; u32 c : 1; u32 d : 1; u32 e : 1; u32 f : 6; u32 pad3 : 10; } Fn2B8574Dst;
 extern u8 *gMiniMatch;
-typedef struct S2B71 { u8 pad[0x4c]; u32 hi : 25; u32 lo : 7; u32 a : 4; u32 b : 1; u32 c : 8; u32 d : 12; u32 rest : 7; } S2B71;
-typedef struct B5F44 { u8 pad[0xAA]; u8 a; u8 pad1[2]; u8 b; u8 c; } B5F44;
-typedef struct Bits50 { u8 pad[0x50]; u32 pad0 : 4; u32 a : 1; u32 pad1 : 8; u32 b : 12; u32 rest : 7; u32 w54_pad : 12; u32 c : 4; u32 d : 4; u32 rest54 : 12; } Bits50;
-typedef struct W54Lo { u8 pad[0x54]; u32 pad0 : 31; u32 a : 1; } W54Lo;
-typedef struct Flag8C { u8 pad[0x8C]; u32 a : 19; u32 b : 1; u32 c : 12; } Flag8C;
 extern u8 fn_1_2B8F7C(void *);
 s32 lbl_1_data_724E0[2];
 static s32 lbl_1_data_724E8[4][4];
@@ -88,9 +73,6 @@ extern "C" {
 #pragma cplusplus reset
 s32 Player_GetNightGameTrait();
 
-typedef struct Bits4C { u32 pad0 : 16; u32 lo3 : 3; u32 mid6 : 6; u32 rest : 7; } Bits4C;
-typedef struct Bits54 { u32 hi12 : 12; u32 rest : 20; } Bits54;
-typedef struct Bits80 { u32 pad0 : 5; u32 b5 : 1; u32 pad6 : 3; u32 f9 : 4; u32 b13 : 1; u32 pad14 : 6; u32 year : 11; u32 b31 : 1; } Bits80;
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
@@ -894,38 +876,38 @@ extern "C" void fn_1_2B485C(u8 *arg0) {
 #pragma cplusplus reset
 extern void Player_Unpack(void *, void *);
 void *ControlPanel_GetOption(void *arg0) {
-    return M2C_FIELD(arg0, void **, 0xE0);
+    return ((void *)((ControlPanel *)arg0)->unkE0);
 }
 
-void Player_UnpackWithRosterEntry(u8 *arg0, const Bits2B60C8 *arg1, void *arg2) {
+void Player_UnpackWithRosterEntry(u8 *arg0, const RosterSlot *arg1, void *arg2) {
     u32 v;
     Player_Unpack(arg0, arg2);
-    v = arg1->mode;
+    v = arg1->level;
     if (v > 2) {
         v = 2;
     }
     ((Player *)arg0)->level = v;
-    if (arg1->flag12) {
-        Traits_SetPinchHitterRole(arg0 + 0x7C, 1);
+    if (arg1->pinchHitter) {
+        Traits_SetPinchHitterRole((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetPinchHitterRole(arg0 + 0x7C, 0);
+        Traits_SetPinchHitterRole((u8 *)((Player *)arg0)->traits, 0);
     }
-    if (arg1->flag13) {
-        Traits_SetPinchRunnerRole(arg0 + 0x7C, 1);
+    if (arg1->pinchRunner) {
+        Traits_SetPinchRunnerRole(arg0 + OFFSET_OF(Player, traits), 1);
     } else {
-        Traits_SetPinchRunnerRole(arg0 + 0x7C, 0);
+        Traits_SetPinchRunnerRole(arg0 + OFFSET_OF(Player, traits), 0);
     }
-    if (arg1->flag14) {
-        Traits_SetDefensiveSubRole(arg0 + 0x7C, 1);
+    if (arg1->defensiveSub) {
+        Traits_SetDefensiveSubRole(arg0 + OFFSET_OF(Player, traits), 1);
     } else {
-        Traits_SetDefensiveSubRole(arg0 + 0x7C, 0);
+        Traits_SetDefensiveSubRole(arg0 + OFFSET_OF(Player, traits), 0);
     }
-    if (arg1->flag15) {
-        Traits_SetDefensiveLiability(arg0 + 0x7C, 1);
+    if (arg1->defensiveLiability) {
+        Traits_SetDefensiveLiability(arg0 + OFFSET_OF(Player, traits), 1);
     } else {
-        Traits_SetDefensiveLiability(arg0 + 0x7C, 0);
+        Traits_SetDefensiveLiability(arg0 + OFFSET_OF(Player, traits), 0);
     }
-    Traits_SetPitcherRole(arg0 + 0x7C, (void *)arg1->val16);
+    Traits_SetPitcherRole(arg0 + OFFSET_OF(Player, traits), (void *)arg1->pitcherRole);
 }
 
 /* Opens the packed record of a player into the one the game works with. */
@@ -941,7 +923,7 @@ void Player_Unpack(void *dst, void *srcAddr) {
     extern u32 fn_1_2B591C(u32 *);
     extern u32 fn_1_2B5928(u32 *);
     extern u32 PackedPlayer_GetOrigin(PackedPlayer *);
-    extern u32 fn_1_2B5940(Bits50 *);
+    extern u32 fn_1_2B5940(PackedPlayer *);
     extern void fn_1_779F4(void *, u8);
     extern u8 PackedPlayer_GetRecordTeam(PackedPlayer *);
     extern void Player_SetRecordTeam(void *, u8);
@@ -956,7 +938,7 @@ void Player_Unpack(void *dst, void *srcAddr) {
     extern void Player_SetAccessory1(void *, u32);
     extern u32 PackedPlayer_GetAccessory2(PackedPlayer *);
     extern void Player_SetAccessory2(void *, u32);
-    extern u32 fn_1_2B59A0(W54Lo *);
+    extern u32 fn_1_2B59A0(PackedPlayer *);
     extern void fn_1_779FC(void *, u32);
     extern u32 PackedPlayer_GetBattingForm(PackedPlayer *);
     extern void Player_SetBattingForm(void *, u16);
@@ -1169,15 +1151,15 @@ void Player_Unpack(void *dst, void *srcAddr) {
     extern void fn_1_3FB5D0(void *, u8 *);
     extern u8 PackedPlayer_GetOwnPitchType(void *);
     extern void Player_SetOwnPitchType(void *, u32);
-    extern s32 PackedPlayer_GetOwnPitchSpeedKept(B5F44 *);
+    extern s32 PackedPlayer_GetOwnPitchSpeedKept(PackedPlayer *);
     extern void Player_SetOwnPitchSpeedKept(void *, s8);
     extern signed char PackedPlayer_GetOwnPitchLateness(void *);
     extern void Player_SetOwnPitchLateness(void *, s8);
     extern signed char PackedPlayer_GetOwnPitchSideBreak(void *);
     extern void Player_SetOwnPitchSideBreak(void *, s8);
-    extern s32 PackedPlayer_GetOwnPitchDrop(B5F44 *);
+    extern s32 PackedPlayer_GetOwnPitchDrop(PackedPlayer *);
     extern void Player_SetOwnPitchDrop(void *, s8);
-    extern s32 PackedPlayer_GetOwnPitchSpeedCut(B5F44 *);
+    extern s32 PackedPlayer_GetOwnPitchSpeedCut(PackedPlayer *);
     extern void Player_SetOwnPitchSpeedCut(void *, s8);
     extern u32 fn_1_4E5A78(void *, u32);
     extern void fn_1_77C70(void *, u32, u32);
@@ -1536,15 +1518,15 @@ char *PackedPlayer_GetLastName(char *p) { return (char *)((PackedPlayer *)p)->la
 
 char *PackedPlayer_GetFirstName(char *p) { return (char *)((PackedPlayer *)p)->firstName; }
 
-u32 fn_1_2B5910(u32 *p) { return (p[0x4c / 4] >> 13) & 7; }
+u32 fn_1_2B5910(u32 *p) { return ((PackedPlayer *)p)->unk4C_16; }
 
-u32 fn_1_2B591C(u32 *p) { return (p[0x4c / 4] >> 7) & 0x3F; }
+u32 fn_1_2B591C(u32 *p) { return ((PackedPlayer *)p)->unk4C_19; }
 
-u32 fn_1_2B5928(u32 *p) { return p[0x4c / 4] & 0x7F; }
+u32 fn_1_2B5928(u32 *p) { return ((PackedPlayer *)p)->unk4C_25; }
 
 u32 PackedPlayer_GetOrigin(PackedPlayer *p) { return p->origin; }
 
-u32 fn_1_2B5940(Bits50 *p) { return p->a; }
+u32 fn_1_2B5940(PackedPlayer *p) { return p->unk50_4; }
 
 u8 PackedPlayer_GetRecordTeam(PackedPlayer *p) {
     return p->recordTeam;
@@ -1562,7 +1544,7 @@ u32 PackedPlayer_GetAccessory1(PackedPlayer *p) { return p->accessory1; }
 
 u32 PackedPlayer_GetAccessory2(PackedPlayer *p) { return p->accessory2; }
 
-u32 fn_1_2B59A0(W54Lo *p) { return p->a; }
+u32 fn_1_2B59A0(PackedPlayer *p) { return p->unk54_31; }
 
 /* Reads a player's batting stance from his stored record. */
 u32 PackedPlayer_GetBattingForm(PackedPlayer *p) { return p->battingForm; }
@@ -1702,8 +1684,8 @@ s8 PackedPlayer_GetTrashTalkTrait(PackedPlayer *arg0) {
 }
 
 s8 PackedPlayer_GetReachTrait(void *arg0) {
-    struct { u32 pad[29]; s32 pad0 : 12; s32 a : 2; s32 rest : 18; } *p = arg0;
-    return p->a;
+    PackedPlayer *p = arg0;
+    return p->reach;
 }
 
 s8 PackedPlayer_GetBuntTacticTrait(PackedPlayer *arg0) {
@@ -1723,13 +1705,13 @@ s8 PackedPlayer_GetStealTacticTrait(PackedPlayer *arg0) {
 }
 
 s8 PackedPlayer_GetAggressiveRunningTrait(void *arg0) {
-    struct { u32 pad[29]; s32 pad0 : 24; s32 a : 2; s32 rest : 6; } *p = arg0;
-    return p->a;
+    PackedPlayer *p = arg0;
+    return p->aggressiveRunning;
 }
 
 s8 PackedPlayer_GetAggressiveFieldingTrait(void *arg0) {
-    struct { u32 pad[29]; s32 pad0 : 26; s32 a : 2; s32 rest : 4; } *p = arg0;
-    return p->a;
+    PackedPlayer *p = arg0;
+    return p->aggressiveFielding;
 }
 
 signed char PackedPlayer_GetPopularBatterTrait(PackedPlayer *p) {
@@ -1878,38 +1860,38 @@ unsigned int PackedPlayer_GetBirthDay(PackedPlayer *p) {
 }
 
 unsigned int fn_1_2B5F14(void *p) {
-    return (*(unsigned int *)((char *)p + 0x8C) >> 13) & 0x1F;
+    return ((PackedPlayer *)p)->unk8C_14;
 }
 
 u32 fn_1_2B5F20(void *arg0) {
-    return (*(u32 *)((u8 *)arg0 + 0x8c) >> 12) & 1;
+    return ((PackedPlayer *)arg0)->unk8C_19;
 }
 
 s32 PackedPlayer_GetVoiceKey(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x90);
+    return ((PackedPlayer *)arg0)->voiceKey;
 }
 
 void *fn_1_2B5F34(void *arg0) {
-    return (u8 *)arg0 + 0xa0;
+    return ((PackedPlayer *)arg0)->ownPitchName;
 }
 
 u8 PackedPlayer_GetOwnPitchType(void *arg0) {
-    return *((u8 *)arg0 + 0xa9);
+    return ((PackedPlayer *)arg0)->ownPitchType;
 }
 
-s32 PackedPlayer_GetOwnPitchSpeedKept(B5F44 *o) { return (s8)o->a; }
+s32 PackedPlayer_GetOwnPitchSpeedKept(PackedPlayer *o) { return (s8)(u8)o->ownPitchSpeedKept; }
 
 signed char PackedPlayer_GetOwnPitchLateness(void *p) {
-    return (signed char)*(unsigned char *)((char *)p + 0xAB);
+    return (s8)*(u8 *)&((PackedPlayer *)p)->ownPitchLateness;
 }
 
 signed char PackedPlayer_GetOwnPitchSideBreak(void *p) {
-    return (signed char)*(unsigned char *)((char *)p + 0xAC);
+    return (s8)*(u8 *)&((PackedPlayer *)p)->ownPitchSideBreak;
 }
 
-s32 PackedPlayer_GetOwnPitchDrop(B5F44 *o) { return (s8)o->b; }
+s32 PackedPlayer_GetOwnPitchDrop(PackedPlayer *o) { return (s8)(u8)o->ownPitchDrop; }
 
-s32 PackedPlayer_GetOwnPitchSpeedCut(B5F44 *o) { return (s8)o->c; }
+s32 PackedPlayer_GetOwnPitchSpeedCut(PackedPlayer *o) { return (s8)(u8)o->ownPitchSpeedCut; }
 
 s32 PackedPlayer_GetZoneUpIn(PackedPlayer *o) { return o->zoneUpIn; }
 
@@ -1957,13 +1939,13 @@ u32 PackedPlayer_GetEarringColor(PackedPlayer *p) { return p->earringColor; }
 
 u32 PackedPlayer_GetGlasses(PackedPlayer *p) { return p->glasses; }
 
-u32 PackedPlayer_GetGlassesColor(u8 *p) { return *(u32 *)(p + 0x5C) >> 28; }
+u32 PackedPlayer_GetGlassesColor(u8 *p) { return ((PackedPlayer *)p)->glassesColor; }
 
-u32 PackedPlayer_GetBarehandTrait(u8 *p) { return (*(u32 *)(p + 0x74) >> 2) & 1; }
+u32 PackedPlayer_GetBarehandTrait(u8 *p) { return ((PackedPlayer *)p)->barehand; }
 
-u32 PackedPlayer_GetPivotManTrait(u8 *p) { return (*(u32 *)(p + 0x74) >> 1) & 1; }
+u32 PackedPlayer_GetPivotManTrait(u8 *p) { return ((PackedPlayer *)p)->pivotMan; }
 
-u32 PackedPlayer_GetPullHitterTrait(u8 *p) { return *(u32 *)(p + 0x74) & 1; }
+u32 PackedPlayer_GetPullHitterTrait(u8 *p) { return ((PackedPlayer *)p)->pullHitter; }
 
 s32 PackedPlayer_GetDayGameTrait(PackedPlayer *arg0) {
     return arg0->dayGame;
@@ -1982,33 +1964,33 @@ u32 PackedPlayer_GetGoodEyeTrait(PackedPlayer *arg0) {
 }
 
 /* Gives a loose player his level and roles from his place in the team. */
-void Player_ReadRosterEntry(u8 *arg0, const Bits2B60C8 *arg1) {
-    u32 v = arg1->mode;
+void Player_ReadRosterEntry(u8 *arg0, const RosterSlot *arg1) {
+    u32 v = arg1->level;
     if (v > 2) {
         v = 2;
     }
     ((Player *)arg0)->level = v;
-    if (arg1->flag12) {
-        Traits_SetPinchHitterRole(arg0 + 0x7C, 1);
+    if (arg1->pinchHitter) {
+        Traits_SetPinchHitterRole((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetPinchHitterRole(arg0 + 0x7C, 0);
+        Traits_SetPinchHitterRole((u8 *)((Player *)arg0)->traits, 0);
     }
-    if (arg1->flag13) {
-        Traits_SetPinchRunnerRole(arg0 + 0x7C, 1);
+    if (arg1->pinchRunner) {
+        Traits_SetPinchRunnerRole(arg0 + OFFSET_OF(Player, traits), 1);
     } else {
-        Traits_SetPinchRunnerRole(arg0 + 0x7C, 0);
+        Traits_SetPinchRunnerRole(arg0 + OFFSET_OF(Player, traits), 0);
     }
-    if (arg1->flag14) {
-        Traits_SetDefensiveSubRole(arg0 + 0x7C, 1);
+    if (arg1->defensiveSub) {
+        Traits_SetDefensiveSubRole(arg0 + OFFSET_OF(Player, traits), 1);
     } else {
-        Traits_SetDefensiveSubRole(arg0 + 0x7C, 0);
+        Traits_SetDefensiveSubRole(arg0 + OFFSET_OF(Player, traits), 0);
     }
-    if (arg1->flag15) {
-        Traits_SetDefensiveLiability(arg0 + 0x7C, 1);
+    if (arg1->defensiveLiability) {
+        Traits_SetDefensiveLiability(arg0 + OFFSET_OF(Player, traits), 1);
     } else {
-        Traits_SetDefensiveLiability(arg0 + 0x7C, 0);
+        Traits_SetDefensiveLiability(arg0 + OFFSET_OF(Player, traits), 0);
     }
-    Traits_SetPitcherRole(arg0 + 0x7C, (void *)arg1->val16);
+    Traits_SetPitcherRole(arg0 + OFFSET_OF(Player, traits), (void *)arg1->pitcherRole);
 }
 
 /* Packs the record of a player to keep it. */
@@ -2022,7 +2004,7 @@ void Player_Pack(void *dst, void *src) {
     extern void fn_1_2B70E4(void *, u32);
     extern u8 fn_1_762D8(u8 *);
     extern void fn_1_2B710C(void *, u32);
-    extern void fn_1_2B7134(S2B71 *, u32);
+    extern void fn_1_2B7134(PackedPlayer *, u32);
     extern void PackedPlayer_SetOrigin(PackedPlayer *, u32);
     extern u8 fn_1_76CAC(void *);
     extern void fn_1_2B7160(void *, int);
@@ -2175,7 +2157,7 @@ void Player_Pack(void *dst, void *src) {
     extern u8 fn_1_76CF8(u8 *);
     extern void fn_1_2B8110(void *, u32);
     extern u32 fn_1_76EDC(void *);
-    extern void fn_1_2B8120(Flag8C *, u32);
+    extern void fn_1_2B8120(PackedPlayer *, u32);
     extern void PackedPlayer_SetVoiceKey(void *, u32);
     extern u8 Player_GetPitchType(void *, u8);
     extern void PackedPlayer_SetPitchType(void *, u8, u8);
@@ -2444,7 +2426,7 @@ void Player_Pack(void *dst, void *src) {
 
 /* Writes the face of a stored player. */
 void PackedPlayer_SetFace(void *arg0, u32 arg1) {
-    ((Bits54 *)((u8 *)arg0 + 0x54))->hi12 = arg1;
+    ((PackedPlayer *)arg0)->face = arg1;
 }
 
 void PackedPlayer_SetId(u16 *arg0, u16 arg1) {
@@ -2454,22 +2436,22 @@ void PackedPlayer_SetId(u16 *arg0, u16 arg1) {
 void fn_1_2B70E4(void *arg0, u32 arg1) {
     if (arg1 < 1) arg1 = 1;
     if (arg1 > 6) arg1 = 6;
-    ((Bits4C *)((u8 *)arg0 + 0x4c))->lo3 = arg1;
+    ((PackedPlayer *)arg0)->unk4C_16 = arg1;
 }
 
 void fn_1_2B710C(void *arg0, u32 arg1) {
     if (arg1 < 1) arg1 = 1;
     if (arg1 > 14) arg1 = 14;
-    ((Bits4C *)((u8 *)arg0 + 0x4c))->mid6 = arg1;
+    ((PackedPlayer *)arg0)->unk4C_19 = arg1;
 }
 
-void fn_1_2B7134(S2B71 *p, u32 v) { p->lo = v; }
+void fn_1_2B7134(PackedPlayer *p, u32 v) { p->unk4C_25 = v; }
 
 void PackedPlayer_SetOrigin(PackedPlayer *p, u32 v) { if (v > 9) v = 9; p->origin = v; }
 
 void fn_1_2B7160(void *arg0, int arg1) {
-    struct { u8 pad[0x50]; u32 a : 4; u32 b : 1; u32 rest : 27; u32 c : 12; u32 d : 4; u32 e : 4; u32 f : 3; u32 rest2 : 9; } *p = arg0;
-    p->b = arg1;
+    PackedPlayer *p = arg0;
+    p->unk50_4 = arg1;
 }
 
 void PackedPlayer_SetRecordTeam(PackedPlayer *p, u32 v) { p->recordTeam = v; }
@@ -2513,11 +2495,11 @@ void PackedPlayer_SetAccessory2(PackedPlayer *arg0, u32 arg1) {
 }
 
 void fn_1_2B721C(void *arg0, u32 arg1) {
-    struct { u32 pad[21]; u32 a : 23; u32 b : 4; u32 c : 4; u32 d : 1; } *p = arg0;
+    PackedPlayer *p = arg0;
     if (arg1 > 2) {
         arg1 = 2;
     }
-    p->d = arg1;
+    p->unk54_31 = arg1;
 }
 
 void PackedPlayer_SetBattingForm(PackedPlayer *arg0, u32 arg1) {
@@ -2965,24 +2947,24 @@ void PackedPlayer_SetQuickTempoTrait(PackedPlayer *o, s8 v) { if (v < 0) v = 0; 
 void PackedPlayer_SetPopularPitcherTrait(void *arg0, s8 arg1) {
     if (arg1 < 0) arg1 = 0;
     if (arg1 > 1) arg1 = 1;
-    ((Bits80 *)((u8 *)arg0 + 0x80))->b5 = arg1;
+    ((PackedPlayer *)arg0)->popularPitcher = arg1;
 }
 
 void fn_1_2B8040(void *arg0, u32 arg1) {
-    ((Bits80 *)((u8 *)arg0 + 0x80))->f9 = arg1;
+    ((PackedPlayer *)arg0)->unk80_9 = arg1;
 }
 
 void PackedPlayer_SetRookie(void *arg0, s8 arg1) {
     if (arg1 < 0) arg1 = 0;
     if (arg1 > 1) arg1 = 1;
-    ((Bits80 *)((u8 *)arg0 + 0x80))->b13 = arg1;
+    ((PackedPlayer *)arg0)->rookie = arg1;
 }
 
 /* Writes the year a player was born, between 1900 and 2047, on his stored record. */
 void PackedPlayer_SetBirthYear(void *arg0, u32 arg1) {
     if (arg1 < 1900) arg1 = 1900;
     if (arg1 > 2047) arg1 = 2047;
-    ((Bits80 *)((u8 *)arg0 + 0x80))->year = arg1;
+    ((PackedPlayer *)arg0)->birthYear = arg1;
 }
 
 void PackedPlayer_SetBirthMonth(PackedPlayer *arg0, u32 arg1) {
@@ -3003,26 +2985,26 @@ void PackedPlayer_SetProYears(PackedPlayer *arg0, u32 arg1) {
 }
 
 void fn_1_2B8110(void *arg0, u32 arg1) {
-    struct { u32 pre : 14; u32 f : 5; u32 rest : 13; } *p = (void *)((u8 *)arg0 + 0x8c);
-    p->f = arg1;
+    PackedPlayer *p = arg0;
+    p->unk8C_14 = arg1;
 }
 
-void fn_1_2B8120(Flag8C *arg0, u32 arg1) {
+void fn_1_2B8120(PackedPlayer *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
-    arg0->b = arg1;
+    arg0->unk8C_19 = arg1;
 }
 
 void PackedPlayer_SetVoiceKey(void *arg0, u32 arg1) {
-    *(u32 *)((u8 *)arg0 + 0x90) = arg1;
+    ((PackedPlayer *)arg0)->voiceKey = arg1;
 }
 
 void PackedPlayer_SetOwnPitchType(void *arg0, u32 arg1) {
     if (arg1 > 0x1C) {
         arg1 = 0x1C;
     }
-    *(u8 *)((u8 *)arg0 + 0xA9) = arg1;
+    ((PackedPlayer *)arg0)->ownPitchType = arg1;
 }
 
 void PackedPlayer_SetOwnPitchSpeedKept(void *arg0, s8 arg1) {
@@ -3032,7 +3014,7 @@ void PackedPlayer_SetOwnPitchSpeedKept(void *arg0, s8 arg1) {
     if (arg1 > 2) {
         arg1 = 2;
     }
-    *(s8 *)((u8 *)arg0 + 0xAA) = arg1;
+    ((PackedPlayer *)arg0)->ownPitchSpeedKept = arg1;
 }
 
 void PackedPlayer_SetOwnPitchLateness(void *arg0, s8 arg1) {
@@ -3042,7 +3024,7 @@ void PackedPlayer_SetOwnPitchLateness(void *arg0, s8 arg1) {
     if (arg1 > 5) {
         arg1 = 5;
     }
-    *(s8 *)((u8 *)arg0 + 0xAB) = arg1;
+    ((PackedPlayer *)arg0)->ownPitchLateness = arg1;
 }
 
 /* Writes in the stored record how far a pitcher's own pitch breaks to the side. */
@@ -3053,7 +3035,7 @@ void PackedPlayer_SetOwnPitchSideBreak(void *arg0, s8 arg1) {
     if (arg1 > 30) {
         arg1 = 30;
     }
-    *(s8 *)((u8 *)arg0 + 0xAC) = arg1;
+    ((PackedPlayer *)arg0)->ownPitchSideBreak = arg1;
 }
 
 /* Writes in the stored record how far a pitcher's own pitch drops. */
@@ -3064,7 +3046,7 @@ void PackedPlayer_SetOwnPitchDrop(void *arg0, s8 arg1) {
     if (arg1 > 30) {
         arg1 = 30;
     }
-    *(s8 *)((u8 *)arg0 + 0xAD) = arg1;
+    ((PackedPlayer *)arg0)->ownPitchDrop = arg1;
 }
 
 /* Writes in the stored record how much slower a pitcher's own pitch is. */
@@ -3075,7 +3057,7 @@ void PackedPlayer_SetOwnPitchSpeedCut(void *arg0, s8 arg1) {
     if (arg1 > 30) {
         arg1 = 30;
     }
-    *(s8 *)((u8 *)arg0 + 0xAE) = arg1;
+    ((PackedPlayer *)arg0)->ownPitchSpeedCut = arg1;
 }
 
 void PackedPlayer_SetZoneUpIn(PackedPlayer *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->zoneUpIn = v; }
@@ -3092,7 +3074,7 @@ void PackedPlayer_SetZoneAway(PackedPlayer *o, s32 v) { if (v < -1) v = -1; if (
 
 void PackedPlayer_SetZoneDownIn(PackedPlayer *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->zoneDownIn = v; }
 
-void PackedPlayer_SetZoneDown(struct { u8 pad[0x68]; s32 pad0 : 10; s32 a : 2; s32 rest : 20; } *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->a = v; }
+void PackedPlayer_SetZoneDown(PackedPlayer *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->zoneDown = v; }
 
 void PackedPlayer_SetZoneDownAway(PackedPlayer *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->zoneDownAway = v; }
 
@@ -3129,13 +3111,13 @@ void PackedPlayer_SetGoodEyeTrait(PackedPlayer *o, s32 v) { if (v != 0) o->goodE
 extern s32 Traits_HasDefensiveLiability(void *);
 extern u32 Traits_GetPitcherRole(void *);
 /* Reads the level and the role marks of a player, the ones chosen in Role Setup. */
-void Player_GetRoleSettings(Fn2B8574Dst *arg0, u8 *arg1) {
-    arg0->a = arg1[0x55];
-    arg0->b = (s8)Traits_HasPinchHitterRole((u32 *)(arg1 + 0x7C)) != 0;
-    arg0->c = (s8)Traits_HasPinchRunnerRole((u32 *)(arg1 + 0x7C)) != 0;
-    arg0->d = (s8)Traits_HasDefensiveSubRole((u32 *)(arg1 + 0x7C)) != 0;
-    arg0->e = (s8)Traits_HasDefensiveLiability(arg1 + 0x7C) != 0;
-    arg0->f = Traits_GetPitcherRole(arg1 + 0x7C);
+void Player_GetRoleSettings(RosterSlot *arg0, u8 *arg1) {
+    arg0->level = ((Player *)arg1)->level;
+    arg0->pinchHitter = (s8)Traits_HasPinchHitterRole((u32 *)((Player *)arg1)->traits) != 0;
+    arg0->pinchRunner = (s8)Traits_HasPinchRunnerRole((u32 *)(arg1 + OFFSET_OF(Player, traits))) != 0;
+    arg0->defensiveSub = (s8)Traits_HasDefensiveSubRole((u32 *)(arg1 + OFFSET_OF(Player, traits))) != 0;
+    arg0->defensiveLiability = (s8)Traits_HasDefensiveLiability(arg1 + OFFSET_OF(Player, traits)) != 0;
+    arg0->pitcherRole = Traits_GetPitcherRole(arg1 + OFFSET_OF(Player, traits));
 }
 
 /* 0 if the position (1-9) is his main one, 1 if his aptitude there is 3 or more, 2 if not. */
@@ -3436,7 +3418,7 @@ u8 fn_1_2B8F24(int arg0) {
 
 #pragma dont_inline on
 u8 fn_1_2B8F7C(void *arg0) {
-    return arg0 != (void *)(gMatch + 0x6D8);
+    return arg0 != (void *)((MatchState *)gMatch)->teamData;
 }
 #pragma dont_inline reset
 

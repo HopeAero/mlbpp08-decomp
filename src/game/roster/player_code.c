@@ -1,5 +1,6 @@
 /* Player, Match and Input. Code from 0x7462C to 0x7D8B0 of ovl_main. */
 #include "common.h"
+#include "game/match/at_bat/at_bat_state.h"
 #include "engine/file/files.h"
 #include "game/roster/player.h"
 #include "game/match/match_state.h"
@@ -49,7 +50,7 @@ static inline s32 Unk78838_Side(Unk78838Obj *o) {
 }
 static inline s32 Unk7D614_Side(u8 *arg0) {
     s32 i;
-    u8 *p = gMatch + 0x6D8;
+    u8 *p = (u8 *)((MatchState *)gMatch)->teamData;
     for (i = 0; i < 2; i++) {
         if (arg0 == p) {
             return i;
@@ -128,6 +129,10 @@ typedef struct Unk23118Flags14C {
 } Unk23118Flags14C;
 
 void* Stadium_Get(void);
+typedef struct Defense {
+    /* 0000 */ u8 pad0[0x1C];
+    /* 001C */ u8 obj1C[0x4];
+} Defense;
 extern void* gStadium[];
 extern void Traits_SetPopularBatter(void *, s32);
 extern void Traits_SetSwing(void *, s8);
@@ -136,7 +141,7 @@ extern void Defense_ResetCustomOutfield(u8 *, u8 *, s32);
 /* Puts the four formations made by the players back to the ones the game brings. */
 void Defense_ResetCustomFormations(u8 *arg0) {
     u8 *first;
-    u8 *second = arg0 + 0x1C;
+    u8 *second = ((Defense *)arg0)->obj1C;
     s32 i;
 
     for (i = 0, first = arg0; i < 2; i++, first += 0xE, second += 0xE) {
@@ -224,7 +229,7 @@ u8 *Defense_GetCustomFormation(u8 *arg0, s32 arg1, s32 arg2) {
     if (arg2 == 0) {
         return arg0 + arg1 * 0xE;
     }
-    return arg0 + arg1 * 0xE + 0x1C;
+    return ((Defense *)arg0)->obj1C + arg1 * 0xE;
 }
 
 /* Tells whether an infielder of a custom formation stands exactly as in one of the game's: in, back or to the
@@ -505,63 +510,63 @@ void Player_ReadCodeBattingTraits(void * self, u8 * p_) {
 
 /* Sets whether a player who does not pitch is a favourite of the fans. */
 void Player_SetPopularBatterTrait(void *arg0, s8 arg1) {
-    Traits_SetPopularBatter((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetPopularBatter((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 /* Sets whether the player is used as a pinch hitter. */
 void Player_SetPinchHitterRoleTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetPinchHitterRole((u8 *)arg0 + 0x7C, 1);
+        Traits_SetPinchHitterRole((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetPinchHitterRole((u8 *)arg0 + 0x7C, 0);
+        Traits_SetPinchHitterRole((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
 /* Sets whether the player is used as a defensive replacement. */
 void Player_SetDefensiveSubTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetDefensiveSubRole((u8 *)arg0 + 0x7C, 1);
+        Traits_SetDefensiveSubRole((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetDefensiveSubRole((u8 *)arg0 + 0x7C, 0);
+        Traits_SetDefensiveSubRole((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
 /* Sets whether the player is used as a pinch runner. */
 void Player_SetPinchRunnerTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetPinchRunnerRole((u8 *)arg0 + 0x7C, 1);
+        Traits_SetPinchRunnerRole((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetPinchRunnerRole((u8 *)arg0 + 0x7C, 0);
+        Traits_SetPinchRunnerRole((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
 /* Sets whether the player often swings for power or for contact. */
 void Player_SetSwingTrait(void *arg0, s8 arg1) {
-    Traits_SetSwing((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetSwing((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 /* Sets whether the player is a liability on defense. */
 void Player_SetDefensiveLiabilityTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetDefensiveLiability((u8 *)arg0 + 0x7C, 1);
+        Traits_SetDefensiveLiability((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetDefensiveLiability((u8 *)arg0 + 0x7C, 0);
+        Traits_SetDefensiveLiability((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
 extern void Traits_SetPatience(void *, s8);
 /* Sets whether the player swings from the first pitch or waits for his pitch. */
 void Player_SetPatienceTrait(void *arg0, s8 arg1) {
-    Traits_SetPatience((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetPatience((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetHotHitter(void *, s32);
 /* Sets whether the player heats up with each hit. */
 void Player_SetHotHitterTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetHotHitter((u8 *)arg0 + 0x7C, 1);
+        Traits_SetHotHitter((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetHotHitter((u8 *)arg0 + 0x7C, 0);
+        Traits_SetHotHitter((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
@@ -569,9 +574,9 @@ extern void Traits_SetBackToBack(void *, s32);
 /* Sets whether the player hits well after the previous batter got a hit. */
 void Player_SetBackToBackTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetBackToBack((u8 *)arg0 + 0x7C, 1);
+        Traits_SetBackToBack((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetBackToBack((u8 *)arg0 + 0x7C, 0);
+        Traits_SetBackToBack((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
@@ -579,25 +584,25 @@ extern void Traits_SetToughOut(void *, s32);
 /* Sets whether the player has excellent bat control. */
 void Player_SetToughOutTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetToughOut((u8 *)arg0 + 0x7C, 1);
+        Traits_SetToughOut((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetToughOut((u8 *)arg0 + 0x7C, 0);
+        Traits_SetToughOut((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
 extern void Traits_SetGoldGlover(void *, s32);
 /* Sets whether the player is a top class fielder. */
 void Player_SetGoldGloverTrait(void *arg0, s8 arg1) {
-    Traits_SetGoldGlover((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetGoldGlover((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 extern void Traits_SetRallyHitter(void *, s32);
 /* Sets whether the player hits well when his team is losing. */
 void Player_SetRallyHitterTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetRallyHitter((u8 *)arg0 + 0x7C, 1);
+        Traits_SetRallyHitter((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetRallyHitter((u8 *)arg0 + 0x7C, 0);
+        Traits_SetRallyHitter((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
@@ -605,9 +610,9 @@ extern void Traits_SetOppositeField(void *, s32);
 /* Sets whether the player is good at hitting to the opposite field. */
 void Player_SetOppositeFieldTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetOppositeField((u8 *)arg0 + 0x7C, 1);
+        Traits_SetOppositeField((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetOppositeField((u8 *)arg0 + 0x7C, 0);
+        Traits_SetOppositeField((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
@@ -615,24 +620,24 @@ extern void Traits_SetSprayHitter(void *, s32);
 /* Sets whether the player hits well to all fields. */
 void Player_SetSprayHitterTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetSprayHitter((u8 *)arg0 + 0x7C, 1);
+        Traits_SetSprayHitter((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetSprayHitter((u8 *)arg0 + 0x7C, 0);
+        Traits_SetSprayHitter((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
 void Player_SetWalkOffTrait(void *arg0, void *arg1);
 void Player_SetWalkOffTrait(void *arg0, void *arg1) {
-    Traits_SetWalkOff((s32)((char *)arg0 + 0x7C), arg1);
+    Traits_SetWalkOff((s32)((u8 *)((Player *)arg0)->traits), arg1);
 }
 
 extern void Traits_SetHitForAvg(void *, s32);
 /* Sets whether the player gets many hits. */
 void Player_SetHitForAvgTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetHitForAvg((u8 *)arg0 + 0x7C, 1);
+        Traits_SetHitForAvg((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetHitForAvg((u8 *)arg0 + 0x7C, 0);
+        Traits_SetHitForAvg((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
@@ -640,30 +645,30 @@ extern void Traits_SetPowerHitter(void *, s32);
 /* Sets whether the player gets many home runs. */
 void Player_SetPowerHitterTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetPowerHitter((u8 *)arg0 + 0x7C, 1);
+        Traits_SetPowerHitter((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetPowerHitter((u8 *)arg0 + 0x7C, 0);
+        Traits_SetPowerHitter((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
 extern void Traits_SetBunt(void *, s8);
 /* Sets how well the player bunts: normal, good or great. */
 void Player_SetBuntTrait(void *arg0, s8 arg1) {
-    Traits_SetBunt((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetBunt((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 void Player_SetBasesLoadedTrait(void *arg0, void *arg1);
 void Player_SetBasesLoadedTrait(void *arg0, void *arg1) {
-    Traits_SetBasesLoaded((s32)((char *)arg0 + 0x7C), arg1);
+    Traits_SetBasesLoaded((s32)((u8 *)((Player *)arg0)->traits), arg1);
 }
 
 extern void Traits_SetPinchHitter(void *, s32);
 /* Sets whether the player is a good pinch hitter. */
 void Player_SetPinchHitterTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetPinchHitter((u8 *)arg0 + 0x7C, 1);
+        Traits_SetPinchHitter((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetPinchHitter((u8 *)arg0 + 0x7C, 0);
+        Traits_SetPinchHitter((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
@@ -671,9 +676,9 @@ extern void Traits_SetTwoStrikeWeakness(void *, s32);
 /* Sets whether the player bats poorly with two strikes. */
 void Player_SetTwoStrikeWeaknessTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetTwoStrikeWeakness((u8 *)arg0 + 0x7C, 1);
+        Traits_SetTwoStrikeWeakness((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetTwoStrikeWeakness((u8 *)arg0 + 0x7C, 0);
+        Traits_SetTwoStrikeWeakness((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
@@ -681,113 +686,113 @@ extern void Traits_SetFirstPitch(void *, s32);
 /* Sets whether the player is good against the first pitch. */
 void Player_SetFirstPitchTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetFirstPitch((u8 *)arg0 + 0x7C, 1);
+        Traits_SetFirstPitch((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetFirstPitch((u8 *)arg0 + 0x7C, 0);
+        Traits_SetFirstPitch((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
 extern void Traits_SetTrashTalk(void *, s32);
 /* Sets whether the catcher unsettles hitters with his comments. */
 void Player_SetTrashTalkTrait(void *arg0, s8 arg1) {
-    Traits_SetTrashTalk((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetTrashTalk((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 /* Sets whether the player is good at catching barehanded. */
 void Player_SetBarehandTrait(void *arg0, s32 arg1) {
     if (arg1) {
-        Traits_SetBarehand((u8 *)arg0 + 0x7C, 1);
+        Traits_SetBarehand((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetBarehand((u8 *)arg0 + 0x7C, 0);
+        Traits_SetBarehand((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
 void Player_SetPullHitterTrait_75888(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetPullHitter((u8 *)arg0 + 0x7C, 1);
+        Traits_SetPullHitter((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetPullHitter((u8 *)arg0 + 0x7C, 0);
+        Traits_SetPullHitter((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
 /* Sets how good the player is at stealing bases. */
 void Player_SetStealingTrait(void *arg0, s8 arg1) {
-    Traits_SetStealing((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetStealing((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetTackle(void *, s32);
 /* Sets whether the player runs into the catcher to score. */
 void Player_SetTackleTrait(void *arg0, s8 arg1) {
-    Traits_SetTackle((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetTackle((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 extern void Traits_SetAggressiveRunning(void *, s32);
 /* Sets whether the player runs the bases aggressively. */
 void Player_SetAggressiveRunningTrait(void *arg0, s8 arg1) {
-    Traits_SetAggressiveRunning((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetAggressiveRunning((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 /* Sets how good the player is at running the bases. */
 void Player_SetBaseRunningTrait(void *arg0, s8 arg1) {
-    Traits_SetBaseRunning((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetBaseRunning((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 void Player_SetHeadfirstSlideTrait(void *arg0, void *arg1);
 void Player_SetHeadfirstSlideTrait(void *arg0, void *arg1) {
-    Traits_SetHeadfirstSlide((s32)((char *)arg0 + 0x7C), arg1);
+    Traits_SetHeadfirstSlide((s32)((u8 *)((Player *)arg0)->traits), arg1);
 }
 
 extern void Traits_SetOwnManner(void *, s32);
 /* Sets whether the player has his own way of standing and walking off, instead of a random one. */
 void Player_SetOwnMannerTrait(void *arg0, s8 arg1) {
-    Traits_SetOwnManner((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetOwnManner((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 /* Sets how accurate the player's throws are. */
 void Player_SetThrowingTrait(void *arg0, s8 arg1) {
-    Traits_SetThrowing((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetThrowing((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetBlocker(void *, s32);
 /* Sets whether the catcher protects the plate well. */
 void Player_SetBlockerTrait(void *arg0, s8 arg1) {
-    Traits_SetBlocker((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetBlocker((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 extern void Traits_SetStealTactic(void *, s8);
 /* Sets whether the player steals often or seldom. */
 void Player_SetStealTacticTrait(void *arg0, s8 arg1) {
-    Traits_SetStealTactic((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetStealTactic((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetIntimidatingHitter(void *, s32);
 /* Sets whether the player makes pitchers nervous. */
 void Player_SetIntimidatingHitterTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetIntimidatingHitter((u8 *)arg0 + 0x7C, 1);
+        Traits_SetIntimidatingHitter((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetIntimidatingHitter((u8 *)arg0 + 0x7C, 0);
+        Traits_SetIntimidatingHitter((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
 /* Sets whether the player lifts or lowers the morale of the team. */
 void Player_SetTeamMoraleTrait(void *arg0, s8 arg1) {
-    Traits_SetTeamMorale((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetTeamMorale((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetMoodMaker(void *, s32);
 /* Sets whether the player's batting changes the mood of the team. */
 void Player_SetMoodMakerTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetMoodMaker((u8 *)arg0 + 0x7C, 1);
+        Traits_SetMoodMaker((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetMoodMaker((u8 *)arg0 + 0x7C, 0);
+        Traits_SetMoodMaker((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
 /* Gives how easily the player gets hurt. */
 void Player_SetInjuryTrait(void *arg0, s8 arg1) {
-    Traits_SetInjury((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetInjury((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 /* Sets how much the condition changes what the player does. */
@@ -798,33 +803,33 @@ void Player_SetConsistencyTrait(u8 *arg0, s8 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
-    Traits_SetConsistency(arg0 + 0x7C, arg1);
+    Traits_SetConsistency((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetReach(void *, s8);
 /* Sets whether the player reaches farther or less far than normal for a ball; the game never shows it. */
 void Player_SetReachTrait(void *arg0, s8 arg1) {
-    Traits_SetReach((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetReach((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetErrorProne(void *, s32);
 /* Sets whether the player makes errors under pressure. */
 void Player_SetErrorProneTrait(void *arg0, s8 arg1) {
-    Traits_SetErrorProne((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetErrorProne((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 /* Sets whether the player bunts to advance runners or never does. */
 void Player_SetBuntTacticTrait(void *arg0, s8 arg1) {
-    Traits_SetBuntTactic((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetBuntTactic((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetTableSetter(void *, s32);
 /* Sets whether the player is good at getting on base. */
 void Player_SetTableSetterTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetTableSetter((u8 *)arg0 + 0x7C, 1);
+        Traits_SetTableSetter((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetTableSetter((u8 *)arg0 + 0x7C, 0);
+        Traits_SetTableSetter((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
@@ -832,46 +837,46 @@ extern void Traits_SetBreakup(void *, s32);
 /* Sets whether the player breaks up double plays. */
 void Player_SetBreakupTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetBreakup((u8 *)arg0 + 0x7C, 1);
+        Traits_SetBreakup((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetBreakup((u8 *)arg0 + 0x7C, 0);
+        Traits_SetBreakup((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
 extern void Traits_SetLaserBeam(void *, s32);
 /* Sets whether the player throws low and fast from the outfield. */
 void Player_SetLaserBeamTrait(void *arg0, s8 arg1) {
-    Traits_SetLaserBeam((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetLaserBeam((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 extern void Traits_SetRefined(void *, s32);
 /* Sets whether the player is a smart hitter with a great swing. */
 void Player_SetRefinedTrait(void *arg0, s8 arg1) {
     if (arg1) {
-        Traits_SetRefined((u8 *)arg0 + 0x7C, 1);
+        Traits_SetRefined((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetRefined((u8 *)arg0 + 0x7C, 0);
+        Traits_SetRefined((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
 extern void Traits_SetAggressiveFielding(void *, s32);
 /* Sets whether the player fields aggressively. */
 void Player_SetAggressiveFieldingTrait(void *arg0, s8 arg1) {
-    Traits_SetAggressiveFielding((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetAggressiveFielding((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 extern void Traits_SetSpiderCatch(void *, s32);
 /* Sets whether the player can climb the outfield wall. */
 void Player_SetSpiderCatchTrait(void *arg0, s8 arg1) {
-    Traits_SetSpiderCatch((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetSpiderCatch((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 /* Sets whether the player turns double plays easily. */
 void Player_SetPivotManTrait(void *arg0, s32 arg1) {
     if (arg1) {
-        Traits_SetPivotMan((u8 *)arg0 + 0x7C, 1);
+        Traits_SetPivotMan((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetPivotMan((u8 *)arg0 + 0x7C, 0);
+        Traits_SetPivotMan((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 
@@ -883,17 +888,17 @@ void Player_SetDayGameTrait(u8 *arg0, s32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
-    Traits_SetDayGame(arg0 + 0x7C, arg1);
+    Traits_SetDayGame((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 void Player_SetRainTrait(void *arg0, void *arg1);
 void Player_SetRainTrait(void *arg0, void *arg1) {
-    Traits_SetRain((s32)((char *)arg0 + 0x7C), arg1);
+    Traits_SetRain((s32)((u8 *)((Player *)arg0)->traits), arg1);
 }
 
 void Player_SetNightGameTrait(void *arg0, void *arg1);
 void Player_SetNightGameTrait(void *arg0, void *arg1) {
-    Traits_SetNightGame((s32)((char *)arg0 + 0x7C), arg1);
+    Traits_SetNightGame((s32)((u8 *)((Player *)arg0)->traits), arg1);
 }
 
 extern void Traits_SetInfieldHit(void *, s32);
@@ -905,7 +910,7 @@ void Player_SetInfieldHitTrait(u8 *arg0, s8 arg1) {
     if (arg1 > 2) {
         arg1 = 2;
     }
-    Traits_SetInfieldHit(arg0 + 0x7C, arg1);
+    Traits_SetInfieldHit((u8 *)((Player *)arg0)->traits, arg1);
 }
 typedef struct {
     u8 p0[8];
@@ -1020,185 +1025,185 @@ void Player_ReadCodePitchingTraits(void * self, u8 * d_) {
 extern void Traits_SetPopularPitcher(void *, s32);
 /* Sets whether the pitcher is a favourite of the fans. */
 void Player_SetPopularPitcherTrait(void *arg0, s8 arg1) {
-    Traits_SetPopularPitcher((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetPopularPitcher((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 extern void Traits_SetPitchMix(void *, s8);
 /* Sets whether the pitcher throws mostly fastballs or mostly breaking balls. */
 void Player_SetPitchMixTrait(void *arg0, s8 arg1) {
-    Traits_SetPitchMix((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetPitchMix((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetBattler(void *, s32);
 /* Sets whether the player pitches full of fighting spirit. */
 void Player_SetBattlerTrait(void *arg0, s8 arg1) {
-    Traits_SetBattler((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetBattler((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 extern void Traits_SetQuickTempo(void *, s32);
 /* Sets whether the pitcher works at a quick tempo. */
 void Player_SetQuickTempoTrait(void *arg0, s8 arg1) {
-    Traits_SetQuickTempo((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetQuickTempo((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 /* Sets how the player pitches after giving up a hit. */
 void Player_SetAfterHitTrait(void *arg0, s8 arg1) {
-    Traits_SetAfterHit((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetAfterHit((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 /* Sets how the pitcher does with runners in scoring position. */
 void Player_SetPinchPitchingTrait(void *arg0, s8 arg1) {
-    Traits_SetPinchPitching((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetPinchPitching((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetPoorSetPosition(void *, s32);
 /* Sets whether the pitcher does badly with runners on base. */
 void Player_SetPoorSetPositionTrait(void *arg0, s8 arg1) {
-    Traits_SetPoorSetPosition((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetPoorSetPosition((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 extern void Traits_SetSlowStarter(void *, s32);
 /* Sets whether the pitcher is slow at getting going. */
 void Player_SetSlowStarterTrait(void *arg0, s8 arg1) {
-    Traits_SetSlowStarter((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetSlowStarter((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 extern void Traits_SetPoorCloser(void *, s32);
 /* Sets whether the pitcher does badly when closing out a game. */
 void Player_SetPoorCloserTrait(void *arg0, s8 arg1) {
-    Traits_SetPoorCloser((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetPoorCloser((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 /* Sets whether a pitcher throws a heavy ball, hard to hit far, or a light one. */
 void Player_SetHeavyBallTrait(void *arg0, s8 arg1) {
-    Traits_SetHeavyBall((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetHeavyBall((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 /* Sets whether the pitcher tends to win or to lose games by luck. */
 void Player_SetLuckTrait(void *arg0, s8 arg1) {
-    Traits_SetLuck((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetLuck((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetGyroball(void *, s32);
 /* Sets whether the pitcher's ball spins like a gyroscope. */
 void Player_SetGyroballTrait(void *arg0, s8 arg1) {
-    Traits_SetGyroball((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetGyroball((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 /* Sets how fast the pitcher recovers from being tired. */
 void Player_SetRecoveryTrait(void *arg0, s8 arg1) {
-    Traits_SetRecovery((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetRecovery((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetStrongFinisher(void *, s32);
 /* Sets whether the pitcher does well in the late innings. */
 void Player_SetStrongFinisherTrait(void *arg0, s8 arg1) {
-    Traits_SetStrongFinisher((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetStrongFinisher((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 extern void Traits_SetPickoff(void *, s32);
 /* Sets whether a pitcher is good at throwing to the bases. */
 void Player_SetPickoffTrait(void *arg0, s8 arg1) {
-    Traits_SetPickoff((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetPickoff((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 extern void Traits_SetReflexes(void *, s32);
 /* Sets whether the pitcher fields well the balls hit back to him. */
 void Player_SetReflexesTrait(void *arg0, s8 arg1) {
-    Traits_SetReflexes((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetReflexes((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 extern void Traits_SetShortTemper(void *, s32);
 /* Sets whether the player loses his cool when he is hit. */
 void Player_SetShortTemperTrait(void *arg0, s8 arg1) {
-    Traits_SetShortTemper((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetShortTemper((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 extern void Traits_SetWild(void *, s32);
 /* Sets whether the pitcher walks many batters. */
 void Player_SetWildTrait(void *arg0, s8 arg1) {
-    Traits_SetWild((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetWild((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 /* Sets how much the condition changes what the pitcher does. */
 void Player_SetPitcherConsistencyTrait(void *arg0, s8 arg1) {
-    Traits_SetPitcherConsistency((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetPitcherConsistency((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 /* Sets how the pitcher does against left-handed batters. */
 void Player_SetVersusLeftyBatterTrait(void *arg0, s8 arg1) {
-    Traits_SetVersusLeftyBatter((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetVersusLeftyBatter((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetIntimidatingPitcher(void *, s32);
 /* Sets whether the pitcher makes batters nervous. */
 void Player_SetIntimidatingPitcherTrait(void *arg0, s8 arg1) {
-    Traits_SetIntimidatingPitcher((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetIntimidatingPitcher((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 /* Sets whether a badly thrown pitch tends to miss the middle or go right there. */
 void Player_SetSafePitchTrait(void *arg0, s8 arg1) {
-    Traits_SetSafePitch((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetSafePitch((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetPokerFace(void *, s32);
 /* Sets whether the player shows no tiredness or feelings. */
 void Player_SetPokerFaceTrait(void *arg0, s8 arg1) {
-    Traits_SetPokerFace((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetPokerFace((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 /* Sets how quick the pitcher delivers with runners on. */
 void Player_SetQuickReleaseTrait(void *arg0, s8 arg1) {
-    Traits_SetQuickRelease((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetQuickRelease((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetNaturalCut(void *, s32);
 /* Sets whether the pitcher's fastball sometimes turns inside or outside. */
 void Player_SetNaturalCutTrait(void *arg0, s8 arg1) {
-    Traits_SetNaturalCut((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetNaturalCut((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 extern void Traits_SetCareless(void *, s32);
 /* Sets whether the pitcher relaxes too much against weak batters. */
 void Player_SetCarelessTrait(void *arg0, s8 arg1) {
-    Traits_SetCareless((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetCareless((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 /* Sets how much spin the pitcher's breaking balls have. */
 void Player_SetBreakingSpinTrait(void *arg0, s8 arg1) {
-    Traits_SetBreakingSpin((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetBreakingSpin((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetLowPitch(void *, s32);
 /* Sets whether the pitcher controls low pitches well. */
 void Player_SetLowPitchTrait(void *arg0, s8 arg1) {
-    Traits_SetLowPitch((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetLowPitch((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 /* Sets how much life the pitcher's fastball has. */
 void Player_SetFastballLifeTrait(void *arg0, s8 arg1) {
-    Traits_SetFastballLife((u8 *)arg0 + 0x7C, arg1);
+    Traits_SetFastballLife((u8 *)((Player *)arg0)->traits, arg1);
 }
 
 extern void Traits_SetSameDelivery(void *, s32);
 /* Sets whether the pitcher's motion hides what he throws. */
 void Player_SetSameDeliveryTrait(void *arg0, s8 arg1) {
-    Traits_SetSameDelivery((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetSameDelivery((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 extern void Traits_SetDrK(void *, s32);
 /* Sets whether the pitcher does well with two strikes. */
 void Player_SetDrKTrait(void *arg0, s8 arg1) {
-    Traits_SetDrK((u8 *)arg0 + 0x7C, arg1 != 0);
+    Traits_SetDrK((u8 *)((Player *)arg0)->traits, arg1 != 0);
 }
 
 extern void Traits_SetGoodEye(void *, s32);
 /* Sets whether the player tells balls from strikes well. */
 void Player_SetGoodEyeTrait(void *arg0, s32 arg1) {
     if (arg1) {
-        Traits_SetGoodEye((u8 *)arg0 + 0x7C, 1);
+        Traits_SetGoodEye((u8 *)((Player *)arg0)->traits, 1);
     } else {
-        Traits_SetGoodEye((u8 *)arg0 + 0x7C, 0);
+        Traits_SetGoodEye((u8 *)((Player *)arg0)->traits, 0);
     }
 }
 #pragma dont_inline on
@@ -2018,7 +2023,7 @@ void Player_SetClutchTrait(void *arg0, s8 arg1) {
 }
 
 void Player_SetCatcherTrait(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x7A) = arg1;
+    *(s8 *)&((Player *)arg0)->catcherSkill = arg1;
 }
 
 /* Sets how fast a pitcher throws, between 80 and 170 km/h. */
@@ -2047,9 +2052,9 @@ void fn_1_77ACC(void *arg0, u8 arg1) {
 /* Marks whether a player is a rookie. */
 void Player_SetRookie(void *arg0, s8 arg1) {
     if (arg1 != 0) {
-        M2C_FIELD(arg0, s8 *, 0x94) |= 8;
+        *(s8 *)&((Player *)arg0)->isRookie |= 8;
     } else {
-        M2C_FIELD(arg0, s8 *, 0x94) &= ~8;
+        *(s8 *)&((Player *)arg0)->isRookie &= ~8;
     }
 }
 
@@ -2126,7 +2131,7 @@ void Player_SetOwnPitchSideBreak(void *arg0, s8 arg1) {
     if (arg1 > 30) {
         arg1 = 30;
     }
-    *(s8 *)((u8 *)arg0 + 0xBF) = arg1;
+    *(s8 *)&((Player *)arg0)->ownPitchSideBreak = arg1;
 }
 
 /* Sets how far a pitcher's own pitch drops. */
@@ -2137,7 +2142,7 @@ void Player_SetOwnPitchDrop(void *arg0, s8 arg1) {
     if (arg1 > 30) {
         arg1 = 30;
     }
-    *(s8 *)((u8 *)arg0 + 0xC0) = arg1;
+    *(s8 *)&((Player *)arg0)->ownPitchDrop = arg1;
 }
 
 /* Sets how well a pitcher's own pitch keeps its speed until the plate. */
@@ -2148,7 +2153,7 @@ void Player_SetOwnPitchSpeedKept(void *arg0, s8 arg1) {
     if (arg1 > 2) {
         arg1 = 2;
     }
-    *(s8 *)((u8 *)arg0 + 0xC1) = arg1;
+    *(s8 *)&((Player *)arg0)->ownPitchSpeedKept = arg1;
 }
 
 /* Sets how late a pitcher's own pitch breaks. */
@@ -2185,7 +2190,7 @@ void fn_1_77C70(void *arg0, u32 arg1, u32 arg2) {
 
 #pragma dont_inline on
 void Player_SetVoiceKey(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xA4) = arg1;
+    *(s32 *)&((Player *)arg0)->voiceKey = arg1;
 }
 
 void fn_1_77C9C(void *arg0, u32 arg1) {
@@ -2730,7 +2735,7 @@ static inline void Update78E40(Unk78838Obj *p) {
 void Match_UpdateWarmUps(void) {
     if (((Flags78E40 *)(gGameState + 0x14C))->on) {
         {
-        u8 *o; Unk78838Obj *p; Team78E40 *team; s32 i; u8 pos; u8 idx; team = M2C_FIELD(gMatch, Team78E40 **, 0x19EF0);
+        u8 *o; Unk78838Obj *p; Team78E40 *team; s32 i; u8 pos; u8 idx; team = *(Team78E40 * *)&((MatchState *)gMatch)->teams[0];
         for (i = 0, o = (u8 *)team + 7; i < 0x28; i++, o += 6) {
             idx = o[1];
             pos = o[2];
@@ -2750,7 +2755,7 @@ void Match_UpdateWarmUps(void) {
         }
         }
         {
-        s32 i; Unk78838Obj *p; Team78E40 *team; u8 *o; u8 pos; u8 idx; team = M2C_FIELD(gMatch, Team78E40 **, 0x19EF4);
+        s32 i; Unk78838Obj *p; Team78E40 *team; u8 *o; u8 pos; u8 idx; team = *(Team78E40 * *)&((MatchState *)gMatch)->teams[1];
         for (i = 0, o = (u8 *)team + 7; i < 0x28; i++, o += 6) {
             idx = o[1];
             pos = o[2];
@@ -2832,24 +2837,24 @@ void Match_ApplyResultToPitcher(s32 kind, s32 n) {
 
 /* Tells how the player pitches after giving up a hit. */
 s8 Player_GetAfterHitTrait(void *arg0) {
-    return Traits_GetAfterHit((u8 *)arg0 + 0x7C);
+    return Traits_GetAfterHit((u8 *)((Player *)arg0)->traits);
 }
 
 /* Tells whether the player loses his cool when he is hit. */
 s8 Player_HasShortTemperTrait(void *arg0) {
-    return Traits_HasShortTemper((u8 *)arg0 + 0x7C);
+    return Traits_HasShortTemper((u8 *)((Player *)arg0)->traits);
 }
 
 extern s32 Traits_HasBattler(void *);
 /* Tells whether the player pitches full of fighting spirit. */
 s8 Player_HasBattlerTrait(void *arg0) {
-    return Traits_HasBattler((u8 *)arg0 + 0x7C);
+    return Traits_HasBattler((u8 *)((Player *)arg0)->traits);
 }
 
 extern s32 Traits_HasIntimidatingHitter(void *);
 /* Tells whether the player makes pitchers nervous. */
 s8 Player_HasIntimidatingHitterTrait(void *arg0) {
-    return Traits_HasIntimidatingHitter((u8 *)arg0 + 0x7C);
+    return Traits_HasIntimidatingHitter((u8 *)((Player *)arg0)->traits);
 }
 
 /* Keeps a whole number between a lowest and a highest value. */
@@ -4147,7 +4152,7 @@ void Match_SetTeam(s32 arg0, s32 arg1) {
 
 /* Gives the data of one of the two teams of the match. */
 u8 *Match_GetSide(s32 arg0) {
-    return gMatch + arg0 * 0x89C + 0x6D8;
+    return (u8 *)&((MatchState *)gMatch)->teamData[arg0].team;
 }
 
 /* Tells which side a team of the match is, 0 or 1. */
@@ -4183,7 +4188,7 @@ s8 *Match_GetLineupGroups(s32 arg0) {
 /* Gives the groups of a team's lineup: where starters, bench and pitchers begin and how many there are. */
 s8 *Match_GetTeamGroups(u8 *arg0) {
     s32 i;
-    u8 *p = gMatch + 0x6D8;
+    u8 *p = (u8 *)((MatchState *)gMatch)->teamData;
     for (i = 0; i < 2; i++) {
         if (arg0 == p) {
             return gGameState + i * 0x17 + 0x103;
@@ -4372,7 +4377,7 @@ u8 Match_GetBenchPlayerIndex(u8 *arg0, s32 arg1) {
     s32 side = Unk7D614_Side(arg0);
     u8 offset = ((u8 *)gGameState)[side * 0x17 + 0x105];
     s32 index = arg1 + offset;
-    u8 *team = gMatch + 0x6D8 + side * 0x89C;
+    u8 *team = (u8 *)&((MatchState *)gMatch)->teamData[side].team;
     u8 *p;
     s32 active = MatchLoad_Get() != 0;
 
@@ -4426,7 +4431,7 @@ u8 Match_GetRelieverIndex(u8 *arg0, s32 arg1) {
     s32 side = Unk7D614_Side(arg0);
     u8 offset = ((u8 *)gGameState)[side * 0x17 + 0x107];
     s32 index = arg1 + offset;
-    u8 *team = gMatch + 0x6D8 + side * 0x89C;
+    u8 *team = (u8 *)&((MatchState *)gMatch)->teamData[side].team;
     u8 *p;
     s32 active = MatchLoad_Get() != 0;
 
@@ -4511,7 +4516,7 @@ void *Match_GetPlayerRecord(u8 *arg0, u16 arg1) {
         if (arg1 >= 0x28) {
             p = NULL;
         } else {
-            p = arg0 + arg1 * 0x2C + 0xF8;
+            p = (u8 *)&((MatchTeam *)arg0)->players[arg1].id;
         }
     } else {
         p = (u8 *)Lineup_GetPlayer(Unk7D614_Side(arg0), arg1);
@@ -4554,7 +4559,7 @@ u8 *Match_GetPlayer(u8 *arg0, u16 arg1) {
         if (arg1 >= 0x28) {
             p = NULL;
         } else {
-            p = arg0 + arg1 * 0x2C + 0xF8;
+            p = (u8 *)&((MatchTeam *)arg0)->players[arg1].id;
         }
     } else {
         p = (u8 *)Lineup_GetPlayer(Unk7D614_Side(arg0), arg1);
@@ -4601,7 +4606,7 @@ u8 Match_GetPlayerForm(u8 *arg0, u16 arg1) {
         if (arg1 >= 0x28) {
             p = NULL;
         } else {
-            p = arg0 + arg1 * 0x2C + 0xF8;
+            p = (u8 *)&((MatchTeam *)arg0)->players[arg1].id;
         }
     } else {
         p = (u8 *)Lineup_GetPlayer(Unk7D614_Side(arg0), arg1);
@@ -4680,7 +4685,7 @@ u16 *Match_GetPlayerSeasonBatting(u8 *arg0, u16 arg1) {
         if (arg1 >= 0x28) {
             p = NULL;
         } else {
-            p = arg0 + arg1 * 0x2C + 0xF8;
+            p = (u8 *)&((MatchTeam *)arg0)->players[arg1].id;
         }
     } else {
         p = (u8 *)Lineup_GetPlayer(Unk7D614_Side(arg0), arg1);
@@ -4727,7 +4732,7 @@ u32 Match_GetPitchingRecord(u8 *arg0, u16 arg1) {
         if (arg1 >= 0x28) {
             p = NULL;
         } else {
-            p = arg0 + arg1 * 0x2C + 0xF8;
+            p = (u8 *)&((MatchTeam *)arg0)->players[arg1].id;
         }
     } else {
         p = (u8 *)Lineup_GetPlayer(Unk7D614_Side(arg0), arg1);
@@ -4774,7 +4779,7 @@ u32 Match_GetPlayerSeasonPitching(u8 *arg0, u16 arg1) {
         if (arg1 >= 0x28) {
             p = NULL;
         } else {
-            p = arg0 + arg1 * 0x2C + 0xF8;
+            p = (u8 *)&((MatchTeam *)arg0)->players[arg1].id;
         }
     } else {
         p = (u8 *)Lineup_GetPlayer(Unk7D614_Side(arg0), arg1);
@@ -4784,7 +4789,7 @@ u32 Match_GetPlayerSeasonPitching(u8 *arg0, u16 arg1) {
 
 /* Tells how many plate appearances of a side have been written in the log of the match. */
 s32 Match_CountPlateAppearances(s32 arg0) {
-    u8 *p = gAtBat + 0x37CEC + arg0 * 0x2BC;
+    u8 *p = (u8 *)&((AtBatState *)gAtBat)->plateAppearances[arg0];
     s32 i = 0;
     while (p[5] != 0xFF && i < 100) {
         p += 7;
@@ -4801,7 +4806,7 @@ u8 *Match_GetPlateAppearance(s32 arg0, s32 arg1) {
     if (arg1 < 0 || arg1 >= 100) {
         return NULL;
     }
-    p = gAtBat + 0x37CEC + arg0 * 0x2BC + arg1 * 7;
+    p = (u8 *)((AtBatState *)gAtBat)->plateAppearances + arg0 * 0x2BC + arg1 * 7;
     if (p[5] == 0xFF) {
         return NULL;
     }
@@ -4833,7 +4838,7 @@ void Match_AddResultsToPlayers(void) {
 
     if (Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsSuccessMode() || Match_IsLifeMode()) {
         for (side = 0; side < 2; side++) {
-            u8 *team = gMatch + 0x6D8 + side * 0x89C;
+            u8 *team = (u8 *)&((MatchState *)gMatch)->teamData[side].team;
             u8 i;
             for (i = 0; i < 0x28; i++) {
                 u8 *e = M2C_FIELD(Get7D1A0(team, i), u8 **, 0xC);

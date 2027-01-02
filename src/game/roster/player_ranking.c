@@ -1,5 +1,9 @@
 /* PlayerSearch, SearchCondition and PlayerRanking. Code from 0x58A7FC to 0x58F4FC of ovl_main. */
 #include "common.h"
+#include "game/roster/block_list.h"
+#include "game/roster/player_stats.h"
+#include "game/arrange/player_search_data.h"
+#include "game/roster/offset_of.h"
 #include "game/types.h"
 #include "engine/memory.h"
 #include "pair.h"
@@ -207,18 +211,18 @@ void PlayerSearch_Apply(void *arg0) {
 void PlayerSearch_ResetFilters(void *arg0) {
     s32 i;
     PlayerSearch_ClearConditions(arg0);
-    *((u8 *)arg0 + 0x154C) = 0;
-    *((u8 *)arg0 + 0x154D) = 0;
-    *((u8 *)arg0 + 0x154E) = 0;
-    *((u8 *)arg0 + 0x154F) = 0;
-    *(s32 *)((u8 *)arg0 + 0x14FC) = 5;
+    *(((PlayerSearch *)arg0)->obj154C) = 0;
+    *(((PlayerSearch *)arg0)->obj154D) = 0;
+    *(((PlayerSearch *)arg0)->obj154E) = 0;
+    *(((PlayerSearch *)arg0)->obj154F) = 0;
+    ((PlayerSearch *)arg0)->unk14FC = 5;
     for (i = 0; i < 26; i++) {
-        ((s32 *)((u8 *)arg0 + 0x1494))[i] = 0xE;
+        ((PlayerSearch *)arg0)->unk1494[i] = 0xE;
     }
-    *(s32 *)((u8 *)arg0 + 0x1500) = 5;
-    *(s32 *)((u8 *)arg0 + 0x1504) = 5;
-    *(s32 *)((u8 *)arg0 + 0x1508) = 5;
-    *(s32 *)((u8 *)arg0 + 0x150C) = 5;
+    ((PlayerSearch *)arg0)->unk1500 = 5;
+    ((PlayerSearch *)arg0)->unk1504 = 5;
+    ((PlayerSearch *)arg0)->unk1508 = 5;
+    ((PlayerSearch *)arg0)->unk150C = 5;
 }
 
 void PlayerSearch_FillFromAllTeams(void *arg0, s32 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5) {
@@ -267,10 +271,10 @@ void PlayerSearch_FillFromLeagueModeTeams(void *arg0, void *arg1, void *arg2, vo
 }
 
 void PlayerSearch_SetCandidates(u8 *arg0, s32 arg1, s32 arg2, u8 arg3) {
-    *(s32 *)(arg0 + 0x1520) = 0;
-    *(s32 *)(arg0 + 0x1524) = arg2;
-    arg0[0x1551] = arg3;
-    NumberMap_Assign(arg0 + 0x1244, (void *)arg1);
+    ((PlayerSearch *)arg0)->unk1520 = 0;
+    ((PlayerSearch *)arg0)->unk1524 = arg2;
+    ((PlayerSearch *)arg0)->unk1551 = arg3;
+    NumberMap_Assign(((PlayerSearch *)arg0)->obj1244, (void *)arg1);
 }
 void PlayerSearch_CollectPlayers(u8 *self) {
     s32 Match_IsLifeMode(void);
@@ -291,12 +295,12 @@ void PlayerSearch_CollectPlayers(u8 *self) {
     int end1;
 
     NumberMap_Create(obj);
-    if (*(s32 *)(self + 0x1528) == 1) {
-        NumberMap_Assign(obj, self + 0x1244);
+    if (((PlayerSearch *)self)->unk1528 == 1) {
+        NumberMap_Assign(obj, ((PlayerSearch *)self)->obj1244);
     }
-    NumberMap_Clear(self + 0x1244);
-    ClubIdList_Empty(self + 0x1254);
-    TeamIdList_Empty(self + 0x1374);
+    NumberMap_Clear(((PlayerSearch *)self)->obj1244);
+    ClubIdList_Empty(((PlayerSearch *)self)->obj1254);
+    TeamIdList_Empty(((PlayerSearch *)self)->obj1374);
     if (((s32 (*)())Match_IsSeasonMode)() || ((s32 (*)())Match_IsLifeMode)()) {
         ((void (*)(void *))PlayerSearch_CollectSeasonPlayers)(self);
     } else if (Match_IsLeagueMode()) {
@@ -304,18 +308,18 @@ void PlayerSearch_CollectPlayers(u8 *self) {
     } else if (Match_IsArrangeMode()) {
         ((void (*)(void *))PlayerSearch_CollectArrangePlayers)(self);
     }
-    PlayerScoreList_Empty(self + 4);
-    if (*(s32 *)(self + 0x1528) == 1) {
-        for (NumberMap_Begin(&itA, self + 0x1244); NumberMap_End(&end2, self + 0x1244), NumberMap_AreDifferent((s32 *)&itA, &end2); NumberMapIter_Next(&itA)) {
+    PlayerScoreList_Empty((u8 *)&((PlayerSearch *)self)->unk4);
+    if (((PlayerSearch *)self)->unk1528 == 1) {
+        for (NumberMap_Begin(&itA, (u8 *)&((PlayerSearch *)self)->vtable + OFFSET_OF(PlayerSearch, obj1244)); NumberMap_End(&end2, self + OFFSET_OF(PlayerSearch, obj1244)), NumberMap_AreDifferent((s32 *)&itA, &end2); NumberMapIter_Next(&itA)) {
             NumberMap_End(&endA, obj);
             NumberMap_Find((s32 *)&found, obj, (u8 *)NumberMapIter_GetNode(&itA) + 2);
             if (!((int (*)(int *, int *))NumberMap_AreSame)(&found, &endA)) {
-                PlayerScoreList_Add(self + 4, PlayerScoreEntry_Init(info, *(u16 *)((u8 *)NumberMapIter_GetNode(&itA) + 2), 0));
+                PlayerScoreList_Add((u8 *)&((PlayerSearch *)self)->vtable + OFFSET_OF(PlayerSearch, unk4), PlayerScoreEntry_Init(info, *(u16 *)((u8 *)NumberMapIter_GetNode(&itA) + 2), 0));
             }
         }
     } else {
-        for (NumberMap_Begin(&itB, self + 0x1244); NumberMap_End(&end1, self + 0x1244), NumberMap_AreDifferent((s32 *)&itB, &end1); NumberMapIter_Next(&itB)) {
-            PlayerScoreList_Add(self + 4, PlayerScoreEntry_Init(info2, *(u16 *)((u8 *)NumberMapIter_GetNode(&itB) + 2), 0));
+        for (NumberMap_Begin(&itB, (u8 *)&((PlayerSearch *)self)->vtable + OFFSET_OF(PlayerSearch, obj1244)); NumberMap_End(&end1, self + OFFSET_OF(PlayerSearch, obj1244)), NumberMap_AreDifferent((s32 *)&itB, &end1); NumberMapIter_Next(&itB)) {
+            PlayerScoreList_Add((u8 *)&((PlayerSearch *)self)->vtable + OFFSET_OF(PlayerSearch, unk4), PlayerScoreEntry_Init(info2, *(u16 *)((u8 *)NumberMapIter_GetNode(&itB) + 2), 0));
         }
     }
     NumberMap_Destroy(obj, -1);
@@ -352,10 +356,10 @@ void PlayerSearch_AddCondition(void *arg0, Unk589D00 *arg1);
 void PlayerSearch_AddConditions(u8 *self) {
     s32 i;
     PlayerSearch_ClearConditions_58992C(self);
-    if (self[0x154c] != 0) ((F58AD64)PlayerSearch_AddCondition)(self, lbl_1_data_14C878, 0, 0);
-    if (self[0x154d] != 0) ((F58AD64)PlayerSearch_AddCondition)(self, pm1_58AD64, 0, 0);
-    if (self[0x154e] != 0) ((F58AD64)PlayerSearch_AddCondition)(self, pm2_58AD64, 0, 0);
-    if (self[0x154f] != 0) ((F58AD64)PlayerSearch_AddCondition)(self, pm3_58AD64, 0, 0);
+    if (((PlayerSearch *)self)->obj154C[0] != 0) ((F58AD64)PlayerSearch_AddCondition)(self, lbl_1_data_14C878, 0, 0);
+    if (((PlayerSearch *)self)->obj154D[0] != 0) ((F58AD64)PlayerSearch_AddCondition)(self, pm1_58AD64, 0, 0);
+    if (((PlayerSearch *)self)->obj154E[0] != 0) ((F58AD64)PlayerSearch_AddCondition)(self, pm2_58AD64, 0, 0);
+    if (((PlayerSearch *)self)->obj154F[0] != 0) ((F58AD64)PlayerSearch_AddCondition)(self, pm3_58AD64, 0, 0);
     for (i = 0; i < 13; i++) {
         s32 v = ((O58AD64 *)self)->a[i];
         if (v != 14) ((F58AD64)PlayerSearch_AddCondition)(self, pm4_58AD64, v, 0);
@@ -377,16 +381,16 @@ void PlayerSearch_AddConditions(u8 *self) {
 
 #pragma cplusplus on
 extern "C" void PlayerSearch_FillFromScope(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, s32 arg6, u8 arg7, u8 arg8, u8 arg9) {
-    M2C_FIELD(arg0, s32 *, 0x1520) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x1510) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x1518) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x151C) = arg2;
-    M2C_FIELD(arg0, u8 *, 0x1550) = arg5;
-    M2C_FIELD(arg0, s32 *, 0x1524) = arg6;
-    M2C_FIELD(arg0, u8 *, 0x1551) = arg7;
-    M2C_FIELD(arg0, u8 *, 0x1552) = arg8;
+    ((PlayerSearch *)arg0)->unk1520 = arg1;
+    ((PlayerSearch *)arg0)->unk1510 = arg4;
+    ((PlayerSearch *)arg0)->unk1518 = arg3;
+    ((PlayerSearch *)arg0)->unk151C = arg2;
+    ((PlayerSearch *)arg0)->unk1550 = arg5;
+    ((PlayerSearch *)arg0)->unk1524 = arg6;
+    ((PlayerSearch *)arg0)->unk1551 = arg7;
+    ((PlayerSearch *)arg0)->unk1552 = arg8;
     if (arg9 != 0) {
-        TeamMap_Clear((u8 *)arg0 + 0x153C);
+        TeamMap_Clear(((PlayerSearch *)arg0)->obj153C);
     }
     ((VObj58B *)arg0)->vf18();
 }
@@ -402,12 +406,12 @@ void ClubIdList_Add(void *arg0, s32 *arg1);
 
 #pragma cplusplus on
 extern "C" void PlayerSearch_FillFromLeagueModeScope(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4, s32 arg5) {
-    M2C_FIELD(arg0, s32 *, 0x1520) = arg1;
-    M2C_FIELD(arg0, void **, 0x1510) = arg2;
-    M2C_FIELD(arg0, void **, 0x1524) = arg3;
-    M2C_FIELD(arg0, u8 *, 0x1551) = (u8)(s32)arg4;
+    ((PlayerSearch *)arg0)->unk1520 = arg1;
+    *(void * *)&((PlayerSearch *)arg0)->unk1510 = arg2;
+    *(void * *)&((PlayerSearch *)arg0)->unk1524 = arg3;
+    ((PlayerSearch *)arg0)->unk1551 = (u8)(s32)arg4;
     if (arg5 != 0) {
-        TeamMap_Clear((u8 *)arg0 + 0x153C);
+        TeamMap_Clear(((PlayerSearch *)arg0)->obj153C);
     }
     ((VObj58B *)arg0)->vf18();
 }
@@ -422,18 +426,18 @@ void PlayerSearch_AddLeagueTeams(u8 *arg0, s32 arg1) {
     s32 n;
     for (i = 0; i < 2; i++) {
         if (arg1 != 0) {
-            if (i == *(s32 *)(arg0 + 0x151C)) {
+            if (i == ((PlayerSearch *)arg0)->unk151C) {
                 continue;
             }
         } else {
-            if (i != *(s32 *)(arg0 + 0x151C)) {
+            if (i != ((PlayerSearch *)arg0)->unk151C) {
                 continue;
             }
         }
         if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
             n = Season_CountLeagueTeams(i);
             for (j = 0; j < n; j++) {
-                TeamIdList_Add(arg0 + 0x1374, &Season_GetLeagueTeams(i)[j]);
+                TeamIdList_Add(((PlayerSearch *)arg0)->obj1374, &Season_GetLeagueTeams(i)[j]);
             }
         } else if (Match_IsArrangeMode() != 0) {
             s32 ids[30];
@@ -444,7 +448,7 @@ void PlayerSearch_AddLeagueTeams(u8 *arg0, s32 arg1) {
             Season_ListLeagueClubs(i, ids);
             n = Season_CountLeagueClubs(i);
             for (j = 0; j < n; j++) {
-                ClubIdList_Add(arg0 + 0x1254, &ids[j]);
+                ClubIdList_Add(((PlayerSearch *)arg0)->obj1254, &ids[j]);
             }
         }
         break;
@@ -470,23 +474,23 @@ void PlayerSearch_AddDivisionTeams(u8 *arg0, s32 arg1) {
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 3; j++) {
             if (arg1 != 0) {
-                if ((*(s32 *)(arg0 + 0x151C) == 2 || i == *(s32 *)(arg0 + 0x151C)) && j == *(s32 *)(arg0 + 0x1518)) {
+                if ((((PlayerSearch *)arg0)->unk151C == 2 || i == ((PlayerSearch *)arg0)->unk151C) && j == ((PlayerSearch *)arg0)->unk1518) {
                     continue;
                 }
             } else {
-                if (!((*(s32 *)(arg0 + 0x151C) == 2 || i == *(s32 *)(arg0 + 0x151C)) && j == *(s32 *)(arg0 + 0x1518))) {
+                if (!((((PlayerSearch *)arg0)->unk151C == 2 || i == ((PlayerSearch *)arg0)->unk151C) && j == ((PlayerSearch *)arg0)->unk1518)) {
                     continue;
                 }
             }
             if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
                 n = Season_CountDivisionTeams((void *)i, j);
                 for (k = 0; k < n; k++) {
-                    TeamIdList_Add(arg0 + 0x1374, &Season_GetDivisionTeams(i, j)[k]);
+                    TeamIdList_Add(((PlayerSearch *)arg0)->obj1374, &Season_GetDivisionTeams(i, j)[k]);
                 }
             } else if (Match_IsArrangeMode() != 0) {
                 n = Season_GetDivisionSize(i, j);
                 for (k = 0; k < n; k++) {
-                    ClubIdList_Add(arg0 + 0x1254, &Season_GetDivisionClubs(i, j)[k]);
+                    ClubIdList_Add(((PlayerSearch *)arg0)->obj1254, &Season_GetDivisionClubs(i, j)[k]);
                 }
             }
         }
@@ -515,13 +519,13 @@ s32 PlayerSearch_CollectArrangePlayers(u8 *self) {
     s32 i;
     s32 mode;
 
-    if (*(s32 *)(self + 0x1514) != 0x92) {
-        Season_FindClubDivision(*(s32 *)(self + 0x1514), &a, &b);
+    if (((PlayerSearch *)self)->unk1514 != 0x92) {
+        Season_FindClubDivision(((PlayerSearch *)self)->unk1514, &a, &b);
     }
     for (i = 0; i < 30; i++) {
         list[i] = 0x92;
     }
-    mode = *(s32 *)(self + 0x1520);
+    mode = ((PlayerSearch *)self)->unk1520;
     if (mode == 0) goto c0;
     if (mode == 1) goto c1;
     if (mode == 2) goto c2;
@@ -534,12 +538,12 @@ c0:
     Season_ListClubs(list);
     for (i = 0; i < 30; i++) {
         if (list[i] != 0x92) {
-            ClubIdList_Add(self + 0x1254, &list[i]);
+            ClubIdList_Add(((PlayerSearch *)self)->obj1254, &list[i]);
         }
     }
     goto done;
 c1:
-    ClubIdList_Add(self + 0x1254, (s32 *)(self + 0x1514));
+    ClubIdList_Add(((PlayerSearch *)self)->obj1254, (s32 *)((u8 *)&((PlayerSearch *)self)->vtable + OFFSET_OF(PlayerSearch, unk1514)));
     goto done;
 c2:
     PlayerSearch_AddDivisionTeams(self, 0);
@@ -548,27 +552,27 @@ c3:
     PlayerSearch_AddLeagueTeams(self, 0);
     goto done;
 c4:
-    *(s32 *)(self + 0x151C) = a;
+    ((PlayerSearch *)self)->unk151C = a;
     PlayerSearch_AddLeagueTeams(self, 1);
     goto done;
 c5:
-    *(s32 *)(self + 0x151C) = a;
-    *(s32 *)(self + 0x1518) = b;
+    ((PlayerSearch *)self)->unk151C = a;
+    ((PlayerSearch *)self)->unk1518 = b;
     PlayerSearch_AddDivisionTeams(self, 1);
     goto done;
 c6:
     Season_ListClubs(list);
     for (i = 0; i < 30; i++) {
-        if (*(s32 *)(self + 0x1514) != list[i] && list[i] != 0x92) {
-            ClubIdList_Add(self + 0x1254, &list[i]);
+        if (((PlayerSearch *)self)->unk1514 != list[i] && list[i] != 0x92) {
+            ClubIdList_Add(((PlayerSearch *)self)->obj1254, &list[i]);
         }
     }
 done:
-    if (self[0x1550] != 0) {
-        ClubIdList_Add(self + 0x1254, firstEntry58B35C);
+    if (((PlayerSearch *)self)->unk1550 != 0) {
+        ClubIdList_Add(((PlayerSearch *)self)->obj1254, firstEntry58B35C);
     }
-    for (ClubIdList_Begin(&it, (u32)(self + 0x1254));
-         ClubIdList_End(&end, (int *)(self + 0x1254)), ((int (*)(void *, void *))ClubIdListIter_NotEqual)(&it, &end);
+    for (ClubIdList_Begin(&it, (u32)(((PlayerSearch *)self)->obj1254));
+         ClubIdList_End(&end, (int *)((u8 *)&((PlayerSearch *)self)->vtable + OFFSET_OF(PlayerSearch, obj1254))), ((int (*)(void *, void *))ClubIdListIter_NotEqual)(&it, &end);
          ClubIdListIter_Next((s32 *)&it)) {
         s32 v = *(s32 *)ClubIdListIter_Get(&it);
         s32 count = Roster_CountTeamPlayers((u8)v);
@@ -584,8 +588,12 @@ int ClubIdListIter_NotEqual(void) {
     return !ClubIdListIter_Equal();
 }
 
+typedef struct ClubIdListIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+} ClubIdListIter;
 int ClubIdListIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((ClubIdListIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -602,8 +610,8 @@ int ClubIdList_GetSize(int *);
 int ClubIdList_GetCount(int *);
 #pragma dont_inline on
 void ClubIdListIter_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((ClubIdListIter *)arg0)->unk0 = arg1;
+    *(s32 *)&((ClubIdListIter *)arg0)->unk4 = arg2;
 }
 #pragma dont_inline reset
 
@@ -611,8 +619,8 @@ extern void *ClubIdList_GetAt(void *, void *);
 void *ClubIdListIter_Get();
 void *ClubIdListIter_Get(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((void *)((ClubIdListIter *)arg0)->unk4);
+    register void *value = ((void *)((ClubIdListIter *)base)->unk0);
     return ClubIdList_GetAt(field, value);
 }
 
@@ -672,15 +680,15 @@ s32 PlayerSearch_CollectSeasonPlayers(u8 *self) {
     s32 n;
     s32 i;
     u32 k;
-    if (*(s32 *)(self + 0x1510) != 0x2c) Team_GetLeagueAndDivision(*(s32 *)(self + 0x1510), &x, &y);
-    switch (*(u32 *)(self + 0x1520)) {
+    if (((PlayerSearch *)self)->unk1510 != 0x2c) Team_GetLeagueAndDivision(((PlayerSearch *)self)->unk1510, &x, &y);
+    switch (((u32)((PlayerSearch *)self)->unk1520)) {
         case 0:
         case 10:
             n = Season_CountTeams();
-            for (i = 0; i < n; i++) TeamIdList_Add(self + 0x1374, Season_GetTeamList() + i);
+            for (i = 0; i < n; i++) TeamIdList_Add(((PlayerSearch *)self)->obj1374, Season_GetTeamList() + i);
             break;
         case 1:
-            TeamIdList_Add(self + 0x1374, (s32 *)(self + 0x1510));
+            TeamIdList_Add(((PlayerSearch *)self)->obj1374, (s32 *)((u8 *)&((PlayerSearch *)self)->vtable + OFFSET_OF(PlayerSearch, unk1510)));
             break;
         case 2:
             PlayerSearch_AddDivisionTeams(self, 0);
@@ -689,29 +697,29 @@ s32 PlayerSearch_CollectSeasonPlayers(u8 *self) {
             PlayerSearch_AddLeagueTeams(self, 0);
             break;
         case 4:
-            *(s32 *)(self + 0x151c) = x;
+            ((PlayerSearch *)self)->unk151C = x;
             PlayerSearch_AddLeagueTeams(self, 1);
             break;
         case 5:
-            *(s32 *)(self + 0x151c) = x;
-            *(s32 *)(self + 0x1518) = y;
+            ((PlayerSearch *)self)->unk151C = x;
+            ((PlayerSearch *)self)->unk1518 = y;
             PlayerSearch_AddDivisionTeams(self, 1);
             break;
         case 6:
-            Season_CollectTeams(self + 0x1374, 0);
-            for (k = 0; k < TeamIdList_GetCount(self + 0x1374); k++) {
-                if (*(s32 *)(self + 0x1510) == *fn_1_476F74(self + 0x1374, k)) {
-                    TeamIdList_RemoveAt(self + 0x1374, k);
+            Season_CollectTeams(((PlayerSearch *)self)->obj1374, 0);
+            for (k = 0; k < TeamIdList_GetCount((u8 *)&((PlayerSearch *)self)->vtable + OFFSET_OF(PlayerSearch, obj1374)); k++) {
+                if (((PlayerSearch *)self)->unk1510 == *fn_1_476F74(self + OFFSET_OF(PlayerSearch, obj1374), k)) {
+                    TeamIdList_RemoveAt(self + OFFSET_OF(PlayerSearch, obj1374), k);
                     break;
                 }
             }
             break;
     }
-    if (self[0x1550] != 0) TeamIdList_Add(self + 0x1374, &lbl_1_data_14C8DC);
-    for (TeamIdList_Begin(&it, self + 0x1374); ((s32 (*)())TeamIdList_End)(&end, self + 0x1374), TeamIdListIter_AreDifferent(&it, &end); TeamIdListIter_Next(&it)) {
+    if (((PlayerSearch *)self)->unk1550 != 0) TeamIdList_Add(((PlayerSearch *)self)->obj1374, &lbl_1_data_14C8DC);
+    for (TeamIdList_Begin(&it, ((PlayerSearch *)self)->obj1374); ((s32 (*)())TeamIdList_End)(&end, (u8 *)&((PlayerSearch *)self)->vtable + OFFSET_OF(PlayerSearch, obj1374)), TeamIdListIter_AreDifferent(&it, &end); TeamIdListIter_Next(&it)) {
         v = *(s32 *)TeamIdListIter_GetItem(&it);
-        ((void (*)(s32 *, void *))TeamMap_End)(&last, self + 0x153c);
-        TeamMap_Find(&found, self + 0x153c, &v);
+        ((void (*)(s32 *, void *))TeamMap_End)(&last, ((PlayerSearch *)self)->obj153C);
+        TeamMap_Find(&found, (u8 *)&((PlayerSearch *)self)->vtable + OFFSET_OF(PlayerSearch, obj153C), &v);
         if (((s32 (*)(s32 *, s32 *))TeamMapIter_NotEqual)(&found, &last) == 0) {
             n = Roster_GetTeamSize(v, 0x2c);
             for (i = 0; i < n; i++) {
@@ -808,9 +816,9 @@ void PlayerSearch_CollectLeagueModePlayers(u8 *arg0) {
     a[4] = 0x2C;
     a[5] = 0x2C;
 
-    switch (*(s32 *)(arg0 + 0x1520)) {
+    switch (((PlayerSearch *)arg0)->unk1520) {
     case 7:
-        a[0] = *(s32 *)(arg0 + 0x1510);
+        a[0] = ((PlayerSearch *)arg0)->unk1510;
         break;
     case 8:
         n = League_GetTeamCount();
@@ -837,13 +845,13 @@ void PlayerSearch_CollectLeagueModePlayers(u8 *arg0) {
 int PlayerSearch_IsPlayerAllowed(void *, s32);
 
 void PlayerSearch_ClearExcludedPlayers(void *arg0) {
-    NumberMap_Clear((u8 *)arg0 + 0x152C);
+    NumberMap_Clear(((PlayerSearch *)arg0)->obj152C);
 }
 
 void PlayerSearch_ExcludePlayer(void *arg0, s32 arg1) {
     s16 v = arg1;
     u8 out[4];
-    NumberMap_Insert(out, (u8 *)arg0 + 0x152C, &v, &v);
+    NumberMap_Insert(out, ((PlayerSearch *)arg0)->obj152C, &v, &v);
 }
 
 void PlayerSearch_ExcludeLifePlayer(void *arg0) {
@@ -858,11 +866,11 @@ extern void TeamMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
 void PlayerSearch_ExcludeTeam(void *arg0, s32 arg1) {
     u8 out[4];
     s32 v = arg1;
-    TeamMap_Insert(out, (u8 *)arg0 + 0x153C, &v, &v);
+    TeamMap_Insert(out, ((PlayerSearch *)arg0)->obj153C, &v, &v);
 }
 
 void PlayerSearch_ClearExcludedTeams(void *arg0) {
-    TeamMap_Clear((u8 *)arg0 + 0x153C);
+    TeamMap_Clear(((PlayerSearch *)arg0)->obj153C);
 }
 
 void PlayerSearch_TryAddPlayer(u8 *arg0, u16 arg1) {
@@ -870,10 +878,10 @@ void PlayerSearch_TryAddPlayer(u8 *arg0, u16 arg1) {
     s32 found;
     int end;
     u8 out[4];
-    NumberMap_End(&end, arg0 + 0x152C);
-    NumberMap_Find(&found, arg0 + 0x152C, &v);
+    NumberMap_End(&end, ((PlayerSearch *)arg0)->obj152C);
+    NumberMap_Find(&found, (u8 *)&((PlayerSearch *)arg0)->vtable + OFFSET_OF(PlayerSearch, obj152C), &v);
     if (!NumberMap_AreDifferent(&found, &end) && PlayerSearch_IsPlayerAllowed(arg0, v)) {
-        NumberMap_Insert(out, arg0 + 0x1244, &v, &v);
+        NumberMap_Insert(out, ((PlayerSearch *)arg0)->obj1244, &v, &v);
     }
 }
 
@@ -884,7 +892,7 @@ int PlayerSearch_IsPlayerAllowed(void *arg0, s32 arg1) {
     int ok = 1;
     int i;
     for (i = 0; i < 2; i++) {
-        int (*f)(s32) = gPlayerSearchKindTests[*(s32 *)((u8 *)arg0 + 0x1524)][i];
+        int (*f)(s32) = gPlayerSearchKindTests[((PlayerSearch *)arg0)->unk1524][i];
         if (f == 0) {
             break;
         }
@@ -897,10 +905,10 @@ int PlayerSearch_IsPlayerAllowed(void *arg0, s32 arg1) {
         return ok;
     }
     if (ok == 0) {
-        if (*((u8 *)arg0 + 0x1551) == 0 && Player_IsConditionLocked(arg1) != 0) {
+        if (*((u8 *)&((PlayerSearch *)arg0)->unk1551) == 0 && Player_IsConditionLocked(arg1) != 0) {
             ok = 0;
         }
-        if (*((u8 *)arg0 + 0x1552) == 0 && Player_IsCreatedId(arg1) != 0) {
+        if (*((u8 *)&((PlayerSearch *)arg0)->unk1552) == 0 && Player_IsCreatedId(arg1) != 0) {
             ok = 0;
         }
     }
@@ -919,7 +927,7 @@ void PlayerSearch_ExcludePosition(u8 *arg0, int arg1) {
         int v = *(int *)(p + 0x1494);
         if (arg1 == v) return;
         if (v == 0xE) {
-            *(int *)(arg0 + i * 4 + 0x1494) = arg1;
+            *(int *)&((PlayerSearch *)arg0)->unk1494[i] = arg1;
             return;
         }
         p += 4;
@@ -927,7 +935,7 @@ void PlayerSearch_ExcludePosition(u8 *arg0, int arg1) {
 }
 
 void PlayerSearch_SetPitcherType(u8 *arg0, int arg1) {
-    *(int *)(arg0 + 0x14FC) = arg1;
+    *(int *)&((PlayerSearch *)arg0)->unk14FC = arg1;
 }
 
 typedef struct { u8 pad[0x1500]; s32 slots[4]; } Slots58BEE4;
@@ -948,7 +956,7 @@ void PlayerSearch_RequirePlayedPosition(u8 *arg0, int arg1) {
         int v = *(int *)(p + 0x14C8);
         if (arg1 == v) return;
         if (v == 0xE) {
-            *(int *)(arg0 + i * 4 + 0x14C8) = arg1;
+            ((PlayerSearch *)arg0)->unk14C8[i] = arg1;
             return;
         }
         p += 4;
@@ -958,9 +966,9 @@ void PlayerSearch_RequirePlayedPosition(u8 *arg0, int arg1) {
 #pragma cplusplus on
 extern "C" void PlayerSearch_Refill(VObj_58BF90 *self) { self->vf18(); }
 #pragma cplusplus reset
-void PlayerSearch_SetRookiesOnly(u8 *p, u8 v) { p[0x154C] = v; }
+void PlayerSearch_SetRookiesOnly(u8 *p, u8 v) { ((PlayerSearch *)p)->obj154C[0] = v; }
 
-void PlayerSearch_SetQualifiedBattersOnly(u8 *p, u8 v) { p[0x154D] = v; }
+void PlayerSearch_SetQualifiedBattersOnly(u8 *p, u8 v) { ((PlayerSearch *)p)->obj154D[0] = v; }
 
 void fn_1_58BFB0(u8 *p, s32 v) { p[0x154F] = v; }
 
@@ -1080,7 +1088,7 @@ extern "C" void *NumberPairListIter_Get(void *arg0) {
 void *NumberPairList_Create(void *);
 void *NumberPairNode_CreateEmpty(void *);
 typedef struct NumberPairList {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0x4];
     /* 0008 */ int unk8;
     /* 000C */ int unkC;
@@ -1088,7 +1096,7 @@ typedef struct NumberPairList {
     /* 0014 */ int unk14;
 } NumberPairList;
 void *NumberPairList_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_14C98C);
+    ((NumberPairList *)arg0)->vtable = ((u8 *)lbl_1_data_14C98C);
     NumberPairNode_CreateEmpty(((NumberPairList *)arg0)->obj4);
     ((NumberPairList *)arg0)->unk14 = 0;
     return arg0;
@@ -1096,7 +1104,7 @@ void *NumberPairList_Create(void *arg0) {
 
 void *NumberPairList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_14C98C);
+        ((NumberPairList *)arg0)->vtable = ((u8 *)lbl_1_data_14C98C);
         NumberPairList_Clear(arg0);
         ((NumberPairList *)arg0)->unk8 = 0;
         ((NumberPairList *)arg0)->unkC = 0;
@@ -1147,15 +1155,7 @@ int ClubIdList_RemoveLast(void *arg0) {
     return 1;
 }
 
-typedef struct ClubIdList {
-    /* 0000 */ void *unk0;
-    /* 0004 */ s32 unk4;
-    /* 0008 */ s32 unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
-    /* 0014 */ void *unk14;
-    /* 0018 */ void *unk18;
-} ClubIdList;
+#include "game/roster/club_id_list_data.h"
 #pragma cplusplus on
 extern "C" int ClubIdList_DropLastBlock(void *arg0) {
     Node_58C594 *node = ((Node_58C594 *)((ClubIdList *)arg0)->unk18);
@@ -1189,7 +1189,7 @@ int ClubIdList_Clear(void *);
 void *ClubIdList_DestroyBlock(void *, s32);
 void *ClubIdList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_14C9EC);
+        ((ClubIdList *)arg0)->unk0 = ((u8 *)lbl_1_data_14C9EC);
         ClubIdList_Clear(arg0);
         *(int *)(((char *)((ClubIdList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((ClubIdList *)arg0)->unk18) = 0;
@@ -1217,12 +1217,12 @@ void *ClubIdList_GetAt(void *arg0, void *a1) {
     u32 arg1 = (u32)a1;
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(ClubIdList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (void *)(node + off * 4 + 0xc);
+    return (void *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 int ClubIdList_GetCount(int* arg0) { return arg0[1]; }
@@ -1253,8 +1253,8 @@ int ClubIdList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((ClubIdList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((ClubIdList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((ClubIdList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((ClubIdList *)arg0)->obj10;
     *(void **)((char *)((ClubIdList *)arg0)->unk18 + 4) = node;
     ((ClubIdList *)arg0)->unk18 = node;
     ((ClubIdList *)arg0)->unk8 += 1;
@@ -1273,7 +1273,7 @@ void ClubIdList_InitBlock(void *arg0) {
 extern "C" void *ClubIdList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VDel_58C90C *p;
-        *(void **)arg0 = ((u32 *)lbl_1_data_14C9F8);
+        ((ClubIdList *)arg0)->unk0 = ((u32 *)lbl_1_data_14C9F8);
         p = *(VDel_58C90C **)((u8 *)&((ClubIdList *)arg0)->unk4);
         if (p != 0) {
             delete p;
@@ -1326,9 +1326,15 @@ void NumberPair_Copy(void *, void *);
 /* Creates one entry, with its pair of numbers, for the list that goes with the list of players. */
 void *PlayerList_CreateEntry(void *arg0, void *arg1) { NumberPairNode_InitBase(arg0); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_14C998); NumberPair_Copy((char *)arg0 + 0xc, arg1); *(void **)((char *)arg0 + 8) = arg0; *(void **)((char *)arg0 + 4) = arg0; return arg0; }
 
+typedef struct NumberPairNode {
+    /* 0000 */ void *vtable;
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ u8 objC[0x4];
+} NumberPairNode;
 #pragma dont_inline on
 void NumberPairNode_InitBase(void *arg0) {
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_14C9B0);
+    ((NumberPairNode *)arg0)->vtable = ((unsigned char *)lbl_1_data_14C9B0);
 }
 #pragma dont_inline reset
 
@@ -1340,10 +1346,10 @@ void NumberPair_Copy(void *__restrict arg0, void *__restrict arg1) {
 void NumberPair_Clear(void *);
 void *NumberPairNode_CreateEmpty(void *arg0) {
     NumberPairNode_InitBase(arg0);
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_14C998);
-    NumberPair_Clear((char *)arg0 + 0xc);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((NumberPairNode *)arg0)->vtable = ((unsigned int *)lbl_1_data_14C998);
+    NumberPair_Clear(((NumberPairNode *)arg0)->objC);
+    ((NumberPairNode *)arg0)->unk8 = arg0;
+    ((NumberPairNode *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -1577,9 +1583,9 @@ void *TeamMapTree_InitNode(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, void *arg
 {
     TeamMapTree_SetPair(arg0, arg1, arg2);
     ((TeamMapTree *)arg0)->unk8 = arg3;
-    ((void **)arg0)[3] = arg4;
-    ((void **)arg0)[4] = arg5;
-    ((void **)arg0)[5] = arg6;
+    ((void * *)&((TeamMapTree *)arg0)->unk0)[3] = arg4;
+    ((void * *)&((TeamMapTree *)arg0)->unk0)[4] = arg5;
+    ((void * *)&((TeamMapTree *)arg0)->unk0)[5] = arg6;
     return arg0;
 }
 
@@ -1598,11 +1604,11 @@ int TeamMapTree_IsLess(void *arg0, void *arg1, void *arg2)
 int NumberPairNode_GetPrev(int* arg0) { return arg0[1]; }
 
 s32 NumberPairNode_GetNext(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((s32)((NumberPairNode *)arg0)->unk8);
 }
 
 void *NumberPairNode_GetValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return ((NumberPairNode *)arg0)->objC;
 }
 
 void *NumberPairNode_DestroyBase(void *arg0, int arg1)
@@ -2014,21 +2020,21 @@ s32 lbl_1_data_14CA3C = 3;
 unsigned int SeasonStats_GetGamesAtPosition(unsigned int* arg0, int arg1) {
     switch (arg1) {
     case 1:
-        return (arg0[4] >> 2) & 0x3FF;
+        return ((SeasonFielding *)arg0)->gamesAsPitcher;
     case 2:
-        return arg0[4] >> 22;
+        return ((SeasonFielding *)arg0)->gamesAsCatcher;
     case 3:
-        return (arg0[4] >> 12) & 0x3FF;
+        return ((SeasonFielding *)arg0)->gamesAtFirst;
     case 4:
-        return arg0[5] >> 22;
+        return ((SeasonFielding *)arg0)->gamesAtSecond;
     case 5:
-        return (arg0[5] >> 12) & 0x3FF;
+        return ((SeasonFielding *)arg0)->gamesAtThird;
     case 6:
-        return (arg0[5] >> 2) & 0x3FF;
+        return ((SeasonFielding *)arg0)->gamesAtShort;
     case 7:
     case 8:
     case 9:
-        return arg0[6] >> 22;
+        return ((SeasonFielding *)arg0)->gamesInOutfield;
     }
     return 0;
 }
@@ -2058,7 +2064,7 @@ void* fn_1_58E274(void* arg0, void* arg1) {
 }
 
 typedef struct PlayerRanking {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0x1ABC];
     /* 1AC0 */ s32 unk1AC0;
     /* 1AC4 */ s32 unk1AC4;
@@ -2071,7 +2077,7 @@ typedef struct PlayerRanking {
 extern void *lbl_1_data_14CA78[];
 void *PlayerRanking_Create(void *arg0) {
     PlayerSearch_CreateFiltered(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14CA78);
+    ((PlayerRanking *)arg0)->vtable = ((u8 *)lbl_1_data_14CA78);
     *(int *)((u8 *)&((PlayerRanking *)arg0)->unk1AC0) = 1;
     *(int *)((u8 *)&((PlayerRanking *)arg0)->unk1AC8) = 0;
     ((PlayerRanking *)arg0)->unk1AD0 = 0x82;
@@ -2129,11 +2135,11 @@ void PlayerRanking_SetPlayers(void *arg0, void *arg1, void *arg2, void *arg3) {
 void PlayerRanking_CopyPlayers(void *arg0, void *arg1) {
     s32 it[2];
     s32 end[2];
-    if ((u8 *)arg0 + 4 != arg1) {
+    if (((PlayerRanking *)arg0)->obj4 != arg1) {
         PlayerScoreList_Empty(((PlayerRanking *)arg0)->obj4);
         PlayerScoreList_Begin(it, (u32)arg1);
         for (; (PlayerScoreList_End(end, arg1), PlayerScoreListIter_NotEqual(it, end)); PlayerScoreListIter_Next(it)) {
-            PlayerScoreList_Add((void *)((u32)arg0 + 4), PlayerScoreListIter_Get(it));
+            PlayerScoreList_Add((void *)((u8 *)&((PlayerRanking *)arg0)->vtable + OFFSET_OF(PlayerRanking, obj4)), PlayerScoreListIter_Get(it));
         }
     }
 }
@@ -2142,8 +2148,12 @@ int PlayerScoreListIter_NotEqual(void *arg0, void *arg1) {
     return !PlayerScoreListIter_Equal(arg0, arg1);
 }
 
+typedef struct PlayerScoreListIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+} PlayerScoreListIter;
 int PlayerScoreListIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((PlayerScoreListIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -2158,8 +2168,8 @@ void PlayerScoreList_Begin(void *arg0, u32 arg1) {
 
 #pragma dont_inline on
 void PlayerScoreListIter_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((PlayerScoreListIter *)arg0)->unk0 = arg1;
+    *(s32 *)&((PlayerScoreListIter *)arg0)->unk4 = arg2;
 }
 #pragma dont_inline reset
 
@@ -2167,8 +2177,8 @@ extern void *PlayerScoreList_GetAt(u8 *, u32);
 void *PlayerScoreListIter_Get();
 void *PlayerScoreListIter_Get(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((void *)((PlayerScoreListIter *)arg0)->unk4);
+    register void *value = ((void *)((PlayerScoreListIter *)base)->unk0);
     return PlayerScoreList_GetAt((u8 *)field, (u32)value);
 }
 
@@ -2185,7 +2195,7 @@ void PlayerRanking_SetShowUnqualified(void *arg0, s32 arg1) {
 }
 
 void PlayerRanking_SetTieBreakByPosition(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x1AD8) = arg1;
+    *(s8 *)&((PlayerRanking *)arg0)->unk1AD8 = arg1;
 }
 
 int PlayerScoreEntry_GetScore(int* arg0) { return arg0[1]; }
@@ -2460,7 +2470,7 @@ void PlayerRanking_SortByScore(void *arg0, s32 arg1) {
     s32 end[2];
     ((PlayerRanking *)arg0)->unk1AC8 = PlayerScoreList_GetCount((void *)((s32)((PlayerRanking *)self)->obj4));
     ((PlayerRanking *)arg0)->unk1AC0 = arg1 == 0;
-    for (PlayerScoreList_Begin(it, self + 4); PlayerScoreList_End(end, (void *)(self + 4)), PlayerScoreListIter_NotEqual(it, end); PlayerScoreListIter_Next(it)) {
+    for (PlayerScoreList_Begin(it, self + OFFSET_OF(PlayerRanking, obj4)); PlayerScoreList_End(end, (void *)((u8 *)&((PlayerRanking *)self)->vtable + OFFSET_OF(PlayerRanking, obj4))), PlayerScoreListIter_NotEqual(it, end); PlayerScoreListIter_Next(it)) {
         PlayerScoreEntry_SetQualified(PlayerScoreListIter_Get(it), 1);
     }
     PlayerRanking_Sort(arg0);
@@ -2483,7 +2493,7 @@ u16 PlayerRanking_GetPlayer(u8 *arg0, s32 arg1) {
     if (((int (*)(void *))PlayerScoreList_IsEmpty)(((PlayerRanking *)arg0)->obj4)) {
         return 0;
     }
-    return PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry(arg0 + 4, arg1));
+    return PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry((u8 *)&((PlayerRanking *)arg0)->vtable + OFFSET_OF(PlayerRanking, obj4), arg1));
 }
 
 s32 PlayerRanking_GetScore(u8 *arg0, s32 arg1) {
@@ -2536,7 +2546,7 @@ s32 PlayerRanking_GetFirstScore(u8 *arg0) {
     if (((int (*)(void *))PlayerScoreList_IsEmpty)(((PlayerRanking *)arg0)->obj4)) {
         return 0;
     }
-    PlayerScoreList_Begin(it, (u32)(arg0 + 4));
+    PlayerScoreList_Begin(it, (u32)((u8 *)&((PlayerRanking *)arg0)->vtable + OFFSET_OF(PlayerRanking, obj4)));
     return PlayerScoreEntry_GetScore((int *)PlayerScoreListIter_Get(it));
 }
 
@@ -2545,7 +2555,7 @@ s32 PlayerRanking_GetLastScore(u8 *arg0) {
     if (((int (*)(void *))PlayerScoreList_IsEmpty)(((PlayerRanking *)arg0)->obj4)) {
         return 0;
     }
-    PlayerScoreList_Last(it, arg0 + 4);
+    PlayerScoreList_Last(it, (u8 *)&((PlayerRanking *)arg0)->vtable + OFFSET_OF(PlayerRanking, obj4));
     return PlayerScoreEntry_GetScore((int *)PlayerScoreListIter_Get(it));
 }
 
@@ -2565,14 +2575,14 @@ void PlayerRanking_LoadKeyValues(void *self, s32 arg1) {
     ((PlayerRanking *)arg0)->unk1ACC = arg1;
     ((PlayerRanking *)arg0)->unk1AC8 = 0;
     for (i = 0; i < PlayerScoreList_GetCount(((PlayerRanking *)arg0)->obj4); i++) {
-        u16 id = PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry(arg0 + 4, i));
+        u16 id = PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry((u8 *)&((PlayerRanking *)arg0)->vtable + OFFSET_OF(PlayerRanking, obj4), i));
         r = Player_GetValueByKey(*(void **)((u8 *)&((PlayerRanking *)arg0)->unk1ACC), id);
-        PlayerScoreEntry_SetScore(PlayerScoreList_GetEntry(arg0 + 4, i), r);
-        PlayerScoreEntry_SetQualified(PlayerScoreList_GetEntry(arg0 + 4, i), 1);
+        PlayerScoreEntry_SetScore(PlayerScoreList_GetEntry(arg0 + OFFSET_OF(PlayerRanking, obj4), i), r);
+        PlayerScoreEntry_SetQualified(PlayerScoreList_GetEntry(arg0 + OFFSET_OF(PlayerRanking, obj4), i), 1);
         if (*(u8 *)((u8 *)&((PlayerRanking *)arg0)->unk1AD8) != 0) {
-            PlayerScoreEntry_SetTieBreak(PlayerScoreList_GetEntry(arg0 + 4, i), 1);
+            PlayerScoreEntry_SetTieBreak(PlayerScoreList_GetEntry(arg0 + OFFSET_OF(PlayerRanking, obj4), i), 1);
         } else {
-            PlayerScoreEntry_SetTieBreak(PlayerScoreList_GetEntry(arg0 + 4, i), 0);
+            PlayerScoreEntry_SetTieBreak(PlayerScoreList_GetEntry(arg0 + OFFSET_OF(PlayerRanking, obj4), i), 0);
         }
         ((PlayerRanking *)arg0)->unk1AC8 = ((PlayerRanking *)arg0)->unk1AC8 + 1;
     }

@@ -1,5 +1,6 @@
 /* PlayerPlateName. Code from 0x4E2230 to 0x4E24BC of ovl_main. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -231,13 +232,17 @@ extern "C" void *PlayerPlateName_Destroy(O3A *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
+/* 0x100 bytes */
 typedef struct PlayerPlateName {
-    /* 0000 */ u8 pad0[0xE4];
-    /* 00E4 */ f32 unkE4;
-    /* 00E8 */ f32 unkE8;
-    /* 00EC */ f32 unkEC;
-    /* 00F0 */ f32 unkF0;
+    /* 000 */ Pane pane;
+    /* 0DC */ u8 padDC[0x8];
+    /* 0E4 */ f32 unkE4;
+    /* 0E8 */ f32 unkE8;
+    /* 0EC */ f32 unkEC;
+    /* 0F0 */ f32 unkF0;
+    /* 0F4 */ u8 padF4[0xC];
 } PlayerPlateName;
+
 void PlayerPlateName_SetPosXY(u8 *arg0, f32 arg1, f32 arg2) {
     ((PlayerPlateName *)arg0)->unkE4 = arg1;
     ((PlayerPlateName *)arg0)->unkE8 = arg2;

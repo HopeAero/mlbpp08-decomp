@@ -1,5 +1,10 @@
 /* LifeInputPanel, LifeFace and LifePositionPanel. Code from 0x4BFC14 to 0x4C11A0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "engine/system/types.h"
+#include "game/life/life_input_panel_data.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
@@ -28,22 +33,24 @@
 #include "game/screen.h"
 #include "game/ui/panel.h"
 
-/* Life Position Panel: 0xBD0 bytes. */
+/* 0xBD0 bytes */
 typedef struct LifePositionPanel {
-    u8 pad0[0x134];
+    /* 000 */ LifeInputPanel panel;
     /* 134 */ void *unk134;
-    /* 0138 */ u8 pad138[0x8];
-    /* 0140 */ u8 obj140[0x100];
-    /* 0240 */ u8 obj240[0x900];
+    /* 138 */ u8 pad138[0x8];
+    /* 140 */ Picture picture;
+    /* 234 */ u8 pad234[0xC];
+    /* 240 */ u8 obj240[0x900];
     /* B40 */ void *unkB40;
-    /* 0B44 */ u8 objB44[0x6C];
+    /* B44 */ ListCursor cursor;
     /* BB0 */ f32 unkBB0;
     /* BB4 */ f32 unkBB4;
-    u8 padBB8[0x8];
+    /* BB8 */ u8 padBB8[0x8];
     /* BC0 */ u32 unkBC0;
     /* BC4 */ u32 unkBC4;
-    u8 padBC8[0x8];
+    /* BC8 */ u8 padBC8[0x8];
 } LifePositionPanel;
+
 extern u32 lbl_1_data_13E458[][4];
 struct Rod12_4BFE { u32 a, b, c; };
 extern void LifeInputPanel_SetChanged(void *, int);
@@ -168,22 +175,26 @@ void *LifeOpeningMovie_New(void *arg0) {
     return p;
 }
 
+/* 0x2D90 bytes */
 typedef struct LifeOpeningMovie {
-    /* 0000 */ u8 pad0[0x2940];
-    /* 2940 */ u8 obj2940[0x50];
-    /* 2990 */ u8 obj2990[0x100];
-    /* 2A90 */ u8 obj2A90[0x2C0];
-    /* 2D50 */ u8 obj2D50[0x30];
+    /* 0000 */ MenuScreen menu;
+    /* 2938 */ u8 pad2938[0x8];
+    /* 2940 */ u8 movieView[0x50];
+    /* 2990 */ Scene scene;
+    /* 2A90 */ CameraCell camera;
+    /* 2D50 */ u8 movie[0x30];
     /* 2D80 */ s32 unk2D80;
+    /* 2D84 */ u8 pad2D84[0xC];
 } LifeOpeningMovie;
+
 /* Gives the screen with the opening movie of MLB Life its starting values. */
 void *LifeOpeningMovie_Create(void *arg0) {
     MenuScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13DF70);
-    MovieView_Create(((LifeOpeningMovie *)arg0)->obj2940, ((u8 *)lbl_1_data_13DF70));
-    Scene_Init(((LifeOpeningMovie *)arg0)->obj2990);
-    Camera_Create(((LifeOpeningMovie *)arg0)->obj2A90);
-    Movie_Create(((LifeOpeningMovie *)arg0)->obj2D50);
+    MovieView_Create(((LifeOpeningMovie *)arg0)->movieView, ((u8 *)lbl_1_data_13DF70));
+    Scene_Init(&((LifeOpeningMovie *)arg0)->scene);
+    Camera_Create(((LifeOpeningMovie *)arg0)->camera.camera);
+    Movie_Create(((LifeOpeningMovie *)arg0)->movie);
     ((LifeOpeningMovie *)arg0)->unk2D80 = 0;
     return arg0;
 }
@@ -191,10 +202,10 @@ void *LifeOpeningMovie_Create(void *arg0) {
 /* Deletes the screen with the opening movie of MLB Life and what it holds. */
 void *LifeOpeningMovie_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        Movie_Destroy(((LifeOpeningMovie *)arg0)->obj2D50, -1);
-        Camera_Destroy(((LifeOpeningMovie *)arg0)->obj2A90, -1);
-        Scene_Destroy(((LifeOpeningMovie *)arg0)->obj2990, -1);
-        MovieView_Destroy(((LifeOpeningMovie *)arg0)->obj2940, -1);
+        Movie_Destroy(((LifeOpeningMovie *)arg0)->movie, -1);
+        Camera_Destroy(((LifeOpeningMovie *)arg0)->camera.camera, -1);
+        Scene_Destroy(&((LifeOpeningMovie *)arg0)->scene, -1);
+        MovieView_Destroy(((LifeOpeningMovie *)arg0)->movieView, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -219,7 +230,7 @@ void MenuScreen_SetHelpBarMark(u8 *arg0, u8 arg1) {
 
 /* Closes the opening movie and frees its screen. */
 void LifeOpeningMovie_Release(u8 *arg0) {
-    Movie_Release(((LifeOpeningMovie *)arg0)->obj2D50);
+    Movie_Release(((LifeOpeningMovie *)arg0)->movie);
     fn_1_E4D1C(arg0);
 }
 
@@ -237,12 +248,12 @@ __declspec(section ".rodata") struct Rod12_4BFE lbl_1_rodata_2EB5C = { FILE_env_
 /* Prepares the picture where the opening movie is seen. */
 extern "C" void LifeOpeningMovie_Build(u8 *arg0) {
     MenuScreen_Build(arg0);
-    Movie_InitPlayer(((LifeOpeningMovie *)arg0)->obj2D50);
-    Screen_AttachNode(((LifeOpeningMovie *)arg0)->obj2990, (void *)Screen_GetLayer(arg0, 13));
-    Screen_AttachNode(((LifeOpeningMovie *)arg0)->obj2A90, (void *)((arg0 + 0x2990)));
-    Camera_SetMode(arg0 + 0x2A90, 3);
-    Screen_AttachNode(((LifeOpeningMovie *)arg0)->obj2940, (void *)((arg0 + 0x2990)));
-    MovieView_SetMovie(arg0 + 0x2940, arg0 + 0x2D50);
+    Movie_InitPlayer(((LifeOpeningMovie *)arg0)->movie);
+    Screen_AttachNode(&((LifeOpeningMovie *)arg0)->scene, (void *)Screen_GetLayer(arg0, 13));
+    Screen_AttachNode(((LifeOpeningMovie *)arg0)->camera.camera, (void *)((arg0 + OFFSET_OF(LifeOpeningMovie, scene))));
+    Camera_SetMode(arg0 + OFFSET_OF(LifeOpeningMovie, camera), 3);
+    Screen_AttachNode(((LifeOpeningMovie *)arg0)->movieView, (void *)((arg0 + OFFSET_OF(LifeOpeningMovie, scene))));
+    MovieView_SetMovie(arg0 + OFFSET_OF(LifeOpeningMovie, movieView), arg0 + OFFSET_OF(LifeOpeningMovie, movie));
     fn_1_CC724(arg0)->vf10(1);
     Screen_SetState(arg0, 6);
 }
@@ -427,37 +438,22 @@ void LifeText_Get(s32 arg0, s32 arg1) {
 void fn_1_4C02C0(void) {
 }
 
-typedef struct LifeInputPanel {
-    /* 0000 */ void *unk0;
-    /* 0004 */ u8 pad4[0x3C];
-    /* 0040 */ u8 obj40[0x24];
-    /* 0064 */ u8 unk64;
-    /* 0065 */ u8 pad65[0xBB];
-    /* 0120 */ s32 unk120;
-    /* 0124 */ u8 unk124;
-    /* 0125 */ u8 unk125;
-    /* 0126 */ u8 unk126;
-    /* 0127 */ u8 unk127;
-    /* 0128 */ s32 unk128;
-    /* 012C */ s32 unk12C;
-    /* 0130 */ s32 unk130;
-} LifeInputPanel;
 #pragma dont_inline on
 /* Starts one of the panels that ask something about the new player of MLB Life. */
 void *LifeInputPanel_Create(void *arg0) {
     extern void *lbl_1_data_13E670[];
     extern void *Pane_Create(void *);
     UpdateTask_Create(arg0);
-    ((LifeInputPanel *)arg0)->unk0 = ((u8 *)lbl_1_data_13E670);
-    Pane_Create(((LifeInputPanel *)arg0)->obj40);
+    *(void * *)&((LifeInputPanel *)arg0)->task.vtbl = ((u8 *)lbl_1_data_13E670);
+    Pane_Create(&((LifeInputPanel *)arg0)->pane);
     ((LifeInputPanel *)arg0)->unk120 = 0;
-    ((LifeInputPanel *)arg0)->unk124 = 0;
-    ((LifeInputPanel *)arg0)->unk125 = 0;
-    ((LifeInputPanel *)arg0)->unk126 = 0;
-    ((LifeInputPanel *)arg0)->unk127 = 1;
+    ((LifeInputPanel *)arg0)->accepted = 0;
+    ((LifeInputPanel *)arg0)->cancelled = 0;
+    ((LifeInputPanel *)arg0)->changed = 0;
+    ((LifeInputPanel *)arg0)->paused = 1;
     ((LifeInputPanel *)arg0)->unk128 = 0;
-    ((LifeInputPanel *)arg0)->unk12C = 1;
-    ((LifeInputPanel *)arg0)->unk130 = 0;
+    ((LifeInputPanel *)arg0)->stepCount = 1;
+    ((LifeInputPanel *)arg0)->step = 0;
     return arg0;
 }
 #pragma dont_inline reset
@@ -467,7 +463,7 @@ void *Pane_Destroy(void *, s32);
 /* Deletes one of the panels of the new player. */
 void *LifeInputPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Pane_Destroy(((LifeInputPanel *)arg0)->obj40, -1);
+        Pane_Destroy(&((LifeInputPanel *)arg0)->pane, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -498,7 +494,7 @@ extern "C" void LifeInputPanel_Update(Unk4C0398 *self) { self->vf54(); }
 #pragma cplusplus on
 /* Shows or hides a panel of the new player. */
 extern "C" void LifeInputPanel_SetVisible(void *arg0, s32 arg1) {
-    ((Obj4CD330 *)(((LifeInputPanel *)arg0)->obj40))->vf10(arg1);
+    ((Obj4CD330 *)(&((LifeInputPanel *)arg0)->pane))->vf10(arg1);
 }
 #pragma cplusplus reset
 
@@ -507,43 +503,43 @@ extern "C" void LifeInputPanel_SetVisible(void *arg0, s32 arg1) {
 
 /* Tells if a panel of the new player is shown. */
 s32 LifeInputPanel_IsVisible(void* arg0) {
-    return (((LifeInputPanel *)arg0)->unk64 >> 6) & 1;
+    return (*(u8 *)((u8 *)((LifeInputPanel *)arg0) + 0x64) >> 6) & 1;
 }
 
 extern s32 Pane_SetRoot(void*);
 /* Sets over or under what a panel is drawn. */
 s32 LifeInputPanel_SetLevel(void* arg0) {
-    return Pane_SetRoot(((LifeInputPanel *)arg0)->obj40);
+    return Pane_SetRoot(&((LifeInputPanel *)arg0)->pane);
 }
 
 extern s32 Pane_SetPosXY(void*);
 /* Moves a panel of the new player to a place. */
 s32 LifeInputPanel_SetPos(void* arg0) {
-    return Pane_SetPosXY(((LifeInputPanel *)arg0)->obj40);
+    return Pane_SetPosXY(&((LifeInputPanel *)arg0)->pane);
 }
 
 extern s32 Pane_SetPos(void*);
 /* Moves a panel to a point already prepared. */
 s32 LifeInputPanel_SetPoint(void* arg0) {
-    return Pane_SetPos(((LifeInputPanel *)arg0)->obj40);
+    return Pane_SetPos(&((LifeInputPanel *)arg0)->pane);
 }
 
 extern void *Pane_GetPos(void *);
 /* Gives the place of a panel of the new player. */
 s32 LifeInputPanel_GetPoint(void* arg0) {
-    return (s32)Pane_GetPos(((LifeInputPanel *)arg0)->obj40);
+    return (s32)Pane_GetPos(&((LifeInputPanel *)arg0)->pane);
 }
 
 extern s32 Pane_GetX(void*);
 /* Tells how far to the right a panel is. */
 s32 LifeInputPanel_GetX(void* arg0) {
-    return Pane_GetX(((LifeInputPanel *)arg0)->obj40);
+    return Pane_GetX(&((LifeInputPanel *)arg0)->pane);
 }
 
 extern s32 Pane_GetY(void*);
 /* Tells how far down a panel is. */
 s32 LifeInputPanel_GetY(void* arg0) {
-    return Pane_GetY(((LifeInputPanel *)arg0)->obj40);
+    return Pane_GetY(&((LifeInputPanel *)arg0)->pane);
 }
 
 #pragma cplusplus on
@@ -552,9 +548,9 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void LifeInputPanel_Build(Unk4C0398 *self) {
     f32 b[2] __attribute__((aligned(16)));
     f32 a[2];
-    ((void (*)(void *))Screen_AttachNode)(((LifeInputPanel *)self)->obj40);
-    ((void (*)(void *, s32))Pane_SetRoot)(((LifeInputPanel *)self)->obj40, 0);
-    self->frame = (Unk4C0398 *)Screen_CreatePanel(((LifeInputPanel *)self)->obj40, 0);
+    ((void (*)(void *))Screen_AttachNode)(&((LifeInputPanel *)self)->pane);
+    ((void (*)(void *, s32))Pane_SetRoot)(&((LifeInputPanel *)self)->pane, 0);
+    self->frame = (Unk4C0398 *)Screen_CreatePanel(&((LifeInputPanel *)self)->pane, 0);
     ((void (*)(void *, s32))Pane_SetRoot)(self->frame, 0);
     SeasonLayout_GetPicturePosition(b, FILE_mylife_myplayer_info_input, 0x40051678);
     SeasonLayout_GetPicturePosition(a, FILE_mylife_myplayer_info_input, 0x4005167C);
@@ -564,22 +560,22 @@ extern "C" void LifeInputPanel_Build(Unk4C0398 *self) {
 
 /* Tells if the player accepted an answer in the panel. */
 u8 LifeInputPanel_IsAccepted(u8 *arg0) {
-    return arg0[0x124];
+    return ((LifeInputPanel *)arg0)->accepted;
 }
 
 /* Notes that an answer was accepted in the panel. */
 void LifeInputPanel_SetAccepted(u8 *arg0, u8 arg1) {
-    arg0[0x124] = arg1;
+    ((LifeInputPanel *)arg0)->accepted = arg1;
 }
 
 /* Tells if the player went back from the panel. */
 u8 LifeInputPanel_IsCancelled(u8 *arg0) {
-    return arg0[0x125];
+    return ((LifeInputPanel *)arg0)->cancelled;
 }
 
 /* Notes that the player went back from the panel. */
 void LifeInputPanel_SetCancelled(u8 *arg0, u8 arg1) {
-    arg0[0x125] = arg1;
+    ((LifeInputPanel *)arg0)->cancelled = arg1;
 }
 
 void fn_1_4C0528(void) {
@@ -587,39 +583,39 @@ void fn_1_4C0528(void) {
 
 /* Gives the group the parts of a panel hang from. */
 s32 LifeInputPanel_GetGroup(s32 arg0) {
-    return arg0 + 0x40;
+    return (intptr_t)&((LifeInputPanel *)arg0)->pane;
 }
 
 /* Tells if the answer under the cursor has changed. */
 s32 LifeInputPanel_HasChanged(u8 *arg0) {
-    return arg0[0x126];
+    return ((LifeInputPanel *)arg0)->changed;
 }
 
 /* Notes that the answer under the cursor changed, or that it was already written. */
 void LifeInputPanel_SetChanged(void *arg0, int arg1) {
-    ((u8 *)arg0)[0x126] = arg1;
+    ((LifeInputPanel *)arg0)->changed = arg1;
 }
 
 /* Stops the panel from reading the buttons, or lets it go on. */
 void LifeInputPanel_SetPaused(u8 *arg0, s32 arg1) {
-    arg0[0x127] = arg1;
+    ((LifeInputPanel *)arg0)->paused = arg1;
 }
 
 /* Tells which of its questions a panel is at. */
 u32 LifeInputPanel_GetStep(u8 *arg0) {
-    return ((u32)((LifeInputPanel *)arg0)->unk130);
+    return ((u32)((LifeInputPanel *)arg0)->step);
 }
 
 extern void LifeInputPanel_KeepChoice(u8 *);
 extern void PackedPlayer_SetMainPosition(void *, u8);
 /* Puts a panel at one of its questions. */
 void LifeInputPanel_SetStep(u8 *arg0, s32 arg1) {
-    *(u32 *)((u8 *)&((LifeInputPanel *)arg0)->unk130) = arg1;
+    *(u32 *)((u8 *)&((LifeInputPanel *)arg0)->step) = arg1;
 }
 
 /* Tells a panel how many questions it has. */
 void LifeInputPanel_SetStepCount(u8 *arg0, s32 arg1) {
-    ((LifeInputPanel *)arg0)->unk12C = arg1;
+    ((LifeInputPanel *)arg0)->stepCount = arg1;
 }
 
 /* Changes what a panel is doing: opening, asking or closing. */
@@ -649,9 +645,9 @@ extern "C" void LifeInputPanel_RunState(Obj4C056C *self) {
 /* Opens a panel with nothing accepted yet. */
 void LifeInputPanel_Open(void *arg0) {
     u8 *p = arg0;
-    p[0x124] = 0;
-    p[0x125] = 0;
-    p[0x126] = 1;
+    ((LifeInputPanel *)p)->accepted = 0;
+    ((LifeInputPanel *)p)->cancelled = 0;
+    ((LifeInputPanel *)p)->changed = 1;
 }
 
 void fn_1_4C05E4(void) {
@@ -663,25 +659,25 @@ void fn_1_4C05E8(void *arg0) {
 
 /* Notes that the answer changed, when a panel keeps it. */
 void LifeInputPanel_KeepChoice(u8 *arg0) {
-    ((LifeInputPanel *)arg0)->unk126 = 1;
+    ((LifeInputPanel *)arg0)->changed = 1;
 }
 
 /* Goes to the next question, or accepts the panel after the last one. */
 void LifeInputPanel_NextStep(u8 *arg0) {
-    ((LifeInputPanel *)arg0)->unk130 += 1;
-    if (((LifeInputPanel *)arg0)->unk130 >= ((LifeInputPanel *)arg0)->unk12C) {
-        arg0[0x124] = 1;
-        ((LifeInputPanel *)arg0)->unk130 = ((LifeInputPanel *)arg0)->unk12C;
+    ((LifeInputPanel *)arg0)->step += 1;
+    if (((LifeInputPanel *)arg0)->step >= ((LifeInputPanel *)arg0)->stepCount) {
+        ((LifeInputPanel *)arg0)->accepted = 1;
+        ((LifeInputPanel *)arg0)->step = ((LifeInputPanel *)arg0)->stepCount;
     }
 }
 
 /* Goes back to the question before, or leaves the panel from the first one. */
 void LifeInputPanel_PreviousStep(u8 *arg0) {
-    s32 v = ((LifeInputPanel *)arg0)->unk130 - 1;
-    ((LifeInputPanel *)arg0)->unk130 = v;
+    s32 v = ((LifeInputPanel *)arg0)->step - 1;
+    ((LifeInputPanel *)arg0)->step = v;
     if (v < 0) {
-        arg0[0x125] = 1;
-        ((LifeInputPanel *)arg0)->unk130 = 0;
+        ((LifeInputPanel *)arg0)->cancelled = 1;
+        ((LifeInputPanel *)arg0)->step = 0;
     }
 }
 
@@ -696,6 +692,13 @@ void Life_ForgetContact(void *arg0, u32 arg1) {
     }
 }
 
+/* 0x30 bytes */
+typedef struct LifePlayerTables {
+    /* 00 */ u8 pad0[0x4];
+    /* 04 */ u32 unk4;
+    /* 08 */ u8 pad8[0x28];
+} LifePlayerTables;
+
 #pragma dont_inline reset
 extern void Season_SetupPlayerTables(u32 *);
 #pragma dont_inline on
@@ -703,7 +706,7 @@ extern void Season_SetupPlayerTables(u32 *);
 /* Makes the whole game use the players of MLB Life. */
 void LifePlayerTables_Connect(u32 *arg0) {
     Season_SetupPlayerTables(arg0);
-    PlayerTable_SetRecordsFrom9001(arg0[1]);
+    PlayerTable_SetRecordsFrom9001(((LifePlayerTables *)arg0)->unk4);
     Roster_SetTableFromTeam65(0);
 }
 #pragma dont_inline on
@@ -841,10 +844,10 @@ extern "C" void *LifePositionPanel_Create(void *arg0) {
     LifeInputPanel_Create(arg0);
     *(void **)arg0 = lbl_1_data_13E7B0;
     *(u32 *)((u8 *)&((LifePositionPanel *)arg0)->unk134) = 0;
-    Picture_Create(((LifePositionPanel *)arg0)->obj140);
+    Picture_Create(&((LifePositionPanel *)arg0)->picture);
     __construct_array(((LifePositionPanel *)arg0)->obj240, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 9);
     *(u32 *)((u8 *)&((LifePositionPanel *)arg0)->unkB40) = 0;
-    ListCursor_Create(((LifePositionPanel *)arg0)->objB44);
+    ListCursor_Create(&((LifePositionPanel *)arg0)->cursor);
     Math_ClearVec4((u8 *)&((LifePositionPanel *)arg0)->unkBB0);
     ((LifePositionPanel *)arg0)->unkBC0 = 0;
     ((LifePositionPanel *)arg0)->unkBC4 = 0;
@@ -854,9 +857,9 @@ extern "C" void *LifePositionPanel_Create(void *arg0) {
 extern "C" void *LifePositionPanel_Destroy(void *arg0, s32 arg1)
 {
     if (arg0 != 0) {
-        ListCursor_Destroy(((LifePositionPanel *)arg0)->objB44, -1);
+        ListCursor_Destroy(&((LifePositionPanel *)arg0)->cursor, -1);
         __destroy_arr(((LifePositionPanel *)arg0)->obj240, Picture_Destroy, 0x100, 9);
-        Picture_Destroy(((LifePositionPanel *)arg0)->obj140, -1);
+        Picture_Destroy(&((LifePositionPanel *)arg0)->picture, -1);
         LifeInputPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -867,14 +870,14 @@ extern "C" void *LifePositionPanel_Destroy(void *arg0, s32 arg1)
 
 /* Frees what the panel of the position made. */
 extern "C" void LifePositionPanel_Release(LifePositionPanel *self) {
-    Unk4C0ACC *p = ((Unk4C0ACC *)((LifePositionPanel *)self)->unk134);
+    Unk4C0ACC *p = ((Unk4C0ACC *)self->unk134);
     if (p != 0) {
         if (p != 0) {
             p->vf08(1);
         }
         self->unk134 = 0;
     }
-    p = ((Unk4C0ACC *)((LifePositionPanel *)self)->unkB40);
+    p = ((Unk4C0ACC *)self->unkB40);
     if (p != 0) {
         if (p != 0) {
             p->vf08(1);
@@ -994,7 +997,7 @@ void LifePositionPanel_Open(char *self) {
     LifeInputPanel_Open(self);
     p = Life_GetNewPlayer();
     if (PackedPlayer_GetMainPosition(p)) {
-        ListCursor_SetIndex(((LifePositionPanel *)self)->objB44, PackedPlayer_GetMainPosition(p) - 1);
+        ListCursor_SetIndex(&((LifePositionPanel *)self)->cursor, PackedPlayer_GetMainPosition(p) - 1);
     }
     LifeInputPanel_SetState(self, 2);
 }
@@ -1059,8 +1062,8 @@ void fn_1_4C1094(void *arg0) { fn_1_4C05E8(arg0); }
 
 /* Moves the frame over the chosen position. */
 void LifePositionPanel_PlaceCursor(u8 *arg0) {
-    f32 x = ((LifePositionPanel *)arg0)->unkBB4 + (f32)(((LifePositionPanel *)arg0)->unkBC4 * ListCursor_GetRow(((LifePositionPanel *)arg0)->objB44));
-    f32 y = ((LifePositionPanel *)arg0)->unkBB0 + (f32)(((LifePositionPanel *)arg0)->unkBC0 * ListCursor_GetColumn(arg0 + 0xB44));
+    f32 x = ((LifePositionPanel *)arg0)->unkBB4 + (f32)(((LifePositionPanel *)arg0)->unkBC4 * ListCursor_GetRow(&((LifePositionPanel *)arg0)->cursor));
+    f32 y = ((LifePositionPanel *)arg0)->unkBB0 + (f32)(((LifePositionPanel *)arg0)->unkBC0 * ListCursor_GetColumn(arg0 + OFFSET_OF(LifePositionPanel, cursor)));
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifePositionPanel *)arg0)->unkB40, y, x);
 }
 
@@ -1069,7 +1072,7 @@ void LifePositionPanel_SetPosition(u8 *arg0) {
     void *a;
     LifeInputPanel_KeepChoice(arg0);
     a = Life_GetNewPlayer();
-    PackedPlayer_SetMainPosition(a, ListCursor_GetIndex(((LifePositionPanel *)arg0)->objB44) + 1);
+    PackedPlayer_SetMainPosition(a, ListCursor_GetIndex(&((LifePositionPanel *)arg0)->cursor) + 1);
 }
 
 void *lbl_1_data_13DF70[56] = {

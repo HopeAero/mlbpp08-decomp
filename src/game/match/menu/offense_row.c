@@ -23,8 +23,9 @@
 
 /* Offense Row: 0x1F0 bytes. */
 typedef struct OffenseRow {
-    /* 0000 */ u8 pad0[0xE0];
-    /* 00E0 */ u8 objE0[0x100];
+    /* 000 */ void *unk0;
+    u8 pad4[0xDC];
+    /* 00E0 */ u8 picture[0x100];
     /* 1E0 */ void *playerRow;
     /* 1E4 */ void *batterGradeRow;
     u8 pad1E8[0x8];
@@ -136,18 +137,18 @@ extern "C" Obj250168 *OffenseRow_New(void *arg0, void *arg1) {
 
 extern "C" void *OffenseRow_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_64818);
-    Picture_Create(((OffenseRow *)arg0)->objE0);
-    *(int *)((u8 *)&((OffenseRow *)arg0)->playerRow) = 0;
-    *(int *)((u8 *)&((OffenseRow *)arg0)->batterGradeRow) = 0;
+    ((OffenseRow *)arg0)->unk0 = ((u8 *)lbl_1_data_64818);
+    Picture_Create(((OffenseRow *)arg0)->picture);
+    *(int *)&((OffenseRow *)arg0)->playerRow = 0;
+    *(int *)&((OffenseRow *)arg0)->batterGradeRow = 0;
     return arg0;
 }
 
 extern "C" Obj250168 *OffenseRow_Destroy(Obj250168 *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_64818);
+        ((OffenseRow *)arg0)->unk0 = ((u8 *)lbl_1_data_64818);
         arg0->vf3C();
-        Picture_Destroy(((OffenseRow *)arg0)->objE0, -1);
+        Picture_Destroy(((OffenseRow *)arg0)->picture, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -186,7 +187,7 @@ extern "C" void OffenseRow_Build(u8 *arg0, s32 arg1) {
     f32 dx = 1.0f;
     f32 y = 2.0f;
     s32 kind;
-    Screen_AttachNode(((OffenseRow *)arg0)->objE0, arg0);
+    Screen_AttachNode(((OffenseRow *)arg0)->picture, arg0);
     Pane_SetRoot(arg0 + 0xE0, 0);
     Picture_SetData(arg0 + 0xE0, (void *)((s32)Picture_ResolveData(FILE_env_time_offense, (s32)lbl_1_data_64810)));
     Pane_SetX(arg0 + 0xE0, x);
@@ -208,7 +209,7 @@ extern s32 lbl_1_data_64810;
 extern s32 lbl_1_data_64814;
 extern void *Picture_ResolveData(s32, uintptr_t);
 void OffenseRow_SetAlternateBack(u8 *arg0, s32 arg1) {
-    s32 saved = Picture_IsAutoPos(((OffenseRow *)arg0)->objE0);
+    s32 saved = Picture_IsAutoPos(((OffenseRow *)arg0)->picture);
     Picture_SetAutoPos(arg0 + 0xE0, 0);
     if (arg1 != 0) {
         Picture_SetData(arg0 + 0xE0, (void *)((s32)Picture_ResolveData(FILE_env_time_offense, (s32)lbl_1_data_64814)));

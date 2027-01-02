@@ -1,5 +1,7 @@
 /* SuccessBoostMenu and SuccessPrologue. Code from 0x211CCC to 0x2123C4 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_prologue_data.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -212,18 +214,18 @@ void SuccessBoostMenu_MoveOnFieldingGrid(u8 *arg0, s32 arg1);
 #pragma dont_inline on
 /* Moves the cursor over the plates of a page. */
 void SuccessBoostMenu_MoveOnGrid(u8 *arg0, s32 arg1) {
-    s32 old = ((SuccessBoostMenu *)arg0)->unk40;
+    s32 old = *(s8 *)&((SuccessBoostMenu *)arg0)->window.unk40;
     switch (arg1) {
     case 1:
-        arg0[0x40]++;
-        if ((s8)(u8)((SuccessBoostMenu *)arg0)->unk40 >= *(s8 *)(arg0 + ((SuccessBoostMenu *)arg0)->unk74 + 0x816)) {
-            arg0[0x40] = 0;
+        ((SuccessBoostMenu *)arg0)->window.unk40++;
+        if ((s8)(u8)((SuccessBoostMenu *)arg0)->window.unk40 >= *(s8 *)(arg0 + ((SuccessBoostMenu *)arg0)->unk74 + 0x816)) {
+            ((SuccessBoostMenu *)arg0)->window.unk40 = 0;
         }
         break;
     case 2:
-        arg0[0x40]--;
-        if ((s8)(u8)((SuccessBoostMenu *)arg0)->unk40 < 0) {
-            arg0[0x40] = *(s8 *)(arg0 + ((SuccessBoostMenu *)arg0)->unk74 + 0x816) - 1;
+        ((SuccessBoostMenu *)arg0)->window.unk40--;
+        if ((s8)(u8)((SuccessBoostMenu *)arg0)->window.unk40 < 0) {
+            ((SuccessBoostMenu *)arg0)->window.unk40 = *(s8 *)(arg0 + ((SuccessBoostMenu *)arg0)->unk74 + 0x816) - 1;
         }
         break;
     default:
@@ -240,7 +242,7 @@ void SuccessBoostMenu_MoveOnGrid(u8 *arg0, s32 arg1) {
         }
         break;
     }
-    if (old != ((SuccessBoostMenu *)arg0)->unk40) {
+    if (old != (s8)((SuccessBoostMenu *)arg0)->window.unk40) {
         Sound_Post(0x1000);
         SuccessBoostMenu_PlaceGridCursor(arg0);
         SuccessBoostMenu_Refresh(arg0, 1);
@@ -252,31 +254,31 @@ void SuccessBoostMenu_MoveOnGrid(u8 *arg0, s32 arg1) {
 void SuccessBoostMenu_MoveOnPitchingGrid(u8 *arg0, s32 arg1) {
     SuccessBoostMenu *self = (SuccessBoostMenu *)arg0;
     if (arg1 == 3) {
-        switch (self->unk40) {
+        switch (*(s8 *)&self->window.unk40) {
         case 0:
         case 1:
-            self->unk40 += 16;
+            *(s8 *)&self->window.unk40 += 16;
             break;
         case 2:
         case 3:
-            self->unk40 += 12;
+            *(s8 *)&self->window.unk40 += 12;
             break;
         default:
-            self->unk40 -= 4;
+            *(s8 *)&self->window.unk40 -= 4;
             break;
         }
     } else {
-        switch (self->unk40) {
+        switch (*(s8 *)&self->window.unk40) {
         case 14:
         case 15:
-            self->unk40 -= 12;
+            *(s8 *)&self->window.unk40 -= 12;
             break;
         case 16:
         case 17:
-            self->unk40 -= 16;
+            *(s8 *)&self->window.unk40 -= 16;
             break;
         default:
-            self->unk40 += 4;
+            *(s8 *)&self->window.unk40 += 4;
             break;
         }
     }
@@ -286,43 +288,43 @@ void SuccessBoostMenu_MoveOnPitchingGrid(u8 *arg0, s32 arg1) {
 void SuccessBoostMenu_MoveOnBattingGrid(u8 *arg0, s32 arg1) {
     SuccessBoostMenu *self = (SuccessBoostMenu *)arg0;
     if (arg1 == 3) {
-        switch (self->unk40) {
+        switch (*(s8 *)&self->window.unk40) {
         case 0:
         case 1:
-            self->unk40 += 14;
+            *(s8 *)&self->window.unk40 += 14;
             break;
         case 2:
         case 3:
-            self->unk40 -= 2;
+            *(s8 *)&self->window.unk40 -= 2;
             break;
         case 4:
-            self->unk40 = 1;
+            self->window.unk40 = 1;
             break;
         case 5:
-            self->unk40 = 13;
+            self->window.unk40 = 13;
             break;
         default:
-            self->unk40 -= 4;
+            *(s8 *)&self->window.unk40 -= 4;
             break;
         }
     } else {
-        switch (self->unk40) {
+        switch (*(s8 *)&self->window.unk40) {
         case 0:
         case 1:
-            self->unk40 += 2;
+            *(s8 *)&self->window.unk40 += 2;
             break;
         case 12:
-            self->unk40 = 1;
+            self->window.unk40 = 1;
             break;
         case 13:
-            self->unk40 -= 8;
+            *(s8 *)&self->window.unk40 -= 8;
             break;
         case 14:
         case 15:
-            self->unk40 -= 14;
+            *(s8 *)&self->window.unk40 -= 14;
             break;
         default:
-            self->unk40 += 4;
+            *(s8 *)&self->window.unk40 += 4;
             break;
         }
     }
@@ -332,53 +334,53 @@ void SuccessBoostMenu_MoveOnBattingGrid(u8 *arg0, s32 arg1) {
 void SuccessBoostMenu_MoveOnFieldingGrid(u8 *p, s32 dir) {
     SuccessBoostMenu *self = (SuccessBoostMenu *)p;
     if (dir == 3) {
-        switch (self->unk40) {
+        switch ((s8)self->window.unk40) {
         case 0:
         case 1:
-            ((u8 *)self)[0x40] += 0xD;
+            self->window.unk40 += 0xD;
             break;
         case 2:
-            ((u8 *)self)[0x40] = 0xB;
+            self->window.unk40 = 0xB;
             break;
         case 3:
         case 4:
-            ((u8 *)self)[0x40] -= 3;
+            self->window.unk40 -= 3;
             break;
         case 5:
         case 6:
-            ((u8 *)self)[0x40] -= 2;
+            self->window.unk40 -= 2;
             break;
         case 7:
         case 8:
-            ((u8 *)self)[0x40] = 2;
+            self->window.unk40 = 2;
             break;
         default:
-            ((u8 *)self)[0x40] -= 4;
+            self->window.unk40 -= 4;
             break;
         }
     } else {
-        switch (self->unk40) {
+        switch ((s8)self->window.unk40) {
         case 0:
         case 1:
-            ((u8 *)self)[0x40] += 3;
+            self->window.unk40 += 3;
             break;
         case 2:
-            ((u8 *)self)[0x40] = 7;
+            self->window.unk40 = 7;
             break;
         case 3:
         case 4:
-            ((u8 *)self)[0x40] += 2;
+            self->window.unk40 += 2;
             break;
         case 0xB:
         case 0xC:
-            ((u8 *)self)[0x40] = 2;
+            self->window.unk40 = 2;
             break;
         case 0xD:
         case 0xE:
-            ((u8 *)self)[0x40] -= 0xD;
+            self->window.unk40 -= 0xD;
             break;
         default:
-            ((u8 *)self)[0x40] += 4;
+            self->window.unk40 += 4;
             break;
         }
     }
@@ -394,13 +396,13 @@ extern "C" void SuccessBoostMenu_PlaceGridCursor(u8 *arg0) {
     s32 x;
     s32 index;
 
-    self->unk1C4 = self->unk40;
+    self->unk1C4 = self->window.unk40;
     index = SuccessBoostMenu_GetAbility((u8 *)self, self->unk1C4) - 1;
     x = *(u16 *)(gSuccessBoostTable + index * 0x1C + 0xC) <= 17 ? 122 : 98;
     CursorFrame_SetSize(self->unk188, (f32)x, lbl_1_rodata_1A0F0);
-    Pane_SetPosXY(*(void **)((u8 *)self + 0x188), (f32)((s32 (*)(u8 *, s32, s32))SuccessBoostMenu_GetGridPos)((u8 *)self, self->unk1C4, 0),
+    Pane_SetPosXY(self->unk188, (f32)((s32 (*)(u8 *, s32, s32))SuccessBoostMenu_GetGridPos)((u8 *)self, self->unk1C4, 0),
                 (f32)((s32 (*)(u8 *, s32, s32))SuccessBoostMenu_GetGridPos)((u8 *)self, self->unk1C4, 1));
-    (*(V1FC75C **)((u8 *)self + 0x188))->vf10(1);
+    (((V1FC75C *)self->unk188))->vf10(1);
 }
 #pragma cplusplus reset
 
@@ -437,25 +439,25 @@ void *SuccessPrologue_Create(void *arg0, void *arg1) {
 
     UpdateTask_Create(arg0);
     *(void **)p = lbl_1_data_5A30C;
-    *(void **)(p + 0x38) = arg1;
-    Quad_Create(p + 0xA0, lbl_1_data_5A30C);
+    ((SuccessPrologue *)p)->unk38 = arg1;
+    Quad_Create(((SuccessPrologue *)p)->quad, lbl_1_data_5A30C);
 
-    *(s32 *)(p + 0x1A0) = 0;
-    *(s32 *)(p + 0x1A4) = 1;
-    *(s32 *)(p + 0x1A8) = 1;
-    *(s32 *)(p + 0x1B4) = 0;
-    *(s32 *)(p + 0x1B8) = 0;
-    *(s32 *)(p + 0x3C) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessPrologue, state)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessPrologue, unk1A4)) = 1;
+    *(s32 *)(p + OFFSET_OF(SuccessPrologue, unk1A8)) = 1;
+    *(s32 *)(p + OFFSET_OF(SuccessPrologue, unk1B4)) = 0;
+    *(s32 *)(p + OFFSET_OF(SuccessPrologue, waitTime)) = 0;
+    ((SuccessPrologue *)p)->unk3C = 0;
 
     for (i = 0; i < 4; i++) {
-        *(s32 *)(p + 0x40 + i * 4) = 0;
-        *(s32 *)(p + 0x54 + i * 4) = 0;
-        *(s32 *)(p + 0x64 + i * 4) = 0;
-        *(s32 *)(p + 0x88 + i * 4) = 0;
+        ((SuccessPrologue *)p)->unk40[i] = 0;
+        ((SuccessPrologue *)p)->unk54[i] = 0;
+        ((SuccessPrologue *)p)->unk64[i] = 0;
+        ((SuccessPrologue *)p)->unk88[i] = 0;
     }
 
     for (i = 0; i < 5; i++) {
-        *(s32 *)(p + 0x74 + i * 4) = 0;
+        ((SuccessPrologue *)p)->unk74[i] = 0;
     }
 
     SuccessPrologue_ResetFadeIn(arg0);

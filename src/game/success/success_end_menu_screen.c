@@ -1,5 +1,6 @@
 /* SuccessEndMenu. Code from 0x1D3B74 to 0x1D5A64 of ovl_main. */
 #include "common.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -99,15 +100,15 @@ void* SuccessEndMenu_Get(void) { return gSuccessEndMenu[0]; }
 extern "C" void *SuccessEndMenu_Create(void *arg0, void *arg) {
     SuccessWindow_Create(arg0, arg);
     *(void **)arg0 = ((u8 *)lbl_1_data_48D20);
-    *(void **)((u8 *)arg0 + 0x5C) = arg;
-    *(s32 *)((u8 *)arg0 + 0x60) = 0;
-    *((u8 *)arg0 + 0x108) = 0;
-    *(s32 *)((u8 *)arg0 + 0x10C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x110) = 0;
-    *(s32 *)((u8 *)arg0 + 0x114) = 0;
-    *(s32 *)((u8 *)arg0 + 0x118) = 0;
-    *(s32 *)((u8 *)arg0 + 0x11C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x124) = 0;
+    ((SuccessEndMenu *)arg0)->unk5C = arg;
+    ((SuccessEndMenu *)arg0)->successModel = 0;
+    ((SuccessEndMenu *)arg0)->unk108 = 0;
+    ((SuccessEndMenu *)arg0)->unk10C = 0;
+    ((SuccessEndMenu *)arg0)->unk110 = 0;
+    ((SuccessEndMenu *)arg0)->unk114 = 0;
+    ((SuccessEndMenu *)arg0)->unk118 = 0;
+    ((SuccessEndMenu *)arg0)->unk11C = 0;
+    ((SuccessEndMenu *)arg0)->successLooksEditor = 0;
     SuccessEndMenu_Init(arg0);
     ((V1D3C0C *)arg0)->vf1C(0);
     return arg0;
@@ -119,9 +120,9 @@ void *SuccessEndMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_48D20);
         gSuccessEndMenu[0] = 0;
-        if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
-            Task_Kill((void *)M2C_FIELD(arg0, s32 *, 0x60));
-            M2C_FIELD(arg0, s32 *, 0x60) = 0;
+        if (((SuccessEndMenu *)arg0)->successModel != 0) {
+            Task_Kill((void *)(s32)((SuccessEndMenu *)arg0)->successModel);
+            ((SuccessEndMenu *)arg0)->successModel = 0;
         }
         SuccessWindow_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -150,11 +151,11 @@ void SuccessEndMenu_ForgetChild(void *arg0, void *arg1) {
         if (p == ((SuccessEndMenu *)arg0)->unk11C) {
             ((SuccessEndMenu *)arg0)->unk11C = 0;
         }
-        if (p == ((SuccessEndMenu *)arg0)->unk60) {
-            ((SuccessEndMenu *)arg0)->unk60 = 0;
+        if (p == ((SuccessEndMenu *)arg0)->successModel) {
+            ((SuccessEndMenu *)arg0)->successModel = 0;
         }
-        if (p == ((SuccessEndMenu *)arg0)->unk124) {
-            ((SuccessEndMenu *)arg0)->unk124 = 0;
+        if (p == ((SuccessEndMenu *)arg0)->successLooksEditor) {
+            ((SuccessEndMenu *)arg0)->successLooksEditor = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -211,7 +212,7 @@ s32 SuccessEndMenu_StartEntry(void *arg0) {
         return 0;
     }
     SuccessEndMenu_Build(arg0, 0);
-    ((SuccessEndMenu *)arg0)->unk60 = SuccessModel_Open(arg0, ((SuccessEndMenu *)arg0)->unk68, 1, lbl_1_bss_BA58);
+    ((SuccessEndMenu *)arg0)->successModel = SuccessModel_Open(arg0, ((SuccessEndMenu *)arg0)->unk68, 1, lbl_1_bss_BA58);
     SuccessEndMenu_Slide(arg0, 1);
     Sound_Post(0x3C58);
     return 1;
@@ -219,7 +220,7 @@ s32 SuccessEndMenu_StartEntry(void *arg0) {
 
 /* Waits until the model is ready and the menu has come in. */
 s32 SuccessEndMenu_WaitEntry(void *arg0) {
-    if (((SuccessEndMenu *)arg0)->unk60 != 0 && SuccessModel_IsReady(((SuccessEndMenu *)arg0)->unk60) == 0) {
+    if (((SuccessEndMenu *)arg0)->successModel != 0 && SuccessModel_IsReady(((SuccessEndMenu *)arg0)->successModel) == 0) {
         return 0;
     }
     if (SuccessEndMenu_Slide(arg0, 0) == 0) {
@@ -242,7 +243,7 @@ extern "C" s32 SuccessEndMenu_UpdateUse(u8 *arg0) {
         SuccessEndMenu_UpdateDigitCursor(arg0);
     } else {
         SuccessEndMenu_RunOption(arg0);
-        if ((s32)((SuccessEndMenu *)arg0)->unk40 == 4) {
+        if ((s32)((SuccessEndMenu *)arg0)->window.unk40 == 4) {
             return 0;
         }
     }
@@ -321,15 +322,15 @@ extern "C" void SuccessEndMenu_MoveCursor(void *p, s32 arg1) {
         }
         break;
     case 3:
-        arg0[0x40]--;
+        ((SuccessEndMenu *)arg0)->window.unk40--;
         if ((s8)arg0[0x40] < 0) {
-            arg0[0x40] = 6;
+            ((SuccessEndMenu *)arg0)->window.unk40 = 6;
         }
         break;
     case 4:
-        arg0[0x40]++;
+        ((SuccessEndMenu *)arg0)->window.unk40++;
         if ((s8)arg0[0x40] >= 7) {
-            arg0[0x40] = 0;
+            ((SuccessEndMenu *)arg0)->window.unk40 = 0;
         }
         break;
     }
@@ -575,25 +576,25 @@ extern "C" void SuccessEndMenu_ChangeAge(void *arg0, s32 dir) {
 #pragma opt_lifetimes reset
 void SuccessEndMenu_ChangeBirthday(s8 *arg0, s8 arg1) {
     s32 SuccessEndMenu_GetMonthDays(void *);
-    if (arg0[0x14E] == 0) {
+    if ((s8)((SuccessEndMenu *)arg0)->unk14E == 0) {
         s32 maxDay;
-        arg0[0x147] += arg1;
-        if (arg0[0x147] < 1) {
+        *(s8 *)&((SuccessEndMenu *)arg0)->unk147 += arg1;
+        if ((s8)((SuccessEndMenu *)arg0)->unk147 < 1) {
             ((SuccessEndMenu *)arg0)->unk147 = 12;
-        } else if (arg0[0x147] > 12) {
+        } else if ((s8)((SuccessEndMenu *)arg0)->unk147 > 12) {
             ((SuccessEndMenu *)arg0)->unk147 = 1;
         }
         maxDay = SuccessEndMenu_GetMonthDays(arg0);
-        if (arg0[0x148] > maxDay) {
+        if ((s8)((SuccessEndMenu *)arg0)->unk148 > maxDay) {
             ((SuccessEndMenu *)arg0)->unk148 = maxDay;
         }
     } else {
         s32 maxDay;
-        arg0[0x148] += arg1;
+        *(s8 *)&((SuccessEndMenu *)arg0)->unk148 += arg1;
         maxDay = SuccessEndMenu_GetMonthDays(arg0);
-        if (arg0[0x148] < 1) {
+        if ((s8)((SuccessEndMenu *)arg0)->unk148 < 1) {
             ((SuccessEndMenu *)arg0)->unk148 = maxDay;
-        } else if (arg0[0x148] > maxDay) {
+        } else if ((s8)((SuccessEndMenu *)arg0)->unk148 > maxDay) {
             ((SuccessEndMenu *)arg0)->unk148 = 1;
         }
     }
@@ -686,42 +687,42 @@ extern "C" s32 SuccessEndMenu_Select(void *arg0) {
         virtual void v18() = 0; virtual void v1C() = 0; virtual void v20() = 0; virtual void v24() = 0;
     };
     u8 *p = (u8 *)arg0;
-    switch (*(s8 *)(p + 0x40)) {
+    switch (*(s8 *)&((SuccessEndMenu *)p)->window.unk40) {
     case 0:
         if (SuccessDataMenu_Get() == 0) {
-            p[0x108] = 1;
+            ((SuccessEndMenu *)p)->unk108 = 1;
         }
         break;
     case 1:
         if (((s32 (*)(void))SuccessBoostMenu_Get)() == 0) {
-            p[0x108] = 1;
+            ((SuccessEndMenu *)p)->unk108 = 1;
         }
         break;
     case 2:
         if (((s32 (*)(void))SuccessShop_Get)() == 0) {
-            p[0x108] = 1;
+            ((SuccessEndMenu *)p)->unk108 = 1;
         }
         break;
     case 3:
     case 4:
-        p[0x108] = 1;
+        ((SuccessEndMenu *)p)->unk108 = 1;
         break;
     case 5:
-        p[0x14C] = (s8)(u8)(p[0x14C] + 1) % 5;
+        ((SuccessEndMenu *)p)->unk14C = (s8)(u8)(((SuccessEndMenu *)p)->unk14C + 1) % 5;
         ((V *)p)->v24();
         SuccessEndMenu_DrawProfile(p);
         Sound_Post(0x1001);
         break;
     case 6:
         ((s32 (*)(s32, s32))SuccessParam_ApplyGear)((s32)(&lbl_1_bss_E854), (s32)(lbl_1_bss_BA58));
-        if (*(u16 *)(p + 0x144) < 0x400 || *(u16 *)(p + 0x144) > 0xFE7) {
-            *(u16 *)(p + 0x144) = 0x401;
+        if (((SuccessEndMenu *)p)->unk144 < 0x400 || ((SuccessEndMenu *)p)->unk144 > 0xFE7) {
+            ((SuccessEndMenu *)p)->unk144 = 0x401;
         }
-        ((s32 (*)(s32, s32))Player_SetUniformNumber)((s32)(lbl_1_bss_BA58), (s32)(*(u16 *)(p + 0x144)));
-        ((void (*)(void *, u16))Player_SetBirthYear)(lbl_1_bss_BA58, (2007 - *(s8 *)(p + 0x146)));
-        ((void (*)(void *, u16))Player_SetBirthMonth)(lbl_1_bss_BA58, *(s8 *)(p + 0x147));
-        ((void (*)(void *, u16))Player_SetBirthDay)(lbl_1_bss_BA58, *(s8 *)(p + 0x148));
-        ((void (*)(void *, u8))Player_SetProYears)(lbl_1_bss_BA58, *(s16 *)(p + 0x14A));
+        ((s32 (*)(s32, s32))Player_SetUniformNumber)((s32)(lbl_1_bss_BA58), (s32)(((SuccessEndMenu *)p)->unk144));
+        ((void (*)(void *, u16))Player_SetBirthYear)(lbl_1_bss_BA58, (2007 - ((SuccessEndMenu *)p)->unk146));
+        ((void (*)(void *, u16))Player_SetBirthMonth)(lbl_1_bss_BA58, *(s8 *)&((SuccessEndMenu *)p)->unk147);
+        ((void (*)(void *, u16))Player_SetBirthDay)(lbl_1_bss_BA58, *(s8 *)&((SuccessEndMenu *)p)->unk148);
+        ((void (*)(void *, u8))Player_SetProYears)(lbl_1_bss_BA58, ((SuccessEndMenu *)p)->unk14A);
         if ((s32)Player_GetFace(lbl_1_bss_BA58) == 0xF6u) {
             ((s32 (*)(s32, s32))Player_SetId)((s32)(lbl_1_bss_BA58), (s32)(0xFA1));
         } else {
@@ -730,7 +731,7 @@ extern "C" s32 SuccessEndMenu_Select(void *arg0) {
         Sound_Post(0x1001);
         return 1;
     }
-    if (*(s8 *)(p + 0x108) != 0) {
+    if ((s8)((SuccessEndMenu *)p)->unk108 != 0) {
         ((V *)p)->v24();
         Sound_Post(0x1001);
     }
@@ -740,7 +741,7 @@ extern "C" s32 SuccessEndMenu_Select(void *arg0) {
 
 /* Goes back to the profile line before. */
 void SuccessEndMenu_GoBackField(void *arg0) {
-    if ((s32)((SuccessEndMenu *)arg0)->unk40 == 5 && ((SuccessEndMenu *)arg0)->unk14C != 0) {
+    if ((s32)((SuccessEndMenu *)arg0)->window.unk40 == 5 && ((SuccessEndMenu *)arg0)->unk14C != 0) {
         ((SuccessEndMenu *)arg0)->unk14C -= 1;
         SuccessEndMenu_DrawProfile(arg0);
         Sound_Post(0x1002);
@@ -915,9 +916,9 @@ s32 SuccessEndMenu_RunLooks(u8 *p) {
         break;
     case 1:
         if (SuccessEndMenu_Slide(p, 0) != 1u) {
-            if (((SuccessEndMenu *)p)->unk60 != 0) {
-                ((s32 (*)())Task_Kill)(((SuccessEndMenu *)p)->unk60);
-                *(s32 *)(p + 0x60) = 0;
+            if (((SuccessEndMenu *)p)->successModel != 0) {
+                ((s32 (*)())Task_Kill)(((SuccessEndMenu *)p)->successModel);
+                ((SuccessEndMenu *)p)->successModel = 0;
             }
             ((s32 (*)())SuccessEndMenu_DestroyParts)(p);
             n = (s32)Player_GetFace(lbl_1_bss_BA58);
@@ -929,21 +930,21 @@ s32 SuccessEndMenu_RunLooks(u8 *p) {
         }
         break;
     case 2:
-        *(s32 *)(p + 0x124) = ((s32 (*)())SuccessLooksEditor_Open)();
-        ((s32 (*)())SuccessLooksEditor_LoadPlayer)(*(s32 *)(p + 0x124), lbl_1_bss_BA58);
+        *(s32 *)&((SuccessEndMenu *)p)->successLooksEditor = ((s32 (*)())SuccessLooksEditor_Open)();
+        ((s32 (*)())SuccessLooksEditor_LoadPlayer)((s32)((SuccessEndMenu *)p)->successLooksEditor, lbl_1_bss_BA58);
         ((SuccessEndMenu *)p)->unk109++;
         break;
     case 3:
-        n = SuccessLooksEditor_GetResult(((SuccessEndMenu *)p)->unk124);
+        n = SuccessLooksEditor_GetResult(((SuccessEndMenu *)p)->successLooksEditor);
         if (n != 0) {
             if (n > 0) {
-                SuccessLooksEditor_CopyPlayer(buf, ((SuccessEndMenu *)p)->unk124);
+                SuccessLooksEditor_CopyPlayer(buf, ((SuccessEndMenu *)p)->successLooksEditor);
                 memcpy(lbl_1_bss_BA58, buf, 0xE4);
                 ((s32 (*)())Player_Destroy)(buf, -1);
             }
-            if (((SuccessEndMenu *)p)->unk124 != 0) {
-                ((s32 (*)())Task_Kill)(((SuccessEndMenu *)p)->unk124);
-                *(s32 *)(p + 0x124) = 0;
+            if (((SuccessEndMenu *)p)->successLooksEditor != 0) {
+                ((s32 (*)())Task_Kill)(((SuccessEndMenu *)p)->successLooksEditor);
+                ((SuccessEndMenu *)p)->successLooksEditor = 0;
             }
             ((SuccessEndMenu *)p)->unk109++;
         }
@@ -951,12 +952,12 @@ s32 SuccessEndMenu_RunLooks(u8 *p) {
     case 4:
         ((SuccessEndMenu *)p)->unk109++;
         ((s32 (*)())SuccessEndMenu_Build)(p, 4);
-        *(s32 *)(p + 0x60) = ((s32 (*)())SuccessModel_Open)(p, ((SuccessEndMenu *)p)->unk68, 1, lbl_1_bss_BA58);
+        *(s32 *)&((SuccessEndMenu *)p)->successModel = ((s32 (*)())SuccessModel_Open)(p, ((SuccessEndMenu *)p)->unk68, 1, lbl_1_bss_BA58);
         SuccessEndMenu_Slide(p, 1);
         ((SuccessEndMenu *)p)->unk109++;
         break;
     case 6:
-        if (((SuccessEndMenu *)p)->unk60 != 0 && SuccessModel_IsReady(((SuccessEndMenu *)p)->unk60) == 0) {
+        if (((SuccessEndMenu *)p)->successModel != 0 && SuccessModel_IsReady(((SuccessEndMenu *)p)->successModel) == 0) {
             break;
         }
         return SuccessEndMenu_Slide(p, 0);
@@ -968,15 +969,15 @@ s32 SuccessEndMenu_RunLooks(u8 *p) {
 s32 SuccessEndMenu_ChooseItemKind(u8 *arg0) {
     s32 cursor;
 
-    if (*(s16 *)(arg0 + 0x15A) < 0xFF) {
+    if (((SuccessEndMenu *)arg0)->unk15A < 0xFF) {
         return 0;
     }
-    cursor = *(s8 *)(arg0 + 0x155);
+    cursor = ((SuccessEndMenu *)arg0)->unk155;
     if (Input_IsAcceptPressed(0) != 0) {
         Sound_Post(0x1001);
-        arg0[0x157] = 1;
-        arg0[0x156] = 0x64;
-        arg0[0x158] = 0x3C;
+        ((SuccessEndMenu *)arg0)->unk157 = 1;
+        ((SuccessEndMenu *)arg0)->unk156 = 0x64;
+        ((SuccessEndMenu *)arg0)->unk158 = 0x3C;
         return 1;
     }
     if (Input_IsCancelPressed(0) != 0 || Input_IsLeftPressed(0) != 0) {
@@ -984,17 +985,17 @@ s32 SuccessEndMenu_ChooseItemKind(u8 *arg0) {
         return -1;
     }
     if (Input_IsUpPressed(0) != 0) {
-        if (*(s8 *)(arg0 + 0x155) != 0) {
-            *(s8 *)(arg0 + 0x155) -= 1;
+        if (((SuccessEndMenu *)arg0)->unk155 != 0) {
+            ((SuccessEndMenu *)arg0)->unk155 -= 1;
         }
     } else if (Input_IsDownPressed(0) != 0) {
-        if (*(s8 *)(arg0 + 0x155) == 0) {
-            *(s8 *)(arg0 + 0x155) += 1;
+        if (((SuccessEndMenu *)arg0)->unk155 == 0) {
+            ((SuccessEndMenu *)arg0)->unk155 += 1;
         }
     }
-    if (cursor != *(s8 *)(arg0 + 0x155)) {
+    if (cursor != ((SuccessEndMenu *)arg0)->unk155) {
         Sound_Post(0x1000);
-        arg0[0x156] = 0x64;
+        ((SuccessEndMenu *)arg0)->unk156 = 0x64;
     }
     return 0;
 }
@@ -1022,7 +1023,7 @@ void SuccessEndMenu_Init(void *arg0) {
     for (i = 0; i < 2; i++) {
         p->z[i] = 0;
     }
-    p->day = lbl_1_bss_BA58[0x2A2D];
+    p->day = ((SuccessState *)lbl_1_bss_BA58)->recordTeam;
     if (p->day < 1 || p->day > 30) {
         p->day = 1;
     }
@@ -1067,7 +1068,7 @@ void SuccessEndMenu_Init(void *arg0) {
             lbl_1_bss_BA58[0x2A5C + i * 9] |= 0x80;
         }
     }
-    lbl_1_bss_BA58[0x2A5A] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->accessory = 0;
     p->x40 = 0;
     p->x12A = -1;
 }

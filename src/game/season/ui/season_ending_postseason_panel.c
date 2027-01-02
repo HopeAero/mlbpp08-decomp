@@ -1,5 +1,7 @@
 /* SeasonEndingPostseasonPanel, SeasonEndingDivisionPanel and N. Code from 0x67B73C to 0x67BFFC of ovl_main. */
 #include "common.h"
+#include "game/season/menu/office_menu_data.h"
+#include "game/season/menu/season_ending_postseason_panel_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -357,35 +359,35 @@ __declspec(weak) void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_SaveAdvanceChoices(void *);
     if (Input_IsMinusPressed(0) != 0) {
         OfficeMenu_ChangePanel(p);
-    } else if (Node_IsVisible(OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(*(u8 **)(p + 0x2BC8)) == 0) {
+    } else if (Node_IsVisible(OfficeActions_GetRootNode(((u8 *)((OfficeMenu *)p)->unk2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(((u8 *)((OfficeMenu *)p)->unk2BC8)) == 0) {
         if (Input_IsUpPressed(0) != 0) {
-            OfficeActions_MoveActionUp(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionUp(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDownPressed(0) != 0) {
-            OfficeActions_MoveActionDown(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionDown(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsRightPressed(0) != 0) {
-            OfficeActions_OpenActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_OpenActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsLeftPressed(0) != 0) {
-            OfficeActions_MoveActionLeft(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionLeft(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsCancelPressed(0) != 0) {
-            OfficeActions_CloseActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_CloseActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDeletePressed(0) != 0) {
-            if (OfficeActions_SaveAdvanceChoices(*(void **)(p + 0x2BC8)) != 0) {
+            if (OfficeActions_SaveAdvanceChoices(((OfficeMenu *)p)->unk2BC8) != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = 0xEF;
+                ((OfficeMenu *)p)->unk2BB0 = 0xEF;
                 Screen_SetState(p, 7);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
-            s32 r = OfficeActions_ChooseAction(*(void **)(p + 0x2BC8));
+            s32 r = OfficeActions_ChooseAction(((OfficeMenu *)p)->unk2BC8);
             if (r != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = r;
+                ((OfficeMenu *)p)->unk2BB0 = r;
                 if (r == 5) {
-                    YesNoWindow_SetText(*(void **)(p + 0x2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
-                    YesNoWindow_Open(*(void **)(p + 0x2BDC), 1, 1);
+                    YesNoWindow_SetText(((void *)((OfficeMenu *)p)->unk2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
+                    YesNoWindow_Open(((void *)((OfficeMenu *)p)->unk2BDC), 1, 1);
                     OfficeMenu_SetStep(p, 6);
                 } else {
                     Screen_SetState(p, 7);
@@ -1216,19 +1218,19 @@ extern void fn_1_67BF14(void *);
 
 void *SeasonEndingPostseasonPanel_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_15D790);
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
-    __construct_array((u8 *)arg0 + 0xE4, WindowHolder_InitNull, WindowHolder_Destroy, 4, 4);
-    __construct_array((u8 *)arg0 + 0xF4, PaletteWindowHolder_InitNull, PaletteWindowHolder_Destroy, 4, 8);
-    __construct_array((u8 *)arg0 + 0x114, TeamNameHolder_InitNull, TeamNameHolder_Destroy, 4, 8);
+    ((SeasonEndingPostseasonPanel *)arg0)->vtable = ((u8 *)lbl_1_data_15D790);
+    ((SeasonEndingPostseasonPanel *)arg0)->unkDC = 0;
+    __construct_array(((SeasonEndingPostseasonPanel *)arg0)->objE4, WindowHolder_InitNull, WindowHolder_Destroy, 4, 4);
+    __construct_array(((SeasonEndingPostseasonPanel *)arg0)->objF4, PaletteWindowHolder_InitNull, PaletteWindowHolder_Destroy, 4, 8);
+    __construct_array(((SeasonEndingPostseasonPanel *)arg0)->obj114, TeamNameHolder_InitNull, TeamNameHolder_Destroy, 4, 8);
     return arg0;
 }
 
 void *SeasonEndingPostseasonPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x114, TeamNameHolder_Destroy, 4, 8);
-        __destroy_arr((u8 *)arg0 + 0xF4, PaletteWindowHolder_Destroy, 4, 8);
-        __destroy_arr((u8 *)arg0 + 0xE4, WindowHolder_Destroy, 4, 4);
+        __destroy_arr(((SeasonEndingPostseasonPanel *)arg0)->obj114, TeamNameHolder_Destroy, 4, 8);
+        __destroy_arr(((SeasonEndingPostseasonPanel *)arg0)->objF4, PaletteWindowHolder_Destroy, 4, 8);
+        __destroy_arr(((SeasonEndingPostseasonPanel *)arg0)->objE4, WindowHolder_Destroy, 4, 4);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1337,19 +1339,10 @@ extern "C" void *SeasonEndingDivisionPanel_New(void *arg0) {
     return p;
 }
 
-typedef struct SeasonEndingDivisionPanel {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ s32 unkDC;
-    /* 00E0 */ u8 objE0[0x4];
-    /* 00E4 */ u8 objE4[0x1C];
-    /* 0100 */ u8 obj100[0x1C];
-    /* 011C */ u8 obj11C[0x1C];
-    /* 0138 */ u8 obj138[0x54];
-    /* 018C */ u8 obj18C[0x4];
-} SeasonEndingDivisionPanel;
+#include "game/season/ui/season_ending_division_panel_data.h"
 void *SeasonEndingDivisionPanel_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = lbl_1_data_15D848;
+    ((SeasonEndingDivisionPanel *)arg0)->vtable = lbl_1_data_15D848;
     ((SeasonEndingDivisionPanel *)arg0)->unkDC = 0;
     WindowHolder_Init(((SeasonEndingDivisionPanel *)arg0)->objE0, 0);
     __construct_array(((SeasonEndingDivisionPanel *)arg0)->objE4, SeasonTeamCellHolder_InitNull, SeasonTeamCellHolder_Destroy, 4, 7);

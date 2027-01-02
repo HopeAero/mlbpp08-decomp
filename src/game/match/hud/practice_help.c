@@ -146,22 +146,23 @@ void *PracticeHelp_New(void *arg0) {
 }
 
 typedef struct PracticeHelp {
-    /* 0000 */ u8 pad0[0xDC];
-    /* 00DC */ void *unkDC;
-    /* 00E0 */ u8 objE0[0x4];
+    /* 00 */ void *unk0;
+    u8 pad4[0xD8];
+    /* 00DC */ void *images;
+    /* 00E0 */ u8 picture[0x4];
 } PracticeHelp;
 #pragma cplusplus on
 #pragma function_align 4
 /* Frees the reminder of the buttons of a practice. */
 extern "C" void *PracticeHelp_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VCallObj89274 *obj = ((VCallObj89274 *)((PracticeHelp *)arg0)->unkDC);
-        *(void **)arg0 = lbl_1_data_95E8;
+        VCallObj89274 *obj = ((VCallObj89274 *)((PracticeHelp *)arg0)->images);
+        ((PracticeHelp *)arg0)->unk0 = lbl_1_data_95E8;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            ((PracticeHelp *)arg0)->unkDC = 0;
+            ((PracticeHelp *)arg0)->images = 0;
         }
-        Picture_Destroy(((PracticeHelp *)arg0)->objE0, -1);
+        Picture_Destroy(((PracticeHelp *)arg0)->picture, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -177,34 +178,34 @@ void Input_GetButtonPicture(s32, void *);
 void PracticeHelp_Build(void *arg0) {
     u8 *p = arg0;
 
-    ((PracticeHelp *)p)->unkDC = SurfBuilder_Create(0x40);
-    Screen_AttachNode(((PracticeHelp *)p)->objE0, (void *)p);
+    ((PracticeHelp *)p)->images = SurfBuilder_Create(0x40);
+    Screen_AttachNode(((PracticeHelp *)p)->picture, (void *)p);
     ((void (*)(void *, s32))Pane_SetRoot)(p + 0xE0, 0);
     if (((s32 (*)(void))Practice_IsFielding)()) {
         if (Input_GetControllerType(0) == 3) {
-            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((PracticeHelp *)p)->unkDC, FILE_env_camp_fielding, 0x400298AC);
-            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(((PracticeHelp *)p)->unkDC,
+            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((PracticeHelp *)p)->images, FILE_env_camp_fielding, 0x400298AC);
+            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(((PracticeHelp *)p)->images,
                 FILE_env_common, 0x400A8670, FILE_env_camp_fielding, 0x40029444);
         } else {
-            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((PracticeHelp *)p)->unkDC, FILE_env_camp_fielding, 0x400297D4);
-            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(((PracticeHelp *)p)->unkDC,
+            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((PracticeHelp *)p)->images, FILE_env_camp_fielding, 0x400297D4);
+            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(((PracticeHelp *)p)->images,
                 FILE_env_common, ((s32 (*)(s32, s32))Input_GetButtonPicture)(0xD, 0), FILE_env_camp_fielding,
                 0x4002943C);
         }
-        Picture_SetData(p + 0xE0, SurfBuilder_Build(((PracticeHelp *)p)->unkDC, 1));
+        Picture_SetData(p + 0xE0, SurfBuilder_Build(((PracticeHelp *)p)->images, 1));
     } else if (((s32 (*)(void))Practice_IsBaserunning)()) {
         if (Input_GetControllerType(0) == 3) {
-            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((PracticeHelp *)p)->unkDC, FILE_env_camp_running, 0x40000510);
-            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(((PracticeHelp *)p)->unkDC,
+            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((PracticeHelp *)p)->images, FILE_env_camp_running, 0x40000510);
+            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(((PracticeHelp *)p)->images,
                 FILE_env_common, ((s32 (*)(s32, s32))Input_GetButtonPicture)(0xC, 0), FILE_env_camp_running,
                 0x400000A4);
         } else {
-            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((PracticeHelp *)p)->unkDC, FILE_env_camp_running, 0x400004A4);
-            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(((PracticeHelp *)p)->unkDC,
+            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((PracticeHelp *)p)->images, FILE_env_camp_running, 0x400004A4);
+            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(((PracticeHelp *)p)->images,
                 FILE_env_common, ((s32 (*)(s32, s32))Input_GetButtonPicture)(0xC, 0), FILE_env_camp_running,
                 0x400000A0);
         }
-        Picture_SetData(p + 0xE0, SurfBuilder_Build(((PracticeHelp *)p)->unkDC, 1));
+        Picture_SetData(p + 0xE0, SurfBuilder_Build(((PracticeHelp *)p)->images, 1));
     }
 }
 #pragma cplusplus reset

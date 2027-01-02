@@ -3,6 +3,7 @@
 #define GAME_TYPES_H
 
 #include "common.h"
+#include "engine/math/vec4f.h"
 
 typedef struct B105310 { s32 a; s16 b[8]; u8 c[6]; } B105310;
 
@@ -2444,13 +2445,6 @@ public:
 };
 
 #pragma cplusplus reset
-
-typedef struct Vec4f {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Vec4f;
 
 #pragma cplusplus on
 

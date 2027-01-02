@@ -1,5 +1,6 @@
 /* PlayerListMark and Team. Code from 0x854E0 to 0x85B84 of ovl_main. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/roster/types.h"
 #include "engine/scene/node.h"
@@ -9,15 +10,16 @@
 #include "game/roster/pitch_chart.h"
 #include "game/ui/number_text.h"
 
-/* Player List Mark: 0x110 bytes. */
+/* 0x110 bytes */
 typedef struct PlayerListMark {
-    u8 pad0[0xF4];
+    /* 000 */ Picture picture;
     /* 0F4 */ s32 unkF4;
     /* 0F8 */ s32 unkF8;
     /* 0FC */ void *numberTextFC;
     /* 100 */ void *numberText100;
-    u8 pad104[0xC];
+    /* 104 */ u8 pad104[0xC];
 } PlayerListMark;
+
 extern s32 lbl_1_data_8F00[];
 #pragma cplusplus on
 class Virt85B04 {
@@ -192,7 +194,7 @@ extern "C" void PlayerListMark_Show(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void fn_1_8586C(void *arg0, s32 arg1) {
-    *(s32 *)((char *)arg0 + 0xF8) = arg1;
+    ((PlayerListMark *)arg0)->unkF8 = arg1;
     PlayerListMark_DrawPicture(arg0);
 }
 

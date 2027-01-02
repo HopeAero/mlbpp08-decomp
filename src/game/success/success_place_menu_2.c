@@ -1,5 +1,9 @@
 /* SuccessPlaceMenu, Popup and SuccessSaveTask. Code from 0x215104 to 0x216144 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_state_data.h"
+#include "engine/2d/types.h"
+#include "game/system/popup_data.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"
@@ -235,10 +239,12 @@ extern int Input_IsAcceptPressed(int);
 
 #pragma dont_inline reset
 
+/* 0x3C bytes */
 typedef struct SuccessSaveTask {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ s32 unk38;
+    /* 00 */ UpdateTask task;
+    /* 38 */ s32 unk38;
 } SuccessSaveTask;
+
 /* Prepares the question of saving the story. */
 void *SuccessSaveTask_Create(void *arg0) {
     UpdateTask_Create(arg0);
@@ -274,7 +280,7 @@ void SuccessSaveTask_Update(u8 *p) {
     case 1:
         if (((s32 (*)())fn_1_B8908)(((s32 (*)())Popup_Get)()) == 0) {
             if (((s32 (*)())Popup_IsAccepted)(((s32 (*)())Popup_Get)()) != 0) {
-                ((F *)(lbl_1_bss_BA58 + 0x139))->a = 0;
+                ((F *)(lbl_1_bss_BA58 + OFFSET_OF(SuccessState, flags139)))->a = 0;
                 memcpy(*(void **)(gMatch->unk1A0AC + 0x160), lbl_1_bss_E7B0, 0x10);
                 memcpy(*(u8 **)(gMatch->unk1A0AC + 0x160) + 0x10, lbl_1_bss_BA58, 0x2D58);
                 ((s32 (*)())SuccessSavePort_StartWrite)(*(void **)(gMatch->unk1A0AC + 0x9F8), 8, *(void **)(gMatch->unk1A0AC + 0x160), 0x2D68);
@@ -311,7 +317,7 @@ void Popup_SetCursor(u8 *arg0, int arg1) {
 }
 /* Writes the answer the question window points at. */
 void Popup_SetCursorValue(u8 *arg0, int arg1) {
-    arg0[0x778] = arg1;
+    ((Popup *)arg0)->cursorValue = arg1;
 }
 #pragma pop
 #pragma pop
@@ -320,8 +326,14 @@ u8 Popup_GetAnswer(u8 *arg0);
 u8 Popup_IsAccepted(u8 *arg0) { return Popup_GetAnswer(arg0); }
 /* Gives the answer of the question window. */
 u8 Popup_GetAnswer(u8 *arg0) {
-    return arg0[0x777];
+    return ((Popup *)arg0)->answer;
 }
+
+/* 0x3C bytes */
+typedef struct SuccessQuitTask {
+    /* 00 */ UpdateTask task;
+    /* 38 */ s32 unk38;
+} SuccessQuitTask;
 
 extern void *lbl_1_data_5A498[];
 extern u8 lbl_1_bss_B9BC;
@@ -330,7 +342,7 @@ void *SuccessQuitTask_Create(void *arg0) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_5A498);
     *(void **)lbl_1_bss_B9B8 = arg0;
-    *(s32 *)((u8 *)arg0 + 0x38) = 0;
+    ((SuccessQuitTask *)arg0)->unk38 = 0;
     return arg0;
 }
 
@@ -347,11 +359,11 @@ void* SuccessQuitTask_Destroy(void* arg0, int arg1) {
 
 /* Asks whether to leave and notes the answer. */
 void SuccessQuitTask_Update(void *arg0) {
-    switch (M2C_FIELD(arg0, s32 *, 0x38)) {
+    switch (((SuccessQuitTask *)arg0)->unk38) {
     case 0:
         Popup_Open(((void *(*)(void))Popup_Get)(), 0x7C, 0, 0, 1);
         Popup_SetCursor(((void *(*)(void))Popup_Get)(), 0);
-        M2C_FIELD(arg0, s32 *, 0x38) = 1;
+        ((SuccessQuitTask *)arg0)->unk38 = 1;
         break;
     case 1:
         if (((s32 (*)(u8 *))fn_1_B8908)(((void *(*)(void))Popup_Get)()) == 0) {
@@ -395,13 +407,13 @@ extern "C" void *SuccessPlaceMenu_Create(void *arg0) {
     extern void *lbl_1_data_5A4D0[];
     extern void SuccessPlaceMenu_Init(void *);
     SuccessWindow_Create(arg0);
-    ((SuccessPlaceMenu *)arg0)->vtable = ((u8 *)lbl_1_data_5A4D0);
+    *(void * *)&((SuccessPlaceMenu *)arg0)->window.task.vtbl = ((u8 *)lbl_1_data_5A4D0);
     ((SuccessPlaceMenu *)arg0)->successMap = SuccessStage_Get();
-    M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    ((SuccessPlaceMenu *)arg0)->unk60 = 0;
     ((SuccessPlaceMenu *)arg0)->unk1CC = 0;
     ((SuccessPlaceMenu *)arg0)->unk1E4 = 0;
     ((SuccessPlaceMenu *)arg0)->unk1BC = 0;
-    M2C_FIELD(arg0, u8 *, 0x1BD) = 0;
+    ((SuccessPlaceMenu *)arg0)->unk1BD = 0;
     ((SuccessPlaceMenu *)arg0)->unk1BE = 1;
     SuccessPlaceMenu_Init(arg0);
     SuccessMap_Show(((SuccessPlaceMenu *)arg0)->successMap, 1);
@@ -434,7 +446,7 @@ void SuccessPlaceMenu_ForgetChild(SuccessPlaceMenu *self, void *arg1) {
 #pragma cplusplus on
 /* Runs the menu of places through its steps. */
 extern "C" void SuccessPlaceMenu_Update(void *arg0) {
-    switch (((SuccessPlaceMenu *)arg0)->unk35) {
+    switch (*(s8 *)((u8 *)((SuccessPlaceMenu *)arg0) + 0x35)) {
     case 1:
         if ((u32)SuccessPlaceMenu_StartEntry(arg0) == 1) ((V2156E8 *)arg0)->vf1C(3);
         break;
@@ -477,9 +489,9 @@ extern "C" s32 SuccessPlaceMenu_UpdateUse(void *arg0) {
     if ((s8)bytes[0x1CC] == 0) {
         ((SuccessPlaceMenu *)arg0)->unk1CE = 0;
         SuccessPlaceMenu_Fill(arg0);
-        bytes[0x40] = 0;
+        ((SuccessPlaceMenu *)bytes)->window.unk40 = 0;
         SuccessPlaceMenu_ShowSelected((struct Obj215A88 *)arg0);
-        bytes[0x1CC] = bytes[0x1CC] + 1;
+        ((SuccessPlaceMenu *)bytes)->unk1CC = ((SuccessPlaceMenu *)bytes)->unk1CC + 1;
     } else if ((s8)bytes[0x1CC] == 1) {
         s32 res = SuccessPlaceMenu_ReadButtons(arg0);
         if (res != 0) {
@@ -600,22 +612,22 @@ s32 SuccessPlaceMenu_ReadButtons(void *arg0) {
 extern "C" void SuccessPlaceMenu_ShowSelected(Obj215A88 *);
 /* Moves the cursor between the places. */
 extern "C" void SuccessPlaceMenu_MoveCursor(u8 *arg0, s32 arg1) {
-    u8 raw = ((SuccessPlaceMenu *)arg0)->unk40;
+    u8 raw = ((SuccessPlaceMenu *)arg0)->window.unk40;
     s8 old = raw;
     s32 max = ((SuccessPlaceMenu *)arg0)->unk1BD;
     switch (arg1) {
     case 1:
-        ((SuccessPlaceMenu *)arg0)->unk40 = (s8)(u8)(raw + 1) % max;
+        ((SuccessPlaceMenu *)arg0)->window.unk40 = (s8)(u8)(raw + 1) % max;
         break;
     case 2:
         if (old != 0) {
-            ((SuccessPlaceMenu *)arg0)->unk40 = raw - 1;
+            ((SuccessPlaceMenu *)arg0)->window.unk40 = raw - 1;
         } else {
-            ((SuccessPlaceMenu *)arg0)->unk40 = max - 1;
+            ((SuccessPlaceMenu *)arg0)->window.unk40 = max - 1;
         }
         break;
     }
-    if (old != (s8)((SuccessPlaceMenu *)arg0)->unk40) {
+    if (old != (s8)((SuccessPlaceMenu *)arg0)->window.unk40) {
         Sound_Post(0x1000);
         ((VObj_1FE2B0 *)arg0)->vf24();
         SuccessPlaceMenu_DrawDescription(arg0);
@@ -654,53 +666,53 @@ s32 SuccessPlaceMenu_GetSelected(Obj215A88 *arg0) {
 void SuccessPlaceMenu_Init(void *arg0) {
     u8 *p = arg0;
 
-    *(s32 *)(p + 0x64) = 0;
-    *(s32 *)(p + 0x68) = 0;
-    *(s32 *)(p + 0x6C) = 0;
-    *(s32 *)(p + 0x70) = 0;
-    *(s32 *)(p + 0x74) = 0;
-    *(s32 *)(p + 0x78) = 0;
-    *(s32 *)(p + 0x7C) = 0;
-    *(s32 *)(p + 0x80) = 0;
-    *(s32 *)(p + 0x84) = 0;
-    *(s32 *)(p + 0x88) = 0;
-    *(s32 *)(p + 0x8C) = 0;
-    *(s32 *)(p + 0x90) = 0;
-    *(s32 *)(p + 0x94) = 0;
-    *(s32 *)(p + 0x98) = 0;
-    *(s32 *)(p + 0x9C) = 0;
-    *(s32 *)(p + 0xA0) = 0;
-    *(s32 *)(p + 0xA4) = 0;
-    *(s32 *)(p + 0xA8) = 0;
-    *(s32 *)(p + 0xAC) = 0;
-    *(s32 *)(p + 0xB0) = 0;
-    *(s32 *)(p + 0xB4) = 0;
-    *(s32 *)(p + 0xB8) = 0;
-    *(s32 *)(p + 0xBC) = 0;
-    *(s32 *)(p + 0xC0) = 0;
-    *(s32 *)(p + 0xCC) = 0;
-    *(s32 *)(p + 0xD0) = 0;
-    *(s32 *)(p + 0xE4) = 0;
-    *(s32 *)(p + 0xE8) = 0;
-    *(s32 *)(p + 0xEC) = 0;
-    *(s32 *)(p + 0xD4) = 0;
-    *(s32 *)(p + 0xD8) = 0;
-    *(s32 *)(p + 0xDC) = 0;
-    *(s32 *)(p + 0xE0) = 0;
-    *(s32 *)(p + 0xF0) = 0;
-    *(s32 *)(p + 0xF4) = 0;
-    *(s32 *)(p + 0xF8) = 0;
-    p[0x1D1] = 0;
-    *(s16 *)(p + 0x1D2) = 0;
-    p[0x1D0] &= ~0x40;
-    p[0xC4] = 0;
-    p[0xC5] = 0;
-    p[0xC6] = 0;
-    p[0xC7] = 0;
-    p[0xC8] = 0;
-    p[0xC9] = 0;
-    p[0xCA] = 0;
-    p[0xCB] = 0;
+    ((SuccessPlaceMenu *)p)->unk64 = 0;
+    ((SuccessPlaceMenu *)p)->unk68 = 0;
+    ((SuccessPlaceMenu *)p)->unk6C = 0;
+    ((SuccessPlaceMenu *)p)->unk70 = 0;
+    ((SuccessPlaceMenu *)p)->unk74 = 0;
+    ((SuccessPlaceMenu *)p)->unk78 = 0;
+    ((SuccessPlaceMenu *)p)->unk7C = 0;
+    ((SuccessPlaceMenu *)p)->unk80 = 0;
+    ((SuccessPlaceMenu *)p)->unk84 = 0;
+    ((SuccessPlaceMenu *)p)->unk88 = 0;
+    ((SuccessPlaceMenu *)p)->unk8C = 0;
+    ((SuccessPlaceMenu *)p)->unk90 = 0;
+    ((SuccessPlaceMenu *)p)->unk94 = 0;
+    ((SuccessPlaceMenu *)p)->unk98 = 0;
+    ((SuccessPlaceMenu *)p)->unk9C = 0;
+    ((SuccessPlaceMenu *)p)->unkA0 = 0;
+    ((SuccessPlaceMenu *)p)->unkA4[0] = 0;
+    ((SuccessPlaceMenu *)p)->unkA4[1] = 0;
+    ((SuccessPlaceMenu *)p)->unkA4[2] = 0;
+    ((SuccessPlaceMenu *)p)->unkA4[3] = 0;
+    ((SuccessPlaceMenu *)p)->unkA4[4] = 0;
+    ((SuccessPlaceMenu *)p)->unkA4[5] = 0;
+    ((SuccessPlaceMenu *)p)->unkA4[6] = 0;
+    ((SuccessPlaceMenu *)p)->unkA4[7] = 0;
+    ((SuccessPlaceMenu *)p)->unkCC = 0;
+    ((SuccessPlaceMenu *)p)->unkD0 = 0;
+    ((SuccessPlaceMenu *)p)->unkE4 = 0;
+    ((SuccessPlaceMenu *)p)->unkE8 = 0;
+    ((SuccessPlaceMenu *)p)->successWindow = 0;
+    ((SuccessPlaceMenu *)p)->unkD4 = 0;
+    ((SuccessPlaceMenu *)p)->unkD8 = 0;
+    ((SuccessPlaceMenu *)p)->unkDC[0] = 0;
+    ((SuccessPlaceMenu *)p)->unkDC[1] = 0;
+    ((SuccessPlaceMenu *)p)->surfBuilderF0 = 0;
+    ((SuccessPlaceMenu *)p)->unkF4 = 0;
+    ((SuccessPlaceMenu *)p)->unkF8 = 0;
+    ((SuccessPlaceMenu *)p)->unk1D1 = 0;
+    ((SuccessPlaceMenu *)p)->unk1D2 = 0;
+    ((SuccessPlaceMenu *)p)->unk1D0 &= ~0x40;
+    ((SuccessPlaceMenu *)p)->unkC4[0] = 0;
+    ((SuccessPlaceMenu *)p)->unkC4[1] = 0;
+    ((SuccessPlaceMenu *)p)->unkC4[2] = 0;
+    ((SuccessPlaceMenu *)p)->unkC4[3] = 0;
+    ((SuccessPlaceMenu *)p)->unkC4[4] = 0;
+    ((SuccessPlaceMenu *)p)->unkC4[5] = 0;
+    ((SuccessPlaceMenu *)p)->unkC4[6] = 0;
+    ((SuccessPlaceMenu *)p)->unkC4[7] = 0;
 }
 
 #pragma cplusplus on

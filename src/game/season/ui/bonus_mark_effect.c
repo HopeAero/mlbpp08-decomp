@@ -1,5 +1,7 @@
 /* BonusMarkEffect, BonusMarkList and MatchBonusList. Code from 0x6A2024 to 0x6A3348 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -43,9 +45,9 @@ static inline void *chunk6A28F4_get(Chunk6A28F4 *list, u32 idx) {
     u8 *node = (u8 *)list + 0x10;
     u32 k;
     for (k = 0; k < n; k++) {
-        node = *(u8 **)(node + 4);
+        node = (u8 *)((ListBlock *)node)->next;
     }
-    return *(void **)(node + off * 8 + 0xC);
+    return *(void **)(node + off * 8 + OFFSET_OF(ListBlock, items));
 }
 static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib) {
     if (a == b && ia == ib) {
@@ -300,7 +302,7 @@ extern "C" O6A3144 *BonusMarkList_Destroy(O6A3144 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 typedef struct BonusMarkEffect {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0x2C];
     /* 0030 */ u8 obj30[0x440];
     /* 0470 */ u8 obj470[0x4];

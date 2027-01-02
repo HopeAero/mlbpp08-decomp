@@ -1,5 +1,8 @@
 /* LifeRumorsMenu and Label. Code from 0x4367F8 to 0x437210 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/label_data.h"
+#include "game/life/life_career_sheet_menu_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
@@ -23,16 +26,18 @@
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/scroll_window.h"
 
-/* Life Rumors Menu: 0x3EE0 bytes. */
+/* 0x3EE0 bytes */
 typedef struct LifeRumorsMenu {
-    /* 0000 */ u8 pad0[0x2BBC];
+    /* 0000 */ LifeCareerSheetMenu menu;
+    /* 2BB8 */ u8 pad2BB8[0x4];
     /* 2BBC */ void *unk2BBC;
     /* 2BC0 */ void *unk2BC0;
     /* 2BC4 */ u8 pad2BC4[0x10];
-    /* 2BD4 */ u8 obj2BD4[0x668];
+    /* 2BD4 */ void *unk2BD4[0x19A];
     /* 323C */ s32 rumorCount;
-    u8 pad3240[0xCA0];
+    /* 3240 */ u8 pad3240[0xCA0];
 } LifeRumorsMenu;
+
 /* A screen position packed as x in the high half and y in the low half. */
 
 #pragma cplusplus on
@@ -235,12 +240,12 @@ extern "C" void LifeRumorsMenu_Update(u8 *arg0) {
     LifeCareerSheetMenu_Update(arg0);
     if (Input_IsNextTabPressed(0) != 0) {
         (((V436AF0 *)((LifeRumorsMenu *)arg0)->unk2BBC))->vf48();
-        ((V436AF0 **)(((LifeRumorsMenu *)arg0)->obj2BD4))[PageArrows_GetPreviousIndex(((V436AF0 *)((LifeRumorsMenu *)arg0)->unk2BBC))]->vf30(0);
-        ((V436AF0 **)(arg0 + 0x2BD4))[PageArrows_GetIndex(((V436AF0 *)((LifeRumorsMenu *)arg0)->unk2BBC))]->vf30(1);
+        ((V436AF0 **)(((LifeRumorsMenu *)arg0)->unk2BD4))[PageArrows_GetPreviousIndex(((V436AF0 *)((LifeRumorsMenu *)arg0)->unk2BBC))]->vf30(0);
+        ((V436AF0 **)(arg0 + OFFSET_OF(LifeRumorsMenu, unk2BD4)))[PageArrows_GetIndex(((V436AF0 *)((LifeRumorsMenu *)arg0)->unk2BBC))]->vf30(1);
     } else if (Input_IsPreviousTabPressed(0) != 0) {
         (((V436AF0 *)((LifeRumorsMenu *)arg0)->unk2BBC))->vf44();
-        ((V436AF0 **)(((LifeRumorsMenu *)arg0)->obj2BD4))[PageArrows_GetPreviousIndex(((V436AF0 *)((LifeRumorsMenu *)arg0)->unk2BBC))]->vf30(0);
-        ((V436AF0 **)(arg0 + 0x2BD4))[PageArrows_GetIndex(((V436AF0 *)((LifeRumorsMenu *)arg0)->unk2BBC))]->vf30(1);
+        ((V436AF0 **)(((LifeRumorsMenu *)arg0)->unk2BD4))[PageArrows_GetPreviousIndex(((V436AF0 *)((LifeRumorsMenu *)arg0)->unk2BBC))]->vf30(0);
+        ((V436AF0 **)(arg0 + OFFSET_OF(LifeRumorsMenu, unk2BD4)))[PageArrows_GetIndex(((V436AF0 *)((LifeRumorsMenu *)arg0)->unk2BBC))]->vf30(1);
     }
 }
 #pragma cplusplus reset
@@ -411,7 +416,7 @@ void LifeRumorsMenu_Build(S436C08 *self) {
 #pragma dont_inline reset
 
 u16 Label_GetLineCount(void *arg0) {
-    return *(u16 *)((u8 *)arg0 + 0x18C);
+    return *(u16 *)((u8 *)arg0 + OFFSET_OF(Label, unk18C));
 }
 void *lbl_1_data_135F68[90] = {
     0, 0, (void *)LifeRumorsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

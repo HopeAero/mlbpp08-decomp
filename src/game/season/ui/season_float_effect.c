@@ -1,5 +1,6 @@
 /* SeasonFloatEffect and TimedValue. Code from 0x57377C to 0x573DB0 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/timed_value_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -14,7 +15,8 @@
 
 /* Season Float Effect: 0x110 bytes. */
 typedef struct SeasonFloatEffect {
-    u8 pad0[0x108];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x104];
     /* 108 */ void *timedValue;
     u8 pad10C[0x4];
 } SeasonFloatEffect;
@@ -365,7 +367,7 @@ void *SeasonFloatEffect_Create(void *arg0) {
     extern void *lbl_1_data_14A954[];
     extern Pmf12 lbl_1_data_14A918;
     SeasonAnimatedPicture_Init(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14A954);
+    ((SeasonFloatEffect *)arg0)->vtable = ((u8 *)lbl_1_data_14A954);
     *(Words3 *)((u8 *)arg0 + 0xFC) = (*(Words3 *)&lbl_1_data_14A918);
     *(s32 *)((u8 *)&((SeasonFloatEffect *)arg0)->timedValue) = 0;
     return arg0;
@@ -382,7 +384,7 @@ public:
 extern "C" void *SeasonFloatEffect_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         Unk5737DC *obj = ((Unk5737DC *)((SeasonFloatEffect *)arg0)->timedValue);
-        *(void **)arg0 = ((u8 *)lbl_1_data_14A954);
+        ((SeasonFloatEffect *)arg0)->vtable = ((u8 *)lbl_1_data_14A954);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf18(1);
@@ -501,7 +503,7 @@ extern "C" void SeasonFloatEffect_StepRise(void *arg0) {
 #pragma cplusplus reset
 
 f32 TimedValue_GetElapsed(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x10);
+    return ((TimedValue *)arg0)->unk10;
 }
 
 #pragma cplusplus on

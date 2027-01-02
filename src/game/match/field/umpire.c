@@ -20,6 +20,7 @@
 #include "game/league/league_team_entry_menu.h"
 #include "game/match/field/fielder_chase.h"
 #include "game/stadium/collision_geometry.h"
+#include "game/match/at_bat/at_bat_state.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
     StretchBar_LoadPictures(o, FILE_league_com, p->a, p->b, p->c);
@@ -108,11 +109,11 @@ extern u8 *gMatch;
 #pragma dont_inline off
 static inline s32 FindSpentRecord_3EB9E4(void) {
     s32 i;
-    if (*(s32 *)(gField + 0x11C) != 0) {
+    if (((FieldPlay *)gField)->on[1] != 0) {
         return -1;
     }
     for (i = 0; i < 3; i++) {
-        if (*(s8 *)(gField + 0x225E + i * 0xAC) <= 0) {
+        if (((FieldPlay *)gField)->runner[i].from <= 0) {
             return i;
         }
     }
@@ -1172,9 +1173,9 @@ void Umpire_Update(void) {
     u32 i;
     for (i = 0; i < 4; i++) {
         ((FieldPlay *)gField)->now = i + 9;
-        gCurrentFielder = gField + ((FieldPlay *)gField)->now * 0x150 + 0x2B0;
+        gCurrentFielder = (u8 *)&((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->now];
         if (((FieldFielder *)gCurrentFielder)->number != 0) {
-            ((FieldFielder *)gCurrentFielder)->reach = Math_GetDistance(*(f32 *)(gField + ((FieldPlay *)gField)->now * 0x150 + 0x2C8), *(f32 *)(gField + ((FieldPlay *)gField)->now * 0x150 + 0x2CC), ((FieldPlay *)gField)->ballX, ((FieldPlay *)gField)->ballZ);
+            ((FieldFielder *)gCurrentFielder)->reach = Math_GetDistance(((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->now].x, ((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->now].z, ((FieldPlay *)gField)->ballX, ((FieldPlay *)gField)->ballZ);
             Fielder_UpdateHead();
             umpireStates[((FieldFielder *)gCurrentFielder)->state]();
             ((FieldFielder *)gCurrentFielder)->dir = Math_GetEighth(((FieldFielder *)gCurrentFielder)->way);
@@ -1190,7 +1191,7 @@ void Umpire_InitForPlay(void) {
     Coach_Init(1);
     for (i = 0; i < 4; i++) {
         ((FieldPlay *)gField)->now = i + 9;
-        gCurrentFielder = gField + ((FieldPlay *)gField)->now * 0x150 + 0x2B0;
+        gCurrentFielder = (u8 *)&((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->now];
         Umpire_InitPosition(i);
         Umpire_PlanMove(i);
     }
@@ -1295,8 +1296,8 @@ void Umpire_StartSign(void) {
         gField[UW->current + 0xC0] = 0;
         return;
     }
-    *(s16 *)(gCurrentFielder + 0x30) = Math_GetDirTo(((FieldFielder *)gCurrentFielder)->x, ((FieldFielder *)gCurrentFielder)->z, UW->lookX, UW->lookY);
-    *(s16 *)(gCurrentFielder + 0x36) = 180;
+    ((FieldFielder *)gCurrentFielder)->goal = Math_GetDirTo(((FieldFielder *)gCurrentFielder)->x, ((FieldFielder *)gCurrentFielder)->z, UW->lookX, UW->lookY);
+    ((FieldFielder *)gCurrentFielder)->look = 180;
     Fielder_ChangeState(2);
 }
 
@@ -1311,14 +1312,14 @@ void Umpire_UpdateStand(void) {
     if (gField[((FieldPlay *)gField)->now + 0xC0] != 0) {
         Umpire_StartSign();
     } else if (((FieldFielder *)gCurrentFielder)->going != 0) {
-        *(s16 *)(gCurrentFielder + 0x30) = Math_GetDirTo(((FieldFielder *)gCurrentFielder)->x, ((FieldFielder *)gCurrentFielder)->z, ((FieldFielder *)gCurrentFielder)->baseX, ((FieldFielder *)gCurrentFielder)->baseZ);
+        ((FieldFielder *)gCurrentFielder)->goal = Math_GetDirTo(((FieldFielder *)gCurrentFielder)->x, ((FieldFielder *)gCurrentFielder)->z, ((FieldFielder *)gCurrentFielder)->baseX, ((FieldFielder *)gCurrentFielder)->baseZ);
         if (((FieldFielder *)gCurrentFielder)->going == 2 && gField[((FieldPlay *)gField)->now + 0xC0] != 0) {
-            *(s16 *)(gCurrentFielder + 0x80) = 0x80;
+            ((FieldFielder *)gCurrentFielder)->push = 0x80;
         } else {
-            *(s16 *)(gCurrentFielder + 0x80) = 0x60;
+            ((FieldFielder *)gCurrentFielder)->push = 0x60;
         }
         Fielder_SetStartFrames();
-        *(s16 *)(gCurrentFielder + 0x36) = 0xB4;
+        ((FieldFielder *)gCurrentFielder)->look = 0xB4;
         Fielder_SetSpeedAhead(((FieldPlay *)gField)->now);
         Umpire_PlayRunMotion(((FieldPlay *)gField)->now);
         Fielder_ChangeState(1);
@@ -1330,13 +1331,13 @@ void Umpire_UpdateStand(void) {
 }
 
 static inline void SetPos3B76D0(u8 i) {
-    gField[i * 0x150 + 0xEC1] = 2;
+    ((FieldPlay *)gField)->fielder[i + 9].going = 2;
     if (((MatchState *)gMatch)->leftBatter != 0) {
-        *(f32 *)(gField + i * 0x150 + 0xECC) = umpireGoalA[i][0];
-        *(f32 *)(gField + i * 0x150 + 0xED0) = umpireGoalA[i][1];
+        ((FieldPlay *)gField)->fielder[i + 9].baseX = umpireGoalA[i][0];
+        ((FieldPlay *)gField)->fielder[i + 9].baseZ = umpireGoalA[i][1];
     } else {
-        *(f32 *)(gField + i * 0x150 + 0xECC) = umpireGoalB[i][0];
-        *(f32 *)(gField + i * 0x150 + 0xED0) = umpireGoalB[i][1];
+        ((FieldPlay *)gField)->fielder[i + 9].baseX = umpireGoalB[i][0];
+        ((FieldPlay *)gField)->fielder[i + 9].baseZ = umpireGoalB[i][1];
     }
 }
 #pragma dont_inline off
@@ -1557,7 +1558,7 @@ void Umpire_PlanMove(u8 arg0) {
             UW->actor[n].goalY += 5.0f;
             return;
         }
-        if (*(s16 *)(gAtBat + 0x30000 + 0x7680) > 0xAF) {
+        if (((AtBatState *)gAtBat)->hitDirection > 0xAF) {
             UW->actor[n].plan = 3;
             UW->actor[n].goalX -= 4.0f;
             return;
@@ -1576,14 +1577,14 @@ void Umpire_PlanMove(u8 arg0) {
             return;
         }
         p = gAtBat;
-        s = *(s16 *)(p + 0x30000 + 0x7680);
+        s = ((AtBatState *)p)->hitDirection;
         if (s > 0x19 && ((MatchState *)gMatch)->fallZ < (e = &UW->actor[n])->y) {
             e->plan = 1;
             UW->actor[n].goalX = -((MatchState *)gMatch)->fallZ;
             UW->actor[n].goalY = ((MatchState *)gMatch)->fallZ;
             return;
         }
-        if ((u16)(s - 0x2B) <= 2 && *(s16 *)(p + 0x30000 + 0x767E) < 0x12) {
+        if ((u16)(s - 0x2B) <= 2 && ((AtBatState *)p)->hitLift < 0x12) {
             UW->actor[n].plan = 3;
             UW->actor[n].goalX = 26.0f;
             UW->actor[n].goalY = -23.0f;
@@ -1597,7 +1598,7 @@ void Umpire_PlanMove(u8 arg0) {
             return;
         }
         p = gAtBat;
-        s = *(s16 *)(p + 0x30000 + 0x7680);
+        s = ((AtBatState *)p)->hitDirection;
         if ((u16)(s + 0x19) <= 0x32 && ((MatchState *)gMatch)->fallZ < (e = &UW->actor[n])->y) {
             e->plan = 1;
             UW->actor[n].goalX = ((MatchState *)gMatch)->fallX;
@@ -1605,14 +1606,14 @@ void Umpire_PlanMove(u8 arg0) {
             return;
         }
         if (((MatchState *)gMatch)->leftBatter != 0) {
-            if ((u16)(s - 6) <= 3 && *(s16 *)(p + 0x30000 + 0x767E) < 0x12) {
+            if ((u16)(s - 6) <= 3 && ((AtBatState *)p)->hitLift < 0x12) {
                 UW->actor[n].plan = 3;
                 UW->actor[n].goalX = 8.5f;
                 UW->actor[n].goalY = -46.7f;
                 return;
             }
         } else {
-            if ((u16)(s + 9) <= 3 && *(s16 *)(p + 0x30000 + 0x767E) < 0x12) {
+            if ((u16)(s + 9) <= 3 && ((AtBatState *)p)->hitLift < 0x12) {
                 UW->actor[n].plan = 3;
                 UW->actor[n].goalX = -8.5f;
                 UW->actor[n].goalY = -46.7f;
@@ -1627,14 +1628,14 @@ void Umpire_PlanMove(u8 arg0) {
             return;
         }
         p = gAtBat;
-        s = *(s16 *)(p + 0x30000 + 0x7680);
+        s = ((AtBatState *)p)->hitDirection;
         if (s < -0x19 && ((MatchState *)gMatch)->fallZ < (e = &UW->actor[n])->y) {
             e->plan = 1;
             UW->actor[n].goalX = ((MatchState *)gMatch)->fallZ;
             UW->actor[n].goalY = ((MatchState *)gMatch)->fallZ;
             return;
         }
-        if ((u16)(s + 0x2D) <= 2 && *(s16 *)(p + 0x30000 + 0x767E) < 0x12) {
+        if ((u16)(s + 0x2D) <= 2 && ((AtBatState *)p)->hitLift < 0x12) {
             UW->actor[n].plan = 3;
             UW->actor[n].goalX = -26.0f;
             UW->actor[n].goalY = -23.0f;
@@ -1659,7 +1660,7 @@ void Umpire_PlanMove(u8 arg0) {
 void Umpire_SendToBases(void) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (gField[i * 0x150 + 0xE8E] != 0 && gField[i * 0x150 + 0xEC1] == 0) {
+        if (((FieldPlay *)gField)->fielder[i + 9].number != 0 && ((FieldPlay *)gField)->fielder[i + 9].going == 0) {
             SetPos3B76D0(i);
         }
     }
@@ -1671,12 +1672,12 @@ void Umpire_SendToBases(void) {
 void Umpire_GatherAtHome(void) {
     u32 i;
     for (i = 0; i < 4; i++) {
-        UW->actor[i + 9].plan = 5;
-        UW->actor[i + 9].goalX = UW->actor[i + 9].x;
-        UW->actor[i + 9].goalY = UW->actor[i + 9].y;
-        UW->actor[i + 9].x = umpireReplayX[i];
-        UW->actor[i + 9].y = 5.0f;
-        UW->actor[i + 9].x3C = 0;
+        ((FieldPlay *)UW)->fielder[i + 9].going = 5;
+        ((FieldPlay *)UW)->fielder[i + 9].baseX = ((FieldPlay *)UW)->fielder[i + 9].x;
+        ((FieldPlay *)UW)->fielder[i + 9].baseZ = ((FieldPlay *)UW)->fielder[i + 9].z;
+        ((FieldPlay *)UW)->fielder[i + 9].x = umpireReplayX[i];
+        ((FieldPlay *)UW)->fielder[i + 9].z = 5.0f;
+        ((FieldPlay *)UW)->fielder[i + 9].tiltTo = 0;
         Fielder_UpdateModelPos((u8)(i + 9));
     }
 }
@@ -1724,7 +1725,7 @@ void Runner_InitOnDeckBatter(void) {
     }
     ((FieldPlay *)gField)->unk24E0 = 7;
     ((FieldPlay *)gField)->unk24E1 = 0;
-    *(s8 *)(gField + 0x250E) = -0x80;
+    *(s8 *)&((FieldPlay *)gField)->unk250E = -0x80;
     ((FieldPlay *)gField)->unk2512 = 0;
     Runner_SetDir(4, ((FieldPlay *)gField)->unk24FC);
     ((FieldPlay *)gField)->unk2502 = 0xB4;
@@ -1742,7 +1743,7 @@ static inline u8 Near3B8F40(f32 x, f32 y) {
     f32 d;
     ((FieldPlay *)gField)->nearGap = 99999.0f;
     for (j = 0; j < 9; j++) {
-        d = Math_GetDistance(*(f32 *)(gField + (u8)j * 0x150 + 0x2C8), *(f32 *)(gField + (u8)j * 0x150 + 0x2CC), x, y);
+        d = Math_GetDistance(((FieldPlay *)gField)->fielder[(u8)j].x, ((FieldPlay *)gField)->fielder[(u8)j].z, x, y);
         if (d < ((FieldPlay *)gField)->nearGap) {
             ((FieldPlay *)gField)->nearGap = d;
             best = j + 1;

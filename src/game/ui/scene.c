@@ -1,5 +1,9 @@
 /* Scene, SceneList and CursorMap. Code from 0xD96A4 to 0xDB484 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/list_types.h"
+#include "game/ui/scene_list_data.h"
+#include "game/ui/scene_manager_data.h"
 #include "game/types.h"
 #include "game/mii/types.h"
 #include "engine/2d/update_task.h"
@@ -32,11 +36,9 @@
 #include "game/match/game_root.h"
 #include "game/screen.h"
 
-/* Cursor Tree: 0x18 bytes. */
 typedef struct CursorTree {
     /* 00 */ s32 unk0;
     /* 04 */ s32 unk4;
-    u8 pad8[0x10];
 } CursorTree;
 
 #ifndef E64_OBJ_DEF
@@ -102,26 +104,26 @@ void* Scene_GetManager(void) { return gSceneManager[0]; }
 /* Prepares the scene manager: no scene, empty history, no cursors remembered and its set of files. */
 void *Scene_InitManager(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = lbl_1_data_15B08;
-    *(int *)((char *)arg0 + 0x38) = 0;
-    Scene_Init((char *)arg0 + 0x40);
-    Camera_Create((char *)arg0 + 0x140);
-    *(int *)((char *)arg0 + 0x400) = 0;
-    *(int *)((char *)arg0 + 0x404) = 0x1A3;
-    *(u8 *)((char *)arg0 + 0x410) = 0;
-    *(u8 *)((char *)arg0 + 0x412) = 0;
-    *(u8 *)((char *)arg0 + 0x413) = 0;
-    *(int *)((char *)arg0 + 0x414) = 0;
-    CursorMap_Create((char *)arg0 + 0x418);
-    SceneList_Create((char *)arg0 + 0x428);
-    *(int *)((char *)arg0 + 0x440) = 0;
-    *(u8 *)((char *)arg0 + 0x444) = 0;
-    *(int *)((char *)arg0 + 0x448) = 0;
-    *(u8 *)((char *)arg0 + 0x44C) = 0;
-    *(int *)((char *)arg0 + 0x408) = 0x1A3;
-    *(int *)((char *)arg0 + 0x40C) = 0x1A3;
+    *(void * *)&((SceneManager *)arg0)->task.vtbl = lbl_1_data_15B08;
+    ((SceneManager *)arg0)->unk38 = 0;
+    Scene_Init(&((SceneManager *)arg0)->scene);
+    Camera_Create(&((SceneManager *)arg0)->camera);
+    ((SceneManager *)arg0)->sceneTask = 0;
+    ((SceneManager *)arg0)->current = 0x1A3;
+    ((SceneManager *)arg0)->changing = 0;
+    ((SceneManager *)arg0)->replacesHistory = 0;
+    ((SceneManager *)arg0)->skipsHistory = 0;
+    ((SceneManager *)arg0)->background = 0;
+    CursorMap_Create(&((SceneManager *)arg0)->cursors);
+    SceneList_Create(&((SceneManager *)arg0)->history);
+    ((SceneManager *)arg0)->files = 0;
+    ((SceneManager *)arg0)->sceneClosed = 0;
+    ((SceneManager *)arg0)->fileList = 0;
+    ((SceneManager *)arg0)->freesFileList = 0;
+    ((SceneManager *)arg0)->opened = 0x1A3;
+    ((SceneManager *)arg0)->previous = 0x1A3;
     Scene_CutHistory(arg0, 0x1A3);
-    *(void **)((char *)arg0 + 0x440) = FileSet_New();
+    ((SceneManager *)arg0)->files = FileSet_New();
     return arg0;
 }
 
@@ -141,14 +143,14 @@ void SceneList_InitLink(void *);
 /* Makes the end mark of a list of scenes point at itself. */
 void *SceneList_CreateEnd(void *arg0) {
     SceneList_InitLink(arg0);
-    *(void **)arg0 = lbl_1_data_15B38;
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((PointerLink *)arg0)->vtbl = lbl_1_data_15B38;
+    *(void * *)&((PointerLink *)arg0)->next = arg0;
+    *(void * *)&((PointerLink *)arg0)->prev = arg0;
     return arg0;
 }
 /* Base step of a link of a list of scenes. */
 void SceneList_InitLink(void *arg0) {
-    *(void **)arg0 = lbl_1_data_15B50;
+    ((PointerLink *)arg0)->vtbl = lbl_1_data_15B50;
 }
 #pragma dont_inline reset
 
@@ -171,11 +173,11 @@ void fn_1_D98BC(void *arg0) {
 /* Puts away a list of scenes. */
 void *SceneList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = lbl_1_data_15B28;
+        ((SceneList *)arg0)->vtbl = lbl_1_data_15B28;
         SceneList_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        SceneList_DestroyEnd((char *)arg0 + 4, -1);
+        ((SceneList *)arg0)->unk8 = 0;
+        ((SceneList *)arg0)->unkC = 0;
+        SceneList_DestroyEnd(&((SceneList *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -214,9 +216,9 @@ extern "C" void SceneList_RemoveLast(void *arg0) {
 
 #pragma dont_inline on
 void fn_1_D9A24(int* arg0, int arg1);
-void fn_1_D9A1C(void *arg0, void *arg1) { fn_1_D9A24((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+void fn_1_D9A1C(void *arg0, void *arg1) { fn_1_D9A24((int *)arg0, (int)((SceneList *)arg1)->unkC); }
 void fn_1_D9A24(int* arg0, int arg1) { *arg0 = arg1; }
-void fn_1_D9A2C(void *arg0, void *arg1) { fn_1_D9A24((int *)arg0, (int)((char *)arg1 + 4)); }
+void fn_1_D9A2C(void *arg0, void *arg1) { fn_1_D9A24((int *)arg0, (int)&((SceneList *)arg1)->unk4); }
 #pragma dont_inline reset
 
 /* Tells whether two places of a list of scenes are not the same. */
@@ -231,10 +233,10 @@ extern const f32 lbl_1_rodata_CF54;
 void *Scene_DestroyManager(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         gSceneManager[0] = 0;
-        SceneList_Destroy((char *)arg0 + 0x428, -1);
-        CursorMap_Destroy((char *)arg0 + 0x418, -1);
-        Camera_Destroy((char *)arg0 + 0x140, -1);
-        Scene_Destroy((char *)arg0 + 0x40, -1);
+        SceneList_Destroy(&((SceneManager *)arg0)->history, -1);
+        CursorMap_Destroy(&((SceneManager *)arg0)->cursors, -1);
+        Camera_Destroy(&((SceneManager *)arg0)->camera, -1);
+        Scene_Destroy(&((SceneManager *)arg0)->scene, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -245,11 +247,11 @@ void *Scene_DestroyManager(void *arg0, s32 arg1) {
 /* Prepares the camera with which the moving background of the menus is drawn. */
 extern "C" void Scene_SetupManagerView(void *arg0) {
     char buf[16] __attribute__((aligned(16)));
-    Screen_AttachNode((char *)arg0 + 0x40, (void *)GameRoot_GetScreenLayer());
-    Screen_AttachNode((char *)arg0 + 0x140, (void *)(((char *)arg0 + 0x40)));
-    Camera_SetClearsColor((char *)arg0 + 0x140, 1);
-    Camera_SetClearColor((char *)arg0 + 0x140, (f32 *)Math_SetFourFloats(buf, lbl_1_rodata_CF50, lbl_1_rodata_CF50, lbl_1_rodata_CF50, lbl_1_rodata_CF54));
-    ((D9AE8Obj *)((char *)arg0 + 0x40))->vf10(0);
+    Screen_AttachNode(&((SceneManager *)arg0)->scene, (void *)GameRoot_GetScreenLayer());
+    Screen_AttachNode(&((SceneManager *)arg0)->camera, (void *)&((SceneManager *)arg0)->scene);
+    Camera_SetClearsColor(&((SceneManager *)arg0)->camera, 1);
+    Camera_SetClearColor(&((SceneManager *)arg0)->camera, (f32 *)Math_SetFourFloats(buf, lbl_1_rodata_CF50, lbl_1_rodata_CF50, lbl_1_rodata_CF50, lbl_1_rodata_CF54));
+    ((D9AE8Obj *)((char *)arg0 + OFFSET_OF(SceneManager, scene)))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -269,19 +271,19 @@ void Scene_UpdateManager(u8 *self) {
     void Scene_PushHistory(u8 (*arg0)[0x430], void *arg1);
     void Scene_ReplaceHistory(u8 (*arg0)[0x430], void *arg1);
     if (((s32 (*)(s32))ModeLoader_IsReady)(((s32 (*)(void))ModeLoader_Get)()) != 0) {
-        if (self[0x410] == 1) {
+        if (((SceneManager *)self)->changing == 1) {
             if (I(0x400) != 0) {
                 Task_Kill((void *)I(0x400));
                 I(0x400) = 0;
-                self[0x444] = 1;
+                ((SceneManager *)self)->sceneClosed = 1;
             }
             if (I(0x404) == 0x1A1) {
-                if (Scene_IsHistoryEmpty(self + 0x428) != 0) {
+                if (Scene_IsHistoryEmpty(&((SceneManager *)self)->history) != 0) {
                     I(0x404) = 5;
                 } else {
-                    SceneList_RemoveLast(self + 0x428);
-                    I(0x404) = *(s32 *)Scene_GetLastOfHistory(self + 0x428);
-                    self[0x412] = 1;
+                    SceneList_RemoveLast(self + OFFSET_OF(SceneManager, history));
+                    I(0x404) = *(s32 *)Scene_GetLastOfHistory(self + OFFSET_OF(SceneManager, history));
+                    ((SceneManager *)self)->replacesHistory = 1;
                 }
             }
             if (I(0x404) == 5) {
@@ -322,8 +324,8 @@ void Scene_UpdateManager(u8 *self) {
                 }
                 switch (I(0x404)) {
                 case 0x19E:
-                    if (self[0x413] != 1) {
-                        if (self[0x412] == 1) {
+                    if (((SceneManager *)self)->skipsHistory != 1) {
+                        if (((SceneManager *)self)->replacesHistory == 1) {
                             ((void (*)(u8 *, s32))Scene_ReplaceHistory)(self, I(0x404));
                         } else {
                             ((void (*)(u8 *, s32))Scene_PushHistory)(self, I(0x404));
@@ -335,8 +337,8 @@ void Scene_UpdateManager(u8 *self) {
                     break;
                 case 0x1A0:
                     I(0x408) = I(0x404) = 0x19E;
-                    if (self[0x413] != 1) {
-                        if (self[0x412] == 1) {
+                    if (((SceneManager *)self)->skipsHistory != 1) {
+                        if (((SceneManager *)self)->replacesHistory == 1) {
                             ((void (*)(u8 *, s32))Scene_ReplaceHistory)(self, 0x19E);
                         } else {
                             ((void (*)(u8 *, s32))Scene_PushHistory)(self, 0x19E);
@@ -352,8 +354,8 @@ void Scene_UpdateManager(u8 *self) {
                     if (((s32 (*)(void))MatchLoad_Get)() == 0) {
                         Sound_PlayEffect((void *)Engine_GetSound(), 0x408);
                     }
-                    if (self[0x413] != 1) {
-                        if (self[0x412] == 1) {
+                    if (((SceneManager *)self)->skipsHistory != 1) {
+                        if (((SceneManager *)self)->replacesHistory == 1) {
                             ((void (*)(u8 *, s32))Scene_ReplaceHistory)(self, I(0x404));
                         } else {
                             ((void (*)(u8 *, s32))Scene_PushHistory)(self, I(0x404));
@@ -394,11 +396,11 @@ void Scene_UpdateManager(u8 *self) {
                     break;
                 case 5:
                 case 0xD4:
-                    Scene_CutHistory(self, *(u32 *)(self + 0x404));
+                    Scene_CutHistory(self, (u32)((SceneManager *)self)->current);
                     goto common;
                 default:
-                    if (self[0x413] != 1) {
-                        if (self[0x412] == 1) {
+                    if (((SceneManager *)self)->skipsHistory != 1) {
+                        if (((SceneManager *)self)->replacesHistory == 1) {
                             ((void (*)(u8 *, s32))Scene_ReplaceHistory)(self, I(0x404));
                         } else {
                             Scene_CutHistory(self, I(0x404));
@@ -428,18 +430,18 @@ void Scene_UpdateManager(u8 *self) {
                     }
                     {
                         I(0x400) = (s32)Call_D9B8C(self, I(0x404));
-                        self[0x444] = 0;
+                        ((SceneManager *)self)->sceneClosed = 0;
                     }
                     break;
                 }
-                self[0x410] = 0;
-                self[0x412] = 0;
-                self[0x413] = 0;
+                ((SceneManager *)self)->changing = 0;
+                ((SceneManager *)self)->replacesHistory = 0;
+                ((SceneManager *)self)->skipsHistory = 0;
                 ((void (*)(u8 *))Scene_WalkHistory)(self);
                 break;
             }
         }
-        if (self[0x44C] != 0 && I(0x448) != 0) {
+        if (((SceneManager *)self)->freesFileList != 0 && I(0x448) != 0) {
             ((void (*)(s32))FileList_FreeAll)(I(0x448));
             if (I(0x448) != 0) {
                 Task_Kill((void *)I(0x448));
@@ -488,8 +490,8 @@ void *fn_1_DA150(void *arg0) {
 void Scene_CutHistory(void *, int);
 /* Ends the scene manager: frees its files and stops the save jobs of all the modes. */
 void Scene_CloseManager(void *arg0) {
-    FileSet_Delete(*(void **)((char *)arg0 + 0x440));
-    *(void **)((char *)arg0 + 0x440) = 0;
+    FileSet_Delete(((SceneManager *)arg0)->files);
+    ((SceneManager *)arg0)->files = 0;
     LifeMode_Close();
     SeasonModeTask_Close();
     LeagueMode_Close();
@@ -514,28 +516,28 @@ void CursorMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
 /* Shows the moving background of the menus. */
 extern "C" void Scene_ShowBackground(void *arg0) {
     f32 buf[4] __attribute__((aligned(16)));
-    if (*(void **)((char *)arg0 + 0x414) == 0) {
-        *(void **)((char *)arg0 + 0x414) = MenuBackground_New(arg0, (char *)arg0 + 0x140);
+    if (((SceneManager *)arg0)->background == 0) {
+        ((SceneManager *)arg0)->background = MenuBackground_New(arg0, &((SceneManager *)arg0)->camera);
         MenuBackground_GetColor(buf);
-        Camera_SetClearColor((char *)arg0 + 0x140, (f32 *)buf);
-        ((D9AE8Obj *)((char *)arg0 + 0x40))->vf10(1);
+        Camera_SetClearColor(&((SceneManager *)arg0)->camera, (f32 *)buf);
+        ((D9AE8Obj *)((char *)arg0 + OFFSET_OF(SceneManager, scene)))->vf10(1);
     }
 }
 
 /* Takes away the moving background of the menus. */
 extern "C" void Scene_HideBackground(void *arg0) {
     char buf[16] __attribute__((aligned(16)));
-    if (*(void **)((char *)arg0 + 0x414) != 0) {
-        MenuBackground_Finish(*(void **)((char *)arg0 + 0x414));
-        *(void **)((char *)arg0 + 0x414) = 0;
-        Camera_SetClearColor((char *)arg0 + 0x140, (f32 *)Math_SetFourFloats(buf, lbl_1_rodata_CF50, lbl_1_rodata_CF50, lbl_1_rodata_CF50, lbl_1_rodata_CF54));
-        ((D9AE8Obj *)((char *)arg0 + 0x40))->vf10(0);
+    if (((SceneManager *)arg0)->background != 0) {
+        MenuBackground_Finish(((SceneManager *)arg0)->background);
+        ((SceneManager *)arg0)->background = 0;
+        Camera_SetClearColor(&((SceneManager *)arg0)->camera, (f32 *)Math_SetFourFloats(buf, lbl_1_rodata_CF50, lbl_1_rodata_CF50, lbl_1_rodata_CF50, lbl_1_rodata_CF54));
+        ((D9AE8Obj *)((char *)arg0 + OFFSET_OF(SceneManager, scene)))->vf10(0);
     }
 }
 #pragma cplusplus reset
 
 s32 fn_1_DA32C(void *arg0) {
-    return *(s32 *)((char *)arg0 + 0x414);
+    return (s32)((SceneManager *)arg0)->background;
 }
 
 typedef struct DA334Obj {
@@ -557,12 +559,12 @@ s32 Scene_LoadCursor(u8 *arg0, int arg1, int arg2) {
     s32 it;
     s32 end;
     u8 result = 0;
-    CursorMap_Find((int *)&it, arg0 + 0x418, &arg1);
-    fn_1_DAA40((int *)&end, arg0 + 0x418);
+    CursorMap_Find((int *)&it, &((SceneManager *)arg0)->cursors, &arg1);
+    fn_1_DAA40((int *)&end, arg0 + OFFSET_OF(SceneManager, cursors));
     if (CursorMap_AreDifferent(&it, &end)) {
         result = *(u8 *)(fn_1_DA468((int *)&it) + 4);
         if (arg2 != 0) {
-            CursorMap_Remove(arg0 + 0x418, &arg1);
+            CursorMap_Remove(arg0 + OFFSET_OF(SceneManager, cursors), &arg1);
         }
     }
     return result;
@@ -573,9 +575,14 @@ int CursorMap_AreDifferent(void *arg0, void *arg1) {
     return !CursorMap_AreSame(arg0, arg1);
 }
 
+typedef struct CursorMap {
+    /* 00 */ void *vtbl;
+    /* 04 */ CursorTree cursorTree;
+} CursorMap;
+
 /* Tells whether two places of the table of chosen options are the same. */
 int CursorMap_AreSame(void *arg0, void *arg1) {
-    return *(s32 *)arg0 == *(s32 *)arg1;
+    return (s32)((CursorMap *)arg0)->vtbl == *(s32 *)arg1;
 }
 
 int fn_1_DA468(int* arg0) { return *arg0; }
@@ -585,8 +592,8 @@ int fn_1_DA468(int* arg0) { return *arg0; }
 int Scene_HasCursor(u8 *arg0, int arg1) {
     s32 it;
     s32 end;
-    CursorMap_Find((int *)&it, arg0 + 0x418, &arg1);
-    fn_1_DAA40((int *)&end, arg0 + 0x418);
+    CursorMap_Find((int *)&it, &((SceneManager *)arg0)->cursors, &arg1);
+    fn_1_DAA40((int *)&end, arg0 + OFFSET_OF(SceneManager, cursors));
     return CursorMap_AreDifferent(&it, &end);
 }
 
@@ -605,8 +612,8 @@ void SceneList_Add(void *arg0, void *arg1) {
     if (node != 0) {
         node = SceneList_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
+    ((SceneList *)node)->unk4 = *(void **)((char *)arg0 + 8);
+    ((SceneList *)node)->unk8 = (char *)arg0 + 4;
     *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
     *(void **)((char *)arg0 + 8) = node;
     *(unsigned int *)((char *)arg0 + 0x14) += 1;
@@ -616,10 +623,10 @@ void SceneList_InitLink(void *);
 /* Prepares a link of a list of scenes with its scene. */
 void *SceneList_CreateLink(void *arg0, void *arg1) {
     SceneList_InitLink(arg0);
-    *(void **)((char *)arg0 + 0xc) = arg1;
-    *(void **)arg0 = (void *)lbl_1_data_15B38;
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((SceneList *)arg0)->unkC = arg1;
+    ((SceneList *)arg0)->vtbl = (void *)lbl_1_data_15B38;
+    ((SceneList *)arg0)->unk8 = arg0;
+    ((SceneList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -708,8 +715,8 @@ void Scene_WalkHistory(s32 arg0) {
     void fn_1_D9A2C(void *, void *);
     s32 it;
     s32 end;
-    fn_1_D9A1C(&it, (void *)(arg0 + 0x428));
-    while (fn_1_D9A2C(&end, (void *)(arg0 + 0x428)), SceneList_AreDifferent(&it, &end)) {
+    fn_1_D9A1C(&it, (void *)(arg0 + OFFSET_OF(SceneManager, history)));
+    while (fn_1_D9A2C(&end, (void *)(arg0 + OFFSET_OF(SceneManager, history))), SceneList_AreDifferent(&it, &end)) {
         SceneList_MoveNext(&it);
     }
 }
@@ -720,7 +727,7 @@ extern void fn_1_D9A1C(void *, void *);
 extern void fn_1_D9A2C(void *, void *);
 /* Sets the files a screen needs; what is no longer needed is freed. */
 void Scene_SetFiles(void *arg0, void *arg1, s32 arg2) {
-    Scene_UpdateFileSet((u8 *)M2C_FIELD(arg0, s32 *, 0x440), arg1, (s32 *)arg2);
+    Scene_UpdateFileSet((u8 *)(s32)((SceneManager *)arg0)->files, arg1, (s32 *)arg2);
 }
 
 extern void FileSet_AddList(s32);
@@ -730,7 +737,7 @@ void fn_1_DA864(void *arg0, void *arg1) {
 
 /* Asks for one more file for the present screen. */
 void Scene_AddFile(void *arg0, s32 file) {
-    FileSet_Add(M2C_FIELD(arg0, s32 *, 0x440), file);
+    FileSet_Add((s32)((SceneManager *)arg0)->files, file);
 }
 
 void fn_1_DA874(void *arg0) {
@@ -749,7 +756,7 @@ void fn_1_DA884(void *arg0) {
 
 /* Tells if every file the screen asked for is already in memory. */
 void Scene_AreFilesLoaded(void *arg0) {
-    FileSet_AreLoaded((void *)M2C_FIELD(arg0, s32 *, 0x440));
+    FileSet_AreLoaded((void *)(s32)((SceneManager *)arg0)->files);
 }
 
 /* Tells if a file is already in memory. */
@@ -765,8 +772,8 @@ void fn_1_DA8C8(void *arg0) {
 void *CursorMap_Create(void *arg0) {
     extern u8 lbl_1_data_15B68[32];
     void CursorTree_Init(void *);
-    *(void **)arg0 = lbl_1_data_15B68;
-    CursorTree_Init((char *)arg0 + 4);
+    ((CursorMap *)arg0)->vtbl = lbl_1_data_15B68;
+    CursorTree_Init(&((CursorMap *)arg0)->cursorTree);
     return arg0;
 }
 
@@ -775,9 +782,9 @@ s32 CursorTree_Destroy(s32, int);
 /* Puts away the table with the option last chosen on each screen. */
 void *CursorMap_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = lbl_1_data_15B68;
+        ((CursorMap *)arg0)->vtbl = lbl_1_data_15B68;
         fn_1_DAA38(arg0);
-        CursorTree_Destroy((s32)((char *)arg0 + 4), -1);
+        CursorTree_Destroy((s32)&((CursorMap *)arg0)->cursorTree, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -803,7 +810,7 @@ void CursorMap_Remove(void *arg0, void *arg1) {
 
 void *CursorTree_Clear(void *);
 void CursorTree_FreeNodes(D8008_Tree *tree, D8008_Node *node);
-void *fn_1_DAA38(void *arg0) { extern void *CursorTree_Clear(void *); return CursorTree_Clear((char *)arg0 + 4); }
+void *fn_1_DAA38(void *arg0) { extern void *CursorTree_Clear(void *); return CursorTree_Clear(&((CursorMap *)arg0)->cursorTree); }
 
 void fn_1_DAA40(int *arg0, void *arg1) {
     fn_1_DAAE8(arg0, 0);
@@ -811,7 +818,7 @@ void fn_1_DAA40(int *arg0, void *arg1) {
 #pragma dont_inline reset
 /* Looks for a screen in the table of chosen options. */
 void CursorMap_Find(int *arg0, void *arg1, void *arg2) {
-    fn_1_DAAE8(arg0, (int)CursorTree_Find((D8008_Tree *)((char *)arg1 + 4), arg2));
+    fn_1_DAAE8(arg0, (int)CursorTree_Find((D8008_Tree *)&((CursorMap *)arg1)->cursorTree, arg2));
 }
 
 int fn_1_DAA8C(int* arg0) { return arg0[1]; }
@@ -831,9 +838,9 @@ void *SceneList_DestroyLink(void *arg0, int arg1) {
 }
 
 /* Makes a new place of the table of chosen options equal to another one. */
-s32 *CursorMap_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; return arg0; }
+s32 *CursorMap_CopyPlace(s32 *arg0, s32 *arg1) { *(s32 *)&((CursorMap *)arg0)->vtbl = *arg1; return arg0; }
 
-void fn_1_DAAE8(int* arg0, int arg1) { *arg0 = arg1; }
+void fn_1_DAAE8(int* arg0, int arg1) { *(int *)&((CursorMap *)arg0)->vtbl = arg1; }
 
 /* Leaves the tree of chosen options empty. */
 void CursorTree_Init(void *arg0) {
@@ -1047,7 +1054,7 @@ void *CursorTree_SetPair(void *arg0, s32 *arg1, u8 *arg2);
 /* Takes out of the table of chosen options the screen at a place. */
 void CursorMap_RemoveAt(u8 *arg0, int *arg1)
 {
-    CursorTree_Remove((D8008_Tree *)(arg0 + 4), (void *)fn_1_DA468(arg1));
+    CursorTree_Remove((D8008_Tree *)&((CursorMap *)arg0)->cursorTree, (void *)fn_1_DA468(arg1));
 }
 #pragma dont_inline reset
 
@@ -1067,7 +1074,7 @@ D8008_Node *CursorTree_InitNode(D8008_Node *arg0, s32 *arg1, u8 *arg2, s32 arg3,
 /* Writes the screen and the option of an entry of the tree. */
 void *CursorTree_SetPair(void *arg0, s32 *__restrict arg1, u8 *__restrict arg2)
 {
-    *(s32 *)arg0 = *arg1;
+    *(s32 *)&((PointerLink *)arg0)->vtbl = *arg1;
     ((u8 *)arg0)[4] = *arg2;
     return arg0;
 }

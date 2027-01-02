@@ -1,5 +1,7 @@
 /* SuccessVersus. Code from 0x21B568 to 0x21C4F8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_state_data.h"
 #include "engine/file/files.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -271,35 +273,35 @@ extern "C" void *SuccessVersus_Create(void *arg0, s32 a, s32 b, s32 c, s32 d, s3
     };
     SuccessBlinkWindow_Create(arg0);
     *(void **)arg0 = (void *)((u8 *)lbl_1_data_5AC7C);
-    *(s32 *)((u8 *)arg0 + 0xEC) = a;
-    *(s32 *)((u8 *)arg0 + 0xF0) = b;
-    *(s32 *)((u8 *)arg0 + 0x1B8) = c;
-    *(s32 *)((u8 *)arg0 + 0x1C0) = d;
-    *(s32 *)((u8 *)arg0 + 0x1BC) = SuccessVersus_GetTitle(arg0);
+    *(s32 *)((u8 *)arg0 + OFFSET_OF(SuccessVersus, window.unkEC)) = a;
+    ((SuccessVersus *)arg0)->unkF0 = b;
+    ((SuccessVersus *)arg0)->unk1B8 = c;
+    ((SuccessVersus *)arg0)->unk1C0 = d;
+    ((SuccessVersus *)arg0)->unk1BC = SuccessVersus_GetTitle(arg0);
     if (g >= 0x26 && g <= 0x27) {
-        ((u8 *)arg0)[0x1C5] = (g - 0x26) & 1;
+        ((SuccessVersus *)arg0)->unk1C5 = (g - 0x26) & 1;
     } else if (g >= 0x23 && g <= 0x24) {
-        ((u8 *)arg0)[0x1C5] = (g - 0x23) & 1;
-    } else if (lbl_1_bss_BA58[0x2C48] == 1) {
-        ((u8 *)arg0)[0x1C5] = 0;
+        ((SuccessVersus *)arg0)->unk1C5 = (g - 0x23) & 1;
+    } else if (((SuccessState *)lbl_1_bss_BA58)->year == 1) {
+        ((SuccessVersus *)arg0)->unk1C5 = 0;
     } else {
-        ((u8 *)arg0)[0x1C5] = 1;
+        ((SuccessVersus *)arg0)->unk1C5 = 1;
     }
-    ((u8 *)arg0)[0x1C4] = 1;
-    *(s32 *)((u8 *)arg0 + 0x1D4) = e;
-    *(s32 *)((u8 *)arg0 + 0x1D8) = f;
-    ((u8 *)arg0)[0x1CF] = e - 0x43;
-    ((u8 *)arg0)[0x1D0] = f - 0x43;
-    ((u8 *)arg0)[0x1CC] = 0;
-    ((u8 *)arg0)[0x1CD] = 0xF;
-    ((u8 *)arg0)[0x1CE] = 0xD;
-    ((s8 *)arg0)[0x1DC] = -1;
-    ((s8 *)arg0)[0x1DD] = -1;
-    ((s8 *)arg0)[0x1DE] = -1;
-    ((s8 *)arg0)[0x1DF] = -1;
-    *(s32 *)((u8 *)arg0 + 0x1E0) = 0;
+    ((SuccessVersus *)arg0)->unk1C4 = 1;
+    ((SuccessVersus *)arg0)->unk1D4 = e;
+    ((SuccessVersus *)arg0)->unk1D8 = f;
+    ((SuccessVersus *)arg0)->unk1CF = e - 0x43;
+    ((SuccessVersus *)arg0)->unk1D0 = f - 0x43;
+    ((SuccessVersus *)arg0)->unk1CC = 0;
+    ((SuccessVersus *)arg0)->unk1CD = 0xF;
+    ((SuccessVersus *)arg0)->unk1CE = 0xD;
+    *(s8 *)&((SuccessVersus *)arg0)->unk1DC = -1;
+    *(s8 *)&((SuccessVersus *)arg0)->unk1DD = -1;
+    *(s8 *)&((SuccessVersus *)arg0)->unk1DE = -1;
+    *(s8 *)&((SuccessVersus *)arg0)->unk1DF = -1;
+    ((SuccessVersus *)arg0)->unk1E0 = 0;
     ((s32 (*)(s32))SuccessVersus_Init)((s32)(arg0));
-    ((u8 *)arg0)[0x1B4] = 0;
+    ((SuccessVersus *)arg0)->unk1B4 = 0;
     ((V *)arg0)->v1C(0);
     return arg0;
 }
@@ -339,7 +341,7 @@ void fn_1_21B754(void *arg0, void *arg1) {
 #pragma cplusplus on
 /* Runs the versus screen through its steps. */
 extern "C" void SuccessVersus_Update(void *arg0) {
-    switch (((SuccessVersus *)arg0)->unk35) {
+    switch (*(s8 *)((u8 *)((SuccessVersus *)arg0) + 0x35)) {
     case 0:
         if ((u32)SuccessVersus_LoadFiles(arg0) == 1) ((V21B7A8 *)arg0)->vf1C(1);
         break;
@@ -413,8 +415,8 @@ s32 SuccessVersus_UpdateEntry(void) {
 s32 SuccessVersus_UpdateUse(void *arg0) {
     u8 *p = (u8 *)arg0;
 
-    if (p[0x1B4] != 0) {
-        s32 state = *(s32 *)(p + 0x1B8);
+    if (((SuccessVersus *)p)->unk1B4 != 0) {
+        s32 state = ((SuccessVersus *)p)->unk1B8;
         if (state != 1 && state != 2) {
             Fade_CoverWith(0x14, 0, 0, 0);
         }
@@ -487,7 +489,7 @@ void SuccessVersus_SetSituation(SuccessVersus *self, s32 arg1, s32 arg2, s32 arg
         self->unk1DF = 1;
         break;
     case -1:
-        ((s8 *)self)[0x1DF] = -1;
+        *(s8 *)&self->unk1DF = -1;
         break;
     default:
         self->unk1DF = 0;
@@ -581,14 +583,14 @@ s32 SuccessVersus_IsBusy(Obj21BD70 *arg0) {
 
 /* Asks the versus screen to close. */
 void SuccessVersus_Close(u8 *arg0) {
-    arg0[0x1B4] = 1;
+    ((SuccessVersus *)arg0)->unk1B4 = 1;
 }
 
 /* Clears the parts of the versus screen. */
 void SuccessVersus_Init(SuccessVersus *self) {
-    self->unkF4 = 0;
-    self->unkF8 = 0;
-    self->unkFC = 0;
+    self->unkF4[0] = 0;
+    self->unkF4[1] = 0;
+    self->unkF4[2] = 0;
     self->unk168 = 0;
     self->surfBuilder100 = 0;
     self->picture104 = 0;

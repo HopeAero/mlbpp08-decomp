@@ -21,6 +21,7 @@
 #include "game/roster/player_card.h"
 #include "game/sound/commentary_task.h"
 #include "game/match/hud/pitch_history_data.h"
+#include "game/match/game_state.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -305,25 +306,25 @@ void *EdgeMarks_New(void *arg0, void *arg1)
 extern "C" void *EdgeMarks_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         u8 *p = (u8 *)arg0;
-        VCallObj89274 *a = *(VCallObj89274 **)(p + 0x7A4);
-        *(void **)arg0 = ((u8 *)lbl_1_data_A958);
+        VCallObj89274 *a = (VCallObj89274 *)((EdgeMarks *)p)->unk7A4;
+        ((EdgeMarks *)arg0)->unk0 = ((u8 *)lbl_1_data_A958);
         if (a != 0) {
             if (a != 0) a->vf08(1);
-            *(void **)(p + 0x7A4) = 0;
+            ((EdgeMarks *)p)->unk7A4 = 0;
         }
-        VCallObj89274 *b = *(VCallObj89274 **)(p + 0x8B0);
+        VCallObj89274 *b = (VCallObj89274 *)((EdgeMarks *)p)->unk8B0;
         if (b != 0) {
             if (b != 0) b->vf08(1);
-            *(void **)(p + 0x8B0) = 0;
+            ((EdgeMarks *)p)->unk8B0 = 0;
         }
-        VCallObj89274 *c = *(VCallObj89274 **)(p + 0x8B4);
+        VCallObj89274 *c = (VCallObj89274 *)((EdgeMarks *)p)->unk8B4;
         if (c != 0) {
             if (c != 0) c->vf08(1);
-            *(void **)(p + 0x8B4) = 0;
+            ((EdgeMarks *)p)->unk8B4 = 0;
         }
-        Picture_Destroy(p + 0x7B0, -1);
-        __destroy_arr(p + 0x4A0, (void *)Picture_Destroy, 0x100, 3);
-        __destroy_arr(p + 0xA0, (void *)Picture_Destroy, 0x100, 4);
+        Picture_Destroy(((EdgeMarks *)p)->obj7B0, -1);
+        __destroy_arr((u8 *)&((EdgeMarks *)p)->name[0], (void *)Picture_Destroy, 0x100, 3);
+        __destroy_arr((u8 *)&((EdgeMarks *)p)->arrow[0], (void *)Picture_Destroy, 0x100, 4);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -493,7 +494,7 @@ void EdgeMarks_Build(void *self_, void *arg1) {
     Pane_SetRoot(self->x8B4, 0);
     pos = Layout_GetPlace(FILE_env_game, 0x40041D64);
     Pane_SetPosXY(self->x8B4, pos[0], pos[1]);
-    ((void (*)(void *, s32))PositionBadge_SetPosition)(self->x8B4, (gMatch->fielder[0].who)[0x62]);
+    ((void (*)(void *, s32))PositionBadge_SetPosition)(self->x8B4, ((Player *)gMatch->fielder[0].who)->mainPosition);
 }
 #pragma dont_inline reset
 #pragma inline_depth(smart)
@@ -509,7 +510,7 @@ extern "C" void EdgeMarks_Project(EdgePoint *at, EdgeMarks *marks, f32 x, f32 y)
     at->x = 0.8f * at->x;
     at->y = 0.93333334f * at->y;
     marks->offScreen = 1;
-    if ((s8)gGameState[0x157] == 0) {
+    if ((s8)((GameState *)gGameState)->displayStyle.unk3 == 0) {
         if (-8.0f <= at->x && 520.0f >= at->x && -8.0f <= at->y && 456.0f >= at->y) {
             marks->offScreen = 0;
         }
@@ -644,12 +645,12 @@ extern "C" void EdgeMarks_DrawFielder(EdgeMarks *marks, s32 i, u32 fielder) {
 /* Hides the arrows and the names at the edge of the screen. */
 extern "C" void EdgeMarks_Hide(u8 *arg0) {
     s32 i;
-    u8 *p = arg0 + 0xA0;
+    u8 *p = (u8 *)&((EdgeMarks *)arg0)->arrow[0];
     for (i = 0; i < 4; i++) {
         ((VCallObjA3C48 *)p)->vf10(0);
         p += 0x100;
     }
-    p = arg0 + 0x4A0;
+    p = (u8 *)&((EdgeMarks *)arg0)->name[0];
     for (i = 0; i < 3; i++) {
         ((VCallObjA3C48 *)p)->vf10(0);
         p += 0x100;
@@ -658,10 +659,10 @@ extern "C" void EdgeMarks_Hide(u8 *arg0) {
 
 /* Writes the name and the position of a player in the panel and shows it. */
 extern "C" void EdgeMarks_SetPlayer(u8 *arg0, u32 arg1, void *arg2) {
-    *(u32 *)(arg0 + 0x7A0) = 0;
-    (*(VCallObj9EB98 **)(arg0 + 0x8B0))->vf44();
-    PositionBadge_SetPosition(*(void **)(arg0 + 0x8B4), arg2);
-    ((VCallObj9EB98 *)(arg0 + 0x7B0))->vf10(1);
+    ((EdgeMarks *)arg0)->unk7A0 = 0;
+    ((VCallObj9EB98 *)((EdgeMarks *)arg0)->unk8B0)->vf44();
+    PositionBadge_SetPosition(((EdgeMarks *)arg0)->unk8B4, arg2);
+    ((VCallObj9EB98 *)(((EdgeMarks *)arg0)->obj7B0))->vf10(1);
 }
 #pragma cplusplus reset
 
@@ -670,19 +671,19 @@ extern "C" void EdgeMarks_SetPlayer(u8 *arg0, u32 arg1, void *arg2) {
 #pragma cplusplus on
 /* The same for the batter, writing it only when he changes. */
 extern "C" void EdgeMarks_SetBatter(u8 *arg0, u32 arg1, void *arg2) {
-    if (*(u32 *)(arg0 + 0x7A0) != arg1) {
-        *(u32 *)(arg0 + 0x7A0) = arg1;
-        (*(VCallObj9EB98 **)(arg0 + 0x8B0))->vf44();
-        PositionBadge_SetPosition(*(void **)(arg0 + 0x8B4), arg2);
+    if (((EdgeMarks *)arg0)->unk7A0 != arg1) {
+        ((EdgeMarks *)arg0)->unk7A0 = arg1;
+        ((VCallObj9EB98 *)((EdgeMarks *)arg0)->unk8B0)->vf44();
+        PositionBadge_SetPosition(((EdgeMarks *)arg0)->unk8B4, arg2);
     }
-    ((VCallObj9EB98 *)(arg0 + 0x7B0))->vf10(1);
+    ((VCallObj9EB98 *)(((EdgeMarks *)arg0)->obj7B0))->vf10(1);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 /* Hides the panel with the name of a player. */
 extern "C" void EdgeMarks_HidePlayer(u8 *arg0) {
-    ((VCallObj9EB98 *)(arg0 + 0x7B0))->vf10(0);
+    ((VCallObj9EB98 *)(((EdgeMarks *)arg0)->obj7B0))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -690,14 +691,14 @@ extern "C" void EdgeMarks_HidePlayer(u8 *arg0) {
 /* Notes which team opens a menu of the pause: the one in the field or the one at bat. */
 void Match_SetMenuTeam(int arg0) {
     if (arg0 == 0) {
-        *(u16 *)(gGameState + 6) = gMatch->unk3 ^ gMatch->bottom;
-        gMatch->unk22 = *(u16 *)(gGameState + 6) + 1;
-        gGameState[9] = *(u16 *)(gGameState + 6);
+        ((GameState *)gGameState)->menuSide = gMatch->firstTeamHome ^ gMatch->bottom;
+        gMatch->menuTeam = ((GameState *)gGameState)->menuSide + 1;
+        ((GameState *)gGameState)->pausePad = ((GameState *)gGameState)->menuSide;
         return;
     }
-    *(u16 *)(gGameState + 6) = (gMatch->unk3 ^ gMatch->bottom) ^ 1;
-    gMatch->unk22 = *(u16 *)(gGameState + 6) + 1;
-    gGameState[9] = *(u16 *)(gGameState + 6);
+    ((GameState *)gGameState)->menuSide = (gMatch->firstTeamHome ^ gMatch->bottom) ^ 1;
+    gMatch->menuTeam = ((GameState *)gGameState)->menuSide + 1;
+    ((GameState *)gGameState)->pausePad = ((GameState *)gGameState)->menuSide;
 }
 #pragma dont_inline reset
 
@@ -720,8 +721,8 @@ void Match_OpenChangeScreen(void) {
         else Match_SetMenuTeam(1);
     }
     MatchSub_SaveBackup();
-    a = *(s8 *)(gGameState + 0x2D) != 0;
-    b = *(s8 *)(gGameState + 0x46) != 0;
+    a = ((GameState *)gGameState)->options[0].cpuSubs != 0;
+    b = ((GameState *)gGameState)->options[1].cpuSubs != 0;
     m = gMatch->subKind;
     if (m != 0) {
         if (gMatch->cpuSubKind == 0) {
@@ -730,35 +731,35 @@ void Match_OpenChangeScreen(void) {
             else if (m == 2) Scene_RequestChange(Scene_GetManager(), 0x1A);
             else if (m == 3) Scene_RequestChange(Scene_GetManager(), 0x15);
             else if (m == 4) {
-                gGameState[0x2AE] = 1;
+                ((GameState *)gGameState)->unk2AE = 1;
                 Scene_RequestChange(Scene_GetManager(), 0x16);
             }
             gMatch->subKind = 0;
         }
     } else {
         Match_SetMenuTeam(1);
-        if (*(u16 *)(gGameState + 6) == 0) {
+        if (((GameState *)gGameState)->menuSide == 0) {
             if (a) {
                 CpuSub_UpdatePitcher();
-                if (gMatch->cpuSubKind == 1) gMatch->unk50 = gGameState[0x28B];
+                if (gMatch->cpuSubKind == 1) gMatch->subPlayer = ((GameState *)gGameState)->pitcherRow;
             }
         } else {
             if (b) {
                 CpuSub_UpdatePitcher();
-                if (gMatch->cpuSubKind == 1) gMatch->unk50 = gGameState[0x28B];
+                if (gMatch->cpuSubKind == 1) gMatch->subPlayer = ((GameState *)gGameState)->pitcherRow;
             }
         }
         if (gMatch->cpuSubKind == 5) {
             Scene_RequestChange(Scene_GetManager(), 0x15);
         } else if (gMatch->cpuSubKind == 1) {
-            gGameState[0x2AE] = 1;
+            ((GameState *)gGameState)->unk2AE = 1;
             Scene_RequestChange(Scene_GetManager(), 0x16);
         } else {
             CpuSub_UpdatePitcher();
             if (gMatch->cpuSubKind == 5) {
                 Scene_RequestChange(Scene_GetManager(), 0x15);
             } else {
-                gGameState[0x2AE] = 1;
+                ((GameState *)gGameState)->unk2AE = 1;
                 Scene_RequestChange(Scene_GetManager(), 0x16);
             }
             gMatch->cpuSubKind = 0;
@@ -791,19 +792,19 @@ void *PitchHistory_Create(void *self, s32 arg1) {
     s32 i;
 
     UpdateTask_Create(p);
-    *(s32 *)(p + 0x38) = arg1;
-    *(void **)p = lbl_1_data_A9D0;
-    Pane_Create(p + 0x40);
-    *(s32 *)(p + 0x120) = 0;
-    __construct_array(p + 0x130, Picture_Create, Picture_Destroy, 0x100, 9);
+    ((PitchHistory *)p)->unk38 = arg1;
+    ((PitchHistory *)p)->unk0 = lbl_1_data_A9D0;
+    Pane_Create(((PitchHistory *)p)->obj40);
+    ((PitchHistory *)p)->unk120 = 0;
+    __construct_array(((PitchHistory *)p)->obj130, Picture_Create, Picture_Destroy, 0x100, 9);
     *(s32 *)(p + 0xA30) = 0;
     Picture_Create(p + 0xA40);
-    *(s32 *)(p + 0xB40) = 0;
-    *(s32 *)(p + 0xCE0) = 0;
-    *(u16 *)(p + 0xCE4) = 0;
-    *(u16 *)(p + 0xD5E) = 0;
-    __construct_array(p + 0xD60, Picture_Create, Picture_Destroy, 0x100, 0x63);
-    Pane_Create(p + 0x71F0);
+    *(s32 *)&((PitchHistory *)p)->numberText = 0;
+    ((PitchHistory *)p)->total = 0;
+    ((PitchHistory *)p)->last = 0;
+    ((PitchHistory *)p)->cur = 0;
+    __construct_array(((PitchHistory *)p)->objD60, Picture_Create, Picture_Destroy, 0x100, 0x63);
+    Pane_Create(((PitchHistory *)p)->obj71F0);
     for (i = 0; i < 99; i++) {
         ((S9EFD0 *)p)->a[i] = 0;
     }
@@ -826,7 +827,7 @@ extern "C" void *PitchHistory_Destroy(void *arg0, int arg1) {
     s32 i;
     if (s != 0) {
         VCallObj89274 *o0 = *(VCallObj89274 **)(s + 0xA30);
-        *(void **)s = lbl_1_data_A9D0;
+        ((PitchHistory *)s)->unk0 = lbl_1_data_A9D0;
         if (o0 != 0) {
             if (o0 != 0) {
                 o0->vf08(1);
@@ -834,12 +835,12 @@ extern "C" void *PitchHistory_Destroy(void *arg0, int arg1) {
             *(void **)(s + 0xA30) = 0;
         }
         {
-            VCallObj89274 *o1 = *(VCallObj89274 **)(s + 0xB40);
+            VCallObj89274 *o1 = (VCallObj89274 *)((PitchHistory *)s)->numberText;
             if (o1 != 0) {
                 if (o1 != 0) {
                     o1->vf08(1);
                 }
-                *(void **)(s + 0xB40) = 0;
+                ((PitchHistory *)s)->numberText = 0;
             }
         }
         for (i = 0, off = 0; i < 99; i++, off += 4) {
@@ -870,11 +871,11 @@ extern "C" void *PitchHistory_Destroy(void *arg0, int arg1) {
                 *(void **)(s + joff + 0x72D8) = 0;
             }
         }
-        Pane_Destroy(s + 0x71F0, -1);
-        __destroy_arr(s + 0xD60, (void *)Picture_Destroy, 0x100, 0x63);
+        Pane_Destroy(((PitchHistory *)s)->obj71F0, -1);
+        __destroy_arr(((PitchHistory *)s)->objD60, (void *)Picture_Destroy, 0x100, 0x63);
         Picture_Destroy(s + 0xA40, -1);
-        __destroy_arr(s + 0x130, (void *)Picture_Destroy, 0x100, 9);
-        Pane_Destroy(s + 0x40, -1);
+        __destroy_arr(((PitchHistory *)s)->obj130, (void *)Picture_Destroy, 0x100, 9);
+        Pane_Destroy(((PitchHistory *)s)->obj40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -900,26 +901,26 @@ extern "C" void PitchHistory_Update(u8 *self) {
     if (s == 2) goto c2;
     goto end;
 c0:
-    ((V9F36C *)(self + 0x40))->v10(0);
+    ((V9F36C *)(((PitchHistory *)self)->obj40))->v10(0);
     {
-        if ((gMatch->unk22 == 1 && gGameState[0xE] != 2 && gMatch->cpuSubKind == 0) ||
-            (gMatch->unk22 == 2 && gGameState[0xE] == 1 && gMatch->cpuSubKind == 0)) {
+        if ((gMatch->menuTeam == 1 && ((GameState *)gGameState)->players != 2 && gMatch->cpuSubKind == 0) ||
+            (gMatch->menuTeam == 2 && ((GameState *)gGameState)->players == 1 && gMatch->cpuSubKind == 0)) {
             ((PitchHistory *)self)->unk120 = 1;
         }
     }
     goto end;
 c1:
-    ((V9F36C *)(self + 0x40))->v10(1);
+    ((V9F36C *)(((PitchHistory *)self)->obj40))->v10(1);
     PitchHistory_Collect(self);
     PitchHistory_ShowTurn(self, ((PitchHistory *)self)->cur);
-    ((V9F36C *)(self + 0x71F0))->v10(((PitchHistory *)self)->last != 0);
+    ((V9F36C *)(((PitchHistory *)self)->obj71F0))->v10(((PitchHistory *)self)->last != 0);
     ((PitchHistory *)self)->unk120 = 2;
 c2:
     if (gMatch->unk25 == 1) {
-        ((V9F36C *)(self + 0x40))->v10(0);
+        ((V9F36C *)(((PitchHistory *)self)->obj40))->v10(0);
     } else {
         u8 t;
-        ((V9F36C *)(self + 0x40))->v10(1);
+        ((V9F36C *)(((PitchHistory *)self)->obj40))->v10(1);
         t = Match_GetPausePad();
         if (((int (*)(u8))Input_IsGroupLeftPressed_7A1F0)(t)) {
             if (--((PitchHistory *)self)->cur < 0) ((PitchHistory *)self)->cur = ((PitchHistory *)self)->last;
@@ -928,11 +929,11 @@ c2:
             if (++((PitchHistory *)self)->cur > ((PitchHistory *)self)->last) ((PitchHistory *)self)->cur = 0;
             PitchHistory_ShowTurn(self, ((PitchHistory *)self)->cur);
         }
-        Pane_SetX(self + 0x40, *(f32 *)(self + gMatch->leftBatter * 4 + 0xB44));
-        Pane_SetY(self + 0x40, *(f32 *)(self + gMatch->leftBatter * 4 + 0xB4C));
+        Pane_SetX(self + 0x40, ((PitchHistory *)self)->unkB44[gMatch->leftBatter]);
+        Pane_SetY(self + 0x40, ((PitchHistory *)self)->unkB4C[gMatch->leftBatter]);
         PitchHistory_RefreshZones(self);
-        if ((gMatch->unk22 == 1 && (gGameState[0xE] == 2 || gMatch->cpuSubKind != 0)) ||
-            (gMatch->unk22 == 2 && (gGameState[0xE] != 1 || gMatch->cpuSubKind != 0)) || gMatch->unk22 == 0) {
+        if ((gMatch->menuTeam == 1 && (((GameState *)gGameState)->players == 2 || gMatch->cpuSubKind != 0)) ||
+            (gMatch->menuTeam == 2 && (((GameState *)gGameState)->players != 1 || gMatch->cpuSubKind != 0)) || gMatch->menuTeam == 0) {
             ((PitchHistory *)self)->unk120 = 0;
         }
     }

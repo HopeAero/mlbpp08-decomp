@@ -157,13 +157,13 @@ extern s8 Traits_HasOppositeField(u8 *);
 extern s8 Traits_HasBackToBack(u8 *);
 extern s8 Traits_HasHotHitter(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->batter.form < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
+    if (Traits_HasOppositeField((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->batter.form < 4) {
         return 1;
     }
     return 0;
@@ -1279,79 +1279,79 @@ extern u8 Traits_GetPitcherRole(void *);
 s32 Lineup_RatePitcher(u8 *arg0) {
     s32 v = 0;
     s32 r;
-    v += (50.0f / 15.0f) * (arg0[0x90] - 80);
-    v += (400.0f / 255.0f) * (s32)arg0[0x91];
-    v += (500.0f / 255.0f) * (s32)arg0[0x92];
-    if (Traits_GetPitcherRole(arg0 + 0x7C) == 0) {
+    v += (50.0f / 15.0f) * (((Player *)arg0)->pitchSpeed - 80);
+    v += (400.0f / 255.0f) * (s32)((Player *)arg0)->control;
+    v += (500.0f / 255.0f) * (s32)((Player *)arg0)->stamina;
+    if (Traits_GetPitcherRole((u8 *)((Player *)arg0)->traits) == 0) {
         v += 300;
     } else if (Traits_GetPitcherRole(arg0 + 0x7C) == 1) {
         v += 250;
     }
     r = v * 3000 / 1500;
-    r += (lbl_1_rodata_25FE8 + arg0[0x62] * 11)[1] * 100;
-    r += lbl_1_rodata_25FE0[arg0[0x63]] * 600;
+    r += (lbl_1_rodata_25FE8 + ((Player *)arg0)->mainPosition * 11)[1] * 100;
+    r += lbl_1_rodata_25FE0[((Player *)arg0)->aptitudes[0]] * 600;
     return r;
 }
 #pragma fp_contract on
 /* Rates a player as a catcher. */
 s32 Lineup_RateCatcher(u8 *arg0) {
-    s32 v = arg0[0x75] * 20 + arg0[0x76] * 10;
+    s32 v = ((Player *)arg0)->armStrength * 20 + ((Player *)arg0)->fielding * 10;
     s32 r;
-    v += arg0[0x77] * 20;
-    v += (s8)arg0[0x7A] * 250;
-    v += (s8)Traits_HasBlocker(arg0 + 0x7C) * 150;
+    v += ((Player *)arg0)->errorResistance * 20;
+    v += (s8)((Player *)arg0)->catcherSkill * 250;
+    v += (s8)Traits_HasBlocker((u8 *)((Player *)arg0)->traits) * 150;
     r = v * 3000 / 1900;
-    r += (lbl_1_rodata_25FE8 + arg0[0x62] * 11)[2] * 100;
-    r += lbl_1_rodata_25FE0[arg0[0x64]] * 600;
+    r += (lbl_1_rodata_25FE8 + ((Player *)arg0)->mainPosition * 11)[2] * 100;
+    r += lbl_1_rodata_25FE0[((Player *)arg0)->aptitudes[1]] * 600;
     return r;
 }
 
 /* Rates a player as a first baseman. */
 s32 Lineup_RateFirstBase(u8 *arg0) {
-    s32 v = arg0[0x75] * 10 + arg0[0x76] * 30;
+    s32 v = ((Player *)arg0)->armStrength * 10 + ((Player *)arg0)->fielding * 30;
     s32 r;
-    v += arg0[0x77] * 40;
+    v += ((Player *)arg0)->errorResistance * 40;
     r = v * 3000 / 1200;
-    r += (lbl_1_rodata_25FE8 + arg0[0x62] * 11)[3] * 100;
-    r += lbl_1_rodata_25FE0[arg0[0x65]] * 600;
+    r += (lbl_1_rodata_25FE8 + ((Player *)arg0)->mainPosition * 11)[3] * 100;
+    r += lbl_1_rodata_25FE0[((Player *)arg0)->aptitudes[2]] * 600;
     return r;
 }
 
 /* Rates a player as a second baseman. */
 s32 Lineup_RateSecondBase(u8 *arg0) {
-    s32 v = arg0[0x74] * 20 + arg0[0x75] * 10;
+    s32 v = ((Player *)arg0)->runSpeed * 20 + ((Player *)arg0)->armStrength * 10;
     s32 r;
-    v += arg0[0x76] * 30;
-    v += arg0[0x77] * 30;
-    v += Traits_HasPivotMan((u32 *)(arg0 + 0x7C)) * 50;
+    v += ((Player *)arg0)->fielding * 30;
+    v += ((Player *)arg0)->errorResistance * 30;
+    v += Traits_HasPivotMan((u32 *)((u8 *)((Player *)arg0)->traits)) * 50;
     r = v * 3000 / 1400;
-    r += (lbl_1_rodata_25FE8 + arg0[0x62] * 11)[4] * 100;
-    r += lbl_1_rodata_25FE0[arg0[0x66]] * 600;
+    r += (lbl_1_rodata_25FE8 + ((Player *)arg0)->mainPosition * 11)[4] * 100;
+    r += lbl_1_rodata_25FE0[((Player *)arg0)->aptitudes[3]] * 600;
     return r;
 }
 
 /* Rates a player as a third baseman. */
 s32 Lineup_RateThirdBase(u8 *arg0) {
-    s32 v = arg0[0x74] * 10 + arg0[0x75] * 30;
+    s32 v = ((Player *)arg0)->runSpeed * 10 + ((Player *)arg0)->armStrength * 30;
     s32 r;
-    v += arg0[0x76] * 30;
-    v += arg0[0x77] * 30;
+    v += ((Player *)arg0)->fielding * 30;
+    v += ((Player *)arg0)->errorResistance * 30;
     r = v * 3000 / 1500;
-    r += (lbl_1_rodata_25FE8 + arg0[0x62] * 11)[5] * 100;
-    r += lbl_1_rodata_25FE0[arg0[0x67]] * 600;
+    r += (lbl_1_rodata_25FE8 + ((Player *)arg0)->mainPosition * 11)[5] * 100;
+    r += lbl_1_rodata_25FE0[((Player *)arg0)->aptitudes[4]] * 600;
     return r;
 }
 
 /* Rates a player as a shortstop. */
 s32 Lineup_RateShortstop(u8 *arg0) {
-    s32 v = arg0[0x74] * 20 + arg0[0x75] * 30;
+    s32 v = ((Player *)arg0)->runSpeed * 20 + ((Player *)arg0)->armStrength * 30;
     s32 r;
-    v += arg0[0x76] * 30;
-    v += arg0[0x77] * 20;
-    v += Traits_HasPivotMan((u32 *)(arg0 + 0x7C)) * 40;
+    v += ((Player *)arg0)->fielding * 30;
+    v += ((Player *)arg0)->errorResistance * 20;
+    v += Traits_HasPivotMan((u32 *)((u8 *)((Player *)arg0)->traits)) * 40;
     r = v * 3000 / 1540;
-    r += (lbl_1_rodata_25FE8 + arg0[0x62] * 11)[6] * 100;
-    r += lbl_1_rodata_25FE0[arg0[0x68]] * 600;
+    r += (lbl_1_rodata_25FE8 + ((Player *)arg0)->mainPosition * 11)[6] * 100;
+    r += lbl_1_rodata_25FE0[((Player *)arg0)->aptitudes[5]] * 600;
     return r;
 }
 
@@ -1360,28 +1360,28 @@ s32 Lineup_RateLeftField(u8 *arg0) {
     extern s8 Traits_GetThrowing(void *);
     s32 r;
     s32 a;
-    r = arg0[0x74] * 20;
-    a = r + arg0[0x75] * 20;
-    a += arg0[0x76] * 30;
-    a += arg0[0x77] * 10;
-    a += Traits_GetThrowing(arg0 + 0x7C) * 50;
+    r = ((Player *)arg0)->runSpeed * 20;
+    a = r + ((Player *)arg0)->armStrength * 20;
+    a += ((Player *)arg0)->fielding * 30;
+    a += ((Player *)arg0)->errorResistance * 10;
+    a += Traits_GetThrowing((u8 *)((Player *)arg0)->traits) * 50;
     r = (a + 50) * 3000 / 1300;
-    r += (lbl_1_rodata_25FE8 + arg0[0x62] * 11)[7] * 100;
-    r += lbl_1_rodata_25FE0[arg0[0x69]] * 600;
+    r += (lbl_1_rodata_25FE8 + ((Player *)arg0)->mainPosition * 11)[7] * 100;
+    r += lbl_1_rodata_25FE0[((Player *)arg0)->aptitudes[6]] * 600;
     return r;
 }
 
 /* Rates a player as a center fielder. */
 s32 Lineup_RateCenterField(u8 *arg0) {
     extern s8 Traits_GetThrowing(void *);
-    s32 a = arg0[0x74] * 30 + arg0[0x75] * 20;
+    s32 a = ((Player *)arg0)->runSpeed * 30 + ((Player *)arg0)->armStrength * 20;
     s32 r;
-    a += arg0[0x76] * 30;
-    a += arg0[0x77] * 10;
-    a += Traits_GetThrowing(arg0 + 0x7C) * 50;
+    a += ((Player *)arg0)->fielding * 30;
+    a += ((Player *)arg0)->errorResistance * 10;
+    a += Traits_GetThrowing((u8 *)((Player *)arg0)->traits) * 50;
     r = (a + 50) * 3000 / 1450;
-    r += (lbl_1_rodata_25FE8 + arg0[0x62] * 11)[8] * 100;
-    r += lbl_1_rodata_25FE0[arg0[0x6A]] * 600;
+    r += (lbl_1_rodata_25FE8 + ((Player *)arg0)->mainPosition * 11)[8] * 100;
+    r += lbl_1_rodata_25FE0[((Player *)arg0)->aptitudes[7]] * 600;
     return r;
 }
 
@@ -1390,14 +1390,14 @@ s32 Lineup_RateRightField(u8 *arg0) {
     extern s8 Traits_GetThrowing(void *);
     s32 r;
     s32 a;
-    r = arg0[0x74] * 20;
-    a = r + arg0[0x75] * 30;
-    a += arg0[0x76] * 30;
-    a += arg0[0x77] * 10;
-    a += Traits_GetThrowing(arg0 + 0x7C) * 50;
+    r = ((Player *)arg0)->runSpeed * 20;
+    a = r + ((Player *)arg0)->armStrength * 30;
+    a += ((Player *)arg0)->fielding * 30;
+    a += ((Player *)arg0)->errorResistance * 10;
+    a += Traits_GetThrowing((u8 *)((Player *)arg0)->traits) * 50;
     r = (a + 50) * 3000 / 1450;
-    r += (lbl_1_rodata_25FE8 + arg0[0x62] * 11)[9] * 100;
-    r += lbl_1_rodata_25FE0[arg0[0x6B]] * 600;
+    r += (lbl_1_rodata_25FE8 + ((Player *)arg0)->mainPosition * 11)[9] * 100;
+    r += lbl_1_rodata_25FE0[((Player *)arg0)->aptitudes[8]] * 600;
     return r;
 }
 
@@ -1416,7 +1416,7 @@ extern void *lbl_1_data_125330[];
 /* Rates a player for a position; with no position, for his main one. */
 s32 Lineup_CalcPositionRating(u8 *arg0, s32 arg1) {
     if (arg1 == 0) {
-        arg1 = arg0[0x62];
+        arg1 = ((Player *)arg0)->mainPosition;
     }
     return ((s32 (*)(u8 *))lbl_1_data_125330[arg1])(arg0);
 }
@@ -1435,10 +1435,10 @@ s32 Lineup_RateLeadoff(u8 *arg0, u32 arg1) {
     s32 v = 0;
     s32 r;
     u32 i;
-    v += (500.0f / 15.0f) * (s32)arg0[0x72];
-    v += (100.0f / 255.0f) * (s32)arg0[0x73];
-    v += (400.0f / 15.0f) * (s32)arg0[0x74];
-    v += Traits_GetConsistency(arg0 + 0x7C) * 10;
+    v += (500.0f / 15.0f) * (s32)((Player *)arg0)->contact;
+    v += (100.0f / 255.0f) * (s32)((Player *)arg0)->power;
+    v += (400.0f / 15.0f) * (s32)((Player *)arg0)->runSpeed;
+    v += Traits_GetConsistency((u8 *)((Player *)arg0)->traits) * 10;
     v += Traits_HasTableSetter(arg0 + 0x7C) * 20;
     v += Traits_GetInfieldHit(arg0 + 0x7C) * 20;
     v += Traits_GetBunt(arg0 + 0x7C) * 10;
@@ -1452,7 +1452,7 @@ s32 Lineup_RateLeadoff(u8 *arg0, u32 arg1) {
     v += Traits_HasPopularBatter(arg0 + 0x7C) * 10;
     v += Traits_GetSwing(arg0 + 0x7C) * -20;
     r = (v + 130) * 8000 / 1330;
-    r += (lbl_1_rodata_26058 + arg0[0x62] * 10)[arg1] * 100;
+    r += (lbl_1_rodata_26058 + ((Player *)arg0)->mainPosition * 10)[arg1] * 100;
     i = arg1 - 1;
     if (i > 8) {
         i = 8;
@@ -1468,10 +1468,10 @@ s32 Lineup_RateSecondSpot(u8 *arg0, u32 arg1) {
     s32 v = 0;
     s32 r;
     u32 i;
-    v += (475.0f / 15.0f) * (s32)arg0[0x72];
-    v += (50.0f / 255.0f) * (s32)arg0[0x73];
-    v += (475.0f / 15.0f) * (s32)arg0[0x74];
-    v += Traits_GetConsistency(arg0 + 0x7C) * 10;
+    v += (475.0f / 15.0f) * (s32)((Player *)arg0)->contact;
+    v += (50.0f / 255.0f) * (s32)((Player *)arg0)->power;
+    v += (475.0f / 15.0f) * (s32)((Player *)arg0)->runSpeed;
+    v += Traits_GetConsistency((u8 *)((Player *)arg0)->traits) * 10;
     v += Traits_GetStealing(arg0 + 0x7C) * 5;
     v += Traits_GetInfieldHit(arg0 + 0x7C) * 10;
     v += Traits_HasOppositeField(arg0 + 0x7C) * 10;
@@ -1486,7 +1486,7 @@ s32 Lineup_RateSecondSpot(u8 *arg0, u32 arg1) {
     v += Traits_HasPinchHitter(arg0 + 0x7C) * 10;
     v += Traits_GetSwing(arg0 + 0x7C) * -15;
     r = (v + 160) * 8000 / 1335;
-    r += (lbl_1_rodata_26058 + arg0[0x62] * 10)[arg1] * 100;
+    r += (lbl_1_rodata_26058 + ((Player *)arg0)->mainPosition * 10)[arg1] * 100;
     i = arg1 - 1;
     if (i > 8) {
         i = 8;
@@ -1503,11 +1503,11 @@ s32 Lineup_RateThirdSpot(u8 *arg0, u32 arg1) {
     s32 v = 0;
     s32 r;
     u32 i;
-    v += 20.0f * (s32)arg0[0x72];
-    v += (600.0f / 255.0f) * (s32)arg0[0x73];
-    v += (100.0f / 15.0f) * (s32)arg0[0x74];
-    v += Traits_GetConsistency(arg0 + 0x7C) * 5;
-    v += ((s8)((s8)arg0[0x79]-2))*10;
+    v += 20.0f * (s32)((Player *)arg0)->contact;
+    v += (600.0f / 255.0f) * (s32)((Player *)arg0)->power;
+    v += (100.0f / 15.0f) * (s32)((Player *)arg0)->runSpeed;
+    v += Traits_GetConsistency((u8 *)((Player *)arg0)->traits) * 5;
+    v += ((s8)((s8)((Player *)arg0)->clutch-2))*10;
     v += Traits_GetBunt(arg0 + 0x7C) * -20;
     v += Traits_HasOppositeField(arg0 + 0x7C) * -10;
     v += Traits_HasSprayHitter(arg0 + 0x7C) * 15;
@@ -1520,7 +1520,7 @@ s32 Lineup_RateThirdSpot(u8 *arg0, u32 arg1) {
     v += Traits_HasPopularBatter(arg0 + 0x7C) * 50;
     v += Traits_GetSwing(arg0 + 0x7C) * 15;
     r = (v + 130) * 8000 / 1375;
-    r += (lbl_1_rodata_26058 + arg0[0x62] * 10)[arg1] * 100;
+    r += (lbl_1_rodata_26058 + ((Player *)arg0)->mainPosition * 10)[arg1] * 100;
     i = arg1 - 1;
     if (i > 8) {
         i = 8;
@@ -1535,12 +1535,12 @@ s32 Lineup_RateCleanup(u8 *arg0, u32 arg1) {
     s32 v = 0;
     s32 r;
     u32 i;
-    v += (200.0f / 15.0f) * (s32)arg0[0x72];
-    v += (750.0f / 255.0f) * (s32)arg0[0x73];
-    v += (50.0f / 15.0f) * (s32)arg0[0x74];
-    v += arg0[0x71] * 5;
-    v += Traits_GetConsistency(arg0 + 0x7C) * 5;
-    v += ((s8)((s8)arg0[0x79]-2))*10;
+    v += (200.0f / 15.0f) * (s32)((Player *)arg0)->contact;
+    v += (750.0f / 255.0f) * (s32)((Player *)arg0)->power;
+    v += (50.0f / 15.0f) * (s32)((Player *)arg0)->runSpeed;
+    v += ((Player *)arg0)->trajectory * 5;
+    v += Traits_GetConsistency((u8 *)((Player *)arg0)->traits) * 5;
+    v += ((s8)((s8)((Player *)arg0)->clutch-2))*10;
     v += Traits_GetBunt(arg0 + 0x7C) * -20;
     v += Traits_HasOppositeField(arg0 + 0x7C) * -20;
     v += (s8)Traits_HasPullHitter(arg0 + 0x7C) * 20;
@@ -1551,7 +1551,7 @@ s32 Lineup_RateCleanup(u8 *arg0, u32 arg1) {
     v += Traits_HasPopularBatter(arg0 + 0x7C) * 20;
     v += Traits_GetSwing(arg0 + 0x7C) * 30;
     r = (v + 145) * 8000 / 1365;
-    r += (lbl_1_rodata_26058 + arg0[0x62] * 10)[arg1] * 100;
+    r += (lbl_1_rodata_26058 + ((Player *)arg0)->mainPosition * 10)[arg1] * 100;
     i = arg1 - 1;
     if (i > 8) {
         i = 8;
@@ -1566,19 +1566,19 @@ s32 Lineup_RateFifthSpot(u8 *arg0, u32 arg1) {
     s32 v = 0;
     s32 r;
     u32 i;
-    v += (250.0f / 15.0f) * (s32)arg0[0x72];
-    v += (650.0f / 255.0f) * (s32)arg0[0x73];
-    v += (100.0f / 15.0f) * (s32)arg0[0x74];
-    v += arg0[0x71] * 5;
-    v += ((s8)((s8)arg0[0x79]-2))*10;
-    v += Traits_GetBunt(arg0 + 0x7C) * -20;
+    v += (250.0f / 15.0f) * (s32)((Player *)arg0)->contact;
+    v += (650.0f / 255.0f) * (s32)((Player *)arg0)->power;
+    v += (100.0f / 15.0f) * (s32)((Player *)arg0)->runSpeed;
+    v += ((Player *)arg0)->trajectory * 5;
+    v += ((s8)((s8)((Player *)arg0)->clutch-2))*10;
+    v += Traits_GetBunt((u8 *)((Player *)arg0)->traits) * -20;
     v += (s8)Traits_HasPullHitter(arg0 + 0x7C) * 20;
     v += Traits_HasHitForAvg(arg0 + 0x7C) * 10;
     v += Traits_HasPowerHitter(arg0 + 0x7C) * 50;
     v += Traits_HasPinchHitter(arg0 + 0x7C) * -30;
     v += Traits_GetSwing(arg0 + 0x7C) * 30;
     r = (v + 120) * 8000 / 1265;
-    r += (lbl_1_rodata_26058 + arg0[0x62] * 10)[arg1] * 100;
+    r += (lbl_1_rodata_26058 + ((Player *)arg0)->mainPosition * 10)[arg1] * 100;
     i = arg1 - 1;
     if (i > 8) {
         i = 8;
@@ -1593,11 +1593,11 @@ s32 Lineup_RateLowerSpot(u8 *arg0, u32 arg1) {
     s32 v = 0;
     s32 r;
     u32 i;
-    v += 20.0f * (s32)arg0[0x72];
-    v += (550.0f / 255.0f) * (s32)arg0[0x73];
-    v += 10.0f * (s32)arg0[0x74];
-    v += Traits_GetConsistency(arg0 + 0x7C) * 10;
-    v += ((s8)((s8)arg0[0x79]-2))*5;
+    v += 20.0f * (s32)((Player *)arg0)->contact;
+    v += (550.0f / 255.0f) * (s32)((Player *)arg0)->power;
+    v += 10.0f * (s32)((Player *)arg0)->runSpeed;
+    v += Traits_GetConsistency((u8 *)((Player *)arg0)->traits) * 10;
+    v += ((s8)((s8)((Player *)arg0)->clutch-2))*5;
     v += Traits_HasOppositeField(arg0 + 0x7C) * 10;
     v += Traits_HasHitForAvg(arg0 + 0x7C) * 50;
     v += Traits_HasPowerHitter(arg0 + 0x7C) * 50;
@@ -1608,7 +1608,7 @@ s32 Lineup_RateLowerSpot(u8 *arg0, u32 arg1) {
     v += Traits_HasIntimidatingHitter(arg0 + 0x7C) * 50;
     v += Traits_HasPopularBatter(arg0 + 0x7C) * 20;
     r = (v + 50) * 8000 / 1265;
-    r += (lbl_1_rodata_26058 + arg0[0x62] * 10)[arg1] * 100;
+    r += (lbl_1_rodata_26058 + ((Player *)arg0)->mainPosition * 10)[arg1] * 100;
     i = arg1 - 1;
     if (i > 8) {
         i = 8;

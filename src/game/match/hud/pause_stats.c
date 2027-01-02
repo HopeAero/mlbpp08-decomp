@@ -26,6 +26,8 @@
 #include "game/season/player_stat_records.h"
 #include "game/season/season_dates.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
 
 void *PauseStats_Create(void *);
 void PauseStats_Build(void *, void *);
@@ -152,7 +154,7 @@ extern "C" void *PauseStats_Create(void *arg0) {
     s32 pitcher;
     UpdateTask_Create(self);
     self->vt = lbl_1_data_10AF8;
-    self->pitching = gMatch->unk3 ^ gMatch->bottom;
+    self->pitching = gMatch->firstTeamHome ^ gMatch->bottom;
     StepState_Create(self->chooser);
     self->hand = 0;
     self->pageCount = 0;
@@ -220,39 +222,45 @@ extern "C" void *PauseStats_Create(void *arg0) {
 #pragma function_align reset
 
 typedef struct PauseStats {
-    /* 0000 */ u8 pad0[0x3C];
-    /* 003C */ u8 obj3C[0xC];
+    u8 pad0[0x35];
+    /* 035 */ u8 unk35;
+    u8 pad36[0x2];
+    /* 038 */ s32 unk38;
+    /* 003C */ u8 stepState[0xC];
     /* 0048 */ s32 unk48;
-    /* 004C */ u8 pad4C[0x14];
+    /* 04C */ s32 *unk4C;
+    /* 050 */ s32 unk50;
+    /* 054 */ s32 unk54;
+    u8 pad58[0x8];
     /* 0060 */ u8 obj60[0xE0];
     /* 0140 */ void *unk140;
     /* 0144 */ u8 pad144[0xC];
-    /* 0150 */ u8 obj150[0x100];
-    /* 0250 */ void *unk250;
+    /* 0150 */ u8 picture1[0x100];
+    /* 0250 */ void *numberText;
     /* 0254 */ void *unk254;
     /* 0258 */ void *unk258;
     /* 025C */ u8 pad25C[0x4];
     /* 0260 */ u8 obj260[0xE0];
     /* 0340 */ void *unk340;
     /* 0344 */ u8 pad344[0xC];
-    /* 0350 */ u8 obj350[0x100];
+    /* 0350 */ u8 picture2[0x100];
     /* 0450 */ void *unk450;
     /* 0454 */ u8 pad454[0xC];
-    /* 0460 */ u8 obj460[0x120];
-    /* 0580 */ u8 obj580[0x100];
-    /* 0680 */ u8 obj680[0x100];
+    /* 0460 */ u8 picture3[0x120];
+    /* 0580 */ u8 picture4[0x100];
+    /* 0680 */ u8 picture5[0x100];
     /* 0780 */ u8 obj780[0xE0];
-    /* 0860 */ u8 obj860[0x100];
-    /* 0960 */ u8 obj960[0x100];
+    /* 0860 */ u8 picture6[0x100];
+    /* 0960 */ u8 picture7[0x100];
     /* 0A60 */ void *unkA60;
     /* 0A64 */ void *unkA64;
     /* 0A68 */ void *unkA68;
     /* 0A6C */ u8 padA6C[0x4];
-    /* 0A70 */ u8 objA70[0x110];
+    /* 0A70 */ u8 picture8[0x110];
     /* 0B80 */ u8 objB80[0xE0];
     /* 0C60 */ void *unkC60;
     /* 0C64 */ u8 padC64[0xC];
-    /* 0C70 */ u8 objC70[0x100];
+    /* 0C70 */ u8 picture9[0x100];
     /* 0D70 */ f32 unkD70;
     /* 0D74 */ f32 unkD74;
     /* 0D78 */ f32 unkD78;
@@ -277,10 +285,10 @@ extern "C" void *PauseStats_Destroy(void *arg0, s32 arg1) {
             if (obj != 0) obj->vf08(1);
             ((PauseStats *)self)->unk140 = 0;
         }
-        obj = ((DtorBAD98 *)((PauseStats *)self)->unk250);
+        obj = ((DtorBAD98 *)((PauseStats *)self)->numberText);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            ((PauseStats *)self)->unk250 = 0;
+            ((PauseStats *)self)->numberText = 0;
         }
         obj = ((DtorBAD98 *)((PauseStats *)self)->unk254);
         if (obj != 0) {
@@ -329,20 +337,20 @@ extern "C" void *PauseStats_Destroy(void *arg0, s32 arg1) {
             if (obj != 0) obj->vf08(1);
             ((PauseStats *)self)->unkC60 = 0;
         }
-        Picture_Destroy(((PauseStats *)self)->objC70, -1);
+        Picture_Destroy(((PauseStats *)self)->picture9, -1);
         Pane_Destroy(((PauseStats *)self)->objB80, -1);
-        Picture_Destroy(((PauseStats *)self)->objA70, -1);
-        Picture_Destroy(((PauseStats *)self)->obj960, -1);
-        Picture_Destroy(((PauseStats *)self)->obj860, -1);
+        Picture_Destroy(((PauseStats *)self)->picture8, -1);
+        Picture_Destroy(((PauseStats *)self)->picture7, -1);
+        Picture_Destroy(((PauseStats *)self)->picture6, -1);
         Pane_Destroy(((PauseStats *)self)->obj780, -1);
-        Picture_Destroy(((PauseStats *)self)->obj680, -1);
-        Picture_Destroy(((PauseStats *)self)->obj580, -1);
-        Picture_Destroy(((PauseStats *)self)->obj460, -1);
-        Picture_Destroy(((PauseStats *)self)->obj350, -1);
+        Picture_Destroy(((PauseStats *)self)->picture5, -1);
+        Picture_Destroy(((PauseStats *)self)->picture4, -1);
+        Picture_Destroy(((PauseStats *)self)->picture3, -1);
+        Picture_Destroy(((PauseStats *)self)->picture2, -1);
         Pane_Destroy(((PauseStats *)self)->obj260, -1);
-        Picture_Destroy(((PauseStats *)self)->obj150, -1);
+        Picture_Destroy(((PauseStats *)self)->picture1, -1);
         Pane_Destroy(((PauseStats *)self)->obj60, -1);
-        StepState_Destroy(((PauseStats *)self)->obj3C, -1);
+        StepState_Destroy(((PauseStats *)self)->stepState, -1);
         UpdateTask_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
     }
@@ -361,7 +369,7 @@ void PauseStats_Update(u8 *arg0) {
     if (MatchLoad_IsInQuickPlay() != 0) {
         return;
     }
-    switch (fn_1_8B374(((PauseStats *)arg0)->obj3C)) {
+    switch (fn_1_8B374(((PauseStats *)arg0)->stepState)) {
     case 0:
         PauseStats_UpdateHidden(arg0);
         break;
@@ -408,36 +416,36 @@ extern "C" void NumberText_SetSymbol(void *, s32);
 void PauseStats_UpdateHidden(void * self_) {
     u8 * self = (u8 *)self_;
     s32 v;
-    if (gMatch->unk22 == 1 && (*(u8 **)gGameState)[0xE] != 2 && gMatch->cpuSubKind == 0) {
+    if (gMatch->menuTeam == 1 && ((GameState *)*(u8 **)gGameState)->players != 2 && gMatch->cpuSubKind == 0) {
         ((ABD28C *)(((PauseStats *)self)->objB80))->v2(1);
         PauseStats_UpdatePlace(self);
         if (gMatch->unk25 == 1) {
-            if (self[0x35] == 0) {
-                NumberText_SetValue((void *)(*(s32 *)((u8 *)&((PauseStats *)self)->unk250)), (*(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6110))[5] + 1, 1, 0);
-                (((BBD28C *)((PauseStats *)self)->unk254))->v15(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x60F0));
-                FormIcon_SetPicture(((PauseStats *)self)->unk258, *(u8 *)(((u8 *)gMatch) + 0x20000 - 0x60F5));
+            if (((PauseStats *)self)->unk35 == 0) {
+                NumberText_SetValue((void *)((s32)((PauseStats *)self)->numberText), ((MatchTeam *)gMatch->teams[0])->current + 1, 1, 0);
+                (((BBD28C *)((PauseStats *)self)->unk254))->v15(((s32)gMatch->batter.who));
+                FormIcon_SetPicture(((PauseStats *)self)->unk258, gMatch->batter.form);
                 v = 2;
                 if (gMatch->leftBatter == 1) {
                     v = 1;
                 }
                 ((PauseStats *)self)->unk48 = v;
             } else {
-                NumberText_SetSymbol(((PauseStats *)self)->unk250, 10);
-                (((BBD28C *)((PauseStats *)self)->unk254))->v15(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x6060));
-                FormIcon_SetPicture(((PauseStats *)self)->unk258, *(u8 *)(((u8 *)gMatch) + 0x20000 - 0x6065));
+                NumberText_SetSymbol(((PauseStats *)self)->numberText, 10);
+                (((BBD28C *)((PauseStats *)self)->unk254))->v15(((s32)gMatch->fielder[0].who));
+                FormIcon_SetPicture(((PauseStats *)self)->unk258, gMatch->fielder[0].form);
                 v = 2;
-                if ((*(u8 **)gAtBat)[0x375D8] == 1) {
+                if (((AtBatState *)*(u8 **)gAtBat)->view == 1) {
                     v = 1;
                 }
                 ((PauseStats *)self)->unk48 = v;
             }
-            if (self[0x35] == 0) {
+            if (((PauseStats *)self)->unk35 == 0) {
                 PauseStats_RefreshBatter(self);
             } else {
                 PauseStats_RefreshPitcher(self);
             }
             ((ABD28C *)(((PauseStats *)self)->obj260))->v2(1);
-            StepState_Set(((PauseStats *)self)->obj3C, 1);
+            StepState_Set(((PauseStats *)self)->stepState, 1);
         }
     } else {
         ((ABD28C *)(((PauseStats *)self)->objB80))->v2(0);
@@ -476,34 +484,34 @@ extern "C" void PauseStats_UpdateShown(void *arg0) {
             self->oldPageName.show(0);
             self->sliding = 0;
         }
-    } else if (self->pageCount > 1 && Input_IsGroupLeftPressed_7A1F0(0) != 0) {
-        Picture_Load(&self->oldPageName, FILE_env_game_season_info, pageNames_BCCAC[self->page]);
+    } else if (((PauseStats *)self)->unk50 > 1 && Input_IsGroupLeftPressed_7A1F0(0) != 0) {
+        Picture_Load(&self->oldPageName, FILE_env_game_season_info, pageNames_BCCAC[((PauseStats *)self)->unk38]);
         self->oldPageName.show(1);
         Pane_SetX(&self->oldPageName, 33.0f);
-        if (++self->pageIndex >= self->pageCount) {
-            self->pageIndex = 0;
+        if (++((PauseStats *)self)->unk54 >= ((PauseStats *)self)->unk50) {
+            ((PauseStats *)self)->unk54 = 0;
         }
-        self->page = self->pages[self->pageIndex];
-        Picture_Load(&self->pageName, FILE_env_game_season_info, pageNames_BCCAC[self->page]);
+        ((PauseStats *)self)->unk38 = ((PauseStats *)self)->unk4C[((PauseStats *)self)->unk54];
+        Picture_Load(&self->pageName, FILE_env_game_season_info, pageNames_BCCAC[((PauseStats *)self)->unk38]);
         Pane_SetX(&self->pageName, 154.0f);
-        if (self->pitching == 0) {
+        if (((PauseStats *)self)->unk35 == 0) {
             PauseStats_RefreshBatter(self);
         } else {
             PauseStats_RefreshPitcher(self);
         }
         self->slide = 0.0f;
         self->sliding = 1;
-    } else if (self->pageCount > 1 && Input_IsGroupRightPressed_7A150(0) != 0) {
-        Picture_Load(&self->oldPageName, FILE_env_game_season_info, pageNames_BCCAC[self->page]);
+    } else if (((PauseStats *)self)->unk50 > 1 && Input_IsGroupRightPressed_7A150(0) != 0) {
+        Picture_Load(&self->oldPageName, FILE_env_game_season_info, pageNames_BCCAC[((PauseStats *)self)->unk38]);
         self->oldPageName.show(1);
         Pane_SetX(&self->oldPageName, 33.0f);
-        if (--self->pageIndex < 0) {
-            self->pageIndex = self->pageCount - 1;
+        if (--((PauseStats *)self)->unk54 < 0) {
+            ((PauseStats *)self)->unk54 = ((PauseStats *)self)->unk50 - 1;
         }
-        self->page = self->pages[self->pageIndex];
-        Picture_Load(&self->pageName, FILE_env_game_season_info, pageNames_BCCAC[self->page]);
+        ((PauseStats *)self)->unk38 = ((PauseStats *)self)->unk4C[((PauseStats *)self)->unk54];
+        Picture_Load(&self->pageName, FILE_env_game_season_info, pageNames_BCCAC[((PauseStats *)self)->unk38]);
         Pane_SetX(&self->pageName, -88.0f);
-        if (self->pitching == 0) {
+        if (((PauseStats *)self)->unk35 == 0) {
             PauseStats_RefreshBatter(self);
         } else {
             PauseStats_RefreshPitcher(self);
@@ -512,7 +520,7 @@ extern "C" void PauseStats_UpdateShown(void *arg0) {
         self->sliding = 2;
     }
     PauseStats_UpdatePlace(self);
-    if (gMatch->unk22 == 0 || gMatch->unk22 == 2 || (gMatch->unk22 == 1 && gMatch->unk25 == 0)) {
+    if (gMatch->menuTeam == 0 || gMatch->menuTeam == 2 || (gMatch->menuTeam == 1 && gMatch->unk25 == 0)) {
         self->body.show(0);
         StepState_Set(self->chooser, 0);
     }
@@ -737,15 +745,15 @@ s32 pageNames_BCCAC[20] = {
 /* Writes average, at-bats, hits, home runs and runs batted in of the page in sight. */
 extern "C" void PauseStats_RefreshBatter(void *arg0) {
     Panel_BCCAC *self = (Panel_BCCAC *)arg0;
-    u8 *team = *(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6110);
-    u8 player = (team + team[5] * 6)[8];
+    u8 *team = gMatch->teams[0];
+    u8 player = ((MatchTeam *)team)->rows[((MatchTeam *)team)->current].player;
     u32 average = 0;
     u32 second = 0;
     u32 third = 0;
     u32 fourth = 0;
     u32 fifth = 0;
     u16 id;
-    switch (self->page) {
+    switch (((PauseStats *)self)->unk38) {
     case 0:
     case 12:
     case 14:
@@ -758,7 +766,7 @@ extern "C" void PauseStats_RefreshBatter(void *arg0) {
         break;
     case 1:
     case 13:
-        id = *(u16 *)(team + player * 0x2C + 0xF8);
+        id = ((MatchTeam *)team)->players[player].id;
         average = RECORD(Player_GetSeasonAverage)(id);
         second = RECORD(Player_GetSeasonAtBats)(id);
         third = Player_GetSeasonHits((void *)id);
@@ -878,7 +886,7 @@ extern "C" void PauseStats_RefreshPitcher(void *arg0) {
     u16 id;
     s32 runs;
     s32 outs;
-    switch (self->page) {
+    switch (((PauseStats *)self)->unk38) {
     case 6:
     case 16:
         id = **(u16 **)(game - 0x6064);
@@ -1039,30 +1047,30 @@ void PauseStats_UpdatePlace(void * self_) {
     u8 buf[0x10];
     s32 i;
 
-    if (self[0x35] == 0) {
+    if (((PauseStats *)self)->unk35 == 0) {
         if (gMatch->leftBatter == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x40000184);
         else p = Layout_GetPlace(FILE_env_game_season_info, 0x40000174);
     } else {
-        if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x40000194);
+        if (((AtBatState *)*(u8 **)gAtBat)->view == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x40000194);
         else p = Layout_GetPlace(FILE_env_game, 0x40006574);
     }
     Pane_SetPosXY(((PauseStats *)self)->obj60, p[0], p[1]);
-    if (self[0x35] == 0) {
+    if (((PauseStats *)self)->unk35 == 0) {
         if (gMatch->leftBatter == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x4000018C);
         else p = Layout_GetPlace(FILE_env_game_season_info, 0x4000017C);
     } else {
-        if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x40000198);
+        if (((AtBatState *)*(u8 **)gAtBat)->view == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x40000198);
         else p = Layout_GetPlace(FILE_env_game_season_info, 0x40000170);
     }
-    Pane_SetPosXY(((PauseStats *)self)->obj350, p[0], p[1]);
-    if (self[0x35] == 0) {
+    Pane_SetPosXY(((PauseStats *)self)->picture2, p[0], p[1]);
+    if (((PauseStats *)self)->unk35 == 0) {
         if (gMatch->leftBatter == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x40000188);
         else p = Layout_GetPlace(FILE_env_game_season_info, 0x40000178);
     } else {
-        if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x4000019C);
+        if (((AtBatState *)*(u8 **)gAtBat)->view == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x4000019C);
         else p = Layout_GetPlace(FILE_env_game_season_info, 0x4000016C);
     }
-    Pane_SetPosXY(((PauseStats *)self)->obj460, p[0], p[1]);
+    Pane_SetPosXY(((PauseStats *)self)->picture3, p[0], p[1]);
     p = Layout_GetArea(FILE_env_game_season_info, 0x400001A4);
     x = p[0] + Pane_GetWorldX(self + 0x460);
     y = p[1] + Pane_GetWorldY(self + 0x460);
@@ -1072,7 +1080,7 @@ void PauseStats_UpdatePlace(void * self_) {
         Pane_SetTreeRect(((PauseStats *)self)->obj780, Math_SetRect(buf, x, y, x2, y2));
     }
     Pane_SetRectTransformed(self + 0x780, 1);
-    if ((*(u8 **)gAtBat)[0x375D8] == 1) {
+    if (((AtBatState *)*(u8 **)gAtBat)->view == 1) {
         Pane_SetX(((PauseStats *)self)->objB80, ((PauseStats *)self)->unkD78);
         Pane_SetY(self + 0xB80, ((PauseStats *)self)->unkD84);
     } else if (gMatch->leftBatter == 1) {
@@ -1083,7 +1091,7 @@ void PauseStats_UpdatePlace(void * self_) {
         Pane_SetY(self + 0xB80, ((PauseStats *)self)->unkD80);
     }
     for (i = 0; i < 5; i++) {
-        s16 *q = (s16 *)((s32 (*)(void *, s32, s32, s32))PauseStats_GetNumberPlace)(self, self[0x35], i, 0);
+        s16 *q = (s16 *)((s32 (*)(void *, s32, s32, s32))PauseStats_GetNumberPlace)(self, ((PauseStats *)self)->unk35, i, 0);
         {
             u8 *e = self + i * 4;
             Pane_SetPosXY(*(void **)(e + 0x560), q[0], q[1]);
@@ -1151,9 +1159,9 @@ s32 PauseStats_IsAllowed(void) {
             if (((s32 (*)(void))Life_IsPitcher)() != 0 && ((s32 (*)(void *))Season_IsAllStarDay)(((void *(*)(void))Season_GetCalendar)()) != 0) {
                 return 0;
             }
-            if (*(u16 *)(*(u8 **)*(u8 **)lbl_1_bss_12068 + *(u8 *)(((u8 *)gMatch) + 0x20000 - 0x60B0) * 0x2C + 0xF8) != (u16)((s32 (*)(void))Life_GetPlayerId)()
-                && *(u16 *)(*(u8 **)*(u8 **)lbl_1_bss_12068 + *(u8 *)(((u8 *)gMatch) + 0x20000 - 0x6098) * 0x2C + 0xF8) != (u16)((s32 (*)(void))Life_GetPlayerId)()
-                && *(u16 *)(*(u8 **)*(u8 **)lbl_1_bss_12068 + *(u8 *)(((u8 *)gMatch) + 0x20000 - 0x6080) * 0x2C + 0xF8) != (u16)((s32 (*)(void))Life_GetPlayerId)()) {
+            if (*(u16 *)(*(u8 **)*(u8 **)lbl_1_bss_12068 + gMatch->runner[1].player * 0x2C + 0xF8) != (u16)((s32 (*)(void))Life_GetPlayerId)()
+                && *(u16 *)(*(u8 **)*(u8 **)lbl_1_bss_12068 + gMatch->runner[2].player * 0x2C + 0xF8) != (u16)((s32 (*)(void))Life_GetPlayerId)()
+                && *(u16 *)(*(u8 **)*(u8 **)lbl_1_bss_12068 + gMatch->runner[3].player * 0x2C + 0xF8) != (u16)((s32 (*)(void))Life_GetPlayerId)()) {
                 return 1;
             }
         }

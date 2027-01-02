@@ -1044,11 +1044,12 @@ extern "C" void StandingsTable_Build(Obj605F00 *arg0, void *arg1) {
 #pragma cplusplus reset
 
 typedef struct StandingsTable {
-    /* 0000 */ u8 pad0[0x38];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x34];
     /* 0038 */ void *unk38;
 } StandingsTable;
 s32 StandingsTable_GetHeading(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x38);
+    return ((s32)((StandingsTable *)arg0)->unk38);
 }
 
 void fn_1_606084(void) {

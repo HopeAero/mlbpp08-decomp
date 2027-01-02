@@ -1,5 +1,6 @@
 /* LifeGauge and LifeTraitPanel. Code from 0x4DD838 to 0x4DD938 of ovl_main. */
 #include "common.h"
+#include "game/life/life_gauge_data.h"
 #include "engine/file/files.h"
 #include "engine/2d/picture.h"
 #include "engine/system/task.h"
@@ -87,11 +88,11 @@ extern s32 lbl_1_data_14112C[];
 
 /* Fills the bar of energy or fatigue up to a value. */
 void LifeGauge_SetValue(u8 *arg0, s32 arg1) {
-    if (arg1 > *(s32 *)(arg0 + 0xE4)) {
-        arg1 = *(s32 *)(arg0 + 0xE4);
+    if (arg1 > ((LifeGauge *)arg0)->unkE4) {
+        arg1 = ((LifeGauge *)arg0)->unkE4;
     }
-    *(s32 *)(arg0 + 0xE0) = arg1;
-    Pane_SetScaleX(arg0 + 0x1F0, *(f32 *)(arg0 + 0xEC) * ((f32)arg1 / (f32)*(s32 *)(arg0 + 0xE4)));
+    ((LifeGauge *)arg0)->unkE0 = arg1;
+    Pane_SetScaleX(&((LifeGauge *)arg0)->picture1F0, ((LifeGauge *)arg0)->unkEC * ((f32)arg1 / (f32)*(s32 *)&((LifeGauge *)arg0)->unkE4));
 }
 
 #pragma cplusplus on

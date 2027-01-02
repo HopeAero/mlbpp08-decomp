@@ -567,11 +567,14 @@ void Draft_GetUserPicks(u8 *arg0, u16 *arg1, s32 *arg2) {
         }
     }
 }
+typedef struct TalkScreenBase {
+    /* 0000 */ void *vtable;
+} TalkScreenBase;
 #pragma use_lmw_stmw reset
 extern void *lbl_1_data_153C40[];
 void* TalkScreenBase_Create(void* arg0) {
     SeasonScreen_Create(arg0);
-    M2C_FIELD(arg0, void**, 0) = ((u8 *)lbl_1_data_153C40);
+    ((TalkScreenBase *)arg0)->vtable = ((u8 *)lbl_1_data_153C40);
     return arg0;
 }
 

@@ -1,5 +1,7 @@
 /* WarmUpGauge and ButtonBar. Code from 0x5E638 to 0x5EC88 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -12,10 +14,12 @@
 #include "game/roster/pitch_chart.h"
 #include "engine/file/file_data.h"
 
-/* Warm Up Gauge: 0x310 bytes. */
+/* 0x310 bytes */
 typedef struct WarmUpGauge {
-    /* 0000 */ u8 pad0[0xE0];
-    /* 00E0 */ u8 objE0[0x100];
+    /* 000 */ Pane pane;
+    /* 0DC */ u8 padDC[0x4];
+    /* 0E0 */ Picture pictureE0;
+    /* 1D4 */ u8 pad1D4[0xC];
     /* 1E0 */ s32 unk1E0;
     /* 1E4 */ s32 unk1E4;
     /* 1E8 */ s32 unk1E8;
@@ -23,13 +27,13 @@ typedef struct WarmUpGauge {
     /* 1F0 */ s32 unk1F0;
     /* 1F4 */ s32 unk1F4;
     /* 1F8 */ void *surf;
-    /* 01FC */ u8 pad1FC[0x4];
-    /* 0200 */ u8 obj200[0x100];
-    /* 0300 */ s16 unk300;
-    /* 0302 */ u8 unk302;
-    /* 0303 */ u8 pad303[0x1];
-    /* 0304 */ f32 unk304;
-    /* 0308 */ u8 pad308[0x8];
+    /* 1FC */ u8 pad1FC[0x4];
+    /* 200 */ Picture picture200;
+    /* 2F4 */ u8 pad2F4[0xC];
+    /* 300 */ s16 unk300;
+    /* 302 */ u8 unk302;
+    /* 304 */ f32 unk304;
+    /* 308 */ u8 pad308[0x8];
 } WarmUpGauge;
 
 extern void *lbl_1_data_64A0[];
@@ -302,10 +306,10 @@ void *WarmUpGauge_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     Pane_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_64A0);
-    Picture_Create(((WarmUpGauge *)p)->objE0);
+    Picture_Create(&((WarmUpGauge *)p)->pictureE0);
     ((WarmUpGauge *)p)->unk1E0 = 0;
     *(s32 *)((u8 *)&((WarmUpGauge *)p)->surf) = 0;
-    Picture_Create(((WarmUpGauge *)p)->obj200);
+    Picture_Create(&((WarmUpGauge *)p)->picture200);
     ((WarmUpGauge *)p)->unk300 = 0;
     ((WarmUpGauge *)p)->unk302 = 0;
     ((WarmUpGauge *)p)->unk304 = 0.0f;
@@ -329,8 +333,8 @@ extern "C" void *WarmUpGauge_Destroy(void *arg0, s32 arg1) {
             delete obj;
             ((WarmUpGauge *)arg0)->surf = 0;
         }
-        Picture_Destroy(((WarmUpGauge *)arg0)->obj200, -1);
-        Picture_Destroy(((WarmUpGauge *)arg0)->objE0, -1);
+        Picture_Destroy(&((WarmUpGauge *)arg0)->picture200, -1);
+        Picture_Destroy(&((WarmUpGauge *)arg0)->pictureE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -413,20 +417,20 @@ extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
 extern "C" void Surf_SetQuadArea(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 /* Makes the pictures of the gauge of how warm a pitcher is. */
 extern "C" void WarmUpGauge_Build(u8 *arg0) {
-    Screen_AttachNode(((WarmUpGauge *)arg0)->objE0, arg0);
-    Pane_SetRoot(arg0 + 0xE0, 0);
-    Picture_Load(arg0 + 0xE0, FILE_env_common, 0x400E6B40);
+    Screen_AttachNode(&((WarmUpGauge *)arg0)->pictureE0, arg0);
+    Pane_SetRoot(arg0 + OFFSET_OF(WarmUpGauge, pictureE0), 0);
+    Picture_Load(arg0 + OFFSET_OF(WarmUpGauge, pictureE0), FILE_env_common, 0x400E6B40);
     ((WarmUpGauge *)arg0)->unk1E0 = (s32)FileData_LoadTexture(FILE_env_common, 0x400E6C00);
     ((WarmUpGauge *)arg0)->unk1E4 = (s32)FileData_LoadPalette(FILE_env_common, 0x400E7860);
     ((WarmUpGauge *)arg0)->unk1E8 = (s32)FileData_LoadPalette(FILE_env_common, 0x400E7CA0);
     ((WarmUpGauge *)arg0)->unk1EC = (s32)FileData_LoadPalette(FILE_env_common, 0x400E7A80);
     ((WarmUpGauge *)arg0)->unk1F0 = (s32)FileData_LoadPalette(FILE_env_common, 0x400E7EC0);
     ((WarmUpGauge *)arg0)->unk1F4 = (s32)FileData_LoadPalette(FILE_env_common, 0x400E7640);
-    ((WarmUpGauge *)arg0)->surf = Surf_Create(1, arg0 + 0x1E0, 5, arg0 + 0x1E4, 1);
+    ((WarmUpGauge *)arg0)->surf = Surf_Create(1, arg0 + OFFSET_OF(WarmUpGauge, unk1E0), 5, arg0 + OFFSET_OF(WarmUpGauge, unk1E4), 1);
     Surf_SetQuadArea(((WarmUpGauge *)arg0)->surf, 0, 2, 3, 0x18, 0, 0x14, 0x14, 0);
-    Screen_AttachNode(((WarmUpGauge *)arg0)->obj200, arg0 + 0xE0);
-    Pane_SetRoot(arg0 + 0x200, 0);
-    Picture_SetData(arg0 + 0x200, (u8 *)((WarmUpGauge *)arg0)->surf + 0x1C);
+    Screen_AttachNode(&((WarmUpGauge *)arg0)->picture200, arg0 + OFFSET_OF(WarmUpGauge, pictureE0));
+    Pane_SetRoot(arg0 + OFFSET_OF(WarmUpGauge, picture200), 0);
+    Picture_SetData(arg0 + OFFSET_OF(WarmUpGauge, picture200), (u8 *)((WarmUpGauge *)arg0)->surf + 0x1C);
 }
 
 #pragma scheduling on

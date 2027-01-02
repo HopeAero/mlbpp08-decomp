@@ -1,5 +1,10 @@
 /* LifeNews, LifeWildCardBlocks and LifeDivisionWinnerBlocks. Code from 0x475B40 to 0x477F28 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/life/life_division_winner_block_data.h"
+#include "game/life/life_division_winner_blocks_data.h"
+#include "game/life/life_wild_card_block_data.h"
+#include "game/life/life_wild_card_blocks_data.h"
 #include "game/life/types.h"
 #include "engine/memory.h"
 #include "game/life/life_choice_list.h"
@@ -14,21 +19,6 @@
 inline void operator delete(void *p) { Memory_Delete(p); }
 #pragma cplusplus reset
 
-/* Life Division Winner Block: 0x24 bytes. */
-typedef struct LifeDivisionWinnerBlock {
-    /* 00 */ void *vtable;
-    /* 04 */ s32 unk4;
-    /* 08 */ s32 unk8;
-    u8 padC[0x18];
-} LifeDivisionWinnerBlock;
-
-/* Life Wild Card Block: 0x14 bytes. */
-typedef struct LifeWildCardBlock {
-    /* 00 */ void *vtable;
-    /* 04 */ s32 unk4;
-    /* 08 */ s32 unk8;
-    u8 padC[0x8];
-} LifeWildCardBlock;
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 extern const u8 lbl_1_rodata_2B928[];
 #pragma cplusplus on
@@ -741,15 +731,26 @@ void LifeNews_TellDay(void *arg0) {
 #pragma legacy_struct_alignment reset
 #pragma use_lmw_stmw reset
 
+typedef struct LifeRoundNews {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ s32 unkC;
+    /* 10 */ s32 unk10;
+    /* 14 */ s32 unk14;
+    /* 18 */ s32 unk18;
+    /* 1C */ s32 unk1C;
+} LifeRoundNews;
+
 void LifeRoundNews_Init(s32 *arg0) {
-    arg0[0] = 0;
-    arg0[3] = 0xFFFF;
-    arg0[4] = 0xFFFF;
-    arg0[5] = 0xFFFF;
-    arg0[6] = 0xFFFF;
-    arg0[7] = 0xFFFF;
-    arg0[1] = 8;
-    arg0[2] = 8;
+    ((LifeRoundNews *)arg0)->unk0 = 0;
+    ((LifeRoundNews *)arg0)->unkC = 0xFFFF;
+    ((LifeRoundNews *)arg0)->unk10 = 0xFFFF;
+    ((LifeRoundNews *)arg0)->unk14 = 0xFFFF;
+    ((LifeRoundNews *)arg0)->unk18 = 0xFFFF;
+    ((LifeRoundNews *)arg0)->unk1C = 0xFFFF;
+    ((LifeRoundNews *)arg0)->unk4 = 8;
+    ((LifeRoundNews *)arg0)->unk8 = 8;
 }
 
 int LifeDivisionWinnerBlocks_GetCount(int *arg0);
@@ -1138,8 +1139,12 @@ void LifeNews_TellOwnTeam(void) {
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
 
+typedef struct LifeNews {
+    /* 00 */ s32 unk0;
+} LifeNews;
+
 int LifeWildCardBlocks_PushBack(void *arg0, const s32 *arg1) {
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 4 + 0xc) = *arg1;
+    *(s32 *)(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 4 + 0xc) = ((LifeNews *)arg1)->unk0;
     *(s32 *)((char *)arg0 + 4) += 1;
     if (++*(s32 *)((char *)arg0 + 0xc) >= 2) {
         LifeWildCardBlocks_AddBlock(arg0);
@@ -1152,7 +1157,7 @@ int LifeDivisionWinnerBlocks_AddBlock(void *arg0);
 s32 *LifeWildCardBlocks_GetAt(void *arg0, u32 arg1) {
     u32 n = arg1 >> 1;
     u32 off = arg1 & 1;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (void *)&((LifeWildCardBlocks *)arg0)->lifeWildCardBlock;
     u32 i;
     for (i = 0; i < n; i++) {
         node = *(char **)(node + 4);
@@ -1160,7 +1165,7 @@ s32 *LifeWildCardBlocks_GetAt(void *arg0, u32 arg1) {
     return (s32 *)(node + off * 4 + 0xc);
 }
 
-int LifeWildCardBlocks_GetCount(int* arg0) { return arg0[1]; }
+int LifeWildCardBlocks_GetCount(int* arg0) { return (int)((LifeWildCardBlocks *)arg0)->count; }
 
 #pragma cplusplus on
 extern "C" int LifeWildCardBlocks_Clear(void *arg0) {
@@ -1188,8 +1193,8 @@ int LifeWildCardBlocks_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
+    ((LifeWildCardBlocks *)node)->unk8 = *(void **)((char *)arg0 + 0x18);
+    ((LifeWildCardBlocks *)node)->count = (char *)arg0 + 0x10;
     *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
     *(void **)((char *)arg0 + 0x18) = node;
     *(s32 *)((char *)arg0 + 8) += 1;
@@ -1198,9 +1203,9 @@ int LifeWildCardBlocks_AddBlock(void *arg0) {
 }
 
 int LifeDivisionWinnerBlocks_PushBack(void *arg0, const s32 *arg1) {
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 4 + 0xc) = *arg1;
-    *(s32 *)((char *)arg0 + 4) += 1;
-    if (++*(s32 *)((char *)arg0 + 0xc) >= 6) {
+    *(s32 *)(((char *)((LifeDivisionWinnerBlocks *)arg0)->lifeDivisionWinnerBlock.unk8) + ((LifeDivisionWinnerBlocks *)arg0)->unkC * 4 + 0xc) = ((LifeNews *)arg1)->unk0;
+    *(s32 *)&((LifeDivisionWinnerBlocks *)arg0)->count += 1;
+    if (++((LifeDivisionWinnerBlocks *)arg0)->unkC >= 6) {
         LifeDivisionWinnerBlocks_AddBlock(arg0);
     }
     return 1;
@@ -1208,7 +1213,7 @@ int LifeDivisionWinnerBlocks_PushBack(void *arg0, const s32 *arg1) {
 
 void *LifeDivisionWinnerBlocks_GetAt(void *arg0, u32 idx) {
     u32 n = idx / 6;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (void *)&((LifeDivisionWinnerBlocks *)arg0)->lifeDivisionWinnerBlock;
     u32 i;
     idx -= n * 6;
     for (i = 0; i < n; i++) {
@@ -1217,22 +1222,22 @@ void *LifeDivisionWinnerBlocks_GetAt(void *arg0, u32 idx) {
     return node + idx * 4 + 0xc;
 }
 
-int LifeDivisionWinnerBlocks_GetCount(int* arg0) { return arg0[1]; }
+int LifeDivisionWinnerBlocks_GetCount(int* arg0) { return (int)((LifeDivisionWinnerBlocks *)arg0)->count; }
 
 #pragma cplusplus on
 extern "C" int LifeDivisionWinnerBlocks_Clear(void *arg0) {
     VObj46CF4C *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj46CF4C **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((LifeDivisionWinnerBlocks *)arg0)->lifeDivisionWinnerBlock.unk8) + 4) = 0;
+    ((LifeDivisionWinnerBlocks *)arg0)->lifeDivisionWinnerBlock.unk8 = 0;
+    p = ((VObj46CF4C *)((LifeDivisionWinnerBlocks *)arg0)->lifeDivisionWinnerBlock.unk4);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void * *)&((LifeDivisionWinnerBlocks *)arg0)->lifeDivisionWinnerBlock.unk8 = &((LifeDivisionWinnerBlocks *)arg0)->lifeDivisionWinnerBlock;
+    ((LifeDivisionWinnerBlocks *)arg0)->lifeDivisionWinnerBlock.unk4 = &((LifeDivisionWinnerBlocks *)arg0)->lifeDivisionWinnerBlock;
+    ((LifeDivisionWinnerBlocks *)arg0)->count = 0;
+    *(s32 *)&((LifeDivisionWinnerBlocks *)arg0)->unk8 = 1;
+    ((LifeDivisionWinnerBlocks *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1245,12 +1250,12 @@ int LifeDivisionWinnerBlocks_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((LifeDivisionWinnerBlocks *)node)->unk8 = ((void *)((LifeDivisionWinnerBlocks *)arg0)->lifeDivisionWinnerBlock.unk8);
+    ((LifeDivisionWinnerBlocks *)node)->count = &((LifeDivisionWinnerBlocks *)arg0)->lifeDivisionWinnerBlock;
+    *(void **)((char *)*(void **)((char *)arg0 + OFFSET_OF(LifeDivisionWinnerBlocks, lifeDivisionWinnerBlock.unk8)) + 4) = node;
+    *(void * *)&((LifeDivisionWinnerBlocks *)arg0)->lifeDivisionWinnerBlock.unk8 = node;
+    *(s32 *)&((LifeDivisionWinnerBlocks *)arg0)->unk8 += 1;
+    ((LifeDivisionWinnerBlocks *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1262,7 +1267,7 @@ extern void *lbl_1_data_13AE94[];
 void *LifeDivisionWinnerBlock_Create(LifeDivisionWinnerBlock *self) {
     self->vtable = ((u32 *)lbl_1_data_13AE94);
     self->unk8 = (s32)self;
-    self->unk4 = (s32)self;
+    *(s32 *)&self->unk4 = (s32)self;
     return self;
 }
 
@@ -1274,11 +1279,11 @@ struct fn_1_477DF8_cls {
 extern "C" void *LifeDivisionWinnerBlock_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         fn_1_477DF8_cls *p;
-        *(void **)arg0 = ((u32 *)lbl_1_data_13AE94);
-        p = *(fn_1_477DF8_cls **)((char *)arg0 + 4);
+        ((LifeDivisionWinnerBlock *)arg0)->vtable = ((u32 *)lbl_1_data_13AE94);
+        p = ((fn_1_477DF8_cls *)((LifeDivisionWinnerBlock *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(fn_1_477DF8_cls **)((char *)arg0 + 4) = 0;
+            ((LifeDivisionWinnerBlock *)arg0)->unk4 = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1290,7 +1295,7 @@ extern void *lbl_1_data_13AE88[];
 void *LifeWildCardBlock_Create(LifeWildCardBlock *self) {
     self->vtable = ((u32 *)lbl_1_data_13AE88);
     self->unk8 = (s32)self;
-    self->unk4 = (s32)self;
+    *(s32 *)&self->unk4 = (s32)self;
     return self;
 }
 
@@ -1298,11 +1303,11 @@ void *LifeWildCardBlock_Create(LifeWildCardBlock *self) {
 extern "C" void *LifeWildCardBlock_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj46065C *p;
-        *(void **)arg0 = ((u32 *)lbl_1_data_13AE88);
-        p = *(VObj46065C **)((char *)arg0 + 4);
+        ((LifeWildCardBlock *)arg0)->vtable = ((u32 *)lbl_1_data_13AE88);
+        p = ((VObj46065C *)((LifeWildCardBlock *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(VObj46065C **)((char *)arg0 + 4) = 0;
+            ((LifeWildCardBlock *)arg0)->unk4 = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

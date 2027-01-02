@@ -1,5 +1,7 @@
 /* SuccessOrderBoard and NameScreen. Code from 0x2181C0 to 0x2188C0 of ovl_main. */
 #include "common.h"
+#include "game/success/name_screen_data.h"
+#include "game/success/success_order_board_data.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"
@@ -14,13 +16,6 @@
 #include "game/success/success_window.h"
 #include "engine/2d/palette_anim.h"
 #include "game/match/game_root.h"
-
-/* Success Order Board: 0x510 bytes. */
-typedef struct SuccessOrderBoard {
-    u8 pad0[0x35];
-    /* 035 */ s8 unk35;
-    u8 pad36[0x4DA];
-} SuccessOrderBoard;
 
 extern int Input_IsCancelPressed(int);
 typedef void (*VF214AF8)(void *, int);
@@ -223,7 +218,7 @@ extern void fn_1_218354(void *arg0, void *arg1);
 
 /* Notes that the name screen has finished. */
 void NameScreen_Finish(u8 *arg0) {
-    arg0[0x2F04] = 1;
+    ((NameScreen *)arg0)->isDone = 1;
 }
 
 /* Opens the board with the line-up for the match, inside the story. */
@@ -253,9 +248,9 @@ void* SuccessOrderBoard_Get(void) { return gSuccessOrderBoard[0]; }
 void *SuccessOrderBoard_Create(void *arg0, void *arg1) {
     SuccessBlinkWindow_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_5A950);
-    Quad_Create((u8 *)arg0 + 0x140, ((u8 *)lbl_1_data_5A950));
-    *(void **)((u8 *)arg0 + 0xEC) = arg1;
-    *(s16 *)((u8 *)arg0 + 0x504) = 0;
+    Quad_Create(((SuccessOrderBoard *)arg0)->quad, ((u8 *)lbl_1_data_5A950));
+    ((SuccessOrderBoard *)arg0)->window.unkEC = arg1;
+    ((SuccessOrderBoard *)arg0)->unk504 = 0;
     SuccessOrderBoard_Init(arg0);
     ((struct Unk21E318 *)arg0)->vf1C(0);
     return arg0;
@@ -265,7 +260,7 @@ void *SuccessOrderBoard_Create(void *arg0, void *arg1) {
 void *SuccessOrderBoard_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         gSuccessOrderBoard[0] = 0;
-        Quad_Destroy((u8 *)arg0 + 0x140, -1);
+        Quad_Destroy(((SuccessOrderBoard *)arg0)->quad, -1);
         SuccessBlinkWindow_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -289,7 +284,7 @@ extern "C" void SuccessOrderBoard_Update(void *arg0) {
     extern s32 SuccessOrderBoard_UpdateUse(void *);
     extern s32 SuccessOrderBoard_UpdateExit(void *);
     extern int SuccessOrderBoard_Finish(void *);
-    switch (((SuccessOrderBoard *)arg0)->unk35) {
+    switch (*(s8 *)((u8 *)((SuccessOrderBoard *)arg0) + 0x35)) {
     case 0:
         if ((u32)SuccessOrderBoard_LoadFiles(arg0) == 1) ((V1FA7A0 *)arg0)->vf1C(1);
         break;
@@ -406,31 +401,31 @@ s32 SuccessOrderBoard_ReadButtons(void *arg0) {
         return -1;
     }
     if (Input_IsHeld(0, 0) != 0) {
-        if (*(s16 *)(self + 0x504) < 0) {
+        if (((SuccessOrderBoard *)self)->unk504 < 0) {
             moved = 1;
-            *(s16 *)(self + 0x504) += 8;
-            if (*(s16 *)(self + 0x504) > 0) {
-                *(s16 *)(self + 0x504) = 0;
+            ((SuccessOrderBoard *)self)->unk504 += 8;
+            if (((SuccessOrderBoard *)self)->unk504 > 0) {
+                ((SuccessOrderBoard *)self)->unk504 = 0;
             }
         }
     } else if (Input_IsHeld(0, 1) != 0) {
-        s8 count = *(s8 *)(self + 0x502);
+        s8 count = ((SuccessOrderBoard *)self)->unk502;
         if (count >= 9) {
             s32 hidden = (count - 8) * 29;
             moved = 1;
-            *(s16 *)(self + 0x504) -= 8;
-            if (*(s16 *)(self + 0x504) < -hidden) {
-                *(s16 *)(self + 0x504) = -hidden;
+            ((SuccessOrderBoard *)self)->unk504 -= 8;
+            if (((SuccessOrderBoard *)self)->unk504 < -hidden) {
+                ((SuccessOrderBoard *)self)->unk504 = -hidden;
             }
-            if (*(s16 *)(self + 0x504) < -667) {
-                *(s16 *)(self + 0x504) = -667;
+            if (((SuccessOrderBoard *)self)->unk504 < -667) {
+                ((SuccessOrderBoard *)self)->unk504 = -667;
             }
         }
     }
     if (moved != 0) {
-        Pane_SetPosXY(*(void **)(self + 0xF4), 0.0f, (f32)*(s16 *)(self + 0x504));
-        if (*(void **)(self + 0x134) != 0) {
-            ScrollBar_SetPosition(*(void **)(self + 0x134), 7 - *(s16 *)(self + 0x504) / 29, 1);
+        Pane_SetPosXY(((SuccessOrderBoard *)self)->unkF4, 0.0f, (f32)*(s16 *)&((SuccessOrderBoard *)self)->unk504);
+        if (((SuccessOrderBoard *)self)->unk134 != 0) {
+            ScrollBar_SetPosition(((SuccessOrderBoard *)self)->unk134, 7 - ((SuccessOrderBoard *)self)->unk504 / 29, 1);
         }
     }
     return 0;

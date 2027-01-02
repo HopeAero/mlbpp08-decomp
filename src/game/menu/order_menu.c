@@ -1,5 +1,11 @@
 /* OrderMenu and OrderMenuTab. Code from 0xF4540 to 0xF672C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/menu/lineup_menu_data.h"
+#include "game/menu/row_node_list_data.h"
+#include "game/ui/screen_types.h"
+#include "game/ui/slide_data.h"
 #include "engine/file/files.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
@@ -28,36 +34,32 @@
 #include "game/edit/looks_editor.h"
 #include "game/edit/pitch_name_keyboard.h"
 
-/* Order Menu: 0x4040 bytes. */
+/* 0x4040 bytes */
 typedef struct OrderMenu {
-    /* 0000 */ u8 unk0;
-    /* 0001 */ u8 unk1;
-    /* 0002 */ u8 unk2;
-    /* 0003 */ u8 pad3[0x2B3D];
+    /* 0000 */ LineupMenu menu;
+    /* 2B34 */ u8 pad2B34[0xC];
     /* 2B40 */ u8 obj2B40[0xB60];
     /* 36A0 */ u8 obj36A0[0x300];
     /* 39A0 */ u8 obj39A0[0x300];
-    /* 3CA0 */ s32 unk3CA0;
-    /* 3CA4 */ s32 unk3CA4;
-    /* 3CA8 */ s32 unk3CA8;
-    /* 3CAC */ s32 unk3CAC;
-    /* 3CB0 */ s32 unk3CB0;
-    /* 3CB4 */ s32 unk3CB4;
+    /* 3CA0 */ void *unk3CA0[2];
+    /* 3CA8 */ void *unk3CA8[2];
+    /* 3CB0 */ void *unk3CB0[2];
     /* 3CB8 */ u8 pad3CB8[0x8];
     /* 3CC0 */ u8 obj3CC0[0x200];
     /* 3EC0 */ void *unk3EC0;
     /* 3EC4 */ void *unk3EC4;
-    /* 3EC8 */ u8 obj3EC8[0x1C];
-    /* 3EE4 */ u8 obj3EE4[0x1C];
-    /* 3F00 */ u8 obj3F00[0x1C];
-    /* 3F1C */ u8 obj3F1C[0x1C];
+    /* 3EC8 */ RowNodeList rowNodes3EC8;
+    /* 3EE4 */ RowNodeList rowNodes3EE4;
+    /* 3F00 */ RowNodeList rowNodes3F00;
+    /* 3F1C */ RowNodeList rowNodes3F1C;
     /* 3F38 */ s32 unk3F38;
-    /* 3F3C */ u8 obj3F3C[0x74];
-    /* 3FB0 */ u8 obj3FB0[0x80];
-    /* 4030 */ u8 obj4030[0x4];
+    /* 3F3C */ ListCursor cursor;
+    /* 3FA8 */ u8 pad3FA8[0x8];
+    /* 3FB0 */ Slide slide;
+    /* 4030 */ u8 orderMenu[4];
     /* 4034 */ s32 unk4034;
     /* 4038 */ u8 unk4038;
-    u8 pad4039[0x7];
+    /* 4039 */ u8 pad4039[0x7];
 } OrderMenu;
 
 extern const s32 lbl_1_rodata_EBB0[];
@@ -196,43 +198,49 @@ void *OrderMenu_Create(void *arg0) {
     __construct_array(((OrderMenu *)arg0)->obj36A0, Picture_Create, Picture_Destroy, 0x100, 3);
     __construct_array(((OrderMenu *)arg0)->obj39A0, Picture_Create, Picture_Destroy, 0x100, 3);
     __construct_array(((OrderMenu *)arg0)->obj3CC0, Picture_Create, Picture_Destroy, 0x100, 2);
-    RowNodeList_Create(((OrderMenu *)arg0)->obj3EC8);
-    RowNodeList_Create(((OrderMenu *)arg0)->obj3EE4);
-    RowNodeList_Create(((OrderMenu *)arg0)->obj3F00);
-    RowNodeList_Create(((OrderMenu *)arg0)->obj3F1C);
-    ListCursor_Create(((OrderMenu *)arg0)->obj3F3C);
-    Slide_Create(((OrderMenu *)arg0)->obj3FB0);
-    OrderMenu_InitFlags(((OrderMenu *)arg0)->obj4030);
+    RowNodeList_Create(&((OrderMenu *)arg0)->rowNodes3EC8);
+    RowNodeList_Create(&((OrderMenu *)arg0)->rowNodes3EE4);
+    RowNodeList_Create(&((OrderMenu *)arg0)->rowNodes3F00);
+    RowNodeList_Create(&((OrderMenu *)arg0)->rowNodes3F1C);
+    ListCursor_Create(&((OrderMenu *)arg0)->cursor);
+    Slide_Create(&((OrderMenu *)arg0)->slide);
+    OrderMenu_InitFlags(((OrderMenu *)arg0)->orderMenu);
     ((OrderMenu *)arg0)->unk4034 = 0;
     *(s32 *)((u8 *)&((OrderMenu *)arg0)->unk3EC4) = 0;
     *(s32 *)((u8 *)&((OrderMenu *)arg0)->unk3EC0) = 0;
     ((OrderMenu *)arg0)->unk3F38 = 0;
-    ((OrderMenu *)arg0)->unk3CA0 = 0;
-    ((OrderMenu *)arg0)->unk3CA4 = 0;
-    ((OrderMenu *)arg0)->unk3CA8 = 0;
-    ((OrderMenu *)arg0)->unk3CAC = 0;
-    ((OrderMenu *)arg0)->unk3CB0 = 0;
-    ((OrderMenu *)arg0)->unk3CB4 = 0;
+    ((OrderMenu *)arg0)->unk3CA0[0] = 0;
+    ((OrderMenu *)arg0)->unk3CA0[1] = 0;
+    ((OrderMenu *)arg0)->unk3CA8[0] = 0;
+    ((OrderMenu *)arg0)->unk3CA8[1] = 0;
+    ((OrderMenu *)arg0)->unk3CB0[0] = 0;
+    ((OrderMenu *)arg0)->unk3CB0[1] = 0;
     *((u8 *)&((OrderMenu *)arg0)->unk4038) = (*(u32 *)Match_GetRules() >> 5) & 1;
     return arg0;
 }
 
+/* 0x5AC bytes */
 typedef struct OrderMenuTab {
-    /* 0000 */ u8 pad0[0xE0];
-    /* 00E0 */ u8 objE0[0xE0];
-    /* 01C0 */ u8 obj1C0[0xE0];
-    /* 02A0 */ u8 obj2A0[0x100];
-    /* 03A0 */ u8 obj3A0[0x200];
-    /* 05A0 */ s32 unk5A0;
-    /* 05A4 */ s32 unk5A4;
-    /* 05A8 */ s32 unk5A8;
+    /* 000 */ Pane pane;
+    /* 0DC */ u8 padDC[0x4];
+    /* 0E0 */ Pane paneE0;
+    /* 1BC */ u8 pad1BC[0x4];
+    /* 1C0 */ Pane pane1C0;
+    /* 29C */ u8 pad29C[0x4];
+    /* 2A0 */ Picture picture;
+    /* 394 */ u8 pad394[0xC];
+    /* 3A0 */ u8 obj3A0[0x200];
+    /* 5A0 */ s32 unk5A0;
+    /* 5A4 */ s32 unk5A4;
+    /* 5A8 */ s32 unk5A8;
 } OrderMenuTab;
+
 /* Initializes one majors or minors tab panel on the lineup overview screen. */
 void *OrderMenuTab_Create(void *arg0) {
     Pane_Create(arg0);
-    Pane_Create(((OrderMenuTab *)arg0)->objE0);
-    Pane_Create(((OrderMenuTab *)arg0)->obj1C0);
-    Picture_Create(((OrderMenuTab *)arg0)->obj2A0);
+    Pane_Create(&((OrderMenuTab *)arg0)->paneE0);
+    Pane_Create(&((OrderMenuTab *)arg0)->pane1C0);
+    Picture_Create(&((OrderMenuTab *)arg0)->picture);
     __construct_array(((OrderMenuTab *)arg0)->obj3A0, Picture_Create, Picture_Destroy, 0x100, 2);
     ((OrderMenuTab *)arg0)->unk5A4 = 0;
     ((OrderMenuTab *)arg0)->unk5A8 = 0;
@@ -242,18 +250,18 @@ void *OrderMenuTab_Create(void *arg0) {
 
 /* Enables the minors tab and unlocks the fielder and pitcher buttons by default. */
 void OrderMenu_InitFlags(u8 *arg0) {
-    ((OrderMenu *)arg0)->unk0 = 1;
-    ((OrderMenu *)arg0)->unk1 = 0;
-    ((OrderMenu *)arg0)->unk2 = 0;
+    *(u8 *)((u8 *)((OrderMenu *)arg0) + 0x0) = 1;
+    *(u8 *)((u8 *)((OrderMenu *)arg0) + 0x1) = 0;
+    *(u8 *)((u8 *)((OrderMenu *)arg0) + 0x2) = 0;
 }
 
 /* Destroys one majors or minors tab panel on the lineup overview screen. */
 void *OrderMenuTab_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         __destroy_arr(((OrderMenuTab *)arg0)->obj3A0, Picture_Destroy, 0x100, 2);
-        Picture_Destroy(((OrderMenuTab *)arg0)->obj2A0, -1);
-        Pane_Destroy(((OrderMenuTab *)arg0)->obj1C0, -1);
-        Pane_Destroy(((OrderMenuTab *)arg0)->objE0, -1);
+        Picture_Destroy(&((OrderMenuTab *)arg0)->picture, -1);
+        Pane_Destroy(&((OrderMenuTab *)arg0)->pane1C0, -1);
+        Pane_Destroy(&((OrderMenuTab *)arg0)->paneE0, -1);
         Pane_Destroy(arg0, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -265,12 +273,12 @@ void *OrderMenuTab_Destroy(void *arg0, s32 arg1) {
 /* Destroys the team lineup overview screen. */
 void *OrderMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Slide_Destroy(((OrderMenu *)arg0)->obj3FB0, -1);
-        ListCursor_Destroy(((OrderMenu *)arg0)->obj3F3C, -1);
-        RowNodeList_Destroy(((OrderMenu *)arg0)->obj3F1C, -1);
-        RowNodeList_Destroy(((OrderMenu *)arg0)->obj3F00, -1);
-        RowNodeList_Destroy(((OrderMenu *)arg0)->obj3EE4, -1);
-        RowNodeList_Destroy(((OrderMenu *)arg0)->obj3EC8, -1);
+        Slide_Destroy(&((OrderMenu *)arg0)->slide, -1);
+        ListCursor_Destroy(&((OrderMenu *)arg0)->cursor, -1);
+        RowNodeList_Destroy(&((OrderMenu *)arg0)->rowNodes3F1C, -1);
+        RowNodeList_Destroy(&((OrderMenu *)arg0)->rowNodes3F00, -1);
+        RowNodeList_Destroy(&((OrderMenu *)arg0)->rowNodes3EE4, -1);
+        RowNodeList_Destroy(&((OrderMenu *)arg0)->rowNodes3EC8, -1);
         __destroy_arr(((OrderMenu *)arg0)->obj3CC0, Picture_Destroy, 0x100, 2);
         __destroy_arr(((OrderMenu *)arg0)->obj39A0, Picture_Destroy, 0x100, 3);
         __destroy_arr(((OrderMenu *)arg0)->obj36A0, Picture_Destroy, 0x100, 3);
@@ -300,13 +308,13 @@ void OrderMenu_SetMinorsTabVisible(u8 *arg0, u8 arg1) { *arg0 = arg1; }
 #pragma dont_inline on
 /* Gets the tab and lock flag block of the lineup overview screen. */
 void *OrderMenu_GetFlags(void *arg0) {
-    return ((OrderMenu *)arg0)->obj4030;
+    return ((OrderMenu *)arg0)->orderMenu;
 }
 #pragma dont_inline reset
 
 void OrderMenu_SetFielderLocked(void *, s32);
 /* Sets whether the Fielder editing button appears locked on the lineup overview screen. */
-void OrderMenu_SetFielderLocked(void *arg0, s32 arg1) { ((OrderMenu *)arg0)->unk1 = arg1; }
+void OrderMenu_SetFielderLocked(void *arg0, s32 arg1) { *(u8 *)((u8 *)((OrderMenu *)arg0) + 0x1) = arg1; }
 
 /* Sets whether the Pitcher editing button appears locked on the lineup overview screen. */
 void OrderMenu_SetPitcherLocked(u8* arg0, u8 arg1) {
@@ -319,16 +327,16 @@ extern "C" void OrderMenu_Release(u8 *arg0) {
     FnF324CDel *p;
     s32 i;
     for (i = 0; i < 2; i++) {
-        p = *(FnF324CDel **)(arg0 + i * 4 + 0x3CA0);
-        if (p != 0) { delete p; *(FnF324CDel **)(arg0 + i * 4 + 0x3CA0) = 0; }
+        p = ((FnF324CDel *)((OrderMenu *)arg0)->unk3CA0[i]);
+        if (p != 0) { delete p; ((OrderMenu *)arg0)->unk3CA0[i] = 0; }
     }
     for (i = 0; i < 2; i++) {
-        p = *(FnF324CDel **)(arg0 + i * 4 + 0x3CA8);
-        if (p != 0) { delete p; *(FnF324CDel **)(arg0 + i * 4 + 0x3CA8) = 0; }
+        p = ((FnF324CDel *)((OrderMenu *)arg0)->unk3CA8[i]);
+        if (p != 0) { delete p; ((OrderMenu *)arg0)->unk3CA8[i] = 0; }
     }
     for (i = 0; i < 2; i++) {
-        p = *(FnF324CDel **)(arg0 + i * 4 + 0x3CB0);
-        if (p != 0) { delete p; *(FnF324CDel **)(arg0 + i * 4 + 0x3CB0) = 0; }
+        p = ((FnF324CDel *)((OrderMenu *)arg0)->unk3CB0[i]);
+        if (p != 0) { delete p; ((OrderMenu *)arg0)->unk3CB0[i] = 0; }
     }
     p = ((FnF324CDel *)((OrderMenu *)arg0)->unk3EC4);
     if (p != 0) { delete p; *(FnF324CDel **)((u8 *)&((OrderMenu *)arg0)->unk3EC4) = 0; }
@@ -462,19 +470,19 @@ extern "C" void OrderMenu_Update(u8 *self) {
     }
     pad = Input_GetSidePort(scene->activeTeam());
     if (Input_IsAcceptPressed(pad) != 0) {
-        if (scene->choose(ListCursor_GetIndex(((OrderMenu *)self)->obj3F3C)) != 0) {
+        if (scene->choose(ListCursor_GetIndex(&((OrderMenu *)self)->cursor)) != 0) {
             Screen_SetState(self, 7);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
         }
     } else if (Input_IsCancelPressed(pad) != 0) {
-        if (ListCursor_GetIndex(((OrderMenu *)self)->obj3F3C) == 0) {
+        if (ListCursor_GetIndex(&((OrderMenu *)self)->cursor) == 0) {
             if (scene->goBack() != 0) {
                 Screen_SetState(self, 7);
             }
         } else {
-            ListCursor_SetIndex(self + 0x3f3c, 0);
+            ListCursor_SetIndex(self + OFFSET_OF(OrderMenu, cursor), 0);
             scene->refresh();
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
@@ -496,13 +504,13 @@ extern "C" void OrderMenu_Update(u8 *self) {
         }
     } else if (Input_IsLeftPressed(pad) != 0) {
         if (scene->isBusy() == 0) {
-            ListCursor_MoveLeft(((OrderMenu *)self)->obj3F3C);
+            ListCursor_MoveLeft(&((OrderMenu *)self)->cursor);
             scene->refresh();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(pad) != 0) {
         if (scene->isBusy() == 0) {
-            ListCursor_MoveRight(((OrderMenu *)self)->obj3F3C);
+            ListCursor_MoveRight(&((OrderMenu *)self)->cursor);
             scene->refresh();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
@@ -690,9 +698,9 @@ extern "C" void OrderMenu_BuildParts(void *arg0) {
         ((void( *)(void *, s32))Picture_SetData)(&me->team[m].title, (s32)SurfBuilder_Build(me->layout[m], 1));
         const s32 &off = m * 0x5b0;
         for (s32 j = 0; j < 2; j++) {
-            ((void( *)(void *, void *))Screen_AttachNode)(self + off + 0x2ee0 + 0x100 * j, self + (off + 0x2b40));
-            Pane_SetRoot(self + off + 0x2ee0 + 0x100 * j, 0);
-            ((void( *)(void *, s32))Picture_SetData)(self + off + 0x2ee0 + 0x100 * j, h[j]);
+            ((void( *)(void *, void *))Screen_AttachNode)(self + off + OFFSET_OF(OrderMenu, obj2B40[928]) + 0x100 * j, self + (off + 0x2b40));
+            Pane_SetRoot(self + off + OFFSET_OF(OrderMenu, obj2B40[928]) + 0x100 * j, 0);
+            ((void( *)(void *, s32))Picture_SetData)(self + off + OFFSET_OF(OrderMenu, obj2B40[928]) + 0x100 * j, h[j]);
         }
         ((void( *)(void *, void *))Screen_AttachNode)(me->team[m].clip, me->team[m].back);
         Pane_SetRoot(me->team[m].clip, 0);
@@ -822,7 +830,7 @@ const f32 kOrderPointW = 1.0f;
 
 /* Checks whether the Fielder editing button is shown with a lock overlay. */
 u8 OrderMenu_IsFielderLocked(u8 *arg0) {
-    return ((OrderMenu *)arg0)->unk1;
+    return *(u8 *)((u8 *)((OrderMenu *)arg0) + 0x1);
 }
 
 /* Checks whether the Pitcher editing button is shown with a lock overlay. */
@@ -977,8 +985,8 @@ extern "C" void OrderMenu_DrawCursor(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     s32 idx;
     ((UnkF60B8Sub *)((OrderMenu *)arg0)->unk3EC0)->vf10(1);
-    idx = ListCursor_GetIndex(((OrderMenu *)arg0)->obj3F3C);
-    Pane_GetWorldPos(pos, (u8 *)arg0 + (idx << 8) + 0x36A0);
+    idx = ListCursor_GetIndex(&((OrderMenu *)arg0)->cursor);
+    Pane_GetWorldPos(pos, &((OrderMenu *)arg0)->obj36A0[(idx << 8)]);
     Pane_SetPosXY(((OrderMenu *)arg0)->unk3EC0, pos[0], pos[1]);
 }
 

@@ -1,5 +1,6 @@
 /* MiiTeams. Code from 0x159878 to 0x162D90 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
@@ -258,7 +259,10 @@ typedef struct MiiTeams {
     /* 00D4 */ s32 unkD4;
     /* 00D8 */ s32 unkD8;
     /* 00DC */ u16 unkDC;
-    /* 00DE */ u8 padDE[0x96];
+    /* 00DE */ u8 padDE[0x92];
+    /* 0170 */ u8 unk170;
+    /* 0171 */ u8 unk171;
+    /* 0172 */ u8 pad172[0x2];
     /* 0174 */ void *unk174;
     /* 0178 */ void *unk178;
     /* 017C */ void *unk17C;
@@ -269,7 +273,8 @@ typedef struct MiiTeams {
     /* 0188 */ s32 unk188;
     /* 018C */ u16 unk18C;
     /* 018E */ u16 unk18E;
-    /* 0190 */ u8 pad190[0x8];
+    /* 0190 */ u8 pad190[0x4];
+    /* 0194 */ s32 unk194[1];
     /* 0198 */ s32 unk198;
     /* 019C */ s32 unk19C;
     /* 01A0 */ s32 unk1A0;
@@ -284,29 +289,29 @@ s32 MiiTeams_Open(u8 *arg0) {
     ((MiiTeams *)arg0)->unkD4 = 0;
     ((MiiTeams *)arg0)->unkD8 = 0;
     ((MiiTeams *)arg0)->unkDC = 0;
-    arg0[0x171] = 0;
+    ((MiiTeams *)arg0)->unk171 = 0;
     for (i = 0; i < fn_1_DBBC0(h); i++) {
         if (Mii_IsInConsole(h, (void *)i) != 0) {
-            arg0[0x171] = 1;
+            ((MiiTeams *)arg0)->unk171 = 1;
             break;
         }
     }
     ((MiiTeams *)arg0)->unk198 = 1;
     ((MiiTeams *)arg0)->unk19C = 0;
-    arg0[0x170] = 1;
+    ((MiiTeams *)arg0)->unk170 = 1;
     return 1;
 }
 
 /* Whether the builder of teams of Miis is in use. */
 s32 MiiTeams_IsOpen(u8 *arg0) {
-    return arg0[0x170];
+    return ((MiiTeams *)arg0)->unk170;
 }
 
 /* Stops using the builder of teams of Miis. */
 void MiiTeams_Close(u8 *arg0) {
     ((MiiTeams *)arg0)->unk198 = 0;
     ((MiiTeams *)arg0)->unk19C = 0;
-    arg0[0x170] = 0;
+    ((MiiTeams *)arg0)->unk170 = 0;
 }
 
 /* Gets one of the two default Miis of the library. */
@@ -418,13 +423,13 @@ void MiiTeams_PickSource(Pick159A80 *p, s32 side, s32 kind) {
 /* Forgets where the Miis of one team were going to come from. */
 void MiiTeams_ResetSide(u8 *arg0, int arg1) {
     u8 *p = arg0 + arg1 * 0x9C;
-    *(int *)(p + 0x38) = 0;
-    *(int *)(p + 0x3C) = 0;
+    *(int *)&((MiiTeams *)p)->unk38 = 0;
+    *(int *)&((MiiTeams *)p)->unk3C = 0;
 }
 
 /* Tells how the search of Miis for one team is going. */
 int MiiTeams_GetSideState(u8 *arg0, int arg1) {
-    return *(int *)(arg0 + arg1 * 0x9C + 0x38);
+    return *(int *)((u8 *)&((MiiTeams *)arg0)->unk38 + arg1 * 0x9C);
 }
 
 /* Starts filling the teams that have a source of Miis chosen. */
@@ -633,9 +638,9 @@ extern s32 fn_1_DBB80(void *);
 void MiiTeams_WaitLibrary(u8 *arg0) {
     s32 i;
     if (fn_1_DBB80(Mii_GetManager())) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i += 1) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     }
 }
@@ -869,9 +874,9 @@ extern void MiiTeams_ShuffleConsoleMiis(u8 *, void *, void *, u16);
 void MiiTeams_MakeConsoleLists(u8 *arg0) {
     s32 i;
     if (((MiiTeams *)arg0)->unk3C != 1 && ((MiiTeams *)arg0)->unkD8 != 1) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) = 0x10;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) = 0x10;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     } else {
         s32 n;
@@ -881,9 +886,9 @@ void MiiTeams_MakeConsoleLists(u8 *arg0) {
         ((MiiTeams *)arg0)->unk174 = Heap_Alloc(gMem2Heap, size, 0);
         ((MiiTeams *)arg0)->unk178 = Heap_Alloc(gMem2Heap, size, 0);
         MiiTeams_ShuffleConsoleMiis(arg0, ((MiiTeams *)arg0)->unk174, ((MiiTeams *)arg0)->unk178, n);
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     }
 }
@@ -907,25 +912,25 @@ void MiiTeams_TakeFavorite(u8 *arg0) {
     u16 next;
     if ((((MiiTeams *)arg0)->unk3C != 1 || ((MiiTeams *)arg0)->unk40 >= 12) &&
         (((MiiTeams *)arg0)->unkD8 != 1 || ((MiiTeams *)arg0)->unkDC >= 12)) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
         return;
     }
     id = (((u16 *)((MiiTeams *)arg0)->unk174))[((MiiTeams *)arg0)->unk180];
     if (id == 0xFFFF) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
         return;
     }
@@ -954,9 +959,9 @@ void MiiTeams_TakeFavorite(u8 *arg0) {
     }
     ((MiiTeams *)arg0)->unk18E = id;
     if (Mii_TakeFromConsole(Mii_GetManager(), (void *)id, ((MiiTeams *)arg0)->unk18C)) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     }
 }
@@ -996,25 +1001,25 @@ void MiiTeams_TakeOther(u8 *arg0) {
     u16 next;
     if ((((MiiTeams *)arg0)->unk3C != 1 || ((MiiTeams *)arg0)->unk40 >= 12) &&
         (((MiiTeams *)arg0)->unkD8 != 1 || ((MiiTeams *)arg0)->unkDC >= 12)) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
         return;
     }
     id = (((u16 *)((MiiTeams *)arg0)->unk178))[((MiiTeams *)arg0)->unk180];
     if (id == 0xFFFF) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
         return;
     }
@@ -1043,9 +1048,9 @@ void MiiTeams_TakeOther(u8 *arg0) {
     }
     ((MiiTeams *)arg0)->unk18E = id;
     if (Mii_TakeFromConsole(Mii_GetManager(), (void *)id, ((MiiTeams *)arg0)->unk18C)) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     }
 }
@@ -1072,16 +1077,16 @@ void MiiTeams_WaitOther(Fn15C04CS *arg0) {
 void MiiTeams_BeginSharing(u8 *arg0) {
     s32 i;
     if (((MiiTeams *)arg0)->unk3C != 1 || ((MiiTeams *)arg0)->unkD8 != 1) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) = 0xF;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) = 0xF;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     } else {
         ((MiiTeams *)arg0)->unk182 = ((MiiTeams *)arg0)->unk40;
         ((MiiTeams *)arg0)->unk184 = ((MiiTeams *)arg0)->unkDC;
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     }
 }
@@ -1102,24 +1107,24 @@ void MiiTeams_FillFirstFromSecond(u8 *arg0) {
     s32 i;
     u16 id;
     if (p->side[0].count >= 12) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
         return;
     }
     if (((MiiTeams *)arg0)->unk180 >= ((MiiTeams *)arg0)->unk184) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
         return;
     }
@@ -1136,9 +1141,9 @@ void MiiTeams_FillFirstFromSecond(u8 *arg0) {
     }
     p->item = id;
     if (Mii_TakeFromConsole(Mii_GetManager(), (void *)id, p->slot)) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     }
 }
@@ -1177,24 +1182,24 @@ void MiiTeams_FillSecondFromFirst(u8 *arg0) {
     s32 i;
     u16 id;
     if (p->side[1].count >= 12) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
         return;
     }
     if (((MiiTeams *)arg0)->unk180 >= ((MiiTeams *)arg0)->unk182) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
         return;
     }
@@ -1211,9 +1216,9 @@ void MiiTeams_FillSecondFromFirst(u8 *arg0) {
     }
     p->item = id;
     if (Mii_TakeFromConsole(Mii_GetManager(), (void *)id, p->slot)) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     }
 }
@@ -1247,9 +1252,9 @@ void MiiTeams_FreeConsoleLists(u8 *arg0) {
         Memory_Free(((MiiTeams *)arg0)->unk178);
         ((MiiTeams *)arg0)->unk178 = 0;
     }
-    *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+    *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
     for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i += 1) {
-        *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+        ((MiiTeams *)arg0)->unk194[i] = 0;
     }
 }
 
@@ -1266,15 +1271,15 @@ void MiiTeams_BeginRemotes(Fn15B400S *p) {
 void MiiTeams_BeginFirstFromRemote1(u8 *arg0) {
     s32 i;
     if (((MiiTeams *)arg0)->unk3C != 2) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) = 0x14;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) = 0x14;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     } else {
         *(s16 *)((u8 *)&((MiiTeams *)arg0)->unk180) = 0;
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     }
 }
@@ -1286,13 +1291,13 @@ void MiiTeams_FillFirstFromRemote1(u8 *arg0) {
     u16 id;
     void *bank;
     if (((MiiTeams *)arg0)->unk40 >= 12) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
         return;
     }
@@ -1313,9 +1318,9 @@ void MiiTeams_FillFirstFromRemote1(u8 *arg0) {
             ((MiiTeams *)arg0)->unk18E = id;
             if (Mii_TakeFromRemote(bank, 0, id, ((MiiTeams *)arg0)->unk18C)) {
                 ((MiiTeams *)arg0)->unk180 += 1;
-                *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+                *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
                 for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-                    *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+                    ((MiiTeams *)arg0)->unk194[i] = 0;
                 }
                 return;
             }
@@ -1323,13 +1328,13 @@ void MiiTeams_FillFirstFromRemote1(u8 *arg0) {
         ((MiiTeams *)arg0)->unk180 += 1;
     }
     if (((MiiTeams *)arg0)->unk180 >= fn_1_DBDCC(bank)) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     }
 }
@@ -1356,15 +1361,15 @@ void MiiTeams_WaitFirstFromRemote1(Fn15C04CS *arg0) {
 void MiiTeams_BeginSecondFromRemote1(u8 *arg0) {
     s32 i;
     if (((MiiTeams *)arg0)->unkD8 != 2) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) = 0x17;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) = 0x17;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     } else {
         *(s16 *)((u8 *)&((MiiTeams *)arg0)->unk180) = 0;
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     }
 }
@@ -1375,13 +1380,13 @@ void MiiTeams_FillSecondFromRemote1(u8 *arg0) {
     u16 id;
     void *bank;
     if (((MiiTeams *)arg0)->unkDC >= 12) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
         return;
     }
@@ -1402,9 +1407,9 @@ void MiiTeams_FillSecondFromRemote1(u8 *arg0) {
             ((MiiTeams *)arg0)->unk18E = id;
             if (Mii_TakeFromRemote(bank, 0, id, ((MiiTeams *)arg0)->unk18C)) {
                 ((MiiTeams *)arg0)->unk180 += 1;
-                *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+                *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
                 for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-                    *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+                    ((MiiTeams *)arg0)->unk194[i] = 0;
                 }
                 return;
             }
@@ -1412,13 +1417,13 @@ void MiiTeams_FillSecondFromRemote1(u8 *arg0) {
         ((MiiTeams *)arg0)->unk180 += 1;
     }
     if (((MiiTeams *)arg0)->unk180 >= fn_1_DBDCC(bank)) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     }
 }
@@ -1445,15 +1450,15 @@ void MiiTeams_WaitSecondFromRemote1(Fn15C04CS *arg0) {
 void MiiTeams_BeginFirstFromRemote2(u8 *arg0) {
     s32 i;
     if (((MiiTeams *)arg0)->unk3C != 3) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) = 0x1A;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) = 0x1A;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     } else {
         *(s16 *)((u8 *)&((MiiTeams *)arg0)->unk180) = 0;
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     }
 }
@@ -1464,13 +1469,13 @@ void MiiTeams_FillFirstFromRemote2(u8 *arg0) {
     u16 id;
     void *bank;
     if (((MiiTeams *)arg0)->unk40 >= 12) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
         return;
     }
@@ -1491,9 +1496,9 @@ void MiiTeams_FillFirstFromRemote2(u8 *arg0) {
             ((MiiTeams *)arg0)->unk18E = id;
             if (Mii_TakeFromRemote(bank, 1, id, ((MiiTeams *)arg0)->unk18C)) {
                 ((MiiTeams *)arg0)->unk180 += 1;
-                *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+                *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
                 for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-                    *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+                    ((MiiTeams *)arg0)->unk194[i] = 0;
                 }
                 return;
             }
@@ -1501,13 +1506,13 @@ void MiiTeams_FillFirstFromRemote2(u8 *arg0) {
         ((MiiTeams *)arg0)->unk180 += 1;
     }
     if (((MiiTeams *)arg0)->unk180 >= fn_1_DBDCC(bank)) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     }
 }
@@ -1534,15 +1539,15 @@ void MiiTeams_WaitFirstFromRemote2(Fn15C04CS *arg0) {
 void MiiTeams_BeginSecondFromRemote2(u8 *arg0) {
     s32 i;
     if (((MiiTeams *)arg0)->unkD8 != 3) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) = 0x1D;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) = 0x1D;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     } else {
         *(s16 *)((u8 *)&((MiiTeams *)arg0)->unk180) = 0;
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     }
 }
@@ -1553,13 +1558,13 @@ void MiiTeams_FillSecondFromRemote2(u8 *arg0) {
     u16 id;
     void *bank;
     if (((MiiTeams *)arg0)->unkDC >= 12) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
         return;
     }
@@ -1580,9 +1585,9 @@ void MiiTeams_FillSecondFromRemote2(u8 *arg0) {
             ((MiiTeams *)arg0)->unk18E = id;
             if (Mii_TakeFromRemote(bank, 1, id, ((MiiTeams *)arg0)->unk18C)) {
                 ((MiiTeams *)arg0)->unk180 += 1;
-                *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+                *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
                 for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-                    *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+                    ((MiiTeams *)arg0)->unk194[i] = 0;
                 }
                 return;
             }
@@ -1590,13 +1595,13 @@ void MiiTeams_FillSecondFromRemote2(u8 *arg0) {
         ((MiiTeams *)arg0)->unk180 += 1;
     }
     if (((MiiTeams *)arg0)->unk180 >= fn_1_DBDCC(bank)) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     }
 }
@@ -1652,9 +1657,9 @@ void MiiTeams_MakeRandomList(u8 *arg0) {
     ((MiiTeams *)arg0)->unk17C = Heap_Alloc(gMem2Heap, n * 2, 0);
     MiiTeams_ShuffleRandomMiis(arg0, ((MiiTeams *)arg0)->unk17C, n);
     *(s16 *)((u8 *)&((MiiTeams *)arg0)->unk180) = 0;
-    *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+    *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
     for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-        *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+        ((MiiTeams *)arg0)->unk194[i] = 0;
     }
 }
 #pragma dont_inline reset
@@ -1673,13 +1678,13 @@ void MiiTeams_FillFirstFromRandom(u8 *arg0) {
     s32 i;
     u16 n = ((MiiTeams *)arg0)->unk40;
     if (n >= 12) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     } else {
         u16 v;
@@ -1718,9 +1723,9 @@ void MiiTeams_FillFirstFromRandom(u8 *arg0) {
             }
         }
         if (ok) {
-            *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+            *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
             for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-                *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+                ((MiiTeams *)arg0)->unk194[i] = 0;
             }
         }
     }
@@ -1758,13 +1763,13 @@ void MiiTeams_FillSecondFromRandom(u8 *arg0) {
     s32 i;
     u16 n = ((MiiTeams *)arg0)->unkDC;
     if (n >= 12) {
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
-        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + OFFSET_OF(MiiTeams, unk194)) += 1;
         for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+            ((MiiTeams *)arg0)->unk194[i] = 0;
         }
     } else {
         u16 v;
@@ -1803,9 +1808,9 @@ void MiiTeams_FillSecondFromRandom(u8 *arg0) {
             }
         }
         if (ok) {
-            *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+            *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
             for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
-                *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+                ((MiiTeams *)arg0)->unk194[i] = 0;
             }
         }
     }
@@ -1836,9 +1841,9 @@ void MiiTeams_FreeRandomList(u8 *arg0) {
         Memory_Free(((MiiTeams *)arg0)->unk17C);
         ((MiiTeams *)arg0)->unk17C = 0;
     }
-    *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+    *(s32 *)((u8 *)((MiiTeams *)arg0)->unk194 + ((MiiTeams *)arg0)->unk1A0 * 4) += 1;
     for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i += 1) {
-        *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+        ((MiiTeams *)arg0)->unk194[i] = 0;
     }
 }
 

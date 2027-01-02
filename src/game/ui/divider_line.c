@@ -1,5 +1,8 @@
 /* DividerLine, DividerPieceList and DividerFrameList. Code from 0x5BF40 to 0x5E638 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/ui/list_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
@@ -19,27 +22,38 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/file/file_data.h"
 
-/* Divider Line: 0x1E0 bytes. */
+/* 0x18 bytes */
+typedef struct DividerFrameList {
+    /* 00 */ void *vtbl;
+    /* 04 */ void *unk4;
+    /* 08 */ void *unk8;
+    /* 0C */ int unkC;
+    /* 10 */ u8 pad10[0x4];
+    /* 14 */ int unk14;
+} DividerFrameList;
+
+/* 0x18 bytes */
+typedef struct DividerPieceList {
+    /* 00 */ void *vtbl;
+    /* 04 */ void *unk4;
+    /* 08 */ void *unk8;
+    /* 0C */ int unkC;
+    /* 10 */ u8 pad10[0x4];
+    /* 14 */ int unk14;
+} DividerPieceList;
+
+/* 0x1E0 bytes */
 typedef struct DividerLine {
-    u8 pad0[0xDC];
+    /* 000 */ Pane pane;
     /* 0DC */ void *unkDC;
     /* 0E0 */ void *surfBuilder;
-    /* 00E4 */ s32 unkE4;
-    /* 00E8 */ s32 unkE8;
-    /* 00EC */ s32 unkEC;
-    /* 00F0 */ s32 unkF0;
-    /* 00F4 */ s32 unkF4;
-    /* 00F8 */ s32 unkF8;
-    /* 00FC */ s32 unkFC;
-    /* 0100 */ s32 unk100;
-    /* 0104 */ s32 unk104;
-    /* 0108 */ s32 unk108;
-    /* 010C */ u8 pad10C[0x4];
-    /* 0110 */ u8 obj110[0xA0];
-    /* 01B0 */ u8 obj1B0[0x18];
-    /* 01C8 */ u8 obj1C8[0x4];
-    /* 01CC */ u8 pad1CC[0x14];
+    /* 0E4 */ void *unkE4[10];
+    /* 10C */ u8 pad10C[0x4];
+    /* 110 */ PaneVec unk110[10];
+    /* 1B0 */ DividerPieceList dividerPieces;
+    /* 1C8 */ DividerFrameList dividerFrames;
 } DividerLine;
+
 extern void DividerLine_Build();
 extern void DividerPieceList_FreeLink(void *);
 
@@ -249,26 +263,26 @@ void *DividerLine_Create(void *arg0) {
     u8 *p;
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_63C8);
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    p = ((DividerLine *)arg0)->obj110;
-    end = (u8 *)arg0 + 0x1B0;
+    ((DividerLine *)arg0)->unkDC = 0;
+    ((DividerLine *)arg0)->surfBuilder = 0;
+    p = (u8 *)((DividerLine *)arg0)->unk110;
+    end = (u8 *)arg0 + OFFSET_OF(DividerLine, dividerPieces);
     do {
         Math_ClearVec4(p);
         p += 0x10;
     } while (p < end);
     DividerPieceList_Create(end);
-    DividerFrameList_Create((u8 *)arg0 + 0x1C8);
-    ((DividerLine *)arg0)->unkE4 = 0;
-    ((DividerLine *)arg0)->unkE8 = 0;
-    ((DividerLine *)arg0)->unkEC = 0;
-    ((DividerLine *)arg0)->unkF0 = 0;
-    ((DividerLine *)arg0)->unkF4 = 0;
-    ((DividerLine *)arg0)->unkF8 = 0;
-    ((DividerLine *)arg0)->unkFC = 0;
-    ((DividerLine *)arg0)->unk100 = 0;
-    ((DividerLine *)arg0)->unk104 = 0;
-    ((DividerLine *)arg0)->unk108 = 0;
+    DividerFrameList_Create((u8 *)arg0 + OFFSET_OF(DividerLine, dividerFrames));
+    ((DividerLine *)arg0)->unkE4[0] = 0;
+    ((DividerLine *)arg0)->unkE4[1] = 0;
+    ((DividerLine *)arg0)->unkE4[2] = 0;
+    ((DividerLine *)arg0)->unkE4[3] = 0;
+    ((DividerLine *)arg0)->unkE4[4] = 0;
+    ((DividerLine *)arg0)->unkE4[5] = 0;
+    ((DividerLine *)arg0)->unkE4[6] = 0;
+    ((DividerLine *)arg0)->unkE4[7] = 0;
+    ((DividerLine *)arg0)->unkE4[8] = 0;
+    ((DividerLine *)arg0)->unkE4[9] = 0;
     DividerPieceList_ClearLinks(((L5BF40_Obj *)arg0)->m1B0);
     DividerFrameList_ClearLinks(((L5BF40_Obj *)arg0)->m1C8);
     return arg0;
@@ -276,14 +290,6 @@ void *DividerLine_Create(void *arg0) {
 
 extern void *lbl_1_data_6448[];
 void *DividerPieceList_CreateEnd(void *);
-typedef struct DividerPieceList {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ void *unk4;
-    /* 0008 */ void *unk8;
-    /* 000C */ int unkC;
-    /* 0010 */ u8 pad10[0x4];
-    /* 0014 */ int unk14;
-} DividerPieceList;
 void *DividerPieceList_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_6448);
     DividerPieceList_CreateEnd((u8 *)&((DividerPieceList *)arg0)->unk4);
@@ -296,15 +302,15 @@ void *DividerPieceList_CreateEnd(void *);
 void DividerPieceList_InitLink(void *);
 void *DividerPieceList_CreateEnd(void *arg0) {
     DividerPieceList_InitLink(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_6458);
-    ((DividerPieceList *)arg0)->unk8 = arg0;
-    ((DividerPieceList *)arg0)->unk4 = arg0;
+    ((PointerLink *)arg0)->vtbl = ((unsigned char *)lbl_1_data_6458);
+    *(void * *)&((PointerLink *)arg0)->next = arg0;
+    *(void * *)&((PointerLink *)arg0)->prev = arg0;
     return arg0;
 }
 
 extern s32 lbl_1_data_6470[];
 void DividerPieceList_InitLink(void *arg0) {
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_6470);
+    ((PointerLink *)arg0)->vtbl = ((unsigned char *)lbl_1_data_6470);
 }
 
 extern void *DividerPieceList_DestroyLink(void *, int);
@@ -327,7 +333,7 @@ void *DividerFrameList_CreateEnd(void *);
 void **DividerFrameList_InitLink(void **);
 void *DividerPieceList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_6448);
+        ((DividerPieceList *)arg0)->vtbl = ((u8 *)lbl_1_data_6448);
         DividerPieceList_ClearLinks(arg0);
         *(int *)((u8 *)&((DividerPieceList *)arg0)->unk8) = 0;
         ((DividerPieceList *)arg0)->unkC = 0;
@@ -337,14 +343,6 @@ void *DividerPieceList_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-typedef struct DividerFrameList {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ void *unk4;
-    /* 0008 */ void *unk8;
-    /* 000C */ int unkC;
-    /* 0010 */ u8 pad10[0x4];
-    /* 0014 */ int unk14;
-} DividerFrameList;
 extern void *lbl_1_data_640C[];
 void *DividerFrameList_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_640C);
@@ -356,16 +354,16 @@ void *DividerFrameList_Create(void *arg0) {
 extern void *lbl_1_data_6418[];
 void *DividerFrameList_CreateEnd(void *arg0) {
     DividerFrameList_InitLink(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_6418);
-    ((DividerFrameList *)arg0)->unk8 = arg0;
-    ((DividerFrameList *)arg0)->unk4 = arg0;
+    ((PointerLink *)arg0)->vtbl = ((unsigned char *)lbl_1_data_6418);
+    *(void * *)&((PointerLink *)arg0)->next = arg0;
+    *(void * *)&((PointerLink *)arg0)->prev = arg0;
     return arg0;
 }
 #pragma scheduling off
 
 void **DividerFrameList_InitLink(void **arg0) {
     extern s32 lbl_1_data_6430[];
-    *arg0 = ((unsigned char *)lbl_1_data_6430);
+    ((PointerLink *)arg0)->vtbl = ((unsigned char *)lbl_1_data_6430);
     return arg0;
 }
 
@@ -387,7 +385,7 @@ void *DividerFrameList_Destroy(void *arg0, int arg1) {
     extern void *lbl_1_data_640C[];
     void DividerFrameList_ClearLinks(void *);
     if (arg0 != 0) {
-        *(void **)arg0 = ((unsigned int *)lbl_1_data_640C);
+        ((DividerFrameList *)arg0)->vtbl = ((unsigned int *)lbl_1_data_640C);
         DividerFrameList_ClearLinks(arg0);
         *(int *)((u8 *)&((DividerFrameList *)arg0)->unk8) = 0;
         ((DividerFrameList *)arg0)->unkC = 0;
@@ -415,7 +413,7 @@ extern "C" void DividerPieceList_RemoveLast(void *arg0) {
     V5C340_Node *sentinel = (V5C340_Node *)((u8 *)&((DividerPieceList *)list)->unk4);
     V5C340_Node *node = (V5C340_Node *)list[2];
     node->unk4->unk8 = sentinel;
-    list[2] = (s32)((V5C340_Node *)list[2])->unk4;
+    *(s32 *)&((PointerLink *)list)->next = (s32)((V5C340_Node *)list[2])->unk4;
     if (node != sentinel) {
         node->unk8 = 0;
         node->unk4 = 0;
@@ -427,13 +425,13 @@ extern "C" void DividerPieceList_RemoveLast(void *arg0) {
 
 void DividerPieceList_InitPlace(int *, int);
 void DividerFrameList_InitPlace(int *, int);
-void DividerPieceList_GetFirst(void *arg0, void *arg1) { DividerPieceList_InitPlace((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+void DividerPieceList_GetFirst(void *arg0, void *arg1) { DividerPieceList_InitPlace((int *)arg0, ((DividerPieceList *)arg1)->unkC); }
 
 #pragma scheduling reset
-void DividerPieceList_InitPlace(int* arg0, int arg1) { *arg0 = arg1; }
+void DividerPieceList_InitPlace(int* arg0, int arg1) { *(int *)&((DividerPieceList *)arg0)->vtbl = arg1; }
 
 #pragma dont_inline on
-void DividerPieceList_GetEnd(void *arg0, void *arg1) { DividerPieceList_InitPlace((int *)arg0, (int)((char *)arg1 + 4)); }
+void DividerPieceList_GetEnd(void *arg0, void *arg1) { DividerPieceList_InitPlace((int *)arg0, (int)&((DividerPieceList *)arg1)->unk4); }
 #pragma dont_inline reset
 int DividerPieceList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
@@ -455,7 +453,7 @@ extern "C" void DividerFrameList_RemoveLast(void *arg0) {
     V5C340_Node *sentinel = (V5C340_Node *)((u8 *)&((DividerFrameList *)list)->unk4);
     V5C340_Node *node = (V5C340_Node *)list[2];
     node->unk4->unk8 = sentinel;
-    list[2] = (s32)((V5C340_Node *)list[2])->unk4;
+    *(s32 *)&((PointerLink *)list)->next = (s32)((V5C340_Node *)list[2])->unk4;
     if (node != sentinel) {
         node->unk8 = 0;
         node->unk4 = 0;
@@ -466,12 +464,12 @@ extern "C" void DividerFrameList_RemoveLast(void *arg0) {
 #pragma cplusplus reset
 #pragma scheduling reset
 
-void DividerFrameList_GetFirst(void *arg0, void *arg1) { DividerFrameList_InitPlace((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+void DividerFrameList_GetFirst(void *arg0, void *arg1) { DividerFrameList_InitPlace((int *)arg0, ((DividerFrameList *)arg1)->unkC); }
 
-void DividerFrameList_InitPlace(int* arg0, int arg1) { *arg0 = arg1; }
+void DividerFrameList_InitPlace(int* arg0, int arg1) { *(int *)&((DividerFrameList *)arg0)->vtbl = arg1; }
 
 #pragma dont_inline on
-void DividerFrameList_GetEnd(void *arg0, void *arg1) { DividerFrameList_InitPlace((int *)arg0, (int)((char *)arg1 + 4)); }
+void DividerFrameList_GetEnd(void *arg0, void *arg1) { DividerFrameList_InitPlace((int *)arg0, (int)&((DividerFrameList *)arg1)->unk4); }
 #pragma dont_inline reset
 
 int DividerFrameList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
@@ -482,8 +480,8 @@ extern "C" void *DividerLine_Destroy(V5C510_Obj *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_63C8);
         arg0->vf40();
-        DividerFrameList_Destroy(((DividerLine *)arg0)->obj1C8, -1);
-        DividerPieceList_Destroy(((DividerLine *)arg0)->obj1B0, -1);
+        DividerFrameList_Destroy(&((DividerLine *)arg0)->dividerFrames, -1);
+        DividerPieceList_Destroy(&((DividerLine *)arg0)->dividerPieces, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -564,7 +562,7 @@ void DividerLine_GetPieceSize(f32 *arg0, u8 *arg1, u32 arg2) {
     if (arg2 > 9) {
         Math_SetVec4(arg0, 0.0f, 0.0f, 0.0f);
     } else {
-        Math_CopyPoint(arg0, arg1 + arg2 * 16 + 0x110);
+        Math_CopyPoint(arg0, &((DividerLine *)arg1)->unk110[arg2]);
     }
 }
 #pragma cplusplus on
@@ -720,9 +718,9 @@ void DividerLine_Build(u8 *obj) {
         for (i = 0; i < 10; i++) {
             u8 *tex = (u8 *)Picture_ResolveData(FILE_env_menu_common, (u32)((void *)id[i]));
             s16 *r;
-            *(void **)(obj + i * 4 + 0xE4) = tex;
+            ((DividerLine *)obj)->unkE4[i] = tex;
             r = *(s16 **)(tex + 0x18);
-            Vec4_Set(obj + 0x110 + i * 0x10, (f32)(r[4] - r[2]), (f32)(r[5] - r[3]), 0.0f, 1.0f);
+            Vec4_Set(&((DividerLine *)obj)->unk110[i], (f32)(r[4] - r[2]), (f32)(r[5] - r[3]), 0.0f, 1.0f);
         }
     }
 }
@@ -750,22 +748,22 @@ void DividerLine_Clear(void *arg0) {
     Picture_SetData(((DividerLine *)obj)->unkDC, 0);
 
     DividerPieceList_ClearPlace(&it);
-    DividerPieceList_GetFirst(&begin, ((DividerLine *)obj)->obj1B0);
+    DividerPieceList_GetFirst(&begin, &((DividerLine *)obj)->dividerPieces);
     DividerPieceList_SetPlace(&it, &begin);
-    while (DividerPieceList_GetEnd(&end, obj + 0x1B0), DividerPieceList_AreDifferent(&it, &end)) {
+    while (DividerPieceList_GetEnd(&end, obj + OFFSET_OF(DividerLine, dividerPieces)), DividerPieceList_AreDifferent(&it, &end)) {
         void *item = (void *)*DividerPieceList_GetEntry(&it);
-        DividerPieceList_RemoveAt((int *)&next, obj + 0x1B0,
+        DividerPieceList_RemoveAt((int *)&next, obj + OFFSET_OF(DividerLine, dividerPieces),
                    ((struct L5D0D0_Node **(*)(s32 *, s32 *))DividerPieceList_CopyPlace)(&copy, &it));
         DividerPieceList_SetPlace(&it, &next);
         if (item != 0) Memory_Delete(item);
     }
 
     DividerFrameList_ClearPlace(&it2);
-    DividerFrameList_GetFirst(&begin2, ((DividerLine *)obj)->obj1C8);
+    DividerFrameList_GetFirst(&begin2, &((DividerLine *)obj)->dividerFrames);
     DividerFrameList_SetPlace(&it2, &begin2);
-    while (DividerFrameList_GetEnd(&end2, obj + 0x1C8), DividerFrameList_AreDifferent(&it2, &end2)) {
+    while (DividerFrameList_GetEnd(&end2, obj + OFFSET_OF(DividerLine, dividerFrames)), DividerFrameList_AreDifferent(&it2, &end2)) {
         void *item = *(void **)DividerFrameList_GetEntry(&it2);
-        DividerFrameList_RemoveAt((int *)&next2, obj + 0x1C8,
+        DividerFrameList_RemoveAt((int *)&next2, obj + OFFSET_OF(DividerLine, dividerFrames),
                    ((struct L5D0D0_Node **(*)(s32 *, s32 *))DividerFrameList_CopyPlace)(&copy2, &it2));
         DividerFrameList_SetPlace(&it2, &next2);
         if (item != 0) Memory_Delete(item);
@@ -878,7 +876,7 @@ void DividerLine_AddHorizontal(f32 *self, void *a, f32 *pos, s32 dir, s32 n, s32
     DividerLine_AddHorizontalPiece(a, pos, w);
     Math_ClearVec4(self);
     Math_CopyVec4_F118(self, pos);
-    self[0] += w;
+    *(f32 *)&((DividerLine *)self)->pane.node.vtbl += w;
 }
 #pragma scheduling reset
 #pragma fp_contract reset
@@ -908,7 +906,7 @@ void DividerLine_AddHorizontalPiece(void *a, f32 *__restrict pos, s32 n) {
 
 void *DividerLine_GetPiece(void *arg0, u32 arg1) {
     if (arg1 <= 9) {
-        return ((void **)((u8 *)&((DividerLine *)arg0)->unkE4))[arg1];
+        return ((void **)((u8 *)&((DividerLine *)arg0)->unkE4[0]))[arg1];
     }
     return 0;
 }
@@ -917,8 +915,8 @@ void DividerPieceList_AddLink(void *, s32 *);
 void DividerFrameList_AddLink(void *, s32 *);
 #pragma scheduling 750
 void DividerLine_AddPiece(void *arg0, s32 arg1, s32 arg2) {
-    DividerPieceList_AddLink(((DividerLine *)arg0)->obj1B0, &arg1);
-    DividerFrameList_AddLink(((DividerLine *)arg0)->obj1C8, &arg2);
+    DividerPieceList_AddLink(&((DividerLine *)arg0)->dividerPieces, &arg1);
+    DividerFrameList_AddLink(&((DividerLine *)arg0)->dividerFrames, &arg2);
 }
 #pragma scheduling reset
 void *DividerPieceList_CreateLink(void *, void *);
@@ -929,8 +927,8 @@ void DividerPieceList_AddLink(void *arg0, s32 *arg1) {
     if (node != 0) {
         node = DividerPieceList_CreateLink(node, (void *)*arg1);
     }
-    *(void **)((char *)node + 4) = ((DividerPieceList *)arg0)->unk8;
-    *(void **)((char *)node + 8) = (u8 *)&((DividerPieceList *)arg0)->unk4;
+    ((DividerPieceList *)node)->unk4 = ((DividerPieceList *)arg0)->unk8;
+    ((DividerPieceList *)node)->unk8 = (u8 *)&((DividerPieceList *)arg0)->unk4;
     *(void **)((char *)((DividerPieceList *)arg0)->unk8 + 8) = node;
     ((DividerPieceList *)arg0)->unk8 = node;
     *(unsigned int *)((u8 *)&((DividerPieceList *)arg0)->unk14) += 1;
@@ -940,10 +938,10 @@ void DividerPieceList_AddLink(void *arg0, s32 *arg1) {
 #pragma scheduling on
 void *DividerPieceList_CreateLink(void *arg0, void *arg1) {
     DividerPieceList_InitLink(arg0);
-    *(void **)((u8 *)&((DividerPieceList *)arg0)->unkC) = arg1;
-    *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_6458);
-    ((DividerPieceList *)arg0)->unk8 = arg0;
-    ((DividerPieceList *)arg0)->unk4 = arg0;
+    *(void **)((u8 *)&((PointerLink *)arg0)->value) = arg1;
+    ((DividerPieceList *)arg0)->vtbl = (void *)((unsigned char *)lbl_1_data_6458);
+    *(void * *)&((PointerLink *)arg0)->next = arg0;
+    *(void * *)&((PointerLink *)arg0)->prev = arg0;
     return arg0;
 }
 #pragma scheduling reset
@@ -954,18 +952,18 @@ void DividerFrameList_AddLink(void *arg0, s32 *arg1) {
     if (node != 0) {
         node = DividerFrameList_CreateLink(node, (void *)*arg1);
     }
-    *(void **)((char *)node + 4) = ((DividerFrameList *)arg0)->unk8;
-    *(void **)((char *)node + 8) = (u8 *)&((DividerFrameList *)arg0)->unk4;
+    ((DividerFrameList *)node)->unk4 = ((DividerFrameList *)arg0)->unk8;
+    ((DividerFrameList *)node)->unk8 = (u8 *)&((DividerFrameList *)arg0)->unk4;
     *(void **)((char *)((DividerFrameList *)arg0)->unk8 + 8) = node;
     ((DividerFrameList *)arg0)->unk8 = node;
     *(unsigned int *)((u8 *)&((DividerFrameList *)arg0)->unk14) += 1;
 }
 void *DividerFrameList_CreateLink(void *arg0, void *arg1) {
     DividerFrameList_InitLink(arg0);
-    *(void **)((u8 *)&((DividerFrameList *)arg0)->unkC) = arg1;
-    *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_6418);
-    ((DividerFrameList *)arg0)->unk8 = arg0;
-    ((DividerFrameList *)arg0)->unk4 = arg0;
+    *(void **)((u8 *)&((PointerLink *)arg0)->value) = arg1;
+    ((DividerFrameList *)arg0)->vtbl = (void *)((unsigned char *)lbl_1_data_6418);
+    *(void * *)&((PointerLink *)arg0)->next = arg0;
+    *(void * *)&((PointerLink *)arg0)->prev = arg0;
     return arg0;
 }
 #pragma scheduling reset
@@ -1309,20 +1307,20 @@ extern "C" void *DividerPieceList_MoveNext(void *arg0) {
 }
 #pragma cplusplus reset
 
-int DividerFrameList_GetPrevLink(int* arg0) { return arg0[1]; }
+int DividerFrameList_GetPrevLink(int* arg0) { return (int)((PointerLink *)arg0)->prev; }
 
 s32 DividerFrameList_GetNextLink(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return (s32)((PointerLink *)arg0)->next;
 }
 
 void *DividerFrameList_GetLinkValue(void *arg0) {
     return (u8 *)&((DividerFrameList *)arg0)->unkC;
 }
 
-int DividerPieceList_GetPrevLink(int* arg0) { return arg0[1]; }
+int DividerPieceList_GetPrevLink(int* arg0) { return (int)((PointerLink *)arg0)->prev; }
 
 s32 DividerPieceList_GetNextLink(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return (s32)((PointerLink *)arg0)->next;
 }
 
 void *DividerPieceList_GetLinkValue(void *arg0) {

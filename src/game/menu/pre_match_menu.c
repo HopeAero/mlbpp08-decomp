@@ -1,5 +1,9 @@
 /* PreMatchMenu and PreMatchSide. Code from 0xF3028 to 0xF4540 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/menu/pre_match_menu_data.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
@@ -28,25 +32,6 @@
 #include "game/ui/panel.h"
 #include "game/edit/look_preview.h"
 #include "game/edit/looks_editor.h"
-
-/* Pre Match Menu: 0x3180 bytes. */
-typedef struct PreMatchMenu {
-    /* 0000 */ u8 unk0;
-    /* 0001 */ u8 presetIconVisible;
-    /* 0002 */ u8 unk2;
-    /* 0003 */ u8 pad3[0x2B3D];
-    /* 2B40 */ u8 obj2B40[0x300];
-    /* 2E40 */ void *teamCell;
-    /* 2E44 */ u8 obj2E44[0xC];
-    /* 2E50 */ u8 obj2E50[0x8];
-    /* 2E58 */ void *unk2E58;
-    /* 2E5C */ u8 obj2E5C[0x18C];
-    /* 2FE8 */ void *unk2FE8;
-    u8 pad2FEC[0x184];
-    /* 3170 */ void *stadiumPreview;
-    /* 3174 */ s32 unk3174;
-    u8 pad3178[0x8];
-} PreMatchMenu;
 
 extern void *lbl_1_data_189D8[];
 s32 Match_GetGameMode(void);
@@ -120,12 +105,12 @@ void *PreMatchMenu_Create(void *arg0) {
     LineupMenu_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_189D8);
     __construct_array(((PreMatchMenu *)arg0)->obj2B40, Picture_Create, Picture_Destroy, 0x100, 3);
-    PreMatchMenu_InitFlags(((PreMatchMenu *)arg0)->obj2E44);
-    __construct_array(((PreMatchMenu *)arg0)->obj2E50, PreMatchSide_Create, PreMatchSide_Destroy, 0x190, 2);
+    PreMatchMenu_InitFlags(((PreMatchMenu *)arg0)->preMatchMenu);
+    __construct_array(((PreMatchMenu *)arg0)->items, PreMatchSide_Create, PreMatchSide_Destroy, 0x190, 2);
     for (i = 0; i < 2; i++) {
-        *(int *)((u8 *)arg0 + 0x2E50 + i * 0x190) = 0;
-        *(int *)((u8 *)arg0 + 0x2E58 + i * 0x190) = 0;
-        *(int *)((u8 *)arg0 + 0x2E54 + i * 0x190) = 0;
+        ((PreMatchMenu *)arg0)->items[i].unk0 = 0;
+        ((PreMatchMenu *)arg0)->items[i].unk8 = 0;
+        ((PreMatchMenu *)arg0)->items[i].unk4 = 0;
     }
     *(int *)((u8 *)&((PreMatchMenu *)arg0)->teamCell) = 0;
     *(int *)((u8 *)&((PreMatchMenu *)arg0)->stadiumPreview) = 0;
@@ -136,28 +121,32 @@ void *PreMatchMenu_Create(void *arg0) {
 /* Enables the options button and control/preset badges by default on the pre-match screen. */
 void PreMatchMenu_InitFlags(u8 *arg0) {
     PreMatchMenu *self = (PreMatchMenu *)arg0;
-    self->unk0 = 1;
-    self->presetIconVisible = 1;
-    self->unk2 = 1;
+    *(u8 *)((u8 *)self + 0x0) = 1;
+    *(u8 *)((u8 *)self + 0x1) = 1;
+    *(u8 *)((u8 *)self + 0x2) = 1;
 }
 
+/* 0x188 bytes */
 typedef struct PreMatchSide {
-    /* 0000 */ s32 unk0;
-    /* 0004 */ s32 unk4;
-    /* 0008 */ s32 unk8;
-    /* 000C */ u8 objC[0x74];
-    /* 0080 */ u8 obj80[0x100];
-    /* 0180 */ u8 obj180[0x4];
-    /* 0184 */ s32 unk184;
+    /* 000 */ s32 unk0;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ ListCursor cursor;
+    /* 078 */ u8 pad78[0x8];
+    /* 080 */ Picture picture;
+    /* 174 */ u8 pad174[0xC];
+    /* 180 */ u8 unk180;
+    /* 184 */ s32 unk184;
 } PreMatchSide;
+
 /* Initializes one team's cursor and display slot on the pre-match screen. */
 void *PreMatchSide_Create(void *arg0) {
     ((PreMatchSide *)arg0)->unk0 = 0;
     ((PreMatchSide *)arg0)->unk4 = 0;
     ((PreMatchSide *)arg0)->unk8 = 0;
-    ListCursor_Create(((PreMatchSide *)arg0)->objC);
-    Picture_Create(((PreMatchSide *)arg0)->obj80);
-    *(((PreMatchSide *)arg0)->obj180) = 0;
+    ListCursor_Create(&((PreMatchSide *)arg0)->cursor);
+    Picture_Create(&((PreMatchSide *)arg0)->picture);
+    *((&((PreMatchSide *)arg0)->unk180)) = 0;
     ((PreMatchSide *)arg0)->unk184 = 0;
     return arg0;
 }
@@ -166,8 +155,8 @@ void *PreMatchSide_Create(void *arg0) {
 void *PreMatchSide_Destroy(void *arg0, s32 arg1) {
     void *ListCursor_Destroy(void *, s32);
     if (arg0 != 0) {
-        Picture_Destroy(((PreMatchSide *)arg0)->obj80, -1);
-        ListCursor_Destroy(((PreMatchSide *)arg0)->objC, -1);
+        Picture_Destroy(&((PreMatchSide *)arg0)->picture, -1);
+        ListCursor_Destroy(&((PreMatchSide *)arg0)->cursor, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -190,22 +179,22 @@ extern "C" void *PreMatchMenu_Destroy(u8 *arg0, s32 arg1) {
         *(void **)arg0 = ((u8 *)lbl_1_data_189D8);
         for (i = 0, off = 0; i < 2; i++, off += 0x190) {
             q = arg0 + off;
-            p = *(FnF324CDel **)(q + 0x2E50);
+            p = *(FnF324CDel **)(q + OFFSET_OF(PreMatchMenu, items));
             if (p != 0) {
                 delete p;
                 q = arg0 + off;
-                *(FnF324CDel **)(q + 0x2E50) = 0;
+                *(FnF324CDel **)(q + OFFSET_OF(PreMatchMenu, items)) = 0;
             }
-            p = *(FnF324CDel **)(q + 0x2E58);
+            p = *(FnF324CDel **)(q + OFFSET_OF(PreMatchMenu, items[0].unk8));
             if (p != 0) {
                 delete p;
                 q = arg0 + off;
-                *(FnF324CDel **)(q + 0x2E58) = 0;
+                *(FnF324CDel **)(q + OFFSET_OF(PreMatchMenu, items[0].unk8)) = 0;
             }
-            p = *(FnF324CDel **)(q + 0x2E54);
+            p = *(FnF324CDel **)(q + OFFSET_OF(PreMatchMenu, items[0].unk4));
             if (p != 0) {
                 delete p;
-                *(FnF324CDel **)(arg0 + off + 0x2E54) = 0;
+                *(FnF324CDel **)(arg0 + off + OFFSET_OF(PreMatchMenu, items[0].unk4)) = 0;
             }
         }
         p = ((FnF324CDel *)((PreMatchMenu *)arg0)->teamCell);
@@ -213,7 +202,7 @@ extern "C" void *PreMatchMenu_Destroy(u8 *arg0, s32 arg1) {
             delete p;
             *(FnF324CDel **)((u8 *)&((PreMatchMenu *)arg0)->teamCell) = 0;
         }
-        __destroy_arr(((PreMatchMenu *)arg0)->obj2E50, (void *)PreMatchSide_Destroy, 0x190, 2);
+        __destroy_arr(((PreMatchMenu *)arg0)->items, (void *)PreMatchSide_Destroy, 0x190, 2);
         __destroy_arr(((PreMatchMenu *)arg0)->obj2B40, (void *)Picture_Destroy, 0x100, 3);
         LineupMenu_Destroy(arg0, 0);
         if (arg1 > 0) {
@@ -246,11 +235,11 @@ void PreMatchMenu_SetOptionsButtonVisible(u8 *arg0, u8 arg1) { *arg0 = arg1; }
 
 /* Gets the display flag block of the pre-match screen. */
 void *PreMatchMenu_GetFlags(void *arg0) {
-    return ((PreMatchMenu *)arg0)->obj2E44;
+    return ((PreMatchMenu *)arg0)->preMatchMenu;
 }
 
 /* Sets whether the difficulty preset icon is shown on the pre-match screen. */
-void PreMatchMenu_SetPresetIconVisible(void *arg0, s32 arg1) { ((PreMatchMenu *)arg0)->presetIconVisible = arg1; }
+void PreMatchMenu_SetPresetIconVisible(void *arg0, s32 arg1) { *(u8 *)((u8 *)((PreMatchMenu *)arg0) + 0x1) = arg1; }
 
 /* Sets whether the control style icon is shown on the pre-match screen. */
 void PreMatchMenu_SetControlIconVisible(u8* arg0, u8 arg1) {
@@ -272,7 +261,7 @@ extern "C" void PreMatchMenu_Release(void *arg0) {
         if (obj != 0) {
             obj->dtor(1);
         }
-        M2C_FIELD(arg0, UnkF347C **, 0x3170) = 0;
+        ((PreMatchMenu *)arg0)->stadiumPreview = 0;
     }
 }
 #pragma cplusplus reset
@@ -329,14 +318,14 @@ extern "C" void PreMatchMenu_Build(UnkF353C *arg0) {
     Screen_AddPictureGroup(arg0, FILE_env_order_last, 0x40000834, 0xC);
     arg0->vfE8();
     arg0->vfF0();
-    self[0x2FD0] = 1;
-    self[0x3160] = 1;
+    ((PreMatchMenu *)self)->items[0].unk180 = 1;
+    ((PreMatchMenu *)self)->items[1].unk180 = 1;
     if (Match_GetControlMode() != 1) {
         PreMatchMenu_ConfirmSide((UnkF3980 *)arg0, 1);
-        self[0x3160] = 0;
+        ((PreMatchMenu *)self)->items[1].unk180 = 0;
     }
     if (PreMatchMenu_IsCpuWatch()) {
-        (((UnkF353CSub *)((PreMatchMenu *)self)->unk2FE8))->v10(0);
+        (((UnkF353CSub *)((PreMatchMenu *)self)->items[1].unk8))->v10(0);
     }
     PreMatchMenu_RefreshCursor(self, 0);
     PreMatchMenu_RefreshCursor(self, 1);
@@ -365,7 +354,7 @@ extern "C" void PreMatchMenu_Update(PreMatchMenu *self) {
     u8 *slot;
     s32 i;
     LineupMenu_Update(((UnkF353C *)self));
-    slot = (u8 *)((UnkF353C *)self) + 0x2E50;
+    slot = (u8 *)self->items;
     for (i = 0; i < 2; i++, slot += 0x190) {
         s32 pad = Input_GetSidePort(i);
         if (slot[0x180] != 0) {
@@ -429,7 +418,7 @@ void PreMatchMenu_PlayCancelSound(void) {
 extern "C" s32 PreMatchMenu_CheckAction(UnkF3860 *arg0) {
     u8 *p = (u8 *)arg0;
     u8 *t = p;
-    u8 *s = ((PreMatchMenu *)p)->obj2E5C;
+    u8 *s = ((PreMatchMenu *)p)->items[0].padC;
     s32 n = 0;
     s32 i;
     s32 j;
@@ -444,7 +433,7 @@ extern "C" s32 PreMatchMenu_CheckAction(UnkF3860 *arg0) {
         arg0->vfB8(0);
         return 1;
     }
-    t = ((PreMatchMenu *)p)->obj2E50;
+    t = (u8 *)((PreMatchMenu *)p)->items;
     for (j = 0; j < 2; j++) {
         if (*(s32 *)(t + 0x184) == 1 && ListCursor_GetIndex(t + 0xC) != 0) {
             return arg0->vfB8(ListCursor_GetIndex(t + 0xC));
@@ -471,11 +460,11 @@ void PreMatchMenu_ConfirmSide(UnkF3980 *arg0, s32 arg1) {
 /* Unlocks a confirmed player or marks them as backing out of the pre-match screen. */
 void PreMatchMenu_CancelSide(u8 *arg0, s32 arg1) {
     u8 *p = arg0 + arg1 * 0x190;
-    if (M2C_FIELD(p, s32 *, 0x2FD4) == 1) {
-        StretchFrame_SetStill(M2C_FIELD(p, void **, 0x2E58), 0);
-        M2C_FIELD(p, s32 *, 0x2FD4) = 0;
-    } else if (M2C_FIELD(p, s32 *, 0x2FD4) == 0) {
-        M2C_FIELD(p, s32 *, 0x2FD4) = 2;
+    if (((PreMatchMenu *)arg0)->items[arg1].unk184 == 1) {
+        StretchFrame_SetStill(((PreMatchMenu *)arg0)->items[arg1].unk8, 0);
+        ((PreMatchMenu *)arg0)->items[arg1].unk184 = 0;
+    } else if (((PreMatchMenu *)arg0)->items[arg1].unk184 == 0) {
+        ((PreMatchMenu *)arg0)->items[arg1].unk184 = 2;
     }
 }
 
@@ -485,17 +474,17 @@ void PreMatchMenu_RefreshCursor(u8 *arg0, s32 arg1) {
     f32 pos[4] __attribute__((aligned(16)));
     u8 *p = (u8 *)self + arg1 * 0x190;
 
-    Pane_GetWorldPos(pos, (u8 *)self + (ListCursor_GetIndex(p + 0x2E5C) << 8) + 0x2B40);
-    StretchFrame_SetPos(M2C_FIELD(p, void **, 0x2E58), pos[0], pos[1]);
+    Pane_GetWorldPos(pos, (u8 *)self + (ListCursor_GetIndex(self->items[arg1].padC) << 8) + OFFSET_OF(PreMatchMenu, obj2B40));
+    StretchFrame_SetPos(M2C_FIELD(p, void **, OFFSET_OF(PreMatchMenu, items[0].unk8)), pos[0], pos[1]);
 
-    if (ListCursor_GetIndex(p + 0x2E5C) == ListCursor_GetIndex((u8 *)self + ((arg1 + 1) % 2) * 0x190 + 0x2E5C)) {
+    if (ListCursor_GetIndex(p + 0x2E5C) == ListCursor_GetIndex(self->items[((arg1 + 1) % 2)].padC)) {
         if (!PreMatchMenu_IsCpuWatch()) {
-            fn_1_733B4(self->unk2E58, 1);
-            fn_1_733B4(self->unk2FE8, 2);
+            fn_1_733B4(self->items[0].unk8, 1);
+            fn_1_733B4(self->items[1].unk8, 2);
         }
     } else {
-        fn_1_733B4(self->unk2E58, 0);
-        fn_1_733B4(self->unk2FE8, 0);
+        fn_1_733B4(self->items[0].unk8, 0);
+        fn_1_733B4(self->items[1].unk8, 0);
     }
 }
 
@@ -710,7 +699,7 @@ u8 PreMatchMenu_IsControlIconVisible(u8* arg0) {
 
 /* Checks whether the difficulty-preset badge is enabled on the pre-match screen. */
 u8 PreMatchMenu_IsPresetIconVisible(PreMatchMenu *self) {
-    return self->presetIconVisible;
+    return *(u8 *)((u8 *)self + 0x1);
 }
 
 /* Creates the day or night preview card for the selected stadium. */
@@ -761,7 +750,7 @@ extern "C" void PreMatchMenu_FillLineups(u8 *arg0) {
     s32 i;
     for (i = 0; i < 2; i++) {
         s32 p = (s32)Match_GetSide(i);
-        void *obj = *(void **)(arg0 + i * 0x190 + 0x2E50);
+        void *obj = ((PreMatchMenu *)arg0)->items[i].unk0;
         s32 n = Lineup_CountStarters((u8 *)p);
         s32 j;
         for (j = 0; j < n; j++) {

@@ -33,9 +33,10 @@ typedef struct ParticleEmitter {
     /* 055 */ u8 unk55;
     u8 pad56[0x2];
     /* 058 */ f32 unk58;
-    /* 005C */ u8 obj5C[0x18];
-    /* 074 */ void *unk74;
-    u8 pad78[0x108];
+    /* 005C */ u8 pieceMesh[0x18];
+    /* 074 */ void *modelNode;
+    u8 pad78[0x8];
+    /* 080 */ u8 vtx[4][0x40]; /* Vertex */
     /* 180 */ s32 unk180;
     /* 0184 */ u8 pad184[0xC];
     /* 0190 */ int unk190;
@@ -189,17 +190,17 @@ void *ParticleEmitter_Create(void *arg0, void *arg1_, u32 arg2, u32 arg3, u32 ar
     char *p = arg0;
     Task_Init(arg0);
     *(void **)p = ((char *)lbl_1_data_145490);
-    *(int *)((u8 *)&((ParticleEmitter *)p)->unk34) = 0;
+    *(int *)&((ParticleEmitter *)p)->unk34 = 0;
     ((ParticleEmitter *)p)->unk38 = 0;
-    *(int *)((u8 *)&((ParticleEmitter *)p)->unk3C) = arg1;
+    *(int *)&((ParticleEmitter *)p)->unk3C = arg1;
     ((ParticleEmitter *)p)->unk40 = 0.0f;
-    *(int *)((u8 *)&((ParticleEmitter *)p)->unk44) = arg2;
+    ((ParticleEmitter *)p)->unk44 = arg2;
     ((ParticleEmitter *)p)->unk48 = 0;
     ((ParticleEmitter *)p)->unk50 = 0;
-    *(char *)((u8 *)&((ParticleEmitter *)p)->unk55) = 0;
-    *(float *)((u8 *)&((ParticleEmitter *)p)->unk58) = (1.0f / 60.0f);
-    PieceMesh_Init(((ParticleEmitter *)p)->obj5C);
-    *(int *)((u8 *)&((ParticleEmitter *)p)->unk74) = 0;
+    ((ParticleEmitter *)p)->unk55 = 0;
+    ((ParticleEmitter *)p)->unk58 = (1.0f / 60.0f);
+    PieceMesh_Init(((ParticleEmitter *)p)->pieceMesh);
+    *(int *)&((ParticleEmitter *)p)->modelNode = 0;
     ((ParticleEmitter *)p)->unkC = 0x13000000;
     memset((u8 *)&((ParticleEmitter *)p)->unk180, 0, 0x10);
     memset(p + 0x190, 0, 0x10);
@@ -212,7 +213,7 @@ void *ParticleEmitter_Create(void *arg0, void *arg1_, u32 arg2, u32 arg3, u32 ar
 
 void *ParticleEmitter_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        PieceMesh_Destroy(((ParticleEmitter *)arg0)->obj5C, -1);
+        PieceMesh_Destroy(((ParticleEmitter *)arg0)->pieceMesh, -1);
         Task_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -264,16 +265,16 @@ extern "C" s32 ParticleEmitter_Build(u8 *self) {
     if (obj != 0) {
         obj = ModelNode_Init(obj);
     }
-    ((ParticleEmitter *)self)->unk74 = obj;
-    PieceMesh_SetPieceCount(((ParticleEmitter *)self)->obj5C, 1);
-    Screen_AttachNode(((ParticleEmitter *)self)->unk74, ((ParticleEmitter *)self)->unk3C);
+    ((ParticleEmitter *)self)->modelNode = obj;
+    PieceMesh_SetPieceCount(((ParticleEmitter *)self)->pieceMesh, 1);
+    Screen_AttachNode(((ParticleEmitter *)self)->modelNode, ((ParticleEmitter *)self)->unk3C);
     color[0] = 0.0f;
     color[1] = 0.0f;
     color[2] = 0.0f;
     color[3] = 1.0f;
-    Node3D_SetPosition(((ParticleEmitter *)self)->unk74, color);
-    ModelNode_SetShader(((ParticleEmitter *)self)->unk74, ((ParticleEmitter *)self)->obj5C);
-    o = (VObj526550 *)PieceMesh_GetPiece(((ParticleEmitter *)self)->obj5C, 0);
+    Node3D_SetPosition(((ParticleEmitter *)self)->modelNode, color);
+    ModelNode_SetShader(((ParticleEmitter *)self)->modelNode, ((ParticleEmitter *)self)->pieceMesh);
+    o = (VObj526550 *)PieceMesh_GetPiece(((ParticleEmitter *)self)->pieceMesh, 0);
     MeshPiece_SetTexture(o, 0);
     MeshPiece_AllocVertices(o, 0, ((ParticleEmitter *)self)->unk44 << 2);
     o = (VObj526550 *)RenderState_Create();
@@ -283,7 +284,7 @@ extern "C" s32 ParticleEmitter_Build(u8 *self) {
     RenderState_SetLighting(o, 0);
     RenderState_SetBlend(o, 1);
     RenderState_SetBlendMode(o, 0);
-    ModelNode_SetRenderState(((ParticleEmitter *)self)->unk74, o);
+    ModelNode_SetRenderState(((ParticleEmitter *)self)->modelNode, o);
     if (o != 0) {
         o->vf08();
     }
@@ -291,25 +292,25 @@ extern "C" s32 ParticleEmitter_Build(u8 *self) {
         o = (VObj526550 *)TextureTable_Create(1);
         TextureTable_SetTextures(o, (u8 *)&((ParticleEmitter *)self)->unk180);
         TextureTable_SetPalettes(o, (u8 *)&((ParticleEmitter *)self)->unk190);
-        ModelNode_SetTextureSet(((ParticleEmitter *)self)->unk74, o);
+        ModelNode_SetTextureSet(((ParticleEmitter *)self)->modelNode, o);
         if (o != 0) {
             o->vf08();
         }
     } else {
         o = (VObj526550 *)NullTextures_Get();
-        ModelNode_SetTextureSet(((ParticleEmitter *)self)->unk74, o);
+        ModelNode_SetTextureSet(((ParticleEmitter *)self)->modelNode, o);
         if (o != 0) {
             o->vf08();
         }
     }
-    (((VObj526550 *)((ParticleEmitter *)self)->unk74))->vf10(0);
+    (((VObj526550 *)((ParticleEmitter *)self)->modelNode))->vf10(0);
     n = ((ParticleEmitter *)self)->unk44;
     *(bool *)(self + 0x54) = false;
     ((ParticleEmitter *)self)->unk34 = __construct_new_array(Memory_NewArray(n * 0x90 + 0x10), (void *)Particle_Create, 0, 0x90, n);
     memset(((ParticleEmitter *)self)->unk34, 0, ((ParticleEmitter *)self)->unk44 * 0x90);
     Corner527B60 corners[4] = { { 0.0f, 1.0f }, { 0.0f, 0.0f }, { 1.0f, 0.0f }, { 1.0f, 1.0f } };
     for (i = 0; i < 4; i++) {
-        MeshVertex_Init(&((Emitter527B60 *)self)->vtx[i]);
+        MeshVertex_Init((Vertex527B60 *)((ParticleEmitter *)self)->vtx[i]);
         ((Emitter527B60 *)self)->vtx[i].u = corners[i].x;
         ((Emitter527B60 *)self)->vtx[i].v = corners[i].y;
     }
@@ -503,15 +504,15 @@ extern "C" void ParticleEmitter_Stop(void *arg0) {
     Obj528464 *p;
     self[0x54] = 1;
     *(s32 *)((u8 *)&((ParticleEmitter *)self)->unk38) = 0;
-    p = ((Obj528464 *)((ParticleEmitter *)self)->unk74);
+    p = ((Obj528464 *)((ParticleEmitter *)self)->modelNode);
     if (p != 0) {
         delete p;
-        *(Obj528464 **)((u8 *)&((ParticleEmitter *)self)->unk74) = 0;
+        *(Obj528464 **)((u8 *)&((ParticleEmitter *)self)->modelNode) = 0;
     }
 }
 
 extern "C" void ParticleEmitter_SetVisible(void *arg0, s32 arg1) {
-    (((Obj528464 *)((ParticleEmitter *)arg0)->unk74))->vf10();
+    (((Obj528464 *)((ParticleEmitter *)arg0)->modelNode))->vf10();
 }
 
 #pragma function_align 4
@@ -646,7 +647,7 @@ extern "C" s32 RecordWatch_TryBreak(Entry52A2B0 *entries, u32 kind, s32 index, u
 static inline u16 find529D50(L529D50 *l, u32 id) {
     for (u8 i = 0; i < 40; i++) {
         P529D50 *e = &l->e[i];
-        if (e->id == id) return e->v;
+        if ((u32)((MatchPlayer *)e)->player == id) return ((MatchPlayer *)e)->id;
     }
     return 0;
 }
@@ -706,20 +707,20 @@ extern "C" s32 RecordWatch_CheckPlay(Entry52A2B0 *entries) {
         return 0;
     }
     {
-        s32 mode = G5288CC_P->x3B;
-        if (((u32)(mode - 1) <= 2 || mode == 6) && !G5288CC_P->x3D && !G5288CC_P->x3A) {
+        s32 mode = ((MatchState *)G5288CC_P)->play;
+        if (((u32)(mode - 1) <= 2 || mode == 6) && !((MatchState *)G5288CC_P)->pitchArrived && !((MatchState *)G5288CC_P)->atBatOver) {
             return 0;
         }
     }
     {
-        u8 kind = G5288CC_P->x3E;
+        u8 kind = ((MatchState *)G5288CC_P)->lastResults[0];
         if (kind == 0x6d || kind == 0x6e || (u8)(kind + 0x77) <= 1) {
             s32 r = RecordWatch_CheckStrikeout(entries);
-            G5288CC_P->x94 = G5288CC_P->x19FA0;
+            ((MatchState *)G5288CC_P)->unk94 = (u32)((MatchState *)G5288CC_P)->fielder[0].who;
             return r;
         }
     }
-    rec.id = find529D50((*(G5288CC **)&gMatch)->x19EF0, (*(G5288CC **)&gMatch)->x19F10);
+    rec.id = find529D50(((L529D50 *)((MatchState *)*(G5288CC **)&gMatch)->teams[0]), ((u32)((MatchState *)*(G5288CC **)&gMatch)->batter.who));
     game = 0;
     if (Match_IsLifeMode()) {
         if (rec.id != (u16)Life_GetPlayerId()) {
@@ -727,19 +728,19 @@ extern "C" s32 RecordWatch_CheckPlay(Entry52A2B0 *entries) {
         }
         game = Season_GetYearIndex() + 1;
     }
-    G5288CC_P->x94 = G5288CC_P->x19F10;
+    ((MatchState *)G5288CC_P)->unk94 = (u32)((MatchState *)G5288CC_P)->batter.who;
     rec.best = 0;
     group = 0;
-    if ((u8)(G5288CC_P->x3E + 0xe5) <= 2) {
+    if ((u8)(((MatchState *)G5288CC_P)->lastResults[0] + 0xe5) <= 2) {
         group = 4;
-        career = PL->x16 + ((wA5288CC(rec.id, 0x48) >> 2) & 0x3ff);
+        career = ((MatchState *)G5288CC_P)->batter.batting->unk16 + ((wA5288CC(rec.id, 0x48) >> 2) & 0x3ff);
         if (Match_IsLifeMode()) {
-            team = &PL;
+            team = (T5288CC **)&((MatchState *)G5288CC_P)->batter.batting;
             rec.value[0] = (*team)->xA + LifeStats_GetHomeRunsUpTo((s16)game);
         } else {
             s32 n = nB5288CC(rec.id);
-            team = &PL;
-            now = PL->xA;
+            team = (T5288CC **)&((MatchState *)G5288CC_P)->batter.batting;
+            now = ((MatchState *)G5288CC_P)->batter.batting->homeRuns;
             before = ((*(u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * n + 0x68) >> 4) & 0x3fff);
             rec.value[0] = now + before;
         }
@@ -774,9 +775,9 @@ extern "C" s32 RecordWatch_CheckPlay(Entry52A2B0 *entries) {
         }
         if (((FieldPlay *)gField)->unk114 == 5) {
             if (Match_IsSeasonMode()) {
-                rec.value[0] = PL->x2F + ((wB5288CC(rec.id, 0x7c) >> 4) & 0x7f);
+                rec.value[0] = ((MatchState *)G5288CC_P)->batter.batting->homeRunsLoaded + ((wB5288CC(rec.id, 0x7c) >> 4) & 0x7f);
             }
-            rec.value[1] = PL->x2F + (wA5288CC(rec.id, 0x68) >> 25);
+            rec.value[1] = ((MatchState *)G5288CC_P)->batter.batting->homeRunsLoaded + (wA5288CC(rec.id, 0x68) >> 25);
             rec.kindB[0] = 0x29;
             rec.kindB[1] = 0x21;
             rec.kindA[0] = 0x19;
@@ -785,7 +786,7 @@ extern "C" s32 RecordWatch_CheckPlay(Entry52A2B0 *entries) {
             rec.index[1] = 9;
             rec.best = RecordWatch_CheckRecord(entries, &rec);
         }
-        if (PL->x37 == 0xb) {
+        if (((MatchState *)G5288CC_P)->batter.batting->position == 0xb) {
             if (Match_IsSeasonMode()) {
                 rec.value[0] = (wB5288CC(rec.id, 0x80) >> 25) + 1;
             }
@@ -800,28 +801,28 @@ extern "C" s32 RecordWatch_CheckPlay(Entry52A2B0 *entries) {
         }
         if (Match_IsLifeMode()) {
             match = G5288CC_P;
-            team = &PL;
+            team = (T5288CC **)&((MatchState *)G5288CC_P)->batter.batting;
             rec.value[0] = (*team)->xA + LifeStats_GetHomeRunsUpTo((s16)game);
         } else {
-            rec.value[0] = PL->xA + ((wB5288CC(rec.id, 0x68) >> 4) & 0x3fff);
+            rec.value[0] = ((MatchState *)G5288CC_P)->batter.batting->homeRuns + ((wB5288CC(rec.id, 0x68) >> 4) & 0x3fff);
             match = G5288CC_P;
-            team = &PL;
+            team = (T5288CC **)&((MatchState *)G5288CC_P)->batter.batting;
         }
         rec.value[1] = (*team)->xA + ((wA5288CC(rec.id, 0x44) >> 2) & 0x3ff);
         if (rec.value[0] >= 100 && rec.value[0] - rec.value[0] / 50 * 50 == 0) {
             rec.value[1] = (*team)->xA + ((wA5288CC(rec.id, 0x44) >> 2) & 0x3ff);
             if (rec.best < 9) {
                 rec.best = 9;
-                match->x92 = rec.value[0];
+                ((MatchState *)match)->unk92 = rec.value[0];
             }
         }
     }
-    if (G5288CC_P->x3E <= 0x1e) {
+    if (((MatchState *)G5288CC_P)->lastResults[0] <= 0x1e) {
         group = 1;
         if (Match_IsSeasonMode()) {
-            rec.value[0] = PL->x7 + (wB5288CC(rec.id, 0x64) >> 18);
+            rec.value[0] = ((MatchState *)G5288CC_P)->batter.batting->hits + (wB5288CC(rec.id, 0x64) >> 18);
         }
-        rec.value[1] = PL->x7 + ((wA5288CC(rec.id, 0x40) >> 2) & 0x3ff);
+        rec.value[1] = ((MatchState *)G5288CC_P)->batter.batting->hits + ((wA5288CC(rec.id, 0x40) >> 2) & 0x3ff);
         rec.kindB[0] = 0x27;
         rec.kindB[1] = 0x1f;
         rec.kindA[0] = 0x17;
@@ -830,12 +831,12 @@ extern "C" s32 RecordWatch_CheckPlay(Entry52A2B0 *entries) {
         rec.index[1] = 0xb;
         rec.best = RecordWatch_CheckRecord(entries, &rec);
     }
-    if ((u8)(G5288CC_P->x3E + 0xf7) <= 8) {
+    if ((u8)(((MatchState *)G5288CC_P)->lastResults[0] + 0xf7) <= 8) {
         group = 2;
         if (Match_IsSeasonMode()) {
-            rec.value[0] = PL->x8 + ((wB5288CC(rec.id, 0x64) >> 4) & 0x3fff);
+            rec.value[0] = ((MatchState *)G5288CC_P)->batter.batting->doubles + ((wB5288CC(rec.id, 0x64) >> 4) & 0x3fff);
         }
-        rec.value[1] = PL->x8 + (wA5288CC(rec.id, 0x44) >> 22);
+        rec.value[1] = ((MatchState *)G5288CC_P)->batter.batting->doubles + (wA5288CC(rec.id, 0x44) >> 22);
         rec.kindB[0] = 0x26;
         rec.kindB[1] = 0x1e;
         rec.kindA[0] = 0x16;
@@ -844,12 +845,12 @@ extern "C" s32 RecordWatch_CheckPlay(Entry52A2B0 *entries) {
         rec.index[1] = 0xc;
         rec.best = RecordWatch_CheckRecord(entries, &rec);
     }
-    if ((u8)(G5288CC_P->x3E + 0xee) <= 8) {
+    if ((u8)(((MatchState *)G5288CC_P)->lastResults[0] + 0xee) <= 8) {
         group = 3;
         if (Match_IsSeasonMode()) {
-            rec.value[0] = PL->x9 + (wB5288CC(rec.id, 0x68) >> 18);
+            rec.value[0] = ((MatchState *)G5288CC_P)->batter.batting->triples + (wB5288CC(rec.id, 0x68) >> 18);
         }
-        rec.value[1] = PL->x9 + ((wA5288CC(rec.id, 0x44) >> 12) & 0x3ff);
+        rec.value[1] = ((MatchState *)G5288CC_P)->batter.batting->triples + ((wA5288CC(rec.id, 0x44) >> 12) & 0x3ff);
         rec.kindB[0] = 0x25;
         rec.kindB[1] = 0x1d;
         rec.kindA[0] = 0x15;
@@ -858,32 +859,32 @@ extern "C" s32 RecordWatch_CheckPlay(Entry52A2B0 *entries) {
         rec.index[1] = 0xd;
         rec.best = RecordWatch_CheckRecord(entries, &rec);
     }
-    if (G5288CC_P->x3E <= 0x1e) {
+    if (((MatchState *)G5288CC_P)->lastResults[0] <= 0x1e) {
         if (Match_IsLifeMode()) {
             match = G5288CC_P;
-            team = &PL;
+            team = (T5288CC **)&((MatchState *)G5288CC_P)->batter.batting;
             rec.value[0] = (*team)->x7 + LifeStats_GetHitsUpTo((s16)game);
         } else {
-            rec.value[0] = PL->x7 + (wB5288CC(rec.id, 0x64) >> 18);
+            rec.value[0] = ((MatchState *)G5288CC_P)->batter.batting->hits + (wB5288CC(rec.id, 0x64) >> 18);
             match = G5288CC_P;
-            team = &PL;
+            team = (T5288CC **)&((MatchState *)G5288CC_P)->batter.batting;
         }
         rec.value[1] = (*team)->x7 + ((wA5288CC(rec.id, 0x40) >> 2) & 0x3ff);
         if (rec.value[0] >= 1000 && rec.value[0] % 500 == 0) {
             if (rec.best < 10) {
                 rec.best = 10;
-                match->x92 = rec.value[0];
+                ((MatchState *)match)->unk92 = rec.value[0];
             }
         }
     }
     if (((FieldPlay *)gField)->runs || ((FieldPlay *)gField)->lastRuns) {
         if (Match_IsLifeMode()) {
-            team = &PL;
+            team = (T5288CC **)&((MatchState *)G5288CC_P)->batter.batting;
             rec.value[0] = (*team)->xB + LifeStats_GetRunsBattedInUpTo((s16)game);
         } else {
             s32 n = nB5288CC(rec.id);
-            team = &PL;
-            now = PL->xB;
+            team = (T5288CC **)&((MatchState *)G5288CC_P)->batter.batting;
+            now = ((MatchState *)G5288CC_P)->batter.batting->runsBattedIn;
             before = (*(u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * n + 0x6c) >> 18);
             rec.value[0] = now + before;
         }
@@ -898,18 +899,18 @@ extern "C" s32 RecordWatch_CheckPlay(Entry52A2B0 *entries) {
         if (rec.value[0] >= 1000) {
             u8 *stats = gField;
             u32 n = rec.value[0] / 500;
-            if (n != (rec.value[0] - stats[0x19] - stats[0x1a]) / 500 && rec.best < 8) {
+            if (n != (rec.value[0] - ((FieldPlay *)stats)->runs - ((FieldPlay *)stats)->lastRuns) / 500 && rec.best < 8) {
                 rec.best = 8;
-                G5288CC_P->x92 = n * 500;
+                ((MatchState *)G5288CC_P)->unk92 = n * 500;
             }
         }
     }
     {
-        T5288CC *p = PL;
-        u32 hr = p->xA;
-        u32 hits = p->x7;
-        u32 two = p->x8;
-        u32 three = p->x9;
+        T5288CC *p = (T5288CC *)((MatchState *)G5288CC_P)->batter.batting;
+        u32 hr = ((BattingLine *)p)->homeRuns;
+        u32 hits = ((BattingLine *)p)->hits;
+        u32 two = ((BattingLine *)p)->doubles;
+        u32 three = ((BattingLine *)p)->triples;
         u32 one = hits - hr - two - three;
         if (rec.best == 0 && hr != 0 && one != 0 && two != 0 && three != 0) {
             if ((group == 1 && one == 1) || (group == 2 && two == 1) || (group == 3 && three == 1) || (group == 4 && hr == 1)) {
@@ -917,7 +918,7 @@ extern "C" s32 RecordWatch_CheckPlay(Entry52A2B0 *entries) {
             }
         }
     }
-    (*(G5288CC **)&gMatch)->x98 = (*(G5288CC **)&gMatch)->x18;
+    ((MatchState *)*(G5288CC **)&gMatch)->unk98 = ((MatchState *)*(G5288CC **)&gMatch)->leftBatter;
     return rec.best;
 }
 #pragma use_lmw_stmw reset
@@ -959,14 +960,14 @@ extern "C" s32 RecordWatch_CheckStrikeout(Entry52A2B0 *entries) {
     u32 b;
     s32 r;
     u16 id;
-    id = find529D50(*(L529D50 **)((u8 *)gMatch + 0x20000 - 0x610c), *(u32 *)((u8 *)gMatch + 0x20000 - 0x6060));
+    id = find529D50(((L529D50 *)gMatch->teams[1]), ((u32)gMatch->fielder[0].who));
     if (Match_IsLifeMode()) {
-        a = (*(u8 **)((u8 *)gMatch + 0x20000 - 0x6054))[0x10];
+        a = ((PitchingLine *)gMatch->fielder[0].record)->strikeouts;
         b = a + LifeStats_GetStrikeoutsUpTo((s16)(Season_GetYearIndex() + 1));
     } else {
         s32 n = id - gPlayerPostseasonStatsFirstId;
         if (n < 0) n = 0;
-        a = (*(u8 **)((u8 *)gMatch + 0x20000 - 0x6054))[0x10];
+        a = ((PitchingLine *)gMatch->fielder[0].record)->strikeouts;
         b = a + (*(u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * n + 0x58) >> 18);
     }
     {
@@ -985,7 +986,7 @@ extern "C" s32 RecordWatch_CheckStrikeout(Entry52A2B0 *entries) {
     if (RecordWatch_TryTie(entries, 0xb, 0xf, id, a) && r < 0xb) r = 0xb;
     if (b >= 1000 && b % 500 == 0 && r < 7) {
         r = 7;
-        ((MatchState *)gMatch)->unk92 = b;
+        gMatch->unk92 = b;
     }
     return r;
 }
@@ -1081,9 +1082,9 @@ typedef struct { u32 a; u32 b; s32 c; u8 d; u8 pad[3]; } K52A394;
 s32 RecordWatch_GetValueToBeat(K52A394 *k, s32 kind) {
     u16 v;
     if (kind == 7 || kind == 0xf) {
-        v = find52A394((u32 *)((u8 *)gMatch + 0x20000 - 0x6060), (L52A394 **)((u8 *)gMatch + 0x20000 - 0x610c));
+        v = find52A394((u32 *)((u8 *)&gMatch->fielder[0].who), (L52A394 **)((u8 *)&gMatch->teams[1]));
     } else {
-        v = find52A394((u32 *)((u8 *)gMatch + 0x20000 - 0x60f0), (L52A394 **)((u8 *)gMatch + 0x20000 - 0x6110));
+        v = find52A394((u32 *)((u8 *)&gMatch->batter.who), (L52A394 **)((u8 *)gMatch->teams));
     }
     if (v == k[kind].a && v == k[kind].b && k[kind].d == 0) return 0;
     return k[kind].c;

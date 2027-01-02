@@ -1,5 +1,10 @@
 /* RowWidgetList, CellStripList and CellStripListIter. Code from 0x5AF294 to 0x5B0018 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/cell_strip_list_data.h"
+#include "game/season/ui/stats_list_attachment_data.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
+#include "game/season/ui/stats_row_list_data.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
@@ -18,15 +23,7 @@
 #include "game/ui/batter_grade_row.h"
 
 /* Row Widget List: 0x10C bytes. */
-typedef struct RowWidgetList {
-    /* 000 */ void *vtable;
-    /* 004 */ s32 unk4;
-    /* 008 */ s32 unk8;
-    /* 00C */ s32 unkC;
-    u8 pad10[0x8];
-    /* 018 */ void *unk18;
-    u8 pad1C[0xF0];
-} RowWidgetList;
+#include "game/season/ui/row_widget_list_data.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -363,11 +360,15 @@ extern "C" void TabbedRowList_BuildRows(S5AF294 *self, void *arg1_) {
 
 #pragma dont_inline on
 
+typedef struct CellSpec {
+    /* 0000 */ f32 unk0[4];
+    /* 0010 */ u8 obj10[0x4];
+} CellSpec;
 void *CellSpec_Init(void *arg0) {
     ((s32 *)arg0)[0] = 0;
     ((s32 *)arg0)[1] = 0;
-    ((f32 *)arg0)[2] = 0.0f;
-    Math_ClearVec4((char *)arg0 + 0x10);
+    ((CellSpec *)arg0)->unk0[2] = 0.0f;
+    Math_ClearVec4(((CellSpec *)arg0)->obj10);
     return arg0;
 }
 
@@ -393,7 +394,7 @@ void *RowWidgetList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    RowWidgetList_InitBlock((char *)arg0 + 0x10);
+    RowWidgetList_InitBlock(((RowWidgetList *)arg0)->obj10);
     return arg0;
 }
 
@@ -415,24 +416,24 @@ s32 *RowWidgetList_At(void *, u32);
 s32 *RowWidgetList_At(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(RowWidgetList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 s32 *RowWidgetList_At_5AF8E8(void *, u32);
 s32 *RowWidgetList_At_5AF8E8(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(RowWidgetList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 int RowWidgetList_ReadCount(int* arg0) { return arg0[1]; }
@@ -445,8 +446,8 @@ int RowWidgetList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((RowWidgetList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
+    (*(void **)&((ListBlock *)node)->prev) = ((RowWidgetList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((RowWidgetList *)arg0)->obj10;
     *(void **)((char *)((RowWidgetList *)arg0)->unk18 + 4) = node;
     ((RowWidgetList *)arg0)->unk18 = node;
     ((RowWidgetList *)arg0)->unk8 += 1;
@@ -458,12 +459,12 @@ s32 *StatsListAttachment_At(void *, u32);
 s32 *StatsListAttachment_At(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(StatsListAttachment, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 s32 *StatsListAttachment_GetAt(void *, u32);
@@ -516,17 +517,17 @@ s32 *ColumnWidthList_GetEntry(void *arg0, u32 arg1) {
 #pragma dont_inline on
 void *StatsRowList_Create(void *arg0) {
     GridScrollList_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14F2C0);
-    StatsListDisplay_CreatePositionedList((char *)arg0 + 0x960);
-    ScrollNodeList_Init((char *)arg0 + 0xbf0);
-    RowWidgetList_Create((char *)arg0 + 0xd10);
-    CellStripList_Create((char *)arg0 + 0xe30);
-    memset((char *)arg0 + 0xf50, 0, 8);
+    ((StatsRowList *)arg0)->vtable = ((u8 *)lbl_1_data_14F2C0);
+    StatsListDisplay_CreatePositionedList(((StatsRowList *)arg0)->obj960);
+    ScrollNodeList_Init(((StatsRowList *)arg0)->objBF0);
+    RowWidgetList_Create(((StatsRowList *)arg0)->objD10);
+    CellStripList_Create(((StatsRowList *)arg0)->objE30);
+    memset(((StatsRowList *)arg0)->objF50, 0, 8);
     return arg0;
 }
 #pragma dont_inline reset
 void *CellStripList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_14F33C);
+    ((CellStripList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_14F33C);
     CellStripList_CreateBase(arg0);
     return arg0;
 }
@@ -545,10 +546,10 @@ void *CellStripList_Destroy(register void *arg0, register int arg1) {
 
 void *StatsRowList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        CellStripList_Destroy((u8 *)arg0 + 0xE30, -1);
-        LifeStatsCells_DestroyTextList((u8 *)arg0 + 0xD10, -1);
-        LifeStatsCells_DestroyRowList((u8 *)arg0 + 0xBF0, -1);
-        StatsListDisplay_Destroy((u8 *)arg0 + 0x960, -1);
+        CellStripList_Destroy(((StatsRowList *)arg0)->objE30, -1);
+        LifeStatsCells_DestroyTextList(((StatsRowList *)arg0)->objD10, -1);
+        LifeStatsCells_DestroyRowList(((StatsRowList *)arg0)->objBF0, -1);
+        StatsListDisplay_Destroy(((StatsRowList *)arg0)->obj960, -1);
         GridScrollList_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -612,8 +613,12 @@ int CellStripListIter_NotEqual(void *arg0, void *arg1) {
     return !CellStripListIter_Equal(arg0, arg1);
 }
 
+typedef struct CellStripListIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+} CellStripListIter;
 int CellStripListIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((CellStripListIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -629,12 +634,12 @@ void CellStripList_Begin(void *arg0, u32 arg1) {
 #pragma dont_inline on
 void CellStripListIter_Init(void *arg0, s32 arg1, s32 arg2);
 void CellStripListIter_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((CellStripListIter *)arg0)->unk0 = arg1;
+    *(s32 *)&((CellStripListIter *)arg0)->unk4 = arg2;
 }
 
 s32 *CellStripListIter_Deref(void *arg0) {
-    return CellStripList_FindEntry(((void **)arg0)[1], ((u32 *)arg0)[0]);
+    return CellStripList_FindEntry(((void * *)&((CellStripListIter *)arg0)->unk0)[1], ((u32 *)arg0)[0]);
 }
 
 #pragma dont_inline reset

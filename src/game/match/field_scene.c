@@ -21,6 +21,8 @@
 #include "engine/gfx/camera.h"
 #include "game/model/model_set.h"
 #include "engine/file/file_data.h"
+#include "game/match/game_state.h"
+#include "game/match/input_pad.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -173,13 +175,13 @@ extern MatchState *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->batter.form < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
+    if (Traits_HasOppositeField((u8 *)((Player *)gMatch->batter.who)->traits) != 0 && gMatch->batter.form < 4) {
         return 1;
     }
     return 0;
@@ -847,13 +849,13 @@ static inline s32 InBullpen314F98(void) {
     u8 player;
 
     plan = H314F98;
-    team = plan + *(u16 *)(plan + 6) * 0x17;
+    team = plan + ((GameState *)plan)->menuSide * 0x17;
     i = team[0x105];
     end = i + (team[0x111] + team[0x113]);
-    player = (&(gMatch->teams[1])[plan[0x28B] * 6])[8];
+    player = ((MatchTeam *)gMatch->teams[1])->rows[((GameState *)plan)->pitcherRow].player;
     found = 0;
     for (; i < end; i++) {
-        if (player == plan[i * 6 + 0x2BD]) {
+        if (player == ((GameState *)plan)->savedRows[i].player) {
             found = 1;
             break;
         }
@@ -871,13 +873,13 @@ static inline s32 ChangePitcher314F98(void) {
 
     q = gMatch->teams[0];
     m = ((MatchTeam *)q)->current;
-    e = q + m * 6;
+    e = &((MatchTeam *)q)->rows[m - 2].unk5;
     v = e[8];
-    if (v != H314F98[0x2A2]) {
+    if (v != ((GameState *)H314F98)->savedBatter) {
         p = q + v * 0x2C;
         (*(u8 **)(p + 0x10C))[0x36] = 0xB;
         (*(u8 **)(p + 0x10C))[0x37] = 0xB;
-        Lineup_AddAppearance(*(u16 *)(H314F98 + 6), m, v);
+        Lineup_AddAppearance(((GameState *)H314F98)->menuSide, m, v);
         return 1;
     }
     return 0;
@@ -913,7 +915,7 @@ static inline u8 SlotOf3152F8(s32 off) {
     n = gMatch->hasDesignatedHitter;
     n += 9;
     for (i = 0; i < n; i++) {
-        if (v == (gMatch->teams[0])[i * 6 + 8]) {
+        if (v == ((MatchTeam *)gMatch->teams[0])->rows[i].player) {
             found = i;
             break;
         }
@@ -932,7 +934,7 @@ static inline void MoveRunner3152F8(s32 off, s32 cur) {
         p[0xFD] = *(u8 *)(*(u8 **)(p + 0x104) + 0x70) == 1;
         (*(u8 **)(p + 0x10C))[0x36] = 0xC;
         (*(u8 **)(p + 0x10C))[0x37] = 0xC;
-        Lineup_AddAppearance(*(u16 *)(H3152F8 + 6), SlotOf3152F8(off), v);
+        Lineup_AddAppearance(((GameState *)H3152F8)->menuSide, SlotOf3152F8(off), v);
     }
 }
 /* the three runners: first, second and third base */
@@ -953,7 +955,7 @@ static inline s32 InBullpen315554(u8 player, u8 *plan, u16 id) {
     i = team[0x105];
     end = i + (team[0x111] + team[0x113]);
     for (; i < end; i++) {
-        if (player == plan[i * 6 + 0x2BD]) {
+        if (player == ((GameState *)plan)->savedRows[i].player) {
             found = 1;
             break;
         }
@@ -1022,7 +1024,7 @@ typedef struct FieldScene {
     /* 0060 */ void *unk60;
     /* 0064 */ void *unk64;
     /* 0068 */ u8 pad68[0x8];
-    /* 0070 */ u8 obj70[0x1994];
+    /* 0070 */ u8 modelSet[0x1994];
     /* 1A04 */ void *unk1A04;
     /* 1A08 */ u8 unk1A08;
     /* 1A09 */ u8 unk1A09;
@@ -1032,20 +1034,20 @@ void *FieldScene_Create(void *arg0, s32 arg1) {
     ((FieldScene *)arg0)->unk0 = ((const u8 *)lbl_1_data_1254D0);
     ((FieldScene *)arg0)->unk38 = 0;
     ((FieldScene *)arg0)->unk3C = arg1;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    M2C_FIELD(arg0, s32 *, 0x64) = 0;
-    ModelSet_Create(((FieldScene *)arg0)->obj70);
-    M2C_FIELD(arg0, s32 *, 0x1A04) = 0;
+    *(s32 *)&((FieldScene *)arg0)->unk54 = 0;
+    *(s32 *)&((FieldScene *)arg0)->unk58 = 0;
+    *(s32 *)&((FieldScene *)arg0)->unk5C = 0;
+    *(s32 *)&((FieldScene *)arg0)->unk60 = 0;
+    *(s32 *)&((FieldScene *)arg0)->unk64 = 0;
+    ModelSet_Create(((FieldScene *)arg0)->modelSet);
+    *(s32 *)&((FieldScene *)arg0)->unk1A04 = 0;
     ((FieldScene *)arg0)->unk1A08 = 0;
     ((FieldScene *)arg0)->unk1A09 = 1;
     ((FieldScene *)arg0)->unk40 = 0;
     ((FieldScene *)arg0)->unk44 = 0;
     ((FieldScene *)arg0)->unk48 = 0;
     ((FieldScene *)arg0)->unk4C = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    *(s32 *)&((FieldScene *)arg0)->unk50 = 0;
     return arg0;
 }
 
@@ -1099,23 +1101,23 @@ extern "C" void FieldScene_Release(void *arg0) {
     }
     if (((VDel316608 *)((FieldScene *)arg0)->unk58) != 0) {
         delete ((VDel316608 *)((FieldScene *)arg0)->unk58);
-        *(VDel316608 **)((u8 *)&((FieldScene *)arg0)->unk58) = 0;
+        *(VDel316608 **)&((FieldScene *)arg0)->unk58 = 0;
     }
     if (((VDel316608 *)((FieldScene *)arg0)->unk5C) != 0) {
         delete ((VDel316608 *)((FieldScene *)arg0)->unk5C);
-        *(VDel316608 **)((u8 *)&((FieldScene *)arg0)->unk5C) = 0;
+        *(VDel316608 **)&((FieldScene *)arg0)->unk5C = 0;
     }
     if (((VDel316608 *)((FieldScene *)arg0)->unk60) != 0) {
         delete ((VDel316608 *)((FieldScene *)arg0)->unk60);
-        *(VDel316608 **)((u8 *)&((FieldScene *)arg0)->unk60) = 0;
+        *(VDel316608 **)&((FieldScene *)arg0)->unk60 = 0;
     }
     if (((VDel316608 *)((FieldScene *)arg0)->unk64) != 0) {
         delete ((VDel316608 *)((FieldScene *)arg0)->unk64);
-        *(VDel316608 **)((u8 *)&((FieldScene *)arg0)->unk64) = 0;
+        *(VDel316608 **)&((FieldScene *)arg0)->unk64 = 0;
     }
     if (((VDel316608 *)((FieldScene *)arg0)->unk54) != 0) {
         delete ((VDel316608 *)((FieldScene *)arg0)->unk54);
-        *(VDel316608 **)((u8 *)&((FieldScene *)arg0)->unk54) = 0;
+        *(VDel316608 **)&((FieldScene *)arg0)->unk54 = 0;
     }
 }
 
@@ -1305,16 +1307,16 @@ void FieldScene_Build(u8 *arg0) {
 void FieldScene_Update(u8 *arg0) {
     extern s8 *gGameState;
     if (((FieldScene *)arg0)->unk38 == 5) {
-        if (arg0[0x1A08] != 0) {
+        if (((FieldScene *)arg0)->unk1A08 != 0) {
             ((FieldScene *)arg0)->unk38 = 6;
             Fade_CoverWith(10, 0, 0, 0);
         }
-        if ((*(u32 *)((u8 *)Input_GetPad(0) + 0x14) & 0x3C1) != 0 || (*(u32 *)((u8 *)Input_GetPad(1) + 0x14) & 0x3C1) != 0) {
-            arg0[0x1A08] = 1;
+        if ((((InputPad *)Input_GetPad(0))->pressed & 0x3C1) != 0 || (((InputPad *)Input_GetPad(1))->pressed & 0x3C1) != 0) {
+            ((FieldScene *)arg0)->unk1A08 = 1;
         }
-        if (((u8 *)gGameState)[0x2B8] == 0 || ((u8 *)gGameState)[0x2B9] == 0) {
-            if ((*(u32 *)((u8 *)Input_GetPad(0) + 0x14) & 4) != 0 || (*(u32 *)((u8 *)Input_GetPad(1) + 0x14) & 4) != 0) {
-                arg0[0x1A08] = 1;
+        if (((GameState *)gGameState)->controllers[0] == 0 || ((GameState *)gGameState)->controllers[1] == 0) {
+            if ((((InputPad *)Input_GetPad(0))->pressed & 4) != 0 || (((InputPad *)Input_GetPad(1))->pressed & 4) != 0) {
+                ((FieldScene *)arg0)->unk1A08 = 1;
             }
         }
     }

@@ -3,6 +3,7 @@
 #define GAME_SEASON_TYPES_H
 
 #include "common.h"
+#include "game/season/condition_data.h"
 
 #pragma cplusplus on
 
@@ -1072,17 +1073,6 @@ typedef struct Unk5BDF48 {
     u32 b : 10;
     u32 pad : 12;
 } Unk5BDF48;
-
-typedef struct Unk5C15B0 {
-    u32 unk0;
-    s32 fatigue : 8;
-    s32 form : 6;
-    u32 energy : 10;
-    u32 unk4_24 : 4;
-    u32 unk4_28 : 4;
-    u32 absence : 4;
-    u32 unk8_4 : 28;
-} Unk5C15B0;
 
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 

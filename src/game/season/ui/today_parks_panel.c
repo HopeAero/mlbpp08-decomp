@@ -1,5 +1,9 @@
 /* TodayParksPanel, TodayParkStore and TodayParkList. Code from 0x5C94B0 to 0x5C9C80 of ovl_main. */
 #include "common.h"
+#include "game/season/today_park_entry_data.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
+#include "game/season/today_park_store_data.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -93,15 +97,19 @@ void *TodayParksPanel_Create(void *arg0) {
     Pane_Create(arg0);
     ((TodayParksPanel *)arg0)->unk0 = ((u8 *)lbl_1_data_1504C0);
     TodayParkList_Create(((TodayParksPanel *)arg0)->objE4);
-    M2C_FIELD(arg0, s32 *, 0x304) = 0;
-    M2C_FIELD(arg0, s32 *, 0x308) = 0;
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
+    *(s32 *)&((TodayParksPanel *)arg0)->unk304 = 0;
+    *(s32 *)&((TodayParksPanel *)arg0)->unk308 = 0;
+    *(s32 *)&((TodayParksPanel *)arg0)->unkDC = 0;
+    *(s32 *)&((TodayParksPanel *)arg0)->unkE0 = 0;
     return arg0;
 }
 
+typedef struct TodayParkList {
+    /* 0000 */ u8 pad0[0x21C];
+    /* 021C */ u32 unk21C;
+} TodayParkList;
 void *TodayParkList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x21C) = (u32)((u8 *)lbl_1_data_150500);
+    ((TodayParkList *)arg0)->unk21C = (u32)((u8 *)lbl_1_data_150500);
     TodayParkStore_Create(arg0);
     return arg0;
 }
@@ -127,11 +135,11 @@ extern "C" void *TodayParksPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 off;
         u32 i;
-        *(void **)arg0 = ((u8 *)lbl_1_data_1504C0);
+        ((TodayParksPanel *)arg0)->unk0 = ((u8 *)lbl_1_data_1504C0);
         for (i = 0, off = 0; i < 2; i++, off += 4) {
-            if (*(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xDC)) {
-                delete *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xDC);
-                *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xDC) = 0;
+            if (*(VObjDel44E4D4 * *)((u8 *)&((TodayParksPanel *)arg0)->unkDC + off)) {
+                delete *(VObjDel44E4D4 **)((u8 *)&((TodayParksPanel *)arg0)->unkDC + off);
+                *(VObjDel44E4D4 * *)((u8 *)&((TodayParksPanel *)arg0)->unkDC + off) = 0;
             }
         }
         if (((VObjDel44E4D4 *)((TodayParksPanel *)arg0)->unk304)) {
@@ -167,7 +175,7 @@ extern "C" void TodayParksPanel_Build(void *arg0) {
     Fader_SetForgetsAtEnd(p, 0);
     for (i = 0; i < 2; i++) {
         void *q = TodayParkPicture_New(arg0);
-        ((void **)arg0)[0x37 + i] = q;
+        ((void * *)&((TodayParksPanel *)arg0)->unk0)[0x37 + i] = q;
         Pane_SetRoot(q, 0);
     }
     ((Obj5C96F8 *)((TodayParksPanel *)arg0)->unk304)->vf18(((TodayParksPanel *)arg0)->unkE0);
@@ -185,7 +193,7 @@ extern "C" void TodayParkPicture_Show(void *, s32, s32);
 #pragma cplusplus reset
 
 void TodayParksPanel_ListToday(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x308) = 0;
+    *(s32 *)&((TodayParksPanel *)arg0)->unk308 = 0;
     TodayParkPicture_ListToday(((TodayParksPanel *)arg0)->objE4);
 }
 
@@ -194,11 +202,11 @@ void TodayParksPanel_ListToday(void *arg0) {
 extern "C" void TodayParksPanel_ShowCurrent(void *arg0) {
     u8 *self = (u8 *)arg0;
     if (TodayParkList_GetAt(((TodayParksPanel *)self)->objE4, ((TodayParksPanel *)self)->unk308)[0] != (s32)fn_1_5C98B8(((TodayParksPanel *)self)->unkDC) ||
-        TodayParkList_GetAt(self + 0xE4, ((TodayParksPanel *)self)->unk308)[1] != fn_1_5C98C0(((TodayParksPanel *)self)->unkDC)) {
+        TodayParkList_GetAt(self + OFFSET_OF(TodayParksPanel, objE4), ((TodayParksPanel *)self)->unk308)[1] != fn_1_5C98C0(((TodayParksPanel *)self)->unkDC)) {
         TodayParkPicture_Show(((TodayParksPanel *)self)->unkE0, (s32)fn_1_5C98B8(((TodayParksPanel *)self)->unkDC), fn_1_5C98C0(((TodayParksPanel *)self)->unkDC));
         (((Obj5C9E40 *)((TodayParksPanel *)self)->unkE0))->vf10(1);
         u32 n = ((TodayParksPanel *)self)->unk308;
-        TodayParkPicture_Show(((TodayParksPanel *)self)->unkDC, TodayParkList_GetAt(self + 0xE4, n)[0], n >> 1);
+        TodayParkPicture_Show(((TodayParksPanel *)self)->unkDC, TodayParkList_GetAt(self + OFFSET_OF(TodayParksPanel, objE4), n)[0], n >> 1);
         (((V5C97A4 *)((TodayParksPanel *)self)->unk304))->vf14(1.0f);
         (((V5C97A4 *)((TodayParksPanel *)self)->unk304))->vf0C(5, 0.0f);
     }
@@ -220,10 +228,10 @@ s32 *TodayParkList_GetAt(void *arg0, u32 arg1) {
 
 void TodayParksPanel_Step(u8 *arg0) {
     if (TodayParkList_GetCount(((TodayParksPanel *)arg0)->objE4) == 1 ||
-        TodayParkList_GetCount(arg0 + 0xE4) > ((TodayParksPanel *)arg0)->unk308) {
+        TodayParkList_GetCount(arg0 + OFFSET_OF(TodayParksPanel, objE4)) > ((TodayParksPanel *)arg0)->unk308) {
         TodayParksPanel_ShowCurrent(arg0);
     }
-    (*(s32 *)(arg0 + 0x308))++;
+    (*(s32 *)&((TodayParksPanel *)arg0)->unk308)++;
 }
 
 u32 TodayParkList_GetCount(void *arg0) {
@@ -250,7 +258,7 @@ void *TodayParkStore_Create(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    TodayParkChunk_Create((char *)arg0 + 0x10);
+    TodayParkChunk_Create(((TodayParkStore *)arg0)->firstBlock);
     return arg0;
 }
 
@@ -259,11 +267,11 @@ void *TodayParkChunk_Destroy(void *, s32);
 
 void *TodayParkStore_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15050C);
+        ((TodayParkStore *)arg0)->vtable = ((u8 *)lbl_1_data_15050C);
         TodayParkStore_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        TodayParkChunk_Destroy((char *)arg0 + 0x10, -1);
+        *(int *)(((TodayParkStore *)arg0)->lastBlock + 4) = 0;
+        *(int *)&((TodayParkStore *)arg0)->lastBlock = 0;
+        TodayParkChunk_Destroy(((TodayParkStore *)arg0)->firstBlock, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -278,17 +286,17 @@ int TodayParkStore_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int TodayParkStore_Clear(void *arg0) {
     Cls5C9A74 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Cls5C9A74 **)((char *)arg0 + 0x14);
+    *(s32 *)(((TodayParkStore *)arg0)->lastBlock + 4) = 0;
+    *(s32 *)&((TodayParkStore *)arg0)->lastBlock = 0;
+    p = ((Cls5C9A74 *)((TodayParkStore *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((void *)((TodayParkStore *)arg0)->lastBlock) = ((TodayParkStore *)arg0)->firstBlock;
+    ((TodayParkStore *)arg0)->unk14 = ((TodayParkStore *)arg0)->firstBlock;
+    ((TodayParkStore *)arg0)->count = 0;
+    ((TodayParkStore *)arg0)->blockCount = 1;
+    ((TodayParkStore *)arg0)->lastCount = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -302,28 +310,28 @@ typedef struct TodayParkChunk {
     /* 020C */ u8 obj20C[0x4];
 } TodayParkChunk;
 void *TodayParkChunk_Create(void *arg0) {
-    char *end = (char *)arg0 + 0x20c;
-    char *p = (char *)arg0 + 0xc;
+    char *end = (char *)arg0 + OFFSET_OF(TodayParkChunk, obj20C);
+    char *p = (char *)arg0 + OFFSET_OF(TodayParkChunk, objC);
     ((TodayParkChunk *)arg0)->unk0 = ((u8 *)lbl_1_data_150518);
     do {
         TodayParkEntry_Clear(p);
         p += 8;
     } while (p < end);
     ((TodayParkChunk *)arg0)->unk8 = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    *(s32 *)&((TodayParkChunk *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
 void TodayParkEntry_Clear(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((TodayParkEntry *)arg0)->unk0 = 0;
+    ((TodayParkEntry *)arg0)->unk4 = 0;
 }
 
 #pragma cplusplus on
 extern "C" void *TodayParkChunk_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Cls5C9B70 *p;
-        *(void **)arg0 = ((u8 *)lbl_1_data_150518);
+        ((TodayParkChunk *)arg0)->unk0 = ((u8 *)lbl_1_data_150518);
         p = ((Cls5C9B70 *)((TodayParkChunk *)arg0)->unk4);
         if (p != 0) {
             delete p;
@@ -338,12 +346,12 @@ extern "C" void *TodayParkChunk_Destroy(void *arg0, s32 arg1) {
 s32 *TodayParkChunk_GetAt(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(TodayParkChunk, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 8 + 0xc);
+    return (s32 *)(node + off * 8 + OFFSET_OF(ListBlock, items));
 }
 /* Free-agent market: every player of every team who becomes a free agent
    this winter (Contract_WillBeFreeAgent with 0 years) gets a market row with his

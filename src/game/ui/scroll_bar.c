@@ -1,5 +1,8 @@
 /* ScrollBar, SuccessLooksEditor and TableSlide. Code from 0x1BA0E0 to 0x1BB800 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/scroll_bar_data.h"
+#include "game/ui/slide_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
@@ -350,21 +353,6 @@ void *ScrollBar_Create(void *arg0, f32 k, void *font, void *n, void *page, void 
 }
 #pragma use_lmw_stmw reset
 
-typedef struct ScrollBar {
-    /* 0000 */ u8 pad0[0x3C];
-    /* 003C */ s32 unk3C;
-    /* 0040 */ s32 unk40;
-    /* 0044 */ u8 pad44[0x4];
-    /* 0048 */ s32 unk48;
-    /* 004C */ s32 unk4C;
-    /* 0050 */ u8 pad50[0x14];
-    /* 0064 */ void *unk64;
-    /* 0068 */ u8 pad68[0xC];
-    /* 0074 */ void *unk74;
-    /* 0078 */ void *unk78;
-    /* 007C */ void *unk7C;
-    /* 0080 */ void *unk80;
-} ScrollBar;
 #pragma cplusplus on
 /* Frees a scroll bar. */
 extern "C" void *ScrollBar_Destroy(void *arg0, s32 arg1) {
@@ -393,9 +381,9 @@ extern "C" void *ScrollBar_Destroy(void *arg0, s32 arg1) {
             *(VObjDel44E4D4 **)((u8 *)&((ScrollBar *)arg0)->unk80) = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
-            if (*(VObjDel44E4D4 **)((u8 *)((u32)arg0 + off) + 0x84) != 0) {
-                delete *(VObjDel44E4D4 **)((u8 *)((u32)arg0 + off) + 0x84);
-                *(VObjDel44E4D4 **)((u8 *)((u32)arg0 + i * 4) + 0x84) = 0;
+            if (*(VObjDel44E4D4 **)((u8 *)((u32)arg0 + off) + OFFSET_OF(ScrollBar, unk84)) != 0) {
+                delete *(VObjDel44E4D4 **)((u8 *)((u32)arg0 + off) + OFFSET_OF(ScrollBar, unk84));
+                *(VObjDel44E4D4 **)((u8 *)((u32)arg0 + i * 4) + OFFSET_OF(ScrollBar, unk84)) = 0;
             }
         }
         UpdateTask_Destroy(arg0, 0);
@@ -464,7 +452,7 @@ void fn_1_1BA590(void) {}
 /* Tells a scroll bar how many rows the list has. */
 s32 ScrollBar_SetCount(void *arg0, s32 arg1) {
     if (arg1 >= 0) {
-        ((ScrollBar *)arg0)->unk3C = arg1;
+        ((ScrollBar *)arg0)->count = arg1;
         return ScrollBar_Resize(arg0, ((ScrollBar *)arg0)->unk4C);
     }
 }
@@ -541,8 +529,8 @@ void ScrollBar_SetLength(u8 *arg0, s32 arg1) {
         s32 i = ((ScrollBar *)arg0)->unk4C;
         ((ScrollBar *)arg0)->unk48 = arg1 - (((const E14D28 *)lbl_1_rodata_14D28)[i].w[2] + ((const E14D28 *)lbl_1_rodata_14D28)[i].w[10]);
     }
-    if (*(s32 *)(arg0 + 0x48) <= 0) {
-        *(s32 *)(arg0 + 0x48) = 1;
+    if (*(s32 *)(arg0 + OFFSET_OF(ScrollBar, unk48)) <= 0) {
+        *(s32 *)(arg0 + OFFSET_OF(ScrollBar, unk48)) = 1;
     }
     ScrollBar_Resize(arg0, ((ScrollBar *)arg0)->unk4C);
 }
@@ -578,14 +566,14 @@ extern "C" void ScrollBar_Show(u8 *arg0, s32 arg1) {
 
 /* Turns the two arrow buttons of the bar on or off. */
 void ScrollBar_EnableArrows(u8 *arg0, s32 arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x84);
+    u8 *p = ((ScrollBar *)arg0)->unk84[0];
     if (arg1 != 0) {
         p[0x1EC] = 0;
         ButtonIcon_SetFrame(p, 0);
     } else {
         p[0x1EC] = 1;
     }
-    p = *(u8 **)(arg0 + 0x88);
+    p = ((ScrollBar *)arg0)->unk84[1];
     if (arg1 != 0) {
         p[0x1EC] = 0;
         ButtonIcon_SetFrame(p, 0);
@@ -772,25 +760,27 @@ s32 ScrollBar_Resize(void *arg0, s32 dir) {
     }
 }
 typedef struct TableSlide {
-    /* 0000 */ s32 unk0;
-    /* 0004 */ u8 unk4;
-    /* 0005 */ u8 unk5;
-    /* 0006 */ u8 pad6[0x2E];
-    /* 0034 */ u8 obj34[0xC];
-    /* 0040 */ u8 obj40[0x4];
+    /* 00 */ void *vtbl;
+    /* 04 */ u8 unk4;
+    /* 05 */ u8 unk5;
+    /* 06 */ u8 pad6[0x2];
+    /* 08 */ u8 unk8[0x2C];
+    /* 34 */ u8 obj34[12];
+    /* 40 */ Slide slide;
 } TableSlide;
+
 #pragma opt_propagation reset
 /* Sets up the movement of a big table with fixed headings: six parts, each with what it follows. */
 void *TableSlide_Create(void *a) {
     u8 *p;
     u8 *arg0 = a;
     p = (u8 *)&((TableSlide *)arg0)->unk4;
-    *(void **)arg0 = ((u8 *)lbl_1_data_45568);
+    ((TableSlide *)arg0)->vtbl = ((u8 *)lbl_1_data_45568);
     do {
         TableSlide_InitPart(p);
         p += 8;
     } while (p < ((TableSlide *)arg0)->obj34);
-    Slide_Create(((TableSlide *)arg0)->obj40);
+    Slide_Create(&((TableSlide *)arg0)->slide);
     TableSlide_SetFixedAcross(arg0, 0, 1);
     TableSlide_SetFixedDown(arg0, 0, 1);
     TableSlide_SetFixedAcross(arg0, 1, 1);
@@ -803,26 +793,26 @@ void *TableSlide_Create(void *a) {
     TableSlide_SetFixedDown(arg0, 4, 0);
     TableSlide_SetFixedAcross(arg0, 5, 0);
     TableSlide_SetFixedDown(arg0, 5, 1);
-    Slide_SetForgetsAtEnd(arg0 + 0x40, 1);
+    Slide_SetForgetsAtEnd(arg0 + OFFSET_OF(TableSlide, slide), 1);
     return arg0;
 }
 
 /* Leaves one part of the table empty. */
 void TableSlide_InitPart(void *arg0) {
-    ((TableSlide *)arg0)->unk0 = 0;
+    ((TableSlide *)arg0)->vtbl = 0;
     ((TableSlide *)arg0)->unk4 = 0;
     ((TableSlide *)arg0)->unk5 = 0;
 }
 
 /* Sets whether the slide forgets its drawings when it ends. */
 void Slide_SetForgetsAtEnd(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x2C) = arg1;
+    ((Slide *)arg0)->forgetsAtEnd = arg1;
 }
 
 /* Frees the movement of a table. */
 void *TableSlide_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        Slide_Destroy(((TableSlide *)arg0)->obj40, -1);
+        Slide_Destroy(&((TableSlide *)arg0)->slide, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -832,7 +822,7 @@ void *TableSlide_Destroy(void *arg0, s32 arg1) {
 
 /* Gives the drawing of one of the six parts of the table. */
 void TableSlide_SetPart(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD((char *)arg0 + arg2 * 8, s32 *, 4) = arg1;
+    M2C_FIELD((char *)arg0 + arg2 * 8, s32 *, OFFSET_OF(TableSlide, unk4)) = arg1;
 }
 
 #pragma cplusplus on
@@ -878,12 +868,12 @@ extern "C" void TableSlide_ScrollDown(O1BB438 *o, f32 a, f32 b) {
 
 /* Says if a part stays still when the table moves sideways. */
 void TableSlide_SetFixedAcross(u8 *arg0, int idx, u8 val) {
-    *(u8 *)(arg0 + (idx << 3) + 8) = val;
+    ((TableSlide *)arg0)->unk8[(idx << 3)] = val;
 }
 
 /* Says if a part stays still when the table moves up or down. */
 void TableSlide_SetFixedDown(u8 *arg0, int idx, u8 val) {
-    *(u8 *)(arg0 + (idx << 3) + 9) = val;
+    *(u8 *)(arg0 + (idx << 3) + OFFSET_OF(TableSlide, unk8[1])) = val;
 }
 
 void *SuccessLooksEditor_Create(void *);
@@ -944,10 +934,19 @@ void SuccessLooksEditor_Update(void) {
     LooksEditor_Update();
 }
 
+/* 0x16A10 bytes */
+typedef struct SuccessLooksEditor {
+    /* 0000 */ void *vtbl;
+    /* 0004 */ u8 pad4[0x2938];
+    /* 293C */ u8 obj293C[0xE4];
+    /* 2A20 */ int unk2A20;
+    /* 2A24 */ u8 pad2A24[0x13FEC];
+} SuccessLooksEditor;
+
 /* Tells how the appearance screen ended: accepted, cancelled or still open. */
 int SuccessLooksEditor_GetResult(void *arg0) {
     if (fn_1_1310C(arg0) == 7) {
-        return *(int *)((char *)arg0 + 0x2A20) != 0 ? 1 : -1;
+        return ((SuccessLooksEditor *)arg0)->unk2A20 != 0 ? 1 : -1;
     }
     return 0;
 }
@@ -955,7 +954,7 @@ int SuccessLooksEditor_GetResult(void *arg0) {
 extern u8 Player_Copy(void *);
 /* Gives the appearance screen the player to change. */
 u8 SuccessLooksEditor_LoadPlayer(void *arg0) {
-    return Player_Copy((u8 *)arg0 + 0x293C);
+    return Player_Copy(((SuccessLooksEditor *)arg0)->obj293C);
 }
 
 /* Takes out the player as the appearance screen left him. */

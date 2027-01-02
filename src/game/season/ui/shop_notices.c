@@ -1,5 +1,6 @@
 /* NoticeQueue, NoticeMap and ShopCardOffer. Code from 0x6D589C to 0x6D8484 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -34,7 +35,8 @@ typedef struct NoticeMap {
 
 /* Shop Card Offer: 0x210 bytes. */
 typedef struct ShopCardOffer {
-    u8 pad0[0xE0];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xDC];
     /* 0E0 */ s32 step;
     /* 00E4 */ u8 padE4[0xC];
     /* 00F0 */ u8 objF0[0x100];
@@ -45,7 +47,8 @@ typedef struct ShopCardOffer {
 
 /* Shop New Cards: 0x110 bytes. */
 typedef struct ShopNewCards {
-    u8 pad0[0xE0];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xDC];
     /* 0E0 */ s32 unkE0;
     /* 0E4 */ u8 *unkE4;
     /* 00E8 */ u8 objE8[0x1C];
@@ -55,7 +58,7 @@ typedef struct ShopNewCards {
 
 /* Shop Notices: 0x120 bytes. */
 typedef struct ShopNotices {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ void *unk4;
     /* 0008 */ u8 pad8[0x8];
     /* 0010 */ u8 obj10[0xE0];
@@ -164,6 +167,11 @@ void *NoticeMap_SetEntry(void *, s32 *, s32 *);
 void NoticeQueue_SetPlace(int *arg0, int arg1);
 void NoticeQueue_Clear(void *arg0);
 s32 NoticeQueue_DestroyEnd(s32 arg0, int arg1);
+typedef struct ExtraItem {
+    /* 0000 */ u8 pad0[0x14];
+    /* 0014 */ s8 unk14;
+    /* 0015 */ s8 unk15;
+} ExtraItem;
 extern void *lbl_1_data_163738[];
 extern void *lbl_1_data_163780[];
 extern void *ShopNotices_Get(void);
@@ -176,22 +184,23 @@ extern void TextWindow_SetSkipAllowed(void *, s32);
 void ExtraItem_Clear(s32 *arg0) {
     arg0[0] = -1;
     arg0[1] = -1;
-    *(s8 *)((u8 *)arg0 + 0x14) = -1;
-    *(s8 *)((u8 *)arg0 + 0x15) = -1;
+    ((ExtraItem *)arg0)->unk14 = -1;
+    ((ExtraItem *)arg0)->unk15 = -1;
     arg0[2] = -1;
     arg0[3] = -1;
     arg0[4] = -1;
 }
 
 typedef struct ShopTalk {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
 } ShopTalk;
 #pragma dont_inline on
 /* Starts a talk of the shop: a part of the screen with a window of text. */
 void *ShopTalk_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_163738);
+    ((ShopTalk *)arg0)->vtable = ((u8 *)lbl_1_data_163738);
     *(s32 *)((u8 *)&((ShopTalk *)arg0)->unkDC) = 0;
     Node_SetVisible(arg0, 0);
     return arg0;
@@ -231,7 +240,7 @@ int ShopNotices_GetScreen(int* arg0) { return arg0[1]; }
 void *ShopCardOffer_Create(void *arg0) {
     u8 *p = arg0;
     ShopTalk_Create(p);
-    *(void **)p = ((u8 *)lbl_1_data_163780);
+    ((ShopCardOffer *)p)->vtable = ((u8 *)lbl_1_data_163780);
     ((ShopCardOffer *)p)->step = 0;
     Picture_Create(((ShopCardOffer *)p)->objF0);
     *(s32 *)((u8 *)&((ShopCardOffer *)p)->unk1F0) = 0;
@@ -245,7 +254,7 @@ void *ShopCardOffer_Create(void *arg0) {
 extern "C" void *ShopCardOffer_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj_6D7BDC *obj = ((VObj_6D7BDC *)((ShopCardOffer *)arg0)->unk1F0);
-        *(void **)arg0 = ((u8 *)lbl_1_data_163780);
+        ((ShopCardOffer *)arg0)->vtable = ((u8 *)lbl_1_data_163780);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             ((ShopCardOffer *)arg0)->unk1F0 = 0;
@@ -288,10 +297,10 @@ extern "C" void ShopCardOffer_Update(VObj_6D5BE0 *arg0) {
     if (arg0->vf40() != 0) {
         ShopCardOffer_UpdateInput(arg0);
         if (SlideGroup_IsOver(((ShopCardOffer *)p)->obj1F4) == 0) {
-            SlideGroup_Update(p + 0x1F4);
-            if (SlideGroup_IsOver(p + 0x1F4) != 0) {
+            SlideGroup_Update(p + OFFSET_OF(ShopCardOffer, obj1F4));
+            if (SlideGroup_IsOver(p + OFFSET_OF(ShopCardOffer, obj1F4)) != 0) {
                 ShopCardOffer_EndSlide(arg0);
-                SlideGroup_Reset(p + 0x1F4);
+                SlideGroup_Reset(p + OFFSET_OF(ShopCardOffer, obj1F4));
             }
         }
     }
@@ -417,7 +426,7 @@ extern "C" void ShopCardOffer_SayWelcome(void *arg0) {
 
 #pragma dont_inline on
 s32 ShopTalk_GetWindow(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xDC);
+    return ((s32)((ShopTalk *)arg0)->unkDC);
 }
 
 #pragma cplusplus on
@@ -437,17 +446,17 @@ extern "C" void ShopCardOffer_BuildPoster(void *arg0) {
     ((ShopCardOffer *)p)->unk1F0 = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(((ShopCardOffer *)p)->unk1F0, FILE_env_shop, 0x4011B964);
     Screen_AttachNode(((ShopCardOffer *)p)->objF0, (void *)arg0);
-    Pane_SetRoot(p + 0xF0, 0);
-    Picture_SetData(p + 0xF0, SurfBuilder_Build(((ShopCardOffer *)p)->unk1F0, 1));
-    ((VObj_6D9F8C *)(p + 0xF0))->vf10(0);
+    Pane_SetRoot(p + OFFSET_OF(ShopCardOffer, objF0), 0);
+    Picture_SetData(p + OFFSET_OF(ShopCardOffer, objF0), SurfBuilder_Build(((ShopCardOffer *)p)->unk1F0, 1));
+    ((VObj_6D9F8C *)(p + OFFSET_OF(ShopCardOffer, objF0)))->vf10(0);
 }
 
 /* Slides in the poster of the baseball cards with its text. */
 extern "C" void ShopCardOffer_ShowPoster(void *arg0) {
     u8 *p = (u8 *)arg0;
     SlideGroup_AddFullScreen(((ShopCardOffer *)p)->obj1F4, ((ShopCardOffer *)p)->objF0);
-    SlideGroup_StartAll(p + 0x1F4, 1, 2, 0, 5);
-    ((VObj_6D9F8C *)(p + 0xF0))->vf10(1);
+    SlideGroup_StartAll(p + OFFSET_OF(ShopCardOffer, obj1F4), 1, 2, 0, 5);
+    ((VObj_6D9F8C *)(p + OFFSET_OF(ShopCardOffer, objF0)))->vf10(1);
     ShopCardOffer_SayOffer(arg0);
     ShopCardOffer_SetStep(arg0, 2);
     Sound_PlayEffect(Engine_GetSound(), 0x2191);
@@ -472,7 +481,7 @@ extern "C" void ShopCardOffer_HidePoster(void *arg0) {
 /* Prepares the talk that tells which baseball cards came in the packs bought. */
 void *ShopNewCards_Create(void *arg0) {
     ShopTalk_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1637C8);
+    ((ShopNewCards *)arg0)->vtable = ((u8 *)lbl_1_data_1637C8);
     ((ShopNewCards *)arg0)->unkE0 = 0;
     *(s32 *)((u8 *)&((ShopNewCards *)arg0)->unkE4) = 0;
     SlideGroup_Create(((ShopNewCards *)arg0)->objE8);
@@ -484,7 +493,7 @@ void *ShopNewCards_Create(void *arg0) {
 extern "C" void *ShopNewCards_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj_6D7BDC *obj = ((VObj_6D7BDC *)((ShopNewCards *)arg0)->shopCardList);
-        *(void **)arg0 = ((u8 *)lbl_1_data_1637C8);
+        ((ShopNewCards *)arg0)->vtable = ((u8 *)lbl_1_data_1637C8);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
             ((ShopNewCards *)arg0)->shopCardList = 0;
@@ -594,12 +603,18 @@ int CardList_HasMore(void *arg0, void *arg1) {
     return !CardList_IsSamePlace(arg0, arg1);
 }
 
+/* A place of a CardList: the number of the card and the list. */
+typedef struct CardListPlace {
+    s32 index;
+    void *list;
+} CardListPlace;
+
 /* Tells whether two places of a list of cards are the same. */
-int CardList_IsSamePlace(CardList *self, void *arg1) {
-    u32 first = (u32)self->unk4;
+int CardList_IsSamePlace(CardListPlace *self, void *arg1) {
+    u32 first = (u32)self->list;
     int result = 0;
-    if (first == *(u32 *)((u8 *)arg1 + 4) &&
-        self->unk0 == *(u32 *)arg1) {
+    if (first == (u32)((CardListPlace *)arg1)->list &&
+        *(u32 *)&self->index == *(u32 *)arg1) {
         result = 1;
     }
     return result;
@@ -611,11 +626,11 @@ s32 ShopNoticeValue_GetData(s32 arg0) {
 
 /* Leaves a place of a list of cards pointing at nothing. */
 void CardList_ClearPlace(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    ((CardList *)arg0)->unk4 = 0;
+    ((CardListPlace *)arg0)->index = 0;
+    ((CardListPlace *)arg0)->list = 0;
 }
 
-void CardList_SetPlace(CardList *, s32 arg1, s32 arg2);
+void CardList_SetPlace(CardListPlace *, s32 arg1, s32 arg2);
 s32 *CardList_FindEntry(void *arg0, u32 arg1);
 int CardList_CountEntries(int *arg0);
 void ShopNewCards_SetStep(void *arg0, s32 arg1);
@@ -626,9 +641,9 @@ void CardList_GetFirstPlace(void *arg0, u32 arg1) {
 }
 
 /* Makes a place of a list of cards from its number. */
-void CardList_SetPlace(CardList *self, s32 arg1, s32 arg2) {
-    M2C_FIELD(self, s32 *, 0) = arg1;
-    self->unk4 = arg2;
+void CardList_SetPlace(CardListPlace *self, s32 arg1, s32 arg2) {
+    self->index = arg1;
+    self->list = (void *)arg2;
 }
 
 #pragma scheduling off
@@ -637,7 +652,7 @@ void CardList_CopyPlace(void *arg0, void *arg1) { *(D7CF0_Pair *)arg0 = *(D7CF0_
 
 /* Gives the card at a place of a list: team and number in it. */
 s32 *CardList_GetEntry(void *arg0) {
-    return CardList_FindEntry(M2C_FIELD(arg0, void **, 4), ((CardList *)arg0)->unk0);
+    return CardList_FindEntry(((CardListPlace *)arg0)->list, *(u32 *)&((CardListPlace *)arg0)->index);
 }
 
 #pragma scheduling reset
@@ -695,13 +710,13 @@ void ShopNewCards_UpdateInput(void *arg0) {
         } else if (Input_IsDownPressed(0) != 0) {
             ShopCardList_ScrollDown(self->shopCardList);
         } else if (Input_IsNextTabPressed(0) != 0) {
-            s32 view = M2C_FIELD(self, s32 *, 0x104);
+            s32 view = ((s32)((ShopNewCards *)self)->shopCardList);
             if (view != 0 && Node_IsVisible(view) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1004);
                 ShopCardList_ShowNextTeam(self->shopCardList);
             }
         } else if (Input_IsPreviousTabPressed(0) != 0) {
-            s32 view = M2C_FIELD(self, s32 *, 0x104);
+            s32 view = ((s32)((ShopNewCards *)self)->shopCardList);
             if (view != 0 && Node_IsVisible(view) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1004);
                 ShopCardList_ShowPreviousTeam(self->shopCardList);
@@ -841,8 +856,12 @@ extern "C" void ShopNewCards_SayFromDoubles(void *self) {
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
 
+typedef struct Shop {
+    /* 0000 */ u8 pad0[0xC];
+    /* 000C */ s32 unkC;
+} Shop;
 s32 Shop_GetDoubles(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((Shop *)arg0)->unkC;
 }
 
 #pragma dont_inline on
@@ -864,7 +883,7 @@ int ShopNewCards_HasEnoughDoubles(void *arg0) {
 extern "C" void ShopNewCards_ShowList(void *arg0) {
     u8 *p = (u8 *)arg0;
     SlideGroup_AddFullScreen(((ShopNewCards *)p)->objE8, ((ShopNewCards *)p)->shopCardList);
-    SlideGroup_StartAll(p + 0xE8, 1, 2, 0, 5);
+    SlideGroup_StartAll((u8 *)&((ShopNewCards *)p)->vtable + OFFSET_OF(ShopNewCards, objE8), 1, 2, 0, 5);
     (((VObj_6D9F8C *)((ShopNewCards *)p)->shopCardList))->vf10(1);
     ShopNewCards_SetStep(arg0, 3);
 }
@@ -874,7 +893,7 @@ extern "C" void ShopNewCards_ShowList(void *arg0) {
 void ShopNewCards_CloseList(void *arg0) {
     u8 *p = (u8 *)arg0;
     SlideGroup_AddFullScreen(((ShopNewCards *)p)->objE8, ((ShopNewCards *)p)->shopCardList);
-    SlideGroup_StartAll(p + 0xE8, 2, 2, 0, 5);
+    SlideGroup_StartAll((u8 *)&((ShopNewCards *)p)->vtable + OFFSET_OF(ShopNewCards, objE8), 2, 2, 0, 5);
     ShopNewCards_SetStep(arg0, 5);
 }
 
@@ -911,14 +930,14 @@ void *ShopNotices_Create(void *arg0, void *arg1, void *arg2) {
     s32 buf[8];
     u8 *p = arg0;
     ((ShopNotices *)p)->unk4 = arg1;
-    *(void **)p = ((u8 *)lbl_1_data_163818);
+    ((ShopNotices *)p)->vtable = ((u8 *)lbl_1_data_163818);
     Pane_Create(((ShopNotices *)p)->obj10);
     NoticeMap_Create((u8 *)&((ShopNotices *)p)->unkF0);
     NoticeQueue_Create(buf);
     NoticeQueue_CopyTo((s32)(((ShopNotices *)p)->obj100), buf);
     NoticeQueue_Destroy(buf, -1);
-    Screen_AttachNode(p + 0x10, (void *)arg2);
-    Pane_SetRoot(p + 0x10, 0);
+    Screen_AttachNode((u8 *)&((ShopNotices *)p)->vtable + OFFSET_OF(ShopNotices, obj10), (void *)arg2);
+    Pane_SetRoot(p + OFFSET_OF(ShopNotices, obj10), 0);
     return arg0;
 }
 
@@ -926,7 +945,7 @@ extern void *lbl_1_data_163824[];
 void *NoticeQueue_Create(void *);
 void *NoticeQueue_InitEnd(void *);
 typedef struct NoticeQueue {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ void *unk4;
     /* 0008 */ void *unk8;
     /* 000C */ int unkC;
@@ -936,7 +955,7 @@ typedef struct NoticeQueue {
 } NoticeQueue;
 /* Prepares an empty queue of notices of the shop. */
 void *NoticeQueue_Create(void *arg0) {
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_163824);
+    ((NoticeQueue *)arg0)->vtable = ((unsigned int *)lbl_1_data_163824);
     NoticeQueue_InitEnd((u8 *)&((NoticeQueue *)arg0)->unk4);
     ((NoticeQueue *)arg0)->unk18 = 0;
     return arg0;
@@ -947,7 +966,7 @@ void NoticeQueue_InitLink(void *);
 /* Prepares the end mark of the queue of notices. */
 void *NoticeQueue_InitEnd(void *arg0) {
     NoticeQueue_InitLink(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_163830);
+    ((NoticeQueue *)arg0)->vtable = ((unsigned char *)lbl_1_data_163830);
     ((NoticeQueue *)arg0)->unk8 = arg0;
     ((NoticeQueue *)arg0)->unk4 = arg0;
     return arg0;
@@ -956,7 +975,7 @@ void *NoticeQueue_InitEnd(void *arg0) {
 extern s32 lbl_1_data_163848[];
 /* Prepares the bare link shared by the entries of the queue of notices. */
 void NoticeQueue_InitLink(void *arg0) {
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_163848);
+    ((NoticeQueue *)arg0)->vtable = ((unsigned char *)lbl_1_data_163848);
 }
 
 extern void *NoticeQueue_DestroyLink(void *, int);
@@ -975,7 +994,7 @@ void NoticeQueue_FreeLink(void *arg0) { Memory_Delete(arg0); }
 /* Frees the queue of notices. */
 void *NoticeQueue_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((unsigned int *)lbl_1_data_163824);
+        ((NoticeQueue *)arg0)->vtable = ((unsigned int *)lbl_1_data_163824);
         NoticeQueue_Clear(arg0);
         *(int *)((u8 *)&((NoticeQueue *)arg0)->unk8) = 0;
         ((NoticeQueue *)arg0)->unkC = 0;
@@ -1157,7 +1176,7 @@ extern "C" int ShopNotices_Update(u8 *self) {
     if (NoticeQueue_GetCount(((ShopNotices *)self)->obj100) == 0) {
         return 1;
     }
-    entry = (void **)NoticeQueue_GetFirst(self + 0x100);
+    entry = (void **)NoticeQueue_GetFirst((u8 *)&((ShopNotices *)self)->vtable + OFFSET_OF(ShopNotices, obj100));
     NoticeMap_Find(&it, &((ShopNotices *)self)->unkF0, entry);
     NoticeMap_GetEndPlace(&end, &self[0xF0]);
     if (((int (*)(void *, void *))NoticeMap_HasMore)(&it, &end)) {
@@ -1170,11 +1189,11 @@ extern "C" int ShopNotices_Update(u8 *self) {
                 }
                 entry[1] = 0;
             }
-            NoticeQueue_TakeFirst(self + 0x100);
-            if (NoticeQueue_GetCount(self + 0x100) == 0) {
+            NoticeQueue_TakeFirst(self + OFFSET_OF(ShopNotices, obj100));
+            if (NoticeQueue_GetCount(self + OFFSET_OF(ShopNotices, obj100)) == 0) {
                 return 1;
             }
-            ShopNotices_StartTalk(self, NoticeQueue_GetFirst(self + 0x100));
+            ShopNotices_StartTalk(self, NoticeQueue_GetFirst(self + OFFSET_OF(ShopNotices, obj100)));
             return 0;
         }
         return 0;
@@ -1200,9 +1219,9 @@ extern "C" void ShopNotices_Queue(u8 *arg0, void *arg1, VObj_6D75D0 *arg2) {
     } else {
         e.b = arg2->vf10(0);
     }
-    NoticeQueue_PushEntry(arg0 + 0x100, &e);
+    NoticeQueue_PushEntry((u8 *)&((ShopNotices *)arg0)->vtable + OFFSET_OF(ShopNotices, obj100), &e);
     if (!existed) {
-        ShopNotices_StartTalk(arg0, NoticeQueue_GetFirst(arg0 + 0x100));
+        ShopNotices_StartTalk(arg0, NoticeQueue_GetFirst(arg0 + OFFSET_OF(ShopNotices, obj100)));
     }
 }
 #pragma cplusplus reset
@@ -1350,14 +1369,14 @@ int NoticeMap_GetNextNode(int arg0) {
 #pragma cplusplus on
 /* Gives the notice at a place of the queue. */
 extern "C" void *NoticeQueue_GetEntry(void *arg0) {
-    return (*(VObj_6D7A88 **)arg0)->vf14();
+    return (((VObj_6D7A88 *)((NoticeQueue *)arg0)->vtable))->vf14();
 }
 #pragma cplusplus reset
 
 int NoticeQueue_GetLinkPrev(int* arg0) { return arg0[1]; }
 
 s32 NoticeQueue_GetLinkNext(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((s32)((NoticeQueue *)arg0)->unk8);
 }
 
 void *NoticeQueue_GetLinkValue(void *arg0) {
@@ -1368,7 +1387,7 @@ void *NoticeQueue_GetLinkValue(void *arg0) {
 void *NoticeQueue_CreateCopy(void *arg0, void *arg1) {
     void *begin;
     void *end;
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_163824);
+    ((NoticeQueue *)arg0)->vtable = ((unsigned int *)lbl_1_data_163824);
     NoticeQueue_InitEnd((u8 *)&((NoticeQueue *)arg0)->unk4);
     ((NoticeQueue *)arg0)->unk18 = 0;
     NoticeQueue_GetFirstPlace(&begin, arg1);
@@ -1427,7 +1446,7 @@ void *NoticeQueue_DestroyLink(void *arg0, int arg1) {
 /* Creates one entry of the queue of notices. */
 void *NoticeQueue_CreateEntry(void *arg0, const u32 *arg1) {
     NoticeQueue_InitLink(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_163830);
+    ((NoticeQueue *)arg0)->vtable = ((unsigned char *)lbl_1_data_163830);
     *(u32 *)((u8 *)&((NoticeQueue *)arg0)->unkC) = arg1[0];
     ((NoticeQueue *)arg0)->unk10 = arg1[1];
     ((NoticeQueue *)arg0)->unk8 = arg0;
@@ -1439,7 +1458,7 @@ void *NoticeQueue_CreateEntry(void *arg0, const u32 *arg1) {
 class Obj6D7D08 { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
 /* Goes on to the next notice of the queue. */
 extern "C" void *NoticeQueue_GoNext(void *arg0) {
-    *(void **)arg0 = (*(Obj6D7D08 **)arg0)->vf10();
+    ((NoticeQueue *)arg0)->vtable = (((Obj6D7D08 *)((NoticeQueue *)arg0)->vtable))->vf10();
     return arg0;
 }
 #pragma cplusplus reset

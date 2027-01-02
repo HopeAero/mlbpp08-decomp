@@ -1,5 +1,6 @@
 /* SeasonOwnPartPlayerList. Code from 0x6CF37C to 0x6CFA78 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -14,7 +15,8 @@
 
 /* Season Own Part Player List: 0x9E0 bytes. */
 typedef struct SeasonOwnPartPlayerList {
-    /* 0000 */ u8 pad0[0x8B0];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x8AC];
     /* 08B0 */ u8 obj8B0[0xC];
     /* 8BC */ s32 unk8BC;
     /* 08C0 */ u8 obj8C0[0x58];
@@ -386,7 +388,7 @@ extern "C" void *SeasonOwnPartPlayerList_New(void *arg0, void *arg1) {
 void *SeasonOwnPartPlayerList_Create(void *arg0)
 {
     ScrollList_Create(arg0, 0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_162CA0);
+    ((SeasonOwnPartPlayerList *)arg0)->vtable = ((u8 *)lbl_1_data_162CA0);
     ((SeasonOwnPartPlayerList *)arg0)->unk8BC = 1;
     WindowHolder_Init(((SeasonOwnPartPlayerList *)arg0)->obj918, 0);
     __construct_array(((SeasonOwnPartPlayerList *)arg0)->obj91C, PlayerRowCellHolder_InitNull, PlayerRowCellHolder_Destroy, 4, 0x2C);
@@ -445,7 +447,7 @@ void fn_1_6CF5FC(void *arg0) {
 void SeasonOwnPartPlayerList_UpdatePlayerCard(u8 *arg0) {
     void *ScrollListBase_GetIndex(void *);
     u16 v;
-    if (Node_IsVisible(CursorFrameHolder_Access(((SeasonOwnPartPlayerList *)arg0)->obj9CC)) == 0 || CursorFrame_IsBlinking((u8 *)((s32)CursorFrameHolder_Access(arg0 + 0x9CC))) == 0) {
+    if (Node_IsVisible(CursorFrameHolder_Access(((SeasonOwnPartPlayerList *)arg0)->obj9CC)) == 0 || CursorFrame_IsBlinking((u8 *)((s32)CursorFrameHolder_Access((u8 *)&((SeasonOwnPartPlayerList *)arg0)->vtable + OFFSET_OF(SeasonOwnPartPlayerList, obj9CC)))) == 0) {
         return;
     }
     if (((struct VObj6CF604 *)arg0)->vf3C() != 0) {
@@ -454,7 +456,7 @@ void SeasonOwnPartPlayerList_UpdatePlayerCard(u8 *arg0) {
     if (ScrollList_DidSelectionChange(arg0) == 0) {
         return;
     }
-    v = *(u16 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 2 + 0x8C0);
+    v = *(u16 *)(((SeasonOwnPartPlayerList *)arg0)->obj8C0 + (s32)ScrollListBase_GetIndex(arg0) * 2);
     if (v != 0) {
         SeasonPlayerCard_ShowById(((SeasonOwnPartPlayerList *)arg0)->unk9D0, v);
     }
@@ -462,7 +464,7 @@ void SeasonOwnPartPlayerList_UpdatePlayerCard(u8 *arg0) {
 
 u16 SeasonOwnPartPlayerList_GetSelectedPlayer(u8 *arg0) {
     void *ScrollListBase_GetIndex(void *);
-    return *(u16 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 2 + 0x8C0);
+    return *(u16 *)(((SeasonOwnPartPlayerList *)arg0)->obj8C0 + (s32)ScrollListBase_GetIndex(arg0) * 2);
 }
 
 void SeasonOwnPartPlayerList_SetCardLocked(SeasonOwnPartPlayerList *self) {
@@ -484,7 +486,7 @@ void SeasonOwnPartPlayerList_SetPlayers(SeasonOwnPartPlayerList *self, u16 *arg1
         q += 2;
         p += 4;
     }
-    SeasonPlayerCard_ShowById(self->unk9D0, *(u16 *)((u8 *)self + (s32)ScrollListBase_GetIndex((u8 *)self) * 2 + 0x8C0));
+    SeasonPlayerCard_ShowById(self->unk9D0, *(u16 *)(((SeasonOwnPartPlayerList *)self)->obj8C0 + (s32)ScrollListBase_GetIndex((u8 *)self) * 2));
     ScrollList_SetCount((u8 *)self, n, 3);
 }
 #pragma cplusplus on

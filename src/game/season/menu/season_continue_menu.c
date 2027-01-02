@@ -1,5 +1,7 @@
 /* SeasonContinueMenu and SeasonAlternateSystemMenu. Code from 0x65564C to 0x6561BC of ovl_main. */
 #include "common.h"
+#include "game/season/season_data_data.h"
+#include "game/season/menu/season_alternate_system_menu_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -194,7 +196,8 @@ extern int lbl_1_data_1589E0;
 extern MenuCallback lbl_1_data_1589E8[];
 
 typedef struct SeasonContinueMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ int unk2BA4;
     /* 2BA8 */ u8 obj2BA8[0x6C];
@@ -209,7 +212,7 @@ typedef struct SeasonContinueMenu {
 #pragma dont_inline on
 void *SeasonContinueMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1589E8);
+    ((SeasonContinueMenu *)arg0)->vtable = ((u8 *)lbl_1_data_1589E8);
     ((SeasonContinueMenu *)arg0)->unk2BA4 = -1;
     ListCursor_Create(((SeasonContinueMenu *)arg0)->obj2BA8);
     *(int *)((u8 *)&((SeasonContinueMenu *)arg0)->unk2C14) = 0;
@@ -392,7 +395,7 @@ extern "C" void SeasonContinueMenu_HandleSlotInput(u8 *arg0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsAcceptPressed(0)) {
         idx = ListCursor_GetIndex(((SeasonContinueMenu *)arg0)->obj2BA8);
-        if (SeasonSaveCard_HasData(*(void **)(arg0 + idx * 4 + 0x2C24)) != 0) {
+        if (SeasonSaveCard_HasData(*(void * *)((u8 *)&((SeasonContinueMenu *)arg0)->unk2C24 + idx * 4)) != 0) {
             SeasonSaveReader_StartLoad(SeasonSaveReader_Get(), idx);
             CursorFrame_SetStill((void *)(*(s32 *)((u8 *)&((SeasonContinueMenu *)arg0)->unk2C14)), 1);
             SeasonContinueMenu_SetStep(arg0, 2);
@@ -443,7 +446,7 @@ extern "C" void SeasonContinueMenu_WaitLoad(VObj652B *arg0) {
 }
 
 extern "C" s32 SeasonAlternateSystemMenu_WasEntered(void *arg0) {
-    return (*(u32 *)((char *)arg0 + 0x47EFC) >> 29) & 1;
+    return ((((SeasonAlternateSystemMenu *)arg0)->unk47EFC) >> 29) & 1;
 }
 
 extern "C" f32 Math_GetRectHeight(const Rect655F5C &);
@@ -455,9 +458,9 @@ extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void SeasonContinueMenu_RefreshContinueCursor(void *self) {
     u8 *arg0 = (u8 *)self;
     s32 idx = ListCursor_GetIndex(((SeasonContinueMenu *)arg0)->obj2BA8);
-    u8 *p = arg0 + idx * 4;
-    CursorFrame_SetSize(((SeasonContinueMenu *)arg0)->unk2C14, Math_GetRectWidth((*(VObj655F5C **)(p + 0x2C18))->vf38()), Math_GetRectHeight((*(VObj655F5C **)(p + 0x2C18))->vf38()));
-    Pane_SetPos(((SeasonContinueMenu *)arg0)->unk2C14, ((void *(*)(void *))Pane_GetPos)(*(void **)(p + 0x2C18)));
+    u8 *p = (u8 *)&((SeasonContinueMenu *)arg0)->vtable + idx * 4;
+    CursorFrame_SetSize(((SeasonContinueMenu *)arg0)->unk2C14, Math_GetRectWidth((((VObj655F5C *)((SeasonContinueMenu *)p)->unk2C18))->vf38()), Math_GetRectHeight((((VObj655F5C *)((SeasonContinueMenu *)p)->unk2C18))->vf38()));
+    Pane_SetPos(((SeasonContinueMenu *)arg0)->unk2C14, ((void *(*)(void *))Pane_GetPos)(((SeasonContinueMenu *)p)->unk2C18));
 }
 struct V656008 { s32 a[4]; } __attribute__((aligned(16)));
 

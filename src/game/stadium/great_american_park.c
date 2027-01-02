@@ -112,9 +112,15 @@ s32 GreatAmericanPark_GetHomeRunShow(void *arg0) {
 
 typedef struct GreatAmericanPark {
     /* 0000 */ u8 pad0[0x40];
-    /* 0040 */ u8 obj40[0x284];
+    /* 0040 */ u8 playCamera[0x284];
     /* 02C4 */ s32 unk2C4;
-    /* 02C8 */ u8 pad2C8[0x57C];
+    u8 pad2C8[0x314];
+    /* 5DC */ void *unk5DC;
+    u8 pad5E0[0x244];
+    /* 824 */ u8 unk824;
+    /* 825 */ u8 unk825;
+    u8 pad826[0x16];
+    /* 83C */ void *unk83C[2];
     /* 0844 */ u8 unk844;
 } GreatAmericanPark;
 /* After a home run in Great American Ball Park (Cincinnati), points the camera at its show before following the
@@ -124,7 +130,7 @@ void GreatAmericanPark_StartHomeRunCamera(void *arg0, s32 arg1) {
     f32 size;
     f32 far;
     if (((GreatAmericanPark *)arg0)->unk844 != 0) {
-        PlayCamera_UsePlace(((GreatAmericanPark *)arg0)->obj40, 1);
+        PlayCamera_UsePlace(((GreatAmericanPark *)arg0)->playCamera, 1);
         v[0] = 230.0f;
         v[1] = 265.0f;
         v[2] = -1320.0f;
@@ -135,10 +141,10 @@ void GreatAmericanPark_StartHomeRunCamera(void *arg0, s32 arg1) {
         ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
         { f32 size[1];
         size[0] = 15.5f;
-        ((FieldPlay *)gField)->unk6C = 165.811f * size[0] / PlayCamera_GetDistance(((GreatAmericanPark *)arg0)->obj40); }
-        *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_16543C;
+        ((FieldPlay *)gField)->unk6C = 165.811f * size[0] / PlayCamera_GetDistance(((GreatAmericanPark *)arg0)->playCamera); }
+        *(Vec3u_6F61B0 *)(&((GreatAmericanPark *)arg0)->playCamera[188]) = *(Vec3u_6F61B0 *)lbl_1_data_16543C;
     } else {
-        PlayCamera_StartHomeRunTrot(((GreatAmericanPark *)arg0)->obj40);
+        PlayCamera_StartHomeRunTrot(((GreatAmericanPark *)arg0)->playCamera);
     }
 }
 
@@ -149,11 +155,11 @@ void GreatAmericanPark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
     f32 size;
     f32 far;
     if (((GreatAmericanPark *)arg0)->unk844 == 0) {
-        PlayCamera_UpdateHomeRunTrot(((GreatAmericanPark *)arg0)->obj40);
-    } else if (PlayCamera_TryCutGameEndingTrot(((GreatAmericanPark *)arg0)->obj40) == 0) {
+        PlayCamera_UpdateHomeRunTrot(((GreatAmericanPark *)arg0)->playCamera);
+    } else if (PlayCamera_TryCutGameEndingTrot(((GreatAmericanPark *)arg0)->playCamera) == 0) {
         if (((GreatAmericanPark *)arg0)->unk2C4 > 0) {
             ((GreatAmericanPark *)arg0)->unk2C4 -= 1;
-            PlayCamera_Approach(((GreatAmericanPark *)arg0)->obj40, 0.1f);
+            PlayCamera_Approach(((GreatAmericanPark *)arg0)->playCamera, 0.1f);
             v[0] = 230.0f;
             v[1] = 265.0f;
             v[2] = -1320.0f;
@@ -162,10 +168,10 @@ void GreatAmericanPark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
             ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
             ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
             size = 15.5f;
-            far = PlayCamera_GetDistance(((GreatAmericanPark *)arg0)->obj40);
+            far = PlayCamera_GetDistance(((GreatAmericanPark *)arg0)->playCamera);
             ((FieldPlay *)gField)->unk6C = 165.811f * size / far;
         } else if (((GreatAmericanPark *)arg0)->unk2C4 == 0) {
-            PlayCamera_StartHomeRunThirdBase(((GreatAmericanPark *)arg0)->obj40);
+            PlayCamera_StartHomeRunThirdBase(((GreatAmericanPark *)arg0)->playCamera);
         }
     }
 }
@@ -215,8 +221,8 @@ extern "C" void GreatAmericanPark_StartSmoke(void *arg0) {
     SmokeSettings_Init(&cfg);
     sideways = 0.0f;
     forward = sideways;
-    if (self->speed != 0) {
-        switch (self->direction) {
+    if (((GreatAmericanPark *)self)->unk825 != 0) {
+        switch (((GreatAmericanPark *)self)->unk824) {
         case 0:
             forward = 10.0f;
             break;
@@ -246,8 +252,8 @@ extern "C" void GreatAmericanPark_StartSmoke(void *arg0) {
             forward = 10.0f;
             break;
         }
-        sideways *= (f32)self->speed;
-        forward *= (f32)self->speed;
+        sideways *= (f32)((GreatAmericanPark *)self)->unk825;
+        forward *= (f32)((GreatAmericanPark *)self)->unk825;
     }
     cfg.x0 = 100;
     cfg.xC = 1;
@@ -269,8 +275,8 @@ extern "C" void GreatAmericanPark_StartSmoke(void *arg0) {
     pos[1] = Vector6F63F0(230.61263f, 265.0f, -1351.2333f, 1.0f);
     for (i = 0; i < 2; i++) {
         SmokeSettings_SetPosition(&cfg, pos[i], Vector6F63F0(1.0f, 3.0f, 1.0f, 1.0f));
-        self->effects[i] = ((void *(*)(void *, void *, void *, s32))SmokeEmitter_New)(self, self->part, &cfg, -1);
-        ((void (*)(void *, s32))ParticleEmitter_SetVisible)(self->effects[i], 1);
+        ((GreatAmericanPark *)self)->unk83C[i] = ((void *(*)(void *, void *, void *, s32))SmokeEmitter_New)(self, ((GreatAmericanPark *)self)->unk5DC, &cfg, -1);
+        ((void (*)(void *, s32))ParticleEmitter_SetVisible)(((GreatAmericanPark *)self)->unk83C[i], 1);
     }
 }
 #pragma cplusplus reset

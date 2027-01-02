@@ -1,5 +1,8 @@
 /* PlayerTable, Roster and PerformanceScore. Code from 0x58F4FC to 0x591BB8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/season/league_bests_data.h"
+#include "game/roster/player_stats.h"
 #include "game/types.h"
 #include "engine/memory.h"
 #include "pair.h"
@@ -17,6 +20,7 @@
 #include "game/match/hud/pause_stats.h"
 #include "game/season/player_stat_records.h"
 #include "game/season/team_news.h"
+#include "game/roster/roster_slot.h"
 #pragma pack(push, 2)
 #pragma pack(pop)
 #pragma pack(push, 2)
@@ -62,28 +66,12 @@ extern void *gPerformanceScore[];
 int Ability_IsLetterInRange(int, int, int, int);
 u8 PlayerTable_GetStamina(void *);
 u8 PlayerTable_GetMainPosition(void *);
-typedef struct UnkBits_1_3A0 {
-    u32 unk0;
-    u32 unk4_0 : 12;
-    u32 unk4_12 : 1;
-    u32 unk4_13 : 15;
-    u32 unk4_28 : 1;
-    u32 unk4_29 : 3;
-} UnkBits_1_3A0;
 extern void Roster_SetSlotPitcherRole(void*, s32);
-extern void Roster_SetSlotPinchHitter(UnkBits_1_3A0 *arg0, u32 arg1);
+extern void Roster_SetSlotPinchHitter(RosterSlot *arg0, u32 arg1);
 extern void Roster_SetSlotPinchRunner(void *arg0, s32 arg1);
 extern void Roster_SetSlotDefensiveSub(void *arg0, int arg1);
 extern void Roster_SetSlotDefensiveLiability(void *arg0, int arg1);
 
-typedef struct UnkBits_1_120 {
-    u32 unk0_0 : 13;
-    u32 unk0_13 : 1;
-    u32 unk0_14 : 18;
-    u32 unk4_0 : 15;
-    u32 unk4_15 : 1;
-    u32 unk4_16 : 16;
-} UnkBits_1_120;
 
 #pragma dont_inline on
 
@@ -237,10 +225,15 @@ extern s32 PackedPlayer_GetBirthYear(void *);
 extern s32 Player_CalcAge(s32, u32, u32, s32, u32, u32);
 extern void *lbl_1_data_14CAC8[];
 
+typedef struct PerformanceScore {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 obj4[0x120];
+    /* 0124 */ u8 obj124[0x4];
+} PerformanceScore;
 void *PerformanceScore_Init(void *arg0) {
-    u8 *end = (u8 *)arg0 + 0x124;
-    u8 *p = (u8 *)arg0 + 4;
-    *(void **)arg0 = ((u8 *)lbl_1_data_14CAC8);
+    u8 *end = ((PerformanceScore *)arg0)->obj124;
+    u8 *p = ((PerformanceScore *)arg0)->obj4;
+    ((PerformanceScore *)arg0)->vtable = ((u8 *)lbl_1_data_14CAC8);
     do {
         LeagueBests_Init(p);
         p += 0x60;
@@ -250,7 +243,7 @@ void *PerformanceScore_Init(void *arg0) {
 
 void *LeagueBests_Init(void *arg0) {
     memset(arg0, 0, 0x30);
-    memset((u8 *)arg0 + 0x30, 0, 0x30);
+    memset(((LeagueBests *)arg0)->obj30, 0, 0x30);
     return arg0;
 }
 
@@ -296,7 +289,7 @@ extern "C" void PerformanceScore_Close(void) {
 #pragma cplusplus reset
 
 void PerformanceScore_FillBests(void *arg0) {
-    u8 *p = (u8 *)arg0 + 4;
+    u8 *p = ((PerformanceScore *)arg0)->obj4;
     s32 i;
     for (i = 0; i < 2; i++) {
         LeagueBests_Fill(p, i);
@@ -311,35 +304,35 @@ extern void *gPerformanceScore[4];
 extern "C" void PerformanceScore_CalcBatter(void *arg0, s32 arg1) {
     VObj_58F6EC *o = (VObj_58F6EC *)Season_GetMode();
     s32 idx = o->vf30(arg1);
-    LeagueBests_CalcBatterScore((u8 *)arg0 + idx * 0x60 + 4, arg1, 0);
+    LeagueBests_CalcBatterScore(((PerformanceScore *)arg0)->obj4 + idx * 0x60, arg1, 0);
 }
 
 extern "C" u32 LeagueBests_CalcPitcherScore(void *, s32, s32);
 extern "C" void PerformanceScore_CalcPitcher(void *arg0, s32 arg1) {
     VObj_58F6EC *o = (VObj_58F6EC *)Season_GetMode();
     s32 idx = o->vf30(arg1);
-    LeagueBests_CalcPitcherScore((u8 *)arg0 + idx * 0x60 + 4, arg1, 0);
+    LeagueBests_CalcPitcherScore(((PerformanceScore *)arg0)->obj4 + idx * 0x60, arg1, 0);
 }
 
 extern "C" u32 LeagueBests_CalcRawBatterScore(s32 *, s32, s32);
 extern "C" void PerformanceScore_CalcRawBatter(void *arg0, u16 arg1) {
     VObj_58F6EC *o = (VObj_58F6EC *)Season_GetMode();
     s32 idx = o->vf30(arg1);
-    LeagueBests_CalcRawBatterScore((s32 *)((u8 *)arg0 + idx * 0x60 + 4), arg1, 0);
+    LeagueBests_CalcRawBatterScore((s32 *)(((PerformanceScore *)arg0)->obj4 + idx * 0x60), arg1, 0);
 }
 
 extern "C" u32 LastSeason_CalcBatterScore(s32, s32, s32);
 extern "C" void PerformanceScore_CalcLastSeasonBatter(void *arg0, u16 arg1) {
     VObj_58F6EC *o = (VObj_58F6EC *)Season_GetMode();
     s32 idx = o->vf30(arg1);
-    LastSeason_CalcBatterScore((s32)((u8 *)arg0 + idx * 0x60 + 4), arg1, 0);
+    LastSeason_CalcBatterScore((s32)(((PerformanceScore *)arg0)->obj4 + idx * 0x60), arg1, 0);
 }
 
 extern "C" u32 LastSeason_CalcBatterScoreWithSteals(void *, s32, s32);
 extern "C" void PerformanceScore_CalcLastSeasonBatterWithSteals(void *arg0, s32 arg1) {
     VObj_58F6EC *o = (VObj_58F6EC *)Season_GetMode();
     s32 idx = o->vf30(arg1);
-    LastSeason_CalcBatterScoreWithSteals((u8 *)arg0 + idx * 0x60 + 4, arg1, 0);
+    LastSeason_CalcBatterScoreWithSteals(((PerformanceScore *)arg0)->obj4 + idx * 0x60, arg1, 0);
 }
 extern "C" s32 LeagueBests_Clear(void *arg0);
 #pragma use_lmw_stmw on
@@ -368,7 +361,7 @@ extern "C" void LeagueBests_Fill(void *self, s32 team) {
         PlayerRanking_Destroy(list, -1);
         return;
     }
-    for (s32 i = 0; i < 12; i++, self = (s32 *)self + 1) {
+    for (s32 i = 0; i < 12; i++, self = (s32 *)self + OFFSET_OF(LeagueBests, obj1)) {
         if (statKinds58F8E0[i] == -1) {
             continue;
         }
@@ -439,7 +432,7 @@ s32 LeagueBests_GetValue(s32 *arg0, s32 arg1) {
 #pragma dont_inline on
 u32 Player_GetSeasonOps(void *arg0) {
     s32 SeasonStats_CalcOps(void *);
-    return SeasonStats_CalcOps((char *)Player_GetSeasonStatsById() + 0x40);
+    return SeasonStats_CalcOps((u8 *)&((PlayerSeasonStats *)Player_GetSeasonStatsById())->batting);
 }
 
 extern unsigned int PerformanceScore_CalcPoints(unsigned int, unsigned int, unsigned int, unsigned int);
@@ -565,7 +558,7 @@ void Player_GetSeasonGamesStarted(void) { SeasonPitching_GetGamesStarted(Player_
 extern int SeasonPitching_GetGames(void);
 extern int SeasonPitching_GetStrikeouts(void *);
 unsigned int SeasonPitching_GetGamesStarted(unsigned int* arg0) {
-    return arg0[1] >> 22;
+    return ((SeasonPitching *)arg0)->starts;
 }
 
 extern unsigned int fn_1_590340(unsigned int*);
@@ -663,11 +656,14 @@ u32 PerformanceScore_ScaleByAtBats(void* a, u32 b) {
     return b * r / 100;
 }
 
+typedef struct GameMode {
+    /* 0000 */ void *vtable;
+} GameMode;
 extern void *lbl_1_data_14CAD8[];
 extern void GameModeBase_Create(void*);
 void* GameMode_Create(void* arg0) {
     GameModeBase_Create(arg0);
-    M2C_FIELD(arg0, void**, 0) = ((u8 *)lbl_1_data_14CAD8);
+    ((GameMode *)arg0)->vtable = ((u8 *)lbl_1_data_14CAD8);
     return arg0;
 }
 
@@ -802,30 +798,30 @@ void PlayerTable_ResetTeamRoles(void *arg0) {
     Roster_SetSlotDefensiveLiability(Roster_GetPlayerSlot(arg0), 0);
 }
 
-void Roster_SetSlotPinchHitter(UnkBits_1_3A0 *arg0, u32 arg1);
+void Roster_SetSlotPinchHitter(RosterSlot *arg0, u32 arg1);
 void Roster_SetSlotPinchRunner(void *arg0, s32 arg1);
 void Roster_SetSlotDefensiveSub(void *arg0, int arg1);
 void Roster_SetSlotDefensiveLiability(void *arg0, int arg1);
 
-void Roster_SetSlotPinchHitter(UnkBits_1_3A0 *arg0, u32 arg1) {
-    arg0->unk4_12 = arg1;
+void Roster_SetSlotPinchHitter(RosterSlot *arg0, u32 arg1) {
+    arg0->pinchHitter = arg1;
 }
 
 extern void Roster_SetSlotDefensiveSub(void *arg0, int arg1);
 extern void Roster_SetSlotDefensiveLiability(void *arg0, int arg1);
 void Roster_SetSlotPinchRunner(void *arg0, s32 arg1) {
-    struct { u32 w0; u32 pad : 13; u32 b13 : 1; u32 rest : 18; } *p = arg0;
-    p->b13 = arg1;
+    RosterSlot *p = arg0;
+    p->pinchRunner = arg1;
 }
 
 void Roster_SetSlotDefensiveSub(void *arg0, int arg1) {
-    struct { u32 w0; u32 pad : 14; u32 b14 : 1; u32 rest : 17; } *p = arg0;
-    p->b14 = arg1;
+    RosterSlot *p = arg0;
+    p->defensiveSub = arg1;
 }
 
 void Roster_SetSlotDefensiveLiability(void *arg0, int arg1) {
-    struct { u32 w0; u32 pad : 15; u32 b15 : 1; u32 rest : 16; } *p = arg0;
-    p->b15 = arg1;
+    RosterSlot *p = arg0;
+    p->defensiveLiability = arg1;
 }
 
 void fn_1_590B38(u16 arg0) {
@@ -837,7 +833,7 @@ void PlayerTable_SetSetupRole(u16 arg0) {
 }
 
 extern void* PlayerTable_GetById();
-void Roster_SetSlotPinchHitter(UnkBits_1_3A0 *arg0, u32 arg1);
+void Roster_SetSlotPinchHitter(RosterSlot *arg0, u32 arg1);
 void Roster_SetSlotDefensiveSub(void *arg0, int arg1);
 void Roster_SetSlotDefensiveLiability(void *arg0, int arg1);
 void PlayerTable_SetCloserRole(u16 arg0) {
@@ -849,7 +845,7 @@ void PlayerTable_SetPitcherRole(s32 arg0, s32 arg1) {
 }
 
 extern u8 Roster_GetSlotPitcherRole(void*);
-extern u32 Roster_GetSlotPinchHitter(UnkBits_1_3A0 *);
+extern u32 Roster_GetSlotPinchHitter(RosterSlot *);
 extern int PlayerTable_IsFielder();
 extern int PlayerTable_IsPitcher();
 /* Tells the usual job of a pitcher: starter, reliever, closer and so on, given his number. */
@@ -904,12 +900,12 @@ s32 PlayerTable_HasPinchHitterRole(void *arg0) {
     return 0;
 }
 
-u32 Roster_GetSlotPinchHitter(UnkBits_1_3A0 *arg0) {
-    return arg0->unk4_12;
+u32 Roster_GetSlotPinchHitter(RosterSlot *arg0) {
+    return arg0->pinchHitter;
 }
 
 u32 Roster_GetSlotPinchRunner(void *arg0);
-u32 Roster_GetSlotDefensiveLiability(UnkBits_1_120 *p);
+u32 Roster_GetSlotDefensiveLiability(RosterSlot *p);
 /* Tells whether the player is a good pinch runner, given his number. */
 s32 PlayerTable_HasPinchRunnerTrait(void *arg0) {
     void *p;
@@ -917,13 +913,13 @@ s32 PlayerTable_HasPinchRunnerTrait(void *arg0) {
     return 0;
 }
 
-u32 Roster_GetSlotPinchHitter(UnkBits_1_3A0 *arg0);
+u32 Roster_GetSlotPinchHitter(RosterSlot *arg0);
 u32 Roster_GetSlotPinchRunner(void *arg0) {
     struct { u32 a : 13; u32 b : 1; u32 rest : 18; } *p = (void *)((u32 *)arg0 + 1);
     return p->b;
 }
 
-extern u32 Roster_GetSlotDefensiveSub(UnkBits_1_3A0 *);
+extern u32 Roster_GetSlotDefensiveSub(RosterSlot *);
 /* Tells whether the player is a good defensive replacement, given his number. */
 s32 PlayerTable_HasDefensiveSubTrait(void *arg0) {
     void *p;
@@ -931,7 +927,7 @@ s32 PlayerTable_HasDefensiveSubTrait(void *arg0) {
     return 0;
 }
 
-u32 Roster_GetSlotDefensiveSub(UnkBits_1_3A0 *arg0) {
+u32 Roster_GetSlotDefensiveSub(RosterSlot *arg0) {
     struct { u32 a : 14; u32 b : 1; u32 rest : 17; } *p = (void *)((u32 *)arg0 + 1);
     return p->b;
 }
@@ -943,8 +939,8 @@ s32 PlayerTable_HasDefensiveLiabilityTrait(void *arg0) {
     return 0;
 }
 
-u32 Roster_GetSlotDefensiveLiability(UnkBits_1_120 *p) {
-    return p->unk4_15;
+u32 Roster_GetSlotDefensiveLiability(RosterSlot *p) {
+    return p->defensiveLiability;
 }
 u8 PackedPlayer_GetPitchType(void *, u8);
 s32 PlayerTable_HasPitch(void * arg0, int arg1_) {
@@ -1184,8 +1180,8 @@ extern "C" void Roster_MovePlayerLevel(VObj_59173C *arg0, u16 arg1, u32 arg2, s3
 #pragma cplusplus reset
 /* Sets in which level a player of the team is: 1 the majors, 2 the minors. */
 void Roster_SetSlotLevel(void *arg0, int arg1) {
-    struct { u32 a : 16; u32 b : 2; u32 rest : 14; } *p = arg0;
-    p->b = arg1;
+    RosterSlot *p = arg0;
+    p->level = arg1;
 }
 
 s32 Roster_CountFielders(void *arg0) {

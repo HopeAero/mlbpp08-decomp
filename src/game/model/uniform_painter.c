@@ -1,5 +1,6 @@
 /* UniformCanvas, UniformPaintNode and UniformPainter. Code from 0x1568C0 to 0x158E04 of ovl_main. */
 #include "common.h"
+#include "engine/scene/types.h"
 #include "engine/file/files.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -13,14 +14,20 @@
 #include "engine/model/skin_model.h"
 #include "game/screen.h"
 
-/* Uniform Canvas: 0x200 bytes. */
+/* 0x200 bytes */
 typedef struct UniformCanvas {
-    u8 pad0[0x118];
+    /* 000 */ void *vtbl;
+    /* 004 */ u32 unk4;
+    /* 008 */ u32 unk8;
+    /* 00C */ u32 unkC;
+    /* 010 */ s32 unk10[2];
+    /* 018 */ s32 unk18[0x40];
     /* 118 */ s32 unk118;
     /* 11C */ s32 unk11C;
     /* 120 */ s32 unk120;
     /* 124 */ s32 unk124;
-    u8 pad128[0x9C];
+    /* 128 */ s32 unk128[7];
+    /* 144 */ s32 unk144[0x20];
     /* 1C4 */ s32 unk1C4;
     /* 1C8 */ s32 unk1C8;
     /* 1CC */ s32 unk1CC;
@@ -155,17 +162,19 @@ void *MotionClips_GetEntry(s32 arg0) {
     return gMotionClips[arg0];
 }
 
+/* 0x48 bytes */
 typedef struct UniformPaintNode {
-    /* 0000 */ u8 pad0[0x40];
-    /* 0040 */ s32 unk40;
-    /* 0044 */ s32 unk44;
+    /* 00 */ Node node;
+    /* 40 */ s32 unk40;
+    /* 44 */ void *painter;
 } UniformPaintNode;
+
 /* Creates the piece of the scene that makes the uniform painter start afresh each frame. */
 void *UniformPaintNode_Create(void *arg0) {
     Node_Init(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_25858);
     ((UniformPaintNode *)arg0)->unk40 = 0;
-    ((UniformPaintNode *)arg0)->unk44 = 0;
+    ((UniformPaintNode *)arg0)->painter = 0;
     Node_SetDrawPass(arg0, 5);
     return arg0;
 }
@@ -184,7 +193,7 @@ int UniformPaintNode_Init(void *arg0, s32 arg1, s32 arg2) {
 
 /* Tells that piece of the scene which uniform painter it belongs to. */
 void UniformPaintNode_SetPainter(void *arg0, s32 arg1) {
-    ((UniformPaintNode *)arg0)->unk44 = arg1;
+    *(s32 *)&((UniformPaintNode *)arg0)->painter = arg1;
 }
 
 /* At its turn in the drawing, starts or ends the uniform painter. */
@@ -192,13 +201,13 @@ void UniformPaintNode_Draw(void *arg0) {
     void *p;
     switch (((UniformPaintNode *)arg0)->unk40) {
     case 0:
-        p = M2C_FIELD(arg0, void **, 0x44);
+        p = ((UniformPaintNode *)arg0)->painter;
         if (p != NULL) {
             UniformCanvas_Begin(p);
         }
         break;
     case 1:
-        p = M2C_FIELD(arg0, void **, 0x44);
+        p = ((UniformPaintNode *)arg0)->painter;
         if (p != NULL) {
             fn_1_156C94(p);
         }
@@ -209,10 +218,10 @@ void UniformPaintNode_Draw(void *arg0) {
 /* Creates the painter of shirts and caps with its two pictures: shirt of 128 x 128 and cap of 64 x 32. */
 void *UniformCanvas_Create(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_25890);
-    fields[1] = 0;
-    fields[2] = 0;
-    fields[3] = 0;
+    *(u32 *)&((UniformCanvas *)fields)->vtbl = (u32)((u8 *)lbl_1_data_25890);
+    ((UniformCanvas *)fields)->unk4 = 0;
+    ((UniformCanvas *)fields)->unk8 = 0;
+    ((UniformCanvas *)fields)->unkC = 0;
     sShirtPicture.wide = 0x80;
     sShirtPicture.high = 0x80;
     sShirtPicture.format = 4;
@@ -404,7 +413,7 @@ struct Painter156C98 {
 /* Puts the painter away; the last one frees the memory. */
 extern "C" void *UniformCanvas_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-            *(void **)arg0 = ((u8 *)lbl_1_data_25890);
+            ((UniformCanvas *)arg0)->vtbl = ((u8 *)lbl_1_data_25890);
         if (--sPainters == 0) {
             if (sCanvas != 0) {
                 DeferredFree_Add(sCanvas);
@@ -752,9 +761,9 @@ extern "C" void UniformPainter_UseShirtPicture(void *arg0, void *arg1, void *arg
 
 /* Keeps which character's pictures the painter is working with. */
 void UniformCanvas_SetTarget(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 4) = arg3;
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg2;
+    ((UniformCanvas *)arg0)->unk4 = arg3;
+    ((UniformCanvas *)arg0)->unk8 = arg1;
+    ((UniformCanvas *)arg0)->unkC = arg2;
 }
 #pragma cplusplus on
 /* Paints the shirt itself over the whole picture. */
@@ -932,20 +941,20 @@ void UniformCanvas_Reset(void *arg0)
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        *(s32 *)((u8 *)arg0 + i * 4 + 0x10) = 0;
+        ((UniformCanvas *)arg0)->unk10[i] = 0;
     }
     for (i = 0; i < 64; i++) {
-        *(s32 *)((u8 *)arg0 + i * 4 + 0x18) = 0;
+        ((UniformCanvas *)arg0)->unk18[i] = 0;
     }
     ((UniformCanvas *)arg0)->unk118 = -1;
     ((UniformCanvas *)arg0)->unk11C = -1;
     ((UniformCanvas *)arg0)->unk120 = -1;
     ((UniformCanvas *)arg0)->unk124 = -1;
     for (i = 0; i < 7; i++) {
-        *(s32 *)((u8 *)arg0 + i * 4 + 0x128) = 0;
+        ((UniformCanvas *)arg0)->unk128[i] = 0;
     }
     for (i = 0; i < 32; i++) {
-        *(s32 *)((u8 *)arg0 + i * 4 + 0x144) = 0;
+        ((UniformCanvas *)arg0)->unk144[i] = 0;
     }
     ((UniformCanvas *)arg0)->unk1C4 = -1;
     ((UniformCanvas *)arg0)->unk1C8 = -1;

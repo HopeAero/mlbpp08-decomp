@@ -18,8 +18,9 @@
 
 /* Batter Stats Panel: 0x200 bytes. */
 typedef struct BatterStatsPanel {
-    /* 0000 */ u8 pad0[0xE0];
-    /* 00E0 */ u8 objE0[0x100];
+    /* 000 */ void *unk0;
+    u8 pad4[0xDC];
+    /* 00E0 */ u8 picture[0x100];
     /* 1E0 */ void *playerPlate;
     /* 1E4 */ void *batterGradeRow;
     /* 1E8 */ void *surfBuilder;
@@ -61,7 +62,7 @@ extern "C" void *BatterStatsPanel_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     Pane_Create(arg0);
     *(void **)p = lbl_1_data_65398;
-    Picture_Create(((BatterStatsPanel *)p)->objE0);
+    Picture_Create(((BatterStatsPanel *)p)->picture);
     *(s32 *)((u8 *)&((BatterStatsPanel *)p)->playerPlate) = 0;
     *(s32 *)((u8 *)&((BatterStatsPanel *)p)->batterGradeRow) = 0;
     *(s32 *)((u8 *)&((BatterStatsPanel *)p)->surfBuilder) = 0;
@@ -78,9 +79,9 @@ struct VObj25E364 { virtual void vf08(int); };
 /* Destroys the bottom batter game-stats panel. */
 extern "C" Obj25E1B4 *BatterStatsPanel_Destroy(Obj25E1B4 *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = lbl_1_data_65398;
+        ((BatterStatsPanel *)arg0)->unk0 = lbl_1_data_65398;
         arg0->vf3C();
-        Picture_Destroy(((BatterStatsPanel *)arg0)->objE0, -1);
+        Picture_Destroy(((BatterStatsPanel *)arg0)->picture, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -149,7 +150,7 @@ extern "C" void BatterStatsPanel_Build(u8 *self) {
     SurfBuilder_AddGroup(((BatterStatsPanel *)self)->surfBuilder, FILE_env_time_score, t[0]);
     SurfBuilder_AddGroup(((BatterStatsPanel *)self)->surfBuilder, FILE_env_time_score, t[1]);
     SurfBuilder_AddFromFile(((BatterStatsPanel *)self)->surfBuilder, FILE_env_time_score, t[2]);
-    Screen_AttachNode(((BatterStatsPanel *)self)->objE0, self);
+    Screen_AttachNode(((BatterStatsPanel *)self)->picture, self);
     Pane_SetRoot(self + 0xe0, 0);
     Picture_SetData(self + 0xe0, SurfBuilder_Build(((BatterStatsPanel *)self)->surfBuilder, 1));
     Math_ClearVec4(&v1);

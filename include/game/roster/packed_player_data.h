@@ -5,14 +5,22 @@
 
 #include "common.h"
 
+/* One of the twelve pitches: what it is and how good. */
+typedef struct PackedPitch {
+    u8 type : 5;
+    u8 level : 3;
+} PackedPitch;
+
 typedef struct PackedPlayer {
     /* 00 */ u16 id;
     /* 02 */ u16 savedName[10];
     /* 16 */ u16 lastName[14];
-    /* 32 */ u16 firstName[13];
-    u8 pad4C[0x4];
+    /* 32 */ u16 firstName[14];
+    /* 4C.16 */ u32 unk4C_16 : 3; /* 1 to 6 */
+    /* 4C.19 */ u32 unk4C_19 : 6; /* 1 to 14 */
+    /* 4C.25 */ u32 unk4C_25 : 7;
     /* 50.0  */ u32 origin : 4;
-    /* 50.4  */ u32 pad50_4 : 1;
+    /* 50.4  */ u32 unk50_4 : 1;
     /* 50.5  */ u32 recordTeam : 8;
     /* 50.13 */ u32 uniformNumber : 12;
     /* 50.25 */ u32 pad50_25 : 7;
@@ -22,7 +30,7 @@ typedef struct PackedPlayer {
     /* 54.20 */ u32 gloveColor : 3;
     /* 54.23 */ u32 accessory1 : 4;
     /* 54.27 */ u32 accessory2 : 4;
-    /* 54.31 */ u32 pad54_31 : 1;
+    /* 54.31 */ u32 unk54_31 : 1;
     /* 58.0  */ u32 hairStyle : 5;
     /* 58.5  */ u32 hairColor : 4;
     /* 58.9  */ u32 beard : 5;
@@ -35,9 +43,28 @@ typedef struct PackedPlayer {
     /* 5C.4  */ u32 battingForm : 9;
     /* 5C.13 */ u32 pitchingForm : 9;
     /* 5C.22 */ u32 mainPosition : 4;
-    /* 5C.26 */ u32 pad5C_26 : 6;
-    u8 pad60[0x4];
-    /* 64.0  */ u32 pad64_0 : 27;
+    /* 5C.26 */ u32 aptitude1 : 3; /* by position, 1 to 9 */
+    /* 5C.29 */ u32 aptitude2 : 3;
+    /* 60.0  */ u32 aptitude3 : 3;
+    /* 60.3  */ u32 aptitude4 : 3;
+    /* 60.6  */ u32 aptitude5 : 3;
+    /* 60.9  */ u32 aptitude6 : 3;
+    /* 60.12 */ u32 aptitude7 : 3;
+    /* 60.15 */ u32 aptitude8 : 3;
+    /* 60.18 */ u32 aptitude9 : 3;
+    /* 60.21 */ u32 starterAptitude : 3;
+    /* 60.24 */ u32 relieverAptitude : 3;
+    /* 60.27 */ u32 closerAptitude : 3;
+    /* 60.30 */ u32 pad60_30 : 2;
+    /* 64.0  */ u32 unk64_0 : 3; /* nine values, as Player.unkC4 */
+    /* 64.3  */ u32 unk64_3 : 3;
+    /* 64.6  */ u32 unk64_6 : 3;
+    /* 64.9  */ u32 unk64_9 : 3;
+    /* 64.12 */ u32 unk64_12 : 3;
+    /* 64.15 */ u32 unk64_15 : 3;
+    /* 64.18 */ u32 unk64_18 : 3;
+    /* 64.21 */ u32 unk64_21 : 3;
+    /* 64.24 */ u32 unk64_24 : 3;
     /* 64.27 */ s32 zoneUpIn : 2;
     /* 64.29 */ s32 zoneUp : 2;
     /* 64.31 */ u32 pad64_31 : 1;
@@ -55,9 +82,10 @@ typedef struct PackedPlayer {
     /* 68.23 */ u32 contact : 4;
     /* 68.27 */ u32 pad68_27 : 5;
     /* 6C.0  */ u32 power : 8;
-    /* 6C.8  */ u32 pad6C_8 : 4;
+    /* 6C.8  */ u32 runSpeed : 4;
     /* 6C.12 */ u32 armStrength : 4;
-    /* 6C.16 */ u32 pad6C_16 : 8;
+    /* 6C.16 */ u32 fielding : 4;
+    /* 6C.20 */ u32 errorResistance : 4;
     /* 6C.24 */ s32 consistency : 2;
     /* 6C.26 */ s32 versusLefty : 3;
     /* 6C.29 */ s32 clutch : 3;
@@ -94,15 +122,15 @@ typedef struct PackedPlayer {
     /* 74.7  */ u32 catcher : 3;
     /* 74.10 */ u32 blocker : 1;
     /* 74.11 */ u32 trashTalk : 1;
-    /* 74.12 */ u32 reach : 2;
+    /* 74.12 */ s32 reach : 2;
     /* 74.14 */ u32 ownManner : 1;
     /* 74.15 */ u32 popularBatter : 1;
     /* 74.16 */ s32 buntTactic : 2;
     /* 74.18 */ s32 swing : 2;
     /* 74.20 */ s32 patience : 2;
     /* 74.22 */ s32 stealTactic : 2;
-    /* 74.24 */ u32 aggressiveRunning : 2;
-    /* 74.26 */ u32 aggressiveFielding : 2;
+    /* 74.24 */ s32 aggressiveRunning : 2;
+    /* 74.26 */ s32 aggressiveFielding : 2;
     /* 74.28 */ u32 goodEye : 1;
     /* 74.29 */ u32 barehand : 1;
     /* 74.30 */ u32 pivotMan : 1;
@@ -111,7 +139,8 @@ typedef struct PackedPlayer {
     /* 78.2  */ s32 rain : 2;
     /* 78.4  */ s32 nightGame : 2;
     /* 78.6  */ u32 pitchSpeed : 8;
-    /* 78.14 */ u32 pad78_14 : 16;
+    /* 78.14 */ u32 control : 8;
+    /* 78.22 */ u32 stamina : 8;
     /* 78.30 */ s32 recovery : 2;
     /* 7C.0  */ s32 pitcherConsistency : 2;
     /* 7C.2  */ s32 heavyBall : 2;
@@ -143,7 +172,7 @@ typedef struct PackedPlayer {
     /* 80.5  */ u32 popularPitcher : 1;
     /* 80.6  */ u32 quickTempo : 1;
     /* 80.7  */ s32 pitchMix : 2;
-    /* 80.9  */ u32 pad80_9 : 4;
+    /* 80.9  */ u32 unk80_9 : 4;
     /* 80.13 */ u32 rookie : 1;
     /* 80.14 */ u32 pad80_14 : 6;
     /* 80.20 */ u32 birthYear : 11;
@@ -151,15 +180,25 @@ typedef struct PackedPlayer {
     /* 84.0  */ u32 birthMonth : 4;
     /* 84.4  */ u32 birthDay : 5;
     /* 84.9  */ u32 proYears : 6;
-    /* 84.15 */ u32 pad84_15 : 17;
-    u8 pad88[0x20];
-    /* A8.0  */ u32 padA8_0 : 16;
-    /* A8.16 */ u32 ownPitchSpeedKept : 8;
-    /* A8.24 */ u32 padA8_24 : 8;
-    /* AC.0  */ u32 padAC_0 : 8;
-    /* AC.8  */ u32 ownPitchDrop : 8;
-    /* AC.16 */ u32 ownPitchSpeedCut : 8;
-    /* AC.24 */ u32 padAC_24 : 8;
+    /* 84.15 */ u32 battingAverage : 10; /* 0x3FF: none, as in the next three */
+    /* 84.25 */ u32 pad84_25 : 7;
+    /* 88.0  */ u32 runsBattedIn : 10;
+    /* 88.10 */ u32 homeRuns : 10;
+    /* 88.20 */ u32 pad88_20 : 12;
+    /* 8C.0  */ u32 earnedRunAverage : 14;
+    /* 8C.14 */ u32 unk8C_14 : 5;
+    /* 8C.19 */ u32 unk8C_19 : 1;
+    /* 8C.20 */ u32 pad8C_20 : 12;
+    /* 90 */ u32 voiceKey;
+    /* 94 */ PackedPitch pitches[12]; /* slot 1 is the first one */
+    /* A0 */ u8 ownPitchName[9];
+    /* A9 */ u8 ownPitchType;
+    /* AA */ s8 ownPitchSpeedKept;
+    /* AB */ s8 ownPitchLateness;
+    /* AC */ s8 ownPitchSideBreak;
+    /* AD */ s8 ownPitchDrop;
+    /* AE */ s8 ownPitchSpeedCut;
+    /* AF */ u8 padAF;
 } PackedPlayer;
 
 #endif

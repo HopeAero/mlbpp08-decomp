@@ -32,6 +32,7 @@
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/arrange/fielder_role_menu.h"
 #include "game/edit/looks_editor.h"
+#include "game/quick_play/mini_match_state.h"
 
 #pragma cplusplus on
 inline void operator delete(void *p) { Memory_Delete(p); }
@@ -39,11 +40,30 @@ inline void operator delete(void *p) { Memory_Delete(p); }
 
 /* Practice Batter Menu: 0x56C0 bytes. */
 typedef struct PracticeBatterMenu {
-    u8 pad0[0x31A8];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x293C];
+    /* 2940 */ u8 obj2940[0xE0];
+    /* 2A20 */ u8 obj2A20[0xE0];
+    /* 2B00 */ u8 obj2B00[0xE0];
+    /* 2BE0 */ u8 obj2BE0[0x2A0];
+    /* 2E80 */ u8 obj2E80[0x208];
+    /* 3088 */ u8 slideGroup[0x24];
+    /* 30AC */ void *unk30AC;
+    /* 30B0 */ void *unk30B0;
+    /* 30B4 */ u8 listCursor[0xD8];
+    /* 318C */ f32 unk318C;
+    /* 3190 */ f32 unk3190;
+    /* 3194 */ f32 unk3194;
+    /* 3198 */ f32 unk3198;
+    /* 319C */ u8 unk319C;
+    u8 pad319D[0x3];
+    /* 31A0 */ f32 unk31A0;
+    /* 31A4 */ f32 unk31A4;
     /* 31A8 */ void *playerCard;
-    u8 pad31AC[0x4];
+    /* 31AC */ void *unk31AC;
     /* 31B0 */ void *scrollBar;
-    u8 pad31B4[0x24E4];
+    u8 pad31B4[0xA0];
+    /* 3254 */ s32 unk3254[2321];
     /* 5698 */ s32 unk5698;
     u8 pad569C[0x10];
     /* 56AC */ s32 unk56AC;
@@ -94,15 +114,15 @@ static inline void AllocWork_29509C(void) {
 }
 static inline void ClearWork_29509C(void) {
     memset(gMiniMatch, 0, 0x1C4);
-    memset(gMiniMatch + 0x1C4, 0, 4);
-    memset(gMiniMatch + 0x1C8, 0, 0x16);
-    memset(gMiniMatch + 0x1DE, 0, 1);
-    memset(gMiniMatch + 0x1DF, 0, 0x1A);
-    memset(gMiniMatch + 0x1FC, 0, 0x2C4);
-    memset(gMiniMatch + 0x4C0, 0, 0x3F0);
-    memset(gMiniMatch + 0x8B0, 0, 0x1C0);
-    memset(gMiniMatch + 0xA70, 0, 0x230);
-    memset(gMiniMatch + 0xCA0, 0, 2);
+    memset(&((MiniMatchState *)gMiniMatch)->unk1C4, 0, 4);
+    memset(((MiniMatchState *)gMiniMatch)->obj1C8, 0, 0x16);
+    memset(&((MiniMatchState *)gMiniMatch)->unk1DE, 0, 1);
+    memset(((MiniMatchState *)gMiniMatch)->obj1DF, 0, 0x1A);
+    memset(&((MiniMatchState *)gMiniMatch)->ballState, 0, 0x2C4);
+    memset((u8 *)&((MiniMatchState *)gMiniMatch)->man[0], 0, 0x3F0);
+    memset((u8 *)&((MiniMatchState *)gMiniMatch)->run[0], 0, 0x1C0);
+    memset((u8 *)&((MiniMatchState *)gMiniMatch)->marks[0], 0, 0x230);
+    memset(&((MiniMatchState *)gMiniMatch)->unkCA0, 0, 2);
 }
 #pragma pop
 #pragma cplusplus on
@@ -124,8 +144,8 @@ extern void PlayerCard_SetPlayer(void *, void *);
 extern MatchState *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (((u8 *)gMatch)[i * 0x18 + 0x1DF38] == 0xFF) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].state != 0) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].step >= 2) return 1;
     return 0;
 }
 
@@ -680,31 +700,31 @@ extern "C" void *PracticeBatterMenu_Destroy(void *arg0, s32 arg1) {
     u32 joff;
     VObj296FE0 *obj;
     if (arg0 != 0) {
-        *(void **)self = ((u8 *)lbl_1_data_6E970);
-        obj = *(VObj296FE0 **)(self + 0x30A4);
+        ((PracticeBatterMenu *)self)->unk0 = ((u8 *)lbl_1_data_6E970);
+        obj = *(VObj296FE0 **)(&((PracticeBatterMenu *)self)->slideGroup[28]);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x30A4) = 0;
+            *(void **)(&((PracticeBatterMenu *)self)->slideGroup[28]) = 0;
         }
-        obj = *(VObj296FE0 **)(self + 0x30AC);
+        obj = (VObj296FE0 *)((PracticeBatterMenu *)self)->unk30AC;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x30AC) = 0;
+            ((PracticeBatterMenu *)self)->unk30AC = 0;
         }
-        obj = *(VObj296FE0 **)(self + 0x30B0);
+        obj = (VObj296FE0 *)((PracticeBatterMenu *)self)->unk30B0;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x30B0) = 0;
+            ((PracticeBatterMenu *)self)->unk30B0 = 0;
         }
-        obj = *(VObj296FE0 **)(self + 0x31AC);
+        obj = (VObj296FE0 *)((PracticeBatterMenu *)self)->unk31AC;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x31AC) = 0;
+            ((PracticeBatterMenu *)self)->unk31AC = 0;
         }
-        obj = *(VObj296FE0 **)(self + 0x30A8);
+        obj = *(VObj296FE0 **)(&((PracticeBatterMenu *)self)->slideGroup[32]);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x30A8) = 0;
+            *(void **)(&((PracticeBatterMenu *)self)->slideGroup[32]) = 0;
         }
         for (i = 0, off = 0; i < 40; i++, off += 4) {
             obj = *(VObj296FE0 **)(self + off + 0x31B4);
@@ -720,16 +740,16 @@ extern "C" void *PracticeBatterMenu_Destroy(void *arg0, s32 arg1) {
                 *(VObj296FE0 **)(self + (s32)joff + 0x3080) = 0;
             }
         }
-        __destroy_arr(self + 0x32F4, (void *)Player_Destroy, 0xE4, 0x28);
-        ListCursor_Destroy(self + 0x3120, -1);
-        ListCursor_Destroy(self + 0x30B4, -1);
-        SlideGroup_Destroy(self + 0x3088, -1);
-        __destroy_arr(self + 0x2E80, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr((u8 *)&((PracticeBatterMenu *)self)->unk3254[40], (void *)Player_Destroy, 0xE4, 0x28);
+        ListCursor_Destroy(&((PracticeBatterMenu *)self)->listCursor[108], -1);
+        ListCursor_Destroy(((PracticeBatterMenu *)self)->listCursor, -1);
+        SlideGroup_Destroy(((PracticeBatterMenu *)self)->slideGroup, -1);
+        __destroy_arr(((PracticeBatterMenu *)self)->obj2E80, (void *)Picture_Destroy, 0x100, 2);
         __destroy_arr(self + 0x2CC0, (void *)Pane_Destroy, 0xE0, 2);
-        Pane_Destroy(self + 0x2BE0, -1);
-        Pane_Destroy(self + 0x2B00, -1);
-        Pane_Destroy(self + 0x2A20, -1);
-        Pane_Destroy(self + 0x2940, -1);
+        Pane_Destroy(((PracticeBatterMenu *)self)->obj2BE0, -1);
+        Pane_Destroy(((PracticeBatterMenu *)self)->obj2B00, -1);
+        Pane_Destroy(((PracticeBatterMenu *)self)->obj2A20, -1);
+        Pane_Destroy(((PracticeBatterMenu *)self)->obj2940, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -781,7 +801,7 @@ void PracticeBatterMenu_BuildStep(u8 *arg0) {
 /* Updates animations and runs the active step of the batting practice batter screen. */
 void PracticeBatterMenu_Update(PracticeBatterMenu *self) {
     Screen_Update((u8 *)self);
-    SlideGroup_Update((u8 *)self + 0x3088);
+    SlideGroup_Update(self->slideGroup);
     switch (self->unk56AC) {
     case 0:
         PracticeBatterMenu_WaitListSlideIn((Unk29DF5C *)((u8 *)self));
@@ -999,19 +1019,19 @@ s32 PracticeBatterMenu_GetPlayerData(void *arg0, s16 arg1) {
 
 /* Starts smoothly scrolling the batter grid to match the cursor's top visible row. */
 void PracticeBatterMenu_StartGridScroll(void *arg0, f32 arg1) {
-    f32 f = Pane_GetY((u8 *)arg0 + 0x2B00);
-    s32 i = ListCursor_GetFirstRow((u8 *)arg0 + 0x30B4);
-    M2C_FIELD(arg0, f32 *, 0x31A0) = -(M2C_FIELD(arg0, f32 *, 0x3198) * i);
-    M2C_FIELD(arg0, u8 *, 0x319C) = 1;
-    M2C_FIELD(arg0, f32 *, 0x31A4) = arg1 * (M2C_FIELD(arg0, f32 *, 0x31A0) - f);
+    f32 f = Pane_GetY(((PracticeBatterMenu *)arg0)->obj2B00);
+    s32 i = ListCursor_GetFirstRow(((PracticeBatterMenu *)arg0)->listCursor);
+    ((PracticeBatterMenu *)arg0)->unk31A0 = -(((PracticeBatterMenu *)arg0)->unk3198 * i);
+    ((PracticeBatterMenu *)arg0)->unk319C = 1;
+    ((PracticeBatterMenu *)arg0)->unk31A4 = arg1 * (((PracticeBatterMenu *)arg0)->unk31A0 - f);
 }
 
 #pragma cplusplus on
 /* Waits for the batter list to finish sliding in and enables batter selection. */
 extern "C" void PracticeBatterMenu_WaitListSlideIn(Unk29DF5C *arg0) {
     if (SlideGroup_IsOver(arg0->unk3088)) {
-        (*(VDelObj **)((u8 *)arg0 + 0x30AC))->vf10(1);
-        arg0->unk56AC = 1;
+        ((VDelObj *)((PracticeBatterMenu *)arg0)->unk30AC)->vf10(1);
+        ((PracticeBatterMenu *)arg0)->unk56AC = 1;
     }
 }
 #pragma cplusplus reset
@@ -1026,7 +1046,7 @@ static inline void VC0_29DB34(void *p, s32 a, s32 b) { ((V29DB34 *)p)->vC0(a, b)
 #define F(o) (*(f32 *)(self + (o)))
 #define X (self + 0x30B4)
 static inline s32 Get29DB34(u8 *self, u16 i) {
-    return PracticeBatterMenu_GetPlayerData(self, ((s32 *)(self + 0x3254))[i]);
+    return PracticeBatterMenu_GetPlayerData(self, ((PracticeBatterMenu *)self)->unk3254[i]);
 }
 /* Handles browsing the batter grid, viewing player details, and confirming a batter. */
 void PracticeBatterMenu_UpdateBatterPick(void * self_) {
@@ -1037,21 +1057,21 @@ void PracticeBatterMenu_UpdateBatterPick(void * self_) {
     void Input_IsUpPressed(void *);
     u8 * self = (u8 *)self_;
     s32 flag = 0;
-    if (self[0x319C] != 0) {
-        if (F(0x31A0) != Pane_GetY(self + 0x2B00)) {
-            ((void (*)(void *, f32))Pane_AddY)(self + 0x2B00, F(0x31A4));
-            if (F(0x31A4) > 0.0f) {
-                if (Pane_GetY(self + 0x2B00) > F(0x31A0)) {
-                    Pane_SetY(self + 0x2B00, F(0x31A0));
+    if (((PracticeBatterMenu *)self)->unk319C != 0) {
+        if (((PracticeBatterMenu *)self)->unk31A0 != Pane_GetY(((PracticeBatterMenu *)self)->obj2B00)) {
+            ((void (*)(void *, f32))Pane_AddY)(self + 0x2B00, ((PracticeBatterMenu *)self)->unk31A4);
+            if (((PracticeBatterMenu *)self)->unk31A4 > 0.0f) {
+                if (Pane_GetY(self + 0x2B00) > ((PracticeBatterMenu *)self)->unk31A0) {
+                    Pane_SetY(self + 0x2B00, ((PracticeBatterMenu *)self)->unk31A0);
                 }
-            } else if (F(0x31A4) < 0.0f) {
-                if (Pane_GetY(self + 0x2B00) < F(0x31A0)) {
-                    Pane_SetY(self + 0x2B00, F(0x31A0));
+            } else if (((PracticeBatterMenu *)self)->unk31A4 < 0.0f) {
+                if (Pane_GetY(self + 0x2B00) < ((PracticeBatterMenu *)self)->unk31A0) {
+                    Pane_SetY(self + 0x2B00, ((PracticeBatterMenu *)self)->unk31A0);
                 }
             }
         }
-        if (F(0x31A0) == Pane_GetY(self + 0x2B00)) {
-            self[0x319C] = 0;
+        if (((PracticeBatterMenu *)self)->unk31A0 == Pane_GetY(self + 0x2B00)) {
+            ((PracticeBatterMenu *)self)->unk319C = 0;
         }
         return;
     }
@@ -1081,10 +1101,10 @@ void PracticeBatterMenu_UpdateBatterPick(void * self_) {
         PracticeBatterMenu_StartGridScroll(self, 0.125f);
     } else if (((s32 (*)(s32))Input_IsAcceptPressed)(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        SlideGroup_Start(self + 0x3088, self + 0x2A20, 2, 2, 0, 5);
-        SlideGroup_Start(self + 0x3088, self + 0x2BE0, 2, 3, 0, 5);
-        V10_29DB34(*(void **)(self + 0x30AC), 0);
-        *(s32 *)(self + 0x56AC) = 2;
+        SlideGroup_Start(((PracticeBatterMenu *)self)->slideGroup, ((PracticeBatterMenu *)self)->obj2A20, 2, 2, 0, 5);
+        SlideGroup_Start(self + 0x3088, ((PracticeBatterMenu *)self)->obj2BE0, 2, 3, 0, 5);
+        V10_29DB34(((PracticeBatterMenu *)self)->unk30AC, 0);
+        ((PracticeBatterMenu *)self)->unk56AC = 2;
         flag = 1;
     } else if (((s32 (*)(s32))Input_IsCancelPressed)(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
@@ -1092,7 +1112,7 @@ void PracticeBatterMenu_UpdateBatterPick(void * self_) {
         Screen_SetState(self, 7);
         flag = 1;
     } else if (((s32 (*)(s32))Input_IsDataPressed)(0)) {
-        void *p = (void *)PracticeBatterMenu_GetPlayerData(self, ((s32 *)(self + 0x3254))[ListCursor_GetIndex(X)]);
+        void *p = (void *)PracticeBatterMenu_GetPlayerData(self, ((PracticeBatterMenu *)self)->unk3254[ListCursor_GetIndex(X)]);
         if (p != 0 && Player_IsUsed(p) != 0) {
             PlayerSheet_ShowPlayer(((void *(*)(void *))fn_1_E4E08)(self), p);
             V64_29DB34(self);
@@ -1100,14 +1120,14 @@ void PracticeBatterMenu_UpdateBatterPick(void * self_) {
         }
     }
     if (flag != 0) {
-        PlayerCard_SetPlayer(*(void **)(self + 0x31A8), (void *)(Get29DB34(self, ListCursor_GetIndex(X))));
+        PlayerCard_SetPlayer(((PracticeBatterMenu *)self)->playerCard, (void *)(Get29DB34(self, ListCursor_GetIndex(X))));
         {
-        f32 y = F(0x3190) + F(0x3198) * ListCursor_GetVisibleRow(X);
-        f32 x = F(0x318C) + F(0x3194) * ListCursor_GetVisibleColumn(X);
-        Pane_SetPosXY(*(void **)(self + 0x30AC), x, y);
+        f32 y = ((PracticeBatterMenu *)self)->unk3190 + ((PracticeBatterMenu *)self)->unk3198 * ListCursor_GetVisibleRow(X);
+        f32 x = ((PracticeBatterMenu *)self)->unk318C + ((PracticeBatterMenu *)self)->unk3194 * ListCursor_GetVisibleColumn(X);
+        Pane_SetPosXY(((PracticeBatterMenu *)self)->unk30AC, x, y);
         }
         if (ListCursor_GetCount(X) > 0x21) {
-            ScrollBar_SetPosition(*(void **)(self + 0x31B0), ListCursor_GetFirstRow(X) + ListCursor_GetVisibleRows(X) - 1, 0);
+            ScrollBar_SetPosition(((PracticeBatterMenu *)self)->scrollBar, ListCursor_GetFirstRow(X) + ListCursor_GetVisibleRows(X) - 1, 0);
         }
     }
 }
@@ -1125,7 +1145,7 @@ void PracticeBatterMenu_StartModeSlideIn(Unk29DF5C *arg0) {
         SlideGroup_Start(arg0->unk3088, arg0->unk2CC0, 1, 2, 0, 5);
         SlideGroup_Start(arg0->unk3088, arg0->unk2DA0, 1, 3, 0, 5);
         PracticeBatterMenu_SetHelpBar(arg0, 0);
-        arg0->unk56AC = 4;
+        ((PracticeBatterMenu *)arg0)->unk56AC = 4;
     }
 }
 
@@ -1133,10 +1153,10 @@ extern void PlayerCard_SetInputLocked(void *, s32);
 /* Waits for the pitcher-type option panels to finish sliding in and shows their cursor. */
 void PracticeBatterMenu_WaitModeSlideIn(void *a) {
     u8 *arg0 = a;
-    if (SlideGroup_IsOver(arg0 + 0x3088)) {
+    if (SlideGroup_IsOver(((PracticeBatterMenu *)arg0)->slideGroup)) {
         (*(struct VDelObj **)(arg0 + 0x30B0))->vf10(1);
-        *(s32 *)(arg0 + 0x56AC) = 5;
-        PlayerCard_SetInputLocked(*(void **)(arg0 + 0x31A8), 1);
+        ((PracticeBatterMenu *)arg0)->unk56AC = 5;
+        PlayerCard_SetInputLocked(((PracticeBatterMenu *)arg0)->playerCard, 1);
     }
 }
 #pragma cplusplus on
@@ -1209,14 +1229,14 @@ extern "C" void PracticeBatterMenu_UpdateModePick(void *arg0) {
 /* Switches back from pitcher-type options to sliding the batter grid back in. */
 void PracticeBatterMenu_StartListSlideIn(void *a) {
     u8 *arg0 = a;
-    if (SlideGroup_IsOver(arg0 + 0x3088)) {
+    if (SlideGroup_IsOver(((PracticeBatterMenu *)arg0)->slideGroup)) {
         PracticeBatterMenu_ShowBatterList(arg0, 1);
         PracticeBatterMenu_ShowModeOptions(arg0, 0);
-        SlideGroup_Start(arg0 + 0x3088, arg0 + 0x2A20, 1, 2, 0, 5);
-        SlideGroup_Start(arg0 + 0x3088, arg0 + 0x2BE0, 1, 3, 0, 5);
+        SlideGroup_Start(arg0 + 0x3088, ((PracticeBatterMenu *)arg0)->obj2A20, 1, 2, 0, 5);
+        SlideGroup_Start(arg0 + 0x3088, ((PracticeBatterMenu *)arg0)->obj2BE0, 1, 3, 0, 5);
         PracticeBatterMenu_SetHelpBar(arg0, 1);
-        *(s32 *)(arg0 + 0x56AC) = 0;
-        PlayerCard_SetInputLocked(*(void **)(arg0 + 0x31A8), 0);
+        ((PracticeBatterMenu *)arg0)->unk56AC = 0;
+        PlayerCard_SetInputLocked(((PracticeBatterMenu *)arg0)->playerCard, 0);
     }
 }
 
@@ -1236,7 +1256,7 @@ void PracticeBatterMenu_ShowBatterList(void *a, s32 arg1) {
 void PracticeBatterMenu_ShowModeOptions(void *a, s32 arg1) {
     u8 *arg0 = a;
     u8 *p = arg0;
-    u8 *q = arg0 + 0x2E80;
+    u8 *q = ((PracticeBatterMenu *)arg0)->obj2E80;
     s32 i;
     for (i = 0; i < 2; i++, p += 4, q += 0x100) {
         (*(struct VDelObj **)(p + 0x3080))->vf10(arg1);

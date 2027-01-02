@@ -1,5 +1,7 @@
 /* MainMenu, MENU and Screen. Code from 0xCDCDC to 0xD1544 of ovl_main. */
 #include "common.h"
+#include "game/menu/keyboard_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
@@ -241,20 +243,20 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) VecCAB48;
 
 #pragma use_lmw_stmw on
 static inline void setModeCBA74(u8 *self, s32 mode) {
-    s32 *slot = (s32 *)(self + mode * 0x14 + 0xF4);
+    s32 *slot = (s32 *)(self + mode * 0x14 + OFFSET_OF(Keyboard, items));
     slot[3] = 0;
     slot[2] = 0;
     Keyboard_ShowPage(self, slot);
-    *(s32 *)(self + 0xDC) = 0;
-    *(s32 *)(self + 0xE0) = 0;
-    Pane_SetPosXY(*(void **)(self + 0x1C8), lbl_1_rodata_BFD4, lbl_1_rodata_BFD4);
-    if (*(s32 *)(self + 0xEC) == 3) {
-        *(s32 *)(self + 0xDC) = *(s32 *)(self + 0xE4);
-        *(s32 *)(self + 0xE0) = *(s32 *)(self + 0xE8);
-        Pane_SetPosXY(*(void **)(self + 0x1C8), (f32)(*(s32 *)(self + 0xDC) * 26), (f32)(*(s32 *)(self + 0xE0) << 5));
-        self[0x1AC] = 0;
+    *(s32 *)(self + OFFSET_OF(Keyboard, unkDC)) = 0;
+    *(s32 *)(self + OFFSET_OF(Keyboard, unkE0)) = 0;
+    Pane_SetPosXY(*(void **)(self + OFFSET_OF(Keyboard, items[10].unkC)), lbl_1_rodata_BFD4, lbl_1_rodata_BFD4);
+    if (*(s32 *)(self + OFFSET_OF(Keyboard, unkEC)) == 3) {
+        *(s32 *)(self + OFFSET_OF(Keyboard, unkDC)) = *(s32 *)(self + OFFSET_OF(Keyboard, unkE4));
+        *(s32 *)(self + OFFSET_OF(Keyboard, unkE0)) = *(s32 *)(self + OFFSET_OF(Keyboard, unkE8));
+        Pane_SetPosXY(*(void **)(self + OFFSET_OF(Keyboard, items[10].unkC)), (f32)(*(s32 *)(self + OFFSET_OF(Keyboard, unkDC)) * 26), (f32)(*(s32 *)(self + OFFSET_OF(Keyboard, unkE0)) << 5));
+        self[OFFSET_OF(Keyboard, items[9].unk4)] = 0;
     }
-    *(s32 *)(self + 0xEC) = mode;
+    *(s32 *)(self + OFFSET_OF(Keyboard, unkEC)) = mode;
 }
 
 #pragma use_lmw_stmw reset
@@ -516,33 +518,33 @@ struct MainMenu {
     u8 shine[12];               /* 0x2BA0 */
     f32 shineAngle[12];         /* 0x2BAC */
     f32 fade;                   /* 0x2BDC */
-    Node2D root;                /* 0x2BE0 */
+    MenuNode2D root;                /* 0x2BE0 */
     u8 camera[0x2C0];           /* 0x2CE0 */
     void *helpArt;              /* 0x2FA0 */
     u8 unk2FA4[0xC];
-    Node2D helpFrame;           /* 0x2FB0 */
+    MenuNode2D helpFrame;           /* 0x2FB0 */
     MenuWidget *unk30B0;        /* 0x30B0 */
     MenuWidget *helpText;       /* 0x30B4 */
     void *teamTex;              /* 0x30B8 */
     void *teamPal;              /* 0x30BC */
     void *teamSurf;             /* 0x30C0 */
     u8 unk30C4[0xC];
-    Node2D teamNode;            /* 0x30D0 */
-    Node3D button[12];          /* 0x31D0 */
-    Node3D buttonPart[4][12];   /* 0x3D10: body, flash holder, plate, label holder */
+    MenuNode2D teamNode;            /* 0x30D0 */
+    MenuNode3D button[12];          /* 0x31D0 */
+    MenuNode3D buttonPart[4][12];   /* 0x3D10: body, flash holder, plate, label holder */
     void *ovalArt[3][2];        /* 0x6A10: tex, pal of the three oval layers */
     Quad *buttonQuad[4][12];    /* 0x6A28: oval, shine, ring, plate */
     void *unk6AE8;
     void *unk6AEC;
     Quad *face[12][4];          /* 0x6AF0: the 4 faces of the turning label */
-    Node3D ring[2];             /* 0x6BB0 */
-    Node3D ringNode[2][8];      /* 0x6D90 */
-    Node3D *ringSprite[2][8];   /* 0x7C90 */
+    MenuNode3D ring[2];             /* 0x6BB0 */
+    MenuNode3D ringNode[2][8];      /* 0x6D90 */
+    MenuNode3D *ringSprite[2][8];   /* 0x7C90 */
     f32 ringAngle;              /* 0x7CD0 */
     FlashImages flashImages;    /* 0x7CD4 */
     MenuWidget *flash;          /* 0x7D14 */
     void *remoteArt[2];         /* 0x7D18 */
-    Node2D remoteNode[2];       /* 0x7D20 */
+    MenuNode2D remoteNode[2];       /* 0x7D20 */
     s32 state;                  /* 0x7F20 */
     f32 unk7F24;
     s32 remoteMode;             /* 0x7F28 */
@@ -1151,7 +1153,7 @@ extern "C" void MainMenu_UpdateControllerNotice(MainMenu *self) {
         self->state = 1;
         break;
     case 1:
-        alpha = 0.1f + Node_GetAlpha((Node3D *)&self->dialogLayer);
+        alpha = 0.1f + Node_GetAlpha((MenuNode3D *)&self->dialogLayer);
         if (alpha > 1.0f) {
             alpha = 1.0f;
         }
@@ -1170,7 +1172,7 @@ extern "C" void MainMenu_UpdateControllerNotice(MainMenu *self) {
         }
         break;
     case 3:
-        alpha = Node_GetAlpha((Node3D *)&self->dialogLayer) - 0.1f;
+        alpha = Node_GetAlpha((MenuNode3D *)&self->dialogLayer) - 0.1f;
         if (alpha < 0.0f) {
             alpha = 0.0f;
         }
@@ -1253,7 +1255,7 @@ FRect *Math_SetRect(FRect *, f32, f32, f32, f32);
 extern "C" {
 void Node3D_SetUniformScale(void *, f32);
 void Node3D_SetRotationZ(void *, f32);
-Node3D *PictureModel_NewFromGroup(void *, s32, s32, f32, f32, s32);
+MenuNode3D *PictureModel_NewFromGroup(void *, s32, s32, f32, f32, s32);
 void Node3D_SetX(void *, f32);
 void Node3D_SetY(void *, f32);
 void Node3D_SetScale(void *, void *);
@@ -1709,7 +1711,7 @@ extern "C" void MainMenu_AnimateButtons(MainMenu *self) {
 /* Makes the buttons of the main menu appear little by little. */
 void MainMenu_FadeInButtons(void *arg0) {
     MainMenu *self = (MainMenu *)arg0;
-    Node3D *button;
+    MenuNode3D *button;
     s32 i;
     self->fade += 0.1f;
     if (self->fade >= 1.0f) {
@@ -1781,7 +1783,7 @@ void MainMenu_PulseButtonPlates(MainMenu *self) {
 /* Draws the chosen button of the main menu over the others. */
 void MainMenu_SortButtons(MainMenu *self) {
     extern s32 ListCursor_GetColumn(void *);
-    Node3D *button = self->button;
+    MenuNode3D *button = self->button;
     s32 i;
     for (i = 0; i < 12; i++, button++) {
         if (i / 4 == ListCursor_GetColumn(self->cursor) && i != ListCursor_GetIndex(self->cursor)) {

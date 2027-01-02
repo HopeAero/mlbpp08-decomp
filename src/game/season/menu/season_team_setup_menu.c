@@ -1,5 +1,7 @@
 /* SeasonTeamSetupMenu, DEL and SeasonTeamSelection. Code from 0x66C540 to 0x66D984 of ovl_main. */
 #include "common.h"
+#include "game/season/menu/office_menu_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -32,7 +34,8 @@
 
 /* Season Team Setup Menu: 0x2D30 bytes. */
 typedef struct SeasonTeamSetupMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ u8 obj2BA8[0x6C];
@@ -448,35 +451,35 @@ __declspec(weak) void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_SaveAdvanceChoices(void *);
     if (Input_IsMinusPressed(0) != 0) {
         OfficeMenu_ChangePanel(p);
-    } else if (Node_IsVisible(OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(*(u8 **)(p + 0x2BC8)) == 0) {
+    } else if (Node_IsVisible(OfficeActions_GetRootNode(((u8 *)((OfficeMenu *)p)->unk2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(((u8 *)((OfficeMenu *)p)->unk2BC8)) == 0) {
         if (Input_IsUpPressed(0) != 0) {
-            OfficeActions_MoveActionUp(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionUp(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDownPressed(0) != 0) {
-            OfficeActions_MoveActionDown(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionDown(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsRightPressed(0) != 0) {
-            OfficeActions_OpenActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_OpenActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsLeftPressed(0) != 0) {
-            OfficeActions_MoveActionLeft(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionLeft(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsCancelPressed(0) != 0) {
-            OfficeActions_CloseActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_CloseActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDeletePressed(0) != 0) {
-            if (OfficeActions_SaveAdvanceChoices(*(void **)(p + 0x2BC8)) != 0) {
+            if (OfficeActions_SaveAdvanceChoices(((OfficeMenu *)p)->unk2BC8) != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = 0xEF;
+                ((OfficeMenu *)p)->unk2BB0 = 0xEF;
                 Screen_SetState(p, 7);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
-            s32 r = OfficeActions_ChooseAction(*(void **)(p + 0x2BC8));
+            s32 r = OfficeActions_ChooseAction(((OfficeMenu *)p)->unk2BC8);
             if (r != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = r;
+                ((OfficeMenu *)p)->unk2BB0 = r;
                 if (r == 5) {
-                    YesNoWindow_SetText(*(void **)(p + 0x2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
-                    YesNoWindow_Open(*(void **)(p + 0x2BDC), 1, 1);
+                    YesNoWindow_SetText(((void *)((OfficeMenu *)p)->unk2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
+                    YesNoWindow_Open(((void *)((OfficeMenu *)p)->unk2BDC), 1, 1);
                     OfficeMenu_SetStep(p, 6);
                 } else {
                     Screen_SetState(p, 7);
@@ -1093,7 +1096,7 @@ void *SeasonTeamSetupMenu_Create(void *arg0) {
     extern void *lbl_1_data_15BA20[];
     extern void __construct_array(void *, void *, void *, int, int);
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_15BA20);
+    ((SeasonTeamSetupMenu *)arg0)->vtable = ((u8 *)lbl_1_data_15BA20);
     *(int *)((u8 *)&((SeasonTeamSetupMenu *)arg0)->unk2BA4) = -1;
     __construct_array(((SeasonTeamSetupMenu *)arg0)->obj2BA8, ListCursor_Create, ListCursor_Destroy, 0x6C, 2);
     *(int *)((u8 *)&((SeasonTeamSetupMenu *)arg0)->unk2C80) = 0;
@@ -1226,10 +1229,10 @@ void SeasonTeamSetupMenu_Build(u8 *arg0) {
     var = SeasonSetup_GetTeamCount();
     ListCursor_InitLine(((SeasonTeamSetupMenu *)arg0)->obj2BA8, 2, 1, 0);
     ListCursor_SetOrientation(((SeasonTeamSetupMenu *)arg0)->obj2C14, 1);
-    fn_1_8216C(arg0 + 0x2C14, 1);
-    ListCursor_SetColumns(arg0 + 0x2C14, 10);
-    ListCursor_SetCount(arg0 + 0x2C14, var);
-    ListCursor_SetIndex(arg0 + 0x2C14, 0);
+    fn_1_8216C((u8 *)&((SeasonTeamSetupMenu *)arg0)->vtable + OFFSET_OF(SeasonTeamSetupMenu, obj2C14), 1);
+    ListCursor_SetColumns(arg0 + OFFSET_OF(SeasonTeamSetupMenu, obj2C14), 10);
+    ListCursor_SetCount(arg0 + OFFSET_OF(SeasonTeamSetupMenu, obj2C14), var);
+    ListCursor_SetIndex(arg0 + OFFSET_OF(SeasonTeamSetupMenu, obj2C14), 0);
     SeasonTeamSetupMenu_BuildTeamSelectionPanels((struct S66D360 *)arg0);
     SeasonTeamSetupMenu_PlaceSelectionCursor(arg0, 0);
     SeasonTeamSetupMenu_SetStep(arg0, 0);
@@ -1343,7 +1346,7 @@ void SeasonSetup_LoadSavedTeamList(void);
 /* Opens the screen for entering a custom team. */
 void SeasonTeamSetupMenu_OpenTeamEntry(u8 *arg0) {
     if (Input_IsUpPressed(0) != 0) {
-        ListCursor_SetIndex(((SeasonTeamSetupMenu *)arg0)->obj2C14, ListCursor_GetCount(arg0 + 0x2C14) - 1);
+        ListCursor_SetIndex(((SeasonTeamSetupMenu *)arg0)->obj2C14, ListCursor_GetCount((u8 *)&((SeasonTeamSetupMenu *)arg0)->vtable + OFFSET_OF(SeasonTeamSetupMenu, obj2C14)) - 1);
         SeasonTeamSetupMenu_SetCursorArea(arg0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0) != 0) {
@@ -1369,6 +1372,10 @@ void SeasonTeamSetupMenu_OpenTeamEntry(u8 *arg0) {
 
 #pragma dont_inline reset
 
+typedef struct SeasonTeamSelection {
+    /* 0000 */ u8 pad0[0x2D29];
+    /* 2D29 */ u8 obj2D29[0x4];
+} SeasonTeamSelection;
 extern void SeasonTeamSetupMenu_PlaceSelectionCursor(void *, int);
 extern void SeasonTeamSetupMenu_StartTeamDetailsSlide(void *, u8, int);
 /* Updates the slides and completes the team selection transition once they finish. */
@@ -1378,7 +1385,7 @@ void SeasonTeamSelection_UpdateSelectionSlide(void *arg0) {
     extern void SeasonTeamSetupMenu_SetStep(void *, int);
     SlideGroup_Update(Screen_GetTransitions(arg0));
     if (SlideGroup_IsOver(Screen_GetTransitions(arg0)) != 0) {
-        if (*((u8 *)arg0 + 0x2D29) != 0) {
+        if (*(((SeasonTeamSelection *)arg0)->obj2D29) != 0) {
             SeasonTeamSetupMenu_SetStep(arg0, 1);
         } else {
             SeasonTeamSetupMenu_SetStep(arg0, 0);
@@ -1473,7 +1480,7 @@ extern "C" void SeasonTeamSetupMenu_PlaceSelectionCursor(void *self, int arg1) {
     } else {
         idx = ListCursor_GetIndex(((SeasonTeamSetupMenu *)arg0)->obj2C14);
         CursorFrame_SetSizeKind(((SeasonTeamSetupMenu *)arg0)->unk2C80, 8);
-        Pane_SetPos(((SeasonTeamSetupMenu *)arg0)->unk2C80, ((void *(*)(void *))Pane_GetPos)(*(void **)(arg0 + idx * 4 + 0x2CA0)));
+        Pane_SetPos(((SeasonTeamSetupMenu *)arg0)->unk2C80, ((void *(*)(void *))Pane_GetPos)(*(void * *)((u8 *)&((SeasonTeamSetupMenu *)arg0)->unk2CA0 + idx * 4)));
         ent = (u8 *)SeasonSetup_GetTeam(SeasonSetup_Get(), idx);
         SeasonTeamDetails_ShowTeam(((SeasonTeamSetupMenu *)arg0)->unk2D20, SeasonSetup_GetShownTeam(SeasonSetup_Get(), ent), *(s32 *)(ent + 0), *(s32 *)(ent + 8), *(s32 *)(ent + 0xC), *(s32 *)(ent + 0x10));
     }

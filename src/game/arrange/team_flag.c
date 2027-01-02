@@ -21,7 +21,8 @@
 
 /* Team Flag: 0x410 bytes. */
 typedef struct TeamFlag {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void **vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ s32 unkDC;
     /* 0E0 */ u8 unkE0;
     /* 00E1 */ u8 padE1[0xF];
@@ -52,7 +53,7 @@ void TeamFlag_SetMode(void *, s32);
 void* TeamFlag_Create(void* arg0, s32 arg1) {
     Pane_Create(arg0);
     *((u8 *)&((TeamFlag *)arg0)->unkE0) = arg1;
-    *(void***)arg0 = lbl_1_data_4CD0;
+    ((TeamFlag *)arg0)->vtable = lbl_1_data_4CD0;
     Picture_Create(((TeamFlag *)arg0)->objF0);
     ((TeamFlag *)arg0)->unk1F8 = 0;
     Picture_Create(((TeamFlag *)arg0)->obj200);
@@ -67,7 +68,7 @@ void* TeamFlag_Create(void* arg0, s32 arg1) {
 extern "C" void *TeamFlag_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj532A4 *p = ((VObj532A4 *)((TeamFlag *)arg0)->teamInitial);
-        *(void ***)arg0 = lbl_1_data_4CD0;
+        ((TeamFlag *)arg0)->vtable = lbl_1_data_4CD0;
         if (p != 0) {
             if (p != 0) {
                 p->vf08(1);

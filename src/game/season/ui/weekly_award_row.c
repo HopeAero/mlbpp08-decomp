@@ -1,5 +1,6 @@
 /* WeeklyAwardRow, WeekdayPicture and TeamScoreList. Code from 0x5C1738 to 0x5C2864 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -20,7 +21,8 @@
 
 /* Weekly Award Row: 0x120 bytes. */
 typedef struct WeeklyAwardRow {
-    u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 0DC */ void *unkDC;
     /* 0E0 */ void *unkE0;
     /* 00E4 */ void *unkE4;
@@ -463,11 +465,11 @@ extern "C" void *WeeklyAwardRow_Destroy(void *arg0, s32 arg1) {
     s32 i;
     s32 j;
     if (arg0 != 0) {
-        *(void **)self = ((u8 *)lbl_1_data_14FD00);
+        ((WeeklyAwardRow *)self)->vtable = ((u8 *)lbl_1_data_14FD00);
         for (i1 = 0, off1 = 0, none1 = 0; i1 < 2; i1++, off1 += 4) {
-            if (*(VObjDel44E4D4 **)(self + off1 + 0xDC) != 0) {
-                delete *(VObjDel44E4D4 **)(self + off1 + 0xDC);
-                *(VObjDel44E4D4 **)(self + off1 + 0xDC) = none1;
+            if (*(VObjDel44E4D4 * *)((u8 *)&((WeeklyAwardRow *)self)->unkDC + off1) != 0) {
+                delete *(VObjDel44E4D4 **)((u8 *)&((WeeklyAwardRow *)self)->unkDC + off1);
+                *(VObjDel44E4D4 * *)((u8 *)&((WeeklyAwardRow *)self)->unkDC + off1) = none1;
             }
         }
         if (((VObjDel44E4D4 *)((WeeklyAwardRow *)self)->unkE4)) {
@@ -475,9 +477,9 @@ extern "C" void *WeeklyAwardRow_Destroy(void *arg0, s32 arg1) {
             *(VObjDel44E4D4 **)((u8 *)&((WeeklyAwardRow *)self)->unkE4) = 0;
         }
         for (i2 = 0, off2 = 0, none2 = 0; i2 < 5; i2++, off2 += 4) {
-            if (*(VObjDel44E4D4 **)(self + off2 + 0xF8) != 0) {
-                delete *(VObjDel44E4D4 **)(self + off2 + 0xF8);
-                *(VObjDel44E4D4 **)(self + off2 + 0xF8) = none2;
+            if (*(VObjDel44E4D4 * *)((u8 *)&((WeeklyAwardRow *)self)->unkF8 + off2) != 0) {
+                delete *(VObjDel44E4D4 **)((u8 *)&((WeeklyAwardRow *)self)->unkF8 + off2);
+                *(VObjDel44E4D4 * *)((u8 *)&((WeeklyAwardRow *)self)->unkF8 + off2) = none2;
             }
         }
         for (i = 0, rowOff = 0, none3 = 0; i < 2; i++, rowOff += 8) {
@@ -656,9 +658,13 @@ extern "C" void WeeklyAwardRow_ShowWeek(u8 *self, s32 arg1) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+typedef struct WeekRange {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} WeekRange;
 void WeekRange_Clear(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((WeekRange *)arg0)->unk0 = 0;
+    ((WeekRange *)arg0)->unk4 = 0;
 }
 
 #pragma cplusplus on
@@ -670,7 +676,7 @@ extern "C" void WeeklyAwardRow_SetTwoLines(void *arg0, int arg1) {
 #pragma cplusplus reset
 
 char *WeeklyAwardRow_GetSize(char *arg0) {
-    return arg0 + 0x110;
+    return arg0 + OFFSET_OF(WeeklyAwardRow, unk110);
 }
 
 void WeeklyAwardRow_ResetTitlePos(void *arg0) {
@@ -686,7 +692,8 @@ s32 WeeklyAwardRow_SetTitlePosXY(void *arg0, f32 arg1, f32 arg2) {
 }
 
 typedef struct WeekdayPicture {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
     /* 00E0 */ s32 unkE0;
 } WeekdayPicture;
@@ -695,7 +702,7 @@ extern void *lbl_1_data_14FE08[];
 extern "C" void *WeekdayPicture_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VCls5B9 *p = ((VCls5B9 *)((WeekdayPicture *)arg0)->unkDC);
-        *(void **)arg0 = ((u8 *)lbl_1_data_14FE08);
+        ((WeekdayPicture *)arg0)->vtable = ((u8 *)lbl_1_data_14FE08);
         if (p != 0) {
             if (p != 0) p->vf08(1);
             *(VCls5B9 **)((u8 *)&((WeekdayPicture *)arg0)->unkDC) = 0;
@@ -711,9 +718,9 @@ extern "C" void *WeekdayPicture_New(void *arg0, s32 arg1) {
     void *p = Memory_New(0xF0);
     if (p != 0) {
         Pane_Create(p);
-        *(void **)p = ((u8 *)lbl_1_data_14FE08);
-        *(s32 *)((u8 *)p + 0xDC) = 0;
-        *(s32 *)((u8 *)p + 0xE0) = arg1;
+        ((WeekdayPicture *)p)->vtable = ((u8 *)lbl_1_data_14FE08);
+        *(s32 *)&((WeekdayPicture *)p)->unkDC = 0;
+        ((WeekdayPicture *)p)->unkE0 = arg1;
     }
     if (p != 0) {
         Screen_AttachNode(p, arg0);

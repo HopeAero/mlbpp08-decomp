@@ -139,20 +139,21 @@ extern void PictureGroup_SetRoot(void *, s32);
 #pragma dont_inline off
 
 typedef struct WindPanel {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 000 */ void *unk0;
+    u8 pad4[0xD8];
     /* 00DC */ s32 unkDC;
     /* 00E0 */ u8 objE0[0xE0];
-    /* 01C0 */ s32 unk1C0;
-    /* 01C4 */ void *unk1C4;
+    /* 01C0 */ s32 animatedSprite;
+    /* 01C4 */ void *numberText;
 } WindPanel;
 void *WindPanel_Create(u8 *arg0, s32 arg1) {
     extern void *lbl_1_data_13F28[];
     Pane_Create(arg0);
-    *(void ***)arg0 = lbl_1_data_13F28;
+    *(void ***)&((WindPanel *)arg0)->unk0 = lbl_1_data_13F28;
     ((WindPanel *)arg0)->unkDC = arg1;
     Pane_Create(((WindPanel *)arg0)->objE0);
-    ((WindPanel *)arg0)->unk1C0 = 0;
-    *(s32 *)((u8 *)&((WindPanel *)arg0)->unk1C4) = 0;
+    ((WindPanel *)arg0)->animatedSprite = 0;
+    *(s32 *)&((WindPanel *)arg0)->numberText = 0;
     return arg0;
 }
 
@@ -160,16 +161,16 @@ void *WindPanel_Create(u8 *arg0, s32 arg1) {
 extern "C" void *WindPanel_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_13F28[];
     if (arg0 != 0) {
-        DtorC9A9C *obj = *(DtorC9A9C **)((u8 *)&((WindPanel *)arg0)->unk1C0);
-        *(void **)arg0 = lbl_1_data_13F28;
+        DtorC9A9C *obj = (DtorC9A9C *)((WindPanel *)arg0)->animatedSprite;
+        ((WindPanel *)arg0)->unk0 = lbl_1_data_13F28;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((u8 *)&((WindPanel *)arg0)->unk1C0) = 0;
+            *(void **)&((WindPanel *)arg0)->animatedSprite = 0;
         }
-        obj = ((DtorC9A9C *)((WindPanel *)arg0)->unk1C4);
+        obj = ((DtorC9A9C *)((WindPanel *)arg0)->numberText);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            ((WindPanel *)arg0)->unk1C4 = 0;
+            ((WindPanel *)arg0)->numberText = 0;
         }
         Pane_Destroy(((WindPanel *)arg0)->objE0, -1);
         Pane_Destroy(arg0, 0);
@@ -189,16 +190,16 @@ void WindPanel_Build(void *arg0) {
     s16 *pos;
     Screen_AttachNode(((WindPanel *)p)->objE0, (void *)p);
     Pane_SetRoot(p + 0xE0, 0);
-    ((WindPanel *)p)->unk1C0 = AnimatedSprite_New(((WindPanel *)p)->unkDC, p + 0xE0);
-    Pane_SetRoot((void *)((WindPanel *)p)->unk1C0, 0);
-    AnimatedSprite_SetData((u8 *)(((WindPanel *)p)->unk1C0), FILE_env_game, lbl_1_data_13F00[0], FILE_env_game, lbl_1_data_13F20);
-    fn_1_21CC4(((WindPanel *)p)->unk1C0, 0.5f);
-    ((WindPanel *)p)->unk1C4 = NumberText_Create(p + 0xE0, 1, 1);
-    Pane_SetRoot(((WindPanel *)p)->unk1C4, 0);
-    NumberText_SetValue((void *)(*(s32 *)((u8 *)&((WindPanel *)p)->unk1C4)), 0, 1, 0);
-    NumberText_SetAlign(((WindPanel *)p)->unk1C4, 1);
+    ((WindPanel *)p)->animatedSprite = AnimatedSprite_New(((WindPanel *)p)->unkDC, p + 0xE0);
+    Pane_SetRoot((void *)((WindPanel *)p)->animatedSprite, 0);
+    AnimatedSprite_SetData((u8 *)(((WindPanel *)p)->animatedSprite), FILE_env_game, lbl_1_data_13F00[0], FILE_env_game, lbl_1_data_13F20);
+    fn_1_21CC4(((WindPanel *)p)->animatedSprite, 0.5f);
+    ((WindPanel *)p)->numberText = NumberText_Create(p + 0xE0, 1, 1);
+    Pane_SetRoot(((WindPanel *)p)->numberText, 0);
+    NumberText_SetValue((void *)((s32)((WindPanel *)p)->numberText), 0, 1, 0);
+    NumberText_SetAlign(((WindPanel *)p)->numberText, 1);
     pos = Layout_GetPlace(FILE_env_game, lbl_1_data_13F24);
-    Pane_SetPosXY(((WindPanel *)p)->unk1C4, (f32)pos[0], (f32)pos[1]);
+    Pane_SetPosXY(((WindPanel *)p)->numberText, (f32)pos[0], (f32)pos[1]);
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -209,9 +210,9 @@ void WindPanel_Build(void *arg0) {
 extern "C" void WindPanel_SetWind(u8 *arg0, s32 arg1, u8 arg2) {
     extern void NumberText_SetValue(void *, s32, s32, s32);
     ((VObjC9C88 *)(((WindPanel *)arg0)->objE0))->v10(arg1 != 0);
-    AnimatedSprite_SetData((u8 *)(((WindPanel *)arg0)->unk1C0), FILE_env_game, lbl_1_data_13F00[arg2], FILE_env_game,
+    AnimatedSprite_SetData((u8 *)(((WindPanel *)arg0)->animatedSprite), FILE_env_game, lbl_1_data_13F00[arg2], FILE_env_game,
         ((s32 *)&lbl_1_data_13F20)[0]);
-    NumberText_SetValue((void *)(*(s32 *)((u8 *)&((WindPanel *)arg0)->unk1C4)), arg1, 1, 0);
+    NumberText_SetValue((void *)((s32)((WindPanel *)arg0)->numberText), arg1, 1, 0);
 }
 #pragma pool_data reset
 #pragma pool_data reset

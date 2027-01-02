@@ -20,6 +20,7 @@
 #include "game/roster/player_card.h"
 #include "game/stadium/stadium_mesh.h"
 #include "game/match/field/play_scene.h"
+#include "game/match/at_bat/at_bat_state.h"
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma function_align 4
@@ -1037,7 +1038,7 @@ static inline void setError(u8 base, u8 kind) {
 f32 Ball_PickThrowMiss(u8 base) {
     u16 chance;
     Rand_Get();
-    if (!match->unk26 || !base) {
+    if (!match->errors || !base) {
         return 0.0f;
     }
     if (field->thrower->unk9A && Rand_Range(9) == 0) {
@@ -1132,7 +1133,7 @@ f32 Ball_PickThrowMiss(u8 base) {
 f32 Ball_CalcRushedThrowMiss(u8 base) {
     f32 rate;
     f32 late;
-    if (!match->unk26) {
+    if (!match->errors) {
         return 0.0f;
     }
     rate = 0.0f;
@@ -1160,7 +1161,7 @@ f32 Ball_CalcRushedThrowMiss(u8 base) {
             rate = 0.0f;
         }
     }
-    if (match->unk6C5) {
+    if (match->cpuFielding) {
         late = 0.2f * rate * late;
     } else {
         late = 0.35f * rate * late;
@@ -1183,7 +1184,7 @@ f32 Ball_CalcRushedThrowMiss(u8 base) {
 /* Is the throw wild_26DD0? Then the ball goes beside the base. */
 u8 Ball_TryWildThrow(u8 base) {
     u16 chance;
-    if (!match->unk26 || !base || field->aside) {
+    if (!match->errors || !base || field->aside) {
         return 0;
     }
     if (Traits_GetThrowing(field->thrower->action) > 0 && (Rand_Get() & 3)) {
@@ -2179,18 +2180,18 @@ f32 gFallingDrag = 0.9941f;
 /* The first bounce: where the bat met the ball decides how the ground changes its way. */
 void Ball_ApplyFirstBounceSpin(void) {
     u8 *hit = gAtBat;
-    s16 side = abs(*(s16 *)(hit + 0x37680));
-    s16 lift = abs(*(s16 *)(hit + 0x3767E));
+    s16 side = abs(((AtBatState *)hit)->hitDirection);
+    s16 lift = abs(((AtBatState *)hit)->hitLift);
     f32 midX = 0.0f;
     f32 midY = 10.26739f;
-    f32 dx = *(f32 *)(hit + 0x37624) - midX;
-    f32 dy = *(f32 *)(hit + 0x37628) - midY;
+    f32 dx = ((AtBatState *)hit)->targetX - midX;
+    f32 dy = ((AtBatState *)hit)->targetY - midY;
     f32 wide = 5.25f;
     f32 before;
     f32 tall = 5.95f;
     f32 atX = share(dx, wide);
     f32 atY = share(dy, tall);
-    f32 spin = hit[0x376AE];
+    f32 spin = ((AtBatState *)hit)->unk376AE;
     if (spin < 0.0f) {
         spin = 0.0f;
     }

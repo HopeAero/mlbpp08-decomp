@@ -1,5 +1,15 @@
 /* FielderMenu, LinkedList and LinkedListNode. Code from 0xEBA78 to 0xEF62C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/match/game_state.h"
+#include "game/menu/lineup_menu_data.h"
+#include "game/menu/lineup_menu_flags_data.h"
+#include "game/menu/linked_list_data.h"
+#include "game/menu/linked_list_node_data.h"
+#include "game/menu/row_node_list_data.h"
+#include "game/ui/screen_types.h"
+#include "game/ui/slide_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -27,25 +37,30 @@
 #include "game/success/success_game_over.h"
 #include "game/ui/panel.h"
 
-/* Fielder Menu: 0x3260 bytes. */
+/* 0xC bytes */
+typedef struct LineupPick {
+    /* 00 */ s32 column;
+    /* 04 */ s32 index;
+    /* 08 */ u8 isActive;
+} LineupPick;
+
+/* 0x3260 bytes */
 typedef struct FielderMenu {
-    /* 0000 */ u8 pad0[0xE0];
-    /* 00E0 */ u8 objE0[0xE0];
-    /* 01C0 */ u8 obj1C0[0xE0];
-    /* 02A0 */ s32 unk2A0;
-    /* 02A4 */ s32 unk2A4;
-    /* 02A8 */ s32 unk2A8;
-    u8 pad2AC[0x2888];
+    /* 0000 */ LineupMenu menu;
     /* 2B34 */ void *lineupColumn;
     /* 2B38 */ u8 pad2B38[0x8];
-    /* 2B40 */ u8 obj2B40[0x300];
-    /* 2E40 */ u8 obj2E40[0x1C];
-    /* 2E5C */ u8 obj2E5C[0x1C];
-    /* 2E78 */ u8 obj2E78[0x78];
+    /* 2B40 */ u8 unk2B40[3][0x100];
+    /* 2E40 */ RowNodeList rowNodes;
+    /* 2E5C */ u8 cursorList[16];
+    /* 2E6C */ u8 pad2E6C[0xC];
+    /* 2E78 */ ListCursor cursor;
+    /* 2EE4 */ u8 pad2EE4[0xC];
     /* 2EF0 */ u8 obj2EF0[0xE0];
-    /* 2FD0 */ u8 obj2FD0[0xE0];
-    /* 30B0 */ u8 obj30B0[0xE0];
-    /* 3190 */ void *unk3190;
+    /* 2FD0 */ Pane pane2FD0;
+    /* 30AC */ u8 pad30AC[0x4];
+    /* 30B0 */ Pane pane30B0;
+    /* 318C */ u8 pad318C[0x4];
+    /* 3190 */ void *panel;
     /* 3194 */ void *scrollBar;
     /* 3198 */ s32 unk3198;
     /* 319C */ u8 pad319C[0x4];
@@ -56,12 +71,14 @@ typedef struct FielderMenu {
     /* 31B0 */ int unk31B0;
     /* 31B4 */ int unk31B4;
     /* 31B8 */ s32 unk31B8;
-    /* 31BC */ u8 obj31BC[0x14];
-    /* 31D0 */ u8 obj31D0[0x80];
-    /* 3250 */ u8 obj3250[0x1];
+    /* 31BC */ LineupPick lineupPick;
+    /* 31C8 */ u8 pad31C8[0x8];
+    /* 31D0 */ Slide slide;
+    /* 3250 */ u8 fielderMenu[1];
     /* 3251 */ u8 unk3251;
-    u8 pad3252[0xE];
+    /* 3252 */ u8 pad3252[0xE];
 } FielderMenu;
+
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -293,28 +310,28 @@ extern void *memset(void *, int, u32);
 /* Resets one side's 25-byte match options block to base default values. */
 void MatchOptions_ResetDefaults(u8 *arg0, s32 arg1) {
     memset(arg0, 0, 0x19);
-    arg0[1] = 1;
-    arg0[0] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0;
-    arg0[4] = 0;
-    arg0[5] = 0;
-    arg0[6] = 0;
-    arg0[7] = 0;
-    arg0[8] = 0;
-    arg0[9] = 0;
-    arg0[10] = 0;
-    arg0[11] = 0;
-    arg0[12] = 2;
-    arg0[0x17] = 1;
-    arg0[0x16] = 0;
-    arg0[0x11] = 0;
-    arg0[0xD] = 0;
-    arg0[0xE] = 0;
-    arg0[0xF] = 0;
-    arg0[0x10] = 0;
-    arg0[0x14] = 0;
-    arg0[0x15] = 0;
+    ((MatchOptions *)arg0)->unk1 = 1;
+    ((MatchOptions *)arg0)->unk0 = 0;
+    ((MatchOptions *)arg0)->unk2 = 0;
+    ((MatchOptions *)arg0)->cpuRuns = 0;
+    ((MatchOptions *)arg0)->runLevel = 0;
+    ((MatchOptions *)arg0)->cpuFields = 0;
+    ((MatchOptions *)arg0)->fieldLevel = 0;
+    ((MatchOptions *)arg0)->cpuBats = 0;
+    ((MatchOptions *)arg0)->batLevel = 0;
+    ((MatchOptions *)arg0)->cpuPitches = 0;
+    ((MatchOptions *)arg0)->pitchLevel = 0;
+    ((MatchOptions *)arg0)->cpuSubs = 0;
+    ((MatchOptions *)arg0)->swingHelp = 2;
+    ((MatchOptions *)arg0)->swingHelpLevel = 1;
+    ((MatchOptions *)arg0)->unk16 = 0;
+    ((MatchOptions *)arg0)->unk11 = 0;
+    ((MatchOptions *)arg0)->hidesLandingMark = 0;
+    ((MatchOptions *)arg0)->unkE = 0;
+    ((MatchOptions *)arg0)->unkF = 0;
+    ((MatchOptions *)arg0)->unk10 = 0;
+    ((MatchOptions *)arg0)->unk14 = 0;
+    ((MatchOptions *)arg0)->unk15 = 0;
 }
 
 extern s8 *Match_GetCustomOptions(s32);
@@ -327,142 +344,142 @@ void MatchOptions_ApplyPreset(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 == 0) {
         if (arg1 == 0) {
             if (arg3 == 2) {
-                p[3] = 2;
-                p[4] = 1;
-                p[5] = 2;
-                p[6] = 1;
-                p[7] = 0;
-                p[8] = 0;
-                p[9] = 0;
-                p[10] = 0;
-                p[11] = 1;
-                p[22] = 0;
-                p[15] = 1;
-                p[21] = 0;
-                p[12] = 2;
-                p[23] = 3;
+                ((MatchOptions *)p)->cpuRuns = 2;
+                ((MatchOptions *)p)->runLevel = 1;
+                ((MatchOptions *)p)->cpuFields = 2;
+                ((MatchOptions *)p)->fieldLevel = 1;
+                ((MatchOptions *)p)->cpuBats = 0;
+                ((MatchOptions *)p)->batLevel = 0;
+                ((MatchOptions *)p)->cpuPitches = 0;
+                ((MatchOptions *)p)->pitchLevel = 0;
+                ((MatchOptions *)p)->cpuSubs = 1;
+                ((MatchOptions *)p)->unk16 = 0;
+                ((MatchOptions *)p)->unkF = 1;
+                ((MatchOptions *)p)->unk15 = 0;
+                ((MatchOptions *)p)->swingHelp = 2;
+                ((MatchOptions *)p)->swingHelpLevel = 3;
             } else if (arg3 == 0) {
-                p[13] = 1;
-                p[14] = 1;
-                p[16] = 1;
-                p[15] = 2;
-                p[21] = 2;
-                p[12] = 0;
-                p[22] = 1;
+                ((MatchOptions *)p)->hidesLandingMark = 1;
+                ((MatchOptions *)p)->unkE = 1;
+                ((MatchOptions *)p)->unk10 = 1;
+                ((MatchOptions *)p)->unkF = 2;
+                ((MatchOptions *)p)->unk15 = 2;
+                ((MatchOptions *)p)->swingHelp = 0;
+                ((MatchOptions *)p)->unk16 = 1;
             } else if (arg3 == 1) {
-                p[15] = 0;
+                ((MatchOptions *)p)->unkF = 0;
             } else if (arg3 == 3) {
                 src = (void *)Match_GetCustomOptions(0);
-                p[0] = src[0];
-                p[1] = src[1];
-                p[2] = src[2];
-                p[3] = src[3];
-                p[4] = src[4];
-                p[5] = src[5];
-                p[6] = src[6];
-                p[7] = src[7];
-                p[8] = src[8];
-                p[9] = src[9];
-                p[10] = src[10];
-                p[11] = src[11];
-                p[12] = src[12];
-                p[13] = src[13];
-                p[14] = src[14];
-                p[15] = src[15];
-                p[16] = src[16];
-                p[17] = src[17];
-                p[18] = src[18];
-                p[19] = src[19];
-                p[20] = src[20];
-                p[21] = src[21];
-                p[22] = src[22];
-                p[23] = src[23];
-                p[24] = src[24];
+                ((MatchOptions *)p)->unk0 = src[0];
+                ((MatchOptions *)p)->unk1 = src[1];
+                ((MatchOptions *)p)->unk2 = src[2];
+                ((MatchOptions *)p)->cpuRuns = src[3];
+                ((MatchOptions *)p)->runLevel = src[4];
+                ((MatchOptions *)p)->cpuFields = src[5];
+                ((MatchOptions *)p)->fieldLevel = src[6];
+                ((MatchOptions *)p)->cpuBats = src[7];
+                ((MatchOptions *)p)->batLevel = src[8];
+                ((MatchOptions *)p)->cpuPitches = src[9];
+                ((MatchOptions *)p)->pitchLevel = src[10];
+                ((MatchOptions *)p)->cpuSubs = src[11];
+                ((MatchOptions *)p)->swingHelp = src[12];
+                ((MatchOptions *)p)->hidesLandingMark = src[13];
+                ((MatchOptions *)p)->unkE = src[14];
+                ((MatchOptions *)p)->unkF = src[15];
+                ((MatchOptions *)p)->unk10 = src[16];
+                ((MatchOptions *)p)->unk11 = src[17];
+                ((MatchOptions *)p)->unk12 = src[18];
+                ((MatchOptions *)p)->unk13 = src[19];
+                ((MatchOptions *)p)->unk14 = src[20];
+                ((MatchOptions *)p)->unk15 = src[21];
+                ((MatchOptions *)p)->unk16 = src[22];
+                ((MatchOptions *)p)->swingHelpLevel = src[23];
+                ((MatchOptions *)p)->unk18 = src[24];
             }
         } else if (arg1 == 1) {
-            p[3] = 2;
-            p[4] = 1;
-            p[5] = 2;
-            p[6] = 1;
-            p[7] = 2;
-            p[8] = 1;
-            p[9] = 2;
-            p[10] = 1;
-            p[11] = 10;
-            p[12] = 0;
-            p[23] = 0;
-            p[22] = 0;
-            p[15] = 2;
-            p[21] = 0;
-            p[13] = 1;
+            ((MatchOptions *)p)->cpuRuns = 2;
+            ((MatchOptions *)p)->runLevel = 1;
+            ((MatchOptions *)p)->cpuFields = 2;
+            ((MatchOptions *)p)->fieldLevel = 1;
+            ((MatchOptions *)p)->cpuBats = 2;
+            ((MatchOptions *)p)->batLevel = 1;
+            ((MatchOptions *)p)->cpuPitches = 2;
+            ((MatchOptions *)p)->pitchLevel = 1;
+            ((MatchOptions *)p)->cpuSubs = 10;
+            ((MatchOptions *)p)->swingHelp = 0;
+            ((MatchOptions *)p)->swingHelpLevel = 0;
+            ((MatchOptions *)p)->unk16 = 0;
+            ((MatchOptions *)p)->unkF = 2;
+            ((MatchOptions *)p)->unk15 = 0;
+            ((MatchOptions *)p)->hidesLandingMark = 1;
         }
     } else if (arg2 == 1) {
         if (arg3 == 2) {
-            p[3] = 2;
-            p[4] = 1;
-            p[5] = 2;
-            p[6] = 1;
-            p[7] = 0;
-            p[8] = 0;
-            p[9] = 0;
-            p[10] = 0;
-            p[11] = 1;
-            p[22] = 0;
-            p[15] = 1;
-            p[21] = 0;
-            p[12] = 2;
-            p[23] = 3;
+            ((MatchOptions *)p)->cpuRuns = 2;
+            ((MatchOptions *)p)->runLevel = 1;
+            ((MatchOptions *)p)->cpuFields = 2;
+            ((MatchOptions *)p)->fieldLevel = 1;
+            ((MatchOptions *)p)->cpuBats = 0;
+            ((MatchOptions *)p)->batLevel = 0;
+            ((MatchOptions *)p)->cpuPitches = 0;
+            ((MatchOptions *)p)->pitchLevel = 0;
+            ((MatchOptions *)p)->cpuSubs = 1;
+            ((MatchOptions *)p)->unk16 = 0;
+            ((MatchOptions *)p)->unkF = 1;
+            ((MatchOptions *)p)->unk15 = 0;
+            ((MatchOptions *)p)->swingHelp = 2;
+            ((MatchOptions *)p)->swingHelpLevel = 3;
         } else if (arg3 == 0) {
-            p[13] = 1;
-            p[14] = 1;
-            p[16] = 1;
-            p[15] = 2;
-            p[21] = 2;
-            p[12] = 0;
-            p[22] = 1;
+            ((MatchOptions *)p)->hidesLandingMark = 1;
+            ((MatchOptions *)p)->unkE = 1;
+            ((MatchOptions *)p)->unk10 = 1;
+            ((MatchOptions *)p)->unkF = 2;
+            ((MatchOptions *)p)->unk15 = 2;
+            ((MatchOptions *)p)->swingHelp = 0;
+            ((MatchOptions *)p)->unk16 = 1;
         } else if (arg3 == 1) {
-            p[15] = 0;
+            ((MatchOptions *)p)->unkF = 0;
         } else if (arg3 == 3) {
             src = (void *)Match_GetCustomOptions(arg1);
-            p[0] = src[0];
-            p[1] = src[1];
-            p[2] = src[2];
-            p[3] = src[3];
-            p[4] = src[4];
-            p[5] = src[5];
-            p[6] = src[6];
-            p[7] = src[7];
-            p[8] = src[8];
-            p[9] = src[9];
-            p[10] = src[10];
-            p[11] = src[11];
-            p[12] = src[12];
-            p[13] = src[13];
-            p[14] = src[14];
-            p[15] = src[15];
-            p[16] = src[16];
-            p[17] = src[17];
-            p[18] = src[18];
-            p[19] = src[19];
-            p[20] = src[20];
-            p[21] = src[21];
-            p[22] = src[22];
-            p[23] = src[23];
-            p[24] = src[24];
+            ((MatchOptions *)p)->unk0 = src[0];
+            ((MatchOptions *)p)->unk1 = src[1];
+            ((MatchOptions *)p)->unk2 = src[2];
+            ((MatchOptions *)p)->cpuRuns = src[3];
+            ((MatchOptions *)p)->runLevel = src[4];
+            ((MatchOptions *)p)->cpuFields = src[5];
+            ((MatchOptions *)p)->fieldLevel = src[6];
+            ((MatchOptions *)p)->cpuBats = src[7];
+            ((MatchOptions *)p)->batLevel = src[8];
+            ((MatchOptions *)p)->cpuPitches = src[9];
+            ((MatchOptions *)p)->pitchLevel = src[10];
+            ((MatchOptions *)p)->cpuSubs = src[11];
+            ((MatchOptions *)p)->swingHelp = src[12];
+            ((MatchOptions *)p)->hidesLandingMark = src[13];
+            ((MatchOptions *)p)->unkE = src[14];
+            ((MatchOptions *)p)->unkF = src[15];
+            ((MatchOptions *)p)->unk10 = src[16];
+            ((MatchOptions *)p)->unk11 = src[17];
+            ((MatchOptions *)p)->unk12 = src[18];
+            ((MatchOptions *)p)->unk13 = src[19];
+            ((MatchOptions *)p)->unk14 = src[20];
+            ((MatchOptions *)p)->unk15 = src[21];
+            ((MatchOptions *)p)->unk16 = src[22];
+            ((MatchOptions *)p)->swingHelpLevel = src[23];
+            ((MatchOptions *)p)->unk18 = src[24];
         }
     } else if (arg2 == 2) {
-        p[3] = 2;
-        p[4] = 2;
-        p[5] = 2;
-        p[6] = 2;
-        p[7] = 2;
-        p[8] = 2;
-        p[9] = 2;
-        p[10] = 2;
-        p[12] = 0;
-        p[23] = 0;
-        p[11] = 10;
-        p[22] = 0;
+        ((MatchOptions *)p)->cpuRuns = 2;
+        ((MatchOptions *)p)->runLevel = 2;
+        ((MatchOptions *)p)->cpuFields = 2;
+        ((MatchOptions *)p)->fieldLevel = 2;
+        ((MatchOptions *)p)->cpuBats = 2;
+        ((MatchOptions *)p)->batLevel = 2;
+        ((MatchOptions *)p)->cpuPitches = 2;
+        ((MatchOptions *)p)->pitchLevel = 2;
+        ((MatchOptions *)p)->swingHelp = 0;
+        ((MatchOptions *)p)->swingHelpLevel = 0;
+        ((MatchOptions *)p)->cpuSubs = 10;
+        ((MatchOptions *)p)->unk16 = 0;
     }
 }
 
@@ -495,58 +512,58 @@ void MatchOptions_InitForPractice(void) {
     p[15] = 2;
     src = (u8 *)Match_GetOptions(0);
     dst = gGameState;
-    dst[0x86] = src[0];
-    dst[0x87] = src[1];
-    dst[0x88] = src[2];
-    dst[0x89] = src[3];
-    dst[0x8A] = src[4];
-    dst[0x8B] = src[5];
-    dst[0x8C] = src[6];
-    dst[0x8D] = src[7];
-    dst[0x8E] = src[8];
-    dst[0x8F] = src[9];
-    dst[0x90] = src[10];
-    dst[0x91] = src[11];
-    dst[0x92] = src[12];
-    dst[0x93] = src[13];
-    dst[0x94] = src[14];
-    dst[0x95] = src[15];
-    dst[0x96] = src[16];
-    dst[0x97] = src[17];
-    dst[0x98] = src[18];
-    dst[0x99] = src[19];
-    dst[0x9A] = src[20];
-    dst[0x9B] = src[21];
-    dst[0x9C] = src[22];
-    dst[0x9D] = src[23];
-    dst[0x9E] = src[24];
+    dst[OFFSET_OF(GameState, practiceOptions)] = src[0];
+    dst[OFFSET_OF(GameState, practiceOptions[0].unk1)] = src[1];
+    dst[OFFSET_OF(GameState, practiceOptions[0].unk2)] = src[2];
+    dst[OFFSET_OF(GameState, practiceOptions[0].cpuRuns)] = src[3];
+    dst[OFFSET_OF(GameState, practiceOptions[0].runLevel)] = src[4];
+    dst[OFFSET_OF(GameState, practiceOptions[0].cpuFields)] = src[5];
+    dst[OFFSET_OF(GameState, practiceOptions[0].fieldLevel)] = src[6];
+    dst[OFFSET_OF(GameState, practiceOptions[0].cpuBats)] = src[7];
+    dst[OFFSET_OF(GameState, practiceOptions[0].batLevel)] = src[8];
+    dst[OFFSET_OF(GameState, practiceOptions[0].cpuPitches)] = src[9];
+    dst[OFFSET_OF(GameState, practiceOptions[0].pitchLevel)] = src[10];
+    dst[OFFSET_OF(GameState, practiceOptions[0].cpuSubs)] = src[11];
+    dst[OFFSET_OF(GameState, practiceOptions[0].swingHelp)] = src[12];
+    dst[OFFSET_OF(GameState, practiceOptions[0].hidesLandingMark)] = src[13];
+    dst[OFFSET_OF(GameState, practiceOptions[0].unkE)] = src[14];
+    dst[OFFSET_OF(GameState, practiceOptions[0].unkF)] = src[15];
+    dst[OFFSET_OF(GameState, practiceOptions[0].unk10)] = src[16];
+    dst[OFFSET_OF(GameState, practiceOptions[0].unk11)] = src[17];
+    dst[OFFSET_OF(GameState, practiceOptions[0].unk12)] = src[18];
+    dst[OFFSET_OF(GameState, practiceOptions[0].unk13)] = src[19];
+    dst[OFFSET_OF(GameState, practiceOptions[0].unk14)] = src[20];
+    dst[OFFSET_OF(GameState, practiceOptions[0].unk15)] = src[21];
+    dst[OFFSET_OF(GameState, practiceOptions[0].unk16)] = src[22];
+    dst[OFFSET_OF(GameState, practiceOptions[0].swingHelpLevel)] = src[23];
+    dst[OFFSET_OF(GameState, practiceOptions[0].unk18)] = src[24];
     src = (u8 *)Match_GetOptions(1);
     dst = gGameState;
-    dst[0x9F] = src[0];
-    dst[0xA0] = src[1];
-    dst[0xA1] = src[2];
-    dst[0xA2] = src[3];
-    dst[0xA3] = src[4];
-    dst[0xA4] = src[5];
-    dst[0xA5] = src[6];
-    dst[0xA6] = src[7];
-    dst[0xA7] = src[8];
-    dst[0xA8] = src[9];
-    dst[0xA9] = src[10];
-    dst[0xAA] = src[11];
-    dst[0xAB] = src[12];
-    dst[0xAC] = src[13];
-    dst[0xAD] = src[14];
-    dst[0xAE] = src[15];
-    dst[0xAF] = src[16];
-    dst[0xB0] = src[17];
-    dst[0xB1] = src[18];
-    dst[0xB2] = src[19];
-    dst[0xB3] = src[20];
-    dst[0xB4] = src[21];
-    dst[0xB5] = src[22];
-    dst[0xB6] = src[23];
-    dst[0xB7] = src[24];
+    dst[OFFSET_OF(GameState, practiceOptions[1])] = src[0];
+    dst[OFFSET_OF(GameState, practiceOptions[1].unk1)] = src[1];
+    dst[OFFSET_OF(GameState, practiceOptions[1].unk2)] = src[2];
+    dst[OFFSET_OF(GameState, practiceOptions[1].cpuRuns)] = src[3];
+    dst[OFFSET_OF(GameState, practiceOptions[1].runLevel)] = src[4];
+    dst[OFFSET_OF(GameState, practiceOptions[1].cpuFields)] = src[5];
+    dst[OFFSET_OF(GameState, practiceOptions[1].fieldLevel)] = src[6];
+    dst[OFFSET_OF(GameState, practiceOptions[1].cpuBats)] = src[7];
+    dst[OFFSET_OF(GameState, practiceOptions[1].batLevel)] = src[8];
+    dst[OFFSET_OF(GameState, practiceOptions[1].cpuPitches)] = src[9];
+    dst[OFFSET_OF(GameState, practiceOptions[1].pitchLevel)] = src[10];
+    dst[OFFSET_OF(GameState, practiceOptions[1].cpuSubs)] = src[11];
+    dst[OFFSET_OF(GameState, practiceOptions[1].swingHelp)] = src[12];
+    dst[OFFSET_OF(GameState, practiceOptions[1].hidesLandingMark)] = src[13];
+    dst[OFFSET_OF(GameState, practiceOptions[1].unkE)] = src[14];
+    dst[OFFSET_OF(GameState, practiceOptions[1].unkF)] = src[15];
+    dst[OFFSET_OF(GameState, practiceOptions[1].unk10)] = src[16];
+    dst[OFFSET_OF(GameState, practiceOptions[1].unk11)] = src[17];
+    dst[OFFSET_OF(GameState, practiceOptions[1].unk12)] = src[18];
+    dst[OFFSET_OF(GameState, practiceOptions[1].unk13)] = src[19];
+    dst[OFFSET_OF(GameState, practiceOptions[1].unk14)] = src[20];
+    dst[OFFSET_OF(GameState, practiceOptions[1].unk15)] = src[21];
+    dst[OFFSET_OF(GameState, practiceOptions[1].unk16)] = src[22];
+    dst[OFFSET_OF(GameState, practiceOptions[1].swingHelpLevel)] = src[23];
+    dst[OFFSET_OF(GameState, practiceOptions[1].unk18)] = src[24];
 }
 
 extern MenuCallback lbl_1_data_187B0[];
@@ -593,14 +610,14 @@ void FielderMenu_InitOptionFlags(u8 *arg0);
 void *FielderMenu_Create(void *arg0) {
     LineupMenu_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_18640);
-    __construct_array(((FielderMenu *)arg0)->obj2B40, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
-    RowNodeList_Create(((FielderMenu *)arg0)->obj2E40);
-    CursorList_Create(((FielderMenu *)arg0)->obj2E5C);
-    ListCursor_Create(((FielderMenu *)arg0)->obj2E78);
+    __construct_array(((FielderMenu *)arg0)->unk2B40, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
+    RowNodeList_Create(&((FielderMenu *)arg0)->rowNodes);
+    CursorList_Create(((FielderMenu *)arg0)->cursorList);
+    ListCursor_Create(&((FielderMenu *)arg0)->cursor);
     FielderMenu_InitBenchPanel(((FielderMenu *)arg0)->obj2EF0);
-    LineupPick_Init(((FielderMenu *)arg0)->obj31BC);
-    Slide_Create(((FielderMenu *)arg0)->obj31D0);
-    FielderMenu_InitOptionFlags(((FielderMenu *)arg0)->obj3250);
+    LineupPick_Init(&((FielderMenu *)arg0)->lineupPick);
+    Slide_Create(&((FielderMenu *)arg0)->slide);
+    FielderMenu_InitOptionFlags(((FielderMenu *)arg0)->fielderMenu);
     *(int *)((u8 *)&((FielderMenu *)arg0)->lineupColumn) = 0;
     ((FielderMenu *)arg0)->unk31A0 = 0;
     ((FielderMenu *)arg0)->unk31A4 = 0;
@@ -616,27 +633,22 @@ void *FielderMenu_Create(void *arg0) {
 void *FielderMenu_InitBenchPanel(void *arg0) {
     FielderMenu *self = (FielderMenu *)arg0;
     Pane_Create(self);
-    Pane_Create(((FielderMenu *)self)->objE0);
-    Pane_Create(((FielderMenu *)self)->obj1C0);
-    self->unk2A0 = 0;
-    self->unk2A4 = 0;
-    self->unk2A8 = 0;
+    Pane_Create(&self->menu.menu.screen.scene.lightSlots[0].count);
+    Pane_Create(self->menu.menu.screen.camera.camera + 112);
+    *(s32 *)((u8 *)self + 0x2A0) = 0;
+    *(s32 *)((u8 *)self + 0x2A4) = 0;
+    *(s32 *)((u8 *)self + 0x2A8) = 0;
     return self;
 }
 
-typedef struct LineupPick {
-    /* 0000 */ s32 unk0;
-    /* 0004 */ s32 unk4;
-    /* 0008 */ u8 unk8;
-} LineupPick;
 extern void *LinkedListNode_DestroyBase(void*, int);
 extern void LinkedListNode_Free(void*);
 #pragma scheduling off
 /* Initializes the held-player selection state on lineup screens. */
 void LineupPick_Init(void *arg0) {
-    *(s32 *)arg0 = 0;
-    ((LineupPick *)arg0)->unk4 = 0;
-    ((LineupPick *)arg0)->unk8 = 0;
+    ((LineupPick *)arg0)->column = 0;
+    ((LineupPick *)arg0)->index = 0;
+    ((LineupPick *)arg0)->isActive = 0;
 }
 #pragma scheduling reset
 
@@ -649,39 +661,31 @@ void *LinkedList_Create(void *);
 void *LinkedListNode_InitSentinel(void *);
 /* Initializes a list that owns and displays player-row UI nodes. */
 void *RowNodeList_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_18780);
-    LinkedList_Create((char *)arg0 + 4);
+    ((RowNodeList *)arg0)->vtbl = ((u8 *)lbl_1_data_18780);
+    LinkedList_Create(&((RowNodeList *)arg0)->linkeds);
     return arg0;
 }
 
-typedef struct LinkedList {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ u8 obj4[0x4];
-    /* 0008 */ void *unk8;
-    /* 000C */ int unkC;
-    /* 0010 */ u8 pad10[0x4];
-    /* 0014 */ int unk14;
-} LinkedList;
 /* Initializes a doubly linked list header with a sentinel node. */
 void *LinkedList_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_187A0);
-    LinkedListNode_InitSentinel(((LinkedList *)arg0)->obj4);
-    ((LinkedList *)arg0)->unk14 = 0;
+    ((LinkedList *)arg0)->vtbl = ((u8 *)lbl_1_data_187A0);
+    LinkedListNode_InitSentinel(&((LinkedList *)arg0)->linkedListNode);
+    ((LinkedList *)arg0)->count = 0;
     return arg0;
 }
 
 /* Initializes the sentinel node of a doubly linked list. */
 void *LinkedListNode_InitSentinel(void *arg0) {
     LinkedListNode_InitBase(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_187B0);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((LinkedListNode *)arg0)->vtbl = ((u8 *)lbl_1_data_187B0);
+    ((LinkedListNode *)arg0)->next = arg0;
+    ((LinkedListNode *)arg0)->prev = arg0;
     return arg0;
 }
 
 /* Initializes the base header of a linked list node. */
 void LinkedListNode_InitBase(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_187C8);
+    ((LinkedListNode *)arg0)->vtbl = ((u8 *)lbl_1_data_187C8);
 }
 
 void LinkedList_Clear(void *);
@@ -706,11 +710,11 @@ void LinkedListNode_Free(void *arg0) { Memory_Delete(arg0); }
 /* Destroys a doubly linked list and all its nodes. */
 void *LinkedList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_187A0);
+        ((LinkedList *)arg0)->vtbl = ((u8 *)lbl_1_data_187A0);
         LinkedList_Clear(arg0);
-        *(int *)((u8 *)&((LinkedList *)arg0)->unk8) = 0;
-        ((LinkedList *)arg0)->unkC = 0;
-        LinkedListNode_Destroy((s32)(((LinkedList *)arg0)->obj4), -1);
+        *(int *)((u8 *)&((LinkedList *)arg0)->linkedListNode.prev) = 0;
+        ((LinkedList *)arg0)->linkedListNode.next = 0;
+        LinkedListNode_Destroy((s32)(&((LinkedList *)arg0)->linkedListNode), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -729,41 +733,45 @@ class NodeEC6B4 { public: virtual ~NodeEC6B4(); };
 /* Unlinks and deletes the last node of a doubly linked list. */
 extern "C" void LinkedList_PopBack(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = ((LinkedList *)list)->obj4;
+    u8 *sentinel = (u8 *)&((LinkedList *)list)->linkedListNode;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
-    list[2] = *(s32 *)(list[2] + 4);
+    *(s32 *)&((LinkedList *)list)->linkedListNode.prev = *(s32 *)((s32)((LinkedList *)list)->linkedListNode.prev + 4);
     if (node != sentinel) {
         *(s32 *)(node + 8) = 0;
         *(s32 *)(node + 4) = 0;
         delete (NodeEC6B4 *)node;
     }
-    list[5]--;
+    ((LinkedList *)list)->count--;
 }
 #pragma cplusplus reset
 
 #pragma dont_inline on
 /* Gets an iterator pointing to the first node of a linked list. */
-void LinkedList_GetBegin(void *arg0, void *arg1) { LinkedListIter_Set((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+void LinkedList_GetBegin(void *arg0, void *arg1) { LinkedListIter_Set((int *)arg0, (int)((LinkedList *)arg1)->linkedListNode.next); }
 
 /* Sets a linked list iterator to a node pointer. */
-void LinkedListIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
+void LinkedListIter_Set(int* arg0, int arg1) { *(int *)&((LinkedList *)arg0)->vtbl = arg1; }
 
 /* Gets an iterator pointing to the end sentinel of a linked list. */
-void LinkedList_GetEnd(void *arg0, void *arg1) { LinkedListIter_Set((int *)arg0, (int)((char *)arg1 + 4)); }
+void LinkedList_GetEnd(void *arg0, void *arg1) { LinkedListIter_Set((int *)arg0, (int)&((LinkedList *)arg1)->linkedListNode); }
 #pragma dont_inline reset
 
+typedef struct LinkedListIter {
+    /* 00 */ void *unk0;
+} LinkedListIter;
+
 /* Checks whether two linked list iterators point to different nodes. */
-int LinkedListIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
+int LinkedListIter_NotEqual(void *arg0, void *arg1) { return (int)((LinkedListIter *)arg0)->unk0 != *(int *)arg1; }
 
 #pragma cplusplus on
 #pragma dont_inline on
 /* Destroys a player-row UI node list and deletes all nodes inside it. */
 extern "C" void *RowNodeList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_18780);
+        ((RowNodeList *)arg0)->vtbl = ((u8 *)lbl_1_data_18780);
         ((VEC76C *)arg0)->vf18();
-        LinkedList_Destroy((char *)arg0 + 4, -1);
+        LinkedList_Destroy(&((RowNodeList *)arg0)->linkeds, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -801,16 +809,16 @@ extern "C" void RowNodeList_Clear(s32 arg0) {
 
 /* Initializes a linked list iterator to null. */
 void LinkedListIter_Init(s32 *arg0) {
-    *arg0 = 0;
+    ((LinkedListIter *)arg0)->unk0 = 0;
 }
 
 /* Copies one linked list iterator to another. */
-void LinkedListIter_Copy(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
+void LinkedListIter_Copy(s32 *arg0, s32 *arg1) { *(s32 *)&((LinkedListIter *)arg0)->unk0 = (s32)((LinkedListIter *)arg1)->unk0; }
 
 #pragma cplusplus on
 /* Returns a pointer to the value stored in the iterator's current node. */
 extern "C" void *LinkedListIter_GetValuePtr(void *arg0) {
-    return (*(EC8BCObj **)arg0)->vf14();
+    return (((EC8BCObj *)((LinkedListIter *)arg0)->unk0))->vf14();
 }
 
 struct TEC8D0Obj { virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
@@ -822,7 +830,7 @@ extern "C" void LinkedListIter_PostIncrement(void *arg0, void *arg1, int arg2) {
 }
 
 /* Copies a linked list iterator value during post-increment. */
-extern "C" void LinkedListIter_Assign(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
+extern "C" void LinkedListIter_Assign(s32 *arg0, s32 *arg1) { *(s32 *)&((LinkedListIter *)arg0)->unk0 = (s32)((LinkedListIter *)arg1)->unk0; }
 
 extern "C" void *FielderMenu_DestroyBenchPanel(void *, s32);
 extern "C" void *ListCursor_Destroy(void *, s32);
@@ -831,8 +839,8 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 /* Destroys the three layout nodes of the bench panel. */
 extern "C" void *FielderMenu_DestroyBenchPanel(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Pane_Destroy(((FielderMenu *)arg0)->obj1C0, -1);
-        Pane_Destroy(((FielderMenu *)arg0)->objE0, -1);
+        Pane_Destroy(((FielderMenu *)arg0)->menu.menu.screen.camera.camera + 112, -1);
+        Pane_Destroy(&((FielderMenu *)arg0)->menu.menu.screen.scene.lightSlots[0].count, -1);
         Pane_Destroy(arg0, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -843,12 +851,12 @@ extern "C" void *FielderMenu_DestroyBenchPanel(void *arg0, s32 arg1) {
 /* Destroys the fielder lineup editing screen. */
 extern "C" void *FielderMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Slide_Destroy(((FielderMenu *)arg0)->obj31D0, -1);
+        Slide_Destroy(&((FielderMenu *)arg0)->slide, -1);
         FielderMenu_DestroyBenchPanel(((FielderMenu *)arg0)->obj2EF0, -1);
-        ListCursor_Destroy(((FielderMenu *)arg0)->obj2E78, -1);
-        CursorList_Destroy(((FielderMenu *)arg0)->obj2E5C, -1);
-        RowNodeList_Destroy(((FielderMenu *)arg0)->obj2E40, -1);
-        __destroy_arr(((FielderMenu *)arg0)->obj2B40, (void *)Picture_Destroy, 0x100, 3);
+        ListCursor_Destroy(&((FielderMenu *)arg0)->cursor, -1);
+        CursorList_Destroy(((FielderMenu *)arg0)->cursorList, -1);
+        RowNodeList_Destroy(&((FielderMenu *)arg0)->rowNodes, -1);
+        __destroy_arr(((FielderMenu *)arg0)->unk2B40, (void *)Picture_Destroy, 0x100, 3);
         LineupMenu_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -880,14 +888,14 @@ extern "C" void FielderMenu_SetupMarks(ECA44Obj *arg0) {
 }
 
 /* Sets whether a lineup screen shows the top header banner. */
-extern "C" void LineupMenuFlags_SetHeader(u8 *arg0, u8 arg1) { *arg0 = arg1; }
+extern "C" void LineupMenuFlags_SetHeader(u8 *arg0, u8 arg1) { ((LineupMenuFlags *)arg0)->hasHeader = arg1; }
 
 /* Sets whether a lineup screen shows the team name banner. */
-extern "C" void LineupMenuFlags_SetTeamBanner(void *arg0, s32 arg1) { ((u8 *)arg0)[1] = arg1; }
+extern "C" void LineupMenuFlags_SetTeamBanner(void *arg0, s32 arg1) { ((LineupMenuFlags *)arg0)->hasTeamBanner = arg1; }
 
 /* Sets whether a lineup screen shows the controller owner badge. */
 extern "C" void LineupMenuFlags_SetControlTag(u8* arg0, u8 arg1) {
-    arg0[2] = arg1;
+    ((LineupMenuFlags *)arg0)->controlTag = arg1;
 }
 
 /* Frees the lineup table and bench panel of the fielder lineup screen. */
@@ -1172,20 +1180,20 @@ extern "C" void FielderMenu_BuildParts(ECCFCObj *arg0) {
     Layout_LoadPoint(c, FILE_env_order, 0x40045DC8);
     Screen_AttachNode(((FielderMenu *)arg0)->obj2EF0, (void *)Screen_GetLayer(arg0, 2));
     Pane_SetRoot(((FielderMenu *)arg0)->obj2EF0, 0);
-    *(ED30CPane **)((u8 *)&((FielderMenu *)arg0)->unk3190) = (ED30CPane *)Screen_CreatePanel(((FielderMenu *)arg0)->obj2EF0, 0);
-    Pane_SetRoot(((ED30CPane *)((FielderMenu *)arg0)->unk3190), 0);
-    (((ED30CPane *)((FielderMenu *)arg0)->unk3190))->vf3C(159.0f, 328.0f);
-    Pane_SetPosXY(((ED30CPane *)((FielderMenu *)arg0)->unk3190), a[0], a[1]);
+    *(ED30CPane **)((u8 *)&((FielderMenu *)arg0)->panel) = (ED30CPane *)Screen_CreatePanel(((FielderMenu *)arg0)->obj2EF0, 0);
+    Pane_SetRoot(((ED30CPane *)((FielderMenu *)arg0)->panel), 0);
+    (((ED30CPane *)((FielderMenu *)arg0)->panel))->vf3C(159.0f, 328.0f);
+    Pane_SetPosXY(((ED30CPane *)((FielderMenu *)arg0)->panel), a[0], a[1]);
     ((FielderMenu *)arg0)->scrollBar = ScrollBar_Add(arg0, ((FielderMenu *)arg0)->obj2EF0, 0x28, 0xA, 9, (s32)(c[1] - b[1]), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(((FielderMenu *)arg0)->scrollBar), 0);
     ScrollBar_SetPos(((FielderMenu *)arg0)->scrollBar, b[0], b[1]);
-    Screen_AttachNode(((FielderMenu *)arg0)->obj2FD0, ((FielderMenu *)arg0)->obj2EF0);
-    Pane_SetRoot(((FielderMenu *)arg0)->obj2FD0, 0);
-    Pane_SetRect(((FielderMenu *)arg0)->obj2FD0, lbl_1_bss_8208);
-    Pane_SetRectTransformed(((FielderMenu *)arg0)->obj2FD0, 1);
-    Pane_SetClipping(((FielderMenu *)arg0)->obj2FD0, 1);
-    Screen_AttachNode(((FielderMenu *)arg0)->obj30B0, ((FielderMenu *)arg0)->obj2FD0);
-    Pane_SetRoot(((FielderMenu *)arg0)->obj30B0, 0);
+    Screen_AttachNode(&((FielderMenu *)arg0)->pane2FD0, ((FielderMenu *)arg0)->obj2EF0);
+    Pane_SetRoot(&((FielderMenu *)arg0)->pane2FD0, 0);
+    Pane_SetRect(&((FielderMenu *)arg0)->pane2FD0, lbl_1_bss_8208);
+    Pane_SetRectTransformed(&((FielderMenu *)arg0)->pane2FD0, 1);
+    Pane_SetClipping(&((FielderMenu *)arg0)->pane2FD0, 1);
+    Screen_AttachNode(&((FielderMenu *)arg0)->pane30B0, &((FielderMenu *)arg0)->pane2FD0);
+    Pane_SetRoot(&((FielderMenu *)arg0)->pane30B0, 0);
     f32 d[4] __attribute__((aligned(16)));
     Math_ClearVec4(d);
     Layout_LoadPoint(d, FILE_env_order, 0x40045DB0);
@@ -1196,7 +1204,7 @@ extern "C" void FielderMenu_BuildParts(ECCFCObj *arg0) {
     Math_ClearVec4(e);
     Layout_LoadPoint(e, FILE_env_order, 0x40045DB4);
     for (s32 i = 0; i < 40; i++) {
-        void *row = PlayerRow_New(((FielderMenu *)arg0)->obj30B0, arg0, 0, 1);
+        void *row = PlayerRow_New(&((FielderMenu *)arg0)->pane30B0, arg0, 0, 1);
         Pane_SetRoot(row, 0);
         Pane_SetPosXY(row, e[0], e[1] + (f32)(i * PlayerPlate_GetHeight()));
         ((ED30COwner *)arg0)->vf10(row);
@@ -1219,7 +1227,7 @@ void LinkedList_PushBack(void *, void *);
 /* Appends a UI node to a player-row node list. */
 void RowNodeList_Add(void *arg0, void *arg1) {
     void *local = arg1;
-    LinkedList_PushBack((char *)arg0 + 4, &local);
+    LinkedList_PushBack(&((RowNodeList *)arg0)->linkeds, &local);
 }
 
 #pragma cplusplus on
@@ -1254,21 +1262,21 @@ void LinkedList_PushBack(void *arg0, void *arg1) {
     if (node != 0) {
         node = LinkedListNode_Create(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = ((LinkedList *)arg0)->unk8;
-    *(void **)((char *)node + 8) = ((LinkedList *)arg0)->obj4;
-    *(void **)((char *)((LinkedList *)arg0)->unk8 + 8) = node;
-    ((LinkedList *)arg0)->unk8 = node;
-    *(unsigned int *)((u8 *)&((LinkedList *)arg0)->unk14) += 1;
+    *(void **)((char *)node + 4) = ((LinkedList *)arg0)->linkedListNode.prev;
+    *(void **)((char *)node + 8) = &((LinkedList *)arg0)->linkedListNode;
+    *(void **)((char *)((LinkedList *)arg0)->linkedListNode.prev + 8) = node;
+    ((LinkedList *)arg0)->linkedListNode.prev = node;
+    *(unsigned int *)((u8 *)&((LinkedList *)arg0)->count) += 1;
 }
 
 #pragma dont_inline on
 /* Initializes a new linked list node holding a pointer value. */
 void *LinkedListNode_Create(void *arg0, void *arg1) {
     LinkedListNode_InitBase(arg0);
-    *(void **)((char *)arg0 + 0xc) = arg1;
-    *(void **)arg0 = (void *)((u8 *)lbl_1_data_187B0);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((LinkedListNode *)arg0)->unkC = arg1;
+    ((LinkedListNode *)arg0)->vtbl = (void *)((u8 *)lbl_1_data_187B0);
+    ((LinkedListNode *)arg0)->next = arg0;
+    ((LinkedListNode *)arg0)->prev = arg0;
     return arg0;
 }
 
@@ -1332,12 +1340,12 @@ extern "C" void FielderMenu_BuildTopButtons(FielderMenu *self) {
         count = 2;
     }
     for (i = 0; i < count; i++) {
-        Screen_AttachNode((u8 *)self + 0x2B40 + i * 0x100, (void *)Screen_GetLayer((u8 *)self, 12));
-        Pane_SetRoot((u8 *)self + 0x2B40 + i * 0x100, 0);
-        Picture_SetData((u8 *)self + 0x2B40 + i * 0x100, LineupMenu_GetButtonPicture(ids[i]));
-        Pane_SetPosXY((u8 *)self + 0x2B40 + i * 0x100, pos[i][0], pos[i][1]);
+        Screen_AttachNode((u8 *)self + OFFSET_OF(FielderMenu, unk2B40) + i * 0x100, (void *)Screen_GetLayer((u8 *)self, 12));
+        Pane_SetRoot((u8 *)self + OFFSET_OF(FielderMenu, unk2B40) + i * 0x100, 0);
+        Picture_SetData((u8 *)self + OFFSET_OF(FielderMenu, unk2B40) + i * 0x100, LineupMenu_GetButtonPicture(ids[i]));
+        Pane_SetPosXY((u8 *)self + OFFSET_OF(FielderMenu, unk2B40) + i * 0x100, pos[i][0], pos[i][1]);
     }
-    ListCursor_InitLine(((FielderMenu *)self)->obj2E78, count, 1, 0);
+    ListCursor_InitLine(&self->cursor, count, 1, 0);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -1351,7 +1359,7 @@ s32 FielderMenu_IsMinorsEnabled(u8 *arg0) {
 
 /* Gets the option flag block of the fielder lineup screen. */
 void *FielderMenu_GetOptionFlags(void *arg0) {
-    return ((FielderMenu *)arg0)->obj3250;
+    return ((FielderMenu *)arg0)->fielderMenu;
 }
 
 #pragma push
@@ -1436,7 +1444,7 @@ s32 LinkedList_GetNth(s32 arg0, int arg1) {
     s32 end;
 
     LinkedListIter_Init(&it);
-    for (LinkedList_GetBegin(&begin, (void *)((s32)((LinkedList *)arg0)->obj4)), LinkedListIter_Copy(&it, &begin);
+    for (LinkedList_GetBegin(&begin, (void *)((s32)(&((LinkedList *)arg0)->linkedListNode))), LinkedListIter_Copy(&it, &begin);
          LinkedList_GetEnd(&end, (void *)(arg0 + 4)), LinkedListIter_NotEqual(&it, &end);
          LinkedListIter_PostIncrement(&next, &it, 0)) {
         s32 value = *(s32 *)LinkedListIter_GetValuePtr(&it);
@@ -1500,21 +1508,21 @@ extern "C" void FielderMenu_DrawCursor(u8 *self) {
     if (I(0x31a0) == 0) {
         OEDD84 *o = OB(0);
         o->f10(1);
-        LOAD(self + (ListCursor_GetIndex(((FielderMenu *)self)->obj2E78) << 8) + 0x2b40);
+        LOAD(self + (ListCursor_GetIndex((u8 *)&((FielderMenu *)self)->cursor) << 8) + OFFSET_OF(FielderMenu, unk2B40));
         MOVE(o);
     } else if (I(0x31a0) == 1) {
         switch (I(0x31a4)) {
         case 0:
-            if (LineupPick_IsActive(((FielderMenu *)self)->obj31BC)) {
-                if (LineupPick_GetColumn((int *)(self + 0x31bc)) == 0) {
-                    LOAD(LineupColumn_GetPlate((void *)I(0x2b34), LineupPick_GetIndex((int *)(self + 0x31bc))));
+            if (LineupPick_IsActive((u8 *)&((FielderMenu *)self)->lineupPick)) {
+                if (LineupPick_GetColumn((int *)(self + OFFSET_OF(FielderMenu, lineupPick))) == 0) {
+                    LOAD(LineupColumn_GetPlate((void *)I(0x2b34), LineupPick_GetIndex((int *)(self + OFFSET_OF(FielderMenu, lineupPick)))));
                     OB(1)->f10(1);
                     CursorFrame_SetSizeKind(C->f14(1), 5);
                     MOVE(C->f14(1));
-                } else if (LineupPick_GetColumn((int *)(self + 0x31bc)) == 2) {
+                } else if (LineupPick_GetColumn((int *)(self + OFFSET_OF(FielderMenu, lineupPick))) == 2) {
                     OB(1)->f10(1);
                     CursorFrame_SetSizeKind(C->f14(1), 4);
-                    LOAD(PlayerRow_GetPlate(D->f14(LineupPick_GetIndex((int *)(self + 0x31bc)))));
+                    LOAD(PlayerRow_GetPlate(D->f14(LineupPick_GetIndex((int *)(self + OFFSET_OF(FielderMenu, lineupPick))))));
                     MOVE(C->f14(1));
                 }
             }
@@ -1524,8 +1532,8 @@ extern "C" void FielderMenu_DrawCursor(u8 *self) {
                     MOVE(C->f14(2));
             break;
         case 1:
-            if (LineupPick_IsActive(((FielderMenu *)self)->obj31BC) && LineupPick_GetColumn((int *)(self + 0x31bc)) == 1) {
-                LOAD(LineupColumn_GetPositionBadge((void *)I(0x2b34), LineupPick_GetIndex((int *)(self + 0x31bc))));
+            if (LineupPick_IsActive((u8 *)&((FielderMenu *)self)->lineupPick) && LineupPick_GetColumn((int *)(self + OFFSET_OF(FielderMenu, lineupPick))) == 1) {
+                LOAD(LineupColumn_GetPositionBadge((void *)I(0x2b34), LineupPick_GetIndex((int *)(self + OFFSET_OF(FielderMenu, lineupPick)))));
                 OB(3)->f10(1);
                 CursorFrame_SetSizeKind(C->f14(3), 2);
                 MOVE(C->f14(3));
@@ -1536,14 +1544,14 @@ extern "C" void FielderMenu_DrawCursor(u8 *self) {
                 MOVE(C->f14(4));
             break;
         case 2:
-            if (LineupPick_IsActive(((FielderMenu *)self)->obj31BC)) {
-                if (LineupPick_GetColumn((int *)(self + 0x31bc)) == 0) {
+            if (LineupPick_IsActive((u8 *)&((FielderMenu *)self)->lineupPick)) {
+                if (LineupPick_GetColumn((int *)(self + OFFSET_OF(FielderMenu, lineupPick))) == 0) {
                     OB(1)->f10(1);
                     CursorFrame_SetSizeKind(C->f14(1), 5);
-                } else if (LineupPick_GetColumn((int *)(self + 0x31bc)) == 2) {
+                } else if (LineupPick_GetColumn((int *)(self + OFFSET_OF(FielderMenu, lineupPick))) == 2) {
                     OB(1)->f10(1);
                     CursorFrame_SetSizeKind(C->f14(1), 4);
-                    LOAD(PlayerRow_GetPlate(D->f14(LineupPick_GetIndex((int *)(self + 0x31bc)))));
+                    LOAD(PlayerRow_GetPlate(D->f14(LineupPick_GetIndex((int *)(self + OFFSET_OF(FielderMenu, lineupPick))))));
                     MOVE(C->f14(1));
                 }
             }
@@ -1562,14 +1570,14 @@ extern "C" void FielderMenu_DrawCursor(u8 *self) {
 
 /* Checks whether a player or position is currently picked up for swapping. */
 s32 LineupPick_IsActive(u8 *arg0) {
-    return arg0[8];
+    return ((LineupPick *)arg0)->isActive;
 }
 
 /* Gets which column (starter, position, or bench) the picked-up entry came from. */
-int LineupPick_GetColumn(int* arg0) { return *arg0; }
+int LineupPick_GetColumn(int* arg0) { return ((LineupPick *)arg0)->column; }
 
 /* Gets the row index of the currently picked-up entry. */
-int LineupPick_GetIndex(int* arg0) { return arg0[1]; }
+int LineupPick_GetIndex(int* arg0) { return ((LineupPick *)arg0)->index; }
 
 #pragma cplusplus on
 extern "C" void LineupMenu_SetCardVisible(void *, s32, s32);
@@ -1617,7 +1625,7 @@ extern "C" void FielderMenu_MoveUp(ECCFCObj *arg0) {
             arg0->m77();
         } else {
             arg0->unk31A0 = 0;
-            ListCursor_SetIndex(((FielderMenu *)arg0)->obj2E78, 1);
+            ListCursor_SetIndex(&((FielderMenu *)arg0)->cursor, 1);
         }
     } else {
         if (old > 0) {
@@ -1626,7 +1634,7 @@ extern "C" void FielderMenu_MoveUp(ECCFCObj *arg0) {
             arg0->unk31A8 = arg0->unk31AC - 1;
         } else {
             arg0->unk31A0 = 0;
-            ListCursor_SetIndex(((FielderMenu *)arg0)->obj2E78, 0);
+            ListCursor_SetIndex(&((FielderMenu *)arg0)->cursor, 0);
         }
     }
     if (old != arg0->unk31A8 || arg0->unk31A0 == 0) {
@@ -1655,7 +1663,7 @@ extern "C" void FielderMenu_MoveDown(ECCFCObj *arg0) {
             arg0->m77();
         } else {
             arg0->unk31A0 = 0;
-            ListCursor_SetIndex(((FielderMenu *)arg0)->obj2E78, 1);
+            ListCursor_SetIndex(&((FielderMenu *)arg0)->cursor, 1);
         }
     } else {
         if (old < arg0->unk31AC - 1) {
@@ -1664,7 +1672,7 @@ extern "C" void FielderMenu_MoveDown(ECCFCObj *arg0) {
             arg0->unk31A8 = 0;
         } else {
             arg0->unk31A0 = 0;
-            ListCursor_SetIndex(((FielderMenu *)arg0)->obj2E78, 0);
+            ListCursor_SetIndex(&((FielderMenu *)arg0)->cursor, 0);
         }
     }
     if (old != arg0->unk31A8 || arg0->unk31A0 == 0) {
@@ -1689,7 +1697,7 @@ extern "C" void FielderMenu_MoveRight(ECCFCObj *arg0) {
             arg0->m77();
         }
     } else {
-        if (*(const s32 *)((const u8 *)arg0 + 0x31A4) == 1 && arg0->unk31B8 == 0) {
+        if (((FielderMenu *)arg0)->unk31A4 == 1 && arg0->unk31B8 == 0) {
             return;
         }
         arg0->unk31A4 = (arg0->unk31A4 + 1) % 3;
@@ -1782,15 +1790,15 @@ extern "C" void FielderMenu_PressAccept(ECCFCObj *arg0) {
 
 /* Clears the currently held player or position selection. */
 void LineupPick_Clear(void *arg0) {
-    ((LineupPick *)arg0)->unk4 = 0;
-    ((LineupPick *)arg0)->unk8 = 0;
+    ((LineupPick *)arg0)->index = 0;
+    ((LineupPick *)arg0)->isActive = 0;
 }
 
 /* Stores a picked-up column and row index for swapping. */
 void LineupPick_Set(void *arg0, s32 arg1, s32 arg2) {
-    ((LineupPick *)arg0)->unk4 = arg1;
-    ((LineupPick *)arg0)->unk0 = arg2;
-    ((LineupPick *)arg0)->unk8 = 1;
+    ((LineupPick *)arg0)->index = arg1;
+    ((LineupPick *)arg0)->column = arg2;
+    ((LineupPick *)arg0)->isActive = 1;
 }
 
 void ListCursor_SetIndex(void *, s32);
@@ -1804,7 +1812,7 @@ extern "C" void FielderMenu_PressCancel(ECCFCObj *arg0) {
     } else {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
         arg0->unk31A0 = 0;
-        ListCursor_SetIndex(((FielderMenu *)arg0)->obj2E78, 0);
+        ListCursor_SetIndex(&((FielderMenu *)arg0)->cursor, 0);
     }
     arg0->m58();
 }
@@ -2008,15 +2016,15 @@ extern "C" void FielderMenu_UpdateScroll(void *arg) {
         virtual void v28() = 0; virtual s32 v2C() = 0;
     };
     f32 v[2] __attribute__((aligned(16)));
-    if (((SubEF49C *)(((FielderMenu *)arg0)->obj31D0))->v1C() != 0) {
-        ((SubEF49C *)(((FielderMenu *)arg0)->obj31D0))->v28();
+    if (((SubEF49C *)(&((FielderMenu *)arg0)->slide))->v1C() != 0) {
+        ((SubEF49C *)(&((FielderMenu *)arg0)->slide))->v28();
         arg0->m74();
     }
-    if (((SubEF49C *)(((FielderMenu *)arg0)->obj31D0))->v2C() != 0 && LineupPick_GetColumn((int *)arg0->unk31BC) == 2) {
-        Pane_GetWorldPos(v, PlayerRow_GetPlate(((SubEF49C *)(((FielderMenu *)arg0)->obj2E40))->v14(LineupPick_GetIndex((int *)arg0->unk31BC))));
-        Pane_SetPosXY(((SubEF49C *)(((FielderMenu *)arg0)->obj2E5C))->v14(1), v[0], v[1]);
+    if (((SubEF49C *)(&((FielderMenu *)arg0)->slide))->v2C() != 0 && LineupPick_GetColumn((int *)arg0->unk31BC) == 2) {
+        Pane_GetWorldPos(v, PlayerRow_GetPlate(((SubEF49C *)(&((FielderMenu *)arg0)->rowNodes))->v14(LineupPick_GetIndex((int *)arg0->unk31BC))));
+        Pane_SetPosXY(((SubEF49C *)(((FielderMenu *)arg0)->cursorList))->v14(1), v[0], v[1]);
     }
-    ((SubEF49C *)(((FielderMenu *)arg0)->obj31D0))->v2C();
+    ((SubEF49C *)(&((FielderMenu *)arg0)->slide))->v2C();
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -2040,23 +2048,23 @@ extern "C" void FielderMenu_EndScroll(ECCFCObj *arg0) {
 #pragma cplusplus on
 /* Gets the number of UI nodes stored in a player-row node list. */
 extern "C" int RowNodeList_GetCount(void *arg0) {
-    return LinkedList_GetCount((char *)arg0 + 4);
+    return LinkedList_GetCount(&((RowNodeList *)arg0)->linkeds);
 }
 /* Gets the previous node in a doubly linked list. */
 extern "C" int LinkedListNode_GetPrev(void *arg0) {
-    return *(int *)((char *)arg0 + 4);
+    return (int)((LinkedListNode *)arg0)->prev;
 }
 /* Gets the next node in a doubly linked list. */
 extern "C" int LinkedListNode_GetNext(void *arg0) {
-    return *(int *)((char *)arg0 + 8);
+    return (int)((LinkedListNode *)arg0)->next;
 }
 /* Gets the address of the value stored inside a linked list node. */
 extern "C" void *LinkedListNode_GetValuePtr(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (&((LinkedListNode *)arg0)->unkC);
 }
 /* Gets the number of nodes in a doubly linked list. */
 extern "C" int LinkedList_GetCount(void *arg0) {
-    return ((LinkedList *)arg0)->unk14;
+    return ((LinkedList *)arg0)->count;
 }
 #pragma cplusplus reset
 

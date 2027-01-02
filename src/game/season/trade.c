@@ -1,5 +1,14 @@
 /* TeamHistory, CpuTrade and TradeOffer. Code from 0x631BC4 to 0x63ABA8 of ovl_main. */
 #include "common.h"
+#include "game/season/renewal_contract_list_data.h"
+#include "game/season/l62_ad5_c_data.h"
+#include "game/season/season_match_data.h"
+#include "game/season/set_level_data.h"
+#include "game/season/find_slot_data.h"
+#include "game/roster/block_list.h"
+#include "game/roster/offset_of.h"
+#include "game/season/l612_a14_data.h"
+#include "game/roster/player_stats.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -245,9 +254,9 @@ extern void TeamIdList_Add(void*, void*);
 extern s32 Season_IsInPeriod(void *, s32, s32);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
-    *(void **)p = lbl_1_data_155190;
-    *(s32 *)((u8 *)p + 0xDC) = 0;
-    *(s32 *)((u8 *)p + 0xE0) = 0;
+    ((L612A14 *)p)->vtable = lbl_1_data_155190;
+    ((L612A14 *)p)->unkDC = 0;
+    ((L612A14 *)p)->unkE0 = 0;
     return p;
 }
 extern u8 *TradeOffer_Get(void *);
@@ -416,7 +425,7 @@ static inline u32 get60FB_rec2C(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x2C / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saveChances;
 }
 
 static inline u32 get60FB_rec28(s32 arg0) {
@@ -424,7 +433,7 @@ static inline u32 get60FB_rec28(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x28 / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saves;
 }
 
 extern void *memset(void *, int, unsigned long);
@@ -574,14 +583,14 @@ void BracketLine_SetLastStretch(void *, s32);
 static inline s32 FindSlot_612178(u8 *self, s32 chara) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (BracketLine_IsTeam(*(void **)(self + i * 4 + 0x38), chara) != 0) {
+        if (BracketLine_IsTeam(((FindSlot *)self)->unk38[i], chara) != 0) {
             return i;
         }
     }
     return 0;
 }
 static inline void SetLevel_612178(u8 *self, s32 chara, s32 level) {
-    BracketLine_SetLastStretch(*(void **)(self + FindSlot_612178(self, chara) * 4 + 0x38), level);
+    BracketLine_SetLastStretch(((SetLevel *)self)->unk38[FindSlot_612178(self, chara)], level);
 }
 #pragma cplusplus on
 static inline void CallVf20_612178(void *obj, s32 v) {
@@ -1509,7 +1518,7 @@ extern "C" s32 lbl_1_data_155BE8[];
 static inline L62AD5C_Rec *L62AD5C_GetRec(void *base, s32 row, s32 slot) {
     u8 *p = (u8 *)base + row * 0x100;
     p += slot * 0x10;
-    return (L62AD5C_Rec *)(p + 0x27D0);
+    return (L62AD5C_Rec *)((L62AD5C *)p)->obj27D0;
 }
 
 #pragma function_align 4
@@ -2516,8 +2525,8 @@ s32 SeasonMatch_GetDivisionClincher(void *self, s32 arg) {
     if (Match_IsSeasonMode() == 0) return 0x2C;
     if (Season_IsRegularSeasonDay() == 0 && Season_IsTiebreakerGame() == 0) return 0x2C;
     g = gMatch;
-    b = (MatchTeam *)(g + 0xF74);
-    a = (MatchTeam *)(g + 0x6D8);
+    b = (MatchTeam *)&((MatchState *)g)->teamData[1].team;
+    a = (MatchTeam *)((MatchState *)g)->teamData;
     if (a->runs == b->runs) return 0x2C;
     n = (u8)((u8 (*)(void *, s32))Standings_GetMagicNumber)(self, arg);
     if (n <= 0) return 0x2C;
@@ -2926,7 +2935,7 @@ s32 Trade_IsStar(void *arg0, void *arg1) {
 void *CpuTradePicker_Create(void *);
 void CpuTrade_Set(void *, void *);
 typedef struct CpuTrade {
-    /* 0000 */ u8 pad0[0x4];
+    /* 0000 */ void *vtable;
     /* 0004 */ u8 obj4[0x1ADC];
     /* 1AE0 */ u8 obj1AE0[0x10];
     /* 1AF0 */ u8 obj1AF0[0x10];
@@ -2938,7 +2947,7 @@ extern void *lbl_1_data_1562E8[];
 /* Prepares the part that makes the teams of the machine trade. */
 void *CpuTrade_Create(void *arg0) {
     CpuTradePicker_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1562E8);
+    ((CpuTrade *)arg0)->vtable = ((u8 *)lbl_1_data_1562E8);
     ((CpuTrade *)arg0)->unk1B00 = 0;
     *(((CpuTrade *)arg0)->obj1B04) = 0;
     return arg0;
@@ -3108,7 +3117,7 @@ void CpuTrade_StartDay(u8 *arg0) {
     } else {
         v = 0x3b6;
     }
-    arg0[0x1b04] = Rand_TestPerMille(v);
+    ((CpuTrade *)arg0)->obj1B04[0] = Rand_TestPerMille(v);
 }
 
 /* Works out how much a team needs a player, from 8 to 13 (10 is normal). */
@@ -3152,21 +3161,21 @@ extern "C" __declspec(noinline) void CpuTrade_TryOffer(void *arg0) {
         if (((s32 (*)(void *))CpuTrade_RollOffer)(self) == 0) return;
         if (CpuTrade_PickOffered(self) == 0) return;
         s32 n = CpuTrade_PickWanted(self);
-        if (n != NumberMap_GetCount(self + 0x1AE0)) return;
+        if (n != NumberMap_GetCount(((CpuTrade *)self)->obj1AE0)) return;
         It6347EC it;
         It6347EC it2;
         It6347EC end;
         It6347EC end2;
         s32 i;
-        NumberMap_Begin((s32 *)&it, self + 0x1AE0);
+        NumberMap_Begin((s32 *)&it, self + OFFSET_OF(CpuTrade, obj1AE0));
         i = 0;
-        while (NumberMap_End(&end, self + 0x1AE0), NumberMap_AreDifferent(&it, &end)) {
+        while (NumberMap_End(&end, self + OFFSET_OF(CpuTrade, obj1AE0)), NumberMap_AreDifferent(&it, &end)) {
             TradeOffer_SetPlayer(0, ctx, i, NumberMapIter_GetNode(&it)[1]);
             NumberMapIter_Next((s32 *)&it);
             i++;
         }
-        NumberMap_Begin((s32 *)&it2, self + 0x1AF0);
-        while (NumberMap_End(&end2, self + 0x1AF0), NumberMap_AreDifferent(&it2, &end2)) {
+        NumberMap_Begin((s32 *)&it2, ((CpuTrade *)self)->obj1AF0);
+        while (NumberMap_End(&end2, self + OFFSET_OF(CpuTrade, obj1AF0)), NumberMap_AreDifferent(&it2, &end2)) {
             TradeOffer_SetPlayer(1, ctx, 0, NumberMapIter_GetNode(&it2)[1]);
             NumberMapIter_Next((s32 *)&it2);
         }
@@ -3190,7 +3199,7 @@ extern "C" __declspec(noinline) void CpuTrade_TryOffer(void *arg0) {
             }
         }
     done:
-        (*(s32 *)(self + 0x1B00))++;
+        (((CpuTrade *)self)->unk1B00)++;
     }
 }
 #pragma cplusplus reset
@@ -3466,19 +3475,24 @@ void CpuTrade_DropBrokenCpuOffer(void *arg0) {
 
 void *fn_1_635D70(void *);
 void *fn_1_635DB4(void *, s32);
+typedef struct CpuTradePicker {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x1AEC];
+    /* 1AF0 */ u8 obj1AF0[0x4];
+} CpuTradePicker;
 extern void *lbl_1_data_156318[];
 /* Prepares the part that looks for the players of a trade. */
 void *CpuTradePicker_Create(void *arg0) {
     fn_1_635D70(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_156318);
-    NumberMap_Create((u8 *)arg0 + 0x1AF0);
+    ((CpuTradePicker *)arg0)->vtable = ((u8 *)lbl_1_data_156318);
+    NumberMap_Create(((CpuTradePicker *)arg0)->obj1AF0);
     return arg0;
 }
 
 /* Puts away the part that looks for the players of a trade. */
 void *CpuTradePicker_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        NumberMap_Destroy((u8 *)arg0 + 0x1AF0, -1);
+        NumberMap_Destroy(((CpuTradePicker *)arg0)->obj1AF0, -1);
         fn_1_635DB4(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -3546,36 +3560,36 @@ int CpuTrade_PickWanted(u8 *self) {
     NumberMap_Clear(((CpuTrade *)self)->obj1AF0);
     pick = ((s32 (*)(void *))CpuTrade_RollPartners)(self);
     PlayerScoreList_Create(&big);
-    for (NumberMap_Begin((s32 *)&it, ((CpuTrade *)self)->obj1AE0); NumberMap_End(&end, self + 0x1AE0), NumberMap_AreDifferent(&it, &end); NumberMapIter_Next((s32 *)&it)) {
+    for (NumberMap_Begin((s32 *)&it, ((CpuTrade *)self)->obj1AE0); NumberMap_End(&end, self + OFFSET_OF(CpuTrade, obj1AE0)), NumberMap_AreDifferent(&it, &end); NumberMapIter_Next((s32 *)&it)) {
         PlayerScoreList_Empty(&big);
         x = Draft_NeedsBatter(mgr);
         mode = 2;
         if (x != 0) {
             mode = 1;
         }
-        if (((int (*)(void *))NumberMap_IsEmpty)(self + 0x1AF0)) {
+        if (((int (*)(void *))NumberMap_IsEmpty)(self + OFFSET_OF(CpuTrade, obj1AF0))) {
             CpuTrade_ListCandidates(self, 0, pick, mode);
         } else {
-            NumberMap_Begin((s32 *)&it1, self + 0x1AF0);
+            NumberMap_Begin((s32 *)&it1, self + OFFSET_OF(CpuTrade, obj1AF0));
             ((void (*)(void *, u16, s32, s32))CpuTrade_ListCandidates)(self, NumberMapIter_GetNode(&it1)[1], 0, mode);
         }
         if (mode == 1) {
-            a = RosterPlan_FilterNeededFielders(mgr, self + 4);
+            a = RosterPlan_FilterNeededFielders(mgr, self + OFFSET_OF(CpuTrade, obj4));
         } else {
-            a = RosterPlan_FilterNeededPitchers(mgr, self + 4);
+            a = RosterPlan_FilterNeededPitchers(mgr, self + OFFSET_OF(CpuTrade, obj4));
         }
-        if (!((int (*)(void *))NumberMap_IsEmpty)(self + 0x1AF0)) {
-            for (NumberMap_Begin((s32 *)&it2, self + 0x1AF0); NumberMap_End(&end2, self + 0x1AF0), NumberMap_AreDifferent(&it2, &end2); NumberMapIter_Next((s32 *)&it2)) {
-                PlayerSearch_RemoveCandidate(self + 4, NumberMapIter_GetNode(&it2)[1]);
+        if (!((int (*)(void *))NumberMap_IsEmpty)(self + OFFSET_OF(CpuTrade, obj1AF0))) {
+            for (NumberMap_Begin((s32 *)&it2, self + OFFSET_OF(CpuTrade, obj1AF0)); NumberMap_End(&end2, self + OFFSET_OF(CpuTrade, obj1AF0)), NumberMap_AreDifferent(&it2, &end2); NumberMapIter_Next((s32 *)&it2)) {
+                PlayerSearch_RemoveCandidate(self + OFFSET_OF(CpuTrade, obj4), NumberMapIter_GetNode(&it2)[1]);
             }
         }
-        n = vc6355AC(self + 4);
+        n = vc6355AC(self + OFFSET_OF(CpuTrade, obj4));
         if (n != 0) {
-            PlayerList_SortByKey(self + 4, 0x18, 0);
+            PlayerList_SortByKey(self + OFFSET_OF(CpuTrade, obj4), 0x18, 0);
             b = PlayerWorth_Calc((void *)NumberMapIter_GetNode(&it)[1], 0, 1);
             p = ((s32 (*)(s32))Contract_GetSalary)(NumberMapIter_GetNode(&it)[1]);
             for (i = 0; i < n; i++) {
-                x = ((s32 (*)(void *, s32))PlayerRanking_GetPlayer)(self + 4, i);
+                x = ((s32 (*)(void *, s32))PlayerRanking_GetPlayer)(self + OFFSET_OF(CpuTrade, obj4), i);
                 if (CpuTrade_IsFairFor(self, (u16)x, b, p)) {
                     PlayerScoreList_Add(&big, PlayerScoreEntry_Init(&tmp, (u16)x, 0));
                     if ((u32)PlayerScoreList_GetCount(&big) == 0x14) {
@@ -3584,45 +3598,45 @@ int CpuTrade_PickWanted(u8 *self) {
                 }
             }
             if (PlayerScoreList_IsEmpty(&big) == 0) {
-                PlayerRanking_SetPlayers(self + 4, &big);
-                PlayerList_SortByKey(self + 4, a, 0);
-                x = PlayerSearch_CountResults(self + 4);
+                PlayerRanking_SetPlayers(self + OFFSET_OF(CpuTrade, obj4), &big);
+                PlayerList_SortByKey(self + OFFSET_OF(CpuTrade, obj4), a, 0);
+                x = PlayerSearch_CountResults(self + OFFSET_OF(CpuTrade, obj4));
                 if (x >= 10) {
                     x = 10;
                 }
-                id = PlayerRanking_GetPlayer(self + 4, Random_GetRange(0, x));
-                NumberMap_End(&end3, self + 0x1AF0);
-                NumberMap_Insert(&found, self + 0x1AF0, &id, &id);
+                id = PlayerRanking_GetPlayer(self + OFFSET_OF(CpuTrade, obj4), Random_GetRange(0, x));
+                NumberMap_End(&end3, self + OFFSET_OF(CpuTrade, obj1AF0));
+                NumberMap_Insert(&found, self + OFFSET_OF(CpuTrade, obj1AF0), &id, &id);
                 if (NumberMap_AreSame(&found, &end3)) {
-                    NumberMap_Clear(self + 0x1AF0);
+                    NumberMap_Clear((u8 *)&((CpuTrade *)self)->vtable + OFFSET_OF(CpuTrade, obj1AF0));
                     break;
                 }
             } else {
-                NumberMap_Clear(self + 0x1AF0);
+                NumberMap_Clear((u8 *)&((CpuTrade *)self)->vtable + OFFSET_OF(CpuTrade, obj1AF0));
                 break;
             }
         } else {
-            NumberMap_Clear(self + 0x1AF0);
+            NumberMap_Clear((u8 *)&((CpuTrade *)self)->vtable + OFFSET_OF(CpuTrade, obj1AF0));
             break;
         }
     }
-    if (((int (*)(void *))NumberMap_IsEmpty)(self + 0x1AF0)) {
+    if (((int (*)(void *))NumberMap_IsEmpty)((u8 *)&((CpuTrade *)self)->vtable + OFFSET_OF(CpuTrade, obj1AF0))) {
         PlayerScoreList_Destroy(&big, -1);
         return 0;
     }
-    NumberMap_Begin((s32 *)&it3, self + 0x1AF0);
+    NumberMap_Begin((s32 *)&it3, self + OFFSET_OF(CpuTrade, obj1AF0));
     NumberMapIter_Copy((s32 *)&it, (s32 *)&it3);
     kind = 0x2C;
-    if (!((int (*)(void *))NumberMap_IsEmpty)(self + 0x1AF0)) {
+    if (!((int (*)(void *))NumberMap_IsEmpty)(self + OFFSET_OF(CpuTrade, obj1AF0))) {
         kind = ((s32 (*)(s32))Player_GetTeam)(NumberMapIter_GetNode(&it)[1]);
     }
-    while (NumberMap_End(&end4, self + 0x1AF0), NumberMap_AreDifferent(((void *(*)(void *))NumberMapIter_Next)(&it), &end4)) {
+    while (NumberMap_End(&end4, self + OFFSET_OF(CpuTrade, obj1AF0)), NumberMap_AreDifferent(((void *(*)(void *))NumberMapIter_Next)(&it), &end4)) {
         if (kind != ((s32 (*)(s32))Player_GetTeam)(NumberMapIter_GetNode(&it)[1])) {
-            NumberMap_Clear(self + 0x1AF0);
+            NumberMap_Clear(self + OFFSET_OF(CpuTrade, obj1AF0));
             break;
         }
     }
-    x = ((int (*)(void *))NumberMap_GetCount)(self + 0x1AF0);
+    x = ((int (*)(void *))NumberMap_GetCount)(self + OFFSET_OF(CpuTrade, obj1AF0));
     PlayerScoreList_Destroy(&big, -1);
     return x;
 }
@@ -3651,22 +3665,22 @@ void CpuTrade_ListCandidates(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     n = Season_CountTeams();
     for (i = 0; i < n; i++) {
         if (CpuTrade_CanTeamGive(arg0, i, arg3) == 0) {
-            PlayerSearch_ExcludeTeam(arg0 + 4, i);
+            PlayerSearch_ExcludeTeam(arg0 + OFFSET_OF(CpuTrade, obj4), i);
         }
     }
     flag = SeasonOptions_CanTradeCreated() != 0;
     switch (arg2) {
     case 0:
-        PlayerSearch_FillFromTeam(arg0 + 4, Player_GetTeam((void *)arg1), arg3, 0, flag, 0);
+        PlayerSearch_FillFromTeam((u8 *)&((CpuTrade *)arg0)->vtable + OFFSET_OF(CpuTrade, obj4), Player_GetTeam((void *)arg1), arg3, 0, flag, 0);
         break;
     case 1:
-        PlayerSearch_FillFromOtherLeague(arg0 + 4, team, arg3, 0, flag, 0);
+        PlayerSearch_FillFromOtherLeague((u8 *)&((CpuTrade *)arg0)->vtable + OFFSET_OF(CpuTrade, obj4), team, arg3, 0, flag, 0);
         break;
     case 2:
-        PlayerSearch_FillFromOtherDivisions(arg0 + 4, team, arg3, 0, flag, 0);
+        PlayerSearch_FillFromOtherDivisions((u8 *)&((CpuTrade *)arg0)->vtable + OFFSET_OF(CpuTrade, obj4), team, arg3, 0, flag, 0);
         break;
     case 3:
-        PlayerSearch_FillFromOtherTeams(arg0 + 4, (s32)team, 0, arg3, 0, (s32)flag, 0);
+        PlayerSearch_FillFromOtherTeams((u8 *)&((CpuTrade *)arg0)->vtable + OFFSET_OF(CpuTrade, obj4), (s32)team, 0, arg3, 0, (s32)flag, 0);
         break;
     }
 }
@@ -3742,8 +3756,8 @@ int CpuTrade_IsPlayerWanted(u8 *arg0, u16 arg1) {
     if (((int (*)(void *))NumberMap_IsEmpty)(((CpuTrade *)arg0)->obj1AF0) != 0) {
         return 0;
     }
-    NumberMap_End(end, arg0 + 0x1AF0);
-    NumberMap_Find(found, arg0 + 0x1AF0, &key);
+    NumberMap_End(end, (u8 *)&((CpuTrade *)arg0)->vtable + OFFSET_OF(CpuTrade, obj1AF0));
+    NumberMap_Find(found, arg0 + OFFSET_OF(CpuTrade, obj1AF0), &key);
     return NumberMap_AreSame(found, end) == 0;
 }
 
@@ -3831,24 +3845,24 @@ extern "C" int CpuTrade_PickOffered(void *arg0) {
     for (s32 j = 0; j < m; j++) {
         u16 w = *((u16 *(*)(void *, s32))RosterIdList_GetAt)(&list, j);
         if (w == 0) {
-            NumberMap_Clear(self + 0x1AE0);
+            NumberMap_Clear((u8 *)&((CpuTrade *)self)->vtable + OFFSET_OF(CpuTrade, obj1AE0));
             IdList_Destroy(&table, -1);
             RosterIdList_Destroy(&list, -1);
             return 0;
         }
         E635E1C e;
         It635E1C found;
-        NumberMap_End(&e, self + 0x1AE0);
-        NumberMap_Insert(&found, self + 0x1AE0, &w, &w);
+        NumberMap_End(&e, self + OFFSET_OF(CpuTrade, obj1AE0));
+        NumberMap_Insert(&found, self + OFFSET_OF(CpuTrade, obj1AE0), &w, &w);
         if (NumberMap_AreSame(&found, &e)) {
-            NumberMap_Clear(self + 0x1AE0);
+            NumberMap_Clear((u8 *)&((CpuTrade *)self)->vtable + OFFSET_OF(CpuTrade, obj1AE0));
             IdList_Destroy(&table, -1);
             RosterIdList_Destroy(&list, -1);
             return 0;
         }
     }
-    ((int (*)(void *))NumberMap_GetCount)(self + 0x1AE0);
-    a = ((int (*)(void *))NumberMap_GetCount)(self + 0x1AE0);
+    ((int (*)(void *))NumberMap_GetCount)((u8 *)&((CpuTrade *)self)->vtable + OFFSET_OF(CpuTrade, obj1AE0));
+    a = ((int (*)(void *))NumberMap_GetCount)(self + OFFSET_OF(CpuTrade, obj1AE0));
     IdList_Destroy(&table, -1);
     RosterIdList_Destroy(&list, -1);
     return a;
@@ -4712,13 +4726,18 @@ s32 Trade_CalcChanceForPlayers(void *self) {
 }
 #pragma opt_propagation reset
 
+typedef struct Trade {
+    /* 0000 */ u8 pad0[0x1];
+    /* 0001 */ u8 obj1[0x1];
+    /* 0002 */ u8 obj2[0x4];
+} Trade;
 /* Turns a value offered and one asked for into a chance. */
 void Trade_CompareValues(s32 *arg0) {
     s32 a;
     s32 b;
     a = (arg0[5] * arg0[4]) / 10;
     b = (arg0[5] * arg0[3]) / 10;
-    PlayerWorth_Interpolate(&b, &a, arg0, arg0 + 1, arg0 + 2, 0);
+    PlayerWorth_Interpolate(&b, &a, arg0, arg0 + OFFSET_OF(Trade, obj1), arg0 + OFFSET_OF(Trade, obj2), 0);
 }
 
 s32 Math_ClampToRange(s32 arg0, s32 arg1, s32 arg2) {
@@ -4933,16 +4952,20 @@ extern "C" void RosterFiller_Free(void) {
 
 extern void *lbl_1_data_156388[];
 void *RosterFiller_Create(void *);
+typedef struct RosterFiller {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 obj4[0x4];
+} RosterFiller;
 /* Prepares the empty list of players brought to complete the team. */
 void *RosterFiller_Create(void *arg0) {
-    *(void **)arg0 = ((u8 *)lbl_1_data_156388);
-    IdList_Create((char *)arg0 + 4);
+    ((RosterFiller *)arg0)->vtable = ((u8 *)lbl_1_data_156388);
+    IdList_Create(((RosterFiller *)arg0)->obj4);
     return arg0;
 }
 
 void *RosterFiller_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        IdList_Destroy((char *)arg0 + 4, -1);
+        IdList_Destroy(((RosterFiller *)arg0)->obj4, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -5068,7 +5091,7 @@ int RenewalContractList_CursorDiffers(void) {
 
 extern int RenewalContractList_CursorEquals();
 int RenewalContractList_CursorEquals(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((RenewalContractList *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -5081,8 +5104,8 @@ extern void *RenewalContractList_GetRow(void *, void *);
 void *RenewalContractList_CursorGetRow();
 void *RenewalContractList_CursorGetRow(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((void *)((RenewalContractList *)arg0)->unk4);
+    register void *value = ((RenewalContractList *)base)->vtable;
     return RenewalContractList_GetRow(field, value);
 }
 
@@ -5138,16 +5161,16 @@ extern "C" s32 RosterFiller_Complete(u8 *arg0) {
     }
     if (result != 0) {
         u8 *msg = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(SEV_EMPTY_MEMBER_HELP, 0);
-        for (IdList_Begin(it, arg0 + 4); IdList_End(end, arg0 + 4), IdListIter_NotEqual(it, end); IdListIter_Next(it)) {
+        for (IdList_Begin(it, ((RosterFiller *)arg0)->obj4); IdList_End(end, arg0 + OFFSET_OF(RosterFiller, obj4)), IdListIter_NotEqual(it, end); IdListIter_Next(it)) {
             u16 *id;
             AwardEntry_InitPlayerEntry(entry);
             id = (u16 *)IdListIter_Get(it);
             SeasonPlayerRecord_SetPlayerId(entry, (void *)*id);
             PlayerRecordList_Add(msg + 0x2BC, entry);
         }
-        IdList_Begin(begin, arg0 + 4);
+        IdList_Begin(begin, (u8 *)&((RosterFiller *)arg0)->vtable + OFFSET_OF(RosterFiller, obj4));
         IdListIter_Copy(it, begin);
-        for (; IdList_End(end2, arg0 + 4), IdListIter_NotEqual(it, end2); IdListIter_Next(it)) {
+        for (; IdList_End(end2, arg0 + OFFSET_OF(RosterFiller, obj4)), IdListIter_NotEqual(it, end2); IdListIter_Next(it)) {
             Contract_SetYears((void *)*(u16 *)IdListIter_Get(it), 1);
         }
         ((Obj620834 *)Roster_GetManager())->vf08(0);
@@ -5181,7 +5204,7 @@ extern "C" s32 RosterFiller_SignBatters(u8 *arg0, Sorter638D5C *sorter, s32 team
                 id = PlayerRanking_GetPlayer(sorter, i);
             }
             if (id != 0) {
-                List_AddPlayerId(arg0 + 4, &id);
+                List_AddPlayerId(arg0 + OFFSET_OF(RosterFiller, obj4), &id);
                 Roster_MovePlayerToTeam(Roster_GetManager(), team, id);
                 PlayerSearch_RemoveCandidate(sorter, id);
             }
@@ -5216,7 +5239,7 @@ extern "C" s32 RosterFiller_SignPitcher(u8 *arg0, Sorter638D5C *sorter, s32 team
         if (count != 0) {
             PlayerList_SortByKey(sorter, 0x19, 0);
             id = PlayerRanking_GetPlayer(sorter, 0);
-            List_AddPlayerId(arg0 + 4, &id);
+            List_AddPlayerId(((RosterFiller *)arg0)->obj4, &id);
             Roster_MovePlayerToTeam(Roster_GetManager(), team, id);
         }
     }
@@ -5227,13 +5250,13 @@ extern "C" s32 RosterFiller_SignPitcher(u8 *arg0, Sorter638D5C *sorter, s32 team
 void *RenewalContractList_GetRow(void *arg0, void *arg1) {
     u32 idx = (u32)arg1;
     u32 n = idx / 0x2C;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(RenewalContractList, obj10);
     u32 i;
     idx -= n * 0x2C;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return node + idx * 0x4C + 0xc;
+    return node + idx * 0x4C + OFFSET_OF(ListBlock, items);
 }
 
 typedef struct FreeAgentLists {
@@ -5245,7 +5268,7 @@ void *FreeAgentLists_Create(void *arg0) {
     extern void fn_1_5CA5C8(void *);
     extern void fn_1_5CA5C8(void *);
     RosterIdList_Create(arg0);
-    RosterIdList_Create((u8 *)arg0 + 0x78);
+    RosterIdList_Create((u8 *)arg0 + OFFSET_OF(FreeAgentLists, obj78));
     fn_1_5CA5C8(arg0);
     fn_1_5CA5C8(((Obj *)arg0)->m78);
     return arg0;
@@ -5273,7 +5296,8 @@ void *FreeAgentLists_Destroy(void *arg0, s32 arg1) {
 }
 
 typedef struct FreeAgents {
-    /* 0000 */ u8 pad0[0x9318];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x9314];
     /* 9318 */ u8 obj9318[0x4];
 } FreeAgents;
 void *FreeAgents_Destroy(void *arg0, s32 arg1) {
@@ -5295,7 +5319,7 @@ void FreeAgents_ListUserPlayers(u8 *arg0) {
     u16 id;
     s32 a, n, i;
     FreeAgentLists_Create(buf);
-    FreeAgentLists_Copy(arg0 + 0x10000 - 0x6CE8, buf);
+    FreeAgentLists_Copy(((FreeAgents *)arg0)->obj9318, buf);
     FreeAgentLists_Destroy(buf, -1);
     a = (s32)Season_GetUserTeam();
     n = Roster_GetTeamSize(a, 0x2c);
@@ -5551,14 +5575,15 @@ s32 SeasonTirednessRules_Destroy(s32 arg0, int arg1) {
 }
 
 typedef struct SeasonCelebration {
-    /* 0000 */ u8 pad0[0x38];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x34];
     /* 0038 */ s32 unk38;
     /* 003C */ s32 unk3C;
 } SeasonCelebration;
 /* Prepares the task that shows the celebration of a title. */
 void *SeasonCelebration_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_156440);
+    ((SeasonCelebration *)arg0)->vtable = ((u8 *)lbl_1_data_156440);
     ((SeasonCelebration *)arg0)->unk38 = 0;
     ((SeasonCelebration *)arg0)->unk3C = 0;
     return arg0;
@@ -5641,7 +5666,7 @@ void SeasonCelebration_Setup(void *arg0) {
     Schedule_FindRival(Season_GetToday(), (s32)t, &a, &b);
     a = 4;
     MatchRoster_MeasureTeams(Season_GetUserTeam(), 4);
-    Celebration_SetTeam(Celebration_Get(), gMatch + 0x6D8);
+    Celebration_SetTeam(Celebration_Get(), (u8 *)((MatchState *)gMatch)->teamData);
     fn_1_306200(Celebration_Get(), 1);
     Celebration_SetTitle(Celebration_Get(), 2);
     Season_GetCalendar();

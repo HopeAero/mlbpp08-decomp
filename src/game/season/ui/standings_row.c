@@ -1,5 +1,6 @@
 /* StandingsRow. Code from 0x606440 to 0x60715C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -27,7 +28,8 @@
 
 /* Standings Row: 0x120 bytes. */
 typedef struct StandingsRow {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
     /* 00E0 */ void *unkE0;
     /* 00E4 */ void *unkE4;
@@ -701,21 +703,21 @@ void StandingsRow_CopyData(Rec606440 *arg0, Rec606440 *__restrict arg1) {
 
 void *StandingsRow_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_154B98);
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x108) = 0;
+    ((StandingsRow *)arg0)->vtable = ((u8 *)lbl_1_data_154B98);
+    *(s32 *)&((StandingsRow *)arg0)->unkDC = 0;
+    *(s32 *)&((StandingsRow *)arg0)->unkE0 = 0;
+    *(s32 *)&((StandingsRow *)arg0)->unkE4 = 0;
+    *(s32 *)&((StandingsRow *)arg0)->unkE8 = 0;
+    *(s32 *)&((StandingsRow *)arg0)->unkEC = 0;
+    *(s32 *)&((StandingsRow *)arg0)->unkF0 = 0;
+    *(s32 *)&((StandingsRow *)arg0)->unkF4 = 0;
+    *(s32 *)&((StandingsRow *)arg0)->unk108 = 0;
     ((StandingsRow *)arg0)->unkF8 = 0;
     ((StandingsRow *)arg0)->unkFC = 0;
     ((StandingsRow *)arg0)->unk100 = 0;
-    M2C_FIELD(arg0, s32 *, 0x104) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x110) = 0;
+    *(s32 *)&((StandingsRow *)arg0)->unk104 = 0;
+    *(s32 *)&((StandingsRow *)arg0)->unk10C = 0;
+    *(s32 *)&((StandingsRow *)arg0)->unk110 = 0;
     ((StandingsRow *)arg0)->unk114 = 0;
     return arg0;
 }
@@ -731,17 +733,17 @@ extern "C" void *StandingsRow_Destroy(void *arg0, s32 arg1) {
         u32 i;
         u32 j;
         s32 joff;
-        *(void **)self = ((u8 *)lbl_1_data_154B98);
+        ((StandingsRow *)self)->vtable = ((u8 *)lbl_1_data_154B98);
         for (i = 0, off = 0; i < 3; i++, off += 4) {
-            if (*(VObjDel44E4D4 **)(self + off + 0x10C)) {
-                delete *(VObjDel44E4D4 **)(self + off + 0x10C);
-                *(VObjDel44E4D4 **)(self + off + 0x10C) = 0;
+            if (*(VObjDel44E4D4 **)(self + off + OFFSET_OF(StandingsRow, unk10C))) {
+                delete *(VObjDel44E4D4 **)(self + off + OFFSET_OF(StandingsRow, unk10C));
+                *(VObjDel44E4D4 **)(self + off + OFFSET_OF(StandingsRow, unk10C)) = 0;
             }
         }
         for (j = 0, joff = 0; j < 4; j++, joff += 4) {
-            if (*(VObjDel44E4D4 **)(self + joff + 0xF8)) {
-                delete *(VObjDel44E4D4 **)(self + joff + 0xF8);
-                *(VObjDel44E4D4 **)(self + joff + 0xF8) = 0;
+            if (*(VObjDel44E4D4 **)(self + joff + OFFSET_OF(StandingsRow, unkF8))) {
+                delete *(VObjDel44E4D4 **)(self + joff + OFFSET_OF(StandingsRow, unkF8));
+                *(VObjDel44E4D4 **)(self + joff + OFFSET_OF(StandingsRow, unkF8)) = 0;
             }
         }
         if (((VObjDel44E4D4 *)((StandingsRow *)self)->unk108)) {

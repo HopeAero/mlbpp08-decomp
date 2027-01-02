@@ -1,5 +1,6 @@
 /* SeasonTrophies, SeasonOwnPartPanel and SeasonOwnPart. Code from 0x6CFA78 to 0x6D1FF8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -29,7 +30,8 @@
 
 /* Season Own Part Panel: 0x220 bytes. */
 typedef struct SeasonOwnPartPanel {
-    /* 0000 */ u8 pad0[0x38];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x34];
     /* 0038 */ u8 obj38[0xC];
     /* 044 */ s32 unk44;
     /* 0048 */ u8 obj48[0x6C];
@@ -477,7 +479,7 @@ extern "C" void *lbl_1_data_162E90[];
 extern "C" void *SlideGroup_Create(void *);
 extern "C" void *SeasonOwnPartPanel_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_162E90);
+    ((SeasonOwnPartPanel *)arg0)->vtable = ((u8 *)lbl_1_data_162E90);
     ((SeasonOwnPartPanel *)arg0)->unk44 = 1;
     ListCursor_Create(((SeasonOwnPartPanel *)arg0)->obj48);
     ((SeasonOwnPartPanel *)arg0)->unk110 = 0;
@@ -624,7 +626,7 @@ extern "C" void SeasonOwnPartPanel_HandleInput(u8 *self) {
             SeasonOwnPartPanel_SetStep(self, 2);
             SE(0x100e);
         } else {
-            u8 *p = self + (col ? col + row * 3 - 1 : col + row * 3);
+            u8 *p = (u8 *)&((SeasonOwnPartPanel *)self)->vtable + (col ? col + row * 3 - 1 : col + row * 3);
             ((bool *)p)[0x118] = !((bool *)p)[0x118];
             SeasonOwnPartPanel_RefreshOptions(self);
             SE(0x1001);
@@ -657,22 +659,22 @@ extern "C" void SeasonOwnPartPanel_StartListSlide(u8 *self) {
     q = ListCursor_GetIndex(((SeasonOwnPartPanel *)self)->obj48) / 4;
     n = ((SeasonOwnPartPanel *)self)->unk123 != 0 ? FRAME_TWO_6D0184 : FRAME_ONE_6D0184;
     SlideGroup_Reset(((SeasonOwnPartPanel *)self)->obj1B0);
-    SlideGroup_Add(self + 0x1B0, ScrollListBase_GetLayerNode(((SeasonOwnPartPanel *)self)->seasonOwnPartPlayerList, 0));
-    SlideGroup_StartAll(self + 0x1B0, n, 1, 0, 5);
+    SlideGroup_Add((u8 *)&((SeasonOwnPartPanel *)self)->vtable + OFFSET_OF(SeasonOwnPartPanel, obj1B0), ScrollListBase_GetLayerNode(((SeasonOwnPartPanel *)self)->seasonOwnPartPlayerList, 0));
+    SlideGroup_StartAll(self + OFFSET_OF(SeasonOwnPartPanel, obj1B0), n, 1, 0, 5);
     ((O6D0184 *)ScrollListBase_GetLayerNode(((SeasonOwnPartPanel *)self)->seasonOwnPartPlayerList, 0))->v10(1);
     ((V6D0184 *)(((SeasonOwnPartPanel *)self)->obj130))->v28();
     if (q == 1) {
-        ((V6D0184 *)(self + 0x130))->v18(WindowHolder_Get(((SeasonOwnPartPanel *)self)->obj1D0));
+        ((V6D0184 *)(self + OFFSET_OF(SeasonOwnPartPanel, obj130)))->v18(WindowHolder_Get(((SeasonOwnPartPanel *)self)->obj1D0));
         r = SeasonLayout_GetMarkerHeight(FILE_season_turn, areaA6CFA[0], areaB6CFA[0]);
         ((void (*)(void *, void *, s32))SeasonOwnPartPlayerList_SetPlayers)(((SeasonOwnPartPanel *)self)->seasonOwnPartPlayerList, ((SeasonOwnPartPanel *)self)->objB8, ((SeasonOwnPartPanel *)self)->unk110);
     } else {
-        ((V6D0184 *)(self + 0x130))->v18(WindowHolder_Get(((SeasonOwnPartPanel *)self)->obj1D4));
+        ((V6D0184 *)(self + OFFSET_OF(SeasonOwnPartPanel, obj130)))->v18(WindowHolder_Get(((SeasonOwnPartPanel *)self)->obj1D4));
         r = SeasonLayout_GetMarkerHeight(FILE_season_turn, areaA6CFA[0], areaC6CFA[0]);
-        ((void (*)(void *, void *, s32))SeasonOwnPartPlayerList_SetPlayers)(((SeasonOwnPartPanel *)self)->seasonOwnPartPlayerList, self + ((SeasonOwnPartPanel *)self)->unk110 * 2 + 0xB8, ((SeasonOwnPartPanel *)self)->unk114);
+        ((void (*)(void *, void *, s32))SeasonOwnPartPlayerList_SetPlayers)(((SeasonOwnPartPanel *)self)->seasonOwnPartPlayerList, ((SeasonOwnPartPanel *)self)->objB8 + ((SeasonOwnPartPanel *)self)->unk110 * 2, ((SeasonOwnPartPanel *)self)->unk114);
     }
-    ((V6D0184 *)(self + 0x130))->v18(CursorFrameHolder_Get_38AA84(((SeasonOwnPartPanel *)self)->obj210));
-    ((void (*)(void *, s32))CursorFrame_SetStill)(CursorFrameHolder_Access(self + 0x210), 1);
-    ((V6D0184 *)(self + 0x130))->v10(0.0f, (f32)(((SeasonOwnPartPanel *)self)->unk123 != 0 ? r : -r), 5);
+    ((V6D0184 *)(self + OFFSET_OF(SeasonOwnPartPanel, obj130)))->v18(CursorFrameHolder_Get_38AA84(((SeasonOwnPartPanel *)self)->obj210));
+    ((void (*)(void *, s32))CursorFrame_SetStill)(CursorFrameHolder_Access((u8 *)&((SeasonOwnPartPanel *)self)->vtable + OFFSET_OF(SeasonOwnPartPanel, obj210)), 1);
+    ((V6D0184 *)(self + OFFSET_OF(SeasonOwnPartPanel, obj130)))->v10(0.0f, (f32)(((SeasonOwnPartPanel *)self)->unk123 != 0 ? r : -r), 5);
     *(bool *)((u8 *)&((SeasonOwnPartPanel *)self)->unk123) = !*(bool *)((u8 *)&((SeasonOwnPartPanel *)self)->unk123);
     SeasonOwnPartPanel_SetStep(self, 3);
     ((SeasonOwnPartPanel *)self)->unk124 = 0;
@@ -687,7 +689,7 @@ extern "C" void ScrollList_SetCursorStill(void *, s32);
 
 extern "C" void SeasonOwnPartPanel_UpdateListSlide(u8 *arg0) {
     if (SlideGroup_IsOver(((SeasonOwnPartPanel *)arg0)->obj1B0) == 0) {
-        SlideGroup_Update(arg0 + 0x1B0);
+        SlideGroup_Update((u8 *)&((SeasonOwnPartPanel *)arg0)->vtable + OFFSET_OF(SeasonOwnPartPanel, obj1B0));
         ((VObj6CF604 *)(((SeasonOwnPartPanel *)arg0)->obj130))->vf1C();
     } else if (((SeasonOwnPartPanel *)arg0)->unk123 != 0) {
         ScrollList_SetCursorStill(((SeasonOwnPartPanel *)arg0)->seasonOwnPartPlayerList, 0);
@@ -707,7 +709,7 @@ extern "C" void SeasonOwnPartPanel_HandlePlayerChoice(SeasonOwnPartPanel *self) 
         s32 i;
         s32 q;
         q = ListCursor_GetIndex(((SeasonOwnPartPanel *)self)->obj48) / 4;
-        id = (u16 *)((u8 *)self + q * 2 + 0xB2);
+        id = (u16 *)(&((SeasonOwnPartPanel *)self)->obj48[106] + q * 2);
         *id = ((u16 (*)(u8 *))SeasonOwnPartPlayerList_GetSelectedPlayer)((u8 *)self->seasonOwnPartPlayerList);
         rec = ((s32 (*)(u16))PlayerTable_GetById)(*id);
         i = q - 1;
@@ -728,7 +730,7 @@ extern "C" void SeasonOwnPartPanel_HandlePlayerChoice(SeasonOwnPartPanel *self) 
 
 extern "C" s32 SeasonOwnPartPanel_IsOnEmptyCell(u8 *arg0) {
     s32 r = ListCursor_GetIndex(((SeasonOwnPartPanel *)arg0)->obj48) % 4;
-    s32 q = ListCursor_GetIndex(arg0 + 0x48) / 4;
+    s32 q = ListCursor_GetIndex((u8 *)&((SeasonOwnPartPanel *)arg0)->vtable + OFFSET_OF(SeasonOwnPartPanel, obj48)) / 4;
     s32 ret = 0;
     if (q == 0 && r == 1) {
         ret = 1;
@@ -747,7 +749,7 @@ extern "C" s32 SeasonOwnPartPanel_IsRowOff(u8 *arg0, s32 arg1) {
 
 extern "C" s32 SeasonOwnPartPanel_GetHelpTextId(u8 *arg0) {
     s32 r = ListCursor_GetIndex(((SeasonOwnPartPanel *)arg0)->obj48) % 4;
-    s32 q = ListCursor_GetIndex(arg0 + 0x48) / 4;
+    s32 q = ListCursor_GetIndex((u8 *)&((SeasonOwnPartPanel *)arg0)->vtable + OFFSET_OF(SeasonOwnPartPanel, obj48)) / 4;
     s32 idx;
     if (r == 1) {
         return 0x14;
@@ -781,9 +783,9 @@ extern "C" void SeasonOwnPartPanel_SetLocked(SeasonOwnPartPanel *self, s32 arg1)
 
 extern "C" u16 SeasonOwnPartPanel_GetPlayerUnderCursor(u8 *arg0) {
     s32 r = ListCursor_GetIndex(((SeasonOwnPartPanel *)arg0)->obj48) % 4;
-    s32 q = ListCursor_GetIndex(arg0 + 0x48) / 4;
+    s32 q = ListCursor_GetIndex((u8 *)&((SeasonOwnPartPanel *)arg0)->vtable + OFFSET_OF(SeasonOwnPartPanel, obj48)) / 4;
     if (((SeasonOwnPartPanel *)arg0)->unk44 == 1 && r == 1) {
-        return *(u16 *)(arg0 + q * 2 + 0xB2);
+        return *(u16 *)(&((SeasonOwnPartPanel *)arg0)->obj48[106] + q * 2);
     }
     if (((SeasonOwnPartPanel *)arg0)->unk44 == 4 && (((VObj6CF604 *)((SeasonOwnPartPanel *)arg0)->seasonOwnPartPlayerList))->vf3C() == 0) {
         return ((u16 (*)(u8 *))SeasonOwnPartPlayerList_GetSelectedPlayer)((u8 *)((SeasonOwnPartPanel *)arg0)->seasonOwnPartPlayerList);
@@ -800,21 +802,21 @@ extern "C" void SeasonOwnPartPanel_RefreshCursor(u8 *self, s32 on) {
         ((SeasonOwnPartPanel *)self)->unk121 = 1;
     } else {
         s32 a = ListCursor_GetIndex(((SeasonOwnPartPanel *)self)->obj48) % 4;
-        s32 q = ListCursor_GetIndex(self + 0x48) / 4;
+        s32 q = ListCursor_GetIndex((u8 *)&((SeasonOwnPartPanel *)self)->vtable + OFFSET_OF(SeasonOwnPartPanel, obj48)) / 4;
         if (a == 1) {
             CursorFrame_SetSizeKind(CursorFrameHolder_Access(((SeasonOwnPartPanel *)self)->obj210), 1);
-            PlayerRowCellHolder_Access((s32 *)(self + (q - 1) * 4 + 0x208));
+            PlayerRowCellHolder_Access((s32 *)(((SeasonOwnPartPanel *)self)->obj208 + (q - 1) * 4));
             a = (s32)Pane_GetPos();
-            Pane_SetPos(CursorFrameHolder_Access(self + 0x210), (void *)a);
+            Pane_SetPos(CursorFrameHolder_Access((u8 *)&((SeasonOwnPartPanel *)self)->vtable + OFFSET_OF(SeasonOwnPartPanel, obj210)), (void *)a);
         } else {
             if (a) a = a + q * 3 - 1;
             else a += q * 3;
             CursorFrame_FitPictureFromFile(CursorFrameHolder_Access(((SeasonOwnPartPanel *)self)->obj210), FILE_season_turn, (s32)buttonPics6CFA[a * 2], 1);
-            PictureHolder_Access(self + a * 4 + 0x1E4);
+            PictureHolder_Access(((SeasonOwnPartPanel *)self)->obj1E4 + a * 4);
             a = (s32)Pane_GetPos();
-            Pane_SetPos(CursorFrameHolder_Access(self + 0x210), (void *)a);
+            Pane_SetPos(CursorFrameHolder_Access((u8 *)&((SeasonOwnPartPanel *)self)->vtable + OFFSET_OF(SeasonOwnPartPanel, obj210)), (void *)a);
         }
-        ((V6D07D8 *)CursorFrameHolder_Access(self + 0x210))->v10(1);
+        ((V6D07D8 *)CursorFrameHolder_Access(self + OFFSET_OF(SeasonOwnPartPanel, obj210)))->v10(1);
     }
 }
 #pragma cplusplus reset
@@ -1033,13 +1035,13 @@ void fn_1_6D110C(void *arg0, int arg1) {
 
 void SeasonOwnPartPanel_Enter(u8 *arg0, s32 arg1) {
     s32 v = ListCursor_GetIndex(((SeasonOwnPartPanel *)arg0)->obj48) % 4;
-    ListCursor_SetIndex(arg0 + 0x48, arg1 != 0 ? v + 8 : v);
+    ListCursor_SetIndex((u8 *)&((SeasonOwnPartPanel *)arg0)->vtable + OFFSET_OF(SeasonOwnPartPanel, obj48), arg1 != 0 ? v + 8 : v);
     if (SeasonOwnPartPanel_IsOnEmptyCell(arg0) != 0) {
-        ListCursor_SetIndex(arg0 + 0x48, 0);
+        ListCursor_SetIndex(arg0 + OFFSET_OF(SeasonOwnPartPanel, obj48), 0);
     } else if (arg1 == 0 && SeasonOwnPartPanel_IsRowOff(arg0, 0) != 0) {
-        ListCursor_SetIndex(arg0 + 0x48, 0);
+        ListCursor_SetIndex(arg0 + OFFSET_OF(SeasonOwnPartPanel, obj48), 0);
     } else if (arg1 != 0 && SeasonOwnPartPanel_IsRowOff(arg0, 2) != 0) {
-        ListCursor_SetIndex(arg0 + 0x48, 8);
+        ListCursor_SetIndex(arg0 + OFFSET_OF(SeasonOwnPartPanel, obj48), 8);
     }
     SeasonOwnPartPanel_RefreshCursor(arg0, 0);
     ((SeasonOwnPartPanel *)arg0)->unk121 = 0;
@@ -1094,14 +1096,14 @@ extern "C" void SeasonOwnPartPanel_BuildParts(void *page, void *parent) {
         Window_FlushBatch(WindowHolder_Access(&((S6D123C *)page)->a[i]));
     }
     for (i = 0; i < 2; i++) {
-        PlayerRowCellHolder_Set(&((S6D123C *)page)->g[i], SeasonRosterNameRow_New(WindowHolder_Get((u8 *)page + (i + 1) * 4 + 0x1CC), 1));
+        PlayerRowCellHolder_Set(&((S6D123C *)page)->g[i], SeasonRosterNameRow_New(WindowHolder_Get((u8 *)&((SeasonOwnPartPanel *)page)->vtable + (i + 1) * 4 + OFFSET_OF(SeasonOwnPartPanel, obj1CC)), 1));
         Pane_SetRoot((s32 *)PlayerRowCellHolder_Access((s32 *)(&((S6D123C *)page)->g[i])), 0);
         V2_6D123C v;
         SeasonLayout_GetPicturePosition(&v, FILE_season_turn, (void *)logoPos6CFA[i]);
         Pane_SetPos((s32 *)PlayerRowCellHolder_Access((s32 *)(&((S6D123C *)page)->g[i])), &v);
     }
     for (i = 0; i < 9; i++) {
-        PictureHolder_Set(&((S6D123C *)page)->e[i], Picture_AddEmpty(WindowHolder_Get((u8 *)page + (i / 3) * 4 + 0x1CC)));
+        PictureHolder_Set(&((S6D123C *)page)->e[i], Picture_AddEmpty(WindowHolder_Get((u8 *)&((SeasonOwnPartPanel *)page)->vtable + (i / 3) * 4 + OFFSET_OF(SeasonOwnPartPanel, obj1CC))));
     }
     CursorFrameHolder_Set(((SeasonOwnPartPanel *)page)->obj210, CursorFrame_New(parent, 0));
     Pane_SetRoot(CursorFrameHolder_Access(((SeasonOwnPartPanel *)page)->obj210), 0);

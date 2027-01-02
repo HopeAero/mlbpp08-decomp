@@ -1,5 +1,7 @@
 /* Panel, PictureModel and Screen. Code from 0x19D0B4 to 0x19E2DC of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/panel_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
@@ -328,29 +330,10 @@ static inline u32 kind198FB4(u8 *p) {
 extern void *Picture_Destroy(void *, s32);
 extern void Picture_Create();
 
-typedef struct Panel {
-    /* 0000 */ void *unk0;
-    /* 0004 */ u8 pad4[0xF0];
-    /* 00F4 */ void *unkF4;
-    /* 00F8 */ s32 unkF8;
-    /* 00FC */ u8 padFC[0x2C];
-    /* 0128 */ s32 unk128;
-    /* 012C */ s32 *unk12C;
-    /* 0130 */ s32 unk130;
-    /* 0134 */ f32 unk134;
-    /* 0138 */ f32 unk138;
-    /* 013C */ f32 unk13C;
-    /* 0140 */ f32 unk140;
-    /* 0144 */ s32 unk144;
-    /* 0148 */ s32 unk148;
-    /* 014C */ s32 unk14C;
-    /* 0150 */ f32 unk150;
-    /* 0154 */ f32 unk154;
-} Panel;
 void *Panel_Create(void *arg0, s32 arg1) {
     Picture_Create(arg0);
-    ((Panel *)arg0)->unk0 = lbl_1_data_3F140;
-    M2C_FIELD(arg0, s32 *, 0xF4) = 0;
+    *(void * *)&((Panel *)arg0)->picture.pane.node.vtbl = lbl_1_data_3F140;
+    ((Panel *)arg0)->unkF4 = 0;
     ((Panel *)arg0)->unkF8 = 0;
     ((Panel *)arg0)->unk130 = 0;
     ((Panel *)arg0)->unk144 = arg1;
@@ -362,7 +345,7 @@ void *Panel_Create(void *arg0, s32 arg1) {
 
 void *Panel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ((Panel *)arg0)->unk0 = lbl_1_data_3F140;
+        *(void * *)&((Panel *)arg0)->picture.pane.node.vtbl = lbl_1_data_3F140;
         if (((Panel *)arg0)->unkF4 != 0) {
             Memory_DeleteArray(((Panel *)arg0)->unkF4);
             ((Panel *)arg0)->unkF4 = 0;
@@ -692,7 +675,7 @@ void Panel_SetPalette(u8 *arg0, s32 arg1) {
         ((Panel *)arg0)->unk130 = (s32)FileData_LoadPalette(*(s32 *)(p + 0x0), ((Panel *)arg0)->unk130);
     }
     ((Panel *)arg0)->unk128 = 1;
-    ((Panel *)arg0)->unk12C = (s32 *)(arg0 + 0x130);
+    ((Panel *)arg0)->unk12C = (s32 *)(arg0 + OFFSET_OF(Panel, unk130));
     ((Panel *)arg0)->unk148 = arg1;
 }
 #pragma cplusplus on

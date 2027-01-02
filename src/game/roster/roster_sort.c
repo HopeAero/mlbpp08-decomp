@@ -1,5 +1,9 @@
 /* Match, RosterSort and RosterRowList. Code from 0x7D8B0 to 0x81F68 of ovl_main. */
 #include "common.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/roster/block_list.h"
+#include "game/roster/packed_player_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
@@ -29,6 +33,7 @@
 #include "game/season/ui/season_change_gauge.h"
 #include "game/edit/looks_editor.h"
 #include "game/match/match_task.h"
+#include "game/roster/roster_slot.h"
 
 /* Number Tree: 0x14 bytes. */
 typedef struct NumberTree {
@@ -60,20 +65,13 @@ extern u8 Roster_GetTablePlace(void);
 extern s32 Roster_GetTeamSlot(u8, s32);
 extern s32 Roster_FindSlotById(u8, s32);
 
-typedef struct UnkBits_1_328 {
-    u32 unk0_0 : 16;
-    u32 level : 2;
-    u32 unk0_18 : 2;
-    u32 unk0_20 : 2;
-    u32 unk0_22 : 10;
-} UnkBits_1_328;
 extern u8 *gMatch;
 extern u8 *Lineup_GetRow(u8, u16);
 extern void *Match_MakeDisplayPlayer(u8 *, u8);
 
 static inline s32 Unk7D614_Side(u8 *arg0) {
     s32 i;
-    u8 *p = gMatch + 0x6D8;
+    u8 *p = (u8 *)((MatchState *)gMatch)->teamData;
     for (i = 0; i < 2; i++) {
         if (arg0 == p) {
             return i;
@@ -261,7 +259,7 @@ u8 Match_FindPitcherRow(s32 arg0) {
     s32 side;
     u8 *p;
     s32 i;
-    team = gMatch + 0x6D8 + arg0 * 0x89C;
+    team = (u8 *)&((MatchState *)gMatch)->teamData[arg0].team;
     side = Unk7D614_Side(team);
     rules = (u8 *)gGameState;
     row = rules + side * 0x17;
@@ -377,13 +375,13 @@ extern "C" void *Match_MakeDisplayPlayer(u8 *team, u8 id)
 
 /* Gives one of the players kept outside the two teams, such as the free ones of a list. */
 u8 *Match_GetLoadedPlayer(s32 arg0) {
-    return gMatch + 0xECD0 + arg0 * 0xE4;
+    return (u8 *)((MatchState *)gMatch)->loaded[arg0].shortName;
 }
 
 #pragma opt_common_subs off
 /* Tells whether there is a player in a place of that group kept outside the teams. */
 s32 Match_IsLoadedPlayerUsed(s32 arg0) {
-    UnkECD0Entry *e = (UnkECD0Entry *)(gMatch + 0xECD0) + arg0;
+    UnkECD0Entry *e = (UnkECD0Entry *)((MatchState *)gMatch)->loaded + arg0;
     if (!UnkECD0Entry_IsValid(e)) {
         return 0;
     }
@@ -479,12 +477,12 @@ void Match_ListBattersByOrder(s32 arg0, u8 *arg1, s32 arg2) {
 
 /* Gives what a pitcher has done in the match, by side and place in the roster. */
 u8 *Match_GetPitchingStats(s32 arg0, s32 arg1) {
-    return gMatch + 0xDDD0 + arg0 * 0x780 + arg1 * 0x30;
+    return (u8 *)((MatchState *)gMatch)->allPitchingLines + arg0 * 0x780 + arg1 * 0x30;
 }
 
 /* Gives what a batter has done in the match, by side and place in the roster. */
 u8 *Match_GetBattingStats(s32 arg0, u8 arg1) {
-    return gMatch + 0xC1B0 + arg0 * 0xE10 + arg1 * 0x5A;
+    return (u8 *)((MatchState *)gMatch)->battingLines + arg0 * 0xE10 + arg1 * 0x5A;
 }
 /* what each batter of a team did: totals and six kinds of count, for every kind of pitch */
 typedef struct BatterRecord7E8F4 { u8 id; u8 kind[0xA56]; } BatterRecord7E8F4;
@@ -508,7 +506,7 @@ u8 *Match_GetPitchTypeStats(s32 team, u32 id, s32 type, s32 kind, s32 row, s32 c
     u8 *q;
     BatterRecord7E8F4 *p;
     TeamRecord7E8F4 *t;
-    t = &((TeamRecord7E8F4 *)gAtBat)[team];
+    t = &((TeamRecord7E8F4 *)((AtBatState *)gAtBat)->pitches)[team];
     p = t->batter;
     for (i = 0; i < 40 && idx < 0; p++, i++) {
         if (id == p->id) idx = i;
@@ -528,13 +526,13 @@ u8 *Match_GetPitchTypeStats(s32 team, u32 id, s32 type, s32 kind, s32 row, s32 c
 /* Gives one pitch from the log of the match. */
 u8 *Match_GetPitchLogEntry(void *arg0_, s32 arg1) {
     s32 arg0 = (s32)arg0_;
-    return gAtBat + 0x34FE0 + arg0 * 0x12C4 + arg1 * 0x10;
+    return (u8 *)((AtBatState *)gAtBat)->log + arg0 * 0x12C4 + arg1 * 0x10;
 }
 
 /* Tells how many pitches are in the log of a side, 298 at most. */
 u16 Match_CountPitchLog(void *arg0_) {
     s32 arg0 = (s32)arg0_;
-    s32 v = *(s32 *)(gAtBat + 0x362A0 + arg0 * 0x12C4);
+    s32 v = *(s32 *)(gAtBat + OFFSET_OF(AtBatState, log[0].count) + arg0 * 0x12C4);
     return v < 0x12B ? (u16)v : 0x12A;
 }
 
@@ -558,7 +556,7 @@ s32 Match_GetHitBases(u32 arg0) {
 }
 
 u8 *fn_1_7EABC(s32 arg0) {
-    return gAtBat + 0x40000 + arg0 * 0x56 - 0x7B3C;
+    return (u8 *)&((AtBatState *)gAtBat)->swingStats[arg0].fullSwings;
 }
 
 u8 *fn_1_7EAD8(s32 arg0, s32 arg1) {
@@ -598,7 +596,7 @@ u8 *fn_1_7EB18(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 u8 *fn_1_7EB7C(s32 arg0, s32 arg1, s32 arg2) {
-    u8 *base = gAtBat + 0x38570 + arg0 * 0x6C;
+    u8 *base = (u8 *)&((AtBatState *)gAtBat)->resultsByPlace[arg0];
     u8 *p;
     switch (arg1) {
     case 0:
@@ -624,13 +622,13 @@ typedef struct Team7EBC8 {
 } Team7EBC8;
 /* Copies the form of the batter or the pitcher to where the at-bat reads it. */
 void Match_RefreshForms(s32 side) {
-    Team7EBC8 *team = (Team7EBC8 *)(gMatch + 0x6D8) + side;
-    if (team == M2C_FIELD(gMatch, Team7EBC8 **, 0x19EF0)) {
+    Team7EBC8 *team = (Team7EBC8 *)((MatchState *)gMatch)->teamData + side;
+    if (team == *(Team7EBC8 * *)&((MatchState *)gMatch)->teams[0]) {
         Player7EBC8 *p = &team->players[team->order[team->cur].player];
         ((MatchState *)gMatch)->batter.unk3 = p->form;
         ((MatchState *)gMatch)->runner[0].unk3 = p->form;
         ((MatchState *)gMatch)->unk19F23 = team->players[team->order[team->cur].player].form;
-    } else if (team == M2C_FIELD(gMatch, Team7EBC8 **, 0x19EF4)) {
+    } else if (team == *(Team7EBC8 * *)&((MatchState *)gMatch)->teams[1]) {
         u8 *info = (u8 *)gGameState + Unk7D614_Side((u8 *)team) * 0x17;
         u8 n = info[0x110];
         u8 idx = 0;
@@ -707,7 +705,7 @@ s32 RosterSort_IsPositionAfter(void *arg0, void *arg1) {
     return PackedPlayer_GetMainPosition(PlayerTable_GetById(arg0)) > PackedPlayer_GetMainPosition(PlayerTable_GetById(arg1));
 }
 
-u8 Roster_GetSlotLevel(UnkBits_1_328 *arg0);
+u8 Roster_GetSlotLevel(RosterSlot *arg0);
 
 /* When sorting a list of players, tells whether the first one is of a lower level than the second. */
 s32 RosterSort_IsLevelAfter(void *arg0, void *arg1) {
@@ -715,28 +713,15 @@ s32 RosterSort_IsLevelAfter(void *arg0, void *arg1) {
 }
 
 /* Tells in which level a player of the team is: 1 the majors, 2 the minors. */
-u8 Roster_GetSlotLevel(UnkBits_1_328 *arg0) {
+u8 Roster_GetSlotLevel(RosterSlot *arg0) {
     return arg0->level;
 }
 
-typedef struct Unk7F144Obj {
-    u8 pad0[0x5C];
-    u32 pad5C : 26;
-    u32 f5C_a : 3;
-    u32 f5C_b : 3;
-    u32 f60_0 : 3;
-    u32 f60_1 : 3;
-    u32 f60_2 : 3;
-    u32 f60_3 : 3;
-    u32 f60_4 : 3;
-    u32 f60_5 : 3;
-    u32 f60_6 : 3;
-} Unk7F144Obj;
 #pragma cplusplus on
 extern "C" s32 RosterSort_GetGroupOrder(u32 a, u32 b, u32 c);
 extern "C" u32 Roster_GetSlotPitcherRole(u32 *p);
 extern "C" u32 Roster_GetSlotUniformNumber(u32 *p);
-extern "C" void PackedPlayer_GetOtherPosition(Unk7F144Obj *p, u32 arg1);
+extern "C" void PackedPlayer_GetOtherPosition(PackedPlayer *p, u32 arg1);
 class V3474C7EF34 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -784,14 +769,14 @@ extern "C" s32 RosterSort_IsPitcherAfter(u16 a, u16 b) {
 #pragma cplusplus reset
 
 /* Tells the second or third position a stored player can play. */
-void PackedPlayer_GetOtherPosition(Unk7F144Obj *p, u32 arg1) {
+void PackedPlayer_GetOtherPosition(PackedPlayer *p, u32 arg1) {
     u8 id;
     if (arg1 > 1) {
         arg1 = 1;
     }
     id = PackedPlayer_GetMainPosition(p);
-    Player_PickPositionByRank(arg1 + 1, id, p->f5C_a, p->f5C_b, p->f60_0, p->f60_1,
-                p->f60_2, p->f60_3, p->f60_4, p->f60_5, p->f60_6);
+    Player_PickPositionByRank(arg1 + 1, id, p->aptitude1, p->aptitude2, p->aptitude3, p->aptitude4,
+                p->aptitude5, p->aptitude6, p->aptitude7, p->aptitude8, p->aptitude9);
 }
 #pragma cplusplus on
 extern "C" s32 RosterSort_GetGroupOrder(u32 a, u32 b, u32 c);
@@ -803,10 +788,10 @@ extern "C" u32 Roster_GetSlotUniformNumber(u32 *p);
 #pragma cplusplus reset
 
 /* Tells the uniform number of the player in a place of a team. */
-u32 Roster_GetSlotUniformNumber(u32 *p) { return p[1] >> 20; }
+u32 Roster_GetSlotUniformNumber(u32 *p) { return ((RosterSlot *)p)->uniformNumber; }
 
 /* Tells the job in the team of the pitcher in a place of the roster: 0 starter to 7. */
-u32 Roster_GetSlotPitcherRole(u32 *p) { return (p[1] >> 10) & 0x3F; }
+u32 Roster_GetSlotPitcherRole(u32 *p) { return ((RosterSlot *)p)->pitcherRole; }
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -1699,15 +1684,7 @@ int fn_1_81B84(void *arg0, void *arg1) {
 
 extern void *lbl_1_data_8ECC[];
 void *RosterRowBlock_Create(void *);
-typedef struct RosterRowList {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ s32 unk4;
-    /* 0008 */ s32 unk8;
-    /* 000C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
-    /* 0014 */ void *unk14;
-    /* 0018 */ void *unk18;
-} RosterRowList;
+#include "game/roster/roster_row_list_data.h"
 /* Leaves a list of players with its first block and nothing in it. */
 void *RosterRowList_Init(void *arg0) {
     u32 *fields = (u32 *)arg0;
@@ -1715,7 +1692,7 @@ void *RosterRowList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    RosterRowBlock_Create(((RosterRowList *)arg0)->obj10);
+    RosterRowBlock_Create(((RosterRowList *)arg0)->firstBlock);
     return arg0;
 }
 #pragma use_lmw_stmw on
@@ -1729,11 +1706,11 @@ void *RosterRowBlock_Destroy(void *, s32);
 /* Frees the blocks of a list of players. */
 void *RosterRowList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_8ECC);
+        ((RosterRowList *)arg0)->vtable = ((u8 *)lbl_1_data_8ECC);
         RosterRowList_Clear(arg0);
-        *(int *)(((char *)((RosterRowList *)arg0)->unk18) + 4) = 0;
-        *(int *)((u8 *)&((RosterRowList *)arg0)->unk18) = 0;
-        RosterRowBlock_Destroy(((RosterRowList *)arg0)->obj10, -1);
+        *(int *)(((char *)((RosterRowList *)arg0)->lastBlock) + 4) = 0;
+        *(int *)((u8 *)&((RosterRowList *)arg0)->lastBlock) = 0;
+        RosterRowBlock_Destroy(((RosterRowList *)arg0)->firstBlock, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1741,10 +1718,10 @@ void *RosterRowList_Free(void *arg0, int arg1) {
 
 /* Adds a row to the end of a list of players. */
 int RosterRowList_Add(void *arg0) {
-    ((void (*)(void *))RosterRow_Copy)((char *)((RosterRowList *)arg0)->unk18 + ((RosterRowList *)arg0)->unkC * 0x4c + 12);
-    ((RosterRowList *)arg0)->unk4 += 1;
-    ((RosterRowList *)arg0)->unkC += 1;
-    if (((RosterRowList *)arg0)->unkC >= 0x220) {
+    ((void (*)(void *))RosterRow_Copy)((char *)((RosterRowList *)arg0)->lastBlock + ((RosterRowList *)arg0)->lastCount * 0x4c + 12);
+    ((RosterRowList *)arg0)->count += 1;
+    ((RosterRowList *)arg0)->lastCount += 1;
+    if (((RosterRowList *)arg0)->lastCount >= 0x220) {
         RosterRowList_AddBlock(arg0);
     }
     return 1;
@@ -1758,17 +1735,17 @@ void *fn_1_81CC4(void *arg0, u32 idx) {
 /* Empties a list of rows of players. */
 extern "C" int RosterRowList_Clear(void *arg0) {
     Unk81CC8Cls *p;
-    *(s32 *)(((char *)((RosterRowList *)arg0)->unk18) + 4) = 0;
-    *(s32 *)((u8 *)&((RosterRowList *)arg0)->unk18) = 0;
+    *(s32 *)(((char *)((RosterRowList *)arg0)->lastBlock) + 4) = 0;
+    *(s32 *)((u8 *)&((RosterRowList *)arg0)->lastBlock) = 0;
     p = ((Unk81CC8Cls *)((RosterRowList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((RosterRowList *)arg0)->unk18 = ((RosterRowList *)arg0)->obj10;
-    ((RosterRowList *)arg0)->unk14 = ((RosterRowList *)arg0)->obj10;
-    ((RosterRowList *)arg0)->unk4 = 0;
-    ((RosterRowList *)arg0)->unk8 = 1;
-    ((RosterRowList *)arg0)->unkC = 0;
+    ((RosterRowList *)arg0)->lastBlock = ((RosterRowList *)arg0)->firstBlock;
+    ((RosterRowList *)arg0)->unk14 = ((RosterRowList *)arg0)->firstBlock;
+    ((RosterRowList *)arg0)->count = 0;
+    ((RosterRowList *)arg0)->blockCount = 1;
+    ((RosterRowList *)arg0)->lastCount = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1782,12 +1759,12 @@ int RosterRowList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((RosterRowList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((RosterRowList *)arg0)->obj10;
-    *(void **)((char *)((RosterRowList *)arg0)->unk18 + 4) = node;
-    ((RosterRowList *)arg0)->unk18 = node;
-    ((RosterRowList *)arg0)->unk8 += 1;
-    ((RosterRowList *)arg0)->unkC = 0;
+    (*(void **)&((ListBlock *)node)->prev) = ((RosterRowList *)arg0)->lastBlock;
+    (*(void **)&((ListBlock *)node)->next) = ((RosterRowList *)arg0)->firstBlock;
+    *(void **)((char *)((RosterRowList *)arg0)->lastBlock + 4) = node;
+    ((RosterRowList *)arg0)->lastBlock = node;
+    ((RosterRowList *)arg0)->blockCount += 1;
+    ((RosterRowList *)arg0)->lastCount = 0;
     return 1;
 }
 
@@ -1829,13 +1806,13 @@ extern "C" void *RosterRowBlock_Destroy(void *arg0, s32 arg1) {
 /* Gives one row of a list of players. */
 void *RosterRowList_Get(void *arg0, u32 idx) {
     u32 n = idx / 0x220;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(RosterRowList, firstBlock);
     u32 i;
     idx -= n * 0x220;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return node + idx * 0x4C + 0xc;
+    return node + idx * 0x4C + OFFSET_OF(ListBlock, items);
 }
 
 extern void *lbl_1_data_8ED8[];

@@ -1,5 +1,7 @@
 /* ExpansionPositionList, ExpansionCountryList and ExpansionGradeList. Code from 0x683AB8 to 0x685400 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/sound/sound.h"
@@ -1420,7 +1422,7 @@ int ExpansionPositionList_Clear(void *);
 void *ExpansionPositionList_DestroyBlock(void *, s32);
 void *ExpansionPositionList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15E064);
+        ((ExpansionPositionList *)arg0)->vtable = ((u8 *)lbl_1_data_15E064);
         ExpansionPositionList_Clear(arg0);
         *(int *)(((char *)((ExpansionPositionList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((ExpansionPositionList *)arg0)->unk18) = 0;
@@ -1452,12 +1454,12 @@ int ExpansionPositionList_RemoveLast(void *arg0) {
 u8 *ExpansionPositionList_GetAt(void *arg0, int arg1) {
     u32 n = (u32)arg1 >> 6;
     u32 off = (u32)arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(ExpansionPositionList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (u8 *)(node + off * 2 + 0xc);
+    return (u8 *)(node + off * 2 + OFFSET_OF(ListBlock, items));
 }
 
 void ExpansionPositionList_SwapAt(void *arg0, int a, int b) {
@@ -1501,8 +1503,8 @@ int ExpansionPositionList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((ExpansionPositionList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((ExpansionPositionList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((ExpansionPositionList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((ExpansionPositionList *)arg0)->obj10;
     *(void **)((char *)((ExpansionPositionList *)arg0)->unk18 + 4) = node;
     ((ExpansionPositionList *)arg0)->unk18 = node;
     ((ExpansionPositionList *)arg0)->unk8 += 1;
@@ -1548,7 +1550,7 @@ int ExpansionGradeList_Clear(void *);
 void *ExpansionGradeList_DestroyBlock(void *, s32);
 void *ExpansionGradeList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15E07C);
+        ((ExpansionGradeList *)arg0)->vtable = ((u8 *)lbl_1_data_15E07C);
         ExpansionGradeList_Clear(arg0);
         *(int *)(((char *)((ExpansionGradeList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((ExpansionGradeList *)arg0)->unk18) = 0;
@@ -1587,12 +1589,12 @@ s32 *ExpansionGradeList_GetAt(void *, u32);
 s32 *ExpansionGradeList_GetAt(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(ExpansionGradeList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 void ExpansionGradeList_SwapAt(void *arg0, int a, int b) {
@@ -1631,8 +1633,8 @@ int ExpansionGradeList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((ExpansionGradeList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((ExpansionGradeList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((ExpansionGradeList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((ExpansionGradeList *)arg0)->obj10;
     *(void **)((char *)((ExpansionGradeList *)arg0)->unk18 + 4) = node;
     ((ExpansionGradeList *)arg0)->unk18 = node;
     ((ExpansionGradeList *)arg0)->unk8 += 1;
@@ -1675,7 +1677,7 @@ int ExpansionCountryList_Clear(void *);
 void *ExpansionCountryList_DestroyBlock(void *, s32);
 void *ExpansionCountryList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15E094);
+        ((ExpansionCountryList *)arg0)->vtable = ((u8 *)lbl_1_data_15E094);
         ExpansionCountryList_Clear(arg0);
         *(int *)(((char *)((ExpansionCountryList *)arg0)->unk18) + 4) = 0;
         *(int *)((u8 *)&((ExpansionCountryList *)arg0)->unk18) = 0;
@@ -1713,12 +1715,12 @@ s32 *ExpansionCountryList_GetAt(void *, u32);
 s32 *ExpansionCountryList_GetAt(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)arg0 + OFFSET_OF(ExpansionCountryList, obj10);
     u32 i;
     for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
+        node = (char *)((ListBlock *)node)->next;
     }
-    return (s32 *)(node + off * 4 + 0xc);
+    return (s32 *)(node + off * 4 + OFFSET_OF(ListBlock, items));
 }
 
 void ExpansionCountryList_SwapAt(void *arg0, int a, int b) {
@@ -1757,8 +1759,8 @@ int ExpansionCountryList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((ExpansionCountryList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((ExpansionCountryList *)arg0)->obj10;
+    (*(void **)&((ListBlock *)node)->prev) = ((ExpansionCountryList *)arg0)->unk18;
+    (*(void **)&((ListBlock *)node)->next) = ((ExpansionCountryList *)arg0)->obj10;
     *(void **)((char *)((ExpansionCountryList *)arg0)->unk18 + 4) = node;
     ((ExpansionCountryList *)arg0)->unk18 = node;
     ((ExpansionCountryList *)arg0)->unk8 += 1;
@@ -1797,7 +1799,7 @@ void *ExpansionCountryList_InitBlock(void *arg0) {
 extern "C" void *ExpansionCountryList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj676B78 *obj = *(VObj676B78 **)((u8 *)&((ExpansionCountryList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_15E0A0);
+        ((ExpansionCountryList *)arg0)->vtable = ((u32 *)lbl_1_data_15E0A0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -1822,7 +1824,7 @@ void *ExpansionGradeList_InitBlock(void *arg0) {
 extern "C" void *ExpansionGradeList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj676B78 *obj = *(VObj676B78 **)((u8 *)&((ExpansionGradeList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_15E088);
+        ((ExpansionGradeList *)arg0)->vtable = ((u32 *)lbl_1_data_15E088);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -1853,7 +1855,7 @@ void *ExpansionPositionList_InitBlock(void *arg0) {
 extern "C" void *ExpansionPositionList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj676B78 *obj = *(VObj676B78 **)((u8 *)&((ExpansionPositionList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_15E070);
+        ((ExpansionPositionList *)arg0)->vtable = ((u32 *)lbl_1_data_15E070);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);

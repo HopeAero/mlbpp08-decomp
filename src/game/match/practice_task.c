@@ -16,6 +16,9 @@
 #include "game/menu/name_keyboard.h"
 #include "engine/system/task.h"
 #include "game/profile/profile_table.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
+#include "game/match/celebration_data.h"
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 #include "FCE6CWidget.h"
@@ -37,8 +40,8 @@ typedef struct SeqSm41D334 {
 } SeqSm41D334;
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     return a && b;
 }
 
@@ -99,7 +102,7 @@ extern void *lbl_1_data_16A850[];
 
 #pragma dont_inline reset
 
-static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
+static inline u8 Get3756D(void) { return ((AtBatState *)gAtBat[0])->timer; }
 
 #pragma dont_inline on
 
@@ -384,8 +387,8 @@ static inline void Obj758954_ClearSide(Obj758954 *self, u32 i) {
 static inline void Obj758954_SetupSide(Obj758954 *self, u32 i) {
     self->f2A32[i] = 0;
     self->f2A30[i] = 0;
-    if (gGameState[i + 0x1A] < 4) {
-        self->f294C[i] = gGameState[i + 0x1A];
+    if (((GameState *)gGameState)->optionPresets[i] < 4) {
+        self->f294C[i] = ((GameState *)gGameState)->optionPresets[i];
     } else {
         self->f294C[i] = 1;
     }
@@ -529,23 +532,24 @@ extern "C" void *PracticeTask_New(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 typedef struct PracticeTask {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ s32 unk38;
-    /* 003C */ u8 obj3C[0x4];
+    /* 00 */ void *unk0;
+    u8 pad4[0x34];
+    /* 0038 */ s32 matchLoad;
+    /* 003C */ u8 steps[0x4];
 } PracticeTask;
 #pragma dont_inline on
 char *PracticeTask_Create(char *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u32 *)lbl_1_data_16A850);
-    *(int *)((u8 *)&((PracticeTask *)arg0)->unk38) = 0;
-    PracticeTask_CreateSteps(((PracticeTask *)arg0)->obj3C);
+    ((PracticeTask *)arg0)->unk0 = ((u32 *)lbl_1_data_16A850);
+    ((PracticeTask *)arg0)->matchLoad = 0;
+    PracticeTask_CreateSteps(((PracticeTask *)arg0)->steps);
     PracticeTask_SetStepOwner((int *)(arg0 + 0x3c), (int)arg0);
     return arg0;
 }
 
 void *PracticeTask_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        PracticeTask_DestroySteps((int)(((PracticeTask *)arg0)->obj3C), -1);
+        PracticeTask_DestroySteps((int)(((PracticeTask *)arg0)->steps), -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -590,7 +594,7 @@ void PracticeTask_RunSteps(u8 *arg0) {
         lbl_1_data_16A760[4].v = lbl_1_data_16A7E0;
         lbl_1_bss_25A20 = 1;
     }
-    PracticeTask_RunLevel(((PracticeTask *)arg0)->obj3C, lbl_1_data_16A760, 5);
+    PracticeTask_RunLevel(((PracticeTask *)arg0)->steps, lbl_1_data_16A760, 5);
     if (PracticeTask_IsInnerOver(arg0 + 0x3c, 5) != 0) {
         UpdateTask_SetFinished(arg0, 1);
     }
@@ -598,7 +602,7 @@ void PracticeTask_RunSteps(u8 *arg0) {
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 extern void PracticeTask_NextStep(int *arg0);
-void PracticeTask_StepStart(char *arg0) { PracticeTask_NextStep((int *)(((PracticeTask *)arg0)->obj3C)); }
+void PracticeTask_StepStart(char *arg0) { PracticeTask_NextStep((int *)(((PracticeTask *)arg0)->steps)); }
 
 #pragma cplusplus on
 typedef void (Cls771EF0::*Pmf771EF0)();
@@ -627,33 +631,33 @@ extern "C" void PracticeTask_StepMatch(u8 *arg0) {
         lbl_1_data_16A7F8[2].v = lbl_1_data_16A840;
         lbl_1_bss_25A21 = 1;
     }
-    PracticeTask_RunLevel(((PracticeTask *)arg0)->obj3C, lbl_1_data_16A7F8, 3);
+    PracticeTask_RunLevel(((PracticeTask *)arg0)->steps, lbl_1_data_16A7F8, 3);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 void PracticeTask_OpenMatch(u8 *arg0) {
-    ((PracticeTask *)arg0)->unk38 = MatchLoad_Open(5, arg0, -1);
-    PracticeTask_NextStep((int *)(((PracticeTask *)arg0)->obj3C));
+    ((PracticeTask *)arg0)->matchLoad = MatchLoad_Open(5, arg0, -1);
+    PracticeTask_NextStep((int *)(((PracticeTask *)arg0)->steps));
 }
 
 void PracticeTask_WaitMatch(u8 *arg0) {
     s32 MatchLoad_GetEnd(void *);
     void PracticeTask_SetLevelStep(s32 *, s32, s32);
-    switch (MatchLoad_GetEnd((void *)(((PracticeTask *)arg0)->unk38))) {
+    switch (MatchLoad_GetEnd((void *)(((PracticeTask *)arg0)->matchLoad))) {
     case 1:
-        if (((PracticeTask *)arg0)->unk38 != 0) {
-            Task_Kill((void *)(((PracticeTask *)arg0)->unk38));
-            ((PracticeTask *)arg0)->unk38 = 0;
+        if (((PracticeTask *)arg0)->matchLoad != 0) {
+            Task_Kill((void *)(((PracticeTask *)arg0)->matchLoad));
+            ((PracticeTask *)arg0)->matchLoad = 0;
         }
-        PracticeTask_SetLevelStep((s32 *)(((PracticeTask *)arg0)->obj3C), 0, 2);
+        PracticeTask_SetLevelStep((s32 *)(((PracticeTask *)arg0)->steps), 0, 2);
         break;
     case 2:
-        if (((PracticeTask *)arg0)->unk38 != 0) {
-            Task_Kill((void *)(((PracticeTask *)arg0)->unk38));
-            ((PracticeTask *)arg0)->unk38 = 0;
+        if (((PracticeTask *)arg0)->matchLoad != 0) {
+            Task_Kill((void *)(((PracticeTask *)arg0)->matchLoad));
+            ((PracticeTask *)arg0)->matchLoad = 0;
         }
-        PracticeTask_SetLevelStep((s32 *)(((PracticeTask *)arg0)->obj3C), 0, 3);
+        PracticeTask_SetLevelStep((s32 *)(((PracticeTask *)arg0)->steps), 0, 3);
         break;
     }
 }
@@ -663,7 +667,7 @@ void fn_1_772088(void) {
 
 void PracticeTask_StepReturnToMenu(u8 *arg0) {
     void PracticeTask_SetStep(s32 *, s32);
-    switch (*(u16 *)(gGameState + 0x138)) {
+    switch (((GameState *)gGameState)->practiceKind) {
     case 0:
         Scene_ForgetAfter(Scene_GetManager(), 0x30);
         Scene_RequestNoHistory(Scene_GetManager(), 0x30);
@@ -690,7 +694,7 @@ void PracticeTask_StepReturnToMenu(u8 *arg0) {
         break;
     }
     Fade_SetOpacity(0.0f);
-    PracticeTask_SetStep((s32 *)(((PracticeTask *)arg0)->obj3C), 4);
+    PracticeTask_SetStep((s32 *)(((PracticeTask *)arg0)->steps), 4);
 }
 
 void PracticeTask_StepQuit(u8 *arg0) {
@@ -698,7 +702,7 @@ void PracticeTask_StepQuit(u8 *arg0) {
     void PracticeTask_SetStep(s32 *, s32);
     Scene_RequestNoHistory(Scene_GetManager(), 5);
     Fade_SetOpacity(0.0f);
-    PracticeTask_SetStep((s32 *)(((PracticeTask *)arg0)->obj3C), 4);
+    PracticeTask_SetStep((s32 *)(((PracticeTask *)arg0)->steps), 4);
 }
 
 void fn_1_7721FC(void) {

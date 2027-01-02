@@ -344,7 +344,8 @@ static inline u8 Low592924(Self59269C *self, s32 i) {
 extern void *SeasonSpinEffect_Create(void *);
 
 typedef struct SeasonSpinEffect {
-    /* 0000 */ u8 pad0[0x108];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x104];
     /* 0108 */ void *unk108;
 } SeasonSpinEffect;
 void *SeasonSpinEffect_Create(void *arg0) {
@@ -352,7 +353,7 @@ void *SeasonSpinEffect_Create(void *arg0) {
     extern void *lbl_1_data_14CD24[23];
     extern void *lbl_1_data_14CCE8[];
     SeasonAnimatedPicture_Init(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14CD24);
+    ((SeasonSpinEffect *)arg0)->vtable = ((u8 *)lbl_1_data_14CD24);
     *(Words3 *)((u8 *)arg0 + 0xFC) = (*(Words3 *)lbl_1_data_14CCE8);
     *(s32 *)((u8 *)&((SeasonSpinEffect *)arg0)->unk108) = 0;
     return arg0;
@@ -373,7 +374,7 @@ struct Ptmf593B1C {
 extern "C" void *SeasonSpinEffect_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         Vt593Dtor *obj = ((Vt593Dtor *)((SeasonSpinEffect *)arg0)->unk108);
-        *(void **)arg0 = ((u8 *)lbl_1_data_14CD24);
+        ((SeasonSpinEffect *)arg0)->vtable = ((u8 *)lbl_1_data_14CD24);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);

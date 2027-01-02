@@ -1,5 +1,6 @@
 /* DayGamesBoard. Code from 0x5F5424 to 0x5F5B9C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -526,11 +527,12 @@ extern "C" void DayGamesBoard_Build(void *arg0, void *arg1, void *arg2) {
 #pragma cplusplus reset
 
 typedef struct DayGamesBoard {
-    /* 0000 */ u8 pad0[0x38];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x34];
     /* 0038 */ s32 unk38;
     /* 003C */ s32 unk3C;
     /* 0040 */ u8 *unk40;
-    /* 0044 */ u8 pad44[0x40];
+    /* 0044 */ u8 *unk44[16];
     /* 0084 */ u8 unk84;
 } DayGamesBoard;
 extern "C" void DayGamesBoard_Update(u8 *arg0) {
@@ -542,7 +544,7 @@ extern "C" void DayGamesBoard_Update(u8 *arg0) {
             hide_5F5770(arg0);
             m = *(s32 *)(((DayGamesBoard *)arg0)->unk40 + 0x60) - 1;
             if (m > 0) {
-                fn_1_5F51A8(*(u8 **)(arg0 + m * 4 + 0x44), 0);
+                fn_1_5F51A8(((DayGamesBoard *)arg0)->unk44[m], 0);
             }
         }
         p = ((DayGamesBoard *)arg0)->unk40;
@@ -553,7 +555,7 @@ extern "C" void DayGamesBoard_Update(u8 *arg0) {
             hide_5F5770(arg0);
             n = *(s32 *)(((DayGamesBoard *)arg0)->unk40 + 0x60) - 1;
             ((DayGamesBoard *)arg0)->unk38 = n;
-            x = *(u8 **)(arg0 + n * 4 + 0x44);
+            x = ((DayGamesBoard *)arg0)->unk44[n];
             g = (u8 *)Schedule_GetSlot((void *)(((DayGamesBoard *)arg0)->unk3C), n);
             ScoreLine_ShowResult(x, Schedule_GetScore(g, 0), Schedule_GetScore(g, 1));
             c = ((u8 (*)(void))Match_GetHalfInning)();
@@ -577,12 +579,12 @@ extern "C" void DayGamesBoard_ShowCurrentGame(u8 *arg0) {
     ((DayGamesBoard *)arg0)->unk38 = n;
     cnt = *(u32 *)(p + 0x60);
     if (cnt != 0) {
-        fn_1_5F51A8(*(u8 **)(arg0 + n * 4 + 0x44), 0);
+        fn_1_5F51A8(((DayGamesBoard *)arg0)->unk44[n], 0);
         if (cnt > 1) {
-            fn_1_5F51A8(*(u8 **)(arg0 + ((DayGamesBoard *)arg0)->unk38 * 4 + 0x40), 0);
+            fn_1_5F51A8(*(u8 * *)((u8 *)&((DayGamesBoard *)arg0)->vtable + ((DayGamesBoard *)arg0)->unk38 * 4 + OFFSET_OF(DayGamesBoard, unk40)), 0);
         }
     }
-    fn_1_5F5194(*(u8 **)(arg0 + *(s32 *)(((DayGamesBoard *)arg0)->unk40 + 0x60) * 4 + 0x44), 1);
+    fn_1_5F5194(((DayGamesBoard *)arg0)->unk44[*(s32 *)(((DayGamesBoard *)arg0)->unk40 + 0x60)], 1);
 }
 
 extern "C" void DayGamesBoard_StartSimulation(void *arg0, u32 arg1) {
@@ -601,22 +603,22 @@ extern "C" void DayGamesBoard_SetDate(u8 *arg0, s32 arg1) {
     for (i = 0; i < 16; i++) {
         void *game = Schedule_GetSlot((void *)(((DayGamesBoard *)arg0)->unk3C), i);
         if (Schedule_HasGame((struct Unk5FD28C *)game) == 0) {
-            (*(VObj606088 **)(arg0 + n * 4 + 0x44))->vf10(0);
+            (*(VObj606088 **)(arg0 + n * 4 + OFFSET_OF(DayGamesBoard, unk44)))->vf10(0);
         } else {
-            (*(VObj606088 **)(arg0 + n * 4 + 0x44))->vf10(1);
-            ScoreLine_SetTeams(*(u8 **)(arg0 + n * 4 + 0x44), Schedule_GetGameTeam((s32 *)game, 0), Schedule_GetGameTeam((s32 *)game, 1),
+            (*(VObj606088 **)(arg0 + n * 4 + OFFSET_OF(DayGamesBoard, unk44)))->vf10(1);
+            ScoreLine_SetTeams(*(u8 **)(arg0 + n * 4 + OFFSET_OF(DayGamesBoard, unk44)), Schedule_GetGameTeam((s32 *)game, 0), Schedule_GetGameTeam((s32 *)game, 1),
                         Schedule_IsDayGame((struct Unk5FD28C *)game));
             if (Schedule_IsGameState((struct Unk5FD28C *)game, 1) != 0) {
-                fn_1_5F605C(*(u8 **)(arg0 + n * 4 + 0x44), 0);
+                fn_1_5F605C(*(u8 **)(arg0 + n * 4 + OFFSET_OF(DayGamesBoard, unk44)), 0);
             } else {
-                fn_1_5F605C(*(u8 **)(arg0 + n * 4 + 0x44), 1);
-                ScoreLine_ShowResult(*(u8 **)(arg0 + n * 4 + 0x44), Schedule_GetScore((u8 *)game, 0), Schedule_GetScore((u8 *)game, 1));
+                fn_1_5F605C(*(u8 **)(arg0 + n * 4 + OFFSET_OF(DayGamesBoard, unk44)), 1);
+                ScoreLine_ShowResult(*(u8 **)(arg0 + n * 4 + OFFSET_OF(DayGamesBoard, unk44)), Schedule_GetScore((u8 *)game, 0), Schedule_GetScore((u8 *)game, 1));
             }
             n++;
         }
     }
     for (; n < 16; n++) {
-        (*(VObj606088 **)(arg0 + n * 4 + 0x44))->vf10(0);
+        (*(VObj606088 * *)((u8 *)&((DayGamesBoard *)arg0)->vtable + n * 4 + OFFSET_OF(DayGamesBoard, unk44)))->vf10(0);
     }
 }
 

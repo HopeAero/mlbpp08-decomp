@@ -18,14 +18,15 @@
 
 /* Replay Overlay: 0x560 bytes. */
 typedef struct ReplayOverlay {
-    u8 pad0[0x38];
+    /* 000 */ void *unk0;
+    u8 pad4[0x34];
     /* 038 */ u32 unk38;
-    /* 003C */ void *unk3C;
+    /* 003C */ void *images;
     /* 0040 */ u8 obj40[0x100];
     /* 0140 */ u8 obj140[0x100];
-    /* 0240 */ u8 obj240[0x100];
-    /* 0340 */ u8 obj340[0x100];
-    /* 0440 */ u8 obj440[0x100];
+    /* 0240 */ u8 picture1[0x100];
+    /* 0340 */ u8 picture2[0x100];
+    /* 0440 */ u8 picture3[0x100];
     /* 0540 */ s32 unk540;
     /* 0544 */ s32 unk544;
     /* 0548 */ f32 unk548;
@@ -200,19 +201,19 @@ extern void ReplayOverlay_Build(void *, s32);
 /* Prepares what is drawn over a replay. */
 void *ReplayOverlay_Create(void *arg0, s32 arg1, s32 arg2) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_AA14);
-    *(s32 *)((u8 *)&((ReplayOverlay *)arg0)->unk38) = arg2;
-    *(s32 *)((u8 *)&((ReplayOverlay *)arg0)->unk3C) = 0;
+    ((ReplayOverlay *)arg0)->unk0 = ((u8 *)lbl_1_data_AA14);
+    ((ReplayOverlay *)arg0)->unk38 = arg2;
+    *(s32 *)&((ReplayOverlay *)arg0)->images = 0;
     __construct_array(((ReplayOverlay *)arg0)->obj40, Picture_Create, Picture_Destroy, 0x100, 2);
-    Picture_Create(((ReplayOverlay *)arg0)->obj240);
-    Picture_Create(((ReplayOverlay *)arg0)->obj340);
-    Picture_Create(((ReplayOverlay *)arg0)->obj440);
+    Picture_Create(((ReplayOverlay *)arg0)->picture1);
+    Picture_Create(((ReplayOverlay *)arg0)->picture2);
+    Picture_Create(((ReplayOverlay *)arg0)->picture3);
     ((ReplayOverlay *)arg0)->unk540 = 0;
     ((ReplayOverlay *)arg0)->unk544 = 0;
     ((ReplayOverlay *)arg0)->unk548 = 0.0f;
     ((ReplayOverlay *)arg0)->unk54C = 8.0f;
     ((ReplayOverlay *)arg0)->unk550 = 0;
-    *(s32 *)((u8 *)&((ReplayOverlay *)arg0)->unk554) = 0;
+    ((ReplayOverlay *)arg0)->unk554 = 0;
     ReplayOverlay_Build(arg0, arg1);
     return arg0;
 }
@@ -221,15 +222,15 @@ void *ReplayOverlay_Create(void *arg0, s32 arg1, s32 arg2) {
 /* Frees what is drawn over a replay. */
 extern "C" void *ReplayOverlay_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VCallObj89274 *obj = ((VCallObj89274 *)((ReplayOverlay *)arg0)->unk3C);
-        *(void **)arg0 = ((u8 *)lbl_1_data_AA14);
+        VCallObj89274 *obj = ((VCallObj89274 *)((ReplayOverlay *)arg0)->images);
+        ((ReplayOverlay *)arg0)->unk0 = ((u8 *)lbl_1_data_AA14);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(VCallObj89274 **)((u8 *)&((ReplayOverlay *)arg0)->unk3C) = 0;
+            *(VCallObj89274 **)&((ReplayOverlay *)arg0)->images = 0;
         }
-        Picture_Destroy(((ReplayOverlay *)arg0)->obj440, -1);
-        Picture_Destroy(((ReplayOverlay *)arg0)->obj340, -1);
-        Picture_Destroy(((ReplayOverlay *)arg0)->obj240, -1);
+        Picture_Destroy(((ReplayOverlay *)arg0)->picture3, -1);
+        Picture_Destroy(((ReplayOverlay *)arg0)->picture2, -1);
+        Picture_Destroy(((ReplayOverlay *)arg0)->picture1, -1);
         __destroy_arr(((ReplayOverlay *)arg0)->obj40, (void *)Picture_Destroy, 0x100, 2);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -244,7 +245,7 @@ extern "C" void ReplayOverlay_Update(u8 *arg0) {
     if (((ReplayOverlay *)arg0)->unk38 == 0) {
         ReplayOverlay_UpdateTitle(arg0);
     }
-    ((VCallObjA9020 *)(((ReplayOverlay *)arg0)->obj240))->vf10((((ReplayOverlay *)arg0)->unk554 >> 5) & 1);
+    ((VCallObjA9020 *)(((ReplayOverlay *)arg0)->picture1))->vf10((((ReplayOverlay *)arg0)->unk554 >> 5) & 1);
     ((ReplayOverlay *)arg0)->unk554 = ((ReplayOverlay *)arg0)->unk554 + 1;
 }
 #pragma cplusplus reset
@@ -257,24 +258,24 @@ void ReplayOverlay_Build(void * self_, s32 parent) {
         Screen_AttachNode(((ReplayOverlay *)self)->obj40, (void *)parent);
         Picture_Load(self + 0x40, FILE_herodemo, 0x400108B0);
         Node_SetAlpha(self + 0x40, ((ReplayOverlay *)self)->unk548);
-        ((ReplayOverlay *)self)->unk3C = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(((ReplayOverlay *)self)->unk3C, FILE_herodemo, 0x40010808);
+        ((ReplayOverlay *)self)->images = SurfBuilder_Create(0x40);
+        SurfBuilder_AddGroup(((ReplayOverlay *)self)->images, FILE_herodemo, 0x40010808);
         Screen_AttachNode(((ReplayOverlay *)self)->obj140, (void *)parent);
-        Picture_SetData(self + 0x140, SurfBuilder_Build(((ReplayOverlay *)self)->unk3C, 1));
+        Picture_SetData(self + 0x140, SurfBuilder_Build(((ReplayOverlay *)self)->images, 1));
         Pane_SetX(self + 0x140, 800.0f);
     }
-    Screen_AttachNode(((ReplayOverlay *)self)->obj240, (void *)parent);
+    Screen_AttachNode(((ReplayOverlay *)self)->picture1, (void *)parent);
     if (((ReplayOverlay *)self)->unk38 <= 1) {
         Picture_Load(self + 0x240, FILE_herodemo, 0x40010844);
     } else {
         Picture_Load(self + 0x240, FILE_env_game, 0x40009E24);
     }
-    Screen_AttachNode(((ReplayOverlay *)self)->obj340, (void *)parent);
+    Screen_AttachNode(((ReplayOverlay *)self)->picture2, (void *)parent);
     Picture_Load(self + 0x340, FILE_env_game, 0x400D7C50);
     p = Layout_GetPlace(FILE_env_game, 0x400D7BA4);
     Pane_SetX(self + 0x340, p[0]);
     Pane_SetY(self + 0x340, p[1]);
-    Screen_AttachNode(((ReplayOverlay *)self)->obj440, (void *)((self + 0x340)));
+    Screen_AttachNode(((ReplayOverlay *)self)->picture3, (void *)((self + 0x340)));
     Pane_SetRoot(self + 0x440, 0);
     if (Input_GetControllerType(0) == 0) {
         Picture_Load(self + 0x440, FILE_env_common, 0x400A8A94);
@@ -312,68 +313,68 @@ void ReplayOverlay_UpdateTitle(void *self_) {
     SA090C *self = (SA090C *)self_;
     f32 v;
 
-    switch (self->x540) {
+    switch (((ReplayOverlay *)self)->unk540) {
     case 0:
-        self->x544 = 0;
-        self->x548 = 0.0f;
-        self->x54C = 8.0f;
-        self->x550 = 0;
+        ((ReplayOverlay *)self)->unk544 = 0;
+        ((ReplayOverlay *)self)->unk548 = 0.0f;
+        ((ReplayOverlay *)self)->unk54C = 8.0f;
+        ((ReplayOverlay *)self)->unk550 = 0;
         visA090C(self->x40, 1);
         visA090C(self->x140, 1);
         Pane_SetX(self->x140, 800.0f);
-        Node_SetAlpha(self->x40, self->x548);
-        self->x540 = 1;
+        Node_SetAlpha(self->x40, ((ReplayOverlay *)self)->unk548);
+        ((ReplayOverlay *)self)->unk540 = 1;
     case 1:
-        if (++self->x544 > 0x1E) {
-            self->x544 = 0;
-            self->x540 = 2;
+        if (++((ReplayOverlay *)self)->unk544 > 0x1E) {
+            ((ReplayOverlay *)self)->unk544 = 0;
+            ((ReplayOverlay *)self)->unk540 = 2;
         }
         break;
     case 2:
         v = 0.5f;
-        self->x548 = minA090C(v, self->x548 + 0.05f);
-        Node_SetAlpha(self->x40, self->x548);
-        if (self->x548 >= 0.5f) {
-            self->x540 = 3;
+        ((ReplayOverlay *)self)->unk548 = minA090C(v, ((ReplayOverlay *)self)->unk548 + 0.05f);
+        Node_SetAlpha(self->x40, ((ReplayOverlay *)self)->unk548);
+        if (((ReplayOverlay *)self)->unk548 >= 0.5f) {
+            ((ReplayOverlay *)self)->unk540 = 3;
         }
         break;
     case 3:
-        Pane_AddX(self->x140, -(2.0f * self->x54C));
-        self->x54C += 1.0f;
+        Pane_AddX(self->x140, -(2.0f * ((ReplayOverlay *)self)->unk54C));
+        ((ReplayOverlay *)self)->unk54C += 1.0f;
         v = Pane_GetX(self->x140);
         if (v < 0.0f) {
             Pane_SetX(self->x140, 0.0f);
-            self->x54C = 8.0f;
-            self->x540 = 4;
+            ((ReplayOverlay *)self)->unk54C = 8.0f;
+            ((ReplayOverlay *)self)->unk540 = 4;
         }
         break;
     case 4:
-        if (++self->x544 > 0x1E) {
-            self->x544 = 0;
-            self->x540 = 5;
+        if (++((ReplayOverlay *)self)->unk544 > 0x1E) {
+            ((ReplayOverlay *)self)->unk544 = 0;
+            ((ReplayOverlay *)self)->unk540 = 5;
         }
         break;
     case 5:
-        Pane_AddX(self->x140, -self->x54C);
-        self->x54C += 2.0f;
+        Pane_AddX(self->x140, -((ReplayOverlay *)self)->unk54C);
+        ((ReplayOverlay *)self)->unk54C += 2.0f;
         if (Pane_GetX(self->x140) < -800.0f) {
             Pane_SetX(self->x140, -800.0f);
             visA090C(self->x140, 0);
-            self->x540 = 6;
+            ((ReplayOverlay *)self)->unk540 = 6;
         }
         break;
     case 6:
-        self->x548 = maxA090C(self->x548 - 0.1f, 0.0f);
-        Node_SetAlpha(self->x40, self->x548);
-        if (self->x548 <= 0.0f) {
+        ((ReplayOverlay *)self)->unk548 = maxA090C(((ReplayOverlay *)self)->unk548 - 0.1f, 0.0f);
+        Node_SetAlpha(self->x40, ((ReplayOverlay *)self)->unk548);
+        if (((ReplayOverlay *)self)->unk548 <= 0.0f) {
             visA090C(self->x40, 0);
-            self->x540 = 8;
+            ((ReplayOverlay *)self)->unk540 = 8;
         }
         break;
     case 7:
         break;
     case 8:
-        self->x550 = 1;
+        ((ReplayOverlay *)self)->unk550 = 1;
         break;
     }
 }

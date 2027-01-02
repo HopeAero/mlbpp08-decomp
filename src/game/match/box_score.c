@@ -19,6 +19,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/screen.h"
+#include "game/match/match_result_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -269,18 +270,18 @@ void *MatchResult_Create(void *arg0) {
     u8 *end;
     u8 *p;
     ResultScreen_Create(arg0);
-    *(void **)arg0 = lbl_1_data_40AE8;
-    ListCursor_Create((u8 *)arg0 + 0x2B48);
+    ((MatchResult *)arg0)->unk0 = lbl_1_data_40AE8;
+    ListCursor_Create(((MatchResult *)arg0)->obj2B48);
     __construct_array((u8 *)arg0 + 0x2BC0, ResultSide_Create, ResultSide_Destroy, 0x2F0, 2);
     p = (u8 *)arg0 + 0x31A0;
-    end = (u8 *)arg0 + 0x31D0;
+    end = &((MatchResult *)arg0)->unk31D0;
     do {
         Math_ClearVec4(p);
         p += 0x10;
     } while (p < end);
     ResultNumber_Create(end);
-    *(s32 *)((u8 *)arg0 + 0x2B40) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B44) = 0;
+    *(s32 *)&((MatchResult *)arg0)->panel = 0;
+    *(s32 *)&((MatchResult *)arg0)->cursorFrame = 0;
     *(s32 *)((u8 *)arg0 + 0x2CA8) = *(u8 *)Match_GetHomeTeam();
     *(s32 *)((u8 *)arg0 + 0x2F98) = *(u8 *)Match_GetAwayTeam();
     Match_SetMenuSide(0);
@@ -306,7 +307,8 @@ void *ResultSide_Create(void *arg0) {
 }
 
 typedef struct ResultNumber {
-    /* 0000 */ u8 pad0[0x10];
+    /* 00 */ u8 unk0;
+    u8 pad1[0xF];
     /* 0010 */ u8 obj10[0xE0];
     /* 00F0 */ s32 unkF0;
     /* 00F4 */ s32 unkF4;
@@ -315,7 +317,7 @@ typedef struct ResultNumber {
 /* Prepares the extra number of the final score screen. */
 void *ResultNumber_Create(void *arg0) {
     Pane_Create(((ResultNumber *)arg0)->obj10);
-    *(u8 *)arg0 = 0;
+    ((ResultNumber *)arg0)->unk0 = 0;
     ((ResultNumber *)arg0)->unkF0 = 0;
     ((ResultNumber *)arg0)->unkF4 = 0;
     ((ResultNumber *)arg0)->unkF8 = 0;
@@ -349,9 +351,9 @@ void *ResultNumber_Destroy(void *arg0, s32 arg1) {
 /* Frees the final score screen. */
 void *MatchResult_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        ResultNumber_Destroy((u8 *)arg0 + 0x31D0, -1);
+        ResultNumber_Destroy(&((MatchResult *)arg0)->unk31D0, -1);
         __destroy_arr((u8 *)arg0 + 0x2BC0, ResultSide_Destroy, 0x2F0, 2);
-        ListCursor_Destroy((u8 *)arg0 + 0x2B48, -1);
+        ListCursor_Destroy(((MatchResult *)arg0)->obj2B48, -1);
         ResultScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -367,13 +369,13 @@ void MatchResult_Init(void *arg0) { ResultScreen_Init(arg0); }
 /* Lets go of the pictures of the final score screen. */
 extern "C" void MatchResult_Release(u8 *arg0) {
     s32 i;
-    if (*(V1CE0EC **)(arg0 + 0x2B40) != 0) {
-        delete *(V1CE0EC **)(arg0 + 0x2B40);
-        *(V1CE0EC **)(arg0 + 0x2B40) = 0;
+    if (((MatchResult *)arg0)->panel != 0) {
+        delete (V1CE0EC *)((MatchResult *)arg0)->panel;
+        *(V1CE0EC **)&((MatchResult *)arg0)->panel = 0;
     }
-    if (*(V1CE0EC **)(arg0 + 0x2B44) != 0) {
-        delete *(V1CE0EC **)(arg0 + 0x2B44);
-        *(V1CE0EC **)(arg0 + 0x2B44) = 0;
+    if (((MatchResult *)arg0)->cursorFrame != 0) {
+        delete (V1CE0EC *)((MatchResult *)arg0)->cursorFrame;
+        *(V1CE0EC **)&((MatchResult *)arg0)->cursorFrame = 0;
     }
     for (i = 0; i < 2; i++) {
         if (*(V1CE0EC **)(arg0 + i * 0x2F0 + 0x2CA0) != 0) {
@@ -385,9 +387,9 @@ extern "C" void MatchResult_Release(u8 *arg0) {
             *(V1CE0EC **)(arg0 + i * 0x2F0 + 0x2CA4) = 0;
         }
     }
-    if (*(V1CE0EC **)(arg0 + 0x32C0) != 0) {
-        delete *(V1CE0EC **)(arg0 + 0x32C0);
-        *(V1CE0EC **)(arg0 + 0x32C0) = 0;
+    if (((MatchResult *)arg0)->picture != 0) {
+        delete (V1CE0EC *)((MatchResult *)arg0)->picture;
+        *(V1CE0EC **)&((MatchResult *)arg0)->picture = 0;
     }
     for (i = 0; i < 2; i++) {
         if (*(V1CE0EC **)(arg0 + i * 4 + 0x32C4) != 0) {

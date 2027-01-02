@@ -1,5 +1,7 @@
 /* ConditionPool, DriftingTeamMark and ConditionMap. Code from 0x5B8698 to 0x5B8AD0 of ovl_main. */
 #include "common.h"
+#include "game/season/condition_pool_data.h"
+#include "game/season/ui/drifting_team_mark_data.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -27,7 +29,7 @@ void *ConditionPool_CreateBase(void *);
 void *ConditionPool_DestroyBase(void *, int);
 extern void *lbl_1_data_14F60C[];
 void *ConditionPool_Create(void *arg0) {
-    *(u32 *)((u8 *)arg0 + 0x161C) = (u32)((u8 *)lbl_1_data_14F60C);
+    ((ConditionPool *)arg0)->unk161C = (u32)((u8 *)lbl_1_data_14F60C);
     ConditionPool_CreateBase(arg0);
     return arg0;
 }
@@ -55,17 +57,17 @@ void *ConditionPool_CreateBase(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    ConditionPool_InitBlock((char *)arg0 + 0x10);
+    ConditionPool_InitBlock(((ConditionPool *)arg0)->obj10);
     return arg0;
 }
 
 void *ConditionPool_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_14F618);
+        ((ConditionPool *)arg0)->vtable = ((u8 *)lbl_1_data_14F618);
         ConditionPool_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        ConditionPool_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((ConditionPool *)arg0)->unk18) + 4) = 0;
+        *(int *)&((ConditionPool *)arg0)->unk18 = 0;
+        ConditionPool_DestroyBlock(((ConditionPool *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -74,16 +76,16 @@ void *ConditionPool_DestroyBase(void *arg0, int arg1) {
 void *DriftingTeamMark_Create(void *arg0) {
     char *p = (char *)arg0;
     Pane_Create(p);
-    *(void **)p = lbl_1_data_14F658;
+    ((DriftingTeamMark *)p)->vtable = lbl_1_data_14F658;
     *(Words3 *)(p + 0xDC) = lbl_1_data_14F628;
-    *(s32 *)(p + 0xE8) = 0;
-    *(s32 *)(p + 0xEC) = 0;
-    *(s32 *)(p + 0xF0) = 0;
-    *(s32 *)(p + 0xF4) = 0;
-    *(s32 *)(p + 0xF8) = 0;
-    *(s32 *)(p + 0xFC) = 0;
-    *(s32 *)(p + 0x100) = 0;
-    *(s32 *)(p + 0x104) = 0;
+    *(s32 *)&((DriftingTeamMark *)p)->childE8 = 0;
+    *(s32 *)&((DriftingTeamMark *)p)->seasonTeamLogo = 0;
+    *(s32 *)&((DriftingTeamMark *)p)->childF0 = 0;
+    *(s32 *)&((DriftingTeamMark *)p)->seasonTeamWordmark = 0;
+    *(s32 *)&((DriftingTeamMark *)p)->unkF8 = 0;
+    *(s32 *)&((DriftingTeamMark *)p)->timedValue = 0;
+    *(s32 *)&((DriftingTeamMark *)p)->unk100 = 0;
+    ((DriftingTeamMark *)p)->unk104 = 0;
     return p;
 }
 
@@ -92,55 +94,55 @@ void *DriftingTeamMark_Create(void *arg0) {
 extern "C" void *DriftingTeamMark_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Obj5B912C *obj;
-        *(void **)arg0 = lbl_1_data_14F658;
-        obj = *(Obj5B912C **)((char *)arg0 + 0xE8);
+        ((DriftingTeamMark *)arg0)->vtable = lbl_1_data_14F658;
+        obj = ((Obj5B912C *)((DriftingTeamMark *)arg0)->childE8);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(Obj5B912C **)((char *)arg0 + 0xE8) = 0;
+            ((Obj5B912C *)((DriftingTeamMark *)arg0)->childE8) = 0;
         }
-        obj = *(Obj5B912C **)((char *)arg0 + 0xF0);
+        obj = ((Obj5B912C *)((DriftingTeamMark *)arg0)->childF0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(Obj5B912C **)((char *)arg0 + 0xF0) = 0;
+            ((Obj5B912C *)((DriftingTeamMark *)arg0)->childF0) = 0;
         }
-        obj = *(Obj5B912C **)((char *)arg0 + 0xF4);
+        obj = ((Obj5B912C *)((DriftingTeamMark *)arg0)->seasonTeamWordmark);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(Obj5B912C **)((char *)arg0 + 0xF4) = 0;
+            ((Obj5B912C *)((DriftingTeamMark *)arg0)->seasonTeamWordmark) = 0;
         }
-        obj = *(Obj5B912C **)((char *)arg0 + 0xEC);
+        obj = ((Obj5B912C *)((DriftingTeamMark *)arg0)->seasonTeamLogo);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(Obj5B912C **)((char *)arg0 + 0xEC) = 0;
+            ((Obj5B912C *)((DriftingTeamMark *)arg0)->seasonTeamLogo) = 0;
         }
-        obj = *(Obj5B912C **)((char *)arg0 + 0xF8);
+        obj = ((Obj5B912C *)((DriftingTeamMark *)arg0)->unkF8);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(Obj5B912C **)((char *)arg0 + 0xF8) = 0;
+            ((Obj5B912C *)((DriftingTeamMark *)arg0)->unkF8) = 0;
         }
-        Obj5B8CA4 *child = *(Obj5B8CA4 **)((char *)arg0 + 0xFC);
+        Obj5B8CA4 *child = ((Obj5B8CA4 *)((DriftingTeamMark *)arg0)->timedValue);
         if (child != 0) {
             if (child != 0) {
                 child->vf18(1);
             }
-            *(Obj5B8CA4 **)((char *)arg0 + 0xFC) = 0;
+            ((Obj5B8CA4 *)((DriftingTeamMark *)arg0)->timedValue) = 0;
         }
-        obj = *(Obj5B912C **)((char *)arg0 + 0x100);
+        obj = ((Obj5B912C *)((DriftingTeamMark *)arg0)->unk100);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(Obj5B912C **)((char *)arg0 + 0x100) = 0;
+            ((Obj5B912C *)((DriftingTeamMark *)arg0)->unk100) = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {

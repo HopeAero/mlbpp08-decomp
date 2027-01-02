@@ -1,5 +1,9 @@
 /* LifeDifficulty, LifeStats and LifeStreaks. Code from 0x4D4AAC to 0x4D6674 of ovl_main. */
 #include "common.h"
+#include "game/life/life_stats_grid_data.h"
+#include "game/roster/offset_of.h"
+#include "game/life/life_difficulty_data.h"
+#include "game/life/life_streaks_data.h"
 #include "game/life/types.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -235,7 +239,7 @@ extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 
 extern "C" inline void *LifeStatsGrid_InitSetup(void *arg0) {
     Unk4D1F98 *p = (Unk4D1F98 *)arg0;
-    u8 *rects = (u8 *)arg0 + 0x10;
+    u8 *rects = (u8 *)arg0 + OFFSET_OF(LifeStatsGrid, task.unk4[12]);
     f32 screen[4], first[4], second[4];
 
     p->a = 0;
@@ -246,11 +250,11 @@ extern "C" inline void *LifeStatsGrid_InitSetup(void *arg0) {
     p->c3 = 0;
     p->c4 = 0;
     Math_ClearRect(rects);
-    Math_ClearRect(rects + 0x10);
-    Math_ClearRect(rects + 0x20);
+    Math_ClearRect(rects + OFFSET_OF(LifeStatsGrid, task.unk4[12]));
+    Math_ClearRect(rects + OFFSET_OF(LifeStatsGrid, task.unk4[28]));
     Math_CopyVec4(rects, Math_SetRect(screen, 0.0f, 0.0f, Layout_GetWidth(), Layout_GetHeight()));
-    Math_CopyVec4(rects + 0x10, Math_SetRect(first, 0.0f, 0.0f, 0.0f, 0.0f));
-    Math_CopyVec4(rects + 0x20, Math_SetRect(second, 0.0f, 0.0f, 0.0f, 0.0f));
+    Math_CopyVec4(rects + OFFSET_OF(LifeStatsGrid, task.unk4[12]), Math_SetRect(first, 0.0f, 0.0f, 0.0f, 0.0f));
+    Math_CopyVec4(rects + OFFSET_OF(LifeStatsGrid, task.unk4[28]), Math_SetRect(second, 0.0f, 0.0f, 0.0f, 0.0f));
     return arg0;
 }
 
@@ -576,13 +580,13 @@ void fn_1_4D52A8(Unk4A6BB8* arg0, s32 arg1) {
     arg0->unk0_0 = arg1;
 }
 
-void LifeStreaks_AddWinStreak(unsigned int *arg0, int arg1) { struct { unsigned int pre:20; unsigned int a:7; unsigned int rest:5; } *p = (void *)(arg0 + 2); p->a = Math_GetSmallerUnsigned(p->a + arg1, 99); }
+void LifeStreaks_AddWinStreak(unsigned int *arg0, int arg1) { struct { unsigned int pre:20; unsigned int a:7; unsigned int rest:5; } *p = (void *)&((LifeStreaks *)arg0)->unk8; p->a = Math_GetSmallerUnsigned(p->a + arg1, 99); }
 
-void LifeStreaks_SetLossStreak(unsigned int *arg0, int arg1) { struct { unsigned int a:7; unsigned int rest:25; } *p = (void *)(arg0 + 3); p->a = arg1; }
+void LifeStreaks_SetLossStreak(unsigned int *arg0, int arg1) { struct { unsigned int a:7; unsigned int rest:25; } *p = (void *)&((LifeStreaks *)arg0)->unkC; p->a = arg1; }
 
-void LifeStreaks_SetWinStreak(unsigned int *arg0, int arg1) { struct { unsigned int pre:20; unsigned int a:7; unsigned int rest:5; } *p = (void *)(arg0 + 2); p->a = arg1; }
+void LifeStreaks_SetWinStreak(unsigned int *arg0, int arg1) { struct { unsigned int pre:20; unsigned int a:7; unsigned int rest:5; } *p = (void *)&((LifeStreaks *)arg0)->unk8; p->a = arg1; }
 
-void LifeStreaks_AddLossStreak(unsigned int *arg0, int arg1) { struct { unsigned int a:7; unsigned int rest:25; } *p = (void *)(arg0 + 3); p->a = Math_GetSmallerUnsigned(p->a + arg1, 99); }
+void LifeStreaks_AddLossStreak(unsigned int *arg0, int arg1) { struct { unsigned int a:7; unsigned int rest:25; } *p = (void *)&((LifeStreaks *)arg0)->unkC; p->a = Math_GetSmallerUnsigned(p->a + arg1, 99); }
 
 void fn_1_4D5368(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:12; } *p = (void *)(arg0 + 4); p->b = Math_GetSmallerUnsigned(p->a + arg1, 999); }
 
@@ -590,24 +594,24 @@ void fn_1_4D53B0(unsigned int *arg0, int arg1) { struct { unsigned int a:7; unsi
 
 void fn_1_4D53F8(unsigned int *arg0, int arg1) { struct { unsigned int a:20; unsigned int b:10; unsigned int c:2; } *p = (void *)(arg0 + 4); p->b = Math_GetSmallerUnsigned(p->b + arg1, 999); }
 
-void LifeStreaks_SetHomerStreak(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:22; } *p = (void *)(arg0 + 1); p->a = arg1; }
+void LifeStreaks_SetHomerStreak(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:22; } *p = (void *)&((LifeStreaks *)arg0)->unk4; p->a = arg1; }
 
 void LifeStreaks_AddHomerStreak(unsigned int *, int);
-void LifeStreaks_AddHomerStreak(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:22; } *p = (void *)(arg0 + 1); p->a = Math_GetSmallerUnsigned(p->a + arg1, 999); }
+void LifeStreaks_AddHomerStreak(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:22; } *p = (void *)&((LifeStreaks *)arg0)->unk4; p->a = Math_GetSmallerUnsigned(p->a + arg1, 999); }
 
 void LifeStreaks_AddTwoHomerGames(void *arg0, int arg1) {
-    struct { unsigned int a:10; unsigned int b:10; unsigned int c:12; } *p = (void *)((u32 *)arg0 + 1);
+    struct { unsigned int a:10; unsigned int b:10; unsigned int c:12; } *p = (void *)&((LifeStreaks *)arg0)->unk4;
     p->b = Math_GetSmallerUnsigned(p->b + arg1, 999);
 }
 
 void LifeStreaks_AddThreeHomerGames(unsigned int *, int);
-void LifeStreaks_AddThreeHomerGames(unsigned int *arg0, int arg1) { struct { unsigned int a:20; unsigned int b:10; unsigned int c:2; } *p = (void *)(arg0 + 1); p->b = Math_GetSmallerUnsigned(p->b + arg1, 999); }
+void LifeStreaks_AddThreeHomerGames(unsigned int *arg0, int arg1) { struct { unsigned int a:20; unsigned int b:10; unsigned int c:2; } *p = (void *)&((LifeStreaks *)arg0)->unk4; p->b = Math_GetSmallerUnsigned(p->b + arg1, 999); }
 
 void fn_1_4D5528(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:22; } *p = (void *)(arg0 + 2); p->a = Math_GetSmallerUnsigned(p->a + arg1, 999); }
 
 void fn_1_4D5570(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:22; } *p = (void *)(arg0 + 4); p->a = Math_GetSmallerUnsigned(p->a + arg1, 999); }
 
-void LifeStreaks_AddMultiHitGames(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:12; } *p = (void *)(arg0 + 2); p->b = Math_GetSmallerUnsigned(p->b + arg1, 999); }
+void LifeStreaks_AddMultiHitGames(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:12; } *p = (void *)&((LifeStreaks *)arg0)->unk8; p->b = Math_GetSmallerUnsigned(p->b + arg1, 999); }
 
 void LifeStreaks_Copy(s32 *__restrict arg0, s32 *__restrict arg1) {
     arg0[0] = arg1[0];
@@ -651,19 +655,19 @@ void LifeDifficulty_AddEarnedRuns(u16 *p, Amt d);
 void LifeDifficulty_AddAtBats(void *, u16);
 void LifeDifficulty_AddHits(void *, u8);
 void LifeDifficulty_AddOuts(u16 *p, Amt d) {
-    p[2] = Math_GetSmallerInt(p[2] + d, 999);
+    ((LifeDifficulty *)p)->unk4 = Math_GetSmallerInt(((LifeDifficulty *)p)->unk4 + d, 999);
 }
 
 void LifeDifficulty_AddEarnedRuns(u16 *p, Amt d) {
-    p[3] = Math_GetSmallerInt(p[3] + d, 999);
+    ((LifeDifficulty *)p)->unk6 = Math_GetSmallerInt(((LifeDifficulty *)p)->unk6 + d, 999);
 }
 
 void LifeDifficulty_AddAtBats(void *p, u16 d) {
-    ((u16 *)p)[2] = Math_GetSmallerInt(((u16 *)p)[2] + d, 999);
+    ((LifeDifficulty *)p)->unk4 = Math_GetSmallerInt(((LifeDifficulty *)p)->unk4 + d, 999);
 }
 
 void LifeDifficulty_AddHits(void *p, u8 d) {
-    ((u16 *)p)[3] = Math_GetSmallerInt(((u16 *)p)[3] + d, 999);
+    ((LifeDifficulty *)p)->unk6 = Math_GetSmallerInt(((LifeDifficulty *)p)->unk6 + d, 999);
 }
 typedef struct { u8 pad0; u8 p0 : 4; u8 f4 : 1; u8 f5 : 1; u8 f6 : 1; u8 p7 : 1; u8 g0 : 1; u8 g1 : 1; u8 g2 : 6; } A4D5868;
 /* Gives or takes fans by how he played today; half in the minors. */
@@ -802,37 +806,37 @@ void LifeDifficulty_Adjust(void * unused0) {
 #pragma opt_optimizecontrolflow reset
 
 void LifeDifficulty_AddMatchCount(u8 *arg0, s32 arg1) {
-    arg0[1] = Math_GetSmallerInt(arg0[1] + arg1, 255);
+    ((LifeDifficulty *)arg0)->matchCount = Math_GetSmallerInt(((LifeDifficulty *)arg0)->matchCount + arg1, 255);
 }
 
 u8 LifeDifficulty_GetMatchCount(u8 *arg0) {
-    return arg0[1];
+    return ((LifeDifficulty *)arg0)->matchCount;
 }
 
 int Math_ClampIntInRange_4D5D10(int lo, int hi, int v);
 
 void LifeDifficulty_SetMatchCount(u8 *arg0, s32 arg1) {
-    arg0[1] = Math_GetSmallerU8_4BC620(arg1, 255);
+    ((LifeDifficulty *)arg0)->matchCount = Math_GetSmallerU8_4BC620(arg1, 255);
 }
 
 u16 LifeDifficulty_GetOuts(u16 *arg0) {
-    return arg0[2];
+    return ((LifeDifficulty *)arg0)->unk4;
 }
 
 u16 LifeDifficulty_GetEarnedRuns(u16 *arg0) {
-    return arg0[3];
+    return ((LifeDifficulty *)arg0)->unk6;
 }
 
 u16 LifeDifficulty_GetAtBats(u16 *arg0) {
-    return arg0[2];
+    return ((LifeDifficulty *)arg0)->unk4;
 }
 
 u16 LifeDifficulty_GetHits(u16 *arg0) {
-    return arg0[3];
+    return ((LifeDifficulty *)arg0)->unk6;
 }
 
 void LifeDifficulty_AddLevel(u8 *arg0, s8 arg1) {
-    arg0[0] = Math_ClampIntInRange_4D5D10(0, arg0[0] + arg1, 5);
+    ((LifeDifficulty *)arg0)->level = Math_ClampIntInRange_4D5D10(0, ((LifeDifficulty *)arg0)->level + arg1, 5);
 }
 
 int Math_GetLargerInt(int a, int b);
@@ -864,9 +868,9 @@ void LifeDayFlags_SetDifficultyDown(Unk4A6BB8* arg0, s32 arg1) {
 }
 
 void LifeDifficulty_ResetCounts(u8 *arg0) {
-    arg0[1] = 0;
-    ((u16 *)arg0)[2] = 0;
-    ((u16 *)arg0)[3] = 0;
+    ((LifeDifficulty *)arg0)->matchCount = 0;
+    ((LifeDifficulty *)arg0)->unk4 = 0;
+    ((LifeDifficulty *)arg0)->unk6 = 0;
 }
 #pragma use_lmw_stmw on
 /* Writes the career totals of the MLB Life player in the numbers used by the match. */

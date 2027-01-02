@@ -292,11 +292,13 @@ void SeasonTeamHistoryMenu_New(void *arg0) {
 }
 
 typedef struct SeasonTeamHistoryMenu {
-    /* 0000 */ u8 pad0[0x2BA4];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2BA0];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ void *unk2BA8;
     /* 2BAC */ s32 unk2BAC;
-    /* 2BB0 */ u8 pad2BB0[0x10];
+    /* 2BB0 */ u8 unk2BB0;
+    /* 2BB1 */ u8 pad2BB1[0xF];
     /* 2BC0 */ u8 obj2BC0[0x10];
     /* 2BD0 */ void *unk2BD0;
     /* 2BD4 */ s32 unk2BD4;
@@ -333,7 +335,7 @@ typedef struct SeasonTeamHistoryMenu {
 void *SeasonTeamHistoryMenu_Create(void *arg0) {
     s32 *p = (s32 *)arg0;
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1499E0);
+    ((SeasonTeamHistoryMenu *)arg0)->vtable = ((u8 *)lbl_1_data_1499E0);
     p[0x2BA4 / 4] = 0;
     p[0x2BA8 / 4] = 0;
     Math_ClearVec4(((SeasonTeamHistoryMenu *)arg0)->obj2BC0);
@@ -609,8 +611,8 @@ extern "C" void SeasonTeamHistoryMenu_UpdatePageSlide(u8 *self) {
             buf.y += ((SeasonTeamHistoryMenu *)self)->unk2BAC;
         } else {
             buf.y += 0x3c0 - ((SeasonTeamHistoryMenu *)self)->unk2BAC;
-            if (self[0x2bb0] == 0) {
-                self[0x2bb0] = 1;
+            if (((SeasonTeamHistoryMenu *)self)->unk2BB0 == 0) {
+                ((SeasonTeamHistoryMenu *)self)->unk2BB0 = 1;
                 ((SeasonTeamHistoryMenu *)self)->unk2BE0 = ((SeasonTeamHistoryMenu *)self)->unk2BA4;
                 for (i = 0; i < 2; i++) {
                     if (i == ((SeasonTeamHistoryMenu *)self)->unk2BE0) {

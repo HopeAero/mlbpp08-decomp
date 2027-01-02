@@ -1,5 +1,7 @@
 /* SeasonTurnMenu, SeasonTabbedReportMenu and SeasonBracketEntryMenu. Code from 0x65D50C to 0x65ECA4 of ovl_main. */
 #include "common.h"
+#include "game/season/menu/office_menu_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -40,21 +42,24 @@
 
 /* Season Bracket Entry Menu: 0x2E30 bytes. */
 typedef struct SeasonBracketEntryMenu {
-    u8 pad0[0x2E28];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2E24];
     /* 2E28 */ void *unk2E28;
     u8 pad2E2C[0x4];
 } SeasonBracketEntryMenu;
 
 /* Season Tabbed Report Menu: 0x2BA0 bytes. */
 typedef struct SeasonTabbedReportMenu {
-    u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ void *matchBonusList;
     /* 2B9C */ s32 unk2B9C;
 } SeasonTabbedReportMenu;
 
 /* Season Turn Menu: 0x2C40 bytes. */
 typedef struct SeasonTurnMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ u8 obj2BA8[0x6C];
@@ -376,35 +381,35 @@ __declspec(weak) void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_SaveAdvanceChoices(void *);
     if (Input_IsMinusPressed(0) != 0) {
         OfficeMenu_ChangePanel(p);
-    } else if (Node_IsVisible(OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(*(u8 **)(p + 0x2BC8)) == 0) {
+    } else if (Node_IsVisible(OfficeActions_GetRootNode(((u8 *)((OfficeMenu *)p)->unk2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(((u8 *)((OfficeMenu *)p)->unk2BC8)) == 0) {
         if (Input_IsUpPressed(0) != 0) {
-            OfficeActions_MoveActionUp(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionUp(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDownPressed(0) != 0) {
-            OfficeActions_MoveActionDown(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionDown(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsRightPressed(0) != 0) {
-            OfficeActions_OpenActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_OpenActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsLeftPressed(0) != 0) {
-            OfficeActions_MoveActionLeft(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionLeft(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsCancelPressed(0) != 0) {
-            OfficeActions_CloseActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_CloseActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDeletePressed(0) != 0) {
-            if (OfficeActions_SaveAdvanceChoices(*(void **)(p + 0x2BC8)) != 0) {
+            if (OfficeActions_SaveAdvanceChoices(((OfficeMenu *)p)->unk2BC8) != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = 0xEF;
+                ((OfficeMenu *)p)->unk2BB0 = 0xEF;
                 Screen_SetState(p, 7);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
-            s32 r = OfficeActions_ChooseAction(*(void **)(p + 0x2BC8));
+            s32 r = OfficeActions_ChooseAction(((OfficeMenu *)p)->unk2BC8);
             if (r != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = r;
+                ((OfficeMenu *)p)->unk2BB0 = r;
                 if (r == 5) {
-                    YesNoWindow_SetText(*(void **)(p + 0x2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
-                    YesNoWindow_Open(*(void **)(p + 0x2BDC), 1, 1);
+                    YesNoWindow_SetText(((void *)((OfficeMenu *)p)->unk2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
+                    YesNoWindow_Open(((void *)((OfficeMenu *)p)->unk2BDC), 1, 1);
                     OfficeMenu_SetStep(p, 6);
                 } else {
                     Screen_SetState(p, 7);
@@ -592,7 +597,7 @@ void *SeasonTurnMenu_New(void *arg0) {
 void *SeasonTurnMenu_Create(void *arg0) {
     u8 *p = arg0;
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_159CD0);
+    ((SeasonTurnMenu *)arg0)->vtable = ((u8 *)lbl_1_data_159CD0);
     ((SeasonTurnMenu *)p)->unk2BA4 = -1;
     ListCursor_Create(((SeasonTurnMenu *)p)->obj2BA8);
     ((SeasonTurnMenu *)p)->helpTextId = 0;
@@ -742,7 +747,7 @@ extern "C" void SeasonTurnMenu_UpdateButtons(u8 *arg0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
                 SeasonOwnPartPanel_LoadOptions(((SeasonTurnMenu *)arg0)->seasonOwnPartPanel);
-                Menu_SetButtonDisabled(MenuButtonHolder_Access(arg0 + 0x2C24), 1);
+                Menu_SetButtonDisabled(MenuButtonHolder_Access((u8 *)&((SeasonTurnMenu *)arg0)->vtable + OFFSET_OF(SeasonTurnMenu, obj2C24)), 1);
                 Sound_PlayEffect(Engine_GetSound(), 0x1002);
             }
         }
@@ -750,7 +755,7 @@ extern "C" void SeasonTurnMenu_UpdateButtons(u8 *arg0) {
         if (ListCursor_GetIndex(((SeasonTurnMenu *)arg0)->obj2BA8) == 0) {
             SeasonScreen_FinishWithSound(arg0, 0, 1);
         } else {
-            ListCursor_SetIndex(arg0 + 0x2BA8, 0);
+            ListCursor_SetIndex((u8 *)&((SeasonTurnMenu *)arg0)->vtable + OFFSET_OF(SeasonTurnMenu, obj2BA8), 0);
             SeasonTurnMenu_SetButtonFocus(arg0, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         }
@@ -935,7 +940,7 @@ int fn_1_65E1A4(void) { return 50000; }
 /* Prepares the bracket-based match entry. */
 void *SeasonBracketEntryMenu_Create(void *arg0) {
     SeasonBracketBaseMenu_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_15A04C);
+    ((SeasonBracketEntryMenu *)arg0)->vtable = ((u8 *)lbl_1_data_15A04C);
     *(struct Rod12 *)((u8 *)arg0 + 0x2E1C) = (*(struct Rod12 *)lbl_1_data_15A028);
     return arg0;
 }
@@ -1080,7 +1085,7 @@ extern void *lbl_1_data_15A298[];
 /* Prepares the tabbed Season report. */
 void *SeasonTabbedReportMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_15A298);
+    ((SeasonTabbedReportMenu *)arg0)->vtable = ((u8 *)lbl_1_data_15A298);
     *(s32 *)((u8 *)&((SeasonTabbedReportMenu *)arg0)->matchBonusList) = 0;
     ((SeasonTabbedReportMenu *)arg0)->unk2B9C = 0;
     return arg0;
@@ -1167,13 +1172,13 @@ void SeasonTabbedReportMenu_Refresh(SeasonTabbedReportMenu *self) {
 /* Adds the report list to the entrance transition. */
 void SeasonTabbedReportMenu_AddReportEntranceSlide(void *arg0) {
     fn_1_14340(arg0);
-    SeasonScreen_AddListTransition(arg0, (void *)M2C_FIELD(arg0, s32 *, 0x2B98), 1);
+    SeasonScreen_AddListTransition(arg0, (void *)((s32)((SeasonTabbedReportMenu *)arg0)->matchBonusList), 1);
 }
 
 /* Adds the report list to the exit transition. */
 void SeasonTabbedReportMenu_AddReportExitSlide(void *arg0) {
     fn_1_14330(arg0);
-    SeasonScreen_AddListTransition(arg0, (void *)M2C_FIELD(arg0, s32 *, 0x2B98), 2);
+    SeasonScreen_AddListTransition(arg0, (void *)((s32)((SeasonTabbedReportMenu *)arg0)->matchBonusList), 2);
 }
 
 #pragma cplusplus on

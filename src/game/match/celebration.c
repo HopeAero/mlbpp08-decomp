@@ -27,6 +27,8 @@
 #include "game/model/match_looks.h"
 #include "game/model/model_set.h"
 #include "game/match/celebration_data.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/stadium/stadium_data.h"
 typedef struct S7535E4 {
     u8 pad0[0x54];
     s32 unk54;
@@ -55,8 +57,8 @@ extern s32 FieldScene_CreateNodes(void *, s32);
 extern void RecordedCamera_Load(void *, s32, s32);
 extern s32 ModelSet_Init(void *, void *, void *);
 static inline int Ready7537B4(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     return a && b;
 }
 
@@ -110,7 +112,7 @@ static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 #pragma dont_inline reset
 
-static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
+static inline u8 Get3756D(void) { return ((AtBatState *)gAtBat[0])->timer; }
 
 #pragma dont_inline on
 
@@ -264,27 +266,27 @@ extern f32 Fade_GetOpacity(void);
 extern "C" void *Celebration_Create(void *arg0, void *arg1, void *arg2) {
     u8 *p = (u8 *)arg0;
     FieldScene_Create(arg0, (s32)arg2);
-    *(void **)p = lbl_1_data_1685D8;
-    *(s32 *)(p + 0x1A0C) = 0;
-    *(void **)(p + 0x1A14) = arg1;
-    *(s32 *)(p + 0x1A18) = 0x7D7;
-    *(s32 *)(p + 0x1A1C) = 0;
-    *(s32 *)(p + 0x1A20) = 4;
-    RecordedCamera_Create(p + 0x1A30);
-    CelebrationCast_Init((O75460C *)(p + 0x1AB0));
-    *(s32 *)(p + 0x1B08) = 0;
-    *(s32 *)(p + 0x1B10) = 0;
-    p[0x1B30] = 0;
-    *(s32 *)(p + 0x1B0C) = 0;
-    *(Rod774120 *)(p + 0x1B38) = ((Rod774120 *)((Rod774120 *)lbl_1_data_168518))[0];
-    *(s32 *)(p + 0x1A10) = 0;
-    *(s32 *)(p + 0x38) = 1;
-    *(s32 *)(p + 0x1B18) = 0;
-    *(s32 *)(p + 0x1B1C) = 0;
-    *(s32 *)(p + 0x1B20) = 0;
-    *(s32 *)(p + 0x1B24) = 0;
-    *(s32 *)(p + 0x1B28) = 0;
-    *(s32 *)(p + 0x1B2C) = 0;
+    ((Celebration *)p)->unk0 = lbl_1_data_1685D8;
+    ((Celebration *)p)->unk1A0C = 0;
+    *(void **)&((Celebration *)p)->unk1A14 = arg1;
+    ((Celebration *)p)->unk1A18 = 0x7D7;
+    ((Celebration *)p)->unk1A1C = 0;
+    ((Celebration *)p)->unk1A20 = 4;
+    RecordedCamera_Create(((Celebration *)p)->obj1A30);
+    CelebrationCast_Init((O75460C *)(((Celebration *)p)->obj1AB0));
+    ((Celebration *)p)->unk1B08 = 0;
+    *(s32 *)&((Celebration *)p)->unk1B10 = 0;
+    ((Celebration *)p)->unk1B30 = 0;
+    *(s32 *)&((Celebration *)p)->unk1B0C = 0;
+    *(Rod774120 *)(((Celebration *)p)->obj1B38) = ((Rod774120 *)((Rod774120 *)lbl_1_data_168518))[0];
+    ((Celebration *)p)->unk1A10 = 0;
+    ((Celebration *)p)->unk38 = 1;
+    ((Celebration *)p)->unk1B18 = 0;
+    ((Celebration *)p)->unk1B1C = 0;
+    ((Celebration *)p)->unk1B20 = 0;
+    ((Celebration *)p)->unk1B24 = 0;
+    ((Celebration *)p)->unk1B28 = 0;
+    ((Celebration *)p)->unk1B2C = 0;
     return p;
 }
 
@@ -348,7 +350,7 @@ void Celebration_WaitFiles(Self752DE4 *self) {
                 s32 i;
                 s32 count = 0;
                 for (i = 0; i < 5; i++) {
-                    self->ids[count] = team->player[team->starter[i].player].id;
+                    self->ids[count] = (s32)((MatchTeam *)team)->players[((MatchTeam *)team)->rows[i + 10].player].player;
                     count++;
                     if (count == 4) {
                         break;
@@ -359,10 +361,10 @@ void Celebration_WaitFiles(Self752DE4 *self) {
                 game = (MatchState *)((u8 *)gMatch);
                 if (game->hasDesignatedHitter == 0) {
                     if (game->away == game->winner) {
-                        mine = team->player[team->current.player].id;
+                        mine = (s32)((MatchTeam *)team)->players[((MatchTeam *)team)->rows[9].player].player;
                     }
                     if (game->away != game->winner) {
-                        theirs = team->player[team->current.player].id;
+                        theirs = (s32)((MatchTeam *)team)->players[((MatchTeam *)team)->rows[9].player].player;
                     }
                 }
                 MatchLooks_StartCelebration(MatchLooks_Get(), self->ids, team, mine, theirs);
@@ -377,18 +379,18 @@ void Celebration_WaitFiles(Self752DE4 *self) {
 
 /* Tells the celebration which team has won. */
 void Celebration_SetTeam(u8 *arg0, u8 *arg1) {
-    *(s32 *)(arg0 + 0x1B14) = arg1[1];
-    CelebrationCast_SetTeam(arg0 + 0x1AB0, (s32)arg1);
+    ((Celebration *)arg0)->unk1B14 = ((MatchTeam *)arg1)->recordTeam;
+    CelebrationCast_SetTeam(((Celebration *)arg0)->obj1AB0, (s32)arg1);
 }
 
 /* Tells the celebration which title was won. */
 void Celebration_SetTitle(u8 *p, s32 v) {
-    *(s32 *)(p + 0x1a20) = v;
+    ((Celebration *)p)->unk1A20 = v;
 }
 
 /* Tells the celebration which place of the line-up the pitcher had who ended the match. */
 void Celebration_SetLastPitcher(u8 *p, s32 v) {
-    *(s32 *)(p + 0x1af0) = v;
+    ((Celebration *)p)->unk1AF0 = v;
 }
 
 s32 Fade_SetColorVector(void *);
@@ -409,7 +411,7 @@ extern "C" void Celebration_Start(Celebration *self) {
     s32 state;
     u8 *p;
     u8 *game;
-    (*(VDelObj75CB **)((u8 *)self + 0x54))->vf10(1);
+    ((VDelObj75CB *)self->unk54)->vf10(1);
     Gfx_SetFrameMode(Engine_GetGraphics(), 1);
     if (self->unk1B0C != 0) {
         Pennant_FreeParts(self->unk1B0C);
@@ -424,9 +426,9 @@ extern "C" void Celebration_Start(Celebration *self) {
         }
     }
     game = (u8 *)Ballpark_GetStadium();
-    game[0x798] = 1;
+    ((Stadium *)game)->unk798 = 1;
     {
-        VDelObj75CB *o = *(VDelObj75CB **)((u8 *)Ballpark_GetStadium() + 0x5f4);
+        VDelObj75CB *o = (VDelObj75CB *)((Stadium *)Ballpark_GetStadium())->unk5F4;
         if (o != 0) o->vf10(0);
     }
     Stadium_SetHighView(Ballpark_GetStadium(), 0);
@@ -454,16 +456,16 @@ extern "C" void Celebration_Start(Celebration *self) {
     if (self->unk1A14 == 0) {
         state = 5;
         self->unk1B34 = state;
-        RecordedCamera_Start((u8 *)self + 0x1a30, 5);
-        CelebrationCast_SetShot((u8 *)self + 0x1ab0, self->unk1B34);
-        *(Rod774120 *)((u8 *)self + 0x1b38) = ((Rod774120 *)lbl_1_data_168518)[5];
+        RecordedCamera_Start(self->obj1A30, 5);
+        CelebrationCast_SetShot(self->obj1AB0, self->unk1B34);
+        *(Rod774120 *)(self->obj1B38) = ((Rod774120 *)lbl_1_data_168518)[5];
         self->unk1A10 = state;
     } else {
         state = 2;
         self->unk1B34 = state;
-        RecordedCamera_Start((u8 *)self + 0x1a30, 2);
-        CelebrationCast_SetShot((u8 *)self + 0x1ab0, self->unk1B34);
-        *(Rod774120 *)((u8 *)self + 0x1b38) = ((Rod774120 *)lbl_1_data_168518)[2];
+        RecordedCamera_Start(self->obj1A30, 2);
+        CelebrationCast_SetShot(self->obj1AB0, self->unk1B34);
+        *(Rod774120 *)(self->obj1B38) = ((Rod774120 *)lbl_1_data_168518)[2];
         self->unk1A10 = state;
     }
     Ready7537B4((u8 *)self);
@@ -559,28 +561,28 @@ extern "C" void Pennant_FreeParts(void *);
 extern "C" void Celebration_Release(u8 *arg0) {
     u8 *p;
     FieldScene_Release(arg0);
-    if (*(u8 **)(arg0 + 0x1b0c) != 0) {
-        Pennant_FreeParts(*(u8 **)(arg0 + 0x1b0c));
-        p = *(u8 **)(arg0 + 0x1b0c);
+    if (((Celebration *)arg0)->unk1B0C != 0) {
+        Pennant_FreeParts(((Celebration *)arg0)->unk1B0C);
+        p = ((Celebration *)arg0)->unk1B0C;
         if (p != 0) {
             if (p != 0) {
                 __destroy_arr(p + 0x1a0, (void *)TextureReplace_Destroy, 0x18, 6);
                 __destroy_arr(p + 0x20, (void *)TextureScroll_Destroy, 0x40, 6);
                 Memory_Delete(p);
             }
-            *(u8 **)(arg0 + 0x1b0c) = 0;
+            ((Celebration *)arg0)->unk1B0C = 0;
         }
     }
     {
-        VDelObj75CB *o = *(VDelObj75CB **)(arg0 + 0x1b10);
+        VDelObj75CB *o = (VDelObj75CB *)((Celebration *)arg0)->unk1B10;
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            *(VDelObj75CB **)(arg0 + 0x1b10) = 0;
+            *(VDelObj75CB **)&((Celebration *)arg0)->unk1B10 = 0;
         }
     }
-    CelebrationCast_Free(arg0 + 0x1ab0);
+    CelebrationCast_Free(((Celebration *)arg0)->obj1AB0);
     lbl_1_bss_259B8 = 0;
-    gMatch->unk5F = 1;
+    gMatch->matchOver = 1;
     Gfx_SetFrameMode(Engine_GetGraphics(), 0);
 }
 #pragma cplusplus reset
@@ -592,11 +594,11 @@ void fn_1_753544(void) {
 void Celebration_Build(u8 *p) {
     FieldScene_Build(p);
     FieldScene_CreateNodes(p, 1);
-    RecordedCamera_Load(p + 0x1a30, FILE_victorydemo, 0x400e1aa0);
-    *(float *)(p + 0x1aa8) = 0.38f;
-    ModelSet_Init(p + 0x70, ((Celebration *)p)->unk48, 0);
-    CelebrationCast_Create(p + 0x1ab0, p + 0x70);
-    *(Rod774120 *)(p + 0x1b38) = ((Rod774120 *)lbl_1_data_168518)[1];
+    RecordedCamera_Load(((Celebration *)p)->obj1A30, FILE_victorydemo, 0x400e1aa0);
+    ((Celebration *)p)->unk1AA8 = 0.38f;
+    ModelSet_Init(((Celebration *)p)->obj70, ((Celebration *)p)->unk48, 0);
+    CelebrationCast_Create(((Celebration *)p)->obj1AB0, p + 0x70);
+    *(Rod774120 *)(((Celebration *)p)->obj1B38) = ((Rod774120 *)lbl_1_data_168518)[1];
     ((Celebration *)p)->unk1A10 = 1;
 }
 
@@ -641,42 +643,42 @@ extern void RecordedCamera_Load(void *, s32, s32);
 extern s32 ModelSet_Init(void *, void *, void *);
 /* In a version of the celebration the game never asks for, goes from its first shot to the second. */
 void Celebration_UpdateUnusedFirstShot(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     s32 ok = a && b;
     if (ok) {
         s32 s = 3;
         ((Celebration *)p)->unk1B34 = s;
         RecordedCamera_Start(p + 0x1a30, 3);
         CelebrationCast_SetShot(p + 0x1ab0, ((Celebration *)p)->unk1B34);
-        *(Rod774120 *)(p + 0x1b38) = ((Rod774120 *)lbl_1_data_168518)[3];
+        *(Rod774120 *)(((Celebration *)p)->obj1B38) = ((Rod774120 *)lbl_1_data_168518)[3];
         ((Celebration *)p)->unk1A10 = s;
     }
 }
 
 /* In a version of the celebration the game never asks for, goes from its second shot to the third. */
 void Celebration_UpdateUnusedSecondShot(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     s32 ok = a && b;
     if (ok) {
         s32 s = 4;
         ((Celebration *)p)->unk1B34 = s;
         RecordedCamera_Start(p + 0x1a30, 4);
         CelebrationCast_SetShot(p + 0x1ab0, ((Celebration *)p)->unk1B34);
-        *(Rod774120 *)(p + 0x1b38) = ((Rod774120 *)lbl_1_data_168518)[4];
+        *(Rod774120 *)(((Celebration *)p)->obj1B38) = ((Rod774120 *)lbl_1_data_168518)[4];
         ((Celebration *)p)->unk1A10 = s;
     }
 }
 
 /* In a version of the celebration the game never asks for, darkens the screen after its third shot. */
 void Celebration_UpdateUnusedThirdShot(Celebration *self) {
-    s32 a = RecordedCamera_Advance((u8 *)self + 0x1a30);
-    s32 b = CelebrationCast_Update((u8 *)self + 0x1ab0);
+    s32 a = RecordedCamera_Advance(self->obj1A30);
+    s32 b = CelebrationCast_Update(self->obj1AB0);
     s32 ok = a && b;
     if (ok) {
         self->unk1B34 = 0;
-        *(Rod774120 *)((u8 *)self + 0x1b38) = ((Rod774120 *)lbl_1_data_168518)[8];
+        *(Rod774120 *)(self->obj1B38) = ((Rod774120 *)lbl_1_data_168518)[8];
         self->unk1A10 = 8;
         Fade_StartCover();
         self->unk1A0C = 1;
@@ -685,42 +687,42 @@ void Celebration_UpdateUnusedThirdShot(Celebration *self) {
 
 /* When the first shot of the celebration ends, goes on to the second. */
 void Celebration_UpdateFirstShot(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     s32 ok = a && b;
     if (ok) {
         s32 s = 6;
         ((Celebration *)p)->unk1B34 = s;
         RecordedCamera_Start(p + 0x1a30, 6);
         CelebrationCast_SetShot(p + 0x1ab0, ((Celebration *)p)->unk1B34);
-        *(Rod774120 *)(p + 0x1b38) = ((Rod774120 *)lbl_1_data_168518)[6];
+        *(Rod774120 *)(((Celebration *)p)->obj1B38) = ((Rod774120 *)lbl_1_data_168518)[6];
         ((Celebration *)p)->unk1A10 = s;
     }
 }
 
 /* When the second shot of the celebration ends, goes on to the third. */
 void Celebration_UpdateSecondShot(u8 *p) {
-    s32 a = RecordedCamera_Advance(p + 0x1a30);
-    s32 b = CelebrationCast_Update(p + 0x1ab0);
+    s32 a = RecordedCamera_Advance(((Celebration *)p)->obj1A30);
+    s32 b = CelebrationCast_Update(((Celebration *)p)->obj1AB0);
     s32 ok = a && b;
     if (ok) {
         s32 s = 7;
         ((Celebration *)p)->unk1B34 = s;
         RecordedCamera_Start(p + 0x1a30, 7);
         CelebrationCast_SetShot(p + 0x1ab0, ((Celebration *)p)->unk1B34);
-        *(Rod774120 *)(p + 0x1b38) = ((Rod774120 *)lbl_1_data_168518)[7];
+        *(Rod774120 *)(((Celebration *)p)->obj1B38) = ((Rod774120 *)lbl_1_data_168518)[7];
         ((Celebration *)p)->unk1A10 = s;
     }
 }
 
 /* When the third shot of the celebration ends, darkens the screen to change to the group. */
 void Celebration_UpdateThirdShot(Celebration *self) {
-    s32 a = RecordedCamera_Advance((u8 *)self + 0x1a30);
-    s32 b = CelebrationCast_Update((u8 *)self + 0x1ab0);
+    s32 a = RecordedCamera_Advance(self->obj1A30);
+    s32 b = CelebrationCast_Update(self->obj1AB0);
     s32 ok = a && b;
     if (ok) {
         self->unk1B34 = 0;
-        *(Rod774120 *)((u8 *)self + 0x1b38) = ((Rod774120 *)lbl_1_data_168518)[8];
+        *(Rod774120 *)(self->obj1B38) = ((Rod774120 *)lbl_1_data_168518)[8];
         self->unk1A10 = 8;
         Fade_StartCover();
         self->unk1A0C = 1;
@@ -729,13 +731,13 @@ void Celebration_UpdateThirdShot(Celebration *self) {
 
 /* When the shot of the group ends, goes to the last one behind a fade. */
 void Celebration_UpdateGroupShot(Celebration *self) {
-    s32 a = RecordedCamera_Advance((u8 *)self + 0x1a30);
-    s32 b = CelebrationCast_Update((u8 *)self + 0x1ab0);
+    s32 a = RecordedCamera_Advance(self->obj1A30);
+    s32 b = CelebrationCast_Update(self->obj1AB0);
     s32 ok = a && b;
     if (ok) {
         s32 s = 1;
         self->unk1B34 = s;
-        *(Rod774120 *)((u8 *)self + 0x1b38) = ((Rod774120 *)lbl_1_data_168518)[9];
+        *(Rod774120 *)(self->obj1B38) = ((Rod774120 *)lbl_1_data_168518)[9];
         self->unk1A10 = 9;
         Fade_StartCover();
         self->unk1A0C = s;
@@ -744,12 +746,12 @@ void Celebration_UpdateGroupShot(Celebration *self) {
 
 /* When the players have posed with the pennant, waits for the player. */
 void Celebration_UpdatePennantShot(Celebration *self) {
-    s32 a = RecordedCamera_Advance((u8 *)self + 0x1a30);
-    s32 b = CelebrationCast_Update((u8 *)self + 0x1ab0);
+    s32 a = RecordedCamera_Advance(self->obj1A30);
+    s32 b = CelebrationCast_Update(self->obj1AB0);
     s32 ok = a && b;
     if (ok) {
         Gfx_SetFrameMode(Engine_GetGraphics(), 0);
-        *(Rod774120 *)((u8 *)self + 0x1b38) = ((Rod774120 *)lbl_1_data_168518)[10];
+        *(Rod774120 *)(self->obj1B38) = ((Rod774120 *)lbl_1_data_168518)[10];
         self->unk1A10 = 10;
     }
 }
@@ -780,7 +782,7 @@ extern "C" void Celebration_WaitButton(Celebration *self) {
         Fade_SetSeconds(0.25f);
         Fade_StartTo(1.0f);
         Fade_StartCover();
-        *(Rod774120 *)((u8 *)self + 0x1b38) = ((Rod774120 *)lbl_1_data_168518)[11];
+        *(Rod774120 *)(self->obj1B38) = ((Rod774120 *)lbl_1_data_168518)[11];
         self->unk1A10 = 11;
     }
 }
@@ -790,8 +792,8 @@ extern "C" void Celebration_WaitButton(Celebration *self) {
 /* When the screen is dark, ends the celebration. */
 extern "C" void Celebration_WaitFadeOut(Celebration *self) {
     if (Fade_IsRunning() == 0) {
-        (*(VDelObj75CB **)((u8 *)self + 0x54))->vf10(0);
-        *(Rod774120 *)((u8 *)self + 0x1b38) = ((Rod774120 *)lbl_1_data_168518)[12];
+        ((VDelObj75CB *)self->unk54)->vf10(0);
+        *(Rod774120 *)(self->obj1B38) = ((Rod774120 *)lbl_1_data_168518)[12];
         self->unk1A10 = 0xc;
         self->unk38 = 7;
     }
@@ -801,9 +803,9 @@ extern "C" void Celebration_WaitFadeOut(Celebration *self) {
 /* Destroys the scene of the celebration. */
 u8 *Celebration_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
-        RecordedCamera_Destroy(arg0 + 0x1a30, -1);
+        RecordedCamera_Destroy(((Celebration *)arg0)->obj1A30, -1);
         if (arg0 != 0) {
-            ModelSet_Destroy(arg0 + 0x70, -1);
+            ModelSet_Destroy(((Celebration *)arg0)->obj70, -1);
             UpdateTask_Destroy(arg0, 0);
         }
         if (arg1 > 0) Memory_Delete(arg0);

@@ -6,6 +6,8 @@
 #include "engine/2d/pane.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "engine/file/file_data.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/match/game_state.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 /* worth of each form of the day, from the best to the worst */
@@ -258,24 +260,24 @@ void CpuSub_SetUpTeam(s32 arg0) {
     *(outer - 0x79B3) = arg0;
     *(u8 **)(outer - 0x78B0) = src;
     *(u8 **)(outer - 0x78AC) = other;
-    *(outer - 0x79B1) = src[0x801];
-    *(outer - 0x79B0) = src[0x802];
-    memcpy(outer - 0x79AF, src + 7, 0xF0);
-    *(u8 **)(outer - 0x78BC) = src + 0xF8;
-    *(u8 **)(outer - 0x78B8) = other + 7;
-    *(u8 **)(outer - 0x78B4) = other + 0xF8;
+    *(outer - 0x79B1) = ((MatchTeam *)src)->warmUps[0];
+    *(outer - 0x79B0) = ((MatchTeam *)src)->warmUps[1];
+    memcpy(outer - 0x79AF, (u8 *)&((MatchTeam *)src)->rows[0], 0xF0);
+    *(u8 **)(outer - 0x78BC) = (u8 *)&((MatchTeam *)src)->players[0];
+    *(u8 **)(outer - 0x78B8) = (u8 *)&((MatchTeam *)other)->rows[0];
+    *(u8 **)(outer - 0x78B4) = (u8 *)&((MatchTeam *)other)->players[0];
     if (src == lbl_1_bss_12060) {
-        *(u8 **)(outer - 0x78A8) = gGameState + 0x103;
-        *(u8 **)(outer - 0x78A4) = gGameState + 0x11A;
+        *(u8 **)(outer - 0x78A8) = (u8 *)&((GameState *)gGameState)->lineupGroups[0];
+        *(u8 **)(outer - 0x78A4) = (u8 *)&((GameState *)gGameState)->lineupGroups[1];
     } else {
-        *(u8 **)(outer - 0x78A8) = gGameState + 0x11A;
-        *(u8 **)(outer - 0x78A4) = gGameState + 0x103;
+        *(u8 **)(outer - 0x78A8) = (u8 *)&((GameState *)gGameState)->lineupGroups[1];
+        *(u8 **)(outer - 0x78A4) = (u8 *)&((GameState *)gGameState)->lineupGroups[0];
     }
 }
 
 #pragma auto_inline off
 void *CpuSub_GetTeam(void) {
-    return gAtBat->unk38750;
+    return ((AtBatState *)gAtBat)->sub.team;
 }
 #pragma auto_inline reset
 
@@ -287,15 +289,15 @@ u32 CpuSub_GetPlayerIndex(s32 arg0) {
 #pragma dont_inline on
 s32 CpuSub_FindIndexAtPosition(u32 arg0) {
     Unk2375Outer *outer = gAtBat;
-    Unk2375Inner *inner = outer->unk38758;
+    Unk2375Inner *inner = (Unk2375Inner *)((AtBatState *)outer)->sub.groups;
     u32 end;
     s32 ret = -1;
     u32 i = inner->unk0;
     Unk236EEntry *p;
     end = i + inner->unkD;
-    p = &outer->unk38651[i];
+    p = (Unk236EEntry *)&((AtBatState *)outer)->sub.rows[i];
     for (; i < end; p++, i++) {
-        if (p->unk2 == arg0) {
+        if (((LineupRow *)p)->position == arg0) {
             ret = i;
             break;
         }
@@ -307,20 +309,20 @@ s32 CpuSub_FindIndexAtPosition(u32 arg0) {
 
 #pragma dont_inline on
 u8 *CpuSub_GetEntry(s32 arg0) {
-    return (u8 *)&gAtBat->unk38651[arg0];
+    return (u8 *)&((AtBatState *)gAtBat)->sub.rows[arg0];
 }
 
 #pragma dont_inline reset
 #pragma auto_inline off
 u8 *CpuSub_GetEntryAtPosition(s32 arg0) {
     Unk2375Outer *outer = gAtBat;
-    Unk2375Inner *inner = outer->unk38758;
+    Unk2375Inner *inner = (Unk2375Inner *)((AtBatState *)outer)->sub.groups;
     u32 i = inner->unk0;
     u32 end = i + inner->unkD;
     Unk236EEntry *found;
     for (; i < end; i++) {
-        found = &outer->unk38651[i];
-        if (found->unk2 == (u32)arg0) {
+        found = (Unk236EEntry *)&((AtBatState *)outer)->sub.rows[i];
+        if (((LineupRow *)found)->position == (u32)arg0) {
             break;
         }
     }
@@ -330,13 +332,13 @@ u8 *CpuSub_GetEntryAtPosition(s32 arg0) {
 /* CpuSub_GetEntryAtPosition, for the functions that have it inlined. */
 static inline Unk236EEntry *findEntry(s32 position) {
     Unk2375Outer *outer = gAtBat;
-    Unk2375Inner *inner = outer->unk38758;
+    Unk2375Inner *inner = *(Unk2375Inner **)&((AtBatState *)outer)->sub.groups;
     u32 i = inner->unk0;
     u32 end = i + inner->unkD;
     Unk236EEntry *found;
     for (; i < end; i++) {
-        found = &outer->unk38651[i];
-        if (found->unk2 == (u32)position) {
+        found = (Unk236EEntry *)&((AtBatState *)outer)->sub.rows[i];
+        if (((LineupRow *)found)->position == (u32)position) {
             break;
         }
     }
@@ -347,28 +349,28 @@ static inline Unk236EEntry *findEntry(s32 position) {
 #pragma auto_inline off
 void *CpuSub_GetPlayerAtPosition(int arg0) {
     Unk236EEntry *found = findEntry(arg0);
-    return gAtBat->unk38744 + found->unk1 * 0x2C;
+    return (u8 *)&((MatchPlayer *)((AtBatState *)gAtBat)->sub.players)[found->unk1];
 }
 #pragma auto_inline reset
 #pragma dont_inline reset
 void *CpuSub_GetPlayer(s32 arg0) {
-    return gAtBat->unk38744 + arg0 * 0x2C;
+    return (u8 *)&((MatchPlayer *)((AtBatState *)gAtBat)->sub.players)[arg0];
 }
 
 void *CpuSub_GetEntryPlayer(Unk236EEntry *arg0) {
-    return gAtBat->unk38744 + arg0->unk1 * 0x2C;
+    return (u8 *)&((MatchPlayer *)((AtBatState *)gAtBat)->sub.players)[((LineupRow *)arg0)->player];
 }
 
 #pragma dont_inline reset
 /* CpuSub_GetEntryAtPosition for the other team. */
 static inline Unk236EEntry *findOtherTeamEntry(s32 position) {
     Unk2375Outer *outer = gAtBat;
-    Unk2375Inner *inner = outer->unk3875C;
+    Unk2375Inner *inner = (Unk2375Inner *)((AtBatState *)outer)->sub.otherGroups;
     u32 i = inner->unk0;
     u32 end = i + inner->unkD;
     Unk236EEntry *found;
     for (; i < end; i++) {
-        found = &outer->unk38748[i];
+        found = (Unk236EEntry *)&((LineupRow *)((AtBatState *)outer)->sub.otherRows)[i];
         if (found->unk2 == (u32)position) {
             break;
         }
@@ -380,13 +382,13 @@ static inline Unk236EEntry *findOtherTeamEntry(s32 position) {
 s32 CpuSub_FindBatterIndex(void) {
     s32 ret = -1;
     Unk2375Outer *outer = gAtBat;
-    Unk2375Inner *inner = outer->unk38758;
+    Unk2375Inner *inner = (Unk2375Inner *)((AtBatState *)outer)->sub.groups;
     u32 target = ((MatchState *)gMatch)->batter.player;
     u32 i = inner->unk0;
     u32 end = i + inner->unkD;
-    Unk236EEntry *p = &outer->unk38651[i];
+    Unk236EEntry *p = (Unk236EEntry *)&((AtBatState *)outer)->sub.rows[i];
     for (; i < end; p++, i++) {
-        if (target == p->unk1) {
+        if (target == ((LineupRow *)p)->player) {
             ret = i;
             break;
         }
@@ -403,13 +405,13 @@ static inline s32 fn_1_237088_find(void) {
     u32 target;
     s32 ret = -1;
     outer = gAtBat;
-    inner = outer->unk38758;
+    inner = (Unk2375Inner *)((AtBatState *)outer)->sub.groups;
     target = ((MatchState *)gMatch)->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
-    p = &outer->unk38651[i];
+    p = (Unk236EEntry *)&((AtBatState *)outer)->sub.rows[i];
     for (; i < end; p++, i++) {
-        if (target == p->unk1) {
+        if (target == ((LineupRow *)p)->player) {
             ret = i;
             break;
         }
@@ -427,11 +429,11 @@ static inline s32 findOtherTeamIndex(void) {
     u32 target;
     s32 ret = -1;
     outer = gAtBat;
-    inner = outer->unk3875C;
+    inner = (Unk2375Inner *)((AtBatState *)outer)->sub.otherGroups;
     target = ((MatchState *)gMatch)->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
-    p = &outer->unk38748[i];
+    p = (Unk236EEntry *)&((LineupRow *)((AtBatState *)outer)->sub.otherRows)[i];
     for (; i < end; p++, i++) {
         if (target == p->unk1) {
             ret = i;
@@ -457,21 +459,21 @@ void *CpuSub_GetBatter(void) {
     u32 i;
     {
         Unk2375Outer *outer = gAtBat;
-        inner = outer->unk38758;
+        inner = (Unk2375Inner *)((AtBatState *)outer)->sub.groups;
         target = ((MatchState *)gMatch)->batter.player;
         i = inner->unk0;
         end = i + inner->unkD;
         {
-            Unk236EEntry *p = &outer->unk38651[i];
+            Unk236EEntry *p = (Unk236EEntry *)&((AtBatState *)outer)->sub.rows[i];
             for (; i < end; p++, i++) {
-                if (target == p->unk1) {
+                if (target == ((LineupRow *)p)->player) {
                     ret = i;
                     break;
                 }
             }
         }
     }
-    return gAtBat->unk38744 + gAtBat->unk38651[ret].unk1 * 0x2C;
+    return (u8 *)&((MatchPlayer *)((AtBatState *)gAtBat)->sub.players)[gAtBat->unk38651[ret].unk1];
 }
 
 #pragma dont_inline on
@@ -486,13 +488,13 @@ s32 CpuSub_FindRunnerIndex(s32 arg0) {
     u32 i;
     s32 ret = -1;
     outer = gAtBat;
-    inner = outer->unk38758;
+    inner = (Unk2375Inner *)((AtBatState *)outer)->sub.groups;
     base = outer->unk38651;
     target = gMatch[0x19F38 + slot * 0x18];
     i = inner->unk0;
     end = i + inner->unkD;
     if (target < 0x28) {
-        Unk236EEntry *p = &base[i];
+        Unk236EEntry *p = (Unk236EEntry *)&((LineupRow *)base)[i];
         for (; i < end; p++, i++) {
             if (target == p->unk1) {
                 ret = i;
@@ -505,13 +507,13 @@ s32 CpuSub_FindRunnerIndex(s32 arg0) {
 
 Unk236EEntry *CpuSub_GetRunnerEntry(s32 arg0) {
     s32 idx = CpuSub_FindRunnerIndex(arg0);
-    return &gAtBat->unk38651[idx];
+    return (Unk236EEntry *)&((AtBatState *)gAtBat)->sub.rows[idx];
 }
 
 #pragma function_align reset
 void *CpuSub_GetRunner(s32 arg0) {
     s32 idx = CpuSub_FindRunnerIndex(arg0);
-    return gAtBat->unk38744 + gAtBat->unk38651[idx].unk1 * 0x2C;
+    return (u8 *)&((MatchPlayer *)((AtBatState *)gAtBat)->sub.players)[gAtBat->unk38651[idx].unk1];
 }
 
 #pragma function_align 4
@@ -526,13 +528,13 @@ void CpuSub_SetWarmingPitcher(s32 arg0, u32 arg1) {
 void CpuSub_ReplacePlayer(s32 arg0, s32 arg1, s32 arg2) {
     Unk236EEntry *arr = gAtBat->unk38651;
     u8 tmp;
-    arr[arg0].unk0 |= 1;
-    tmp = arr[arg0].unk0;
-    arr[arg0].unk0 = arr[arg1].unk0;
-    arr[arg1].unk0 = tmp;
-    tmp = arr[arg0].unk1;
-    arr[arg0].unk1 = arr[arg1].unk1;
-    arr[arg1].unk1 = tmp;
+    ((LineupRow *)arr)[arg0].flags |= 1;
+    tmp = ((LineupRow *)arr)[arg0].flags;
+    ((LineupRow *)arr)[arg0].flags = ((LineupRow *)arr)[arg1].flags;
+    ((LineupRow *)arr)[arg1].flags = tmp;
+    tmp = ((LineupRow *)arr)[arg0].player;
+    ((LineupRow *)arr)[arg0].player = ((LineupRow *)arr)[arg1].player;
+    ((LineupRow *)arr)[arg1].player = tmp;
 }
 
 #pragma dont_inline reset
@@ -548,27 +550,27 @@ void CpuSub_SwapPositions(s32 arg0, s32 arg1) {
 #pragma auto_inline off
 void *CpuSub_GetOpponentAtPosition(u32 arg0) {
     Unk236EEntry *found = findOtherTeamEntry(arg0);
-    return gAtBat->unk3874C + found->unk1 * 0x2C;
+    return (u8 *)&((MatchPlayer *)((AtBatState *)gAtBat)->sub.otherPlayers)[found->unk1];
 }
 #pragma dont_inline off
 #pragma auto_inline off
 #pragma function_align 4
 void *CpuSub_GetOpposingBatter(void) {
     s32 idx = findOtherTeamIndex();
-    return gAtBat->unk3874C + gAtBat->unk38748[idx].unk1 * 0x2C;
+    return (u8 *)&((MatchPlayer *)((AtBatState *)gAtBat)->sub.otherPlayers)[((LineupRow *)((AtBatState *)gAtBat)->sub.otherRows)[idx].player];
 }
 #pragma auto_inline reset
 #pragma dont_inline on
 s32 CpuSub_CountFieldersLeft(void) {
     Unk2375Outer *outer = gAtBat;
-    Unk2375Inner *inner = outer->unk38758;
+    Unk2375Inner *inner = (Unk2375Inner *)((AtBatState *)outer)->sub.groups;
     s32 count = 0;
     u32 i = inner->unk2;
     Unk236EEntry *p;
     u32 end = i + inner->unkE;
-    p = &outer->unk38651[i];
+    p = (Unk236EEntry *)&((AtBatState *)outer)->sub.rows[i];
     for (; i < end; p++, i++) {
-        if ((p->unk0 & 1) == 0 && (*(u8 **)(outer->unk38744 + p->unk1 * 0x2C + 0xC))[0x62] != 1) {
+        if ((((LineupRow *)p)->flags & 1) == 0 && ((MatchPlayer *)((AtBatState *)outer)->sub.players)[((LineupRow *)p)->player].player->mainPosition != 1) {
             count++;
         }
     }
@@ -578,14 +580,14 @@ s32 CpuSub_CountFieldersLeft(void) {
 #pragma function_align 4
 s32 CpuSub_CountPitchersLeft(void) {
     Unk2375Outer *outer = gAtBat;
-    Unk2375Inner *inner = outer->unk38758;
+    Unk2375Inner *inner = (Unk2375Inner *)((AtBatState *)outer)->sub.groups;
     s32 count = 0;
     u32 i = inner->unk4;
     Unk236EEntry *p;
     u32 end = i + inner->unk10;
-    p = &outer->unk38651[i];
+    p = (Unk236EEntry *)&((AtBatState *)outer)->sub.rows[i];
     for (; i < end; p++, i++) {
-        if ((p->unk0 & 1) == 0 && (*(u8 **)(outer->unk38744 + p->unk1 * 0x2C + 0xC))[0x62] == 1) {
+        if ((((LineupRow *)p)->flags & 1) == 0 && ((MatchPlayer *)((AtBatState *)outer)->sub.players)[((LineupRow *)p)->player].player->mainPosition == 1) {
             count++;
         }
     }
@@ -593,33 +595,33 @@ s32 CpuSub_CountPitchersLeft(void) {
 }
 #pragma function_align reset
 u32 CpuSub_GetStarterCount(void) {
-    return gAtBat->unk38758->unkD;
+    return ((Unk2375Inner *)((AtBatState *)gAtBat)->sub.groups)->unkD;
 }
 
-u32 CpuSub_GetStarterStart(void) { return gAtBat->unk38758->unk0; }
+u32 CpuSub_GetStarterStart(void) { return ((Unk2375Inner *)((AtBatState *)gAtBat)->sub.groups)->unk0; }
 
 #pragma dont_inline reset
 
-u32 CpuSub_GetBenchCount(void) { return gAtBat->unk38758->unkE; }
+u32 CpuSub_GetBenchCount(void) { return ((Unk2375Inner *)((AtBatState *)gAtBat)->sub.groups)->unkE; }
 
-u32 CpuSub_GetBenchStart(void) { return gAtBat->unk38758->unk2; }
+u32 CpuSub_GetBenchStart(void) { return ((Unk2375Inner *)((AtBatState *)gAtBat)->sub.groups)->unk2; }
 
-u32 CpuSub_GetBullpenCount(void) { return gAtBat->unk38758->unk10; }
+u32 CpuSub_GetBullpenCount(void) { return ((Unk2375Inner *)((AtBatState *)gAtBat)->sub.groups)->unk10; }
 
 u32 CpuSub_GetBullpenStart(void) {
-    return gAtBat->unk38758->unk4;
+    return ((Unk2375Inner *)((AtBatState *)gAtBat)->sub.groups)->unk4;
 }
 
 s32 CpuSub_GetReserveCount(void) {
-    Unk2375Inner *inner = gAtBat->unk38758;
+    Unk2375Inner *inner = (Unk2375Inner *)((AtBatState *)gAtBat)->sub.groups;
     return inner->unkE + inner->unk10;
 }
 
-u32 CpuSub_GetReserveStart(void) { return gAtBat->unk38758->unk2; }
+u32 CpuSub_GetReserveStart(void) { return ((Unk2375Inner *)((AtBatState *)gAtBat)->sub.groups)->unk2; }
 
 s32 CpuSub_CountWarmingPitchers(void) {
     Unk2375Outer *outer = gAtBat;
-    return (outer->unk3864F[0] != 0xFF) + (outer->unk3864F[1] != 0xFF);
+    return (((AtBatState *)outer)->sub.warmUps[0] != 0xFF) + (((AtBatState *)outer)->sub.warmUps[1] != 0xFF);
 }
 
 #pragma push
@@ -707,11 +709,11 @@ void CpuSub_PickWarmUps(void) {
         s32 stat04;
         const ReliefRule *rule;
 
-        stat0B = (*(u8 **)(info + 0x18))[0xB];
+        stat0B = ((PitchingLine *)(u8 *)((MatchPlayer *)info)->pitching)->runs;
         stat1F = ((MatchState *)gMatch)->unk1F;
-        stat04 = *(u16 *)(*(u8 **)(info + 0x18) + 4);
+        stat04 = ((PitchingLine *)(u8 *)((MatchPlayer *)info)->pitching)->pitches;
         for (rule = sReliefRules[level]; rule->positions != 0; rule++) {
-            if ((rule->positions & (1 << team[0x887])) == 0) {
+            if ((rule->positions & (1 << ((MatchTeam *)team)->unk887)) == 0) {
                 continue;
             }
             if (rule->score != 0 && rule->score != score) {
@@ -760,18 +762,18 @@ extern s32 CpuSub_RateWarmUp(void *, u32, s32);
 static inline s32 pitcherRating(u8 *info, u32 job) {
     extern const f32 lbl_1_rodata_1F568;
     extern const f32 lbl_1_rodata_1F56C;
-    u8 *player = *(u8 **)(info + 0xC);
-    u32 type = (u8)Traits_GetPitcherRole(player + 0x7C);
-    s32 ability = (player[0x90] - 80) * 5 + lbl_1_rodata_1F568 * (s32)player[0x91];
+    u8 *player = (u8 *)((MatchPlayer *)info)->player;
+    u32 type = (u8)Traits_GetPitcherRole((u8 *)((Player *)player)->traits);
+    s32 ability = (((Player *)player)->pitchSpeed - 80) * 5 + lbl_1_rodata_1F568 * (s32)((Player *)player)->control;
     s32 rating;
 
-    ability = ability + lbl_1_rodata_1F56C * (s32)player[0x92];
+    ability = ability + lbl_1_rodata_1F56C * (s32)((Player *)player)->stamina;
     rating = lbl_1_rodata_1EFA0[type][job] * 40;
-    rating += lbl_1_rodata_1EF90[info[3]] * 20;
+    rating += lbl_1_rodata_1EF90[((MatchPlayer *)info)->form] * 20;
     rating += ability * 2000 / 1215;
     switch (job) {
     case 7:
-        if (player[0x6E] > 3) {
+        if (((Player *)player)->closerAptitude > 3) {
             rating += 100;
         }
         break;
@@ -780,7 +782,7 @@ static inline s32 pitcherRating(u8 *info, u32 job) {
     case 4:
     case 5:
     case 6:
-        if (player[0x6D] > 3) {
+        if (((Player *)player)->relieverAptitude > 3) {
             rating += 100;
         }
         break;
@@ -810,10 +812,10 @@ s32 CpuSub_PickWarmUp(u32 arg0, s32 arg1) {
     end = i + CpuSub_GetBullpenCount();
     for (; i < end; i++) {
         entry = CpuSub_GetEntry(i);
-        if (!(*entry & 1)) {
+        if (!(((LineupRow *)entry)->flags & 1)) {
             u8 *info = CpuSub_GetEntryPlayer((Unk236EEntry *)entry);
-            if ((*(u8 **)(info + 0xC))[0x62] == 1) {
-                s32 rating = CpuSub_RateWarmUp(info, arg0, first == entry[1] || second == entry[1]);
+            if (((Player *)(u8 *)((MatchPlayer *)info)->player)->mainPosition == 1) {
+                s32 rating = CpuSub_RateWarmUp(info, arg0, first == ((LineupRow *)entry)->player || second == ((LineupRow *)entry)->player);
                 if (bestRating < rating) {
                     best = i;
                     bestRating = rating;
@@ -851,15 +853,15 @@ const f32 lbl_1_rodata_1F56C = 1.2f;
 
 #pragma pool_data off
 s32 CpuSub_RateWarmUp(void *info, u32 job, s32 arg2) {
-    u8 *stats = *(u8 **)((u8 *)info + 0x10);
+    u8 *stats = (u8 *)((MatchPlayer *)info)->condition;
     s32 rating = pitcherRating((u8 *)info, job);
 
-    if ((*(u8 **)((u8 *)info + 0xC))[0x62] == 1) {
+    if (((Player *)(u8 *)((MatchPlayer *)info)->player)->mainPosition == 1) {
         rating += 1000;
     }
     if (arg2 != 0) {
         rating += 500;
-    } else if (*(u16 *)(stats + 2) < 800) {
+    } else if ((u16)((MatchCondition *)stats)->unk2 < 800) {
         rating += 500;
     }
     return rating;
@@ -888,16 +890,16 @@ static inline s32 hasFieldersLeft(void) {
 
 /* Somebody who isn't a pitcher is on the mound, and the pitcher may be changed. */
 static inline s32 needsRealPitcher(void) {
-    if (((u8 *)CpuSub_GetTeam())[0x885] != 0) {
+    if (((MatchTeam *)CpuSub_GetTeam())->newPitcher != 0) {
         return 0;
     }
-    return (*(u8 **)((u8 *)CpuSub_GetPlayerAtPosition(1) + 0xC))[0x62] != 1;
+    return ((Player *)(u8 *)((MatchPlayer *)CpuSub_GetPlayerAtPosition(1))->player)->mainPosition != 1;
 }
 
 /* CpuSub_HasPitchersLeft. */
 s32 CpuSub_CountPitchersLeft(void);
 static inline s32 hasPitchersLeft(void) {
-    if (((u8 *)CpuSub_GetTeam())[0x885] != 0) {
+    if (((MatchTeam *)CpuSub_GetTeam())->newPitcher != 0) {
         return 0;
     }
     return CpuSub_CountPitchersLeft() != 0;
@@ -932,19 +934,19 @@ int CpuSub_IsHalfInningStart(void) {
 int CpuSub_AcceptAlways_237C38(void) { return 1; }
 
 int CpuSub_IsFielderPitching_237C40(void) {
-    return (*(u8 **)((u8 *)CpuSub_GetPlayerAtPosition(1) + 0xC))[0x62] != 1;
+    return ((Player *)(u8 *)((MatchPlayer *)CpuSub_GetPlayerAtPosition(1))->player)->mainPosition != 1;
 }
 
 int CpuSub_IsPitcherTiring(void) {
-    return **(s16 **)((u8 *)CpuSub_GetPlayerAtPosition(1) + 0x10) <= 100;
+    return ((MatchCondition *)(s16 *)((MatchPlayer *)CpuSub_GetPlayerAtPosition(1))->condition)->stamina <= 100;
 }
 
 int CpuSub_IsPitcherNearlyTired(void) {
-    return **(s16 **)((u8 *)CpuSub_GetPlayerAtPosition(1) + 0x10) <= 50;
+    return ((MatchCondition *)(s16 *)((MatchPlayer *)CpuSub_GetPlayerAtPosition(1))->condition)->stamina <= 50;
 }
 
 s32 fn_1_237CFC(void) {
-    return (*(u8 **)((u8 *)CpuSub_GetPlayerAtPosition(1) + 0x10))[6] >= 0x18;
+    return ((MatchCondition *)(u8 *)((MatchPlayer *)CpuSub_GetPlayerAtPosition(1))->condition)->pressure >= 0x18;
 }
 
 #pragma push

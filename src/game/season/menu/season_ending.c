@@ -1,5 +1,9 @@
 /* SeasonEnding, SeasonEndingPostseasonHolder and SeasonEndingAwardsHolder. Code from 0x648348 to 0x649DB4 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/season_ending_awards_panel_data.h"
+#include "game/season/ui/season_ending_division_panel_data.h"
+#include "game/season/menu/season_ending_postseason_panel_data.h"
+#include "game/season/menu/season_ending_leaders_panel_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -578,19 +582,19 @@ extern "C" void SeasonEnding_SetStep(void *, int);
 #pragma cplusplus reset
 
 s32 SeasonEndingDivisionPanel_GetHeight(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xDC);
+    return ((SeasonEndingDivisionPanel *)arg0)->unkDC;
 }
 
 s32 SeasonEndingLeadersPanel_GetHeight(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xDC);
+    return ((SeasonEndingLeadersPanel *)arg0)->unkDC;
 }
 
 s32 SeasonEndingAwardsPanel_GetHeight(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xDC);
+    return ((s32)((SeasonEndingAwardsPanel *)arg0)->unkDC);
 }
 
 s32 SeasonEndingPostseasonPanel_GetHeight(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xDC);
+    return ((SeasonEndingPostseasonPanel *)arg0)->unkDC;
 }
 
 #pragma cplusplus on

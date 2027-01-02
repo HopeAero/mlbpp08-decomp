@@ -36,7 +36,8 @@
 
 /* Season Mode Task: 0x40 bytes. */
 typedef struct SeasonModeTask {
-    u8 pad0[0x38];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x34];
     /* 38 */ s32 unk38;
     /* 003C */ void *unk3C;
 } SeasonModeTask;
@@ -401,7 +402,7 @@ void* SeasonModeTask_Get(void) { return gSeasonModeTask[0]; }
 extern void *lbl_1_data_15F430[];
 void *SeasonModeTask_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_15F430);
+    ((SeasonModeTask *)arg0)->vtable = ((u8 *)lbl_1_data_15F430);
     *(s32 *)((u8 *)&((SeasonModeTask *)arg0)->unk3C) = 0;
     return arg0;
 }
@@ -502,7 +503,7 @@ void SeasonModeTask_CloseArrangeExport(void *arg0) {
 }
 #pragma optimize_for_size reset
 s32 SeasonModeTask_GetArrangeExport(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x3C);
+    return ((s32)((SeasonModeTask *)arg0)->unk3C);
 }
 
 void *SeasonModeTask_GetSceneQueue(void) {

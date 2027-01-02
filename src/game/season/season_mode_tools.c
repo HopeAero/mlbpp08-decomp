@@ -1,5 +1,6 @@
 /* SeasonModeTools, SeasonHelpRow and ExpansionTeams. Code from 0x690194 to 0x690F64 of ovl_main. */
 #include "common.h"
+#include "game/season/season_stats_keeper_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -238,7 +239,9 @@ extern "C" void SeasonHelpRow_AnimateMark(u8 *);
 #pragma cplusplus on
 
 typedef struct SeasonHelpRow {
-    /* 0000 */ u8 pad0[0x100];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xE4];
+    /* 00E8 */ u8 objE8[0x18];
     /* 0100 */ void *unk100;
     /* 0104 */ VObj6905E4 *unk104;
     /* 0108 */ VObj6905E4 *unk108;
@@ -248,7 +251,7 @@ typedef struct SeasonHelpRow {
 extern "C" void *SeasonHelpRow_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         VObj6905E4 *a = ((SeasonHelpRow *)arg0)->unk108;
-        *(void **)arg0 = ((u32 *)lbl_1_data_15EF38);
+        ((SeasonHelpRow *)arg0)->vtable = ((u32 *)lbl_1_data_15EF38);
         if (a != 0) {
             if (a != 0) {
                 a->vf08(1);
@@ -281,12 +284,12 @@ extern "C" void *SeasonHelpRow_New(void *arg0) {
     u8 *obj = (u8 *)Memory_New(0x120);
     if (obj != 0) {
         Pane_Create(obj);
-        *(void **)obj = ((u32 *)lbl_1_data_15EF38);
-        *(s32 *)(obj + 0x100) = 0;
-        *(s32 *)(obj + 0x104) = 0;
-        *(s32 *)(obj + 0x108) = 0;
-        *(f32 *)(obj + 0x10C) = 1.0f;
-        *(f32 *)(obj + 0x110) = 0.01f;
+        ((SeasonHelpRow *)obj)->vtable = ((u32 *)lbl_1_data_15EF38);
+        *(s32 *)&((SeasonHelpRow *)obj)->unk100 = 0;
+        *(s32 *)&((SeasonHelpRow *)obj)->unk104 = 0;
+        *(s32 *)&((SeasonHelpRow *)obj)->unk108 = 0;
+        ((SeasonHelpRow *)obj)->unk10C = 1.0f;
+        ((SeasonHelpRow *)obj)->unk110 = 0.01f;
     }
     if (obj != 0) {
         Screen_AttachNode(obj, arg0);
@@ -365,7 +368,7 @@ extern "C" void SeasonHelpRow_ResetMark(S69051C *arg0) {
 #pragma cplusplus reset
 void SeasonHelpRow_SetBackground(void *arg0, int arg1, int arg2) {
     Picture_Load(((SeasonHelpRow *)arg0)->unk100, FILE_season_help, (s32)lbl_1_data_15EF10[arg1]);
-    Picture_SetPalettes(((SeasonHelpRow *)arg0)->unk100, (char *)arg0 + arg2 * 8 + 0xE8);
+    Picture_SetPalettes(((SeasonHelpRow *)arg0)->unk100, ((SeasonHelpRow *)arg0)->objE8 + arg2 * 8);
 }
 
 #pragma cplusplus on
@@ -393,9 +396,14 @@ O6905F8 *ExpansionTeams_Create(O6905F8 *arg0) {
     return arg0;
 }
 
+typedef struct ExpansionTeams {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ u8 obj8[0x42];
+    /* 004A */ u8 obj4A[0x4];
+} ExpansionTeams;
 void *ExpansionTeams_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 8, fn_1_2CF18, 0x2448, 2);
+        __destroy_arr(((ExpansionTeams *)arg0)->obj8, fn_1_2CF18, 0x2448, 2);
         ClubSetup_Destroy((s32)arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -433,7 +441,7 @@ extern "C" void ExpansionTeams_Free(void) {
 
 s32 Season_GetArrangeRecord(void *);
 void ExpansionTeams_Init(void *arg0) {
-    u8 *p = (u8 *)arg0 + 0x4A;
+    u8 *p = ((ExpansionTeams *)arg0)->obj4A;
     s32 i;
     for (i = 0; i < 2; i++) {
         Arrange_CopyRecord(p, (void *)Season_GetArrangeRecord((void *)(i + 0x1E)));
@@ -443,11 +451,11 @@ void ExpansionTeams_Init(void *arg0) {
 
 u8 *ExpansionTeams_GetTeam(u8 *arg0, u8 *arg1_) {
     s32 arg1 = (s32)arg1_;
-    return arg0 + (arg1 - 0x1e) * 0x2448 + 8;
+    return ((ExpansionTeams *)arg0)->obj8 + (arg1 - 0x1e) * 0x2448;
 }
 
 void ExpansionTeams_StorePlace(u8 *arg0, s32 arg1) {
-    Season_SetArrangeRecord((void *)arg1, (s32)(arg0 + (arg1 - 0x1e) * 0x2448 + 0x4a));
+    Season_SetArrangeRecord((void *)arg1, (s32)(((ExpansionTeams *)arg0)->obj4A + (arg1 - 0x1e) * 0x2448));
     Season_SetCampSite(arg1, SpringCamp_GetSite_631194(arg1));
 }
 
@@ -573,10 +581,13 @@ extern "C" void* SeasonModeTools_NewDayWork(void) {
 }
 #pragma cplusplus reset
 
+typedef struct SeasonDayWork {
+    /* 0000 */ void *vtable;
+} SeasonDayWork;
 extern u8 lbl_1_data_156A88[72];
 void* SeasonDayWork_Create(register void* arg0) {
     DayWork_Create(arg0);
-    M2C_FIELD(arg0, void**, 0) = lbl_1_data_156A88;
+    ((SeasonDayWork *)arg0)->vtable = lbl_1_data_156A88;
     return arg0;
 }
 
@@ -588,10 +599,13 @@ void* SeasonModeTools_NewGameRecorder(void) {
     return p;
 }
 
+typedef struct SeasonGameRecorder {
+    /* 0000 */ void *vtable;
+} SeasonGameRecorder;
 extern u8 lbl_1_data_15FE78[16];
 void* SeasonGameRecorder_Create(register void* arg0) {
     fn_1_492F14(arg0);
-    M2C_FIELD(arg0, void**, 0) = lbl_1_data_15FE78;
+    ((SeasonGameRecorder *)arg0)->vtable = lbl_1_data_15FE78;
     return arg0;
 }
 
@@ -640,7 +654,7 @@ extern u8 lbl_1_data_162A40[48];
 void* SeasonStatsKeeper_Create(void* arg0) {
     void* result = arg0;
     fn_1_49306C(result);
-    M2C_FIELD(result, void**, 0) = &lbl_1_data_162A40;
+    ((SeasonStatsKeeper *)result)->vtable = &lbl_1_data_162A40;
     return result;
 }
 

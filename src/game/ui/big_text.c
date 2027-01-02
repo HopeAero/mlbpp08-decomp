@@ -1,5 +1,9 @@
 /* BigText, Glyph and Label. Code from 0x1B4488 to 0x1B6D20 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/big_text_data.h"
+#include "game/ui/label_data.h"
+#include "game/ui/screen_shade_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
@@ -14,37 +18,6 @@
 #include "engine/model/skin_model.h"
 #include "game/screen.h"
 
-/* Big Text: 0x1D0 bytes. */
-typedef struct BigText {
-    u8 pad0[0x178];
-    /* 178 */ u32 unk178;
-    /* 17C */ u32 unk17C;
-    /* 0180 */ s32 unk180;
-    /* 0184 */ s32 unk184;
-    /* 0188 */ s32 unk188;
-    /* 018C */ s32 unk18C;
-    /* 190 */ u8 unk190;
-    /* 0191 */ u8 pad191[0x3];
-    /* 0194 */ s32 unk194;
-    /* 0198 */ s32 unk198;
-    /* 019C */ void *unk19C;
-    /* 01A0 */ void *unk1A0;
-    /* 01A4 */ s32 unk1A4;
-    /* 01A8 */ u8 unk1A8;
-    /* 01A9 */ u8 pad1A9[0x1];
-    /* 01AA */ s16 unk1AA;
-    /* 01AC */ s16 unk1AC;
-    /* 01AE */ s16 unk1AE;
-    /* 01B0 */ s16 unk1B0;
-    /* 01B2 */ s16 unk1B2;
-    /* 01B4 */ s32 unk1B4;
-    /* 01B8 */ s32 unk1B8;
-    /* 1BC */ void *unk1BC;
-    /* 01C0 */ u8 unk1C0;
-    /* 01C1 */ u8 pad1C1[0x3];
-    /* 1C4 */ void *unk1C4;
-    u8 pad1C8[0x8];
-} BigText;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -117,20 +90,20 @@ void ScreenShade_Fade(f32 *o, s32 a, f32 x, f32 y) {
     s32 i;
     f64 w = x;
     f32 x3, x2, x1, x0;
-    x0 = o[0x100 / 4]; x1 = o[0x104 / 4]; x2 = o[0x108 / 4]; x3 = o[0x10c / 4];
+    x0 = ((ScreenShade *)o)->unk0[0x100 / 4]; x1 = ((ScreenShade *)o)->unk0[0x104 / 4]; x2 = ((ScreenShade *)o)->unk0[0x108 / 4]; x3 = ((ScreenShade *)o)->unk0[0x10c / 4];
     t[0] = x0; t[1] = x1; t[2] = x2; t[3] = x3;
-    o[0x120 / 4] = x0; o[0x124 / 4] = x1; o[0x128 / 4] = x2;
-    o[0x110 / 4] = x0; o[0x114 / 4] = x1; o[0x118 / 4] = x2;
-    o[0x11c / 4] = x;
-    o[0x12c / 4] = y;
-    *(s32 *)&o[0x134 / 4] = a;
-    *(s32 *)&o[0x130 / 4] = 0;
-    o[0x100 / 4] = x0; o[0x104 / 4] = x1; o[0x108 / 4] = x2;
-    o[0x10c / 4] = w;
+    ((ScreenShade *)o)->unk0[0x120 / 4] = x0; ((ScreenShade *)o)->unk0[0x124 / 4] = x1; ((ScreenShade *)o)->unk0[0x128 / 4] = x2;
+    ((ScreenShade *)o)->unk0[0x110 / 4] = x0; ((ScreenShade *)o)->unk0[0x114 / 4] = x1; ((ScreenShade *)o)->unk0[0x118 / 4] = x2;
+    ((ScreenShade *)o)->unk0[0x11c / 4] = x;
+    ((ScreenShade *)o)->unk0[0x12c / 4] = y;
+    *(s32 *)&((ScreenShade *)o)->unk0[0x134 / 4] = a;
+    *(s32 *)&((ScreenShade *)o)->unk0[0x130 / 4] = 0;
+    ((ScreenShade *)o)->unk0[0x100 / 4] = x0; ((ScreenShade *)o)->unk0[0x104 / 4] = x1; ((ScreenShade *)o)->unk0[0x108 / 4] = x2;
+    ((ScreenShade *)o)->unk0[0x10c / 4] = w;
     for (i = 0; i < 4; i++) {
-        Quad_SetCornerColor(o, i, &o[0x100 / 4]);
+        Quad_SetCornerColor(o, i, &((ScreenShade *)o)->unk0[0x100 / 4]);
     }
-    *(u8 *)&o[0x138 / 4] = 1;
+    *(u8 *)&((ScreenShade *)o)->unk0[0x138 / 4] = 1;
 }
 
 extern void *BigText_Create(void *, s32);
@@ -158,9 +131,9 @@ extern "C" void *BigText_Add(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     if (p != 0) {
         if (arg3 != 1) {
-            M2C_FIELD(p, s32 *, 0x17C) = 1;
+            ((BigText *)p)->unk17C = 1;
         } else {
-            M2C_FIELD(p, s32 *, 0x17C) = 2;
+            ((BigText *)p)->unk17C = 2;
         }
         if (((V1B4550 *)p)->vf44(arg1, arg2) == 0) {
             if (p != 0) {
@@ -187,7 +160,7 @@ void *BigText_Create(void *arg0, s32 arg1) {
     ((BigText *)arg0)->unk1A0 = (arg1 == 1) ? 0 : lbl_1_data_44D14;
     ((BigText *)arg0)->unk1A4 = 3;
     ((BigText *)arg0)->unk1A8 = 0;
-    ((BigText *)arg0)->unk1AA = 0x1A;
+    ((BigText *)arg0)->letterWidth = 0x1A;
     ((BigText *)arg0)->unk1AC = 0x20;
     ((BigText *)arg0)->unk1AE = 0;
     ((BigText *)arg0)->unk1B0 = 0;
@@ -201,7 +174,7 @@ void *BigText_Create(void *arg0, s32 arg1) {
     ((BigText *)arg0)->unk184 = 0;
     ((BigText *)arg0)->unk188 = 0;
     ((BigText *)arg0)->unk18C = 0;
-    ((BigText *)arg0)->unk190 = 0;
+    *(u8 *)((u8 *)((BigText *)arg0) + 0x190) = 0;
     ((BigText *)arg0)->unk1C0 = 0;
     *(s32 *)((u8 *)&((BigText *)arg0)->unk1C4) = 0;
     ((BigText *)arg0)->unk1BC = Memory_NewArray(0x200);
@@ -233,16 +206,16 @@ void *BigText_Destroy(void *arg0, s32 arg1) {
         for (i = 0, off = 0; i < 2; i++, off += 8) {
             void **pp;
             u8 *q = self + off;
-            pp = (void **)(q + 0x180);
-            if (*(void **)(q + 0x180) != 0) {
-                if (*(void **)(q + 0x180) != 0) {
-                    DeferredFree_Add(*(void **)(q + 0x180));
+            pp = (void **)(q + OFFSET_OF(BigText, unk180));
+            if (*(void **)(q + OFFSET_OF(BigText, unk180)) != 0) {
+                if (*(void **)(q + OFFSET_OF(BigText, unk180)) != 0) {
+                    DeferredFree_Add(*(void **)(q + OFFSET_OF(BigText, unk180)));
                     q = self + off;
-                    *(void **)(q + 0x180) = 0;
-                    pp = (void **)(q + 0x180);
+                    *(void **)(q + OFFSET_OF(BigText, unk180)) = 0;
+                    pp = (void **)(q + OFFSET_OF(BigText, unk180));
                 }
                 *pp = 0;
-                *(void **)(q + 0x184) = 0;
+                *(void **)(q + OFFSET_OF(BigText, unk184)) = 0;
             }
         }
         TextBase_Destroy(arg0, 0);
@@ -379,12 +352,12 @@ extern "C" s32 BigText_Allocate(void *arg0, s32 n, s16 kind) {
 /* Draws the text and changes to the other page of letters if it was rewritten. */
 void BigText_Draw(BigText *self) {
     Picture_Draw(self);
-    if (self->unk190 != 0) {
-        self->unk178 += 1;
-        if (self->unk178 >= self->unk17C) {
+    if (*(u8 *)((u8 *)self + 0x190) != 0) {
+        *(u32 *)&self->unk178 += 1;
+        if ((u32)self->unk178 >= (u32)self->unk17C) {
             self->unk178 = 0;
         }
-        self->unk190 = 0;
+        *(u8 *)((u8 *)self + 0x190) = 0;
     }
 }
 
@@ -980,15 +953,15 @@ extern "C" void *Label_Add(s32 arg0, s32 arg1, s32 arg2) {
     if (p != 0) {
         TextBase_Create((u8 *)p);
         M2C_FIELD(p, void **, 0) = ((u8 *)lbl_1_data_44F68);
-        M2C_FIELD(p, s16 *, 0x178) = 0;
-        M2C_FIELD(p, s16 *, 0x17A) = 0;
-        M2C_FIELD(p, s16 *, 0x17C) = 0xE;
-        M2C_FIELD(p, s16 *, 0x17E) = 0x1C;
-        M2C_FIELD(p, s32 *, 0x180) = 0;
-        M2C_FIELD(p, s32 *, 0x184) = 0;
-        M2C_FIELD(p, s16 *, 0x188) = 0;
-        M2C_FIELD(p, s16 *, 0x18A) = 0;
-        M2C_FIELD(p, s16 *, 0x18C) = 0;
+        M2C_FIELD(p, s16 *, OFFSET_OF(Label, unk178)) = 0;
+        M2C_FIELD(p, s16 *, OFFSET_OF(Label, unk17A)) = 0;
+        M2C_FIELD(p, s16 *, OFFSET_OF(Label, unk17C)) = 0xE;
+        M2C_FIELD(p, s16 *, OFFSET_OF(Label, unk17E)) = 0x1C;
+        ((Label *)p)->unk180 = 0;
+        ((Label *)p)->unk184 = 0;
+        M2C_FIELD(p, s16 *, OFFSET_OF(Label, unk188)) = 0;
+        M2C_FIELD(p, s16 *, OFFSET_OF(Label, unk18A)) = 0;
+        M2C_FIELD(p, s16 *, OFFSET_OF(Label, unk18C)) = 0;
         Label_SetFont(p, 0);
     }
     if (p != 0) {
@@ -1013,17 +986,17 @@ extern "C" void *lbl_1_data_44F68[];
 extern "C" void *Label_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_44F68);
-        if (*(void **)((u8 *)arg0 + 0x130) != 0) {
-            Memory_DeleteArray(*(void **)((u8 *)arg0 + 0x130));
-            *(void **)((u8 *)arg0 + 0x130) = 0;
+        if (((Label *)arg0)->base.unk130 != 0) {
+            Memory_DeleteArray(((Label *)arg0)->base.unk130);
+            ((Label *)arg0)->base.unk130 = 0;
         }
-        if (*(void **)((u8 *)arg0 + 0x134) != 0) {
-            Memory_DeleteArray(*(void **)((u8 *)arg0 + 0x134));
-            *(void **)((u8 *)arg0 + 0x134) = 0;
+        if (((Label *)arg0)->base.unk134 != 0) {
+            Memory_DeleteArray(((Label *)arg0)->base.unk134);
+            ((Label *)arg0)->base.unk134 = 0;
         }
-        if (*(void **)((u8 *)arg0 + 0x138) != 0) {
-            Memory_DeleteArray(*(void **)((u8 *)arg0 + 0x138));
-            *(void **)((u8 *)arg0 + 0x138) = 0;
+        if (((Label *)arg0)->base.unk138 != 0) {
+            Memory_DeleteArray(((Label *)arg0)->base.unk138);
+            ((Label *)arg0)->base.unk138 = 0;
         }
         TextBase_Destroy(arg0, 0);
         if (arg1 > 0) {

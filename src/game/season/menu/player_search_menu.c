@@ -1,5 +1,6 @@
 /* PlayerSearchRangeList, SeasonNumberSpinner and PlayerSearchMenu. Code from 0x59DE14 to 0x59F960 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -301,9 +302,9 @@ void *PlayerSearchRangeList_Create(void *arg0, s32 arg1) {
     ((PlayerSearchRangeList *)arg0)->unk8C0 = arg1;
     ((PlayerSearchRangeList *)arg0)->unk8C4 = 0;
     ((PlayerSearchRangeList *)arg0)->unk8CC = 0;
-    M2C_FIELD(arg0, s32 *, 0x8D0) = 0;
-    memset((u8 *)arg0 + 0x8D4, 0, 8);
-    memset((u8 *)arg0 + 0x8DC, 0, 8);
+    *(s32 *)&((PlayerSearchRangeList *)arg0)->unk8D0 = 0;
+    memset((u8 *)&((PlayerSearchRangeList *)arg0)->unk8D4, 0, 8);
+    memset((u8 *)&((PlayerSearchRangeList *)arg0)->unk8DC, 0, 8);
     return arg0;
 }
 
@@ -313,34 +314,34 @@ extern "C" void *PlayerSearchRangeList_Destroy(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     Unk59D594Obj *o;
     if (arg0 != NULL) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_14D630);
-        o = *(Unk59D594Obj **)(p + 0x8E0);
+        ((PlayerSearchRangeList *)arg0)->vtable = ((u8 *)lbl_1_data_14D630);
+        o = ((Unk59D594Obj *)((PlayerSearchRangeList *)p)->unk8E0);
         if (o != NULL) {
             if (o != NULL) {
                 o->vf08(1);
             }
-            *(s32 *)(p + 0x8E0) = 0;
+            *(s32 *)&((PlayerSearchRangeList *)p)->unk8E0 = 0;
         }
-        o = *(Unk59D594Obj **)(p + 0x8DC);
+        o = ((Unk59D594Obj *)((PlayerSearchRangeList *)p)->unk8DC);
         if (o != NULL) {
             if (o != NULL) {
                 o->vf08(1);
             }
-            *(s32 *)(p + 0x8DC) = 0;
+            *(s32 *)&((PlayerSearchRangeList *)p)->unk8DC = 0;
         }
-        o = *(Unk59D594Obj **)(p + 0x8CC);
+        o = ((Unk59D594Obj *)((PlayerSearchRangeList *)p)->unk8CC);
         if (o != NULL) {
             if (o != NULL) {
                 o->vf08(1);
             }
-            *(s32 *)(p + 0x8CC) = 0;
+            ((PlayerSearchRangeList *)p)->unk8CC = 0;
         }
-        o = *(Unk59D594Obj **)(p + 0x8D0);
+        o = ((Unk59D594Obj *)((PlayerSearchRangeList *)p)->unk8D0);
         if (o != NULL) {
             if (o != NULL) {
                 o->vf08(1);
             }
-            *(s32 *)(p + 0x8D0) = 0;
+            *(s32 *)&((PlayerSearchRangeList *)p)->unk8D0 = 0;
         }
         ScrollList_Destroy(arg0, 0);
         if (arg1 > 0) {
@@ -378,7 +379,7 @@ void PlayerSearchRangeList_SetStep(void *arg0, s32 arg1) {
 }
 
 void PlayerSearchRangeList_InstallStepMethod(void *__restrict arg0, Unk59E088Ent arg1) {
-    s32 *dst = (s32 *)((u8 *)arg0 + 0x8B0);
+    s32 *dst = (s32 *)((PlayerSearchRangeList *)arg0)->obj8B0;
     s32 *src = (s32 *)&arg1;
     dst[0] = src[0];
     dst[1] = src[1];
@@ -395,7 +396,7 @@ void PlayerSearchRangeList_HandleRowInput(PlayerSearchRangeList *self) {
         if (r == 0) {
             CursorFrame_SetStill(self->unk8D0, 1);
             PlayerSearchRangeList_SetStep((u8 *)self, 2);
-            SeasonNumberSpinner_RefreshDigitCursor((void *)(*(s32 *)((u8 *)self + (self->unk8C4 << 2) + 0x8D4)));
+            SeasonNumberSpinner_RefreshDigitCursor((void *)(*(s32 *)((u8 *)&((PlayerSearchRangeList *)self)->unk8D4 + (self->unk8C4 << 2))));
         } else if (r == 1) {
             self->unk8C8 = 3;
             PlayerSearchRangeList_SetStep((u8 *)self, 0);
@@ -411,7 +412,7 @@ void PlayerSearchRangeList_HandleRowInput(PlayerSearchRangeList *self) {
 #pragma cplusplus on
 extern "C" void PlayerSearchRangeList_HandleSpinnerInput(PlayerSearchRangeList *self) {
     s32 state;
-    if (*(bool *)((u8 *)self + 0x8C4)) {
+    if (*(bool *)((u8 *)self + OFFSET_OF(PlayerSearchRangeList, unk8C4))) {
         NumberSpinner_SetValue(self->unk8D4,
                     (s32)NumberSpinner_GetValue(self->unk8D4) > (s32)NumberSpinner_GetValue(self->unk8D8)
                         ? (s32)NumberSpinner_GetValue(self->unk8D8)
@@ -422,10 +423,10 @@ extern "C" void PlayerSearchRangeList_HandleSpinnerInput(PlayerSearchRangeList *
                         ? (s32)NumberSpinner_GetValue(self->unk8D4)
                         : (s32)NumberSpinner_GetValue(self->unk8D8));
     }
-    state = SeasonNumberSpinner_GetEditResult(*(void **)((u8 *)self + *(bool *)((u8 *)self + 0x8C4) * 4 + 0x8D4));
+    state = SeasonNumberSpinner_GetEditResult(*(void * *)((u8 *)&((PlayerSearchRangeList *)self)->unk8D4 + *(bool *)((u8 *)self + OFFSET_OF(PlayerSearchRangeList, unk8C4)) * 4));
     if (state == 3) {
-        *(bool *)((u8 *)self + 0x8C4) = !*(bool *)((u8 *)self + 0x8C4);
-        SeasonNumberSpinner_RefreshDigitCursor((void *)(*(s32 *)((u8 *)self + *(bool *)((u8 *)self + 0x8C4) * 4 + 0x8D4)));
+        *(bool *)((u8 *)self + OFFSET_OF(PlayerSearchRangeList, unk8C4)) = !*(bool *)((u8 *)self + OFFSET_OF(PlayerSearchRangeList, unk8C4));
+        SeasonNumberSpinner_RefreshDigitCursor((void *)(*(s32 *)((u8 *)&((PlayerSearchRangeList *)self)->vtable + *(bool *)((u8 *)self + OFFSET_OF(PlayerSearchRangeList, unk8C4)) * 4 + OFFSET_OF(PlayerSearchRangeList, unk8D4))));
     } else if (state == 1) {
         self->unk8C8 = 1;
         PlayerSearchRangeList_SetStep((u8 *)self, 0);

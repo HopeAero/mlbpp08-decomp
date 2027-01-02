@@ -6,14 +6,15 @@
 
 /* Card List: 0x20C bytes. */
 typedef struct CardList {
-    /* 000 */ u32 unk0;
-    /* 004 */ s32 unk4;
-    /* 008 */ s32 unk8;
+    /* 000 */ void *vtbl;
+    /* 004 */ void *entrieCount;
+    /* 008 */ void *unk8;
     /* 00C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 010 */ u8 cardList[4];
     /* 014 */ void *unk14;
     /* 018 */ void *unk18;
-    u8 pad1C[0x1F0];
+    /* 01C */ u8 pad1C[0x1F0];
+    /* 20C */ u8 obj20C[4];
 } CardList;
 
 #endif

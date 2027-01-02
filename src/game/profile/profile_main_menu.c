@@ -1,5 +1,8 @@
 /* ProfileMainMenu, ProfileCardList and ProfileMainTab. Code from 0x516448 to 0x51891C of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/season/day_simulator_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -29,7 +32,8 @@
 
 /* Profile Main Menu: 0x3870 bytes. */
 typedef struct ProfileMainMenu {
-    u8 pad0[0x2938];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2934];
     /* 2938 */ void *helpBox;
     /* 293C */ void *unk293C;
     /* 2940 */ s32 unk2940;
@@ -195,11 +199,11 @@ extern "C" void QuickTurnMenu_Open(void *arg0) {
 #pragma dont_inline reset
 void DaySimulator_ResetMatch(void) {
     Match_Start();
-    *((u8*)gMatch + 0x88) = 2;
-    *(s32*)((u8*)gMatch + 0x78) = 0;
-    *((u8*)gMatch + 0x9B) = 0;
+    *((u8 *)&((MatchState *)gMatch)->unk88) = 2;
+    *(s32 *)&((MatchState *)gMatch)->winner = 0;
+    *((u8 *)&((MatchState *)gMatch)->unk9B) = 0;
     Match_RefreshFielders();
-    *((u8*)gMatch + 0x84) = 0;
+    *((u8 *)&((MatchState *)gMatch)->unk84) = 0;
 }
 
 extern u8 gMem1Heap[32];
@@ -239,7 +243,7 @@ void *ProfileMainTab_Destroy(void *, int);
 extern u8 lbl_1_data_144470[224];
 void *ProfileMainMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
-    *(void **)arg0 = lbl_1_data_144470;
+    ((ProfileMainMenu *)arg0)->vtable = lbl_1_data_144470;
     *(s32 *)((u8 *)&((ProfileMainMenu *)arg0)->helpBox) = 0;
     *(s32 *)((u8 *)&((ProfileMainMenu *)arg0)->unk293C) = 0;
     ((ProfileMainMenu *)arg0)->unk2940 = 0;
@@ -352,7 +356,7 @@ void ProfileCardList_ClearLinks(void *arg0) {
 #pragma cplusplus on
 extern "C" void ProfileCardList_RemoveFirst(void *arg0) {
     int *list = (int *)arg0;
-    int *sentinel = list + 1;
+    int *sentinel = list + OFFSET_OF(ProfileCardList, obj1);
     int *node = (int *)list[2];
     *(int **)(node[1] + 8) = sentinel;
     list[2] = *(int *)(list[2] + 4);
@@ -409,7 +413,7 @@ extern "C" void ProfileCardList_Clear(s32 arg0) {
 
     ProfileCardList_ClearPlace(&it);
     for (ProfileCardList_GetFirst(&begin, (void *)((s32)&((ProfileCardList *)arg0)->unk4)), ProfileCardList_SetPlace(&it, &begin);
-         ProfileCardList_GetEnd(&end, (void *)(arg0 + 4)), ProfileCardList_AreDifferent(&it, &end);
+         ProfileCardList_GetEnd(&end, (void *)(arg0 + OFFSET_OF(ProfileCardList, unk4))), ProfileCardList_AreDifferent(&it, &end);
          ProfileCardList_MoveNext(&next, &it, 0)) {
         Obj516AAC *obj = *(Obj516AAC **)ProfileCardList_GetEntry(&it);
         Screen_DetachNode(obj);
@@ -417,7 +421,7 @@ extern "C" void ProfileCardList_Clear(s32 arg0) {
             delete obj;
         }
     }
-    ProfileCardList_ClearLinks((void *)(arg0 + 4));
+    ProfileCardList_ClearLinks((void *)(arg0 + OFFSET_OF(ProfileCardList, unk4)));
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -642,7 +646,7 @@ s32 ProfileCardList_GetAt(s32 arg0, int arg1) {
 
     ProfileCardList_ClearPlace(&it);
     for (ProfileCardList_GetFirst(&begin, (void *)((s32)&((ProfileCardList *)arg0)->unk4)), ProfileCardList_SetPlace(&it, &begin);
-         ProfileCardList_GetEnd(&end, (void *)(arg0 + 4)), ProfileCardList_AreDifferent(&it, &end);
+         ProfileCardList_GetEnd(&end, (void *)(arg0 + OFFSET_OF(ProfileCardList, unk4))), ProfileCardList_AreDifferent(&it, &end);
          ProfileCardList_MoveNext(&next, &it, 0)) {
         s32 value = *(s32 *)ProfileCardList_GetEntry(&it);
         if (index++ == arg1) {
@@ -1052,7 +1056,7 @@ extern "C" void ProfileMainMenu_RefreshTab(void *page) {
     state = ProfileMainMenu_GetTab(self);
     ScrollBar_Show(((ProfileMainMenu *)self)->unk2944, 0);
     for (i = 0; i < 4; i++) {
-        ProfileMainTab_SetSelected((fn_1_518790_obj *)(self + 0x2c10 + i * 0x310), i == state);
+        ProfileMainTab_SetSelected((fn_1_518790_obj *)(((ProfileMainMenu *)self)->obj2C10 + i * 0x310), i == state);
     }
     if (state == 0) {
         ScrollBar_Show(((ProfileMainMenu *)self)->unk2944, 1);
@@ -1080,7 +1084,7 @@ extern "C" void ProfileMainMenu_RefreshTab(void *page) {
     }
     R517F90 t = lbl_1_rodata_35FA8;
     for (s32 j = 0; j < 5; j++) {
-        void *p = ((Obj517078 *)(self + 0x3850))->vf14(j);
+        void *p = ((Obj517078 *)(self + OFFSET_OF(ProfileMainMenu, obj3850)))->vf14(j);
         ProfileCard_Show(p, t.v[j]);
         if (state == 1) {
             ProfileCard_SetEmptyMark(p, 0);
@@ -1110,12 +1114,12 @@ extern "C" void ProfileMainMenu_BuildCards(u8 *self) {
     void *p;
 
     ((void (*)(void *, void *))Screen_AttachNode)(((ProfileMainMenu *)self)->obj2950, (void *)Screen_GetLayer(self, 0xb));
-    Pane_SetRoot(self + 0x2950, 0);
-    ((void (*)(void *, void *))Pane_SetRect)(self + 0x2950, lbl_1_bss_1E778);
-    ((void (*)(void *, s32))Pane_SetRectTransformed)(self + 0x2950, 1);
-    ((void (*)(void *, s32))Pane_SetClipping)(self + 0x2950, 1);
-    ((void (*)(void *, void *))Screen_AttachNode)(((ProfileMainMenu *)self)->obj2A30, self + 0x2950);
-    Pane_SetRoot(self + 0x2a30, 0);
+    Pane_SetRoot((u8 *)&((ProfileMainMenu *)self)->vtable + OFFSET_OF(ProfileMainMenu, obj2950), 0);
+    ((void (*)(void *, void *))Pane_SetRect)(self + OFFSET_OF(ProfileMainMenu, obj2950), lbl_1_bss_1E778);
+    ((void (*)(void *, s32))Pane_SetRectTransformed)(self + OFFSET_OF(ProfileMainMenu, obj2950), 1);
+    ((void (*)(void *, s32))Pane_SetClipping)(self + OFFSET_OF(ProfileMainMenu, obj2950), 1);
+    ((void (*)(void *, void *))Screen_AttachNode)(((ProfileMainMenu *)self)->obj2A30, self + OFFSET_OF(ProfileMainMenu, obj2950));
+    Pane_SetRoot((u8 *)&((ProfileMainMenu *)self)->vtable + OFFSET_OF(ProfileMainMenu, obj2A30), 0);
     Math_ClearVec4((f32 *)&a);
     Math_ClearVec4((f32 *)&b);
     Layout_LoadPoint((f32 *)&a, FILE_env_profile_main, 0x40000108);
@@ -1126,7 +1130,7 @@ extern "C" void ProfileMainMenu_BuildCards(u8 *self) {
         for (i = 0; i < 6; i++) {
             f32 x = a.x;
             f32 y = a.y + dy * (f32)i;
-            p = ((void *(*)(void *))ProfileCard_Create)(self + 0x2a30);
+            p = ((void *(*)(void *))ProfileCard_Create)(self + OFFSET_OF(ProfileMainMenu, obj2A30));
             Pane_SetRoot(p, 0);
             Pane_SetPosXY(p, x, y);
             ProfileCard_Show(p, tab.v[i]);
@@ -1273,7 +1277,7 @@ extern "C" void ProfileCardList_ShowAll(s32 arg0, s32 arg1) {
 
     ProfileCardList_ClearPlace(&it);
     for (ProfileCardList_GetFirst(&begin, (void *)((s32)&((ProfileCardList *)arg0)->unk4)), ProfileCardList_SetPlace(&it, &begin);
-         ProfileCardList_GetEnd(&end, (void *)(arg0 + 4)), ProfileCardList_AreDifferent(&it, &end);
+         ProfileCardList_GetEnd(&end, (void *)(arg0 + OFFSET_OF(ProfileCardList, unk4))), ProfileCardList_AreDifferent(&it, &end);
          ProfileCardList_MoveNext(&next, &it, 0)) {
         (*(Obj2 **)ProfileCardList_GetEntry(&it))->vf10(arg1);
     }
@@ -1284,7 +1288,7 @@ extern "C" void ProfileCardList_ShowAll(s32 arg0, s32 arg1) {
 int ProfileCardList_GetPrevLink(int* arg0) { return arg0[1]; }
 
 s32 ProfileCardList_GetNextLink(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((s32)((ProfileCardList *)arg0)->unk8);
 }
 
 void *ProfileCardList_GetLinkValue(void *arg0) {

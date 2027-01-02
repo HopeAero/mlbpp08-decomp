@@ -1,5 +1,8 @@
 /* MiiSlot and Match. Code from 0xDB484 to 0xDBAA4 of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/mii/mii_team_data.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/mii/types.h"
@@ -114,7 +117,7 @@ void Match_BuildMiiTeam(s32 arg0, s32 arg1, s32 arg2) {
     buf[0] = gGameState[0x10];
     buf[3] = 1;
     Match_ClearTeamPlayers((u8)arg0);
-    base = gMatch + arg0 * 0x2FC8;
+    base = (u8 *)&((MatchState *)gMatch)->inning + arg0 * 0x2FC8;
     q = base + 0x1918;
     p = base + 0x1810;
     MiiTeam_FillLineup(p, q, 0x2C, arg0, arg1);
@@ -133,10 +136,10 @@ void MiiTeam_FillLineup(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4)
         u8 *a = arg0 + i * 6;
         u8 *b = arg1 + i * 0x2C;
         u8 *p;
-        a[3] = 1;
-        a[4] = 1;
-        a[2] = 0;
-        a[5] = 0;
+        ((MiiTeam *)a)->unk3[0] = 1;
+        ((MiiTeam *)a)->unk4[0] = 1;
+        ((MiiTeam *)a)->unk2[0] = 0;
+        ((MiiTeam *)a)->unk5[0] = 0;
         b[2] = i;
         *(u32 *)(b + 0x24) |= 0xF0000000;
         MiiTeam_BuildPlayer(b, arg3, arg4, i);
@@ -416,13 +419,13 @@ void MiiSlot_MakeColors(void *p) {
     u8 *arg0 = p;
     Color_DB9F8 col;
     s32 i;
-    col.r = arg0[0xe4]; col.g = arg0[0xe5]; col.b = arg0[0xe6]; col.a = 0xff;
+    col.r = ((MiiSlot *)arg0)->objAC[56]; col.g = ((MiiSlot *)arg0)->objAC[57]; col.b = ((MiiSlot *)arg0)->objAC[58]; col.a = 0xff;
     for (i = 0; i < 0xff; i++) {
-        PaletteCopy_SetColor(arg0 + 0xe8, i, (u8 *)&col);
+        PaletteCopy_SetColor(arg0 + OFFSET_OF(MiiSlot, objE8), i, (u8 *)&col);
     }
     col.r >>= 1; col.g >>= 1; col.b >>= 1;
     PaletteCopy_SetColor(((MiiSlot *)arg0)->objE8, 0xd0, (u8 *)&col);
-    arg0[0x110] = 1;
+    ((MiiSlot *)arg0)->unk110 = 1;
 }
 #pragma scheduling reset
 

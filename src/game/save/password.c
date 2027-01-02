@@ -1,5 +1,6 @@
 /* Password, PasswordGrid and StaminaBar. Code from 0x101FD4 to 0x105600 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/file/surf_builder.h"
@@ -22,7 +23,8 @@ typedef struct LayerGroup {
     /* 000 */ void *vtable;
     u8 pad4[0xD8];
     /* 0DC */ u8 unkDC;
-    u8 padDD[0x403];
+    /* 00DD */ u8 padDD[0x3];
+    /* 00E0 */ void *unkE0[256];
 } LayerGroup;
 extern void *Password_Create(void *);
 static inline void S104C88_clear(S104C88 *q) {
@@ -379,12 +381,12 @@ void *LayerGroup_Create(void *arg0, s32 arg1) {
             if (p != NULL) {
                 p = Pane_Create(p);
             }
-            slot = (void **)((u8 *)arg0 + off + 0xE0);
+            slot = (void **)((u8 *)arg0 + off + OFFSET_OF(LayerGroup, unkE0));
             *slot = p;
             Screen_AttachNode(p, (void *)arg0);
             ((s32 (*)(void *, int))Pane_SetRoot)(*slot, 0);
         } else {
-            *(void **)((u8 *)arg0 + off + 0xE0) = NULL;
+            *(void * *)((u8 *)((LayerGroup *)arg0)->unkE0 + off) = NULL;
         }
     }
     return arg0;
@@ -401,15 +403,15 @@ void *LayerGroup_Create(void *arg0, s32 arg1) {
 extern "C" void *LayerGroup_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 off, i;
-        *(void **)arg0 = ((u32 *)lbl_1_data_19830);
+        ((LayerGroup *)arg0)->vtable = ((u32 *)lbl_1_data_19830);
         for (i = 0, off = 0; i < 0x100; i++, off += 4) {
-            VObjFDA2C **slot = (VObjFDA2C **)((u8 *)arg0 + off + 0xE0);
+            VObjFDA2C **slot = (VObjFDA2C **)((u8 *)((LayerGroup *)arg0)->unkE0 + off);
             VObjFDA2C *obj = *slot;
             if (obj != 0) {
                 if (obj != 0) {
                     obj->vf08(1);
                 }
-                slot = (VObjFDA2C **)((u8 *)arg0 + off + 0xE0);
+                slot = (VObjFDA2C **)((u8 *)((LayerGroup *)arg0)->unkE0 + off);
                 *slot = 0;
             }
             *slot = 0;
@@ -425,7 +427,7 @@ extern "C" void *LayerGroup_Destroy(void *arg0, s32 arg1) {
 
 /* Returns one child display layer from a layer container by index. */
 extern "C" s32 LayerGroup_GetLayer(void *arg0, u8 arg1) {
-    return *(s32 *)((u8 *)arg0 + (arg1 << 2) + 0xE0);
+    return *(s32 *)&((LayerGroup *)arg0)->unkE0[arg1];
 }
 
 /* Appends a single bit into the 6-bit symbol buffer while encoding a player password. */
@@ -497,7 +499,8 @@ typedef struct Password {
     /* 01D9 */ u8 obj1D9[0xEF];
     /* 02C8 */ s32 unk2C8;
     /* 02CC */ u16 unk2CC;
-    /* 02CE */ u8 pad2CE[0x27A];
+    /* 02CE */ char unk2CE;
+    /* 02CF */ u8 pad2CF[0x279];
     /* 0548 */ u8 obj548[0xE4];
     /* 062C */ void *unk62C;
 } Password;
@@ -533,7 +536,7 @@ extern "C" int Password_MatchAlphabet(void *, int);
 extern "C" int Password_UnpackByMode(void *);
 /* Picks at random the key that scrambles a password. */
 extern "C" void Password_PickKey(char *arg0) {
-    arg0[0x2CE] = Random_GetBelow(0x40);
+    ((Password *)arg0)->unk2CE = Random_GetBelow(0x40);
 }
 
 /* Destroys a player password object and its embedded player record. */
@@ -663,20 +666,20 @@ int Password_HasValidName(void *arg0) {
     if (Player_GetSavedNameLetter(((Password *)self)->obj548, 0) == 0xFFFF) {
         return 0;
     }
-    if (Player_GetSavedNameLetter(self + 0x548, 0) == 0xFEFE) {
+    if (Player_GetSavedNameLetter(self + OFFSET_OF(Password, obj548), 0) == 0xFEFE) {
         return 0;
     }
     if (((Password *)self)->unk2C8 <= 7) {
-        if (Player_GetLastNameLetter(self + 0x548, 0) == 0xFFFF) {
+        if (Player_GetLastNameLetter(self + OFFSET_OF(Password, obj548), 0) == 0xFFFF) {
             return 0;
         }
-        if (Player_GetLastNameLetter(self + 0x548, 0) == 0xFEFE) {
+        if (Player_GetLastNameLetter(self + OFFSET_OF(Password, obj548), 0) == 0xFEFE) {
             return 0;
         }
-        if (Player_GetFirstNameLetter(self + 0x548, 0) == 0xFFFF) {
+        if (Player_GetFirstNameLetter(self + OFFSET_OF(Password, obj548), 0) == 0xFFFF) {
             return 0;
         }
-        if (Player_GetFirstNameLetter(self + 0x548, 0) == 0xFEFE) {
+        if (Player_GetFirstNameLetter(self + OFFSET_OF(Password, obj548), 0) == 0xFEFE) {
             return 0;
         }
     }
@@ -1206,7 +1209,8 @@ struct Del104D90 {
     virtual ~Del104D90();
 };
 typedef struct PasswordGrid {
-    /* 0000 */ u8 pad0[0xE0];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xDC];
     /* 00E0 */ u8 objE0[0x100];
     /* 01E0 */ u8 obj1E0[0x630];
     /* 0810 */ Del104D90 *unk810;
@@ -1225,12 +1229,12 @@ extern "C" void *PasswordGrid_Destroy(void *arg0, s32 arg1) {
     s32 i;
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        *(void **)self = ((u8 *)lbl_1_data_199D4);
+        ((PasswordGrid *)self)->vtable = ((u8 *)lbl_1_data_199D4);
         for (i = 0, off = 0; i < 0xEB; i++, off += 4) {
-            Del104D90 *p = *(Del104D90 **)(self + off + 0x814);
+            Del104D90 *p = *(Del104D90 * *)((u8 *)&((PasswordGrid *)self)->unk814 + off);
             if (p != 0) {
                 delete p;
-                *(Del104D90 **)(self + (u32)off + 0x814) = 0;
+                *(Del104D90 * *)((u8 *)&((PasswordGrid *)self)->unk814 + (u32)off) = 0;
             }
         }
         Del104D90 *q = ((PasswordGrid *)self)->unk810;
@@ -1326,8 +1330,8 @@ extern u16 lbl_1_data_19990[32] ;
 extern "C" void PasswordGrid_ShowPlayer(S105110 *self, void *arg1) {
     s32 i;
     s32 j;
-    Password_SetPlayer((char *)self + 0x1E0);
-    Password_PickKey((char *)self + 0x1E0);
+    Password_SetPlayer((char *)self + OFFSET_OF(PasswordGrid, obj1E0));
+    Password_PickKey((char *)self + OFFSET_OF(PasswordGrid, obj1E0));
     Password_Encode(((PasswordGrid *)self)->obj1E0);
     for (i = 0; i < Password_GetLength(self->m1E0); i++) {
         u16 id = Password_GetCharAt((u16 *)self->m1E0, i);
@@ -1356,7 +1360,8 @@ extern "C" void PasswordGrid_ShowPlayer(S105110 *self, void *arg1) {
 #pragma cplusplus reset
 
 typedef struct StaminaBar {
-    /* 0000 */ u8 pad0[0x100];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xFC];
     /* 0100 */ u8 obj100[0x100];
     /* 0200 */ u8 obj200[0x18];
     /* 0218 */ s16 *unk218;
@@ -1407,10 +1412,10 @@ void StaminaBar_Build(u8 *self, s32 arg1) {
     Picture_Load(self, FILE_env_menu_common, 0x40072808);
     Screen_AttachNode(((StaminaBar *)self)->obj100, (void *)self);
     s = (A105310 *)Picture_ResolveData(FILE_env_menu_common, 0x40072850);
-    Copy105310((A105310 *)(self + 0x200), s, (B105310 *)(self + 0x22C));
-    Picture_SetData(self + 0x100, (void *)((((StaminaBar *)self)->obj200)));
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0x100, 0);
-    Picture_SetPaletteOffset(self + 0x100, 0);
+    Copy105310((A105310 *)(self + OFFSET_OF(StaminaBar, obj200)), s, (B105310 *)(self + OFFSET_OF(StaminaBar, obj22C)));
+    Picture_SetData(self + OFFSET_OF(StaminaBar, obj100), (void *)((((StaminaBar *)self)->obj200)));
+    ((void (*)(void *, s32))Pane_SetRoot)(self + OFFSET_OF(StaminaBar, obj100), 0);
+    Picture_SetPaletteOffset(self + OFFSET_OF(StaminaBar, obj100), 0);
 }
 
 /* Sets a stamina bar fill length from a percentage between 0 and 100. */
@@ -1449,9 +1454,9 @@ extern "C" void *StaminaBar_New(void *arg0) {
     void *p = Memory_NewInHeap(0x250, 1);
     if (p != 0) {
         Picture_Create(p);
-        *(void **)p = ((u8 *)lbl_1_data_19A18);
-        Picture_Create((char *)p + 0x100);
-        *((u8 *)p + 0x248) = 0;
+        ((StaminaBar *)p)->vtable = ((u8 *)lbl_1_data_19A18);
+        Picture_Create(((StaminaBar *)p)->obj100);
+        *(((StaminaBar *)p)->obj248) = 0;
     }
     if (p != 0) {
         ((VObj105574 *)p)->vf3C(arg0);

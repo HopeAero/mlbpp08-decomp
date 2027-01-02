@@ -16,6 +16,7 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/stadium/collision_geometry.h"
 #include "game/stadium/stadium_mesh.h"
+#include "game/match/at_bat/at_bat_state.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
     StretchBar_LoadPictures(o, FILE_league_com, p->a, p->b, p->c);
@@ -108,11 +109,11 @@ extern MatchState *gMatch;
 #pragma dont_inline off
 static inline s32 FindSpentRecord_3EB9E4(void) {
     s32 i;
-    if (*(s32 *)(gField + 0x11C) != 0) {
+    if (((FieldPlay *)gField)->on[1] != 0) {
         return -1;
     }
     for (i = 0; i < 3; i++) {
-        if (*(s8 *)(gField + 0x225E + i * 0xAC) <= 0) {
+        if (((FieldPlay *)gField)->runner[i].from <= 0) {
             return i;
         }
     }
@@ -962,13 +963,13 @@ void Fielder_SetOrder(u8, void *);
 extern f32 umpireGoalB[4][2];
 extern f32 umpireGoalA[4][2];
 static inline void SetPos3B76D0(u8 i) {
-    gField[i * 0x150 + 0xEC1] = 2;
+    ((FieldPlay *)gField)->fielder[i + 9].going = 2;
     if (gMatch->leftBatter != 0) {
-        *(f32 *)(gField + i * 0x150 + 0xECC) = umpireGoalA[i][0];
-        *(f32 *)(gField + i * 0x150 + 0xED0) = umpireGoalA[i][1];
+        ((FieldPlay *)gField)->fielder[i + 9].baseX = umpireGoalA[i][0];
+        ((FieldPlay *)gField)->fielder[i + 9].baseZ = umpireGoalA[i][1];
     } else {
-        *(f32 *)(gField + i * 0x150 + 0xECC) = umpireGoalB[i][0];
-        *(f32 *)(gField + i * 0x150 + 0xED0) = umpireGoalB[i][1];
+        ((FieldPlay *)gField)->fielder[i + 9].baseX = umpireGoalB[i][0];
+        ((FieldPlay *)gField)->fielder[i + 9].baseZ = umpireGoalB[i][1];
     }
 }
 #pragma dont_inline off
@@ -987,7 +988,7 @@ static inline u8 Near3B8F40(f32 x, f32 y) {
     f32 d;
     ((FieldPlay *)gField)->nearGap = 99999.0f;
     for (j = 0; j < 9; j++) {
-        d = Math_GetDistance(*(f32 *)(gField + (u8)j * 0x150 + 0x2C8), *(f32 *)(gField + (u8)j * 0x150 + 0x2CC), x, y);
+        d = Math_GetDistance(((FieldPlay *)gField)->fielder[(u8)j].x, ((FieldPlay *)gField)->fielder[(u8)j].z, x, y);
         if (d < ((FieldPlay *)gField)->nearGap) {
             ((FieldPlay *)gField)->nearGap = d;
             best = j + 1;
@@ -1044,10 +1045,10 @@ extern f32 gLegSpeeds[];
 f32 Fielder_CalcMarginToLanding(u32 i) {
     f32 limit = 38.8f;
     f32 speed = gLegSpeeds[FIELD_3B7A7C->fielder[i].legs];
-    f32 far = Math_GetDistance(0.0f, 0.0f, MATCH_3B7A7C->landX, MATCH_3B7A7C->landZ);
-    f32 toLand = Math_GetDistance(FIELD_3B7A7C->fielder[i].x, FIELD_3B7A7C->fielder[i].z, MATCH_3B7A7C->landX, MATCH_3B7A7C->landZ);
-    f32 toFirst = Math_GetDistance(FIELD_3B7A7C->fielder[i].x, FIELD_3B7A7C->fielder[i].z, MATCH_3B7A7C->firstX, MATCH_3B7A7C->firstZ);
-    f32 toSecond = Math_GetDistance(FIELD_3B7A7C->fielder[i].x, FIELD_3B7A7C->fielder[i].z, MATCH_3B7A7C->secondX, MATCH_3B7A7C->secondZ);
+    f32 far = Math_GetDistance(0.0f, 0.0f, ((MatchState *)MATCH_3B7A7C)->fallX, ((MatchState *)MATCH_3B7A7C)->fallZ);
+    f32 toLand = Math_GetDistance(FIELD_3B7A7C->fielder[i].x, FIELD_3B7A7C->fielder[i].z, ((MatchState *)MATCH_3B7A7C)->fallX, ((MatchState *)MATCH_3B7A7C)->fallZ);
+    f32 toFirst = Math_GetDistance(FIELD_3B7A7C->fielder[i].x, FIELD_3B7A7C->fielder[i].z, ((MatchState *)MATCH_3B7A7C)->below2mX, ((MatchState *)MATCH_3B7A7C)->below2mZ);
+    f32 toSecond = Math_GetDistance(FIELD_3B7A7C->fielder[i].x, FIELD_3B7A7C->fielder[i].z, ((MatchState *)MATCH_3B7A7C)->below3mX, ((MatchState *)MATCH_3B7A7C)->below3mZ);
     s32 delay = 0;
     s32 extra = 0;
     f32 pace, best, land, first, second;
@@ -1061,9 +1062,9 @@ f32 Fielder_CalcMarginToLanding(u32 i) {
         return 0.0f;
     }
     pace = 0.88f * speed;
-    land = pace * (MATCH_3B7A7C->landTime + extra - delay) - toLand;
-    first = pace * (MATCH_3B7A7C->firstTime + extra - delay) - toFirst;
-    second = pace * (MATCH_3B7A7C->secondTime - delay) - toSecond;
+    land = pace * (((MatchState *)MATCH_3B7A7C)->fallFrame + extra - delay) - toLand;
+    first = pace * (((MatchState *)MATCH_3B7A7C)->below2mFrame + extra - delay) - toFirst;
+    second = pace * (((MatchState *)MATCH_3B7A7C)->below3mFrame - delay) - toSecond;
     best = -1.0f;
     if (land > first) {
         best = land;
@@ -1091,11 +1092,11 @@ f32 Fielder_CalcMarginToPath(u32 i) {
     s32 found, frame, over, n, part, k;
     u32 bonus;
 
-    set_3B7C98(&from, MATCH_3B7A7C->path[0].x, 0.0f, MATCH_3B7A7C->path[0].z, 1.0f);
-    set_3B7C98(&to, MATCH_3B7A7C->landX, 0.0f, MATCH_3B7A7C->landZ, 1.0f);
+    set_3B7C98(&from, ((MatchState *)MATCH_3B7A7C)->path[0].x, 0.0f, ((MatchState *)MATCH_3B7A7C)->path[0].z, 1.0f);
+    set_3B7C98(&to, ((MatchState *)MATCH_3B7A7C)->fallX, 0.0f, ((MatchState *)MATCH_3B7A7C)->fallZ, 1.0f);
     if (Vec_GetLength(&to) < 5.0f) {
         copy_3B7C98(&from, &to);
-        set_3B7C98(&t, MATCH_3B7A7C->restX, 0.0f, MATCH_3B7A7C->restZ, 1.0f);
+        set_3B7C98(&t, ((MatchState *)MATCH_3B7A7C)->secondFallX, 0.0f, ((MatchState *)MATCH_3B7A7C)->secondFallZ, 1.0f);
         copy_3B7C98(&to, &t);
         if (i == 0 && Vec_GetLength(&to) > 25.0f) {
             return -1.0f;
@@ -1112,26 +1113,26 @@ f32 Fielder_CalcMarginToPath(u32 i) {
     frame = -1;
     found = 0;
     over = 0;
-    average = MATCH_3B7A7C->path[0].z;
+    average = ((MatchState *)MATCH_3B7A7C)->path[0].z;
     for (n = 1; n <= 40; n++) {
-        average = 0.5f * (average + MATCH_3B7A7C->path[n].y);
-        if (MATCH_3B7A7C->path[n].z < hit.z) {
-            height = MATCH_3B7A7C->path[n].y;
+        average = 0.5f * (average + ((MatchState *)MATCH_3B7A7C)->path[n].y);
+        if (((MatchState *)MATCH_3B7A7C)->path[n].z < hit.z) {
+            height = ((MatchState *)MATCH_3B7A7C)->path[n].y;
             found = 1;
-            if (MATCH_3B7A7C->path[n].y < low) {
-                riseZ = MATCH_3B7A7C->path[n].y - MATCH_3B7A7C->path[n - 1].y;
-                riseX = MATCH_3B7A7C->path[n].x - MATCH_3B7A7C->path[n - 1].x;
+            if (((MatchState *)MATCH_3B7A7C)->path[n].y < low) {
+                riseZ = ((MatchState *)MATCH_3B7A7C)->path[n].y - ((MatchState *)MATCH_3B7A7C)->path[n - 1].y;
+                riseX = ((MatchState *)MATCH_3B7A7C)->path[n].x - ((MatchState *)MATCH_3B7A7C)->path[n - 1].x;
                 stepZ = 0.16667 * riseZ;
                 stepX = 0.16667 * riseX;
                 part = 0;
                 for (k = 1; k <= 6; k++) {
-                    if (MATCH_3B7A7C->path[n - 1].y + stepZ * k > hit.z) {
+                    if (((MatchState *)MATCH_3B7A7C)->path[n - 1].y + stepZ * k > hit.z) {
                         part = k;
                     }
                 }
                 frame = part + (n - 1) * 6;
                 if (over) {
-                    set_3B7C98(&u, MATCH_3B7A7C->path[n - 1].x + stepX * part, 0.0f, MATCH_3B7A7C->path[n - 1].z + stepZ * part, 1.0f);
+                    set_3B7C98(&u, ((MatchState *)MATCH_3B7A7C)->path[n - 1].x + stepX * part, 0.0f, ((MatchState *)MATCH_3B7A7C)->path[n - 1].z + stepZ * part, 1.0f);
                     copy_3B7C98(&hit, &u);
                 }
                 break;
@@ -1142,7 +1143,7 @@ f32 Fielder_CalcMarginToPath(u32 i) {
     if (!found) {
         return 0.0f;
     }
-    if (MATCH_3B7A7C->path[40].z > -20.0f) {
+    if (((MatchState *)MATCH_3B7A7C)->path[40].z > -20.0f) {
         return 0.0f;
     }
     if (frame < 0) {
@@ -1186,12 +1187,12 @@ s32 Defense_PickOutfielder(void) {
     Line_FindNearestPoint(&z, &v, &a, &d);
     Vec_Subtract(&o, &v, &z);
     best = Vec_GetLength(&o);
-    if (*(s16 *)(gAtBat + 0x37680) < 0) {
-        if (best > Dist3B820C(&v, &z, (f32 *)(gField + 0xAA8), &a, &d)) {
+    if (((AtBatState *)gAtBat)->hitDirection < 0) {
+        if (best > Dist3B820C(&v, &z, (f32 *)((u8 *)&((FieldPlay *)gField)->fielder[6].x), &a, &d)) {
             return 7;
         }
-    } else if (*(s16 *)(gAtBat + 0x37680) > 0) {
-        if (best > Dist3B820C(&v, &z, (f32 *)(gField + 0xD48), &a, &d)) {
+    } else if (((AtBatState *)gAtBat)->hitDirection > 0) {
+        if (best > Dist3B820C(&v, &z, (f32 *)((u8 *)&((FieldPlay *)gField)->fielder[8].x), &a, &d)) {
             return 9;
         }
     }
@@ -1320,10 +1321,10 @@ s32 Defense_PickBallChaser(void) {
     f32 left, other;
 
     for (i = 0; i < 31; i++) {
-        if (i * 6 > MATCH_3B7A7C->landTime) {
+        if (i * 6 > ((MatchState *)MATCH_3B7A7C)->fallFrame) {
             break;
         }
-        if (MATCH_3B7A7C->path[i].y > 4.0f) {
+        if (((MatchState *)MATCH_3B7A7C)->path[i].y > 4.0f) {
             FIELD_3B7A7C->fly = 1;
             first = FIELD_3B7A7C->nearNumber;
             break;
@@ -1335,14 +1336,14 @@ s32 Defense_PickBallChaser(void) {
         for (i = 14; i < 14+1; i--) {
             first = MATCH_3B7A7C->path[i].nearest;
             if (MATCH_3B7A7C->path[i].nearest < 7) {
-                if (first != 2 && (u16)(ANGLE_3B8424 + 4) <= 8) {
+                if (first != 2 && (u16)(((AtBatState *)gAtBat)->hitDirection + 4) <= 8) {
                     first = 1;
                 }
                 last = 30;
-                if (MATCH_3B7A7C->swing == 4) {
+                if (((MatchState *)MATCH_3B7A7C)->play == 4) {
                     last = 20;
                 }
-                if (ANGLE_3B8424 > 26) {
+                if (((AtBatState *)gAtBat)->hitDirection > 26) {
                     first = 3;
                     if (MATCH_3B7A7C->path[last].nearest == 1) {
                         first = 1;
@@ -1350,7 +1351,7 @@ s32 Defense_PickBallChaser(void) {
                         first = 2;
                     }
                 }
-                if (first == 3 && ANGLE_3B8424 < 27) {
+                if (first == 3 && ((AtBatState *)gAtBat)->hitDirection < 27) {
                     first = 4;
                 }
                 if (MATCH_3B7A7C->path[last].nearest == 5) {
@@ -1358,10 +1359,10 @@ s32 Defense_PickBallChaser(void) {
                 }
                 if (gMatch->runner[2].player != 0xFF) {
                     line = 27;
-                } else if (gMatch->runner[1].player == 0xFF && *(u16 *)(gAtBat + 0x3768C) < 7) {
+                } else if (gMatch->runner[1].player == 0xFF && ((AtBatState *)gAtBat)->batPower < 7) {
                     line = 25;
                 }
-                if (ANGLE_3B8424 <= -line) {
+                if (((AtBatState *)gAtBat)->hitDirection <= -line) {
                     first = 5;
                     if (MATCH_3B7A7C->path[last].nearest == 1) {
                         first = 1;
@@ -1375,14 +1376,14 @@ s32 Defense_PickBallChaser(void) {
         for (i = 17; i < 17+1; i--) {
             second = MATCH_3B7A7C->path[i].nearest;
             if (MATCH_3B7A7C->path[i].nearest < 7) {
-                if (second != 2 && (u16)(ANGLE_3B8424 + 4) <= 8) {
+                if (second != 2 && (u16)(((AtBatState *)gAtBat)->hitDirection + 4) <= 8) {
                     second = 1;
                 }
                 last = 30;
-                if (MATCH_3B7A7C->swing == 4) {
+                if (((MatchState *)MATCH_3B7A7C)->play == 4) {
                     last = 25;
                 }
-                if (ANGLE_3B8424 >= 28) {
+                if (((AtBatState *)gAtBat)->hitDirection >= 28) {
                     second = 3;
                     if (MATCH_3B7A7C->path[last].nearest == 1) {
                         second = 1;
@@ -1390,13 +1391,13 @@ s32 Defense_PickBallChaser(void) {
                         second = 2;
                     }
                 }
-                if (second == 3 && ANGLE_3B8424 < 27) {
+                if (second == 3 && ((AtBatState *)gAtBat)->hitDirection < 27) {
                     second = 4;
                 }
                 if (MATCH_3B7A7C->path[last].nearest == 5) {
                     second = 5;
                 }
-                if (ANGLE_3B8424 <= -28) {
+                if (((AtBatState *)gAtBat)->hitDirection <= -28) {
                     second = 5;
                     if (MATCH_3B7A7C->path[last].nearest == 1) {
                         second = 1;
@@ -1416,7 +1417,7 @@ s32 Defense_PickBallChaser(void) {
         between = 1;
         first = second;
     }
-    hurry = MATCH_3B7A7C->hangTime - 30;
+    hurry = ((MatchState *)MATCH_3B7A7C)->lowFrame - 30;
     if (hurry < 30) {
         hurry = 30;
     }
@@ -1430,7 +1431,7 @@ s32 Defense_PickBallChaser(void) {
     }
     if (who == 1 && Fielder_CalcMarginToPath(0) < 0.0f) {
         who = 4;
-        if (ANGLE_3B8424 < 0) {
+        if (((AtBatState *)gAtBat)->hitDirection < 0) {
             who = 6;
         }
     }
@@ -1466,7 +1467,7 @@ s32 Defense_PickBallChaser(void) {
             left = Fielder_CalcMarginToPath((u8)(who - 1));
             if (left < 0.0f && who == 1) {
                 who = 6;
-                if (ANGLE_3B8424 > 0) {
+                if (((AtBatState *)gAtBat)->hitDirection > 0) {
                     who = 4;
                 }
                 left = Fielder_CalcMarginToPath((u8)(who - 1));
@@ -1474,10 +1475,10 @@ s32 Defense_PickBallChaser(void) {
             if (left < 0.0f) {
                 if (who == 6 && Fielder_CalcMarginToPath(4) > 0.0f) {
                     who = 5;
-                } else if (ANGLE_3B8424 < -25) {
+                } else if (((AtBatState *)gAtBat)->hitDirection < -25) {
                     who = 7;
                 } else {
-                    who = ANGLE_3B8424 > 25 ? 9 : Defense_PickOutfielder();
+                    who = ((AtBatState *)gAtBat)->hitDirection > 25 ? 9 : Defense_PickOutfielder();
                 }
             }
         }
@@ -1489,7 +1490,7 @@ s32 Defense_PickBallChaser(void) {
             } else {
                 FIELD_3B7A7C->hurry = 30;
             }
-            if (*(f32 *)(gAtBat + 0x37634) < 0.0f) {
+            if (((AtBatState *)gAtBat)->keptZ < 0.0f) {
                 Defense_SetBallChaser(0);
                 return (s32)s_planPitcherSoft_3B7A7C;
             }
@@ -1523,7 +1524,7 @@ s32 Defense_PickBallChaser(void) {
             return (s32)s_planLeft_3B7A7C;
         case 8:
             FIELD_3B7A7C->toOutfield = 1;
-            if (*(f32 *)(gAtBat + 0x37634) < 0.0f) {
+            if (((AtBatState *)gAtBat)->keptZ < 0.0f) {
                 Defense_SetBallChaser(7);
                 return (s32)s_planCentreSoft_3B7A7C;
             }
@@ -1568,12 +1569,12 @@ void Defense_SetBallChaser(s32 who) {
         count = 0;
         switch (FIELD_3B7A7C->chosen) {
             case 1:
-                if (MATCH_3B7A7C->swing == 4) {
+                if (((MatchState *)MATCH_3B7A7C)->play == 4) {
                     FIELD_3B7A7C->command = 0x12;
                 }
                 break;
             case 2:
-                if (MATCH_3B7A7C->swing == 4) {
+                if (((MatchState *)MATCH_3B7A7C)->play == 4) {
                     FIELD_3B7A7C->command = 0x21;
                 }
                 break;
@@ -1631,10 +1632,10 @@ void Defense_SetBallChaser(s32 who) {
     }
     if (gReplay != 0) {
         pace = 0.88f * gLegSpeeds[FIELD_3B7A7C->fielder[who].legs];
-        toFirst = Math_GetDistance(FIELD_3B7A7C->fielder[who].x, FIELD_3B7A7C->fielder[who].z, MATCH_3B7A7C->firstX, MATCH_3B7A7C->firstZ);
-        toSecond = Math_GetDistance(FIELD_3B7A7C->fielder[who].x, FIELD_3B7A7C->fielder[who].z, MATCH_3B7A7C->secondX, MATCH_3B7A7C->secondZ);
-        run1 = pace * MATCH_3B7A7C->firstTime;
-        run2 = pace * MATCH_3B7A7C->secondTime;
+        toFirst = Math_GetDistance(FIELD_3B7A7C->fielder[who].x, FIELD_3B7A7C->fielder[who].z, ((MatchState *)MATCH_3B7A7C)->below2mX, ((MatchState *)MATCH_3B7A7C)->below2mZ);
+        toSecond = Math_GetDistance(FIELD_3B7A7C->fielder[who].x, FIELD_3B7A7C->fielder[who].z, ((MatchState *)MATCH_3B7A7C)->below3mX, ((MatchState *)MATCH_3B7A7C)->below3mZ);
+        run1 = pace * ((MatchState *)MATCH_3B7A7C)->below2mFrame;
+        run2 = pace * ((MatchState *)MATCH_3B7A7C)->below3mFrame;
         if (run1 - toFirst < 0.0f || run2 - toSecond < 0.0f) {
             FIELD_3B7A7C->slow = 1;
         }
@@ -1652,7 +1653,7 @@ void Defense_PrepareForHit(void) {
         ((u8 *)gMatch)[i * 0x10 + 0xBC] = Near3B8F40(gMatch->path[i].x, gMatch->path[i].z);
     }
     ((FieldPlay *)gField)->nearNumber = Near3B8F40(gMatch->fallX, gMatch->fallZ);
-    *(s32 *)(gField + 0x4C) = Defense_PickBallChaser();
+    *(s32 *)&((FieldPlay *)gField)->orders = Defense_PickBallChaser();
 }
 
 /* Gives the nine fielders their orders for a batted ball. */
@@ -1731,7 +1732,7 @@ void Defense_GiveStealOrders(void) {
 void Defense_GivePickoffOrders(void) {
     u32 i;
     Defense_SetBallChaser(0);
-    if (gMatch->unk60 != 0) {
+    if (gMatch->pickoff != 0) {
         for (i = 0; i < 9; i++) {
             Fielder_SetOrder(i, s_popNoRunner_3B7A7C);
         }
@@ -1762,11 +1763,11 @@ void Defense_GiveWildPitchOrders(void) {
 
 typedef struct V3B9488 { f32 x; f32 y; } V3B9488;
 static inline void Reset3B9488(s32 i) {
-    gField[(u8)i * 0x150 + 0x2BC] = 9;
-    gField[(u8)i * 0x150 + 0x2BD] = 0;
-    gField[(u8)i * 0x150 + 0x2F1] = 1;
-    *(s8 *)(gField + (u8)i * 0x150 + 0x2F2) = -1;
-    *(s8 *)(gField + (u8)i * 0x150 + 0x2F3) = -1;
+    ((FieldPlay *)gField)->fielder[(u8)i].state = 9;
+    ((FieldPlay *)gField)->fielder[(u8)i].step = 0;
+    ((FieldPlay *)gField)->fielder[(u8)i].going = 1;
+    ((FieldPlay *)gField)->fielder[(u8)i].job = -1;
+    ((FieldPlay *)gField)->fielder[(u8)i].base = -1;
 }
 #pragma dont_inline off
 /* When the inning ends, the fielders walk to their dugout. */
@@ -1775,9 +1776,9 @@ void Defense_GoToDugout(void) {
     u32 i;
     for (i = 0; i < 9; i++) {
         pos = *(V3B9488 *)Ballpark_GetFieldingDugout(gStadium);
-        *(f32 *)(gField + (u8)i * 0x150 + 0x2FC) = pos.x;
-        *(f32 *)(gField + (u8)i * 0x150 + 0x300) = pos.y;
-        if (((FieldPlay *)gField)->unk1DB == 0 || ((FieldPlay *)gField)->chosen != gField[(u8)i * 0x150 + 0x2BE]) {
+        ((FieldPlay *)gField)->fielder[(u8)i].baseX = pos.x;
+        ((FieldPlay *)gField)->fielder[(u8)i].baseZ = pos.y;
+        if (((FieldPlay *)gField)->unk1DB == 0 || ((FieldPlay *)gField)->chosen != ((FieldPlay *)gField)->fielder[(u8)i].number) {
             Reset3B9488(i);
         }
     }
@@ -1788,9 +1789,9 @@ void Defense_GoToDugout(void) {
 void Defense_ResetAfterHomeRun(void) {
     u8 i;
     for (i = 0; i < 9; i++) {
-        gField[i * 0x150 + 0x2BC] = 9;
-        gField[i * 0x150 + 0x2BD] = 0;
-        gField[i * 0x150 + 0x2F1] = 1;
+        ((FieldPlay *)gField)->fielder[i].state = 9;
+        ((FieldPlay *)gField)->fielder[i].step = 0;
+        ((FieldPlay *)gField)->fielder[i].going = 1;
         ((FieldPlay *)gField)->fielder[i].job = -1;
         ((FieldPlay *)gField)->fielder[i].base = -1;
         ((FieldPlay *)gField)->fielder[i].baseX = lbl_1_data_126950[i][0];
@@ -1817,8 +1818,8 @@ void Vec_AddSelf(void *, void *);
 static inline void relay_3B9640(u8 i) {
     if (i < 6) {
         if (FIELD_3B7A7C->fly) {
-            FIELD_3B7A7C->fielder[i].baseX = MATCH_3B7A7C->restX;
-            FIELD_3B7A7C->fielder[i].baseZ = MATCH_3B7A7C->restZ;
+            FIELD_3B7A7C->fielder[i].baseX = ((MatchState *)MATCH_3B7A7C)->secondFallX;
+            FIELD_3B7A7C->fielder[i].baseZ = ((MatchState *)MATCH_3B7A7C)->secondFallZ;
         } else {
             FIELD_3B7A7C->fielder[i].baseX = FIELD_3B7A7C->cutX;
             FIELD_3B7A7C->fielder[i].baseZ = FIELD_3B7A7C->cutZ;
@@ -1842,8 +1843,8 @@ void Fielder_SetOrder(u8 i, void *plan) {
     if (going) {
         switch (job) {
             case -4:
-                FIELD_3B7A7C->fielder[i].baseX = MATCH_3B7A7C->stopX;
-                FIELD_3B7A7C->fielder[i].baseZ = MATCH_3B7A7C->stopZ;
+                FIELD_3B7A7C->fielder[i].baseX = ((MatchState *)MATCH_3B7A7C)->firstX;
+                FIELD_3B7A7C->fielder[i].baseZ = ((MatchState *)MATCH_3B7A7C)->firstZ;
                 break;
             case -1:
                 relay_3B9640(i);
@@ -1852,14 +1853,14 @@ void Fielder_SetOrder(u8 i, void *plan) {
                 job = -1;
                 if (FIELD_3B7A7C->fly) {
                     if (i < 6) {
-                        FIELD_3B7A7C->fielder[i].baseX = MATCH_3B7A7C->restX;
-                        FIELD_3B7A7C->fielder[i].baseZ = MATCH_3B7A7C->restZ;
+                        FIELD_3B7A7C->fielder[i].baseX = ((MatchState *)MATCH_3B7A7C)->secondFallX;
+                        FIELD_3B7A7C->fielder[i].baseZ = ((MatchState *)MATCH_3B7A7C)->secondFallZ;
                     } else if (FIELD_3B7A7C->bases > 2) {
-                        FIELD_3B7A7C->fielder[i].baseX = MATCH_3B7A7C->path[30].x;
-                        FIELD_3B7A7C->fielder[i].baseZ = MATCH_3B7A7C->path[30].z;
+                        FIELD_3B7A7C->fielder[i].baseX = ((MatchState *)MATCH_3B7A7C)->path[30].x;
+                        FIELD_3B7A7C->fielder[i].baseZ = ((MatchState *)MATCH_3B7A7C)->path[30].z;
                     } else {
-                        FIELD_3B7A7C->fielder[i].baseX = MATCH_3B7A7C->wallX;
-                        FIELD_3B7A7C->fielder[i].baseZ = MATCH_3B7A7C->wallZ;
+                        FIELD_3B7A7C->fielder[i].baseX = ((MatchState *)MATCH_3B7A7C)->unk38C;
+                        FIELD_3B7A7C->fielder[i].baseZ = ((MatchState *)MATCH_3B7A7C)->unk390;
                     }
                 } else {
                     relay_3B9640(i);
@@ -1899,8 +1900,8 @@ void Fielder_SetOrder(u8 i, void *plan) {
             }
             case 0:
                 FIELD_3B7A7C->cover[0] = &FIELD_3B7A7C->fielder[i];
-                FIELD_3B7A7C->fielder[i].baseX = 0.4f * MATCH_3B7A7C->landX;
-                FIELD_3B7A7C->fielder[i].baseZ = 0.4f * MATCH_3B7A7C->landZ;
+                FIELD_3B7A7C->fielder[i].baseX = 0.4f * ((MatchState *)MATCH_3B7A7C)->fallX;
+                FIELD_3B7A7C->fielder[i].baseZ = 0.4f * ((MatchState *)MATCH_3B7A7C)->fallZ;
                 break;
             default:
                 if (FIELD_3B7A7C->throwCount <= 1 && i == 2 && job == 1 && (FIELD_3B7A7C->runner[0].from == 0 || FIELD_3B7A7C->runner[0].from == 1)) {
@@ -1953,7 +1954,7 @@ void Fielder_ReturnToPosition(u8 i) {
     } else if (g != 1 || b != -1) {
         return;
     }
-    if (MATCH_3B7A7C->swing == 4 && (FIELD_3B7A7C->chosen == 1 || FIELD_3B7A7C->chosen == 2)) {
+    if (((MatchState *)MATCH_3B7A7C)->play == 4 && (FIELD_3B7A7C->chosen == 1 || FIELD_3B7A7C->chosen == 2)) {
         FieldFielder *man = &FIELD_3B7A7C->fielder[i];
         if (man->number == 3) {
             man->going = 1;
@@ -2083,7 +2084,7 @@ void Fielder_UpdatePlanLooseBall(void) {
                 if (FIELD_3B7A7C->foul != 0) {
                     return;
                 }
-                if (MATCH_3B7A7C->swing != 0) {
+                if (((MatchState *)MATCH_3B7A7C)->play != 0) {
                     return;
                 }
                 FIELD_3B7A7C->pitcherCovers = -1;
@@ -2091,7 +2092,7 @@ void Fielder_UpdatePlanLooseBall(void) {
             offer_3B9DFC();
             return;
         }
-        if (MATCH_3B7A7C->swing == 4) {
+        if (((MatchState *)MATCH_3B7A7C)->play == 4) {
             man->baseX = FIELD_3B7A7C->ballX;
             man->baseZ = FIELD_3B7A7C->ballZ;
             man->going = 1;
@@ -2104,7 +2105,7 @@ void Fielder_UpdatePlanLooseBall(void) {
                 if (FIELD_3B7A7C->foul != 0) {
                     return;
                 }
-                if (MATCH_3B7A7C->swing != 0) {
+                if (((MatchState *)MATCH_3B7A7C)->play != 0) {
                     return;
                 }
                 FIELD_3B7A7C->pitcherCovers = -1;
@@ -2113,8 +2114,8 @@ void Fielder_UpdatePlanLooseBall(void) {
             return;
         }
         if (FIELD_3B7A7C->firstTouch && FIELD_3B7A7C->bounces < 2) {
-            man->baseX = MATCH_3B7A7C->restX;
-            man->baseZ = MATCH_3B7A7C->restZ;
+            man->baseX = ((MatchState *)MATCH_3B7A7C)->secondFallX;
+            man->baseZ = ((MatchState *)MATCH_3B7A7C)->secondFallZ;
             man->going = 1;
             man->job = -1;
             man->base = -1;
@@ -2274,8 +2275,8 @@ void Fielder_GoToRelaySpot(void) {
         man->baseX = FIELD_3B7A7C->near->x / 2.0f;
         man->baseZ = FIELD_3B7A7C->near->z / 2.0f;
     } else {
-        man->baseX = MATCH_3B7A7C->path[15].x;
-        man->baseZ = MATCH_3B7A7C->path[15].z;
+        man->baseX = ((MatchState *)MATCH_3B7A7C)->path[15].x;
+        man->baseZ = ((MatchState *)MATCH_3B7A7C)->path[15].z;
     }
 }
 #pragma fp_contract reset
@@ -2423,8 +2424,8 @@ void Fielder_UpdatePlanOutfield(void) {
         man->going = 1;
         man->job = -1;
         man->base = -1;
-        man->baseX = MATCH_3B7A7C->wallX;
-        man->baseZ = MATCH_3B7A7C->wallZ;
+        man->baseX = ((MatchState *)MATCH_3B7A7C)->unk38C;
+        man->baseZ = ((MatchState *)MATCH_3B7A7C)->unk390;
         return;
     }
     if (FIELD_3B7A7C->hitFence == 0 && (FIELD_3B7A7C->time <= 0xB4 || FIELD_3B7A7C->bounces < 2) && FIELD_3B7A7C->firstTouch == 0) {
@@ -2550,7 +2551,7 @@ void CpuField_MoveStick(s32 i) {
                 man->going = 0;
             }
         } else {
-            if ((FIELD_3B7A7C->throwTarget <= 0 || man->job != FIELD_3B7A7C->throwTarget || man->base != -1) && (man->job <= 0 || MATCH_3B7A7C->swing != 4) && Fielder_IsNearGoal(i)) {
+            if ((FIELD_3B7A7C->throwTarget <= 0 || man->job != FIELD_3B7A7C->throwTarget || man->base != -1) && (man->job <= 0 || ((MatchState *)MATCH_3B7A7C)->play != 4) && Fielder_IsNearGoal(i)) {
                 slow_3BB728(man, 0.8f);
             }
             if (FIELD_3B7A7C->chosen != 0 && (FIELD_3B7A7C->outOfField != 0 || FIELD_3B7A7C->foul != 0) && man->state != 9) {

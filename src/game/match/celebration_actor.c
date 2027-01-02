@@ -9,6 +9,7 @@
 #include "engine/gfx/render_state.h"
 #include "engine/model/model_node.h"
 #include "game/model/model.h"
+#include "game/match/celebration_actor_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -331,10 +332,10 @@ void CelebrationActor_Update(void *arg0) {
     void Model_GetHeadTransform();
     f32 v[12];
     fn_1_319FC0();
-    if (*(s32 *)((char *)arg0 + 0x1C1C) == 9 && *(void **)((char *)arg0 + 0x1C24) != 0) {
+    if (((CelebrationActor *)arg0)->base.kind == 9 && ((CelebrationActor *)arg0)->shade != 0) {
         Model_GetHeadTransform(v, arg0);
-        Node3D_SetLocalMatrix(*(void **)((char *)arg0 + 0x1C24), v);
-        Node3D_SetChanged(*(void **)((char *)arg0 + 0x1C24), 0);
+        Node3D_SetLocalMatrix(((CelebrationActor *)arg0)->shade, v);
+        Node3D_SetChanged(((CelebrationActor *)arg0)->shade, 0);
     }
 }
 

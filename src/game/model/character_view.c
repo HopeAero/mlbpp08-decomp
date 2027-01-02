@@ -1,5 +1,6 @@
 /* CharacterView and Look. Code from 0x14BF54 to 0x14DE9C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/model/texture_set.h"
@@ -1283,7 +1284,7 @@ void *CharacterView_Construct(void *arg0) {
 
     UpdateTask_Create(p);
     *(void **)p = ((u8 *)lbl_1_data_1EB88);
-    p[0x35] = 0;
+    p[OFFSET_OF(CharacterView, unk35)] = 0;
     ((CharacterView *)p)->unk38 = 0;
     ((CharacterView *)p)->unk3C = 0;
     Scene_Init(((CharacterView *)p)->obj40);
@@ -1551,7 +1552,7 @@ extern "C" void CharacterView_Update(u8 *arg0) {
     steps.v = lbl_1_data_1EB10;
     steps.w = lbl_1_data_1EB1C;
     CharacterViewAnim_Update(((CharacterView *)arg0)->obj4790);
-    if (((CharacterView *)arg0)->unk35 && CharacterViewAnim_IsMoving(arg0 + 0x4790) && Model_IsFaceReady(((CharacterView *)arg0)->obj1F70) && Model_IsUniformReady(arg0 + 0x1F70)) {
+    if (((CharacterView *)arg0)->unk35 && CharacterViewAnim_IsMoving(arg0 + OFFSET_OF(CharacterView, obj4790)) && Model_IsFaceReady(((CharacterView *)arg0)->obj1F70) && Model_IsUniformReady(arg0 + OFFSET_OF(CharacterView, obj1F70))) {
         ((Actor14CB60 *)(((CharacterView *)arg0)->obj500))->vf10(1);
     }
     o->index++;
@@ -1576,11 +1577,11 @@ void CharacterView_PlaceObjects(u8 *arg0) {
     u8 d[0x30];
     Model_GetRightHandTransform(a, ((CharacterView *)arg0)->obj1F70);
     Node3D_SetLocalMatrix(((CharacterView *)arg0)->obj4350, a);
-    Model_GetLeftHandTransform(b, arg0 + 0x1F70);
+    Model_GetLeftHandTransform(b, arg0 + OFFSET_OF(CharacterView, obj1F70));
     Node3D_SetLocalMatrix(((CharacterView *)arg0)->obj4460, b);
-    Model_GetBoneTransform(c, arg0 + 0x1F70, 0x12);
+    Model_GetBoneTransform(c, arg0 + OFFSET_OF(CharacterView, obj1F70), 0x12);
     Node3D_SetLocalMatrix(((CharacterView *)arg0)->obj4570, c);
-    Model_GetChestTransform(d, arg0 + 0x1F70);
+    Model_GetChestTransform(d, arg0 + OFFSET_OF(CharacterView, obj1F70));
     Node3D_SetLocalMatrix(((CharacterView *)arg0)->obj4680, d);
 }
 #pragma cplusplus on
@@ -1750,7 +1751,7 @@ extern "C" void CharacterView_ThrowBat(u8 *p) {
         Quat_Normalize(((CharacterView *)p)->obj4850);
         *(s32 *)(p + ((CharacterView *)p)->unk4870 * 4 + 0x4864) += 1;
         for (i = ((CharacterView *)p)->unk4870 + 1; i < 3; i++) {
-            *(s32 *)(p + i * 4 + 0x4864) = 0;
+            *(s32 *)(p + i * 4 + OFFSET_OF(CharacterView, unk4864)) = 0;
         }
         Quat_Destroy(q, -1);
     }
@@ -1767,23 +1768,23 @@ extern "C" void CharacterView_UpdateFlyingBat(u8 *p) {
     Mtx_SetIdentity(&m);
     {
         VecS14DACC q;
-        Quat_Multiply(&q, ((CharacterView *)p)->obj4850, p + 0x4830);
+        Quat_Multiply(&q, ((CharacterView *)p)->obj4850, p + OFFSET_OF(CharacterView, unk4830));
         ((CharacterView *)p)->unk4830 = q.x;
         ((CharacterView *)p)->unk4834 = q.y;
         ((CharacterView *)p)->unk4838 = q.z;
         ((CharacterView *)p)->unk483C = q.w;
         Quat_Destroy(&q, -1);
     }
-    Quat_Normalize(p + 0x4830);
-    Quat_ToMatrix(p + 0x4830, &m);
+    Quat_Normalize(p + OFFSET_OF(CharacterView, unk4830));
+    Quat_ToMatrix(p + OFFSET_OF(CharacterView, unk4830), &m);
     ((CharacterView *)p)->unk4844 -= 0.01f;
     Vec_AddSelf((u8 *)&((CharacterView *)p)->unk4820, (u8 *)&((CharacterView *)p)->unk4840);
-    Mtx_SetTranslation(&m, p + 0x4820);
+    Mtx_SetTranslation(&m, p + OFFSET_OF(CharacterView, unk4820));
     Node3D_SetLocalMatrix(((CharacterView *)p)->obj4570, &m);
     if (((CharacterView *)p)->unk4828 > 100.0f) {
         *(s32 *)(p + ((CharacterView *)p)->unk4870 * 4 + 0x4864) += 1;
         for (i = ((CharacterView *)p)->unk4870 + 1; i < 3; i++) {
-            *(s32 *)(p + i * 4 + 0x4864) = 0;
+            *(s32 *)(p + i * 4 + OFFSET_OF(CharacterView, unk4864)) = 0;
         }
     }
 }
@@ -1797,7 +1798,7 @@ extern "C" void CharacterView_WaitThrowMotion(u8 *arg0) {
     if (CharacterViewAnim_IsThrowStarting(((CharacterView *)arg0)->obj4790)) {
         *(s32 *)(arg0 + ((CharacterView *)arg0)->unk4870 * 4 + 0x4864) = 1;
         for (i = ((CharacterView *)arg0)->unk4870 + 1; i < 3; i += 1) {
-            *(s32 *)(arg0 + i * 4 + 0x4864) = 0;
+            *(s32 *)(arg0 + i * 4 + OFFSET_OF(CharacterView, unk4864)) = 0;
         }
     }
 }

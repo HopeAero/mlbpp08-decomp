@@ -24,16 +24,17 @@
 #include "engine/memory.h"
 #include "engine/model/texture_table.h"
 #include "engine/system/task.h"
+#include "engine/scene/types.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 #pragma cplusplus on
 static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
+    step = ((Node3D *)part)->position.y + step;
+    ((Node3D *)part)->position.y = step;
     if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
+        ((Node3D *)part)->position.y = limit;
         Node3D_SetChanged(part, 1);
     }
 }
@@ -380,15 +381,15 @@ extern "C" Glare_700A5C *LampGlare_Create(Glare_700A5C *self, s32 file, s32 scen
 typedef struct LampGlare {
     /* 0000 */ u8 pad0[0x40];
     /* 0040 */ u8 obj40[0x23C];
-    /* 027C */ u8 obj27C[0x24];
-    /* 02A0 */ u8 obj2A0[0x284];
-    /* 0524 */ void *unk524;
+    /* 027C */ u8 pieceMesh[0x24];
+    /* 02A0 */ u8 modelNode[0x284];
+    /* 0524 */ void *lensFlare;
 } LampGlare;
 /* Removes the glare of the floodlights. */
 extern "C" void *LampGlare_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ModelNode_Destroy(((LampGlare *)arg0)->obj2A0, -1);
-        PieceMesh_Destroy(((LampGlare *)arg0)->obj27C, -1);
+        ModelNode_Destroy(((LampGlare *)arg0)->modelNode, -1);
+        PieceMesh_Destroy(((LampGlare *)arg0)->pieceMesh, -1);
         fn_1_755788(((LampGlare *)arg0)->obj40, -1);
         Task_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -668,27 +669,27 @@ extern "C" s32 LampGlare_Update(Glare_700A5C *self) {
 
 /* Frees the glare of the floodlights and its rings. */
 extern "C" void LampGlare_Release(u8 *arg0) {
-    if (((LampGlare *)arg0)->unk524 != 0) {
-        LensFlare_Destroy(((LampGlare *)arg0)->unk524, 1);
-        ((LampGlare *)arg0)->unk524 = 0;
+    if (((LampGlare *)arg0)->lensFlare != 0) {
+        LensFlare_Destroy(((LampGlare *)arg0)->lensFlare, 1);
+        ((LampGlare *)arg0)->lensFlare = 0;
     }
-    Screen_DetachNode(((LampGlare *)arg0)->obj2A0);
+    Screen_DetachNode(((LampGlare *)arg0)->modelNode);
 }
 
 /* Turns on or off the glare of the floodlights. */
 extern "C" void LampGlare_Show(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     p[0x224] = arg1;
-    if (((u8 *)((LampGlare *)p)->unk524) != 0) {
-        LensFlare_Show(((u8 *)((LampGlare *)p)->unk524), arg1);
+    if (((u8 *)((LampGlare *)p)->lensFlare) != 0) {
+        LensFlare_Show(((u8 *)((LampGlare *)p)->lensFlare), arg1);
     }
     if (arg1 != 0) {
         if (!((p[0x2C4] >> 6) & 1)) {
-            ((VObj10 *)(((LampGlare *)p)->obj2A0))->vf10(1);
+            ((VObj10 *)(((LampGlare *)p)->modelNode))->vf10(1);
         }
     } else {
         if ((p[0x2C4] >> 6) & 1) {
-            ((VObj10 *)(((LampGlare *)p)->obj2A0))->vf10(0);
+            ((VObj10 *)(((LampGlare *)p)->modelNode))->vf10(0);
         }
     }
 }

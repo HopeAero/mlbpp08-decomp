@@ -1,5 +1,6 @@
 /* Replay. Code from 0x53315C to 0x53899C of ovl_main. */
 #include "common.h"
+#include "game/replay/replay_record.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -11,6 +12,8 @@
 #include "game/anim/anim.h"
 #include "game/sound/commentary_queue.h"
 #include "game/replay/replay_data.h"
+#include "game/model/field_model_data.h"
+#include "engine/gfx/types.h"
 
 /* One result to enter in the records: two values, each tried in two tables. */
 
@@ -244,7 +247,7 @@ extern "C" void Replay_StoreCamera(s16 *arg0, u8 *arg1) {
     arg0[3] = P53(v[0], 10.0f);
     arg0[4] = P53(v[1], 10.0f);
     arg0[5] = P53(v[2], 10.0f);
-    arg0[6] = P53(1000.0f, *(f32 *)(arg1 + 0x1D8));
+    arg0[6] = P53(1000.0f, ((Camera *)arg1)->fov);
 }
 #pragma pop
 #pragma push
@@ -327,7 +330,7 @@ static void Vec4Init(f32 *v) {
 /* Keeps the motion of a base umpire after the hit. */
 void Replay_StoreUmpireMotion(s16 *arg0, u8 *arg1) {
     arg0[0] = FieldModel_GetMotion(arg1, 0, 2);
-    arg0[1] = 100.0f * Anim_GetFrame(arg1 + 0x250, 0, 2);
+    arg0[1] = 100.0f * Anim_GetFrame((u8 *)&((FieldModel *)arg1)->model.model.anim, 0, 2);
 }
 
 /* Gives a base umpire the motion the recording has after the hit. */
@@ -337,21 +340,21 @@ void Replay_RestoreUmpireMotion(u16 *__restrict arg0, u8 *arg1) {
         if (v != FieldModel_GetMotion(arg1, 0, 2)) {
             FieldModel_StartMotion(arg1, v, 0, 2);
         }
-        Anim_SetFrame(arg0[1] / 100.0f, arg1 + 0x250, 0, 2);
+        Anim_SetFrame(arg0[1] / 100.0f, (u8 *)&((Model *)arg1)->anim, 0, 2);
     }
 }
 
 /* Keeps the motion and the expression of the pitcher. */
 void Replay_StorePitcherMotion(s16 *arg0, u8 *arg1) {
     arg0[0] = PlateModel_GetMotion(arg1, 0, 2);
-    arg0[1] = 100.0f * Anim_GetFrame(arg1 + 0x250, 0, 2);
+    arg0[1] = 100.0f * Anim_GetFrame((u8 *)&((Model *)arg1)->anim, 0, 2);
     *(u8 *)(arg0 + 2) = Model_GetExpression(arg1);
 }
 
 /* Keeps the motion and the expression of the umpire behind the plate. */
 void Replay_StorePlateUmpireMotion(s16 *arg0, u8 *arg1) {
     arg0[0] = PlateModel_GetMotion(arg1, 0, 2);
-    arg0[1] = 100.0f * Anim_GetFrame(arg1 + 0x250, 0, 2);
+    arg0[1] = 100.0f * Anim_GetFrame((u8 *)&((Model *)arg1)->anim, 0, 2);
     *(u8 *)(arg0 + 2) = Model_GetExpression(arg1);
 }
 
@@ -367,11 +370,11 @@ void Replay_RestorePitcherMotion(u16 *__restrict arg0, u8 *arg1, void *arg2)
     if (id != 0xFFFF) {
         if (id != (u16)PlateModel_GetMotion(arg1, 0, 2)) {
             s32 a = PitchingForm_GetMotion(arg2, (u16)PlateMotion_GetNumber(id));
-            Anim_StartMotion(arg1 + 0x250, PitchingForm_GetFile(arg2), a, 0, 2);
+            Anim_StartMotion((u8 *)&((Model *)arg1)->anim, PitchingForm_GetFile(arg2), a, 0, 2);
             v = PlateMotion_GetNumber(arg0[0]);
             PlateModel_NoteMotion(arg1, 1, (u16)v, 0, 2);
         }
-        Anim_SetFrame((f32)arg0[1] / 100.0f, arg1 + 0x250, 0, 2);
+        Anim_SetFrame((f32)arg0[1] / 100.0f, (u8 *)&((Model *)arg1)->anim, 0, 2);
     }
     Model_SetExpression(arg1, ((u8 *)arg0)[4]);
 }
@@ -384,11 +387,11 @@ void Replay_RestorePlateUmpireMotion(u16 *__restrict arg0, u8 *arg1, void *arg2)
     if (id != 0xFFFF) {
         if (id != (u16)PlateModel_GetMotion(arg1, 0, 2)) {
             s32 a = (s32)UmpireMotions_GetMotion(arg2, (u16)PlateMotion_GetNumber(id));
-            Anim_StartMotion(arg1 + 0x250, UmpireMotions_GetFile(arg2), a, 0, 2);
+            Anim_StartMotion((u8 *)&((Model *)arg1)->anim, UmpireMotions_GetFile(arg2), a, 0, 2);
             v = PlateMotion_GetNumber(arg0[0]);
             PlateModel_NoteMotion(arg1, 1, (u16)v, 0, 2);
         }
-        Anim_SetFrame((f32)arg0[1] / 100.0f, arg1 + 0x250, 0, 2);
+        Anim_SetFrame((f32)arg0[1] / 100.0f, (u8 *)&((Model *)arg1)->anim, 0, 2);
     }
     Model_SetExpression(arg1, ((u8 *)arg0)[4]);
 }
@@ -430,7 +433,7 @@ extern "C" void Replay_StoreBatterPlace(s16 *arg0, u8 *arg1) {
     Pack533B0C(&arg0[1], a.y, 10.0f);
     Pack533B0C(&arg0[2], a.z, 10.0f);
     *(u8 *)&arg0[3] = Model_GetExpression(arg1);
-    arg0[4] = 100.0f * Anim_GetHeadTurn(arg1 + 0x250)[1];
+    arg0[4] = 100.0f * Anim_GetHeadTurn((u8 *)&((Model *)arg1)->anim)[1];
     arg0[5] = 100.0f * Anim_GetHeadTurn(arg1 + 0x250)[2];
 }
 #pragma pop
@@ -455,7 +458,7 @@ extern "C" void Replay_RestoreBatterPlace(const s16 *in, u8 *obj) {
     a.z = in[2] / 10.0f;
     Model_SetPosition(obj, &a);
     Model_SetExpression(obj, *(const u8 *)&in[3]);
-    Anim_SetHeadTurn(obj + 0x250, &Vec4_533C34(0.0f, Unpack100_533C34(in[4]), Unpack100_533C34(in[5])));
+    Anim_SetHeadTurn((u8 *)&((Model *)obj)->anim, &Vec4_533C34(0.0f, Unpack100_533C34(in[4]), Unpack100_533C34(in[5])));
 }
 #pragma ppc_iro_level reset
 #pragma pop
@@ -512,7 +515,7 @@ extern "C" void Replay_StoreMan(s16 *out, Obj_533F24 *obj) {
     Pack533F24(&out[4], b.y, 1000.0f);
     Pack533F24(&out[5], b.z, 1000.0f);
     out[6] = FieldModel_GetMotion(obj, 0, 2);
-    out[7] = 100.0f * Anim_GetFrame((u8 *)obj + 0x250, 0, 2);
+    out[7] = 100.0f * Anim_GetFrame((u8 *)&((Model *)obj)->anim, 0, 2);
     *(u8 *)&out[8] = obj->vf38();
 }
 #pragma pop
@@ -762,7 +765,7 @@ extern "C" void Replay_StoreHitMan(s16 *out, u8 *obj) {
     Pack534B78(&out[3], b.x, 1000.0f);
     Pack534B78(&out[4], b.y, 1000.0f);
     Pack534B78(&out[5], b.z, 1000.0f);
-    out[6] = 100.0f * Anim_GetHeadTurn(obj + 0x250)[1];
+    out[6] = 100.0f * Anim_GetHeadTurn((u8 *)&((FieldModel *)obj)->model.model.anim)[1];
     out[7] = 100.0f * Anim_GetHeadTurn(obj + 0x250)[2];
     *(u8 *)&out[8] = ((Obj_534B78 *)obj)->vf38();
 }
@@ -794,7 +797,7 @@ extern "C" void Replay_RestoreHitFielder(const s16 *in, u8 *obj) {
     b.y = in[4] / 1000.0f;
     b.z = in[5] / 1000.0f;
     Model_SetRotation(obj, &b);
-    Anim_SetHeadTurn(obj + 0x250, &Vec4_534D2C(0.0f, Unpack100_534D2C(in[6]), Unpack100_534D2C(in[7])));
+    Anim_SetHeadTurn((u8 *)&((Model *)obj)->anim, &Vec4_534D2C(0.0f, Unpack100_534D2C(in[6]), Unpack100_534D2C(in[7])));
     ((fn_1_533590_Cls *)obj)->vf10(*(const u8 *)&in[8]);
 }
 #pragma ppc_iro_level reset
@@ -825,7 +828,7 @@ extern "C" void Replay_RestoreHitRunner(const s16 *in, u8 *obj) {
     b.y = in[4] / 1000.0f;
     b.z = in[5] / 1000.0f;
     Model_SetRotation(obj, &b);
-    Anim_SetHeadTurn(obj + 0x250, &Vec4_534EE0(0.0f, Unpack100_534EE0(in[6]), Unpack100_534EE0(in[7])));
+    Anim_SetHeadTurn((u8 *)&((Model *)obj)->anim, &Vec4_534EE0(0.0f, Unpack100_534EE0(in[6]), Unpack100_534EE0(in[7])));
     ((fn_1_533590_Cls *)obj)->vf10(*(const u8 *)&in[8]);
 }
 #pragma ppc_iro_level reset
@@ -855,7 +858,7 @@ extern "C" void Replay_RestoreHitUmpire(const s16 *in, u8 *obj) {
     b.y = in[4] / 1000.0f;
     b.z = in[5] / 1000.0f;
     Model_SetRotation(obj, &b);
-    Anim_SetHeadTurn(obj + 0x250, &Vec4_535094(0.0f, Unpack100_535094(in[6]), Unpack100_535094(in[7])));
+    Anim_SetHeadTurn((u8 *)&((Model *)obj)->anim, &Vec4_535094(0.0f, Unpack100_535094(in[6]), Unpack100_535094(in[7])));
     ((fn_1_533590_Cls *)obj)->vf10(*(const u8 *)&in[8]);
 }
 #pragma ppc_iro_level reset
@@ -906,7 +909,7 @@ void Replay_GetManPlace(const s16 *__restrict in, f32 *__restrict out) {
 
 /* Keeps the look and the motion of the men who do not leave their place: the next batter and the coaches. */
 void Replay_StoreStandingMan(s16 *arg0, struct V5355C8 *arg1) {
-    u8 *p = (u8 *)arg1 + 0x250;
+    u8 *p = (u8 *)&((FieldModel *)arg1)->model.model.anim;
     arg0[0] = 100.0f * Anim_GetHeadTurn(p)[1];
     arg0[1] = 100.0f * Anim_GetHeadTurn(p)[2];
     arg0[2] = FieldModel_GetMotion(arg1, 0, 2);
@@ -937,7 +940,7 @@ static inline void Set_5356B0(u8 *obj, const Anim_5356B0 *p, s32 a, s32 b) {
 #pragma ppc_iro_level 0
 /* Gives a base coach the look and the motion of the recording. */
 extern "C" void Replay_RestoreCoach(const s16 *in, u8 *obj) {
-    Anim_SetHeadTurn(obj + 0x250, &Vec4_5356B0(0.0f, Unpack100_5356B0(in[0]), Unpack100_5356B0(in[1])));
+    Anim_SetHeadTurn((u8 *)&((Model *)obj)->anim, &Vec4_5356B0(0.0f, Unpack100_5356B0(in[0]), Unpack100_5356B0(in[1])));
     Set_5356B0(obj, (const Anim_5356B0 *)&in[2], 0, 2);
     ((fn_1_533590_Cls *)obj)->vf10(*(const u8 *)&in[4]);
 }
@@ -969,7 +972,7 @@ extern "C" void FieldBat_SetTransform(void *, void *);
 #pragma ppc_iro_level 0
 /* Gives the next batter the look and the motion of the recording, with the bat in his hand. */
 extern "C" void Replay_RestoreOnDeckBatter(const s16 *in, u8 *obj, void *dst) {
-    Anim_SetHeadTurn(obj + 0x250, &Vec4_5357F4(0.0f, Unpack100_5357F4(in[0]), Unpack100_5357F4(in[1])));
+    Anim_SetHeadTurn((u8 *)&((Model *)obj)->anim, &Vec4_5357F4(0.0f, Unpack100_5357F4(in[0]), Unpack100_5357F4(in[1])));
     Set_5357F4(obj, (const Anim_5357F4 *)&in[2], 0, 2);
     ((fn_1_533590_Cls *)obj)->vf10(*(const u8 *)&in[4]);
     f32 mtx[12];
@@ -1186,8 +1189,8 @@ extern "C" void Replay_StoreBatterMotion(Model_5362E0 *out, u8 *obj) {
     void *m;
     void *p;
     f32 *v;
-    out->blend = Pack100_5362E0(Anim_GetShare(obj + 0x250));
-    m = (void *)Anim_GetPoseChange(obj + 0x250);
+    out->blend = Pack100_5362E0(Anim_GetShare((u8 *)&((Model *)obj)->anim));
+    m = (void *)Anim_GetPoseChange((u8 *)&((Model *)obj)->anim);
     out->w[0] = Pack100_5362E0(SwingReach_GetSide(m));
     out->w[1] = Pack100_5362E0(SwingReach_GetHeight(m));
     out->w[2] = Pack100_5362E0(SwingReach_GetFrontShare(m));
@@ -1200,29 +1203,29 @@ extern "C" void Replay_StoreBatterMotion(Model_5362E0 *out, u8 *obj) {
         case 3:
         case 4:
         case 0x11:
-            out->frame0 = Pack100_5362E0(Anim_GetFrame(obj + 0x250, 0, 0));
+            out->frame0 = Pack100_5362E0(Anim_GetFrame((u8 *)&((Model *)obj)->anim, 0, 0));
             out->id1 = PlateModel_GetMotion(obj, 0, 1);
-            out->frame1 = Pack100_5362E0(Anim_GetFrame(obj + 0x250, 0, 1));
+            out->frame1 = Pack100_5362E0(Anim_GetFrame((u8 *)&((Model *)obj)->anim, 0, 1));
             break;
         default:
-            out->frame0 = Pack100_5362E0(Anim_GetFrame(obj + 0x250, 0, 2));
+            out->frame0 = Pack100_5362E0(Anim_GetFrame((u8 *)&((Model *)obj)->anim, 0, 2));
             out->id1 = PlateModel_GetMotion(obj, 1, 2);
             if (out->id1 != 0xFFFF) {
-                out->frame1 = Pack100_5362E0(Anim_GetFrame(obj + 0x250, 1, 2));
+                out->frame1 = Pack100_5362E0(Anim_GetFrame((u8 *)&((Model *)obj)->anim, 1, 2));
             }
             break;
         }
     } else if (PlateMotion_IsFromExtraFile(out->id0) != 0) {
-        out->frame0 = Pack100_5362E0(Anim_GetFrame(obj + 0x250, 0, 2));
+        out->frame0 = Pack100_5362E0(Anim_GetFrame((u8 *)&((Model *)obj)->anim, 0, 2));
         out->id1 = PlateModel_GetMotion(obj, 1, 2);
         if (out->id1 != 0xFFFF) {
             (void)obj;
         }
     } else {
-        out->frame0 = Pack100_5362E0(Anim_GetFrame(obj + 0x250, 0, 2));
+        out->frame0 = Pack100_5362E0(Anim_GetFrame((u8 *)&((Model *)obj)->anim, 0, 2));
         out->id1 = PlateModel_GetMotion(obj, 1, 2);
         if (out->id1 != 0xFFFF) {
-            out->frame1 = Pack100_5362E0(Anim_GetFrame(obj + 0x250, 1, 2));
+            out->frame1 = Pack100_5362E0(Anim_GetFrame((u8 *)&((Model *)obj)->anim, 1, 2));
         }
     }
     out->held = BatModel_GetState(PlateBatterModel_GetBat(obj));
@@ -1275,7 +1278,7 @@ static inline void SetRot_5366AC(void *p, const s16 *in) {
 }
 static inline f32 Unpack100_5366AC(s16 v) { return v / 100.0f; }
 static inline void Blend_5366AC(void *m, u8 *obj, f32 a, f32 b, f32 c, f32 d) {
-    SwingReach_SetAim(m, (void *)Anim_IsMirrored(obj + 0x250), a, b, c, d);
+    SwingReach_SetAim(m, (void *)Anim_IsMirrored((u8 *)&((Model *)obj)->anim), a, b, c, d);
 }
 #pragma ppc_iro_level 0
 /* Gives the batter the motions, the mix, the reach and the bat of the recording. */
@@ -1283,7 +1286,7 @@ extern "C" void Replay_RestoreBatterMotion(const Model_5366AC *in, u8 *obj, void
     void *m;
     u8 *q1, *q2, *q3, *q4, *q5, *q6, *q7, *q8, *q9, *q10;
     void *p;
-    m = (void *)Anim_GetPoseChange(obj + 0x250);
+    m = (void *)Anim_GetPoseChange((u8 *)&((Model *)obj)->anim);
     PoseChange_SetOn(m, 0);
     if (in->id0 == 0xFFFF) {
         (void)obj;
@@ -1294,19 +1297,19 @@ extern "C" void Replay_RestoreBatterMotion(const Model_5366AC *in, u8 *obj, void
             case 0x11:
             if (PlateMotion_IsLegsApart(in->id0) != 0) {
                 if (in->id0 != F53C_5366AC(obj, 0, 0)) {
-                    q1 = obj + 0x250;
+                    q1 = (u8 *)&((Model *)obj)->anim;
                     Anim_FadeToLegsAndTrunk(q1, BattingForm_GetFile(a), BattingForm_GetMotion(a, F200_5366AC(in->id1)), 60.0f, BattingForm_GetFile(a), BattingForm_GetMotion(a, F200_5366AC(in->id0)));
                     PlateModel_NoteLegsAndTrunk(obj, 1, F200_5366AC(in->id1), F200_5366AC(in->id0));
                 } else if (in->id1 != F53C_5366AC(obj, 0, 1)) {
                     switch (F200_5366AC(F53C_5366AC(obj, 0, 1))) {
                         case 3:
                         case 0x11:
-                        q2 = obj + 0x250;
+                        q2 = (u8 *)&((Model *)obj)->anim;
                         Anim_FadeToMotion(q2, BattingForm_GetFile(a), BattingForm_GetMotion(a, F200_5366AC(in->id1)), 10.0f, 1);
                         PlateModel_NotePartMotion(obj, 1, F200_5366AC(in->id1), 1);
                         break;
                         default:
-                        q3 = obj + 0x250;
+                        q3 = (u8 *)&((Model *)obj)->anim;
                         Anim_FadeToMotion(q3, BattingForm_GetFile(a), BattingForm_GetMotion(a, F200_5366AC(in->id1)), 10.0f, 1);
                         PlateModel_NotePartMotion(obj, 1, F200_5366AC(in->id1), 1);
                         break;
@@ -1314,36 +1317,36 @@ extern "C" void Replay_RestoreBatterMotion(const Model_5366AC *in, u8 *obj, void
                 }
             } else {
                 if (in->id0 != F53C_5366AC(obj, 0, 0)) {
-                    q4 = obj + 0x250;
+                    q4 = (u8 *)&((Model *)obj)->anim;
                     Anim_StartMotion(q4, BattingForm_GetFile(a), BattingForm_GetMotion(a, F200_5366AC(in->id0)), 0, 0);
                     PlateModel_NoteMotion(obj, 1, F200_5366AC(in->id0), 0, 0);
                 }
                 if (in->id1 != F53C_5366AC(obj, 0, 1)) {
-                    q5 = obj + 0x250;
+                    q5 = (u8 *)&((Model *)obj)->anim;
                     Anim_StartMotion(q5, BattingForm_GetFile(a), BattingForm_GetMotion(a, F200_5366AC(in->id1)), 0, 1);
                     PlateModel_NoteMotion(obj, 1, F200_5366AC(in->id1), 0, 1);
                 }
             }
-            Anim_SetFrame(in->frame0 / 100.0f, obj + 0x250, 0, 0);
-            Anim_SetFrame(in->frame1 / 100.0f, obj + 0x250, 0, 1);
+            Anim_SetFrame(in->frame0 / 100.0f, (u8 *)&((Model *)obj)->anim, 0, 0);
+            Anim_SetFrame(in->frame1 / 100.0f, (u8 *)&((Model *)obj)->anim, 0, 1);
             break;
             default:
             if (in->id1 == 0xFFFF) {
                 if (in->id0 != F53C_5366AC(obj, 0, 2)) {
-                    q6 = obj + 0x250;
+                    q6 = (u8 *)&((Model *)obj)->anim;
                     Anim_StartMotion(q6, BattingForm_GetFile(a), BattingForm_GetMotion(a, F200_5366AC(in->id0)), 0, 2);
                     PlateModel_NoteMotion(obj, 1, F200_5366AC(in->id0), 0, 2);
                 }
-                Anim_SetFrame(in->frame0 / 100.0f, obj + 0x250, 0, 2);
+                Anim_SetFrame(in->frame0 / 100.0f, (u8 *)&((Model *)obj)->anim, 0, 2);
             } else {
                 if (in->id0 != F53C_5366AC(obj, 0, 2) || in->id1 != F53C_5366AC(obj, 1, 2)) {
-                    q7 = obj + 0x250;
+                    q7 = (u8 *)&((Model *)obj)->anim;
                     Anim_StartTwoMotions(q7, BattingForm_GetFile(a), BattingForm_GetMotion(a, F200_5366AC(in->id0)), 2, BattingForm_GetFile(a), BattingForm_GetMotion(a, F200_5366AC(in->id1)), 2);
                     PlateModel_NoteTwoMotions(obj, 1, F200_5366AC(in->id0), 2, F200_5366AC(in->id1), 2);
                     Anim_SetShare(q7, in->blend / 100.0f);
                 }
-                Anim_SetFrame(in->frame0 / 100.0f, obj + 0x250, 0, 2);
-                Anim_SetFrame(in->frame1 / 100.0f, obj + 0x250, 1, 2);
+                Anim_SetFrame(in->frame0 / 100.0f, (u8 *)&((Model *)obj)->anim, 0, 2);
+                Anim_SetFrame(in->frame1 / 100.0f, (u8 *)&((Model *)obj)->anim, 1, 2);
             }
             if ((F200_5366AC(in->id0) >= 6 && F200_5366AC(in->id0) <= 0x10) || (F200_5366AC(in->id0) >= 0x15 && F200_5366AC(in->id0) <= 0x26)) {
                 PoseChange_SetOn(m, 1);
@@ -1354,31 +1357,31 @@ extern "C" void Replay_RestoreBatterMotion(const Model_5366AC *in, u8 *obj, void
     } else if (PlateMotion_IsFromExtraFile(in->id0) != 0) {
         if (in->id1 == 0xFFFF) {
             if (in->id0 != F53C_5366AC(obj, 0, 2)) {
-                q8 = obj + 0x250;
+                q8 = (u8 *)&((Model *)obj)->anim;
                 Anim_StartMotion(q8, BatterExtraMotions_GetFile(c), (s32)BatterExtraMotions_GetMotion(c, F200_5366AC(in->id0)), 0, 2);
                 PlateModel_NoteExtraMotion(obj, F200_5366AC(in->id0), 0, 2);
             }
-            Anim_SetFrame(in->frame0 / 100.0f, obj + 0x250, 0, 2);
+            Anim_SetFrame(in->frame0 / 100.0f, (u8 *)&((Model *)obj)->anim, 0, 2);
         } else {
             (void)obj;
         }
     } else {
         if (in->id1 == 0xFFFF) {
             if (in->id0 != F53C_5366AC(obj, 0, 2)) {
-                q9 = obj + 0x250;
+                q9 = (u8 *)&((Model *)obj)->anim;
                 Anim_StartMotion(q9, BatterSharedMotions_GetFile(b), (s32)BatterSharedMotions_GetMotion(b, F200_5366AC(in->id0)), 0, 2);
                 PlateModel_NoteMotion(obj, 0, F200_5366AC(in->id0), 0, 2);
             }
-            Anim_SetFrame(in->frame0 / 100.0f, obj + 0x250, 0, 2);
+            Anim_SetFrame(in->frame0 / 100.0f, (u8 *)&((Model *)obj)->anim, 0, 2);
         } else {
             if (in->id0 != F53C_5366AC(obj, 0, 2) || in->id1 != F53C_5366AC(obj, 1, 2)) {
-                q10 = obj + 0x250;
+                q10 = (u8 *)&((Model *)obj)->anim;
                 Anim_StartTwoMotions(q10, BatterSharedMotions_GetFile(b), (s32)BatterSharedMotions_GetMotion(b, F200_5366AC(in->id0)), 2, BatterSharedMotions_GetFile(b), (s32)BatterSharedMotions_GetMotion(b, F200_5366AC(in->id1)), 2);
                 PlateModel_NoteTwoMotions(obj, 0, F200_5366AC(in->id0), 2, F200_5366AC(in->id1), 2);
                 Anim_SetShare(q10, in->blend / 100.0f);
             }
-            Anim_SetFrame(in->frame0 / 100.0f, obj + 0x250, 0, 2);
-            Anim_SetFrame(in->frame1 / 100.0f, obj + 0x250, 1, 2);
+            Anim_SetFrame(in->frame0 / 100.0f, (u8 *)&((Model *)obj)->anim, 0, 2);
+            Anim_SetFrame(in->frame1 / 100.0f, (u8 *)&((Model *)obj)->anim, 1, 2);
         }
         if ((F200_5366AC(in->id0) >= 0x33 && F200_5366AC(in->id0) <= 0x37) || (F200_5366AC(in->id0) >= 0x42 && F200_5366AC(in->id0) <= 0x45)) {
             PoseChange_SetOn(m, 1);
@@ -1400,17 +1403,17 @@ extern "C" void Replay_RestoreBatterMotion(const Model_5366AC *in, u8 *obj, void
 extern s32 PlateMotion_IsFourWay(s32);
 /* Keeps every frame the catcher's motion, or the four he mixes to reach the ball, and his expression. */
 void Replay_StoreCatcherMotion(u8 *arg0, u8 *arg1) {
-    *arg0 = Model_GetExpression(arg1);
-    arg0[0xC] = 100.0f * Anim_GetFourWayShare(arg1 + 0x250);
-    arg0[0xD] = 100.0f * Anim_GetFourWayCross(arg1 + 0x250);
-    *(s16 *)(arg0 + 2) = PlateModel_GetMotion(arg1, 0, 2);
-    if (PlateMotion_IsFourWay(*(u16 *)(arg0 + 2)) != 0) {
-        *(s16 *)(arg0 + 4) = PlateModel_GetMotion(arg1, 1, 2);
-        *(s16 *)(arg0 + 6) = PlateModel_GetMotion(arg1, 2, 2);
-        *(s16 *)(arg0 + 8) = PlateModel_GetMotion(arg1, 3, 2);
-        *(s16 *)(arg0 + 0xA) = 100.0f * Anim_GetFrame(arg1 + 0x250, 0, 2);
+    ((ReplayCatcherMotion *)arg0)->expression = Model_GetExpression(arg1);
+    ((ReplayCatcherMotion *)arg0)->share = 100.0f * Anim_GetFourWayShare((u8 *)&((Model *)arg1)->anim);
+    ((ReplayCatcherMotion *)arg0)->cross = 100.0f * Anim_GetFourWayCross(arg1 + 0x250);
+    ((ReplayCatcherMotion *)arg0)->motions[0] = PlateModel_GetMotion(arg1, 0, 2);
+    if (PlateMotion_IsFourWay(((u16)((ReplayCatcherMotion *)arg0)->motions[0])) != 0) {
+        ((ReplayCatcherMotion *)arg0)->motions[1] = PlateModel_GetMotion(arg1, 1, 2);
+        ((ReplayCatcherMotion *)arg0)->motions[2] = PlateModel_GetMotion(arg1, 2, 2);
+        ((ReplayCatcherMotion *)arg0)->motions[3] = PlateModel_GetMotion(arg1, 3, 2);
+        ((ReplayCatcherMotion *)arg0)->frame = 100.0f * Anim_GetFrame(arg1 + 0x250, 0, 2);
     } else {
-        *(s16 *)(arg0 + 0xA) = 100.0f * Anim_GetFrame(arg1 + 0x250, 0, 2);
+        ((ReplayCatcherMotion *)arg0)->frame = 100.0f * Anim_GetFrame(arg1 + 0x250, 0, 2);
     }
 }
 #pragma push
@@ -1426,17 +1429,17 @@ extern "C" void PlateModel_NoteFourMotions(void *, s32, u16, s32, u16, s32, u16,
 extern "C" void Replay_RestoreCatcherMotion(const Pose_537418 *in, u8 *obj, void *a) {
     if (in->id[0] != 0xFFFF) {
         if (PlateMotion_IsFourWay(in->id[0]) != 0) {
-            Anim_StartFourMotions(obj + 0x250, CatcherMotions_GetFile(a), (s32)CatcherMotions_GetMotion(a, F200_537418(in->id[0])), 2, CatcherMotions_GetFile(a), (s32)CatcherMotions_GetMotion(a, F200_537418(in->id[1])), 2, CatcherMotions_GetFile(a), (s32)CatcherMotions_GetMotion(a, F200_537418(in->id[2])), 2, CatcherMotions_GetFile(a), (s32)CatcherMotions_GetMotion(a, F200_537418(in->id[3])), 2);
+            Anim_StartFourMotions((u8 *)&((Model *)obj)->anim, CatcherMotions_GetFile(a), (s32)CatcherMotions_GetMotion(a, F200_537418(in->id[0])), 2, CatcherMotions_GetFile(a), (s32)CatcherMotions_GetMotion(a, F200_537418(in->id[1])), 2, CatcherMotions_GetFile(a), (s32)CatcherMotions_GetMotion(a, F200_537418(in->id[2])), 2, CatcherMotions_GetFile(a), (s32)CatcherMotions_GetMotion(a, F200_537418(in->id[3])), 2);
             PlateModel_NoteFourMotions(obj, 0, F200_537418(in->id[0]), 2, F200_537418(in->id[1]), 2, F200_537418(in->id[2]), 2, F200_537418(in->id[3]), 2);
             Anim_SetFourWayShare(obj + 0x250, in->u / 100.0f);
             Anim_SetFourWayCross(obj + 0x250, in->v / 100.0f);
         } else {
             u32 id = in->id[0];
             if (id != F53C_537418(obj, 0, 2)) {
-                Anim_StartMotion(obj + 0x250, CatcherMotions_GetFile(a), (s32)CatcherMotions_GetMotion(a, F200_537418(id)), 0, 2);
+                Anim_StartMotion((u8 *)&((Model *)obj)->anim, CatcherMotions_GetFile(a), (s32)CatcherMotions_GetMotion(a, F200_537418(id)), 0, 2);
                 PlateModel_NoteMotion(obj, 0, F200_537418(id), 0, 2);
             }
-            Anim_SetFrame(in->frame / 100.0f, obj + 0x250, 0, 2);
+            Anim_SetFrame(in->frame / 100.0f, (u8 *)&((Model *)obj)->anim, 0, 2);
         }
     }
 }
@@ -1469,7 +1472,7 @@ extern "C" void Replay_StorePitchMark(s16 *out, u8 *obj) {
 void Replay_StoreFielderMotion(s16 *arg0, u8 *arg1) {
     u8 *p;
     arg0[0] = FieldModel_GetMotion(arg1, 0, 0);
-    p = arg1 + 0x250;
+    p = (u8 *)&((FieldModel *)arg1)->model.model.anim;
     arg0[1] = 100.0f * Anim_GetFrame(p, 0, 0);
     arg0[2] = FieldModel_GetMotion(arg1, 0, 1);
     arg0[3] = 100.0f * Anim_GetFrame(p, 0, 1);
@@ -1483,21 +1486,21 @@ void Replay_RestoreFielderMotion(u16 *__restrict arg0, u8 *arg1) {
         if (v != FieldModel_GetMotion(arg1, 0, 0)) {
             FieldModel_AddMotion(arg1, v, 0, 0);
         }
-        Anim_SetFrame(arg0[1] / 100.0f, arg1 + 0x250, 0, 0);
+        Anim_SetFrame(arg0[1] / 100.0f, (u8 *)&((Model *)arg1)->anim, 0, 0);
     }
     v = arg0[2];
     if (v != 0xFFFF) {
         if (v != FieldModel_GetMotion(arg1, 0, 1)) {
             FieldModel_AddMotion(arg1, v, 0, 1);
         }
-        Anim_SetFrame(arg0[3] / 100.0f, arg1 + 0x250, 0, 1);
+        Anim_SetFrame(arg0[3] / 100.0f, (u8 *)&((Model *)arg1)->anim, 0, 1);
     }
 }
 
 /* Keeps every frame the motion of a runner. */
 void Replay_StoreRunnerMotion(s16 *arg0, u8 *arg1) {
     arg0[0] = FieldModel_GetMotion(arg1, 0, 2);
-    arg0[1] = 100.0f * Anim_GetFrame(arg1 + 0x250, 0, 2);
+    arg0[1] = 100.0f * Anim_GetFrame((u8 *)&((FieldModel *)arg1)->model.model.anim, 0, 2);
 }
 
 #pragma cplusplus on
@@ -1508,7 +1511,7 @@ extern "C" s32 Motion_IsNeverMirrored(u16);
    turned around. */
 extern "C" void Replay_RestoreRunnerMotion(const u16 *in, u8 *obj) {
     if (Motion_IsNeverMirrored(in[0]) != 0) {
-        Anim_SetMirrored(obj + 0x250, 0);
+        Anim_SetMirrored((u8 *)&((Model *)obj)->anim, 0);
     }
     switch (in[0]) {
     case 0x31B:
@@ -1532,7 +1535,7 @@ extern "C" void Replay_RestoreRunnerMotion(const u16 *in, u8 *obj) {
     if (in[0] != FieldModel_GetMotion(obj, 0, 2)) {
         FieldModel_StartMotion(obj, in[0], 0, 2);
     }
-    Anim_SetFrame(in[1] / 100.0f, obj + 0x250, 0, 2);
+    Anim_SetFrame(in[1] / 100.0f, (u8 *)&((Model *)obj)->anim, 0, 2);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -1592,9 +1595,9 @@ extern "C" void Replay_StorePitcherLook(u8 *out, void *obj) {
     Model_CopyLook(obj, out);
     Vec4_537C80 a;
     a = *(const Vec4_537C80 *)Model_GetPosition(obj);
-    Pack_537C80((s16 *)(out + 0x54), a.x, 10.0f);
-    Pack_537C80((s16 *)(out + 0x56), a.y, 10.0f);
-    Pack_537C80((s16 *)(out + 0x58), a.z, 10.0f);
+    Pack_537C80(&((ReplayLook *)out)->place[0], a.x, 10.0f);
+    Pack_537C80(&((ReplayLook *)out)->place[1], a.y, 10.0f);
+    Pack_537C80(&((ReplayLook *)out)->place[2], a.z, 10.0f);
 }
 #pragma pop
 
@@ -1605,15 +1608,15 @@ extern "C" void Model_ApplyLook(void *, void *);
 /* Dresses the pitcher of the replay and puts him in his place. */
 extern "C" void Replay_RestorePitcherLook(const u8 *__restrict arg0, u8 *arg1) {
     Model_ApplyLook(arg1, (void *)arg0);
-    if (*(const s32 *)(arg0 + 4) == 0) {
-        Anim_SetMirrored(arg1 + 0x250, 0);
+    if (((const ReplayLook *)arg0)->mirrored == 0) {
+        Anim_SetMirrored((u8 *)&((Model *)arg1)->anim, 0);
     } else {
-        Anim_SetMirrored(arg1 + 0x250, 1);
+        Anim_SetMirrored((u8 *)&((Model *)arg1)->anim, 1);
     }
     Vec4A16 v;
-    v.x = *(const s16 *)(arg0 + 0x54) / 10.0f;
-    v.y = *(const s16 *)(arg0 + 0x56) / 10.0f;
-    v.z = *(const s16 *)(arg0 + 0x58) / 10.0f;
+    v.x = ((const ReplayLook *)arg0)->place[0] / 10.0f;
+    v.y = ((const ReplayLook *)arg0)->place[1] / 10.0f;
+    v.z = ((const ReplayLook *)arg0)->place[2] / 10.0f;
     Model_SetPosition(arg1, &v);
 }
 #pragma dont_inline reset
@@ -1635,12 +1638,12 @@ void Replay_RestoreBatterLook(void *arg0, void *arg1) {
     extern void BatModel_SetType(void *, s32);
     extern void BatModel_SetSide(void *, s32);
     Model_ApplyLook(arg1, arg0);
-    BatModel_SetType(PlateBatterModel_GetBat(arg1), M2C_FIELD(arg0, s32 *, 0x54));
-    if (((Replay *)arg0)->unk4 == 0) {
-        Anim_SetMirrored((u8 *)arg1 + 0x250, 0);
+    BatModel_SetType(PlateBatterModel_GetBat(arg1), ((ReplayLook *)arg0)->batType);
+    if (((ReplayLook *)arg0)->mirrored == 0) {
+        Anim_SetMirrored((u8 *)&((Model *)arg1)->anim, 0);
         BatModel_SetSide(PlateBatterModel_GetBat(arg1), 0);
     } else {
-        Anim_SetMirrored((u8 *)arg1 + 0x250, 1);
+        Anim_SetMirrored((u8 *)&((Model *)arg1)->anim, 1);
         BatModel_SetSide(PlateBatterModel_GetBat(arg1), 1);
     }
 }
@@ -1662,9 +1665,9 @@ void Replay_RestoreFielderLook(void *arg0, void *arg1) {
     extern void Model_ApplyLook(void *, void *);
     Model_ApplyLook(arg1, arg0);
     if (M2C_FIELD(arg0, s32 *, 0x4) == 0) {
-        Anim_SetMirrored((u8 *)arg1 + 0x250, 0);
+        Anim_SetMirrored((u8 *)&((Model *)arg1)->anim, 0);
     } else {
-        Anim_SetMirrored((u8 *)arg1 + 0x250, 1);
+        Anim_SetMirrored((u8 *)&((Model *)arg1)->anim, 1);
     }
 }
 
@@ -1673,9 +1676,9 @@ void Replay_RestoreCatcherLook(void *arg0, void *arg1) {
     extern void Model_ApplyLook(void *, void *);
     Model_ApplyLook(arg1, arg0);
     if (M2C_FIELD(arg0, s32 *, 0x4) == 0) {
-        Anim_SetMirrored((u8 *)arg1 + 0x250, 0);
+        Anim_SetMirrored((u8 *)&((Model *)arg1)->anim, 0);
     } else {
-        Anim_SetMirrored((u8 *)arg1 + 0x250, 1);
+        Anim_SetMirrored((u8 *)&((Model *)arg1)->anim, 1);
     }
 }
 
@@ -1701,7 +1704,7 @@ void Replay_StoreHitRunnerLook(void *arg0, void *arg1) {
 void Replay_RestoreRunnerLook(void *arg0, u8 *arg1) {
     extern void Model_ApplyLook(void *, void *);
     Model_ApplyLook(arg1, arg0);
-    Anim_SetMirrored(arg1 + 0x250, 0);
+    Anim_SetMirrored((u8 *)&((Model *)arg1)->anim, 0);
 }
 
 #pragma push
@@ -1720,14 +1723,14 @@ extern "C" void Replay_StoreOnDeckLook(u8 *out, void *obj) {
     Model_CopyLook(obj, out);
     Vec4_538118 a;
     a = *(const Vec4_538118 *)Model_GetPosition(obj);
-    Pack_538118((s16 *)(out + 0x54), a.x, 10.0f);
-    Pack_538118((s16 *)(out + 0x56), a.y, 10.0f);
-    Pack_538118((s16 *)(out + 0x58), a.z, 10.0f);
+    Pack_538118(&((ReplayLook *)out)->place[0], a.x, 10.0f);
+    Pack_538118(&((ReplayLook *)out)->place[1], a.y, 10.0f);
+    Pack_538118(&((ReplayLook *)out)->place[2], a.z, 10.0f);
     Vec4_538118 b;
     b = *(const Vec4_538118 *)Model_GetRotation(obj);
-    Pack_538118((s16 *)(out + 0x5A), b.x, 1000.0f);
-    Pack_538118((s16 *)(out + 0x5C), b.y, 1000.0f);
-    Pack_538118((s16 *)(out + 0x5E), b.z, 1000.0f);
+    Pack_538118(&((ReplayLook *)out)->turn[0], b.x, 1000.0f);
+    Pack_538118(&((ReplayLook *)out)->turn[1], b.y, 1000.0f);
+    Pack_538118(&((ReplayLook *)out)->turn[2], b.z, 1000.0f);
 }
 #pragma pop
 #pragma push
@@ -1742,12 +1745,12 @@ extern "C" void Model_SetPosition(void *, void *);
 extern "C" void Model_SetRotation(void *, void *);
 /* Dresses the next batter of the replay and puts him in his place. */
 extern "C" void Replay_RestoreOnDeckLook(u8 *data, u8 *obj, void *arg2) {
-    const s16 *in = (const s16 *)(data + 0x54);
+    const s16 *in = ((ReplayLook *)data)->place;
     Model_ApplyLook(obj, data);
-    if (*(s32 *)(data + 4) == 0) {
-        Anim_SetMirrored(obj + 0x250, 0);
+    if (((ReplayLook *)data)->mirrored == 0) {
+        Anim_SetMirrored((u8 *)&((Model *)obj)->anim, 0);
     } else {
-        Anim_SetMirrored(obj + 0x250, 1);
+        Anim_SetMirrored((u8 *)&((Model *)obj)->anim, 1);
     }
     Vec4_538278 a;
     a.x = in[0] / 10.0f;
@@ -1892,7 +1895,7 @@ struct Tape_5387F0 { Key_5387F0 keys[0x36050 / 0x188]; u8 pad[0x36050 % 0x188]; 
 /* Gives a frame of the recording: the one kept, or one worked out between two when the frame was not kept. */
 extern "C" void Replay_ReadKey(const Tape_5387F0 *tape, Key_5387F0 *dst, u16 frame, s32 kind) {
     if (frame % 3 == 0) {
-        memcpy(dst, &tape->keys[frame / 3], sizeof(Key_5387F0));
+        memcpy(dst, (Key_5387F0 *)((ReplayRecording *)tape)->keys[frame / 3], sizeof(Key_5387F0));
     } else {
         u16 lo, hi, cut; s32 last;
         memset(dst, 0, sizeof(Key_5387F0));
@@ -1915,7 +1918,7 @@ extern "C" void Replay_ReadKey(const Tape_5387F0 *tape, Key_5387F0 *dst, u16 fra
             hi--;
         }
         if (lo == hi) {
-            memcpy(dst, &tape->keys[lo], sizeof(Key_5387F0));
+            memcpy(dst, (Key_5387F0 *)((ReplayRecording *)tape)->keys[lo], sizeof(Key_5387F0));
         } else {
             f32 t = (frame - lo * 3) / 3.0f;
             Replay_MixKeys((u8 *)dst, tape->keys[lo].data, tape->keys[hi].data, t, kind);

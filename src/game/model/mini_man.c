@@ -1,5 +1,7 @@
 /* MiniMan and Hud. Code from 0x51048C to 0x511864 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/model/mini_man_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -282,7 +284,7 @@ extern s32 Match_IsSeasonMode(void);
 
 #pragma cplusplus on
 
-static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
+static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = (u8 *)&((GlyphText *)self)->list.head; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -658,40 +660,16 @@ extern f32 lbl_1_rodata_35918[8];
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-typedef struct MiniMan {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ s32 unk4;
-    /* 0008 */ void *unk8;
-    /* 000C */ void *unkC;
-    /* 0010 */ void *unk10;
-    /* 0014 */ u8 pad14[0x4];
-    /* 0018 */ s32 unk18;
-    /* 001C */ u8 pad1C[0x1E];
-    /* 003A */ u16 unk3A;
-    /* 003C */ u8 pad3C[0x2A];
-    /* 0066 */ u16 unk66;
-    /* 0068 */ u8 pad68[0x78];
-    /* 00E0 */ s16 unkE0;
-    /* 00E2 */ s16 unkE2;
-    /* 00E4 */ u8 padE4[0x4];
-    /* 00E8 */ s16 unkE8;
-    /* 00EA */ s16 unkEA;
-    /* 00EC */ s16 unkEC;
-    /* 00EE */ s16 unkEE;
-    /* 00F0 */ u8 padF0[0xAC];
-    /* 019C */ u8 obj19C[0x28];
-    /* 01C4 */ u8 obj1C4[0x4];
-} MiniMan;
 /* Prepares one of the little men of the small field. */
 u8 *MiniMan_Create(u8 *arg0, void *arg1_, s32 arg2, f32 a, f32 b) {
     s32 arg1 = (s32)arg1_;
-    *(void **)arg0 = ((u32 *)lbl_1_data_143ED8);
+    ((MiniMan *)arg0)->vtbl = ((u32 *)lbl_1_data_143ED8);
     ((MiniMan *)arg0)->unk4 = arg1;
-    arg0[0x20] = arg2;
-    PaletteCopy_Init(((MiniMan *)arg0)->obj19C);
-    PaletteCopy_Init(((MiniMan *)arg0)->obj1C4);
-    arg0[0x1EC] = 0;
-    arg0[0x22] = 0xFF;
+    ((MiniMan *)arg0)->unk20 = arg2;
+    PaletteCopy_Init(((MiniMan *)arg0)->paletteCopy19C);
+    PaletteCopy_Init(((MiniMan *)arg0)->paletteCopy1C4);
+    ((MiniMan *)arg0)->unk1EC = 0;
+    ((MiniMan *)arg0)->unk22 = 0xFF;
     ((MiniMan *)arg0)->unk18 = 0;
     MiniMan_Build(arg0, a, b);
     return arg0;
@@ -716,13 +694,13 @@ extern "C" Cls510518 *MiniMan_Destroy(Cls510518 *arg0, s32 arg1) {
         s32 off, i;
         arg0->vt = ((u32 *)lbl_1_data_143ED8);
         for (i = 0, off = 0; i < 4; i++, off += 4) {
-            VCls501FE8 **slot = (VCls501FE8 **)((u8 *)arg0 + off + 8);
+            VCls501FE8 **slot = (VCls501FE8 **)((u8 *)arg0 + off + OFFSET_OF(MiniMan, unk8));
             VCls501FE8 *obj = *slot;
             if (obj != 0) {
                 if (obj != 0) {
                     obj->vf08(1);
                 }
-                slot = (VCls501FE8 **)((u8 *)arg0 + off + 8);
+                slot = (VCls501FE8 **)((u8 *)arg0 + off + OFFSET_OF(MiniMan, unk8));
                 *slot = 0;
             }
             *slot = 0;
@@ -832,12 +810,12 @@ void MiniMan_Mirror(u8 *self) {
     s16 a, b, c, d;
     f32 x;
     for (i = 0; i < ((MiniMan *)self)->unk3A; i++) {
-        if (*(u32 *)(self + i * 4 + 0xD0) & 1) *(s32 *)(self + i * 0x1C + 0x7C) = 0;
-        else *(s32 *)(self + i * 0x1C + 0x7C) = 0x40;
+        if (((MiniMan *)self)->unkD0[i] & 1) *(s32 *)(self + i * 0x1C + OFFSET_OF(MiniMan, items7C)) = 0;
+        else *(s32 *)(self + i * 0x1C + OFFSET_OF(MiniMan, items7C)) = 0x40;
     }
     for (i = 1; i < ((MiniMan *)self)->unk66; i++) {
-        if (*(u32 *)(self + i * 4 + 0x184) & 1) *(s32 *)(self + i * 0x1C + 0xDC) = 0;
-        else *(s32 *)(self + i * 0x1C + 0xDC) = 0x40;
+        if (((MiniMan *)self)->unk184[i] & 1) *(s32 *)(self + i * 0x1C + OFFSET_OF(MiniMan, unkD0[3])) = 0;
+        else *(s32 *)(self + i * 0x1C + OFFSET_OF(MiniMan, unkD0[3])) = 0x40;
     }
     a = -((MiniMan *)self)->unkE0;
     b = ((MiniMan *)self)->unkE2;
@@ -1139,36 +1117,36 @@ extern "C" void MiniMan_SetUniformColors(u8 *self, void *player, s32 batting, s3
         row = 16;
     }
     for (i = 0; i < 6; i++, row++) {
-        Put5111B0(((MiniMan *)self)->obj19C, row * 16 + 5, colors, 0, 1);
-        Put5111B0(self + 0x19C, row * 16 + 6, colors, 0, 2);
-        Put5111B0(self + 0x19C, row * 16 + 9, colors, 6, 1);
-        Put5111B0(self + 0x19C, row * 16 + 10, colors, 6, 2);
-        Put5111B0(self + 0x19C, row * 16 + 11, colors, 5, 1);
-        Put5111B0(self + 0x19C, row * 16 + 12, colors, 5, 2);
-        Put5111B0(((MiniMan *)self)->obj1C4, row * 16 + 6, colors, 1, 1);
-        Put5111B0(self + 0x1C4, row * 16 + 7, colors, 1, 2);
-        Put5111B0(self + 0x1C4, row * 16 + 8, colors, 7, 1);
-        Put5111B0(self + 0x1C4, row * 16 + 9, colors, 2, 1);
-        Put5111B0(self + 0x1C4, row * 16 + 10, colors, 2, 2);
-        Put5111B0(self + 0x1C4, row * 16 + 11, colors, 7, 1);
-        Put5111B0(self + 0x1C4, row * 16 + 12, colors, 7, 2);
-        Put5111B0(self + 0x1C4, row * 16 + 13, colors, 7, 1);
-        Put5111B0(self + 0x1C4, row * 16 + 14, colors, 7, 2);
+        Put5111B0(((MiniMan *)self)->paletteCopy19C, row * 16 + 5, colors, 0, 1);
+        Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy19C), row * 16 + 6, colors, 0, 2);
+        Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy19C), row * 16 + 9, colors, 6, 1);
+        Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy19C), row * 16 + 10, colors, 6, 2);
+        Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy19C), row * 16 + 11, colors, 5, 1);
+        Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy19C), row * 16 + 12, colors, 5, 2);
+        Put5111B0(((MiniMan *)self)->paletteCopy1C4, row * 16 + 6, colors, 1, 1);
+        Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy1C4), row * 16 + 7, colors, 1, 2);
+        Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy1C4), row * 16 + 8, colors, 7, 1);
+        Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy1C4), row * 16 + 9, colors, 2, 1);
+        Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy1C4), row * 16 + 10, colors, 2, 2);
+        Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy1C4), row * 16 + 11, colors, 7, 1);
+        Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy1C4), row * 16 + 12, colors, 7, 2);
+        Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy1C4), row * 16 + 13, colors, 7, 1);
+        Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy1C4), row * 16 + 14, colors, 7, 2);
         switch (colors->part[4]) {
         case 0:
-            Put5111B0(self + 0x1C4, row * 16 + 5, colors, 1, 1);
+            Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy1C4), row * 16 + 5, colors, 1, 1);
             break;
         case 1:
-            Put5111B0(self + 0x1C4, row * 16 + 5, colors, 3, 1);
+            Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy1C4), row * 16 + 5, colors, 3, 1);
             break;
         case 2:
-            Put5111B0(self + 0x1C4, row * 16 + 5, colors, 1, 1);
-            Put5111B0(self + 0x1C4, (row + 6) * 16 + 7, colors, 3, 1);
+            Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy1C4), row * 16 + 5, colors, 1, 1);
+            Put5111B0(self + OFFSET_OF(MiniMan, paletteCopy1C4), (row + 6) * 16 + 7, colors, 3, 1);
             break;
         }
     }
-    PaletteCopy_Upload(((MiniMan *)self)->obj19C);
-    PaletteCopy_Upload(((MiniMan *)self)->obj1C4);
+    PaletteCopy_Upload(((MiniMan *)self)->paletteCopy19C);
+    PaletteCopy_Upload(((MiniMan *)self)->paletteCopy1C4);
 }
 #pragma cplusplus reset
 #pragma legacy_struct_alignment reset

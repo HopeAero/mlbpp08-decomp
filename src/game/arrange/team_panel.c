@@ -20,15 +20,12 @@
 #include "game/ui/name_text_data.h"
 
 /* Mark Name Label: 0x100 bytes. */
-typedef struct MarkNameLabel {
-    u8 pad0[0xF4];
-    /* 0F4 */ void *numberText;
-    u8 padF8[0x8];
-} MarkNameLabel;
+#include "game/arrange/mark_name_label_data.h"
 
 /* Team Panel: 0x400 bytes. */
 typedef struct TeamPanel {
-    u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 0DC */ s32 unkDC;
     /* 0E0 */ void *teamNameText;
     /* 0E4 */ void *teamInitial;
@@ -189,14 +186,14 @@ extern "C" void MarkNameLabel_Build(void *arg0) {
     NumberText_SetSpacing(self->numberText, -5);
     NumberText_SetValue(self->numberText, 0, 3, 1);
     Pane_SetPosXY(self->numberText, 16.0f, 0.0f);
-    (*(VObj **)((char *)self + 0xF4))->vf10(0);
+    (((VObj *)((MarkNameLabel *)self)->numberText))->vf10(0);
 }
 #pragma cplusplus reset
 
 /* Prepares the panel with the name, city, initial and stadium of the edited team. */
 void *TeamPanel_Create(void *arg0, s32 arg1) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_2CF8);
+    ((TeamPanel *)arg0)->vtable = ((u8 *)lbl_1_data_2CF8);
     ((TeamPanel *)arg0)->unkDC = arg1;
     *(s32 *)((u8 *)&((TeamPanel *)arg0)->teamNameText) = 0;
     *(s32 *)((u8 *)&((TeamPanel *)arg0)->teamInitial) = 0;
@@ -219,7 +216,7 @@ extern "C" void *TeamPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 off;
         s32 i;
-        *(void **)arg0 = ((u8 *)lbl_1_data_2CF8);
+        ((TeamPanel *)arg0)->vtable = ((u8 *)lbl_1_data_2CF8);
         if (((VObjDel44E4D4 *)((TeamPanel *)arg0)->teamNameText) != 0) {
             delete ((VObjDel44E4D4 *)((TeamPanel *)arg0)->teamNameText);
             *(VObjDel44E4D4 **)((u8 *)&((TeamPanel *)arg0)->teamNameText) = 0;
@@ -237,9 +234,9 @@ extern "C" void *TeamPanel_Destroy(void *arg0, s32 arg1) {
             *(VObjDel44E4D4 **)((u8 *)&((TeamPanel *)arg0)->unkE8) = 0;
         }
         for (i = 0, off = 0; i < 3; i++, off += 4) {
-            if (*(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xEC) != 0) {
-                delete *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xEC);
-                *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xEC) = 0;
+            if (*(VObjDel44E4D4 * *)((u8 *)&((TeamPanel *)arg0)->unkEC + off) != 0) {
+                delete *(VObjDel44E4D4 **)((u8 *)&((TeamPanel *)arg0)->unkEC + off);
+                *(VObjDel44E4D4 * *)((u8 *)&((TeamPanel *)arg0)->unkEC + off) = 0;
             }
         }
         __destroy_arr(((TeamPanel *)arg0)->obj100, (void *)Picture_Destroy, 0x100, 3);
@@ -311,10 +308,10 @@ extern "C" void TeamPanel_Build(u8 *self, s32 mode) {
         s32 j;
         for (j = 0; j < 3; j++) {
             Layout_LoadPoint(&v, FILE_env_arrange_original_common, tb[((TeamPanel *)self)->unkDC][j]);
-            Screen_AttachNode(self + 0x100 + j * 0x100, self);
-            Pane_SetRoot(self + 0x100 + j * 0x100, 0);
-            Picture_Load(self + 0x100 + j * 0x100, FILE_env_arrange_original_common, ta[((TeamPanel *)self)->unkDC][j]);
-            Pane_SetPosXY(self + 0x100 + j * 0x100, v.x, v.y + (f32)j * h);
+            Screen_AttachNode(((TeamPanel *)self)->obj100 + j * 0x100, self);
+            Pane_SetRoot(((TeamPanel *)self)->obj100 + j * 0x100, 0);
+            Picture_Load(((TeamPanel *)self)->obj100 + j * 0x100, FILE_env_arrange_original_common, ta[((TeamPanel *)self)->unkDC][j]);
+            Pane_SetPosXY(((TeamPanel *)self)->obj100 + j * 0x100, v.x, v.y + (f32)j * h);
         }
     }
     {
@@ -474,11 +471,14 @@ void *CityLabel_CreateIn(void *arg0) {
     return (void *)obj;
 }
 
+typedef struct CityLabel {
+    /* 0000 */ void *vtable;
+} CityLabel;
 /* Prepares the label with the name of the city. */
 void* CityLabel_Create(void* arg0) {
     void* result = arg0;
     Picture_Create(result);
-    M2C_FIELD(result, void**, 0) = ((u8 *)lbl_1_data_2D38);
+    ((CityLabel *)result)->vtable = ((u8 *)lbl_1_data_2D38);
     return result;
 }
 

@@ -24,6 +24,7 @@
 #include "game/match/field/fielder_with_ball.h"
 #include "game/match/injury_scene.h"
 #include "game/match/play_camera.h"
+#include "game/match/at_bat/at_bat_state.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
@@ -39,7 +40,7 @@ extern s16 Math_WrapWholeDegrees(s16);
 extern MatchState *gMatch;
 static inline s32 fn_1_339F08_noFlags(void) {
     u8 *p = (u8 *)gMatch;
-    if (p[0x1E] == 0 && p[0x1A] == 0 && p[0x1B] == 0 && p[0x1C] == 0) {
+    if (((MatchState *)p)->unk1E == 0 && ((MatchState *)p)->strikes == 0 && ((MatchState *)p)->balls == 0 && ((MatchState *)p)->outs == 0) {
         return 1;
     }
     return 0;
@@ -52,7 +53,7 @@ static inline s32 fn_1_368984_check(void) {
     u8 *p = ((void *)gField);
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (*(s16 *)(p + i * 0xAC + 0x2262) < 0) {
+        if (((FieldPlay *)p)->runner[i].flags < 0) {
             return 0;
         }
     }
@@ -167,14 +168,14 @@ static inline void tryStart353834(void *owner) {
     gField->unkFD = 0;
     r = Ball_GetBaseDistanceLevel(1);
     if (gCurrentFielder->number > 6 ||
-        (p = (u8 *)gField, M2C_FIELD(p, s8 *, 0x44) != 0) ||
-        M2C_FIELD(p, s32 *, 0x11C) == 0 ||
-        M2C_FIELD(p, f32 *, 0x2274) > Defense_GetThrowRatioLimit((u8)r)) {
+        (p = (u8 *)gField, ((FieldPlay *)p)->chargedError != 0) ||
+        ((FieldPlay *)p)->on[1] == 0 ||
+        ((FieldPlay *)p)->runner[0].ratioNext > Defense_GetThrowRatioLimit((u8)r)) {
         if (owner != 0) {
             CommentaryTask_CallMisplay(owner);
         }
     } else {
-        M2C_FIELD(p, u8 *, 0x44) = 1;
+        ((FieldPlay *)p)->chargedError = 1;
         gField->chargedBy = gField->now;
         gField->chargedNumber = gCurrentFielder->number;
         gField->chargedRunner = 0;
@@ -229,13 +230,13 @@ static inline void setWait(WaitTable waits) {
 /* The flags of the four runners together (the body of Bases_GetRunnerFlags). */
 static inline s16 allRunnerFlags(void) {
     u8 *p = (u8 *)gField;
-    return M2C_FIELD(p, s16 *, 0x2262) | M2C_FIELD(p, s16 *, 0x230E) | M2C_FIELD(p, s16 *, 0x23BA) | M2C_FIELD(p, s16 *, 0x2466);
+    return ((FieldPlay *)p)->runner[0].flags | ((FieldPlay *)p)->runner[1].flags | ((FieldPlay *)p)->runner[2].flags | ((FieldPlay *)p)->runner[3].flags;
 }
 
 /* Fielder_HasTagPlay for the current side and its base field. */
 static inline s32 checkCurrentSide(void) {
     u8 *p = (u8 *)gField;
-    return Fielder_HasTagPlay(p[0x31FC], M2C_FIELD(p + p[0x31FC] * 0x150, s8 *, 0x2F3));
+    return Fielder_HasTagPlay(((FieldPlay *)p)->now, ((FieldPlay *)p)->fielder[((FieldPlay *)p)->now].base);
 }
 
 #pragma dont_inline off
@@ -336,7 +337,7 @@ static inline s32 checkCurrentSide(void) {
 #pragma fp_contract reset
 static inline u8 Pressed35F24C(void) {
     u32 b;
-    if (gAtBat[0x37584] != 0) return 1;
+    if (((AtBatState *)gAtBat)->mode != 0) return 1;
     b = gMatch->flags & 0x7E;
     if (b != 0) {
         gCurrentFielder->buttons |= b;
@@ -348,12 +349,12 @@ static inline u8 Pressed35F24C(void) {
 #pragma auto_inline off
 static inline u8 Chk35F5D8a(void) {
     u8 *s = (u8 *)gCurrentFielder;
-    if (s[0xE] > 6) return 0;
-    return *(u32 *)(s + 0x14C) & 1;
+    if (((FieldFielder *)s)->number > 6) return 0;
+    return ((FieldFielder *)s)->buttons & 1;
 }
 static inline u8 Chk35F5D8b(void) {
     u32 bits;
-    if (gAtBat[0x37584] != 0) return 1;
+    if (((AtBatState *)gAtBat)->mode != 0) return 1;
     bits = gMatch->flags & 0x7E;
     if (bits != 0) {
         gCurrentFielder->buttons |= bits;
@@ -371,7 +372,7 @@ static inline u8 Chk35F5D8b(void) {
 
 static inline u8 Chk361488(void) {
     u32 bits;
-    if (gAtBat[0x37584] != 0) return 1;
+    if (((AtBatState *)gAtBat)->mode != 0) return 1;
     bits = gMatch->flags & 0x7E;
     if (bits != 0) {
         gCurrentFielder->buttons |= bits;
@@ -396,7 +397,7 @@ static inline s32 Lv362AE8(f32 v) {
 
 static inline s32 tryStart364834(void) {
     if (gField->throwTarget != 0 && gCurrentFielder->going == 1 &&
-        gCurrentFielder->job == 0 && M2C_FIELD(((void *)gField), s32 *, 0x40) != 0 &&
+        gCurrentFielder->job == 0 && gField->lead != 0 &&
         gField->now <= 8) {
         gCurrentFielder->goal = Math_GetDirTo(gCurrentFielder->x, gCurrentFielder->z,
                                                               gField->ballX, gField->ballZ);
@@ -441,13 +442,13 @@ static inline s32 CatchMoving368D38(s32 player) {
     if ((u32)player >= 9) {
         return 0;
     }
-    return CatchMovingAt368D38((u8 *)gField + player * 0x150);
+    return CatchMovingAt368D38((u8 *)&gField->fielder[player - 3].unk140);
 }
 
 static inline s32 CatchStateAt368D38(const void *state) {
-    if (M2C_FIELD(state, u8 *, 0x31FE) == 0 ||
-        (M2C_FIELD(state, u8 *, 0x31FE) == 1 &&
-         M2C_FIELD(state, u8 *, 0x22) && !M2C_FIELD(state, u32 *, 0x1CC))) {
+    if (((FieldPlay *)state)->bounces == 0 ||
+        (((FieldPlay *)state)->bounces == 1 &&
+         ((FieldPlay *)state)->unk22 && !((FieldPlay *)state)->throwCount)) {
         return 1;
     }
     return 0;
@@ -458,14 +459,14 @@ static inline s32 CatchState368D38(void) {
 }
 
 static inline s32 CatchVariant368D38(void) {
-    if (M2C_FIELD(gAtBat, s16 *, 0x3767E) > 0.5f && CatchState368D38()) {
+    if (((AtBatState *)gAtBat)->hitLift > 0.5f && CatchState368D38()) {
         return 1;
     }
     return 0;
 }
 
 static inline s32 CatchSpecial368D38(s32 player) {
-    if (CATCH_PLAYER(u8, 0x2BC) == 1 && (u8)(CATCH_PLAYER(u8, 0x2BD) + 0xF5) <= 2 /* 11 through 13 */) {
+    if (gField->fielder[player].state == 1 && (u8)(gField->fielder[player].step + 0xF5) <= 2 /* 11 through 13 */) {
         return 1;
     }
     return 0;
@@ -695,12 +696,12 @@ void Fielder_PrepareThrow(void) {
             gField->fielder[gField->now].way;
         break;
     case 14:
-        M2C_FIELD(control, u16 *, 0x30) = M2C_FIELD(control, u16 *, 0x32);
+        ((FieldFielder *)control)->goal = ((FieldFielder *)control)->way;
         gField->fielder[gField->now].goal =
             gField->fielder[gField->now].way;
         break;
     default:
-        M2C_FIELD(control, u16 *, 0x30) = (u16)gField->throwWay;
+        ((FieldFielder *)control)->goal = (u16)gField->throwWay;
         break;
     case 9:
     case 16:
@@ -728,7 +729,7 @@ void Fielder_PrepareMediumThrow(void) {
     if (gCurrentFielder->timer == 0) {
         gCurrentFielder->look = 0xB4;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), u16 *, 0x3C) = 0;
+        gCurrentFielder->tiltTo = 0;
         Fielder_PlayEarlyMediumThrowMotion(gField->now);
         Fielder_NextStep();
     }
@@ -742,7 +743,7 @@ void fn_1_36B3AC(void) {
 
 /* Aims the throw of the last ball at the stands of right field. */
 void Fielder_AimStandsThrow(void) {
-    M2C_FIELD(((void *)gField), u16 *, 0xAE) = Math_GetDirTo(
+    gField->throwWay = Math_GetDirTo(
         gCurrentFielder->x,
         gCurrentFielder->z,
         71.0f,
@@ -752,7 +753,7 @@ void Fielder_AimStandsThrow(void) {
 
 /* Aims the toss of the last ball at the first base coach. */
 void Fielder_AimCoachToss(void) {
-    M2C_FIELD(((void *)gField), u16 *, 0xAE) = Math_GetDirTo(
+    gField->throwWay = Math_GetDirTo(
         gCurrentFielder->x,
         gCurrentFielder->z,
         22.0f,
@@ -798,7 +799,7 @@ void fn_1_36B474(void) {}
 void Fielder_PrepareCasualThrow(void) {
     gCurrentFielder->look = 0xB4;
     Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-    M2C_FIELD(((void *)gCurrentFielder), u16 *, 0x3C) = 0;
+    gCurrentFielder->tiltTo = 0;
 }
 
 void fn_1_36B4D0(void) {
@@ -907,7 +908,7 @@ void Fielder_TurnAndStartThrow(void) {
         case 31:
         case 35:
         case 36:
-            M2C_FIELD(((void *)gCurrentFielder), u16 *, 0x3C) = 0;
+            gCurrentFielder->tiltTo = 0;
             gThrowStartFuncs[gCurrentFielder->unk136]();
             if ((u32)(gField->throwKind26 - 0x16) > 1) {
                 if (CommentaryTask_Get() != 0) {
@@ -946,7 +947,7 @@ void Fielder_StartShortThrow(void) {
 static inline s32 Is36B78C(void) {
     u8 *t = (u8 *)gCurrentFielder->player;
     s32 r = 0;
-    if (t[0x51] == 1 && *(u16 *)(t + 0x4C) == 0x3DF) r = 1;
+    if (((Player *)t)->origin == 1 && ((Player *)t)->id == 0x3DF) r = 1;
     return r;
 }
 static inline u8 Ok36B78C(void) {
@@ -1265,10 +1266,10 @@ void Fielder_UpdateThrowMotion(void) {
 
 /* The ball leaves the hand: sound, rumble and the ball is no longer held. */
 void Fielder_LetBallGo(void) {
-    gMatch->unk60 = 0;
+    gMatch->pickoff = 0;
     gField->held = 0;
     Sound_PlayEffect(Engine_GetSound(), 0x2008);
-    Input_StartRumble(200, 1, 1, gMatch->unk3 ^ gMatch->bottom ^ 1);
+    Input_StartRumble(200, 1, 1, gMatch->firstTeamHome ^ gMatch->bottom ^ 1);
 }
 
 #pragma opt_common_subs off
@@ -1284,12 +1285,12 @@ void Fielder_RunAtThrowTarget(void) {
         V2_36C4FC *t = (V2_36C4FC *)((u8 *)gBasePositions + off);
         angle = Math_GetDirTo(gCurrentFielder->x, gCurrentFielder->z, *(f32 *)((u8 *)gBasePositions + off), t->y);
     } else {
-        void *obj = M2C_FIELD(((void *)gField), void **, 0x13C);
+        void *obj = gField->cover[0];
         if (obj != 0) {
-            angle = Math_GetDirTo(gCurrentFielder->x, gCurrentFielder->z, M2C_FIELD(obj, f32 *, 0x18), M2C_FIELD(obj, f32 *, 0x1C));
+            angle = Math_GetDirTo(gCurrentFielder->x, gCurrentFielder->z, ((FieldFielder *)obj)->x, ((FieldFielder *)obj)->z);
         } else {
             gField->throwTarget = -1;
-            gMatch->unk60 = 0;
+            gMatch->pickoff = 0;
             Fielder_StandWithBall();
             return;
         }
@@ -1312,12 +1313,12 @@ void Fielder_SlideAtThrowTarget(void) {
         V2_36C4FC *t = (V2_36C4FC *)((u8 *)gBasePositions + off);
         angle = Math_GetDirTo(gCurrentFielder->x, gCurrentFielder->z, *(f32 *)((u8 *)gBasePositions + off), t->y);
     } else {
-        void *obj = M2C_FIELD(((void *)gField), void **, 0x13C);
+        void *obj = gField->cover[0];
         if (obj != 0) {
-            angle = Math_GetDirTo(gCurrentFielder->x, gCurrentFielder->z, M2C_FIELD(obj, f32 *, 0x18), M2C_FIELD(obj, f32 *, 0x1C));
+            angle = Math_GetDirTo(gCurrentFielder->x, gCurrentFielder->z, ((FieldFielder *)obj)->x, ((FieldFielder *)obj)->z);
         } else {
             gField->throwTarget = -1;
-            gMatch->unk60 = 0;
+            gMatch->pickoff = 0;
             Fielder_StopWithBall();
             return;
         }
@@ -1337,16 +1338,16 @@ void Fielder_UpdateCarryBall(void) {
     Fielder_UpdateRunMotion(gField->now);
     Fielder_MoveThroughWalls(gField->now);
     g = (u8 *)gField;
-    if ((s8)g[0x3205] != 0) {
+    if ((s8)((FieldPlay *)g)->throwTarget != 0) {
         if ((s8)(u8)gCurrentFielder->base > 0) {
-            gMatch->unk60 = 0;
+            gMatch->pickoff = 0;
             Fielder_StandWithBall();
         }
     } else {
-        if (Math_GetDistance(*(f32 *)(g + g[0x31FC] * 0x150 + 0x2C8), *(f32 *)(g + g[0x31FC] * 0x150 + 0x2CC),
-                        *(f32 *)(*(u8 **)(g + 0x13C) + 0x18), *(f32 *)(*(u8 **)(g + 0x13C) + 0x1C)) < 1.0f) {
+        if (Math_GetDistance(((FieldPlay *)g)->fielder[((FieldPlay *)g)->now].x, ((FieldPlay *)g)->fielder[((FieldPlay *)g)->now].z,
+                        ((FieldFielder *)(u8 *)((FieldPlay *)g)->cover[0])->x, ((FieldFielder *)(u8 *)((FieldPlay *)g)->cover[0])->z) < 1.0f) {
             gField->throwTarget = -1;
-            gMatch->unk60 = 0;
+            gMatch->pickoff = 0;
             Fielder_StandWithBall();
         }
     }
@@ -1370,19 +1371,19 @@ void Fielder_UpdateShortThrow(void) {
     if (gCurrentFielder->timer != 0) {
         if (gCurrentFielder->motionFrame >= 27.0f) {
             Ball_ThrowToBase(gField->askedBase);
-            gMatch->unk60 = 0;
+            gMatch->pickoff = 0;
             gField->held = 0;
             Sound_PlayEffect(Engine_GetSound(), 0x2008);
-            Input_StartRumble(0xC8, 1, 1, (gMatch->unk3 ^ gMatch->bottom) ^ 1);
+            Input_StartRumble(0xC8, 1, 1, (gMatch->firstTeamHome ^ gMatch->bottom) ^ 1);
             Fielder_SetStep(2);
-            *(u8 *)(gAtBat + 0x37584) = 0;
+            ((AtBatState *)gAtBat)->mode = 0;
         }
     } else {
         Fielder_PlayHoldBallMotion(gField->now);
         if ((u8)Fielder_TurnToThrow() != 0) {
             gCurrentFielder->timer = 1;
             Fielder_LookAtGoal();
-            M2C_FIELD(((void *)gCurrentFielder), u16 *, 0x3C) = 0;
+            gCurrentFielder->tiltTo = 0;
             Fielder_PlayShortThrowMotion(gField->now);
         }
     }
@@ -1392,17 +1393,17 @@ void Fielder_UpdateShortThrow(void) {
 void Fielder_UpdateMediumThrow(void) {
     u8 *s = ((void *)gField);
     f32 f;
-    if (s[0x1D1] != 0) {
+    if (((FieldPlay *)s)->unk1D1 != 0) {
         f = 34.0f;
     } else {
         f = 36.0f;
     }
     if (gCurrentFielder->motionFrame >= f - 1.0f) {
-        Ball_ThrowToBase(s[0x25]);
-        gMatch->unk60 = 0;
+        Ball_ThrowToBase(((FieldPlay *)s)->askedBase);
+        gMatch->pickoff = 0;
         gField->held = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x2008);
-        Input_StartRumble(0xC8, 1, 1, (gMatch->unk3 ^ gMatch->bottom) ^ 1);
+        Input_StartRumble(0xC8, 1, 1, (gMatch->firstTeamHome ^ gMatch->bottom) ^ 1);
         Fielder_SetStep(2);
     }
 }
@@ -1451,12 +1452,12 @@ void Fielder_UpdateGroundThrow(void) {
     if (Fielder_IsKneelingToThrow(gField->now) == 0) {
         if (gCurrentFielder->motionFrame >= 0.0f && gCurrentFielder->motionFrame <= 11.0f) {
             s16 mirror = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x168 - gCurrentFielder->unk112;
+            gCurrentFielder->look = 0x168 - gCurrentFielder->unk112;
             Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
             if (gCurrentFielder->unk112 == 0x5A || gCurrentFielder->unk112 == 0x10E) {
-                M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->throwWay - gCurrentFielder->unk112));
+                gCurrentFielder->goal = Math_WrapWholeDegrees(mirror + (gField->throwWay - gCurrentFielder->unk112));
             } else {
-                M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->throwWay - gCurrentFielder->unk112);
+                gCurrentFielder->goal = Math_WrapWholeDegrees(gField->throwWay - gCurrentFielder->unk112);
             }
             Fielder_TurnToGoal(10);
         }
@@ -1480,10 +1481,10 @@ void Fielder_UpdateRunningFlip(void) {
     Fielder_LookAtThrowTarget(gField->now);
     if (gCurrentFielder->motionFrame >= 13.0f) {
         Ball_ThrowToBase(gField->askedBase);
-        gMatch->unk60 = 0;
+        gMatch->pickoff = 0;
         gField->held = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x2008);
-        Input_StartRumble(0xC8, 1, 1, (gMatch->unk3 ^ gMatch->bottom) ^ 1);
+        Input_StartRumble(0xC8, 1, 1, (gMatch->firstTeamHome ^ gMatch->bottom) ^ 1);
         Fielder_SetStep(2);
     }
 }
@@ -1501,10 +1502,10 @@ void Fielder_UpdateChargingThrow(void) {
     }
     if (gCurrentFielder->timer != 0 && gCurrentFielder->motionFrame >= 39.0f) {
         Ball_ThrowToBase(gField->askedBase);
-        gMatch->unk60 = 0;
+        gMatch->pickoff = 0;
         gField->held = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x2008);
-        Input_StartRumble(0xC8, 1, 1, (gMatch->unk3 ^ gMatch->bottom) ^ 1);
+        Input_StartRumble(0xC8, 1, 1, (gMatch->firstTeamHome ^ gMatch->bottom) ^ 1);
         Fielder_SetStep(2);
     }
 }
@@ -1522,9 +1523,9 @@ void Fielder_UpdateJumpThrowArmSide(void) {
     }
     if (gCurrentFielder->motionFrame > 0.0f) {
         s16 mirror = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x5A;
+        gCurrentFielder->look = 0x5A;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + gField->throwWay - 0x10E);
+        gCurrentFielder->goal = Math_WrapWholeDegrees(mirror + gField->throwWay - 0x10E);
         Fielder_TurnToGoal(10);
     }
     if (gCurrentFielder->motionFrame >= 44.0f) {
@@ -1546,9 +1547,9 @@ void Fielder_UpdateJumpThrowGloveSide(void) {
     }
     if (gCurrentFielder->motionFrame > 0.0f) {
         s16 mirror = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x10E;
+        gCurrentFielder->look = 0x10E;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + gField->throwWay - 0x5A);
+        gCurrentFielder->goal = Math_WrapWholeDegrees(mirror + gField->throwWay - 0x5A);
         Fielder_TurnToGoal(10);
     }
     if (gCurrentFielder->motionFrame >= 36.0f) {
@@ -1566,9 +1567,9 @@ void Fielder_UpdateThrowOverRunner(void) {
     Fielder_Move(gField->now);
     if (gCurrentFielder->motionFrame > 0.0f) {
         s16 mirror = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x10E;
+        gCurrentFielder->look = 0x10E;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + gField->throwWay - 0x5A);
+        gCurrentFielder->goal = Math_WrapWholeDegrees(mirror + gField->throwWay - 0x5A);
         Fielder_TurnToGoal(10);
     }
     if (gCurrentFielder->motionFrame >= 28.0f) {
@@ -1599,12 +1600,12 @@ void Fielder_UpdateSpinThrow(void) {
     }
     if (gCurrentFielder->motionFrame > start && gCurrentFielder->motionFrame < stop) {
         s16 mirror = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x168 - gCurrentFielder->unk112;
+        gCurrentFielder->look = 0x168 - gCurrentFielder->unk112;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
         if (gCurrentFielder->unk112 == 0x5A) {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + gField->throwWay - 0x5A);
+            gCurrentFielder->goal = Math_WrapWholeDegrees(mirror + gField->throwWay - 0x5A);
         } else {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->throwWay - 0xB4);
+            gCurrentFielder->goal = Math_WrapWholeDegrees(gField->throwWay - 0xB4);
         }
         Fielder_TurnToGoal(lbl_1_data_127490);
     }
@@ -1680,17 +1681,17 @@ void Fielder_UpdateBarehandThrow(void) {
     extern void Fielder_TurnToGoal(s32);
     if (gCurrentFielder->motionFrame < 9.0f) {
         s16 add = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0xB4;
+        gCurrentFielder->look = 0xB4;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(add + gField->throwWay - 0x5A);
+        gCurrentFielder->goal = Math_WrapWholeDegrees(add + gField->throwWay - 0x5A);
         Fielder_TurnToGoal(10);
     }
     if (gCurrentFielder->motionFrame >= 32.0f) {
         Ball_ThrowToBase(gField->askedBase);
-        gMatch->unk60 = 0;
+        gMatch->pickoff = 0;
         gField->held = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x2008);
-        Input_StartRumble(200, 1, 1, (gMatch->unk3 ^ gMatch->bottom) ^ 1);
+        Input_StartRumble(200, 1, 1, (gMatch->firstTeamHome ^ gMatch->bottom) ^ 1);
         Fielder_SetStep(2);
     }
 }
@@ -1719,12 +1720,12 @@ void Fielder_UpdateTurningThrow(void) {
 
     if (gCurrentFielder->motionFrame >= 14.0f && gCurrentFielder->motionFrame <= 24.0f) {
         s16 mirror = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x168 - gCurrentFielder->unk112;
+        gCurrentFielder->look = 0x168 - gCurrentFielder->unk112;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
         if (gCurrentFielder->unk112 == 0x5A || gCurrentFielder->unk112 == 0x10E || gCurrentFielder->unk112 == -0x5A) {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->throwWay - gCurrentFielder->unk112));
+            gCurrentFielder->goal = Math_WrapWholeDegrees(mirror + (gField->throwWay - gCurrentFielder->unk112));
         } else {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->throwWay - gCurrentFielder->unk112);
+            gCurrentFielder->goal = Math_WrapWholeDegrees(gField->throwWay - gCurrentFielder->unk112);
         }
         Fielder_TurnToGoal(10);
     }
@@ -1762,7 +1763,7 @@ void Fielder_UpdateLongQuickThrow(void) {
 #pragma dont_inline off
 #pragma always_inline on
 static inline u8 *fieldPlayer372358(void) {
-    return (u8 *)gField + FIELD_INDEX * 0x150;
+    return (u8 *)&gField->fielder[gField->now - 3].unk140;
 }
 
 static inline u8 *fieldAim372358(f32 x, f32 z) {
@@ -1776,7 +1777,7 @@ static inline void fieldStop372358(void) {
     u8 *p = fieldPlayer372358();
     M2C_FIELD(p, s16 *, 0x3F8) = 0;
     M2C_FIELD(p, s16 *, 0x3FA) = 0;
-    FIELD_FLAGS |= 0x1000;
+    gCurrentFielder->buttons |= 0x1000;
 }
 
 static inline f32 fieldDistance372358(f32 x, f32 z) {
@@ -1786,9 +1787,9 @@ static inline f32 fieldDistance372358(f32 x, f32 z) {
 
 static inline s32 fieldChance372358(const f32 *constants) {
     if (M2C_FIELD(fieldPlayer372358(), u8 *, 0x3E9)) return 0;
-    if (FIELD_BALL(u16, 0x3A2) - FIELD_BALL(u16, 0x3A0) > 150) return 0;
-    if (FIELD_STATE(f32, 0x2FAC) < constants[0x20 / 4]) return 0;
-    switch (FIELD_BALL(u8, 0x6D1)) {
+    if (gMatch->secondFallFrame - gMatch->fallFrame > 150) return 0;
+    if (gField->speed < constants[0x20 / 4]) return 0;
+    switch (gMatch->fieldLevel) {
     case 0:
         if (!Rand_Range(90)) return 1;
         break;
@@ -1814,10 +1815,10 @@ void fn_1_36E128(void) {
         p[0x34A] = 1;
         Ball_ThrowToBase(gField->askedBase);
         p[0x34A] = 0;
-        gMatch->unk60 = 0;
+        gMatch->pickoff = 0;
         gField->held = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x2008);
-        Input_StartRumble(0xC8, 1, 1, (gMatch->unk3 ^ gMatch->bottom) ^ 1);
+        Input_StartRumble(0xC8, 1, 1, (gMatch->firstTeamHome ^ gMatch->bottom) ^ 1);
         Fielder_SetStep(2);
     }
 }
@@ -1828,14 +1829,14 @@ void Fielder_UpdateOutfieldThrow(void) {
 
     if (gCurrentFielder->motionFrame >= 0.0f && gCurrentFielder->motionFrame <= 11.0f) {
         s16 mirror = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x168 - gCurrentFielder->unk112;
+        gCurrentFielder->look = 0x168 - gCurrentFielder->unk112;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
         if (gCurrentFielder->unk112 == 0x5A || gCurrentFielder->unk112 == 0x10E) {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->throwWay - gCurrentFielder->unk112));
+            gCurrentFielder->goal = Math_WrapWholeDegrees(mirror + (gField->throwWay - gCurrentFielder->unk112));
         } else if ((gCurrentFielder->unk112 == -0x43 || gCurrentFielder->unk112 == -0x5A) && (gCurrentFielder->flags & 0x20)) {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->throwWay + gCurrentFielder->unk112);
+            gCurrentFielder->goal = Math_WrapWholeDegrees(gField->throwWay + gCurrentFielder->unk112);
         } else {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->throwWay - gCurrentFielder->unk112);
+            gCurrentFielder->goal = Math_WrapWholeDegrees(gField->throwWay - gCurrentFielder->unk112);
         }
         Fielder_TurnToGoal(9);
     }
@@ -1876,10 +1877,10 @@ void Fielder_UpdateRunningThrowAfterFake(void) {
     Fielder_Move(gField->now);
     if (gCurrentFielder->motionFrame >= 12.0f) {
         Ball_ThrowToBase(gField->askedBase);
-        gMatch->unk60 = 0;
+        gMatch->pickoff = 0;
         gField->held = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x2008);
-        Input_StartRumble(0xC8, 1, 1, (gMatch->unk3 ^ gMatch->bottom) ^ 1);
+        Input_StartRumble(0xC8, 1, 1, (gMatch->firstTeamHome ^ gMatch->bottom) ^ 1);
         Fielder_SetStep(2);
     }
 }
@@ -1888,17 +1889,17 @@ void Fielder_UpdateRunningThrowAfterFake(void) {
 void Fielder_UpdateCatcherBackThrow(void) {
     extern void Fielder_TurnToGoal(s32);
     if (gCurrentFielder->motionFrame >= 0.0f && gCurrentFielder->motionFrame <= 2.0f) {
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0xB4;
+        gCurrentFielder->look = 0xB4;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->throwWay - 0xB4);
+        gCurrentFielder->goal = Math_WrapWholeDegrees(gField->throwWay - 0xB4);
         Fielder_TurnToGoal(10);
     }
     if (gCurrentFielder->motionFrame >= 39.0f) {
         Ball_ThrowToBase(gField->askedBase);
-        gMatch->unk60 = 0;
+        gMatch->pickoff = 0;
         gField->held = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x2008);
-        Input_StartRumble(200, 1, 1, (gMatch->unk3 ^ gMatch->bottom) ^ 1);
+        Input_StartRumble(200, 1, 1, (gMatch->firstTeamHome ^ gMatch->bottom) ^ 1);
         Fielder_SetStep(2);
     }
 }
@@ -1910,9 +1911,9 @@ void Fielder_UpdateFeedToSecond(void) {
 
     if (gCurrentFielder->motionFrame >= 1.0f && gCurrentFielder->motionFrame <= 20.0f) {
         s16 mirror = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x168 - gCurrentFielder->unk112;
+        gCurrentFielder->look = 0x168 - gCurrentFielder->unk112;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->throwWay - gCurrentFielder->unk112));
+        gCurrentFielder->goal = Math_WrapWholeDegrees(mirror + (gField->throwWay - gCurrentFielder->unk112));
         Fielder_TurnToGoal(16);
     }
     if (gCurrentFielder->unk112 == 0x5A) {
@@ -1970,9 +1971,9 @@ void Fielder_UpdateTakeoutThrow(void) {
     gCurrentFielder->vz *= 0.96f;
     Fielder_Move(gField->now);
     if (gCurrentFielder->motionFrame > 0.0f) {
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x168;
+        gCurrentFielder->look = 0x168;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->throwWay);
+        gCurrentFielder->goal = Math_WrapWholeDegrees(gField->throwWay);
         Fielder_TurnToGoal(10);
     }
     if (gCurrentFielder->motionFrame >= 26.0f) {
@@ -2016,16 +2017,16 @@ void Fielder_UpdateBaseSlide(void) {
     Fielder_UpdateBaseContact();
     Fielder_MoveThroughWalls(gField->now);
     g = (u8 *)gField;
-    if ((s8)g[0x3205] != 0) {
+    if ((s8)((FieldPlay *)g)->throwTarget != 0) {
         if ((s8)(u8)gCurrentFielder->base > 0) {
-            gMatch->unk60 = 0;
+            gMatch->pickoff = 0;
             Fielder_SetState(8, 2);
         }
     } else {
-        if (Math_GetDistance(*(f32 *)(g + g[0x31FC] * 0x150 + 0x2C8), *(f32 *)(g + g[0x31FC] * 0x150 + 0x2CC),
-                        *(f32 *)(*(u8 **)(g + 0x13C) + 0x18), *(f32 *)(*(u8 **)(g + 0x13C) + 0x1C)) < 1.0f) {
+        if (Math_GetDistance(((FieldPlay *)g)->fielder[((FieldPlay *)g)->now].x, ((FieldPlay *)g)->fielder[((FieldPlay *)g)->now].z,
+                        ((FieldFielder *)(u8 *)((FieldPlay *)g)->cover[0])->x, ((FieldFielder *)(u8 *)((FieldPlay *)g)->cover[0])->z) < 1.0f) {
             gField->throwTarget = -1;
-            gMatch->unk60 = 0;
+            gMatch->pickoff = 0;
             Fielder_SetState(8, 2);
         }
     }
@@ -2064,9 +2065,9 @@ void Fielder_UpdateSidewaysThrow(void) {
     }
     if (gCurrentFielder->motionFrame > 0.0f && gCurrentFielder->motionFrame > start) {
         s16 mirror = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x168 - turn;
+        gCurrentFielder->look = 0x168 - turn;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->throwWay - turn));
+        gCurrentFielder->goal = Math_WrapWholeDegrees(mirror + (gField->throwWay - turn));
         Fielder_TurnToGoal(5);
     }
     if (gCurrentFielder->motionFrame >= length - 1.0f) {
@@ -2082,14 +2083,14 @@ void Fielder_UpdateRunningThrow(void) {
 
     if (gCurrentFielder->motionFrame >= 0.0f && gCurrentFielder->motionFrame <= 11.0f) {
         s16 mirror = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x168 - gCurrentFielder->unk112;
+        gCurrentFielder->look = 0x168 - gCurrentFielder->unk112;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
         if (gCurrentFielder->unk112 == 0x5A || gCurrentFielder->unk112 == 0x10E) {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->throwWay - gCurrentFielder->unk112));
+            gCurrentFielder->goal = Math_WrapWholeDegrees(mirror + (gField->throwWay - gCurrentFielder->unk112));
         } else if ((gCurrentFielder->unk112 == -0x43 || gCurrentFielder->unk112 == -0x5A) && (gCurrentFielder->flags & 0x20)) {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + gField->throwWay - 0x10E);
+            gCurrentFielder->goal = Math_WrapWholeDegrees(mirror + gField->throwWay - 0x10E);
         } else {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->throwWay - gCurrentFielder->unk112);
+            gCurrentFielder->goal = Math_WrapWholeDegrees(gField->throwWay - gCurrentFielder->unk112);
         }
         Fielder_TurnToGoal(9);
     }

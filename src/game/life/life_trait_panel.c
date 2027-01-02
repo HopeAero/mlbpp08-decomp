@@ -1,5 +1,9 @@
 /* LifeTrade, LifeTextFrame and LifeInjury. Code from 0x4DC3B8 to 0x4DD838 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/life/life_gauge_data.h"
+#include "game/life/life_move_rules_data.h"
+#include "game/ui/panel_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -90,11 +94,18 @@ public:
 };
 #pragma cplusplus reset
 
+/* 0x1B08 bytes */
+typedef struct LifeTrade {
+    /* 0000 */ void *vtbl;
+    /* 0004 */ u8 pad4[0x1B01];
+    /* 1B05 */ u8 unk1B05;
+} LifeTrade;
+
 /* Gives the trades between clubs in MLB Life its starting values. */
 void *LifeTrade_Create(void *arg0) {
     CpuTrade_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1410F0);
-    ((u8 *)arg0)[0x1B05] = 0;
+    ((LifeTrade *)arg0)->unk1B05 = 0;
     return arg0;
 }
 
@@ -133,7 +144,7 @@ s32 LifeTrade_CanOfferPlayer(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 /* Tells if the MLB Life player can be traded today. */
 u32 LifeMoveRules_CanBeTraded(u32 *arg0) {
-    return (*arg0 >> 30) & 1;
+    return (((LifeMoveRules *)arg0)->unk0 >> 30) & 1;
 }
 
 extern s32 TradeOffer_CountPlayers(s32, void *);
@@ -179,7 +190,7 @@ void LifeTrade_NoteOffer(s32 arg0, void *arg1, s32 arg2) {
 
 /* Marks that the MLB Life player is part of a trade being talked about. */
 void LifeMoveRules_SetOffered(u32 *arg0) {
-    arg0[1] |= 0x10000000;
+    ((LifeMoveRules *)arg0)->unk4 |= 0x10000000;
 }
 
 typedef struct { u32 pad; u32 a : 4; u32 flag : 1; u32 val : 8; u32 rest : 19; } Bits4DC6C4;
@@ -260,10 +271,10 @@ extern "C" void LifeTrade_NewsOfTrade(u8 *arg0, s32 arg1, s32 arg2) {
     } while (i < 2);
     if (found != 0) {
         Cls4DC6E0 *o;
-        if (arg0[0x1B05] == 0) {
+        if (((LifeTrade *)arg0)->unk1B05 == 0) {
             LifeNews_AddHeading();
         }
-        arg0[0x1B05] = 1;
+        ((LifeTrade *)arg0)->unk1B05 = 1;
         o = ((Cls4DC6E0 *)SeasonMessage_GetQueue())->vf14(EV_MS_TRADE, 0);
         o->f10 = arg1;
         o->f14 = arg2;
@@ -298,8 +309,17 @@ class VObj4DC824 { public:
 /* Forgets that the heading of the trade news was already given. */
 void LifeTrade_ResetNews(u8 *arg0) {
     fn_1_40A990(arg0);
-    arg0[0x1B05] = 0;
+    ((LifeTrade *)arg0)->unk1B05 = 0;
 }
+
+typedef struct LifeTextFrame {
+    /* 000 */ Panel panel;
+    /* 158 */ void *unk158;
+    /* 15C */ void *unk15C;
+    /* 160 */ s32 unk160;
+    /* 164 */ s16 unk164;
+    /* 166 */ u8 pad166[0x1A];
+} LifeTextFrame;
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -309,10 +329,10 @@ extern "C" void *LifeTextFrame_New(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (obj != 0) {
         Panel_Create(obj, 6);
         *(void **)obj = ((u8 *)lbl_1_data_141138);
-        *(s32 *)(obj + 0x158) = 0;
-        *(s32 *)(obj + 0x15C) = 0;
-        *(s32 *)(obj + 0x160) = 1;
-        *(s16 *)(obj + 0x164) = 0;
+        ((LifeTextFrame *)obj)->unk158 = 0;
+        ((LifeTextFrame *)obj)->unk15C = 0;
+        ((LifeTextFrame *)obj)->unk160 = 1;
+        ((LifeTextFrame *)obj)->unk164 = 0;
     }
     if (obj != 0) {
         if (((VObj4DC824 *)obj)->vf58() == 0) {
@@ -326,12 +346,6 @@ extern "C" void *LifeTextFrame_New(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-typedef struct LifeTextFrame {
-    /* 0000 */ u8 pad0[0x158];
-    /* 0158 */ void *unk158;
-    /* 015C */ void *unk15C;
-    /* 0160 */ s32 unk160;
-} LifeTextFrame;
 #pragma cplusplus on
 /* Deletes the frame that explains things at the foot of a screen. */
 extern "C" void *LifeTextFrame_Destroy(void *arg0, s32 arg1) {
@@ -549,7 +563,7 @@ int LifeInjury_CanHappen(s32 arg0, u32 arg1) {
 
 /* Tells if the MLB Life player can get injured today. */
 u32 LifeMoveRules_CanBeHurt(u32 *arg0) {
-    return (*arg0 >> 28) & 1;
+    return (((LifeMoveRules *)arg0)->unk0 >> 28) & 1;
 }
 
 extern s32 Life_GetFatigue(void);
@@ -701,9 +715,9 @@ extern "C" void *LifeGauge_New(void *arg0, void *arg1) {
     if (p != 0) {
         Pane_Create(p);
         *(void **)p = ((u32 *)lbl_1_data_141228);
-        Picture_Create(p + 0xF0);
-        Picture_Create(p + 0x1F0);
-        *(s32 *)(p + 0x2F0) = 0;
+        Picture_Create(&((LifeGauge *)p)->pictureF0);
+        Picture_Create(&((LifeGauge *)p)->picture1F0);
+        ((LifeGauge *)p)->unk2F0 = 0;
     }
     if (p == 0) return 0;
     Screen_AttachNode(p, arg0);
@@ -720,8 +734,8 @@ extern "C" void *LifeGauge_Destroy(VObj2F0 *arg0, s32 arg1) {
         if (&arg0->obj != 0 && (o = (VCls501FE8 *)arg0->obj) != 0 && o != 0) {
             o->vf08(1);
         }
-        Picture_Destroy((u8 *)arg0 + 0x1F0, -1);
-        Picture_Destroy((u8 *)arg0 + 0xF0, -1);
+        Picture_Destroy(&((LifeGauge *)arg0)->picture1F0, -1);
+        Picture_Destroy(&((LifeGauge *)arg0)->pictureF0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -736,26 +750,26 @@ extern "C" u32 lbl_1_data_141220[2];
 extern "C" void LifeGauge_Build(u8 *arg0, s32 arg1) {
     void *p;
     VDel4FB554 *o;
-    *(s32 *)(arg0 + 0xDC) = arg1;
+    ((LifeGauge *)arg0)->unkDC = arg1;
     Pane_SetRoot(arg0, 0);
-    *(s32 *)(arg0 + 0xE4) = 0x64;
-    *(s32 *)(arg0 + 0xE8) = 0;
-    Screen_AttachNode(arg0 + 0xF0, arg0);
-    Pane_SetRoot(arg0 + 0xF0, 0);
+    ((LifeGauge *)arg0)->unkE4 = 0x64;
+    ((LifeGauge *)arg0)->unkE8 = 0;
+    Screen_AttachNode(&((LifeGauge *)arg0)->pictureF0, arg0);
+    Pane_SetRoot(arg0 + OFFSET_OF(LifeGauge, pictureF0), 0);
     p = SurfBuilder_Create(0x40);
-    o = *(VDel4FB554 **)(arg0 + 0x2F0);
+    o = ((VDel4FB554 *)((LifeGauge *)arg0)->unk2F0);
     if (o != 0 && o != p) {
         if (o != 0) {
             o->vf08(1);
         }
     }
-    *(void **)(arg0 + 0x2F0) = p;
-    SurfBuilder_AddGroup(p, FILE_mylife_common_vit_bar, lbl_1_data_141218[*(s32 *)(arg0 + 0xDC)]);
-    Picture_SetData(arg0 + 0xF0, SurfBuilder_Build(*(void **)(arg0 + 0x2F0), 1));
-    Screen_AttachNode(arg0 + 0x1F0, arg0);
-    Pane_SetRoot(arg0 + 0x1F0, 0);
-    Picture_Load(arg0 + 0x1F0, FILE_mylife_common_vit_bar, lbl_1_data_141220[*(s32 *)(arg0 + 0xDC)]);
-    *(f32 *)(arg0 + 0xEC) = Pane_GetScaleX(arg0 + 0x1F0);
+    ((LifeGauge *)arg0)->unk2F0 = p;
+    SurfBuilder_AddGroup(p, FILE_mylife_common_vit_bar, lbl_1_data_141218[((LifeGauge *)arg0)->unkDC]);
+    Picture_SetData(arg0 + OFFSET_OF(LifeGauge, pictureF0), SurfBuilder_Build(((LifeGauge *)arg0)->unk2F0, 1));
+    Screen_AttachNode(&((LifeGauge *)arg0)->picture1F0, arg0);
+    Pane_SetRoot(arg0 + OFFSET_OF(LifeGauge, picture1F0), 0);
+    Picture_Load(arg0 + OFFSET_OF(LifeGauge, picture1F0), FILE_mylife_common_vit_bar, lbl_1_data_141220[((LifeGauge *)arg0)->unkDC]);
+    ((LifeGauge *)arg0)->unkEC = Pane_GetScaleX(arg0 + OFFSET_OF(LifeGauge, picture1F0));
 }
 #pragma cplusplus reset
 

@@ -12,6 +12,7 @@
 #include "game/match/hud/line_score.h"
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/sound/commentary_data.h"
+#include "game/match/at_bat/at_bat_state.h"
 /* voice line of each name: with and without the pause */
 const u32 voiceLinesA[298] = {
     0x0, 0x682A, 0x682B, 0x682C, 0x682D, 0x682E, 0x682F, 0x6830, 0x6831, 0x6832, 0x6833, 0x6834,
@@ -590,7 +591,7 @@ u16 Commentary_GetStrikeoutInnings(void) {
     if ((u32)fn_1_18A704() < 0x28 && Commentary_GetFieldingTeam() != NULL) {
         u8 **p;
         fn_1_18A72C();
-        p = (u8 **)((u8 *)Commentary_GetFieldingTeam() + fn_1_18A704() * 0x2C + 0x110);
+        p = (u8 **)((u8 *)&((MatchTeam *)Commentary_GetFieldingTeam())->players[fn_1_18A704()].pitching);
         if (*p != NULL) {
             var_r30 = *(u32 *)(*p + 0x2C);
         }
@@ -1021,7 +1022,7 @@ s32 Commentary_HasEntry(void *arg0, s32 arg1) {
 u8 *Commentary_GetEntry(void *arg0, s32 arg1) {
     u8 *ret = 0;
     if ((u32)arg0 < 2 && (u32)arg1 < 40) {
-        ret = gAtBat + 0x30000 + (u32)arg0 * 0x118 + arg1 * 7 + 0x8264;
+        ret = (u8 *)&((AtBatState *)gAtBat)->lineupAppearances[(u32)arg0][arg1];
     }
     return ret;
 }
@@ -1078,7 +1079,7 @@ void Commentary_CopyTeamName(u8 *arg0, void *arg1_) {
                     break;
                 }
                 if (arg1 == tbl[j]) {
-                    *(s32 *)(arg0 + 0x320) = Commentary_GetPhraseOfList(arg0, tbl, j);
+                    ((Commentary *)arg0)->unk320 = Commentary_GetPhraseOfList(arg0, tbl, j);
                     break;
                 }
             }
@@ -1211,7 +1212,7 @@ s32 Commentary_GetOwnPitchName(void) {
 }
 
 char *Player_GetOwnPitchName(char *arg0) {
-    return arg0 + 0xB5;
+    return (char *)((Player *)arg0)->ownPitchName;
 }
 
 u8 Commentary_GetTeamInningRuns(void *arg0, s32 arg1, s32 arg2) {
@@ -1296,7 +1297,7 @@ s32 Commentary_GetPreviousBatter(s32 arg0, u8 *arg1, s32 arg2) {
         return 0;
     }
     e = arg1 + Commentary_GetPreviousOrder(arg0, arg2) * 6;
-    return *(s32 *)(arg1 + e[8] * 0x2c + 0x104);
+    return (s32)((MatchTeam *)arg1)->players[e[8]].player;
 }
 
 extern u8 Player_GetSeasonRunsBattedIn(u16 arg0);
@@ -1347,40 +1348,40 @@ u32 Commentary_GetOutfieldHitZone(void *self_) {
             result = 0xf;
         }
     } else if (f > -20.0f && f < -10.0f && (u8)(t + 0xf9) <= 1) {
-        if (self[0x188]) {
+        if (((Commentary *)self)->unk188) {
             result = 9;
         } else {
             result = 4;
         }
     } else if (f < 20.0f && f > 10.0f && (u8)(t + 0xf8) <= 1) {
-        if (self[0x188]) {
+        if (((Commentary *)self)->unk188) {
             result = 10;
         } else {
             result = 5;
         }
-    } else if (*(u32 *)(self + 0x3ac) == 5) {
+    } else if ((u32)((Commentary *)self)->unk3AC == 5) {
         result = 0xb;
-    } else if (*(u32 *)(self + 0x3ac) == 3) {
+    } else if ((u32)((Commentary *)self)->unk3AC == 3) {
         result = 0xc;
-    } else if (*(u32 *)(self + 0x3ac) == 7 || (f <= -38.0f && f >= -45.0f && Commentary_GetHitLift() >= 0 && t == 7)) {
+    } else if ((u32)((Commentary *)self)->unk3AC == 7 || (f <= -38.0f && f >= -45.0f && Commentary_GetHitLift() >= 0 && t == 7)) {
         result = 0xd;
-    } else if (*(u32 *)(self + 0x3ac) == 9 || (f >= 38.0f && f <= 45.0f && Commentary_GetHitLift() >= 0 && t == 9)) {
+    } else if ((u32)((Commentary *)self)->unk3AC == 9 || (f >= 38.0f && f <= 45.0f && Commentary_GetHitLift() >= 0 && t == 9)) {
         result = 0xe;
     } else if (t == 8) {
-        if (self[0x188]) {
+        if (((Commentary *)self)->unk188) {
             result = 7;
         } else {
             result = 2;
         }
     } else if (t == 7) {
-        if (self[0x188]) {
+        if (((Commentary *)self)->unk188) {
             result = 6;
         } else {
             result = 1;
         }
     } else if (t == 9) {
         result = 3;
-        if (self[0x188]) {
+        if (((Commentary *)self)->unk188) {
             result = 8;
         }
     }
@@ -1420,7 +1421,7 @@ extern s32 Commentary_IsPitchoutAsked(void);
 s32 Commentary_IsWalkPitch(void) {
     extern u8 *gAtBat;
     s32 ret = 0;
-    if (gAtBat[0x37859] == 0xFF && gAtBat[0x37857] != 0) {
+    if (((AtBatState *)gAtBat)->course == 0xFF && ((AtBatState *)gAtBat)->pitchOut != 0) {
         ret = 1;
     }
     return ret;
@@ -1436,12 +1437,12 @@ s32 Commentary_IsWalkAsked(void) {
 
 s32 Commentary_IsIntentionalWalkOn(void) {
     extern u8 *gAtBat;
-    return gAtBat[0x37857];
+    return ((AtBatState *)gAtBat)->pitchOut;
 }
 
 s32 Commentary_IsPitchoutAsked(void) {
     extern u8 *gAtBat;
-    return gAtBat[0x37732];
+    return ((AtBatState *)gAtBat)->intentionalBall;
 }
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -1572,7 +1573,7 @@ u8 Commentary_GetNotedPitcher(u8 *arg0, s32 arg1) {
 void *Commentary_GetFieldingRow(u32 arg0) {
     void *ret = 0;
     if (arg0 < 40 && Commentary_GetFieldingTeam() != 0) {
-        ret = (u8 *)Commentary_GetFieldingTeam() + 0xF8 + arg0 * 0x2C;
+        ret = (u8 *)&((MatchTeam *)Commentary_GetFieldingTeam())->players[arg0];
     }
     return ret;
 }
@@ -1609,7 +1610,7 @@ int Commentary_IsBattingRowUsed(int arg0) { return Commentary_IsRowUsed(Commenta
 int Commentary_IsRowUsed(u8 *arg0, u32 arg1) {
     int ret = 0;
     if (arg1 < 40 && arg0 != 0) {
-        ret = arg0[arg1 * 6 + 7] & 1;
+        ret = ((MatchTeam *)arg0)->rows[arg1].flags & 1;
     }
     return ret;
 }
@@ -1661,7 +1662,7 @@ s32 Commentary_IsPitcherPinchHitter(void) {
 }
 
 void *Commentary_GetPitcherRecord(void) {
-    return (void *)((MatchState *)gMatch)->fielder[0].unk10;
+    return (void *)(u8 *)((MatchState *)gMatch)->fielder[0].batting;
 }
 
 s32 Commentary_IsPitcherPinchRunner(void) {
@@ -1712,7 +1713,7 @@ void *Commentary_FindTeamPitcher(void *arg0, u8 *arg1) {
     for (i = 0; i < 40; i++) {
         e = arg1 + i * 6;
         if (e[9] == 1) {
-            r = arg1 + e[8] * 0x2C + 0xF8;
+            r = (u8 *)&((MatchTeam *)arg1)->players[e[8]];
             break;
         }
     }
@@ -1873,11 +1874,11 @@ void Commentary_CountBallPastOutfielder(u8 *arg0) {
     if (v >= 7) {
         f32 f = fn_1_189AF0(v);
         if (fn_1_18949C() < f) {
-            *(s32 *)(arg0 + 0x18C) += 1;
+            ((Commentary *)arg0)->unk18C += 1;
             return;
         }
     }
-    *(s32 *)(arg0 + 0x18C) = 0;
+    ((Commentary *)arg0)->unk18C = 0;
 }
 
 u32 Commentary_GetMercyLead(void);
@@ -1912,21 +1913,21 @@ int Commentary_IsMatchDecided(void) {
 s32 Commentary_IsStarterInLog(s32, s32);
 s32 Commentary_HasBattingTeamSubstituted(void *);
 u32 Commentary_GetMercyLead(void) {
-    return ((MatchState *)gMatch)->unk27;
+    return ((MatchState *)gMatch)->mercyRuns;
 }
 
 u32 Commentary_GetLastExtraInning(void) {
-    return ((MatchState *)gMatch)->unk28;
+    return ((MatchState *)gMatch)->lastInning;
 }
 
 s16 Commentary_GetFieldingLead(void) {
     s32 diff = 0;
     if (gMatch != 0) {
-        u8 *a = *(u8 **)(gMatch + 0x20000 - 0x6110);
+        u8 *a = ((MatchState *)gMatch)->teams[0];
         if (a != 0) {
-            u8 *b = *(u8 **)(gMatch + 0x20000 - 0x610C);
+            u8 *b = ((MatchState *)gMatch)->teams[1];
             if (b != 0) {
-                diff = b[0x803] - a[0x803];
+                diff = ((MatchTeam *)b)->runs - ((MatchTeam *)a)->runs;
             }
         }
     }
@@ -2104,7 +2105,7 @@ u32 Commentary_GetHomeRunHittersCode(void *arg0) {
 
 #pragma use_lmw_stmw on
 s32 Commentary_CountHittersOfTens(u8 *arg0, u8 *arg1, u32 arg2) {
-    u8 *p = arg1 + 0xF8;
+    u8 *p = (u8 *)&((MatchTeam *)arg1)->players[0];
     u32 t = arg2 / 10;
     s32 count = 0;
     u32 i;

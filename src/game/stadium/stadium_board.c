@@ -6,16 +6,18 @@
 #include "engine/gfx/texture_scroll.h"
 #include "game/stadium/comerica_park.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/match_state.h"
+#include "engine/scene/types.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 #pragma cplusplus on
 static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
+    step = ((Node3D *)part)->position.y + step;
+    ((Node3D *)part)->position.y = step;
     if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
+        ((Node3D *)part)->position.y = limit;
         Node3D_SetChanged(part, 1);
     }
 }
@@ -503,9 +505,9 @@ extern "C" void StadiumBoard_ShowFinal(Board7072E8 *self, u8 *game, u8 **teams) 
     s32 no;
     s32 first;
     StadiumBoard_ClearInnings(self);
-    StadiumBoard_DrawInningNumbers(self, game[0]);
-    first = game[0]; if (first % 10 == 0) { first--; }
-    for (no = first / 10 * 10 + 1; no < game[0] + 1; no++) {
+    StadiumBoard_DrawInningNumbers(self, ((MatchState *)game)->inning);
+    first = ((MatchState *)game)->inning; if (first % 10 == 0) { first--; }
+    for (no = first / 10 * 10 + 1; no < ((MatchState *)game)->inning + 1; no++) {
         StadiumBoard_DrawInningRuns(self, 0, no, (teams[2] + no)[0x806], 0);
         StadiumBoard_DrawInningRuns(self, 1, no, (teams[3] + no)[0x806], 0);
     }
@@ -519,10 +521,10 @@ extern "C" void StadiumBoard_ShowFinal(Board7072E8 *self, u8 *game, u8 **teams) 
         }
     }
     if (teams[3] == teams[0]) {
-        StadiumBoard_DrawInningRuns(self, 1, game[0], (teams[3] + game[0])[0x806], 1);
+        StadiumBoard_DrawInningRuns(self, 1, ((MatchState *)game)->inning, (teams[3] + ((MatchState *)game)->inning)[0x806], 1);
     } else {
-        StadiumBoard_DrawInningRuns(self, 0, game[0], 0, 0);
-        StadiumBoard_DrawInningRuns(self, 1, game[0], 0, 1);
+        StadiumBoard_DrawInningRuns(self, 0, ((MatchState *)game)->inning, 0, 0);
+        StadiumBoard_DrawInningRuns(self, 1, ((MatchState *)game)->inning, 0, 1);
     }
     StadiumBoard_UpdatePictures(self, 0);
 }
@@ -572,15 +574,15 @@ extern "C" void StadiumBoard_Refresh(Board7072E8 *self, u8 *game, u8 **teams, s3
     if (Match_IsHomeRunMode() || Match_IsPracticeMode()) {
         return;
     }
-    StadiumBoard_DrawInningNumbers(self, game[0]);
-    inning = game[0];
-    if (game[0] % 10 == 0) {
+    StadiumBoard_DrawInningNumbers(self, ((MatchState *)game)->inning);
+    inning = ((MatchState *)game)->inning;
+    if (((MatchState *)game)->inning % 10 == 0) {
         inning--;
     }
     no = inning / 10 * 10 + 1;
     half = no * 2 - 1;
-    halves = game[0] * 2;
-    if (game[2] != 0) {
+    halves = ((MatchState *)game)->inning * 2;
+    if (((MatchState *)game)->bottom != 0) {
         halves++;
     }
     for (s32 i = 0; i < 10; i++) {
@@ -597,7 +599,7 @@ extern "C" void StadiumBoard_Refresh(Board7072E8 *self, u8 *game, u8 **teams, s3
         }
         no++;
     }
-    StadiumBoard_DrawCount(self, game[0x1A], game[0x1B], game[0x1C]);
+    StadiumBoard_DrawCount(self, ((MatchState *)game)->strikes, ((MatchState *)game)->balls, ((MatchState *)game)->outs);
     {
         TeamPair7072E8 team = { { teams[2], teams[3] } };
         for (s32 i = 0; i < 2; i++) {

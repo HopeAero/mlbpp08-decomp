@@ -19,6 +19,8 @@
 #include "game/ui/panel.h"
 #include "engine/2d/picture_group.h"
 #include "game/season/ui/season_team_cell.h"
+#include "game/match/at_bat/at_bat_state.h"
+#include "game/quick_play/mini_match_state.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -236,7 +238,7 @@ extern u8 Player_GetAptitude(void *, s32);
 
 #pragma cplusplus on
 
-static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = self + 0x14; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
+static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; blk = i / 200; off = i % 200; node = (u8 *)&((GlyphText *)self)->list.head; for (k = 0; k < blk; k++) node = *(u8 **)(node + 4); return *(u16 *)(node + 0xC + off * 2); }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -599,18 +601,17 @@ extern f32 lbl_1_rodata_35918[8];
 #pragma cplusplus on
 
 typedef struct NoticeCard {
-    /* 0000 */ u8 pad0[0x4];
+    /* 00 */ void *vtable;
     /* 0004 */ s32 unk4;
     /* 0008 */ VCls50F420 *unk8;
     /* 000C */ VDel4FB554 *unkC;
     /* 0010 */ s32 unk10;
-    /* 0014 */ s32 unk14;
-    /* 0018 */ s32 unk18;
-    /* 001C */ s32 unk1C;
-    /* 0020 */ s32 unk20;
-    /* 0024 */ s32 unk24;
-    /* 0028 */ s32 unk28;
-    /* 002C */ s32 unk2C;
+    /* 14 */ s32 mode;
+    /* 18 */ void *frame;
+    /* 1C */ void *names[2];
+    /* 24 */ void *teamLogo;
+    /* 28 */ void *arrow;
+    /* 2C */ void *message;
 } NoticeCard;
 /* Shows or hides the card of the notices of the quick play. */
 extern "C" void NoticeCard_SetVisible(u8 *arg0) {
@@ -702,7 +703,7 @@ extern "C" void NoticeCard_ShowNext(void *arg0, s32 show) {
         self->root->vf10(show);
     }
     if (self->done == 0) {
-        switch (((u8 *)gMiniMatch)[0xB4]) {
+        switch (((MiniMatchState *)gMiniMatch)->notices[0].kind) {
         case 0:
         case 2:
             break;
@@ -776,17 +777,17 @@ extern void NoticeCard_Build(void *arg0);
 /* Prepares the card of the notices. */
 void *NoticeCard_Create(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    *(void **)arg0 = lbl_1_data_143E80;
+    ((NoticeCard *)arg0)->vtable = lbl_1_data_143E80;
     ((NoticeCard *)arg0)->unk4 = arg1;
-    *(s32 *)((u8 *)&((NoticeCard *)arg0)->unk8) = 0;
+    *(s32 *)&((NoticeCard *)arg0)->unk8 = 0;
     ((NoticeCard *)arg0)->unk10 = 0;
-    ((NoticeCard *)arg0)->unk14 = 0;
-    ((NoticeCard *)arg0)->unk18 = 0;
-    ((NoticeCard *)arg0)->unk24 = 0;
-    ((NoticeCard *)arg0)->unk28 = 0;
-    ((NoticeCard *)arg0)->unk2C = 0;
-    ((NoticeCard *)arg0)->unk1C = 0;
-    ((NoticeCard *)arg0)->unk20 = 0;
+    ((NoticeCard *)arg0)->mode = 0;
+    ((NoticeCard *)arg0)->frame = 0;
+    ((NoticeCard *)arg0)->teamLogo = 0;
+    ((NoticeCard *)arg0)->arrow = 0;
+    ((NoticeCard *)arg0)->message = 0;
+    ((NoticeCard *)arg0)->names[0] = 0;
+    ((NoticeCard *)arg0)->names[1] = 0;
     NoticeCard_Build(arg0);
     return arg0;
 }
@@ -800,26 +801,26 @@ extern "C" void *NoticeCard_Destroy(void *arg0, s32 arg1) {
     u32 i;
     VDel4FB554 *o;
     if (arg0 != 0) {
-        o = *(VDel4FB554 **)((u8 *)&((NoticeCard *)self)->unk18);
+        o = *(VDel4FB554 **)((u8 *)&((NoticeCard *)self)->frame);
         *(void **)self = lbl_1_data_143E80;
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            *(void **)((u8 *)&((NoticeCard *)self)->unk18) = 0;
+            *(void **)((u8 *)&((NoticeCard *)self)->frame) = 0;
         }
-        o = *(VDel4FB554 **)((u8 *)&((NoticeCard *)self)->unk24);
+        o = *(VDel4FB554 **)((u8 *)&((NoticeCard *)self)->teamLogo);
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            *(void **)((u8 *)&((NoticeCard *)self)->unk24) = 0;
+            *(void **)((u8 *)&((NoticeCard *)self)->teamLogo) = 0;
         }
-        o = *(VDel4FB554 **)((u8 *)&((NoticeCard *)self)->unk28);
+        o = *(VDel4FB554 **)((u8 *)&((NoticeCard *)self)->arrow);
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            *(void **)((u8 *)&((NoticeCard *)self)->unk28) = 0;
+            *(void **)((u8 *)&((NoticeCard *)self)->arrow) = 0;
         }
-        o = *(VDel4FB554 **)((u8 *)&((NoticeCard *)self)->unk2C);
+        o = *(VDel4FB554 **)((u8 *)&((NoticeCard *)self)->message);
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            *(void **)((u8 *)&((NoticeCard *)self)->unk2C) = 0;
+            *(void **)((u8 *)&((NoticeCard *)self)->message) = 0;
         }
         p = self;
         for (i = 0; i < 2; i++) {
@@ -858,26 +859,26 @@ extern "C" void NoticeCard_Build(void *arg0) {
     if (p != 0) {
         p = Pane_Create(p);
     }
-    self->root = (Item_50F440 *)p;
-    Screen_AttachNode(self->root, self->parent);
-    Pane_SetPosXY(self->root, 120.0f, 112.0f);
-    self->frame = (Item_50F440 *)((void *(*)(void *, s32))Screen_CreatePanel)(self->root, 3);
-    Pane_SetRoot(self->frame, 0);
-    self->frame->vf3C(256.0f, 144.0f);
+    *(Item_50F440 **)&((NoticeCard *)self)->unk8 = (Item_50F440 *)p;
+    Screen_AttachNode(((Item_50F440 *)((NoticeCard *)self)->unk8), ((void *)((NoticeCard *)self)->unk4));
+    Pane_SetPosXY(((Item_50F440 *)((NoticeCard *)self)->unk8), 120.0f, 112.0f);
+    *(Item_50F440 **)&((NoticeCard *)self)->frame = (Item_50F440 *)((void *(*)(void *, s32))Screen_CreatePanel)(((Item_50F440 *)((NoticeCard *)self)->unk8), 3);
+    Pane_SetRoot(((Item_50F440 *)((NoticeCard *)self)->frame), 0);
+    ((Item_50F440 *)((NoticeCard *)self)->frame)->vf3C(256.0f, 144.0f);
     p = Memory_New(0x100);
     if (p != 0) {
         p = Picture_Create(p);
     }
-    self->stopped = (Item_50F440 *)p;
-    Screen_AttachNode(self->stopped, self->root);
-    Pane_SetRoot(self->stopped, 0);
-    Picture_Load(self->stopped, FILE_season_speed_game_common, 0x40000EFC);
-    self->stopped->vf10(0);
-    self->teamLogo = TeamCell_CreateOtherIn(self->root, 0, 2);
-    Pane_SetRoot(self->teamLogo, 0);
-    Pane_SetPosXY(self->teamLogo, 110.0f, 15.0f);
+    *(Item_50F440 **)&((NoticeCard *)self)->unkC = (Item_50F440 *)p;
+    Screen_AttachNode(((Item_50F440 *)((NoticeCard *)self)->unkC), ((Item_50F440 *)((NoticeCard *)self)->unk8));
+    Pane_SetRoot(((Item_50F440 *)((NoticeCard *)self)->unkC), 0);
+    Picture_Load(((Item_50F440 *)((NoticeCard *)self)->unkC), FILE_season_speed_game_common, 0x40000EFC);
+    ((Item_50F440 *)((NoticeCard *)self)->unkC)->vf10(0);
+    ((NoticeCard *)self)->teamLogo = TeamCell_CreateOtherIn(((Item_50F440 *)((NoticeCard *)self)->unk8), 0, 2);
+    Pane_SetRoot(((void *)((NoticeCard *)self)->teamLogo), 0);
+    Pane_SetPosXY(((void *)((NoticeCard *)self)->teamLogo), 110.0f, 15.0f);
     for (i = 0; i < 2; i++) {
-        self->names[i] = (Item_50F440 *)PlayerPlate_New(self->root, (void *)1);
+        self->names[i] = (Item_50F440 *)PlayerPlate_New(((Item_50F440 *)((NoticeCard *)self)->unk8), (void *)1);
         Pane_SetRoot(self->names[i], 0);
         Pane_SetPosXY(self->names[i], nameX_50F440[i + 1] - 120.0f, 99.0f);
     }
@@ -885,17 +886,17 @@ extern "C" void NoticeCard_Build(void *arg0) {
     if (p != 0) {
         p = Picture_Create(p);
     }
-    self->arrow = (Item_50F440 *)p;
-    Screen_AttachNode(self->arrow, self->root);
-    Picture_Load(self->arrow, FILE_season_speed_game_common, 0x40000E90);
-    Pane_SetRoot(self->arrow, 0);
-    Pane_SetPosXY(self->arrow, 121.0f, 100.0f);
-    self->message = (Item_50F440 *)Label_Add(self->root, 0x80, (u16)lbl_1_rodata_14CE8);
-    Text_SetLetterSpacing(self->message, -1);
-    self->message->vf40(messages_50F440[0]);
-    Pane_SetPosXY(self->message, 144.0f, 178.0f);
-    if (self->root != 0) {
-        self->root->vf10(0);
+    *(Item_50F440 **)&((NoticeCard *)self)->arrow = (Item_50F440 *)p;
+    Screen_AttachNode(((Item_50F440 *)((NoticeCard *)self)->arrow), ((Item_50F440 *)((NoticeCard *)self)->unk8));
+    Picture_Load(((Item_50F440 *)((NoticeCard *)self)->arrow), FILE_season_speed_game_common, 0x40000E90);
+    Pane_SetRoot(((Item_50F440 *)((NoticeCard *)self)->arrow), 0);
+    Pane_SetPosXY(((Item_50F440 *)((NoticeCard *)self)->arrow), 121.0f, 100.0f);
+    *(Item_50F440 **)&((NoticeCard *)self)->message = (Item_50F440 *)Label_Add(((Item_50F440 *)((NoticeCard *)self)->unk8), 0x80, (u16)lbl_1_rodata_14CE8);
+    Text_SetLetterSpacing(((Item_50F440 *)((NoticeCard *)self)->message), -1);
+    ((Item_50F440 *)((NoticeCard *)self)->message)->vf40(messages_50F440[0]);
+    Pane_SetPosXY(((Item_50F440 *)((NoticeCard *)self)->message), 144.0f, 178.0f);
+    if (((NoticeCard *)self)->unk8 != 0) {
+        ((Item_50F440 *)((NoticeCard *)self)->unk8)->vf10(0);
     }
 }
 #pragma cplusplus reset
@@ -923,7 +924,7 @@ static inline void setTeam_50FB50(Card_50F440 *self, void *team) {
 }
 /* whether the name of the second change has to be shown too */
 static inline s32 isShown_50FB50(Match_50FB50 *match, u8 kind) {
-    if (match->in.kind != 0xFF && match->in.player != 0xFF && kind == 6 && (match->out.position < 9 || match->out.reason > 3)) {
+    if (((MatchState *)match)->pitchingHero.kind != 0xFF && ((MatchState *)match)->pitchingHero.player != 0xFF && kind == 6 && (((MatchState *)match)->battingHero.inning < 9 || ((MatchState *)match)->battingHero.total > 3)) {
         return 0;
     }
     return 1;
@@ -940,7 +941,7 @@ extern "C" void NoticeCard_Refresh(void *arg0) {
         self->arrow->vf10(1);
         Pane_SetPosXY(self->arrow, 241.0f - Pane_GetX(self->root), 209.0f - Pane_GetY(self->root));
         for (u32 i = 0; i < 2; i++) {
-            void *player = ((void **)((u8 *)gMiniMatch + 0xB8))[i];
+            void *player = ((MiniMatchState *)gMiniMatch)->notices[0].args[i];
             if (player == 0) {
                 return;
             }
@@ -966,13 +967,13 @@ extern "C" void NoticeCard_Refresh(void *arg0) {
         self->arrow->vf10(0);
         count = 0;
         for (u32 i = 0; i < 2; i++) {
-            if (((void **)((u8 *)gMiniMatch + 0xB8))[i] != 0) {
+            if (((MiniMatchState *)gMiniMatch)->notices[0].args[i] != 0) {
                 count++;
             }
             self->names[i]->vf10(0);
         }
         for (u32 i = 0; i < count; i++) {
-            void *player = ((void **)((u8 *)gMiniMatch + 0xB8))[i];
+            void *player = ((MiniMatchState *)gMiniMatch)->notices[0].args[i];
             self->names[i]->vf10(1);
             SHOW_PLAYER_50FB50(self->names[i], player);
             if (count == 1) {
@@ -995,21 +996,21 @@ extern "C" void NoticeCard_Refresh(void *arg0) {
         }
         self->arrow->vf10(0);
         changed = 0;
-        if (MATCH_50FB50->in.kind != 0xFF) {
-            void *player = PLAYER_50FB50(MATCH_50FB50->in.team, MATCH_50FB50->in.player);
+        if (((MatchState *)MATCH_50FB50)->pitchingHero.kind != 0xFF) {
+            void *player = ((MatchTeam *)((MatchState *)MATCH_50FB50)->pitchingHero.team)->players[((MatchState *)MATCH_50FB50)->pitchingHero.player].player;
             changed++;
             self->names[0]->vf10(1);
             SHOW_PLAYER_50FB50(self->names[0], player);
             Pane_SetX(self->names[0], nameX_50F440[0] - Pane_GetX(self->root));
-            setTeam_50FB50(self, MATCH_50FB50->in.team);
+            setTeam_50FB50(self, ((MatchState *)MATCH_50FB50)->pitchingHero.team);
         }
-        if (MATCH_50FB50->out.kind != 0xFF && isShown_50FB50(MATCH_50FB50, MATCH_50FB50->out.kind) && NOW_50FB50->in.player != NOW_50FB50->out.player) {
-            void *player = PLAYER_50FB50(MATCH_50FB50->out.team, NOW_50FB50->out.player);
+        if (((MatchState *)MATCH_50FB50)->battingHero.kind != 0xFF && isShown_50FB50(MATCH_50FB50, ((MatchState *)MATCH_50FB50)->battingHero.kind) && NOW_50FB50->in.player != NOW_50FB50->out.player) {
+            void *player = ((MatchTeam *)((MatchState *)MATCH_50FB50)->battingHero.team)->players[NOW_50FB50->out.player].player;
             changed++;
             self->names[1]->vf10(1);
             SHOW_PLAYER_50FB50(self->names[1], player);
             Pane_SetX(self->names[1], nameX_50F440[0] - Pane_GetX(self->root));
-            setTeam_50FB50(self, MATCH_50FB50->out.team);
+            setTeam_50FB50(self, ((MatchState *)MATCH_50FB50)->battingHero.team);
         }
         if (changed == 2) {
             Pane_SetX(self->names[0], nameX_50F440[1] - Pane_GetX(self->root));
@@ -1019,8 +1020,8 @@ extern "C" void NoticeCard_Refresh(void *arg0) {
     }
     }
     if (self->mode != 3) {
-        setTeam_50FB50(self, ((void **)((u8 *)gMiniMatch + 0xC0))[0]);
-        if (((u8 *)gMiniMatch)[0xB4] != 0) {
+        setTeam_50FB50(self, ((MiniMatchState *)gMiniMatch)->notices[0].args[2]);
+        if (((MiniMatchState *)gMiniMatch)->notices[0].kind != 0) {
             MiniMatch_RemoveNotice();
         }
     }
@@ -1051,12 +1052,12 @@ extern "C" void BatterPanel_SetFromQuickPlay(void *self) {
     u8 number;
     Team_51024C *team;
     s32 style;
-    team = *(Team_51024C **)(((u8 *)gMatch) + 0x19EF0);
+    team = (Team_51024C *)gMatch->teams[0];
     if (QuickPlay_IsAtOnce()) {
         u8 *g = gAtBat;
-        slot = g[0x37CC9];
-        player = *(void **)(g + 0x37C60);
-        form = (*(Team_51024C **)(g + 0x37CB4))->order[g[0x37CC9]].form;
+        slot = ((AtBatState *)g)->viewSpot;
+        player = ((AtBatState *)g)->viewBatterEntry;
+        form = ((Team_51024C *)((AtBatState *)g)->unk37CB4)->order[((AtBatState *)g)->viewSpot].form;
     } else {
         Team_51024C *now;
         player = (void *)gMatch->batter.who;
@@ -1066,21 +1067,21 @@ extern "C" void BatterPanel_SetFromQuickPlay(void *self) {
         if ((void *)gMatch->fielder[0].who == 0) {
             return;
         }
-        now = *(Team_51024C **)(((u8 *)gMatch) + 0x19EF0);
+        now = (Team_51024C *)gMatch->teams[0];
         if (now == 0) {
             return;
         }
-        form = (gMatch->batter.unk10)[0x37];
-        if ((gMatch->batter.unk10)[0x37] == 0) {
-            form = now->order[now->pitcher].form;
+        form = ((BattingLine *)(u8 *)gMatch->batter.batting)->position;
+        if (((BattingLine *)(u8 *)gMatch->batter.batting)->position == 0) {
+            form = ((MatchTeam *)now)->rows[((MatchTeam *)now)->current].position;
         }
-        slot = now->pitcher;
+        slot = ((MatchTeam *)now)->current;
     }
-    number = team->order[(u8)slot].player;
+    number = ((MatchTeam *)team)->rows[(u8)slot].player;
     style = PlayerPlate_ChooseBack(((u8 (*)(void *))Player_GetMainPosition)(player), Player_GetAptitude(player, 1), Player_GetAptitude(player, 2), Player_GetAptitude(player, 3), Player_GetAptitude(player, 4),
                         Player_GetAptitude(player, 5), Player_GetAptitude(player, 6), Player_GetAptitude(player, 7), Player_GetAptitude(player, 8), Player_GetAptitude(player, 9));
     BatterPanel_SetData(self, 1, slot, Match_GetPlayerAverage((u8 *)team, number), Match_GetPlayerHomeRuns((u8 *)team, number), Match_GetPlayerRunsBattedIn((u8 *)team, number), 0, form,
-               Player_GetSavedName(player), style, gAtBat[0x375D8], Player_GetOriginIcon(player));
+               Player_GetSavedName(player), style, ((AtBatState *)gAtBat)->view, Player_GetOriginIcon(player));
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset

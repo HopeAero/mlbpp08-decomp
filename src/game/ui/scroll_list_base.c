@@ -1,5 +1,11 @@
 /* ScrollListBase, ScrollStepList and ScrollNodeList. Code from 0x59A280 to 0x59BC14 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/life/scroll_step_list_data.h"
+#include "game/ui/list_types.h"
+#include "game/ui/player_score_entry_data.h"
+#include "game/ui/scroll_list_base_data.h"
+#include "game/ui/scroll_node_list_data.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "engine/sound/sound.h"
@@ -16,13 +22,8 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/system/engine.h"
 
-/* Scroll Node Chunk: 0x10C bytes. */
-typedef struct ScrollNodeChunk {
-    /* 000 */ void *vtable;
-    /* 004 */ s32 unk4;
-    /* 008 */ s32 unk8;
-    u8 padC[0x100];
-} ScrollNodeChunk;
+typedef PointerBlock ScrollNodeChunk;
+
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 extern void *ScrollNodeListIter_Deref(void *);
@@ -337,39 +338,6 @@ extern "C" __declspec(weak) void Math_ClearVec4(void *arg0) {
     place[0] = place[1] = place[2] = 0.0f;
     place[3] = 1.0f;
 }
-typedef struct ScrollListBase {
-    /* 0000 */ u8 pad0[0x38];
-    /* 0038 */ u8 obj38[0x6C];
-    /* 00A4 */ s32 unkA4;
-    /* 00A8 */ void *unkA8;
-    /* 00AC */ u8 objAC[0x124];
-    /* 01D0 */ f32 unk1D0;
-    /* 01D4 */ f32 unk1D4;
-    /* 01D8 */ u8 pad1D8[0x8];
-    /* 01E0 */ s32 unk1E0;
-    /* 01E4 */ s32 unk1E4;
-    /* 01E8 */ s32 unk1E8;
-    /* 01EC */ s32 unk1EC;
-    /* 01F0 */ s32 unk1F0;
-    /* 01F4 */ s32 unk1F4;
-    /* 01F8 */ s32 unk1F8;
-    /* 01FC */ s32 unk1FC;
-    /* 0200 */ s32 unk200;
-    /* 0204 */ s32 unk204;
-    /* 0208 */ s32 unk208;
-    /* 020C */ u8 obj20C[0x4];
-    /* 0210 */ u8 obj210[0x4];
-    /* 0214 */ s32 unk214;
-    /* 0218 */ s32 unk218;
-    /* 021C */ s32 unk21C;
-    /* 0220 */ f32 unk220;
-    /* 0224 */ f32 unk224;
-    /* 0228 */ u8 pad228[0x8];
-    /* 0230 */ u8 obj230[0x430];
-    /* 0660 */ u8 unk660;
-    /* 0661 */ u8 unk661;
-    /* 0662 */ u8 unk662;
-} ScrollListBase;
 #pragma dont_inline reset
 #pragma cplusplus reset
 /* Sets up the shared base object used by all scrolling list widgets. */
@@ -379,13 +347,13 @@ void *ScrollListBase_Create(void *self, void *arg1) {
     s32 one;
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14D1A8);
-    ListCursor_Create(((ScrollListBase *)arg0)->obj38);
+    ListCursor_Create(&((ScrollListBase *)arg0)->cursor);
     z = 0;
     *(void **)((u8 *)&((ScrollListBase *)arg0)->unkA4) = arg1;
-    *(s32 *)((u8 *)&((ScrollListBase *)arg0)->unkA8) = z;
-    ScrollNodeList_Init(((ScrollListBase *)arg0)->objAC);
+    *(s32 *)((u8 *)&((ScrollListBase *)arg0)->scrollBar) = z;
+    ScrollNodeList_Init(&((ScrollListBase *)arg0)->scrollNodes);
     Math_ClearVec4((u8 *)&((ScrollListBase *)arg0)->unk1D0);
-    ((ScrollListBase *)arg0)->unk1E0 = z;
+    *(s32 *)&((ScrollListBase *)arg0)->unk1E0 = z;
     ((ScrollListBase *)arg0)->unk1E4 = z;
     ((ScrollListBase *)arg0)->unk1E8 = 8;
     ((ScrollListBase *)arg0)->unk1EC = 8;
@@ -394,13 +362,13 @@ void *ScrollListBase_Create(void *self, void *arg1) {
     one = 1;
     ((ScrollListBase *)arg0)->unk214 = z;
     ((ScrollListBase *)arg0)->unk218 = one;
-    ((ScrollListBase *)arg0)->unk21C = 6;
+    ((ScrollListBase *)arg0)->cullAxes = 6;
     Math_ClearVec4((u8 *)&((ScrollListBase *)arg0)->unk220);
-    ScrollStepList_Create(((ScrollListBase *)arg0)->obj230);
-    arg0[0x660] = one;
-    arg0[0x661] = z;
-    arg0[0x662] = z;
-    arg0[0x663] = one;
+    ScrollStepList_Create(&((ScrollListBase *)arg0)->scrollSteps);
+    ((ScrollListBase *)arg0)->isActive = one;
+    ((ScrollListBase *)arg0)->allowTrigger = z;
+    ((ScrollListBase *)arg0)->blockShoulder = z;
+    ((ScrollListBase *)arg0)->soundEnabled = one;
     ((ScrollListBase *)arg0)->unk1F0 = z;
     ((ScrollListBase *)arg0)->unk1F4 = z;
     ((ScrollListBase *)arg0)->unk1F8 = z;
@@ -430,18 +398,18 @@ extern "C" void *ScrollListBase_Destroy(void *arg0, s32 arg1) {
         u8 *self = (u8 *)arg0;
         *(void **)self = ((u8 *)lbl_1_data_14D1A8);
         for (i = 0, off = 0; i < 7; i++, off += 4) {
-            if (*(VDel595 **)(*(u8 **)&self + off + 0x1F0) != 0) {
-                if (*(VDel595 **)(self + off + 0x1F0) != 0) {
-                    (*(VDel595 **)(self + off + 0x1F0))->vf08(1);
+            if (*(VDel595 **)(*(u8 **)&self + off + OFFSET_OF(ScrollListBase, unk1F0)) != 0) {
+                if (*(VDel595 **)(self + off + OFFSET_OF(ScrollListBase, unk1F0)) != 0) {
+                    (*(VDel595 **)(self + off + OFFSET_OF(ScrollListBase, unk1F0)))->vf08(1);
                 }
-                *(VDel595 **)(self + off + 0x1F0) = 0;
+                *(VDel595 **)(self + off + OFFSET_OF(ScrollListBase, unk1F0)) = 0;
             }
         }
-        fn_1_D8C84(((ScrollListBase *)self)->obj230, -1);
+        fn_1_D8C84(&((ScrollListBase *)self)->scrollSteps, -1);
         fn_1_D89B4(((ScrollListBase *)self)->obj210, -1);
         fn_1_D881C(((ScrollListBase *)self)->obj20C, -1);
-        LifeStatsCells_DestroyRowList(((ScrollListBase *)self)->objAC, -1);
-        ListCursor_Destroy(((ScrollListBase *)self)->obj38, -1);
+        LifeStatsCells_DestroyRowList(&((ScrollListBase *)self)->scrollNodes, -1);
+        ListCursor_Destroy(&((ScrollListBase *)self)->cursor, -1);
         UpdateTask_Destroy(self, 0);
         if (arg1 > 0) {
             Memory_Delete(self);
@@ -464,8 +432,8 @@ void ScrollListBase_Init(u8 *arg0, void *arg1, s32 arg2) {
         a = 0;
         b = 1;
     }
-    fn_1_8216C(((ScrollListBase *)arg0)->obj38, b);
-    ListCursor_SetOrientation(arg0 + 0x38, a);
+    fn_1_8216C(&((ScrollListBase *)arg0)->cursor, b);
+    ListCursor_SetOrientation(arg0 + OFFSET_OF(ScrollListBase, cursor), a);
 }
 
 #pragma dont_inline on
@@ -500,14 +468,14 @@ extern "C" void ScrollListBase_Build(u8 *arg0, void *arg1) {
     ((ScrollListBase *)arg0)->unk200 = (s32)Node_AddChild(ScrollListBase_GetLayerNode(arg0, 3));
     ((ScrollListBase *)arg0)->unk204 = (s32)Node_AddChild(ScrollListBase_GetLayerNode(arg0, 3));
     fn_1_D890C(((ScrollListBase *)arg0)->obj20C, ScrollPageCounter_New(ScrollListBase_GetLayerNode(arg0, 0)));
-    Pane_SetRoot(fn_1_D88E0(arg0 + 0x20C), 0);
-    ((VObj59A548 *)fn_1_D88E0(arg0 + 0x20C))->vf10(0);
-    ListCursor_SetOrientation(((ScrollListBase *)arg0)->obj38, 1);
-    ListCursor_SetColumns(arg0 + 0x38, 1);
-    ListCursor_SetCount(arg0 + 0x38, 1);
-    ListCursor_SetIndex(arg0 + 0x38, 0);
-    ListCursor_SetHorizontalMode(arg0 + 0x38, 1);
-    ListCursor_SetVerticalMode(arg0 + 0x38, 1);
+    Pane_SetRoot(fn_1_D88E0(arg0 + OFFSET_OF(ScrollListBase, obj20C)), 0);
+    ((VObj59A548 *)fn_1_D88E0(arg0 + OFFSET_OF(ScrollListBase, obj20C)))->vf10(0);
+    ListCursor_SetOrientation(&((ScrollListBase *)arg0)->cursor, 1);
+    ListCursor_SetColumns(arg0 + OFFSET_OF(ScrollListBase, cursor), 1);
+    ListCursor_SetCount(arg0 + OFFSET_OF(ScrollListBase, cursor), 1);
+    ListCursor_SetIndex(arg0 + OFFSET_OF(ScrollListBase, cursor), 0);
+    ListCursor_SetHorizontalMode(arg0 + OFFSET_OF(ScrollListBase, cursor), 1);
+    ListCursor_SetVerticalMode(arg0 + OFFSET_OF(ScrollListBase, cursor), 1);
 }
 #pragma cplusplus reset
 extern f32 Pane_GetX(void *);
@@ -578,14 +546,14 @@ extern "C" void ScrollListBase_AddScrollBar(void *arg0, void *arg1) {
     ScrollListBase_GetCount((u8 *)arg0);
     flag = ((ScrollListBase *)arg0)->unkA4 != 0;
     a = ScrollListBase_GetVisibleLines((u8 *)arg0);
-    ((ScrollListBase *)arg0)->unkA8 = ScrollBar_Add(arg0, ScrollListBase_GetScrollBarNode(arg0), ScrollListBase_GetTotalLines((u8 *)arg0), ScrollListBase_GetVisibleLines((u8 *)arg0), a - 1, (s32)arg1, flag, 1, 0.14285715f);
-    Pane_SetRoot(fn_1_10D1C(((ScrollListBase *)arg0)->unkA8), 0);
+    ((ScrollListBase *)arg0)->scrollBar = ScrollBar_Add(arg0, ScrollListBase_GetScrollBarNode(arg0), ScrollListBase_GetTotalLines((u8 *)arg0), ScrollListBase_GetVisibleLines((u8 *)arg0), a - 1, (s32)arg1, flag, 1, 0.14285715f);
+    Pane_SetRoot(fn_1_10D1C(((ScrollListBase *)arg0)->scrollBar), 0);
     ((Unk59A094 *)arg0)->vf44();
 }
 
 /* Switches the scroll bar's animation speed between normal and fast hold-scrolling. */
 extern "C" void ScrollListBase_SetScrollBarFast(void *arg0, s32 arg1) {
-    void *p = ((ScrollListBase *)arg0)->unkA8;
+    void *p = ((ScrollListBase *)arg0)->scrollBar;
     if (p == 0) {
         return;
     }
@@ -633,14 +601,14 @@ public:
 extern "C" void ScrollListBase_AddRowNode(void *self, void *arg1, s32 flag) {
     u8 a[0x10] __attribute__((aligned(16)));
     if (flag != 0) {
-        s32 n = fn_1_54592C(((ScrollListBase *)self)->objAC);
+        s32 n = fn_1_54592C(&((ScrollListBase *)self)->scrollNodes);
         Vec_Scale(a, (u8 *)&((ScrollListBase *)self)->unk220, (f32)n);
         Pane_SetPos(arg1, a);
     }
-    if (ScrollNodeList_IsEmpty(((ScrollListBase *)self)->objAC) != 0 || (u32)fn_1_54592C(((ScrollListBase *)self)->objAC) == 1) {
+    if (ScrollNodeList_IsEmpty(&((ScrollListBase *)self)->scrollNodes) != 0 || (u32)fn_1_54592C(&((ScrollListBase *)self)->scrollNodes) == 1) {
         ((Unk59A9C8Obj *)self)->vf24(0);
     }
-    ((void (*)(void *, void *))ScrollNodeList_Push)(((ScrollListBase *)self)->objAC, &arg1);
+    ((void (*)(void *, void *))ScrollNodeList_Push)(&((ScrollListBase *)self)->scrollNodes, &arg1);
 }
 #pragma cplusplus reset
 
@@ -655,7 +623,7 @@ extern "C" int ScrollNodeList_FreeAll(void *);
 void ScrollNodeList_Clear(void *arg0);
 /* Removes all registered row nodes from a scrolling list. */
 void ScrollListBase_ClearRows(char *arg0) {
-    ScrollNodeList_Clear(((ScrollListBase *)arg0)->objAC);
+    ScrollNodeList_Clear(&((ScrollListBase *)arg0)->scrollNodes);
 }
 /* Clears a row-node container and frees its allocated chunks. */
 void ScrollNodeList_Clear(void *arg0) {
@@ -681,10 +649,10 @@ void ScrollListBase_InitClip(u8 *self, s32 flag) {
     f32 w;
     f32 h;
     f32 y;
-    if (ScrollNodeList_IsEmpty(((ScrollListBase *)self)->objAC) == 0) {
+    if (ScrollNodeList_IsEmpty(&((ScrollListBase *)self)->scrollNodes) == 0) {
         Math_CopyRect(&r, Pane_GetRect(ScrollListBase_GetClipNode(self)));
-        y = Pane_GetY(*(void **)ScrollNodeList_GetAt(self + 0xac, 0));
-        Math_SetRect(&v, Pane_GetX(*(void **)ScrollNodeList_GetAt(self + 0xac, 0)), y, r.x1, r.y1);
+        y = Pane_GetY(*(void **)ScrollNodeList_GetAt(self + OFFSET_OF(ScrollListBase, scrollNodes), 0));
+        Math_SetRect(&v, Pane_GetX(*(void **)ScrollNodeList_GetAt(self + OFFSET_OF(ScrollListBase, scrollNodes), 0)), y, r.x1, r.y1);
         if (((ScrollListBase *)self)->unkA4 == 1) {
             v.x1 = v.x0 + ((ScrollListBase *)self)->unk220 * ScrollListBase_GetVisibleLines(self);
         } else {
@@ -745,7 +713,7 @@ extern "C" void ScrollListBase_ShowPageCounter(u8 *arg0, s32 arg1_, void *arg2) 
     void *arg1 = (void *)arg1_;
     Unk59AE7CCls *obj = (Unk59AE7CCls *)fn_1_D88E0(((ScrollListBase *)arg0)->obj20C);
     obj->vf10(1);
-    ScrollPageCounter_SetPositions(fn_1_D88E0(arg0 + 0x20C), arg1, (s32 *)arg2);
+    ScrollPageCounter_SetPositions(fn_1_D88E0(arg0 + OFFSET_OF(ScrollListBase, obj20C)), arg1, (s32 *)arg2);
 }
 #pragma cplusplus reset
 
@@ -828,9 +796,9 @@ void ScrollListBase_GetPageCounter(void *arg0) {
 /* Sets how many items share each line and recalculates the total line count. */
 void ScrollListBase_SetPerLine(void *arg0, s32 arg1) {
     if (arg1 == -1) {
-        ListCursor_SetColumns(((ScrollListBase *)arg0)->obj38, 1);
+        ListCursor_SetColumns(&((ScrollListBase *)arg0)->cursor, 1);
     } else {
-        ListCursor_SetColumns(((ScrollListBase *)arg0)->obj38, arg1);
+        ListCursor_SetColumns(&((ScrollListBase *)arg0)->cursor, arg1);
     }
     ((ScrollListBase *)arg0)->unk1E4 = ScrollListBase_CountLines(arg0, 0);
 }
@@ -840,18 +808,18 @@ extern s32 ListCursor_GetRow(void *);
 /* Gets the cursor's position across the non-scrolling axis. */
 void ScrollListBase_GetCrossPos(void *arg0) {
     if (((ScrollListBase *)arg0)->unkA4 == 0) {
-        ListCursor_GetColumn(((ScrollListBase *)arg0)->obj38);
+        ListCursor_GetColumn(&((ScrollListBase *)arg0)->cursor);
     } else {
-        ListCursor_GetRow(((ScrollListBase *)arg0)->obj38);
+        ListCursor_GetRow(&((ScrollListBase *)arg0)->cursor);
     }
 }
 
 /* Gets the cursor's line position along the scrolling axis. */
 void ScrollListBase_GetScrollPos(void *arg0) {
     if (((ScrollListBase *)arg0)->unkA4 == 0) {
-        ListCursor_GetRow(((ScrollListBase *)arg0)->obj38);
+        ListCursor_GetRow(&((ScrollListBase *)arg0)->cursor);
     } else {
-        ListCursor_GetColumn(((ScrollListBase *)arg0)->obj38);
+        ListCursor_GetColumn(&((ScrollListBase *)arg0)->cursor);
     }
 }
 
@@ -860,16 +828,16 @@ extern s32 ListCursor_CountColumns(void *, s32);
 /* Counts the total number of lines along the scrolling axis. */
 s32 ScrollListBase_CountLines(void *arg0, s32 arg1) {
     if (((ScrollListBase *)arg0)->unkA4 == 0) {
-        return ListCursor_CountRows(((ScrollListBase *)arg0)->obj38, arg1);
+        return ListCursor_CountRows(&((ScrollListBase *)arg0)->cursor, arg1);
     }
-    return ListCursor_CountColumns(((ScrollListBase *)arg0)->obj38, arg1);
+    return ListCursor_CountColumns(&((ScrollListBase *)arg0)->cursor, arg1);
 }
 
 extern s32 ListCursor_GetPerLine(void *);
 #pragma dont_inline on
 /* Gets how many items are placed on each line of the list. */
 void *ScrollListBase_GetPerLine(void *arg0) {
-    return (void *)ListCursor_GetPerLine(((ScrollListBase *)arg0)->obj38);
+    return (void *)ListCursor_GetPerLine(&((ScrollListBase *)arg0)->cursor);
 }
 #pragma dont_inline reset
 
@@ -878,18 +846,18 @@ extern s32 ListCursor_MoveLeft(void *);
 /* Moves the list cursor one step backward along the scrolling axis. */
 void ScrollListBase_MovePrevLine(void *arg0) {
     if (((ScrollListBase *)arg0)->unkA4 == 0) {
-        ListCursor_MoveUp(((ScrollListBase *)arg0)->obj38);
+        ListCursor_MoveUp(&((ScrollListBase *)arg0)->cursor);
     } else {
-        ListCursor_MoveLeft(((ScrollListBase *)arg0)->obj38);
+        ListCursor_MoveLeft(&((ScrollListBase *)arg0)->cursor);
     }
 }
 
 /* Moves the list cursor one step backward across the non-scrolling axis. */
 void ScrollListBase_MovePrevCross(void *arg0) {
     if (((ScrollListBase *)arg0)->unkA4 == 0) {
-        ListCursor_MoveLeft(((ScrollListBase *)arg0)->obj38);
+        ListCursor_MoveLeft(&((ScrollListBase *)arg0)->cursor);
     } else {
-        ListCursor_MoveUp(((ScrollListBase *)arg0)->obj38);
+        ListCursor_MoveUp(&((ScrollListBase *)arg0)->cursor);
     }
 }
 
@@ -898,9 +866,9 @@ extern s32 ListCursor_MoveDown(void *);
 /* Moves the list cursor one step forward across the non-scrolling axis. */
 void ScrollListBase_MoveNextCross(void *arg0) {
     if (((ScrollListBase *)arg0)->unkA4 == 0) {
-        ListCursor_MoveRight(((ScrollListBase *)arg0)->obj38);
+        ListCursor_MoveRight(&((ScrollListBase *)arg0)->cursor);
     } else {
-        ListCursor_MoveDown(((ScrollListBase *)arg0)->obj38);
+        ListCursor_MoveDown(&((ScrollListBase *)arg0)->cursor);
     }
 }
 
@@ -909,9 +877,9 @@ extern s32 ListCursor_MoveRight(void *);
 /* Moves the list cursor one step forward along the scrolling axis. */
 void ScrollListBase_MoveNextLine(void *arg0) {
     if (((ScrollListBase *)arg0)->unkA4 == 0) {
-        ListCursor_MoveDown(((ScrollListBase *)arg0)->obj38);
+        ListCursor_MoveDown(&((ScrollListBase *)arg0)->cursor);
     } else {
-        ListCursor_MoveRight(((ScrollListBase *)arg0)->obj38);
+        ListCursor_MoveRight(&((ScrollListBase *)arg0)->cursor);
     }
 }
 
@@ -929,20 +897,20 @@ s32 ScrollListBase_MapDirection(u8 *arg0, s32 arg1) {
 #pragma optimization_level 2
 /* Gets the total number of items in a scrolling list. */
 s32 ScrollListBase_GetCount(u8 *arg0) {
-    return ListCursor_GetCount(((ScrollListBase *)arg0)->obj38);
+    return ListCursor_GetCount(&((ScrollListBase *)arg0)->cursor);
 }
 #pragma optimization_level reset
 #pragma dont_inline reset
 
 /* Gets the currently highlighted item index in a scrolling list. */
 void *ScrollListBase_GetIndex(void *arg0) {
-    return (void *)ListCursor_GetIndex(((ScrollListBase *)arg0)->obj38);
+    return (void *)ListCursor_GetIndex(&((ScrollListBase *)arg0)->cursor);
 }
 
 extern s32 ListCursor_GetPreviousIndex(void *);
 /* Gets the previously highlighted item index in a scrolling list. */
 void *ScrollListBase_GetPrevIndex(void *arg0) {
-    return (void *)ListCursor_GetPreviousIndex(((ScrollListBase *)arg0)->obj38);
+    return (void *)ListCursor_GetPreviousIndex(&((ScrollListBase *)arg0)->cursor);
 }
 
 #pragma dont_inline on
@@ -993,14 +961,14 @@ s32 ScrollListBase_ItemsToLines(u8 *arg0, s32 arg1) {
 
 /* Removes all custom per-row spacing entries from a scrolling list. */
 void ScrollListBase_ClearCustomSteps(void *arg0) {
-    ScrollStepList_Add(((ScrollListBase *)arg0)->obj230);
+    ScrollStepList_Add(&((ScrollListBase *)arg0)->scrollSteps);
 }
 
 extern s32 fn_1_D91A0(void *);
 void ScrollStepList_Reset(void *arg0);
 /* Resets the custom per-row spacing list to empty. */
 void ScrollListBase_ResetCustomSteps(void *arg0) {
-    ScrollStepList_Reset(((ScrollListBase *)arg0)->obj230);
+    ScrollStepList_Reset(&((ScrollListBase *)arg0)->scrollSteps);
 }
 /* Clears a custom row-spacing container. */
 void ScrollStepList_Reset(void *arg0) {
@@ -1016,14 +984,14 @@ void ScrollListBase_LayoutRows(u8 *arg0) {
     s32 end1[2];
     s32 end2[2];
     Math_ClearVec4(v);
-    if (ScrollStepList_IsEmpty((int *)(((ScrollListBase *)arg0)->obj230))) {
-        for (ScrollNodeList_Begin(it1, ((ScrollListBase *)arg0)->objAC); ScrollNodeList_End(end1, ((ScrollListBase *)arg0)->objAC), ScrollNodeListIter_NotEqual(it1, end1); ScrollNodeListIter_Next(it1)) {
+    if (ScrollStepList_IsEmpty((int *)(&((ScrollListBase *)arg0)->scrollSteps))) {
+        for (ScrollNodeList_Begin(it1, &((ScrollListBase *)arg0)->scrollNodes); ScrollNodeList_End(end1, &((ScrollListBase *)arg0)->scrollNodes), ScrollNodeListIter_NotEqual(it1, end1); ScrollNodeListIter_Next(it1)) {
             Pane_SetPos(*(void * *)ScrollNodeListIter_Deref(it1), v);
             Vec_AddSelf(v, (u8 *)&((ScrollListBase *)arg0)->unk220);
         }
     } else {
-        for (ScrollNodeList_Begin(it2, ((ScrollListBase *)arg0)->objAC), ScrollStepList_Begin(it3, (s32)(((ScrollListBase *)arg0)->obj230));
-             ScrollStepList_End(end2, (int *)(((ScrollListBase *)arg0)->obj230)), ((int (*)(void *, void *))ScrollStepListIter_NotEqual)(it3, end2);
+        for (ScrollNodeList_Begin(it2, &((ScrollListBase *)arg0)->scrollNodes), ScrollStepList_Begin(it3, (s32)(&((ScrollListBase *)arg0)->scrollSteps));
+             ScrollStepList_End(end2, (int *)(&((ScrollListBase *)arg0)->scrollSteps)), ((int (*)(void *, void *))ScrollStepListIter_NotEqual)(it3, end2);
              ScrollNodeListIter_Next(it2), ScrollStepListIter_Next(it3)) {
             Vec_AddSelf(v, ScrollStepListIter_Deref(it3));
             Pane_SetPos(*(void * *)ScrollNodeListIter_Deref(it2), v);
@@ -1051,8 +1019,8 @@ void ScrollStepList_Begin(void *arg0, s32 arg1) {
 
 /* Initializes a custom row-spacing iterator with an index and list pointer. */
 void ScrollStepListIter_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    *(s32 *)&((ScrollStepList *)arg0)->vtbl = arg1;
+    *(s32 *)&((ScrollStepList *)arg0)->size = arg2;
 }
 
 #pragma dont_inline on
@@ -1067,12 +1035,17 @@ int ScrollStepListIter_NotEqual(void) {
     return !ScrollStepListIter_Equal();
 }
 
+typedef struct ScrollStepListIter {
+    /* 00 */ void *unk0;
+    /* 04 */ void *unk4;
+} ScrollStepListIter;
+
 /* Checks whether two custom row-spacing iterators point to the same entry. */
 int ScrollStepListIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = (u32)((ScrollStepListIter *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
-        *(u32 *)arg0 == *(u32 *)arg1) {
+        (u32)((ScrollStepListIter *)arg0)->unk0 == *(u32 *)arg1) {
         result = 1;
     }
     return result;
@@ -1083,14 +1056,14 @@ void *ScrollStepListIter_Deref();
 /* Gets the spacing vector at a custom row-spacing iterator's position. */
 void *ScrollStepListIter_Deref(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
-    register void *value = *(void **)base;
+    register void *field = ((ScrollStepListIter *)arg0)->unk4;
+    register void *value = ((ScrollStepListIter *)base)->unk0;
     return ScrollStepList_FindEntry(field, value);
 }
 
 /* Advances a custom row-spacing iterator to the next entry. */
 void ScrollStepListIter_Next(s32 *arg0) {
-    *arg0 += 1;
+    *(s32 *)&((ScrollStepListIter *)arg0)->unk0 += 1;
 }
 
 void *ScrollStepList_At(void *a, void *b);
@@ -1108,12 +1081,12 @@ void ScrollListBase_CalcOffset(void *p, s32 arg1, void *arg2) {
     f32 v[4] __attribute__((aligned(16)));
     s32 i;
     Vec4_Set(arg2, 0.0f, 0.0f, 0.0f, 1.0f);
-    if (((s32 (*)(void *))ScrollStepList_IsEmpty)(((ScrollListBase *)arg0)->obj230)) {
+    if (((s32 (*)(void *))ScrollStepList_IsEmpty)(&((ScrollListBase *)arg0)->scrollSteps)) {
         Vec_Scale(v, (u8 *)&((ScrollListBase *)arg0)->unk220, (f32)arg1);
         Math_CopyVec4_F118(arg2, v);
     } else {
         for (i = 0; i < arg1; i++) {
-            Vec_AddSelf(arg2, ScrollStepList_GetAt(((ScrollListBase *)arg0)->obj230, (void *)i));
+            Vec_AddSelf(arg2, ScrollStepList_GetAt(&((ScrollListBase *)arg0)->scrollSteps, (void *)i));
         }
     }
 }
@@ -1126,10 +1099,10 @@ void *ScrollStepList_GetAt(void *arg0, void *arg1) {
 #pragma dont_inline on
 /* Gets the spacing vector for a single line, using custom height if present. */
 void ScrollListBase_GetStepAt(u8 *arg0, void *arg1, void *arg2) {
-    if (ScrollStepList_IsEmpty((int *)(((ScrollListBase *)arg0)->obj230))) {
+    if (ScrollStepList_IsEmpty((int *)(&((ScrollListBase *)arg0)->scrollSteps))) {
         Math_CopyVec4_F118(arg2, (u8 *)&((ScrollListBase *)arg0)->unk220);
     } else {
-        Math_CopyVec4_F118(arg2, ScrollStepList_GetAt(arg0 + 0x230, arg1));
+        Math_CopyVec4_F118(arg2, ScrollStepList_GetAt(arg0 + OFFSET_OF(ScrollListBase, scrollSteps), arg1));
     }
 }
 
@@ -1149,7 +1122,7 @@ public:
 extern "C" Unk59B6C4Pad *PadManager_GetRemote(s32, s32);
 /* Checks whether shoulder or modifier buttons are currently blocking list scrolling. */
 extern "C" s32 ScrollListBase_IsInputBlocked(u8 *arg0) {
-    if (arg0[0x662] != 0) {
+    if (((ScrollListBase *)arg0)->blockShoulder != 0) {
         if (Input_IsTeamRightPressed(0) != 0 || Input_IsTeamLeftPressed(0) != 0 || Input_IsGroupRightPressed(0) != 0 || Input_IsGroupLeftPressed(0) != 0) {
             return 1;
         }
@@ -1158,7 +1131,7 @@ extern "C" s32 ScrollListBase_IsInputBlocked(u8 *arg0) {
         if (PadManager_GetRemote((s32)Engine_GetPad(), 0)->vf14(0xF) != 0) {
             return 1;
         }
-        if (arg0[0x661] == 0) {
+        if (((ScrollListBase *)arg0)->allowTrigger == 0) {
             if (PadManager_GetRemote((s32)Engine_GetPad(), 0)->vf14(0x10) != 0) {
                 return 1;
             }
@@ -1200,34 +1173,34 @@ s32 fn_1_59B8AC(void) { return 0; }
 
 /* Controls whether holding a controller trigger still lets the list scroll. */
 void ScrollListBase_SetAllowTrigger(void *arg0, s32 arg1) {
-    ((ScrollListBase *)arg0)->unk661 = arg1;
+    ((ScrollListBase *)arg0)->allowTrigger = arg1;
 }
 
 /* Controls whether team or group shoulder buttons pause list scrolling. */
 void ScrollListBase_SetBlockShoulder(void *arg0, s32 arg1) {
-    ((ScrollListBase *)arg0)->unk662 = arg1;
+    ((ScrollListBase *)arg0)->blockShoulder = arg1;
 }
 
 /* Turns cursor-move and page-scroll sound effects on or off for a list. */
 void ScrollListBase_SetSoundEnabled(u8 *arg0, u8 arg1) {
-    arg0[0x663] = arg1;
+    ((ScrollListBase *)arg0)->soundEnabled = arg1;
 }
 
 /* Plays a menu sound effect if sounds are enabled for the list. */
 void ScrollListBase_PlaySound(u8 *arg0, s32 arg1) {
-    if (arg0[0x663] != 0) {
+    if (((ScrollListBase *)arg0)->soundEnabled != 0) {
         Sound_PlayEffect(Engine_GetSound(), arg1);
     }
 }
 
 /* Marks a scrolling list as active or inactive. */
 void ScrollListBase_SetActive(void *arg0, s32 arg1) {
-    *((u8 *)&((ScrollListBase *)arg0)->unk660) = arg1;
+    *((u8 *)&((ScrollListBase *)arg0)->isActive) = arg1;
 }
 
 /* Checks whether a scrolling list is currently active. */
 u8 ScrollListBase_IsActive(void *arg0) {
-    return ((ScrollListBase *)arg0)->unk660;
+    return ((ScrollListBase *)arg0)->isActive;
 }
 
 s32 fn_1_59B91C(void) { return 0; }
@@ -1244,12 +1217,12 @@ extern "C" void ScrollListBase_SetScrollBarVisible(void *arg0, void *arg1) {
 
 /* Selects which axes are tested when hiding off-screen rows during wrap slides. */
 void ScrollListBase_SetCullAxes(void *arg0, s32 arg1) {
-    ((ScrollListBase *)arg0)->unk21C = arg1;
+    ((ScrollListBase *)arg0)->cullAxes = arg1;
 }
 
 /* Gets which axes are tested when hiding off-screen rows. */
 s32 ScrollListBase_GetCullAxes(void *arg0) {
-    return ((ScrollListBase *)arg0)->unk21C;
+    return ((ScrollListBase *)arg0)->cullAxes;
 }
 
 extern u8 lbl_1_data_140888[12];
@@ -1258,11 +1231,11 @@ void *ScrollNodeChunk_Create(void *);
 /* Initializes an empty chunked list of row node pointers. */
 void *ScrollNodeList_Create(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)lbl_1_data_140888;
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    ScrollNodeChunk_Create((char *)arg0 + 0x10);
+    ((ScrollNodeList *)fields)->vtbl = (u32)lbl_1_data_140888;
+    ((ScrollNodeList *)fields)->size = 0;
+    *(u32 *)&((ScrollNodeList *)fields)->unk8 = 1;
+    ((ScrollNodeList *)fields)->unkC = 0;
+    ScrollNodeChunk_Create(&((ScrollNodeList *)arg0)->scrollNodeChunk);
     return arg0;
 }
 
@@ -1290,17 +1263,17 @@ public:
 /* Frees all allocated chunks of a row-node list and resets it to empty. */
 extern "C" int ScrollNodeList_FreeAll(void *arg0) {
     Unk59BA30 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Unk59BA30 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((ScrollNodeList *)arg0)->scrollNodeChunk.prev) + 4) = 0;
+    ((ScrollNodeList *)arg0)->scrollNodeChunk.prev = 0;
+    p = ((Unk59BA30 *)((ScrollNodeList *)arg0)->scrollNodeChunk.next);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void * *)&((ScrollNodeList *)arg0)->scrollNodeChunk.prev = &((ScrollNodeList *)arg0)->scrollNodeChunk;
+    *(void * *)&((ScrollNodeList *)arg0)->scrollNodeChunk.next = &((ScrollNodeList *)arg0)->scrollNodeChunk;
+    ((ScrollNodeList *)arg0)->size = 0;
+    *(s32 *)&((ScrollNodeList *)arg0)->unk8 = 1;
+    ((ScrollNodeList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1314,12 +1287,12 @@ int ScrollNodeList_AddChunk(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((ScrollNodeList *)node)->unk8 = ((void *)((ScrollNodeList *)arg0)->scrollNodeChunk.prev);
+    ((ScrollNodeList *)node)->size = &((ScrollNodeList *)arg0)->scrollNodeChunk;
+    *(void **)((char *)*(void **)((char *)arg0 + OFFSET_OF(ScrollNodeList, scrollNodeChunk.prev)) + 4) = node;
+    *(void * *)&((ScrollNodeList *)arg0)->scrollNodeChunk.prev = node;
+    *(s32 *)&((ScrollNodeList *)arg0)->unk8 += 1;
+    ((ScrollNodeList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1329,25 +1302,25 @@ void *ScrollStepList_At(void *a, void *b) {
 }
 
 /* Gets the number of entries in the custom row-spacing list. */
-int ScrollStepList_GetSize(int* arg0) { return arg0[1]; }
+int ScrollStepList_GetSize(int* arg0) { return (int)((ScrollStepList *)arg0)->size; }
 
 extern u32 lbl_1_data_140894[3];
 /* Initializes a 64-pointer block for the row-node list. */
 void *ScrollNodeChunk_Create(void *arg0) {
     ScrollNodeChunk *self = (ScrollNodeChunk *)arg0;
-    self->vtable = lbl_1_data_140894;
-    self->unk8 = (s32)self;
-    self->unk4 = (s32)self;
+    self->vtbl = lbl_1_data_140894;
+    *(s32 *)&self->prev = (s32)self;
+    *(s32 *)&self->next = (s32)self;
     return self;
 }
 
 /* Initializes a candidate player entry with a player ID and rating score. */
 void PlayerScoreEntry_Init(void *arg0, u16 arg1, void *arg2) {
-    *(s32 *)arg0 = 0;
-    *(void **)((u8 *)arg0 + 4) = arg2;
-    *(s16 *)((u8 *)arg0 + 8) = arg1;
-    *(s32 *)((u8 *)arg0 + 0xc) = 0;
-    *(u8 *)((u8 *)arg0 + 0x10) = 0;
+    ((PlayerScoreEntry *)arg0)->unk0 = 0;
+    ((PlayerScoreEntry *)arg0)->score = arg2;
+    ((PlayerScoreEntry *)arg0)->playerId = arg1;
+    ((PlayerScoreEntry *)arg0)->tieBreak = 0;
+    ((PlayerScoreEntry *)arg0)->qualified = 0;
 }
 
 /* Maps a player search filter index to one of the four filter category groups. */

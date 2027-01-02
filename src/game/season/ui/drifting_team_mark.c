@@ -16,17 +16,7 @@
 #include "game/ui/label_and_slides.h"
 
 /* Drifting Team Mark: 0x110 bytes. */
-typedef struct DriftingTeamMark {
-    u8 pad0[0xE8];
-    /* 0E8 */ void *childE8;
-    /* 0EC */ void *seasonTeamLogo;
-    /* 0F0 */ void *childF0;
-    /* 0F4 */ void *seasonTeamWordmark;
-    /* 0F8 */ void *unkF8;
-    /* 0FC */ void *timedValue;
-    /* 100 */ void *unk100;
-    u8 pad104[0xC];
-} DriftingTeamMark;
+#include "game/season/ui/drifting_team_mark_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -61,11 +51,11 @@ extern "C" void DriftingTeamMark_Build(DriftingTeamMark *self) {
     self->seasonTeamWordmark = SeasonTeamWordmark_New(self->childF0, 0, 0);
     Pane_SetRoot(self->seasonTeamWordmark, 0);
     Node_SetAlphaTree(self->seasonTeamWordmark, 0.3f);
-    M2C_FIELD(self, Obj5B8BCC **, 0xF4)->vf10(0);
+    ((Obj5B8BCC *)((DriftingTeamMark *)self)->seasonTeamWordmark)->vf10(0);
     self->seasonTeamLogo = SeasonTeamLogo_New(self->childE8, 2);
     Pane_SetRoot(self->seasonTeamLogo, 0);
     Node_SetAlphaTree(self->seasonTeamLogo, 0.3f);
-    M2C_FIELD(self, Obj5B8BCC **, 0xEC)->vf10(0);
+    ((Obj5B8BCC *)((DriftingTeamMark *)self)->seasonTeamLogo)->vf10(0);
     p = Memory_New(0x58);
     if (p != 0) {
         p = Fader_Create(p);
@@ -81,21 +71,21 @@ extern "C" void DriftingTeamMark_Build(DriftingTeamMark *self) {
 
 extern "C" void DriftingTeamMark_Draw(void *arg0) {
     Pane_Draw(arg0);
-    M2C_FIELD(arg0, Obj5B8BCC **, 0xEC)->vf10(1);
-    M2C_FIELD(arg0, Obj5B8BCC **, 0xF4)->vf10(0);
+    ((Obj5B8BCC *)((DriftingTeamMark *)arg0)->seasonTeamLogo)->vf10(1);
+    ((Obj5B8BCC *)((DriftingTeamMark *)arg0)->seasonTeamWordmark)->vf10(0);
 }
 
 extern "C" void DriftingTeamMark_StepFadeIn(void *arg0) {
-    if (M2C_FIELD(arg0, Obj5B8BCC **, 0xF8)->vf1C() != 0) {
-        M2C_FIELD(arg0, Obj5B8BCC **, 0xFC)->vf0C(150.0f);
+    if (((Obj5B8BCC *)((DriftingTeamMark *)arg0)->unkF8)->vf1C() != 0) {
+        ((Obj5B8BCC *)((DriftingTeamMark *)arg0)->timedValue)->vf0C(150.0f);
         *(Words3 *)((char *)arg0 + 0xDC) = (*(Words3 *)lbl_1_data_14F634);
     }
 }
 
 extern void *lbl_1_data_14F640[];
 extern "C" void DriftingTeamMark_StepHold(void *arg0) {
-    if (M2C_FIELD(arg0, Obj5B8CA4 **, 0xFC)->vf10() == 0) {
-        M2C_FIELD(arg0, Obj5B8CA4 **, 0xF8)->vf0C(0.0f, 0x78);
+    if (((Obj5B8CA4 *)((DriftingTeamMark *)arg0)->timedValue)->vf10() == 0) {
+        ((Obj5B8CA4 *)((DriftingTeamMark *)arg0)->unkF8)->vf0C(0.0f, 0x78);
         *(Words3 *)((char *)arg0 + 0xDC) = (*(Words3 *)lbl_1_data_14F640);
     }
 }

@@ -9,7 +9,8 @@ typedef struct TeamMarkMenu {
     /* 0000 */ void *vtable;
     u8 pad4[0x2934];
     /* 2938 */ void *unk2938;
-    u8 pad293C[0xD8];
+    /* 293C */ u8 obj293C[0x6C];
+    /* 29A8 */ u8 obj29A8[0x6C];
     /* 2A14 */ s32 unk2A14;
     /* 2A18 */ s32 unk2A18;
     /* 2A1C */ s32 unk2A1C;
@@ -23,7 +24,14 @@ typedef struct TeamMarkMenu {
     /* 2A3C */ s32 unk2A3C;
     /* 2A40 */ s32 unk2A40;
     /* 2A44 */ s32 unk2A44;
-    u8 pad2A48[0x2C08];
+    /* 2A48 */ u8 pad2A48[0x8];
+    /* 2A50 */ u8 obj2A50[0x100];
+    /* 2B50 */ u8 obj2B50[0x100];
+    /* 2C50 */ u8 obj2C50[0x100];
+    /* 2D50 */ u8 obj2D50[0x100];
+    /* 2E50 */ u8 obj2E50[0x100];
+    /* 2F50 */ u8 obj2F50[0x100];
+    /* 3050 */ u8 obj3050[0x2600];
     /* 5650 */ s32 unk5650;
     /* 5654 */ s32 unk5654;
     /* 5658 */ s32 unk5658;
@@ -62,7 +70,8 @@ typedef struct TeamMarkMenu {
     /* 56DC */ s32 unk56DC;
     /* 56E0 */ s32 unk56E0;
     /* 56E4 */ s32 unk56E4;
-    u8 pad56E8[0x308];
+    /* 56E8 */ u8 pad56E8[0x8];
+    /* 56F0 */ u8 obj56F0[0x300];
 } TeamMarkMenu;
 
 #endif

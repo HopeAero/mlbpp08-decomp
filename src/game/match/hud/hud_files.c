@@ -15,6 +15,7 @@
 #include "game/roster/player_code.h"
 #include "game/stadium/ballpark.h"
 #include "game/ui/team_logo.h"
+#include "game/match/game_state.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -267,17 +268,17 @@ void Match_RequestHudFiles(void) {
     ((s32 (*)())Scene_SetFiles)(((s32 (*)())Scene_GetManager)(), lbl_1_rodata_96D0, 0);
     if (Match_IsHomeRunMode() != 0) {
         ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_homerun_game);
-    } else if ((gGameState[0xD] == 3 || gGameState[0xD] == 4) && *(u16 *)(gGameState + 0x138) == 2) {
+    } else if ((((GameState *)gGameState)->mode == 3 || ((GameState *)gGameState)->mode == 4) && ((GameState *)gGameState)->practiceKind == 2) {
         ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_camp_fielding);
-    } else if ((gGameState[0xD] == 3 || gGameState[0xD] == 4) && *(u16 *)(gGameState + 0x138) == 1) {
+    } else if ((((GameState *)gGameState)->mode == 3 || ((GameState *)gGameState)->mode == 4) && ((GameState *)gGameState)->practiceKind == 1) {
         ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_camp_pitching);
-    } else if ((gGameState[0xD] == 3 || gGameState[0xD] == 4) && *(u16 *)(gGameState + 0x138) == 0) {
+    } else if ((((GameState *)gGameState)->mode == 3 || ((GameState *)gGameState)->mode == 4) && ((GameState *)gGameState)->practiceKind == 0) {
         ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_camp_batting);
-    } else if ((gGameState[0xD] == 3 || gGameState[0xD] == 4) && *(u16 *)(gGameState + 0x138) == 3) {
+    } else if ((((GameState *)gGameState)->mode == 3 || ((GameState *)gGameState)->mode == 4) && ((GameState *)gGameState)->practiceKind == 3) {
         ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_camp_running);
     }
     Match_RequestTeamNameFiles();
-    ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), lbl_1_data_A700[gMatch->unk4]);
+    ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), lbl_1_data_A700[gMatch->stadium]);
     Text_GetLanguage();
     ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_game_mlb);
     if (Match_IsSuccessMode() != 0) {
@@ -360,17 +361,17 @@ int fn_1_9CFF0(u8 *arg0);
 
 /* Tells which file has the small diagram of the bases of the chosen stadium. */
 void *Stadium_GetRunnerDiagramFile(void) {
-    return lbl_1_data_A700[(s8)gGameState[0x1F]];
+    return lbl_1_data_A700[(s8)((GameState *)gGameState)->stadium];
 }
 
 /* Tells which file has the written name of a team, used over the match. */
 s32 Team_GetNameFile(u8 *arg0) {
-    s32 team = arg0[1];
+    s32 team = ((MatchTeam *)arg0)->recordTeam;
     u8 *owner;
     if (team < 1) {
         team = 1;
     }
-    owner = *(u8 **)(arg0 + 0x894);
+    owner = ((MatchTeam *)arg0)->arrangeTeam;
     if (owner != 0) {
         if (fn_1_9CFF0(owner)) {
             return FILE_env_arrange_teamlogo;
@@ -403,7 +404,7 @@ int fn_1_9CFF0(u8 *arg0) {
 void Match_RequestTeamNameFiles(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        Scene_AddFile(Scene_GetManager(), Team_GetNameFile(((u8 *)gMatch) + i * 0x89C + 0x6D8));
+        Scene_AddFile(Scene_GetManager(), Team_GetNameFile((u8 *)&gMatch->teamData[i]));
     }
 }
 
@@ -430,7 +431,7 @@ void QuickPlay_RequestFiles(s32 arg0) {
             FileLoader_RequestList(Engine_GetFiles(), lbl_1_bss_78C0);
         } else if (Match_IsLifeMode() != 0) {
             FileLoader_RequestList(Engine_GetFiles(), &lists[0x44]);
-            id = StadiumPreview_GetFile(*(s8 *)(gGameState + 0x1F));
+            id = StadiumPreview_GetFile((*(s8 *)&((GameState *)gGameState)->stadium));
             FileLoader_Request(Engine_GetFiles(), id);
         } else if (Match_IsLeagueMode() != 0) {
             FileLoader_RequestList(Engine_GetFiles(), &lists[0x48]);
@@ -451,7 +452,7 @@ void QuickPlay_RequestStadium(s32 arg0) {
     extern s32 Match_IsSeasonMode(void);
     extern s32 Match_IsLeagueMode(void);
     extern void Ballpark_Create(s32, s32, s32);
-    s32 x = *(s8*)(gGameState + 0x1F);
+    s32 x = *(s8 *)&((GameState *)gGameState)->stadium;
     if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0) {
         Ballpark_Create(arg0, 1, -1);
         Ballpark_Request((void *)Stadium_Get(), x, 0);
@@ -482,7 +483,7 @@ s32 QuickPlay_UpdateLoading(s32 arg0) {
         } else if (Match_IsLifeMode() != 0) {
             done = 0;
             if (FileLoader_AreLoaded(Engine_GetFiles(), &lists[0x44]) != 0) {
-                id = StadiumPreview_GetFile(*(s8 *)(gGameState + 0x1F));
+                id = StadiumPreview_GetFile((*(s8 *)&((GameState *)gGameState)->stadium));
                 if (FileLoader_IsLoaded(Engine_GetFiles(), id) != 0) {
                     done = 1;
                 }
@@ -524,14 +525,14 @@ s32 QuickPlay_StartAfterLoading(s32 arg0) {
             QuickPlay_StartMatch();
             Match_Start();
             gMatch->unk88 = 1;
-            gMatch->unk4 = gGameState[0x1F];
+            gMatch->stadium = ((GameState *)gGameState)->stadium;
             Match_RefreshPlace();
             break;
         case 2:
             QuickPlay_StartMatch();
             Match_Start();
             gMatch->unk88 = 2;
-            gMatch->unk4 = gGameState[0x1F];
+            gMatch->stadium = ((GameState *)gGameState)->stadium;
             Match_RefreshPlace();
             break;
         }
@@ -577,7 +578,7 @@ void Match_ReleaseHudFiles(void) {
         FileLoader_ReleaseList(Engine_GetFiles(), (s32)lbl_1_bss_78C0);
     } else if (Match_IsLifeMode() != 0) {
         FileLoader_ReleaseList(Engine_GetFiles(), (s32)&lists[0x44]);
-        id = StadiumPreview_GetFile(*(s8 *)(gGameState + 0x1F));
+        id = StadiumPreview_GetFile((*(s8 *)&((GameState *)gGameState)->stadium));
         FileLoader_Release(Engine_GetFiles(), id);
     } else if (Match_IsLeagueMode() != 0) {
         FileLoader_ReleaseList(Engine_GetFiles(), (s32)&lists[0x48]);
@@ -648,12 +649,12 @@ void QuickPlay_ListTeamFiles(void) {
     if (Match_IsSuccessMode()) {
         team = SuccessMatch_GetStadium();
     } else {
-        team = *(s8 *)(gGameState + 0x1F);
+        team = *(s8 *)&((GameState *)gGameState)->stadium;
     }
     if (((s32 (*)())Match_IsLifeMode)()) {
         lbl_1_data_A830[1] = 0;
     } else {
-        lbl_1_data_A830[n++] = Stadium_GetMapFile(team, gGameState[0x12]);
+        lbl_1_data_A830[n++] = Stadium_GetMapFile(team, ((GameState *)gGameState)->night);
     }
     if (((s32 (*)())Match_IsSeasonMode)() || ((s32 (*)())Match_IsLeagueMode)()) {
         in.a[0] = lbl_1_bss_12060;

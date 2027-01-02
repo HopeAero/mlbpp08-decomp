@@ -38,6 +38,7 @@
 #include "game/edit/pitch_name_keyboard.h"
 #include "game/match/hud/formation_menu.h"
 #include "game/save/save_jobs.h"
+#include "game/match/at_bat/at_bat_state.h"
 
 /* Player Pointer List: 0x10C bytes. */
 typedef struct PlayerPointerList {
@@ -45,7 +46,7 @@ typedef struct PlayerPointerList {
     /* 004 */ s32 unk4;
     /* 008 */ s32 unk8;
     /* 00C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
+    /* 0010 */ u8 steps[0x4];
     /* 014 */ void *unk14;
     /* 018 */ void *unk18;
     u8 pad1C[0xF0];
@@ -59,7 +60,7 @@ typedef struct VoiceChoiceList {
     /* 004 */ s32 unk4;
     /* 008 */ s32 unk8;
     /* 00C */ s32 unkC;
-    /* 0010 */ u8 obj10[0x4];
+    /* 0010 */ u8 steps[0x4];
     /* 014 */ void *unk14;
     /* 018 */ void *unk18;
     u8 pad1C[0x1F0];
@@ -69,16 +70,17 @@ typedef struct VoiceChoiceList {
 
 /* Voice Team Menu: 0xF770 bytes. */
 typedef struct VoiceTeamMenu {
-    u8 pad0[0x2B34];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x2B30];
     /* 2B34 */ s32 unk2B34;
     /* 2B38 */ s32 unk2B38;
     /* 2B3C */ s32 unk2B3C;
-    /* 2B40 */ s32 unk2B40;
-    /* 2B44 */ u8 obj2B44[0x6C];
-    /* 2BB0 */ u8 obj2BB0[0x1C];
-    /* 2BCC */ u8 obj2BCC[0x24];
-    /* 2BF0 */ u8 obj2BF0[0x100];
-    /* 2CF0 */ u8 obj2CF0[0x100];
+    /* 2B40 */ s32 cursorFrame;
+    /* 2B44 */ u8 listCursor[0x6C];
+    /* 2BB0 */ u8 nodeGroup[0x1C];
+    /* 2BCC */ u8 pictureList[0x24];
+    /* 2BF0 */ u8 picture1[0x100];
+    /* 2CF0 */ u8 picture2[0x100];
     /* 2DF0 */ void *unk2DF0;
     /* 2DF4 */ void *unk2DF4;
     /* 2DF8 */ void *unk2DF8;
@@ -86,19 +88,19 @@ typedef struct VoiceTeamMenu {
     /* 2DFD */ u8 unk2DFD;
     /* 2DFE */ u8 unk2DFE;
     u8 pad2DFF[0x1];
-    /* 2E00 */ void *unk2E00;
+    /* 2E00 */ void *pageCounter;
     /* 2E04 */ void *unk2E04;
     /* 2E08 */ void *unk2E08;
     /* 2E0C */ void *unk2E0C;
     /* 2E10 */ u8 obj2E10[0x100];
     /* 2F10 */ u8 obj2F10[0x100];
-    /* 3010 */ void *unk3010;
-    /* 3014 */ u8 obj3014[0x120];
-    /* 3134 */ u8 obj3134[0x220];
-    /* 3354 */ u8 obj3354[0x14];
+    /* 3010 */ void *voiceMenu;
+    /* 3014 */ u8 playerPointerList[0x120];
+    /* 3134 */ u8 voiceChoiceList[0x220];
+    /* 3354 */ u8 voicePreview[0x14];
     /* 3368 */ s32 mainSavePort;
     /* 336C */ u8 pad336C[0x9C40];
-    /* CFAC */ u8 objCFAC[0x4];
+    /* CFAC */ u8 leagueTeamRoster[0x4];
     /* CFB0 */ u8 padCFB0[0x27C0];
 } VoiceTeamMenu;
 #pragma cplusplus on
@@ -199,7 +201,7 @@ extern "C" void *Label_Add(void *, void *, void *);
 /* 0 or 1 from the byte at gMatch+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
     s32 variant = ((MatchState *)gMatch)->leftPitcher != 0;
-    if (gAtBat[0x375D8] == 1) {
+    if (((AtBatState *)gAtBat)->view == 1) {
         variant ^= 1;
     }
     return variant;
@@ -239,7 +241,7 @@ extern "C" {
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline E265184 *get265184(H265184 *h, s32 k) {
-    if (k >= 0 && k <= h->n) return &h->e[h->n - k];
+    if (k >= 0 && k <= ((PitchLog *)h)->count) return (E265184 *)&((PitchLog *)h)->rec[((PitchLog *)h)->count - k];
     return 0;
 }
 
@@ -482,32 +484,32 @@ void *VoiceTeamMenu_NewForLeague(void *arg0) {
 
 void *VoiceTeamMenu_Create(void *arg0, int arg1) {
     LineupMenu_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_65C1C);
-    ListCursor_Create(((VoiceTeamMenu *)arg0)->obj2B44);
-    NodeGroup_Create(((VoiceTeamMenu *)arg0)->obj2BB0);
-    PictureList_Create(((VoiceTeamMenu *)arg0)->obj2BCC);
-    Picture_Create(((VoiceTeamMenu *)arg0)->obj2BF0);
-    Picture_Create(((VoiceTeamMenu *)arg0)->obj2CF0);
+    ((VoiceTeamMenu *)arg0)->unk0 = ((u8 *)lbl_1_data_65C1C);
+    ListCursor_Create(((VoiceTeamMenu *)arg0)->listCursor);
+    NodeGroup_Create(((VoiceTeamMenu *)arg0)->nodeGroup);
+    PictureList_Create(((VoiceTeamMenu *)arg0)->pictureList);
+    Picture_Create(((VoiceTeamMenu *)arg0)->picture1);
+    Picture_Create(((VoiceTeamMenu *)arg0)->picture2);
     __construct_array(((VoiceTeamMenu *)arg0)->obj2E10, Picture_Create, Picture_Destroy, 0x100, 2);
-    PlayerPointerList_Create(((VoiceTeamMenu *)arg0)->obj3014);
-    VoiceChoiceList_Create(((VoiceTeamMenu *)arg0)->obj3134);
-    VoicePreview_Create(((VoiceTeamMenu *)arg0)->obj3354);
-    LeagueTeamRoster_Create(((VoiceTeamMenu *)arg0)->objCFAC);
-    M2C_FIELD(arg0, int *, 0x2B34) = arg1;
+    PlayerPointerList_Create(((VoiceTeamMenu *)arg0)->playerPointerList);
+    VoiceChoiceList_Create(((VoiceTeamMenu *)arg0)->voiceChoiceList);
+    VoicePreview_Create(((VoiceTeamMenu *)arg0)->voicePreview);
+    LeagueTeamRoster_Create(((VoiceTeamMenu *)arg0)->leagueTeamRoster);
+    ((VoiceTeamMenu *)arg0)->unk2B34 = arg1;
     ((VoiceTeamMenu *)arg0)->unk2B38 = 0;
     ((VoiceTeamMenu *)arg0)->unk2B3C = 0;
-    ((VoiceTeamMenu *)arg0)->unk2B40 = 0;
-    M2C_FIELD(arg0, s32 *, 0x2DF0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2DF4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2E00) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2E04) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2DF8) = 0;
+    ((VoiceTeamMenu *)arg0)->cursorFrame = 0;
+    *(s32 *)&((VoiceTeamMenu *)arg0)->unk2DF0 = 0;
+    *(s32 *)&((VoiceTeamMenu *)arg0)->unk2DF4 = 0;
+    *(s32 *)&((VoiceTeamMenu *)arg0)->pageCounter = 0;
+    *(s32 *)&((VoiceTeamMenu *)arg0)->unk2E04 = 0;
+    *(s32 *)&((VoiceTeamMenu *)arg0)->unk2DF8 = 0;
     ((VoiceTeamMenu *)arg0)->unk2DFD = 0;
     ((VoiceTeamMenu *)arg0)->unk2DFE = 0;
     ((VoiceTeamMenu *)arg0)->mainSavePort = 0;
-    M2C_FIELD(arg0, s32 *, 0x3010) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2E08) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2E0C) = 0;
+    *(s32 *)&((VoiceTeamMenu *)arg0)->voiceMenu = 0;
+    *(s32 *)&((VoiceTeamMenu *)arg0)->unk2E08 = 0;
+    *(s32 *)&((VoiceTeamMenu *)arg0)->unk2E0C = 0;
     VoiceMenu_LowerPhrases();
     return arg0;
 }
@@ -564,18 +566,18 @@ void *VoiceChoiceList_Destroy(register void *arg0, register int arg1) {
 void *VoiceTeamMenu_Destroy(void *arg0, s32 arg1) {
     extern void __destroy_arr(void *, void *, s32, s32);
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_65C1C);
+        ((VoiceTeamMenu *)arg0)->unk0 = ((u8 *)lbl_1_data_65C1C);
         VoiceMenu_RestorePhrases();
-        LeagueTeamRoster_Destroy(((VoiceTeamMenu *)arg0)->objCFAC, -1);
-        VoicePreview_Destroy(((VoiceTeamMenu *)arg0)->obj3354, -1);
-        VoiceChoiceList_Destroy(((VoiceTeamMenu *)arg0)->obj3134, -1);
-        PlayerPointerList_Destroy(((VoiceTeamMenu *)arg0)->obj3014, -1);
+        LeagueTeamRoster_Destroy(((VoiceTeamMenu *)arg0)->leagueTeamRoster, -1);
+        VoicePreview_Destroy(((VoiceTeamMenu *)arg0)->voicePreview, -1);
+        VoiceChoiceList_Destroy(((VoiceTeamMenu *)arg0)->voiceChoiceList, -1);
+        PlayerPointerList_Destroy(((VoiceTeamMenu *)arg0)->playerPointerList, -1);
         __destroy_arr(((VoiceTeamMenu *)arg0)->obj2E10, Picture_Destroy, 0x100, 2);
-        Picture_Destroy(((VoiceTeamMenu *)arg0)->obj2CF0, -1);
-        Picture_Destroy(((VoiceTeamMenu *)arg0)->obj2BF0, -1);
-        PictureList_Destroy(((VoiceTeamMenu *)arg0)->obj2BCC, -1);
-        NodeGroup_Destroy(((VoiceTeamMenu *)arg0)->obj2BB0, -1);
-        ListCursor_Destroy(((VoiceTeamMenu *)arg0)->obj2B44, -1);
+        Picture_Destroy(((VoiceTeamMenu *)arg0)->picture2, -1);
+        Picture_Destroy(((VoiceTeamMenu *)arg0)->picture1, -1);
+        PictureList_Destroy(((VoiceTeamMenu *)arg0)->pictureList, -1);
+        NodeGroup_Destroy(((VoiceTeamMenu *)arg0)->nodeGroup, -1);
+        ListCursor_Destroy(((VoiceTeamMenu *)arg0)->listCursor, -1);
         LineupMenu_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -590,7 +592,7 @@ extern "C" void VoiceTeamMenu_Init(Unk274718V *arg0) {
     fn_1_1B458(fn_1_1B450(arg0), 1);
     fn_1_1B460(fn_1_1B450(arg0), 0);
     arg0->vfE4();
-    ((VoiceTeamMenu *)arg0)->unk2DFD = (PlayerPointerList_GetCount(((VoiceTeamMenu *)arg0)->obj3014) + 13) / 14;
+    ((VoiceTeamMenu *)arg0)->unk2DFD = (PlayerPointerList_GetCount(((VoiceTeamMenu *)arg0)->playerPointerList) + 13) / 14;
 }
 #pragma cplusplus reset
 extern int PlayerPointerList_GetSize(int *);
@@ -603,18 +605,18 @@ extern "C" void VoiceTeamMenu_Release(u8 *arg0) {
     u8 *cursor;
     s32 index;
     VDelObj *object;
-    object = *(VDelObj **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2B40);
-    if (object) { delete object; *(VDelObj **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2B40) = 0; }
+    object = (VDelObj *)((VoiceTeamMenu *)arg0)->cursorFrame;
+    if (object) { delete object; *(VDelObj **)&((VoiceTeamMenu *)arg0)->cursorFrame = 0; }
     object = ((VDelObj *)((VoiceTeamMenu *)arg0)->unk2DF0);
-    if (object) { delete object; *(VDelObj **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2DF0) = 0; }
+    if (object) { delete object; *(VDelObj **)&((VoiceTeamMenu *)arg0)->unk2DF0 = 0; }
     object = ((VDelObj *)((VoiceTeamMenu *)arg0)->unk2DF4);
-    if (object) { delete object; *(VDelObj **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2DF4) = 0; }
-    object = ((VDelObj *)((VoiceTeamMenu *)arg0)->unk2E00);
-    if (object) { delete object; *(VDelObj **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2E00) = 0; }
+    if (object) { delete object; *(VDelObj **)&((VoiceTeamMenu *)arg0)->unk2DF4 = 0; }
+    object = ((VDelObj *)((VoiceTeamMenu *)arg0)->pageCounter);
+    if (object) { delete object; *(VDelObj **)&((VoiceTeamMenu *)arg0)->pageCounter = 0; }
     object = ((VDelObj *)((VoiceTeamMenu *)arg0)->unk2E04);
-    if (object) { delete object; *(VDelObj **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2E04) = 0; }
+    if (object) { delete object; *(VDelObj **)&((VoiceTeamMenu *)arg0)->unk2E04 = 0; }
     object = ((VDelObj *)((VoiceTeamMenu *)arg0)->unk2DF8);
-    if (object) { delete object; *(VDelObj **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2DF8) = 0; }
+    if (object) { delete object; *(VDelObj **)&((VoiceTeamMenu *)arg0)->unk2DF8 = 0; }
     cursor = arg0;
     for (index = 0; index < 2; index++, cursor += 4) {
         object = ((VDelObj *)((VoiceTeamMenu *)cursor)->unk2E08);
@@ -660,7 +662,7 @@ void VoiceTeamMenu_Refresh(void *arg0) {
 #pragma cplusplus on
 extern "C" void VoiceTeamMenu_StartLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(VObj2777 **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2B40))->vf10(0);
+    ((VObj2777 *)((VoiceTeamMenu *)arg0)->cursorFrame)->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -717,14 +719,14 @@ extern "C" void VoiceTeamMenu_UpdateButton(void *a) {
     } else if (Input_IsUpPressed(0)) {
         if (VoiceTeamMenu_GetPagePlayerCount(arg0) > 0) {
             ((VoiceTeamMenu *)arg0)->unk2B38 = 1;
-            ListCursor_SetIndex(((VoiceTeamMenu *)arg0)->obj2B44, VoiceTeamMenu_GetPagePlayerCount(arg0) - 1);
+            ListCursor_SetIndex(((VoiceTeamMenu *)arg0)->listCursor, VoiceTeamMenu_GetPagePlayerCount(arg0) - 1);
             VoiceTeamMenu_RefreshStep(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(0)) {
         if (VoiceTeamMenu_GetPagePlayerCount(arg0) > 0) {
             ((VoiceTeamMenu *)arg0)->unk2B38 = 1;
-            ListCursor_SetIndex(((VoiceTeamMenu *)arg0)->obj2B44, ListCursor_GetRowEnd(arg0 + 0x2B44, 0));
+            ListCursor_SetIndex(((VoiceTeamMenu *)arg0)->listCursor, ListCursor_GetRowEnd(arg0 + 0x2B44, 0));
             VoiceTeamMenu_RefreshStep(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
@@ -766,39 +768,39 @@ void VoiceTeamMenu_UpdatePlayers(void *a) {
         VoiceTeamMenu_RefreshStep(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else if (Input_IsPreviousRepeating(0)) {
-        if (arg0[0x2DFE] != 0) {
-            arg0[0x2DFE]--;
+        if (((VoiceTeamMenu *)arg0)->unk2DFE != 0) {
+            ((VoiceTeamMenu *)arg0)->unk2DFE--;
             VoiceTeamMenu_RefreshPage(arg0);
             VoiceTeamMenu_RefreshStep(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1004);
         }
     } else if (Input_IsNextRepeating(0)) {
-        if (arg0[0x2DFE] < arg0[0x2DFD] - 1) {
-            arg0[0x2DFE]++;
+        if (((VoiceTeamMenu *)arg0)->unk2DFE < ((VoiceTeamMenu *)arg0)->unk2DFD - 1) {
+            ((VoiceTeamMenu *)arg0)->unk2DFE++;
             VoiceTeamMenu_RefreshPage(arg0);
             VoiceTeamMenu_RefreshStep(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1004);
         }
     } else if (Input_IsGroupLeftPressed_7A1F0(0)) {
-        if (VoicePreview_ChooseMain(((VoiceTeamMenu *)arg0)->obj3354)) {
+        if (VoicePreview_ChooseMain(((VoiceTeamMenu *)arg0)->voicePreview)) {
             VoiceTeamMenu_PlayVoice(arg0);
         }
     } else if (Input_IsGroupRightPressed_7A150(0)) {
-        if (VoicePreview_ChooseColor(((VoiceTeamMenu *)arg0)->obj3354)) {
+        if (VoicePreview_ChooseColor(((VoiceTeamMenu *)arg0)->voicePreview)) {
             VoiceTeamMenu_PlayVoice(arg0);
         }
     } else if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft(((VoiceTeamMenu *)arg0)->obj2B44)) {
+        if (ListCursor_MoveLeft(((VoiceTeamMenu *)arg0)->listCursor)) {
             VoiceTeamMenu_RefreshStep(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight(((VoiceTeamMenu *)arg0)->obj2B44)) {
+        if (ListCursor_MoveRight(((VoiceTeamMenu *)arg0)->listCursor)) {
             VoiceTeamMenu_RefreshStep(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsUpPressed(0)) {
-        if (ListCursor_IsAtTop(((VoiceTeamMenu *)arg0)->obj2B44)) {
+        if (ListCursor_IsAtTop(((VoiceTeamMenu *)arg0)->listCursor)) {
             ((VoiceTeamMenu *)arg0)->unk2B38 = 0;
         } else {
             ListCursor_MoveUp(arg0 + 0x2B44);
@@ -806,7 +808,7 @@ void VoiceTeamMenu_UpdatePlayers(void *a) {
         VoiceTeamMenu_RefreshStep(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0)) {
-        if (ListCursor_IsAtBottom(((VoiceTeamMenu *)arg0)->obj2B44)) {
+        if (ListCursor_IsAtBottom(((VoiceTeamMenu *)arg0)->listCursor)) {
             ((VoiceTeamMenu *)arg0)->unk2B38 = 0;
         } else {
             ListCursor_MoveDown(arg0 + 0x2B44);
@@ -822,7 +824,7 @@ extern "C" void PlayerCard_SetInputLocked(void *, s32);
 extern "C" void VoiceTeamMenu_OpenVoiceMenu(u8 *arg0) {
     Screen_SetState(arg0, 0xC);
     ((VoiceTeamMenu *)arg0)->unk2B38 = 2;
-    (*(VObj2777 **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2B40))->vf10(0);
+    ((VObj2777 *)((VoiceTeamMenu *)arg0)->cursorFrame)->vf10(0);
     PlayerCard_SetInputLocked(LineupMenu_GetCard(arg0, 0), 1);
 }
 #pragma cplusplus reset
@@ -849,15 +851,15 @@ s32 VoiceTeamMenu_RunVoiceMenu(void *arg0) {
         ((VoiceTeamMenu *)arg0)->unk2B3C = 1;
         break;
     case 1: {
-        s32 *p = VoiceChoiceList_GetAt(((VoiceTeamMenu *)arg0)->obj3134, VoiceTeamMenu_GetCursorPlayer(arg0));
-        VoiceMenu_OpenWithDefault(((VoiceTeamMenu *)arg0)->unk3010, p[0], p[1]);
+        s32 *p = VoiceChoiceList_GetAt(((VoiceTeamMenu *)arg0)->voiceChoiceList, VoiceTeamMenu_GetCursorPlayer(arg0));
+        VoiceMenu_OpenWithDefault(((VoiceTeamMenu *)arg0)->voiceMenu, p[0], p[1]);
         ((VoiceTeamMenu *)arg0)->unk2B3C = 2;
         break;
     }
     case 2:
-        if (((s32 (*)(void *))VoiceMenu_IsOpen)(((VoiceTeamMenu *)arg0)->unk3010) == 0) {
-            s32 *p = VoiceChoiceList_GetAt(((VoiceTeamMenu *)arg0)->obj3134, VoiceTeamMenu_GetCursorPlayer(arg0));
-            p[0] = VoiceMenu_GetVoice(((VoiceTeamMenu *)arg0)->unk3010);
+        if (((s32 (*)(void *))VoiceMenu_IsOpen)(((VoiceTeamMenu *)arg0)->voiceMenu) == 0) {
+            s32 *p = VoiceChoiceList_GetAt(((VoiceTeamMenu *)arg0)->voiceChoiceList, VoiceTeamMenu_GetCursorPlayer(arg0));
+            p[0] = VoiceMenu_GetVoice(((VoiceTeamMenu *)arg0)->voiceMenu);
             ret = 1;
             ((VoiceTeamMenu *)arg0)->unk2B3C = 0;
         }
@@ -873,11 +875,11 @@ s32 *VoiceChoiceList_GetAt(void *arg0, u32 arg1) {
 
 u8 VoiceTeamMenu_GetCursorIndex(void *arg0);
 s32 VoiceTeamMenu_GetCursorPlayer(void *arg0) {
-    return *((u8 *)&((VoiceTeamMenu *)arg0)->unk2DFE) * 14 + VoiceTeamMenu_GetCursorIndex(arg0);
+    return ((VoiceTeamMenu *)arg0)->unk2DFE * 14 + VoiceTeamMenu_GetCursorIndex(arg0);
 }
 
 u8 VoiceTeamMenu_GetCursorIndex(void *arg0) {
-    return ListCursor_GetIndex(((VoiceTeamMenu *)arg0)->obj2B44);
+    return ListCursor_GetIndex(((VoiceTeamMenu *)arg0)->listCursor);
 }
 
 s32 *PlayerPointerList_FindEntry(void *arg0, u32 arg1);
@@ -923,7 +925,7 @@ extern "C" void VoiceTeamMenu_Confirm(u8 *arg0) {
     ((VObj270154 *)arg0)->vfF0();
     if (((VoiceTeamMenu *)arg0)->unk2B34 == 0) {
         ((VoiceTeamMenu *)arg0)->unk2B38 = 3;
-        CursorFrame_SetStill((void *)(((VoiceTeamMenu *)arg0)->unk2B40), 1);
+        CursorFrame_SetStill((void *)(((VoiceTeamMenu *)arg0)->cursorFrame), 1);
     } else if (((VObj270154 *)arg0)->vfB8(0) != 0) {
         Screen_SetState(arg0, 7);
     }
@@ -941,7 +943,7 @@ extern "C" void VoiceTeamMenu_ApplyVoices(u8 *arg0) {
     }
     if (((VoiceTeamMenu *)arg0)->unk2B34 == 2) {
         s32 count = VoiceTeamMenu_CountPlayers(arg0);
-        s32 m = LeagueTeamRoster_GetCount(((VoiceTeamMenu *)arg0)->objCFAC);
+        s32 m = LeagueTeamRoster_GetCount(((VoiceTeamMenu *)arg0)->leagueTeamRoster);
         u8 *q = LeagueTeamRoster_GetPlayers(arg0 + 0xCFAC);
         s32 j;
         for (j = 0; j < m; j++, q += 0xE4) {
@@ -960,7 +962,7 @@ extern "C" void VoiceTeamMenu_ApplyVoices(u8 *arg0) {
 #pragma cplusplus reset
 
 u32 VoiceTeamMenu_CountPlayers(void *arg0) {
-    return PlayerPointerList_GetCount(((VoiceTeamMenu *)arg0)->obj3014);
+    return PlayerPointerList_GetCount(((VoiceTeamMenu *)arg0)->playerPointerList);
 }
 
 void *PlayerPointerList_GetAt(void *arg0, s32 arg1) {
@@ -1018,9 +1020,9 @@ int VoiceTeamMenu_SelectOption(void *arg0) {
 }
 
 void VoiceTeamMenu_PlayVoice(u8 *arg0) {
-    s32 *p = VoiceChoiceList_GetAt(((VoiceTeamMenu *)arg0)->obj3134, VoiceTeamMenu_GetCursorPlayer(arg0));
+    s32 *p = VoiceChoiceList_GetAt(((VoiceTeamMenu *)arg0)->voiceChoiceList, VoiceTeamMenu_GetCursorPlayer(arg0));
     if (Voice_IsSet(*p) != 0) {
-        VoicePreview_Play(((VoiceTeamMenu *)arg0)->obj3354, *p);
+        VoicePreview_Play(((VoiceTeamMenu *)arg0)->voicePreview, *p);
     }
 }
 extern const s32 lbl_1_rodata_14CE8;
@@ -1064,32 +1066,32 @@ extern "C" void VoiceTeamMenu_BuildParts(void *selfv) { u8 *self = (u8 *)selfv;
     Vec275804 v70, v60, v50, v40, v30, v20, v10;
     Math_ClearVec4(&v90);
     Layout_LoadPoint(&v90, FILE_env_voice, 0x400000B4);
-    P(0x2DF0) = Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0);
-    Pane_SetRoot(P(0x2DF0), 0);
-    OB(0x2DF0)->vf3C(320.0f, 89.0f);
-    Pane_SetPosXY(P(0x2DF0), v90.x, v90.y);
-    Panel_SetPalette(P(0x2DF0), 3);
+    ((VoiceTeamMenu *)self)->unk2DF0 = Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0);
+    Pane_SetRoot(((VoiceTeamMenu *)self)->unk2DF0, 0);
+    ((O275804 *)((VoiceTeamMenu *)self)->unk2DF0)->vf3C(320.0f, 89.0f);
+    Pane_SetPosXY(((VoiceTeamMenu *)self)->unk2DF0, v90.x, v90.y);
+    Panel_SetPalette(((VoiceTeamMenu *)self)->unk2DF0, 3);
     Layout_LoadPoint(&v90, FILE_env_voice, 0x400000B8);
-    P(0x2DF4) = Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0);
-    Pane_SetRoot(P(0x2DF4), 0);
-    OB(0x2DF4)->vf3C(320.0f, 256.0f);
-    Pane_SetPosXY(P(0x2DF4), v90.x, v90.y);
+    ((VoiceTeamMenu *)self)->unk2DF4 = Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0);
+    Pane_SetRoot(((VoiceTeamMenu *)self)->unk2DF4, 0);
+    ((O275804 *)((VoiceTeamMenu *)self)->unk2DF4)->vf3C(320.0f, 256.0f);
+    Pane_SetPosXY(((VoiceTeamMenu *)self)->unk2DF4, v90.x, v90.y);
     Screen_AddPictureGroup(self, FILE_env_voice, 0x40000BBC, 0xA);
     Screen_AddPictureGroup(self, FILE_env_voice, 0x400008F0, 0xA);
     Screen_AddTitle(self, FILE_env_voice, 0x40006DF0);
     Screen_AddPicture(self, FILE_env_voice, 0x40006EF4, 0xA);
     Screen_AddPicture(self, FILE_env_voice, 0x40006FF8, 0xA);
-    Screen_AttachNode(((VoiceTeamMenu *)self)->obj2BF0, (void *)Screen_GetLayer(self, 0xA));
+    Screen_AttachNode(((VoiceTeamMenu *)self)->picture1, (void *)Screen_GetLayer(self, 0xA));
     Pane_SetRoot(self + 0x2BF0, 0);
     Picture_Load(self + 0x2BF0, FILE_env_voice, lbl_1_data_65C10);
     ((O275804 *)(self + 0x2BF0))->vf10(0);
     Layout_LoadPoint(&v90, FILE_env_voice, 0x400000EC);
-    P(0x2DF8) = Label_Add((void *)Screen_GetLayer(self, 0xA), (void *)0x20, (void *)(u32)(u16)lbl_1_rodata_14CE8);
-    Pane_SetRoot(P(0x2DF8), 0);
-    Pane_SetPosXY(P(0x2DF8), v90.x, v90.y);
+    ((VoiceTeamMenu *)self)->unk2DF8 = Label_Add((void *)Screen_GetLayer(self, 0xA), (void *)0x20, (void *)(u32)(u16)lbl_1_rodata_14CE8);
+    Pane_SetRoot(((VoiceTeamMenu *)self)->unk2DF8, 0);
+    Pane_SetPosXY(((VoiceTeamMenu *)self)->unk2DF8, v90.x, v90.y);
     tbl = tbl_275804;
-    OB(0x2DF8)->vf40(&tbl);
-    OB(0x2DF8)->vf10(0);
+    ((O275804 *)((VoiceTeamMenu *)self)->unk2DF8)->vf40(&tbl);
+    ((O275804 *)((VoiceTeamMenu *)self)->unk2DF8)->vf10(0);
     Math_ClearVec4(&v70);
     Math_ClearVec4(&v60);
     Math_ClearVec4(&v50);
@@ -1114,9 +1116,9 @@ extern "C" void VoiceTeamMenu_BuildParts(void *selfv) { u8 *self = (u8 *)selfv;
                 0x40000C64, x + dx2, y));
         }
     }
-    P(0x2B40) = CursorFrame_New((void *)Screen_GetLayer(self, 0xD), 6);
-    Pane_SetRoot(P(0x2B40), 0);
-    OB(0x2B40)->vf10(0);
+    *(void **)&((VoiceTeamMenu *)self)->cursorFrame = CursorFrame_New((void *)Screen_GetLayer(self, 0xD), 6);
+    Pane_SetRoot(((void *)((VoiceTeamMenu *)self)->cursorFrame), 0);
+    ((O275804 *)((VoiceTeamMenu *)self)->cursorFrame)->vf10(0);
     Math_ClearVec4(&v30);
     Layout_LoadPoint(&v30, FILE_env_voice, 0x40000080);
     Pane_SetPosXY(LineupMenu_GetCardSlot(self, 0), v30.x, v30.y);
@@ -1132,14 +1134,14 @@ extern "C" void VoiceTeamMenu_BuildParts(void *selfv) { u8 *self = (u8 *)selfv;
         Layout_LoadPoint(&v20, FILE_env_voice, 0x4000008C);
         Layout_LoadPoint(&v10, FILE_env_voice, 0x40000090);
     }
-    P(0x2E08) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xA), 0);
-    Pane_SetRoot(P(0x2E08), 0);
-    Pane_SetPosXY(P(0x2E08), v20.x, v20.y);
-    OB(0x2E08)->vf10(0);
-    P(0x2E0C) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xA), 1);
-    Pane_SetRoot(P(0x2E0C), 0);
-    Pane_SetPosXY(P(0x2E0C), v10.x, v10.y);
-    OB(0x2E0C)->vf10(0);
+    ((VoiceTeamMenu *)self)->unk2E08 = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xA), 0);
+    Pane_SetRoot(((VoiceTeamMenu *)self)->unk2E08, 0);
+    Pane_SetPosXY(((VoiceTeamMenu *)self)->unk2E08, v20.x, v20.y);
+    ((O275804 *)((VoiceTeamMenu *)self)->unk2E08)->vf10(0);
+    ((VoiceTeamMenu *)self)->unk2E0C = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xA), 1);
+    Pane_SetRoot(((VoiceTeamMenu *)self)->unk2E0C, 0);
+    Pane_SetPosXY(((VoiceTeamMenu *)self)->unk2E0C, v10.x, v10.y);
+    ((O275804 *)((VoiceTeamMenu *)self)->unk2E0C)->vf10(0);
     if (Input_IsWiiRemote(0) == 1) {
         Layout_LoadPoint(&v20, FILE_env_voice, 0x40000094);
         Layout_LoadPoint(&v10, FILE_env_voice, 0x40000098);
@@ -1157,21 +1159,21 @@ extern "C" void VoiceTeamMenu_BuildParts(void *selfv) { u8 *self = (u8 *)selfv;
     Picture_Load(self + 0x2F10, FILE_env_voice, (s32)Input_GetButtonPicture(5, 0));
     Pane_SetPosXY(self + 0x2F10, v10.x, v10.y);
     ((O275804 *)(self + 0x2F10))->vf10(0);
-    P(0x2E00) = PageCounter_New((void *)Screen_GetLayer(self, 0xA), 2);
-    Pane_SetRoot(P(0x2E00), 0);
-    OB(0x2E00)->vf10(0);
+    ((VoiceTeamMenu *)self)->pageCounter = PageCounter_New((void *)Screen_GetLayer(self, 0xA), 2);
+    Pane_SetRoot(((VoiceTeamMenu *)self)->pageCounter, 0);
+    ((O275804 *)((VoiceTeamMenu *)self)->pageCounter)->vf10(0);
     ((S275804 *)self)->vfE8();
-    ListCursor_SetOrientation(((VoiceTeamMenu *)self)->obj2B44, 1);
+    ListCursor_SetOrientation(((VoiceTeamMenu *)self)->listCursor, 1);
     ListCursor_SetCount(self + 0x2B44, 0xE);
     ListCursor_SetColumns(self + 0x2B44, 2);
     ListCursor_SetVerticalMode(self + 0x2B44, 0);
     ListCursor_SetHorizontalMode(self + 0x2B44, 2);
     ListCursor_SetIndex(self + 0x2B44, 0);
-    P(0x2E04) = YesNoWindow_Add((void *)Screen_GetLayer(self, 0xD), 1, 5, 0, 0);
-    fn_1_4C488(P(0x2E04), 0);
-    Screen_SetNodePos(P(0x2E04), (f32)(Layout_GetWidth() / 2), (f32)(Layout_GetHeight() / 2));
-    YesNoWindow_SetText(P(0x2E04), VoiceMenu_GetHelpText(0), 1, 1, 0x19);
-    P(0x3010) = ((void *(*)(void *, s32))VoiceMenu_New)(self, 0);
+    ((VoiceTeamMenu *)self)->unk2E04 = YesNoWindow_Add((void *)Screen_GetLayer(self, 0xD), 1, 5, 0, 0);
+    fn_1_4C488(((VoiceTeamMenu *)self)->unk2E04, 0);
+    Screen_SetNodePos(((VoiceTeamMenu *)self)->unk2E04, (f32)(Layout_GetWidth() / 2), (f32)(Layout_GetHeight() / 2));
+    YesNoWindow_SetText(((VoiceTeamMenu *)self)->unk2E04, VoiceMenu_GetHelpText(0), 1, 1, 0x19);
+    ((VoiceTeamMenu *)self)->voiceMenu = ((void *(*)(void *, s32))VoiceMenu_New)(self, 0);
 }
 
 /* the copy of the header's function that this file carries; the linker keeps only one */
@@ -1185,7 +1187,7 @@ extern "C" __declspec(weak) void Math_ClearVec4(void *arg0) {
 #pragma fp_contract reset
 
 void VoiceTeamMenu_BuildButton(u8 *arg0) {
-    Screen_AttachNode(((VoiceTeamMenu *)arg0)->obj2CF0, (void *)Screen_GetLayer(arg0, 0xC));
+    Screen_AttachNode(((VoiceTeamMenu *)arg0)->picture2, (void *)Screen_GetLayer(arg0, 0xC));
     Pane_SetRoot(arg0 + 0x2CF0, 0);
     if (((VoiceTeamMenu *)arg0)->unk2B34 == 0) {
         Picture_Load(arg0 + 0x2CF0, FILE_env_voice, lbl_1_data_65C0C);
@@ -1232,29 +1234,29 @@ void VoiceTeamMenu_RefreshStep(void * arg0_) {
     u8 * arg0 = (u8 *)arg0_;
     f32 pos[4] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    ((V2760D4 *)(((VoiceTeamMenu *)arg0)->obj2BF0))->vf10(0);
+    ((V2760D4 *)(((VoiceTeamMenu *)arg0)->picture1))->vf10(0);
     (((V2760D4 *)((VoiceTeamMenu *)arg0)->unk2DF8))->vf10(0);
-    (*(V2760D4 **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2B40))->vf10(0);
+    ((V2760D4 *)((VoiceTeamMenu *)arg0)->cursorFrame)->vf10(0);
     switch (((VoiceTeamMenu *)arg0)->unk2B38) {
     case 0: {
         f32 a[4] __attribute__((aligned(16)));
-        Pane_GetWorldPos(a, ((VoiceTeamMenu *)arg0)->obj2CF0);
+        Pane_GetWorldPos(a, ((VoiceTeamMenu *)arg0)->picture2);
         Math_CopyVec4_F118(pos, a);
-        CursorFrame_SetSizeKind(*(void **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2B40), 6);
-        Pane_SetPosXY(*(void **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2B40), pos[0], pos[1]);
-        (*(V2760D4 **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2B40))->vf10(1);
+        CursorFrame_SetSizeKind(((void *)((VoiceTeamMenu *)arg0)->cursorFrame), 6);
+        Pane_SetPosXY(((void *)((VoiceTeamMenu *)arg0)->cursorFrame), pos[0], pos[1]);
+        ((V2760D4 *)((VoiceTeamMenu *)arg0)->cursorFrame)->vf10(1);
         break;
     }
     case 1: {
         f32 b[4] __attribute__((aligned(16)));
         VoiceTeamMenu_DrawPlayerVoice(arg0);
-        Pane_GetWorldPos(b, ((V2760D4 *)(((VoiceTeamMenu *)arg0)->obj2BB0))->vf14(VoiceTeamMenu_GetCursorIndex(arg0)));
+        Pane_GetWorldPos(b, ((V2760D4 *)(((VoiceTeamMenu *)arg0)->nodeGroup))->vf14(VoiceTeamMenu_GetCursorIndex(arg0)));
         Math_CopyVec4_F118(pos, b);
-        CursorFrame_SetSizeKind(*(void **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2B40), 1);
-        CursorFrame_SetWidth(*(void **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2B40), 126.0f);
-        Pane_SetPosXY(*(void **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2B40), pos[0], pos[1]);
-        (*(V2760D4 **)((u8 *)&((VoiceTeamMenu *)arg0)->unk2B40))->vf10(1);
-        VoicePreview_Reset(((VoiceTeamMenu *)arg0)->obj3354);
+        CursorFrame_SetSizeKind(((void *)((VoiceTeamMenu *)arg0)->cursorFrame), 1);
+        CursorFrame_SetWidth(((void *)((VoiceTeamMenu *)arg0)->cursorFrame), 126.0f);
+        Pane_SetPosXY(((void *)((VoiceTeamMenu *)arg0)->cursorFrame), pos[0], pos[1]);
+        ((V2760D4 *)((VoiceTeamMenu *)arg0)->cursorFrame)->vf10(1);
+        VoicePreview_Reset(((VoiceTeamMenu *)arg0)->voicePreview);
         break;
     }
     }
@@ -1275,7 +1277,7 @@ extern "C" void VoiceTeamMenu_DrawPlayerVoice(void *arg0) {
     s32 id;
     void *p;
 
-    id = *VoiceChoiceList_GetAt(((VoiceTeamMenu *)arg0)->obj3134, VoiceTeamMenu_GetCursorPlayer(arg0));
+    id = *VoiceChoiceList_GetAt(((VoiceTeamMenu *)arg0)->voiceChoiceList, VoiceTeamMenu_GetCursorPlayer(arg0));
     type = Voice_GetNameList(id);
     p = Voice_GetNameText(id);
     if (p != 0) {
@@ -1284,17 +1286,17 @@ extern "C" void VoiceTeamMenu_DrawPlayerVoice(void *arg0) {
     } else {
         (((VObj2777 *)((VoiceTeamMenu *)arg0)->unk2DF8))->vf10(0);
     }
-    Picture_SetAutoPos(((VoiceTeamMenu *)arg0)->obj2BF0, 0);
+    Picture_SetAutoPos(((VoiceTeamMenu *)arg0)->picture1, 0);
     if (type == 1) {
-        ((VObj2777 *)(((VoiceTeamMenu *)arg0)->obj2BF0))->vf10(1);
-        Picture_Load(((VoiceTeamMenu *)arg0)->obj2BF0, FILE_env_voice, lbl_1_data_65C10);
+        ((VObj2777 *)(((VoiceTeamMenu *)arg0)->picture1))->vf10(1);
+        Picture_Load(((VoiceTeamMenu *)arg0)->picture1, FILE_env_voice, lbl_1_data_65C10);
     } else if (type == 2) {
-        ((VObj2777 *)(((VoiceTeamMenu *)arg0)->obj2BF0))->vf10(1);
-        Picture_Load(((VoiceTeamMenu *)arg0)->obj2BF0, FILE_env_voice, lbl_1_data_65C14);
+        ((VObj2777 *)(((VoiceTeamMenu *)arg0)->picture1))->vf10(1);
+        Picture_Load(((VoiceTeamMenu *)arg0)->picture1, FILE_env_voice, lbl_1_data_65C14);
     }
     if (id == 0 || p == 0) {
         (((VObj2777 *)((VoiceTeamMenu *)arg0)->unk2DF8))->vf10(0);
-        ((VObj2777 *)(((VoiceTeamMenu *)arg0)->obj2BF0))->vf10(0);
+        ((VObj2777 *)(((VoiceTeamMenu *)arg0)->picture1))->vf10(0);
     }
 }
 #pragma pop
@@ -1340,7 +1342,7 @@ void PlayerCard_SetPlayer(void *, void *);
 u8 Player_GetMainPosition(void *);
 void PlayerCard_SetSide(void *, s32);
 void VoiceTeamMenu_ShowPlayerCard(void *arg0, void *arg1, s32 arg2) {
-    void **p = (void **)PlayerPointerList_GetAt(((VoiceTeamMenu *)arg0)->obj3014, arg2);
+    void **p = (void **)PlayerPointerList_GetAt(((VoiceTeamMenu *)arg0)->playerPointerList, arg2);
     void *q = *p;
     PlayerCard_SetPlayer(arg1, q);
     if (Player_GetMainPosition(q) == 1) {
@@ -1353,9 +1355,9 @@ void VoiceTeamMenu_ShowPlayerCard(void *arg0, void *arg1, s32 arg2) {
 void VoiceTeamMenu_RefreshPage(void *arg0) {
     u8 n;
     VoiceTeamMenu_DrawPage(arg0);
-    n = *((u8 *)&((VoiceTeamMenu *)arg0)->unk2DFD);
+    n = ((VoiceTeamMenu *)arg0)->unk2DFD;
     if (n > 1) {
-        VoiceTeamMenu_DrawPageNumbers(arg0, *((u8 *)&((VoiceTeamMenu *)arg0)->unk2DFE) + 1, n);
+        VoiceTeamMenu_DrawPageNumbers(arg0, ((VoiceTeamMenu *)arg0)->unk2DFE + 1, n);
     }
 }
 #pragma cplusplus on
@@ -1373,31 +1375,31 @@ void VoiceTeamMenu_DrawPage(void * a_) {
     V276668 *o;
     V276668 *o2;
     u8 *arg0 = a;
-    ((V276668 *)(arg0 + 0x2BB0))->vf1C(0);
-    ((V276668 *)(arg0 + 0x2BCC))->vf1C(0);
-    *(u8 *)(arg0 + 0x2DFC) = 0;
+    ((V276668 *)(((VoiceTeamMenu *)arg0)->nodeGroup))->vf1C(0);
+    ((V276668 *)(((VoiceTeamMenu *)arg0)->pictureList))->vf1C(0);
+    ((VoiceTeamMenu *)arg0)->unk2DFC = 0;
     max = VoiceTeamMenu_CountPlayers(arg0) - 1;
     for (i = 0; i < 0xE; i++) {
-        idx = i + *(u8 *)(arg0 + 0x2DFE) * 0xE;
+        idx = i + ((VoiceTeamMenu *)arg0)->unk2DFE * 0xE;
         if (idx > max) break;
-        val = *(s32 *)PlayerPointerList_GetAt(arg0 + 0x3014, idx);
-        o = (V276668 *)((V276668 *)(arg0 + 0x2BB0))->vf14(i);
+        val = *(s32 *)PlayerPointerList_GetAt(((VoiceTeamMenu *)arg0)->playerPointerList, idx);
+        o = (V276668 *)((V276668 *)(((VoiceTeamMenu *)arg0)->nodeGroup))->vf14(i);
         o->vf10(1);
         o->vf44(val);
-        o = (V276668 *)((V276668 *)(arg0 + 0x2BCC))->vf14(i);
+        o = (V276668 *)((V276668 *)(((VoiceTeamMenu *)arg0)->pictureList))->vf14(i);
         o->vf10(1);
         Picture_SetAutoPos(o, 0);
-        if (Voice_GetNameList(*VoiceChoiceList_GetAt(arg0 + 0x3134, idx)) == 0) {
+        if (Voice_GetNameList(*VoiceChoiceList_GetAt(((VoiceTeamMenu *)arg0)->voiceChoiceList, idx)) == 0) {
             Picture_Load(o, FILE_env_voice, 0x40000C64);
         } else {
             Picture_Load(o, FILE_env_voice, 0x40000BF8);
         }
-        (*(u8 *)(arg0 + 0x2DFC))++;
+        (((VoiceTeamMenu *)arg0)->unk2DFC)++;
     }
-    if (*(u8 *)(arg0 + 0x2DFC) != 0) {
-        max = *(u8 *)(arg0 + 0x2DFC) - 1;
-        if (ListCursor_GetIndex(arg0 + 0x2B44) > max) ListCursor_SetIndex(arg0 + 0x2B44, max);
-        ListCursor_SetCount(arg0 + 0x2B44, *(u8 *)(arg0 + 0x2DFC));
+    if (((VoiceTeamMenu *)arg0)->unk2DFC != 0) {
+        max = ((VoiceTeamMenu *)arg0)->unk2DFC - 1;
+        if (ListCursor_GetIndex(((VoiceTeamMenu *)arg0)->listCursor) > max) ListCursor_SetIndex(((VoiceTeamMenu *)arg0)->listCursor, max);
+        ListCursor_SetCount(((VoiceTeamMenu *)arg0)->listCursor, ((VoiceTeamMenu *)arg0)->unk2DFC);
     }
 }
 #pragma use_lmw_stmw reset
@@ -1413,23 +1415,23 @@ extern "C" void VoiceTeamMenu_DrawPageNumbers(void *arg0, s32 page, s32 count) {
     f32 pos[2] __attribute__((aligned(16)));
 
     Math_ClearVec4(pos);
-    (((VObj2777 *)((VoiceTeamMenu *)arg0)->unk2E00))->vf10(1);
+    (((VObj2777 *)((VoiceTeamMenu *)arg0)->pageCounter))->vf10(1);
     Layout_LoadPoint(pos, FILE_env_voice, cells.cell[1]);
-    PageCounter_SetPartPos(((VoiceTeamMenu *)arg0)->unk2E00, 1, pos[0], pos[1]);
+    PageCounter_SetPartPos(((VoiceTeamMenu *)arg0)->pageCounter, 1, pos[0], pos[1]);
     if (count < 10) {
         Layout_LoadPoint(pos, FILE_env_voice, cells.cell[2]);
     } else {
         Layout_LoadPoint(pos, FILE_env_voice, cells.cell[5]);
     }
-    PageCounter_SetPartPos(((VoiceTeamMenu *)arg0)->unk2E00, 2, pos[0], pos[1]);
-    PageCounter_SetTotal(((VoiceTeamMenu *)arg0)->unk2E00, count);
+    PageCounter_SetPartPos(((VoiceTeamMenu *)arg0)->pageCounter, 2, pos[0], pos[1]);
+    PageCounter_SetTotal(((VoiceTeamMenu *)arg0)->pageCounter, count);
     if (page < 10) {
         Layout_LoadPoint(pos, FILE_env_voice, cells.cell[0]);
     } else {
         Layout_LoadPoint(pos, FILE_env_voice, cells.cell[3]);
     }
-    PageCounter_SetPartPos(((VoiceTeamMenu *)arg0)->unk2E00, 0, pos[0], pos[1]);
-    PageCounter_SetPage((u8 *)(((VoiceTeamMenu *)arg0)->unk2E00), page);
+    PageCounter_SetPartPos(((VoiceTeamMenu *)arg0)->pageCounter, 0, pos[0], pos[1]);
+    PageCounter_SetPage((u8 *)(((VoiceTeamMenu *)arg0)->pageCounter), page);
 }
 #pragma cplusplus reset
 
@@ -1437,11 +1439,11 @@ void VoiceTeamMenu_AddPlayer(u8 *arg0, void *arg1) {
     void *a = arg1;
     s32 it[2];
     if (Player_IsUsed(a)) {
-        PlayerPointerList_Add(((VoiceTeamMenu *)arg0)->obj3014, (s32 *)&a);
+        PlayerPointerList_Add(((VoiceTeamMenu *)arg0)->playerPointerList, (s32 *)&a);
         VoiceChoice_Clear(it);
         it[0] = Player_GetVoiceKey(a);
         it[1] = Player_GetVoiceKey(a);
-        VoiceChoiceList_Add(((VoiceTeamMenu *)arg0)->obj3134, it);
+        VoiceChoiceList_Add(((VoiceTeamMenu *)arg0)->voiceChoiceList, it);
     }
 }
 
@@ -1487,7 +1489,7 @@ void VoiceTeamMenu_LoadPlayers(u8 *arg0) {
         s32 n;
         u8 *p;
         s32 i;
-        LeagueTeamRoster_Fill(((VoiceTeamMenu *)arg0)->objCFAC, League_GetManagedTeam());
+        LeagueTeamRoster_Fill(((VoiceTeamMenu *)arg0)->leagueTeamRoster, League_GetManagedTeam());
         n = LeagueTeamRoster_GetCount(arg0 + 0xCFAC);
         p = LeagueTeamRoster_GetPlayers(arg0 + 0xCFAC);
         for (i = 0; i < n; i++, p += 0xE4) {
@@ -1508,11 +1510,11 @@ void *VoiceChoiceList_CreateBase(void *);
 void *VoiceChoiceList_CreateBlock(void *);
 void *VoiceChoiceList_CreateBase(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_65D54);
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    VoiceChoiceList_CreateBlock(((VoiceChoiceList *)arg0)->obj10);
+    *(u32 *)&((VoiceChoiceList *)fields)->vtable = (u32)((u8 *)lbl_1_data_65D54);
+    ((VoiceChoiceList *)fields)->unk4 = 0;
+    ((VoiceChoiceList *)fields)->unk8 = 1;
+    ((VoiceChoiceList *)fields)->unkC = 0;
+    VoiceChoiceList_CreateBlock(((VoiceChoiceList *)arg0)->steps);
     return arg0;
 }
 
@@ -1520,11 +1522,11 @@ int VoiceChoiceList_FreeBlocks(void *);
 void *VoiceChoiceList_DestroyBlock(void *, s32);
 void *VoiceChoiceList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_65D54);
+        ((VoiceChoiceList *)arg0)->vtable = ((u8 *)lbl_1_data_65D54);
         VoiceChoiceList_FreeBlocks(arg0);
         *(int *)(((char *)((VoiceChoiceList *)arg0)->unk18) + 4) = 0;
-        *(int *)((u8 *)&((VoiceChoiceList *)arg0)->unk18) = 0;
-        VoiceChoiceList_DestroyBlock(((VoiceChoiceList *)arg0)->obj10, -1);
+        *(int *)&((VoiceChoiceList *)arg0)->unk18 = 0;
+        VoiceChoiceList_DestroyBlock(((VoiceChoiceList *)arg0)->steps, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1550,13 +1552,13 @@ s32 *VoiceChoiceList_FindEntry(void *arg0, u32 arg1) {
 extern "C" int VoiceChoiceList_FreeBlocks(void *arg0) {
     DCF0Obj *p;
     *(s32 *)(((char *)((VoiceChoiceList *)arg0)->unk18) + 4) = 0;
-    *(s32 *)((u8 *)&((VoiceChoiceList *)arg0)->unk18) = 0;
+    *(s32 *)&((VoiceChoiceList *)arg0)->unk18 = 0;
     p = ((DCF0Obj *)((VoiceChoiceList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((VoiceChoiceList *)arg0)->unk18 = ((VoiceChoiceList *)arg0)->obj10;
-    ((VoiceChoiceList *)arg0)->unk14 = ((VoiceChoiceList *)arg0)->obj10;
+    ((VoiceChoiceList *)arg0)->unk18 = ((VoiceChoiceList *)arg0)->steps;
+    ((VoiceChoiceList *)arg0)->unk14 = ((VoiceChoiceList *)arg0)->steps;
     ((VoiceChoiceList *)arg0)->unk4 = 0;
     ((VoiceChoiceList *)arg0)->unk8 = 1;
     ((VoiceChoiceList *)arg0)->unkC = 0;
@@ -1573,7 +1575,7 @@ int VoiceChoiceList_AddBlock(void *arg0) {
         return 0;
     }
     *(void **)((char *)node + 8) = ((VoiceChoiceList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((VoiceChoiceList *)arg0)->obj10;
+    *(void **)((char *)node + 4) = ((VoiceChoiceList *)arg0)->steps;
     *(void **)((char *)((VoiceChoiceList *)arg0)->unk18 + 4) = node;
     ((VoiceChoiceList *)arg0)->unk18 = node;
     ((VoiceChoiceList *)arg0)->unk8 += 1;
@@ -1586,11 +1588,11 @@ void *PlayerPointerList_CreateBase(void *);
 void *PlayerPointerList_CreateBlock(void *);
 void *PlayerPointerList_CreateBase(void *arg0) {
     u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_65D6C);
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    PlayerPointerList_CreateBlock(((PlayerPointerList *)arg0)->obj10);
+    *(u32 *)&((PlayerPointerList *)fields)->vtable = (u32)((u8 *)lbl_1_data_65D6C);
+    ((PlayerPointerList *)fields)->unk4 = 0;
+    ((PlayerPointerList *)fields)->unk8 = 1;
+    ((PlayerPointerList *)fields)->unkC = 0;
+    PlayerPointerList_CreateBlock(((PlayerPointerList *)arg0)->steps);
     return arg0;
 }
 
@@ -1598,11 +1600,11 @@ int PlayerPointerList_FreeBlocks(void *);
 void *PlayerPointerList_DestroyBlock(void *, s32);
 void *PlayerPointerList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_65D6C);
+        ((PlayerPointerList *)arg0)->vtable = ((u8 *)lbl_1_data_65D6C);
         PlayerPointerList_FreeBlocks(arg0);
         *(int *)(((char *)((PlayerPointerList *)arg0)->unk18) + 4) = 0;
-        *(int *)((u8 *)&((PlayerPointerList *)arg0)->unk18) = 0;
-        PlayerPointerList_DestroyBlock(((PlayerPointerList *)arg0)->obj10, -1);
+        *(int *)&((PlayerPointerList *)arg0)->unk18 = 0;
+        PlayerPointerList_DestroyBlock(((PlayerPointerList *)arg0)->steps, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1635,13 +1637,13 @@ int PlayerPointerList_GetSize(int* arg0) { return arg0[1]; }
 extern "C" int PlayerPointerList_FreeBlocks(void *arg0) {
     DCF0Obj *p;
     *(s32 *)(((char *)((PlayerPointerList *)arg0)->unk18) + 4) = 0;
-    *(s32 *)((u8 *)&((PlayerPointerList *)arg0)->unk18) = 0;
+    *(s32 *)&((PlayerPointerList *)arg0)->unk18 = 0;
     p = ((DCF0Obj *)((PlayerPointerList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((PlayerPointerList *)arg0)->unk18 = ((PlayerPointerList *)arg0)->obj10;
-    ((PlayerPointerList *)arg0)->unk14 = ((PlayerPointerList *)arg0)->obj10;
+    ((PlayerPointerList *)arg0)->unk18 = ((PlayerPointerList *)arg0)->steps;
+    ((PlayerPointerList *)arg0)->unk14 = ((PlayerPointerList *)arg0)->steps;
     ((PlayerPointerList *)arg0)->unk4 = 0;
     ((PlayerPointerList *)arg0)->unk8 = 1;
     ((PlayerPointerList *)arg0)->unkC = 0;
@@ -1658,7 +1660,7 @@ int PlayerPointerList_AddBlock(void *arg0) {
         return 0;
     }
     *(void **)((char *)node + 8) = ((PlayerPointerList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = ((PlayerPointerList *)arg0)->obj10;
+    *(void **)((char *)node + 4) = ((PlayerPointerList *)arg0)->steps;
     *(void **)((char *)((PlayerPointerList *)arg0)->unk18 + 4) = node;
     ((PlayerPointerList *)arg0)->unk18 = node;
     ((PlayerPointerList *)arg0)->unk8 += 1;
@@ -1677,13 +1679,13 @@ void *PlayerPointerList_CreateBlock(void *arg0) {
 #pragma cplusplus on
 extern "C" void *PlayerPointerList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        DCF0Obj *obj = *(DCF0Obj **)((u8 *)&((PlayerPointerList *)arg0)->unk4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_65D78);
+        DCF0Obj *obj = (DCF0Obj *)((PlayerPointerList *)arg0)->unk4;
+        ((PlayerPointerList *)arg0)->vtable = ((u32 *)lbl_1_data_65D78);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(DCF0Obj **)((u8 *)&((PlayerPointerList *)arg0)->unk4) = 0;
+            *(DCF0Obj **)&((PlayerPointerList *)arg0)->unk4 = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1696,8 +1698,8 @@ void VoiceChoice_Copy(void *arg0, void *arg1) { *(D7CF0_Pair *)arg0 = *(D7CF0_Pa
 #pragma scheduling reset
 #pragma dont_inline on
 void *VoiceChoiceList_CreateBlock(void *arg0) {
-    char *end = (char *)arg0 + 0x20c;
-    char *p = (char *)arg0 + 0xc;
+    char *end = (char *)((VoiceChoiceList *)arg0)->obj20C;
+    char *p = (char *)&((VoiceChoiceList *)arg0)->unkC;
     ((VoiceChoiceList *)arg0)->vtable = ((u8 *)lbl_1_data_65D60);
     do {
         VoiceChoice_Clear(p);
@@ -1711,8 +1713,8 @@ void *VoiceChoiceList_CreateBlock(void *arg0) {
 #pragma cplusplus on
 extern "C" void *VoiceChoiceList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        DCF0Obj *p = *(DCF0Obj **)((u8 *)&((VoiceChoiceList *)arg0)->unk4);
-        *(void **)arg0 = ((u8 *)lbl_1_data_65D60);
+        DCF0Obj *p = (DCF0Obj *)((VoiceChoiceList *)arg0)->unk4;
+        ((VoiceChoiceList *)arg0)->vtable = ((u8 *)lbl_1_data_65D60);
         if (p != 0) {
             if (p != 0) {
                 p->vf08(1);
@@ -1729,7 +1731,7 @@ extern "C" void *VoiceChoiceList_DestroyBlock(void *arg0, s32 arg1) {
 s32 *VoiceChoiceList_FindInBlocks(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)((VoiceChoiceList *)arg0)->steps;
     u32 i;
     for (i = 0; i < n; i++) {
         node = *(char **)(node + 4);
@@ -1740,7 +1742,7 @@ s32 *VoiceChoiceList_FindInBlocks(void *arg0, u32 arg1) {
 s32 *PlayerPointerList_FindInBlocks(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
+    char *node = (char *)((PlayerPointerList *)arg0)->steps;
     u32 i;
     for (i = 0; i < n; i++) {
         node = *(char **)(node + 4);

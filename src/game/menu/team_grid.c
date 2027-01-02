@@ -1,5 +1,7 @@
 /* TeamGrid, PackedPlayer and Player. Code from 0x24364C to 0x24651C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/player.h"
 #include "engine/file/files.h"
 #include "game/roster/packed_player_data.h"
 #include "game/match/match_state.h"
@@ -1099,17 +1101,17 @@ extern "C" void *TeamGrid_Destroy(u8 *arg0, s32 arg1) {
             }
         }
         for (i = 0, off = 0; i < 68; i++, off += 4) {
-            p = *(Fn24036CDel **)(arg0 + off + 0x4D0);
+            p = *(Fn24036CDel **)(arg0 + off + OFFSET_OF(TeamGrid, logo));
             if (p != 0) {
                 delete p;
-                *(Fn24036CDel **)(arg0 + off + 0x4D0) = 0;
+                *(Fn24036CDel **)(arg0 + off + OFFSET_OF(TeamGrid, logo)) = 0;
             }
         }
         for (s32 j = 0, joff = 0; j < 2; j++, joff += 4) {
-            p = *(Fn24036CDel **)(arg0 + joff + 0x970);
+            p = *(Fn24036CDel **)(arg0 + joff + OFFSET_OF(TeamGrid, frame));
             if (p != 0) {
                 delete p;
-                *(Fn24036CDel **)(arg0 + joff + 0x970) = 0;
+                *(Fn24036CDel **)(arg0 + joff + OFFSET_OF(TeamGrid, frame)) = 0;
             }
         }
         __destroy_arr((u8 *)((TeamGrid *)arg0)->layerMove, (void *)Slide_Destroy, 0x80, 2);
@@ -1140,7 +1142,7 @@ extern "C" void *TeamGrid_Destroy(u8 *arg0, s32 arg1) {
 extern "C" void TeamGrid_Update(u8 *arg0) {
     ((V24D870 *)((u8 *)&((TeamGrid *)arg0)->listMove))->vf1C();
     ((V24D870 *)((u8 *)((TeamGrid *)arg0)->layerMove))->vf1C();
-    ((V24D870 *)(arg0 + 0xC80))->vf1C();
+    ((V24D870 *)(arg0 + OFFSET_OF(TeamGrid, layerMove[1])))->vf1C();
     TeamGrid_HideUnseenRows(arg0);
 }
 #pragma fp_contract off
@@ -1279,9 +1281,9 @@ extern "C" void TeamGrid_Build(void *self_, void *parent) {
 /* Chooses the little sign that goes with a cursor of a grid, or none. */
 extern "C" void TeamGrid_SetCursorTag(char *arg0, s32 arg1, s32 arg2) {
     if (arg1 == 3) {
-        ((V2443C0 *)(arg0 + arg2 * 0x100 + 0x980))->vf10(0);
+        ((V2443C0 *)(arg0 + arg2 * 0x100 + OFFSET_OF(TeamGrid, tag)))->vf10(0);
     } else {
-        Picture_Load(arg0 + arg2 * 0x100 + 0x980, FILE_env_menu_common, lbl_1_data_64288[arg1]);
+        Picture_Load(arg0 + arg2 * 0x100 + OFFSET_OF(TeamGrid, tag), FILE_env_menu_common, lbl_1_data_64288[arg1]);
         ((f32 *)((u8 *)((TeamGrid *)arg0)->tagX))[arg2] = lbl_1_data_64298[arg2][arg1][0];
         ((f32 *)((u8 *)((TeamGrid *)arg0)->tagY))[arg2] = lbl_1_data_64298[arg2][arg1][1];
         TeamGrid_PlaceCursor(arg0, arg2);
@@ -1435,7 +1437,7 @@ void TeamGrid_IsAtRight(void *arg0) {
 
 /* Tells which team is under a cursor of the grid. */
 s32 TeamGrid_GetTeam(void *arg0, s32 arg1) {
-    return TeamList_GetTeam(((TeamGrid *)arg0)->kind, ListCursor_GetIndex((char *)arg0 + arg1 * 0x6C + 0x64));
+    return TeamList_GetTeam(((TeamGrid *)arg0)->kind, ListCursor_GetIndex((char *)arg0 + arg1 * 0x6C + OFFSET_OF(TeamGrid, cursor)));
 }
 
 /* Puts the cursor of a grid of teams on a place. */
@@ -1775,21 +1777,21 @@ extern "C" void TeamGrid_ScrollToCursor(void *arg0, s32 arg1, s32 arg2) {
     u8 *self = (u8 *)arg0;
     if (arg1 != 2) {
         f32 v = Pane_GetY((u8 *)&((TeamGrid *)self)->list);
-        v = -(45.0f * (f32)ListCursor_GetFirstRow(self + arg1 * 0x6C + 0x64)) - v;
+        v = -(45.0f * (f32)ListCursor_GetFirstRow(self + arg1 * 0x6C + OFFSET_OF(TeamGrid, cursor))) - v;
         if (Math_GetAbsoluteFloat(v) > 0.0f) {
             ((V24A0B4 *)((u8 *)&((TeamGrid *)self)->listMove))->vf10(8, 0.0f, v);
             if (arg2 != 0) {
-                ((V24A0B4 *)(self + 0xB80))->vf24();
+                ((V24A0B4 *)(self + OFFSET_OF(TeamGrid, listMove)))->vf24();
             }
             if (((TeamGrid *)self)->side == 0) {
-                ((V24A0B4 *)(self + 0xC80))->vf10(8, 0.0f, v);
+                ((V24A0B4 *)(self + OFFSET_OF(TeamGrid, layerMove[1])))->vf10(8, 0.0f, v);
                 if (arg2 != 0) {
-                    ((V24A0B4 *)(self + 0xC80))->vf24();
+                    ((V24A0B4 *)(self + OFFSET_OF(TeamGrid, layerMove[1])))->vf24();
                 }
             } else if (((TeamGrid *)self)->side == 1) {
                 ((V24A0B4 *)((u8 *)((TeamGrid *)self)->layerMove))->vf10(8, 0.0f, v);
                 if (arg2 != 0) {
-                    ((V24A0B4 *)(self + 0xC00))->vf24();
+                    ((V24A0B4 *)(self + OFFSET_OF(TeamGrid, layerMove)))->vf24();
                 }
             }
         }
@@ -1808,22 +1810,22 @@ const f32 lbl_1_rodata_20350[2] = { 1.0f, 0.0f };
 void TeamGrid_HideUnseenRows(void * obj_) {
     u8 * obj = (u8 *)obj_;
     s32 i;
-    for (i = 0; i < ((s32 (*)(s32, s32))ListCursor_CountRows)((s32)(obj + 0x64), (s32)(0)); i++) {
+    for (i = 0; i < ((s32 (*)(s32, s32))ListCursor_CountRows)((s32)(obj + OFFSET_OF(TeamGrid, cursor)), (s32)(0)); i++) {
         f32 a = Pane_GetY(*(void **)(obj + i * ((TeamGrid *)obj)->columns * 4 + 0x4D0));
-        f32 b = Pane_GetY(obj + 0x3F0);
+        f32 b = Pane_GetY(obj + OFFSET_OF(TeamGrid, list));
         s32 n = b + a;
         s32 k = n + 42.0;
-        if ((f32)k < ((f32 *)((s32 (*)(s32))Pane_GetRect)((s32)(obj + 0x310)))[1] || (f32)n > ((f32 *)((s32 (*)(s32))Pane_GetRect)((s32)(obj + 0x310)))[3]) {
+        if ((f32)k < ((f32 *)((s32 (*)(s32))Pane_GetRect)((s32)(obj + OFFSET_OF(TeamGrid, clip))))[1] || (f32)n > ((f32 *)((s32 (*)(s32))Pane_GetRect)((s32)(obj + OFFSET_OF(TeamGrid, clip))))[3]) {
             for (n = 0; n < ((TeamGrid *)obj)->columns; n++) {
                 s32 idx = n + i * ((TeamGrid *)obj)->columns;
                 if (idx >= ((TeamGrid *)obj)->total) break;
-                ((O245E40 **)(obj + 0x4D0))[idx]->v10(0);
+                ((O245E40 **)(obj + OFFSET_OF(TeamGrid, logo)))[idx]->v10(0);
             }
         } else {
             for (n = 0; n < ((TeamGrid *)obj)->columns; n++) {
                 s32 idx = n + i * ((TeamGrid *)obj)->columns;
                 if (idx >= ((TeamGrid *)obj)->total) break;
-                ((O245E40 **)(obj + 0x4D0))[idx]->v10(1);
+                ((O245E40 **)(obj + OFFSET_OF(TeamGrid, logo)))[idx]->v10(1);
             }
         }
     }
@@ -1912,17 +1914,17 @@ void PackedPlayer_SetContact(PackedPlayer *arg0, u8 arg1) { if (arg1 < 1) arg1 =
 void PackedPlayer_SetPower(PackedPlayer *arg0, u8 arg1) { arg0->power = arg1; }
 
 /* Writes a player's running speed, between 1 and 15, on his stored record. */
-void PackedPlayer_SetRunSpeed(char *arg0, u8 arg1) { struct { unsigned int a:8; unsigned int b:4; unsigned int c:20; } *p = (void *)(arg0 + 0x6c); if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; p->b = arg1; }
+void PackedPlayer_SetRunSpeed(char *arg0, u8 arg1) { struct { unsigned int a:8; unsigned int b:4; unsigned int c:20; } *p = (void *)&((Player *)arg0)->starterAptitude; if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; p->b = arg1; }
 
 /* Writes a player's fielding, between 1 and 15, on his stored record. */
-void PackedPlayer_SetFielding(char *arg0, u8 arg1) { struct { unsigned int a:16; unsigned int b:4; unsigned int c:12; } *p = (void *)(arg0 + 0x6c); if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; p->b = arg1; }
+void PackedPlayer_SetFielding(char *arg0, u8 arg1) { struct { unsigned int a:16; unsigned int b:4; unsigned int c:12; } *p = (void *)&((Player *)arg0)->starterAptitude; if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; p->b = arg1; }
 
 /* Writes how well a player avoids errors, between 1 and 15, on his stored record. */
-void PackedPlayer_SetErrorResistance(char *arg0, u8 arg1) { struct { unsigned int a:20; unsigned int b:4; unsigned int c:8; } *p = (void *)(arg0 + 0x6c); if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; p->b = arg1; }
+void PackedPlayer_SetErrorResistance(char *arg0, u8 arg1) { struct { unsigned int a:20; unsigned int b:4; unsigned int c:8; } *p = (void *)&((Player *)arg0)->starterAptitude; if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; p->b = arg1; }
 
 /* Writes a pitcher's top speed in his stored record, between 80 and 170 km/h. */
 void PackedPlayer_SetPitchSpeed(void *arg0, u8 arg1) {
-    struct { unsigned int a:6; unsigned int b:8; unsigned int c:8; unsigned int d:8; unsigned int e:2; } *p = (void *)((unsigned char *)arg0 + 0x78);
+    struct { unsigned int a:6; unsigned int b:8; unsigned int c:8; unsigned int d:8; unsigned int e:2; } *p = (void *)&((Player *)arg0)->versusLefty;
     if (arg1 < 80) arg1 = 80;
     if (arg1 > 170) arg1 = 170;
     p->b = arg1;
@@ -1930,13 +1932,13 @@ void PackedPlayer_SetPitchSpeed(void *arg0, u8 arg1) {
 
 /* Writes a pitcher's control on his stored record. */
 void PackedPlayer_SetControl(void *arg0, u8 arg1) {
-    struct { unsigned int a:6; unsigned int b:8; unsigned int c:8; unsigned int d:8; unsigned int e:2; } *p = (void *)((unsigned char *)arg0 + 0x78);
+    struct { unsigned int a:6; unsigned int b:8; unsigned int c:8; unsigned int d:8; unsigned int e:2; } *p = (void *)&((Player *)arg0)->versusLefty;
     p->c = arg1;
 }
 
 /* Writes a pitcher's stamina on his stored record. */
 void PackedPlayer_SetStamina(void *arg0, u8 arg1) {
-    struct { unsigned int a:6; unsigned int b:8; unsigned int c:8; unsigned int d:8; unsigned int e:2; } *p = (void *)((unsigned char *)arg0 + 0x78);
+    struct { unsigned int a:6; unsigned int b:8; unsigned int c:8; unsigned int d:8; unsigned int e:2; } *p = (void *)&((Player *)arg0)->versusLefty;
     p->d = arg1;
 }
 

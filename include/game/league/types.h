@@ -3,6 +3,7 @@
 #define GAME_LEAGUE_TYPES_H
 
 #include "common.h"
+#include "game/league/league_save_data.h"
 
 typedef struct { s32 w[6]; } Blk24;
 
@@ -21,8 +22,6 @@ public:
 #pragma cplusplus reset
 
 typedef struct Ent3B3668 { u8 a; u32 b; u32 c; u8 d; u8 e; } Ent3B3668;
-
-typedef struct F3A1550 { u32 hi:8; u8 b; } F3A1550;
 
 #pragma cplusplus on
 
@@ -187,16 +186,6 @@ struct Unk38A10C {
 };
 
 #pragma cplusplus reset
-
-typedef struct Unk399118 {
-    u8 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-} Unk399118;
 
 typedef struct { s32 f00, f04, f08, f0C, f10, f14, f18; } Unk3ABC14;
 

@@ -1,5 +1,7 @@
 /* NodeList, TeamListsMenu and PlayerList. Code from 0x15ABC to 0x17D5C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/roster/block_list.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
@@ -202,7 +204,8 @@ extern s32 fn_1_17624(void *arg0);
 extern void *fn_1_1762C(void *arg0);
 
 typedef struct TeamListsMenu {
-    /* 0000 */ u8 pad0[0x2940];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x293C];
     /* 2940 */ u8 obj2940[0xE0];
     /* 2A20 */ u8 obj2A20[0x70];
     /* 2A90 */ u8 obj2A90[0x30C];
@@ -222,7 +225,7 @@ typedef struct TeamListsMenu {
 /* Starts the base of the Arrange screens that show a team with the names of its players in two lists. */
 void *TeamListsMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_2088);
+    ((TeamListsMenu *)arg0)->vtable = ((u8 *)lbl_1_data_2088);
     Pane_Create(((TeamListsMenu *)arg0)->obj2940);
     ListCursor_Create(((TeamListsMenu *)arg0)->obj2A20);
     __construct_array(((TeamListsMenu *)arg0)->obj2A90, TeamListTab_Create, TeamListTab_Destroy, 0x330, 2);
@@ -480,13 +483,13 @@ extern "C" void TeamListsMenu_Release(void *arg0) {
         *(VObj **)((u8 *)&((TeamListsMenu *)a)->unk3304) = 0;
     }
     for (i = 0; i < 2; i++) {
-        TeamListTab_Release(a + 0x2A90 + i * 0x330);
+        TeamListTab_Release(((TeamListsMenu *)a)->obj2A90 + i * 0x330);
     }
     for (j = 0; j < 2; j++) {
-        p = *(VObj **)(a + j * 4 + 0x30F8);
+        p = *(VObj * *)((u8 *)&((TeamListsMenu *)a)->vtable + j * 4 + OFFSET_OF(TeamListsMenu, unk30F8));
         if (p != 0) {
             delete p;
-            *(VObj **)(a + j * 4 + 0x30F8) = 0;
+            *(VObj * *)((u8 *)&((TeamListsMenu *)a)->vtable + j * 4 + OFFSET_OF(TeamListsMenu, unk30F8)) = 0;
         }
     }
     fn_1_E4D1C(arg0);
@@ -673,12 +676,12 @@ extern "C" void TeamListsMenu_BuildLists(u8 *self)
         Picture_SetData(e->a, SurfBuilder_Build(e->p0, 1));
         e->p1 = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(e->p1, FILE_env_arrange_main, row[2]);
-        Screen_AttachNode(e->b, (void *)((self + 0x2940)));
+        Screen_AttachNode(e->b, (void *)(((u8 *)&((TeamListsMenu *)self)->vtable + OFFSET_OF(TeamListsMenu, obj2940))));
         Pane_SetRoot(e->b, 0);
         Picture_SetData(e->b, SurfBuilder_Build(e->p1, 1));
         e->p2 = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(e->p2, FILE_env_arrange_main, row[0]);
-        Screen_AttachNode(e->c, (void *)((self + 0x2940)));
+        Screen_AttachNode(e->c, (void *)((self + OFFSET_OF(TeamListsMenu, obj2940))));
         Pane_SetRoot(e->c, 0);
         Picture_SetData(e->c, SurfBuilder_Build(e->p2, 1));
     }
@@ -847,7 +850,7 @@ extern "C" void TeamListsMenu_DrawTabs(void *arg0) {
     s32 side = fn_1_16FF0(arg0);
     s32 i;
     for (i = 0; i < 2; i++) {
-        TeamListTab_SetSelected((Obj171CC *)(a + 0x2A90 + i * 0x330), i == side);
+        TeamListTab_SetSelected((Obj171CC *)(((TeamListsMenu *)a)->obj2A90 + i * 0x330), i == side);
     }
     if (side == 0) {
         ((Obj2 *)(((TeamListsMenu *)a)->obj3100))->vf10(0);
@@ -1059,8 +1062,8 @@ int PlayerList_AddBlock(void *arg0) {
     if (block == 0) {
         return 0;
     }
-    block[2] = fields[6];
-    block[1] = (s32)((char *)arg0 + 0x10);
+    (*(s32 *)&((ListBlock *)block)->prev) = fields[6];
+    (*(s32 *)&((ListBlock *)block)->next) = (s32)((char *)arg0 + 0x10);
     ((s32 *)fields[6])[1] = (s32)block;
     fields[6] = (s32)block;
     fields[2]++;
@@ -1318,9 +1321,9 @@ int PlayerList_FindEntry(void *arg0, int arg1) {
     u8 *node = (u8 *)arg0 + 0x10;
     u32 i;
     for (i = 0; i < count; i++) {
-        node = *(u8 **)(node + 4);
+        node = (u8 *)((ListBlock *)node)->next;
     }
-    return (int)(node + slot * 0xE4 + 0xC);
+    return (int)(node + slot * 0xE4 + OFFSET_OF(ListBlock, items));
 }
 
 void *lbl_1_data_2078[4] = { 0, 0, (void *)PlayerList_Destroy, 0 };

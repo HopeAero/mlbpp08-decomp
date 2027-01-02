@@ -1,5 +1,6 @@
 /* TravelMap, ScreenBase and SaveJob. Code from 0xD1544 to 0xD6A00 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -37,11 +38,7 @@
 #include "game/match/hud/pitching_practice_panel.h"
 
 /* Save Job: 0x6C bytes. */
-typedef struct SaveJob {
-    u8 pad0[0x38];
-    /* 38 */ void *unk38;
-    u8 pad3C[0x30];
-} SaveJob;
+#include "game/season/ui/save_job_data.h"
 
 #include "pair.h"
 extern void *lbl_1_bss_8188[4];
@@ -868,32 +865,14 @@ void TravelMap_ShowTrip(DayMap *p, s32 from, s32 to, s32 loop) {
     }
 }
 
-typedef struct TravelMap {
-    /* 0000 */ u8 pad0[0x40];
-    /* 0040 */ u8 obj40[0x100];
-    /* 0140 */ u8 obj140[0x2C0];
-    /* 0400 */ u8 obj400[0x2C0];
-    /* 06C0 */ void *unk6C0;
-    /* 06C4 */ u8 pad6C4[0x45C];
-    /* 0B20 */ u8 objB20[0xF4];
-    /* 0C14 */ void *unkC14;
-    /* 0C18 */ u8 padC18[0x8];
-    /* 0C20 */ u8 objC20[0x6C];
-    /* 0C8C */ u8 objC8C[0x8];
-    /* 0C94 */ u8 objC94[0xC];
-    /* 0CA0 */ u8 objCA0[0xE0];
-    /* 0D80 */ u8 objD80[0xE0];
-    /* 0E60 */ u8 objE60[0xF0];
-    /* 0F50 */ u8 objF50[0x2A0];
-    /* 11F0 */ f32 unk11F0;
-} TravelMap;
+#include "game/season/ui/travel_map_data.h"
 #pragma cplusplus on
 /* Shows or hides three small pictures that turn over the map. */
 extern "C" void TravelMap_ShowTurningDigits(u8 *arg0, s32 arg1) {
     s32 i;
     if (arg1 != Node_IsVisible(((TravelMap *)arg0)->objB20)) {
         ((TravelMap *)arg0)->unk11F0 = 0.0f;
-        ((D2EC8_Obj *)(arg0 + 0xB20))->vf10(arg1);
+        ((D2EC8_Obj *)(arg0 + OFFSET_OF(TravelMap, objB20)))->vf10(arg1);
         for (i = 0; i < 3; i++) {
             Screen_SetQuadTiltX(((TravelMap *)arg0)->unkC14, 0.0f);
             arg0 += 4;
@@ -1163,10 +1142,10 @@ extern "C" void TravelMap_Build(DayMap *sp) {
     void *tex2;
 
     Screen_AttachNode(((TravelMap *)p)->obj40, ((TravelMap *)p)->unk6C0);
-    Screen_AttachNode(((TravelMap *)p)->obj140, p + 0x40);
-    Camera_SetLookAt(p + 0x140, Math_SetVec4(eye.v, 0.0f, 1000.0f, 900.0f),
+    Screen_AttachNode(((TravelMap *)p)->obj140, p + OFFSET_OF(TravelMap, obj40));
+    Camera_SetLookAt(p + OFFSET_OF(TravelMap, obj140), Math_SetVec4(eye.v, 0.0f, 1000.0f, 900.0f),
                 Math_SetVec4(target.v, 0.0f, 0.0f, -100.0f), Math_SetVec4(up.v, 0.0f, 1.0f, 0.0f));
-    Screen_AttachNode(((TravelMap *)p)->obj400, p + 0x40);
+    Screen_AttachNode(((TravelMap *)p)->obj400, p + OFFSET_OF(TravelMap, obj40));
 
     {
         tex = FileData_LoadTexture(FILE_env_map_disp, 0x4014A9A0);
@@ -1176,7 +1155,7 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-            sp->tiles[i] = TexQuad_New(p + 0x140, tex, pal, 0x12,
+            sp->tiles[i] = TexQuad_New(p + OFFSET_OF(TravelMap, obj140), tex, pal, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(sp->tiles[i], 256.0f, 256.0f);
             TexQuad_SetTexelRect(sp->tiles[i], 0, 0, 128, 128);
@@ -1196,7 +1175,7 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-            self->background = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
+            self->background = TexQuad_New(p + OFFSET_OF(TravelMap, obj140), tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(self->background, 1024.0f, 1024.0f);
             TexQuad_SetTexelRect(self->background, 0, 0, 512, 512);
@@ -1213,7 +1192,7 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-            self->overlay = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
+            self->overlay = TexQuad_New(p + OFFSET_OF(TravelMap, obj140), tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(self->overlay, 256.0f, 256.0f);
             TexQuad_SetTexelRect(self->overlay, 0, 0, 128, 128);
@@ -1232,7 +1211,7 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-            sp->dot[i] = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
+            sp->dot[i] = TexQuad_New(p + OFFSET_OF(TravelMap, obj140), tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(sp->dot[i], 20.0f, 20.0f);
             TexQuad_SetTexelRect(sp->dot[i], 0, 0, 32, 32);
@@ -1274,7 +1253,7 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-            sp->link[i] = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
+            sp->link[i] = TexQuad_New(p + OFFSET_OF(TravelMap, obj140), tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(sp->link[i], 16.0f, 16.0f);
             TexQuad_SetTexelRect(sp->link[i], 0, 0, 32, 32);
@@ -1291,7 +1270,7 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-            self->unkAC0 = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
+            self->unkAC0 = TexQuad_New(p + OFFSET_OF(TravelMap, obj140), tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(self->unkAC0, 32.0f, 32.0f);
             TexQuad_SetTexelRect(self->unkAC0, 0, 0, 32, 32);
@@ -1308,7 +1287,7 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-            self->toDot = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
+            self->toDot = TexQuad_New(p + OFFSET_OF(TravelMap, obj140), tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(self->toDot, 32.0f, 32.0f);
             TexQuad_SetTexelRect(self->toDot, 0, 0, 32, 32);
@@ -1325,7 +1304,7 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-            sp->rings[i] = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
+            sp->rings[i] = TexQuad_New(p + OFFSET_OF(TravelMap, obj140), tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(sp->rings[i], 32.0f, 32.0f);
             TexQuad_SetTexelRect(sp->rings[i], 0, 0, 64, 64);
@@ -1342,7 +1321,7 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-            self->placeMark = TexQuad_New(p + 0x140, tex2, pal2, 0x22,
+            self->placeMark = TexQuad_New(p + OFFSET_OF(TravelMap, obj140), tex2, pal2, 0x22,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(self->placeMark, 100.0f, 100.0f);
             TexQuad_SetTexelRect(self->placeMark, 0, 0, 128, 128);
@@ -1363,7 +1342,7 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-            sp->name[i] = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
+            sp->name[i] = TexQuad_New(p + OFFSET_OF(TravelMap, obj140), tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(sp->name[i], 256.0f, 32.0f);
             TexQuad_SetTexelRect(sp->name[i], 0, 0, 512, 64);
@@ -1391,7 +1370,7 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-            self->plane = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
+            self->plane = TexQuad_New(p + OFFSET_OF(TravelMap, obj140), tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(self->plane, 100.0f, 100.0f);
             TexQuad_SetTexelRect(self->plane, 0, 0, 128, 128);
@@ -1411,7 +1390,7 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-            sp->clouds[i] = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
+            sp->clouds[i] = TexQuad_New(p + OFFSET_OF(TravelMap, obj140), tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(sp->clouds[i], 256.0f, 256.0f);
             TexQuad_SetTexelRect(sp->clouds[i], 0, 0, 128, 128);
@@ -1419,9 +1398,9 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             TexQuad_Show(sp->clouds[i], 0);
         }
 
-        Screen_AttachNode(((TravelMap *)p)->objB20, p + 0x400);
-        Node3D_SetY(p + 0xB20, 120.0f);
-        ((D2EC8_Obj *)(p + 0xB20))->vf10(0);
+        Screen_AttachNode(((TravelMap *)p)->objB20, p + OFFSET_OF(TravelMap, obj400));
+        Node3D_SetY(p + OFFSET_OF(TravelMap, objB20), 120.0f);
+        ((D2EC8_Obj *)(p + OFFSET_OF(TravelMap, objB20)))->vf10(0);
     }
 
     {
@@ -1433,7 +1412,7 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-            self->panel = TexQuad_New(p + 0xB20, tex2, pal2, 0x11,
+            self->panel = TexQuad_New(p + OFFSET_OF(TravelMap, objB20), tex2, pal2, 0x11,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetIgnoreParent(self->panel, 0);
             TexQuad_SetSize(self->panel, 211.0f, 42.0f);
@@ -1447,7 +1426,7 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-            sp->digits[i] = TexQuad_New(p + 0xB20, tex2, pal2, 0x11,
+            sp->digits[i] = TexQuad_New(p + OFFSET_OF(TravelMap, objB20), tex2, pal2, 0x11,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetIgnoreParent(sp->digits[i], 0);
             TexQuad_SetSize(sp->digits[i], 25.0f, 42.0f);
@@ -1496,41 +1475,41 @@ extern "C" void TravelMap_Build(DayMap *sp) {
         }
 
         ListCursor_SetOrientation(((TravelMap *)p)->objC20, 0);
-        fn_1_C7D24(p + 0xC20, 0);
-        fn_1_C7D2C(p + 0xC20, 0);
-        ListCursor_SetScrollByLine(p + 0xC20, 1);
-        ListCursor_SetCount(p + 0xC20, count);
-        ListCursor_SetColumns(p + 0xC20, count);
-        ListCursor_SetVisibleColumns(p + 0xC20, 1);
+        fn_1_C7D24(p + OFFSET_OF(TravelMap, objC20), 0);
+        fn_1_C7D2C(p + OFFSET_OF(TravelMap, objC20), 0);
+        ListCursor_SetScrollByLine(p + OFFSET_OF(TravelMap, objC20), 1);
+        ListCursor_SetCount(p + OFFSET_OF(TravelMap, objC20), count);
+        ListCursor_SetColumns(p + OFFSET_OF(TravelMap, objC20), count);
+        ListCursor_SetVisibleColumns(p + OFFSET_OF(TravelMap, objC20), 1);
         {
-            u8 *list = p + 0xC20;
+            u8 *list = p + OFFSET_OF(TravelMap, objC20);
             s32 visible = 10;
             if (count <= 10) {
                 visible = count;
             }
             ListCursor_SetVisibleRows(list, visible);
         }
-        ListCursor_SetIndex(p + 0xC20, 0);
-        Screen_AttachNode(p + 0xCA0, p + 0x400);
-        Pane_SetPosXY(p + 0xCA0, 5.0f, 100.0f);
-        self->window = Screen_CreatePanel(p + 0xCA0, 0);
+        ListCursor_SetIndex(p + OFFSET_OF(TravelMap, objC20), 0);
+        Screen_AttachNode(((TravelMap *)p)->objCA0, p + OFFSET_OF(TravelMap, obj400));
+        Pane_SetPosXY(p + OFFSET_OF(TravelMap, objCA0), 5.0f, 100.0f);
+        self->window = Screen_CreatePanel(p + OFFSET_OF(TravelMap, objCA0), 0);
         Pane_SetRoot(self->window, 0);
         ((D3B24_Window *)self->window)->vf3C(160.0f, 280.0f);
 
-        Screen_AttachNode(p + 0xD80, p + 0xCA0);
-        Pane_SetRoot(p + 0xD80, 0);
-        Pane_SetClipping(p + 0xD80, 1);
-        Pane_SetRectTransformed(p + 0xD80, 1);
+        Screen_AttachNode(((TravelMap *)p)->objD80, p + OFFSET_OF(TravelMap, objCA0));
+        Pane_SetRoot(p + OFFSET_OF(TravelMap, objD80), 0);
+        Pane_SetClipping(p + OFFSET_OF(TravelMap, objD80), 1);
+        Pane_SetRectTransformed(p + OFFSET_OF(TravelMap, objD80), 1);
         {
             D3B24_Rect rect;
-            Pane_SetTreeRect(p + 0xD80, Math_SetRect(rect.v, 0.0f, 20.0f, 160.0f, 257.0f));
+            Pane_SetTreeRect(p + OFFSET_OF(TravelMap, objD80), Math_SetRect(rect.v, 0.0f, 20.0f, 160.0f, 257.0f));
         }
-        Screen_AttachNode(p + 0xE60, p + 0xD80);
-        Pane_SetRoot(p + 0xE60, 0);
+        Screen_AttachNode(((TravelMap *)p)->objE60, p + OFFSET_OF(TravelMap, objD80));
+        Pane_SetRoot(p + OFFSET_OF(TravelMap, objE60), 0);
         self->textures[0] = FileData_LoadTexture(FILE_env_map_disp, 0x4019B560);
         self->textures[1] = FileData_LoadTexture(FILE_env_map_disp, 0x401389E0);
         self->palette = FileData_LoadPalette(FILE_env_map_disp, 0x401BB5C0);
-        self->image = Surf_Create(2, p + 0xC8C, 1, p + 0xC94, 6);
+        self->image = Surf_Create(2, ((TravelMap *)p)->objC8C, 1, ((TravelMap *)p)->objC94, 6);
 
         row = 0;
         top = 0;
@@ -1598,23 +1577,27 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             top += 68;
         }
         Surf_SetQuadCount(self->image, row);
-        Screen_AttachNode(p + 0xF50, p + 0xE60);
-        Pane_SetRoot(p + 0xF50, 0);
-        Picture_SetData(p + 0xF50, fn_1_B9BC8(self->image));
-        Picture_SetLinearFilter(p + 0xF50, 1);
-        Pane_SetPosXY(p + 0xF50, -20.0f, 20.0f);
-        Pane_SetScaleXY(p + 0xF50, 0.7f, 0.7f);
-        self->scrollbar = ScrollBar_Add(p, p + 0xCA0, count, (count > 10) ? 10 : count, 0, 238, 0, 1, 0.125f);
+        Screen_AttachNode(((TravelMap *)p)->objF50, p + OFFSET_OF(TravelMap, objE60));
+        Pane_SetRoot(p + OFFSET_OF(TravelMap, objF50), 0);
+        Picture_SetData(p + OFFSET_OF(TravelMap, objF50), fn_1_B9BC8(self->image));
+        Picture_SetLinearFilter(p + OFFSET_OF(TravelMap, objF50), 1);
+        Pane_SetPosXY(p + OFFSET_OF(TravelMap, objF50), -20.0f, 20.0f);
+        Pane_SetScaleXY(p + OFFSET_OF(TravelMap, objF50), 0.7f, 0.7f);
+        self->scrollbar = ScrollBar_Add(p, p + OFFSET_OF(TravelMap, objCA0), count, (count > 10) ? 10 : count, 0, 238, 0, 1, 0.125f);
         ScrollBar_SetPos(self->scrollbar, 135.0f, 20.0f);
-        self->cursorFrame = CursorFrame_New(p + 0xCA0, 0);
+        self->cursorFrame = CursorFrame_New(p + OFFSET_OF(TravelMap, objCA0), 0);
         Pane_SetRoot(self->cursorFrame, 0);
         CursorFrame_SetKind(self->cursorFrame, 0);
         CursorFrame_SetSize(self->cursorFrame, 120.0f, 24.0f);
     }
 }
+typedef struct Surf {
+    /* 0000 */ u8 pad0[0x18];
+    /* 0018 */ u8 *unk18;
+} Surf;
 #pragma pop
 void Surf_SetQuadTexture(void *arg0, int arg1, u8 arg2) {
-    u8 *base = *(u8 **)((u8 *)arg0 + 0x18);
+    u8 *base = ((Surf *)arg0)->unk18;
     (base + arg1 * 0x1C)[0x18] = arg2;
 }
 
@@ -1622,20 +1605,20 @@ void Surf_SetQuadTexture(void *arg0, int arg1, u8 arg2) {
 void *SaveJob_Create(void *arg0) {
     u8 *p = arg0;
     UpdateTask_Create(p);
-    *(void **)p = ((u8 *)lbl_1_data_14B80);
-    *(s32 *)(p + 0x38) = 0;
-    *(s32 *)(p + 0x3C) = 0x10;
-    *(s32 *)(p + 0x40) = 0;
-    *(s32 *)(p + 0x44) = 0;
-    *(s32 *)(p + 0x48) = 0;
-    *(s32 *)(p + 0x4C) = 0;
-    *(s32 *)(p + 0x50) = 0;
-    *(s32 *)(p + 0x54) = 0;
-    *(s32 *)(p + 0x58) = 0;
-    p[0x64] = 0;
-    p[0x65] = 0;
-    *(s32 *)(p + 0x5C) = 0;
-    *(s32 *)(p + 0x60) = 0;
+    ((SaveJob *)p)->vtable = ((u8 *)lbl_1_data_14B80);
+    *(s32 *)&((SaveJob *)p)->unk38 = 0;
+    ((SaveJob *)p)->unk3C = 0x10;
+    ((SaveJob *)p)->unk40 = 0;
+    ((SaveJob *)p)->unk44 = 0;
+    ((SaveJob *)p)->unk48 = 0;
+    ((SaveJob *)p)->unk4C = 0;
+    ((SaveJob *)p)->unk50 = 0;
+    ((SaveJob *)p)->unk54 = 0;
+    ((SaveJob *)p)->unk58 = 0;
+    ((SaveJob *)p)->obj64[0] = 0;
+    ((SaveJob *)p)->obj65[0] = 0;
+    ((SaveJob *)p)->unk5C = 0;
+    ((SaveJob *)p)->unk60 = 0;
     return p;
 }
 
@@ -1855,7 +1838,7 @@ extern "C" void SaveJob_StartCheck(D5DE0_Obj *arg0) {
 /* Opens the access to the saved game for a job. */
 extern "C" BOOL SaveJob_Open(D5DE0_Obj *arg0) {
     s32 r = MainSavePort_New(arg0, arg0->unk50);
-    *(s32 *)((u8 *)arg0 + 0x38) = r;
+    *(s32 *)&((SaveJob *)arg0)->unk38 = r;
     return r != 0;
 }
 
@@ -1864,10 +1847,10 @@ extern "C" BOOL SaveJob_Open(D5DE0_Obj *arg0) {
 /* Closes the access to the saved game. */
 extern "C" void SaveJob_Close(D5DE0_Obj *arg0) {
     u8 *p = (u8 *)arg0;
-    if (*(void **)(p + 0x38) != 0) {
-        Task_Kill(*(void **)(p + 0x38));
+    if (((SaveJob *)p)->unk38 != 0) {
+        Task_Kill(((SaveJob *)p)->unk38);
     }
-    *(void **)(p + 0x38) = 0;
+    ((SaveJob *)p)->unk38 = 0;
 }
 #pragma pop
 extern "C" void SaveJob_PackBuffer(void) {
@@ -1889,8 +1872,8 @@ extern "C" void SaveJob_WaitWrite(D5DE0_Obj *arg0) {
     if (arg0->unk4C == 0) {
         arg0->vf50();
         arg0->vf44();
-        if (*((u8 *)arg0 + 0x64) != 0) {
-            *((u8 *)arg0 + 0x65) = 1;
+        if (*(((SaveJob *)arg0)->obj64) != 0) {
+            *(((SaveJob *)arg0)->obj65) = 1;
         }
     }
 }
@@ -1914,8 +1897,8 @@ extern "C" void SaveJob_WaitRead(D5DE0_Obj *arg0) {
     if (arg0->unk4C == 0) {
         arg0->vf5C();
         arg0->vf44();
-        if (*((u8 *)arg0 + 0x64) != 0) {
-            *((u8 *)arg0 + 0x65) = 1;
+        if (*(((SaveJob *)arg0)->obj64) != 0) {
+            *(((SaveJob *)arg0)->obj65) = 1;
         }
     }
 }
@@ -1942,8 +1925,8 @@ extern u8 lbl_1_bss_7328[];
 /* Opens the saved game to look at its two copies. */
 extern "C" BOOL SaveJob_OpenForCheck(D5DE0_Obj *arg0) {
     u8 *p = (u8 *)arg0;
-    *(s32 *)(p + 0x5C) = 0;
-    *(s32 *)(p + 0x60) = 0;
+    ((SaveJob *)p)->unk5C = 0;
+    ((SaveJob *)p)->unk60 = 0;
     if (arg0->vf40() != 0) {
         arg0->unk54 = 1;
         arg0->unk4C = 8;
@@ -2010,23 +1993,23 @@ extern "C" s32 SaveJob_UpdateCheck(D6280_Obj *arg0) {
 /* Stops looking at the copies of the saved game. */
 extern "C" void SaveJob_CancelCheck(D67CC_Obj *arg0) {
     u8 *p = (u8 *)arg0;
-    *(s32 *)(p + 0x54) = 0;
-    *(s32 *)(p + 0x4C) = 0;
-    *(s32 *)(p + 0x5C) = 0;
-    *(s32 *)(p + 0x60) = 0;
+    ((SaveJob *)p)->unk54 = 0;
+    ((SaveJob *)p)->unk4C = 0;
+    ((SaveJob *)p)->unk5C = 0;
+    ((SaveJob *)p)->unk60 = 0;
     arg0->vf44();
 }
 #pragma cplusplus on
 /* After writing or reading, goes back to look at the copies if it was asked. */
 extern "C" void SaveJob_ResumeCheck(D5DE0_Obj *arg0) {
     u8 *p = (u8 *)arg0;
-    if (p[0x65] != 0) {
-        if (p[0x64] != 0) {
+    if (((SaveJob *)p)->obj65[0] != 0) {
+        if (((SaveJob *)p)->obj64[0] != 0) {
             arg0->vf68();
         } else {
             arg0->vf6C();
         }
-        p[0x65] = 0;
+        ((SaveJob *)p)->obj65[0] = 0;
     }
 }
 typedef struct ScreenBase {

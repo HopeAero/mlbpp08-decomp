@@ -1,5 +1,8 @@
 /* SuccessMates, Success and SuccessMate. Code from 0x224BD0 to 0x226668 of ovl_main. */
 #include "common.h"
+#include "game/success/success_data.h"
+#include "game/roster/offset_of.h"
+#include "game/success/success_state_data.h"
 #include "game/roster/packed_player_data.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
@@ -87,7 +90,7 @@ void SuccessMate_Grow(void * arg0_) {
     s32 i;
     u8 *self = arg0;
 
-    if (*(u16 *)(self + 0xE4) == 2) {
+    if (((SuccessMate *)self)->player.character == 2) {
         Player_SetArmStrength(self, (u8)SuccessMate_GrowValue(Player_GetArmStrength(self), 0xC));
         Player_SetPower(self, (u8)SuccessMate_GrowValue(Player_GetPower(self), 0x78));
         Player_SetContact(self, (u8)SuccessMate_GrowValue(Player_GetContact(self), 0xC));
@@ -129,11 +132,11 @@ void SuccessMate_Grow(void * arg0_) {
 
 void SuccessMates_GrowAll(void) {
     u8 *p = lbl_1_bss_BA58;
-    u8 *q = lbl_1_bss_BA58 + 0x17C;
+    u8 *q = (void *)((SuccessState *)lbl_1_bss_BA58)->mates;
     s32 i;
     for (i = 0; i < 40; i++) {
-        if (*(s16 *)(p + 0x260) >= 0x42) {
-            SuccessMate_Grow(q);
+        if ((s16)((SuccessState *)lbl_1_bss_BA58)->mates[i].player.character >= 0x42) {
+            SuccessMate_Grow((u8 *)&((SuccessState *)lbl_1_bss_BA58)->mates[i]);
         }
         p += 0x104;
         q += 0x104;
@@ -209,7 +212,7 @@ s32 SuccessMates_RollPlayer(void *self, s32 id, u32 num, s32 a, s32 b, s32 c) {
     ((s32 (*)())Player_SetId)(self, b);
     memset(buf28, 0, 0x14);
     memset(bufC, 0, 0x1C);
-    if (NamePool_GetName((void *)(*(s32 *)(((MatchState *)gMatch)->unk1A0AC + 0x9F4)), 0, (s32)c, buf28, bufC, &x8) >= 0) {
+    if (NamePool_GetName((void *)(*(s32 *)(((MatchState *)gMatch)->unk1A0AC + OFFSET_OF(Success, namePool))), 0, (s32)c, buf28, bufC, &x8) >= 0) {
         Player_SetSavedName(self, buf28);
         Player_SetLastName(self, bufC);
         Player_SetVoiceKey(self, x8);
@@ -404,7 +407,7 @@ s32 SuccessMates_Add(s32 kind, s32 arg1) {
     s32 i;
     p = 0;
     for (i = 0; i < 40; i++) {
-        if (*(u16 *)(q + 0x260) == 0) {
+        if (((SuccessState *)lbl_1_bss_BA58)->mates[i].player.character == 0) {
             p = ((Slots225D74 *)lbl_1_bss_BA58)->s[i].d;
             ret = (s16)i;
             break;
@@ -432,7 +435,7 @@ s32 SuccessMates_Add(s32 kind, s32 arg1) {
         ((void (*)(void *))SuccessMates_ListFreeCharacters)(&a);
         ((void (*)(void *, void *))ShortBag_GetFirst)(&b, &a);
         *(u16 *)(p + 0xe4) = *(u16 *)((void *(*)(void *))ShortBag_GetValue)(&b);
-        n = ((s32 (*)(void *, s32))NamePool_CountNames)(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9f4), 0);
+        n = ((s32 (*)(void *, s32))NamePool_CountNames)(*(void **)(((MatchState *)gMatch)->unk1A0AC + OFFSET_OF(Success, namePool)), 0);
         x = 0;
         ((void (*)(void *, s32, s32))SuccessMates_ListFreeNames)(&c, 0, n - 1);
         if (((s32 (*)(void *))ShortBag_GetCount)(&c)) {
@@ -512,17 +515,17 @@ namespace qBA58 { extern "C" StateBA58 lbl_1_bss_BA58; }
 #pragma dont_inline off
 void Success_StartWeek(void) {
     u8 *p = lbl_1_bss_BA58;
-    if (p[0x2C48] == 1 && p[0x2C49] == 12 && p[0x2C4A] == 1) {
+    if (p[OFFSET_OF(SuccessState, year)] == 1 && p[OFFSET_OF(SuccessState, month)] == 12 && p[OFFSET_OF(SuccessState, week)] == 1) {
         Player_SetRecordTeam(p, 0x43);
         SuccessMates_CreateSecondTeam();
-        p[0xFE] = 1;
+        p[OFFSET_OF(SuccessState, player.unkFE)] = 1;
     }
-    if (lbl_1_bss_BA58[0x2C4A] == 4) {
+    if (((SuccessState *)lbl_1_bss_BA58)->week == 4) {
         SuccessMates_GrowAll();
     }
     SuccessMates_RollConditions();
     lbl_1_bss_9534 = 0;
-    lbl_1_bss_BA58[0x13E] = 0;
+    ((SuccessState *)lbl_1_bss_BA58)->matchKind = 0;
     SuccessParam_StartWeek(&lbl_1_bss_E854);
     SuccessItem_CountDownEffects(&lbl_1_bss_E850);
 }
@@ -531,10 +534,10 @@ void Success_StartWeek(void) {
 extern "C" BOOL fn_1_226284(void);
 extern "C" void fn_1_226210(void) {
     if (fn_1_226284()) {
-        Obj226210 *p = *(Obj226210 **)(((MatchState *)gMatch)->unk1A0AC + 0xA00);
+        Obj226210 *p = *(Obj226210 **)(((MatchState *)gMatch)->unk1A0AC + OFFSET_OF(Success, unkA00));
         if (p != 0) {
             delete p;
-            *(Obj226210 **)(((MatchState *)gMatch)->unk1A0AC + 0xA00) = 0;
+            *(Obj226210 **)(((MatchState *)gMatch)->unk1A0AC + OFFSET_OF(Success, unkA00)) = 0;
         }
     }
 }
@@ -542,7 +545,7 @@ extern "C" void fn_1_226210(void) {
 
 #pragma dont_inline reset
 BOOL fn_1_226284(void) {
-    return *(u32 *)(((MatchState *)gMatch)->unk1A0AC + 0xA00) != 0;
+    return *(u32 *)(((MatchState *)gMatch)->unk1A0AC + OFFSET_OF(Success, unkA00)) != 0;
 }
 
 #pragma cplusplus on
@@ -646,9 +649,9 @@ void SuccessMates_RollConditions(void) {
         ShortBag_Add(str, data + 0x18C);
     }
     for (j = 0; j < 0x28; j++) {
-        if (SuccessMate_IsUsed(lbl_1_bss_BA58 + 0x17C + j * 0x104) && *(u16 *)(lbl_1_bss_BA58 + j * 0x104 + 0x260) >= 0x42) {
+        if (SuccessMate_IsUsed((u8 *)&((SuccessState *)lbl_1_bss_BA58)->mates[j]) && *(u16 *)(lbl_1_bss_BA58 + j * 0x104 + OFFSET_OF(SuccessState, mates[0].player.character)) >= 0x42) {
             ShortBag_CreateCopy(tmp, str);
-            SuccessMate_SetCondition(lbl_1_bss_BA58 + 0x17C + j * 0x104, ShortBag_PickRandom(tmp));
+            SuccessMate_SetCondition(&((SuccessState *)lbl_1_bss_BA58)->mates[j], ShortBag_PickRandom(tmp));
             ShortBag_Destroy(tmp, -1);
         }
     }

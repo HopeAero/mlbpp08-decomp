@@ -1,5 +1,6 @@
 /* SuccessLovePage. Code from 0x214C60 to 0x215104 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"
 #include "game/screen.h"
@@ -227,7 +228,7 @@ extern "C" u32 SuccessLovePage_Slide(void *arg0, int arg1) {
         }
     }
     r = ((VObj_214050 *)arg0)->vf34();
-    Pane_SetPosXY(((SuccessLovePage *)arg0)->unkF0, ((SuccessLovePage *)arg0)->unk52, 0.0f);
+    Pane_SetPosXY(((SuccessLovePage *)arg0)->unkF0, *(s16 *)((u8 *)((SuccessLovePage *)arg0) + OFFSET_OF(SuccessLovePage, window.slides[3].current)), 0.0f);
     return r != 0;
 }
 #pragma cplusplus reset

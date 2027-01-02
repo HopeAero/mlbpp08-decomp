@@ -15,6 +15,7 @@
 #include "game/ui/team_logo.h"
 #include "game/screen.h"
 #include "game/season/ui/season_team_logo.h"
+#include "game/match/field/field_play.h"
 
 /* Score Panel: 0x210 bytes. */
 typedef struct ScorePanel {
@@ -25,7 +26,7 @@ typedef struct ScorePanel {
     /* 0F4 */ s32 unkF4;
     /* 0F8 */ s32 unkF8;
     /* 0FC */ s32 unkFC;
-    /* 0100 */ u8 obj100[0x100];
+    /* 0100 */ u8 picture[0x100];
     /* 200 */ s32 unk200;
     u8 pad204[0xC];
 } ScorePanel;
@@ -209,7 +210,7 @@ void *ScorePanel_New(void *arg0) {
 void *ScorePanel_Create(void *arg0) {
     ((ScorePanel *)arg0)->vtable = ((u8 *)lbl_1_data_B650);
     Pane_Create(((ScorePanel *)arg0)->obj10);
-    Picture_Create(((ScorePanel *)arg0)->obj100);
+    Picture_Create(((ScorePanel *)arg0)->picture);
     ((ScorePanel *)arg0)->unk200 = 0;
     ((ScorePanel *)arg0)->unkF0 = 0;
     ((ScorePanel *)arg0)->unkF8 = 0;
@@ -226,7 +227,7 @@ void *ScorePanel_Create(void *arg0) {
 extern "C" void *ScorePanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 off, i;
-        *(void **)arg0 = ((u8 *)lbl_1_data_B650);
+        ((ScorePanel *)arg0)->vtable = ((u8 *)lbl_1_data_B650);
         for (i = 0, off = 0; i < 2; i++, off += 4) {
             u8 *q = (u8 *)arg0 + off;
             VCallObj96324 *p = *(VCallObj96324 **)(q + 0xF0);
@@ -245,7 +246,7 @@ extern "C" void *ScorePanel_Destroy(void *arg0, s32 arg1) {
                 *(void **)((u8 *)arg0 + off + 0xF8) = 0;
             }
         }
-        Picture_Destroy(((ScorePanel *)arg0)->obj100, -1);
+        Picture_Destroy(((ScorePanel *)arg0)->picture, -1);
         Pane_Destroy(((ScorePanel *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -283,8 +284,8 @@ extern "C" void ScorePanel_Draw(SA4138 *self, u32 a, u32 b, s32 idx) {
     ((VA4138 *)self->xF8[0])->vf10(0);
     ((VA4138 *)self->xF8[1])->vf10(0);
     g = gField;
-    if (g[0x100] != 0) {
-        g[0x100]--;
+    if (((FieldPlay *)g)->unk100 != 0) {
+        ((FieldPlay *)g)->unk100--;
         ((VA4138 *)self->x10)->vf10(1);
         for (i = 0; i < 2; i++) {
             if (v[i] < 0xA) {
@@ -371,7 +372,7 @@ void ScorePanel_Build(void * self_, void * arg_) {
         NumberText_SetAlign(((S_A4358 *)self)->b[i], 1);
         NumberText_SetValue(((S_A4358 *)self)->b[i], 0, 1, 0);
     }
-    Screen_AttachNode(((ScorePanel *)self)->obj100, (void *)((self + 0x10)));
+    Screen_AttachNode(((ScorePanel *)self)->picture, (void *)((self + 0x10)));
     Pane_SetRoot(self + 0x100, 0);
     Picture_Load(self + 0x100, FILE_env_game, 0x40043F2C);
 }

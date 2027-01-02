@@ -1,5 +1,6 @@
 /* TeamHistory, TeamHistoryEntry and Finance. Code from 0x6CB59C to 0x6CC6F8 of ovl_main. */
 #include "common.h"
+#include "game/season/finance_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
@@ -316,13 +317,13 @@ extern "C" void *RosterPanel_New(s32 arg0)
 
 void *RosterPanel_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((char *)lbl_1_data_162B00);
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
-    __construct_array((u8 *)arg0 + 0xE8, NodeHolder_InitNull, Memory_DestroyHolder, 4, 4);
-    __construct_array((u8 *)arg0 + 0xF8, WindowHolder_InitNull, WindowHolder_Destroy, 4, 4);
-    __construct_array((u8 *)arg0 + 0x108, PositionBadgeHolder_InitNull, PositionBadgeHolder_Destroy, 4, 0x24);
-    __construct_array((u8 *)arg0 + 0x198, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 0x28);
-    SeasonTeamCellHolder_Init((u8 *)arg0 + 0x238, 0);
+    ((RosterPanel *)arg0)->vtable = ((char *)lbl_1_data_162B00);
+    ((RosterPanel *)arg0)->unkDC = 0;
+    __construct_array(((RosterPanel *)arg0)->objE8, NodeHolder_InitNull, Memory_DestroyHolder, 4, 4);
+    __construct_array(((RosterPanel *)arg0)->objF8, WindowHolder_InitNull, WindowHolder_Destroy, 4, 4);
+    __construct_array(((RosterPanel *)arg0)->obj108, PositionBadgeHolder_InitNull, PositionBadgeHolder_Destroy, 4, 0x24);
+    __construct_array(((RosterPanel *)arg0)->obj198, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 0x28);
+    SeasonTeamCellHolder_Init(((RosterPanel *)arg0)->obj238, 0);
     return arg0;
 }
 
@@ -337,11 +338,11 @@ void PositionBadgeHolder_InitNull(int *arg0) {
 
 void *RosterPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        SeasonTeamCellHolder_Destroy((u8 *)arg0 + 0x238, -1);
-        __destroy_arr((u8 *)arg0 + 0x198, NumberTextHolder_Destroy, 4, 0x28);
-        __destroy_arr((u8 *)arg0 + 0x108, PositionBadgeHolder_Destroy, 4, 0x24);
-        __destroy_arr((u8 *)arg0 + 0xF8, WindowHolder_Destroy, 4, 4);
-        __destroy_arr((u8 *)arg0 + 0xE8, Memory_DestroyHolder, 4, 4);
+        SeasonTeamCellHolder_Destroy(((RosterPanel *)arg0)->obj238, -1);
+        __destroy_arr(((RosterPanel *)arg0)->obj198, NumberTextHolder_Destroy, 4, 0x28);
+        __destroy_arr(((RosterPanel *)arg0)->obj108, PositionBadgeHolder_Destroy, 4, 0x24);
+        __destroy_arr(((RosterPanel *)arg0)->objF8, WindowHolder_Destroy, 4, 4);
+        __destroy_arr(((RosterPanel *)arg0)->objE8, Memory_DestroyHolder, 4, 4);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -410,7 +411,7 @@ extern "C" void RosterPanel_Build(S6CB7AC *self) {
             }
         }
     }
-    SeasonTeamCellHolder_Set(self->m238, SeasonTeamCell_New(NodeHolder_Get((u8 *)self + 0xe8), 2, 0));
+    SeasonTeamCellHolder_Set(self->m238, SeasonTeamCell_New(NodeHolder_Get(((RosterPanel *)self)->objE8), 2, 0));
     Pane_SetRoot(SeasonTeamCellHolder_Access(self->m238), 0);
     V6CB7AC c;
     SeasonLayout_GetPicturePosition(&c, FILE_season_sub_infomation, (void *)lbl_1_data_162AE8);
@@ -437,7 +438,7 @@ void RosterPanel_ShowTotals(u8 *arg0) {
     s32 j;
 
     team = (s32)Season_GetUserTeam();
-    SeasonTeamCell_SetTeam(SeasonTeamCellHolder_Access(arg0 + 0x238), team, 2, 0);
+    SeasonTeamCell_SetTeam(SeasonTeamCellHolder_Access(((RosterPanel *)arg0)->obj238), team, 2, 0);
     count = Roster_GetTeamSize(team, 0x2C);
     for (i = 0; i < 9; i++) {
         n = 0;
@@ -462,7 +463,7 @@ void RosterPanel_ShowTotals(u8 *arg0) {
 extern "C" void RosterPanel_ShowPage(u8 *arg0, s32 arg1)
 {
     RosterPanel *self = (RosterPanel *)arg0;
-    u8 *p = (u8 *)self + 0xE8;
+    u8 *p = ((RosterPanel *)self)->objE8;
     s32 i;
     self->unkE0 = arg1;
     for (i = 0; i < 4; i++) {

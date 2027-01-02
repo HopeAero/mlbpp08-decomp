@@ -1,5 +1,9 @@
 /* SeasonCreatedPlayerMenu, SeasonRegisterPanel and SeasonSetupCreatedPlayerMenu. Code from 0x65AF4C to 0x65C15C of ovl_main. */
 #include "common.h"
+#include "game/season/season_register_roster_data.h"
+#include "game/roster/offset_of.h"
+#include "game/season/ui/season_register_header_data.h"
+#include "game/season/ui/season_register_panel_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -219,7 +223,8 @@ extern void *SeasonCreatedPlayerMenu_Create(void *);
 extern MenuCallback lbl_1_data_159760[];
 
 typedef struct SeasonCreatedPlayerMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ s32 unk2B98;
     /* 2B9C */ s32 unk2B9C;
     /* 2BA0 */ u8 pad2BA0[0x4];
@@ -236,7 +241,7 @@ typedef struct SeasonCreatedPlayerMenu {
 #pragma dont_inline on
 void *SeasonCreatedPlayerMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_159760);
+    ((SeasonCreatedPlayerMenu *)arg0)->vtable = ((u8 *)lbl_1_data_159760);
     ((SeasonCreatedPlayerMenu *)arg0)->unk2B9C = 0;
     *(s32 *)((u8 *)&((SeasonCreatedPlayerMenu *)arg0)->unk2BA8) = 0;
     ((SeasonCreatedPlayerMenu *)arg0)->unk2BB4 = 0;
@@ -350,7 +355,7 @@ void SeasonCreatedPlayerMenu_BuildRosterPanels(void *arg0) {
 #undef self
 
 void *SeasonRegisterPanel_GetNode(void *arg0) {
-    return *(void **)((char *)arg0 + 0x2CC8);
+    return *(void **)&((SeasonRegisterPanel *)arg0)->child2CC8;
 }
 
 /* Reloads the roster and builds the appropriate eligible player list. */
@@ -533,7 +538,7 @@ c2:
         Sound_PlayEffect(Engine_GetSound(), 0x1003);
     } else {
         for (i = 0; i < 2; i++) {
-            SeasonRegisterPanel_Reset(*(void **)(p + 0x2BAC + (u16)i * 4));
+            SeasonRegisterPanel_Reset(*(void **)(p + OFFSET_OF(SeasonCreatedPlayerMenu, unk2BAC) + (u16)i * 4));
         }
         ((SeasonCreatedPlayerMenu *)p)->unk2B9C = 0;
         SeasonCreatedPlayerMenu_RefreshPlayerLists(p);
@@ -543,7 +548,7 @@ c2:
 }
 
 void *SeasonRegisterHeader_GetSelectedButton(u8 *arg0) {
-    return *(void **)(arg0 + 0x293C);
+    return *(void **)&((SeasonRegisterHeader *)arg0)->unk293C;
 }
 
 /* Moves editing focus to the roster list when selection is available. */
@@ -635,7 +640,7 @@ void SeasonCreatedPlayerMenu_CancelHeaderFocus(u8 *arg0) {
 }
 
 s32 SeasonRegisterHeader_IsButtonSelected(void *arg0, s32 arg1) {
-    return arg1 == *(s32 *)((u8 *)arg0 + 0x293C);
+    return arg1 == ((SeasonRegisterHeader *)arg0)->unk293C;
 }
 
 void SeasonCreatedPlayerMenu_CancelTeamListFocus(u8 *arg0) {
@@ -645,7 +650,7 @@ void SeasonCreatedPlayerMenu_CancelTeamListFocus(u8 *arg0) {
     SeasonRegisterHeader_SetCursorStill(((SeasonCreatedPlayerMenu *)arg0)->unk2BA8, 0);
     ((SeasonCreatedPlayerMenu *)arg0)->unk2BB4 = 0;
     for (i = 0; i < 2; i++) {
-        SeasonRegisterPanel_HideCard(*(void **)(arg0 + 0x2BAC + i * 4));
+        SeasonRegisterPanel_HideCard(*(void **)(arg0 + OFFSET_OF(SeasonCreatedPlayerMenu, unk2BAC) + i * 4));
     }
 }
 extern void *SeasonRegisterHeader_GetSelectedButton(u8 *);
@@ -761,7 +766,7 @@ u32 SeasonRegisterPanel_HasReplaced(u8 *arg0) {
 }
 
 s32 SeasonRegisterRoster_GetReplaced(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x318);
+    return ((s32)((SeasonRegisterRoster *)arg0)->unk318);
 }
 
 u8 Player_GetMainPosition(s32 arg0);
@@ -805,11 +810,16 @@ void *SeasonSetupCreatedPlayerMenu_New(void *arg0) {
     return p;
 }
 
+typedef struct SeasonSetupCreatedPlayerMenu {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
+    /* 2B98 */ s32 unk2B98;
+} SeasonSetupCreatedPlayerMenu;
 /* Prepares the Season setup player picker. */
 void *SeasonSetupCreatedPlayerMenu_Create(void *arg0) {
     SeasonCreatedPlayerMenu_Create(arg0);
-    *(void **)arg0 = lbl_1_data_159850;
-    *(s32 *)((u8 *)arg0 + 0x2B98) = 1;
+    ((SeasonSetupCreatedPlayerMenu *)arg0)->vtable = lbl_1_data_159850;
+    ((SeasonSetupCreatedPlayerMenu *)arg0)->unk2B98 = 1;
     return arg0;
 }
 

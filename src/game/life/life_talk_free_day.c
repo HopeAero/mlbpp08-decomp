@@ -1,5 +1,6 @@
 /* LifeTalk, LifePerson and LifeContact. Code from 0x478254 to 0x47B354 of ovl_main. */
 #include "common.h"
+#include "game/life/life_contact_data.h"
 #include "game/life/life_club_offers_panel.h"
 #include "game/life/life_contact_panel.h"
 #include "game/life/life_day_plan.h"
@@ -382,7 +383,7 @@ void fn_1_478DDC(void *arg0, s32 arg1) {
 
 /* Sets the trust of a contact, up to 100. */
 void LifeContact_SetTrust(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x12) = Math_GetSmallerU8_478E1C(arg1, 100);
+    ((LifeContact *)arg0)->trust = Math_GetSmallerU8_478E1C(arg1, 100);
 }
 
 s32 Math_GetSmallerU8_478E1C(s32 a, s32 b) {

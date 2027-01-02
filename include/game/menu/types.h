@@ -294,12 +294,12 @@ struct MenuWidget {
 
 #pragma cplusplus reset
 
-typedef struct Node2D {
+typedef struct MenuNode2D {
     Node3DVtbl *vtbl;
     u8 unk4[0xFC];
-} Node2D;
+} MenuNode2D;
 
-typedef struct Node3D {
+typedef struct MenuNode3D {
     Node3DVtbl *vtbl;
     u8 unk4[0x44];
     f32 unk48;
@@ -307,7 +307,7 @@ typedef struct Node3D {
     f32 unk50;
     f32 unk54;
     u8 unk58[0x98];
-} Node3D;
+} MenuNode3D;
 
 #pragma cplusplus on
 
@@ -402,7 +402,7 @@ struct Ptmf22B770 {
 
 typedef struct Quad {
     u8 unk0[0x160];
-    Node3D node;
+    MenuNode3D node;
 } Quad;
 
 typedef struct {

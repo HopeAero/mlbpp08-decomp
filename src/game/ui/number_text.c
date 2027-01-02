@@ -1,5 +1,10 @@
 /* NumberText, DigitList and Screen. Code from 0xE4C78 to 0xE740C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/ui/digit_list_data.h"
+#include "game/ui/list_types.h"
+#include "game/ui/number_text_data.h"
+#include "game/ui/screen_types.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
@@ -350,17 +355,17 @@ extern "C" void MenuScreen_Build(void *arg0) {
 /* Creates the big player sheet of a menu, hidden. */
 void MenuScreen_CreateSheet(void *arg0) {
     s32 temp = fn_1_E4DF0(arg0);
-    M2C_FIELD(arg0, s32 *, 0x2934) = (s32)PlayerSheet_CreateIn((void *)fn_1_E4DE8(arg0), (void *)temp);
+    *(s32 *)&((MenuScreen *)arg0)->sheet = (s32)PlayerSheet_CreateIn((void *)fn_1_E4DE8(arg0), (void *)temp);
     Pane_SetY((void *)PlayerSheet_GetNode(), 32.0f);
-    PlayerSheet_SetInputLocked(M2C_FIELD(arg0, s32 *, 0x2934), 1);
+    PlayerSheet_SetInputLocked((s32)((MenuScreen *)arg0)->sheet, 1);
 }
 
 s32 fn_1_E4DE8(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x3C);
+    return (s32)((Screen *)arg0)->base.sheetTask;
 }
 
 s32 fn_1_E4DF0(void *arg0) {
-    return (s32)((char *)arg0 + 0x18B0);
+    return (s32)(&((MenuScreen *)arg0)->screen.sheetLayer);
 }
 
 /* Gives the picture node of the big player sheet, to move or hide it. */
@@ -376,7 +381,7 @@ void PlayerSheet_SetInputLocked(s32 arg0, int arg1) {
 #pragma dont_inline reset
 
 void* fn_1_E4E08(void* arg0) {
-    return *(void**)((char*)arg0 + 0x2934);
+    return ((MenuScreen *)arg0)->sheet;
 }
 
 void fn_1_E4E10(void* arg0, s32 arg1) {
@@ -449,8 +454,8 @@ extern "C" void MenuScreen_BuildParts(void *arg0) {
         flag = 1;
     }
     if (fn_1_E4F68(o->vfD0())) {
-        M2C_FIELD(arg0, void **, 0x2930) = ButtonBar_New((void *)Screen_GetLayer(arg0, 6), flag);
-        Pane_SetRoot(M2C_FIELD(arg0, void **, 0x2930), 0);
+        ((MenuScreen *)arg0)->helpBar = ButtonBar_New((void *)Screen_GetLayer(arg0, 6), flag);
+        Pane_SetRoot(((MenuScreen *)arg0)->helpBar, 0);
     }
     if (fn_1_E4F70(o->vfD0())) {
         Screen_AddPictureGroup(arg0, FILE_env_menu_common, 0x400775D0, 7);
@@ -598,7 +603,7 @@ void Screen_FinishHelpBar(void *arg0) {
 /* Opens the big player sheet of a menu, if it has one. */
 void MenuScreen_OpenSheet(void* arg0) {
     extern void Screen_OpenSheet(void*);
-    if (*(void**)((char*)arg0 + 0x2934) != 0) {
+    if (((MenuScreen *)arg0)->sheet != 0) {
         Screen_OpenSheet(arg0);
     }
 }
@@ -607,8 +612,8 @@ void MenuScreen_OpenSheet(void* arg0) {
 void MenuScreen_ShowSheet(void *arg0) {
     extern void Screen_ShowSheetLayer(u8 *);
     Screen_ShowSheetLayer(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x2934) != 0) {
-        PlayerSheet_SetInputLocked(M2C_FIELD(arg0, s32 *, 0x2934), 0);
+    if (((MenuScreen *)arg0)->sheet != 0) {
+        PlayerSheet_SetInputLocked((s32)((MenuScreen *)arg0)->sheet, 0);
     }
     Sound_PlayEffect(Engine_GetSound(), 0x1001);
 }
@@ -617,42 +622,12 @@ void MenuScreen_ShowSheet(void *arg0) {
 void MenuScreen_HideSheet(void *arg0) {
     extern void Screen_HideSheetLayer(u8 *);
     Screen_HideSheetLayer(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x2934) != 0) {
-        PlayerSheet_SetInputLocked(M2C_FIELD(arg0, s32 *, 0x2934), 1);
+    if (((MenuScreen *)arg0)->sheet != 0) {
+        PlayerSheet_SetInputLocked((s32)((MenuScreen *)arg0)->sheet, 1);
     }
     Sound_PlayEffect(Engine_GetSound(), 0x1002);
 }
 
-typedef struct NumberText {
-    /* 0000 */ u8 pad0[0xF4];
-    /* 00F4 */ u32 unkF4;
-    /* 00F8 */ void *unkF8;
-    /* 00FC */ s32 unkFC;
-    /* 0100 */ s32 unk100;
-    /* 0104 */ s32 unk104;
-    /* 0108 */ s32 unk108;
-    /* 010C */ u8 pad10C[0x4];
-    /* 0110 */ s16 unk110;
-    /* 0112 */ s16 unk112;
-    /* 0114 */ s16 unk114;
-    /* 0116 */ s16 unk116;
-    /* 0118 */ u8 pad118[0x2];
-    /* 011A */ s16 unk11A;
-    /* 011C */ void *unk11C;
-    /* 0120 */ void *unk120;
-    /* 0124 */ void *unk124;
-    /* 0128 */ u8 pad128[0x8];
-    /* 0130 */ s32 unk130;
-    /* 0134 */ void *unk134;
-    /* 0138 */ u8 obj138[0x8];
-    /* 0140 */ u8 unk140;
-    /* 0141 */ u8 pad141[0x1];
-    /* 0142 */ s16 unk142;
-    /* 0144 */ u8 obj144[0x18];
-    /* 015C */ s16 unk15C;
-    /* 015E */ s16 unk15E;
-    /* 0160 */ void *unk160;
-} NumberText;
 /* Prepares a number made of digit pictures, still without digits. */
 void *NumberText_Init(void *arg0) {
     extern void *lbl_1_data_162F8[];
@@ -665,12 +640,12 @@ void *NumberText_Init(void *arg0) {
     ((NumberText *)p)->unkFC = 0;
     ((NumberText *)p)->unk100 = 0;
     ((NumberText *)p)->unk140 = 0;
-    ((NumberText *)p)->unk142 = 0;
-    DigitList_Create(((NumberText *)p)->obj144);
+    ((NumberText *)p)->spacing = 0;
+    DigitList_Create(&((NumberText *)p)->digits);
     ((NumberText *)p)->unk15C = 0;
     ((NumberText *)p)->unk15E = 0;
     *(s32 *)((u8 *)&((NumberText *)p)->unk160) = 0;
-    memset(p + 0x104, 0, 0x2C);
+    memset(p + OFFSET_OF(NumberText, unk104), 0, 0x2C);
     memset((u8 *)&((NumberText *)p)->unk130, 0, 8);
     memset(((NumberText *)p)->obj138, 0, 8);
     ((NumberText *)p)->unk104 = 0x53555246;
@@ -679,20 +654,12 @@ void *NumberText_Init(void *arg0) {
     ((NumberText *)p)->unk112 = 0;
     ((NumberText *)p)->unk114 = 100;
     ((NumberText *)p)->unk116 = 100;
-    ((NumberText *)p)->unk120 = p + 0x130;
-    ((NumberText *)p)->unk124 = p + 0x138;
-    DigitList_Clear(p + 0x144);
+    ((NumberText *)p)->unk120 = p + OFFSET_OF(NumberText, unk130);
+    ((NumberText *)p)->unk124 = p + OFFSET_OF(NumberText, obj138);
+    DigitList_Clear(p + OFFSET_OF(NumberText, digits));
     return arg0;
 }
 
-typedef struct DigitList {
-    /* 0000 */ u8 pad0[0x4];
-    /* 0004 */ void *unk4;
-    /* 0008 */ void *unk8;
-    /* 000C */ void *unkC;
-    /* 0010 */ u8 pad10[0x4];
-    /* 0014 */ int unk14;
-} DigitList;
 /* Prepares the empty list of the digits of a number. */
 void *DigitList_Create(void *arg0) {
     extern void *lbl_1_data_16338[];
@@ -709,16 +676,16 @@ void DigitList_InitLink(void *);
 /* Makes the end mark of a list of digits point at itself. */
 void *DigitList_CreateEnd(void *arg0) {
     DigitList_InitLink(arg0);
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_16348);
-    ((DigitList *)arg0)->unk8 = arg0;
-    ((DigitList *)arg0)->unk4 = arg0;
+    ((PointerLink *)arg0)->vtbl = ((unsigned char *)lbl_1_data_16348);
+    *(void * *)&((PointerLink *)arg0)->next = arg0;
+    *(void * *)&((PointerLink *)arg0)->prev = arg0;
     return arg0;
 }
 
 extern s32 lbl_1_data_16360[];
 /* Base step of a link of a list of digits. */
 void DigitList_InitLink(void *arg0) {
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_16360);
+    ((PointerLink *)arg0)->vtbl = ((unsigned char *)lbl_1_data_16360);
 }
 
 extern void *DigitList_DestroyLink(void*, int);
@@ -745,7 +712,7 @@ void *DigitList_Destroy(void *arg0, int arg1) {
     extern void *lbl_1_data_16338[];
     extern void DigitList_Clear(void *);
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_16338);
+        ((DigitList *)arg0)->vtbl = ((u8 *)lbl_1_data_16338);
         DigitList_Clear(arg0);
         *(int *)((u8 *)&((DigitList *)arg0)->unk8) = 0;
         *(int *)((u8 *)&((DigitList *)arg0)->unkC) = 0;
@@ -810,12 +777,12 @@ static inline void E5698_vf3C(void *obj, s32 arg1, s32 arg2, s32 arg3) {
 #pragma cplusplus reset
 
 void fn_1_E551C(int* arg0, int arg1);
-void fn_1_E5514(void *arg0, void *arg1) { fn_1_E551C((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+void fn_1_E5514(void *arg0, void *arg1) { fn_1_E551C((int *)arg0, (int)((DigitList *)arg1)->unkC); }
 
-void fn_1_E551C(int* arg0, int arg1) { *arg0 = arg1; }
+void fn_1_E551C(int* arg0, int arg1) { *(int *)&((DigitList *)arg0)->vtbl = arg1; }
 
 #pragma dont_inline on
-void fn_1_E5524(void *arg0, void *arg1) { fn_1_E551C((int *)arg0, (int)((char *)arg1 + 4)); }
+void fn_1_E5524(void *arg0, void *arg1) { fn_1_E551C((int *)arg0, (int)&((DigitList *)arg1)->unk4); }
 #pragma dont_inline reset
 
 /* Tells whether two places of a list of digits are not the same. */
@@ -834,7 +801,7 @@ void *NumberText_Destroy(void *arg0, s32 arg1) {
             Memory_Delete(((NumberText *)arg0)->unk160);
             ((NumberText *)arg0)->unk160 = 0;
         }
-        DigitList_Destroy(((NumberText *)arg0)->obj144, -1);
+        DigitList_Destroy(&((NumberText *)arg0)->digits, -1);
         Picture_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -894,7 +861,7 @@ void NumberText_SetKind(void *arg0, s32 arg1) {
         ((NumberText *)p)->unkFC = v;
         *(void **)((u8 *)&((NumberText *)p)->unkFC) = FileData_LoadTexture((s32)(*(void **)r), v);
         ((NumberText *)p)->unk130 = 1;
-        ((NumberText *)p)->unk134 = p + 0xFC;
+        ((NumberText *)p)->unk134 = p + OFFSET_OF(NumberText, unkFC);
         ((NumberText *)p)->unk15C = *(s16 *)(r + 8);
         ((NumberText *)p)->unk15E = *(s16 *)(r + 0xA);
         NumberText_SetColor(p, 0);
@@ -997,11 +964,11 @@ void NumberText_SetValue(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 end;
     s32 i;
     DigitList_ClearPlace(&it);
-    NumberText_SplitDigits(arg0, ((NumberText *)arg0)->obj144, arg1, arg2, arg3);
-    ((NumberText *)arg0)->unk11A = fn_1_E5B94(arg0 + 0x144);
-    fn_1_E5514(&begin, arg0 + 0x144);
+    NumberText_SplitDigits(arg0, &((NumberText *)arg0)->digits, arg1, arg2, arg3);
+    ((NumberText *)arg0)->unk11A = fn_1_E5B94(arg0 + OFFSET_OF(NumberText, digits));
+    fn_1_E5514(&begin, arg0 + OFFSET_OF(NumberText, digits));
     DigitList_SetPlace(&it, &begin);
-    for (i = 0; (fn_1_E5524(&end, arg0 + 0x144), DigitList_AreDifferent(&it, &end)); i += 0x1C) {
+    for (i = 0; (fn_1_E5524(&end, arg0 + OFFSET_OF(NumberText, digits)), DigitList_AreDifferent(&it, &end)); i += 0x1C) {
         NumberText_SetPiece(arg0, *(s32 *)((u8 *)&((NumberText *)arg0)->unkF8) + i, *(s32 *)DigitList_GetEntry(&it));
         DigitList_MoveNext(&it);
     }
@@ -1226,26 +1193,26 @@ void NumberText_SetDecimal(void *self, s16 a, s32 b, s32 n, s32 c, s32 d) {
             }
             DigitList_ClearPlace(&it1);
             DigitList_ClearPlace(&it2);
-            NumberText_SplitDigits(self, ((NumberText *)self)->obj144, v, n + 1, d);
-            fn_1_E5524(&t20, ((NumberText *)self)->obj144);
+            NumberText_SplitDigits(self, &((NumberText *)self)->digits, v, n + 1, d);
+            fn_1_E5524(&t20, &((NumberText *)self)->digits);
             DigitList_SetPlace(&it1, &t20);
             for (j = 0; j < n; j++) {
                 DigitList_MovePrevious(&it1);
             }
-            DigitList_InsertBefore((int *)&t1c, ((NumberText *)self)->obj144, (struct L5D0D0_Node **)((void *(*)(s32 *, s32 *))DigitList_CopyPlace)(&t18, &it1), ((u8 *)&lbl_1_data_162D0));
+            DigitList_InsertBefore((int *)&t1c, &((NumberText *)self)->digits, (struct L5D0D0_Node **)((void *(*)(s32 *, s32 *))DigitList_CopyPlace)(&t18, &it1), ((u8 *)&lbl_1_data_162D0));
             DigitList_SetPlace(&it2, &t1c);
             if (c == 0 && a == 0) {
                 DigitList_SetPlace(&it1, &it2);
                 DigitList_MovePrevious(&it1);
-                DigitList_RemoveAt((int *)&t14, ((NumberText *)self)->obj144, (struct L5D0D0_Node **)((void *(*)(s32 *, s32 *))DigitList_CopyPlace)(&t10, &it1));
+                DigitList_RemoveAt((int *)&t14, &((NumberText *)self)->digits, (struct L5D0D0_Node **)((void *(*)(s32 *, s32 *))DigitList_CopyPlace)(&t10, &it1));
             }
             {
-                s32 len = fn_1_E5B94(((NumberText *)self)->obj144);
-                if ((u32)fn_1_E5B94(((NumberText *)self)->obj144) <= ((u8 *)self)[0x140]) {
+                s32 len = fn_1_E5B94(&((NumberText *)self)->digits);
+                if ((u32)fn_1_E5B94(&((NumberText *)self)->digits) <= ((u8 *)self)[0x140]) {
                     ((NumberText *)self)->unk11A = len;
-                    fn_1_E5514(&tC, ((NumberText *)self)->obj144);
+                    fn_1_E5514(&tC, &((NumberText *)self)->digits);
                     DigitList_SetPlace(&it1, &tC);
-                    for (i = 0; fn_1_E5524(&t8, ((NumberText *)self)->obj144), DigitList_AreDifferent(&it1, &t8); DigitList_MoveNext(&it1), i += 0x1C) {
+                    for (i = 0; fn_1_E5524(&t8, &((NumberText *)self)->digits), DigitList_AreDifferent(&it1, &t8); DigitList_MoveNext(&it1), i += 0x1C) {
                         NumberText_SetPiece(self, *(s32 *)((u8 *)&((NumberText *)self)->unkF8) + i, *(s32 *)DigitList_GetEntry(&it1));
                     }
                     NumberText_PlaceDigits(self);
@@ -1272,7 +1239,7 @@ extern "C" void *DigitList_MovePrevious(void *arg0) {
 
 #pragma dont_inline on
 /* Makes a new place of a list of digits equal to another one. */
-void DigitList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
+void DigitList_CopyPlace(s32 *arg0, s32 *arg1) { *(s32 *)&((DigitList *)arg0)->vtbl = *arg1; }
 #pragma dont_inline reset
 
 void *DigitList_CreateLink(void *, void *);
@@ -1299,10 +1266,10 @@ L5D0D0_Node *fn_1_E6480(void *arg0, L5D0D0_Node **arg1) { return *arg1; }
 /* Prepares a link of a list of digits with its digit. */
 void *DigitList_CreateLink(void *arg0, void *arg1) {
     DigitList_InitLink(arg0);
-    ((DigitList *)arg0)->unkC = arg1;
-    *(void **)arg0 = ((unsigned char *)lbl_1_data_16348);
-    ((DigitList *)arg0)->unk8 = arg0;
-    ((DigitList *)arg0)->unk4 = arg0;
+    ((PointerLink *)arg0)->value = arg1;
+    ((DigitList *)arg0)->vtbl = ((unsigned char *)lbl_1_data_16348);
+    *(void * *)&((PointerLink *)arg0)->next = arg0;
+    *(void * *)&((PointerLink *)arg0)->prev = arg0;
     return arg0;
 }
 
@@ -1343,26 +1310,26 @@ void NumberText_SetWithCommas(u8 *arg0, s32 n, s32 a) {
     if (n <= 999999999) {
         DigitList_Create(list);
         DigitList_ClearPlace(&it);
-        DigitList_Clear(((NumberText *)arg0)->obj144);
+        DigitList_Clear(&((NumberText *)arg0)->digits);
         NumberText_SplitDigits(arg0, list, n, 0, a);
         i = 0;
         k = (u32)fn_1_E5B94(list) % 3 - 1;
         fn_1_E5514(&b1, list);
         DigitList_SetPlace(&it, &b1);
         while ((fn_1_E5524(&e1, list), DigitList_AreDifferent(&it, &e1))) {
-            DigitList_AddLast(arg0 + 0x144, DigitList_GetEntry(&it));
+            DigitList_AddLast(arg0 + OFFSET_OF(NumberText, digits), DigitList_GetEntry(&it));
             if (k <= i && (u32)(fn_1_E5B94(list) - 1) > i && (i - k) % 3 == 0) {
                 if (n >= 0 || i != 0) {
-                    DigitList_AddLast(arg0 + 0x144, ((u8 *)&lbl_1_data_162D4));
+                    DigitList_AddLast(arg0 + OFFSET_OF(NumberText, digits), ((u8 *)&lbl_1_data_162D4));
                 }
             }
             i++;
             DigitList_MoveNext(&it);
         }
-        ((NumberText *)arg0)->unk11A = fn_1_E5B94(arg0 + 0x144);
-        fn_1_E5514(&b2, arg0 + 0x144);
+        ((NumberText *)arg0)->unk11A = fn_1_E5B94(arg0 + OFFSET_OF(NumberText, digits));
+        fn_1_E5514(&b2, arg0 + OFFSET_OF(NumberText, digits));
         DigitList_SetPlace(&it, &b2);
-        for (j = 0; (fn_1_E5524(&e2, arg0 + 0x144), DigitList_AreDifferent(&it, &e2)); j += 0x1C) {
+        for (j = 0; (fn_1_E5524(&e2, arg0 + OFFSET_OF(NumberText, digits)), DigitList_AreDifferent(&it, &e2)); j += 0x1C) {
             NumberText_SetPiece(arg0, *(s32 *)((u8 *)&((NumberText *)arg0)->unkF8) + j, *(s32 *)DigitList_GetEntry(&it));
             DigitList_MoveNext(&it);
         }
@@ -1381,8 +1348,8 @@ void DigitList_AddLast(void *arg0, void *arg1) {
     if (node != 0) {
         node = DigitList_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = ((DigitList *)arg0)->unk8;
-    *(void **)((char *)node + 8) = (u8 *)&((DigitList *)arg0)->unk4;
+    ((DigitList *)node)->unk4 = ((DigitList *)arg0)->unk8;
+    ((DigitList *)node)->unk8 = (u8 *)&((DigitList *)arg0)->unk4;
     *(void **)((char *)((DigitList *)arg0)->unk8 + 8) = node;
     ((DigitList *)arg0)->unk8 = node;
     *(unsigned int *)((u8 *)&((DigitList *)arg0)->unk14) += 1;
@@ -1406,26 +1373,26 @@ void NumberText_SetPageOf(u8 *arg0, void *a1, void *a2, s32 a3, s32 a4, s32 a5) 
     s32 i;
     DigitList_Create(list);
     DigitList_ClearPlace(&it);
-    DigitList_Clear(((NumberText *)arg0)->obj144);
+    DigitList_Clear(&((NumberText *)arg0)->digits);
     NumberText_SplitDigits(arg0, list, (u32)a1, a3, a5);
     fn_1_E5514(&b1, list);
     DigitList_SetPlace(&it, &b1);
     while ((fn_1_E5524(&e1, list), DigitList_AreDifferent(&it, &e1))) {
-        DigitList_AddLast(arg0 + 0x144, DigitList_GetEntry(&it));
+        DigitList_AddLast(arg0 + OFFSET_OF(NumberText, digits), DigitList_GetEntry(&it));
         DigitList_MoveNext(&it);
     }
-    DigitList_AddLast(arg0 + 0x144, ((u8 *)&lbl_1_data_162D8));
+    DigitList_AddLast(arg0 + OFFSET_OF(NumberText, digits), ((u8 *)&lbl_1_data_162D8));
     NumberText_SplitDigits(arg0, list, (u32)a2, a4, a5);
     fn_1_E5514(&b2, list);
     DigitList_SetPlace(&it, &b2);
     while ((fn_1_E5524(&e2, list), DigitList_AreDifferent(&it, &e2))) {
-        DigitList_AddLast(arg0 + 0x144, DigitList_GetEntry(&it));
+        DigitList_AddLast(arg0 + OFFSET_OF(NumberText, digits), DigitList_GetEntry(&it));
         DigitList_MoveNext(&it);
     }
-    ((NumberText *)arg0)->unk11A = fn_1_E5B94(arg0 + 0x144);
-    fn_1_E5514(&b3, arg0 + 0x144);
+    ((NumberText *)arg0)->unk11A = fn_1_E5B94(arg0 + OFFSET_OF(NumberText, digits));
+    fn_1_E5514(&b3, arg0 + OFFSET_OF(NumberText, digits));
     DigitList_SetPlace(&it, &b3);
-    for (i = 0; (fn_1_E5524(&e3, arg0 + 0x144), DigitList_AreDifferent(&it, &e3)); i += 0x1C) {
+    for (i = 0; (fn_1_E5524(&e3, arg0 + OFFSET_OF(NumberText, digits)), DigitList_AreDifferent(&it, &e3)); i += 0x1C) {
         NumberText_SetPiece(arg0, *(s32 *)((u8 *)&((NumberText *)arg0)->unkF8) + i, *(s32 *)DigitList_GetEntry(&it));
         DigitList_MoveNext(&it);
     }
@@ -1444,9 +1411,9 @@ void DigitList_AddFirst(void *arg0, void *arg1);
 #pragma dont_inline on
 /* Writes only a sign in place of a number, such as a dash. */
 void NumberText_SetSymbol(u8 *arg0, s32 arg1) {
-    DigitList_Clear(((NumberText *)arg0)->obj144);
-    DigitList_AddFirst(arg0 + 0x144, &arg1);
-    ((NumberText *)arg0)->unk11A = fn_1_E5B94(arg0 + 0x144);
+    DigitList_Clear(&((NumberText *)arg0)->digits);
+    DigitList_AddFirst(arg0 + OFFSET_OF(NumberText, digits), &arg1);
+    ((NumberText *)arg0)->unk11A = fn_1_E5B94(arg0 + OFFSET_OF(NumberText, digits));
     NumberText_SetPiece(arg0, *(s32 *)((u8 *)&((NumberText *)arg0)->unkF8), arg1);
     NumberText_PlaceDigits(arg0);
 }
@@ -1462,8 +1429,8 @@ void DigitList_AddFirst(void *arg0, void *arg1) {
     if (node != 0) {
         node = DigitList_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 8) = ((DigitList *)arg0)->unkC;
-    *(void **)((char *)node + 4) = (u8 *)&((DigitList *)arg0)->unk4;
+    ((DigitList *)node)->unk8 = ((DigitList *)arg0)->unkC;
+    ((DigitList *)node)->unk4 = (u8 *)&((DigitList *)arg0)->unk4;
     *(void **)((char *)((DigitList *)arg0)->unkC + 4) = node;
     ((DigitList *)arg0)->unkC = node;
     *(unsigned int *)((u8 *)&((DigitList *)arg0)->unk14) += 1;
@@ -1477,11 +1444,11 @@ void NumberText_AddSymbol(u8 *arg0, s32 arg1) {
     s32 end;
     s32 i;
     DigitList_ClearPlace(&it);
-    DigitList_AddLast(((NumberText *)arg0)->obj144, &arg1);
-    ((NumberText *)arg0)->unk11A = fn_1_E5B94(arg0 + 0x144);
-    fn_1_E5514(&begin, arg0 + 0x144);
+    DigitList_AddLast(&((NumberText *)arg0)->digits, &arg1);
+    ((NumberText *)arg0)->unk11A = fn_1_E5B94(arg0 + OFFSET_OF(NumberText, digits));
+    fn_1_E5514(&begin, arg0 + OFFSET_OF(NumberText, digits));
     DigitList_SetPlace(&it, &begin);
-    for (i = 0; (fn_1_E5524(&end, arg0 + 0x144), DigitList_AreDifferent(&it, &end)); i += 0x1C) {
+    for (i = 0; (fn_1_E5524(&end, arg0 + OFFSET_OF(NumberText, digits)), DigitList_AreDifferent(&it, &end)); i += 0x1C) {
         NumberText_SetPiece(arg0, *(s32 *)((u8 *)&((NumberText *)arg0)->unkF8) + i, *(s32 *)DigitList_GetEntry(&it));
         DigitList_MoveNext(&it);
     }
@@ -1491,7 +1458,7 @@ void NumberText_AddSymbol(u8 *arg0, s32 arg1) {
 /* Sets how close the digits of a number are. */
 void NumberText_SetSpacing(void *arg0, s32 arg1) {
     if (NumberText_GetStyle(arg0, NumberText_GetKind(arg0))) {
-        ((NumberText *)arg0)->unk142 = ((NumberText *)arg0)->unk15C + arg1;
+        ((NumberText *)arg0)->spacing = ((NumberText *)arg0)->unk15C + arg1;
         NumberText_PlaceDigits(arg0);
     }
 }

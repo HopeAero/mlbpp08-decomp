@@ -35,7 +35,8 @@
 
 /* Season Record Book Menu: 0x2F10 bytes. */
 typedef struct SeasonRecordBookMenu {
-    /* 0000 */ u8 pad0[0x2B9C];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B98];
     /* 2B9C */ u8 obj2B9C[0xC];
     /* 2BA8 */ s32 unk2BA8;
     /* 2BAC */ s32 unk2BAC;
@@ -277,7 +278,7 @@ void *SeasonRecordBookMenu_Create(void *arg0) {
     u8 *e;
     u8 *i;
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1487A8);
+    ((SeasonRecordBookMenu *)arg0)->vtable = ((u8 *)lbl_1_data_1487A8);
     p[0x2B98 / 4] = 0;
     p[0x2BA8 / 4] = 0;
     p[0x2BAC / 4] = 0;

@@ -1,5 +1,6 @@
 /* SeasonPictureLights, DRAW and SeasonPictureLogo. Code from 0x5ECD84 to 0x5ED1A8 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/season_picture_lights_data.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -221,13 +222,13 @@ extern "C" void *SeasonPictureLights_New(void *arg0) {
     void *p = Memory_New(0x150);
     if (p != 0) {
         Pane_Create(p);
-        *(void **)p = ((u32 *)lbl_1_data_1537E8);
-        __construct_array((u8 *)p + 0xDC, (void *)NodeHolder_InitNull, (void *)Memory_DestroyHolder, 4, 0xA);
-        __construct_array((u8 *)p + 0x104, (void *)PictureHolder_InitNull, (void *)PictureHolder_Destroy, 4, 0xA);
-        *(s32 *)((u8 *)p + 0x12C) = 0;
-        *(s32 *)((u8 *)p + 0x130) = 0;
-        *(f32 *)((u8 *)p + 0x140) = *(f32 *)((u8 *)p + 0x144) = *(f32 *)((u8 *)p + 0x148) = 0.0f;
-        *(f32 *)((u8 *)p + 0x14C) = 1.0f;
+        ((SeasonPictureLights *)p)->vtable = ((u32 *)lbl_1_data_1537E8);
+        __construct_array(((SeasonPictureLights *)p)->objDC, (void *)NodeHolder_InitNull, (void *)Memory_DestroyHolder, 4, 0xA);
+        __construct_array((u8 *)&((SeasonPictureLights *)p)->unk104, (void *)PictureHolder_InitNull, (void *)PictureHolder_Destroy, 4, 0xA);
+        *(s32 *)&((SeasonPictureLights *)p)->unk12C = 0;
+        ((SeasonPictureLights *)p)->unk130 = 0;
+        ((SeasonPictureLights *)p)->unk140 = ((SeasonPictureLights *)p)->unk144 = ((SeasonPictureLights *)p)->unk148 = 0.0f;
+        ((SeasonPictureLights *)p)->unk14C = 1.0f;
     }
     if (p != 0) {
         Screen_AttachNode(p, arg0);
@@ -266,11 +267,11 @@ extern "C" void Pane_UpdateMatrix(void *);
 extern "C" void SeasonPictureLights_SetPlace(void *p, s32 arg1) {
     u8 *arg0 = (u8 *)p;
     f32 v[4] __attribute__((aligned(16)));
-    *(s32 *)(arg0 + 0x130) = arg1;
+    ((SeasonPictureLights *)arg0)->unk130 = arg1;
     SeasonLayout_GetPicturePosition(v, FILE_season_picture_text, lbl_1_data_1537E0[arg1]);
     Pane_SetPos(arg0, v);
-    Pane_AddX(arg0, Scale5ECFE0(-SeasonLayout_MeasurePictureStripWidth(Picture_GetData(*(void **)(arg0 + 0x104))), 0.5f));
-    Pane_AddY(arg0, 14.0f + Scale5ECFE0(-SeasonLayout_MeasureFirstPictureHeight(Picture_GetData(*(void **)(arg0 + 0x104))), 0.5f));
+    Pane_AddX(arg0, Scale5ECFE0(-SeasonLayout_MeasurePictureStripWidth(Picture_GetData(((SeasonPictureLights *)arg0)->unk104)), 0.5f));
+    Pane_AddY(arg0, 14.0f + Scale5ECFE0(-SeasonLayout_MeasureFirstPictureHeight(Picture_GetData(((SeasonPictureLights *)arg0)->unk104)), 0.5f));
 }
 #pragma fp_contract reset
 

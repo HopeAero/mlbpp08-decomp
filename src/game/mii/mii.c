@@ -1,5 +1,6 @@
 /* Mii and MiiHeadModel. Code from 0xDBAA4 to 0xDD218 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "game/mii/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -15,7 +16,11 @@
 
 /* Mii: 0x2C60 bytes. */
 typedef struct Mii {
-    /* 0000 */ u8 pad0[0x38];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x31];
+    /* 0035 */ u8 unk35;
+    /* 0036 */ u8 unk36;
+    /* 0037 */ u8 pad37[0x1];
     /* 0038 */ s32 unk38;
     /* 003C */ void *unk3C;
     /* 0040 */ void *unk40;
@@ -207,7 +212,7 @@ s32 Mii_TakeFromConsole(u8 *arg0, void *arg1, u16 arg2) {
     if (RFLIsAvailableOfficialData(arg1) == 0) {
         return 0;
     }
-    p = arg0 + arg2 * 0x114;
+    p = (u8 *)&((Mii *)arg0)->vtable + arg2 * 0x114;
     *(s32 *)(p + 0xE8) = 0;
     *(s32 *)(p + 0xEC) = 0;
     *(u16 *)(p + 0xF0) = (u16)(u32)arg1;
@@ -246,7 +251,7 @@ s32 Mii_LoadFromRemote(u8 *arg0, s32 arg1) {
         break;
     }
     r = PadManager_GetRemote((s32)Engine_GetPad(), arg1);
-    *(s32 *)((u8 *)self + arg1 * 4 + 0x2B78) = 2;
+    *(s32 *)((u8 *)&((Mii *)self)->unk2B78 + arg1 * 4) = 2;
     r = Remote_GetDeviceKind((void *)r);
     if ((u32)(r - 1) > 2) {
         return 0;
@@ -254,10 +259,10 @@ s32 Mii_LoadFromRemote(u8 *arg0, s32 arg1) {
     switch (RFLLoadControllerAsync(arg1)) {
     case 6:
     case 0xB:
-        *(s32 *)((u8 *)self + arg1 * 4 + 0x2B78) = 0;
+        *(s32 *)((u8 *)&((Mii *)self)->unk2B78 + arg1 * 4) = 0;
         break;
     case 1:
-        *(s32 *)((u8 *)self + arg1 * 4 + 0x2B78) = 5;
+        *(s32 *)((u8 *)&((Mii *)self)->unk2B78 + arg1 * 4) = 5;
         break;
     }
     return 1;
@@ -298,7 +303,7 @@ s32 Mii_TakeFromRemote(void *arg0, void *arg1, u16 arg2, u16 arg3) {
 
 /* Asks for one of the Miis that the library brings to be made in a place. */
 s32 Mii_TakeDefault(u8 *arg0, u16 arg1, s32 arg2) {
-    u8 *p = arg0 + arg2 * 0x114;
+    u8 *p = (u8 *)&((Mii *)arg0)->vtable + arg2 * 0x114;
     *(s32 *)(p + 0xE8) = 6;
     *(s32 *)(p + 0xEC) = 0;
     *(u16 *)(p + 0xF0) = arg1;
@@ -310,10 +315,10 @@ s32 Mii_TakeDefault(u8 *arg0, u16 arg1, s32 arg2) {
 u16 Mii_MakeRandomFirstKind(u8 *arg0) {
     ((Mii *)arg0)->unk2C1E = 0;
     RFLInitMiddleDB(((Mii *)arg0)->obj2BD0, 3, *(s32 *)((u8 *)&((Mii *)arg0)->unk4C), 0x28);
-    RFLSetMiddleDBRandomMask(arg0 + 0x2BD0, 2, 3, 0);
-    RFLUpdateMiddleDBAsync(arg0 + 0x2BD0);
+    RFLSetMiddleDBRandomMask((u8 *)&((Mii *)arg0)->vtable + OFFSET_OF(Mii, obj2BD0), 2, 3, 0);
+    RFLUpdateMiddleDBAsync(arg0 + OFFSET_OF(Mii, obj2BD0));
     if (RFLWaitAsync() == 0) {
-        ((Mii *)arg0)->unk2C1E = RFLGetMiddleDBStoredSize(arg0 + 0x2BD0);
+        ((Mii *)arg0)->unk2C1E = RFLGetMiddleDBStoredSize(arg0 + OFFSET_OF(Mii, obj2BD0));
     }
     return ((Mii *)arg0)->unk2C1E;
 }
@@ -324,7 +329,7 @@ u16 fn_1_DBF0C(u8 *arg0) {
 
 /* Asks for a made-up Mii of the first list to be made in a place. */
 s32 Mii_TakeRandomFirstKind(u8 *arg0, u16 arg1, s32 arg2) {
-    u8 *p = arg0 + arg2 * 0x114;
+    u8 *p = (u8 *)&((Mii *)arg0)->vtable + arg2 * 0x114;
     *(s32 *)(p + 0xE8) = 7;
     *(void **)(p + 0xEC) = ((Mii *)arg0)->obj2BD0;
     *(u16 *)(p + 0xF0) = arg1;
@@ -336,10 +341,10 @@ s32 Mii_TakeRandomFirstKind(u8 *arg0, u16 arg1, s32 arg2) {
 u16 Mii_MakeRandomSecondKind(u8 *arg0) {
     ((Mii *)arg0)->unk2C20 = 0;
     RFLInitMiddleDB(((Mii *)arg0)->obj2BE8, 3, *(s32 *)((u8 *)&((Mii *)arg0)->unk50), 0x28);
-    RFLSetMiddleDBRandomMask(arg0 + 0x2BE8, 2, 3, 1);
-    RFLUpdateMiddleDBAsync(arg0 + 0x2BE8);
+    RFLSetMiddleDBRandomMask((u8 *)&((Mii *)arg0)->vtable + OFFSET_OF(Mii, obj2BE8), 2, 3, 1);
+    RFLUpdateMiddleDBAsync(arg0 + OFFSET_OF(Mii, obj2BE8));
     if (RFLWaitAsync() == 0) {
-        ((Mii *)arg0)->unk2C20 = RFLGetMiddleDBStoredSize(arg0 + 0x2BE8);
+        ((Mii *)arg0)->unk2C20 = RFLGetMiddleDBStoredSize(arg0 + OFFSET_OF(Mii, obj2BE8));
     }
     return ((Mii *)arg0)->unk2C20;
 }
@@ -350,7 +355,7 @@ u16 fn_1_DBFBC(u8 *arg0) {
 
 /* Asks for a made-up Mii of the second list to be made in a place. */
 s32 Mii_TakeRandomSecondKind(u8 *arg0, u16 arg1, s32 arg2) {
-    u8 *p = arg0 + arg2 * 0x114;
+    u8 *p = (u8 *)&((Mii *)arg0)->vtable + arg2 * 0x114;
     *(s32 *)(p + 0xE8) = 7;
     *(void **)(p + 0xEC) = ((Mii *)arg0)->obj2BE8;
     *(u16 *)(p + 0xF0) = arg1;
@@ -362,10 +367,10 @@ s32 Mii_TakeRandomSecondKind(u8 *arg0, u16 arg1, s32 arg2) {
 u16 Mii_MakeRandomThirdKind(u8 *arg0) {
     ((Mii *)arg0)->unk2C22 = 0;
     RFLInitMiddleDB(((Mii *)arg0)->obj2C00, 3, *(s32 *)((u8 *)&((Mii *)arg0)->unk54), 0x14);
-    RFLSetMiddleDBRandomMask(arg0 + 0x2C00, 2, 3, 2);
-    RFLUpdateMiddleDBAsync(arg0 + 0x2C00);
+    RFLSetMiddleDBRandomMask((u8 *)&((Mii *)arg0)->vtable + OFFSET_OF(Mii, obj2C00), 2, 3, 2);
+    RFLUpdateMiddleDBAsync(arg0 + OFFSET_OF(Mii, obj2C00));
     if (RFLWaitAsync() == 0) {
-        ((Mii *)arg0)->unk2C22 = RFLGetMiddleDBStoredSize(arg0 + 0x2C00);
+        ((Mii *)arg0)->unk2C22 = RFLGetMiddleDBStoredSize(arg0 + OFFSET_OF(Mii, obj2C00));
     }
     return ((Mii *)arg0)->unk2C22;
 }
@@ -376,7 +381,7 @@ u16 fn_1_DC06C(u8 *arg0) {
 
 /* Asks for a made-up Mii of the third list to be made in a place. */
 s32 Mii_TakeRandomThirdKind(u8 *arg0, u16 arg1, s32 arg2) {
-    u8 *p = arg0 + arg2 * 0x114;
+    u8 *p = (u8 *)&((Mii *)arg0)->vtable + arg2 * 0x114;
     *(s32 *)(p + 0xE8) = 7;
     *(void **)(p + 0xEC) = ((Mii *)arg0)->obj2C00;
     *(u16 *)(p + 0xF0) = arg1;
@@ -386,7 +391,7 @@ s32 Mii_TakeRandomThirdKind(u8 *arg0, u16 arg1, s32 arg2) {
 
 /* Gives one of the 40 places of the store of Miis. */
 void* Mii_GetSlot(char* arg0, int arg1) {
-    return arg0 + arg1 * 0x114 + 0x58;
+    return ((Mii *)arg0)->obj58 + arg1 * 0x114;
 }
 
 extern void GXFlush(void);
@@ -464,9 +469,9 @@ void Mii_RestoreDrawing(void *arg0) {
 void *Mii_InitManager(void *arg0) {
     u8 *p = (u8 *)arg0;
     UpdateTask_Create(p);
-    *(void **)p = (u8 *)lbl_1_data_15C90;
-    p[0x35] = 0;
-    p[0x36] = 0;
+    ((Mii *)p)->vtable = (u8 *)lbl_1_data_15C90;
+    ((Mii *)p)->unk35 = 0;
+    ((Mii *)p)->unk36 = 0;
     ((Mii *)p)->unk38 = 0;
     *(s32 *)((u8 *)&((Mii *)p)->unk3C) = 0;
     *(s32 *)((u8 *)&((Mii *)p)->unk40) = 0;
@@ -695,9 +700,9 @@ void Mii_StartLoadResources(u8 *arg0) {
     s32 i;
     ((Mii *)arg0)->unk38 = 0xD39;
     FileLoader_Request(Engine_GetFiles(), ((Mii *)arg0)->unk38);
-    *(s32 *)(arg0 + ((Mii *)arg0)->unk2C38 * 4 + 0x2C2C) += 1;
+    *(s32 *)((u8 *)&((Mii *)arg0)->unk2C2C + ((Mii *)arg0)->unk2C38 * 4) += 1;
     for (i = ((Mii *)arg0)->unk2C38 + 1; i < 3; i += 1) {
-        *(s32 *)(arg0 + i * 4 + 0x2C2C) = 0;
+        *(s32 *)((u8 *)&((Mii *)arg0)->vtable + i * 4 + OFFSET_OF(Mii, unk2C2C)) = 0;
     }
 }
 
@@ -705,9 +710,9 @@ void Mii_StartLoadResources(u8 *arg0) {
 void Mii_WaitResources(u8 *arg0) {
     s32 i;
     if (FileLoader_IsLoaded(Engine_GetFiles(), ((Mii *)arg0)->unk38)) {
-        *(s32 *)(arg0 + ((Mii *)arg0)->unk2C38 * 4 + 0x2C2C) += 1;
+        *(s32 *)((u8 *)&((Mii *)arg0)->unk2C2C + ((Mii *)arg0)->unk2C38 * 4) += 1;
         for (i = ((Mii *)arg0)->unk2C38 + 1; i < 3; i += 1) {
-            *(s32 *)(arg0 + i * 4 + 0x2C2C) = 0;
+            *(s32 *)((u8 *)&((Mii *)arg0)->vtable + i * 4 + OFFSET_OF(Mii, unk2C2C)) = 0;
         }
     }
 }
@@ -738,7 +743,7 @@ void Mii_StartLibrary(u8 *arg0) {
     }
     ((Mii *)arg0)->unk3C = Heap_Alloc(gMem2Heap, RFLGetWorkSize(0), 0x20);
     if (RFLInitRes(((Mii *)arg0)->unk3C, a, b, 0)) {
-        arg0[0x36] = 1;
+        ((Mii *)arg0)->unk36 = 1;
     }
     ((Mii *)arg0)->unk40 = Heap_Alloc(gMem2Heap, RFLGetMiddleDBBufferSize(0x64), 0x20);
     ((Mii *)arg0)->unk44 = Heap_Alloc(gMem2Heap, RFLGetMiddleDBBufferSize(0x64), 0x20);
@@ -746,9 +751,9 @@ void Mii_StartLibrary(u8 *arg0) {
     ((Mii *)arg0)->unk4C = Heap_Alloc(gMem2Heap, RFLGetMiddleDBBufferSize(0x28), 0x20);
     ((Mii *)arg0)->unk50 = Heap_Alloc(gMem2Heap, RFLGetMiddleDBBufferSize(0x28), 0x20);
     ((Mii *)arg0)->unk54 = Heap_Alloc(gMem2Heap, RFLGetMiddleDBBufferSize(0x14), 0x20);
-    *(s32 *)(arg0 + ((Mii *)arg0)->unk2C38 * 4 + 0x2C2C) += 1;
+    *(s32 *)((u8 *)&((Mii *)arg0)->unk2C2C + ((Mii *)arg0)->unk2C38 * 4) += 1;
     for (i = ((Mii *)arg0)->unk2C38 + 1; i < 3; i += 1) {
-        *(s32 *)(arg0 + i * 4 + 0x2C2C) = 0;
+        *(s32 *)((u8 *)&((Mii *)arg0)->vtable + i * 4 + OFFSET_OF(Mii, unk2C2C)) = 0;
     }
 }
 
@@ -809,7 +814,7 @@ void Mii_UpdateReady(DCF50Obj *self) {
     }
     found = 0;
     for (j = 0; j < 40; j++) {
-        if (((DCF50Slot *)self)[j].s == 1) {
+        if (((DCF50Slot *)&((Mii *)self)->vtable)[j].s == 1) {
             found = 1;
         }
     }
@@ -825,11 +830,16 @@ void Mii_UpdateReady(DCF50Obj *self) {
 
 void fn_1_DD130(void) {}
 
+typedef struct MiiHeadModel {
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xEC];
+    /* 00F0 */ s32 unkF0;
+} MiiHeadModel;
 /* Prepares the drawing of a Mii's head. */
 void *MiiHeadModel_Create(void *arg0) {
     Node3D_Init(arg0);
-    M2C_FIELD(arg0, void **, 0) = (u8 *)lbl_1_data_15CB0;
-    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
+    ((MiiHeadModel *)arg0)->vtable = (u8 *)lbl_1_data_15CB0;
+    ((MiiHeadModel *)arg0)->unkF0 = 0;
     return arg0;
 }
 
@@ -846,7 +856,7 @@ void* MiiHeadModel_Destroy(void* arg0, int arg1) {
 /* Hangs a Mii's head from a part of the scene. */
 int MiiHeadModel_Attach(void *arg0, s32 arg1, s32 arg2) {
     Screen_AttachNode(arg0, (void *)arg1);
-    M2C_FIELD(arg0, s32 *, 0xF0) = arg2;
+    ((MiiHeadModel *)arg0)->unkF0 = arg2;
     return 1;
 }
 #pragma scheduling off

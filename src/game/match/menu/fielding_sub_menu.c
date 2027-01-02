@@ -729,13 +729,13 @@ extern "C" struct ClipRect lbl_1_bss_E9B0;
 #define LIST24E318 ((VList24E318 *)(self + 0x2E5C))
 typedef struct FieldingSubMenu {
     /* 0000 */ u8 pad0[0x2B34];
-    /* 2B34 */ void *unk2B34;
+    /* 2B34 */ void *lineupColumn;
     /* 2B38 */ u8 pad2B38[0x308];
     /* 2E40 */ u8 obj2E40[0x38];
-    /* 2E78 */ u8 obj2E78[0x78];
+    /* 2E78 */ u8 listCursor[0x78];
     /* 2EF0 */ u8 obj2EF0[0xE0];
     /* 2FD0 */ u8 obj2FD0[0xE0];
-    /* 30B0 */ u8 obj30B0[0xE0];
+    /* 30B0 */ u8 playerRow[0xE0];
     /* 3190 */ void *unk3190;
     /* 3194 */ void *unk3194;
     /* 3198 */ s32 unk3198;
@@ -745,8 +745,8 @@ typedef struct FieldingSubMenu {
     /* 31A8 */ s32 unk31A8;
     /* 31AC */ u8 pad31AC[0xC];
     /* 31B8 */ s32 unk31B8;
-    /* 31BC */ u8 obj31BC[0x6A4];
-    /* 3860 */ u8 obj3860[0x4];
+    /* 31BC */ u8 lineupPick[0x6A4];
+    /* 3860 */ u8 picture[0x4];
 } FieldingSubMenu;
 /* Builds the starting lineup board, scrollable bench panel, 39 bench rows, and cursor frames for fielding subs. */
 extern "C" void FieldingSubMenu_BuildParts(u8 *self) {
@@ -782,24 +782,24 @@ extern "C" void FieldingSubMenu_BuildParts(u8 *self) {
     Pane_SetRect(((FieldingSubMenu *)self)->obj2FD0, &lbl_1_bss_E9A0);
     Pane_SetRectTransformed(((FieldingSubMenu *)self)->obj2FD0, 1);
     Pane_SetClipping(((FieldingSubMenu *)self)->obj2FD0, 1);
-    Screen_AttachNode(((FieldingSubMenu *)self)->obj30B0, ((FieldingSubMenu *)self)->obj2FD0);
-    Pane_SetRoot(((FieldingSubMenu *)self)->obj30B0, 0);
+    Screen_AttachNode(((FieldingSubMenu *)self)->playerRow, ((FieldingSubMenu *)self)->obj2FD0);
+    Pane_SetRoot(((FieldingSubMenu *)self)->playerRow, 0);
     V24E318 d;
     Math_ClearVec4(d);
     Layout_LoadPoint(d, FILE_env_time_defense, 0x40000054);
     {
         /* nested */
         void *p = LineupColumn_New(((void *(*)(void *, s32))Screen_GetLayer)(self, 0xA), self, ((s32 (*)(void))Match_IsDhUsed)(), 0);
-        ((FieldingSubMenu *)self)->unk2B34 = p;
+        ((FieldingSubMenu *)self)->lineupColumn = p;
         Pane_SetRoot(p, 0);
     }
-    Pane_SetPosXY(((FieldingSubMenu *)self)->unk2B34, d[0], d[1]);
-    ((VShow24E318 *)LineupColumn_GetSecondPicture(((FieldingSubMenu *)self)->unk2B34))->vf10(0);
+    Pane_SetPosXY(((FieldingSubMenu *)self)->lineupColumn, d[0], d[1]);
+    ((VShow24E318 *)LineupColumn_GetSecondPicture(((FieldingSubMenu *)self)->lineupColumn))->vf10(0);
     V24E318 e;
     Math_ClearVec4(e);
     Layout_LoadPoint(e, FILE_env_time_defense, 0x4000005C);
     for (i = 0; i < 0x27; i++) {
-        void *p = PlayerRow_New(((FieldingSubMenu *)self)->obj30B0, self, 0, 1);
+        void *p = PlayerRow_New(((FieldingSubMenu *)self)->playerRow, self, 0, 1);
         Pane_SetRoot(p, 0);
         Pane_SetPosXY(p, e[0], 1.0f + (e[1] + (f32)(i * PlayerPlate_GetHeight())));
         ((VAdd24E318 *)(((FieldingSubMenu *)self)->obj2E40))->vf10(p);
@@ -879,19 +879,19 @@ extern "C" void FieldingSubMenu_BuildTopButtons(u8 *self) {
             ((O24E754 *)(self + 0x3260 + i * 0x100))->vf10(0);
         }
     }
-    Screen_AttachNode(((FieldingSubMenu *)self)->obj3860, ((void *(*)(void *, s32))Screen_GetLayer)(self, 0xC));
-    Pane_SetRoot(((FieldingSubMenu *)self)->obj3860, 0);
-    Picture_SetData(((FieldingSubMenu *)self)->obj3860, ((void *(*)(s32))PauseLineup_GetButtonPicture)(10));
-    Pane_SetPosXY(((FieldingSubMenu *)self)->obj3860, v[5][0], v[5][1]);
+    Screen_AttachNode(((FieldingSubMenu *)self)->picture, ((void *(*)(void *, s32))Screen_GetLayer)(self, 0xC));
+    Pane_SetRoot(((FieldingSubMenu *)self)->picture, 0);
+    Picture_SetData(((FieldingSubMenu *)self)->picture, ((void *(*)(s32))PauseLineup_GetButtonPicture)(10));
+    Pane_SetPosXY(((FieldingSubMenu *)self)->picture, v[5][0], v[5][1]);
     if (Match_GetChangeState()[0xA5] != 0 || Match_GetChangeState()[0xA6] != 0) {
         ((void (*)(void *, s32))DefenseSubMenu_SetResetEnabled)(self, 1);
     } else {
         ((void (*)(void *, s32))DefenseSubMenu_SetResetEnabled)(self, 0);
     }
-    ListCursor_InitLine(((FieldingSubMenu *)self)->obj2E78, 6, 1, 0);
+    ListCursor_InitLine(((FieldingSubMenu *)self)->listCursor, 6, 1, 0);
     if (!((*(u32 *)((void *(*)(void))Match_GetRules)() >> 6) & 1)) {
-        ((void (*)(void *, s32))fn_1_82174)(((FieldingSubMenu *)self)->obj2E78, 0);
-        ((void (*)(void *, s32))ListCursor_DisableEntry)(((FieldingSubMenu *)self)->obj2E78, 4);
+        ((void (*)(void *, s32))fn_1_82174)(((FieldingSubMenu *)self)->listCursor, 0);
+        ((void (*)(void *, s32))ListCursor_DisableEntry)(((FieldingSubMenu *)self)->listCursor, 4);
     }
 }
 extern "C" void LineupColumn_GetPlate();
@@ -997,7 +997,7 @@ extern "C" void FieldingSubMenu_ResetChanges(Unk248778 *arg0) {
     MatchSub_UndoBullpenAndSubs();
     if (((FieldingSubMenu *)arg0)->unk3198 > 0) {
         ((FieldingSubMenu *)arg0)->unk3198 = 0;
-        Pane_SetY(((FieldingSubMenu *)arg0)->obj30B0, 0.0f);
+        Pane_SetY(((FieldingSubMenu *)arg0)->playerRow, 0.0f);
     }
     DefenseSubMenu_SetResetEnabled((Unk24DEB0 *)arg0, 0);
     arg0->unkEC();
@@ -1031,12 +1031,12 @@ extern "C" void FieldingSubMenu_DrawCursor(u8 *self) {
         o = OBJS->v14(0);
         ((O24ED48 *)o)->v10(1);
         ((void (*)(void *, f32, f32))CursorFrame_SetSize)(o, 62.0f, 45.0f);
-        SET(GETPOS(self + 0x3260 + (ListCursor_GetIndex(((FieldingSubMenu *)self)->obj2E78) << 8)));
+        SET(GETPOS(self + 0x3260 + (ListCursor_GetIndex(((FieldingSubMenu *)self)->listCursor) << 8)));
         MOVE(o);
     } else if (((FieldingSubMenu *)self)->unk31A0 == 1) {
         switch (((FieldingSubMenu *)self)->unk31A4) {
         case 0:
-            if (LineupPick_IsActive(((FieldingSubMenu *)self)->obj31BC) != 0 && LineupPick_GetColumn(self + 0x31BC) == 2) {
+            if (LineupPick_IsActive(((FieldingSubMenu *)self)->lineupPick) != 0 && LineupPick_GetColumn(self + 0x31BC) == 2) {
                 SET(GETPOS(PlayerRow_GetPlate(ALT->v14(LineupPick_GetIndex(self + 0x31BC)))));
                 SHOW(1);
                 KIND(1, 4);
@@ -1049,7 +1049,7 @@ extern "C" void FieldingSubMenu_DrawCursor(u8 *self) {
             MOVE(AT(2));
             break;
         case 1:
-            if (LineupPick_IsActive(((FieldingSubMenu *)self)->obj31BC) != 0 && LineupPick_GetColumn(self + 0x31BC) == 1) {
+            if (LineupPick_IsActive(((FieldingSubMenu *)self)->lineupPick) != 0 && LineupPick_GetColumn(self + 0x31BC) == 1) {
                 SET(GETPOS(LIST(LineupColumn_GetPositionBadge, LineupPick_GetIndex(self + 0x31BC))));
                 SHOW(3);
                 KIND(3, 2);
@@ -1061,7 +1061,7 @@ extern "C" void FieldingSubMenu_DrawCursor(u8 *self) {
             MOVE(AT(4));
             break;
         case 2:
-            if (LineupPick_IsActive(((FieldingSubMenu *)self)->obj31BC) != 0 && LineupPick_GetColumn(self + 0x31BC) == 0) {
+            if (LineupPick_IsActive(((FieldingSubMenu *)self)->lineupPick) != 0 && LineupPick_GetColumn(self + 0x31BC) == 0) {
                 SET(GETPOS(LIST(LineupColumn_GetPlate, LineupPick_GetIndex(self + 0x31BC))));
                 SHOW(1);
                 KIND(1, 4);
@@ -1082,33 +1082,33 @@ extern "C" void FieldingSubMenu_DrawCursor(u8 *self) {
 extern "C" void ListCursor_SetIndex(void *, s32);
 /* Moves the cursor up within the starters, positions, or scrollable bench list on the fielding sub screen. */
 extern "C" void FieldingSubMenu_MoveUp(Unk24E0DC *arg0) {
-    s32 old = arg0->unk31A8;
-    if (arg0->unk31A4 == 2) {
-        if (arg0->vf134() && arg0->unk31A8 == 1) {
+    s32 old = ((FieldingSubMenu *)arg0)->unk31A8;
+    if (((FieldingSubMenu *)arg0)->unk31A4 == 2) {
+        if (arg0->vf134() && ((FieldingSubMenu *)arg0)->unk31A8 == 1) {
             arg0->vf14C();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             return;
         }
-        if (arg0->unk31A8 > 0) {
-            arg0->unk31A8 = arg0->unk31A8 - 1;
-        } else if (LineupPick_IsActive(((FieldingSubMenu *)arg0)->obj31BC)) {
-            arg0->unk31A8 = 9;
+        if (((FieldingSubMenu *)arg0)->unk31A8 > 0) {
+            ((FieldingSubMenu *)arg0)->unk31A8 = ((FieldingSubMenu *)arg0)->unk31A8 - 1;
+        } else if (LineupPick_IsActive(((FieldingSubMenu *)arg0)->lineupPick)) {
+            ((FieldingSubMenu *)arg0)->unk31A8 = 9;
             arg0->unk13C();
         } else {
-            arg0->unk31A0 = 0;
+            ((FieldingSubMenu *)arg0)->unk31A0 = 0;
             ListCursor_SetIndex(&arg0->unk2E78, 1);
         }
     } else {
         if (old > 0) {
-            arg0->unk31A8 = old - 1;
-        } else if (LineupPick_IsActive(((FieldingSubMenu *)arg0)->obj31BC)) {
-            arg0->unk31A8 = 8;
+            ((FieldingSubMenu *)arg0)->unk31A8 = old - 1;
+        } else if (LineupPick_IsActive(((FieldingSubMenu *)arg0)->lineupPick)) {
+            ((FieldingSubMenu *)arg0)->unk31A8 = 8;
         } else {
-            arg0->unk31A0 = 0;
+            ((FieldingSubMenu *)arg0)->unk31A0 = 0;
             ListCursor_SetIndex(&arg0->unk2E78, 0);
         }
     }
-    if (old != arg0->unk31A8 || arg0->unk31A0 == 0) {
+    if (old != ((FieldingSubMenu *)arg0)->unk31A8 || ((FieldingSubMenu *)arg0)->unk31A0 == 0) {
         arg0->unkF0();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
@@ -1117,36 +1117,36 @@ extern "C" void FieldingSubMenu_MoveUp(Unk24E0DC *arg0) {
 #pragma opt_common_subs off
 /* Moves the cursor down within the starters, positions, or scrollable bench list on the fielding sub screen. */
 extern "C" void FieldingSubMenu_MoveDown(Unk24E0DC *arg0) {
-    s32 old = arg0->unk31A8;
-    if (arg0->unk31A4 == 2) {
-        if (arg0->vf138() && arg0->unk31A8 == 8) {
+    s32 old = ((FieldingSubMenu *)arg0)->unk31A8;
+    if (((FieldingSubMenu *)arg0)->unk31A4 == 2) {
+        if (arg0->vf138() && ((FieldingSubMenu *)arg0)->unk31A8 == 8) {
             arg0->vf150();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             return;
         }
-        if (arg0->unk31A8 + ((FieldingSubMenu *)arg0)->unk3198 < arg0->unk31B8 - 1) {
-            arg0->unk31A8 = arg0->unk31A8 + 1;
-        } else if (LineupPick_IsActive(((FieldingSubMenu *)arg0)->obj31BC) && LineupPick_GetColumn(((FieldingSubMenu *)arg0)->obj31BC) == 2) {
-            arg0->unk31A8 = 0;
+        if (((FieldingSubMenu *)arg0)->unk31A8 + ((FieldingSubMenu *)arg0)->unk3198 < ((FieldingSubMenu *)arg0)->unk31B8 - 1) {
+            ((FieldingSubMenu *)arg0)->unk31A8 = ((FieldingSubMenu *)arg0)->unk31A8 + 1;
+        } else if (LineupPick_IsActive(((FieldingSubMenu *)arg0)->lineupPick) && LineupPick_GetColumn(((FieldingSubMenu *)arg0)->lineupPick) == 2) {
+            ((FieldingSubMenu *)arg0)->unk31A8 = 0;
             arg0->unk13C();
-        } else if (LineupPick_IsActive(((FieldingSubMenu *)arg0)->obj31BC)) {
-            arg0->unk31A8 = 0;
+        } else if (LineupPick_IsActive(((FieldingSubMenu *)arg0)->lineupPick)) {
+            ((FieldingSubMenu *)arg0)->unk31A8 = 0;
             arg0->unk13C();
         } else {
-            arg0->unk31A0 = 0;
+            ((FieldingSubMenu *)arg0)->unk31A0 = 0;
             ListCursor_SetIndex(&arg0->unk2E78, 1);
         }
     } else {
         if (old < 8) {
-            arg0->unk31A8 = old + 1;
-        } else if (LineupPick_IsActive(((FieldingSubMenu *)arg0)->obj31BC)) {
-            arg0->unk31A8 = 0;
+            ((FieldingSubMenu *)arg0)->unk31A8 = old + 1;
+        } else if (LineupPick_IsActive(((FieldingSubMenu *)arg0)->lineupPick)) {
+            ((FieldingSubMenu *)arg0)->unk31A8 = 0;
         } else {
-            arg0->unk31A0 = 0;
+            ((FieldingSubMenu *)arg0)->unk31A0 = 0;
             ListCursor_SetIndex(&arg0->unk2E78, 0);
         }
     }
-    if (old != arg0->unk31A8 || arg0->unk31A0 == 0) {
+    if (old != ((FieldingSubMenu *)arg0)->unk31A8 || ((FieldingSubMenu *)arg0)->unk31A0 == 0) {
         arg0->unkF0();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
@@ -1156,7 +1156,7 @@ extern "C" void FieldingSubMenu_MoveDown(Unk24E0DC *arg0) {
 extern "C" void FieldingSubMenu_MoveRight(Unk24E0DC *arg0) {
     u8 *p = (u8 *)arg0;
     s32 old = ((FieldingSubMenu *)p)->unk31A4;
-    if (LineupPick_IsActive(((FieldingSubMenu *)p)->obj31BC) == 0) {
+    if (LineupPick_IsActive(((FieldingSubMenu *)p)->lineupPick) == 0) {
         if ((s32)((u32)((FieldingSubMenu *)p)->unk31A4) != 1 || ((FieldingSubMenu *)p)->unk31B8 != 0) {
             ((FieldingSubMenu *)p)->unk31A4 = (*(s32 *)(p + 0x31A4) + 1) % 3;
             if (((FieldingSubMenu *)p)->unk31A4 == 2) {
@@ -1178,7 +1178,7 @@ extern "C" void FieldingSubMenu_MoveRight(Unk24E0DC *arg0) {
 extern "C" void FieldingSubMenu_MoveLeft(Unk24E0DC *arg0) {
     u8 *p = (u8 *)arg0;
     s32 old = ((FieldingSubMenu *)p)->unk31A4;
-    if (LineupPick_IsActive(((FieldingSubMenu *)p)->obj31BC) == 0) {
+    if (LineupPick_IsActive(((FieldingSubMenu *)p)->lineupPick) == 0) {
         if (((FieldingSubMenu *)p)->unk31A4 != 0 || ((FieldingSubMenu *)p)->unk31B8 != 0) {
             ((FieldingSubMenu *)p)->unk31A4 -= 1;
             if (((FieldingSubMenu *)p)->unk31A4 < 0) {
@@ -1306,7 +1306,7 @@ public:
 /* Picks up a fielder or bench player, or completes a defensive substitution or position swap. */
 extern "C" void FieldingSubMenu_PressAccept(u8 *obj) {
     void *team = Match_GetFieldingTeam();
-    if (LineupPick_IsActive(((FieldingSubMenu *)obj)->obj31BC)) {
+    if (LineupPick_IsActive(((FieldingSubMenu *)obj)->lineupPick)) {
         if (((C24F7B0 *)obj)->v100()) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             ((C24F7B0 *)obj)->vEC();
@@ -1359,12 +1359,12 @@ extern "C" u8 Match_GetRowPlayerIndex(void *, u8);
 #pragma opt_common_subs off
 /* Drops the currently picked player or returns cursor focus to the top tabs. */
 extern "C" void FieldingSubMenu_PressCancel(Unk24E0DC *arg0) {
-    if (LineupPick_IsActive(((FieldingSubMenu *)arg0)->obj31BC)) {
+    if (LineupPick_IsActive(((FieldingSubMenu *)arg0)->lineupPick)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        LineupPick_Clear(((FieldingSubMenu *)arg0)->obj31BC);
+        LineupPick_Clear(((FieldingSubMenu *)arg0)->lineupPick);
     } else {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        arg0->unk31A0 = 0;
+        ((FieldingSubMenu *)arg0)->unk31A0 = 0;
         ListCursor_SetIndex(&arg0->unk2E78, 0);
     }
     arg0->unkF0();
@@ -1376,9 +1376,9 @@ extern "C" s32 Match_FindRowOfPlayer(void *, u8);
 /* Executes either a defensive position swap or a starter-bench substitution if allowed by match rules. */
 extern "C" s32 FieldingSubMenu_TrySwap(Unk24E0DC *arg0) {
     void *p = Match_GetFieldingTeam();
-    if (LineupPick_GetColumn(((FieldingSubMenu *)arg0)->obj31BC) == 1) {
-        u8 a = arg0->unk31A8;
-        u8 b = LineupPick_GetIndex(((FieldingSubMenu *)arg0)->obj31BC);
+    if (LineupPick_GetColumn(((FieldingSubMenu *)arg0)->lineupPick) == 1) {
+        u8 a = ((FieldingSubMenu *)arg0)->unk31A8;
+        u8 b = LineupPick_GetIndex(((FieldingSubMenu *)arg0)->lineupPick);
         if (arg0->vf10C(a, b)) {
             MatchSub_SwapFieldingPositions(a, b);
             return 1;
@@ -1389,10 +1389,10 @@ extern "C" s32 FieldingSubMenu_TrySwap(Unk24E0DC *arg0) {
         if (arg0->vf110(c, d)) {
             s32 x = 0;
             s32 y = 0;
-            if (arg0->unk31A4 == 0) {
+            if (((FieldingSubMenu *)arg0)->unk31A4 == 0) {
                 x = c;
                 y = d;
-            } else if (arg0->unk31A4 == 2) {
+            } else if (((FieldingSubMenu *)arg0)->unk31A4 == 2) {
                 x = d;
                 y = c;
             }
@@ -1442,11 +1442,11 @@ extern "C" BOOL FieldingSubMenu_CanSubPlayer(void *arg0, u8 arg1, u8 arg2) {
 extern "C" s32 FieldingSubMenu_GetFocusedPlayer(Unk24E0DC *arg0) {
     void *p = Match_GetFieldingTeam();
     s32 ret = -1;
-    if (arg0->unk31A0 == 1) {
-        if ((u32)arg0->unk31A4 <= 1) {
-            ret = Match_GetRowPlayerIndex(p, arg0->unk31A8);
-        } else if (arg0->unk31A4 == 2) {
-            ret = Match_GetRowPlayerIndex(p, MatchSub_GetBenchRow(arg0->unk31A8 + ((FieldingSubMenu *)arg0)->unk3198));
+    if (((FieldingSubMenu *)arg0)->unk31A0 == 1) {
+        if ((u32)((FieldingSubMenu *)arg0)->unk31A4 <= 1) {
+            ret = Match_GetRowPlayerIndex(p, ((FieldingSubMenu *)arg0)->unk31A8);
+        } else if (((FieldingSubMenu *)arg0)->unk31A4 == 2) {
+            ret = Match_GetRowPlayerIndex(p, MatchSub_GetBenchRow(((FieldingSubMenu *)arg0)->unk31A8 + ((FieldingSubMenu *)arg0)->unk3198));
         }
     }
     return ret;
@@ -1456,10 +1456,10 @@ extern "C" s32 FieldingSubMenu_GetFocusedPlayer(Unk24E0DC *arg0) {
 extern "C" s32 FieldingSubMenu_GetPickedPlayer(Unk24E0DC *arg0) {
     void *p = Match_GetFieldingTeam();
     s32 ret = -1;
-    if (LineupPick_GetColumn(((FieldingSubMenu *)arg0)->obj31BC) == 0 || LineupPick_GetColumn(((FieldingSubMenu *)arg0)->obj31BC) == 1) {
-        ret = Match_GetRowPlayerIndex(p, LineupPick_GetIndex(((FieldingSubMenu *)arg0)->obj31BC));
-    } else if (LineupPick_GetColumn(((FieldingSubMenu *)arg0)->obj31BC) == 2) {
-        ret = Match_GetRowPlayerIndex(p, MatchSub_GetBenchRow(LineupPick_GetIndex(((FieldingSubMenu *)arg0)->obj31BC)));
+    if (LineupPick_GetColumn(((FieldingSubMenu *)arg0)->lineupPick) == 0 || LineupPick_GetColumn(((FieldingSubMenu *)arg0)->lineupPick) == 1) {
+        ret = Match_GetRowPlayerIndex(p, LineupPick_GetIndex(((FieldingSubMenu *)arg0)->lineupPick));
+    } else if (LineupPick_GetColumn(((FieldingSubMenu *)arg0)->lineupPick) == 2) {
+        ret = Match_GetRowPlayerIndex(p, MatchSub_GetBenchRow(LineupPick_GetIndex(((FieldingSubMenu *)arg0)->lineupPick)));
     }
     return ret;
 }

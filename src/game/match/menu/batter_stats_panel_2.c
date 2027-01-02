@@ -15,6 +15,8 @@
 #include "game/match/at_bat/broken_bat.h"
 #include "game/match/hud/edge_marks.h"
 #include "game/roster/player_card.h"
+#include "game/match/match_state.h"
+#include "game/roster/player.h"
 
 extern void Text_SetLineSpacing(void *);
 extern void *Scene_CreateManager(void);
@@ -172,14 +174,15 @@ extern "C" void *HelpBox_New(void *arg0, void *arg1, void *arg2) {
 }
 
 typedef struct HelpBox {
-    /* 0000 */ u8 pad0[0x158];
+    /* 000 */ void *unk0;
+    u8 pad4[0x154];
     /* 0158 */ void *unk158;
 } HelpBox;
 /* Initializes a framed help-text box base object. */
 extern "C" void *HelpBox_Create(void *arg0) {
     Panel_Create(arg0, 6);
-    *(void **)arg0 = ((u8 *)lbl_1_data_65440);
-    *(s32 *)((u8 *)&((HelpBox *)arg0)->unk158) = 0;
+    ((HelpBox *)arg0)->unk0 = ((u8 *)lbl_1_data_65440);
+    *(s32 *)&((HelpBox *)arg0)->unk158 = 0;
     return arg0;
 }
 
@@ -189,7 +192,7 @@ struct Hdr25ED { char pad0[0x158]; Cls25ED *o158; };
 extern "C" void *HelpBox_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         VObj25EC40 *obj = ((VObj25EC40 *)((HelpBox *)arg0)->unk158);
-        *(void **)arg0 = ((u8 *)lbl_1_data_65440);
+        ((HelpBox *)arg0)->unk0 = ((u8 *)lbl_1_data_65440);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -267,12 +270,12 @@ extern const u8 lbl_1_rodata_20AB0[];
 extern const u8 lbl_1_rodata_20B98[];
 /* Computes the effective strength score of one of the current pitcher's pitch slots. */
 s32 Pitch_GetSlotStrength(s32 pos) {
-    u8 *p = *(u8 **)(gMatch + 0x20000 - 0x6060);
+    u8 *p = ((MatchState *)gMatch)->fielder[0].who;
     u32 v;
 
     v = (u8)((s32 (*)(void *, u8))Player_GetPitchType)(p, pos);
     if (v == 0x1c) {
-        v = p[0xbe];
+        v = ((Player *)p)->ownPitchType;
     }
     switch (v) {
     case 0:
@@ -281,8 +284,8 @@ s32 Pitch_GetSlotStrength(s32 pos) {
     case 1:
     case 26:
     case 27:
-        v = lbl_1_rodata_20B98[p[0x90] < 0x82 ? 0 : (p[0x90] - 0x82) / 4 + 1];
-        if ((s8)((s32 (*)(void *))Traits_HasGyroball)(p + 0x7c) != 0) {
+        v = lbl_1_rodata_20B98[((Player *)p)->pitchSpeed < 0x82 ? 0 : (((Player *)p)->pitchSpeed - 0x82) / 4 + 1];
+        if ((s8)((s32 (*)(void *))Traits_HasGyroball)((u8 *)((Player *)p)->traits) != 0) {
             v += 12;
         } else {
             v += (s8)((s32 (*)(void *))Traits_GetFastballLife)(p + 0x7c) * 10;
@@ -290,7 +293,7 @@ s32 Pitch_GetSlotStrength(s32 pos) {
         break;
     default:
         v = lbl_1_rodata_20AB0[(u8)((s32 (*)(void *, u8))Player_GetPitchLevel)(p, pos) + v * 8];
-        v += (s8)((s32 (*)(void *))Traits_GetBreakingSpin)(p + 0x7c) * 10;
+        v += (s8)((s32 (*)(void *))Traits_GetBreakingSpin)((u8 *)((Player *)p)->traits) * 10;
         break;
     }
     if ((s32)v < 0) {

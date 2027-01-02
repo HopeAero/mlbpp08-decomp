@@ -11,6 +11,7 @@
 #include "game/profile/profile_match.h"
 #include "game/sound/commentary_queue.h"
 #include "game/ui/window_box.h"
+#include "game/model/menu_batter_model_data.h"
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
     for (i = 0; i < 235; i++) {
@@ -737,7 +738,7 @@ void *MenuBatterAnim_Create(void *arg0) {
     s32 neg = -1;
     Anim_CreateMover(arg0);
     ((MenuBatterAnim *)arg0)->unk0 = ((s32 *)lbl_1_data_1AAAC);
-    M2C_FIELD(arg0, s32 *, 0xC) = zero;
+    *(s32 *)&((MenuBatterAnim *)arg0)->unkC = zero;
     ((MenuBatterAnim *)arg0)->unk10 = zero;
     ((MenuBatterAnim *)arg0)->unk14 = zero;
     ((MenuBatterAnim *)arg0)->unk18 = zero;
@@ -824,7 +825,7 @@ void MenuBatterAnim_Update(Unk11AA64 *arg0) {
 /* Tells which character of the menu shows the batting form. */
 void MenuBatterAnim_SetModel(void *arg0, void *arg1) {
     ((MenuBatterAnim *)arg0)->unkC = arg1;
-    Anim_SetMoverControl(arg0, (s32)((u8 *)arg1 + 0x250));
+    Anim_SetMoverControl(arg0, (s32)((u8 *)&((MenuBatterModel *)arg1)->model.model.anim));
 }
 
 #pragma scheduling 750
@@ -913,7 +914,7 @@ u8 MenuBatterAnim_IsLoaded(u8 *arg0) {
 #pragma scheduling on
 /* Tells whether the batting form asked for now is loaded. */
 s32 MenuBatterAnim_IsFormReady(u8 *__restrict arg0) {
-    if (arg0[0x2C] != 0 && MotionFiles_IsBattingFormReady(MotionFiles_Get(), ((MenuBatterAnim *)arg0)->unk14) != 0) {
+    if (((MenuBatterAnim *)arg0)->unk2C != 0 && MotionFiles_IsBattingFormReady(MotionFiles_Get(), ((MenuBatterAnim *)arg0)->unk14) != 0) {
         return 1;
     }
     return 0;
@@ -1151,8 +1152,8 @@ extern "C" void MenuBatterAnim_LoopSettleGesture(u8 *arg0) {
     s32 i;
     Anim_Advance(((MenuBatterAnim *)arg0)->unk4, 1, 0, 2, 1.0f);
     if (((MenuBatterAnim *)arg0)->unk24 <= 0) {
-        s32 a = BattingForm_GetMotion(*(void **)((u8 *)&((MenuBatterAnim *)arg0)->unk10), 2);
-        Anim_StartMotion(((MenuBatterAnim *)arg0)->unk4, BattingForm_GetFile(*(void **)((u8 *)&((MenuBatterAnim *)arg0)->unk10)), a, 0, 2);
+        s32 a = BattingForm_GetMotion(((void *)((MenuBatterAnim *)arg0)->unk10), 2);
+        Anim_StartMotion(((MenuBatterAnim *)arg0)->unk4, BattingForm_GetFile(((void *)((MenuBatterAnim *)arg0)->unk10)), a, 0, 2);
         *(s32 *)(arg0 + ((MenuBatterAnim *)arg0)->unk40 * 4 + 0x34) = 5;
         for (i = ((MenuBatterAnim *)arg0)->unk40 + 1; i < 3; i += 1) {
             *(s32 *)(arg0 + i * 4 + 0x34) = 0;

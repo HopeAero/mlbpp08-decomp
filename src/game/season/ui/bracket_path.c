@@ -1,5 +1,10 @@
 /* BracketPath and SeasonAwardEntry. Code from 0x631758 to 0x631BC4 of ovl_main. */
 #include "common.h"
+#include "game/season/l62_ad5_c_data.h"
+#include "game/season/set_level_data.h"
+#include "game/season/find_slot_data.h"
+#include "game/season/l612_a14_data.h"
+#include "game/roster/player_stats.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/picture.h"
@@ -124,9 +129,9 @@ extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
-    *(void **)p = lbl_1_data_155190;
-    *(s32 *)((u8 *)p + 0xDC) = 0;
-    *(s32 *)((u8 *)p + 0xE0) = 0;
+    ((L612A14 *)p)->vtable = lbl_1_data_155190;
+    ((L612A14 *)p)->unkDC = 0;
+    ((L612A14 *)p)->unkE0 = 0;
     return p;
 }
 static inline u8 fn_1_slot14(void) { return 0x14; }
@@ -186,7 +191,7 @@ static inline u32 get60FB_rec2C(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return (((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x2C / 4] >> 4) & 0x7F;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saveChances;
 }
 
 static inline u32 get60FB_rec28(s32 arg0) {
@@ -194,7 +199,7 @@ static inline u32 get60FB_rec28(s32 arg0) {
     if (diff < 0) {
         diff = 0;
     }
-    return ((u32 *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))[0x28 / 4] >> 25;
+    return ((PlayerPastStats *)(gPlayerPostseasonStats + gPlayerPostseasonStatsSize * diff))->month.saves;
 }
 
 #pragma dont_inline on
@@ -345,14 +350,14 @@ void BracketLine_SetLastStretch(void *, s32);
 static inline s32 FindSlot_612178(u8 *self, s32 chara) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (BracketLine_IsTeam(*(void **)(self + i * 4 + 0x38), chara) != 0) {
+        if (BracketLine_IsTeam(((FindSlot *)self)->unk38[i], chara) != 0) {
             return i;
         }
     }
     return 0;
 }
 static inline void SetLevel_612178(u8 *self, s32 chara, s32 level) {
-    BracketLine_SetLastStretch(*(void **)(self + FindSlot_612178(self, chara) * 4 + 0x38), level);
+    BracketLine_SetLastStretch(((SetLevel *)self)->unk38[FindSlot_612178(self, chara)], level);
 }
 #pragma cplusplus on
 static inline void CallVf20_612178(void *obj, s32 v) {
@@ -1321,7 +1326,7 @@ static inline s32 L627820_Part(void *arg0)
 static inline L62AD5C_Rec *L62AD5C_GetRec(void *base, s32 row, s32 slot) {
     u8 *p = (u8 *)base + row * 0x100;
     p += slot * 0x10;
-    return (L62AD5C_Rec *)(p + 0x27D0);
+    return (L62AD5C_Rec *)((L62AD5C *)p)->obj27D0;
 }
 
 #pragma function_align 4
@@ -1487,14 +1492,16 @@ void BracketPath_SetPicture(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
 #pragma cplusplus on
 class VObj6319C8 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 typedef struct BracketPath {
-    /* 0000 */ u8 pad0[0x10];
+    /* 0000 */ f32 unk0[4];
     /* 0010 */ void *unk10;
     /* 0014 */ u8 pad14[0x5C];
     /* 0070 */ u8 obj70[0x18];
     /* 0088 */ s32 unk88;
+    /* 008C */ u8 pad8C[0x4];
+    /* 0090 */ u8 unk90;
 } BracketPath;
 extern "C" void BracketPath_Start(u8 *arg0) {
-    arg0[0x90] = 1;
+    ((BracketPath *)arg0)->unk90 = 1;
     ((BracketPath *)arg0)->unk88 = 0;
     Pane_SetPos(((BracketPath *)arg0)->unk10, ((BracketPath *)arg0)->obj70);
     (((VObj6319C8 *)((BracketPath *)arg0)->unk10))->v10(1);

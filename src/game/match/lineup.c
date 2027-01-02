@@ -7,6 +7,7 @@
 #include "engine/gfx/random.h"
 #include "game/roster/player_card.h"
 #include "engine/gfx/file_loader.h"
+#include "game/match/game_state.h"
 
 #pragma cplusplus on
 typedef void (Base302304::*BaseFn302304)();
@@ -772,7 +773,7 @@ static inline void Fill06B0(E06B0 *e, u8 *team) {
     s32 i;
     s32 v;
     for (i = 0; i < 7; i++) {
-        e[i].p = *(u8 **)(team + team[Random_GetBelow(9) * 6 + 8] * 0x2c + 0x104);
+        e[i].p = (u8 *)((MatchTeam *)team)->players[((MatchTeam *)team)->rows[Random_GetBelow(9)].player].player;
         e[i].x4 = (u8)Random_GetBelow(0xc);
         v = Random_GetBelow(8);
         if (v != 0) {
@@ -798,12 +799,12 @@ void MatchCrew_Generate(s32 arg0_) {
     u8 *a;
     u8 *b;
     S3106B0 *self = (S3106B0 *)arg0;
-    if (*(u16 *)(gGameState + 4) == 0) {
-        a = gMatch + 0x6d8;
-        b = gMatch + 0xf74;
+    if (((GameState *)gGameState)->firstTeamHome == 0) {
+        a = (u8 *)&((MatchState *)gMatch)->teamData[0];
+        b = (u8 *)&((MatchState *)gMatch)->teamData[1];
     } else {
-        a = gMatch + 0xf74;
-        b = gMatch + 0x6d8;
+        a = (u8 *)&((MatchState *)gMatch)->teamData[1];
+        b = (u8 *)&((MatchState *)gMatch)->teamData[0];
     }
     self->x724 = MatchCrew_RollPerson(self, (u8 *)self + 4, a);
     self->x728 = MatchCrew_RollPerson(self, (u8 *)self + 0xe8, a);
@@ -822,53 +823,53 @@ void MatchCrew_Generate(s32 arg0_) {
 /* Gives the first-base coach of the team at bat. */
 u8 *MatchCrew_GetFirstCoach(u8 *arg0) {
     if (((MatchState *)gMatch)->bottom != 0) {
-        return arg0 + 0x1CC;
+        return ((MatchCrew *)arg0)->obj1CC;
     }
-    return arg0 + 4;
+    return ((MatchCrew *)arg0)->obj4;
 }
 
 /* Gives the third-base coach of the team at bat. */
 u8 *MatchCrew_GetThirdCoach(u8 *arg0) {
     if (((MatchState *)gMatch)->bottom != 0) {
-        return arg0 + 0x2B0;
+        return ((MatchCrew *)arg0)->obj2B0;
     }
-    return arg0 + 0xE8;
+    return ((MatchCrew *)arg0)->objE8;
 }
 
 /* Gives the first-base coach of a given team. */
 u8 *MatchCrew_GetTeamFirstCoach(u8 *arg0, int arg1) {
     if (arg1 != 0) {
-        return arg0 + 0x1CC;
+        return ((MatchCrew *)arg0)->obj1CC;
     }
-    return arg0 + 0x4;
+    return ((MatchCrew *)arg0)->obj4;
 }
 
 /* Gives the third-base coach of a given team. */
 u8 *MatchCrew_GetTeamThirdCoach(u8 *arg0, int arg1) {
     if (arg1 != 0) {
-        return arg0 + 0x2B0;
+        return ((MatchCrew *)arg0)->obj2B0;
     }
-    return arg0 + 0xE8;
+    return ((MatchCrew *)arg0)->objE8;
 }
 
 /* Gives the home plate umpire. */
 u8 *MatchCrew_GetHomeUmpire(u8 *arg0) {
-    return arg0 + 0x394;
+    return ((MatchCrew *)arg0)->obj394;
 }
 
 /* Gives the first-base umpire. */
 u8 *MatchCrew_GetFirstUmpire(u8 *arg0) {
-    return arg0 + 0x478;
+    return ((MatchCrew *)arg0)->obj478;
 }
 
 /* Gives the second-base umpire. */
 u8 *MatchCrew_GetSecondUmpire(u8 *arg0) {
-    return arg0 + 0x55C;
+    return ((MatchCrew *)arg0)->obj55C;
 }
 
 /* Gives the third-base umpire. */
 u8 *MatchCrew_GetThirdUmpire(u8 *arg0) {
-    return arg0 + 0x640;
+    return ((MatchCrew *)arg0)->obj640;
 }
 
 /* Gives the player a team's first-base coach was copied from. */
@@ -897,17 +898,17 @@ void *MatchCrew_RollPerson(void *arg0, u8 *dst, u8 *src)
 
     if (src != 0) {
         u8 *q = src + Random_GetBelow(9) * 6;
-        p = *(u8 **)(src + q[8] * 0x2C + 0x104);
+        p = (u8 *)((MatchTeam *)src)->players[q[8]].player;
     }
     memset(dst, 0, 0xE4);
     if (p != 0) {
-        u32 a = p[0x51];
+        u32 a = ((Player *)p)->origin;
         if (a > 9) {
             a = 9;
         }
         dst[0x51] = a;
-        dst[0x54] = p[0x54];
-        dst[0x60] = p[0x60];
+        dst[0x54] = ((Player *)p)->recordTeam;
+        dst[0x60] = ((Player *)p)->unk60;
     }
     *(u16 *)(dst + 0x52) = 0;
     v = (u8)Random_GetBelow(0xC);
@@ -989,7 +990,7 @@ static inline void Fill310BC0(E310BC0 *e, u8 *team) {
     s32 i;
     s32 v;
     for (i = 0; i < 7; i++) {
-        e[i].p = *(u8 **)(team + team[Random_GetBelow(9) * 6 + 8] * 0x2c + 0x104);
+        e[i].p = (u8 *)((MatchTeam *)team)->players[((MatchTeam *)team)->rows[Random_GetBelow(9)].player].player;
         e[i].x4 = (u8)Random_GetBelow(0xc);
         v = Random_GetBelow(8);
         if (v != 0) {
@@ -1026,7 +1027,7 @@ void Lineup_MakeGroups(u8 *out, u8 *list, u8 *base, s32 n)
 
     start = i = 0;
     for (e = list; i < n; e += 6, i++) {
-        s = base + e[1] * 0x2c;
+        s = (u8 *)&((MatchPlayer *)base)[e[1]];
         p = *(u8 **)(s + 0xc);
         if (e[4] == 0 || p[0x51] == 0) {
             break;
@@ -1036,8 +1037,8 @@ void Lineup_MakeGroups(u8 *out, u8 *list, u8 *base, s32 n)
     out[0xd] = i;
 
     start = i;
-    for (e = list + i * 6; i < n; e += 6, i++) {
-        s = base + e[1] * 0x2c;
+    for (e = (u8 *)&((LineupRow *)list)[i]; i < n; e += 6, i++) {
+        s = (u8 *)&((MatchPlayer *)base)[e[1]];
         p = *(u8 **)(s + 0xc);
         if (e[3] == 0 || p[0x62] == 1 || ((*(u32 *)(s + 0x24) >> 4) & 1) || p[0x51] == 0) {
             break;
@@ -1047,8 +1048,8 @@ void Lineup_MakeGroups(u8 *out, u8 *list, u8 *base, s32 n)
     out[0xe] = i - start;
 
     start = i;
-    for (e = list + i * 6; i < n; e += 6, i++) {
-        slot = base + e[1] * 0x2c;
+    for (e = (u8 *)&((LineupRow *)list)[i]; i < n; e += 6, i++) {
+        slot = (u8 *)&((MatchPlayer *)base)[e[1]];
         p = *(u8 **)(slot + 0xc);
         if (e[3] == 0 || p[0x62] != 1 || ((*(u32 *)(slot + 0x24) >> 4) & 1) || p[0x51] == 0) {
             break;
@@ -1057,8 +1058,8 @@ void Lineup_MakeGroups(u8 *out, u8 *list, u8 *base, s32 n)
     out[0x10] = i - start;
     out[4] = start;
 
-    for (e = list + i * 6; i < n; e += 6, i++) {
-        s = base + e[1] * 0x2c;
+    for (e = (u8 *)&((LineupRow *)list)[i]; i < n; e += 6, i++) {
+        s = (u8 *)&((MatchPlayer *)base)[e[1]];
         p = *(u8 **)(s + 0xc);
         if (e[3] == 0 || !((*(u32 *)(s + 0x24) >> 4) & 1) || p[0x51] == 0) {
             break;
@@ -1066,8 +1067,8 @@ void Lineup_MakeGroups(u8 *out, u8 *list, u8 *base, s32 n)
     }
 
     start = i;
-    for (e = list + i * 6; i < n; e += 6, i++) {
-        p = *(u8 **)(base + e[1] * 0x2c + 0xc);
+    for (e = (u8 *)&((LineupRow *)list)[i]; i < n; e += 6, i++) {
+        p = (u8 *)((MatchPlayer *)base)[e[1]].player;
         if (p[0x62] == 1 || p[0x51] == 0) {
             break;
         }
@@ -1076,8 +1077,8 @@ void Lineup_MakeGroups(u8 *out, u8 *list, u8 *base, s32 n)
     out[0xf] = i - start;
 
     start = i;
-    for (e = list + i * 6; i < n; e += 6, i++) {
-        p = *(u8 **)(base + e[1] * 0x2c + 0xc);
+    for (e = (u8 *)&((LineupRow *)list)[i]; i < n; e += 6, i++) {
+        p = (u8 *)((MatchPlayer *)base)[e[1]].player;
         if (p[0x62] != 1 || p[0x51] == 0) {
             break;
         }
@@ -1215,7 +1216,7 @@ void Lineup_SetTeam(s32 i, u8 *a_, u8 *b_, s32 c) {
     Lbl11FD0Ent *e = &lbl_1_bss_11FD0[i];
     e->unk0 = a;
     e->unk4 = b;
-    e->p = (u8 *)(gGameState + i * 0x17 + 0x103);
+    e->p = (u8 *)((s8 *)&((GameState *)gGameState)->lineupGroups[i]);
     Lineup_MakeGroups(e->p, a, b, c);
 }
 
@@ -1225,7 +1226,7 @@ void Lineup_SetUnsortedTeam(s32 i, u32 a, u32 b, s32 c) {
     Lbl11FD0Ent *e = &lbl_1_bss_11FD0[i];
     e->unk0 = a;
     e->unk4 = b;
-    e->p = (u8 *)(gGameState + i * 0x17 + 0x103);
+    e->p = (u8 *)((s8 *)&((GameState *)gGameState)->lineupGroups[i]);
     Lineup_FindGroups(e->p, a, b, c);
 }
 

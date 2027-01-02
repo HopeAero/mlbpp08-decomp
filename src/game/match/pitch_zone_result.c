@@ -23,17 +23,18 @@
 #include "game/ui/number_text.h"
 #include "game/ui/batter_grade_row.h"
 #include "engine/2d/picture_group.h"
+#include "game/match/match_team.h"
 
 /* Pitch Zone Result: 0x3C60 bytes. */
 typedef struct PitchZoneResult {
-    /* 0000 */ u8 pad0[0x2B3C];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x2B38];
     /* 2B3C */ u8 unk2B3C;
     /* 2B3D */ u8 pad2B3D[0x703];
-    /* 3240 */ u8 obj3240[0x100];
+    /* 3240 */ u8 picture[0x100];
     /* 3340 */ void *surfBuilder;
-    /* 3344 */ u8 obj3344[0x1C];
-    /* 3360 */ u8 obj3360[0x4];
-    /* 3364 */ u8 pad3364[0x8FC];
+    /* 3344 */ u8 numberPaneList[0x1C];
+    /* 3360 */ u8 slot[8][0x120]; /* Slot7678 */
 } PitchZoneResult;
 
 #pragma cplusplus on
@@ -85,11 +86,11 @@ void *PitchZoneResult_New(void *arg0) {
 
 void *PitchZoneResult_Create(void *arg0) {
     PitchResult_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_3FE08);
-    Picture_Create(((PitchZoneResult *)arg0)->obj3240);
-    NumberPaneList_Create(((PitchZoneResult *)arg0)->obj3344);
-    __construct_array(((PitchZoneResult *)arg0)->obj3360, PitchTypeCounter_Create, PitchTypeCounter_Destroy, 0x120, 8);
-    *(s32 *)((u8 *)&((PitchZoneResult *)arg0)->surfBuilder) = 0;
+    ((PitchZoneResult *)arg0)->unk0 = ((u8 *)lbl_1_data_3FE08);
+    Picture_Create(((PitchZoneResult *)arg0)->picture);
+    NumberPaneList_Create(((PitchZoneResult *)arg0)->numberPaneList);
+    __construct_array(((PitchZoneResult *)arg0)->slot[0], PitchTypeCounter_Create, PitchTypeCounter_Destroy, 0x120, 8);
+    *(s32 *)&((PitchZoneResult *)arg0)->surfBuilder = 0;
     Scene_GetManager();
     if (Scene_GetPrevious() == 0x22) {
         ((PitchZoneResult *)arg0)->unk2B3C = 1;
@@ -98,16 +99,17 @@ void *PitchZoneResult_Create(void *arg0) {
 }
 
 typedef struct PitchTypeCounter {
-    /* 0000 */ u8 pad0[0x10];
+    /* 000 */ s32 unk0;
+    u8 pad4[0xC];
     /* 0010 */ u8 obj10[0xE0];
     /* 00F0 */ void *unkF0;
     /* 00F4 */ void *unkF4;
     /* 00F8 */ void *unkF8;
     /* 00FC */ void *unkFC;
     /* 0100 */ void *unk100;
-    /* 0104 */ void *unk104;
+    /* 0104 */ void *picture1;
     /* 0108 */ void *unk108;
-    /* 010C */ void *unk10C;
+    /* 010C */ void *picture2;
     /* 0110 */ void *unk110;
     /* 0114 */ u8 obj114[0x4];
 } PitchTypeCounter;
@@ -116,15 +118,15 @@ void *PitchTypeCounter_Create(void *arg0) {
     char *p;
     Pane_Create(((PitchTypeCounter *)arg0)->obj10);
     PitchTypeLabel_Init((u8 *)&((PitchTypeCounter *)arg0)->unkFC);
-    p = (char *)arg0 + 0x104;
-    end = (char *)arg0 + 0x114;
+    p = (char *)&((PitchTypeCounter *)arg0)->picture1;
+    end = (char *)((PitchTypeCounter *)arg0)->obj114;
     do {
         PitchTypeLabel_Init(p);
         p += 8;
     } while (p < end);
-    *(s32 *)((u8 *)&((PitchTypeCounter *)arg0)->unkF0) = 0;
-    *(s32 *)((u8 *)&((PitchTypeCounter *)arg0)->unkF4) = 0;
-    *(s32 *)((u8 *)&((PitchTypeCounter *)arg0)->unkF8) = 0;
+    *(s32 *)&((PitchTypeCounter *)arg0)->unkF0 = 0;
+    *(s32 *)&((PitchTypeCounter *)arg0)->unkF4 = 0;
+    *(s32 *)&((PitchTypeCounter *)arg0)->unkF8 = 0;
     return arg0;
 }
 
@@ -145,9 +147,9 @@ void *PitchTypeCounter_Destroy(void *arg0, s32 arg1) {
 
 void *PitchZoneResult_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        __destroy_arr(((PitchZoneResult *)arg0)->obj3360, PitchTypeCounter_Destroy, 0x120, 8);
-        NumberPaneList_Destroy(((PitchZoneResult *)arg0)->obj3344, -1);
-        Picture_Destroy(((PitchZoneResult *)arg0)->obj3240, -1);
+        __destroy_arr(((PitchZoneResult *)arg0)->slot[0], PitchTypeCounter_Destroy, 0x120, 8);
+        NumberPaneList_Destroy(((PitchZoneResult *)arg0)->numberPaneList, -1);
+        Picture_Destroy(((PitchZoneResult *)arg0)->picture, -1);
         PitchResult_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -170,7 +172,7 @@ void PitchZoneResult_Release(PitchZoneResult *self) {
         }
         self->surfBuilder = 0;
     }
-    p = (char *)self + 0x3360;
+    p = (char *)self->slot[0];
     for (i = 0; i < 8; i++) {
         PitchTypeCounter_Release(p);
         p += 0x120;
@@ -223,9 +225,9 @@ extern "C" void PitchZoneResult_BuildParts(u8 *self) {
     SurfBuilder_AddGroup(((PitchZoneResult *)self)->surfBuilder, FILE_env_result_haikyu, 0x400023A0);
     SurfBuilder_AddFromFile(((PitchZoneResult *)self)->surfBuilder, FILE_env_result_haikyu, 0x400023DC);
     SurfBuilder_AddGroup(((PitchZoneResult *)self)->surfBuilder, FILE_env_result_haikyu, *(s32 *)((u8 *)lbl_1_data_3FDF8));
-    Screen_AttachNode(((PitchZoneResult *)self)->obj3240, PitchResult_GetPartsPane(self));
-    Pane_SetRoot(((PitchZoneResult *)self)->obj3240, 0);
-    Picture_SetData(((PitchZoneResult *)self)->obj3240, SurfBuilder_Build(((PitchZoneResult *)self)->surfBuilder, 1));
+    Screen_AttachNode(((PitchZoneResult *)self)->picture, PitchResult_GetPartsPane(self));
+    Pane_SetRoot(((PitchZoneResult *)self)->picture, 0);
+    Picture_SetData(((PitchZoneResult *)self)->picture, SurfBuilder_Build(((PitchZoneResult *)self)->surfBuilder, 1));
     Vec1A6BBC v;
     Math_ClearVec4(&v);
     Layout_LoadPoint(&v, FILE_env_result_haikyu, 0x4000018C);
@@ -240,7 +242,7 @@ extern "C" void PitchZoneResult_BuildParts(u8 *self) {
             Pane_SetPosXY(p, x, y);
             Pane_SetRoot(p, 0);
             NumberText_SetValue(p, j * 10 + i, 1, 0);
-            ((V1A6BBC *)(((PitchZoneResult *)self)->obj3344))->vf10(p);
+            ((V1A6BBC *)(((PitchZoneResult *)self)->numberPaneList))->vf10(p);
         }
     }
     PitchZoneResult_BuildCounters(self);
@@ -361,8 +363,8 @@ extern "C" void PitchZoneResult_ShowPitcher(u8 *self, s32 idx) {
         }
     }
     r = ((u8 *(*)(s32, s32, s32, s32, u8, u8))Match_GetPitchTypeStats)(((V1A *)self)->m53(), side, PitchResult_GetChosenResult(self), 0, 0, 0);
-    o = 0xf8 + h + side * 0x2c;
-    x = o != 0 ? *(void **)(o + 0xc) : (void *)0;
+    o = (u8 *)&((MatchTeam *)h)->players[side];
+    x = o != 0 ? ((MatchPlayer *)o)->player : (void *)0;
     s2_1A71B4(tot, r[0], r[1]);
     s2_1A71B4(tot + 2, r[2], r[3]);
     s2_1A71B4(tot + 4, r[4], r[5]);
@@ -422,7 +424,7 @@ extern "C" void PitchZoneResult_ShowPitcher(u8 *self, s32 idx) {
 
 #pragma dont_inline on
 void *PitchZoneResult_GetZoneNumber(void *arg0, u8 *arg1, u8 arg2) {
-    return ((struct ObjVt14P *)(((PitchZoneResult *)arg0)->obj3344))->vf14(arg1 + arg2 * 5);
+    return ((struct ObjVt14P *)(((PitchZoneResult *)arg0)->numberPaneList))->vf14(arg1 + arg2 * 5);
 }
 #pragma dont_inline reset
 
@@ -472,7 +474,7 @@ extern "C" void PitchZoneResult_BuildCounters(void *self_) {
     Vec7678 pos;
     Math_ClearVec4(&pos);
     for (i = 0; i < 8; i++) {
-        s = &self->slot[i];
+        s = (Slot7678 *)((PitchZoneResult *)self)->slot[i];
         t = &tbl[i];
         void *sub;
         void *p;
@@ -584,7 +586,7 @@ extern "C" void PitchTypeCounter_ShowCount(void *arg0, s32 arg1) {
     (((VObj1A7BD8 *)((PitchTypeCounter *)p)->unkF0))->v08(1);
     (((VObj1A7BD8 *)((PitchTypeCounter *)p)->unkF4))->v08(0);
     Math_ClearVec4(pos);
-    if (*(s32 *)p == 0) {
+    if (((PitchTypeCounter *)p)->unk0 == 0) {
         Layout_LoadPoint(pos, FILE_env_result_haikyu, 0x40000200);
     } else {
         Layout_LoadPoint(pos, FILE_env_result_haikyu, 0x4000020C);
@@ -608,12 +610,12 @@ extern "C" void PitchTypeCounter_ShowTwoTypes(void *arg0, s32 arg1, s32 arg2, s3
     (((VObj1A7BD8 *)((PitchTypeCounter *)p)->unkF4))->v08(1);
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, FILE_env_result_haikyu, 0x40000218);
-    Picture_SetAutoPos(((PitchTypeCounter *)p)->unk104, 0);
-    Picture_Load(((PitchTypeCounter *)p)->unk104, FILE_env_result_haikyu, PitchResult_GetTypePicture(arg1));
+    Picture_SetAutoPos(((PitchTypeCounter *)p)->picture1, 0);
+    Picture_Load(((PitchTypeCounter *)p)->picture1, FILE_env_result_haikyu, PitchResult_GetTypePicture(arg1));
     NumberText_SetValue(((PitchTypeCounter *)p)->unk108, arg2, 1, 0);
     Layout_LoadPoint(pos, FILE_env_result_haikyu, 0x40000220);
-    Picture_SetAutoPos(((PitchTypeCounter *)p)->unk10C, 0);
-    Picture_Load(((PitchTypeCounter *)p)->unk10C, FILE_env_result_haikyu, PitchResult_GetTypePicture(arg3));
+    Picture_SetAutoPos(((PitchTypeCounter *)p)->picture2, 0);
+    Picture_Load(((PitchTypeCounter *)p)->picture2, FILE_env_result_haikyu, PitchResult_GetTypePicture(arg3));
     NumberText_SetValue(((PitchTypeCounter *)p)->unk110, arg4, 1, 0);
 }
 #pragma use_lmw_stmw reset

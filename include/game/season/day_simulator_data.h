@@ -13,7 +13,7 @@ typedef struct DaySimulator {
     /* 40 */ s32 unk40;
     /* 44 */ s32 unk44;
     /* 48 */ void *unk48;
-    u8 pad4C[0x10];
+    /* 004C */ u8 obj4C[0x10];
     /* 5C */ s32 unk5C;
     /* 60 */ s32 unk60;
     /* 64 */ s32 unk64;

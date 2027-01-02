@@ -1,5 +1,6 @@
 /* SeasonEchoEffect, MatchTeam and MatchRosterBase. Code from 0x572DA8 to 0x57377C of ovl_main. */
 #include "common.h"
+#include "game/roster/batting_record_data.h"
 #include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/types.h"
@@ -19,7 +20,8 @@
 
 /* Season Echo Effect: 0x110 bytes. */
 typedef struct SeasonEchoEffect {
-    u8 pad0[0x108];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x104];
     /* 108 */ void *unk108;
     /* 10C */ s32 unk10C;
 } SeasonEchoEffect;
@@ -382,7 +384,7 @@ void *SeasonEchoEffect_Create(u8 *arg0) {
     extern void *lbl_1_data_14A868[];
     
     SeasonAnimatedPicture_Init(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14A868);
+    ((SeasonEchoEffect *)arg0)->vtable = ((u8 *)lbl_1_data_14A868);
     *(Words3 *)(arg0 + 0xFC) = (*(Words3 *)&lbl_1_data_14A820);
     *(s32 *)((u8 *)&((SeasonEchoEffect *)arg0)->unk108) = 0;
     ((SeasonEchoEffect *)arg0)->unk10C = 0;
@@ -394,7 +396,7 @@ void *SeasonEchoEffect_Create(u8 *arg0) {
 extern "C" void *SeasonEchoEffect_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         Vt56E490Dtor *obj = ((Vt56E490Dtor *)((SeasonEchoEffect *)arg0)->unk108);
-        *(void **)arg0 = ((u8 *)lbl_1_data_14A868);
+        ((SeasonEchoEffect *)arg0)->vtable = ((u8 *)lbl_1_data_14A868);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -568,7 +570,7 @@ s32 BattingRecord_CountGreatPlays(u8 *arg0) {
     u8 *p;
     s32 r;
     u8 a;
-    p = *(u8 **)(arg0 + 0x14);
+    p = ((BattingRecord *)arg0)->unk14;
     r = 0;
     a = p[0x40];
     if ((u8)(a + 0xFF) <= 0x13) {

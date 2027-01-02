@@ -21,6 +21,7 @@
 #include "game/ui/number_text.h"
 #include "game/menu/ability_plate.h"
 #include "game/edit/looks_editor.h"
+#include "game/quick_play/mini_match_state.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 extern MSortState I296;
@@ -63,8 +64,8 @@ extern void *PracticeTeamMenu_Create(void *);
 extern MatchState *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (((u8 *)gMatch)[i * 0x18 + 0x1DF38] == 0xFF) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
-    if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].state != 0) return 1;
+    if (((MiniMatchState *)gMiniMatch)->run[i].step >= 2) return 1;
     return 0;
 }
 
@@ -292,7 +293,8 @@ void *PracticeTeamMenu_New(void *arg0) {
 }
 
 typedef struct PracticeTeamMenu {
-    /* 0000 */ u8 pad0[0x2938];
+    /* 0000 */ void *unk0;
+    u8 pad4[0x2934];
     /* 2938 */ void *unk2938;
     /* 293C */ s32 unk293C;
     /* 2940 */ s32 unk2940;
@@ -301,9 +303,9 @@ typedef struct PracticeTeamMenu {
 } PracticeTeamMenu;
 void *PracticeTeamMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_6F168);
+    ((PracticeTeamMenu *)arg0)->unk0 = ((u8 *)lbl_1_data_6F168);
     ((PracticeTeamMenu *)arg0)->unk2940 = 0;
-    *(s32 *)((u8 *)&((PracticeTeamMenu *)arg0)->unk2938) = 0;
+    *(s32 *)&((PracticeTeamMenu *)arg0)->unk2938 = 0;
     ((PracticeTeamMenu *)arg0)->unk293C = 0;
     ((PracticeTeamMenu *)arg0)->unk2948 = *(u16 *)(Match_GetPracticeSettings() + 6);
     return arg0;
@@ -459,17 +461,17 @@ extern "C" void PracticeTeamMenu_Update(TeamChoice_2A90D0 *self) {
                 Match_SetTeam(1, 2);
             }
         }
-        *Match_GetSide(0) = Match_GetTeam(0);
-        *Match_GetSide(1) = Match_GetTeam(1);
+        ((MatchTeam *)Match_GetSide(0))->team = Match_GetTeam(0);
+        ((MatchTeam *)Match_GetSide(1))->team = Match_GetTeam(1);
         for (s32 i = 0; i < 2; i++) {
             u8 *side = Match_GetSide(i);
-            if (Team_IsArrange(side[0]) != 0) {
-                u8 *team = (u8 *)Arrange_GetTeam(side[0]);
-                side[1] = team[2];
-                *(u8 **)(side + 0x894) = team + 0x42;
+            if (Team_IsArrange(((MatchTeam *)side)->team) != 0) {
+                u8 *team = (u8 *)Arrange_GetTeam(((MatchTeam *)side)->team);
+                ((MatchTeam *)side)->recordTeam = team[2];
+                ((MatchTeam *)side)->arrangeTeam = team + 0x42;
             } else {
-                side[1] = side[0];
-                *(u8 **)(side + 0x894) = 0;
+                ((MatchTeam *)side)->recordTeam = ((MatchTeam *)side)->team;
+                ((MatchTeam *)side)->arrangeTeam = 0;
             }
         }
         MatchBits_2A90D0 *match = (MatchBits_2A90D0 *)Match_GetRules();
@@ -477,7 +479,7 @@ extern "C" void PracticeTeamMenu_Update(TeamChoice_2A90D0 *self) {
             if (match->c == 1) Match_SetStadium(0x29);
             else Match_SetStadium(0x28);
         } else if (TeamGrid_GetTeam(self->grid, 0) >= 0x21) {
-            Match_SetStadium(Arrange_GetSlot(*Match_GetSide(0) - 0x21)[0x5C]);
+            Match_SetStadium(Arrange_GetSlot(((MatchTeam *)Match_GetSide(0))->team - 0x21)[0x5C]);
         } else {
             Match_SetStadium(Team_GetHomeStadium(TeamGrid_GetTeam(self->grid, 0)));
         }
@@ -517,31 +519,31 @@ extern "C" void PracticeTeamMenu_Update(TeamChoice_2A90D0 *self) {
             u8 count = (Lineup_GetMinorFielderCount((u8)i) + (batters + pitchers));
             s32 j;
             for (j = 0; j < count; j++) {
-                void *card = *(void **)((u8 *)Lineup_GetPlayer(i, j) + 0xC);
+                void *card = ((MatchPlayer *)Lineup_GetPlayer(i, j))->player;
                 s32 mark = Match_GetUniformKind(i);
                 fn_1_77A10(card, mark);
             }
         }
         switch (self->mode) {
         case 0:
-            gMatch->unk3 = 0;
+            gMatch->firstTeamHome = 0;
             Match_SetFirstTeamHome(0);
             self->vfC0(0x31, 0);
             break;
         case 1:
-            gMatch->unk3 = 1;
+            gMatch->firstTeamHome = 1;
             Match_SetFirstTeamHome(1);
             self->vfC0(0x32, 0);
             break;
         case 5:
         case 2:
-            gMatch->unk3 = 1;
+            gMatch->firstTeamHome = 1;
             Match_SetFirstTeamHome(1);
             self->vfC0(0x34, 0);
             break;
         case 3:
         case 4:
-            gMatch->unk3 = 0;
+            gMatch->firstTeamHome = 0;
             Match_SetFirstTeamHome(0);
             self->vfC0(0x33, 0);
             break;

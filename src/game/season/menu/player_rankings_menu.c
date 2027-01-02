@@ -1,5 +1,6 @@
 /* PlayerRankingsMenu and PresetPlayerRankingsMenu. Code from 0x556A7C to 0x5583C0 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/menu/types.h"
@@ -32,7 +33,8 @@
 
 /* Player Rankings Menu: 0x4750 bytes. */
 typedef struct PlayerRankingsMenu {
-    /* 0000 */ u8 pad0[0x2B98];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x2B94];
     /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ s32 unk2BA8;
@@ -44,7 +46,8 @@ typedef struct PlayerRankingsMenu {
     /* 46FD */ u8 unk46FD;
     /* 46FE */ u8 unk46FE;
     /* 46FF */ u8 unk46FF;
-    u8 pad4700[0x4];
+    /* 4700 */ u8 unk4700;
+    /* 4701 */ u8 pad4701[0x3];
     /* 4704 */ s32 rankingMode;
     /* 4708 */ s32 unk4708;
     /* 470C */ u8 pad470C[0x18];
@@ -292,7 +295,7 @@ void PlayerRankingsMenu_New(s32 arg0) {
 void *PlayerRankingsMenu_Create(void *arg0, s32 arg1, s32 arg2) {
     u8 *self = arg0;
     SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_147520);
+    ((PlayerRankingsMenu *)arg0)->vtable = ((u8 *)lbl_1_data_147520);
     ((PlayerRankingsMenu *)self)->unk2BA4 = -1;
     ((PlayerRankingsMenu *)self)->unk2BA8 = arg1;
     ((PlayerRankingsMenu *)self)->unk2BAC = arg2;
@@ -461,7 +464,7 @@ extern "C" void PlayerRankingsMenu_HandleRankingInput(u8 *self) {
                     PlayerRankingsMenu_SetRankingFocus(self, 1);
                     PlayerRankingsMenu_SetStep(self, 1);
                 } else if (Input_IsDeletePressed(0) != 0) {
-                    ((bool *)self)[0x46ff] = !((PlayerRankingsMenu *)self)->unk46FF;
+                    ((bool *)&((PlayerRankingsMenu *)self)->vtable)[0x46ff] = !((PlayerRankingsMenu *)self)->unk46FF;
                     PlayerRankingsMenu_FillRankedPlayers(self);
                     Sound_PlayEffect(Engine_GetSound(), 0x1001);
                 } else if (((s32 (*)(s32))Input_IsMinusPressed_7A508)(0) != 0) {
@@ -471,7 +474,7 @@ extern "C" void PlayerRankingsMenu_HandleRankingInput(u8 *self) {
                         PlayerRankingsMenu_SetStep(self, 4);
                         Sound_PlayEffect(Engine_GetSound(), 0x100e);
                     } else if (s == 1) {
-                        ((bool *)self)[0x46fe] = !((PlayerRankingsMenu *)self)->unk46FE;
+                        ((bool *)&((PlayerRankingsMenu *)self)->vtable)[0x46fe] = !((PlayerRankingsMenu *)self)->unk46FE;
                         (((V556FB4 *)((PlayerRankingsMenu *)self)->unk472C))->m2(self[0x46fe]);
                         Sound_PlayEffect(Engine_GetSound(), 0x1001);
                     }
@@ -555,8 +558,8 @@ extern "C" void PlayerRankingsMenu_ToggleRankingHelp(u8 *self) {
     } else {
         SeasonMessagePanel_StartOpen(((PlayerRankingsMenu *)self)->seasonMessagePanel);
     }
-    (*(VObj55AE30 **)(self + 0x4728))->vf10(1);
-    *(bool *)((u8 *)&((PlayerRankingsMenu *)self)->unk46FD) = !*(bool *)(self + 0x46FD);
+    (*(VObj55AE30 * *)((u8 *)&((PlayerRankingsMenu *)self)->vtable + OFFSET_OF(PlayerRankingsMenu, seasonMessagePanel)))->vf10(1);
+    *(bool *)((u8 *)&((PlayerRankingsMenu *)self)->unk46FD) = !*(bool *)(self + OFFSET_OF(PlayerRankingsMenu, unk46FD));
     PlayerRankingsMenu_SetStep(self, 5);
 }
 #pragma cplusplus reset
@@ -591,43 +594,43 @@ extern "C" void PlayerRankingsMenu_FinishTeamChange(PlayerRankingsMenu *self) {
 extern "C" void PlayerRanking_FillFromTeam(void *, s32);
 extern "C" void PlayerRankingsMenu_ApplyTeamSelection(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
-    self[0x4700] = 0;
+    ((PlayerRankingsMenu *)self)->unk4700 = 0;
     PlayerRanking_SetShowUnqualified(((PlayerRankingsMenu *)self)->obj2C1C, 0);
     switch (arg1) {
     case 0x29:
-        PlayerRanking_FillFromAllTeams(self + 0x2C1C, 0);
+        PlayerRanking_FillFromAllTeams((u8 *)&((PlayerRankingsMenu *)self)->vtable + OFFSET_OF(PlayerRankingsMenu, obj2C1C), 0);
         break;
     case 0x21:
-        PlayerRanking_FillFromLeague(self + 0x2C1C, 0);
+        PlayerRanking_FillFromLeague((u8 *)&((PlayerRankingsMenu *)self)->vtable + OFFSET_OF(PlayerRankingsMenu, obj2C1C), 0);
         break;
     case 0x25:
-        PlayerRanking_FillFromLeague(self + 0x2C1C, 1);
+        PlayerRanking_FillFromLeague((u8 *)&((PlayerRankingsMenu *)self)->vtable + OFFSET_OF(PlayerRankingsMenu, obj2C1C), 1);
         break;
     case 0x22:
-        PlayerRanking_FillFromDivision(self + 0x2C1C, 0, 0);
+        PlayerRanking_FillFromDivision((u8 *)&((PlayerRankingsMenu *)self)->vtable + OFFSET_OF(PlayerRankingsMenu, obj2C1C), 0, 0);
         break;
     case 0x23:
-        PlayerRanking_FillFromDivision(self + 0x2C1C, 0, 1);
+        PlayerRanking_FillFromDivision((u8 *)&((PlayerRankingsMenu *)self)->vtable + OFFSET_OF(PlayerRankingsMenu, obj2C1C), 0, 1);
         break;
     case 0x24:
-        PlayerRanking_FillFromDivision(self + 0x2C1C, 0, 2);
+        PlayerRanking_FillFromDivision((u8 *)&((PlayerRankingsMenu *)self)->vtable + OFFSET_OF(PlayerRankingsMenu, obj2C1C), 0, 2);
         break;
     case 0x26:
-        PlayerRanking_FillFromDivision(self + 0x2C1C, 1, 0);
+        PlayerRanking_FillFromDivision((u8 *)&((PlayerRankingsMenu *)self)->vtable + OFFSET_OF(PlayerRankingsMenu, obj2C1C), 1, 0);
         break;
     case 0x27:
-        PlayerRanking_FillFromDivision(self + 0x2C1C, 1, 1);
+        PlayerRanking_FillFromDivision((u8 *)&((PlayerRankingsMenu *)self)->vtable + OFFSET_OF(PlayerRankingsMenu, obj2C1C), 1, 1);
         break;
     case 0x28:
-        PlayerRanking_FillFromDivision(self + 0x2C1C, 1, 2);
+        PlayerRanking_FillFromDivision((u8 *)&((PlayerRankingsMenu *)self)->vtable + OFFSET_OF(PlayerRankingsMenu, obj2C1C), 1, 2);
         break;
     case 0x2A:
-        PlayerRanking_FillFromLeagueModeTeams(self + 0x2C1C);
+        PlayerRanking_FillFromLeagueModeTeams((u8 *)&((PlayerRankingsMenu *)self)->vtable + OFFSET_OF(PlayerRankingsMenu, obj2C1C));
         break;
     default:
-        PlayerRanking_SetShowUnqualified(self + 0x2C1C, 1);
-        PlayerRanking_FillFromTeam(self + 0x2C1C, arg1);
-        self[0x4700] = 1;
+        PlayerRanking_SetShowUnqualified((u8 *)&((PlayerRankingsMenu *)self)->vtable + OFFSET_OF(PlayerRankingsMenu, obj2C1C), 1);
+        PlayerRanking_FillFromTeam(self + OFFSET_OF(PlayerRankingsMenu, obj2C1C), arg1);
+        ((PlayerRankingsMenu *)self)->unk4700 = 1;
         break;
     }
     ((V557B48 *)arg0)->vfF8();
@@ -652,8 +655,8 @@ void PlayerRankingsMenu_RefreshTabStatistics(void *self, s32 arg1) {
     count = (s32)RankingColumn_GetCount(arg1);
     for (i = 0; i < count; i++) {
         s32 a = *(s32 *)RankingColumn_Get(arg1, i);
-        PlayerRanking_SortByStat(arg0 + 0x2C1C, a, ((PlayerRankingsMenu *)arg0)->rankingMode, 0);
-        RankingColumn_SetBestAndWorst(arg1, i, PlayerRanking_GetFirstScore(arg0 + 0x2C1C), PlayerRanking_GetLastScore(arg0 + 0x2C1C));
+        PlayerRanking_SortByStat(arg0 + OFFSET_OF(PlayerRankingsMenu, obj2C1C), a, ((PlayerRankingsMenu *)arg0)->rankingMode, 0);
+        RankingColumn_SetBestAndWorst(arg1, i, PlayerRanking_GetFirstScore(arg0 + OFFSET_OF(PlayerRankingsMenu, obj2C1C)), PlayerRanking_GetLastScore(arg0 + OFFSET_OF(PlayerRankingsMenu, obj2C1C)));
     }
 }
 
@@ -768,16 +771,16 @@ void PlayerRankingsMenu_FillRankedPlayers(void * self_) {
     n = (s32)RankingColumn_Get((s32)a, ScrollListBase_GetIndex());
     PlayerRanking_SortByStat(((PlayerRankingsMenu *)self)->obj2C1C, *(s32 *)n, ((PlayerRankingsMenu *)self)->rankingMode, self[0x46FF]);
     if (self[0x4700])
-        n = ((s32 (*)(void *))PlayerRanking_GetCount)(self + 0x2C1C);
+        n = ((s32 (*)(void *))PlayerRanking_GetCount)((u8 *)&((PlayerRankingsMenu *)self)->vtable + OFFSET_OF(PlayerRankingsMenu, obj2C1C));
     else
-        n = ((s32 (*)(void *))PlayerRanking_GetRankedCount)(self + 0x2C1C);
+        n = ((s32 (*)(void *))PlayerRanking_GetRankedCount)((u8 *)&((PlayerRankingsMenu *)self)->vtable + OFFSET_OF(PlayerRankingsMenu, obj2C1C));
     { s32 m = n > 99 ? 99 : n; n = m; }
     for (i = 0; i < n; i++) {
-        p.a = ((s32 (*)(void *, s32))PlayerRanking_GetPlayer)(self + 0x2C1C, i);
-        p.b = ((s32 (*)(void *, s32))PlayerRanking_GetRank)(self + 0x2C1C, i);
+        p.a = ((s32 (*)(void *, s32))PlayerRanking_GetPlayer)(self + OFFSET_OF(PlayerRankingsMenu, obj2C1C), i);
+        p.b = ((s32 (*)(void *, s32))PlayerRanking_GetRank)(self + OFFSET_OF(PlayerRankingsMenu, obj2C1C), i);
         ((void (*)(void *, void *))PlayerRankingList_AppendPlayerRow)(LIST5579BC, &p);
     }
-    ((void (*)(void *, s32))PlayerRankingList_SetRankedCount)(LIST5579BC, ((s32 (*)(void *))PlayerRanking_GetRankedCount)(self + 0x2C1C));
+    ((void (*)(void *, s32))PlayerRankingList_SetRankedCount)(LIST5579BC, ((s32 (*)(void *))PlayerRanking_GetRankedCount)(self + OFFSET_OF(PlayerRankingsMenu, obj2C1C)));
     ((void (*)(void *, s32, s32))ScrollList_SetCount)(LIST5579BC, n ? n : 1, -1);
     ((C5579BC *)LIST5579BC)->v20();
 }
@@ -791,7 +794,7 @@ extern "C" void PlayerRankingsMenu_RefreshStatisticHelp(V557B48 *arg0) {
     u8 *self = (u8 *)arg0;
     s32 a = arg0->vfF4(((PlayerRankingsMenu *)self)->unk46F8);
     s32 *b;
-    GridScrollList_GetColumnList(*(void **)(self + ((PlayerRankingsMenu *)self)->unk46F8 * 4 + 0x4730));
+    GridScrollList_GetColumnList(*(void * *)((u8 *)&((PlayerRankingsMenu *)self)->unk4730 + ((PlayerRankingsMenu *)self)->unk46F8 * 4));
     if (((PlayerRankingsMenu *)self)->unk4708 != (b = (s32 *)RankingColumn_Get(a, ((s32 (*)(void))ScrollListBase_GetIndex)()))[1]) {
         s32 m = ((PlayerRankingsMenu *)self)->unk2BAC;
         if (m == 0) {

@@ -1,5 +1,6 @@
 /* SeasonPictureTitle. Code from 0x5EE9B4 to 0x5EEDD8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -112,14 +113,20 @@ extern "C" void *SeasonPictureTitle_New(void *context) {
 }
 
 typedef struct SeasonPictureTitle {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0xD8];
     /* 00DC */ void *unkDC;
     /* 00E0 */ void *unkE0;
-    /* 00E4 */ u8 padE4[0xC];
+    /* 00E4 */ u8 unkE4;
+    /* 00E5 */ u8 padE5[0xB];
     /* 00F0 */ f32 unkF0;
     /* 00F4 */ f32 unkF4;
-    /* 00F8 */ u8 padF8[0x8];
+    /* 00F8 */ f32 unkF8;
+    /* 00FC */ f32 unkFC;
     /* 0100 */ f32 unk100;
+    /* 0104 */ f32 unk104;
+    /* 0108 */ f32 unk108;
+    /* 010C */ f32 unk10C;
 } SeasonPictureTitle;
 extern "C" void SeasonPictureTitle_Build(u8 *arg0) {
     V5EEA74a *n;
@@ -157,13 +164,13 @@ extern "C" void SeasonPictureTitle_SetKind(u8 *arg0, s32 arg1) {
 
 extern "C" void SeasonPictureTitle_SetLeaving(void *p, int arg1) {
     u8 *arg0 = (u8 *)p;
-    arg0[0xE4] = arg1;
+    ((SeasonPictureTitle *)arg0)->unkE4 = arg1;
     if ((u8)arg1 != 0) {
         Vec4_Set((u8 *)&((SeasonPictureTitle *)arg0)->unkF0, 1.0f, 0.0f, 0.0f, 1.0f);
         Vec4_Set((u8 *)&((SeasonPictureTitle *)arg0)->unk100, 1.0f, 0.0f, 0.0f, 1.0f);
     } else {
-        Vec4_Set(arg0 + 0xF0, 0.0f, 1.0f, 0.0f, 1.0f);
-        Vec4_Set(arg0 + 0x100, 0.0f, 1.0f, 0.0f, 1.0f);
+        Vec4_Set((u8 *)&((SeasonPictureTitle *)arg0)->vtable + OFFSET_OF(SeasonPictureTitle, unkF0), 0.0f, 1.0f, 0.0f, 1.0f);
+        Vec4_Set((u8 *)&((SeasonPictureTitle *)arg0)->vtable + OFFSET_OF(SeasonPictureTitle, unk100), 0.0f, 1.0f, 0.0f, 1.0f);
     }
     Pane_SetScaleY(((SeasonPictureTitle *)arg0)->unkDC, ((SeasonPictureTitle *)arg0)->unkF0);
     Node_SetAlphaTree(((SeasonPictureTitle *)arg0)->unkDC, ((SeasonPictureTitle *)arg0)->unk100);
@@ -186,7 +193,7 @@ extern "C" int SeasonPictureTitle_UpdateOpen(u8 *arg0) {
     ((V5EE6E4 *)((SeasonPictureTitle *)arg0)->unkE0)->vf10();
     p = ((SeasonPictureTitle *)arg0)->unkDC;
     ((void (*)(void *, f32))Pane_SetScaleY)(p, ((f32 (*)(void *))TimedValue_GetCurrentValue)(((SeasonPictureTitle *)arg0)->unkE0));
-    if (arg0[0xE4] != 0) {
+    if (((SeasonPictureTitle *)arg0)->unkE4 != 0) {
         p = ((SeasonPictureTitle *)arg0)->unkDC;
         Node_SetAlphaTree(p, 1.0f - TimedValue_GetProgress((u8 *)(((SeasonPictureTitle *)arg0)->unkE0)));
     } else {

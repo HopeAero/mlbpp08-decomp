@@ -1,5 +1,6 @@
 /* PackedPlayer, GradeIcon and PitchChart. Code from 0x4C08 to 0x6B0C of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
 #include "engine/file/files.h"
 #include "game/roster/player.h"
 #include "game/roster/types.h"
@@ -13,6 +14,7 @@
 #include "engine/file/file_data.h"
 #include "engine/file/surf_builder.h"
 #include "game/roster/player_code.h"
+#include "game/roster/packed_player_data.h"
 
 extern void *lbl_1_data_460[];
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -129,24 +131,7 @@ void PitchChart_AttachTo(void *, s32);
 #pragma cplusplus on
 const f32 kLow5150_28[2][3] = { { 0.0f, 249.0f, 250.0f }, { 38.0f, 14.0f, 255.0f } };
 static const f32 kHigh5150[2][3] = { { 248.0f, 248.0f, 0.0f }, { 160.0f, 0.0f, 0.0f } };
-typedef struct PitchChart {
-    /* 0000 */ u8 pad0[0x14];
-    /* 0014 */ void *unk14;
-    /* 0018 */ void *unk18;
-    /* 001C */ void *unk1C;
-    /* 0020 */ u8 pad20[0x40];
-    /* 0060 */ u8 obj60[0xE0];
-    /* 0140 */ u8 obj140[0x100];
-    /* 0240 */ void *unk240;
-    /* 0244 */ u8 pad244[0xC];
-    /* 0250 */ u8 obj250[0x130];
-    /* 0380 */ u8 obj380[0xC00];
-    /* 0F80 */ s32 unkF80;
-    /* 0F84 */ void *unkF84;
-    /* 0F88 */ s32 unkF88;
-    /* 0F8C */ u8 padF8C[0x4];
-    /* 0F90 */ u8 objF90[0x4];
-} PitchChart;
+#include "game/roster/pitch_chart_data.h"
 #pragma cplusplus reset
 /* Hangs a part from another one; the copy used by the pitch figure and by other panels. */
 void PitchChart_AttachTo(void *arg0, s32 arg1) {
@@ -156,7 +141,7 @@ void PitchChart_AttachTo(void *arg0, s32 arg1) {
         if (((PitchChart *)arg0)->unk14 != NULL) {
             PitchChart_Detach(arg0);
         }
-        M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+        *(s32 *)&((PitchChart *)arg0)->unk14 = arg1;
         var_r3 = M2C_FIELD(arg1, void **, 0x20);
         if (var_r3 == NULL) {
             M2C_FIELD(arg1, void **, 0x20) = arg0;
@@ -271,7 +256,7 @@ extern "C" void *PitchChart_Destroy(void *arg0, s32 arg1) {
     s32 i;
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        *(void **)self = ((u8 *)lbl_1_data_460);
+        ((PitchChart *)self)->vtable = ((u8 *)lbl_1_data_460);
         Obj5024Cls *p = ((Obj5024Cls *)((PitchChart *)self)->unk240);
         if (p != 0) {
             if (p != 0) {
@@ -369,30 +354,30 @@ void PitchChart_Build(void *arg0, void *arg1) {
     s32 i;
 
     Screen_AttachNode(((PitchChart *)self)->obj60, (void *)arg1);
-    Pane_SetRoot(self + 0x60, 0);
-    Screen_AttachNode(((PitchChart *)self)->obj140, (void *)(self + 0x60));
-    Pane_SetRoot(self + 0x140, 0);
-    Picture_Load(self + 0x140, FILE_env_ability_block, 0x400243B0);
+    Pane_SetRoot((u8 *)&((PitchChart *)self)->vtable + OFFSET_OF(PitchChart, obj60), 0);
+    Screen_AttachNode(((PitchChart *)self)->obj140, (void *)(self + OFFSET_OF(PitchChart, obj60)));
+    Pane_SetRoot((u8 *)&((PitchChart *)self)->vtable + OFFSET_OF(PitchChart, obj140), 0);
+    Picture_Load(self + OFFSET_OF(PitchChart, obj140), FILE_env_ability_block, 0x400243B0);
     ((PitchChart *)self)->unk240 = SurfBuilder_Create(0x40);
-    Screen_AttachNode(((PitchChart *)self)->obj250, (void *)(self + 0x60));
-    Pane_SetRoot(self + 0x250, 0);
-    Picture_SetAutoPos(self + 0x250, 0);
+    Screen_AttachNode(((PitchChart *)self)->obj250, (void *)(self + OFFSET_OF(PitchChart, obj60)));
+    Pane_SetRoot((u8 *)&((PitchChart *)self)->vtable + OFFSET_OF(PitchChart, obj250), 0);
+    Picture_SetAutoPos(self + OFFSET_OF(PitchChart, obj250), 0);
     for (i = 0; i < 12; i++) {
         if (i != 0) {
             *(void **)(self + i * 4 + 0x350) = SurfBuilder_Create(0x40);
-            Screen_AttachNode(self + 0x380 + i * 0x100, (void *)(self + 0x60));
+            Screen_AttachNode(self + 0x380 + i * 0x100, (void *)(self + OFFSET_OF(PitchChart, obj60)));
             Pane_SetRoot(self + 0x380 + i * 0x100, 0);
             Picture_SetAutoPos(self + 0x380 + i * 0x100, 0);
         }
     }
     for (i = 0; i < 12; i++) {
         if (i != 0) {
-            Screen_AttachNode(self + 0xF90 + i * 0x100, (void *)(self + 0x60));
+            Screen_AttachNode(self + 0xF90 + i * 0x100, (void *)(self + OFFSET_OF(PitchChart, obj60)));
             Pane_SetRoot(self + 0xF90 + i * 0x100, 0);
             Picture_SetAutoPos(self + 0xF90 + i * 0x100, 0);
             ((PitchChart *)self)->unkF88 = (s32)FileData_LoadPalette(FILE_env_ability_block, 0x40019CC0);
             ((PitchChart *)self)->unkF80 = 1;
-            ((PitchChart *)self)->unkF84 = self + 0xF88;
+            ((PitchChart *)self)->unkF84 = self + OFFSET_OF(PitchChart, unkF88);
         }
     }
 }
@@ -572,14 +557,25 @@ void *PitchChart_SetPos(void *arg0, f32 arg1, f32 arg2) {
 }
 
 typedef struct GradeIcon {
-    /* 0000 */ u8 pad0[0xDC];
+    /* 0000 */ void *vtable;
+    /* 0004 */ u8 pad4[0x6E];
+    /* 0072 */ u8 unk72;
+    /* 0073 */ u8 unk73;
+    /* 0074 */ u8 unk74;
+    /* 0075 */ u8 unk75;
+    /* 0076 */ u8 unk76;
+    /* 0077 */ u8 unk77;
+    /* 0078 */ u8 pad78[0x19];
+    /* 0091 */ u8 unk91;
+    /* 0092 */ u8 unk92;
+    /* 0093 */ u8 pad93[0x49];
     /* 00DC */ void *unkDC;
     /* 00E0 */ s32 unkE0;
 } GradeIcon;
 /* Prepares the badge that shows a letter from A to G, a hand, a position or a trajectory. */
 void *GradeIcon_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_6E0);
+    ((GradeIcon *)arg0)->vtable = ((u8 *)lbl_1_data_6E0);
     *(s32 *)((u8 *)&((GradeIcon *)arg0)->unkDC) = 0;
     ((GradeIcon *)arg0)->unkE0 = -1;
     return arg0;
@@ -591,7 +587,7 @@ extern "C" void *Picture_ResolveData(s32, uintptr_t);
 extern "C" void *GradeIcon_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         VObj5D *obj = ((VObj5D *)((GradeIcon *)arg0)->unkDC);
-        *(void **)arg0 = ((u8 *)lbl_1_data_6E0);
+        ((GradeIcon *)arg0)->vtable = ((u8 *)lbl_1_data_6E0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf00(1);
@@ -829,62 +825,62 @@ s32 GradeIcon_GetPlayerPicture(void * self_, s32 id) {
 
 /* Reads a player's main position from his stored record. */
 extern "C" u8 PackedPlayer_GetMainPosition(u8 *arg0) {
-    return (*(u32 *)(arg0 + 0x5C) >> 6) & 0xF;
+    return ((PackedPlayer *)arg0)->mainPosition;
 }
 
 /* Reads how high a batter tends to hit the ball from his stored record. */
 extern "C" u8 PackedPlayer_GetTrajectory(u8 *arg0) {
-    return (*(u32 *)(arg0 + 0x68) >> 9) & 7;
+    return ((PackedPlayer *)arg0)->trajectory;
 }
 
 /* Reads which hand a player throws with from his stored record. */
 extern "C" u8 PackedPlayer_GetThrowingHand(u8 *arg0) {
-    return (*(u32 *)(arg0 + 0x68) >> 14) & 3;
+    return ((PackedPlayer *)arg0)->throwingHand;
 }
 
 /* Reads which side a player bats from in his stored record. */
 extern "C" u8 PackedPlayer_GetBattingSide(u8 *arg0) {
-    return (*(u32 *)(arg0 + 0x68) >> 16) & 3;
+    return ((PackedPlayer *)arg0)->battingSide;
 }
 
 /* Reads a pitcher's stamina, 0 to 255, from his stored record. */
 extern "C" u8 PackedPlayer_GetStamina(u8 *arg0) {
-    return (*(u32 *)(arg0 + 0x78) >> 2) & 0xFF;
+    return ((PackedPlayer *)arg0)->stamina;
 }
 
 /* Reads a pitcher's control, 0 to 255, from his stored record. */
 extern "C" u8 PackedPlayer_GetControl(u8 *arg0) {
-    return (*(u32 *)(arg0 + 0x78) >> 10) & 0xFF;
+    return ((PackedPlayer *)arg0)->control;
 }
 
 /* Reads how well a player avoids errors, 1 to 15, from his stored record. */
 extern "C" u8 PackedPlayer_GetErrorResistance(u8 *arg0) {
-    return (*(u32 *)(arg0 + 0x6C) >> 8) & 0xF;
+    return ((PackedPlayer *)arg0)->errorResistance;
 }
 
 /* Reads a player's fielding, 1 to 15, from his stored record. */
 extern "C" u8 PackedPlayer_GetFielding(u8 *arg0) {
-    return (*(u32 *)(arg0 + 0x6C) >> 12) & 0xF;
+    return ((PackedPlayer *)arg0)->fielding;
 }
 
 /* Reads a player's arm strength, 1 to 15, from his stored record. */
 extern "C" u8 PackedPlayer_GetArmStrength(u8 *arg0) {
-    return (*(u32 *)(arg0 + 0x6C) >> 16) & 0xF;
+    return ((PackedPlayer *)arg0)->armStrength;
 }
 
 /* Reads a player's running speed, 1 to 15, from his stored record. */
 extern "C" u8 PackedPlayer_GetRunSpeed(u8 *arg0) {
-    return (*(u32 *)(arg0 + 0x6C) >> 20) & 0xF;
+    return ((PackedPlayer *)arg0)->runSpeed;
 }
 
 /* Reads a player's power, 0 to 255, from his stored record. */
 extern "C" u8 PackedPlayer_GetPower(u8 *arg0) {
-    return *(u32 *)(arg0 + 0x6C) >> 24;
+    return ((PackedPlayer *)arg0)->power;
 }
 
 /* Reads a player's contact, 1 to 15, from his stored record. */
 extern "C" u8 PackedPlayer_GetContact(u8 *arg0) {
-    return (*(u32 *)(arg0 + 0x68) >> 5) & 0xF;
+    return ((PackedPlayer *)arg0)->contact;
 }
 
 extern "C" void *Screen_AttachNodeAt(void *arg0, void *arg1, s32 arg2);
@@ -923,35 +919,35 @@ extern "C" int GradeIcon_GetLetterPicture(u8 *arg0, u32 arg1) {
     int kind;
     switch (arg1) {
     case 0:
-        value = arg0[0x72];
+        value = ((GradeIcon *)arg0)->unk72;
         kind = 2;
         break;
     case 1:
-        value = arg0[0x73];
+        value = ((GradeIcon *)arg0)->unk73;
         kind = 0;
         break;
     case 2:
-        value = arg0[0x74];
+        value = ((GradeIcon *)arg0)->unk74;
         kind = 1;
         break;
     case 3:
-        value = arg0[0x75];
+        value = ((GradeIcon *)arg0)->unk75;
         kind = 1;
         break;
     case 4:
-        value = arg0[0x76];
+        value = ((GradeIcon *)arg0)->unk76;
         kind = 1;
         break;
     case 5:
-        value = arg0[0x77];
+        value = ((GradeIcon *)arg0)->unk77;
         kind = 1;
         break;
     case 6:
-        value = arg0[0x91];
+        value = ((GradeIcon *)arg0)->unk91;
         kind = 3;
         break;
     case 7:
-        value = arg0[0x92];
+        value = ((GradeIcon *)arg0)->unk92;
         kind = 4;
         break;
     default:

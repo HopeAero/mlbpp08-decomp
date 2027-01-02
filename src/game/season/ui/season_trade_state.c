@@ -1,5 +1,7 @@
 /* SeasonTradeState. Code from 0x6C5694 to 0x6C5A78 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "game/season/menu/season_trade_state_data.h"
 #include "game/types.h"
 #include "engine/memory.h"
 #include "unk8003E330.h"
@@ -74,26 +76,26 @@ void *SeasonTradeState_Create(void *arg0) {
     u8 *self = arg0;
     u8 *p;
     u8 *q;
-    *(void **)self = ((u8 *)lbl_1_data_162798);
-    p = self + 0xBCC;
+    ((SeasonTradeState *)self)->vtable = ((u8 *)lbl_1_data_162798);
+    p = &((SeasonTradeState *)self)->obj180[2636];
     do {
         RosterRow_Create(p);
         p += 0x4C;
     } while (p < self + 0xA03C);
-    q = self + 0xA03C;
+    q = &((SeasonTradeState *)self)->objBE0[37980];
     do {
         RosterRow_Create(q);
         q += 0x4C;
     } while (q < self + 0x134AC);
-    *(s32 *)(self + 0x134AC) = 0;
-    *(s32 *)(self + 0x134B0) = 0;
-    *(s32 *)(self + 0x134B4) = 0x2C;
-    *(s32 *)(self + 0x134B8) = -1;
+    ((SeasonTradeState *)self)->unk134AC = 0;
+    ((SeasonTradeState *)self)->unk134B0 = 0;
+    ((SeasonTradeState *)self)->unk134B4 = 0x2C;
+    ((SeasonTradeState *)self)->unk134B8 = -1;
     memset(self + 0xA03C, 0, 0x9470);
     memset(self + 0xBCC, 0, 0x9470);
-    memset(self + 4, 0, 0xBC8);
-    memset(self + 0x134BC, 0, 0x180);
-    memset(self + 0x1363C, 0, 0x100);
+    memset((u8 *)((SeasonTradeState *)self)->unk4, 0, 0xBC8);
+    memset(((SeasonTradeState *)self)->obj134BC, 0, 0x180);
+    memset(((SeasonTradeState *)self)->obj1363C, 0, 0x100);
     return arg0;
 }
 
@@ -140,7 +142,7 @@ s32 SeasonTradeState_HasPlayer(u8 *arg0, u16 arg1) {
 }
 #pragma pop
 s32 SeasonTradeState_GetSelectedTeam(u8 *arg0) {
-    u8 *p = arg0 + 0x10000;
+    u8 *p = ((SeasonTradeState *)arg0)->obj10000;
     return (*(s32 *)(p + 0x34b8) / 4 != 0) ? *(s32 *)(p + 0x34b4) : (s32)Season_GetUserTeam();
 }
 
@@ -153,10 +155,10 @@ void SeasonTradeState_TakeSearchResult(u8 *arg0, u16 arg1) {
     if ((s32)SearchSession_Get(), PlayerSearch_GetMode() == 1) {
         v = (s32)Player_GetTeam((void *)arg1);
         if (v == (s32)Season_GetUserTeam()) {
-            *(s32 *)(arg0 + 0x134b8) = 0;
+            ((SeasonTradeState *)arg0)->unk134B8 = 0;
         } else {
-            *(s32 *)(arg0 + 0x134b8) = 4;
-            *(s32 *)(arg0 + 0x134b4) = v;
+            ((SeasonTradeState *)arg0)->unk134B8 = 4;
+            ((SeasonTradeState *)arg0)->unk134B4 = v;
         }
         ((void (*)(u8 *, u16))SeasonTradeState_SetSelectedPlayer)(arg0, arg1);
     }
@@ -177,9 +179,9 @@ s32 SeasonTradeState_SearchPlayers(u8 *arg0) {
         u16 v;
 
         NumberMap_Create(list);
-        for (i = 0; i < *(s32 *)(arg0 + 0x134B0); i++) {
-            if ((u32)(*(s32 *)(arg0 + i * 0x4C + 0xBE0) == 0) != 1) {
-                v = *(u16 *)(arg0 + i * 0x4C + 0xBD8);
+        for (i = 0; i < ((SeasonTradeState *)arg0)->unk134B0; i++) {
+            if ((u32)(*(s32 *)((u8 *)&((SeasonTradeState *)arg0)->vtable + i * 0x4C + OFFSET_OF(SeasonTradeState, objBE0)) == 0) != 1) {
+                v = *(u16 *)((u8 *)&((SeasonTradeState *)arg0)->vtable + i * 0x4C + OFFSET_OF(SeasonTradeState, objBD8));
                 NumberMap_Insert(out, list, &v, &v);
             }
         }
@@ -192,8 +194,8 @@ s32 SeasonTradeState_SearchPlayers(u8 *arg0) {
         u16 v;
 
         NumberMap_Create(list);
-        for (i = 0; i < *(s32 *)(arg0 + 0x134AC); i++) {
-            v = *(u16 *)(arg0 + i * 2 + 4);
+        for (i = 0; i < ((SeasonTradeState *)arg0)->unk134AC; i++) {
+            v = ((SeasonTradeState *)arg0)->unk4[i];
             NumberMap_Insert(out, list, &v, &v);
         }
         mode = SearchSession_RunAmong((s32)SearchSession_Get(), list);

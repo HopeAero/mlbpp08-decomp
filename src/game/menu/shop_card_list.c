@@ -1,5 +1,8 @@
 /* ShopCardList, ShopItem and ShopItemRow. Code from 0x6D8484 to 0x6D95C8 of ovl_main. */
 #include "common.h"
+#include "game/roster/offset_of.h"
+#include "engine/2d/types.h"
+#include "game/ui/slide_data.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
@@ -26,30 +29,36 @@
 #include "game/screen.h"
 #include "game/season/condition_and_rotation.h"
 
-/* Shop Card List: 0x5070 bytes. */
+/* 0x5070 bytes */
 typedef struct ShopCardList {
-    u8 pad0[0xDC];
+    /* 0000 */ Pane pane;
     /* 00DC */ u8 isScrolling;
     /* 00DD */ u8 padDD[0x3];
-    /* 00E0 */ u8 objE0[0x3920];
+    /* 00E0 */ u8 playerList[0x390C];
+    /* 39EC */ u8 pad39EC[0x14];
     /* 3A00 */ u8 obj3A00[0x12C0];
     /* 4CC0 */ s32 unk4CC0;
     /* 4CC4 */ s32 unk4CC4;
     /* 4CC8 */ s32 unk4CC8;
     /* 4CCC */ u8 pad4CCC[0x4];
-    /* 4CD0 */ u8 obj4CD0[0xE0];
-    /* 4DB0 */ u8 obj4DB0[0xE0];
+    /* 4CD0 */ Pane pane4CD0;
+    /* 4DAC */ u8 pad4DAC[0x4];
+    /* 4DB0 */ Pane pane4DB0;
+    /* 4E8C */ u8 pad4E8C[0x4];
     /* 4E90 */ s32 unk4E90;
     /* 4E94 */ s32 unk4E94;
     /* 4E98 */ s16 unk4E98;
     /* 4E9A */ s16 unk4E9A;
     /* 4E9C */ s16 unk4E9C;
-    /* 4E9E */ u8 pad4E9E[0x148];
+    /* 4E9E */ u8 pad4E9E[0x2];
+    /* 4EA0 */ void *unk4EA0[40];
+    /* 4F40 */ void *unk4F40[41];
+    /* 4FE4 */ u8 pad4FE4[0x2];
     /* 4FE6 */ s16 unk4FE6;
     /* 4FE8 */ u8 pad4FE8[0x8];
-    /* 4FF0 */ u8 obj4FF0[0x4];
-    /* 4FF4 */ u8 pad4FF4[0x7C];
+    /* 4FF0 */ Slide slide;
 } ShopCardList;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -187,19 +196,19 @@ void *ShopCardList_Create(void *arg0) {
     s32 k;
     Pane_Create(p);
     *(void **)p = ((u8 *)lbl_1_data_163870);
-    PlayerList_Create(((ShopCardList *)p)->objE0);
+    PlayerList_Create(((ShopCardList *)p)->playerList);
     __construct_array(((ShopCardList *)p)->obj3A00, IdList_Create, IdList_Destroy, 0xA0, 0x1E);
-    Pane_Create(((ShopCardList *)p)->obj4CD0);
-    Pane_Create(((ShopCardList *)p)->obj4DB0);
-    Slide_Create(((ShopCardList *)p)->obj4FF0);
+    Pane_Create(&((ShopCardList *)p)->pane4CD0);
+    Pane_Create(&((ShopCardList *)p)->pane4DB0);
+    Slide_Create(&((ShopCardList *)p)->slide);
     ((ShopCardList *)p)->unk4CC4 = 0;
     ((ShopCardList *)p)->unk4CC8 = 0;
     ((ShopCardList *)p)->unk4E90 = 0;
     ((ShopCardList *)p)->unk4E94 = 0;
     for (i = 0; i < 5; i++) {
         for (k = 0; k < 8; k++) {
-            *(s32 *)(p + i * 0x20 + 0x4EA0 + k * 4) = 0;
-            *(s32 *)(p + i * 0x20 + 0x4F40 + k * 4) = 0;
+            *(s32 *)(p + i * 0x20 + OFFSET_OF(ShopCardList, unk4EA0) + k * 4) = 0;
+            *(s32 *)(p + i * 0x20 + OFFSET_OF(ShopCardList, unk4F40) + k * 4) = 0;
         }
     }
     ((ShopCardList *)p)->unk4CC0 = 0;
@@ -233,23 +242,23 @@ extern "C" void *ShopCardList_Destroy(void *arg0, s32 arg1) {
         }
         for (i = 0, off = 0; i < 40; i++, off += 4) {
             u8 *p = self + off;
-            fn_1_4071D8_cls *a = *(fn_1_4071D8_cls **)(p + 0x4EA0);
+            fn_1_4071D8_cls *a = *(fn_1_4071D8_cls **)(p + OFFSET_OF(ShopCardList, unk4EA0));
             if (a != 0) {
                 if (a != 0) a->vf08(1);
                 p = self + (u32)off;
-                *(void **)(p + 0x4EA0) = 0;
+                *(void **)(p + OFFSET_OF(ShopCardList, unk4EA0)) = 0;
             }
-            a = *(fn_1_4071D8_cls **)(p + 0x4F40);
+            a = *(fn_1_4071D8_cls **)(p + OFFSET_OF(ShopCardList, unk4F40));
             if (a != 0) {
                 if (a != 0) a->vf08(1);
-                *(void **)(self + (u32)off + 0x4F40) = 0;
+                *(void **)(self + (u32)off + OFFSET_OF(ShopCardList, unk4F40)) = 0;
             }
         }
-        Slide_Destroy(((ShopCardList *)self)->obj4FF0, -1);
-        Pane_Destroy(((ShopCardList *)self)->obj4DB0, -1);
-        Pane_Destroy(((ShopCardList *)self)->obj4CD0, -1);
+        Slide_Destroy(&((ShopCardList *)self)->slide, -1);
+        Pane_Destroy(&((ShopCardList *)self)->pane4DB0, -1);
+        Pane_Destroy(&((ShopCardList *)self)->pane4CD0, -1);
         __destroy_arr(((ShopCardList *)self)->obj3A00, (void *)IdList_Destroy, 0xA0, 0x1E);
-        PlayerList_Destroy(((ShopCardList *)self)->objE0, -1);
+        PlayerList_Destroy(((ShopCardList *)self)->playerList, -1);
         Pane_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
     }
@@ -386,7 +395,7 @@ extern "C" void ShopCardList_Build(void *arg0) {
 void ShopCardList_Clear(s32 arg0) {
     s32 p;
     s32 i;
-    PlayerList_Empty((void *)((s32)((ShopCardList *)arg0)->objE0));
+    PlayerList_Empty((void *)((s32)(((ShopCardList *)arg0)->playerList)));
     p = (s32)((ShopCardList *)arg0)->obj3A00;
     for (i = 0; i < 30; i++) {
         fn_1_86644((void *)p);
@@ -484,7 +493,7 @@ void ShopCardList_AddCard(s32 arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
 extern "C" void ShopCardList_Draw(ShopCardList *self) {
     if (self->isScrolling != 0) {
-        if (((D9134Obj *)(((ShopCardList *)self)->obj4FF0))->vf1C() != 0) {
+        if (((D9134Obj *)(&self->slide))->vf1C() != 0) {
             self->isScrolling = 0;
         } else {
             u8 *q = ((u8 *)self);
@@ -554,11 +563,11 @@ void ShopCardList_ScrollUp(void *arg0) {
 #pragma cplusplus on
 extern "C" void ShopCardList_StartScroll(void *arg0) {
     u8 *p = (u8 *)arg0;
-    f32 v = -Pane_GetY(((ShopCardList *)p)->obj4DB0) - (f32)(((ShopCardList *)p)->unk4E9A * ((ShopCardList *)p)->unk4FE6);
+    f32 v = -Pane_GetY(&((ShopCardList *)p)->pane4DB0) - (f32)(((ShopCardList *)p)->unk4E9A * ((ShopCardList *)p)->unk4FE6);
     if (v != lbl_1_rodata_44CE0[0]) {
-        ((D9324Obj *)(((ShopCardList *)p)->obj4FF0))->vf28();
-        ((D9324Obj *)(p + 0x4FF0))->vf10(8, lbl_1_rodata_44CE0[0], v);
-        ((D9324Obj *)(p + 0x4FF0))->vf18(p + 0x4DB0);
+        ((D9324Obj *)(&((ShopCardList *)p)->slide))->vf28();
+        ((D9324Obj *)(p + OFFSET_OF(ShopCardList, slide)))->vf10(8, lbl_1_rodata_44CE0[0], v);
+        ((D9324Obj *)(p + OFFSET_OF(ShopCardList, slide)))->vf18(p + OFFSET_OF(ShopCardList, pane4DB0));
         ((ShopCardList *)p)->isScrolling = 1;
     }
 }

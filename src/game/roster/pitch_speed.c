@@ -1,5 +1,6 @@
 /* PitchSpeed and Hud. Code from 0x89F2C to 0x8A290 of ovl_main. */
 #include "common.h"
+#include "game/match/at_bat/at_bat_state.h"
 #include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/2d/picture.h"
@@ -111,7 +112,10 @@ extern "C" void *PitchSpeed_New(s32 arg0) {
 #pragma cplusplus reset
 
 typedef struct PitchSpeed {
-    /* 0000 */ u8 pad0[0x10];
+    /* 0000 */ void *vtable;
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ void *unkC;
     /* 0010 */ void *unk10;
     /* 0014 */ u8 pad14[0xC];
     /* 0020 */ u8 obj20[0x40];
@@ -120,13 +124,15 @@ typedef struct PitchSpeed {
     /* 0068 */ u8 pad68[0xB8];
     /* 0120 */ f32 unk120;
     /* 0124 */ f32 unk124;
+    /* 0128 */ s16 unk128;
+    /* 012A */ s16 unk12A;
 } PitchSpeed;
 #pragma cplusplus on
 /* Frees the panel with the speed of the pitch. */
 extern "C" void *PitchSpeed_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         VCallObj89274 *obj = ((VCallObj89274 *)((PitchSpeed *)arg0)->unk10);
-        *(void **)arg0 = ((u8 *)lbl_1_data_9464);
+        ((PitchSpeed *)arg0)->vtable = ((u8 *)lbl_1_data_9464);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
@@ -156,7 +162,7 @@ void Hud_DrawPitchSpeed(SpeedLabel_8A0E4 *self) {
     s32 x;
     s32 count;
     s32 i;
-    Math_SplitThreeDigits(Pitch_KmhToMph((u8)*(f32 *)(gAtBat + 0x376F4)), &digits[0], &digits[1], &digits[2]);
+    Math_SplitThreeDigits(Pitch_KmhToMph((u8)*(f32 *)&((AtBatState *)gAtBat)->speed), &digits[0], &digits[1], &digits[2]);
     count = 0;
     for (i = 0, x = 0; i < 3; i++, x += 11) {
         if (i == 0 && digits[0] == 0) {

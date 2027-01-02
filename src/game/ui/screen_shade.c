@@ -1,5 +1,6 @@
 /* ScreenShade. Code from 0x1B4104 to 0x1B4488 of ovl_main. */
 #include "common.h"
+#include "game/ui/screen_shade_data.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -66,12 +67,12 @@ extern "C" void *ScreenShade_Add(void *arg0) {
     if (p != 0) {
         Quad_Create(p);
         *(void **)p = ((u8 *)lbl_1_data_40FD0);
-        *(f32 *)(p + 0x100) = *(f32 *)(p + 0x104) = *(f32 *)(p + 0x108) = *(f32 *)(p + 0x10C) = 1.0f;
-        *(f32 *)(p + 0x110) = *(f32 *)(p + 0x114) = *(f32 *)(p + 0x118) = *(f32 *)(p + 0x11C) = 1.0f;
-        *(f32 *)(p + 0x120) = *(f32 *)(p + 0x124) = *(f32 *)(p + 0x128) = *(f32 *)(p + 0x12C) = 1.0f;
-        *(s32 *)(p + 0x130) = 0;
-        *(s32 *)(p + 0x134) = 0;
-        p[0x138] = 0;
+        ((ScreenShade *)p)->unk100 = ((ScreenShade *)p)->unk104 = ((ScreenShade *)p)->unk108 = ((ScreenShade *)p)->unk10C = 1.0f;
+        ((ScreenShade *)p)->unk110 = ((ScreenShade *)p)->unk114 = ((ScreenShade *)p)->unk118 = ((ScreenShade *)p)->unk11C = 1.0f;
+        ((ScreenShade *)p)->unk120 = ((ScreenShade *)p)->unk124 = ((ScreenShade *)p)->unk128 = ((ScreenShade *)p)->unk12C = 1.0f;
+        ((ScreenShade *)p)->unk130 = 0;
+        ((ScreenShade *)p)->unk134 = 0;
+        ((ScreenShade *)p)->isFading = 0;
     }
     if (p == 0) {
         return 0;
@@ -104,12 +105,12 @@ void ScreenShade_Reset(f32 *o) {
     b[1] = 0.0f;
     b[2] = 0.0f;
     b[3] = 0.5f;
-    o[0x100 / 4] = b[0];
-    o[0x104 / 4] = b[1];
-    o[0x108 / 4] = b[2];
-    o[0x10c / 4] = b[3];
+    ((ScreenShade *)o)->unk0[0x100 / 4] = b[0];
+    ((ScreenShade *)o)->unk0[0x104 / 4] = b[1];
+    ((ScreenShade *)o)->unk0[0x108 / 4] = b[2];
+    ((ScreenShade *)o)->unk0[0x10c / 4] = b[3];
     for (i = 0; i < 4; i++) {
-        Quad_SetCornerColor(o, i, &o[0x100 / 4]);
+        Quad_SetCornerColor(o, i, &((ScreenShade *)o)->unk0[0x100 / 4]);
     }
 }
 

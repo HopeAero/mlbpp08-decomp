@@ -1,5 +1,7 @@
 /* LifeTalk, Roster and LifeContact. Code from 0x46A4A4 to 0x46E694 of ovl_main. */
 #include "common.h"
+#include "game/life/life_contact_data.h"
+#include "game/life/life_item_list_data.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "engine/memory.h"
@@ -242,7 +244,7 @@ s32 Roster_GetTeamSize(void) {
     return Roster_CountPlayers();
 }
 
-int fn_1_46A640(int* arg0) { return arg0[1]; }
+int fn_1_46A640(int* arg0) { return (int)((LifeItemList *)arg0)->unk4; }
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
@@ -1093,7 +1095,7 @@ extern "C" void LifeTalk_ReviewDay(void) {
 #pragma use_lmw_stmw reset
 
 void LifeContact_SetDaysSinceTalk(char *arg0, s16 arg1) {
-    *(s16 *)(arg0 + 0x10) = arg1;
+    ((LifeContact *)arg0)->daysSinceTalk = arg1;
 }
 
 u32 fn_1_46C788(UnkBits_1_120 *p) {
@@ -2014,7 +2016,7 @@ typedef struct { u8 b[0xA0]; } L46E360;
 
 #pragma use_lmw_stmw reset
 
-int fn_1_46E358(int* arg0) { return arg0[1]; }
+int fn_1_46E358(int* arg0) { return ((LifeContact *)arg0)->unk4; }
 
 #pragma use_lmw_stmw on
 /* Introduces the new player to the team at his first camp. */

@@ -129,20 +129,10 @@ extern "C" void *ReleaseList_New(void *arg0, void *arg1) {
     return obj;
 }
 
-typedef struct ReleaseList {
-    /* 0000 */ u8 pad0[0xE14];
-    /* 0E14 */ u8 objE14[0xB0];
-    /* 0EC4 */ s32 unkEC4;
-    /* 0EC8 */ VObjDel44E4D4 *unkEC8;
-    /* 0ECC */ u8 objECC[0x28];
-    /* 0EF4 */ u8 objEF4[0x28];
-    /* 0F1C */ u8 objF1C[0x28];
-    /* 0F44 */ u8 objF44[0xA0];
-    /* 0FE4 */ u8 objFE4[0x4];
-} ReleaseList;
+#include "game/season/ui/release_list_data.h"
 void *ReleaseList_Create(void *arg0) {
     TabbedRowList_Create(arg0);
-    *(void **)arg0 = ((char *)lbl_1_data_162258);
+    ((ReleaseList *)arg0)->vtable = ((char *)lbl_1_data_162258);
     ((ReleaseList *)arg0)->unkEC4 = 0;
     *(s32 *)((u8 *)&((ReleaseList *)arg0)->unkEC8) = 0;
     memset(((ReleaseList *)arg0)->objECC, 0, 0x28);
@@ -162,38 +152,38 @@ extern "C" void *ReleaseList_Destroy(u8 *self, s32 arg1) {
         s32 off;
         s32 n;
         s32 i;
-        *(void **)self = ((char *)lbl_1_data_162258);
+        ((ReleaseList *)self)->vtable = ((char *)lbl_1_data_162258);
         for (n = 0, off = 0; n < 40; n++, off += 4) {
-            VObjDel44E4D4 *obj = *(VObjDel44E4D4 **)(self + off + 0xF44);
+            VObjDel44E4D4 *obj = *(VObjDel44E4D4 * *)(((ReleaseList *)self)->objF44 + off);
             if (obj != 0) {
                 delete obj;
-                *(VObjDel44E4D4 **)(self + off + 0xF44) = 0;
+                *(VObjDel44E4D4 * *)(((ReleaseList *)self)->objF44 + off) = 0;
             }
         }
         for (i = 0, off = 0; i < 10; i++, off += 4) {
-            u8 *slot = self + off;
-            VObjDel44E4D4 *obj = *(VObjDel44E4D4 **)(slot + 0xECC);
+            u8 *slot = (u8 *)&((ReleaseList *)self)->vtable + off;
+            VObjDel44E4D4 *obj = *(VObjDel44E4D4 * *)((ReleaseList *)slot)->objECC;
             if (obj != 0) {
                 delete obj;
-                slot = self + off;
-                *(VObjDel44E4D4 **)(slot + 0xECC) = 0;
+                slot = (u8 *)&((ReleaseList *)self)->vtable + off;
+                *(VObjDel44E4D4 * *)((ReleaseList *)slot)->objECC = 0;
             }
-            obj = *(VObjDel44E4D4 **)(slot + 0xFE4);
+            obj = *(VObjDel44E4D4 * *)((ReleaseList *)slot)->objFE4;
             if (obj != 0) {
                 delete obj;
-                slot = self + off;
-                *(VObjDel44E4D4 **)(slot + 0xFE4) = 0;
+                slot = (u8 *)&((ReleaseList *)self)->vtable + off;
+                *(VObjDel44E4D4 * *)((ReleaseList *)slot)->objFE4 = 0;
             }
-            obj = *(VObjDel44E4D4 **)(slot + 0xEF4);
+            obj = *(VObjDel44E4D4 * *)((ReleaseList *)slot)->objEF4;
             if (obj != 0) {
                 delete obj;
-                slot = self + off;
-                *(VObjDel44E4D4 **)(slot + 0xEF4) = 0;
+                slot = (u8 *)&((ReleaseList *)self)->vtable + off;
+                *(VObjDel44E4D4 * *)((ReleaseList *)slot)->objEF4 = 0;
             }
-            obj = *(VObjDel44E4D4 **)(slot + 0xF1C);
+            obj = *(VObjDel44E4D4 * *)((ReleaseList *)slot)->objF1C;
             if (obj != 0) {
                 delete obj;
-                *(VObjDel44E4D4 **)(self + off + 0xF1C) = 0;
+                *(VObjDel44E4D4 * *)(((ReleaseList *)self)->objF1C + off) = 0;
             }
         }
         if (((ReleaseList *)self)->unkEC8 != 0) {
@@ -287,7 +277,7 @@ extern "C" void ReleaseList_Build(S6C3A14 *self, void *arg) {
         Pane_SetRoot(self->mF1C[n], 0);
         Window_AddText(self->mF1C[n], FILE_season_release, (void *)lbl_1_data_16222C, 0, 0);
         self->mFE4[n] = Picture_AddEmpty(self->mECC[n]);
-        row = (R6C3A14 *)((u32)self + (u32)n * 16);
+        row = (R6C3A14 *)((u8 *)&((ReleaseList *)self)->vtable + (u32)n * 16);
         row->n[0] = NumberText_Create(self->mECC[n], 0, 0x10);
         Pane_SetRoot(row->n[0], 0);
         NumberText_SetAlign(row->n[0], 1);
@@ -329,11 +319,11 @@ extern "C" void ReleaseList_ClearRows(u8 *arg0) {
 }
 
 extern "C" s32 ReleaseList_GetSelectedRow(u8 *arg0) {
-    return *(s32 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 4 + 0xE14);
+    return *(s32 *)(((ReleaseList *)arg0)->objE14 + (s32)ScrollListBase_GetIndex(arg0) * 4);
 }
 
 extern "C" s32 ReleaseList_GetRow(u8 *arg0, s32 arg1) {
-    return *(s32 *)(arg0 + arg1 * 4 + 0xE14);
+    return *(s32 *)(((ReleaseList *)arg0)->objE14 + arg1 * 4);
 }
 
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);

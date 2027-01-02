@@ -1,5 +1,6 @@
 /* LifeStats, IdList and LifeMatchup. Code from 0x4BC808 to 0x4BD2E4 of ovl_main. */
 #include "common.h"
+#include "game/life/life_stats_data.h"
 #include "game/edit/form_menu.h"
 #include "game/life/life_day_plan.h"
 #include "game/life/life_matchups.h"
@@ -125,12 +126,13 @@ void LifeStats_FindEasyBatters(void *arg0)
     IdList_CreateCopy(arg0, lbl_1_bss_1DCD8);
 }
 
+/* 0xC bytes */
 typedef struct LifeMatchup {
-    /* 0000 */ s16 unk0;
-    /* 0002 */ u8 pad2[0x2];
-    /* 0004 */ s32 unk4;
-    /* 0008 */ s32 unk8;
+    /* 00 */ s16 unk0;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
 } LifeMatchup;
+
 #pragma dont_inline on
 void LifeMatchup_Clear(void *arg0) {
     ((LifeMatchup *)arg0)->unk0 = 0;
@@ -139,9 +141,9 @@ void LifeMatchup_Clear(void *arg0) {
 }
 
 void LifeMatchup_Copy(void *arg0, const void *arg1) {
-    M2C_FIELD(arg0, u16 *, 0) = M2C_FIELD(arg1, u16 *, 0);
-    ((LifeMatchup *)arg0)->unk4 = M2C_FIELD(arg1, s32 *, 4);
-    ((LifeMatchup *)arg0)->unk8 = M2C_FIELD(arg1, s32 *, 8);
+    *(u16 *)&((LifeMatchup *)arg0)->unk0 = ((LifeMatchup *)arg1)->unk0;
+    ((LifeMatchup *)arg0)->unk4 = ((LifeMatchup *)arg1)->unk4;
+    ((LifeMatchup *)arg0)->unk8 = ((LifeMatchup *)arg1)->unk8;
 }
 #pragma dont_inline reset
 
@@ -328,7 +330,7 @@ s32 LifeStats_IsStatKnown(s32 a, s32 b) {
 #pragma dont_inline reset
 void *IdList_InitCopy(IdList *self, void *arg1) {
     self->unk0 = (u32)lbl_1_data_91B4;
-    IdList_InitBlock((u8 *)self + 0x10);
+    IdList_InitBlock(&((LifeStats *)self)->ids);
     IdList_CopyFrom(self, arg1);
     return self;
 }

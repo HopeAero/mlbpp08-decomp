@@ -1,5 +1,6 @@
 /* LifeSkipDaysScreen, LifeDayFlags and LifeDay. Code from 0x44E770 to 0x44E980 of ovl_main. */
 #include "common.h"
+#include "game/life/life_day_flags_data.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -39,11 +40,17 @@ void *LifeSkipDaysScreen_New(void *arg0) {
     return p;
 }
 
+/* 0x2CF0 bytes */
+typedef struct LifeSkipDaysScreen {
+    /* 0000 */ u32 unk0;
+    /* 0004 */ u8 pad4[0x2CEC];
+} LifeSkipDaysScreen;
+
 /* Starts the screen where the days go by without the player. */
 u32* LifeSkipDaysScreen_Create(u32* arg0) {
     u32 table = (u32)((u8 *)lbl_1_data_138628);
     SkipDaysMenu_Create(arg0);
-    *arg0 = table;
+    ((LifeSkipDaysScreen *)arg0)->unk0 = table;
     return arg0;
 }
 
@@ -110,7 +117,7 @@ u32 LifeDayFlags_WasTraded(UnkBits_1_538* arg0) {
     return arg0->unk0_12;
 }
 
-u32 LifeDayFlags_IsBabyBorn(void* arg0) { return (*(u32*)arg0 >> 24) & 1; }
+u32 LifeDayFlags_IsBabyBorn(void* arg0) { return (((LifeDayFlags *)arg0)->unk0 >> 24) & 1; }
 
 /* Tells whether the screen has to stop the days. */
 s32 LifeSkipDaysScreen_MustStop(void) {
